@@ -10,6 +10,7 @@ import {
   fermiShareText,
   fermiSide,
   formatFermiFactor,
+  parseFermiInput,
   replayFermi,
 } from '../src/lib/fermi'
 import { fermiEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
@@ -20,7 +21,8 @@ const puzzle = fermiEdition.parse(synthetic.payload)
 
 test('Fermi scores geometric mean error factors and rejects invalid guesses', () => {
   assert.deepEqual(replayFermi(puzzle, exact), {
-    score: 1,
+    score: 100,
+    average: 1,
     factors: [1, 1, 1],
     sides: ['exact', 'exact', 'exact'],
   })
@@ -28,7 +30,7 @@ test('Fermi scores geometric mean error factors and rejects invalid guesses', ()
   assert.ok(typeof mixed !== 'string')
   assert.deepEqual(mixed.factors, [2, 4, 1])
   assert.deepEqual(mixed.sides, ['high', 'low', 'exact'])
-  assert.equal(mixed.score, 2)
+  assert.equal(mixed.score, 200)
   assert.equal(fermiAverageFactor([2, 2000, 2]), Number((10 ** ((Math.log10(2) + 3 + Math.log10(2)) / 3)).toFixed(15)))
   assert.match(String(replayFermi(puzzle, [100, 1000])), /three guesses/)
   assert.match(String(replayFermi(puzzle, [100, 0, 50])), /positive numbers/)
@@ -50,8 +52,8 @@ test('Fermi verifier scores only the requested archived sheet', async (t) => {
   assert.equal(fermiVerifier.moves.safeParse([100, -5, 50]).success, false)
   const parsed = fermiVerifier.moves.parse(exact)
   assert.deepEqual(await fermiVerifier.check(synthetic.sourceDate, parsed as never, {}), {
-    score: 1,
-    stats: { n: 3, max: 1, solved: true, sourceDate: synthetic.sourceDate, puzzleId: synthetic.editionId },
+    score: 100,
+    stats: { n: 3, solved: true, sourceDate: synthetic.sourceDate, puzzleId: synthetic.editionId },
   })
   assert.equal(
     archive.mock.calls[0]?.arguments[0],
@@ -64,6 +66,13 @@ test('Fermi verifier scores only the requested archived sheet', async (t) => {
 })
 
 test('Fermi helpers format keys, sides, factors and share text', () => {
+  assert.equal(parseFermiInput('1,500'), 1500)
+  assert.equal(parseFermiInput('2.5k'), 2500)
+  assert.equal(parseFermiInput('1.2M'), 1_200_000)
+  assert.equal(parseFermiInput('1e4'), 10_000)
+  assert.equal(parseFermiInput('0'), null)
+  assert.equal(parseFermiInput('-5'), null)
+  assert.equal(parseFermiInput('abc'), null)
   assert.equal(fermiRunKey('2026-07-27'), 'fermi:v1:2026-07-27:2026-07-27')
   assert.equal(fermiSide(150, 100), 'high')
   assert.equal(fermiSide(50, 100), 'low')

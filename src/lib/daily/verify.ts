@@ -225,7 +225,6 @@ export const fermiVerifier = verifier(
           score: result.score,
           stats: {
             n: FERMI_ROUNDS,
-            max: 1,
             solved: result.factors.every((factor) => factor === 1),
             sourceDate: sheet.date,
             puzzleId: String(sheet.editionId),

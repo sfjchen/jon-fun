@@ -30,6 +30,19 @@ export function fermiAverageFactor(factors: readonly number[]): number {
   return Math.min(FERMI_MAX_FACTOR, Math.max(1, 10 ** (logSum / factors.length)))
 }
 
+const SUFFIX_SCALE: Record<string, number> = { k: 1e3, m: 1e6, b: 1e9, t: 1e12 }
+
+/** Parses a positive Fermi estimate, accepting commas, scientific notation and k/m/b/t suffixes. */
+export function parseFermiInput(raw: string): number | null {
+  const cleaned = raw.trim().replace(/[,\s_]+/g, '')
+  const match = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)([kmbt])?$/i.exec(cleaned)
+  if (!match) return null
+  const base = Number(match[1])
+  const scale = match[2] ? SUFFIX_SCALE[match[2].toLowerCase()]! : 1
+  const value = base * scale
+  return Number.isFinite(value) && value > 0 ? value : null
+}
+
 /** Formats an error factor using Fermi's display precision. */
 export function formatFermiFactor(factor: number): string {
   if (!Number.isFinite(factor)) return '—'
@@ -38,19 +51,22 @@ export function formatFermiFactor(factor: number): string {
   return `${Math.round(factor).toLocaleString('en-US')}×`
 }
 
-/** Replays three positive guesses against a Fermi sheet and returns the average factor or an error message. */
+/**
+ * Replays three positive guesses against a Fermi sheet. Returns the average factor and the board score, which is that
+ * factor in whole hundredths (2.37× is 237) since boards store whole numbers, or an error message.
+ */
 export function replayFermi(
   { rounds }: Pick<FermiEdition, 'rounds'>,
   guesses: readonly number[],
-): { score: number; factors: number[]; sides: FermiSide[] } | string {
+): { score: number; average: number; factors: number[]; sides: FermiSide[] } | string {
   if (guesses.length !== FERMI_ROUNDS) return 'Fermi needs three guesses'
   if (guesses.some((guess) => !Number.isFinite(guess) || guess <= 0)) {
     return 'Fermi guesses must be positive numbers'
   }
   const factors = guesses.map((guess, i) => fermiErrorFactor(guess, rounds[i]!.answer))
   const sides = guesses.map((guess, i) => fermiSide(guess, rounds[i]!.answer))
-  const score = Number(fermiAverageFactor(factors).toFixed(4))
-  return { score, factors, sides }
+  const average = fermiAverageFactor(factors)
+  return { score: Math.round(average * 100), average, factors, sides }
 }
 
 const SIDE_MARK: Record<FermiSide, string> = { high: '↑', low: '↓', exact: '=' }
@@ -69,7 +85,7 @@ export function fermiShareText(
     `Fermi · No. ${puzzle.editionId}`,
     ...rows,
     '─────────',
-    `${formatFermiFactor(replayed.score)} score`,
+    `${formatFermiFactor(replayed.average)} score`,
     'sfjc.dev/games/fermi',
   ].join('\n')
 }
