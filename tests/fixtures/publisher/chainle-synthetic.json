@@ -1,0 +1,30 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "chainle",
+  "editionId": "synthetic-archive-links",
+  "sourceDate": "2000-01-01",
+  "sourceUrl": "https://fixtures.example/chainle",
+  "scoringVersion": "archive-links-v1",
+  "payload": {
+    "date": "2000-01-01",
+    "pairs": [
+      { "anchors": ["fence", "fighter"], "answers": [{ "word": "cage", "points": 1000 }], "accepted": [] },
+      {
+        "anchors": ["villa", "chemistry"],
+        "answers": [{ "word": "compound", "points": 1000 }],
+        "accepted": [{ "word": "complex", "points": 250 }]
+      },
+      { "anchors": ["hardware", "population"], "answers": [{ "word": "data", "points": 1000 }], "accepted": [] },
+      {
+        "anchors": ["address", "stream", "subject"],
+        "answers": [{ "word": "current", "points": 1000 }],
+        "accepted": []
+      },
+      {
+        "anchors": ["bus"],
+        "answers": [{ "word": "taxi", "points": 1000 }],
+        "accepted": [{ "word": "rail", "points": 0 }]
+      }
+    ]
+  }
+}

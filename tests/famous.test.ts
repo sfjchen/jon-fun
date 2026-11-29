@@ -1,0 +1,49 @@
+/** Checks exact-date sheet loading and replay on a synthetic Who’s More Famous? edition. */
+
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { famousForDay } from '../src/lib/daily/famous'
+import { VERIFIERS } from '../src/lib/daily/verify'
+import { replayFamous } from '../src/lib/famous'
+import { famousEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
+import synthetic from './fixtures/publisher/famous-synthetic.json'
+
+const winners = ['copper', 'silver', 'silver', 'gold', 'gold']
+const misses = ['iron', 'iron', 'tin', 'tin', 'zinc']
+const puzzle = famousEdition.parse(synthetic.payload)
+
+test('Famous scores the greater total in each adjacent pair and rejects out-of-round picks', () => {
+  assert.equal(replayFamous(puzzle, winners), 5)
+  assert.equal(replayFamous(puzzle, misses), 0)
+  assert.equal(replayFamous(puzzle, [...winners.slice(0, 3), ...misses.slice(3)]), 3)
+  assert.match(String(replayFamous(puzzle, winners.slice(0, 4))), /five picks/)
+  assert.match(String(replayFamous(puzzle, [...winners.slice(0, 4), 'silver'])), /does not belong/)
+})
+
+test('Famous refuses ambiguous pairs and incomplete sheets', () => {
+  const tied = structuredClone(synthetic)
+  tied.payload.chain[1]!.total = tied.payload.chain[0]!.total
+  assert.throws(() => validatePublisherEdition('famous', synthetic.sourceDate, tied))
+  const incomplete = structuredClone(synthetic)
+  incomplete.payload.chain.pop()
+  assert.throws(() => validatePublisherEdition('famous', synthetic.sourceDate, incomplete))
+})
+
+test('Famous verifier scores only the requested archived sheet', async (t) => {
+  const archive = t.mock.method(globalThis, 'fetch', async () => Response.json(synthetic))
+  const check = VERIFIERS.famous
+  assert.equal(check.moves.safeParse(winners.slice(1)).success, false)
+  const parsed = check.moves.parse(winners)
+  assert.deepEqual(await check.check(synthetic.sourceDate, parsed as never, {}), {
+    score: 5,
+    stats: { n: 5, max: 5, solved: true, sourceDate: synthetic.sourceDate, puzzleId: synthetic.editionId },
+  })
+  assert.equal(
+    archive.mock.calls[0]?.arguments[0],
+    'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/famous/' + synthetic.sourceDate + '.json',
+  )
+  assert.deepEqual((await famousForDay(synthetic.sourceDate)).chain, synthetic.payload.chain)
+  await assert.rejects(famousForDay('2000-01-02'), /different edition/)
+  archive.mock.mockImplementation(async () => new Response(null, { status: 404 }))
+  await assert.rejects(famousForDay('2000-01-02'), /No Who’s More Famous\? edition/)
+})

@@ -1,0 +1,53 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "famous",
+  "editionId": "synthetic-fame-comparisons",
+  "sourceDate": "2000-01-01",
+  "sourceUrl": "https://fixtures.example/famous",
+  "payload": {
+    "chain": [
+      {
+        "id": "copper",
+        "name": "Copper",
+        "total": 10,
+        "weekly": [3, 3, 4],
+        "image": { "src": "/copper.png", "credit": "Synthetic", "license": "", "sourceUrl": "" }
+      },
+      {
+        "id": "iron",
+        "name": "Iron",
+        "total": 6,
+        "weekly": [4, 1, 1],
+        "image": { "src": "/iron.png", "credit": "Synthetic", "license": "", "sourceUrl": "" }
+      },
+      {
+        "id": "silver",
+        "name": "Silver",
+        "total": 18,
+        "weekly": [6, 6, 6],
+        "image": { "src": "/silver.png", "credit": "Synthetic", "license": "", "sourceUrl": "" }
+      },
+      {
+        "id": "tin",
+        "name": "Tin",
+        "total": 13,
+        "weekly": [9, 2, 2],
+        "image": { "src": "/tin.png", "credit": "Synthetic", "license": "", "sourceUrl": "" }
+      },
+      {
+        "id": "gold",
+        "name": "Gold",
+        "total": 21,
+        "weekly": [7, 7, 7],
+        "image": { "src": "/gold.png", "credit": "Synthetic", "license": "", "sourceUrl": "" }
+      },
+      {
+        "id": "zinc",
+        "name": "Zinc",
+        "total": 11,
+        "weekly": [5, 3, 3],
+        "image": { "src": "/zinc.png", "credit": "Synthetic", "license": "", "sourceUrl": "" }
+      }
+    ]
+  }
+}
