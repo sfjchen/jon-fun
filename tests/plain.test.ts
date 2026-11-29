@@ -132,3 +132,26 @@ test('Plain helpers format storage keys and share text', () => {
     )
   }
 })
+
+test('Plain reads flight-time target rounds as minutes and scores them like the publisher', () => {
+  const round = parsePlainRound(
+    {
+      prompt: 'Name a capital city about 14h 45m away from London by plane.',
+      reveal:
+        'Round 4·✈️ Flight Time from London\nName a capital city about 14h 45m away from London by plane.\nTarget14h 45m\n' +
+        'Best answer\nPalikir\nDialed\n14h 40m·0.6% under·99 points\nAlso close\nDili\nDialed\n14h 38m·0.82% under·98 points\n' +
+        'Majuro\nClose\n14h 57m·1.3% over·97 points\nSouth Tarawa\nClose\n15h 40m·6.2% over·89 points',
+    },
+    3,
+  )
+  assert.equal(round.target, 885)
+  assert.deepEqual(
+    round.candidates.map((c) => [c.name, c.value, scorePlainRound(round.target, c.value).base]),
+    [
+      ['Palikir', 880, 99],
+      ['Dili', 878, 98],
+      ['Majuro', 897, 97],
+      ['South Tarawa', 940, 89],
+    ],
+  )
+})

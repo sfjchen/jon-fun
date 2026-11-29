@@ -1,9 +1,6 @@
 /** Loads the exact Headcount party for a Pacific calendar date. */
 import first from '../../../data/headcount/2026-11-26.json'
-import { validDay } from '@/lib/daily'
 import { headcountEdition } from '@/lib/headcount'
-import { validatePublisherEdition } from '@/lib/publisher-editions/formats'
-import { readPublisherEdition } from '@/lib/publisher-editions/local'
 import { supabaseAdmin } from '@/lib/supabase'
 
 /** Checks the party date inside both archived and live responses. */
@@ -15,17 +12,7 @@ function partyForDay(value: unknown, day: string) {
 
 /** Preserves the first exact Headcount party captured for a date. */
 export async function headcountForDay(day: string) {
-  if (!validDay(day)) throw new Error('Invalid Headcount date')
   if (day === first.date) return partyForDay(first, day)
-  const archived = await readPublisherEdition('headcount', day).catch(async (error: NodeJS.ErrnoException) => {
-    if (error.code !== 'ENOENT') throw error
-    const url = 'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/headcount/' + day + '.json'
-    const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) })
-    if (response.status === 404) return null
-    if (!response.ok) throw new Error('Headcount archive unavailable')
-    return validatePublisherEdition('headcount', day, await response.json())
-  })
-  if (archived) return partyForDay(archived.payload.party ?? archived.payload, day)
   const db = supabaseAdmin.from('daily_game_content')
   const cached = await db.select('payload').eq('game', 'headcount').eq('source_day', day).maybeSingle()
   if (cached.error) throw new Error('Headcount archive unavailable')

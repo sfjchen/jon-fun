@@ -73,6 +73,13 @@ export function parsePlainNumber(raw: string): number | null {
   return Number.isFinite(value) ? value : null
 }
 
+/** Parses a flight-time value such as "14h 45m" or "55m" into minutes. */
+function parsePlainDuration(raw: string): number | null {
+  const match = raw.trim().match(/^(?:(\d+)h)?\s*(?:(\d+)m)?(?![a-z])/i)
+  if (!match || (match[1] === undefined && match[2] === undefined)) return null
+  return Number(match[1] ?? 0) * 60 + Number(match[2] ?? 0)
+}
+
 /** Extracts the target value, round flags and any target-round candidates from a Plain archive reveal block. */
 export function parsePlainRound(round: PlainRawRound, index: number): PlainParsedRound {
   const lines = round.reveal
@@ -86,7 +93,10 @@ export function parsePlainRound(round: PlainRawRound, index: number): PlainParse
 
   const targetLineIdx = lines.findIndex((l) => /^Target/i.test(l))
   if (targetLineIdx >= 0) {
-    const targetVal = parsePlainNumber(lines[targetLineIdx]!.replace(/^Target\s*/i, ''))
+    const targetText = lines[targetLineIdx]!.replace(/^Target\s*/i, '')
+    // Flight-time rounds give every value as hours and minutes, which the number parser reads as millions.
+    const parseValue = /^\d+h\b/.test(targetText) || /^\d+m$/.test(targetText) ? parsePlainDuration : parsePlainNumber
+    const targetVal = parseValue(targetText)
     if (targetVal === null || targetVal <= 0) {
       throw new Error(`Invalid Plain target in round ${index + 1}`)
     }
@@ -96,12 +106,12 @@ export function parsePlainRound(round: PlainRawRound, index: number): PlainParse
       if (line === 'Best answer' || line === 'Also close') {
         const name = lines[i + 1]
         const valLine = lines[i + 3]
-        const val = valLine ? parsePlainNumber(valLine.split('·')[0]!) : null
+        const val = valLine ? parseValue(valLine.split('·')[0]!) : null
         if (name && val !== null && val > 0) candidates.push({ name, value: val })
       } else if (/^(Dialed|Close|Warm|Cold|Miss)$/.test(line)) {
         const name = lines[i - 1]
         const valLine = lines[i + 1]
-        const val = valLine ? parsePlainNumber(valLine.split('·')[0]!) : null
+        const val = valLine ? parseValue(valLine.split('·')[0]!) : null
         if (name && name !== 'Best answer' && name !== 'Also close' && val !== null && val > 0) {
           if (!candidates.some((c) => c.name === name)) candidates.push({ name, value: val })
         }
