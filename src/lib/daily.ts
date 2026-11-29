@@ -5,8 +5,8 @@
 
 import { PUBLISHER_ORBS_FIRST_DAY } from '@/lib/publisher-orbs'
 
-/** The first edition in the full-size crossword schedule (`data/crossword/full-size.json`). */
-export const CROSSWORD_FIRST_DAY = '2026-11-20'
+/** The earliest verified full-size NYT archive edition. */
+export const CROSSWORD_FIRST_DAY = '1993-11-21'
 /** The first day of the dailies that sfjc.dev serves itself (Krillion, Anthropeum, SET). */
 export const DAILY_EPOCH = '2026-11-01'
 /** The first published puzzle of each NYT daily, which is as far back as its archive goes. */
@@ -18,7 +18,7 @@ export const NYT_FIRST_DAY = {
 } as const
 export type NytGame = keyof typeof NYT_FIRST_DAY
 /** The earliest day any daily game has a puzzle. */
-export const FIRST_DAY = Object.values(NYT_FIRST_DAY).sort()[0]!
+export const FIRST_DAY = [CROSSWORD_FIRST_DAY, ...Object.values(NYT_FIRST_DAY)].sort()[0]!
 /** The last day a date picker or API accepts. */
 export const MAX_DAY = '2100-12-31'
 

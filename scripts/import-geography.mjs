@@ -3,6 +3,7 @@
  * Parses MapTap's public data declarations as literals and preserves its reveal and art data.
  */
 import ts from 'typescript'
+import { literal } from './publisher-literal.mjs'
 import { siteDay, validDay } from '../src/lib/daily.ts'
 import { savePublisherEdition } from '../src/lib/publisher-editions/local.ts'
 
@@ -15,25 +16,6 @@ async function read(url, json = true) {
   const r = await fetch(url, { signal: AbortSignal.timeout(20000) })
   if (!r.ok) throw new Error(url + ' returned HTTP ' + r.status)
   return json ? r.json() : r.text()
-}
-
-/** Decodes JSON-like JavaScript literals without evaluating publisher code. */
-function literal(node) {
-  if (ts.isArrayLiteralExpression(node)) return node.elements.map(literal)
-  if (ts.isObjectLiteralExpression(node))
-    return Object.fromEntries(
-      node.properties.map((prop) => {
-        if (!ts.isPropertyAssignment(prop)) throw new Error('Unexpected MapTap property')
-        return [prop.name.text, literal(prop.initializer)]
-      }),
-    )
-  if (ts.isStringLiteralLike(node)) return node.text
-  if (ts.isNumericLiteral(node)) return Number(node.text)
-  if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken) return -literal(node.operand)
-  if (node.kind === ts.SyntaxKind.TrueKeyword) return true
-  if (node.kind === ts.SyntaxKind.FalseKeyword) return false
-  if (node.kind === ts.SyntaxKind.NullKeyword) return null
-  throw new Error('Unknown MapTap value ' + ts.SyntaxKind[node.kind])
 }
 
 let sourceUrl, payload, editionId

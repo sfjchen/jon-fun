@@ -8,7 +8,7 @@ import { crosswordForDay, normalizeCrossword } from '../src/lib/puzzle-rooms/cro
 test('full-size crossword editions have consecutive dates and distinct fully checked grids', () => {
   const grids = new Set<string>()
   const first = schedule[0]!.date
-  assert.equal(firstDay('crossword'), first, 'CROSSWORD_FIRST_DAY matches the schedule')
+  assert.equal(firstDay('crossword'), '1993-11-21', 'The full-size picker includes the verified NYT archive')
   for (const [index, edition] of schedule.entries()) {
     const day = shiftDay(first, index)
     const board = normalizeCrossword(edition, day)

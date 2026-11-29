@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import schedule from '@/../data/crossword/full-size.json'
-import { NYT_FIRST_DAY, validDay } from '@/lib/daily'
+import { CROSSWORD_FIRST_DAY, NYT_FIRST_DAY, validDay } from '@/lib/daily'
 import { normalizeNytCrossword } from '@/lib/daily/nyt-puzzles'
 import { nytPuzzle } from '@/lib/daily/nyt'
 import type { MiniPuzzle } from '@/lib/mini'
@@ -113,7 +113,7 @@ export function crosswordFirstDay(mini: boolean): string {
     const first = process.env.CROSSWORD_DAILY_FEED_FIRST_DAY
     return validDay(first) ? first : '1942-02-15'
   }
-  return schedule[0]!.date
+  return CROSSWORD_FIRST_DAY
 }
 
 export async function crosswordForDay(day: string, miniOnly: boolean): Promise<CrosswordPuzzle> {

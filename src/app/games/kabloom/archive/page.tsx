@@ -1,4 +1,4 @@
-/** Kabloom archive page: every past climb in the local publisher archive, in the daily-game header. */
+/** Kabloom archive page: past climbs in the published and local archives, in the daily-game header. */
 
 import { readdir } from 'node:fs/promises'
 import path from 'node:path'
@@ -10,15 +10,28 @@ export const dynamic = 'force-dynamic'
 
 /**
  * Lists the captured editions before today, newest first, so the archive links only dates that open and never
- * spoils today's climb. A deploy without the local archive lists none.
+ * spoils today's climb.
  */
 export default async function Page() {
-  const files = await readdir(path.join(process.cwd(), '.publisher-editions', 'kabloom')).catch(() => [])
+  const [files, published] = await Promise.all([
+    readdir(path.join(process.cwd(), '.publisher-editions', 'kabloom')).catch(() => []),
+    fetch('https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/kabloom/dates.json', {
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(8000),
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Kabloom archive index unavailable')
+        const dates: unknown = await response.json()
+        if (!Array.isArray(dates) || !dates.every(validDay)) throw new Error('Invalid Kabloom archive index')
+        return dates as string[]
+      })
+      .catch(() => null),
+  ])
   const today = siteDay()
-  const days = files
-    .map((f) => f.replace(/\.json$/, ''))
-    .filter((d) => validDay(d) && d < today)
+  const days = [...new Set([...files.map((f) => f.replace(/\.json$/, '')), ...(published ?? [])])]
+    .filter((d) => validDay(d) && d >= '2026-10-26' && d < today)
     .sort()
     .reverse()
+  if (!published && !days.length) return <p role="alert">The Kabloom archive is temporarily unavailable.</p>
   return <DayArchive game="kabloom" days={days} nouns={['climb', 'climbs']} />
 }
