@@ -1,0 +1,148 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 891,
+  "sourceDate": "2026-11-29",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/November29.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-11-29-rabinowitz",
+        "title": "I'll Find a Place for Us",
+        "name": "Belize City, Belize",
+        "orangeText": "Belize's capital until Belmopan took over in 1970.",
+        "showTriviaPicture": "./assets/November29/alan1.jpeg",
+        "credit": "Kris Krüg / CC BY-SA 2.0",
+        "p2": "./assets/November29/alan2.jpeg",
+        "c2": "Popular Science Monthly",
+        "p3": "./assets/November29/alan3.jpeg",
+        "c3": "Cephas / CC BY-SA 4.0",
+        "p4": "./assets/November29/alan4.jpeg",
+        "c4": "Charles J. Sharp / CC BY-SA 4.0",
+        "lat": 17.5046,
+        "lng": -88.1962,
+        "labelLat": 45,
+        "labelLng": -60,
+        "trivia": "Happy International Jaguar Day!(n)(n)This is Alan Rabinowitz, born December 31, 1953, in Brooklyn, New York. As a child, he had a severe stutter. Sometimes, he couldn't even say his own name. His school put him in special classes, and other children bullied him. (p)When Alan went home from school, he would spend time with his pets ... turtles, hamsters, gerbils. He would take them into his closet, and in the dark, he would talk to them for hours. No stutter. There was just something about animals that made it easy for him to communicate. (p)His father started taking him to the Bronx Zoo. In the old cat house, his father would stand back. He knew that if he came too close, Alan would stop talking. There was one old jaguar there, pacing back and forth. Its eyes were blank. Alan later said, \"I felt this animal is like me ... trapped inside this cage of my body.\" He whispered to the jaguar, \"I'll find a place for us.\"(p)The summer before his last year of college, Alan went to a clinic for severe stutterers. For the first time, he could speak a whole sentence without his mouth locking up. He became a wildlife biologist, and in 1983, he went to Belize to research jaguars. He found their forests were being cut down.(p)In 1984, Belize's prime minister gave him 15 minutes to make his case to the cabinet. Alan stayed an hour and a half, and never stuttered. Soon after, Belize created the world's first jaguar preserve.(p)Jaguars need large, continuous territories. Isolated preserves aren't enough. He championed the Jaguar Corridor Initiative, connecting habitats so jaguars could travel and find mates. Today, those corridors are helping protect jaguars across their range, from Mexico to Argentina.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Alan_Rabinowitz",
+          "https://www.scientificamerican.com/article/how-the-jaguar-saved-my-life-excerpt/",
+          "https://www.nationalgeographic.com/animals/article/alan-rabinowitz-big-cat-champion-news"
+        ]
+      },
+      {
+        "id": "2026-11-29-alcorn",
+        "title": "A Practice Assignment",
+        "name": "Berkeley, California, USA",
+        "orangeText": "The University of California's first campus, opened here in 1873.",
+        "showTriviaPicture": "./assets/November29/pong1.jpeg",
+        "credit": "NY Post",
+        "p2": "./assets/November29/pong1.jpeg",
+        "c2": "NY Post",
+        "p3": "./assets/November29/pong3.jpeg",
+        "c3": "Rob Boudon / CC BY 2.0",
+        "p4": "./assets/November29/pong4.jpeg",
+        "c4": "Museum of Modern Art",
+        "lat": 37.8715,
+        "lng": -122.273,
+        "labelLat": 30,
+        "labelLng": -140,
+        "trivia": "Allan Alcorn, born January 1, 1948. He studied electrical engineering at UC Berkeley and went to work for Ampex, an electronics company in Silicon Valley. In 1972, a former co-worker named Nolan Bushnell recruited him to join a tiny startup. It was called Atari.(p)Allan was 24 years old, and he'd never designed a video game. But that's ok, because in 1972, approximately no one had ever designed a video game before. Nolan gave him a practice assignment ... build an electronic version of ping-pong. Each side will have a paddle, and a ball will bounce between them. Nolan told him Atari had a contract with General Electric to make the game ... but there was no contract. He'd made it up to give his new engineer something to work on.(p)The game was called Pong. They put the prototype in a wooden cabinet with a black-and-white television and installed it at a bar named Andy Capp's Tavern, in Sunnyvale, California.(p)They left it there ... two weeks later, the tavern owner called to complain. The game had stopped working. Allan went to investigate, opened the cabinet, and found the problem ... the coin box was so full of quarters that no more could fit.(p)Today, November 29, 1972, Atari announced Pong. Demand was overwhelming. In 1975, Atari introduced a home version that was sold through Sears. That Christmas, it sold ~150,000 units ... it was the first big commercial hit in video games.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Pong",
+          "https://en.wikipedia.org/wiki/Allan_Alcorn"
+        ]
+      },
+      {
+        "id": "2026-11-29-hussein",
+        "title": "The Trousers Trial",
+        "name": "Omdurman, Sudan",
+        "orangeText": "Sits on the Nile's west bank, facing Khartoum.",
+        "showTriviaPicture": "./assets/November29/lubna1.jpeg",
+        "credit": "Oslo Freedom Forum",
+        "p2": "./assets/November29/lubna1.jpeg",
+        "c2": "Oslo Freedom Forum",
+        "p3": "./assets/November29/lubna2.jpeg",
+        "c3": "Information.com",
+        "p4": "./assets/November29/lubna2.jpeg",
+        "c4": "Information.com",
+        "lat": 15.6476,
+        "lng": 32.4809,
+        "labelLat": 30,
+        "labelLng": 10,
+        "trivia": "Lubna al-Hussein, born sometime in 1973, in Omdurman. She grew up and became a journalist ... she worked for a liberal paper that was critical of the government. On July 3, 2009, Lubna went to a party hall in Khartoum to book a wedding for her cousin. She was wearing trousers and a long blouse.(p)Police were sweeping the area looking for women dressed in pants. Lubna and 12 others were arrested ... under Sudan law, women in pants were considered \"indecent\". The punishment was up to 40 lashes. (p)Ten of the women pleaded guilty. They got ten lashes each and went home. Lubna asked for a trial. She had a job with the United Nations, so that gave her immunity from prosecution. The judge offered to drop the case. She quit that job on the spot, so the case would continue. (p)Her trial was postponed twice. But the date was set ... September 7th. If she was found guilty, the lashes would be carried out that day, at the courthouse. The night before, she sent out invitations ... \"Sudanese journalist Lubna invites you to her flogging tomorrow.\" And that day, she brought a whip to the courthouse, and gave it to the judge.(p)The judge found her guilty, skipped the lashes, and fined her ~$200. She refused to pay, so she went to prison. The next day, the journalists' union paid her fine (without her permission) and she was released.(p)The women who rallied around her case formed a protest group, and 10 years later it joined the movement that pushed Sudan's president out of power. Today, November 29, 2019, Sudan's new government announced that they had repealed the laws allowing women to be flogged for their clothing.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Lubna_al-Hussein",
+          "https://www.dabangasudan.org/en/all-news/article/lubna-hussein-i-bought-a-whip-for-the-judge",
+          "https://en.wikipedia.org/wiki/Sudanese_transition_to_democracy_(2019%E2%80%932021)"
+        ]
+      },
+      {
+        "id": "2026-11-29-orosa",
+        "title": "Banana Ketchup",
+        "name": "Batangas City, Philippines",
+        "orangeText": "Capital of Batangas province, on the island of Luzon.",
+        "showTriviaPicture": "./assets/November29/maria1.jpeg",
+        "credit": "University of Washington yearbook",
+        "p2": "./assets/November29/maria1.jpeg",
+        "c2": "University of Washington yearbook",
+        "p3": "./assets/November29/maria2.jpeg",
+        "c3": "BrokenSphere / CC BY-SA 3.0",
+        "p5": "./assets/November29/maria5.jpeg",
+        "c5": "New York Times",
+        "lat": 13.7567,
+        "lng": 121.0583,
+        "labelLat": 30,
+        "labelLng": 152,
+        "trivia": "Maria Ylagan Orosa, born November 29, 1893, near Batangas City. In 1916, she traveled to Seattle to study at the University of Washington. In 1922, there were not a lot of women from the Philippines earning degrees ... she earned at least three, including one in food chemistry. She wanted to help her country feed itself without relying so heavily on imported food.(p)Her most famous invention was banana ketchup. Tomatoes were in short supply ... this is made from mashed bananas, vinegar, sugar, and spices, with red coloring added to make it look like tomato ketchup. Today, it's a staple in the Philippines. It's more popular than tomato ketchup.(p)When Japan invaded the Philippines in 1941, Maria refused to evacuate Manila. She joined the underground resistance and put her knowledge of food chemistry to work. She developed Soyalac, a protein-rich soybean powder, and Darak, a rice-bran food rich in vitamin B1. Working with hundreds of volunteers, she helped prepare food and smuggle it into Japanese prison camps, including Santo Tomas, where thousands of civilians were interned.(p)In February 1945, American forces were fighting to liberate Manila. Maria was wounded by shrapnel and taken to Remedios Hospital. Then a bomb struck the hospital, killing her. She was 51.(p)Ten days before she died, American troops took over Santo Tomas ... more than 4,000 people were freed, many of whom had survived on food she helped smuggle in.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Mar%C3%ADa_Orosa",
+          "https://www.nps.gov/articles/000/maria-ylagan-orosa.htm"
+        ]
+      },
+      {
+        "id": "2026-11-29-deng",
+        "title": "The Backup Astronaut",
+        "name": "Fuzhou, Jiangxi, China",
+        "orangeText": "Not the Fuzhou on the coast... that one is in Fujian.",
+        "showTriviaPicture": "./assets/November29/deng1.jpeg",
+        "credit": "Facebook / China Xinhua News",
+        "p2": "./assets/November29/deng1.jpeg",
+        "c2": "China Xinhua News",
+        "p3": "./assets/November29/deng2.jpeg",
+        "c3": "Facebook / CCTV+",
+        "p4": "./assets/November29/deng3.jpeg",
+        "c4": "Spaceflight Now",
+        "p5": "./assets/November29/deng3.jpeg",
+        "c5": "Spaceflight Now",
+        "lat": 27.98139,
+        "lng": 116.35775,
+        "labelLat": 32,
+        "labelLng": 87,
+        "trivia": "Deng Qingming, born March 16, 1966, in a farming village in Jiangxi Province, China. When he was 18, he joined the Chinese Air Force and became a fighter pilot. In 1998, China selected 14 pilots to become its first astronauts. Deng was one of them. China had never sent a person into space, and nobody knew when the first flight would happen.(p)The astronauts trained for years. Centrifuges, weightlessness simulations, wilderness survival, emergency procedures, controls. The first Chinese person to fly into space was Yang Liwei, in 2003. Deng watched, and waited for his turn. He was assigned as a backup astronaut, then wasn't selected. A second time the backup ... and not needed. A total of 4 times, he prepared for missions that would go to someone else.(p)Years went by, and Deng continued to train. In 2016, at age 50, he spent 33 days in a cramped spacecraft simulator preparing for the Shenzhou 11 mission. He wasn't selected. He went home, where his family had prepared his favorite foods. He went into the bathroom, turned on the faucet so nobody could hear him, and cried. When he came out, his wife told him, \"You will always be our hero.\"(p)Six years (and one more backup assignment) later, he was finally selected. Today, November 29, 2022, Deng launched aboard Shenzhou 15, on his way towards China's Tiangong space station. The next morning, his capsule docked with the space station. The astronaut who opened the hatch and hugged him was Chen Dong ... his partner in the 33-day simulator, who got the seat on Shenzhou 11.(n)(n)\"An astronaut has two states: flying to space, and getting ready to fly to space.\"",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Deng_Qingming",
+          "https://www.chinadaily.com.cn/a/201801/22/WS5a6581f3a3106e7dcc135c31_3.html",
+          "https://www.chinanews.com.cn/gn/2022/11-28/9903824.shtml"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-11-29-rabinowitz",
+      "2026-11-29-alcorn",
+      "2026-11-29-hussein",
+      "2026-11-29-orosa",
+      "2026-11-29-deng"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}
