@@ -19,7 +19,8 @@ const nextConfig = {
     '/games/chainle': ['./data/chainle/*.json'],
     '/api/krillion/*': ['./data/krillion/review/**/*'],
     // The results API replays every daily game's moves against the same puzzles, plus the Wordle word list.
-    '/api/results': [...PUZZLES, './public/fivefold/words.json'],
+    '/api/results': [...PUZZLES, './data/chainle-space/*', './public/fivefold/words.json'],
+    '/api/chainle/score': ['./data/chainle/*', './data/chainle-space/*'],
     '/api/cron/daily': PUZZLES,
     '/api/cron/krillion': ['./data/krillion/review/**/*'],
     '/api/daily/*': PUZZLES,

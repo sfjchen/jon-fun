@@ -1,9 +1,19 @@
-/** Loads dated Chainle puzzles and prepares any versioned partial-credit word lists. */
+/** Loads dated Chainle puzzles, marks the scoring each edition uses and judges guesses on the server. */
 
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
-import { CHAINLE_ARCHIVE_SCORING, chainleLinks, chainleRelated, type ChainleRound } from '@/lib/chainle-score'
+import {
+  CHAINLE_ARCHIVE_SCORING,
+  CHAINLE_SPACE_FROM,
+  CHAINLE_SPACE_SCORING,
+  chainleLinks,
+  chainlePoints,
+  chainleRelated,
+  chainleSpacePoints,
+  type ChainleRound,
+  type ChainleSpace,
+} from '@/lib/chainle-score'
 import { shiftDay, validDay } from '@/lib/daily'
 import { validatePublisherEdition } from '@/lib/publisher-editions/formats'
 
@@ -21,9 +31,10 @@ const edition = z.object({
     .length(5),
 })
 export type Edition = z.infer<typeof edition>
-export type ChainlePuzzle = Omit<Edition, 'pairs'> & { pairs: ChainleRound[] }
+export type ChainlePuzzle = Omit<Edition, 'pairs'> & { pairs: ChainleRound[]; scoring?: typeof CHAINLE_SPACE_SCORING }
 
 let archivedLinks: Promise<ReturnType<typeof chainleLinks>> | undefined
+let space: Promise<ChainleSpace> | undefined
 
 /** Reads one shipped archive snapshot without falling back to the publisher. */
 async function readChainle(day: string): Promise<unknown> {
@@ -43,7 +54,10 @@ async function chainleArchiveLinks() {
   return chainleLinks(archive)
 }
 
-/** Returns the requested puzzle and uses archive-based scoring only when its edition selects that version. */
+/**
+ * Returns the requested puzzle. An edition from `CHAINLE_SPACE_FROM` is marked for the original's scoring, an
+ * earlier one keeps its published points, and archive-based scoring applies only to a sheet that selects it.
+ */
 export async function chainleForDay(day: string): Promise<ChainlePuzzle> {
   if (!validDay(day)) throw new Error('Invalid Chainle date')
   let raw: unknown
@@ -64,7 +78,8 @@ export async function chainleForDay(day: string): Promise<ChainlePuzzle> {
       : undefined
   const parsed = edition.parse(wrapped?.payload ?? raw)
   if (parsed.date !== day) throw new Error('Wrong edition')
-  if (!wrapped?.scoringVersion) return parsed
+  if (!wrapped?.scoringVersion)
+    return day >= CHAINLE_SPACE_FROM ? { ...parsed, scoring: CHAINLE_SPACE_SCORING } : parsed
   if (wrapped.scoringVersion !== CHAINLE_ARCHIVE_SCORING) throw new Error('Unknown Chainle scoring version')
   archivedLinks ??= chainleArchiveLinks().catch((error) => {
     archivedLinks = undefined
@@ -72,4 +87,44 @@ export async function chainleForDay(day: string): Promise<ChainlePuzzle> {
   })
   const links = await archivedLinks
   return { ...parsed, pairs: parsed.pairs.map((round) => ({ ...round, related: chainleRelated(round, links) })) }
+}
+
+/**
+ * Reads the original's word space, built by `scripts/build-chainle-space.mts`, once for the life of the server.
+ */
+export function chainleSpace(): Promise<ChainleSpace> {
+  return (space ??= (async () => {
+    const dir = path.join(process.cwd(), 'data/chainle-space')
+    const [lists, bytes] = await Promise.all([
+      readFile(path.join(dir, 'space.json'), 'utf8'),
+      readFile(path.join(dir, 'vectors.bin')),
+    ])
+    const forms = z.record(z.string(), z.array(z.string()))
+    const parsed = z
+      .object({ guesses: z.array(z.string()), families: forms, kin: forms, variants: forms, unrelated: forms })
+      .parse(JSON.parse(lists))
+    if (bytes.length !== parsed.guesses.length * 300) throw new Error('Chainle word space is incomplete')
+    return {
+      rows: new Map(parsed.guesses.map((word, i) => [word, i])),
+      vectors: new Int8Array(bytes.buffer, bytes.byteOffset, bytes.length),
+      families: new Map(Object.entries(parsed.families)),
+      kin: new Map(Object.entries(parsed.kin)),
+      variants: new Map(Object.entries(parsed.variants)),
+      unrelated: new Map(Object.entries(parsed.unrelated)),
+    }
+  })().catch((error) => {
+    space = undefined
+    throw error
+  }))
+}
+
+/**
+ * Judges a day's guesses in round order: the points of each, or the reason the original would refuse the word.
+ * Loads the word space only for an edition that uses it.
+ */
+export async function chainleJudge(day: string, moves: readonly string[]): Promise<(number | string)[]> {
+  const puzzle = await chainleForDay(day)
+  if (!puzzle.scoring) return moves.map((word, i) => chainlePoints(puzzle.pairs[i]!, word))
+  const loaded = await chainleSpace()
+  return moves.map((word, i) => chainleSpacePoints(loaded, puzzle.pairs[i]!, word))
 }

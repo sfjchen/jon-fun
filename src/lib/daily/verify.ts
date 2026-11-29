@@ -21,8 +21,7 @@ import { FAMOUS_ROUNDS, replayFamous } from '../famous'
 import { kabloomForDay } from './kabloom'
 import { famousForDay } from './famous'
 import { headcountForDay } from './headcount'
-import { chainleForDay } from './chainle'
-import { chainlePoints } from '../chainle-score'
+import { chainleJudge } from './chainle'
 import { publisherOrbsForDay } from './publisher-orbs'
 import { publisherOrbsPlayable } from './publisher-orbs-play'
 import { ORB_COLORS, orbsDone, orbsOrbCount, PUBLISHER_ORBS_RANKED_FROM, replayOrbs } from '../publisher-orbs'
@@ -165,8 +164,9 @@ export const VERIFIERS: Record<GameId, Verifier> = {
     return { score, stats: { n: 5, solved: true } }
   }),
   chainle: verifier(z.array(z.string().trim().min(1).max(64)).length(5), async (day, moves) => {
-    const puzzle = await chainleForDay(day)
-    const score = moves.reduce((sum, word, i) => sum + chainlePoints(puzzle.pairs[i]!, word), 0)
+    // A word the original would refuse never reaches a saved run, so a replayed one scores 0.
+    const judged = await chainleJudge(day, moves)
+    const score = judged.reduce<number>((sum, points) => sum + (typeof points === 'number' ? points : 0), 0)
     return { score, stats: { n: 5, solved: score === 5000 } }
   }),
   famous: verifier(z.array(z.string().min(1).max(120)).length(FAMOUS_ROUNDS), async (day, picks) => {

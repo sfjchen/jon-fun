@@ -1,10 +1,11 @@
-/** Checks Chainle’s versioned partial credit against the bundled archive and the server verifier. */
+/** Checks Chainle’s scoring against scores recorded from the original, the bundled archive and the server verifier. */
 
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { chainleLinks, chainlePoints, chainleRelated } from '../src/lib/chainle-score'
-import { chainleForDay } from '../src/lib/daily/chainle'
+import { chainleLinks, chainlePoints, chainleRelated, chainleSpacePoints } from '../src/lib/chainle-score'
+import { chainleForDay, chainleJudge, chainleSpace } from '../src/lib/daily/chainle'
 import { VERIFIERS } from '../src/lib/daily/verify'
+import recorded from './fixtures/chainle-original-scores.json'
 import synthetic from './fixtures/publisher/chainle-synthetic.json'
 
 test('an unlisted guess needs a positive archive link to every clue and cannot repeat a clue', () => {
@@ -48,4 +49,25 @@ test('legacy editions replay with published points only', async () => {
   assert.equal(chainlePoints(legacy.pairs[4]!, 'activist'), 1000)
   assert.equal(chainlePoints(legacy.pairs[4]!, 'organizer'), 0)
   assert.equal('related' in legacy.pairs[4]!, false)
+})
+
+test('the word space gives the points chainle.io gave 49 guesses on 2026-11-29 and refuses the words it refused', async () => {
+  const space = await chainleSpace()
+  for (const [day, round, guess, original] of recorded as [string, number, string, number | string][]) {
+    const ours = chainleSpacePoints(space, (await chainleForDay(day)).pairs[round]!, guess)
+    if (typeof original === 'number') assert.equal(ours, original, `${day} round ${round + 1} ${guess}`)
+    else assert.equal(typeof ours, 'string', `${guess} is refused`)
+  }
+})
+
+test('an edition from 2026-11-30 is judged by the word space, on the server and in the verifier', async (t) => {
+  const { pairs } = await chainleForDay('2026-11-26')
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ date: '2026-11-30', pairs }))
+  assert.equal((await chainleForDay('2026-11-30')).scoring, 'numberbatch-v1')
+  const judged = await chainleJudge('2026-11-30', ['ring', 'Compound', 'data', 'topic', 'activism'])
+  assert.deepEqual(judged, [636, 1000, 1000, 707, 1000])
+  assert.equal(typeof (await chainleJudge('2026-11-30', ['cages']))[0], 'string')
+  const check = VERIFIERS.chainle
+  const moves = check.moves.parse(['ring', 'compound', 'data', 'topic', 'cages'])
+  assert.deepEqual(await check.check('2026-11-30', moves as never, {}), { score: 3343, stats: { n: 5, solved: false } })
 })

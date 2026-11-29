@@ -55,7 +55,7 @@ export const GAMES: Record<
     url: '/games/chainle',
     max: 5000,
     unit: 'points',
-    rules: 'One guess per round. Published answers earn their listed points, up to 5000 across five rounds.',
+    rules: 'One guess per round. A word earns up to 1000 points for how closely it links the clues, 5000 in all.',
   },
   krillion: {
     title: 'Krillion',
