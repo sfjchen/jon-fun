@@ -18,8 +18,12 @@ import {
   answerText,
   ORB_COLORS,
   ORB_LIVES,
+  orbsAnswerName,
+  orbsClueIds,
   orbsDone,
   orbsOrbCount,
+  orbsSlotted,
+  orbsTyped,
   playOrbs,
   PUBLISHER_ORBS_FIRST_DAY,
   PUBLISHER_ORBS_RANKED_FROM,
@@ -70,13 +74,26 @@ function ProgressMarks({ puzzle, progress }: { puzzle: PublisherPuzzle; progress
   )
 }
 
-function loadProgress(key: string): Progress {
+/**
+ * Reads a saved round. A round saved when a clue with several answers still scored as 1 holds ids the clue no longer
+ * has, so it is replayed from its attempts, or starts over when they no longer replay.
+ */
+function loadProgress(key: string, puzzle: PublisherPuzzle): Progress {
+  const empty: Progress = { correct: [], misses: 0, moves: [] }
   try {
     const run = JSON.parse(localStorage.getItem(key) ?? 'null') as Progress | null
-    if (run && Array.isArray(run.correct) && Number.isInteger(run.misses) && run.misses >= 0 && run.misses <= ORB_LIVES)
-      return run
+    if (
+      run &&
+      Array.isArray(run.correct) &&
+      Number.isInteger(run.misses) &&
+      run.misses >= 0 &&
+      run.misses <= ORB_LIVES
+    ) {
+      const ids = puzzle.type === 'themed' ? puzzle.clues.flatMap(orbsClueIds) : run.correct
+      return run.correct.every((id) => ids.includes(id)) ? run : (replayOrbs(puzzle, run.moves ?? []) ?? empty)
+    }
   } catch {}
-  return { correct: [], misses: 0, moves: [] }
+  return empty
 }
 
 function Tile({ text, selected, onClick }: { text: string; selected?: boolean; onClick: () => void }) {
@@ -202,6 +219,35 @@ function Sorting({
   )
 }
 
+type Clue = Extract<PublisherPuzzle, { type: 'themed' }>['clues'][number]
+
+/**
+ * Resolves the `{{?a&!b,c}}then{{:}}else{{/}}` parts of a clue's hint, which follow the clue's answers found so far
+ * (`all` counts every answer as found).
+ */
+function clueHint(clue: Clue, correct: string[], all?: boolean) {
+  const ids = orbsClueIds(clue)
+  const found = clue.answers.flatMap((answer, i) =>
+    all || correct.includes(ids[i] ?? clue.id)
+      ? orbsAnswerName(answer)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '')
+      : [],
+  )
+  return clue.hint.replace(
+    /\{\{\?([a-z0-9,!&-]+)\}\}([\s\S]*?)(?:\{\{:\}\}([\s\S]*?))?\{\{\/\}\}/g,
+    (_, test: string, then: string, other = '') =>
+      test
+        .split(',')
+        .some((terms) =>
+          terms.split('&').every((term) => term.startsWith('!') !== found.includes(term.replace('!', ''))),
+        )
+        ? then
+        : other,
+  )
+}
+
 function Written({
   puzzle,
   correct,
@@ -213,19 +259,35 @@ function Written({
 }) {
   const [input, setInput] = useState('')
   const [selected, select] = useState<string>()
-  const clues = puzzle.type === 'themed' ? puzzle.clues.filter((clue) => !correct.includes(clue.id)) : []
-  const clue = clues.find((clue) => clue.id === selected) ?? clues[0]
-
+  // 1 entry per open clue, or per open blank of a clue whose blanks each take their own answer.
+  const entries = (puzzle.type === 'themed' ? puzzle.clues : []).flatMap((clue, index) => {
+    const ids = orbsClueIds(clue)
+    const open = ids.flatMap((id, slot) => (correct.includes(id) ? [] : [slot]))
+    const label = 'Clue ' + (index + 1)
+    return orbsSlotted(clue)
+      ? open.map((slot) => ({ key: ids[slot]!, clue, slot: String(slot), label: label + ' · blank ' + (slot + 1) }))
+      : open.slice(0, 1).map(() => ({
+          key: clue.id,
+          clue,
+          slot: '',
+          label: label + (ids.length > 1 ? ` · ${open.length} more` : ''),
+        }))
+  })
+  // A filled blank hands over to the next open blank of its clue.
+  const entry =
+    entries.find(({ key }) => key === selected) ??
+    entries.find(({ clue }) => selected?.startsWith(clue.id + '::')) ??
+    entries[0]
   function submit() {
     if (!input.trim()) return
     setInput('')
     if (puzzle.type !== 'themed') check([input])
-    else if (clue) check([clue.id, input])
+    else if (entry) check([entry.clue.id, input, ...(entry.slot ? [entry.slot] : [])])
   }
 
   return (
     <div className="space-y-3">
-      {clue && (
+      {entry && (
         <div className={panel + ' space-y-2'}>
           <label className="block text-sm font-semibold" htmlFor="orbs-clue">
             Choose a clue
@@ -233,17 +295,20 @@ function Written({
           <select
             id="orbs-clue"
             className="max-w-full rounded-lg border bg-[var(--ink-paper)] px-2 py-1"
-            value={clue.id}
-            onChange={(event) => select(event.target.value)}
+            value={entry.key}
+            onChange={(event) => {
+              select(event.target.value)
+              setInput('')
+            }}
           >
-            {clues.map((entry) => (
-              <option key={entry.id} value={entry.id}>
-                Clue {puzzle.type === 'themed' ? puzzle.clues.indexOf(entry) + 1 : ''}
+            {entries.map(({ key, label }) => (
+              <option key={key} value={key}>
+                {label}
               </option>
             ))}
           </select>
           <div className="text-lg">
-            <PublisherOrbsText text={clue.hint} />
+            <PublisherOrbsText text={clueHint(entry.clue, correct)} />
           </div>
         </div>
       )}
@@ -259,7 +324,7 @@ function Written({
           <input
             className="mt-1 block min-h-11 w-full rounded-lg border border-[var(--ink-border)] bg-[var(--ink-paper)] px-3"
             value={input}
-            onChange={(event) => setInput(event.target.value)}
+            onChange={(event) => setInput(orbsTyped(event.target.value, puzzle, entry?.clue))}
             autoComplete="off"
             maxLength={200}
             placeholder={puzzle.type === 'themed' ? puzzle.placeholder : undefined}
@@ -287,10 +352,15 @@ function AnswerList({ puzzle, correct, done }: { puzzle: PublisherPuzzle; correc
       answers = puzzle.items.map((item) => ({ id: item.id, label: item.text + ' — ' + item.category }))
       break
     case 'themed':
-      answers = puzzle.clues.map((clue) => ({
-        id: clue.id,
-        label: clue.hint + ' — ' + clue.answers.map(answerText).join(' / '),
-      }))
+      // 1 row per clue: every answer once the round is over, before that the answers found.
+      answers = puzzle.clues.map((clue) => {
+        const ids = orbsClueIds(clue)
+        const shown = clue.answers.filter((_, i) => done || correct.includes(ids[i] ?? clue.id))
+        return {
+          id: ids.find((id) => correct.includes(id)) ?? clue.id,
+          label: clueHint(clue, correct, done) + ' — ' + shown.map(answerText).join(' / '),
+        }
+      })
       break
     default:
       answers = puzzle.answers.map((answer, index) => ({ id: String(index), label: answerText(answer) }))
@@ -393,7 +463,7 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
   const storageKey = (slot: OrbColor) => 'sfjc_publisher_orbs:' + day + ':' + slot + ':' + playable[slot].id
   const [progress, setProgress] = useState(
     () =>
-      Object.fromEntries(ORB_COLORS.map((slot) => [slot, loadProgress(storageKey(slot))])) as Record<
+      Object.fromEntries(ORB_COLORS.map((slot) => [slot, loadProgress(storageKey(slot), playable[slot])])) as Record<
         OrbColor,
         Progress
       >,
@@ -436,10 +506,9 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
     const onPulled = (e: Event) => {
       if ((e as CustomEvent<string[]>).detail.some((k) => k.startsWith('sfjc_publisher_orbs:' + day + ':')))
         setProgress(
-          Object.fromEntries(ORB_COLORS.map((slot) => [slot, loadProgress(storageKey(slot))])) as Record<
-            OrbColor,
-            Progress
-          >,
+          Object.fromEntries(
+            ORB_COLORS.map((slot) => [slot, loadProgress(storageKey(slot), playable[slot])]),
+          ) as Record<OrbColor, Progress>,
         )
     }
     window.addEventListener(STATE_PULLED, onPulled)
@@ -462,7 +531,7 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
       .then((saved) => {
         const moves = saved?.result?.moves
         // A round started here while the lookup was out keeps this device's run.
-        if (!moves || ORB_COLORS.some((slot) => loadProgress(storageKey(slot)).moves?.length)) return
+        if (!moves || ORB_COLORS.some((slot) => loadProgress(storageKey(slot), playable[slot]).moves?.length)) return
         const runs = ORB_COLORS.map((slot) => replayOrbs(playable[slot], moves[slot] ?? []))
         if (runs.every((run, i) => run && orbsDone(playable[ORB_COLORS[i]!], run)))
           saveAll(

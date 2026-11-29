@@ -190,7 +190,7 @@ export const VERIFIERS: Record<GameId, Verifier> = {
   // Orbs replays each round's attempts against the publisher's edition of the day: its answers, lives and orb
   // thresholds. Days before the publisher's editions ranked were scored on the sfjc.dev bank and take no new result.
   orbs: verifier(
-    z.record(z.enum(ORB_COLORS), z.array(z.array(z.string().max(1000)).max(2)).max(400)),
+    z.record(z.enum(ORB_COLORS), z.array(z.array(z.string().max(1000)).max(3)).max(400)),
     async (day, moves) => {
       if (day < PUBLISHER_ORBS_RANKED_FROM)
         return 'Orbs ranks the publisher’s editions from ' + PUBLISHER_ORBS_RANKED_FROM

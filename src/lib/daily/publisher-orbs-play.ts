@@ -27,7 +27,24 @@ const context = z.union([
 ])
 /** A resolved pool: each known name with its accepted spellings. `kind` marks the 2 pools that take no near miss. */
 const matching = z.object({ pool: aliases, kind: z.enum(['dictionary', 'domain']).optional() })
-const answerFields = { aliases: aliases.optional(), context: context.optional() }
+/**
+ * What a puzzle's or a clue's input takes: the characters, the case, the length and a pattern to fit. A mask in a
+ * shape not read here is dropped, so it never makes a day unplayable.
+ */
+const mask = z.object({
+  allow: optionalText,
+  disallowChars: optionalText,
+  case: optionalText,
+  maxLength: z.number().int().nonnegative().optional(),
+  pattern: optionalText,
+  flags: optionalText,
+  hint: optionalText,
+})
+const answerFields = {
+  aliases: aliases.optional(),
+  context: context.optional(),
+  inputMask: mask.optional().catch(undefined),
+}
 const threshold = z.number().int().positive()
 const base = {
   id: text,
@@ -95,6 +112,7 @@ export type PublisherPuzzle = z.infer<typeof puzzleSchema>
 export type PublisherAnswer = z.infer<typeof answer>
 export type PublisherAliases = z.infer<typeof aliases>
 export type PublisherMatching = z.infer<typeof matching>
+export type PublisherMask = z.infer<typeof mask>
 export type PublisherAnswerFields = Pick<Extract<PublisherPuzzle, { type: 'themed' }>, 'aliases' | 'context'>
 type Context = z.infer<typeof context> | undefined
 type Answers = PublisherAnswer[] | undefined
