@@ -156,8 +156,9 @@ export function answerLookup(answers: KrillionAnswer[]): AnswerLookup {
  *   has under 5 letters must be equal, 5 to 7 letters allow 1 edit (2 from 6 letters when both start with the same
  *   2 letters), 8 to 11 allow 2 and 12 or more allow 3.
  * - Against a spelling with another number of words, the whole texts are compared, each space counting as a letter.
- * - The closest spelling wins, one that differs only in its spaces first and a real spelling before a made plural.
- *   The probes do not settle further ties.
+ * - A deep cut is never a close match for 1 typed word under 11 letters. Its plurals still count.
+ * - The closest spelling wins, one that differs only in its spaces first and a real spelling before a made plural,
+ *   then the answer listed first. The original settles such ties by a rule the probes do not show.
  * A correction comes back for the player to confirm while `preview` is on, and scores directly when it is off.
  */
 export function judgeWith(lookup: AnswerLookup, answer: string, preview = false): KrillionJudgment {
@@ -186,7 +187,7 @@ export function judgeWith(lookup: AnswerLookup, answer: string, preview = false)
       let d = 0,
         apart = 0
       for (let x = c.bits ^ bits; x; x &= x - 1) apart++
-      if (apart > 2 * max) continue
+      if (apart > 2 * max || (c.entry.tier === 'deepcut' && words.length === 1 && form.length < 11)) continue
       if (c.words.length !== words.length) d = editDistance(form, c.key, max)
       else
         for (let i = 0; i < words.length && d <= max; i++) {
@@ -201,7 +202,7 @@ export function judgeWith(lookup: AnswerLookup, answer: string, preview = false)
       if (d > max) continue
       const spaced = c.words.length !== words.length && c.key.replaceAll(' ', '') === form.replaceAll(' ', ''),
         rank = d + (c.plural ? 0.25 : 0) - (spaced ? 0.5 : 0)
-      if (rank <= best) {
+      if (rank < best) {
         best = rank
         matched = c.entry
       }
