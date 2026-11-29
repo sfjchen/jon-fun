@@ -194,11 +194,11 @@ The full-size collaborative crossword uses the NYT dated endpoint starting Novem
 
 ## Work cycles
 
-`~/dev/scripts/sfjc-cycle <name>` runs 1 cycle: a data stage (Codex, or Antigravity by itself when Codex's limit is hit), then a player stage (Antigravity), each in a worktree with no network. Claude then reviews the diff, merges, registers finished games on the Beta shelf, tests, deploys and updates this section. A cycle refuses to start while an earlier cycle's worktree `~/dev/jon-fun-cx-cycle-*` is unreviewed.
+`~/dev/scripts/sfjc-cycle <name>` runs 1 cycle: a data stage (Codex, or Antigravity by itself when Codex's limit is hit), then a player stage (Antigravity), each in its own worktree. The owner allowed the workers network access on 2026-11-29, so a job may fetch a publisher's own public pages and API, 1 request at a time, with no logins. Claude then reviews the diff, merges, registers finished games on the Beta shelf, tests, deploys and updates this section. A cycle refuses to start while an earlier cycle's worktree `~/dev/jon-fun-cx-cycle-*` is unreviewed.
 
 Scheduled on 2026-11-29: cycles at 07:00 and 12:30 that day (Codex's 5-hour window resets 06:52, and its weekly limit was 98% used, so these run mostly on Antigravity), and 13:50 on 2026-12-01 (Codex's weekly limit resets 13:39).
 
-### Data jobs (offline, from the `publisher-archive` branch)
+### Data jobs (from the `publisher-archive` branch first, then fetched)
 
 Each job is a dated loader in `src/lib/daily/<game>.ts`, a pure scoring function in `src/lib/<game>.ts`, a server check in `src/lib/daily/verify.ts` shaped like `famous`, a fixture in `tests/fixtures/publisher/` and unit tests. Model it on Who's More Famous (`src/lib/famous.ts`, `src/lib/daily/famous.ts`, `tests/famous.test.ts`).
 
@@ -207,11 +207,12 @@ Each job is a dated loader in `src/lib/daily/<game>.ts`, a pure scoring function
 3. Worldle - 1 archived edition (the daily capture adds more).
 4. Travle - 1 archived edition.
 5. MapTap - 1 archived edition.
+6. Noillirk (Crowdict) - the dated answer key with aliases and crowd counts or per-answer points, for the 45 archived prompt sheets.
+7. Daily Roll - the scoring formula, live rarity, timer, streak and Whiteout rules.
+8. Plain - the closeness formula, guess validation, rounding and finale scoring.
+9. Kabloom and Headcount - past days.
+10. Bandle, Contexto, Perceptle, Poople - 1 real edition each with its scoring.
 
 ### Player jobs (Antigravity)
 
-For each game above that has its loader and server check and no `src/app/games/<game>/play.tsx`, build the player, modelled on `src/app/games/famous/play.tsx`: Fermi, Worldle, Travle, MapTap, in that order.
-
-### Not in a cycle (needs the network, so a Codex session the owner starts)
-
-Noillirk (answer key and crowd counts), Daily Roll (scoring formula, live rarity), Plain (closeness formula), Kabloom and Headcount past days, Bandle, Contexto, Perceptle, Poople.
+For each game above that has its loader and server check and no `src/app/games/<game>/play.tsx`, build the player, modelled on `src/app/games/famous/play.tsx`, in the order of the data jobs.
