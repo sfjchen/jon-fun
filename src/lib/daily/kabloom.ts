@@ -20,5 +20,15 @@ export async function kabloomForDay(day: string): Promise<KabloomPuzzle> {
     return validatePublisherEdition('kabloom', day, await response.json())
   })
   const { category, readingMs, answerMs, answers, rounds } = edition.payload as KabloomEdition
-  return { date: edition.sourceDate, editionId: edition.editionId, category, readingMs, answerMs, answers, rounds }
+  const start = (edition.payload as { publisherDay?: { start?: string } }).publisherDay?.start
+  return {
+    date: edition.sourceDate,
+    editionId: edition.editionId,
+    category,
+    readingMs,
+    answerMs,
+    answers,
+    rounds,
+    start,
+  }
 }

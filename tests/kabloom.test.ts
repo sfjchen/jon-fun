@@ -44,24 +44,41 @@ test('Kabloom judges as the original: keys, numeral forms, swaps, part names and
     answers: [
       ...puzzle.answers,
       lines('rocky', 'Rocky II', ['Søren']),
-      lines('lincoln', 'Abraham Lincoln', ['A. Lincoln']),
+      lines('person:lincoln', 'Abraham Lincoln', ['A. Lincoln']),
+      lines('person:ted', 'Ted Kennedy'),
+      lines('person:rfk', 'Robert Kennedy'),
+      lines('person:george', 'George Washington'),
     ],
-    rounds: puzzle.rounds.map((r) => ({ ...r, accepted: [...r.accepted, 'rocky', 'lincoln'] })),
+    rounds: puzzle.rounds.map((r) => ({
+      ...r,
+      prompt: 'Name a famous politician.',
+      accepted: [...r.accepted, 'rocky', 'person:lincoln', 'person:ted', 'person:rfk', 'person:george'],
+    })),
   }
-  const judge = (text: string, confirm = false) => judgeKabloom(extra, 0, [], text, confirm)
+  const judge = (text: string, confirm = false, used: string[] = []) => judgeKabloom(extra, 0, used, text, confirm)
   // Quotes, accents and dots in initials fold away, and "ø", which has no accent mark to drop, reads as a space.
   assert.equal(judge("E'mber").kind, 'clear')
-  assert.deepEqual(judge('rocky 2'), { kind: 'clear', id: 'rocky' })
-  assert.deepEqual(judge('Rocky ii'), { kind: 'clear', id: 'rocky' })
-  assert.deepEqual(judge('A. Lincoln'), { kind: 'clear', id: 'lincoln' })
+  assert.deepEqual(judge('A. Lincoln'), { kind: 'clear', id: 'person:lincoln' })
   assert.deepEqual(judge('Søren'), { kind: 'clear', id: 'rocky' })
-  assert.equal(judge('soren').kind, 'suggest')
-  // A swap is 1 edit, a part of a name is a suggestion, and a long typo reaches 45% of its length.
+  // A final number in its other form is a suggestion, as is a swap, a part of a name and a long typo.
+  assert.deepEqual(judge('rocky 2'), { kind: 'suggest', id: 'rocky', label: 'Rocky II' })
+  assert.deepEqual(judge('rocky 2', true), { kind: 'clear', id: 'rocky' })
   assert.deepEqual(judge('ebmer'), { kind: 'suggest', id: 'ember', label: 'Ember' })
-  assert.deepEqual(judge('lincoln'), { kind: 'suggest', id: 'lincoln', label: 'Abraham Lincoln' })
-  assert.deepEqual(judge('abrahm lincln'), { kind: 'suggest', id: 'lincoln', label: 'Abraham Lincoln' })
+  assert.deepEqual(judge('lincoln'), { kind: 'suggest', id: 'person:lincoln', label: 'Abraham Lincoln' })
+  assert.deepEqual(judge('abrahm lincln'), { kind: 'suggest', id: 'person:lincoln', label: 'Abraham Lincoln' })
   assert.deepEqual(judge('emer'), { kind: 'suggest', id: 'ember', label: 'Ember' })
   assert.deepEqual(judge('emberxxxxx'), { kind: 'unknown' })
+  // A first name many people share, a word of the prompt and a lone clue word never clear.
+  assert.deepEqual(judge('george'), { kind: 'unknown' })
+  assert.deepEqual(judge('politician'), { kind: 'unknown' })
+  // Two accepted answers share a surname, so the first unused one is offered, and a used answer is named as used.
+  assert.deepEqual(judge('kennedy'), { kind: 'suggest', id: 'person:ted', label: 'Ted Kennedy' })
+  assert.deepEqual(judge('ted kennedy', false, ['person:ted']), { kind: 'spent', id: 'person:ted' })
+  assert.deepEqual(judge('kennedy', false, ['person:ted']), {
+    kind: 'suggest',
+    id: 'person:rfk',
+    label: 'Robert Kennedy',
+  })
   // A near miss of a wrong-round answer is not offered, it just fails.
   assert.deepEqual(judgeKabloom(extra, 1, [], 'coall'), { kind: 'miss', id: 'coal' })
 })
