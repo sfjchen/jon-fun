@@ -407,7 +407,7 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
           {run.phase === 'ready' ? (
             <>
               <details className="krillion-how">
-                <summary>How to play</summary>
+                <summary className="py-2">How to play</summary>
                 <p>
                   Seven prompts. One accepted answer per round. You have 25 seconds per prompt. Rejected guesses can be
                   retried before time runs out; rarer accepted answers score more.

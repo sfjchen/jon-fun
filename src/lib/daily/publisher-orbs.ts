@@ -29,6 +29,12 @@ const snapshotSchema = z.object({
 type Snapshot = z.infer<typeof snapshotSchema>
 const pending = new Map<string, Promise<Snapshot>>()
 
+/** The hour (UTC) the publisher releases each day's edition, which is after the site's day starts in Pacific time. */
+export const PUBLISHER_ORBS_RELEASE_UTC_HOUR = 10
+
+/** Marks a day the publisher has not released yet, so the page can offer the day before instead of an error. */
+export class OrbsNotOutYet extends Error {}
+
 /** Restricts requests to real dates within the publisher’s archive and the site's current day. */
 export function publisherOrbsDate(day: unknown): day is string {
   return validDay(day) && day >= PUBLISHER_ORBS_FIRST_DAY && day <= siteDay()
@@ -58,6 +64,7 @@ async function load(day: string): Promise<Snapshot> {
 
   const sourceUrl = `${UPSTREAM}?date=${day}`
   const response = await fetch(sourceUrl, { signal: AbortSignal.timeout(12000), cache: 'no-store' })
+  if (response.status === 404 && day === siteDay()) throw new OrbsNotOutYet(`Daily Orbs has not released ${day} yet.`)
   if (!response.ok) throw new Error(`Daily Orbs has not served a usable edition for ${day}.`)
 
   const edition = editionSchema.safeParse(await response.json())

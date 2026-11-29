@@ -231,6 +231,7 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
+  min-height: 36px;
 }
 .fivefold-hard i {
   width: 28px;
@@ -261,6 +262,7 @@
   font-size: 12px;
   font-weight: 600;
   text-decoration: underline;
+  min-height: 36px;
 }
 .fivefold-overlay {
   position: fixed;

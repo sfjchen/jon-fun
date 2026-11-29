@@ -181,7 +181,7 @@ export default function AnthropeumPlay({ puzzle, dailyDay }: { puzzle: ArtifactD
         </button>
         <p className="mt-10 text-sm">Your progress and score save here on sfjc.dev.</p>
         <details className="mt-8 border-t pt-5 text-left">
-          <summary className="anthro-eyebrow cursor-pointer">How to play</summary>
+          <summary className="anthro-eyebrow cursor-pointer py-2">How to play</summary>
           <p className="mt-4">
             Examine the museum object, drop a pin on the map and select a 250-year period. You can zoom, pan, change
             photographs and adjust your guess before submitting. Each round awards up to 5,000 points for location and

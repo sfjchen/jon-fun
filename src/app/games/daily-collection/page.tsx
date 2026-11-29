@@ -118,7 +118,7 @@ export default function Page() {
                   PLAY_IDS.some((id) => playUrl(id) === url) ||
                   COLLECTION_PLAYERS.some((game) => game.title === title)) && (
                   <button
-                    className="text-sm underline"
+                    className="py-2 text-sm underline"
                     onClick={() => {
                       setEditing(title)
                       setDay(siteDay())

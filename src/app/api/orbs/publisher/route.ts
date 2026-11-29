@@ -2,7 +2,12 @@
 
 import { NextResponse } from 'next/server'
 import { siteDay } from '@/lib/daily'
-import { publisherOrbsDate, publisherOrbsForDay } from '@/lib/daily/publisher-orbs'
+import {
+  OrbsNotOutYet,
+  PUBLISHER_ORBS_RELEASE_UTC_HOUR,
+  publisherOrbsDate,
+  publisherOrbsForDay,
+} from '@/lib/daily/publisher-orbs'
 
 import { publisherOrbsPlayable } from '@/lib/daily/publisher-orbs-play'
 import { ORB_COLORS } from '@/lib/publisher-orbs'
@@ -37,6 +42,11 @@ export async function GET(request: Request) {
       },
     )
   } catch (error) {
+    if (error instanceof OrbsNotOutYet)
+      return NextResponse.json(
+        { error: error.message, notYet: true, releaseUtcHour: PUBLISHER_ORBS_RELEASE_UTC_HOUR },
+        { status: 404, headers: { 'Cache-Control': 'no-store' } },
+      )
     return NextResponse.json(
       {
         error: error instanceof Error ? error.message : 'Could not load the Daily Orbs edition.',

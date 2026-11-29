@@ -39,7 +39,7 @@ import {
 
 type HistoricalPuzzle = Puzzle & { date: string }
 type Words = { words: string[]; bank: string[] }
-type Modal = 'hints' | 'yesterday' | 'ranks' | 'stats' | null
+type Modal = 'yesterday' | 'ranks' | 'stats' | null
 
 const YELLOW = '#f7da21'
 const GRAY = '#e7e7e7'
@@ -235,15 +235,15 @@ function Hints({ pz, found }: { pz: Puzzle; found: string[] }) {
   const left = pz.answers.filter((w) => !found.includes(w))
   const { lens, grid, two } = hints(left)
   const pgLeft = pz.pangrams.filter((w) => !found.includes(w)).length
-  const cell = 'px-1.5 py-0.5 text-center tabular-nums'
+  const cell = 'px-1 py-px text-center tabular-nums sm:px-1.5 sm:py-0.5'
   return (
-    <div className="space-y-4 text-sm">
+    <div className="space-y-2 text-xs sm:text-sm">
       <p>
         {left.length} words, {pz.max - found.reduce((s, w) => s + score(w), 0)} points and {pgLeft} pangram
         {pgLeft === 1 ? '' : 's'} left.
       </p>
       {left.length > 0 && (
-        <>
+        <div className="flex flex-wrap items-start gap-x-6 gap-y-2">
           <table className="font-mono">
             <thead>
               <tr>
@@ -281,16 +281,16 @@ function Hints({ pz, found }: { pz: Puzzle; found: string[] }) {
               </tr>
             </tbody>
           </table>
-          <p className="font-mono leading-7 uppercase">
+          <ul className="grid flex-1 grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] gap-x-2 gap-y-0.5 font-mono uppercase">
             {Object.keys(two)
               .sort()
               .map((k) => (
-                <span key={k} className="mr-3 inline-block">
+                <li key={k} className="whitespace-nowrap">
                   {k}-{two[k]}
-                </span>
+                </li>
               ))}
-          </p>
-        </>
+          </ul>
+        </div>
       )}
     </div>
   )
@@ -305,6 +305,12 @@ export default function SpellingBee() {
   const [wb, setWb] = useState<Words | null>(null)
   const [err, setErr] = useState(false)
   const [found, setFound] = useState<string[]>([])
+  const [hintsOpen, setHintsOpen] = useState(false)
+  const hintsRef = useRef<HTMLElement>(null)
+  // Brings the opened hints into view on a phone, where they sit under the hive.
+  useEffect(() => {
+    if (hintsOpen) hintsRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [hintsOpen])
   const [entry, setEntry] = useState('')
   const [order, setOrder] = useState([0, 1, 2, 3, 4, 5])
   const [toast, setToast] = useState<{ msg: string; ok: boolean; pts?: number } | null>(null)
@@ -616,12 +622,24 @@ export default function SpellingBee() {
             Today
           </button>
         )}
-        <button className={action} title="Words left by letter and length" onClick={() => setModal('hints')}>
+        <button
+          className={action}
+          title="Words left by letter and length"
+          aria-expanded={hintsOpen}
+          aria-controls="sb-hints"
+          onClick={() => setHintsOpen((o) => !o)}
+        >
           Hints
         </button>
         {!isPractice && date > NYT_FIRST_DAY.bee && (
-          <button className={action} title="Yesterday's answers" onClick={() => setModal('yesterday')}>
-            Yesterday
+          <button
+            className={action}
+            title="Yesterday's answers"
+            aria-label="Yesterday"
+            onClick={() => setModal('yesterday')}
+          >
+            <span className="sm:hidden">Yest.</span>
+            <span className="max-sm:hidden">Yesterday</span>
           </button>
         )}
         <button className={action} title="Your stats and share" onClick={() => setModal('stats')}>
@@ -634,8 +652,8 @@ export default function SpellingBee() {
         </p>
       )}
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2 md:gap-10">
-        <section className="order-2 flex flex-col items-center md:order-1">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2 md:gap-x-10 md:gap-y-4">
+        <section className="order-2 flex flex-col items-center md:order-1 md:row-span-2">
           <div className="[container-type:inline-size] relative flex h-12 w-full items-center justify-center md:h-16">
             {toast && (
               <div
@@ -801,7 +819,7 @@ export default function SpellingBee() {
                 {open || found.length === 0 ? (
                   `${together ? 'Together you found' : 'You have found'} ${found.length} word${found.length === 1 ? '' : 's'}`
                 ) : (
-                  <span className="capitalize md:hidden">{[...found].reverse().join(' ')}</span>
+                  <span className="capitalize md:hidden">{sorted.join(' ')}</span>
                 )}
                 {!open && found.length > 0 && (
                   <span className="hidden md:inline">
@@ -870,13 +888,31 @@ export default function SpellingBee() {
             <p className="text-center font-lora text-lg font-semibold">👑 Queen Bee! You found every word.</p>
           )}
         </section>
+
+        {hintsOpen && (
+          // Hints sit beside the hive on a wide screen and under it on a phone, so the hive stays playable.
+          <section
+            id="sb-hints"
+            aria-label="Hints"
+            ref={hintsRef}
+            className="order-3 self-start rounded-lg border px-3 py-2 select-text md:col-start-2 md:px-4 md:py-3"
+            style={{ borderColor: 'var(--ink-border)' }}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="font-lora text-base font-semibold">Hints</h2>
+              <button
+                onClick={() => setHintsOpen(false)}
+                aria-label="Close hints"
+                className="h-9 w-9 text-xl leading-none"
+              >
+                ×
+              </button>
+            </div>
+            <Hints pz={pz} found={found} />
+          </section>
+        )}
       </div>
 
-      {modal === 'hints' && (
-        <Dialog title="Hints" onClose={() => setModal(null)}>
-          <Hints pz={pz} found={found} />
-        </Dialog>
-      )}
       {modal === 'yesterday' && yd && (
         <Dialog title="Yesterday's answers" onClose={() => setModal(null)}>
           <p className="mb-3 text-2xl font-bold tracking-widest uppercase">

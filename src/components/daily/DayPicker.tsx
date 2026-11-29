@@ -13,7 +13,7 @@ import { isTypingTarget } from '@/lib/keyboard'
 let armed = false
 
 export const action =
-  'rounded-full px-2 py-1.5 text-[13px] hover:bg-[var(--ink-border)]/40 disabled:opacity-30 sm:px-2.5 sm:text-sm'
+  'rounded-full px-1.5 py-2 text-xs hover:bg-[var(--ink-border)]/40 disabled:opacity-30 sm:px-2.5 sm:py-1.5 sm:text-sm'
 
 type DayPickerProps = {
   day: string
@@ -30,7 +30,7 @@ type DayPickerProps = {
 
 /** Shared box for the joined arrows and date field, so each arrow is a full-height button, not just its glyph. */
 const arrow =
-  'flex w-8 items-center justify-center text-lg leading-none hover:bg-[var(--ink-border)]/40 disabled:pointer-events-none ' +
+  'flex w-7 items-center justify-center text-lg leading-none hover:bg-[var(--ink-border)]/40 disabled:pointer-events-none ' +
   'disabled:opacity-30 sm:w-9'
 
 /**
@@ -77,7 +77,11 @@ export default function DayPicker({ day, today, minDay, maxDay, go, className = 
     }
   })
   return (
-    <nav ref={nav} aria-label="Puzzle date" className={`flex items-center gap-1 text-sm sm:gap-1.5 ${className}`}>
+    <nav
+      ref={nav}
+      aria-label="Puzzle date"
+      className={`flex shrink-0 items-center gap-1 text-sm sm:gap-1.5 ${className}`}
+    >
       <div className="flex h-9 items-stretch divide-x divide-[var(--ink-border)] overflow-hidden rounded-lg border border-[var(--ink-border)]">
         <button
           type="button"
@@ -93,7 +97,13 @@ export default function DayPicker({ day, today, minDay, maxDay, go, className = 
           type="date"
           aria-label="Puzzle date"
           title="Pick a day"
-          className="w-[7.25rem] bg-transparent px-1.5 text-[13px] sm:w-[8.25rem] sm:px-2 sm:text-sm"
+          className="w-[5.25rem] bg-transparent px-1 text-xs sm:w-[8.25rem] sm:px-2 sm:text-sm max-sm:[&::-webkit-calendar-picker-indicator]:hidden"
+          // The calendar icon is hidden on a phone to save width, so a tap on the date opens the picker.
+          onClick={(e) => {
+            try {
+              e.currentTarget.showPicker()
+            } catch {}
+          }}
           max={maxDay}
           min={minDay}
           value={day}

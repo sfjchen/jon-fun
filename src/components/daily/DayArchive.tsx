@@ -73,7 +73,7 @@ export default function DayArchive({
       <header className="daily-heading mb-4 flex min-h-12 items-center gap-2 border-b border-[var(--ink-border)]">
         <HomeLink className="inline-flex h-10 w-10 shrink-0 items-center justify-center" />
         <h1 className="mr-auto font-lora font-bold">{title} Archive</h1>
-        <Link className="text-sm underline" href={url}>
+        <Link className="py-2.5 text-sm underline" href={url}>
           Play today
         </Link>
         <DailyHeader compact />
@@ -106,7 +106,9 @@ export default function DayArchive({
               open={m === 0}
               className="rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-3"
             >
-              <summary className="cursor-pointer font-semibold">{monthFormat.format(new Date(month + '-01'))}</summary>
+              <summary className="cursor-pointer py-2 font-semibold">
+                {monthFormat.format(new Date(month + '-01'))}
+              </summary>
               <ul className="mt-2 grid gap-2 sm:grid-cols-3">
                 {indexes.map((i) => {
                   const day = days[i]!

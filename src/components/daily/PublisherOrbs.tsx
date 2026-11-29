@@ -11,7 +11,7 @@ import { useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import DayNav, { action } from '@/components/daily/DayNav'
 import PublisherOrbsText from '@/components/daily/PublisherOrbsText'
-import { validDay } from '@/lib/daily'
+import { shiftDay, validDay } from '@/lib/daily'
 import { GAME_KEYS } from '@/lib/game-keys'
 import { useSiteDay } from '@/lib/play-day'
 import {
@@ -507,9 +507,7 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
           <h2 className="text-xl font-bold" data-testid="orbs-result">
             {total}/{GAMES.orbs.max} orbs
           </h2>
-          <p className="text-sm text-[var(--ink-muted)]">
-            {ranked ? <SavedNote /> : 'Practice · not ranked'}
-          </p>
+          <p className="text-sm text-[var(--ink-muted)]">{ranked ? <SavedNote /> : 'Practice · not ranked'}</p>
           <button
             type="button"
             className={action + ' border border-[var(--ink-border)]'}
@@ -552,28 +550,55 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
 function LoadEdition({ day, color }: { day: string; color: OrbColor | undefined }) {
   const [edition, setEdition] = useState<PublisherOrbsEdition>()
   const [error, setError] = useState(false)
+  /** The UTC hour today's edition comes out, set while the publisher has not released it. */
+  const [release, setRelease] = useState<number>()
   const [attempt, retry] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
     void fetch('/api/orbs/publisher?d=' + day + '&play=1', { signal: controller.signal })
       .then(async (response) => {
+        if (response.status === 404) {
+          const body = (await response.json()) as { notYet?: boolean; releaseUtcHour?: number }
+          if (body.notYet && !controller.signal.aborted) return setRelease(body.releaseUtcHour ?? 10)
+        }
         if (!response.ok) throw new Error('Could not load the edition')
         const result = (await response.json()) as PublisherOrbsEdition
         if (result.day !== day || !result.playable) throw new Error('Edition date did not match')
-        if (!controller.signal.aborted) setEdition(result)
+        if (!controller.signal.aborted) {
+          setRelease(undefined)
+          setEdition(result)
+        }
       })
       .catch(() => {
         if (!controller.signal.aborted) setError(true)
       })
     return () => controller.abort()
   }, [day, attempt])
+  if (release !== undefined && !edition) {
+    const at = new Date()
+    at.setUTCHours(release, 0, 0, 0)
+    return (
+      <div className={panel + ' space-y-2'}>
+        <p role="status">
+          Today’s Orbs is not out yet. The publisher releases it around{' '}
+          {at.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.
+        </p>
+        <Link
+          href={'/games/orbs?d=' + shiftDay(day, -1)}
+          className="inline-flex min-h-10 items-center rounded-full border border-[var(--ink-border)] bg-[var(--ink-bg)] px-4 text-sm font-medium hover:border-[var(--ink-accent)]"
+        >
+          Play yesterday’s Orbs
+        </Link>
+      </div>
+    )
+  }
   if (error)
     return (
       <div className={panel}>
         <p role="alert">Could not load the publisher’s puzzles for {day}.</p>
         <button
           type="button"
-          className="mt-2 underline"
+          className="mt-2 min-h-10 underline"
           onClick={() => {
             setError(false)
             retry(attempt + 1)

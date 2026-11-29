@@ -143,7 +143,9 @@ export async function crosswordForDay(day: string, miniOnly: boolean): Promise<C
     const raw = await response.json()
     const board = normalizeNytCrossword(raw, day)
     return freezeCrossword(day, 'crossword-nyt', {
-      ...board, editionId: String(board.id), title: raw.title || 'The New York Times Crossword',
+      ...board,
+      editionId: String(board.id),
+      title: raw.title || 'The New York Times Crossword',
       credit: [...board.constructors, board.copyright].filter(Boolean).join(' · ') || 'The New York Times',
       creditUrl: 'https://www.nytimes.com/crosswords/game/daily/' + day.replaceAll('-', '/'),
     })

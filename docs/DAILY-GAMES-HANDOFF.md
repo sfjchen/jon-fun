@@ -182,3 +182,8 @@ The full-size collaborative crossword uses the NYT dated endpoint starting Novem
 - Headcount - rooms lock in, score and resume after a reload. The archive lists 3 parties (item 7).
 - Noillirk - the page and the collection now show the Noillirk name with Crowdict beside it. Still a frame with no score.
 - Guests - the result screens of Wordle, Orbs, Kabloom and Chainle said "Saved to your daily scores" with no name set. They now share `SavedNote` in `ScoreSync.tsx`. New players should use it too.
+- Orbs after midnight - the publisher releases each day at 10:00 UTC (2 AM Pacific in winter), so `/games/orbs` failed with an error from midnight until then. The API now answers 404 with `notYet`, and the page offers yesterday's edition.
+- Shared rooms - a guest with no name joins the public board's crossword room. A test solve on production filled the real 2026-11-29 grid and the room had to be reset. Test rooms only on a local server with the room API mocked.
+- Spelling Bee - the collapsed word preview is alphabetical, and Hints is a panel beside the hive (under it on a phone) instead of a dialog.
+- Day header - the date, name and game actions fit 1 row at 375 px in every game (`DayPicker`, `DayNav`). Keep new header actions short.
+- 2026-11-29 01:52 run - `~/dev/logs/codex/sfjc-0152.sh` runs a Codex worker on the jobs below in the worktree `~/dev/jon-fun-cx-handoff-1129` (branch `codex/handoff-1129`), then Antigravity when Codex's limit is hit. Nothing is committed to `main` until Claude reviews the diff. Log - `~/dev/logs/codex-sfjc-0152.log`.

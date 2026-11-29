@@ -25,7 +25,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
         <h1 className="font-lora text-2xl font-bold">
           Noillirk <span className="text-sm font-normal text-[var(--ink-muted)]">now Crowdict</span>
         </h1>
-        <Link className="text-sm underline" href="/games/daily-collection">
+        <Link className="py-2.5 text-sm underline" href="/games/daily-collection">
           Daily games
         </Link>
       </div>
@@ -42,7 +42,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
           className="rounded border border-[var(--ink-border)] bg-[var(--ink-paper)] p-2"
         />
         <button className="rounded border border-[var(--ink-border)] px-3 py-2">Open edition</button>
-        <Link className="px-2 underline" href="/games/noillirk">
+        <Link className="px-2 py-2.5 underline" href="/games/noillirk">
           Today
         </Link>
       </form>

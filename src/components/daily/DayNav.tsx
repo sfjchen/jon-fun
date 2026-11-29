@@ -184,7 +184,7 @@ export default function DayNav({
             {label}
           </p>
         )}
-        <div className="ml-auto flex items-center gap-x-1">
+        <div className="ml-auto flex min-w-0 items-center gap-x-0.5 sm:gap-x-1 max-sm:[&_[data-testid=device-player-name]]:text-xs">
           <PlayerName />
           {children}
         </div>

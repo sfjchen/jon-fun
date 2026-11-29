@@ -150,7 +150,10 @@ export default function ArchivePage() {
                       <ul className="mt-1">
                         {days.map((day) => (
                           <li key={day} className="flex items-center gap-2 border-t border-[var(--ink-border)]">
-                            <Link className="mr-auto flex-1 py-2.5 text-sm underline" href={orbsArchiveHref(day, category)}>
+                            <Link
+                              className="mr-auto flex-1 py-2.5 text-sm underline"
+                              href={orbsArchiveHref(day, category)}
+                            >
                               {day}
                             </Link>
                             <Mark state={archiveRoundDone(day, category) ? 'done' : 'none'} label="Archive" size={17} />

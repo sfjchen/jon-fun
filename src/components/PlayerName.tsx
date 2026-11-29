@@ -86,7 +86,7 @@ export default function PlayerName() {
         <span className={`max-w-36 truncate ${player ? '' : 'underline opacity-70'}`}>
           {player?.name ?? 'Add name'}
         </span>
-        <span className="opacity-70">
+        <span className={`opacity-70 ${player ? '' : 'max-sm:hidden'}`}>
           <PencilIcon />
         </span>
       </button>
