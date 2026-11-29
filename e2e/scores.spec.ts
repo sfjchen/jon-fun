@@ -87,12 +87,12 @@ test('every daily game shows without an expander and counts toward wins and prog
 
   await page.route('**/api/orbs/publisher?**', (route) => route.fulfill({ status: 503, json: {} }))
   await page.goto('/games/orbs')
-  await page.getByRole('button', { name: /^Beta, 1 of 9 done today/ }).click()
+  await page.getByRole('button', { name: /^Beta, 1 of 4 done today/ }).click()
   const drawer = page.getByRole('dialog', { name: 'Beta games' })
-  await expect(drawer.getByText('1/9 today', { exact: false })).toBeVisible()
+  await expect(drawer.getByText('1/4 today', { exact: false })).toBeVisible()
   await expect(drawer.getByRole('button', { name: 'More games' })).toHaveCount(0)
   await expect(drawer.getByRole('link', { name: 'Orbs Completed' })).toBeVisible()
-  await expect(drawer.getByRole('link', { name: 'Crossword Not done' })).toBeVisible()
+  await expect(drawer.getByRole('link', { name: 'Chainle Not done' })).toBeVisible()
 })
 
 test('home shelf uses Set and Wordle and links the leaderboard beside Daily', async ({ page }) => {

@@ -84,6 +84,7 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Enter Space', 'Start the dive, next prompt'],
     ['Enter', 'Submit the answer'],
     ['S', 'Copy the result'],
+    ['N', 'Open Noillirk from the result'],
     ['← →', 'Page through the answer review'],
   ],
   anthropeum: [

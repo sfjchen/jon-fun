@@ -42,6 +42,11 @@ const colors: Record<OrbColor, string> = {
 }
 const tile = 'w-full min-h-11 rounded-xl border bg-[var(--ink-paper)] p-2 text-sm sm:p-3 sm:text-base'
 const panel = 'rounded-xl border border-[var(--ink-border)] p-3 sm:p-4'
+// The 2 sides of a matching or sorting round. The shorter side stays on screen while the longer one scrolls, so a
+// tall column of photos or items never pushes its answers out of reach, and a side taller than the screen scrolls
+// on its own.
+const columns = 'grid grid-cols-2 items-start gap-2 sm:gap-4'
+const column = 'sticky top-2 max-h-[calc(100svh-1rem)] min-w-0 space-y-2 overflow-y-auto p-0.5'
 type Check = (move: OrbsMove) => void
 type Progress = OrbsRun
 
@@ -124,14 +129,14 @@ function Matching({
   }
 
   return (
-    <div className="grid grid-cols-2 gap-2 sm:gap-4" data-arrows="grab">
+    <div className={columns} data-arrows="grab">
       {(
         [
           { side: 'itemA', title: puzzle.columnA, values: left },
           { side: 'itemB', title: puzzle.columnB, values: right },
         ] as const
       ).map(({ side, title, values }) => (
-        <div key={side} className="min-w-0 space-y-2">
+        <div key={side} className={column}>
           {title && (
             <h3 className="font-semibold">
               <PublisherOrbsText text={title} />
@@ -166,8 +171,8 @@ function Sorting({
   const remaining = puzzle.items.filter((item) => !correct.includes(item.id))
   const item = remaining.find((item) => item.id === selected)
   return (
-    <div className="grid grid-cols-2 gap-2 sm:gap-4" data-arrows="grab">
-      <div className="min-w-0 space-y-2">
+    <div className={columns} data-arrows="grab">
+      <div className={column}>
         <h3 className="font-semibold">Items</h3>
         {remaining.map((item) => (
           <Tile
@@ -178,7 +183,7 @@ function Sorting({
           />
         ))}
       </div>
-      <div className="min-w-0 space-y-2">
+      <div className={column}>
         <h3 className="font-semibold">Categories</h3>
         {puzzle.categories.map((category) => (
           <Tile

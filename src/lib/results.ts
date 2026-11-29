@@ -140,16 +140,10 @@ export function retiredLabel(game: RetiredId, score: number): string {
 
 /** The games a board plays together as 1 shared puzzle. Each shelf lists its own last, as a "Together" segment. */
 export const COLLAB_IDS: GameId[] = ['bee', 'crossword']
-/** The 6 original daily games: the Daily drawer, its boards, streaks and nudges. */
-export const DAILY_IDS: GameId[] = ['connections', 'fivefold', 'mini', 'krillion', 'anthropeum', 'bee']
+/** The main games: the Daily drawer, its boards, streaks and nudges. The drawer and boards size to this list. */
+export const DAILY_IDS: GameId[] = ['connections', 'fivefold', 'mini', 'krillion', 'anthropeum', 'bee', 'crossword']
 /** The games still being built. They have their own Beta drawer and boards and never count toward Daily. */
-export const BETA_IDS: GameId[] = [
-  'kabloom',
-  'headcount',
-  'chainle',
-  'orbs',
-  'crossword',
-]
+export const BETA_IDS: GameId[] = ['kabloom', 'headcount', 'chainle', 'orbs']
 /** Every game with a daily puzzle and a verified score, Daily first. Each shelf lists its own in this order. */
 export const GAME_IDS: GameId[] = [...DAILY_IDS, ...BETA_IDS]
 export type Shelf = 'daily' | 'beta'
@@ -157,6 +151,14 @@ export type Shelf = 'daily' | 'beta'
 export const SHELVES: Record<Shelf, { title: string; ids: GameId[] }> = {
   daily: { title: 'Daily', ids: DAILY_IDS },
   beta: { title: 'Beta', ids: BETA_IDS },
+}
+/**
+ * Games a shelf lists that have a page here but no verified score yet. They show as a tile in the drawer and stay off
+ * the count, boards and streaks. One that gains a score moves into the shelf's id list and leaves this one.
+ */
+export const SHELF_LINKS: Record<Shelf, { id: string; title: string; url: string }[]> = {
+  daily: [{ id: 'noillirk', title: 'Noillirk', url: '/games/noillirk' }],
+  beta: [],
 }
 /**
  * Returns the shelf a game sits on.

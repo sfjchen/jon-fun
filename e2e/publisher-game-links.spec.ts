@@ -50,7 +50,7 @@ test('original geography games open from their old URLs and preserve the publish
     ['hop', 'travle', 'Travle', 'https://travle.earth'],
     ['pin', 'maptap', 'MapTap', 'https://maptap.gg'],
     ['ballpark', 'fermi', 'Fermi', 'https://fermi.gg'],
-  ]) {
+  ] as const) {
     await page.route(site + '/**', (route) => route.fulfill({ body: title }))
     await page.goto('/games/' + old)
     await expect(page).toHaveURL(new RegExp('/games/' + game + '$'))

@@ -25,13 +25,14 @@ Read `CLAUDE.md` first: run, test, migrations, deploy, docs and conventions are 
 
 - Rules for adding or changing a game: `docs/GAME-PLAYBOOK.md`. Sources, cron, scoring and the game table: `docs/DAILY-GAMES.md`.
 - Who does what, what is done and what is still owed: `docs/DAILY-GAMES-HANDOFF.md`. Update its status section when you finish a piece.
-- 2 shelves in `src/lib/results.ts`. `DAILY_IDS` is the 6 original games (Connections, Wordle, Mini, Spelling Bee, Krillion, Anthropeum). `BETA_IDS` is every game added since. Each shelf has its own drawer tab, header button, score grid, standings, streak and stats. A new game always starts in `BETA_IDS`.
+- 2 shelves in `src/lib/results.ts`. Daily is the main shelf (`DAILY_IDS`: Connections, Wordle, Mini, Krillion, Anthropeum, Spelling Bee, Crossword), plus Noillirk as an unscored tile (`SHELF_LINKS`) until it has a verified score. Beta (`BETA_IDS`) is every game still being built. Each shelf has its own drawer tab, header button, score grid, standings, streak and stats. A new game always starts in `BETA_IDS`.
 - Adding a game touches, in order: `GameId` and `GAMES` and `BETA_IDS` (`src/lib/results.ts`), `dailyPuzzle` (`src/lib/daily/server.ts`), `VERIFIERS` (`src/lib/daily/verify.ts`), the player plus `LOAD`, `HOW` and the render list (`src/components/daily/DailyGame.tsx`), `PREFIX` and `LOCAL` (`src/lib/daily/saved-run.ts`), `PREFIXES` (`src/lib/stateSync.ts`), the page file, `ownDailyHeader` and `gameTheme` (`src/components/PageShell.tsx`), an accent in `src/app/game-themes.css`, an icon in `public/doodles/notebook/<id>.svg`, `GAME_KEYS` (`src/lib/game-keys.ts`), the docs rows and 1 test. `tests/game-registry.test.ts` catches most misses.
 - Every game: 1 Pacific day for everyone, the first finished result ranks, the server replays `stats.moves` and stores its own score, and results go out only through `logResult`.
 - A game whose puzzles come from a publisher must be served from somewhere the deployed site can read (`daily_game_content` in Supabase, or bundled `data/<id>/`). A game that reads only `.publisher-editions/` shows unavailable on sfjc.dev.
 
-## Codex's part
+## Who does what
 
 - Codex: the publisher's dated puzzle fetch and archive for each game, and the original look (formats, controls, fonts, colours, art, animation timings, share text).
-- Claude: the player around that data, score replay, shell, sync, boards, stats, archives, tests and release checks.
-- Keep Codex's share small. Deliver a loader, a fixture, and the reference captures, then hand the build to Claude.
+- Codex and Antigravity also build each publisher game's player (its rules, scoring, screens, look and motion), with Codex leading on data and scoring and Antigravity on look and motion.
+- Claude: the shared site around the games - shelves, drawer, boards, stats, streaks, sync, saved runs, the score-check and cron framework, tests, release checks and UI fixes in shared code. Claude does not write a publisher game's player.
+- Job list and status: the newest status section of `docs/DAILY-GAMES-HANDOFF.md`.

@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { logResult, markPracticeIfFuture, isPracticeResult } from '@/lib/results'
 import { runKey } from '@/lib/daily/saved-run'
@@ -42,6 +43,22 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
     [sheet, setSheet] = useState(0),
     [fix, setFix] = useState<{ from: string; to: string } | null>(null),
     [pct, setPct] = useState<{ score: number; betterThan: number; dist: number[] } | null>(null)
+  // The pointer to Noillirk on the result screen, which stays hidden for the day once it is opened or closed.
+  const flipKey = `sfjc_noillirk_hint:${dailyDay}`
+  const [flip, setFlip] = useState(() => {
+    try {
+      return !localStorage.getItem(flipKey)
+    } catch {
+      return true
+    }
+  })
+  /** Hides the Noillirk pointer for this day. */
+  const hideFlip = () => {
+    setFlip(false)
+    try {
+      localStorage.setItem(flipKey, '1')
+    } catch {}
+  }
   const current = useRef(run),
     pending = useRef(false),
     submittedAt = useRef(0),
@@ -575,6 +592,37 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
                   </button>
                 )}
               </div>
+              {flip && !isPracticeResult('krillion', dailyDay) && (
+                <div className="flex items-stretch gap-1 border border-[#4de3ff55] bg-[#101d33]">
+                  <Link
+                    href="/games/noillirk"
+                    onClick={hideFlip}
+                    data-hotkey="n"
+                    className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 hover:bg-[#16284a]"
+                  >
+                    <span aria-hidden className="text-xl">
+                      🔁
+                    </span>
+                    <span className="min-w-0 flex-1 text-left">
+                      <span className="block text-[15px] text-[#e8f1ff]">Now flip it: play Noillirk</span>
+                      <span className="block text-xs text-[#7d93b8]">
+                        The reverse dive. Name the most common answer.
+                      </span>
+                    </span>
+                    <span aria-hidden className="text-[#4de3ff]">
+                      →
+                    </span>
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label="Hide the Noillirk suggestion"
+                    onClick={hideFlip}
+                    className="px-3 text-lg text-[#7d93b8] hover:text-[#e8f1ff]"
+                  >
+                    ×
+                  </button>
+                </div>
+              )}
               <section>
                 <h3 className="krillion-fathom">
                   <span>the catch</span>

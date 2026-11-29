@@ -644,12 +644,12 @@ export function ScoresHub() {
                 type="button"
                 role="tab"
                 aria-selected={s === shelf}
-                title={s === 'beta' ? 'Games still being built' : 'The 6 daily games'}
+                title={s === 'beta' ? 'Games still being built' : 'The main daily games'}
                 onClick={() =>
                   router.push(`/leaderboards?d=${day}${s === 'beta' ? '&shelf=beta' : ''}`, { scroll: false })
                 }
                 className={
-                  'rounded-full px-3 py-1 text-xs font-semibold ' +
+                  'min-h-8 rounded-full px-3 py-1 text-xs font-semibold ' +
                   (s === shelf ? 'bg-[var(--ink-text)] text-[var(--ink-bg)]' : muted)
                 }
               >

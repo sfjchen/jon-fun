@@ -1,7 +1,7 @@
 'use client'
 
 /*
- * Home header Daily and Beta buttons and the drawer they open. Daily holds the 6 original games and Beta the games
+ * Home header Daily and Beta buttons and the drawer they open. Daily holds the main games and Beta the games
  * still being built, each with its own count, streak and played grid, and the drawer's 2 tabs switch between them.
  * The drawer shows today's progress, the streak, and a day picker beside the tabs that shows any
  * day's links to the shelf's games and who has played them that day, as not done, started or completed marks
@@ -26,6 +26,7 @@ import {
   COLLAB_IDS,
   GAMES,
   SHELVES,
+  SHELF_LINKS,
   shelfOfPath,
   PUBLIC_GROUP,
   PLAYING_KEY,
@@ -285,6 +286,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
       ? `${SHELVES[s].title}, ${today(s)} of ${SHELVES[s].ids.length} done today${run ? `, ${run} day streak${today(s) ? '' : ' at risk'}` : ''}`
       : SHELVES[s].title
   }
+  const grid = 'grid grid-cols-2 gap-1.5 sm:gap-2 [&>li:last-child:nth-child(odd)]:col-span-2'
   /** Renders a game's tile for the picked day: its link, and the player's mark, score or words found. */
   const tile = (g: GameId) => {
     const r = done.get(g)
@@ -376,7 +378,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
             'inline-flex items-center gap-1.5 rounded-full border border-[var(--ink-text)] font-semibold whitespace-nowrap ' +
             'hover:opacity-90 ' +
             (s === 'daily' ? 'bg-[var(--ink-text)] text-[var(--ink-bg)] ' : 'text-[var(--ink-text)] ') +
-            (compact ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-1.5 text-sm')
+            (compact ? 'min-h-9 px-3 py-1 text-xs' : 'min-h-9 px-3.5 py-1.5 text-sm')
           }
         >
           {SHELVES[s].title}
@@ -500,13 +502,34 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                 </Link>
               </p>
             )}
-            <ul className="grid grid-cols-2 gap-1.5 sm:gap-2">
+            {/* 2 columns, and a last tile left alone on its row spans both, so any number of games fills the grid. */}
+            <ul className={grid}>
               {ids.filter((g) => !COLLAB_IDS.includes(g)).map(tile)}
+              {SHELF_LINKS[shelf].map((l) => (
+                <li key={l.id}>
+                  <Link
+                    href={l.url + q}
+                    onClick={close}
+                    title="Played here, with no score on the boards yet"
+                    className="flex min-w-0 items-center gap-1.5 rounded-xl border border-[var(--ink-border)] p-2 hover:bg-[var(--ink-paper)] sm:gap-2.5"
+                  >
+                    <Image
+                      src={`/doodles/notebook/${l.id}.svg`}
+                      alt=""
+                      width={36}
+                      height={36}
+                      className="h-6 w-6 shrink-0 sm:h-8 sm:w-8"
+                    />
+                    <span className="min-w-0 flex-1 truncate text-[13px] font-semibold sm:text-[15px]">{l.title}</span>
+                    <span className="text-xs text-[var(--ink-muted)]">Play</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
             <h3 className="mt-3 mb-1.5 text-sm font-semibold text-[var(--ink-muted)]">
               Together <span className="font-normal">· 1 puzzle shared with your board</span>
             </h3>
-            <ul aria-label="Played together" className="grid grid-cols-2 gap-1.5 sm:gap-2">
+            <ul aria-label="Played together" className={grid}>
               {ids.filter((g) => COLLAB_IDS.includes(g)).map(tile)}
             </ul>
             {nudged[''] && !canNudge && <p className="mt-3 text-xs text-[var(--ink-muted)]">{nudged['']}</p>}

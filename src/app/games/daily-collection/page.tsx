@@ -101,11 +101,16 @@ export default function Page() {
             {list.map(([title, url]) => (
               <section key={title} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3">
                 {url.startsWith('/') ? (
-                  <Link className="font-semibold underline" href={url}>
+                  <Link className="inline-block py-1.5 font-semibold underline" href={url}>
                     {title === 'Noillirk' ? 'Crowdict' : title}
                   </Link>
                 ) : (
-                  <a className="font-semibold underline" href={url} target="_blank" rel="noreferrer">
+                  <a
+                    className="inline-block py-1.5 font-semibold underline"
+                    href={url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     {title} ↗
                   </a>
                 )}
