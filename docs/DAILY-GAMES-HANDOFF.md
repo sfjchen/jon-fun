@@ -207,15 +207,26 @@ Each job is a dated loader in `src/lib/daily/<game>.ts`, a pure scoring function
 3. ~~Worldle~~ - done in cycle 1129x.
 4. ~~Travle~~ - done in cycle 1129x.
 5. ~~MapTap~~ - done in cycle 1129x.
-6. Noillirk (Crowdict) - blocked (1129b): crowdict.com's archive API gives only the 10 prompt ids and labels, and answers are scored on its server with no aliases or counts exposed. Needs an answer-key export.
+6. Noillirk (Crowdict) - blocked, unverified worker report (1129b): crowdict.com's archive API gives only the 10 prompt ids and labels, and answers are scored on its server with no aliases or counts exposed. Needs an answer-key export. Skip unless you have a new source.
 7. ~~Daily Roll~~ - done in cycle 1129b. Owed: live rarity counts and the share text's snowball height line.
 8. Plain - loader, scoring, server check and player merged in 1129b, not on the shelf. Owed before it can rank: a source for the day's rounds on the day itself (the reveal is published after the day closes, so today is never playable), the full candidate table for target rounds (the reveal lists only the 4 closest, so every chip scores 72 or more), `K` 3.3 for editions before 2026-10-22, tiers by ratio (1.1, 1.35, 2) and the publisher's share text.
-9. Kabloom and Headcount past days - Kabloom blocked (1129b): kabloom.io's archive is paywalled. Headcount: `scripts/import-headcount.mjs` reads the public archive pages (39 parties), not in the daily capture yet. Owed: a loader that keeps the Supabase capture first and reads the archive only for past days with none.
-10. ~~Perceptle~~ done in 1129b. Poople - loader, server check and daily capture done in 1129b, player owed. Bandle blocked (its song database refuses public reads) and Contexto blocked (its API ranks 1 word at a time, with no dated table).
+9. Kabloom and Headcount past days - Kabloom blocked, unverified worker report (1129b): kabloom.io's archive is paywalled. Headcount: `scripts/import-headcount.mjs` reads the public archive pages (39 parties), not in the daily capture yet. Owed: a loader that keeps the Supabase capture first and reads the archive only for past days with none, with a test.
+10. ~~Perceptle~~ done in 1129b. Poople - loader, server check and daily capture done in 1129b. Bandle blocked, unverified worker report (1129b): its song database (`bandle-358421-default-rtdb.firebaseio.com/songs.json`) answers "Permission denied" and the stems need an export. Contexto blocked, unverified worker report (1129b): `api.contexto.me` ranks 1 word at a time, with no dated word-rank table.
+11. Worldle - check distance, direction arrows and percent against worldle.teuteuf.fr's own script with a real edition, and add its bonus rounds.
+12. Travle - check route marks and guess limits against travle.earth's own script with a real edition.
+13. Every game built in 1129b (Daily Roll, Plain, Perceptle, Poople) - replace or back the synthetic fixture with 1 real captured edition and check each scoring formula against the publisher's own script, naming the source in the test. Still unchecked: Perceptle's error measures for Angle and Tempo, Daily Roll's stall drain per move and numeric rarity, Poople's par and word list.
 
 ### Player jobs (Antigravity)
 
 For each game above that has its loader and server check and no `src/app/games/<game>/play.tsx`, build the player, modelled on `src/app/games/famous/play.tsx`, in the order of the data jobs.
+
+1. Poople player (data exists since 1129b, whose 3-turn cap stopped before it).
+2. A map for Travle.
+
+### Claude's jobs
+
+1. A browser test in the style of `e2e/daily-games.spec.ts` for Daily Roll and Perceptle, and for Worldle, Travle and MapTap.
+2. Before registering a game, check its scoring against the publisher's own script. Register only games that pass (1129x's MapTap total and 1129b's Perceptle seeding were wrong until checked).
 
 ### Cycle log
 
