@@ -1,0 +1,62 @@
+/**
+ * Captures the published Plain archive after the publisher reveals a finished day's seven rounds.
+ * Preserves reveal labels, values, candidate tables and image references in publisher order.
+ */
+import { parse } from 'node-html-parser'
+import { siteDay, validDay } from '../src/lib/daily.ts'
+import { savePublisherEdition } from '../src/lib/publisher-editions/local.ts'
+
+const requested = process.argv[2] ?? 'archive'
+if (requested !== 'archive' && !validDay(requested)) throw new Error('Expected archive or YYYY-MM-DD')
+const base = 'https://playplain.app'
+/** Reads a successful publisher HTML page with a bounded wait. */
+async function documentAt(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(15000) })
+  if (!response.ok) throw new Error('Plain returned HTTP ' + response.status)
+  return parse(await response.text())
+}
+const index = await documentAt(base + '/archive')
+const paths = [
+  ...new Set(
+    index
+      .querySelectorAll('a')
+      .map((a) => a.getAttribute('href'))
+      .filter((p) => /^\/archive\/\d+$/.test(p)),
+  ),
+]
+let count = 0
+for (const path of paths) {
+  const editionId = Number(path.split('/').pop())
+  const date = new Date(Date.parse('2026-10-18') + (editionId - 1) * 86400000).toISOString().slice(0, 10)
+  if (date > siteDay() || (requested !== 'archive' && requested !== date)) continue
+  const sourceUrl = base + path
+  const doc = await documentAt(sourceUrl)
+  const title = doc.querySelector('title')?.text
+  const label = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date))
+  if (!title?.includes('Plain #' + editionId + ' answers (' + label + ')'))
+    throw new Error('Unexpected Plain edition ' + date)
+  const rounds = doc.querySelectorAll('article').map((el, i) => {
+    const prompt = el.querySelector('h2')?.text.trim()
+    if (!prompt || !el.text.includes('Round ' + (i + 1))) throw new Error('Unexpected Plain round')
+    return {
+      prompt,
+      reveal: el.structuredText,
+      images: el.querySelectorAll('img').map((img) => ({
+        src: img.getAttribute('src'),
+        alt: img.getAttribute('alt'),
+      })),
+    }
+  })
+  if (rounds.length !== 7) throw new Error('Incomplete Plain edition ' + date)
+  await savePublisherEdition('plain', date, {
+    format: 'publisher-edition/v1',
+    game: 'plain',
+    sourceDate: date,
+    editionId,
+    sourceUrl,
+    payload: { rounds },
+  })
+  count++
+}
+if (!count) throw new Error('No published Plain archive edition for ' + requested)
+console.log('Archived', count, 'Plain editions')
