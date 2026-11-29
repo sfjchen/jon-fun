@@ -36,17 +36,19 @@ export default function NamePrompt() {
         if (draft.trim()) setPlayer({ name: draft.trim(), group: PUBLIC_GROUP })
       }}
     >
-      <p className="mr-auto">Add your name to save scores and play with friends. You are a guest until then.</p>
+      <p className="mr-auto max-sm:hidden">
+        Add your name to save scores and play with friends. You are a guest until then.
+      </p>
       <input
         aria-label="Name to play as"
         autoComplete="nickname"
         autoCapitalize="words"
         maxLength={24}
         required
-        placeholder="Your name"
+        placeholder="Add your name"
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
-        className="w-36 min-w-0 rounded border border-[var(--ink-border)] bg-[var(--ink-bg)] px-2 py-1.5"
+        className="w-36 min-w-0 rounded border border-[var(--ink-border)] bg-[var(--ink-bg)] px-2 py-1.5 max-sm:flex-1"
       />
       <button type="submit" className="min-h-9 rounded border border-[var(--ink-border)] px-3 font-semibold">
         Save name

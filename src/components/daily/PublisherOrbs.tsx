@@ -580,8 +580,12 @@ function LoadEdition({ day, color }: { day: string; color: OrbColor | undefined 
     return (
       <div className={panel + ' space-y-2'}>
         <p role="status">
-          Today’s Orbs is not out yet. The publisher releases it around{' '}
-          {at.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.
+          Resets at{' '}
+          {at
+            .toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+            .replace(':00', '')
+            .replace(' ', '')
+            .toLowerCase()}
         </p>
         <Link
           href={'/games/orbs?d=' + shiftDay(day, -1)}

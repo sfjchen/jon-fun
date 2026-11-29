@@ -631,17 +631,6 @@ export default function SpellingBee() {
         >
           Hints
         </button>
-        {!isPractice && date > NYT_FIRST_DAY.bee && (
-          <button
-            className={action}
-            title="Yesterday's answers"
-            aria-label="Yesterday"
-            onClick={() => setModal('yesterday')}
-          >
-            <span className="sm:hidden">Yest.</span>
-            <span className="max-sm:hidden">Yesterday</span>
-          </button>
-        )}
         <button className={action} title="Your stats and share" onClick={() => setModal('stats')}>
           Stats
         </button>
@@ -842,6 +831,16 @@ export default function SpellingBee() {
             >
               {revealed && <p className="mb-3 text-sm">Answers revealed · this puzzle is finished.</p>}
               {revealed ? <WordList words={pz.answers} found={new Set(found)} /> : <WordList words={sorted} />}
+              {!isPractice && date > NYT_FIRST_DAY.bee && (
+                // The ‹ arrow already opens yesterday's hive, so its answers are a quiet link here, not a header button.
+                <button
+                  className="mt-2 min-h-9 text-sm underline"
+                  style={{ color: 'var(--ink-muted)' }}
+                  onClick={() => setModal('yesterday')}
+                >
+                  Yesterday’s answers
+                </button>
+              )}
               {(isPractice || date < now) && !revealed && found.length < pz.answers.length && (
                 // Giving up sits apart from the word list as faint text and needs a 2nd confirming tap, so it is
                 // hard to hit by accident or by a passing temptation.
