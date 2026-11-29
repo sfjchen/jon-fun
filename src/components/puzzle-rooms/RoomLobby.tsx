@@ -4,12 +4,22 @@ import Link from 'next/link'
 import { useEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react'
 import { action as button } from '@/components/daily/DayNav'
 import { getPlayer, PUBLIC_GROUP } from '@/lib/results'
+import { peerColor, usePresence, type Peer } from '@/lib/presence'
 import { supabase } from '@/lib/supabase'
 import { useDeviceName } from '@/lib/use-device-name'
 import { roomPath, roomTopic, validRoomId, type Room, type RoomEdit, type RoomGame } from '@/lib/puzzle-rooms/types'
 
 type Session = { seat: string; seq: number; batch: RoomEdit[]; queued: RoomEdit[] }
-export type RoomBoardProps = { room: Room; seat: string; edit: (edit: RoomEdit) => void; controls: ReactNode }
+export type RoomBoardProps = {
+  room: Room
+  seat: string
+  edit: (edit: RoomEdit) => void
+  controls: ReactNode
+  /** The other players with this grid open now, and the square each one is on. */
+  peers: Peer<{ cell: number | null }>[]
+  /** Reports the square this player is on. */
+  onCell: (cell: number) => void
+}
 type Props = {
   game: RoomGame
   day: string
@@ -111,6 +121,13 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
   const version = useRef(-1)
   const wake = useRef<(() => void) | null>(null)
   const lookup = validRoomId(id)
+  // Shows who else has this grid open and where they are. It starts once this browser has a seat in the room.
+  const [cell, setCell] = useState<number | null>(null)
+  const { peers } = usePresence(
+    room && session ? `presence:${roomTopic(room.id)}` : null,
+    { key: session?.seat ?? '', name: name.trim() || 'Guest' },
+    { cell },
+  )
 
   const accept = (next: Room) => {
     if (next.version <= version.current) return
@@ -364,6 +381,7 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
       </div>
     )
 
+  const here = new Set(peers.map((peer) => peer.name))
   const controls = (
     <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--ink-border)] pb-3 text-sm">
       <span className="font-semibold">Shared grid</span>
@@ -393,7 +411,21 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
         </Link>
       </div>
       <p className="w-full break-words text-[var(--ink-muted)]">
-        Words filled: {room.players.map((player) => `${player.name} ${player.words}`).join(' · ')}
+        Words filled:{' '}
+        {room.players.map((player, i) => (
+          <span key={i} className="whitespace-nowrap">
+            {i > 0 && ' · '}
+            {here.has(player.name) && (
+              // A small dot marks a player who has the grid open right now.
+              <span
+                title={player.name + ' is here now'}
+                className="mr-1 inline-block size-1.5 rounded-full align-middle"
+                style={{ background: peerColor(player.name) }}
+              />
+            )}
+            {player.name} {player.words}
+          </span>
+        ))}
       </p>
       {writeError && (
         <p role="alert" className="w-full text-red-700">
@@ -402,5 +434,14 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
       )}
     </div>
   )
-  return <Board room={sharedProgress(room, pending)} seat={session.seat} edit={edit} controls={controls} />
+  return (
+    <Board
+      room={sharedProgress(room, pending)}
+      seat={session.seat}
+      edit={edit}
+      controls={controls}
+      peers={peers}
+      onCell={setCell}
+    />
+  )
 }

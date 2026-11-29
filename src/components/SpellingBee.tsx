@@ -19,6 +19,7 @@ import {
   onLiveRefresh,
 } from '@/lib/results'
 import { useDeviceName } from '@/lib/use-device-name'
+import { usePresence } from '@/lib/presence'
 import { NYT_FIRST_DAY, playableDay, shiftDay, siteDay, validDay } from '@/lib/daily'
 import { usePlayDay } from '@/lib/play-day'
 import { useDailyPuzzle } from '@/lib/use-daily-puzzle'
@@ -459,6 +460,26 @@ export default function SpellingBee() {
     )
   }, [])
 
+  // Shows who else has today's hive open, and takes in a word the moment one of them finds it.
+  const [tab] = useState(() => crypto.randomUUID())
+  const { peers, note } = usePresence<object, { word: string }>(
+    together && pz && key ? `presence:bee:${getPlayer()?.group ?? PUBLIC_GROUP}:${date}` : null,
+    { key: tab, name: name.trim() || 'Guest' },
+    {},
+    ({ name: who, word }) => {
+      if (!pz || !key || !pz.answers.includes(word)) return
+      const f = loadFound(key)
+      if (f.includes(word)) return
+      const nf = [...f, word]
+      try {
+        localStorage.setItem(`sb:${key}`, JSON.stringify(nf))
+      } catch {}
+      setFound(nf)
+      flash(`${who} found ${word[0]!.toUpperCase()}${word.slice(1)}`, true)
+    },
+  )
+  const here = [...new Set(peers.map((p) => p.name))].filter((n) => n !== (name.trim() || 'Guest'))
+
   const n = found.length
   useEffect(() => {
     // The found list holds the whole board's words, so a result is saved only once this player has added a word.
@@ -518,7 +539,8 @@ export default function SpellingBee() {
       localStorage.setItem(`sb:mine:${key}`, '1')
     } catch {}
     flash(nr === RANKS.length - 1 ? 'Queen Bee! 👑' : praise(entry), true, score(entry))
-  }, [pz, key, entry, found, busy, flash, isPractice, date, revealed])
+    if (!isPractice) note({ word: entry })
+  }, [pz, key, entry, found, busy, flash, isPractice, date, revealed, note])
 
   const type = useCallback(
     (c: string) => {
@@ -787,6 +809,7 @@ export default function SpellingBee() {
                   `${crowd.players} player${crowd.players === 1 ? '' : 's'} ` +
                     `${date !== now ? 'on this puzzle' : 'today'}` +
                     (crowd.genius ? ` (${crowd.genius} Genius)` : ''),
+                here.length > 0 && `${here.join(', ')} here now`,
               ]
                 .filter(Boolean)
                 .join(' · ')}

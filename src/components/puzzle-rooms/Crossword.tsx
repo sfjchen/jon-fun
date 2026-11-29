@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { peerColor } from '@/lib/presence'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { action, Info } from '@/components/daily/DayNav'
@@ -73,7 +74,7 @@ export default function Crossword({ firstFullDay }: { firstFullDay: string }) {
   )
 }
 
-function SharedCrossword({ room, seat, edit, controls }: RoomBoardProps) {
+function SharedCrossword({ room, seat, edit, controls, peers, onCell }: RoomBoardProps) {
   const { id, solved, puzzle } = room
   const day = puzzle.board.date
   const daily = puzzle.game === 'crossword' && puzzle.board.title !== MINI_TITLE
@@ -85,7 +86,14 @@ function SharedCrossword({ room, seat, edit, controls }: RoomBoardProps) {
   return (
     <>
       {controls}
-      <CrosswordGrid puzzle={room.puzzle.board} entries={room.entries} solved={room.solved} edit={edit} />
+      <CrosswordGrid
+        puzzle={room.puzzle.board}
+        entries={room.entries}
+        solved={room.solved}
+        edit={edit}
+        peers={peers}
+        onCell={onCell}
+      />
     </>
   )
 }
@@ -97,12 +105,14 @@ function CrosswordGrid({
   entries,
   solved,
   edit,
+  peers,
+  onCell,
 }: {
   puzzle: CrosswordBoard
   entries: Record<number, string>
   solved: boolean
   edit: (edit: RoomEdit) => void
-}) {
+} & Pick<RoomBoardProps, 'peers' | 'onCell'>) {
   const { width, height, clues, blocks } = puzzle
   const [active, setActive] = useState(() => blocks.indexOf(false))
   const [direction, setDirection] = useState<CrosswordClue['direction']>('Across')
@@ -114,6 +124,9 @@ function CrosswordGrid({
   const selected = crossing.find((clue) => clue.direction === direction) ?? crossing[0]
   const highlighted = new Set(selected?.cells)
   const filled = Object.keys(entries).length
+  useEffect(() => onCell(active), [onCell, active])
+  // The square each other player is on, for a thin outline in their colour with their initial.
+  const others = new Map(peers.flatMap((peer) => (peer.cell === null ? [] : [[peer.cell, peer.name] as const])))
   const total = blocks.filter((block) => !block).length
 
   // Keeps the selected clue in view in the clue list, where the list scrolls on its own (wide screens). On a phone
@@ -283,6 +296,24 @@ function CrosswordGrid({
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-[12%] rounded-full border border-[#536777]"
                     />
+                  )}
+                  {others.has(cell) && (
+                    <span
+                      aria-hidden="true"
+                      title={others.get(cell)}
+                      className="pointer-events-none absolute inset-0 z-10 flex items-start justify-end"
+                      style={{ boxShadow: `inset 0 0 0 2px ${peerColor(others.get(cell)!)}` }}
+                    >
+                      <span
+                        className="rounded-bl px-[3px] leading-tight font-semibold text-white"
+                        style={{
+                          background: peerColor(others.get(cell)!),
+                          fontSize: `clamp(6px, ${30 / width}cqw, 10px)`,
+                        }}
+                      >
+                        {others.get(cell)![0]!.toUpperCase()}
+                      </span>
+                    </span>
                   )}
                   {numbers.has(cell) && (
                     <span
