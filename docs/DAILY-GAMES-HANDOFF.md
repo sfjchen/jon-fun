@@ -191,3 +191,27 @@ The full-size collaborative crossword uses the NYT dated endpoint starting Novem
 - 2026-11-29 02:04 Antigravity run - merged: the Who's More Famous player (`src/app/games/famous/play.tsx`). Claude registered it as the `famous` game on the Beta shelf (5 games now), with its page, saved run, keys and how-to. Open for Codex or Antigravity: topic images are site-relative paths (`/img/japan.png`) and fall back to an initial, and a day has no sheet until the capture job runs (07:14, 08:14, 10:14 UTC), so the page shows an error until then. Every other Antigravity job waits on a Codex data module.
 - Shelf tiles - every tile ends in the same circle mark, with a score or word count beside it. An unscored link (`SHELF_LINKS`) fills its circle once opened that day (`LINK_OPENED`).
 - Checks never save results under a real name. On 2026-11-29 another Claude session played 6 games as Jon in the browser pane, and those rows were deleted and their synced runs reset (backup in `~/dev/logs/sfjc-wipes/`). The rule is in `CLAUDE.md` under Test.
+
+## Work cycles
+
+`~/dev/scripts/sfjc-cycle <name>` runs 1 cycle: a data stage (Codex, or Antigravity by itself when Codex's limit is hit), then a player stage (Antigravity), each in a worktree with no network. Claude then reviews the diff, merges, registers finished games on the Beta shelf, tests, deploys and updates this section. A cycle refuses to start while an earlier cycle's worktree `~/dev/jon-fun-cx-cycle-*` is unreviewed.
+
+Scheduled on 2026-11-29: cycles at 07:00 and 12:30 that day (Codex's 5-hour window resets 06:52, and its weekly limit was 98% used, so these run mostly on Antigravity), and 13:50 on 2026-12-01 (Codex's weekly limit resets 13:39).
+
+### Data jobs (offline, from the `publisher-archive` branch)
+
+Each job is a dated loader in `src/lib/daily/<game>.ts`, a pure scoring function in `src/lib/<game>.ts`, a server check in `src/lib/daily/verify.ts` shaped like `famous`, a fixture in `tests/fixtures/publisher/` and unit tests. Model it on Who's More Famous (`src/lib/famous.ts`, `src/lib/daily/famous.ts`, `tests/famous.test.ts`).
+
+1. Fermi - 125 archived editions with questions and answers.
+2. Who's More Famous - resolve the sheet's site-relative image paths, and return a clear "not released yet" error for a day with no sheet.
+3. Worldle - 1 archived edition (the daily capture adds more).
+4. Travle - 1 archived edition.
+5. MapTap - 1 archived edition.
+
+### Player jobs (Antigravity)
+
+For each game above that has its loader and server check and no `src/app/games/<game>/play.tsx`, build the player, modelled on `src/app/games/famous/play.tsx`: Fermi, Worldle, Travle, MapTap, in that order.
+
+### Not in a cycle (needs the network, so a Codex session the owner starts)
+
+Noillirk (answer key and crowd counts), Daily Roll (scoring formula, live rarity), Plain (closeness formula), Kabloom and Headcount past days, Bandle, Contexto, Perceptle, Poople.
