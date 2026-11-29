@@ -162,14 +162,17 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
             )}
           </div>
 
-          <MapPicker
-            pin={activePin ? { lat: activePin.lat, lon: activePin.lng } : null}
-            onChange={(pin) => {
-              if (!revealed) setDraftPin({ lat: pin.lat, lng: pin.lon })
-            }}
-            target={revealed ? { lat: city.lat, lon: city.lng } : undefined}
-            hidePlaces
-          />
+          {/* The shared map fills its frame, so the frame sets the height. */}
+          <div className="anthro-map h-[310px] overflow-hidden rounded-lg border border-[var(--ink-border)] sm:h-[420px]">
+            <MapPicker
+              pin={activePin ? { lat: activePin.lat, lon: activePin.lng } : null}
+              onChange={(pin) => {
+                if (!revealed) setDraftPin({ lat: pin.lat, lng: pin.lon })
+              }}
+              target={revealed ? { lat: city.lat, lon: city.lng } : undefined}
+              hidePlaces
+            />
+          </div>
 
           {!revealed ? (
             <div className="flex justify-center pt-1">

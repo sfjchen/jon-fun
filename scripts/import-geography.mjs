@@ -58,6 +58,8 @@ switch (game) {
       )
         payload[expr.left.text] = literal(expr.right)
     }
+    // An edition file with no read order plays its cities in the order listed.
+    payload.readOrder ??= payload.cities?.map((city) => city.id)
     if (
       payload.readOrder?.length !== 5 ||
       new Set(payload.readOrder).size !== 5 ||

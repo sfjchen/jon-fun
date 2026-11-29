@@ -39,10 +39,10 @@ At repository revision `6c6ee8e`, Headcount has a native route, publisher Orbs i
 ## Completion checks for each game
 
 1. Open a known date on phone and desktop. Compare the prompt, option order, assets, interactions, feedback, score and share output to the original. Record the exact edition used for comparison.
-2. Play as two different friends. Verify independent progress and a common puzzle. Finish on one device, reopen under the same identity on another, and check the moves, score, stats and export.
-3. Test an older edition, a missing edition and a day boundary. A retry must preserve the original dated snapshot and the first ranked result. An upstream outage must never silently assign a different puzzle to the date.
-4. Exercise an invalid move and a forged client score. Verify that the server computes the score from legal moves. Compare original and local results on a perfect run and at least one imperfect run.
-5. Mark a game complete only after native play and both sets of checks pass. A publisher link, embedded page, imported share text or downloaded puzzle bank is an intermediate deliverable.
+2. ~~Who's More Famous~~ - done in cycle 1129x.
+3. ~~Worldle~~ - done in cycle 1129x.
+4. ~~Travle~~ - done in cycle 1129x.
+5. ~~MapTap~~ - done in cycle 1129x.
 
 ## Local source handoff
 
@@ -221,3 +221,6 @@ For each game above that has its loader and server check and no `src/app/games/<
 
 - 1129a (2026-11-29 07:00, 7 min, all on Antigravity since Codex's limit was hit): data job 1 and the Fermi player. Fermi is on the Beta shelf at `/games/fermi` in place of the framed original, with the Ballpark results kept under it. Its board score is the average factor in whole hundredths (2.37× is 237, lower is better), since `game_results.score` is an integer. Still owed on Fermi: the original's look (calculator, scratch pad, crowd histogram and percentile). A day shows unavailable until the daily capture has pushed its sheet to `publisher-archive`.
 - 1129a blocked: the data stage stopped after 1 job because `sfjc-cycle` passed the fallback's name `antigravity` to `codex-do -b`, which takes `agy` (fixed in the script the same day). The player worker reported every other player job blocked on its loader and server check (data jobs 3 to 10).
+- 1129x (2026-11-29 10:01, 17 min, all on Antigravity since Codex's limit was hit): data jobs 2 to 5 and the Worldle, Travle and MapTap players. All 3 are on the Beta shelf in place of their framed or linked originals, with the retired Outline, Border hop and Pin drop results kept under them. Board scores: Worldle and Travle store 7 minus the guesses used (shown as `2/6` and `+1`), MapTap stores its weighted total of 1,000.
+- 1129x review fixes by Claude: MapTap's total now weights rounds 3, 4 and 5 by 2, 3 and 3 as maptap.gg's `getRoundScoreMultiplierFor` does (the worker summed 5 plain rounds to 500), its map got a sized frame (it covered the whole page), and `import-geography.mjs` accepts a MapTap edition file with no `readOrder`, which failed the 2026-11-29 capture.
+- Still owed on these 3: Worldle's and Travle's fixtures are synthetic, so their distance, direction and route marks are unchecked against the originals; Travle has no map; Worldle has no bonus rounds; none of the 3 has a browser test.

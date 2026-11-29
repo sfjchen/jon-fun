@@ -6,23 +6,23 @@ Native players keep moves on sfjc.dev. Embedded players run on the publisher’s
 
 Daily is the main shelf (`DAILY_IDS`: Connections, Wordle, Mini, Krillion, Anthropeum, Spelling Bee, Crossword), plus Noillirk as an unscored tile (`SHELF_LINKS`) until it has a verified score. Beta (`BETA_IDS`) is every game still being built. The Beta shelf is opened by the Beta button beside Daily or the drawer's Beta tab, with its own boards at `/leaderboards?shelf=beta`.
 
-| Game (id)            | Source                            | First day  | Score                       | Ranks by                | Shared with the board |
-| -------------------- | --------------------------------- | ---------- | --------------------------- | ----------------------- | --------------------- |
-| Connections          | NYT, exact date                   | 2023-06-12 | groups of 4                 | solve time, then groups | no                    |
-| Wordle (`fivefold`)  | NYT, exact date                   | 2021-06-19 | guesses of 6                | fewest guesses          | no                    |
-| Mini                 | NYT, exact date                   | 2014-08-21 | solve time                  | lowest unassisted time  | no                    |
-| Spelling Bee (`bee`) | NYT, exact date                   | 2018-05-06 | points                      | most points             | found words           |
-| Crossword            | NYT dated daily since 2026-11-29  | 2026-11-20 | solved, words               | shared solve            | the whole grid        |
-| Kabloom              | kabloom.io, local dated export    | 2026-11-01 | rounds of 7                 | most rounds             | no                    |
-| Headcount            | headcountgame.com, dated party    | 2026-11-26 | of 100                      | most points             | no                    |
-| Chainle              | chainle.io, dated edition         | 2026-08-20 | of 5,000                    | most points             | no                    |
-| Orbs                 | dailyorbs.com, dated edition      | 2026-11-26 | of 12 orbs                  | most orbs               | no                    |
-| Krillion             | the original's same-date prompts  | 2026-11-01 | of 700                      | most points             | no                    |
-| Anthropeum           | the original's artifacts, per day | 2026-11-01 | of 100,000                  | most points             | no                    |
-| Worldle              | worldle.teuteuf.fr                | 2026-11-28 | publisher guesses           | publisher               | no                    |
-| Travle               | travle.earth                      | 2026-11-28 | publisher guesses and hints | publisher               | no                    |
-| MapTap               | maptap.gg                         | 2026-11-28 | publisher points            | publisher               | no                    |
-| Fermi                | fermi.gg, dated edition           | 2026-07-27 | average error factor        | lowest factor           | no                    |
+| Game (id)            | Source                            | First day  | Score                    | Ranks by                | Shared with the board |
+| -------------------- | --------------------------------- | ---------- | ------------------------ | ----------------------- | --------------------- |
+| Connections          | NYT, exact date                   | 2023-06-12 | groups of 4              | solve time, then groups | no                    |
+| Wordle (`fivefold`)  | NYT, exact date                   | 2021-06-19 | guesses of 6             | fewest guesses          | no                    |
+| Mini                 | NYT, exact date                   | 2014-08-21 | solve time               | lowest unassisted time  | no                    |
+| Spelling Bee (`bee`) | NYT, exact date                   | 2018-05-06 | points                   | most points             | found words           |
+| Crossword            | NYT dated daily since 2026-11-29  | 2026-11-20 | solved, words            | shared solve            | the whole grid        |
+| Kabloom              | kabloom.io, local dated export    | 2026-11-01 | rounds of 7              | most rounds             | no                    |
+| Headcount            | headcountgame.com, dated party    | 2026-11-26 | of 100                   | most points             | no                    |
+| Chainle              | chainle.io, dated edition         | 2026-08-20 | of 5,000                 | most points             | no                    |
+| Orbs                 | dailyorbs.com, dated edition      | 2026-11-26 | of 12 orbs               | most orbs               | no                    |
+| Krillion             | the original's same-date prompts  | 2026-11-01 | of 700                   | most points             | no                    |
+| Anthropeum           | the original's artifacts, per day | 2026-11-01 | of 100,000               | most points             | no                    |
+| Worldle              | worldle.teuteuf.fr, dated edition | 2026-11-28 | guesses to solve         | fewest guesses          | no                    |
+| Travle               | travle.earth, dated edition       | 2026-11-28 | extra guesses            | fewest extra guesses    | no                    |
+| MapTap               | maptap.gg, dated edition          | 2026-11-28 | weighted points of 1,000 | most points             | no                    |
+| Fermi                | fermi.gg, dated edition           | 2026-07-27 | average error factor     | lowest factor           | no                    |
 
 The full-size Crossword switches to the NYT daily on November 29 to preserve open rooms on November 28. Also here but off the boards - a daily SET (`/games/set`), and practice rounds from the sfjc.dev Orbs bank (`/games/orbs/archive`).
 
