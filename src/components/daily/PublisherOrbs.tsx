@@ -292,7 +292,9 @@ function Sorting({ puzzle, run, over, check, note }: Play<'categorization'> & { 
   const picked = new Map((puzzle.original ? (run.wrong ?? []) : []).map(([id, category]) => [id, category]))
   const remaining = puzzle.items.filter((item) => !run.correct.includes(item.id) && !picked.has(item.id))
   const item = remaining.find((item) => item.id === selected)
-  const named = (category: string) => ((puzzle.categoryIcons?.[category] ?? '') + ' ' + category).trim()
+  // An answered item names its category with the category's icon, unless the icon is a picture.
+  const named = (category: string) =>
+    ((puzzle.categoryIcons?.[category] ?? '').replace(/.*\{\{img:.*/s, '') + ' ' + category).trim()
   const shown = puzzle.items.filter((item) => over || !remaining.includes(item))
   return (
     <>
