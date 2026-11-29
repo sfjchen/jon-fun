@@ -20,7 +20,7 @@ export default function Page() {
     <div className="mx-auto max-w-3xl space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="font-lora text-2xl font-bold">Chainle Archive</h1>
-        <Link className="text-sm font-medium underline" href="/games/chainle">
+        <Link className="flex min-h-9 items-center text-sm font-medium underline" href="/games/chainle">
           Play today
         </Link>
       </div>
@@ -30,12 +30,12 @@ export default function Page() {
           open={i === 0}
           className="rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-3"
         >
-          <summary className="cursor-pointer font-semibold">{monthFormat.format(new Date(month + '-01'))}</summary>
+          <summary className="flex min-h-9 cursor-pointer items-center font-semibold">{monthFormat.format(new Date(month + '-01'))}</summary>
           <ul className="mt-2 grid gap-2 sm:grid-cols-3">
             {days.map((day) => (
               <li key={day}>
                 <Link
-                  className="block rounded-lg border border-[var(--ink-border)] p-2 text-sm underline"
+                  className="flex min-h-10 items-center rounded-lg border border-[var(--ink-border)] px-3 text-sm underline"
                   href={'/games/chainle?d=' + day}
                   prefetch={false}
                 >

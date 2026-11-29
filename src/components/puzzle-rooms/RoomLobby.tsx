@@ -30,7 +30,6 @@ type Props = {
   board: ComponentType<RoomBoardProps>
 }
 
-const entryClass = 'rounded-md border border-[var(--ink-border)] bg-[var(--ink-bg)] px-3 py-2'
 const keyFor = (id: string) => `puzzle-room:v1:${id}`
 const defaultSession = (): Session => ({ seat: crypto.randomUUID(), seq: 0, batch: [], queued: [] })
 
@@ -107,7 +106,7 @@ export default function RoomLobby(props: Props) {
 }
 
 function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
-  const [name, setName] = useDeviceName()
+  const [name] = useDeviceName()
   const [session, setSession] = useState(() => readSession(id))
   const [room, setRoom] = useState<Room | null>(null)
   const [status, setStatus] = useState<'connecting' | 'live' | 'polling'>('connecting')
@@ -344,7 +343,7 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
           <p role={error ? 'alert' : 'status'}>{error || 'Loading room…'}</p>
         ) : (
           <form
-            className="flex flex-wrap items-end gap-3"
+            className="flex flex-wrap items-center gap-3"
             onSubmit={(event) => {
               event.preventDefault()
               void enter()
@@ -357,18 +356,11 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
                 {room.solved && ' · solved'}
               </p>
             )}
-            <label className="grid gap-1 text-sm">
-              Your name
-              <input
-                className={entryClass}
-                autoComplete="nickname"
-                placeholder="Guest"
-                maxLength={32}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </label>
-            <button className={`${button} min-h-10`} disabled={joining || (!day && !id)} type="submit">
+            <button
+              className="min-h-10 rounded-md bg-[var(--ink-text)] px-4 text-sm font-semibold text-[var(--ink-bg)] disabled:opacity-50"
+              disabled={joining || (!day && !id)}
+              type="submit"
+            >
               {joining ? 'Connecting…' : id ? 'Join shared grid' : 'Open shared grid'}
             </button>
             {error && (
