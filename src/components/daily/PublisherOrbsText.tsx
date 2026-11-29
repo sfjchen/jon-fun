@@ -76,13 +76,14 @@ function Detail({ kind, parts }: { kind: string; parts: string[] }) {
 
 function marker(token: string): ReactNode {
   if (token === 'row-break') return <br />
+  if (token === 'input') return <span aria-label="blank">____</span>
   const prefix = token.indexOf(':')
   const kind = token.slice(0, prefix)
   const data = token.slice(prefix + 1)
   const parts = data.split('|')
   const [first, second, third, fourth] = parts
 
-  if (kind === 'dim') return <span className="text-sm opacity-75">{data}</span>
+  if (kind === 'dim') return <span className="text-sm opacity-75">{first}</span>
   if (kind === 'blank') return <span aria-label="blank">____</span>
   if (kind === 'flag-detail' || kind === 'coat-detail') return <Detail kind={kind} parts={parts} />
   if (kind === 'swatch' && first && /^#?[0-9a-f]{6}$/i.test(first ?? '')) {
@@ -146,7 +147,7 @@ function marker(token: string): ReactNode {
   return token
 }
 
-const inlineToken = /(\{\{[^{}]+\}\}|\[[^\]\n]+\]\(https:\/\/[^)\s]+\)|\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g
+const inlineToken = /(\{\{[^{}]+\}\}|\[[^\]\n]+\]\(https:\/\/[^)\s]+\)|\*\*[^*\n]+\*\*|\*[^*\n]+\*|~~[^~\n]+~~)/g
 
 /** Renders publisher clues as text and known media, with no embedded HTML or inline publisher CSS. */
 export default function PublisherOrbsText({ text }: { text: string }) {
@@ -156,6 +157,12 @@ export default function PublisherOrbsText({ text }: { text: string }) {
         if (part.startsWith('{{') && part.endsWith('}}')) return <span key={index}>{marker(part.slice(2, -2))}</span>
         if (part.startsWith('**') && part.endsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>
         if (part.startsWith('*') && part.endsWith('*')) return <em key={index}>{part.slice(1, -1)}</em>
+        if (part.startsWith('~~') && part.endsWith('~~'))
+          return (
+            <s key={index}>
+              <PublisherOrbsText text={part.slice(2, -2)} />
+            </s>
+          )
         const link = part.match(/^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/)
         if (link)
           return (

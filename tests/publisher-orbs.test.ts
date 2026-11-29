@@ -5,7 +5,14 @@ import { test } from 'node:test'
 import { publisherOrbsDate, publisherOrbsForDay } from '../src/lib/daily/publisher-orbs'
 import { VERIFIERS } from '../src/lib/daily/verify'
 import { publisherOrbsPlayable } from '../src/lib/daily/publisher-orbs-play'
-import { findOrbsAnswer, orbsDone, replayOrbs, type PublisherPuzzle } from '../src/lib/publisher-orbs'
+import {
+  findOrbsAnswer,
+  orbsDone,
+  orbsSize,
+  orbsTyped,
+  replayOrbs,
+  type PublisherPuzzle,
+} from '../src/lib/publisher-orbs'
 import { supabaseAdmin } from '../src/lib/supabase'
 
 test('the publisher archive accepts only real, published-range dates', () => {
@@ -204,6 +211,62 @@ test('written answers are judged like the original: pools, blocked names, parts 
   assert.ok(old.green.type === 'open-ended' && !old.green.matching && old.blue.type === 'themed' && !old.blue.pools)
   assert.deepEqual(replayOrbs(old.green, [['USA'], ['Nigeira'], ['zambia']])?.misses, 2)
   assert.deepEqual(replayOrbs(green, [['USA'], ['Nigeira'], ['zambia']])?.misses, 0)
+})
+
+test('a clue with several answers wants each of them, and an input mask refuses a guess for free', () => {
+  const several = {
+    ...base,
+    type: 'themed',
+    title: 'Several',
+    context: 'general',
+    starThresholds: [1, 2, 4],
+    inputMask: { allow: 'letters' },
+    clues: [
+      { id: 'r', hint: 'Ends with **R**', answers: ['Niger', 'Qatar', 'Ecuador'] },
+      { id: 'v', hint: 'Nose: {{input}} Gift giver: {{input}}', answers: ['Snout', 'Santa'], neutralAnswers: ['SNT'] },
+      {
+        id: 'x',
+        hint: 'Levy',
+        answers: ['Tax'],
+        inputMask: { pattern: '^[A-Z]{3}$', maxLength: 3, hint: 'Enter exactly 3 letters.' },
+      },
+    ],
+  }
+  const { blue } = publisherOrbsPlayable({ ...fixture, blue: several }, '2026-11-30')
+  assert.ok(blue.type === 'themed')
+  assert.equal(orbsSize(blue), 6)
+  // Each answer of a clue scores on its own, the same answer again is free, and the mask drops the digit as typed.
+  const each = replayOrbs(blue, [
+    ['r', 'qatar'],
+    ['r', 'Qatar'],
+    ['r', 'niger1'],
+    ['r', 'Peru'],
+  ])
+  assert.deepEqual([each?.correct, each?.misses], [['r::1', 'r::0'], 1])
+  // A blank takes only its own answer, so the other blank's answer there is a miss.
+  const blanks = replayOrbs(blue, [
+    ['v', 'Santa', '0'],
+    ['v', 'Santa', '1'],
+    ['v', 'snt', '0'],
+    ['v', 'snout', '0'],
+  ])
+  assert.deepEqual([blanks?.correct, blanks?.misses, blanks?.neutral], [['v::1', 'v::0'], 1, [['v', 'SNT']]])
+  assert.equal(replayOrbs(blue, [['v', 'Snout']]), null)
+  assert.equal(replayOrbs(blue, [...blanks!.moves!, ['v', 'Santa', '1']]), null)
+  // A guess the pattern refuses changes nothing. The clue's mask sits on the puzzle's: letters only, cut at 3.
+  const masked = replayOrbs(blue, [
+    ['x', 'ta'],
+    ['x', 't4axes'],
+  ])
+  assert.deepEqual([masked?.correct, masked?.misses, masked?.moves?.length], [['x'], 0, 1])
+  assert.equal(orbsTyped('t4axes', blue, blue.clues[2]), 'tax')
+  // The 4 days ranked before 2026-11-30 close a clue on its first answer and read no mask.
+  const old = publisherOrbsPlayable({ ...fixture, blue: several }, '2026-11-29').blue
+  const closed = replayOrbs(old, [
+    ['r', 'Qatar'],
+    ['x', 'ta'],
+  ])
+  assert.deepEqual([orbsSize(old), closed?.correct, closed?.misses], [3, ['r'], 1])
 })
 
 test('the Orbs score check replays a finished publisher day and turns away unfinished or early ones', async (t) => {

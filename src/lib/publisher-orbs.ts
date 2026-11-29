@@ -7,6 +7,7 @@ import type {
   PublisherAliases,
   PublisherAnswer as Answer,
   PublisherAnswerFields,
+  PublisherMask,
   PublisherMatching,
   PublisherPuzzle,
 } from '@/lib/daily/publisher-orbs-play'
@@ -191,7 +192,8 @@ export function orbsOrbCount(puzzle: PublisherPuzzle, correct: number) {
 
 /**
  * 1 attempt in a round: a matching pair `[left, right]`, a sorted item `[item id, category]`, a clue answer
- * `[clue id, guess]`, a list guess `[guess]`, or `[]` to end a long list early.
+ * `[clue id, guess]` or `[clue id, guess, blank]` for a clue with a blank per answer, a list guess `[guess]`, or `[]`
+ * to end a long list early.
  */
 export type OrbsMove = string[]
 export type OrbsMoves = Record<OrbColor, OrbsMove[]>
@@ -209,6 +211,42 @@ export type OrbsRun = {
   wrong?: string[][]
 }
 
+type WrittenPuzzle = Exclude<PublisherPuzzle, { type: 'bijection' | 'categorization' }>
+type Clue = Extract<PublisherPuzzle, { type: 'themed' }>['clues'][number]
+
+/**
+ * Lists the ids a clue's answers score as: the clue's own id for 1 answer, and 1 id per answer for a clue that asks
+ * for several, which the days before `PUBLISHER_ORBS_MATCHING_FROM` closed on the first.
+ */
+export const orbsClueIds = (clue: Clue) =>
+  clue.pool !== undefined && clue.answers.length > 1 ? clue.answers.map((_, i) => clue.id + '::' + i) : [clue.id]
+
+/**
+ * Tells whether a clue has 1 blank per answer in its hint. Each blank takes only its own answer, so an attempt at such
+ * a clue names its blank.
+ */
+export const orbsSlotted = (clue: Clue) => orbsClueIds(clue).length > 1 && clue.hint.split('{{input}}').length > 2
+
+/**
+ * Types a guess the way the original's input does. A dictionary puzzle keeps letters and a domain lowercase letters
+ * and periods. The puzzle's input mask, with the clue's own on top, then drops the characters outside `allow` and
+ * those in `disallowChars`, sets the case and cuts at `maxLength`. The days before `PUBLISHER_ORBS_MATCHING_FROM` keep
+ * the guess as typed.
+ */
+export function orbsTyped(raw: string, puzzle: WrittenPuzzle, clue?: Clue) {
+  const matching = puzzle.type === 'themed' ? orbsListed(puzzle.pools, clue?.pool ?? '') : puzzle.matching
+  if (!matching) return raw
+  const mask: PublisherMask = { ...puzzle.inputMask, ...clue?.inputMask }
+  const allowed = orbsListed({ letters: /[^a-zA-Z]/g, digits: /\D/g, alphanumeric: /[^a-zA-Z0-9]/g }, mask.allow ?? '')
+  const banned = mask.disallowChars?.replace(/[\\\]^-]/g, '\\$&')
+  let text = matching.kind === 'dictionary' && !clue ? raw.replace(/[^a-zA-Z]/g, '') : raw
+  if (matching.kind === 'domain') text = text.toLowerCase().replace(/[^a-z.]/g, '')
+  if (allowed) text = text.replace(allowed, '')
+  if (banned) text = text.replace(new RegExp('[' + banned + ']', 'gi'), '')
+  text = mask.case === 'upper' ? text.toUpperCase() : mask.case === 'lower' ? text.toLowerCase() : text
+  return mask.maxLength === undefined ? text : text.slice(0, mask.maxLength)
+}
+
 /**
  * Counts the answers that complete a round.
  */
@@ -219,7 +257,7 @@ export function orbsSize(puzzle: PublisherPuzzle) {
     case 'categorization':
       return puzzle.items.length
     case 'themed':
-      return puzzle.clues.length
+      return puzzle.clues.reduce((total, clue) => total + orbsClueIds(clue).length, 0)
     case 'long-list':
       return Math.min(puzzle.answers.length, puzzle.starThresholds[2])
     case 'open-ended':
@@ -245,23 +283,41 @@ type Written = {
   matching: PublisherMatching
   listed: PublisherAliases | undefined
   clue: string
+  /** The 1 answer a blank of its own takes. */
+  only?: string | undefined
+  mask?: PublisherMask | undefined
   reveal?: string | undefined
   miss?: string | undefined
 }
 
 /**
- * Judges a written guess in the original's order. Free, changing nothing: an empty guess, an answer or accepted
- * non-answer already given, and a miss already made. Then an open answer scores, a listed non-answer is accepted for
- * free, and anything else is a miss. The original's input filters apply first: letters only for an open dictionary
- * puzzle, letters and periods for a domain. A clue tries its answers 1 at a time and lets a hit outrank a repeated
+ * Judges a written guess, already typed through `orbsTyped`, in the original's order. Free, changing nothing: an
+ * empty guess, a guess the input mask's pattern refuses, an answer or accepted non-answer already given, and a miss
+ * already made. Then an open answer scores, a listed non-answer is accepted for free, and anything else is a miss. A
+ * clue tries its open answers 1 at a time, or only the answer of the blank typed in, and lets a hit outrank a repeated
  * miss. An open puzzle tries the open answers together, after an answer already found.
  */
-function judgeWritten(raw: string, written: Written, run: OrbsRun): Judged {
-  const { answers, ids, matching, listed, clue } = written
-  const typed = matching.kind === 'dictionary' && !clue ? raw.replace(/[^a-zA-Z]/g, '') : raw
-  const guess = (matching.kind === 'domain' ? typed.toLowerCase().replace(/[^a-z.]/g, '') : typed).trim()
+function judgeWritten(typed: string, written: Written, run: OrbsRun): Judged {
+  const { answers, ids, matching, listed, clue, mask } = written
+  const guess = typed.trim()
   const free = (message: string): Judged => ({ id: null, message, neutral: true })
   if (!guess) return free('Type an answer.')
+  // The pattern is the publisher's, so it reads no more of a guess than the input lets a player type.
+  let fits = true
+  try {
+    fits = !mask?.pattern || new RegExp(mask.pattern, mask.flags ?? 'i').test(guess.slice(0, 200))
+  } catch {}
+  if (!fits)
+    return free(
+      mask?.hint ||
+        orbsListed(
+          { digits: 'Digits only.', letters: 'Letters only.', alphanumeric: 'Letters and digits only.' },
+          mask?.allow ?? '',
+        ) ||
+        (mask?.maxLength === undefined
+          ? 'That input isn’t accepted for this puzzle.'
+          : `Up to ${mask.maxLength} characters.`),
+    )
   const find = (list: string[]) => findOrbsAnswer(guess, list, matching, listed)
   const names = answers.map(orbsAnswerName)
   const neutral = (written.neutral ?? []).map(orbsAnswerName)
@@ -273,7 +329,7 @@ function judgeWritten(raw: string, written: Written, run: OrbsRun): Judged {
   const known = !clue && hit ? null : find(neutral)
   if (known && kept.includes(known)) return free(FOUND)
   const pending = neutral.filter((name) => !kept.includes(name))
-  const found = clue ? open.find((name) => find([name])) : find(open)
+  const found = clue ? open.find((name) => [undefined, name].includes(written.only) && find([name])) : find(open)
   const spare = found ? undefined : clue ? pending.find((name) => find([name])) : find(pending)
   const repeated = poolIndex(matching).names.get(orbsKey(guess, matching.kind))?.size ?? 0
   const shown =
@@ -323,21 +379,26 @@ export function judgeOrbs(puzzle: PublisherPuzzle, run: OrbsRun, move: OrbsMove)
       : { id: null, message: 'Try a different category.' }
   }
   if (puzzle.type === 'themed') {
-    const clue = puzzle.clues.find((entry) => entry.id === first && !correct.includes(entry.id))
-    if (!clue || second === undefined) return null
+    const clue = puzzle.clues.find((entry) => entry.id === first)
+    const ids = clue ? orbsClueIds(clue) : []
+    if (!clue || second === undefined || ids.every((id) => correct.includes(id))) return null
+    const slot = orbsSlotted(clue) && /^\d+$/.test(move[2] ?? '') ? Number(move[2]) : undefined
+    if (orbsSlotted(clue) && (slot === undefined || !ids[slot] || correct.includes(ids[slot]))) return null
     const matching = orbsListed(puzzle.pools, clue.pool ?? '')
     if (matching)
       return judgeWritten(
-        second,
+        orbsTyped(second, puzzle, clue),
         {
           answers: clue.answers,
-          ids: clue.answers.map(() => clue.id),
+          ids: clue.answers.map((_, i) => ids[i] ?? clue.id),
           neutral: clue.neutralAnswers,
           unexpected: clue.expectedWrong,
           matching,
           listed: { ...puzzle.aliases, ...clue.aliases },
           clue: clue.id,
-          reveal: clue.reveal,
+          only: slot === undefined ? undefined : orbsAnswerName(clue.answers[slot]!),
+          mask: { ...puzzle.inputMask, ...clue.inputMask },
+          reveal: ids.length > 1 ? undefined : clue.reveal,
         },
         run,
       )
@@ -349,7 +410,7 @@ export function judgeOrbs(puzzle: PublisherPuzzle, run: OrbsRun, move: OrbsMove)
   }
   if (puzzle.matching)
     return judgeWritten(
-      first,
+      orbsTyped(first, puzzle),
       {
         answers: puzzle.answers,
         ids: puzzle.answers.map((_, i) => String(i)),
@@ -358,6 +419,7 @@ export function judgeOrbs(puzzle: PublisherPuzzle, run: OrbsRun, move: OrbsMove)
         matching: puzzle.matching,
         listed: puzzle.aliases,
         clue: '',
+        mask: puzzle.inputMask,
         miss: puzzle.expectedWrongDefault,
       },
       run,
