@@ -8,8 +8,11 @@ import { publisherOrbsPlayable } from '../src/lib/daily/publisher-orbs-play'
 import {
   findOrbsAnswer,
   orbsDone,
+  orbsOrbCount,
+  orbsScored,
   orbsSize,
   orbsTyped,
+  playOrbs,
   replayOrbs,
   type PublisherPuzzle,
 } from '../src/lib/publisher-orbs'
@@ -122,12 +125,36 @@ test('a round replays its attempts into correct answers, misses and its end', ()
     ['Quartz', 'Tree'],
     ['Trout', 'Tree'],
   ])
-  assert.ok(spent && orbsDone(orange, spent))
-  assert.equal(replayOrbs(orange, [...spent.moves!, ['Maple', 'Tree']]), null)
+  assert.ok(spent && orbsScored(orange, spent) && !orbsDone(orange, spent))
+  // For fun once the lives are spent: an answer found does not score, attempts are not kept and `[]` ends the round.
+  const fun = replayOrbs(orange, [...spent.moves!, ['Maple', 'Tree'], ['Quartz', 'Tree'], []])
+  assert.deepEqual(
+    [fun?.correct, fun?.scored, fun?.misses, fun?.moves?.length, fun?.ended, orbsOrbCount(orange, fun!)],
+    [['a'], 0, 3, 3, true, 0],
+  )
+  assert.equal(replayOrbs(orange, [...spent.moves!, [], ['Maple', 'Tree']]), null)
   assert.equal(replayOrbs(green, [['missing', 'Solid']]), null)
   assert.deepEqual(replayOrbs(blue, [['w', 'santa fe de bogota']])?.correct, ['w'])
   const list = replayOrbs(purple, [['plum'], ['Apple'], ['apple'], []])
   assert.deepEqual([list?.correct, list?.misses, list?.ended], [['0'], 0, true])
+  // For fun once all 3 orbs are earned: the round is not over, and a miss costs no life.
+  const full = replayOrbs(orange, [
+    ['Maple', 'Tree'],
+    ['Quartz', 'Mineral'],
+    ['Trout', 'Fish'],
+  ])
+  assert.ok(full && orbsDone(orange, full))
+  const maxed = replayOrbs(purple, [['apple'], ['pear'], ['peach'], ['plum'], ['mango']])
+  assert.deepEqual([maxed?.correct.length, maxed?.moves?.length, orbsOrbCount(purple, maxed!)], [4, 3, 3])
+  const clues = { ...blue, starThresholds: [1, 1, 1] as [number, number, number] }
+  const more = { id: 'x', hint: 'Fruit', answers: ['Apple'] }
+  const themed = replayOrbs({ ...clues, clues: [...clues.clues, more] }, [
+    ['w', 'Bogota'],
+    ['x', 'Pear'],
+    ['x', 'Plum'],
+    ['x', 'Fig'],
+  ])
+  assert.deepEqual([themed?.correct, themed?.misses, themed?.moves?.length], [['w'], 0, 1])
   assert.equal(replayOrbs(orange, [[]]), null)
 })
 
@@ -260,6 +287,12 @@ test('a clue with several answers wants each of them, and an input mask refuses 
   ])
   assert.deepEqual([masked?.correct, masked?.misses, masked?.moves?.length], [['x'], 0, 1])
   assert.equal(orbsTyped('t4axes', blue, blue.clues[2]), 'tax')
+  // The refusal is marked, so the player keeps the guess in the input. A plain miss is not.
+  const start = { correct: [], misses: 0, moves: [] }
+  assert.deepEqual(
+    [playOrbs(blue, start, ['x', 'ta'])?.refused, playOrbs(blue, start, ['x', 'tea'])?.refused],
+    [true, undefined],
+  )
   // The 4 days ranked before 2026-11-30 close a clue on its first answer and read no mask.
   const old = publisherOrbsPlayable({ ...fixture, blue: several }, '2026-11-29').blue
   const closed = replayOrbs(old, [
@@ -303,5 +336,8 @@ test('the Orbs score check replays a finished publisher day and turns away unfin
   assert.equal(schema.safeParse({ ...moves, purple: undefined }).success, false)
   assert.deepEqual(await check(day, moves as never, {}), { score: 6, stats: { n: 6, solved: false } })
   assert.equal(await check(day, { ...moves, purple: [['pear']] } as never, {}), 'Invalid or unfinished Orbs run')
+  // A round at 3 orbs is final without its last answer, and an answer found after the lives ran out adds nothing.
+  const late = { ...moves, orange: [...moves.orange, ['Trout', 'Fish']], purple: [['pear'], ['mango'], ['apple']] }
+  assert.deepEqual(await check(day, late as never, {}), { score: 7, stats: { n: 7, solved: false } })
   assert.match((await check('2026-11-25', moves as never, {})) as string, /ranks the publisher/)
 })

@@ -104,6 +104,8 @@ const puzzleSchema = z.discriminatedUnion('type', [
     neutralAnswers: answers.optional(),
     expectedWrong: answers.optional(),
     expectedWrongDefault: optionalText,
+    // Capped, since the player resolves its markers with patterns that slow down on a very long text.
+    progressList: text.max(20000).optional().catch(undefined),
     matching: matching.optional(),
   }),
 ])

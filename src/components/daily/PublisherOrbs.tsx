@@ -1,8 +1,8 @@
 'use client'
 
 /**
- * Plays the publisher's 4 Daily Orbs puzzles for a date. Every attempt is kept, so a finished day is sent to the
- * boards and the server replays it for the score.
+ * Plays the publisher's 4 Daily Orbs puzzles for a date. Every scoring attempt is kept, so a day whose orbs are all
+ * final is sent to the boards and the server replays it for the score. A round then goes on for fun.
  */
 
 import Link from 'next/link'
@@ -10,7 +10,7 @@ import { SavedNote } from '@/components/daily/ScoreSync'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import DayNav, { action } from '@/components/daily/DayNav'
-import PublisherOrbsText from '@/components/daily/PublisherOrbsText'
+import PublisherOrbsText, { type HintAnswers } from '@/components/daily/PublisherOrbsText'
 import { shiftDay, validDay } from '@/lib/daily'
 import { GAME_KEYS } from '@/lib/game-keys'
 import { useSiteDay } from '@/lib/play-day'
@@ -22,6 +22,7 @@ import {
   orbsClueIds,
   orbsDone,
   orbsOrbCount,
+  orbsScored,
   orbsSlotted,
   orbsTyped,
   playOrbs,
@@ -52,13 +53,14 @@ const panel = 'rounded-xl border border-[var(--ink-border)] p-3 sm:p-4'
 // on its own.
 const columns = 'grid grid-cols-2 items-start gap-2 sm:gap-4'
 const column = 'sticky top-2 max-h-[calc(100svh-1rem)] min-w-0 space-y-2 overflow-y-auto p-0.5'
-type Check = (move: OrbsMove) => void
+/** Plays 1 attempt and tells whether the input mask refused it. */
+type Check = (move: OrbsMove) => boolean | undefined
 type Progress = OrbsRun
 
 const editionHref = (day: string, color?: OrbColor) => path + '?d=' + day + (color ? '&puzzle=' + color : '')
 
 function ProgressMarks({ puzzle, progress }: { puzzle: PublisherPuzzle; progress: Progress }) {
-  const orbs = orbsOrbCount(puzzle, progress.correct.length)
+  const orbs = orbsOrbCount(puzzle, progress)
   const remaining = ORB_LIVES - progress.misses
   return (
     <span className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-lg leading-none">
@@ -222,30 +224,12 @@ function Sorting({
 type Clue = Extract<PublisherPuzzle, { type: 'themed' }>['clues'][number]
 
 /**
- * Resolves the `{{?a&!b,c}}then{{:}}else{{/}}` parts of a clue's hint, which follow the clue's answers found so far
- * (`all` counts every answer as found).
+ * Lists a clue's answers for its hint's markers: every name and the names found (`all` shows the rest too).
  */
-function clueHint(clue: Clue, correct: string[], all?: boolean) {
+function clueAnswers(clue: Clue, correct: string[], all?: boolean): HintAnswers {
   const ids = orbsClueIds(clue)
-  const found = clue.answers.flatMap((answer, i) =>
-    all || correct.includes(ids[i] ?? clue.id)
-      ? orbsAnswerName(answer)
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/^-|-$/g, '')
-      : [],
-  )
-  return clue.hint.replace(
-    /\{\{\?([a-z0-9,!&-]+)\}\}([\s\S]*?)(?:\{\{:\}\}([\s\S]*?))?\{\{\/\}\}/g,
-    (_, test: string, then: string, other = '') =>
-      test
-        .split(',')
-        .some((terms) =>
-          terms.split('&').every((term) => term.startsWith('!') !== found.includes(term.replace('!', ''))),
-        )
-        ? then
-        : other,
-  )
+  const names = clue.answers.map(orbsAnswerName)
+  return { names, found: names.filter((_, i) => correct.includes(ids[i] ?? clue.id)), all }
 }
 
 function Written({
@@ -278,11 +262,12 @@ function Written({
     entries.find(({ key }) => key === selected) ??
     entries.find(({ clue }) => selected?.startsWith(clue.id + '::')) ??
     entries[0]
+  // A guess the input mask refuses stays in the input.
   function submit() {
     if (!input.trim()) return
-    setInput('')
-    if (puzzle.type !== 'themed') check([input])
-    else if (entry) check([entry.clue.id, input, ...(entry.slot ? [entry.slot] : [])])
+    const move =
+      puzzle.type !== 'themed' ? [input] : entry && [entry.clue.id, input, ...(entry.slot ? [entry.slot] : [])]
+    if (!(move && check(move))) setInput('')
   }
 
   return (
@@ -308,7 +293,7 @@ function Written({
             ))}
           </select>
           <div className="text-lg">
-            <PublisherOrbsText text={clueHint(entry.clue, correct)} />
+            <PublisherOrbsText text={entry.clue.hint} answers={clueAnswers(entry.clue, correct)} />
           </div>
         </div>
       )}
@@ -343,7 +328,7 @@ function Written({
 }
 
 function AnswerList({ puzzle, correct, done }: { puzzle: PublisherPuzzle; correct: string[]; done: boolean }) {
-  let answers: { id: string; label: string }[]
+  let answers: { id: string; label: string; clue?: HintAnswers }[]
   switch (puzzle.type) {
     case 'bijection':
       answers = puzzle.pairs.map((pair) => ({ id: pair.id, label: pair.itemA + ' — ' + pair.itemB }))
@@ -358,7 +343,8 @@ function AnswerList({ puzzle, correct, done }: { puzzle: PublisherPuzzle; correc
         const shown = clue.answers.filter((_, i) => done || correct.includes(ids[i] ?? clue.id))
         return {
           id: ids.find((id) => correct.includes(id)) ?? clue.id,
-          label: clueHint(clue, correct, done) + ' — ' + shown.map(answerText).join(' / '),
+          label: clue.hint + ' — ' + shown.map(answerText).join(' / '),
+          clue: clueAnswers(clue, correct, done),
         }
       })
       break
@@ -371,9 +357,9 @@ function AnswerList({ puzzle, correct, done }: { puzzle: PublisherPuzzle; correc
     <details className={panel} open={!done}>
       <summary className="cursor-pointer font-semibold">{done ? 'Review answers' : 'Answers found'}</summary>
       <ul className="mt-2 divide-y divide-[var(--ink-border)] text-sm">
-        {answers.map(({ id, label }) => (
+        {answers.map(({ id, label, clue }) => (
           <li key={id} className="py-2">
-            <PublisherOrbsText text={label} />
+            <PublisherOrbsText text={label} answers={clue} />
           </li>
         ))}
       </ul>
@@ -395,12 +381,14 @@ function Round({
   const [feedback, setFeedback] = useState<string>()
   const { correct } = progress
   const done = orbsDone(puzzle, progress)
+  const scored = orbsScored(puzzle, progress)
 
   function check(move: OrbsMove) {
     const next = playOrbs(puzzle, progress, move)
     if (!next) return
     setFeedback(next.message)
     if (next.run !== progress) save(next.run)
+    return next.refused
   }
 
   return (
@@ -419,6 +407,19 @@ function Round({
           </p>
         )}
       </div>
+      {puzzle.type === 'open-ended' && puzzle.progressList && (
+        <div className={panel}>
+          <PublisherOrbsText
+            block
+            text={puzzle.progressList}
+            answers={{
+              names: puzzle.answers.map(orbsAnswerName),
+              found: puzzle.answers.filter((_, i) => correct.includes(String(i))).map(orbsAnswerName),
+              all: done,
+            }}
+          />
+        </div>
+      )}
       {done ? (
         <p role="status" className={panel}>
           {progress.misses >= ORB_LIVES ? 'Out of lives' : progress.ended ? 'Round ended' : 'Round complete'} ·{' '}
@@ -436,9 +437,15 @@ function Round({
           <p role="status" className="min-h-6 text-sm text-[var(--ink-muted)]">
             {feedback && <PublisherOrbsText text={feedback} />}
           </p>
-          {puzzle.type === 'long-list' && (
+          {scored && (
+            <p className="text-sm">
+              {progress.misses >= ORB_LIVES ? 'Out of lives. Your orbs are kept' : 'All 3 orbs earned'} — keep playing
+              for fun, or show the answers.
+            </p>
+          )}
+          {(scored || puzzle.type === 'long-list') && (
             <button type="button" className={action + ' border border-[var(--ink-border)]'} onClick={() => check([])}>
-              End round
+              {scored ? 'Show answers' : 'End round'}
             </button>
           )}
         </>
@@ -470,9 +477,10 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
   )
   const [notice, setNotice] = useState('')
   const untouched = ORB_COLORS.every((slot) => !progress[slot].correct.length && !progress[slot].misses)
-  const finished = ORB_COLORS.every((slot) => orbsDone(playable[slot], progress[slot]))
+  const over = (runs: Record<OrbColor, Progress>) => ORB_COLORS.every((slot) => orbsScored(playable[slot], runs[slot]))
+  const finished = over(progress)
   const ranked = day >= PUBLISHER_ORBS_RANKED_FROM && ORB_COLORS.every((slot) => progress[slot].moves)
-  const orbs = (slot: OrbColor) => orbsOrbCount(playable[slot], progress[slot].correct.length)
+  const orbs = (slot: OrbColor) => orbsOrbCount(playable[slot], progress[slot])
   const total = ORB_COLORS.reduce((sum, slot) => sum + orbs(slot), 0)
   const share =
     'Daily Orbs · ' +
@@ -486,18 +494,18 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
     ' · sfjc.dev'
 
   // Stores the changed rounds only, so a round synced from another device is not overwritten by this page's older
-  // copy. Once all 4 are over, sends the day's attempts for the server to replay.
+  // copy. Sends the day's attempts for the server to replay once every round's orbs are final. The first result sent is
+  // the one kept, so playing on for fun changes nothing.
   function saveAll(next: Record<OrbColor, Progress>, changed: readonly OrbColor[] = ORB_COLORS, send = true) {
     setProgress(next)
     for (const slot of changed)
       try {
         localStorage.setItem(storageKey(slot), JSON.stringify(next[slot]))
       } catch {}
-    if (!send || day < PUBLISHER_ORBS_RANKED_FROM || !ORB_COLORS.every((slot) => orbsDone(playable[slot], next[slot])))
-      return
+    if (!send || day < PUBLISHER_ORBS_RANKED_FROM || !over(next)) return
     const moves = Object.fromEntries(ORB_COLORS.map((slot) => [slot, next[slot].moves])) as Partial<OrbsMoves>
     if (!ORB_COLORS.every((slot) => moves[slot])) return
-    const score = ORB_COLORS.reduce((sum, slot) => sum + orbsOrbCount(playable[slot], next[slot].correct.length), 0)
+    const score = ORB_COLORS.reduce((sum, slot) => sum + orbsOrbCount(playable[slot], next[slot]), 0)
     logResult('orbs', score, score, day, { moves, solved: score === GAMES.orbs.max, sourceDate: day })
   }
 
@@ -533,7 +541,7 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
         // A round started here while the lookup was out keeps this device's run.
         if (!moves || ORB_COLORS.some((slot) => loadProgress(storageKey(slot), playable[slot]).moves?.length)) return
         const runs = ORB_COLORS.map((slot) => replayOrbs(playable[slot], moves[slot] ?? []))
-        if (runs.every((run, i) => run && orbsDone(playable[ORB_COLORS[i]!], run)))
+        if (runs.every((run, i) => run && orbsScored(playable[ORB_COLORS[i]!], run)))
           saveAll(
             Object.fromEntries(ORB_COLORS.map((slot, i) => [slot, runs[i]])) as Record<OrbColor, Progress>,
             ORB_COLORS,
@@ -704,6 +712,7 @@ export default function PublisherOrbs() {
           <>
             <p>Pick any puzzle. Tap two tiles to match them, choose a category, or type your answer.</p>
             <p>Correct answers earn orbs. Most rounds give you three lives. Long lists allow unlimited guesses.</p>
+            <p>Out of lives or at 3 orbs, a round’s orbs are final and you can keep playing it for fun.</p>
             <p style={{ color: 'var(--ink-muted)' }}>Scoring: {GAMES.orbs.rules}</p>
             <p style={{ color: 'var(--ink-muted)' }}>Everyone gets the same puzzle each day (Pacific time).</p>
             <p>

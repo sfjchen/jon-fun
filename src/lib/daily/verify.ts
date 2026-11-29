@@ -32,7 +32,7 @@ import { headcountForDay } from './headcount'
 import { chainleJudge } from './chainle'
 import { publisherOrbsForDay } from './publisher-orbs'
 import { publisherOrbsPlayable } from './publisher-orbs-play'
-import { ORB_COLORS, orbsDone, orbsOrbCount, PUBLISHER_ORBS_RANKED_FROM, replayOrbs } from '../publisher-orbs'
+import { ORB_COLORS, orbsOrbCount, orbsScored, PUBLISHER_ORBS_RANKED_FROM, replayOrbs } from '../publisher-orbs'
 import type { MiniPuzzle } from '@/lib/mini'
 import { solvedCrossword } from '@/lib/puzzle-rooms/server'
 import { validRoomId } from '@/lib/puzzle-rooms/types'
@@ -194,7 +194,8 @@ export const VERIFIERS: Record<GameId, Verifier> = {
         }
   }),
   // Orbs replays each round's attempts against the publisher's edition of the day: its answers, lives and orb
-  // thresholds. Days before the publisher's editions ranked were scored on the sfjc.dev bank and take no new result.
+  // thresholds, up to the point each round's orbs are final. Days before the publisher's editions ranked were scored
+  // on the sfjc.dev bank and take no new result.
   orbs: verifier(
     z.record(z.enum(ORB_COLORS), z.array(z.array(z.string().max(1000)).max(3)).max(400)),
     async (day, moves) => {
@@ -204,8 +205,8 @@ export const VERIFIERS: Record<GameId, Verifier> = {
       let score = 0
       for (const color of ORB_COLORS) {
         const run = replayOrbs(playable[color], moves[color])
-        if (!run || !orbsDone(playable[color], run)) return 'Invalid or unfinished Orbs run'
-        score += orbsOrbCount(playable[color], run.correct.length)
+        if (!run || !orbsScored(playable[color], run)) return 'Invalid or unfinished Orbs run'
+        score += orbsOrbCount(playable[color], run)
       }
       return { score, stats: { n: score, solved: score === 12 } }
     },

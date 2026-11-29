@@ -1,6 +1,7 @@
 /**
  * Rules shared by the Daily Orbs player and the score check: answer matching, a round's size and end, and the replay
- * of a round's attempts into its correct answers, misses and orbs.
+ * of a round's attempts into its correct answers, misses and orbs. A round's orbs are final once the lives are spent
+ * or all 3 are earned, and the player may go on for fun until every answer is found or shown.
  */
 
 import type {
@@ -184,28 +185,32 @@ export function findOrbsAnswer(guess: string, names: string[], matching: Publish
 }
 
 /**
- * Counts the orbs a round earns for its correct answers.
+ * Counts the orbs a round has earned: the publisher's thresholds its scoring answers reach. An answer found after the
+ * lives ran out does not score.
  */
-export function orbsOrbCount(puzzle: PublisherPuzzle, correct: number) {
-  return puzzle.starThresholds.filter((threshold) => correct >= threshold).length
+export function orbsOrbCount(puzzle: PublisherPuzzle, run: OrbsRun) {
+  const found = run.scored ?? run.correct.length
+  return puzzle.starThresholds.filter((threshold) => found >= threshold).length
 }
 
 /**
  * 1 attempt in a round: a matching pair `[left, right]`, a sorted item `[item id, category]`, a clue answer
  * `[clue id, guess]` or `[clue id, guess, blank]` for a clue with a blank per answer, a list guess `[guess]`, or `[]`
- * to end a long list early.
+ * to end a long list early or a round played on for fun.
  */
 export type OrbsMove = string[]
 export type OrbsMoves = Record<OrbColor, OrbsMove[]>
 /**
- * A round's state. A run saved before attempts were kept has no `moves` and cannot rank. `neutral` lists the accepted
- * non-answers as `[clue id, name]` and `wrong` the misses as `[clue id, guess, name it resolved to]`, both lowercase
- * past the id, which is '' outside clues.
+ * A round's state. A run saved before attempts were kept has no `moves` and cannot rank. `moves` holds the attempts up
+ * to the point the orbs became final. `scored` is the count of answers that score, set once an answer is found after
+ * the lives ran out. `neutral` lists the accepted non-answers as `[clue id, name]` and `wrong` the misses as
+ * `[clue id, guess, name it resolved to]`, both lowercase past the id, which is '' outside clues.
  */
 export type OrbsRun = {
   correct: string[]
   misses: number
   ended?: boolean
+  scored?: number
   moves?: OrbsMove[]
   neutral?: string[][]
   wrong?: string[][]
@@ -258,22 +263,38 @@ export function orbsSize(puzzle: PublisherPuzzle) {
       return puzzle.items.length
     case 'themed':
       return puzzle.clues.reduce((total, clue) => total + orbsClueIds(clue).length, 0)
-    case 'long-list':
-      return Math.min(puzzle.answers.length, puzzle.starThresholds[2])
-    case 'open-ended':
+    default:
       return puzzle.answers.length
   }
 }
 
 /**
- * Tells whether a round is over: every answer found, the lives spent, or a long list ended by the player.
+ * Tells whether a round is over: every answer found, or ended by the player.
  */
 export function orbsDone(puzzle: PublisherPuzzle, run: OrbsRun) {
-  return run.correct.length >= orbsSize(puzzle) || run.misses >= ORB_LIVES || !!run.ended
+  return run.correct.length >= orbsSize(puzzle) || !!run.ended
 }
 
-/** An attempt's verdict: the answer id it finds, the feedback line, whether a miss is free, and what the run keeps. */
-type Judged = { id: string | null; message: string; neutral?: boolean; keep?: string[]; wrong?: string[] }
+/**
+ * Tells whether a round's orbs are final: the round is over, the lives are spent, or all 3 orbs are earned. A round
+ * that is not over goes on for fun, without lives.
+ */
+export function orbsScored(puzzle: PublisherPuzzle, run: OrbsRun) {
+  return orbsDone(puzzle, run) || run.misses >= ORB_LIVES || orbsOrbCount(puzzle, run) === 3
+}
+
+/**
+ * An attempt's verdict: the answer id it finds, the feedback line, whether a miss is free, whether the input mask
+ * refused the guess, and what the run keeps.
+ */
+type Judged = {
+  id: string | null
+  message: string
+  neutral?: boolean
+  refused?: boolean
+  keep?: string[]
+  wrong?: string[]
+}
 /** The answers 1 written guess is judged against: a clue's or an open puzzle's, with the id each answer scores as. */
 type Written = {
   answers: Answer[]
@@ -308,16 +329,19 @@ function judgeWritten(typed: string, written: Written, run: OrbsRun): Judged {
     fits = !mask?.pattern || new RegExp(mask.pattern, mask.flags ?? 'i').test(guess.slice(0, 200))
   } catch {}
   if (!fits)
-    return free(
-      mask?.hint ||
-        orbsListed(
-          { digits: 'Digits only.', letters: 'Letters only.', alphanumeric: 'Letters and digits only.' },
-          mask?.allow ?? '',
-        ) ||
-        (mask?.maxLength === undefined
-          ? 'That input isn’t accepted for this puzzle.'
-          : `Up to ${mask.maxLength} characters.`),
-    )
+    return {
+      ...free(
+        mask?.hint ||
+          orbsListed(
+            { digits: 'Digits only.', letters: 'Letters only.', alphanumeric: 'Letters and digits only.' },
+            mask?.allow ?? '',
+          ) ||
+          (mask?.maxLength === undefined
+            ? 'That input isn’t accepted for this puzzle.'
+            : `Up to ${mask.maxLength} characters.`),
+      ),
+      refused: true,
+    }
   const find = (list: string[]) => findOrbsAnswer(guess, list, matching, listed)
   const names = answers.map(orbsAnswerName)
   const neutral = (written.neutral ?? []).map(orbsAnswerName)
@@ -440,27 +464,32 @@ export function judgeOrbs(puzzle: PublisherPuzzle, run: OrbsRun, move: OrbsMove)
 /**
  * Applies 1 attempt to a round and returns the new state with the publisher's feedback line, or null when the round
  * is over or cannot take the attempt. An answer found twice and a free miss change nothing, apart from a non-answer
- * accepted for the first time, which the run keeps. A long list has no lives but keeps its misses.
+ * accepted for the first time, which the run keeps. A long list has no lives but keeps its misses. Once the orbs are
+ * final the round goes on for fun: a miss costs no life, `[]` ends it, the attempts are no longer kept, and an answer
+ * found after the lives ran out does not score. `refused` marks a guess the input mask turned away.
  */
 export function playOrbs(
   puzzle: PublisherPuzzle,
   run: OrbsRun,
   move: OrbsMove,
-): { run: OrbsRun; message: string } | null {
+): { run: OrbsRun; message: string; refused?: boolean | undefined } | null {
   if (orbsDone(puzzle, run)) return null
-  const moves = run.moves && [...run.moves, move]
+  const fun = orbsScored(puzzle, run)
+  const moves = run.moves && !fun ? [...run.moves, move] : run.moves
   const next = (change: Partial<OrbsRun>) => ({ ...run, ...change, ...(moves && { moves }) })
-  if (!move.length) return puzzle.type === 'long-list' ? { run: next({ ended: true }), message: '' } : null
+  if (!move.length) return puzzle.type === 'long-list' || fun ? { run: next({ ended: true }), message: '' } : null
   const result = judgeOrbs(puzzle, run, move)
   if (!result) return null
-  const { id, message, neutral, keep, wrong } = result
-  if (id !== null)
-    return run.correct.includes(id)
-      ? { run, message: FOUND }
-      : { run: next({ correct: [...run.correct, id] }), message }
+  const { id, message, neutral, refused, keep, wrong } = result
+  if (id !== null) {
+    if (run.correct.includes(id)) return { run, message: FOUND }
+    const scored = run.misses >= ORB_LIVES ? { scored: run.scored ?? run.correct.length } : {}
+    return { run: next({ correct: [...run.correct, id], ...scored }), message }
+  }
   if (keep) return { run: next({ neutral: [...(run.neutral ?? []), keep] }), message }
-  if (neutral || (puzzle.type === 'long-list' && !wrong)) return { run, message }
-  const misses = run.misses + (puzzle.type === 'long-list' ? 0 : 1)
+  const lives = !fun && puzzle.type !== 'long-list'
+  if (neutral || (!lives && !wrong)) return { run, message, refused }
+  const misses = run.misses + (lives ? 1 : 0)
   return { run: next({ misses, ...(wrong && { wrong: [...(run.wrong ?? []), wrong] }) }), message }
 }
 
