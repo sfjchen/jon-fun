@@ -22,6 +22,7 @@ export type GameId =
   | 'chainle'
   | 'headcount'
   | 'kabloom'
+  | 'famous'
 export const GAMES: Record<
   GameId,
   { title: string; url: string; max: number; unit: string; rules: string; lowerIsBetter?: boolean }
@@ -33,6 +34,14 @@ export const GAMES: Record<
     unit: 'rounds',
     rules:
       'Climb 7 rounds, 25 seconds each, using each answer once. A point per round cleared. Your first finished climb ranks.',
+  },
+  famous: {
+    title: 'Who’s More Famous?',
+    url: '/games/famous',
+    max: 5,
+    unit: 'picks',
+    rules:
+      'Pick the topic with more search interest in 5 comparisons. A point per correct pick. Your first finished sheet ranks.',
   },
   headcount: {
     title: 'Headcount',
@@ -143,7 +152,7 @@ export const COLLAB_IDS: GameId[] = ['bee', 'crossword']
 /** The main games: the Daily drawer, its boards, streaks and nudges. The drawer and boards size to this list. */
 export const DAILY_IDS: GameId[] = ['connections', 'fivefold', 'mini', 'krillion', 'anthropeum', 'bee', 'crossword']
 /** The games still being built. They have their own Beta drawer and boards and never count toward Daily. */
-export const BETA_IDS: GameId[] = ['kabloom', 'headcount', 'chainle', 'orbs']
+export const BETA_IDS: GameId[] = ['kabloom', 'headcount', 'chainle', 'orbs', 'famous']
 /** Every game with a daily puzzle and a verified score, Daily first. Each shelf lists its own in this order. */
 export const GAME_IDS: GameId[] = [...DAILY_IDS, ...BETA_IDS]
 export type Shelf = 'daily' | 'beta'
@@ -200,7 +209,7 @@ export const SCORING_VERSION = 2
 export function formatGameScore(game: GameId, score: number): string {
   if (game === 'orbs') return `${Number.isInteger(score) ? score : score.toFixed(1)}/${GAMES.orbs.max}`
   if (game === 'crossword') return score > 0 ? 'Solved' : '–'
-  if (game === 'kabloom') return `${score}/${GAMES.kabloom.max}`
+  if (game === 'kabloom' || game === 'famous') return `${score}/${GAMES[game].max}`
   return game === 'mini'
     ? formatTime(Math.round(score))
     : game === 'connections'

@@ -64,6 +64,12 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Esc', 'Clear the answer'],
     ['S', 'Copy the result'],
   ],
+  famous: [
+    ['1 ←', 'Pick the left topic'],
+    ['2 →', 'Pick the right topic'],
+    ['Enter Space', 'Next comparison'],
+    ['S', 'Copy the result'],
+  ],
   headcount: [
     ['Tab', 'Move between controls'],
     ['← → ↑ ↓', 'Adjust a slider or choose an option'],

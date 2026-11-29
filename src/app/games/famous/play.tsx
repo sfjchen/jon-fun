@@ -17,7 +17,7 @@ import {
   famousWinner,
   type FamousTopic,
 } from '@/lib/famous'
-import { logResult, type GameId } from '@/lib/results'
+import { logResult } from '@/lib/results'
 
 const CHART_W = 240
 const CHART_H = 84
@@ -88,9 +88,23 @@ function TrendChart({
             : `Trend curve for ${showLeft ? left.name : 'neither topic'} before reveal`
         }
       >
-        <line x1="6" y1={CHART_H / 2} x2={CHART_W - 6} y2={CHART_H / 2} stroke="var(--ink-border)" strokeDasharray="3 3" />
+        <line
+          x1="6"
+          y1={CHART_H / 2}
+          x2={CHART_W - 6}
+          y2={CHART_H / 2}
+          stroke="var(--ink-border)"
+          strokeDasharray="3 3"
+        />
         {showLeft && (
-          <path d={leftPath} fill="none" stroke="var(--ink-muted)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d={leftPath}
+            fill="none"
+            stroke="var(--ink-muted)"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         )}
         {showRight && (
           <path
@@ -137,9 +151,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
           Array.isArray(value) &&
           value.length <= FAMOUS_ROUNDS &&
           value.every(
-            (id, i) =>
-              typeof id === 'string' &&
-              (id === puzzle.chain[i]?.id || id === puzzle.chain[i + 1]?.id),
+            (id, i) => typeof id === 'string' && (id === puzzle.chain[i]?.id || id === puzzle.chain[i + 1]?.id),
           )
         setMoves(valid ? (value as string[]) : [])
       } catch {
@@ -194,7 +206,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
         (sum, id, i) => sum + (id === famousWinner(puzzle.chain[i]!, puzzle.chain[i + 1]!).id ? 1 : 0),
         0,
       )
-      logResult('famous' as GameId, finalScore, FAMOUS_ROUNDS, dailyDay, {
+      logResult('famous', finalScore, FAMOUS_ROUNDS, dailyDay, {
         moves: next,
         solved: finalScore === FAMOUS_ROUNDS,
         sourceDate: puzzle.date,
@@ -264,7 +276,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
                   <TopicPhoto topic={topic} />
                   <div className="space-y-1">
                     <h2 className="text-base leading-snug font-bold sm:text-lg">{topic.name}</h2>
-                    <p className="text-lg font-bold tabular-nums sm:text-xl" style={{ color: 'var(--game-color)' }}>
+                    <p className="text-[15px] font-bold tabular-nums sm:text-xl" style={{ color: 'var(--game-color)' }}>
                       {displayTotal(topic, visibleBefore)}
                     </p>
                   </div>
@@ -283,12 +295,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
 
           {revealed && (
             <div className="flex justify-center pt-1">
-              <button
-                type="button"
-                className={button}
-                data-hotkey="Enter Space"
-                onClick={() => setRevealRound(null)}
-              >
+              <button type="button" className={button} data-hotkey="Enter Space" onClick={() => setRevealRound(null)}>
                 {activeIndex + 1 < FAMOUS_ROUNDS ? 'Next comparison' : 'See result'}
               </button>
             </div>
@@ -332,10 +339,8 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
             return (
               <li key={i} className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <span>
-                  <span aria-hidden="true">{hit ? '🟩' : '🟥'}</span>{' '}
-                  <strong>{a.name}</strong>{' '}
-                  <span className="text-[var(--ink-muted)]">vs</span>{' '}
-                  <strong>{b.name}</strong>
+                  <span aria-hidden="true">{hit ? '🟩' : '🟥'}</span> <strong>{a.name}</strong>{' '}
+                  <span className="text-[var(--ink-muted)]">vs</span> <strong>{b.name}</strong>
                 </span>
                 <span className="text-[var(--ink-muted)] tabular-nums">
                   {a.total.toLocaleString('en-US')} – {b.total.toLocaleString('en-US')}

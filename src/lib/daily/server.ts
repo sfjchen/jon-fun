@@ -20,6 +20,11 @@ export async function dailyPuzzle(
     const puzzle = await kabloomForDay(day)
     return { day, sourceDate: puzzle.date, puzzle }
   }
+  if (game === 'famous') {
+    const { famousForDay } = await import('./famous')
+    const puzzle = await famousForDay(day)
+    return { day, sourceDate: puzzle.date, puzzle }
+  }
   if (game === 'headcount') {
     const { headcountForDay } = await import('./headcount')
     const puzzle = await headcountForDay(day)

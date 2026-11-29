@@ -52,7 +52,7 @@ let words: Promise<Set<string>> | null = null
 const MIN_CELL_SECONDS = 0.15,
   MIN_GUESS_SECONDS = 1
 
-export const VERIFIERS = {
+export const VERIFIERS: Record<GameId, Verifier> = {
   // Wordle replays each guess for its marks, word list and hard-mode rule, scoring 7 minus guesses (0 for a loss).
   fivefold: verifier(
     z
@@ -209,4 +209,4 @@ export const VERIFIERS = {
     const accepted = rounds.filter((r) => r?.accepted)
     return { score: accepted.reduce((t, r) => t + r!.score, 0), stats: { n: accepted.length, solved: true, max: 700 } }
   }),
-} satisfies Record<GameId | 'famous', Verifier>
+}
