@@ -37,6 +37,7 @@ const PREFIX: Record<DailyGameId, string> = {
   anthropeum: 'anthropeum:v2',
   kabloom: 'kabloom:v1',
   famous: 'famous:v1',
+  fermi: 'fermi:v1',
   headcount: 'headcount:v1',
   chainle: 'chainle:v1',
 }
@@ -67,6 +68,10 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
   famous: (day) => {
     const key = runKey('famous', day, day)
     return { key, done: (v: unknown) => Array.isArray(v) && v.length === 5, fill: ({ moves }) => ({ [key]: moves }) }
+  },
+  fermi: (day) => {
+    const key = runKey('fermi', day, day)
+    return { key, done: (v: unknown) => Array.isArray(v) && v.length === 3, fill: ({ moves }) => ({ [key]: moves }) }
   },
   headcount: (day) => {
     const key = runKey('headcount', day, day)

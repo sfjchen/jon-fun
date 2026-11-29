@@ -25,6 +25,11 @@ export async function dailyPuzzle(
     const puzzle = await famousForDay(day)
     return { day, sourceDate: puzzle.date, puzzle }
   }
+  if (game === 'fermi') {
+    const { fermiForDay } = await import('./fermi')
+    const puzzle = await fermiForDay(day)
+    return { day, sourceDate: puzzle.date, puzzle }
+  }
   if (game === 'headcount') {
     const { headcountForDay } = await import('./headcount')
     const puzzle = await headcountForDay(day)

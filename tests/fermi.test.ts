@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { fermiForDay } from '../src/lib/daily/fermi'
-import { fermiVerifier } from '../src/lib/daily/verify'
+import { VERIFIERS } from '../src/lib/daily/verify'
 import {
   fermiAverageFactor,
   fermiRunKey,
@@ -48,10 +48,10 @@ test('Fermi refuses incomplete sheets and non-positive answers', () => {
 
 test('Fermi verifier scores only the requested archived sheet', async (t) => {
   const archive = t.mock.method(globalThis, 'fetch', async () => Response.json(synthetic))
-  assert.equal(fermiVerifier.moves.safeParse([100, 1000]).success, false)
-  assert.equal(fermiVerifier.moves.safeParse([100, -5, 50]).success, false)
-  const parsed = fermiVerifier.moves.parse(exact)
-  assert.deepEqual(await fermiVerifier.check(synthetic.sourceDate, parsed as never, {}), {
+  assert.equal(VERIFIERS.fermi.moves.safeParse([100, 1000]).success, false)
+  assert.equal(VERIFIERS.fermi.moves.safeParse([100, -5, 50]).success, false)
+  const parsed = VERIFIERS.fermi.moves.parse(exact)
+  assert.deepEqual(await VERIFIERS.fermi.check(synthetic.sourceDate, parsed as never, {}), {
     score: 100,
     stats: { n: 3, solved: true, sourceDate: synthetic.sourceDate, puzzleId: synthetic.editionId },
   })

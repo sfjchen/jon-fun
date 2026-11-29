@@ -2,7 +2,7 @@
  * The publisher dailies that sfjc.dev links to from a page of its own, played and scored on the publisher's site, and
  * the sfjc.dev game each one replaced on 2026-11-28.
  */
-import type { RetiredId } from '@/lib/results'
+import { GAME_IDS, GAMES, type RetiredId } from '@/lib/results'
 
 export type PlayId = 'worldle' | 'travle' | 'maptap' | 'fermi'
 export const PUBLISHER_PLAY: Record<PlayId, { title: string; site: string; about: string; retired: RetiredId }> = {
@@ -39,3 +39,6 @@ export const PLAY_IDS = Object.keys(PUBLISHER_PLAY) as PlayId[]
 export function playUrl(id: PlayId): string {
   return `/games/${id}`
 }
+
+/** The publisher dailies still played on the publisher's own player. One with a native player here is a ranked game. */
+export const FRAMED_IDS = PLAY_IDS.filter((id) => !GAME_IDS.some((g) => GAMES[g].url === playUrl(id)))

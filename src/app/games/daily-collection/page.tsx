@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { DailyHeader } from '@/components/daily/DailyDrawer'
 import { siteDay } from '@/lib/daily'
-import { PLAY_IDS, playUrl } from '@/lib/publisher-play'
+import { FRAMED_IDS, playUrl } from '@/lib/publisher-play'
 
 import { COLLECTION_PLAYERS, TOP_LEVEL_PLAY } from '@/lib/publisher-collection'
 
@@ -113,7 +113,7 @@ export default function Page() {
                   </a>
                 )}
                 {(title === 'Noillirk' ||
-                  PLAY_IDS.some((id) => playUrl(id) === url) ||
+                  FRAMED_IDS.some((id) => playUrl(id) === url) ||
                   COLLECTION_PLAYERS.some((game) => game.title === title)) && (
                   <button
                     className="self-start pb-1.5 text-sm text-[var(--ink-muted)] underline"

@@ -1,6 +1,9 @@
 /** Replays the three estimation rounds in a Fermi sheet. */
 
 import { fermiErrorFactor, type FermiEdition } from './publisher-editions/formats'
+import { formatFactor as formatFermiFactor } from './results'
+
+export { formatFermiFactor }
 
 export const FERMI_ROUNDS = 3
 export const FERMI_MAX_FACTOR = 1000
@@ -41,14 +44,6 @@ export function parseFermiInput(raw: string): number | null {
   const scale = match[2] ? SUFFIX_SCALE[match[2].toLowerCase()]! : 1
   const value = base * scale
   return Number.isFinite(value) && value > 0 ? value : null
-}
-
-/** Formats an error factor using Fermi's display precision. */
-export function formatFermiFactor(factor: number): string {
-  if (!Number.isFinite(factor)) return '—'
-  if (factor < 10) return `${factor.toFixed(2)}×`
-  if (factor < 100) return `${factor.toFixed(1)}×`
-  return `${Math.round(factor).toLocaleString('en-US')}×`
 }
 
 /**

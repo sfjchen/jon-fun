@@ -22,7 +22,7 @@ Daily is the main shelf (`DAILY_IDS`: Connections, Wordle, Mini, Krillion, Anthr
 | Worldle              | worldle.teuteuf.fr                | 2026-11-28 | publisher guesses           | publisher               | no                    |
 | Travle               | travle.earth                      | 2026-11-28 | publisher guesses and hints | publisher               | no                    |
 | MapTap               | maptap.gg                         | 2026-11-28 | publisher points            | publisher               | no                    |
-| Fermi                | fermi.gg                          | 2026-07-27 | average error factor        | publisher               | no                    |
+| Fermi                | fermi.gg, dated edition           | 2026-07-27 | average error factor        | lowest factor           | no                    |
 
 The full-size Crossword switches to the NYT daily on November 29 to preserve open rooms on November 28. Also here but off the boards - a daily SET (`/games/set`), and practice rounds from the sfjc.dev Orbs bank (`/games/orbs/archive`).
 

@@ -23,6 +23,7 @@ export type GameId =
   | 'headcount'
   | 'kabloom'
   | 'famous'
+  | 'fermi'
 export const GAMES: Record<
   GameId,
   { title: string; url: string; max: number; unit: string; rules: string; lowerIsBetter?: boolean }
@@ -42,6 +43,15 @@ export const GAMES: Record<
     unit: 'picks',
     rules:
       'Pick the topic with more search interest in 5 comparisons. A point per correct pick. Your first finished sheet ranks.',
+  },
+  fermi: {
+    title: 'Fermi',
+    url: '/games/fermi',
+    max: 100000,
+    unit: 'factor',
+    lowerIsBetter: true,
+    rules:
+      '3 estimates, each scored by how many times off it is, up to 1,000×. The day’s score is their geometric mean, lower is better, stored in hundredths. Your first finished sheet ranks.',
   },
   headcount: {
     title: 'Headcount',
@@ -152,7 +162,7 @@ export const COLLAB_IDS: GameId[] = ['bee', 'crossword']
 /** The main games: the Daily drawer, its boards, streaks and nudges. The drawer and boards size to this list. */
 export const DAILY_IDS: GameId[] = ['connections', 'fivefold', 'mini', 'krillion', 'anthropeum', 'bee', 'crossword']
 /** The games still being built. They have their own Beta drawer and boards and never count toward Daily. */
-export const BETA_IDS: GameId[] = ['kabloom', 'headcount', 'chainle', 'orbs', 'famous']
+export const BETA_IDS: GameId[] = ['kabloom', 'headcount', 'chainle', 'orbs', 'famous', 'fermi']
 /** Every game with a daily puzzle and a verified score, Daily first. Each shelf lists its own in this order. */
 export const GAME_IDS: GameId[] = [...DAILY_IDS, ...BETA_IDS]
 export type Shelf = 'daily' | 'beta'
@@ -210,6 +220,7 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'orbs') return `${Number.isInteger(score) ? score : score.toFixed(1)}/${GAMES.orbs.max}`
   if (game === 'crossword') return score > 0 ? 'Solved' : '–'
   if (game === 'kabloom' || game === 'famous') return `${score}/${GAMES[game].max}`
+  if (game === 'fermi') return formatFactor(score / 100)
   return game === 'mini'
     ? formatTime(Math.round(score))
     : game === 'connections'
@@ -242,6 +253,15 @@ export function resultLabel(r: Result): string {
   if (r.game === 'crossword' && r.score > 0 && r.stats.n !== undefined) return `Solved · ${r.stats.n}`
   // Hard-mode Wordle results carry the same * that Wordle puts on its own share text.
   return formatGameScore(r.game, r.score) + (r.game === 'fivefold' && r.stats.hard ? '*' : '')
+}
+/**
+ * Formats a Fermi error factor with the publisher's display precision: 2 decimals under 10×, 1 under 100×.
+ */
+export function formatFactor(factor: number): string {
+  if (!Number.isFinite(factor)) return '—'
+  if (factor < 10) return `${factor.toFixed(2)}×`
+  if (factor < 100) return `${factor.toFixed(1)}×`
+  return `${Math.round(factor).toLocaleString('en-US')}×`
 }
 export function formatScore(score: number): string {
   return Math.round(score).toLocaleString('en-US')

@@ -202,7 +202,7 @@ Scheduled on 2026-11-29: cycles at 07:00 and 12:30 that day (Codex's 5-hour wind
 
 Each job is a dated loader in `src/lib/daily/<game>.ts`, a pure scoring function in `src/lib/<game>.ts`, a server check in `src/lib/daily/verify.ts` shaped like `famous`, a fixture in `tests/fixtures/publisher/` and unit tests. Model it on Who's More Famous (`src/lib/famous.ts`, `src/lib/daily/famous.ts`, `tests/famous.test.ts`).
 
-1. Fermi - 125 archived editions with questions and answers.
+1. ~~Fermi~~ - done in cycle 1129a (loader, scoring checked against fermi.gg's own bundle, server check, tests).
 2. Who's More Famous - resolve the sheet's site-relative image paths, and return a clear "not released yet" error for a day with no sheet.
 3. Worldle - 1 archived edition (the daily capture adds more).
 4. Travle - 1 archived edition.
@@ -216,3 +216,8 @@ Each job is a dated loader in `src/lib/daily/<game>.ts`, a pure scoring function
 ### Player jobs (Antigravity)
 
 For each game above that has its loader and server check and no `src/app/games/<game>/play.tsx`, build the player, modelled on `src/app/games/famous/play.tsx`, in the order of the data jobs.
+
+### Cycle log
+
+- 1129a (2026-11-29 07:00, 7 min, all on Antigravity since Codex's limit was hit): data job 1 and the Fermi player. Fermi is on the Beta shelf at `/games/fermi` in place of the framed original, with the Ballpark results kept under it. Its board score is the average factor in whole hundredths (2.37× is 237, lower is better), since `game_results.score` is an integer. Still owed on Fermi: the original's look (calculator, scratch pad, crowd histogram and percentile). A day shows unavailable until the daily capture has pushed its sheet to `publisher-archive`.
+- 1129a blocked: the data stage stopped after 1 job because `sfjc-cycle` passed the fallback's name `antigravity` to `codex-do -b`, which takes `agy` (fixed in the script the same day). The player worker reported every other player job blocked on its loader and server check (data jobs 3 to 10).

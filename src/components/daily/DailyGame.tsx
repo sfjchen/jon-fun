@@ -22,6 +22,7 @@ import type { KrillionPuzzle } from '@/components/daily/KrillionPlay'
 import type { Party } from '@/lib/headcount'
 import type { KabloomPuzzle } from '@/lib/kabloom'
 import type { FamousPuzzle } from '@/lib/daily/famous'
+import type { FermiPuzzle } from '@/lib/daily/fermi'
 import type { Edition } from '@/lib/daily/chainle'
 import type { FivefoldPuzzle } from '@/components/daily/FivefoldPlay'
 
@@ -29,6 +30,7 @@ import type { FivefoldPuzzle } from '@/components/daily/FivefoldPlay'
 const LOAD = {
   kabloom: () => import('@/app/games/kabloom/play'),
   famous: () => import('@/app/games/famous/play'),
+  fermi: () => import('@/app/games/fermi/play'),
   headcount: () => import('@/app/games/headcount/play'),
   chainle: () => import('@/app/games/chainle/play'),
   mini: () => import('@/components/mini/MiniPlay'),
@@ -43,6 +45,7 @@ const AnthropeumPlay = dynamic(LOAD.anthropeum)
 const KrillionPlay = dynamic(LOAD.krillion)
 const KabloomPlay = dynamic(LOAD.kabloom)
 const FamousPlay = dynamic(LOAD.famous)
+const FermiPlay = dynamic(LOAD.fermi)
 const HeadcountPlay = dynamic(LOAD.headcount)
 const ChainlePlay = dynamic(LOAD.chainle)
 const FivefoldPlay = dynamic(LOAD.fivefold)
@@ -79,6 +82,10 @@ const HOW: Record<DailyGameId, string[]> = {
   famous: [
     '5 comparisons. Pick the topic with more search interest over the last 5 years.',
     'The right topic stays on as the next comparison’s left side, with its total showing.',
+  ],
+  fermi: [
+    '3 estimation questions. Type a number for each and lock it in. 2500, 2.5k and 1e4 all work.',
+    'Each answer shows how many times off you were. 1.00× is exact.',
   ],
   headcount: ['Predict the crowd’s split, ranking, median, underdog and pie. Lock in one guess per room.'],
   chainle: [
@@ -131,9 +138,7 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
         title={GAMES[game].title}
         path={GAMES[game].url}
         day={day}
-        publishedOnly={
-          isNytGame(game) || game === 'chainle' || game === 'headcount' || game === 'kabloom' || game === 'famous'
-        }
+        publishedOnly={isNytGame(game) || ['chainle', 'headcount', 'kabloom', 'famous', 'fermi'].includes(game)}
         minDay={firstDay(game)}
         info={info}
         keys={GAME_KEYS[game]}
@@ -173,6 +178,7 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
       )}
       {data && game === 'kabloom' && <KabloomPlay key={key} puzzle={data.puzzle as KabloomPuzzle} dailyDay={day} />}
       {data && game === 'famous' && <FamousPlay key={key} puzzle={data.puzzle as FamousPuzzle} dailyDay={day} />}
+      {data && game === 'fermi' && <FermiPlay key={key} puzzle={data.puzzle as FermiPuzzle} dailyDay={day} />}
       {data && game === 'headcount' && <HeadcountPlay key={key} puzzle={data.puzzle as Party} />}
       {data && game === 'chainle' && <ChainlePlay key={key} puzzle={data.puzzle as Edition} />}
       {data && game === 'mini' && <MiniPlay key={key} puzzle={data.puzzle as MiniPuzzle} dailyDay={day} />}

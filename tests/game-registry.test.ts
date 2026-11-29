@@ -37,7 +37,6 @@ test('every publisher daily has a page that keeps its retired game, whose old ro
   for (const id of PLAY_IDS) {
     const url = playUrl(id)
     assert.ok(existsSync(`src/app${url}/page.tsx`), `${id} has a page at ${url}`)
-    assert.ok(!GAME_IDS.some((g) => GAMES[g].url === url), `${id} does not take a ranked game's route`)
     const old = PUBLISHER_PLAY[id].retired
     const redirect = `{ source: '/games/${old}', destination: '${url}', permanent: true }`
     assert.ok(config.includes(redirect), `/games/${old} redirects to ${url}`)

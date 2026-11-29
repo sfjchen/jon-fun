@@ -71,6 +71,11 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Enter Space', 'Next comparison'],
     ['S', 'Copy the result'],
   ],
+  fermi: [
+    ['0-9', 'Type an estimate'],
+    ['Enter', 'Lock in the estimate, then go to the next question'],
+    ['S', 'Copy the result'],
+  ],
   headcount: [
     ['Tab', 'Move between controls'],
     ['← → ↑ ↓', 'Adjust a slider or choose an option'],

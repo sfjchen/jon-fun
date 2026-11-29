@@ -11,6 +11,7 @@ const PREFIXES = [
   'headcount:v1:',
   'chainle:v1:',
   'famous:v1:',
+  'fermi:v1:',
   'daily-collection:v1:',
   'fivefold:nyt-v2:',
   'krillion:v3:',

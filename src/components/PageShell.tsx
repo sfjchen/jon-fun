@@ -50,6 +50,7 @@ export function PageShell({ children }: PageShellProps) {
     '/games/kabloom',
     '/games/kabloom/archive',
     '/games/famous',
+    '/games/fermi',
     '/games/headcount',
     '/games/headcount/archive',
     '/games/chainle',
@@ -87,13 +88,15 @@ export function PageShell({ children }: PageShellProps) {
                       ? 'kabloom'
                       : pathname?.startsWith('/games/famous')
                         ? 'famous'
-                        : pathname?.startsWith('/games/headcount')
-                          ? 'headcount'
-                          : pathname?.startsWith('/games/chainle')
-                            ? 'chainle'
-                            : PLAY_IDS.some((id) => playUrl(id) === pathname)
-                              ? 'geo'
-                              : undefined
+                        : pathname?.startsWith('/games/fermi')
+                          ? 'fermi'
+                          : pathname?.startsWith('/games/headcount')
+                            ? 'headcount'
+                            : pathname?.startsWith('/games/chainle')
+                              ? 'chainle'
+                              : PLAY_IDS.some((id) => playUrl(id) === pathname)
+                                ? 'geo'
+                                : undefined
   /** Pages that play or sync under the player's name ask a visitor with none for it. */
   const usesName =
     ownDailyHeader ||

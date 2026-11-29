@@ -211,12 +211,8 @@ export const VERIFIERS: Record<GameId, Verifier> = {
     const accepted = rounds.filter((r) => r?.accepted)
     return { score: accepted.reduce((t, r) => t + r!.score, 0), stats: { n: accepted.length, solved: true, max: 700 } }
   }),
-}
-
-/** Fermi server check, exported for registration when the native player lands. */
-export const fermiVerifier = verifier(
-  z.array(z.number().positive().finite()).length(FERMI_ROUNDS),
-  async (day, guesses) => {
+  // Fermi replays the 3 estimates against the dated answers and scores their geometric mean factor in hundredths.
+  fermi: verifier(z.array(z.number().positive().finite()).length(FERMI_ROUNDS), async (day, guesses) => {
     const sheet = await fermiForDay(day)
     const result = replayFermi(sheet, guesses)
     return typeof result === 'string'
@@ -230,5 +226,5 @@ export const fermiVerifier = verifier(
             puzzleId: String(sheet.editionId),
           },
         }
-  },
-)
+  }),
+}

@@ -15,11 +15,11 @@ import { TOP_LEVEL_PLAY } from '@/lib/publisher-collection'
 type Row = { name: string; day: string; score: number }
 
 /**
- * Renders the publisher game's page and, once loaded, the retired game's results on the player's board.
+ * Lists the results of the retired sfjc.dev game a publisher daily's page used to play, once loaded, for the
+ * player's board. Renders nothing when there are none.
  */
-export default function PublisherPlay({ id }: { id: PlayId }) {
-  const { title, site, about, retired } = PUBLISHER_PLAY[id]
-  const host = new URL(site).host
+export function RetiredScores({ id }: { id: PlayId }) {
+  const { title, retired } = PUBLISHER_PLAY[id]
   const old = RETIRED[retired]
   const [rows, setRows] = useState<Row[] | null>(null)
   const [failed, setFailed] = useState(false)
@@ -46,7 +46,37 @@ export default function PublisherPlay({ id }: { id: PlayId }) {
       window.removeEventListener(PLAYER_CHANGED, load)
     }
   }, [retired])
+  if (!failed && !rows?.length) return null
   const days = [...new Set(rows?.map((r) => r.day))]
+  return (
+    <section className="space-y-2 border-t border-[var(--ink-border)] pt-4" aria-label={`Earlier ${old.title}`}>
+      <h2 className="text-lg font-semibold">Earlier {old.title} scores</h2>
+      <p className="text-sm text-[var(--ink-muted)]">
+        Until 2026-11-28 this page played {old.title}, sfjc.dev’s own puzzle made from Natural Earth map data, not{' '}
+        {title}’s. {old.rules} These results are kept as they were and count on no board.
+      </p>
+      {failed && <p role="alert">Could not load the earlier scores.</p>}
+      <ul className="space-y-1">
+        {days.map((day) => (
+          <li key={day}>
+            <span className="text-[var(--ink-muted)] tabular-nums">{day}</span> ·{' '}
+            {rows!
+              .filter((r) => r.day === day)
+              .map((r) => `${r.name} ${retiredLabel(retired, r.score)}`)
+              .join(', ')}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/**
+ * Renders the publisher game's page with the retired game's results under it.
+ */
+export default function PublisherPlay({ id }: { id: PlayId }) {
+  const { title, site, about } = PUBLISHER_PLAY[id]
+  const host = new URL(site).host
   return (
     <div className="mx-auto max-w-3xl space-y-4" data-testid={`publisher-${id}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -81,27 +111,7 @@ export default function PublisherPlay({ id }: { id: PlayId }) {
         </Link>
         .
       </p>
-      {(failed || !!rows?.length) && (
-        <section className="space-y-2 border-t border-[var(--ink-border)] pt-4" aria-label={`Earlier ${old.title}`}>
-          <h2 className="text-lg font-semibold">Earlier {old.title} scores</h2>
-          <p className="text-sm text-[var(--ink-muted)]">
-            Until 2026-11-28 this page played {old.title}, sfjc.dev’s own puzzle made from Natural Earth map data, not{' '}
-            {title}’s. {old.rules} These results are kept as they were and count on no board.
-          </p>
-          {failed && <p role="alert">Could not load the earlier scores.</p>}
-          <ul className="space-y-1">
-            {days.map((day) => (
-              <li key={day}>
-                <span className="text-[var(--ink-muted)] tabular-nums">{day}</span> ·{' '}
-                {rows!
-                  .filter((r) => r.day === day)
-                  .map((r) => `${r.name} ${retiredLabel(retired, r.score)}`)
-                  .join(', ')}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <RetiredScores id={id} />
     </div>
   )
 }
