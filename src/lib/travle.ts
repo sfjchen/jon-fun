@@ -95,16 +95,16 @@ function touchesActiveFrontier(
 }
 
 /**
- * Replays ordered Travle country-code guesses against a dated route. Scores `maxGuesses + 1 - guesses.length` on a
- * win (`6` for optimal `+0` down to `1` for `+5`) and `0` on a loss, or returns an error message when invalid.
+ * Replays partial or finished Travle country-code guesses against a dated route. Returns attempts, solved state,
+ * remaining optimal steps, extra guesses, and score (`maxGuesses + 1 - guesses.length` on win, `0` on loss).
  */
-export function replayTravle(
+export function travleProgress(
   puzzle: Pick<TravleEdition, 'start' | 'target' | 'distance' | 'adjacency'>,
   guesses: readonly string[],
-): { score: number; solved: boolean; extra: number; attempts: TravleAttempt[] } | string {
+): { score: number; solved: boolean; extra: number; remaining: number; attempts: TravleAttempt[] } | string {
   const minGuesses = travleMinGuesses(puzzle.distance)
   const maxGuesses = travleMaxGuesses(puzzle.distance)
-  if (guesses.length === 0 || guesses.length > maxGuesses) {
+  if (guesses.length > maxGuesses) {
     return `Travle needs 1 to ${maxGuesses} guesses`
   }
   const valid = new Set(travleValidCodes(puzzle))
@@ -130,12 +130,35 @@ export function replayTravle(
     }
   }
 
-  if (!solved && guesses.length < maxGuesses) return 'Travle run is unfinished'
   return {
     score: solved ? maxGuesses + 1 - guesses.length : 0,
     solved,
     extra: Math.max(0, guesses.length - minGuesses),
+    remaining,
     attempts,
+  }
+}
+
+/**
+ * Replays ordered Travle country-code guesses against a dated route. Scores `maxGuesses + 1 - guesses.length` on a
+ * win (`6` for optimal `+0` down to `1` for `+5`) and `0` on a loss, or returns an error message when invalid.
+ */
+export function replayTravle(
+  puzzle: Pick<TravleEdition, 'start' | 'target' | 'distance' | 'adjacency'>,
+  guesses: readonly string[],
+): { score: number; solved: boolean; extra: number; attempts: TravleAttempt[] } | string {
+  const maxGuesses = travleMaxGuesses(puzzle.distance)
+  if (guesses.length === 0 || guesses.length > maxGuesses) {
+    return `Travle needs 1 to ${maxGuesses} guesses`
+  }
+  const progress = travleProgress(puzzle, guesses)
+  if (typeof progress === 'string') return progress
+  if (!progress.solved && guesses.length < maxGuesses) return 'Travle run is unfinished'
+  return {
+    score: progress.score,
+    solved: progress.solved,
+    extra: progress.extra,
+    attempts: progress.attempts,
   }
 }
 
