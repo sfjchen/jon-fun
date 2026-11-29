@@ -7,7 +7,16 @@ import { cellEntry, type Room, type RoomGame } from './types'
 
 type StoredPuzzle = { game: 'crossword'; board: CrosswordPuzzle }
 /** A seat in a room. `words` lists the clues (`12 Across`) this seat filled in, right or wrong, that are still filled. */
-type Player = { seat: string; name: string; seq: number; device?: string; late?: true; words?: string[] }
+type Player = {
+  seat: string
+  name: string
+  seq: number
+  device?: string
+  late?: true
+  words?: string[]
+  /** The clues this seat was first to complete correctly. Never sent to a browser before the room is solved. */
+  right?: string[]
+}
 type Row = {
   id: string
   puzzle: StoredPuzzle
@@ -63,7 +72,7 @@ function publicRoom(row: Row): Room {
   const { id, puzzle, entries, solved, version } = row
   // A player who rejoins from a new tab takes a new seat, so the roster lists each name once with all its words.
   const words = new Map<string, number>()
-  for (const player of row.players) words.set(player.name, (words.get(player.name) ?? 0) + (player.words?.length ?? 0))
+  for (const player of row.players) words.set(player.name, (words.get(player.name) ?? 0) + wordCount(row, player))
   const players = [...words].map(([name, words]) => ({ name, words }))
   const { date, title, credit, creditUrl, editionId, width, height, blocks, circles, clues } = puzzle.board
   return {
@@ -150,29 +159,56 @@ export async function readRoom(id: string) {
 }
 
 /**
- * Returns the seats with their word credit after an edit. A word belongs to the player who filled its last open
- * square, right or wrong, only while every square of it stays filled: once anyone erases a square, the credit is
- * gone, and whoever fills the word again takes it.
+ * Returns the seats with their word credit after an edit. Each seat keeps 2 lists.
+ * `words` is the live count shown while solving: a word belongs to the player who filled its last open square,
+ * right or wrong, only while every square of it stays filled, so the count never tells anyone whether a guess was
+ * right. Once anyone erases a square the credit is gone, and whoever fills the word again takes it.
+ * `right` is the final credit, read only once the grid is solved: a word goes for good to the first player who
+ * completed it with the correct answer, even if someone erased and retyped it later.
  */
-export function creditWords<P extends { seat: string; words?: string[] }>(
+export function creditWords<P extends { seat: string; words?: string[]; right?: string[] }>(
   players: P[],
   clues: { number: number | string; direction: string; cells: number[] }[],
   before: Record<number, string>,
   after: Record<number, string>,
   actor: { seat: string },
+  solution: readonly (string | null | undefined)[] = [],
 ): P[] {
   const label = (clue: { number: number | string; direction: string }) => `${clue.number} ${clue.direction}`
-  const open = new Set(clues.filter((clue) => !clue.cells.every((cell) => after[cell])).map(label))
+  const full = (grid: Record<number, string>, clue: { cells: number[] }) => clue.cells.every((cell) => grid[cell])
+  const correct = (grid: Record<number, string>, clue: { cells: number[] }) =>
+    clue.cells.every((cell) => grid[cell] && grid[cell] === solution[cell])
+  const open = new Set(clues.filter((clue) => !full(after, clue)).map(label))
   const kept = players.map((p) =>
     p.words?.some((w) => open.has(w)) ? { ...p, words: p.words.filter((w) => !open.has(w)) } : p,
   )
   const taken = new Set(kept.flatMap((p) => p.words ?? []))
   const won = clues
-    .filter((clue) => clue.cells.every((cell) => after[cell]) && !clue.cells.every((cell) => before[cell]))
+    .filter((clue) => full(after, clue) && !full(before, clue))
     .map(label)
     .filter((word) => !taken.has(word))
-  return kept.map((p) => (p.seat === actor.seat && won.length ? { ...p, words: [...(p.words ?? []), ...won] } : p))
+  const credited = new Set(players.flatMap((p) => p.right ?? []))
+  const right = clues
+    .filter((clue) => correct(after, clue) && !correct(before, clue))
+    .map(label)
+    .filter((word) => !credited.has(word))
+  return kept.map((p) =>
+    p.seat !== actor.seat
+      ? p
+      : {
+          ...p,
+          ...(won.length && { words: [...(p.words ?? []), ...won] }),
+          ...(right.length && { right: [...(p.right ?? []), ...right] }),
+        },
+  )
 }
+
+/**
+ * Counts a seat's words: the final credit once the room is solved, the live one before. A room solved before the
+ * final credit existed has none on any seat and keeps its live counts.
+ */
+const wordCount = (row: Pick<Row, 'solved' | 'players'>, p: Player) =>
+  (row.solved && row.players.some((q) => q.right) ? (p.right ?? []) : (p.words ?? [])).length
 
 function apply(row: Row, action: z.infer<typeof roomAction>): Change | null {
   const player = row.players.find((player) => player.seat === action.seat)
@@ -201,6 +237,7 @@ function apply(row: Row, action: z.infer<typeof roomAction>): Change | null {
           ...(device && { device }),
           ...(row.solved && !mine.some((p) => !p.late) && { late: true }),
           ...(dropped.some((p) => p.words) && { words: dropped.flatMap((p) => p.words ?? []) }),
+          ...(dropped.some((p) => p.right) && { right: dropped.flatMap((p) => p.right ?? []) }),
         },
       ],
     }
@@ -216,7 +253,7 @@ function apply(row: Row, action: z.infer<typeof roomAction>): Change | null {
     if (edit.value) entries[edit.cell] = edit.value
     else delete entries[edit.cell]
   }
-  const players = creditWords(row.players, clues, row.entries, entries, player).map((p) =>
+  const players = creditWords(row.players, clues, row.entries, entries, player, solution).map((p) =>
     p.seat === player.seat ? { ...p, seq: action.seq } : p,
   )
   return { players, entries, solved: solution.every((answer, cell) => !answer || entries[cell] === answer) }
@@ -263,5 +300,5 @@ export async function solvedCrossword(id: string, seat: string, day: string): Pr
   if (!row?.solved || !player) return null
   const { solution } = await crosswordForDay(day, false)
   if (row.puzzle.board.date !== day || row.puzzle.board.solution.join() !== solution.join()) return null
-  return row.players.filter((p) => p.name === player.name).reduce((sum, p) => sum + (p.words?.length ?? 0), 0)
+  return row.players.filter((p) => p.name === player.name).reduce((sum, p) => sum + wordCount(row, p), 0)
 }

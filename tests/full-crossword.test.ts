@@ -58,4 +58,12 @@ test('a crossword word loses its credit when a square is erased, and the next pl
   assert.deepEqual(players[0]!.words, [])
   players = creditWords(players, clues, { 0: 'X' }, { 0: 'X', 1: 'Q' }, b)
   assert.deepEqual(players[1]!.words, ['1 Across'])
+  // The final credit goes for good to the first player who completed the word correctly.
+  const solution = ['X', 'Y', 'W']
+  let final: { seat: string; words?: string[]; right?: string[] }[] = [a, b]
+  final = creditWords(final, clues, { 0: 'X' }, { 0: 'X', 1: 'Y' }, a, solution)
+  final = creditWords(final, clues, { 0: 'X', 1: 'Y' }, { 0: 'X' }, b, solution)
+  final = creditWords(final, clues, { 0: 'X' }, { 0: 'X', 1: 'Y' }, b, solution)
+  assert.deepEqual([final[0]!.right, final[0]!.words], [['1 Across'], []])
+  assert.deepEqual([final[1]!.right, final[1]!.words], [undefined, ['1 Across']])
 })
