@@ -17,7 +17,9 @@ import { findMatchingGroup, wordKey, type ConnectionsPuzzle } from '@/lib/connec
 import { artifactScore, type Artifact } from '@/lib/artifact-scoring'
 import { roomPoints } from '../headcount'
 import { replayKabloom } from '../kabloom'
+import { FAMOUS_ROUNDS, replayFamous } from '../famous'
 import { kabloomForDay } from './kabloom'
+import { famousForDay } from './famous'
 import { headcountForDay } from './headcount'
 import { chainleForDay } from './chainle'
 import { chainlePoints } from '../chainle-score'
@@ -50,7 +52,7 @@ let words: Promise<Set<string>> | null = null
 const MIN_CELL_SECONDS = 0.15,
   MIN_GUESS_SECONDS = 1
 
-export const VERIFIERS: Record<GameId, Verifier> = {
+export const VERIFIERS = {
   // Wordle replays each guess for its marks, word list and hard-mode rule, scoring 7 minus guesses (0 for a loss).
   fivefold: verifier(
     z
@@ -167,6 +169,22 @@ export const VERIFIERS: Record<GameId, Verifier> = {
     const score = moves.reduce((sum, word, i) => sum + chainlePoints(puzzle.pairs[i]!, word), 0)
     return { score, stats: { n: 5, solved: score === 5000 } }
   }),
+  famous: verifier(z.array(z.string().min(1).max(120)).length(FAMOUS_ROUNDS), async (day, picks) => {
+    const sheet = await famousForDay(day)
+    const score = replayFamous(sheet, picks)
+    return typeof score === 'string'
+      ? score
+      : {
+          score,
+          stats: {
+            n: score,
+            max: FAMOUS_ROUNDS,
+            solved: score === FAMOUS_ROUNDS,
+            sourceDate: sheet.date,
+            puzzleId: String(sheet.editionId),
+          },
+        }
+  }),
   // Orbs replays each round's attempts against the publisher's edition of the day: its answers, lives and orb
   // thresholds. Days before the publisher's editions ranked were scored on the sfjc.dev bank and take no new result.
   orbs: verifier(
@@ -191,4 +209,4 @@ export const VERIFIERS: Record<GameId, Verifier> = {
     const accepted = rounds.filter((r) => r?.accepted)
     return { score: accepted.reduce((t, r) => t + r!.score, 0), stats: { n: accepted.length, solved: true, max: 700 } }
   }),
-}
+} satisfies Record<GameId | 'famous', Verifier>

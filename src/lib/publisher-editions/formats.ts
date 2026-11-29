@@ -1,6 +1,7 @@
 /** Validates publisher-provided inputs for private local player development. */
 import { z } from 'zod'
 import { validDay } from '@/lib/daily'
+import { FAMOUS_ROUNDS } from '@/lib/famous'
 import { headcountEdition } from '@/lib/headcount'
 
 export const publisherGames = [
@@ -53,6 +54,28 @@ const kabloomEdition = z.looseObject({
   rounds: z.array(z.looseObject({ prompt: text, accepted: z.array(text).nonempty() })).length(7),
 })
 export type KabloomEdition = z.infer<typeof kabloomEdition>
+
+const famousTopic = z.looseObject({
+  id: text.max(120),
+  name: text,
+  total: z.number().int().nonnegative(),
+  weekly: z.array(z.number().int().nonnegative()).nonempty(),
+  image: z.looseObject({ src: text, credit: z.string(), license: z.string(), sourceUrl: z.string() }),
+})
+export const famousEdition = z.object({
+  chain: z
+    .array(famousTopic)
+    .length(FAMOUS_ROUNDS + 1)
+    .refine((chain) =>
+      chain.slice(1).every((topic, i) => {
+        const previous = chain[i]!
+        return (
+          topic.id !== previous.id && topic.total !== previous.total && topic.weekly.length === previous.weekly.length
+        )
+      }),
+    ),
+})
+export type FamousEdition = z.infer<typeof famousEdition>
 
 const fermiEdition = z.looseObject({
   rounds: z
@@ -108,6 +131,7 @@ export function validatePublisherEdition(game: PublisherGame, sourceDate: string
     throw new Error('Publisher returned a different edition')
   const { payload } = result
   if (game === 'kabloom') validateKabloom(payload)
+  if (game === 'famous') famousEdition.parse(payload)
   if (game === 'fermi') fermiEdition.parse(payload)
   if (game === 'headcount') {
     const party = headcountEdition.parse(payload.party ?? payload)
