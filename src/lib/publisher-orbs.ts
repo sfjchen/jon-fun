@@ -196,15 +196,17 @@ export function orbsOrbCount(puzzle: PublisherPuzzle, run: OrbsRun) {
 /**
  * 1 attempt in a round: a matching pair `[left, right]`, a sorted item `[item id, category]`, a clue answer
  * `[clue id, guess]` or `[clue id, guess, blank]` for a clue with a blank per answer, a list guess `[guess]`, or `[]`
- * to end a long list early or a round played on for fun.
+ * to end the round and show its answers.
  */
 export type OrbsMove = string[]
 export type OrbsMoves = Record<OrbColor, OrbsMove[]>
 /**
  * A round's state. A run saved before attempts were kept has no `moves` and cannot rank. `moves` holds the attempts up
  * to the point the orbs became final. `scored` is the count of answers that score, set once an answer is found after
- * the lives ran out. `neutral` lists the accepted non-answers as `[clue id, name]` and `wrong` the misses as
- * `[clue id, guess, name it resolved to]`, both lowercase past the id, which is '' outside clues.
+ * the lives ran out. `neutral` lists the accepted non-answers as `[clue id, name]`. `wrong` lists the misses: a written
+ * one as `[clue id, guess in lowercase, name it resolved to, line shown for it]` with '' for the id outside clues, and
+ * on the days that play by the original's rules a wrong pair as `[left, right]` and a missorted item, which is then
+ * closed, as `[item id, category]`.
  */
 export type OrbsRun = {
   correct: string[]
@@ -269,10 +271,12 @@ export function orbsSize(puzzle: PublisherPuzzle) {
 }
 
 /**
- * Tells whether a round is over: every answer found, or ended by the player.
+ * Tells whether a round is over: every answer found, or ended by the player. A sorting round that plays by the
+ * original's rules is over once every item has had its 1 try.
  */
 export function orbsDone(puzzle: PublisherPuzzle, run: OrbsRun) {
-  return run.correct.length >= orbsSize(puzzle) || !!run.ended
+  const closed = puzzle.type === 'categorization' && puzzle.original ? (run.wrong ?? []).length : 0
+  return run.correct.length + closed >= orbsSize(puzzle) || !!run.ended
 }
 
 /**
@@ -308,7 +312,10 @@ type Written = {
   only?: string | undefined
   mask?: PublisherMask | undefined
   reveal?: string | undefined
+  /** The note a miss the publisher did not list is shown with. */
   miss?: string | undefined
+  /** The letters every answer holds: a miss without them says so. */
+  lacks?: string | undefined
 }
 
 /**
@@ -359,18 +366,53 @@ function judgeWritten(typed: string, written: Written, run: OrbsRun): Judged {
   const shown =
     (!matching.kind && repeated > 1 ? null : findOrbsAnswer(guess, Object.keys(matching.pool), matching)) ?? guess
   const tried = (run.wrong ?? []).some(
-    ([from, text, name]) => from === clue && (text === guess.toLowerCase() || name === shown.toLowerCase()),
+    ([from, text, name]) =>
+      from === clue && (text === guess.toLowerCase() || name?.toLowerCase() === shown.toLowerCase()),
   )
   if (tried && !(clue && (found || spare))) return free('You already tried that answer.')
   if (found)
     return { id: ids[names.indexOf(found)]!, message: written.reveal ?? answerText(answers[names.indexOf(found)]!) }
   if (spare) return { ...free(answerText(written.neutral![neutral.indexOf(spare)]!)), keep: [clue, spare] }
+  // The line a miss is shown with, as the original words it: the publisher's note on a listed miss, or the name
+  // with what it lacks or the puzzle's note for any other.
   const expected = find(unexpected)
-  return {
-    id: null,
-    message: expected ? answerText(written.unexpected![unexpected.indexOf(expected)]!) : (written.miss ?? MISS),
-    wrong: [clue, guess.toLowerCase(), (expected ?? shown).toLowerCase()],
+  const note = expected ? written.unexpected![unexpected.indexOf(expected)]! : undefined
+  const name = expected ?? shown
+  const message =
+    note !== undefined
+      ? typeof note === 'string'
+        ? note
+        : (note.display ?? written.miss ?? note.name)
+      : written.lacks && !name.toLowerCase().includes(written.lacks.toLowerCase())
+        ? `${name} {{dim:— This answer does not contain the required Roman numeral: ${written.lacks}.}}`
+        : written.miss
+          ? `${name} *- ${written.miss}*`
+          : name
+  return { id: null, message, wrong: [clue, guess.toLowerCase(), name, message] }
+}
+
+/**
+ * Words the hint the original gives for a wrong pair of a puzzle that compares lifespans or counts: which side came
+ * first, or whether the right answer is more or fewer.
+ */
+function pairNudge(puzzle: Extract<PublisherPuzzle, { type: 'bijection' }>, left: string, right: string) {
+  const plain = (text: string) => text.replace(/\s*\{\{dim:[^{}]*\}\}/g, '').trim()
+  const a = puzzle.pairs.find((pair) => pair.itemA === left)
+  const b = puzzle.pairs.find((pair) => pair.itemB === right)
+  if (puzzle.wrongPairNudge === 'lifespan-comparison') {
+    if (!a?.lifespanA || !b?.lifespanB) return
+    if (a.lifespanA[1] < b.lifespanB[0]) return `${plain(left)} was before ${plain(right)}'s time.`
+    return a.lifespanA[0] > b.lifespanB[1] ? `${plain(left)} was after ${plain(right)}'s time.` : undefined
   }
+  if (puzzle.wrongPairNudge !== 'numeric-comparison') return
+  // 1 side is a count: the hint compares the count picked with the count the other side goes with.
+  const counted = Number.isFinite(Number(right))
+  const pair = counted ? a : Number.isFinite(Number(left)) ? b : undefined
+  if (!pair) return
+  const [truth, picked] = [Number(counted ? pair.itemB : pair.itemA), Number(counted ? right : left)]
+  if (!Number.isFinite(truth) || !Number.isFinite(picked) || truth === picked) return
+  const readings = picked === 1 ? '1 distinct clock reading' : picked + ' distinct clock readings'
+  return `${counted ? left : right} shows ${truth > picked ? 'more' : 'fewer'} than ${readings}.`
 }
 
 /**
@@ -388,18 +430,26 @@ export function judgeOrbs(puzzle: PublisherPuzzle, run: OrbsRun, move: OrbsMove)
     const pair = puzzle.pairs.find((entry) => !correct.includes(entry.id) && matches(entry))
     const neutral = puzzle.neutralPairs?.find(matches)
     const wrong = puzzle.expectedWrong?.find(matches)
+    // By the original's rules a wrong pair tried again is free.
+    const tried = puzzle.original && (run.wrong ?? []).some(([left, right]) => left === first && right === second)
+    const miss = tried
+      ? 'You already tried that match.'
+      : (pairNudge(puzzle, first, second) ?? 'Try a different match.')
     return {
       id: pair?.id ?? null,
-      message:
-        pair?.display ?? neutral?.display ?? wrong?.display ?? (pair ? 'Match found.' : 'Try a different match.'),
-      neutral: !!neutral,
+      message: pair?.display ?? neutral?.display ?? wrong?.display ?? (pair ? 'Match found.' : miss),
+      neutral: !!neutral || !!tried,
+      ...(puzzle.original && !pair && !neutral && !tried && { wrong: [first, second] }),
     }
   }
   if (puzzle.type === 'categorization') {
-    const item = puzzle.items.find((entry) => entry.id === first && !correct.includes(entry.id))
+    const closed = puzzle.original ? (run.wrong ?? []).map(([id]) => id) : []
+    const item = puzzle.items.find((entry) => entry.id === first && ![...correct, ...closed].includes(entry.id))
     if (!item || second === undefined) return null
-    return item.category === second
-      ? { id: item.id, message: item.reveal ?? 'Correct category.' }
+    if (item.category === second) return { id: item.id, message: item.reveal ?? 'Correct category.' }
+    // By the original's rules an item has 1 try: a miss closes it and shows where it belongs.
+    return puzzle.original
+      ? { id: null, message: item.category + (item.reveal ? ' — ' + item.reveal : ''), wrong: [item.id, second] }
       : { id: null, message: 'Try a different category.' }
   }
   if (puzzle.type === 'themed') {
@@ -423,6 +473,8 @@ export function judgeOrbs(puzzle: PublisherPuzzle, run: OrbsRun, move: OrbsMove)
           only: slot === undefined ? undefined : orbsAnswerName(clue.answers[slot]!),
           mask: { ...puzzle.inputMask, ...clue.inputMask },
           reveal: ids.length > 1 ? undefined : clue.reveal,
+          miss: clue.expectedWrongDefault,
+          lacks: clue.wrongAnswerMissingSubstring,
         },
         run,
       )
@@ -464,9 +516,10 @@ export function judgeOrbs(puzzle: PublisherPuzzle, run: OrbsRun, move: OrbsMove)
 /**
  * Applies 1 attempt to a round and returns the new state with the publisher's feedback line, or null when the round
  * is over or cannot take the attempt. An answer found twice and a free miss change nothing, apart from a non-answer
- * accepted for the first time, which the run keeps. A long list has no lives but keeps its misses. Once the orbs are
- * final the round goes on for fun: a miss costs no life, `[]` ends it, the attempts are no longer kept, and an answer
- * found after the lives ran out does not score. `refused` marks a guess the input mask turned away.
+ * accepted for the first time, which the run keeps. A long list has no lives but keeps its misses. `[]` ends the round
+ * at any time. Once the orbs are final the round goes on for fun: a miss costs no life, the attempts are no longer
+ * kept, and an answer found after the lives ran out does not score. By the original's rules the last pair of a
+ * matching round is matched along with the pair before it. `refused` marks a guess the input mask turned away.
  */
 export function playOrbs(
   puzzle: PublisherPuzzle,
@@ -477,14 +530,16 @@ export function playOrbs(
   const fun = orbsScored(puzzle, run)
   const moves = run.moves && !fun ? [...run.moves, move] : run.moves
   const next = (change: Partial<OrbsRun>) => ({ ...run, ...change, ...(moves && { moves }) })
-  if (!move.length) return puzzle.type === 'long-list' || fun ? { run: next({ ended: true }), message: '' } : null
+  if (!move.length) return { run: next({ ended: true }), message: '' }
   const result = judgeOrbs(puzzle, run, move)
   if (!result) return null
   const { id, message, neutral, refused, keep, wrong } = result
   if (id !== null) {
     if (run.correct.includes(id)) return { run, message: FOUND }
     const scored = run.misses >= ORB_LIVES ? { scored: run.scored ?? run.correct.length } : {}
-    return { run: next({ correct: [...run.correct, id], ...scored }), message }
+    const open = puzzle.type === 'bijection' && puzzle.original ? puzzle.pairs.filter((pair) => pair.id !== id) : []
+    const [last, more] = open.filter((pair) => !run.correct.includes(pair.id))
+    return { run: next({ correct: [...run.correct, id, ...(last && !more ? [last.id] : [])], ...scored }), message }
   }
   if (keep) return { run: next({ neutral: [...(run.neutral ?? []), keep] }), message }
   const lives = !fun && puzzle.type !== 'long-list'

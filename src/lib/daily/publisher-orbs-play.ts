@@ -15,6 +15,8 @@ import {
 
 const text = z.string()
 const optionalText = text.optional()
+/** A text the player can do without: any other shape reads as absent, so it never makes a day unplayable. */
+const soft = text.optional().catch(undefined)
 const texts = z.array(text)
 const alias = z.union([text, z.object({ value: text, mode: z.literal('contains'), wholeWord: z.boolean().optional() })])
 const aliases = z.record(text, z.array(alias))
@@ -39,6 +41,7 @@ const mask = z.object({
   pattern: optionalText,
   flags: optionalText,
   hint: optionalText,
+  size: z.number().positive().optional().catch(undefined),
 })
 const answerFields = {
   aliases: aliases.optional(),
@@ -53,14 +56,32 @@ const base = {
   explanation: optionalText,
   notice: optionalText,
   footnote: optionalText,
+  reveal: soft,
+  /** Set here, not by the publisher: the round plays by the original's rules, which the first ranked days did not. */
+  original: z.literal(true).optional(),
   starThresholds: z.tuple([threshold, threshold, threshold]),
 }
 const pair = z.object({ itemA: text, itemB: text, display: optionalText })
+const span = z.tuple([z.number(), z.number()]).optional().catch(undefined)
 const puzzleSchema = z.discriminatedUnion('type', [
   z.object({
     ...base,
     type: z.literal('bijection'),
-    pairs: z.array(pair.extend({ id: text, sortA: z.number().optional(), sortB: z.number().optional() })).min(1),
+    pairs: z
+      .array(
+        pair.extend({
+          id: text,
+          sortA: z.number().optional(),
+          sortB: z.number().optional(),
+          matchedDisplay: soft,
+          lifespanA: span,
+          lifespanB: span,
+        }),
+      )
+      .min(1),
+    separator: soft,
+    wrongPairNudge: soft,
+    revealOrder: soft,
     columnA: optionalText,
     columnB: optionalText,
     neutralPairs: z.array(pair).optional(),
@@ -71,6 +92,8 @@ const puzzleSchema = z.discriminatedUnion('type', [
     type: z.literal('categorization'),
     categories: texts.min(1),
     categoryIcons: z.record(text, text).optional(),
+    categoryButtonLabels: z.record(text, text).optional().catch(undefined),
+    showCategoryRemainingCounts: z.boolean().optional().catch(undefined),
     items: z
       .array(z.object({ id: text, text, description: optionalText, category: text, reveal: optionalText }))
       .min(1),
@@ -86,14 +109,21 @@ const puzzleSchema = z.discriminatedUnion('type', [
           hint: text,
           answers: answers.min(1),
           reveal: optionalText,
+          revealedHint: soft,
+          placeholder: soft,
+          inputType: soft,
           neutralAnswers: answers.optional(),
           expectedWrong: answers.optional(),
+          expectedWrongDefault: soft,
+          wrongAnswerMissingSubstring: soft,
           ...answerFields,
           pool: optionalText,
         }),
       )
       .min(1),
     placeholder: optionalText,
+    consonantVowelFeedback: z.boolean().optional().catch(undefined),
+    disableBlurSubmit: z.boolean().optional().catch(undefined),
     pools: z.record(text, matching).optional(),
   }),
   z.object({
@@ -106,6 +136,14 @@ const puzzleSchema = z.discriminatedUnion('type', [
     expectedWrongDefault: optionalText,
     // Capped, since the player resolves its markers with patterns that slow down on a very long text.
     progressList: text.max(20000).optional().catch(undefined),
+    groups: z
+      .array(z.object({ key: text, label: text, members: texts }))
+      .optional()
+      .catch(undefined),
+    groupDisplay: soft,
+    placeholderNoun: soft,
+    placeholderMode: soft,
+    disableBlurSubmit: z.boolean().optional().catch(undefined),
     matching: matching.optional(),
   }),
 ])
@@ -193,7 +231,7 @@ export function publisherOrbsPlayable(puzzles: Record<(typeof ORB_COLORS)[number
     ORB_COLORS.map((color) => {
       const parsed = puzzleSchema.safeParse(puzzles[color])
       if (!parsed.success) throw new Error(`Unsupported Daily Orbs puzzle in the ${color} slot.`)
-      const puzzle = parsed.data
+      const puzzle = { ...parsed.data, original: old ? undefined : (true as const) }
       if (puzzle.type === 'bijection' || puzzle.type === 'categorization') return [color, puzzle]
       if (puzzle.type !== 'themed') {
         const { pool, kind } = resolveMatching(puzzle.context, puzzle.aliases, puzzle.answers, [

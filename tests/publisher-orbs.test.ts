@@ -155,7 +155,35 @@ test('a round replays its attempts into correct answers, misses and its end', ()
     ['x', 'Fig'],
   ])
   assert.deepEqual([themed?.correct, themed?.misses, themed?.moves?.length], [['w'], 0, 1])
-  assert.equal(replayOrbs(orange, [[]]), null)
+  // `[]` gives up any round, at any time.
+  assert.deepEqual([replayOrbs(orange, [[]])?.ended, replayOrbs(orange, [[], ['Maple', 'Tree']])], [true, null])
+  // By the original's rules a wrong pair tried again is free, and the last pair is matched with the one before it.
+  const strict = { original: true as const }
+  const pairs = replayOrbs({ ...orange, ...strict }, [
+    ['Maple', 'Mineral'],
+    ['Maple', 'Mineral'],
+    ['Maple', 'Tree'],
+    ['Quartz', 'Mineral'],
+  ])
+  assert.deepEqual([pairs?.correct, pairs?.misses, pairs?.wrong], [['a', 'b', 'c'], 1, [['Maple', 'Mineral']]])
+  // A sorted item has 1 try: a miss closes it, and the round is over once every item has had its try.
+  const sorting = { ...green, ...strict }
+  const sorted = replayOrbs(sorting, [['s', 'Liquid']])
+  assert.deepEqual([sorted?.correct, sorted?.misses, sorted && orbsDone(sorting, sorted)], [[], 1, true])
+  assert.equal(
+    replayOrbs(sorting, [
+      ['s', 'Liquid'],
+      ['s', 'Solid'],
+    ]),
+    null,
+  )
+  assert.equal(
+    replayOrbs(green, [
+      ['s', 'Liquid'],
+      ['s', 'Solid'],
+    ])?.correct.length,
+    1,
+  )
 })
 
 test('written answers are judged like the original: pools, blocked names, parts and single near misses', () => {
