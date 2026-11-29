@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 46,
+  "sourceDate": "2026-11-29",
+  "sourceUrl": "https://crowdict.com/archive/46",
+  "payload": {
+    "prompts": [
+      {
+        "id": "crisps-brand",
+        "text": "Name a brand of chips or crisps"
+      },
+      {
+        "id": "simpsons-character",
+        "text": "Name a character from The Simpsons"
+      },
+      {
+        "id": "coffee-chain",
+        "text": "Name a coffee shop chain"
+      },
+      {
+        "id": "geo-region-south-eastern-asia",
+        "text": "Name a UN member country in South-eastern Asia, according to UN statistical regions"
+      },
+      {
+        "id": "superhero",
+        "text": "Name a superhero"
+      },
+      {
+        "id": "neurotransmitter",
+        "text": "Name a neurotransmitter"
+      },
+      {
+        "id": "tennis-term",
+        "text": "Name a term used in tennis"
+      },
+      {
+        "id": "blue-lock-character",
+        "text": "Name a character from Blue Lock"
+      },
+      {
+        "id": "historic-battle",
+        "text": "Name a battle from history"
+      },
+      {
+        "id": "football-club",
+        "text": "Name an association football (soccer) club, past or present"
+      }
+    ]
+  }
+}

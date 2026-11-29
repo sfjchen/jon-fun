@@ -1,0 +1,35 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 126,
+  "sourceDate": "2026-11-29",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q696",
+        "prompt": "How many people work for IKEA around the world?",
+        "unit": "people",
+        "answer": 217000,
+        "source": "IKEA Year in Review FY26",
+        "qualifier": "As of 2026."
+      },
+      {
+        "id": "q683",
+        "prompt": "How much play money comes in a box of classic Monopoly?",
+        "unit": "dollars",
+        "answer": 20580,
+        "source": "Wikipedia, Monopoly money",
+        "qualifier": "The standard US edition sold since 2008, every bill counted before any is dealt out."
+      },
+      {
+        "id": "q664",
+        "prompt": "What was the combined age of every athlete who won a medal at the Paris 2024 Olympics?",
+        "unit": "years",
+        "answer": 53000,
+        "source": "Olympics.com athlete data via data.gouv.fr",
+        "qualifier": "Each medalist's age when the Games opened, counting every member of a winning team. Paralympics not included."
+      }
+    ]
+  }
+}
