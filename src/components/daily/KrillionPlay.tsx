@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { logResult, markPracticeIfFuture, isPracticeResult } from '@/lib/results'
+import { LINK_OPENED, logResult, markPracticeIfFuture, isPracticeResult } from '@/lib/results'
 import { runKey } from '@/lib/daily/saved-run'
 import {
   answerLookup,
@@ -596,7 +596,12 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
                 <div className="flex items-stretch gap-1 border border-[#4de3ff55] bg-[#101d33]">
                   <Link
                     href="/games/noillirk"
-                    onClick={hideFlip}
+                    onClick={() => {
+                      try {
+                        localStorage.setItem(LINK_OPENED + 'noillirk', dailyDay)
+                      } catch {}
+                      hideFlip()
+                    }}
                     data-hotkey="n"
                     className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 hover:bg-[#16284a]"
                   >

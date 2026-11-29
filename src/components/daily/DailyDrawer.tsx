@@ -27,6 +27,7 @@ import {
   GAMES,
   SHELVES,
   SHELF_LINKS,
+  LINK_OPENED,
   shelfOfPath,
   PUBLIC_GROUP,
   PLAYING_KEY,
@@ -288,6 +289,14 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
   }
   const grid = 'grid grid-cols-2 gap-1.5 sm:gap-2 [&>li:last-child:nth-child(odd)]:col-span-2'
   /** Renders a game's tile for the picked day: its link, and the player's mark, score or words found. */
+  /** Reports whether an unscored shelf link was opened on the picked day in this browser. */
+  const opened = (id: string) => {
+    try {
+      return localStorage.getItem(LINK_OPENED + id) === sel
+    } catch {
+      return false
+    }
+  }
   const tile = (g: GameId) => {
     const r = done.get(g)
     // With no result yet, a game this browser has played on the day without finishing it is started.
@@ -303,6 +312,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
     }
     const row = 'flex min-w-0 items-center gap-1.5 rounded-xl border border-[var(--ink-border)] p-2 sm:gap-2.5'
     const name = 'min-w-0 flex-1 truncate text-[13px] font-semibold sm:text-[15px]'
+    const score = 'text-xs font-semibold text-[var(--ink-muted)] tabular-nums'
     const icon = (
       <Image
         src={`/doodles/notebook/${g}.svg`}
@@ -343,17 +353,23 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
           )}
           {!r && isPracticeResult(g, sel) ? (
             <span className="text-xs text-[var(--ink-muted)]">Practice</span>
-          ) : r?.game === 'bee' ? (
-            <span className="text-sm font-semibold tabular-nums" title={`${r.stats.n ?? 0} words found`}>
-              {r.stats.n ?? 0}
-              <span className="sr-only"> words</span>
-            </span>
-          ) : shownScore(r) ? (
-            <span className="text-sm font-semibold tabular-nums" title={`${resultLabel(r!)} ${GAMES[g].unit}`}>
-              {shownScore(r)}
-            </span>
           ) : (
-            <Mark state={state} />
+            // Every tile ends in the same circle. A game with a score or word count shows it just before the mark.
+            <>
+              {r?.game === 'bee' ? (
+                <span className={score} title={`${r.stats.n ?? 0} words found`}>
+                  {r.stats.n ?? 0}
+                  <span className="sr-only"> words</span>
+                </span>
+              ) : (
+                shownScore(r) && (
+                  <span className={score} title={`${resultLabel(r!)} ${GAMES[g].unit}`}>
+                    {shownScore(r)}
+                  </span>
+                )
+              )}
+              <Mark state={state} />
+            </>
           )}
         </Link>
       </li>
@@ -509,9 +525,20 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                 <li key={l.id}>
                   <Link
                     href={l.url + q}
-                    onClick={close}
+                    onClick={() => {
+                      // An unscored game has no result to read, so opening it on the day is what fills its circle.
+                      try {
+                        localStorage.setItem(LINK_OPENED + l.id, sel)
+                      } catch {}
+                      close()
+                    }}
                     title="Played here, with no score on the boards yet"
-                    className="flex min-w-0 items-center gap-1.5 rounded-xl border border-[var(--ink-border)] p-2 hover:bg-[var(--ink-paper)] sm:gap-2.5"
+                    className={
+                      'flex min-w-0 items-center gap-1.5 rounded-xl border p-2 sm:gap-2.5 ' +
+                      (opened(l.id)
+                        ? 'border-transparent bg-[var(--ink-paper)] hover:brightness-95'
+                        : 'border-[var(--ink-border)] hover:bg-[var(--ink-paper)]')
+                    }
                   >
                     <Image
                       src={`/doodles/notebook/${l.id}.svg`}
@@ -521,7 +548,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                       className="h-6 w-6 shrink-0 sm:h-8 sm:w-8"
                     />
                     <span className="min-w-0 flex-1 truncate text-[13px] font-semibold sm:text-[15px]">{l.title}</span>
-                    <span className="text-xs text-[var(--ink-muted)]">Play</span>
+                    <Mark state={opened(l.id) ? 'done' : 'none'} />
                   </Link>
                 </li>
               ))}

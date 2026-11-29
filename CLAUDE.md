@@ -15,6 +15,7 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4 + Supabase, deployed to Verce
 - Playwright CLI (`@playwright/test`), specs in `e2e/*.spec.ts`, config `playwright.config.ts`.
 - `npm run test:e2e` (starts the dev server on :3001, kill the port first), 1 area with `npm run test:e2e -- notes`, `test:e2e:deploy` (hits sfjc.dev).
 - Prefer mock routes in `e2e/helpers/*-mock.ts` for AI and sync. Deploy specs only for real APIs.
+- A local server uses the production database, and the browser pane and Chrome are signed in as a real player. Never play a game to the end under a real name in a check, on sfjc.dev or locally: use a context with no name, or block non-GET `/api/**` requests. Never fill a shared room or Spelling Bee on the public board. If a check did save results, delete exactly those rows (`game_results` by device and day) and reset their `account_state` runs before reporting.
 - After `npm update @playwright/test`, run `npm run playwright:install`.
 - Notes also has `npm run verify:notes`. Details in `docs/NOTES.md`.
 

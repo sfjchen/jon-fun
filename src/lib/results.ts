@@ -156,6 +156,8 @@ export const SHELVES: Record<Shelf, { title: string; ids: GameId[] }> = {
  * Games a shelf lists that have a page here but no verified score yet. They show as a tile in the drawer and stay off
  * the count, boards and streaks. One that gains a score moves into the shelf's id list and leaves this one.
  */
+/** Storage prefix for the last day an unscored shelf link was opened in this browser, which fills its circle. */
+export const LINK_OPENED = 'sfjc_link_opened:'
 export const SHELF_LINKS: Record<Shelf, { id: string; title: string; url: string }[]> = {
   daily: [{ id: 'noillirk', title: 'Noillirk', url: '/games/noillirk' }],
   beta: [],
