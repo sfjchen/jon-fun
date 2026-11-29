@@ -1,10 +1,19 @@
-/** MapTap's page: the publisher's daily and the retired Pin drop results. */
-import PublisherPlay from '@/components/PublisherPlay'
+/** Daily MapTap page: the publisher's dated edition in the shared daily shell, with the retired Pin drop results. */
+
+import DailyGame from '@/components/daily/DailyGame'
+import { RetiredScores } from '@/components/PublisherPlay'
 export const metadata = { title: 'MapTap' }
 
 /**
- * Renders the MapTap page.
+ * Renders the edition for the `?d=` day, or today.
  */
 export default function Page() {
-  return <PublisherPlay id="maptap" />
+  return (
+    <>
+      <DailyGame game="maptap" />
+      <div className="mx-auto mt-6 w-full max-w-xl">
+        <RetiredScores id="maptap" />
+      </div>
+    </>
+  )
 }

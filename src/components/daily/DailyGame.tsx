@@ -23,6 +23,9 @@ import type { Party } from '@/lib/headcount'
 import type { KabloomPuzzle } from '@/lib/kabloom'
 import type { FamousPuzzle } from '@/lib/daily/famous'
 import type { FermiPuzzle } from '@/lib/daily/fermi'
+import type { WorldlePuzzle } from '@/lib/daily/worldle'
+import type { TravlePuzzle } from '@/lib/daily/travle'
+import type { MapTapPuzzle } from '@/lib/daily/maptap'
 import type { Edition } from '@/lib/daily/chainle'
 import type { FivefoldPuzzle } from '@/components/daily/FivefoldPlay'
 
@@ -31,6 +34,9 @@ const LOAD = {
   kabloom: () => import('@/app/games/kabloom/play'),
   famous: () => import('@/app/games/famous/play'),
   fermi: () => import('@/app/games/fermi/play'),
+  worldle: () => import('@/app/games/worldle/play'),
+  travle: () => import('@/app/games/travle/play'),
+  maptap: () => import('@/app/games/maptap/play'),
   headcount: () => import('@/app/games/headcount/play'),
   chainle: () => import('@/app/games/chainle/play'),
   mini: () => import('@/components/mini/MiniPlay'),
@@ -46,6 +52,9 @@ const KrillionPlay = dynamic(LOAD.krillion)
 const KabloomPlay = dynamic(LOAD.kabloom)
 const FamousPlay = dynamic(LOAD.famous)
 const FermiPlay = dynamic(LOAD.fermi)
+const WorldlePlay = dynamic(LOAD.worldle)
+const TravlePlay = dynamic(LOAD.travle)
+const MapTapPlay = dynamic(LOAD.maptap)
 const HeadcountPlay = dynamic(LOAD.headcount)
 const ChainlePlay = dynamic(LOAD.chainle)
 const FivefoldPlay = dynamic(LOAD.fivefold)
@@ -86,6 +95,18 @@ const HOW: Record<DailyGameId, string[]> = {
   fermi: [
     '3 estimation questions. Type a number for each and lock it in. 2500, 2.5k and 1e4 all work.',
     'Each answer shows how many times off you were. 1.00× is exact.',
+  ],
+  worldle: [
+    'Name the country or territory from its outline in 6 guesses.',
+    'Each miss shows how far away it is, which way to go and how close you are in percent.',
+  ],
+  travle: [
+    'Link the 2 countries by naming the ones between them, in any order.',
+    'Green is on a shortest route, orange is a detour that still helps, red does not help. You get 5 guesses beyond the shortest route.',
+  ],
+  maptap: [
+    'Drop a pin where each of the 5 places is, then lock it in.',
+    'A tap scores up to 100 by distance. Round 3 counts double and rounds 4 and 5 triple, for 1,000 in all.',
   ],
   headcount: ['Predict the crowd’s split, ranking, median, underdog and pie. Lock in one guess per room.'],
   chainle: [
@@ -138,7 +159,10 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
         title={GAMES[game].title}
         path={GAMES[game].url}
         day={day}
-        publishedOnly={isNytGame(game) || ['chainle', 'headcount', 'kabloom', 'famous', 'fermi'].includes(game)}
+        publishedOnly={
+          isNytGame(game) ||
+          ['chainle', 'headcount', 'kabloom', 'famous', 'fermi', 'worldle', 'travle', 'maptap'].includes(game)
+        }
         minDay={firstDay(game)}
         info={info}
         keys={GAME_KEYS[game]}
@@ -179,6 +203,9 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
       {data && game === 'kabloom' && <KabloomPlay key={key} puzzle={data.puzzle as KabloomPuzzle} dailyDay={day} />}
       {data && game === 'famous' && <FamousPlay key={key} puzzle={data.puzzle as FamousPuzzle} dailyDay={day} />}
       {data && game === 'fermi' && <FermiPlay key={key} puzzle={data.puzzle as FermiPuzzle} dailyDay={day} />}
+      {data && game === 'worldle' && <WorldlePlay key={key} puzzle={data.puzzle as WorldlePuzzle} dailyDay={day} />}
+      {data && game === 'travle' && <TravlePlay key={key} puzzle={data.puzzle as TravlePuzzle} dailyDay={day} />}
+      {data && game === 'maptap' && <MapTapPlay key={key} puzzle={data.puzzle as MapTapPuzzle} dailyDay={day} />}
       {data && game === 'headcount' && <HeadcountPlay key={key} puzzle={data.puzzle as Party} />}
       {data && game === 'chainle' && <ChainlePlay key={key} puzzle={data.puzzle as Edition} />}
       {data && game === 'mini' && <MiniPlay key={key} puzzle={data.puzzle as MiniPuzzle} dailyDay={day} />}

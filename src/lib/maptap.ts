@@ -3,6 +3,9 @@
 import type { MapTapEdition } from './publisher-editions/formats'
 
 export const MAPTAP_ROUNDS = 5
+/** How many times each round's 0-to-100 score counts toward the total, as the publisher weights them. */
+export const MAPTAP_WEIGHTS = [1, 1, 2, 3, 3] as const
+export const MAPTAP_MAX = 1000
 export const MAPTAP_MAX_DISTANCE_KM = 16250
 export const MAPTAP_ZERO_CUTOFF_KM = 16750
 export const MAPTAP_RUN_PREFIX = 'maptap:v1'
@@ -46,7 +49,7 @@ export function maptapOrderedCities({ cities, readOrder }: Pick<MapTapEdition, '
   return readOrder.map((id) => byId.get(id)!)
 }
 
-/** Replays five coordinate taps against a MapTap sheet and returns the 0-to-500 total score. */
+/** Replays five coordinate taps against a MapTap sheet and returns the weighted 0-to-1000 total score. */
 export function replayMapTap(
   puzzle: Pick<MapTapEdition, 'cities' | 'readOrder'>,
   taps: readonly MapTapGuess[],
@@ -69,7 +72,7 @@ export function replayMapTap(
     const city = ordered[i]!
     const distanceKm = maptapDistanceKm(tap.lat, tap.lng, city.lat, city.lng)
     const { score } = maptapRoundScore(distanceKm)
-    total += score
+    total += score * MAPTAP_WEIGHTS[i]!
     rounds.push({ id: city.id, name: city.name, distanceKm, score })
   }
   return { score: total, rounds }
@@ -82,6 +85,8 @@ export function maptapShareText(
 ): string {
   const replayed = replayMapTap(puzzle, taps)
   if (typeof replayed === 'string') return ''
-  const marks = replayed.rounds.map((r) => (r.score === 100 ? '🎯' : r.score >= 80 ? '🟩' : r.score >= 50 ? '🟨' : '🟥')).join('')
-  return `MapTap #${puzzle.editionId} · ${puzzle.date}\n${marks}\n${replayed.score}/500 · sfjc.dev/games/maptap`
+  const marks = replayed.rounds
+    .map((r) => (r.score === 100 ? '🎯' : r.score >= 80 ? '🟩' : r.score >= 50 ? '🟨' : '🟥'))
+    .join('')
+  return `MapTap #${puzzle.editionId} · ${puzzle.date}\n${marks}\n${replayed.score}/${MAPTAP_MAX} · sfjc.dev/games/maptap`
 }

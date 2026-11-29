@@ -76,6 +76,23 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Enter', 'Lock in the estimate, then go to the next question'],
     ['S', 'Copy the result'],
   ],
+  worldle: [
+    ['A-Z', 'Type a country or territory'],
+    ['↑ ↓', 'Move through the suggestions'],
+    ['Enter', 'Guess the highlighted one'],
+    ['S', 'Copy the result'],
+  ],
+  travle: [
+    ['A-Z', 'Type a country'],
+    ['↑ ↓', 'Move through the suggestions'],
+    ['Enter', 'Guess the highlighted one'],
+    ['S', 'Copy the result'],
+  ],
+  maptap: [
+    ['Tab', 'Move between the map and the buttons'],
+    ['Enter', 'Lock in the pin, then go to the next place'],
+    ['S', 'Copy the result'],
+  ],
   headcount: [
     ['Tab', 'Move between controls'],
     ['← → ↑ ↓', 'Adjust a slider or choose an option'],

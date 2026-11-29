@@ -3,7 +3,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { maptapForDay } from '../src/lib/daily/maptap'
-import { maptapVerifier } from '../src/lib/daily/verify'
+import { VERIFIERS } from '../src/lib/daily/verify'
+
+const maptapVerifier = VERIFIERS.maptap
 import {
   maptapDistanceKm,
   maptapOrderedCities,
@@ -32,12 +34,19 @@ test('MapTap computes Haversine distance and exponential-decay round scores', ()
 test('MapTap replays ordered rounds and rejects invalid tap counts or coordinates', () => {
   const perfect = replayMapTap(parsed, exactTaps)
   assert.ok(typeof perfect !== 'string')
-  assert.equal(perfect.score, 500)
+  assert.equal(perfect.score, 1000)
   assert.equal(perfect.rounds[0]!.id, '2000-01-01-first')
 
   const mixed = replayMapTap(parsed, [{ lat: 48.8566, lng: 2.3522 }, ...exactTaps.slice(1)])
   assert.ok(typeof mixed !== 'string')
-  assert.ok(mixed.score > 400 && mixed.score < 500)
+  assert.ok(mixed.score > 900 && mixed.score < 1000)
+  // Round 3 counts double and rounds 4 and 5 triple, as on maptap.gg.
+  const lateMiss = replayMapTap(parsed, [
+    ...exactTaps.slice(0, 4),
+    { lat: -exactTaps[4]!.lat, lng: exactTaps[4]!.lng > 0 ? exactTaps[4]!.lng - 180 : exactTaps[4]!.lng + 180 },
+  ])
+  assert.ok(typeof lateMiss !== 'string')
+  assert.equal(lateMiss.score, 700 + 3 * lateMiss.rounds[4]!.score)
 
   assert.match(String(replayMapTap(parsed, exactTaps.slice(0, 4))), /five taps/)
   assert.match(String(replayMapTap(parsed, [{ lat: 95, lng: 0 }, ...exactTaps.slice(1)])), /valid latitude/)
@@ -52,10 +61,10 @@ test('MapTap refuses incomplete readOrder and verifier checks only the requested
   assert.equal(maptapVerifier.moves.safeParse(exactTaps.slice(1)).success, false)
   const moves = maptapVerifier.moves.parse(exactTaps)
   assert.deepEqual(await maptapVerifier.check(synthetic.sourceDate, moves as never, {}), {
-    score: 500,
+    score: 1000,
     stats: {
       n: 5,
-      max: 500,
+      max: 1000,
       solved: true,
       sourceDate: synthetic.sourceDate,
       puzzleId: String(synthetic.editionId),
@@ -81,6 +90,6 @@ test('MapTap helpers format keys and share text', () => {
   assert.equal(maptapRunKey('2026-11-28'), 'maptap:v1:2026-11-28:2026-11-28')
   assert.equal(
     maptapShareText({ ...parsed, date: synthetic.sourceDate, editionId: synthetic.editionId }, exactTaps),
-    'MapTap #1 · 2000-01-01\n🎯🎯🎯🎯🎯\n500/500 · sfjc.dev/games/maptap',
+    'MapTap #1 · 2000-01-01\n🎯🎯🎯🎯🎯\n1000/1000 · sfjc.dev/games/maptap',
   )
 })

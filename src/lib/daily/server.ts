@@ -30,6 +30,21 @@ export async function dailyPuzzle(
     const puzzle = await fermiForDay(day)
     return { day, sourceDate: puzzle.date, puzzle }
   }
+  if (game === 'worldle') {
+    const { worldleForDay } = await import('./worldle')
+    const puzzle = await worldleForDay(day)
+    return { day, sourceDate: puzzle.date, puzzle }
+  }
+  if (game === 'travle') {
+    const { travleForDay } = await import('./travle')
+    const puzzle = await travleForDay(day)
+    return { day, sourceDate: puzzle.date, puzzle }
+  }
+  if (game === 'maptap') {
+    const { maptapForDay } = await import('./maptap')
+    const puzzle = await maptapForDay(day)
+    return { day, sourceDate: puzzle.date, puzzle }
+  }
   if (game === 'headcount') {
     const { headcountForDay } = await import('./headcount')
     const puzzle = await headcountForDay(day)

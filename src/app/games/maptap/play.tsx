@@ -2,7 +2,7 @@
 
 /**
  * MapTap player: five ordered city-location rounds on a world map. Each round lets the player place a pin, reveals
- * the target coordinates with distance in kilometers and a 0–100 score, and logs the 0–500 total when complete.
+ * the target coordinates with distance in kilometers and a 0–100 score, and logs the weighted 0–1000 total when complete.
  */
 
 import { useEffect, useState } from 'react'
@@ -10,7 +10,9 @@ import MapPicker from '@/components/daily/MapPicker'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import type { MapTapPuzzle } from '@/lib/daily/maptap'
 import {
+  MAPTAP_MAX,
   MAPTAP_ROUNDS,
+  MAPTAP_WEIGHTS,
   maptapDistanceKm,
   maptapRoundScore,
   maptapRunKey,
@@ -18,7 +20,7 @@ import {
   replayMapTap,
   type MapTapGuess,
 } from '@/lib/maptap'
-import { logResult, type GameId } from '@/lib/results'
+import { logResult } from '@/lib/results'
 
 /** Checks whether an unknown value is a valid latitude/longitude tap. */
 function isValidTap(value: unknown): value is MapTapGuess {
@@ -92,7 +94,7 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
     const { score } = maptapRoundScore(distanceKm)
     return { id: target.id, name: target.name, distanceKm, score }
   })
-  const totalScore = roundResults.reduce((sum, r) => sum + r.score, 0)
+  const totalScore = roundResults.reduce((sum, r, i) => sum + r.score * MAPTAP_WEIGHTS[i]!, 0)
   const revealedTap = revealed ? moves[revealRound] : undefined
   const revealedResult = revealed ? roundResults[revealRound] : undefined
   const activePin = revealed ? revealedTap : draftPin
@@ -109,12 +111,12 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
     if (next.length === MAPTAP_ROUNDS) {
       const replayed = replayMapTap(puzzle, next)
       if (typeof replayed !== 'string') {
-        logResult('maptap' as GameId, replayed.score, MAPTAP_ROUNDS, dailyDay, {
+        logResult('maptap', replayed.score, MAPTAP_ROUNDS, dailyDay, {
           moves: next,
           solved: replayed.rounds.every((r) => r.distanceKm === 0),
           sourceDate: puzzle.date,
           puzzleId: String(puzzle.editionId),
-          max: MAPTAP_ROUNDS * 100,
+          max: MAPTAP_MAX,
         })
       }
     }
@@ -139,7 +141,7 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
         <p>{playing ? `${activeIndex + 1}/${MAPTAP_ROUNDS}` : 'Finished'}</p>
         <p className="text-sm text-[var(--ink-muted)]">#{puzzle.editionId}</p>
         <p className="tabular-nums" data-testid={playing ? undefined : 'maptap-result'}>
-          {totalScore}/{MAPTAP_ROUNDS * 100}
+          {totalScore}/{MAPTAP_MAX}
         </p>
       </div>
 
@@ -148,12 +150,14 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
           <div className="space-y-0.5 text-center">
             <p className="text-xs font-medium tracking-wide text-[var(--ink-muted)] uppercase">
               {revealed ? 'Location revealed' : 'Tap on the map'}
+              {MAPTAP_WEIGHTS[activeIndex]! > 1 && ` · counts ${MAPTAP_WEIGHTS[activeIndex]}×`}
             </p>
             <h2 className="text-lg font-bold sm:text-xl">{city.name}</h2>
             {revealed && revealedResult && (
               <p className="text-sm font-semibold text-[var(--game-color)] tabular-nums">
                 {roundMark(revealedResult.score)} {revealedResult.distanceKm.toLocaleString('en-US')} km away · +
-                {revealedResult.score} pts
+                {revealedResult.score * MAPTAP_WEIGHTS[revealRound]!} pts
+                {MAPTAP_WEIGHTS[revealRound]! > 1 && ` (${revealedResult.score} × ${MAPTAP_WEIGHTS[revealRound]})`}
               </p>
             )}
           </div>
@@ -206,12 +210,7 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
               )}
 
               <div className="flex justify-center">
-                <button
-                  type="button"
-                  className={button}
-                  data-hotkey="Enter Space"
-                  onClick={() => setRevealRound(null)}
-                >
+                <button type="button" className={button} data-hotkey="Enter Space" onClick={() => setRevealRound(null)}>
                   {activeIndex + 1 < MAPTAP_ROUNDS ? 'Next location' : 'See result'}
                 </button>
               </div>
@@ -223,7 +222,7 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
       {!playing && (
         <div className={`${card} space-y-3 text-center`}>
           <h2 className="text-2xl font-bold tabular-nums">
-            {totalScore} / {MAPTAP_ROUNDS * 100}
+            {totalScore} / {MAPTAP_MAX}
           </h2>
           <p className="text-sm text-[var(--ink-muted)]">
             <SavedNote />
@@ -257,7 +256,8 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
                 </strong>
               </span>
               <span className="shrink-0 text-[var(--ink-muted)] tabular-nums">
-                {round.distanceKm.toLocaleString('en-US')} km · {round.score}/100
+                {round.distanceKm.toLocaleString('en-US')} km · {round.score}
+                {MAPTAP_WEIGHTS[i]! > 1 && ` × ${MAPTAP_WEIGHTS[i]}`}
               </span>
             </li>
           ))}

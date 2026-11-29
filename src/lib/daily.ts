@@ -35,6 +35,7 @@ export function isNytGame(game: string): game is NytGame {
 export function firstDay(game: string): string {
   if (game === 'famous') return '2026-10-01'
   if (game === 'fermi') return '2026-07-27'
+  if (game === 'worldle' || game === 'travle' || game === 'maptap') return '2026-11-28'
   if (game === 'headcount') return '2026-11-26'
   if (game === 'chainle') return '2026-08-20'
   if (game === 'orbs') return PUBLISHER_ORBS_FIRST_DAY

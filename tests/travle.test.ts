@@ -3,7 +3,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { travleForDay } from '../src/lib/daily/travle'
-import { travleVerifier } from '../src/lib/daily/verify'
+import { VERIFIERS } from '../src/lib/daily/verify'
+
+const travleVerifier = VERIFIERS.travle
 import { travleEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import {
   replayTravle,

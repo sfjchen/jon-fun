@@ -40,23 +40,21 @@ test('Chainle opens the first archive edition and plays its recorded rounds', as
   await expect(page.getByRole('button', { name: 'Copy result', exact: true })).toBeVisible()
 })
 
-test('original geography games open from their old URLs and preserve the publisher player boundary', async ({
+test('original geography games open from their old URLs and play natively with no publisher frame', async ({
   page,
 }) => {
   await mockSyncIdentity(page)
   await page.route('**/api/results**', (route) => route.fulfill({ json: { rows: [], legacyRows: [] } }))
-  for (const [old, game, title, site] of [
-    ['outline', 'worldle', 'Worldle', 'https://worldle.teuteuf.fr'],
-    ['hop', 'travle', 'Travle', 'https://travle.earth'],
-    ['pin', 'maptap', 'MapTap', 'https://maptap.gg'],
-    ['ballpark', 'fermi', 'Fermi', 'https://fermi.gg'],
+  for (const [old, game, title] of [
+    ['outline', 'worldle', 'Worldle'],
+    ['hop', 'travle', 'Travle'],
+    ['pin', 'maptap', 'MapTap'],
+    ['ballpark', 'fermi', 'Fermi'],
   ] as const) {
-    await page.route(site + '/**', (route) => route.fulfill({ body: title }))
     await page.goto('/games/' + old)
     await expect(page).toHaveURL(new RegExp('/games/' + game + '$'))
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
-    // Fermi plays natively here, so like the 2 that refuse a frame it shows no publisher player.
-    if (game !== 'maptap') await expect(page.locator('iframe')).toHaveCount(0)
-    else await expect(page.getByTitle(title + ' daily game')).toHaveAttribute('src', site)
+    // All 4 play natively here now, so none shows a publisher frame.
+    await expect(page.locator('iframe')).toHaveCount(0)
   }
 })

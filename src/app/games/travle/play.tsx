@@ -9,7 +9,7 @@
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import type { TravlePuzzle } from '@/lib/daily/travle'
-import { logResult, type GameId } from '@/lib/results'
+import { logResult } from '@/lib/results'
 import { replayTravle, travleProgress, travleRunKey, travleShareText, type TravleMark } from '@/lib/travle'
 
 type CountryOption = TravlePuzzle['countries'][number]
@@ -109,7 +109,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
     const next = [...guesses, country.code]
     const replayed = replayTravle(puzzle, next)
     if (typeof replayed !== 'string') {
-      logResult('travle' as GameId, replayed.score, next.length, dailyDay, {
+      logResult('travle', replayed.score, next.length, dailyDay, {
         moves: next,
         solved: replayed.solved,
         sourceDate: puzzle.date,

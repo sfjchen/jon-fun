@@ -24,6 +24,9 @@ export type GameId =
   | 'kabloom'
   | 'famous'
   | 'fermi'
+  | 'worldle'
+  | 'travle'
+  | 'maptap'
 export const GAMES: Record<
   GameId,
   { title: string; url: string; max: number; unit: string; rules: string; lowerIsBetter?: boolean }
@@ -52,6 +55,30 @@ export const GAMES: Record<
     lowerIsBetter: true,
     rules:
       '3 estimates, each scored by how many times off it is, up to 1,000×. The day’s score is their geometric mean, lower is better, stored in hundredths. Your first finished sheet ranks.',
+  },
+  worldle: {
+    title: 'Worldle',
+    url: '/games/worldle',
+    max: 6,
+    unit: 'points',
+    rules:
+      'Name the territory from its outline in 6 guesses. 6 points for the first guess down to 1 for the sixth, 0 for a miss. Your first finished sheet ranks.',
+  },
+  travle: {
+    title: 'Travle',
+    url: '/games/travle',
+    max: 6,
+    unit: 'points',
+    rules:
+      'Link 2 countries through their neighbours. 6 points for the shortest route, 1 less per extra guess, 0 when the 5 extra guesses run out. Your first finished route ranks.',
+  },
+  maptap: {
+    title: 'MapTap',
+    url: '/games/maptap',
+    max: 1000,
+    unit: 'points',
+    rules:
+      'Tap 5 places on the map. Each tap scores up to 100 by distance, and rounds 3, 4 and 5 count 2, 3 and 3 times. Your first finished sheet ranks.',
   },
   headcount: {
     title: 'Headcount',
@@ -162,7 +189,17 @@ export const COLLAB_IDS: GameId[] = ['bee', 'crossword']
 /** The main games: the Daily drawer, its boards, streaks and nudges. The drawer and boards size to this list. */
 export const DAILY_IDS: GameId[] = ['connections', 'fivefold', 'mini', 'krillion', 'anthropeum', 'bee', 'crossword']
 /** The games still being built. They have their own Beta drawer and boards and never count toward Daily. */
-export const BETA_IDS: GameId[] = ['kabloom', 'headcount', 'chainle', 'orbs', 'famous', 'fermi']
+export const BETA_IDS: GameId[] = [
+  'kabloom',
+  'headcount',
+  'chainle',
+  'orbs',
+  'famous',
+  'fermi',
+  'worldle',
+  'travle',
+  'maptap',
+]
 /** Every game with a daily puzzle and a verified score, Daily first. Each shelf lists its own in this order. */
 export const GAME_IDS: GameId[] = [...DAILY_IDS, ...BETA_IDS]
 export type Shelf = 'daily' | 'beta'
@@ -221,6 +258,10 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'crossword') return score > 0 ? 'Solved' : '–'
   if (game === 'kabloom' || game === 'famous') return `${score}/${GAMES[game].max}`
   if (game === 'fermi') return formatFactor(score / 100)
+  // Both score 7 minus the guess that solved it, shown the publisher's way: Worldle's guess count, Travle's extras.
+  if (game === 'worldle') return `${score > 0 ? 7 - score : 'X'}/6`
+  if (game === 'travle') return score > 0 ? `+${6 - score}` : 'X'
+  if (game === 'maptap') return `${score}/${GAMES.maptap.max}`
   return game === 'mini'
     ? formatTime(Math.round(score))
     : game === 'connections'

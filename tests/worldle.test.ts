@@ -2,7 +2,9 @@
 
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { worldleVerifier } from '../src/lib/daily/verify'
+import { VERIFIERS } from '../src/lib/daily/verify'
+
+const worldleVerifier = VERIFIERS.worldle
 import { worldleForDay } from '../src/lib/daily/worldle'
 import { validatePublisherEdition, worldleEdition } from '../src/lib/publisher-editions/formats'
 import {

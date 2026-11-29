@@ -51,7 +51,10 @@ export function worldleDistance(from: WorldleCountry, to: WorldleCountry): numbe
   const lat1 = from.latitude * rad
   const lat2 = to.latitude * rad
   const dLon = (to.longitude - from.longitude) * rad
-  const cos = Math.min(1, Math.max(-1, Math.sin(lat1) * Math.sin(lat2) + Math.cos(lat1) * Math.cos(lat2) * Math.cos(dLon)))
+  const cos = Math.min(
+    1,
+    Math.max(-1, Math.sin(lat1) * Math.sin(lat2) + Math.cos(lat1) * Math.cos(lat2) * Math.cos(dLon)),
+  )
   return Math.round(Math.acos(cos) * EARTH_RADIUS)
 }
 

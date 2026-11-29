@@ -8,7 +8,7 @@
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import type { WorldlePuzzle } from '@/lib/daily/worldle'
-import { logResult, type GameId } from '@/lib/results'
+import { logResult } from '@/lib/results'
 import {
   WORLDLE_COUNTRIES,
   WORLDLE_MAX_GUESSES,
@@ -153,7 +153,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
     const next = [...guesses, country.code]
     const replayed = replayWorldle(puzzle.countryCode, next)
     if (typeof replayed !== 'string') {
-      logResult('worldle' as GameId, replayed.score, next.length, dailyDay, {
+      logResult('worldle', replayed.score, next.length, dailyDay, {
         moves: next,
         solved: replayed.solved,
         sourceDate: puzzle.date,

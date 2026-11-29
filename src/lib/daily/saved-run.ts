@@ -38,6 +38,9 @@ const PREFIX: Record<DailyGameId, string> = {
   kabloom: 'kabloom:v1',
   famous: 'famous:v1',
   fermi: 'fermi:v1',
+  worldle: 'worldle:v1',
+  travle: 'travle:v1',
+  maptap: 'maptap:v1',
   headcount: 'headcount:v1',
   chainle: 'chainle:v1',
 }
@@ -72,6 +75,19 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
   fermi: (day) => {
     const key = runKey('fermi', day, day)
     return { key, done: (v: unknown) => Array.isArray(v) && v.length === 3, fill: ({ moves }) => ({ [key]: moves }) }
+  },
+  // A stored Worldle or Travle run is its guess list. Only a finished one is synced back, so any list is a done run.
+  worldle: (day) => {
+    const key = runKey('worldle', day, day)
+    return { key, done: (v: unknown) => Array.isArray(v) && v.length > 0, fill: ({ moves }) => ({ [key]: moves }) }
+  },
+  travle: (day) => {
+    const key = runKey('travle', day, day)
+    return { key, done: (v: unknown) => Array.isArray(v) && v.length > 0, fill: ({ moves }) => ({ [key]: moves }) }
+  },
+  maptap: (day) => {
+    const key = runKey('maptap', day, day)
+    return { key, done: (v: unknown) => Array.isArray(v) && v.length === 5, fill: ({ moves }) => ({ [key]: moves }) }
   },
   headcount: (day) => {
     const key = runKey('headcount', day, day)
