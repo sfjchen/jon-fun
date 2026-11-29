@@ -92,15 +92,22 @@ export function answerKey(text: string): string {
     .trim()
     .replace(/^(an?|the) /, '')
 }
-/** Bounded Levenshtein distance, where a swap of 2 neighbors counts as 2 edits, as in the original. */
-export function editDistance(a: string, b: string, limit: number): number {
+/**
+ * Bounded Levenshtein distance. A swap of 2 neighbors counts as 2 edits, as in Krillion's original, or as 1 with
+ * `swaps`, as in Kabloom's.
+ */
+export function editDistance(a: string, b: string, limit: number, swaps = false): number {
   if (Math.abs(a.length - b.length) > limit) return limit + 1
+  let older: number[] = []
   let prev = Array.from({ length: b.length + 1 }, (_, i) => i)
   for (let i = 1; i <= a.length; i++) {
     const next = [i]
-    for (let k = 1; k <= b.length; k++)
+    for (let k = 1; k <= b.length; k++) {
       next[k] = Math.min(next[k - 1]! + 1, prev[k]! + 1, prev[k - 1]! + (a[i - 1] === b[k - 1] ? 0 : 1))
+      if (swaps && a[i - 1] === b[k - 2] && a[i - 2] === b[k - 1]) next[k] = Math.min(next[k]!, older[k - 2]! + 1)
+    }
     if (Math.min(...next) > limit) return limit + 1
+    older = prev
     prev = next
   }
   return prev[b.length]!

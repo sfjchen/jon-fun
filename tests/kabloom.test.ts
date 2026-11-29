@@ -37,6 +37,35 @@ test('Kabloom judges aliases, spent answers, wrong rounds and spelling suggestio
   assert.equal(left.length, 0)
 })
 
+test('Kabloom judges as the original: keys, numeral forms, swaps, part names and spelling allowances', () => {
+  const lines = (id: string, label: string, aliases: string[] = []) => ({ id, label, aliases })
+  const extra = {
+    ...puzzle,
+    answers: [
+      ...puzzle.answers,
+      lines('rocky', 'Rocky II', ['Søren']),
+      lines('lincoln', 'Abraham Lincoln', ['A. Lincoln']),
+    ],
+    rounds: puzzle.rounds.map((r) => ({ ...r, accepted: [...r.accepted, 'rocky', 'lincoln'] })),
+  }
+  const judge = (text: string, confirm = false) => judgeKabloom(extra, 0, [], text, confirm)
+  // Quotes, accents and dots in initials fold away, and "ø", which has no accent mark to drop, reads as a space.
+  assert.equal(judge("E'mber").kind, 'clear')
+  assert.deepEqual(judge('rocky 2'), { kind: 'clear', id: 'rocky' })
+  assert.deepEqual(judge('Rocky ii'), { kind: 'clear', id: 'rocky' })
+  assert.deepEqual(judge('A. Lincoln'), { kind: 'clear', id: 'lincoln' })
+  assert.deepEqual(judge('Søren'), { kind: 'clear', id: 'rocky' })
+  assert.equal(judge('soren').kind, 'suggest')
+  // A swap is 1 edit, a part of a name is a suggestion, and a long typo reaches 45% of its length.
+  assert.deepEqual(judge('ebmer'), { kind: 'suggest', id: 'ember', label: 'Ember' })
+  assert.deepEqual(judge('lincoln'), { kind: 'suggest', id: 'lincoln', label: 'Abraham Lincoln' })
+  assert.deepEqual(judge('abrahm lincln'), { kind: 'suggest', id: 'lincoln', label: 'Abraham Lincoln' })
+  assert.deepEqual(judge('emer'), { kind: 'suggest', id: 'ember', label: 'Ember' })
+  assert.deepEqual(judge('emberxxxxx'), { kind: 'unknown' })
+  // A near miss of a wrong-round answer is not offered, it just fails.
+  assert.deepEqual(judgeKabloom(extra, 1, [], 'coall'), { kind: 'miss', id: 'coal' })
+})
+
 test('Kabloom clock reads first, then answers, and a reload resumes the same wall-clock deadline', () => {
   assert.deepEqual(kabloomClock(puzzle, 0, 500), { reading: 1500, left: 25000 })
   assert.deepEqual(kabloomClock(puzzle, 0, 12000), { reading: 0, left: 15000 })

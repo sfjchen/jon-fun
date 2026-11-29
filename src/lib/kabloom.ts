@@ -4,7 +4,7 @@
  * The browser and the server's score check share it, so both judge a run the same way.
  */
 
-import { answerKey, editDistance } from '@/lib/krillion'
+import { editDistance } from '@/lib/krillion'
 import type { KabloomEdition } from '@/lib/publisher-editions/formats'
 
 export const KABLOOM_ROUNDS = 7
@@ -22,11 +22,33 @@ export type KabloomVerdict =
   | { kind: 'suggest'; id: string; label: string }
   | { kind: 'unknown' }
 
+/** The words the original's spelling and part-of-name suggestions skip. */
+const STOP = new Set('the a an of and in on to for my me you i it la le el de di du der'.split(' '))
+const ROMAN = ['', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x']
+
 /**
- * Judges typed text for a round. An exact normalized label or alias picks its answer. Otherwise, from 5 letters,
- * the closest label or alias within min(3, 0.28 × its length) edits comes back as a suggestion, which counts once
- * the player sends it again (`confirm`). A picked answer clears the round when the round accepts it and the run has
- * not used it.
+ * Returns the original's key for a text: accents, case, quotes and dots in initials dropped, "&" read as "and", other
+ * marks as spaces, and a leading "the" removed.
+ */
+function kabloomKey(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f'’‘`´]/g, '')
+    .toLowerCase()
+    .replace(/\b(?:[a-z]\.){2,}/g, (m) => m.replaceAll('.', ''))
+    .replaceAll('&', ' and ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .replace(/^the /, '')
+}
+
+/**
+ * Judges typed text for a round as the original does. A label or alias with the same key, also as "II" or "2" for a
+ * final number from 2 to 10, picks its answer. Otherwise the round's answers are searched for a suggestion, which
+ * counts once the player sends it again (`confirm`): one that holds the typed words whole (3+ letters, 40% of its
+ * length), else the unique closest spelling of any answer (1 edit from 5 letters, 2 from 9), else the closest of the
+ * round's answers within 45% of the typed length (from 4 letters) by label, alias or label word. A swap of 2 neighbors
+ * is 1 edit. A picked answer clears the round when the round accepts it and the run has not used it.
  */
 export function judgeKabloom(
   puzzle: KabloomPuzzle,
@@ -35,22 +57,73 @@ export function judgeKabloom(
   text: string,
   confirm = false,
 ): KabloomVerdict {
-  const key = answerKey(text)
+  const key = kabloomKey(text)
   if (!key) return { kind: 'unknown' }
-  const names = puzzle.answers.flatMap((a) => [a.label, ...a.aliases].map((n) => ({ a, key: answerKey(n) })))
-  let hit = names.find((n) => n.key === key)?.a
-  if (!hit && key.replaceAll(' ', '').length >= 5) {
-    let best = 4
-    for (const n of names) {
-      const max = Math.min(3, Math.floor(n.key.length * 0.28))
-      const d = max ? editDistance(key, n.key, max) : 4
-      if (d <= max && d < best) [best, hit] = [d, n.a]
+  const accepted = puzzle.rounds[round]?.accepted ?? []
+  const verdict = (a: { id: string }): KabloomVerdict => ({
+    kind: used.includes(a.id) ? 'spent' : accepted.includes(a.id) ? 'clear' : 'miss',
+    id: a.id,
+  })
+  const rows = puzzle.answers.map((a) => {
+    const names = [a.label, ...a.aliases]
+    const keys = names.map(kabloomKey)
+    return {
+      a,
+      keys,
+      forms: keys.flatMap((k) => {
+        const m = /^(.+) (\d{1,2}|[ivx]{2,4}|v|x)$/.exec(k)
+        const n = m && (/^\d+$/.test(m[2]!) ? Number(m[2]) : ROMAN.indexOf(m[2]!))
+        return m && n! >= 2 && n! <= 10 ? [k, `${m[1]} ${/^\d+$/.test(m[2]!) ? ROMAN[n!] : n}`] : [k]
+      }),
+      bare: names.map((n) => kabloomKey(n.replace(/ \([^()]+\)$/, ''))),
+      words: kabloomKey(a.label.replace(/ \([^()]+\)$/, ''))
+        .split(' ')
+        .filter((w) => w.length >= 4),
     }
-    if (hit && !confirm) return { kind: 'suggest', id: hit.id, label: hit.label }
-  }
-  if (!hit) return { kind: 'unknown' }
-  if (used.includes(hit.id)) return { kind: 'spent', id: hit.id }
-  return { kind: puzzle.rounds[round]?.accepted.includes(hit.id) ? 'clear' : 'miss', id: hit.id }
+  })
+  const exact = rows.find((r) => r.forms.includes(key))
+  if (exact) return verdict(exact.a)
+  const open = rows.filter((r) => accepted.includes(r.a.id))
+  const part =
+    key.length < 3 || STOP.has(key)
+      ? []
+      : open.filter((r) => r.bare.some((k) => ` ${k} `.includes(` ${key} `) && key.length >= k.length * 0.4))
+  // The unique closest spelling of any answer, 1 edit from 5 letters and 2 from 9.
+  const near = key.length >= 9 ? 2 : +(key.length >= 5)
+  let best = { d: near + 1, rows: new Set<(typeof rows)[number]>() }
+  for (const r of rows)
+    for (const k of r.forms) {
+      const d = editDistance(key, k, near, true)
+      if (d < best.d) best = { d, rows: new Set([r]) }
+      else if (d === best.d) best.rows.add(r)
+    }
+  const spelled = best.rows.size === 1 ? [...best.rows] : []
+  // The closest of the round's answers by label, alias or label word, allowing 45% of the typed length.
+  const typed = key.replace(/^([a-z]{3}) (.+)$/, (m, w: string, rest: string) =>
+    w !== 'the' && editDistance(w, 'the', 1, true) <= 1 ? rest : m,
+  )
+  const far = Math.max(typed.length >= 9 ? 3 : typed.length >= 5 ? 2 : 1, Math.floor(typed.length * 0.45))
+  const dist =
+    typed.length < 4
+      ? []
+      : open.map((r) => ({ r, d: Math.min(...[...r.keys, ...r.words].map((k) => editDistance(typed, k, far, true))) }))
+  const low = Math.min(...dist.map((x) => x.d))
+  const close = dist
+    .filter((x) => x.d <= far && x.d <= low + 1)
+    .sort((x, y) => x.d - y.d)
+    .slice(0, 2)
+    .map((x) => x.r)
+  const picks = part.length
+    ? part
+    : spelled[0] && accepted.includes(spelled[0].a.id)
+      ? spelled
+      : close.length
+        ? close
+        : spelled
+  const pick = picks.find((r) => !used.includes(r.a.id)) ?? picks[0]
+  if (!pick) return { kind: 'unknown' }
+  if (confirm || used.includes(pick.a.id) || !accepted.includes(pick.a.id)) return verdict(pick.a)
+  return { kind: 'suggest', id: pick.a.id, label: pick.a.label }
 }
 
 /**
