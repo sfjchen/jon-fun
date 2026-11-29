@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 41,
+  "sourceDate": "2000-01-01",
+  "sourceUrl": "https://playplain.app/archive/41",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year was the Statue of Liberty dedicated?",
+        "reveal": "Round 1·📅 Guess the Year\nIn what year was the Statue of Liberty dedicated?\nThe answer\n1886\nDedicated on 28 October 1886.",
+        "images": []
+      },
+      {
+        "prompt": "How many keys does a standard piano have?",
+        "reveal": "Round 2·🎲 Everyday Numbers\nHow many keys does a standard piano have?\nThe answer\n88 keys\n52 white and 36 black.",
+        "images": []
+      },
+      {
+        "prompt": "How tall is Tokyo Tower?",
+        "reveal": "Round 3·🗼 Landmarks by Numbers\nHow tall is Tokyo Tower?\nThe answer\n333 m\nPainted white and international orange.",
+        "images": []
+      },
+      {
+        "prompt": "How much did the cheapest first iPhone cost in the US in 2007?",
+        "reveal": "Round 4·💰 What It Sold ForGolden Round ×2\nHow much did the cheapest first iPhone cost in the US in 2007?\nThe answer\n$499\nThe 4 GB launch price.",
+        "images": []
+      },
+      {
+        "prompt": "How many passengers fit on Icon of the Seas?",
+        "reveal": "Round 5·🎲 Everyday Numbers\nHow many passengers fit on Icon of the Seas?\nThe answer\n7,600 passengers\nWith every extra bed filled.",
+        "images": []
+      },
+      {
+        "prompt": "How many paying subscribers does Netflix have?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow many paying subscribers does Netflix have?\nThe answer\n325M paid memberships\nAt the end of 2025.",
+        "images": []
+      },
+      {
+        "prompt": "Which country shares the longest land border with France and its territories?",
+        "reveal": "Round 7·🇫🇷 Borders with FranceFinale\nWhich country shares the longest land border with France and its territories?\nTarget673 km\nBest answer\nBrazil\nDialed\n673 km·Exact·100 points\nAlso close\nSpain\nClose\n623 km·7.4% under·86 points\nBelgium\nClose\n620 km·7.9% under·85 points\nSwitzerland\nWarm\n573 km·15% under·72 points",
+        "images": []
+      }
+    ]
+  }
+}

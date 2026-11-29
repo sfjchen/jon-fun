@@ -22,12 +22,20 @@ import { FERMI_ROUNDS, replayFermi } from '../fermi'
 import { WORLDLE_MAX_GUESSES, replayWorldle } from '../worldle'
 import { replayTravle } from '../travle'
 import { MAPTAP_MAX, MAPTAP_ROUNDS, replayMapTap } from '../maptap'
+import { replayDailyRoll } from '../daily-roll'
+import { PLAIN_MAX_POINTS, PLAIN_ROUNDS, replayPlain } from '../plain'
+import { PERCEPTLE_EVENTS, replayPerceptle } from '../perceptle'
+import { replayPoople } from '../poople'
 import { kabloomForDay } from './kabloom'
 import { famousForDay } from './famous'
 import { fermiForDay } from './fermi'
 import { worldleForDay } from './worldle'
 import { travleForDay } from './travle'
 import { maptapForDay } from './maptap'
+import { dailyRollForDay } from './daily-roll'
+import { plainForDay } from './plain'
+import { perceptleForDay } from './perceptle'
+import { poopleForDay } from './poople'
 import { headcountForDay } from './headcount'
 import { chainleJudge } from './chainle'
 import { publisherOrbsForDay } from './publisher-orbs'
@@ -305,3 +313,85 @@ export const VERIFIERS: Record<GameId, Verifier> = {
     },
   ),
 }
+
+/** Replays timed Daily Roll moves against the day's archived edition; ready to wire into VERIFIERS on registration. */
+export const dailyRollVerifier = verifier(
+  z.array(z.object({ guess: z.string().trim().min(1).max(120), dtS: z.number().finite().min(0).max(3600) })).max(500),
+  async (day, moves) => {
+    const sheet = await dailyRollForDay(day)
+    const result = replayDailyRoll(sheet, moves)
+    return typeof result === 'string'
+      ? result
+      : {
+          score: result.score,
+          stats: {
+            n: result.n,
+            solved: result.whiteoutBonus > 0,
+            sourceDate: sheet.date,
+            puzzleId: String(sheet.editionId),
+          },
+        }
+  },
+)
+
+/** Replays 7 Plain round guesses against the day's archived edition; ready to wire into VERIFIERS on registration. */
+export const plainVerifier = verifier(
+  z.array(z.union([z.string().max(120), z.number().positive().finite(), z.null()])).length(PLAIN_ROUNDS),
+  async (day, guesses) => {
+    const sheet = await plainForDay(day)
+    const result = replayPlain(sheet, guesses)
+    return typeof result === 'string'
+      ? result
+      : {
+          score: result.score,
+          stats: {
+            n: PLAIN_ROUNDS,
+            max: PLAIN_MAX_POINTS,
+            solved: result.dialedCount === PLAIN_ROUNDS,
+            sourceDate: sheet.date,
+            puzzleId: String(sheet.editionId),
+          },
+        }
+  },
+)
+
+/** Replays 5 Perceptle raw errors against the day's archived edition; ready for VERIFIERS on registration. */
+export const perceptleVerifier = verifier(
+  z.array(z.number().finite().min(0)).length(PERCEPTLE_EVENTS.length),
+  async (day, rawErrors) => {
+    const sheet = await perceptleForDay(day)
+    const result = replayPerceptle(sheet, rawErrors)
+    return typeof result === 'string'
+      ? result
+      : {
+          score: result.total,
+          stats: {
+            n: PERCEPTLE_EVENTS.length,
+            max: 100,
+            solved: result.total >= 95,
+            sourceDate: sheet.date,
+            puzzleId: String(sheet.editionId),
+          },
+        }
+  },
+)
+
+/** Replays a Poople word ladder against the day's archived edition; ready for VERIFIERS on registration. */
+export const poopleVerifier = verifier(
+  z.array(z.string().regex(/^[a-zA-Z]{4}$/)).min(2).max(50),
+  async (day, path) => {
+    const sheet = await poopleForDay(day)
+    const result = replayPoople(sheet, path)
+    return typeof result === 'string'
+      ? result
+      : {
+          score: result.steps,
+          stats: {
+            n: result.steps,
+            solved: true,
+            sourceDate: sheet.date,
+            puzzleId: String(sheet.editionId),
+          },
+        }
+  },
+)

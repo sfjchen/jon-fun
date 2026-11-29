@@ -1,0 +1,37 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "daily-roll",
+  "editionId": 99,
+  "sourceDate": "2000-01-01",
+  "sourceUrl": "https://playdailyroll.com/",
+  "payload": {
+    "categoryKey": "synthetic-planets",
+    "category": {
+      "name": "Synthetic Planets",
+      "short": "Planets",
+      "unit": "planets named",
+      "placeholder": "Type a planet, press Enter",
+      "open": false,
+      "lenient": true,
+      "answers": [
+        "Mercury|merc",
+        "Venus|morning star",
+        "Earth|the earth|terra",
+        "Mars|red planet",
+        "Jupiter|jove",
+        "Saturn|ringed planet"
+      ],
+      "tiers": {
+        "common": ["Earth", "Mars"],
+        "mid": ["Venus", "Jupiter"],
+        "rare": ["Mercury"]
+      },
+      "pct": {
+        "common": 80,
+        "mid": 50,
+        "rare": 10,
+        "other": 25
+      }
+    }
+  }
+}

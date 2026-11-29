@@ -94,6 +94,82 @@ export const fermiEdition = z.looseObject({
 })
 export type FermiEdition = z.infer<typeof fermiEdition>
 
+const dailyRollCategory = z
+  .looseObject({
+    name: text,
+    short: text.optional(),
+    unit: text,
+    placeholder: text.optional(),
+    moonAt: z.number().positive().optional(),
+    open: z.boolean().optional(),
+    lenient: z.boolean().optional(),
+    strict: z.boolean().optional(),
+    stState: z.boolean().optional(),
+    newestFirst: z.boolean().optional(),
+    maxTypos: z.number().int().nonnegative().optional(),
+    numeric: z.boolean().optional(),
+    tiers: z
+      .looseObject({
+        common: z.array(text).optional(),
+        mid: z.array(text).optional(),
+        rare: z.array(text).optional(),
+      })
+      .optional(),
+    pct: z
+      .object({
+        common: z.number().min(0).max(100),
+        mid: z.number().min(0).max(100),
+        rare: z.number().min(0).max(100),
+        other: z.number().min(0).max(100),
+      })
+      .optional(),
+    answers: z.array(text).nonempty().optional(),
+  })
+  .refine((cat) => Boolean(cat.numeric || (cat.answers && cat.answers.length > 0)), {
+    message: 'Daily Roll category needs answers or numeric mode',
+  })
+
+export const dailyRollEdition = z.looseObject({
+  categoryKey: text,
+  category: dailyRollCategory,
+})
+export type DailyRollEdition = z.infer<typeof dailyRollEdition>
+export type DailyRollCategory = z.infer<typeof dailyRollCategory>
+
+const plainImage = z.looseObject({
+  src: z.string().nullable().optional(),
+  alt: z.string().nullable().optional(),
+})
+
+const plainRound = z.looseObject({
+  prompt: text,
+  reveal: text,
+  images: z.array(plainImage).optional(),
+})
+
+export const plainEdition = z.looseObject({
+  rounds: z.array(plainRound).length(7),
+})
+export type PlainEdition = z.infer<typeof plainEdition>
+export type PlainRawRound = z.infer<typeof plainRound>
+
+export const perceptleEventIds = ['count', 'predict', 'level', 'tempo', 'split'] as const
+export type PerceptleEventId = (typeof perceptleEventIds)[number]
+
+export const perceptleEdition = z.looseObject({
+  variant: z.enum(['normal', 'friday']),
+  seed: text,
+  events: z.array(z.enum(perceptleEventIds)).length(5),
+})
+export type PerceptleEdition = z.infer<typeof perceptleEdition>
+
+export const poopleEdition = z.looseObject({
+  startWord: z.string().regex(/^[a-z]{4}$/),
+  par: z.number().int().min(1),
+  dictionary: z.array(z.string().regex(/^[a-z]{4}$/)).min(1),
+})
+export type PoopleEdition = z.infer<typeof poopleEdition>
+
 export const worldleEdition = z.looseObject({
   countryCode: z.string().regex(/^[A-Z]{2}$/),
 })
@@ -167,6 +243,10 @@ export function validatePublisherEdition(game: PublisherGame, sourceDate: string
   if (game === 'kabloom') validateKabloom(payload)
   if (game === 'famous') famousEdition.parse(payload)
   if (game === 'fermi') fermiEdition.parse(payload)
+  if (game === 'daily-roll') dailyRollEdition.parse(payload)
+  if (game === 'plain') plainEdition.parse(payload)
+  if (game === 'perceptle') perceptleEdition.parse(payload)
+  if (game === 'poople') poopleEdition.parse(payload)
   if (game === 'worldle') worldleEdition.parse(payload)
   if (game === 'travle') travleEdition.parse(payload)
   if (game === 'maptap') maptapEdition.parse(payload)

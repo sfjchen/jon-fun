@@ -1,0 +1,346 @@
+/**
+ * Replays Daily Roll timed runs, answer matching, momentum/streak multipliers,
+ * Whiteout completion bonuses and live or estimated rarity tiers.
+ */
+
+import type { DailyRollCategory, DailyRollEdition } from './publisher-editions/formats'
+
+export const DAILY_ROLL_START_TIME_S = 30
+export const DAILY_ROLL_TIME_BONUS_S = 7
+export const DAILY_ROLL_STEP = 3
+export const DAILY_ROLL_STALL_S = 6
+export const DAILY_ROLL_MAX_MULT = 5
+export const DAILY_ROLL_BASE_POINTS = 10
+export const DAILY_ROLL_WHITEOUT_BONUS_PER_S = 10
+export const DAILY_ROLL_RARITY_MIN_PLAYERS = 10
+export const DAILY_ROLL_GOLD_MIN_PLAYERS = 50
+export const DAILY_ROLL_RUN_PREFIX = 'daily-roll:v1'
+
+export type DailyRollMove = {
+  guess: string
+  dtS: number
+}
+
+export type DailyRollRarity = {
+  players: number
+  counts: Record<string, number>
+}
+
+export type DailyRollReplay = {
+  score: number
+  n: number
+  maxMult: number
+  remainingTimeS: number
+  whiteoutBonus: number
+  foundNames: string[]
+}
+
+type CompiledCategory = {
+  category: DailyRollCategory
+  names: string[]
+  keys: Array<[string, number]>
+  exact: Map<string, number[]>
+  numIdx: Map<string, number>
+}
+
+/** Returns the browser storage key for one day's Daily Roll run. */
+export function dailyRollRunKey(day: string): string {
+  return `${DAILY_ROLL_RUN_PREFIX}:${day}:${day}`
+}
+
+/** Normalizes a Daily Roll guess or alias using the publisher's normalization rules. */
+export function normalizeDailyRoll(raw: string): string {
+  return raw
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/&/g, ' and ')
+    .replace(/\bsaint\b/g, 'st')
+    .replace(/\bst\./g, 'st')
+    .replace(/^\s*the\s+/, '')
+    .replace(/[^a-z0-9]/g, '')
+}
+
+/** Computes Damerau-Levenshtein edit distance with adjacent swaps costing 1. */
+export function damerauLev(a: string, b: string): number {
+  if (Math.abs(a.length - b.length) > 3) return 99
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i])
+  for (let j = 1; j <= b.length; j++) d[0]![j] = j
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const row = d[i]!
+      const prev = d[i - 1]!
+      let cost = Math.min(prev[j]! + 1, row[j - 1]! + 1, prev[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1))
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        cost = Math.min(cost, d[i - 2]![j - 2]! + 1)
+      }
+      row[j] = cost
+    }
+  }
+  return d[a.length]![b.length]!
+}
+
+/** Builds the lookup tables for a Daily Roll category. */
+export function compileDailyRollCategory(category: DailyRollCategory): CompiledCategory {
+  const names: string[] = []
+  const keys: Array<[string, number]> = []
+  const exact = new Map<string, number[]>()
+  const numIdx = new Map<string, number>()
+
+  if (!category.numeric && category.answers) {
+    category.answers.forEach((entry, i) => {
+      const parts = entry.split('|')
+      names.push(parts[0]!)
+      for (const p of parts) keys.push([normalizeDailyRoll(p), i])
+    })
+    for (const [k, i] of keys) {
+      const list = exact.get(k)
+      if (!list) exact.set(k, [i])
+      else if (!list.includes(i)) list.push(i)
+    }
+    if (category.newestFirst) {
+      exact.forEach((c) => c.sort((x, y) => y - x))
+    }
+  }
+
+  return { category, names, keys, exact, numIdx }
+}
+
+/** Matches a single raw guess without St-as-State substitution. */
+function matchOne(compiled: CompiledCategory, raw: string, foundSet: ReadonlySet<number>): number {
+  const { category, names, keys, exact, numIdx } = compiled
+  if (category.numeric) {
+    const trimmed = raw.replace(/[,\s]/g, '')
+    if (!/^-?\d+$/.test(trimmed)) return -1
+    const key = BigInt(trimmed).toString()
+    if (!numIdx.has(key)) {
+      numIdx.set(key, names.length)
+      names.push(key)
+    }
+    return numIdx.get(key)!
+  }
+
+  const g = normalizeDailyRoll(raw)
+  if (!g) return -1
+  const pick = (c: number[]) => c.find((i) => !foundSet.has(i)) ?? c[0]!
+  const exactHit = exact.get(g)
+  if (exactHit) return pick(exactHit)
+
+  if (category.lenient) {
+    for (const alt of [g.replace(/es$/, ''), g.replace(/s$/, ''), `${g}s`, `${g}es`]) {
+      if (alt !== g && alt.length >= 3) {
+        const hit = exact.get(alt)
+        if (hit) return pick(hit)
+      }
+    }
+    if (g.length >= 6) {
+      const hits = new Set<number>()
+      for (const [k, i] of keys) {
+        if (k.includes(g)) hits.add(i)
+      }
+      if (hits.size === 1) return [...hits][0]!
+    }
+  }
+
+  if (category.strict) return -1
+  const baseTol = category.lenient
+    ? g.length >= 11
+      ? 3
+      : g.length >= 7
+        ? 2
+        : g.length >= 4
+          ? 1
+          : 0
+    : g.length >= 13
+      ? 3
+      : g.length >= 9
+        ? 2
+        : g.length >= 4
+          ? 1
+          : 0
+  const tol = Math.min(category.maxTypos ?? 9, baseTol)
+  if (!tol) return -1
+
+  let best = -1
+  let bestD = 99
+  let tie = false
+  const sortedG = g.length === 4 ? [...g].sort().join('') : ''
+
+  for (const [k, i] of keys) {
+    let dd = damerauLev(g, k)
+    if (dd === 1 && g.length === 4 && sortedG !== [...k].sort().join('')) dd = 2
+    if (dd < bestD) {
+      bestD = dd
+      best = i
+      tie = false
+    } else if (dd === bestD && i !== best) {
+      tie = true
+    }
+  }
+  return bestD <= tol && !tie ? best : -1
+}
+
+/** Resolves a guess against the compiled category, honoring St-as-State when enabled. */
+export function matchDailyRollGuess(
+  compiled: CompiledCategory,
+  raw: string,
+  foundSet: ReadonlySet<number>,
+): number {
+  if (compiled.category.stState && /\bst\b\.?/i.test(raw)) {
+    const alt = raw.replace(/\bst\b\.?/gi, 'State')
+    const ex = (k: string) => {
+      const c = compiled.exact.get(k)
+      return c ? (c.find((i) => !foundSet.has(i)) ?? c[0]!) : -1
+    }
+    const a = ex(normalizeDailyRoll(raw))
+    if (a >= 0) return a
+    const b = ex(normalizeDailyRoll(alt))
+    if (b >= 0) return b
+    const f = matchOne(compiled, raw, foundSet)
+    return f >= 0 ? f : matchOne(compiled, alt, foundSet)
+  }
+  return matchOne(compiled, raw, foundSet)
+}
+
+/** Replays timed Daily Roll moves and returns the score, multiplier peak and Whiteout bonus. */
+export function replayDailyRoll(
+  edition: DailyRollEdition,
+  moves: readonly DailyRollMove[],
+): DailyRollReplay | string {
+  const compiled = compileDailyRollCategory(edition.category)
+  const found: number[] = []
+  const foundSet = new Set<number>()
+  let time = DAILY_ROLL_START_TIME_S
+  let score = 0
+  let mult = 1
+  let maxMult = 1
+  let prog = 0
+  let stall = 0
+  let whiteoutBonus = 0
+  let whiteoutTriggered = false
+
+  for (const move of moves) {
+    if (whiteoutTriggered) return 'Daily Roll moves continue after Whiteout'
+    if (!Number.isFinite(move.dtS) || move.dtS < 0) return 'Daily Roll move has invalid elapsed time'
+
+    time -= move.dtS
+    if (time <= 0) return 'Daily Roll move occurred after time expired'
+
+    if (mult > 1 || prog > 0) {
+      stall += move.dtS
+      if (stall >= DAILY_ROLL_STALL_S) {
+        const drops = Math.floor(stall / DAILY_ROLL_STALL_S)
+        mult = Math.max(1, mult - drops)
+        prog = 0
+        stall = mult > 1 ? stall % DAILY_ROLL_STALL_S : 0
+      }
+    } else {
+      stall = 0
+    }
+
+    const idx = matchDailyRollGuess(compiled, move.guess, foundSet)
+    if (idx < 0) return 'Guess is not on the Daily Roll list'
+    if (foundSet.has(idx)) return 'Duplicate Daily Roll answer'
+
+    foundSet.add(idx)
+    found.push(idx)
+    score += DAILY_ROLL_BASE_POINTS * mult
+    stall = 0
+
+    if (found.length % DAILY_ROLL_STEP === 0) time += DAILY_ROLL_TIME_BONUS_S
+    prog++
+    if (prog >= DAILY_ROLL_STEP) {
+      if (mult < DAILY_ROLL_MAX_MULT) {
+        mult++
+        prog = 0
+        maxMult = Math.max(maxMult, mult)
+      } else {
+        prog = DAILY_ROLL_STEP
+      }
+    }
+
+    if (!compiled.category.numeric && foundSet.size === compiled.names.length) {
+      whiteoutBonus = Math.ceil(time) * DAILY_ROLL_WHITEOUT_BONUS_PER_S
+      score += whiteoutBonus
+      whiteoutTriggered = true
+    }
+  }
+
+  return {
+    score,
+    n: found.length,
+    maxMult,
+    remainingTimeS: time,
+    whiteoutBonus,
+    foundNames: found.map((i) => compiled.names[i]!),
+  }
+}
+
+/** Returns the percentage (0..100) of players who named an answer, falling back to estimated tiers. */
+export function dailyRollAnswerPct(
+  category: DailyRollCategory,
+  name: string,
+  rarity?: DailyRollRarity | null,
+): number {
+  if (rarity && rarity.players >= DAILY_ROLL_RARITY_MIN_PLAYERS) {
+    return Math.round(((rarity.counts[name] || 0) / rarity.players) * 100)
+  }
+  if (category.numeric) {
+    const num = Math.abs(Number(name))
+    return num <= 10 ? 80 : num <= 100 ? 35 : num <= 1000 ? 10 : 3
+  }
+  const tiers = category.tiers ?? {}
+  const pct = category.pct ?? { common: 80, mid: 50, rare: 10, other: 25 }
+  if (tiers.common?.includes(name)) return pct.common
+  if (tiers.mid?.includes(name)) return pct.mid
+  if (tiers.rare?.includes(name)) return pct.rare
+  return pct.other
+}
+
+/** Reports whether an answer qualifies as rare under live or estimated rarity rules. */
+export function isDailyRollRare(
+  category: DailyRollCategory,
+  name: string,
+  rarity?: DailyRollRarity | null,
+): boolean {
+  const real = Boolean(rarity && rarity.players >= DAILY_ROLL_RARITY_MIN_PLAYERS)
+  if (category.open && real && rarity) {
+    return ((rarity.counts[name] || 0) / rarity.players) * 100 < 5
+  }
+  const threshold = real ? 15 : category.numeric ? 3 : (category.pct?.rare ?? 10)
+  return dailyRollAnswerPct(category, name, rarity) <= threshold
+}
+
+/** Returns the single untied rarest answer named on the day when enough players exist. */
+export function dailyRollRarestOfDay(
+  names: readonly string[],
+  rarity?: DailyRollRarity | null,
+): string | null {
+  if (!rarity || rarity.players < DAILY_ROLL_RARITY_MIN_PLAYERS) return null
+  const pool = names.filter((n) => (rarity.counts[n] ?? 0) > 0)
+  if (pool.length === 0) return null
+  const lo = Math.min(...pool.map((n) => rarity.counts[n]!))
+  const top = pool.filter((n) => rarity.counts[n] === lo)
+  return top.length === 1 ? top[0]! : null
+}
+
+/** Formats the share summary for a completed Daily Roll run. */
+export function dailyRollShareText(
+  puzzle: { date: string; editionId: number | string; category: DailyRollCategory },
+  replay: DailyRollReplay,
+): string {
+  const pool = puzzle.category.numeric ? Infinity : (puzzle.category.answers?.length ?? 0)
+  const lines = [
+    `Daily Roll #${puzzle.editionId} · ${puzzle.category.short ?? puzzle.category.name}`,
+    `${replay.score.toLocaleString()} pts · ${replay.n} ${puzzle.category.unit}`,
+  ]
+  if (Number.isFinite(pool) && pool > 0) {
+    const filled = Math.round((replay.n / pool) * 10)
+    lines.push('🟦'.repeat(filled) + '⬜'.repeat(10 - filled))
+  }
+  if (replay.whiteoutBonus > 0) {
+    lines.push(`🌨️ WHITEOUT · every answer, +${replay.whiteoutBonus.toLocaleString()} time bonus`)
+  }
+  lines.push(`${puzzle.date} · sfjc.dev/games/daily-roll`)
+  return lines.join('\n')
+}
