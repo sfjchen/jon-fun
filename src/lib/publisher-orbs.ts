@@ -3,14 +3,24 @@
  * of a round's attempts into its correct answers, misses and orbs.
  */
 
-import type { PublisherAnswer as Answer, PublisherAnswerFields, PublisherPuzzle } from '@/lib/daily/publisher-orbs-play'
+import type {
+  PublisherAliases,
+  PublisherAnswer as Answer,
+  PublisherAnswerFields,
+  PublisherMatching,
+  PublisherPuzzle,
+} from '@/lib/daily/publisher-orbs-play'
 
 export type { PublisherPuzzle } from '@/lib/daily/publisher-orbs-play'
 
 export const PUBLISHER_ORBS_FIRST_DAY = '2026-04-17'
 /** The first day whose publisher edition ranks. Earlier Orbs scores came from the sfjc.dev bank. */
 export const PUBLISHER_ORBS_RANKED_FROM = '2026-11-26'
+/** The first day judged with the original's pools and near misses. The 4 ranked days before keep the old matching. */
+export const PUBLISHER_ORBS_MATCHING_FROM = '2026-11-30'
 export const ORB_LIVES = 3
+const FOUND = 'You already found that answer.'
+const MISS = 'Try another answer.'
 export const ORB_COLORS = ['orange', 'green', 'blue', 'purple'] as const
 export type OrbColor = (typeof ORB_COLORS)[number]
 
@@ -21,7 +31,10 @@ export type PublisherOrbsEdition = {
 }
 
 export const answerText = (answer: Answer) => (typeof answer === 'string' ? answer : (answer.display ?? answer.name))
-const answerName = (answer: Answer) => (typeof answer === 'string' ? answer : answer.name)
+export const orbsAnswerName = (answer: Answer) => (typeof answer === 'string' ? answer : answer.name)
+/** Reads a record's own entry for a name, never an inherited property. */
+export const orbsListed = <T>(record: Record<string, T> | undefined, name: string) =>
+  record && Object.hasOwn(record, name) ? record[name] : undefined
 
 function normalizedAnswer(value: string) {
   return value
@@ -32,28 +45,141 @@ function normalizedAnswer(value: string) {
     .trim()
 }
 
-/** Matches the published name or an explicitly accepted spelling. */
-export function findOrbsAnswer(guess: string, answers: Answer[], puzzle: PublisherAnswerFields) {
+/**
+ * Matches the published name or an explicitly accepted spelling. Judges only the days ranked before
+ * `PUBLISHER_ORBS_MATCHING_FROM`, whose saved rounds must replay to the same result.
+ */
+function findOrbsAnswerOld(guess: string, answers: Answer[], puzzle: PublisherAnswerFields) {
   const key = normalizedAnswer(guess)
   if (!key) return -1
   const overrides = typeof puzzle.context === 'object' ? puzzle.context.overrides?.aliases : undefined
   const aliasesFor = (name: string) => [
-    ...(puzzle.aliases && Object.hasOwn(puzzle.aliases, name) ? (puzzle.aliases[name] ?? []) : []),
-    ...(overrides && Object.hasOwn(overrides, name) ? (overrides[name] ?? []) : []),
+    ...(orbsListed(puzzle.aliases, name) ?? []),
+    ...(orbsListed(overrides, name) ?? []),
   ]
-  const exact = answers.findIndex((answer) => normalizedAnswer(answerName(answer)) === key)
+  const exact = answers.findIndex((answer) => normalizedAnswer(orbsAnswerName(answer)) === key)
   if (exact >= 0) return exact
   const alternative = answers.findIndex((answer) =>
-    aliasesFor(answerName(answer)).some((alias) => typeof alias === 'string' && normalizedAnswer(alias) === key),
+    aliasesFor(orbsAnswerName(answer)).some((alias) => typeof alias === 'string' && normalizedAnswer(alias) === key),
   )
   if (alternative >= 0) return alternative
   return answers.findIndex((answer) =>
-    aliasesFor(answerName(answer)).some((alias) => {
+    aliasesFor(orbsAnswerName(answer)).some((alias) => {
       if (typeof alias === 'string') return false
       const part = normalizedAnswer(alias.value)
       return !!part && (alias.wholeWord ? ` ${key} `.includes(` ${part} `) : key.includes(part))
     }),
   )
+}
+
+/**
+ * Normalizes a text the way the original compares it: lowercase, trimmed, without periods or flag emoji. A dictionary
+ * pool keeps the letters a to z only.
+ */
+function orbsKey(text: string, kind: PublisherMatching['kind']) {
+  if (kind === 'dictionary') return text.replace(/[^a-zA-Z]/g, '').toLowerCase()
+  const plain = text.toLowerCase().trim().replace(/\./g, '')
+  return plain.replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').trim() || plain
+}
+
+type PoolIndex = {
+  /** Each pool name's own key followed by the keys of its plain spellings. */
+  keys: Map<string, string[]>
+  /** The pool names a key spells. */
+  names: Map<string, Set<string>>
+  /** The pool's `contains` spellings: the name, the part to find and whether it must stand as a whole word. */
+  parts: [name: string, part: string, whole: boolean][]
+}
+const indexes = new WeakMap<PublisherMatching, PoolIndex>()
+
+/**
+ * Indexes a pool once: the keys of each name, the names behind each key, and the `contains` spellings.
+ */
+function poolIndex(matching: PublisherMatching): PoolIndex {
+  let index = indexes.get(matching)
+  if (index) return index
+  index = { keys: new Map(), names: new Map(), parts: [] }
+  for (const [name, spellings] of Object.entries(matching.pool)) {
+    const keys = [name, ...spellings.filter((entry) => typeof entry === 'string')].map((entry) =>
+      orbsKey(entry, matching.kind),
+    )
+    index.keys.set(name, keys)
+    for (const key of keys) index.names.set(key, (index.names.get(key) ?? new Set()).add(name))
+    for (const entry of spellings)
+      if (typeof entry !== 'string') index.parts.push([name, orbsKey(entry.value, matching.kind), !!entry.wholeWord])
+  }
+  indexes.set(matching, index)
+  return index
+}
+
+/**
+ * Scores how alike 2 keys are, from 0 to 1: 1 minus the edits between them (insert, delete, replace, or swap 2
+ * neighbors) over the longer length. 2 different numbers score 0.
+ */
+function orbsSimilarity(a: string, b: string) {
+  if (a !== b && /^\d+$/.test(a) && /^\d+$/.test(b)) return 0
+  const longer = Math.max(a.length, b.length)
+  if (!longer) return 1
+  const rows = Array.from({ length: a.length + 1 }, (_, i) => [i, ...new Array<number>(b.length).fill(0)])
+  for (let k = 0; k <= b.length; k++) rows[0]![k] = k
+  for (let i = 1; i <= a.length; i++)
+    for (let k = 1; k <= b.length; k++) {
+      const edits = Math.min(
+        rows[i - 1]![k]! + 1,
+        rows[i]![k - 1]! + 1,
+        rows[i - 1]![k - 1]! + (a[i - 1] === b[k - 1] ? 0 : 1),
+      )
+      const swapped = i > 1 && k > 1 && a[i - 1] === b[k - 2] && a[i - 2] === b[k - 1]
+      rows[i]![k] = swapped ? Math.min(edits, rows[i - 2]![k - 2]! + 1) : edits
+    }
+  return 1 - rows[a.length]![b.length]! / longer
+}
+
+/**
+ * Finds the name a guess means among `names`, in the original's order. 1) A name or plain spelling that equals the
+ * guess. 2) Nothing, when the guess equals another pool name. 3) The `contains` spellings: the name when they point at
+ * exactly 1 and it is among `names`, else nothing. 4) The single closest name at a similarity of 0.8 or more, which a
+ * dictionary or domain pool skips. `listed` holds the puzzle's own spellings, on top of the pool's.
+ */
+export function findOrbsAnswer(guess: string, names: string[], matching: PublisherMatching, listed?: PublisherAliases) {
+  const key = orbsKey(guess, matching.kind)
+  if (!key) return null
+  const index = poolIndex(matching)
+  const own = (name: string) => orbsListed(listed, name) ?? []
+  const spelled = names.map((name) => [
+    ...(index.keys.get(name) ?? [orbsKey(name, matching.kind)]),
+    ...own(name).flatMap((entry) => (typeof entry === 'string' ? [orbsKey(entry, matching.kind)] : [])),
+  ])
+  const exact = spelled.findIndex((keys) => keys.includes(key))
+  if (exact >= 0) return names[exact]!
+  if ([...(index.names.get(key) ?? [])].some((name) => !names.includes(name))) return null
+  const parts = names.flatMap((name) =>
+    own(name).flatMap((entry): PoolIndex['parts'] =>
+      typeof entry === 'string' ? [] : [[name, orbsKey(entry.value, matching.kind), !!entry.wholeWord]],
+    ),
+  )
+  const held = new Set<string>()
+  for (const [name, part, whole] of [...index.parts, ...parts]) {
+    const safe = part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const word = new RegExp('(?:^|[^\\p{L}\\p{N}_])' + safe + '(?=$|[^\\p{L}\\p{N}_])', 'u')
+    if (part && (whole ? word.test(key) : key.includes(part))) held.add(name)
+  }
+  const [only] = held
+  if (only !== undefined) return held.size === 1 && names.includes(only) ? only : null
+  if (matching.kind) return null
+  let best = 0
+  let closest: string[] = []
+  spelled.forEach((keys, i) => {
+    for (const other of keys) {
+      // A length gap over a fifth of the longer key cannot reach 0.8, so it is not measured.
+      if (Math.abs(other.length - key.length) * 5 > Math.max(other.length, key.length)) continue
+      const score = orbsSimilarity(other, key)
+      if (score > best) closest = []
+      if (score >= best && !closest.includes(names[i]!)) closest.push(names[i]!)
+      best = Math.max(best, score)
+    }
+  })
+  return best >= 0.8 && closest.length === 1 ? closest[0]! : null
 }
 
 /**
@@ -69,8 +195,19 @@ export function orbsOrbCount(puzzle: PublisherPuzzle, correct: number) {
  */
 export type OrbsMove = string[]
 export type OrbsMoves = Record<OrbColor, OrbsMove[]>
-/** A round's state. A run saved before attempts were kept has no `moves` and cannot rank. */
-export type OrbsRun = { correct: string[]; misses: number; ended?: boolean; moves?: OrbsMove[] }
+/**
+ * A round's state. A run saved before attempts were kept has no `moves` and cannot rank. `neutral` lists the accepted
+ * non-answers as `[clue id, name]` and `wrong` the misses as `[clue id, guess, name it resolved to]`, both lowercase
+ * past the id, which is '' outside clues.
+ */
+export type OrbsRun = {
+  correct: string[]
+  misses: number
+  ended?: boolean
+  moves?: OrbsMove[]
+  neutral?: string[][]
+  wrong?: string[][]
+}
 
 /**
  * Counts the answers that complete a round.
@@ -97,15 +234,72 @@ export function orbsDone(puzzle: PublisherPuzzle, run: OrbsRun) {
   return run.correct.length >= orbsSize(puzzle) || run.misses >= ORB_LIVES || !!run.ended
 }
 
+/** An attempt's verdict: the answer id it finds, the feedback line, whether a miss is free, and what the run keeps. */
+type Judged = { id: string | null; message: string; neutral?: boolean; keep?: string[]; wrong?: string[] }
+/** The answers 1 written guess is judged against: a clue's or an open puzzle's, with the id each answer scores as. */
+type Written = {
+  answers: Answer[]
+  ids: string[]
+  neutral: Answer[] | undefined
+  unexpected: Answer[] | undefined
+  matching: PublisherMatching
+  listed: PublisherAliases | undefined
+  clue: string
+  reveal?: string | undefined
+  miss?: string | undefined
+}
+
+/**
+ * Judges a written guess in the original's order. Free, changing nothing: an empty guess, an answer or accepted
+ * non-answer already given, and a miss already made. Then an open answer scores, a listed non-answer is accepted for
+ * free, and anything else is a miss. The original's input filters apply first: letters only for an open dictionary
+ * puzzle, letters and periods for a domain. A clue tries its answers 1 at a time and lets a hit outrank a repeated
+ * miss. An open puzzle tries the open answers together, after an answer already found.
+ */
+function judgeWritten(raw: string, written: Written, run: OrbsRun): Judged {
+  const { answers, ids, matching, listed, clue } = written
+  const typed = matching.kind === 'dictionary' && !clue ? raw.replace(/[^a-zA-Z]/g, '') : raw
+  const guess = (matching.kind === 'domain' ? typed.toLowerCase().replace(/[^a-z.]/g, '') : typed).trim()
+  const free = (message: string): Judged => ({ id: null, message, neutral: true })
+  if (!guess) return free('Type an answer.')
+  const find = (list: string[]) => findOrbsAnswer(guess, list, matching, listed)
+  const names = answers.map(orbsAnswerName)
+  const neutral = (written.neutral ?? []).map(orbsAnswerName)
+  const unexpected = (written.unexpected ?? []).map(orbsAnswerName)
+  const open = names.filter((_, i) => !run.correct.includes(ids[i]!))
+  const kept = (run.neutral ?? []).flatMap(([from, name]) => (from === clue && name !== undefined ? [name] : []))
+  const hit = find(names)
+  if (hit && !open.includes(hit) && (clue || [null, hit].includes(find(open)))) return free(FOUND)
+  const known = !clue && hit ? null : find(neutral)
+  if (known && kept.includes(known)) return free(FOUND)
+  const pending = neutral.filter((name) => !kept.includes(name))
+  const found = clue ? open.find((name) => find([name])) : find(open)
+  const spare = found ? undefined : clue ? pending.find((name) => find([name])) : find(pending)
+  const repeated = poolIndex(matching).names.get(orbsKey(guess, matching.kind))?.size ?? 0
+  const shown =
+    (!matching.kind && repeated > 1 ? null : findOrbsAnswer(guess, Object.keys(matching.pool), matching)) ?? guess
+  const tried = (run.wrong ?? []).some(
+    ([from, text, name]) => from === clue && (text === guess.toLowerCase() || name === shown.toLowerCase()),
+  )
+  if (tried && !(clue && (found || spare))) return free('You already tried that answer.')
+  if (found)
+    return { id: ids[names.indexOf(found)]!, message: written.reveal ?? answerText(answers[names.indexOf(found)]!) }
+  if (spare) return { ...free(answerText(written.neutral![neutral.indexOf(spare)]!)), keep: [clue, spare] }
+  const expected = find(unexpected)
+  return {
+    id: null,
+    message: expected ? answerText(written.unexpected![unexpected.indexOf(expected)]!) : (written.miss ?? MISS),
+    wrong: [clue, guess.toLowerCase(), (expected ?? shown).toLowerCase()],
+  }
+}
+
 /**
  * Judges 1 attempt against the answers still open. Returns the id of the answer it finds (null for a miss), the
- * publisher's feedback line, and whether a miss is free. Returns null for an attempt the round cannot take.
+ * publisher's feedback line, and whether a miss is free. Returns null for an attempt the round cannot take. A written
+ * puzzle without a resolved pool is from the days before `PUBLISHER_ORBS_MATCHING_FROM` and keeps their matching.
  */
-export function judgeOrbs(
-  puzzle: PublisherPuzzle,
-  correct: string[],
-  move: OrbsMove,
-): { id: string | null; message: string; neutral?: boolean } | null {
+export function judgeOrbs(puzzle: PublisherPuzzle, run: OrbsRun, move: OrbsMove): Judged | null {
+  const { correct } = run
   const [first, second] = move
   if (first === undefined) return null
   if (puzzle.type === 'bijection') {
@@ -131,28 +325,60 @@ export function judgeOrbs(
   if (puzzle.type === 'themed') {
     const clue = puzzle.clues.find((entry) => entry.id === first && !correct.includes(entry.id))
     if (!clue || second === undefined) return null
-    const found = findOrbsAnswer(second, clue.answers, puzzle)
+    const matching = orbsListed(puzzle.pools, clue.pool ?? '')
+    if (matching)
+      return judgeWritten(
+        second,
+        {
+          answers: clue.answers,
+          ids: clue.answers.map(() => clue.id),
+          neutral: clue.neutralAnswers,
+          unexpected: clue.expectedWrong,
+          matching,
+          listed: { ...puzzle.aliases, ...clue.aliases },
+          clue: clue.id,
+          reveal: clue.reveal,
+        },
+        run,
+      )
+    const found = findOrbsAnswerOld(second, clue.answers, puzzle)
     if (found >= 0) return { id: clue.id, message: clue.reveal ?? answerText(clue.answers[found]!) }
     const unexpected = clue.expectedWrong ?? []
-    const wrong = findOrbsAnswer(second, unexpected, puzzle)
-    return { id: null, message: wrong >= 0 ? answerText(unexpected[wrong]!) : 'Try another answer.' }
+    const wrong = findOrbsAnswerOld(second, unexpected, puzzle)
+    return { id: null, message: wrong >= 0 ? answerText(unexpected[wrong]!) : MISS }
   }
-  const found = findOrbsAnswer(first, puzzle.answers, puzzle)
+  if (puzzle.matching)
+    return judgeWritten(
+      first,
+      {
+        answers: puzzle.answers,
+        ids: puzzle.answers.map((_, i) => String(i)),
+        neutral: puzzle.neutralAnswers,
+        unexpected: puzzle.expectedWrong,
+        matching: puzzle.matching,
+        listed: puzzle.aliases,
+        clue: '',
+        miss: puzzle.expectedWrongDefault,
+      },
+      run,
+    )
+  const found = findOrbsAnswerOld(first, puzzle.answers, puzzle)
   if (found >= 0) return { id: String(found), message: answerText(puzzle.answers[found]!) }
   const neutral = puzzle.neutralAnswers ?? []
-  const neutralIndex = findOrbsAnswer(first, neutral, puzzle)
+  const neutralIndex = findOrbsAnswerOld(first, neutral, puzzle)
   if (neutralIndex >= 0) return { id: null, message: answerText(neutral[neutralIndex]!), neutral: true }
   const wrong = puzzle.expectedWrong ?? []
-  const wrongIndex = findOrbsAnswer(first, wrong, puzzle)
+  const wrongIndex = findOrbsAnswerOld(first, wrong, puzzle)
   return {
     id: null,
-    message: wrongIndex >= 0 ? answerText(wrong[wrongIndex]!) : (puzzle.expectedWrongDefault ?? 'Try another answer.'),
+    message: wrongIndex >= 0 ? answerText(wrong[wrongIndex]!) : (puzzle.expectedWrongDefault ?? MISS),
   }
 }
 
 /**
  * Applies 1 attempt to a round and returns the new state with the publisher's feedback line, or null when the round
- * is over or cannot take the attempt. An answer found twice and a free miss change nothing. A long list has no lives.
+ * is over or cannot take the attempt. An answer found twice and a free miss change nothing, apart from a non-answer
+ * accepted for the first time, which the run keeps. A long list has no lives but keeps its misses.
  */
 export function playOrbs(
   puzzle: PublisherPuzzle,
@@ -163,14 +389,17 @@ export function playOrbs(
   const moves = run.moves && [...run.moves, move]
   const next = (change: Partial<OrbsRun>) => ({ ...run, ...change, ...(moves && { moves }) })
   if (!move.length) return puzzle.type === 'long-list' ? { run: next({ ended: true }), message: '' } : null
-  const result = judgeOrbs(puzzle, run.correct, move)
+  const result = judgeOrbs(puzzle, run, move)
   if (!result) return null
-  const { id, message, neutral } = result
+  const { id, message, neutral, keep, wrong } = result
   if (id !== null)
     return run.correct.includes(id)
-      ? { run, message: 'You already found that answer.' }
+      ? { run, message: FOUND }
       : { run: next({ correct: [...run.correct, id] }), message }
-  return { run: neutral || puzzle.type === 'long-list' ? run : next({ misses: run.misses + 1 }), message }
+  if (keep) return { run: next({ neutral: [...(run.neutral ?? []), keep] }), message }
+  if (neutral || (puzzle.type === 'long-list' && !wrong)) return { run, message }
+  const misses = run.misses + (puzzle.type === 'long-list' ? 0 : 1)
+  return { run: next({ misses, ...(wrong && { wrong: [...(run.wrong ?? []), wrong] }) }), message }
 }
 
 /**

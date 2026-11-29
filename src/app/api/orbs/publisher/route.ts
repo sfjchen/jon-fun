@@ -35,7 +35,7 @@ export async function GET(request: Request) {
         fetchedAt,
         sourceUrl,
         puzzles,
-        ...(params.get('play') === '1' ? { playable: publisherOrbsPlayable(edition.puzzles) } : {}),
+        ...(params.get('play') === '1' ? { playable: publisherOrbsPlayable(edition.puzzles, day) } : {}),
       },
       {
         headers: { 'Cache-Control': requested ? 'public, s-maxage=300, stale-while-revalidate=600' : 'no-store' },

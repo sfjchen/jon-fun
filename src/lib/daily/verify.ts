@@ -192,7 +192,7 @@ export const VERIFIERS: Record<GameId, Verifier> = {
     async (day, moves) => {
       if (day < PUBLISHER_ORBS_RANKED_FROM)
         return 'Orbs ranks the publisher’s editions from ' + PUBLISHER_ORBS_RANKED_FROM
-      const playable = publisherOrbsPlayable((await publisherOrbsForDay(day)).edition.puzzles)
+      const playable = publisherOrbsPlayable((await publisherOrbsForDay(day)).edition.puzzles, day)
       let score = 0
       for (const color of ORB_COLORS) {
         const run = replayOrbs(playable[color], moves[color])

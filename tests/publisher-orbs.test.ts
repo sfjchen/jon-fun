@@ -4,7 +4,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { publisherOrbsDate, publisherOrbsForDay } from '../src/lib/daily/publisher-orbs'
 import { VERIFIERS } from '../src/lib/daily/verify'
-import { orbsDone, replayOrbs, type PublisherPuzzle } from '../src/lib/publisher-orbs'
+import { publisherOrbsPlayable } from '../src/lib/daily/publisher-orbs-play'
+import { findOrbsAnswer, orbsDone, replayOrbs, type PublisherPuzzle } from '../src/lib/publisher-orbs'
 import { supabaseAdmin } from '../src/lib/supabase'
 
 test('the publisher archive accepts only real, published-range dates', () => {
@@ -121,6 +122,88 @@ test('a round replays its attempts into correct answers, misses and its end', ()
   const list = replayOrbs(purple, [['plum'], ['Apple'], ['apple'], []])
   assert.deepEqual([list?.correct, list?.misses, list?.ended], [['0'], 0, true])
   assert.equal(replayOrbs(orange, [[]]), null)
+})
+
+test('written answers are judged like the original: pools, blocked names, parts and single near misses', () => {
+  const written = {
+    ...fixture,
+    green: {
+      ...base,
+      type: 'open-ended',
+      title: 'Countries',
+      context: { base: 'countries', overrides: { add: { Wakanda: ['Birnin Zana'] }, remove: ['Mali'] } },
+      answers: ['Zambia', 'Nigeria', 'United States', 'Wakanda'],
+      neutralAnswers: ['Gambia'],
+      aliases: { Nigeria: [{ value: 'giant of africa', mode: 'contains', wholeWord: true }] },
+    },
+    blue: {
+      ...base,
+      type: 'themed',
+      title: 'Clues',
+      context: 'general',
+      clues: [
+        {
+          id: 'w',
+          hint: 'Capital',
+          answers: ['Bogotá'],
+          neutralAnswers: ['Colombia'],
+          aliases: { Bogotá: ['Santa Fe'] },
+        },
+        { id: 'n', hint: 'Year', answers: ['12345'], context: 'people' },
+        { id: 'p', hint: 'Painter', answers: ['Vincent van Gogh'], context: 'people' },
+      ],
+    },
+    purple: { ...base, type: 'long-list', title: 'List', context: 'dictionary', answers: ['apple', 'pear'] },
+  }
+  const { green, blue, purple } = publisherOrbsPlayable(written, '2026-11-30')
+  assert.ok(green.type === 'open-ended' && green.matching && blue.type === 'themed' && blue.pools)
+  assert.ok(purple.type === 'long-list' && purple.matching)
+  const names = green.answers as string[]
+  const verdict = (guess: string, among = names) => findOrbsAnswer(guess, among, green.matching!, green.aliases)
+  // The built-in pool's spellings count, periods and case do not, and the context's own changes apply.
+  assert.deepEqual(
+    ['USA', 'u.s.a.', ' America ', 'birnin zana'].map((guess) => verdict(guess)),
+    ['United States', 'United States', 'United States', 'Wakanda'],
+  )
+  assert.equal(green.matching.pool.Mali, undefined)
+  // 1 edit in 6 or 7 letters is close enough, a swap of 2 neighbors is 1 edit, and 2 edits in 7 are too many.
+  assert.deepEqual(
+    ['Zambla', 'Nigeira', 'Nigreai'].map((guess) => verdict(guess)),
+    ['Zambia', 'Nigeria', null],
+  )
+  // Another pool name is never a near miss, and a tie between 2 open answers picks neither.
+  assert.equal(verdict('Gambia'), null)
+  assert.equal(verdict('Gambia', ['Gambia', 'Zambia']), 'Gambia')
+  assert.equal(verdict('Xambia', ['Gambia', 'Zambia']), null)
+  assert.equal(verdict('the giant of Africa!'), 'Nigeria')
+  assert.equal(verdict('giants of africa'), null)
+  // A dictionary pool compares letters only and takes no near miss. 2 different numbers never match.
+  const word = (guess: string) => findOrbsAnswer(guess, ['apple', 'pear'], purple.matching!)
+  assert.deepEqual([word('Ap-ple 2'), word('aple')], ['apple', null])
+  assert.equal(findOrbsAnswer('12346', ['12345'], blue.pools.n!), null)
+  assert.deepEqual(blue.pools.p!.pool, { 'Vincent van Gogh': ['van Gogh'] })
+
+  // A listed non-answer is free once and a repeated miss is free: 2 different misses cost 2 lives, not 4.
+  const clue = replayOrbs(blue, [
+    ['w', 'Colombia'],
+    ['w', 'Lima'],
+    ['w', 'lima'],
+    ['w', 'Colombia'],
+    ['w', 'Quito'],
+    ['w', 'santa fe'],
+  ])
+  assert.deepEqual([clue?.correct, clue?.misses, clue?.moves?.length], [['w'], 2, 4])
+  // An answer already found falls through to an open one it also fits, else it is free.
+  const open = replayOrbs(green, [['Zambia'], ['Zambia'], ['Gambia'], ['Zambiaa'], ['Atlantis']])
+  assert.deepEqual([open?.correct, open?.misses, open?.neutral], [['0'], 1, [['', 'Gambia']]])
+  // An open dictionary puzzle reads letters only, and a long list keeps a miss so its repeat changes nothing.
+  const list = replayOrbs(purple, [['123'], ['aple'], ['ap-le'], ['p e a r']])
+  assert.deepEqual([list?.correct, list?.misses, list?.wrong?.length, list?.moves?.length], [['1'], 0, 1, 2])
+  // The 4 days ranked before 2026-11-30 keep the spelling-only matching their saved rounds were played with.
+  const old = publisherOrbsPlayable(written, '2026-11-29')
+  assert.ok(old.green.type === 'open-ended' && !old.green.matching && old.blue.type === 'themed' && !old.blue.pools)
+  assert.deepEqual(replayOrbs(old.green, [['USA'], ['Nigeira'], ['zambia']])?.misses, 2)
+  assert.deepEqual(replayOrbs(green, [['USA'], ['Nigeira'], ['zambia']])?.misses, 0)
 })
 
 test('the Orbs score check replays a finished publisher day and turns away unfinished or early ones', async (t) => {
