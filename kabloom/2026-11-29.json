@@ -1,0 +1,5462 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 35,
+  "sourceDate": "2026-11-29",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "TV shows",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "What's a show with dragons in it?",
+        "accepted": [
+          "tv:game of thrones",
+          "tv:house of the dragon",
+          "tv:witcher",
+          "tv:avatar",
+          "tv:legend of korra",
+          "tv:merlin",
+          "tv:dreamworks dragons",
+          "tv:dragons",
+          "tv:dragon prince",
+          "tv:=dragon ball",
+          "tv:dragon tales",
+          "tv:american dragon jake long",
+          "tv:miss kobayashis dragon maid",
+          "tv:dragon booster",
+          "tv:once upon a time",
+          "tv:dungeons and dragons",
+          "tv:=pokemon",
+          "tv:=yu gi oh",
+          "tv:sofia the first",
+          "tv:fairy tail"
+        ],
+        "publisherQuestion": {
+          "text": "What's a show with dragons in it?",
+          "short": "Dragons",
+          "seconds": 25,
+          "accept": [
+            "tv:Q23572",
+            "tv:Q72930269",
+            "tv:Q47500433",
+            "tv:Q11572",
+            "tv:Q18790",
+            "tv:Q1176076",
+            "tv:Q276990",
+            "tv:xt4-dragons-riders-of-berk",
+            "tv:xt4-dragons-race-to-the-edge",
+            "tv:xt4-dragons-the-nine-realms",
+            "tv:xt4-the-dragon-prince",
+            "tv:Q239506",
+            "tv:Q477916",
+            "tv:Q19839121",
+            "tv:xt4-dragon-tales",
+            "tv:Q217674",
+            "tv:xt4-dragon-maid",
+            "tv:xt4-dragon-booster",
+            "tv:Q23673",
+            "tv:xt4-dungeons-and-dragons-1983",
+            "tv:Q239937",
+            "tv:Q14192726",
+            "tv:Q7553692",
+            "tv:xt4-fairy-tail-anime"
+          ],
+          "obvious": [
+            "tv:Q23572"
+          ],
+          "top": [
+            "Game of Thrones",
+            "House of the Dragon",
+            "The Witcher",
+            "Avatar: The Last Airbender",
+            "The Legend of Korra",
+            "Merlin",
+            "DreamWorks Dragons",
+            "Dragons: Riders of Berk"
+          ],
+          "obviousName": "Game of Thrones",
+          "hint": "Mother of Dragons."
+        }
+      },
+      {
+        "prompt": "Which sitcom has a genius as one of its characters?",
+        "accepted": [
+          "tv:big bang theory",
+          "tv:young sheldon",
+          "tv:malcolm in the middle",
+          "tv:family matters",
+          "tv:it crowd",
+          "tv:silicon valley",
+          "tv:doogie howser md",
+          "tv:doogie kamealoha md",
+          "tv:rick and morty",
+          "tv:family guy",
+          "tv:simpsons",
+          "tv:modern family",
+          "tv:lab rats",
+          "tv:ant farm",
+          "tv:saved by the bell",
+          "tv:girl meets world",
+          "tv:mythic quest",
+          "tv:dexters laboratory",
+          "tv:adventures of jimmy neutron boy genius",
+          "tv:phineas and ferb"
+        ],
+        "publisherQuestion": {
+          "text": "Which sitcom has a genius as one of its characters?",
+          "short": "A genius",
+          "seconds": 25,
+          "accept": [
+            "tv:Q8539",
+            "tv:Q30014613",
+            "tv:Q242596",
+            "tv:Q593838",
+            "tv:Q239672",
+            "tv:Q15956708",
+            "tv:Q937913",
+            "tv:Q105123210",
+            "tv:Q15659308",
+            "tv:Q5930",
+            "tv:Q886",
+            "tv:Q16756",
+            "tv:Q2699347",
+            "tv:Q278375",
+            "tv:Q1026823",
+            "tv:Q15070536",
+            "tv:Q56277122",
+            "tv:Q904733",
+            "tv:Q838588",
+            "tv:Q217679"
+          ],
+          "obvious": [
+            "tv:Q8539"
+          ],
+          "top": [
+            "The Big Bang Theory",
+            "Young Sheldon",
+            "Malcolm in the Middle",
+            "Family Matters",
+            "The IT Crowd",
+            "Silicon Valley",
+            "Doogie Howser, M.D.",
+            "Doogie Kameāloha, M.D."
+          ],
+          "obviousName": "The Big Bang Theory",
+          "says": {
+            "tv:Q207803": "She's a genius, but it's a drama.",
+            "tv:Q23558": "He's a genius, but it's a drama.",
+            "tv:Q192837": "He's a genius, but it's a drama.",
+            "tv:Q29908604": "He's a genius, but it's a drama.",
+            "tv:Q79784": "They're smart enough, but no genius."
+          },
+          "hint": "Bazinga!"
+        }
+      },
+      {
+        "prompt": "Pick a reality show.",
+        "accepted": [
+          "tv:love island",
+          "tv:survivor",
+          "tv:bachelor",
+          "tv:keeping up with the kardashians",
+          "tv:kardashians",
+          "tv:big brother",
+          "tv:jersey shore",
+          "tv:love is blind",
+          "tv:too hot to handle",
+          "tv:selling sunset",
+          "tv:beast games",
+          "tv:dance moms",
+          "tv:american idol",
+          "tv:voice",
+          "tv:shark tank",
+          "tv:masterchef",
+          "tv:hells kitchen",
+          "tv:great british bake off",
+          "tv:rupauls drag race",
+          "tv:naked and afraid",
+          "tv:amazing race",
+          "tv:queer eye",
+          "tv:90 day fiance",
+          "tv:below deck",
+          "tv:catfish the tv show",
+          "tv:teen mom",
+          "tv:real housewives",
+          "tv:americas got talent",
+          "tv:dancing with the stars",
+          "tv:floor is lava",
+          "tv:squid game",
+          "tv:kitchen nightmares",
+          "tv:pawn stars",
+          "tv:toddlers and tiaras",
+          "tv:hills",
+          "tv:ink master",
+          "tv:americas next top model",
+          "tv:man vs wild",
+          "tv:jackass",
+          "tv:x factor",
+          "tv:running man",
+          "tv:britains got talent",
+          "tv:jeopardy",
+          "tv:apprentice",
+          "tv:wwe nxt",
+          "tv:invincible youth",
+          "tv:das supertalent",
+          "tv:operacija trijumf",
+          "tv:star king",
+          "tv:cupcake wars",
+          "tv:bachelorette",
+          "tv:little people big world",
+          "tv:robinson",
+          "tv:temptation island",
+          "tv:newlyweds nick and jessica",
+          "tv:canadas next top model",
+          "tv:face off",
+          "tv:say yes to the dress",
+          "tv:nitro circus",
+          "tv:power of 10",
+          "tv:made",
+          "tv:protmusis",
+          "tv:caso cerrado",
+          "tv:voice of italy",
+          "tv:survivor turkiye",
+          "tv:dancing on ice",
+          "tv:ex on the beach",
+          "tv:return of superman",
+          "tv:crime scene",
+          "tv:k pop star",
+          "tv:rising star",
+          "tv:kto khochet stat millionerom",
+          "tv:alaskan bush people",
+          "tv:whos the murderer",
+          "tv:battle trip",
+          "tv:grande fratello vip",
+          "tv:nailed it",
+          "tv:floribama shore",
+          "tv:drag race thailand",
+          "tv:under nineteen",
+          "tv:village survival the eight",
+          "tv:youth with you season 1",
+          "tv:tu cara me suena",
+          "tv:drag race holland",
+          "tv:bts in the soop",
+          "tv:drag race italia",
+          "tv:drag race philippines",
+          "tv:queen of the universe",
+          "tv:drag race france",
+          "tv:drag race sverige",
+          "tv:drag race belgique",
+          "tv:drag race mexico",
+          "tv:boyfriend",
+          "tv:drag race brasil",
+          "tv:drag race germany",
+          "tv:produce 101 japan the girls",
+          "tv:chuang asia thailand",
+          "tv:voice of germany",
+          "tv:star academy",
+          "tv:treasure hunt",
+          "tv:you bet your life",
+          "tv:an american family",
+          "tv:good sunday",
+          "tv:karaoke on the maidan",
+          "tv:ainori",
+          "tv:snooki and jwoww",
+          "tv:explorers of the human body",
+          "tv:whale wars",
+          "tv:singing bee",
+          "tv:robot wars",
+          "tv:pyramid",
+          "tv:room raiders",
+          "tv:dc cupcakes",
+          "tv:a shot at love with tila tequila",
+          "tv:city",
+          "tv:zvezde granda",
+          "tv:pasapalabra",
+          "tv:worlds most amazing videos",
+          "tv:disneys friends for change games",
+          "tv:hotel hell",
+          "tv:homewrecker",
+          "tv:flavor of love",
+          "tv:man v food",
+          "tv:overhaulin",
+          "tv:my super sweet 16",
+          "tv:contender",
+          "tv:my life as liz",
+          "tv:real l word",
+          "tv:crystal maze",
+          "tv:eesti otsib superstaari",
+          "tv:room 401",
+          "tv:australias got talent",
+          "tv:who wants to be a superhero",
+          "tv:high stakes poker",
+          "tv:i love new york",
+          "tv:idol",
+          "tv:monster garage",
+          "tv:wife swap",
+          "tv:next",
+          "tv:celebrity apprentice",
+          "tv:kourtney and kim take miami",
+          "tv:kid nation",
+          "tv:de mol",
+          "tv:tic tac dough",
+          "tv:brazils next top model",
+          "tv:dr 90210",
+          "tv:19 kids and counting",
+          "tv:american restoration",
+          "tv:bar",
+          "tv:holos krainy",
+          "tv:battlebots",
+          "tv:star tanjo",
+          "tv:extreme couponing",
+          "tv:fast n loud",
+          "tv:counting cars",
+          "tv:gamecenter cx",
+          "tv:hardcore pawn",
+          "tv:legends of the hidden temple",
+          "tv:countdown",
+          "tv:only connect",
+          "tv:real housewives of atlanta",
+          "tv:valleys",
+          "tv:law of the jungle",
+          "tv:i live alone",
+          "tv:jessica and krystal",
+          "tv:roommate",
+          "tv:lock n load with r lee ermey",
+          "tv:where are we going dad",
+          "tv:botched",
+          "tv:knowing bros",
+          "tv:salvage hunters",
+          "tv:i am cait",
+          "tv:forged in fire",
+          "tv:alone",
+          "tv:hit the stage",
+          "tv:walk the prank",
+          "tv:sisters slam dunk",
+          "tv:chinese restaurant",
+          "tv:intervilles",
+          "tv:ultimate beastmaster",
+          "tv:idol producer",
+          "tv:circle",
+          "tv:rhythm flow",
+          "tv:were here",
+          "tv:100 humans",
+          "tv:group chat",
+          "tv:i am georgina",
+          "tv:i land",
+          "tv:devils plan",
+          "tv:make mate 1",
+          "tv:hogan knows best",
+          "tv:superstar k",
+          "tv:germanys next topmodel",
+          "tv:cash cab",
+          "tv:million pound drop",
+          "tv:2 days and 1 night",
+          "tv:dom 2",
+          "tv:australias next top model",
+          "tv:operacion triunfo",
+          "tv:bitva extrasensov",
+          "tv:des chiffres et des lettres",
+          "tv:kokhav nolad",
+          "tv:paris hiltons my new bff",
+          "tv:field of wonders",
+          "tv:grande fratello",
+          "tv:life of kylie",
+          "tv:masked singer",
+          "tv:busted",
+          "tv:queendom",
+          "tv:drag race espana",
+          "tv:nouvelle star",
+          "tv:bigg boss",
+          "tv:terrace house",
+          "tv:americas best dance crew",
+          "tv:amici di maria de filippi",
+          "tv:we got married",
+          "tv:family outing",
+          "tv:eurolaul",
+          "tv:prankstars",
+          "tv:asias next top model",
+          "tv:cube",
+          "tv:jonas brothers living the dream",
+          "tv:wetten dass",
+          "tv:star search",
+          "tv:mtv cribs",
+          "tv:biggest loser",
+          "tv:criss angel mindfreak",
+          "tv:identity",
+          "tv:o ses turkiye",
+          "tv:iron chef",
+          "tv:australian idol",
+          "tv:canadian idol",
+          "tv:supernanny",
+          "tv:come dine with me",
+          "tv:fabrika zvyozd",
+          "tv:ghost hunters",
+          "tv:extreme makeover home edition",
+          "tv:cheaters",
+          "tv:masterchef australia",
+          "tv:ghost adventures",
+          "tv:impractical jokers",
+          "tv:american pickers",
+          "tv:top chef",
+          "tv:storage wars",
+          "tv:britains next top model",
+          "tv:here comes honey boo boo",
+          "tv:chase",
+          "tv:gold rush",
+          "tv:ramsays kitchen nightmares",
+          "tv:voice of holland",
+          "tv:kenny vs spenny",
+          "tv:voice uk",
+          "tv:dog whisperer with cesar millan",
+          "tv:indian idol",
+          "tv:uuden musiikin kilpailu",
+          "tv:american ninja warrior",
+          "tv:price is right",
+          "tv:real housewives of beverly hills",
+          "tv:who wants to be a millionaire",
+          "tv:show me the money",
+          "tv:hugo",
+          "tv:exos showtime",
+          "tv:duck dynasty",
+          "tv:incredible dr pol",
+          "tv:glitch",
+          "tv:taskmaster",
+          "tv:naked attraction",
+          "tv:unit",
+          "tv:kingdom",
+          "tv:what where when",
+          "tv:wwe diva search",
+          "tv:simple life",
+          "tv:deutschland sucht den superstar",
+          "tv:een tegen 100",
+          "tv:deal or no deal",
+          "tv:kvn",
+          "tv:viva la bam",
+          "tv:so you think you can dance",
+          "tv:pimp my ride",
+          "tv:strictly come dancing",
+          "tv:got talent",
+          "tv:king of mask singer",
+          "tv:rupauls drag race all stars",
+          "tv:produce x 101",
+          "tv:rupauls drag race uk",
+          "tv:infinite challenge",
+          "tv:wipeout",
+          "tv:fort boyard",
+          "tv:disney channel games",
+          "tv:family feud",
+          "tv:miami ink",
+          "tv:weakest link",
+          "tv:jeux sans frontieres",
+          "tv:american chopper",
+          "tv:dirty jobs",
+          "tv:ice road truckers",
+          "tv:fear factor",
+          "tv:britney and kevin chaotic",
+          "tv:project runway",
+          "tv:takeshis castle",
+          "tv:wwe tough enough",
+          "tv:ultimate fighter",
+          "tv:cake boss",
+          "tv:eesti laul",
+          "tv:wheel of fortune",
+          "tv:pop idol",
+          "tv:total divas",
+          "tv:my 600 lb life"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a reality show.",
+          "short": "Reality TV",
+          "seconds": 25,
+          "accept": [
+            "tv:xt2-love-island",
+            "tv:Q28856068",
+            "tv:Q700722",
+            "tv:Q152108",
+            "tv:Q111160190",
+            "tv:Q549337",
+            "tv:Q1289637",
+            "tv:Q1165712",
+            "tv:Q85846472",
+            "tv:Q91015222",
+            "tv:xt4-selling-sunset",
+            "tv:xt-beast-games",
+            "tv:Q1159312",
+            "tv:Q201052",
+            "tv:Q4115772",
+            "tv:Q1440964",
+            "tv:Q5861276",
+            "tv:Q1012139",
+            "tv:xt2-the-great-british-bake-off",
+            "tv:Q169844",
+            "tv:Q17104499",
+            "tv:Q60096",
+            "tv:Q1418248",
+            "tv:Q24037129",
+            "tv:xt2-below-deck",
+            "tv:xt4-catfish-the-tv-show",
+            "tv:xt4-teen-mom",
+            "tv:xt4-real-housewives",
+            "tv:Q467561",
+            "tv:Q2674710",
+            "tv:xt2-floor-is-lava",
+            "tv:Q112587272",
+            "tv:Q2531243",
+            "tv:Q794145",
+            "tv:xt4-toddlers-and-tiaras",
+            "tv:Q1347219",
+            "tv:xt4-ink-master",
+            "tv:Q31426",
+            "tv:Q216867",
+            "tv:Q465616",
+            "tv:Q4431988",
+            "tv:Q21149",
+            "tv:Q556444",
+            "tv:Q499767",
+            "tv:Q863122",
+            "tv:Q16324425",
+            "tv:Q488606",
+            "tv:Q837504",
+            "tv:Q262163",
+            "tv:Q485626",
+            "tv:Q3007574",
+            "tv:Q3278334",
+            "tv:Q3320785",
+            "tv:Q3359114",
+            "tv:Q2327946",
+            "tv:Q2520237",
+            "tv:Q2704874",
+            "tv:Q2706864",
+            "tv:Q2855875",
+            "tv:Q1312683",
+            "tv:Q1631331",
+            "tv:Q1812330",
+            "tv:Q1957562",
+            "tv:Q5048996",
+            "tv:Q3989894",
+            "tv:Q6333769",
+            "tv:Q11274015",
+            "tv:Q16156071",
+            "tv:Q16183358",
+            "tv:Q16746020",
+            "tv:Q13565420",
+            "tv:Q15283528",
+            "tv:Q15518544",
+            "tv:Q18920689",
+            "tv:Q24839121",
+            "tv:Q24856517",
+            "tv:Q26835674",
+            "tv:Q50573334",
+            "tv:Q44077091",
+            "tv:Q47459620",
+            "tv:Q56272128",
+            "tv:Q59279595",
+            "tv:Q60585022",
+            "tv:Q60714712",
+            "tv:Q98429903",
+            "tv:Q99390144",
+            "tv:Q109115650",
+            "tv:Q109115798",
+            "tv:Q106321344",
+            "tv:Q109616588",
+            "tv:Q110263840",
+            "tv:Q112077488",
+            "tv:Q112967616",
+            "tv:Q118288760",
+            "tv:Q126600256",
+            "tv:Q120635175",
+            "tv:Q121484232",
+            "tv:Q122199948",
+            "tv:Q123953878",
+            "tv:Q622314",
+            "tv:Q632179",
+            "tv:Q352219",
+            "tv:Q466776",
+            "tv:Q482366",
+            "tv:Q484345",
+            "tv:Q957839",
+            "tv:Q987864",
+            "tv:Q1091527",
+            "tv:Q491604",
+            "tv:Q536110",
+            "tv:Q555468",
+            "tv:Q566838",
+            "tv:Q567018",
+            "tv:Q569491",
+            "tv:Q135612",
+            "tv:Q144127",
+            "tv:Q224917",
+            "tv:Q231339",
+            "tv:Q253511",
+            "tv:Q50923",
+            "tv:Q1229101",
+            "tv:Q1252173",
+            "tv:Q1319954",
+            "tv:Q1427572",
+            "tv:Q1521006",
+            "tv:Q1535696",
+            "tv:Q787507",
+            "tv:Q2623514",
+            "tv:Q2626454",
+            "tv:Q2656586",
+            "tv:Q2658068",
+            "tv:Q2659065",
+            "tv:Q2659961",
+            "tv:Q2872153",
+            "tv:Q2916274",
+            "tv:Q1617875",
+            "tv:Q1655223",
+            "tv:Q1656877",
+            "tv:Q1724995",
+            "tv:Q1850352",
+            "tv:Q1882011",
+            "tv:Q2002038",
+            "tv:Q2165265",
+            "tv:Q2176371",
+            "tv:Q2385373",
+            "tv:Q2431690",
+            "tv:Q2484097",
+            "tv:Q2559315",
+            "tv:Q3065120",
+            "tv:Q3080482",
+            "tv:Q3219953",
+            "tv:Q4142160",
+            "tv:Q4176031",
+            "tv:Q4184557",
+            "tv:Q5422321",
+            "tv:Q5436973",
+            "tv:Q5177132",
+            "tv:Q5519770",
+            "tv:Q5655787",
+            "tv:Q6517982",
+            "tv:Q6657456",
+            "tv:Q7094164",
+            "tv:Q7759590",
+            "tv:Q7771970",
+            "tv:Q12269923",
+            "tv:Q12589485",
+            "tv:Q16850062",
+            "tv:Q16325250",
+            "tv:Q13451815",
+            "tv:Q15268213",
+            "tv:Q18636390",
+            "tv:Q21709945",
+            "tv:Q21715203",
+            "tv:Q20639230",
+            "tv:Q20856898",
+            "tv:Q25351803",
+            "tv:Q26208760",
+            "tv:Q23952367",
+            "tv:Q24856511",
+            "tv:Q31836879",
+            "tv:Q27965168",
+            "tv:Q28443619",
+            "tv:Q47465929",
+            "tv:Q65043898",
+            "tv:Q70481824",
+            "tv:Q85848000",
+            "tv:Q87324303",
+            "tv:Q97176232",
+            "tv:Q110734341",
+            "tv:Q120495966",
+            "tv:Q122740095",
+            "tv:Q125145972",
+            "tv:Q1037376",
+            "tv:Q486232",
+            "tv:Q546099",
+            "tv:Q695193",
+            "tv:Q169568",
+            "tv:Q483963",
+            "tv:Q2589485",
+            "tv:Q2552473",
+            "tv:Q3663706",
+            "tv:Q4919182",
+            "tv:Q4142134",
+            "tv:Q1294344",
+            "tv:Q1298842",
+            "tv:Q1513736",
+            "tv:Q7408599",
+            "tv:Q10859368",
+            "tv:Q13646556",
+            "tv:Q29469795",
+            "tv:Q56276004",
+            "tv:Q48903767",
+            "tv:Q66821110",
+            "tv:Q96678262",
+            "tv:Q102003275",
+            "tv:Q256520",
+            "tv:Q284261",
+            "tv:Q332909",
+            "tv:Q467506",
+            "tv:Q470830",
+            "tv:Q495641",
+            "tv:Q495698",
+            "tv:Q520388",
+            "tv:Q550267",
+            "tv:Q605957",
+            "tv:Q609711",
+            "tv:Q1145145",
+            "tv:Q666799",
+            "tv:Q687284",
+            "tv:Q687295",
+            "tv:Q694243",
+            "tv:Q702422",
+            "tv:Q746908",
+            "tv:Q1279825",
+            "tv:Q1307433",
+            "tv:Q1343362",
+            "tv:Q1372559",
+            "tv:Q819092",
+            "tv:Q819428",
+            "tv:Q899556",
+            "tv:Q951562",
+            "tv:Q978283",
+            "tv:Q1068710",
+            "tv:Q1090807",
+            "tv:Q3234943",
+            "tv:Q3243445",
+            "tv:Q2029180",
+            "tv:Q2069800",
+            "tv:Q2298323",
+            "tv:Q2502851",
+            "tv:Q2629355",
+            "tv:Q2791134",
+            "tv:Q1498075",
+            "tv:Q1535987",
+            "tv:Q1538095",
+            "tv:Q1652395",
+            "tv:Q1739004",
+            "tv:Q1823010",
+            "tv:Q1847389",
+            "tv:Q4115199",
+            "tv:Q4261412",
+            "tv:Q4744595",
+            "tv:Q5231565",
+            "tv:Q7759591",
+            "tv:Q7997397",
+            "tv:Q12603085",
+            "tv:Q12410575",
+            "tv:Q16963565",
+            "tv:Q15067038",
+            "tv:Q15995530",
+            "tv:Q18702174",
+            "tv:Q20899617",
+            "tv:Q23905882",
+            "tv:Q30947397",
+            "tv:Q48817408",
+            "tv:Q97420413",
+            "tv:Q497935",
+            "tv:Q588800",
+            "tv:Q696289",
+            "tv:Q697704",
+            "tv:Q160896",
+            "tv:Q164304",
+            "tv:Q54969",
+            "tv:Q846222",
+            "tv:Q865612",
+            "tv:Q431286",
+            "tv:Q940089",
+            "tv:Q8070684",
+            "tv:Q8327345",
+            "tv:Q19349423",
+            "tv:Q26727256",
+            "tv:Q61098943",
+            "tv:Q65091388",
+            "tv:Q21141",
+            "tv:Q52497",
+            "tv:Q92096",
+            "tv:Q119179",
+            "tv:Q490743",
+            "tv:Q506074",
+            "tv:Q325084",
+            "tv:Q327762",
+            "tv:Q767159",
+            "tv:Q463700",
+            "tv:Q676924",
+            "tv:Q702432",
+            "tv:Q909037",
+            "tv:Q1070304",
+            "tv:Q1122661",
+            "tv:Q1124647",
+            "tv:Q1149921",
+            "tv:Q2072393",
+            "tv:Q2421659",
+            "tv:Q2672940",
+            "tv:Q3567653",
+            "tv:Q6502417",
+            "tv:Q14289530",
+            "tv:Q23136778"
+          ],
+          "obvious": [
+            "tv:xt2-love-island",
+            "tv:Q28856068"
+          ],
+          "top": [
+            "Love Island",
+            "Survivor",
+            "The Bachelor",
+            "Keeping Up with the Kardashians",
+            "The Kardashians",
+            "Big Brother",
+            "Big Brother",
+            "Jersey Shore"
+          ],
+          "obviousName": "Love Island"
+        }
+      },
+      {
+        "prompt": "Which drama follows doctors who keep falling for each other?",
+        "accepted": [
+          "tv:greys anatomy",
+          "tv:private practice",
+          "tv:chicago med",
+          "tv:resident",
+          "tv:new amsterdam",
+          "tv:er",
+          "tv:house",
+          "tv:good doctor",
+          "tv:hart of dixie",
+          "tv:nip tuck",
+          "tv:saving hope",
+          "tv:code black",
+          "tv:night shift",
+          "tv:royal pains",
+          "tv:doc martin",
+          "tv:virgin river",
+          "tv:pitt",
+          "tv:st elsewhere",
+          "tv:chicago hope",
+          "tv:doogie howser md",
+          "tv:doogie kamealoha md",
+          "tv:m a s h",
+          "tv:heartbeat",
+          "tv:holby city",
+          "tv:casualty",
+          "tv:call the midwife"
+        ],
+        "publisherQuestion": {
+          "text": "Which drama follows doctors who keep falling for each other?",
+          "short": "Doctors in love",
+          "seconds": 25,
+          "accept": [
+            "tv:Q438406",
+            "tv:Q283393",
+            "tv:Q19848860",
+            "tv:Q30314867",
+            "tv:Q53582170",
+            "tv:Q207375",
+            "tv:Q23558",
+            "tv:Q29908604",
+            "tv:Q887734",
+            "tv:Q221230",
+            "tv:Q2699900",
+            "tv:Q19954385",
+            "tv:Q15072845",
+            "tv:Q1138359",
+            "tv:Q1072839",
+            "tv:Q60745869",
+            "tv:Q131431817",
+            "tv:Q1068952",
+            "tv:Q1071958",
+            "tv:Q937913",
+            "tv:Q105123210",
+            "tv:Q494244",
+            "tv:Q1810368",
+            "tv:Q2610941",
+            "tv:Q2316316",
+            "tv:Q172230"
+          ],
+          "obvious": [
+            "tv:Q438406"
+          ],
+          "top": [
+            "Grey's Anatomy",
+            "Private Practice",
+            "Chicago Med",
+            "The Resident",
+            "New Amsterdam",
+            "ER",
+            "House",
+            "The Good Doctor"
+          ],
+          "obviousName": "Grey's Anatomy",
+          "says": {
+            "tv:Q485668": "That's a comedy.",
+            "tv:Q47497143": "They fight fires. No doctors."
+          }
+        }
+      },
+      {
+        "prompt": "Name a sitcom filmed in front of a live studio audience.",
+        "accepted": [
+          "tv:big bang theory",
+          "tv:friends",
+          "tv:seinfeld",
+          "tv:two and a half men",
+          "tv:cheers",
+          "tv:frasier",
+          "tv:fresh prince of bel air",
+          "tv:full house",
+          "tv:fuller house",
+          "tv:will and grace",
+          "tv:everybody loves raymond",
+          "tv:i love lucy",
+          "tv:golden girls",
+          "tv:roseanne",
+          "tv:conners",
+          "tv:mom",
+          "tv:that 70s show",
+          "tv:that 90s show",
+          "tv:mike and molly",
+          "tv:2 broke girls",
+          "tv:hannah montana",
+          "tv:icarly",
+          "tv:wizards of waverly place",
+          "tv:good luck charlie",
+          "tv:kenan and kel",
+          "tv:family matters",
+          "tv:married with children",
+          "tv:king of queens",
+          "tv:home improvement",
+          "tv:happy days",
+          "tv:all in the family",
+          "tv:jeffersons",
+          "tv:night court",
+          "tv:taxi",
+          "tv:sonny with a chance",
+          "tv:jessie",
+          "tv:austin and ally",
+          "tv:victorious",
+          "tv:drake and josh",
+          "tv:suite life of zack and cody",
+          "tv:girl meets world",
+          "tv:boy meets world",
+          "tv:saved by the bell",
+          "tv:mad about you",
+          "tv:murphy brown",
+          "tv:last man standing",
+          "tv:one day at a time",
+          "tv:neighborhood",
+          "tv:bob hearts abishola",
+          "tv:hot in cleveland",
+          "tv:reba",
+          "tv:my wife and kids",
+          "tv:nanny",
+          "tv:martin",
+          "tv:living single",
+          "tv:sister sister",
+          "tv:kevin can wait",
+          "tv:anger management"
+        ],
+        "publisherQuestion": {
+          "text": "Name a sitcom filmed in front of a live studio audience.",
+          "short": "A live audience",
+          "seconds": 25,
+          "accept": [
+            "tv:Q8539",
+            "tv:Q79784",
+            "tv:Q23733",
+            "tv:Q189267",
+            "tv:Q732063",
+            "tv:Q209282",
+            "tv:Q309063",
+            "tv:Q465472",
+            "tv:Q20714712",
+            "tv:Q212135",
+            "tv:Q208568",
+            "tv:Q181943",
+            "tv:Q912467",
+            "tv:Q575373",
+            "tv:Q56471830",
+            "tv:Q13417213",
+            "tv:Q208072",
+            "tv:Q108990264",
+            "tv:Q1575230",
+            "tv:Q32488",
+            "tv:Q126631",
+            "tv:Q3013",
+            "tv:Q184342",
+            "tv:Q366375",
+            "tv:Q1065187",
+            "tv:Q593838",
+            "tv:Q208647",
+            "tv:Q826594",
+            "tv:Q1337212",
+            "tv:Q518589",
+            "tv:Q1048856",
+            "tv:Q153227",
+            "tv:Q1248182",
+            "tv:Q427529",
+            "tv:Q219942",
+            "tv:Q659653",
+            "tv:Q780941",
+            "tv:Q4533",
+            "tv:Q753647",
+            "tv:Q217246",
+            "tv:Q15070536",
+            "tv:Q509485",
+            "tv:Q1026823",
+            "tv:Q752365",
+            "tv:Q521718",
+            "tv:Q944698",
+            "tv:Q28059498",
+            "tv:Q7753382",
+            "tv:Q63674170",
+            "tv:Q1374755",
+            "tv:Q762739",
+            "tv:Q391425",
+            "tv:Q464865",
+            "tv:xt4-martin",
+            "tv:xt2-living-single",
+            "tv:Q548531",
+            "tv:Q24195464",
+            "tv:Q537952"
+          ],
+          "obvious": [
+            "tv:Q8539"
+          ],
+          "top": [
+            "The Big Bang Theory",
+            "Friends",
+            "Seinfeld",
+            "Two and a Half Men",
+            "Cheers",
+            "Frasier",
+            "The Fresh Prince of Bel-Air",
+            "Full House"
+          ],
+          "obviousName": "The Big Bang Theory",
+          "says": {
+            "tv:Q147235": "It had no audience. The laughs were added later.",
+            "tv:Q30014613": "It's filmed without an audience.",
+            "tv:Q23831": "It's filmed without an audience.",
+            "tv:Q16756": "It's filmed without an audience.",
+            "tv:Q13417244": "It's filmed without an audience.",
+            "tv:Q218035": "It's filmed without an audience.",
+            "tv:Q107072019": "It's filmed without an audience."
+          }
+        }
+      },
+      {
+        "prompt": "Which show is based on a series of books?",
+        "accepted": [
+          "tv:game of thrones",
+          "tv:house of the dragon",
+          "tv:bridgerton",
+          "tv:witcher",
+          "tv:outlander",
+          "tv:percy jackson and the olympians",
+          "tv:pretty little liars",
+          "tv:gossip girl",
+          "tv:vampire diaries",
+          "tv:shadow and bone",
+          "tv:big little lies",
+          "tv:handmaids tale",
+          "tv:wheel of time",
+          "tv:lord of the rings the rings of power",
+          "tv:reacher",
+          "tv:dexter",
+          "tv:true blood",
+          "tv:expanse",
+          "tv:his dark materials",
+          "tv:a series of unfortunate events",
+          "tv:anne with an e",
+          "tv:little house on the prairie",
+          "tv:boys",
+          "tv:walking dead",
+          "tv:sweet magnolias",
+          "tv:virgin river",
+          "tv:firefly lane",
+          "tv:normal people",
+          "tv:little fires everywhere",
+          "tv:sharp objects",
+          "tv:queens gambit",
+          "tv:13 reasons why",
+          "tv:you",
+          "tv:heartstopper",
+          "tv:summer i turned pretty",
+          "tv:shogun",
+          "tv:wolf hall",
+          "tv:last kingdom",
+          "tv:poldark",
+          "tv:alienist",
+          "tv:jack ryan",
+          "tv:bosch",
+          "tv:longmire",
+          "tv:lincoln lawyer",
+          "tv:sherlock",
+          "tv:lupin",
+          "tv:baby sitters club",
+          "tv:magicians",
+          "tv:shadowhunters",
+          "tv:100",
+          "tv:riverdale",
+          "tv:bones",
+          "tv:rizzoli and isles",
+          "tv:lockwood and co",
+          "tv:locke and key",
+          "tv:sandman",
+          "tv:good omens",
+          "tv:american gods",
+          "tv:mr mercedes",
+          "tv:under the dome",
+          "tv:11 22 63",
+          "tv:haunting of hill house",
+          "tv:watchmen",
+          "tv:umbrella academy",
+          "tv:sweet tooth",
+          "tv:3 body problem",
+          "tv:foundation",
+          "tv:dune prophecy",
+          "tv:mayfair witches",
+          "tv:station eleven",
+          "tv:man in the high castle",
+          "tv:orange is the new black",
+          "tv:unorthodox",
+          "tv:daisy jones and the six",
+          "tv:slow horses",
+          "tv:lessons in chemistry",
+          "tv:pachinko",
+          "tv:nancy drew",
+          "tv:hardy boys",
+          "tv:masters of the air",
+          "tv:band of brothers",
+          "tv:pacific",
+          "tv:ripley",
+          "tv:malory towers",
+          "tv:worst witch",
+          "tv:anne of green gables",
+          "tv:goosebumps",
+          "tv:stand",
+          "tv:interview with the vampire",
+          "tv:outsider",
+          "tv:sex and the city"
+        ],
+        "publisherQuestion": {
+          "text": "Which show is based on a series of books?",
+          "short": "Based on books",
+          "seconds": 25,
+          "accept": [
+            "tv:Q23572",
+            "tv:Q72930269",
+            "tv:Q85748936",
+            "tv:Q47500433",
+            "tv:Q15072906",
+            "tv:Q96749211",
+            "tv:Q32450",
+            "tv:Q199853",
+            "tv:Q28537",
+            "tv:Q85800564",
+            "tv:Q19873404",
+            "tv:Q25207350",
+            "tv:Q60746841",
+            "tv:Q59149852",
+            "tv:Q109901438",
+            "tv:Q23577",
+            "tv:Q186219",
+            "tv:Q18389644",
+            "tv:Q56195117",
+            "tv:Q25340369",
+            "tv:Q28091065",
+            "tv:Q839869",
+            "tv:Q48796994",
+            "tv:Q232737",
+            "tv:Q56800842",
+            "tv:Q60745869",
+            "tv:Q68186119",
+            "tv:Q81672757",
+            "tv:Q55012468",
+            "tv:Q25206010",
+            "tv:Q85808226",
+            "tv:Q18464203",
+            "tv:Q39082126",
+            "tv:Q106623586",
+            "tv:Q111947659",
+            "tv:Q56276181",
+            "tv:Q17039455",
+            "tv:Q18085820",
+            "tv:Q17017945",
+            "tv:Q27988195",
+            "tv:Q27062250",
+            "tv:Q16844915",
+            "tv:Q3006225",
+            "tv:Q106536181",
+            "tv:Q192837",
+            "tv:Q104082429",
+            "tv:Q96408415",
+            "tv:Q20642677",
+            "tv:Q19756164",
+            "tv:Q13098946",
+            "tv:Q23001951",
+            "tv:Q207803",
+            "tv:Q4456",
+            "tv:Q110124169",
+            "tv:Q56274745",
+            "tv:Q92590789",
+            "tv:Q43377320",
+            "tv:Q4743904",
+            "tv:Q29021219",
+            "tv:Q2947967",
+            "tv:Q21528692",
+            "tv:xt4-haunting-of-hill-house",
+            "tv:Q56153643",
+            "tv:Q44535025",
+            "tv:Q104762388",
+            "tv:Q110652727",
+            "tv:Q56281007",
+            "tv:Q64969653",
+            "tv:Q113518826",
+            "tv:xt2-station-eleven",
+            "tv:Q18844750",
+            "tv:Q7099650",
+            "tv:Q88759629",
+            "tv:Q56274719",
+            "tv:Q104880809",
+            "tv:Q113630126",
+            "tv:xt-pachinko-tv-series",
+            "tv:Q63612991",
+            "tv:Q103811823",
+            "tv:Q72638293",
+            "tv:Q208048",
+            "tv:Q598499",
+            "tv:Q116769269",
+            "tv:xt4-malory-towers",
+            "tv:Q25184642",
+            "tv:Q264901",
+            "tv:Q32824",
+            "tv:Q115035452",
+            "tv:Q61774261",
+            "tv:Q1752538",
+            "tv:xt4-interview-with-the-vampire",
+            "tv:xt4-the-outsider",
+            "tv:Q35791"
+          ],
+          "obvious": [
+            "tv:Q23572"
+          ],
+          "top": [
+            "Game of Thrones",
+            "House of the Dragon",
+            "Bridgerton",
+            "The Witcher",
+            "Outlander",
+            "Percy Jackson and the Olympians",
+            "Pretty Little Liars",
+            "Gossip Girl"
+          ],
+          "obviousName": "Game of Thrones",
+          "says": {
+            "tv:Q105553568": "It comes from cartoons, not books.",
+            "tv:Q386880": "The books came after the show.",
+            "tv:Q19798734": "It's an original story.",
+            "tv:Q11572": "It's an original story."
+          }
+        }
+      },
+      {
+        "prompt": "Which drama is narrated by its main character?",
+        "accepted": [
+          "tv:greys anatomy",
+          "tv:you",
+          "tv:dexter",
+          "tv:sex and the city",
+          "tv:desperate housewives",
+          "tv:gossip girl",
+          "tv:veronica mars",
+          "tv:mr robot",
+          "tv:euphoria",
+          "tv:riverdale",
+          "tv:13 reasons why",
+          "tv:handmaids tale",
+          "tv:revenge",
+          "tv:my so called life",
+          "tv:wonder years",
+          "tv:bridgerton",
+          "tv:jane the virgin"
+        ],
+        "publisherQuestion": {
+          "text": "Which drama is narrated by its main character?",
+          "short": "Narrated by its lead",
+          "seconds": 25,
+          "accept": [
+            "tv:Q438406",
+            "tv:Q39082126",
+            "tv:Q23577",
+            "tv:Q35791",
+            "tv:Q131758",
+            "tv:Q199853",
+            "tv:Q4529",
+            "tv:Q18844729",
+            "tv:Q56275505",
+            "tv:Q23001951",
+            "tv:Q18464203",
+            "tv:Q25207350",
+            "tv:Q663759",
+            "tv:Q1161822",
+            "tv:Q691581",
+            "tv:Q85748936",
+            "tv:Q16913682"
+          ],
+          "obvious": [
+            "tv:Q438406"
+          ],
+          "top": [
+            "Grey's Anatomy",
+            "You",
+            "Dexter",
+            "Sex and the City",
+            "Desperate Housewives",
+            "Gossip Girl",
+            "Veronica Mars",
+            "Mr. Robot"
+          ],
+          "obviousName": "Grey's Anatomy",
+          "says": {
+            "tv:Q147235": "Ted narrates it, but it's a sitcom.",
+            "tv:Q485668": "J.D. narrates it, but it's a comedy.",
+            "tv:Q33323": "Chris narrates it, but it's a comedy.",
+            "tv:Q90138922": "John McEnroe narrates it. He isn't the lead.",
+            "tv:Q11598": "Its narrator isn't one of the family.",
+            "tv:Q515621": "Its narrator isn't one of the characters."
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "tv:game of thrones",
+        "label": "Game of Thrones",
+        "aliases": [
+          "GOT"
+        ]
+      },
+      {
+        "id": "tv:house of the dragon",
+        "label": "House of the Dragon",
+        "aliases": [
+          "hotd"
+        ]
+      },
+      {
+        "id": "tv:witcher",
+        "label": "The Witcher",
+        "aliases": [
+          "The Witcher: Blood Origin"
+        ]
+      },
+      {
+        "id": "tv:avatar",
+        "label": "Avatar: The Last Airbender",
+        "aliases": [
+          "Avatar: The Legend of Aang",
+          "ATLA",
+          "Avatar",
+          "avatar la leyenda de aang",
+          "avatar a lenda de aang",
+          "avatar le dernier maître de l'air",
+          "avatar der herr der elemente",
+          "Avatar: The Last Airbender (2024 TV series)"
+        ]
+      },
+      {
+        "id": "tv:legend of korra",
+        "label": "The Legend of Korra",
+        "aliases": [
+          "Korra",
+          "TLOK",
+          "lok"
+        ]
+      },
+      {
+        "id": "tv:merlin",
+        "label": "Merlin (2008 TV series)",
+        "aliases": [
+          "The Adventures of Merlin",
+          "Merlin (1998 miniseries)",
+          "Merlin: The Magic Begins"
+        ]
+      },
+      {
+        "id": "tv:dreamworks dragons",
+        "label": "DreamWorks Dragons",
+        "aliases": [
+          "how to train your dragon"
+        ]
+      },
+      {
+        "id": "tv:dragons",
+        "label": "Dragons: The Nine Realms",
+        "aliases": [
+          "Riders of Berk",
+          "Dragons Riders of Berk",
+          "How to Train Your Dragon series",
+          "Race to the Edge",
+          "Dragons Race to the Edge",
+          "The Nine Realms",
+          "Dragons The Nine Realms",
+          "Dragons: Riders of Berk",
+          "Dragons: Race to the Edge"
+        ]
+      },
+      {
+        "id": "tv:dragon prince",
+        "label": "The Dragon Prince",
+        "aliases": [
+          "Dragon Prince"
+        ]
+      },
+      {
+        "id": "tv:=dragon ball",
+        "label": "Dragon Ball Super",
+        "aliases": [
+          "DBZ",
+          "dragonballz",
+          "dbz",
+          "DBS",
+          "db super",
+          "dbs",
+          "Dragon Ball GT",
+          "DBGT",
+          "db",
+          "dragonball",
+          "dragon bal",
+          "Dragon Ball Z Kai",
+          "Dragon Ball Kai",
+          "Dragon Ball Daima",
+          "Dragon Ball (anime series)",
+          "Dragon Ball Z"
+        ]
+      },
+      {
+        "id": "tv:dragon tales",
+        "label": "Dragon Tales",
+        "aliases": []
+      },
+      {
+        "id": "tv:american dragon jake long",
+        "label": "American Dragon: Jake Long",
+        "aliases": []
+      },
+      {
+        "id": "tv:miss kobayashis dragon maid",
+        "label": "Miss Kobayashi's Dragon Maid",
+        "aliases": [
+          "Dragon Maid",
+          "Kobayashi-san Chi no Maid Dragon"
+        ]
+      },
+      {
+        "id": "tv:dragon booster",
+        "label": "Dragon Booster",
+        "aliases": []
+      },
+      {
+        "id": "tv:once upon a time",
+        "label": "Once Upon a Time",
+        "aliases": [
+          "OUAT"
+        ]
+      },
+      {
+        "id": "tv:dungeons and dragons",
+        "label": "Dungeons & Dragons (TV series)",
+        "aliases": [
+          "Dungeons and Dragons cartoon",
+          "Dungeons & Dragons cartoon",
+          "d&d",
+          "dnd"
+        ]
+      },
+      {
+        "id": "tv:=pokemon",
+        "label": "Pokémon (anime series)",
+        "aliases": [
+          "Pocket Monsters",
+          "pokémon the series",
+          "pokémon le dessin animé",
+          "Pokémon Concierge",
+          "Pokémon Origins",
+          "Pocket Monsters: The Origin"
+        ]
+      },
+      {
+        "id": "tv:=yu gi oh",
+        "label": "Yu-Gi-Oh! (anime series)",
+        "aliases": [
+          "Yu-Gi-Oh! Capsule Monsters",
+          "Yu-Gi-Oh! Go Rush!!",
+          "yugioh",
+          "yugi oh",
+          "yugio",
+          "Yu-Gi-Oh! Sevens",
+          "Yu-Gi-Oh! GX",
+          "Yu-Gi-Oh! Zexal",
+          "Yu-Gi-Oh! 5D's",
+          "Yu-Gi-Oh! Duel Monsters",
+          "Rulers of the Duel",
+          "Yu-Gi-Oh! Arc-V"
+        ]
+      },
+      {
+        "id": "tv:sofia the first",
+        "label": "Sofia the First",
+        "aliases": [
+          "Princesa Sofía",
+          "Princesita Sofía"
+        ]
+      },
+      {
+        "id": "tv:fairy tail",
+        "label": "Fairy Tail (anime)",
+        "aliases": [
+          "fairytail"
+        ]
+      },
+      {
+        "id": "tv:big bang theory",
+        "label": "The Big Bang Theory",
+        "aliases": [
+          "TBBT",
+          "la teoría del big bang"
+        ]
+      },
+      {
+        "id": "tv:young sheldon",
+        "label": "Young Sheldon",
+        "aliases": []
+      },
+      {
+        "id": "tv:malcolm in the middle",
+        "label": "Malcolm in the Middle",
+        "aliases": [
+          "Malcolm in the Middle: Life's Still Unfair"
+        ]
+      },
+      {
+        "id": "tv:family matters",
+        "label": "Family Matters",
+        "aliases": []
+      },
+      {
+        "id": "tv:it crowd",
+        "label": "The IT Crowd",
+        "aliases": []
+      },
+      {
+        "id": "tv:silicon valley",
+        "label": "Silicon Valley",
+        "aliases": [
+          "HBO: Silicon Valley"
+        ]
+      },
+      {
+        "id": "tv:doogie howser md",
+        "label": "Doogie Howser, M.D.",
+        "aliases": [
+          "doogie",
+          "doogie howser"
+        ]
+      },
+      {
+        "id": "tv:doogie kamealoha md",
+        "label": "Doogie Kameāloha, M.D.",
+        "aliases": []
+      },
+      {
+        "id": "tv:rick and morty",
+        "label": "Rick and Morty",
+        "aliases": [
+          "rick y morty",
+          "rick e morty",
+          "rick et morty"
+        ]
+      },
+      {
+        "id": "tv:family guy",
+        "label": "Family Guy",
+        "aliases": [
+          "Griffins",
+          "The Griffins",
+          "padre de familia",
+          "uma família da pesada",
+          "les griffin",
+          "i griffin"
+        ]
+      },
+      {
+        "id": "tv:simpsons",
+        "label": "The Simpsons",
+        "aliases": [
+          "los simpson",
+          "los simpsons",
+          "os simpsons",
+          "les simpson",
+          "i simpson",
+          "die simpsons"
+        ]
+      },
+      {
+        "id": "tv:modern family",
+        "label": "Modern Family",
+        "aliases": [
+          "familia moderna",
+          "modern fam"
+        ]
+      },
+      {
+        "id": "tv:lab rats",
+        "label": "Lab Rats",
+        "aliases": [
+          "Lab Rats: Elite Force",
+          "Billion Dollar Freshman",
+          "Lab Rats: Bionic Island"
+        ]
+      },
+      {
+        "id": "tv:ant farm",
+        "label": "A.N.T. Farm",
+        "aliases": []
+      },
+      {
+        "id": "tv:saved by the bell",
+        "label": "Saved by the Bell",
+        "aliases": [
+          "Saved by the Bell: The College Years",
+          "SBTB"
+        ]
+      },
+      {
+        "id": "tv:girl meets world",
+        "label": "Girl Meets World",
+        "aliases": []
+      },
+      {
+        "id": "tv:mythic quest",
+        "label": "Mythic Quest",
+        "aliases": [
+          "mythic quest ravens banquet"
+        ]
+      },
+      {
+        "id": "tv:dexters laboratory",
+        "label": "Dexter's Laboratory",
+        "aliases": [
+          "Dexter's Lab"
+        ]
+      },
+      {
+        "id": "tv:adventures of jimmy neutron boy genius",
+        "label": "The Adventures of Jimmy Neutron, Boy Genius",
+        "aliases": [
+          "Jimmy Neutron"
+        ]
+      },
+      {
+        "id": "tv:phineas and ferb",
+        "label": "Phineas and Ferb",
+        "aliases": [
+          "phineas y ferb",
+          "phineas e ferb",
+          "phinéas et ferb",
+          "finius and ferb"
+        ]
+      },
+      {
+        "id": "tv:love island",
+        "label": "Love Island",
+        "aliases": [
+          "Love Island UK",
+          "Love Island USA",
+          "Love Island US",
+          "Love Island Australia"
+        ]
+      },
+      {
+        "id": "tv:survivor",
+        "label": "Survivor (TV series)",
+        "aliases": [
+          "survivors",
+          "surviver"
+        ]
+      },
+      {
+        "id": "tv:bachelor",
+        "label": "The Bachelor",
+        "aliases": [
+          "bachlor",
+          "batchelor"
+        ]
+      },
+      {
+        "id": "tv:keeping up with the kardashians",
+        "label": "Keeping Up with the Kardashians",
+        "aliases": [
+          "KUWTK"
+        ]
+      },
+      {
+        "id": "tv:kardashians",
+        "label": "The Kardashians",
+        "aliases": []
+      },
+      {
+        "id": "tv:big brother",
+        "label": "Big Brother (2006 TV series)",
+        "aliases": [
+          "Big Brother UK",
+          "bigbrother",
+          "big bro",
+          "Veliki brat",
+          "Big Brother (2000 TV series)"
+        ]
+      },
+      {
+        "id": "tv:jersey shore",
+        "label": "Jersey Shore",
+        "aliases": []
+      },
+      {
+        "id": "tv:love is blind",
+        "label": "Love Is Blind",
+        "aliases": []
+      },
+      {
+        "id": "tv:too hot to handle",
+        "label": "Too Hot to Handle",
+        "aliases": []
+      },
+      {
+        "id": "tv:selling sunset",
+        "label": "Selling Sunset",
+        "aliases": []
+      },
+      {
+        "id": "tv:beast games",
+        "label": "Beast Games",
+        "aliases": [
+          "MrBeast Games",
+          "Mr Beast Games",
+          "Mr. Beast Games",
+          "MrBeast's Beast Games",
+          "Mr Beast's Beast Games",
+          "Beast Game",
+          "The Beast Games"
+        ]
+      },
+      {
+        "id": "tv:dance moms",
+        "label": "Dance Moms",
+        "aliases": []
+      },
+      {
+        "id": "tv:american idol",
+        "label": "American Idol",
+        "aliases": [
+          "American Idol: The Search for a Superstar"
+        ]
+      },
+      {
+        "id": "tv:voice",
+        "label": "The Voice (2011 TV series)",
+        "aliases": [
+          "Golos",
+          "Voice (2017 TV series)",
+          "Voice 4",
+          "Voice 2",
+          "Voice 3",
+          "The Voice",
+          "The Voice (2012 TV series)"
+        ]
+      },
+      {
+        "id": "tv:shark tank",
+        "label": "Shark Tank",
+        "aliases": [
+          "Dragons Den US"
+        ]
+      },
+      {
+        "id": "tv:masterchef",
+        "label": "MasterChef (2010 TV series)",
+        "aliases": [
+          "MasterChef"
+        ]
+      },
+      {
+        "id": "tv:hells kitchen",
+        "label": "Hell's Kitchen",
+        "aliases": []
+      },
+      {
+        "id": "tv:great british bake off",
+        "label": "The Great British Bake Off",
+        "aliases": [
+          "Great British Bake Off",
+          "British Bake Off",
+          "Bake Off",
+          "The Great British Baking Show",
+          "Great British Baking Show",
+          "gbbo",
+          "bakeoff",
+          "bake off",
+          "great british baking show",
+          "the great british baking show"
+        ]
+      },
+      {
+        "id": "tv:rupauls drag race",
+        "label": "RuPaul's Drag Race: UK vs. the World",
+        "aliases": [
+          "RPDR",
+          "RuPaul: Drag Race",
+          "rupaul",
+          "drag race",
+          "RuPaul's Drag Race"
+        ]
+      },
+      {
+        "id": "tv:naked and afraid",
+        "label": "Naked and Afraid",
+        "aliases": []
+      },
+      {
+        "id": "tv:amazing race",
+        "label": "The Amazing Race",
+        "aliases": []
+      },
+      {
+        "id": "tv:queer eye",
+        "label": "Queer Eye (2018 TV series)",
+        "aliases": [
+          "Queer Eye for the Straight Guy",
+          "Queer Eye"
+        ]
+      },
+      {
+        "id": "tv:90 day fiance",
+        "label": "90 Day Fiancé",
+        "aliases": [
+          "Ninety Day Fiance"
+        ]
+      },
+      {
+        "id": "tv:below deck",
+        "label": "Below Deck",
+        "aliases": []
+      },
+      {
+        "id": "tv:catfish the tv show",
+        "label": "Catfish: The TV Show",
+        "aliases": [
+          "Catfish the TV show",
+          "Catfish MTV"
+        ]
+      },
+      {
+        "id": "tv:teen mom",
+        "label": "Teen Mom",
+        "aliases": [
+          "Teen Mom OG"
+        ]
+      },
+      {
+        "id": "tv:real housewives",
+        "label": "The Real Housewives",
+        "aliases": [
+          "Real Housewives",
+          "Real Housewives of Beverly Hills",
+          "Real Housewives of Atlanta",
+          "Real Housewives of New Jersey",
+          "Real Housewives of Orange County",
+          "RHOBH"
+        ]
+      },
+      {
+        "id": "tv:americas got talent",
+        "label": "America's Got Talent",
+        "aliases": [
+          "AGT",
+          "America got talent"
+        ]
+      },
+      {
+        "id": "tv:dancing with the stars",
+        "label": "Dancing with the Stars",
+        "aliases": [
+          "dwts",
+          "dancing w the stars"
+        ]
+      },
+      {
+        "id": "tv:floor is lava",
+        "label": "Floor Is Lava",
+        "aliases": [
+          "The Floor Is Lava"
+        ]
+      },
+      {
+        "id": "tv:squid game",
+        "label": "Squid Game: The Challenge",
+        "aliases": [
+          "Squid Game",
+          "Ojing-eo geim",
+          "Ojingeo Geim",
+          "Round Six",
+          "Squid Game Season 2",
+          "Squid Game Season 3",
+          "Squid Games Season 2",
+          "el juego del calamar",
+          "le jeu du calmar",
+          "round 6",
+          "Squid Game USA",
+          "Squid Games USA",
+          "Squid Game Reality",
+          "Squid Games Reality",
+          "el juego del calamar: el desafío",
+          "squid game reality show",
+          "squid game le défi"
+        ]
+      },
+      {
+        "id": "tv:kitchen nightmares",
+        "label": "Kitchen Nightmares",
+        "aliases": [
+          "ramsay's kitchen nightmares",
+          "ramsays kitchen nightmares"
+        ]
+      },
+      {
+        "id": "tv:pawn stars",
+        "label": "Pawn Stars",
+        "aliases": []
+      },
+      {
+        "id": "tv:toddlers and tiaras",
+        "label": "Toddlers & Tiaras",
+        "aliases": [
+          "Toddlers and Tiaras"
+        ]
+      },
+      {
+        "id": "tv:hills",
+        "label": "The Hills",
+        "aliases": [
+          "the hils"
+        ]
+      },
+      {
+        "id": "tv:ink master",
+        "label": "Ink Master",
+        "aliases": []
+      },
+      {
+        "id": "tv:americas next top model",
+        "label": "America's Next Top Model",
+        "aliases": [
+          "ANTM",
+          "Top Model"
+        ]
+      },
+      {
+        "id": "tv:man vs wild",
+        "label": "Man vs. Wild",
+        "aliases": [
+          "Born Survivor: Bear Grylls",
+          "Ultimate Survival",
+          "man versus wild",
+          "man vs wild"
+        ]
+      },
+      {
+        "id": "tv:jackass",
+        "label": "Jackass",
+        "aliases": [
+          "jack ass",
+          "jackas"
+        ]
+      },
+      {
+        "id": "tv:x factor",
+        "label": "The X Factor (2011 TV series)",
+        "aliases": [
+          "The X Factor UK",
+          "xfactor",
+          "the xfactor",
+          "x factor",
+          "The X Factor"
+        ]
+      },
+      {
+        "id": "tv:running man",
+        "label": "Running Man (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:britains got talent",
+        "label": "Britain's Got Talent",
+        "aliases": [
+          "BGT",
+          "Britain's Got Talent The Ultimate Magician"
+        ]
+      },
+      {
+        "id": "tv:jeopardy",
+        "label": "Jeopardy!",
+        "aliases": []
+      },
+      {
+        "id": "tv:apprentice",
+        "label": "The Apprentice (TV series)",
+        "aliases": [
+          "The Apprentice USA",
+          "the aprentice",
+          "apprentise"
+        ]
+      },
+      {
+        "id": "tv:wwe nxt",
+        "label": "WWE NXT",
+        "aliases": [
+          "NXT",
+          "NXT 2.0",
+          "WWE NXT 2.0"
+        ]
+      },
+      {
+        "id": "tv:invincible youth",
+        "label": "Invincible Youth",
+        "aliases": []
+      },
+      {
+        "id": "tv:das supertalent",
+        "label": "Das Supertalent",
+        "aliases": [
+          "Supertalent"
+        ]
+      },
+      {
+        "id": "tv:operacija trijumf",
+        "label": "Operacija trijumf",
+        "aliases": []
+      },
+      {
+        "id": "tv:star king",
+        "label": "Star King",
+        "aliases": [
+          "New Star King"
+        ]
+      },
+      {
+        "id": "tv:cupcake wars",
+        "label": "Cupcake Wars",
+        "aliases": []
+      },
+      {
+        "id": "tv:bachelorette",
+        "label": "The Bachelorette (TV series)",
+        "aliases": [
+          "bachelorete",
+          "the bachlorette"
+        ]
+      },
+      {
+        "id": "tv:little people big world",
+        "label": "Little People, Big World",
+        "aliases": [
+          "lpbw"
+        ]
+      },
+      {
+        "id": "tv:robinson",
+        "label": "Robinson",
+        "aliases": [
+          "Expedition Robinson",
+          "Ekspedicio Robinsono"
+        ]
+      },
+      {
+        "id": "tv:temptation island",
+        "label": "Temptation Island",
+        "aliases": []
+      },
+      {
+        "id": "tv:newlyweds nick and jessica",
+        "label": "Newlyweds: Nick and Jessica",
+        "aliases": []
+      },
+      {
+        "id": "tv:canadas next top model",
+        "label": "Canada's Next Top Model",
+        "aliases": []
+      },
+      {
+        "id": "tv:face off",
+        "label": "Face Off (TV series)",
+        "aliases": [
+          "faceoff"
+        ]
+      },
+      {
+        "id": "tv:say yes to the dress",
+        "label": "Say Yes to the Dress",
+        "aliases": [
+          "sytd"
+        ]
+      },
+      {
+        "id": "tv:nitro circus",
+        "label": "Nitro Circus",
+        "aliases": []
+      },
+      {
+        "id": "tv:power of 10",
+        "label": "Power of 10",
+        "aliases": []
+      },
+      {
+        "id": "tv:made",
+        "label": "Made (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:protmusis",
+        "label": "Protmušis",
+        "aliases": []
+      },
+      {
+        "id": "tv:caso cerrado",
+        "label": "Caso Cerrado",
+        "aliases": []
+      },
+      {
+        "id": "tv:voice of italy",
+        "label": "The Voice of Italy",
+        "aliases": []
+      },
+      {
+        "id": "tv:survivor turkiye",
+        "label": "Survivor Türkiye",
+        "aliases": [
+          "Survivor Turkey"
+        ]
+      },
+      {
+        "id": "tv:dancing on ice",
+        "label": "Dancing on Ice",
+        "aliases": []
+      },
+      {
+        "id": "tv:ex on the beach",
+        "label": "Ex on the Beach",
+        "aliases": []
+      },
+      {
+        "id": "tv:return of superman",
+        "label": "The Return of Superman",
+        "aliases": [
+          "Superman is Back"
+        ]
+      },
+      {
+        "id": "tv:crime scene",
+        "label": "Crime Scene",
+        "aliases": [
+          "Crime Scene: The Vanishing at the Cecil Hotel"
+        ]
+      },
+      {
+        "id": "tv:k pop star",
+        "label": "K-pop Star",
+        "aliases": [
+          "Survival Audition K-pop Star"
+        ]
+      },
+      {
+        "id": "tv:rising star",
+        "label": "Rising Star",
+        "aliases": [
+          "HaKokhav HaBa",
+          "HaKokhav HaBa LaErovizion",
+          "Rising Star to the Eurovision",
+          "Rising Star: Israel"
+        ]
+      },
+      {
+        "id": "tv:kto khochet stat millionerom",
+        "label": "Kto khochet stat' millionerom?",
+        "aliases": [
+          "O, schastlivchik!"
+        ]
+      },
+      {
+        "id": "tv:alaskan bush people",
+        "label": "Alaskan Bush People",
+        "aliases": []
+      },
+      {
+        "id": "tv:whos the murderer",
+        "label": "Who's the Murderer",
+        "aliases": []
+      },
+      {
+        "id": "tv:battle trip",
+        "label": "Battle Trip",
+        "aliases": []
+      },
+      {
+        "id": "tv:grande fratello vip",
+        "label": "Grande Fratello VIP",
+        "aliases": [
+          "GFVIP"
+        ]
+      },
+      {
+        "id": "tv:nailed it",
+        "label": "Nailed It!",
+        "aliases": []
+      },
+      {
+        "id": "tv:floribama shore",
+        "label": "Floribama Shore",
+        "aliases": [
+          "MTV Floribama Shore"
+        ]
+      },
+      {
+        "id": "tv:drag race thailand",
+        "label": "Drag Race Thailand",
+        "aliases": []
+      },
+      {
+        "id": "tv:under nineteen",
+        "label": "Under Nineteen",
+        "aliases": []
+      },
+      {
+        "id": "tv:village survival the eight",
+        "label": "Village Survival, the Eight",
+        "aliases": []
+      },
+      {
+        "id": "tv:youth with you season 1",
+        "label": "Youth With You season 1",
+        "aliases": [
+          "Idol Producer Season 2"
+        ]
+      },
+      {
+        "id": "tv:tu cara me suena",
+        "label": "Tu cara me suena",
+        "aliases": []
+      },
+      {
+        "id": "tv:drag race holland",
+        "label": "Drag Race Holland",
+        "aliases": []
+      },
+      {
+        "id": "tv:bts in the soop",
+        "label": "BTS In the Soop",
+        "aliases": []
+      },
+      {
+        "id": "tv:drag race italia",
+        "label": "Drag Race Italia",
+        "aliases": [
+          "Drag Race Italy"
+        ]
+      },
+      {
+        "id": "tv:drag race philippines",
+        "label": "Drag Race Philippines",
+        "aliases": []
+      },
+      {
+        "id": "tv:queen of the universe",
+        "label": "Queen of the Universe",
+        "aliases": []
+      },
+      {
+        "id": "tv:drag race france",
+        "label": "Drag Race France",
+        "aliases": []
+      },
+      {
+        "id": "tv:drag race sverige",
+        "label": "Drag Race Sverige",
+        "aliases": [
+          "Drag Race Sweden"
+        ]
+      },
+      {
+        "id": "tv:drag race belgique",
+        "label": "Drag Race Belgique",
+        "aliases": [
+          "Drag Race Belgium"
+        ]
+      },
+      {
+        "id": "tv:drag race mexico",
+        "label": "Drag Race México",
+        "aliases": []
+      },
+      {
+        "id": "tv:boyfriend",
+        "label": "The Boyfriend (TV series)",
+        "aliases": [
+          "Boifurendo"
+        ]
+      },
+      {
+        "id": "tv:drag race brasil",
+        "label": "Drag Race Brasil",
+        "aliases": [
+          "Drag Race Brazil"
+        ]
+      },
+      {
+        "id": "tv:drag race germany",
+        "label": "Drag Race Germany",
+        "aliases": [
+          "Drag Race Deutschland"
+        ]
+      },
+      {
+        "id": "tv:produce 101 japan the girls",
+        "label": "Produce 101 Japan The Girls",
+        "aliases": []
+      },
+      {
+        "id": "tv:chuang asia thailand",
+        "label": "Chuang Asia: Thailand",
+        "aliases": [
+          "Chuang Asia 2024"
+        ]
+      },
+      {
+        "id": "tv:voice of germany",
+        "label": "The Voice of Germany",
+        "aliases": []
+      },
+      {
+        "id": "tv:star academy",
+        "label": "Star Academy",
+        "aliases": [
+          "Star Academy  2026",
+          "Star Academy (2001 TV series)"
+        ]
+      },
+      {
+        "id": "tv:treasure hunt",
+        "label": "Treasure Hunt",
+        "aliases": []
+      },
+      {
+        "id": "tv:you bet your life",
+        "label": "You Bet Your Life",
+        "aliases": []
+      },
+      {
+        "id": "tv:an american family",
+        "label": "An American Family",
+        "aliases": []
+      },
+      {
+        "id": "tv:good sunday",
+        "label": "Good Sunday",
+        "aliases": []
+      },
+      {
+        "id": "tv:karaoke on the maidan",
+        "label": "Karaoke on the Maidan",
+        "aliases": []
+      },
+      {
+        "id": "tv:ainori",
+        "label": "Ainori",
+        "aliases": []
+      },
+      {
+        "id": "tv:snooki and jwoww",
+        "label": "Snooki & Jwoww",
+        "aliases": []
+      },
+      {
+        "id": "tv:explorers of the human body",
+        "label": "Explorers of the Human Body",
+        "aliases": []
+      },
+      {
+        "id": "tv:whale wars",
+        "label": "Whale Wars",
+        "aliases": []
+      },
+      {
+        "id": "tv:singing bee",
+        "label": "The Singing Bee",
+        "aliases": []
+      },
+      {
+        "id": "tv:robot wars",
+        "label": "Robot Wars",
+        "aliases": []
+      },
+      {
+        "id": "tv:pyramid",
+        "label": "Pyramid (TV series)",
+        "aliases": [
+          "The $100,000 Pyramid",
+          "The $10,000 Pyramid",
+          "The $20,000 Pyramid",
+          "The $50,000 Pyramid",
+          "The $25,000 Pyramid",
+          "The New $25,000 Pyramid"
+        ]
+      },
+      {
+        "id": "tv:room raiders",
+        "label": "Room Raiders",
+        "aliases": []
+      },
+      {
+        "id": "tv:dc cupcakes",
+        "label": "DC Cupcakes",
+        "aliases": []
+      },
+      {
+        "id": "tv:a shot at love with tila tequila",
+        "label": "A Shot at Love with Tila Tequila",
+        "aliases": []
+      },
+      {
+        "id": "tv:city",
+        "label": "The City (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:zvezde granda",
+        "label": "Zvezde Granda",
+        "aliases": [
+          "Grand's Stars",
+          "Stars of Grand"
+        ]
+      },
+      {
+        "id": "tv:pasapalabra",
+        "label": "Pasapalabra",
+        "aliases": []
+      },
+      {
+        "id": "tv:worlds most amazing videos",
+        "label": "World's Most Amazing Videos",
+        "aliases": []
+      },
+      {
+        "id": "tv:disneys friends for change games",
+        "label": "Disney's Friends for Change Games",
+        "aliases": []
+      },
+      {
+        "id": "tv:hotel hell",
+        "label": "Hotel Hell",
+        "aliases": []
+      },
+      {
+        "id": "tv:homewrecker",
+        "label": "Homewrecker",
+        "aliases": []
+      },
+      {
+        "id": "tv:flavor of love",
+        "label": "Flavor of Love",
+        "aliases": []
+      },
+      {
+        "id": "tv:man v food",
+        "label": "Man v. Food",
+        "aliases": []
+      },
+      {
+        "id": "tv:overhaulin",
+        "label": "Overhaulin'",
+        "aliases": []
+      },
+      {
+        "id": "tv:my super sweet 16",
+        "label": "My Super Sweet 16",
+        "aliases": []
+      },
+      {
+        "id": "tv:contender",
+        "label": "The Contender",
+        "aliases": []
+      },
+      {
+        "id": "tv:my life as liz",
+        "label": "My Life as Liz",
+        "aliases": []
+      },
+      {
+        "id": "tv:real l word",
+        "label": "The Real L Word",
+        "aliases": []
+      },
+      {
+        "id": "tv:crystal maze",
+        "label": "The Crystal Maze",
+        "aliases": []
+      },
+      {
+        "id": "tv:eesti otsib superstaari",
+        "label": "Eesti otsib superstaari",
+        "aliases": []
+      },
+      {
+        "id": "tv:room 401",
+        "label": "Room 401",
+        "aliases": []
+      },
+      {
+        "id": "tv:australias got talent",
+        "label": "Australia's Got Talent",
+        "aliases": []
+      },
+      {
+        "id": "tv:who wants to be a superhero",
+        "label": "Who Wants to Be a Superhero?",
+        "aliases": []
+      },
+      {
+        "id": "tv:high stakes poker",
+        "label": "High Stakes Poker",
+        "aliases": []
+      },
+      {
+        "id": "tv:i love new york",
+        "label": "I Love New York (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:idol",
+        "label": "Idol (2004 TV series)",
+        "aliases": [
+          "The Idol (2023 TV series)"
+        ]
+      },
+      {
+        "id": "tv:monster garage",
+        "label": "Monster Garage",
+        "aliases": []
+      },
+      {
+        "id": "tv:wife swap",
+        "label": "Wife Swap",
+        "aliases": [
+          "Boss Swap"
+        ]
+      },
+      {
+        "id": "tv:next",
+        "label": "Next (2005 TV series)",
+        "aliases": [
+          "Next (2020 TV series)"
+        ]
+      },
+      {
+        "id": "tv:celebrity apprentice",
+        "label": "The Celebrity Apprentice",
+        "aliases": []
+      },
+      {
+        "id": "tv:kourtney and kim take miami",
+        "label": "Kourtney and Kim Take Miami",
+        "aliases": [
+          "Kourtney and Khloé Take Miami"
+        ]
+      },
+      {
+        "id": "tv:kid nation",
+        "label": "Kid Nation",
+        "aliases": []
+      },
+      {
+        "id": "tv:de mol",
+        "label": "De Mol",
+        "aliases": []
+      },
+      {
+        "id": "tv:tic tac dough",
+        "label": "Tic-Tac-Dough",
+        "aliases": []
+      },
+      {
+        "id": "tv:brazils next top model",
+        "label": "Brazil's Next Top Model",
+        "aliases": [
+          "BrNTM"
+        ]
+      },
+      {
+        "id": "tv:dr 90210",
+        "label": "Dr. 90210",
+        "aliases": []
+      },
+      {
+        "id": "tv:19 kids and counting",
+        "label": "19 Kids and Counting",
+        "aliases": [
+          "17 Kids and Counting",
+          "18 Kids and Counting"
+        ]
+      },
+      {
+        "id": "tv:american restoration",
+        "label": "American Restoration",
+        "aliases": []
+      },
+      {
+        "id": "tv:bar",
+        "label": "The Bar",
+        "aliases": []
+      },
+      {
+        "id": "tv:holos krainy",
+        "label": "Holos Krainy",
+        "aliases": [
+          "Holos Krayiny",
+          "Golos Krayiny"
+        ]
+      },
+      {
+        "id": "tv:battlebots",
+        "label": "BattleBots",
+        "aliases": [
+          "BB: BattleBots"
+        ]
+      },
+      {
+        "id": "tv:star tanjo",
+        "label": "Star Tanjō!",
+        "aliases": []
+      },
+      {
+        "id": "tv:extreme couponing",
+        "label": "Extreme Couponing",
+        "aliases": [
+          "Extreme Couponing: All-Stars"
+        ]
+      },
+      {
+        "id": "tv:fast n loud",
+        "label": "Fast N' Loud",
+        "aliases": []
+      },
+      {
+        "id": "tv:counting cars",
+        "label": "Counting Cars",
+        "aliases": []
+      },
+      {
+        "id": "tv:gamecenter cx",
+        "label": "GameCenter CX",
+        "aliases": [
+          "GCCX",
+          "Retro Game Master",
+          "Game Center CX"
+        ]
+      },
+      {
+        "id": "tv:hardcore pawn",
+        "label": "Hardcore Pawn",
+        "aliases": []
+      },
+      {
+        "id": "tv:legends of the hidden temple",
+        "label": "Legends of the Hidden Temple",
+        "aliases": []
+      },
+      {
+        "id": "tv:countdown",
+        "label": "Countdown (1982 TV series)",
+        "aliases": [
+          "Countdown – Die Jagd beginnt",
+          "Countdown (game show)",
+          "Countdown (2025 TV series)"
+        ]
+      },
+      {
+        "id": "tv:only connect",
+        "label": "Only Connect",
+        "aliases": []
+      },
+      {
+        "id": "tv:real housewives of atlanta",
+        "label": "The Real Housewives of Atlanta",
+        "aliases": [
+          "RHOA"
+        ]
+      },
+      {
+        "id": "tv:valleys",
+        "label": "The Valleys",
+        "aliases": []
+      },
+      {
+        "id": "tv:law of the jungle",
+        "label": "Law of the Jungle",
+        "aliases": []
+      },
+      {
+        "id": "tv:i live alone",
+        "label": "I Live Alone",
+        "aliases": []
+      },
+      {
+        "id": "tv:jessica and krystal",
+        "label": "Jessica & Krystal",
+        "aliases": []
+      },
+      {
+        "id": "tv:roommate",
+        "label": "Roommate",
+        "aliases": []
+      },
+      {
+        "id": "tv:lock n load with r lee ermey",
+        "label": "Lock n' Load with R. Lee Ermey",
+        "aliases": []
+      },
+      {
+        "id": "tv:where are we going dad",
+        "label": "Where Are We Going, Dad?",
+        "aliases": []
+      },
+      {
+        "id": "tv:botched",
+        "label": "Botched",
+        "aliases": []
+      },
+      {
+        "id": "tv:knowing bros",
+        "label": "Knowing Bros",
+        "aliases": [
+          "A Hyung I Know",
+          "Ask Us Anything",
+          "Men on a Mission",
+          "Oppa's House"
+        ]
+      },
+      {
+        "id": "tv:salvage hunters",
+        "label": "Salvage Hunters",
+        "aliases": []
+      },
+      {
+        "id": "tv:i am cait",
+        "label": "I Am Cait",
+        "aliases": [
+          "Call Me Cait"
+        ]
+      },
+      {
+        "id": "tv:forged in fire",
+        "label": "Forged in Fire",
+        "aliases": []
+      },
+      {
+        "id": "tv:alone",
+        "label": "Alone (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:hit the stage",
+        "label": "Hit the Stage",
+        "aliases": []
+      },
+      {
+        "id": "tv:walk the prank",
+        "label": "Walk the Prank",
+        "aliases": []
+      },
+      {
+        "id": "tv:sisters slam dunk",
+        "label": "Sister's Slam Dunk",
+        "aliases": [
+          "Unnies"
+        ]
+      },
+      {
+        "id": "tv:chinese restaurant",
+        "label": "Chinese Restaurant",
+        "aliases": []
+      },
+      {
+        "id": "tv:intervilles",
+        "label": "Intervilles",
+        "aliases": []
+      },
+      {
+        "id": "tv:ultimate beastmaster",
+        "label": "Ultimate Beastmaster",
+        "aliases": []
+      },
+      {
+        "id": "tv:idol producer",
+        "label": "Idol Producer",
+        "aliases": [
+          "Idol Producer Season 1"
+        ]
+      },
+      {
+        "id": "tv:circle",
+        "label": "The Circle (2020 TV series)",
+        "aliases": [
+          "Circle (2017 TV series)",
+          "Sseokeul",
+          "The Circle (2019 TV series)",
+          "Halka",
+          "The Circle US"
+        ]
+      },
+      {
+        "id": "tv:rhythm flow",
+        "label": "Rhythm + Flow",
+        "aliases": []
+      },
+      {
+        "id": "tv:were here",
+        "label": "We're Here",
+        "aliases": []
+      },
+      {
+        "id": "tv:100 humans",
+        "label": "100 Humans",
+        "aliases": []
+      },
+      {
+        "id": "tv:group chat",
+        "label": "Group Chat",
+        "aliases": [
+          "Group Chat with Young Dylan and That Girl Lay Lay",
+          "Group Chat with Annie & Jayden",
+          "Group Chat with Jayden and Brent"
+        ]
+      },
+      {
+        "id": "tv:i am georgina",
+        "label": "I Am Georgina",
+        "aliases": [
+          "Soy Georgina"
+        ]
+      },
+      {
+        "id": "tv:i land",
+        "label": "I-Land",
+        "aliases": [
+          "I-LAND 2: N/α",
+          "I-LAND 2",
+          "The I-Land (2019 miniseries)",
+          "I-Land 2: N/a"
+        ]
+      },
+      {
+        "id": "tv:devils plan",
+        "label": "The Devil's Plan",
+        "aliases": []
+      },
+      {
+        "id": "tv:make mate 1",
+        "label": "Make Mate 1",
+        "aliases": [
+          "MA1",
+          "Make Mate One"
+        ]
+      },
+      {
+        "id": "tv:hogan knows best",
+        "label": "Hogan Knows Best",
+        "aliases": []
+      },
+      {
+        "id": "tv:superstar k",
+        "label": "Superstar K",
+        "aliases": [
+          "Super Star K",
+          "Super Star K3"
+        ]
+      },
+      {
+        "id": "tv:germanys next topmodel",
+        "label": "Germany's Next Topmodel",
+        "aliases": [
+          "GNTM"
+        ]
+      },
+      {
+        "id": "tv:cash cab",
+        "label": "Cash Cab",
+        "aliases": []
+      },
+      {
+        "id": "tv:million pound drop",
+        "label": "The Million Pound Drop",
+        "aliases": [
+          "100 Milionë (The Million Dollar Drop) Albania",
+          "The £100K Drop"
+        ]
+      },
+      {
+        "id": "tv:2 days and 1 night",
+        "label": "2 Days & 1 Night",
+        "aliases": [
+          "1 Night 2 Days"
+        ]
+      },
+      {
+        "id": "tv:dom 2",
+        "label": "Dom-2",
+        "aliases": [
+          "House 2"
+        ]
+      },
+      {
+        "id": "tv:australias next top model",
+        "label": "Australia's Next Top Model",
+        "aliases": []
+      },
+      {
+        "id": "tv:operacion triunfo",
+        "label": "Operación Triunfo",
+        "aliases": [
+          "Operação Triunfo"
+        ]
+      },
+      {
+        "id": "tv:bitva extrasensov",
+        "label": "Bitva extrasensov",
+        "aliases": []
+      },
+      {
+        "id": "tv:des chiffres et des lettres",
+        "label": "Des chiffres et des lettres",
+        "aliases": [
+          "Countdown (English)",
+          "Le Mot le plus long (French)"
+        ]
+      },
+      {
+        "id": "tv:kokhav nolad",
+        "label": "Kokhav Nolad",
+        "aliases": []
+      },
+      {
+        "id": "tv:paris hiltons my new bff",
+        "label": "Paris Hilton's My New BFF",
+        "aliases": []
+      },
+      {
+        "id": "tv:field of wonders",
+        "label": "The Field of Wonders",
+        "aliases": [
+          "Pole Chudes"
+        ]
+      },
+      {
+        "id": "tv:grande fratello",
+        "label": "Grande Fratello",
+        "aliases": [
+          "Big Brother (Italy)"
+        ]
+      },
+      {
+        "id": "tv:life of kylie",
+        "label": "Life of Kylie",
+        "aliases": []
+      },
+      {
+        "id": "tv:masked singer",
+        "label": "The Masked Singer",
+        "aliases": [
+          "TMS"
+        ]
+      },
+      {
+        "id": "tv:busted",
+        "label": "Busted!",
+        "aliases": []
+      },
+      {
+        "id": "tv:queendom",
+        "label": "Queendom",
+        "aliases": []
+      },
+      {
+        "id": "tv:drag race espana",
+        "label": "Drag Race España",
+        "aliases": [
+          "Drag Race Spain"
+        ]
+      },
+      {
+        "id": "tv:nouvelle star",
+        "label": "Nouvelle Star",
+        "aliases": [
+          "À la Recherche de la Nouvelle Star",
+          "La Nouvelle Star"
+        ]
+      },
+      {
+        "id": "tv:bigg boss",
+        "label": "Bigg Boss",
+        "aliases": []
+      },
+      {
+        "id": "tv:terrace house",
+        "label": "Terrace House",
+        "aliases": []
+      },
+      {
+        "id": "tv:americas best dance crew",
+        "label": "America's Best Dance Crew",
+        "aliases": []
+      },
+      {
+        "id": "tv:amici di maria de filippi",
+        "label": "Amici di Maria De Filippi",
+        "aliases": []
+      },
+      {
+        "id": "tv:we got married",
+        "label": "We Got Married",
+        "aliases": []
+      },
+      {
+        "id": "tv:family outing",
+        "label": "Family Outing",
+        "aliases": []
+      },
+      {
+        "id": "tv:eurolaul",
+        "label": "Eurolaul",
+        "aliases": []
+      },
+      {
+        "id": "tv:prankstars",
+        "label": "PrankStars",
+        "aliases": []
+      },
+      {
+        "id": "tv:asias next top model",
+        "label": "Asia's Next Top Model",
+        "aliases": []
+      },
+      {
+        "id": "tv:cube",
+        "label": "The Cube (TV series)",
+        "aliases": [
+          "The Million Pound Cube"
+        ]
+      },
+      {
+        "id": "tv:jonas brothers living the dream",
+        "label": "Jonas Brothers: Living the Dream",
+        "aliases": []
+      },
+      {
+        "id": "tv:wetten dass",
+        "label": "Wetten, dass..?",
+        "aliases": []
+      },
+      {
+        "id": "tv:star search",
+        "label": "Star Search",
+        "aliases": []
+      },
+      {
+        "id": "tv:mtv cribs",
+        "label": "MTV Cribs",
+        "aliases": []
+      },
+      {
+        "id": "tv:biggest loser",
+        "label": "The Biggest Loser",
+        "aliases": []
+      },
+      {
+        "id": "tv:criss angel mindfreak",
+        "label": "Criss Angel Mindfreak",
+        "aliases": []
+      },
+      {
+        "id": "tv:identity",
+        "label": "Identity (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:o ses turkiye",
+        "label": "O Ses Türkiye",
+        "aliases": []
+      },
+      {
+        "id": "tv:iron chef",
+        "label": "Iron Chef",
+        "aliases": [
+          "Ironmen of Cooking"
+        ]
+      },
+      {
+        "id": "tv:australian idol",
+        "label": "Australian Idol",
+        "aliases": []
+      },
+      {
+        "id": "tv:canadian idol",
+        "label": "Canadian Idol",
+        "aliases": []
+      },
+      {
+        "id": "tv:supernanny",
+        "label": "Supernanny",
+        "aliases": [
+          "Mystery Nanny",
+          "Secret Nanny"
+        ]
+      },
+      {
+        "id": "tv:come dine with me",
+        "label": "Come Dine with Me",
+        "aliases": []
+      },
+      {
+        "id": "tv:fabrika zvyozd",
+        "label": "Fabrika Zvyozd",
+        "aliases": [
+          "Fabrika Zvezd",
+          "Star Factory"
+        ]
+      },
+      {
+        "id": "tv:ghost hunters",
+        "label": "Ghost Hunters",
+        "aliases": []
+      },
+      {
+        "id": "tv:extreme makeover home edition",
+        "label": "Extreme Makeover: Home Edition",
+        "aliases": []
+      },
+      {
+        "id": "tv:cheaters",
+        "label": "Cheaters",
+        "aliases": []
+      },
+      {
+        "id": "tv:masterchef australia",
+        "label": "MasterChef Australia",
+        "aliases": []
+      },
+      {
+        "id": "tv:ghost adventures",
+        "label": "Ghost Adventures",
+        "aliases": []
+      },
+      {
+        "id": "tv:impractical jokers",
+        "label": "Impractical Jokers",
+        "aliases": [
+          "Mission: Uncomfortable"
+        ]
+      },
+      {
+        "id": "tv:american pickers",
+        "label": "American Pickers",
+        "aliases": []
+      },
+      {
+        "id": "tv:top chef",
+        "label": "Top Chef",
+        "aliases": []
+      },
+      {
+        "id": "tv:storage wars",
+        "label": "Storage Wars",
+        "aliases": []
+      },
+      {
+        "id": "tv:britains next top model",
+        "label": "Britain's Next Top Model",
+        "aliases": [
+          "Britain & Ireland's Next Top Model"
+        ]
+      },
+      {
+        "id": "tv:here comes honey boo boo",
+        "label": "Here Comes Honey Boo Boo",
+        "aliases": []
+      },
+      {
+        "id": "tv:chase",
+        "label": "The Chase (2009 TV series)",
+        "aliases": [
+          "Chase"
+        ]
+      },
+      {
+        "id": "tv:gold rush",
+        "label": "Gold Rush (TV series)",
+        "aliases": [
+          "Gold Rush: Alaska"
+        ]
+      },
+      {
+        "id": "tv:ramsays kitchen nightmares",
+        "label": "Ramsay's Kitchen Nightmares",
+        "aliases": []
+      },
+      {
+        "id": "tv:voice of holland",
+        "label": "The Voice of Holland",
+        "aliases": [
+          "TVOH"
+        ]
+      },
+      {
+        "id": "tv:kenny vs spenny",
+        "label": "Kenny vs. Spenny",
+        "aliases": []
+      },
+      {
+        "id": "tv:voice uk",
+        "label": "The Voice UK",
+        "aliases": []
+      },
+      {
+        "id": "tv:dog whisperer with cesar millan",
+        "label": "Dog Whisperer with Cesar Millan",
+        "aliases": []
+      },
+      {
+        "id": "tv:indian idol",
+        "label": "Indian Idol",
+        "aliases": []
+      },
+      {
+        "id": "tv:uuden musiikin kilpailu",
+        "label": "Uuden Musiikin Kilpailu",
+        "aliases": []
+      },
+      {
+        "id": "tv:american ninja warrior",
+        "label": "American Ninja Warrior",
+        "aliases": [
+          "ANW"
+        ]
+      },
+      {
+        "id": "tv:price is right",
+        "label": "The Price Is Right",
+        "aliases": [
+          "The Nighttime Price Is Right",
+          "The New Price Is Right"
+        ]
+      },
+      {
+        "id": "tv:real housewives of beverly hills",
+        "label": "The Real Housewives of Beverly Hills",
+        "aliases": [
+          "RHOBH"
+        ]
+      },
+      {
+        "id": "tv:who wants to be a millionaire",
+        "label": "Who Wants to Be a Millionaire? (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:show me the money",
+        "label": "Show Me the Money",
+        "aliases": [
+          "SMTM"
+        ]
+      },
+      {
+        "id": "tv:hugo",
+        "label": "Hugo (TV series)",
+        "aliases": [
+          "Skærmtrolden Hugo"
+        ]
+      },
+      {
+        "id": "tv:exos showtime",
+        "label": "Exo's Showtime",
+        "aliases": []
+      },
+      {
+        "id": "tv:duck dynasty",
+        "label": "Duck Dynasty",
+        "aliases": []
+      },
+      {
+        "id": "tv:incredible dr pol",
+        "label": "The Incredible Dr. Pol",
+        "aliases": []
+      },
+      {
+        "id": "tv:glitch",
+        "label": "Glitch",
+        "aliases": [
+          "Glitch (2022 TV series)",
+          "Geullichi"
+        ]
+      },
+      {
+        "id": "tv:taskmaster",
+        "label": "Taskmaster",
+        "aliases": [
+          "Taskmaster UK"
+        ]
+      },
+      {
+        "id": "tv:naked attraction",
+        "label": "Naked Attraction",
+        "aliases": []
+      },
+      {
+        "id": "tv:unit",
+        "label": "The Unit: Idol Rebooting Project",
+        "aliases": [
+          "The Unit",
+          "Tom Ryan"
+        ]
+      },
+      {
+        "id": "tv:kingdom",
+        "label": "Kingdom: Legendary War",
+        "aliases": [
+          "Kingdom (2007 TV series)",
+          "Kingdom (2014 TV series)",
+          "The Kingdom (1994 TV series)",
+          "Kingdom (2019 TV series)"
+        ]
+      },
+      {
+        "id": "tv:what where when",
+        "label": "What? Where? When?",
+        "aliases": []
+      },
+      {
+        "id": "tv:wwe diva search",
+        "label": "WWE Diva Search",
+        "aliases": []
+      },
+      {
+        "id": "tv:simple life",
+        "label": "The Simple Life",
+        "aliases": []
+      },
+      {
+        "id": "tv:deutschland sucht den superstar",
+        "label": "Deutschland sucht den Superstar",
+        "aliases": [
+          "DSDS"
+        ]
+      },
+      {
+        "id": "tv:een tegen 100",
+        "label": "Eén tegen 100",
+        "aliases": [
+          "1 vs. 100",
+          "1 vs 100",
+          "100 vs 1",
+          "One vs One Hundred",
+          "One vs 100"
+        ]
+      },
+      {
+        "id": "tv:deal or no deal",
+        "label": "Deal or No Deal",
+        "aliases": []
+      },
+      {
+        "id": "tv:kvn",
+        "label": "KVN",
+        "aliases": [
+          "Klub vesyolykh i nakhodchivykh"
+        ]
+      },
+      {
+        "id": "tv:viva la bam",
+        "label": "Viva La Bam",
+        "aliases": []
+      },
+      {
+        "id": "tv:so you think you can dance",
+        "label": "So You Think You Can Dance",
+        "aliases": [
+          "SYTYCD"
+        ]
+      },
+      {
+        "id": "tv:pimp my ride",
+        "label": "Pimp My Ride",
+        "aliases": []
+      },
+      {
+        "id": "tv:strictly come dancing",
+        "label": "Strictly Come Dancing",
+        "aliases": [
+          "Strictly",
+          "Strictly Come Dancing Live Tour",
+          "Strictly Come Dancing: The Results",
+          "Strictly: It Takes Two",
+          "Bosses who are attempted to catch a mole leaking results."
+        ]
+      },
+      {
+        "id": "tv:got talent",
+        "label": "Got Talent",
+        "aliases": []
+      },
+      {
+        "id": "tv:king of mask singer",
+        "label": "King of Mask Singer",
+        "aliases": [
+          "King of Masked Singer",
+          "Mystery Music Show: King of Masked Singer"
+        ]
+      },
+      {
+        "id": "tv:rupauls drag race all stars",
+        "label": "RuPaul's Drag Race All Stars",
+        "aliases": [
+          "All Stars"
+        ]
+      },
+      {
+        "id": "tv:produce x 101",
+        "label": "Produce X 101",
+        "aliases": [
+          "Produce 101 Season 4"
+        ]
+      },
+      {
+        "id": "tv:rupauls drag race uk",
+        "label": "RuPaul's Drag Race UK",
+        "aliases": [
+          "Drag Race UK"
+        ]
+      },
+      {
+        "id": "tv:infinite challenge",
+        "label": "Infinite Challenge",
+        "aliases": [
+          "Muhan Dojeon"
+        ]
+      },
+      {
+        "id": "tv:wipeout",
+        "label": "Wipeout",
+        "aliases": [
+          "Wipeout USA"
+        ]
+      },
+      {
+        "id": "tv:fort boyard",
+        "label": "Fort Boyard",
+        "aliases": []
+      },
+      {
+        "id": "tv:disney channel games",
+        "label": "Disney Channel Games",
+        "aliases": []
+      },
+      {
+        "id": "tv:family feud",
+        "label": "Family Feud",
+        "aliases": []
+      },
+      {
+        "id": "tv:miami ink",
+        "label": "Miami Ink",
+        "aliases": []
+      },
+      {
+        "id": "tv:weakest link",
+        "label": "Weakest Link",
+        "aliases": []
+      },
+      {
+        "id": "tv:jeux sans frontieres",
+        "label": "Jeux sans frontières",
+        "aliases": [
+          "Games Without Borders"
+        ]
+      },
+      {
+        "id": "tv:american chopper",
+        "label": "American Chopper",
+        "aliases": []
+      },
+      {
+        "id": "tv:dirty jobs",
+        "label": "Dirty Jobs",
+        "aliases": []
+      },
+      {
+        "id": "tv:ice road truckers",
+        "label": "Ice Road Truckers",
+        "aliases": []
+      },
+      {
+        "id": "tv:fear factor",
+        "label": "Fear Factor",
+        "aliases": []
+      },
+      {
+        "id": "tv:britney and kevin chaotic",
+        "label": "Britney and Kevin: Chaotic",
+        "aliases": []
+      },
+      {
+        "id": "tv:project runway",
+        "label": "Project Runway",
+        "aliases": []
+      },
+      {
+        "id": "tv:takeshis castle",
+        "label": "Takeshi's Castle",
+        "aliases": []
+      },
+      {
+        "id": "tv:wwe tough enough",
+        "label": "WWE Tough Enough",
+        "aliases": []
+      },
+      {
+        "id": "tv:ultimate fighter",
+        "label": "The Ultimate Fighter",
+        "aliases": []
+      },
+      {
+        "id": "tv:cake boss",
+        "label": "Cake Boss",
+        "aliases": []
+      },
+      {
+        "id": "tv:eesti laul",
+        "label": "Eesti Laul",
+        "aliases": []
+      },
+      {
+        "id": "tv:wheel of fortune",
+        "label": "Wheel of Fortune",
+        "aliases": []
+      },
+      {
+        "id": "tv:pop idol",
+        "label": "Pop Idol",
+        "aliases": []
+      },
+      {
+        "id": "tv:total divas",
+        "label": "Total Divas",
+        "aliases": []
+      },
+      {
+        "id": "tv:my 600 lb life",
+        "label": "My 600-lb Life",
+        "aliases": []
+      },
+      {
+        "id": "tv:greys anatomy",
+        "label": "Grey's Anatomy",
+        "aliases": [
+          "greys",
+          "grays anatomy",
+          "greys anatomy"
+        ]
+      },
+      {
+        "id": "tv:private practice",
+        "label": "Private Practice",
+        "aliases": []
+      },
+      {
+        "id": "tv:chicago med",
+        "label": "Chicago Med",
+        "aliases": [
+          "chicago medical"
+        ]
+      },
+      {
+        "id": "tv:resident",
+        "label": "The Resident",
+        "aliases": [
+          "the residents"
+        ]
+      },
+      {
+        "id": "tv:new amsterdam",
+        "label": "New Amsterdam",
+        "aliases": [
+          "New Amsterdam (2008 TV series)"
+        ]
+      },
+      {
+        "id": "tv:er",
+        "label": "ER",
+        "aliases": [
+          "Emergency Room",
+          "e r"
+        ]
+      },
+      {
+        "id": "tv:house",
+        "label": "House",
+        "aliases": [
+          "House M.D.",
+          "Dr. House",
+          "doctor house",
+          "dr house",
+          "dr. house",
+          "house md",
+          "house m.d.",
+          "The House (TV special)"
+        ]
+      },
+      {
+        "id": "tv:good doctor",
+        "label": "The Good Doctor",
+        "aliases": [
+          "the good doc",
+          "Good Doctor (2013 TV series)"
+        ]
+      },
+      {
+        "id": "tv:hart of dixie",
+        "label": "Hart of Dixie",
+        "aliases": []
+      },
+      {
+        "id": "tv:nip tuck",
+        "label": "Nip/Tuck",
+        "aliases": [
+          "nip and tuck",
+          "nip tuck"
+        ]
+      },
+      {
+        "id": "tv:saving hope",
+        "label": "Saving Hope",
+        "aliases": []
+      },
+      {
+        "id": "tv:code black",
+        "label": "Code Black",
+        "aliases": []
+      },
+      {
+        "id": "tv:night shift",
+        "label": "The Night Shift",
+        "aliases": [
+          "nightshift",
+          "the nightshift"
+        ]
+      },
+      {
+        "id": "tv:royal pains",
+        "label": "Royal Pains",
+        "aliases": []
+      },
+      {
+        "id": "tv:doc martin",
+        "label": "Doc Martin",
+        "aliases": [
+          "dr martin",
+          "doctor martin"
+        ]
+      },
+      {
+        "id": "tv:virgin river",
+        "label": "Virgin River",
+        "aliases": []
+      },
+      {
+        "id": "tv:pitt",
+        "label": "The Pitt",
+        "aliases": [
+          "the pit"
+        ]
+      },
+      {
+        "id": "tv:st elsewhere",
+        "label": "St. Elsewhere",
+        "aliases": []
+      },
+      {
+        "id": "tv:chicago hope",
+        "label": "Chicago Hope",
+        "aliases": []
+      },
+      {
+        "id": "tv:m a s h",
+        "label": "M*A*S*H (TV series)",
+        "aliases": [
+          "Mobile Army Surgical Hospital",
+          "mash",
+          "m.a.s.h",
+          "m.a.s.h.",
+          "mash 4077"
+        ]
+      },
+      {
+        "id": "tv:heartbeat",
+        "label": "Heartbeat",
+        "aliases": [
+          "Heartbeat (2023 TV series)"
+        ]
+      },
+      {
+        "id": "tv:holby city",
+        "label": "Holby City",
+        "aliases": [
+          "HOLBY CI+Y"
+        ]
+      },
+      {
+        "id": "tv:casualty",
+        "label": "Casualty",
+        "aliases": [
+          "CASUAL+Y"
+        ]
+      },
+      {
+        "id": "tv:call the midwife",
+        "label": "Call the Midwife",
+        "aliases": []
+      },
+      {
+        "id": "tv:friends",
+        "label": "Friends",
+        "aliases": [
+          "friends the sitcom",
+          "friendz",
+          "Friends (2002 TV series)"
+        ]
+      },
+      {
+        "id": "tv:seinfeld",
+        "label": "Seinfeld",
+        "aliases": [
+          "the seinfeld show",
+          "jerry seinfeld show"
+        ]
+      },
+      {
+        "id": "tv:two and a half men",
+        "label": "Two and a Half Men",
+        "aliases": [
+          "TAAHM",
+          "2 and a half men",
+          "2 1/2 men"
+        ]
+      },
+      {
+        "id": "tv:cheers",
+        "label": "Cheers",
+        "aliases": []
+      },
+      {
+        "id": "tv:frasier",
+        "label": "Frasier",
+        "aliases": [
+          "frazier",
+          "fraiser",
+          "Frasier (2023 TV series)"
+        ]
+      },
+      {
+        "id": "tv:fresh prince of bel air",
+        "label": "The Fresh Prince of Bel-Air",
+        "aliases": []
+      },
+      {
+        "id": "tv:full house",
+        "label": "Full House",
+        "aliases": [
+          "Full House (2004 TV series)"
+        ]
+      },
+      {
+        "id": "tv:fuller house",
+        "label": "Fuller House",
+        "aliases": []
+      },
+      {
+        "id": "tv:will and grace",
+        "label": "Will & Grace",
+        "aliases": []
+      },
+      {
+        "id": "tv:everybody loves raymond",
+        "label": "Everybody Loves Raymond",
+        "aliases": []
+      },
+      {
+        "id": "tv:i love lucy",
+        "label": "I Love Lucy",
+        "aliases": []
+      },
+      {
+        "id": "tv:golden girls",
+        "label": "The Golden Girls",
+        "aliases": []
+      },
+      {
+        "id": "tv:roseanne",
+        "label": "Roseanne",
+        "aliases": []
+      },
+      {
+        "id": "tv:conners",
+        "label": "The Conners",
+        "aliases": [
+          "the connors",
+          "connors"
+        ]
+      },
+      {
+        "id": "tv:mom",
+        "label": "Mom",
+        "aliases": []
+      },
+      {
+        "id": "tv:that 70s show",
+        "label": "That '70s Show",
+        "aliases": [
+          "70s Show",
+          "That Seventies Show"
+        ]
+      },
+      {
+        "id": "tv:that 90s show",
+        "label": "That '90s Show",
+        "aliases": [
+          "that nineties show"
+        ]
+      },
+      {
+        "id": "tv:mike and molly",
+        "label": "Mike & Molly",
+        "aliases": []
+      },
+      {
+        "id": "tv:2 broke girls",
+        "label": "2 Broke Girls",
+        "aliases": [
+          "2 Broke Girl$",
+          "Two Broke Girls"
+        ]
+      },
+      {
+        "id": "tv:hannah montana",
+        "label": "Hannah Montana",
+        "aliases": [
+          "Hannah Montana Forever"
+        ]
+      },
+      {
+        "id": "tv:icarly",
+        "label": "iCarly",
+        "aliases": [
+          "i carley",
+          "iCarly (2021 TV series)"
+        ]
+      },
+      {
+        "id": "tv:wizards of waverly place",
+        "label": "Wizards of Waverly Place",
+        "aliases": [
+          "WOWP",
+          "Waverly Place",
+          "Wizard of Waverly Place",
+          "Wizards of Waverly Places",
+          "los hechiceros de waverly place",
+          "os feiticeiros de waverly place",
+          "les sorciers de waverly place",
+          "i maghi di waverly"
+        ]
+      },
+      {
+        "id": "tv:good luck charlie",
+        "label": "Good Luck Charlie",
+        "aliases": []
+      },
+      {
+        "id": "tv:kenan and kel",
+        "label": "Kenan & Kel",
+        "aliases": []
+      },
+      {
+        "id": "tv:married with children",
+        "label": "Married... with Children",
+        "aliases": []
+      },
+      {
+        "id": "tv:king of queens",
+        "label": "The King of Queens",
+        "aliases": []
+      },
+      {
+        "id": "tv:home improvement",
+        "label": "Home Improvement",
+        "aliases": [
+          "Papa na vse ruki"
+        ]
+      },
+      {
+        "id": "tv:happy days",
+        "label": "Happy Days",
+        "aliases": []
+      },
+      {
+        "id": "tv:all in the family",
+        "label": "All in the Family",
+        "aliases": []
+      },
+      {
+        "id": "tv:jeffersons",
+        "label": "The Jeffersons",
+        "aliases": [
+          "the jefferson"
+        ]
+      },
+      {
+        "id": "tv:night court",
+        "label": "Night Court",
+        "aliases": [
+          "Night Court (2023 TV series)",
+          "Night Court 2023"
+        ]
+      },
+      {
+        "id": "tv:taxi",
+        "label": "Taxi (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:sonny with a chance",
+        "label": "Sonny with a Chance",
+        "aliases": []
+      },
+      {
+        "id": "tv:jessie",
+        "label": "Jessie",
+        "aliases": []
+      },
+      {
+        "id": "tv:austin and ally",
+        "label": "Austin & Ally",
+        "aliases": []
+      },
+      {
+        "id": "tv:victorious",
+        "label": "Victorious",
+        "aliases": [
+          "victorioso",
+          "victoriuos"
+        ]
+      },
+      {
+        "id": "tv:drake and josh",
+        "label": "Drake & Josh",
+        "aliases": []
+      },
+      {
+        "id": "tv:suite life of zack and cody",
+        "label": "The Suite Life of Zack & Cody",
+        "aliases": [
+          "sweet life of zack and cody",
+          "suite life",
+          "the suite life"
+        ]
+      },
+      {
+        "id": "tv:boy meets world",
+        "label": "Boy Meets World",
+        "aliases": []
+      },
+      {
+        "id": "tv:mad about you",
+        "label": "Mad About You",
+        "aliases": []
+      },
+      {
+        "id": "tv:murphy brown",
+        "label": "Murphy Brown",
+        "aliases": []
+      },
+      {
+        "id": "tv:last man standing",
+        "label": "Last Man Standing (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:one day at a time",
+        "label": "One Day at a Time",
+        "aliases": [
+          "One Day at a Time (1975 TV series)",
+          "odaat"
+        ]
+      },
+      {
+        "id": "tv:neighborhood",
+        "label": "The Neighborhood",
+        "aliases": [
+          "the neighbourhood"
+        ]
+      },
+      {
+        "id": "tv:bob hearts abishola",
+        "label": "Bob Hearts Abishola",
+        "aliases": [
+          "bob loves abishola"
+        ]
+      },
+      {
+        "id": "tv:hot in cleveland",
+        "label": "Hot in Cleveland",
+        "aliases": []
+      },
+      {
+        "id": "tv:reba",
+        "label": "Reba",
+        "aliases": [
+          "the reba show",
+          "reba show"
+        ]
+      },
+      {
+        "id": "tv:my wife and kids",
+        "label": "My Wife and Kids",
+        "aliases": []
+      },
+      {
+        "id": "tv:nanny",
+        "label": "The Nanny",
+        "aliases": [
+          "the nany"
+        ]
+      },
+      {
+        "id": "tv:martin",
+        "label": "Martin (TV series)",
+        "aliases": [
+          "Martin sitcom",
+          "Martin show"
+        ]
+      },
+      {
+        "id": "tv:living single",
+        "label": "Living Single",
+        "aliases": []
+      },
+      {
+        "id": "tv:sister sister",
+        "label": "Sister, Sister",
+        "aliases": []
+      },
+      {
+        "id": "tv:kevin can wait",
+        "label": "Kevin Can Wait",
+        "aliases": []
+      },
+      {
+        "id": "tv:anger management",
+        "label": "Anger Management (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:bridgerton",
+        "label": "Bridgerton",
+        "aliases": [
+          "bridgeton"
+        ]
+      },
+      {
+        "id": "tv:outlander",
+        "label": "Outlander",
+        "aliases": [
+          "outlanders",
+          "Outlander: Blood of My Blood",
+          "Blood of My Blood"
+        ]
+      },
+      {
+        "id": "tv:percy jackson and the olympians",
+        "label": "Percy Jackson and the Olympians (TV series)",
+        "aliases": [
+          "percy jackson series",
+          "percy jackson"
+        ]
+      },
+      {
+        "id": "tv:pretty little liars",
+        "label": "Pretty Little Liars",
+        "aliases": [
+          "pll",
+          "Pretty Little Liars (2022 TV series)",
+          "Pretty Little Liars: Original Sin",
+          "Pretty Little Liars: Summer School",
+          "Pretty Little Liars: The Perfectionists",
+          "The Perfectionists"
+        ]
+      },
+      {
+        "id": "tv:gossip girl",
+        "label": "Gossip Girl",
+        "aliases": [
+          "Gossip Girl (2021 TV series)"
+        ]
+      },
+      {
+        "id": "tv:vampire diaries",
+        "label": "The Vampire Diaries",
+        "aliases": [
+          "tvd",
+          "the vampire diary",
+          "vampire diaries"
+        ]
+      },
+      {
+        "id": "tv:shadow and bone",
+        "label": "Shadow and Bone",
+        "aliases": []
+      },
+      {
+        "id": "tv:big little lies",
+        "label": "Big Little Lies",
+        "aliases": []
+      },
+      {
+        "id": "tv:handmaids tale",
+        "label": "The Handmaid's Tale",
+        "aliases": [
+          "Handmaids Tale"
+        ]
+      },
+      {
+        "id": "tv:wheel of time",
+        "label": "The Wheel of Time (TV series)",
+        "aliases": [
+          "wot",
+          "wheel of time"
+        ]
+      },
+      {
+        "id": "tv:lord of the rings the rings of power",
+        "label": "The Lord of the Rings: The Rings of Power",
+        "aliases": [
+          "Lord of the Rings: Rings of Power",
+          "LOTR: TROP",
+          "TROP",
+          "Rings of Power",
+          "The Rings of Power",
+          "rop",
+          "rings of power"
+        ]
+      },
+      {
+        "id": "tv:reacher",
+        "label": "Reacher",
+        "aliases": [
+          "jack reacher"
+        ]
+      },
+      {
+        "id": "tv:dexter",
+        "label": "Dexter",
+        "aliases": [
+          "Dexter: New Blood",
+          "Dexter: Original Sin",
+          "Dexter: Resurrection"
+        ]
+      },
+      {
+        "id": "tv:true blood",
+        "label": "True Blood",
+        "aliases": []
+      },
+      {
+        "id": "tv:expanse",
+        "label": "The Expanse",
+        "aliases": []
+      },
+      {
+        "id": "tv:his dark materials",
+        "label": "His Dark Materials (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:a series of unfortunate events",
+        "label": "A Series of Unfortunate Events (TV series)",
+        "aliases": [
+          "asoue",
+          "a series of unfortunate event"
+        ]
+      },
+      {
+        "id": "tv:anne with an e",
+        "label": "Anne with an E",
+        "aliases": [
+          "anne with e"
+        ]
+      },
+      {
+        "id": "tv:little house on the prairie",
+        "label": "Little House on the Prairie",
+        "aliases": [
+          "Little House on the Prairie (2026 TV series)"
+        ]
+      },
+      {
+        "id": "tv:boys",
+        "label": "The Boys",
+        "aliases": []
+      },
+      {
+        "id": "tv:walking dead",
+        "label": "The Walking Dead",
+        "aliases": [
+          "twd",
+          "The Walking Dead: World Beyond",
+          "The Walking Dead: The Ones Who Live",
+          "The Walking Dead: Daryl Dixon",
+          "The Walking Dead: Dead City"
+        ]
+      },
+      {
+        "id": "tv:sweet magnolias",
+        "label": "Sweet Magnolias",
+        "aliases": []
+      },
+      {
+        "id": "tv:firefly lane",
+        "label": "Firefly Lane",
+        "aliases": []
+      },
+      {
+        "id": "tv:normal people",
+        "label": "Normal People",
+        "aliases": [
+          "Normal People (TV Series)",
+          "normal ppl"
+        ]
+      },
+      {
+        "id": "tv:little fires everywhere",
+        "label": "Little Fires Everywhere",
+        "aliases": []
+      },
+      {
+        "id": "tv:sharp objects",
+        "label": "Sharp Objects",
+        "aliases": []
+      },
+      {
+        "id": "tv:queens gambit",
+        "label": "The Queen's Gambit",
+        "aliases": []
+      },
+      {
+        "id": "tv:13 reasons why",
+        "label": "13 Reasons Why",
+        "aliases": [
+          "Th1rteen R3asons Why",
+          "Thirteen Reasons Why"
+        ]
+      },
+      {
+        "id": "tv:you",
+        "label": "You",
+        "aliases": []
+      },
+      {
+        "id": "tv:heartstopper",
+        "label": "Heartstopper",
+        "aliases": []
+      },
+      {
+        "id": "tv:summer i turned pretty",
+        "label": "The Summer I Turned Pretty",
+        "aliases": [
+          "TSITP"
+        ]
+      },
+      {
+        "id": "tv:shogun",
+        "label": "Shōgun",
+        "aliases": [
+          "Shōgun (1980 miniseries)"
+        ]
+      },
+      {
+        "id": "tv:wolf hall",
+        "label": "Wolf Hall",
+        "aliases": [
+          "Wolf Hall: The Mirror and the Light",
+          "Wolf Hall: The Mirror and the Light on Masterpiece"
+        ]
+      },
+      {
+        "id": "tv:last kingdom",
+        "label": "The Last Kingdom",
+        "aliases": []
+      },
+      {
+        "id": "tv:poldark",
+        "label": "Poldark",
+        "aliases": [
+          "Poldark (1975 TV series)"
+        ]
+      },
+      {
+        "id": "tv:alienist",
+        "label": "The Alienist",
+        "aliases": [
+          "The Alienist: Angel of Darkness"
+        ]
+      },
+      {
+        "id": "tv:jack ryan",
+        "label": "Jack Ryan",
+        "aliases": [
+          "Tom Clancy's Jack Ryan"
+        ]
+      },
+      {
+        "id": "tv:bosch",
+        "label": "Bosch (TV series)",
+        "aliases": [
+          "Bosch: Legacy"
+        ]
+      },
+      {
+        "id": "tv:longmire",
+        "label": "Longmire",
+        "aliases": []
+      },
+      {
+        "id": "tv:lincoln lawyer",
+        "label": "The Lincoln Lawyer (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:sherlock",
+        "label": "Sherlock",
+        "aliases": [
+          "sherlock bbc"
+        ]
+      },
+      {
+        "id": "tv:lupin",
+        "label": "Lupin",
+        "aliases": []
+      },
+      {
+        "id": "tv:baby sitters club",
+        "label": "The Baby-Sitters Club",
+        "aliases": []
+      },
+      {
+        "id": "tv:magicians",
+        "label": "The Magicians",
+        "aliases": []
+      },
+      {
+        "id": "tv:shadowhunters",
+        "label": "Shadowhunters",
+        "aliases": [
+          "Shadowhunters: The Mortal Instruments"
+        ]
+      },
+      {
+        "id": "tv:100",
+        "label": "The 100",
+        "aliases": [
+          "The Hundred",
+          "The One Hundred"
+        ]
+      },
+      {
+        "id": "tv:riverdale",
+        "label": "Riverdale",
+        "aliases": []
+      },
+      {
+        "id": "tv:bones",
+        "label": "Bones",
+        "aliases": []
+      },
+      {
+        "id": "tv:rizzoli and isles",
+        "label": "Rizzoli & Isles",
+        "aliases": []
+      },
+      {
+        "id": "tv:lockwood and co",
+        "label": "Lockwood & Co.",
+        "aliases": [
+          "lockwood and company",
+          "lockwood and co"
+        ]
+      },
+      {
+        "id": "tv:locke and key",
+        "label": "Locke & Key",
+        "aliases": []
+      },
+      {
+        "id": "tv:sandman",
+        "label": "The Sandman",
+        "aliases": [
+          "the sand man",
+          "sand man"
+        ]
+      },
+      {
+        "id": "tv:good omens",
+        "label": "Good Omens (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:american gods",
+        "label": "American Gods (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:mr mercedes",
+        "label": "Mr. Mercedes",
+        "aliases": []
+      },
+      {
+        "id": "tv:under the dome",
+        "label": "Under the Dome",
+        "aliases": []
+      },
+      {
+        "id": "tv:11 22 63",
+        "label": "11.22.63",
+        "aliases": []
+      },
+      {
+        "id": "tv:haunting of hill house",
+        "label": "The Haunting of Hill House",
+        "aliases": [
+          "Haunting of Hill House",
+          "Hill House",
+          "hill house netflix"
+        ]
+      },
+      {
+        "id": "tv:watchmen",
+        "label": "Watchmen (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:umbrella academy",
+        "label": "The Umbrella Academy",
+        "aliases": [
+          "TUA"
+        ]
+      },
+      {
+        "id": "tv:sweet tooth",
+        "label": "Sweet Tooth",
+        "aliases": []
+      },
+      {
+        "id": "tv:3 body problem",
+        "label": "3 Body Problem",
+        "aliases": [
+          "three body problem",
+          "the three body problem"
+        ]
+      },
+      {
+        "id": "tv:foundation",
+        "label": "Foundation (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:dune prophecy",
+        "label": "Dune: Prophecy",
+        "aliases": []
+      },
+      {
+        "id": "tv:mayfair witches",
+        "label": "Mayfair Witches",
+        "aliases": [
+          "Anne Rice's Mayfair Witches"
+        ]
+      },
+      {
+        "id": "tv:station eleven",
+        "label": "Station Eleven",
+        "aliases": [
+          "station 11"
+        ]
+      },
+      {
+        "id": "tv:man in the high castle",
+        "label": "The Man in the High Castle (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:orange is the new black",
+        "label": "Orange Is the New Black",
+        "aliases": [
+          "OITNB"
+        ]
+      },
+      {
+        "id": "tv:unorthodox",
+        "label": "Unorthodox",
+        "aliases": []
+      },
+      {
+        "id": "tv:daisy jones and the six",
+        "label": "Daisy Jones & the Six",
+        "aliases": [
+          "daisy jones and the 6",
+          "daisy jones"
+        ]
+      },
+      {
+        "id": "tv:slow horses",
+        "label": "Slow Horses",
+        "aliases": []
+      },
+      {
+        "id": "tv:lessons in chemistry",
+        "label": "Lessons in Chemistry",
+        "aliases": []
+      },
+      {
+        "id": "tv:pachinko",
+        "label": "Pachinko (TV series)",
+        "aliases": [
+          "Pachinko"
+        ]
+      },
+      {
+        "id": "tv:nancy drew",
+        "label": "Nancy Drew",
+        "aliases": []
+      },
+      {
+        "id": "tv:hardy boys",
+        "label": "The Hardy Boys",
+        "aliases": []
+      },
+      {
+        "id": "tv:masters of the air",
+        "label": "Masters of the Air",
+        "aliases": []
+      },
+      {
+        "id": "tv:band of brothers",
+        "label": "Band of Brothers",
+        "aliases": [
+          "Band of Brothers (TV 2001) RPF - Works"
+        ]
+      },
+      {
+        "id": "tv:pacific",
+        "label": "The Pacific",
+        "aliases": []
+      },
+      {
+        "id": "tv:ripley",
+        "label": "Ripley",
+        "aliases": []
+      },
+      {
+        "id": "tv:malory towers",
+        "label": "Malory Towers",
+        "aliases": [
+          "Mallory Towers"
+        ]
+      },
+      {
+        "id": "tv:worst witch",
+        "label": "The Worst Witch",
+        "aliases": [
+          "The Worst Witch (1998 TV series)"
+        ]
+      },
+      {
+        "id": "tv:anne of green gables",
+        "label": "Anne of Green Gables (1985 miniseries)",
+        "aliases": [
+          "Anne of Green Gables: The Sequel",
+          "Anne of Green Gables (1979 anime series)",
+          "Akage no Anne"
+        ]
+      },
+      {
+        "id": "tv:goosebumps",
+        "label": "Goosebumps (2023 TV series)",
+        "aliases": [
+          "goose bumps",
+          "goosebums",
+          "goosbumps",
+          "Goosebumps (1995 TV series)"
+        ]
+      },
+      {
+        "id": "tv:stand",
+        "label": "The Stand (1994 miniseries)",
+        "aliases": [
+          "The Stand (2020 miniseries)"
+        ]
+      },
+      {
+        "id": "tv:interview with the vampire",
+        "label": "Interview with the Vampire (TV series)",
+        "aliases": [
+          "iwtv",
+          "interview with a vampire"
+        ]
+      },
+      {
+        "id": "tv:outsider",
+        "label": "The Outsider (miniseries)",
+        "aliases": []
+      },
+      {
+        "id": "tv:sex and the city",
+        "label": "Sex and the City",
+        "aliases": [
+          "SATC",
+          "sexo en nueva york",
+          "sexo y la ciudad"
+        ]
+      },
+      {
+        "id": "tv:desperate housewives",
+        "label": "Desperate Housewives",
+        "aliases": [
+          "Desperate Housewife"
+        ]
+      },
+      {
+        "id": "tv:veronica mars",
+        "label": "Veronica Mars",
+        "aliases": []
+      },
+      {
+        "id": "tv:mr robot",
+        "label": "Mr. Robot",
+        "aliases": []
+      },
+      {
+        "id": "tv:euphoria",
+        "label": "Euphoria",
+        "aliases": [
+          "Euphoria (2012 TV series)",
+          "Oforia"
+        ]
+      },
+      {
+        "id": "tv:revenge",
+        "label": "Revenge",
+        "aliases": [
+          "reven8e"
+        ]
+      },
+      {
+        "id": "tv:my so called life",
+        "label": "My So-Called Life",
+        "aliases": []
+      },
+      {
+        "id": "tv:wonder years",
+        "label": "The Wonder Years",
+        "aliases": []
+      },
+      {
+        "id": "tv:jane the virgin",
+        "label": "Jane the Virgin",
+        "aliases": [
+          "Jane the Virgin (2002 TV series)"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 35,
+      "start": "t_tv",
+      "questions": [
+        {
+          "text": "What's a show with dragons in it?",
+          "short": "Dragons",
+          "seconds": 25,
+          "accept": [
+            "tv:Q23572",
+            "tv:Q72930269",
+            "tv:Q47500433",
+            "tv:Q11572",
+            "tv:Q18790",
+            "tv:Q1176076",
+            "tv:Q276990",
+            "tv:xt4-dragons-riders-of-berk",
+            "tv:xt4-dragons-race-to-the-edge",
+            "tv:xt4-dragons-the-nine-realms",
+            "tv:xt4-the-dragon-prince",
+            "tv:Q239506",
+            "tv:Q477916",
+            "tv:Q19839121",
+            "tv:xt4-dragon-tales",
+            "tv:Q217674",
+            "tv:xt4-dragon-maid",
+            "tv:xt4-dragon-booster",
+            "tv:Q23673",
+            "tv:xt4-dungeons-and-dragons-1983",
+            "tv:Q239937",
+            "tv:Q14192726",
+            "tv:Q7553692",
+            "tv:xt4-fairy-tail-anime"
+          ],
+          "obvious": [
+            "tv:Q23572"
+          ],
+          "top": [
+            "Game of Thrones",
+            "House of the Dragon",
+            "The Witcher",
+            "Avatar: The Last Airbender",
+            "The Legend of Korra",
+            "Merlin",
+            "DreamWorks Dragons",
+            "Dragons: Riders of Berk"
+          ],
+          "obviousName": "Game of Thrones",
+          "hint": "Mother of Dragons."
+        },
+        {
+          "text": "Which sitcom has a genius as one of its characters?",
+          "short": "A genius",
+          "seconds": 25,
+          "accept": [
+            "tv:Q8539",
+            "tv:Q30014613",
+            "tv:Q242596",
+            "tv:Q593838",
+            "tv:Q239672",
+            "tv:Q15956708",
+            "tv:Q937913",
+            "tv:Q105123210",
+            "tv:Q15659308",
+            "tv:Q5930",
+            "tv:Q886",
+            "tv:Q16756",
+            "tv:Q2699347",
+            "tv:Q278375",
+            "tv:Q1026823",
+            "tv:Q15070536",
+            "tv:Q56277122",
+            "tv:Q904733",
+            "tv:Q838588",
+            "tv:Q217679"
+          ],
+          "obvious": [
+            "tv:Q8539"
+          ],
+          "top": [
+            "The Big Bang Theory",
+            "Young Sheldon",
+            "Malcolm in the Middle",
+            "Family Matters",
+            "The IT Crowd",
+            "Silicon Valley",
+            "Doogie Howser, M.D.",
+            "Doogie Kameāloha, M.D."
+          ],
+          "obviousName": "The Big Bang Theory",
+          "says": {
+            "tv:Q207803": "She's a genius, but it's a drama.",
+            "tv:Q23558": "He's a genius, but it's a drama.",
+            "tv:Q192837": "He's a genius, but it's a drama.",
+            "tv:Q29908604": "He's a genius, but it's a drama.",
+            "tv:Q79784": "They're smart enough, but no genius."
+          },
+          "hint": "Bazinga!"
+        },
+        {
+          "text": "Pick a reality show.",
+          "short": "Reality TV",
+          "seconds": 25,
+          "accept": [
+            "tv:xt2-love-island",
+            "tv:Q28856068",
+            "tv:Q700722",
+            "tv:Q152108",
+            "tv:Q111160190",
+            "tv:Q549337",
+            "tv:Q1289637",
+            "tv:Q1165712",
+            "tv:Q85846472",
+            "tv:Q91015222",
+            "tv:xt4-selling-sunset",
+            "tv:xt-beast-games",
+            "tv:Q1159312",
+            "tv:Q201052",
+            "tv:Q4115772",
+            "tv:Q1440964",
+            "tv:Q5861276",
+            "tv:Q1012139",
+            "tv:xt2-the-great-british-bake-off",
+            "tv:Q169844",
+            "tv:Q17104499",
+            "tv:Q60096",
+            "tv:Q1418248",
+            "tv:Q24037129",
+            "tv:xt2-below-deck",
+            "tv:xt4-catfish-the-tv-show",
+            "tv:xt4-teen-mom",
+            "tv:xt4-real-housewives",
+            "tv:Q467561",
+            "tv:Q2674710",
+            "tv:xt2-floor-is-lava",
+            "tv:Q112587272",
+            "tv:Q2531243",
+            "tv:Q794145",
+            "tv:xt4-toddlers-and-tiaras",
+            "tv:Q1347219",
+            "tv:xt4-ink-master",
+            "tv:Q31426",
+            "tv:Q216867",
+            "tv:Q465616",
+            "tv:Q4431988",
+            "tv:Q21149",
+            "tv:Q556444",
+            "tv:Q499767",
+            "tv:Q863122",
+            "tv:Q16324425",
+            "tv:Q488606",
+            "tv:Q837504",
+            "tv:Q262163",
+            "tv:Q485626",
+            "tv:Q3007574",
+            "tv:Q3278334",
+            "tv:Q3320785",
+            "tv:Q3359114",
+            "tv:Q2327946",
+            "tv:Q2520237",
+            "tv:Q2704874",
+            "tv:Q2706864",
+            "tv:Q2855875",
+            "tv:Q1312683",
+            "tv:Q1631331",
+            "tv:Q1812330",
+            "tv:Q1957562",
+            "tv:Q5048996",
+            "tv:Q3989894",
+            "tv:Q6333769",
+            "tv:Q11274015",
+            "tv:Q16156071",
+            "tv:Q16183358",
+            "tv:Q16746020",
+            "tv:Q13565420",
+            "tv:Q15283528",
+            "tv:Q15518544",
+            "tv:Q18920689",
+            "tv:Q24839121",
+            "tv:Q24856517",
+            "tv:Q26835674",
+            "tv:Q50573334",
+            "tv:Q44077091",
+            "tv:Q47459620",
+            "tv:Q56272128",
+            "tv:Q59279595",
+            "tv:Q60585022",
+            "tv:Q60714712",
+            "tv:Q98429903",
+            "tv:Q99390144",
+            "tv:Q109115650",
+            "tv:Q109115798",
+            "tv:Q106321344",
+            "tv:Q109616588",
+            "tv:Q110263840",
+            "tv:Q112077488",
+            "tv:Q112967616",
+            "tv:Q118288760",
+            "tv:Q126600256",
+            "tv:Q120635175",
+            "tv:Q121484232",
+            "tv:Q122199948",
+            "tv:Q123953878",
+            "tv:Q622314",
+            "tv:Q632179",
+            "tv:Q352219",
+            "tv:Q466776",
+            "tv:Q482366",
+            "tv:Q484345",
+            "tv:Q957839",
+            "tv:Q987864",
+            "tv:Q1091527",
+            "tv:Q491604",
+            "tv:Q536110",
+            "tv:Q555468",
+            "tv:Q566838",
+            "tv:Q567018",
+            "tv:Q569491",
+            "tv:Q135612",
+            "tv:Q144127",
+            "tv:Q224917",
+            "tv:Q231339",
+            "tv:Q253511",
+            "tv:Q50923",
+            "tv:Q1229101",
+            "tv:Q1252173",
+            "tv:Q1319954",
+            "tv:Q1427572",
+            "tv:Q1521006",
+            "tv:Q1535696",
+            "tv:Q787507",
+            "tv:Q2623514",
+            "tv:Q2626454",
+            "tv:Q2656586",
+            "tv:Q2658068",
+            "tv:Q2659065",
+            "tv:Q2659961",
+            "tv:Q2872153",
+            "tv:Q2916274",
+            "tv:Q1617875",
+            "tv:Q1655223",
+            "tv:Q1656877",
+            "tv:Q1724995",
+            "tv:Q1850352",
+            "tv:Q1882011",
+            "tv:Q2002038",
+            "tv:Q2165265",
+            "tv:Q2176371",
+            "tv:Q2385373",
+            "tv:Q2431690",
+            "tv:Q2484097",
+            "tv:Q2559315",
+            "tv:Q3065120",
+            "tv:Q3080482",
+            "tv:Q3219953",
+            "tv:Q4142160",
+            "tv:Q4176031",
+            "tv:Q4184557",
+            "tv:Q5422321",
+            "tv:Q5436973",
+            "tv:Q5177132",
+            "tv:Q5519770",
+            "tv:Q5655787",
+            "tv:Q6517982",
+            "tv:Q6657456",
+            "tv:Q7094164",
+            "tv:Q7759590",
+            "tv:Q7771970",
+            "tv:Q12269923",
+            "tv:Q12589485",
+            "tv:Q16850062",
+            "tv:Q16325250",
+            "tv:Q13451815",
+            "tv:Q15268213",
+            "tv:Q18636390",
+            "tv:Q21709945",
+            "tv:Q21715203",
+            "tv:Q20639230",
+            "tv:Q20856898",
+            "tv:Q25351803",
+            "tv:Q26208760",
+            "tv:Q23952367",
+            "tv:Q24856511",
+            "tv:Q31836879",
+            "tv:Q27965168",
+            "tv:Q28443619",
+            "tv:Q47465929",
+            "tv:Q65043898",
+            "tv:Q70481824",
+            "tv:Q85848000",
+            "tv:Q87324303",
+            "tv:Q97176232",
+            "tv:Q110734341",
+            "tv:Q120495966",
+            "tv:Q122740095",
+            "tv:Q125145972",
+            "tv:Q1037376",
+            "tv:Q486232",
+            "tv:Q546099",
+            "tv:Q695193",
+            "tv:Q169568",
+            "tv:Q483963",
+            "tv:Q2589485",
+            "tv:Q2552473",
+            "tv:Q3663706",
+            "tv:Q4919182",
+            "tv:Q4142134",
+            "tv:Q1294344",
+            "tv:Q1298842",
+            "tv:Q1513736",
+            "tv:Q7408599",
+            "tv:Q10859368",
+            "tv:Q13646556",
+            "tv:Q29469795",
+            "tv:Q56276004",
+            "tv:Q48903767",
+            "tv:Q66821110",
+            "tv:Q96678262",
+            "tv:Q102003275",
+            "tv:Q256520",
+            "tv:Q284261",
+            "tv:Q332909",
+            "tv:Q467506",
+            "tv:Q470830",
+            "tv:Q495641",
+            "tv:Q495698",
+            "tv:Q520388",
+            "tv:Q550267",
+            "tv:Q605957",
+            "tv:Q609711",
+            "tv:Q1145145",
+            "tv:Q666799",
+            "tv:Q687284",
+            "tv:Q687295",
+            "tv:Q694243",
+            "tv:Q702422",
+            "tv:Q746908",
+            "tv:Q1279825",
+            "tv:Q1307433",
+            "tv:Q1343362",
+            "tv:Q1372559",
+            "tv:Q819092",
+            "tv:Q819428",
+            "tv:Q899556",
+            "tv:Q951562",
+            "tv:Q978283",
+            "tv:Q1068710",
+            "tv:Q1090807",
+            "tv:Q3234943",
+            "tv:Q3243445",
+            "tv:Q2029180",
+            "tv:Q2069800",
+            "tv:Q2298323",
+            "tv:Q2502851",
+            "tv:Q2629355",
+            "tv:Q2791134",
+            "tv:Q1498075",
+            "tv:Q1535987",
+            "tv:Q1538095",
+            "tv:Q1652395",
+            "tv:Q1739004",
+            "tv:Q1823010",
+            "tv:Q1847389",
+            "tv:Q4115199",
+            "tv:Q4261412",
+            "tv:Q4744595",
+            "tv:Q5231565",
+            "tv:Q7759591",
+            "tv:Q7997397",
+            "tv:Q12603085",
+            "tv:Q12410575",
+            "tv:Q16963565",
+            "tv:Q15067038",
+            "tv:Q15995530",
+            "tv:Q18702174",
+            "tv:Q20899617",
+            "tv:Q23905882",
+            "tv:Q30947397",
+            "tv:Q48817408",
+            "tv:Q97420413",
+            "tv:Q497935",
+            "tv:Q588800",
+            "tv:Q696289",
+            "tv:Q697704",
+            "tv:Q160896",
+            "tv:Q164304",
+            "tv:Q54969",
+            "tv:Q846222",
+            "tv:Q865612",
+            "tv:Q431286",
+            "tv:Q940089",
+            "tv:Q8070684",
+            "tv:Q8327345",
+            "tv:Q19349423",
+            "tv:Q26727256",
+            "tv:Q61098943",
+            "tv:Q65091388",
+            "tv:Q21141",
+            "tv:Q52497",
+            "tv:Q92096",
+            "tv:Q119179",
+            "tv:Q490743",
+            "tv:Q506074",
+            "tv:Q325084",
+            "tv:Q327762",
+            "tv:Q767159",
+            "tv:Q463700",
+            "tv:Q676924",
+            "tv:Q702432",
+            "tv:Q909037",
+            "tv:Q1070304",
+            "tv:Q1122661",
+            "tv:Q1124647",
+            "tv:Q1149921",
+            "tv:Q2072393",
+            "tv:Q2421659",
+            "tv:Q2672940",
+            "tv:Q3567653",
+            "tv:Q6502417",
+            "tv:Q14289530",
+            "tv:Q23136778"
+          ],
+          "obvious": [
+            "tv:xt2-love-island",
+            "tv:Q28856068"
+          ],
+          "top": [
+            "Love Island",
+            "Survivor",
+            "The Bachelor",
+            "Keeping Up with the Kardashians",
+            "The Kardashians",
+            "Big Brother",
+            "Big Brother",
+            "Jersey Shore"
+          ],
+          "obviousName": "Love Island"
+        },
+        {
+          "text": "Which drama follows doctors who keep falling for each other?",
+          "short": "Doctors in love",
+          "seconds": 25,
+          "accept": [
+            "tv:Q438406",
+            "tv:Q283393",
+            "tv:Q19848860",
+            "tv:Q30314867",
+            "tv:Q53582170",
+            "tv:Q207375",
+            "tv:Q23558",
+            "tv:Q29908604",
+            "tv:Q887734",
+            "tv:Q221230",
+            "tv:Q2699900",
+            "tv:Q19954385",
+            "tv:Q15072845",
+            "tv:Q1138359",
+            "tv:Q1072839",
+            "tv:Q60745869",
+            "tv:Q131431817",
+            "tv:Q1068952",
+            "tv:Q1071958",
+            "tv:Q937913",
+            "tv:Q105123210",
+            "tv:Q494244",
+            "tv:Q1810368",
+            "tv:Q2610941",
+            "tv:Q2316316",
+            "tv:Q172230"
+          ],
+          "obvious": [
+            "tv:Q438406"
+          ],
+          "top": [
+            "Grey's Anatomy",
+            "Private Practice",
+            "Chicago Med",
+            "The Resident",
+            "New Amsterdam",
+            "ER",
+            "House",
+            "The Good Doctor"
+          ],
+          "obviousName": "Grey's Anatomy",
+          "says": {
+            "tv:Q485668": "That's a comedy.",
+            "tv:Q47497143": "They fight fires. No doctors."
+          }
+        },
+        {
+          "text": "Name a sitcom filmed in front of a live studio audience.",
+          "short": "A live audience",
+          "seconds": 25,
+          "accept": [
+            "tv:Q8539",
+            "tv:Q79784",
+            "tv:Q23733",
+            "tv:Q189267",
+            "tv:Q732063",
+            "tv:Q209282",
+            "tv:Q309063",
+            "tv:Q465472",
+            "tv:Q20714712",
+            "tv:Q212135",
+            "tv:Q208568",
+            "tv:Q181943",
+            "tv:Q912467",
+            "tv:Q575373",
+            "tv:Q56471830",
+            "tv:Q13417213",
+            "tv:Q208072",
+            "tv:Q108990264",
+            "tv:Q1575230",
+            "tv:Q32488",
+            "tv:Q126631",
+            "tv:Q3013",
+            "tv:Q184342",
+            "tv:Q366375",
+            "tv:Q1065187",
+            "tv:Q593838",
+            "tv:Q208647",
+            "tv:Q826594",
+            "tv:Q1337212",
+            "tv:Q518589",
+            "tv:Q1048856",
+            "tv:Q153227",
+            "tv:Q1248182",
+            "tv:Q427529",
+            "tv:Q219942",
+            "tv:Q659653",
+            "tv:Q780941",
+            "tv:Q4533",
+            "tv:Q753647",
+            "tv:Q217246",
+            "tv:Q15070536",
+            "tv:Q509485",
+            "tv:Q1026823",
+            "tv:Q752365",
+            "tv:Q521718",
+            "tv:Q944698",
+            "tv:Q28059498",
+            "tv:Q7753382",
+            "tv:Q63674170",
+            "tv:Q1374755",
+            "tv:Q762739",
+            "tv:Q391425",
+            "tv:Q464865",
+            "tv:xt4-martin",
+            "tv:xt2-living-single",
+            "tv:Q548531",
+            "tv:Q24195464",
+            "tv:Q537952"
+          ],
+          "obvious": [
+            "tv:Q8539"
+          ],
+          "top": [
+            "The Big Bang Theory",
+            "Friends",
+            "Seinfeld",
+            "Two and a Half Men",
+            "Cheers",
+            "Frasier",
+            "The Fresh Prince of Bel-Air",
+            "Full House"
+          ],
+          "obviousName": "The Big Bang Theory",
+          "says": {
+            "tv:Q147235": "It had no audience. The laughs were added later.",
+            "tv:Q30014613": "It's filmed without an audience.",
+            "tv:Q23831": "It's filmed without an audience.",
+            "tv:Q16756": "It's filmed without an audience.",
+            "tv:Q13417244": "It's filmed without an audience.",
+            "tv:Q218035": "It's filmed without an audience.",
+            "tv:Q107072019": "It's filmed without an audience."
+          }
+        },
+        {
+          "text": "Which show is based on a series of books?",
+          "short": "Based on books",
+          "seconds": 25,
+          "accept": [
+            "tv:Q23572",
+            "tv:Q72930269",
+            "tv:Q85748936",
+            "tv:Q47500433",
+            "tv:Q15072906",
+            "tv:Q96749211",
+            "tv:Q32450",
+            "tv:Q199853",
+            "tv:Q28537",
+            "tv:Q85800564",
+            "tv:Q19873404",
+            "tv:Q25207350",
+            "tv:Q60746841",
+            "tv:Q59149852",
+            "tv:Q109901438",
+            "tv:Q23577",
+            "tv:Q186219",
+            "tv:Q18389644",
+            "tv:Q56195117",
+            "tv:Q25340369",
+            "tv:Q28091065",
+            "tv:Q839869",
+            "tv:Q48796994",
+            "tv:Q232737",
+            "tv:Q56800842",
+            "tv:Q60745869",
+            "tv:Q68186119",
+            "tv:Q81672757",
+            "tv:Q55012468",
+            "tv:Q25206010",
+            "tv:Q85808226",
+            "tv:Q18464203",
+            "tv:Q39082126",
+            "tv:Q106623586",
+            "tv:Q111947659",
+            "tv:Q56276181",
+            "tv:Q17039455",
+            "tv:Q18085820",
+            "tv:Q17017945",
+            "tv:Q27988195",
+            "tv:Q27062250",
+            "tv:Q16844915",
+            "tv:Q3006225",
+            "tv:Q106536181",
+            "tv:Q192837",
+            "tv:Q104082429",
+            "tv:Q96408415",
+            "tv:Q20642677",
+            "tv:Q19756164",
+            "tv:Q13098946",
+            "tv:Q23001951",
+            "tv:Q207803",
+            "tv:Q4456",
+            "tv:Q110124169",
+            "tv:Q56274745",
+            "tv:Q92590789",
+            "tv:Q43377320",
+            "tv:Q4743904",
+            "tv:Q29021219",
+            "tv:Q2947967",
+            "tv:Q21528692",
+            "tv:xt4-haunting-of-hill-house",
+            "tv:Q56153643",
+            "tv:Q44535025",
+            "tv:Q104762388",
+            "tv:Q110652727",
+            "tv:Q56281007",
+            "tv:Q64969653",
+            "tv:Q113518826",
+            "tv:xt2-station-eleven",
+            "tv:Q18844750",
+            "tv:Q7099650",
+            "tv:Q88759629",
+            "tv:Q56274719",
+            "tv:Q104880809",
+            "tv:Q113630126",
+            "tv:xt-pachinko-tv-series",
+            "tv:Q63612991",
+            "tv:Q103811823",
+            "tv:Q72638293",
+            "tv:Q208048",
+            "tv:Q598499",
+            "tv:Q116769269",
+            "tv:xt4-malory-towers",
+            "tv:Q25184642",
+            "tv:Q264901",
+            "tv:Q32824",
+            "tv:Q115035452",
+            "tv:Q61774261",
+            "tv:Q1752538",
+            "tv:xt4-interview-with-the-vampire",
+            "tv:xt4-the-outsider",
+            "tv:Q35791"
+          ],
+          "obvious": [
+            "tv:Q23572"
+          ],
+          "top": [
+            "Game of Thrones",
+            "House of the Dragon",
+            "Bridgerton",
+            "The Witcher",
+            "Outlander",
+            "Percy Jackson and the Olympians",
+            "Pretty Little Liars",
+            "Gossip Girl"
+          ],
+          "obviousName": "Game of Thrones",
+          "says": {
+            "tv:Q105553568": "It comes from cartoons, not books.",
+            "tv:Q386880": "The books came after the show.",
+            "tv:Q19798734": "It's an original story.",
+            "tv:Q11572": "It's an original story."
+          }
+        },
+        {
+          "text": "Which drama is narrated by its main character?",
+          "short": "Narrated by its lead",
+          "seconds": 25,
+          "accept": [
+            "tv:Q438406",
+            "tv:Q39082126",
+            "tv:Q23577",
+            "tv:Q35791",
+            "tv:Q131758",
+            "tv:Q199853",
+            "tv:Q4529",
+            "tv:Q18844729",
+            "tv:Q56275505",
+            "tv:Q23001951",
+            "tv:Q18464203",
+            "tv:Q25207350",
+            "tv:Q663759",
+            "tv:Q1161822",
+            "tv:Q691581",
+            "tv:Q85748936",
+            "tv:Q16913682"
+          ],
+          "obvious": [
+            "tv:Q438406"
+          ],
+          "top": [
+            "Grey's Anatomy",
+            "You",
+            "Dexter",
+            "Sex and the City",
+            "Desperate Housewives",
+            "Gossip Girl",
+            "Veronica Mars",
+            "Mr. Robot"
+          ],
+          "obviousName": "Grey's Anatomy",
+          "says": {
+            "tv:Q147235": "Ted narrates it, but it's a sitcom.",
+            "tv:Q485668": "J.D. narrates it, but it's a comedy.",
+            "tv:Q33323": "Chris narrates it, but it's a comedy.",
+            "tv:Q90138922": "John McEnroe narrates it. He isn't the lead.",
+            "tv:Q11598": "Its narrator isn't one of the family.",
+            "tv:Q515621": "Its narrator isn't one of the characters."
+          }
+        }
+      ],
+      "route": [
+        "tv:Q72930269",
+        "tv:Q242596",
+        "tv:Q28856068",
+        "tv:Q23558",
+        "tv:Q8539",
+        "tv:Q23572",
+        "tv:Q438406"
+      ],
+      "routeNames": [
+        "House of the Dragon",
+        "Malcolm in the Middle",
+        "Survivor",
+        "House",
+        "The Big Bang Theory",
+        "Game of Thrones",
+        "Grey's Anatomy"
+      ]
+    }
+  }
+}
