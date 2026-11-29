@@ -31,7 +31,7 @@ import { famousForDay } from './famous'
 import { fermiForDay } from './fermi'
 import { worldleForDay } from './worldle'
 import { travleForDay } from './travle'
-import { maptapForDay } from './maptap'
+import { maptapForDay, maptapWithFloors } from './maptap'
 import { dailyRollForDay } from './daily-roll'
 import { plainForDay } from './plain'
 import { perceptleForDay } from './perceptle'
@@ -290,14 +290,14 @@ export const VERIFIERS: Record<GameId, Verifier> = {
     },
   ),
 
-  // MapTap replays the moves against the day's archived edition.
+  // MapTap replays the moves against the day's archived edition, with each tap's country or continent floor.
   maptap: verifier(
     z
       .array(z.object({ lat: z.number().finite().min(-90).max(90), lng: z.number().finite().min(-180).max(180) }))
       .length(MAPTAP_ROUNDS),
     async (day, taps) => {
       const sheet = await maptapForDay(day)
-      const result = replayMapTap(sheet, taps)
+      const result = replayMapTap(sheet, await maptapWithFloors(sheet, taps))
       return typeof result === 'string'
         ? result
         : {

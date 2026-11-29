@@ -1,0 +1,42 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 890,
+  "sourceDate": "2026-11-28",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/November28.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-11-28-tiblets",
+        "name": "Delhi, Delhi, India",
+        "lat": 28.6667,
+        "lng": 77.2167
+      },
+      {
+        "id": "2026-11-28-siberia",
+        "name": "Havana, Cuba",
+        "lat": 23.1136,
+        "lng": -82.3666
+      },
+      {
+        "id": "2026-11-28-dervla",
+        "name": "Waterford, Ireland",
+        "lat": 52.2593,
+        "lng": -7.1101
+      },
+      {
+        "id": "2026-11-28-roz",
+        "name": "Herat, Afghanistan",
+        "lat": 34.37385,
+        "lng": 62.1791
+      },
+      {
+        "id": "2026-11-28-andes",
+        "name": "Cajamarca, Peru",
+        "lat": -7.1575,
+        "lng": -78.5175
+      }
+    ],
+    "readOrder": ["2026-11-28-dervla", "2026-11-28-roz", "2026-11-28-tiblets", "2026-11-28-andes", "2026-11-28-siberia"]
+  }
+}

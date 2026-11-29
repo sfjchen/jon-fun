@@ -34,7 +34,8 @@ function isValidTap(value: unknown): value is MapTapGuess {
     tap.lat >= -90 &&
     tap.lat <= 90 &&
     tap.lng >= -180 &&
-    tap.lng <= 180
+    tap.lng <= 180 &&
+    (tap.floor === undefined || typeof tap.floor === 'number')
   )
 }
 
@@ -60,6 +61,7 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
   const [revealRound, setRevealRound] = useState<number | null>(null)
   const [failedImage, setFailedImage] = useState('')
   const [notice, setNotice] = useState('')
+  const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     function syncFromStorage() {
@@ -91,8 +93,8 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
   const roundResults = moves.map((tap, i) => {
     const target = puzzle.cities[i]!
     const distanceKm = maptapDistanceKm(tap.lat, tap.lng, target.lat, target.lng)
-    const { score } = maptapRoundScore(distanceKm)
-    return { id: target.id, name: target.name, distanceKm, score }
+    const { score } = maptapRoundScore(distanceKm, tap.floor)
+    return { id: target.id, name: target.name, distanceKm, score, floor: tap.floor ?? 0 }
   })
   const totalScore = roundResults.reduce((sum, r, i) => sum + r.score * MAPTAP_WEIGHTS[i]!, 0)
   const revealedTap = revealed ? moves[revealRound] : undefined
@@ -103,16 +105,32 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
   const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
   const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
 
-  /** Locks in the current map pin, reveals the target location, and logs the final score on round 5. */
-  function confirmTap() {
-    if (!moves || !draftPin || revealed || moves.length >= MAPTAP_ROUNDS) return
+  /**
+   * Locks in the current map pin, asks the server for its country or continent floor, reveals the target location,
+   * and logs the final score on round 5. A floor that cannot be fetched counts as none here: the results check
+   * works every floor out again, so the saved score is right either way.
+   */
+  async function confirmTap() {
+    if (!moves || !draftPin || revealed || busy || moves.length >= MAPTAP_ROUNDS) return
     const round = moves.length
-    const next = [...moves, draftPin]
+    setBusy(true)
+    const at = new URLSearchParams({
+      d: dailyDay,
+      r: String(round),
+      lat: String(draftPin.lat),
+      lng: String(draftPin.lng),
+    })
+    const floor = await fetch(`/api/daily/maptap/floor?${at}`, { signal: AbortSignal.timeout(6000) })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: { floor?: unknown } | null) => (typeof body?.floor === 'number' ? body.floor : 0))
+      .catch(() => 0)
+    setBusy(false)
+    const next = [...moves, { ...draftPin, floor }]
     if (next.length === MAPTAP_ROUNDS) {
       const replayed = replayMapTap(puzzle, next)
       if (typeof replayed !== 'string') {
         logResult('maptap', replayed.score, MAPTAP_ROUNDS, dailyDay, {
-          moves: next,
+          moves: next.map(({ lat, lng }) => ({ lat, lng })),
           solved: replayed.rounds.every((r) => r.distanceKm === 0),
           sourceDate: puzzle.date,
           puzzleId: String(puzzle.editionId),
@@ -158,6 +176,7 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
                 {roundMark(revealedResult.score)} {revealedResult.distanceKm.toLocaleString('en-US')} km away · +
                 {revealedResult.score * MAPTAP_WEIGHTS[revealRound]!} pts
                 {MAPTAP_WEIGHTS[revealRound]! > 1 && ` (${revealedResult.score} × ${MAPTAP_WEIGHTS[revealRound]})`}
+                {revealedResult.floor > 0 && ` · right ${revealedResult.floor >= 25 ? 'country' : 'continent'}`}
               </p>
             )}
           </div>
@@ -178,12 +197,12 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
             <div className="flex justify-center pt-1">
               <button
                 type="button"
-                disabled={!draftPin}
+                disabled={!draftPin || busy}
                 onClick={confirmTap}
                 data-hotkey="Enter"
                 className={`${button} disabled:cursor-not-allowed disabled:opacity-50`}
               >
-                {draftPin ? 'Confirm tap' : 'Tap map to place pin'}
+                {busy ? 'Scoring…' : draftPin ? 'Confirm tap' : 'Tap map to place pin'}
               </button>
             </div>
           ) : (

@@ -5,6 +5,7 @@ const PUZZLES = [
   './data/krillion/review/**/*',
   './data/orbs/**/*',
   './data/chainle/*',
+  './data/maptap/*',
 ]
 
 /** @type {import('next').NextConfig} */
@@ -24,6 +25,7 @@ const nextConfig = {
     '/api/cron/daily': PUZZLES,
     '/api/cron/krillion': ['./data/krillion/review/**/*'],
     '/api/daily/*': PUZZLES,
+    '/api/daily/maptap/floor': ['./data/maptap/*'],
     '/api/puzzle-rooms': ['./public/puzzle-archives/mini/*.json'],
     '/api/reader/extract-pdf': [
       './node_modules/pdfjs-dist/legacy/build/**/*',

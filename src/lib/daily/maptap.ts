@@ -1,7 +1,11 @@
-/** Loads the exact MapTap sheet from the local or published snapshot archive. */
+/** Loads the exact MapTap sheet from the local or published snapshot archive, and the outlines its floors need. */
+
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 
 import { validDay } from '@/lib/daily'
-import { maptapOrderedCities } from '@/lib/maptap'
+import { maptapOrderedCities, type MapTapCity, type MapTapGuess } from '@/lib/maptap'
+import { maptapFloor, type MapTapRegions } from '@/lib/maptap-floor'
 import { maptapEdition, validatePublisherEdition } from '@/lib/publisher-editions/formats'
 import { readPublisherEdition } from '@/lib/publisher-editions/local'
 
@@ -34,3 +38,20 @@ export async function maptapForDay(day: string) {
 }
 
 export type MapTapPuzzle = Awaited<ReturnType<typeof maptapForDay>>
+
+let regions: Promise<MapTapRegions> | undefined
+
+/**
+ * Returns the taps with the floor each one earns against its round's target, read from the publisher's country and
+ * state outlines. A floor a browser sent is replaced, so only the server decides it.
+ */
+export async function maptapWithFloors(sheet: { cities: readonly MapTapCity[] }, taps: readonly MapTapGuess[]) {
+  regions ??= readFile(path.join(process.cwd(), 'data/maptap/regions.json'), 'utf8').then(
+    (raw) => JSON.parse(raw) as MapTapRegions,
+  )
+  const loaded = await regions.catch((error) => {
+    regions = undefined
+    throw error
+  })
+  return taps.map((tap, i) => ({ lat: tap.lat, lng: tap.lng, floor: maptapFloor(tap, sheet.cities[i]!, loaded) }))
+}

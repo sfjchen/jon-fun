@@ -6,13 +6,15 @@ export const MAPTAP_ROUNDS = 5
 /** How many times each round's 0-to-100 score counts toward the total, as the publisher weights them. */
 export const MAPTAP_WEIGHTS = [1, 1, 2, 3, 3] as const
 export const MAPTAP_MAX = 1000
+export const MAPTAP_FLOOR_CAP = 80
 export const MAPTAP_MAX_DISTANCE_KM = 16250
 export const MAPTAP_ZERO_CUTOFF_KM = 16750
 export const MAPTAP_RUN_PREFIX = 'maptap:v1'
 const EARTH_RADIUS_KM = 6371
 
 export type MapTapCity = MapTapEdition['cities'][number]
-export type MapTapGuess = { lat: number; lng: number }
+/** A tap, with the floor the server found for it once the round is revealed (see `maptap-floor.ts`). */
+export type MapTapGuess = { lat: number; lng: number; floor?: number }
 export type MapTapRoundResult = { id: string; name: string; distanceKm: number; score: number }
 
 /** Returns the browser storage key for one day's MapTap run. */
@@ -32,15 +34,22 @@ export function maptapDistanceKm(lat1: number, lng1: number, lat2: number, lng2:
   return Math.round(EARTH_RADIUS_KM * c)
 }
 
-/** Converts a kilometer distance into MapTap's 0-to-100 round score. */
-export function maptapRoundScore(distanceKm: number): { floatScore: number; score: number } {
+/**
+ * Converts a kilometer distance into MapTap's 0-to-100 round score. A floor (25 in the target's country, 10 in its
+ * continent) rescales the score up from that floor, capped at 80, and never lowers a better distance score.
+ */
+export function maptapRoundScore(distanceKm: number, floor = 0): { floatScore: number; score: number } {
   const floatScore =
     distanceKm >= MAPTAP_MAX_DISTANCE_KM
       ? distanceKm < MAPTAP_ZERO_CUTOFF_KM
         ? 0.01
         : 0
       : Math.exp(-(distanceKm / MAPTAP_MAX_DISTANCE_KM) * 3.5)
-  return { floatScore, score: Math.round(Math.max(0, Math.min(100, 100 * floatScore))) }
+  const base = Math.round(Math.max(0, Math.min(100, 100 * floatScore)))
+  return {
+    floatScore,
+    score: Math.round(Math.max(base, Math.min(floor + (base / 100) * (100 - floor), MAPTAP_FLOOR_CAP))),
+  }
 }
 
 /** Returns the five target cities ordered by `readOrder`. */
@@ -49,7 +58,10 @@ export function maptapOrderedCities({ cities, readOrder }: Pick<MapTapEdition, '
   return readOrder.map((id) => byId.get(id)!)
 }
 
-/** Replays five coordinate taps against a MapTap sheet and returns the weighted 0-to-1000 total score. */
+/**
+ * Replays five coordinate taps against a MapTap sheet and returns the weighted 0-to-1000 total score. Each tap's
+ * `floor` is applied as given, so the server sets it from the outlines before it replays a run.
+ */
 export function replayMapTap(
   puzzle: Pick<MapTapEdition, 'cities' | 'readOrder'>,
   taps: readonly MapTapGuess[],
@@ -71,7 +83,7 @@ export function replayMapTap(
     }
     const city = ordered[i]!
     const distanceKm = maptapDistanceKm(tap.lat, tap.lng, city.lat, city.lng)
-    const { score } = maptapRoundScore(distanceKm)
+    const { score } = maptapRoundScore(distanceKm, tap.floor)
     total += score * MAPTAP_WEIGHTS[i]!
     rounds.push({ id: city.id, name: city.name, distanceKm, score })
   }

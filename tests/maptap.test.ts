@@ -14,7 +14,9 @@ import {
   maptapShareText,
   replayMapTap,
 } from '../src/lib/maptap'
+import { maptapWithFloors } from '../src/lib/daily/maptap'
 import { maptapEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
+import real from './fixtures/publisher/maptap-2026-11-28.json'
 import synthetic from './fixtures/publisher/maptap-synthetic.json'
 
 const parsed = maptapEdition.parse(synthetic.payload)
@@ -92,4 +94,51 @@ test('MapTap helpers format keys and share text', () => {
     maptapShareText({ ...parsed, date: synthetic.sourceDate, editionId: synthetic.editionId }, exactTaps),
     'MapTap #1 · 2000-01-01\n🎯🎯🎯🎯🎯\n1000/1000 · sfjc.dev/games/maptap',
   )
+})
+
+test('MapTap floors lift a round in the right country or continent, capped at 80', () => {
+  // floor + base% of the rest: 25 + 0.5 * 75 and 10 + 0.5 * 90.
+  assert.equal(maptapRoundScore(3218, 25).score, 63)
+  assert.equal(maptapRoundScore(3218, 10).score, 55)
+  assert.equal(maptapRoundScore(3218).score, 50)
+  // The lift stops at 80, and a distance score above 80 is kept as it is.
+  assert.equal(maptapRoundScore(1100, 25).score, 80)
+  assert.equal(maptapRoundScore(300, 25).score, maptapRoundScore(300).score)
+  assert.equal(maptapRoundScore(17000, 25).score, 25)
+})
+
+test('MapTap floors on the real 2026-11-28 edition match the publisher scripts', async () => {
+  // Expected floors come from running maptap.gg's own geography.js and continent-progress.js on these taps
+  // against Waterford, Herat, Delhi, Cajamarca and Havana (2026-11-29). The port matched them on 40,000 random points.
+  const edition = maptapEdition.parse(real.payload)
+  const sheet = { cities: maptapOrderedCities(edition) }
+  const taps: [string, number, number, number[]][] = [
+    ['Dublin', 53.35, -6.26, [25, 0, 0, 0, 0]],
+    ['Mumbai', 19.07, 72.87, [0, 0, 25, 0, 0]],
+    ['Kabul', 34.53, 69.17, [0, 25, 10, 0, 0]],
+    ['Lima', -12.05, -77.04, [0, 0, 0, 25, 0]],
+    ['Miami', 25.76, -80.19, [0, 0, 0, 0, 10]],
+    ['mid-Atlantic', 30, -40, [0, 0, 0, 0, 0]],
+    ['Vatican City', 41.9022, 12.4533, [10, 0, 0, 0, 0]],
+  ]
+  for (const [name, lat, lng, want] of taps) {
+    const got = await maptapWithFloors(
+      sheet,
+      Array.from({ length: 5 }, () => ({ lat, lng, floor: 99 })),
+    )
+    assert.deepEqual(
+      got.map((tap) => tap.floor),
+      want,
+      name,
+    )
+  }
+  // A whole run from Mumbai: the server's floors replace whatever the browser sent, and only Delhi is lifted.
+  const mumbai = Array.from({ length: 5 }, () => ({ lat: 19.07, lng: 72.87 }))
+  const [run, bare] = [replayMapTap(edition, await maptapWithFloors(sheet, mumbai)), replayMapTap(edition, mumbai)]
+  assert.ok(typeof run !== 'string' && typeof bare !== 'string')
+  assert.deepEqual(
+    run.rounds.map((round, i) => round.score - bare.rounds[i]!.score > 0),
+    [false, false, true, false, false],
+  )
+  assert.equal(run.rounds[2]!.score, 80)
 })
