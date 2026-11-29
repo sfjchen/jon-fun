@@ -6,6 +6,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { SavedNote } from '@/components/daily/ScoreSync'
 import { isPracticeResult, logResult, markPracticeIfFuture } from '@/lib/results'
 import { runKey } from '@/lib/daily/saved-run'
 import { loadFivefoldStats, type FivefoldStats } from '@/lib/daily/fivefold-stats'
@@ -220,7 +221,7 @@ export default function FivefoldPlay({ puzzle, dailyDay }: { puzzle: FivefoldPuz
             {won ? `Found in ${run.guesses.length}/6${run.hard ? '*' : ''}` : `The word was ${answer.toUpperCase()}`}
           </h2>
           <p className="text-sm text-[var(--ink-muted)]">
-            {isPracticeResult('fivefold', dailyDay) ? 'Future preview · practice only' : 'Saved to your daily scores'}
+            {isPracticeResult('fivefold', dailyDay) ? 'Future preview · practice only' : <SavedNote />}
           </p>
           <button
             className="rounded-full bg-[var(--game-color)] px-5 py-2 text-sm font-semibold text-white"

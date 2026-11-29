@@ -9,6 +9,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react'
+import { SavedNote } from '@/components/daily/ScoreSync'
 import { runKey } from '@/lib/daily/saved-run'
 import { logResult } from '@/lib/results'
 import { judgeKabloom, kabloomClock, KABLOOM_ROUNDS, type KabloomPuzzle, type KabloomRun } from '@/lib/kabloom'
@@ -276,7 +277,9 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
           <p className="text-lg tabular-nums">
             {cleared} of {KABLOOM_ROUNDS} rounds
           </p>
-          <p className="text-sm text-[var(--ink-muted)]">Saved to your daily scores</p>
+          <p className="text-sm text-[var(--ink-muted)]">
+            <SavedNote />
+          </p>
           <button
             className={button}
             data-hotkey="s"
@@ -304,7 +307,12 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                 </span>{' '}
                 <strong>{run.moves[i] ? label(run.moves[i].id) : '—'}</strong>
               </span>
-              {run.over && <span className="text-[var(--ink-muted)]">{r.accepted.map(label).join(' · ')}</span>}
+              {run.over && (
+                <details className="w-full text-[var(--ink-muted)]">
+                  <summary className="cursor-pointer py-1.5">{r.accepted.length} accepted answers</summary>
+                  <p className="max-h-48 overflow-y-auto">{r.accepted.map(label).join(' · ')}</p>
+                </details>
+              )}
             </li>
           ))}
         </ol>

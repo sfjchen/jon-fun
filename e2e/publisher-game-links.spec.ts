@@ -7,7 +7,7 @@ test('the collection opens Crowdict’s dated player and links to the native Kab
   await page.route('https://crowdict.com/**', (route) => route.fulfill({ body: 'Publisher player' }))
   await page.goto('/games/daily-collection')
   await expect(page.getByRole('link', { name: 'Kabloom', exact: true })).toHaveAttribute('href', '/games/kabloom')
-  await page.getByRole('link', { name: 'Crowdict', exact: true }).click()
+  await page.getByRole('link', { name: 'Noillirk (Crowdict)', exact: true }).click()
   await expect(page.getByTitle('Crowdict daily puzzle')).toHaveAttribute('src', 'https://crowdict.com')
   await page.getByLabel('Puzzle date', { exact: true }).fill('2026-10-15')
   await page.getByRole('button', { name: 'Open edition' }).click()

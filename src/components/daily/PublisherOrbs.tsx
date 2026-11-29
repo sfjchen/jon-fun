@@ -6,6 +6,7 @@
  */
 
 import Link from 'next/link'
+import { SavedNote } from '@/components/daily/ScoreSync'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import DayNav, { action } from '@/components/daily/DayNav'
@@ -507,7 +508,7 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
             {total}/{GAMES.orbs.max} orbs
           </h2>
           <p className="text-sm text-[var(--ink-muted)]">
-            {ranked ? 'Saved to your daily scores' : 'Practice · not ranked'}
+            {ranked ? <SavedNote /> : 'Practice · not ranked'}
           </p>
           <button
             type="button"

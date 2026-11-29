@@ -102,7 +102,7 @@ export default function Page() {
               <section key={title} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3">
                 {url.startsWith('/') ? (
                   <Link className="inline-block py-1.5 font-semibold underline" href={url}>
-                    {title === 'Noillirk' ? 'Crowdict' : title}
+                    {title === 'Noillirk' ? 'Noillirk (Crowdict)' : title}
                   </Link>
                 ) : (
                   <a

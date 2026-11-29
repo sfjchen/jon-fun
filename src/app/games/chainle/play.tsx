@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import type { Edition } from '@/lib/daily/chainle'
 import { runKey } from '@/lib/daily/saved-run'
 import { logResult } from '@/lib/results'
+import { SavedNote } from '@/components/daily/ScoreSync'
 import { chainlePoints } from '@/lib/chainle-score'
 
 export default function ChainlePlay({ puzzle }: { puzzle: Edition }) {
@@ -104,7 +105,9 @@ export default function ChainlePlay({ puzzle }: { puzzle: Edition }) {
       {!round && (
         <div className={`${card} space-y-2 text-center`}>
           <h2 className="text-xl font-bold">{total.toLocaleString('en-US')} points</h2>
-          <p className="text-sm text-[var(--ink-muted)]">Saved to your daily scores</p>
+          <p className="text-sm text-[var(--ink-muted)]">
+            <SavedNote />
+          </p>
           <button
             className="rounded-full bg-[var(--game-color)] px-5 py-2 text-sm font-semibold text-white"
             data-hotkey="s"

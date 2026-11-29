@@ -46,14 +46,14 @@ export default function NamePrompt() {
         placeholder="Your name"
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
-        className="w-36 min-w-0 rounded border border-[var(--ink-border)] bg-[var(--ink-bg)] px-2 py-1"
+        className="w-36 min-w-0 rounded border border-[var(--ink-border)] bg-[var(--ink-bg)] px-2 py-1.5"
       />
-      <button type="submit" className="rounded border border-[var(--ink-border)] px-3 py-1 font-semibold">
+      <button type="submit" className="min-h-9 rounded border border-[var(--ink-border)] px-3 font-semibold">
         Save name
       </button>
       <button
         type="button"
-        className="px-1 py-1 underline"
+        className="min-h-9 px-1 underline"
         onClick={() => {
           sessionStorage.setItem(SKIPPED, '1')
           setShow(false)

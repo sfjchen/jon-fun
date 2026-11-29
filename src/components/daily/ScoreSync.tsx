@@ -57,3 +57,17 @@ export default function ScoreSync() {
     </Link>
   )
 }
+
+/**
+ * Says where a finished daily result went: the player's scores, or only this device while no name is set.
+ */
+export function SavedNote() {
+  const [named, setNamed] = useState(true)
+  useEffect(() => {
+    const read = () => setNamed(!!getPlayer())
+    read()
+    window.addEventListener(PLAYER_CHANGED, read)
+    return () => window.removeEventListener(PLAYER_CHANGED, read)
+  }, [])
+  return <>{named ? 'Saved to your daily scores' : 'Kept on this device · add your name to rank it'}</>
+}
