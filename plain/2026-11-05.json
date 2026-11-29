@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 19,
+  "sourceDate": "2026-11-05",
+  "sourceUrl": "https://playplain.app/archive/19",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Name a country where a Big Mac costs closest to $6.",
+        "reveal": "Round 1·💱 Big Mac Index(Countries in The Economist's index)\nName a country where a Big Mac costs closest to $6.\nTarget$6\nBest answer\nAustralia\nDialed\n$5.95·0.84% under·98 points\nAlso close\nArgentina\nClose\n$5.91·1.6% under·97 points\nBelgium\nClose\n$6.16·2.7% over·95 points\nCanada\nClose\n$5.81·3.1% under·94 points",
+        "images": []
+      },
+      {
+        "prompt": "In what year did SpongeBob SquarePants first air?",
+        "reveal": "Round 2·📅 Guess the Year\nIn what year did SpongeBob SquarePants first air?\nThe answer\n1999\nIt began on Nickelodeon on 1 May 1999 as a sneak peek after the Kids’ Choice Awards. Its creator, Stephen Hillenburg, had been a marine science teacher.",
+        "images": []
+      },
+      {
+        "prompt": "How old is a 2-year-old cat in human years?",
+        "reveal": "Round 3·🎲 Everyday Numbers\nHow old is a 2-year-old cat in human years?\nThe answer\n24 years\nA cat’s first two years count as 24 human years, and every year after that adds about 4 more, so a 10-year-old cat is roughly 56.",
+        "images": []
+      },
+      {
+        "prompt": "In what year was Harvard founded?",
+        "reveal": "Round 4·📅 Guess the Year\nIn what year was Harvard founded?\nThe answer\n1636\nIt was named Harvard College in 1639 after John Harvard, a young minister who left it his library and part of his fortune.",
+        "images": []
+      },
+      {
+        "prompt": "How many billionaires are there in the world, as of 2026?",
+        "reveal": "Round 5·🎲 Everyday NumbersGolden Round ×2\nHow many billionaires are there in the world, as of 2026?\nThe answer\n3,428 billionaires\nThat’s Forbes’ count from March 2026, a record and 400 more than a year before. Together they’re worth about $20 trillion.",
+        "images": []
+      },
+      {
+        "prompt": "What age did the oldest person ever reach?",
+        "reveal": "Round 6·🫀 Body & Mind\nWhat age did the oldest person ever reach?\nThe answer\n122 years\nThat was Jeanne Calment from France (1875–1997). As a teenager in Arles she met Vincent van Gogh, whom she remembered as “ugly as sin”.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country whose flag has about 6 colours.",
+        "reveal": "Round 7·🎨 Flag ColoursFinale\nName a country whose flag has about 6 colours.\nTarget6 colours\nBest answer\nSouth Africa\nDialed\n6 colours·Exact·100 points\nAlso close\nSouth Sudan\nDialed\n6 colours·Exact·100 points\nCentral African Republic\nWarm\n5 colours·17% under·69 points\nMozambique\nWarm\n5 colours·17% under·69 points",
+        "images": []
+      }
+    ]
+  }
+}

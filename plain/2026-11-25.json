@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 39,
+  "sourceDate": "2026-11-25",
+  "sourceUrl": "https://playplain.app/archive/39",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year did Christopher Columbus first reach the Americas?",
+        "reveal": "Round 1·📅 Guess the Year\nIn what year did Christopher Columbus first reach the Americas?\nThe answer\n1492\nHe landed in the Bahamas on 12 October. A sailor on the Pinta, Rodrigo de Triana, saw land first, but Columbus claimed the sighting and its reward of 10,000 maravedís a year.",
+        "images": []
+      },
+      {
+        "prompt": "At rest, about how many times a minute does a person blink?",
+        "reveal": "Round 2·🫀 Body & Mind\nAt rest, about how many times a minute does a person blink?\nThe answer\n17 blinks\nThat’s the average in a 1997 study of 150 people. Talking, they blinked 26 times a minute; reading, just 4.5.",
+        "images": []
+      },
+      {
+        "prompt": "How tall is the shortest player in NBA history?",
+        "reveal": "Round 3·📏 Sport by Numbers\nHow tall is the shortest player in NBA history?\nThe answer\n160 cm\nMuggsy Bogues, listed at 5 ft 3 in, who played 14 NBA seasons. In his first, with the Washington Bullets, a teammate was 7 ft 7 in Manute Bol, then the tallest ever.",
+        "images": []
+      },
+      {
+        "prompt": "How many cities had 10 million or more people in 2025, according to the UN?",
+        "reveal": "Round 4·🪐 Planet & Space\nHow many cities had 10 million or more people in 2025, according to the UN?\nThe answer\n33 cities\nUp from 8 in 1975. The biggest is Jakarta, with nearly 42 million people; Cairo is the only one of the top 10 outside Asia.",
+        "images": []
+      },
+      {
+        "prompt": "How many bones are in one human foot?",
+        "reveal": "Round 5·🫀 Body & MindGolden Round ×2\nHow many bones are in one human foot?\nThe answer\n26 bones\nSeven in the ankle and back of the foot, five in the middle and 14 in the toes. Your two feet hold about a quarter of all your bones.",
+        "images": []
+      },
+      {
+        "prompt": "How many Olympic gold medals did Usain Bolt win and keep?",
+        "reveal": "Round 6·🏅 Olympics & World Cup\nHow many Olympic gold medals did Usain Bolt win and keep?\nThe answer\n8 gold medals\nHe won nine, but lost the 2008 4 × 100 m relay gold in 2017, when a retest of teammate Nesta Carter’s sample found a banned substance.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country with about 4 time zones.",
+        "reveal": "Round 7·🕰️ Time ZonesFinale\nName a country with about 4 time zones.\nTarget4 time zones\nBest answer\nBrazil\nDialed\n4 time zones·Exact·100 points\nAlso close\nDenmark\nDialed\n4 time zones·Exact·100 points\nMexico\nDialed\n4 time zones·Exact·100 points\nCanada\nWarm\n5 time zones·25% over·64 points",
+        "images": []
+      }
+    ]
+  }
+}

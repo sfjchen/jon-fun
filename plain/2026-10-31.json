@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 14,
+  "sourceDate": "2026-10-31",
+  "sourceUrl": "https://playplain.app/archive/14",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Name a capital city about 7,000 km away from New York.",
+        "reveal": "Round 1·📍 Distance from New York\nName a capital city about 7,000 km away from New York.\nTarget7,000 km\nBest answer\nBudapest\nDialed\n7,008 km·0.11% over·100 points\nAlso close\nTunis\nDialed\n7,018 km·0.26% over·99 points\nVilnius\nDialed\n6,951 km·0.7% under·99 points\nFreetown\nDialed\n6,945 km·0.79% under·98 points",
+        "images": []
+      },
+      {
+        "prompt": "How many years did Queen Elizabeth II reign?",
+        "reveal": "Round 2·🎞️ Famous Moments\nHow many years did Queen Elizabeth II reign?\nThe answer\n70 years\nShe was in Kenya when her father died in February 1952, the first British sovereign in more than 200 years to come to the throne while abroad.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country with about 3 official languages.",
+        "reveal": "Round 3·💬 Official Languages\nName a country with about 3 official languages.\nTarget3 official languages\nBest answer\nBelgium\nDialed\n3 official languages·Exact·100 points\nAlso close\nNew Zealand\nDialed\n3 official languages·Exact·100 points\nBosnia and Herzegovina\nDialed\n3 official languages·Exact·100 points\nFiji\nDialed\n3 official languages·Exact·100 points",
+        "images": []
+      },
+      {
+        "prompt": "How heavy is the heaviest pumpkin ever grown, as of October 2026?",
+        "reveal": "Round 4·🎲 Everyday NumbersGolden Round ×2\nHow heavy is the heaviest pumpkin ever grown, as of October 2026?\nThe answer\n1.43 t\nRon Wallace’s giant, weighed in Rhode Island on 10 October 2026, was the first pumpkin over 3,000 lb and beat a record set just a week earlier.",
+        "images": []
+      },
+      {
+        "prompt": "Name a sport whose official ball weighs about 400 g.",
+        "reveal": "Round 5·🏐 Ball Weight\nName a sport whose official ball weighs about 400 g.\nTarget400 g\nBest answer\nAmerican football\nClose\n411 g·2.8% over·95 points\nAlso close\nRugby league\nClose\n412 g·3.0% over·94 points\nNetball\nClose\n425 g·6.3% over·89 points\nVolleyball\nCold\n270 g·33% under·46 points",
+        "images": []
+      },
+      {
+        "prompt": "How fast can the fastest bat fly?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow fast can the fastest bat fly?\nThe answer\n160 km/h\nScientists tracked Brazilian free-tailed bats from a small plane, with half-gram transmitters glued to their backs, and clocked them at about 160 km/h in level flight.",
+        "images": []
+      },
+      {
+        "prompt": "How many goals were scored at the 2026 World Cup?",
+        "reveal": "Round 7·🏅 Olympics & World CupFinale\nHow many goals were scored at the 2026 World Cup?\nThe answer\n308 goals\nSpain won the final 1–0 against Argentina after extra time, at MetLife Stadium on 19 July 2026.",
+        "images": []
+      }
+    ]
+  }
+}

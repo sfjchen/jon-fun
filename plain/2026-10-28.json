@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 11,
+  "sourceDate": "2026-10-28",
+  "sourceUrl": "https://playplain.app/archive/11",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year was Facebook launched?",
+        "reveal": "Round 1·📅 Guess the Year\nIn what year was Facebook launched?\nThe answer\n2004\nAn estimated 1,200 to 1,500 fellow students signed up within its first 24 hours.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country whose flag has about 4 colours.",
+        "reveal": "Round 2·🎨 Flag Colours\nName a country whose flag has about 4 colours.\nTarget4 colours\nBest answer\nBrazil\nDialed\n4 colours·Exact·100 points\nAlso close\nEgypt\nDialed\n4 colours·Exact·100 points\nEthiopia\nDialed\n4 colours·Exact·100 points\nIndia\nDialed\n4 colours·Exact·100 points",
+        "images": []
+      },
+      {
+        "prompt": "How many sports were at Paris 2024?",
+        "reveal": "Round 3·🏅 Olympics & World CupGolden Round ×2\nHow many sports were at Paris 2024?\nThe answer\n32 sports\nBreaking, better known as breakdancing, made its Olympic debut there.",
+        "images": []
+      },
+      {
+        "prompt": "What percentage of Earth’s surface is ocean?",
+        "reveal": "Round 4·🪐 Planet & Space\nWhat percentage of Earth’s surface is ocean?\nThe answer\n71%\nThe ocean also holds more than 97% of all the water on Earth.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country with about 12 time zones.",
+        "reveal": "Round 5·🕰️ Time Zones\nName a country with about 12 time zones.\nTarget12 time zones\nBest answer\nFrance\nDialed\n12 time zones·Exact·100 points\nAlso close\nRussia\nClose\n11 time zones·8.3% under·84 points\nUnited States\nClose\n11 time zones·8.3% under·84 points\nAustralia\nWarm\n9 time zones·25% under·56 points",
+        "images": []
+      },
+      {
+        "prompt": "How many ribs does an adult human have?",
+        "reveal": "Round 6·🫀 Body & Mind\nHow many ribs does an adult human have?\nThe answer\n24 ribs\nMen and women have exactly the same number, despite the old myth that men are missing one.",
+        "images": []
+      },
+      {
+        "prompt": "How many keys does a standard US computer keyboard have?",
+        "reveal": "Round 7·🎲 Everyday NumbersFinale\nHow many keys does a standard US computer keyboard have?\nThe answer\n104 keys\nKeyboards in most other countries have 105.",
+        "images": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 20,
+  "sourceDate": "2026-11-06",
+  "sourceUrl": "https://playplain.app/archive/20",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Name a country with about 6 land neighbours.",
+        "reveal": "Round 1·🧭 Next-Door Neighbours\nName a country with about 6 land neighbours.\nTarget6 land neighbours\nBest answer\nAfghanistan\nDialed\n6 land neighbours·Exact·100 points\nAlso close\nEthiopia\nDialed\n6 land neighbours·Exact·100 points\nIndia\nDialed\n6 land neighbours·Exact·100 points\nIraq\nDialed\n6 land neighbours·Exact·100 points",
+        "images": []
+      },
+      {
+        "prompt": "How high is a football (soccer) goal?",
+        "reveal": "Round 2·📏 Sport by NumbersGolden Round ×2\nHow high is a football (soccer) goal?\nThe answer\n2.44 m\nThat’s exactly 8 feet. The goal is 7.32 m wide, which is 8 yards.",
+        "images": []
+      },
+      {
+        "prompt": "How deep is the Mariana Trench at its deepest point?",
+        "reveal": "Round 3·🪐 Planet & Space\nHow deep is the Mariana Trench at its deepest point?\nThe answer\n10,935 m\nThat spot is the Challenger Deep. Mount Everest (8,849 m) would fit inside with more than 2 km of water to spare.",
+        "images": []
+      },
+      {
+        "prompt": "In what year was Bitcoin launched?",
+        "reveal": "Round 4·📅 Guess the Year\nIn what year was Bitcoin launched?\nThe answer\n2009\nIts first block, mined on 3 January 2009, carries that day’s newspaper headline: “Chancellor on brink of second bailout for banks”.",
+        "images": []
+      },
+      {
+        "prompt": "What percentage of the world’s people live in cities (50,000+ people), as of 2025?",
+        "reveal": "Round 5·🎲 Everyday Numbers\nWhat percentage of the world’s people live in cities (50,000+ people), as of 2025?\nThe answer\n45%\nAnother 36% live in towns and 19% in rural areas, by the UN’s 2025 count.",
+        "images": []
+      },
+      {
+        "prompt": "What percentage of the world’s people were Muslim in 2020?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nWhat percentage of the world’s people were Muslim in 2020?\nThe answer\n25.6%\nThat’s about 2 billion people. Christians were the largest group, at 28.8%.",
+        "images": []
+      },
+      {
+        "prompt": "Name a human organ that weighs about 1 kg.",
+        "reveal": "Round 7·🫀 Organ WeightFinale\nName a human organ that weighs about 1 kg.\nTarget1 kg\nBest answer\nLungs\nDialed\n1 kg·Exact·100 points\nAlso close\nIntestines\nDialed\n990 g·1.0% under·98 points\nBrain\nWarm\n1.4 kg·35% over·55 points\nLiver\nCold\n1.5 kg·50% over·44 points",
+        "images": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 33,
+  "sourceDate": "2026-11-19",
+  "sourceUrl": "https://playplain.app/archive/33",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Name a capital city about 2,500 km away from Madrid.",
+        "reveal": "Round 1·📍 Distance from Madrid\nName a capital city about 2,500 km away from Madrid.\nTarget2,500 km\nBest answer\nBucharest\nClose\n2,472 km·1.1% under·98 points\nAlso close\nStockholm\nClose\n2,593 km·3.7% over·93 points\nOslo\nClose\n2,387 km·4.5% under·91 points\nAthens\nClose\n2,370 km·5.2% under·90 points",
+        "images": []
+      },
+      {
+        "prompt": "How many men’s World Cups have been played since 1930?",
+        "reveal": "Round 2·🏅 Olympics & World Cup\nHow many men’s World Cups have been played since 1930?\nThe answer\n23 World Cups\nThere were none in 1942 and 1946 because of World War II, and the very first, in Uruguay, opened with two matches at the same time.",
+        "images": []
+      },
+      {
+        "prompt": "In what year did OpenAI release ChatGPT?",
+        "reveal": "Round 3·📅 Guess the Year\nIn what year did OpenAI release ChatGPT?\nThe answer\n2022\nIt launched on 30 November 2022 as a free research preview and had a million users within five days.",
+        "images": []
+      },
+      {
+        "prompt": "About how many people were aboard the Titanic on her maiden voyage?",
+        "reveal": "Round 4·🎞️ Famous Moments\nAbout how many people were aboard the Titanic on her maiden voyage?\nThe answer\n2,200 people\nSources count 2,208 to 2,240 passengers and crew. Her dining saloon seated almost 600, the largest room afloat at the time.",
+        "images": []
+      },
+      {
+        "prompt": "How old would Michael Jackson be today?",
+        "reveal": "Round 5·🎞️ Famous MomentsGolden Round ×2\nHow old would Michael Jackson be today?\nThe answer\n68 years\nBorn on 29 August 1958, he would be 68 on 19 November 2026. At the 1984 Grammys he won eight awards in one night, a record at the time.",
+        "images": []
+      },
+      {
+        "prompt": "How many 7-Eleven stores are there in Japan?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow many 7-Eleven stores are there in Japan?\nThe answer\n21,700 stores\nThere were 21,744 at the end of October 2026, almost exactly as many as two years earlier.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country whose motorway speed limit is closest to 120 km/h.",
+        "reveal": "Round 7·🛣️ Motorway Speed LimitsFinale\nName a country whose motorway speed limit is closest to 120 km/h.\nTarget120 km/h\nBest answer\nBelgium\nDialed\n120 km/h·Exact·100 points\nAlso close\nSwitzerland\nDialed\n120 km/h·Exact·100 points\nChile\nDialed\n120 km/h·Exact·100 points\nChina\nDialed\n120 km/h·Exact·100 points",
+        "images": []
+      }
+    ]
+  }
+}

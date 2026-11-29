@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 15,
+  "sourceDate": "2026-11-01",
+  "sourceUrl": "https://playplain.app/archive/15",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year did Apple first present the iPod?",
+        "reveal": "Round 1·📅 Guess the Year\nIn what year did Apple first present the iPod?\nThe answer\n2001\nApple’s launch announcement promised up to 1,000 songs in a player weighing just 6.5 ounces.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country whose hottest day ever reached about 40 °C.",
+        "reveal": "Round 2·🌡️ Hottest Day Ever\nName a country whose hottest day ever reached about 40 °C.\nTarget40 °C\nBest answer\nIndonesia\nDialed\n40 °C·Exact·100 points\nAlso close\nBhutan\nDialed\n40 °C·Exact·100 points\nPanama\nDialed\n40 °C·Exact·100 points\nUganda\nDialed\n40 °C·Exact·100 points",
+        "images": []
+      },
+      {
+        "prompt": "How many teeth does an adult usually have, wisdom teeth included?",
+        "reveal": "Round 3·🧬 Body & People\nHow many teeth does an adult usually have, wisdom teeth included?\nThe answer\n32 teeth\nWithout the four wisdom teeth it’s 28, and many adults have theirs removed or never grow them.",
+        "images": []
+      },
+      {
+        "prompt": "How many minutes does sunlight take to reach Earth?",
+        "reveal": "Round 4·🪐 Planet & Space\nHow many minutes does sunlight take to reach Earth?\nThe answer\n8.3 minutes\nIt's 8 minutes 20 seconds on average. Moonlight, which is sunlight bounced off the Moon, reaches us in about a second.",
+        "images": []
+      },
+      {
+        "prompt": "Name a musician or band that has won closest to 15 Grammys.",
+        "reveal": "Round 5·🎤 Grammy Wins(only Grammy winners count)Golden Round ×2\nName a musician or band that has won closest to 15 Grammys.\nTarget15 Grammys\nBest answer\nEminem\nDialed\n15 Grammys·Exact·100 points\nAlso close\nFoo Fighters\nDialed\n15 Grammys·Exact·100 points\nB.B. King\nDialed\n15 Grammys·Exact·100 points\nAdele\nClose\n16 Grammys·6.7% over·88 points",
+        "images": []
+      },
+      {
+        "prompt": "How many African countries are UN members, as of 2026?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow many African countries are UN members, as of 2026?\nThe answer\n54 countries\nThat’s more than a quarter of all 193 UN members.",
+        "images": []
+      },
+      {
+        "prompt": "How many times does the digit 4 appear when you count from 1 to 100?",
+        "reveal": "Round 7·🎲 Everyday NumbersFinale\nHow many times does the digit 4 appear when you count from 1 to 100?\nThe answer\n20 times\n44 has two of them, so only 19 of the numbers contain a 4.",
+        "images": []
+      }
+    ]
+  }
+}

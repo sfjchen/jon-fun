@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 32,
+  "sourceDate": "2026-11-18",
+  "sourceUrl": "https://playplain.app/archive/32",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which capital city has the most people living there?",
+        "reveal": "Round 1·🏙️ Capital Cities\nWhich capital city has the most people living there?\nTarget21.9M people\nBest answer\nBeijing\nDialed\n21.9M people·Exact·100 points\nAlso close\nKinshasa\nCold\n14.6M people·33% under·44 points\nTokyo\nCold\n14.3M people·35% under·42 points\nMoscow\nCold\n13.3M people·39% under·37 points",
+        "images": []
+      },
+      {
+        "prompt": "What percentage of the world’s population was killed in World War II?",
+        "reveal": "Round 2·🎞️ Famous Moments\nWhat percentage of the world’s population was killed in World War II?\nThe answer\n3%\nThat’s about 70–85 million people, and more than half of them were civilians.",
+        "images": []
+      },
+      {
+        "prompt": "How tall is LeBron James?",
+        "reveal": "Round 3·📏 Sport by Numbers\nHow tall is LeBron James?\nThe answer\n206 cm\nHe’s listed at 6 ft 9 in and became the NBA’s all-time top scorer in 2023.",
+        "images": []
+      },
+      {
+        "prompt": "How many gigabytes is the digital version of GTA VI on PS5? (Finally…)",
+        "reveal": "Round 4·🎲 Everyday NumbersGolden Round ×2\nHow many gigabytes is the digital version of GTA VI on PS5? (Finally…)\nThe answer\n212 GB\nWe made it: after two delays, GTA VI launches on November 19, 2026.",
+        "images": []
+      },
+      {
+        "prompt": "In what year was the first SMS text message sent?",
+        "reveal": "Round 5·📅 Guess the Year\nIn what year was the first SMS text message sent?\nThe answer\n1992\nIt said “Merry Christmas” and went from a computer to a phone in the UK.",
+        "images": []
+      },
+      {
+        "prompt": "How many countries have more than 100 million people?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow many countries have more than 100 million people?\nThe answer\n16 countries\nVietnam is the newest: it passed 100 million people in 2023.",
+        "images": []
+      },
+      {
+        "prompt": "Which country has the most medical doctors per capita?",
+        "reveal": "Round 7·🩺 Doctors per PersonFinale\nWhich country has the most medical doctors per capita?\nTarget95 doctors per 10,000 people\nBest answer\nCuba\nDialed\n95 doctors per 10,000 people·Exact·100 points\nAlso close\nMonaco\nWarm\n86 doctors per 10,000 people·9.5% under·82 points\nGreece\nCold\n66 doctors per 10,000 people·31% under·48 points\nSeychelles\nCold\n66 doctors per 10,000 people·31% under·48 points",
+        "images": []
+      }
+    ]
+  }
+}

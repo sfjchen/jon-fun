@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 9,
+  "sourceDate": "2026-10-26",
+  "sourceUrl": "https://playplain.app/archive/9",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How many times has London hosted the Summer Olympics?",
+        "reveal": "Round 1·🏅 Olympics & World Cup\nHow many times has London hosted the Summer Olympics?\nThe answer\n3 times\nThe 1948 Games became known as the “Austerity Games” because of the rationing that followed the Second World War.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country where people live closest to 83 years on average.",
+        "reveal": "Round 2·🎂 Life Expectancy\nName a country where people live closest to 83 years on average.\nTarget83 years\nBest answer\nIreland\nDialed\n83 years·0.012% over·100 points\nAlso close\nFrance\nDialed\n83 years·0.024% under·100 points\nMalta\nDialed\n83 years·0.048% under·100 points\nAustralia\nDialed\n83 years·0.06% over·100 points",
+        "images": []
+      },
+      {
+        "prompt": "In what year was Pokémon Go released?",
+        "reveal": "Round 3·📅 Guess the Year\nIn what year was Pokémon Go released?\nThe answer\n2016\nIt launched first in the US, Australia and New Zealand; Japan, the home of Pokémon, had to wait more than two weeks.",
+        "images": []
+      },
+      {
+        "prompt": "How high is the net in men’s volleyball?",
+        "reveal": "Round 4·📏 Sport by Numbers\nHow high is the net in men’s volleyball?\nThe answer\n243 cm\nFor women’s matches the net is lower, at 2.24 m.",
+        "images": []
+      },
+      {
+        "prompt": "How many times does an adult’s heart beat per day?",
+        "reveal": "Round 5·🫀 Body & MindGolden Round ×2\nHow many times does an adult’s heart beat per day?\nThe answer\n100K beats\nOver a lifetime that adds up to more than 2.5 billion heartbeats.",
+        "images": []
+      },
+      {
+        "prompt": "How many windows does the Empire State Building have?",
+        "reveal": "Round 6·🗼 Landmarks by Numbers\nHow many windows does the Empire State Building have?\nThe answer\n6,514 windows\nIt is 1,860 steps from street level to the observatory on the 102nd floor.",
+        "images": []
+      },
+      {
+        "prompt": "How tall is Mount Everest?",
+        "reveal": "Round 7·🪐 Planet & SpaceFinale\nHow tall is Mount Everest?\nThe answer\n8,849 m\nSince a joint China–Nepal survey in 2020 the official height is 8,848.86 m, 86 cm more than the 8,848 m used since the 1950s (so 8,848 still counts as spot on).",
+        "images": []
+      }
+    ]
+  }
+}

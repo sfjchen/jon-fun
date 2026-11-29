@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 18,
+  "sourceDate": "2026-11-04",
+  "sourceUrl": "https://playplain.app/archive/18",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How much blood is in an adult’s body?",
+        "reveal": "Round 1·🫀 Body & Mind\nHow much blood is in an adult’s body?\nThe answer\n5 litres\nA standard blood donation takes about 470 ml of it, less than a tenth.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country with a population closest to 45M people.",
+        "reveal": "Round 2·🌍 Country PopulationGolden Round ×2\nName a country with a population closest to 45M people.\nTarget45M people\nBest answer\nIraq\nDialed\n45.1M people·0.16% over·100 points\nAlso close\nArgentina\nClose\n45.5M people·1.2% over·98 points\nAlgeria\nClose\n46.2M people·2.6% over·95 points\nAfghanistan\nClose\n41.5M people·7.9% under·85 points",
+        "images": []
+      },
+      {
+        "prompt": "How tall can an adult male giraffe grow?",
+        "reveal": "Round 3·🎲 Everyday Numbers\nHow tall can an adult male giraffe grow?\nThe answer\n5.5 m\nFemales top out lower, at about 4.3 metres, but are still taller than any other land animal.",
+        "images": []
+      },
+      {
+        "prompt": "Name a city with a population closest to 8M people (city proper, not metro area).",
+        "reveal": "Round 4·🌃 Million-Plus Cities(Cities of 1M+ people)\nName a city with a population closest to 8M people (city proper, not metro area).\nTarget8M people\nBest answer\nBaghdad\nClose\n7.84M people·2.0% under·96 points\nAlso close\nAhmedabad\nClose\n8.25M people·3.2% over·94 points\nBogotá\nClose\n7.73M people·3.3% under·93 points\nSurat\nClose\n7.57M people·5.4% under·89 points",
+        "images": []
+      },
+      {
+        "prompt": "In what year did TikTok launch internationally?",
+        "reveal": "Round 5·📅 Guess the Year\nIn what year did TikTok launch internationally?\nThe answer\n2017\nIts Chinese twin, Douyin, came out a year earlier, and TikTok merged with Musical.ly in August 2018.",
+        "images": []
+      },
+      {
+        "prompt": "How much does an adult human brain weigh?",
+        "reveal": "Round 6·🫀 Body & Mind\nHow much does an adult human brain weigh?\nThe answer\n1.4 kg\nThat’s about 3 pounds, only around 2% of your body weight.",
+        "images": []
+      },
+      {
+        "prompt": "How many words does a person speak per day on average?",
+        "reveal": "Round 7·📚 Books & WordsFinale\nHow many words does a person speak per day on average?\nThe answer\n16,000 words\nVoice recorders found that in a 2007 study, for women and men alike. A 2025 follow-up saw it fall to about 13,000 between 2005 and 2018.",
+        "images": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 3,
+  "sourceDate": "2026-10-20",
+  "sourceUrl": "https://playplain.app/archive/3",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How high is a basketball hoop?",
+        "reveal": "Round 1·📏 Sport by Numbers\nHow high is a basketball hoop?\nThe answer\n305 cm\nThat’s 10 feet, used by FIBA, the NBA and NCAA alike, and FIBA allows a tolerance of just 6 mm either way.",
+        "images": []
+      },
+      {
+        "prompt": "Name an airport that handled closest to 45M passengers in 2025.",
+        "reveal": "Round 2·🛫 Busiest Airports(Airports with 8M+ passengers)\nName an airport that handled closest to 45M passengers in 2025.\nTarget45M passengers\nBest answer\nMexico City International\nDialed\n44.6M passengers·0.88% under·97 points\nAlso close\nBogotá El Dorado\nClose\n45.5M passengers·1.05% over·97 points\nBengaluru Kempegowda\nClose\n43.8M passengers·2.6% under·92 points\nMoscow Sheremetyevo\nClose\n43.4M passengers·3.6% under·89 points",
+        "images": []
+      },
+      {
+        "prompt": "Name an activity that burns closest to 150 kcal per hour.",
+        "reveal": "Round 3·🔥 Calories BurnedGolden Round ×2\nName an activity that burns closest to 150 kcal per hour.\nTarget150 kcal\nBest answer\nBrushing your teeth\nClose\n140 kcal·6.7% under·80 points\nAlso close\nCooking\nClose\n140 kcal·6.7% under·80 points\nDriving a car\nClose\n140 kcal·6.7% under·80 points\nDoing laundry\nClose\n161 kcal·7.3% over·79 points",
+        "images": []
+      },
+      {
+        "prompt": "How many words are in all seven Harry Potter books?",
+        "reveal": "Round 4·📚 Books & Words\nHow many words are in all seven Harry Potter books?\nThe answer\n1.08M words\nOrder of the Phoenix is the longest at about 257,000 words, more than three times the length of Philosopher’s Stone.",
+        "images": []
+      },
+      {
+        "prompt": "Name a fruit or vegetable that weighs closest to 50 g (one piece).",
+        "reveal": "Round 5·🍎 Fruit & Veg Weight\nName a fruit or vegetable that weighs closest to 50 g (one piece).\nTarget50 g\nBest answer\nFig\nDialed\n50 g·Exact·100 points\nAlso close\nRhubarb stalk\nClose\n51 g·2.0% over·94 points\nSwiss chard leaf\nClose\n48 g·4.0% under·87 points\nBelgian endive\nClose\n53 g·6.0% over·83 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a capital city about 4,500 km away from Berlin.",
+        "reveal": "Round 6·📍 Distance from Berlin\nName a capital city about 4,500 km away from Berlin.\nTarget4,500 km\nBest answer\nN'Djamena\nDialed\n4,495 km·0.11% under·100 points\nAlso close\nDushanbe\nDialed\n4,459 km·0.91% under·97 points\nNiamey\nClose\n4,451 km·1.1% under·96 points\nBishkek\nClose\n4,558 km·1.3% over·96 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a country whose GDP per person is closest to $12K.",
+        "reveal": "Round 7·🪙 GDP per PersonFinale\nName a country whose GDP per person is closest to $12K.\nTarget$12K\nBest answer\nGrenada\nClose\n$12.13K·1.1% over·97 points\nAlso close\nSaint Vincent and the Grenadines\nClose\n$12.39K·3.2% over·90 points\nMauritius\nClose\n$12.69K·5.7% over·83 points\nDominican Republic\nClose\n$11.24K·6.3% under·81 points",
+        "images": []
+      }
+    ]
+  }
+}

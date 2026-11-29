@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 16,
+  "sourceDate": "2026-11-02",
+  "sourceUrl": "https://playplain.app/archive/16",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How long is one lap of an outdoor athletics track, inside lane?",
+        "reveal": "Round 1·📏 Sport by Numbers\nHow long is one lap of an outdoor athletics track, inside lane?\nThe answer\n400 m\nSome older tracks were built to imperial measures instead, at 440 yards (about 402 m), a quarter of a mile.",
+        "images": []
+      },
+      {
+        "prompt": "Name a website that gets about 1B visits a month.",
+        "reveal": "Round 2·💻 Most-Visited Websites\nName a website that gets about 1B visits a month.\nTarget1B visits a month\nBest answer\nTelegram\nClose\n974M visits a month·2.6% under·95 points\nAlso close\nApple\nClose\n956M visits a month·4.4% under·91 points\nBrave\nClose\n1.05B visits a month·5.0% over·91 points\nCanva\nClose\n1.07B visits a month·7.0% over·87 points",
+        "images": []
+      },
+      {
+        "prompt": "How many letters are in the longest English dictionary word?",
+        "reveal": "Round 3·📚 Books & Words\nHow many letters are in the longest English dictionary word?\nThe answer\n45 letters\n‘Pneumonoultramicroscopicsilicovolcanoconiosis’ was made up on purpose by Everett M. Smith, president of the National Puzzlers’ League.",
+        "images": []
+      },
+      {
+        "prompt": "How many degrees does the Leaning Tower of Pisa lean?",
+        "reveal": "Round 4·🗼 Landmarks by Numbers\nHow many degrees does the Leaning Tower of Pisa lean?\nThe answer\n4 degrees\nBy 1990 it leaned 5.5°, so it was closed; work until 2001 brought it back to 3.97°.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country whose GDP is closest to $350B.",
+        "reveal": "Round 5·💰 Country GDP\nName a country whose GDP is closest to $350B.\nTarget$350B\nBest answer\nPortugal\nDialed\n$346.6B·0.96% under·98 points\nAlso close\nChile\nClose\n$357.4B·2.1% over·96 points\nIran\nClose\n$362.7B·3.6% over·93 points\nPeru\nClose\n$334.9B·4.3% under·92 points",
+        "images": []
+      },
+      {
+        "prompt": "How many bones are in one human hand, wrist included?",
+        "reveal": "Round 6·🫀 Body & MindGolden Round ×2\nHow many bones are in one human hand, wrist included?\nThe answer\n27 bones\nEight are in the wrist, five in the palm and 14 in the fingers: three in each finger, but only two in the thumb.",
+        "images": []
+      },
+      {
+        "prompt": "Name a car brand that sold closest to 2M cars in 2025. Porsche sold about 280,000.",
+        "reveal": "Round 7·🚗 Car Brand Sales(only brands that publish their worldwide sales count)Finale\nName a car brand that sold closest to 2M cars in 2025. Porsche sold about 280,000.\nTarget2M cars\nBest answer\nBMW\nClose\n2.17M cars·8.5% over·85 points\nAlso close\nMercedes-Benz\nWarm\n1.8M cars·10% under·81 points\nMaruti Suzuki\nWarm\n2.35M cars·18% over·72 points\nChery\nWarm\n1.7M cars·15% under·72 points",
+        "images": []
+      }
+    ]
+  }
+}

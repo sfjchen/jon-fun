@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 10,
+  "sourceDate": "2026-10-27",
+  "sourceUrl": "https://playplain.app/archive/10",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How tall is the Statue of Liberty, ground to torch tip?",
+        "reveal": "Round 1·🗼 Landmarks by Numbers\nHow tall is the Statue of Liberty, ground to torch tip?\nThe answer\n93 m\nThe statue herself is only about 46 m from base to torch, so the pedestal and foundation make up half the height.",
+        "images": []
+      },
+      {
+        "prompt": "In what year was the first Harry Potter book published?",
+        "reveal": "Round 2·📅 Guess the Year\nIn what year was the first Harry Potter book published?\nThe answer\n1997\nIn the US it came out a year later, in 1998, under a new title: Harry Potter and the Sorcerer’s Stone.",
+        "images": []
+      },
+      {
+        "prompt": "How long is the Earth’s circumference at the equator?",
+        "reveal": "Round 3·🪐 Planet & Space\nHow long is the Earth’s circumference at the equator?\nThe answer\n40,075 km\nBecause the planet spins, someone standing on the equator is moving at about 1,670 km/h without feeling a thing.",
+        "images": []
+      },
+      {
+        "prompt": "How long is a FIBA basketball court?",
+        "reveal": "Round 4·📏 Sport by NumbersGolden Round ×2\nHow long is a FIBA basketball court?\nThe answer\n28 m\nThe court is 15 m wide and marked with lines 5 cm wide.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country with about 4 land neighbours.",
+        "reveal": "Round 5·🧭 Next-Door Neighbours\nName a country with about 4 land neighbours.\nTarget4 land neighbours\nBest answer\nBelgium\nDialed\n4 land neighbours·Exact·100 points\nAlso close\nEgypt\nDialed\n4 land neighbours·Exact·100 points\nSpain\nDialed\n4 land neighbours·Exact·100 points\nGreece\nDialed\n4 land neighbours·Exact·100 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a stadium that holds closest to 75,000 seats.",
+        "reveal": "Round 6·📣 Big Stadiums(Stadiums with 30,000+ seats)\nName a stadium that holds closest to 75,000 seats.\nTarget75,000 seats\nBest answer\nNaghsh-e Jahan Stadium\nDialed\n75,000 seats·Exact·100 points\nAlso close\nTangier Grand Stadium\nDialed\n75,000 seats·Exact·100 points\nCairo International Stadium\nDialed\n75,000 seats·Exact·100 points\nAllianz Arena\nDialed\n75,024 seats·0.032% over·100 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a capital city about 1h 50m away from London by plane.",
+        "reveal": "Round 7·✈️ Flight Time from LondonFinale\nName a capital city about 1h 50m away from London by plane.\nTarget1h 50m\nBest answer\nAlgiers\nDialed\n1h 51m·0.45% over·99 points\nAlso close\nRiga\nClose\n1h 52m·1.5% over·97 points\nSarajevo\nClose\n1h 48m·1.7% under·97 points\nBelgrade\nClose\n1h 53m·2.5% over·95 points",
+        "images": []
+      }
+    ]
+  }
+}

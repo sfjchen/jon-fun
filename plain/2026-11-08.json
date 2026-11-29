@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 22,
+  "sourceDate": "2026-11-08",
+  "sourceUrl": "https://playplain.app/archive/22",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which capital city lies furthest north?",
+        "reveal": "Round 1·🧭 Furthest North\nWhich capital city lies furthest north?\nTarget2,875 km\nBest answer\nReykjavík\nDialed\n2,875 km·Exact·100 points\nAlso close\nHelsinki\nWarm\n3,317 km·15% over·75 points\nOslo\nWarm\n3,346 km·16% over·74 points\nTallinn\nWarm\n3,398 km·18% over·72 points",
+        "images": []
+      },
+      {
+        "prompt": "According to the NHS, how many calories does a man need a day?",
+        "reveal": "Round 2·🧬 Body & PeopleGolden Round ×2\nAccording to the NHS, how many calories does a man need a day?\nThe answer\n2,500 kcal\nThe NHS stresses these are only estimates and that needs vary with age, weight, height and activity.",
+        "images": []
+      },
+      {
+        "prompt": "How far is London from Sydney in a straight line?",
+        "reveal": "Round 3·🪐 Planet & Space\nHow far is London from Sydney in a straight line?\nThe answer\n16,994 km\nHeathrow to Sydney Airport is a touch longer than city centre to city centre.",
+        "images": []
+      },
+      {
+        "prompt": "How tall is the world’s tallest living tree?",
+        "reveal": "Round 4·🪐 Planet & Space\nHow tall is the world’s tallest living tree?\nThe answer\n116 m\nIt is a coast redwood in Redwood National Park, discovered in 2006 and named after a Greek Titan.",
+        "images": []
+      },
+      {
+        "prompt": "How many people in the US watched the 2024 Super Bowl on average?",
+        "reveal": "Round 5·🎞️ Famous Moments\nHow many people in the US watched the 2024 Super Bowl on average?\nThe answer\n124M people\nAbout 202 million watched at least part of the game.",
+        "images": []
+      },
+      {
+        "prompt": "How many UN members’ official names start with S?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow many UN members’ official names start with S?\nThe answer\n25 countries\nSaint Kitts and Nevis, Saint Lucia and Saint Vincent and the Grenadines account for three of them.",
+        "images": []
+      },
+      {
+        "prompt": "Which social network has the most users?",
+        "reveal": "Round 7·📱 Social Networks(Platforms with 100 million+ users)Finale\nWhich social network has the most users?\nTarget3.07B users\nBest answer\nFacebook\nDialed\n3.07B users·Exact·100 points\nAlso close\nInstagram\nClose\n3B users·2.3% under·95 points\nYouTube\nWarm\n2.5B users·18% under·67 points\nWhatsApp\nCold\n2B users·35% under·42 points",
+        "images": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 4,
+  "sourceDate": "2026-10-21",
+  "sourceUrl": "https://playplain.app/archive/4",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How many Olympic gold medals did Michael Phelps win?",
+        "reveal": "Round 1·🏅 Olympics & World Cup\nHow many Olympic gold medals did Michael Phelps win?\nThe answer\n23 gold medals\nAdd three silvers and two bronzes and he has 28 Olympic medals, eight of the golds coming at Beijing 2008 alone.",
+        "images": []
+      },
+      {
+        "prompt": "Name a city with a population closest to 2M people (city proper, not metro area).",
+        "reveal": "Round 2·🌃 Million-Plus Cities(Cities of 1M+ people)\nName a city with a population closest to 2M people (city proper, not metro area).\nTarget2M people\nBest answer\nWeifang\nDialed\n2M people·0.08% under·100 points\nAlso close\nMinsk\nDialed\n2M people·0.23% under·99 points\nKuala Lumpur\nDialed\n1.98M people·0.89% under·97 points\nVienna\nClose\n2.04M people·2.1% over·93 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a stadium that holds closest to 60,000 seats.",
+        "reveal": "Round 3·📣 Big Stadiums(Stadiums with 30,000+ seats)\nName a stadium that holds closest to 60,000 seats.\nTarget60,000 seats\nBest answer\nBahir Dar Stadium\nDialed\n60,000 seats·Exact·100 points\nAlso close\nBenjamin Mkapa Stadium\nDialed\n60,000 seats·Exact·100 points\nGreater Bay Area Culture and Sports Center\nDialed\n60,000 seats·Exact·100 points\nGuangxi Sports Centre Stadium\nDialed\n60,000 seats·Exact·100 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a country whose foreign tourists spent closest to $4.5B there in 2019.",
+        "reveal": "Round 4·💶 Tourism Money\nName a country whose foreign tourists spent closest to $4.5B there in 2019.\nTarget$4.5B\nBest answer\nSri Lanka\nClose\n$4.663B·3.6% over·89 points\nAlso close\nPeru\nClose\n$4.703B·4.5% over·86 points\nCosta Rica\nClose\n$4.282B·4.8% under·85 points\nRomania\nClose\n$4.24B·5.8% under·82 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a YouTube channel that had closest to 75M subscribers in October 2026.",
+        "reveal": "Round 5·▶️ YouTube Subscribers(YouTube's 100 most-subscribed channels)\nName a YouTube channel that had closest to 75M subscribers in October 2026.\nTarget75M subscribers\nBest answer\nShemaroo Filmi Gaane\nDialed\n75.1M subscribers·0.13% over·100 points\nAlso close\nAaj Tak\nDialed\n75.7M subscribers·0.93% over·97 points\nISSEI\nDialed\n75.7M subscribers·0.93% over·97 points\nHAR PAL GEO\nDialed\n74.3M subscribers·0.93% under·97 points",
+        "images": []
+      },
+      {
+        "prompt": "What was the announced price of Facebook’s WhatsApp purchase?",
+        "reveal": "Round 6·💰 What It Sold For\nWhat was the announced price of Facebook’s WhatsApp purchase?\nThe answer\n$19B\nFacebook’s share price rose so much before the deal closed that it ended up worth around $21.8 billion.",
+        "images": []
+      },
+      {
+        "prompt": "What percentage of people in the world have blue eyes?",
+        "reveal": "Round 7·🧬 Body & PeopleGolden Round ×2\nWhat percentage of people in the world have blue eyes?\nThe answer\n9%\nEvery blue-eyed person shares one ancestor: a single genetic change that appeared 6,000 to 10,000 years ago, a University of Copenhagen study found.",
+        "images": []
+      }
+    ]
+  }
+}

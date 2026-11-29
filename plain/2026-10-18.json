@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 1,
+  "sourceDate": "2026-10-18",
+  "sourceUrl": "https://playplain.app/archive/1",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Name a famous person who died at an age closest to 90 years.",
+        "reveal": "Round 1·🕯️ Famous Lives\nName a famous person who died at an age closest to 90 years.\nTarget90 years\nBest answer\nSean Connery\nDialed\n90 years·Exact·100 points\nAlso close\nWinston Churchill\nDialed\n90 years·Exact·100 points\nChuck Berry\nDialed\n90 years·Exact·100 points\nColonel Sanders\nDialed\n90 years·Exact·100 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a drink or snack with caffeine closest to 45 mg per serving.",
+        "reveal": "Round 2·☕ Caffeine Kick\nName a drink or snack with caffeine closest to 45 mg per serving.\nTarget45 mg\nBest answer\nZevia Cola (12 oz can)\nDialed\n45 mg·Exact·100 points\nAlso close\nDiet Coke (12 oz can)\nClose\n46 mg·2.2% over·93 points\nBlack tea (8 oz cup)\nClose\n47 mg·4.4% over·87 points\nZevia Dr. Zevia (12 oz can)\nClose\n42 mg·6.7% under·80 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a TV drama that ran for about 35 episodes in total.",
+        "reveal": "Round 3·🎭 Drama Binge(Drama series only)\nName a TV drama that ran for about 35 episodes in total.\nTarget35 episodes\nBest answer\nPeaky Blinders\nClose\n36 episodes·2.9% over·91 points\nAlso close\nThe Umbrella Academy\nClose\n36 episodes·2.9% over·91 points\nWestworld\nClose\n36 episodes·2.9% over·91 points\nKilling Eve\nClose\n32 episodes·8.6% under·74 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a country where a Big Mac costs closest to $4.50.",
+        "reveal": "Round 4·💱 Big Mac Index(Countries in The Economist's index)\nName a country where a Big Mac costs closest to $4.50.\nTarget$4.50\nBest answer\nVenezuela\nDialed\n$4.51·0.16% over·99 points\nAlso close\nKuwait\nDialed\n$4.52·0.52% over·98 points\nGuatemala\nDialed\n$4.46·0.84% under·97 points\nMoldova\nClose\n$4.56·1.3% over·96 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a Pokémon that weighs closest to 100 kg.",
+        "reveal": "Round 5·⚡ Pokémon WeightGolden Round ×2\nName a Pokémon that weighs closest to 100 kg.\nTarget100 kg\nBest answer\nVenusaur\nDialed\n100 kg·Exact·100 points\nAlso close\nSalamence\nClose\n103 kg·2.6% over·92 points\nGraveler\nClose\n105 kg·5.0% over·85 points\nGarchomp\nClose\n95 kg·5.0% under·84 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a country with a total area closest to 50K km².",
+        "reveal": "Round 6·🗺️ Country Area\nName a country with a total area closest to 50K km².\nTarget50K km²\nBest answer\nSlovakia\nClose\n49,035 km²·1.9% under·94 points\nAlso close\nCosta Rica\nClose\n51,180 km²·2.4% over·93 points\nBosnia and Herzegovina\nClose\n51,209 km²·2.4% over·92 points\nDominican Republic\nClose\n48,670 km²·2.7% under·91 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a city with a population closest to 400K people.",
+        "reveal": "Round 7·🌆 City PopulationFinale\nName a city with a population closest to 400K people.\nTarget400K people\nBest answer\nAswan\nDialed\n402K people·0.47% over·98 points\nAlso close\nWichita\nDialed\n398K people·0.62% under·98 points\nBrno\nDialed\n403K people·0.68% over·98 points\nNagasaki\nClose\n405K people·1.2% over·96 points",
+        "images": []
+      }
+    ]
+  }
+}

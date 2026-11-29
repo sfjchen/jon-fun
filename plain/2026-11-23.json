@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 37,
+  "sourceDate": "2026-11-23",
+  "sourceUrl": "https://playplain.app/archive/37",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year did Taylor Swift release her first album?",
+        "reveal": "Round 1·📅 Guess the Year\nIn what year did Taylor Swift release her first album?\nThe answer\n2006\nShe was 16. The idea for her first single, “Tim McGraw”, came to her in a maths class, and she wrote it with Liz Rose in about 15 minutes.",
+        "images": []
+      },
+      {
+        "prompt": "How many countries and territories share a land border with Brazil?",
+        "reveal": "Round 2·🪐 Planet & Space\nHow many countries and territories share a land border with Brazil?\nThe answer\n10 countries and territories\nEvery South American country except Chile and Ecuador, plus French Guiana, which is part of France. The longest border is with Bolivia: 3,423 km (2,127 miles).",
+        "images": []
+      },
+      {
+        "prompt": "About how fast does the International Space Station orbit the Earth?",
+        "reveal": "Round 3·🪐 Planet & Space\nAbout how fast does the International Space Station orbit the Earth?\nThe answer\n28,000 km/h\nAbout 17,500 mph, five miles every second: it circles the Earth 16 times a day and covers the distance to the Moon and back in about a day.",
+        "images": []
+      },
+      {
+        "prompt": "How many pieces are in the largest LEGO set ever released, as of 2026?",
+        "reveal": "Round 4·🎲 Everyday Numbers\nHow many pieces are in the largest LEGO set ever released, as of 2026?\nThe answer\n12,060 pieces\nIt’s the Sagrada Família (set 21065), on sale since 1 November 2026. The build follows the basilica’s own construction order, from the apse and crypt to the Glory façade.",
+        "images": []
+      },
+      {
+        "prompt": "How many seconds are in a day?",
+        "reveal": "Round 5·🎲 Everyday NumbersGolden Round ×2\nHow many seconds are in a day?\nThe answer\n86,400 seconds\n24 × 60 × 60. A day with a leap second has 86,401; the last one was added on 31 December 2016.",
+        "images": []
+      },
+      {
+        "prompt": "How many plays did Shakespeare write, according to the Folger Library?",
+        "reveal": "Round 6·📚 Books & Words\nHow many plays did Shakespeare write, according to the Folger Library?\nThe answer\n39 plays\nThe 36 of the First Folio, plus Pericles, The Two Noble Kinsmen (written with John Fletcher) and Cardenio, whose text is lost.",
+        "images": []
+      },
+      {
+        "prompt": "Name a continent with closest to 12 countries.",
+        "reveal": "Round 7·🌎 Countries per ContinentFinale\nName a continent with closest to 12 countries.\nTarget12 countries\nBest answer\nSouth America\nDialed\n12 countries·Exact·100 points\nAlso close\nOceania\nWarm\n14 countries·17% over·73 points\nNorth America\nCold\n23 countries·92% over·27 points\nEurope\nMiss\n44 countries·3.7× over·7 points",
+        "images": []
+      }
+    ]
+  }
+}

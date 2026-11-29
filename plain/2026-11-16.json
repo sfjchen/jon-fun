@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 30,
+  "sourceDate": "2026-11-16",
+  "sourceUrl": "https://playplain.app/archive/30",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which European capital has the fewest people?",
+        "reveal": "Round 1·🏰 Tiny Capitals(European capitals)\nWhich European capital has the fewest people?\nTarget764 people\nBest answer\nVatican City\nDialed\n764 people·Exact·100 points\nAlso close\nSan Marino\nMiss\n4,061 people·5.3× over·4 points\nVaduz\nMiss\n5,774 people·7.6× over·2 points\nValletta\nMiss\n5,827 people·7.6× over·2 points",
+        "images": []
+      },
+      {
+        "prompt": "In what year was Wikipedia launched?",
+        "reveal": "Round 2·📅 Guess the Year\nIn what year was Wikipedia launched?\nThe answer\n2001\nIt began with its first edit on 15 January 2001, two days after its domain name was registered.",
+        "images": []
+      },
+      {
+        "prompt": "In what year was the first part of the ISS launched?",
+        "reveal": "Round 3·📅 Guess the Year\nIn what year was the first part of the ISS launched?\nThe answer\n1998\nThe module, Zarya, reached orbit about nine minutes after liftoff on a Proton rocket from Baikonur.",
+        "images": []
+      },
+      {
+        "prompt": "How many months did TikTok take to reach 100 million users?",
+        "reveal": "Round 4·🎞️ Famous Moments\nHow many months did TikTok take to reach 100 million users?\nThe answer\n9 months\nThe same note said Instagram needed about two and a half years to reach 100 million users.",
+        "images": []
+      },
+      {
+        "prompt": "How many restaurants have 3 Michelin stars worldwide, as of 2026?",
+        "reveal": "Round 5·🎲 Everyday NumbersGolden Round ×2\nHow many restaurants have 3 Michelin stars worldwide, as of 2026?\nThe answer\n162 restaurants\nChef Björn Frantzén's name is on three 3-star-listed restaurants: Frantzen in Stockholm, Zén in Singapore and FZN in Dubai.",
+        "images": []
+      },
+      {
+        "prompt": "On average, how many flights are in the air at the same time?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nOn average, how many flights are in the air at the same time?\nThe answer\n12,000 flights\nThe busiest moment ever tracked had 24,115 in the air at once (June 19, 2025).",
+        "images": []
+      },
+      {
+        "prompt": "Which country has the longest railway network?",
+        "reveal": "Round 7·🚆 Railways(Countries with a railway)Finale\nWhich country has the longest railway network?\nTarget220,044 km\nBest answer\nUnited States\nDialed\n220,044 km·Exact·100 points\nAlso close\nChina\nWarm\n165,000 km·25% under·56 points\nRussia\nMiss\n92,000 km·2.4× under·17 points\nIndia\nMiss\n70,271 km·3.1× under·10 points",
+        "images": []
+      }
+    ]
+  }
+}

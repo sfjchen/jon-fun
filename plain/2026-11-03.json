@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 17,
+  "sourceDate": "2026-11-03",
+  "sourceUrl": "https://playplain.app/archive/17",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Name a capital city about 900 km away from Berlin.",
+        "reveal": "Round 1·📍 Distance from Berlin\nName a capital city about 900 km away from Berlin.\nTarget900 km\nBest answer\nParis\nClose\n876 km·2.7% under·95 points\nAlso close\nLondon\nClose\n930 km·3.3% over·94 points\nMinsk\nClose\n955 km·6.1% over·89 points\nRiga\nClose\n845 km·6.1% under·88 points",
+        "images": []
+      },
+      {
+        "prompt": "How much sugar is in a 250 ml can of Red Bull?",
+        "reveal": "Round 2·🎲 Everyday Numbers\nHow much sugar is in a 250 ml can of Red Bull?\nThe answer\n27 g\nThat’s 11 g in every 100 ml, close to seven teaspoons in one can.",
+        "images": []
+      },
+      {
+        "prompt": "How tall is the Eiffel Tower today, antennas included?",
+        "reveal": "Round 3·🗼 Landmarks by Numbers\nHow tall is the Eiffel Tower today, antennas included?\nThe answer\n330 m\nIt grew 6 metres in March 2022 when a new digital-radio antenna was lifted onto the top by helicopter.",
+        "images": []
+      },
+      {
+        "prompt": "How many squares does a chessboard have?",
+        "reveal": "Round 4·📏 Sport by Numbers\nHow many squares does a chessboard have?\nThe answer\n64 squares\nHalf are light and half dark, and the board must be turned so each player’s near-right corner square is light.",
+        "images": []
+      },
+      {
+        "prompt": "In what year was the first practical light bulb invented?",
+        "reveal": "Round 5·📅 Guess the Year\nIn what year was the first practical light bulb invented?\nThe answer\n1879\nLamps had glowed since 1802, but Thomas Edison’s carbon filament, tested in October 1879, was the first that lasted: about 13½ hours.",
+        "images": []
+      },
+      {
+        "prompt": "Name an Apple product released closest to 2015.",
+        "reveal": "Round 6·🍏 Apple Products(Apple’s own devices only)Golden Round ×2\nName an Apple product released closest to 2015.\nTarget2015\nBest answer\nApple Watch\nDialed\n2015·the exact year·100 points\nAlso close\niPhone 6s\nDialed\n2015·the exact year·100 points\nApple Pencil\nDialed\n2015·the exact year·100 points\nApple TV HD\nDialed\n2015·the exact year·100 points",
+        "images": []
+      },
+      {
+        "prompt": "How tall was the tallest human ever recorded?",
+        "reveal": "Round 7·🫀 Body & MindFinale\nHow tall was the tallest human ever recorded?\nThe answer\n272 cm\nThat was Robert Wadlow. He was still growing when he died in 1940, aged just 22, and his feet were 47 cm long.",
+        "images": []
+      }
+    ]
+  }
+}

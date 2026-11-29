@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 12,
+  "sourceDate": "2026-10-29",
+  "sourceUrl": "https://playplain.app/archive/12",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Name a country with a population closest to 20M people.",
+        "reveal": "Round 1·🌍 Country Population\nName a country with a population closest to 20M people.\nTarget20M people\nBest answer\nKazakhstan\nClose\n20.3M people·1.7% over·97 points\nAlso close\nChile\nClose\n19.7M people·1.7% under·97 points\nChad\nClose\n19.3M people·3.4% under·93 points\nZambia\nClose\n20.7M people·3.6% over·93 points",
+        "images": []
+      },
+      {
+        "prompt": "How heavy was the heaviest person ever recorded?",
+        "reveal": "Round 2·🧬 Body & People\nHow heavy was the heaviest person ever recorded?\nThe answer\n635 kg\nJon Brower Minnoch, in 1978: he was too heavy for any scale, so his doctors estimated it.",
+        "images": []
+      },
+      {
+        "prompt": "How fast was the fastest officially recorded tennis serve?",
+        "reveal": "Round 3·📏 Sport by Numbers\nHow fast was the fastest officially recorded tennis serve?\nThe answer\n253 km/h\nJohn Isner hit it at the 2016 Davis Cup. Sam Groth was clocked at 263.4 km/h in 2012, but at a Challenger, whose radar the ATP doesn’t recognise.",
+        "images": []
+      },
+      {
+        "prompt": "How long was the Titanic?",
+        "reveal": "Round 4·🗼 Landmarks by NumbersGolden Round ×2\nHow long was the Titanic?\nThe answer\n269 m\nAt its launch it was the largest object ever to move on the water: longer than two and a half football pitches.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country visited by closest to 35M tourists in 2019.",
+        "reveal": "Round 5·🧳 Tourist Magnets\nName a country visited by closest to 35M tourists in 2019.\nTarget35M tourists\nBest answer\nGreece\nClose\n34M tourists·2.8% under·94 points\nAlso close\nDenmark\nClose\n33.1M tourists·5.4% under·89 points\nCzechia\nClose\n37.2M tourists·6.3% over·89 points\nCanada\nClose\n32.4M tourists·7.3% under·86 points",
+        "images": []
+      },
+      {
+        "prompt": "How far is the world's longest non-stop passenger flight?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow far is the world's longest non-stop passenger flight?\nThe answer\n15,349 km\nSingapore Airlines flies it between Singapore and New York JFK in about 18 hours 55 minutes.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country with about 4 official languages.",
+        "reveal": "Round 7·💬 Official LanguagesFinale\nName a country with about 4 official languages.\nTarget4 official languages\nBest answer\nSwitzerland\nDialed\n4 official languages·Exact·100 points\nAlso close\nSingapore\nDialed\n4 official languages·Exact·100 points\nBurkina Faso\nDialed\n4 official languages·Exact·100 points\nPapua New Guinea\nDialed\n4 official languages·Exact·100 points",
+        "images": []
+      }
+    ]
+  }
+}

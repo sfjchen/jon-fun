@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 28,
+  "sourceDate": "2026-11-14",
+  "sourceUrl": "https://playplain.app/archive/28",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which country is the most covered in forest?",
+        "reveal": "Round 1·🌳 Forests\nWhich country is the most covered in forest?\nTarget92 % of its land\nBest answer\nMicronesia\nDialed\n92 % of its land·Exact·100 points\nAlso close\nSuriname\nDialed\n92 % of its land·0.65% under·99 points\nGabon\nDialed\n91 % of its land·0.76% under·98 points\nPalau\nClose\n91 % of its land·1.4% under·97 points",
+        "images": []
+      },
+      {
+        "prompt": "In what year did Fortnite come out?",
+        "reveal": "Round 2·📅 Guess the Year\nIn what year did Fortnite come out?\nThe answer\n2017\nFortnite began as the co-op Save the World mode before the free Battle Royale mode followed.",
+        "images": []
+      },
+      {
+        "prompt": "How much did the average adult in the world weigh in 2005?",
+        "reveal": "Round 3·🧬 Body & PeopleGolden Round ×2\nHow much did the average adult in the world weigh in 2005?\nThe answer\n62 kg\nThe study estimated total adult human biomass at about 287 million tonnes.",
+        "images": []
+      },
+      {
+        "prompt": "How fast does sound travel through air at 20 °C?",
+        "reveal": "Round 4·🪐 Planet & Space\nHow fast does sound travel through air at 20 °C?\nThe answer\n343 m/s\nIn air, sound speeds up by about 0.6 m/s for every degree Celsius of warming.",
+        "images": []
+      },
+      {
+        "prompt": "About how many years separate the Great Pyramid and the first iPhone?",
+        "reveal": "Round 5·🎞️ Famous Moments\nAbout how many years separate the Great Pyramid and the first iPhone?\nThe answer\n4,566 years\nThe pyramid was built over about twenty years under Pharaoh Khufu.",
+        "images": []
+      },
+      {
+        "prompt": "About how many babies were born in the world each day in 2024?",
+        "reveal": "Round 6·🧬 Body & People\nAbout how many babies were born in the world each day in 2024?\nThe answer\n362K babies\nThe UN projects annual births to peak around 141 million a year in the early 2040s.",
+        "images": []
+      },
+      {
+        "prompt": "Which US state has the longest name?",
+        "reveal": "Round 7·🗽 State NamesFinale\nWhich US state has the longest name?\nTarget13 letters\nBest answer\nMassachusetts\nDialed\n13 letters·Exact·100 points\nAlso close\nNorth Carolina\nDialed\n13 letters·Exact·100 points\nSouth Carolina\nDialed\n13 letters·Exact·100 points\nNew Hampshire\nClose\n12 letters·7.7% under·85 points",
+        "images": []
+      }
+    ]
+  }
+}

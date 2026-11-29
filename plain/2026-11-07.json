@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 21,
+  "sourceDate": "2026-11-07",
+  "sourceUrl": "https://playplain.app/archive/21",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "What is the world’s 10th largest country?",
+        "reveal": "Round 1·🗺️ Country Area\nWhat is the world’s 10th largest country?\nTarget2.38M km²\nBest answer\nAlgeria\nDialed\n2,381,741 km²·Exact·100 points\nAlso close\nDR Congo\nClose\n2,344,858 km²·1.5% under·97 points\nSaudi Arabia\nWarm\n2,149,690 km²·9.7% under·81 points\nKazakhstan\nWarm\n2,724,910 km²·14% over·76 points",
+        "images": []
+      },
+      {
+        "prompt": "How many planets in the Solar System have rings?",
+        "reveal": "Round 2·🪐 Planet & Space\nHow many planets in the Solar System have rings?\nThe answer\n4 planets\nSaturn’s rings are by far the largest; those of Jupiter, Uranus and Neptune are smaller and much fainter.",
+        "images": []
+      },
+      {
+        "prompt": "How long is a mile?",
+        "reveal": "Round 3·🎲 Everyday Numbers\nHow long is a mile?\nThe answer\n1.6 km\nSince a 1959 agreement, a mile has been exactly 5,280 feet of 0.3048 m each.",
+        "images": []
+      },
+      {
+        "prompt": "How many chickens were there in the world in 2023?",
+        "reveal": "Round 4·🎲 Everyday NumbersGolden Round ×2\nHow many chickens were there in the world in 2023?\nThe answer\n27.1B chickens\nThat’s more than three for every person on Earth, and about 70% more than in 2003.",
+        "images": []
+      },
+      {
+        "prompt": "Name the country where people live the longest on average.",
+        "reveal": "Round 5·🎂 Life Expectancy\nName the country where people live the longest on average.\nTarget87 years\nBest answer\nMonaco\nDialed\n87 years·Exact·100 points\nAlso close\nSan Marino\nDialed\n86 years·0.79% under·98 points\nKuwait\nClose\n85 years·2.2% under·96 points\nSwitzerland\nClose\n84 years·2.4% under·95 points",
+        "images": []
+      },
+      {
+        "prompt": "How many countries and territories had a McDonald’s in 2025?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow many countries and territories had a McDonald’s in 2025?\nThe answer\n113 countries\nAt the end of 2025 there were 45,356 McDonald’s restaurants worldwide.",
+        "images": []
+      },
+      {
+        "prompt": "What’s the Guinness record for going without sleep?",
+        "reveal": "Round 7·🫀 Body & MindFinale\nWhat’s the Guinness record for going without sleep?\nThe answer\n454 hours\nRobert McDonald of California stayed awake for 18 days and 21 hours in 1986. Guinness stopped monitoring the record in 1997 because it’s dangerous.",
+        "images": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 27,
+  "sourceDate": "2026-11-13",
+  "sourceUrl": "https://playplain.app/archive/27",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which country has the fastest home internet?",
+        "reveal": "Round 1·📶 Internet Speed\nWhich country has the fastest home internet?\nTarget425 Mbit/s\nBest answer\nSingapore\nDialed\n425 Mbit/s·Exact·100 points\nAlso close\nUnited Arab Emirates\nWarm\n385 Mbit/s·9.6% under·82 points\nFrance\nWarm\n352 Mbit/s·17% under·69 points\nIceland\nWarm\n347 Mbit/s·18% under·67 points",
+        "images": []
+      },
+      {
+        "prompt": "What percentage of Earth’s dry air is nitrogen?",
+        "reveal": "Round 2·🪐 Planet & Space\nWhat percentage of Earth’s dry air is nitrogen?\nThe answer\n78.1%\nOxygen is the next biggest part of dry air, then argon.",
+        "images": []
+      },
+      {
+        "prompt": "How old was Mark Zuckerberg when he launched Facebook?",
+        "reveal": "Round 3·🎞️ Famous MomentsGolden Round ×2\nHow old was Mark Zuckerberg when he launched Facebook?\nThe answer\n19 years\nHe was a Harvard sophomore when he launched it.",
+        "images": []
+      },
+      {
+        "prompt": "How many countries are in Asia, according to the UN?",
+        "reveal": "Round 4·🪐 Planet & Space\nHow many countries are in Asia, according to the UN?\nThe answer\n48 countries\nTaiwan, Hong Kong and Macao are listed separately from the 48.",
+        "images": []
+      },
+      {
+        "prompt": "How old was the oldest cat ever recorded?",
+        "reveal": "Round 5·🎲 Everyday Numbers\nHow old was the oldest cat ever recorded?\nThe answer\n38 years\nHer owner Jake Perry turned his garage into a cinema showing nature documentaries for his cats.",
+        "images": []
+      },
+      {
+        "prompt": "In what year was LEGO founded?",
+        "reveal": "Round 6·📅 Guess the Year\nIn what year was LEGO founded?\nThe answer\n1932\nThe name comes from the Danish words “leg godt”, which mean “play well”.",
+        "images": []
+      },
+      {
+        "prompt": "Which fast-food chain has the most restaurants?",
+        "reveal": "Round 7·🍔 Fast-Food Chains(Restaurant chains, not coffee, tea, ice-cream or doughnut shops)Finale\nWhich fast-food chain has the most restaurants?\nTarget45,356 restaurants\nBest answer\nMcDonald's\nDialed\n45,356 restaurants·Exact·100 points\nAlso close\nSubway\nWarm\n35,000 restaurants·23% under·60 points\nKFC\nCold\n31,981 restaurants·29% under·50 points\nDomino's\nMiss\n20,591 restaurants·2.2× under·21 points",
+        "images": []
+      }
+    ]
+  }
+}

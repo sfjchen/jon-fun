@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 24,
+  "sourceDate": "2026-11-10",
+  "sourceUrl": "https://playplain.app/archive/24",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which country has the most 3-star Michelin restaurants?",
+        "reveal": "Round 1·⭐ Three Michelin Stars(Countries with a 3-star restaurant)\nWhich country has the most 3-star Michelin restaurants?\nTarget30 3-star restaurants\nBest answer\nFrance\nDialed\n30 3-star restaurants·Exact·100 points\nAlso close\nJapan\nCold\n20 3-star restaurants·33% under·44 points\nSpain\nCold\n16 3-star restaurants·47% under·28 points\nUnited States\nCold\n16 3-star restaurants·47% under·28 points",
+        "images": []
+      },
+      {
+        "prompt": "How many calories are in a Big Mac in the US?",
+        "reveal": "Round 2·🎲 Everyday Numbers\nHow many calories are in a Big Mac in the US?\nThe answer\n580 kcal\nThe Big Mac debuted in 1967 at a McDonald’s in Uniontown, Pennsylvania.",
+        "images": []
+      },
+      {
+        "prompt": "How many days did Apple need to sell its first million iPhones?",
+        "reveal": "Round 3·🎞️ Famous MomentsGolden Round ×2\nHow many days did Apple need to sell its first million iPhones?\nThe answer\n74 days\nThe first iPhone went on sale on June 29, 2007.",
+        "images": []
+      },
+      {
+        "prompt": "How many Winter Olympics were held from 1924 to 2026?",
+        "reveal": "Round 4·🏅 Olympics & World Cup\nHow many Winter Olympics were held from 1924 to 2026?\nThe answer\n25 Winter Games\nThe very first Winter Games were held in Chamonix, France.",
+        "images": []
+      },
+      {
+        "prompt": "How many students are enrolled at Harvard in 2025–26?",
+        "reveal": "Round 5·🎲 Everyday Numbers\nHow many students are enrolled at Harvard in 2025–26?\nThe answer\n24.3K people\nHarvard counts distinct students as of October 15 each fall.",
+        "images": []
+      },
+      {
+        "prompt": "How many A380s were delivered to airlines?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow many A380s were delivered to airlines?\nThe answer\n251 aircraft\nThe final A380 went to Emirates in December 2021.",
+        "images": []
+      },
+      {
+        "prompt": "Which country had the highest share of electric new cars in 2025?",
+        "reveal": "Round 7·🔌 Electric CarsFinale\nWhich country had the highest share of electric new cars in 2025?\nTarget97 out of 100 new cars\nBest answer\nNorway\nDialed\n97 out of 100 new cars·Exact·100 points\nAlso close\nDenmark\nCold\n71 out of 100 new cars·27% under·54 points\nNepal\nCold\n68 out of 100 new cars·30% under·49 points\nIceland\nCold\n62 out of 100 new cars·36% under·41 points",
+        "images": []
+      }
+    ]
+  }
+}

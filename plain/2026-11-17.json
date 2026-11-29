@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 31,
+  "sourceDate": "2026-11-17",
+  "sourceUrl": "https://playplain.app/archive/31",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which country has sent the most people to space?",
+        "reveal": "Round 1·🚀 Space Travellers(Countries that have sent someone to space)\nWhich country has sent the most people to space?\nTarget379 people\nBest answer\nUnited States\nDialed\n379 people·Exact·100 points\nAlso close\nRussia\nMiss\n128 people·3× under·11 points\nChina\nMiss\n30 people·13× under·1 points\nJapan\nMiss\n14 people·27× under·0 points",
+        "images": []
+      },
+      {
+        "prompt": "How many elements are on the periodic table?",
+        "reveal": "Round 2·🪐 Planet & Space\nHow many elements are on the periodic table?\nThe answer\n118 elements\nOnly a handful of atoms of the heaviest one, oganesson, have ever been detected.",
+        "images": []
+      },
+      {
+        "prompt": "What is the median age of the world’s people, as of 2026?",
+        "reveal": "Round 3·🧬 Body & PeopleGolden Round ×2\nWhat is the median age of the world’s people, as of 2026?\nThe answer\n31 years\nThe median age is the age that splits a population into two equal halves.",
+        "images": []
+      },
+      {
+        "prompt": "How many Disney theme parks are there in the world, as of 2026?",
+        "reveal": "Round 4·🎲 Everyday Numbers\nHow many Disney theme parks are there in the world, as of 2026?\nThe answer\n12 parks\nDisneyland Abu Dhabi is planned as Disney's seventh resort but has no opening date.",
+        "images": []
+      },
+      {
+        "prompt": "How many McDonald’s restaurants were in the US at the end of 2025?",
+        "reveal": "Round 5·🎲 Everyday Numbers\nHow many McDonald’s restaurants were in the US at the end of 2025?\nThe answer\n13,706 restaurants\nAbout 95% of McDonald's US restaurants are franchised.",
+        "images": []
+      },
+      {
+        "prompt": "How many rides were taken on the New York City subway in 2025?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow many rides were taken on the New York City subway in 2025?\nThe answer\n1.28B rides\nIts busiest day of 2025 was December 11, with 4.65 million riders.",
+        "images": []
+      },
+      {
+        "prompt": "Which letter do the most English words start with?",
+        "reveal": "Round 7·🔠 First LettersFinale\nWhich letter do the most English words start with?\nTarget11 in every 100 dictionary words\nBest answer\nS\nDialed\n11 in every 100 dictionary words·Exact·100 points\nAlso close\nC\nWarm\n9.4 in every 100 dictionary words·15% under·73 points\nP\nCold\n7.7 in every 100 dictionary words·30% under·49 points\nD\nCold\n6.1 in every 100 dictionary words·45% under·31 points",
+        "images": []
+      }
+    ]
+  }
+}

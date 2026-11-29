@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 25,
+  "sourceDate": "2026-11-11",
+  "sourceUrl": "https://playplain.app/archive/25",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which planet has the most moons?",
+        "reveal": "Round 1·🪐 Moons\nWhich planet has the most moons?\nTarget293 moons\nBest answer\nSaturn\nDialed\n293 moons·Exact·100 points\nAlso close\nJupiter\nMiss\n115 moons·2.5× under·15 points\nUranus\nMiss\n29 moons·10× under·1 points\nNeptune\nMiss\n16 moons·18× under·0 points",
+        "images": []
+      },
+      {
+        "prompt": "How many days are in a typical US school year?",
+        "reveal": "Round 2·🎲 Everyday Numbers\nHow many days are in a typical US school year?\nThe answer\n180 days\nColorado requires as few as 160 days, Kansas as many as 186.",
+        "images": []
+      },
+      {
+        "prompt": "What’s the Rubik’s Cube world record, as of 2026?",
+        "reveal": "Round 3·🎲 Everyday NumbersGolden Round ×2\nWhat’s the Rubik’s Cube world record, as of 2026?\nThe answer\n2.5 seconds\nIt was set by Xuanyi Geng at the 2026 Guangzhou Grand Open.",
+        "images": []
+      },
+      {
+        "prompt": "How fast did Usain Bolt run his 200 m world record?",
+        "reveal": "Round 4·📏 Sport by Numbers\nHow fast did Usain Bolt run his 200 m world record?\nThe answer\n19 seconds\nHe set it at the 2009 World Championships in Berlin, a year after his Beijing 19.30.",
+        "images": []
+      },
+      {
+        "prompt": "How many medals were awarded at the Tokyo 2020 Olympics?",
+        "reveal": "Round 5·🏅 Olympics & World Cup\nHow many medals were awarded at the Tokyo 2020 Olympics?\nThe answer\n1,080 medals\nTokyo 2020 had 339 events and was held a year late, in 2021.",
+        "images": []
+      },
+      {
+        "prompt": "How many first moves does White have in chess?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow many first moves does White have in chess?\nThe answer\n20 moves\n16 of the moves are pawn moves (8 pawns, one or two squares each) and the other 4 are knight moves.",
+        "images": []
+      },
+      {
+        "prompt": "Which letter is used most in English?",
+        "reveal": "Round 7·🔤 LettersFinale\nWhich letter is used most in English?\nTarget127 in every 1,000 letters\nBest answer\nE\nDialed\n127 in every 1,000 letters·Exact·100 points\nAlso close\nT\nCold\n91 in every 1,000 letters·28% under·51 points\nA\nCold\n82 in every 1,000 letters·35% under·42 points\nO\nCold\n75 in every 1,000 letters·41% under·35 points",
+        "images": []
+      }
+    ]
+  }
+}

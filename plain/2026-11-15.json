@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 29,
+  "sourceDate": "2026-11-15",
+  "sourceUrl": "https://playplain.app/archive/29",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which language has the most Wikipedia articles?",
+        "reveal": "Round 1·📚 Wikipedia Languages(The 100 biggest Wikipedias)\nWhich language has the most Wikipedia articles?\nTarget7.26M articles\nBest answer\nEnglish\nDialed\n7.26M articles·Exact·100 points\nAlso close\nCebuano\nWarm\n6.12M articles·16% under·71 points\nGerman\nMiss\n3.16M articles·2.3× under·19 points\nFrench\nMiss\n2.79M articles·2.6× under·15 points",
+        "images": []
+      },
+      {
+        "prompt": "How many chromosomes are in a human body cell?",
+        "reveal": "Round 2·🫀 Body & MindGolden Round ×2\nHow many chromosomes are in a human body cell?\nThe answer\n46 chromosomes\nThey come in 23 pairs: one of each pair from your mother and one from your father.",
+        "images": []
+      },
+      {
+        "prompt": "In what year did the Berlin Wall fall?",
+        "reveal": "Round 3·📅 Guess the Year\nIn what year did the Berlin Wall fall?\nThe answer\n1989\nIt opened the same night an East German official told a live press conference that the new travel rules applied “immediately, without delay.”",
+        "images": []
+      },
+      {
+        "prompt": "How tall is the average man in the world?",
+        "reveal": "Round 4·🧬 Body & People\nHow tall is the average man in the world?\nThe answer\n171 cm\nWomen born in 1996 average 159.5 cm worldwide.",
+        "images": []
+      },
+      {
+        "prompt": "How many Instagram followers did Cristiano Ronaldo have in November 2026?",
+        "reveal": "Round 5·🎲 Everyday Numbers\nHow many Instagram followers did Cristiano Ronaldo have in November 2026?\nThe answer\n680M followers\nHe is the most-followed person on Instagram.",
+        "images": []
+      },
+      {
+        "prompt": "How many drinks from The Coca-Cola Company are served each day?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow many drinks from The Coca-Cola Company are served each day?\nThe answer\n2.2B drinks\nIn 1886, its first year, only about nine Coca-Cola drinks were served per day.",
+        "images": []
+      },
+      {
+        "prompt": "Which country uses the most electricity per person?",
+        "reveal": "Round 7·⚡ Electricity UseFinale\nWhich country uses the most electricity per person?\nTarget48,424 kWh per person\nBest answer\nIceland\nDialed\n48,424 kWh per person·Exact·100 points\nAlso close\nNorway\nCold\n24,866 kWh per person·49% under·26 points\nBahrain\nMiss\n23,919 kWh per person·2× under·24 points\nKuwait\nMiss\n18,744 kWh per person·2.6× under·15 points",
+        "images": []
+      }
+    ]
+  }
+}

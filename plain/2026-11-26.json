@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 40,
+  "sourceDate": "2026-11-26",
+  "sourceUrl": "https://playplain.app/archive/40",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year was the Statue of Liberty dedicated?",
+        "reveal": "Round 1·📅 Guess the Year\nIn what year was the Statue of Liberty dedicated?\nThe answer\n1886\nOn 28 October 1886, with New York’s first ticker-tape parade. Only two women were allowed on the island for the ceremony: Bartholdi’s wife and Ferdinand de Lesseps’s granddaughter.",
+        "images": []
+      },
+      {
+        "prompt": "How many points had LeBron James scored by the end of 2025–26, playoffs included?",
+        "reveal": "Round 2·📏 Sport by Numbers\nHow many points had LeBron James scored by the end of 2025–26, playoffs included?\nThe answer\n51,961 points\n43,440 in the regular season and 8,521 in the playoffs. In March 2025 he became the first player past 50,000, with a three against the Pelicans. In 2026 he left the Lakers for the 76ers.",
+        "images": []
+      },
+      {
+        "prompt": "How many Wordle puzzles have there been, counting today’s?",
+        "reveal": "Round 3·📚 Books & Words\nHow many Wordle puzzles have there been, counting today’s?\nThe answer\n1,987 puzzles\nToday’s is #1,986: the numbers started at #0, CIGAR, on 19 June 2021, months before Josh Wardle shared the game with everyone in October 2021.",
+        "images": []
+      },
+      {
+        "prompt": "In how many countries is English an official language, according to Wikipedia?",
+        "reveal": "Round 4·📚 Books & Words\nIn how many countries is English an official language, according to Wikipedia?\nThe answer\n57 countries\n53 make it official by law. In the UK, the US, Australia and Antigua and Barbuda it’s the main language of government without that status in law.",
+        "images": []
+      },
+      {
+        "prompt": "What is the highest air temperature ever officially recorded on Earth?",
+        "reveal": "Round 5·🪐 Planet & SpaceGolden Round ×2\nWhat is the highest air temperature ever officially recorded on Earth?\nThe answer\n57 °C\nMeasured at Furnace Creek in Death Valley, California, on 10 July 1913. A reading from Libya held the record for 90 years, until the WMO threw it out in 2012.",
+        "images": []
+      },
+      {
+        "prompt": "How many golf courses are there in the world?",
+        "reveal": "Round 6·📏 Sport by Numbers\nHow many golf courses are there in the world?\nThe answer\n38,081 golf courses\nThat’s the R&A’s latest count, from the end of 2020. The US has 16,156 of them, and Antarctica lost its only one that year.",
+        "images": []
+      },
+      {
+        "prompt": "Which planet is the 5th largest by mass?",
+        "reveal": "Round 7·🔭 Planet MassesFinale\nWhich planet is the 5th largest by mass?\nTarget1 × Earth’s mass\nBest answer\nEarth\nDialed\n1 × Earth’s mass·Exact·100 points\nAlso close\nVenus\nWarm\n0.8 × Earth’s mass·19% under·66 points\nMars\nMiss\n0.1 × Earth’s mass·9.3× under·1 points\nUranus\nMiss\n15 × Earth’s mass·15× over·0 points",
+        "images": []
+      }
+    ]
+  }
+}

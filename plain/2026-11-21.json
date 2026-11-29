@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 35,
+  "sourceDate": "2026-11-21",
+  "sourceUrl": "https://playplain.app/archive/35",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Name a country with a population closest to 40M people.",
+        "reveal": "Round 1·🌍 Country Population\nName a country with a population closest to 40M people.\nTarget40M people\nBest answer\nYemen\nClose\n39.4M people·1.5% under·97 points\nAlso close\nCanada\nClose\n39.3M people·1.8% under·97 points\nPoland\nClose\n38.8M people·3.1% under·94 points\nAfghanistan\nClose\n41.5M people·3.6% over·93 points",
+        "images": []
+      },
+      {
+        "prompt": "How many sites are on UNESCO’s World Heritage List after its 2026 session?",
+        "reveal": "Round 2·🗼 Landmarks by Numbers\nHow many sites are on UNESCO’s World Heritage List after its 2026 session?\nThe answer\n1,273 sites\nThe 2026 session in Busan, South Korea, added 25, among them the very first World Heritage Sites of Comoros, São Tomé and Príncipe and South Sudan.",
+        "images": []
+      },
+      {
+        "prompt": "On average, how many people in the world share the same birthday? (Today is my birthday!)",
+        "reveal": "Round 3·🧬 Body & People\nOn average, how many people in the world share the same birthday? (Today is my birthday!)\nThe answer\n22.7M people\nThat’s about 8.3 billion people (the UN’s estimate for mid-2026) divided by 365¼ days. Only about a quarter as many, some 5.7 million, share 29 February.",
+        "images": []
+      },
+      {
+        "prompt": "How many recognised sovereign countries are landlocked?",
+        "reveal": "Round 4·🪐 Planet & Space\nHow many recognised sovereign countries are landlocked?\nThe answer\n44 countries\nThe largest is Kazakhstan. Liechtenstein and Uzbekistan are even doubly landlocked: all their neighbours are landlocked too.",
+        "images": []
+      },
+      {
+        "prompt": "How old was Queen Elizabeth II when she died?",
+        "reveal": "Round 5·🎞️ Famous MomentsGolden Round ×2\nHow old was Queen Elizabeth II when she died?\nThe answer\n96 years\nBorn on 21 April 1926, she died at Balmoral on 8 September 2022. Her family called her “Lilibet”, from how she said her own name as a little girl.",
+        "images": []
+      },
+      {
+        "prompt": "How many Grammy Awards has Barack Obama (former US president) won?",
+        "reveal": "Round 6·🎞️ Famous Moments\nHow many Grammy Awards has Barack Obama (former US president) won?\nThe answer\n2 Grammys\nBoth for Best Spoken Word Album, for reading his own books: Dreams from My Father in 2006 and The Audacity of Hope in 2008.",
+        "images": []
+      },
+      {
+        "prompt": "Which country has the highest birth rate?",
+        "reveal": "Round 7·🍼 Birth RatesFinale\nWhich country has the highest birth rate?\nTarget46 births per 1,000 people\nBest answer\nCentral African Republic\nDialed\n46 births per 1,000 people·Exact·100 points\nAlso close\nChad\nClose\n43 births per 1,000 people·6.3% under·88 points\nSomalia\nClose\n42 births per 1,000 people·8.2% under·84 points\nNiger\nWarm\n41 births per 1,000 people·10% under·80 points",
+        "images": []
+      }
+    ]
+  }
+}

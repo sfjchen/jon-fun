@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 36,
+  "sourceDate": "2026-11-22",
+  "sourceUrl": "https://playplain.app/archive/36",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Name a country whose flag has closest to 5 stars.",
+        "reveal": "Round 1·🌟 Flag Stars\nName a country whose flag has closest to 5 stars.\nTarget5 stars\nBest answer\nChina\nDialed\n5 stars·Exact·100 points\nAlso close\nSingapore\nDialed\n5 stars·Exact·100 points\nHonduras\nDialed\n5 stars·Exact·100 points\nPapua New Guinea\nDialed\n5 stars·Exact·100 points",
+        "images": []
+      },
+      {
+        "prompt": "How many episodes do The Big Bang Theory and Young Sheldon have combined?",
+        "reveal": "Round 2·🎞️ Famous Moments\nHow many episodes do The Big Bang Theory and Young Sheldon have combined?\nThe answer\n420 episodes\n279 of The Big Bang Theory (2007–2019) and 141 of Young Sheldon (2017–2024), which Jim Parsons narrates as the grown-up Sheldon.",
+        "images": []
+      },
+      {
+        "prompt": "How many Formula 1 World Championships has Lewis Hamilton won?",
+        "reveal": "Round 3·📏 Sport by Numbers\nHow many Formula 1 World Championships has Lewis Hamilton won?\nThe answer\n7 titles\nIn 2008, then six more from 2014 to 2020, level with Michael Schumacher’s record. 2025, his first year at Ferrari, was the first season of his career without a podium.",
+        "images": []
+      },
+      {
+        "prompt": "In what year did the first scheduled airline in the US start flying?",
+        "reveal": "Round 4·📅 Guess the Year\nIn what year did the first scheduled airline in the US start flying?\nThe answer\n1914\nOn 1 January 1914 Tony Jannus flew one passenger from St. Petersburg to Tampa, Florida, in 23 minutes. The seat had been auctioned for $400.",
+        "images": []
+      },
+      {
+        "prompt": "How tall is the shortest living person, according to Guinness World Records?",
+        "reveal": "Round 5·🧬 Body & PeopleGolden Round ×2\nHow tall is the shortest living person, according to Guinness World Records?\nThe answer\n63 cm\nThat’s Jyoti Amge of India, measured on her 18th birthday in 2011, when she became old enough for the title. The shortest living man, Afshin Ghaderzadeh of Iran, is about 2.4 cm (an inch) taller.",
+        "images": []
+      },
+      {
+        "prompt": "How much did the most expensive handbag ever sold at auction go for? (Jane Birkin)",
+        "reveal": "Round 6·💰 What It Sold For\nHow much did the most expensive handbag ever sold at auction go for? (Jane Birkin)\nThe answer\n€8.583M\nSotheby’s Paris sold it on 10 July 2025, a record for a handbag at auction. Hermès made this prototype for her in 1985; she kept a nail clipper tied to its strap.",
+        "images": []
+      },
+      {
+        "prompt": "Name a social network launched closest to 2010.",
+        "reveal": "Round 7·📅 Social Network LaunchesFinale\nName a social network launched closest to 2010.\nTarget2010\nBest answer\nInstagram\nDialed\n2010·the exact year·100 points\nAlso close\nPinterest\nDialed\n2010·the exact year·100 points\nQuora\nDialed\n2010·the exact year·100 points\nViber\nDialed\n2010·the exact year·100 points",
+        "images": []
+      }
+    ]
+  }
+}

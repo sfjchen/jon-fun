@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 5,
+  "sourceDate": "2026-10-22",
+  "sourceUrl": "https://playplain.app/archive/5",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year did the first iPhone go on sale?",
+        "reveal": "Round 1·📅 Guess the Year\nIn what year did the first iPhone go on sale?\nThe answer\n2007\nIt went on sale at 6 p.m. on a Friday evening in the US, priced at $499 for the 4GB model.",
+        "images": []
+      },
+      {
+        "prompt": "How many rooms are in the White House’s main residence?",
+        "reveal": "Round 2·🗼 Landmarks by Numbers\nHow many rooms are in the White House’s main residence?\nThe answer\n132 rooms\nThe residence also has 35 bathrooms, 412 doors, 147 windows, 28 fireplaces and 6 levels.",
+        "images": []
+      },
+      {
+        "prompt": "Name a capital city about 7,500 km away from Tokyo.",
+        "reveal": "Round 3·📍 Distance from Tokyo\nName a capital city about 7,500 km away from Tokyo.\nTarget7,500 km\nBest answer\nApia\nDialed\n7,501 km·0.013% over·100 points\nAlso close\nMoscow\nDialed\n7,479 km·0.28% under·99 points\nBaku\nDialed\n7,528 km·0.37% over·99 points\nMalé\nClose\n7,596 km·1.3% over·97 points",
+        "images": []
+      },
+      {
+        "prompt": "How many searches did Google handle per day in 2025?",
+        "reveal": "Round 4·🎲 Everyday Numbers\nHow many searches did Google handle per day in 2025?\nThe answer\n13.7B searches\nGoogle said in 2025 that it handles more than 5 trillion searches a year: about 13.7 billion a day, or over 150,000 every second. In 2016 it was 2 trillion a year.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country with a population closest to 30M people.",
+        "reveal": "Round 5·🌍 Country PopulationGolden Round ×2\nName a country with a population closest to 30M people.\nTarget30M people\nBest answer\nNepal\nClose\n29.7M people·1.02% under·98 points\nAlso close\nIvory Coast\nClose\n31.2M people·3.9% over·93 points\nMadagascar\nClose\n31.2M people·4.0% over·92 points\nCameroon\nClose\n28.4M people·5.4% under·89 points",
+        "images": []
+      },
+      {
+        "prompt": "How much did the US pay Russia for Alaska?",
+        "reveal": "Round 6·💰 What It Sold For\nHow much did the US pay Russia for Alaska?\nThe answer\n$7.2M\nThat works out to about 2 cents an acre, and the cancelled Treasury cheque is kept at the US National Archives.",
+        "images": []
+      },
+      {
+        "prompt": "Name a US company that took in closest to $50B in a year.",
+        "reveal": "Round 7·🏢 America's Top 100(100 largest US companies by revenue)Finale\nName a US company that took in closest to $50B in a year.\nTarget$50B\nBest answer\nPlains All American\nDialed\n$50.07B·0.15% over·100 points\nAlso close\nLiberty Mutual\nDialed\n$50.43B·0.86% over·98 points\nNike\nClose\n$51.36B·2.7% over·95 points\nUSAA\nClose\n$48.56B·2.9% under·94 points",
+        "images": []
+      }
+    ]
+  }
+}

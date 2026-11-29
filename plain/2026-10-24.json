@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 7,
+  "sourceDate": "2026-10-24",
+  "sourceUrl": "https://playplain.app/archive/7",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How high is the men’s high jump world record, set in 1993?",
+        "reveal": "Round 1·📏 Sport by Numbers\nHow high is the men’s high jump world record, set in 1993?\nThe answer\n245 cm\nHe set it in Salamanca in July 1993, and more than 33 years later nobody has cleared 2.45 m again.",
+        "images": []
+      },
+      {
+        "prompt": "What was the price of the most expensive painting ever sold?",
+        "reveal": "Round 2·💰 What It Sold ForGolden Round ×2\nWhat was the price of the most expensive painting ever sold?\nThe answer\n$450.3M\nIn 1958, when it was thought to be by one of Leonardo’s followers, the same painting sold at auction for just £45.",
+        "images": []
+      },
+      {
+        "prompt": "How many member states did the UN have in October 2026?",
+        "reveal": "Round 3·🎲 Everyday Numbers\nHow many member states did the UN have in October 2026?\nThe answer\n193 member states\nThe newest, South Sudan, joined in July 2011, just five days after it became independent.",
+        "images": []
+      },
+      {
+        "prompt": "In what year was Coca-Cola first sold?",
+        "reveal": "Round 4·📅 Guess the Year\nIn what year was Coca-Cola first sold?\nThe answer\n1886\nIn its first year, Coca-Cola sold an average of only about nine drinks a day.",
+        "images": []
+      },
+      {
+        "prompt": "Name a capital city about 3h 25m away from New York by plane.",
+        "reveal": "Round 5·✈️ Flight Time from New York\nName a capital city about 3h 25m away from New York by plane.\nTarget3h 25m\nBest answer\nRoseau\nDialed\n3h 25m·0.098% over·100 points\nAlso close\nBelmopan\nClose\n3h 18m·3.5% under·93 points\nTegucigalpa\nClose\n3h 35m·4.8% over·91 points\nCastries\nClose\n3h 35m·4.9% over·91 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a language spoken natively by closest to 500M people.",
+        "reveal": "Round 6·👶 Mother Tongues(100 most-spoken languages)\nName a language spoken natively by closest to 500M people.\nTarget500M people\nBest answer\nSpanish\nClose\n487M people·2.6% under·95 points\nAlso close\nArabic\nWarm\n411M people·18% under·67 points\nEnglish\nWarm\n372M people·26% under·55 points\nMandarin Chinese\nCold\n988M people·98% over·26 points",
+        "images": []
+      },
+      {
+        "prompt": "Name a country with a population closest to 10M people.",
+        "reveal": "Round 7·🌍 Country PopulationFinale\nName a country with a population closest to 10M people.\nTarget10M people\nBest answer\nGreece\nClose\n10.2M people·2.4% over·95 points\nAlso close\nAzerbaijan\nClose\n10.3M people·3.2% over·94 points\nHungary\nClose\n9.69M people·3.1% under·94 points\nPapua New Guinea\nClose\n10.4M people·3.9% over·93 points",
+        "images": []
+      }
+    ]
+  }
+}

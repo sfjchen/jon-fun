@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 38,
+  "sourceDate": "2026-11-24",
+  "sourceUrl": "https://playplain.app/archive/38",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "What is the pH of pure water at 25 °C (77 °F)?",
+        "reveal": "Round 1·🪐 Planet & Space\nWhat is the pH of pure water at 25 °C (77 °F)?\nThe answer\n7 pH\nPure water is neutral, neither acidic nor basic. The Danish chemist Søren Sørensen introduced the pH scale in 1909, at the Carlsberg Laboratory.",
+        "images": []
+      },
+      {
+        "prompt": "In what year did Napoleon Bonaparte die?",
+        "reveal": "Round 2·📅 Guess the Year\nIn what year did Napoleon Bonaparte die?\nThe answer\n1821\nHe died on 5 May 1821 on the island of Saint Helena, aged 51. As a boy at military school, an examiner noted: “This boy would make an excellent sailor.”",
+        "images": []
+      },
+      {
+        "prompt": "How many nuclear power reactors were operating worldwide at the end of 2025?",
+        "reveal": "Round 3·🎲 Everyday Numbers\nHow many nuclear power reactors were operating worldwide at the end of 2025?\nThe answer\n413 reactors\nThat’s the IAEA’s count. Another 72 were under construction, and nuclear power supplied 8.4% of the world’s electricity in 2025.",
+        "images": []
+      },
+      {
+        "prompt": "How many Grand Slam singles titles did Roger Federer win?",
+        "reveal": "Round 4·📏 Sport by Numbers\nHow many Grand Slam singles titles did Roger Federer win?\nThe answer\n20 titles\nEight at Wimbledon, six at the Australian Open, five at the US Open and one at the French Open. As a boy he was a ball boy at the Swiss Indoors in his home town, Basel.",
+        "images": []
+      },
+      {
+        "prompt": "How old is Cristiano Ronaldo today?",
+        "reveal": "Round 5·🎞️ Famous MomentsGolden Round ×2\nHow old is Cristiano Ronaldo today?\nThe answer\n41 years\nBorn on 5 February 1985 in Funchal, Madeira, he is 41 on 24 November 2026. His father named him after Ronald Reagan, the US president he admired.",
+        "images": []
+      },
+      {
+        "prompt": "On average, about how many people died every minute worldwide in 2025?",
+        "reveal": "Round 6·🧬 Body & People\nOn average, about how many people died every minute worldwide in 2025?\nThe answer\n120 people\nThe UN estimates about 63.1 million deaths in 2025, roughly 173,000 a day: two every second.",
+        "images": []
+      },
+      {
+        "prompt": "Name a chess piece worth closest to 3 points.",
+        "reveal": "Round 7·♟️ Chess Piece ValuesFinale\nName a chess piece worth closest to 3 points.\nTarget3 points\nBest answer\nBishop\nDialed\n3 points·Exact·100 points\nAlso close\nKnight\nDialed\n3 points·Exact·100 points\nRook\nCold\n5 points·67% over·36 points\nQueen\nMiss\n9 points·3× over·11 points",
+        "images": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 6,
+  "sourceDate": "2026-10-23",
+  "sourceUrl": "https://playplain.app/archive/6",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How many people walked on the Moon during Apollo?",
+        "reveal": "Round 1·🎞️ Famous Moments\nHow many people walked on the Moon during Apollo?\nThe answer\n12 people\nThe last of them, Gene Cernan, stepped off the Moon on 14 December 1972, and as of 2026 no one has walked there since.",
+        "images": []
+      },
+      {
+        "prompt": "In what year was YouTube founded?",
+        "reveal": "Round 2·📅 Guess the YearGolden Round ×2\nIn what year was YouTube founded?\nThe answer\n2005\nIt started out as an idea for a video dating site, and its very first upload, “Me at the zoo”, is just 19 seconds long.",
+        "images": []
+      },
+      {
+        "prompt": "How many stickers are on a 3×3 Rubik’s Cube?",
+        "reveal": "Round 3·🎲 Everyday Numbers\nHow many stickers are on a 3×3 Rubik’s Cube?\nThe answer\n54 stickers\nIt can be scrambled into about 43 quintillion arrangements, yet every single one can be solved in 20 moves or fewer.",
+        "images": []
+      },
+      {
+        "prompt": "Name a capital city about 14h 45m away from London by plane.",
+        "reveal": "Round 4·✈️ Flight Time from London\nName a capital city about 14h 45m away from London by plane.\nTarget14h 45m\nBest answer\nPalikir\nDialed\n14h 40m·0.6% under·99 points\nAlso close\nDili\nDialed\n14h 38m·0.82% under·98 points\nMajuro\nClose\n14h 57m·1.3% over·97 points\nSouth Tarawa\nClose\n15h 40m·6.2% over·89 points",
+        "images": []
+      },
+      {
+        "prompt": "How long is the Great Wall of China, all sections counted?",
+        "reveal": "Round 5·🗼 Landmarks by Numbers\nHow long is the Great Wall of China, all sections counted?\nThe answer\n21,196 km\nThe famous Ming-dynasty wall accounts for only about 8,850 km of that total.",
+        "images": []
+      },
+      {
+        "prompt": "How many times does the ISS orbit the Earth per day?",
+        "reveal": "Round 6·🪐 Planet & Space\nHow many times does the ISS orbit the Earth per day?\nThe answer\n16 orbits\nThat means the astronauts on board see 16 sunrises and 16 sunsets every day.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country where a Big Mac costs closest to $3.",
+        "reveal": "Round 7·💱 Big Mac Index(Countries in The Economist's index)Finale\nName a country where a Big Mac costs closest to $3.\nTarget$3\nBest answer\nJapan\nClose\n$3.08·2.8% over·95 points\nAlso close\nVietnam\nClose\n$2.89·3.5% under·93 points\nEgypt\nClose\n$2.87·4.3% under·91 points\nHong Kong\nClose\n$3.25·8.4% over·85 points",
+        "images": []
+      }
+    ]
+  }
+}

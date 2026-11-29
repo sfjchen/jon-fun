@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 42,
+  "sourceDate": "2026-11-28",
+  "sourceUrl": "https://playplain.app/archive/42",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How many keys does a standard piano have?",
+        "reveal": "Round 1·🎲 Everyday Numbers\nHow many keys does a standard piano have?\nThe answer\n88 keys\nThat’s 52 white and 36 black. Some Bösendorfer grands have 97, with the extra low keys coloured black so pianists can tell them apart.",
+        "images": []
+      },
+      {
+        "prompt": "How tall is Tokyo Tower?",
+        "reveal": "Round 2·🗼 Landmarks by Numbers\nHow tall is Tokyo Tower?\nThe answer\n333 m\nIt was inspired by the Eiffel Tower and is painted white and international orange for air safety.",
+        "images": []
+      },
+      {
+        "prompt": "How many passengers fit on the world’s biggest cruise ship, Icon of the Seas?",
+        "reveal": "Round 3·🎲 Everyday Numbers\nHow many passengers fit on the world’s biggest cruise ship, Icon of the Seas?\nThe answer\n7,600 passengers\nThat's with every extra bed filled; two to a cabin it carries 5,610.",
+        "images": []
+      },
+      {
+        "prompt": "What is the most children one woman is recorded to have given birth to?",
+        "reveal": "Round 4·🧬 Body & PeopleGolden Round ×2\nWhat is the most children one woman is recorded to have given birth to?\nThe answer\n69 children\nGuinness lists a Russian peasant woman, Mrs Vassilyeva: 27 births, including 16 pairs of twins, 7 sets of triplets and 4 of quadruplets.",
+        "images": []
+      },
+      {
+        "prompt": "To the nearest hour, how long are all eight Harry Potter films combined?",
+        "reveal": "Round 5·📚 Books & Words\nTo the nearest hour, how long are all eight Harry Potter films combined?\nThe answer\n20 hours\nThat’s 1,179 minutes: Chamber of Secrets is the longest at 161, Deathly Hallows – Part 2 the shortest at 130.",
+        "images": []
+      },
+      {
+        "prompt": "What percentage of the world’s people live in Asia or Africa, in 2026?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nWhat percentage of the world’s people live in Asia or Africa, in 2026?\nThe answer\n77.7%\nAsia alone is home to about 58.6% of everyone, Africa to about 19.1% (UN estimates).",
+        "images": []
+      },
+      {
+        "prompt": "How many paying subscribers does Netflix have?",
+        "reveal": "Round 7·🎲 Everyday NumbersFinale\nHow many paying subscribers does Netflix have?\nThe answer\n325M paid memberships\nThat’s the last figure Netflix gave: it passed 325 million paid memberships at the end of 2025.",
+        "images": []
+      }
+    ]
+  }
+}

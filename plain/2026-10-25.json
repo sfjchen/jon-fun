@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 8,
+  "sourceDate": "2026-10-25",
+  "sourceUrl": "https://playplain.app/archive/8",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "What is the most Oscars won by a single film, as of 2026?",
+        "reveal": "Round 1·🎞️ Famous Moments\nWhat is the most Oscars won by a single film, as of 2026?\nThe answer\n11 Oscars\nThe Lord of the Rings: The Return of the King won in every one of the 11 categories it was nominated in.",
+        "images": []
+      },
+      {
+        "prompt": "Name an airport that handled closest to 70M passengers in 2025.",
+        "reveal": "Round 2·🛫 Busiest Airports(Airports with 8M+ passengers)Golden Round ×2\nName an airport that handled closest to 70M passengers in 2025.\nTarget70M passengers\nBest answer\nSingapore Changi\nDialed\n70M passengers·0.026% under·100 points\nAlso close\nBeijing Capital\nClose\n70.7M passengers·1.1% over·98 points\nAmsterdam Schiphol\nClose\n68.8M passengers·1.8% under·97 points\nMadrid–Barajas\nClose\n68.1M passengers·2.7% under·95 points",
+        "images": []
+      },
+      {
+        "prompt": "What percentage of people are left-handed?",
+        "reveal": "Round 3·🫀 Body & Mind\nWhat percentage of people are left-handed?\nThe answer\n10.6%\nEarlier, smaller studies had put the figure anywhere from under 3% to over 15%.",
+        "images": []
+      },
+      {
+        "prompt": "How high above Earth does the ISS orbit?",
+        "reveal": "Round 4·🪐 Planet & Space\nHow high above Earth does the ISS orbit?\nThe answer\n400 km\nTo stay up at that height it has to race along at about 28,800 km/h.",
+        "images": []
+      },
+      {
+        "prompt": "Name a city with a population closest to 5M people (city proper, not metro area).",
+        "reveal": "Round 5·🌃 Million-Plus Cities(Cities of 1M+ people)\nName a city with a population closest to 5M people (city proper, not metro area).\nTarget5M people\nBest answer\nHefei\nClose\n5.06M people·1.1% over·98 points\nAlso close\nDalian\nClose\n4.91M people·1.7% under·97 points\nShijiazhuang\nClose\n5.09M people·1.8% over·96 points\nAnkara\nClose\n5.19M people·3.7% over·93 points",
+        "images": []
+      },
+      {
+        "prompt": "What was the price of the most expensive car ever sold?",
+        "reveal": "Round 6·💰 What It Sold For\nWhat was the price of the most expensive car ever sold?\nThe answer\n€135M\nOnly two were ever built, and Mercedes kept the other one in its museum in Stuttgart.",
+        "images": []
+      },
+      {
+        "prompt": "In what year was the first email sent?",
+        "reveal": "Round 7·📅 Guess the YearFinale\nIn what year was the first email sent?\nThe answer\n1971\nTomlinson picked the @ sign to separate the user from the computer, and later said the test messages were so forgettable that he forgot them.",
+        "images": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 13,
+  "sourceDate": "2026-10-30",
+  "sourceUrl": "https://playplain.app/archive/13",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "What is the most natively spoken language? It has about 988M people.",
+        "reveal": "Round 1·👶 Mother Tongues(100 most-spoken languages)\nWhat is the most natively spoken language? It has about 988M people.\nTarget988M people\nBest answer\nMandarin Chinese\nDialed\n988M people·Exact·100 points\nAlso close\nSpanish\nMiss\n487M people·2× under·24 points\nArabic\nMiss\n411M people·2.4× under·17 points\nEnglish\nMiss\n372M people·2.7× under·14 points",
+        "images": []
+      },
+      {
+        "prompt": "How long does a pet cat live on average?",
+        "reveal": "Round 2·🎲 Everyday Numbers\nHow long does a pet cat live on average?\nThe answer\n12 years\nA 2024 study of nearly 8,000 UK cats found an average of 11.7 years, with females living about 1.3 years longer than males.",
+        "images": []
+      },
+      {
+        "prompt": "In what year was Netflix founded?",
+        "reveal": "Round 3·📅 Guess the Year\nIn what year was Netflix founded?\nThe answer\n1997\nIt began as a DVD-by-mail rental service: Reed Hastings and Marc Randolph incorporated it in August 1997, months before its website went live in 1998.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country that won about 15 gold medals at Paris 2024.",
+        "reveal": "Round 4·🥇 Paris 2024 GoldsGolden Round ×2\nName a country that won about 15 gold medals at Paris 2024.\nTarget15 gold medals\nBest answer\nNetherlands\nDialed\n15 gold medals·Exact·100 points\nAlso close\nFrance\nClose\n16 gold medals·6.7% over·88 points\nUnited Kingdom\nClose\n14 gold medals·6.7% under·87 points\nSouth Korea\nWarm\n13 gold medals·13% under·75 points",
+        "images": []
+      },
+      {
+        "prompt": "How many people use a mobile phone, as of 2025?",
+        "reveal": "Round 5·🎲 Everyday Numbers\nHow many people use a mobile phone, as of 2025?\nThe answer\n5.8B people\nThat’s about 7 in 10 people on Earth. GSMA counts each person once, however many SIM cards they have.",
+        "images": []
+      },
+      {
+        "prompt": "What is the most passengers Airbus says an A380 can carry?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nWhat is the most passengers Airbus says an A380 can carry?\nThe answer\n853 passengers\nIn a 2006 evacuation test, 853 passengers and 20 crew got out of the darkened A380 in 78 seconds, inside the 90 seconds required.",
+        "images": []
+      },
+      {
+        "prompt": "Name a human organ that weighs about 1.5 kg.",
+        "reveal": "Round 7·🫀 Organ WeightFinale\nName a human organ that weighs about 1.5 kg.\nTarget1.5 kg\nBest answer\nLiver\nDialed\n1.5 kg·Exact·100 points\nAlso close\nBrain\nWarm\n1.4 kg·10% under·81 points\nLungs\nCold\n1 kg·33% under·44 points\nSkin\nMiss\n3.5 kg·2.3× over·18 points",
+        "images": []
+      }
+    ]
+  }
+}

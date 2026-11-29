@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 23,
+  "sourceDate": "2026-11-09",
+  "sourceUrl": "https://playplain.app/archive/23",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which country has the longest official name?",
+        "reveal": "Round 1·📜 Official Names\nWhich country has the longest official name?\nTarget45 letters\nBest answer\nUnited Kingdom\nDialed\n45 letters·Exact·100 points\nAlso close\nSão Tomé and Príncipe\nWarm\n38 letters·16% under·71 points\nSri Lanka\nWarm\n37 letters·18% under·68 points\nEthiopia\nWarm\n35 letters·22% under·60 points",
+        "images": []
+      },
+      {
+        "prompt": "How many countries have won the men’s World Cup?",
+        "reveal": "Round 2·🏅 Olympics & World Cup\nHow many countries have won the men’s World Cup?\nThe answer\n8 countries\nBrazil has won it five times, more than any other country.",
+        "images": []
+      },
+      {
+        "prompt": "How many official time zones does China have?",
+        "reveal": "Round 3·🪐 Planet & Space\nHow many official time zones does China have?\nThe answer\n1 time zone\nGeographically China spans five time zones, but all of it officially follows Beijing Time.",
+        "images": []
+      },
+      {
+        "prompt": "How tall is Big Ben’s tower?",
+        "reveal": "Round 4·🗼 Landmarks by NumbersGolden Round ×2\nHow tall is Big Ben’s tower?\nThe answer\n96 m\nThe Great Bell cracked in 1859 and was turned an eighth of a turn so the hammer strikes a new spot.",
+        "images": []
+      },
+      {
+        "prompt": "How many people speak English worldwide, as of 2026?",
+        "reveal": "Round 5·📚 Books & Words\nHow many people speak English worldwide, as of 2026?\nThe answer\n1.49B people\nOnly about 372 million of them speak it as a first language.",
+        "images": []
+      },
+      {
+        "prompt": "How heavy is the heaviest watermelon ever grown?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow heavy is the heaviest watermelon ever grown?\nThe answer\n159 kg\nThe record fruit was a ‘Carolina Cross’ grown in Tennessee.",
+        "images": []
+      },
+      {
+        "prompt": "Which capital city has the most skyscrapers (150 m or taller)?",
+        "reveal": "Round 7·🏙️ Skyscraper Capitals(The capitals among the 62 cities with the most skyscrapers)Finale\nWhich capital city has the most skyscrapers (150 m or taller)?\nTarget204 skyscrapers\nBest answer\nBangkok\nDialed\n204 skyscrapers·Exact·100 points\nAlso close\nKuala Lumpur\nClose\n201 skyscrapers·1.5% under·97 points\nTokyo\nClose\n200 skyscrapers·2.0% under·96 points\nSingapore\nCold\n140 skyscrapers·31% under·47 points",
+        "images": []
+      }
+    ]
+  }
+}

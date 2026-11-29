@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 26,
+  "sourceDate": "2026-11-12",
+  "sourceUrl": "https://playplain.app/archive/26",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which country has the longest coastline?",
+        "reveal": "Round 1·🏖️ Coastline(Countries with a coast)\nWhich country has the longest coastline?\nTarget202,080 km\nBest answer\nCanada\nDialed\n202,080 km·Exact·100 points\nAlso close\nNorway\nMiss\n83,281 km·2.4× under·17 points\nIndonesia\nMiss\n54,716 km·3.7× under·7 points\nRussia\nMiss\n37,653 km·5.4× under·3 points",
+        "images": []
+      },
+      {
+        "prompt": "How many dots are on a standard die in total?",
+        "reveal": "Round 2·🎲 Everyday Numbers\nHow many dots are on a standard die in total?\nThe answer\n21 dots\nOpposite faces of a standard die always add up to seven.",
+        "images": []
+      },
+      {
+        "prompt": "How many mountains in the world are higher than 8,000 m?",
+        "reveal": "Round 3·🪐 Planet & SpaceGolden Round ×2\nHow many mountains in the world are higher than 8,000 m?\nThe answer\n14 mountains\nAll of them lie in the Himalaya and Karakoram ranges in Asia.",
+        "images": []
+      },
+      {
+        "prompt": "How long is the largest foot of any living person?",
+        "reveal": "Round 4·🧬 Body & People\nHow long is the largest foot of any living person?\nThe answer\n41 cm\nJeison Rodriguez Hernandez is 220 cm tall and wore sandals made from old tyres before getting custom shoes.",
+        "images": []
+      },
+      {
+        "prompt": "How many monthly Spotify listeners did Drake have in November 2026?",
+        "reveal": "Round 5·🎲 Everyday Numbers\nHow many monthly Spotify listeners did Drake have in November 2026?\nThe answer\n93.9M listeners\nHe ranks 7th among Spotify artists by monthly listeners on kworb's list.",
+        "images": []
+      },
+      {
+        "prompt": "In 2015, what share of people used safely managed drinking water?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nIn 2015, what share of people used safely managed drinking water?\nThe answer\n71%\nOne third of those people lived in rural areas.",
+        "images": []
+      },
+      {
+        "prompt": "Which airline flies to the most countries?",
+        "reveal": "Round 7·✈️ Airline Reach(Airlines that fly to more than 30 countries)Finale\nWhich airline flies to the most countries?\nTarget130 countries\nBest answer\nTurkish Airlines\nDialed\n130 countries·Exact·100 points\nAlso close\nAir France\nCold\n94 countries·28% under·52 points\nQatar Airways\nCold\n92 countries·29% under·50 points\nEthiopian Airlines\nCold\n87 countries·33% under·45 points",
+        "images": []
+      }
+    ]
+  }
+}

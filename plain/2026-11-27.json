@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 41,
+  "sourceDate": "2026-11-27",
+  "sourceUrl": "https://playplain.app/archive/41",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "What is the average score on an IQ test?",
+        "reveal": "Round 1·🫀 Body & Mind\nWhat is the average score on an IQ test?\nThe answer\n100 points\nRaw scores rose about 3 points a decade through the 20th century (the Flynn effect), so tests are re-normed to keep the average at 100.",
+        "images": []
+      },
+      {
+        "prompt": "How long is the men’s marathon world record?",
+        "reveal": "Round 2·📏 Sport by Numbers\nHow long is the men’s marathon world record?\nThe answer\n120 minutes\nSabastian Sawe ran 1:59:30 in London in April 2026, the first sub-two-hour marathon in a record race; Yomif Kejelcha was second in 1:59:41 on his debut.",
+        "images": []
+      },
+      {
+        "prompt": "At least how many hours a night should a 10-year-old sleep?",
+        "reveal": "Round 3·🧬 Body & People\nAt least how many hours a night should a 10-year-old sleep?\nThe answer\n9 hours\nSleep experts recommend 9 to 12 hours for children aged 6 to 12.",
+        "images": []
+      },
+      {
+        "prompt": "How much did the cheapest first iPhone cost in the US in 2007?",
+        "reveal": "Round 4·💰 What It Sold ForGolden Round ×2\nHow much did the cheapest first iPhone cost in the US in 2007?\nThe answer\n$499\nThree months later Apple cut the 8 GB model from $599 to $399 and dropped the 4 GB one; after complaints, early buyers got a $100 store credit.",
+        "images": []
+      },
+      {
+        "prompt": "How many buses are in London’s bus fleet?",
+        "reveal": "Round 5·🎲 Everyday Numbers\nHow many buses are in London’s bus fleet?\nThe answer\n8,797 buses\nTfL’s 2025 audit counted 1,951 electric buses, 20 hydrogen buses and 3,776 hybrids among them.",
+        "images": []
+      },
+      {
+        "prompt": "How many runners finished the 2025 New York City Marathon?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow many runners finished the 2025 New York City Marathon?\nThe answer\n59,226 runners\nIt was the biggest marathon ever run, and Benson Kipruto won it by three hundredths of a second, the closest finish in the race’s history.",
+        "images": []
+      },
+      {
+        "prompt": "Which country shares the longest land border with France and its territories?",
+        "reveal": "Round 7·🇫🇷 Borders with FranceFinale\nWhich country shares the longest land border with France and its territories?\nTarget673 km\nBest answer\nBrazil\nDialed\n673 km·Exact·100 points\nAlso close\nSpain\nClose\n623 km·7.4% under·86 points\nBelgium\nClose\n620 km·7.9% under·85 points\nSwitzerland\nWarm\n573 km·15% under·72 points",
+        "images": []
+      }
+    ]
+  }
+}
