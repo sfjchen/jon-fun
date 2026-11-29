@@ -1,0 +1,29 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "travle",
+  "editionId": 1,
+  "sourceDate": "2000-01-01",
+  "sourceUrl": "https://travle.earth/",
+  "payload": {
+    "start": "LIE",
+    "target": "PRX",
+    "distance": 4,
+    "adjacency": {
+      "ABB": ["FXX"],
+      "LIE#1": ["CHE#1", "AUT#1"],
+      "CHE#1": ["LIE#1", "FXX#1", "DEU#1", "ITA#1", "AUT#1"],
+      "FXX#1": ["CHE#1", "ESP#1", "DEU#1", "ITA#1"],
+      "ESP#1": ["FXX#1", "PRX#1"],
+      "PRX#1": ["ESP#1"],
+      "AUT#1": ["LIE#1", "CHE#1", "DEU#1", "ITA#1"],
+      "DEU#1": ["CHE#1", "AUT#1", "FXX#1", "POL#1"],
+      "ITA#1": ["CHE#1", "AUT#1", "FXX#1"],
+      "POL#1": ["DEU#1", "UKR#1"],
+      "UKR#1": ["POL#1", "ROU#1"],
+      "ROU#1": ["UKR#1", "BGR#1"],
+      "BGR#1": ["ROU#1"],
+      "BRA#1": ["ARG#1"],
+      "ARG#1": ["BRA#1"]
+    }
+  }
+}

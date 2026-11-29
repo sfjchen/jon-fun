@@ -94,6 +94,36 @@ export const fermiEdition = z.looseObject({
 })
 export type FermiEdition = z.infer<typeof fermiEdition>
 
+export const worldleEdition = z.looseObject({
+  countryCode: z.string().regex(/^[A-Z]{2}$/),
+})
+export type WorldleEdition = z.infer<typeof worldleEdition>
+
+export const travleEdition = z.looseObject({
+  start: z.string().regex(/^[A-Z0-9]{3}$/),
+  target: z.string().regex(/^[A-Z0-9]{3}$/),
+  distance: z.number().int().min(2),
+  adjacency: z.record(z.string().min(1), z.array(z.string().min(1))),
+})
+export type TravleEdition = z.infer<typeof travleEdition>
+
+const maptapCity = z.looseObject({
+  id: text,
+  name: text,
+  lat: z.number().finite().min(-90).max(90),
+  lng: z.number().finite().min(-180).max(180),
+})
+export const maptapEdition = z
+  .looseObject({
+    cities: z.array(maptapCity).min(5),
+    readOrder: z.array(text).length(5),
+  })
+  .refine(
+    (data) => new Set(data.readOrder).size === 5 && data.readOrder.every((id) => data.cities.some((c) => c.id === id)),
+    { message: 'MapTap readOrder must name 5 distinct cities' },
+  )
+export type MapTapEdition = z.infer<typeof maptapEdition>
+
 const chainleAnswer = z.looseObject({ word: text, points: z.number().int().min(0).max(1000) })
 const chainleEdition = z.looseObject({
   date: day,
@@ -137,6 +167,9 @@ export function validatePublisherEdition(game: PublisherGame, sourceDate: string
   if (game === 'kabloom') validateKabloom(payload)
   if (game === 'famous') famousEdition.parse(payload)
   if (game === 'fermi') fermiEdition.parse(payload)
+  if (game === 'worldle') worldleEdition.parse(payload)
+  if (game === 'travle') travleEdition.parse(payload)
+  if (game === 'maptap') maptapEdition.parse(payload)
   if (game === 'headcount') {
     const party = headcountEdition.parse(payload.party ?? payload)
     if (party.date !== sourceDate || String(party.number) !== String(result.editionId)) {

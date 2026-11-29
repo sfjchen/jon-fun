@@ -19,9 +19,15 @@ import { roomPoints } from '../headcount'
 import { replayKabloom } from '../kabloom'
 import { FAMOUS_ROUNDS, replayFamous } from '../famous'
 import { FERMI_ROUNDS, replayFermi } from '../fermi'
+import { WORLDLE_MAX_GUESSES, replayWorldle } from '../worldle'
+import { replayTravle } from '../travle'
+import { MAPTAP_ROUNDS, replayMapTap } from '../maptap'
 import { kabloomForDay } from './kabloom'
 import { famousForDay } from './famous'
 import { fermiForDay } from './fermi'
+import { worldleForDay } from './worldle'
+import { travleForDay } from './travle'
+import { maptapForDay } from './maptap'
 import { headcountForDay } from './headcount'
 import { chainleJudge } from './chainle'
 import { publisherOrbsForDay } from './publisher-orbs'
@@ -228,3 +234,74 @@ export const VERIFIERS: Record<GameId, Verifier> = {
         }
   }),
 }
+
+/** Verifies Worldle guesses against the archived daily territory; registered into VERIFIERS when the game ships. */
+export const worldleVerifier = verifier(
+  z
+    .array(z.string().regex(/^[A-Z]{2}$/))
+    .min(1)
+    .max(WORLDLE_MAX_GUESSES),
+  async (day, guesses) => {
+    const sheet = await worldleForDay(day)
+    const result = replayWorldle(sheet.countryCode, guesses)
+    return typeof result === 'string'
+      ? result
+      : {
+          score: result.score,
+          stats: {
+            n: guesses.length,
+            max: WORLDLE_MAX_GUESSES,
+            solved: result.solved,
+            sourceDate: sheet.date,
+            puzzleId: String(sheet.editionId),
+          },
+        }
+  },
+)
+
+/** Verifies Travle guesses against the archived daily route; registered into VERIFIERS when the game ships. */
+export const travleVerifier = verifier(
+  z
+    .array(z.string().regex(/^[A-Z0-9]{3}$/))
+    .min(1)
+    .max(30),
+  async (day, guesses) => {
+    const sheet = await travleForDay(day)
+    const result = replayTravle(sheet, guesses)
+    return typeof result === 'string'
+      ? result
+      : {
+          score: result.score,
+          stats: {
+            n: guesses.length,
+            max: sheet.maxGuesses,
+            solved: result.solved,
+            sourceDate: sheet.date,
+            puzzleId: String(sheet.editionId),
+          },
+        }
+  },
+)
+
+/** Verifies MapTap coordinate taps against the archived daily cities; registered into VERIFIERS when the game ships. */
+export const maptapVerifier = verifier(
+  z
+    .array(z.object({ lat: z.number().finite().min(-90).max(90), lng: z.number().finite().min(-180).max(180) }))
+    .length(MAPTAP_ROUNDS),
+  async (day, taps) => {
+    const sheet = await maptapForDay(day)
+    const result = replayMapTap(sheet, taps)
+    return typeof result === 'string'
+      ? result
+      : {
+          score: result.score,
+          stats: {
+            n: MAPTAP_ROUNDS,
+            max: MAPTAP_ROUNDS * 100,
+            solved: result.rounds.every((round) => round.distanceKm === 0),
+            sourceDate: sheet.date,
+            puzzleId: String(sheet.editionId),
+          },
+        }
+  },
+)

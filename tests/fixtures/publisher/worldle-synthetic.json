@@ -1,0 +1,10 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "synthetic-worldle",
+  "sourceDate": "2000-01-01",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2000/2000-01-01.json",
+  "payload": {
+    "countryCode": "BE"
+  }
+}

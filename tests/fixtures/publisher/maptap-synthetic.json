@@ -1,0 +1,55 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 1,
+  "sourceDate": "2000-01-01",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/January1.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2000-01-01-second",
+        "title": "Second Stop",
+        "name": "Paris, France",
+        "showTriviaPicture": "./assets/January1/paris.jpeg",
+        "lat": 48.8566,
+        "lng": 2.3522
+      },
+      {
+        "id": "2000-01-01-first",
+        "title": "First Stop",
+        "name": "London, United Kingdom",
+        "showTriviaPicture": "./assets/January1/london.jpeg",
+        "lat": 51.5072,
+        "lng": -0.1276
+      },
+      {
+        "id": "2000-01-01-third",
+        "title": "Third Stop",
+        "name": "Tokyo, Japan",
+        "lat": 35.6762,
+        "lng": 139.6503
+      },
+      {
+        "id": "2000-01-01-fourth",
+        "title": "Fourth Stop",
+        "name": "Cairo, Egypt",
+        "lat": 30.0444,
+        "lng": 31.2357
+      },
+      {
+        "id": "2000-01-01-fifth",
+        "title": "Fifth Stop",
+        "name": "Lima, Peru",
+        "lat": -12.0464,
+        "lng": -77.0428
+      }
+    ],
+    "readOrder": [
+      "2000-01-01-first",
+      "2000-01-01-second",
+      "2000-01-01-third",
+      "2000-01-01-fourth",
+      "2000-01-01-fifth"
+    ]
+  }
+}
