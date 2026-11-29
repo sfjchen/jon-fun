@@ -9,7 +9,7 @@
  * judging change). Chainle scores on its server, so the snapshot holds its points for fixed guesses. Krillion has
  * its own probes in `krillion-probes.mts`.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import path from 'node:path'
 
@@ -35,13 +35,13 @@ for (const guess of ['ring', 'gate', 'boxer', 'wire', 'banana']) {
 }
 mkdirSync(DIR, { recursive: true })
 const day = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' })
+// Compares with the newest snapshot, today's included, so a second run on 1 day still reports a change.
 const before = readdirSync(DIR)
-  .filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f) && f < `${day}.json`)
+  .filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f) && f <= `${day}.json`)
   .sort()
   .at(-1)
+const old: Record<string, string> = before ? JSON.parse(readFileSync(path.join(DIR, before), 'utf8')) : {}
 writeFileSync(path.join(DIR, `${day}.json`), JSON.stringify(snap, null, 1))
-const old: Record<string, string> =
-  before && existsSync(path.join(DIR, before)) ? JSON.parse(readFileSync(path.join(DIR, before), 'utf8')) : {}
 const changed = Object.keys(snap).filter((k) => before && old[k] !== snap[k])
 for (const k of changed) console.log(`CHANGED ${k}\n  was ${old[k]}\n  now ${snap[k]}`)
 if (!changed.length) console.log(before ? `no change since ${before.slice(0, 10)}` : `first snapshot saved for ${day}`)
