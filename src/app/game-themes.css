@@ -11,6 +11,7 @@
   --g-kabloom: #b91c1c;
   --g-headcount: #b45309;
   --g-chainle: #7c3aed;
+  --g-famous: #0284c7;
   --g-geo: #15803d;
   --game-color: #111318;
   --ink-bg: #fff;
@@ -101,6 +102,26 @@
 }
 [data-game-theme='chainle'] {
   --game-color: var(--g-chainle);
+}
+[data-game-theme='famous'] {
+  --game-color: var(--g-famous);
+}
+/* Who's More Famous?: draws the hidden second trend curve on reveal. */
+.famous-curve-reveal {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: famous-draw 550ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes famous-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .famous-curve-reveal {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }
 [data-game-theme='geo'] {
   --game-color: var(--g-geo);

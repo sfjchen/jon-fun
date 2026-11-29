@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { famousForDay } from '../src/lib/daily/famous'
 import { VERIFIERS } from '../src/lib/daily/verify'
-import { replayFamous } from '../src/lib/famous'
+import { famousRunKey, famousShareText, famousTrendPath, famousWinner, replayFamous } from '../src/lib/famous'
 import { famousEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import synthetic from './fixtures/publisher/famous-synthetic.json'
 
@@ -46,4 +46,18 @@ test('Famous verifier scores only the requested archived sheet', async (t) => {
   await assert.rejects(famousForDay('2000-01-02'), /different edition/)
   archive.mock.mockImplementation(async () => new Response(null, { status: 404 }))
   await assert.rejects(famousForDay('2000-01-02'), /No Who’s More Famous\? edition/)
+})
+
+test('Famous helpers format keys, share text and trend paths', () => {
+  assert.equal(famousRunKey('2026-10-01'), 'famous:v1:2026-10-01:2026-10-01')
+  assert.equal(famousWinner(puzzle.chain[0]!, puzzle.chain[1]!).id, 'copper')
+  assert.equal(
+    famousShareText({ ...puzzle, date: synthetic.sourceDate, editionId: synthetic.editionId }, [
+      ...winners.slice(0, 3),
+      ...misses.slice(3),
+    ]),
+    `Who’s More Famous? #${synthetic.editionId} · ${synthetic.sourceDate}\n🟩🟩🟩🟥🟥\n3/5 · sfjc.dev/games/famous`,
+  )
+  const path = famousTrendPath([0, 5, 10], 10, 120, 60, 10)
+  assert.equal(path, 'M10.0,50.0 L60.0,30.0 L110.0,10.0')
 })

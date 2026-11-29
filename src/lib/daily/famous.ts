@@ -16,3 +16,5 @@ export async function famousForDay(day: string) {
   })
   return { date: edition.sourceDate, editionId: edition.editionId, ...famousEdition.parse(edition.payload) }
 }
+
+export type FamousPuzzle = Awaited<ReturnType<typeof famousForDay>>
