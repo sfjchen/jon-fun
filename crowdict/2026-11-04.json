@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 21,
+  "sourceDate": "2026-11-04",
+  "sourceUrl": "https://crowdict.com/archive/21",
+  "payload": {
+    "prompts": [
+      {
+        "id": "city-in-mexico",
+        "text": "Name a city in Mexico"
+      },
+      {
+        "id": "baking-ingredient",
+        "text": "Name an ingredient used in baking"
+      },
+      {
+        "id": "whale-kind",
+        "text": "Name a kind of whale"
+      },
+      {
+        "id": "capital-starting-b",
+        "text": "Name a national capital whose English name begins with B"
+      },
+      {
+        "id": "chemical-element",
+        "text": "Name a chemical element"
+      },
+      {
+        "id": "game-of-thrones-character",
+        "text": "Name a character from Game of Thrones"
+      },
+      {
+        "id": "famous-sandwich",
+        "text": "Name a well-known kind of sandwich"
+      },
+      {
+        "id": "nobel-literature-laureate",
+        "text": "Name a winner of the Nobel Prize in Literature"
+      },
+      {
+        "id": "pro-wrestler",
+        "text": "Name a professional wrestler"
+      },
+      {
+        "id": "kanye-west-album",
+        "text": "Name an album released by Kanye West or Ye"
+      }
+    ]
+  }
+}

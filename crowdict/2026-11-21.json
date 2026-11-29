@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 38,
+  "sourceDate": "2026-11-21",
+  "sourceUrl": "https://crowdict.com/archive/38",
+  "payload": {
+    "prompts": [
+      {
+        "id": "potato-dish",
+        "text": "Name a dish made with potatoes"
+      },
+      {
+        "id": "water-sport",
+        "text": "Name a water sport"
+      },
+      {
+        "id": "wonder-of-the-world",
+        "text": "Name one of the Seven Wonders of the World, ancient or new"
+      },
+      {
+        "id": "thanksgiving-food",
+        "text": "Name a food commonly served at Thanksgiving"
+      },
+      {
+        "id": "combat-sport",
+        "text": "Name a combat sport or martial art"
+      },
+      {
+        "id": "twenty-one-pilots-song",
+        "text": "Name a song by Twenty One Pilots"
+      },
+      {
+        "id": "stationery-item",
+        "text": "Name a piece of stationery or an office supply"
+      },
+      {
+        "id": "fide-grandmaster",
+        "text": "Name a chess player awarded the FIDE Grandmaster title"
+      },
+      {
+        "id": "catholic-saint",
+        "text": "Name a Catholic saint"
+      },
+      {
+        "id": "movie",
+        "text": "Name a movie"
+      }
+    ]
+  }
+}

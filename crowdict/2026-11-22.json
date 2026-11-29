@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 39,
+  "sourceDate": "2026-11-22",
+  "sourceUrl": "https://crowdict.com/archive/39",
+  "payload": {
+    "prompts": [
+      {
+        "id": "revolution",
+        "text": "Name a revolution from history"
+      },
+      {
+        "id": "cooking-oil",
+        "text": "Name a cooking oil"
+      },
+      {
+        "id": "childhood-infectious-disease",
+        "text": "Name a contagious disease commonly associated with childhood"
+      },
+      {
+        "id": "batman-villain",
+        "text": "Name a villain associated with Batman"
+      },
+      {
+        "id": "tennis-shot",
+        "text": "Name a type of tennis shot or stroke"
+      },
+      {
+        "id": "assassins-creed-game",
+        "text": "Name an Assassin's Creed game"
+      },
+      {
+        "id": "beer-brand",
+        "text": "Name a brand of beer"
+      },
+      {
+        "id": "horror-video-game",
+        "text": "Name a horror video game"
+      },
+      {
+        "id": "object-people-collect",
+        "text": "Name a thing people collect"
+      },
+      {
+        "id": "laufey-song",
+        "text": "Name a song by Laufey"
+      }
+    ]
+  }
+}

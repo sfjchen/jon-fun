@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 28,
+  "sourceDate": "2026-11-11",
+  "sourceUrl": "https://crowdict.com/archive/28",
+  "payload": {
+    "prompts": [
+      {
+        "id": "laboratory-equipment",
+        "text": "Name a piece of laboratory equipment"
+      },
+      {
+        "id": "us-founding-father",
+        "text": "Name a US founding father"
+      },
+      {
+        "id": "geo-region-south-america",
+        "text": "Name a UN member country in South America, according to UN statistical regions"
+      },
+      {
+        "id": "radioactive-element",
+        "text": "Name a radioactive element"
+      },
+      {
+        "id": "geo-border-rus",
+        "text": "Name a country that shares a land border with Russia"
+      },
+      {
+        "id": "shawn-levy-film",
+        "text": "Name a feature film directed by Shawn Levy"
+      },
+      {
+        "id": "mammal-kind",
+        "text": "Name a mammal"
+      },
+      {
+        "id": "food-named-after-person",
+        "text": "Name a food or dish named after a person"
+      },
+      {
+        "id": "famous-athlete",
+        "text": "Name a well-known athlete"
+      },
+      {
+        "id": "roman-emperor",
+        "text": "Name a Roman emperor who ruled before AD 476"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 7,
+  "sourceDate": "2026-10-21",
+  "sourceUrl": "https://crowdict.com/archive/7",
+  "payload": {
+    "prompts": [
+      {
+        "id": "famous-bridge",
+        "text": "Name a famous bridge"
+      },
+      {
+        "id": "reef-fish",
+        "text": "Name a fish that lives on coral reefs"
+      },
+      {
+        "id": "string-instrument",
+        "text": "Name a stringed instrument"
+      },
+      {
+        "id": "tarantino-film",
+        "text": "Name a film directed by Quentin Tarantino"
+      },
+      {
+        "id": "german-city",
+        "text": "Name a city in Germany"
+      },
+      {
+        "id": "hbo-series",
+        "text": "Name an HBO original series"
+      },
+      {
+        "id": "ball-sport",
+        "text": "Name a sport played with a ball"
+      },
+      {
+        "id": "unit-named-after-person",
+        "text": "Name a unit of measurement named after a person"
+      },
+      {
+        "id": "car-brand",
+        "text": "Name a car brand"
+      },
+      {
+        "id": "pokemon-starter",
+        "text": "Name a starter Pokémon"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 31,
+  "sourceDate": "2026-11-14",
+  "sourceUrl": "https://crowdict.com/archive/31",
+  "payload": {
+    "prompts": [
+      {
+        "id": "energy-drink-brand",
+        "text": "Name an energy drink brand"
+      },
+      {
+        "id": "geo-starts-b",
+        "text": "Name a country whose displayed English name starts with “B”"
+      },
+      {
+        "id": "current-nfl-team",
+        "text": "Name a current NFL team"
+      },
+      {
+        "id": "mob-movie",
+        "text": "Name a mafia or mob movie"
+      },
+      {
+        "id": "city-in-england",
+        "text": "Name a city or large town in England"
+      },
+      {
+        "id": "bicycle-brand",
+        "text": "Name a bicycle brand"
+      },
+      {
+        "id": "disney-female-character",
+        "text": "Name a female character in a Disney or Pixar animated movie or show"
+      },
+      {
+        "id": "rolling-stones-song",
+        "text": "Name a Rolling Stones song"
+      },
+      {
+        "id": "geo-region-eastern-africa",
+        "text": "Name a UN member country in Eastern Africa, according to UN statistical regions"
+      },
+      {
+        "id": "nineties-alternative-band",
+        "text": "Name an alternative rock band active in the 1990s"
+      }
+    ]
+  }
+}

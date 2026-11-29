@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 15,
+  "sourceDate": "2026-10-29",
+  "sourceUrl": "https://crowdict.com/archive/15",
+  "payload": {
+    "prompts": [
+      {
+        "id": "playground-equipment",
+        "text": "Name a piece of playground equipment"
+      },
+      {
+        "id": "london-landmark",
+        "text": "Name a London landmark"
+      },
+      {
+        "id": "world-desert",
+        "text": "Name a desert anywhere in the world"
+      },
+      {
+        "id": "lizard-kind",
+        "text": "Name a kind of lizard"
+      },
+      {
+        "id": "euro-country",
+        "text": "Name a country where the euro is the official currency"
+      },
+      {
+        "id": "european-celebration",
+        "text": "Name a holiday or festival celebrated in Europe"
+      },
+      {
+        "id": "rapper",
+        "text": "Name a rapper"
+      },
+      {
+        "id": "mls-team",
+        "text": "Name a Major League Soccer team (US and Canada), past or present"
+      },
+      {
+        "id": "pooh-character",
+        "text": "Name a Winnie-the-Pooh character"
+      },
+      {
+        "id": "tyler-the-creator-song",
+        "text": "Name a song by Tyler, the Creator"
+      }
+    ]
+  }
+}

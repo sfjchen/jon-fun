@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 1,
+  "sourceDate": "2026-10-15",
+  "sourceUrl": "https://crowdict.com/archive/1",
+  "payload": {
+    "prompts": [
+      {
+        "id": "irish-county",
+        "text": "Name a county of Ireland"
+      },
+      {
+        "id": "greek-god",
+        "text": "Name a god or goddess from Greek mythology"
+      },
+      {
+        "id": "shakespeare-play",
+        "text": "Name a play by Shakespeare"
+      },
+      {
+        "id": "super-bowl-mvp",
+        "text": "Name a Super Bowl MVP"
+      },
+      {
+        "id": "spirit",
+        "text": "Name a type of spirit or liquor"
+      },
+      {
+        "id": "brass-woodwind-instrument",
+        "text": "Name a wind instrument (brass or woodwind)"
+      },
+      {
+        "id": "cloud-or-weather-term",
+        "text": "Name a type of cloud or a weather phenomenon"
+      },
+      {
+        "id": "nyc-neighborhood",
+        "text": "Name a neighborhood in New York City"
+      },
+      {
+        "id": "us-state-capital",
+        "text": "Name the capital city of a US state"
+      },
+      {
+        "id": "blood-or-heart-term",
+        "text": "Name a part of the human heart or circulatory system"
+      }
+    ]
+  }
+}

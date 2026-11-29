@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 20,
+  "sourceDate": "2026-11-03",
+  "sourceUrl": "https://crowdict.com/archive/20",
+  "payload": {
+    "prompts": [
+      {
+        "id": "soda-brand",
+        "text": "Name a brand of soda"
+      },
+      {
+        "id": "mountain",
+        "text": "Name a mountain"
+      },
+      {
+        "id": "pet",
+        "text": "Name an animal people keep as a pet"
+      },
+      {
+        "id": "kpop-group",
+        "text": "Name a K-pop group"
+      },
+      {
+        "id": "city-in-florida",
+        "text": "Name a city in Florida"
+      },
+      {
+        "id": "nba-mvp",
+        "text": "Name a winner of the NBA regular-season MVP award"
+      },
+      {
+        "id": "tech-company",
+        "text": "Name a technology company, past or present"
+      },
+      {
+        "id": "agatha-christie-novel",
+        "text": "Name an Agatha Christie novel"
+      },
+      {
+        "id": "prince-song",
+        "text": "Name a Prince song"
+      },
+      {
+        "id": "burger-topping",
+        "text": "Name a burger topping"
+      }
+    ]
+  }
+}

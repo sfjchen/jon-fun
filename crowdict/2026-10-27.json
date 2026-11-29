@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 13,
+  "sourceDate": "2026-10-27",
+  "sourceUrl": "https://crowdict.com/archive/13",
+  "payload": {
+    "prompts": [
+      {
+        "id": "alice-character",
+        "text": "Name a character from Alice in Wonderland"
+      },
+      {
+        "id": "solo-pop-singer",
+        "text": "Name a solo pop singer"
+      },
+      {
+        "id": "bird-kind",
+        "text": "Name a kind of bird"
+      },
+      {
+        "id": "ballet",
+        "text": "Name a ballet"
+      },
+      {
+        "id": "action-film",
+        "text": "Name an action movie"
+      },
+      {
+        "id": "dystopian-book",
+        "text": "Name a dystopian novel"
+      },
+      {
+        "id": "world-cup-host",
+        "text": "Name a country that has hosted the men's FIFA World Cup"
+      },
+      {
+        "id": "hitchcock-film",
+        "text": "Name a film directed by Alfred Hitchcock"
+      },
+      {
+        "id": "spice-rack",
+        "text": "Name a spice or dried herb you would keep in a spice rack"
+      },
+      {
+        "id": "spanish-football-club",
+        "text": "Name a football club in Spain"
+      }
+    ]
+  }
+}

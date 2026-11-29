@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 25,
+  "sourceDate": "2026-11-08",
+  "sourceUrl": "https://crowdict.com/archive/25",
+  "payload": {
+    "prompts": [
+      {
+        "id": "nintendo-console",
+        "text": "Name a Nintendo video game console"
+      },
+      {
+        "id": "steak-cut",
+        "text": "Name a cut of steak"
+      },
+      {
+        "id": "geo-region-europe",
+        "text": "Name a UN member country in Europe, using the UN statistical regions"
+      },
+      {
+        "id": "deer-species",
+        "text": "Name a kind of deer"
+      },
+      {
+        "id": "bread-kind",
+        "text": "Name a kind of bread"
+      },
+      {
+        "id": "cricket-term",
+        "text": "Name a term used in cricket"
+      },
+      {
+        "id": "geo-name-contains-land",
+        "text": "Name a country whose displayed English name contains “land”"
+      },
+      {
+        "id": "anime-series",
+        "text": "Name an anime series"
+      },
+      {
+        "id": "sports-stadium",
+        "text": "Name a famous sports stadium or arena"
+      },
+      {
+        "id": "geo-name-same-ends",
+        "text": "Name a country whose displayed English name starts and ends with the same English letter"
+      }
+    ]
+  }
+}

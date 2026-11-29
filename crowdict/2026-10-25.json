@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 11,
+  "sourceDate": "2026-10-25",
+  "sourceUrl": "https://crowdict.com/archive/11",
+  "payload": {
+    "prompts": [
+      {
+        "id": "amusement-ride",
+        "text": "Name a type of amusement park ride"
+      },
+      {
+        "id": "noodle",
+        "text": "Name a kind of noodle"
+      },
+      {
+        "id": "board-game-box",
+        "text": "Name something that comes in a board game box"
+      },
+      {
+        "id": "cactus-succulent",
+        "text": "Name a cactus or succulent"
+      },
+      {
+        "id": "supermarket-chain",
+        "text": "Name a supermarket chain"
+      },
+      {
+        "id": "sinatra-song",
+        "text": "Name a Frank Sinatra song"
+      },
+      {
+        "id": "cheese-kind",
+        "text": "Name a kind of cheese"
+      },
+      {
+        "id": "greek-island",
+        "text": "Name a Greek island"
+      },
+      {
+        "id": "madonna-song",
+        "text": "Name a Madonna song"
+      },
+      {
+        "id": "newspaper",
+        "text": "Name a newspaper, past or present"
+      }
+    ]
+  }
+}

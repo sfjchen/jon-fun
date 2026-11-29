@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 32,
+  "sourceDate": "2026-11-15",
+  "sourceUrl": "https://crowdict.com/archive/32",
+  "payload": {
+    "prompts": [
+      {
+        "id": "flightless-bird",
+        "text": "Name a flightless bird, living or extinct"
+      },
+      {
+        "id": "city-in-china",
+        "text": "Name a city in China"
+      },
+      {
+        "id": "spirit",
+        "text": "Name a type of spirit or liquor"
+      },
+      {
+        "id": "winter-olympic-host-city",
+        "text": "Name a city or town that has hosted the Winter Olympics through 2026"
+      },
+      {
+        "id": "candy-brand",
+        "text": "Name a candy brand"
+      },
+      {
+        "id": "geo-summer-olympic-host",
+        "text": "Name a present-day country that contains a Summer Olympic host city through 2024"
+      },
+      {
+        "id": "type-of-scientist",
+        "text": "Name a type of scientist"
+      },
+      {
+        "id": "f1-world-champion",
+        "text": "Name a Formula One World Drivers' Champion through 2026"
+      },
+      {
+        "id": "beauty-retailer-brand",
+        "text": "Name a beauty brand sold by Sephora"
+      },
+      {
+        "id": "cloud-or-weather-term",
+        "text": "Name a type of cloud or a weather phenomenon"
+      }
+    ]
+  }
+}

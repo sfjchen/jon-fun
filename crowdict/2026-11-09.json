@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 26,
+  "sourceDate": "2026-11-09",
+  "sourceUrl": "https://crowdict.com/archive/26",
+  "payload": {
+    "prompts": [
+      {
+        "id": "fast-food-chain",
+        "text": "Name a fast-food chain"
+      },
+      {
+        "id": "geo-starts-m",
+        "text": "Name a country whose displayed English name starts with “M”"
+      },
+      {
+        "id": "ice-cream-flavor",
+        "text": "Name a flavor of ice cream"
+      },
+      {
+        "id": "geo-region-oceania",
+        "text": "Name a UN member country in Oceania, using the UN statistical regions"
+      },
+      {
+        "id": "soccer-player",
+        "text": "Name a famous soccer player, past or present"
+      },
+      {
+        "id": "south-park-character",
+        "text": "Name a South Park character"
+      },
+      {
+        "id": "cleaning-product",
+        "text": "Name a household cleaning product"
+      },
+      {
+        "id": "racehorse",
+        "text": "Name a famous horse known for racing"
+      },
+      {
+        "id": "geo-name-double-letter",
+        "text": "Name a country whose displayed English name contains the same English letter twice in a row"
+      },
+      {
+        "id": "taylor-swift-album",
+        "text": "Name a Taylor Swift studio album"
+      }
+    ]
+  }
+}

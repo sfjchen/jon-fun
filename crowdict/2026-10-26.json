@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 12,
+  "sourceDate": "2026-10-26",
+  "sourceUrl": "https://crowdict.com/archive/12",
+  "payload": {
+    "prompts": [
+      {
+        "id": "waterfall",
+        "text": "Name a famous waterfall"
+      },
+      {
+        "id": "oz-character",
+        "text": "Name a character from The Wizard of Oz"
+      },
+      {
+        "id": "home-electronic-device",
+        "text": "Name an electronic device you might have at home"
+      },
+      {
+        "id": "superhero-team",
+        "text": "Name a superhero team from comics"
+      },
+      {
+        "id": "fish-to-eat",
+        "text": "Name a fish that people commonly eat"
+      },
+      {
+        "id": "lady-gaga-song",
+        "text": "Name a Lady Gaga song"
+      },
+      {
+        "id": "vitamin-or-mineral",
+        "text": "Name a vitamin or a dietary mineral"
+      },
+      {
+        "id": "wine-grape",
+        "text": "Name a grape variety used to make wine"
+      },
+      {
+        "id": "elton-john-song",
+        "text": "Name an Elton John song"
+      },
+      {
+        "id": "poker-term",
+        "text": "Name a term used in poker"
+      }
+    ]
+  }
+}

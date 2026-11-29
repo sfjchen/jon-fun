@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 42,
+  "sourceDate": "2026-11-25",
+  "sourceUrl": "https://crowdict.com/archive/42",
+  "payload": {
+    "prompts": [
+      {
+        "id": "italian-city",
+        "text": "Name a city in Italy"
+      },
+      {
+        "id": "sport-kind",
+        "text": "Name a sport"
+      },
+      {
+        "id": "rice-variety",
+        "text": "Name a variety of rice"
+      },
+      {
+        "id": "matrix-film-character",
+        "text": "Name a character in a Matrix movie"
+      },
+      {
+        "id": "plant-part",
+        "text": "Name a part of a plant or flower"
+      },
+      {
+        "id": "capital-starting-l-or-p",
+        "text": "Name a national capital whose English name begins with L or P"
+      },
+      {
+        "id": "apple-variety",
+        "text": "Name a variety of apple"
+      },
+      {
+        "id": "smash-ultimate-fighter",
+        "text": "Name a playable character in Super Smash Bros. Ultimate"
+      },
+      {
+        "id": "baseball-term",
+        "text": "Name a term used in baseball"
+      },
+      {
+        "id": "nintendo-game-franchise",
+        "text": "Name a Nintendo game series"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 6,
+  "sourceDate": "2026-10-20",
+  "sourceUrl": "https://crowdict.com/archive/6",
+  "payload": {
+    "prompts": [
+      {
+        "id": "muppet-show-character",
+        "text": "Name a character from The Muppet Show"
+      },
+      {
+        "id": "famous-square",
+        "text": "Name a famous city square or plaza"
+      },
+      {
+        "id": "city-in-spain",
+        "text": "Name a city in Spain"
+      },
+      {
+        "id": "greek-dish",
+        "text": "Name a Greek dish"
+      },
+      {
+        "id": "summer-olympics-host-city",
+        "text": "Name a city that has hosted the Summer Olympics"
+      },
+      {
+        "id": "volcano",
+        "text": "Name a volcano"
+      },
+      {
+        "id": "baseball-term",
+        "text": "Name a term used in baseball"
+      },
+      {
+        "id": "grammy-album-of-the-year",
+        "text": "Name an album that has won the Grammy for Album of the Year"
+      },
+      {
+        "id": "rice-variety",
+        "text": "Name a variety of rice"
+      },
+      {
+        "id": "musical-term",
+        "text": "Name a musical term used in sheet music"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 36,
+  "sourceDate": "2026-11-19",
+  "sourceUrl": "https://crowdict.com/archive/36",
+  "payload": {
+    "prompts": [
+      {
+        "id": "farm-animal",
+        "text": "Name an animal raised on a farm"
+      },
+      {
+        "id": "whisky-brand",
+        "text": "Name a brand of whisky or whiskey"
+      },
+      {
+        "id": "ear-part",
+        "text": "Name a part of the human ear"
+      },
+      {
+        "id": "country-containing-m",
+        "text": "Name a UN member country whose common English name contains M"
+      },
+      {
+        "id": "golf-term",
+        "text": "Name a term used in golf"
+      },
+      {
+        "id": "fast-land-animal",
+        "text": "Name a land animal that can run faster than a human"
+      },
+      {
+        "id": "bible-book",
+        "text": "Name a book of the Bible"
+      },
+      {
+        "id": "my-hero-academia-character",
+        "text": "Name a character from My Hero Academia"
+      },
+      {
+        "id": "natural-mineral",
+        "text": "Name a naturally occurring mineral"
+      },
+      {
+        "id": "roman-empire-modern-country",
+        "text": "Name a modern country with land once ruled by the Roman Empire"
+      }
+    ]
+  }
+}

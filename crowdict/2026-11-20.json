@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 37,
+  "sourceDate": "2026-11-20",
+  "sourceUrl": "https://crowdict.com/archive/37",
+  "payload": {
+    "prompts": [
+      {
+        "id": "flower-kind",
+        "text": "Name a kind of flower"
+      },
+      {
+        "id": "insect",
+        "text": "Name any kind of insect"
+      },
+      {
+        "id": "natural-disaster",
+        "text": "Name a natural disaster"
+      },
+      {
+        "id": "geo-region-eastern-europe",
+        "text": "Name a UN member country in Eastern Europe, according to UN statistical regions"
+      },
+      {
+        "id": "brad-pitt-film",
+        "text": "Name a movie starring Brad Pitt"
+      },
+      {
+        "id": "scientific-law-eponym",
+        "text": "Name a scientific law, principle or theorem named after a person"
+      },
+      {
+        "id": "childrens-picture-book",
+        "text": "Name a children’s picture book"
+      },
+      {
+        "id": "minecraft-mob",
+        "text": "Name a mob in Minecraft"
+      },
+      {
+        "id": "famous-italian",
+        "text": "Name a famous Italian person"
+      },
+      {
+        "id": "body-part",
+        "text": "Name a part of the human body"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 16,
+  "sourceDate": "2026-10-30",
+  "sourceUrl": "https://crowdict.com/archive/16",
+  "payload": {
+    "prompts": [
+      {
+        "id": "marvel-superhero",
+        "text": "Name a Marvel Comics superhero"
+      },
+      {
+        "id": "swimming-stroke-or-event",
+        "text": "Name a swimming stroke"
+      },
+      {
+        "id": "tv-game-show",
+        "text": "Name a TV game show"
+      },
+      {
+        "id": "country-ending-e",
+        "text": "Name a UN member country whose English name ends in E"
+      },
+      {
+        "id": "animal-home",
+        "text": "Name a home that an animal makes or lives in"
+      },
+      {
+        "id": "color-song",
+        "text": "Name a song with a color in its title"
+      },
+      {
+        "id": "southern-us-food",
+        "text": "Name a Southern US dish or soul food"
+      },
+      {
+        "id": "eurovision-winner-country",
+        "text": "Name a country that has won the Eurovision Song Contest"
+      },
+      {
+        "id": "sports-equipment",
+        "text": "Name a piece of sports equipment"
+      },
+      {
+        "id": "south-american-dish",
+        "text": "Name a dish from South America"
+      }
+    ]
+  }
+}

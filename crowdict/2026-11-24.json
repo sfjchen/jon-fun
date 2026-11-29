@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 41,
+  "sourceDate": "2026-11-24",
+  "sourceUrl": "https://crowdict.com/archive/41",
+  "payload": {
+    "prompts": [
+      {
+        "id": "australian-animal",
+        "text": "Name an animal native to Australia"
+      },
+      {
+        "id": "city-in-spain",
+        "text": "Name a city in Spain"
+      },
+      {
+        "id": "ice-hockey-term",
+        "text": "Name a term used in ice hockey"
+      },
+      {
+        "id": "zelda-game",
+        "text": "Name a game in The Legend of Zelda series"
+      },
+      {
+        "id": "sushi-roll-filling",
+        "text": "Name something you might find inside a sushi roll"
+      },
+      {
+        "id": "southern-hemisphere-capital",
+        "text": "Name a national capital city in the Southern Hemisphere"
+      },
+      {
+        "id": "open-world-game",
+        "text": "Name an open-world video game"
+      },
+      {
+        "id": "ancient-greek-philosopher",
+        "text": "Name a philosopher from the ancient Greek tradition"
+      },
+      {
+        "id": "magazine",
+        "text": "Name a magazine, past or present"
+      },
+      {
+        "id": "jennifer-aniston-film",
+        "text": "Name a movie starring Jennifer Aniston"
+      }
+    ]
+  }
+}

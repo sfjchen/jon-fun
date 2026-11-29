@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 4,
+  "sourceDate": "2026-10-18",
+  "sourceUrl": "https://crowdict.com/archive/4",
+  "payload": {
+    "prompts": [
+      {
+        "id": "city-in-india",
+        "text": "Name a city in India"
+      },
+      {
+        "id": "cooking-oil",
+        "text": "Name a cooking oil"
+      },
+      {
+        "id": "australian-animal",
+        "text": "Name an animal native to Australia"
+      },
+      {
+        "id": "russian-novel",
+        "text": "Name a novel by a Russian author"
+      },
+      {
+        "id": "egyptian-god",
+        "text": "Name a god or goddess from Egyptian mythology"
+      },
+      {
+        "id": "reality-show",
+        "text": "Name a reality TV show"
+      },
+      {
+        "id": "serie-a-club",
+        "text": "Name an Italian football (soccer) club that has played in Serie A"
+      },
+      {
+        "id": "elvis-song",
+        "text": "Name an Elvis Presley song"
+      },
+      {
+        "id": "burton-film",
+        "text": "Name a film directed by Tim Burton"
+      },
+      {
+        "id": "beer-brand",
+        "text": "Name a brand of beer"
+      }
+    ]
+  }
+}

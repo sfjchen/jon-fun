@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 10,
+  "sourceDate": "2026-10-24",
+  "sourceUrl": "https://crowdict.com/archive/10",
+  "payload": {
+    "prompts": [
+      {
+        "id": "fictional-detective",
+        "text": "Name a fictional detective"
+      },
+      {
+        "id": "winter-olympic-sport",
+        "text": "Name a sport or event contested at the Winter Olympics"
+      },
+      {
+        "id": "metal-element",
+        "text": "Name a metal on the periodic table"
+      },
+      {
+        "id": "city-in-brazil",
+        "text": "Name a city in Brazil"
+      },
+      {
+        "id": "school-book",
+        "text": "Name a book often assigned in school"
+      },
+      {
+        "id": "billboard-act",
+        "text": "Name a singer or band with a No. 1 album on the Billboard 200 between 2021 and 2025"
+      },
+      {
+        "id": "tennis-term",
+        "text": "Name a term used in tennis"
+      },
+      {
+        "id": "scorsese-film",
+        "text": "Name a film directed by Martin Scorsese"
+      },
+      {
+        "id": "castle-or-palace",
+        "text": "Name a famous castle or palace"
+      },
+      {
+        "id": "musical-with-one-word-title",
+        "text": "Name a stage musical"
+      }
+    ]
+  }
+}

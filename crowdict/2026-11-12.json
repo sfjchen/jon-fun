@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 29,
+  "sourceDate": "2026-11-12",
+  "sourceUrl": "https://crowdict.com/archive/29",
+  "payload": {
+    "prompts": [
+      {
+        "id": "geo-starts-t",
+        "text": "Name a country whose displayed English name starts with “T”"
+      },
+      {
+        "id": "harry-potter-character",
+        "text": "Name a character from Harry Potter"
+      },
+      {
+        "id": "geo-starts-a",
+        "text": "Name a country whose displayed English name starts with “A”"
+      },
+      {
+        "id": "billie-eilish-song",
+        "text": "Name a song recorded by Billie Eilish"
+      },
+      {
+        "id": "ryan-gosling-feature",
+        "text": "Name a feature film featuring Ryan Gosling as an actor"
+      },
+      {
+        "id": "abba-song",
+        "text": "Name an ABBA song"
+      },
+      {
+        "id": "ballon-dor-winner",
+        "text": "Name a winner of the Ballon d'Or"
+      },
+      {
+        "id": "nolan-film",
+        "text": "Name a film directed by Christopher Nolan"
+      },
+      {
+        "id": "chemical-element-symbol-one-letter",
+        "text": "Name a chemical element whose symbol is a single letter"
+      },
+      {
+        "id": "geo-name-three-words",
+        "text": "Name a country whose displayed English name has three or more space-separated words"
+      }
+    ]
+  }
+}

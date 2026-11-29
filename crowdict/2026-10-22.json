@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 8,
+  "sourceDate": "2026-10-22",
+  "sourceUrl": "https://crowdict.com/archive/8",
+  "payload": {
+    "prompts": [
+      {
+        "id": "frozen-dessert",
+        "text": "Name a frozen dessert"
+      },
+      {
+        "id": "texas-city",
+        "text": "Name a city in Texas"
+      },
+      {
+        "id": "pasta-dish",
+        "text": "Name a pasta dish"
+      },
+      {
+        "id": "keyboard-instrument",
+        "text": "Name a keyboard instrument"
+      },
+      {
+        "id": "american-football-term",
+        "text": "Name a term used in American football"
+      },
+      {
+        "id": "canadian-province",
+        "text": "Name a Canadian province or territory"
+      },
+      {
+        "id": "chess-piece-or-term",
+        "text": "Name a term used in chess"
+      },
+      {
+        "id": "bowie-song",
+        "text": "Name a David Bowie song"
+      },
+      {
+        "id": "nhl-team",
+        "text": "Name an NHL team, past or present"
+      },
+      {
+        "id": "dog-breed",
+        "text": "Name a breed of dog"
+      }
+    ]
+  }
+}

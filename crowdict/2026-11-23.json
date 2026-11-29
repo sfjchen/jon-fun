@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 40,
+  "sourceDate": "2026-11-23",
+  "sourceUrl": "https://crowdict.com/archive/40",
+  "payload": {
+    "prompts": [
+      {
+        "id": "bowling-term",
+        "text": "Name a term used in ten-pin bowling"
+      },
+      {
+        "id": "big-cat-or-wild-cat",
+        "text": "Name a wild feline (any cat that isn't a house cat)"
+      },
+      {
+        "id": "caribbean-country",
+        "text": "Name a country or territory in the Caribbean"
+      },
+      {
+        "id": "nfl-quarterback",
+        "text": "Name an NFL quarterback, past or present"
+      },
+      {
+        "id": "shoe-type",
+        "text": "Name a style of footwear"
+      },
+      {
+        "id": "geo-starts-s",
+        "text": "Name a country whose displayed English name starts with “S”"
+      },
+      {
+        "id": "sauce",
+        "text": "Name any kind of sauce"
+      },
+      {
+        "id": "anime-main-character",
+        "text": "Name the main character of an anime"
+      },
+      {
+        "id": "flag-two-colors",
+        "text": "Name a country whose national or civil flag uses exactly two colors"
+      },
+      {
+        "id": "comedy-film",
+        "text": "Name a comedy film"
+      }
+    ]
+  }
+}

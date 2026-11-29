@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 23,
+  "sourceDate": "2026-11-06",
+  "sourceUrl": "https://crowdict.com/archive/23",
+  "payload": {
+    "prompts": [
+      {
+        "id": "historical-empire",
+        "text": "Name an empire from history"
+      },
+      {
+        "id": "pizza-ingredient",
+        "text": "Name a topping you could put on a pizza"
+      },
+      {
+        "id": "apple-product-line",
+        "text": "Name an Apple product line"
+      },
+      {
+        "id": "geo-region-northern-europe",
+        "text": "Name a UN member country in Northern Europe, according to UN statistical regions"
+      },
+      {
+        "id": "xmen-character",
+        "text": "Name an X-Men character"
+      },
+      {
+        "id": "geo-schengen",
+        "text": "Name a country in the Schengen area as of 3 November 2026"
+      },
+      {
+        "id": "coffee-drink",
+        "text": "Name a coffee drink you could order at a café"
+      },
+      {
+        "id": "david-bowie-album",
+        "text": "Name a David Bowie album"
+      },
+      {
+        "id": "tv-host",
+        "text": "Name a television presenter or host"
+      },
+      {
+        "id": "stephen-king-book",
+        "text": "Name a book written or edited by Stephen King"
+      }
+    ]
+  }
+}

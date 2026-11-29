@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 30,
+  "sourceDate": "2026-11-13",
+  "sourceUrl": "https://crowdict.com/archive/30",
+  "payload": {
+    "prompts": [
+      {
+        "id": "geo-name-two-words",
+        "text": "Name a country whose displayed English name has two or more space-separated words"
+      },
+      {
+        "id": "school-subject",
+        "text": "Name a school subject"
+      },
+      {
+        "id": "tree-kind",
+        "text": "Name a kind of tree"
+      },
+      {
+        "id": "grunge-band",
+        "text": "Name a grunge band"
+      },
+      {
+        "id": "geo-eu-member",
+        "text": "Name a member country of the European Union as of 3 November 2026"
+      },
+      {
+        "id": "olympic-gymnast",
+        "text": "Name an Olympic gymnast"
+      },
+      {
+        "id": "carnivorous-plant",
+        "text": "Name a carnivorous plant"
+      },
+      {
+        "id": "stevie-wonder-song",
+        "text": "Name a Stevie Wonder song"
+      },
+      {
+        "id": "state-east-of-mississippi",
+        "text": "Name a US state east of the Mississippi River"
+      },
+      {
+        "id": "nirvana-song",
+        "text": "Name a song recorded by Nirvana"
+      }
+    ]
+  }
+}

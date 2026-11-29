@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 33,
+  "sourceDate": "2026-11-16",
+  "sourceUrl": "https://crowdict.com/archive/33",
+  "payload": {
+    "prompts": [
+      {
+        "id": "european-capital",
+        "text": "Name a capital city in Europe"
+      },
+      {
+        "id": "color-name",
+        "text": "Name a color"
+      },
+      {
+        "id": "famous-scientist",
+        "text": "Name a well-known scientist"
+      },
+      {
+        "id": "hunger-games-character",
+        "text": "Name a character from The Hunger Games series"
+      },
+      {
+        "id": "jewellery-kind",
+        "text": "Name a type of jewellery"
+      },
+      {
+        "id": "european-monarch",
+        "text": "Name a European monarch from history"
+      },
+      {
+        "id": "cat-breed",
+        "text": "Name a breed of domestic cat"
+      },
+      {
+        "id": "island-country",
+        "text": "Name a country located on an island or islands"
+      },
+      {
+        "id": "attack-on-titan-character",
+        "text": "Name a character from Attack on Titan"
+      },
+      {
+        "id": "geo-winter-olympic-host",
+        "text": "Name a present-day country that contains a Winter Olympic host city through 2026"
+      }
+    ]
+  }
+}

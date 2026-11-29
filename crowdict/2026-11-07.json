@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 24,
+  "sourceDate": "2026-11-07",
+  "sourceUrl": "https://crowdict.com/archive/24",
+  "payload": {
+    "prompts": [
+      {
+        "id": "indoor-sport",
+        "text": "Name a sport usually played indoors"
+      },
+      {
+        "id": "british-dish",
+        "text": "Name a traditional British dish"
+      },
+      {
+        "id": "city-in-europe",
+        "text": "Name a city in Europe"
+      },
+      {
+        "id": "mythical-place",
+        "text": "Name a place from mythology or legend"
+      },
+      {
+        "id": "hot-sauce-brand",
+        "text": "Name a brand of hot sauce"
+      },
+      {
+        "id": "highly-rated-film",
+        "text": "Name a film on Rotten Tomatoes’ 300 Best Movies list (Dec 2025)"
+      },
+      {
+        "id": "us-president",
+        "text": "Name a person who has served as US president"
+      },
+      {
+        "id": "mlb-mvp-winner",
+        "text": "Name a winner of the MLB regular-season MVP award"
+      },
+      {
+        "id": "geo-region-western-asia",
+        "text": "Name a UN member country in Western Asia, according to UN statistical regions"
+      },
+      {
+        "id": "animated-series",
+        "text": "Name an animated TV series"
+      }
+    ]
+  }
+}

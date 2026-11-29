@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 35,
+  "sourceDate": "2026-11-18",
+  "sourceUrl": "https://crowdict.com/archive/35",
+  "payload": {
+    "prompts": [
+      {
+        "id": "jeans-brand",
+        "text": "Name a brand that sells jeans"
+      },
+      {
+        "id": "theme-park",
+        "text": "Name a theme park"
+      },
+      {
+        "id": "famous-female-athlete",
+        "text": "Name a famous female athlete"
+      },
+      {
+        "id": "pokemon",
+        "text": "Name a Pokémon"
+      },
+      {
+        "id": "brass-woodwind-instrument",
+        "text": "Name a wind instrument (brass or woodwind)"
+      },
+      {
+        "id": "mcu-television-series",
+        "text": "Name a Marvel Cinematic Universe television series"
+      },
+      {
+        "id": "kind-of-reptile",
+        "text": "Name a kind of reptile"
+      },
+      {
+        "id": "element-named-after",
+        "text": "Name a chemical element named after a person or a place"
+      },
+      {
+        "id": "freshwater-fish",
+        "text": "Name a fish that lives in fresh water"
+      },
+      {
+        "id": "bts-song",
+        "text": "Name a song recorded by BTS"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 27,
+  "sourceDate": "2026-11-10",
+  "sourceUrl": "https://crowdict.com/archive/27",
+  "payload": {
+    "prompts": [
+      {
+        "id": "nintendo-character",
+        "text": "Name a Nintendo character"
+      },
+      {
+        "id": "geo-starts-c",
+        "text": "Name a country whose displayed English name starts with “C”"
+      },
+      {
+        "id": "barbie-career",
+        "text": "Name a job Barbie has had"
+      },
+      {
+        "id": "geo-region-western-africa",
+        "text": "Name a UN member country in Western Africa, according to UN statistical regions"
+      },
+      {
+        "id": "whitney-song",
+        "text": "Name a Whitney Houston song"
+      },
+      {
+        "id": "figure-skating-element",
+        "text": "Name a jump or move in figure skating"
+      },
+      {
+        "id": "young-adult-novel",
+        "text": "Name a young adult novel"
+      },
+      {
+        "id": "justin-bieber-song",
+        "text": "Name a song sung by Justin Bieber"
+      },
+      {
+        "id": "geo-nato",
+        "text": "Name a NATO member country as of 3 November 2026"
+      },
+      {
+        "id": "pulitzer-fiction",
+        "text": "Name a book that won the Pulitzer Prize for Fiction"
+      }
+    ]
+  }
+}

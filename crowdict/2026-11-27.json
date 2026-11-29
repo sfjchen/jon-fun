@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 44,
+  "sourceDate": "2026-11-27",
+  "sourceUrl": "https://crowdict.com/archive/44",
+  "payload": {
+    "prompts": [
+      {
+        "id": "spoken-language",
+        "text": "Name a language spoken by people"
+      },
+      {
+        "id": "body-joint",
+        "text": "Name a joint in the human body"
+      },
+      {
+        "id": "ball-sport",
+        "text": "Name a sport played with a ball"
+      },
+      {
+        "id": "lake",
+        "text": "Name a lake anywhere in the world"
+      },
+      {
+        "id": "famous-tower",
+        "text": "Name a famous tower or skyscraper"
+      },
+      {
+        "id": "famous-steve",
+        "text": "Name a famous person or character called Steve"
+      },
+      {
+        "id": "houseplant",
+        "text": "Name a houseplant"
+      },
+      {
+        "id": "minecraft-block",
+        "text": "Name a block found in the game Minecraft"
+      },
+      {
+        "id": "cereal-brand",
+        "text": "Name a breakfast cereal"
+      },
+      {
+        "id": "programming-language",
+        "text": "Name a computer programming language"
+      }
+    ]
+  }
+}

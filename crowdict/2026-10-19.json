@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 5,
+  "sourceDate": "2026-10-19",
+  "sourceUrl": "https://crowdict.com/archive/5",
+  "payload": {
+    "prompts": [
+      {
+        "id": "butterfly-moth",
+        "text": "Name a kind of butterfly or moth"
+      },
+      {
+        "id": "dc-superhero",
+        "text": "Name a DC Comics superhero"
+      },
+      {
+        "id": "bowling-term",
+        "text": "Name a term used in ten-pin bowling"
+      },
+      {
+        "id": "rihanna-song",
+        "text": "Name a Rihanna song"
+      },
+      {
+        "id": "beatles-album",
+        "text": "Name a Beatles album"
+      },
+      {
+        "id": "jazz-musician",
+        "text": "Name a jazz musician"
+      },
+      {
+        "id": "big-cat-or-wild-cat",
+        "text": "Name a wild feline (any cat that isn't a house cat)"
+      },
+      {
+        "id": "las-vegas-casino",
+        "text": "Name a Las Vegas casino or hotel"
+      },
+      {
+        "id": "food-named-after-place",
+        "text": "Name a food or drink named after a place"
+      },
+      {
+        "id": "houseplant",
+        "text": "Name a houseplant"
+      }
+    ]
+  }
+}

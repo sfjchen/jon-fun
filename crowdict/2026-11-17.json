@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 34,
+  "sourceDate": "2026-11-17",
+  "sourceUrl": "https://crowdict.com/archive/34",
+  "payload": {
+    "prompts": [
+      {
+        "id": "gift-occasion",
+        "text": "Name an occasion when people give gifts"
+      },
+      {
+        "id": "greek-god",
+        "text": "Name a god or goddess from Greek mythology"
+      },
+      {
+        "id": "dangerous-animal-venom",
+        "text": "Name an animal with venom or poison"
+      },
+      {
+        "id": "friends-character",
+        "text": "Name a character from Friends"
+      },
+      {
+        "id": "late-for-school-reason",
+        "text": "Name a reason someone might be late for school"
+      },
+      {
+        "id": "geo-starts-p",
+        "text": "Name a country whose displayed English name starts with “P”"
+      },
+      {
+        "id": "grand-slam-singles-champion",
+        "text": "Name a tennis Grand Slam singles champion through 2025"
+      },
+      {
+        "id": "bee-gees-song",
+        "text": "Name a Bee Gees song"
+      },
+      {
+        "id": "types-of-rock",
+        "text": "Name a type of rock"
+      },
+      {
+        "id": "blood-or-heart-term",
+        "text": "Name a part of the human heart or circulatory system"
+      }
+    ]
+  }
+}

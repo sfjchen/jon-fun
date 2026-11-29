@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 18,
+  "sourceDate": "2026-11-01",
+  "sourceUrl": "https://crowdict.com/archive/18",
+  "payload": {
+    "prompts": [
+      {
+        "id": "marsupial",
+        "text": "Name a marsupial animal"
+      },
+      {
+        "id": "ocean-or-sea",
+        "text": "Name an ocean or sea"
+      },
+      {
+        "id": "cake-kind",
+        "text": "Name a kind of cake"
+      },
+      {
+        "id": "harry-styles-song",
+        "text": "Name a song by Harry Styles"
+      },
+      {
+        "id": "country-in-asia",
+        "text": "Name a country wholly or partly in Asia"
+      },
+      {
+        "id": "classical-composer",
+        "text": "Name a classical composer"
+      },
+      {
+        "id": "basketball-term",
+        "text": "Name a term used in basketball"
+      },
+      {
+        "id": "named-star",
+        "text": "Name a star other than the Sun"
+      },
+      {
+        "id": "restaurant-appetizer",
+        "text": "Name an appetizer you might order at a restaurant"
+      },
+      {
+        "id": "premier-league-club",
+        "text": "Name an English Premier League football club"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 3,
+  "sourceDate": "2026-10-17",
+  "sourceUrl": "https://crowdict.com/archive/3",
+  "payload": {
+    "prompts": [
+      {
+        "id": "shark-species",
+        "text": "Name a species of shark"
+      },
+      {
+        "id": "skateboard-trick",
+        "text": "Name a skateboarding trick"
+      },
+      {
+        "id": "combat-sport",
+        "text": "Name a combat sport or martial art"
+      },
+      {
+        "id": "pixar-film",
+        "text": "Name a Pixar film"
+      },
+      {
+        "id": "wonder-of-the-world",
+        "text": "Name one of the Seven Wonders of the World, ancient or new"
+      },
+      {
+        "id": "music-festival",
+        "text": "Name a music festival"
+      },
+      {
+        "id": "potato-dish",
+        "text": "Name a dish made with potatoes"
+      },
+      {
+        "id": "jane-austen-character",
+        "text": "Name a character from a Jane Austen novel"
+      },
+      {
+        "id": "water-sport",
+        "text": "Name a water sport"
+      },
+      {
+        "id": "best-animated-feature-winner",
+        "text": "Name a film that has won the Oscar for Best Animated Feature"
+      }
+    ]
+  }
+}

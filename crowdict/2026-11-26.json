@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 43,
+  "sourceDate": "2026-11-26",
+  "sourceUrl": "https://crowdict.com/archive/43",
+  "payload": {
+    "prompts": [
+      {
+        "id": "holiday",
+        "text": "Name a holiday or festival"
+      },
+      {
+        "id": "human-organ",
+        "text": "Name an organ in the human body"
+      },
+      {
+        "id": "string-instrument",
+        "text": "Name a stringed instrument"
+      },
+      {
+        "id": "star-wars-character",
+        "text": "Name a character from Star Wars"
+      },
+      {
+        "id": "city-in-australia",
+        "text": "Name a city in Australia"
+      },
+      {
+        "id": "famous-youtuber",
+        "text": "Name a famous YouTuber"
+      },
+      {
+        "id": "famous-bridge",
+        "text": "Name a famous bridge"
+      },
+      {
+        "id": "pokemon-first-partner",
+        "text": "Name a first-partner Pokémon in its unevolved form (released main-series games)"
+      },
+      {
+        "id": "disney-channel-star",
+        "text": "Name a performer who appeared in a Disney Channel show or movie"
+      },
+      {
+        "id": "summer-olympics-host-city",
+        "text": "Name a city that has hosted the Summer Olympics"
+      }
+    ]
+  }
+}

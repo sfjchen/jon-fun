@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 17,
+  "sourceDate": "2026-10-31",
+  "sourceUrl": "https://crowdict.com/archive/17",
+  "payload": {
+    "prompts": [
+      {
+        "id": "city-in-france",
+        "text": "Name a city in France"
+      },
+      {
+        "id": "nut-kind",
+        "text": "Name a kind of nut"
+      },
+      {
+        "id": "ww2-country",
+        "text": "Name a country that took part in World War II"
+      },
+      {
+        "id": "microwave-brand",
+        "text": "Name a microwave brand"
+      },
+      {
+        "id": "christmas-food",
+        "text": "Name a food eaten at Christmas"
+      },
+      {
+        "id": "greek-hero",
+        "text": "Name a hero or heroine from Greek mythology"
+      },
+      {
+        "id": "percussion-instrument",
+        "text": "Name a percussion instrument"
+      },
+      {
+        "id": "sherlock-holmes-story",
+        "text": "Name a Sherlock Holmes story"
+      },
+      {
+        "id": "romantic-comedy",
+        "text": "Name a romantic comedy film"
+      },
+      {
+        "id": "us-state-borders-canada",
+        "text": "Name a US state that shares a border with Canada"
+      }
+    ]
+  }
+}

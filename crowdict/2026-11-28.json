@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 45,
+  "sourceDate": "2026-11-28",
+  "sourceUrl": "https://crowdict.com/archive/45",
+  "payload": {
+    "prompts": [
+      {
+        "id": "german-city",
+        "text": "Name a city in Germany"
+      },
+      {
+        "id": "organelle",
+        "text": "Name a part of a cell"
+      },
+      {
+        "id": "pasta-dish",
+        "text": "Name a pasta dish or a type of pasta"
+      },
+      {
+        "id": "jennifer-lawrence-film",
+        "text": "Name a movie starring Jennifer Lawrence"
+      },
+      {
+        "id": "chess-piece-or-term",
+        "text": "Name a term used in chess"
+      },
+      {
+        "id": "art-movement",
+        "text": "Name an art movement or style"
+      },
+      {
+        "id": "book-made-into-film",
+        "text": "Name a novel that was made into a film"
+      },
+      {
+        "id": "tate-mcrae-song",
+        "text": "Name a song by Tate McRae"
+      },
+      {
+        "id": "disney-channel-show",
+        "text": "Name a Disney Channel original series"
+      },
+      {
+        "id": "dog-breed",
+        "text": "Name a breed of dog"
+      }
+    ]
+  }
+}

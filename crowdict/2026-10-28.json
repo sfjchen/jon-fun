@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 14,
+  "sourceDate": "2026-10-28",
+  "sourceUrl": "https://crowdict.com/archive/14",
+  "payload": {
+    "prompts": [
+      {
+        "id": "heavyweight-boxing-champion",
+        "text": "Name a boxer who has held a world heavyweight title"
+      },
+      {
+        "id": "card-game",
+        "text": "Name a game played with cards"
+      },
+      {
+        "id": "human-virus",
+        "text": "Name a virus that infects humans"
+      },
+      {
+        "id": "bakery-chain",
+        "text": "Name a bakery, bagel or donut chain"
+      },
+      {
+        "id": "pc-game",
+        "text": "Name a video game released for PC"
+      },
+      {
+        "id": "physics-force",
+        "text": "Name a type of force in physics"
+      },
+      {
+        "id": "oscar-winning-film",
+        "text": "Name a film that has won an Oscar"
+      },
+      {
+        "id": "springsteen-song",
+        "text": "Name a Bruce Springsteen song"
+      },
+      {
+        "id": "mosquito-disease",
+        "text": "Name a disease spread by mosquitoes"
+      },
+      {
+        "id": "one-word-band-name",
+        "text": "Name a famous band whose name is a single word"
+      }
+    ]
+  }
+}

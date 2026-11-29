@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 22,
+  "sourceDate": "2026-11-05",
+  "sourceUrl": "https://crowdict.com/archive/22",
+  "payload": {
+    "prompts": [
+      {
+        "id": "egg-laying-animal",
+        "text": "Name an animal that lays eggs"
+      },
+      {
+        "id": "queen-song",
+        "text": "Name a song by Queen"
+      },
+      {
+        "id": "spielberg-directed-feature",
+        "text": "Name a feature film directed by Steven Spielberg"
+      },
+      {
+        "id": "world-series-winning-team",
+        "text": "Name a current MLB team whose franchise has won the World Series"
+      },
+      {
+        "id": "geo-border-chn",
+        "text": "Name a country that shares a land border with China"
+      },
+      {
+        "id": "heavy-metal-band",
+        "text": "Name a heavy metal band"
+      },
+      {
+        "id": "human-bone",
+        "text": "Name a bone in your body"
+      },
+      {
+        "id": "dickens-novel",
+        "text": "Name a novel by Charles Dickens"
+      },
+      {
+        "id": "geo-g20",
+        "text": "Name a country that is a member of the G20 as of 3 November 2026"
+      },
+      {
+        "id": "film-genre",
+        "text": "Name a film genre or subgenre"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 2,
+  "sourceDate": "2026-10-16",
+  "sourceUrl": "https://crowdict.com/archive/2",
+  "payload": {
+    "prompts": [
+      {
+        "id": "mark-twain-work",
+        "text": "Name a book by Mark Twain"
+      },
+      {
+        "id": "whisky-brand",
+        "text": "Name a brand of whisky or whiskey"
+      },
+      {
+        "id": "planet-or-moon",
+        "text": "Name a moon in our solar system"
+      },
+      {
+        "id": "caribbean-country",
+        "text": "Name a country or territory in the Caribbean"
+      },
+      {
+        "id": "ear-part",
+        "text": "Name a part of the human ear"
+      },
+      {
+        "id": "bible-book",
+        "text": "Name a book of the Bible"
+      },
+      {
+        "id": "mediterranean-island",
+        "text": "Name an island in the Mediterranean Sea"
+      },
+      {
+        "id": "golf-term",
+        "text": "Name a term used in golf"
+      },
+      {
+        "id": "christmas-song",
+        "text": "Name a Christmas song"
+      },
+      {
+        "id": "opera",
+        "text": "Name an opera (not a musical)"
+      }
+    ]
+  }
+}

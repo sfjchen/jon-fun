@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 9,
+  "sourceDate": "2026-10-23",
+  "sourceUrl": "https://crowdict.com/archive/9",
+  "payload": {
+    "prompts": [
+      {
+        "id": "organelle",
+        "text": "Name a part of a cell"
+      },
+      {
+        "id": "coffee-chain",
+        "text": "Name a coffee shop chain"
+      },
+      {
+        "id": "star-wars-film",
+        "text": "Name a Star Wars film"
+      },
+      {
+        "id": "gland",
+        "text": "Name a gland in the human body"
+      },
+      {
+        "id": "crisps-brand",
+        "text": "Name a brand of chips or crisps"
+      },
+      {
+        "id": "us-coastal-city",
+        "text": "Name a US city on the Atlantic or Pacific coast"
+      },
+      {
+        "id": "personal-care-brand",
+        "text": "Name a brand of toiletries or personal care products"
+      },
+      {
+        "id": "kubrick-film",
+        "text": "Name a film directed by Stanley Kubrick"
+      },
+      {
+        "id": "famous-street",
+        "text": "Name a famous street"
+      },
+      {
+        "id": "country-ending-ia",
+        "text": "Name a country whose name ends in the letters “ia”"
+      }
+    ]
+  }
+}

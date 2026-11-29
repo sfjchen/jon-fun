@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 19,
+  "sourceDate": "2026-11-02",
+  "sourceUrl": "https://crowdict.com/archive/19",
+  "payload": {
+    "prompts": [
+      {
+        "id": "toast-spread",
+        "text": "Name something you spread on toast"
+      },
+      {
+        "id": "soccer-term",
+        "text": "Name a term used in soccer"
+      },
+      {
+        "id": "taylor-swift-track",
+        "text": "Name a song by Taylor Swift"
+      },
+      {
+        "id": "f1-team",
+        "text": "Name a Formula One team, past or present"
+      },
+      {
+        "id": "disney-animated-film",
+        "text": "Name an animated Disney film"
+      },
+      {
+        "id": "comic-strip",
+        "text": "Name a newspaper comic strip"
+      },
+      {
+        "id": "music-genre",
+        "text": "Name a genre of music"
+      },
+      {
+        "id": "english-county",
+        "text": "Name a county of England"
+      },
+      {
+        "id": "fictional-workplace",
+        "text": "Name a fictional company or workplace from film or TV"
+      },
+      {
+        "id": "sausage",
+        "text": "Name a kind of sausage"
+      }
+    ]
+  }
+}
