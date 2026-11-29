@@ -48,7 +48,7 @@ export default function ArchivePage() {
         <p className="text-[var(--ink-muted)]">
           Play a publisher edition by date, or practise the sfjc.dev rounds by theme. Practice rounds are not ranked.
         </p>
-        <Link href="/games/orbs" className="font-medium text-[var(--ink-accent)] underline">
+        <Link href="/games/orbs" className="inline-block py-2 font-medium text-[var(--ink-accent)] underline">
           Play today’s Orbs
         </Link>
       </div>
@@ -63,6 +63,7 @@ export default function ArchivePage() {
           <label htmlFor="publisher-day">Publisher’s archive</label>
           <input
             id="publisher-day"
+            className="min-h-10"
             type="date"
             required
             min={PUBLISHER_ORBS_FIRST_DAY}
@@ -70,7 +71,7 @@ export default function ArchivePage() {
             value={publisherDay || today}
             onChange={(event) => setPublisherDay(event.target.value)}
           />
-          <button className="underline">Play publisher edition</button>
+          <button className="min-h-10 underline">Play publisher edition</button>
         </form>
       )}
       {error ? (
@@ -78,7 +79,7 @@ export default function ArchivePage() {
           <p>Could not load the archive.</p>
           <button
             type="button"
-            className="mt-2 underline"
+            className="mt-2 min-h-10 underline"
             onClick={() => {
               setError(false)
               retry(attempt + 1)
@@ -94,13 +95,13 @@ export default function ArchivePage() {
       ) : (
         <>
           <details className="rounded-2xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4">
-            <summary className="cursor-pointer font-semibold">Browse complete local editions</summary>
+            <summary className="cursor-pointer py-2 font-semibold">Browse complete local editions</summary>
             {editions.length ? (
               <ul className="mt-3 grid gap-2 sm:grid-cols-3">
                 {editions.map((day) => (
                   <li key={day}>
                     <Link
-                      className="block rounded-lg bg-[var(--ink-bg)] px-3 py-2 text-sm underline"
+                      className="block rounded-lg bg-[var(--ink-bg)] px-3 py-2.5 text-sm underline"
                       href={orbsArchiveHref(day)}
                     >
                       {day}
@@ -145,11 +146,11 @@ export default function ArchivePage() {
                   </p>
                   {!!days.length && (
                     <details className="mt-3">
-                      <summary className="cursor-pointer text-sm font-medium">Choose a date</summary>
+                      <summary className="cursor-pointer py-2 text-sm font-medium">Choose a date</summary>
                       <ul className="mt-1">
                         {days.map((day) => (
-                          <li key={day} className="flex items-center gap-2 border-t border-[var(--ink-border)] py-2">
-                            <Link className="mr-auto text-sm underline" href={orbsArchiveHref(day, category)}>
+                          <li key={day} className="flex items-center gap-2 border-t border-[var(--ink-border)]">
+                            <Link className="mr-auto flex-1 py-2.5 text-sm underline" href={orbsArchiveHref(day, category)}>
                               {day}
                             </Link>
                             <Mark state={archiveRoundDone(day, category) ? 'done' : 'none'} label="Archive" size={17} />
