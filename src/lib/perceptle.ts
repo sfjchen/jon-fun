@@ -85,6 +85,6 @@ export function perceptleShareText(
 ): string {
   const total = Math.round(scores.reduce((sum, s) => sum + s, 0) / scores.length)
   const row = puzzle.events.map((id, i) => `${PERCEPTLE_META[id].emoji} ${scores[i] ?? 0}`).join('  ')
-  const suffix = puzzle.variant === 'friday' ? ' · Friday' : ''
+  const suffix = puzzle.variant === 'friday' ? ' 🃏' : ''
   return `Perceptle #${puzzle.editionId}${suffix} - ${perceptleGrade(total)} (${total})\n${row}\nsfjc.dev/games/perceptle`
 }

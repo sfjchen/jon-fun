@@ -30,6 +30,16 @@ export async function dailyPuzzle(
     const puzzle = await fermiForDay(day)
     return { day, sourceDate: puzzle.date, puzzle }
   }
+  if (game === 'daily-roll') {
+    const { dailyRollForDay } = await import('./daily-roll')
+    const puzzle = await dailyRollForDay(day)
+    return { day, sourceDate: puzzle.date, puzzle }
+  }
+  if (game === 'perceptle') {
+    const { perceptleForDay } = await import('./perceptle')
+    const puzzle = await perceptleForDay(day)
+    return { day, sourceDate: puzzle.date, puzzle }
+  }
   if (game === 'worldle') {
     const { worldleForDay } = await import('./worldle')
     const puzzle = await worldleForDay(day)

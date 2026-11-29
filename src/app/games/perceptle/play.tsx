@@ -19,7 +19,7 @@ import {
   type PerceptleVariant,
 } from '@/lib/perceptle'
 import type { PerceptleEventId } from '@/lib/publisher-editions/formats'
-import { logResult, type GameId } from '@/lib/results'
+import { logResult } from '@/lib/results'
 
 const STAGE_W = 800
 const STAGE_H = 500
@@ -124,36 +124,41 @@ type SplitStimulus = {
   targetX: number
 }
 
-/** Generates Count dots and optional Friday drift velocities. */
-function genCount(seed: string, variant: PerceptleVariant): CountStimulus {
-  const rng = makeRng(`${seed}:count`)
-  const n = rng.int(45, 85)
+/** Lays out n dots at least 16 apart, or returns null when a dot finds no free spot in 2,000 tries. */
+function countLayout(rng: Rng, n: number): Array<{ x: number; y: number }> | null {
   const dots: Array<{ x: number; y: number }> = []
   for (let i = 0; i < n; i++) {
     let placed = false
-    for (let attempt = 0; attempt < 2000; attempt++) {
+    for (let attempt = 0; attempt < 2000 && !placed; attempt++) {
       const x = rng.range(55, 745)
       const y = rng.range(55, 445)
-      if (dots.every((p) => (p.x - x) ** 2 + (p.y - y) ** 2 >= 256)) {
-        dots.push({ x, y })
-        placed = true
-        break
-      }
+      placed = dots.every((p) => (p.x - x) ** 2 + (p.y - y) ** 2 >= 256)
+      if (placed) dots.push({ x, y })
     }
-    if (!placed) dots.push({ x: rng.range(55, 745), y: rng.range(55, 445) })
+    if (!placed) return null
   }
-  const vel = dots.map(() => {
-    if (variant !== 'friday') return { x: 0, y: 0 }
-    const a = rng.range(0, 2 * Math.PI)
-    const speed = rng.range(34, 76)
-    return { x: Math.cos(a) * speed, y: Math.sin(a) * speed }
-  })
-  return { n, dots, vel, durationMs: variant === 'friday' ? 2600 : 2000 }
+  return dots
+}
+
+/** Generates Count dots and optional Friday drift velocities, retrying a failed layout as the publisher does. */
+function genCount(rng: Rng, variant: PerceptleVariant): CountStimulus {
+  const n = rng.int(45, 85)
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const dots = countLayout(rng, n)
+    if (!dots) continue
+    const vel = dots.map(() => {
+      if (variant !== 'friday') return { x: 0, y: 0 }
+      const a = rng.range(0, 2 * Math.PI)
+      const speed = rng.range(34, 76)
+      return { x: Math.cos(a) * speed, y: Math.sin(a) * speed }
+    })
+    return { n, dots, vel, durationMs: variant === 'friday' ? 2600 : 2000 }
+  }
+  throw new Error('Perceptle count layout failed')
 }
 
 /** Generates Track projectile parameters and landing X. */
-function genTrack(seed: string, variant: PerceptleVariant): TrackStimulus {
-  const rng = makeRng(`${seed}:predict`)
+function genTrack(rng: Rng, variant: PerceptleVariant): TrackStimulus {
   const friday = variant === 'friday'
   const g = friday ? 420 : 900
   for (let attempt = 0; attempt < 1000; attempt++) {
@@ -181,8 +186,7 @@ function genTrack(seed: string, variant: PerceptleVariant): TrackStimulus {
 }
 
 /** Generates Angle target degrees and tilted background frame. */
-function genAngle(seed: string, variant: PerceptleVariant): AngleStimulus {
-  const rng = makeRng(`${seed}:level`)
+function genAngle(rng: Rng, variant: PerceptleVariant): AngleStimulus {
   const targetAngle = variant === 'friday' ? rng.int(400, 1040) : rng.int(5, 355)
   const frameAngle = rng.sign() * rng.range(8, 15)
   const stripeCount = rng.int(2, 3)
@@ -191,15 +195,13 @@ function genAngle(seed: string, variant: PerceptleVariant): AngleStimulus {
 }
 
 /** Generates Tempo BPM and beat period in milliseconds. */
-function genTempo(seed: string): TempoStimulus {
-  const rng = makeRng(`${seed}:tempo`)
+function genTempo(rng: Rng): TempoStimulus {
   const bpm = rng.int(75, 130)
   return { bpm, T: 60000 / bpm }
 }
 
 /** Generates Split target fraction/percent and line bounds. */
-function genSplit(seed: string, variant: PerceptleVariant): SplitStimulus {
-  const rng = makeRng(`${seed}:split`)
+function genSplit(rng: Rng, variant: PerceptleVariant): SplitStimulus {
   const friday = variant === 'friday'
   const fracs: Array<[number, number]> = []
   for (let d = 3; d <= 15; d++) {
@@ -219,7 +221,9 @@ function genSplit(seed: string, variant: PerceptleVariant): SplitStimulus {
     [3, 2],
     [8, 5],
   ]
-  const usePct = !friday && rng.next() < 0.25
+  // The publisher draws this roll on Fridays too, where it is unused.
+  const roll = rng.next()
+  const usePct = !friday && roll < 0.25
   let num: number
   let den: number
   if (usePct) {
@@ -309,11 +313,15 @@ function EventStage({
   const [revealNote, setRevealNote] = useState('')
   const countResolveRef = useRef<((val: number) => void) | null>(null)
 
-  const countStim = useMemo(() => genCount(seed, variant), [seed, variant])
-  const trackStim = useMemo(() => genTrack(seed, variant), [seed, variant])
-  const angleStim = useMemo(() => genAngle(seed, variant), [seed, variant])
-  const tempoStim = useMemo(() => genTempo(seed), [seed])
-  const splitStim = useMemo(() => genSplit(seed, variant), [seed, variant])
+  // The publisher seeds 1 generator with the date and draws all 5 tests from it in this order.
+  const { countStim, trackStim, angleStim, tempoStim, splitStim } = useMemo(() => {
+    const rng = makeRng(seed)
+    const countStim = genCount(rng, variant)
+    const trackStim = genTrack(rng, variant)
+    const angleStim = genAngle(rng, variant)
+    const tempoStim = genTempo(rng)
+    return { countStim, trackStim, angleStim, tempoStim, splitStim: genSplit(rng, variant) }
+  }, [seed, variant])
 
   const instruction = useMemo(() => {
     const friday = variant === 'friday'
@@ -691,7 +699,11 @@ function EventStage({
         g.fillText(`${Math.round(rawErr)} ms avg error`, STAGE_W / 2, 230)
         g.fillStyle = 'rgba(230,237,243,0.65)'
         g.font = '16px system-ui, sans-serif'
-        g.fillText(`${tempoStim.bpm} BPM · drift ${Math.round(drift)} ms · jitter ${Math.round(jitter)} ms`, STAGE_W / 2, 270)
+        g.fillText(
+          `${tempoStim.bpm} BPM · drift ${Math.round(drift)} ms · jitter ${Math.round(jitter)} ms`,
+          STAGE_W / 2,
+          270,
+        )
         finish(rawErr, `${Math.round(rawErr)} ms error (${tempoStim.bpm} BPM)`)
       }
 
@@ -968,8 +980,7 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
     if (next.length === puzzle.events.length) {
       const replayed = replayPerceptle(puzzle, next)
       if (typeof replayed !== 'string') {
-        // GameId is extended when perceptle is registered on the shelf.
-        logResult('perceptle' as GameId, replayed.total, PERCEPTLE_EVENTS.length, dailyDay, {
+        logResult('perceptle', replayed.total, PERCEPTLE_EVENTS.length, dailyDay, {
           moves: next,
           n: PERCEPTLE_EVENTS.length,
           max: 100,
@@ -1019,12 +1030,7 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
               <p className="text-base font-bold tabular-nums">
                 {PERCEPTLE_META[activeEvent].emoji} {PERCEPTLE_META[activeEvent].name}: {scores[activeIndex]}/100
               </p>
-              <button
-                type="button"
-                className={button}
-                data-hotkey="Enter Space"
-                onClick={() => setPendingReveal(null)}
-              >
+              <button type="button" className={button} data-hotkey="Enter Space" onClick={() => setPendingReveal(null)}>
                 {activeIndex + 1 < puzzle.events.length ? 'Next test' : 'See grade'}
               </button>
             </div>

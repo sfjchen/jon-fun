@@ -27,7 +27,13 @@ if (!dictMatch || !dailyMatch) throw new Error('Missing Poople word tables')
 
 const dictionary = dictMatch[1]
   .split(/\\r?\n|\r?\n/)
-  .map((line) => line.replace(/\\r|\r/g, '').split(',')[0]?.trim().toLowerCase())
+  .map((line) =>
+    line
+      .replace(/\\r|\r/g, '')
+      .split(',')[0]
+      ?.trim()
+      .toLowerCase(),
+  )
   .filter((w) => w && /^[a-z]{4}$/.test(w))
 
 const dailyRows = dailyMatch[1]

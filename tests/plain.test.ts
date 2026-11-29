@@ -94,7 +94,9 @@ test('Plain parses rounds and replays a full 7-round sheet including Finale cand
 })
 
 test('Plain loader and verifier validate and score only the requested archived sheet', async (t) => {
-  assert.throws(() => validatePublisherEdition('plain', synthetic.sourceDate, { ...synthetic, payload: { rounds: [] } }))
+  assert.throws(() =>
+    validatePublisherEdition('plain', synthetic.sourceDate, { ...synthetic, payload: { rounds: [] } }),
+  )
   const archive = t.mock.method(globalThis, 'fetch', async () => Response.json(synthetic))
   const guesses = ['1886', 88, 333, '$499', '7.6k', '325M', 'Brazil']
   const parsed = plainVerifier.moves.parse(guesses)

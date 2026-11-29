@@ -24,6 +24,8 @@ import type { KabloomPuzzle } from '@/lib/kabloom'
 import type { FamousPuzzle } from '@/lib/daily/famous'
 import type { FermiPuzzle } from '@/lib/daily/fermi'
 import type { WorldlePuzzle } from '@/lib/daily/worldle'
+import type { DailyRollPuzzle } from '@/lib/daily/daily-roll'
+import type { PerceptlePuzzle } from '@/lib/daily/perceptle'
 import type { TravlePuzzle } from '@/lib/daily/travle'
 import type { MapTapPuzzle } from '@/lib/daily/maptap'
 import type { Edition } from '@/lib/daily/chainle'
@@ -35,6 +37,8 @@ const LOAD = {
   famous: () => import('@/app/games/famous/play'),
   fermi: () => import('@/app/games/fermi/play'),
   worldle: () => import('@/app/games/worldle/play'),
+  'daily-roll': () => import('@/app/games/daily-roll/play'),
+  perceptle: () => import('@/app/games/perceptle/play'),
   travle: () => import('@/app/games/travle/play'),
   maptap: () => import('@/app/games/maptap/play'),
   headcount: () => import('@/app/games/headcount/play'),
@@ -53,6 +57,8 @@ const KabloomPlay = dynamic(LOAD.kabloom)
 const FamousPlay = dynamic(LOAD.famous)
 const FermiPlay = dynamic(LOAD.fermi)
 const WorldlePlay = dynamic(LOAD.worldle)
+const DailyRollPlay = dynamic(LOAD['daily-roll'])
+const PerceptlePlay = dynamic(LOAD.perceptle)
 const TravlePlay = dynamic(LOAD.travle)
 const MapTapPlay = dynamic(LOAD.maptap)
 const HeadcountPlay = dynamic(LOAD.headcount)
@@ -95,6 +101,15 @@ const HOW: Record<DailyGameId, string[]> = {
   fermi: [
     '3 estimation questions. Type a number for each and lock it in. 2500, 2.5k and 1e4 all work.',
     'Each answer shows how many times off you were. 1.00× is exact.',
+  ],
+  'daily-roll': [
+    'Name as many of the day’s category as you can. The clock starts at 30 seconds, and every 3 answers add 7.',
+    'Every 3 answers also raise the multiplier, up to 5×. 6 seconds with no answer drops it a step.',
+    'Small typos count. Naming the whole list is a Whiteout, with a bonus for the time left.',
+  ],
+  perceptle: [
+    '5 quick tests: count the dots, mark where the ball lands, set an angle, keep a beat and split a line.',
+    'Each scores up to 100 by how close you were. Fridays are harder.',
   ],
   worldle: [
     'Name the country or territory from its outline in 6 guesses.',
@@ -161,7 +176,18 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
         day={day}
         publishedOnly={
           isNytGame(game) ||
-          ['chainle', 'headcount', 'kabloom', 'famous', 'fermi', 'worldle', 'travle', 'maptap'].includes(game)
+          [
+            'chainle',
+            'headcount',
+            'kabloom',
+            'famous',
+            'fermi',
+            'worldle',
+            'travle',
+            'maptap',
+            'daily-roll',
+            'perceptle',
+          ].includes(game)
         }
         minDay={firstDay(game)}
         info={info}
@@ -203,6 +229,12 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
       {data && game === 'kabloom' && <KabloomPlay key={key} puzzle={data.puzzle as KabloomPuzzle} dailyDay={day} />}
       {data && game === 'famous' && <FamousPlay key={key} puzzle={data.puzzle as FamousPuzzle} dailyDay={day} />}
       {data && game === 'fermi' && <FermiPlay key={key} puzzle={data.puzzle as FermiPuzzle} dailyDay={day} />}
+      {data && game === 'daily-roll' && (
+        <DailyRollPlay key={key} puzzle={data.puzzle as DailyRollPuzzle} dailyDay={day} />
+      )}
+      {data && game === 'perceptle' && (
+        <PerceptlePlay key={key} puzzle={data.puzzle as PerceptlePuzzle} dailyDay={day} />
+      )}
       {data && game === 'worldle' && <WorldlePlay key={key} puzzle={data.puzzle as WorldlePuzzle} dailyDay={day} />}
       {data && game === 'travle' && <TravlePlay key={key} puzzle={data.puzzle as TravlePuzzle} dailyDay={day} />}
       {data && game === 'maptap' && <MapTapPlay key={key} puzzle={data.puzzle as MapTapPuzzle} dailyDay={day} />}

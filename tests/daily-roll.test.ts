@@ -14,7 +14,7 @@ import {
   replayDailyRoll,
 } from '../src/lib/daily-roll'
 import { dailyRollForDay } from '../src/lib/daily/daily-roll'
-import { dailyRollVerifier } from '../src/lib/daily/verify'
+import { VERIFIERS } from '../src/lib/daily/verify'
 import { dailyRollEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import synthetic from './fixtures/publisher/daily-roll-synthetic.json'
 
@@ -81,10 +81,7 @@ test('Daily Roll replays scoring, +7s bonus, streak multiplier, stall drain and 
     ),
     /Duplicate/,
   )
-  assert.match(
-    String(replayDailyRoll(puzzle, [...whiteoutMoves, { guess: 'Mercury', dtS: 1 }])),
-    /after Whiteout/,
-  )
+  assert.match(String(replayDailyRoll(puzzle, [...whiteoutMoves, { guess: 'Mercury', dtS: 1 }])), /after Whiteout/)
 })
 
 test('Daily Roll computes estimated and live rarity tiers', () => {
@@ -109,16 +106,14 @@ test('Daily Roll loader and verifier validate and score only the requested archi
     { guess: 'Venus', dtS: 1 },
     { guess: 'Earth', dtS: 1 },
   ]
-  const parsed = dailyRollVerifier.moves.parse(moves)
-  assert.deepEqual(await dailyRollVerifier.check(synthetic.sourceDate, parsed as never, {}), {
+  const parsed = VERIFIERS['daily-roll'].moves.parse(moves)
+  assert.deepEqual(await VERIFIERS['daily-roll'].check(synthetic.sourceDate, parsed as never, {}), {
     score: 30,
     stats: { n: 3, solved: false, sourceDate: synthetic.sourceDate, puzzleId: String(synthetic.editionId) },
   })
   assert.equal(
     archive.mock.calls[0]?.arguments[0],
-    'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/daily-roll/' +
-      synthetic.sourceDate +
-      '.json',
+    'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/daily-roll/' + synthetic.sourceDate + '.json',
   )
   const loaded = await dailyRollForDay(synthetic.sourceDate)
   assert.equal(loaded.category.name, 'Synthetic Planets')
@@ -142,8 +137,11 @@ test('Daily Roll helpers format storage keys and share text', () => {
   assert.equal(typeof replay, 'object')
   if (typeof replay !== 'string') {
     assert.equal(
-      dailyRollShareText({ date: synthetic.sourceDate, editionId: synthetic.editionId, category: puzzle.category }, replay),
-      `Daily Roll #99 · Planets\n470 pts · 6 planets named\n🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦\n🌨️ WHITEOUT · every answer, +380 time bonus\n2000-01-01 · sfjc.dev/games/daily-roll`,
+      dailyRollShareText(
+        { date: synthetic.sourceDate, editionId: synthetic.editionId, category: puzzle.category },
+        replay,
+      ),
+      `Daily Roll #99 · Planets\n❄️ 6/6 named · 470 pts\n🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦\n🌨️ WHITEOUT · every answer, +380 time bonus\n2000-01-01 · sfjc.dev/games/daily-roll`,
     )
   }
 })

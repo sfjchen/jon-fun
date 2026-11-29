@@ -25,7 +25,7 @@ import {
   type DailyRollReplay,
 } from '@/lib/daily-roll'
 import type { DailyRollPuzzle } from '@/lib/daily/daily-roll'
-import { logResult, type GameId } from '@/lib/results'
+import { logResult } from '@/lib/results'
 
 type DailyRollRun = {
   moves: DailyRollMove[]
@@ -81,8 +81,7 @@ function persistRun(
   replay: DailyRollReplay,
 ): boolean {
   if (run.over) {
-    // GameId is extended when daily-roll is registered on the shelf.
-    logResult('daily-roll' as GameId, replay.score, replay.n, dailyDay, {
+    logResult('daily-roll', replay.score, replay.n, dailyDay, {
       moves: run.moves,
       n: replay.n,
       solved: replay.whiteoutBonus > 0,
@@ -171,7 +170,13 @@ function SnowballHill({ count, mult, whiteout }: { count: number; mult: number; 
         strokeWidth="2.4"
         className="transition-all duration-300"
       />
-      <circle cx={cx - radius * 0.28} cy={slopeY - radius - radius * 0.15 + 3} r={radius * 0.22} fill={multColor} opacity="0.25" />
+      <circle
+        cx={cx - radius * 0.28}
+        cy={slopeY - radius - radius * 0.15 + 3}
+        r={radius * 0.22}
+        fill={multColor}
+        opacity="0.25"
+      />
     </svg>
   )
 }
@@ -288,7 +293,9 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
     setDraft('')
     setNow(t)
     setRun(nextRun)
-    setNotice(whiteout ? `WHITEOUT! +${gained.toLocaleString()} pts` : `${compiled.names[idx]} · +${gained} pts${timeAdded}`)
+    setNotice(
+      whiteout ? `WHITEOUT! +${gained.toLocaleString()} pts` : `${compiled.names[idx]} · +${gained} pts${timeAdded}`,
+    )
     if (!persistRun(key, nextRun, dailyDay, puzzle, nextReplay)) {
       setNotice('Progress is available only in this tab.')
     }

@@ -181,11 +181,7 @@ function matchOne(compiled: CompiledCategory, raw: string, foundSet: ReadonlySet
 }
 
 /** Resolves a guess against the compiled category, honoring St-as-State when enabled. */
-export function matchDailyRollGuess(
-  compiled: CompiledCategory,
-  raw: string,
-  foundSet: ReadonlySet<number>,
-): number {
+export function matchDailyRollGuess(compiled: CompiledCategory, raw: string, foundSet: ReadonlySet<number>): number {
   if (compiled.category.stState && /\bst\b\.?/i.test(raw)) {
     const alt = raw.replace(/\bst\b\.?/gi, 'State')
     const ex = (k: string) => {
@@ -203,10 +199,7 @@ export function matchDailyRollGuess(
 }
 
 /** Replays timed Daily Roll moves and returns the score, multiplier peak and Whiteout bonus. */
-export function replayDailyRoll(
-  edition: DailyRollEdition,
-  moves: readonly DailyRollMove[],
-): DailyRollReplay | string {
+export function replayDailyRoll(edition: DailyRollEdition, moves: readonly DailyRollMove[]): DailyRollReplay | string {
   const compiled = compileDailyRollCategory(edition.category)
   const found: number[] = []
   const foundSet = new Set<number>()
@@ -277,11 +270,7 @@ export function replayDailyRoll(
 }
 
 /** Returns the percentage (0..100) of players who named an answer, falling back to estimated tiers. */
-export function dailyRollAnswerPct(
-  category: DailyRollCategory,
-  name: string,
-  rarity?: DailyRollRarity | null,
-): number {
+export function dailyRollAnswerPct(category: DailyRollCategory, name: string, rarity?: DailyRollRarity | null): number {
   if (rarity && rarity.players >= DAILY_ROLL_RARITY_MIN_PLAYERS) {
     return Math.round(((rarity.counts[name] || 0) / rarity.players) * 100)
   }
@@ -298,11 +287,7 @@ export function dailyRollAnswerPct(
 }
 
 /** Reports whether an answer qualifies as rare under live or estimated rarity rules. */
-export function isDailyRollRare(
-  category: DailyRollCategory,
-  name: string,
-  rarity?: DailyRollRarity | null,
-): boolean {
+export function isDailyRollRare(category: DailyRollCategory, name: string, rarity?: DailyRollRarity | null): boolean {
   const real = Boolean(rarity && rarity.players >= DAILY_ROLL_RARITY_MIN_PLAYERS)
   if (category.open && real && rarity) {
     return ((rarity.counts[name] || 0) / rarity.players) * 100 < 5
@@ -312,10 +297,7 @@ export function isDailyRollRare(
 }
 
 /** Returns the single untied rarest answer named on the day when enough players exist. */
-export function dailyRollRarestOfDay(
-  names: readonly string[],
-  rarity?: DailyRollRarity | null,
-): string | null {
+export function dailyRollRarestOfDay(names: readonly string[], rarity?: DailyRollRarity | null): string | null {
   if (!rarity || rarity.players < DAILY_ROLL_RARITY_MIN_PLAYERS) return null
   const pool = names.filter((n) => (rarity.counts[n] ?? 0) > 0)
   if (pool.length === 0) return null
@@ -329,17 +311,18 @@ export function dailyRollShareText(
   puzzle: { date: string; editionId: number | string; category: DailyRollCategory },
   replay: DailyRollReplay,
 ): string {
-  const pool = puzzle.category.numeric ? Infinity : (puzzle.category.answers?.length ?? 0)
+  // The publisher counts against the list only when it is closed: an open or numeric category shows no total or bar.
+  const pool = puzzle.category.numeric || puzzle.category.open ? 0 : (puzzle.category.answers?.length ?? 0)
   const lines = [
     `Daily Roll #${puzzle.editionId} · ${puzzle.category.short ?? puzzle.category.name}`,
-    `${replay.score.toLocaleString()} pts · ${replay.n} ${puzzle.category.unit}`,
+    `❄️ ${replay.n}${pool ? `/${pool}` : ''} named · ${replay.score.toLocaleString('en-US')} pts`,
   ]
-  if (Number.isFinite(pool) && pool > 0) {
+  if (pool > 0) {
     const filled = Math.round((replay.n / pool) * 10)
     lines.push('🟦'.repeat(filled) + '⬜'.repeat(10 - filled))
   }
   if (replay.whiteoutBonus > 0) {
-    lines.push(`🌨️ WHITEOUT · every answer, +${replay.whiteoutBonus.toLocaleString()} time bonus`)
+    lines.push(`🌨️ WHITEOUT · every answer, +${replay.whiteoutBonus.toLocaleString('en-US')} time bonus`)
   }
   lines.push(`${puzzle.date} · sfjc.dev/games/daily-roll`)
   return lines.join('\n')

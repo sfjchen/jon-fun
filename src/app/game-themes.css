@@ -14,6 +14,8 @@
   --g-famous: #0284c7;
   --g-fermi: #4338ca;
   --g-geo: #15803d;
+  --g-daily-roll: #2f7fb5;
+  --g-perceptle: #a21caf;
   --game-color: #111318;
   --ink-bg: #fff;
   --ink-paper: #f5f6f8;
@@ -126,6 +128,12 @@
     animation: none;
     stroke-dashoffset: 0;
   }
+}
+[data-game-theme='daily-roll'] {
+  --game-color: var(--g-daily-roll);
+}
+[data-game-theme='perceptle'] {
+  --game-color: var(--g-perceptle);
 }
 [data-game-theme='geo'] {
   --game-color: var(--g-geo);

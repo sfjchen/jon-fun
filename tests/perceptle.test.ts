@@ -12,7 +12,7 @@ import {
   scorePerceptleEvent,
 } from '../src/lib/perceptle'
 import { perceptleForDay } from '../src/lib/daily/perceptle'
-import { perceptleVerifier } from '../src/lib/daily/verify'
+import { VERIFIERS } from '../src/lib/daily/verify'
 import { perceptleEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import synthetic from './fixtures/publisher/perceptle-synthetic.json'
 
@@ -50,16 +50,14 @@ test('Perceptle replays 5 event errors and rejects malformed inputs', () => {
 test('Perceptle loader and verifier validate and score only the requested archived sheet', async (t) => {
   assert.throws(() => validatePublisherEdition('perceptle', synthetic.sourceDate, { ...synthetic, payload: {} }))
   const archive = t.mock.method(globalThis, 'fetch', async () => Response.json(synthetic))
-  const parsed = perceptleVerifier.moves.parse([0, 0, 0, 0, 0])
-  assert.deepEqual(await perceptleVerifier.check(synthetic.sourceDate, parsed as never, {}), {
+  const parsed = VERIFIERS.perceptle.moves.parse([0, 0, 0, 0, 0])
+  assert.deepEqual(await VERIFIERS.perceptle.check(synthetic.sourceDate, parsed as never, {}), {
     score: 100,
     stats: { n: 5, max: 100, solved: true, sourceDate: synthetic.sourceDate, puzzleId: String(synthetic.editionId) },
   })
   assert.equal(
     archive.mock.calls[0]?.arguments[0],
-    'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/perceptle/' +
-      synthetic.sourceDate +
-      '.json',
+    'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/perceptle/' + synthetic.sourceDate + '.json',
   )
   const loaded = await perceptleForDay(synthetic.sourceDate)
   assert.equal(loaded.seed, '2000-01-01')

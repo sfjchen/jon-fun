@@ -18,7 +18,6 @@ if (!html.includes('Perceptle')) throw new Error('Unexpected Perceptle page')
 
 const editionId = perceptlePuzzleNumber(day)
 const variant = perceptleVariant(day)
-const seed = variant === 'friday' ? `${day}:friday` : day
 
 const sheet = validatePublisherEdition('perceptle', day, {
   format: 'publisher-edition/v1',
@@ -28,7 +27,8 @@ const sheet = validatePublisherEdition('perceptle', day, {
   sourceUrl,
   payload: {
     variant,
-    seed,
+    // The publisher seeds every variant with the plain date.
+    seed: day,
     events: [...PERCEPTLE_EVENTS],
   },
 })

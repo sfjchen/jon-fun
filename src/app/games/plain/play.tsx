@@ -215,9 +215,7 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
   const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
   const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
   const share = finalReplay ? plainShareText(puzzle, finalReplay) : ''
-  const sortedCandidates = activeRound
-    ? [...activeRound.candidates].sort((a, b) => a.name.localeCompare(b.name))
-    : []
+  const sortedCandidates = activeRound ? [...activeRound.candidates].sort((a, b) => a.name.localeCompare(b.name)) : []
 
   return (
     <section className="mx-auto w-full max-w-xl space-y-3" data-testid="plain-play">
@@ -257,7 +255,10 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
           {(activeRaw.images ?? []).some((img) => typeof img?.src === 'string' && img.src.length > 0) && (
             <div className="grid gap-2 sm:grid-cols-2">
               {(activeRaw.images ?? [])
-                .filter((img): img is { src: string; alt?: string | null } => typeof img?.src === 'string' && img.src.length > 0)
+                .filter(
+                  (img): img is { src: string; alt?: string | null } =>
+                    typeof img?.src === 'string' && img.src.length > 0,
+                )
                 .map((img, i) => (
                   // Publisher round images come from external URLs outside Next image domain config.
                   // eslint-disable-next-line @next/next/no-img-element
@@ -301,7 +302,9 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
                   type="text"
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
-                  placeholder={activeRound.yearMode ? 'Enter a year (e.g. 1969)' : 'Enter a number (e.g. 42, $500, 3.5M)'}
+                  placeholder={
+                    activeRound.yearMode ? 'Enter a year (e.g. 1969)' : 'Enter a number (e.g. 42, $500, 3.5M)'
+                  }
                   autoComplete="off"
                   className="min-h-11 min-w-44 flex-1 rounded-lg border border-[var(--ink-border)] bg-[var(--ink-bg)] px-3 text-base"
                 />
@@ -320,7 +323,9 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
           ) : (
             <div className="space-y-3 rounded-lg border border-[var(--ink-border)] bg-[var(--ink-bg)] p-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className={`rounded-full px-3 py-0.5 text-xs font-bold ${TIER_STYLE[roundScores[activeIndex]!.tier].badge}`}>
+                <span
+                  className={`rounded-full px-3 py-0.5 text-xs font-bold ${TIER_STYLE[roundScores[activeIndex]!.tier].badge}`}
+                >
                   {roundScores[activeIndex]!.tier}
                 </span>
                 <span className="font-bold tabular-nums">
@@ -330,12 +335,7 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
               </div>
               <p className="text-xs whitespace-pre-line text-[var(--ink-muted)]">{activeRound.reveal}</p>
               <div className="flex justify-center pt-1">
-                <button
-                  type="button"
-                  className={button}
-                  data-hotkey="Enter Space"
-                  onClick={() => setRevealRound(null)}
-                >
+                <button type="button" className={button} data-hotkey="Enter Space" onClick={() => setRevealRound(null)}>
                   {activeIndex + 1 < PLAIN_ROUNDS ? 'Next round' : 'See result'}
                 </button>
               </div>

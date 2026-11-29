@@ -203,15 +203,15 @@ Scheduled on 2026-11-29: cycles at 07:00 and 12:30 that day (Codex's 5-hour wind
 Each job is a dated loader in `src/lib/daily/<game>.ts`, a pure scoring function in `src/lib/<game>.ts`, a server check in `src/lib/daily/verify.ts` shaped like `famous`, a fixture in `tests/fixtures/publisher/` and unit tests. Model it on Who's More Famous (`src/lib/famous.ts`, `src/lib/daily/famous.ts`, `tests/famous.test.ts`).
 
 1. ~~Fermi~~ - done in cycle 1129a (loader, scoring checked against fermi.gg's own bundle, server check, tests).
-2. Who's More Famous - resolve the sheet's site-relative image paths, and return a clear "not released yet" error for a day with no sheet.
-3. Worldle - 1 archived edition (the daily capture adds more).
-4. Travle - 1 archived edition.
-5. MapTap - 1 archived edition.
-6. Noillirk (Crowdict) - the dated answer key with aliases and crowd counts or per-answer points, for the 45 archived prompt sheets.
-7. Daily Roll - the scoring formula, live rarity, timer, streak and Whiteout rules.
-8. Plain - the closeness formula, guess validation, rounding and finale scoring.
-9. Kabloom and Headcount - past days.
-10. Bandle, Contexto, Perceptle, Poople - 1 real edition each with its scoring.
+2. ~~Who's More Famous~~ - done in cycle 1129x.
+3. ~~Worldle~~ - done in cycle 1129x.
+4. ~~Travle~~ - done in cycle 1129x.
+5. ~~MapTap~~ - done in cycle 1129x.
+6. Noillirk (Crowdict) - blocked (1129b): crowdict.com's archive API gives only the 10 prompt ids and labels, and answers are scored on its server with no aliases or counts exposed. Needs an answer-key export.
+7. ~~Daily Roll~~ - done in cycle 1129b. Owed: live rarity counts and the share text's snowball height line.
+8. Plain - loader, scoring, server check and player merged in 1129b, not on the shelf. Owed before it can rank: a source for the day's rounds on the day itself (the reveal is published after the day closes, so today is never playable), the full candidate table for target rounds (the reveal lists only the 4 closest, so every chip scores 72 or more), `K` 3.3 for editions before 2026-10-22, tiers by ratio (1.1, 1.35, 2) and the publisher's share text.
+9. Kabloom and Headcount past days - Kabloom blocked (1129b): kabloom.io's archive is paywalled. Headcount: `scripts/import-headcount.mjs` reads the public archive pages (39 parties), not in the daily capture yet. Owed: a loader that keeps the Supabase capture first and reads the archive only for past days with none.
+10. ~~Perceptle~~ done in 1129b. Poople - loader, server check and daily capture done in 1129b, player owed. Bandle blocked (its song database refuses public reads) and Contexto blocked (its API ranks 1 word at a time, with no dated table).
 
 ### Player jobs (Antigravity)
 
@@ -224,3 +224,7 @@ For each game above that has its loader and server check and no `src/app/games/<
 - 1129x (2026-11-29 10:01, 17 min, all on Antigravity since Codex's limit was hit): data jobs 2 to 5 and the Worldle, Travle and MapTap players. All 3 are on the Beta shelf in place of their framed or linked originals, with the retired Outline, Border hop and Pin drop results kept under them. Board scores: Worldle and Travle store 7 minus the guesses used (shown as `2/6` and `+1`), MapTap stores its weighted total of 1,000.
 - 1129x review fixes by Claude: MapTap's total now weights rounds 3, 4 and 5 by 2, 3 and 3 as maptap.gg's `getRoundScoreMultiplierFor` does (the worker summed 5 plain rounds to 500), its map got a sized frame (it covered the whole page), and `import-geography.mjs` accepts a MapTap edition file with no `readOrder`, which failed the 2026-11-29 capture.
 - Still owed on these 3: Worldle's and Travle's fixtures are synthetic, so their distance, direction and route marks are unchecked against the originals; Travle has no map; Worldle has no bonus rounds; none of the 3 has a browser test.
+- 1129b (2026-11-29 14:15, 21 min, all on Antigravity since Codex's limit was hit; the 12:30 start failed in 12 min on a DNS error with nothing produced): data jobs 7 to 10 and the Daily Roll, Plain and Perceptle players. Daily Roll and Perceptle are on the Beta shelf (11 games) in place of their framed originals. Board scores: Daily Roll stores its points, Perceptle the average of its 5 tests out of 100. The daily capture now saves Perceptle and Poople sheets.
+- 1129b review fixes by Claude: Perceptle draws all 5 tests from 1 generator seeded with the plain date, retries a failed dot layout and draws Split's roll on Fridays, as perceptle.net does (the worker seeded each test separately, so no day matched the original). Plain reads flight-time rounds ("14h 45m") as minutes, which failed 3 of 42 archived sheets. Daily Roll's share line follows the original. The Headcount loader change was dropped: it read the archive before the Supabase capture on every load.
+- Checked against the publishers' bundles in 1129b: Daily Roll's clock, multiplier, stall, Whiteout, matching and rarity rules, Plain's constants (and its formula against 7 archived reveal scores), Perceptle's sigmas, grades, generator and stimulus ranges. Not checked: Perceptle's error measures for Angle and Tempo. Perceptle's server check scores the 5 errors the browser measured, since taps and drags are not replayable.
+- Still owed on these 2: neither has a browser test, and neither has the original's look.

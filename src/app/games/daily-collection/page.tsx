@@ -30,6 +30,8 @@ const titles = [
   ['Travle', '/games/travle'],
   ['Worldle', '/games/worldle'],
   ['MapTap', '/games/maptap'],
+  ['Daily Roll', '/games/daily-roll'],
+  ['Perceptle', '/games/perceptle'],
   ...COLLECTION_PLAYERS.map((game) => [game.title, '/games/' + game.id] as const),
 ] as const
 

@@ -61,9 +61,7 @@ export function plainRunKey(day: string): string {
 /** Parses a numeric guess or reveal value, supporting commas, currency symbols, percents and k/m/b/t suffixes. */
 export function parsePlainNumber(raw: string): number | null {
   const cleaned = raw.trim().replace(/,/g, '')
-  const match = cleaned.match(
-    /^[~$€£]?\s*(-?\d+(?:\.\d+)?)(?:([kmbt])|\s*(thousand|million|billion|trillion))?\b/i,
-  )
+  const match = cleaned.match(/^[~$€£]?\s*(-?\d+(?:\.\d+)?)(?:([kmbt])|\s*(thousand|million|billion|trillion))?\b/i)
   if (!match) return null
   const num = Number(match[1])
   if (!Number.isFinite(num)) return null
@@ -195,10 +193,7 @@ export function plainRoundAltitude(points: number, elapsedSeconds?: number): num
 }
 
 /** Replays all 7 Plain rounds against a dated edition and returns total points and per-round results. */
-export function replayPlain(
-  edition: PlainEdition,
-  guesses: readonly (string | number | null)[],
-): PlainReplay | string {
+export function replayPlain(edition: PlainEdition, guesses: readonly (string | number | null)[]): PlainReplay | string {
   if (guesses.length !== PLAIN_ROUNDS) return 'Plain requires seven round guesses'
   const rounds: PlainRoundScore[] = []
   let score = 0
@@ -244,10 +239,7 @@ const TIER_MARK: Record<PlainTier, string> = {
 }
 
 /** Formats the share summary for a completed Plain sheet. */
-export function plainShareText(
-  puzzle: { date: string; editionId: number | string },
-  replay: PlainReplay,
-): string {
+export function plainShareText(puzzle: { date: string; editionId: number | string }, replay: PlainReplay): string {
   const marks = replay.rounds.map((r) => TIER_MARK[r.tier]).join('')
   return `Plain #${puzzle.editionId} · ${puzzle.date}\n${marks}\n${replay.score}/${PLAIN_MAX_POINTS} · sfjc.dev/games/plain`
 }

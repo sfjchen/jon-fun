@@ -53,6 +53,8 @@ export function PageShell({ children }: PageShellProps) {
     '/games/worldle',
     '/games/travle',
     '/games/maptap',
+    '/games/daily-roll',
+    '/games/perceptle',
     '/games/headcount',
     '/games/headcount/archive',
     '/games/chainle',
@@ -98,7 +100,11 @@ export function PageShell({ children }: PageShellProps) {
                               ? 'chainle'
                               : ['/games/worldle', '/games/travle', '/games/maptap'].includes(pathname ?? '')
                                 ? 'geo'
-                                : undefined
+                                : pathname === '/games/daily-roll'
+                                  ? 'daily-roll'
+                                  : pathname === '/games/perceptle'
+                                    ? 'perceptle'
+                                    : undefined
   /** Pages that play or sync under the player's name ask a visitor with none for it. */
   const usesName =
     ownDailyHeader ||

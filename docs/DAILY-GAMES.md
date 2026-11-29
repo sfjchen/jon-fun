@@ -23,6 +23,8 @@ Daily is the main shelf (`DAILY_IDS`: Connections, Wordle, Mini, Krillion, Anthr
 | Travle               | travle.earth, dated edition       | 2026-11-28 | extra guesses            | fewest extra guesses    | no                    |
 | MapTap               | maptap.gg, dated edition          | 2026-11-28 | weighted points of 1,000 | most points             | no                    |
 | Fermi                | fermi.gg, dated edition           | 2026-07-27 | average error factor     | lowest factor           | no                    |
+| Daily Roll           | playdailyroll.com, dated category | 2026-11-28 | points                   | most points             | no                    |
+| Perceptle            | perceptle.net, date-seeded tests  | 2026-11-29 | average of 100           | most points             | no                    |
 
 The full-size Crossword switches to the NYT daily on November 29 to preserve open rooms on November 28. Also here but off the boards - a daily SET (`/games/set`), and practice rounds from the sfjc.dev Orbs bank (`/games/orbs/archive`).
 
@@ -164,7 +166,7 @@ Aditri's daily games list (2026-11-26). Done means playable here with a ranked s
 | Who's More Famous | whosmorefamous.com            | Publisher player on sfjc.dev; manual result log     |
 | Kabloom           | kabloom.io                    | Native player with dated publisher archive          |
 | Plain             | playplain.app                 | Official player opens separately; manual result log |
-| Daily Roll        | playdailyroll.com             | Publisher player on sfjc.dev; manual result log     |
+| Daily Roll        | playdailyroll.com             | Native player on the Beta shelf                     |
 | Bandle            | bandle.app                    | Publisher player on sfjc.dev; manual result log     |
 | Dartle, Kegillion | dartle.net, kegillion.io      | Not wanted                                          |
 

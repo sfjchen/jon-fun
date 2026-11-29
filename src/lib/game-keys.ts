@@ -93,6 +93,18 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Enter', 'Lock in the pin, then go to the next place'],
     ['S', 'Copy the result'],
   ],
+  'daily-roll': [
+    ['Enter Space', 'Start the roll'],
+    ['A-Z', 'Type an answer'],
+    ['Enter', 'Add the answer'],
+    ['S', 'Copy the result'],
+  ],
+  perceptle: [
+    ['0-9 Enter', 'Type the dot count and lock it in'],
+    ['Space', 'Tap the beat'],
+    ['Enter Space', 'Next test'],
+    ['S', 'Copy the result'],
+  ],
   headcount: [
     ['Tab', 'Move between controls'],
     ['← → ↑ ↓', 'Adjust a slider or choose an option'],

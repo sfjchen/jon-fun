@@ -27,6 +27,8 @@ export type GameId =
   | 'worldle'
   | 'travle'
   | 'maptap'
+  | 'daily-roll'
+  | 'perceptle'
 export const GAMES: Record<
   GameId,
   { title: string; url: string; max: number; unit: string; rules: string; lowerIsBetter?: boolean }
@@ -63,6 +65,22 @@ export const GAMES: Record<
     unit: 'points',
     rules:
       'Name the territory from its outline in 6 guesses. 6 points for the first guess down to 1 for the sixth, 0 for a miss. Your first finished sheet ranks.',
+  },
+  'daily-roll': {
+    title: 'Daily Roll',
+    url: '/games/daily-roll',
+    max: 0,
+    unit: 'points',
+    rules:
+      'Name as many as you can before the clock runs out. 10 points an answer times the multiplier, which climbs every 3 answers up to 5×, plus 10 a second left for naming them all. Your first finished roll ranks.',
+  },
+  perceptle: {
+    title: 'Perceptle',
+    url: '/games/perceptle',
+    max: 100,
+    unit: 'points',
+    rules:
+      '5 perception tests, each scored out of 100 by how far off you were. The day’s score is their average. Your first finished sheet ranks.',
   },
   travle: {
     title: 'Travle',
@@ -199,6 +217,8 @@ export const BETA_IDS: GameId[] = [
   'worldle',
   'travle',
   'maptap',
+  'daily-roll',
+  'perceptle',
 ]
 /** Every game with a daily puzzle and a verified score, Daily first. Each shelf lists its own in this order. */
 export const GAME_IDS: GameId[] = [...DAILY_IDS, ...BETA_IDS]
@@ -261,7 +281,7 @@ export function formatGameScore(game: GameId, score: number): string {
   // Both score 7 minus the guess that solved it, shown the publisher's way: Worldle's guess count, Travle's extras.
   if (game === 'worldle') return `${score > 0 ? 7 - score : 'X'}/6`
   if (game === 'travle') return score > 0 ? `+${6 - score}` : 'X'
-  if (game === 'maptap') return `${score}/${GAMES.maptap.max}`
+  if (game === 'maptap' || game === 'perceptle') return `${score}/${GAMES[game].max}`
   return game === 'mini'
     ? formatTime(Math.round(score))
     : game === 'connections'

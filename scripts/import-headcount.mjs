@@ -69,7 +69,7 @@ export function parseHeadcountArchive(html, editionId, date) {
       const match = rawNum.match(/The typical answer:\s*([^\d-]*)(-?\d+(?:\.\d+)?)\s*(.*)$/i)
       if (!match) throw new Error(`Missing typical answer in #${editionId}`)
       const median = Number(match[2])
-      const unit = (match[1].trim() || match[3].trim()) || undefined
+      const unit = match[1].trim() || match[3].trim() || undefined
       return { type, text, ...(unit ? { unit } : {}), median }
     }
     const items = section.querySelectorAll('ul.bars li')

@@ -312,27 +312,43 @@ export const VERIFIERS: Record<GameId, Verifier> = {
           }
     },
   ),
-}
-
-/** Replays timed Daily Roll moves against the day's archived edition; ready to wire into VERIFIERS on registration. */
-export const dailyRollVerifier = verifier(
-  z.array(z.object({ guess: z.string().trim().min(1).max(120), dtS: z.number().finite().min(0).max(3600) })).max(500),
-  async (day, moves) => {
-    const sheet = await dailyRollForDay(day)
-    const result = replayDailyRoll(sheet, moves)
+  // Daily Roll replays each timed answer against the day's list: the clock, the multiplier, its stall drain and Whiteout.
+  'daily-roll': verifier(
+    z.array(z.object({ guess: z.string().trim().min(1).max(120), dtS: z.number().finite().min(0).max(3600) })).max(500),
+    async (day, moves) => {
+      const sheet = await dailyRollForDay(day)
+      const result = replayDailyRoll(sheet, moves)
+      return typeof result === 'string'
+        ? result
+        : {
+            score: result.score,
+            stats: {
+              n: result.n,
+              solved: result.whiteoutBonus > 0,
+              sourceDate: sheet.date,
+              puzzleId: String(sheet.editionId),
+            },
+          }
+    },
+  ),
+  // Perceptle scores the 5 raw errors the player measured, since the taps and drags themselves are not replayable.
+  perceptle: verifier(z.array(z.number().finite().min(0)).length(PERCEPTLE_EVENTS.length), async (day, rawErrors) => {
+    const sheet = await perceptleForDay(day)
+    const result = replayPerceptle(sheet, rawErrors)
     return typeof result === 'string'
       ? result
       : {
-          score: result.score,
+          score: result.total,
           stats: {
-            n: result.n,
-            solved: result.whiteoutBonus > 0,
+            n: PERCEPTLE_EVENTS.length,
+            max: 100,
+            solved: result.total >= 95,
             sourceDate: sheet.date,
             puzzleId: String(sheet.editionId),
           },
         }
-  },
-)
+  }),
+}
 
 /** Replays 7 Plain round guesses against the day's archived edition; ready to wire into VERIFIERS on registration. */
 export const plainVerifier = verifier(
@@ -355,30 +371,12 @@ export const plainVerifier = verifier(
   },
 )
 
-/** Replays 5 Perceptle raw errors against the day's archived edition; ready for VERIFIERS on registration. */
-export const perceptleVerifier = verifier(
-  z.array(z.number().finite().min(0)).length(PERCEPTLE_EVENTS.length),
-  async (day, rawErrors) => {
-    const sheet = await perceptleForDay(day)
-    const result = replayPerceptle(sheet, rawErrors)
-    return typeof result === 'string'
-      ? result
-      : {
-          score: result.total,
-          stats: {
-            n: PERCEPTLE_EVENTS.length,
-            max: 100,
-            solved: result.total >= 95,
-            sourceDate: sheet.date,
-            puzzleId: String(sheet.editionId),
-          },
-        }
-  },
-)
-
 /** Replays a Poople word ladder against the day's archived edition; ready for VERIFIERS on registration. */
 export const poopleVerifier = verifier(
-  z.array(z.string().regex(/^[a-zA-Z]{4}$/)).min(2).max(50),
+  z
+    .array(z.string().regex(/^[a-zA-Z]{4}$/))
+    .min(2)
+    .max(50),
   async (day, path) => {
     const sheet = await poopleForDay(day)
     const result = replayPoople(sheet, path)
