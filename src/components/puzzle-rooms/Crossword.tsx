@@ -123,6 +123,22 @@ function CrosswordGrid({
   const crossing = clues.filter((clue) => clue.cells.includes(active))
   const selected = crossing.find((clue) => clue.direction === direction) ?? crossing[0]
   const highlighted = new Set(selected?.cells)
+  // A pinch-zoomed phone shows only part of the page, which cut the pinned clue off. While zoomed, the clue bar
+  // follows the visible part of the screen at its normal size instead.
+  const [zoom, setZoom] = useState('')
+  useEffect(() => {
+    const view = window.visualViewport
+    if (!view) return
+    const place = () =>
+      setZoom(view.scale > 1.02 ? `translate(${view.offsetLeft}px, ${view.offsetTop}px) scale(${1 / view.scale})` : '')
+    place()
+    view.addEventListener('resize', place)
+    view.addEventListener('scroll', place)
+    return () => {
+      view.removeEventListener('resize', place)
+      view.removeEventListener('scroll', place)
+    }
+  }, [])
   const filled = Object.keys(entries).length
   useEffect(() => onCell(active), [onCell, active])
   // The square each other player is on, for a thin outline in their colour with their initial.
@@ -251,7 +267,15 @@ function CrosswordGrid({
       </div>
       <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.85fr)]">
         <section aria-label="Crossword board">
-          <div className="sticky top-0 z-10 mb-2 flex min-h-12 items-center justify-between gap-2 rounded-md bg-[var(--ink-paper)] px-3 py-2">
+          {/* Keeps the grid in place while the zoomed clue bar is lifted out of the page flow. */}
+          {zoom && <div aria-hidden className="mb-2 min-h-12" />}
+          <div
+            className={
+              'z-10 mb-2 flex min-h-12 items-center justify-between gap-2 rounded-md bg-[var(--ink-paper)] px-3 py-2 ' +
+              (zoom ? 'fixed top-0 left-0 w-screen origin-top-left shadow' : 'sticky top-0')
+            }
+            style={zoom ? { transform: zoom } : undefined}
+          >
             {selected && (
               <p className="text-sm">
                 <strong>

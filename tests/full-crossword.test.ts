@@ -39,3 +39,23 @@ test('unavailable NYT editions stay unavailable and existing collaborative board
   await assert.rejects(crosswordForDay('2026-11-29', false), /NYT daily crossword unavailable/)
   assert.equal(source.mock.callCount(), 1)
 })
+
+test('a crossword word loses its credit when a square is erased, and the next player to fill it takes it', async () => {
+  const { creditWords } = await import('../src/lib/puzzle-rooms/server')
+  const clues = [
+    { number: 1, direction: 'Across', cells: [0, 1] },
+    { number: 1, direction: 'Down', cells: [0, 2] },
+  ]
+  const a = { seat: 'a' },
+    b = { seat: 'b' }
+  let players: { seat: string; words?: string[] }[] = [a, b]
+  players = creditWords(players, clues, { 0: 'X' }, { 0: 'X', 1: 'Y' }, a)
+  assert.deepEqual(players[0]!.words, ['1 Across'])
+  // Typing over a letter keeps the word filled, so the credit stays.
+  players = creditWords(players, clues, { 0: 'X', 1: 'Y' }, { 0: 'X', 1: 'Z' }, b)
+  assert.deepEqual(players[0]!.words, ['1 Across'])
+  players = creditWords(players, clues, { 0: 'X', 1: 'Z' }, { 0: 'X' }, b)
+  assert.deepEqual(players[0]!.words, [])
+  players = creditWords(players, clues, { 0: 'X' }, { 0: 'X', 1: 'Q' }, b)
+  assert.deepEqual(players[1]!.words, ['1 Across'])
+})

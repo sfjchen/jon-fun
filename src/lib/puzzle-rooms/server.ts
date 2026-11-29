@@ -6,7 +6,7 @@ import { crosswordFirstDay, crosswordForDay, type CrosswordPuzzle } from './cros
 import { cellEntry, type Room, type RoomGame } from './types'
 
 type StoredPuzzle = { game: 'crossword'; board: CrosswordPuzzle }
-/** A seat in a room. `words` lists the clues (`12 Across`) this seat was first to fill in, right or wrong. */
+/** A seat in a room. `words` lists the clues (`12 Across`) this seat filled in, right or wrong, that are still filled. */
 type Player = { seat: string; name: string; seq: number; device?: string; late?: true; words?: string[] }
 type Row = {
   id: string
@@ -149,6 +149,31 @@ export async function readRoom(id: string) {
   return publicRoom(row)
 }
 
+/**
+ * Returns the seats with their word credit after an edit. A word belongs to the player who filled its last open
+ * square, right or wrong, only while every square of it stays filled: once anyone erases a square, the credit is
+ * gone, and whoever fills the word again takes it.
+ */
+export function creditWords<P extends { seat: string; words?: string[] }>(
+  players: P[],
+  clues: { number: number | string; direction: string; cells: number[] }[],
+  before: Record<number, string>,
+  after: Record<number, string>,
+  actor: { seat: string },
+): P[] {
+  const label = (clue: { number: number | string; direction: string }) => `${clue.number} ${clue.direction}`
+  const open = new Set(clues.filter((clue) => !clue.cells.every((cell) => after[cell])).map(label))
+  const kept = players.map((p) =>
+    p.words?.some((w) => open.has(w)) ? { ...p, words: p.words.filter((w) => !open.has(w)) } : p,
+  )
+  const taken = new Set(kept.flatMap((p) => p.words ?? []))
+  const won = clues
+    .filter((clue) => clue.cells.every((cell) => after[cell]) && !clue.cells.every((cell) => before[cell]))
+    .map(label)
+    .filter((word) => !taken.has(word))
+  return kept.map((p) => (p.seat === actor.seat && won.length ? { ...p, words: [...(p.words ?? []), ...won] } : p))
+}
+
 function apply(row: Row, action: z.infer<typeof roomAction>): Change | null {
   const player = row.players.find((player) => player.seat === action.seat)
   if (action.action === 'join') {
@@ -191,14 +216,8 @@ function apply(row: Row, action: z.infer<typeof roomAction>): Change | null {
     if (edit.value) entries[edit.cell] = edit.value
     else delete entries[edit.cell]
   }
-  // A word goes to the first player to fill its last open square, right or wrong, and stays theirs if erased.
-  const taken = new Set(row.players.flatMap((p) => p.words ?? []))
-  const words = clues
-    .filter((clue) => clue.cells.every((cell) => entries[cell]) && !clue.cells.every((cell) => row.entries[cell]))
-    .map((clue) => `${clue.number} ${clue.direction}`)
-    .filter((word) => !taken.has(word))
-  const players = row.players.map((p) =>
-    p === player ? { ...p, seq: action.seq, ...(words.length && { words: [...(p.words ?? []), ...words] }) } : p,
+  const players = creditWords(row.players, clues, row.entries, entries, player).map((p) =>
+    p.seat === player.seat ? { ...p, seq: action.seq } : p,
   )
   return { players, entries, solved: solution.every((answer, cell) => !answer || entries[cell] === answer) }
 }
