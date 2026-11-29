@@ -665,10 +665,11 @@ export default function SpellingBee() {
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2 md:gap-x-10 md:gap-y-4">
         <section className="order-2 flex flex-col items-center md:order-1 md:row-span-2">
-          <div className="[container-type:inline-size] relative flex h-12 w-full items-center justify-center md:h-16">
+          {/* The toast sits above the entry, so a rejected word stays readable while it shakes. */}
+          <div className="[container-type:inline-size] relative flex h-20 w-full items-end justify-center md:h-24">
             {toast && (
               <div
-                className="absolute -top-1 rounded-md px-3 py-1.5 text-sm font-semibold shadow"
+                className="absolute top-0 rounded-md px-3 py-1.5 text-sm font-semibold shadow"
                 style={{
                   background: toast.ok ? 'var(--ink-bg)' : '#1a1a1a',
                   color: toast.ok ? 'var(--ink-text)' : '#fff',
@@ -685,7 +686,7 @@ export default function SpellingBee() {
             )}
             <p
               data-testid="sb-entry"
-              className="mt-4 max-w-full text-3xl font-bold tracking-wide whitespace-nowrap uppercase md:mt-6"
+              className="max-w-full text-3xl font-bold tracking-wide whitespace-nowrap uppercase"
               style={{
                 animation: shake ? 'sb-shake .3s 2' : undefined,
                 // Long entries shrink to fit the column instead of spilling off a phone screen.

@@ -99,6 +99,8 @@ function SharedCrossword({ room, seat, edit, controls, peers, onCell }: RoomBoar
 }
 
 const directions = ['Across', 'Down'] as const
+/** The clue bar's previous and next buttons, a full thumb-sized target each. */
+const arrow = 'grid size-10 shrink-0 place-items-center rounded-md text-2xl leading-none hover:bg-[var(--ink-border)]'
 
 function CrosswordGrid({
   puzzle,
@@ -199,6 +201,12 @@ function CrosswordGrid({
     if (previous !== undefined) focus(previous)
   }
 
+  /** Steps to the previous or next clue in list order, wrapping from the last Down to the first Across. */
+  function step(back: boolean) {
+    const at = selected ? clues.indexOf(selected) : 0
+    pick(clues[(at + (back ? -1 : 1) + clues.length) % clues.length]!)
+  }
+
   function onKey(event: KeyboardEvent<HTMLInputElement>, cell: number) {
     if (event.altKey || event.metaKey || event.ctrlKey || event.nativeEvent.isComposing) return
     const key = event.key
@@ -215,11 +223,8 @@ function CrosswordGrid({
       const other = crossing.find((clue) => clue !== selected)
       if (other) setDirection(other.direction)
     } else if (key === 'Tab' || key === 'Enter' || key === '[' || key === ']') {
-      // Steps through the clues in list order, wrapping from the last Down to the first Across.
       event.preventDefault()
-      const back = key === '[' || (key === 'Tab' && event.shiftKey)
-      const at = selected ? clues.indexOf(selected) : 0
-      pick(clues[(at + (back ? -1 : 1) + clues.length) % clues.length]!)
+      step(key === '[' || (key === 'Tab' && event.shiftKey))
     } else if ((key === 'Home' || key === 'End') && selected) {
       event.preventDefault()
       focus(selected.cells.at(key === 'Home' ? 0 : -1)!)
@@ -275,13 +280,17 @@ function CrosswordGrid({
           {zoom && <div aria-hidden className="mb-2 min-h-12" />}
           <div
             className={
-              'z-10 mb-2 flex min-h-12 items-center justify-between gap-2 rounded-md bg-[var(--ink-paper)] px-3 py-2 ' +
+              'z-10 mb-2 flex min-h-12 items-center gap-2 rounded-md bg-[var(--ink-paper)] px-1 py-2 ' +
               (zoom ? 'fixed top-0 left-0 w-screen origin-top-left shadow' : 'sticky top-0')
             }
             style={zoom ? { transform: zoom } : undefined}
           >
+            {/* Phones have no Tab key, so arrows either side of the clue step through the clues. */}
+            <button type="button" className={arrow} aria-label="Previous clue" onClick={() => step(true)}>
+              ‹
+            </button>
             {selected && (
-              <p className="text-sm">
+              <p className="mr-auto text-sm">
                 <strong>
                   {selected.number} {selected.direction}
                 </strong>{' '}
@@ -301,6 +310,9 @@ function CrosswordGrid({
                 Switch
               </button>
             )}
+            <button type="button" className={arrow} aria-label="Next clue" onClick={() => step(false)}>
+              ›
+            </button>
           </div>
           <div
             className="[container-type:inline-size] grid w-full overflow-hidden border border-[#445161] bg-[#445161]"
@@ -398,7 +410,9 @@ function CrosswordGrid({
           </div>
           {!solved && (
             <div className="mt-2 flex flex-wrap items-center gap-2">
-              <p className="mr-auto text-xs text-[var(--ink-muted)]">Arrow keys move · Space switches direction</p>
+              <p className="mr-auto text-xs text-[var(--ink-muted)] pointer-coarse:invisible">
+                Arrow keys move · Space switches direction
+              </p>
               <button
                 type="button"
                 className={action}
