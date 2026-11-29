@@ -30,7 +30,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
         </Link>
       </div>
       <form action="/games/noillirk" method="get" className="flex flex-wrap items-center gap-2 text-sm">
-        <label htmlFor="crowdict-date">Puzzle date</label>
+        <label htmlFor="crowdict-date" className="sr-only sm:not-sr-only">
+          Puzzle date
+        </label>
         <input
           id="crowdict-date"
           name="d"

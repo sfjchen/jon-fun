@@ -423,7 +423,7 @@ export function ReaderStudio({ routeBase }: ReaderStudioProps) {
   return (
     <section className="space-y-6">
       <div
-        className="rounded-3xl border p-5 md:p-6"
+        className="rounded-3xl border p-3 sm:p-5 md:p-6"
         style={{ backgroundColor: 'var(--ink-paper)', borderColor: 'var(--ink-border)' }}
       >
         <div className="mb-4">
@@ -440,7 +440,7 @@ export function ReaderStudio({ routeBase }: ReaderStudioProps) {
             <h2 className="mb-3 font-lora text-2xl font-semibold" style={{ color: 'var(--ink-text)' }}>
               Sample shelf
             </h2>
-            <div className="grid gap-3 md:grid-cols-3">
+            <div className="grid gap-2 sm:gap-3 md:grid-cols-3">
               {samples.map((item) => (
                 <div
                   key={item.id}
@@ -522,7 +522,7 @@ export function ReaderStudio({ routeBase }: ReaderStudioProps) {
                   value={pasteText}
                   onChange={(event) => setPasteText(event.target.value)}
                   placeholder="Paste a whole book, several chapters, or a long article. Chapter headings like 'Chapter 12' are detected automatically."
-                  className="min-h-[320px] w-full rounded-3xl border px-4 py-4 text-sm outline-none"
+                  className="min-h-[180px] w-full rounded-3xl border px-4 py-4 text-sm outline-none sm:min-h-[320px]"
                   style={{
                     borderColor: 'var(--ink-border)',
                     backgroundColor: 'var(--ink-bg)',
@@ -603,7 +603,7 @@ export function ReaderStudio({ routeBase }: ReaderStudioProps) {
           </div>
 
           <div
-            className="rounded-3xl border p-5"
+            className="order-first rounded-3xl border p-3 sm:p-5 xl:order-none"
             style={{ borderColor: 'var(--ink-border)', backgroundColor: 'var(--ink-bg)' }}
           >
             <h2 className="mb-3 font-lora text-2xl font-semibold" style={{ color: 'var(--ink-text)' }}>
@@ -750,7 +750,7 @@ export function ReaderStudio({ routeBase }: ReaderStudioProps) {
 
       {draft ? (
         <div
-          className="rounded-3xl border p-5 md:p-6"
+          className="rounded-3xl border p-3 sm:p-5 md:p-6"
           data-testid="reader-import-preview"
           style={{ backgroundColor: 'var(--ink-paper)', borderColor: 'var(--ink-border)' }}
         >

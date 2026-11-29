@@ -32,7 +32,7 @@ export default function JeopardyPlayer({
   const [open, setOpen] = useState<{ col: number; row: number } | null>(null)
   const [revealed, setRevealed] = useState(false)
   const rowsCount = board.categories[0]?.clues.length ?? 5
-  const COL_MIN_WIDTH_PX = 90
+  const COL_MIN_WIDTH_PX = 56
 
   const teamLayout = useMemo(() => {
     // Keep sizing consistent for 5+ teams (including 9–12): wrap into more rows instead of shrinking.
@@ -98,16 +98,16 @@ export default function JeopardyPlayer({
   }, [dispatchPlayOp])
 
   return (
-    <div className="flex flex-col p-4">
-      <div className="mb-4 flex items-center justify-between">
+    <div className="flex flex-col sm:p-4">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <button
           onClick={onBack}
-          className="rounded-lg border px-4 py-2 hover:opacity-90"
+          className="rounded-lg border px-3 py-1.5 text-sm hover:opacity-90 sm:px-4 sm:py-2 sm:text-base"
           style={{ backgroundColor: 'var(--ink-paper)', borderColor: 'var(--ink-border)', color: 'var(--ink-text)' }}
         >
           ← Back
         </button>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2">
           {syncing ? (
             <span className="text-xs" style={{ color: 'var(--ink-muted)' }}>
               syncing…
@@ -132,22 +132,22 @@ export default function JeopardyPlayer({
           </select>
           <button
             onClick={resetTiles}
-            className="rounded-lg border px-3 py-2 hover:opacity-90"
+            className="rounded-lg border px-2.5 py-1.5 text-sm hover:opacity-90 sm:px-3 sm:py-2 sm:text-base"
             style={{ backgroundColor: 'var(--ink-paper)', borderColor: 'var(--ink-border)', color: 'var(--ink-text)' }}
           >
-            Reset Tiles
+            Reset tiles
           </button>
           <button
             onClick={resetTilesAndScores}
-            className="rounded-lg border px-3 py-2 hover:opacity-90"
+            className="rounded-lg border px-2.5 py-1.5 text-sm hover:opacity-90 sm:px-3 sm:py-2 sm:text-base"
             style={{ backgroundColor: 'var(--ink-paper)', borderColor: 'var(--ink-border)', color: 'var(--ink-text)' }}
           >
-            Reset Tiles + Scores
+            Reset all
           </button>
           {onBuzzerToggle && (
             <button
               onClick={() => onBuzzerToggle(!buzzerEnabled)}
-              className="rounded-lg border px-3 py-2 font-semibold hover:opacity-90"
+              className="rounded-lg border px-2.5 py-1.5 text-sm font-semibold hover:opacity-90 sm:px-3 sm:py-2 sm:text-base"
               style={{
                 backgroundColor: buzzerEnabled ? '#16a34a' : 'var(--ink-paper)',
                 borderColor: 'var(--ink-border)',
@@ -160,7 +160,7 @@ export default function JeopardyPlayer({
           )}
           <button
             onClick={onEdit}
-            className="rounded-lg border px-3 py-2 hover:opacity-90"
+            className="rounded-lg border px-2.5 py-1.5 text-sm hover:opacity-90 sm:px-3 sm:py-2 sm:text-base"
             style={{ backgroundColor: 'var(--ink-paper)', borderColor: 'var(--ink-border)', color: 'var(--ink-text)' }}
           >
             Edit
@@ -168,7 +168,7 @@ export default function JeopardyPlayer({
         </div>
       </div>
 
-      <h1 className="mb-2 text-center font-lora text-4xl font-bold" style={{ color: 'var(--ink-text)' }}>
+      <h1 className="mb-2 text-center font-lora text-3xl font-bold sm:text-4xl" style={{ color: 'var(--ink-text)' }}>
         {board.title}
       </h1>
       <div className="mb-4 text-center text-sm" style={{ color: 'var(--ink-muted)' }}>
@@ -183,7 +183,7 @@ export default function JeopardyPlayer({
               {board.categories.map((cat, colIndex) => (
                 <div
                   key={colIndex}
-                  className="rounded-t-lg border px-2 py-2 text-center text-xs font-semibold tracking-wide wrap-anywhere uppercase select-none sm:text-sm md:text-lg"
+                  className="rounded-t-lg border px-1 py-2 text-center text-[10px] font-semibold tracking-wide wrap-anywhere uppercase select-none sm:px-2 sm:text-sm md:text-lg"
                   style={{
                     borderColor: 'var(--ink-border)',
                     backgroundColor: 'var(--ink-paper)',
@@ -213,7 +213,7 @@ export default function JeopardyPlayer({
                       <button
                         key={rowIndex}
                         onClick={() => openTile(colIndex, rowIndex)}
-                        className={`h-20 rounded-b-lg border text-2xl font-extrabold transition-colors sm:h-24 md:h-28 md:text-3xl lg:h-32 ${disabled ? '' : 'hover:opacity-90'}`}
+                        className={`h-16 rounded-b-lg border text-lg font-extrabold transition-colors sm:h-24 sm:text-2xl md:h-28 md:text-3xl lg:h-32 ${disabled ? '' : 'hover:opacity-90'}`}
                         style={{
                           borderColor: 'var(--ink-border)',
                           backgroundColor: disabled ? 'var(--ink-bg)' : 'var(--ink-paper)',

@@ -55,7 +55,7 @@ test('original geography games open from their old URLs and preserve the publish
     await page.goto('/games/' + old)
     await expect(page).toHaveURL(new RegExp('/games/' + game + '$'))
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
-    if (game === 'travle') await expect(page.locator('iframe')).toHaveCount(0)
+    if (game === 'travle' || game === 'worldle') await expect(page.locator('iframe')).toHaveCount(0)
     else await expect(page.getByTitle(title + ' daily game')).toHaveAttribute('src', site)
   }
 })

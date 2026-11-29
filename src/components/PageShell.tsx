@@ -186,7 +186,7 @@ export function PageShell({ children }: PageShellProps) {
         className={`flex-none ${gameRoute ? 'hidden' : ''} ${headerPadding} ${!isHome && !outerLinePaper ? 'border-b' : ''} ${outerLinePaper ? `flex h-[90px] flex-col justify-center bg-[var(--ink-paper)]` : ''}`}
         style={{ borderColor: 'var(--ink-border)' }}
       >
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
+        <div className={`mx-auto flex w-full items-center justify-between ${isHome ? 'max-w-3xl' : 'max-w-6xl'}`}>
           <div className={isHome ? 'hidden flex-1 sm:block' : 'flex-1'} />
           <Link
             href={homeHref}

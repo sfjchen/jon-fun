@@ -41,10 +41,10 @@ function Room({ q, onGuess }: { q: Question; onGuess: (g: Guess) => void }) {
     >
       <h2 className="text-lg font-bold">{q.text}</h2>
       {q.type === 'split' && (
-        <label className="block">
+        <label className="block select-none">
           {q.options[0]} · {values[0]}%
           <input
-            className="block w-full accent-[var(--ink-accent)]"
+            className="block h-9 w-full accent-[var(--ink-accent)]"
             type="range"
             min="0"
             max="100"

@@ -97,20 +97,18 @@ export default function Page() {
         <section key={heading} className="space-y-2" aria-label={heading}>
           <h2 className="text-xl font-semibold">{heading}</h2>
           <p className="text-[var(--ink-muted)]">{note}</p>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2">
             {list.map(([title, url]) => (
-              <section key={title} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3">
+              <section
+                key={title}
+                className={`flex flex-col justify-center rounded-xl border px-3 py-1.5 ${editing === title ? 'col-span-2' : ''}`}
+              >
                 {url.startsWith('/') ? (
-                  <Link className="inline-block py-1.5 font-semibold underline" href={url}>
+                  <Link className="block py-1.5 font-semibold hover:underline" href={url}>
                     {title === 'Noillirk' ? 'Noillirk (Crowdict)' : title}
                   </Link>
                 ) : (
-                  <a
-                    className="inline-block py-1.5 font-semibold underline"
-                    href={url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
+                  <a className="block py-1.5 font-semibold hover:underline" href={url} target="_blank" rel="noreferrer">
                     {title} ↗
                   </a>
                 )}
@@ -118,7 +116,7 @@ export default function Page() {
                   PLAY_IDS.some((id) => playUrl(id) === url) ||
                   COLLECTION_PLAYERS.some((game) => game.title === title)) && (
                   <button
-                    className="py-2 text-sm underline"
+                    className="self-start pb-1.5 text-sm text-[var(--ink-muted)] underline"
                     onClick={() => {
                       setEditing(title)
                       setDay(siteDay())

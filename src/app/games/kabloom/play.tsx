@@ -297,6 +297,10 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
         </div>
       )}
 
+      {/* The verdict sits under the answer field, where a phone keeps it on screen above the keyboard. */}
+      <p role="status" className="min-h-5 text-sm whitespace-pre-line text-[var(--ink-muted)]">
+        {note}
+      </p>
       {(run.over || cleared > 0) && (
         <ol className={`${card} space-y-2 text-sm`}>
           {puzzle.rounds.slice(0, run.over ? KABLOOM_ROUNDS : cleared).map((r, i) => (
@@ -317,9 +321,6 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
           ))}
         </ol>
       )}
-      <p role="status" className="min-h-5 text-sm whitespace-pre-line text-[var(--ink-muted)]">
-        {note}
-      </p>
     </section>
   )
 }

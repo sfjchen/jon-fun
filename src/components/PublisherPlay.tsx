@@ -9,7 +9,8 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { boardUrl, getPlayer, PLAYER_CHANGED, PUBLIC_GROUP, RETIRED, retiredLabel } from '@/lib/results'
-import { PUBLISHER_PLAY, type PlayId } from '@/lib/publisher-play'
+import { PUBLISHER_PLAY, playUrl, type PlayId } from '@/lib/publisher-play'
+import { TOP_LEVEL_PLAY } from '@/lib/publisher-collection'
 
 type Row = { name: string; day: string; score: number }
 
@@ -55,7 +56,7 @@ export default function PublisherPlay({ id }: { id: PlayId }) {
         </Link>
       </div>
       <p>{about}</p>
-      {id !== 'travle' && (
+      {!TOP_LEVEL_PLAY.has(playUrl(id)) && (
         <iframe
           title={title + ' daily game'}
           src={site}

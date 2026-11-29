@@ -1,5 +1,13 @@
 'use client'
+/**
+ * Anthropeum's timeline: a 250-year period picked by tapping or dragging the axis, or by the arrow keys on its slider.
+ */
+import type { PointerEvent } from 'react'
 import { historicalYear } from '@/lib/artifact-scoring'
+
+/**
+ * Renders the axis, the chosen period and, after a guess, the true period.
+ */
 export default function ArtifactTimeline({
   value,
   truth,
@@ -16,6 +24,13 @@ export default function ArtifactTimeline({
     left: `${pct(from)}%`,
     width: `max(${min}px,${pct(to) - pct(from)}%)`,
   })
+  // A tap or drag centres the period under the finger, snapped to the slider's 125-year steps. iOS moves a native
+  // range only by its thumb, which is invisible here, so the axis handles the pointer itself.
+  const pick = (e: PointerEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.getBoundingClientRect()
+    const year = -3000 + (((e.clientX - box.left) / box.width) * 100 - 3) * (5000 / 94)
+    onChange(Math.max(-3000, Math.min(1750, Math.round((year - 125) / 125) * 125)))
+  }
   return (
     <div className="anthro-timeline">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -31,7 +46,15 @@ export default function ArtifactTimeline({
           {value === null ? 'Choose a 250-year period' : `${historicalYear(value)} – ${historicalYear(value + 250)}`}
         </span>
       </div>
-      <div className="relative h-14 rounded has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#7a1f1a]">
+      <div
+        className={`relative h-14 touch-none rounded select-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#7a1f1a] ${truth ? '' : 'cursor-crosshair'}`}
+        onPointerDown={(e) => {
+          if (truth) return
+          e.currentTarget.setPointerCapture(e.pointerId)
+          pick(e)
+        }}
+        onPointerMove={(e) => !truth && e.currentTarget.hasPointerCapture(e.pointerId) && pick(e)}
+      >
         <div className="absolute inset-x-[3%] top-[17px] h-px bg-[#aa9c7d]" aria-hidden="true" />
         {[-3000, -2000, -1000, 0, 1000, 2000].map((year) => (
           <div
@@ -71,7 +94,7 @@ export default function ArtifactTimeline({
           disabled={!!truth}
           value={value ?? 0}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="absolute top-0 left-[3%] h-10 w-[89.3%] cursor-crosshair opacity-0"
+          className="pointer-events-none absolute top-0 left-[3%] h-10 w-[89.3%] opacity-0"
         />
       </div>
     </div>

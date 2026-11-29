@@ -146,9 +146,9 @@ export default function TMRManager() {
   return (
     <div className="mx-auto max-w-4xl">
       {/* Header */}
-      <header className="mb-12 text-center">
+      <header className="mb-8 text-center md:mb-12">
         <h1
-          className="mb-4 flex items-center justify-center gap-3 font-lora text-5xl font-bold"
+          className="mb-3 flex items-center justify-center gap-3 font-lora text-4xl font-bold md:mb-4 md:text-5xl"
           style={{ color: 'var(--ink-text)' }}
         >
           <Image
@@ -160,63 +160,95 @@ export default function TMRManager() {
           />
           Focus Chimes
         </h1>
-        <p className="text-xl" style={{ color: 'var(--ink-muted)' }}>
+        <p className="text-base md:text-xl" style={{ color: 'var(--ink-muted)' }}>
           Recurring background chimes to stay on track and keep a sense of time
         </p>
       </header>
 
       {/* Main Menu */}
       <div
-        className={`grid grid-cols-1 md:grid-cols-2 ${inNotebook ? 'mb-[30px] [grid-auto-rows:240px] gap-[30px]' : 'mb-8 gap-6'}`}
+        className={`grid grid-cols-1 md:grid-cols-2 ${inNotebook ? 'mb-[30px] [grid-auto-rows:150px] gap-[30px] md:[grid-auto-rows:240px]' : 'mb-8 gap-6'}`}
       >
         <button
           onClick={() => setView('study')}
-          className={`flex h-full min-h-0 flex-col rounded-lg border text-left shadow-sm transition-all duration-200 hover:shadow-md ${inNotebook ? 'p-[30px]' : 'p-8'}`}
+          className={`flex h-full min-h-0 items-start gap-4 rounded-lg border text-left shadow-sm transition-all duration-200 hover:shadow-md md:flex-col md:gap-0 ${inNotebook ? 'p-5 md:p-[30px]' : 'p-5 md:p-8'}`}
           style={{ backgroundColor: inNotebook ? 'transparent' : 'var(--ink-paper)', borderColor: 'var(--ink-border)' }}
         >
-          <Image src="/doodles/study.svg" alt="" width={56} height={56} className="mb-4 h-14 w-14" />
-          <h2 className="mb-2 font-lora text-2xl font-bold" style={{ color: 'var(--ink-text)' }}>
-            Study Session
-          </h2>
-          <p style={{ color: 'var(--ink-muted)' }}>Work while a soft chime plays on a set interval</p>
+          <Image
+            src="/doodles/study.svg"
+            alt=""
+            width={56}
+            height={56}
+            className="h-12 w-12 flex-none md:mb-4 md:h-14 md:w-14"
+          />
+          <div>
+            <h2 className="mb-1 font-lora text-xl font-bold md:mb-2 md:text-2xl" style={{ color: 'var(--ink-text)' }}>
+              Study Session
+            </h2>
+            <p style={{ color: 'var(--ink-muted)' }}>Work while a soft chime plays on a set interval</p>
+          </div>
         </button>
 
         <button
           onClick={() => setView('sleep')}
-          className={`flex h-full min-h-0 flex-col rounded-lg border text-left shadow-sm transition-all duration-200 hover:shadow-md ${inNotebook ? 'p-[30px]' : 'p-8'}`}
+          className={`flex h-full min-h-0 items-start gap-4 rounded-lg border text-left shadow-sm transition-all duration-200 hover:shadow-md md:flex-col md:gap-0 ${inNotebook ? 'p-5 md:p-[30px]' : 'p-5 md:p-8'}`}
           style={{ backgroundColor: inNotebook ? 'transparent' : 'var(--ink-paper)', borderColor: 'var(--ink-border)' }}
         >
-          <Image src="/doodles/sleep.svg" alt="" width={56} height={56} className="mb-4 h-14 w-14" />
-          <h2 className="mb-2 font-lora text-2xl font-bold" style={{ color: 'var(--ink-text)' }}>
-            Sleep Reactivation
-          </h2>
-          <p style={{ color: 'var(--ink-muted)' }}>Replay the same chime quietly while you sleep</p>
+          <Image
+            src="/doodles/sleep.svg"
+            alt=""
+            width={56}
+            height={56}
+            className="h-12 w-12 flex-none md:mb-4 md:h-14 md:w-14"
+          />
+          <div>
+            <h2 className="mb-1 font-lora text-xl font-bold md:mb-2 md:text-2xl" style={{ color: 'var(--ink-text)' }}>
+              Sleep Reactivation
+            </h2>
+            <p style={{ color: 'var(--ink-muted)' }}>Replay the same chime quietly while you sleep</p>
+          </div>
         </button>
 
         <button
           onClick={() => setView('history')}
-          className={`flex h-full min-h-0 flex-col rounded-lg border text-left shadow-sm transition-all duration-200 hover:shadow-md ${inNotebook ? 'p-[30px]' : 'p-8'}`}
+          className={`flex h-full min-h-0 items-start gap-4 rounded-lg border text-left shadow-sm transition-all duration-200 hover:shadow-md md:flex-col md:gap-0 ${inNotebook ? 'p-5 md:p-[30px]' : 'p-5 md:p-8'}`}
           style={{ backgroundColor: inNotebook ? 'transparent' : 'var(--ink-paper)', borderColor: 'var(--ink-border)' }}
         >
-          <Image src="/doodles/history.svg" alt="" width={56} height={56} className="mb-4 h-14 w-14" />
-          <h2 className="mb-2 font-lora text-2xl font-bold" style={{ color: 'var(--ink-text)' }}>
-            Session History
-          </h2>
-          <p style={{ color: 'var(--ink-muted)' }}>Past study and sleep sessions</p>
+          <Image
+            src="/doodles/history.svg"
+            alt=""
+            width={56}
+            height={56}
+            className="h-12 w-12 flex-none md:mb-4 md:h-14 md:w-14"
+          />
+          <div>
+            <h2 className="mb-1 font-lora text-xl font-bold md:mb-2 md:text-2xl" style={{ color: 'var(--ink-text)' }}>
+              Session History
+            </h2>
+            <p style={{ color: 'var(--ink-muted)' }}>Past study and sleep sessions</p>
+          </div>
         </button>
 
         <div
-          className={`flex h-full min-h-0 flex-col rounded-lg border ${inNotebook ? 'p-[30px]' : 'p-8'}`}
+          className={`flex h-full min-h-0 items-start gap-4 rounded-lg border md:flex-col md:gap-0 ${inNotebook ? 'p-5 md:p-[30px]' : 'p-5 md:p-8'}`}
           style={{ backgroundColor: inNotebook ? 'transparent' : 'var(--ink-bg)', borderColor: 'var(--ink-border)' }}
         >
-          <Image src="/doodles/info.svg" alt="" width={56} height={56} className="mb-4 h-14 w-14" />
-          <h2 className="mb-2 font-lora text-2xl font-bold" style={{ color: 'var(--ink-text)' }}>
-            How it works
-          </h2>
-          <p className="text-sm" style={{ color: 'var(--ink-muted)' }}>
-            Based on Targeted Memory Reactivation (TMR): a sound heard while studying, replayed during sleep, may help
-            memory.
-          </p>
+          <Image
+            src="/doodles/info.svg"
+            alt=""
+            width={56}
+            height={56}
+            className="h-12 w-12 flex-none md:mb-4 md:h-14 md:w-14"
+          />
+          <div>
+            <h2 className="mb-1 font-lora text-xl font-bold md:mb-2 md:text-2xl" style={{ color: 'var(--ink-text)' }}>
+              How it works
+            </h2>
+            <p className="text-sm" style={{ color: 'var(--ink-muted)' }}>
+              Based on Targeted Memory Reactivation (TMR): a sound heard while studying, replayed during sleep, may help
+              memory.
+            </p>
+          </div>
         </div>
       </div>
 

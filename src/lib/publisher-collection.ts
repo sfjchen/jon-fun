@@ -12,5 +12,5 @@ export const COLLECTION_PLAYERS = [
   { id: 'contexto', title: 'Contexto', site: 'https://contexto.me' },
 ] as const
 
-/** Identifies publishers that require top-level play. */
-export const TOP_LEVEL_PLAY = new Set(['/games/travle', '/games/plain', '/games/contexto'])
+/** Identifies publishers that refuse to play inside a frame (Worldle covers it with a notice), so their pages link out. */
+export const TOP_LEVEL_PLAY = new Set(['/games/travle', '/games/worldle', '/games/plain', '/games/contexto'])

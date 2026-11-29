@@ -41,7 +41,7 @@ const colors: Record<OrbColor, string> = {
   blue: 'border-t-sky-500 text-sky-700 dark:text-sky-300',
   purple: 'border-t-violet-500 text-violet-700 dark:text-violet-300',
 }
-const tile = 'w-full min-h-11 rounded-xl border bg-[var(--ink-paper)] p-2 text-sm sm:p-3 sm:text-base'
+const tile = 'w-full min-h-11 rounded-xl border p-2 text-sm transition sm:p-3 sm:text-base'
 const panel = 'rounded-xl border border-[var(--ink-border)] p-3 sm:p-4'
 // The 2 sides of a matching or sorting round. The shorter side stays on screen while the longer one scrolls, so a
 // tall column of photos or items never pushes its answers out of reach, and a side taller than the screen scrolls
@@ -85,8 +85,8 @@ function Tile({ text, selected, onClick }: { text: string; selected?: boolean; o
       className={
         tile +
         (selected
-          ? ' border-[var(--ink-accent)] ring-2 ring-[var(--ink-accent)]'
-          : ' border-[var(--ink-border)] hover:border-[var(--ink-accent)]')
+          ? ' -translate-y-0.5 border-[var(--game-color,var(--ink-accent))] bg-[color-mix(in_srgb,var(--game-color,var(--ink-accent))_16%,var(--ink-bg))] font-semibold shadow-md ring-2 ring-[var(--game-color,var(--ink-accent))]'
+          : ' border-[var(--ink-border)] bg-[var(--ink-paper)] hover:border-[var(--ink-accent)]')
       }
       type="button"
       aria-pressed={selected}
