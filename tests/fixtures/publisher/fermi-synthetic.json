@@ -1,0 +1,33 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": "synthetic-fermi-estimates",
+  "sourceDate": "2000-01-01",
+  "sourceUrl": "https://fixtures.example/fermi",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q1",
+        "prompt": "How many pages are in a synthetic reference handbook?",
+        "unit": "pages",
+        "answer": 100,
+        "source": "Synthetic Editorial Board"
+      },
+      {
+        "id": "q2",
+        "prompt": "How many steps span the synthetic suspension bridge?",
+        "unit": "steps",
+        "answer": 1000,
+        "source": "Synthetic Civic Survey",
+        "qualifier": "Counted from the south tower to the north tower."
+      },
+      {
+        "id": "q3",
+        "prompt": "How many meters deep is the synthetic harbor channel?",
+        "unit": "meters",
+        "answer": 50,
+        "source": "Synthetic Hydrographic Chart"
+      }
+    ]
+  }
+}

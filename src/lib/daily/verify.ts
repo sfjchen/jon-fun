@@ -18,8 +18,10 @@ import { artifactScore, type Artifact } from '@/lib/artifact-scoring'
 import { roomPoints } from '../headcount'
 import { replayKabloom } from '../kabloom'
 import { FAMOUS_ROUNDS, replayFamous } from '../famous'
+import { FERMI_ROUNDS, replayFermi } from '../fermi'
 import { kabloomForDay } from './kabloom'
 import { famousForDay } from './famous'
+import { fermiForDay } from './fermi'
 import { headcountForDay } from './headcount'
 import { chainleJudge } from './chainle'
 import { publisherOrbsForDay } from './publisher-orbs'
@@ -210,3 +212,24 @@ export const VERIFIERS: Record<GameId, Verifier> = {
     return { score: accepted.reduce((t, r) => t + r!.score, 0), stats: { n: accepted.length, solved: true, max: 700 } }
   }),
 }
+
+/** Fermi server check, exported for registration when the native player lands. */
+export const fermiVerifier = verifier(
+  z.array(z.number().positive().finite()).length(FERMI_ROUNDS),
+  async (day, guesses) => {
+    const sheet = await fermiForDay(day)
+    const result = replayFermi(sheet, guesses)
+    return typeof result === 'string'
+      ? result
+      : {
+          score: result.score,
+          stats: {
+            n: FERMI_ROUNDS,
+            max: 1,
+            solved: result.factors.every((factor) => factor === 1),
+            sourceDate: sheet.date,
+            puzzleId: String(sheet.editionId),
+          },
+        }
+  },
+)

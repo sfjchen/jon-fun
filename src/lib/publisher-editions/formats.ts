@@ -77,18 +77,22 @@ export const famousEdition = z.object({
 })
 export type FamousEdition = z.infer<typeof famousEdition>
 
-const fermiEdition = z.looseObject({
+export const fermiEdition = z.looseObject({
   rounds: z
     .array(
       z.looseObject({
+        id: text.optional(),
         prompt: text,
         unit: text,
         answer: z.number().positive(),
+        source: z.string().optional(),
+        qualifier: z.string().optional(),
         reference: https.optional(),
       }),
     )
     .length(3),
 })
+export type FermiEdition = z.infer<typeof fermiEdition>
 
 const chainleAnswer = z.looseObject({ word: text, points: z.number().int().min(0).max(1000) })
 const chainleEdition = z.looseObject({
