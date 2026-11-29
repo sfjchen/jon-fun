@@ -482,16 +482,15 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                         // An arrow always moves 1 square and the word turns to follow it.
                         setDirection(d)
                         const step =
-                            (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1) *
-                            (d === 'Across' ? 1 : puzzle.width),
-                          next = i + step
-                        if (
-                          next >= 0 &&
-                          next < puzzle.cells.length &&
-                          puzzle.cells[next] &&
-                          (d !== 'Across' || Math.floor(next / puzzle.width) === Math.floor(i / puzzle.width))
-                        )
-                          focus(next)
+                          (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1) * (d === 'Across' ? 1 : puzzle.width)
+                        // Skips over black squares to the next open one in line, as the full-size crossword does.
+                        for (let next = i + step; next >= 0 && next < puzzle.cells.length; next += step) {
+                          if (d === 'Across' && Math.floor(next / puzzle.width) !== Math.floor(i / puzzle.width)) break
+                          if (puzzle.cells[next]) {
+                            focus(next)
+                            break
+                          }
+                        }
                         return
                       }
                       if (run.complete) return

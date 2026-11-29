@@ -172,8 +172,9 @@ function CrosswordGrid({
   }
 
   /**
-   * Writes entries into consecutive squares of the selected word, then moves past the last one written, stopping at
-   * the word's end.
+   * Writes entries into consecutive squares of the selected word. A single typed letter then moves as the Mini does:
+   * to the word's next empty square, else the next square, else the next clue. Several letters at once (a swipe or
+   * dictation) move past the last one written, stopping at the word's end.
    */
   function fill(cell: number, values: string[]) {
     if (solved) return
@@ -181,18 +182,21 @@ function CrosswordGrid({
     const start = cells.indexOf(cell)
     const written = values.slice(0, cells.length - start)
     written.forEach((value, offset) => edit({ cell: cells[start + offset]!, value }))
-    if (written.at(-1)) focus(cells[Math.min(start + written.length, cells.length - 1)]!)
+    if (!written.at(-1)) return
+    if (written.length > 1) return focus(cells[Math.min(start + written.length, cells.length - 1)]!)
+    const empty = [...cells.slice(start + 1), ...cells.slice(0, start)].find((next) => !entries[next])
+    if (empty !== undefined) focus(empty)
+    else if (start < cells.length - 1) focus(cells[start + 1]!)
+    else if (selected) pick(clues[(clues.indexOf(selected) + 1) % clues.length]!)
   }
 
+  /** Erases a square. Backspace also steps back 1 square in the word, clearing that one if this one was empty. */
   function clear(cell: number, back: boolean) {
     if (solved) return
-    if (back && !entries[cell]) {
-      const previous = selected?.cells[(selected.cells.indexOf(cell) ?? 0) - 1]
-      if (previous !== undefined) {
-        focus(previous)
-        edit({ cell: previous, value: '' })
-      }
-    } else edit({ cell, value: '' })
+    const previous = back ? selected?.cells[selected.cells.indexOf(cell) - 1] : undefined
+    if (back && !entries[cell] && previous !== undefined) edit({ cell: previous, value: '' })
+    else edit({ cell, value: '' })
+    if (previous !== undefined) focus(previous)
   }
 
   function onKey(event: KeyboardEvent<HTMLInputElement>, cell: number) {
@@ -366,6 +370,11 @@ function CrosswordGrid({
                     onFocus={(event) => {
                       setActive(cell)
                       event.currentTarget.select()
+                    }}
+                    // A tap on the square that is already selected turns the word, as in the Mini.
+                    onPointerDown={(event) => {
+                      const other = crossing.find((clue) => clue !== selected)
+                      if (document.activeElement === event.currentTarget && other) setDirection(other.direction)
                     }}
                     onClick={(event) => {
                       event.currentTarget.select()

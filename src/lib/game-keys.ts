@@ -21,12 +21,13 @@ export const SHARED_KEYS: KeyRow[] = [
 /** The squares, clues and entries of a crossword grid, shared by the Mini and the full-size crossword. */
 const GRID_KEYS: KeyRow[] = [
   ['A-Z', 'Fill the square'],
-  ['← ↑ → ↓', 'Move 1 square, and the word turns to follow'],
-  ['Space', 'Switch Across and Down'],
+  ['← ↑ → ↓', 'Move to the next open square, and the word turns to follow'],
+  ['Space', 'Switch Across and Down (or tap the selected square)'],
   ['Tab Enter ]', 'Next clue'],
   ['Shift+Tab [', 'Previous clue'],
   ['Home End', 'Start or end of the word'],
-  ['⌫ Del', 'Erase'],
+  ['⌫', 'Erase and step back'],
+  ['Del', 'Erase in place'],
   ['Esc', 'Rebus (several letters in 1 square), and Esc again to close it'],
 ]
 
