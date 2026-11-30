@@ -14,10 +14,18 @@ const worldleVerifier = VERIFIERS.worldle
 import { worldleForDay } from '../src/lib/daily/worldle'
 import { validatePublisherEdition, worldleEdition } from '../src/lib/publisher-editions/formats'
 import {
+  normalizeWorldleCityName,
   replayWorldle,
+  replayWorldleBonus,
+  worldleAngularDiff,
+  worldleCapitalPinpointMaxGuesses,
   worldleCountry,
   worldleDirection,
   worldleDistance,
+  worldleGdpBracket,
+  worldleNeighboursMaxGuesses,
+  worldleOrientationDistanceToleranceKm,
+  worldlePopulationBracket,
   worldleProximity,
   worldleRunKey,
   worldleShapeUrl,
@@ -120,7 +128,14 @@ test('Worldle replays the captured 2026-11-29 edition like the publisher script'
     worldleShareText({ date: realEdition.sourceDate, countryCode: real.countryCode }, ['JP', 'IN', 'TH', 'MY']),
     '#Worldle #1773 (29.11.2026) 4/6 (100%)\n🟩🟩🟩🟨⬛↙️\n🟩🟩🟩🟩⬛↘️\n🟩🟩🟩🟩🟨↘️\n🟩🟩🟩🟩🟩🎉\nsfjc.dev/games/worldle',
   )
-  const lost = worldleShareText({ date: realEdition.sourceDate, countryCode: 'MY' }, ['JP', 'AU', 'IN', 'TH', 'ID', 'SG'])
+  const lost = worldleShareText({ date: realEdition.sourceDate, countryCode: 'MY' }, [
+    'JP',
+    'AU',
+    'IN',
+    'TH',
+    'ID',
+    'SG',
+  ])
   assert.match(lost, /^#Worldle #1773 \(29\.11\.2026\) X\/6 \(96%\)\n/)
 })
 
@@ -130,4 +145,106 @@ test('Worldle helpers format keys, shape URLs and share text', () => {
   const share = worldleShareText({ date: synthetic.sourceDate, countryCode: 'BE' }, ['FR', 'BE'])
   assert.match(share, /^#Worldle #-?\d+ \(01\.01\.2000\) 2\/6 \(100%\)\n/)
   assert.match(share, /🟩🟩🟩🟩🟩🎉\nsfjc\.dev\/games\/worldle$/)
+  const shareBonus = worldleShareText({ date: synthetic.sourceDate, countryCode: 'BE' }, ['FR', 'BE'], '🧭⭐')
+  assert.match(shareBonus, /🟩🟩🟩🟩🟩🎉\n🧭⭐\nsfjc\.dev\/games\/worldle$/)
+})
+
+test('Worldle bonus helpers match bundle limits, brackets and tolerances', () => {
+  assert.equal(worldleNeighboursMaxGuesses(1), 5)
+  assert.equal(worldleNeighboursMaxGuesses(4), 6)
+  assert.equal(worldleCapitalPinpointMaxGuesses(2), 3)
+  assert.equal(worldleOrientationDistanceToleranceKm(100), 25)
+  assert.equal(worldleOrientationDistanceToleranceKm(317), 32)
+  assert.equal(worldleAngularDiff(350, 10), 20)
+  assert.equal(normalizeWorldleCityName("N'Djamena (City)"), 'ndjamenacity')
+  assert.equal(worldleGdpBracket(15_981), '$7.5K - $20K')
+  assert.equal(worldleGdpBracket(95_000), '$90K+')
+  assert.equal(worldlePopulationBracket(34_374_300).bracket, '25 - 35 million')
+  assert.equal(worldlePopulationBracket(500).bracket, '100 - 2000')
+})
+
+test('Worldle replays all 12 bonus rounds on captured 2026-11-29 edition from raw moves', async (t) => {
+  const real = worldleEdition.parse(realEdition.payload)
+  const perfectBonus = {
+    neighbours: ['BN', 'ID', 'TH', 'SG'],
+    capital: { names: ['Kuala Lumpur'], pins: ['right-412', 'right-867'] },
+    orientation: { directionAngle: 131, distanceKm: 317 },
+    flag: ['MY'],
+    trivia: { facts: 'antarcticTreaty', general: 'Nasi Lemak', history: 'North Borneo' },
+    landmark: { imageCodes: [609], names: ['Langkawi Sky Bridge'] },
+    emblem: ['MY'],
+    spokenLanguages: {
+      spoken: ['msa', 'cmn'],
+      phrases: [
+        { languageCode: 'msa', phrase: 'Nama saya' },
+        { languageCode: 'cmn', phrase: '我叫' },
+      ],
+    },
+    gdp: { brackets: ['$7.5K - $20K'], comparisonCode: 'SG' },
+    populationCurrency: { populationBracket: '25 - 35 million', currencyName: 'Ringgit' },
+    populousCities: [412, 413, 414, 1008],
+    area: 'VN',
+  }
+
+  const replayed = replayWorldleBonus(real.bonus, real.countryCode, perfectBonus)
+  assert.ok(typeof replayed !== 'string')
+  assert.equal(replayed.passed, 18)
+  assert.equal(replayed.emojis, '🧭⭐📍🗺️📏🚩🧠🗿📜🛡️🔤🗣️💰💸👫🪙🏙📐')
+
+  // Boundary tolerances: direction <= 36 deg, distance <= max(25, round(0.1 * 317)) = 32 km, trivia >= 2/3.
+  const edgePass = replayWorldleBonus(real.bonus, real.countryCode, {
+    orientation: { directionAngle: 167, distanceKm: 349 },
+    trivia: { facts: 'antarcticTreaty', general: 'Nasi Lemak', history: 'East Timor' },
+  })
+  assert.ok(typeof edgePass !== 'string')
+  assert.equal(edgePass.rounds.orientationDirection, true)
+  assert.equal(edgePass.rounds.orientationDistance, true)
+  assert.equal(edgePass.rounds.trivia, true)
+  assert.equal(edgePass.emojis, '🗺️📏🧠')
+
+  const edgeFail = replayWorldleBonus(real.bonus, real.countryCode, {
+    orientation: { directionAngle: 168, distanceKm: 350 },
+    trivia: { facts: 'eurovision', general: 'Nasi Lemak', history: 'East Timor' },
+  })
+  assert.ok(typeof edgeFail !== 'string')
+  assert.equal(edgeFail.rounds.orientationDirection, false)
+  assert.equal(edgeFail.rounds.orientationDistance, false)
+  assert.equal(edgeFail.rounds.trivia, false)
+  assert.equal(edgeFail.emojis, '')
+
+  // Rejects ineligible rounds, excluded microstates, duplicates, and over-limit guesses.
+  assert.match(String(replayWorldleBonus(undefined, 'MY', { flag: ['MY'] })), /not eligible/)
+  assert.match(String(replayWorldleBonus(real.bonus, 'VA', { capital: { names: ['Vatican'] } })), /not eligible/)
+  assert.match(String(replayWorldleBonus(real.bonus, 'MY', { flag: ['MY', 'TH'] })), /after solving/)
+  assert.match(String(replayWorldleBonus(real.bonus, 'MY', { neighbours: ['MY'] })), /target country/)
+  assert.match(String(replayWorldleBonus(real.bonus, 'MY', { populousCities: [412, 412, 413, 414] })), /duplicate/)
+
+  // Server verifier replays raw guesses + bonus moves and keeps integer board score.
+  t.mock.method(globalThis, 'fetch', async () => Response.json(realEdition))
+  const verified = await worldleVerifier.check(
+    realEdition.sourceDate,
+    worldleVerifier.moves.parse({ guesses: ['JP', 'IN', 'TH', 'MY'], bonus: perfectBonus }) as never,
+    {},
+  )
+  assert.deepEqual(verified, {
+    score: 3,
+    stats: {
+      n: 4,
+      max: 6,
+      solved: true,
+      sourceDate: '2026-11-29',
+      puzzleId: '2026-11-29',
+      bonus: '🧭⭐📍🗺️📏🚩🧠🗿📜🛡️🔤🗣️💰💸👫🪙🏙📐',
+      bonusPassed: 18,
+    },
+  })
+
+  // Strict schema rejects client-supplied pass flags.
+  assert.equal(
+    worldleVerifier.moves.safeParse({
+      guesses: ['MY'],
+      bonus: { area: 'MY', correct: true },
+    }).success,
+    false,
+  )
 })

@@ -19,7 +19,17 @@ import { roomPoints } from '../headcount'
 import { replayKabloom } from '../kabloom'
 import { FAMOUS_ROUNDS, replayFamous } from '../famous'
 import { FERMI_ROUNDS, replayFermi } from '../fermi'
-import { WORLDLE_MAX_GUESSES, replayWorldle } from '../worldle'
+import {
+  WORLDLE_EMBLEM_MAX_GUESSES,
+  WORLDLE_FLAG_MAX_GUESSES,
+  WORLDLE_GDP_NUMBER_MAX_GUESSES,
+  WORLDLE_LANDMARK_MAX_GUESSES,
+  WORLDLE_LANGUAGE_SPOKEN_MAX_GUESSES,
+  WORLDLE_MAX_GUESSES,
+  WORLDLE_CAPITAL_NAME_MAX_GUESSES,
+  replayWorldle,
+  replayWorldleBonus,
+} from '../worldle'
 import { replayTravle } from '../travle'
 import { MAPTAP_MAX, MAPTAP_ROUNDS, replayMapTap } from '../maptap'
 import { replayDailyRoll } from '../daily-roll'
@@ -242,27 +252,117 @@ export const VERIFIERS: Record<GameId, Verifier> = {
           },
         }
   }),
-  // Worldle replays the moves against the day's archived edition.
+  // Worldle replays the main guesses and any raw bonus round answers against the day's archived edition.
   worldle: verifier(
-    z
-      .array(z.string().regex(/^[A-Z]{2}$/))
-      .min(1)
-      .max(WORLDLE_MAX_GUESSES),
-    async (day, guesses) => {
+    z.union([
+      z
+        .array(z.string().regex(/^[A-Z]{2}$/))
+        .min(1)
+        .max(WORLDLE_MAX_GUESSES),
+      z.strictObject({
+        guesses: z
+          .array(z.string().regex(/^[A-Z]{2}$/))
+          .min(1)
+          .max(WORLDLE_MAX_GUESSES),
+        bonus: z
+          .strictObject({
+            neighbours: z
+              .array(z.string().regex(/^[A-Z]{2}$/))
+              .min(1)
+              .max(30)
+              .optional(),
+            capital: z
+              .strictObject({
+                names: z.array(z.string().trim().min(1)).max(WORLDLE_CAPITAL_NAME_MAX_GUESSES).optional(),
+                pins: z.array(z.string().trim().min(1)).max(10).optional(),
+              })
+              .optional(),
+            orientation: z
+              .strictObject({
+                directionAngle: z.number().finite().min(0).max(360).optional(),
+                distanceKm: z.number().finite().min(0).optional(),
+              })
+              .optional(),
+            flag: z
+              .array(z.string().regex(/^[A-Z]{2}$/))
+              .min(1)
+              .max(WORLDLE_FLAG_MAX_GUESSES)
+              .optional(),
+            trivia: z
+              .strictObject({
+                facts: z.string().trim().min(1).optional(),
+                general: z.string().trim().min(1).optional(),
+                history: z.string().trim().min(1).optional(),
+              })
+              .optional(),
+            landmark: z
+              .strictObject({
+                imageCodes: z.array(z.number().int().nonnegative()).max(WORLDLE_LANDMARK_MAX_GUESSES).optional(),
+                names: z.array(z.string().trim().min(1)).max(WORLDLE_LANDMARK_MAX_GUESSES).optional(),
+              })
+              .optional(),
+            emblem: z
+              .array(z.string().regex(/^[A-Z]{2}$/))
+              .min(1)
+              .max(WORLDLE_EMBLEM_MAX_GUESSES)
+              .optional(),
+            spokenLanguages: z
+              .strictObject({
+                spoken: z.array(z.string().trim().min(1)).max(WORLDLE_LANGUAGE_SPOKEN_MAX_GUESSES).optional(),
+                phrases: z
+                  .array(
+                    z.strictObject({
+                      languageCode: z.string().trim().min(1),
+                      phrase: z.string().trim().min(1),
+                    }),
+                  )
+                  .length(2)
+                  .optional(),
+              })
+              .optional(),
+            gdp: z
+              .strictObject({
+                brackets: z.array(z.string().trim().min(1)).max(WORLDLE_GDP_NUMBER_MAX_GUESSES).optional(),
+                comparisonCode: z
+                  .string()
+                  .regex(/^[A-Z]{2}$/)
+                  .optional(),
+              })
+              .optional(),
+            populationCurrency: z
+              .strictObject({
+                populationBracket: z.string().trim().min(1).optional(),
+                currencyName: z.string().trim().min(1).optional(),
+              })
+              .optional(),
+            populousCities: z.array(z.number().int().nonnegative()).length(4).optional(),
+            area: z
+              .string()
+              .regex(/^[A-Z]{2}$/)
+              .optional(),
+          })
+          .optional(),
+      }),
+    ]),
+    async (day, rawMoves) => {
       const sheet = await worldleForDay(day)
+      const guesses = Array.isArray(rawMoves) ? rawMoves : rawMoves.guesses
       const result = replayWorldle(sheet.countryCode, guesses)
-      return typeof result === 'string'
-        ? result
-        : {
-            score: result.score,
-            stats: {
-              n: guesses.length,
-              max: WORLDLE_MAX_GUESSES,
-              solved: result.solved,
-              sourceDate: sheet.date,
-              puzzleId: String(sheet.editionId),
-            },
-          }
+      if (typeof result === 'string') return result
+      const bonusMoves = Array.isArray(rawMoves) ? undefined : rawMoves.bonus
+      const bonus = bonusMoves ? replayWorldleBonus(sheet.bonus, sheet.countryCode, bonusMoves) : undefined
+      if (typeof bonus === 'string') return bonus
+      return {
+        score: result.score,
+        stats: {
+          n: guesses.length,
+          max: WORLDLE_MAX_GUESSES,
+          solved: result.solved,
+          sourceDate: sheet.date,
+          puzzleId: String(sheet.editionId),
+          ...(bonus ? { bonus: bonus.emojis, bonusPassed: bonus.passed } : {}),
+        },
+      }
     },
   ),
 

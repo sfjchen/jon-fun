@@ -170,8 +170,176 @@ export const poopleEdition = z.looseObject({
 })
 export type PoopleEdition = z.infer<typeof poopleEdition>
 
+const worldleCountryCode = z.string().regex(/^[A-Z]{2}$/)
+
+const worldleTriviaQuestion = z.looseObject({
+  question: text.optional(),
+  mode: z.enum(['true', 'false']).optional(),
+  choices: z.array(text).min(2),
+  answer: text,
+})
+
+export const worldleBonus = z.looseObject({
+  neighbours: z.array(worldleCountryCode).min(1).optional(),
+  capital: z
+    .looseObject({
+      capitals: z
+        .array(
+          z.looseObject({
+            index: z.number().int().nonnegative(),
+            name: text,
+            acceptedNames: z.array(text).min(1),
+          }),
+        )
+        .min(1),
+      pinpoint: z
+        .looseObject({
+          rightIds: z.array(text).min(1),
+          wrongIds: z.array(text).min(3),
+        })
+        .optional(),
+    })
+    .optional(),
+  orientation: z
+    .looseObject({
+      fromCapitalName: text,
+      toCountryCode: worldleCountryCode,
+      toCountryName: text,
+      toCapitalName: text,
+      targetBearingDeg: z.number().int().min(0).max(360),
+      targetDistanceKm: z.number().int().min(1),
+    })
+    .optional(),
+  flag: z
+    .looseObject({
+      choices: z.array(worldleCountryCode).min(2).max(8),
+    })
+    .optional(),
+  trivia: z
+    .looseObject({
+      facts: worldleTriviaQuestion.optional(),
+      general: worldleTriviaQuestion.optional(),
+      history: worldleTriviaQuestion.optional(),
+    })
+    .optional(),
+  landmark: z
+    .looseObject({
+      landmarkCode: z.number().int().nonnegative(),
+      imageCode: z.number().int().nonnegative(),
+      name: text,
+      imageChoices: z
+        .array(
+          z.looseObject({
+            landmarkCode: z.number().int().nonnegative(),
+            imageCode: z.number().int().nonnegative(),
+            countryCode: worldleCountryCode,
+            name: text,
+          }),
+        )
+        .length(4),
+      nameChoices: z
+        .array(
+          z.looseObject({
+            landmarkCode: z.number().int().nonnegative(),
+            imageCode: z.number().int().nonnegative(),
+            countryCode: worldleCountryCode,
+            name: text,
+          }),
+        )
+        .length(8),
+    })
+    .optional(),
+  emblem: z
+    .looseObject({
+      choices: z.array(worldleCountryCode).min(2).max(8),
+    })
+    .optional(),
+  spokenLanguages: z
+    .looseObject({
+      languages: z
+        .array(
+          z.looseObject({
+            code: text,
+            name: text,
+            percentage: z.number().nonnegative().optional(),
+            phrase: text.optional(),
+          }),
+        )
+        .length(2),
+      choices: z
+        .array(
+          z.looseObject({
+            code: text,
+            name: text,
+          }),
+        )
+        .min(2),
+    })
+    .optional(),
+  gdp: z
+    .looseObject({
+      perCapita: z.number().positive(),
+      bracket: text,
+      comparisonCountries: z
+        .array(
+          z.looseObject({
+            code: worldleCountryCode,
+            name: text,
+            gdpPerCapita: z.number().positive(),
+          }),
+        )
+        .min(4)
+        .optional(),
+      highestCode: worldleCountryCode.optional(),
+    })
+    .optional(),
+  populationCurrency: z
+    .looseObject({
+      population: z
+        .looseObject({
+          value: z.number().int().positive(),
+          bracket: text,
+          choices: z.array(text).length(4),
+        })
+        .optional(),
+      currency: z
+        .looseObject({
+          name: text,
+          choices: z.array(text).min(2),
+        })
+        .optional(),
+    })
+    .optional(),
+  populousCities: z
+    .array(
+      z.looseObject({
+        index: z.number().int().nonnegative(),
+        name: text,
+        population: z.number().int().positive(),
+      }),
+    )
+    .length(4)
+    .optional(),
+  area: z
+    .looseObject({
+      choices: z
+        .array(
+          z.looseObject({
+            code: worldleCountryCode,
+            name: text,
+            size: z.number().positive(),
+          }),
+        )
+        .length(2),
+      largestCode: worldleCountryCode,
+    })
+    .optional(),
+})
+export type WorldleBonus = z.infer<typeof worldleBonus>
+
 export const worldleEdition = z.looseObject({
-  countryCode: z.string().regex(/^[A-Z]{2}$/),
+  countryCode: worldleCountryCode,
+  bonus: worldleBonus.optional(),
 })
 export type WorldleEdition = z.infer<typeof worldleEdition>
 

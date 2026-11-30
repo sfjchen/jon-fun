@@ -3,11 +3,37 @@
  * publisher's bundle worldle.teuteuf.fr/static/js/main.fe140e7f.js (see tests/worldle.test.ts).
  */
 
+import type { WorldleBonus } from './publisher-editions/formats'
 import countries from '../../data/worldle/countries.json'
 
 export const WORLDLE_MAX_GUESSES = 6
 export const WORLDLE_MAX_DISTANCE = 20_000_000
 export const WORLDLE_RUN_PREFIX = 'worldle:v1'
+export const WORLDLE_CAPITAL_EXCLUDED = ['VA', 'MC', 'MO', 'SG', 'HK', 'GI'] as const
+export const WORLDLE_CAPITAL_NAME_MAX_GUESSES = 3
+export const WORLDLE_ORIENTATION_DIRECTION_TOLERANCE_DEG = 36
+export const WORLDLE_FLAG_MAX_GUESSES = 3
+export const WORLDLE_EMBLEM_MAX_GUESSES = 3
+export const WORLDLE_TRIVIA_PASS_MIN = 2
+export const WORLDLE_LANDMARK_MAX_GUESSES = 2
+export const WORLDLE_LANGUAGE_SPOKEN_MAX_GUESSES = 3
+export const WORLDLE_LANGUAGE_PHRASE_MAX_GUESSES = 2
+export const WORLDLE_GDP_NUMBER_MAX_GUESSES = 2
+export const WORLDLE_GDP_COMPARISON_MAX_GUESSES = 1
+export const WORLDLE_POPULATION_MAX_GUESSES = 1
+export const WORLDLE_CURRENCY_MAX_GUESSES = 1
+export const WORLDLE_AREA_MAX_GUESSES = 1
+export const WORLDLE_GDP_THRESHOLDS = [1000, 2499, 7499, 19_999, 39_999, 59_999, 89_999, 90_000] as const
+export const WORLDLE_GDP_BRACKETS = [
+  '< $1K',
+  '$1K - $2.5K',
+  '$2.5K - $7.5K',
+  '$7.5K - $20K',
+  '$20K - $40K',
+  '$40K - $60K',
+  '$60K - $90K',
+  '$90K+',
+] as const
 const EARTH_RADIUS = 6_378_137
 const COMPASS: readonly WorldleDirection[] = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
 
@@ -141,12 +167,436 @@ export function replayWorldle(
   }
 }
 
+export type WorldleBonusMoves = {
+  neighbours?: readonly string[] | undefined
+  capital?: { names?: readonly string[] | undefined; pins?: readonly string[] | undefined } | undefined
+  orientation?: { directionAngle?: number | undefined; distanceKm?: number | undefined } | undefined
+  flag?: readonly string[] | undefined
+  trivia?: { facts?: string | undefined; general?: string | undefined; history?: string | undefined } | undefined
+  landmark?: { imageCodes?: readonly number[] | undefined; names?: readonly string[] | undefined } | undefined
+  emblem?: readonly string[] | undefined
+  spokenLanguages?:
+    | {
+        spoken?: readonly string[] | undefined
+        phrases?: readonly { languageCode: string; phrase: string }[] | undefined
+      }
+    | undefined
+  gdp?: { brackets?: readonly string[] | undefined; comparisonCode?: string | undefined } | undefined
+  populationCurrency?: { populationBracket?: string | undefined; currencyName?: string | undefined } | undefined
+  populousCities?: readonly number[] | undefined
+  area?: string | undefined
+}
+
+export type WorldleBonusReplay = {
+  passed: number
+  emojis: string
+  rounds: Record<string, boolean>
+}
+
+/** Returns the neighbours round try limit from border count (2496 `se`). */
+export function worldleNeighboursMaxGuesses(borderCount: number): number {
+  return Math.max(5, Math.ceil(1.5 * borderCount))
+}
+
+/** Returns the capital pinpoint round try limit from capital count (42087 `tf`). */
+export function worldleCapitalPinpointMaxGuesses(capitalCount: number): number {
+  return capitalCount + 1
+}
+
+/** Returns the orientation distance tolerance in km (72999 `I`). */
+export function worldleOrientationDistanceToleranceKm(targetKm: number): number {
+  return Math.max(25, Math.round(0.1 * targetKm))
+}
+
+/** Computes the shortest angular difference in degrees between two bearings (92391 `j`). */
+export function worldleAngularDiff(a: number, b: number): number {
+  const normA = ((a % 360) + 360) % 360
+  const normB = ((b % 360) + 360) % 360
+  const diff = Math.abs(normA - normB)
+  return Math.min(diff, 360 - diff)
+}
+
+/** Normalizes a city name for capital matching (21068 `a`). */
+export function normalizeWorldleCityName(name: string): string {
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[- '()]/g, '')
+    .toLowerCase()
+}
+
+/** Maps a GDP per capita value to Worldle's USD compact bracket label (954 `B`). */
+export function worldleGdpBracket(gdpPerCapita: number): string {
+  const idx = WORLDLE_GDP_THRESHOLDS.slice(0, 7).findIndex((t) => gdpPerCapita < t)
+  return WORLDLE_GDP_BRACKETS[idx === -1 ? 7 : idx]!
+}
+
+/** Maps a population count to Worldle's bracket label and four choices (7580 `Zo`). */
+export function worldlePopulationBracket(population: number): { bracket: string; choices: string[] } {
+  const tiers: readonly { max: number; thresholds: readonly [number, number, number]; choices: string[] }[] = [
+    { max: 1e4, thresholds: [25, 100, 2000], choices: ['Less than 25', '25 - 100', '100 - 2000', 'Over 2000'] },
+    {
+      max: 2_500_000,
+      thresholds: [50_000, 500_000, 1_000_000],
+      choices: ['< 50 thousand', '50 - 500 thousand', '500k - 1 million', '1+ million'],
+    },
+    {
+      max: 1e7,
+      thresholds: [3_000_000, 5_000_000, 8_000_000],
+      choices: ['< 3 million', '3 - 5 million', '5 - 8 million', '8+ million'],
+    },
+    {
+      max: 5e7,
+      thresholds: [15_000_000, 25_000_000, 35_000_000],
+      choices: ['< 15 million', '15 - 25 million', '25 - 35 million', '35+ million'],
+    },
+    {
+      max: Infinity,
+      thresholds: [60_000_000, 80_000_000, 100_000_000],
+      choices: ['< 60 million', '60 - 80 million', '80 - 100 million', '100+ million'],
+    },
+  ]
+  const tier = tiers.find((t) => population < t.max)!
+  const [t0, t1, t2] = tier.thresholds
+  const idx = population < t0 ? 0 : population < t1 ? 1 : population < t2 ? 2 : 3
+  return { bracket: tier.choices[idx]!, choices: tier.choices }
+}
+
+/** Replays ordered unique guesses against a target set or single target, enforcing max tries and stop-on-solve. */
+function replayChoiceGuesses(
+  label: string,
+  guesses: readonly string[],
+  maxTries: number,
+  allowed: ReadonlySet<string> | null,
+  isHit: (norm: string) => boolean,
+  neededHits: number,
+  normalize: (s: string) => string = (s) => s.trim().toUpperCase(),
+): boolean | string {
+  if (guesses.length > maxTries) return `Too many ${label} guesses`
+  const seen = new Set<string>()
+  let hits = 0
+  for (const [i, raw] of guesses.entries()) {
+    const val = normalize(raw)
+    if (!val) return `Empty ${label} guess`
+    if (allowed && !allowed.has(val)) return `Invalid ${label} guess: ${raw}`
+    if (seen.has(val)) return `Duplicate ${label} guess: ${raw}`
+    seen.add(val)
+    if (isHit(val)) hits += 1
+    if (hits >= neededHits && i !== guesses.length - 1) return `Cannot guess ${label} after solving`
+  }
+  return hits >= neededHits
+}
+
+/**
+ * Replays all submitted Worldle bonus rounds from raw player answers against the edition's stored bonus data.
+ * Rejects moves for ineligible rounds, out-of-range inputs, duplicates or guesses after solving.
+ */
+export function replayWorldleBonus(
+  bonus: WorldleBonus | undefined,
+  countryCode: string,
+  moves: WorldleBonusMoves,
+): WorldleBonusReplay | string {
+  const target = countryCode.trim().toUpperCase()
+  const rounds: Record<string, boolean> = {}
+  const emojis: string[] = []
+  const isCapitalExcluded = (WORLDLE_CAPITAL_EXCLUDED as readonly string[]).includes(target)
+
+  if (moves.neighbours !== undefined) {
+    if (!bonus?.neighbours?.length) return 'Worldle neighbours round is not eligible'
+    const targets = new Set(bonus.neighbours.map((c) => c.toUpperCase()))
+    const maxTries = worldleNeighboursMaxGuesses(targets.size)
+    if (moves.neighbours.length === 0 || moves.neighbours.length > maxTries) {
+      return 'Worldle neighbours needs 1 to ' + maxTries + ' guesses'
+    }
+    const seen = new Set<string>()
+    let hits = 0
+    for (const [i, raw] of moves.neighbours.entries()) {
+      const c = worldleCountry(raw)
+      if (!c) return `Unknown Worldle neighbour: ${raw}`
+      if (c.code === target) return 'Cannot guess target country in neighbours round'
+      if (seen.has(c.code)) return `Duplicate neighbour guess: ${c.code}`
+      seen.add(c.code)
+      if (targets.has(c.code)) hits += 1
+      if (hits === targets.size && i !== moves.neighbours.length - 1) {
+        return 'Cannot guess neighbours after finding all'
+      }
+    }
+    rounds.neighbours = hits === targets.size
+    if (rounds.neighbours) emojis.push('🧭')
+  }
+
+  if (moves.capital !== undefined) {
+    if (!bonus?.capital || isCapitalExcluded) return 'Worldle capital round is not eligible'
+    let capEmoji = ''
+    if (moves.capital.names !== undefined) {
+      const accepted = new Set(bonus.capital.capitals.flatMap((c) => c.acceptedNames.map(normalizeWorldleCityName)))
+      const res = replayChoiceGuesses(
+        'capital name',
+        moves.capital.names,
+        WORLDLE_CAPITAL_NAME_MAX_GUESSES,
+        null,
+        (v) => accepted.has(v),
+        1,
+        normalizeWorldleCityName,
+      )
+      if (typeof res === 'string') return res
+      rounds.capitalName = res
+      if (res) capEmoji += '⭐'
+    }
+    if (moves.capital.pins !== undefined) {
+      const pin = bonus.capital.pinpoint
+      if (!pin) return 'Worldle capital pinpoint round is not eligible'
+      const right = new Set(pin.rightIds)
+      const allowed = new Set([...pin.rightIds, ...pin.wrongIds])
+      const maxPins = worldleCapitalPinpointMaxGuesses(bonus.capital.capitals.length)
+      const res = replayChoiceGuesses(
+        'capital pin',
+        moves.capital.pins,
+        maxPins,
+        allowed,
+        (v) => right.has(v),
+        right.size,
+        (s) => s.trim(),
+      )
+      if (typeof res === 'string') return res
+      rounds.capitalPinpoint = res
+      if (res) capEmoji += '📍'
+    }
+    if (capEmoji) emojis.push(capEmoji)
+  }
+
+  if (moves.orientation !== undefined) {
+    if (!bonus?.orientation || isCapitalExcluded) return 'Worldle orientation round is not eligible'
+    let oriEmoji = ''
+    if (moves.orientation.directionAngle !== undefined) {
+      const angle = moves.orientation.directionAngle
+      if (!Number.isFinite(angle) || angle < 0 || angle > 360) return 'Invalid orientation angle'
+      const ok =
+        worldleAngularDiff(angle, bonus.orientation.targetBearingDeg) <= WORLDLE_ORIENTATION_DIRECTION_TOLERANCE_DEG
+      rounds.orientationDirection = ok
+      if (ok) oriEmoji += '🗺️'
+    }
+    if (moves.orientation.distanceKm !== undefined) {
+      const km = moves.orientation.distanceKm
+      if (!Number.isFinite(km) || km < 0) return 'Invalid orientation distance'
+      const tol = worldleOrientationDistanceToleranceKm(bonus.orientation.targetDistanceKm)
+      const ok = Math.abs(km - bonus.orientation.targetDistanceKm) <= tol
+      rounds.orientationDistance = ok
+      if (ok) oriEmoji += '📏'
+    }
+    if (oriEmoji) emojis.push(oriEmoji)
+  }
+
+  if (moves.flag !== undefined) {
+    if (!bonus?.flag) return 'Worldle flag round is not eligible'
+    const allowed = new Set(bonus.flag.choices.map((c) => c.toUpperCase()))
+    const res = replayChoiceGuesses('flag', moves.flag, WORLDLE_FLAG_MAX_GUESSES, allowed, (v) => v === target, 1)
+    if (typeof res === 'string') return res
+    rounds.flag = res
+    if (res) emojis.push('🚩')
+  }
+
+  if (moves.trivia !== undefined) {
+    if (!bonus?.trivia) return 'Worldle trivia round is not eligible'
+    let correct = 0
+    for (const key of ['facts', 'general', 'history'] as const) {
+      const ans = moves.trivia[key]
+      if (ans === undefined) continue
+      const q = bonus.trivia[key]
+      if (!q) return `Worldle trivia ${key} is not eligible`
+      if (!q.choices.includes(ans)) return `Invalid trivia ${key} choice: ${ans}`
+      if (ans === q.answer) correct += 1
+    }
+    rounds.trivia = correct >= WORLDLE_TRIVIA_PASS_MIN
+    if (rounds.trivia) emojis.push('🧠')
+  }
+
+  if (moves.landmark !== undefined) {
+    if (!bonus?.landmark) return 'Worldle landmark round is not eligible'
+    let lmEmoji = ''
+    if (moves.landmark.imageCodes !== undefined) {
+      const allowed = new Set(bonus.landmark.imageChoices.map((c) => String(c.landmarkCode)))
+      const res = replayChoiceGuesses(
+        'landmark image',
+        moves.landmark.imageCodes.map(String),
+        WORLDLE_LANDMARK_MAX_GUESSES,
+        allowed,
+        (v) => v === String(bonus.landmark!.landmarkCode),
+        1,
+        (s) => s,
+      )
+      if (typeof res === 'string') return res
+      rounds.landmarkImage = res
+      if (res) lmEmoji += '🗿'
+    }
+    if (moves.landmark.names !== undefined) {
+      const allowed = new Set(bonus.landmark.nameChoices.map((c) => c.name.trim().toLowerCase()))
+      const ans = bonus.landmark.name.trim().toLowerCase()
+      const res = replayChoiceGuesses(
+        'landmark name',
+        moves.landmark.names,
+        WORLDLE_LANDMARK_MAX_GUESSES,
+        allowed,
+        (v) => v === ans,
+        1,
+        (s) => s.trim().toLowerCase(),
+      )
+      if (typeof res === 'string') return res
+      rounds.landmarkName = res
+      if (res) lmEmoji += '📜'
+    }
+    if (lmEmoji) emojis.push(lmEmoji)
+  }
+
+  if (moves.emblem !== undefined) {
+    if (!bonus?.emblem) return 'Worldle emblem round is not eligible'
+    const allowed = new Set(bonus.emblem.choices.map((c) => c.toUpperCase()))
+    const res = replayChoiceGuesses('emblem', moves.emblem, WORLDLE_EMBLEM_MAX_GUESSES, allowed, (v) => v === target, 1)
+    if (typeof res === 'string') return res
+    rounds.emblem = res
+    if (res) emojis.push('🛡️')
+  }
+
+  if (moves.spokenLanguages !== undefined) {
+    if (!bonus?.spokenLanguages) return 'Worldle spoken languages round is not eligible'
+    let langEmoji = ''
+    const targetCodes = new Set(bonus.spokenLanguages.languages.map((l) => l.code.toLowerCase()))
+    if (moves.spokenLanguages.spoken !== undefined) {
+      const allowed = new Set(bonus.spokenLanguages.choices.map((c) => c.code.toLowerCase()))
+      const res = replayChoiceGuesses(
+        'spoken language',
+        moves.spokenLanguages.spoken,
+        WORLDLE_LANGUAGE_SPOKEN_MAX_GUESSES,
+        allowed,
+        (v) => targetCodes.has(v),
+        targetCodes.size,
+        (s) => s.trim().toLowerCase(),
+      )
+      if (typeof res === 'string') return res
+      rounds.spokenLanguages = res
+      if (res) langEmoji += '🔤'
+    }
+    if (moves.spokenLanguages.phrases !== undefined) {
+      const pairs = moves.spokenLanguages.phrases
+      if (pairs.length !== 2) return 'Language phrases requires 2 pairs'
+      const expected = new Map(bonus.spokenLanguages.languages.map((l) => [l.code.toLowerCase(), l.phrase ?? '']))
+      if ([...expected.values()].some((p) => !p)) return 'Language phrases are not available'
+      const seenCodes = new Set<string>()
+      let okCount = 0
+      for (const pair of pairs) {
+        const code = pair.languageCode.trim().toLowerCase()
+        if (!expected.has(code) || seenCodes.has(code)) return `Invalid language phrase code: ${pair.languageCode}`
+        seenCodes.add(code)
+        if (pair.phrase === expected.get(code)) okCount += 1
+      }
+      rounds.spokenPhrase = okCount === 2
+      if (rounds.spokenPhrase) langEmoji += '🗣️'
+    }
+    if (langEmoji) emojis.push(langEmoji)
+  }
+
+  if (moves.gdp !== undefined) {
+    if (!bonus?.gdp) return 'Worldle GDP round is not eligible'
+    let gdpEmoji = ''
+    if (moves.gdp.brackets !== undefined) {
+      const allowed = new Set(WORLDLE_GDP_BRACKETS.map((b) => b.toLowerCase()))
+      const ans = bonus.gdp.bracket.toLowerCase()
+      const res = replayChoiceGuesses(
+        'GDP bracket',
+        moves.gdp.brackets,
+        WORLDLE_GDP_NUMBER_MAX_GUESSES,
+        allowed,
+        (v) => v === ans,
+        1,
+        (s) => s.trim().toLowerCase(),
+      )
+      if (typeof res === 'string') return res
+      rounds.gdpNumber = res
+      if (res) gdpEmoji += '💰'
+    }
+    if (moves.gdp.comparisonCode !== undefined) {
+      if (!bonus.gdp.comparisonCountries || !bonus.gdp.highestCode) {
+        return 'Worldle GDP comparison round is not eligible'
+      }
+      const allowed = new Set(bonus.gdp.comparisonCountries.map((c) => c.code.toUpperCase()))
+      const choice = moves.gdp.comparisonCode.trim().toUpperCase()
+      if (!allowed.has(choice)) return `Invalid GDP comparison country: ${moves.gdp.comparisonCode}`
+      const ok = choice === bonus.gdp.highestCode.toUpperCase()
+      rounds.gdpComparison = ok
+      if (ok) gdpEmoji += '💸'
+    }
+    if (gdpEmoji) emojis.push(gdpEmoji)
+  }
+
+  if (moves.populationCurrency !== undefined) {
+    if (!bonus?.populationCurrency) return 'Worldle population & currency round is not eligible'
+    let pcEmoji = ''
+    if (moves.populationCurrency.populationBracket !== undefined) {
+      const pop = bonus.populationCurrency.population
+      if (!pop) return 'Worldle population round is not eligible'
+      if (!pop.choices.includes(moves.populationCurrency.populationBracket)) {
+        return `Invalid population bracket: ${moves.populationCurrency.populationBracket}`
+      }
+      const ok = moves.populationCurrency.populationBracket === pop.bracket
+      rounds.population = ok
+      if (ok) pcEmoji += '👫'
+    }
+    if (moves.populationCurrency.currencyName !== undefined) {
+      const cur = bonus.populationCurrency.currency
+      if (!cur) return 'Worldle currency round is not eligible'
+      const allowed = new Set(cur.choices.map((c) => c.trim().toLowerCase()))
+      const guess = moves.populationCurrency.currencyName.trim().toLowerCase()
+      if (!allowed.has(guess)) return `Invalid currency choice: ${moves.populationCurrency.currencyName}`
+      const ok = guess === cur.name.trim().toLowerCase()
+      rounds.currency = ok
+      if (ok) pcEmoji += '🪙'
+    }
+    if (pcEmoji) emojis.push(pcEmoji)
+  }
+
+  if (moves.populousCities !== undefined) {
+    if (!bonus?.populousCities?.length) return 'Worldle populous cities round is not eligible'
+    const expected = bonus.populousCities
+    if (moves.populousCities.length !== expected.length) return 'Populous cities requires 4 ordered indices'
+    const allowed = new Set(expected.map((c) => c.index))
+    const seen = new Set<number>()
+    for (const idx of moves.populousCities) {
+      if (!allowed.has(idx) || seen.has(idx)) return `Invalid or duplicate city index: ${idx}`
+      seen.add(idx)
+    }
+    const popByIdx = new Map(expected.map((c) => [c.index, c.population]))
+    const ok = moves.populousCities.every((idx, i) => popByIdx.get(idx) === expected[i]!.population)
+    rounds.populousCities = ok
+    if (ok) emojis.push('🏙')
+  }
+
+  if (moves.area !== undefined) {
+    if (!bonus?.area) return 'Worldle area round is not eligible'
+    const allowed = new Set(bonus.area.choices.map((c) => c.code.toUpperCase()))
+    const choice = moves.area.trim().toUpperCase()
+    if (!allowed.has(choice)) return `Invalid area choice: ${moves.area}`
+    const ok = choice === bonus.area.largestCode.toUpperCase()
+    rounds.area = ok
+    if (ok) emojis.push('📐')
+  }
+
+  return {
+    passed: Object.values(rounds).filter(Boolean).length,
+    emojis: emojis.join(''),
+    rounds,
+  }
+}
+
 /**
  * Formats the share summary for a completed Worldle edition like the publisher's own text: header with the edition
  * number (days since 2022-01-21), DD.MM.YYYY date, guess count and best proximity, then one row of squares plus
- * direction arrow (a party popper on the hit) per guess. The publisher's streak and bonus lines are left out.
+ * direction arrow (a party popper on the hit) per guess, and an optional bonus emoji line.
  */
-export function worldleShareText(puzzle: { date: string; countryCode: string }, guesses: readonly string[]): string {
+export function worldleShareText(
+  puzzle: { date: string; countryCode: string },
+  guesses: readonly string[],
+  bonusEmojis = '',
+): string {
   const replayed = replayWorldle(puzzle.countryCode, guesses)
   if (typeof replayed === 'string') return ''
   const num = Math.floor((Date.parse(puzzle.date) - Date.parse('2022-01-21')) / 86_400_000)
@@ -159,6 +609,7 @@ export function worldleShareText(puzzle: { date: string; countryCode: string }, 
   return [
     `#Worldle #${num} (${d}.${m}.${y}) ${n}/${WORLDLE_MAX_GUESSES} (${best}%)`,
     ...rows,
+    ...(bonusEmojis ? [bonusEmojis] : []),
     'sfjc.dev/games/worldle',
   ].join('\n')
 }
