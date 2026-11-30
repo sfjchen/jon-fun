@@ -228,6 +228,8 @@ For each game above that has its loader and server check and no `src/app/games/<
 
 1. A browser test in the style of `e2e/daily-games.spec.ts` for Daily Roll and Perceptle, and for Worldle, Travle and MapTap.
 2. Before registering a game, check its scoring against the publisher's own script. Register only games that pass (1129x's MapTap total and 1129b's Perceptle seeding were wrong until checked).
+Jobs 3 to 5 are in progress since 2026-11-29 17:45 in another Claude session (worktrees `~/dev/jon-fun-cl-geo` and `~/dev/jon-fun-cl-fix`): do not start them again.
+
 3. Worldle - check distance, direction arrows and percent against worldle.teuteuf.fr's own script with a real edition.
 4. Travle - check route marks and guess limits against travle.earth's own script with a real edition.
 5. Daily Roll, Plain, Perceptle and Poople - back each synthetic fixture with 1 real captured edition and check each scoring formula against the publisher's own script, naming the source in the test. Unchecked so far: Perceptle's error measures for Angle and Tempo, Daily Roll's stall drain per move and numeric rarity, Poople's par and word list.
