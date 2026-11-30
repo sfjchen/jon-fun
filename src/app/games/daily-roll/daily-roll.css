@@ -1,0 +1,49 @@
+/**
+ * Animations for Daily Roll: input shake on miss, pop-in toast badges, and multiplier bump.
+ */
+
+@keyframes dr-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes dr-toast {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.92);
+  }
+  18%,
+  75% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -10px) scale(0.96);
+  }
+}
+
+.dr-shake {
+  animation: dr-shake 0.32s ease;
+}
+
+.dr-toast {
+  animation: dr-toast 1.4s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-shake,
+  .dr-toast {
+    animation: none;
+  }
+}

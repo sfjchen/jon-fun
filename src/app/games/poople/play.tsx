@@ -75,6 +75,8 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
   const [invalidEntry, setInvalidEntry] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const [justWon, setJustWon] = useState(false)
+  const [helpOpen, setHelpOpen] = useState(false)
+  const [copiedFlash, setCopiedFlash] = useState(false)
   const [notice, setNotice] = useState('')
   const [raindrops] = useState<Raindrop[]>(() => makeRaindrops())
 
@@ -303,9 +305,19 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
         <p className="text-sm text-[var(--ink-muted)]">
           #{puzzle.editionId} · Par {puzzle.par}
         </p>
-        <p className="tabular-nums" data-testid={solved ? 'poople-result' : undefined}>
-          {steps} {steps === 1 ? 'guess' : 'guesses'}
-        </p>
+        <div className="flex items-center gap-2">
+          <p className="tabular-nums" data-testid={solved ? 'poople-result' : undefined}>
+            {steps} {steps === 1 ? 'guess' : 'guesses'}
+          </p>
+          <button
+            type="button"
+            onClick={() => setHelpOpen(true)}
+            aria-label="How to play Poople"
+            className="flex h-6 w-6 items-center justify-center rounded-full border border-[var(--ink-border)] text-xs font-bold text-[var(--ink-muted)] hover:border-[#915d36] hover:text-[#915d36]"
+          >
+            ?
+          </button>
+        </div>
       </div>
 
       <div className={`${card} space-y-3`}>
@@ -345,10 +357,13 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
             >
               {Array.from({ length: 4 }, (_, colIdx) => {
                 const letter = currentWord[colIdx] ?? ''
+                const isCursor = colIdx === currentWord.length
                 return (
                   <div
                     key={colIdx}
-                    className="poople-box flex h-14 w-14 items-center justify-center rounded-sm text-2xl font-bold uppercase select-none sm:h-16 sm:w-16"
+                    className={`poople-box flex h-14 w-14 items-center justify-center rounded-sm text-2xl font-bold uppercase select-none sm:h-16 sm:w-16 ${
+                      isCursor ? '!border-[#915d36] dark:!border-[#c48b5c]' : ''
+                    }`}
                   >
                     {letter}
                   </div>
@@ -395,6 +410,29 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
           <p className="text-sm text-[var(--ink-muted)]">
             You used <strong>{steps} guesses</strong>. The best solution was <strong>{puzzle.par} guesses</strong>.
           </p>
+          {share && (
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(share)
+                  setCopiedFlash(true)
+                  setNotice('Result copied.')
+                  setTimeout(() => setCopiedFlash(false), 1200)
+                } catch {
+                  setNotice(share)
+                }
+              }}
+              className={`mx-auto block w-full max-w-xs rounded-lg border border-[var(--ink-border)] px-3 py-2 text-xs transition-colors ${
+                copiedFlash ? 'bg-[#915d36]/20' : 'bg-[var(--ink-bg)] hover:bg-[var(--ink-bg)]/70'
+              }`}
+            >
+              <p className="font-mono whitespace-pre-line">{share.split('\n').slice(1, -1).join('\n')}</p>
+              <p className="mt-1 font-medium text-[#915d36] dark:text-[#c48b5c]">
+                {copiedFlash ? 'Copied!' : 'Tap to copy results'}
+              </p>
+            </button>
+          )}
           <p className="text-sm text-[var(--ink-muted)]">
             <SavedNote />
           </p>
@@ -419,6 +457,41 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
       <p role="status" className="min-h-5 text-sm whitespace-pre-line text-[var(--ink-muted)]">
         {notice}
       </p>
+
+      {helpOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          onClick={() => setHelpOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="How to Play Poople"
+            className="max-h-[85vh] w-full max-w-md space-y-3 overflow-y-auto rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-5 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold">How to Play Poople</h2>
+              <button
+                type="button"
+                onClick={() => setHelpOpen(false)}
+                aria-label="Close help"
+                className="rounded-md px-2 py-1 text-sm font-semibold text-[var(--ink-muted)] hover:bg-[var(--ink-bg)]"
+              >
+                ✕
+              </button>
+            </div>
+            <p className="text-sm">
+              Turn the starting word into <b>POOP</b> in as few guesses as possible.
+            </p>
+            <ul className="list-disc space-y-1 pl-5 text-xs text-[var(--ink-muted)]">
+              <li>Each word must be a valid 4-letter word in the dictionary.</li>
+              <li>Each guess must differ by exactly one letter from the word above it.</li>
+              <li>Letters that match POOP in the same position turn brown.</li>
+            </ul>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

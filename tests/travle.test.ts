@@ -143,6 +143,15 @@ test('Travle helpers format keys and the publisher share text', () => {
     '#travle #1446 (6 away)\n🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧\nsfjc.dev/games/travle',
   )
   assert.equal(share(['COL']), '')
+  // The publisher's hint count takes the place of (Perfect).
+  assert.equal(
+    travleShareText(route, ['COL', 'PAN', 'CRI', 'NIC', 'HND', 'GTM'], 1),
+    '#travle #1446 +0 (1 hint)\n✅✅✅✅✅✅\nsfjc.dev/games/travle',
+  )
+  assert.match(
+    travleShareText(route, ['BRA', 'COL', 'PAN', 'BOL', 'CRI', 'NIC', 'HND', 'GTM'], 3),
+    /^#travle #1446 \+2 \(3 hints\)\n/,
+  )
 })
 
 test('Travle accepts translated country names and matches without accents', () => {

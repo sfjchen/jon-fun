@@ -1,0 +1,68 @@
+/**
+ * Animations and 3D flip-card styles matching travle.earth: country-connect bounce and Map <-> Results flip.
+ */
+
+@keyframes travle-country-connect {
+  20% {
+    transform: translateY(-5px);
+  }
+  30%,
+  60%,
+  80% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-2.5px);
+  }
+}
+
+.travle-country-connected {
+  animation: travle-country-connect 1.2s ease forwards;
+}
+
+.travle-flip-card {
+  position: relative;
+  perspective: 1600px;
+}
+
+.travle-flip-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease-in-out;
+}
+
+.travle-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.travle-flip-face {
+  width: 100%;
+  backface-visibility: hidden;
+  transition: visibility 0s linear 0.3s;
+}
+
+.travle-flip-face.is-away {
+  visibility: hidden;
+}
+
+.travle-flip-front {
+  position: relative;
+}
+
+.travle-flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .travle-country-connected {
+    animation: none;
+  }
+
+  .travle-flip-inner,
+  .travle-flip-face {
+    transition: none;
+  }
+}

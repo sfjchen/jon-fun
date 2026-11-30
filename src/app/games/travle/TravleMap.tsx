@@ -1,12 +1,13 @@
 'use client'
 
 /**
- * Interactive SVG world map for Travle: highlights the start, target, avoided and guessed countries using
- * their Travle marks, auto-fits the viewport to the active route, and supports pan and zoom.
+ * Interactive SVG world map for Travle: renders start, target, avoided, connected/disconnected guessed countries,
+ * progressive hint outlines, hidden-guess toggles, pan/zoom controls, and hover tooltips matching travle.earth.
  */
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
-import { travleCountryName, type TravleAttempt, type TravleMark } from '@/lib/travle'
+import { travleCountryName, type TravleAttempt } from '@/lib/travle'
+import { travleCountryInitials } from './route-helpers'
 
 type CountryShape = {
   d: string
@@ -18,15 +19,16 @@ type ViewBox = { x: number; y: number; w: number; h: number }
 const WORLD_BOX: ViewBox = { x: 0, y: 20, w: 720, h: 320 }
 const MIN_FIT_W = 90
 
-const MARK_FILL: Record<TravleMark, string> = {
-  perfect: '#16a34a',
-  near: '#65a30d',
-  good: '#f59e0b',
-  poor: '#e11d48',
-}
+const COLOR_START = '#d3869b'
+const COLOR_TARGET = '#7daea3'
+const COLOR_CONNECTED = '#ddc7a1'
+const COLOR_DISCONNECTED = '#504945'
+const COLOR_AVOID = '#ea6962'
+const COLOR_HINT_STROKE = '#a9b665'
 
 let shapesCache: Promise<Record<string, CountryShape>> | null = null
 
+/** Fetches and caches the simplified world country SVG paths. */
 function loadShapes(): Promise<Record<string, CountryShape>> {
   return (shapesCache ??= fetch('/maps/travle-countries.json').then((res) => {
     if (!res.ok) throw new Error('Map shapes unavailable')
@@ -66,7 +68,6 @@ function computeFitBox(shapes: Record<string, CountryShape>, codes: readonly str
   if (!found) return WORLD_BOX
   const spanW = maxX - minX
   const spanH = maxY - minY
-  // If a route spans across the antimeridian (> 360 units wide), show the full world.
   if (spanW > 360) return WORLD_BOX
   const w = Math.max(MIN_FIT_W, spanW * 1.45, spanH * 2 * 1.45)
   const h = w / 2
@@ -81,11 +82,21 @@ export default function TravleMap({
   target,
   avoid,
   attempts,
+  connectedCodes,
+  hiddenCodes,
+  hintCode,
+  hintsUsed,
+  finished,
 }: {
   start: string
   target: string
   avoid?: string[] | undefined
   attempts: readonly TravleAttempt[]
+  connectedCodes: ReadonlySet<string>
+  hiddenCodes: ReadonlySet<string>
+  hintCode: string | null
+  hintsUsed: number
+  finished: boolean
 }) {
   const [shapes, setShapes] = useState<Record<string, CountryShape> | null>(null)
   const [failed, setFailed] = useState(false)
@@ -112,22 +123,25 @@ export default function TravleMap({
   const attemptMap = useMemo(() => new Map(attempts.map((a) => [a.code, a])), [attempts])
   const avoidSet = useMemo(() => new Set(avoid ?? []), [avoid])
 
-  const fitKey = `${start}|${target}|${attempts.length}`
+  const fitKey = `${start}|${target}|${attempts.length}|${hintCode ?? ''}`
   const fitBox = useMemo(() => {
     if (!shapes) return WORLD_BOX
-    return computeFitBox(shapes, [start, target, ...(avoid ?? []), ...attempts.map((a) => a.code)])
-  }, [shapes, start, target, avoid, attempts])
+    const codes = [start, target, ...(avoid ?? []), ...attempts.map((a) => a.code)]
+    if (hintCode) codes.push(hintCode)
+    return computeFitBox(shapes, codes)
+  }, [shapes, start, target, avoid, attempts, hintCode])
 
   const viewBox = manualBox && manualBox.key === fitKey ? manualBox.box : fitBox
 
   if (failed || !shapes) {
     return (
-      <div className="flex aspect-[2/1] w-full items-center justify-center rounded-xl border border-[var(--ink-border)] bg-[var(--ink-bg)] text-xs text-[var(--ink-muted)]">
+      <div className="flex aspect-[1.45] w-full items-center justify-center rounded-md border border-[var(--ink-border)] bg-[var(--ink-bg)] text-xs text-[var(--ink-muted)]">
         {failed ? 'Map unavailable' : 'Loading map…'}
       </div>
     )
   }
 
+  /** Zooms the SVG viewBox around its current center. */
   function zoomBy(factor: number) {
     const nextW = Math.max(24, Math.min(720, viewBox.w * factor))
     const nextH = nextW / 2
@@ -139,12 +153,14 @@ export default function TravleMap({
     })
   }
 
+  /** Starts a pan gesture on pointer down. */
   function onPointerDown(e: PointerEvent<SVGSVGElement>) {
     if (e.button !== 0) return
     e.currentTarget.setPointerCapture(e.pointerId)
     dragRef.current = { x: e.clientX, y: e.clientY, box: viewBox }
   }
 
+  /** Updates the panned viewBox as the pointer moves. */
   function onPointerMove(e: PointerEvent<SVGSVGElement>) {
     const drag = dragRef.current
     const svg = svgRef.current
@@ -159,6 +175,7 @@ export default function TravleMap({
     })
   }
 
+  /** Ends a pan gesture. */
   function onPointerUp(e: PointerEvent<SVGSVGElement>) {
     if (dragRef.current) {
       e.currentTarget.releasePointerCapture(e.pointerId)
@@ -166,28 +183,38 @@ export default function TravleMap({
     }
   }
 
-  function roleLabel(code: string): string {
-    if (code === start) return 'Start'
-    if (code === target) return 'Target'
-    if (avoidSet.has(code)) return 'Avoid'
-    const hit = attemptMap.get(code)
-    if (!hit) return ''
-    if (hit.mark === 'perfect') return 'Perfect'
-    if (hit.mark === 'near') return 'Closer'
-    if (hit.mark === 'good') return 'Close'
-    return 'Off route'
+  /** Formats the hover/tap tooltip text for a country code, masking unguessed outlines until hint 3. */
+  function tooltipFor(code: string): string {
+    const name = travleCountryName(code)
+    if (code === start) return `${name} · Start`
+    if (code === target) return `${name} · Target`
+    if (avoidSet.has(code)) return `${name} · Avoid`
+    if (attemptMap.has(code)) {
+      return `${name} · ${connectedCodes.has(code) ? 'Connected' : 'Disconnected'}`
+    }
+    if (finished) return name
+    return hintsUsed >= 3 ? travleCountryInitials(name) : '?'
   }
 
+  const showAllOutlines = hintsUsed >= 2 || finished
   const entries = Object.entries(shapes)
-  const highlightedCodes = new Set([start, target, ...avoidSet, ...attemptMap.keys()])
+  const activeCodes = new Set([start, target, ...avoidSet, ...attemptMap.keys()])
+  const outlineCodes = new Set<string>()
+  if (showAllOutlines) {
+    for (const [code] of entries) {
+      if (!activeCodes.has(code)) outlineCodes.add(code)
+    }
+  } else if (hintsUsed >= 1 && hintCode && !activeCodes.has(hintCode)) {
+    outlineCodes.add(hintCode)
+  }
 
   return (
     <div className="space-y-2">
-      <div className="relative aspect-[2/1] w-full overflow-hidden rounded-xl border border-[var(--ink-border)] bg-sky-950/10 dark:bg-sky-950/30">
+      <div className="relative aspect-[1.45] w-full overflow-hidden rounded-md border border-[var(--ink-border)] bg-[#282828]/5 dark:bg-[#282828]">
         <svg
           ref={svgRef}
           viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`}
-          className="h-full w-full touch-none select-none cursor-grab active:cursor-grabbing"
+          className="h-full w-full cursor-grab touch-none select-none active:cursor-grabbing"
           role="img"
           aria-label={`Route map from ${travleCountryName(start)} to ${travleCountryName(target)}`}
           onPointerDown={onPointerDown}
@@ -196,40 +223,48 @@ export default function TravleMap({
           onPointerCancel={onPointerUp}
         >
           {entries.map(([code, shape]) => {
-            if (highlightedCodes.has(code)) return null
+            if (!outlineCodes.has(code)) return null
+            const isHintTarget = code === hintCode
             return (
               <path
                 key={code}
                 d={shape.d}
-                fill="var(--ink-paper)"
-                stroke="var(--ink-border)"
-                strokeWidth={Math.max(0.2, viewBox.w / 900)}
+                fill="#504945"
+                fillOpacity={isHintTarget ? 0.25 : 0.15}
+                stroke={isHintTarget ? COLOR_HINT_STROKE : 'var(--ink-border)'}
+                strokeWidth={isHintTarget ? Math.max(0.8, viewBox.w / 320) : Math.max(0.25, viewBox.w / 850)}
+                vectorEffect="non-scaling-stroke"
                 onPointerEnter={() => setHovered(code)}
                 onPointerLeave={() => setHovered((cur) => (cur === code ? null : cur))}
                 onClick={() => setHovered(code)}
               />
             )
           })}
+
           {entries.map(([code, shape]) => {
-            if (!highlightedCodes.has(code)) return null
-            const attempt = attemptMap.get(code)
+            if (!activeCodes.has(code)) return null
+            const isConnected = connectedCodes.has(code)
+            const isHidden = hiddenCodes.has(code)
             const fill =
               code === start
-                ? '#2563eb'
+                ? COLOR_START
                 : code === target
-                  ? '#9333ea'
+                  ? COLOR_TARGET
                   : avoidSet.has(code)
-                    ? '#334155'
-                    : attempt
-                      ? MARK_FILL[attempt.mark]
-                      : 'var(--ink-paper)'
+                    ? COLOR_AVOID
+                    : isConnected
+                      ? COLOR_CONNECTED
+                      : COLOR_DISCONNECTED
             return (
               <path
                 key={code}
                 d={shape.d}
                 fill={fill}
-                stroke="#ffffff"
-                strokeWidth={Math.max(0.35, viewBox.w / 600)}
+                fillOpacity={isHidden ? 0.2 : 1}
+                stroke="#45403d"
+                strokeWidth={Math.max(0.4, viewBox.w / 600)}
+                vectorEffect="non-scaling-stroke"
+                className={isConnected && !isHidden ? 'travle-country-connected' : undefined}
                 onPointerEnter={() => setHovered(code)}
                 onPointerLeave={() => setHovered((cur) => (cur === code ? null : cur))}
                 onClick={() => setHovered(code)}
@@ -238,69 +273,63 @@ export default function TravleMap({
           })}
         </svg>
 
-        <div className="absolute top-2 right-2 flex gap-1">
-          <button
-            type="button"
-            onClick={() => zoomBy(0.7)}
-            aria-label="Zoom in"
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--ink-border)] bg-[var(--ink-paper)]/90 text-sm font-bold shadow-sm hover:bg-[var(--ink-bg)]"
-          >
-            +
-          </button>
-          <button
-            type="button"
-            onClick={() => zoomBy(1.4)}
-            aria-label="Zoom out"
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--ink-border)] bg-[var(--ink-paper)]/90 text-sm font-bold shadow-sm hover:bg-[var(--ink-bg)]"
-          >
-            −
-          </button>
+        <div className="absolute top-2 right-2 flex flex-col gap-1.5">
+          <div className="flex flex-col">
+            <button
+              type="button"
+              onClick={() => zoomBy(0.7)}
+              aria-label="Zoom in"
+              className="flex h-7 w-7 items-center justify-center rounded-t-lg border-2 border-[#857761] bg-[var(--ink-paper)]/90 text-sm font-bold text-[#857761] transition-colors hover:bg-[#857761] hover:text-white"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              onClick={() => zoomBy(1.4)}
+              aria-label="Zoom out"
+              className="-mt-[2px] flex h-7 w-7 items-center justify-center rounded-b-lg border-2 border-[#857761] bg-[var(--ink-paper)]/90 text-sm font-bold text-[#857761] transition-colors hover:bg-[#857761] hover:text-white"
+            >
+              −
+            </button>
+          </div>
           <button
             type="button"
             onClick={() => setManualBox(null)}
-            className="h-7 rounded-md border border-[var(--ink-border)] bg-[var(--ink-paper)]/90 px-2 text-xs font-medium shadow-sm hover:bg-[var(--ink-bg)]"
+            className="h-6 rounded-md border border-[var(--ink-border)] bg-[var(--ink-paper)]/90 px-1.5 text-[11px] font-medium hover:bg-[var(--ink-bg)]"
           >
             Fit
           </button>
-          <button
-            type="button"
-            onClick={() => setManualBox({ key: fitKey, box: WORLD_BOX })}
-            className="h-7 rounded-md border border-[var(--ink-border)] bg-[var(--ink-paper)]/90 px-2 text-xs font-medium shadow-sm hover:bg-[var(--ink-bg)]"
-          >
-            World
-          </button>
         </div>
 
+        <span className="pointer-events-none absolute bottom-1.5 left-2 text-lg font-bold tracking-tight opacity-15 select-none">
+          travle
+        </span>
+
         {hovered && (
-          <div className="pointer-events-none absolute bottom-2 left-2 rounded-md border border-[var(--ink-border)] bg-[var(--ink-paper)]/95 px-2.5 py-1 text-xs font-medium shadow-sm">
-            {travleCountryName(hovered)}
-            {roleLabel(hovered) ? ` · ${roleLabel(hovered)}` : ''}
+          <div className="pointer-events-none absolute right-2 bottom-2 rounded-md border border-[var(--ink-border)] bg-[var(--ink-paper)]/95 px-2.5 py-1 text-xs font-medium shadow-sm">
+            {tooltipFor(hovered)}
           </div>
         )}
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-[var(--ink-muted)]">
         <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#2563eb]" /> Start
+          <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: COLOR_START }} /> Start
         </span>
         <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#9333ea]" /> Target
+          <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: COLOR_TARGET }} /> Target
         </span>
         <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#16a34a]" /> Perfect
+          <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: COLOR_CONNECTED }} />{' '}
+          Connected
         </span>
         <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#65a30d]" /> Closer
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#f59e0b]" /> Close
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#e11d48]" /> Off route
+          <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: COLOR_DISCONNECTED }} />{' '}
+          Disconnected
         </span>
         {avoidSet.size > 0 && (
           <span className="flex items-center gap-1">
-            <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#334155]" /> Avoid
+            <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: COLOR_AVOID }} /> Avoid
           </span>
         )}
       </div>

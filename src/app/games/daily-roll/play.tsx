@@ -3,11 +3,13 @@
 /**
  * Daily Roll player: a 30-second timed naming sprint where every 3 answers add 7 seconds and raise the
  * score multiplier up to 5x, stalling for 6 seconds drops a tier, and naming the full list scores a
- * Whiteout time bonus. Progress persists on wall time across reloads and logs the final score once.
+ * Whiteout time bonus. Matches playdailyroll.com's hillside, level names, floating +7s/level toasts,
+ * snowball size & rarest-flake breakdown, and Help modal while keeping shared score sync.
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
+import './daily-roll.css'
 import {
   compileDailyRollCategory,
   DAILY_ROLL_MAX_MULT,
@@ -18,8 +20,10 @@ import {
   dailyRollAnswerPct,
   dailyRollRunKey,
   dailyRollShareText,
+  dailyRollSnowball,
   isDailyRollRare,
   matchDailyRollGuess,
+  normalizeDailyRoll,
   replayDailyRoll,
   type DailyRollMove,
   type DailyRollReplay,
@@ -43,6 +47,7 @@ type LiveState = {
 }
 
 const MULT_COLORS = ['#2F7FB5', '#1FA6B8', '#7A5AF0', '#E4532A', '#E8265E'] as const
+const LEVEL_WORDS = ['', '', 'Rolling', 'Snowballing', 'Avalanche', 'Brain Freeze'] as const
 
 /** Returns the current wall-clock timestamp in milliseconds. */
 function nowMs(): number {
@@ -153,11 +158,13 @@ function SnowballHill({
   mult,
   whiteout,
   active,
+  toastText,
 }: {
   count: number
   mult: number
   whiteout: boolean
   active: boolean
+  toastText: { id: number; text: string } | null
 }) {
   const radius = Math.min(24, 9 + count * 1.1)
   const cx = Math.min(282, 42 + count * 13)
@@ -165,67 +172,69 @@ function SnowballHill({
   const multColor = MULT_COLORS[Math.min(MULT_COLORS.length - 1, Math.max(0, mult - 1))]
   const angle = count * 48
   return (
-    <svg
-      viewBox="0 0 320 96"
-      className="h-28 w-full rounded-xl border border-[#C9DDEA] bg-gradient-to-b from-[#B9DAEE] to-[#EAF3F9] dark:border-[#1F3954] dark:from-[#060F19] dark:to-[#17304C]"
-      aria-hidden="true"
-    >
-      {/* Distant mountain ridge */}
-      <path
-        d="M0 54 L46 28 L94 48 L152 22 L214 50 L268 30 L320 52 L320 96 L0 96 Z"
-        className="fill-[#D3E5F0] dark:fill-[#1A3450]"
-      />
-      {/* Mid hill */}
-      <path
-        d="M0 52 Q110 42 220 62 T320 72 L320 96 L0 96 Z"
-        className="fill-[#E6F0F6] dark:fill-[#24445F]"
-      />
-      {/* Pine trees */}
-      {[28, 76, 250, 294].map((tx, idx) => {
-        const ty = 42 + (tx / 320) * 28
-        return (
-          <polygon
-            key={idx}
-            points={`${tx},${ty - 14} ${tx - 6},${ty} ${tx + 6},${ty}`}
-            className="fill-[#A3BFD1] dark:fill-[#2C4C6A]"
-          />
-        )
-      })}
-      {/* Falling snowflakes when active */}
-      {active &&
-        [36, 92, 148, 204, 260, 302].map((fx, idx) => (
-          <circle
-            key={idx}
-            cx={fx}
-            cy={12 + ((idx * 17) % 28)}
-            r={1.4}
-            className="fill-white/80 motion-safe:animate-pulse"
-          />
-        ))}
-      {/* Foreground snow slope */}
-      <path
-        d="M0 36 L320 74 L320 96 L0 96 Z"
-        className="fill-[#FBFDFF] stroke-[#BFD8E8] dark:fill-[#DCE8F1] dark:stroke-[#9FBBD0]"
-        strokeWidth="1.4"
-      />
-      {/* Rolling snowball */}
-      <g transform={`translate(${cx}, ${slopeY - radius + 3})`}>
-        <ellipse cx="0" cy={radius - 1} rx={radius * 0.85} ry={3} fill="rgba(15,34,54,0.18)" />
-        <circle
-          cx="0"
-          cy="0"
-          r={radius}
-          fill={whiteout ? '#E8F6FF' : '#FFFFFF'}
-          stroke={multColor}
-          strokeWidth="2.5"
-          className="transition-all duration-300 motion-reduce:transition-none"
+    <div className="relative">
+      <svg
+        viewBox="0 0 320 96"
+        className="h-28 w-full rounded-xl border border-[#C9DDEA] bg-gradient-to-b from-[#B9DAEE] to-[#EAF3F9] dark:border-[#1F3954] dark:from-[#060F19] dark:to-[#17304C]"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 54 L46 28 L94 48 L152 22 L214 50 L268 30 L320 52 L320 96 L0 96 Z"
+          className="fill-[#D3E5F0] dark:fill-[#1A3450]"
         />
-        <g transform={`rotate(${angle})`}>
-          <circle cx={-radius * 0.3} cy={-radius * 0.2} r={radius * 0.18} fill={multColor} opacity="0.28" />
-          <circle cx={radius * 0.25} cy={radius * 0.22} r={radius * 0.12} fill="#BFD8E8" opacity="0.6" />
+        <path d="M0 52 Q110 42 220 62 T320 72 L320 96 L0 96 Z" className="fill-[#E6F0F6] dark:fill-[#24445F]" />
+        {[28, 76, 250, 294].map((tx, idx) => {
+          const ty = 42 + (tx / 320) * 28
+          return (
+            <polygon
+              key={idx}
+              points={`${tx},${ty - 14} ${tx - 6},${ty} ${tx + 6},${ty}`}
+              className="fill-[#A3BFD1] dark:fill-[#2C4C6A]"
+            />
+          )
+        })}
+        {active &&
+          [36, 92, 148, 204, 260, 302].map((fx, idx) => (
+            <circle
+              key={idx}
+              cx={fx}
+              cy={12 + ((idx * 17) % 28)}
+              r={1.4}
+              className="fill-white/80 motion-safe:animate-pulse"
+            />
+          ))}
+        <path
+          d="M0 36 L320 74 L320 96 L0 96 Z"
+          className="fill-[#FBFDFF] stroke-[#BFD8E8] dark:fill-[#DCE8F1] dark:stroke-[#9FBBD0]"
+          strokeWidth="1.4"
+        />
+        <g transform={`translate(${cx}, ${slopeY - radius + 3})`}>
+          <ellipse cx="0" cy={radius - 1} rx={radius * 0.85} ry={3} fill="rgba(15,34,54,0.18)" />
+          <circle
+            cx="0"
+            cy="0"
+            r={radius}
+            fill={whiteout ? '#E8F6FF' : '#FFFFFF'}
+            stroke={multColor}
+            strokeWidth="2.5"
+            className="transition-all duration-300 motion-reduce:transition-none"
+          />
+          <g transform={`rotate(${angle})`}>
+            <circle cx={-radius * 0.3} cy={-radius * 0.2} r={radius * 0.18} fill={multColor} opacity="0.28" />
+            <circle cx={radius * 0.25} cy={radius * 0.22} r={radius * 0.12} fill="#BFD8E8" opacity="0.6" />
+          </g>
         </g>
-      </g>
-    </svg>
+      </svg>
+
+      {toastText && (
+        <div
+          key={toastText.id}
+          className="dr-toast pointer-events-none absolute top-2 left-1/2 rounded-full bg-[#0F2236]/90 px-3 py-1 text-xs font-extrabold text-white shadow-md dark:bg-white/90 dark:text-[#0F2236]"
+        >
+          {toastText.text}
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -237,11 +246,16 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
   const [now, setNow] = useState<number>(() => Date.now())
   const [draft, setDraft] = useState('')
   const [notice, setNotice] = useState('')
+  const [shakeCount, setShakeCount] = useState(0)
+  const [toastText, setToastText] = useState<{ id: number; text: string } | null>(null)
+  const [helpOpen, setHelpOpen] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   const live = computeLiveState(puzzle, run, now)
   const poolSize = puzzle.category.numeric ? null : (puzzle.category.answers?.length ?? 0)
   const multColor = MULT_COLORS[Math.min(MULT_COLORS.length - 1, Math.max(0, live.mult - 1))]
+  const levelWord = LEVEL_WORDS[live.mult] ?? ''
+  const snowball = dailyRollSnowball(puzzle.category, live.replay.n)
 
   // Re-syncs state if another tab updates the stored run or the day changes.
   useEffect(() => {
@@ -313,11 +327,13 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
     const idx = matchDailyRollGuess(compiled, trimmed, foundSet)
     if (idx < 0) {
       setNotice('Not on the list — try another.')
+      setShakeCount((c) => c + 1)
       inputRef.current?.select()
       return
     }
     if (foundSet.has(idx) || (puzzle.category.numeric && foundNamesSet.has(compiled.names[idx]!))) {
       setNotice(`Already named ${compiled.names[idx]}.`)
+      setShakeCount((c) => c + 1)
       inputRef.current?.select()
       return
     }
@@ -336,14 +352,28 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
       moves: nextMoves,
       over: whiteout,
     }
+    const nextLive = computeLiveState(puzzle, nextRun, t)
     const gained = nextReplay.score - live.replay.score
     const timeAdded = nextMoves.length % DAILY_ROLL_STEP === 0 ? ` · +${DAILY_ROLL_TIME_BONUS_S}s` : ''
+    const canonical = compiled.names[idx]!
+    const countedAs =
+      normalizeDailyRoll(trimmed) !== normalizeDailyRoll(canonical) ? `Counted as ${canonical}` : canonical
+
+    if (whiteout) {
+      setToastText({ id: t, text: 'WHITEOUT!' })
+    } else if (nextLive.mult > live.mult) {
+      setToastText({
+        id: t,
+        text: `+${DAILY_ROLL_TIME_BONUS_S}s · ${nextLive.mult}× ${LEVEL_WORDS[nextLive.mult] ?? ''}`,
+      })
+    } else if (nextMoves.length % DAILY_ROLL_STEP === 0) {
+      setToastText({ id: t, text: `+${DAILY_ROLL_TIME_BONUS_S}s` })
+    }
+
     setDraft('')
     setNow(t)
     setRun(nextRun)
-    setNotice(
-      whiteout ? `WHITEOUT! +${gained.toLocaleString()} pts` : `${compiled.names[idx]} · +${gained} pts${timeAdded}`,
-    )
+    setNotice(whiteout ? `WHITEOUT! +${gained.toLocaleString()} pts` : `${countedAs} · +${gained} pts${timeAdded}`)
     if (!persistRun(key, nextRun, dailyDay, puzzle, nextReplay)) {
       setNotice('Progress is available only in this tab.')
     }
@@ -353,6 +383,23 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
     'rounded-2xl border border-[#D3E2EC] bg-[#FFFFFF] text-[#0F2236] p-4 sm:p-5 dark:border-[#1F3954] dark:bg-[#112236] dark:text-[#E7F0F7]'
   const button = 'min-h-11 rounded-full bg-[#2F7FB5] px-5 py-2 font-semibold text-white hover:brightness-95'
   const share = dailyRollShareText(puzzle, live.replay)
+
+  const sortedFound = useMemo(() => {
+    const rev = [...live.replay.foundNames].reverse()
+    const rareList = rev.filter((n) => isDailyRollRare(puzzle.category, n))
+    const regularList = rev.filter((n) => !isDailyRollRare(puzzle.category, n))
+    return [...rareList, ...regularList]
+  }, [live.replay.foundNames, puzzle.category])
+
+  const rarestPick = useMemo(() => {
+    let best: { name: string; pct: number } | null = null
+    for (const name of live.replay.foundNames) {
+      const pct = dailyRollAnswerPct(puzzle.category, name)
+      if (!best || pct < best.pct) best = { name, pct }
+    }
+    return best
+  }, [live.replay.foundNames, puzzle.category])
+
   const missedAnswers =
     run.over && !puzzle.category.numeric && puzzle.category.answers
       ? compiled.names.filter((name) => !live.replay.foundNames.includes(name))
@@ -368,7 +415,17 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
       <div className={`${card} space-y-3`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <h2 className="text-lg font-extrabold tracking-tight sm:text-xl">{puzzle.category.name}</h2>
+            <div className="flex items-center gap-2">
+              <h2 className="text-lg font-extrabold tracking-tight sm:text-xl">{puzzle.category.name}</h2>
+              <button
+                type="button"
+                onClick={() => setHelpOpen(true)}
+                aria-label="How to play Daily Roll"
+                className="flex h-5 w-5 items-center justify-center rounded-full border border-[#D3E2EC] text-[11px] font-bold text-[#5A6F82] hover:border-[#2F7FB5] hover:text-[#2F7FB5] dark:border-[#1F3954] dark:text-[#8DA5BB]"
+              >
+                ?
+              </button>
+            </div>
             <p className="text-xs text-[#5A6F82] dark:text-[#8DA5BB]">
               Edition #{puzzle.editionId} · {puzzle.category.unit}
               {poolSize !== null ? ` (${live.replay.n}/${poolSize})` : ` (${live.replay.n})`}
@@ -377,22 +434,18 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
           <div className="grid grid-cols-3 gap-1.5 text-center tabular-nums">
             <div className="rounded-xl border border-[#D3E2EC] bg-[#EDF3F7]/80 px-2.5 py-1 dark:border-[#1F3954] dark:bg-[#0A1622]/70">
               <p className="text-[10px] font-bold tracking-wider text-[#5A6F82] uppercase dark:text-[#8DA5BB]">
-                Mult
+                {levelWord || 'Mult'}
               </p>
               <p className="text-sm font-extrabold" style={{ color: multColor }}>
                 {live.mult}×
               </p>
             </div>
             <div className="rounded-xl border border-[#D3E2EC] bg-[#EDF3F7]/80 px-2.5 py-1 dark:border-[#1F3954] dark:bg-[#0A1622]/70">
-              <p className="text-[10px] font-bold tracking-wider text-[#5A6F82] uppercase dark:text-[#8DA5BB]">
-                Score
-              </p>
+              <p className="text-[10px] font-bold tracking-wider text-[#5A6F82] uppercase dark:text-[#8DA5BB]">Score</p>
               <p className="text-sm font-extrabold">{live.replay.score.toLocaleString()}</p>
             </div>
             <div className="rounded-xl border border-[#D3E2EC] bg-[#EDF3F7]/80 px-2.5 py-1 dark:border-[#1F3954] dark:bg-[#0A1622]/70">
-              <p className="text-[10px] font-bold tracking-wider text-[#5A6F82] uppercase dark:text-[#8DA5BB]">
-                Time
-              </p>
+              <p className="text-[10px] font-bold tracking-wider text-[#5A6F82] uppercase dark:text-[#8DA5BB]">Time</p>
               <p
                 className={`text-sm font-extrabold ${
                   live.timeLeftS <= 8 && run.startedAt !== null && !run.over ? 'text-[#E4532A]' : ''
@@ -410,7 +463,14 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
           mult={live.mult}
           whiteout={live.replay.whiteoutBonus > 0}
           active={run.startedAt !== null && !run.over}
+          toastText={toastText}
         />
+
+        {live.replay.n > 0 && (
+          <p className="text-center text-xs font-medium text-[#5A6F82] dark:text-[#8DA5BB]">
+            ⛄ {snowball.height} tall · {snowball.tall}
+          </p>
+        )}
 
         {(live.mult > 1 || live.prog > 0) && !run.over && (
           <div className="space-y-1.5">
@@ -457,7 +517,11 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
       )}
 
       {run.startedAt !== null && !run.over && (
-        <form onSubmit={submitGuess} className={`${card} flex gap-2`}>
+        <form
+          key={shakeCount}
+          onSubmit={submitGuess}
+          className={`${card} flex gap-2 ${shakeCount > 0 ? 'dr-shake' : ''}`}
+        >
           <input
             ref={inputRef}
             type="text"
@@ -487,7 +551,14 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
           </h3>
           <p className="text-sm text-[var(--ink-muted)]">
             {live.replay.n} {puzzle.category.unit} · Peak {live.replay.maxMult}×
+            {LEVEL_WORDS[live.replay.maxMult] ? ` (${LEVEL_WORDS[live.replay.maxMult]})` : ''}
           </p>
+          {rarestPick && (
+            <div className="mx-auto max-w-xs rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs">
+              <p className="font-bold text-amber-700 dark:text-amber-300">❄️ Rarest Flake · {rarestPick.name}</p>
+              <p className="text-[var(--ink-muted)]">Estimated {rarestPick.pct}% rarity</p>
+            </div>
+          )}
           <p className="text-sm text-[var(--ink-muted)]">
             <SavedNote />
           </p>
@@ -519,7 +590,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
             Named ({live.replay.foundNames.length})
           </h4>
           <ul className="flex flex-wrap gap-1.5">
-            {[...live.replay.foundNames].reverse().map((name) => {
+            {(run.over ? sortedFound : [...live.replay.foundNames].reverse()).map((name) => {
               const pct = dailyRollAnswerPct(puzzle.category, name)
               const rare = isDailyRollRare(puzzle.category, name)
               return (
@@ -531,7 +602,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
                       : 'border-[var(--ink-border)] bg-[var(--ink-bg)]'
                   }`}
                 >
-                  <span>{name}</span>
+                  <span>{rare ? `❄️ ${name}` : name}</span>
                   <span className="text-[var(--ink-muted)] tabular-nums">{pct}%</span>
                 </li>
               )
@@ -545,8 +616,60 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
           <summary className="cursor-pointer font-semibold text-[var(--ink-muted)]">
             Missed answers ({missedAnswers.length})
           </summary>
-          <p className="mt-2 leading-relaxed text-[var(--ink-muted)]">{missedAnswers.join(' · ')}</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {missedAnswers.map((name) => (
+              <span
+                key={name}
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--ink-border)] bg-[var(--ink-bg)] px-2.5 py-0.5 text-xs text-[var(--ink-muted)]"
+              >
+                <span>{name}</span>
+                <span className="tabular-nums opacity-75">{dailyRollAnswerPct(puzzle.category, name)}%</span>
+              </span>
+            ))}
+          </div>
         </details>
+      )}
+
+      {helpOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          onClick={() => setHelpOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="How to Play Daily Roll"
+            className="max-h-[85vh] w-full max-w-md space-y-3 overflow-y-auto rounded-2xl border border-[#D3E2EC] bg-[#FFFFFF] p-5 text-[#0F2236] shadow-xl dark:border-[#1F3954] dark:bg-[#112236] dark:text-[#E7F0F7]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-extrabold">How to Play Daily Roll</h2>
+              <button
+                type="button"
+                onClick={() => setHelpOpen(false)}
+                aria-label="Close help"
+                className="rounded-md px-2 py-1 text-sm font-semibold text-[var(--ink-muted)] hover:bg-black/5 dark:hover:bg-white/10"
+              >
+                ✕
+              </button>
+            </div>
+            <p className="text-sm">
+              Name as many answers in the category as you can before the <b>30-second</b> clock runs out.
+            </p>
+            <ul className="list-disc space-y-1 pl-5 text-xs text-[var(--ink-muted)]">
+              <li>
+                Every <b>3</b> answers add <b>+7 seconds</b> and raise your multiplier: 2× Rolling, 3× Snowballing, 4×
+                Avalanche, 5× Brain Freeze.
+              </li>
+              <li>
+                Stalling for <b>6 seconds</b> drops your multiplier by 1 tier.
+              </li>
+              <li>
+                <b>Whiteout</b> — naming every answer on the list awards +10 points per remaining second.
+              </li>
+            </ul>
+          </div>
+        </div>
       )}
     </section>
   )

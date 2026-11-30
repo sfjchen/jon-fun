@@ -266,19 +266,20 @@ export function replayTravle(
 
 /**
  * Formats the share summary for a completed Travle edition like the publisher's own text: `#travle #<edition>` then
- * `+<extra>` and `(Perfect)` on a clean win or `(<n> away)` on a loss, one emoji per guess, then the site link. The
- * publisher's hint, hard-mode and bonus parts are left out.
+ * `+<extra>` on a win or `(<n> away)` on a loss, then `(<n> hint)` or `(<n> hints)` when hints were used, else
+ * `(Perfect)` on a clean win, one emoji per guess, then the site link. The hard-mode and bonus parts are left out.
  */
 export function travleShareText(
   puzzle: TravleRoute & { editionId: number | string },
   guesses: readonly string[],
+  hints = 0,
 ): string {
   const progress = travleProgress(puzzle, guesses)
   if (typeof progress === 'string' || (!progress.solved && guesses.length < travleMaxGuesses(puzzle.distance)))
     return ''
-  const head = progress.solved
-    ? [`+${progress.extra}`, ...(progress.perfect && progress.extra === 0 ? ['(Perfect)'] : [])]
-    : [`(${progress.remaining} away)`]
+  const head = progress.solved ? [`+${progress.extra}`] : [`(${progress.remaining} away)`]
+  if (hints > 0) head.push(`(${hints} hint${hints === 1 ? '' : 's'})`)
+  else if (progress.solved && progress.perfect && progress.extra === 0) head.push('(Perfect)')
   return [
     `#travle #${puzzle.editionId} ${head.join(' ')}`,
     progress.attempts.map((a) => MARK_EMOJI[a.mark]).join(''),

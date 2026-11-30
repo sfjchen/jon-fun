@@ -90,18 +90,34 @@ function TrendChart({
       >
         <line
           x1="6"
-          y1={CHART_H / 2}
+          y1={CHART_H * 0.25}
           x2={CHART_W - 6}
-          y2={CHART_H / 2}
+          y2={CHART_H * 0.25}
+          stroke="var(--ink-border)"
+          strokeOpacity="0.45"
+        />
+        <line
+          x1="6"
+          y1={CHART_H * 0.5}
+          x2={CHART_W - 6}
+          y2={CHART_H * 0.5}
           stroke="var(--ink-border)"
           strokeDasharray="3 3"
+        />
+        <line
+          x1="6"
+          y1={CHART_H * 0.75}
+          x2={CHART_W - 6}
+          y2={CHART_H * 0.75}
+          stroke="var(--ink-border)"
+          strokeOpacity="0.45"
         />
         {showLeft && (
           <path
             d={leftPath}
             fill="none"
-            stroke="var(--ink-muted)"
-            strokeWidth="2.2"
+            stroke="#1a73e8"
+            strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -110,7 +126,7 @@ function TrendChart({
           <path
             d={rightPath}
             fill="none"
-            stroke="var(--game-color)"
+            stroke="#ea4335"
             strokeWidth="2.6"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -121,11 +137,12 @@ function TrendChart({
       </svg>
       <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
         <span className="flex items-center gap-1.5 truncate">
-          <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--ink-muted)]" />
+          <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#1a73e8]" />
           <span className="truncate">{left.name}</span>
         </span>
+        <span className="text-[10px] opacity-70">5-yr weekly interest</span>
         <span className="flex items-center gap-1.5 truncate">
-          <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--game-color)]" />
+          <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#ea4335]" />
           <span className="truncate">{showRight ? right.name : '?'}</span>
         </span>
       </div>
@@ -141,6 +158,8 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
   const [moves, setMoves] = useState<string[] | null>(null)
   const [revealRound, setRevealRound] = useState<number | null>(null)
   const [revealProgress, setRevealProgress] = useState(1)
+  const [helpOpen, setHelpOpen] = useState(false)
+  const [copiedFlash, setCopiedFlash] = useState(false)
   const [notice, setNotice] = useState('')
 
   useEffect(() => {
@@ -230,14 +249,44 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
     return Math.round(topic.total * revealProgress).toLocaleString('en-US')
   }
 
+  const emojiStrip = moves
+    .map((pick, i) => (pick === famousWinner(puzzle.chain[i]!, puzzle.chain[i + 1]!).id ? '🟩' : '🟥'))
+    .join('')
+
   return (
     <section className="mx-auto w-full max-w-xl space-y-3" data-testid="famous-play">
-      <div className={`${card} flex items-center justify-between py-3 font-semibold`}>
+      <div className={`${card} flex items-center justify-between gap-2 py-3 font-semibold`}>
         <p>{playing ? `${activeIndex + 1}/${FAMOUS_ROUNDS}` : 'Finished'}</p>
-        <p className="text-sm text-[var(--ink-muted)]">Sheet #{puzzle.editionId}</p>
-        <p className="tabular-nums" data-testid={playing ? undefined : 'famous-result'}>
-          {correctCount}/{FAMOUS_ROUNDS}
-        </p>
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          {Array.from({ length: FAMOUS_ROUNDS }, (_, i) => {
+            const pick = moves[i]
+            if (!pick) {
+              return (
+                <span
+                  key={i}
+                  className={`h-2.5 w-2.5 rounded-full ${
+                    playing && i === activeIndex ? 'bg-[#1a73e8]' : 'bg-[var(--ink-border)]'
+                  }`}
+                />
+              )
+            }
+            const hit = pick === famousWinner(puzzle.chain[i]!, puzzle.chain[i + 1]!).id
+            return <span key={i} className={`h-2.5 w-2.5 rounded-full ${hit ? 'bg-[#34a853]' : 'bg-[#ea4335]'}`} />
+          })}
+        </div>
+        <div className="flex items-center gap-2">
+          <p className="tabular-nums" data-testid={playing ? undefined : 'famous-result'}>
+            {correctCount}/{FAMOUS_ROUNDS}
+          </p>
+          <button
+            type="button"
+            onClick={() => setHelpOpen(true)}
+            aria-label="How to play Who's More Famous"
+            className="flex h-6 w-6 items-center justify-center rounded-full border border-[var(--ink-border)] text-xs font-bold text-[var(--ink-muted)] hover:border-[#1a73e8] hover:text-[#1a73e8]"
+          >
+            ?
+          </button>
+        </div>
       </div>
 
       {playing && left && right && (
@@ -274,11 +323,17 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
                   className={`flex min-h-11 flex-col justify-between gap-2 rounded-xl border bg-[var(--ink-bg)] p-2.5 text-left transition-colors sm:p-3 ${borderClass}`}
                 >
                   <TopicPhoto topic={topic} />
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <h2 className="text-base leading-snug font-bold sm:text-lg">{topic.name}</h2>
-                    <p className="text-[15px] font-bold tabular-nums sm:text-xl" style={{ color: 'var(--game-color)' }}>
+                    <span
+                      className={`inline-block rounded-md px-2.5 py-0.5 text-sm font-bold tabular-nums sm:text-base ${
+                        visibleBefore || revealed
+                          ? 'bg-[#202124] text-white dark:bg-[#2b2c30]'
+                          : 'border border-[var(--ink-border)] bg-[var(--ink-paper)] text-[#ea4335]'
+                      }`}
+                    >
                       {displayTotal(topic, visibleBefore)}
-                    </p>
+                    </span>
                   </div>
                 </button>
               )
@@ -305,9 +360,33 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
 
       {!playing && (
         <div className={`${card} space-y-3 text-center`}>
+          <p className="text-xs font-semibold tracking-wide text-[var(--ink-muted)] uppercase">
+            Sheet #{puzzle.editionId}
+          </p>
           <h2 className="text-2xl font-bold tabular-nums">
             {correctCount} of {FAMOUS_ROUNDS}
           </h2>
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(share)
+                setCopiedFlash(true)
+                setNotice('Result copied.')
+                setTimeout(() => setCopiedFlash(false), 1200)
+              } catch {
+                setNotice(share)
+              }
+            }}
+            className={`mx-auto block w-full max-w-xs rounded-lg border border-[var(--ink-border)] px-3 py-2 transition-colors ${
+              copiedFlash ? 'bg-[#1a73e8]/15' : 'bg-[var(--ink-bg)] hover:bg-[var(--ink-bg)]/70'
+            }`}
+          >
+            <p className="text-xl tracking-widest">{emojiStrip}</p>
+            <p className="mt-1 text-[11px] font-medium text-[#1a73e8]">
+              {copiedFlash ? 'Copied!' : 'Tap to copy results'}
+            </p>
+          </button>
           <p className="text-sm text-[var(--ink-muted)]">
             <SavedNote />
           </p>
@@ -354,6 +433,45 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
       <p role="status" className="min-h-5 text-sm whitespace-pre-line text-[var(--ink-muted)]">
         {notice}
       </p>
+
+      {helpOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          onClick={() => setHelpOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="How to Play Who's More Famous"
+            className="max-h-[85vh] w-full max-w-md space-y-3 overflow-y-auto rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-5 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold">How to Play</h2>
+              <button
+                type="button"
+                onClick={() => setHelpOpen(false)}
+                aria-label="Close help"
+                className="rounded-md px-2 py-1 text-sm font-semibold text-[var(--ink-muted)] hover:bg-[var(--ink-bg)]"
+              >
+                ✕
+              </button>
+            </div>
+            <p className="text-sm">
+              Pick which of the two topics had higher worldwide Google search interest over the last 5 years.
+            </p>
+            <ul className="list-disc space-y-1 pl-5 text-xs text-[var(--ink-muted)]">
+              <li>
+                The <b className="text-[#1a73e8]">blue curve</b> shows the first topic’s 5-year weekly interest.
+              </li>
+              <li>
+                Picking a card reveals the <b className="text-[#ea4335]">red curve</b> and counts up the hidden total.
+              </li>
+              <li>A daily sheet has 5 comparisons; use keys 1 / 2 or Left / Right arrows to pick.</li>
+            </ul>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
