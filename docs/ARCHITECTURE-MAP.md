@@ -6,15 +6,15 @@ Reading order: [`README.md`](../README.md) (projects, scripts, env), this file, 
 
 ## Routes
 
-| Prefix          | Purpose                                                |
-| --------------- | ------------------------------------------------------ |
-| `/`             | Home grid and the Daily drawer                         |
-| `/games/*`      | Every game and tool                                    |
-| `/leaderboards` | Daily results, standings and stats per group           |
-| `/admin/*`      | Owner admin (TMR, Notes)                               |
-| `/veridian/*`   | Rewrite to the external whiteboard (`VERIDIAN_ORIGIN`) |
+| Prefix          | Purpose                                                   |
+| --------------- | --------------------------------------------------------- |
+| `/`             | Home grid and the Daily drawer                            |
+| `/games/*`      | Every game and tool                                       |
+| `/leaderboards` | Daily results, standings and stats per group              |
+| `/admin/*`      | Owner admin (TMR, Notes)                                  |
+| `/veridian/*`   | Rewrite to the external whiteboard (`VERIDIAN_ORIGIN`)    |
 | `/maddie/*`     | Rewrite to the wedding gift site (unlisted, no home chip) |
-| `/api/*`        | Route handlers                                         |
+| `/api/*`        | Route handlers                                            |
 
 Old `/notebook` and `/theme2` URLs redirect in `next.config.mjs`.
 
