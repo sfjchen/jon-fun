@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 40,
+  "sourceDate": "2026-11-29",
+  "sourceUrl": "https://headcountgame.com/archive/40",
+  "payload": {
+    "date": "2026-11-29",
+    "party": {
+      "date": "2026-11-29",
+      "number": 40,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Fly or be invisible?",
+          "options": [
+            "Fly",
+            "Invisible"
+          ],
+          "crowd": [
+            59,
+            41
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which bill hurts the most?",
+          "options": [
+            "Rent",
+            "Car insurance",
+            "Groceries",
+            "Phone"
+          ],
+          "crowd": [
+            64,
+            17,
+            17,
+            2
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many times a week do you eat fast food?",
+          "unit": "times",
+          "median": 2
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to podcast type?",
+          "options": [
+            "True crime",
+            "Comedy",
+            "Sports",
+            "News"
+          ],
+          "crowd": [
+            40,
+            39,
+            14,
+            7
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Someone sits right next to you on an otherwise empty bus. You...",
+          "options": [
+            "Stay put",
+            "Move seats",
+            "Get off early"
+          ],
+          "crowd": [
+            66,
+            25,
+            9
+          ]
+        }
+      ]
+    }
+  }
+}

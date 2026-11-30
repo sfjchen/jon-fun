@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 38,
+  "sourceDate": "2026-11-27",
+  "sourceUrl": "https://headcountgame.com/archive/38",
+  "payload": {
+    "date": "2026-11-27",
+    "party": {
+      "date": "2026-11-27",
+      "number": 38,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Do you wash your hair every day?",
+          "options": [
+            "Not every day",
+            "Every day"
+          ],
+          "crowd": [
+            77,
+            23
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "You end a work call with 'Love you, bye!' You...",
+          "options": [
+            "Laugh it off",
+            "Hang up and hope they missed it",
+            "Say \"...I mean, bye!\"",
+            "Call back to explain"
+          ],
+          "crowd": [
+            44,
+            36,
+            18,
+            2
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many unopened emails are in your inbox?",
+          "unit": "emails",
+          "median": 320
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to bread for toast?",
+          "options": [
+            "Sourdough",
+            "White",
+            "Bagel",
+            "Wheat (wholemeal)"
+          ],
+          "crowd": [
+            41,
+            38,
+            11,
+            10
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Your suitcase when you arrive:",
+          "options": [
+            "Live out of it",
+            "Half and half",
+            "Unpack right away"
+          ],
+          "crowd": [
+            44,
+            39,
+            17
+          ]
+        }
+      ]
+    }
+  }
+}

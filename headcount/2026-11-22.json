@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 33,
+  "sourceDate": "2026-11-22",
+  "sourceUrl": "https://headcountgame.com/archive/33",
+  "payload": {
+    "date": "2026-11-22",
+    "party": {
+      "date": "2026-11-22",
+      "number": 33,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Do you dip your pizza crust?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "crowd": [
+            54,
+            46
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Of these, your go-to game night game?",
+          "options": [
+            "Board game",
+            "Video games",
+            "Cards",
+            "Charades"
+          ],
+          "crowd": [
+            43,
+            28,
+            26,
+            3
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many mugs are in your kitchen?",
+          "unit": "mugs",
+          "median": 10
+        },
+        {
+          "type": "underdog",
+          "text": "Where do your keys go when you get home?",
+          "options": [
+            "Bowl or tray",
+            "Hook by the door",
+            "Wherever",
+            "Bag or pocket"
+          ],
+          "crowd": [
+            31,
+            26,
+            23,
+            20
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "You sneeze into your hand in public. Then you...",
+          "options": [
+            "Wipe it on your clothes",
+            "Find a sink or sanitizer",
+            "Carry on like nothing happened"
+          ],
+          "crowd": [
+            43,
+            40,
+            17
+          ]
+        }
+      ]
+    }
+  }
+}

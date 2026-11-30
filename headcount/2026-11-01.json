@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 12,
+  "sourceDate": "2026-11-01",
+  "sourceUrl": "https://headcountgame.com/archive/12",
+  "payload": {
+    "date": "2026-11-01",
+    "party": {
+      "date": "2026-11-01",
+      "number": 12,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Is it too early for Christmas music?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            65,
+            35
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Best drink with pizza?",
+          "options": [
+            "Soda",
+            "Water",
+            "Beer",
+            "Wine"
+          ],
+          "crowd": [
+            71,
+            17,
+            10,
+            2
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many photos are on your phone?",
+          "unit": ",000 photos",
+          "median": 5
+        },
+        {
+          "type": "underdog",
+          "text": "In the shower, do you face toward the water or away from it?",
+          "options": [
+            "Both, I turn around",
+            "Away from the water",
+            "Toward the water",
+            "Sideways"
+          ],
+          "crowd": [
+            59,
+            29,
+            11,
+            1
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "The gas pump says \"See cashier.\" You...",
+          "options": [
+            "Try another pump",
+            "Go inside",
+            "Leave",
+            "Swipe again"
+          ],
+          "crowd": [
+            40,
+            27,
+            20,
+            13
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2238 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 36,
+  "sourceDate": "2026-11-30",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Countries",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a country where French is an official language.",
+        "accepted": [
+          "country:FRA",
+          "country:CAN",
+          "country:BEL",
+          "country:CHE",
+          "country:LUX",
+          "country:MCO",
+          "country:HTI",
+          "country:SEN",
+          "country:CIV",
+          "country:CMR",
+          "country:COD",
+          "country:COG",
+          "country:MDG",
+          "country:MLI",
+          "country:BFA",
+          "country:NER",
+          "country:TCD",
+          "country:BEN",
+          "country:TGO",
+          "country:GIN",
+          "country:GAB",
+          "country:RWA",
+          "country:BDI",
+          "country:DJI",
+          "country:COM",
+          "country:SYC",
+          "country:VUT",
+          "country:CAF",
+          "country:GNQ"
+        ],
+        "publisherQuestion": {
+          "text": "Name a country where French is an official language.",
+          "short": "French spoken",
+          "seconds": 25,
+          "accept": [
+            "country:FRA",
+            "country:CAN",
+            "country:BEL",
+            "country:CHE",
+            "country:LUX",
+            "country:MCO",
+            "country:HTI",
+            "country:SEN",
+            "country:CIV",
+            "country:CMR",
+            "country:COD",
+            "country:COG",
+            "country:MDG",
+            "country:MLI",
+            "country:BFA",
+            "country:NER",
+            "country:TCD",
+            "country:BEN",
+            "country:TGO",
+            "country:GIN",
+            "country:GAB",
+            "country:RWA",
+            "country:BDI",
+            "country:DJI",
+            "country:COM",
+            "country:SYC",
+            "country:VUT",
+            "country:CAF",
+            "country:GNQ"
+          ],
+          "obvious": [
+            "country:FRA"
+          ],
+          "top": [
+            "France",
+            "Canada",
+            "Belgium",
+            "Switzerland",
+            "Luxembourg",
+            "Monaco",
+            "Haiti",
+            "Senegal"
+          ],
+          "obviousName": "France",
+          "says": {
+            "country:MAR": "French is widely spoken, but it isn't official there.",
+            "country:DZA": "French is widely spoken, but it isn't official there.",
+            "country:TUN": "French is widely spoken, but it isn't official there.",
+            "country:LBN": "French is widely spoken, but it isn't official there.",
+            "country:VNM": "Not any more."
+          },
+          "hint": "Its capital is Paris."
+        }
+      },
+      {
+        "prompt": "Which country has a circle on its flag?",
+        "accepted": [
+          "country:JPN",
+          "country:BGD",
+          "country:PLW",
+          "country:LAO",
+          "country:NER",
+          "country:KOR",
+          "country:BRA",
+          "country:IND",
+          "country:KGZ",
+          "country:ARG",
+          "country:URY",
+          "country:PRT",
+          "country:MNG",
+          "country:KAZ",
+          "country:RWA",
+          "country:KIR",
+          "country:NAM",
+          "country:PHL",
+          "country:MKD",
+          "country:MWI",
+          "country:ATG",
+          "country:TUN",
+          "country:NPL",
+          "country:PRK",
+          "country:ETH",
+          "country:UGA",
+          "country:DMA",
+          "country:GRD",
+          "country:BLZ",
+          "country:CPV",
+          "country:NIC",
+          "country:SLV",
+          "country:PRY",
+          "country:ERI"
+        ],
+        "publisherQuestion": {
+          "text": "Which country has a circle on its flag?",
+          "short": "A circle on the flag",
+          "seconds": 25,
+          "accept": [
+            "country:JPN",
+            "country:BGD",
+            "country:PLW",
+            "country:LAO",
+            "country:NER",
+            "country:KOR",
+            "country:BRA",
+            "country:IND",
+            "country:KGZ",
+            "country:ARG",
+            "country:URY",
+            "country:PRT",
+            "country:MNG",
+            "country:KAZ",
+            "country:RWA",
+            "country:KIR",
+            "country:NAM",
+            "country:PHL",
+            "country:MKD",
+            "country:MWI",
+            "country:ATG",
+            "country:TUN",
+            "country:NPL",
+            "country:PRK",
+            "country:ETH",
+            "country:UGA",
+            "country:DMA",
+            "country:GRD",
+            "country:BLZ",
+            "country:CPV",
+            "country:NIC",
+            "country:SLV",
+            "country:PRY",
+            "country:ERI"
+          ],
+          "obvious": [
+            "country:JPN"
+          ],
+          "top": [
+            "Japan",
+            "Bangladesh",
+            "Palau",
+            "Laos",
+            "Niger",
+            "South Korea",
+            "Brazil",
+            "India"
+          ],
+          "obviousName": "Japan",
+          "says": {
+            "country:MEX": "An eagle on a cactus, no circle.",
+            "country:CHN": "Stars, not a circle.",
+            "country:CAN": "A maple leaf, not a circle.",
+            "country:USA": "Stars and stripes, no circle.",
+            "country:TUR": "A crescent, not a full circle."
+          },
+          "hint": "A red sun on white."
+        }
+      },
+      {
+        "prompt": "Pick a country in Asia.",
+        "accepted": [
+          "country:AFG",
+          "country:ARE",
+          "country:ARM",
+          "country:AZE",
+          "country:BGD",
+          "country:BHR",
+          "country:BRN",
+          "country:BTN",
+          "country:CHN",
+          "country:CYP",
+          "country:EGY",
+          "country:GEO",
+          "country:IDN",
+          "country:IND",
+          "country:IRN",
+          "country:IRQ",
+          "country:ISR",
+          "country:JOR",
+          "country:JPN",
+          "country:KAZ",
+          "country:KGZ",
+          "country:KHM",
+          "country:KOR",
+          "country:KWT",
+          "country:LAO",
+          "country:LBN",
+          "country:LKA",
+          "country:MDV",
+          "country:MMR",
+          "country:MNG",
+          "country:MYS",
+          "country:NPL",
+          "country:OMN",
+          "country:PAK",
+          "country:PHL",
+          "country:PRK",
+          "country:QAT",
+          "country:RUS",
+          "country:SAU",
+          "country:SGP",
+          "country:SYR",
+          "country:THA",
+          "country:TJK",
+          "country:TKM",
+          "country:TLS",
+          "country:TUR",
+          "country:UZB",
+          "country:VNM",
+          "country:YEM"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a country in Asia.",
+          "short": "Asia",
+          "seconds": 25,
+          "accept": [
+            "country:AFG",
+            "country:ARE",
+            "country:ARM",
+            "country:AZE",
+            "country:BGD",
+            "country:BHR",
+            "country:BRN",
+            "country:BTN",
+            "country:CHN",
+            "country:CYP",
+            "country:EGY",
+            "country:GEO",
+            "country:IDN",
+            "country:IND",
+            "country:IRN",
+            "country:IRQ",
+            "country:ISR",
+            "country:JOR",
+            "country:JPN",
+            "country:KAZ",
+            "country:KGZ",
+            "country:KHM",
+            "country:KOR",
+            "country:KWT",
+            "country:LAO",
+            "country:LBN",
+            "country:LKA",
+            "country:MDV",
+            "country:MMR",
+            "country:MNG",
+            "country:MYS",
+            "country:NPL",
+            "country:OMN",
+            "country:PAK",
+            "country:PHL",
+            "country:PRK",
+            "country:QAT",
+            "country:RUS",
+            "country:SAU",
+            "country:SGP",
+            "country:SYR",
+            "country:THA",
+            "country:TJK",
+            "country:TKM",
+            "country:TLS",
+            "country:TUR",
+            "country:UZB",
+            "country:VNM",
+            "country:YEM"
+          ],
+          "obvious": [
+            "country:CHN",
+            "country:IND"
+          ],
+          "top": [
+            "China",
+            "India",
+            "Japan",
+            "Indonesia",
+            "Pakistan",
+            "Bangladesh",
+            "Russia",
+            "Egypt"
+          ],
+          "obviousName": "China"
+        }
+      },
+      {
+        "prompt": "Which nation is home to ancient pyramids?",
+        "accepted": [
+          "country:EGY",
+          "country:MEX",
+          "country:SDN",
+          "country:GTM",
+          "country:PER",
+          "country:BLZ",
+          "country:HND",
+          "country:SLV",
+          "country:CHN",
+          "country:KHM",
+          "country:IDN",
+          "country:IRQ",
+          "country:IRN",
+          "country:ITA",
+          "country:GRC"
+        ],
+        "publisherQuestion": {
+          "text": "Which nation is home to ancient pyramids?",
+          "short": "Ancient pyramids",
+          "seconds": 25,
+          "accept": [
+            "country:EGY",
+            "country:MEX",
+            "country:SDN",
+            "country:GTM",
+            "country:PER",
+            "country:BLZ",
+            "country:HND",
+            "country:SLV",
+            "country:CHN",
+            "country:KHM",
+            "country:IDN",
+            "country:IRQ",
+            "country:IRN",
+            "country:ITA",
+            "country:GRC"
+          ],
+          "obvious": [
+            "country:EGY"
+          ],
+          "top": [
+            "Egypt",
+            "Mexico",
+            "Sudan",
+            "Guatemala",
+            "Peru",
+            "Belize",
+            "Honduras",
+            "El Salvador"
+          ],
+          "obviousName": "Egypt"
+        }
+      },
+      {
+        "prompt": "Which country borders Spain?",
+        "accepted": [
+          "country:FRA",
+          "country:PRT",
+          "country:AND",
+          "country:MAR",
+          "country:GBR"
+        ],
+        "publisherQuestion": {
+          "text": "Which country borders Spain?",
+          "short": "Spain's neighbours",
+          "seconds": 25,
+          "accept": [
+            "country:FRA",
+            "country:PRT",
+            "country:AND",
+            "country:MAR",
+            "country:GBR"
+          ],
+          "obvious": [
+            "country:FRA"
+          ],
+          "top": [
+            "France",
+            "Portugal",
+            "Andorra",
+            "Morocco",
+            "United Kingdom"
+          ],
+          "obviousName": "France",
+          "says": {
+            "country:ITA": "The sea is between them.",
+            "country:CHE": "Another country lies in between.",
+            "country:DEU": "Another country lies in between."
+          }
+        }
+      },
+      {
+        "prompt": "Three Summer Olympics have been held in which country?",
+        "accepted": [
+          "country:FRA",
+          "country:GBR"
+        ],
+        "publisherQuestion": {
+          "text": "Three Summer Olympics have been held in which country?",
+          "short": "Three Olympics",
+          "seconds": 25,
+          "accept": [
+            "country:FRA",
+            "country:GBR"
+          ],
+          "obvious": [
+            "country:FRA"
+          ],
+          "top": [
+            "France",
+            "United Kingdom"
+          ],
+          "obviousName": "France",
+          "says": {
+            "country:USA": "Four times: 1904, 1932, 1984, 1996.",
+            "country:GRC": "Twice: 1896 and 2004.",
+            "country:JPN": "Twice: Tokyo 1964 and 2020.",
+            "country:AUS": "Twice: 1956 and 2000.",
+            "country:DEU": "Twice: 1936 and 1972.",
+            "country:CHN": "Once, in 2008.",
+            "country:ITA": "Once, in 1960.",
+            "country:ESP": "Once, in 1992.",
+            "country:BRA": "Once, in 2016.",
+            "country:MEX": "Once, in 1968.",
+            "country:CAN": "Once, in 1976.",
+            "country:RUS": "Once, in 1980.",
+            "country:KOR": "Once, in 1988."
+          }
+        }
+      },
+      {
+        "prompt": "Which European country has land in South America?",
+        "accepted": [
+          "country:FRA",
+          "country:GBR",
+          "country:NLD"
+        ],
+        "publisherQuestion": {
+          "text": "Which European country has land in South America?",
+          "short": "Europe in South America",
+          "seconds": 25,
+          "accept": [
+            "country:FRA",
+            "country:GBR",
+            "country:NLD"
+          ],
+          "obvious": [
+            "country:FRA"
+          ],
+          "top": [
+            "France",
+            "United Kingdom",
+            "Netherlands"
+          ],
+          "obviousName": "France",
+          "says": {
+            "country:ESP": "Its South American lands are long gone.",
+            "country:PRT": "Its South American lands are long gone.",
+            "country:DNK": "Greenland is in North America.",
+            "country:BRA": "That's a South American country, not a European one.",
+            "country:ARG": "That's a South American country, not a European one.",
+            "country:SUR": "That's a South American country, not a European one.",
+            "country:GUY": "That's a South American country, not a European one."
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "country:FRA",
+        "label": "France",
+        "aliases": [
+          "france",
+          "french republic",
+          "republique francaise",
+          "Frankreich",
+          "Francia",
+          "França",
+          "frankrijk",
+          "la france",
+          "frace",
+          "frnace"
+        ]
+      },
+      {
+        "id": "country:CAN",
+        "label": "Canada",
+        "aliases": [
+          "canada",
+          "kanada",
+          "le canada",
+          "canda"
+        ]
+      },
+      {
+        "id": "country:BEL",
+        "label": "Belgium",
+        "aliases": [
+          "belgium",
+          "kingdom of belgium",
+          "belgie",
+          "belgien",
+          "belgique",
+          "koninkrijk belgie",
+          "royaume de belgique",
+          "konigreich belgien",
+          "Bélgica",
+          "belgum"
+        ]
+      },
+      {
+        "id": "country:CHE",
+        "label": "Switzerland",
+        "aliases": [
+          "switzerland",
+          "swiss confederation",
+          "schweiz",
+          "suisse",
+          "svizzera",
+          "svizra",
+          "Suiza",
+          "suíça",
+          "helvetia",
+          "Swiss"
+        ]
+      },
+      {
+        "id": "country:LUX",
+        "label": "Luxembourg",
+        "aliases": [
+          "luxembourg",
+          "grand duchy of luxembourg",
+          "grand duche de luxembourg",
+          "gro herzogtum luxemburg",
+          "groussherzogtum letzebuerg",
+          "Lëtzebuerg",
+          "Lussemburgo",
+          "Luxemborg",
+          "luxemburgo",
+          "luxemburg"
+        ]
+      },
+      {
+        "id": "country:MCO",
+        "label": "Monaco",
+        "aliases": [
+          "monaco",
+          "principality of monaco",
+          "principaute de monaco",
+          "principado de mónaco",
+          "monacco",
+          "monoco"
+        ]
+      },
+      {
+        "id": "country:HTI",
+        "label": "Haiti",
+        "aliases": [
+          "haiti",
+          "republic of haiti",
+          "republique d haiti",
+          "repiblik ayiti",
+          "hati",
+          "hayti"
+        ]
+      },
+      {
+        "id": "country:SEN",
+        "label": "Senegal",
+        "aliases": [
+          "senegal",
+          "republic of senegal",
+          "republique du senegal",
+          "república de senegal"
+        ]
+      },
+      {
+        "id": "country:CIV",
+        "label": "Ivory Coast",
+        "aliases": [
+          "ivory coast",
+          "republic of cote d ivoire",
+          "cote d ivoire",
+          "republique de cote d ivoire",
+          "cote divoire",
+          "Costa de Marfil",
+          "Elfenbeinküste",
+          "costa d'avorio",
+          "ivoorkust"
+        ]
+      },
+      {
+        "id": "country:CMR",
+        "label": "Cameroon",
+        "aliases": [
+          "cameroon",
+          "republic of cameroon",
+          "republique du cameroun",
+          "Kamerun",
+          "camarões",
+          "kameroen",
+          "camaroon"
+        ]
+      },
+      {
+        "id": "country:COD",
+        "label": "DR Congo",
+        "aliases": [
+          "dr congo",
+          "democratic republic of the congo",
+          "congo kinshasa",
+          "congo the democratic republic of the",
+          "democratic republic of congo",
+          "drc",
+          "RDC",
+          "Kongo",
+          "república democrática del congo",
+          "zaire",
+          "dem rep congo"
+        ]
+      },
+      {
+        "id": "country:COG",
+        "label": "Republic of the Congo",
+        "aliases": [
+          "republic of the congo",
+          "congo",
+          "congo brazzaville",
+          "republic of congo",
+          "congo republic",
+          "República del Congo",
+          "République du Congo"
+        ]
+      },
+      {
+        "id": "country:MDG",
+        "label": "Madagascar",
+        "aliases": [
+          "madagascar",
+          "republic of madagascar",
+          "repoblikan i madagasikara",
+          "republique de madagascar",
+          "madagaskar"
+        ]
+      },
+      {
+        "id": "country:MLI",
+        "label": "Mali",
+        "aliases": [
+          "mali",
+          "republic of mali",
+          "republique du mali",
+          "malie"
+        ]
+      },
+      {
+        "id": "country:BFA",
+        "label": "Burkina Faso",
+        "aliases": [
+          "burkina faso",
+          "Upper Volta",
+          "Haute-Volta",
+          "alto volta"
+        ]
+      },
+      {
+        "id": "country:NER",
+        "label": "Niger",
+        "aliases": [
+          "niger",
+          "republic of niger",
+          "nijar",
+          "Rép du Niger",
+          "République du Niger"
+        ]
+      },
+      {
+        "id": "country:TCD",
+        "label": "Chad",
+        "aliases": [
+          "chad",
+          "republic of chad",
+          "tchad",
+          "republique du tchad",
+          "ciad",
+          "tsjaad",
+          "república del chad"
+        ]
+      },
+      {
+        "id": "country:BEN",
+        "label": "Benin",
+        "aliases": [
+          "benin",
+          "republic of benin",
+          "republique du benin",
+          "Republic of Dahomey"
+        ]
+      },
+      {
+        "id": "country:TGO",
+        "label": "Togo",
+        "aliases": [
+          "togo",
+          "togolese republic",
+          "togolese",
+          "republique togolaise",
+          "republic of togo",
+          "tgoo",
+          "togoo"
+        ]
+      },
+      {
+        "id": "country:GIN",
+        "label": "Guinea",
+        "aliases": [
+          "guinea",
+          "republic of guinea",
+          "republique de guinee",
+          "Guinea Conakry",
+          "Guinée-Conakry"
+        ]
+      },
+      {
+        "id": "country:GAB",
+        "label": "Gabon",
+        "aliases": [
+          "gabon",
+          "gabonese republic",
+          "republique gabonaise",
+          "gabão"
+        ]
+      },
+      {
+        "id": "country:RWA",
+        "label": "Rwanda",
+        "aliases": [
+          "rwanda",
+          "republic of rwanda",
+          "repubulika y u rwanda",
+          "republique du rwanda",
+          "Ruanda"
+        ]
+      },
+      {
+        "id": "country:BDI",
+        "label": "Burundi",
+        "aliases": [
+          "burundi",
+          "republic of burundi",
+          "republika y uburundi",
+          "republique du burundi"
+        ]
+      },
+      {
+        "id": "country:DJI",
+        "label": "Djibouti",
+        "aliases": [
+          "djibouti",
+          "republic of djibouti",
+          "jabuuti",
+          "gabuuti",
+          "republique de djibouti",
+          "gabuutih ummuuno",
+          "jamhuuriyadda jabuuti",
+          "French Somaliland",
+          "yibuti",
+          "dschibuti",
+          "jibuti"
+        ]
+      },
+      {
+        "id": "country:COM",
+        "label": "Comoros",
+        "aliases": [
+          "comoros",
+          "union of the comoros",
+          "union des comores",
+          "udzima wa komori",
+          "al ittihad al qumuri",
+          "comore",
+          "komoren",
+          "comoro",
+          "comoro islands"
+        ]
+      },
+      {
+        "id": "country:SYC",
+        "label": "Seychelles",
+        "aliases": [
+          "seychelles",
+          "republic of seychelles",
+          "repiblik sesel",
+          "republique des seychelles",
+          "seszele",
+          "seychels",
+          "islas seychelles",
+          "ilhas seicheles"
+        ]
+      },
+      {
+        "id": "country:VUT",
+        "label": "Vanuatu",
+        "aliases": [
+          "vanuatu",
+          "republic of vanuatu",
+          "ripablik blong vanuatu",
+          "republique de vanuatu"
+        ]
+      },
+      {
+        "id": "country:CAF",
+        "label": "Central African Republic",
+        "aliases": [
+          "central african republic",
+          "republique centrafricaine",
+          "Centrafrique",
+          "república centroafricana",
+          "zentralafrikanische republik",
+          "centraal-afrikaanse republiek",
+          "central african rep"
+        ]
+      },
+      {
+        "id": "country:GNQ",
+        "label": "Equatorial Guinea",
+        "aliases": [
+          "equatorial guinea",
+          "republic of equatorial guinea",
+          "republica de guinea ecuatorial",
+          "republique de guinee equatoriale",
+          "republica da guine equatorial",
+          "guinea equitorial",
+          "eq guinea"
+        ]
+      },
+      {
+        "id": "country:JPN",
+        "label": "Japan",
+        "aliases": [
+          "japan",
+          "nippon",
+          "nihon",
+          "japn",
+          "Japon",
+          "japão",
+          "giappone",
+          "jpan"
+        ]
+      },
+      {
+        "id": "country:BGD",
+        "label": "Bangladesh",
+        "aliases": [
+          "bangladesh",
+          "people s republic of bangladesh",
+          "gonoprojatontri bangladesh"
+        ]
+      },
+      {
+        "id": "country:PLW",
+        "label": "Palau",
+        "aliases": [
+          "palau",
+          "republic of palau",
+          "beluu er a belau",
+          "Belau",
+          "Palaos",
+          "república de palaos",
+          "palua"
+        ]
+      },
+      {
+        "id": "country:LAO",
+        "label": "Laos",
+        "aliases": [
+          "laos",
+          "lao people s democratic republic",
+          "sathalanalat paxathipatai paxaxon lao",
+          "loas",
+          "Lao PDR",
+          "Laos PDR",
+          "Laotian People's Democratic Republic",
+          "Lao",
+          "République démocratique populaire lao",
+          "People's Republic of Laos",
+          "Lao People's Democratic Republic",
+          "república democrática popular lao"
+        ]
+      },
+      {
+        "id": "country:KOR",
+        "label": "South Korea",
+        "aliases": [
+          "south korea",
+          "republic of korea",
+          "korea republic of",
+          "korea south",
+          "rok",
+          "s korea",
+          "kor",
+          "corea del sur",
+          "corea del sud",
+          "coreia do sul",
+          "corée du sud",
+          "südkorea",
+          "zuid-korea",
+          "daehan minguk",
+          "hanguk",
+          "corea"
+        ]
+      },
+      {
+        "id": "country:BRA",
+        "label": "Brazil",
+        "aliases": [
+          "brazil",
+          "federative republic of brazil",
+          "brasil",
+          "republica federativa do brasil",
+          "brasilien",
+          "brazilië"
+        ]
+      },
+      {
+        "id": "country:IND",
+        "label": "India",
+        "aliases": [
+          "india",
+          "republic of india",
+          "bharat",
+          "bharat ganrajya",
+          "Inde",
+          "Dominion of India",
+          "Indian Union",
+          "Union of India",
+          "Indien",
+          "indai"
+        ]
+      },
+      {
+        "id": "country:KGZ",
+        "label": "Kyrgyzstan",
+        "aliases": [
+          "kyrgyzstan",
+          "kyrgyz republic",
+          "kyrgyz respublikasy",
+          "Kirghizistan",
+          "Kirghizia",
+          "Kirghizstan",
+          "Kirgistan",
+          "Kirgizia",
+          "Kirghizie",
+          "Kirguistán",
+          "quirguistão"
+        ]
+      },
+      {
+        "id": "country:ARG",
+        "label": "Argentina",
+        "aliases": [
+          "argentina",
+          "argentine republic",
+          "republica argentina",
+          "argentinien",
+          "la argentina"
+        ]
+      },
+      {
+        "id": "country:URY",
+        "label": "Uruguay",
+        "aliases": [
+          "uruguay",
+          "oriental republic of uruguay",
+          "republica oriental del uruguay"
+        ]
+      },
+      {
+        "id": "country:PRT",
+        "label": "Portugal",
+        "aliases": [
+          "portugal",
+          "portuguese republic",
+          "portuguesa",
+          "republica portuguesa"
+        ]
+      },
+      {
+        "id": "country:MNG",
+        "label": "Mongolia",
+        "aliases": [
+          "mongolia",
+          "Mongol Uls",
+          "Mongolei",
+          "Mongolsko",
+          "Mongolian People's Republic",
+          "Outer Mongolia",
+          "mongola"
+        ]
+      },
+      {
+        "id": "country:KAZ",
+        "label": "Kazakhstan",
+        "aliases": [
+          "kazakhstan",
+          "republic of kazakhstan",
+          "qazaqstan",
+          "qazaqstan respublikas",
+          "respublika kazakhstan",
+          "Kazakh Republic",
+          "cazaquistão"
+        ]
+      },
+      {
+        "id": "country:KIR",
+        "label": "Kiribati",
+        "aliases": [
+          "kiribati",
+          "independent and sovereign republic of kiribati",
+          "republic of kiribati",
+          "ribaberiki kiribati",
+          "kiribati islands",
+          "kiribas"
+        ]
+      },
+      {
+        "id": "country:NAM",
+        "label": "Namibia",
+        "aliases": [
+          "namibia",
+          "republic of namibia",
+          "namibie",
+          "South West Africa",
+          "nambia",
+          "namiba"
+        ]
+      },
+      {
+        "id": "country:PHL",
+        "label": "Philippines",
+        "aliases": [
+          "philippines",
+          "republic of the philippines",
+          "republika ng pilipinas",
+          "Filipinas",
+          "las Filipinas",
+          "Philippine Islands",
+          "Iles Philippines",
+          "filippine",
+          "filipijnen"
+        ]
+      },
+      {
+        "id": "country:MKD",
+        "label": "North Macedonia",
+        "aliases": [
+          "north macedonia",
+          "republic of north macedonia",
+          "former yugoslav republic of macedonia",
+          "macedonia the former yugoslav republic of",
+          "macedonia",
+          "Severna Makedonija",
+          "Macédoine du Nord",
+          "FYROM",
+          "macedonia del norte",
+          "macedônia do norte",
+          "macedonia del nord",
+          "nordmazedonien"
+        ]
+      },
+      {
+        "id": "country:MWI",
+        "label": "Malawi",
+        "aliases": [
+          "malawi",
+          "republic of malawi",
+          "Malavi",
+          "mallawi"
+        ]
+      },
+      {
+        "id": "country:ATG",
+        "label": "Antigua and Barbuda",
+        "aliases": [
+          "antigua and barbuda",
+          "antigua",
+          "antigua y barbuda",
+          "antígua e barbuda",
+          "antigua et barbuda"
+        ]
+      },
+      {
+        "id": "country:TUN",
+        "label": "Tunisia",
+        "aliases": [
+          "tunisia",
+          "tunisian republic",
+          "republic of tunisia",
+          "al jumhuriyyah at tunisiyyah",
+          "túnez",
+          "tunesien",
+          "tunisa"
+        ]
+      },
+      {
+        "id": "country:NPL",
+        "label": "Nepal",
+        "aliases": [
+          "nepal",
+          "federal democratic republic of nepal",
+          "loktantrik ganatantra nepal",
+          "napal"
+        ]
+      },
+      {
+        "id": "country:PRK",
+        "label": "North Korea",
+        "aliases": [
+          "north korea",
+          "democratic people s republic of korea",
+          "dprk",
+          "choson minjujuui inmin konghwaguk",
+          "korea democratic people s republic of",
+          "Korea DPR",
+          "Corée du Nord",
+          "Corea del Norte",
+          "Choson",
+          "n korea",
+          "coreia do norte",
+          "nordkorea"
+        ]
+      },
+      {
+        "id": "country:ETH",
+        "label": "Ethiopia",
+        "aliases": [
+          "ethiopia",
+          "federal democratic republic of ethiopia",
+          "ityoppya",
+          "Abyssinia",
+          "äthiopien"
+        ]
+      },
+      {
+        "id": "country:UGA",
+        "label": "Uganda",
+        "aliases": [
+          "uganda",
+          "republic of uganda",
+          "jamhuri ya uganda"
+        ]
+      },
+      {
+        "id": "country:DMA",
+        "label": "Dominica",
+        "aliases": [
+          "dominica",
+          "commonwealth of dominica",
+          "dominique",
+          "wai tu kubuli"
+        ]
+      },
+      {
+        "id": "country:GRD",
+        "label": "Grenada",
+        "aliases": [
+          "grenada",
+          "granada caribe"
+        ]
+      },
+      {
+        "id": "country:BLZ",
+        "label": "Belize",
+        "aliases": [
+          "belize",
+          "British Hondouras"
+        ]
+      },
+      {
+        "id": "country:CPV",
+        "label": "Cape Verde",
+        "aliases": [
+          "cape verde",
+          "republic of cabo verde",
+          "republica de cabo verde",
+          "cabo verde",
+          "cap vert",
+          "kaapverdie",
+          "cape verde islands"
+        ]
+      },
+      {
+        "id": "country:NIC",
+        "label": "Nicaragua",
+        "aliases": [
+          "nicaragua",
+          "republic of nicaragua",
+          "republica de nicaragua"
+        ]
+      },
+      {
+        "id": "country:SLV",
+        "label": "El Salvador",
+        "aliases": [
+          "el salvador",
+          "republic of el salvador",
+          "republica de el salvador"
+        ]
+      },
+      {
+        "id": "country:PRY",
+        "label": "Paraguay",
+        "aliases": [
+          "paraguay",
+          "republic of paraguay",
+          "republica del paraguay",
+          "teta paraguai"
+        ]
+      },
+      {
+        "id": "country:ERI",
+        "label": "Eritrea",
+        "aliases": [
+          "eritrea",
+          "state of eritrea",
+          "dawlat iritriya",
+          "ertra",
+          "iritriya",
+          "Eritrea East Africa",
+          "Erythrée",
+          "Eritrea Italiana",
+          "Italian Eritrea",
+          "Érythrée italienne",
+          "eretria"
+        ]
+      },
+      {
+        "id": "country:AFG",
+        "label": "Afghanistan",
+        "aliases": [
+          "afghanistan",
+          "islamic republic of afghanistan",
+          "afganistan"
+        ]
+      },
+      {
+        "id": "country:ARE",
+        "label": "United Arab Emirates",
+        "aliases": [
+          "united arab emirates",
+          "emirates",
+          "uae",
+          "Emiratos Árabes Unidos",
+          "Émirats arabes unis",
+          "u a e",
+          "emirati arabi uniti",
+          "vereinigte arabische emirate",
+          "verenigde arabische emiraten"
+        ]
+      },
+      {
+        "id": "country:ARM",
+        "label": "Armenia",
+        "aliases": [
+          "armenia",
+          "republic of armenia",
+          "hayastan",
+          "armenien"
+        ]
+      },
+      {
+        "id": "country:AZE",
+        "label": "Azerbaijan",
+        "aliases": [
+          "azerbaijan",
+          "republic of azerbaijan",
+          "az rbaycan respublikas",
+          "Aserbaidschan",
+          "Azerbeidzjan"
+        ]
+      },
+      {
+        "id": "country:BHR",
+        "label": "Bahrain",
+        "aliases": [
+          "bahrain",
+          "kingdom of bahrain",
+          "mamlakat al bahrayn",
+          "barhain",
+          "barein"
+        ]
+      },
+      {
+        "id": "country:BRN",
+        "label": "Brunei",
+        "aliases": [
+          "brunei",
+          "nation of brunei abode of peace",
+          "brunei darussalam",
+          "nation of brunei",
+          "abode of peace",
+          "bruney",
+          "negara brunei darussalam"
+        ]
+      },
+      {
+        "id": "country:BTN",
+        "label": "Bhutan",
+        "aliases": [
+          "bhutan",
+          "kingdom of bhutan",
+          "Bhoutan",
+          "Druk Yul",
+          "bután",
+          "butão",
+          "buthan"
+        ]
+      },
+      {
+        "id": "country:CHN",
+        "label": "China",
+        "aliases": [
+          "china",
+          "people s republic of china",
+          "zhongguo",
+          "zhonghua",
+          "zhonghua renmin gongheguo",
+          "chine",
+          "China PR",
+          "PRC",
+          "Chine populaire",
+          "Red China",
+          "republica popular china",
+          "republique populaire de chine",
+          "cina",
+          "volksrepublik china",
+          "chna"
+        ]
+      },
+      {
+        "id": "country:CYP",
+        "label": "Cyprus",
+        "aliases": [
+          "cyprus",
+          "republic of cyprus",
+          "kypros",
+          "k br s",
+          "k br s cumhuriyeti",
+          "zypern",
+          "chipre",
+          "chypre",
+          "cipro"
+        ]
+      },
+      {
+        "id": "country:EGY",
+        "label": "Egypt",
+        "aliases": [
+          "egypt",
+          "arab republic of egypt",
+          "egpt",
+          "Egipto",
+          "Misr",
+          "ägypten",
+          "aegypten"
+        ]
+      },
+      {
+        "id": "country:GEO",
+        "label": "Georgia",
+        "aliases": [
+          "georgia",
+          "sakartvelo",
+          "Géorgie"
+        ]
+      },
+      {
+        "id": "country:IDN",
+        "label": "Indonesia",
+        "aliases": [
+          "indonesia",
+          "republic of indonesia",
+          "republik indonesia",
+          "Dutch East Indies"
+        ]
+      },
+      {
+        "id": "country:IRN",
+        "label": "Iran",
+        "aliases": [
+          "iran",
+          "islamic republic of iran",
+          "iran islamic republic of",
+          "jomhuri ye eslami ye iran",
+          "Persia",
+          "Iranian Republic",
+          "irão",
+          "perse",
+          "persien"
+        ]
+      },
+      {
+        "id": "country:IRQ",
+        "label": "Iraq",
+        "aliases": [
+          "iraq",
+          "republic of iraq",
+          "jumhuriyyat al iraq",
+          "irak",
+          "iraque",
+          "irag"
+        ]
+      },
+      {
+        "id": "country:ISR",
+        "label": "Israel",
+        "aliases": [
+          "israel",
+          "state of israel",
+          "medinat yisra el",
+          "estado de israel",
+          "israil"
+        ]
+      },
+      {
+        "id": "country:JOR",
+        "label": "Jordan",
+        "aliases": [
+          "jordan",
+          "hashemite kingdom of jordan",
+          "al mamlakah al urduniyah al hashimiyah",
+          "Jordanie",
+          "Transjordan",
+          "Jordania",
+          "al urdun",
+          "jordon"
+        ]
+      },
+      {
+        "id": "country:KHM",
+        "label": "Cambodia",
+        "aliases": [
+          "cambodia",
+          "kingdom of cambodia",
+          "Kampuchea",
+          "Cambodge",
+          "Camboya",
+          "Kambodscha",
+          "Kampuchea Democratic"
+        ]
+      },
+      {
+        "id": "country:KWT",
+        "label": "Kuwait",
+        "aliases": [
+          "kuwait",
+          "state of kuwait",
+          "dawlat al kuwait",
+          "Koweït",
+          "Etat du Koweït",
+          "kwait"
+        ]
+      },
+      {
+        "id": "country:LBN",
+        "label": "Lebanon",
+        "aliases": [
+          "lebanon",
+          "lebanese republic",
+          "al jumhuriyah al libnaniyah",
+          "Liban",
+          "libanon",
+          "lebnan",
+          "republic of lebanon",
+          "lebannon",
+          "lebenon"
+        ]
+      },
+      {
+        "id": "country:LKA",
+        "label": "Sri Lanka",
+        "aliases": [
+          "sri lanka",
+          "democratic socialist republic of sri lanka",
+          "ilankai",
+          "Ceylon",
+          "ceilan",
+          "ceilão"
+        ]
+      },
+      {
+        "id": "country:MDV",
+        "label": "Maldives",
+        "aliases": [
+          "maldives",
+          "republic of the maldives",
+          "maldive islands",
+          "dhivehi raajjeyge jumhooriyya",
+          "las maldivas"
+        ]
+      },
+      {
+        "id": "country:MMR",
+        "label": "Myanmar",
+        "aliases": [
+          "myanmar",
+          "republic of the union of myanmar",
+          "burma",
+          "pyidaunzu thanmada myama nainngandaw",
+          "Birmania",
+          "Miến Điện",
+          "Birma"
+        ]
+      },
+      {
+        "id": "country:MYS",
+        "label": "Malaysia",
+        "aliases": [
+          "malaysia",
+          "Malaisie",
+          "malesia",
+          "malasya",
+          "malasia"
+        ]
+      },
+      {
+        "id": "country:OMN",
+        "label": "Oman",
+        "aliases": [
+          "oman",
+          "sultanate of oman",
+          "saltanat uman",
+          "sultanato de omán"
+        ]
+      },
+      {
+        "id": "country:PAK",
+        "label": "Pakistan",
+        "aliases": [
+          "pakistan",
+          "islamic republic of pakistan",
+          "islami jumhuriya eh pakistan",
+          "Dominion of Pakistan",
+          "paquistão",
+          "pakisan"
+        ]
+      },
+      {
+        "id": "country:QAT",
+        "label": "Qatar",
+        "aliases": [
+          "qatar",
+          "state of qatar",
+          "dawlat qatar",
+          "Qatr",
+          "Qatar peninsula",
+          "catar",
+          "estado de catar",
+          "katar",
+          "quatar",
+          "qater"
+        ]
+      },
+      {
+        "id": "country:RUS",
+        "label": "Russia",
+        "aliases": [
+          "russia",
+          "russian federation",
+          "Rusia",
+          "Russland",
+          "Russie",
+          "Rossiya",
+          "Rosja",
+          "rusland"
+        ]
+      },
+      {
+        "id": "country:SAU",
+        "label": "Saudi Arabia",
+        "aliases": [
+          "saudi arabia",
+          "kingdom of saudi arabia",
+          "saudi",
+          "al mamlakah al arabiyyah as su udiyyah",
+          "arabia saudi",
+          "KSA",
+          "Arabie saoudite",
+          "saoedi-arabië"
+        ]
+      },
+      {
+        "id": "country:SGP",
+        "label": "Singapore",
+        "aliases": [
+          "singapore",
+          "republic of singapore",
+          "singapura",
+          "republik singapura"
+        ]
+      },
+      {
+        "id": "country:SYR",
+        "label": "Syria",
+        "aliases": [
+          "syria",
+          "syrian arab republic",
+          "al jumhuriyah al arabiyah as suriyah",
+          "Syrie",
+          "siria"
+        ]
+      },
+      {
+        "id": "country:THA",
+        "label": "Thailand",
+        "aliases": [
+          "thailand",
+          "kingdom of thailand",
+          "prathet",
+          "thai",
+          "ratcha anachak thai",
+          "Siam",
+          "Tailandia",
+          "tailand",
+          "thailan"
+        ]
+      },
+      {
+        "id": "country:TJK",
+        "label": "Tajikistan",
+        "aliases": [
+          "tajikistan",
+          "republic of tajikistan",
+          "tocikiston",
+          "cumhuriyi tocikiston",
+          "Tadzhikistan",
+          "tadjiquistão"
+        ]
+      },
+      {
+        "id": "country:TKM",
+        "label": "Turkmenistan",
+        "aliases": [
+          "turkmenistan",
+          "Turkmenia",
+          "Turkmeniya",
+          "turcomenistão"
+        ]
+      },
+      {
+        "id": "country:TLS",
+        "label": "East Timor",
+        "aliases": [
+          "timor leste",
+          "east timor",
+          "democratic republic of timor leste",
+          "timor",
+          "republica democratica de timor leste",
+          "republika demokratika timor leste",
+          "timor lorosa e",
+          "timor lorosae",
+          "timor oriental",
+          "osttimor",
+          "timor est"
+        ]
+      },
+      {
+        "id": "country:TUR",
+        "label": "Turkey",
+        "aliases": [
+          "turkiye",
+          "turkey",
+          "republic of turkiye",
+          "republic of turkey",
+          "turkiye cumhuriyeti",
+          "Turquie",
+          "Turquía",
+          "República de Turquía",
+          "turchia",
+          "türkei",
+          "turky"
+        ]
+      },
+      {
+        "id": "country:UZB",
+        "label": "Uzbekistan",
+        "aliases": [
+          "uzbekistan",
+          "republic of uzbekistan",
+          "o zbekiston respublikasi",
+          "uzbequistão"
+        ]
+      },
+      {
+        "id": "country:VNM",
+        "label": "Vietnam",
+        "aliases": [
+          "vietnam",
+          "socialist republic of vietnam",
+          "cong hoa xa hoi chu nghia viet nam",
+          "viet nam",
+          "vietnã",
+          "vietman"
+        ]
+      },
+      {
+        "id": "country:YEM",
+        "label": "Yemen",
+        "aliases": [
+          "yemen",
+          "republic of yemen",
+          "yemeni republic",
+          "al jumhuriyyah al yamaniyyah",
+          "Al Yaman",
+          "yem",
+          "iémen",
+          "república de yemen",
+          "yeman"
+        ]
+      },
+      {
+        "id": "country:MEX",
+        "label": "Mexico",
+        "aliases": [
+          "mexico",
+          "united mexican states",
+          "mexicanos",
+          "Mexique",
+          "méjico",
+          "messico"
+        ]
+      },
+      {
+        "id": "country:SDN",
+        "label": "Sudan",
+        "aliases": [
+          "sudan",
+          "republic of the sudan",
+          "jumhuriyat as sudan",
+          "Soudan",
+          "Anglo-Egyptian Sudan",
+          "sudão"
+        ]
+      },
+      {
+        "id": "country:GTM",
+        "label": "Guatemala",
+        "aliases": [
+          "guatemala",
+          "republic of guatemala",
+          "Guatamala",
+          "guat",
+          "república de guatemala",
+          "guate"
+        ]
+      },
+      {
+        "id": "country:PER",
+        "label": "Peru",
+        "aliases": [
+          "peru",
+          "republic of peru",
+          "republica del peru",
+          "Pérou"
+        ]
+      },
+      {
+        "id": "country:HND",
+        "label": "Honduras",
+        "aliases": [
+          "honduras",
+          "republic of honduras",
+          "republica de honduras",
+          "Le Honduras",
+          "Spanish Honduras"
+        ]
+      },
+      {
+        "id": "country:ITA",
+        "label": "Italy",
+        "aliases": [
+          "italy",
+          "italian republic",
+          "repubblica italiana",
+          "italia",
+          "italien",
+          "l'italia"
+        ]
+      },
+      {
+        "id": "country:GRC",
+        "label": "Greece",
+        "aliases": [
+          "greece",
+          "hellenic republic",
+          "ellada",
+          "Grèce",
+          "Grecia",
+          "Griechenland",
+          "griekenland",
+          "hellas",
+          "greec"
+        ]
+      },
+      {
+        "id": "country:AND",
+        "label": "Andorra",
+        "aliases": [
+          "andorra",
+          "principality of andorra",
+          "principat d andorra",
+          "principado de andorra",
+          "andora"
+        ]
+      },
+      {
+        "id": "country:MAR",
+        "label": "Morocco",
+        "aliases": [
+          "morocco",
+          "kingdom of morocco",
+          "al mamlakah al magribiyah",
+          "morroco",
+          "maroco",
+          "marokko",
+          "marrocos",
+          "Maroc",
+          "Al Maghrib"
+        ]
+      },
+      {
+        "id": "country:GBR",
+        "label": "United Kingdom",
+        "aliases": [
+          "united kingdom",
+          "united kingdom of great britain and northern ireland",
+          "great britain",
+          "uk",
+          "britain",
+          "reino unido",
+          "royaume uni",
+          "Großbritannien",
+          "vereinigtes königreich",
+          "verenigd koninkrijk",
+          "gb"
+        ]
+      },
+      {
+        "id": "country:NLD",
+        "label": "Netherlands",
+        "aliases": [
+          "netherlands",
+          "kingdom of the netherlands",
+          "holland",
+          "nederland",
+          "pays bas",
+          "paises bajos",
+          "Holanda",
+          "olanda"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 36,
+      "v": 2,
+      "start": "t_country",
+      "questions": [
+        {
+          "text": "Name a country where French is an official language.",
+          "short": "French spoken",
+          "seconds": 25,
+          "accept": [
+            "country:FRA",
+            "country:CAN",
+            "country:BEL",
+            "country:CHE",
+            "country:LUX",
+            "country:MCO",
+            "country:HTI",
+            "country:SEN",
+            "country:CIV",
+            "country:CMR",
+            "country:COD",
+            "country:COG",
+            "country:MDG",
+            "country:MLI",
+            "country:BFA",
+            "country:NER",
+            "country:TCD",
+            "country:BEN",
+            "country:TGO",
+            "country:GIN",
+            "country:GAB",
+            "country:RWA",
+            "country:BDI",
+            "country:DJI",
+            "country:COM",
+            "country:SYC",
+            "country:VUT",
+            "country:CAF",
+            "country:GNQ"
+          ],
+          "obvious": [
+            "country:FRA"
+          ],
+          "top": [
+            "France",
+            "Canada",
+            "Belgium",
+            "Switzerland",
+            "Luxembourg",
+            "Monaco",
+            "Haiti",
+            "Senegal"
+          ],
+          "obviousName": "France",
+          "says": {
+            "country:MAR": "French is widely spoken, but it isn't official there.",
+            "country:DZA": "French is widely spoken, but it isn't official there.",
+            "country:TUN": "French is widely spoken, but it isn't official there.",
+            "country:LBN": "French is widely spoken, but it isn't official there.",
+            "country:VNM": "Not any more."
+          },
+          "hint": "Its capital is Paris."
+        },
+        {
+          "text": "Which country has a circle on its flag?",
+          "short": "A circle on the flag",
+          "seconds": 25,
+          "accept": [
+            "country:JPN",
+            "country:BGD",
+            "country:PLW",
+            "country:LAO",
+            "country:NER",
+            "country:KOR",
+            "country:BRA",
+            "country:IND",
+            "country:KGZ",
+            "country:ARG",
+            "country:URY",
+            "country:PRT",
+            "country:MNG",
+            "country:KAZ",
+            "country:RWA",
+            "country:KIR",
+            "country:NAM",
+            "country:PHL",
+            "country:MKD",
+            "country:MWI",
+            "country:ATG",
+            "country:TUN",
+            "country:NPL",
+            "country:PRK",
+            "country:ETH",
+            "country:UGA",
+            "country:DMA",
+            "country:GRD",
+            "country:BLZ",
+            "country:CPV",
+            "country:NIC",
+            "country:SLV",
+            "country:PRY",
+            "country:ERI"
+          ],
+          "obvious": [
+            "country:JPN"
+          ],
+          "top": [
+            "Japan",
+            "Bangladesh",
+            "Palau",
+            "Laos",
+            "Niger",
+            "South Korea",
+            "Brazil",
+            "India"
+          ],
+          "obviousName": "Japan",
+          "says": {
+            "country:MEX": "An eagle on a cactus, no circle.",
+            "country:CHN": "Stars, not a circle.",
+            "country:CAN": "A maple leaf, not a circle.",
+            "country:USA": "Stars and stripes, no circle.",
+            "country:TUR": "A crescent, not a full circle."
+          },
+          "hint": "A red sun on white."
+        },
+        {
+          "text": "Pick a country in Asia.",
+          "short": "Asia",
+          "seconds": 25,
+          "accept": [
+            "country:AFG",
+            "country:ARE",
+            "country:ARM",
+            "country:AZE",
+            "country:BGD",
+            "country:BHR",
+            "country:BRN",
+            "country:BTN",
+            "country:CHN",
+            "country:CYP",
+            "country:EGY",
+            "country:GEO",
+            "country:IDN",
+            "country:IND",
+            "country:IRN",
+            "country:IRQ",
+            "country:ISR",
+            "country:JOR",
+            "country:JPN",
+            "country:KAZ",
+            "country:KGZ",
+            "country:KHM",
+            "country:KOR",
+            "country:KWT",
+            "country:LAO",
+            "country:LBN",
+            "country:LKA",
+            "country:MDV",
+            "country:MMR",
+            "country:MNG",
+            "country:MYS",
+            "country:NPL",
+            "country:OMN",
+            "country:PAK",
+            "country:PHL",
+            "country:PRK",
+            "country:QAT",
+            "country:RUS",
+            "country:SAU",
+            "country:SGP",
+            "country:SYR",
+            "country:THA",
+            "country:TJK",
+            "country:TKM",
+            "country:TLS",
+            "country:TUR",
+            "country:UZB",
+            "country:VNM",
+            "country:YEM"
+          ],
+          "obvious": [
+            "country:CHN",
+            "country:IND"
+          ],
+          "top": [
+            "China",
+            "India",
+            "Japan",
+            "Indonesia",
+            "Pakistan",
+            "Bangladesh",
+            "Russia",
+            "Egypt"
+          ],
+          "obviousName": "China"
+        },
+        {
+          "text": "Which nation is home to ancient pyramids?",
+          "short": "Ancient pyramids",
+          "seconds": 25,
+          "accept": [
+            "country:EGY",
+            "country:MEX",
+            "country:SDN",
+            "country:GTM",
+            "country:PER",
+            "country:BLZ",
+            "country:HND",
+            "country:SLV",
+            "country:CHN",
+            "country:KHM",
+            "country:IDN",
+            "country:IRQ",
+            "country:IRN",
+            "country:ITA",
+            "country:GRC"
+          ],
+          "obvious": [
+            "country:EGY"
+          ],
+          "top": [
+            "Egypt",
+            "Mexico",
+            "Sudan",
+            "Guatemala",
+            "Peru",
+            "Belize",
+            "Honduras",
+            "El Salvador"
+          ],
+          "obviousName": "Egypt"
+        },
+        {
+          "text": "Which country borders Spain?",
+          "short": "Spain's neighbours",
+          "seconds": 25,
+          "accept": [
+            "country:FRA",
+            "country:PRT",
+            "country:AND",
+            "country:MAR",
+            "country:GBR"
+          ],
+          "obvious": [
+            "country:FRA"
+          ],
+          "top": [
+            "France",
+            "Portugal",
+            "Andorra",
+            "Morocco",
+            "United Kingdom"
+          ],
+          "obviousName": "France",
+          "says": {
+            "country:ITA": "The sea is between them.",
+            "country:CHE": "Another country lies in between.",
+            "country:DEU": "Another country lies in between."
+          }
+        },
+        {
+          "text": "Three Summer Olympics have been held in which country?",
+          "short": "Three Olympics",
+          "seconds": 25,
+          "accept": [
+            "country:FRA",
+            "country:GBR"
+          ],
+          "obvious": [
+            "country:FRA"
+          ],
+          "top": [
+            "France",
+            "United Kingdom"
+          ],
+          "obviousName": "France",
+          "says": {
+            "country:USA": "Four times: 1904, 1932, 1984, 1996.",
+            "country:GRC": "Twice: 1896 and 2004.",
+            "country:JPN": "Twice: Tokyo 1964 and 2020.",
+            "country:AUS": "Twice: 1956 and 2000.",
+            "country:DEU": "Twice: 1936 and 1972.",
+            "country:CHN": "Once, in 2008.",
+            "country:ITA": "Once, in 1960.",
+            "country:ESP": "Once, in 1992.",
+            "country:BRA": "Once, in 2016.",
+            "country:MEX": "Once, in 1968.",
+            "country:CAN": "Once, in 1976.",
+            "country:RUS": "Once, in 1980.",
+            "country:KOR": "Once, in 1988."
+          }
+        },
+        {
+          "text": "Which European country has land in South America?",
+          "short": "Europe in South America",
+          "seconds": 25,
+          "accept": [
+            "country:FRA",
+            "country:GBR",
+            "country:NLD"
+          ],
+          "obvious": [
+            "country:FRA"
+          ],
+          "top": [
+            "France",
+            "United Kingdom",
+            "Netherlands"
+          ],
+          "obviousName": "France",
+          "says": {
+            "country:ESP": "Its South American lands are long gone.",
+            "country:PRT": "Its South American lands are long gone.",
+            "country:DNK": "Greenland is in North America.",
+            "country:BRA": "That's a South American country, not a European one.",
+            "country:ARG": "That's a South American country, not a European one.",
+            "country:SUR": "That's a South American country, not a European one.",
+            "country:GUY": "That's a South American country, not a European one."
+          }
+        }
+      ],
+      "route": [
+        "country:BEL",
+        "country:BGD",
+        "country:IND",
+        "country:MEX",
+        "country:PRT",
+        "country:FRA",
+        "country:GBR"
+      ],
+      "routeNames": [
+        "Belgium",
+        "Bangladesh",
+        "India",
+        "Mexico",
+        "Portugal",
+        "France",
+        "United Kingdom"
+      ]
+    }
+  }
+}

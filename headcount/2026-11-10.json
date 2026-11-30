@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 21,
+  "sourceDate": "2026-11-10",
+  "sourceUrl": "https://headcountgame.com/archive/21",
+  "payload": {
+    "date": "2026-11-10",
+    "party": {
+      "date": "2026-11-10",
+      "number": 21,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Would you double-dip at a party if nobody's watching?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            56,
+            44
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "A week off, anywhere. Where to?",
+          "options": [
+            "Beach",
+            "Big city",
+            "Countryside",
+            "Snow"
+          ],
+          "crowd": [
+            57,
+            19,
+            14,
+            10
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many pairs of sunglasses do you own?",
+          "unit": "pairs",
+          "median": 2
+        },
+        {
+          "type": "underdog",
+          "text": "You get great news. First thing you do?",
+          "options": [
+            "Tell everyone",
+            "Treat yourself",
+            "Keep it quiet",
+            "Go out to celebrate"
+          ],
+          "crowd": [
+            47,
+            30,
+            14,
+            9
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Your mug for tea or coffee at home:",
+          "options": [
+            "A few favorites",
+            "Whatever's clean",
+            "I don't drink either",
+            "Same one every day"
+          ],
+          "crowd": [
+            37,
+            30,
+            17,
+            16
+          ]
+        }
+      ]
+    }
+  }
+}

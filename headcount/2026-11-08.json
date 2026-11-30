@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 19,
+  "sourceDate": "2026-11-08",
+  "sourceUrl": "https://headcountgame.com/archive/19",
+  "payload": {
+    "date": "2026-11-08",
+    "party": {
+      "date": "2026-11-08",
+      "number": 19,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Would you eat pizza with a knife and fork?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "crowd": [
+            73,
+            27
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Best breakfast on a slow morning?",
+          "options": [
+            "Pancakes",
+            "Eggs and bacon",
+            "Pastries",
+            "Toast"
+          ],
+          "crowd": [
+            44,
+            36,
+            11,
+            9
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "At what age did you leave (or plan to leave) your parents' home?",
+          "unit": "years old",
+          "median": 20
+        },
+        {
+          "type": "underdog",
+          "text": "Cooking for friends. Pick the meal.",
+          "options": [
+            "Pasta",
+            "Tacos",
+            "A roast",
+            "Curry"
+          ],
+          "crowd": [
+            68,
+            23,
+            5,
+            4
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Shower or bath?",
+          "options": [
+            "Shower",
+            "Bath",
+            "Both the same"
+          ],
+          "crowd": [
+            88,
+            6,
+            6
+          ]
+        }
+      ]
+    }
+  }
+}

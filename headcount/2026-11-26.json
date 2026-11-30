@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 37,
+  "sourceDate": "2026-11-26",
+  "sourceUrl": "https://headcountgame.com/archive/37",
+  "payload": {
+    "date": "2026-11-26",
+    "party": {
+      "date": "2026-11-26",
+      "number": 37,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Would you go Black Friday shopping in a store?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "crowd": [
+            56,
+            44
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Worst thing a houseguest can do?",
+          "options": [
+            "Leave a mess",
+            "Use your things without asking",
+            "Stay too long",
+            "Show up late"
+          ],
+          "crowd": [
+            39,
+            37,
+            22,
+            2
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many days do Thanksgiving leftovers last at your place?",
+          "unit": "days",
+          "median": 3
+        },
+        {
+          "type": "underdog",
+          "text": "Someone waves, you wave back, and they were waving at the person behind you. You...",
+          "options": [
+            "Walk on, red-faced",
+            "Pretend to fix your hair",
+            "Turn it into a stretch",
+            "Keep waving anyway"
+          ],
+          "crowd": [
+            54,
+            25,
+            11,
+            10
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Do you give names to things you own, like a car or a plant?",
+          "options": [
+            "Yes, a few",
+            "Never",
+            "Just one"
+          ],
+          "crowd": [
+            46,
+            32,
+            22
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 3,
+  "sourceDate": "2026-10-23",
+  "sourceUrl": "https://headcountgame.com/archive/3",
+  "payload": {
+    "date": "2026-10-23",
+    "party": {
+      "date": "2026-10-23",
+      "number": 3,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Pineapple on pizza?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "crowd": [
+            56,
+            44
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which chore do you put off the longest?",
+          "options": [
+            "Bathroom",
+            "Laundry",
+            "Dishes",
+            "Vacuuming"
+          ],
+          "crowd": [
+            37,
+            27,
+            22,
+            14
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many hours did you sleep last night?",
+          "unit": "hours",
+          "median": 7
+        },
+        {
+          "type": "underdog",
+          "text": "The last slice. You...",
+          "options": [
+            "Offer it first",
+            "Take it",
+            "Split it",
+            "Leave it"
+          ],
+          "crowd": [
+            38,
+            28,
+            19,
+            15
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Ice in your water?",
+          "options": [
+            "Always",
+            "Sometimes",
+            "Never"
+          ],
+          "crowd": [
+            51,
+            35,
+            14
+          ]
+        }
+      ]
+    }
+  }
+}

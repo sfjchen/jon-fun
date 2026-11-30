@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 22,
+  "sourceDate": "2026-11-11",
+  "sourceUrl": "https://headcountgame.com/archive/22",
+  "payload": {
+    "date": "2026-11-11",
+    "party": {
+      "date": "2026-11-11",
+      "number": 22,
+      "questions": [
+        {
+          "type": "split",
+          "text": "At a friend's place: shoes off or on?",
+          "options": [
+            "Shoes off",
+            "Keep them on"
+          ],
+          "crowd": [
+            87,
+            13
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Mid-shower, you realize there's no towel. You...",
+          "options": [
+            "Drip through the home to get one",
+            "Shout for someone",
+            "Air dry in the bathroom",
+            "Dry off with your clothes"
+          ],
+          "crowd": [
+            49,
+            38,
+            8,
+            5
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many minutes are you on your phone before getting out of bed?",
+          "unit": "minutes",
+          "median": 20
+        },
+        {
+          "type": "underdog",
+          "text": "Day off. Pick a wake-up time.",
+          "options": [
+            "9 to 10",
+            "After 10",
+            "8 to 9",
+            "Before 8"
+          ],
+          "crowd": [
+            37,
+            35,
+            21,
+            7
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "What time do you usually eat dinner?",
+          "options": [
+            "6 to 8",
+            "After 8",
+            "Before 6"
+          ],
+          "crowd": [
+            71,
+            17,
+            12
+          ]
+        }
+      ]
+    }
+  }
+}

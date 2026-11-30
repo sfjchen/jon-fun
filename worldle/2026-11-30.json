@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-11-30",
+  "sourceDate": "2026-11-30",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-11-30.json",
+  "payload": {
+    "countryCode": "BS",
+    "landmarkData": {
+      "landmarkCode": 1060,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "CU",
+        "TC",
+        "HT",
+        "US"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 49,
+            "name": "Nassau",
+            "acceptedNames": [
+              "Nassau",
+              "ナッソー"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-0"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Nassau",
+        "toCountryCode": "CU",
+        "toCountryName": "Cuba",
+        "toCapitalName": "Havana",
+        "targetBearingDeg": 248,
+        "targetDistanceKm": 554
+      },
+      "flag": {
+        "choices": [
+          "DO",
+          "BS",
+          "JM",
+          "CU",
+          "KY",
+          "HT",
+          "TC",
+          "US"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "antarcticTreaty",
+            "observesDST",
+            "top20PopulationDensity",
+            "femaleLeader"
+          ],
+          "answer": "observesDST"
+        },
+        "general": {
+          "question": "The Bahamas is home to the world’s third-largest _______ system.",
+          "choices": [
+            "Coral Atoll",
+            "Mangrove Forest",
+            "Barrier Reef",
+            "Seagrass Meadow"
+          ],
+          "answer": "Barrier Reef"
+        },
+        "history": {
+          "question": "In the early 1700s, the island of New Providence in the Bahamas became a stronghold for _______.",
+          "choices": [
+            "French Huguenot Refugees",
+            "Merchants",
+            "Spanish Colonial Officials",
+            "Pirates"
+          ],
+          "answer": "Pirates"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 1060,
+        "imageCode": 1,
+        "name": "French Cloister at Versailles Gardens",
+        "imageChoices": [
+          {
+            "landmarkCode": 6,
+            "imageCode": 2,
+            "countryCode": "AX",
+            "name": "Kastelholm Castle"
+          },
+          {
+            "landmarkCode": 868,
+            "imageCode": 1,
+            "countryCode": "SI",
+            "name": "Triglav National Park"
+          },
+          {
+            "landmarkCode": 1060,
+            "imageCode": 1,
+            "countryCode": "BS",
+            "name": "French Cloister at Versailles Gardens"
+          },
+          {
+            "landmarkCode": 883,
+            "imageCode": 1,
+            "countryCode": "KR",
+            "name": "Lotte World"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 575,
+            "imageCode": 1,
+            "countryCode": "LR",
+            "name": "Providence Island"
+          },
+          {
+            "landmarkCode": 1023,
+            "imageCode": 1,
+            "countryCode": "VN",
+            "name": "Temple of Literature"
+          },
+          {
+            "landmarkCode": 1060,
+            "imageCode": 1,
+            "countryCode": "BS",
+            "name": "French Cloister at Versailles Gardens"
+          },
+          {
+            "landmarkCode": 27,
+            "imageCode": 1,
+            "countryCode": "AD",
+            "name": "Mirador Roc Del Quer | Canillo"
+          },
+          {
+            "landmarkCode": 1010,
+            "imageCode": 1,
+            "countryCode": "UZ",
+            "name": "Ulugh Beg Observatory"
+          },
+          {
+            "landmarkCode": 567,
+            "imageCode": 1,
+            "countryCode": "LB",
+            "name": "Temple of Bacchus"
+          },
+          {
+            "landmarkCode": 987,
+            "imageCode": 1,
+            "countryCode": "GB",
+            "name": "Stonehenge"
+          },
+          {
+            "landmarkCode": 479,
+            "imageCode": 1,
+            "countryCode": "IQ",
+            "name": "Rabban Hormizd Monastery"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "SI",
+          "KI",
+          "VN",
+          "BS",
+          "CR",
+          "BY",
+          "BR",
+          "VI"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "bah",
+            "name": "Bahamian English",
+            "percentage": 75,
+            "phrase": "My name is"
+          },
+          {
+            "code": "hat",
+            "name": "Haitian Creole",
+            "percentage": 25,
+            "phrase": "Mwen rele"
+          }
+        ],
+        "choices": [
+          {
+            "code": "mtq",
+            "name": "Muong"
+          },
+          {
+            "code": "rar",
+            "name": "Rarotongan"
+          },
+          {
+            "code": "cym",
+            "name": "Welsh"
+          },
+          {
+            "code": "rad",
+            "name": "Rade"
+          },
+          {
+            "code": "ind",
+            "name": "Indonesian"
+          },
+          {
+            "code": "bah",
+            "name": "Bahamian English"
+          },
+          {
+            "code": "hat",
+            "name": "Haitian Creole"
+          },
+          {
+            "code": "srp",
+            "name": "Serbian"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 35257,
+        "bracket": "$20K - $40K",
+        "comparisonCountries": [
+          {
+            "code": "US",
+            "name": "United States of America",
+            "gdpPerCapita": 95212
+          },
+          {
+            "code": "CU",
+            "name": "Cuba",
+            "gdpPerCapita": 22957
+          },
+          {
+            "code": "HT",
+            "name": "Haiti",
+            "gdpPerCapita": 2670
+          },
+          {
+            "code": "BS",
+            "name": "Bahamas",
+            "gdpPerCapita": 35257
+          }
+        ],
+        "highestCode": "US"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 398165,
+          "bracket": "50 - 500 thousand",
+          "choices": [
+            "< 50 thousand",
+            "50 - 500 thousand",
+            "500k - 1 million",
+            "1+ million"
+          ]
+        },
+        "currency": {
+          "name": "Dollar",
+          "choices": [
+            "Real",
+            "Shilling",
+            "Dollar",
+            "Peso"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 49,
+          "name": "Nassau",
+          "population": 296732
+        },
+        {
+          "index": 895,
+          "name": "Lucaya",
+          "population": 46525
+        },
+        {
+          "index": 50,
+          "name": "Freeport",
+          "population": 26914
+        },
+        {
+          "index": 51,
+          "name": "West End",
+          "population": 13577
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "JM",
+            "name": "Jamaica",
+            "size": 10990
+          },
+          {
+            "code": "BS",
+            "name": "Bahamas",
+            "size": 13878
+          }
+        ],
+        "largestCode": "BS"
+      }
+    }
+  }
+}

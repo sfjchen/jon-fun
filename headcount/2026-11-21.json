@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 32,
+  "sourceDate": "2026-11-21",
+  "sourceUrl": "https://headcountgame.com/archive/32",
+  "payload": {
+    "date": "2026-11-21",
+    "party": {
+      "date": "2026-11-21",
+      "number": 32,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Do you wash fruit before you eat it?",
+          "options": [
+            "Not always",
+            "Always"
+          ],
+          "crowd": [
+            52,
+            48
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Your usual workout?",
+          "options": [
+            "Weights",
+            "Walking",
+            "Running",
+            "None"
+          ],
+          "crowd": [
+            40,
+            35,
+            13,
+            12
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many plants do you have at home?",
+          "unit": "plants",
+          "median": 3
+        },
+        {
+          "type": "underdog",
+          "text": "Alone in an elevator (lift), you...",
+          "options": [
+            "Check yourself in the mirror",
+            "Just stand there",
+            "Have a little dance",
+            "Pick your nose"
+          ],
+          "crowd": [
+            55,
+            36,
+            5,
+            4
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How do you take notes?",
+          "options": [
+            "Paper",
+            "Laptop",
+            "Phone",
+            "I don't"
+          ],
+          "crowd": [
+            46,
+            33,
+            13,
+            8
+          ]
+        }
+      ]
+    }
+  }
+}

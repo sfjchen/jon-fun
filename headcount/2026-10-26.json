@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 6,
+  "sourceDate": "2026-10-26",
+  "sourceUrl": "https://headcountgame.com/archive/6",
+  "payload": {
+    "date": "2026-10-26",
+    "party": {
+      "date": "2026-10-26",
+      "number": 6,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Candy corn: good or gross?",
+          "options": [
+            "Gross",
+            "Good"
+          ],
+          "crowd": [
+            55,
+            45
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Favorite season?",
+          "options": [
+            "Fall",
+            "Summer",
+            "Winter",
+            "Spring"
+          ],
+          "crowd": [
+            58,
+            26,
+            13,
+            3
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many minutes before a flight do you get to the airport?",
+          "unit": "minutes",
+          "median": 100
+        },
+        {
+          "type": "underdog",
+          "text": "Pick a cereal.",
+          "options": [
+            "Cinnamon Toast Crunch",
+            "Froot Loops",
+            "Cheerios",
+            "Frosted Flakes"
+          ],
+          "crowd": [
+            53,
+            21,
+            16,
+            10
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "When do the dishes get done?",
+          "options": [
+            "Right after eating",
+            "End of the day",
+            "When they pile up"
+          ],
+          "crowd": [
+            51,
+            28,
+            21
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 43,
+  "sourceDate": "2026-11-29",
+  "sourceUrl": "https://playplain.app/archive/43",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How many weeks does a typical human pregnancy last?",
+        "reveal": "Round 1·🫀 Body & Mind\nHow many weeks does a typical human pregnancy last?\nThe answer\n40 weeks\nThe count starts about two weeks before conception, so the baby actually spends around 38 weeks in the womb.",
+        "images": []
+      },
+      {
+        "prompt": "Name a country with a population closest to 10M people.",
+        "reveal": "Round 2·🌍 Country Population\nName a country with a population closest to 10M people.\nTarget10M people\nBest answer\nGreece\nClose\n10.2M people·2.4% over·95 points\nAlso close\nAzerbaijan\nClose\n10.3M people·3.2% over·94 points\nHungary\nClose\n9.69M people·3.1% under·94 points\nPapua New Guinea\nClose\n10.4M people·3.9% over·93 points",
+        "images": []
+      },
+      {
+        "prompt": "How many floors does the Burj Khalifa have?",
+        "reveal": "Round 3·🗼 Landmarks by Numbers\nHow many floors does the Burj Khalifa have?\nThe answer\n163 floors\nThat is the most floors of any building in the world, and its official height is 828 metres.",
+        "images": []
+      },
+      {
+        "prompt": "How many countries have hosted the Olympics, Summer or Winter?",
+        "reveal": "Round 4·🏅 Olympics & World CupGolden Round ×2\nHow many countries have hosted the Olympics, Summer or Winter?\nThe answer\n23 countries\n19 have hosted the Summer Games, 13 the Winter Games, and 9 both (counting today’s countries, up to Milano Cortina 2026).",
+        "images": []
+      },
+      {
+        "prompt": "How many Instagram followers did Lionel Messi have in November 2026?",
+        "reveal": "Round 5·🎲 Everyday Numbers\nHow many Instagram followers did Lionel Messi have in November 2026?\nThe answer\n517M followers\nAmong individuals, only Cristiano Ronaldo has more.",
+        "images": []
+      },
+      {
+        "prompt": "On average, how many flights took off or landed at Heathrow each day in 2025?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nOn average, how many flights took off or landed at Heathrow each day in 2025?\nThe answer\n1,309 flights\nThat’s 477,883 flights in the year, a record for the airport.",
+        "images": []
+      },
+      {
+        "prompt": "How many days ago did the WHO declare COVID-19 a pandemic?",
+        "reveal": "Round 7·🎞️ Famous MomentsFinale\nHow many days ago did the WHO declare COVID-19 a pandemic?\nThe answer\n2,454 days\nThe WHO did so on 11 March 2020, after more than 118,000 cases in 114 countries.",
+        "images": []
+      }
+    ]
+  }
+}

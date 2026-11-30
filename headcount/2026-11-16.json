@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 27,
+  "sourceDate": "2026-11-16",
+  "sourceUrl": "https://headcountgame.com/archive/27",
+  "payload": {
+    "date": "2026-11-16",
+    "party": {
+      "date": "2026-11-16",
+      "number": 27,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Do you clap when the plane lands?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "crowd": [
+            91,
+            9
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Your nose is running and there's no tissue anywhere. You...",
+          "options": [
+            "Sniff it back",
+            "Use your sleeve",
+            "Go find toilet paper",
+            "Use your hand"
+          ],
+          "crowd": [
+            40,
+            31,
+            20,
+            9
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many coffees do you buy (not make) in a typical week?",
+          "unit": "coffees",
+          "median": 1
+        },
+        {
+          "type": "underdog",
+          "text": "Going to a city a few hours away. How do you get there?",
+          "options": [
+            "Drive",
+            "Train",
+            "Fly",
+            "Bus"
+          ],
+          "crowd": [
+            69,
+            22,
+            6,
+            3
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "You win a big prize today. Most of it goes to...",
+          "options": [
+            "Savings",
+            "Something I want",
+            "Paying things off",
+            "A trip"
+          ],
+          "crowd": [
+            45,
+            25,
+            18,
+            12
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 28,
+  "sourceDate": "2026-11-17",
+  "sourceUrl": "https://headcountgame.com/archive/28",
+  "payload": {
+    "date": "2026-11-17",
+    "party": {
+      "date": "2026-11-17",
+      "number": 28,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Butter: kept in the fridge or left out soft?",
+          "options": [
+            "Fridge",
+            "Left out"
+          ],
+          "crowd": [
+            78,
+            22
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "First thing you check on your phone in the morning?",
+          "options": [
+            "Messages",
+            "Social media",
+            "Weather",
+            "News"
+          ],
+          "crowd": [
+            58,
+            37,
+            4,
+            1
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "What's the most days in a row you've gone without a shower?",
+          "unit": "days",
+          "median": 3
+        },
+        {
+          "type": "underdog",
+          "text": "You're getting a dog. Which size?",
+          "options": [
+            "Medium",
+            "No dog, a cat",
+            "Big",
+            "Small"
+          ],
+          "crowd": [
+            46,
+            22,
+            17,
+            15
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Your last haircut was...",
+          "options": [
+            "1 to 3 months ago",
+            "This month",
+            "3 to 6 months ago",
+            "Longer"
+          ],
+          "crowd": [
+            40,
+            24,
+            22,
+            14
+          ]
+        }
+      ]
+    }
+  }
+}

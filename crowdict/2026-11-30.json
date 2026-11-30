@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 47,
+  "sourceDate": "2026-11-30",
+  "sourceUrl": "https://crowdict.com/archive/47",
+  "payload": {
+    "prompts": [
+      {
+        "id": "sneaker-brand",
+        "text": "Name a brand that makes sneakers"
+      },
+      {
+        "id": "non-alcoholic-drink",
+        "text": "Name a non-alcoholic drink"
+      },
+      {
+        "id": "pixar-film",
+        "text": "Name a Pixar film"
+      },
+      {
+        "id": "geo-region-southern-europe",
+        "text": "Name a UN member country in Southern Europe, according to UN statistical regions"
+      },
+      {
+        "id": "winter-olympic-sport",
+        "text": "Name a sport or event contested at the Winter Olympics"
+      },
+      {
+        "id": "billion-dollar-film",
+        "text": "Name a movie that grossed over $1 billion worldwide"
+      },
+      {
+        "id": "metal-element",
+        "text": "Name a metal on the periodic table"
+      },
+      {
+        "id": "hozier-song",
+        "text": "Name a song by Hozier"
+      },
+      {
+        "id": "horse-breed",
+        "text": "Name a breed of horse"
+      },
+      {
+        "id": "school-book",
+        "text": "Name a book often assigned in school"
+      }
+    ]
+  }
+}

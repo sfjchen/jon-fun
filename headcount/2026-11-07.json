@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 18,
+  "sourceDate": "2026-11-07",
+  "sourceUrl": "https://headcountgame.com/archive/18",
+  "payload": {
+    "date": "2026-11-07",
+    "party": {
+      "date": "2026-11-07",
+      "number": 18,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Would you rather lose your sense of taste or smell?",
+          "options": [
+            "Smell",
+            "Taste"
+          ],
+          "crowd": [
+            88,
+            12
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Best sandwich filling?",
+          "options": [
+            "Cheese",
+            "Chicken",
+            "Ham",
+            "Egg"
+          ],
+          "crowd": [
+            46,
+            26,
+            21,
+            7
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many friends' birthdays do you know without checking?",
+          "unit": "birthdays",
+          "median": 5
+        },
+        {
+          "type": "underdog",
+          "text": "Pick your water.",
+          "options": [
+            "Filtered",
+            "Tap",
+            "Bottled",
+            "Sparkling"
+          ],
+          "crowd": [
+            36,
+            29,
+            27,
+            8
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Your phone screen right now:",
+          "options": [
+            "Protected",
+            "Fine",
+            "Cracked"
+          ],
+          "crowd": [
+            44,
+            33,
+            23
+          ]
+        }
+      ]
+    }
+  }
+}

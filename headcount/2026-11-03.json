@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 14,
+  "sourceDate": "2026-11-03",
+  "sourceUrl": "https://headcountgame.com/archive/14",
+  "payload": {
+    "date": "2026-11-03",
+    "party": {
+      "date": "2026-11-03",
+      "number": 14,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Would you watch a Hallmark Christmas movie this month?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "crowd": [
+            59,
+            41
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which would you happily never do again?",
+          "options": [
+            "Dishes",
+            "Laundry",
+            "Cooking",
+            "Grocery shopping"
+          ],
+          "crowd": [
+            54,
+            28,
+            11,
+            7
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "Last time you parked at home, how many minutes did you sit in the car before going in?",
+          "unit": "minutes",
+          "median": 2
+        },
+        {
+          "type": "underdog",
+          "text": "Pick a wing flavor.",
+          "options": [
+            "Buffalo",
+            "Garlic parmesan",
+            "BBQ",
+            "Lemon pepper"
+          ],
+          "crowd": [
+            30,
+            30,
+            24,
+            16
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Which chocolate is best?",
+          "options": [
+            "Milk",
+            "Dark",
+            "White"
+          ],
+          "crowd": [
+            61,
+            29,
+            10
+          ]
+        }
+      ]
+    }
+  }
+}

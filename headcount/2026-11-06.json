@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 17,
+  "sourceDate": "2026-11-06",
+  "sourceUrl": "https://headcountgame.com/archive/17",
+  "payload": {
+    "date": "2026-11-06",
+    "party": {
+      "date": "2026-11-06",
+      "number": 17,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Is throwing a banana peel on the ground littering?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            64,
+            36
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Best thing to dunk in tea or coffee?",
+          "options": [
+            "Cookie (biscuit)",
+            "Nothing",
+            "Donut",
+            "Toast"
+          ],
+          "crowd": [
+            48,
+            39,
+            11,
+            2
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many years have you known your oldest friend?",
+          "unit": "years",
+          "median": 15
+        },
+        {
+          "type": "underdog",
+          "text": "Pick a board game.",
+          "options": [
+            "Monopoly",
+            "Clue (Cluedo)",
+            "Scrabble",
+            "Chess"
+          ],
+          "crowd": [
+            41,
+            33,
+            14,
+            12
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How do you dry your laundry?",
+          "options": [
+            "Dryer",
+            "Both",
+            "Line or rack"
+          ],
+          "crowd": [
+            59,
+            27,
+            14
+          ]
+        }
+      ]
+    }
+  }
+}

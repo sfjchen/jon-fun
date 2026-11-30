@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 16,
+  "sourceDate": "2026-11-05",
+  "sourceUrl": "https://headcountgame.com/archive/16",
+  "payload": {
+    "date": "2026-11-05",
+    "party": {
+      "date": "2026-11-05",
+      "number": 16,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Is cold pizza better than reheated pizza?",
+          "options": [
+            "Reheated",
+            "Cold pizza"
+          ],
+          "crowd": [
+            59,
+            41
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which sport would you watch live?",
+          "options": [
+            "Soccer (football)",
+            "Basketball",
+            "Formula 1",
+            "Tennis"
+          ],
+          "crowd": [
+            39,
+            35,
+            16,
+            10
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many apps are on your phone's home screen?",
+          "unit": "apps",
+          "median": 19
+        },
+        {
+          "type": "underdog",
+          "text": "Pick a dipping sauce.",
+          "options": [
+            "Ketchup",
+            "BBQ",
+            "Mayo",
+            "Sweet chili"
+          ],
+          "crowd": [
+            45,
+            21,
+            19,
+            15
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How do you get to work or school?",
+          "options": [
+            "Car",
+            "Bus or train",
+            "Walk or bike",
+            "From home"
+          ],
+          "crowd": [
+            57,
+            20,
+            17,
+            6
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 892,
+  "sourceDate": "2026-11-30",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/November30.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-11-30-dalen",
+        "title": "The Sun Valve",
+        "name": "Stockholm, Sweden",
+        "orangeText": "Built on 14 islands, where Lake Mälaren meets the Baltic.",
+        "showTriviaPicture": "./assets/November30/gustaf1.jpeg",
+        "credit": "Atelier Jaeger / Library of Congress",
+        "p2": "./assets/November30/gustaf1.jpeg",
+        "c2": "Atelier Jaeger / Library of Congress",
+        "p3": "./assets/November30/gustaf2.jpeg",
+        "c3": "Daderot / CC0",
+        "p4": "./assets/November30/gustaf3.jpeg",
+        "c4": "WestportWiki / CC BY-SA 3.0",
+        "p5": "./assets/November30/gustaf4.jpeg",
+        "c5": "Holger Ellgaard / CC BY-SA 3.0",
+        "lat": 59.3326,
+        "lng": 18.0649,
+        "labelLat": 30,
+        "labelLng": 30,
+        "trivia": "Gustaf Dalén, born November 30, 1869, on a farm near Stenstorp, Sweden. He loved inventing things. At 13, he built an alarm clock that struck a match, lit a lamp, and heated a kettle. He wanted to wake up to fresh coffee. He studied engineering and joined a Swedish company called AGA.(p)Many lighthouses burned fuel all day and night, even when nobody needed the light. Remote lighthouses required regular visits to replenish their fuel. Dalén developed a system that used a device called a \"sun valve\". It was a blackened metal rod that expanded in sunlight, automatically shutting off the fuel at dawn. When darkness fell, the rod cooled and contracted, allowing the fuel to flow, and the light came back on. His lighthouses could operate unattended for up to a year.(p)In September 1912, Dalén was in his lab when one of his experiments exploded. He was badly injured ... and permanently blinded. Weeks later, he won the Nobel Prize in Physics for his lighthouse inventions.(p)Dalén returned to work in 1913, blind, and continued leading AGA for the rest of his life. He went on to develop the AGA cooker, a heat-storing cast-iron stove that became popular in Britain. By the time he died in 1937, he held over 100 patents.(n)(n)In 1980, engineers arrived to electrify the Blockhusudden lighthouse in Stockholm. Its sun valve, installed in 1912, had been automatically turning the light on and off for 68 years ... without ever needing a repair.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Gustaf_Dal%C3%A9n",
+          "https://www.nobelprize.org/prizes/physics/1912/dalen/biographical/",
+          "https://en.wikipedia.org/wiki/Sun_valve"
+        ]
+      },
+      {
+        "id": "2026-11-30-galgano",
+        "title": "The Knight's Bet",
+        "name": "Siena, Italy",
+        "orangeText": "Home to the world's oldest bank, founded in 1472.",
+        "showTriviaPicture": "./assets/November30/galgano1.jpeg",
+        "credit": "Mongolo1984 / CC BY-SA 4.0",
+        "p2": "./assets/November30/galgano2.jpeg",
+        "c2": "Giorces / Public domain",
+        "p3": "./assets/November30/galgano2.jpeg",
+        "c3": "Giorces / Public domain",
+        "p4": "./assets/November30/galgano2.jpeg",
+        "c4": "Giorces / Public domain",
+        "p5": "./assets/November30/galgano3.jpeg",
+        "c5": "Sailko / CC BY 3.0",
+        "lat": 43.31822,
+        "lng": 11.33064,
+        "labelLat": 30,
+        "labelLng": 85,
+        "trivia": "In the 12th century CE, Galgano Guidotti was a young knight living near Siena, Italy. He was born into a noble family, and grew up around horses, weapons, and a military culture. He became a knight, and accounts from the era suggest he was angry, and liked fighting, drinking, and chasing women.(p)Somewhere along the way, Galgano started having visions of the Archangel Michael. The angel urged him to abandon his violent life and devote himself to God. Galgano was not enthusiastic about this change. He declared that giving up his old life would be as impossible as driving his sword into solid rock.(p)To prove his point, he thrust his sword downward ... his blade sank into the stone. Galgano was shocked. He took this as a sign from God, which, you know, seems pretty reasonable? He gave away his possessions and spent the rest of his (short) life praying on the hill, using the sword's exposed hilt as a cross.(p)He died about a year later, ~today, November 30, 1181. He was in his early 30s. A small round chapel was built around the sword, and the chapel, the rock, and the sword are all still there, more than 800 years later.(n)(n)The first written story of King Arthur pulling a sword from a stone appeared ~20 years later.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Galgano_Guidotti",
+          "https://en.wikipedia.org/wiki/Abbey_of_San_Galgano"
+        ]
+      },
+      {
+        "id": "2026-11-30-dejongh",
+        "title": "The Comet Line",
+        "name": "Biarritz, France",
+        "orangeText": "Napoleon III built a summer palace here for his wife in 1854.",
+        "showTriviaPicture": "./assets/November30/andree1.jpeg",
+        "credit": "Wikimedia Commons",
+        "p2": "./assets/November30/andree1.jpeg",
+        "c2": "Wikimedia Commons",
+        "p3": "./assets/November30/andree2.jpeg",
+        "c3": "Lt Kessell / Imperial War Museums",
+        "p4": "./assets/November30/andree2.jpeg",
+        "c4": "Lt Kessell / Imperial War Museums",
+        "p5": "./assets/November30/andree3.jpeg",
+        "c5": "Imperial War Museums",
+        "lat": 43.481555,
+        "lng": -1.560745,
+        "labelLat": 41,
+        "labelLng": -35,
+        "trivia": "Andrée de Jongh, born November 30, 1916, in Brussels, Belgium. When Germany invaded Belgium again in 1940, Andrée was 23, and working as a nurse's aide. She began hiding stranded British soldiers, feeding them, and helping them escape.(p)Thousands of Allied airmen were being shot down over Nazi-occupied Europe. Those who survived needed a way home. Andrée co-created and led an escape network called the Comet Line, stretching from Belgium through France, across the Pyrenees mountains, into Spain, and finally to Britain. Volunteers provided safe houses, forged documents, train tickets, and guides through the mountain passes.(p)Andrée's code name was Dédée. She personally escorted fugitives along the route, sometimes posing as their daughter or girlfriend to get past German checkpoints. In January 1943, she was betrayed and arrested at a farmhouse near Biarritz and the Spanish border. Under interrogation, Andrée admitted she had organized the escape network.(p)The Germans didn't believe her. There was no way a young woman could be responsible for such an impressive operation. If they had believed her, they probably would have killed her.(p)The Comet Line continued operating after her arrest. By the end of the war, it had helped 776 people escape, supported by thousands of volunteers. Andrée herself had guided 118 people to safety. She received medals from Britain and the United States.(n)(n)After the war, she trained as a nurse and spent the rest of her career in Africa caring for people with leprosy.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Andr%C3%A9e_de_Jongh",
+          "https://en.wikipedia.org/wiki/Comet_line"
+        ]
+      },
+      {
+        "id": "2026-11-30-balmis",
+        "title": "The Vaccine Ship",
+        "name": "A Coruña, Spain",
+        "orangeText": "Home to the Tower of Hercules, a Roman lighthouse still in use.",
+        "showTriviaPicture": "./assets/November30/balmis1.jpeg",
+        "credit": "Eugène-Ernest Hillemacher / Wellcome Collection",
+        "p2": "./assets/November30/balmis1.jpeg",
+        "c2": "Eugène-Ernest Hillemacher / Wellcome Collection",
+        "p3": "./assets/November30/balmis2.jpeg",
+        "c3": "Joanbanjo / CC BY-SA 3.0",
+        "p4": "./assets/November30/balmis3.jpeg",
+        "c4": "Ecelan / CC BY-SA 4.0",
+        "p5": "./assets/November30/balmis4.jpeg",
+        "c5": "MapTap!",
+        "focusOnMe": 1,
+        "lat": 43.3667,
+        "lng": -8.3833,
+        "labelLat": 40,
+        "labelLng": -100,
+        "trivia": "In 1796, Edward Jenner developed a smallpox vaccine in England. He wasn't the first to discover that cowpox could protect against smallpox ... but he gets a lot of credit because he carefully tested the idea, and published his findings in 1798. He helped turn a local practice into a medical breakthrough that spread around the world.(p)Cowpox was the vaccine against smallpox. You take a little fluid from a cowpox blister, and insert it into small cuts on a person's skin. They'd develop a mild illness, recover, and be immune. But spreading the vaccine isn't easy. There are no refrigerators. A sample of cowpox virus would die after a few days, and the trip across the Atlantic is weeks or months.(p)Today, November 30, 1803, a ship called the 'María Pita' sailed from Spain, carrying a Spanish doctor named Francisco Javier de Balmis, a nurse named Isabel Zendal, and 22 young boys (including Isabel's son). Before departure, Francisco inoculated two orphans with cowpox. About 10 days later, blisters formed on their arms, and he collected the fluid. He then inoculated the next two.(p)How do you keep a vaccine alive across an ocean voyage? With a living host vaccine supply chain. Every 10 days, the vaccine was passed on to the next host, and then the next. (p)When they arrived in the Americas, the local doctors took over. Vaccinations spread to thousands ... then hundreds of thousands. A year later, there was an expedition to the Philippines and China to do it again.(n)(n)It was the world's first global vaccination campaign.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Balmis_Expedition",
+          "https://en.wikipedia.org/wiki/Isabel_Zendal"
+        ]
+      },
+      {
+        "id": "2026-11-30-winterwar",
+        "title": "Finland Says No",
+        "name": "Vyborg, Leningrad Oblast, Russia",
+        "orangeText": "Its castle was founded by Swedes in 1293.",
+        "showTriviaPicture": "./assets/November30/winterwar1.jpeg",
+        "credit": "SA-kuva",
+        "p2": "./assets/November30/winterwar1.jpeg",
+        "c2": "SA-kuva",
+        "p3": "./assets/November30/winterwar2.jpeg",
+        "c3": "Finnish official photographer / Imperial War Museums",
+        "p4": "./assets/November30/winterwar3.jpeg",
+        "c4": "SA-kuva",
+        "p5": "./assets/November30/winterwar4.jpeg",
+        "c5": "SA-kuva",
+        "lat": 60.7131,
+        "lng": 28.7326,
+        "labelLat": 55,
+        "labelLng": 140,
+        "trivia": "1939. The Soviet Union wanted land from Finland. It asked Finland, very politely, to move its border farther from Leningrad, and to hand over islands in the Gulf of Finland. It also wanted to lease the Hanko Peninsula for a naval base. Finland said no, and today, November 30, 1939, the Soviet Union invaded.(p)The war should have been quick. The Soviet Union had 170 million people, Finland less than 4 million. The Soviet Union had 2,514 tanks, Finland had 32. And only 10 of them worked.(p)Finland, however, can get very, very cold. It was one of the coldest winters on record, down to -43°C (-45°F). Finnish troops on skis moved silently through the forests at night, cutting the long Soviet columns which got stuck on the roads.(p)Soviet Foreign Minister Vyacheslav Molotov claimed on state radio that Soviet planes were dropping 'humanitarian food aid' for starving people in Finland ... but the Soviets were actually dropping bombs. Finns sarcastically called the cluster bombs 'Molotov bread baskets'. The Finnish soldiers improvised bottle firebombs to destroy Soviet tanks and then named them 'Molotov cocktails' ... \"a drink, to go with the food\".(n)(n)After 3.5 months, Finland agreed to a peace deal. It lost ~10% of its territory, including Vyborg, one of its biggest cities. But it stayed independent.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Winter_War",
+          "https://en.wikipedia.org/wiki/Molotov_bread_basket",
+          "https://en.wikipedia.org/wiki/Molotov_cocktail"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-11-30-dalen",
+      "2026-11-30-galgano",
+      "2026-11-30-dejongh",
+      "2026-11-30-balmis",
+      "2026-11-30-winterwar"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

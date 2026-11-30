@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 35,
+  "sourceDate": "2026-11-24",
+  "sourceUrl": "https://headcountgame.com/archive/35",
+  "payload": {
+    "date": "2026-11-24",
+    "party": {
+      "date": "2026-11-24",
+      "number": 35,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Home alone, do you close the bathroom door?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            52,
+            48
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "What's on TV at your Thanksgiving?",
+          "options": [
+            "Football",
+            "Nothing",
+            "A movie",
+            "The parade"
+          ],
+          "crowd": [
+            49,
+            21,
+            16,
+            14
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many minutes is your commute, one way?",
+          "unit": "minutes",
+          "median": 20
+        },
+        {
+          "type": "underdog",
+          "text": "Your Thanksgiving job?",
+          "options": [
+            "Just show up",
+            "Set the table",
+            "Cook",
+            "Dishes"
+          ],
+          "crowd": [
+            54,
+            21,
+            18,
+            7
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "A lazy Sunday is mostly...",
+          "options": [
+            "TV",
+            "Napping",
+            "Chores",
+            "Outside"
+          ],
+          "crowd": [
+            64,
+            27,
+            7,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}

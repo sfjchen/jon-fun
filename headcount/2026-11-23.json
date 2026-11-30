@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 34,
+  "sourceDate": "2026-11-23",
+  "sourceUrl": "https://headcountgame.com/archive/34",
+  "payload": {
+    "date": "2026-11-23",
+    "party": {
+      "date": "2026-11-23",
+      "number": 34,
+      "questions": [
+        {
+          "type": "split",
+          "text": "A spider is in your bedroom at bedtime. You...",
+          "options": [
+            "Get up and deal with it",
+            "Leave it and go to sleep"
+          ],
+          "crowd": [
+            69,
+            31
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which do you procrastinate most?",
+          "options": [
+            "Doctor visits",
+            "Returns",
+            "Calling someone back",
+            "Emails"
+          ],
+          "crowd": [
+            35,
+            25,
+            25,
+            15
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many people will be at your Thanksgiving meal?",
+          "unit": "people",
+          "median": 8
+        },
+        {
+          "type": "underdog",
+          "text": "First stop at the zoo?",
+          "options": [
+            "Penguins",
+            "Monkeys",
+            "Lions",
+            "Elephants"
+          ],
+          "crowd": [
+            30,
+            29,
+            23,
+            18
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Where's Thanksgiving this year?",
+          "options": [
+            "Family's place",
+            "Skipping it",
+            "My place",
+            "Friend's place"
+          ],
+          "crowd": [
+            55,
+            24,
+            17,
+            4
+          ]
+        }
+      ]
+    }
+  }
+}

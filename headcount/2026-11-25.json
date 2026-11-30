@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 36,
+  "sourceDate": "2026-11-25",
+  "sourceUrl": "https://headcountgame.com/archive/36",
+  "payload": {
+    "date": "2026-11-25",
+    "party": {
+      "date": "2026-11-25",
+      "number": 36,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Thanksgiving: turkey or the sides?",
+          "options": [
+            "Sides",
+            "Turkey"
+          ],
+          "crowd": [
+            83,
+            17
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Of these, your go-to theme park ride?",
+          "options": [
+            "Roller coaster",
+            "Water ride",
+            "Carousel",
+            "Drop tower"
+          ],
+          "crowd": [
+            75,
+            17,
+            5,
+            3
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many years do you think you'll live in your current home?",
+          "unit": "years",
+          "median": 5
+        },
+        {
+          "type": "underdog",
+          "text": "The last song stuck in your head was...",
+          "options": [
+            "A new song",
+            "An old favorite",
+            "A commercial jingle",
+            "A kids' song"
+          ],
+          "crowd": [
+            45,
+            44,
+            6,
+            5
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Mid-conversation you realize your breath is terrible. You...",
+          "options": [
+            "Find gum or a mint",
+            "Cut the chat short",
+            "Keep talking from further back",
+            "Cover your mouth as you talk"
+          ],
+          "crowd": [
+            45,
+            29,
+            18,
+            8
+          ]
+        }
+      ]
+    }
+  }
+}

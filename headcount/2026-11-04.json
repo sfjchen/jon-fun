@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 15,
+  "sourceDate": "2026-11-04",
+  "sourceUrl": "https://headcountgame.com/archive/15",
+  "payload": {
+    "date": "2026-11-04",
+    "party": {
+      "date": "2026-11-04",
+      "number": 15,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Would you be fine with no turkey on Thanksgiving?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            55,
+            45
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Pick a road trip snack.",
+          "options": [
+            "Chips",
+            "Candy",
+            "Gas station hot food",
+            "Jerky"
+          ],
+          "crowd": [
+            45,
+            31,
+            13,
+            11
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many dishes are in your sink right now?",
+          "unit": "dishes",
+          "median": 3
+        },
+        {
+          "type": "underdog",
+          "text": "Pick a taco.",
+          "options": [
+            "Soft flour",
+            "Hard shell",
+            "Soft corn",
+            "Taco bowl"
+          ],
+          "crowd": [
+            40,
+            30,
+            18,
+            12
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Which piece of the brownie is best?",
+          "options": [
+            "Corner",
+            "Middle",
+            "Side"
+          ],
+          "crowd": [
+            43,
+            39,
+            18
+          ]
+        }
+      ]
+    }
+  }
+}

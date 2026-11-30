@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 24,
+  "sourceDate": "2026-11-13",
+  "sourceUrl": "https://headcountgame.com/archive/24",
+  "payload": {
+    "date": "2026-11-13",
+    "party": {
+      "date": "2026-11-13",
+      "number": 24,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Would you rather have more time or more money?",
+          "options": [
+            "More money",
+            "More time"
+          ],
+          "crowd": [
+            60,
+            40
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which language would you learn instantly?",
+          "options": [
+            "Spanish",
+            "Japanese",
+            "French",
+            "Italian"
+          ],
+          "crowd": [
+            52,
+            20,
+            16,
+            12
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How old were you the first time you flew on a plane? (0 if you never have)",
+          "unit": "years old",
+          "median": 5
+        },
+        {
+          "type": "underdog",
+          "text": "You're caught picking your nose. You...",
+          "options": [
+            "Pretend you were scratching",
+            "Laugh",
+            "Finish the job",
+            "Go red and pull your hand away"
+          ],
+          "crowd": [
+            83,
+            6,
+            6,
+            5
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Your passport is...",
+          "options": [
+            "Up to date",
+            "Never had one",
+            "Expired"
+          ],
+          "crowd": [
+            80,
+            14,
+            6
+          ]
+        }
+      ]
+    }
+  }
+}

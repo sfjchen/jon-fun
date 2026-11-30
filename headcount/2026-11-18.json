@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 29,
+  "sourceDate": "2026-11-18",
+  "sourceUrl": "https://headcountgame.com/archive/29",
+  "payload": {
+    "date": "2026-11-18",
+    "party": {
+      "date": "2026-11-18",
+      "number": 29,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Do you have a junk drawer?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            79,
+            21
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Best way to eat a potato?",
+          "options": [
+            "Fries (chips)",
+            "Mashed",
+            "Roasted",
+            "Baked (jacket)"
+          ],
+          "crowd": [
+            67,
+            18,
+            9,
+            6
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many times have you been to the movies (cinema) this year?",
+          "unit": "times",
+          "median": 4
+        },
+        {
+          "type": "underdog",
+          "text": "You get a wedgie on a busy street. You...",
+          "options": [
+            "Wait for a corner or a wall",
+            "Pick it right there",
+            "Put up with it",
+            "Find a toilet first"
+          ],
+          "crowd": [
+            43,
+            26,
+            23,
+            8
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "The bill comes at a group dinner. You...",
+          "options": [
+            "Pay for what I had",
+            "Split it evenly",
+            "Someone pays it all"
+          ],
+          "crowd": [
+            70,
+            25,
+            5
+          ]
+        }
+      ]
+    }
+  }
+}

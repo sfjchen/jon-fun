@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 39,
+  "sourceDate": "2026-11-28",
+  "sourceUrl": "https://headcountgame.com/archive/39",
+  "payload": {
+    "date": "2026-11-28",
+    "party": {
+      "date": "2026-11-28",
+      "number": 39,
+      "questions": [
+        {
+          "type": "split",
+          "text": "What's worse: slow walkers or loud chewers?",
+          "options": [
+            "Slow walkers",
+            "Loud chewers"
+          ],
+          "crowd": [
+            52,
+            48
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "How do you prefer to watch a movie?",
+          "options": [
+            "Couch at home",
+            "Movie theater (cinema)",
+            "In bed",
+            "Laptop anywhere"
+          ],
+          "crowd": [
+            41,
+            32,
+            24,
+            3
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many years old is the oldest underwear you still wear? (estimate)",
+          "unit": "years",
+          "median": 5
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to noodle dish?",
+          "options": [
+            "Ramen",
+            "Pad thai",
+            "Chow mein",
+            "Pho"
+          ],
+          "crowd": [
+            58,
+            17,
+            14,
+            11
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How do you sing Happy Birthday?",
+          "options": [
+            "Mumble along",
+            "Loud and proud",
+            "Just clap"
+          ],
+          "crowd": [
+            51,
+            44,
+            5
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 26,
+  "sourceDate": "2026-11-15",
+  "sourceUrl": "https://headcountgame.com/archive/26",
+  "payload": {
+    "date": "2026-11-15",
+    "party": {
+      "date": "2026-11-15",
+      "number": 26,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Your food comes out wrong at a restaurant. Do you send it back?",
+          "options": [
+            "Eat it anyway",
+            "Send it back"
+          ],
+          "crowd": [
+            52,
+            48
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "What wakes you up most mornings?",
+          "options": [
+            "An alarm",
+            "I just wake up",
+            "Kids or pets",
+            "Noise outside"
+          ],
+          "crowd": [
+            75,
+            17,
+            5,
+            3
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many hours would you travel to see your favorite artist in concert?",
+          "unit": "hours",
+          "median": 5
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to cereal?",
+          "options": [
+            "Frosted Flakes (Frosties)",
+            "Chocolate cereal",
+            "Granola",
+            "Corn flakes"
+          ],
+          "crowd": [
+            43,
+            28,
+            17,
+            12
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Your neighbors' names: you know...",
+          "options": [
+            "Some",
+            "None",
+            "All of them"
+          ],
+          "crowd": [
+            63,
+            29,
+            8
+          ]
+        }
+      ]
+    }
+  }
+}

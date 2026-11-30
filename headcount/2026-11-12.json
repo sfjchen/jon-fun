@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 23,
+  "sourceDate": "2026-11-12",
+  "sourceUrl": "https://headcountgame.com/archive/23",
+  "payload": {
+    "date": "2026-11-12",
+    "party": {
+      "date": "2026-11-12",
+      "number": 23,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Do you put ketchup on scrambled eggs?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "crowd": [
+            75,
+            25
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "You have to give one up for a year. Which goes?",
+          "options": [
+            "Coffee",
+            "Chocolate",
+            "Cheese",
+            "Bread"
+          ],
+          "crowd": [
+            49,
+            23,
+            17,
+            11
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "Honestly, what's the most days in a row you've worn the same underwear?",
+          "unit": "days",
+          "median": 2
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to museum?",
+          "options": [
+            "Art",
+            "Science",
+            "History",
+            "Natural history"
+          ],
+          "crowd": [
+            32,
+            32,
+            21,
+            15
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How often do you eat at a restaurant?",
+          "options": [
+            "A few times a month",
+            "Once a month or less",
+            "Every week"
+          ],
+          "crowd": [
+            49,
+            30,
+            21
+          ]
+        }
+      ]
+    }
+  }
+}

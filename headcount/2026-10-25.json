@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 5,
+  "sourceDate": "2026-10-25",
+  "sourceUrl": "https://headcountgame.com/archive/5",
+  "payload": {
+    "date": "2026-10-25",
+    "party": {
+      "date": "2026-10-25",
+      "number": 5,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Alarm goes off. What happens?",
+          "options": [
+            "Snooze",
+            "Get up"
+          ],
+          "crowd": [
+            56,
+            44
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which would you hate to lose the most?",
+          "options": [
+            "Phone",
+            "Wallet",
+            "Keys",
+            "Headphones"
+          ],
+          "crowd": [
+            58,
+            32,
+            9,
+            1
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many cups of coffee or tea do you drink a day?",
+          "unit": "cups",
+          "median": 2
+        },
+        {
+          "type": "underdog",
+          "text": "How do you drink water?",
+          "options": [
+            "Filtered",
+            "Tap",
+            "Bottled",
+            "Sparkling"
+          ],
+          "crowd": [
+            41,
+            30,
+            22,
+            7
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How long is your shower?",
+          "options": [
+            "5 to 15 min",
+            "Over 15 min",
+            "Under 5 min"
+          ],
+          "crowd": [
+            67,
+            23,
+            10
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 30,
+  "sourceDate": "2026-11-19",
+  "sourceUrl": "https://headcountgame.com/archive/30",
+  "payload": {
+    "date": "2026-11-19",
+    "party": {
+      "date": "2026-11-19",
+      "number": 30,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Would you rather be too hot or too cold?",
+          "options": [
+            "Too cold",
+            "Too hot"
+          ],
+          "crowd": [
+            74,
+            26
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "You spill a drink right on your crotch in public. You...",
+          "options": [
+            "Dab it and carry on",
+            "Make the joke before anyone else does",
+            "Hold a bag or jacket over it",
+            "Go dry it under a hand dryer"
+          ],
+          "crowd": [
+            34,
+            29,
+            23,
+            14
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many blankets are on your couch?",
+          "unit": "blankets",
+          "median": 2
+        },
+        {
+          "type": "underdog",
+          "text": "Which did you do most recently?",
+          "options": [
+            "Talked to a pet or plant",
+            "Sang in the shower",
+            "Danced alone",
+            "Cried at a movie"
+          ],
+          "crowd": [
+            44,
+            33,
+            15,
+            8
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How do you read books these days?",
+          "options": [
+            "Paper",
+            "I don't",
+            "E-reader",
+            "Audiobook"
+          ],
+          "crowd": [
+            47,
+            29,
+            16,
+            8
+          ]
+        }
+      ]
+    }
+  }
+}

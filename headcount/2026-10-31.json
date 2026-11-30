@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 11,
+  "sourceDate": "2026-10-31",
+  "sourceUrl": "https://headcountgame.com/archive/11",
+  "payload": {
+    "date": "2026-10-31",
+    "party": {
+      "date": "2026-10-31",
+      "number": 11,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Haunted house: fun or no thanks?",
+          "options": [
+            "Fun",
+            "No thanks"
+          ],
+          "crowd": [
+            65,
+            35
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Best Halloween candy?",
+          "options": [
+            "Reese's",
+            "Kit Kat",
+            "Snickers",
+            "M&M's"
+          ],
+          "crowd": [
+            55,
+            24,
+            11,
+            10
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many pieces of Halloween candy could you eat in one sitting?",
+          "unit": "pieces",
+          "median": 12
+        },
+        {
+          "type": "underdog",
+          "text": "Pick a Halloween costume.",
+          "options": [
+            "Vampire",
+            "Ghost",
+            "Witch",
+            "Mummy"
+          ],
+          "crowd": [
+            48,
+            19,
+            18,
+            15
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Halloween night, you're...",
+          "options": [
+            "At a party",
+            "Not doing anything",
+            "Handing out candy",
+            "Trick-or-treating"
+          ],
+          "crowd": [
+            51,
+            24,
+            19,
+            6
+          ]
+        }
+      ]
+    }
+  }
+}

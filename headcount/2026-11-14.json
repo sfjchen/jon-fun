@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 25,
+  "sourceDate": "2026-11-14",
+  "sourceUrl": "https://headcountgame.com/archive/25",
+  "payload": {
+    "date": "2026-11-14",
+    "party": {
+      "date": "2026-11-14",
+      "number": 25,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Do you drink hot drinks on hot days?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "crowd": [
+            68,
+            32
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which city would you fly to tomorrow?",
+          "options": [
+            "Tokyo",
+            "New York",
+            "Rome",
+            "Paris"
+          ],
+          "crowd": [
+            43,
+            21,
+            21,
+            15
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many cushions are on your couch (sofa)?",
+          "unit": "cushions",
+          "median": 4
+        },
+        {
+          "type": "underdog",
+          "text": "Your ideal Friday night?",
+          "options": [
+            "Home with a film",
+            "A friend's place",
+            "A bar (pub)",
+            "Dinner out"
+          ],
+          "crowd": [
+            32,
+            32,
+            20,
+            16
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "You clog the toilet at someone else's home. You...",
+          "options": [
+            "Keep flushing and hope",
+            "Hunt for a plunger",
+            "Leave without a word",
+            "Tell them straight away"
+          ],
+          "crowd": [
+            43,
+            40,
+            12,
+            5
+          ]
+        }
+      ]
+    }
+  }
+}

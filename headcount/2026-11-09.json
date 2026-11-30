@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 20,
+  "sourceDate": "2026-11-09",
+  "sourceUrl": "https://headcountgame.com/archive/20",
+  "payload": {
+    "date": "2026-11-09",
+    "party": {
+      "date": "2026-11-09",
+      "number": 20,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Do you dunk cookies (biscuits) in your drink?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            53,
+            47
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Your go-to hot drink?",
+          "options": [
+            "Hot chocolate",
+            "Coffee",
+            "Tea",
+            "Nothing hot"
+          ],
+          "crowd": [
+            38,
+            35,
+            18,
+            9
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many hours was the longest flight you've taken? (0 if you've never flown)",
+          "unit": "hours",
+          "median": 9
+        },
+        {
+          "type": "underdog",
+          "text": "You're an animal for a day. Which one?",
+          "options": [
+            "A bird",
+            "A dolphin",
+            "A cat",
+            "A dog"
+          ],
+          "crowd": [
+            40,
+            22,
+            19,
+            19
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "A big sports game is on. Where do you watch it?",
+          "options": [
+            "At home",
+            "I don't watch",
+            "At a bar (pub)"
+          ],
+          "crowd": [
+            52,
+            27,
+            21
+          ]
+        }
+      ]
+    }
+  }
+}

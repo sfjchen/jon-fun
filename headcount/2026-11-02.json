@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 13,
+  "sourceDate": "2026-11-02",
+  "sourceUrl": "https://headcountgame.com/archive/13",
+  "payload": {
+    "date": "2026-11-02",
+    "party": {
+      "date": "2026-11-02",
+      "number": 13,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Cybertruck: cool or ugly?",
+          "options": [
+            "Ugly",
+            "Cool"
+          ],
+          "crowd": [
+            91,
+            9
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Best day of the week?",
+          "options": [
+            "Saturday",
+            "Friday",
+            "Thursday",
+            "Sunday"
+          ],
+          "crowd": [
+            51,
+            41,
+            4,
+            4
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many times have you rewatched your favorite show all the way through?",
+          "unit": "times",
+          "median": 4
+        },
+        {
+          "type": "underdog",
+          "text": "Pick a dessert.",
+          "options": [
+            "Ice cream",
+            "Cookies",
+            "Cake",
+            "Pie"
+          ],
+          "crowd": [
+            55,
+            29,
+            11,
+            5
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Favorite kind of french fry?",
+          "options": [
+            "Waffle",
+            "Curly",
+            "Shoestring",
+            "Crinkle-cut"
+          ],
+          "crowd": [
+            37,
+            27,
+            25,
+            11
+          ]
+        }
+      ]
+    }
+  }
+}

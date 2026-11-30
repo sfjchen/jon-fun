@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 10,
+  "sourceDate": "2026-10-30",
+  "sourceUrl": "https://headcountgame.com/archive/10",
+  "payload": {
+    "date": "2026-10-30",
+    "party": {
+      "date": "2026-10-30",
+      "number": 10,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Is 13 too old to trick-or-treat?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "crowd": [
+            86,
+            14
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Running late. What do you skip first?",
+          "options": [
+            "Making the bed",
+            "Breakfast",
+            "Shower",
+            "Hair"
+          ],
+          "crowd": [
+            75,
+            17,
+            7,
+            1
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "Most you would pay for a concert ticket?",
+          "unit": "$",
+          "median": 200
+        },
+        {
+          "type": "underdog",
+          "text": "Where do you sit at the movies?",
+          "options": [
+            "Middle",
+            "Back",
+            "On the aisle",
+            "Front"
+          ],
+          "crowd": [
+            47,
+            47,
+            5,
+            1
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Your shower is...",
+          "options": [
+            "Very hot",
+            "Warm",
+            "Cold"
+          ],
+          "crowd": [
+            56,
+            42,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}

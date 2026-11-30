@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 4,
+  "sourceDate": "2026-10-24",
+  "sourceUrl": "https://headcountgame.com/archive/4",
+  "payload": {
+    "date": "2026-10-24",
+    "party": {
+      "date": "2026-10-24",
+      "number": 4,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Would you rather fight one horse-sized duck or 100 duck-sized horses?",
+          "options": [
+            "100 duck-sized horses",
+            "One horse-sized duck"
+          ],
+          "crowd": [
+            60,
+            40
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Pick one superpower.",
+          "options": [
+            "Teleportation",
+            "Flight",
+            "Mind reading",
+            "Invisibility"
+          ],
+          "crowd": [
+            42,
+            27,
+            18,
+            13
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many pairs of shoes do you own?",
+          "unit": "pairs",
+          "median": 10
+        },
+        {
+          "type": "underdog",
+          "text": "Pick a movie snack.",
+          "options": [
+            "Popcorn",
+            "Candy",
+            "Nothing",
+            "Nachos"
+          ],
+          "crowd": [
+            62,
+            20,
+            11,
+            7
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How do you sleep?",
+          "options": [
+            "On your side",
+            "On your back",
+            "On your stomach"
+          ],
+          "crowd": [
+            62,
+            21,
+            17
+          ]
+        }
+      ]
+    }
+  }
+}

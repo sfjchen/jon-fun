@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 8,
+  "sourceDate": "2026-10-28",
+  "sourceUrl": "https://headcountgame.com/archive/8",
+  "payload": {
+    "date": "2026-10-28",
+    "party": {
+      "date": "2026-10-28",
+      "number": 8,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Is Halloween better than Thanksgiving?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            55,
+            45
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Pick a breakfast.",
+          "options": [
+            "Pancakes",
+            "Eggs",
+            "Cereal",
+            "Nothing"
+          ],
+          "crowd": [
+            39,
+            34,
+            17,
+            10
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many condiments are in your fridge door right now?",
+          "unit": "condiments",
+          "median": 9
+        },
+        {
+          "type": "underdog",
+          "text": "Sock situation right now?",
+          "options": [
+            "None",
+            "Ankle",
+            "Crew",
+            "Knee-high"
+          ],
+          "crowd": [
+            40,
+            34,
+            24,
+            2
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How do you eat a slice of pizza?",
+          "options": [
+            "Flat",
+            "Folded",
+            "Knife and fork",
+            "Crust first"
+          ],
+          "crowd": [
+            52,
+            46,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  }
+}

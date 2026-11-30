@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 31,
+  "sourceDate": "2026-11-20",
+  "sourceUrl": "https://headcountgame.com/archive/31",
+  "payload": {
+    "date": "2026-11-20",
+    "party": {
+      "date": "2026-11-20",
+      "number": 31,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Someone gets your name wrong. Do you typically correct them?",
+          "options": [
+            "Correct them",
+            "Let it go"
+          ],
+          "crowd": [
+            53,
+            47
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Where would you rather live?",
+          "options": [
+            "Suburbs",
+            "Big city",
+            "Small town",
+            "Middle of nowhere"
+          ],
+          "crowd": [
+            38,
+            36,
+            19,
+            7
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many times a day do you open the fridge?",
+          "unit": "times",
+          "median": 6
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to candle scent?",
+          "options": [
+            "Vanilla",
+            "Fresh linen",
+            "Pine",
+            "Citrus"
+          ],
+          "crowd": [
+            54,
+            18,
+            16,
+            12
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Where do you sit in a meeting or class?",
+          "options": [
+            "Middle",
+            "Back",
+            "Front"
+          ],
+          "crowd": [
+            46,
+            40,
+            14
+          ]
+        }
+      ]
+    }
+  }
+}

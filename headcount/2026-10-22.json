@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 2,
+  "sourceDate": "2026-10-22",
+  "sourceUrl": "https://headcountgame.com/archive/2",
+  "payload": {
+    "date": "2026-10-22",
+    "party": {
+      "date": "2026-10-22",
+      "number": 2,
+      "questions": [
+        {
+          "type": "split",
+          "text": "When do you shower?",
+          "options": [
+            "Night",
+            "Morning"
+          ],
+          "crowd": [
+            54,
+            46
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Pick a pizza topping.",
+          "options": [
+            "Pepperoni",
+            "Plain cheese",
+            "Mushrooms",
+            "Pineapple"
+          ],
+          "crowd": [
+            46,
+            25,
+            17,
+            12
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many unread texts do you have right now?",
+          "unit": "texts",
+          "median": 3
+        },
+        {
+          "type": "underdog",
+          "text": "Fries go with...",
+          "options": [
+            "Ketchup",
+            "Nothing",
+            "Ranch",
+            "Mustard"
+          ],
+          "crowd": [
+            50,
+            25,
+            21,
+            4
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Where do you eat dinner most nights?",
+          "options": [
+            "Couch",
+            "Table",
+            "Bed",
+            "Standing up"
+          ],
+          "crowd": [
+            46,
+            33,
+            13,
+            8
+          ]
+        }
+      ]
+    }
+  }
+}

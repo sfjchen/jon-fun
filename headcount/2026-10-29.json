@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 9,
+  "sourceDate": "2026-10-29",
+  "sourceUrl": "https://headcountgame.com/archive/9",
+  "payload": {
+    "date": "2026-10-29",
+    "party": {
+      "date": "2026-10-29",
+      "number": 9,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Do you hand out candy on Halloween?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            55,
+            45
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Free lifetime supply of one thing.",
+          "options": [
+            "Gas",
+            "Coffee",
+            "Tacos",
+            "Ice cream"
+          ],
+          "crowd": [
+            74,
+            9,
+            9,
+            8
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many people's phone numbers do you know by heart?",
+          "unit": "numbers",
+          "median": 3
+        },
+        {
+          "type": "underdog",
+          "text": "Pick a pet.",
+          "options": [
+            "Dog",
+            "Cat",
+            "Lizard",
+            "Fish"
+          ],
+          "crowd": [
+            48,
+            48,
+            4,
+            0
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How do you fall asleep?",
+          "options": [
+            "Silence",
+            "White noise",
+            "TV on",
+            "Music or a podcast"
+          ],
+          "crowd": [
+            46,
+            23,
+            17,
+            14
+          ]
+        }
+      ]
+    }
+  }
+}
