@@ -232,7 +232,7 @@ For each game above that has its loader and server check and no `src/app/games/<
 3. ~~Worldle~~ - checked against worldle.teuteuf.fr's own bundle on 2026-11-29 (62,001 country pairs and 200,000 random points, 0 mismatches). Fixed: share text (number, DD.MM.YYYY date, best %, arrows) and miles (km x 0.621371). Owed: the streak line of the share text.
 4. ~~Travle~~ - checked against travle.earth's own bundle (1,030 random games, 9,820 guesses, 0 mismatches). Fixed: 4 marks (✅ 🟩 🟧 🟥), guess limit table, route search, island guesses, share text, `avoid` routes. The daily capture stores a route's `avoid` list.
 5. ~~Daily Roll, Plain, Perceptle and Poople~~ - done on 2026-11-29: each has a real captured edition and a test naming its publisher source, and the publishers' own functions were run in node against ours on random inputs with 0 mismatches (Daily Roll's matching, clock, stall, Whiteout, rarity and height, Plain's tiers, Perceptle's stimuli, errors and curve, Poople's day, start word, par and ladder rules). Plain's points curve runs on the publisher's server, so it is checked against 392 printed chips instead.
-6. `e2e/daily-games.spec.ts` "Orbs plays the publisher edition" fails since 65d38f8 (Orbs rounds laid out like the original): the written-clue box is now "Clue 1", not "Answer". Update the test to the new layout and scores.
+6. ~~Orbs browser test~~ - follows the 65d38f8 layout (clue boxes, Show answers then Reveal) since 2026-11-29.
 
 ### Cycle log
 

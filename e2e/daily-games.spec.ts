@@ -66,8 +66,8 @@ test('Orbs plays the publisher edition, posts its attempts and restores its resu
     await page.getByRole('link', { name: title }).click()
   }
   const tap = (name: string) => page.getByRole('button', { name, exact: true }).click()
-  const type = async (answer: string) => {
-    await page.getByRole('textbox', { name: 'Answer' }).fill(answer)
+  const type = async (answer: string, name = 'Answer') => {
+    await page.getByRole('textbox', { name }).fill(answer)
     await page.getByRole('button', { name: 'Submit', exact: true }).click()
   }
   await page.goto('/games/orbs')
@@ -84,11 +84,12 @@ test('Orbs plays the publisher edition, posts its attempts and restores its resu
   await tap('Ice')
   await tap('Solid')
   await open(/Written clue/)
-  await type('Bogota')
+  await type('Bogota', 'Clue 1')
   await open(/Word list/)
   await type('plum')
   await type('pear')
-  await page.getByRole('button', { name: 'End round' }).click()
+  await page.getByRole('button', { name: 'Show answers' }).click()
+  await page.getByRole('button', { name: 'Reveal', exact: true }).click()
   await page.getByRole('link', { name: /All four puzzles/ }).click()
   await expect(page.getByTestId('orbs-result')).toHaveText('5/12 orbs')
   await expect(page.getByText('Saved to your daily scores')).toBeVisible()
