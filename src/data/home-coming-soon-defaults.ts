@@ -7,14 +7,22 @@ export type HomeComingSoonCopy = {
 
 export const HOME_COMING_SOON_DEFAULTS: HomeComingSoonCopy = {
   headline: 'Coming Soon',
-  intro: "We're working hard to bring you these exciting new features:",
+  intro: 'Planned',
   bullets: [
-    'Notes: meeting shorthand with ? AI lookups in a side panel',
+    'Notes: meeting shorthand w/ AI lookups in a side panel, plus live transcription that tells speakers apart',
     'Quip Clash: answer prompts head-to-head and vote for the funnier one',
     'Fib It: bluff-the-truth trivia where your fake answers fool friends',
     'Enough About You: bluff about each other, then spot the truth in the final round',
     'Mental Obstacle Course: 6-round brain benchmark with a radar chart',
     '5 Can Sorting: swap cans and deduce the hidden order',
     'Small, repeatable local-first drills: typing speed, Zetamac-style arithmetic, and logic puzzles',
+    'AI Language Tutor: practice conversations that adapt to your level and drill your weak spots',
+    'AI Singing Coach: sing along and get pitch and timing feedback',
+    'Photo Puzzle: turn your own photos into a collage jigsaw to solve with friends',
+    'Swipe Keyboard: swipe typing with text prediction that learns how you write',
+    'Docs Co-writer: Chrome extension that drafts and edits alongside you in Google Docs',
+    'Personal RAG: ask questions across your own notes, files and reading',
+    'Earnings Call Digest: summaries and Q&A over company earnings calls',
+    'Strategy Bot: a turn-based strategy AI trained on replays',
   ],
 }
