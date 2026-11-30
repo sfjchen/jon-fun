@@ -226,7 +226,7 @@ For each game above that has its loader and server check and no `src/app/games/<
 
 ### Claude's jobs
 
-1. A browser test in the style of `e2e/daily-games.spec.ts` for Daily Roll and Perceptle, and for Worldle, Travle and MapTap. In progress since 2026-11-29 18:05 in cycle 1129c's managing session (worktree `~/dev/jon-fun-cl-1129c`).
+1. ~~Browser tests~~ - done 2026-11-29 in `e2e/daily-games.spec.ts`: Worldle, Travle, MapTap, Daily Roll and Perceptle each play the captured 2026-11-29 edition served as today, check restore on reload and the posted score and moves. Perceptle plays Count and Split in the browser and seeds the 3 middle errors.
 2. Before registering a game, check its scoring against the publisher's own script. Register only games that pass (1129x's MapTap total and 1129b's Perceptle seeding were wrong until checked).
 3. ~~Worldle~~ - checked against worldle.teuteuf.fr's own bundle on 2026-11-29 (62,001 country pairs and 200,000 random points, 0 mismatches). Fixed: share text (number, DD.MM.YYYY date, best %, arrows) and miles (km x 0.621371). Owed: the streak line of the share text.
 4. ~~Travle~~ - checked against travle.earth's own bundle (1,030 random games, 9,820 guesses, 0 mismatches). Fixed: 4 marks (✅ 🟩 🟧 🟥), guess limit table, route search, island guesses, share text, `avoid` routes. The daily capture stores a route's `avoid` list.

@@ -433,3 +433,117 @@ test('an open game follows a run played on another device without a reload', asy
   await page.clock.fastForward(16000)
   await expect(page.getByTestId('chainle-result')).toHaveText('4,000/5,000')
 })
+
+/** Serves the publisher edition captured for `day` as today's puzzle, so the test never depends on today's capture. */
+async function serveEdition(page: Page, game: string, day: string) {
+  const res = await page.request.get(`/api/daily/${game}?d=${day}`)
+  expect(res.ok()).toBe(true)
+  const { puzzle } = await res.json()
+  await page.route(`**/api/daily/${game}?**`, (route) =>
+    route.fulfill({ json: { day: today, sourceDate: day, puzzle } }),
+  )
+  return puzzle
+}
+
+test('Worldle restores a wrong guess, then solves and posts its guesses', async ({ page }) => {
+  const rows = await scoreMock(page)
+  await serveEdition(page, 'worldle', '2026-11-29')
+  const guess = async (name: string) => {
+    await page.getByRole('combobox', { name: 'Guess a country or territory' }).fill(name)
+    await page.getByRole('button', { name: 'Guess', exact: true }).click()
+  }
+  await page.goto('/games/worldle')
+  await guess('France')
+  await page.reload()
+  await expect(page.getByRole('list', { name: 'Guesses' })).toContainText('France')
+  await guess('Malaysia')
+  await expect(page.getByTestId('worldle-result')).toHaveText('2/6')
+  await expect
+    .poll(() => rows.find((r) => r.game === 'worldle'))
+    .toMatchObject({ score: 5, stats: { moves: ['FR', 'MY'], solved: true } })
+})
+
+test('Travle marks a detour and posts the finished route', async ({ page }) => {
+  const rows = await scoreMock(page)
+  await serveEdition(page, 'travle', '2026-11-29')
+  const route = ['Brazil', 'Colombia', 'Panama', 'Costa Rica', 'Nicaragua', 'Honduras', 'Guatemala']
+  await page.goto('/games/travle')
+  for (const name of route) {
+    await page.getByRole('combobox', { name: 'Guess an intermediate country' }).fill(name)
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('list', { name: 'Guesses' })).toContainText(name)
+  }
+  await expect(page.getByTestId('travle-result')).toBeVisible()
+  await expect
+    .poll(() => rows.find((r) => r.game === 'travle'))
+    .toMatchObject({ score: 5, stats: { moves: ['BRA', 'COL', 'PAN', 'CRI', 'NIC', 'HND', 'GTM'], solved: true } })
+})
+
+test('MapTap scores 5 taps with the server floor and posts the weighted total', async ({ page }) => {
+  const rows = await scoreMock(page)
+  await serveEdition(page, 'maptap', '2026-11-29')
+  await page.route('**/api/daily/maptap/floor?**', (route) => route.fulfill({ json: { floor: 0 } }))
+  await page.goto('/games/maptap')
+  const map = page.locator('.anthro-map')
+  for (let i = 0; i < 5; i++) {
+    await map.click({ position: { x: 60 + i * 40, y: 120 } })
+    await page.getByRole('button', { name: 'Confirm tap', exact: true }).click()
+    await page.getByRole('button', { name: i < 4 ? 'Next location' : 'See result', exact: true }).click()
+  }
+  const total = Number((await page.getByTestId('maptap-result').innerText()).split('/')[0])
+  await expect.poll(() => rows.find((r) => r.game === 'maptap')).toMatchObject({ score: total })
+  expect(rows.find((r) => r.game === 'maptap')!.stats.moves).toHaveLength(5)
+})
+
+test('Daily Roll takes answers, rejects a miss, keeps its run on reload and posts when time runs out', async ({
+  page,
+}) => {
+  const rows = await scoreMock(page)
+  await page.clock.install()
+  await serveEdition(page, 'daily-roll', '2026-11-29')
+  const answer = async (text: string) => {
+    await page.getByPlaceholder(/press Enter/).fill(text)
+    await page.keyboard.press('Enter')
+  }
+  await page.goto('/games/daily-roll')
+  await page.getByRole('button', { name: 'Start roll', exact: true }).click()
+  await answer('Mountain')
+  await answer('zzzz')
+  await expect(page.getByText('Not on the list — try another.')).toBeVisible()
+  await page.reload()
+  await answer('Valley')
+  await page.clock.fastForward('01:00')
+  const score = Number((await page.getByTestId('daily-roll-result').innerText()).replace(/\D/g, ''))
+  await expect.poll(() => rows.find((r) => r.game === 'daily-roll')?.score).toBe(score)
+  expect(score).toBeGreaterThan(0)
+  expect(rows.find((r) => r.game === 'daily-roll')!.stats.moves).toMatchObject([
+    { guess: 'Mountain' },
+    { guess: 'Valley' },
+  ])
+})
+
+test('Perceptle plays Count, restores it, and posts all 5 errors after the last test', async ({ page }) => {
+  const rows = await scoreMock(page)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await serveEdition(page, 'perceptle', '2026-11-29')
+  await page.goto('/games/perceptle')
+  await page.getByRole('button', { name: /^Begin / }).click()
+  await page.getByPlaceholder('Dot count').fill('20')
+  await page.getByRole('button', { name: 'Submit', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Next test', exact: true })).toBeVisible()
+  const key = `perceptle:v1:${today}:${today}`
+  const [count] = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), key)
+  await page.evaluate(([k, c]) => localStorage.setItem(k as string, JSON.stringify([c, 40, 5, 30])), [key, count])
+  await page.reload()
+  await page.getByRole('button', { name: /^Begin / }).click()
+  const box = (await page.locator('canvas').boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.down()
+  await page.mouse.up()
+  await page.getByRole('button', { name: 'See grade', exact: true }).click()
+  const score = Number((await page.getByTestId('perceptle-result').innerText()).match(/\d+/)![0])
+  await expect.poll(() => rows.find((r) => r.game === 'perceptle')?.score).toBe(score)
+  const moves = rows.find((r) => r.game === 'perceptle')!.stats.moves as number[]
+  expect(moves.slice(0, 4)).toEqual([count, 40, 5, 30])
+  expect(moves).toHaveLength(5)
+})
