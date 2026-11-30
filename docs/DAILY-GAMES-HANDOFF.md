@@ -223,7 +223,7 @@ For each game above that has its loader and server check and no `src/app/games/<
 1. ~~Poople player~~ - done in 1129c.
 2. ~~A map for Travle~~ - done in 1129c (outlines from `data/maptap/regions.json`).
 3. ~~The original's look~~ - done in 1129c for Fermi, Daily Roll and Perceptle. Was: the original's look for Fermi (calculator, scratch pad, crowd histogram and percentile), then Daily Roll, then Perceptle: read the publisher's page and styles and match layout, colours and motion in `play.tsx` only, with no change to scoring.
-4. Worldle bonus rounds in `src/app/games/worldle/play.tsx`, from `bonus` in the edition and sending `{ guesses, bonus }` moves as `src/lib/daily/verify.ts` expects (data job 11 is on main).
+4. ~~Worldle bonus rounds~~ - done in 1129e (`src/app/games/worldle/bonus.tsx`): all 12 rounds open after the main game and feed the share text. They stay on the device, since the day's first result is already saved. Editions captured before 2026-11-30 have no `bonus`, so the rounds show from the next capture on.
 
 ### Claude's jobs
 
@@ -248,3 +248,4 @@ For each game above that has its loader and server check and no `src/app/games/<
 - Still owed on these 2: neither has a browser test, and neither has the original's look.
 - 1129c (2026-11-29 18:00, 22 min, all on Antigravity since Codex's limit was hit; 22% of the 5-hour window and 5% of the week): data jobs 9 (Headcount past days) and 11 (Worldle bonus rounds, dropped in review, see the job), then player jobs 1 to 3. Poople is on the Beta shelf (12 games) at `/games/poople` in place of its framed original, ranked by fewest steps. Travle has a map, and Fermi, Daily Roll and Perceptle have the originals' look. The data worker reported Plain still blocked: `playplain.app/api/puzzle/today` gives the day's prompts without estimate answers or target candidates, and rounds are graded by `POST /api/round/submit`. Claude added browser tests for Worldle, Travle, MapTap, Daily Roll, Perceptle and Poople.
 - 1129d (2026-11-29 18:40, 11 min, all on Antigravity; 12% of the 5-hour window and 3% of the week): data job 11 rebuilt, merged after Claude's fixes above. The player stage found nothing on main to build, since job 11 was not merged yet.
+- 1129e (2026-11-29 19:03, 7 min, all on Antigravity; 9% of the 5-hour window and 2% of the week): player job 4. Review fixes by Claude: the player re-sent the day's result on every bonus answer (dropped, the first result ranks), and the language phrase stage showed both answers before the pick stage was over. The Worldle browser test plays a flag round. Every worker job is now done or blocked, so the chained cycles stop here.
