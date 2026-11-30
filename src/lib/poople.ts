@@ -1,6 +1,9 @@
 /**
  * Replays Poople four-letter word ladders from the daily starting word to "poop",
  * validating single-letter steps against the edition's dictionary and computing steps over par.
+ * Checked against the bundle of poople.io (index-*.js): ff (one letter apart), v0 (a guess counts when it is in the
+ * word list xE, has 4 letters and is 1 letter from the last word), the win at "poop", par jt(start word) from xE,
+ * Zt/Wl (day number and start word), and the share text built in p0.
  */
 
 import type { PoopleEdition } from './publisher-editions/formats'
@@ -43,6 +46,8 @@ export function replayPoople(edition: PoopleEdition, rawPath: readonly string[])
   for (let i = 1; i < path.length; i++) {
     const prev = path[i - 1]!
     const cur = path[i]!
+    // The game ends at the first "poop", so nothing can follow it.
+    if (prev === POOPLE_TARGET) return 'Poople path continues after poop'
     if (!/^[a-z]{4}$/.test(cur) || !dict.has(cur)) return `"${cur}" is not in the Poople word list`
     if (!poopleIsOneLetterDiff(prev, cur)) return 'Each Poople step must change exactly one letter'
   }
@@ -51,11 +56,8 @@ export function replayPoople(edition: PoopleEdition, rawPath: readonly string[])
   return { steps, overPar: steps - edition.par, path }
 }
 
-/** Formats the share summary for a completed Poople sheet. */
-export function poopleShareText(
-  puzzle: { date: string; editionId: number | string; startWord: string; par: number },
-  replay: PoopleReplay,
-): string {
-  const delta = replay.overPar === 0 ? 'par' : replay.overPar > 0 ? `+${replay.overPar}` : String(replay.overPar)
-  return `Poople #${puzzle.editionId} · ${puzzle.date}\n${puzzle.startWord.toUpperCase()} → POOP in ${replay.steps} (${delta})\nsfjc.dev/games/poople`
+/** Formats the share summary as the publisher does: steps over par, then a brown square for each letter that matches poop. */
+export function poopleShareText(puzzle: { editionId: number | string; par: number }, replay: PoopleReplay): string {
+  const grid = replay.path.map((w) => [...w].map((c, i) => (c === POOPLE_TARGET[i] ? '🟫' : '⬜')).join(''))
+  return `Poople #${puzzle.editionId} ${replay.steps}/${puzzle.par}\n${grid.join('\n')}\n\nsfjc.dev/games/poople`
 }

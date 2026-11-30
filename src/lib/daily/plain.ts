@@ -21,7 +21,7 @@ export async function plainForDay(day: string) {
     date: edition.sourceDate,
     editionId: edition.editionId,
     ...parsed,
-    parsedRounds: parsed.rounds.map((r, i) => parsePlainRound(r, i)),
+    parsedRounds: parsed.rounds.map((r, i) => parsePlainRound(r, i, edition.sourceDate)),
   }
 }
 

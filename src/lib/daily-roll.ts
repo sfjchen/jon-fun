@@ -1,6 +1,8 @@
 /**
  * Replays Daily Roll timed runs, answer matching, momentum/streak multipliers,
  * Whiteout completion bonuses and live or estimated rarity tiers.
+ * Each rule below was checked against the inline script of playdailyroll.com (functions norm, lev, match, matchOne,
+ * matchNumber, submit, the loop's momentum drain, pct, freq, isRareName, diam, fmtHeight, sizeLabel and the share text).
  */
 
 import type { DailyRollCategory, DailyRollEdition } from './publisher-editions/formats'
@@ -15,6 +17,47 @@ export const DAILY_ROLL_WHITEOUT_BONUS_PER_S = 10
 export const DAILY_ROLL_RARITY_MIN_PLAYERS = 10
 export const DAILY_ROLL_GOLD_MIN_PLAYERS = 50
 export const DAILY_ROLL_RUN_PREFIX = 'daily-roll:v1'
+// The snowball's growth: x1.2 an answer from 0.05 m, reaching the Moon (3,474,000 m) at about 99 answers on a
+// 195-answer list. Shorter lists grow faster and longer ones slower, unless the category sets its own moonAt.
+const GROWTH_REF_POOL = 195
+const GROWTH_RATE = 1.2
+const GROWTH_START_M = 0.05
+const GROWTH_MOON_AT = Math.log(3474000 / GROWTH_START_M) / Math.log(GROWTH_RATE)
+
+// The scale objects the snowball passes, in the publisher's order: name, article and the size ("s") in meters.
+const SCALE_OBJECTS: ReadonlyArray<readonly [string, string, number]> = [
+  ['baseball', 'a', 0.074],
+  ['basketball', 'a', 0.24],
+  ['snow boot', 'a', 0.35],
+  ['house cat', 'a', 0.46],
+  ['traffic cone', 'a', 0.71],
+  ['fire hydrant', 'a', 0.85],
+  ['golden retriever', 'a', 1.1],
+  ['person', 'a', 1.75],
+  ['grizzly bear', 'a', 2.5],
+  ['basketball hoop', 'a', 3.05],
+  ['car', 'a', 4.6],
+  ['house', 'a', 8.5],
+  ['T. rex', 'a', 12.3],
+  ['blue whale', 'a', 30],
+  ['apartment building', 'an', 45],
+  ['Statue of Liberty', 'the', 93],
+  ['Great Pyramid', 'the', 139],
+  ['Eiffel Tower', 'the', 330],
+  ['Empire State Building', 'the', 443],
+  ['Burj Khalifa', 'the', 828],
+  ['Mount Fuji', '', 3776],
+  ['Mount Everest', '', 8849],
+  ['Manhattan', '', 21600],
+  ['Lake Erie', '', 388000],
+  ['Hawaii', '', 566328],
+  ['France', '', 1103862],
+  ['Moon', 'the', 3474000],
+  ['continental US', 'the', 4500000],
+  ['Earth', '', 12742000],
+  ['Jupiter', '', 139820000],
+  ['Sun', 'the', 1392700000],
+]
 
 export type DailyRollMove = {
   guess: string
@@ -296,9 +339,13 @@ export function isDailyRollRare(category: DailyRollCategory, name: string, rarit
   return dailyRollAnswerPct(category, name, rarity) <= threshold
 }
 
-/** Returns the single untied rarest answer named on the day when enough players exist. */
-export function dailyRollRarestOfDay(names: readonly string[], rarity?: DailyRollRarity | null): string | null {
-  if (!rarity || rarity.players < DAILY_ROLL_RARITY_MIN_PLAYERS) return null
+/** Returns the single untied rarest answer named on the day when enough players exist; none for numeric lists. */
+export function dailyRollRarestOfDay(
+  names: readonly string[],
+  rarity?: DailyRollRarity | null,
+  numeric = false,
+): string | null {
+  if (numeric || !rarity || rarity.players < DAILY_ROLL_RARITY_MIN_PLAYERS) return null
   const pool = names.filter((n) => (rarity.counts[n] ?? 0) > 0)
   if (pool.length === 0) return null
   const lo = Math.min(...pool.map((n) => rarity.counts[n]!))
@@ -306,15 +353,43 @@ export function dailyRollRarestOfDay(names: readonly string[], rarity?: DailyRol
   return top.length === 1 ? top[0]! : null
 }
 
-/** Formats the share summary for a completed Daily Roll run. */
+/** Returns the snowball's height text ("6.1 ft") and its "taller than ..." phrase after n answers. */
+export function dailyRollSnowball(category: DailyRollCategory, n: number): { height: string; tall: string } {
+  const pool = category.numeric ? Infinity : (category.answers?.length ?? 0)
+  const moonAt =
+    category.moonAt ||
+    (pool === Infinity ? GROWTH_MOON_AT : Math.min(pool * 0.9, GROWTH_MOON_AT * Math.pow(pool / GROWTH_REF_POOL, 0.6)))
+  const meters = GROWTH_START_M * Math.pow(GROWTH_RATE, (n * GROWTH_MOON_AT) / moonAt)
+  const ft = meters * 3.28084
+  const height =
+    ft < 1
+      ? `${Math.max(1, Math.round(ft * 12))} in`
+      : ft < 10
+        ? `${ft.toFixed(1)} ft`
+        : ft < 52800
+          ? `${Math.round(ft).toLocaleString('en-US')} ft`
+          : `${Math.round(ft / 5280).toLocaleString('en-US')} miles`
+  const passed = SCALE_OBJECTS.filter(([, , size]) => meters > size).pop()
+  return {
+    height,
+    tall: passed ? `taller than ${passed[1] ? passed[1] + ' ' : ''}${passed[0]}` : 'about the size of a marble',
+  }
+}
+
+/**
+ * Formats the share summary for a completed Daily Roll run, with the snowball height and the rare-pick lines.
+ * The "first to find" line needs the count before the player's own run, which the browser does not keep, so it is left out.
+ */
 export function dailyRollShareText(
   puzzle: { date: string; editionId: number | string; category: DailyRollCategory },
   replay: DailyRollReplay,
+  rarity?: DailyRollRarity | null,
 ): string {
+  const cat = puzzle.category
   // The publisher counts against the list only when it is closed: an open or numeric category shows no total or bar.
-  const pool = puzzle.category.numeric || puzzle.category.open ? 0 : (puzzle.category.answers?.length ?? 0)
+  const pool = cat.numeric || cat.open ? 0 : (cat.answers?.length ?? 0)
   const lines = [
-    `Daily Roll #${puzzle.editionId} · ${puzzle.category.short ?? puzzle.category.name}`,
+    `Daily Roll #${puzzle.editionId} · ${cat.short ?? cat.name}`,
     `❄️ ${replay.n}${pool ? `/${pool}` : ''} named · ${replay.score.toLocaleString('en-US')} pts`,
   ]
   if (pool > 0) {
@@ -323,6 +398,21 @@ export function dailyRollShareText(
   }
   if (replay.whiteoutBonus > 0) {
     lines.push(`🌨️ WHITEOUT · every answer, +${replay.whiteoutBonus.toLocaleString('en-US')} time bonus`)
+  }
+  const snow = dailyRollSnowball(cat, replay.n)
+  lines.push(`⛄ ${snow.height} tall (${snow.tall})`)
+  // A name's share of players: live counts from 3 players, otherwise the category's estimate.
+  const freq = (name: string) =>
+    rarity && rarity.players >= 3 ? (rarity.counts[name] || 0) / rarity.players : dailyRollAnswerPct(cat, name) / 100
+  let rare = ''
+  for (const name of replay.foundNames) if (!rare || freq(name) < freq(rare)) rare = name
+  const rareCount = replay.foundNames.filter((name) => isDailyRollRare(cat, name, rarity)).length
+  if (rare && rarity && rarity.players >= DAILY_ROLL_RARITY_MIN_PLAYERS) {
+    const rp = dailyRollAnswerPct(cat, rare, rarity)
+    const count = rareCount > 1 ? `${rareCount} rare picks · ` : ''
+    lines.push(`✨ ${count}Rarest Flake: named by ${rp < 1 ? 'under 1%' : rp + '%'} of players`)
+  } else if (rareCount) {
+    lines.push(`✨ ${rareCount} rare ${rareCount === 1 ? 'pick' : 'picks'}`)
   }
   lines.push(`${puzzle.date} · sfjc.dev/games/daily-roll`)
   return lines.join('\n')

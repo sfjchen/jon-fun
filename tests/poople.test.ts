@@ -7,6 +7,7 @@ import { poopleForDay } from '../src/lib/daily/poople'
 import { poopleVerifier } from '../src/lib/daily/verify'
 import { poopleEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import synthetic from './fixtures/publisher/poople-synthetic.json'
+import real from './fixtures/publisher/poople-2026-11-29.json'
 
 const puzzle = poopleEdition.parse(synthetic.payload)
 
@@ -50,8 +51,45 @@ test('Poople helpers format storage keys and share text', () => {
   assert.equal(typeof replay, 'object')
   if (typeof replay !== 'string') {
     assert.equal(
-      poopleShareText({ date: synthetic.sourceDate, editionId: synthetic.editionId, ...puzzle }, replay),
-      'Poople #472 · 2000-01-01\nBARN → POOP in 4 (par)\nsfjc.dev/games/poople',
+      poopleShareText({ editionId: synthetic.editionId, ...puzzle }, replay),
+      'Poople #472 4/4\n⬜⬜⬜⬜\n⬜🟫⬜⬜\n⬜🟫🟫⬜\n⬜🟫🟫🟫\n🟫🟫🟫🟫\n\nsfjc.dev/games/poople',
     )
   }
+})
+
+test('Poople replays a real captured sheet (#472, 2026-11-29) against the publisher word list', () => {
+  // Checked against the bundle of https://poople.io/ (index-*.js): the day number Zt() is 472 on 2026-11-29 and
+  // Wl() returns row 472 of its start-word table, "furl" (not row 471, "trek"); par jt("furl") is 5 in its word list.
+  const sheet = poopleEdition.parse(real.payload)
+  assert.equal(real.editionId, 472)
+  assert.equal(sheet.startWord, 'furl')
+  assert.equal(sheet.par, 5)
+  assert.equal(sheet.dictionary.length, 2398)
+  // The par is the shortest ladder to poop through the list: breadth-first search from poop.
+  const dist = new Map([['poop', 0]])
+  for (const queue = ['poop']; queue.length;) {
+    const word = queue.shift()!
+    for (const next of sheet.dictionary) {
+      if (!dist.has(next) && poopleIsOneLetterDiff(word, next)) {
+        dist.set(next, dist.get(word)! + 1)
+        queue.push(next)
+      }
+    }
+  }
+  assert.equal(dist.get('furl'), sheet.par)
+  // Walk a shortest ladder down the distances.
+  const path = ['furl']
+  while (path.at(-1) !== 'poop') {
+    const here = path.at(-1)!
+    path.push(sheet.dictionary.find((w) => poopleIsOneLetterDiff(here, w) && dist.get(w) === dist.get(here)! - 1)!)
+  }
+  const par = replayPoople(sheet, path)
+  assert.deepEqual(typeof par === 'string' ? par : [par.steps, par.overPar], [5, 0])
+  // The game ends at the first poop, so a ladder cannot pass through it.
+  assert.match(String(replayPoople(sheet, [...path, 'boop', 'poop'])), /after poop/)
+  assert.match(String(replayPoople(sheet, ['trek', ...path.slice(1)])), /starting word/)
+  assert.equal(
+    poopleShareText({ editionId: real.editionId, par: sheet.par }, par as Exclude<typeof par, string>).split('\n')[0],
+    'Poople #472 5/5',
+  )
 })

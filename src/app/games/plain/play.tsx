@@ -113,7 +113,7 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
   const [altitudes, setAltitudes] = useState<number[]>(() =>
     restoreMoves(key).map((g, i) => {
       const r = puzzle.parsedRounds[i]!
-      const res = scorePlainRound(r.target, resolveGuessValue(r, g), { golden: r.golden, yearMode: r.yearMode })
+      const res = scorePlainRound(r.target, resolveGuessValue(r, g), { golden: r.golden, yearMode: r.yearMode, k: r.k })
       return plainRoundAltitude(res.points)
     }),
   )
@@ -131,7 +131,11 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
       setAltitudes(
         next.map((g, i) => {
           const r = puzzle.parsedRounds[i]!
-          const res = scorePlainRound(r.target, resolveGuessValue(r, g), { golden: r.golden, yearMode: r.yearMode })
+          const res = scorePlainRound(r.target, resolveGuessValue(r, g), {
+            golden: r.golden,
+            yearMode: r.yearMode,
+            k: r.k,
+          })
           return plainRoundAltitude(res.points)
         }),
       )
@@ -158,7 +162,7 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
 
   const roundScores: PlainRoundScore[] = moves.map((g, i) => {
     const r = puzzle.parsedRounds[i]!
-    return scorePlainRound(r.target, resolveGuessValue(r, g), { golden: r.golden, yearMode: r.yearMode })
+    return scorePlainRound(r.target, resolveGuessValue(r, g), { golden: r.golden, yearMode: r.yearMode, k: r.k })
   })
   const runningScore = roundScores.reduce((sum, r) => sum + r.points, 0)
   const totalAltitude = altitudes.reduce((sum, a) => sum + a, 0)
@@ -181,9 +185,10 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
     const res = scorePlainRound(activeRound.target, val, {
       golden: activeRound.golden,
       yearMode: activeRound.yearMode,
+      k: activeRound.k,
     })
     const nextMoves = [...moves, guess]
-    const nextAltitudes = [...altitudes, plainRoundAltitude(res.points, elapsedS)]
+    const nextAltitudes = [...altitudes, plainRoundAltitude(res.points, elapsedS, guess === null)]
 
     if (nextMoves.length === PLAIN_ROUNDS) {
       const replayed = replayPlain(puzzle, nextMoves)

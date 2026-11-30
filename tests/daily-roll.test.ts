@@ -8,6 +8,7 @@ import {
   dailyRollRarestOfDay,
   dailyRollRunKey,
   dailyRollShareText,
+  dailyRollSnowball,
   isDailyRollRare,
   matchDailyRollGuess,
   normalizeDailyRoll,
@@ -17,6 +18,7 @@ import { dailyRollForDay } from '../src/lib/daily/daily-roll'
 import { VERIFIERS } from '../src/lib/daily/verify'
 import { dailyRollEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import synthetic from './fixtures/publisher/daily-roll-synthetic.json'
+import real from './fixtures/publisher/daily-roll-2026-11-29.json'
 
 const puzzle = dailyRollEdition.parse(synthetic.payload)
 
@@ -141,7 +143,60 @@ test('Daily Roll helpers format storage keys and share text', () => {
         { date: synthetic.sourceDate, editionId: synthetic.editionId, category: puzzle.category },
         replay,
       ),
-      `Daily Roll #99 · Planets\n❄️ 6/6 named · 470 pts\n🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦\n🌨️ WHITEOUT · every answer, +380 time bonus\n2000-01-01 · sfjc.dev/games/daily-roll`,
+      `Daily Roll #99 · Planets\n❄️ 6/6 named · 470 pts\n🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦\n🌨️ WHITEOUT · every answer, +380 time bonus\n⛄ 16,051 miles tall (taller than Earth)\n✨ 1 rare pick\n2000-01-01 · sfjc.dev/games/daily-roll`,
+    )
+    // With live counts the publisher names the rarest answer and its share of players.
+    const live = { players: 20, counts: { Earth: 18, Mercury: 1, Saturn: 2 } }
+    assert.match(
+      dailyRollShareText(
+        { date: synthetic.sourceDate, editionId: synthetic.editionId, category: puzzle.category },
+        replay,
+        live,
+      ),
+      /✨ 5 rare picks · Rarest Flake: named by under 1% of players\n2000-01-01/,
     )
   }
+})
+
+test('Daily Roll replays a real captured sheet (#35, 2026-11-29) as the publisher script does', () => {
+  // Checked against the inline script of https://playdailyroll.com/ (match/matchOne, submit, the loop's momentum
+  // drain, diam/fmtHeight/sizeLabel). The expected numbers come from running that script's own functions in node
+  // vm on these moves, 16 answers with typos, a plural, "the", a 13.5 s stall and a 6.2 s stall.
+  const sheet = dailyRollEdition.parse(real.payload)
+  const moves = [
+    ['mountains', 1.2],
+    ['Valley', 0.8],
+    ['the lake', 2],
+    ['ocean', 1],
+    ['Canyon', 1],
+    ['island', 1.5],
+    ['desert', 2],
+    ['beach', 13.5],
+    ['cliff', 1],
+    ['glacier', 1],
+    ['volcano', 1],
+    ['Plateau', 1],
+    ['bay', 2],
+    ['delta', 0.7],
+    ['fjord', 1],
+    ['waterfal', 6.2],
+  ].map(([guess, dtS]) => ({ guess: guess as string, dtS: dtS as number }))
+  const res = replayDailyRoll(sheet, moves)
+  assert.equal(typeof res, 'object')
+  if (typeof res === 'string') return
+  assert.equal(res.score, 290)
+  assert.equal(res.n, 16)
+  assert.equal(res.maxMult, 3)
+  assert.ok(Math.abs(res.remainingTimeS - 28.1) < 1e-9)
+  assert.equal(res.whiteoutBonus, 0)
+  assert.deepEqual(res.foundNames.slice(0, 4), ['Mountain', 'Valley', 'Lake', 'Ocean'])
+  assert.equal(res.foundNames.at(-1), 'Waterfall')
+  // 16 answers on a list with moonAt 50: the publisher shows 53 ft, past a T. rex.
+  assert.deepEqual(dailyRollSnowball(sheet.category, 16), { height: '53 ft', tall: 'taller than a T. rex' })
+  assert.equal(replayDailyRoll(sheet, [{ guess: 'Mountain', dtS: 30 }]), 'Daily Roll move occurred after time expired')
+  // An open list shows no total or bar in the share text.
+  assert.match(
+    dailyRollShareText({ date: real.sourceDate, editionId: real.editionId, category: sheet.category }, res),
+    /^Daily Roll #35 · Landforms & Water\n❄️ 16 named · 290 pts\n⛄ 53 ft tall \(taller than a T\. rex\)\n/,
+  )
 })
