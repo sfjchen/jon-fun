@@ -226,7 +226,7 @@ For each game above that has its loader and server check and no `src/app/games/<
 
 ### Claude's jobs
 
-1. A browser test in the style of `e2e/daily-games.spec.ts` for Daily Roll and Perceptle, and for Worldle, Travle and MapTap.
+1. A browser test in the style of `e2e/daily-games.spec.ts` for Daily Roll and Perceptle, and for Worldle, Travle and MapTap. In progress since 2026-11-29 18:05 in cycle 1129c's managing session (worktree `~/dev/jon-fun-cl-1129c`).
 2. Before registering a game, check its scoring against the publisher's own script. Register only games that pass (1129x's MapTap total and 1129b's Perceptle seeding were wrong until checked).
 Jobs 3 to 5 are in progress since 2026-11-29 17:45 in another Claude session (worktrees `~/dev/jon-fun-cl-geo` and `~/dev/jon-fun-cl-fix`): do not start them again.
 
