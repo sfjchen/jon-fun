@@ -53,6 +53,8 @@ const nextConfig = {
       { source: '/games/hop', destination: '/games/travle', permanent: true },
       { source: '/games/pin', destination: '/games/maptap', permanent: true },
       { source: '/games/ballpark', destination: '/games/fermi', permanent: true },
+      /** The wedding gift site is a folder of plain files, so its bare address opens the page file. */
+      { source: '/maddie', destination: '/maddie/index.html', permanent: false },
     ]
   },
   async rewrites() {
@@ -61,6 +63,8 @@ const nextConfig = {
       beforeFiles: [
         { source: '/veridian', destination: `${origin}/veridian` },
         { source: '/veridian/:path*', destination: `${origin}/veridian/:path*` },
+        /** Maddie and Patrick's wedding gift, a static site in its own private project. */
+        { source: '/maddie/:path*', destination: 'https://maddie-wedding.vercel.app/:path*' },
       ],
     }
   },
