@@ -30,16 +30,18 @@ switch (game) {
   case 'travle': {
     sourceUrl = 'https://travle.earth/'
     const html = await read(sourceUrl, false)
-    const route = html.match(
-      /gameID:"countries"[^{}]*route:\{start:"([A-Z0-9]{3})",target:"([A-Z0-9]{3})",dist:(\d+)\},hardMode:false,puzzleIx:(\d+)/,
-    )
-    if (!route || Number(route[4]) !== (stamp - Date.parse('2022-12-14')) / 86400000)
+    // Reads the route's fields one by one, since a route that bans countries adds `avoid:[...]` to it.
+    const found = html.match(/gameID:"countries"[^{}]*route:\{([^{}]*)\},hardMode:false,puzzleIx:(\d+)/)
+    const field = (re) => found?.[1].match(re)?.[1]
+    const route = [, field(/start:"([A-Z0-9]{3})"/), field(/target:"([A-Z0-9]{3})"/), field(/dist:(\d+)/), found?.[2]]
+    const avoid = (field(/avoid:\[([^\]]*)\]/) ?? '').match(/[A-Z0-9]{3}/g) ?? []
+    if (!route[1] || !route[2] || !route[3] || Number(route[4]) !== (stamp - Date.parse('2022-12-14')) / 86400000)
       throw new Error('Travle returned a different route date or format')
     editionId = Number(route[4])
     const adjacency = await read(sourceUrl + 'data/countries/adjacency.json')
     if (![route[1], route[2]].every((code) => Object.keys(adjacency).some((id) => id.split('#')[0] === code)))
       throw new Error('Missing Travle endpoint')
-    payload = { start: route[1], target: route[2], distance: Number(route[3]), adjacency }
+    payload = { start: route[1], target: route[2], distance: Number(route[3]), adjacency, ...(avoid.length && { avoid }) }
     break
   }
   case 'maptap': {
