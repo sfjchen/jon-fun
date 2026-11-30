@@ -196,7 +196,7 @@ The full-size collaborative crossword uses the NYT dated endpoint starting Novem
 
 `~/dev/scripts/sfjc-cycle <name>` runs 1 cycle: a data stage (Codex, or Antigravity by itself when Codex's limit is hit), then a player stage (Antigravity), each in its own worktree. The owner allowed the workers network access on 2026-11-29, so a job may fetch a publisher's own public pages and API, 1 request at a time, with no logins. Claude then reviews the diff, merges, registers finished games on the Beta shelf, tests, deploys and updates this section. A cycle refuses to start while an earlier cycle's worktree `~/dev/jon-fun-cx-cycle-*` is unreviewed.
 
-Scheduled on 2026-11-29: cycles at 07:00 and 12:30 that day (Codex's 5-hour window resets 06:52, and its weekly limit was 98% used, so these run mostly on Antigravity), and 13:50 on 2026-12-01 (Codex's weekly limit resets 13:39).
+Cycles chain by themselves (step 9 of `~/dev/scripts/sfjc-cycle-review.md`): after a cycle is reviewed and shipped, the managing session starts the next one at once while a worker has quota and a job, and otherwise schedules it for 5 min after the limit resets. This stops when the worker lists below are empty or blocked. Workers take only jobs that are building to a brief. Checking a rule against a publisher's script is Claude's, since the review has to do it anyway.
 
 ### Data jobs (from the `publisher-archive` branch first, then fetched)
 
@@ -212,9 +212,9 @@ Each job is a dated loader in `src/lib/daily/<game>.ts`, a pure scoring function
 8. Plain - loader, scoring, server check and player merged in 1129b, not on the shelf. Owed before it can rank: a source for the day's rounds on the day itself (the reveal is published after the day closes, so today is never playable), the full candidate table for target rounds (the reveal lists only the 4 closest, so every chip scores 72 or more), `K` 3.3 for editions before 2026-10-22, tiers by ratio (1.1, 1.35, 2) and the publisher's share text.
 9. Kabloom and Headcount past days - Kabloom blocked, unverified worker report (1129b): kabloom.io's archive is paywalled. Headcount: `scripts/import-headcount.mjs` reads the public archive pages (39 parties), not in the daily capture yet. Owed: a loader that keeps the Supabase capture first and reads the archive only for past days with none, with a test.
 10. ~~Perceptle~~ done in 1129b. Poople - loader, server check and daily capture done in 1129b. Bandle blocked, unverified worker report (1129b): its song database (`bandle-358421-default-rtdb.firebaseio.com/songs.json`) answers "Permission denied" and the stems need an export. Contexto blocked, unverified worker report (1129b): `api.contexto.me` ranks 1 word at a time, with no dated word-rank table.
-11. Worldle - check distance, direction arrows and percent against worldle.teuteuf.fr's own script with a real edition, and add its bonus rounds.
-12. Travle - check route marks and guess limits against travle.earth's own script with a real edition.
-13. Every game built in 1129b (Daily Roll, Plain, Perceptle, Poople) - replace or back the synthetic fixture with 1 real captured edition and check each scoring formula against the publisher's own script, naming the source in the test. Still unchecked: Perceptle's error measures for Angle and Tempo, Daily Roll's stall drain per move and numeric rarity, Poople's par and word list.
+11. Worldle bonus rounds, as worldle.teuteuf.fr plays them - held until Claude's job 3 is marked done, since both change `src/lib/worldle.ts`.
+
+Rule checks against the originals (once jobs 11 to 13 here) are Claude's jobs 3 to 5. Workers skip them.
 
 ### Player jobs (Antigravity)
 
@@ -222,11 +222,15 @@ For each game above that has its loader and server check and no `src/app/games/<
 
 1. Poople player (data exists since 1129b, whose 3-turn cap stopped before it).
 2. A map for Travle.
+3. The original's look for Fermi (calculator, scratch pad, crowd histogram and percentile), then Daily Roll, then Perceptle: read the publisher's page and styles and match layout, colours and motion in `play.tsx` only, with no change to scoring.
 
 ### Claude's jobs
 
 1. A browser test in the style of `e2e/daily-games.spec.ts` for Daily Roll and Perceptle, and for Worldle, Travle and MapTap.
 2. Before registering a game, check its scoring against the publisher's own script. Register only games that pass (1129x's MapTap total and 1129b's Perceptle seeding were wrong until checked).
+3. Worldle - check distance, direction arrows and percent against worldle.teuteuf.fr's own script with a real edition.
+4. Travle - check route marks and guess limits against travle.earth's own script with a real edition.
+5. Daily Roll, Plain, Perceptle and Poople - back each synthetic fixture with 1 real captured edition and check each scoring formula against the publisher's own script, naming the source in the test. Unchecked so far: Perceptle's error measures for Angle and Tempo, Daily Roll's stall drain per move and numeric rarity, Poople's par and word list.
 
 ### Cycle log
 
