@@ -27,8 +27,27 @@ import {
   type WorldleCountry,
 } from '@/lib/worldle'
 import WorldleBonusPanel from './bonus'
+import './worldle.css'
 
 const MAX_SUGGESTIONS = 8
+const PREFS_KEY = 'sfjc_worldle_prefs'
+
+type WorldlePrefs = { unit: 'km' | 'mi'; rotate: boolean; hideImage: boolean }
+
+/** Reads saved Worldle display preferences (distance unit, rotation mode, blind mode). */
+function loadPrefs(): WorldlePrefs {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(PREFS_KEY) ?? 'null') as Partial<WorldlePrefs> | null
+    if (parsed && typeof parsed === 'object') {
+      return {
+        unit: parsed.unit === 'mi' ? 'mi' : 'km',
+        rotate: Boolean(parsed.rotate),
+        hideImage: Boolean(parsed.hideImage),
+      }
+    }
+  } catch {}
+  return { unit: 'km', rotate: false, hideImage: false }
+}
 
 /** Normalizes a territory query for case-insensitive matching. */
 function normalizeQuery(value: string): string {
@@ -100,7 +119,10 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
   const [guesses, setGuesses] = useState<string[] | null>(null)
   const [bonusMoves, setBonusMoves] = useState<WorldleBonusMoves>({})
   const [draft, setDraft] = useState('')
-  const [unit, setUnit] = useState<'km' | 'mi'>('km')
+  const [prefs, setPrefs] = useState<WorldlePrefs>({ unit: 'km', rotate: false, hideImage: false })
+  const [revealBlind, setRevealBlind] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const [shakeKey, setShakeKey] = useState(0)
   const [highlight, setHighlight] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [failedUrl, setFailedUrl] = useState('')
@@ -111,6 +133,8 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
     function syncFromStorage() {
       setGuesses(restoreGuesses(localStorage.getItem(key), puzzle.countryCode))
       setBonusMoves(restoreBonusMoves(localStorage.getItem(bonusKey)))
+      setPrefs(loadPrefs())
+      setRevealBlind(false)
       setDraft('')
       setHighlight(0)
       setMenuOpen(false)
@@ -154,6 +178,23 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
 
   const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
   const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
+
+  /** Updates display preferences and persists them to localStorage. */
+  function updatePrefs(patch: Partial<WorldlePrefs>) {
+    setPrefs((prev) => {
+      const next = { ...prev, ...patch }
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify(next))
+      } catch {}
+      return next
+    })
+  }
+
+  /** Shows an input validation message and triggers the input shake animation. */
+  function showInputError(message: string) {
+    setInputError(message)
+    setShakeKey((k) => k + 1)
+  }
 
   /**
    * Persists updated bonus-round moves on this device. They feed the share text only: the main game's result is
@@ -200,13 +241,13 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
     if (finished) return
     const needle = normalizeQuery(draft)
     if (!needle) {
-      setInputError('Type a country or territory name.')
+      showInputError('Type a country or territory name.')
       return
     }
     const exact = WORLDLE_COUNTRIES.find((c) => normalizeQuery(c.name) === needle)
     if (exact) {
       if (guessedSet.has(exact.code)) {
-        setInputError(`${exact.name} was already guessed.`)
+        showInputError(`${exact.name} was already guessed.`)
         return
       }
       submitCountry(exact)
@@ -217,7 +258,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
       submitCountry(pick)
       return
     }
-    setInputError('No matching territory found.')
+    showInputError('No matching territory found.')
   }
 
   /** Moves through autocomplete suggestions with arrow keys and closes on Escape. */
@@ -240,16 +281,44 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
       <div className={`${card} flex items-center justify-between py-3 font-semibold`}>
         <p>{finished ? 'Finished' : `Guess ${guesses.length + 1}/${WORLDLE_MAX_GUESSES}`}</p>
         <p className="text-sm text-[var(--ink-muted)]">#{puzzle.editionId}</p>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setUnit((u) => (u === 'km' ? 'mi' : 'km'))}
-            aria-label={`Distance unit: ${unit}. Switch to ${unit === 'km' ? 'miles' : 'kilometers'}`}
+            onClick={() => updatePrefs({ unit: prefs.unit === 'km' ? 'mi' : 'km' })}
+            aria-label={`Distance unit: ${prefs.unit}. Switch to ${prefs.unit === 'km' ? 'miles' : 'kilometers'}`}
             className="rounded-full border border-[var(--ink-border)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-muted)] hover:border-[var(--game-color)]"
           >
-            {unit}
+            {prefs.unit}
           </button>
-          <p className="tabular-nums" data-testid={finished ? 'worldle-result' : undefined}>
+          <button
+            type="button"
+            aria-pressed={prefs.rotate}
+            onClick={() => updatePrefs({ rotate: !prefs.rotate })}
+            aria-label="Toggle rotated silhouette"
+            title="Rotate silhouette"
+            className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${
+              prefs.rotate
+                ? 'border-[var(--game-color)] text-[var(--game-color)]'
+                : 'border-[var(--ink-border)] text-[var(--ink-muted)]'
+            }`}
+          >
+            ↻
+          </button>
+          <button
+            type="button"
+            aria-pressed={prefs.hideImage}
+            onClick={() => updatePrefs({ hideImage: !prefs.hideImage })}
+            aria-label="Toggle blind mode (hide silhouette)"
+            title="Blind mode (hide silhouette)"
+            className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${
+              prefs.hideImage
+                ? 'border-[var(--game-color)] text-[var(--game-color)]'
+                : 'border-[var(--ink-border)] text-[var(--ink-muted)]'
+            }`}
+          >
+            {prefs.hideImage ? 'Blind' : 'Show'}
+          </button>
+          <p className="ml-1 tabular-nums" data-testid={finished ? 'worldle-result' : undefined}>
             {finished
               ? solved
                 ? `${guesses.length}/${WORLDLE_MAX_GUESSES}`
@@ -260,8 +329,19 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
       </div>
 
       <div className={`${card} flex flex-col items-center gap-3`}>
-        <div className="flex h-48 w-full items-center justify-center rounded-lg border border-[var(--ink-border)] bg-white p-4 sm:h-56">
-          {!shapeFailed ? (
+        <div className="flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--ink-border)] bg-white p-4 sm:h-56">
+          {prefs.hideImage && !finished && !revealBlind ? (
+            <div className="space-y-2 text-center">
+              <p className="text-sm text-neutral-600">Silhouette hidden (Blind mode)</p>
+              <button
+                type="button"
+                onClick={() => setRevealBlind(true)}
+                className="rounded-full border border-neutral-300 px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100"
+              >
+                Show country
+              </button>
+            </div>
+          ) : !shapeFailed ? (
             // Publisher silhouettes are hosted on teuteuf's CDN outside Next image domain config.
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -270,7 +350,13 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
               loading="eager"
               referrerPolicy="no-referrer"
               onError={() => setFailedUrl(puzzle.shapeUrl)}
-              className="max-h-full max-w-full object-contain"
+              style={{
+                transform:
+                  prefs.rotate && !finished
+                    ? `rotate(${45 + (((Number(puzzle.editionId) || puzzle.date.charCodeAt(9)) * 137) % 270)}deg)`
+                    : 'rotate(0deg)',
+              }}
+              className="max-h-full max-w-full object-contain transition-transform duration-500 motion-reduce:transition-none"
             />
           ) : (
             <p className="text-sm text-neutral-600">Silhouette unavailable for this territory.</p>
@@ -278,7 +364,11 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
         </div>
 
         {!finished && (
-          <form onSubmit={handleFormSubmit} className="relative w-full space-y-2">
+          <form
+            key={shakeKey}
+            onSubmit={handleFormSubmit}
+            className={`relative w-full space-y-2 ${shakeKey > 0 ? 'worldle-shake' : ''}`}
+          >
             <div className="flex gap-2">
               <input
                 type="text"
@@ -352,21 +442,33 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
           <p className="text-sm text-[var(--ink-muted)]">
             <SavedNote />
           </p>
-          <button
-            type="button"
-            className={button}
-            data-hotkey="s"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(share)
-                setNotice('Result copied.')
-              } catch {
-                setNotice(share)
-              }
-            }}
-          >
-            Share result
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              className={button}
+              data-hotkey="s"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(share)
+                  setCopied(true)
+                  setNotice('Result copied.')
+                  setTimeout(() => setCopied(false), 2000)
+                } catch {
+                  setNotice(share)
+                }
+              }}
+            >
+              {copied ? 'Copied ✓' : 'Share result'}
+            </button>
+            <a
+              href={`https://www.google.com/maps/place/${encodeURIComponent(puzzle.countryName)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center rounded-full border border-[var(--ink-border)] px-4 py-2 text-sm font-semibold hover:border-[var(--game-color)]"
+            >
+              View on Google Maps
+            </a>
+          </div>
         </div>
       )}
 
@@ -398,7 +500,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
           return (
             <li
               key={attempt.code}
-              className={`grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
+              className={`worldle-row-in grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
                 isHit
                   ? 'border-emerald-600 bg-emerald-600/10 font-semibold'
                   : 'border-[var(--ink-border)] bg-[var(--ink-bg)]'
@@ -406,12 +508,15 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
             >
               <span className="truncate font-medium">{attempt.name}</span>
               <span className="text-xs text-[var(--ink-muted)] tabular-nums sm:text-sm">
-                {formatDistance(attempt.distance, unit)}
+                {formatDistance(attempt.distance, prefs.unit)}
               </span>
               <span aria-label={isHit ? 'Target reached' : `Direction ${attempt.direction}`}>
                 {isHit ? '🎉' : WORLDLE_ARROW[attempt.direction]}
               </span>
-              <span className="text-right font-semibold tabular-nums" title={worldleSquares(attempt.proximity)}>
+              <span className="text-right font-semibold tabular-nums">
+                <span className="mr-1.5 hidden text-xs sm:inline" aria-hidden="true">
+                  {worldleSquares(attempt.proximity)}
+                </span>
                 {attempt.proximity}%
               </span>
             </li>

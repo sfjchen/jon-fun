@@ -8,7 +8,7 @@
 import Link from 'next/link'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import { useSearchParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import DayNav, { action } from '@/components/daily/DayNav'
 import PublisherOrbsText, { orbsHintText, type HintAnswers } from '@/components/daily/PublisherOrbsText'
 import { shiftDay, validDay } from '@/lib/daily'
@@ -38,6 +38,7 @@ import {
 } from '@/lib/publisher-orbs'
 import { GAMES, getPlayer, logResult } from '@/lib/results'
 import { STATE_PULLED } from '@/lib/stateSync'
+import './orbs-puzzles.css'
 
 const path = '/games/orbs'
 const colors: Record<OrbColor, string> = {
@@ -62,13 +63,14 @@ const editionHref = (day: string, color?: OrbColor) => path + '?d=' + day + (col
 function ProgressMarks({ puzzle, progress }: { puzzle: PublisherPuzzle; progress: Progress }) {
   const orbs = orbsOrbCount(puzzle, progress)
   const remaining = ORB_LIVES - progress.misses
+  const lastHeart = remaining === 1 && !orbsScored(puzzle, progress)
   return (
     <span className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-lg leading-none">
       <span role="img" aria-label={orbs + ' of 3 orbs'}>
         {'●'.repeat(orbs) + '○'.repeat(3 - orbs)}
       </span>
       {puzzle.type !== 'long-list' && (
-        <span role="img" aria-label={remaining + ' of 3 lives'}>
+        <span role="img" aria-label={remaining + ' of 3 lives'} className={lastHeart ? 'orbs-last-heart' : undefined}>
           {'♥'.repeat(remaining) + '♡'.repeat(ORB_LIVES - remaining)}
         </span>
       )}
@@ -127,35 +129,93 @@ function Tile({
   )
 }
 
+/** A missed guess that the player can flag as should-be-accepted. */
+type FlagTarget = { key: string; defaultMessage: string; label: string }
+
 /** What every kind of round is drawn from: its state, whether it is over, and the way to play an attempt. */
 type Play<T extends PublisherPuzzle['type']> = {
   puzzle: Extract<PublisherPuzzle, { type: T }>
   run: Progress
   over: boolean
   check: Check
+  flagged: Record<string, string>
+  onFlag: (target: FlagTarget) => void
 }
 const results = panel + ' divide-y divide-[var(--ink-border)] py-1 text-sm sm:py-1 [&>li]:py-2'
 const missed = 'text-[var(--ink-muted)]'
+
+/** Renders the speech-bubble icon the publisher shows on flaggable misses. */
+function FlagIcon() {
+  return (
+    <svg
+      width={14}
+      height={14}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="inline-block shrink-0"
+    >
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  )
+}
 
 /**
  * Lists the guesses of a written round or clue the way the original does: the answers found, the accepted
  * non-answers, the misses with the line shown for each, and once the round is over the answers not found.
  */
-function Guesses({ found, accepted, wrong, left }: Record<'found' | 'accepted' | 'wrong' | 'left', string[]>) {
+function Guesses({
+  found,
+  accepted,
+  wrong,
+  left,
+  flagged,
+  flagTarget,
+  onFlag,
+}: Record<'found' | 'accepted' | 'wrong' | 'left', string[]> & {
+  flagged: Record<string, string>
+  flagTarget: (text: string) => FlagTarget
+  onFlag: (target: FlagTarget) => void
+}) {
   const chips = [
-    ...found.map((text) => ({ text, mark: '✓', tone: 'font-semibold' })),
-    ...accepted.map((text) => ({ text, mark: '○', tone: '' })),
-    ...wrong.map((text) => ({ text, mark: '✗', tone: missed })),
-    ...left.map((text) => ({ text, mark: '', tone: missed + ' border-dashed' })),
+    ...found.map((text) => ({ text, mark: '✓', tone: 'font-semibold', miss: false })),
+    ...accepted.map((text) => ({ text, mark: '○', tone: '', miss: false })),
+    ...wrong.map((text) => ({ text, mark: '✗', tone: missed, miss: true })),
+    ...left.map((text) => ({ text, mark: '', tone: missed + ' border-dashed', miss: false })),
   ]
   if (!chips.length) return null
   return (
     <ul className="flex flex-wrap gap-1.5 text-sm">
-      {chips.map(({ text, mark, tone }, index) => (
-        <li key={index} className={'rounded-lg border border-[var(--ink-border)] px-2 py-1 ' + tone}>
-          <PublisherOrbsText text={text} /> {mark}
-        </li>
-      ))}
+      {chips.map(({ text, mark, tone, miss }, index) => {
+        const target = miss ? flagTarget(text) : undefined
+        const saved = target ? Boolean(flagged[target.key]) : false
+        return (
+          <li key={index} className={'orbs-chip-enter rounded-lg border border-[var(--ink-border)] px-2 py-1 ' + tone}>
+            {target ? (
+              <button
+                type="button"
+                className="inline-flex items-center gap-1.5 text-left hover:text-[var(--ink-text)]"
+                aria-label={`"${text}" - tap to flag as should-be-accepted`}
+                onClick={() => onFlag(target)}
+              >
+                <span>
+                  <PublisherOrbsText text={text} /> {mark}
+                </span>
+                <FlagIcon />
+                {saved && <span className="text-xs font-medium text-[var(--ink-text)]">Flagged</span>}
+              </button>
+            ) : (
+              <>
+                <PublisherOrbsText text={text} /> {mark}
+              </>
+            )}
+          </li>
+        )
+      })}
     </ul>
   )
 }
@@ -183,25 +243,33 @@ function guessesOf(
   }
 }
 
+const sortText = (text: string) => text.replace(/^\{\{[^}]+\}\}\s*/, '').toLowerCase()
+
+/** Orders a matching column by explicit sort keys when present, or alphabetically ignoring leading markers. */
+function sortedColumn(
+  pairs: Extract<PublisherPuzzle, { type: 'bijection' }>['pairs'],
+  side: 'A' | 'B',
+): string[] {
+  const key = side === 'A' ? 'itemA' : 'itemB'
+  const sort = side === 'A' ? 'sortA' : 'sortB'
+  const byValue = new Map(pairs.map((pair) => [pair[key], pair]))
+  return [...new Set(pairs.map((pair) => pair[key]))].sort((a, b) => {
+    const da = byValue.get(a)?.[sort]
+    const db = byValue.get(b)?.[sort]
+    return da !== undefined && db !== undefined ? da - db : sortText(a).localeCompare(sortText(b))
+  })
+}
+
 /**
  * A matching round: 2 columns of tiles to pair, then the pairs matched with the publisher's note on each, the wrong
  * pairs tried, and once the round is over the pairs missed.
  */
-function Matching({ puzzle, run, over, check }: Play<'bijection'>) {
+function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection'>) {
   const [selection, select] = useState<{ side: 'itemA' | 'itemB'; text: string }>()
   const separator = puzzle.separator ?? '→'
   const remaining = puzzle.pairs.filter((pair) => !run.correct.includes(pair.id))
-  // Independent column order keeps answers from lining up in feed order.
-  const left = [
-    ...new Set([...remaining].sort((a, b) => (a.sortA ?? Infinity) - (b.sortA ?? Infinity)).map((pair) => pair.itemA)),
-  ]
-  const right = [
-    ...new Set(
-      [...remaining]
-        .sort((a, b) => (a.sortB ?? Infinity) - (b.sortB ?? Infinity) || a.itemB.localeCompare(b.itemB))
-        .map((pair) => pair.itemB),
-    ),
-  ]
+  const left = sortedColumn(remaining, 'A')
+  const right = sortedColumn(remaining, 'B')
   const wrong = puzzle.original ? (run.wrong ?? []) : []
   // A wrong pair already tried cannot be picked again.
   const tried = (side: 'itemA' | 'itemB', text: string) =>
@@ -232,7 +300,7 @@ function Matching({ puzzle, run, over, check }: Play<'bijection'>) {
   return (
     <>
       {!over && (
-        <div className={columns} data-arrows="grab">
+        <div className={columns + ' bijection-container'} data-arrows="grab">
           {(
             [
               { side: 'itemA', title: puzzle.columnA, values: left },
@@ -269,14 +337,35 @@ function Matching({ puzzle, run, over, check }: Play<'bijection'>) {
               {pair.display && <PublisherOrbsText block text={pair.display} />}
             </li>
           ))}
-          {wrong.map(([a, b], index) => (
-            <li key={index} className={missed}>
-              <s>
-                <PublisherOrbsText text={a + ' ' + separator + ' ' + b} />
-              </s>{' '}
-              ✗
-            </li>
-          ))}
+          {wrong.map(([a, b], index) => {
+            const key = 'pair:' + a + '::' + b
+            const saved = Boolean(flagged[key])
+            return (
+              <li key={index} className={missed}>
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-1.5 text-left hover:text-[var(--ink-text)]"
+                  aria-label="Flag this pair as should-be-accepted"
+                  onClick={() =>
+                    onFlag({
+                      key,
+                      label: a + ' ' + separator + ' ' + b,
+                      defaultMessage: `I think "${a}" and "${b}" should be accepted as a match.`,
+                    })
+                  }
+                >
+                  <span>
+                    <s>
+                      <PublisherOrbsText text={a + ' ' + separator + ' ' + b} />
+                    </s>{' '}
+                    ✗
+                  </span>
+                  <FlagIcon />
+                  {saved && <span className="text-xs font-medium text-[var(--ink-text)]">Flagged</span>}
+                </button>
+              </li>
+            )
+          })}
         </ul>
       )}
     </>
@@ -284,89 +373,121 @@ function Matching({ puzzle, run, over, check }: Play<'bijection'>) {
 }
 
 /**
- * A sorting round: the items still open and the categories to put them in, then each item answered with its
- * category, the wrong pick struck through, and the publisher's note. By the original's rules an item has 1 try.
+ * A sorting round: each open item carries its own per-item category popover (shown on hover/focus on desktop, always
+ * visible on touch/mobile), and answered or revealed items show their category chip, wrong pick and publisher note.
  */
-function Sorting({ puzzle, run, over, check, note }: Play<'categorization'> & { note: (message: string) => void }) {
-  const [selected, select] = useState<string>()
+function Sorting({ puzzle, run, over, check, flagged, onFlag }: Play<'categorization'>) {
+  const [activeId, setActiveId] = useState<string>()
   const picked = new Map((puzzle.original ? (run.wrong ?? []) : []).map(([id, category]) => [id, category]))
   const remaining = puzzle.items.filter((item) => !run.correct.includes(item.id) && !picked.has(item.id))
-  const item = remaining.find((item) => item.id === selected)
   // An answered item names its category with the category's icon, unless the icon is a picture.
   const named = (category: string) =>
     ((puzzle.categoryIcons?.[category] ?? '').replace(/.*\{\{img:.*/s, '') + ' ' + category).trim()
-  const shown = puzzle.items.filter((item) => over || !remaining.includes(item))
+
   return (
-    <>
-      {!over && (
-        <div className={columns} data-arrows="grab">
-          <div className={column}>
-            <h3 className="font-semibold">Items</h3>
-            {remaining.map((item) => (
-              <Tile
-                key={item.id}
-                text={item.description ? item.text + '\n' + item.description : item.text}
-                selected={item.id === selected}
-                onClick={() => select(item.id === selected ? undefined : item.id)}
-              />
-            ))}
-          </div>
-          <div className={column}>
-            <h3 className="font-semibold">Categories</h3>
-            {puzzle.categories.map((category) => {
-              const left = remaining.filter((item) => item.category === category).length
-              return (
-                <div key={category}>
-                  <Tile
-                    text={(
-                      (puzzle.categoryIcons?.[category] ?? '') +
-                      ' ' +
-                      (puzzle.categoryButtonLabels?.[category] ?? category)
-                    ).trim()}
-                    disabled={!!puzzle.showCategoryRemainingCounts && !left}
-                    onClick={() => {
-                      if (!item) return note('Choose an item first.')
-                      select(undefined)
-                      check([item.id, category])
-                    }}
-                  />
-                  {puzzle.showCategoryRemainingCounts && (
-                    <p className="text-center text-xs text-[var(--ink-muted)]">
-                      <strong>{left}</strong> more
-                    </p>
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      )}
-      {shown.length > 0 && (
-        <ul className={results}>
-          {shown.map((item) => (
-            <li key={item.id} className={run.correct.includes(item.id) ? '' : missed}>
-              <div>
+    <ul className={panel + ' cat-list divide-y divide-[var(--ink-border)] py-1 sm:py-1'}>
+      {puzzle.items.map((item) => {
+        const correct = run.correct.includes(item.id)
+        const wrongPick = picked.get(item.id)
+        const open = !over && !correct && wrongPick === undefined
+        const active = open && activeId === item.id
+        return (
+          <li
+            key={item.id}
+            data-active={active ? 'true' : undefined}
+            className={'orbs-cat-row space-y-2 py-2.5 ' + (!open && !correct ? missed : '')}
+            onMouseEnter={open ? () => setActiveId(item.id) : undefined}
+            onMouseLeave={open ? () => setActiveId((cur) => (cur === item.id ? undefined : cur)) : undefined}
+            onClick={open ? () => setActiveId(item.id) : undefined}
+          >
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
                 <span className="font-semibold">
                   <PublisherOrbsText text={item.text} />
                 </span>
-                {' — '}
-                {picked.has(item.id) && (
-                  <>
-                    <s>
-                      <PublisherOrbsText text={named(picked.get(item.id)!)} />
-                    </s>
-                    {' → '}
-                  </>
+                {item.description && (
+                  <div className="text-sm text-[var(--ink-muted)]">
+                    <PublisherOrbsText block text={item.description} />
+                  </div>
                 )}
-                <PublisherOrbsText text={named(item.category)} />
-                {run.correct.includes(item.id) ? ' ✓' : picked.has(item.id) ? ' ✗' : ''}
               </div>
-              {item.reveal && <PublisherOrbsText block text={item.reveal} />}
-            </li>
-          ))}
-        </ul>
-      )}
-    </>
+              {open ? (
+                <div className="orbs-cat-popover cat-popover shrink-0">
+                  {puzzle.categories.map((category) => {
+                    const left = remaining.filter((entry) => entry.category === category).length
+                    const disabled = !!puzzle.showCategoryRemainingCounts && !left
+                    const label = (
+                      (puzzle.categoryIcons?.[category] ?? '') +
+                      ' ' +
+                      (puzzle.categoryButtonLabels?.[category] ?? category)
+                    ).trim()
+                    return (
+                      <div key={category} className="flex flex-col items-center">
+                        <button
+                          type="button"
+                          disabled={disabled}
+                          aria-label={puzzle.categoryButtonLabels?.[category] !== undefined ? category : undefined}
+                          className="min-h-9 rounded-lg border border-[var(--ink-border)] bg-[var(--ink-paper)] px-2.5 py-1 text-sm font-medium text-[var(--ink-text)] hover:border-[var(--ink-accent)] disabled:opacity-40"
+                          onClick={(event) => {
+                            event.stopPropagation()
+                            setActiveId(undefined)
+                            check([item.id, category])
+                          }}
+                        >
+                          <PublisherOrbsText text={label} />
+                        </button>
+                        {puzzle.showCategoryRemainingCounts && (
+                          <span className="text-xs text-[var(--ink-muted)]">
+                            <strong>{left}</strong> more
+                          </span>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              ) : (
+                <div className="shrink-0 text-sm">
+                  {wrongPick !== undefined && (
+                    <>
+                      <s>
+                        <PublisherOrbsText text={named(wrongPick)} />
+                      </s>
+                      {' → '}
+                    </>
+                  )}
+                  <PublisherOrbsText text={named(item.category)} />
+                  {correct ? (
+                    ' ✓'
+                  ) : wrongPick !== undefined ? (
+                    <button
+                      type="button"
+                      className="ml-1.5 inline-flex items-center gap-1 hover:text-[var(--ink-text)]"
+                      aria-label="Flag this as should-be-accepted"
+                      onClick={() =>
+                        onFlag({
+                          key: 'cat:' + item.id,
+                          label: item.text + ' → ' + item.category,
+                          defaultMessage: `Please take a look whether "${item.text}" belongs in "${item.category}".`,
+                        })
+                      }
+                    >
+                      <span>✗</span>
+                      <FlagIcon />
+                      {flagged['cat:' + item.id] && (
+                        <span className="text-xs font-medium text-[var(--ink-text)]">Flagged</span>
+                      )}
+                    </button>
+                  ) : (
+                    ''
+                  )}
+                </div>
+              )}
+            </div>
+            {!open && item.reveal && <PublisherOrbsText block text={item.reveal} />}
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -397,6 +518,7 @@ function Guess({
   check: Check
 }) {
   const [value, setValue] = useState('')
+  const [rejected, setRejected] = useState(false)
   const mask = { ...puzzle.inputMask, ...clue?.inputMask }
   /** Keeps the text typed and tells the row that follows it. */
   function change(next: string) {
@@ -407,11 +529,19 @@ function Guess({
   function submit(guess: string) {
     if (!guess.trim()) return
     const move = clue ? [clue.id, guess, ...(slot === undefined ? [] : [String(slot)])] : [guess]
-    if (!check(move)) change('')
+    if (!check(move)) {
+      change('')
+      return
+    }
+    setRejected(true)
+    setTimeout(() => setRejected(false), 350)
   }
   return (
     <form
-      className={slot === undefined ? 'flex items-center gap-2' : 'mx-1 inline-flex items-center gap-1 align-middle'}
+      className={
+        (slot === undefined ? 'flex items-center gap-2' : 'mx-1 inline-flex items-center gap-1 align-middle') +
+        (rejected ? ' orbs-mask-reject' : '')
+      }
       onSubmit={(event) => {
         event.preventDefault()
         submit(value)
@@ -453,7 +583,16 @@ type Clue = Extract<PublisherPuzzle, { type: 'themed' }>['clues'][number]
  * against when the puzzle has one, the clue's guesses, and the publisher's note once the clue is solved or the round
  * over.
  */
-function ClueRow({ puzzle, run, over, check, clue, number }: Play<'themed'> & { clue: Clue; number: number }) {
+function ClueRow({
+  puzzle,
+  run,
+  over,
+  check,
+  flagged,
+  onFlag,
+  clue,
+  number,
+}: Play<'themed'> & { clue: Clue; number: number }) {
   const [typed, setTyped] = useState('')
   const ids = orbsClueIds(clue)
   const found = clue.answers.map((_, i) => run.correct.includes(ids[i] ?? clue.id))
@@ -553,9 +692,16 @@ function ClueRow({ puzzle, run, over, check, clue, number }: Play<'themed'> & { 
       <Guesses
         {...guessesOf(run, clue.id, clue.answers, clue.neutralAnswers, found, over && !orbsSlotted(clue))}
         {...(orbsSlotted(clue) && { found: [] })}
+        flagged={flagged}
+        flagTarget={(typed) => ({
+          key: 'clue:' + clue.id + ':' + typed,
+          label: typed,
+          defaultMessage: `I think "${typed}" should be accepted for this clue.`,
+        })}
+        onFlag={onFlag}
       />
       {clue.reveal && !open && (
-        <div className="text-sm">
+        <div className="clue-reveal text-sm">
           <PublisherOrbsText block text={clue.reveal} />
         </div>
       )}
@@ -567,7 +713,15 @@ function ClueRow({ puzzle, run, over, check, clue, number }: Play<'themed'> & { 
  * An open or long-list round: the counts left in each group, the publisher's progress list with a slot per answer,
  * 1 input whose placeholder says what is left or how far the next orb is, and the guesses made.
  */
-function Listing({ puzzle, run, over, check, color }: Play<'open-ended' | 'long-list'> & { color: OrbColor }) {
+function Listing({
+  puzzle,
+  run,
+  over,
+  check,
+  flagged,
+  onFlag,
+  color,
+}: Play<'open-ended' | 'long-list'> & { color: OrbColor }) {
   const found = puzzle.answers.map((_, i) => run.correct.includes(String(i)))
   const names = puzzle.answers.map(orbsAnswerName)
   const hit = names.filter((_, i) => found[i])
@@ -615,14 +769,318 @@ function Listing({ puzzle, run, over, check, color }: Play<'open-ended' | 'long-
         </div>
       )}
       {puzzle.type === 'open-ended' && puzzle.progressList && (
-        <div className={panel}>
+        <div className={panel + ' answer-progress-list'}>
           <PublisherOrbsText block text={puzzle.progressList} answers={{ names, found: hit, all: over }} />
         </div>
       )}
       {!over && <Guess puzzle={puzzle} label="Answer" placeholder={placeholder} check={check} />}
-      <Guesses {...guessesOf(run, '', puzzle.answers, puzzle.neutralAnswers, found, over)} />
+      <Guesses
+        {...guessesOf(run, '', puzzle.answers, puzzle.neutralAnswers, found, over)}
+        flagged={flagged}
+        flagTarget={(typed) => ({
+          key: 'open:' + typed,
+          label: typed,
+          defaultMessage: `I think "${typed}" should be accepted for this puzzle.`,
+        })}
+        onFlag={onFlag}
+      />
     </>
   )
+}
+
+const SEEN_HINTS_KEY = 'sfjc_publisher_orbs_hints'
+type HintId = 'correct-1' | 'orb-1' | 'orb-3' | 'heart-1' | 'heart-3'
+type TutorialHint = { id: HintId; text: string }
+
+/** Returns the exact tutorial hint copy for a first-time milestone. */
+function hintText(id: HintId, firstOrbThreshold: number): string {
+  switch (id) {
+    case 'correct-1':
+      return `Correct answers fill orbs. ${firstOrbThreshold === 1 ? '1 answer fills' : `${firstOrbThreshold} answers fill`} the first orb here.`
+    case 'orb-1':
+      return 'Your first orb! Collect 6 across the four puzzles to win the day.'
+    case 'orb-3':
+      return 'You’ve maxed out this question!'
+    case 'heart-1':
+      return 'Each incorrect answer costs a heart. Lose all 3 and you can’t earn more orbs here.'
+    case 'heart-3':
+      return 'No hearts left. You keep your orbs and can still play for fun, but can’t earn more here.'
+  }
+}
+
+/** Reads the set of tutorial hints already shown to this player. */
+function loadSeenHints(): Set<HintId> {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SEEN_HINTS_KEY) ?? 'null') as unknown
+    if (Array.isArray(parsed)) return new Set(parsed as HintId[])
+  } catch {}
+  return new Set()
+}
+
+/** Marks a tutorial hint as seen so it is only shown once. */
+function markHintSeen(id: HintId) {
+  const seen = loadSeenHints()
+  if (seen.has(id)) return
+  seen.add(id)
+  try {
+    localStorage.setItem(SEEN_HINTS_KEY, JSON.stringify([...seen]))
+  } catch {}
+}
+
+/** Reads saved miss flags for a round from localStorage. */
+function loadFlags(key: string): Record<string, string> {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) ?? 'null') as unknown
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed as Record<string, string>
+  } catch {}
+  return {}
+}
+
+/** Modal dialog for flagging a missed guess as should-be-accepted, modelled on the publisher's feedback modal. */
+function FlagDialog({
+  target,
+  savedNote,
+  onSave,
+  onClose,
+}: {
+  target: FlagTarget
+  savedNote: string | undefined
+  onSave: (message: string) => void
+  onClose: () => void
+}) {
+  const titleId = useId()
+  const [message, setMessage] = useState(savedNote ?? target.defaultMessage)
+  const [status, setStatus] = useState<'editing' | 'saved'>('editing')
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault()
+    const trimmed = message.trim()
+    if (!trimmed) return
+    onSave(trimmed)
+    navigator.clipboard
+      ?.writeText(trimmed)
+      .then(() => setCopied(true))
+      .catch(() => {})
+    setStatus('saved')
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="w-full max-w-md space-y-3 rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 shadow-xl"
+      >
+        <h3 id={titleId} className="text-base font-bold text-[var(--ink-text)]">
+          Flag miss
+        </h3>
+        <p className="text-sm text-[var(--ink-muted)]">{target.label}</p>
+        {status === 'saved' ? (
+          <div className="space-y-3">
+            <p role="status" className="text-sm font-medium text-emerald-700 dark:text-emerald-300">
+              Flagged locally{copied ? ' and copied to clipboard' : ''}.
+            </p>
+            <div className="flex justify-end">
+              <button type="button" className={action + ' border border-[var(--ink-border)]'} onClick={onClose}>
+                Close
+              </button>
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="space-y-3">
+            <textarea
+              rows={4}
+              autoFocus
+              aria-label="Flag reason"
+              className="w-full rounded-lg border border-[var(--ink-border)] bg-[var(--ink-bg)] p-2.5 text-sm text-[var(--ink-text)]"
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+            />
+            <div className="flex justify-end gap-2">
+              <button type="button" className={action + ' border border-[var(--ink-border)]'} onClick={onClose}>
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className={action + ' border border-[var(--ink-accent)] font-semibold'}
+                disabled={!message.trim()}
+              >
+                Flag miss
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  )
+}
+
+const ROMANS: ReadonlyArray<readonly [number, string]> = [
+  [1000, 'M'],
+  [900, 'CM'],
+  [500, 'D'],
+  [400, 'CD'],
+  [100, 'C'],
+  [90, 'XC'],
+  [50, 'L'],
+  [40, 'XL'],
+  [10, 'X'],
+  [9, 'IX'],
+  [5, 'V'],
+  [4, 'IV'],
+  [1, 'I'],
+]
+
+/** Converts a positive edition integer to its Roman numeral. */
+function romanNumeral(edition: number): string {
+  if (!Number.isInteger(edition) || edition < 1) return ''
+  let left = edition
+  let out = ''
+  for (const [value, symbol] of ROMANS) {
+    while (left >= value) {
+      out += symbol
+      left -= value
+    }
+  }
+  return out
+}
+
+/** Strips the trailing Roman edition suffix when the series dropdown shows it beside the title. */
+function seriesTitle(title: string, currentEdition?: number): string {
+  const roman = currentEdition ? romanNumeral(currentEdition) : ''
+  const suffix = roman ? ' ' + roman : ''
+  return suffix && title.endsWith(suffix) ? title.slice(0, -suffix.length) : title
+}
+
+/** Renders the series edition dropdown beside a multi-part puzzle's title. */
+function SeriesMenu({ navigation }: { navigation: PublisherPuzzle['seriesNavigation'] }) {
+  const [open, setOpen] = useState(false)
+  const wrap = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (event: PointerEvent) => {
+      if (!wrap.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  if (!navigation || navigation.editions.length < 2) return null
+  const current = romanNumeral(navigation.currentEdition)
+  const others = [...navigation.editions]
+    .filter((entry) => entry.edition !== navigation.currentEdition)
+    .sort((a, b) => a.edition - b.edition)
+  if (!others.length) return null
+
+  return (
+    <span ref={wrap} className="relative inline-block align-middle">
+      <button
+        type="button"
+        aria-label={`Choose puzzle edition; current edition ${current}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((was) => !was)}
+        className="inline-flex items-center gap-1 rounded-lg border border-[var(--ink-border)] bg-[var(--ink-bg)] px-2 py-0.5 text-sm font-semibold text-[var(--ink-text)] hover:border-[var(--ink-accent)]"
+      >
+        <span>{current}</span>
+        <svg
+          width={12}
+          height={12}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      {open && (
+        <span
+          role="menu"
+          className="absolute left-0 z-20 mt-1 min-w-44 rounded-lg border border-[var(--ink-border)] bg-[var(--ink-paper)] py-1 shadow-lg"
+        >
+          {others.map((entry) => (
+            <a
+              key={entry.id}
+              role="menuitem"
+              href={'https://dailyorbs.com' + entry.path}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+              className="block px-3 py-1.5 text-sm font-normal text-[var(--ink-text)] hover:bg-[var(--ink-bg)]"
+            >
+              {entry.title}
+            </a>
+          ))}
+        </span>
+      )}
+    </span>
+  )
+}
+
+const TOPIC_LABELS: Record<string, string> = {
+  wordplay: 'Wordplay',
+  vocabulary: 'Vocabulary',
+  languages: 'Languages',
+  science: 'Science',
+  nature: 'Nature',
+  health: 'Health',
+  music: 'Music',
+  'film-tv': 'Film & TV',
+  literature: 'Literature',
+  cartoons: 'Cartoons',
+  games: 'Games',
+  'arts-crafts': 'Arts & Crafts',
+  'social-media': 'Social Media',
+  celebrities: 'Celebrities',
+  holidays: 'Holidays',
+  sports: 'Sports',
+  flags: 'Flags',
+  countries: 'Countries',
+  places: 'Places',
+  history: 'History',
+  politics: 'Politics',
+  law: 'Law',
+  religion: 'Religion',
+  mythology: 'Mythology',
+  philosophy: 'Philosophy',
+  food: 'Food',
+  business: 'Business',
+  technology: 'Technology',
+  transport: 'Transport',
+}
+
+/** Formats a puzzle topic slug the way the publisher does. */
+function topicLabel(topic: string): string {
+  if (TOPIC_LABELS[topic]) return TOPIC_LABELS[topic]
+  const spaced = topic.replaceAll('-', ' ')
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1)
 }
 
 /**
@@ -630,11 +1088,13 @@ function Listing({ puzzle, run, over, check, color }: Play<'open-ended' | 'long-
  * the last attempt, the way to give up and see the answers, and the publisher's closing note once it is over.
  */
 function Round({
+  day,
   puzzle,
   color,
   progress,
   save,
 }: {
+  day: string
   puzzle: PublisherPuzzle
   color: OrbColor
   progress: Progress
@@ -642,24 +1102,75 @@ function Round({
 }) {
   const [feedback, setFeedback] = useState<string>()
   const [asking, ask] = useState(false)
+  const flagKey = 'sfjc_publisher_orbs_flags:' + day + ':' + puzzle.id
+  const [flags, setFlags] = useState<Record<string, string>>(() => loadFlags(flagKey))
+  const [flagging, setFlagging] = useState<FlagTarget | null>(null)
+  const [hints, setHints] = useState<TutorialHint[]>([])
   const over = orbsDone(puzzle, progress)
   const scored = orbsScored(puzzle, progress)
+
+  /** Saves a flagged miss locally for this round. */
+  function saveFlag(key: string, message: string) {
+    const next = { ...flags, [key]: message }
+    setFlags(next)
+    try {
+      localStorage.setItem(flagKey, JSON.stringify(next))
+    } catch {}
+  }
+
+  /** Enqueues any first-time tutorial hints triggered by an attempt. */
+  function queueHints(prev: Progress, next: Progress) {
+    const seen = loadSeenHints()
+    const triggered: HintId[] = []
+    const prevOrbs = orbsOrbCount(puzzle, prev)
+    const nextOrbs = orbsOrbCount(puzzle, next)
+    if (puzzle.type !== 'long-list' && prev.correct.length === 0 && next.correct.length >= 1) triggered.push('correct-1')
+    if (prevOrbs < 1 && nextOrbs >= 1) triggered.push('orb-1')
+    else if (prevOrbs < 3 && nextOrbs >= 3) triggered.push('orb-3')
+    if (puzzle.type !== 'long-list') {
+      if (prev.misses === 0 && next.misses === 1) triggered.push('heart-1')
+      else if (prev.misses < ORB_LIVES && next.misses >= ORB_LIVES) triggered.push('heart-3')
+    }
+    const fresh = triggered.filter((id) => !seen.has(id))
+    if (!fresh.length) return
+    const firstThreshold = puzzle.starThresholds[0] ?? 1
+    setHints((queue) => {
+      const added = fresh
+        .filter((id) => !queue.some((item) => item.id === id))
+        .map((id) => ({ id, text: hintText(id, firstThreshold) }))
+      return added.length ? [...queue, ...added] : queue
+    })
+  }
+
+  useEffect(() => {
+    if (hints[0]) markHintSeen(hints[0].id)
+  }, [hints])
 
   /** Plays 1 attempt, shows its line, saves the round if it changed and tells whether the mask refused it. */
   function check(move: OrbsMove) {
     const next = playOrbs(puzzle, progress, move)
     if (!next) return
     setFeedback(next.message)
-    if (next.run !== progress) save(next.run)
+    if (next.run !== progress) {
+      queueHints(progress, next.run)
+      save(next.run)
+    }
     return next.refused
   }
-  const play = { run: progress, over, check }
+  const play = { run: progress, over, check, flagged: flags, onFlag: setFlagging }
 
   return (
-    <section className="space-y-3">
+    <section className="space-y-3" data-puzzle-id={puzzle.id}>
       <div className={panel + ' border-t-4 ' + colors[color]}>
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <h2 className="font-lora text-2xl font-bold text-[var(--ink-text)]">{puzzle.title}</h2>
+          <h2 className="font-lora flex flex-wrap items-center gap-2 text-2xl font-bold text-[var(--ink-text)]">
+            <span>
+              {puzzle.seriesNavigation && puzzle.seriesNavigation.editions.length >= 2
+                ? seriesTitle(puzzle.title, puzzle.seriesNavigation.currentEdition)
+                : puzzle.title}
+            </span>
+            <SeriesMenu navigation={puzzle.seriesNavigation} />
+          </h2>
           <ProgressMarks puzzle={puzzle} progress={progress} />
         </div>
         <div className="mt-2 space-y-2 text-[var(--ink-text)]">
@@ -676,10 +1187,28 @@ function Round({
           )}
         </div>
       </div>
+      {hints[0] && (
+        <aside
+          aria-label="Puzzle hint"
+          className={
+            panel +
+            ' flex items-center justify-between gap-3 border-[var(--ink-accent)] bg-[var(--ink-paper)] text-sm'
+          }
+        >
+          <p>{hints[0].text}</p>
+          <button
+            type="button"
+            className={action + ' shrink-0 border border-[var(--ink-border)]'}
+            onClick={() => setHints((queue) => queue.slice(1))}
+          >
+            Got it
+          </button>
+        </aside>
+      )}
       {puzzle.type === 'bijection' ? (
         <Matching puzzle={puzzle} {...play} />
       ) : puzzle.type === 'categorization' ? (
-        <Sorting puzzle={puzzle} {...play} note={setFeedback} />
+        <Sorting puzzle={puzzle} {...play} />
       ) : puzzle.type === 'themed' ? (
         <ul className={panel + ' divide-y divide-[var(--ink-border)] py-0 sm:py-0'}>
           {puzzle.clues.map((clue, index) => (
@@ -746,7 +1275,55 @@ function Round({
           <PublisherOrbsText block text={puzzle.footnote} />
         </div>
       )}
+      {puzzle.topics && puzzle.topics.length > 0 && (
+        <p className="text-center text-sm text-[var(--ink-muted)]">Tags: {puzzle.topics.map(topicLabel).join(', ')}</p>
+      )}
+      {flagging && (
+        <FlagDialog
+          target={flagging}
+          savedNote={flags[flagging.key]}
+          onSave={(message) => saveFlag(flagging.key, message)}
+          onClose={() => setFlagging(null)}
+        />
+      )}
     </section>
+  )
+}
+
+const VICTORY_ORBS = ['🟠', '🟢', '🔵', '🟣', '🟠', '🟢']
+
+/** Plays the non-blocking orb bloom celebration when a day finishes with at least 6 orbs. */
+function VictoryCelebration({ onDone }: { onDone: () => void }) {
+  useEffect(() => {
+    const timer = setTimeout(onDone, 2600)
+    return () => clearTimeout(timer)
+  }, [onDone])
+  return (
+    <div className="orbs-victory-celebration" role="status" aria-live="polite" aria-atomic="true">
+      <div className="relative h-56 w-56">
+        {VICTORY_ORBS.map((orb, i) => {
+          const angle = ((i * 60 - 90) * Math.PI) / 180
+          const x = Math.round(Math.cos(angle) * 86) + 'px'
+          const y = Math.round(Math.sin(angle) * 86) + 'px'
+          return (
+            <span
+              key={i}
+              aria-hidden="true"
+              className="orbs-victory-orb"
+              style={{ ['--orb-x' as string]: x, ['--orb-y' as string]: y, ['--orb-delay' as string]: i * 70 + 'ms' }}
+            >
+              {orb}
+            </span>
+          )
+        })}
+        <div className="orbs-victory-center flex h-full flex-col items-center justify-center gap-1 rounded-full bg-[var(--ink-paper)]/90 shadow-lg">
+          <span className="text-3xl" aria-hidden="true">
+            🏆
+          </span>
+          <span className="font-lora text-base font-bold text-[var(--ink-text)]">Day complete!</span>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -761,6 +1338,7 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
       >,
   )
   const [notice, setNotice] = useState('')
+  const [celebrating, setCelebrating] = useState(false)
   const untouched = ORB_COLORS.every((slot) => !progress[slot].correct.length && !progress[slot].misses)
   const over = (runs: Record<OrbColor, Progress>) => ORB_COLORS.every((slot) => orbsScored(playable[slot], runs[slot]))
   const finished = over(progress)
@@ -788,9 +1366,10 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
         localStorage.setItem(storageKey(slot), JSON.stringify(next[slot]))
       } catch {}
     if (!send || day < PUBLISHER_ORBS_RANKED_FROM || !over(next)) return
+    const score = ORB_COLORS.reduce((sum, slot) => sum + orbsOrbCount(playable[slot], next[slot]), 0)
+    if (!finished && score >= 6) setCelebrating(true)
     const moves = Object.fromEntries(ORB_COLORS.map((slot) => [slot, next[slot].moves])) as Partial<OrbsMoves>
     if (!ORB_COLORS.every((slot) => moves[slot])) return
-    const score = ORB_COLORS.reduce((sum, slot) => sum + orbsOrbCount(playable[slot], next[slot]), 0)
     logResult('orbs', score, score, day, { moves, solved: score === GAMES.orbs.max, sourceDate: day })
   }
 
@@ -852,6 +1431,7 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
         </Link>
         <Round
           key={color}
+          day={day}
           puzzle={playable[color]}
           color={color}
           progress={progress[color]}
@@ -861,6 +1441,7 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
     )
   return (
     <nav aria-label="Publisher Orbs puzzles" className="space-y-3" data-arrows="grab">
+      {celebrating && <VictoryCelebration onDone={() => setCelebrating(false)} />}
       {edition.originalDate && edition.originalDate !== day && (
         <p className="text-sm text-[var(--ink-muted)]">Originally published {edition.originalDate}</p>
       )}

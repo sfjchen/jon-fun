@@ -1,0 +1,40 @@
+/* Reveal stamp and log-plot marker animations modelled on fermi.gg. */
+
+@keyframes fermi-stamp-land {
+  0% {
+    opacity: 0.3;
+    transform: rotate(4deg) scale(1.35);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(4deg) scale(1);
+  }
+}
+
+@keyframes fermi-marker-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.fermi-stamp {
+  display: inline-block;
+  transform: rotate(4deg);
+  animation: fermi-stamp-land 0.28s cubic-bezier(0.2, 0.8, 0.25, 1.15) both;
+}
+
+.fermi-marker {
+  animation: fermi-marker-in 0.3s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fermi-stamp,
+  .fermi-marker {
+    animation: none;
+  }
+}

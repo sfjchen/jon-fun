@@ -23,6 +23,7 @@ import {
 } from '@/lib/fermi'
 import { fermiErrorFactor } from '@/lib/publisher-editions/formats'
 import { logResult } from '@/lib/results'
+import './fermi.css'
 
 const SIDE_LABEL: Record<FermiSide, string> = {
   high: 'Too high · ↑',
@@ -37,6 +38,7 @@ const CALC_KEYS = [
   ['4', '5', '6', '×'],
   ['1', '2', '3', '-'],
   ['0', '.', 'e', '+'],
+  ['(', ')', 'π', '%'],
 ] as const
 
 /** Formats a positive estimate or answer for compact display. */
@@ -57,7 +59,12 @@ function closenessPercent(factor: number): number {
 
 /** Evaluates a simple arithmetic calculator expression safely without eval. */
 function evaluateCalc(raw: string): number | null {
-  const cleaned = raw.replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '')
+  const cleaned = raw
+    .replace(/×/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/π/g, String(Math.PI))
+    .replace(/(\d+(?:\.\d+)?)%/g, '($1/100)')
+    .replace(/\s+/g, '')
   if (!cleaned || !/^[0-9+\-*/().eE]+$/.test(cleaned)) return null
   const tokens: (number | string)[] = []
   let i = 0
@@ -153,6 +160,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
   const [draft, setDraft] = useState('')
   const [inputError, setInputError] = useState('')
   const [notice, setNotice] = useState('')
+  const [copied, setCopied] = useState(false)
   const [toolOpen, setToolOpen] = useState<'calc' | 'scratch' | null>(null)
   const [calcExpr, setCalcExpr] = useState('')
   const [scratch, setScratch] = useState('')
@@ -467,7 +475,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                     <span className="rounded-full bg-black/25 px-2.5 py-0.5 text-xs tracking-wide uppercase">
                       {SIDE_LABEL[revealedSide]}
                     </span>
-                    <span className="text-lg font-extrabold text-[#FFE566] tabular-nums">
+                    <span className="fermi-stamp rounded-lg border-2 border-[#FFE566] bg-black/25 px-2.5 py-0.5 text-lg font-extrabold text-[#FFE566] tabular-nums">
                       {formatFermiFactor(revealedFactor)}
                     </span>
                   </div>
@@ -498,15 +506,19 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                       }}
                     />
                     <div
-                      className="absolute top-2 bottom-5 w-0.5 -translate-x-1/2 bg-[#FFE566]"
+                      className="fermi-marker absolute top-3 bottom-5 w-0.5 bg-[#FFE566]"
                       style={{ left: `${logPlotPercent(revealedGuess, round.answer)}%` }}
                     >
-                      <span className="absolute -top-0.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#FFE566]" />
+                      <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full bg-[#FFE566] px-1.5 py-0.5 text-[9px] leading-none font-extrabold text-[#191817] uppercase">
+                        You
+                      </span>
                     </div>
                     <div className="absolute inset-x-2 bottom-1 flex justify-between text-[10px] font-bold text-white/70">
-                      <span>÷1000</span>
+                      <span>÷1,000</span>
+                      <span>÷10</span>
                       <span>Answer</span>
-                      <span>×1000</span>
+                      <span>×10</span>
+                      <span>×1,000</span>
                     </div>
                   </div>
 
@@ -550,7 +562,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                   data-hotkey="Enter Space"
                   onClick={() => setRevealRound(null)}
                 >
-                  {activeIndex + 1 < FERMI_ROUNDS ? 'Next question' : 'See result'}
+                  {moves.length >= FERMI_ROUNDS ? 'See result' : activeIndex + 1 < FERMI_ROUNDS ? 'Next question' : 'See result'}
                 </button>
               </div>
             </div>
@@ -574,35 +586,46 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(share)
+                setCopied(true)
                 setNotice('Result copied.')
+                setTimeout(() => setCopied(false), 2000)
               } catch {
                 setNotice(share)
               }
             }}
           >
-            Share result
+            {copied ? 'Copied ✓' : 'Share result'}
           </button>
         </div>
       )}
 
       {moves.length > 0 && (
-        <ol className={`${card} space-y-2 text-sm`}>
+        <ol className={`${card} space-y-1 text-sm`}>
           {moves.map((guess, i) => {
             const item = puzzle.rounds[i]!
             const factor = fermiErrorFactor(guess, item.answer)
             const side = fermiSide(guess, item.answer)
+            const viewing = revealRound === i
             return (
-              <li key={i} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                <span className="min-w-0 flex-1 truncate">
-                  <span className="mr-1.5 font-semibold text-[var(--ink-muted)]">
-                    {String(i + 1).padStart(2, '0')}
+              <li key={i}>
+                <button
+                  type="button"
+                  onClick={() => setRevealRound(viewing && moves.length >= FERMI_ROUNDS ? null : i)}
+                  className={`flex w-full flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 rounded-lg px-2 py-1.5 text-left transition hover:bg-[var(--ink-bg)] ${
+                    viewing ? 'bg-[var(--ink-bg)] ring-1 ring-[#FF5E3A]' : ''
+                  }`}
+                >
+                  <span className="min-w-0 flex-1 truncate">
+                    <span className="mr-1.5 font-semibold text-[var(--ink-muted)]">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span>{item.prompt}</span>
                   </span>
-                  <span>{item.prompt}</span>
-                </span>
-                <span className="shrink-0 text-[var(--ink-muted)] tabular-nums">
-                  {formatQuantity(guess)} vs {formatQuantity(item.answer)} {item.unit} · {SIDE_ARROW[side]}{' '}
-                  <strong className="text-[var(--ink-text)]">{formatFermiFactor(factor)}</strong>
-                </span>
+                  <span className="shrink-0 text-[var(--ink-muted)] tabular-nums">
+                    {formatQuantity(guess)} vs {formatQuantity(item.answer)} {item.unit} · {SIDE_ARROW[side]}{' '}
+                    <strong className="text-[var(--ink-text)]">{formatFermiFactor(factor)}</strong>
+                  </span>
+                </button>
               </li>
             )
           })}

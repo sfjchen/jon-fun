@@ -49,6 +49,14 @@ const answerFields = {
   inputMask: mask.optional().catch(undefined),
 }
 const threshold = z.number().int().positive()
+const seriesNavigation = z
+  .object({
+    id: text,
+    currentEdition: threshold,
+    editions: z.array(z.object({ id: text, title: text, edition: threshold, path: text })),
+  })
+  .optional()
+  .catch(undefined)
 const base = {
   id: text,
   title: text,
@@ -57,6 +65,8 @@ const base = {
   notice: optionalText,
   footnote: optionalText,
   reveal: soft,
+  seriesNavigation,
+  topics: texts.optional().catch(undefined),
   /** Set here, not by the publisher: the round plays by the original's rules, which the first ranked days did not. */
   original: z.literal(true).optional(),
   starThresholds: z.tuple([threshold, threshold, threshold]),
