@@ -8,6 +8,7 @@
 
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
+import TravleMap from './TravleMap'
 import type { TravlePuzzle } from '@/lib/daily/travle'
 import { logResult } from '@/lib/results'
 import {
@@ -215,6 +216,8 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
               : `${puzzle.maxGuesses - guesses.length} guesses remaining`}
           </p>
         </div>
+
+        <TravleMap start={puzzle.start} target={puzzle.target} avoid={puzzle.avoid} attempts={progress.attempts} />
 
         {!finished && (
           <form onSubmit={handleFormSubmit} className="relative w-full space-y-2">

@@ -1,9 +1,9 @@
 'use client'
 
 /**
- * Fermi player: three ordered estimation questions from a dated sheet. Each round takes one positive numeric guess,
- * reveals the official answer with its error factor and direction, and scores the geometric mean error factor across
- * all three rounds (1.00× is exact; lower is better).
+ * Fermi player: three ordered estimation questions from a dated sheet. Matches fermi.gg's coral card,
+ * built-in calculator and scratch pad, log-scale reveal plot, and average error factor summary while
+ * preserving sfjc.dev's scoring, persistence, and sync.
  */
 
 import { useEffect, useState, type FormEvent } from 'react'
@@ -32,6 +32,13 @@ const SIDE_LABEL: Record<FermiSide, string> = {
 
 const SIDE_ARROW: Record<FermiSide, string> = { high: '↑', low: '↓', exact: '=' }
 
+const CALC_KEYS = [
+  ['7', '8', '9', '÷'],
+  ['4', '5', '6', '×'],
+  ['1', '2', '3', '-'],
+  ['0', '.', 'e', '+'],
+] as const
+
 /** Formats a positive estimate or answer for compact display. */
 function formatQuantity(value: number): string {
   if (!Number.isFinite(value)) return '—'
@@ -48,14 +55,107 @@ function closenessPercent(factor: number): number {
   return Math.round(ratio * 100)
 }
 
+/** Evaluates a simple arithmetic calculator expression safely without eval. */
+function evaluateCalc(raw: string): number | null {
+  const cleaned = raw.replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '')
+  if (!cleaned || !/^[0-9+\-*/().eE]+$/.test(cleaned)) return null
+  const tokens: (number | string)[] = []
+  let i = 0
+  while (i < cleaned.length) {
+    const ch = cleaned[i]!
+    const prev = tokens[tokens.length - 1]
+    const unary = (ch === '-' || ch === '+') && (tokens.length === 0 || typeof prev === 'string' && prev !== ')')
+    if (unary || (ch >= '0' && ch <= '9') || ch === '.') {
+      const rest = cleaned.slice(i)
+      const match = rest.match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/)
+      if (!match) return null
+      const num = Number(match[0])
+      if (!Number.isFinite(num)) return null
+      tokens.push(num)
+      i += match[0].length
+    } else if ('+-*/()'.includes(ch)) {
+      tokens.push(ch)
+      i += 1
+    } else {
+      return null
+    }
+  }
+
+  let pos = 0
+  function parseExpr(): number | null {
+    let left = parseTerm()
+    if (left === null) return null
+    while (tokens[pos] === '+' || tokens[pos] === '-') {
+      const op = tokens[pos++]
+      const right = parseTerm()
+      if (right === null) return null
+      left = op === '+' ? left + right : left - right
+    }
+    return left
+  }
+  function parseTerm(): number | null {
+    let left = parseFactor()
+    if (left === null) return null
+    while (tokens[pos] === '*' || tokens[pos] === '/') {
+      const op = tokens[pos++]
+      const right = parseFactor()
+      if (right === null) return null
+      if (op === '/' && right === 0) return null
+      left = op === '*' ? left * right : left / right
+    }
+    return left
+  }
+  function parseFactor(): number | null {
+    const tok = tokens[pos]
+    if (typeof tok === 'number') {
+      pos++
+      return tok
+    }
+    if (tok === '(') {
+      pos++
+      const inner = parseExpr()
+      if (inner === null || tokens[pos] !== ')') return null
+      pos++
+      return inner
+    }
+    return null
+  }
+
+  const out = parseExpr()
+  if (out === null || pos !== tokens.length || !Number.isFinite(out)) return null
+  return out
+}
+
+/** Extracts optional crowd histogram bars and percentile if present on a round object. */
+function crowdInfo(round: Record<string, unknown>): { bars: number[]; percentile?: number } | null {
+  const rawBars = round.histogram ?? round.crowdHistogram ?? round.buckets
+  if (!Array.isArray(rawBars) || rawBars.length < 3 || !rawBars.every((n) => typeof n === 'number' && n >= 0)) {
+    return null
+  }
+  const pct = typeof round.percentile === 'number' && Number.isFinite(round.percentile) ? round.percentile : undefined
+  return pct !== undefined ? { bars: rawBars, percentile: pct } : { bars: rawBars }
+}
+
+/** Computes the 0–100 horizontal position of a guess on a ±3-decade log10 plot centered on the answer. */
+function logPlotPercent(guess: number, answer: number): number {
+  if (guess <= 0 || answer <= 0) return 50
+  const decades = Math.log10(guess / answer)
+  const clamped = Math.max(-3, Math.min(3, decades))
+  return 50 + (clamped / 3) * 45
+}
+
 /** Plays a three-round Fermi sheet and syncs the finished average error factor. */
 export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; dailyDay: string }) {
   const key = fermiRunKey(dailyDay)
+  const padKey = `${key}:scratch`
   const [moves, setMoves] = useState<number[] | null>(null)
   const [revealRound, setRevealRound] = useState<number | null>(null)
   const [draft, setDraft] = useState('')
   const [inputError, setInputError] = useState('')
   const [notice, setNotice] = useState('')
+  const [toolOpen, setToolOpen] = useState<'calc' | 'scratch' | null>(null)
+  const [calcExpr, setCalcExpr] = useState('')
+  const [scratch, setScratch] = useState('')
 
   useEffect(() => {
     function restore() {
@@ -69,18 +169,22 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
       } catch {
         setMoves([])
       }
+      try {
+        setScratch(localStorage.getItem(padKey) ?? '')
+      } catch {
+        setScratch('')
+      }
       setRevealRound(null)
       setDraft('')
       setInputError('')
     }
-    /** Reloads the run when another tab or a synced device changed it, leaving a draft alone otherwise. */
     const changed = (e: StorageEvent) => {
       if (e.key === key) restore()
     }
     restore()
     window.addEventListener('storage', changed)
     return () => window.removeEventListener('storage', changed)
-  }, [key])
+  }, [key, padKey])
 
   if (!moves) return <p>Loading sheet…</p>
 
@@ -97,10 +201,12 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
   const revealedFactor =
     revealed && revealedGuess !== undefined ? fermiErrorFactor(revealedGuess, round.answer) : undefined
   const revealedSide = revealed && revealedGuess !== undefined ? fermiSide(revealedGuess, round.answer) : undefined
+  const crowd = revealed ? crowdInfo(round as unknown as Record<string, unknown>) : null
 
   const parsedDraft = parseFermiInput(draft)
-  const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
-  const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
+  const calcValue = evaluateCalc(calcExpr)
+
+  const card = 'rounded-2xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
 
   /** Records one positive estimate, reveals the official answer, and logs the final score on round 3. */
   function submitGuess(event: FormEvent) {
@@ -135,10 +241,38 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
     }
   }
 
+  function updateScratch(text: string) {
+    setScratch(text)
+    try {
+      localStorage.setItem(padKey, text)
+    } catch {
+      // Ignore storage quota errors for scratch notes.
+    }
+  }
+
   return (
     <section className="mx-auto w-full max-w-xl space-y-3" data-testid="fermi-play">
       <div className={`${card} flex items-center justify-between py-3 font-semibold`}>
-        <p>{playing ? `${activeIndex + 1}/${FERMI_ROUNDS}` : 'Finished'}</p>
+        <div className="flex items-center gap-1.5">
+          {Array.from({ length: FERMI_ROUNDS }, (_, i) => {
+            const done = i < moves.length && !(revealed && i === revealRound)
+            const current = i === activeIndex
+            return (
+              <span
+                key={i}
+                className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold tabular-nums ${
+                  current
+                    ? 'bg-[#FF5E3A] text-white'
+                    : done
+                      ? 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300'
+                      : 'bg-[var(--ink-bg)] text-[var(--ink-muted)]'
+                }`}
+              >
+                0{i + 1}
+              </span>
+            )
+          })}
+        </div>
         <p className="text-sm text-[var(--ink-muted)]">No. {puzzle.editionId}</p>
         <p className="tabular-nums" data-testid={playing ? undefined : 'fermi-result'}>
           {currentScore !== null ? formatFermiFactor(currentScore) : '—'}
@@ -146,78 +280,245 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
       </div>
 
       {playing && round && (
-        <div className={`${card} space-y-4`}>
-          <div className="space-y-1.5">
-            <p className="text-xs font-semibold tracking-wide text-[var(--ink-muted)] uppercase">
-              Question {activeIndex + 1} of {FERMI_ROUNDS} · {round.unit}
-            </p>
-            <h2 className="text-lg leading-snug font-bold sm:text-xl">{round.prompt}</h2>
-            {round.qualifier && <p className="text-sm text-[var(--ink-muted)]">{round.qualifier}</p>}
+        <div className="rounded-[24px] bg-[#FF5E3A] p-5 text-white shadow-lg transition-colors duration-300 sm:p-6">
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2 text-xs font-extrabold tracking-widest text-white/80 uppercase">
+              <span>
+                Question {activeIndex + 1} of {FERMI_ROUNDS} · {round.unit}
+              </span>
+              {!revealed && (
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setToolOpen((cur) => (cur === 'calc' ? null : 'calc'))}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide uppercase transition ${
+                      toolOpen === 'calc' ? 'bg-[#FFE566] text-[#191817]' : 'bg-black/20 text-white hover:bg-black/30'
+                    }`}
+                  >
+                    Calc
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setToolOpen((cur) => (cur === 'scratch' ? null : 'scratch'))}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide uppercase transition ${
+                      toolOpen === 'scratch'
+                        ? 'bg-[#FFE566] text-[#191817]'
+                        : 'bg-black/20 text-white hover:bg-black/30'
+                    }`}
+                  >
+                    Scratch
+                  </button>
+                </div>
+              )}
+            </div>
+            <h2 className="text-xl leading-snug font-extrabold tracking-tight sm:text-2xl">{round.prompt}</h2>
+            {round.qualifier && <p className="text-sm text-white/85">{round.qualifier}</p>}
           </div>
 
           {!revealed ? (
-            <form onSubmit={submitGuess} className="space-y-3">
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <label className="sr-only" htmlFor="fermi-guess-input">
-                  Your estimate in {round.unit}
-                </label>
-                <input
-                  id="fermi-guess-input"
-                  type="text"
-                  inputMode="decimal"
-                  autoComplete="off"
-                  autoFocus
-                  value={draft}
-                  onChange={(e) => {
-                    setDraft(e.target.value)
-                    if (inputError) setInputError('')
-                  }}
-                  placeholder={`Estimate (${round.unit})`}
-                  className="min-h-11 flex-1 rounded-xl border border-[var(--ink-border)] bg-[var(--ink-bg)] px-3.5 py-2 text-base tabular-nums focus:border-[var(--game-color)] focus:outline-none"
-                />
-                <button type="submit" className={button}>
-                  Lock in
-                </button>
-              </div>
-
-              {parsedDraft !== null && draft.trim() !== String(parsedDraft) && (
-                <p className="text-xs text-[var(--ink-muted)] tabular-nums">
-                  = {formatQuantity(parsedDraft)} {round.unit}
-                </p>
+            <div className="mt-5 space-y-3">
+              {toolOpen === 'calc' && (
+                <div className="rounded-2xl bg-[#191817]/90 p-3.5 text-white shadow-inner">
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <input
+                      type="text"
+                      value={calcExpr}
+                      onChange={(e) => setCalcExpr(e.target.value)}
+                      placeholder="e.g. 330e6 * 2.5"
+                      aria-label="Calculator expression"
+                      className="min-w-0 flex-1 rounded-lg bg-white/10 px-2.5 py-1.5 font-mono text-sm text-white placeholder:text-white/40 focus:outline-none"
+                    />
+                    <span className="shrink-0 font-mono text-sm font-bold text-[#FFE566] tabular-nums">
+                      {calcValue !== null ? `= ${formatQuantity(calcValue)}` : ''}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-4 gap-1.5">
+                    {CALC_KEYS.flat().map((k) => (
+                      <button
+                        key={k}
+                        type="button"
+                        onClick={() => setCalcExpr((prev) => prev + k)}
+                        className="h-9 rounded-lg bg-white/10 font-mono text-sm font-bold hover:bg-white/20"
+                      >
+                        {k}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => setCalcExpr('')}
+                      className="h-9 rounded-lg bg-white/10 text-xs font-bold uppercase hover:bg-white/20"
+                    >
+                      C
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCalcExpr((prev) => prev.slice(0, -1))}
+                      className="h-9 rounded-lg bg-white/10 text-sm font-bold hover:bg-white/20"
+                    >
+                      ⌫
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (calcValue !== null) setCalcExpr(String(calcValue))
+                      }}
+                      className="h-9 rounded-lg bg-white/20 font-mono text-sm font-bold hover:bg-white/30"
+                    >
+                      =
+                    </button>
+                    <button
+                      type="button"
+                      disabled={calcValue === null || calcValue <= 0}
+                      onClick={() => {
+                        if (calcValue !== null && calcValue > 0) {
+                          setDraft(String(calcValue))
+                          setInputError('')
+                        }
+                      }}
+                      className="h-9 rounded-lg bg-[#FFE566] text-xs font-extrabold text-[#191817] uppercase disabled:opacity-40"
+                    >
+                      Use
+                    </button>
+                  </div>
+                </div>
               )}
 
-              {inputError && (
-                <p role="alert" className="text-sm text-rose-600">
-                  {inputError}
-                </p>
+              {toolOpen === 'scratch' && (
+                <div className="rounded-2xl bg-[#191817]/90 p-3.5 text-white shadow-inner">
+                  <div className="mb-1.5 flex items-center justify-between text-xs font-bold tracking-wide text-white/70 uppercase">
+                    <span>Scratch pad</span>
+                    <button
+                      type="button"
+                      onClick={() => updateScratch('')}
+                      className="text-white/70 underline hover:text-white"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                  <textarea
+                    rows={3}
+                    value={scratch}
+                    onChange={(e) => updateScratch(e.target.value)}
+                    placeholder="Break down your estimate…"
+                    aria-label="Scratch pad"
+                    className="w-full resize-y rounded-lg bg-white/10 p-2.5 font-mono text-sm text-white placeholder:text-white/40 focus:outline-none"
+                  />
+                </div>
               )}
-            </form>
+
+              <form onSubmit={submitGuess} className="space-y-2.5">
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <label className="sr-only" htmlFor="fermi-guess-input">
+                    Your estimate in {round.unit}
+                  </label>
+                  <input
+                    id="fermi-guess-input"
+                    type="text"
+                    inputMode="decimal"
+                    autoComplete="off"
+                    autoFocus
+                    value={draft}
+                    onChange={(e) => {
+                      setDraft(e.target.value)
+                      if (inputError) setInputError('')
+                    }}
+                    placeholder={`Estimate (${round.unit})`}
+                    className="min-h-12 flex-1 rounded-full bg-white px-4 py-2 text-base font-bold text-[#191817] tabular-nums placeholder:font-normal placeholder:text-[#191817]/45 focus:ring-2 focus:ring-[#FFE566] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="min-h-12 rounded-full bg-[#FFE566] px-6 py-2 text-sm font-extrabold tracking-wider text-[#191817] uppercase shadow-md hover:brightness-95"
+                  >
+                    Lock in
+                  </button>
+                </div>
+
+                {parsedDraft !== null && draft.trim() !== String(parsedDraft) && (
+                  <p className="px-2 text-xs font-semibold text-white/90 tabular-nums">
+                    = {formatQuantity(parsedDraft)} {round.unit}
+                  </p>
+                )}
+
+                {inputError && (
+                  <p role="alert" className="rounded-lg bg-black/25 px-3 py-1.5 text-sm font-semibold text-[#FFE566]">
+                    {inputError}
+                  </p>
+                )}
+              </form>
+            </div>
           ) : (
-            <div className="space-y-3 rounded-xl border border-[var(--ink-border)] bg-[var(--ink-bg)] p-3.5 sm:p-4">
+            <div className="mt-5 space-y-4 rounded-2xl bg-black/20 p-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <p className="text-xs text-[var(--ink-muted)]">Your estimate</p>
-                  <p className="text-lg font-bold tabular-nums">
+                  <p className="text-xs font-bold tracking-wide text-white/70 uppercase">Your estimate</p>
+                  <p className="text-xl font-extrabold tabular-nums">
                     {revealedGuess !== undefined ? formatQuantity(revealedGuess) : '—'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[var(--ink-muted)]">Official answer</p>
-                  <p className="text-lg font-bold tabular-nums" style={{ color: 'var(--game-color)' }}>
-                    {formatQuantity(round.answer)}
-                  </p>
+                  <p className="text-xs font-bold tracking-wide text-white/70 uppercase">Official answer</p>
+                  <p className="text-xl font-extrabold text-[#FFE566] tabular-nums">{formatQuantity(round.answer)}</p>
                 </div>
               </div>
 
-              {revealedFactor !== undefined && revealedSide && (
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-sm font-semibold">
-                    <span>{SIDE_LABEL[revealedSide]}</span>
-                    <span className="tabular-nums">{formatFermiFactor(revealedFactor)}</span>
+              {revealedFactor !== undefined && revealedSide && revealedGuess !== undefined && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-sm font-bold">
+                    <span className="rounded-full bg-black/25 px-2.5 py-0.5 text-xs tracking-wide uppercase">
+                      {SIDE_LABEL[revealedSide]}
+                    </span>
+                    <span className="text-lg font-extrabold text-[#FFE566] tabular-nums">
+                      {formatFermiFactor(revealedFactor)}
+                    </span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--ink-paper)]">
+
+                  {/* Log-scale plot centered on official answer (50%), with crowd histogram when available */}
+                  <div className="relative h-24 w-full overflow-hidden rounded-xl bg-black/20 px-2 pt-3 pb-5">
+                    {crowd && (
+                      <div className="absolute inset-x-2 top-3 bottom-5 flex items-end gap-0.5">
+                        {crowd.bars.map((count, idx) => {
+                          const maxBar = Math.max(1, ...crowd.bars)
+                          return (
+                            <div key={idx} className="flex h-full min-w-0 flex-1 items-end">
+                              <div
+                                className="w-full rounded-t-sm bg-white/30"
+                                style={{ height: `${Math.max(4, (count / maxBar) * 100)}%` }}
+                              />
+                            </div>
+                          )
+                        })}
+                      </div>
+                    )}
                     <div
-                      className="h-full rounded-full bg-[var(--game-color)] transition-[width] duration-300 motion-reduce:transition-none"
+                      className="absolute top-2 bottom-5 w-0.5 -translate-x-1/2"
+                      style={{
+                        left: '50%',
+                        background:
+                          'repeating-linear-gradient(to bottom, rgba(255,255,255,0.85) 0 4px, transparent 4px 8px)',
+                      }}
+                    />
+                    <div
+                      className="absolute top-2 bottom-5 w-0.5 -translate-x-1/2 bg-[#FFE566]"
+                      style={{ left: `${logPlotPercent(revealedGuess, round.answer)}%` }}
+                    >
+                      <span className="absolute -top-0.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#FFE566]" />
+                    </div>
+                    <div className="absolute inset-x-2 bottom-1 flex justify-between text-[10px] font-bold text-white/70">
+                      <span>÷1000</span>
+                      <span>Answer</span>
+                      <span>×1000</span>
+                    </div>
+                  </div>
+
+                  {crowd?.percentile !== undefined && (
+                    <p className="text-center text-xs font-semibold text-white/85">
+                      Better than {Math.round(crowd.percentile)}% of players
+                    </p>
+                  )}
+
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-black/25">
+                    <div
+                      className="h-full rounded-full bg-[#FFE566] transition-[width] duration-300 motion-reduce:transition-none"
                       style={{ width: `${closenessPercent(revealedFactor)}%` }}
                     />
                   </div>
@@ -225,14 +526,14 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
               )}
 
               {(round.source || round.reference) && (
-                <p className="text-xs text-[var(--ink-muted)]">
+                <p className="text-xs text-white/80">
                   Source:{' '}
                   {round.reference ? (
                     <a
                       href={round.reference}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline hover:text-[var(--ink-text)]"
+                      className="underline hover:text-white"
                     >
                       {round.source ?? round.reference}
                     </a>
@@ -243,7 +544,12 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
               )}
 
               <div className="flex justify-center pt-1">
-                <button type="button" className={button} data-hotkey="Enter Space" onClick={() => setRevealRound(null)}>
+                <button
+                  type="button"
+                  className="min-h-11 rounded-full bg-[#FFE566] px-6 py-2 text-sm font-extrabold tracking-wider text-[#191817] uppercase shadow-md hover:brightness-95"
+                  data-hotkey="Enter Space"
+                  onClick={() => setRevealRound(null)}
+                >
                   {activeIndex + 1 < FERMI_ROUNDS ? 'Next question' : 'See result'}
                 </button>
               </div>
@@ -253,15 +559,17 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
       )}
 
       {!playing && currentScore !== null && (
-        <div className={`${card} space-y-3 text-center`}>
-          <p className="text-xs font-semibold tracking-wide text-[var(--ink-muted)] uppercase">Average error factor</p>
-          <h2 className="text-3xl font-bold tabular-nums">{formatFermiFactor(currentScore)}</h2>
-          <p className="text-sm text-[var(--ink-muted)]">
+        <div className="space-y-3 rounded-[24px] bg-[#FF5E3A] p-6 text-center text-white shadow-lg">
+          <p className="text-xs font-extrabold tracking-widest text-white/80 uppercase">Average error factor</p>
+          <h2 className="text-4xl font-extrabold tracking-tight text-[#FFE566] tabular-nums">
+            {formatFermiFactor(currentScore)}
+          </h2>
+          <p className="text-sm text-white/90">
             <SavedNote />
           </p>
           <button
             type="button"
-            className={button}
+            className="min-h-11 rounded-full bg-[#FFE566] px-6 py-2 text-sm font-extrabold tracking-wider text-[#191817] uppercase shadow-md hover:brightness-95"
             data-hotkey="s"
             onClick={async () => {
               try {

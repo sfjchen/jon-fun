@@ -770,15 +770,37 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
     }
   }
 
-  const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
-  const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
+  const card =
+    'rounded-2xl border border-[#d4ded7] bg-[#fffefa] text-[#172d30] p-4 sm:p-5 dark:border-[#273b3c] dark:bg-[#10191d] dark:text-[#e4eeee]'
+  const button =
+    'min-h-11 rounded-full bg-[#076773] px-5 py-2 font-semibold text-white transition hover:brightness-110'
   const share = finalReplay ? perceptleShareText(puzzle, finalReplay.scores) : ''
 
   return (
     <section className="mx-auto w-full max-w-xl space-y-3" data-testid="perceptle-play">
       <div className={`${card} flex items-center justify-between py-3 font-semibold`}>
-        <p>{playing ? `Test ${activeIndex + 1}/${puzzle.events.length}` : 'Finished'}</p>
-        <p className="text-sm text-[var(--ink-muted)]">
+        <div className="flex items-center gap-1.5">
+          {puzzle.events.map((id, i) => {
+            const done = i < scores.length && !(pendingReveal !== null && i === activeIndex)
+            const current = playing && i === activeIndex
+            return (
+              <span
+                key={id}
+                title={PERCEPTLE_META[id].name}
+                className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
+                  current
+                    ? 'bg-[#076773] text-white'
+                    : done
+                      ? 'bg-[#e0f0ec] text-[#076773] dark:bg-[#14212a] dark:text-[#71d8dd]'
+                      : 'bg-[#eef1e9] text-[#586c6d] dark:bg-[#172227] dark:text-[#7d9496]'
+                }`}
+              >
+                {i + 1}
+              </span>
+            )
+          })}
+        </div>
+        <p className="text-sm text-[#586c6d] dark:text-[#8ea5a7]">
           #{puzzle.editionId}
           {puzzle.variant === 'friday' ? ' · Friday' : ''}
         </p>
@@ -788,33 +810,52 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
       </div>
 
       {playing && activeEvent && (
-        <div className={`${card} space-y-3`}>
-          <EventStage
-            key={`${activeIndex}-${activeEvent}`}
-            eventId={activeEvent}
-            seed={puzzle.seed}
-            variant={puzzle.variant}
-            onComplete={handleEventComplete}
-          />
-          {pendingReveal !== null && (
-            <div className="flex flex-col items-center gap-2 pt-1">
-              <p className="text-base font-bold tabular-nums">
-                {PERCEPTLE_META[activeEvent].emoji} {PERCEPTLE_META[activeEvent].name}: {scores[activeIndex]}/100
-              </p>
-              <button type="button" className={button} data-hotkey="Enter Space" onClick={() => setPendingReveal(null)}>
-                {activeIndex + 1 < puzzle.events.length ? 'Next test' : 'See grade'}
-              </button>
-            </div>
-          )}
+        <div className="overflow-hidden rounded-2xl border border-[#273b3c] bg-[#0c1014] text-[#dce8e8] shadow-lg">
+          <div className="flex items-center justify-between border-b border-[#29383f] bg-[#14212a] px-4 py-2 text-xs font-semibold">
+            <span className="text-[#71d8dd]">
+              {PERCEPTLE_META[activeEvent].emoji} {PERCEPTLE_META[activeEvent].name}
+            </span>
+            <span className="text-[#aebfc5]">
+              Test {activeIndex + 1} of {puzzle.events.length}
+            </span>
+          </div>
+          <div className="space-y-3 p-4 sm:p-5">
+            <EventStage
+              key={`${activeIndex}-${activeEvent}`}
+              eventId={activeEvent}
+              seed={puzzle.seed}
+              variant={puzzle.variant}
+              onComplete={handleEventComplete}
+            />
+            {pendingReveal !== null && (
+              <div className="flex flex-col items-center gap-2.5 rounded-xl border border-[#29383f] bg-[#14212a]/80 p-3.5">
+                <p className="text-base font-bold text-[#71d8dd] tabular-nums">
+                  {PERCEPTLE_META[activeEvent].emoji} {PERCEPTLE_META[activeEvent].name}: {scores[activeIndex]}/100
+                </p>
+                <div className="h-1.5 w-48 overflow-hidden rounded-full bg-[#20323b]">
+                  <div
+                    className="h-full rounded-full bg-[#71d8dd] transition-[width] duration-300 motion-reduce:transition-none"
+                    style={{ width: `${scores[activeIndex] ?? 0}%` }}
+                  />
+                </div>
+                <button type="button" className={button} data-hotkey="Enter Space" onClick={() => setPendingReveal(null)}>
+                  {activeIndex + 1 < puzzle.events.length ? 'Next test' : 'See grade'}
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       )}
 
       {!playing && finalReplay && (
         <div className={`${card} space-y-3 text-center`}>
-          <h2 className="text-3xl font-bold tabular-nums">
+          <p className="inline-block rounded-full bg-[#e0f0ec] px-3 py-0.5 text-xs font-bold tracking-wider text-[#076773] uppercase dark:bg-[#14212a] dark:text-[#71d8dd]">
+            Final grade
+          </p>
+          <h2 className="text-3xl font-bold tracking-tight tabular-nums">
             {finalReplay.grade} · {finalReplay.total}/100
           </h2>
-          <p className="text-sm text-[var(--ink-muted)]">
+          <p className="text-sm text-[#586c6d] dark:text-[#8ea5a7]">
             <SavedNote />
           </p>
           <button
@@ -840,10 +881,15 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
           {puzzle.events.map((id, i) => {
             const s = scores[i]
             return (
-              <li key={id} className="rounded-lg border border-[var(--ink-border)] bg-[var(--ink-bg)] p-2">
+              <li
+                key={id}
+                className="rounded-xl border border-[#d4ded7] bg-[#f5f4ee] p-2 dark:border-[#273b3c] dark:bg-[#14212a]"
+              >
                 <div aria-hidden="true">{PERCEPTLE_META[id].emoji}</div>
-                <div className="text-xs text-[var(--ink-muted)]">{PERCEPTLE_META[id].name}</div>
-                <div className="font-bold tabular-nums">{s !== undefined ? s : '—'}</div>
+                <div className="text-xs text-[#586c6d] dark:text-[#8ea5a7]">{PERCEPTLE_META[id].name}</div>
+                <div className="font-bold text-[#076773] tabular-nums dark:text-[#71d8dd]">
+                  {s !== undefined ? s : '—'}
+                </div>
               </li>
             )
           })}

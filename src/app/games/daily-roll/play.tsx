@@ -147,36 +147,84 @@ function computeLiveState(puzzle: DailyRollPuzzle, run: DailyRollRun, now: numbe
   return { replay, mult, prog, stallS: stall, timeLeftS }
 }
 
-/** Renders the winter hillside and snowball that grows as answers are named. */
-function SnowballHill({ count, mult, whiteout }: { count: number; mult: number; whiteout: boolean }) {
-  const radius = Math.min(26, 9 + count * 1.1)
-  const cx = Math.min(280, 42 + count * 14)
-  const slopeY = 34 + (cx / 320) * 32
+/** Renders the winter hillside, pine silhouettes, falling snow and snowball that grows as answers are named. */
+function SnowballHill({
+  count,
+  mult,
+  whiteout,
+  active,
+}: {
+  count: number
+  mult: number
+  whiteout: boolean
+  active: boolean
+}) {
+  const radius = Math.min(24, 9 + count * 1.1)
+  const cx = Math.min(282, 42 + count * 13)
+  const slopeY = 38 + (cx / 320) * 34
   const multColor = MULT_COLORS[Math.min(MULT_COLORS.length - 1, Math.max(0, mult - 1))]
+  const angle = count * 48
   return (
     <svg
-      viewBox="0 0 320 84"
-      className="h-20 w-full rounded-lg border border-[var(--ink-border)] bg-gradient-to-b from-[#B9DAEE]/40 to-[#EAF3F9]/60 dark:from-[#060F19]/70 dark:to-[#17304C]/70"
+      viewBox="0 0 320 96"
+      className="h-28 w-full rounded-xl border border-[#C9DDEA] bg-gradient-to-b from-[#B9DAEE] to-[#EAF3F9] dark:border-[#1F3954] dark:from-[#060F19] dark:to-[#17304C]"
       aria-hidden="true"
     >
-      <path d="M0 44 Q110 38 220 56 T320 66 L320 84 L0 84 Z" fill="var(--ink-bg)" opacity="0.7" />
-      <path d="M0 32 L320 68 L320 84 L0 84 Z" fill="var(--ink-paper)" stroke="var(--ink-border)" strokeWidth="1.2" />
-      <circle
-        cx={cx}
-        cy={slopeY - radius + 3}
-        r={radius}
-        fill={whiteout ? '#E8F6FF' : '#FFFFFF'}
-        stroke={multColor}
-        strokeWidth="2.4"
-        className="transition-all duration-300"
+      {/* Distant mountain ridge */}
+      <path
+        d="M0 54 L46 28 L94 48 L152 22 L214 50 L268 30 L320 52 L320 96 L0 96 Z"
+        className="fill-[#D3E5F0] dark:fill-[#1A3450]"
       />
-      <circle
-        cx={cx - radius * 0.28}
-        cy={slopeY - radius - radius * 0.15 + 3}
-        r={radius * 0.22}
-        fill={multColor}
-        opacity="0.25"
+      {/* Mid hill */}
+      <path
+        d="M0 52 Q110 42 220 62 T320 72 L320 96 L0 96 Z"
+        className="fill-[#E6F0F6] dark:fill-[#24445F]"
       />
+      {/* Pine trees */}
+      {[28, 76, 250, 294].map((tx, idx) => {
+        const ty = 42 + (tx / 320) * 28
+        return (
+          <polygon
+            key={idx}
+            points={`${tx},${ty - 14} ${tx - 6},${ty} ${tx + 6},${ty}`}
+            className="fill-[#A3BFD1] dark:fill-[#2C4C6A]"
+          />
+        )
+      })}
+      {/* Falling snowflakes when active */}
+      {active &&
+        [36, 92, 148, 204, 260, 302].map((fx, idx) => (
+          <circle
+            key={idx}
+            cx={fx}
+            cy={12 + ((idx * 17) % 28)}
+            r={1.4}
+            className="fill-white/80 motion-safe:animate-pulse"
+          />
+        ))}
+      {/* Foreground snow slope */}
+      <path
+        d="M0 36 L320 74 L320 96 L0 96 Z"
+        className="fill-[#FBFDFF] stroke-[#BFD8E8] dark:fill-[#DCE8F1] dark:stroke-[#9FBBD0]"
+        strokeWidth="1.4"
+      />
+      {/* Rolling snowball */}
+      <g transform={`translate(${cx}, ${slopeY - radius + 3})`}>
+        <ellipse cx="0" cy={radius - 1} rx={radius * 0.85} ry={3} fill="rgba(15,34,54,0.18)" />
+        <circle
+          cx="0"
+          cy="0"
+          r={radius}
+          fill={whiteout ? '#E8F6FF' : '#FFFFFF'}
+          stroke={multColor}
+          strokeWidth="2.5"
+          className="transition-all duration-300 motion-reduce:transition-none"
+        />
+        <g transform={`rotate(${angle})`}>
+          <circle cx={-radius * 0.3} cy={-radius * 0.2} r={radius * 0.18} fill={multColor} opacity="0.28" />
+          <circle cx={radius * 0.25} cy={radius * 0.22} r={radius * 0.12} fill="#BFD8E8" opacity="0.6" />
+        </g>
+      </g>
     </svg>
   )
 }
@@ -301,54 +349,96 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
     }
   }
 
-  const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
-  const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
+  const card =
+    'rounded-2xl border border-[#D3E2EC] bg-[#FFFFFF] text-[#0F2236] p-4 sm:p-5 dark:border-[#1F3954] dark:bg-[#112236] dark:text-[#E7F0F7]'
+  const button = 'min-h-11 rounded-full bg-[#2F7FB5] px-5 py-2 font-semibold text-white hover:brightness-95'
   const share = dailyRollShareText(puzzle, live.replay)
   const missedAnswers =
     run.over && !puzzle.category.numeric && puzzle.category.answers
       ? compiled.names.filter((name) => !live.replay.foundNames.includes(name))
       : []
 
+  const stallPct =
+    (live.mult > 1 || live.prog > 0) && !run.over
+      ? Math.max(0, Math.min(100, ((DAILY_ROLL_STALL_S - live.stallS) / DAILY_ROLL_STALL_S) * 100))
+      : 0
+
   return (
     <section className="mx-auto w-full max-w-xl space-y-3" data-testid="daily-roll-play">
       <div className={`${card} space-y-3`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <h2 className="text-lg font-bold sm:text-xl">{puzzle.category.name}</h2>
-            <p className="text-xs text-[var(--ink-muted)]">
+            <h2 className="text-lg font-extrabold tracking-tight sm:text-xl">{puzzle.category.name}</h2>
+            <p className="text-xs text-[#5A6F82] dark:text-[#8DA5BB]">
               Edition #{puzzle.editionId} · {puzzle.category.unit}
               {poolSize !== null ? ` (${live.replay.n}/${poolSize})` : ` (${live.replay.n})`}
             </p>
           </div>
-          <div className="flex items-center gap-3 tabular-nums">
-            <span
-              className="rounded-full px-2.5 py-0.5 text-sm font-bold text-white"
-              style={{ backgroundColor: multColor }}
-            >
-              {live.mult}×
-            </span>
-            <span className="text-lg font-bold">{live.replay.score.toLocaleString()} pts</span>
-            <span
-              className={`min-w-14 text-right text-lg font-bold ${
-                live.timeLeftS <= 8 && run.startedAt !== null && !run.over ? 'text-rose-600' : ''
-              }`}
-              data-testid="daily-roll-clock"
-            >
-              {live.timeLeftS.toFixed(1)}s
-            </span>
+          <div className="grid grid-cols-3 gap-1.5 text-center tabular-nums">
+            <div className="rounded-xl border border-[#D3E2EC] bg-[#EDF3F7]/80 px-2.5 py-1 dark:border-[#1F3954] dark:bg-[#0A1622]/70">
+              <p className="text-[10px] font-bold tracking-wider text-[#5A6F82] uppercase dark:text-[#8DA5BB]">
+                Mult
+              </p>
+              <p className="text-sm font-extrabold" style={{ color: multColor }}>
+                {live.mult}×
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#D3E2EC] bg-[#EDF3F7]/80 px-2.5 py-1 dark:border-[#1F3954] dark:bg-[#0A1622]/70">
+              <p className="text-[10px] font-bold tracking-wider text-[#5A6F82] uppercase dark:text-[#8DA5BB]">
+                Score
+              </p>
+              <p className="text-sm font-extrabold">{live.replay.score.toLocaleString()}</p>
+            </div>
+            <div className="rounded-xl border border-[#D3E2EC] bg-[#EDF3F7]/80 px-2.5 py-1 dark:border-[#1F3954] dark:bg-[#0A1622]/70">
+              <p className="text-[10px] font-bold tracking-wider text-[#5A6F82] uppercase dark:text-[#8DA5BB]">
+                Time
+              </p>
+              <p
+                className={`text-sm font-extrabold ${
+                  live.timeLeftS <= 8 && run.startedAt !== null && !run.over ? 'text-[#E4532A]' : ''
+                }`}
+                data-testid="daily-roll-clock"
+              >
+                {live.timeLeftS.toFixed(1)}s
+              </p>
+            </div>
           </div>
         </div>
 
-        <SnowballHill count={live.replay.n} mult={live.mult} whiteout={live.replay.whiteoutBonus > 0} />
+        <SnowballHill
+          count={live.replay.n}
+          mult={live.mult}
+          whiteout={live.replay.whiteoutBonus > 0}
+          active={run.startedAt !== null && !run.over}
+        />
 
         {(live.mult > 1 || live.prog > 0) && !run.over && (
-          <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
-            <span>
-              Streak: {live.prog}/{DAILY_ROLL_STEP} to next tier
-            </span>
-            <span className="tabular-nums">
-              Stall drop in {Math.max(0, DAILY_ROLL_STALL_S - live.stallS).toFixed(1)}s
-            </span>
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-[#5A6F82] dark:text-[#8DA5BB]">
+              <span className="flex items-center gap-1.5 font-semibold">
+                <span>Streak</span>
+                <span className="flex gap-1">
+                  {Array.from({ length: DAILY_ROLL_STEP }, (_, i) => (
+                    <span
+                      key={i}
+                      className="inline-block h-2 w-4 rounded-full transition-colors"
+                      style={{
+                        backgroundColor: i < live.prog ? multColor : 'rgba(148,163,184,0.35)',
+                      }}
+                    />
+                  ))}
+                </span>
+              </span>
+              <span className="tabular-nums">
+                Stall drop in {Math.max(0, DAILY_ROLL_STALL_S - live.stallS).toFixed(1)}s
+              </span>
+            </div>
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#D3E2EC] dark:bg-[#1F3954]">
+              <div
+                className="h-full rounded-full transition-[width] duration-100 motion-reduce:transition-none"
+                style={{ width: `${stallPct}%`, backgroundColor: multColor }}
+              />
+            </div>
           </div>
         )}
       </div>
