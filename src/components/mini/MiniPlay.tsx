@@ -1,6 +1,7 @@
 'use client'
 import { undoable } from '@/components/UndoBar'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { usePinnedBar } from '@/lib/use-pinned-bar'
 import { formatTime, logResult, isPracticeResult, markPracticeIfFuture } from '@/lib/results'
 import { runKey } from '@/lib/daily/saved-run'
 import {
@@ -104,6 +105,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     puzzle.clues.find((c) => c.direction === direction && c.cells.includes(active)) ??
     puzzle.clues.find((c) => c.cells.includes(active))
   const paused = run.activeSince === null && !run.complete
+  const { area, pinned } = usePinnedBar<HTMLDivElement>()
   const seconds = Math.floor(miniElapsed(run, clock) / 1000)
   useEffect(() => {
     const timer = setInterval(() => {
@@ -336,12 +338,17 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     <section className="space-y-3">
       {toolbar}
       {rebus && <p className="text-sm">Rebus: type several letters, then Enter. Escape exits.</p>}
-      <div className="mx-auto w-full max-w-sm space-y-2">
+      <div ref={area} className="mx-auto w-full max-w-sm space-y-2">
+        {/* Keeps the grid in place while the pinned clue bar is lifted out of the page flow. */}
+        {pinned && <div aria-hidden className="min-h-12" />}
         <div
           role="status"
           aria-live="polite"
-          className="flex min-h-12 items-center gap-1 rounded-lg px-1 text-sm font-medium"
-          style={{ background: '#dce7fa', color: '#111' }}
+          className={
+            'flex min-h-12 items-center gap-1 rounded-lg px-1 text-sm font-medium' +
+            (pinned ? ' fixed top-0 left-0 z-20 origin-top-left shadow' : '')
+          }
+          style={{ background: '#dce7fa', color: '#111', ...pinned }}
         >
           {status ? (
             <span className="flex-1 px-2 text-center font-semibold">{status}</span>
