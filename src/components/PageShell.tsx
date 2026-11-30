@@ -55,6 +55,7 @@ export function PageShell({ children }: PageShellProps) {
     '/games/maptap',
     '/games/daily-roll',
     '/games/perceptle',
+    '/games/poople',
     '/games/headcount',
     '/games/headcount/archive',
     '/games/chainle',
@@ -104,7 +105,9 @@ export function PageShell({ children }: PageShellProps) {
                                   ? 'daily-roll'
                                   : pathname === '/games/perceptle'
                                     ? 'perceptle'
-                                    : undefined
+                                    : pathname === '/games/poople'
+                                      ? 'poople'
+                                      : undefined
   /** Pages that play or sync under the player's name ask a visitor with none for it. */
   const usesName =
     ownDailyHeader ||

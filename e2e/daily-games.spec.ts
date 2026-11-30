@@ -547,3 +547,25 @@ test('Perceptle plays Count, restores it, and posts all 5 errors after the last 
   expect(moves.slice(0, 4)).toEqual([count, 40, 5, 30])
   expect(moves).toHaveLength(5)
 })
+
+test('Poople rejects a word off the list, keeps the ladder on reload and posts its steps', async ({ page }) => {
+  const rows = await scoreMock(page)
+  await serveEdition(page, 'poople', '2026-11-29')
+  const word = async (w: string) => {
+    await page.keyboard.type(w)
+    await page.keyboard.press('Enter')
+  }
+  await page.goto('/games/poople')
+  await expect(page.getByTestId('poople-play')).toBeVisible()
+  await word('qqqq')
+  await expect(page.getByText('Not in word list')).toBeVisible()
+  await word('purl')
+  await word('pull')
+  await page.reload()
+  await expect(page.getByTestId('poople-play')).toContainText(/pull/i)
+  for (const w of ['poll', 'pool', 'poop']) await word(w)
+  await expect(page.getByTestId('poople-result')).toBeVisible()
+  await expect
+    .poll(() => rows.find((r) => r.game === 'poople'))
+    .toMatchObject({ score: 5, stats: { moves: ['furl', 'purl', 'pull', 'poll', 'pool', 'poop'], solved: true } })
+})

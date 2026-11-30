@@ -348,6 +348,28 @@ export const VERIFIERS: Record<GameId, Verifier> = {
           },
         }
   }),
+  // Poople replays the word ladder against the day's archived edition and stores its step count.
+  poople: verifier(
+    z
+      .array(z.string().regex(/^[a-zA-Z]{4}$/))
+      .min(2)
+      .max(50),
+    async (day, path) => {
+      const sheet = await poopleForDay(day)
+      const result = replayPoople(sheet, path)
+      return typeof result === 'string'
+        ? result
+        : {
+            score: result.steps,
+            stats: {
+              n: result.steps,
+              solved: true,
+              sourceDate: sheet.date,
+              puzzleId: String(sheet.editionId),
+            },
+          }
+    },
+  ),
 }
 
 /** Replays 7 Plain round guesses against the day's archived edition; ready to wire into VERIFIERS on registration. */
@@ -364,29 +386,6 @@ export const plainVerifier = verifier(
             n: PLAIN_ROUNDS,
             max: PLAIN_MAX_POINTS,
             solved: result.dialedCount === PLAIN_ROUNDS,
-            sourceDate: sheet.date,
-            puzzleId: String(sheet.editionId),
-          },
-        }
-  },
-)
-
-/** Replays a Poople word ladder against the day's archived edition; ready for VERIFIERS on registration. */
-export const poopleVerifier = verifier(
-  z
-    .array(z.string().regex(/^[a-zA-Z]{4}$/))
-    .min(2)
-    .max(50),
-  async (day, path) => {
-    const sheet = await poopleForDay(day)
-    const result = replayPoople(sheet, path)
-    return typeof result === 'string'
-      ? result
-      : {
-          score: result.steps,
-          stats: {
-            n: result.steps,
-            solved: true,
             sourceDate: sheet.date,
             puzzleId: String(sheet.editionId),
           },

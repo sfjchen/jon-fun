@@ -16,6 +16,7 @@
   --g-geo: #15803d;
   --g-daily-roll: #2f7fb5;
   --g-perceptle: #a21caf;
+  --g-poople: #915d36;
   --game-color: #111318;
   --ink-bg: #fff;
   --ink-paper: #f5f6f8;
@@ -134,6 +135,9 @@
 }
 [data-game-theme='perceptle'] {
   --game-color: var(--g-perceptle);
+}
+[data-game-theme='poople'] {
+  --game-color: var(--g-poople);
 }
 [data-game-theme='geo'] {
   --game-color: var(--g-geo);

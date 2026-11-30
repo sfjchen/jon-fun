@@ -6,7 +6,6 @@ export const COLLECTION_PLAYERS = [
   { id: 'whos-more-famous', title: 'Who’s More Famous?', site: 'https://whosmorefamous.com' },
   { id: 'plain', title: 'Plain', site: 'https://playplain.app' },
   { id: 'bandle', title: 'Bandle', site: 'https://bandle.app/menu' },
-  { id: 'poople', title: 'Poople', site: 'https://poople.io' },
   { id: 'contexto', title: 'Contexto', site: 'https://contexto.me' },
 ] as const
 

@@ -17,6 +17,7 @@ const PREFIXES = [
   'maptap:v1:',
   'daily-roll:v1:',
   'perceptle:v1:',
+  'poople:v1:',
   'daily-collection:v1:',
   'fivefold:nyt-v2:',
   'krillion:v3:',

@@ -26,6 +26,7 @@ import type { FermiPuzzle } from '@/lib/daily/fermi'
 import type { WorldlePuzzle } from '@/lib/daily/worldle'
 import type { DailyRollPuzzle } from '@/lib/daily/daily-roll'
 import type { PerceptlePuzzle } from '@/lib/daily/perceptle'
+import type { PooplePuzzle } from '@/lib/daily/poople'
 import type { TravlePuzzle } from '@/lib/daily/travle'
 import type { MapTapPuzzle } from '@/lib/daily/maptap'
 import type { Edition } from '@/lib/daily/chainle'
@@ -39,6 +40,7 @@ const LOAD = {
   worldle: () => import('@/app/games/worldle/play'),
   'daily-roll': () => import('@/app/games/daily-roll/play'),
   perceptle: () => import('@/app/games/perceptle/play'),
+  poople: () => import('@/app/games/poople/play'),
   travle: () => import('@/app/games/travle/play'),
   maptap: () => import('@/app/games/maptap/play'),
   headcount: () => import('@/app/games/headcount/play'),
@@ -59,6 +61,7 @@ const FermiPlay = dynamic(LOAD.fermi)
 const WorldlePlay = dynamic(LOAD.worldle)
 const DailyRollPlay = dynamic(LOAD['daily-roll'])
 const PerceptlePlay = dynamic(LOAD.perceptle)
+const PooplePlay = dynamic(LOAD.poople)
 const TravlePlay = dynamic(LOAD.travle)
 const MapTapPlay = dynamic(LOAD.maptap)
 const HeadcountPlay = dynamic(LOAD.headcount)
@@ -110,6 +113,10 @@ const HOW: Record<DailyGameId, string[]> = {
   perceptle: [
     '5 quick tests: count the dots, mark where the ball lands, set an angle, keep a beat and split a line.',
     'Each scores up to 100 by how close you were. Fridays are harder.',
+  ],
+  poople: [
+    'Change 1 letter at a time to turn the start word into POOP. Every step must be a real 4-letter word.',
+    'Par is the shortest ladder. Fewer steps is better.',
   ],
   worldle: [
     'Name the country or territory from its outline in 6 guesses.',
@@ -187,6 +194,7 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
             'maptap',
             'daily-roll',
             'perceptle',
+            'poople',
           ].includes(game)
         }
         minDay={firstDay(game)}
@@ -235,6 +243,7 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
       {data && game === 'perceptle' && (
         <PerceptlePlay key={key} puzzle={data.puzzle as PerceptlePuzzle} dailyDay={day} />
       )}
+      {data && game === 'poople' && <PooplePlay key={key} puzzle={data.puzzle as PooplePuzzle} dailyDay={day} />}
       {data && game === 'worldle' && <WorldlePlay key={key} puzzle={data.puzzle as WorldlePuzzle} dailyDay={day} />}
       {data && game === 'travle' && <TravlePlay key={key} puzzle={data.puzzle as TravlePuzzle} dailyDay={day} />}
       {data && game === 'maptap' && <MapTapPlay key={key} puzzle={data.puzzle as MapTapPuzzle} dailyDay={day} />}

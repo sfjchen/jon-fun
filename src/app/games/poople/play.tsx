@@ -10,14 +10,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import type { PooplePuzzle } from '@/lib/daily/poople'
-import {
-  POOPLE_TARGET,
-  poopleIsOneLetterDiff,
-  poopleRunKey,
-  poopleShareText,
-  replayPoople,
-} from '@/lib/poople'
-import { logResult, type GameId } from '@/lib/results'
+import { POOPLE_TARGET, poopleIsOneLetterDiff, poopleRunKey, poopleShareText, replayPoople } from '@/lib/poople'
+import { logResult } from '@/lib/results'
 
 const KEYBOARD_ROWS = [
   ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
@@ -158,8 +152,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
       setJustWon(true)
       const replayed = replayPoople(puzzle, next)
       if (typeof replayed !== 'string') {
-        // GameId is extended when poople is registered on the shelf.
-        logResult('poople' as GameId, replayed.steps, replayed.steps, dailyDay, {
+        logResult('poople', replayed.steps, replayed.steps, dailyDay, {
           moves: next,
           n: replayed.steps,
           solved: true,

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { poopleIsOneLetterDiff, poopleRunKey, poopleShareText, replayPoople } from '../src/lib/poople'
 import { poopleForDay } from '../src/lib/daily/poople'
-import { poopleVerifier } from '../src/lib/daily/verify'
+import { VERIFIERS } from '../src/lib/daily/verify'
 import { poopleEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import synthetic from './fixtures/publisher/poople-synthetic.json'
 import real from './fixtures/publisher/poople-2026-11-29.json'
@@ -31,8 +31,8 @@ test('Poople validates one-letter steps, dictionary membership and par delta', (
 test('Poople loader and verifier validate and score only the requested archived sheet', async (t) => {
   assert.throws(() => validatePublisherEdition('poople', synthetic.sourceDate, { ...synthetic, payload: {} }))
   const archive = t.mock.method(globalThis, 'fetch', async () => Response.json(synthetic))
-  const parsed = poopleVerifier.moves.parse(['barn', 'born', 'boon', 'boop', 'poop'])
-  assert.deepEqual(await poopleVerifier.check(synthetic.sourceDate, parsed as never, {}), {
+  const parsed = VERIFIERS.poople.moves.parse(['barn', 'born', 'boon', 'boop', 'poop'])
+  assert.deepEqual(await VERIFIERS.poople.check(synthetic.sourceDate, parsed as never, {}), {
     score: 4,
     stats: { n: 4, solved: true, sourceDate: synthetic.sourceDate, puzzleId: String(synthetic.editionId) },
   })

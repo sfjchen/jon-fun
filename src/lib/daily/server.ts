@@ -40,6 +40,11 @@ export async function dailyPuzzle(
     const puzzle = await perceptleForDay(day)
     return { day, sourceDate: puzzle.date, puzzle }
   }
+  if (game === 'poople') {
+    const { poopleForDay } = await import('./poople')
+    const puzzle = await poopleForDay(day)
+    return { day, sourceDate: puzzle.date, puzzle }
+  }
   if (game === 'worldle') {
     const { worldleForDay } = await import('./worldle')
     const puzzle = await worldleForDay(day)
