@@ -1,4 +1,7 @@
-/** Replays Worldle country guesses with distance, bearing, proximity and 6-guess scoring. */
+/**
+ * Replays Worldle country guesses with distance, bearing, proximity and 6-guess scoring. Rules checked against the
+ * publisher's bundle worldle.teuteuf.fr/static/js/main.fe140e7f.js (see tests/worldle.test.ts).
+ */
 
 import countries from '../../data/worldle/countries.json'
 
@@ -16,6 +19,17 @@ export type WorldleCountry = {
 }
 
 export type WorldleDirection = 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW'
+
+export const WORLDLE_ARROW: Record<WorldleDirection, string> = {
+  N: '⬆️',
+  NE: '↗️',
+  E: '➡️',
+  SE: '↘️',
+  S: '⬇️',
+  SW: '↙️',
+  W: '⬅️',
+  NW: '↖️',
+}
 
 export type WorldleAttempt = {
   code: string
@@ -127,16 +141,23 @@ export function replayWorldle(
   }
 }
 
-/** Formats the share summary for a completed Worldle edition. */
-export function worldleShareText(
-  puzzle: { date: string; editionId: number | string; countryCode: string },
-  guesses: readonly string[],
-): string {
+/**
+ * Formats the share summary for a completed Worldle edition like the publisher's own text: header with the edition
+ * number (days since 2022-01-21), DD.MM.YYYY date, guess count and best proximity, then one row of squares plus
+ * direction arrow (a party popper on the hit) per guess. The publisher's streak and bonus lines are left out.
+ */
+export function worldleShareText(puzzle: { date: string; countryCode: string }, guesses: readonly string[]): string {
   const replayed = replayWorldle(puzzle.countryCode, guesses)
   if (typeof replayed === 'string') return ''
-  const rows = replayed.attempts.map((attempt) => worldleSquares(attempt.proximity))
+  const num = Math.floor((Date.parse(puzzle.date) - Date.parse('2022-01-21')) / 86_400_000)
+  const [y, m, d] = puzzle.date.split('-')
+  const best = Math.max(...replayed.attempts.map((a) => a.proximity))
+  const rows = replayed.attempts.map(
+    (a) => worldleSquares(a.proximity) + (a.distance === 0 ? '🎉' : WORLDLE_ARROW[a.direction]),
+  )
+  const n = replayed.solved ? guesses.length : 'X'
   return [
-    `#Worldle #${puzzle.editionId} (${puzzle.date}) ${replayed.solved ? guesses.length : 'X'}/${WORLDLE_MAX_GUESSES}`,
+    `#Worldle #${num} (${d}.${m}.${y}) ${n}/${WORLDLE_MAX_GUESSES} (${best}%)`,
     ...rows,
     'sfjc.dev/games/worldle',
   ].join('\n')

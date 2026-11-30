@@ -1,25 +1,33 @@
 'use client'
 
 /**
- * Travle player: connects a start country to a target country by guessing intermediate bordering countries within
- * `minGuesses + 5` guesses. Marks each guess green (shortens route), orange (connected to route), or red (off route),
- * then logs and shares the completed result.
+ * Travle player: connects a start country to a target country by guessing intermediate countries within the
+ * publisher's guess limit. Marks each guess like travle.earth (✅ shortens the route and joins the start, 🟩 shortens
+ * it, 🟧 keeps it within 1, 🟥 otherwise), then logs and shares the completed result.
  */
 
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import type { TravlePuzzle } from '@/lib/daily/travle'
 import { logResult } from '@/lib/results'
-import { replayTravle, travleProgress, travleRunKey, travleShareText, type TravleMark } from '@/lib/travle'
+import {
+  replayTravle,
+  travleCountryName,
+  travleProgress,
+  travleRunKey,
+  travleShareText,
+  type TravleMark,
+} from '@/lib/travle'
 
 type CountryOption = TravlePuzzle['countries'][number]
 
 const MAX_SUGGESTIONS = 8
 
 const MARK_BADGE: Record<TravleMark, { icon: string; label: string; style: string }> = {
-  green: { icon: '✅', label: 'Closer', style: 'border-emerald-600 bg-emerald-600/10' },
-  orange: { icon: '🟧', label: 'Connected', style: 'border-amber-500 bg-amber-500/10' },
-  red: { icon: '🟥', label: 'Off route', style: 'border-rose-600 bg-rose-600/10' },
+  perfect: { icon: '✅', label: 'Perfect', style: 'border-emerald-600 bg-emerald-600/10' },
+  near: { icon: '🟩', label: 'Closer', style: 'border-lime-600 bg-lime-600/10' },
+  good: { icon: '🟧', label: 'Close', style: 'border-amber-500 bg-amber-500/10' },
+  poor: { icon: '🟥', label: 'Off route', style: 'border-rose-600 bg-rose-600/10' },
 }
 
 /** Normalizes a country query for case- and accent-insensitive matching. */
@@ -180,7 +188,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
             ? progress.solved
               ? `+${progress.extra}`
               : `X/${puzzle.maxGuesses}`
-            : `Min ${puzzle.minGuesses}`}
+            : `${puzzle.maxGuesses - guesses.length} left`}
         </p>
       </div>
 
@@ -194,14 +202,17 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
             </span>
             <span>{puzzle.targetName}</span>
           </p>
+          {(puzzle.avoid?.length ?? 0) > 0 && (
+            <p className="text-sm text-[var(--ink-muted)]">
+              … without going through <b>{puzzle.avoid!.map(travleCountryName).join(' or ')}</b>
+            </p>
+          )}
           <p className="text-xs text-[var(--ink-muted)]">
             {finished
               ? progress.solved
                 ? `Connected in ${guesses.length} ${guesses.length === 1 ? 'country' : 'countries'}.`
                 : `Needed ${progress.remaining} more ${progress.remaining === 1 ? 'country' : 'countries'}.`
-              : `${progress.remaining} ${progress.remaining === 1 ? 'country' : 'countries'} left · ${
-                  puzzle.maxGuesses - guesses.length
-                } guesses remaining`}
+              : `${puzzle.maxGuesses - guesses.length} guesses remaining`}
           </p>
         </div>
 

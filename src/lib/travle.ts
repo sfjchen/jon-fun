@@ -1,15 +1,24 @@
-/** Replays Travle country-to-country route guesses against a dated adjacency graph. */
+/**
+ * Replays Travle country-to-country route guesses against the publisher's adjacency graph. The route search, guess
+ * marks, guess limit and share text follow travle.earth's own bundle (_app/immutable/chunks/DeeQRfRl.js: classes `Fn`
+ * graph and `is` game rules, `Te` marks), checked on random inputs in tests/travle.test.ts.
+ */
 
 import countries from '../../data/travle/countries.json'
 import type { TravleEdition } from './publisher-editions/formats'
 
-export const TRAVLE_EXTRA_GUESSES = 5
 export const TRAVLE_RUN_PREFIX = 'travle:v1'
 
-export type TravleMark = 'green' | 'orange' | 'red'
+export type TravleMark = 'perfect' | 'near' | 'good' | 'poor'
 export type TravleAttempt = { code: string; name: string; mark: TravleMark }
+export type TravleRoute = Pick<TravleEdition, 'start' | 'target' | 'distance' | 'adjacency'> & { avoid?: string[] | undefined }
 
 const COUNTRY_NAMES: Record<string, string> = countries
+// Continent entries of the publisher's country list. They are not regions, so they are never guessable.
+const CONTINENTS = new Set(['AAA', 'ABB', 'EEE', 'FFF', 'NNN', 'SRR', 'UUU'])
+const MARK_EMOJI: Record<TravleMark, string> = { perfect: '✅', near: '🟩', good: '🟧', poor: '🟥' }
+
+type Graph = { adj: Map<string, string[]>; pieces: Map<string, string[]>; disjoint: Set<string> }
 
 /** Returns the browser storage key for one day's Travle run. */
 export function travleRunKey(day: string): string {
@@ -21,130 +30,148 @@ export function travleCountryName(code: string): string {
   return COUNTRY_NAMES[code] ?? code
 }
 
-/** Returns the minimum intermediate guesses required for a Travle route. */
-export function travleMinGuesses(distance: number): number {
-  return Math.max(1, distance - 1)
-}
-
-/** Returns the maximum guesses allowed for a Travle route. */
-export function travleMaxGuesses(distance: number): number {
-  return travleMinGuesses(distance) + TRAVLE_EXTRA_GUESSES
-}
-
-/** Extracts the base territory code from an adjacency node key (for example `CHE#1` -> `CHE`). */
+/** Returns the country code of a graph piece (for example `AGO#2` -> `AGO`). */
 function nodeCode(node: string): string {
   return node.split('#')[0]!
 }
 
-/** Lists all guessable territory codes present as `#`-qualified country nodes in the adjacency graph. */
-export function travleValidCodes(puzzle: Pick<TravleEdition, 'start' | 'target' | 'adjacency'>): string[] {
-  const codes = new Set<string>()
-  for (const key of Object.keys(puzzle.adjacency)) {
-    if (!key.includes('#')) continue
-    const code = nodeCode(key)
-    if (code !== puzzle.start && code !== puzzle.target) codes.add(code)
-  }
-  return [...codes].sort((a, b) => travleCountryName(a).localeCompare(travleCountryName(b)))
+/** Returns the shortest route's intermediate country count (the publisher's route length minus 1). */
+export function travleMinGuesses(distance: number): number {
+  return distance - 1
 }
 
-/** Computes minimum unguessed intermediate countries needed to connect `start` to `target` via 0-1 BFS. */
-function remainingSteps(
-  puzzle: Pick<TravleEdition, 'start' | 'target' | 'adjacency'>,
-  guessed: ReadonlySet<string>,
-): number {
-  const dist = new Map<string, number>()
-  const deque: string[] = []
-  for (const node of Object.keys(puzzle.adjacency)) {
-    if (nodeCode(node) === puzzle.start) {
-      dist.set(node, 0)
-      deque.push(node)
-    }
-  }
-  while (deque.length > 0) {
-    const cur = deque.shift()!
-    const curCost = dist.get(cur)!
-    for (const next of puzzle.adjacency[cur] ?? []) {
-      const code = nodeCode(next)
-      if (code === puzzle.target) return curCost
-      if (!next.includes('#')) continue
-      const stepCost = code === puzzle.start || guessed.has(code) ? 0 : 1
-      const nextCost = curCost + stepCost
-      const prevCost = dist.get(next)
-      if (prevCost === undefined || nextCost < prevCost) {
-        dist.set(next, nextCost)
-        if (stepCost === 0) deque.unshift(next)
-        else deque.push(next)
-      }
-    }
-  }
-  return Infinity
+/** Returns the guess limit (the publisher's `possibleGuesses` for the default mode) for a route. */
+export function travleMaxGuesses(distance: number): number {
+  const min = travleMinGuesses(distance)
+  return min + (min <= 3 ? 4 : min <= 6 ? 5 : min <= 9 ? 6 : min <= 12 ? 7 : 8)
 }
 
-/** Returns whether a candidate code borders `start`, `target`, or any already-guessed territory. */
-function touchesActiveFrontier(
-  puzzle: Pick<TravleEdition, 'start' | 'target' | 'adjacency'>,
-  guessed: ReadonlySet<string>,
-  candidate: string,
-): boolean {
-  for (const [node, neighbors] of Object.entries(puzzle.adjacency)) {
-    const code = nodeCode(node)
-    if (code !== puzzle.start && code !== puzzle.target && !guessed.has(code)) continue
-    if (neighbors.some((neighbor) => nodeCode(neighbor) === candidate)) return true
+/** Lists all guessable territory codes: every region except the continents, the route ends and avoided countries. */
+export function travleValidCodes(puzzle: Pick<TravleRoute, 'start' | 'target' | 'avoid'>): string[] {
+  const skip = new Set([puzzle.start, puzzle.target, ...(puzzle.avoid ?? [])])
+  return Object.keys(COUNTRY_NAMES)
+    .filter((code) => !CONTINENTS.has(code) && !skip.has(code))
+    .sort((a, b) => travleCountryName(a).localeCompare(travleCountryName(b)))
+}
+
+/** Builds the piece graph like the publisher's `fromRegionIDs`, then drops the avoided countries. */
+function buildGraph(puzzle: TravleRoute): Graph {
+  const vals = new Set(Object.values(puzzle.adjacency).flat())
+  const adj = new Map<string, string[]>()
+  const all = new Set(Object.keys(COUNTRY_NAMES).filter((c) => !CONTINENTS.has(c)).map((c) => `${c}#1`))
+  for (const [k, v] of Object.entries(puzzle.adjacency)) {
+    if (!vals.has(k)) continue
+    adj.set(k, [...v])
+    all.add(k)
   }
-  return false
+  const pieces = new Map<string, string[]>()
+  for (const p of all) pieces.set(nodeCode(p), [...(pieces.get(nodeCode(p)) ?? []), p])
+  const disjoint = new Set<string>()
+  for (const [code, ps] of pieces) if (ps.filter((p) => adj.get(p)?.length).length > 1) disjoint.add(code)
+  for (const code of puzzle.avoid ?? []) {
+    for (const p of pieces.get(code) ?? []) {
+      for (const n of adj.get(p) ?? []) adj.set(n, (adj.get(n) ?? []).filter((x) => x !== p))
+      adj.delete(p)
+    }
+  }
+  return { adj, pieces, disjoint }
 }
 
 /**
- * Replays partial or finished Travle country-code guesses against a dated route. Returns attempts, solved state,
- * remaining optimal steps, extra guesses, and score (`maxGuesses + 1 - guesses.length` on win, `0` on loss).
+ * Returns how many countries a route from `start` to `target` still needs, not counting `free` ones (the publisher's
+ * `minimumGuessesToJoin`: its queue search with free moves through free or already crossed countries), or NaN when no
+ * route exists.
+ */
+function joinCost(g: Graph, start: string, target: string, free: ReadonlySet<string>): number {
+  const key = (p: string, k: string[]) => JSON.stringify([p, k])
+  const parent = new Map<string, [string, string[]]>()
+  const seen = new Set<string>()
+  const queue: [string, string[], string[]][] = (g.pieces.get(start) ?? []).map((p) => [p, [], []])
+  let hit: [string, string[]] | undefined
+  while (queue.length > 0) {
+    const [m, i, used] = queue.shift()!
+    const w: [string, string[]] = [m, i]
+    if (seen.has(key(m, i))) continue
+    seen.add(key(m, i))
+    const code = nodeCode(m)
+    if (code === target) {
+      hit = w
+      break
+    }
+    const nextUsed = [...used]
+    const k = [...i]
+    if (g.disjoint.has(code)) {
+      if (used.includes(m)) continue
+      nextUsed.push(m)
+      if (!k.includes(code)) k.push(code)
+    }
+    for (const o of g.adj.get(m) ?? []) {
+      if (nextUsed.includes(o) || seen.has(key(o, k))) continue
+      if (!parent.has(key(o, k))) parent.set(key(o, k), w)
+      const entry: [string, string[], string[]] = [o, k, nextUsed]
+      if (free.has(nodeCode(o)) || k.includes(nodeCode(o))) queue.unshift(entry)
+      else queue.push(entry)
+    }
+  }
+  const path: string[] = []
+  for (let u = hit; u; u = parent.get(key(u[0], u[1]))) path.push(u[0])
+  path.reverse()
+  if (path.length === 0 || nodeCode(path[0]!) !== start) return NaN
+  const countriesOnPath = [...new Set(path.map(nodeCode))]
+  return countriesOnPath.filter((c) => !free.has(c)).length
+}
+
+/**
+ * Replays partial or finished Travle country-code guesses against a dated route. Returns attempts with the
+ * publisher's marks (perfect: shortens the route and joins the start, near: shortens it, good: keeps it within 1,
+ * poor: otherwise), solved state, extra guesses over the shortest route, the countries still missing, whether every
+ * guess joined the start, and the score (`max(1, 6 - extra)` on a win, `0` on a loss), or an error message.
  */
 export function travleProgress(
-  puzzle: Pick<TravleEdition, 'start' | 'target' | 'distance' | 'adjacency'>,
+  puzzle: TravleRoute,
   guesses: readonly string[],
-): { score: number; solved: boolean; extra: number; remaining: number; attempts: TravleAttempt[] } | string {
+):
+  | { score: number; solved: boolean; extra: number; remaining: number; perfect: boolean; attempts: TravleAttempt[] }
+  | string {
   const minGuesses = travleMinGuesses(puzzle.distance)
   const maxGuesses = travleMaxGuesses(puzzle.distance)
-  if (guesses.length > maxGuesses) {
-    return `Travle needs 1 to ${maxGuesses} guesses`
-  }
+  if (guesses.length > maxGuesses) return `Travle needs 1 to ${maxGuesses} guesses`
+  const g = buildGraph(puzzle)
   const valid = new Set(travleValidCodes(puzzle))
-  const guessed = new Set<string>()
+  const free = new Set([puzzle.start, puzzle.target])
   const attempts: TravleAttempt[] = []
   let solved = false
-  let remaining = remainingSteps(puzzle, guessed)
-
+  let perfect = true
+  let remaining = joinCost(g, puzzle.start, puzzle.target, free)
   for (const [i, raw] of guesses.entries()) {
     if (solved) return 'Travle cannot accept guesses after solving'
     const code = raw.trim().toUpperCase()
     if (!valid.has(code)) return `Unknown Travle country: ${raw}`
-    if (guessed.has(code)) return `Duplicate Travle guess: ${code}`
-    const touches = touchesActiveFrontier(puzzle, guessed, code)
-    guessed.add(code)
-    const nextRemaining = remainingSteps(puzzle, guessed)
-    const mark: TravleMark = nextRemaining < remaining ? 'green' : touches ? 'orange' : 'red'
-    remaining = nextRemaining
+    if (free.has(code)) return `Duplicate Travle guess: ${code}`
+    const before = remaining
+    free.add(code)
+    remaining = joinCost(g, puzzle.start, puzzle.target, free)
+    const fromStart = joinCost(g, puzzle.start, code, free)
+    let mark: TravleMark = 'poor'
+    if (remaining - before === -1) mark = fromStart === 0 ? 'perfect' : 'near'
+    else if (fromStart + joinCost(g, code, puzzle.target, free) <= before + 1) mark = 'good'
+    if (fromStart !== 0) perfect = false
     attempts.push({ code, name: travleCountryName(code), mark })
     if (remaining === 0) {
       solved = true
       if (i !== guesses.length - 1) return 'Travle cannot accept guesses after solving'
     }
   }
-
-  return {
-    score: solved ? maxGuesses + 1 - guesses.length : 0,
-    solved,
-    extra: Math.max(0, guesses.length - minGuesses),
-    remaining,
-    attempts,
-  }
+  const extra = Math.max(0, guesses.length - minGuesses)
+  return { score: solved ? Math.max(1, 6 - extra) : 0, solved, extra, remaining, perfect, attempts }
 }
 
 /**
- * Replays ordered Travle country-code guesses against a dated route. Scores `maxGuesses + 1 - guesses.length` on a
- * win (`6` for optimal `+0` down to `1` for `+5`) and `0` on a loss, or returns an error message when invalid.
+ * Replays ordered Travle country-code guesses against a dated route. Scores `max(1, 6 - extra)` on a win and `0` on
+ * a loss at the guess limit, or returns an error message when the run is invalid or unfinished.
  */
 export function replayTravle(
-  puzzle: Pick<TravleEdition, 'start' | 'target' | 'distance' | 'adjacency'>,
+  puzzle: TravleRoute,
   guesses: readonly string[],
 ): { score: number; solved: boolean; extra: number; attempts: TravleAttempt[] } | string {
   const maxGuesses = travleMaxGuesses(puzzle.distance)
@@ -162,19 +189,23 @@ export function replayTravle(
   }
 }
 
-const MARK_EMOJI: Record<TravleMark, string> = { green: '✅', orange: '🟧', red: '🟥' }
-
-/** Formats the share summary for a completed Travle edition. */
+/**
+ * Formats the share summary for a completed Travle edition like the publisher's own text: `#travle #<edition>` then
+ * `+<extra>` and `(Perfect)` on a clean win or `(<n> away)` on a loss, one emoji per guess, then the site link. The
+ * publisher's hint, hard-mode and bonus parts are left out.
+ */
 export function travleShareText(
-  puzzle: Pick<TravleEdition, 'start' | 'target' | 'distance' | 'adjacency'> & { editionId: number | string },
+  puzzle: TravleRoute & { editionId: number | string },
   guesses: readonly string[],
 ): string {
-  const replayed = replayTravle(puzzle, guesses)
-  if (typeof replayed === 'string') return ''
-  const maxGuesses = travleMaxGuesses(puzzle.distance)
-  const header = replayed.solved
-    ? `#travle #${puzzle.editionId} +${replayed.extra}`
-    : `#travle #${puzzle.editionId} X/${maxGuesses}`
-  const marks = replayed.attempts.map((attempt) => MARK_EMOJI[attempt.mark]).join('')
-  return `${header}\n${marks}\nsfjc.dev/games/travle`
+  const progress = travleProgress(puzzle, guesses)
+  if (typeof progress === 'string' || (!progress.solved && guesses.length < travleMaxGuesses(puzzle.distance))) return ''
+  const head = progress.solved
+    ? [`+${progress.extra}`, ...(progress.perfect && progress.extra === 0 ? ['(Perfect)'] : [])]
+    : [`(${progress.remaining} away)`]
+  return [
+    `#travle #${puzzle.editionId} ${head.join(' ')}`,
+    progress.attempts.map((a) => MARK_EMOJI[a.mark]).join(''),
+    'sfjc.dev/games/travle',
+  ].join('\n')
 }

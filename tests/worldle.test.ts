@@ -1,4 +1,10 @@
-/** Checks exact-date Worldle loading, territory distance/direction, replay and share output. */
+/**
+ * Checks exact-date Worldle loading, territory distance/direction, replay and share output. The real-edition test was
+ * checked against the publisher's own script, https://worldle.teuteuf.fr/static/js/main.fe140e7f.js: its geolib
+ * getDistance and getCompassDirection(getRhumbLineBearing, 45-degree buckets) calls in the guess handler, proximity
+ * (module 31534 `i`, max distance 2e7), squares (`s`), arrows (`a`/`o`), the 6-guess limit and the share builder.
+ * Expected values below come from running that bundle in node on the edition's own target.
+ */
 
 import assert from 'node:assert/strict'
 import test from 'node:test'
@@ -18,6 +24,7 @@ import {
   worldleShareText,
   worldleSquares,
 } from '../src/lib/worldle'
+import realEdition from './fixtures/publisher/worldle-2026-11-29.json'
 import synthetic from './fixtures/publisher/worldle-synthetic.json'
 
 const parsed = worldleEdition.parse(synthetic.payload)
@@ -94,13 +101,33 @@ test('Worldle refuses malformed country codes and verifier checks only the reque
   await assert.rejects(worldleForDay('2000-01-02'), /not released yet/)
 })
 
+test('Worldle replays the captured 2026-11-29 edition like the publisher script', () => {
+  const real = worldleEdition.parse(realEdition.payload)
+  assert.equal(real.countryCode, 'MY')
+  const run = replayWorldle(real.countryCode, ['JP', 'IN', 'TH', 'MY'])
+  assert.ok(typeof run !== 'string')
+  assert.deepEqual(
+    run.attempts.map((a) => [a.code, a.distance, a.direction, a.proximity]),
+    [
+      ['JP', 4_662_449, 'SW', 76],
+      ['IN', 3_746_347, 'SE', 81],
+      ['TH', 1_587_357, 'SE', 92],
+      ['MY', 0, 'N', 100],
+    ],
+  )
+  assert.equal(run.score, 3)
+  assert.equal(
+    worldleShareText({ date: realEdition.sourceDate, countryCode: real.countryCode }, ['JP', 'IN', 'TH', 'MY']),
+    '#Worldle #1773 (29.11.2026) 4/6 (100%)\n🟩🟩🟩🟨⬛↙️\n🟩🟩🟩🟩⬛↘️\n🟩🟩🟩🟩🟨↘️\n🟩🟩🟩🟩🟩🎉\nsfjc.dev/games/worldle',
+  )
+  const lost = worldleShareText({ date: realEdition.sourceDate, countryCode: 'MY' }, ['JP', 'AU', 'IN', 'TH', 'ID', 'SG'])
+  assert.match(lost, /^#Worldle #1773 \(29\.11\.2026\) X\/6 \(96%\)\n/)
+})
+
 test('Worldle helpers format keys, shape URLs and share text', () => {
   assert.equal(worldleRunKey('2026-11-28'), 'worldle:v1:2026-11-28:2026-11-28')
   assert.equal(worldleShapeUrl('BE'), 'https://cdn-assets.teuteuf.fr/data/common/country-shapes/be.svg')
-  const share = worldleShareText({ date: synthetic.sourceDate, editionId: synthetic.editionId, countryCode: 'BE' }, [
-    'FR',
-    'BE',
-  ])
-  assert.match(share, /^#Worldle #synthetic-worldle \(2000-01-01\) 2\/6\n/)
-  assert.match(share, /🟩🟩🟩🟩🟩\nsfjc\.dev\/games\/worldle$/)
+  const share = worldleShareText({ date: synthetic.sourceDate, countryCode: 'BE' }, ['FR', 'BE'])
+  assert.match(share, /^#Worldle #-?\d+ \(01\.01\.2000\) 2\/6 \(100%\)\n/)
+  assert.match(share, /🟩🟩🟩🟩🟩🎉\nsfjc\.dev\/games\/worldle$/)
 })

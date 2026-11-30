@@ -1,0 +1,18 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-11-29",
+  "sourceDate": "2026-11-29",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-11-29.json",
+  "payload": {
+    "countryCode": "MY",
+    "landmarkData": {
+      "landmarkCode": 609,
+      "imageCode": 2
+    },
+    "factData": {
+      "generalFactCode": 3,
+      "historyFactCode": 1
+    }
+  }
+}

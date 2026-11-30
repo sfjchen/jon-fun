@@ -10,6 +10,7 @@ import { SavedNote } from '@/components/daily/ScoreSync'
 import type { WorldlePuzzle } from '@/lib/daily/worldle'
 import { logResult } from '@/lib/results'
 import {
+  WORLDLE_ARROW,
   WORLDLE_COUNTRIES,
   WORLDLE_MAX_GUESSES,
   replayWorldle,
@@ -22,19 +23,7 @@ import {
   worldleSquares,
   type WorldleAttempt,
   type WorldleCountry,
-  type WorldleDirection,
 } from '@/lib/worldle'
-
-const DIRECTION_ARROW: Record<WorldleDirection, string> = {
-  N: '⬆️',
-  NE: '↗️',
-  E: '➡️',
-  SE: '↘️',
-  S: '⬇️',
-  SW: '↙️',
-  W: '⬅️',
-  NW: '↖️',
-}
 
 const MAX_SUGGESTIONS = 8
 
@@ -62,10 +51,10 @@ function matchingCountries(query: string, guessedCodes: ReadonlySet<string>): Wo
   return [...starts, ...contains].slice(0, MAX_SUGGESTIONS)
 }
 
-/** Formats a meter distance in kilometers or miles. */
+/** Formats a meter distance like the publisher: rounded km, or km times 0.621371 for miles, with no space. */
 function formatDistance(meters: number, unit: 'km' | 'mi'): string {
-  const value = unit === 'km' ? Math.round(meters / 1000) : Math.round(meters / 1609.344)
-  return `${value.toLocaleString('en-US')} ${unit}`
+  const value = unit === 'km' ? Math.round(meters / 1000) : Math.round(0.621371 * (meters / 1000))
+  return `${value.toLocaleString('en-US')}${unit}`
 }
 
 /** Validates a persisted guess list against the target territory and country catalog. */
@@ -373,7 +362,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
                 {formatDistance(attempt.distance, unit)}
               </span>
               <span aria-label={isHit ? 'Target reached' : `Direction ${attempt.direction}`}>
-                {isHit ? '🎉' : DIRECTION_ARROW[attempt.direction]}
+                {isHit ? '🎉' : WORLDLE_ARROW[attempt.direction]}
               </span>
               <span className="text-right font-semibold tabular-nums" title={worldleSquares(attempt.proximity)}>
                 {attempt.proximity}%

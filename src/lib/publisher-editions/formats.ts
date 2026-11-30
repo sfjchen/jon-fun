@@ -180,6 +180,7 @@ export const travleEdition = z.looseObject({
   target: z.string().regex(/^[A-Z0-9]{3}$/),
   distance: z.number().int().min(2),
   adjacency: z.record(z.string().min(1), z.array(z.string().min(1))),
+  avoid: z.array(z.string().regex(/^[A-Z0-9]{3}$/)).optional(),
 })
 export type TravleEdition = z.infer<typeof travleEdition>
 
