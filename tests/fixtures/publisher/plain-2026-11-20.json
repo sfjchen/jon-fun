@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 34,
+  "sourceDate": "2026-11-20",
+  "sourceUrl": "https://playplain.app/archive/34",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Name a concert tour that earned closest to $750M.",
+        "reveal": "Round 1·🎟️ Tour Grosses\nName a concert tour that earned closest to $750M.\nTarget$750M\nBest answer\n360° Tour (U2)\nClose\n$736.4M·1.8% under·96 points\nAlso close\nSpringsteen and E Street Band 2023–2025 Tour (Bruce Springsteen)\nClose\n$729.7M·2.7% under·95 points\n÷ (Divide) Tour (Ed Sheeran)\nClose\n$776.4M·3.5% over·93 points\nRammstein Stadium Tour\nClose\n$712.2M·5.0% under·90 points",
+        "images": []
+      },
+      {
+        "prompt": "In what year were the first modern Olympics?",
+        "reveal": "Round 2·📅 Guess the Year\nIn what year were the first modern Olympics?\nThe answer\n1896\nThe IOC counts 241 athletes from 14 nations at those Games, and every one of them was a man.",
+        "images": []
+      },
+      {
+        "prompt": "What is the minimum FIDE rating a chess player must reach at least once to qualify for the grandmaster title (besides norms)?",
+        "reveal": "Round 3·📏 Sport by Numbers\nWhat is the minimum FIDE rating a chess player must reach at least once to qualify for the grandmaster title (besides norms)?\nThe answer\n2,500 rating points\nThe rating doesn’t have to be kept: a grandmaster who later drops below 2500 keeps the title.",
+        "images": []
+      },
+      {
+        "prompt": "In what year did Pablo Picasso die?",
+        "reveal": "Round 4·📅 Guess the Year\nIn what year did Pablo Picasso die?\nThe answer\n1973\nHe was 91 and still at work: between 1968 and 1972 alone he painted more than a hundred pictures and made hundreds of engravings.",
+        "images": []
+      },
+      {
+        "prompt": "How many member countries does the European Union have, as of 2026?",
+        "reveal": "Round 5·🎲 Everyday NumbersGolden Round ×2\nHow many member countries does the European Union have, as of 2026?\nThe answer\n27 countries\nIt was 28 until the United Kingdom left on 31 January 2020, the only member country ever to leave.",
+        "images": []
+      },
+      {
+        "prompt": "How many cans of Red Bull were sold worldwide in 2025?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow many cans of Red Bull were sold worldwide in 2025?\nThe answer\n14B cans\nRed Bull’s own count: 13.969 billion, about 38 million cans a day and 10.2% more than in 2024.",
+        "images": []
+      },
+      {
+        "prompt": "Name a sports team that has won closest to 20 national league titles.",
+        "reveal": "Round 7·🏆 League Titles(only champions of the top football leagues of 13 countries and of the NBA, NFL, NHL and MLB count)Finale\nName a sports team that has won closest to 20 national league titles.\nTarget20 national league titles\nBest answer\nLiverpool\nDialed\n20 national league titles·Exact·100 points\nAlso close\nManchester United\nDialed\n20 national league titles·Exact·100 points\nClub Brugge\nDialed\n20 national league titles·Exact·100 points\nPanathinaikos\nDialed\n20 national league titles·Exact·100 points",
+        "images": []
+      }
+    ]
+  }
+}

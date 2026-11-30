@@ -1,6 +1,9 @@
 /**
  * Replays Perceptle's five daily perception tests (Count, Track, Angle, Tempo, Split)
  * using the publisher's Gaussian error-to-score curve, Friday sigmas and letter grades.
+ * Checked against the game bundle of perceptle.net (perceptle.growagardenonline.com/game/assets/game-*.js): xt (edition
+ * number), Et (Friday from #14), Rn and its sigma table, In (curve), $t (grades), ge (mean) and zn (share text).
+ * The error measures and the seeded stimuli are in perceptle-stimuli.ts.
  */
 
 import { perceptleEventIds, type PerceptleEdition, type PerceptleEventId } from './publisher-editions/formats'

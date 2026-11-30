@@ -6,6 +6,7 @@ import {
   PLAIN_MAX_POINTS,
   parsePlainNumber,
   parsePlainRound,
+  plainK,
   plainRoundAltitude,
   plainRunKey,
   plainShareText,
@@ -16,6 +17,8 @@ import { plainForDay } from '../src/lib/daily/plain'
 import { plainVerifier } from '../src/lib/daily/verify'
 import { plainEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import synthetic from './fixtures/publisher/plain-synthetic.json'
+import real1120 from './fixtures/publisher/plain-2026-11-20.json'
+import real1019 from './fixtures/publisher/plain-2026-10-19.json'
 
 const puzzle = plainEdition.parse(synthetic.payload)
 
@@ -61,9 +64,12 @@ test('Plain scores worked examples, year rules, Golden Round x2 and altitude sin
     dialed: true,
   })
 
-  // Altitude sinking: 3 free seconds, 4 m/s after (Denali 12s -> 1,250 - 36 = 1,214 m)
+  // Altitude sinking: 3 free seconds, 4 m/s after (Denali 12s -> 1,250 - 36 = 1,214 m), at most 108 m a round
   assert.equal(plainRoundAltitude(125, 12), 1214)
   assert.equal(plainRoundAltitude(0, 30), -108)
+  assert.equal(plainRoundAltitude(0, 60), -108)
+  assert.equal(plainRoundAltitude(0, undefined, true), -108)
+  assert.equal(plainRoundAltitude(50, 2), 500)
 })
 
 test('Plain parses rounds and replays a full 7-round sheet including Finale candidates', () => {
@@ -156,4 +162,105 @@ test('Plain reads flight-time target rounds as minutes and scores them like the 
       ['South Tarawa', 940, 89],
     ],
   )
+})
+
+/** Reads each answer chip of a target round's reveal: its tier, points and error label ("2.5% under", "2.4× over"). */
+function chips(reveal: string) {
+  const lines = reveal.split('\n').map((l) => l.trim())
+  const out: Array<{ tier: string; points: number; ratio: number }> = []
+  lines.forEach((line, i) => {
+    if (!/^(Dialed|Close|Warm|Cold|Miss)$/.test(line)) return
+    const [, diff = '', pts = ''] = lines[i + 1]!.split('·')
+    const p = parseFloat(diff) / 100
+    const x = parseFloat(diff)
+    const ratio =
+      diff === 'Exact'
+        ? 1
+        : diff.includes('%')
+          ? diff.includes('over')
+            ? 1 + p
+            : 1 - p
+          : diff.includes('over')
+            ? x
+            : 1 / x
+    out.push({ tier: line, points: Number(pts.match(/(\d+) point/)![1]), ratio })
+  })
+  return out
+}
+
+test('Plain scores every archived answer chip of two real sheets as the publisher printed it', () => {
+  // Checked against playplain.app: tiers use the client's ratio limits (1.1, 1.35, 2) and the 1% Dialed band, K is
+  // 3.3 before 2026-10-22 and 2 after (client constants module), and the base points are the printed chip points
+  // (the points curve itself runs on the publisher's server). Printed errors are rounded, so points may differ by 1.
+  let total = 0
+  for (const sheet of [real1019, real1120]) {
+    const k = plainK(sheet.sourceDate)
+    assert.equal(k, sheet.sourceDate < '2026-10-22' ? 3.3 : 2)
+    for (const [i, raw] of plainEdition.parse(sheet.payload).rounds.entries()) {
+      const round = parsePlainRound(raw, i, sheet.sourceDate)
+      if (round.kind !== 'target') continue
+      for (const chip of chips(raw.reveal)) {
+        const res = scorePlainRound(round.target, round.target * chip.ratio, { k })
+        assert.ok(Math.abs(res.base - chip.points) <= 1, `${sheet.sourceDate} r${i + 1} ${chip.tier} ${chip.points}`)
+        total++
+      }
+    }
+  }
+  assert.ok(total >= 20)
+  // Under K = 2 the same early chip would score 100, not the printed 99 (Amman, 0.19% over a 4M target).
+  assert.equal(scorePlainRound(4e6, 4.0076e6, { k: plainK('2026-10-19') }).base, 99)
+  assert.equal(scorePlainRound(4e6, 4.0076e6, { k: plainK('2026-11-20') }).base, 100)
+})
+
+test('Plain tiers use the ratio limits, not the rounded points', () => {
+  assert.equal(scorePlainRound(1000, 1100).tier, 'Close')
+  assert.equal(scorePlainRound(1000, 1000 / 1.1).tier, 'Close')
+  // 1.1005x rounds to 83 points like a Close answer but is past the 1.1 limit, so it is Warm.
+  assert.deepEqual(scorePlainRound(1000, 1100.5), { points: 83, base: 83, tier: 'Warm', dialed: false })
+  assert.equal(scorePlainRound(1000, 1350).tier, 'Warm')
+  assert.equal(scorePlainRound(1000, 1350.5).tier, 'Cold')
+  assert.equal(scorePlainRound(1000, 2000).tier, 'Cold')
+  assert.equal(scorePlainRound(1000, 500).tier, 'Cold')
+  assert.equal(scorePlainRound(1000, 499).tier, 'Miss')
+  // Dialed is within 1% either way, inclusive.
+  assert.equal(scorePlainRound(1000, 990).dialed, true)
+  assert.equal(scorePlainRound(1000, 1010).dialed, true)
+  assert.equal(scorePlainRound(1000, 1010.5).dialed, false)
+  // The curve: 100 * exp(-k * |ln ratio|), rounded; 2x away is 25 at k = 2 and 10 at k = 3.3.
+  assert.equal(scorePlainRound(1000, 2000).base, 25)
+  assert.equal(scorePlainRound(1000, 2000, { k: 3.3 }).base, 10)
+  assert.equal(scorePlainRound(1000, 1e9).points, 0)
+})
+
+test('Plain replays a real sheet with Golden, year and Finale rounds', () => {
+  const sheet = { ...plainEdition.parse(real1120.payload), date: real1120.sourceDate }
+  const parsed = sheet.rounds.map((r, i) => parsePlainRound(r, i, sheet.date))
+  assert.deepEqual(
+    parsed.map((r) => [r.kind, r.golden, r.yearMode, r.finale]),
+    [
+      ['target', false, false, false],
+      ['estimate', false, true, false],
+      ['estimate', false, false, false],
+      ['estimate', false, true, false],
+      ['estimate', true, false, false],
+      ['estimate', false, false, false],
+      ['target', false, false, true],
+    ],
+  )
+  const exact = replayPlain(sheet, [...parsed.map((r) => r.target)])
+  assert.equal(typeof exact, 'object')
+  if (typeof exact !== 'string') {
+    // 6 Dialed rounds of 125 plus the Golden one doubled: the printed maximum.
+    assert.equal(exact.score, PLAIN_MAX_POINTS)
+    assert.equal(exact.dialedCount, 7)
+  }
+  const off = replayPlain(
+    sheet,
+    parsed.map((r) => (r.yearMode ? r.target + 2 : r.target)),
+  )
+  if (typeof off !== 'string') {
+    // Two years that are 2 years off: Close, 100 base points, no Dialed bonus.
+    assert.deepEqual([off.rounds[1]!.tier, off.rounds[3]!.tier, off.dialedCount], ['Close', 'Close', 5])
+    assert.equal(off.score, PLAIN_MAX_POINTS - 2 * 25)
+  }
 })
