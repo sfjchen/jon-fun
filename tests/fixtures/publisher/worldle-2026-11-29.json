@@ -13,6 +13,323 @@
     "factData": {
       "generalFactCode": 3,
       "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "BN",
+        "ID",
+        "TH",
+        "SG"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 412,
+            "name": "Kuala Lumpur",
+            "acceptedNames": [
+              "Kuala Lumpur",
+              "クアラルンプール"
+            ]
+          },
+          {
+            "index": 867,
+            "name": "Putrajaya",
+            "acceptedNames": [
+              "Putrajaya",
+              "プトラジャヤ"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-412",
+            "right-867"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Kuala Lumpur",
+        "toCountryCode": "SG",
+        "toCountryName": "Singapore",
+        "toCapitalName": "Singapore",
+        "targetBearingDeg": 131,
+        "targetDistanceKm": 317
+      },
+      "flag": {
+        "choices": [
+          "CX",
+          "VN",
+          "ID",
+          "KH",
+          "BN",
+          "TH",
+          "MY",
+          "SG"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "eurovision",
+            "mandatoryMilitary",
+            "antarcticTreaty",
+            "noStandingArmy"
+          ],
+          "answer": "antarcticTreaty"
+        },
+        "general": {
+          "question": "A beloved Malaysian dish of coconut rice served with spicy sambal, anchovies, peanuts, and egg is called _______.",
+          "choices": [
+            "Nasi Lemak",
+            "Pho",
+            "Paella",
+            "Ramen"
+          ],
+          "answer": "Nasi Lemak"
+        },
+        "history": {
+          "question": "The 1963 formation of Malaysia joined Malaya, Singapore, Sarawak and _______ (now known as Sabah) into a single federation.",
+          "choices": [
+            "North Borneo",
+            "East Timor",
+            "West Kalim",
+            "South Borneo"
+          ],
+          "answer": "North Borneo"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 609,
+        "imageCode": 2,
+        "name": "Langkawi Sky Bridge",
+        "imageChoices": [
+          {
+            "landmarkCode": 609,
+            "imageCode": 2,
+            "countryCode": "MY",
+            "name": "Langkawi Sky Bridge"
+          },
+          {
+            "landmarkCode": 956,
+            "imageCode": 1,
+            "countryCode": "TR",
+            "name": "Derinkuyu"
+          },
+          {
+            "landmarkCode": 44,
+            "imageCode": 2,
+            "countryCode": "AG",
+            "name": "Devil's Bridge"
+          },
+          {
+            "landmarkCode": 55,
+            "imageCode": 1,
+            "countryCode": "AM",
+            "name": "Amberd"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 609,
+            "imageCode": 2,
+            "countryCode": "MY",
+            "name": "Langkawi Sky Bridge"
+          },
+          {
+            "landmarkCode": 412,
+            "imageCode": 3,
+            "countryCode": "GU",
+            "name": "Two Lover's Point"
+          },
+          {
+            "landmarkCode": 39,
+            "imageCode": 2,
+            "countryCode": "AQ",
+            "name": "South Pole (ceremonial)"
+          },
+          {
+            "landmarkCode": 1029,
+            "imageCode": 2,
+            "countryCode": "WF",
+            "name": "Mata-Utu Cathedral"
+          },
+          {
+            "landmarkCode": 963,
+            "imageCode": 1,
+            "countryCode": "TM",
+            "name": "Tomb of Ahmad Sanjar"
+          },
+          {
+            "landmarkCode": 258,
+            "imageCode": 2,
+            "countryCode": "CW",
+            "name": "Queen Emma Bridge"
+          },
+          {
+            "landmarkCode": 576,
+            "imageCode": 1,
+            "countryCode": "LR",
+            "name": "Kpatawee Waterfall"
+          },
+          {
+            "landmarkCode": 1045,
+            "imageCode": 1,
+            "countryCode": "ZM",
+            "name": "South Luangwa National Park"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "GR",
+          "TV",
+          "SS",
+          "UA",
+          "KZ",
+          "MY",
+          "VC",
+          "GG"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "msa",
+            "name": "Malay",
+            "phrase": "Nama saya"
+          },
+          {
+            "code": "cmn",
+            "name": "Mandarin Chinese",
+            "phrase": "我叫"
+          }
+        ],
+        "choices": [
+          {
+            "code": "fil",
+            "name": "Filipino"
+          },
+          {
+            "code": "vmw",
+            "name": "Makhuwa"
+          },
+          {
+            "code": "sid",
+            "name": "Sidama"
+          },
+          {
+            "code": "zha",
+            "name": "Zhuang"
+          },
+          {
+            "code": "mku",
+            "name": "Maninka"
+          },
+          {
+            "code": "msa",
+            "name": "Malay"
+          },
+          {
+            "code": "cmn",
+            "name": "Mandarin Chinese"
+          },
+          {
+            "code": "min",
+            "name": "Minangkabau"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 15981,
+        "bracket": "$7.5K - $20K",
+        "comparisonCountries": [
+          {
+            "code": "SG",
+            "name": "Singapore",
+            "gdpPerCapita": 109117
+          },
+          {
+            "code": "TH",
+            "name": "Thailand",
+            "gdpPerCapita": 8372
+          },
+          {
+            "code": "BN",
+            "name": "Brunei",
+            "gdpPerCapita": 34970
+          },
+          {
+            "code": "MY",
+            "name": "Malaysia",
+            "gdpPerCapita": 15981
+          }
+        ],
+        "highestCode": "SG"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 34374300,
+          "bracket": "25 - 35 million",
+          "choices": [
+            "< 15 million",
+            "15 - 25 million",
+            "25 - 35 million",
+            "35+ million"
+          ]
+        },
+        "currency": {
+          "name": "Ringgit",
+          "choices": [
+            "Rupiah",
+            "Dong",
+            "Ringgit",
+            "Kip"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 412,
+          "name": "Kuala Lumpur",
+          "population": 2075600
+        },
+        {
+          "index": 413,
+          "name": "Seberang Perai",
+          "population": 946092
+        },
+        {
+          "index": 414,
+          "name": "Johor Bahru",
+          "population": 858118
+        },
+        {
+          "index": 1008,
+          "name": "George Town",
+          "population": 794313
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "VN",
+            "name": "Vietnam",
+            "size": 331689
+          },
+          {
+            "code": "MY",
+            "name": "Malaysia",
+            "size": 329758
+          }
+        ],
+        "largestCode": "VN"
+      }
     }
   }
 }
