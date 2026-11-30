@@ -30,6 +30,7 @@ import {
   worldleRunKey,
   worldleShapeUrl,
   worldleShareText,
+  worldleRotation,
   worldleSquares,
 } from '../src/lib/worldle'
 import realEdition from './fixtures/publisher/worldle-2026-11-29.json'
@@ -129,13 +130,12 @@ test('Worldle replays the captured 2026-11-29 edition like the publisher script'
     '#Worldle #1773 (29.11.2026) 4/6 (100%)\n🟩🟩🟩🟨⬛↙️\n🟩🟩🟩🟩⬛↘️\n🟩🟩🟩🟩🟨↘️\n🟩🟩🟩🟩🟩🎉\nsfjc.dev/games/worldle',
   )
   assert.equal(
-    worldleShareText(
-      { date: realEdition.sourceDate, countryCode: real.countryCode },
-      ['JP', 'IN', 'TH', 'MY'],
-      '🧭⭐',
-      5,
-    ),
-    '#Worldle #1773 (29.11.2026) 4/6 (100%)\n🔥 Current Win Streak: 5 days\n🟩🟩🟩🟨⬛↙️\n🟩🟩🟩🟩⬛↘️\n🟩🟩🟩🟩🟨↘️\n🟩🟩🟩🟩🟩🎉\n🧭⭐\nsfjc.dev/games/worldle',
+    worldleShareText({ date: realEdition.sourceDate, countryCode: real.countryCode }, ['JP', 'IN', 'TH', 'MY'], {
+      bonus: '🧭⭐',
+      streak: 5,
+      rotated: true,
+    }),
+    '#Worldle #1773 (29.11.2026) 4/6 (100%) 🌀\n🔥 Current Win Streak: 5 days\n🟩🟩🟩🟨⬛↙️\n🟩🟩🟩🟩⬛↘️\n🟩🟩🟩🟩🟨↘️\n🟩🟩🟩🟩🟩🎉\n🧭⭐\nsfjc.dev/games/worldle',
   )
   const lost = worldleShareText({ date: realEdition.sourceDate, countryCode: 'MY' }, [
     'JP',
@@ -146,6 +146,13 @@ test('Worldle replays the captured 2026-11-29 edition like the publisher script'
     'SG',
   ])
   assert.match(lost, /^#Worldle #1773 \(29\.11\.2026\) X\/6 \(96%\)\n/)
+  // Blind mode wins over rotation in the header, as in the publisher's share function.
+  assert.match(
+    worldleShareText({ date: realEdition.sourceDate, countryCode: 'MY' }, ['MY'], { hidden: true, rotated: true }),
+    /^#Worldle #1773 \(29\.11\.2026\) 1\/6 \(100%\) 🙈\n/,
+  )
+  // seedrandom's alea('2026-11-29') first draw, as worldle.teuteuf.fr rotates that day's shape.
+  assert.ok(Math.abs(worldleRotation('2026-11-29').angle - 197.844696091488) < 1e-9)
 })
 
 test('Worldle helpers format keys, shape URLs and share text', () => {
@@ -154,7 +161,9 @@ test('Worldle helpers format keys, shape URLs and share text', () => {
   const share = worldleShareText({ date: synthetic.sourceDate, countryCode: 'BE' }, ['FR', 'BE'])
   assert.match(share, /^#Worldle #-?\d+ \(01\.01\.2000\) 2\/6 \(100%\)\n/)
   assert.match(share, /🟩🟩🟩🟩🟩🎉\nsfjc\.dev\/games\/worldle$/)
-  const shareBonus = worldleShareText({ date: synthetic.sourceDate, countryCode: 'BE' }, ['FR', 'BE'], '🧭⭐')
+  const shareBonus = worldleShareText({ date: synthetic.sourceDate, countryCode: 'BE' }, ['FR', 'BE'], {
+    bonus: '🧭⭐',
+  })
   assert.match(shareBonus, /🟩🟩🟩🟩🟩🎉\n🧭⭐\nsfjc\.dev\/games\/worldle$/)
 })
 

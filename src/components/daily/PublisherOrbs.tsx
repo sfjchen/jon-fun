@@ -246,10 +246,7 @@ function guessesOf(
 const sortText = (text: string) => text.replace(/^\{\{[^}]+\}\}\s*/, '').toLowerCase()
 
 /** Orders a matching column by explicit sort keys when present, or alphabetically ignoring leading markers. */
-function sortedColumn(
-  pairs: Extract<PublisherPuzzle, { type: 'bijection' }>['pairs'],
-  side: 'A' | 'B',
-): string[] {
+function sortedColumn(pairs: Extract<PublisherPuzzle, { type: 'bijection' }>['pairs'], side: 'A' | 'B'): string[] {
   const key = side === 'A' ? 'itemA' : 'itemB'
   const sort = side === 'A' ? 'sortA' : 'sortB'
   const byValue = new Map(pairs.map((pair) => [pair[key], pair]))
@@ -1124,7 +1121,8 @@ function Round({
     const triggered: HintId[] = []
     const prevOrbs = orbsOrbCount(puzzle, prev)
     const nextOrbs = orbsOrbCount(puzzle, next)
-    if (puzzle.type !== 'long-list' && prev.correct.length === 0 && next.correct.length >= 1) triggered.push('correct-1')
+    if (puzzle.type !== 'long-list' && prev.correct.length === 0 && next.correct.length >= 1)
+      triggered.push('correct-1')
     if (prevOrbs < 1 && nextOrbs >= 1) triggered.push('orb-1')
     else if (prevOrbs < 3 && nextOrbs >= 3) triggered.push('orb-3')
     if (puzzle.type !== 'long-list') {
@@ -1163,7 +1161,7 @@ function Round({
     <section className="space-y-3" data-puzzle-id={puzzle.id}>
       <div className={panel + ' border-t-4 ' + colors[color]}>
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <h2 className="font-lora flex flex-wrap items-center gap-2 text-2xl font-bold text-[var(--ink-text)]">
+          <h2 className="flex flex-wrap items-center gap-2 font-lora text-2xl font-bold text-[var(--ink-text)]">
             <span>
               {puzzle.seriesNavigation && puzzle.seriesNavigation.editions.length >= 2
                 ? seriesTitle(puzzle.title, puzzle.seriesNavigation.currentEdition)
@@ -1191,8 +1189,7 @@ function Round({
         <aside
           aria-label="Puzzle hint"
           className={
-            panel +
-            ' flex items-center justify-between gap-3 border-[var(--ink-accent)] bg-[var(--ink-paper)] text-sm'
+            panel + ' flex items-center justify-between gap-3 border-[var(--ink-accent)] bg-[var(--ink-paper)] text-sm'
           }
         >
           <p>{hints[0].text}</p>

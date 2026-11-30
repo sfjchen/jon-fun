@@ -71,7 +71,7 @@ function evaluateCalc(raw: string): number | null {
   while (i < cleaned.length) {
     const ch = cleaned[i]!
     const prev = tokens[tokens.length - 1]
-    const unary = (ch === '-' || ch === '+') && (tokens.length === 0 || typeof prev === 'string' && prev !== ')')
+    const unary = (ch === '-' || ch === '+') && (tokens.length === 0 || (typeof prev === 'string' && prev !== ')'))
     if (unary || (ch >= '0' && ch <= '9') || ch === '.') {
       const rest = cleaned.slice(i)
       const match = rest.match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/)
@@ -562,7 +562,11 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                   data-hotkey="Enter Space"
                   onClick={() => setRevealRound(null)}
                 >
-                  {moves.length >= FERMI_ROUNDS ? 'See result' : activeIndex + 1 < FERMI_ROUNDS ? 'Next question' : 'See result'}
+                  {moves.length >= FERMI_ROUNDS
+                    ? 'See result'
+                    : activeIndex + 1 < FERMI_ROUNDS
+                      ? 'Next question'
+                      : 'See result'}
                 </button>
               </div>
             </div>

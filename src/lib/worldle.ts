@@ -588,16 +588,43 @@ export function replayWorldleBonus(
 }
 
 /**
+ * Returns the publisher's rotation-mode transform for a day: an angle of 360 times the first draw of seedrandom's
+ * alea generator seeded with the YYYY-MM-DD day, and the scale that keeps the rotated square inside its frame.
+ */
+export function worldleRotation(day: string): { angle: number; scale: number } {
+  let n = 0xefc8249d
+  const mash = (data: string) => {
+    for (let i = 0; i < data.length; i++) {
+      n += data.charCodeAt(i)
+      let h = 0.02519603282416938 * n
+      n = h >>> 0
+      h -= n
+      h *= n
+      n = h >>> 0
+      h -= n
+      n += h * 0x100000000
+    }
+    return (n >>> 0) * 2.3283064365386963e-10
+  }
+  const s = [mash(' '), mash(' '), mash(' ')].map((v) => {
+    const r = v - mash(day)
+    return r < 0 ? r + 1 : r
+  })
+  const t = 2091639 * s[0]! + 2.3283064365386963e-10
+  const angle = 360 * (t - (t | 0))
+  return { angle, scale: 1 / (Math.cos(((45 - (angle % 90)) * Math.PI) / 180) * Math.SQRT2) }
+}
+
+/**
  * Formats the share summary for a completed Worldle edition like the publisher's own text: header with the edition
- * number (days since 2022-01-21), DD.MM.YYYY date, guess count and best proximity, optional streak line
- * (`🔥 Current Win Streak: N days`), then one row of squares plus direction arrow (a party popper on the hit) per
- * guess, and an optional bonus emoji line.
+ * number (days since 2022-01-21), DD.MM.YYYY date, guess count, best proximity and a mark for blind (🙈) or rotation
+ * (🌀) mode, the streak line when a streak is given, one row of squares plus direction arrow (a party popper on the
+ * hit) per guess, and the bonus emoji line.
  */
 export function worldleShareText(
   puzzle: { date: string; countryCode: string },
   guesses: readonly string[],
-  bonusEmojis = '',
-  streak?: number,
+  opts: { bonus?: string; streak?: number; hidden?: boolean; rotated?: boolean } = {},
 ): string {
   const replayed = replayWorldle(puzzle.countryCode, guesses)
   if (typeof replayed === 'string') return ''
@@ -608,15 +635,12 @@ export function worldleShareText(
     (a) => worldleSquares(a.proximity) + (a.distance === 0 ? '🎉' : WORLDLE_ARROW[a.direction]),
   )
   const n = replayed.solved ? guesses.length : 'X'
-  const streakLine =
-    streak !== undefined && Number.isFinite(streak) && streak >= 0
-      ? [`🔥 Current Win Streak: ${Math.floor(streak)} days`]
-      : []
+  const mode = opts.hidden ? ' 🙈' : opts.rotated ? ' 🌀' : ''
   return [
-    `#Worldle #${num} (${d}.${m}.${y}) ${n}/${WORLDLE_MAX_GUESSES} (${best}%)`,
-    ...streakLine,
+    `#Worldle #${num} (${d}.${m}.${y}) ${n}/${WORLDLE_MAX_GUESSES} (${best}%)${mode}`,
+    ...(opts.streak !== undefined ? [`🔥 Current Win Streak: ${opts.streak} days`] : []),
     ...rows,
-    ...(bonusEmojis ? [bonusEmojis] : []),
+    ...(opts.bonus ? [opts.bonus] : []),
     'sfjc.dev/games/worldle',
   ].join('\n')
 }

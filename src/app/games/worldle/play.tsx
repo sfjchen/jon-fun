@@ -8,6 +8,7 @@
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import type { WorldlePuzzle } from '@/lib/daily/worldle'
+import { storedStreak } from '@/lib/daily'
 import { logResult } from '@/lib/results'
 import {
   WORLDLE_ARROW,
@@ -21,6 +22,8 @@ import {
   worldleProximity,
   worldleRunKey,
   worldleShareText,
+  worldleRotation,
+  WORLDLE_RUN_PREFIX,
   worldleSquares,
   type WorldleAttempt,
   type WorldleBonusMoves,
@@ -79,6 +82,15 @@ function formatDistance(meters: number, unit: 'km' | 'mi'): string {
   return `${value.toLocaleString('en-US')}${unit}`
 }
 
+/** Stores whether a finished run was won, under its run key, so the share text can count the win streak. */
+function markOutcome(key: string, guesses: readonly string[], targetCode: string) {
+  const won = guesses.includes(targetCode)
+  if (!won && guesses.length < WORLDLE_MAX_GUESSES) return
+  try {
+    localStorage.setItem(key + ':outcome', won ? 'won' : 'lost')
+  } catch {}
+}
+
 /** Validates a persisted guess list against the target territory and country catalog. */
 function restoreGuesses(raw: string | null, targetCode: string): string[] {
   if (!raw) return []
@@ -120,7 +132,6 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
   const [bonusMoves, setBonusMoves] = useState<WorldleBonusMoves>({})
   const [draft, setDraft] = useState('')
   const [prefs, setPrefs] = useState<WorldlePrefs>({ unit: 'km', rotate: false, hideImage: false })
-  const [revealBlind, setRevealBlind] = useState(false)
   const [copied, setCopied] = useState(false)
   const [shakeKey, setShakeKey] = useState(0)
   const [highlight, setHighlight] = useState(0)
@@ -131,10 +142,12 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
 
   useEffect(() => {
     function syncFromStorage() {
-      setGuesses(restoreGuesses(localStorage.getItem(key), puzzle.countryCode))
+      const restored = restoreGuesses(localStorage.getItem(key), puzzle.countryCode)
+      // A run rebuilt from another device's saved result marks its outcome here too, for the streak.
+      if (restored.length) markOutcome(key, restored, puzzle.countryCode)
+      setGuesses(restored)
       setBonusMoves(restoreBonusMoves(localStorage.getItem(bonusKey)))
       setPrefs(loadPrefs())
-      setRevealBlind(false)
       setDraft('')
       setHighlight(0)
       setMenuOpen(false)
@@ -174,7 +187,15 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
   const activeIndex = Math.min(highlight, Math.max(0, suggestions.length - 1))
   const bonusReplay = finished && puzzle.bonus ? replayWorldleBonus(puzzle.bonus, puzzle.countryCode, bonusMoves) : null
   const bonusEmojis = bonusReplay && typeof bonusReplay !== 'string' ? bonusReplay.emojis : ''
-  const share = finished ? worldleShareText(puzzle, guesses, bonusEmojis) : ''
+  const share = finished
+    ? worldleShareText(puzzle, guesses, {
+        bonus: bonusEmojis,
+        streak: storedStreak(WORLDLE_RUN_PREFIX, dailyDay, (raw) => raw === 'won'),
+        hidden: prefs.hideImage,
+        rotated: prefs.rotate,
+      })
+    : ''
+  const rotation = worldleRotation(puzzle.date)
 
   const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
   const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
@@ -223,6 +244,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
         max: WORLDLE_MAX_GUESSES,
       })
     }
+    markOutcome(key, next, puzzle.countryCode)
     setGuesses(next)
     setDraft('')
     setHighlight(0)
@@ -330,17 +352,8 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
 
       <div className={`${card} flex flex-col items-center gap-3`}>
         <div className="flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--ink-border)] bg-white p-4 sm:h-56">
-          {prefs.hideImage && !finished && !revealBlind ? (
-            <div className="space-y-2 text-center">
-              <p className="text-sm text-neutral-600">Silhouette hidden (Blind mode)</p>
-              <button
-                type="button"
-                onClick={() => setRevealBlind(true)}
-                className="rounded-full border border-neutral-300 px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100"
-              >
-                Show country
-              </button>
-            </div>
+          {prefs.hideImage && !finished ? (
+            <p className="text-sm text-neutral-600">Silhouette hidden (Blind mode)</p>
           ) : !shapeFailed ? (
             // Publisher silhouettes are hosted on teuteuf's CDN outside Next image domain config.
             // eslint-disable-next-line @next/next/no-img-element
@@ -353,7 +366,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
               style={{
                 transform:
                   prefs.rotate && !finished
-                    ? `rotate(${45 + (((Number(puzzle.editionId) || puzzle.date.charCodeAt(9)) * 137) % 270)}deg)`
+                    ? `rotate(${rotation.angle}deg) scale(${0.75 * rotation.scale})`
                     : 'rotate(0deg)',
               }}
               className="max-h-full max-w-full object-contain transition-transform duration-500 motion-reduce:transition-none"

@@ -82,8 +82,10 @@ test('Orbs plays the publisher edition, posts its attempts and restores its resu
   await tap('Quartz')
   await tap('Mineral')
   await open(/Sorting round/)
-  await tap('Ice')
-  await tap('Solid')
+  // On a desktop the row shows its category buttons on hover, as on dailyorbs.com.
+  const ice = page.getByRole('listitem').filter({ hasText: 'Ice' })
+  await ice.hover()
+  await ice.getByRole('button', { name: 'Solid', exact: true }).click()
   await open(/Written clue/)
   await type('Bogota', 'Clue 1')
   await open(/Word list/)

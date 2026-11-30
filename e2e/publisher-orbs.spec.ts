@@ -64,21 +64,23 @@ test('plays exact-date publisher puzzles and restores progress without posting a
   await page.getByRole('button', { name: 'Tree', exact: true }).click()
   await expect(page.getByRole('img', { name: '1 of 3 orbs' })).toBeVisible()
   await page.reload()
-  await expect(page.getByText('Maple — Tree')).toBeVisible()
+  await expect(page.getByText('Maple → Tree ✓')).toBeVisible()
   await expect(page.getByRole('img', { name: '2 of 3 lives' })).toBeVisible()
 
   await page.getByRole('link', { name: /All four puzzles/ }).click()
   await page.getByRole('link', { name: /Sorting round/ }).click()
-  await page.getByRole('button', { name: 'Ice' }).click()
-  await page.getByRole('button', { name: 'Solid' }).click()
-  await expect(page.getByRole('status')).toHaveText('Round complete · 1 correct')
+  // On a desktop the row shows its category buttons on hover, as on dailyorbs.com.
+  const ice = page.getByRole('listitem').filter({ hasText: 'Ice' })
+  await ice.hover()
+  await ice.getByRole('button', { name: 'Solid', exact: true }).click()
+  await expect(page.getByRole('status')).toHaveText('Round complete · 1 found')
 
   await page.getByRole('link', { name: /All four puzzles/ }).click()
   await page.getByRole('link', { name: /Written clue/ }).click()
   await expect(page.getByText('South American capital')).toBeVisible()
-  await page.getByRole('textbox', { name: 'Answer' }).fill('Bogota')
+  await page.getByRole('textbox', { name: 'Clue 1' }).fill('Bogota')
   await page.getByRole('button', { name: 'Submit', exact: true }).click()
-  await expect(page.getByRole('status')).toHaveText('Round complete · 1 correct')
+  await expect(page.getByRole('status')).toHaveText('Round complete · 1 found')
 
   await page.getByRole('link', { name: /All four puzzles/ }).click()
   await page.getByRole('link', { name: /Word list/ }).click()
@@ -87,6 +89,7 @@ test('plays exact-date publisher puzzles and restores progress without posting a
     await page.getByRole('textbox', { name: 'Answer' }).fill(answer)
     await page.getByRole('button', { name: 'Submit', exact: true }).click()
   }
-  await expect(page.getByRole('status')).toHaveText('Round complete · 3 correct')
+  // A word list stays open after its last orb, until the answers are shown.
+  await expect(page.getByRole('img', { name: '3 of 3 orbs' })).toBeVisible()
   expect(rankedPosts).toEqual([])
 })
