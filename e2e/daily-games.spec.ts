@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { siteDay, shiftDay } from '../src/lib/daily'
 import type { BoardRow } from '../src/lib/results'
 import { mockSyncIdentity } from './helpers/sync-identity-mock'
+import worldle20261129 from '../tests/fixtures/publisher/worldle-2026-11-29.json'
 const today = siteDay()
 async function scoreMock(page: Page, player = true) {
   await mockSyncIdentity(page)
@@ -436,19 +437,19 @@ test('an open game follows a run played on another device without a reload', asy
 })
 
 /** Serves the publisher edition captured for `day` as today's puzzle, so the test never depends on today's capture. */
-async function serveEdition(page: Page, game: string, day: string) {
+async function serveEdition(page: Page, game: string, day: string, extra: object = {}) {
   const res = await page.request.get(`/api/daily/${game}?d=${day}`)
   expect(res.ok()).toBe(true)
-  const { puzzle } = await res.json()
+  const puzzle = { ...(await res.json()).puzzle, ...extra }
   await page.route(`**/api/daily/${game}?**`, (route) =>
     route.fulfill({ json: { day: today, sourceDate: day, puzzle } }),
   )
   return puzzle
 }
 
-test('Worldle restores a wrong guess, then solves and posts its guesses', async ({ page }) => {
+test('Worldle restores a wrong guess, solves, posts its guesses and plays a bonus round', async ({ page }) => {
   const rows = await scoreMock(page)
-  await serveEdition(page, 'worldle', '2026-11-29')
+  await serveEdition(page, 'worldle', '2026-11-29', { bonus: worldle20261129.payload.bonus })
   const guess = async (name: string) => {
     await page.getByRole('combobox', { name: 'Guess a country or territory' }).fill(name)
     await page.getByRole('button', { name: 'Guess', exact: true }).click()
@@ -462,6 +463,12 @@ test('Worldle restores a wrong guess, then solves and posts its guesses', async 
   await expect
     .poll(() => rows.find((r) => r.game === 'worldle'))
     .toMatchObject({ score: 5, stats: { moves: ['FR', 'MY'], solved: true } })
+  const bonus = page.getByTestId('worldle-bonus')
+  await bonus.getByRole('tab', { name: /Flag/ }).click()
+  await bonus.getByRole('button', { name: 'flag option SG' }).click()
+  await bonus.getByRole('button', { name: 'flag option MY' }).click()
+  await expect(bonus).toContainText('1 passed')
+  expect(rows.filter((r) => r.game === 'worldle')).toHaveLength(1)
 })
 
 test('Travle marks a detour and posts the finished route', async ({ page }) => {

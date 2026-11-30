@@ -14,6 +14,7 @@ import {
   WORLDLE_COUNTRIES,
   WORLDLE_MAX_GUESSES,
   replayWorldle,
+  replayWorldleBonus,
   worldleCountry,
   worldleDirection,
   worldleDistance,
@@ -22,8 +23,10 @@ import {
   worldleShareText,
   worldleSquares,
   type WorldleAttempt,
+  type WorldleBonusMoves,
   type WorldleCountry,
 } from '@/lib/worldle'
+import WorldleBonusPanel from './bonus'
 
 const MAX_SUGGESTIONS = 8
 
@@ -79,10 +82,23 @@ function restoreGuesses(raw: string | null, targetCode: string): string[] {
   }
 }
 
+/** Restores persisted Worldle bonus-round moves from storage, returning an empty object on missing or invalid JSON. */
+function restoreBonusMoves(raw: string | null): WorldleBonusMoves {
+  if (!raw) return {}
+  try {
+    const parsed: unknown = JSON.parse(raw)
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as WorldleBonusMoves) : {}
+  } catch {
+    return {}
+  }
+}
+
 /** Plays a six-guess Worldle edition and syncs the finished score. */
 export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzle; dailyDay: string }) {
   const key = worldleRunKey(dailyDay)
+  const bonusKey = `${key}:bonus`
   const [guesses, setGuesses] = useState<string[] | null>(null)
+  const [bonusMoves, setBonusMoves] = useState<WorldleBonusMoves>({})
   const [draft, setDraft] = useState('')
   const [unit, setUnit] = useState<'km' | 'mi'>('km')
   const [highlight, setHighlight] = useState(0)
@@ -94,18 +110,19 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
   useEffect(() => {
     function syncFromStorage() {
       setGuesses(restoreGuesses(localStorage.getItem(key), puzzle.countryCode))
+      setBonusMoves(restoreBonusMoves(localStorage.getItem(bonusKey)))
       setDraft('')
       setHighlight(0)
       setMenuOpen(false)
       setInputError('')
     }
     const onStorage = (e: StorageEvent) => {
-      if (e.key === key) syncFromStorage()
+      if (e.key === key || e.key === bonusKey) syncFromStorage()
     }
     syncFromStorage()
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
-  }, [key, puzzle.countryCode])
+  }, [key, bonusKey, puzzle.countryCode])
 
   if (!guesses) return <p>Loading sheet…</p>
 
@@ -131,10 +148,25 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
 
   const suggestions = finished ? [] : matchingCountries(draft, guessedSet)
   const activeIndex = Math.min(highlight, Math.max(0, suggestions.length - 1))
-  const share = finished ? worldleShareText(puzzle, guesses) : ''
+  const bonusReplay = finished && puzzle.bonus ? replayWorldleBonus(puzzle.bonus, puzzle.countryCode, bonusMoves) : null
+  const bonusEmojis = bonusReplay && typeof bonusReplay !== 'string' ? bonusReplay.emojis : ''
+  const share = finished ? worldleShareText(puzzle, guesses, bonusEmojis) : ''
 
   const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
   const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
+
+  /**
+   * Persists updated bonus-round moves on this device. They feed the share text only: the main game's result is
+   * already saved, and the first result sent for a day is the one that ranks.
+   */
+  function handleBonusChange(next: WorldleBonusMoves) {
+    setBonusMoves(next)
+    try {
+      localStorage.setItem(bonusKey, JSON.stringify(next))
+    } catch {
+      setNotice('Progress is available only in this tab.')
+    }
+  }
 
   /** Records one territory guess, updates local storage, and logs the final score when complete. */
   function submitCountry(country: WorldleCountry) {
@@ -218,7 +250,11 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
             {unit}
           </button>
           <p className="tabular-nums" data-testid={finished ? 'worldle-result' : undefined}>
-            {finished ? (solved ? `${guesses.length}/${WORLDLE_MAX_GUESSES}` : `X/${WORLDLE_MAX_GUESSES}`) : `${score}/6`}
+            {finished
+              ? solved
+                ? `${guesses.length}/${WORLDLE_MAX_GUESSES}`
+                : `X/${WORLDLE_MAX_GUESSES}`
+              : `${score}/6`}
           </p>
         </div>
       </div>
@@ -332,6 +368,17 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
             Share result
           </button>
         </div>
+      )}
+
+      {finished && puzzle.bonus && (
+        <WorldleBonusPanel
+          bonus={puzzle.bonus}
+          countryCode={puzzle.countryCode}
+          countryName={puzzle.countryName}
+          date={puzzle.date}
+          moves={bonusMoves}
+          onChange={handleBonusChange}
+        />
       )}
 
       <ol className={`${card} space-y-2`} aria-label="Guesses">
