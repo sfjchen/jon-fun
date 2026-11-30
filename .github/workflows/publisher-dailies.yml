@@ -42,7 +42,7 @@ jobs:
             failed=1
           fi
           echo "failed=$failed" >> "$GITHUB_OUTPUT"
-      - name: Publish newly captured editions
+      - name: Publish newly captured editions and parity watch
         shell: bash
         run: |
           if git ls-remote --exit-code origin refs/heads/publisher-archive; then
@@ -57,6 +57,12 @@ jobs:
               rsync --ignore-existing .publisher-editions/"$game"/*.json "$RUNNER_TEMP/archive/$game/"
             fi
           done
+          # Archives the parity snapshot and fails the step after the push when a captured edition fails its format check.
+          watch=0
+          node --import tsx scripts/originals-watch.mts \
+            --validate-dir .publisher-editions \
+            --archive-dir "$RUNNER_TEMP/archive/originals-watch" \
+            --no-fail-on-change | tee -a "$GITHUB_STEP_SUMMARY" || watch=1
           cd "$RUNNER_TEMP/archive"
           python3 - <<'PYTHON'
           import json
@@ -70,6 +76,7 @@ jobs:
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Archive dated publisher editions"
             git push origin HEAD:refs/heads/publisher-archive
           fi
+          exit $watch
       - name: Report missing sources
         if: steps.capture.outputs.failed == '1'
         run: exit 1

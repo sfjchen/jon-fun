@@ -12,7 +12,10 @@ import TravleMap from './TravleMap'
 import type { TravlePuzzle } from '@/lib/daily/travle'
 import { logResult } from '@/lib/results'
 import {
+  matchingTravleCountries,
+  normalizeTravleName,
   replayTravle,
+  resolveTravleCountry,
   travleCountryName,
   travleProgress,
   travleRunKey,
@@ -29,34 +32,6 @@ const MARK_BADGE: Record<TravleMark, { icon: string; label: string; style: strin
   near: { icon: '🟩', label: 'Closer', style: 'border-lime-600 bg-lime-600/10' },
   good: { icon: '🟧', label: 'Close', style: 'border-amber-500 bg-amber-500/10' },
   poor: { icon: '🟥', label: 'Off route', style: 'border-rose-600 bg-rose-600/10' },
-}
-
-/** Normalizes a country query for case- and accent-insensitive matching. */
-function normalizeQuery(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-}
-
-/** Filters unguessed route countries matching the query, prioritizing prefix matches. */
-function matchingCountries(
-  countries: readonly CountryOption[],
-  query: string,
-  guessedCodes: ReadonlySet<string>,
-): CountryOption[] {
-  const needle = normalizeQuery(query)
-  if (!needle) return []
-  const starts: CountryOption[] = []
-  const contains: CountryOption[] = []
-  for (const country of countries) {
-    if (guessedCodes.has(country.code)) continue
-    const hay = normalizeQuery(country.name)
-    if (hay.startsWith(needle)) starts.push(country)
-    else if (hay.includes(needle)) contains.push(country)
-  }
-  return [...starts, ...contains].slice(0, MAX_SUGGESTIONS)
 }
 
 /** Validates a persisted Travle guess list against the current puzzle. */
@@ -105,7 +80,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
 
   const guessedSet = new Set(guesses)
   const finished = progress.solved || guesses.length >= puzzle.maxGuesses
-  const suggestions = finished ? [] : matchingCountries(puzzle.countries, draft, guessedSet)
+  const suggestions = finished ? [] : matchingTravleCountries(puzzle.countries, draft, guessedSet, MAX_SUGGESTIONS)
   const activeIndex = Math.min(highlight, Math.max(0, suggestions.length - 1))
   const share = finished ? travleShareText(puzzle, guesses) : ''
 
@@ -142,12 +117,14 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
   function handleFormSubmit(event: FormEvent) {
     event.preventDefault()
     if (finished) return
-    const needle = normalizeQuery(draft)
+    const needle = normalizeTravleName(draft)
     if (!needle) {
       setInputError('Type a country name.')
       return
     }
-    const exact = puzzle.countries.find((c) => normalizeQuery(c.name) === needle)
+    const valid = new Set(puzzle.countries.map((c) => c.code))
+    const exactCode = resolveTravleCountry(draft, valid)
+    const exact = exactCode ? puzzle.countries.find((c) => c.code === exactCode) : undefined
     if (exact) {
       if (guessedSet.has(exact.code)) {
         setInputError(`${exact.name} was already guessed.`)

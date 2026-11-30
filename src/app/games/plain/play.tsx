@@ -8,6 +8,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
+import { storedStreak } from '@/lib/daily'
 import type { PlainPuzzle } from '@/lib/daily/plain'
 import {
   parsePlainNumber,
@@ -16,6 +17,11 @@ import {
   plainRoundAltitude,
   plainRunKey,
   plainShareText,
+  PLAIN_RUN_PREFIX,
+  PLAIN_PERCENT_MAX,
+  PLAIN_PERCENT_MIN,
+  PLAIN_YEAR_MAX,
+  PLAIN_YEAR_MIN,
   replayPlain,
   scorePlainRound,
   type PlainParsedRound,
@@ -51,10 +57,10 @@ function resolveGuessValue(round: PlainParsedRound, input: PlainGuess): number |
   return parsed !== null && parsed > 0 ? parsed : null
 }
 
-/** Reads stored guesses from localStorage, returning an empty list if missing or malformed. */
-function restoreMoves(key: string): PlainGuess[] {
+/** Parses a stored guess list, returning an empty list if malformed. */
+function restoreRaw(text: string): PlainGuess[] {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')
+    const raw: unknown = JSON.parse(text)
     if (
       Array.isArray(raw) &&
       raw.length <= PLAIN_ROUNDS &&
@@ -64,6 +70,15 @@ function restoreMoves(key: string): PlainGuess[] {
     }
   } catch {}
   return []
+}
+
+/** Reads stored guesses from localStorage, returning an empty list if missing or malformed. */
+function restoreMoves(key: string): PlainGuess[] {
+  try {
+    return restoreRaw(localStorage.getItem(key) ?? '[]')
+  } catch {
+    return []
+  }
 }
 
 /** Renders the seven-round flight path and current plane altitude. */
@@ -113,7 +128,7 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
   const [altitudes, setAltitudes] = useState<number[]>(() =>
     restoreMoves(key).map((g, i) => {
       const r = puzzle.parsedRounds[i]!
-      const res = scorePlainRound(r.target, resolveGuessValue(r, g), { golden: r.golden, yearMode: r.yearMode, k: r.k })
+      const res = scorePlainRound(r.target, resolveGuessValue(r, g), r)
       return plainRoundAltitude(res.points)
     }),
   )
@@ -131,11 +146,7 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
       setAltitudes(
         next.map((g, i) => {
           const r = puzzle.parsedRounds[i]!
-          const res = scorePlainRound(r.target, resolveGuessValue(r, g), {
-            golden: r.golden,
-            yearMode: r.yearMode,
-            k: r.k,
-          })
+          const res = scorePlainRound(r.target, resolveGuessValue(r, g), r)
           return plainRoundAltitude(res.points)
         }),
       )
@@ -162,7 +173,7 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
 
   const roundScores: PlainRoundScore[] = moves.map((g, i) => {
     const r = puzzle.parsedRounds[i]!
-    return scorePlainRound(r.target, resolveGuessValue(r, g), { golden: r.golden, yearMode: r.yearMode, k: r.k })
+    return scorePlainRound(r.target, resolveGuessValue(r, g), r)
   })
   const runningScore = roundScores.reduce((sum, r) => sum + r.points, 0)
   const totalAltitude = altitudes.reduce((sum, a) => sum + a, 0)
@@ -180,13 +191,19 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
       inputRef.current?.select()
       return
     }
+    const bad =
+      val !== null &&
+      (activeRound.yearMode
+        ? !Number.isInteger(val) || val < PLAIN_YEAR_MIN || val > PLAIN_YEAR_MAX
+        : activeRound.percentMode && (val < PLAIN_PERCENT_MIN || val > PLAIN_PERCENT_MAX))
+    if (bad) {
+      setNotice(activeRound.yearMode ? 'Enter a year from 1000 to 2100.' : 'Enter a percent from 1 to 100.')
+      inputRef.current?.select()
+      return
+    }
 
     const round = moves.length
-    const res = scorePlainRound(activeRound.target, val, {
-      golden: activeRound.golden,
-      yearMode: activeRound.yearMode,
-      k: activeRound.k,
-    })
+    const res = scorePlainRound(activeRound.target, val, activeRound)
     const nextMoves = [...moves, guess]
     const nextAltitudes = [...altitudes, plainRoundAltitude(res.points, elapsedS, guess === null)]
 
@@ -219,7 +236,14 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
 
   const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
   const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
-  const share = finalReplay ? plainShareText(puzzle, finalReplay) : ''
+  const share = finalReplay
+    ? plainShareText(
+        puzzle,
+        finalReplay,
+        totalAltitude,
+        storedStreak(PLAIN_RUN_PREFIX, dailyDay, (raw) => restoreRaw(raw).length === PLAIN_ROUNDS),
+      )
+    : ''
   const sortedCandidates = activeRound ? [...activeRound.candidates].sort((a, b) => a.name.localeCompare(b.name)) : []
 
   return (

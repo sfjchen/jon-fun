@@ -589,13 +589,15 @@ export function replayWorldleBonus(
 
 /**
  * Formats the share summary for a completed Worldle edition like the publisher's own text: header with the edition
- * number (days since 2022-01-21), DD.MM.YYYY date, guess count and best proximity, then one row of squares plus
- * direction arrow (a party popper on the hit) per guess, and an optional bonus emoji line.
+ * number (days since 2022-01-21), DD.MM.YYYY date, guess count and best proximity, optional streak line
+ * (`🔥 Current Win Streak: N days`), then one row of squares plus direction arrow (a party popper on the hit) per
+ * guess, and an optional bonus emoji line.
  */
 export function worldleShareText(
   puzzle: { date: string; countryCode: string },
   guesses: readonly string[],
   bonusEmojis = '',
+  streak?: number,
 ): string {
   const replayed = replayWorldle(puzzle.countryCode, guesses)
   if (typeof replayed === 'string') return ''
@@ -606,8 +608,13 @@ export function worldleShareText(
     (a) => worldleSquares(a.proximity) + (a.distance === 0 ? '🎉' : WORLDLE_ARROW[a.direction]),
   )
   const n = replayed.solved ? guesses.length : 'X'
+  const streakLine =
+    streak !== undefined && Number.isFinite(streak) && streak >= 0
+      ? [`🔥 Current Win Streak: ${Math.floor(streak)} days`]
+      : []
   return [
     `#Worldle #${num} (${d}.${m}.${y}) ${n}/${WORLDLE_MAX_GUESSES} (${best}%)`,
+    ...streakLine,
     ...rows,
     ...(bonusEmojis ? [bonusEmojis] : []),
     'sfjc.dev/games/worldle',

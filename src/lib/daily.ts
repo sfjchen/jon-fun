@@ -102,3 +102,21 @@ export function playableDay(game: string, day: unknown): day is string {
 export function shiftDay(day: string, n: number): string {
   return new Date(Date.parse(`${day}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10)
 }
+
+/**
+ * Counts this browser's streak for a game as its publisher does: the days in a row, ending on day or the day before,
+ * whose stored run under `<prefix>:<day>:` passes `won`. A missing or failed day ends the streak.
+ */
+export function storedStreak(prefix: string, day: string, won: (raw: string) => boolean): number {
+  const days = new Set<string>()
+  try {
+    for (const k of Object.keys(localStorage)) {
+      const m = k.startsWith(`${prefix}:`) ? /^(\d{4}-\d{2}-\d{2}):/.exec(k.slice(prefix.length + 1)) : null
+      const raw = m && localStorage.getItem(k)
+      if (m && raw && won(raw)) days.add(m[1]!)
+    }
+  } catch {}
+  let n = 0
+  for (let d = days.has(day) ? day : shiftDay(day, -1); days.has(d); d = shiftDay(d, -1)) n++
+  return n
+}

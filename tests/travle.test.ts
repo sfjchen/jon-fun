@@ -14,7 +14,10 @@ import { VERIFIERS } from '../src/lib/daily/verify'
 const travleVerifier = VERIFIERS.travle
 import { travleEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import {
+  matchingTravleCountries,
+  normalizeTravleName,
   replayTravle,
+  resolveTravleCountry,
   travleCountryName,
   travleMaxGuesses,
   travleMinGuesses,
@@ -46,7 +49,10 @@ test('Travle limits follow the publisher guess table and guessable regions inclu
 test('Travle marks and scores match the publisher on the captured 2026-11-29 edition', () => {
   const optimal = marks(['COL', 'PAN', 'CRI', 'NIC', 'HND', 'GTM'])
   assert.ok(typeof optimal !== 'string')
-  assert.equal(optimal.attempts.map((a) => ({ perfect: '✅', near: '🟩', good: '🟧', poor: '🟥' })[a.mark]).join(''), '✅✅✅✅✅✅')
+  assert.equal(
+    optimal.attempts.map((a) => ({ perfect: '✅', near: '🟩', good: '🟧', poor: '🟥' })[a.mark]).join(''),
+    '✅✅✅✅✅✅',
+  )
   assert.deepEqual([optimal.score, optimal.extra, optimal.solved, optimal.perfect], [6, 0, true, true])
 
   const detour = marks(['BRA', 'COL', 'PAN', 'BOL', 'CRI', 'NIC', 'HND', 'GTM'])
@@ -137,4 +143,29 @@ test('Travle helpers format keys and the publisher share text', () => {
     '#travle #1446 (6 away)\n🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧\nsfjc.dev/games/travle',
   )
   assert.equal(share(['COL']), '')
+})
+
+test('Travle accepts translated country names and matches without accents', () => {
+  assert.equal(normalizeTravleName("Côte d'Ivoire"), 'cotedivoire')
+  assert.equal(resolveTravleCountry('panama'), 'PAN')
+  assert.equal(resolveTravleCountry('Panamá'), 'PAN')
+  assert.equal(resolveTravleCountry('Kolumbien'), 'COL')
+  assert.equal(resolveTravleCountry('cote divoire'), 'CIV')
+  assert.equal(resolveTravleCountry('Deutschland'), 'DEU')
+  assert.equal(resolveTravleCountry('日本'), 'JPN')
+  // Continents remain unguessable even by translated name.
+  assert.equal(resolveTravleCountry('Antártida'), 'ATA')
+  assert.equal(resolveTravleCountry('Antarctica', new Set(['PER'])), null)
+
+  const list = travleValidCodes(real).map((code) => ({ code, name: travleCountryName(code) }))
+  const hits = matchingTravleCountries(list, 'alemania', new Set())
+  assert.ok(hits.some((c) => c.code === 'DEU'))
+
+  const translatedRun = replayTravle(real, ['Kolumbien', 'panama', 'Costa Rica', 'Nicaragua', 'Honduras', 'Guatemala'])
+  assert.ok(typeof translatedRun !== 'string')
+  assert.equal(translatedRun.score, 6)
+  assert.deepEqual(
+    translatedRun.attempts.map((a) => a.code),
+    ['COL', 'PAN', 'CRI', 'NIC', 'HND', 'GTM'],
+  )
 })

@@ -5,18 +5,85 @@
  */
 
 import countries from '../../data/travle/countries.json'
+import countryAliases from '../../data/travle/country-aliases.json'
 import type { TravleEdition } from './publisher-editions/formats'
 
 export const TRAVLE_RUN_PREFIX = 'travle:v1'
 
 export type TravleMark = 'perfect' | 'near' | 'good' | 'poor'
 export type TravleAttempt = { code: string; name: string; mark: TravleMark }
-export type TravleRoute = Pick<TravleEdition, 'start' | 'target' | 'distance' | 'adjacency'> & { avoid?: string[] | undefined }
+export type TravleRoute = Pick<TravleEdition, 'start' | 'target' | 'distance' | 'adjacency'> & {
+  avoid?: string[] | undefined
+}
 
 const COUNTRY_NAMES: Record<string, string> = countries
+const COUNTRY_ALIASES: Record<string, readonly string[]> = countryAliases
 // Continent entries of the publisher's country list. They are not regions, so they are never guessable.
 const CONTINENTS = new Set(['AAA', 'ABB', 'EEE', 'FFF', 'NNN', 'SRR', 'UUU'])
 const MARK_EMOJI: Record<TravleMark, string> = { perfect: '✅', near: '🟩', good: '🟧', poor: '🟥' }
+
+/** Normalizes a country name like travle.earth's guess box (`M`: NFD, strip combining marks and non-alphanumeric). */
+export function normalizeTravleName(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\p{L}\p{N}]/gu, '')
+    .toLowerCase()
+}
+
+const NAME_TO_CODES = new Map<string, string[]>()
+for (const [code, name] of Object.entries(COUNTRY_NAMES)) {
+  if (CONTINENTS.has(code)) continue
+  for (const label of [name, ...(COUNTRY_ALIASES[code] ?? [])]) {
+    const key = normalizeTravleName(label)
+    if (!key) continue
+    const list = NAME_TO_CODES.get(key)
+    if (!list) NAME_TO_CODES.set(key, [code])
+    else if (!list.includes(code)) list.push(code)
+  }
+}
+
+/** Returns the publisher's translated country names for a Travle territory code. */
+export function travleCountryAliases(code: string): readonly string[] {
+  return COUNTRY_ALIASES[code] ?? []
+}
+
+/**
+ * Resolves a 3-letter territory code or an English/translated country name (case- and accent-insensitive) to its
+ * canonical Travle territory code, or `null` when unknown or outside `validCodes`.
+ */
+export function resolveTravleCountry(raw: string, validCodes?: ReadonlySet<string>): string | null {
+  const trimmed = raw.trim()
+  if (!trimmed) return null
+  const upper = trimmed.toUpperCase()
+  if (!CONTINENTS.has(upper) && upper in COUNTRY_NAMES) {
+    return !validCodes || validCodes.has(upper) ? upper : null
+  }
+  const matches = NAME_TO_CODES.get(normalizeTravleName(trimmed))
+  if (!matches) return null
+  if (!validCodes) return matches[0] ?? null
+  return matches.find((code) => validCodes.has(code)) ?? null
+}
+
+/** Filters unguessed Travle countries matching `query` across English and translated names without accents. */
+export function matchingTravleCountries<T extends { code: string; name: string }>(
+  countriesList: readonly T[],
+  query: string,
+  guessedCodes: ReadonlySet<string>,
+  limit = 8,
+): T[] {
+  const needle = normalizeTravleName(query)
+  if (!needle) return []
+  const starts: T[] = []
+  const contains: T[] = []
+  for (const country of countriesList) {
+    if (guessedCodes.has(country.code)) continue
+    const names = [country.name, ...travleCountryAliases(country.code)].map(normalizeTravleName)
+    if (names.some((hay) => hay.startsWith(needle))) starts.push(country)
+    else if (names.some((hay) => hay.includes(needle))) contains.push(country)
+  }
+  return [...starts, ...contains].slice(0, limit)
+}
 
 type Graph = { adj: Map<string, string[]>; pieces: Map<string, string[]>; disjoint: Set<string> }
 
@@ -58,7 +125,11 @@ export function travleValidCodes(puzzle: Pick<TravleRoute, 'start' | 'target' | 
 function buildGraph(puzzle: TravleRoute): Graph {
   const vals = new Set(Object.values(puzzle.adjacency).flat())
   const adj = new Map<string, string[]>()
-  const all = new Set(Object.keys(COUNTRY_NAMES).filter((c) => !CONTINENTS.has(c)).map((c) => `${c}#1`))
+  const all = new Set(
+    Object.keys(COUNTRY_NAMES)
+      .filter((c) => !CONTINENTS.has(c))
+      .map((c) => `${c}#1`),
+  )
   for (const [k, v] of Object.entries(puzzle.adjacency)) {
     if (!vals.has(k)) continue
     adj.set(k, [...v])
@@ -70,7 +141,11 @@ function buildGraph(puzzle: TravleRoute): Graph {
   for (const [code, ps] of pieces) if (ps.filter((p) => adj.get(p)?.length).length > 1) disjoint.add(code)
   for (const code of puzzle.avoid ?? []) {
     for (const p of pieces.get(code) ?? []) {
-      for (const n of adj.get(p) ?? []) adj.set(n, (adj.get(n) ?? []).filter((x) => x !== p))
+      for (const n of adj.get(p) ?? [])
+        adj.set(
+          n,
+          (adj.get(n) ?? []).filter((x) => x !== p),
+        )
       adj.delete(p)
     }
   }
@@ -145,8 +220,8 @@ export function travleProgress(
   let remaining = joinCost(g, puzzle.start, puzzle.target, free)
   for (const [i, raw] of guesses.entries()) {
     if (solved) return 'Travle cannot accept guesses after solving'
-    const code = raw.trim().toUpperCase()
-    if (!valid.has(code)) return `Unknown Travle country: ${raw}`
+    const code = resolveTravleCountry(raw, valid)
+    if (!code) return `Unknown Travle country: ${raw}`
     if (free.has(code)) return `Duplicate Travle guess: ${code}`
     const before = remaining
     free.add(code)
@@ -199,7 +274,8 @@ export function travleShareText(
   guesses: readonly string[],
 ): string {
   const progress = travleProgress(puzzle, guesses)
-  if (typeof progress === 'string' || (!progress.solved && guesses.length < travleMaxGuesses(puzzle.distance))) return ''
+  if (typeof progress === 'string' || (!progress.solved && guesses.length < travleMaxGuesses(puzzle.distance)))
+    return ''
   const head = progress.solved
     ? [`+${progress.extra}`, ...(progress.perfect && progress.extra === 0 ? ['(Perfect)'] : [])]
     : [`(${progress.remaining} away)`]

@@ -19,6 +19,7 @@ import { plainEdition, validatePublisherEdition } from '../src/lib/publisher-edi
 import synthetic from './fixtures/publisher/plain-synthetic.json'
 import real1120 from './fixtures/publisher/plain-2026-11-20.json'
 import real1019 from './fixtures/publisher/plain-2026-10-19.json'
+import real1113 from './fixtures/publisher/plain-2026-11-13.json'
 
 const puzzle = plainEdition.parse(synthetic.payload)
 
@@ -42,7 +43,8 @@ test('Plain scores worked examples, year rules, Golden Round x2 and altitude sin
   assert.deepEqual(scorePlainRound(6200, 1345), { points: 5, base: 5, tier: 'Miss', dialed: false })
   assert.deepEqual(scorePlainRound(6200, null), { points: 0, base: 0, tier: 'Miss', dialed: false })
 
-  // Year rule: only exact year is Dialed; up to 3 years off is Close
+  // Year rule: exact year = Dialed, <= 3 yr = Close, <= 9 yr = Warm, <= 22 yr = Cold, >= 23 yr = Miss,
+  // with base = round(100 * exp(-k * |diff| / 32)) from playplain.app's RevealView scale helper.
   assert.deepEqual(scorePlainRound(1886, 1886, { yearMode: true }), {
     points: 125,
     base: 100,
@@ -50,11 +52,48 @@ test('Plain scores worked examples, year rules, Golden Round x2 and altitude sin
     dialed: true,
   })
   assert.deepEqual(scorePlainRound(1886, 1887, { yearMode: true }), {
-    points: 100,
-    base: 100,
+    points: 94,
+    base: 94,
     tier: 'Close',
     dialed: false,
   })
+  assert.deepEqual(scorePlainRound(1886, 1889, { yearMode: true }), {
+    points: 83,
+    base: 83,
+    tier: 'Close',
+    dialed: false,
+  })
+  assert.deepEqual(scorePlainRound(1886, 1890, { yearMode: true }), {
+    points: 78,
+    base: 78,
+    tier: 'Warm',
+    dialed: false,
+  })
+  assert.deepEqual(scorePlainRound(1886, 1895, { yearMode: true }), {
+    points: 57,
+    base: 57,
+    tier: 'Warm',
+    dialed: false,
+  })
+  assert.deepEqual(scorePlainRound(1886, 1896, { yearMode: true }), {
+    points: 54,
+    base: 54,
+    tier: 'Cold',
+    dialed: false,
+  })
+  assert.deepEqual(scorePlainRound(1886, 1908, { yearMode: true }), {
+    points: 25,
+    base: 25,
+    tier: 'Cold',
+    dialed: false,
+  })
+  assert.deepEqual(scorePlainRound(1886, 1909, { yearMode: true }), {
+    points: 24,
+    base: 24,
+    tier: 'Miss',
+    dialed: false,
+  })
+  assert.equal(scorePlainRound(1886, 1908, { yearMode: true, k: 3.3 }).base, 10)
 
   // Golden Round doubles points including Dialed bonus (125 * 2 = 250)
   assert.deepEqual(scorePlainRound(499, 499, { golden: true }), {
@@ -97,6 +136,8 @@ test('Plain parses rounds and replays a full 7-round sheet including Finale cand
 
   assert.match(String(replayPlain(puzzle, [1886])), /seven round guesses/)
   assert.match(String(replayPlain(puzzle, [1886, 88, 333, 499, 7600, 325000000, 'Atlantis'])), /Invalid Plain guess/)
+  assert.match(String(replayPlain(puzzle, [999, 88, 333, 499, 7600, 325000000, 'Brazil'])), /Invalid Plain year/)
+  assert.match(String(replayPlain(puzzle, [1886.5, 88, 333, 499, 7600, 325000000, 'Brazil'])), /Invalid Plain year/)
 })
 
 test('Plain loader and verifier validate and score only the requested archived sheet', async (t) => {
@@ -135,8 +176,12 @@ test('Plain helpers format storage keys and share text', () => {
   assert.equal(typeof replay, 'object')
   if (typeof replay !== 'string') {
     assert.equal(
-      plainShareText({ date: synthetic.sourceDate, editionId: synthetic.editionId }, replay),
-      'Plain #41 · 2000-01-01\n🟦🟦🟦🟦🟦🟦🟩\n961/1000 · sfjc.dev/games/plain',
+      plainShareText({ editionId: synthetic.editionId }, replay, 9502),
+      'Plain #41 ✈️ 9,502 m\n🎯🎯🎯🎯🎯🎯🟩\nsfjc.dev/games/plain',
+    )
+    assert.equal(
+      plainShareText({ editionId: synthetic.editionId }, replay, 9502, 3),
+      'Plain #41 ✈️ 9,502 m\n🎯🎯🎯🎯🎯🎯🟩\n🔥 3-day streak\nsfjc.dev/games/plain',
     )
   }
 })
@@ -259,8 +304,37 @@ test('Plain replays a real sheet with Golden, year and Finale rounds', () => {
     parsed.map((r) => (r.yearMode ? r.target + 2 : r.target)),
   )
   if (typeof off !== 'string') {
-    // Two years that are 2 years off: Close, 100 base points, no Dialed bonus.
+    // Two years that are 2 years off: Close, round(100 * exp(-2 * 2 / 32)) = 88 base points, no Dialed bonus.
     assert.deepEqual([off.rounds[1]!.tier, off.rounds[3]!.tier, off.dialedCount], ['Close', 'Close', 5])
-    assert.equal(off.score, PLAIN_MAX_POINTS - 2 * 25)
+    assert.deepEqual([off.rounds[1]!.points, off.rounds[3]!.points], [88, 88])
+    assert.equal(off.score, PLAIN_MAX_POINTS - 2 * (125 - 88))
   }
+})
+
+test('Plain scores a real percent round on the linear scale and keeps duration rounds on the ratio curve', () => {
+  const sheet = { ...plainEdition.parse(real1113.payload), date: real1113.sourceDate }
+  const parsed = sheet.rounds.map((r, i) => parsePlainRound(r, i, sheet.date))
+  assert.deepEqual(
+    parsed.map((r) => [r.yearMode, r.percentMode]),
+    [
+      [false, false],
+      [false, true],
+      [false, false],
+      [false, false],
+      [false, false],
+      [true, false],
+      [false, false],
+    ],
+  )
+  const nitrogen = parsed[1]!
+  const score = (guess: number) => scorePlainRound(nitrogen.target, guess, nitrogen)
+  // exp(0.5 / 55) is within 1% of the target, exp(0.6 / 55) is not.
+  assert.deepEqual([score(78.6).tier, score(78.7).tier], ['Dialed', 'Close'])
+  // Close ends at 55 * ln(1.1) = 5.24 points off.
+  assert.deepEqual(score(83.3), { points: 83, base: 83, tier: 'Close', dialed: false })
+  assert.equal(score(83.4).tier, 'Warm')
+  const moves = parsed.map((r) => r.target)
+  assert.match(String(replayPlain(sheet, moves.with(1, 0.5))), /Invalid Plain percent/)
+  assert.match(String(replayPlain(sheet, moves.with(1, 101))), /Invalid Plain percent/)
+  assert.equal(typeof replayPlain(sheet, moves), 'object')
 })

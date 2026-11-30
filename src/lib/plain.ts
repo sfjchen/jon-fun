@@ -26,6 +26,17 @@ export const PLAIN_SINK_GRACE_S = 3
 export const PLAIN_SINK_PER_S = 4
 export const PLAIN_SINK_MAX = 108
 export const PLAIN_METERS_PER_POINT = 10
+// Year and percent rounds are scored on a linear scale, as playplain.app's scale helper maps them
+// (exp((guess - target) / 32) for years, / 55 for percents), then on the same ratio curve and tier limits.
+// Years: Close <= 3 yr (exp(3/32) = 1.098 <= 1.1, the 3 years /how-to-play gives), Warm <= 9, Cold <= 22, Miss 23+.
+// Percents: Dialed within 0.5 points, Close <= 5.2, Warm <= 16.5, Cold <= 38.1.
+export const PLAIN_YEAR_DIVISOR = 32
+export const PLAIN_PERCENT_DIVISOR = 55
+// Accepted inputs, as the publisher's guess parser limits them: whole years 1000 to 2100, percents 1 to 100.
+export const PLAIN_YEAR_MIN = 1000
+export const PLAIN_YEAR_MAX = 2100
+export const PLAIN_PERCENT_MIN = 1
+export const PLAIN_PERCENT_MAX = 100
 
 export type PlainTier = 'Dialed' | 'Close' | 'Warm' | 'Cold' | 'Miss'
 
@@ -42,6 +53,7 @@ export type PlainParsedRound = {
   golden: boolean
   finale: boolean
   yearMode: boolean
+  percentMode: boolean
   k: number
   target: number
   candidates: PlainCandidate[]
@@ -111,7 +123,13 @@ export function parsePlainRound(round: PlainRawRound, index: number, day?: strin
   const head = lines[0] ?? ''
   const golden = /Golden Round/i.test(head)
   const finale = /Finale/i.test(head) || index === PLAIN_ROUNDS - 1
-  const yearMode = /Guess the Year/i.test(head) || /\b(?:in what year|what year)\b/i.test(round.prompt)
+  const yearMode =
+    /Guess the Year/i.test(head) ||
+    /\b(?:in what year|what year)\b/i.test(round.prompt) ||
+    /\bthe exact year\b/i.test(round.reveal)
+  const valueLine = lines[lines.findIndex((l) => l === 'The answer') + 1] ?? ''
+  const valueText = lines.find((l) => /^Target/i.test(l))?.replace(/^Target\s*/i, '') ?? valueLine
+  const percentMode = !yearMode && /^[\d.,]+\s*%$/.test(valueText)
 
   const targetLineIdx = lines.findIndex((l) => /^Target/i.test(l))
   if (targetLineIdx >= 0) {
@@ -147,6 +165,7 @@ export function parsePlainRound(round: PlainRawRound, index: number, day?: strin
       golden,
       finale,
       yearMode,
+      percentMode,
       k,
       target: targetVal,
       candidates,
@@ -168,6 +187,7 @@ export function parsePlainRound(round: PlainRawRound, index: number, day?: strin
     golden,
     finale,
     yearMode,
+    percentMode,
     k,
     target: targetVal,
     candidates: [],
@@ -175,13 +195,14 @@ export function parsePlainRound(round: PlainRawRound, index: number, day?: strin
 }
 
 /**
- * Scores a single Plain round: round(100 * exp(-k * |ln(guess / target)|)), +25 when Dialed (within 1%, or the exact
- * year in a Guess the Year round), and Golden x2. Tiers follow the ratio limits; a year within 3 years is Close.
+ * Scores a single Plain round: round(100 * exp(-k * |ln(ratio)|)), +25 when Dialed (within 1%), and Golden x2.
+ * Year and percent rounds first map the guess to exp((guess - target) / 32 or 55) against a target of 1, so only the
+ * exact year is Dialed and the year tier limits fall at 3, 9 and 22 years.
  */
 export function scorePlainRound(
   target: number,
   guess: number | null,
-  opts: { golden?: boolean; yearMode?: boolean; k?: number } = {},
+  opts: { golden?: boolean; yearMode?: boolean; percentMode?: boolean; k?: number } = {},
 ): PlainRoundScore {
   if (target <= 0 || !Number.isFinite(target)) {
     throw new Error('Plain target must be a positive finite number')
@@ -190,17 +211,16 @@ export function scorePlainRound(
     return { points: 0, base: 0, tier: 'Miss', dialed: false }
   }
 
-  const dist = Math.abs(Math.log(guess / target))
+  const divisor = opts.yearMode ? PLAIN_YEAR_DIVISOR : opts.percentMode ? PLAIN_PERCENT_DIVISOR : 0
+  const scaled = divisor ? Math.exp((guess - target) / divisor) : guess / target
+  const dist = Math.abs(Math.log(scaled))
   const base = Math.round(PLAIN_MAX_POINTS_BASE * Math.exp(-(opts.k ?? PLAIN_K) * dist))
-  const dialed = opts.yearMode
-    ? Math.round(guess) === Math.round(target)
-    : Math.abs(guess - target) / target <= PLAIN_DIALED_THRESHOLD
-
-  const ratio = Math.max(guess / target, target / guess)
+  const dialed = (divisor ? Math.abs(scaled - 1) : Math.abs(guess - target) / target) <= PLAIN_DIALED_THRESHOLD
+  const ratio = Math.exp(dist)
   let tier: PlainTier
   if (dialed) {
     tier = 'Dialed'
-  } else if (opts.yearMode ? Math.abs(Math.round(guess) - Math.round(target)) <= 3 : ratio <= PLAIN_TIER_RATIOS.close) {
+  } else if (ratio <= PLAIN_TIER_RATIOS.close) {
     tier = 'Close'
   } else if (ratio <= PLAIN_TIER_RATIOS.warm) {
     tier = 'Warm'
@@ -256,9 +276,25 @@ export function replayPlain(
       }
     }
 
+    if (
+      numericGuess !== null &&
+      parsed.yearMode &&
+      (!Number.isInteger(numericGuess) || numericGuess < PLAIN_YEAR_MIN || numericGuess > PLAIN_YEAR_MAX)
+    ) {
+      return `Invalid Plain year in round ${i + 1}`
+    }
+    if (
+      numericGuess !== null &&
+      parsed.percentMode &&
+      (numericGuess < PLAIN_PERCENT_MIN || numericGuess > PLAIN_PERCENT_MAX)
+    ) {
+      return `Invalid Plain percent in round ${i + 1}`
+    }
+
     const res = scorePlainRound(parsed.target, numericGuess, {
       golden: parsed.golden,
       yearMode: parsed.yearMode,
+      percentMode: parsed.percentMode,
       k: parsed.k,
     })
     rounds.push(res)
@@ -270,15 +306,28 @@ export function replayPlain(
 }
 
 const TIER_MARK: Record<PlainTier, string> = {
-  Dialed: '🟦',
+  Dialed: '🎯',
   Close: '🟩',
   Warm: '🟨',
   Cold: '🟧',
-  Miss: '⬜',
+  Miss: '🟥',
 }
 
-/** Formats the share summary for a completed Plain sheet. */
-export function plainShareText(puzzle: { date: string; editionId: number | string }, replay: PlainReplay): string {
+/**
+ * Formats the share summary for a completed Plain sheet as playplain.app's share function does: the flight number and
+ * final altitude, the tier marks, and a streak line from 2 days on.
+ */
+export function plainShareText(
+  puzzle: { editionId: number | string },
+  replay: PlainReplay,
+  meters: number,
+  streak = 0,
+): string {
   const marks = replay.rounds.map((r) => TIER_MARK[r.tier]).join('')
-  return `Plain #${puzzle.editionId} · ${puzzle.date}\n${marks}\n${replay.score}/${PLAIN_MAX_POINTS} · sfjc.dev/games/plain`
+  return [
+    `Plain #${puzzle.editionId} ✈️ ${Math.round(meters).toLocaleString('en-US')} m`,
+    marks,
+    ...(streak >= 2 ? [`🔥 ${streak}-day streak`] : []),
+    'sfjc.dev/games/plain',
+  ].join('\n')
 }

@@ -128,6 +128,15 @@ test('Worldle replays the captured 2026-11-29 edition like the publisher script'
     worldleShareText({ date: realEdition.sourceDate, countryCode: real.countryCode }, ['JP', 'IN', 'TH', 'MY']),
     '#Worldle #1773 (29.11.2026) 4/6 (100%)\n🟩🟩🟩🟨⬛↙️\n🟩🟩🟩🟩⬛↘️\n🟩🟩🟩🟩🟨↘️\n🟩🟩🟩🟩🟩🎉\nsfjc.dev/games/worldle',
   )
+  assert.equal(
+    worldleShareText(
+      { date: realEdition.sourceDate, countryCode: real.countryCode },
+      ['JP', 'IN', 'TH', 'MY'],
+      '🧭⭐',
+      5,
+    ),
+    '#Worldle #1773 (29.11.2026) 4/6 (100%)\n🔥 Current Win Streak: 5 days\n🟩🟩🟩🟨⬛↙️\n🟩🟩🟩🟩⬛↘️\n🟩🟩🟩🟩🟨↘️\n🟩🟩🟩🟩🟩🎉\n🧭⭐\nsfjc.dev/games/worldle',
+  )
   const lost = worldleShareText({ date: realEdition.sourceDate, countryCode: 'MY' }, [
     'JP',
     'AU',
