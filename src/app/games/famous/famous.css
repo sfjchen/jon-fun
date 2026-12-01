@@ -75,6 +75,27 @@
   font-size: 0.8125rem;
 }
 
+.famous-footer {
+  display: grid;
+  gap: 0.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  font-size: 0.875rem;
+}
+
+.famous-footer h2 {
+  font-weight: 700;
+}
+
+.famous-footer .famous-pill {
+  min-height: 40px;
+  color: var(--pen-a);
+}
+
+.famous-footer .famous-pill:hover {
+  border-color: var(--pen-a);
+}
+
 .famous-topic-btn {
   display: flex;
   min-height: 44px;

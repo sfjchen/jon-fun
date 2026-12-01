@@ -16,6 +16,18 @@
 
 .worldle-silhouette-box {
   background: transparent;
+  container-type: size;
+}
+
+.worldle-silhouette-img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+.worldle-silhouette-img[data-rotated='true'] {
+  max-width: 80cqh;
+  max-height: 80cqw;
 }
 
 .worldle-btn {

@@ -98,10 +98,12 @@
 
 .kb-logo {
   font-family: var(--pixel-m);
-  font-size: 1.5rem;
+  font-size: 2rem;
+  line-height: 1;
   letter-spacing: 0.08em;
   color: var(--cream);
   text-shadow: 0 2px 0 var(--plum-dark);
+  text-transform: uppercase;
   margin: 0;
 }
 
@@ -480,7 +482,7 @@
   background: var(--sun);
 }
 
-.kb-wake-btn {
+.kb-board .kb-wake-btn {
   width: 100%;
   min-height: 52px;
   border: 3px solid var(--plum-dark);

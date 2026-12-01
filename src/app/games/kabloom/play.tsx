@@ -170,35 +170,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
             <rect x="2" y="12" width="16" height="3" fill="#1e1428" />
           </svg>
         </button>
-        <span className="kb-logo" aria-label="Kabloom">
-          <svg width="164" height="28" viewBox="0 0 82 14" shapeRendering="crispEdges" aria-hidden="true">
-            {/* Pixel KABLOOM wordmark */}
-            <g fill="#1e1428">
-              <rect x="0" y="0" width="82" height="14" rx="0" opacity="0" />
-            </g>
-            {/* K */}
-            <path d="M2 1h3v12H2zM5 6h2v2H5zM7 4h2v2H7zM9 1h3v3H9zM7 8h2v2H7zM9 10h3v3H9z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
-            <path d="M2 1h3v4H2zM9 1h3v3H9z" fill="#ff7a2f" />
-            {/* A */}
-            <path d="M15 1h6v2h-6zM14 3h3v10h-3zM19 3h3v10h-3zM17 7h2v2h-2z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
-            <path d="M15 1h6v2h-6zM14 3h3v2h-3zM19 3h3v2h-3z" fill="#ff7a2f" />
-            {/* B */}
-            <path d="M25 1h6v2h-6zM25 1h3v12h-3zM28 6h3v2h-3zM28 11h3v2h-3zM30 3h2v3h-2zM30 8h2v3h-2z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
-            <path d="M25 1h6v2h-6zM25 3h3v2h-3zM30 3h2v2h-2z" fill="#ff7a2f" />
-            {/* L */}
-            <path d="M35 1h3v12h-3zM38 11h5v2h-5z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
-            <path d="M35 1h3v4h-3z" fill="#ff7a2f" />
-            {/* O */}
-            <path d="M46 1h6v2h-6zM45 3h3v8h-3zM50 3h3v8h-3zM46 11h6v2h-6z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
-            <path d="M46 1h6v2h-6zM45 3h3v2h-3zM50 3h3v2h-3z" fill="#ff7a2f" />
-            {/* O */}
-            <path d="M56 1h6v2h-6zM55 3h3v8h-3zM60 3h3v8h-3zM56 11h6v2h-6z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
-            <path d="M56 1h6v2h-6zM55 3h3v2h-3zM60 3h3v2h-3z" fill="#ff7a2f" />
-            {/* M */}
-            <path d="M65 1h3v12h-3zM68 3h2v3h-2zM70 5h2v3h-2zM72 3h2v3h-2zM74 1h3v12h-3z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
-            <path d="M65 1h3v4h-3zM68 3h2v2h-2zM72 3h2v2h-2zM74 1h3v4h-3z" fill="#ff7a2f" />
-          </svg>
-        </span>
+        <h1 className="kb-logo">Kabloom</h1>
         <button
           type="button"
           onClick={() => setMuted((m) => !m)}

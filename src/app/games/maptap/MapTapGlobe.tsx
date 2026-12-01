@@ -114,6 +114,7 @@ function traceRing(
   }
 }
 
+/** Renders the globe and converts pointer positions into geographic guesses. */
 export default function MapTapGlobe({
   pin,
   onChange,
@@ -124,6 +125,7 @@ export default function MapTapGlobe({
   target?: Pin | undefined
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [size, setSize] = useState({ width: 0, height: 0 })
   const [world, setWorld] = useState<Basemap | null>(null)
   const [failed, setFailed] = useState(false)
   const [view, setView] = useState({ lat: 20, lon: 0, zoom: 1 })
@@ -156,16 +158,27 @@ export default function MapTapGlobe({
     }
   }, [])
 
-  // Redraws the orthographic globe whenever view, basemap, pin, or target changes.
+  // Keeps the backing canvas in step with the layout when the viewport changes.
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry) return
+      const { width, height } = entry.contentRect
+      setSize({ width, height })
+    })
+    observer.observe(canvas)
+    return () => observer.disconnect()
+  }, [])
+
+  // Redraws the orthographic globe whenever size, view, basemap, pin, or target changes.
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const { width: w, height: h } = size
+    if (!canvas || !w || !h) return
     const dpr = window.devicePixelRatio || 1
-    const rect = canvas.getBoundingClientRect()
-    const w = Math.max(240, Math.round(rect.width))
-    const h = Math.max(240, Math.round(rect.height))
-    canvas.width = w * dpr
-    canvas.height = h * dpr
+    canvas.width = Math.round(w * dpr)
+    canvas.height = Math.round(h * dpr)
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -307,10 +320,10 @@ export default function MapTapGlobe({
     if (target) drawMarker(target, '#4bd88a')
 
     ctx.restore()
-  }, [world, activeLat, activeLon, activeZoom, pin, target])
+  }, [size, world, activeLat, activeLon, activeZoom, pin, target])
 
   return (
-    <div className="anthro-map relative h-[500px] w-full overflow-hidden bg-[#000011] sm:h-[600px]">
+    <div className="maptap-globe anthro-map relative w-full overflow-hidden bg-[#000011]">
       <canvas
         ref={canvasRef}
         role="application"

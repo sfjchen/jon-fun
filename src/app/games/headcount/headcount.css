@@ -183,11 +183,11 @@
   padding: 10px 10px 0;
 }
 
-.hc-top-pill {
+.hc-title-top .hc-top-pill {
   border: 1px solid rgba(244, 237, 228, 0.65);
   background: rgba(21, 18, 43, 0.88);
   color: var(--text);
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -210,6 +210,10 @@
   border-bottom: 1px solid rgba(244, 237, 228, 0.25);
 }
 
+.hc-door-title {
+  font-family: var(--font-logo);
+}
+
 .hc-door-box {
   position: relative;
   margin: -56px 12px 14px;
@@ -229,11 +233,12 @@
   margin: 0;
 }
 
-.hc-come-in {
+.hc-door-box .hc-come-in {
   width: 100%;
   border: 0;
   background: var(--light);
   color: var(--bg);
+  font-family: var(--font-display);
   padding: 14px 16px;
   cursor: pointer;
   text-align: center;
@@ -246,7 +251,6 @@
 }
 
 .hc-come-in__title {
-  font-family: var(--font-body);
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -254,7 +258,6 @@
 }
 
 .hc-come-in__sub {
-  font-family: var(--font-body);
   font-size: 12px;
   font-weight: 400;
   line-height: 1.35;

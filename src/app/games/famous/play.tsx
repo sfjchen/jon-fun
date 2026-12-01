@@ -23,6 +23,14 @@ import './famous.css'
 const CHART_W = 240
 const CHART_H = 84
 const REVEAL_MS = 550
+const CATEGORIES = [
+  ['Actors', 'actors'],
+  ['Animals', 'animals'],
+  ['Food', 'food'],
+  ['Music', 'music'],
+  ['Places', 'places'],
+  ['Sports', 'sport'],
+] as const
 
 /** Closes an SVG polyline path down to the chart baseline for translucent area fills. */
 function areaPath(linePath: string, width: number, height: number): string {
@@ -501,6 +509,21 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
       <p role="status" className="min-h-5 text-sm whitespace-pre-line text-[var(--ink-muted)]">
         {notice}
       </p>
+
+      <footer className="famous-footer">
+        <h2>More categories</h2>
+        <ul className="flex flex-wrap gap-2">
+          {CATEGORIES.map(([label, slug]) => (
+            <li key={slug}>
+              <a className="famous-pill" href={`https://whosmorefamous.com/play/${slug}`}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2>How to play</h2>
+        <p>In each of 5 rounds, pick the topic you think people searched for more worldwide over the past 5 years.</p>
+      </footer>
 
       {helpOpen && (
         <div

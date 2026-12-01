@@ -487,6 +487,7 @@
 }
 
 .chainle-span--hero .chainle-plate__word {
+  font-family: var(--sans);
   font-variation-settings: 'wdth' 125, 'wght' 720;
   font-weight: 720;
   font-size: clamp(1.5rem, 5.4vw, 3.1rem);
@@ -528,6 +529,7 @@
 }
 
 .chainle-home__actions .chainle-btn {
+  font-family: var(--sans);
   min-width: 13.5rem;
 }
 

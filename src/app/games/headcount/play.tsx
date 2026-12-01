@@ -312,13 +312,13 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
             {/* Overhead marquee */}
             <rect x="64" y="10" width="112" height="18" fill="#15122b" stroke="#ffb547" strokeWidth="2" />
             <text
+              className="hc-door-title"
               x="120"
               y="22.5"
               textAnchor="middle"
               fill="#ffb547"
               fontSize="10"
               fontWeight="bold"
-              fontFamily="monospace"
               letterSpacing="2"
             >
               HEADCOUNT

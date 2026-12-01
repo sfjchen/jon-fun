@@ -198,7 +198,7 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
   const countryFlag = extraField(city, 'countryFlag')
 
   return (
-    <section className="maptap-board mx-auto w-full max-w-2xl space-y-2" data-testid="maptap-play">
+    <section className="maptap-board w-full space-y-2" data-testid="maptap-play">
       <div className="flex items-center justify-between bg-[#44f8fb] px-3 py-1.5 text-xs font-bold text-[#000011] sm:text-sm">
         <button
           type="button"

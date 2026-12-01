@@ -5,7 +5,7 @@
  * miles, an eight-point compass arrow toward the target, and proximity percentage, then logs and shares the result.
  */
 
-import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { useEffect, useState, type FormEvent, type KeyboardEvent, type SyntheticEvent } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import type { WorldlePuzzle } from '@/lib/daily/worldle'
 import { storedStreak } from '@/lib/daily'
@@ -137,6 +137,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
   const [highlight, setHighlight] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [failedUrl, setFailedUrl] = useState('')
+  const [croppedShape, setCroppedShape] = useState<{ source: string; image: string }>()
   const [inputError, setInputError] = useState('')
   const [hintDismissed, setHintDismissed] = useState(false)
   const [notice, setNotice] = useState('')
@@ -165,11 +166,13 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
   if (!guesses) return <p>Loading sheet…</p>
 
   const shapeFailed = failedUrl === puzzle.shapeUrl
+  const fittedShape = croppedShape?.source === puzzle.shapeUrl ? croppedShape.image : undefined
 
   const target = worldleCountry(puzzle.countryCode)!
   const guessedSet = new Set(guesses)
   const solved = guessedSet.has(target.code)
   const finished = solved || guesses.length >= WORLDLE_MAX_GUESSES
+  const rotated = prefs.rotate && !finished
 
   const attempts: WorldleAttempt[] = guesses.map((code) => {
     const guess = worldleCountry(code)!
@@ -298,6 +301,37 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
     }
   }
 
+  /** Crops transparent margins around the silhouette, retaining disjoint parts of the territory. */
+  function fitSilhouette({ currentTarget: img }: SyntheticEvent<HTMLImageElement>) {
+    const { naturalWidth: width, naturalHeight: height } = img
+    const canvas = document.createElement('canvas')
+    const ctx = canvas.getContext('2d')
+    if (!ctx || !width || !height) return
+    canvas.width = width
+    canvas.height = height
+    ctx.drawImage(img, 0, 0)
+    const { data } = ctx.getImageData(0, 0, width, height)
+    let left = width
+    let right = -1
+    let top = height
+    let bottom = -1
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        if (!data[(y * width + x) * 4 + 3]) continue
+        left = Math.min(left, x)
+        right = Math.max(right, x)
+        top = Math.min(top, y)
+        bottom = y
+      }
+    }
+    if (right < left) return
+
+    canvas.width = right - left + 1
+    canvas.height = bottom - top + 1
+    ctx.drawImage(img, -left, -top)
+    setCroppedShape({ source: puzzle.shapeUrl, image: canvas.toDataURL() })
+  }
+
   return (
     <section className="worldle-board mx-auto w-full max-w-xl space-y-3" data-testid="worldle-play">
       <div className="flex items-center justify-between gap-2 border-b border-[var(--ink-border)] pb-2">
@@ -351,25 +385,25 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
       </div>
 
       <div className="flex flex-col items-center gap-3">
-        <div className="worldle-silhouette-box flex h-52 w-full items-center justify-center overflow-hidden p-2 sm:h-64">
+        <div className="worldle-silhouette-box flex h-52 w-full items-center justify-center overflow-hidden sm:h-64">
           {prefs.hideImage && !finished ? (
             <p className="text-sm text-[var(--ink-muted)]">Silhouette hidden (Blind mode)</p>
           ) : !shapeFailed ? (
             // Publisher silhouettes are hosted on teuteuf's CDN outside Next image domain config.
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={puzzle.shapeUrl}
+              src={fittedShape ?? puzzle.shapeUrl}
               alt={finished ? `${puzzle.countryName} silhouette` : 'Mystery territory silhouette'}
               loading="eager"
+              crossOrigin="anonymous"
               referrerPolicy="no-referrer"
+              onLoad={fittedShape ? undefined : fitSilhouette}
               onError={() => setFailedUrl(puzzle.shapeUrl)}
+              data-rotated={rotated}
               style={{
-                transform:
-                  prefs.rotate && !finished
-                    ? `rotate(${rotation.angle}deg) scale(${0.75 * rotation.scale})`
-                    : 'rotate(0deg)',
+                transform: rotated ? `rotate(${rotation.angle}deg) scale(${0.75 * rotation.scale})` : 'rotate(0deg)',
               }}
-              className="worldle-silhouette-img h-48 w-auto max-w-full object-contain transition-transform duration-500 motion-reduce:transition-none sm:h-56"
+              className="worldle-silhouette-img transition-transform duration-500 motion-reduce:transition-none"
             />
           ) : (
             <p className="text-sm text-[var(--ink-muted)]">Silhouette unavailable for this territory.</p>

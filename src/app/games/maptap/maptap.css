@@ -14,12 +14,16 @@
   font-family: 'Courier New', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.maptap-welcome {
+.maptap-board .maptap-globe {
+  height: max(500px, 70dvh);
+}
+
+.maptap-board .maptap-welcome {
   background: rgba(0, 12, 24, 0.9);
   border: 1.5px solid #44f8fb;
   border-radius: 12px;
   box-shadow: 0 0 18px rgba(68, 248, 251, 0.45), inset 0 0 10px rgba(68, 248, 251, 0.15);
   color: #44f8fb;
   text-shadow: 0 0 8px rgba(68, 248, 251, 0.6);
-  font-family: 'Courier New', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
