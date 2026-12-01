@@ -26,7 +26,7 @@ Under `data-theme="notebook"` the shared `--ink-*` tokens resolve to these `--nb
 - **Notebook pages:** Patrick Hand (handwritten). Sizes in `globals.css`.
 - **Game-themed pages:** system sans, VT323 for Krillion, EB Garamond and Playfair Display for Anthropeum (`game-themes.css`).
 - **Notes app:** Lato, loaded with `next/font` in its layout.
-- Web fonts load from 1 Google Fonts request at the top of `globals.css`. Add a family there, not in a new `@import`.
+- The site's own web fonts load from 1 Google Fonts request at the top of `globals.css`. A game's fonts go in an `@import` at the top of its own CSS file, so they load only on its page. Write commas in the URL as `%2C`: Turbopack silently drops an `@import` whose URL has a raw comma (it dropped the whole site font request on 2026-12-01).
 
 ### Line paper
 
