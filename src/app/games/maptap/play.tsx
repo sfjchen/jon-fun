@@ -22,6 +22,7 @@ import {
   type MapTapGuess,
 } from '@/lib/maptap'
 import { logResult } from '@/lib/results'
+import './maptap.css'
 
 /** Checks whether an unknown value is a valid latitude/longitude tap. */
 function isValidTap(value: unknown): value is MapTapGuess {
@@ -196,10 +197,10 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
   const population = formatPopulation(city)
 
   return (
-    <section className="mx-auto w-full max-w-xl space-y-3" data-testid="maptap-play">
-      <div className={`${panel} flex items-center justify-between gap-2 py-3 font-semibold`}>
+    <section className="maptap-board mx-auto w-full max-w-xl space-y-3" data-testid="maptap-play">
+      <div className={`${panel} flex flex-wrap items-center justify-between gap-x-2 gap-y-1 py-3 font-semibold`}>
         <div className="flex items-center gap-2">
-          <p className="text-[#44f8fb]">{playing ? `Round ${activeIndex + 1}/${MAPTAP_ROUNDS}` : 'Finished'}</p>
+          <p className="whitespace-nowrap text-[#44f8fb]">{playing ? `Round ${activeIndex + 1}/${MAPTAP_ROUNDS}` : 'Finished'}</p>
           <span className="text-xs text-[#99f8fb]/70">#{puzzle.editionId}</span>
         </div>
 
@@ -226,7 +227,7 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
 
         <div className="flex items-center gap-2">
           <p
-            className={`tabular-nums ${!playing && totalScore >= 900 ? 'text-amber-300' : 'text-[#44f8fb]'}`}
+            className={`maptap-score tabular-nums ${!playing && totalScore >= 900 ? 'text-amber-300' : 'text-[#44f8fb]'}`}
             data-testid={playing ? undefined : 'maptap-result'}
           >
             {totalScore}/{MAPTAP_MAX}

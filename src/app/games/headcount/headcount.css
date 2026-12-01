@@ -1,0 +1,261 @@
+/* Styles for Headcount, matching headcountgame.com's night-party CRT scanline palette,
+   Silkscreen + Space Mono + Pixelify Sans typography, sharp 1px pixel-arcade borders,
+   stacked pie bar, and crowd-reveal bars. */
+
+
+.hc-board {
+  --bg: #15122b;
+  --surface: #1e193d;
+  --light: #ffb547;
+  --accent: #ff4f8b;
+  --cool: #8b7cff;
+  --text: #f4ede4;
+  --dim: rgba(244, 237, 228, 0.55);
+  --font-logo: 'Silkscreen', ui-monospace, monospace;
+  --font-display: 'Pixelify Sans', ui-monospace, monospace;
+  --font-body: 'Space Mono', ui-monospace, monospace;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  border: 1px solid var(--text);
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 14px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hc-board::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(244, 237, 228, 0.035) 0px,
+    rgba(244, 237, 228, 0.035) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  z-index: 0;
+}
+
+.hc-board > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--text);
+  background: rgba(21, 18, 43, 0.85);
+}
+
+.hc-logo {
+  font-family: var(--font-logo);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--light);
+  text-shadow:
+    0 0 6px rgba(255, 181, 71, 0.8),
+    0 0 16px rgba(255, 181, 71, 0.35);
+  margin: 0;
+}
+
+.hc-moons {
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+}
+
+.hc-total {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.hc-card {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(244, 237, 228, 0.45);
+  background: rgba(30, 25, 61, 0.72);
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.hc-card--active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(255, 79, 139, 0.35);
+}
+
+.hc-card--locked {
+  border-color: var(--text);
+}
+
+.hc-card--dim {
+  opacity: 0.5;
+}
+
+.hc-label {
+  font-family: var(--font-logo);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cool);
+  margin: 0;
+}
+
+.hc-question {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--light);
+  margin: 0;
+}
+
+.hc-btn {
+  border: 1px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.hc-btn--cta {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.hc-btn--cta:hover:not(:disabled) {
+  background: var(--light);
+  border-color: var(--light);
+  color: var(--bg);
+}
+
+.hc-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.hc-btn-help {
+  min-width: 30px;
+  height: 30px;
+  border: 1px solid var(--text);
+  background: transparent;
+  color: var(--light);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.hc-btn-help:hover {
+  background: var(--light);
+  color: var(--bg);
+}
+
+.hc-field {
+  border: 1px solid var(--text);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  padding: 6px 8px;
+}
+
+.hc-field:focus {
+  outline: none;
+  border-color: var(--light);
+}
+
+.hc-pie {
+  position: relative;
+  height: 46px;
+  border: 1px solid var(--text);
+  display: flex;
+  overflow: hidden;
+}
+
+.hc-pie-seg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bg);
+  overflow: hidden;
+  transition: width 0.12s ease-out;
+}
+
+.hc-bar {
+  position: relative;
+  height: 20px;
+  border: 1px solid var(--text);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.hc-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hc-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid rgba(244, 237, 228, 0.35);
+  background: rgba(21, 18, 43, 0.7);
+  cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s;
+}
+
+.hc-option--picked {
+  border-color: var(--light);
+  background: rgba(255, 181, 71, 0.14);
+}
+
+.hc-share-box {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 20rem;
+  border: 1px solid var(--text);
+  background: var(--bg);
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.hc-share-box--copied {
+  border-color: var(--light);
+  background: rgba(255, 181, 71, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-bar-fill,
+  .hc-pie-seg {
+    transition: none;
+  }
+}

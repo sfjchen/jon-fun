@@ -411,12 +411,12 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
       : 0
 
   return (
-    <section className="mx-auto w-full max-w-xl space-y-3" data-testid="daily-roll-play">
+    <section className="dr-board mx-auto w-full max-w-xl space-y-3" data-testid="daily-roll-play">
       <div className={`${card} space-y-3`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-extrabold tracking-tight sm:text-xl">{puzzle.category.name}</h2>
+              <h2 className="dr-display text-2xl font-black tracking-tight sm:text-3xl">{puzzle.category.name}</h2>
               <button
                 type="button"
                 onClick={() => setHelpOpen(true)}

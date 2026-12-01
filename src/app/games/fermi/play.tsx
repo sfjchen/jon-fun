@@ -259,7 +259,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
   }
 
   return (
-    <section className="mx-auto w-full max-w-xl space-y-3" data-testid="fermi-play">
+    <section className="fermi-board mx-auto w-full max-w-xl space-y-3" data-testid="fermi-play">
       <div className={`${card} flex items-center justify-between py-3 font-semibold`}>
         <div className="flex items-center gap-1.5">
           {Array.from({ length: FERMI_ROUNDS }, (_, i) => {
@@ -409,7 +409,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                     onChange={(e) => updateScratch(e.target.value)}
                     placeholder="Break down your estimate…"
                     aria-label="Scratch pad"
-                    className="w-full resize-y rounded-lg bg-white/10 p-2.5 font-mono text-sm text-white placeholder:text-white/40 focus:outline-none"
+                    className="fermi-scratch w-full resize-y rounded-lg bg-white/10 p-2.5 text-white placeholder:text-white/40 focus:outline-none"
                   />
                 </div>
               )}

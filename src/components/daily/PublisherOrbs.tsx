@@ -42,13 +42,19 @@ import './orbs-puzzles.css'
 
 const path = '/games/orbs'
 const colors: Record<OrbColor, string> = {
-  orange: 'border-t-orange-500 text-orange-700 dark:text-orange-300',
-  green: 'border-t-emerald-500 text-emerald-700 dark:text-emerald-300',
-  blue: 'border-t-sky-500 text-sky-700 dark:text-sky-300',
-  purple: 'border-t-violet-500 text-violet-700 dark:text-violet-300',
+  orange: 'border-t-[#ff8a00] text-[#c76a00] dark:text-[#ffb74d]',
+  green: 'border-t-[#4caf50] text-[#2e7d32] dark:text-[#81c784]',
+  blue: 'border-t-[#42a5f5] text-[#1976d2] dark:text-[#64b5f6]',
+  purple: 'border-t-[#ab47bc] text-[#7b1fa2] dark:text-[#ce93d8]',
 }
-const tile = 'w-full min-h-11 rounded-xl border p-2 text-sm transition sm:p-3 sm:text-base'
-const panel = 'rounded-xl border border-[var(--ink-border)] p-3 sm:p-4'
+const ORB_HEX: Record<OrbColor, string> = {
+  orange: '#ff8a00',
+  green: '#4caf50',
+  blue: '#42a5f5',
+  purple: '#ab47bc',
+}
+const tile = 'w-full min-h-11 rounded-[14px] border p-2 text-sm transition sm:p-3 sm:text-base'
+const panel = 'rounded-[14px] border border-[var(--ink-border)] p-3 sm:p-4'
 // The 2 sides of a matching or sorting round. The shorter side stays on screen while the longer one scrolls, so a
 // tall column of photos or items never pushes its answers out of reach, and a side taller than the screen scrolls
 // on its own.
@@ -60,14 +66,19 @@ type Progress = OrbsRun
 
 const editionHref = (day: string, color?: OrbColor) => path + '?d=' + day + (color ? '&puzzle=' + color : '')
 
-function ProgressMarks({ puzzle, progress }: { puzzle: PublisherPuzzle; progress: Progress }) {
+function ProgressMarks({ puzzle, progress, color }: { puzzle: PublisherPuzzle; progress: Progress; color: OrbColor }) {
   const orbs = orbsOrbCount(puzzle, progress)
   const remaining = ORB_LIVES - progress.misses
   const lastHeart = remaining === 1 && !orbsScored(puzzle, progress)
   return (
-    <span className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-lg leading-none">
-      <span role="img" aria-label={orbs + ' of 3 orbs'}>
-        {'●'.repeat(orbs) + '○'.repeat(3 - orbs)}
+    <span
+      className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-lg leading-none"
+      style={{ ['--orb-accent' as string]: ORB_HEX[color] }}
+    >
+      <span className="inline-flex items-center gap-1" role="img" aria-label={orbs + ' of 3 orbs'}>
+        {[0, 1, 2].map((i) => (
+          <span key={i} className={`orbs-dot${i < orbs ? ' orbs-dot--filled' : ''}`} />
+        ))}
       </span>
       {puzzle.type !== 'long-list' && (
         <span role="img" aria-label={remaining + ' of 3 lives'} className={lastHeart ? 'orbs-last-heart' : undefined}>
@@ -1169,7 +1180,7 @@ function Round({
             </span>
             <SeriesMenu navigation={puzzle.seriesNavigation} />
           </h2>
-          <ProgressMarks puzzle={puzzle} progress={progress} />
+          <ProgressMarks puzzle={puzzle} progress={progress} color={color} />
         </div>
         <div className="mt-2 space-y-2 text-[var(--ink-text)]">
           {puzzle.notice && (
@@ -1417,7 +1428,7 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
 
   if (color)
     return (
-      <>
+      <div className="orbs-shell space-y-3">
         <Link
           className="inline-block py-2 text-sm font-semibold underline"
           href={editionHref(day)}
@@ -1434,10 +1445,10 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
           progress={progress[color]}
           save={(next) => saveAll({ ...progress, [color]: next }, [color])}
         />
-      </>
+      </div>
     )
   return (
-    <nav aria-label="Publisher Orbs puzzles" className="space-y-3" data-arrows="grab">
+    <nav aria-label="Publisher Orbs puzzles" className="orbs-shell space-y-3" data-arrows="grab">
       {celebrating && <VictoryCelebration onDone={() => setCelebrating(false)} />}
       {edition.originalDate && edition.originalDate !== day && (
         <p className="text-sm text-[var(--ink-muted)]">Originally published {edition.originalDate}</p>
@@ -1476,7 +1487,7 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-lora text-xl font-bold text-[var(--ink-text)]">{playable[slot].title}</h2>
-            <ProgressMarks puzzle={playable[slot]} progress={progress[slot]} />
+            <ProgressMarks puzzle={playable[slot]} progress={progress[slot]} color={slot} />
           </div>
           <p className="mt-1 text-sm text-[var(--ink-text)]">
             <PublisherOrbsText text={playable[slot].description} />

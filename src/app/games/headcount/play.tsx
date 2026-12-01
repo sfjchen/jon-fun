@@ -2,8 +2,8 @@
 
 /**
  * Plays a Headcount party: five rooms of crowd questions, each guess saved on the device and the total logged as the
- * day's result. Matches headcountgame.com's night-party palette (#15122b, #ffb547, #ff4f8b, #8b7cff), live SVG pie
- * and split previews, crowd-reveal bars, moon-phase score strip, and How to Play dialog.
+ * day's result. Matches headcountgame.com's night-party CRT scanline palette (#15122b, #ffb547, #ff4f8b, #8b7cff),
+ * Silkscreen + Space Mono typography, sharp 1px borders, stacked pie bar, crowd-reveal bars, and moon-phase strip.
  */
 
 import { useState } from 'react'
@@ -11,12 +11,9 @@ import { SavedNote } from '@/components/daily/ScoreSync'
 import { rooms, roomPoints, type Party, type Question, type Guess } from '@/lib/headcount'
 import { runKey } from '@/lib/daily/saved-run'
 import { logResult } from '@/lib/results'
+import './headcount.css'
 
-const SLICE_COLORS = ['#ffb547', '#ff4f8b', '#8b7cff', '#44f8fb', '#34d399'] as const
-const field = 'rounded-md border border-[#8b7cff]/40 bg-[#15122b] p-1.5 text-[#f4ede4]'
-const card = 'rounded-xl border border-[#8b7cff]/30 bg-[#1e193d] p-4 text-[#f4ede4] shadow-lg'
-const cta =
-  'min-h-11 rounded-full bg-[#ff4f8b] px-5 py-2 font-semibold text-white transition hover:bg-[#ffb547] hover:text-[#15122b] disabled:opacity-40'
+const SLICE_COLORS = ['#ffb547', '#ff4f8b', '#8b7cff', '#f4ede4', '#34d399'] as const
 
 /** Returns the moon-phase emoji for a 0–20 room score. */
 function roomMoon(pts: number): string {
@@ -27,42 +24,28 @@ function roomMoon(pts: number): string {
   return '🌑'
 }
 
-/** Renders a live SVG pie chart for the `pie` room's current percentage split. */
+/** Renders headcountgame.com's horizontal stacked percentage bar for the `pie` room. */
 function PiePreview({ values }: { values: readonly number[] }) {
   const total = Math.max(
     1,
     values.reduce((a, b) => a + Math.max(0, b), 0),
   )
-  const slices: { i: number; frac: number; start: number; end: number }[] = []
-  let acc = 0
-  for (let i = 0; i < values.length; i++) {
-    const val = Math.max(0, values[i]!)
-    if (val <= 0) continue
-    const frac = val / total
-    slices.push({ i, frac, start: acc * Math.PI * 2, end: (acc + frac) * Math.PI * 2 })
-    acc += frac
-  }
   return (
-    <svg viewBox="-1.1 -1.1 2.2 2.2" className="h-28 w-28 shrink-0 -rotate-90" aria-hidden="true">
-      {slices.map(({ i, frac, start, end }) => {
-        if (frac >= 0.999) {
-          return <circle key={i} cx="0" cy="0" r="1" fill={SLICE_COLORS[i % SLICE_COLORS.length]} />
-        }
-        const x0 = Math.cos(start)
-        const y0 = Math.sin(start)
-        const x1 = Math.cos(end)
-        const y1 = Math.sin(end)
-        const large = frac > 0.5 ? 1 : 0
+    <div className="hc-pie" aria-hidden="true">
+      {values.map((val, i) => {
+        const pct = (Math.max(0, val) / total) * 100
+        if (pct <= 0) return null
         return (
-          <path
+          <div
             key={i}
-            d={`M 0 0 L ${x0} ${y0} A 1 1 0 ${large} 1 ${x1} ${y1} Z`}
-            fill={SLICE_COLORS[i % SLICE_COLORS.length]}
-          />
+            className="hc-pie-seg"
+            style={{ width: `${pct}%`, backgroundColor: SLICE_COLORS[i % SLICE_COLORS.length] }}
+          >
+            {pct >= 12 ? `${Math.round(val)}%` : ''}
+          </div>
         )
       })}
-      <circle cx="0" cy="0" r="0.38" fill="#1e193d" />
-    </svg>
+    </div>
   )
 }
 
@@ -91,10 +74,10 @@ function Room({ q, onGuess }: { q: Question; onGuess: (g: Guess) => void }) {
         if (roomPoints(q, values) !== null) onGuess(values)
       }}
     >
-      <h2 className="text-lg font-bold text-[#ffb547]">{q.text}</h2>
+      <h2 className="hc-question">{q.text}</h2>
       {q.type === 'split' && (
         <label className="block space-y-2 select-none">
-          <div className="flex justify-between text-sm font-semibold">
+          <div className="flex justify-between text-xs font-bold">
             <span className="text-[#ffb547]">
               {q.options[0]} · {values[0]}%
             </span>
@@ -102,9 +85,9 @@ function Room({ q, onGuess }: { q: Question; onGuess: (g: Guess) => void }) {
               {q.options[1]} · {100 - values[0]!}%
             </span>
           </div>
-          <div className="flex h-2.5 overflow-hidden rounded-full bg-[#15122b]">
-            <div className="bg-[#ffb547] transition-[width] duration-75" style={{ width: `${values[0]}%` }} />
-            <div className="bg-[#8b7cff] transition-[width] duration-75" style={{ width: `${100 - values[0]!}%` }} />
+          <div className="hc-pie" style={{ height: 22 }}>
+            <div className="hc-pie-seg" style={{ width: `${values[0]}%`, backgroundColor: '#ffb547' }} />
+            <div className="hc-pie-seg" style={{ width: `${100 - values[0]!}%`, backgroundColor: '#8b7cff' }} />
           </div>
           <input
             className="block h-9 w-full accent-[#ff4f8b]"
@@ -117,14 +100,14 @@ function Room({ q, onGuess }: { q: Question; onGuess: (g: Guess) => void }) {
         </label>
       )}
       {q.type === 'typical' && (
-        <label className="block space-y-1 text-sm">
-          <span>Guess the median ({q.unit ?? 'number'}) </span>
+        <label className="block space-y-1.5 text-xs">
+          <span className="block text-[#f4ede4]/75">Guess the median ({q.unit ?? 'number'})</span>
           <input
             required
             min="0"
             step="any"
             type="number"
-            className={`w-28 ${field}`}
+            className="hc-field w-28"
             value={values[0] ?? ''}
             onChange={(e) => setValues(e.target.value === '' ? [] : [+e.target.value])}
           />
@@ -132,16 +115,9 @@ function Room({ q, onGuess }: { q: Question; onGuess: (g: Guess) => void }) {
       )}
       {q.type === 'underdog' && (
         <fieldset className="space-y-1.5">
-          <legend className="mb-1 text-sm text-[#f4ede4]/80">Which answer got {Math.min(...q.crowd)}%?</legend>
+          <legend className="mb-1 text-xs text-[#f4ede4]/75">Which answer got {Math.min(...q.crowd)}%?</legend>
           {q.options.map((option, i) => (
-            <label
-              className={`flex cursor-pointer items-center gap-2 rounded-lg border p-2.5 transition-colors ${
-                values[0] === i
-                  ? 'border-[#ff4f8b] bg-[#ff4f8b]/15'
-                  : 'border-[#8b7cff]/25 bg-[#15122b]/60 hover:border-[#8b7cff]'
-              }`}
-              key={option}
-            >
+            <label className={`hc-option${values[0] === i ? ' hc-option--picked' : ''}`} key={option}>
               <input
                 type="radio"
                 name="underdog"
@@ -156,9 +132,9 @@ function Room({ q, onGuess }: { q: Question; onGuess: (g: Guess) => void }) {
       )}
       {q.type === 'ranking' && (
         <fieldset>
-          <legend className="mb-1 text-sm text-[#f4ede4]/80">Rank the answers from most picked to least picked.</legend>
+          <legend className="mb-1 text-xs text-[#f4ede4]/75">Rank the answers from most picked to least picked.</legend>
           {values.map((option, i) => (
-            <div key={option} className="flex items-center gap-3 border-b border-[#8b7cff]/25 py-2">
+            <div key={option} className="flex items-center gap-3 border-b border-[#f4ede4]/20 py-2">
               <span className="flex-1">
                 <span className="font-bold text-[#ffb547]">{i + 1}.</span> {q.options[option]}
               </span>
@@ -168,7 +144,7 @@ function Room({ q, onGuess }: { q: Question; onGuess: (g: Guess) => void }) {
                   type="button"
                   disabled={i + step < 0 || i + step >= values.length}
                   aria-label={q.options[option] + ' ' + (step < 0 ? 'up' : 'down')}
-                  className="rounded-md border border-[#8b7cff]/40 bg-[#15122b] px-2.5 py-1 text-sm disabled:opacity-30"
+                  className="hc-field px-2.5 py-1 text-xs disabled:opacity-30"
                   onClick={() => {
                     const next = [...values]
                     next[i] = next[i + step]!
@@ -185,42 +161,40 @@ function Room({ q, onGuess }: { q: Question; onGuess: (g: Guess) => void }) {
       )}
       {q.type === 'pie' && (
         <fieldset className="space-y-3">
-          <legend className="text-sm text-[#f4ede4]/80">Split 100% among the answers.</legend>
-          <div className="flex flex-col items-center gap-4 sm:flex-row">
-            <PiePreview values={values} />
-            <div className="w-full flex-1 space-y-1.5">
-              {q.options.map((option, i) => (
-                <label key={option} className="flex items-center justify-between gap-2 text-sm">
-                  <span className="flex items-center gap-2 truncate">
-                    <span
-                      className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: SLICE_COLORS[i % SLICE_COLORS.length] }}
-                    />
-                    <span className="truncate">{option}</span>
-                  </span>
-                  <input
-                    className={`w-20 ${field}`}
-                    aria-label={option + ' percent'}
-                    type="number"
-                    min="0"
-                    max="100"
-                    value={values[i]}
-                    onChange={(e) => update(i, +e.target.value)}
+          <legend className="text-xs text-[#f4ede4]/75">Split 100% among the answers.</legend>
+          <PiePreview values={values} />
+          <div className="space-y-1.5">
+            {q.options.map((option, i) => (
+              <label key={option} className="flex items-center justify-between gap-2 text-xs">
+                <span className="flex items-center gap-2 truncate">
+                  <span
+                    className="inline-block h-2.5 w-2.5 shrink-0"
+                    style={{ backgroundColor: SLICE_COLORS[i % SLICE_COLORS.length] }}
                   />
-                </label>
-              ))}
-              <p
-                className={`text-xs font-semibold ${
-                  values.reduce((a, b) => a + b, 0) === 100 ? 'text-[#34d399]' : 'text-[#ff4f8b]'
-                }`}
-              >
-                Total {values.reduce((a, b) => a + b, 0)}%
-              </p>
-            </div>
+                  <span className="truncate">{option}</span>
+                </span>
+                <input
+                  className="hc-field w-20"
+                  aria-label={option + ' percent'}
+                  type="number"
+                  min="0"
+                  max="100"
+                  value={values[i]}
+                  onChange={(e) => update(i, +e.target.value)}
+                />
+              </label>
+            ))}
+            <p
+              className={`text-xs font-bold ${
+                values.reduce((a, b) => a + b, 0) === 100 ? 'text-[#34d399]' : 'text-[#ff4f8b]'
+              }`}
+            >
+              Total {values.reduce((a, b) => a + b, 0)}%
+            </p>
           </div>
         </fieldset>
       )}
-      <button disabled={roomPoints(q, values) === null} className={cta}>
+      <button disabled={roomPoints(q, values) === null} className="hc-btn hc-btn--cta">
         Lock in
       </button>
     </form>
@@ -260,21 +234,21 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
       : question.options.map((o, i) => o + ' ' + question.crowd[i] + '%').join(' · ')
 
   return (
-    <div className="mx-auto max-w-3xl space-y-3" data-testid="headcount-party">
-      <div className="flex items-center justify-between gap-2 rounded-xl border border-[#8b7cff]/30 bg-[#15122b] px-4 py-3 text-[#f4ede4] shadow-lg">
-        <span className="font-semibold text-[#ffb547]">Party #{puzzle.number}</span>
-        <span className="text-base tracking-wider" aria-hidden="true">
+    <div className="hc-board" data-testid="headcount-party">
+      <div className="hc-topbar">
+        <span className="hc-logo">Party #{puzzle.number}</span>
+        <span className="hc-moons" aria-hidden="true">
           {rooms.map((_, i) => (i < points.length ? roomMoon(points[i]!) : '·')).join(' ')}
         </span>
         <div className="flex items-center gap-2">
-          <span className="font-bold tabular-nums" data-testid="headcount-total">
+          <span className="hc-total" data-testid="headcount-total">
             {total}/100
           </span>
           <button
             type="button"
             onClick={() => setHelpOpen(true)}
             aria-label="How to play Headcount"
-            className="flex h-6 w-6 items-center justify-center rounded-full border border-[#8b7cff]/50 text-xs font-bold text-[#ffb547] hover:bg-[#8b7cff]/20"
+            className="hc-btn-help"
           >
             ?
           </button>
@@ -289,11 +263,10 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
           <section
             key={room}
             aria-label={room}
-            className={card}
-            style={{ borderColor: active ? '#ff4f8b' : 'rgba(139, 124, 255, 0.3)' }}
+            className={`hc-card${active ? ' hc-card--active' : locked ? ' hc-card--locked' : ' hc-card--dim'}`}
           >
             <div className="flex items-baseline justify-between gap-2">
-              <p className="text-xs font-semibold tracking-wide text-[#8b7cff] uppercase">{room}</p>
+              <p className="hc-label">{room}</p>
               {locked && (
                 <strong className="text-[#ffb547] tabular-nums">
                   {roomMoon(points[i]!)} {points[i]}/20
@@ -301,7 +274,7 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
               )}
             </div>
             {active && !reveal ? (
-              <div className="mt-2">
+              <div className="mt-1">
                 <Room
                   key={index}
                   q={question}
@@ -323,45 +296,45 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
                 />
               </div>
             ) : locked ? (
-              <div className="mt-1 space-y-2">
-                <h2 className="font-semibold text-[#f4ede4]">{question.text}</h2>
-                <p className="text-sm text-[#f4ede4]/75">{crowd(question)}</p>
+              <div className="space-y-2">
+                <h2 className="font-bold text-[#f4ede4]">{question.text}</h2>
+                <p className="text-xs text-[#f4ede4]/75">{crowd(question)}</p>
                 {question.type !== 'typical' && (
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     {question.options.map((opt, idx) => (
                       <div key={opt} className="flex items-center gap-2 text-xs">
-                        <span className="w-28 truncate text-[#f4ede4]/80">{opt}</span>
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#15122b]">
+                        <span className="w-28 truncate text-[#f4ede4]/85">{opt}</span>
+                        <div className="hc-bar flex-1">
                           <div
-                            className="h-full rounded-full"
+                            className="hc-bar-fill"
                             style={{
                               width: `${question.crowd[idx] ?? 0}%`,
                               backgroundColor: SLICE_COLORS[idx % SLICE_COLORS.length],
                             }}
                           />
                         </div>
-                        <span className="w-9 text-right text-[#f4ede4]/75 tabular-nums">{question.crowd[idx]}%</span>
+                        <span className="w-9 text-right text-[#f4ede4]/80 tabular-nums">{question.crowd[idx]}%</span>
                       </div>
                     ))}
                   </div>
                 )}
                 {active && reveal && (
-                  <button type="button" className={`mt-2 ${cta}`} onClick={() => setReveal(false)}>
+                  <button type="button" className="hc-btn hc-btn--cta mt-2" onClick={() => setReveal(false)}>
                     {index === 4 ? 'See result' : 'Next room'}
                   </button>
                 )}
               </div>
             ) : (
-              <p className="mt-1 text-sm text-[#f4ede4]/55">Opens after the room before it.</p>
+              <p className="text-xs text-[#f4ede4]/60">Opens after the room before it.</p>
             )}
           </section>
         )
       })}
 
       {!q && (
-        <div className={`${card} space-y-3 text-center`}>
-          <p className="text-xs font-semibold tracking-wide text-[#8b7cff] uppercase">Party #{puzzle.number}</p>
-          <p className="text-2xl font-bold text-[#ffb547] tabular-nums">{total}/100</p>
+        <div className="hc-card hc-card--locked text-center">
+          <p className="hc-label">Party #{puzzle.number}</p>
+          <p className="hc-total text-3xl text-[#ffb547]">{total}/100</p>
           <button
             type="button"
             onClick={async () => {
@@ -374,64 +347,66 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
                 setNotice(share)
               }
             }}
-            className={`mx-auto block w-full max-w-xs rounded-lg border border-[#8b7cff]/35 px-3 py-2 transition-colors ${
-              copiedFlash ? 'bg-[#ff4f8b]/20' : 'bg-[#15122b] hover:bg-[#15122b]/80'
-            }`}
+            className={`hc-share-box${copiedFlash ? ' hc-share-box--copied' : ''}`}
           >
             <p className="text-2xl">{moonLine}</p>
-            <p className="mt-1 text-[11px] font-medium text-[#ffb547]">
+            <p className="mt-1 text-[11px] font-bold text-[#ffb547]">
               {copiedFlash ? 'Copied!' : 'Tap to copy results'}
             </p>
           </button>
           <p className="text-xs text-[#f4ede4]/70">
             <SavedNote />
           </p>
-          <button
-            type="button"
-            className={cta}
-            data-hotkey="s"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(share)
-                setNotice('Result copied.')
-              } catch {
-                setNotice(share)
-              }
-            }}
-          >
-            Copy result
-          </button>
+          <div>
+            <button
+              type="button"
+              className="hc-btn hc-btn--cta"
+              data-hotkey="s"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(share)
+                  setNotice('Result copied.')
+                } catch {
+                  setNotice(share)
+                }
+              }}
+            >
+              Copy result
+            </button>
+          </div>
         </div>
       )}
 
-      <p role="status" className="text-sm text-[var(--ink-muted)]">
+      <p role="status" className="text-xs text-[#ffb547]">
         {notice}
       </p>
 
       {helpOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
           onClick={() => setHelpOpen(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-label="How to Play Headcount"
-            className="max-h-[85vh] w-full max-w-md space-y-3 overflow-y-auto rounded-xl border border-[#8b7cff]/40 bg-[#15122b] p-5 text-[#f4ede4] shadow-xl"
+            className="hc-card hc-card--locked max-h-[85vh] w-full max-w-md overflow-y-auto bg-[#15122b]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#ffb547]">How to Play Headcount</h2>
+              <h2 className="hc-logo" style={{ fontSize: '0.95rem' }}>
+                How to Play Headcount
+              </h2>
               <button
                 type="button"
                 onClick={() => setHelpOpen(false)}
                 aria-label="Close help"
-                className="rounded-md px-2 py-1 text-sm font-semibold text-[#f4ede4]/70 hover:bg-[#1e193d]"
+                className="hc-btn-help"
               >
                 ✕
               </button>
             </div>
-            <p className="text-sm">Move through 5 party rooms and predict how the crowd answered each question.</p>
+            <p className="text-xs">Move through 5 party rooms and predict how the crowd answered each question.</p>
             <ul className="list-disc space-y-1 pl-5 text-xs text-[#f4ede4]/80">
               <li>Each room is worth up to 20 points (100 points total).</li>
               <li>Lock in your estimate to reveal the real crowd breakdown and moon rating (🌑 to 🌕).</li>

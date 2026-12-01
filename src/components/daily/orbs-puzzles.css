@@ -1,4 +1,36 @@
-/* Animations modelled on dailyorbs.com (last-heart pulse, mask-reject shake, chip enter, victory bloom). */
+/* Animations and typography modelled on dailyorbs.com (Outfit font, 3D orb dots, last-heart pulse,
+   mask-reject shake, chip enter, victory bloom). */
+
+
+.orbs-shell {
+  --color-orb-orange: #ff8a00;
+  --color-orb-green: #4caf50;
+  --color-orb-blue: #42a5f5;
+  --color-orb-purple: #ab47bc;
+  font-family: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.orbs-dot {
+  display: inline-block;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--orb-accent, var(--ink-muted)) 45%, transparent);
+  background: transparent;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.orbs-dot--filled {
+  border-color: var(--orb-accent, #ff8a00);
+  background: radial-gradient(
+    circle at 32% 30%,
+    color-mix(in srgb, #fff 55%, var(--orb-accent, #ff8a00)) 0%,
+    var(--orb-accent, #ff8a00) 58%,
+    color-mix(in srgb, #000 22%, var(--orb-accent, #ff8a00)) 100%
+  );
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--orb-accent, #ff8a00) 35%, transparent);
+}
 
 @keyframes orbs-heart-pulse {
   0%,

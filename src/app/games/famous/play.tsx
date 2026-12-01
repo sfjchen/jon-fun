@@ -18,10 +18,16 @@ import {
   type FamousTopic,
 } from '@/lib/famous'
 import { logResult } from '@/lib/results'
+import './famous.css'
 
 const CHART_W = 240
 const CHART_H = 84
 const REVEAL_MS = 550
+
+/** Closes an SVG polyline path down to the chart baseline for translucent area fills. */
+function areaPath(linePath: string, width: number, height: number): string {
+  return linePath ? `${linePath} L ${width - 6} ${height - 6} L 6 ${height - 6} Z` : ''
+}
 
 /**
  * Renders a topic photo with its credit line, falling back to an initial badge if the image is unavailable.
@@ -113,26 +119,32 @@ function TrendChart({
           strokeOpacity="0.45"
         />
         {showLeft && (
-          <path
-            d={leftPath}
-            fill="none"
-            stroke="#1a73e8"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <>
+            <path d={areaPath(leftPath, CHART_W, CHART_H)} fill="var(--pen-a)" fillOpacity="0.1" />
+            <path
+              d={leftPath}
+              fill="none"
+              stroke="var(--pen-a)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </>
         )}
         {showRight && (
-          <path
-            d={rightPath}
-            fill="none"
-            stroke="#ea4335"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            pathLength={1}
-            className={animateRight ? 'famous-curve-reveal' : undefined}
-          />
+          <>
+            <path d={areaPath(rightPath, CHART_W, CHART_H)} fill="var(--pen-b)" fillOpacity="0.1" />
+            <path
+              d={rightPath}
+              fill="none"
+              stroke="var(--pen-b)"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              pathLength={1}
+              className={animateRight ? 'famous-curve-reveal' : undefined}
+            />
+          </>
         )}
       </svg>
       <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
@@ -212,8 +224,8 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
     0,
   )
   const share = famousShareText(puzzle, moves)
-  const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
-  const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
+  const card = 'famous-card'
+  const button = 'famous-cta'
 
   /** Records one comparison pick, reveals the outcome, and logs the final score on round 5. */
   function choose(pickId: string) {
@@ -254,7 +266,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
     .join('')
 
   return (
-    <section className="mx-auto w-full max-w-xl space-y-3" data-testid="famous-play">
+    <section className="famous-board" data-testid="famous-play">
       <div className={`${card} flex items-center justify-between gap-2 py-3 font-semibold`}>
         <p>{playing ? `${activeIndex + 1}/${FAMOUS_ROUNDS}` : 'Finished'}</p>
         <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -306,13 +318,13 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
             ].map(({ topic, side, hotkey, visibleBefore }) => {
               const isPicked = pickedId === topic.id
               const isWinner = revealed && winner?.id === topic.id
-              const borderClass = !revealed
-                ? 'border-[var(--ink-border)] hover:border-[var(--game-color)]'
+              const stateClass = !revealed
+                ? ''
                 : isWinner
-                  ? 'border-emerald-600 ring-1 ring-emerald-600'
+                  ? ' famous-topic-btn--winner'
                   : isPicked
-                    ? 'border-rose-600 ring-1 ring-rose-600'
-                    : 'border-[var(--ink-border)] opacity-80'
+                    ? ' famous-topic-btn--wrong'
+                    : ' famous-topic-btn--dim'
               return (
                 <button
                   key={`${activeIndex}-${side}`}
@@ -320,17 +332,13 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
                   disabled={revealed}
                   data-hotkey={revealed ? undefined : hotkey}
                   onClick={() => choose(topic.id)}
-                  className={`flex min-h-11 flex-col justify-between gap-2 rounded-xl border bg-[var(--ink-bg)] p-2.5 text-left transition-colors sm:p-3 ${borderClass}`}
+                  className={`famous-topic-btn${stateClass}`}
                 >
                   <TopicPhoto topic={topic} />
                   <div className="space-y-1.5">
                     <h2 className="text-base leading-snug font-bold sm:text-lg">{topic.name}</h2>
                     <span
-                      className={`inline-block rounded-md px-2.5 py-0.5 text-sm font-bold tabular-nums sm:text-base ${
-                        visibleBefore || revealed
-                          ? 'bg-[#202124] text-white dark:bg-[#2b2c30]'
-                          : 'border border-[var(--ink-border)] bg-[var(--ink-paper)] text-[#ea4335]'
-                      }`}
+                      className={`famous-counter-pill${visibleBefore || revealed ? '' : ' famous-counter-pill--hidden'}`}
                     >
                       {displayTotal(topic, visibleBefore)}
                     </span>

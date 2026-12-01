@@ -198,7 +198,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
   const rotation = worldleRotation(puzzle.date)
 
   const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
-  const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
+  const button = 'worldle-btn'
 
   /** Updates display preferences and persists them to localStorage. */
   function updatePrefs(patch: Partial<WorldlePrefs>) {
@@ -299,7 +299,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
   }
 
   return (
-    <section className="mx-auto w-full max-w-xl space-y-3" data-testid="worldle-play">
+    <section className="worldle-board mx-auto w-full max-w-xl space-y-3" data-testid="worldle-play">
       <div className={`${card} flex items-center justify-between py-3 font-semibold`}>
         <p>{finished ? 'Finished' : `Guess ${guesses.length + 1}/${WORLDLE_MAX_GUESSES}`}</p>
         <p className="text-sm text-[var(--ink-muted)]">#{puzzle.editionId}</p>
@@ -351,9 +351,9 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
       </div>
 
       <div className={`${card} flex flex-col items-center gap-3`}>
-        <div className="flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--ink-border)] bg-white p-4 sm:h-56">
+        <div className="worldle-silhouette-box flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--ink-border)] p-4 sm:h-56">
           {prefs.hideImage && !finished ? (
-            <p className="text-sm text-neutral-600">Silhouette hidden (Blind mode)</p>
+            <p className="text-sm text-[var(--ink-muted)]">Silhouette hidden (Blind mode)</p>
           ) : !shapeFailed ? (
             // Publisher silhouettes are hosted on teuteuf's CDN outside Next image domain config.
             // eslint-disable-next-line @next/next/no-img-element
@@ -369,10 +369,10 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
                     ? `rotate(${rotation.angle}deg) scale(${0.75 * rotation.scale})`
                     : 'rotate(0deg)',
               }}
-              className="max-h-full max-w-full object-contain transition-transform duration-500 motion-reduce:transition-none"
+              className="worldle-silhouette-img max-h-full max-w-full object-contain transition-transform duration-500 motion-reduce:transition-none"
             />
           ) : (
-            <p className="text-sm text-neutral-600">Silhouette unavailable for this territory.</p>
+            <p className="text-sm text-[var(--ink-muted)]">Silhouette unavailable for this territory.</p>
           )}
         </div>
 

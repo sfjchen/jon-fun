@@ -35,7 +35,8 @@ test('Chainle opens the first archive edition and plays its recorded rounds', as
   for (const round of puzzle.pairs) {
     await expect(page.getByRole('heading', { name: round.anchors.join(' · '), exact: true })).toBeVisible()
     await page.getByRole('textbox', { name: 'Your word' }).fill(round.answers[0].word)
-    await page.getByRole('button', { name: 'Guess', exact: true }).click()
+    await page.getByRole('button', { name: 'Link', exact: true }).click()
+    await page.getByRole('button', { name: /^(Next round|See final score)$/ }).click()
   }
   await expect(page.getByRole('button', { name: 'Copy result', exact: true })).toBeVisible()
 })

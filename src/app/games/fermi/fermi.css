@@ -1,4 +1,28 @@
-/* Reveal stamp and log-plot marker animations modelled on fermi.gg. */
+/* Reveal stamp, log-plot marker animations, warm stone ground, and Caveat scratch pad modelled on fermi.gg. */
+
+
+.fermi-board {
+  --fermi-paper: #e9e6de;
+  --fermi-ink: #191817;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: var(--fermi-paper);
+  color: var(--fermi-ink);
+  border-radius: 20px;
+  padding: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .fermi-board {
+    --fermi-paper: #191817;
+    --fermi-ink: #f2efe9;
+  }
+}
+
+.fermi-scratch {
+  font-family: 'Caveat', 'Bradley Hand', 'Comic Sans MS', cursive;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
 
 @keyframes fermi-stamp-land {
   0% {

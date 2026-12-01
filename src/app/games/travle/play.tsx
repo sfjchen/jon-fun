@@ -300,7 +300,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
   const hintLabels = ['Show next country outline', 'Show all country outlines', 'Show country initials']
 
   return (
-    <section className="mx-auto w-full max-w-xl space-y-3" data-testid="travle-play">
+    <section className="travle-board mx-auto w-full max-w-xl space-y-3" data-testid="travle-play">
       <canvas ref={confettiRef} className="pointer-events-none fixed inset-0 z-50 h-full w-full" />
 
       <div className={`${card} flex items-center justify-between py-3 font-semibold`}>

@@ -1,0 +1,16 @@
+/* Styles for MapTap, matching maptap.gg's #000011 deep-space ground, Quicksand UI font,
+   #44f8fb cyan accents, and monospace score readout. */
+
+
+.maptap-board {
+  font-family: 'Quicksand', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background: #000011;
+  border: 1px solid rgba(68, 248, 251, 0.3);
+  border-radius: 16px;
+  padding: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.maptap-score {
+  font-family: 'Courier New', ui-monospace, SFMono-Regular, Menlo, monospace;
+}

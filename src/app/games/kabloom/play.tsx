@@ -3,9 +3,8 @@
 /**
  * Kabloom player: a 7-round climb up the volcano. Each round shows its prompt for the edition's reading clock, then
  * gives the answer clock to name an accepted answer. Rejected answers can be retried while the clock runs, each
- * answer can be used once in a climb, and a close misspelling comes back as a suggestion to send again. The run is
- * stored on wall time, so a reload resumes the same clock and never grants a new one. The climb ends at the summit
- * or when a clock runs out, and the cleared rounds go to the server, which replays them for the score.
+ * answer can be used once in a climb, and a close misspelling comes back as a suggestion to send again. Matches
+ * kabloom.io's plum stage, cream/ink 3px-bordered cards, pixel display type, and volcano mood/quake states.
  */
 
 import { useEffect, useRef, useState } from 'react'
@@ -13,6 +12,7 @@ import { SavedNote } from '@/components/daily/ScoreSync'
 import { runKey } from '@/lib/daily/saved-run'
 import { logResult } from '@/lib/results'
 import { judgeKabloom, kabloomClock, KABLOOM_ROUNDS, type KabloomPuzzle, type KabloomRun } from '@/lib/kabloom'
+import './kabloom.css'
 
 /**
  * Reads a stored run, or a fresh one when none is stored or it does not have the run's shape.
@@ -49,6 +49,24 @@ function persist(key: string, run: KabloomRun, day: string, puzzle: KabloomPuzzl
   } catch {
     return false
   }
+}
+
+/** Derives kabloom.io's sky mood and volcano quake level from round index and remaining time. */
+function stageMood(
+  over: boolean,
+  cleared: number,
+  started: boolean,
+  leftMs: number,
+  totalMs: number,
+): { sky: 'night' | 'sunset' | 'angry' | 'golden' | 'lava'; quake: 0 | 1 | 2 | 3 } {
+  if (over) return cleared === KABLOOM_ROUNDS ? { sky: 'golden', quake: 0 } : { sky: 'lava', quake: 0 }
+  if (!started) return { sky: 'night', quake: 0 }
+  const ratio = leftMs / Math.max(1, totalMs)
+  const timeLvl = ratio > 0.66 ? 0 : ratio > 0.33 ? 1 : leftMs > 5000 ? 2 : 3
+  const stepLvl = cleared < 2 ? 0 : cleared < 4 ? 1 : 2
+  const mood = Math.max(timeLvl, stepLvl)
+  const quake = Math.max(0, Math.min(3, Math.max(timeLvl, stepLvl - 1))) as 0 | 1 | 2 | 3
+  return { sky: mood >= 2 ? 'angry' : 'sunset', quake }
 }
 
 /**
@@ -127,133 +145,137 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
   }
 
   const cleared = run.moves.length
+  const mood = stageMood(run.over, cleared, run.start !== null, clock?.left ?? puzzle.answerMs, puzzle.answerMs)
   const shareGrid =
     '🟩'.repeat(cleared) + (cleared < KABLOOM_ROUNDS ? '💥' + '⬜'.repeat(KABLOOM_ROUNDS - cleared - 1) : '🌋')
   const share = `Kabloom · ${puzzle.date}\n${shareGrid}\n${cleared}/${KABLOOM_ROUNDS} · sfjc.dev/games/kabloom`
-  const card = 'rounded-xl border border-[#ffc45c]/30 bg-[#1a1228] p-4 text-[#fbeccb] shadow-lg sm:p-5'
-  const button =
-    'min-h-11 rounded-full bg-[#ff7a2f] px-5 py-2 font-semibold text-[#1a1228] transition hover:bg-[#ffc45c] disabled:opacity-50'
   const prompt = puzzle.rounds[round]
+
   return (
-    <section className="mx-auto w-full max-w-xl space-y-3" data-testid="kabloom-play">
-      <style>{`
-        @keyframes kb-shake {
-          0%, 100% { transform: translateX(0); }
-          20%, 60% { transform: translateX(-5px); }
-          40%, 80% { transform: translateX(5px); }
-        }
-        .kb-shake { animation: kb-shake 0.3s ease; }
-        @media (prefers-reduced-motion: reduce) { .kb-shake { animation: none; } }
-      `}</style>
-      <div className={`${card} flex items-center justify-between gap-4`}>
-        <div className="flex min-w-0 items-center gap-4">
-          <svg
-            viewBox="0 0 120 100"
-            className="h-24 w-28 shrink-0"
-            role="img"
-            aria-label={`${cleared} of ${KABLOOM_ROUNDS} rounds climbed`}
-          >
-            {run.over && cleared < KABLOOM_ROUNDS && (
-              <g className="kabloom-erupt" fill="#ff7a2f">
-                <circle cx="52" cy="10" r="7" />
-                <circle cx="64" cy="6" r="6" />
-                <circle cx="72" cy="13" r="5" />
-              </g>
-            )}
-            <path d="M8 95 46 18h28l38 77Z" fill="#261a3b" stroke="#ffc45c" strokeWidth="2.2" />
-            {puzzle.rounds.map((_, i) => (
-              <line
-                key={i}
-                x1={44 - (6 - i) * 5}
-                x2={76 + (6 - i) * 5}
-                y1={84 - i * 10}
-                y2={84 - i * 10}
-                stroke={i < cleared ? '#ff7a2f' : '#ffc45c47'}
-                strokeWidth="2.4"
-              />
-            ))}
-            {cleared === KABLOOM_ROUNDS && <path d="M60 18V4l10 4-10 4" fill="#ffc45c" stroke="#fbeccb" />}
-            <circle
-              className="kabloom-climber"
-              cx="60"
-              cy="0"
-              r="4.5"
-              fill="#fbeccb"
-              stroke="#ff7a2f"
-              strokeWidth="1.5"
-              style={{ transform: `translateY(${cleared ? 84 - (cleared - 1) * 10 - 5 : 92}px)` }}
+    <section className={`kb-board kb-board--${mood.sky}`} data-testid="kabloom-play">
+      <div className={`kb-stage${mood.quake >= 2 ? ` kb-stage--quake-${mood.quake}` : ''}`}>
+        <svg
+          viewBox="0 0 120 100"
+          className="kb-volcano-svg"
+          role="img"
+          aria-label={`${cleared} of ${KABLOOM_ROUNDS} rounds climbed`}
+        >
+          {run.over && cleared < KABLOOM_ROUNDS && (
+            <g className="kabloom-erupt" fill="#ff7a2f">
+              <circle cx="52" cy="10" r="7" />
+              <circle cx="64" cy="6" r="6" />
+              <circle cx="72" cy="13" r="5" />
+            </g>
+          )}
+          <path d="M8 95 46 18h28l38 77Z" fill="#3a2850" stroke="#1e1428" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M47 20h26l6 10-8-3-6 5-5-5-6 4-6-3-7 3Z" fill="#ff7a2f" />
+          {mood.sky === 'angry' && (
+            <g fill="#1e1428">
+              <rect x="52" y="38" width="5" height="3" />
+              <rect x="64" y="38" width="5" height="3" />
+              <rect x="55" y="45" width="10" height="3" />
+            </g>
+          )}
+          {puzzle.rounds.map((_, i) => (
+            <line
+              key={i}
+              x1={44 - (6 - i) * 5}
+              x2={76 + (6 - i) * 5}
+              y1={84 - i * 10}
+              y2={84 - i * 10}
+              stroke={i < cleared ? '#ff7a2f' : '#cbb8cf44'}
+              strokeWidth="2.6"
             />
-          </svg>
-          <div className="min-w-0">
-            <p className="text-xs font-semibold tracking-wide text-[#ffc45c] uppercase">{puzzle.category}</p>
-            <p className="font-semibold">
-              {run.over
-                ? 'Climb over'
-                : run.start === null
-                  ? 'Ready to climb'
-                  : `Round ${round + 1} of ${KABLOOM_ROUNDS}`}
-            </p>
-            <p className="text-[#fbeccb]/80 tabular-nums" data-testid={run.over ? 'kabloom-result' : undefined}>
-              {cleared}/{KABLOOM_ROUNDS} cleared
-            </p>
-          </div>
+          ))}
+          {cleared === KABLOOM_ROUNDS && <path d="M60 18V4l10 4-10 4" fill="#ffc94d" stroke="#fff4e0" strokeWidth="1.2" />}
+          <circle
+            className="kabloom-climber"
+            cx="60"
+            cy="0"
+            r="4.5"
+            fill="#fff4e0"
+            stroke="#ff7a2f"
+            strokeWidth="2"
+            style={{ transform: `translateY(${cleared ? 84 - (cleared - 1) * 10 - 5 : 92}px)` }}
+          />
+        </svg>
+
+        <div className="kb-stage__meta">
+          <p className="kb-stage__cat">{puzzle.category}</p>
+          <p className="kb-stage__round">
+            {run.over
+              ? cleared === KABLOOM_ROUNDS
+                ? 'Summit!'
+                : 'Kabloom!'
+              : run.start === null
+                ? 'Ready to climb'
+                : `Round ${round + 1} of ${KABLOOM_ROUNDS}`}
+          </p>
+          <p className="kb-stage__cleared" data-testid={run.over ? 'kabloom-result' : undefined}>
+            {cleared}/{KABLOOM_ROUNDS} cleared
+          </p>
         </div>
+
         <button
           type="button"
           onClick={() => setHelpOpen(true)}
           aria-label="How to play Kabloom"
-          className="flex h-7 w-7 shrink-0 items-center justify-center self-start rounded-full border border-[#ffc45c]/40 text-xs font-bold text-[#ffc45c] hover:bg-[#ffc45c]/15"
+          className="kb-help-btn"
         >
           ?
         </button>
       </div>
 
       {run.start === null && !run.over && (
-        <div className={`${card} space-y-3 text-center`}>
-          <p>
+        <div className="kb-card text-center">
+          <p className="kb-label">Daily climb</p>
+          <p className="text-base font-bold">
             {KABLOOM_ROUNDS} rounds · {Math.round(puzzle.answerMs / 1000)} seconds each · each answer once
           </p>
-          <button
-            className={button}
-            data-hotkey="Enter Space"
-            onClick={() => save({ moves: [], start: Date.now(), over: false })}
-          >
-            Start the climb
-          </button>
+          <div>
+            <button
+              className="kb-btn kb-btn-lava"
+              data-hotkey="Enter Space"
+              onClick={() => save({ moves: [], start: Date.now(), over: false })}
+            >
+              Start the climb
+            </button>
+          </div>
         </div>
       )}
 
       {clock && prompt && !run.over && (
         <form
-          className={`${card} space-y-3`}
+          className="kb-card"
           onSubmit={(e) => {
             e.preventDefault()
             send(draft, hint?.text === draft.trim())
           }}
         >
-          <h2 className="text-2xl font-bold text-[#fbeccb]">{prompt.prompt}</h2>
+          <p className="kb-label">
+            Question {round + 1} of {KABLOOM_ROUNDS}
+          </p>
+          <h2 className="kb-prompt">{prompt.prompt}</h2>
           <div
             role="timer"
             aria-label={clock.reading ? 'Reading time left' : 'Seconds left to answer'}
-            className="flex items-center gap-3"
+            className="kb-timer"
           >
-            <span className="w-16 shrink-0 text-sm text-[#ffc45c]">{clock.reading ? 'Read' : 'Answer'}</span>
-            <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#261a3b]">
+            <span className="kb-timer__phase">{clock.reading ? 'Read' : 'Answer'}</span>
+            <span className="kb-timer__track">
               <span
-                className="block h-full rounded-full transition-[width] duration-100 motion-reduce:transition-none"
+                className="kb-timer__fill"
                 style={{
                   width:
                     (100 * (clock.reading ? clock.reading / puzzle.readingMs : clock.left / puzzle.answerMs) || 0) +
                     '%',
-                  background: !clock.reading && clock.left <= 5000 ? '#ff7a2f' : '#ffc45c',
+                  background: !clock.reading && clock.left <= 5000 ? '#ff7a2f' : '#ffc94d',
                 }}
               />
             </span>
-            <span className="w-8 text-right font-semibold text-[#ffc45c] tabular-nums">
-              {Math.ceil((clock.reading || clock.left) / 1000)}
-            </span>
+            <span className="kb-timer__sec">{Math.ceil((clock.reading || clock.left) / 1000)}</span>
           </div>
-          <div key={shakeCount} className={`flex gap-2 ${shakeCount > 0 ? 'kb-shake' : ''}`}>
+          <div key={shakeCount} className={`kb-input-row ${shakeCount > 0 ? 'kb-shake' : ''}`}>
             <input
               ref={input}
               aria-label="Your answer"
@@ -265,7 +287,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
               enterKeyHint="send"
               maxLength={80}
               readOnly={!answering}
-              className="min-w-0 flex-1 rounded-lg border border-[#ffc45c]/40 bg-[#261a3b] px-3 py-2 text-[#fbeccb] placeholder:text-[#fbeccb]/45 focus:border-[#ff7a2f] focus:outline-none"
+              className="kb-input"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => {
@@ -274,31 +296,38 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                 setHint(null)
               }}
             />
-            <button className={button} disabled={!answering}>
+            <button className="kb-btn kb-btn-lava" disabled={!answering}>
               Send
             </button>
           </div>
           {hint && (
-            <button
-              type="button"
-              className="min-h-10 rounded-full border border-[#ffc45c]/50 bg-[#261a3b] px-4 text-sm text-[#ffc45c] hover:bg-[#ffc45c]/15"
-              onClick={() => send(hint.label, true)}
-            >
-              {hint.label}?
-            </button>
+            <div>
+              <button
+                type="button"
+                className="kb-btn kb-btn-sun kb-btn-small"
+                onClick={() => send(hint.label, true)}
+              >
+                {hint.label}?
+              </button>
+            </div>
           )}
           {cleared > 0 && (
-            <p className="text-sm text-[#fbeccb]/75">Used: {run.moves.map((m) => label(m.id)).join(', ')}</p>
+            <div className="kb-used">
+              <span>Used:</span>
+              {run.moves.map((m) => (
+                <span key={m.id} className="kb-used__chip">
+                  {label(m.id)}
+                </span>
+              ))}
+            </div>
           )}
         </form>
       )}
 
       {run.over && (
-        <div className={`${card} space-y-3 text-center`}>
-          <h2 className="kabloom-erupt text-2xl font-bold text-[#ffc45c]">
-            {cleared === KABLOOM_ROUNDS ? 'Summit!' : 'Kabloom!'}
-          </h2>
-          <p className="text-lg tabular-nums">
+        <div className="kb-card text-center">
+          <h2 className="kb-end-title kabloom-erupt">{cleared === KABLOOM_ROUNDS ? 'Summit!' : 'Kabloom!'}</h2>
+          <p className="text-lg font-bold tabular-nums">
             {cleared} of {KABLOOM_ROUNDS} rounds
           </p>
           <button
@@ -313,58 +342,62 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                 setNote(share)
               }
             }}
-            className={`mx-auto block w-full max-w-xs rounded-lg border border-[#ffc45c]/30 px-3 py-2 transition-colors ${
-              copiedFlash ? 'bg-[#ff7a2f]/25' : 'bg-[#261a3b] hover:bg-[#261a3b]/80'
-            }`}
+            className={`kb-share-box${copiedFlash ? ' kb-share-box--copied' : ''}`}
           >
             <p className="text-xl tracking-widest">{shareGrid}</p>
-            <p className="mt-1 text-[11px] font-medium text-[#ffc45c]">
+            <p className="mt-1 text-xs font-semibold text-[#ffc94d]">
               {copiedFlash ? 'Copied!' : 'Tap to copy results'}
             </p>
           </button>
-          <p className="text-sm text-[#fbeccb]/75">
+          <p className="text-sm text-[#5a4a5e]">
             <SavedNote />
           </p>
-          <button
-            className={button}
-            data-hotkey="s"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(share)
-                setNote('Result copied.')
-              } catch {
-                setNote(share)
-              }
-            }}
-          >
-            Copy result
-          </button>
+          <div>
+            <button
+              className="kb-btn kb-btn-lava"
+              data-hotkey="s"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(share)
+                  setNote('Result copied.')
+                } catch {
+                  setNote(share)
+                }
+              }}
+            >
+              Copy result
+            </button>
+          </div>
         </div>
       )}
 
       {/* The verdict sits under the answer field, where a phone keeps it on screen above the keyboard. */}
-      <p role="status" className="min-h-5 text-sm whitespace-pre-line text-[var(--ink-muted)]">
+      <p role="status" className="kb-status">
         {note}
       </p>
+
       {(run.over || cleared > 0) && (
-        <ol className={`${card} space-y-2 text-sm`}>
-          {puzzle.rounds.slice(0, run.over ? KABLOOM_ROUNDS : cleared).map((r, i) => (
-            <li key={i} className="flex flex-wrap items-baseline justify-between gap-x-3">
-              <span>
-                <span className="text-[#fbeccb]/70">
-                  {i + 1}. {r.prompt}
-                </span>{' '}
-                <strong className="text-[#ffc45c]">{run.moves[i] ? label(run.moves[i].id) : '—'}</strong>
-              </span>
-              {run.over && (
-                <details className="w-full text-[#fbeccb]/75">
-                  <summary className="cursor-pointer py-1.5">{r.accepted.length} accepted answers</summary>
-                  <p className="max-h-48 overflow-y-auto">{r.accepted.map(label).join(' · ')}</p>
-                </details>
-              )}
-            </li>
-          ))}
-        </ol>
+        <div className="kb-card">
+          <p className="kb-label">Your climb</p>
+          <ol className="kb-list">
+            {puzzle.rounds.slice(0, run.over ? KABLOOM_ROUNDS : cleared).map((r, i) => (
+              <li key={i} className="kb-list__item">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <span className="text-[#5a4a5e]">
+                    {i + 1}. {r.prompt}
+                  </span>
+                  <strong className="text-[#b5441b]">{run.moves[i] ? label(run.moves[i].id) : '—'}</strong>
+                </div>
+                {run.over && (
+                  <details className="mt-1 text-xs text-[#5a4a5e]">
+                    <summary className="cursor-pointer py-1 font-semibold">{r.accepted.length} accepted answers</summary>
+                    <p className="max-h-48 overflow-y-auto pt-1">{r.accepted.map(label).join(' · ')}</p>
+                  </details>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
       )}
 
       {helpOpen && (
@@ -376,22 +409,24 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
             role="dialog"
             aria-modal="true"
             aria-label="How to Play Kabloom"
-            className="max-h-[85vh] w-full max-w-md space-y-3 overflow-y-auto rounded-xl border border-[#ffc45c]/40 bg-[#1a1228] p-5 text-[#fbeccb] shadow-xl"
+            className="kb-card max-h-[85vh] w-full max-w-md overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#ffc45c]">How to Play Kabloom</h2>
+              <h2 className="kb-end-title" style={{ fontSize: '1.75rem' }}>
+                How to Play Kabloom
+              </h2>
               <button
                 type="button"
                 onClick={() => setHelpOpen(false)}
                 aria-label="Close help"
-                className="rounded-md px-2 py-1 text-sm font-semibold text-[#fbeccb]/70 hover:bg-[#261a3b]"
+                className="kb-btn kb-btn-small"
               >
                 ✕
               </button>
             </div>
-            <p className="text-sm">Climb all 7 rounds of the volcano without reusing an answer.</p>
-            <ul className="list-disc space-y-1 pl-5 text-xs text-[#fbeccb]/80">
+            <p className="text-sm font-semibold">Climb all 7 rounds of the volcano without reusing an answer.</p>
+            <ul className="list-disc space-y-1 pl-5 text-xs text-[#5a4a5e]">
               <li>Each round gives a short reading window followed by a 25-second answer clock.</li>
               <li>You may retry rejected guesses while the clock runs.</li>
               <li>Once an answer clears a round, it cannot be used again on a later round.</li>

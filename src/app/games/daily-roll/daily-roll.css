@@ -1,6 +1,34 @@
 /**
- * Animations for Daily Roll: input shake on miss, pop-in toast badges, and multiplier bump.
+ * Typography, glacier light/dark ground, and animations for Daily Roll matching playdailyroll.com.
  */
+
+
+.dr-board {
+  font-family: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background: #edf3f7;
+  color: #0f2236;
+  border: 1px solid #d3e2ec;
+  border-radius: 20px;
+  padding: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dr-board {
+    background: #0a1622;
+    color: #e7f0f7;
+    border-color: #1f3954;
+  }
+}
+
+.dr-display {
+  font-family: 'Big Shoulders Display', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.dr-teko {
+  font-family: 'Teko', ui-sans-serif, system-ui, sans-serif;
+}
 
 @keyframes dr-shake {
   0%,

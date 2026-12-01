@@ -1,6 +1,30 @@
 /**
- * Animations and 3D flip-card styles matching travle.earth: country-connect bounce and Map <-> Results flip.
+ * Animations, Gruvbox light/dark tokens, and 3D flip-card styles matching travle.earth.
  */
+
+.travle-board {
+  --ink-bg: #fbf1c7;
+  --ink-paper: #f2e5bc;
+  --ink-text: #3c3836;
+  --ink-muted: #665c54;
+  --ink-border: #d5c4a1;
+  background: var(--ink-bg);
+  color: var(--ink-text);
+  border: 1px solid var(--ink-border);
+  border-radius: 16px;
+  padding: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-color-scheme: dark) {
+  .travle-board {
+    --ink-bg: #282828;
+    --ink-paper: #32302f;
+    --ink-text: #ebdbb2;
+    --ink-muted: #a89984;
+    --ink-border: #504945;
+  }
+}
 
 @keyframes travle-country-connect {
   20% {

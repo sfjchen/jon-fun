@@ -438,14 +438,16 @@ test('an open game follows a run played on another device without a reload', asy
   await expect(page.getByTestId('chainle-result')).toHaveText('4,000/5,000')
 })
 
-/** Serves the publisher edition captured for `day` as today's puzzle, so the test never depends on today's capture. */
+/**
+ * Serves the publisher edition captured for `day` as today's puzzle, with the browser clock moved to noon Pacific on
+ * that day, so the test never depends on today's capture or on the day it runs.
+ */
 async function serveEdition(page: Page, game: string, day: string, extra: object = {}) {
   const res = await page.request.get(`/api/daily/${game}?d=${day}`)
   expect(res.ok()).toBe(true)
   const puzzle = { ...(await res.json()).puzzle, ...extra }
-  await page.route(`**/api/daily/${game}?**`, (route) =>
-    route.fulfill({ json: { day: today, sourceDate: day, puzzle } }),
-  )
+  await page.clock.install({ time: new Date(`${day}T12:00:00-08:00`) })
+  await page.route(`**/api/daily/${game}?**`, (route) => route.fulfill({ json: { day, sourceDate: day, puzzle } }))
   return puzzle
 }
 
@@ -541,7 +543,7 @@ test('Perceptle plays Count, restores it, and posts all 5 errors after the last 
   await page.getByPlaceholder('Dot count').fill('20')
   await page.getByRole('button', { name: 'Submit', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Next test', exact: true })).toBeVisible()
-  const key = `perceptle:v1:${today}:${today}`
+  const key = `perceptle:v1:2026-11-29:2026-11-29`
   const [count] = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), key)
   await page.evaluate(([k, c]) => localStorage.setItem(k as string, JSON.stringify([c, 40, 5, 30])), [key, count])
   await page.reload()

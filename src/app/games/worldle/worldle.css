@@ -1,4 +1,40 @@
-/* Input shake and guess row reveal animations modelled on worldle.teuteuf.fr. */
+/* Typography, dark-mode silhouette invert, green CTA, and row animations modelled on worldle.teuteuf.fr. */
+
+
+.worldle-board {
+  font-family: 'Nunito', 'Inria Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.worldle-silhouette-box {
+  background: #f8fafc;
+}
+
+.worldle-btn {
+  min-height: 44px;
+  border-radius: 0.75rem;
+  background: #16a34a;
+  color: #fff;
+  padding: 0.5rem 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: background-color 0.14s ease;
+}
+
+.worldle-btn:hover {
+  background: #15803d;
+}
+
+@media (prefers-color-scheme: dark) {
+  .worldle-silhouette-box {
+    background: #0f172a;
+  }
+
+  .worldle-silhouette-img {
+    filter: invert(1) brightness(0.92);
+  }
+}
 
 @keyframes worldle-shake {
   0%,
