@@ -198,10 +198,30 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
 
   return (
     <section className="maptap-board mx-auto w-full max-w-xl space-y-3" data-testid="maptap-play">
-      <div className={`${panel} flex flex-wrap items-center justify-between gap-x-2 gap-y-1 py-3 font-semibold`}>
-        <div className="flex items-center gap-2">
-          <p className="whitespace-nowrap text-[#44f8fb]">{playing ? `Round ${activeIndex + 1}/${MAPTAP_ROUNDS}` : 'Finished'}</p>
-          <span className="text-xs text-[#99f8fb]/70">#{puzzle.editionId}</span>
+      <div className="flex items-center justify-between rounded-md bg-[#44f8fb] px-3 py-1.5 text-xs font-bold text-[#000011] sm:text-sm">
+        <span>{playing ? `Round ${activeIndex + 1}/${MAPTAP_ROUNDS}` : 'Finished'}</span>
+        <span>MapTap #{puzzle.editionId}</span>
+        <button
+          type="button"
+          onClick={() => setHelpOpen(true)}
+          aria-label="How to play MapTap"
+          className="flex h-6 w-6 items-center justify-center rounded-full border border-[#000011]/40 text-xs font-extrabold text-[#000011] hover:bg-[#000011]/10"
+        >
+          ?
+        </button>
+      </div>
+
+      <div className="flex items-center justify-between gap-2">
+        <div className="inline-flex flex-col items-center border border-[#44f8fb] bg-[#000011] px-2.5 py-1 leading-none">
+          <span className="text-[10px] font-bold tracking-widest text-[#44f8fb] uppercase">Score</span>
+          <p
+            className={`maptap-score text-xl font-extrabold tabular-nums ${
+              !playing && totalScore >= 900 ? 'text-amber-300' : 'text-white'
+            }`}
+            data-testid={playing ? undefined : 'maptap-result'}
+          >
+            {playing ? String(totalScore).padStart(3, '0') : `${totalScore}/${MAPTAP_MAX}`}
+          </p>
         </div>
 
         <div className="flex items-center gap-1" aria-hidden="true">
@@ -223,23 +243,6 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
               </span>
             )
           })}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <p
-            className={`maptap-score tabular-nums ${!playing && totalScore >= 900 ? 'text-amber-300' : 'text-[#44f8fb]'}`}
-            data-testid={playing ? undefined : 'maptap-result'}
-          >
-            {totalScore}/{MAPTAP_MAX}
-          </p>
-          <button
-            type="button"
-            onClick={() => setHelpOpen(true)}
-            aria-label="How to play MapTap"
-            className="flex h-6 w-6 items-center justify-center rounded-full border border-[#44f8fb]/50 text-xs font-bold text-[#44f8fb] hover:bg-[#44f8fb]/15"
-          >
-            ?
-          </button>
         </div>
       </div>
 

@@ -350,8 +350,8 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
         </div>
       </div>
 
-      <div className={`${card} flex flex-col items-center gap-3`}>
-        <div className="worldle-silhouette-box flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--ink-border)] p-4 sm:h-56">
+      <div className="flex flex-col items-center gap-3">
+        <div className="worldle-silhouette-box flex h-48 w-full items-center justify-center overflow-hidden p-2 sm:h-56">
           {prefs.hideImage && !finished ? (
             <p className="text-sm text-[var(--ink-muted)]">Silhouette hidden (Blind mode)</p>
           ) : !shapeFailed ? (
@@ -395,16 +395,20 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
                 }}
                 onFocus={() => setMenuOpen(true)}
                 onKeyDown={handleInputKeyDown}
-                placeholder="Country, territory…"
+                placeholder="Country, territory..."
                 aria-label="Guess a country or territory"
                 aria-autocomplete="list"
                 aria-controls="worldle-suggestions"
                 aria-expanded={menuOpen && suggestions.length > 0}
                 autoComplete="off"
-                className="min-h-11 w-full rounded-xl border border-[var(--ink-border)] bg-[var(--ink-bg)] px-3.5 py-2 text-base focus:border-[var(--game-color)] focus:outline-none"
+                className="min-h-11 w-full rounded-full border-2 border-[#84cc16] bg-white px-4 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#65a30d] focus:outline-none"
               />
-              <button type="submit" className={`${button} shrink-0`}>
-                Guess
+              <button
+                type="submit"
+                className={`${button}${draft.trim() ? ' worldle-btn--active' : ''} shrink-0`}
+              >
+                <span aria-hidden="true">🌐</span>
+                <span>Guess</span>
               </button>
             </div>
 
@@ -496,16 +500,19 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
         />
       )}
 
-      <ol className={`${card} space-y-2`} aria-label="Guesses">
+      <ol className="space-y-1.5" aria-label="Guesses">
         {Array.from({ length: WORLDLE_MAX_GUESSES }, (_, i) => {
           const attempt = attempts[i]
           if (!attempt) {
+            const isCurrent = !finished && i === attempts.length
             return (
               <li
                 key={i}
-                className="flex min-h-10 items-center rounded-lg border border-dashed border-[var(--ink-border)] px-3 text-sm text-[var(--ink-muted)]"
+                className={`flex min-h-8 items-center justify-center rounded-md px-3 text-xs font-bold tracking-wider uppercase ${
+                  isCurrent ? 'bg-slate-200 text-slate-700' : 'bg-slate-100 text-transparent'
+                }`}
               >
-                {i + 1}.
+                {isCurrent ? `GUESS ${i + 1} / ${WORLDLE_MAX_GUESSES}` : `${i + 1}.`}
               </li>
             )
           }

@@ -821,7 +821,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
             <span className="chainle-hint__words">
               {format.clues.map((c, i) => (
                 <span key={c}>
-                  {i > 0 && <span className="chainle-hint__join"> · </span>}
+                  {i > 0 && <span className="chainle-hint__join"> + </span>}
                   {c}
                 </span>
               ))}

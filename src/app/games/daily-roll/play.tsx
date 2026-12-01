@@ -409,26 +409,49 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
       ? Math.max(0, Math.min(100, ((DAILY_ROLL_STALL_S - live.stallS) / DAILY_ROLL_STALL_S) * 100))
       : 0
 
+  const preStart = run.startedAt === null && !run.over
+
   return (
     <section className="dr-board mx-auto w-full max-w-xl space-y-3" data-testid="daily-roll-play">
       <div className={`${card} space-y-3`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <div className="flex items-center gap-2">
-              <h2 className="dr-display text-2xl font-black tracking-tight sm:text-3xl">{puzzle.category.name}</h2>
-              <button
-                type="button"
-                onClick={() => setHelpOpen(true)}
-                aria-label="How to play Daily Roll"
-                className="flex h-5 w-5 items-center justify-center rounded-full border border-[#1F3954] text-[11px] font-bold text-[#8DA5BB] hover:border-[#2F7FB5] hover:text-[#2F7FB5]"
-              >
-                ?
-              </button>
-            </div>
-            <p className="text-xs text-[#8DA5BB]">
-              Edition #{puzzle.editionId} · {puzzle.category.unit}
-              {poolSize !== null ? ` (${live.replay.n}/${poolSize})` : ` (${live.replay.n})`}
-            </p>
+            {preStart ? (
+              <>
+                <p className="text-[11px] font-bold tracking-widest text-[#8DA5BB] uppercase">
+                  Today&apos;s category · revealed when you start
+                </p>
+                <div className="flex items-center gap-2">
+                  <h2 className="dr-display text-3xl font-black tracking-wide text-[#47719B]">???</h2>
+                  <button
+                    type="button"
+                    onClick={() => setHelpOpen(true)}
+                    aria-label="How to play Daily Roll"
+                    className="flex h-5 w-5 items-center justify-center rounded-full border border-[#1F3954] text-[11px] font-bold text-[#8DA5BB] hover:border-[#2F7FB5] hover:text-[#2F7FB5]"
+                  >
+                    ?
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="flex items-center gap-2">
+                  <h2 className="dr-display text-2xl font-black tracking-tight sm:text-3xl">{puzzle.category.name}</h2>
+                  <button
+                    type="button"
+                    onClick={() => setHelpOpen(true)}
+                    aria-label="How to play Daily Roll"
+                    className="flex h-5 w-5 items-center justify-center rounded-full border border-[#1F3954] text-[11px] font-bold text-[#8DA5BB] hover:border-[#2F7FB5] hover:text-[#2F7FB5]"
+                  >
+                    ?
+                  </button>
+                </div>
+                <p className="text-xs text-[#8DA5BB]">
+                  Edition #{puzzle.editionId} · {puzzle.category.unit}
+                  {poolSize !== null ? ` (${live.replay.n}/${poolSize})` : ` (${live.replay.n})`}
+                </p>
+              </>
+            )}
           </div>
           <div className="grid grid-cols-3 gap-1.5 text-center tabular-nums">
             <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/70 px-2.5 py-1">
@@ -502,15 +525,53 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
         )}
       </div>
 
-      {run.startedAt === null && !run.over && (
-        <div className={`${card} space-y-3 text-center`}>
-          <p className="text-sm text-[var(--ink-muted)]">
-            Name as many as you can in {DAILY_ROLL_START_TIME_S}s. Every {DAILY_ROLL_STEP} answers add +
-            {DAILY_ROLL_TIME_BONUS_S}s and raise your multiplier up to {DAILY_ROLL_MAX_MULT}×. Stalling{' '}
-            {DAILY_ROLL_STALL_S}s drops a tier.
-          </p>
-          <button type="button" className={button} data-hotkey="Enter Space" onClick={startRoll}>
-            Start roll
+      {preStart && (
+        <div className="space-y-4">
+          <ul className={`${card} space-y-3 text-sm leading-snug`}>
+            <li className="flex items-start gap-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1C324B] text-xs font-extrabold text-[#5492E2]">
+                {DAILY_ROLL_START_TIME_S}
+              </span>
+              <span>
+                Name as many as you can. You start with <strong>{DAILY_ROLL_START_TIME_S} seconds</strong>.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1C324B] text-xs font-extrabold text-[#5492E2]">
+                +{DAILY_ROLL_TIME_BONUS_S}
+              </span>
+              <span>
+                Every <strong>{DAILY_ROLL_STEP} answers</strong> adds <strong>{DAILY_ROLL_TIME_BONUS_S} seconds</strong>{' '}
+                to the clock.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1C324B] text-xs font-extrabold text-[#5492E2]">
+                x{DAILY_ROLL_MAX_MULT}
+              </span>
+              <span>
+                Keep it rolling. Every <strong>{DAILY_ROLL_STEP} answers</strong> raises your multiplier, up to x
+                {DAILY_ROLL_MAX_MULT}. Stall for {DAILY_ROLL_STALL_S} seconds and you drop a level.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1C324B] text-xs font-extrabold text-[#5492E2]">
+                ✓
+              </span>
+              <span>
+                Typos are fine, and wrong guesses cost nothing. Your snowball grows with every <strong>correct</strong>{' '}
+                answer. Name every answer for a <strong>Whiteout</strong>.
+              </span>
+            </li>
+          </ul>
+          <button
+            type="button"
+            aria-label="Start roll"
+            className="min-h-13 w-full cursor-pointer rounded-full bg-[#5492E2] px-6 py-3 text-base font-extrabold text-white shadow-[0_4px_0_#2C5E9E] transition hover:brightness-105 active:translate-y-0.5 active:shadow-none"
+            data-hotkey="Enter Space"
+            onClick={startRoll}
+          >
+            Let&apos;s Roll!
           </button>
         </div>
       )}

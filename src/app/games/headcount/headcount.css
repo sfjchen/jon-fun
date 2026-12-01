@@ -144,14 +144,14 @@
 }
 
 .hc-btn--cta {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--light);
+  border-color: var(--light);
+  color: var(--bg);
 }
 
 .hc-btn--cta:hover:not(:disabled) {
-  background: var(--light);
-  border-color: var(--light);
+  background: #ffc870;
+  border-color: #ffc870;
   color: var(--bg);
 }
 

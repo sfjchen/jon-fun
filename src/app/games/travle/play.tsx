@@ -315,15 +315,12 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
         </p>
       </div>
 
-      <div className={`${card} space-y-3`}>
+      <div className="space-y-3">
         <div className="space-y-1 text-center">
-          <p className="text-sm text-[var(--ink-muted)]">Today I’d like to travle from</p>
-          <p className="text-lg font-bold sm:text-xl">
-            <span className="text-[#d3869b]">{puzzle.startName}</span>
-            <span className="mx-2 text-[var(--ink-muted)]" aria-hidden="true">
-              →
-            </span>
-            <span className="text-[#7daea3]">{puzzle.targetName}</span>
+          <p className="text-base sm:text-lg">
+            Today I’d like to <b className="font-bold">travle</b> from{' '}
+            <b className="font-bold text-[#d3869b]">{puzzle.startName}</b> to{' '}
+            <b className="font-bold text-[#7daea3]">{puzzle.targetName}</b>
           </p>
           {(puzzle.avoid?.length ?? 0) > 0 && (
             <p className="text-sm text-[var(--ink-muted)]">
@@ -519,9 +516,9 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
         )}
       </div>
 
-      {progress.attempts.length > 0 && (
-        <div className={`${card} space-y-2`}>
-          <h3 className="text-sm font-semibold">Past guesses (click to show/hide):</h3>
+      <div className="space-y-2">
+        <h3 className="text-sm font-semibold">Past guesses (click to show/hide):</h3>
+        {progress.attempts.length > 0 && (
           <ol className="flex flex-wrap gap-2" aria-label="Guesses">
             {progress.attempts.map((attempt) => {
               const badge = MARK_BADGE[attempt.mark]
@@ -546,11 +543,11 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
               )
             })}
           </ol>
-        </div>
-      )}
+        )}
+      </div>
 
       {!finished && (
-        <div className={`${card} space-y-2`}>
+        <div className="space-y-2">
           <h3 className="text-sm font-semibold">Get a hint ({hints.count}/3):</h3>
           <div className="space-y-1.5">
             {hintLabels.map((label, idx) => {

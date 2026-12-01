@@ -290,20 +290,27 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
 
       {!started && moves.length === 0 && (
         <div className="rounded-[24px] bg-[#FF5E3A] p-6 text-center text-white shadow-lg sm:p-7">
-          <p className="text-xs font-extrabold tracking-widest text-white/80 uppercase">
-            Daily Fermi · No. {puzzle.editionId}
-          </p>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">3 estimation rounds</h2>
-          <p className="mx-auto mt-2 max-w-sm text-sm text-white/90">
-            Estimate each quantity. Your score is the geometric mean error factor — 1.00× is exact.
+          <div className="flex items-center justify-between text-xs font-extrabold tracking-wide text-white/90">
+            <span>Fermi.gg</span>
+            <span>No. {puzzle.editionId}</span>
+          </div>
+          <h2 className="mt-4 text-4xl leading-[0.95] font-extrabold tracking-tight sm:text-5xl">
+            Make an
+            <br />
+            <span className="fermi-scratch text-[1.15em] font-bold text-[#FFE566]">educated</span>
+            <br />
+            guess.
+          </h2>
+          <p className="mt-4 text-xs font-bold tracking-wide text-white/90">
+            Fermi #{puzzle.editionId} · {puzzle.date}
           </p>
           <button
             type="button"
             onClick={() => setStarted(true)}
             data-hotkey="Enter Space"
-            className="mt-5 min-h-11 cursor-pointer rounded-full bg-[#FFE566] px-6 py-2.5 text-sm font-extrabold text-[#191817] transition hover:brightness-105"
+            className="mt-5 min-h-11 cursor-pointer rounded-full bg-white px-7 py-2.5 text-xs font-extrabold tracking-widest text-[#FF5E3A] uppercase shadow-md transition hover:brightness-95"
           >
-            Start game
+            PLAY TODAY&apos;S →
           </button>
         </div>
       )}
@@ -311,16 +318,17 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
       {(started || moves.length > 0) && playing && round && (
         <div className="rounded-[24px] bg-[#FF5E3A] p-5 text-white shadow-lg transition-colors duration-300 sm:p-6">
           <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2 text-xs font-extrabold tracking-widest text-white/80 uppercase">
+            <div className="flex items-center justify-between gap-2 text-xs font-extrabold tracking-wide text-white/90">
+              <span>Fermi.gg</span>
               <span>
-                Question {activeIndex + 1} of {FERMI_ROUNDS} · {round.unit}
+                Q{activeIndex + 1}/{FERMI_ROUNDS}
               </span>
-              {!revealed && (
+              {!revealed ? (
                 <div className="flex gap-1.5">
                   <button
                     type="button"
                     onClick={() => setToolOpen((cur) => (cur === 'calc' ? null : 'calc'))}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide uppercase transition ${
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide uppercase transition ${
                       toolOpen === 'calc' ? 'bg-[#FFE566] text-[#191817]' : 'bg-black/20 text-white hover:bg-black/30'
                     }`}
                   >
@@ -329,7 +337,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                   <button
                     type="button"
                     onClick={() => setToolOpen((cur) => (cur === 'scratch' ? null : 'scratch'))}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide uppercase transition ${
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide uppercase transition ${
                       toolOpen === 'scratch'
                         ? 'bg-[#FFE566] text-[#191817]'
                         : 'bg-black/20 text-white hover:bg-black/30'
@@ -338,9 +346,11 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                     Scratch
                   </button>
                 </div>
+              ) : (
+                <span>No. {puzzle.editionId}</span>
               )}
             </div>
-            <h2 className="text-xl leading-snug font-extrabold tracking-tight sm:text-2xl">{round.prompt}</h2>
+            <h2 className="pt-1 text-2xl leading-snug font-extrabold tracking-tight sm:text-3xl">{round.prompt}</h2>
             {round.qualifier && <p className="text-sm text-white/85">{round.qualifier}</p>}
           </div>
 
@@ -435,8 +445,8 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                 </div>
               )}
 
-              <form onSubmit={submitGuess} className="space-y-2.5">
-                <div className="flex flex-col gap-2 sm:flex-row">
+              <form onSubmit={submitGuess} className="space-y-3">
+                <div className="flex items-center gap-2 rounded-2xl bg-white/25 px-4 py-2.5 focus-within:ring-2 focus-within:ring-[#FFE566]">
                   <label className="sr-only" htmlFor="fermi-guess-input">
                     Your estimate in {round.unit}
                   </label>
@@ -451,14 +461,27 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                       setDraft(e.target.value)
                       if (inputError) setInputError('')
                     }}
-                    placeholder={`Estimate (${round.unit})`}
-                    className="min-h-12 flex-1 rounded-full bg-white px-4 py-2 text-base font-bold text-[#191817] tabular-nums placeholder:font-normal placeholder:text-[#191817]/45 focus:ring-2 focus:ring-[#FFE566] focus:outline-none"
+                    placeholder="your guess"
+                    className="min-h-8 min-w-0 flex-1 bg-transparent text-lg font-bold text-white tabular-nums placeholder:font-bold placeholder:text-white/65 focus:outline-none"
                   />
+                  <span className="shrink-0 border-b border-dotted border-white/60 text-xs font-extrabold tracking-wider text-white/90 uppercase">
+                    {round.unit}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    aria-label="Toggle calculator"
+                    onClick={() => setToolOpen((cur) => (cur === 'calc' ? null : 'calc'))}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-white/10 text-base text-white hover:bg-white/20"
+                  >
+                    ⌗
+                  </button>
                   <button
                     type="submit"
-                    className="min-h-12 rounded-full bg-[#FFE566] px-6 py-2 text-sm font-extrabold tracking-wider text-[#191817] uppercase shadow-md hover:brightness-95"
+                    className="min-h-11 rounded-full border border-white/75 bg-white/10 px-6 py-2 text-xs font-extrabold tracking-widest text-white uppercase hover:bg-white/20"
                   >
-                    Lock in
+                    LOCK IT IN ↵
                   </button>
                 </div>
 

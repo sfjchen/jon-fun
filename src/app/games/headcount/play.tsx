@@ -256,24 +256,40 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
       </div>
 
       {moves.length === 0 && !reveal && (
-        <div className="hc-card flex items-center gap-3.5">
+        <div className="hc-card flex items-center gap-4">
           <svg
-            viewBox="0 0 64 76"
-            className="h-16 w-14 shrink-0"
+            viewBox="0 0 96 76"
+            className="h-20 w-24 shrink-0"
             role="img"
             aria-label="Party door illustration"
           >
-            <rect x="6" y="4" width="52" height="68" rx="4" fill="#1b1430" stroke="#7c6aa8" strokeWidth="2" />
-            <rect x="13" y="11" width="38" height="24" rx="2" fill="#2b2048" stroke="#ffb547" strokeOpacity="0.6" strokeWidth="1.5" />
-            <circle cx="24" cy="23" r="3" fill="#ffb547" opacity="0.85" />
-            <circle cx="33" cy="20" r="2.5" fill="#71d8dd" opacity="0.85" />
-            <circle cx="41" cy="24" r="3" fill="#ff7a90" opacity="0.85" />
-            <rect x="13" y="42" width="38" height="22" rx="2" fill="#231a3d" stroke="#7c6aa8" strokeOpacity="0.5" strokeWidth="1.5" />
-            <circle cx="45" cy="40" r="3" fill="#ffb547" />
+            {/* Left warm window with guest silhouettes */}
+            <rect x="4" y="16" width="22" height="28" fill="#ffb547" stroke="#15122b" strokeWidth="2" />
+            <circle cx="11" cy="34" r="3.5" fill="#15122b" />
+            <path d="M6 44c0-4 10-4 10 0Z" fill="#15122b" />
+            <circle cx="20" cy="35" r="3" fill="#15122b" />
+            <path d="M16 44c0-3.5 8-3.5 8 0Z" fill="#15122b" />
+            {/* Right pink window with guest silhouettes */}
+            <rect x="70" y="16" width="22" height="28" fill="#ff4f8b" stroke="#15122b" strokeWidth="2" />
+            <circle cx="77" cy="35" r="3" fill="#15122b" />
+            <path d="M73 44c0-3.5 8-3.5 8 0Z" fill="#15122b" />
+            <circle cx="85" cy="34" r="3.5" fill="#15122b" />
+            <path d="M80 44c0-4 10-4 10 0Z" fill="#15122b" />
+            {/* Center neon sign + double doors */}
+            <rect x="30" y="4" width="36" height="10" fill="#15122b" stroke="#ffb547" strokeWidth="1.5" />
+            <text x="48" y="11.5" textAnchor="middle" fill="#ffb547" fontSize="6" fontWeight="bold" fontFamily="monospace">
+              HEADCOUNT
+            </text>
+            <rect x="31" y="17" width="34" height="50" fill="#231a3d" stroke="#ffb547" strokeWidth="1.5" />
+            <line x1="48" y1="17" x2="48" y2="67" stroke="#15122b" strokeWidth="2" />
+            <rect x="44" y="38" width="2.5" height="8" fill="#ffb547" />
+            <rect x="49.5" y="38" width="2.5" height="8" fill="#ffb547" />
+            {/* Threshold mat */}
+            <rect x="26" y="67" width="44" height="6" fill="#ffb547" />
           </svg>
           <div className="min-w-0">
-            <p className="hc-label">Welcome to Party #{puzzle.number}</p>
-            <p className="mt-0.5 text-sm text-[#cfc8e8]">
+            <p className="hc-label">Party #{puzzle.number}</p>
+            <p className="mt-0.5 text-sm text-[#f4ede4]">
               Step through all 5 rooms and predict how the crowd voted.
             </p>
           </div>

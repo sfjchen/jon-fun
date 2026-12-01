@@ -3,33 +3,55 @@
 
 
 .worldle-board {
-  font-family: 'Nunito', 'Inria Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: -apple-system, system-ui, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   font-variant-numeric: tabular-nums;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 16px;
+  padding: 12px 16px 20px;
 }
 
 .worldle-silhouette-box {
-  background: #f8fafc;
+  background: transparent;
 }
 
 .worldle-btn {
-  min-height: 44px;
-  border-radius: 0.75rem;
-  background: #16a34a;
-  color: #fff;
-  padding: 0.5rem 1.25rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  transition: background-color 0.14s ease;
+  min-height: 42px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  color: #334155;
+  padding: 0.45rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .worldle-btn:hover {
+  background: #16a34a;
+  color: #fff;
+}
+
+.worldle-btn--active {
+  background: #16a34a;
+  color: #fff;
+}
+
+.worldle-btn--active:hover {
   background: #15803d;
 }
 
 @media (prefers-color-scheme: dark) {
-  .worldle-silhouette-box {
+  .worldle-board {
     background: #0f172a;
+    color: #f1f5f9;
+  }
+
+  .worldle-silhouette-box {
+    background: transparent;
   }
 
   .worldle-silhouette-img {

@@ -65,7 +65,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
-  margin: 0 0 clamp(1.5rem, 5vh, 3rem);
+  margin: 0 0 clamp(2rem, 7vh, 4rem);
   padding-bottom: 0.7rem;
   font-size: 0.8125rem;
   display: flex;
@@ -108,7 +108,7 @@
   box-shadow: inset 0 0 0 1px var(--rule);
   text-align: center;
   border-radius: 10px;
-  margin: -0.25rem auto 1.5rem;
+  margin: -0.5rem auto 1.5rem;
   padding: 0.65rem 1rem 0.7rem;
 }
 
@@ -366,8 +366,8 @@
 /* Ask & Reveal */
 .chainle-ask {
   text-align: center;
-  min-height: 10.5rem;
-  margin-top: clamp(1.75rem, 5vh, 3rem);
+  min-height: 12.75rem;
+  margin-top: clamp(2.25rem, 7vh, 4rem);
 }
 
 .chainle-round--plate .chainle-ask {
@@ -622,7 +622,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem 1rem;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
   display: flex;
 }
 
@@ -724,7 +724,13 @@
   }
 
   .chainle-gap {
-    min-height: 7.5rem;
+    min-height: 9rem;
+  }
+
+  .chainle-readings {
+    flex-direction: column;
+    align-items: flex-end;
+    inset: 0 -2.5rem;
   }
 
   .chainle-plate {

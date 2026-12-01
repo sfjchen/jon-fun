@@ -92,6 +92,14 @@
   transform: translateY(-1px);
 }
 
+.famous-topic-btn--left {
+  border-color: var(--pen-a);
+}
+
+.famous-topic-btn--right {
+  border-color: var(--pen-b);
+}
+
 .famous-topic-btn--winner {
   border-color: var(--green);
   background: var(--green-soft);
