@@ -56,17 +56,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: clamp(6px, 2vw, 10px);
+  padding: 10px clamp(8px, 2.5vw, 12px);
   border: 1px solid var(--text);
   background: rgba(21, 18, 43, 0.85);
 }
 
 .hc-logo {
   font-family: var(--font-logo);
-  font-size: 1.05rem;
-  letter-spacing: 0.08em;
+  font-size: clamp(0.85rem, 3.8vw, 1.05rem);
+  letter-spacing: clamp(0.02em, 0.5vw, 0.08em);
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--light);
   text-shadow:
     0 0 6px rgba(255, 181, 71, 0.8),
@@ -75,8 +76,9 @@
 }
 
 .hc-moons {
-  font-size: 1rem;
-  letter-spacing: 0.14em;
+  font-size: clamp(0.8rem, 3.6vw, 1rem);
+  letter-spacing: clamp(0.02em, 0.6vw, 0.14em);
+  white-space: nowrap;
 }
 
 .hc-total {

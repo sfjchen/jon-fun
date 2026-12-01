@@ -7,7 +7,7 @@
  * formats the original brown/white square share grid.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import type { PooplePuzzle } from '@/lib/daily/poople'
 import { POOPLE_TARGET, poopleIsOneLetterDiff, poopleRunKey, poopleShareText, replayPoople } from '@/lib/poople'
@@ -179,6 +179,13 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
     [words, solved, currentWord.length, submitWord],
   )
 
+  /* Points the window listener at the latest handler during commit, so a key pressed right after a render that
+     restores the ladder never reaches a handler that still sees the old state. */
+  const keyRef = useRef(handleKey)
+  useLayoutEffect(() => {
+    keyRef.current = handleKey
+  }, [handleKey])
+
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey || e.altKey) return
@@ -188,12 +195,12 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
       }
       if (e.key === 'Enter' || e.key === 'Backspace' || /^[a-zA-Z]$/.test(e.key)) {
         if (e.key === 'Enter') e.preventDefault()
-        handleKey(e.key)
+        keyRef.current(e.key)
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [handleKey])
+  }, [])
 
   if (!words) return <p>Loading puzzle…</p>
 
