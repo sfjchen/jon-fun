@@ -4,6 +4,7 @@
  * Plays a day's 5 Chainle rounds, 1 guess each, matching chainle.io's paper/plate/steel/brass look,
  * interactive Verlet chain links, 2-word/3-word/closest-connection layouts, reveal copy, and final tally.
  */
+import Link from 'next/link'
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type InputHTMLAttributes } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import { chainlePoints } from '@/lib/chainle-score'
@@ -52,6 +53,23 @@ const SHARE_TIERS: [number, string][] = [
   [300, '🟧'],
   [0, '🟥'],
 ]
+
+const CHAINLE_EPOCH = Date.UTC(2026, 7, 20)
+
+/** Formats YYYY-MM-DD as "Tuesday, December 1, puzzle 104" matching chainle.io. */
+function formatChainleDate(date: string): string {
+  const [y, m, d] = date.split('-').map(Number)
+  if (!y || !m || !d) return date
+  const ms = Date.UTC(y, m - 1, d)
+  const label = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(ms))
+  const num = Math.round((ms - CHAINLE_EPOCH) / 86400000) + 1
+  return num >= 1 ? `${label}, puzzle ${num}` : label
+}
 
 /** Returns the chainle.io verdict line for a 5-round total out of 5,000. */
 function finalVerdict(total: number): string {
@@ -594,6 +612,7 @@ function AnimatedNumber({ to, from = 0, duration = 0.8, instant = false }: { to:
 export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   const key = runKey('chainle', puzzle.date, puzzle.date)
   const [moves, setMoves] = useState<string[] | null>(null)
+  const [started, setStarted] = useState(false)
   const [served, setServed] = useState<{ run: string; points: number[] }>({ run: '', points: [] })
   const [revealedIdx, setRevealedIdx] = useState<number | null>(null)
   const [freshFinal, setFreshFinal] = useState(false)
@@ -638,6 +657,120 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   }, [puzzle.scoring, puzzle.date, run, served.run, retry])
 
   if (!moves) return <p className="chainle-board">Loading round…</p>
+
+  if (moves.length === 0 && !started && revealedIdx === null) {
+    return (
+      <section className="chainle-board chainle-home">
+        <h1 className="chainle-span chainle-span--hero" aria-label="Chainle">
+          <span className="chainle-plate chainle-plate--left">
+            <FitWord className="chainle-plate__word" word="chain" />
+          </span>
+          <span className="chainle-gap-wrap">
+            <ChainCanvas className="chainle-gap" links={{ a: 8, b: 8 }} animate={false} />
+          </span>
+          <span className="chainle-plate chainle-plate--right">
+            <FitWord className="chainle-plate__word" word="le" />
+          </span>
+        </h1>
+        <p className="chainle-home__lede">
+          Find the word in the middle. For example, <span className="chainle-home__eg">pizza</span> and{' '}
+          <span className="chainle-home__eg">pasta</span> are linked by{' '}
+          <span className="chainle-home__eg chainle-home__eg--answer">tomato</span>. Five rounds, three ways to connect.
+        </p>
+        <p className="chainle-home__date">{formatChainleDate(puzzle.date)}</p>
+        <div className="chainle-home__actions">
+          <button type="button" className="chainle-btn chainle-btn--primary" onClick={() => setStarted(true)}>
+            Play today&apos;s game
+          </button>
+        </div>
+        <section className="chainle-howto" aria-labelledby="chainle-howto-title">
+          <h2 className="chainle-howto__title" id="chainle-howto-title">
+            How to play
+          </h2>
+          <ul className="chainle-howto__rules">
+            <li>Every round gives you clue words with a gap between them. Type any word you think fills it.</li>
+            <li>
+              There is no single right answer. Your word is scored on how close in meaning it is to every clue at once.
+            </li>
+            <li>
+              Each clue&apos;s chain grows toward your word the closer you get. A word that fits one clue but not the
+              other scores almost nothing.
+            </li>
+            <li>Match the strongest link we know and the chains meet in the middle for the full 1000.</li>
+          </ul>
+          <ul className="chainle-howto__list">
+            <li className="chainle-howto__row">
+              <p className="chainle-howto__kind">
+                <span className="chainle-howto__count">Three rounds</span>Two-word bridge
+              </p>
+              <p className="chainle-howto__blurb">One word that belongs with both clues.</p>
+              <p className="chainle-howto__example" aria-label="pizza and pasta are linked by tomato">
+                <span className="chainle-howto__words">
+                  <span>pizza</span>
+                  <span className="chainle-howto__join" aria-hidden="true">
+                    +
+                  </span>
+                  <span>pasta</span>
+                  <span className="chainle-howto__join" aria-hidden="true">
+                    →
+                  </span>
+                  <span className="chainle-howto__answer">tomato</span>
+                </span>
+              </p>
+            </li>
+            <li className="chainle-howto__row">
+              <p className="chainle-howto__kind">
+                <span className="chainle-howto__count">One round</span>Three-word bridge
+              </p>
+              <p className="chainle-howto__blurb">One word that fits all three clues.</p>
+              <p className="chainle-howto__example" aria-label="bank and flow and bridge are linked by river">
+                <span className="chainle-howto__words">
+                  <span>bank</span>
+                  <span className="chainle-howto__join" aria-hidden="true">
+                    +
+                  </span>
+                  <span>flow</span>
+                  <span className="chainle-howto__join" aria-hidden="true">
+                    +
+                  </span>
+                  <span>bridge</span>
+                  <span className="chainle-howto__join" aria-hidden="true">
+                    →
+                  </span>
+                  <span className="chainle-howto__answer">river</span>
+                </span>
+              </p>
+            </li>
+            <li className="chainle-howto__row">
+              <p className="chainle-howto__kind">
+                <span className="chainle-howto__count">One round</span>Closest connection
+              </p>
+              <p className="chainle-howto__blurb">The word nearest in meaning to the clue.</p>
+              <p className="chainle-howto__example" aria-label="the closest word to violin is cello">
+                <span className="chainle-howto__words">
+                  <span>violin</span>
+                  <span className="chainle-howto__join" aria-hidden="true">
+                    →
+                  </span>
+                  <span className="chainle-howto__answer">cello</span>
+                </span>
+              </p>
+            </li>
+          </ul>
+          <p className="chainle-howto__foot">
+            One guess a round. Five rounds, 5000 points, and everyone gets the same puzzle each day.
+          </p>
+        </section>
+        <div className="chainle-home__archive">
+          <span className="chainle-archive__eyebrow">Keep the chain going</span>
+          <Link href="/games/chainle/archive" className="chainle-btn chainle-btn--secondary">
+            Open archive
+          </Link>
+          <p>Return to a date. Pick up where you left off.</p>
+        </div>
+      </section>
+    )
+  }
 
   const points = moves.map((word, i) =>
     puzzle.scoring ? (served.run === run ? served.points[i]! : null) : chainlePoints(puzzle.pairs[i]!, word),
@@ -801,7 +934,9 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   return (
     <section className={`chainle-board chainle-round${isOne || isTrio ? ' chainle-round--plate' : ''}`}>
       <header className="chainle-rail">
-        <p className="chainle-rail__item">Round {activeIdx + 1} of 5</p>
+        <p className="chainle-rail__item">
+          Today&apos;s game, round <span className="chainle-rail__value">{activeIdx + 1}</span> of 5
+        </p>
         <p className="chainle-rail__item chainle-rail__item--end">
           Score{' '}
           <span className="chainle-rail__value">
@@ -955,6 +1090,9 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
             </div>
           </div>
         )}
+      </div>
+      <div className="chainle-round__choose">
+        <Link href="/games/chainle/archive">Browse archive</Link>
       </div>
     </section>
   )

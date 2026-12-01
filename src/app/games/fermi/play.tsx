@@ -33,6 +33,18 @@ const SIDE_LABEL: Record<FermiSide, string> = {
 
 const SIDE_ARROW: Record<FermiSide, string> = { high: '↑', low: '↓', exact: '=' }
 
+/** Formats YYYY-MM-DD as "December 1, 2026" matching fermi.gg. */
+function formatFermiDate(date: string): string {
+  const [y, m, d] = date.split('-').map(Number)
+  if (!y || !m || !d) return date
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(y, m - 1, d)))
+}
+
 const CALC_KEYS = [
   ['7', '8', '9', '÷'],
   ['4', '5', '6', '×'],
@@ -260,59 +272,92 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
   }
 
   return (
-    <section className="fermi-board mx-auto w-full max-w-xl space-y-3" data-testid="fermi-play">
-      <div className={`${card} flex items-center justify-between py-3 font-semibold`}>
-        <div className="flex items-center gap-1.5">
-          {Array.from({ length: FERMI_ROUNDS }, (_, i) => {
-            const done = i < moves.length && !(revealed && i === revealRound)
-            const current = i === activeIndex
-            return (
-              <span
-                key={i}
-                className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold tabular-nums ${
-                  current
-                    ? 'bg-[#FF5E3A] text-white'
-                    : done
-                      ? 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300'
-                      : 'bg-[var(--ink-bg)] text-[var(--ink-muted)]'
-                }`}
-              >
-                0{i + 1}
-              </span>
-            )
-          })}
+    <section className="fermi-board mx-auto w-full max-w-xl space-y-4" data-testid="fermi-play">
+      {(started || moves.length > 0) && (
+        <div className={`${card} flex items-center justify-between py-3 font-semibold`}>
+          <div className="flex items-center gap-1.5">
+            {Array.from({ length: FERMI_ROUNDS }, (_, i) => {
+              const done = i < moves.length && !(revealed && i === revealRound)
+              const current = i === activeIndex
+              return (
+                <span
+                  key={i}
+                  className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold tabular-nums ${
+                    current
+                      ? 'bg-[#FF5E3A] text-white'
+                      : done
+                        ? 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-[var(--ink-bg)] text-[var(--ink-muted)]'
+                  }`}
+                >
+                  0{i + 1}
+                </span>
+              )
+            })}
+          </div>
+          <p className="text-sm text-[var(--ink-muted)]">No. {puzzle.editionId}</p>
+          <p className="tabular-nums" data-testid={playing ? undefined : 'fermi-result'}>
+            {currentScore !== null ? formatFermiFactor(currentScore) : '—'}
+          </p>
         </div>
-        <p className="text-sm text-[var(--ink-muted)]">No. {puzzle.editionId}</p>
-        <p className="tabular-nums" data-testid={playing ? undefined : 'fermi-result'}>
-          {currentScore !== null ? formatFermiFactor(currentScore) : '—'}
-        </p>
-      </div>
+      )}
 
       {!started && moves.length === 0 && (
-        <div className="rounded-[24px] bg-[#FF5E3A] p-6 text-center text-white shadow-lg sm:p-7">
-          <div className="flex items-center justify-between text-xs font-extrabold tracking-wide text-white/90">
-            <span>Fermi.gg</span>
-            <span>No. {puzzle.editionId}</span>
+        <>
+          <div className="rounded-[24px] bg-[#FF5E3A] p-6 text-center text-white shadow-lg sm:p-8">
+            <div className="flex items-center justify-between text-xs font-extrabold tracking-wide text-white/90">
+              <span>Fermi.gg</span>
+              <span>No. {puzzle.editionId}</span>
+            </div>
+            <h2 className="mt-5 text-[2.35rem] leading-[0.88] font-extrabold tracking-tight sm:text-5xl">
+              Make an
+              <br />
+              <span className="fermi-hero-word">educated</span>
+              <br />
+              guess.
+            </h2>
+            <p className="mt-5 text-xs font-bold tracking-wide text-white/95">
+              Fermi #{puzzle.editionId} - {formatFermiDate(puzzle.date)}
+            </p>
+            <div className="mt-3 flex items-center justify-center gap-5 text-xs font-bold text-white/90" aria-hidden="true">
+              <span className="inline-flex items-center gap-1.5">
+                Q1
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <circle cx="8" cy="8" r="6" />
+                  <circle cx="8" cy="8" r="3" />
+                  <circle cx="8" cy="8" r="0.8" fill="currentColor" />
+                </svg>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                Q2
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path d="M2 11h12M3 11V7a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v4M5 6V4h6v2" />
+                </svg>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                Q3
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path d="M5 2h6l-.8 4.5a2.2 2.2 0 0 1-4.4 0L5 2ZM8 8.5V14M5.5 14h5" />
+                </svg>
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setStarted(true)}
+              data-hotkey="Enter Space"
+              className="mt-6 min-h-11 cursor-pointer rounded-full bg-white px-7 py-2.5 text-xs font-extrabold tracking-widest text-[#FF5E3A] uppercase shadow-md transition hover:brightness-95"
+            >
+              PLAY TODAY&apos;S →
+            </button>
           </div>
-          <h2 className="mt-4 text-4xl leading-[0.95] font-extrabold tracking-tight sm:text-5xl">
-            Make an
-            <br />
-            <span className="fermi-scratch text-[1.15em] font-bold text-[#FFE566]">educated</span>
-            <br />
-            guess.
-          </h2>
-          <p className="mt-4 text-xs font-bold tracking-wide text-white/90">
-            Fermi #{puzzle.editionId} · {puzzle.date}
-          </p>
-          <button
-            type="button"
-            onClick={() => setStarted(true)}
-            data-hotkey="Enter Space"
-            className="mt-5 min-h-11 cursor-pointer rounded-full bg-white px-7 py-2.5 text-xs font-extrabold tracking-widest text-[#FF5E3A] uppercase shadow-md transition hover:brightness-95"
-          >
-            PLAY TODAY&apos;S →
-          </button>
-        </div>
+
+          <div className="pt-2 text-center">
+            <h3 className="fermi-howto-title">How to Play</h3>
+            <p className="mt-2 text-xs text-[var(--ink-muted)]">
+              Three estimation questions a day. Score by geometric mean error factor — 1.00× is exact.
+            </p>
+          </div>
+        </>
       )}
 
       {(started || moves.length > 0) && playing && round && (

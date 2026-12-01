@@ -209,8 +209,8 @@ export default function TravleMap({
   }
 
   return (
-    <div className="space-y-2">
-      <div className="relative aspect-[1.45] w-full overflow-hidden rounded-md border border-[var(--ink-border)] bg-[#282828]/5 dark:bg-[#282828]">
+    <div>
+      <div className="relative aspect-[1.45] w-full overflow-hidden rounded-md border border-[var(--ink-border)] bg-[#2c2b25]">
         <svg
           ref={svgRef}
           viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`}
@@ -222,6 +222,15 @@ export default function TravleMap({
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
         >
+          {/* Subtle map graticule grid lines */}
+          <g stroke="rgba(255, 255, 255, 0.08)" strokeWidth={Math.max(0.4, viewBox.w / 700)} vectorEffect="non-scaling-stroke" pointerEvents="none">
+            {[0.15, 0.35, 0.55, 0.75, 0.9].map((f) => (
+              <line key={`v-${f}`} x1={viewBox.x + viewBox.w * f} y1={viewBox.y} x2={viewBox.x + viewBox.w * f} y2={viewBox.y + viewBox.h} />
+            ))}
+            {[0.2, 0.45, 0.7, 0.9].map((f) => (
+              <line key={`h-${f}`} x1={viewBox.x} y1={viewBox.y + viewBox.h * f} x2={viewBox.x + viewBox.w} y2={viewBox.y + viewBox.h * f} />
+            ))}
+          </g>
           {entries.map(([code, shape]) => {
             if (!outlineCodes.has(code)) return null
             const isHintTarget = code === hintCode
@@ -292,45 +301,19 @@ export default function TravleMap({
               −
             </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setManualBox(null)}
-            className="h-6 rounded-md border border-[var(--ink-border)] bg-[var(--ink-paper)]/90 px-1.5 text-[11px] font-medium hover:bg-[var(--ink-bg)]"
-          >
-            Fit
-          </button>
         </div>
 
-        <span className="pointer-events-none absolute bottom-1.5 left-2 text-lg font-bold tracking-tight opacity-15 select-none">
-          travle
-        </span>
+        <div className="pointer-events-none absolute bottom-2 left-2.5 flex items-center gap-2 select-none">
+          <span className="text-lg font-bold tracking-tight opacity-25">travle</span>
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#7daea3] text-[11px] text-[#7daea3]">
+            ⚡
+          </span>
+        </div>
 
         {hovered && (
           <div className="pointer-events-none absolute right-2 bottom-2 rounded-md border border-[var(--ink-border)] bg-[var(--ink-paper)]/95 px-2.5 py-1 text-xs font-medium shadow-sm">
             {tooltipFor(hovered)}
           </div>
-        )}
-      </div>
-
-      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-[var(--ink-muted)]">
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: COLOR_START }} /> Start
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: COLOR_TARGET }} /> Target
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: COLOR_CONNECTED }} />{' '}
-          Connected
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: COLOR_DISCONNECTED }} />{' '}
-          Disconnected
-        </span>
-        {avoidSet.size > 0 && (
-          <span className="flex items-center gap-1">
-            <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: COLOR_AVOID }} /> Avoid
-          </span>
         )}
       </div>
     </div>

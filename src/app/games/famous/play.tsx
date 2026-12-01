@@ -47,15 +47,17 @@ function topicHash(name: string): number {
 /**
  * Renders a topic photo with its credit line, falling back to an original SVG illustration when unavailable.
  */
-function TopicPhoto({ topic }: { topic: FamousTopic }) {
+function TopicPhoto({ topic, side }: { topic: FamousTopic; side: 'left' | 'right' }) {
   const [failed, setFailed] = useState(false)
   const h = topicHash(topic.name)
   const [c1, c2, c3] = TOPIC_PALETTES[h % TOPIC_PALETTES.length]!
   const gradId = `famous-art-${h}`
   const peakX = 48 + (h % 64)
   return (
-    <div className="space-y-1">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[var(--ink-border)] bg-[var(--ink-bg)]">
+    <div
+      className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-[var(--ink-bg)] sm:h-20 sm:w-20"
+      style={{ borderColor: side === 'left' ? 'var(--pen-a)' : 'var(--pen-b)' }}
+    >
         {!failed && topic.image.src ? (
           // Publisher topic images come from external URLs outside Next image domain config.
           // eslint-disable-next-line @next/next/no-img-element
@@ -93,12 +95,6 @@ function TopicPhoto({ topic }: { topic: FamousTopic }) {
             </text>
           </svg>
         )}
-      </div>
-      {(topic.image.credit || topic.image.license) && (
-        <p className="truncate text-[11px] text-[var(--ink-muted)]">
-          {[topic.image.credit, topic.image.license].filter(Boolean).join(' · ')}
-        </p>
-      )}
     </div>
   )
 }
@@ -202,17 +198,6 @@ function TrendChart({
           <span key={y}>{y}</span>
         ))}
       </div>
-      <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
-        <span className="flex items-center gap-1.5 truncate">
-          <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#1a73e8]" />
-          <span className="truncate">{left.name}</span>
-        </span>
-        <span className="text-[10px] opacity-70">5-yr weekly interest</span>
-        <span className="flex items-center gap-1.5 truncate">
-          <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#ea4335]" />
-          <span className="truncate">{showRight ? right.name : '?'}</span>
-        </span>
-      </div>
     </div>
   )
 }
@@ -223,7 +208,6 @@ function TrendChart({
 export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle; dailyDay: string }) {
   const key = famousRunKey(dailyDay)
   const [moves, setMoves] = useState<string[] | null>(null)
-  const [started, setStarted] = useState(false)
   const [revealRound, setRevealRound] = useState<number | null>(null)
   const [revealProgress, setRevealProgress] = useState(1)
   const [helpOpen, setHelpOpen] = useState(false)
@@ -323,64 +307,42 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
 
   return (
     <section className="famous-board" data-testid="famous-play">
-      <div className={`${card} flex items-center justify-between gap-2 py-3 font-semibold`}>
-        <p>{playing ? `${activeIndex + 1}/${FAMOUS_ROUNDS}` : 'Finished'}</p>
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          {Array.from({ length: FAMOUS_ROUNDS }, (_, i) => {
-            const pick = moves[i]
-            if (!pick) {
-              return (
-                <span
-                  key={i}
-                  className={`h-2.5 w-2.5 rounded-full ${
-                    playing && i === activeIndex ? 'bg-[#1a73e8]' : 'bg-[var(--ink-border)]'
-                  }`}
-                />
-              )
-            }
-            const hit = pick === famousWinner(puzzle.chain[i]!, puzzle.chain[i + 1]!).id
-            return <span key={i} className={`h-2.5 w-2.5 rounded-full ${hit ? 'bg-[#34a853]' : 'bg-[#ea4335]'}`} />
-          })}
+      <div className="flex items-center justify-between gap-2">
+        <div className="w-7" />
+        <div className="famous-pill">
+          <span className="font-bold tabular-nums">{playing ? `${activeIndex + 1}/${FAMOUS_ROUNDS}` : 'Done'}</span>
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            {Array.from({ length: FAMOUS_ROUNDS }, (_, i) => {
+              const pick = moves[i]
+              if (!pick) {
+                return (
+                  <span
+                    key={i}
+                    className={`h-2 w-2 rounded-full ${
+                      playing && i === activeIndex ? 'bg-[#1a73e8]' : 'bg-[var(--ink-border)]'
+                    }`}
+                  />
+                )
+              }
+              const hit = pick === famousWinner(puzzle.chain[i]!, puzzle.chain[i + 1]!).id
+              return <span key={i} className={`h-2 w-2 rounded-full ${hit ? 'bg-[#34a853]' : 'bg-[#ea4335]'}`} />
+            })}
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <p className="tabular-nums" data-testid={playing ? undefined : 'famous-result'}>
-            {correctCount}/{FAMOUS_ROUNDS}
-          </p>
-          <button
-            type="button"
-            onClick={() => setHelpOpen(true)}
-            aria-label="How to play Who's More Famous"
-            className="flex h-6 w-6 items-center justify-center rounded-full border border-[var(--ink-border)] text-xs font-bold text-[var(--ink-muted)] hover:border-[#1a73e8] hover:text-[#1a73e8]"
-          >
-            ?
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setHelpOpen(true)}
+          aria-label="How to play Who's More Famous"
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--ink-border)] text-xs font-bold text-[var(--ink-muted)] hover:border-[#1a73e8] hover:text-[#1a73e8]"
+        >
+          ?
+        </button>
       </div>
 
-      {!started && moves.length === 0 && (
-        <div className={`${card} space-y-3 py-6 text-center`}>
-          <p className="text-xs font-bold tracking-wider text-[#1a73e8] uppercase">
-            Who&apos;s More Famous? · #{puzzle.editionId}
-          </p>
-          <h2 className="text-2xl font-bold">5 search-trend comparisons</h2>
-          <p className="mx-auto max-w-sm text-sm text-[var(--ink-muted)]">
-            Pick the topic with higher Google Trends interest over the last 5 years. The winner stays on as the next
-            comparison.
-          </p>
-          <button
-            type="button"
-            onClick={() => setStarted(true)}
-            data-hotkey="Enter Space"
-            className="min-h-11 cursor-pointer rounded-full bg-[#1a73e8] px-6 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
-          >
-            Start game
-          </button>
-        </div>
-      )}
-
-      {(started || moves.length > 0) && playing && left && right && (
-        <div className={`${card} space-y-3`}>
-          <p className="text-center text-base font-bold sm:text-lg">
+      {playing && left && right && (
+        <div className="space-y-3 pt-1">
+          <p className="text-center text-xs font-medium text-[var(--ink-muted)]">Sheet #{puzzle.editionId}</p>
+          <h2 className="text-center text-xl leading-tight font-extrabold sm:text-2xl">
             {revealed ? (
               pickedId === winner?.id ? (
                 `Correct · ${winner?.name} is more famous.`
@@ -389,23 +351,23 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
               )
             ) : (
               <>
-                Who’s more famous, <span className="text-[var(--pen-a)]">{left.name}</span> or{' '}
+                Who’s more famous,
+                <br />
+                <span className="text-[var(--pen-a)]">{left.name}</span> or{' '}
                 <span className="text-[var(--pen-b)]">{right.name}</span>?
               </>
             )}
-          </p>
+          </h2>
 
           <div className="grid grid-cols-2 gap-2.5 sm:gap-4" data-arrows="grab">
             {[
-              { topic: left, side: 'left', hotkey: '1 ArrowLeft', visibleBefore: true },
-              { topic: right, side: 'right', hotkey: '2 ArrowRight', visibleBefore: false },
+              { topic: left, side: 'left' as const, hotkey: '1 ArrowLeft', visibleBefore: true },
+              { topic: right, side: 'right' as const, hotkey: '2 ArrowRight', visibleBefore: false },
             ].map(({ topic, side, hotkey, visibleBefore }) => {
               const isPicked = pickedId === topic.id
               const isWinner = revealed && winner?.id === topic.id
               const stateClass = !revealed
-                ? side === 'left'
-                  ? ' famous-topic-btn--left'
-                  : ' famous-topic-btn--right'
+                ? ''
                 : isWinner
                   ? ' famous-topic-btn--winner'
                   : isPicked
@@ -418,17 +380,23 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
                   disabled={revealed}
                   data-hotkey={revealed ? undefined : hotkey}
                   onClick={() => choose(topic.id)}
-                  className={`famous-topic-btn${stateClass}`}
+                  className={`famous-topic-btn${side === 'right' ? ' famous-topic-btn--right-layout' : ''}${stateClass}`}
                 >
-                  <TopicPhoto topic={topic} />
-                  <div className="space-y-1">
-                    <h2 className="text-base leading-snug font-bold sm:text-lg">{topic.name}</h2>
-                    <span
-                      className={`famous-counter-pill${visibleBefore || revealed ? '' : ' famous-counter-pill--hidden'}`}
+                  <TopicPhoto topic={topic} side={side} />
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <p className="truncate text-sm leading-snug font-bold sm:text-base">{topic.name}</p>
+                    <p
+                      className={`text-sm font-extrabold tabular-nums sm:text-base ${
+                        visibleBefore || revealed
+                          ? side === 'left'
+                            ? 'text-[var(--pen-a)]'
+                            : 'text-[var(--pen-b)]'
+                          : 'text-[var(--pen-b)]'
+                      }`}
                     >
                       {displayTotal(topic, visibleBefore)}
-                    </span>
-                    <span className="block text-[11px] text-[var(--ink-muted)]">searches</span>
+                    </p>
+                    <p className="text-[11px] text-[var(--ink-muted)]">searches</p>
                   </div>
                 </button>
               )
@@ -442,6 +410,10 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
             showRight={revealed}
             animateRight={revealed}
           />
+
+          {!revealed && (
+            <p className="text-center text-xs text-[var(--ink-muted)]">Tap the one Googled more, worldwide.</p>
+          )}
 
           {revealed && (
             <div className="flex justify-center pt-1">
@@ -458,8 +430,8 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
           <p className="text-xs font-semibold tracking-wide text-[var(--ink-muted)] uppercase">
             Sheet #{puzzle.editionId}
           </p>
-          <h2 className="text-2xl font-bold tabular-nums">
-            {correctCount} of {FAMOUS_ROUNDS}
+          <h2 className="text-2xl font-bold tabular-nums" data-testid="famous-result">
+            {correctCount}/{FAMOUS_ROUNDS}
           </h2>
           <p className="text-sm font-semibold text-[var(--pen-a)]">{famousVerdict(correctCount, FAMOUS_ROUNDS)}</p>
           <button

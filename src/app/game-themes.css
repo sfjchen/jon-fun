@@ -74,6 +74,13 @@
 }
 [data-game-theme='kabloom'] {
   --game-color: var(--g-kabloom);
+  --ink-bg: #160f26;
+  --ink-paper: #23183b;
+  --ink-text: #fff4e0;
+  --ink-muted: #cbb8cf;
+  --ink-accent: #ff7a2f;
+  --ink-border: #3a2850;
+  background: linear-gradient(180deg, #160f26 0%, #2b1b3d 55%, #5b2938 82%, #233a57 100%);
 }
 /* Kabloom: the climber steps up a ledge per cleared round, and the end card and lava burst pop in once. */
 .kabloom-climber {
@@ -103,15 +110,53 @@
 }
 [data-game-theme='headcount'] {
   --game-color: var(--g-headcount);
+  --ink-bg: #15122b;
+  --ink-paper: #1e193d;
+  --ink-text: #f4ede4;
+  --ink-muted: #9a92b0;
+  --ink-accent: #ffb547;
+  --ink-border: rgba(244, 237, 228, 0.25);
 }
 [data-game-theme='chainle'] {
   --game-color: var(--g-chainle);
+  --ink-bg: #f7f8f6;
+}
+@media (prefers-color-scheme: dark) {
+  [data-game-theme='chainle'] {
+    --ink-bg: #12191c;
+  }
 }
 [data-game-theme='famous'] {
   --game-color: var(--g-famous);
+  --ink-bg: #ffffff;
+}
+[data-game-theme='geo']:has(.travle-board) {
+  --ink-bg: #2c2b25;
+  --ink-paper: #34332d;
+  --ink-text: #ebe8df;
+  --ink-muted: #9f9c92;
+  --ink-border: #4a4940;
+}
+[data-game-theme='geo']:has(.maptap-board) {
+  --ink-bg: #000011;
+  --ink-paper: #06101b;
+  --ink-text: #cfe8ff;
+  --ink-muted: #99f8fb;
+  --ink-border: rgba(68, 248, 251, 0.35);
+}
+@media (prefers-color-scheme: dark) {
+  [data-game-theme='famous'] {
+    --ink-bg: #131416;
+  }
 }
 [data-game-theme='fermi'] {
   --game-color: var(--g-fermi);
+  --ink-bg: #e9e6de;
+}
+@media (prefers-color-scheme: dark) {
+  [data-game-theme='fermi'] {
+    --ink-bg: #191817;
+  }
 }
 /* Who's More Famous?: draws the hidden second trend curve on reveal. */
 .famous-curve-reveal {
@@ -132,6 +177,11 @@
 }
 [data-game-theme='daily-roll'] {
   --game-color: var(--g-daily-roll);
+  --ink-bg: #0b1622;
+  --ink-paper: #101f30;
+  --ink-text: #e7f0f7;
+  --ink-muted: #8da5bb;
+  --ink-border: #1f3954;
 }
 [data-game-theme='perceptle'] {
   --game-color: var(--g-perceptle);

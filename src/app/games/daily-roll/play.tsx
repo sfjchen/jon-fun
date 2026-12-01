@@ -249,6 +249,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
   const [shakeCount, setShakeCount] = useState(0)
   const [toastText, setToastText] = useState<{ id: number; text: string } | null>(null)
   const [helpOpen, setHelpOpen] = useState(false)
+  const [autoAccept, setAutoAccept] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   const live = computeLiveState(puzzle, run, now)
@@ -303,12 +304,9 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
     }
   }
 
-  /** Evaluates a submitted guess against the category and updates score, streak and clock. */
-  function submitGuess(event: React.FormEvent) {
-    event.preventDefault()
-    if (run.startedAt === null || run.over || run.lastMoveAt === null) return
-    const trimmed = draft.trim()
-    if (!trimmed) return
+  /** Evaluates a candidate guess; when `showMiss` is false (auto-accept), ignores non-matches without shaking. */
+  function acceptGuess(trimmed: string, showMiss: boolean) {
+    if (run.startedAt === null || run.over || run.lastMoveAt === null || !trimmed) return
 
     const t = nowMs()
     const dtS = Math.max(0, (t - run.lastMoveAt) / 1000)
@@ -326,12 +324,14 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
     )
     const idx = matchDailyRollGuess(compiled, trimmed, foundSet)
     if (idx < 0) {
+      if (!showMiss) return
       setNotice('Not on the list — try another.')
       setShakeCount((c) => c + 1)
       inputRef.current?.select()
       return
     }
     if (foundSet.has(idx) || (puzzle.category.numeric && foundNamesSet.has(compiled.names[idx]!))) {
+      if (!showMiss) return
       setNotice(`Already named ${compiled.names[idx]}.`)
       setShakeCount((c) => c + 1)
       inputRef.current?.select()
@@ -379,6 +379,12 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
     }
   }
 
+  /** Evaluates a submitted guess against the category and updates score, streak and clock. */
+  function submitGuess(event: React.FormEvent) {
+    event.preventDefault()
+    acceptGuess(draft.trim(), true)
+  }
+
   const card = 'rounded-2xl border border-[#1F3954] bg-[#112236] text-[#E7F0F7] p-4 sm:p-5'
   const button = 'min-h-11 rounded-full bg-[#2F7FB5] px-5 py-2 font-semibold text-white hover:brightness-95'
   const share = dailyRollShareText(puzzle, live.replay)
@@ -412,121 +418,67 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
   const preStart = run.startedAt === null && !run.over
 
   return (
-    <section className="dr-board mx-auto w-full max-w-xl space-y-3" data-testid="daily-roll-play">
-      <div className={`${card} space-y-3`}>
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            {preStart ? (
-              <>
-                <p className="text-[11px] font-bold tracking-widest text-[#8DA5BB] uppercase">
-                  Today&apos;s category · revealed when you start
-                </p>
-                <div className="flex items-center gap-2">
-                  <h2 className="dr-display text-3xl font-black tracking-wide text-[#47719B]">???</h2>
-                  <button
-                    type="button"
-                    onClick={() => setHelpOpen(true)}
-                    aria-label="How to play Daily Roll"
-                    className="flex h-5 w-5 items-center justify-center rounded-full border border-[#1F3954] text-[11px] font-bold text-[#8DA5BB] hover:border-[#2F7FB5] hover:text-[#2F7FB5]"
-                  >
-                    ?
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="flex items-center gap-2">
-                  <h2 className="dr-display text-2xl font-black tracking-tight sm:text-3xl">{puzzle.category.name}</h2>
-                  <button
-                    type="button"
-                    onClick={() => setHelpOpen(true)}
-                    aria-label="How to play Daily Roll"
-                    className="flex h-5 w-5 items-center justify-center rounded-full border border-[#1F3954] text-[11px] font-bold text-[#8DA5BB] hover:border-[#2F7FB5] hover:text-[#2F7FB5]"
-                  >
-                    ?
-                  </button>
-                </div>
-                <p className="text-xs text-[#8DA5BB]">
-                  Edition #{puzzle.editionId} · {puzzle.category.unit}
-                  {poolSize !== null ? ` (${live.replay.n}/${poolSize})` : ` (${live.replay.n})`}
-                </p>
-              </>
-            )}
-          </div>
-          <div className="grid grid-cols-3 gap-1.5 text-center tabular-nums">
-            <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/70 px-2.5 py-1">
-              <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">
-                {levelWord || 'Mult'}
-              </p>
-              <p className="text-sm font-extrabold" style={{ color: multColor }}>
-                {live.mult}×
-              </p>
-            </div>
-            <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/70 px-2.5 py-1">
-              <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">Score</p>
-              <p className="text-sm font-extrabold">{live.replay.score.toLocaleString()}</p>
-            </div>
-            <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/70 px-2.5 py-1">
-              <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">Time</p>
-              <p
-                className={`text-sm font-extrabold ${
-                  live.timeLeftS <= 8 && run.startedAt !== null && !run.over ? 'text-[#E4532A]' : ''
-                }`}
-                data-testid="daily-roll-clock"
-              >
-                {live.timeLeftS.toFixed(1)}s
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <SnowballHill
-          count={live.replay.n}
-          mult={live.mult}
-          whiteout={live.replay.whiteoutBonus > 0}
-          active={run.startedAt !== null && !run.over}
-          toastText={toastText}
-        />
-
-        {live.replay.n > 0 && (
-          <p className="text-center text-xs font-medium text-[#8DA5BB]">
-            ⛄ {snowball.height} tall · {snowball.tall}
-          </p>
-        )}
-
-        {(live.mult > 1 || live.prog > 0) && !run.over && (
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-[#8DA5BB]">
-              <span className="flex items-center gap-1.5 font-semibold">
-                <span>Streak</span>
-                <span className="flex gap-1">
-                  {Array.from({ length: DAILY_ROLL_STEP }, (_, i) => (
-                    <span
-                      key={i}
-                      className="inline-block h-2 w-4 rounded-full transition-colors"
-                      style={{
-                        backgroundColor: i < live.prog ? multColor : 'rgba(148,163,184,0.35)',
-                      }}
-                    />
-                  ))}
-                </span>
-              </span>
-              <span className="tabular-nums">
-                Stall drop in {Math.max(0, DAILY_ROLL_STALL_S - live.stallS).toFixed(1)}s
-              </span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1F3954]">
-              <div
-                className="h-full rounded-full transition-[width] duration-100 motion-reduce:transition-none"
-                style={{ width: `${stallPct}%`, backgroundColor: multColor }}
-              />
-            </div>
-          </div>
-        )}
-      </div>
-
-      {preStart && (
+    <section className="dr-board mx-auto w-full max-w-xl space-y-4" data-testid="daily-roll-play">
+      {preStart ? (
         <div className="space-y-4">
+          {/* Big DAILY ROLL logo with snowball banner */}
+          <svg viewBox="0 0 320 96" className="block h-auto w-full" role="img" aria-label="Daily Roll">
+            <g transform="rotate(6 140 42)">
+              <text
+                x="14"
+                y="48"
+                className="dr-display"
+                fill="#FFFFFF"
+                fontSize="44"
+                fontWeight="900"
+                letterSpacing="1"
+              >
+                DAILY
+              </text>
+              <text
+                x="114"
+                y="48"
+                className="dr-display"
+                fill="#8FD3FF"
+                stroke="#2C5E9E"
+                strokeWidth="1.5"
+                fontSize="44"
+                fontWeight="900"
+                letterSpacing="1"
+              >
+                ROLL
+              </text>
+            </g>
+            <path d="M0 52 L320 92 L320 96 L0 96 Z" fill="#DCE8F1" />
+            <path d="M0 52 L320 92" stroke="#9FBBD0" strokeWidth="2" />
+            <line x1="215" y1="68" x2="245" y2="72" stroke="#8FD3FF" strokeWidth="2" strokeLinecap="round" />
+            <line x1="222" y1="74" x2="244" y2="77" stroke="#8FD3FF" strokeWidth="1.5" strokeLinecap="round" />
+            <circle cx="248" cy="70" r="2.2" fill="#FFFFFF" />
+            <circle cx="255" cy="75" r="1.5" fill="#FFFFFF" />
+            <circle cx="278" cy="68" r="16" fill="#FFFFFF" stroke="#BFD8E8" strokeWidth="2" />
+            <circle cx="272" cy="63" r="3" fill="#E3EFF7" />
+            <circle cx="283" cy="72" r="2.2" fill="#E3EFF7" />
+          </svg>
+
+          <div className="flex items-center justify-between text-xs font-bold text-[#8DA5BB]">
+            <button
+              type="button"
+              onClick={() => setHelpOpen(true)}
+              aria-label="How to play Daily Roll"
+              className="flex h-6 w-6 items-center justify-center rounded-full border border-[#1F3954] text-[11px] font-bold text-[#8DA5BB] hover:border-[#2F7FB5] hover:text-[#2F7FB5]"
+            >
+              ?
+            </button>
+            <span>#{puzzle.editionId}</span>
+          </div>
+
+          <div>
+            <p className="text-[11px] font-bold tracking-widest text-[#8DA5BB] uppercase">
+              Today&apos;s category · revealed when you start
+            </p>
+            <h2 className="dr-display text-3xl font-black tracking-wide text-[#47719B]">???</h2>
+          </div>
+
           <ul className={`${card} space-y-3 text-sm leading-snug`}>
             <li className="flex items-start gap-3">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1C324B] text-xs font-extrabold text-[#5492E2]">
@@ -573,6 +525,106 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
           >
             Let&apos;s Roll!
           </button>
+          <label className="flex cursor-pointer items-center justify-center gap-2 text-xs text-[#8DA5BB] select-none">
+            <input
+              type="checkbox"
+              checked={autoAccept}
+              onChange={(e) => setAutoAccept(e.target.checked)}
+              className="h-4 w-4 rounded border-[#1F3954] bg-[#112236] accent-[#5492E2]"
+            />
+            <span>Auto-accept answers (no Enter needed)</span>
+          </label>
+        </div>
+      ) : (
+        <div className={`${card} space-y-3`}>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="dr-display text-2xl font-black tracking-tight sm:text-3xl">{puzzle.category.name}</h2>
+                <button
+                  type="button"
+                  onClick={() => setHelpOpen(true)}
+                  aria-label="How to play Daily Roll"
+                  className="flex h-5 w-5 items-center justify-center rounded-full border border-[#1F3954] text-[11px] font-bold text-[#8DA5BB] hover:border-[#2F7FB5] hover:text-[#2F7FB5]"
+                >
+                  ?
+                </button>
+              </div>
+              <p className="text-xs text-[#8DA5BB]">
+                Edition #{puzzle.editionId} · {puzzle.category.unit}
+                {poolSize !== null ? ` (${live.replay.n}/${poolSize})` : ` (${live.replay.n})`}
+              </p>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5 text-center tabular-nums">
+              <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/70 px-2.5 py-1">
+                <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">
+                  {levelWord || 'Mult'}
+                </p>
+                <p className="text-sm font-extrabold" style={{ color: multColor }}>
+                  {live.mult}×
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/70 px-2.5 py-1">
+                <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">Score</p>
+                <p className="text-sm font-extrabold">{live.replay.score.toLocaleString()}</p>
+              </div>
+              <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/70 px-2.5 py-1">
+                <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">Time</p>
+                <p
+                  className={`text-sm font-extrabold ${
+                    live.timeLeftS <= 8 && run.startedAt !== null && !run.over ? 'text-[#E4532A]' : ''
+                  }`}
+                  data-testid="daily-roll-clock"
+                >
+                  {live.timeLeftS.toFixed(1)}s
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <SnowballHill
+            count={live.replay.n}
+            mult={live.mult}
+            whiteout={live.replay.whiteoutBonus > 0}
+            active={run.startedAt !== null && !run.over}
+            toastText={toastText}
+          />
+
+          {live.replay.n > 0 && (
+            <p className="text-center text-xs font-medium text-[#8DA5BB]">
+              ⛄ {snowball.height} tall · {snowball.tall}
+            </p>
+          )}
+
+          {(live.mult > 1 || live.prog > 0) && !run.over && (
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs text-[#8DA5BB]">
+                <span className="flex items-center gap-1.5 font-semibold">
+                  <span>Streak</span>
+                  <span className="flex gap-1">
+                    {Array.from({ length: DAILY_ROLL_STEP }, (_, i) => (
+                      <span
+                        key={i}
+                        className="inline-block h-2 w-4 rounded-full transition-colors"
+                        style={{
+                          backgroundColor: i < live.prog ? multColor : 'rgba(148,163,184,0.35)',
+                        }}
+                      />
+                    ))}
+                  </span>
+                </span>
+                <span className="tabular-nums">
+                  Stall drop in {Math.max(0, DAILY_ROLL_STALL_S - live.stallS).toFixed(1)}s
+                </span>
+              </div>
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1F3954]">
+                <div
+                  className="h-full rounded-full transition-[width] duration-100 motion-reduce:transition-none"
+                  style={{ width: `${stallPct}%`, backgroundColor: multColor }}
+                />
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -586,7 +638,11 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
             ref={inputRef}
             type="text"
             value={draft}
-            onChange={(e) => setDraft(e.target.value)}
+            onChange={(e) => {
+              const val = e.target.value
+              setDraft(val)
+              if (autoAccept) acceptGuess(val.trim(), false)
+            }}
             placeholder={puzzle.category.placeholder ?? 'Type an answer, press Enter'}
             autoComplete="off"
             autoCorrect="off"

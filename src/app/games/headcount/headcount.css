@@ -21,11 +21,10 @@
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.45;
-  border: 1px solid var(--text);
   width: 100%;
   max-width: 44rem;
   margin: 0 auto;
-  padding: 14px 14px 20px;
+  padding: 6px 4px 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -175,6 +174,114 @@
 .hc-btn-help:hover {
   background: var(--light);
   color: var(--bg);
+}
+
+.hc-title-top {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  display: flex;
+  gap: 6px;
+}
+
+.hc-top-pill {
+  border: 1px solid rgba(244, 237, 228, 0.65);
+  background: rgba(21, 18, 43, 0.88);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.hc-top-pill:hover {
+  background: var(--light);
+  border-color: var(--light);
+  color: var(--bg);
+}
+
+.hc-door-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(244, 237, 228, 0.25);
+}
+
+.hc-door-box {
+  position: relative;
+  margin: -56px 12px 14px;
+  padding: 14px;
+  background: rgba(21, 18, 43, 0.94);
+  border: 1px solid rgba(244, 237, 228, 0.5);
+  z-index: 3;
+  display: grid;
+  gap: 10px;
+}
+
+.hc-door-meta {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin: 0;
+}
+
+.hc-come-in {
+  width: 100%;
+  border: 0;
+  background: var(--light);
+  color: var(--bg);
+  padding: 14px 16px;
+  cursor: pointer;
+  text-align: center;
+  display: grid;
+  gap: 4px;
+}
+
+.hc-come-in:hover {
+  background: #ffc870;
+}
+
+.hc-come-in__title {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hc-come-in__sub {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.hc-what {
+  padding: 16px 8px 8px;
+  display: grid;
+  gap: 12px;
+}
+
+.hc-what__title {
+  font-family: var(--font-logo);
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin: 0;
+}
+
+.hc-what p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(244, 237, 228, 0.88);
 }
 
 .hc-field {

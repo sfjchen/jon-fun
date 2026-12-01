@@ -138,6 +138,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
   const [menuOpen, setMenuOpen] = useState(false)
   const [failedUrl, setFailedUrl] = useState('')
   const [inputError, setInputError] = useState('')
+  const [hintDismissed, setHintDismissed] = useState(false)
   const [notice, setNotice] = useState('')
 
   useEffect(() => {
@@ -169,7 +170,6 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
   const guessedSet = new Set(guesses)
   const solved = guessedSet.has(target.code)
   const finished = solved || guesses.length >= WORLDLE_MAX_GUESSES
-  const score = solved ? WORLDLE_MAX_GUESSES + 1 - guesses.length : 0
 
   const attempts: WorldleAttempt[] = guesses.map((code) => {
     const guess = worldleCountry(code)!
@@ -300,15 +300,22 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
 
   return (
     <section className="worldle-board mx-auto w-full max-w-xl space-y-3" data-testid="worldle-play">
-      <div className={`${card} flex items-center justify-between py-3 font-semibold`}>
-        <p>{finished ? 'Finished' : `Guess ${guesses.length + 1}/${WORLDLE_MAX_GUESSES}`}</p>
-        <p className="text-sm text-[var(--ink-muted)]">#{puzzle.editionId}</p>
-        <div className="flex items-center gap-1.5">
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--ink-border)] pb-2">
+        <div className="w-16" />
+        <p className="worldle-heading flex items-center gap-0.5 text-xl font-black tracking-tight sm:text-2xl">
+          <span>W</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" className="inline-block shrink-0" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#60a5fa" stroke="#0f172a" strokeWidth="1.5" />
+            <path d="M7 8c2-2 5-1 6 1s3 1 4 3c1 2-1 5-3 6-2 1-4 0-5-2s-4-2-4-4 1-3 2-4Z" fill="#22c55e" />
+          </svg>
+          <span>RLDLE</span>
+        </p>
+        <div className="flex w-16 items-center justify-end gap-1">
           <button
             type="button"
             onClick={() => updatePrefs({ unit: prefs.unit === 'km' ? 'mi' : 'km' })}
             aria-label={`Distance unit: ${prefs.unit}. Switch to ${prefs.unit === 'km' ? 'miles' : 'kilometers'}`}
-            className="rounded-full border border-[var(--ink-border)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-muted)] hover:border-[var(--game-color)]"
+            className="rounded-full border border-[var(--ink-border)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)] hover:border-[var(--game-color)]"
           >
             {prefs.unit}
           </button>
@@ -318,7 +325,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
             onClick={() => updatePrefs({ rotate: !prefs.rotate })}
             aria-label="Toggle rotated silhouette"
             title="Rotate silhouette"
-            className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${
+            className={`rounded-full border px-1.5 py-0.5 text-[11px] font-semibold ${
               prefs.rotate
                 ? 'border-[var(--game-color)] text-[var(--game-color)]'
                 : 'border-[var(--ink-border)] text-[var(--ink-muted)]'
@@ -332,26 +339,19 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
             onClick={() => updatePrefs({ hideImage: !prefs.hideImage })}
             aria-label="Toggle blind mode (hide silhouette)"
             title="Blind mode (hide silhouette)"
-            className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${
+            className={`rounded-full border px-1.5 py-0.5 text-[11px] font-semibold ${
               prefs.hideImage
                 ? 'border-[var(--game-color)] text-[var(--game-color)]'
                 : 'border-[var(--ink-border)] text-[var(--ink-muted)]'
             }`}
           >
-            {prefs.hideImage ? 'Blind' : 'Show'}
+            {prefs.hideImage ? '🙈' : '👁'}
           </button>
-          <p className="ml-1 tabular-nums" data-testid={finished ? 'worldle-result' : undefined}>
-            {finished
-              ? solved
-                ? `${guesses.length}/${WORLDLE_MAX_GUESSES}`
-                : `X/${WORLDLE_MAX_GUESSES}`
-              : `${score}/6`}
-          </p>
         </div>
       </div>
 
       <div className="flex flex-col items-center gap-3">
-        <div className="worldle-silhouette-box flex h-48 w-full items-center justify-center overflow-hidden p-2 sm:h-56">
+        <div className="worldle-silhouette-box flex h-52 w-full items-center justify-center overflow-hidden p-2 sm:h-64">
           {prefs.hideImage && !finished ? (
             <p className="text-sm text-[var(--ink-muted)]">Silhouette hidden (Blind mode)</p>
           ) : !shapeFailed ? (
@@ -369,7 +369,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
                     ? `rotate(${rotation.angle}deg) scale(${0.75 * rotation.scale})`
                     : 'rotate(0deg)',
               }}
-              className="worldle-silhouette-img max-h-full max-w-full object-contain transition-transform duration-500 motion-reduce:transition-none"
+              className="worldle-silhouette-img h-48 w-auto max-w-full object-contain transition-transform duration-500 motion-reduce:transition-none sm:h-56"
             />
           ) : (
             <p className="text-sm text-[var(--ink-muted)]">Silhouette unavailable for this territory.</p>
@@ -448,10 +448,30 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
         )}
       </div>
 
+      {!finished && guesses.length === 0 && !hintDismissed && (
+        <div className="flex items-start justify-between gap-2 rounded-lg bg-amber-100 px-3 py-2 text-xs text-slate-800">
+          <p>
+            <span aria-hidden="true">💡 </span>
+            Can you guess the country (or territory) from its shape? Type your answer above.
+          </p>
+          <button
+            type="button"
+            onClick={() => setHintDismissed(true)}
+            aria-label="Dismiss hint"
+            className="shrink-0 font-bold text-slate-500 hover:text-slate-800"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
       {finished && (
         <div className={`${card} space-y-3 text-center`}>
-          <h2 className="text-2xl font-bold">
-            {solved ? `${puzzle.countryName} · ${guesses.length}/${WORLDLE_MAX_GUESSES}` : puzzle.countryName}
+          <h2 className="worldle-heading text-2xl font-bold">
+            {puzzle.countryName}{' '}
+            <span className="tabular-nums" data-testid="worldle-result">
+              {solved ? `${guesses.length}/${WORLDLE_MAX_GUESSES}` : `X/${WORLDLE_MAX_GUESSES}`}
+            </span>
           </h2>
           <p className="text-sm text-[var(--ink-muted)]">
             {solved ? `Solved in ${guesses.length} ${guesses.length === 1 ? 'guess' : 'guesses'}.` : 'Out of guesses.'}
@@ -509,7 +529,9 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
               <li
                 key={i}
                 className={`flex min-h-8 items-center justify-center rounded-md px-3 text-xs font-bold tracking-wider uppercase ${
-                  isCurrent ? 'bg-slate-200 text-slate-700' : 'bg-slate-100 text-transparent'
+                  isCurrent
+                    ? 'bg-slate-200 text-slate-700'
+                    : 'border border-dashed border-slate-300 bg-slate-50 text-transparent'
                 }`}
               >
                 {isCurrent ? `GUESS ${i + 1} / ${WORLDLE_MAX_GUESSES}` : `${i + 1}.`}

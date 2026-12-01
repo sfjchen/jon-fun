@@ -3,16 +3,14 @@
  */
 
 .travle-board {
-  --ink-bg: #282828;
-  --ink-paper: #32302f;
-  --ink-text: #ebdbb2;
-  --ink-muted: #a89984;
-  --ink-border: #504945;
-  background: var(--ink-bg);
+  --ink-bg: #2c2b25;
+  --ink-paper: #34332d;
+  --ink-text: #ebe8df;
+  --ink-muted: #9f9c92;
+  --ink-border: #4a4940;
+  background: transparent;
   color: var(--ink-text);
-  border: 1px solid var(--ink-border);
-  border-radius: 16px;
-  padding: 14px;
+  padding: 6px 2px 20px;
   font-variant-numeric: tabular-nums;
 }
 

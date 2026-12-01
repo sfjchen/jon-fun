@@ -217,6 +217,8 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
     }
   })
   const [reveal, setReveal] = useState(false)
+  const [entered, setEntered] = useState(false)
+  const [soundOn, setSoundOn] = useState(true)
   const [helpOpen, setHelpOpen] = useState(false)
   const [copiedFlash, setCopiedFlash] = useState(false)
   const [notice, setNotice] = useState('')
@@ -232,6 +234,185 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
     question.type === 'typical'
       ? 'Median: ' + question.median + ' ' + (question.unit ?? '')
       : question.options.map((o, i) => o + ' ' + question.crowd[i] + '%').join(' · ')
+
+  if (moves.length === 0 && !reveal && !entered) {
+    return (
+      <div className="hc-board" data-testid="headcount-party">
+        <div className="hc-door-hero">
+          <div className="hc-title-top">
+            <button
+              type="button"
+              onClick={() => setHelpOpen(true)}
+              aria-label="How to play Headcount"
+              className="hc-top-pill"
+            >
+              ?
+            </button>
+            <button
+              type="button"
+              onClick={() => setSoundOn((s) => !s)}
+              aria-pressed={soundOn}
+              className="hc-top-pill"
+            >
+              SOUND: {soundOn ? 'ON' : 'OFF'}
+            </button>
+          </div>
+
+          <svg
+            viewBox="0 0 240 220"
+            className="block h-auto w-full"
+            shapeRendering="crispEdges"
+            role="img"
+            aria-label="Headcount party door"
+          >
+            {/* Brick walls left and right */}
+            <rect x="0" y="0" width="240" height="164" fill="#d9d2c5" />
+            <g fill="#c4bcad">
+              <rect x="0" y="16" width="44" height="3" />
+              <rect x="0" y="32" width="44" height="3" />
+              <rect x="0" y="48" width="44" height="3" />
+              <rect x="196" y="16" width="44" height="3" />
+              <rect x="196" y="32" width="44" height="3" />
+              <rect x="196" y="48" width="44" height="3" />
+            </g>
+            {/* Glowing side windows */}
+            <rect x="0" y="44" width="16" height="58" fill="#15122b" />
+            <rect x="0" y="48" width="12" height="50" fill="#ffb547" />
+            <rect x="224" y="44" width="16" height="58" fill="#15122b" />
+            <rect x="228" y="48" width="12" height="50" fill="#ff4f8b" />
+            {/* Awning top */}
+            <rect x="0" y="0" width="240" height="12" fill="#8b8378" />
+            {/* Wood door surround */}
+            <rect x="44" y="12" width="152" height="152" fill="#6b4428" />
+            <rect x="50" y="12" width="140" height="152" fill="#4f311b" />
+            {/* Warm sidelight panes */}
+            <g fill="#f0c878">
+              <rect x="54" y="28" width="14" height="24" />
+              <rect x="54" y="56" width="14" height="24" />
+              <rect x="54" y="84" width="14" height="24" />
+              <rect x="54" y="112" width="14" height="24" />
+              <rect x="172" y="28" width="14" height="24" />
+              <rect x="172" y="56" width="14" height="24" />
+              <rect x="172" y="84" width="14" height="24" />
+              <rect x="172" y="112" width="14" height="24" />
+            </g>
+            {/* Double doors */}
+            <rect x="74" y="28" width="44" height="134" fill="#15122b" stroke="#0c0a1a" strokeWidth="2" />
+            <rect x="122" y="28" width="44" height="134" fill="#15122b" stroke="#0c0a1a" strokeWidth="2" />
+            {/* Door panels & peepholes */}
+            <rect x="82" y="36" width="28" height="44" fill="#1e193d" />
+            <rect x="130" y="36" width="28" height="44" fill="#1e193d" />
+            <rect x="93" y="52" width="6" height="6" fill="#ffb547" />
+            <rect x="141" y="52" width="6" height="6" fill="#ffb547" />
+            {/* Brass handles */}
+            <rect x="111" y="88" width="4" height="18" fill="#ffb547" />
+            <rect x="125" y="88" width="4" height="18" fill="#ffb547" />
+            {/* Threshold */}
+            <rect x="70" y="160" width="100" height="4" fill="#ffb547" />
+            {/* Overhead marquee */}
+            <rect x="64" y="10" width="112" height="18" fill="#15122b" stroke="#ffb547" strokeWidth="2" />
+            <text
+              x="120"
+              y="22.5"
+              textAnchor="middle"
+              fill="#ffb547"
+              fontSize="10"
+              fontWeight="bold"
+              fontFamily="monospace"
+              letterSpacing="2"
+            >
+              HEADCOUNT
+            </text>
+            {/* Hanging lanterns */}
+            <polygon points="34,42 48,58 34,74 20,58" fill="#ffb547" opacity="0.28" />
+            <rect x="30" y="48" width="8" height="14" fill="#1e193d" />
+            <rect x="32" y="51" width="4" height="8" fill="#ffe699" />
+            <polygon points="206,42 220,58 206,74 192,58" fill="#ffb547" opacity="0.28" />
+            <rect x="202" y="48" width="8" height="14" fill="#1e193d" />
+            <rect x="204" y="51" width="4" height="8" fill="#ffe699" />
+            {/* Potted plants + red Solo cups */}
+            <rect x="8" y="136" width="22" height="28" fill="#2c2648" />
+            <rect x="17" y="114" width="4" height="22" fill="#5c3a21" />
+            <rect x="10" y="98" width="18" height="16" fill="#2f9e59" />
+            <polygon points="10,124 18,124 16,136 12,136" fill="#e03131" />
+            <rect x="210" y="136" width="22" height="28" fill="#2c2648" />
+            <rect x="219" y="114" width="4" height="22" fill="#5c3a21" />
+            <rect x="212" y="98" width="18" height="16" fill="#2f9e59" />
+            <polygon points="222,124 230,124 228,136 224,136" fill="#e03131" />
+            {/* Delivery box */}
+            <rect x="164" y="152" width="14" height="12" fill="#8c5a2b" />
+            <line x1="171" y1="152" x2="171" y2="164" stroke="#5c3a21" strokeWidth="1.5" />
+            {/* Stone porch */}
+            <rect x="0" y="164" width="240" height="56" fill="#5b546b" />
+            <g stroke="#443e52" strokeWidth="1.5">
+              <line x1="0" y1="182" x2="240" y2="182" />
+              <line x1="0" y1="200" x2="240" y2="200" />
+              <line x1="60" y1="164" x2="40" y2="220" />
+              <line x1="120" y1="164" x2="120" y2="220" />
+              <line x1="180" y1="164" x2="200" y2="220" />
+            </g>
+          </svg>
+
+          <div className="hc-door-box">
+            <p className="hc-door-meta">PARTY #{puzzle.number} · {puzzle.date}</p>
+            <button type="button" className="hc-come-in" onClick={() => setEntered(true)}>
+              <span className="hc-come-in__title">COME IN.</span>
+              <span className="hc-come-in__sub">
+                A nightly game. Walk through the party&apos;s five rooms and guess how the crowd answered.
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <section className="hc-what" aria-labelledby="hc-what-title">
+          <h2 id="hc-what-title" className="hc-what__title">
+            WHAT IS HEADCOUNT?
+          </h2>
+          <p>
+            Headcount is a free party game you play once a night. Tonight you walk through the party&apos;s five rooms,
+            the Kitchen, the Living Room, the Backyard, the Basement and the Rooftop, and guess how the crowd answered.
+          </p>
+          <p>
+            Nothing is right or wrong. The closer your guess, the more points: each room is worth 20, and a perfect
+            night is 100.
+          </p>
+        </section>
+
+        {helpOpen && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+            onClick={() => setHelpOpen(false)}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="How to Play Headcount"
+              className="hc-card max-h-[85vh] w-full max-w-md overflow-y-auto"
+              style={{ background: '#15122b', borderColor: '#f4ede4' }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between">
+                <h2 className="hc-logo">How to Play</h2>
+                <button type="button" onClick={() => setHelpOpen(false)} aria-label="Close help" className="hc-btn-help">
+                  ✕
+                </button>
+              </div>
+              <p className="text-xs text-[#f4ede4]/85">
+                Walk through all 5 rooms and predict how the crowd voted. Each room scores up to 20 points (100 max).
+              </p>
+              <ul className="list-disc space-y-1 pl-5 text-xs text-[#f4ede4]/75">
+                <li>Kitchen (Split): slide the percentage split between two options.</li>
+                <li>Living Room (Ranking): order options from most picked to least picked.</li>
+                <li>Backyard (Underdog): pick the least-chosen option.</li>
+                <li>Basement (Typical): estimate the crowd median.</li>
+                <li>Rooftop (Pie): split 100% across all options.</li>
+              </ul>
+            </div>
+          </div>
+        )}
+      </div>
+    )
+  }
 
   return (
     <div className="hc-board" data-testid="headcount-party">
@@ -254,47 +435,6 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
           </button>
         </div>
       </div>
-
-      {moves.length === 0 && !reveal && (
-        <div className="hc-card flex items-center gap-4">
-          <svg
-            viewBox="0 0 96 76"
-            className="h-20 w-24 shrink-0"
-            role="img"
-            aria-label="Party door illustration"
-          >
-            {/* Left warm window with guest silhouettes */}
-            <rect x="4" y="16" width="22" height="28" fill="#ffb547" stroke="#15122b" strokeWidth="2" />
-            <circle cx="11" cy="34" r="3.5" fill="#15122b" />
-            <path d="M6 44c0-4 10-4 10 0Z" fill="#15122b" />
-            <circle cx="20" cy="35" r="3" fill="#15122b" />
-            <path d="M16 44c0-3.5 8-3.5 8 0Z" fill="#15122b" />
-            {/* Right pink window with guest silhouettes */}
-            <rect x="70" y="16" width="22" height="28" fill="#ff4f8b" stroke="#15122b" strokeWidth="2" />
-            <circle cx="77" cy="35" r="3" fill="#15122b" />
-            <path d="M73 44c0-3.5 8-3.5 8 0Z" fill="#15122b" />
-            <circle cx="85" cy="34" r="3.5" fill="#15122b" />
-            <path d="M80 44c0-4 10-4 10 0Z" fill="#15122b" />
-            {/* Center neon sign + double doors */}
-            <rect x="30" y="4" width="36" height="10" fill="#15122b" stroke="#ffb547" strokeWidth="1.5" />
-            <text x="48" y="11.5" textAnchor="middle" fill="#ffb547" fontSize="6" fontWeight="bold" fontFamily="monospace">
-              HEADCOUNT
-            </text>
-            <rect x="31" y="17" width="34" height="50" fill="#231a3d" stroke="#ffb547" strokeWidth="1.5" />
-            <line x1="48" y1="17" x2="48" y2="67" stroke="#15122b" strokeWidth="2" />
-            <rect x="44" y="38" width="2.5" height="8" fill="#ffb547" />
-            <rect x="49.5" y="38" width="2.5" height="8" fill="#ffb547" />
-            {/* Threshold mat */}
-            <rect x="26" y="67" width="44" height="6" fill="#ffb547" />
-          </svg>
-          <div className="min-w-0">
-            <p className="hc-label">Party #{puzzle.number}</p>
-            <p className="mt-0.5 text-sm text-[#f4ede4]">
-              Step through all 5 rooms and predict how the crowd voted.
-            </p>
-          </div>
-        </div>
-      )}
 
       {rooms.map((room, i) => {
         const question = puzzle.questions[i]!

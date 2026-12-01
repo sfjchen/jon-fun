@@ -118,7 +118,6 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
   const [hiddenCodes, setHiddenCodes] = useState<Set<string>>(() => new Set())
   const [showResults, setShowResults] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
-  const [helpSeen, setHelpSeen] = useState(true)
   const [copiedFlash, setCopiedFlash] = useState(false)
   const [draft, setDraft] = useState('')
   const [highlight, setHighlight] = useState(0)
@@ -136,7 +135,6 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
       const checked = travleProgress(puzzle, restored)
       const isDone = typeof checked !== 'string' && (checked.solved || restored.length >= puzzle.maxGuesses)
       setShowResults(isDone)
-      setHelpSeen(Boolean(localStorage.getItem(HELP_SEEN_KEY)))
       setDraft('')
       setHighlight(0)
       setMenuOpen(false)
@@ -174,7 +172,6 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
   const share = finished ? travleShareText(puzzle, guesses, hints.count) : ''
   const emojiRow = progress.attempts.map((a) => MARK_BADGE[a.mark].icon).join('')
 
-  const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
   const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
 
   /** Records one intermediate country guess, persists progress, and logs the final score on completion. */
@@ -289,7 +286,6 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
   /** Opens the How to Play dialog and marks it seen in localStorage. */
   function openHelp() {
     setHelpOpen(true)
-    setHelpSeen(true)
     try {
       localStorage.setItem(HELP_SEEN_KEY, '1')
     } catch {
@@ -302,18 +298,6 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
   return (
     <section className="travle-board mx-auto w-full max-w-xl space-y-3" data-testid="travle-play">
       <canvas ref={confettiRef} className="pointer-events-none fixed inset-0 z-50 h-full w-full" />
-
-      <div className={`${card} flex items-center justify-between py-3 font-semibold`}>
-        <p>{finished ? 'Finished' : `Guess ${guesses.length + 1}/${puzzle.maxGuesses}`}</p>
-        <p className="text-sm text-[var(--ink-muted)]">#{puzzle.editionId}</p>
-        <p className="tabular-nums" data-testid={finished ? 'travle-result' : undefined}>
-          {finished
-            ? progress.solved
-              ? `+${progress.extra}`
-              : `X/${puzzle.maxGuesses}`
-            : `${puzzle.maxGuesses - guesses.length} left`}
-        </p>
-      </div>
 
       <div className="space-y-3">
         <div className="space-y-1 text-center">
@@ -330,36 +314,35 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-2 text-sm">
-          <span className="text-xs text-[var(--ink-muted)]">
-            {finished
-              ? progress.solved
-                ? `Shortest route: ${puzzle.minGuesses} ${puzzle.minGuesses === 1 ? 'country' : 'countries'}`
-                : `Needed ${progress.remaining} more ${progress.remaining === 1 ? 'country' : 'countries'}`
-              : `${puzzle.maxGuesses - guesses.length} guesses remaining`}
-          </span>
+        <div className="flex items-center justify-end gap-3 text-sm">
+          <button
+            type="button"
+            onClick={openHelp}
+            className="inline-flex items-center gap-1 rounded-full bg-[#7daea3] px-3 py-1 text-xs font-semibold text-[#1d2021] transition-colors hover:bg-[#8ec0b5]"
+          >
+            <span aria-hidden="true">?</span> Help
+          </button>
 
-          <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={copyShare}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#7daea3] transition-colors hover:underline"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
+            </svg>
+            Share
+          </button>
+
+          {finished && (
             <button
               type="button"
-              onClick={openHelp}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors ${
-                helpSeen ? 'text-[#7daea3] hover:underline' : 'bg-[#7daea3] text-white hover:bg-[#719d93]'
-              }`}
+              onClick={() => setShowResults((v) => !v)}
+              className="rounded-full border border-[#7daea3] px-3 py-0.5 text-xs font-semibold text-[#7daea3] transition-colors hover:bg-[#7daea3] hover:text-white"
             >
-              <span aria-hidden="true">?</span> Help
+              {showResults ? 'See map' : 'See results'}
             </button>
-
-            {finished && (
-              <button
-                type="button"
-                onClick={() => setShowResults((v) => !v)}
-                className="rounded-full border border-[#7daea3] px-3 py-0.5 text-xs font-semibold text-[#7daea3] transition-colors hover:bg-[#7daea3] hover:text-white"
-              >
-                {showResults ? 'See map' : 'See results'}
-              </button>
-            )}
-          </div>
+          )}
         </div>
 
         <div id="map-results-flip" className="travle-flip-card">
@@ -424,7 +407,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
                     copiedFlash ? 'bg-[#7daea3]/25' : 'bg-[var(--ink-paper)] hover:bg-[var(--ink-paper)]/80'
                   }`}
                 >
-                  <p className="text-xs font-semibold text-[var(--ink-muted)]">
+                  <p className="text-xs font-semibold text-[var(--ink-muted)]" data-testid="travle-result">
                     #travle #{puzzle.editionId}{' '}
                     {progress.solved
                       ? `+${progress.extra}${progress.perfect && progress.extra === 0 ? ' (Perfect)' : ''}`

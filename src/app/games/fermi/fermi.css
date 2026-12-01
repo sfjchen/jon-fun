@@ -6,10 +6,9 @@
   --fermi-paper: #e9e6de;
   --fermi-ink: #191817;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  background: var(--fermi-paper);
+  background: transparent;
   color: var(--fermi-ink);
-  border-radius: 20px;
-  padding: 14px;
+  padding: 6px 2px 20px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,6 +22,25 @@
   font-family: 'Caveat', 'Bradley Hand', 'Comic Sans MS', cursive;
   font-size: 1.25rem;
   line-height: 1.35;
+}
+
+.fermi-hero-word {
+  font-family: 'Caveat', 'Bradley Hand', 'Comic Sans MS', cursive;
+  font-size: clamp(2.85rem, 11vw, 3.75rem);
+  line-height: 0.78;
+  font-weight: 700;
+  color: #ffe566;
+  display: inline-block;
+  padding: 0 6px;
+  background: linear-gradient(180deg, transparent 58%, rgba(255, 229, 102, 0.22) 58% 92%, transparent 92%);
+}
+
+.fermi-howto-title {
+  display: inline-block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  padding: 0 6px;
+  background: linear-gradient(180deg, transparent 62%, #ffe566 62% 94%, transparent 94%);
 }
 
 @keyframes fermi-stamp-land {

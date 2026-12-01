@@ -172,7 +172,7 @@ export default function MapTapGlobe({
 
     const cx = w / 2
     const cy = h / 2
-    const r = Math.min(w, h) * 0.44 * activeZoom
+    const r = Math.min(w, h) * 0.48 * activeZoom
 
     ctx.fillStyle = '#000011'
     ctx.fillRect(0, 0, w, h)
@@ -181,15 +181,19 @@ export default function MapTapGlobe({
     ctx.save()
     ctx.beginPath()
     ctx.arc(cx, cy, r, 0, Math.PI * 2)
-    ctx.fillStyle = '#0a1f36'
+    const oceanGrad = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r)
+    oceanGrad.addColorStop(0, '#0c3063')
+    oceanGrad.addColorStop(0.7, '#061a3b')
+    oceanGrad.addColorStop(1, '#020b1f')
+    ctx.fillStyle = oceanGrad
     ctx.fill()
     ctx.lineWidth = 1.5
-    ctx.strokeStyle = 'rgba(68, 248, 251, 0.35)'
+    ctx.strokeStyle = 'rgba(68, 248, 251, 0.4)'
     ctx.stroke()
     ctx.clip()
 
     // Graticule every 30 degrees
-    ctx.strokeStyle = 'rgba(68, 248, 251, 0.08)'
+    ctx.strokeStyle = 'rgba(68, 248, 251, 0.06)'
     ctx.lineWidth = 0.75
     for (let lat = -60; lat <= 60; lat += 30) {
       ctx.beginPath()
@@ -207,9 +211,13 @@ export default function MapTapGlobe({
     }
 
     if (world?.land) {
-      ctx.fillStyle = '#1b3b55'
-      ctx.strokeStyle = 'rgba(68, 248, 251, 0.38)'
-      ctx.lineWidth = 0.75
+      const landGrad = ctx.createLinearGradient(cx, cy - r, cx, cy + r)
+      landGrad.addColorStop(0, '#3a6e29')
+      landGrad.addColorStop(0.5, '#4b7328')
+      landGrad.addColorStop(1, '#6f6b36')
+      ctx.fillStyle = landGrad
+      ctx.strokeStyle = 'rgba(0, 0, 17, 0.75)'
+      ctx.lineWidth = 0.8
       ctx.beginPath()
       for (const poly of world.land.coordinates) {
         if (poly[0]) traceRing(ctx, poly[0], activeLat, activeLon, cx, cy, r)
@@ -219,7 +227,7 @@ export default function MapTapGlobe({
     }
 
     if (world?.lakes) {
-      ctx.fillStyle = '#0a1f36'
+      ctx.fillStyle = '#072047'
       ctx.beginPath()
       for (const poly of world.lakes.coordinates) {
         if (poly[0]) traceRing(ctx, poly[0], activeLat, activeLon, cx, cy, r)
@@ -228,7 +236,7 @@ export default function MapTapGlobe({
     }
 
     if (world?.borders) {
-      ctx.strokeStyle = 'rgba(153, 248, 251, 0.22)'
+      ctx.strokeStyle = 'rgba(0, 0, 17, 0.55)'
       ctx.lineWidth = 0.6
       ctx.beginPath()
       for (const line of world.borders.coordinates) {
@@ -301,57 +309,14 @@ export default function MapTapGlobe({
     ctx.restore()
   }, [world, activeLat, activeLon, activeZoom, pin, target])
 
-  const clampZoom = (z: number) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z))
-
   return (
-    <div className="space-y-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#44f8fb]/25 bg-[#0a1622] px-2.5 py-1.5 text-xs text-[#99f8fb]">
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            aria-label="Zoom in globe"
-            onClick={() => {
-              setPannedTarget(target)
-              setView({ lat: activeLat, lon: activeLon, zoom: clampZoom(activeZoom * 1.35) })
-            }}
-            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded border border-[#44f8fb]/35 font-bold hover:bg-[#44f8fb]/15"
-          >
-            +
-          </button>
-          <button
-            type="button"
-            aria-label="Zoom out globe"
-            onClick={() => {
-              setPannedTarget(target)
-              setView({ lat: activeLat, lon: activeLon, zoom: clampZoom(activeZoom / 1.35) })
-            }}
-            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded border border-[#44f8fb]/35 font-bold hover:bg-[#44f8fb]/15"
-          >
-            −
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setPannedTarget(target)
-              setView({ lat: 20, lon: 0, zoom: 1 })
-            }}
-            className="cursor-pointer rounded border border-[#44f8fb]/35 px-2 py-1 font-medium hover:bg-[#44f8fb]/15"
-          >
-            Reset
-          </button>
-        </div>
-        <span className="font-mono text-[11px] text-[#99f8fb]/80">
-          {activeZoom.toFixed(1)}× · drag to spin · tap to pin
-        </span>
-      </div>
-
-      <div className="anthro-map relative h-[300px] overflow-hidden rounded-lg border border-[#44f8fb]/40 bg-[#000011] sm:h-[400px]">
-        <canvas
-          ref={canvasRef}
-          role="application"
-          aria-label="Interactive 3D globe. Drag to rotate, scroll to zoom, click to place a pin."
-          className="block h-full w-full cursor-crosshair touch-none select-none"
-          onPointerDown={(e) => {
+    <div className="anthro-map relative h-[500px] w-full overflow-hidden bg-[#000011] sm:h-[600px]">
+      <canvas
+        ref={canvasRef}
+        role="application"
+        aria-label="Interactive 3D globe. Drag to rotate, scroll to zoom, click to place a pin."
+        className="block h-full w-full cursor-crosshair touch-none select-none"
+        onPointerDown={(e) => {
             dragRef.current = {
               id: e.pointerId,
               startX: e.clientX,
@@ -390,7 +355,7 @@ export default function MapTapGlobe({
             const rect = e.currentTarget.getBoundingClientRect()
             const x = e.clientX - rect.left
             const y = e.clientY - rect.top
-            const r = Math.min(rect.width, rect.height) * 0.44 * activeZoom
+            const r = Math.min(rect.width, rect.height) * 0.48 * activeZoom
             const hit = invertOrtho(x, y, activeLat, activeLon, rect.width / 2, rect.height / 2, r)
             if (hit) onChange(hit)
           }}
@@ -398,6 +363,7 @@ export default function MapTapGlobe({
             e.preventDefault()
             setPannedTarget(target)
             const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15
+            const clampZoom = (z: number) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z))
             setView({ lat: activeLat, lon: activeLon, zoom: clampZoom(activeZoom * factor) })
           }}
         />
@@ -407,6 +373,5 @@ export default function MapTapGlobe({
           </p>
         )}
       </div>
-    </div>
   )
 }

@@ -47,17 +47,6 @@ function extraField(city: Record<string, unknown> | null, key: string): string {
   return typeof value === 'string' ? value : ''
 }
 
-/** Formats an optional population number to 2 significant digits, matching maptap.gg's `formatPopulation`. */
-function formatPopulation(city: Record<string, unknown> | null): string | null {
-  const pop = city?.population
-  if (typeof pop !== 'number' || !Number.isFinite(pop) || pop <= 0) return null
-  const mag = Math.max(1, Math.pow(10, Math.floor(Math.log10(pop)) - 1))
-  const rounded = Math.round(pop / mag) * mag
-  if (rounded >= 1_000_000) return `${Number((rounded / 1_000_000).toFixed(1))}M`
-  if (rounded >= 1_000) return `${Math.round(rounded / 1_000)}k`
-  return rounded.toLocaleString('en-US')
-}
-
 /** Interpolates maptap.gg's score color ramp: red (0) -> yellow (70) -> lime green (100). */
 function scoreColor(score: number): string {
   const clamped = Math.max(0, Math.min(100, score))
@@ -77,11 +66,24 @@ function roundMark(score: number): string {
   return '🟥'
 }
 
+/** Formats YYYY-MM-DD as "Dec 1, 2026" matching maptap.gg. */
+function formatMapTapDate(date: string): string {
+  const [y, m, d] = date.split('-').map(Number)
+  if (!y || !m || !d) return date
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(y, m - 1, d)))
+}
+
 /** Plays a five-round MapTap sheet and syncs the finished score. */
 export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle; dailyDay: string }) {
   const key = maptapRunKey(dailyDay)
   const [moves, setMoves] = useState<MapTapGuess[] | null>(null)
   const [draftPin, setDraftPin] = useState<MapTapGuess | null>(null)
+  const [welcomeDismissed, setWelcomeDismissed] = useState(false)
   const [revealRound, setRevealRound] = useState<number | null>(null)
   const [helpOpen, setHelpOpen] = useState(false)
   const [copiedFlash, setCopiedFlash] = useState(false)
@@ -194,116 +196,89 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
   const triviaNote = extraField(city, 'orangeText')
   const triviaTitle = extraField(city, 'title')
   const countryFlag = extraField(city, 'countryFlag')
-  const population = formatPopulation(city)
 
   return (
-    <section className="maptap-board mx-auto w-full max-w-xl space-y-3" data-testid="maptap-play">
-      <div className="flex items-center justify-between rounded-md bg-[#44f8fb] px-3 py-1.5 text-xs font-bold text-[#000011] sm:text-sm">
-        <span>{playing ? `Round ${activeIndex + 1}/${MAPTAP_ROUNDS}` : 'Finished'}</span>
-        <span>MapTap #{puzzle.editionId}</span>
+    <section className="maptap-board mx-auto w-full max-w-2xl space-y-2" data-testid="maptap-play">
+      <div className="flex items-center justify-between bg-[#44f8fb] px-3 py-1.5 text-xs font-bold text-[#000011] sm:text-sm">
         <button
           type="button"
           onClick={() => setHelpOpen(true)}
           aria-label="How to play MapTap"
-          className="flex h-6 w-6 items-center justify-center rounded-full border border-[#000011]/40 text-xs font-extrabold text-[#000011] hover:bg-[#000011]/10"
+          className="inline-flex items-center gap-1.5 font-bold text-[#000011] hover:opacity-75"
         >
-          ?
+          <span aria-hidden="true">≡</span>
+          <span>Menu</span>
         </button>
-      </div>
-
-      <div className="flex items-center justify-between gap-2">
-        <div className="inline-flex flex-col items-center border border-[#44f8fb] bg-[#000011] px-2.5 py-1 leading-none">
-          <span className="text-[10px] font-bold tracking-widest text-[#44f8fb] uppercase">Score</span>
-          <p
-            className={`maptap-score text-xl font-extrabold tabular-nums ${
-              !playing && totalScore >= 900 ? 'text-amber-300' : 'text-white'
-            }`}
-            data-testid={playing ? undefined : 'maptap-result'}
-          >
-            {playing ? String(totalScore).padStart(3, '0') : `${totalScore}/${MAPTAP_MAX}`}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-1" aria-hidden="true">
-          {MAPTAP_WEIGHTS.map((w, i) => {
-            const done = roundResults[i]
-            const active = playing && i === activeIndex
-            return (
-              <span
-                key={i}
-                className={`inline-flex h-6 min-w-6 items-center justify-center rounded px-1 text-[11px] font-bold ${
-                  done
-                    ? 'bg-[#44f8fb]/15 text-[#44f8fb]'
-                    : active
-                      ? 'border border-[#44f8fb] text-[#44f8fb]'
-                      : 'bg-white/5 text-[#99f8fb]/50'
-                }`}
-              >
-                {done ? roundMark(done.score) : `${w}×`}
-              </span>
-            )
-          })}
-        </div>
+        <span>MapTap #{puzzle.editionId}</span>
+        <span>{formatMapTapDate(puzzle.date)}</span>
       </div>
 
       {playing && city && (
-        <div className={`${panel} space-y-3`}>
-          <div className="space-y-1 text-center">
-            <div className="flex items-center justify-center gap-2 text-xs font-semibold tracking-wide text-[#99f8fb] uppercase">
-              <span>{revealed ? 'Location revealed' : 'Tap on the map'}</span>
-              {MAPTAP_WEIGHTS[activeIndex]! > 1 && (
-                <span className="rounded-full bg-[#ff8c00]/20 px-2 py-0.5 text-[11px] font-bold text-[#ffb86c]">
-                  {MAPTAP_WEIGHTS[activeIndex]}× points
-                </span>
-              )}
+        <div className="relative">
+          <div className="pointer-events-none absolute top-2 left-2 z-10 flex items-start justify-between gap-2 right-2">
+            <div className="inline-flex flex-col items-center border border-[#44f8fb] bg-[#000011]/90 px-2.5 py-1 leading-none">
+              <span className="text-[10px] font-bold tracking-widest text-[#44f8fb] uppercase">Score</span>
+              <p className="maptap-score text-2xl font-extrabold text-white tabular-nums">
+                {String(totalScore).padStart(3, '0')}
+              </p>
             </div>
 
-            <h2 className="text-lg font-bold text-white sm:text-xl">
-              {countryFlag ? `${countryFlag} ` : ''}
-              {city.name}
-            </h2>
-
-            {revealed && revealedResult && (
-              <div className="space-y-0.5 font-mono text-sm">
-                <p className="font-bold tabular-nums" style={{ color: scoreColor(revealedResult.score) }}>
-                  {roundMark(revealedResult.score)} {revealedResult.distanceKm.toLocaleString('en-US')} km away · +
-                  {revealedResult.score * MAPTAP_WEIGHTS[revealRound]!} pts
-                  {MAPTAP_WEIGHTS[revealRound]! > 1 && ` (${revealedResult.score} × ${MAPTAP_WEIGHTS[revealRound]})`}
+            <div className="rounded-lg border border-[#44f8fb]/50 bg-[#000011]/90 px-3 py-1.5 text-right shadow-md">
+              <p className="text-sm font-bold text-white sm:text-base">
+                {countryFlag ? `${countryFlag} ` : ''}
+                {city.name}
+              </p>
+              {revealed && revealedResult && (
+                <p className="font-mono text-xs font-bold tabular-nums" style={{ color: scoreColor(revealedResult.score) }}>
+                  {roundMark(revealedResult.score)} {revealedResult.distanceKm.toLocaleString('en-US')} km · +
+                  {revealedResult.score * MAPTAP_WEIGHTS[revealRound]!}
                 </p>
-                {revealedResult.floor > 0 && (
-                  <p className="text-xs font-bold text-[#7CFC00]">
-                    {revealedResult.floor >= 25
-                      ? `Right country! (min floor ${revealedResult.floor})`
-                      : `Right continent! (min floor ${revealedResult.floor})`}
-                  </p>
-                )}
-                {population && <p className="text-xs text-[#99f8fb]/80">Pop. ~{population}</p>}
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
-          <MapTapGlobe
-            pin={activePin ? { lat: activePin.lat, lon: activePin.lng } : null}
-            onChange={(pin) => {
-              if (!revealed) setDraftPin({ lat: pin.lat, lng: pin.lon })
+          <div
+            onPointerDown={() => {
+              if (!welcomeDismissed) setWelcomeDismissed(true)
             }}
-            target={revealed ? { lat: city.lat, lon: city.lng } : undefined}
-          />
+          >
+            <MapTapGlobe
+              pin={activePin ? { lat: activePin.lat, lon: activePin.lng } : null}
+              onChange={(pin) => {
+                if (!revealed) setDraftPin({ lat: pin.lat, lng: pin.lon })
+              }}
+              target={revealed ? { lat: city.lat, lon: city.lng } : undefined}
+            />
+          </div>
 
-          {!revealed ? (
-            <div className="flex justify-center pt-1">
+          {!revealed && moves.length === 0 && !draftPin && !welcomeDismissed && (
+            <button
+              type="button"
+              onClick={() => setWelcomeDismissed(true)}
+              className="maptap-welcome absolute top-1/2 left-1/2 z-10 w-60 -translate-x-1/2 -translate-y-1/2 px-5 py-4 text-center text-sm leading-relaxed font-bold"
+            >
+              Welcome to MapTap!
+              <br />
+              Try rotating the globe!
+            </button>
+          )}
+
+          {!revealed && draftPin && (
+            <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center">
               <button
                 type="button"
-                disabled={!draftPin || busy}
+                disabled={busy}
                 onClick={confirmTap}
                 data-hotkey="Enter"
                 className={cta}
               >
-                {busy ? 'Scoring…' : draftPin ? 'Confirm tap' : 'Tap map to place pin'}
+                {busy ? 'Scoring…' : 'Confirm tap'}
               </button>
             </div>
-          ) : (
-            <div className="space-y-3 pt-1">
+          )}
+
+          {revealed && (
+            <div className="space-y-3 pt-2">
               {(triviaTitle || triviaNote || (triviaPicture && failedImage !== triviaPicture)) && (
                 <div className="space-y-2 rounded-lg border border-[#44f8fb]/30 bg-[#0f1923]/80 p-3 text-sm">
                   {triviaTitle && <p className="font-semibold text-[#44f8fb]">{triviaTitle}</p>}
@@ -343,8 +318,11 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
           <p className="text-xs font-semibold tracking-wide text-[#99f8fb] uppercase">
             MapTap #{puzzle.editionId} · {puzzle.date}
           </p>
-          <h2 className={`text-3xl font-bold tabular-nums ${totalScore >= 900 ? 'text-amber-300' : 'text-[#44f8fb]'}`}>
-            {totalScore} / {MAPTAP_MAX}
+          <h2
+            className={`text-3xl font-bold tabular-nums ${totalScore >= 900 ? 'text-amber-300' : 'text-[#44f8fb]'}`}
+            data-testid="maptap-result"
+          >
+            {totalScore}/{MAPTAP_MAX}
           </h2>
           <button
             type="button"

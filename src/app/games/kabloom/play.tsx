@@ -81,6 +81,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
   const [hint, setHint] = useState<{ text: string; label: string } | null>(null)
   const [shakeCount, setShakeCount] = useState(0)
   const [helpOpen, setHelpOpen] = useState(false)
+  const [muted, setMuted] = useState(false)
   const [copiedFlash, setCopiedFlash] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const round = run.moves.length
@@ -157,17 +158,62 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
   return (
     <section className={`kb-board kb-board--${mood.sky}`} data-testid="kabloom-play">
       <div className="kb-topbar">
-        <span className="kb-stage__cat">{puzzle.category}</span>
-        <span className="kb-stage__cleared" data-testid={run.over ? 'kabloom-result' : undefined}>
-          {cleared}/{KABLOOM_ROUNDS} cleared
-        </span>
         <button
           type="button"
           onClick={() => setHelpOpen(true)}
           aria-label="How to play Kabloom"
-          className="kb-help-btn"
+          className="kb-sign-btn"
         >
-          ?
+          <svg width="20" height="16" viewBox="0 0 20 16" shapeRendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="2" width="16" height="3" fill="#1e1428" />
+            <rect x="2" y="7" width="16" height="3" fill="#1e1428" />
+            <rect x="2" y="12" width="16" height="3" fill="#1e1428" />
+          </svg>
+        </button>
+        <span className="kb-logo" aria-label="Kabloom">
+          <svg width="164" height="28" viewBox="0 0 82 14" shapeRendering="crispEdges" aria-hidden="true">
+            {/* Pixel KABLOOM wordmark */}
+            <g fill="#1e1428">
+              <rect x="0" y="0" width="82" height="14" rx="0" opacity="0" />
+            </g>
+            {/* K */}
+            <path d="M2 1h3v12H2zM5 6h2v2H5zM7 4h2v2H7zM9 1h3v3H9zM7 8h2v2H7zM9 10h3v3H9z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
+            <path d="M2 1h3v4H2zM9 1h3v3H9z" fill="#ff7a2f" />
+            {/* A */}
+            <path d="M15 1h6v2h-6zM14 3h3v10h-3zM19 3h3v10h-3zM17 7h2v2h-2z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
+            <path d="M15 1h6v2h-6zM14 3h3v2h-3zM19 3h3v2h-3z" fill="#ff7a2f" />
+            {/* B */}
+            <path d="M25 1h6v2h-6zM25 1h3v12h-3zM28 6h3v2h-3zM28 11h3v2h-3zM30 3h2v3h-2zM30 8h2v3h-2z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
+            <path d="M25 1h6v2h-6zM25 3h3v2h-3zM30 3h2v2h-2z" fill="#ff7a2f" />
+            {/* L */}
+            <path d="M35 1h3v12h-3zM38 11h5v2h-5z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
+            <path d="M35 1h3v4h-3z" fill="#ff7a2f" />
+            {/* O */}
+            <path d="M46 1h6v2h-6zM45 3h3v8h-3zM50 3h3v8h-3zM46 11h6v2h-6z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
+            <path d="M46 1h6v2h-6zM45 3h3v2h-3zM50 3h3v2h-3z" fill="#ff7a2f" />
+            {/* O */}
+            <path d="M56 1h6v2h-6zM55 3h3v8h-3zM60 3h3v8h-3zM56 11h6v2h-6z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
+            <path d="M56 1h6v2h-6zM55 3h3v2h-3zM60 3h3v2h-3z" fill="#ff7a2f" />
+            {/* M */}
+            <path d="M65 1h3v12h-3zM68 3h2v3h-2zM70 5h2v3h-2zM72 3h2v3h-2zM74 1h3v12h-3z" fill="#fff4e0" stroke="#1e1428" strokeWidth="0.6" />
+            <path d="M65 1h3v4h-3zM68 3h2v2h-2zM72 3h2v2h-2zM74 1h3v4h-3z" fill="#ff7a2f" />
+          </svg>
+        </span>
+        <button
+          type="button"
+          onClick={() => setMuted((m) => !m)}
+          aria-label={muted ? 'Unmute sound' : 'Mute sound'}
+          aria-pressed={muted}
+          className="kb-sign-btn"
+        >
+          <svg width="20" height="18" viewBox="0 0 20 18" shapeRendering="crispEdges" aria-hidden="true">
+            <path d="M3 6h4l5-4v14l-5-4H3z" fill="#1e1428" />
+            {muted ? (
+              <path d="M14 6l4 6M18 6l-4 6" stroke="#1e1428" strokeWidth="2.2" />
+            ) : (
+              <path d="M14 5c2 2 2 6 0 8M16.5 3c3 3.5 3 8.5 0 12" fill="none" stroke="#1e1428" strokeWidth="2" />
+            )}
+          </svg>
         </button>
       </div>
 
@@ -196,63 +242,117 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
 
       <div className={`kb-scene${mood.quake >= 2 ? ` kb-stage--quake-${mood.quake}` : ''}`}>
         <svg
-          viewBox="0 0 160 110"
+          viewBox="0 0 240 165"
           className="kb-volcano-svg"
-          style={{ width: '11rem', height: '7.5rem' }}
+          style={{ width: '100%', height: 'auto', maxWidth: '24rem' }}
+          shapeRendering="crispEdges"
           role="img"
           aria-label={`${cleared} of ${KABLOOM_ROUNDS} rounds climbed`}
         >
-          {/* Island base */}
-          <path d="M6 98 Q80 88 154 98 L154 106 L6 106 Z" fill="#3a8c4a" stroke="#1e1428" strokeWidth="2.5" />
+          {/* Night sky stars */}
+          <g fill="#fff4e0">
+            <rect x="24" y="18" width="2" height="2" opacity="0.8" />
+            <rect x="64" y="12" width="2" height="2" opacity="0.6" />
+            <rect x="108" y="8" width="2" height="2" opacity="0.9" />
+            <rect x="156" y="16" width="2" height="2" opacity="0.7" />
+            <rect x="196" y="10" width="2" height="2" opacity="0.85" />
+            <rect x="218" y="32" width="2" height="2" opacity="0.6" />
+            <rect x="14" y="54" width="2" height="2" opacity="0.5" />
+            <rect x="184" y="48" width="2" height="2" opacity="0.7" />
+          </g>
+          {/* Crescent moon */}
+          <path d="M36 44a10 10 0 1 0 10 12 8 8 0 1 1-10-12z" fill="#ffe699" />
+          {/* Pixel clouds */}
+          <g fill="#3a2850" opacity="0.75">
+            <rect x="52" y="38" width="20" height="4" />
+            <rect x="56" y="35" width="12" height="3" />
+            <rect x="168" y="56" width="24" height="4" />
+            <rect x="174" y="53" width="12" height="3" />
+          </g>
+          {/* Sleeping Zzz */}
           {run.start === null && !run.over && (
             <g fill="#fff4e0" fontFamily="monospace" fontSize="9" fontWeight="bold">
-              <text x="96" y="18">Z</text>
-              <text x="104" y="11" fontSize="7">z</text>
+              <text x="142" y="36">Z</text>
+              <text x="152" y="26" fontSize="7">z</text>
             </g>
           )}
+          {/* Eruption */}
           {run.over && cleared < KABLOOM_ROUNDS && (
             <g className="kabloom-erupt" fill="#ff7a2f">
-              <circle cx="72" cy="12" r="8" />
-              <circle cx="84" cy="8" r="7" />
-              <circle cx="92" cy="15" r="6" />
+              <rect x="108" y="22" width="14" height="14" />
+              <rect x="118" y="14" width="14" height="14" fill="#ffc94d" />
+              <rect x="128" y="24" width="12" height="12" />
             </g>
           )}
-          <path d="M24 96 64 20h32l40 76Z" fill="#5e4959" stroke="#1e1428" strokeWidth="3" strokeLinejoin="round" />
-          <path d="M65 22h30l7 11-9-3-6 5-6-5-7 4-6-3-8 3Z" fill="#ff7a2f" />
-          {mood.sky === 'angry' && (
+          {/* Volcano cone */}
+          <path d="M62 134 98 46h44l36 88Z" fill="#6b5566" stroke="#1e1428" strokeWidth="3" strokeLinejoin="round" />
+          {/* Glowing lava streams down slopes */}
+          <path d="M98 48h8l-6 18 4 16-8 24-6 26h-6l6-28 8-22-4-16Z" fill="#ff7a2f" />
+          <path d="M134 48h8l4 18-6 16 8 24 6 26h-6l-6-28-8-22 6-16Z" fill="#ff7a2f" />
+          <path d="M100 48h4l-5 16 3 16-7 22h-3l6-22-3-16Z" fill="#ffc94d" />
+          <path d="M136 48h4l3 16-5 16 7 22h-3l-6-22 5-16Z" fill="#ffc94d" />
+          {/* Volcano face: sleeping vs angry */}
+          {run.start === null && !run.over ? (
             <g fill="#1e1428">
-              <rect x="72" y="40" width="5" height="3" />
-              <rect x="84" y="40" width="5" height="3" />
-              <rect x="75" y="47" width="10" height="3" />
+              <rect x="108" y="68" width="7" height="2" />
+              <rect x="125" y="68" width="7" height="2" />
+              <rect x="117" y="76" width="6" height="2" />
             </g>
-          )}
+          ) : mood.sky === 'angry' ? (
+            <g fill="#1e1428">
+              <rect x="108" y="66" width="6" height="4" />
+              <rect x="126" y="66" width="6" height="4" />
+              <rect x="114" y="76" width="12" height="4" />
+            </g>
+          ) : null}
+          {/* Climb ledges */}
           {puzzle.rounds.map((_, i) => (
             <line
               key={i}
-              x1={62 - (6 - i) * 5}
-              x2={98 + (6 - i) * 5}
-              y1={86 - i * 10}
-              y2={86 - i * 10}
-              stroke={i < cleared ? '#ff7a2f' : '#cbb8cf44'}
-              strokeWidth="2.6"
+              x1={96 - (6 - i) * 5}
+              x2={144 + (6 - i) * 5}
+              y1={124 - i * 11}
+              y2={124 - i * 11}
+              stroke={i < cleared ? '#ff7a2f' : '#cbb8cf55'}
+              strokeWidth="2.5"
             />
           ))}
-          {cleared === KABLOOM_ROUNDS && <path d="M80 20V5l11 4-11 4" fill="#ffc94d" stroke="#fff4e0" strokeWidth="1.2" />}
+          {cleared === KABLOOM_ROUNDS && <path d="M120 46V30l12 4-12 4" fill="#ffc94d" stroke="#fff4e0" strokeWidth="1.2" />}
           <circle
             className="kabloom-climber"
-            cx="80"
+            cx="120"
             cy="0"
             r="4.5"
             fill="#fff4e0"
             stroke="#ff7a2f"
             strokeWidth="2"
-            style={{ transform: `translateY(${cleared ? 86 - (cleared - 1) * 10 - 5 : 94}px)` }}
+            style={{ transform: `translateY(${cleared ? 124 - (cleared - 1) * 11 - 5 : 131}px)` }}
           />
+          {/* Green ground & pixel village */}
+          <rect x="0" y="132" width="240" height="22" fill="#469652" />
+          <rect x="0" y="132" width="240" height="3" fill="#63b568" />
+          <rect x="0" y="154" width="240" height="11" fill="#284b70" />
+          {/* Left cottages */}
+          <rect x="18" y="128" width="16" height="14" fill="#f2e2c4" stroke="#1e1428" strokeWidth="1.5" />
+          <path d="M16 128l10-8 10 8z" fill="#c44536" stroke="#1e1428" strokeWidth="1.5" />
+          <rect x="24" y="135" width="4" height="7" fill="#6e472b" />
+          <rect x="48" y="131" width="14" height="12" fill="#f2e2c4" stroke="#1e1428" strokeWidth="1.5" />
+          <path d="M46 131l9-7 9 7z" fill="#3a86a8" stroke="#1e1428" strokeWidth="1.5" />
+          <rect x="53" y="137" width="4" height="6" fill="#ffc94d" />
+          {/* Right cottages */}
+          <rect x="176" y="130" width="14" height="12" fill="#f2e2c4" stroke="#1e1428" strokeWidth="1.5" />
+          <path d="M174 130l9-7 9 7z" fill="#3a86a8" stroke="#1e1428" strokeWidth="1.5" />
+          <rect x="181" y="136" width="4" height="6" fill="#ffc94d" />
+          <rect x="204" y="128" width="18" height="14" fill="#f2e2c4" stroke="#1e1428" strokeWidth="1.5" />
+          <path d="M202 128l11-8 11 8z" fill="#c44536" stroke="#1e1428" strokeWidth="1.5" />
+          <rect x="211" y="135" width="4" height="7" fill="#6e472b" />
         </svg>
         {run.start === null && !run.over && (
           <div className="kb-banners">
             <span className="kb-banner-red">EVERY ANSWER ONLY ONCE</span>
-            <span className="kb-banner-gold">TODAY&apos;S THEME {puzzle.category}</span>
+            <span className="kb-banner-gold">
+              <span className="kb-banner-gold__eyebrow">TODAY&apos;S THEME</span> {puzzle.category}
+            </span>
           </div>
         )}
         {clock && readSec > 0 && !run.over && (
@@ -264,7 +364,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
 
       {run.start === null && !run.over && (
         <button
-          className="kb-btn kb-btn-lava w-full"
+          className="kb-wake-btn"
           aria-label="Start the climb"
           data-hotkey="Enter Space"
           onClick={() => save({ moves: [], start: Date.now(), over: false })}
@@ -354,8 +454,8 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
       {run.over && (
         <div className="kb-card text-center">
           <h2 className="kb-end-title kabloom-erupt">{cleared === KABLOOM_ROUNDS ? 'Summit!' : 'Kabloom!'}</h2>
-          <p className="text-lg font-bold tabular-nums">
-            {cleared} of {KABLOOM_ROUNDS} rounds
+          <p className="text-lg font-bold tabular-nums" data-testid="kabloom-result">
+            {cleared}/{KABLOOM_ROUNDS} cleared
           </p>
           <button
             type="button"
