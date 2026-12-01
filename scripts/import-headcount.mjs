@@ -6,7 +6,7 @@ import { parse } from 'node-html-parser'
 import { siteDay, validDay } from '../src/lib/daily.ts'
 import { headcountEdition } from '../src/lib/headcount.ts'
 import { validatePublisherEdition } from '../src/lib/publisher-editions/formats.ts'
-import { savePublisherEdition } from '../src/lib/publisher-editions/local.ts'
+import { readPublisherEdition, savePublisherEdition } from '../src/lib/publisher-editions/local.ts'
 
 const MONTHS = {
   Jan: '01',
@@ -93,6 +93,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     seen.add(href)
     const { editionId, date } = info
     if (date > siteDay() || (requested !== 'archive' && requested !== date)) continue
+    // A party the daily capture already archived keeps that copy: players scored on it, and its archive page has
+    // another source URL and later crowd counts, which the archive refuses as a different edition.
+    if (requested === 'archive' && (await readPublisherEdition('headcount', date).then(() => true, () => false))) {
+      count++
+      continue
+    }
     const sourceUrl = base + href
     const response = await fetch(sourceUrl, { signal: AbortSignal.timeout(15000) })
     if (!response.ok) throw new Error('Headcount returned HTTP ' + response.status)
