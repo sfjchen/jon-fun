@@ -1,0 +1,7301 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 37,
+  "sourceDate": "2026-12-01",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Celebrities",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a singer who has been in a girl group or a boy band.",
+        "accepted": [
+          "person:Q36153",
+          "person:Q184249",
+          "person:xc-michelle-williams-singer",
+          "person:Q18810940",
+          "person:xp-normani",
+          "person:Q36290",
+          "person:Q19845",
+          "person:Q19810",
+          "person:Q236005",
+          "person:Q151830",
+          "person:Q219878",
+          "person:Q167696",
+          "person:Q212772",
+          "person:xp-nadine-coyle",
+          "person:xp-sarah-harding",
+          "person:xp-kimberley-walsh",
+          "person:xp-nicola-roberts",
+          "person:Q19750540",
+          "person:xc-perrie-edwards",
+          "person:Q19750811",
+          "person:Q25939080",
+          "person:Q26707663",
+          "person:Q26262599",
+          "person:Q27655344",
+          "person:Q27655361",
+          "person:xp-ally-brooke",
+          "person:xp-lauren-jauregui",
+          "person:xp-dinah-jane",
+          "person:xp-mutya-buena",
+          "person:xp-keisha-buchanan",
+          "person:xp-siobhan-donaghy",
+          "person:xp-tionne-watkins",
+          "person:xp-rozonda-thomas",
+          "person:xc-lisa-lopes",
+          "person:Q180004",
+          "person:xc-patti-labelle",
+          "person:Q25652",
+          "person:xp-ronnie-spector",
+          "person:xp-darlene-love",
+          "person:Q233959",
+          "person:xp-tinashe",
+          "person:Q203223",
+          "person:xp-halle-bailey",
+          "person:xp-chloe-bailey",
+          "person:Q22804243",
+          "person:Q20688219",
+          "person:Q233371",
+          "person:Q19603912",
+          "person:xp-jeon-somi",
+          "person:xp-wendy",
+          "person:xp-irene",
+          "person:xp-kandi-burruss",
+          "person:xp-tamar-braxton",
+          "person:Q160009",
+          "person:Q36844",
+          "person:xp-kerry-katona",
+          "person:xp-natasha-hamilton",
+          "person:xp-siobhan-fahey",
+          "person:Q19182",
+          "person:xc-letoya-luckett",
+          "person:xp-aubrey-o-day",
+          "person:xp-dawn-richard",
+          "person:xc-adrienne-bailon",
+          "person:xp-naturi-naughton",
+          "person:xp-kiely-williams",
+          "person:xp-mary-wilson",
+          "person:xp-florence-ballard",
+          "person:xp-cindy-birdsong",
+          "person:xp-bonnie-pointer",
+          "person:xp-anita-pointer",
+          "person:xp-ruth-pointer",
+          "person:xp-june-pointer",
+          "person:xp-cindy-herron",
+          "person:xp-dawn-robinson",
+          "person:xp-terry-ellis",
+          "person:xp-maxine-jones",
+          "person:xp-kimberly-wyatt",
+          "person:xp-ashley-roberts",
+          "person:xp-melody-thornton",
+          "person:xp-jessica-sutta",
+          "person:xp-carmit-bachar",
+          "person:xp-rachel-stevens",
+          "person:Q234066",
+          "person:xp-sunmi",
+          "person:Q20145",
+          "person:xp-jessica-jung",
+          "person:xp-tiffany-young",
+          "person:Q466975",
+          "person:xp-momo",
+          "person:xp-sana",
+          "person:Q22774055",
+          "person:xp-solar",
+          "person:xp-miyeon",
+          "person:Q15818237",
+          "person:xp-soyeon",
+          "person:xp-karina",
+          "person:xp-winter",
+          "person:xp-minnie",
+          "person:xp-jang-won-young",
+          "person:xp-ahn-yu-jin",
+          "person:xp-danielle-marsh",
+          "person:xp-hanni",
+          "person:xp-minji",
+          "person:Q192410",
+          "person:Q34424",
+          "person:Q3626966",
+          "person:Q3624971",
+          "person:Q775231",
+          "person:Q2756349",
+          "person:Q3626950",
+          "person:Q43432",
+          "person:xc-jc-chasez",
+          "person:xc-lance-bass",
+          "person:Q201656",
+          "person:Q191088",
+          "person:Q210172",
+          "person:Q22338877",
+          "person:xc-v-singer",
+          "person:Q20947093",
+          "person:xp-rm-rapper",
+          "person:Q21075020",
+          "person:xp-jin-singer",
+          "person:Q16236223",
+          "person:Q214466",
+          "person:xp-aj-mclean",
+          "person:xp-brian-littrell",
+          "person:xp-howie-dorough",
+          "person:xp-kevin-richardson-singer",
+          "person:xp-donnie-wahlberg",
+          "person:xp-jordan-knight",
+          "person:xp-joey-mcintyre",
+          "person:michael-jackson",
+          "person:xc-jermaine-jackson",
+          "person:xc-bobby-brown",
+          "person:Q128799",
+          "person:Q47875",
+          "person:xp-gary-barlow",
+          "person:Q311467",
+          "person:xp-shane-filan",
+          "person:xp-max-george",
+          "person:xp-logan-henderson",
+          "person:xp-carlos-penavega",
+          "person:Q209186",
+          "person:xp-kendall-schmidt",
+          "person:xp-daniel-seavey",
+          "person:xp-jonah-marais",
+          "person:xp-corbyn-besson",
+          "person:xp-zach-herron",
+          "person:xp-jack-avery",
+          "person:Q482991",
+          "person:xc-g-dragon",
+          "person:xp-felix-singer",
+          "person:xp-bang-chan",
+          "person:xk7-huh-yunjin",
+          "person:xp-han-singer",
+          "person:xp-mark-lee",
+          "person:xp-taeyong",
+          "person:xp-jaehyun",
+          "person:xp-sophia-laforteza",
+          "person:xp-lara-raj",
+          "person:xp-manon-bannerman",
+          "person:xp-daniela-avanzini",
+          "person:xp-megan-skiendiel",
+          "person:xp-yoonchae",
+          "person:Q464645",
+          "person:Q483683",
+          "person:xk7-sandara-park",
+          "person:xk7-park-bom",
+          "person:xk7-minzy",
+          "person:xk7-chuu",
+          "person:xk7-gowon",
+          "person:xk7-kim-chae-won",
+          "person:xk7-jo-yu-ri",
+          "person:xk7-chungha",
+          "person:xk7-gehlee-dangca",
+          "person:Q496501",
+          "person:xk7-krystal-jung",
+          "person:xk7-hyolyn",
+          "person:Q494996",
+          "person:Q15934116",
+          "person:xk7-sakura-miyawaki",
+          "person:xk7-kazuha",
+          "person:xk7-yeji",
+          "person:xk7-jeongyeon",
+          "person:xk7-dahyun",
+          "person:xk7-haerin",
+          "person:xk7-wheein",
+          "person:xk7-moonbyul",
+          "person:Q189132",
+          "person:Q155079",
+          "person:xc-hayley-kiyoko",
+          "person:xk7-michelle-visage",
+          "person:xc-china-anne-mcclain",
+          "person:Q231106",
+          "person:xc-cherie-currie",
+          "person:xk7-lita-ford",
+          "person:xk7-louise-redknapp",
+          "person:xk7-shaznay-lewis",
+          "person:xk7-nicole-appleton",
+          "person:xk7-natalie-appleton",
+          "person:xk7-frankie-bridge",
+          "person:xk7-mollie-king",
+          "person:xk7-rochelle-humes",
+          "person:xk7-una-healy",
+          "person:xk7-susanna-hoffs",
+          "person:Q18814",
+          "person:Q121507",
+          "person:xc-joey-fatone",
+          "person:xc-raven-symone"
+        ],
+        "publisherQuestion": {
+          "text": "Name a singer who has been in a girl group or a boy band.",
+          "short": "In a girl group or boy band",
+          "seconds": 25,
+          "accept": [
+            "person:Q36153",
+            "person:Q184249",
+            "person:xc-michelle-williams-singer",
+            "person:Q18810940",
+            "person:xp-normani",
+            "person:Q36290",
+            "person:Q19845",
+            "person:Q19810",
+            "person:Q236005",
+            "person:Q151830",
+            "person:Q219878",
+            "person:Q167696",
+            "person:Q212772",
+            "person:xp-nadine-coyle",
+            "person:xp-sarah-harding",
+            "person:xp-kimberley-walsh",
+            "person:xp-nicola-roberts",
+            "person:Q19750540",
+            "person:xc-perrie-edwards",
+            "person:Q19750811",
+            "person:Q25939080",
+            "person:Q26707663",
+            "person:Q26262599",
+            "person:Q27655344",
+            "person:Q27655361",
+            "person:xp-ally-brooke",
+            "person:xp-lauren-jauregui",
+            "person:xp-dinah-jane",
+            "person:xp-mutya-buena",
+            "person:xp-keisha-buchanan",
+            "person:xp-siobhan-donaghy",
+            "person:xp-tionne-watkins",
+            "person:xp-rozonda-thomas",
+            "person:xc-lisa-lopes",
+            "person:Q180004",
+            "person:xc-patti-labelle",
+            "person:Q25652",
+            "person:xp-ronnie-spector",
+            "person:xp-darlene-love",
+            "person:Q233959",
+            "person:xp-tinashe",
+            "person:Q203223",
+            "person:xp-halle-bailey",
+            "person:xp-chloe-bailey",
+            "person:Q22804243",
+            "person:Q20688219",
+            "person:Q233371",
+            "person:Q19603912",
+            "person:xp-jeon-somi",
+            "person:xp-wendy",
+            "person:xp-irene",
+            "person:xp-kandi-burruss",
+            "person:xp-tamar-braxton",
+            "person:Q160009",
+            "person:Q36844",
+            "person:xp-kerry-katona",
+            "person:xp-natasha-hamilton",
+            "person:xp-siobhan-fahey",
+            "person:Q19182",
+            "person:xc-letoya-luckett",
+            "person:xp-aubrey-o-day",
+            "person:xp-dawn-richard",
+            "person:xc-adrienne-bailon",
+            "person:xp-naturi-naughton",
+            "person:xp-kiely-williams",
+            "person:xp-mary-wilson",
+            "person:xp-florence-ballard",
+            "person:xp-cindy-birdsong",
+            "person:xp-bonnie-pointer",
+            "person:xp-anita-pointer",
+            "person:xp-ruth-pointer",
+            "person:xp-june-pointer",
+            "person:xp-cindy-herron",
+            "person:xp-dawn-robinson",
+            "person:xp-terry-ellis",
+            "person:xp-maxine-jones",
+            "person:xp-kimberly-wyatt",
+            "person:xp-ashley-roberts",
+            "person:xp-melody-thornton",
+            "person:xp-jessica-sutta",
+            "person:xp-carmit-bachar",
+            "person:xp-rachel-stevens",
+            "person:Q234066",
+            "person:xp-sunmi",
+            "person:Q20145",
+            "person:xp-jessica-jung",
+            "person:xp-tiffany-young",
+            "person:Q466975",
+            "person:xp-momo",
+            "person:xp-sana",
+            "person:Q22774055",
+            "person:xp-solar",
+            "person:xp-miyeon",
+            "person:Q15818237",
+            "person:xp-soyeon",
+            "person:xp-karina",
+            "person:xp-winter",
+            "person:xp-minnie",
+            "person:xp-jang-won-young",
+            "person:xp-ahn-yu-jin",
+            "person:xp-danielle-marsh",
+            "person:xp-hanni",
+            "person:xp-minji",
+            "person:Q192410",
+            "person:Q34424",
+            "person:Q3626966",
+            "person:Q3624971",
+            "person:Q775231",
+            "person:Q2756349",
+            "person:Q3626950",
+            "person:Q43432",
+            "person:xc-jc-chasez",
+            "person:xc-lance-bass",
+            "person:Q201656",
+            "person:Q191088",
+            "person:Q210172",
+            "person:Q22338877",
+            "person:xc-v-singer",
+            "person:Q20947093",
+            "person:xp-rm-rapper",
+            "person:Q21075020",
+            "person:xp-jin-singer",
+            "person:Q16236223",
+            "person:Q214466",
+            "person:xp-aj-mclean",
+            "person:xp-brian-littrell",
+            "person:xp-howie-dorough",
+            "person:xp-kevin-richardson-singer",
+            "person:xp-donnie-wahlberg",
+            "person:xp-jordan-knight",
+            "person:xp-joey-mcintyre",
+            "person:michael-jackson",
+            "person:xc-jermaine-jackson",
+            "person:xc-bobby-brown",
+            "person:Q128799",
+            "person:Q47875",
+            "person:xp-gary-barlow",
+            "person:Q311467",
+            "person:xp-shane-filan",
+            "person:xp-max-george",
+            "person:xp-logan-henderson",
+            "person:xp-carlos-penavega",
+            "person:Q209186",
+            "person:xp-kendall-schmidt",
+            "person:xp-daniel-seavey",
+            "person:xp-jonah-marais",
+            "person:xp-corbyn-besson",
+            "person:xp-zach-herron",
+            "person:xp-jack-avery",
+            "person:Q482991",
+            "person:xc-g-dragon",
+            "person:xp-felix-singer",
+            "person:xp-bang-chan",
+            "person:xk7-huh-yunjin",
+            "person:xp-han-singer",
+            "person:xp-mark-lee",
+            "person:xp-taeyong",
+            "person:xp-jaehyun",
+            "person:xp-sophia-laforteza",
+            "person:xp-lara-raj",
+            "person:xp-manon-bannerman",
+            "person:xp-daniela-avanzini",
+            "person:xp-megan-skiendiel",
+            "person:xp-yoonchae",
+            "person:Q464645",
+            "person:Q483683",
+            "person:xk7-sandara-park",
+            "person:xk7-park-bom",
+            "person:xk7-minzy",
+            "person:xk7-chuu",
+            "person:xk7-gowon",
+            "person:xk7-kim-chae-won",
+            "person:xk7-jo-yu-ri",
+            "person:xk7-chungha",
+            "person:xk7-gehlee-dangca",
+            "person:Q496501",
+            "person:xk7-krystal-jung",
+            "person:xk7-hyolyn",
+            "person:Q494996",
+            "person:Q15934116",
+            "person:xk7-sakura-miyawaki",
+            "person:xk7-kazuha",
+            "person:xk7-yeji",
+            "person:xk7-jeongyeon",
+            "person:xk7-dahyun",
+            "person:xk7-haerin",
+            "person:xk7-wheein",
+            "person:xk7-moonbyul",
+            "person:Q189132",
+            "person:Q155079",
+            "person:xc-hayley-kiyoko",
+            "person:xk7-michelle-visage",
+            "person:xc-china-anne-mcclain",
+            "person:Q231106",
+            "person:xc-cherie-currie",
+            "person:xk7-lita-ford",
+            "person:xk7-louise-redknapp",
+            "person:xk7-shaznay-lewis",
+            "person:xk7-nicole-appleton",
+            "person:xk7-natalie-appleton",
+            "person:xk7-frankie-bridge",
+            "person:xk7-mollie-king",
+            "person:xk7-rochelle-humes",
+            "person:xk7-una-healy",
+            "person:xk7-susanna-hoffs"
+          ],
+          "obvious": [
+            "person:Q36153"
+          ],
+          "top": [
+            "Beyoncé",
+            "Kelly Rowland",
+            "Michelle Williams",
+            "Camila Cabello",
+            "Normani",
+            "Diana Ross",
+            "Geri Halliwell",
+            "Victoria Beckham"
+          ],
+          "obviousName": "Beyoncé",
+          "says": {
+            "person:Q26876": "She started out alone, with a guitar.",
+            "person:Q151892": "She started on Broadway, not in a group.",
+            "person:Q83287": "She started on Disney, not in a group.",
+            "person:Q1744": "She started out in rock bands, not a pop group.",
+            "person:Q483379": "No Doubt is a band, not a girl group.",
+            "person:Q40715": "She started as a dancer, not in a group."
+          },
+          "hint": "Think of One Direction, Blackpink or Destiny's Child."
+        }
+      },
+      {
+        "prompt": "Name a star of The Wolf of Wall Street.",
+        "accepted": [
+          "person:Q38111",
+          "person:Q313388",
+          "person:Q1924847",
+          "person:Q188955",
+          "person:xp-kyle-chandler",
+          "person:Q287607",
+          "person:Q362616",
+          "person:Q189422",
+          "person:Q295964",
+          "person:xp-joanna-lumley",
+          "person:Q5186320",
+          "person:xp-christine-ebersole",
+          "person:xp-shea-whigham",
+          "person:xp-kenneth-choi",
+          "person:xp-p-j-byrne",
+          "person:xp-ethan-suplee",
+          "person:xp-henry-zebrowski",
+          "person:xp-bo-dietl",
+          "person:xp-jordan-belfort",
+          "person:Q259913",
+          "person:xp-fran-lebowitz",
+          "person:xp-thomas-middleditch",
+          "person:xp-aya-cash",
+          "person:xp-edward-herrmann"
+        ],
+        "publisherQuestion": {
+          "text": "Name a star of The Wolf of Wall Street.",
+          "short": "In The Wolf of Wall Street",
+          "seconds": 25,
+          "accept": [
+            "person:Q38111",
+            "person:Q313388",
+            "person:Q1924847",
+            "person:Q188955",
+            "person:xp-kyle-chandler",
+            "person:Q287607",
+            "person:Q362616",
+            "person:Q189422",
+            "person:Q295964",
+            "person:xp-joanna-lumley",
+            "person:Q5186320",
+            "person:xp-christine-ebersole",
+            "person:xp-shea-whigham",
+            "person:xp-kenneth-choi",
+            "person:xp-p-j-byrne",
+            "person:xp-ethan-suplee",
+            "person:xp-henry-zebrowski",
+            "person:xp-bo-dietl",
+            "person:xp-jordan-belfort",
+            "person:Q259913",
+            "person:xp-fran-lebowitz",
+            "person:xp-thomas-middleditch",
+            "person:xp-aya-cash",
+            "person:xp-edward-herrmann"
+          ],
+          "obvious": [
+            "person:Q38111"
+          ],
+          "top": [
+            "Leonardo DiCaprio",
+            "Jonah Hill",
+            "Margot Robbie",
+            "Matthew McConaughey",
+            "Kyle Chandler",
+            "Rob Reiner",
+            "Jon Bernthal",
+            "Jean Dujardin"
+          ],
+          "obviousName": "Leonardo DiCaprio",
+          "says": {
+            "person:Q41148": "He directed it. Not in front of the camera.",
+            "person:Q202765": "Not in this one.",
+            "person:Q35332": "Not in this one.",
+            "person:Q36949": "Not in this one.",
+            "person:Q20178": "Not in this one."
+          },
+          "hint": "He finally won his Oscar for The Revenant."
+        }
+      },
+      {
+        "prompt": "Pick an actor who has played a superhero.",
+        "accepted": [
+          "person:Q165219",
+          "person:Q178348",
+          "person:Q54314",
+          "person:Q34436",
+          "person:Q41422",
+          "person:Q23365",
+          "person:Q2023710",
+          "person:Q165524",
+          "person:Q23891",
+          "person:chadwick-boseman",
+          "person:Q244674",
+          "person:Q276525",
+          "person:Q29328",
+          "person:Q234644",
+          "person:Q242707",
+          "person:Q503706",
+          "person:Q190162",
+          "person:Q44158",
+          "person:Q205707",
+          "person:Q178166",
+          "person:Q231237",
+          "person:Q3395911",
+          "person:Q455898",
+          "person:Q511554",
+          "person:Q272019",
+          "person:Q295803",
+          "person:Q192682",
+          "person:Q129591",
+          "person:Q16296",
+          "person:Q1033016",
+          "person:Q190794",
+          "person:Q485901",
+          "person:Q199884",
+          "person:Q193659",
+          "person:Q57147",
+          "person:Q189490",
+          "person:Q298347",
+          "person:Q240573",
+          "person:Q760896",
+          "person:Q785270",
+          "person:Q45923",
+          "person:Q231726",
+          "person:Q22277803",
+          "person:xc-simu-liu",
+          "person:Q5530706",
+          "person:Q510848",
+          "person:Q125106",
+          "person:Q13909",
+          "person:xp-kumail-nanjiani",
+          "person:Q357607",
+          "person:xp-iman-vellani",
+          "person:Q19666388",
+          "person:Q271500",
+          "person:Q37876",
+          "person:Q27489535",
+          "person:xc-winston-duke",
+          "person:xc-tenoch-huerta",
+          "person:Q336788",
+          "person:Q7688099",
+          "person:Q454231",
+          "person:Q258793",
+          "person:xp-mike-colter",
+          "person:xp-finn-jones",
+          "person:Q362616",
+          "person:Q172044",
+          "person:Q483118",
+          "person:Q138005",
+          "person:Q45772",
+          "person:Q23844",
+          "person:Q191084",
+          "person:Q351156",
+          "person:Q36767",
+          "person:Q295498",
+          "person:Q174311",
+          "person:xc-brandon-routh",
+          "person:xc-dean-cain",
+          "person:Q200261",
+          "person:xc-tyler-hoechlin",
+          "person:xc-david-corenswet",
+          "person:Q185654",
+          "person:xc-lynda-carter",
+          "person:Q315271",
+          "person:Q508049",
+          "person:xp-ray-fisher",
+          "person:Q713820",
+          "person:Q616960",
+          "person:Q46677",
+          "person:Q1924847",
+          "person:Q40096",
+          "person:Q139638",
+          "person:Q42833024",
+          "person:Q10738",
+          "person:Q81520",
+          "person:xp-aldis-hodge",
+          "person:xc-sasha-calle",
+          "person:xc-milly-alcock",
+          "person:xp-xolo-mariduena",
+          "person:Q44437",
+          "person:Q342604",
+          "person:Q189694",
+          "person:Q42869",
+          "person:Q4440",
+          "person:Q125904",
+          "person:xc-lou-ferrigno",
+          "person:xp-thomas-jane",
+          "person:Q181678",
+          "person:Q372947",
+          "person:Q44077",
+          "person:Q295974",
+          "person:xp-michael-chiklis",
+          "person:Q267330",
+          "person:Q231249",
+          "person:Q3308007",
+          "person:Q297071",
+          "person:Q14752155",
+          "person:Q6159535",
+          "person:xc-joseph-quinn",
+          "person:xc-ebon-moss-bachrach",
+          "person:Q208026",
+          "person:Q484523",
+          "person:Q2315802",
+          "person:Q49561909",
+          "person:xp-shameik-moore",
+          "person:xp-jake-johnson",
+          "person:Q510970",
+          "person:xc-antony-starr",
+          "person:xp-erin-moriarty",
+          "person:Q297064",
+          "person:xp-aya-cash",
+          "person:Q193513",
+          "person:xp-karen-fukuhara",
+          "person:Q173399",
+          "person:xp-tom-hopper",
+          "person:xp-david-castaneda",
+          "person:xp-robert-sheehan",
+          "person:xp-emmy-raver-lampman",
+          "person:xp-aidan-gallagher",
+          "person:Q234959",
+          "person:Q4509",
+          "person:Q220308",
+          "person:Q41396",
+          "person:xp-zazie-beetz",
+          "person:xp-brianna-hildebrand",
+          "person:xp-dafne-keen",
+          "person:Q159778",
+          "person:Q36301",
+          "person:Q227129",
+          "person:Q160392",
+          "person:Q119798",
+          "person:Q165625",
+          "person:xp-chloe-bennet",
+          "person:xp-danielle-panabaker",
+          "person:xp-caity-lotz",
+          "person:Q229908",
+          "person:xp-david-harewood",
+          "person:xp-ruby-rose",
+          "person:xp-javicia-leslie",
+          "person:xp-cress-williams",
+          "person:xp-brec-bassinger",
+          "person:xp-brenton-thwaites",
+          "person:xp-anna-diop",
+          "person:xp-teagan-croft",
+          "person:Q1258756",
+          "person:Q196560",
+          "person:xp-shawn-ashmore",
+          "person:Q202792",
+          "person:Q236475",
+          "person:xp-alexandra-shipp",
+          "person:Q716251",
+          "person:Q316629",
+          "person:xc-taylor-kitsch",
+          "person:Q212064",
+          "person:Q193555",
+          "person:Q315340",
+          "person:xp-diane-guerrero",
+          "person:Q229166",
+          "person:Q228692",
+          "person:xc-kevin-conroy",
+          "person:xc-will-arnett",
+          "person:Q309555",
+          "person:xp-craig-t-nelson",
+          "person:Q105660",
+          "person:Q172678",
+          "person:Q35332",
+          "person:Q218503",
+          "person:Q313039",
+          "person:Q313388",
+          "person:Q177311",
+          "person:Q107069",
+          "person:Q199945",
+          "person:xp-burt-ward",
+          "person:xp-bill-bixby",
+          "person:Q169452",
+          "person:Q200534",
+          "person:xc-benedict-wong",
+          "person:xp-xochitl-gomez",
+          "person:Q391359",
+          "person:xc-wyatt-russell",
+          "person:xc-lewis-pullman",
+          "person:xc-danny-ramirez",
+          "person:xp-dominique-thorne",
+          "person:Q106286632",
+          "person:Q97319251",
+          "person:xp-lia-mchugh",
+          "person:xp-lauren-ridloff",
+          "person:Q26924801",
+          "person:xp-ma-dong-seok",
+          "person:Q28542230",
+          "person:xp-damon-wayans-jr",
+          "person:Q232642",
+          "person:xp-scott-adsit",
+          "person:Q240355",
+          "person:xp-tj-miller",
+          "person:Q40504",
+          "person:Q61693947",
+          "person:Q309932",
+          "person:Q220698",
+          "person:Q201927",
+          "person:xc-jack-quaid",
+          "person:Q3454165",
+          "person:Q201279",
+          "person:Q37079",
+          "person:Q147077",
+          "person:Q483907",
+          "person:Q43416",
+          "person:Q16738674",
+          "person:Q317761",
+          "person:Q42204",
+          "person:Q193048",
+          "person:Q3626966",
+          "person:Q23466",
+          "person:Q241686",
+          "person:Q233619",
+          "person:Q16202406",
+          "person:xc-george-reeves",
+          "person:xc-kirk-alyn",
+          "person:Q205435",
+          "person:Q552176",
+          "person:Q150482",
+          "person:Q1319882",
+          "person:Q170510",
+          "person:Q277978",
+          "person:Q342549",
+          "person:Q20830731",
+          "person:Q296500",
+          "person:Q1239933",
+          "person:Q1362028",
+          "person:Q27452406",
+          "person:xk7-aaron-pierre",
+          "person:xp-kyle-chandler",
+          "person:Q23359",
+          "person:Q106596551",
+          "person:xc-olivia-holt",
+          "person:Q618352",
+          "person:Q2680"
+        ],
+        "publisherQuestion": {
+          "text": "Pick an actor who has played a superhero.",
+          "short": "Played a superhero",
+          "seconds": 25,
+          "accept": [
+            "person:Q165219",
+            "person:Q178348",
+            "person:Q54314",
+            "person:Q34436",
+            "person:Q41422",
+            "person:Q23365",
+            "person:Q2023710",
+            "person:Q165524",
+            "person:Q23891",
+            "person:chadwick-boseman",
+            "person:Q244674",
+            "person:Q276525",
+            "person:Q29328",
+            "person:Q234644",
+            "person:Q242707",
+            "person:Q503706",
+            "person:Q190162",
+            "person:Q44158",
+            "person:Q205707",
+            "person:Q178166",
+            "person:Q231237",
+            "person:Q3395911",
+            "person:Q455898",
+            "person:Q511554",
+            "person:Q272019",
+            "person:Q295803",
+            "person:Q192682",
+            "person:Q129591",
+            "person:Q16296",
+            "person:Q1033016",
+            "person:Q190794",
+            "person:Q485901",
+            "person:Q199884",
+            "person:Q193659",
+            "person:Q57147",
+            "person:Q189490",
+            "person:Q298347",
+            "person:Q240573",
+            "person:Q760896",
+            "person:Q785270",
+            "person:Q45923",
+            "person:Q231726",
+            "person:Q22277803",
+            "person:xc-simu-liu",
+            "person:Q5530706",
+            "person:Q510848",
+            "person:Q125106",
+            "person:Q13909",
+            "person:xp-kumail-nanjiani",
+            "person:Q357607",
+            "person:xp-iman-vellani",
+            "person:Q19666388",
+            "person:Q271500",
+            "person:Q37876",
+            "person:Q27489535",
+            "person:xc-winston-duke",
+            "person:xc-tenoch-huerta",
+            "person:Q336788",
+            "person:Q7688099",
+            "person:Q454231",
+            "person:Q258793",
+            "person:xp-mike-colter",
+            "person:xp-finn-jones",
+            "person:Q362616",
+            "person:Q172044",
+            "person:Q483118",
+            "person:Q138005",
+            "person:Q45772",
+            "person:Q23844",
+            "person:Q191084",
+            "person:Q351156",
+            "person:Q36767",
+            "person:Q295498",
+            "person:Q174311",
+            "person:xc-brandon-routh",
+            "person:xc-dean-cain",
+            "person:Q200261",
+            "person:xc-tyler-hoechlin",
+            "person:xc-david-corenswet",
+            "person:Q185654",
+            "person:xc-lynda-carter",
+            "person:Q315271",
+            "person:Q508049",
+            "person:xp-ray-fisher",
+            "person:Q713820",
+            "person:Q616960",
+            "person:Q46677",
+            "person:Q1924847",
+            "person:Q40096",
+            "person:Q139638",
+            "person:Q42833024",
+            "person:Q10738",
+            "person:Q81520",
+            "person:xp-aldis-hodge",
+            "person:xc-sasha-calle",
+            "person:xc-milly-alcock",
+            "person:xp-xolo-mariduena",
+            "person:Q44437",
+            "person:Q342604",
+            "person:Q189694",
+            "person:Q42869",
+            "person:Q4440",
+            "person:Q125904",
+            "person:xc-lou-ferrigno",
+            "person:xp-thomas-jane",
+            "person:Q181678",
+            "person:Q372947",
+            "person:Q44077",
+            "person:Q295974",
+            "person:xp-michael-chiklis",
+            "person:Q267330",
+            "person:Q231249",
+            "person:Q3308007",
+            "person:Q297071",
+            "person:Q14752155",
+            "person:Q6159535",
+            "person:xc-joseph-quinn",
+            "person:xc-ebon-moss-bachrach",
+            "person:Q208026",
+            "person:Q484523",
+            "person:Q2315802",
+            "person:Q49561909",
+            "person:xp-shameik-moore",
+            "person:xp-jake-johnson",
+            "person:Q510970",
+            "person:xc-antony-starr",
+            "person:xp-erin-moriarty",
+            "person:Q297064",
+            "person:xp-aya-cash",
+            "person:Q193513",
+            "person:xp-karen-fukuhara",
+            "person:Q173399",
+            "person:xp-tom-hopper",
+            "person:xp-david-castaneda",
+            "person:xp-robert-sheehan",
+            "person:xp-emmy-raver-lampman",
+            "person:xp-aidan-gallagher",
+            "person:Q234959",
+            "person:Q4509",
+            "person:Q220308",
+            "person:Q41396",
+            "person:xp-zazie-beetz",
+            "person:xp-brianna-hildebrand",
+            "person:xp-dafne-keen",
+            "person:Q159778",
+            "person:Q36301",
+            "person:Q227129",
+            "person:Q160392",
+            "person:Q119798",
+            "person:Q165625",
+            "person:xp-chloe-bennet",
+            "person:xp-danielle-panabaker",
+            "person:xp-caity-lotz",
+            "person:Q229908",
+            "person:xp-david-harewood",
+            "person:xp-ruby-rose",
+            "person:xp-javicia-leslie",
+            "person:xp-cress-williams",
+            "person:xp-brec-bassinger",
+            "person:xp-brenton-thwaites",
+            "person:xp-anna-diop",
+            "person:xp-teagan-croft",
+            "person:Q1258756",
+            "person:Q196560",
+            "person:xp-shawn-ashmore",
+            "person:Q202792",
+            "person:Q236475",
+            "person:xp-alexandra-shipp",
+            "person:Q716251",
+            "person:Q316629",
+            "person:xc-taylor-kitsch",
+            "person:Q212064",
+            "person:Q193555",
+            "person:Q315340",
+            "person:xp-diane-guerrero",
+            "person:Q229166",
+            "person:Q228692",
+            "person:xc-kevin-conroy",
+            "person:xc-will-arnett",
+            "person:Q309555",
+            "person:xp-craig-t-nelson",
+            "person:Q105660",
+            "person:Q172678",
+            "person:Q35332",
+            "person:Q218503",
+            "person:Q313039",
+            "person:Q313388",
+            "person:Q177311",
+            "person:Q107069",
+            "person:Q199945",
+            "person:xp-burt-ward",
+            "person:xp-bill-bixby",
+            "person:Q169452",
+            "person:Q200534",
+            "person:xc-benedict-wong",
+            "person:xp-xochitl-gomez",
+            "person:Q391359",
+            "person:xc-wyatt-russell",
+            "person:xc-lewis-pullman",
+            "person:xc-danny-ramirez",
+            "person:xp-dominique-thorne",
+            "person:Q106286632",
+            "person:Q97319251",
+            "person:xp-lia-mchugh",
+            "person:xp-lauren-ridloff",
+            "person:Q26924801",
+            "person:xp-ma-dong-seok",
+            "person:Q28542230",
+            "person:xp-damon-wayans-jr",
+            "person:Q232642",
+            "person:xp-scott-adsit",
+            "person:Q240355",
+            "person:xp-tj-miller",
+            "person:Q40504",
+            "person:Q61693947",
+            "person:Q309932",
+            "person:Q220698",
+            "person:Q201927",
+            "person:xc-jack-quaid",
+            "person:Q3454165",
+            "person:Q201279",
+            "person:Q37079",
+            "person:Q147077",
+            "person:Q483907",
+            "person:Q43416",
+            "person:Q16738674",
+            "person:Q317761",
+            "person:Q42204",
+            "person:Q193048",
+            "person:Q3626966",
+            "person:Q23466",
+            "person:Q241686",
+            "person:Q233619",
+            "person:Q16202406",
+            "person:xc-george-reeves",
+            "person:xc-kirk-alyn",
+            "person:Q205435",
+            "person:Q552176",
+            "person:Q150482",
+            "person:Q1319882",
+            "person:Q170510",
+            "person:Q277978",
+            "person:Q342549",
+            "person:Q20830731",
+            "person:Q296500",
+            "person:Q1239933",
+            "person:Q1362028",
+            "person:Q27452406",
+            "person:xk7-aaron-pierre",
+            "person:xp-kyle-chandler",
+            "person:Q23359",
+            "person:Q106596551",
+            "person:xc-olivia-holt",
+            "person:Q618352",
+            "person:Q2680"
+          ],
+          "obvious": [
+            "person:Q165219",
+            "person:Q2023710",
+            "person:Q178348"
+          ],
+          "top": [
+            "Robert Downey Jr.",
+            "Chris Evans",
+            "Chris Hemsworth",
+            "Scarlett Johansson",
+            "Mark Ruffalo",
+            "Jeremy Renner",
+            "Tom Holland",
+            "Tobey Maguire"
+          ],
+          "obviousName": "Robert Downey Jr."
+        }
+      },
+      {
+        "prompt": "Which singer got their start in country music?",
+        "accepted": [
+          "person:Q26876",
+          "person:dolly-parton",
+          "person:Q131433",
+          "person:Q215546",
+          "person:xp-kacey-musgraves",
+          "person:xp-miranda-lambert",
+          "person:Q229430",
+          "person:Q464241",
+          "person:Q356487",
+          "person:Q216288",
+          "person:johnny-cash",
+          "person:Q206112",
+          "person:Q217160",
+          "person:xc-keith-urban",
+          "person:xp-blake-shelton",
+          "person:xp-luke-bryan",
+          "person:xp-morgan-wallen",
+          "person:xp-kane-brown",
+          "person:xp-luke-combs",
+          "person:xc-chris-stapleton",
+          "person:xc-zac-brown",
+          "person:xp-leann-rimes",
+          "person:Q62591281",
+          "person:Q231259",
+          "person:Q273080",
+          "person:Q272931",
+          "person:Q206181",
+          "person:xc-george-strait",
+          "person:xp-alan-jackson",
+          "person:xp-brad-paisley",
+          "person:xp-dierks-bentley",
+          "person:xp-jason-aldean",
+          "person:xp-sam-hunt",
+          "person:xp-thomas-rhett",
+          "person:xp-maren-morris",
+          "person:xp-gretchen-wilson",
+          "person:xp-martina-mcbride",
+          "person:xp-trisha-yearwood",
+          "person:xp-wynonna-judd",
+          "person:xp-naomi-judd",
+          "person:xc-lainey-wilson",
+          "person:xp-zach-bryan",
+          "person:xp-vince-gill",
+          "person:Q162667",
+          "person:xp-waylon-jennings",
+          "person:xp-merle-haggard",
+          "person:xp-emmylou-harris",
+          "person:Q229375",
+          "person:xp-kenny-chesney",
+          "person:xp-toby-keith",
+          "person:xp-hunter-hayes",
+          "person:xp-cole-swindell",
+          "person:xp-mickey-guyton",
+          "person:xp-carly-pearce",
+          "person:xp-gabby-barrett",
+          "person:xp-kelsea-ballerini",
+          "person:xp-hillary-scott",
+          "person:xp-megan-moroney",
+          "person:xp-bailey-zimmerman",
+          "person:xp-tyler-childers",
+          "person:xp-sturgill-simpson",
+          "person:xp-charley-pride",
+          "person:xp-conway-twitty",
+          "person:xc-tammy-wynette",
+          "person:Q463983",
+          "person:xp-crystal-gayle",
+          "person:xp-randy-travis",
+          "person:Q320264",
+          "person:Q188235",
+          "person:Q185165",
+          "person:xp-chris-young",
+          "person:xp-jimmie-allen",
+          "person:xp-chase-rice",
+          "person:xp-eric-church",
+          "person:xp-darius-rucker",
+          "person:xp-jake-owen",
+          "person:xp-lee-brice",
+          "person:xp-brett-young",
+          "person:xp-jordan-davis",
+          "person:xp-russell-dickerson",
+          "person:xp-riley-green",
+          "person:xp-jelly-roll",
+          "person:xp-shaboozey",
+          "person:xp-ella-langley",
+          "person:xp-jason-isbell",
+          "person:xp-brandi-carlile",
+          "person:xp-margo-price",
+          "person:xp-roy-rogers",
+          "person:Q342723",
+          "person:xp-ernest-tubb",
+          "person:xp-buck-owens",
+          "person:xp-jim-reeves",
+          "person:xp-marty-robbins",
+          "person:xp-ronnie-milsap",
+          "person:xp-barbara-mandrell",
+          "person:xp-lorrie-morgan",
+          "person:xp-sara-evans",
+          "person:xp-jo-dee-messina",
+          "person:xp-lee-ann-womack",
+          "person:xc-julianne-hough",
+          "person:xp-cassadee-pope",
+          "person:xp-scotty-mccreery",
+          "person:xp-lauren-alaina",
+          "person:xp-kellie-pickler",
+          "person:Q16185856",
+          "person:Q233253",
+          "person:Q208681",
+          "person:elvis-presley",
+          "person:xk7-ty-myers",
+          "person:xk7-jon-pardi",
+          "person:xk7-zach-top",
+          "person:xk7-sam-barber",
+          "person:xk7-ilse-delange",
+          "person:xk7-trace-adkins",
+          "person:xk7-cody-johnson",
+          "person:xk7-keith-whitley",
+          "person:xk7-slim-dusty",
+          "person:xk7-david-allan-coe",
+          "person:xk7-hudson-westbrook",
+          "person:xk7-parker-mccollum",
+          "person:xk7-dylan-gossett",
+          "person:xk7-jessie-james-decker",
+          "person:xk7-tennessee-ernie-ford",
+          "person:xk7-jimmy-buffett"
+        ],
+        "publisherQuestion": {
+          "text": "Which singer got their start in country music?",
+          "short": "Started in country",
+          "seconds": 25,
+          "accept": [
+            "person:Q26876",
+            "person:dolly-parton",
+            "person:Q131433",
+            "person:Q215546",
+            "person:xp-kacey-musgraves",
+            "person:xp-miranda-lambert",
+            "person:Q229430",
+            "person:Q464241",
+            "person:Q356487",
+            "person:Q216288",
+            "person:johnny-cash",
+            "person:Q206112",
+            "person:Q217160",
+            "person:xc-keith-urban",
+            "person:xp-blake-shelton",
+            "person:xp-luke-bryan",
+            "person:xp-morgan-wallen",
+            "person:xp-kane-brown",
+            "person:xp-luke-combs",
+            "person:xc-chris-stapleton",
+            "person:xc-zac-brown",
+            "person:xp-leann-rimes",
+            "person:Q62591281",
+            "person:Q231259",
+            "person:Q273080",
+            "person:Q272931",
+            "person:Q206181",
+            "person:xc-george-strait",
+            "person:xp-alan-jackson",
+            "person:xp-brad-paisley",
+            "person:xp-dierks-bentley",
+            "person:xp-jason-aldean",
+            "person:xp-sam-hunt",
+            "person:xp-thomas-rhett",
+            "person:xp-maren-morris",
+            "person:xp-gretchen-wilson",
+            "person:xp-martina-mcbride",
+            "person:xp-trisha-yearwood",
+            "person:xp-wynonna-judd",
+            "person:xp-naomi-judd",
+            "person:xc-lainey-wilson",
+            "person:xp-zach-bryan",
+            "person:xp-vince-gill",
+            "person:Q162667",
+            "person:xp-waylon-jennings",
+            "person:xp-merle-haggard",
+            "person:xp-emmylou-harris",
+            "person:Q229375",
+            "person:xp-kenny-chesney",
+            "person:xp-toby-keith",
+            "person:xp-hunter-hayes",
+            "person:xp-cole-swindell",
+            "person:xp-mickey-guyton",
+            "person:xp-carly-pearce",
+            "person:xp-gabby-barrett",
+            "person:xp-kelsea-ballerini",
+            "person:xp-hillary-scott",
+            "person:xp-megan-moroney",
+            "person:xp-bailey-zimmerman",
+            "person:xp-tyler-childers",
+            "person:xp-sturgill-simpson",
+            "person:xp-charley-pride",
+            "person:xp-conway-twitty",
+            "person:xc-tammy-wynette",
+            "person:Q463983",
+            "person:xp-crystal-gayle",
+            "person:xp-randy-travis",
+            "person:Q320264",
+            "person:Q188235",
+            "person:Q185165",
+            "person:xp-chris-young",
+            "person:xp-jimmie-allen",
+            "person:xp-chase-rice",
+            "person:xp-eric-church",
+            "person:xp-darius-rucker",
+            "person:xp-jake-owen",
+            "person:xp-lee-brice",
+            "person:xp-brett-young",
+            "person:xp-jordan-davis",
+            "person:xp-russell-dickerson",
+            "person:xp-riley-green",
+            "person:xp-jelly-roll",
+            "person:xp-shaboozey",
+            "person:xp-ella-langley",
+            "person:xp-jason-isbell",
+            "person:xp-brandi-carlile",
+            "person:xp-margo-price",
+            "person:xp-roy-rogers",
+            "person:Q342723",
+            "person:xp-ernest-tubb",
+            "person:xp-buck-owens",
+            "person:xp-jim-reeves",
+            "person:xp-marty-robbins",
+            "person:xp-ronnie-milsap",
+            "person:xp-barbara-mandrell",
+            "person:xp-lorrie-morgan",
+            "person:xp-sara-evans",
+            "person:xp-jo-dee-messina",
+            "person:xp-lee-ann-womack",
+            "person:xc-julianne-hough",
+            "person:xp-cassadee-pope",
+            "person:xp-scotty-mccreery",
+            "person:xp-lauren-alaina",
+            "person:xp-kellie-pickler",
+            "person:Q16185856",
+            "person:Q233253",
+            "person:Q208681",
+            "person:elvis-presley",
+            "person:xk7-ty-myers",
+            "person:xk7-jon-pardi",
+            "person:xk7-zach-top",
+            "person:xk7-sam-barber",
+            "person:xk7-ilse-delange",
+            "person:xk7-trace-adkins",
+            "person:xk7-cody-johnson",
+            "person:xk7-keith-whitley",
+            "person:xk7-slim-dusty",
+            "person:xk7-david-allan-coe",
+            "person:xk7-hudson-westbrook",
+            "person:xk7-parker-mccollum",
+            "person:xk7-dylan-gossett",
+            "person:xk7-jessie-james-decker",
+            "person:xk7-tennessee-ernie-ford",
+            "person:xk7-jimmy-buffett"
+          ],
+          "obvious": [
+            "person:Q26876"
+          ],
+          "top": [
+            "Taylor Swift",
+            "Dolly Parton",
+            "Shania Twain",
+            "Carrie Underwood",
+            "Kacey Musgraves",
+            "Miranda Lambert",
+            "Reba McEntire",
+            "Faith Hill"
+          ],
+          "obviousName": "Taylor Swift",
+          "says": {
+            "person:Q36153": "She went country later, not at the start.",
+            "person:Q21621919": "He went country later, not at the start.",
+            "person:Q4235": "Her dad did. She started on Disney.",
+            "person:Q19848": "She went country for one album, later on.",
+            "person:Q43432": "He started in a boy band.",
+            "person:Q483507": "She started on American Idol, singing pop."
+          }
+        }
+      },
+      {
+        "prompt": "Which star has headlined Coachella?",
+        "accepted": [
+          "person:Q36153",
+          "person:Q19848",
+          "person:Q29564107",
+          "person:Q3626966",
+          "person:Q44333953",
+          "person:Q357645",
+          "person:Q37150",
+          "person:Q167635",
+          "person:Q51120673",
+          "person:Q483379",
+          "person:Q21621919",
+          "person:Q13605596",
+          "person:Q7396400",
+          "person:Q34086",
+          "person:Q22001324",
+          "person:Q2121062",
+          "person:Q5608",
+          "person:Q151892",
+          "person:Q1239933",
+          "person:Q6397201",
+          "person:Q130798",
+          "person:Q33240",
+          "person:Q272031",
+          "person:Q15935",
+          "person:Q62766",
+          "person:Q6078",
+          "person:Q6096",
+          "person:prince",
+          "person:Q2599",
+          "person:Q180861",
+          "person:Q42455",
+          "person:Q11901",
+          "person:Q188668",
+          "person:Q491252",
+          "person:Q712860",
+          "person:Q282722",
+          "person:xp-dave-gahan",
+          "person:xa-jack-johnson",
+          "person:xp-brandon-flowers",
+          "person:Q190576",
+          "person:Q272069",
+          "person:xp-caleb-followill",
+          "person:xp-win-butler",
+          "person:xp-julian-casablancas",
+          "person:xp-dan-auerbach",
+          "person:xp-ian-brown",
+          "person:Q448837",
+          "person:xc-big-boi",
+          "person:Q295948",
+          "person:xp-james-murphy",
+          "person:Q11885",
+          "person:Q81637",
+          "person:Q26707663",
+          "person:Q26262599",
+          "person:Q27655344",
+          "person:Q27655361",
+          "person:xp-mark-hoppus",
+          "person:Q4270",
+          "person:Q712592",
+          "person:Q204751",
+          "person:xp-zack-de-la-rocha",
+          "person:Q311621",
+          "person:xp-perry-farrell",
+          "person:Q216708",
+          "person:Q193459",
+          "person:xp-ad-rock",
+          "person:xp-mike-d",
+          "person:xp-adam-yauch",
+          "person:xp-beth-gibbons",
+          "person:xp-thomas-mars",
+          "person:xp-martin-gore",
+          "person:xp-regine-chassagne",
+          "person:Q19004",
+          "person:xc-fred-again"
+        ],
+        "publisherQuestion": {
+          "text": "Which star has headlined Coachella?",
+          "short": "Headlined Coachella",
+          "seconds": 25,
+          "accept": [
+            "person:Q36153",
+            "person:Q19848",
+            "person:Q29564107",
+            "person:Q3626966",
+            "person:Q44333953",
+            "person:Q357645",
+            "person:Q37150",
+            "person:Q167635",
+            "person:Q51120673",
+            "person:Q483379",
+            "person:Q21621919",
+            "person:Q13605596",
+            "person:Q7396400",
+            "person:Q34086",
+            "person:Q22001324",
+            "person:Q2121062",
+            "person:Q5608",
+            "person:Q151892",
+            "person:Q1239933",
+            "person:Q6397201",
+            "person:Q130798",
+            "person:Q33240",
+            "person:Q272031",
+            "person:Q15935",
+            "person:Q62766",
+            "person:Q6078",
+            "person:Q6096",
+            "person:prince",
+            "person:Q2599",
+            "person:Q180861",
+            "person:Q42455",
+            "person:Q11901",
+            "person:Q188668",
+            "person:Q491252",
+            "person:Q712860",
+            "person:Q282722",
+            "person:xp-dave-gahan",
+            "person:xa-jack-johnson",
+            "person:xp-brandon-flowers",
+            "person:Q190576",
+            "person:Q272069",
+            "person:xp-caleb-followill",
+            "person:xp-win-butler",
+            "person:xp-julian-casablancas",
+            "person:xp-dan-auerbach",
+            "person:xp-ian-brown",
+            "person:Q448837",
+            "person:xc-big-boi",
+            "person:Q295948",
+            "person:xp-james-murphy",
+            "person:Q11885",
+            "person:Q81637",
+            "person:Q26707663",
+            "person:Q26262599",
+            "person:Q27655344",
+            "person:Q27655361",
+            "person:xp-mark-hoppus",
+            "person:Q4270",
+            "person:Q712592",
+            "person:Q204751",
+            "person:xp-zack-de-la-rocha",
+            "person:Q311621",
+            "person:xp-perry-farrell",
+            "person:Q216708",
+            "person:Q193459",
+            "person:xp-ad-rock",
+            "person:xp-mike-d",
+            "person:xp-adam-yauch",
+            "person:xp-beth-gibbons",
+            "person:xp-thomas-mars",
+            "person:xp-martin-gore",
+            "person:xp-regine-chassagne"
+          ],
+          "obvious": [
+            "person:Q36153"
+          ],
+          "top": [
+            "Beyoncé",
+            "Lady Gaga",
+            "Billie Eilish",
+            "Harry Styles",
+            "Bad Bunny",
+            "Frank Ocean",
+            "Lana Del Rey",
+            "Tyler, the Creator"
+          ],
+          "obviousName": "Beyoncé",
+          "says": {
+            "person:Q26876": "She has never played Coachella.",
+            "person:Q36844": "She has never headlined it.",
+            "person:Q83287": "She has never headlined it.",
+            "person:Q42493": "She has never headlined it.",
+            "person:Q28843759": "She played it, but never as the headliner.",
+            "person:Q63243883": "She has never headlined it.",
+            "person:Q47447": "He has never headlined it.",
+            "person:Q1450": "He has never headlined it."
+          }
+        }
+      },
+      {
+        "prompt": "Which actor has played Jay Gatsby?",
+        "accepted": [
+          "person:Q38111",
+          "person:robert-redford",
+          "person:Q346280",
+          "person:Q312073",
+          "person:Q40103",
+          "person:Q6181572",
+          "person:Q19864737",
+          "person:xk7-reeve-carney",
+          "person:xk7-isaac-cole-powell",
+          "person:xk7-jamie-muscato"
+        ],
+        "publisherQuestion": {
+          "text": "Which actor has played Jay Gatsby?",
+          "short": "Played Jay Gatsby",
+          "seconds": 25,
+          "accept": [
+            "person:Q38111",
+            "person:robert-redford",
+            "person:Q346280",
+            "person:Q312073",
+            "person:Q40103",
+            "person:Q6181572",
+            "person:Q19864737",
+            "person:xk7-reeve-carney",
+            "person:xk7-isaac-cole-powell",
+            "person:xk7-jamie-muscato"
+          ],
+          "obvious": [
+            "person:Q38111"
+          ],
+          "top": [
+            "Leonardo DiCaprio",
+            "Robert Redford",
+            "Alan Ladd",
+            "Warner Baxter",
+            "Toby Stephens",
+            "Jeremy Jordan",
+            "Ryan McCartan",
+            "Reeve Carney"
+          ],
+          "obviousName": "Leonardo DiCaprio",
+          "says": {
+            "person:Q165524": "He played Nick, who tells the story.",
+            "person:Q284876": "He played Nick, who tells the story.",
+            "person:Q381768": "He played Tom Buchanan.",
+            "person:Q357001": "He played Tom Buchanan.",
+            "person:Q219655": "She played Daisy.",
+            "person:Q202725": "She played Daisy.",
+            "person:Q35332": "Never Gatsby.",
+            "person:Q1924847": "Never Gatsby.",
+            "person:Q193815": "Never Gatsby."
+          },
+          "shy": true
+        }
+      },
+      {
+        "prompt": "Who has played Romeo in a Romeo and Juliet film?",
+        "accepted": [
+          "person:Q38111",
+          "person:Q545996",
+          "person:Q554412",
+          "person:Q156178",
+          "person:Q374045",
+          "person:Q44467",
+          "person:xp-josh-o-connor",
+          "person:xk7-kyle-allen-actor",
+          "person:Q902879"
+        ],
+        "publisherQuestion": {
+          "text": "Who has played Romeo in a Romeo and Juliet film?",
+          "short": "Romeo in a film",
+          "seconds": 25,
+          "accept": [
+            "person:Q38111",
+            "person:Q545996",
+            "person:Q554412",
+            "person:Q156178",
+            "person:Q374045",
+            "person:Q44467",
+            "person:xp-josh-o-connor",
+            "person:xk7-kyle-allen-actor",
+            "person:Q902879"
+          ],
+          "obvious": [
+            "person:Q38111"
+          ],
+          "top": [
+            "Leonardo DiCaprio",
+            "Leonard Whiting",
+            "Douglas Booth",
+            "Leslie Howard",
+            "Laurence Harvey",
+            "Orlando Bloom",
+            "Josh O'Connor",
+            "Kyle Allen"
+          ],
+          "obviousName": "Leonardo DiCaprio",
+          "says": {
+            "person:Q2023710": "He played Romeo on stage in London, not in a film.",
+            "person:Q867813": "She played Juliet.",
+            "person:Q231726": "She played Juliet.",
+            "person:Q234293": "She played Juliet.",
+            "person:Q13426679": "He played Tony in West Side Story, not Romeo.",
+            "person:Q711561": "He played Tony in West Side Story, not Romeo.",
+            "person:Q193659": "He voiced Gnomeo.",
+            "person:Q310551": "He played Mercutio.",
+            "person:Q295233": "He played Tybalt.",
+            "person:Q276525": "He played Paris.",
+            "person:Q19877770": "Never Romeo in a film."
+          },
+          "shy": true
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "person:Q36153",
+        "label": "Beyoncé",
+        "aliases": [
+          "Queen B",
+          "Third Ward Trill",
+          "Harmonies by the Hive",
+          "Queen Bey",
+          "Beyoncé Giselle Knowles Carter",
+          "Bey",
+          "Sasha Fierce",
+          "Bee Knowles",
+          "yoncé"
+        ]
+      },
+      {
+        "id": "person:Q184249",
+        "label": "Kelly Rowland",
+        "aliases": [
+          "Kelendria Trene Rowland",
+          "Kelly Trene Rowland",
+          "Kelly from Destiny's Child",
+          "Kelly"
+        ]
+      },
+      {
+        "id": "person:xc-michelle-williams-singer",
+        "label": "Michelle Williams (singer)",
+        "aliases": []
+      },
+      {
+        "id": "person:Q18810940",
+        "label": "Camila Cabello",
+        "aliases": [
+          "Cuban singer",
+          "Karla Camila Cabello Estrabao"
+        ]
+      },
+      {
+        "id": "person:xp-normani",
+        "label": "Normani",
+        "aliases": [
+          "Normani Kordei",
+          "Normani Hamilton",
+          "normany"
+        ]
+      },
+      {
+        "id": "person:Q36290",
+        "label": "Diana Ross",
+        "aliases": []
+      },
+      {
+        "id": "person:Q19845",
+        "label": "Geri Halliwell",
+        "aliases": [
+          "Geri Spice",
+          "Ginger Spice",
+          "Geri Horner",
+          "Geraldine Estelle Halliwell"
+        ]
+      },
+      {
+        "id": "person:Q19810",
+        "label": "Victoria Beckham",
+        "aliases": [
+          "Adams",
+          "Victoria Adams",
+          "Posh",
+          "Posh Spice",
+          "Victoria Caroline Adams",
+          "Vicky Beckham"
+        ]
+      },
+      {
+        "id": "person:Q236005",
+        "label": "Mel B",
+        "aliases": [
+          "Melanie Brown",
+          "Melanie Gulzar",
+          "Scary Spice",
+          "Melanie Janine Brown"
+        ]
+      },
+      {
+        "id": "person:Q151830",
+        "label": "Melanie C",
+        "aliases": [
+          "Mel C",
+          "Sporty Spice",
+          "Melanie Chisholm",
+          "Melanie Jayne Chisholm",
+          "Mel C Sporty",
+          "melaniec",
+          "mel c",
+          "melc",
+          "sporty spice"
+        ]
+      },
+      {
+        "id": "person:Q219878",
+        "label": "Emma Bunton",
+        "aliases": [
+          "Emma Lee Bunton",
+          "baby spice"
+        ]
+      },
+      {
+        "id": "person:Q167696",
+        "label": "Nicole Scherzinger",
+        "aliases": [
+          "Nicole Prescovia Elikolani Valiente"
+        ]
+      },
+      {
+        "id": "person:Q212772",
+        "label": "Cheryl",
+        "aliases": [
+          "Cheryl Ann Tweedy",
+          "Cheryl Cole",
+          "Cheryl Fernandez-Versini",
+          "cheril",
+          "cherly"
+        ]
+      },
+      {
+        "id": "person:xp-nadine-coyle",
+        "label": "Nadine Coyle",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-sarah-harding",
+        "label": "Sarah Harding",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-kimberley-walsh",
+        "label": "Kimberley Walsh",
+        "aliases": [
+          "kim walsh"
+        ]
+      },
+      {
+        "id": "person:xp-nicola-roberts",
+        "label": "Nicola Roberts",
+        "aliases": []
+      },
+      {
+        "id": "person:Q19750540",
+        "label": "Jade Thirlwall",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-perrie-edwards",
+        "label": "Perrie Edwards",
+        "aliases": []
+      },
+      {
+        "id": "person:Q19750811",
+        "label": "Leigh-Anne Pinnock",
+        "aliases": [
+          "leighanne"
+        ]
+      },
+      {
+        "id": "person:Q25939080",
+        "label": "Jesy Nelson",
+        "aliases": [
+          "jesy"
+        ]
+      },
+      {
+        "id": "person:Q26707663",
+        "label": "Lisa",
+        "aliases": [
+          "Lalisa Manobal",
+          "Lalisa Manoban",
+          "Lisa Manobal",
+          "Pranpriya Manobal",
+          "Risa Oribe"
+        ]
+      },
+      {
+        "id": "person:Q26262599",
+        "label": "Jennie",
+        "aliases": [
+          "Jennie Kim",
+          "Jennie Ruby Jane",
+          "Kim Jennie",
+          "jenie",
+          "jeni",
+          "jennie kim"
+        ]
+      },
+      {
+        "id": "person:Q27655344",
+        "label": "Rosé",
+        "aliases": [
+          "park chaeyoung",
+          "chaeyoung",
+          "roseanne park"
+        ]
+      },
+      {
+        "id": "person:Q27655361",
+        "label": "Jisoo",
+        "aliases": [
+          "Kim Ji-soo",
+          "jiso",
+          "jisu"
+        ]
+      },
+      {
+        "id": "person:xp-ally-brooke",
+        "label": "Ally Brooke",
+        "aliases": [
+          "Ally Brooke Hernandez"
+        ]
+      },
+      {
+        "id": "person:xp-lauren-jauregui",
+        "label": "Lauren Jauregui",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-dinah-jane",
+        "label": "Dinah Jane",
+        "aliases": [
+          "Dinah Jane Hansen"
+        ]
+      },
+      {
+        "id": "person:xp-mutya-buena",
+        "label": "Mutya Buena",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-keisha-buchanan",
+        "label": "Keisha Buchanan",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-siobhan-donaghy",
+        "label": "Siobhán Donaghy",
+        "aliases": [
+          "Siobhan Donaghy"
+        ]
+      },
+      {
+        "id": "person:xp-tionne-watkins",
+        "label": "Tionne Watkins",
+        "aliases": [
+          "T-Boz",
+          "T Boz",
+          "tboz"
+        ]
+      },
+      {
+        "id": "person:xp-rozonda-thomas",
+        "label": "Rozonda Thomas",
+        "aliases": [
+          "Chilli"
+        ]
+      },
+      {
+        "id": "person:xc-lisa-lopes",
+        "label": "Lisa Lopes",
+        "aliases": [
+          "Left Eye",
+          "Lisa \"Left Eye\" Lopes"
+        ]
+      },
+      {
+        "id": "person:Q180004",
+        "label": "Fergie",
+        "aliases": [
+          "Fergie Duhamel",
+          "Stacy Ann Ferguson",
+          "Stacy Ferguson",
+          "fergy",
+          "fergie ferg"
+        ]
+      },
+      {
+        "id": "person:xc-patti-labelle",
+        "label": "Patti LaBelle",
+        "aliases": []
+      },
+      {
+        "id": "person:Q25652",
+        "label": "Martha Reeves",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-ronnie-spector",
+        "label": "Ronnie Spector",
+        "aliases": [
+          "veronica bennett"
+        ]
+      },
+      {
+        "id": "person:xp-darlene-love",
+        "label": "Darlene Love",
+        "aliases": []
+      },
+      {
+        "id": "person:Q233959",
+        "label": "Belinda Carlisle",
+        "aliases": [
+          "Belinda Jo Carlisle"
+        ]
+      },
+      {
+        "id": "person:xp-tinashe",
+        "label": "Tinashe",
+        "aliases": [
+          "tinashe kachingwe"
+        ]
+      },
+      {
+        "id": "person:Q203223",
+        "label": "Ciara",
+        "aliases": [
+          "ciarra",
+          "siara",
+          "ciara harris"
+        ]
+      },
+      {
+        "id": "person:xp-halle-bailey",
+        "label": "Halle Bailey",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-chloe-bailey",
+        "label": "Chloe Bailey",
+        "aliases": [
+          "Chlöe",
+          "Chloe x Halle"
+        ]
+      },
+      {
+        "id": "person:Q22804243",
+        "label": "Nayeon",
+        "aliases": [
+          "im unnie"
+        ]
+      },
+      {
+        "id": "person:Q20688219",
+        "label": "Tzuyu",
+        "aliases": [
+          "Chou Tzuyu",
+          "zuyu"
+        ]
+      },
+      {
+        "id": "person:Q233371",
+        "label": "Taeyeon",
+        "aliases": [
+          "Kim Tae-yeon",
+          "taeyon"
+        ]
+      },
+      {
+        "id": "person:Q19603912",
+        "label": "Hwasa",
+        "aliases": [
+          "Ahn Hye-jin"
+        ]
+      },
+      {
+        "id": "person:xp-jeon-somi",
+        "label": "Jeon Somi",
+        "aliases": [
+          "Somi"
+        ]
+      },
+      {
+        "id": "person:xp-wendy",
+        "label": "Wendy",
+        "aliases": [
+          "Wendy Son",
+          "Son Seung-wan"
+        ]
+      },
+      {
+        "id": "person:xp-irene",
+        "label": "Irene (singer)",
+        "aliases": [
+          "Irene",
+          "Bae Joo-hyun",
+          "Irene Bae"
+        ]
+      },
+      {
+        "id": "person:xp-kandi-burruss",
+        "label": "Kandi Burruss",
+        "aliases": [
+          "kandi"
+        ]
+      },
+      {
+        "id": "person:xp-tamar-braxton",
+        "label": "Tamar Braxton",
+        "aliases": [
+          "tamar"
+        ]
+      },
+      {
+        "id": "person:Q160009",
+        "label": "Pink",
+        "aliases": [
+          "Alecia B. Moore",
+          "Alecia Hart",
+          "P!NK",
+          "Alecia Beth Hart-Moore",
+          "pinc"
+        ]
+      },
+      {
+        "id": "person:Q36844",
+        "label": "Rihanna",
+        "aliases": [
+          "RiRi",
+          "Robyn Rihanna Fenty",
+          "Robyn Fenty",
+          "rianna",
+          "riri"
+        ]
+      },
+      {
+        "id": "person:xp-kerry-katona",
+        "label": "Kerry Katona",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-natasha-hamilton",
+        "label": "Natasha Hamilton",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-siobhan-fahey",
+        "label": "Siobhan Fahey",
+        "aliases": []
+      },
+      {
+        "id": "person:Q19182",
+        "label": "Alesha Dixon",
+        "aliases": [
+          "Alesha Anjanette Dixon",
+          "alesha dickson"
+        ]
+      },
+      {
+        "id": "person:xc-letoya-luckett",
+        "label": "LeToya Luckett",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-aubrey-o-day",
+        "label": "Aubrey O'Day",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-dawn-richard",
+        "label": "Dawn Richard",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-adrienne-bailon",
+        "label": "Adrienne Bailon",
+        "aliases": [
+          "Adrienne Houghton"
+        ]
+      },
+      {
+        "id": "person:xp-naturi-naughton",
+        "label": "Naturi Naughton",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-kiely-williams",
+        "label": "Kiely Williams",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-mary-wilson",
+        "label": "Mary Wilson",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-florence-ballard",
+        "label": "Florence Ballard",
+        "aliases": [
+          "flo ballard"
+        ]
+      },
+      {
+        "id": "person:xp-cindy-birdsong",
+        "label": "Cindy Birdsong",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-bonnie-pointer",
+        "label": "Bonnie Pointer",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-anita-pointer",
+        "label": "Anita Pointer",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-ruth-pointer",
+        "label": "Ruth Pointer",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-june-pointer",
+        "label": "June Pointer",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-cindy-herron",
+        "label": "Cindy Herron",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-dawn-robinson",
+        "label": "Dawn Robinson",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-terry-ellis",
+        "label": "Terry Ellis",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-maxine-jones",
+        "label": "Maxine Jones",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-kimberly-wyatt",
+        "label": "Kimberly Wyatt",
+        "aliases": [
+          "kim wyatt"
+        ]
+      },
+      {
+        "id": "person:xp-ashley-roberts",
+        "label": "Ashley Roberts",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-melody-thornton",
+        "label": "Melody Thornton",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-jessica-sutta",
+        "label": "Jessica Sutta",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-carmit-bachar",
+        "label": "Carmit Bachar",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-rachel-stevens",
+        "label": "Rachel Stevens",
+        "aliases": []
+      },
+      {
+        "id": "person:Q234066",
+        "label": "Hyuna",
+        "aliases": [
+          "Kim Hyun-a"
+        ]
+      },
+      {
+        "id": "person:xp-sunmi",
+        "label": "Sunmi",
+        "aliases": [
+          "Lee Sun-mi"
+        ]
+      },
+      {
+        "id": "person:Q20145",
+        "label": "IU",
+        "aliases": [
+          "Jieun Lee",
+          "Lee Jieun",
+          "Aiyu",
+          "Lee Ji-eun",
+          "Lee Jee-eun",
+          "Yi Chi-ŭn"
+        ]
+      },
+      {
+        "id": "person:xp-jessica-jung",
+        "label": "Jessica Jung",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-tiffany-young",
+        "label": "Tiffany Young",
+        "aliases": [
+          "Tiffany Hwang"
+        ]
+      },
+      {
+        "id": "person:Q466975",
+        "label": "Lim Yoona",
+        "aliases": [
+          "Yoona",
+          "Im Yoon Ah",
+          "Im Yoonah",
+          "Im Yun-ah",
+          "Im Yoon-a",
+          "Im Yoo-na",
+          "Lim Yoon-a",
+          "yuna"
+        ]
+      },
+      {
+        "id": "person:xp-momo",
+        "label": "Momo (singer)",
+        "aliases": [
+          "Momo",
+          "Hirai Momo",
+          "Momo Hirai"
+        ]
+      },
+      {
+        "id": "person:xp-sana",
+        "label": "Sana",
+        "aliases": [
+          "Minatozaki Sana",
+          "Sana Minatozaki"
+        ]
+      },
+      {
+        "id": "person:Q22774055",
+        "label": "Jihyo",
+        "aliases": [
+          "Park Ji-hyo",
+          "Ji-hyo Park",
+          "Park Jihyo"
+        ]
+      },
+      {
+        "id": "person:xp-solar",
+        "label": "Solar",
+        "aliases": [
+          "Kim Yong-sun"
+        ]
+      },
+      {
+        "id": "person:xp-miyeon",
+        "label": "Miyeon",
+        "aliases": [
+          "Cho Mi-yeon"
+        ]
+      },
+      {
+        "id": "person:Q15818237",
+        "label": "Shi Yuqi",
+        "aliases": [
+          "song yuqi",
+          "song yu-qi"
+        ]
+      },
+      {
+        "id": "person:xp-soyeon",
+        "label": "Soyeon",
+        "aliases": [
+          "Jeon So-yeon"
+        ]
+      },
+      {
+        "id": "person:xp-karina",
+        "label": "Karina",
+        "aliases": [
+          "Yu Ji-min",
+          "carina"
+        ]
+      },
+      {
+        "id": "person:xp-winter",
+        "label": "Winter",
+        "aliases": [
+          "Kim Min-jeong"
+        ]
+      },
+      {
+        "id": "person:xp-minnie",
+        "label": "Minnie",
+        "aliases": [
+          "Nicha Yontararak",
+          "minie"
+        ]
+      },
+      {
+        "id": "person:xp-jang-won-young",
+        "label": "Jang Won-young",
+        "aliases": [
+          "Wonyoung"
+        ]
+      },
+      {
+        "id": "person:xp-ahn-yu-jin",
+        "label": "Ahn Yu-jin",
+        "aliases": [
+          "Yujin",
+          "An Yu-jin"
+        ]
+      },
+      {
+        "id": "person:xp-danielle-marsh",
+        "label": "Danielle Marsh",
+        "aliases": [
+          "Danielle"
+        ]
+      },
+      {
+        "id": "person:xp-hanni",
+        "label": "Hanni",
+        "aliases": [
+          "Hanni Pham",
+          "hani",
+          "pham ngoc han"
+        ]
+      },
+      {
+        "id": "person:xp-minji",
+        "label": "Minji",
+        "aliases": [
+          "Kim Min-ji"
+        ]
+      },
+      {
+        "id": "person:Q192410",
+        "label": "Jennifer Hudson",
+        "aliases": [
+          "J.Hud",
+          "Jennifer Kate Hudson",
+          "jhud",
+          "jen hudson"
+        ]
+      },
+      {
+        "id": "person:Q34424",
+        "label": "Shakira",
+        "aliases": [
+          "Shakira Isabel Mebarak Ripoll",
+          "Shakira Mebarak"
+        ]
+      },
+      {
+        "id": "person:Q3626966",
+        "label": "Harry Styles",
+        "aliases": [
+          "Harry Edward Styles",
+          "Hazza"
+        ]
+      },
+      {
+        "id": "person:Q3624971",
+        "label": "Louis Tomlinson",
+        "aliases": [
+          "Louis William Tomlinson.",
+          "Lou Tommo"
+        ]
+      },
+      {
+        "id": "person:Q775231",
+        "label": "Niall Horan",
+        "aliases": [
+          "Niall James Horan",
+          "Neil Horan"
+        ]
+      },
+      {
+        "id": "person:Q2756349",
+        "label": "Liam Payne",
+        "aliases": [
+          "Liam James Payne"
+        ]
+      },
+      {
+        "id": "person:Q3626950",
+        "label": "Zayn Malik",
+        "aliases": [
+          "Zayn",
+          "Zayn Javadd Malik"
+        ]
+      },
+      {
+        "id": "person:Q43432",
+        "label": "Justin Timberlake",
+        "aliases": [
+          "JT",
+          "justin randall timberlake"
+        ]
+      },
+      {
+        "id": "person:xc-jc-chasez",
+        "label": "JC Chasez",
+        "aliases": [
+          "J.C. Chasez",
+          "Joshua Chasez",
+          "JC",
+          "Joshua Scott Chasez"
+        ]
+      },
+      {
+        "id": "person:xc-lance-bass",
+        "label": "Lance Bass",
+        "aliases": [
+          "James Lance Bass"
+        ]
+      },
+      {
+        "id": "person:Q201656",
+        "label": "Nick Jonas",
+        "aliases": [
+          "Nicholas Jerry \"Nick\" Jonas",
+          "Nick J"
+        ]
+      },
+      {
+        "id": "person:Q191088",
+        "label": "Joe Jonas",
+        "aliases": [
+          "Joseph Jonas",
+          "Joseph Adam Jonas"
+        ]
+      },
+      {
+        "id": "person:Q210172",
+        "label": "Kevin Jonas",
+        "aliases": [
+          "Paul Kevin Jonas II",
+          "Kevin Jr."
+        ]
+      },
+      {
+        "id": "person:Q22338877",
+        "label": "Jung Kook",
+        "aliases": [
+          "Jeon Jeong-guk",
+          "Jeon Jung-kook",
+          "Jungkook",
+          "Kookie",
+          "JK",
+          "Jeon Jungkook"
+        ]
+      },
+      {
+        "id": "person:xc-v-singer",
+        "label": "V (singer)",
+        "aliases": [
+          "Kim Taehyung",
+          "Taehyung",
+          "Kim Tae-hyung",
+          "V of BTS",
+          "V BTS",
+          "Taetae",
+          "V"
+        ]
+      },
+      {
+        "id": "person:Q20947093",
+        "label": "Jimin",
+        "aliases": [
+          "Park Ji-min",
+          "Park Jimin"
+        ]
+      },
+      {
+        "id": "person:xp-rm-rapper",
+        "label": "RM (rapper)",
+        "aliases": [
+          "RM",
+          "Kim Namjoon",
+          "Rap Monster"
+        ]
+      },
+      {
+        "id": "person:Q21075020",
+        "label": "Suga",
+        "aliases": [
+          "Agust D",
+          "Min Yoon-gi",
+          "yoongi"
+        ]
+      },
+      {
+        "id": "person:xp-jin-singer",
+        "label": "Jin (singer)",
+        "aliases": [
+          "Jin",
+          "Kim Seokjin",
+          "Jin (BTS)"
+        ]
+      },
+      {
+        "id": "person:Q16236223",
+        "label": "J-Hope",
+        "aliases": [
+          "Jung Ho-seok",
+          "Jung Hoseok",
+          "Hobi",
+          "jhope"
+        ]
+      },
+      {
+        "id": "person:Q214466",
+        "label": "Nick Carter",
+        "aliases": [
+          "Nickolas Gene \"Nick\" Carter",
+          "Nickolas Gene Carter"
+        ]
+      },
+      {
+        "id": "person:xp-aj-mclean",
+        "label": "AJ McLean",
+        "aliases": [
+          "A. J. McLean",
+          "Alexander James McLean"
+        ]
+      },
+      {
+        "id": "person:xp-brian-littrell",
+        "label": "Brian Littrell",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-howie-dorough",
+        "label": "Howie Dorough",
+        "aliases": [
+          "Howie D",
+          "Howie D."
+        ]
+      },
+      {
+        "id": "person:xp-kevin-richardson-singer",
+        "label": "Kevin Richardson (singer)",
+        "aliases": [
+          "Kevin Richardson"
+        ]
+      },
+      {
+        "id": "person:xp-donnie-wahlberg",
+        "label": "Donnie Wahlberg",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-jordan-knight",
+        "label": "Jordan Knight",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-joey-mcintyre",
+        "label": "Joey McIntyre",
+        "aliases": [
+          "Joe McIntyre"
+        ]
+      },
+      {
+        "id": "person:michael-jackson",
+        "label": "Michael Jackson",
+        "aliases": [
+          "King of Pop",
+          "Jacko",
+          "Michael Joseph Jackson",
+          "Michael Josef Jackson",
+          "mike jackson",
+          "rey del pop",
+          "MJ"
+        ]
+      },
+      {
+        "id": "person:xc-jermaine-jackson",
+        "label": "Jermaine Jackson",
+        "aliases": [
+          "Jermaine La Jaune Jackson"
+        ]
+      },
+      {
+        "id": "person:xc-bobby-brown",
+        "label": "Bobby Brown",
+        "aliases": []
+      },
+      {
+        "id": "person:Q128799",
+        "label": "Ricky Martin",
+        "aliases": []
+      },
+      {
+        "id": "person:Q47875",
+        "label": "Robbie Williams",
+        "aliases": [
+          "Robert Peter \"Robbie\" Williams"
+        ]
+      },
+      {
+        "id": "person:xp-gary-barlow",
+        "label": "Gary Barlow",
+        "aliases": []
+      },
+      {
+        "id": "person:Q311467",
+        "label": "Ronan Keating",
+        "aliases": [
+          "Ronan Patrick John Keating"
+        ]
+      },
+      {
+        "id": "person:xp-shane-filan",
+        "label": "Shane Filan",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-max-george",
+        "label": "Max George",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-logan-henderson",
+        "label": "Logan Henderson",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-carlos-penavega",
+        "label": "Carlos PenaVega",
+        "aliases": [
+          "Carlos Pena",
+          "Carlos Peña"
+        ]
+      },
+      {
+        "id": "person:Q209186",
+        "label": "James Mason",
+        "aliases": [
+          "James Neville Mason"
+        ]
+      },
+      {
+        "id": "person:xp-kendall-schmidt",
+        "label": "Kendall Schmidt",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-daniel-seavey",
+        "label": "Daniel Seavey",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-jonah-marais",
+        "label": "Jonah Marais",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-corbyn-besson",
+        "label": "Corbyn Besson",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-zach-herron",
+        "label": "Zach Herron",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-jack-avery",
+        "label": "Jack Avery",
+        "aliases": []
+      },
+      {
+        "id": "person:Q482991",
+        "label": "Taeyang",
+        "aliases": [
+          "Sol",
+          "Dong Young-bae"
+        ]
+      },
+      {
+        "id": "person:xc-g-dragon",
+        "label": "G-Dragon",
+        "aliases": [
+          "GD",
+          "G Dragon",
+          "Kwon Ji-yong"
+        ]
+      },
+      {
+        "id": "person:xp-felix-singer",
+        "label": "Felix (singer)",
+        "aliases": [
+          "Lee Felix",
+          "Felix (Stray Kids)",
+          "Felix Lee"
+        ]
+      },
+      {
+        "id": "person:xp-bang-chan",
+        "label": "Bang Chan",
+        "aliases": [
+          "Chris Bang",
+          "Christopher Bang"
+        ]
+      },
+      {
+        "id": "person:xk7-huh-yunjin",
+        "label": "Huh Yunjin",
+        "aliases": [
+          "Yunjin"
+        ]
+      },
+      {
+        "id": "person:xp-han-singer",
+        "label": "Han (singer)",
+        "aliases": [
+          "Han Jisung",
+          "Han (Stray Kids)"
+        ]
+      },
+      {
+        "id": "person:xp-mark-lee",
+        "label": "Mark Lee",
+        "aliases": [
+          "Mark (NCT)",
+          "Mark Lee (NCT)"
+        ]
+      },
+      {
+        "id": "person:xp-taeyong",
+        "label": "Taeyong",
+        "aliases": [
+          "Lee Taeyong",
+          "Taeyong (NCT)"
+        ]
+      },
+      {
+        "id": "person:xp-jaehyun",
+        "label": "Jaehyun",
+        "aliases": [
+          "Jung Jaehyun",
+          "Jaehyun (NCT)"
+        ]
+      },
+      {
+        "id": "person:xp-sophia-laforteza",
+        "label": "Sophia Laforteza",
+        "aliases": [
+          "Sophia (Katseye)"
+        ]
+      },
+      {
+        "id": "person:xp-lara-raj",
+        "label": "Lara Raj",
+        "aliases": [
+          "Lara (Katseye)"
+        ]
+      },
+      {
+        "id": "person:xp-manon-bannerman",
+        "label": "Manon Bannerman",
+        "aliases": [
+          "Manon",
+          "Manon (Katseye)"
+        ]
+      },
+      {
+        "id": "person:xp-daniela-avanzini",
+        "label": "Daniela Avanzini",
+        "aliases": [
+          "Daniela (Katseye)"
+        ]
+      },
+      {
+        "id": "person:xp-megan-skiendiel",
+        "label": "Megan Skiendiel",
+        "aliases": [
+          "Megan (Katseye)"
+        ]
+      },
+      {
+        "id": "person:xp-yoonchae",
+        "label": "Yoonchae",
+        "aliases": [
+          "Jeong Yoon-chae",
+          "Yoon-chae"
+        ]
+      },
+      {
+        "id": "person:Q464645",
+        "label": "Bae Suzy",
+        "aliases": [
+          "Suzy",
+          "Bae Su-ji"
+        ]
+      },
+      {
+        "id": "person:Q483683",
+        "label": "CL",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-sandara-park",
+        "label": "Sandara Park",
+        "aliases": [
+          "Dara",
+          "Sandara"
+        ]
+      },
+      {
+        "id": "person:xk7-park-bom",
+        "label": "Park Bom",
+        "aliases": [
+          "Bom"
+        ]
+      },
+      {
+        "id": "person:xk7-minzy",
+        "label": "Minzy",
+        "aliases": [
+          "Gong Min-ji"
+        ]
+      },
+      {
+        "id": "person:xk7-chuu",
+        "label": "Chuu (singer)",
+        "aliases": [
+          "Chuu",
+          "Kim Ji-woo"
+        ]
+      },
+      {
+        "id": "person:xk7-gowon",
+        "label": "Gowon",
+        "aliases": [
+          "Park Chae-won"
+        ]
+      },
+      {
+        "id": "person:xk7-kim-chae-won",
+        "label": "Kim Chae-won",
+        "aliases": [
+          "Kim Chaewon",
+          "Chaewon"
+        ]
+      },
+      {
+        "id": "person:xk7-jo-yu-ri",
+        "label": "Jo Yu-ri",
+        "aliases": [
+          "Jo Yuri"
+        ]
+      },
+      {
+        "id": "person:xk7-chungha",
+        "label": "Chungha",
+        "aliases": [
+          "Kim Chung-ha",
+          "Chung Ha"
+        ]
+      },
+      {
+        "id": "person:xk7-gehlee-dangca",
+        "label": "Gehlee Dangca",
+        "aliases": [
+          "Gehlee"
+        ]
+      },
+      {
+        "id": "person:Q496501",
+        "label": "Sulli",
+        "aliases": [
+          "Choi Jin-ri",
+          "Choi Seol-ri",
+          "Seolli",
+          "Sulli Choi"
+        ]
+      },
+      {
+        "id": "person:xk7-krystal-jung",
+        "label": "Krystal Jung",
+        "aliases": [
+          "Krystal (singer)",
+          "Jung Soo-jung"
+        ]
+      },
+      {
+        "id": "person:xk7-hyolyn",
+        "label": "Hyolyn",
+        "aliases": []
+      },
+      {
+        "id": "person:Q494996",
+        "label": "Goo Hara",
+        "aliases": [
+          "Gu Hara",
+          "Koo Hara"
+        ]
+      },
+      {
+        "id": "person:Q15934116",
+        "label": "Seulgi",
+        "aliases": [
+          "Kang Seul-gi",
+          "Kang Seulgi",
+          "Seul-gi Kang",
+          "Seulgi Kang"
+        ]
+      },
+      {
+        "id": "person:xk7-sakura-miyawaki",
+        "label": "Sakura Miyawaki",
+        "aliases": [
+          "Miyawaki Sakura"
+        ]
+      },
+      {
+        "id": "person:xk7-kazuha",
+        "label": "Kazuha (singer)",
+        "aliases": [
+          "Kazuha",
+          "Nakamura Kazuha"
+        ]
+      },
+      {
+        "id": "person:xk7-yeji",
+        "label": "Yeji",
+        "aliases": [
+          "Hwang Ye-ji"
+        ]
+      },
+      {
+        "id": "person:xk7-jeongyeon",
+        "label": "Jeongyeon",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-dahyun",
+        "label": "Dahyun",
+        "aliases": [
+          "Kim Da-hyun"
+        ]
+      },
+      {
+        "id": "person:xk7-haerin",
+        "label": "Haerin",
+        "aliases": [
+          "Kang Hae-rin"
+        ]
+      },
+      {
+        "id": "person:xk7-wheein",
+        "label": "Wheein",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-moonbyul",
+        "label": "Moonbyul",
+        "aliases": []
+      },
+      {
+        "id": "person:Q189132",
+        "label": "Sophie Monk",
+        "aliases": [
+          "Sophie Charlene Akland Monk"
+        ]
+      },
+      {
+        "id": "person:Q155079",
+        "label": "Missy Elliott",
+        "aliases": [
+          "Miss E",
+          "Misdemeanor",
+          "Melissa Elliott"
+        ]
+      },
+      {
+        "id": "person:xc-hayley-kiyoko",
+        "label": "Hayley Kiyoko",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-michelle-visage",
+        "label": "Michelle Visage",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-china-anne-mcclain",
+        "label": "China Anne McClain",
+        "aliases": [
+          "China McClain"
+        ]
+      },
+      {
+        "id": "person:Q231106",
+        "label": "Joan Jett",
+        "aliases": [
+          "Joan Marie Larkin"
+        ]
+      },
+      {
+        "id": "person:xc-cherie-currie",
+        "label": "Cherie Currie",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-lita-ford",
+        "label": "Lita Ford",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-louise-redknapp",
+        "label": "Louise Redknapp",
+        "aliases": [
+          "Louise Nurding"
+        ]
+      },
+      {
+        "id": "person:xk7-shaznay-lewis",
+        "label": "Shaznay Lewis",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-nicole-appleton",
+        "label": "Nicole Appleton",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-natalie-appleton",
+        "label": "Natalie Appleton",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-frankie-bridge",
+        "label": "Frankie Bridge",
+        "aliases": [
+          "Frankie Sandford"
+        ]
+      },
+      {
+        "id": "person:xk7-mollie-king",
+        "label": "Mollie King",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-rochelle-humes",
+        "label": "Rochelle Humes",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-una-healy",
+        "label": "Una Healy",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-susanna-hoffs",
+        "label": "Susanna Hoffs",
+        "aliases": []
+      },
+      {
+        "id": "person:Q18814",
+        "label": "Jessie J",
+        "aliases": [
+          "Jessica Cornish",
+          "Jessica Ellen Cornish"
+        ]
+      },
+      {
+        "id": "person:Q121507",
+        "label": "Alicia Keys",
+        "aliases": [
+          "Lellow"
+        ]
+      },
+      {
+        "id": "person:xc-joey-fatone",
+        "label": "Joey Fatone",
+        "aliases": [
+          "Joseph Anthony Fatone Jr",
+          "Joey Fatone Jr."
+        ]
+      },
+      {
+        "id": "person:xc-raven-symone",
+        "label": "Raven-Symoné",
+        "aliases": [
+          "Raven Symone",
+          "Raven-Symone",
+          "Raven Symoné"
+        ]
+      },
+      {
+        "id": "person:Q38111",
+        "label": "Leonardo DiCaprio",
+        "aliases": [
+          "Leonardo Wilhelm DiCaprio",
+          "Leo DiCaprio",
+          "Di Caprio",
+          "Leo Di Caprio",
+          "Leonardo Di Caprio",
+          "di caprio",
+          "decaprio",
+          "dicaprio",
+          "leo dicaprio"
+        ]
+      },
+      {
+        "id": "person:Q313388",
+        "label": "Jonah Hill",
+        "aliases": [
+          "Jonah Hill Feldstein"
+        ]
+      },
+      {
+        "id": "person:Q1924847",
+        "label": "Margot Robbie",
+        "aliases": [
+          "Margot Elise Robbie"
+        ]
+      },
+      {
+        "id": "person:Q188955",
+        "label": "Matthew McConaughey",
+        "aliases": [
+          "matt mcconaughey",
+          "mcconaughy",
+          "mcconaughay"
+        ]
+      },
+      {
+        "id": "person:xp-kyle-chandler",
+        "label": "Kyle Chandler",
+        "aliases": []
+      },
+      {
+        "id": "person:Q287607",
+        "label": "Rob Reiner",
+        "aliases": [
+          "Robert Reiner"
+        ]
+      },
+      {
+        "id": "person:Q362616",
+        "label": "Jon Bernthal",
+        "aliases": [
+          "Jonathan Bernthal",
+          "Jonathan E. \"Jon\" Bernthal",
+          "Jonathan E. Bernthal",
+          "Jonathan Edward Bernthal"
+        ]
+      },
+      {
+        "id": "person:Q189422",
+        "label": "Jean Dujardin",
+        "aliases": []
+      },
+      {
+        "id": "person:Q295964",
+        "label": "Jon Favreau",
+        "aliases": [
+          "Jonathan Favreau",
+          "Jonathan Kolia Favreau",
+          "jon favro"
+        ]
+      },
+      {
+        "id": "person:xp-joanna-lumley",
+        "label": "Joanna Lumley",
+        "aliases": []
+      },
+      {
+        "id": "person:Q5186320",
+        "label": "Cristin Milioti",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-christine-ebersole",
+        "label": "Christine Ebersole",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-shea-whigham",
+        "label": "Shea Whigham",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-kenneth-choi",
+        "label": "Kenneth Choi",
+        "aliases": [
+          "ken choi"
+        ]
+      },
+      {
+        "id": "person:xp-p-j-byrne",
+        "label": "P. J. Byrne",
+        "aliases": [
+          "PJ Byrne"
+        ]
+      },
+      {
+        "id": "person:xp-ethan-suplee",
+        "label": "Ethan Suplee",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-henry-zebrowski",
+        "label": "Henry Zebrowski",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-bo-dietl",
+        "label": "Bo Dietl",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-jordan-belfort",
+        "label": "Jordan Belfort",
+        "aliases": []
+      },
+      {
+        "id": "person:Q259913",
+        "label": "Spike Jonze",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-fran-lebowitz",
+        "label": "Fran Lebowitz",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-thomas-middleditch",
+        "label": "Thomas Middleditch",
+        "aliases": [
+          "tom middleditch"
+        ]
+      },
+      {
+        "id": "person:xp-aya-cash",
+        "label": "Aya Cash",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-edward-herrmann",
+        "label": "Edward Herrmann",
+        "aliases": [
+          "ed herrmann"
+        ]
+      },
+      {
+        "id": "person:Q165219",
+        "label": "Robert Downey Jr.",
+        "aliases": [
+          "RDJ",
+          "Robert Downey Junior",
+          "Robert Downey",
+          "rdj",
+          "robert downey"
+        ]
+      },
+      {
+        "id": "person:Q178348",
+        "label": "Chris Evans",
+        "aliases": [
+          "christopher evans",
+          "chris evans captain america",
+          "christopher robert evans"
+        ]
+      },
+      {
+        "id": "person:Q54314",
+        "label": "Chris Hemsworth",
+        "aliases": [
+          "christopher hemsworth",
+          "chris h"
+        ]
+      },
+      {
+        "id": "person:Q34436",
+        "label": "Scarlett Johansson",
+        "aliases": [
+          "ScarJo"
+        ]
+      },
+      {
+        "id": "person:Q41422",
+        "label": "Mark Ruffalo",
+        "aliases": [
+          "Mark Alan Ruffalo"
+        ]
+      },
+      {
+        "id": "person:Q23365",
+        "label": "Jeremy Renner",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2023710",
+        "label": "Tom Holland",
+        "aliases": [
+          "thomas holland",
+          "thomas stanley holland"
+        ]
+      },
+      {
+        "id": "person:Q165524",
+        "label": "Tobey Maguire",
+        "aliases": []
+      },
+      {
+        "id": "person:Q23891",
+        "label": "Andrew Garfield",
+        "aliases": []
+      },
+      {
+        "id": "person:chadwick-boseman",
+        "label": "Chadwick Boseman",
+        "aliases": [
+          "Chadwick Aaron Boseman"
+        ]
+      },
+      {
+        "id": "person:Q244674",
+        "label": "Benedict Cumberbatch",
+        "aliases": [
+          "Benedict Timothy Carlton Cumberbatch",
+          "ben cumberbatch"
+        ]
+      },
+      {
+        "id": "person:Q276525",
+        "label": "Paul Rudd",
+        "aliases": [
+          "Paul Stephen Rudd"
+        ]
+      },
+      {
+        "id": "person:Q29328",
+        "label": "Brie Larson",
+        "aliases": [
+          "Brianne Desaulniers",
+          "Brianne Larson",
+          "brie",
+          "brianne sidonie desaulniers"
+        ]
+      },
+      {
+        "id": "person:Q234644",
+        "label": "Elizabeth Olsen",
+        "aliases": [
+          "Elizabeth \"Lizzie\" Olsen",
+          "Elizabeth Chase Olsen",
+          "lizzy olsen"
+        ]
+      },
+      {
+        "id": "person:Q242707",
+        "label": "Paul Bettany",
+        "aliases": []
+      },
+      {
+        "id": "person:Q503706",
+        "label": "Chris Pratt",
+        "aliases": [
+          "christopher pratt",
+          "christopher michael pratt"
+        ]
+      },
+      {
+        "id": "person:Q190162",
+        "label": "Zoe Saldaña",
+        "aliases": [
+          "Zoe Yadira Saldaña Nazario",
+          "Zoë Yadira Saldaña-Perego"
+        ]
+      },
+      {
+        "id": "person:Q44158",
+        "label": "Dave Bautista",
+        "aliases": [
+          "Batista",
+          "David Bautista",
+          "David Michael Baustista",
+          "david michael bautista jr"
+        ]
+      },
+      {
+        "id": "person:Q205707",
+        "label": "Bradley Cooper",
+        "aliases": [
+          "Bradley Charles Cooper",
+          "Brad Cooper",
+          "B Cooper"
+        ]
+      },
+      {
+        "id": "person:Q178166",
+        "label": "Vin Diesel",
+        "aliases": [
+          "Mark Sinclair"
+        ]
+      },
+      {
+        "id": "person:Q231237",
+        "label": "Karen Gillan",
+        "aliases": [
+          "Karen Sheila Gillan"
+        ]
+      },
+      {
+        "id": "person:Q3395911",
+        "label": "Pom Klementieff",
+        "aliases": []
+      },
+      {
+        "id": "person:Q455898",
+        "label": "Sebastian Stan",
+        "aliases": []
+      },
+      {
+        "id": "person:Q511554",
+        "label": "Anthony Mackie",
+        "aliases": [
+          "Anthony Dwane Mackie"
+        ]
+      },
+      {
+        "id": "person:Q272019",
+        "label": "Don Cheadle",
+        "aliases": [
+          "Donald Frank Cheadle"
+        ]
+      },
+      {
+        "id": "person:Q295803",
+        "label": "Tom Hiddleston",
+        "aliases": [
+          "Tom Hiddleston Loki"
+        ]
+      },
+      {
+        "id": "person:Q192682",
+        "label": "Ryan Reynolds",
+        "aliases": [
+          "Golfian",
+          "Ryan Rodney Reynolds",
+          "Ryan Reynolds Deadpool"
+        ]
+      },
+      {
+        "id": "person:Q129591",
+        "label": "Hugh Jackman",
+        "aliases": []
+      },
+      {
+        "id": "person:Q16296",
+        "label": "Patrick Stewart",
+        "aliases": [
+          "patrick stuart",
+          "sir patrick stewart"
+        ]
+      },
+      {
+        "id": "person:Q1033016",
+        "label": "Halle Berry",
+        "aliases": [
+          "Halle Maria Berry",
+          "Maria Halle Berry"
+        ]
+      },
+      {
+        "id": "person:Q190794",
+        "label": "Famke Janssen",
+        "aliases": [
+          "Famke Beumer"
+        ]
+      },
+      {
+        "id": "person:Q485901",
+        "label": "James Marsden",
+        "aliases": [
+          "James Paul Marsden"
+        ]
+      },
+      {
+        "id": "person:Q199884",
+        "label": "Anna Paquin",
+        "aliases": []
+      },
+      {
+        "id": "person:Q193659",
+        "label": "James McAvoy",
+        "aliases": [
+          "James Andrew McAvoy"
+        ]
+      },
+      {
+        "id": "person:Q57147",
+        "label": "Michael Fassbender",
+        "aliases": [
+          "Fassy"
+        ]
+      },
+      {
+        "id": "person:Q189490",
+        "label": "Jennifer Lawrence",
+        "aliases": [
+          "JLaw",
+          "Jennifer Lawrence Maroney",
+          "Jen Lawrence",
+          "J-Law",
+          "jennifer shrader lawrence"
+        ]
+      },
+      {
+        "id": "person:Q298347",
+        "label": "Nicholas Hoult",
+        "aliases": [
+          "Nicholas Caradoc Hoult",
+          "Nick Hoult"
+        ]
+      },
+      {
+        "id": "person:Q240573",
+        "label": "Sophie Turner",
+        "aliases": [
+          "Sophie Belinda Turner"
+        ]
+      },
+      {
+        "id": "person:Q760896",
+        "label": "Tye Sheridan",
+        "aliases": []
+      },
+      {
+        "id": "person:Q785270",
+        "label": "Evan Peters",
+        "aliases": [
+          "Evan Thomas",
+          "Evan Thomas Peters Araya"
+        ]
+      },
+      {
+        "id": "person:Q45923",
+        "label": "Aaron Taylor-Johnson",
+        "aliases": [
+          "Aaron Perry Johnson"
+        ]
+      },
+      {
+        "id": "person:Q231726",
+        "label": "Hailee Steinfeld",
+        "aliases": []
+      },
+      {
+        "id": "person:Q22277803",
+        "label": "Florence Pugh",
+        "aliases": [
+          "Florence Rose Pugh",
+          "flo pugh"
+        ]
+      },
+      {
+        "id": "person:xc-simu-liu",
+        "label": "Simu Liu",
+        "aliases": [
+          "Simu Lee"
+        ]
+      },
+      {
+        "id": "person:Q5530706",
+        "label": "Gemma Chan",
+        "aliases": []
+      },
+      {
+        "id": "person:Q510848",
+        "label": "Richard Madden",
+        "aliases": []
+      },
+      {
+        "id": "person:Q125106",
+        "label": "Salma Hayek",
+        "aliases": [
+          "Salma Hayek Pinault"
+        ]
+      },
+      {
+        "id": "person:Q13909",
+        "label": "Angelina Jolie",
+        "aliases": [
+          "Angelina Jolie Pitt",
+          "Angie Jolie",
+          "Angelina Voight"
+        ]
+      },
+      {
+        "id": "person:xp-kumail-nanjiani",
+        "label": "Kumail Nanjiani",
+        "aliases": []
+      },
+      {
+        "id": "person:Q357607",
+        "label": "Kit Harington",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-iman-vellani",
+        "label": "Iman Vellani",
+        "aliases": []
+      },
+      {
+        "id": "person:Q19666388",
+        "label": "Teyonah Parris",
+        "aliases": []
+      },
+      {
+        "id": "person:Q271500",
+        "label": "Tessa Thompson",
+        "aliases": [
+          "Tessa Lynne Thompson"
+        ]
+      },
+      {
+        "id": "person:Q37876",
+        "label": "Natalie Portman",
+        "aliases": [
+          "Nat",
+          "Natalie Herschlag",
+          "Natalie Hershlag",
+          "Neta-Lee Herschlag"
+        ]
+      },
+      {
+        "id": "person:Q27489535",
+        "label": "Letitia Wright",
+        "aliases": [
+          "Letitia Michelle Wright"
+        ]
+      },
+      {
+        "id": "person:xc-winston-duke",
+        "label": "Winston Duke",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-tenoch-huerta",
+        "label": "Tenoch Huerta",
+        "aliases": [
+          "tenoch huerta mejia"
+        ]
+      },
+      {
+        "id": "person:Q336788",
+        "label": "Oscar Isaac",
+        "aliases": [
+          "Oscar Isaac Hernández Estrada"
+        ]
+      },
+      {
+        "id": "person:Q7688099",
+        "label": "Tatiana Maslany",
+        "aliases": [
+          "Tatiana Gabriele Maslany"
+        ]
+      },
+      {
+        "id": "person:Q454231",
+        "label": "Charlie Cox",
+        "aliases": [
+          "Charlie Thomas Cox",
+          "charlie cocks"
+        ]
+      },
+      {
+        "id": "person:Q258793",
+        "label": "Krysten Ritter",
+        "aliases": [
+          "Krysten Alyce Ritter"
+        ]
+      },
+      {
+        "id": "person:xp-mike-colter",
+        "label": "Mike Colter",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-finn-jones",
+        "label": "Finn Jones",
+        "aliases": []
+      },
+      {
+        "id": "person:Q172044",
+        "label": "Jennifer Garner",
+        "aliases": [
+          "Jennifer Anne Affleck",
+          "Jennifer Anne Garner",
+          "Jen Garner"
+        ]
+      },
+      {
+        "id": "person:Q483118",
+        "label": "Ben Affleck",
+        "aliases": [
+          "Ben Affleck-Boldt",
+          "Benjamin Affleck-Boldt",
+          "Benjamin Géza Affleck",
+          "Benjamin Géza Affleck-Boldt"
+        ]
+      },
+      {
+        "id": "person:Q138005",
+        "label": "Michael Keaton",
+        "aliases": [
+          "mike keaton",
+          "michael john douglas"
+        ]
+      },
+      {
+        "id": "person:Q45772",
+        "label": "Christian Bale",
+        "aliases": [
+          "Christian Charles Philip Bale",
+          "Christian Charles Phillip Bale",
+          "Christian Morgan Bale"
+        ]
+      },
+      {
+        "id": "person:Q23844",
+        "label": "George Clooney",
+        "aliases": [
+          "George Timothy Clooney"
+        ]
+      },
+      {
+        "id": "person:Q191084",
+        "label": "Val Kilmer",
+        "aliases": [
+          "Val Edward Kilmer"
+        ]
+      },
+      {
+        "id": "person:Q351156",
+        "label": "Adam West",
+        "aliases": []
+      },
+      {
+        "id": "person:Q36767",
+        "label": "Robert Pattinson",
+        "aliases": [
+          "Robert Douglas Thomas Pattinson",
+          "rob pattinson",
+          "rpatz",
+          "r-patz"
+        ]
+      },
+      {
+        "id": "person:Q295498",
+        "label": "Henry Cavill",
+        "aliases": []
+      },
+      {
+        "id": "person:Q174311",
+        "label": "Christopher Reeve",
+        "aliases": [
+          "Christopher D'Olier Reeve",
+          "Chris Reeve",
+          "Christopher Reeves",
+          "Chris Reeves"
+        ]
+      },
+      {
+        "id": "person:xc-brandon-routh",
+        "label": "Brandon Routh",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-dean-cain",
+        "label": "Dean Cain",
+        "aliases": [
+          "dean kane"
+        ]
+      },
+      {
+        "id": "person:Q200261",
+        "label": "Tom Welling",
+        "aliases": [
+          "Thomas Joseph Welling",
+          "Thomas Welling"
+        ]
+      },
+      {
+        "id": "person:xc-tyler-hoechlin",
+        "label": "Tyler Hoechlin",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-david-corenswet",
+        "label": "David Corenswet",
+        "aliases": []
+      },
+      {
+        "id": "person:Q185654",
+        "label": "Gal Gadot",
+        "aliases": [
+          "Gal Gadot Varsano"
+        ]
+      },
+      {
+        "id": "person:xc-lynda-carter",
+        "label": "Lynda Carter",
+        "aliases": []
+      },
+      {
+        "id": "person:Q315271",
+        "label": "Jason Momoa",
+        "aliases": [
+          "Joseph Jason Namakaeha Momoa"
+        ]
+      },
+      {
+        "id": "person:Q508049",
+        "label": "Ezra Miller",
+        "aliases": [
+          "Ezra Matthew Miller"
+        ]
+      },
+      {
+        "id": "person:xp-ray-fisher",
+        "label": "Ray Fisher",
+        "aliases": []
+      },
+      {
+        "id": "person:Q713820",
+        "label": "Grant Gustin",
+        "aliases": [
+          "Thomas Grant Gustin"
+        ]
+      },
+      {
+        "id": "person:Q616960",
+        "label": "Stephen Amell",
+        "aliases": [
+          "Stephen Adam Amell"
+        ]
+      },
+      {
+        "id": "person:Q46677",
+        "label": "Melissa Benoist",
+        "aliases": [
+          "Melissa Marie Benoist"
+        ]
+      },
+      {
+        "id": "person:Q40096",
+        "label": "Will Smith",
+        "aliases": [
+          "Willard Smith",
+          "Willard Carroll Smith Jr",
+          "the fresh prince"
+        ]
+      },
+      {
+        "id": "person:Q139638",
+        "label": "Zachary Levi",
+        "aliases": [
+          "zach levi",
+          "zack levi"
+        ]
+      },
+      {
+        "id": "person:Q42833024",
+        "label": "Asher Angel",
+        "aliases": []
+      },
+      {
+        "id": "person:Q10738",
+        "label": "Dwayne Johnson",
+        "aliases": [
+          "Dwayne The Rock Johnson",
+          "The Rock",
+          "dwayne the rock johnson",
+          "dwayne the rock",
+          "dwane the rock",
+          "Rocky Maivia",
+          "a rocha"
+        ]
+      },
+      {
+        "id": "person:Q81520",
+        "label": "Pierce Brosnan",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-aldis-hodge",
+        "label": "Aldis Hodge",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-sasha-calle",
+        "label": "Sasha Calle",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-milly-alcock",
+        "label": "Milly Alcock",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-xolo-mariduena",
+        "label": "Xolo Maridueña",
+        "aliases": [
+          "Xolo Mariduena"
+        ]
+      },
+      {
+        "id": "person:Q44437",
+        "label": "John Cena",
+        "aliases": [
+          "Cena",
+          "John Félix Anthony Cena",
+          "john xina"
+        ]
+      },
+      {
+        "id": "person:Q342604",
+        "label": "Idris Elba",
+        "aliases": [
+          "Big Driis the Londoner",
+          "DJ Big Driis",
+          "Idrissa Akuna Elba Obe"
+        ]
+      },
+      {
+        "id": "person:Q189694",
+        "label": "Wesley Snipes",
+        "aliases": [
+          "Wesley Trent Snipes"
+        ]
+      },
+      {
+        "id": "person:Q42869",
+        "label": "Nicolas Cage",
+        "aliases": [
+          "Nicolas Kim Coppola",
+          "Nic Cage",
+          "Nick Cage",
+          "Nicholas Cage",
+          "Nicolas Coppola",
+          "Nic Coppola"
+        ]
+      },
+      {
+        "id": "person:Q4440",
+        "label": "Eric Bana",
+        "aliases": [
+          "Eric Martin Andrew Banadinović"
+        ]
+      },
+      {
+        "id": "person:Q125904",
+        "label": "Edward Norton",
+        "aliases": [
+          "Ed Norton"
+        ]
+      },
+      {
+        "id": "person:xc-lou-ferrigno",
+        "label": "Lou Ferrigno",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-thomas-jane",
+        "label": "Thomas Jane",
+        "aliases": [
+          "tom jane"
+        ]
+      },
+      {
+        "id": "person:Q181678",
+        "label": "Dolph Lundgren",
+        "aliases": [
+          "Hans Lundgren"
+        ]
+      },
+      {
+        "id": "person:Q372947",
+        "label": "Ray Stevenson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q44077",
+        "label": "Jessica Alba",
+        "aliases": [
+          "Jessica Marie Alba",
+          "Jessica Warren",
+          "Jessica Marie Warren"
+        ]
+      },
+      {
+        "id": "person:Q295974",
+        "label": "Ioan Gruffudd",
+        "aliases": [
+          "ioan griffith"
+        ]
+      },
+      {
+        "id": "person:xp-michael-chiklis",
+        "label": "Michael Chiklis",
+        "aliases": []
+      },
+      {
+        "id": "person:Q267330",
+        "label": "Miles Teller",
+        "aliases": [
+          "Miles Alexander Teller"
+        ]
+      },
+      {
+        "id": "person:Q231249",
+        "label": "Kate Mara",
+        "aliases": [
+          "Kate Rooney Mara"
+        ]
+      },
+      {
+        "id": "person:Q3308007",
+        "label": "Michael B. Jordan",
+        "aliases": [
+          "mbj",
+          "michael bakari jordan"
+        ]
+      },
+      {
+        "id": "person:Q297071",
+        "label": "Jamie Bell",
+        "aliases": [
+          "Andrew James Matfin \"Jamie\" Bell"
+        ]
+      },
+      {
+        "id": "person:Q14752155",
+        "label": "Pedro Pascal",
+        "aliases": [
+          "José Pedro Balmaceda Pascal"
+        ]
+      },
+      {
+        "id": "person:Q6159535",
+        "label": "Vanessa Kirby",
+        "aliases": [
+          "Vanessa Noola Kirby"
+        ]
+      },
+      {
+        "id": "person:xc-joseph-quinn",
+        "label": "Joseph Quinn",
+        "aliases": [
+          "Joe Quinn"
+        ]
+      },
+      {
+        "id": "person:xc-ebon-moss-bachrach",
+        "label": "Ebon Moss-Bachrach",
+        "aliases": []
+      },
+      {
+        "id": "person:Q208026",
+        "label": "Tom Hardy",
+        "aliases": [
+          "Edward Thomas Hardy"
+        ]
+      },
+      {
+        "id": "person:Q484523",
+        "label": "Jared Leto",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2315802",
+        "label": "Dakota Johnson",
+        "aliases": [
+          "Dakota Mayi Johnson"
+        ]
+      },
+      {
+        "id": "person:Q49561909",
+        "label": "Sydney Sweeney",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-shameik-moore",
+        "label": "Shameik Moore",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-jake-johnson",
+        "label": "Jake Johnson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q510970",
+        "label": "Daniel Kaluuya",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-antony-starr",
+        "label": "Antony Starr",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-erin-moriarty",
+        "label": "Erin Moriarty",
+        "aliases": []
+      },
+      {
+        "id": "person:Q297064",
+        "label": "Chace Crawford",
+        "aliases": [
+          "Christopher Chace Crawford"
+        ]
+      },
+      {
+        "id": "person:Q193513",
+        "label": "Jensen Ackles",
+        "aliases": [
+          "Jensen Ross Ackles"
+        ]
+      },
+      {
+        "id": "person:xp-karen-fukuhara",
+        "label": "Karen Fukuhara",
+        "aliases": []
+      },
+      {
+        "id": "person:Q173399",
+        "label": "Elliot Page",
+        "aliases": [
+          "Ellen Page",
+          "Ellen Grace Philpotts-Page",
+          "Ellen Philpotts-Page",
+          "Elliot Philpotts-Page"
+        ]
+      },
+      {
+        "id": "person:xp-tom-hopper",
+        "label": "Tom Hopper",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-david-castaneda",
+        "label": "David Castañeda",
+        "aliases": [
+          "David Castaneda"
+        ]
+      },
+      {
+        "id": "person:xp-robert-sheehan",
+        "label": "Robert Sheehan",
+        "aliases": [
+          "rob sheehan"
+        ]
+      },
+      {
+        "id": "person:xp-emmy-raver-lampman",
+        "label": "Emmy Raver-Lampman",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-aidan-gallagher",
+        "label": "Aidan Gallagher",
+        "aliases": []
+      },
+      {
+        "id": "person:Q234959",
+        "label": "Hayley Atwell",
+        "aliases": []
+      },
+      {
+        "id": "person:Q4509",
+        "label": "Chloë Grace Moretz",
+        "aliases": [
+          "Chloe Moretz"
+        ]
+      },
+      {
+        "id": "person:Q220308",
+        "label": "Seth Rogen",
+        "aliases": []
+      },
+      {
+        "id": "person:Q41396",
+        "label": "Josh Brolin",
+        "aliases": [
+          "Josh James Brolin"
+        ]
+      },
+      {
+        "id": "person:xp-zazie-beetz",
+        "label": "Zazie Beetz",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-brianna-hildebrand",
+        "label": "Brianna Hildebrand",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-dafne-keen",
+        "label": "Dafne Keen",
+        "aliases": []
+      },
+      {
+        "id": "person:Q159778",
+        "label": "Michelle Pfeiffer",
+        "aliases": []
+      },
+      {
+        "id": "person:Q36301",
+        "label": "Anne Hathaway",
+        "aliases": []
+      },
+      {
+        "id": "person:Q227129",
+        "label": "Zoë Kravitz",
+        "aliases": [
+          "Zoë Isabella Kravitz"
+        ]
+      },
+      {
+        "id": "person:Q160392",
+        "label": "Evangeline Lilly",
+        "aliases": []
+      },
+      {
+        "id": "person:Q119798",
+        "label": "Michael Douglas",
+        "aliases": [
+          "Michael Kirk Douglas"
+        ]
+      },
+      {
+        "id": "person:Q165625",
+        "label": "Kathryn Newton",
+        "aliases": [
+          "katherine newton"
+        ]
+      },
+      {
+        "id": "person:xp-chloe-bennet",
+        "label": "Chloe Bennet",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-danielle-panabaker",
+        "label": "Danielle Panabaker",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-caity-lotz",
+        "label": "Caity Lotz",
+        "aliases": [
+          "katie lotz"
+        ]
+      },
+      {
+        "id": "person:Q229908",
+        "label": "Katie Cassidy",
+        "aliases": [
+          "Katherine Cassidy",
+          "Katie Cassidy Rodgers"
+        ]
+      },
+      {
+        "id": "person:xp-david-harewood",
+        "label": "David Harewood",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-ruby-rose",
+        "label": "Ruby Rose",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-javicia-leslie",
+        "label": "Javicia Leslie",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-cress-williams",
+        "label": "Cress Williams",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-brec-bassinger",
+        "label": "Brec Bassinger",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-brenton-thwaites",
+        "label": "Brenton Thwaites",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-anna-diop",
+        "label": "Anna Diop",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-teagan-croft",
+        "label": "Teagan Croft",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1258756",
+        "label": "Ryan Potter",
+        "aliases": []
+      },
+      {
+        "id": "person:Q196560",
+        "label": "Kelsey Grammer",
+        "aliases": [
+          "Allen Kelsey Grammer"
+        ]
+      },
+      {
+        "id": "person:xp-shawn-ashmore",
+        "label": "Shawn Ashmore",
+        "aliases": []
+      },
+      {
+        "id": "person:Q202792",
+        "label": "Rebecca Romijn",
+        "aliases": [
+          "Rebecca Alie Romijn",
+          "Rebecca Romijn-Stamos",
+          "Romy Romijn"
+        ]
+      },
+      {
+        "id": "person:Q236475",
+        "label": "Olivia Munn",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-alexandra-shipp",
+        "label": "Alexandra Shipp",
+        "aliases": []
+      },
+      {
+        "id": "person:Q716251",
+        "label": "Kodi Smit-McPhee",
+        "aliases": []
+      },
+      {
+        "id": "person:Q316629",
+        "label": "Alan Cumming",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-kitsch",
+        "label": "Taylor Kitsch",
+        "aliases": []
+      },
+      {
+        "id": "person:Q212064",
+        "label": "Channing Tatum",
+        "aliases": [
+          "Channing Matthew Tatum"
+        ]
+      },
+      {
+        "id": "person:Q193555",
+        "label": "Brendan Fraser",
+        "aliases": [
+          "Brendan James Fraser"
+        ]
+      },
+      {
+        "id": "person:Q315340",
+        "label": "Matt Bomer",
+        "aliases": [
+          "Matthew Bomer",
+          "Matthew Staton \"Matt\" Bomer",
+          "Matthew Staton Bomer"
+        ]
+      },
+      {
+        "id": "person:xp-diane-guerrero",
+        "label": "Diane Guerrero",
+        "aliases": []
+      },
+      {
+        "id": "person:Q229166",
+        "label": "Amber Heard",
+        "aliases": [
+          "Amber Laura Heard"
+        ]
+      },
+      {
+        "id": "person:Q228692",
+        "label": "Rosario Dawson",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-kevin-conroy",
+        "label": "Kevin Conroy",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-will-arnett",
+        "label": "Will Arnett",
+        "aliases": []
+      },
+      {
+        "id": "person:Q309555",
+        "label": "Michael Cera",
+        "aliases": [
+          "Michael Austin Cera"
+        ]
+      },
+      {
+        "id": "person:xp-craig-t-nelson",
+        "label": "Craig T. Nelson",
+        "aliases": [
+          "Craig Nelson"
+        ]
+      },
+      {
+        "id": "person:Q105660",
+        "label": "Holly Hunter",
+        "aliases": [
+          "Holly Patricia Hunter"
+        ]
+      },
+      {
+        "id": "person:Q172678",
+        "label": "Samuel L. Jackson",
+        "aliases": [
+          "Sam Jackson",
+          "Sam Leroy Jackson"
+        ]
+      },
+      {
+        "id": "person:Q35332",
+        "label": "Brad Pitt",
+        "aliases": []
+      },
+      {
+        "id": "person:Q218503",
+        "label": "Will Ferrell",
+        "aliases": [
+          "John Ferrell",
+          "William Ferrell"
+        ]
+      },
+      {
+        "id": "person:Q313039",
+        "label": "John Krasinski",
+        "aliases": [
+          "John Burke Krasinski"
+        ]
+      },
+      {
+        "id": "person:Q177311",
+        "label": "Joseph Gordon-Levitt",
+        "aliases": [
+          "Joseph Leonard Gordon-Levitt",
+          "jgl",
+          "joe gordon levitt"
+        ]
+      },
+      {
+        "id": "person:Q107069",
+        "label": "Chris O'Donnell",
+        "aliases": []
+      },
+      {
+        "id": "person:Q199945",
+        "label": "Alicia Silverstone",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-burt-ward",
+        "label": "Burt Ward",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-bill-bixby",
+        "label": "Bill Bixby",
+        "aliases": []
+      },
+      {
+        "id": "person:Q169452",
+        "label": "Shaquille O'Neal",
+        "aliases": [
+          "Shaq O'Neal",
+          "Shaq",
+          "Shaquille",
+          "the big diesel"
+        ]
+      },
+      {
+        "id": "person:Q200534",
+        "label": "Tilda Swinton",
+        "aliases": [
+          "Katherine Matilda \"Tilda\" Swinton",
+          "Katherine Matilda Swinton"
+        ]
+      },
+      {
+        "id": "person:xc-benedict-wong",
+        "label": "Benedict Wong",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-xochitl-gomez",
+        "label": "Xochitl Gomez",
+        "aliases": []
+      },
+      {
+        "id": "person:Q391359",
+        "label": "David Harbour",
+        "aliases": [
+          "David Kenneth Harbour"
+        ]
+      },
+      {
+        "id": "person:xc-wyatt-russell",
+        "label": "Wyatt Russell",
+        "aliases": [
+          "Wyatt Hawn Russell"
+        ]
+      },
+      {
+        "id": "person:xc-lewis-pullman",
+        "label": "Lewis Pullman",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-danny-ramirez",
+        "label": "Danny Ramirez",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-dominique-thorne",
+        "label": "Dominique Thorne",
+        "aliases": []
+      },
+      {
+        "id": "person:Q106286632",
+        "label": "Alaqua Cox",
+        "aliases": []
+      },
+      {
+        "id": "person:Q97319251",
+        "label": "May Calamawy",
+        "aliases": [
+          "May El Calamawy"
+        ]
+      },
+      {
+        "id": "person:xp-lia-mchugh",
+        "label": "Lia McHugh",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-lauren-ridloff",
+        "label": "Lauren Ridloff",
+        "aliases": []
+      },
+      {
+        "id": "person:Q26924801",
+        "label": "Brian Tyree Henry",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-ma-dong-seok",
+        "label": "Ma Dong-seok",
+        "aliases": [
+          "Don Lee"
+        ]
+      },
+      {
+        "id": "person:Q28542230",
+        "label": "Barry Keoghan",
+        "aliases": [
+          "barry kehoe"
+        ]
+      },
+      {
+        "id": "person:xp-damon-wayans-jr",
+        "label": "Damon Wayans Jr.",
+        "aliases": [
+          "damon wayans junior"
+        ]
+      },
+      {
+        "id": "person:Q232642",
+        "label": "Jamie Chung",
+        "aliases": [
+          "Jamie Jilynn Chung",
+          "Jimmy Chang"
+        ]
+      },
+      {
+        "id": "person:xp-scott-adsit",
+        "label": "Scott Adsit",
+        "aliases": []
+      },
+      {
+        "id": "person:Q240355",
+        "label": "Genesis Rodriguez",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-tj-miller",
+        "label": "T.J. Miller",
+        "aliases": [
+          "TJ Miller",
+          "T. J. Miller"
+        ]
+      },
+      {
+        "id": "person:Q40504",
+        "label": "Jim Carrey",
+        "aliases": [
+          "Jim Carey",
+          "James Carey",
+          "James Carrey",
+          "James Eugene Carey",
+          "James Eugene Carrey",
+          "Jim Eugene Carey",
+          "Jim Eugene Carrey",
+          "jim carrie"
+        ]
+      },
+      {
+        "id": "person:Q61693947",
+        "label": "Rachel Zegler",
+        "aliases": [
+          "Rachel Anne Zegler"
+        ]
+      },
+      {
+        "id": "person:Q309932",
+        "label": "Bruce Campbell",
+        "aliases": [
+          "Bruce Lorne Campbell"
+        ]
+      },
+      {
+        "id": "person:Q220698",
+        "label": "Ron Perlman",
+        "aliases": []
+      },
+      {
+        "id": "person:Q201927",
+        "label": "David Hasselhoff",
+        "aliases": [
+          "David Michael Hasselhoff",
+          "The Hoff"
+        ]
+      },
+      {
+        "id": "person:xc-jack-quaid",
+        "label": "Jack Quaid",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3454165",
+        "label": "Kevin Bacon",
+        "aliases": [
+          "Kevin Norwood Bacon"
+        ]
+      },
+      {
+        "id": "person:Q201279",
+        "label": "Woody Harrelson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q37079",
+        "label": "Tom Cruise",
+        "aliases": [
+          "Thomas Cruise Mapother IV",
+          "tom cruz"
+        ]
+      },
+      {
+        "id": "person:Q147077",
+        "label": "Emma Stone",
+        "aliases": [
+          "Emily Jean Stone"
+        ]
+      },
+      {
+        "id": "person:Q483907",
+        "label": "Jack Black",
+        "aliases": [
+          "Jablinski",
+          "Thomas Jacob \"Jack\" Black",
+          "Jack Black as Bowser"
+        ]
+      },
+      {
+        "id": "person:Q43416",
+        "label": "Keanu Reeves",
+        "aliases": [
+          "K.C. Reeves",
+          "Keanu Charles Reeves"
+        ]
+      },
+      {
+        "id": "person:Q16738674",
+        "label": "Daisy Ridley",
+        "aliases": [
+          "Daisy Jazz Isobel Ridley"
+        ]
+      },
+      {
+        "id": "person:Q317761",
+        "label": "Dominic Cooper",
+        "aliases": [
+          "Dominic Edward Cooper"
+        ]
+      },
+      {
+        "id": "person:Q42204",
+        "label": "Hugo Weaving",
+        "aliases": []
+      },
+      {
+        "id": "person:Q193048",
+        "label": "Laurence Fishburne",
+        "aliases": [
+          "larry fishburne"
+        ]
+      },
+      {
+        "id": "person:Q23466",
+        "label": "Chris Pine",
+        "aliases": [
+          "Christopher Whitelaw \"Chris\" Pine"
+        ]
+      },
+      {
+        "id": "person:Q241686",
+        "label": "Lake Bell",
+        "aliases": []
+      },
+      {
+        "id": "person:Q233619",
+        "label": "Hrithik Roshan",
+        "aliases": [
+          "Hrithik Roshan Nagrath"
+        ]
+      },
+      {
+        "id": "person:Q16202406",
+        "label": "Tiger Shroff",
+        "aliases": [
+          "Jai Hemant Shroff"
+        ]
+      },
+      {
+        "id": "person:xc-george-reeves",
+        "label": "George Reeves",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-kirk-alyn",
+        "label": "Kirk Alyn",
+        "aliases": []
+      },
+      {
+        "id": "person:Q205435",
+        "label": "Billy Zane",
+        "aliases": [
+          "William George \" Billy \" Zane, Jr."
+        ]
+      },
+      {
+        "id": "person:Q552176",
+        "label": "Steven Yeun",
+        "aliases": [
+          "Yeon Sang-yeop"
+        ]
+      },
+      {
+        "id": "person:Q150482",
+        "label": "J. K. Simmons",
+        "aliases": [
+          "JK Simmons",
+          "Jonathan Kimble \"J. K.\" Simmons",
+          "Jonathan Kimble Simmons"
+        ]
+      },
+      {
+        "id": "person:Q1319882",
+        "label": "Will Poulter",
+        "aliases": [
+          "William Jack \"Will\" Poulter",
+          "William Jack Poulter",
+          "William Poulter"
+        ]
+      },
+      {
+        "id": "person:Q170510",
+        "label": "Ian McKellen",
+        "aliases": [
+          "Ian Murray McKellen",
+          "Sir Ian McKellen",
+          "Sir Ian Murray McKellen"
+        ]
+      },
+      {
+        "id": "person:Q277978",
+        "label": "Topher Grace",
+        "aliases": [
+          "Christopher Grace"
+        ]
+      },
+      {
+        "id": "person:Q342549",
+        "label": "Nathan Fillion",
+        "aliases": [
+          "Nathan Christopher Fillion"
+        ]
+      },
+      {
+        "id": "person:Q20830731",
+        "label": "Isabela Merced",
+        "aliases": [
+          "Isabela Moner",
+          "Isabela Yolanda Moner",
+          "Isabela Yolanda Moner Pizarro"
+        ]
+      },
+      {
+        "id": "person:Q296500",
+        "label": "Terrence Howard",
+        "aliases": [
+          "Terrence Dashon Howard"
+        ]
+      },
+      {
+        "id": "person:Q1239933",
+        "label": "Donald Glover",
+        "aliases": [
+          "Childish Gambino"
+        ]
+      },
+      {
+        "id": "person:Q1362028",
+        "label": "Troye Sivan",
+        "aliases": [
+          "Troye Sivan Mellet"
+        ]
+      },
+      {
+        "id": "person:Q27452406",
+        "label": "Sadie Sink",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-aaron-pierre",
+        "label": "Aaron Pierre",
+        "aliases": []
+      },
+      {
+        "id": "person:Q23359",
+        "label": "Taylor Lautner",
+        "aliases": []
+      },
+      {
+        "id": "person:Q106596551",
+        "label": "Joe Locke",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-olivia-holt",
+        "label": "Olivia Holt",
+        "aliases": []
+      },
+      {
+        "id": "person:Q618352",
+        "label": "Kevin Hart",
+        "aliases": [
+          "Kevin Darnell Hart",
+          "Hart and Cube",
+          "kevin hart comedian",
+          "hart"
+        ]
+      },
+      {
+        "id": "person:Q2680",
+        "label": "Bruce Willis",
+        "aliases": []
+      },
+      {
+        "id": "person:Q26876",
+        "label": "Taylor Swift",
+        "aliases": [
+          "Tay Tay",
+          "Blank Space Taylor",
+          "tswift",
+          "t swift",
+          "taylor alison swift"
+        ]
+      },
+      {
+        "id": "person:dolly-parton",
+        "label": "Dolly Parton",
+        "aliases": [
+          "Dolly",
+          "dolly rebecca parton"
+        ]
+      },
+      {
+        "id": "person:Q131433",
+        "label": "Shania Twain",
+        "aliases": []
+      },
+      {
+        "id": "person:Q215546",
+        "label": "Carrie Underwood",
+        "aliases": [
+          "Carrie Marie Underwood"
+        ]
+      },
+      {
+        "id": "person:xp-kacey-musgraves",
+        "label": "Kacey Musgraves",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-miranda-lambert",
+        "label": "Miranda Lambert",
+        "aliases": []
+      },
+      {
+        "id": "person:Q229430",
+        "label": "Reba McEntire",
+        "aliases": [
+          "Reba Mc Entire",
+          "\"The Queen of Country\"",
+          "Reba Nell McEntire"
+        ]
+      },
+      {
+        "id": "person:Q464241",
+        "label": "Faith Hill",
+        "aliases": [
+          "Audrey Faith McGraw",
+          "Audrey Faith Perry"
+        ]
+      },
+      {
+        "id": "person:Q356487",
+        "label": "Tim McGraw (actor)",
+        "aliases": [
+          "Samuel Timothy McGraw",
+          "Timothy McGraw"
+        ]
+      },
+      {
+        "id": "person:Q216288",
+        "label": "Garth Brooks",
+        "aliases": []
+      },
+      {
+        "id": "person:johnny-cash",
+        "label": "Johnny Cash",
+        "aliases": [
+          "The Man in Black",
+          "J. R. Cash",
+          "John R. Cash"
+        ]
+      },
+      {
+        "id": "person:Q206112",
+        "label": "Willie Nelson",
+        "aliases": [
+          "Red Headed Stranger",
+          "Shotgun Willie",
+          "Willie Hugh Nelson"
+        ]
+      },
+      {
+        "id": "person:Q217160",
+        "label": "Kenny Rogers",
+        "aliases": [
+          "Kenneth Donald Rogers",
+          "Kenneth Ray Rogers",
+          "Kenny Ray Rogers"
+        ]
+      },
+      {
+        "id": "person:xc-keith-urban",
+        "label": "Keith Urban",
+        "aliases": [
+          "Keith Lionel Urban"
+        ]
+      },
+      {
+        "id": "person:xp-blake-shelton",
+        "label": "Blake Shelton",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-luke-bryan",
+        "label": "Luke Bryan",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-morgan-wallen",
+        "label": "Morgan Wallen",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-kane-brown",
+        "label": "Kane Brown",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-luke-combs",
+        "label": "Luke Combs",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-chris-stapleton",
+        "label": "Chris Stapleton",
+        "aliases": [
+          "chris staple"
+        ]
+      },
+      {
+        "id": "person:xc-zac-brown",
+        "label": "Zac Brown",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-leann-rimes",
+        "label": "LeAnn Rimes",
+        "aliases": [
+          "Leann Rimes"
+        ]
+      },
+      {
+        "id": "person:Q62591281",
+        "label": "Lil Nas X",
+        "aliases": [
+          "Lil Nas",
+          "Montero Hill",
+          "Montero Lamar Hill",
+          "Nas X",
+          "lilnasx",
+          "little nas x",
+          "lil nas"
+        ]
+      },
+      {
+        "id": "person:Q231259",
+        "label": "Billy Ray Cyrus",
+        "aliases": [
+          "William Ray Cyrus"
+        ]
+      },
+      {
+        "id": "person:Q273080",
+        "label": "Patsy Cline",
+        "aliases": [
+          "Virginia Patterson Hensley"
+        ]
+      },
+      {
+        "id": "person:Q272931",
+        "label": "Loretta Lynn",
+        "aliases": [
+          "Loretta Webb"
+        ]
+      },
+      {
+        "id": "person:Q206181",
+        "label": "Hank Williams",
+        "aliases": [
+          "Hank Senior",
+          "Hank Williams, Sr.",
+          "Hiram King \"Hank\" Williams",
+          "Hiram King Williams, Sr."
+        ]
+      },
+      {
+        "id": "person:xc-george-strait",
+        "label": "George Strait",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-alan-jackson",
+        "label": "Alan Jackson",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-brad-paisley",
+        "label": "Brad Paisley",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-dierks-bentley",
+        "label": "Dierks Bentley",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-jason-aldean",
+        "label": "Jason Aldean",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-sam-hunt",
+        "label": "Sam Hunt",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-thomas-rhett",
+        "label": "Thomas Rhett",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-maren-morris",
+        "label": "Maren Morris",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-gretchen-wilson",
+        "label": "Gretchen Wilson",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-martina-mcbride",
+        "label": "Martina McBride",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-trisha-yearwood",
+        "label": "Trisha Yearwood",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-wynonna-judd",
+        "label": "Wynonna Judd",
+        "aliases": [
+          "Wynonna"
+        ]
+      },
+      {
+        "id": "person:xp-naomi-judd",
+        "label": "Naomi Judd",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-lainey-wilson",
+        "label": "Lainey Wilson",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-zach-bryan",
+        "label": "Zach Bryan",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-vince-gill",
+        "label": "Vince Gill",
+        "aliases": []
+      },
+      {
+        "id": "person:Q162667",
+        "label": "Glen Campbell",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-waylon-jennings",
+        "label": "Waylon Jennings",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-merle-haggard",
+        "label": "Merle Haggard",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-emmylou-harris",
+        "label": "Emmylou Harris",
+        "aliases": [
+          "emmy lou",
+          "emmy lou harris"
+        ]
+      },
+      {
+        "id": "person:Q229375",
+        "label": "Linda Ronstadt",
+        "aliases": [
+          "Linda Marie Ronstadt"
+        ]
+      },
+      {
+        "id": "person:xp-kenny-chesney",
+        "label": "Kenny Chesney",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-toby-keith",
+        "label": "Toby Keith",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-hunter-hayes",
+        "label": "Hunter Hayes",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-cole-swindell",
+        "label": "Cole Swindell",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-mickey-guyton",
+        "label": "Mickey Guyton",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-carly-pearce",
+        "label": "Carly Pearce",
+        "aliases": [
+          "carly pierce"
+        ]
+      },
+      {
+        "id": "person:xp-gabby-barrett",
+        "label": "Gabby Barrett",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-kelsea-ballerini",
+        "label": "Kelsea Ballerini",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-hillary-scott",
+        "label": "Hillary Scott",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-megan-moroney",
+        "label": "Megan Moroney",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-bailey-zimmerman",
+        "label": "Bailey Zimmerman",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-tyler-childers",
+        "label": "Tyler Childers",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-sturgill-simpson",
+        "label": "Sturgill Simpson",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-charley-pride",
+        "label": "Charley Pride",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-conway-twitty",
+        "label": "Conway Twitty",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-tammy-wynette",
+        "label": "Tammy Wynette",
+        "aliases": []
+      },
+      {
+        "id": "person:Q463983",
+        "label": "Tanya Tucker",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-crystal-gayle",
+        "label": "Crystal Gayle",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-randy-travis",
+        "label": "Randy Travis",
+        "aliases": []
+      },
+      {
+        "id": "person:Q320264",
+        "label": "Clint Black",
+        "aliases": []
+      },
+      {
+        "id": "person:Q188235",
+        "label": "Travis Tritt",
+        "aliases": []
+      },
+      {
+        "id": "person:Q185165",
+        "label": "Olivia Newton-John",
+        "aliases": [
+          "Olivia Newton",
+          "onj"
+        ]
+      },
+      {
+        "id": "person:xp-chris-young",
+        "label": "Chris Young",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-jimmie-allen",
+        "label": "Jimmie Allen",
+        "aliases": [
+          "jimmy allen"
+        ]
+      },
+      {
+        "id": "person:xp-chase-rice",
+        "label": "Chase Rice",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-eric-church",
+        "label": "Eric Church",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-darius-rucker",
+        "label": "Darius Rucker",
+        "aliases": [
+          "Hootie"
+        ]
+      },
+      {
+        "id": "person:xp-jake-owen",
+        "label": "Jake Owen",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-lee-brice",
+        "label": "Lee Brice",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-brett-young",
+        "label": "Brett Young",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-jordan-davis",
+        "label": "Jordan Davis",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-russell-dickerson",
+        "label": "Russell Dickerson",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-riley-green",
+        "label": "Riley Green",
+        "aliases": [
+          "rylie green"
+        ]
+      },
+      {
+        "id": "person:xp-jelly-roll",
+        "label": "Jelly Roll",
+        "aliases": [
+          "jason deford"
+        ]
+      },
+      {
+        "id": "person:xp-shaboozey",
+        "label": "Shaboozey",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-ella-langley",
+        "label": "Ella Langley",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-jason-isbell",
+        "label": "Jason Isbell",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-brandi-carlile",
+        "label": "Brandi Carlile",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-margo-price",
+        "label": "Margo Price",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-roy-rogers",
+        "label": "Roy Rogers",
+        "aliases": []
+      },
+      {
+        "id": "person:Q342723",
+        "label": "Gene Autry",
+        "aliases": [
+          "Orvon Gene Autry"
+        ]
+      },
+      {
+        "id": "person:xp-ernest-tubb",
+        "label": "Ernest Tubb",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-buck-owens",
+        "label": "Buck Owens",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-jim-reeves",
+        "label": "Jim Reeves",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-marty-robbins",
+        "label": "Marty Robbins",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-ronnie-milsap",
+        "label": "Ronnie Milsap",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-barbara-mandrell",
+        "label": "Barbara Mandrell",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-lorrie-morgan",
+        "label": "Lorrie Morgan",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-sara-evans",
+        "label": "Sara Evans",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-jo-dee-messina",
+        "label": "Jo Dee Messina",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-lee-ann-womack",
+        "label": "Lee Ann Womack",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-julianne-hough",
+        "label": "Julianne Hough",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-cassadee-pope",
+        "label": "Cassadee Pope",
+        "aliases": [
+          "cassidy pope"
+        ]
+      },
+      {
+        "id": "person:xp-scotty-mccreery",
+        "label": "Scotty McCreery",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-lauren-alaina",
+        "label": "Lauren Alaina",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-kellie-pickler",
+        "label": "Kellie Pickler",
+        "aliases": []
+      },
+      {
+        "id": "person:Q16185856",
+        "label": "Bebe Rexha",
+        "aliases": [
+          "Bleta Rexha"
+        ]
+      },
+      {
+        "id": "person:Q233253",
+        "label": "June Carter Cash",
+        "aliases": [
+          "June Carter",
+          "Valerie June Carter Cash"
+        ]
+      },
+      {
+        "id": "person:Q208681",
+        "label": "Kris Kristofferson",
+        "aliases": [
+          "Kristoffer \"Kris\" Kristofferson",
+          "Kristoffer Kristian \"Kris\" Kristofferson",
+          "Kristoffer Kristofferson"
+        ]
+      },
+      {
+        "id": "person:elvis-presley",
+        "label": "Elvis Presley",
+        "aliases": [
+          "Elvis",
+          "The King of Rock and Roll",
+          "Elvis A. Presley",
+          "The King of Rock'n'Roll",
+          "King of Rock'n'Roll",
+          "Elvis Aaron Presley"
+        ]
+      },
+      {
+        "id": "person:xk7-ty-myers",
+        "label": "Ty Myers",
+        "aliases": [
+          "Ty Meyers"
+        ]
+      },
+      {
+        "id": "person:xk7-jon-pardi",
+        "label": "Jon Pardi",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-zach-top",
+        "label": "Zach Top",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-sam-barber",
+        "label": "Sam Barber",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-ilse-delange",
+        "label": "Ilse DeLange",
+        "aliases": [
+          "Ilse de Lange"
+        ]
+      },
+      {
+        "id": "person:xk7-trace-adkins",
+        "label": "Trace Adkins",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-cody-johnson",
+        "label": "Cody Johnson",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-keith-whitley",
+        "label": "Keith Whitley",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-slim-dusty",
+        "label": "Slim Dusty",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-david-allan-coe",
+        "label": "David Allan Coe",
+        "aliases": [
+          "David Allen Coe"
+        ]
+      },
+      {
+        "id": "person:xk7-hudson-westbrook",
+        "label": "Hudson Westbrook",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-parker-mccollum",
+        "label": "Parker McCollum",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-dylan-gossett",
+        "label": "Dylan Gossett",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-jessie-james-decker",
+        "label": "Jessie James Decker",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-tennessee-ernie-ford",
+        "label": "Tennessee Ernie Ford",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-jimmy-buffett",
+        "label": "Jimmy Buffett",
+        "aliases": [
+          "Jimmy Buffet"
+        ]
+      },
+      {
+        "id": "person:Q19848",
+        "label": "Lady Gaga",
+        "aliases": [
+          "Stefani Germanotta",
+          "Stefani Joanne Angelina Germanotta",
+          "Mother Monster"
+        ]
+      },
+      {
+        "id": "person:Q29564107",
+        "label": "Billie Eilish",
+        "aliases": [
+          "Billie Eilish Pirate Baird O'Connell",
+          "Billi Irish",
+          "billie eyelash"
+        ]
+      },
+      {
+        "id": "person:Q44333953",
+        "label": "Bad Bunny",
+        "aliases": [
+          "Benito Antonio Martínez Ocasio",
+          "Benito",
+          "el conejo malo",
+          "conejo malo"
+        ]
+      },
+      {
+        "id": "person:Q357645",
+        "label": "Frank Ocean",
+        "aliases": [
+          "Lonny Breaux"
+        ]
+      },
+      {
+        "id": "person:Q37150",
+        "label": "Lana Del Rey",
+        "aliases": [
+          "Lana",
+          "Lizzy Grant",
+          "May Jailer",
+          "Sparkle Jump Rope Queen",
+          "Lana Del Ray"
+        ]
+      },
+      {
+        "id": "person:Q167635",
+        "label": "Tyler, the Creator",
+        "aliases": [
+          "Tyler Okonma",
+          "Wolf Haley",
+          "Ace, the Creator",
+          "Bunnyhop",
+          "Poly/Mono",
+          "ThrashPolo",
+          "Tyler Haley",
+          "DJ Stank Daddy",
+          "ttc"
+        ]
+      },
+      {
+        "id": "person:Q51120673",
+        "label": "Doja Cat",
+        "aliases": []
+      },
+      {
+        "id": "person:Q483379",
+        "label": "Gwen Stefani",
+        "aliases": [
+          "Gwen Renée Stefani Shelton",
+          "Gwen Rossdale",
+          "Gwen Shelton"
+        ]
+      },
+      {
+        "id": "person:Q21621919",
+        "label": "Post Malone",
+        "aliases": [
+          "posty",
+          "austin post"
+        ]
+      },
+      {
+        "id": "person:Q13605596",
+        "label": "Travis Scott",
+        "aliases": [
+          "Jacques Bermon Webster",
+          "Jacques Webster II",
+          "la flame"
+        ]
+      },
+      {
+        "id": "person:Q7396400",
+        "label": "Sabrina Carpenter",
+        "aliases": [
+          "Brina"
+        ]
+      },
+      {
+        "id": "person:Q34086",
+        "label": "Justin Bieber",
+        "aliases": [
+          "Biebs",
+          "JB",
+          "Bieb's remix",
+          "justin drew bieber",
+          "justin beaver"
+        ]
+      },
+      {
+        "id": "person:Q22001324",
+        "label": "Karol G",
+        "aliases": [
+          "Carolina Giraldo Navarro",
+          "carol g",
+          "la bichota"
+        ]
+      },
+      {
+        "id": "person:Q2121062",
+        "label": "The Weeknd",
+        "aliases": [
+          "abel tesfaye",
+          "abel makkonen tesfaye",
+          "The Weekend",
+          "Weekend",
+          "the weeknd",
+          "theweeknd"
+        ]
+      },
+      {
+        "id": "person:Q5608",
+        "label": "Eminem",
+        "aliases": [
+          "MC Double M",
+          "Evil",
+          "Slim Shady",
+          "M&M",
+          "Marshall Mathers",
+          "EMINƎM",
+          "Marshall Bruce Mathers",
+          "Marshall Bruce Mathers III"
+        ]
+      },
+      {
+        "id": "person:Q151892",
+        "label": "Ariana Grande",
+        "aliases": [
+          "ari",
+          "ariana grande-butera"
+        ]
+      },
+      {
+        "id": "person:Q6397201",
+        "label": "Kevin Parker (musician)",
+        "aliases": []
+      },
+      {
+        "id": "person:Q130798",
+        "label": "Kendrick Lamar",
+        "aliases": [
+          "k dot",
+          "kdot",
+          "kung fu kenny",
+          "kendrick lamar duckworth"
+        ]
+      },
+      {
+        "id": "person:Q33240",
+        "label": "Drake (person)",
+        "aliases": [
+          "Drake",
+          "Aubrey Graham",
+          "Drizzy",
+          "champagne papi",
+          "champagnepapi",
+          "6 god",
+          "6god"
+        ]
+      },
+      {
+        "id": "person:Q272031",
+        "label": "Jack White",
+        "aliases": [
+          "Blind Jack Lazarus",
+          "Jack Doc Gillis",
+          "Jack III White",
+          "John Anthony White né Gillis",
+          "John S. O'Leary",
+          "Tall Poppy Red",
+          "Whip Triplet"
+        ]
+      },
+      {
+        "id": "person:Q15935",
+        "label": "Kanye West",
+        "aliases": [
+          "Kanye",
+          "Ye",
+          "Kanye Omari West",
+          "Yeezy"
+        ]
+      },
+      {
+        "id": "person:Q62766",
+        "label": "Jay-Z",
+        "aliases": [
+          "Shawn Carter",
+          "Shawn Corey Carter",
+          "jayz",
+          "jay z",
+          "hov",
+          "hova",
+          "jay zee",
+          "jigga"
+        ]
+      },
+      {
+        "id": "person:Q6078",
+        "label": "Dr. Dre",
+        "aliases": [
+          "Dre",
+          "Brickhard",
+          "doctor dre",
+          "andre young"
+        ]
+      },
+      {
+        "id": "person:Q6096",
+        "label": "Snoop Dogg",
+        "aliases": [
+          "Snoop",
+          "Doggfather",
+          "Snoop Rock",
+          "DJ Snoopadelic",
+          "FaZe Snoop",
+          "Niggarachi",
+          "Snoop Rock-Ski",
+          "snoop lion"
+        ]
+      },
+      {
+        "id": "person:prince",
+        "label": "Prince",
+        "aliases": [
+          "Prince Rogers Nelson",
+          "tafkap",
+          "the purple one",
+          "@3RDEYEGIRL",
+          "@PRINCE3EG",
+          "Artist Formerly Known as Prince",
+          "Azifwekaré",
+          "Ecnirp",
+          "The Artist (Formerly Known As Prince)",
+          "The artist formerly known as Prince",
+          "Yo Grandma!",
+          "Camille",
+          "Christopher",
+          "The Symbol",
+          "Jamie Starr",
+          "Ƭ̵̬̊",
+          "Alexander Nevermind",
+          "Austra Chanel"
+        ]
+      },
+      {
+        "id": "person:Q2599",
+        "label": "Paul McCartney",
+        "aliases": [
+          "Paul Ramon",
+          "Ian Iachimoe",
+          "Apollo C. Vermouth",
+          "James McCartney",
+          "Macca",
+          "paul mccartney beatles",
+          "sir paul",
+          "sir paul mccartney"
+        ]
+      },
+      {
+        "id": "person:Q180861",
+        "label": "Roger Waters",
+        "aliases": [
+          "George Roger Waters"
+        ]
+      },
+      {
+        "id": "person:Q42455",
+        "label": "Björk",
+        "aliases": [
+          "Björk Guðmundsdóttir",
+          "Biejörk"
+        ]
+      },
+      {
+        "id": "person:Q11901",
+        "label": "Beck",
+        "aliases": [
+          "Beck David Hansen",
+          "Beck Hansen",
+          "Bek David Campbell"
+        ]
+      },
+      {
+        "id": "person:Q188668",
+        "label": "Thom Yorke",
+        "aliases": [
+          "Thomas Edward Yorke",
+          "tom york"
+        ]
+      },
+      {
+        "id": "person:Q491252",
+        "label": "Robert Smith",
+        "aliases": [
+          "Robert James Smith"
+        ]
+      },
+      {
+        "id": "person:Q712860",
+        "label": "Chris Martin",
+        "aliases": [
+          "Christopher Martin",
+          "Christopher John Martin",
+          "Christopher Anthony John \"Chris\" Martin",
+          "Christopher Anthony John Martin",
+          "Christopher Anthony Martin"
+        ]
+      },
+      {
+        "id": "person:Q282722",
+        "label": "Trent Reznor",
+        "aliases": [
+          "Michael Trent Reznor"
+        ]
+      },
+      {
+        "id": "person:xp-dave-gahan",
+        "label": "Dave Gahan",
+        "aliases": []
+      },
+      {
+        "id": "person:xa-jack-johnson",
+        "label": "Jack Johnson",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-brandon-flowers",
+        "label": "Brandon Flowers",
+        "aliases": []
+      },
+      {
+        "id": "person:Q190576",
+        "label": "Matt Bellamy",
+        "aliases": [
+          "Matthew James Bellamy",
+          "care rata"
+        ]
+      },
+      {
+        "id": "person:Q272069",
+        "label": "Damon Albarn",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-caleb-followill",
+        "label": "Caleb Followill",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-win-butler",
+        "label": "Win Butler",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-julian-casablancas",
+        "label": "Julian Casablancas",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-dan-auerbach",
+        "label": "Dan Auerbach",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-ian-brown",
+        "label": "Ian Brown",
+        "aliases": []
+      },
+      {
+        "id": "person:Q448837",
+        "label": "André 3000",
+        "aliases": [
+          "andre benjamin",
+          "three stacks",
+          "3 stacks",
+          "andre 3k"
+        ]
+      },
+      {
+        "id": "person:xc-big-boi",
+        "label": "Big Boi",
+        "aliases": [
+          "Antwan Patton"
+        ]
+      },
+      {
+        "id": "person:Q295948",
+        "label": "Brian Johnson",
+        "aliases": [
+          "Brian Francis Johnson"
+        ]
+      },
+      {
+        "id": "person:xp-james-murphy",
+        "label": "James Murphy",
+        "aliases": []
+      },
+      {
+        "id": "person:Q11885",
+        "label": "Axl Rose",
+        "aliases": [
+          "Bill Bailey",
+          "Billy Bailey",
+          "Bill Rose",
+          "William Rose",
+          "Billy Rose",
+          "W. Axl Rose",
+          "W. Rose"
+        ]
+      },
+      {
+        "id": "person:Q81637",
+        "label": "Calvin Harris",
+        "aliases": [
+          "Stouffer",
+          "Adam Richard Wiles"
+        ]
+      },
+      {
+        "id": "person:xp-mark-hoppus",
+        "label": "Mark Hoppus",
+        "aliases": []
+      },
+      {
+        "id": "person:Q4270",
+        "label": "Tom DeLonge",
+        "aliases": [
+          "Boomer",
+          "Ava DeLonge",
+          "Big Oily Men",
+          "Jonas DeLonge",
+          "Thomas DeLonge",
+          "Thomas Matthew DeLonge",
+          "Thomas Matthew Delonge Jr.",
+          "Tom delong"
+        ]
+      },
+      {
+        "id": "person:Q712592",
+        "label": "Billie Joe Armstrong",
+        "aliases": [
+          "Billie Joe",
+          "Reverend Strychnine Twitch",
+          "William Joseph Armstrong",
+          "bj armstrong"
+        ]
+      },
+      {
+        "id": "person:Q204751",
+        "label": "Anthony Kiedis",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-zack-de-la-rocha",
+        "label": "Zack de la Rocha",
+        "aliases": [
+          "zackdelarocha"
+        ]
+      },
+      {
+        "id": "person:Q311621",
+        "label": "Maynard James Keenan",
+        "aliases": [
+          "mjk"
+        ]
+      },
+      {
+        "id": "person:xp-perry-farrell",
+        "label": "Perry Farrell",
+        "aliases": []
+      },
+      {
+        "id": "person:Q216708",
+        "label": "Liam Gallagher",
+        "aliases": []
+      },
+      {
+        "id": "person:Q193459",
+        "label": "Noel Gallagher",
+        "aliases": [
+          "Noel Thomas David Gallagher",
+          "Noel Thomas Gallagher"
+        ]
+      },
+      {
+        "id": "person:xp-ad-rock",
+        "label": "Ad-Rock",
+        "aliases": [
+          "Adam Horovitz"
+        ]
+      },
+      {
+        "id": "person:xp-mike-d",
+        "label": "Mike D",
+        "aliases": [
+          "Michael Diamond",
+          "mike dee"
+        ]
+      },
+      {
+        "id": "person:xp-adam-yauch",
+        "label": "Adam Yauch",
+        "aliases": [
+          "MCA",
+          "mca beastie boys"
+        ]
+      },
+      {
+        "id": "person:xp-beth-gibbons",
+        "label": "Beth Gibbons",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-thomas-mars",
+        "label": "Thomas Mars",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-martin-gore",
+        "label": "Martin Gore",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-regine-chassagne",
+        "label": "Régine Chassagne",
+        "aliases": [
+          "Regine Chassagne"
+        ]
+      },
+      {
+        "id": "person:Q19004",
+        "label": "Skrillex",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-fred-again",
+        "label": "Fred Again",
+        "aliases": [
+          "Fred again..",
+          "Fred again",
+          "Fred Gibson"
+        ]
+      },
+      {
+        "id": "person:robert-redford",
+        "label": "Robert Redford",
+        "aliases": [
+          "bob redford",
+          "Charles Robert Redford",
+          "The Legend of Hollywood",
+          "Charles Redford",
+          "Charles Redford Jr."
+        ]
+      },
+      {
+        "id": "person:Q346280",
+        "label": "Alan Ladd",
+        "aliases": [
+          "Alan Walbridge Ladd"
+        ]
+      },
+      {
+        "id": "person:Q312073",
+        "label": "Warner Baxter",
+        "aliases": [
+          "Warner Leroy Baxter"
+        ]
+      },
+      {
+        "id": "person:Q40103",
+        "label": "Toby Stephens",
+        "aliases": []
+      },
+      {
+        "id": "person:Q6181572",
+        "label": "Jeremy Jordan",
+        "aliases": []
+      },
+      {
+        "id": "person:Q19864737",
+        "label": "Ryan McCartan",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-reeve-carney",
+        "label": "Reeve Carney",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-isaac-cole-powell",
+        "label": "Isaac Cole Powell",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-jamie-muscato",
+        "label": "Jamie Muscato",
+        "aliases": []
+      },
+      {
+        "id": "person:Q545996",
+        "label": "Leonard Whiting",
+        "aliases": [
+          "Len Whiting"
+        ]
+      },
+      {
+        "id": "person:Q554412",
+        "label": "Douglas Booth",
+        "aliases": []
+      },
+      {
+        "id": "person:Q156178",
+        "label": "Leslie Howard",
+        "aliases": []
+      },
+      {
+        "id": "person:Q374045",
+        "label": "Laurence Harvey",
+        "aliases": []
+      },
+      {
+        "id": "person:Q44467",
+        "label": "Orlando Bloom",
+        "aliases": [
+          "Orlando Jonathan Blanchard Copeland Bloom",
+          "Orlando Jonathan Bloom"
+        ]
+      },
+      {
+        "id": "person:xp-josh-o-connor",
+        "label": "Josh O'Connor",
+        "aliases": []
+      },
+      {
+        "id": "person:xk7-kyle-allen-actor",
+        "label": "Kyle Allen (actor)",
+        "aliases": [
+          "Kyle Allen"
+        ]
+      },
+      {
+        "id": "person:Q902879",
+        "label": "Ranveer Singh",
+        "aliases": [
+          "Ranveer Singh Bhavnani"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 37,
+      "start": "t_person",
+      "questions": [
+        {
+          "text": "Name a singer who has been in a girl group or a boy band.",
+          "short": "In a girl group or boy band",
+          "seconds": 25,
+          "accept": [
+            "person:Q36153",
+            "person:Q184249",
+            "person:xc-michelle-williams-singer",
+            "person:Q18810940",
+            "person:xp-normani",
+            "person:Q36290",
+            "person:Q19845",
+            "person:Q19810",
+            "person:Q236005",
+            "person:Q151830",
+            "person:Q219878",
+            "person:Q167696",
+            "person:Q212772",
+            "person:xp-nadine-coyle",
+            "person:xp-sarah-harding",
+            "person:xp-kimberley-walsh",
+            "person:xp-nicola-roberts",
+            "person:Q19750540",
+            "person:xc-perrie-edwards",
+            "person:Q19750811",
+            "person:Q25939080",
+            "person:Q26707663",
+            "person:Q26262599",
+            "person:Q27655344",
+            "person:Q27655361",
+            "person:xp-ally-brooke",
+            "person:xp-lauren-jauregui",
+            "person:xp-dinah-jane",
+            "person:xp-mutya-buena",
+            "person:xp-keisha-buchanan",
+            "person:xp-siobhan-donaghy",
+            "person:xp-tionne-watkins",
+            "person:xp-rozonda-thomas",
+            "person:xc-lisa-lopes",
+            "person:Q180004",
+            "person:xc-patti-labelle",
+            "person:Q25652",
+            "person:xp-ronnie-spector",
+            "person:xp-darlene-love",
+            "person:Q233959",
+            "person:xp-tinashe",
+            "person:Q203223",
+            "person:xp-halle-bailey",
+            "person:xp-chloe-bailey",
+            "person:Q22804243",
+            "person:Q20688219",
+            "person:Q233371",
+            "person:Q19603912",
+            "person:xp-jeon-somi",
+            "person:xp-wendy",
+            "person:xp-irene",
+            "person:xp-kandi-burruss",
+            "person:xp-tamar-braxton",
+            "person:Q160009",
+            "person:Q36844",
+            "person:xp-kerry-katona",
+            "person:xp-natasha-hamilton",
+            "person:xp-siobhan-fahey",
+            "person:Q19182",
+            "person:xc-letoya-luckett",
+            "person:xp-aubrey-o-day",
+            "person:xp-dawn-richard",
+            "person:xc-adrienne-bailon",
+            "person:xp-naturi-naughton",
+            "person:xp-kiely-williams",
+            "person:xp-mary-wilson",
+            "person:xp-florence-ballard",
+            "person:xp-cindy-birdsong",
+            "person:xp-bonnie-pointer",
+            "person:xp-anita-pointer",
+            "person:xp-ruth-pointer",
+            "person:xp-june-pointer",
+            "person:xp-cindy-herron",
+            "person:xp-dawn-robinson",
+            "person:xp-terry-ellis",
+            "person:xp-maxine-jones",
+            "person:xp-kimberly-wyatt",
+            "person:xp-ashley-roberts",
+            "person:xp-melody-thornton",
+            "person:xp-jessica-sutta",
+            "person:xp-carmit-bachar",
+            "person:xp-rachel-stevens",
+            "person:Q234066",
+            "person:xp-sunmi",
+            "person:Q20145",
+            "person:xp-jessica-jung",
+            "person:xp-tiffany-young",
+            "person:Q466975",
+            "person:xp-momo",
+            "person:xp-sana",
+            "person:Q22774055",
+            "person:xp-solar",
+            "person:xp-miyeon",
+            "person:Q15818237",
+            "person:xp-soyeon",
+            "person:xp-karina",
+            "person:xp-winter",
+            "person:xp-minnie",
+            "person:xp-jang-won-young",
+            "person:xp-ahn-yu-jin",
+            "person:xp-danielle-marsh",
+            "person:xp-hanni",
+            "person:xp-minji",
+            "person:Q192410",
+            "person:Q34424",
+            "person:Q3626966",
+            "person:Q3624971",
+            "person:Q775231",
+            "person:Q2756349",
+            "person:Q3626950",
+            "person:Q43432",
+            "person:xc-jc-chasez",
+            "person:xc-lance-bass",
+            "person:Q201656",
+            "person:Q191088",
+            "person:Q210172",
+            "person:Q22338877",
+            "person:xc-v-singer",
+            "person:Q20947093",
+            "person:xp-rm-rapper",
+            "person:Q21075020",
+            "person:xp-jin-singer",
+            "person:Q16236223",
+            "person:Q214466",
+            "person:xp-aj-mclean",
+            "person:xp-brian-littrell",
+            "person:xp-howie-dorough",
+            "person:xp-kevin-richardson-singer",
+            "person:xp-donnie-wahlberg",
+            "person:xp-jordan-knight",
+            "person:xp-joey-mcintyre",
+            "person:michael-jackson",
+            "person:xc-jermaine-jackson",
+            "person:xc-bobby-brown",
+            "person:Q128799",
+            "person:Q47875",
+            "person:xp-gary-barlow",
+            "person:Q311467",
+            "person:xp-shane-filan",
+            "person:xp-max-george",
+            "person:xp-logan-henderson",
+            "person:xp-carlos-penavega",
+            "person:Q209186",
+            "person:xp-kendall-schmidt",
+            "person:xp-daniel-seavey",
+            "person:xp-jonah-marais",
+            "person:xp-corbyn-besson",
+            "person:xp-zach-herron",
+            "person:xp-jack-avery",
+            "person:Q482991",
+            "person:xc-g-dragon",
+            "person:xp-felix-singer",
+            "person:xp-bang-chan",
+            "person:xk7-huh-yunjin",
+            "person:xp-han-singer",
+            "person:xp-mark-lee",
+            "person:xp-taeyong",
+            "person:xp-jaehyun",
+            "person:xp-sophia-laforteza",
+            "person:xp-lara-raj",
+            "person:xp-manon-bannerman",
+            "person:xp-daniela-avanzini",
+            "person:xp-megan-skiendiel",
+            "person:xp-yoonchae",
+            "person:Q464645",
+            "person:Q483683",
+            "person:xk7-sandara-park",
+            "person:xk7-park-bom",
+            "person:xk7-minzy",
+            "person:xk7-chuu",
+            "person:xk7-gowon",
+            "person:xk7-kim-chae-won",
+            "person:xk7-jo-yu-ri",
+            "person:xk7-chungha",
+            "person:xk7-gehlee-dangca",
+            "person:Q496501",
+            "person:xk7-krystal-jung",
+            "person:xk7-hyolyn",
+            "person:Q494996",
+            "person:Q15934116",
+            "person:xk7-sakura-miyawaki",
+            "person:xk7-kazuha",
+            "person:xk7-yeji",
+            "person:xk7-jeongyeon",
+            "person:xk7-dahyun",
+            "person:xk7-haerin",
+            "person:xk7-wheein",
+            "person:xk7-moonbyul",
+            "person:Q189132",
+            "person:Q155079",
+            "person:xc-hayley-kiyoko",
+            "person:xk7-michelle-visage",
+            "person:xc-china-anne-mcclain",
+            "person:Q231106",
+            "person:xc-cherie-currie",
+            "person:xk7-lita-ford",
+            "person:xk7-louise-redknapp",
+            "person:xk7-shaznay-lewis",
+            "person:xk7-nicole-appleton",
+            "person:xk7-natalie-appleton",
+            "person:xk7-frankie-bridge",
+            "person:xk7-mollie-king",
+            "person:xk7-rochelle-humes",
+            "person:xk7-una-healy",
+            "person:xk7-susanna-hoffs"
+          ],
+          "obvious": [
+            "person:Q36153"
+          ],
+          "top": [
+            "Beyoncé",
+            "Kelly Rowland",
+            "Michelle Williams",
+            "Camila Cabello",
+            "Normani",
+            "Diana Ross",
+            "Geri Halliwell",
+            "Victoria Beckham"
+          ],
+          "obviousName": "Beyoncé",
+          "says": {
+            "person:Q26876": "She started out alone, with a guitar.",
+            "person:Q151892": "She started on Broadway, not in a group.",
+            "person:Q83287": "She started on Disney, not in a group.",
+            "person:Q1744": "She started out in rock bands, not a pop group.",
+            "person:Q483379": "No Doubt is a band, not a girl group.",
+            "person:Q40715": "She started as a dancer, not in a group."
+          },
+          "hint": "Think of One Direction, Blackpink or Destiny's Child."
+        },
+        {
+          "text": "Name a star of The Wolf of Wall Street.",
+          "short": "In The Wolf of Wall Street",
+          "seconds": 25,
+          "accept": [
+            "person:Q38111",
+            "person:Q313388",
+            "person:Q1924847",
+            "person:Q188955",
+            "person:xp-kyle-chandler",
+            "person:Q287607",
+            "person:Q362616",
+            "person:Q189422",
+            "person:Q295964",
+            "person:xp-joanna-lumley",
+            "person:Q5186320",
+            "person:xp-christine-ebersole",
+            "person:xp-shea-whigham",
+            "person:xp-kenneth-choi",
+            "person:xp-p-j-byrne",
+            "person:xp-ethan-suplee",
+            "person:xp-henry-zebrowski",
+            "person:xp-bo-dietl",
+            "person:xp-jordan-belfort",
+            "person:Q259913",
+            "person:xp-fran-lebowitz",
+            "person:xp-thomas-middleditch",
+            "person:xp-aya-cash",
+            "person:xp-edward-herrmann"
+          ],
+          "obvious": [
+            "person:Q38111"
+          ],
+          "top": [
+            "Leonardo DiCaprio",
+            "Jonah Hill",
+            "Margot Robbie",
+            "Matthew McConaughey",
+            "Kyle Chandler",
+            "Rob Reiner",
+            "Jon Bernthal",
+            "Jean Dujardin"
+          ],
+          "obviousName": "Leonardo DiCaprio",
+          "says": {
+            "person:Q41148": "He directed it. Not in front of the camera.",
+            "person:Q202765": "Not in this one.",
+            "person:Q35332": "Not in this one.",
+            "person:Q36949": "Not in this one.",
+            "person:Q20178": "Not in this one."
+          },
+          "hint": "He finally won his Oscar for The Revenant."
+        },
+        {
+          "text": "Pick an actor who has played a superhero.",
+          "short": "Played a superhero",
+          "seconds": 25,
+          "accept": [
+            "person:Q165219",
+            "person:Q178348",
+            "person:Q54314",
+            "person:Q34436",
+            "person:Q41422",
+            "person:Q23365",
+            "person:Q2023710",
+            "person:Q165524",
+            "person:Q23891",
+            "person:chadwick-boseman",
+            "person:Q244674",
+            "person:Q276525",
+            "person:Q29328",
+            "person:Q234644",
+            "person:Q242707",
+            "person:Q503706",
+            "person:Q190162",
+            "person:Q44158",
+            "person:Q205707",
+            "person:Q178166",
+            "person:Q231237",
+            "person:Q3395911",
+            "person:Q455898",
+            "person:Q511554",
+            "person:Q272019",
+            "person:Q295803",
+            "person:Q192682",
+            "person:Q129591",
+            "person:Q16296",
+            "person:Q1033016",
+            "person:Q190794",
+            "person:Q485901",
+            "person:Q199884",
+            "person:Q193659",
+            "person:Q57147",
+            "person:Q189490",
+            "person:Q298347",
+            "person:Q240573",
+            "person:Q760896",
+            "person:Q785270",
+            "person:Q45923",
+            "person:Q231726",
+            "person:Q22277803",
+            "person:xc-simu-liu",
+            "person:Q5530706",
+            "person:Q510848",
+            "person:Q125106",
+            "person:Q13909",
+            "person:xp-kumail-nanjiani",
+            "person:Q357607",
+            "person:xp-iman-vellani",
+            "person:Q19666388",
+            "person:Q271500",
+            "person:Q37876",
+            "person:Q27489535",
+            "person:xc-winston-duke",
+            "person:xc-tenoch-huerta",
+            "person:Q336788",
+            "person:Q7688099",
+            "person:Q454231",
+            "person:Q258793",
+            "person:xp-mike-colter",
+            "person:xp-finn-jones",
+            "person:Q362616",
+            "person:Q172044",
+            "person:Q483118",
+            "person:Q138005",
+            "person:Q45772",
+            "person:Q23844",
+            "person:Q191084",
+            "person:Q351156",
+            "person:Q36767",
+            "person:Q295498",
+            "person:Q174311",
+            "person:xc-brandon-routh",
+            "person:xc-dean-cain",
+            "person:Q200261",
+            "person:xc-tyler-hoechlin",
+            "person:xc-david-corenswet",
+            "person:Q185654",
+            "person:xc-lynda-carter",
+            "person:Q315271",
+            "person:Q508049",
+            "person:xp-ray-fisher",
+            "person:Q713820",
+            "person:Q616960",
+            "person:Q46677",
+            "person:Q1924847",
+            "person:Q40096",
+            "person:Q139638",
+            "person:Q42833024",
+            "person:Q10738",
+            "person:Q81520",
+            "person:xp-aldis-hodge",
+            "person:xc-sasha-calle",
+            "person:xc-milly-alcock",
+            "person:xp-xolo-mariduena",
+            "person:Q44437",
+            "person:Q342604",
+            "person:Q189694",
+            "person:Q42869",
+            "person:Q4440",
+            "person:Q125904",
+            "person:xc-lou-ferrigno",
+            "person:xp-thomas-jane",
+            "person:Q181678",
+            "person:Q372947",
+            "person:Q44077",
+            "person:Q295974",
+            "person:xp-michael-chiklis",
+            "person:Q267330",
+            "person:Q231249",
+            "person:Q3308007",
+            "person:Q297071",
+            "person:Q14752155",
+            "person:Q6159535",
+            "person:xc-joseph-quinn",
+            "person:xc-ebon-moss-bachrach",
+            "person:Q208026",
+            "person:Q484523",
+            "person:Q2315802",
+            "person:Q49561909",
+            "person:xp-shameik-moore",
+            "person:xp-jake-johnson",
+            "person:Q510970",
+            "person:xc-antony-starr",
+            "person:xp-erin-moriarty",
+            "person:Q297064",
+            "person:xp-aya-cash",
+            "person:Q193513",
+            "person:xp-karen-fukuhara",
+            "person:Q173399",
+            "person:xp-tom-hopper",
+            "person:xp-david-castaneda",
+            "person:xp-robert-sheehan",
+            "person:xp-emmy-raver-lampman",
+            "person:xp-aidan-gallagher",
+            "person:Q234959",
+            "person:Q4509",
+            "person:Q220308",
+            "person:Q41396",
+            "person:xp-zazie-beetz",
+            "person:xp-brianna-hildebrand",
+            "person:xp-dafne-keen",
+            "person:Q159778",
+            "person:Q36301",
+            "person:Q227129",
+            "person:Q160392",
+            "person:Q119798",
+            "person:Q165625",
+            "person:xp-chloe-bennet",
+            "person:xp-danielle-panabaker",
+            "person:xp-caity-lotz",
+            "person:Q229908",
+            "person:xp-david-harewood",
+            "person:xp-ruby-rose",
+            "person:xp-javicia-leslie",
+            "person:xp-cress-williams",
+            "person:xp-brec-bassinger",
+            "person:xp-brenton-thwaites",
+            "person:xp-anna-diop",
+            "person:xp-teagan-croft",
+            "person:Q1258756",
+            "person:Q196560",
+            "person:xp-shawn-ashmore",
+            "person:Q202792",
+            "person:Q236475",
+            "person:xp-alexandra-shipp",
+            "person:Q716251",
+            "person:Q316629",
+            "person:xc-taylor-kitsch",
+            "person:Q212064",
+            "person:Q193555",
+            "person:Q315340",
+            "person:xp-diane-guerrero",
+            "person:Q229166",
+            "person:Q228692",
+            "person:xc-kevin-conroy",
+            "person:xc-will-arnett",
+            "person:Q309555",
+            "person:xp-craig-t-nelson",
+            "person:Q105660",
+            "person:Q172678",
+            "person:Q35332",
+            "person:Q218503",
+            "person:Q313039",
+            "person:Q313388",
+            "person:Q177311",
+            "person:Q107069",
+            "person:Q199945",
+            "person:xp-burt-ward",
+            "person:xp-bill-bixby",
+            "person:Q169452",
+            "person:Q200534",
+            "person:xc-benedict-wong",
+            "person:xp-xochitl-gomez",
+            "person:Q391359",
+            "person:xc-wyatt-russell",
+            "person:xc-lewis-pullman",
+            "person:xc-danny-ramirez",
+            "person:xp-dominique-thorne",
+            "person:Q106286632",
+            "person:Q97319251",
+            "person:xp-lia-mchugh",
+            "person:xp-lauren-ridloff",
+            "person:Q26924801",
+            "person:xp-ma-dong-seok",
+            "person:Q28542230",
+            "person:xp-damon-wayans-jr",
+            "person:Q232642",
+            "person:xp-scott-adsit",
+            "person:Q240355",
+            "person:xp-tj-miller",
+            "person:Q40504",
+            "person:Q61693947",
+            "person:Q309932",
+            "person:Q220698",
+            "person:Q201927",
+            "person:xc-jack-quaid",
+            "person:Q3454165",
+            "person:Q201279",
+            "person:Q37079",
+            "person:Q147077",
+            "person:Q483907",
+            "person:Q43416",
+            "person:Q16738674",
+            "person:Q317761",
+            "person:Q42204",
+            "person:Q193048",
+            "person:Q3626966",
+            "person:Q23466",
+            "person:Q241686",
+            "person:Q233619",
+            "person:Q16202406",
+            "person:xc-george-reeves",
+            "person:xc-kirk-alyn",
+            "person:Q205435",
+            "person:Q552176",
+            "person:Q150482",
+            "person:Q1319882",
+            "person:Q170510",
+            "person:Q277978",
+            "person:Q342549",
+            "person:Q20830731",
+            "person:Q296500",
+            "person:Q1239933",
+            "person:Q1362028",
+            "person:Q27452406",
+            "person:xk7-aaron-pierre",
+            "person:xp-kyle-chandler",
+            "person:Q23359",
+            "person:Q106596551",
+            "person:xc-olivia-holt",
+            "person:Q618352",
+            "person:Q2680"
+          ],
+          "obvious": [
+            "person:Q165219",
+            "person:Q2023710",
+            "person:Q178348"
+          ],
+          "top": [
+            "Robert Downey Jr.",
+            "Chris Evans",
+            "Chris Hemsworth",
+            "Scarlett Johansson",
+            "Mark Ruffalo",
+            "Jeremy Renner",
+            "Tom Holland",
+            "Tobey Maguire"
+          ],
+          "obviousName": "Robert Downey Jr."
+        },
+        {
+          "text": "Which singer got their start in country music?",
+          "short": "Started in country",
+          "seconds": 25,
+          "accept": [
+            "person:Q26876",
+            "person:dolly-parton",
+            "person:Q131433",
+            "person:Q215546",
+            "person:xp-kacey-musgraves",
+            "person:xp-miranda-lambert",
+            "person:Q229430",
+            "person:Q464241",
+            "person:Q356487",
+            "person:Q216288",
+            "person:johnny-cash",
+            "person:Q206112",
+            "person:Q217160",
+            "person:xc-keith-urban",
+            "person:xp-blake-shelton",
+            "person:xp-luke-bryan",
+            "person:xp-morgan-wallen",
+            "person:xp-kane-brown",
+            "person:xp-luke-combs",
+            "person:xc-chris-stapleton",
+            "person:xc-zac-brown",
+            "person:xp-leann-rimes",
+            "person:Q62591281",
+            "person:Q231259",
+            "person:Q273080",
+            "person:Q272931",
+            "person:Q206181",
+            "person:xc-george-strait",
+            "person:xp-alan-jackson",
+            "person:xp-brad-paisley",
+            "person:xp-dierks-bentley",
+            "person:xp-jason-aldean",
+            "person:xp-sam-hunt",
+            "person:xp-thomas-rhett",
+            "person:xp-maren-morris",
+            "person:xp-gretchen-wilson",
+            "person:xp-martina-mcbride",
+            "person:xp-trisha-yearwood",
+            "person:xp-wynonna-judd",
+            "person:xp-naomi-judd",
+            "person:xc-lainey-wilson",
+            "person:xp-zach-bryan",
+            "person:xp-vince-gill",
+            "person:Q162667",
+            "person:xp-waylon-jennings",
+            "person:xp-merle-haggard",
+            "person:xp-emmylou-harris",
+            "person:Q229375",
+            "person:xp-kenny-chesney",
+            "person:xp-toby-keith",
+            "person:xp-hunter-hayes",
+            "person:xp-cole-swindell",
+            "person:xp-mickey-guyton",
+            "person:xp-carly-pearce",
+            "person:xp-gabby-barrett",
+            "person:xp-kelsea-ballerini",
+            "person:xp-hillary-scott",
+            "person:xp-megan-moroney",
+            "person:xp-bailey-zimmerman",
+            "person:xp-tyler-childers",
+            "person:xp-sturgill-simpson",
+            "person:xp-charley-pride",
+            "person:xp-conway-twitty",
+            "person:xc-tammy-wynette",
+            "person:Q463983",
+            "person:xp-crystal-gayle",
+            "person:xp-randy-travis",
+            "person:Q320264",
+            "person:Q188235",
+            "person:Q185165",
+            "person:xp-chris-young",
+            "person:xp-jimmie-allen",
+            "person:xp-chase-rice",
+            "person:xp-eric-church",
+            "person:xp-darius-rucker",
+            "person:xp-jake-owen",
+            "person:xp-lee-brice",
+            "person:xp-brett-young",
+            "person:xp-jordan-davis",
+            "person:xp-russell-dickerson",
+            "person:xp-riley-green",
+            "person:xp-jelly-roll",
+            "person:xp-shaboozey",
+            "person:xp-ella-langley",
+            "person:xp-jason-isbell",
+            "person:xp-brandi-carlile",
+            "person:xp-margo-price",
+            "person:xp-roy-rogers",
+            "person:Q342723",
+            "person:xp-ernest-tubb",
+            "person:xp-buck-owens",
+            "person:xp-jim-reeves",
+            "person:xp-marty-robbins",
+            "person:xp-ronnie-milsap",
+            "person:xp-barbara-mandrell",
+            "person:xp-lorrie-morgan",
+            "person:xp-sara-evans",
+            "person:xp-jo-dee-messina",
+            "person:xp-lee-ann-womack",
+            "person:xc-julianne-hough",
+            "person:xp-cassadee-pope",
+            "person:xp-scotty-mccreery",
+            "person:xp-lauren-alaina",
+            "person:xp-kellie-pickler",
+            "person:Q16185856",
+            "person:Q233253",
+            "person:Q208681",
+            "person:elvis-presley",
+            "person:xk7-ty-myers",
+            "person:xk7-jon-pardi",
+            "person:xk7-zach-top",
+            "person:xk7-sam-barber",
+            "person:xk7-ilse-delange",
+            "person:xk7-trace-adkins",
+            "person:xk7-cody-johnson",
+            "person:xk7-keith-whitley",
+            "person:xk7-slim-dusty",
+            "person:xk7-david-allan-coe",
+            "person:xk7-hudson-westbrook",
+            "person:xk7-parker-mccollum",
+            "person:xk7-dylan-gossett",
+            "person:xk7-jessie-james-decker",
+            "person:xk7-tennessee-ernie-ford",
+            "person:xk7-jimmy-buffett"
+          ],
+          "obvious": [
+            "person:Q26876"
+          ],
+          "top": [
+            "Taylor Swift",
+            "Dolly Parton",
+            "Shania Twain",
+            "Carrie Underwood",
+            "Kacey Musgraves",
+            "Miranda Lambert",
+            "Reba McEntire",
+            "Faith Hill"
+          ],
+          "obviousName": "Taylor Swift",
+          "says": {
+            "person:Q36153": "She went country later, not at the start.",
+            "person:Q21621919": "He went country later, not at the start.",
+            "person:Q4235": "Her dad did. She started on Disney.",
+            "person:Q19848": "She went country for one album, later on.",
+            "person:Q43432": "He started in a boy band.",
+            "person:Q483507": "She started on American Idol, singing pop."
+          }
+        },
+        {
+          "text": "Which star has headlined Coachella?",
+          "short": "Headlined Coachella",
+          "seconds": 25,
+          "accept": [
+            "person:Q36153",
+            "person:Q19848",
+            "person:Q29564107",
+            "person:Q3626966",
+            "person:Q44333953",
+            "person:Q357645",
+            "person:Q37150",
+            "person:Q167635",
+            "person:Q51120673",
+            "person:Q483379",
+            "person:Q21621919",
+            "person:Q13605596",
+            "person:Q7396400",
+            "person:Q34086",
+            "person:Q22001324",
+            "person:Q2121062",
+            "person:Q5608",
+            "person:Q151892",
+            "person:Q1239933",
+            "person:Q6397201",
+            "person:Q130798",
+            "person:Q33240",
+            "person:Q272031",
+            "person:Q15935",
+            "person:Q62766",
+            "person:Q6078",
+            "person:Q6096",
+            "person:prince",
+            "person:Q2599",
+            "person:Q180861",
+            "person:Q42455",
+            "person:Q11901",
+            "person:Q188668",
+            "person:Q491252",
+            "person:Q712860",
+            "person:Q282722",
+            "person:xp-dave-gahan",
+            "person:xa-jack-johnson",
+            "person:xp-brandon-flowers",
+            "person:Q190576",
+            "person:Q272069",
+            "person:xp-caleb-followill",
+            "person:xp-win-butler",
+            "person:xp-julian-casablancas",
+            "person:xp-dan-auerbach",
+            "person:xp-ian-brown",
+            "person:Q448837",
+            "person:xc-big-boi",
+            "person:Q295948",
+            "person:xp-james-murphy",
+            "person:Q11885",
+            "person:Q81637",
+            "person:Q26707663",
+            "person:Q26262599",
+            "person:Q27655344",
+            "person:Q27655361",
+            "person:xp-mark-hoppus",
+            "person:Q4270",
+            "person:Q712592",
+            "person:Q204751",
+            "person:xp-zack-de-la-rocha",
+            "person:Q311621",
+            "person:xp-perry-farrell",
+            "person:Q216708",
+            "person:Q193459",
+            "person:xp-ad-rock",
+            "person:xp-mike-d",
+            "person:xp-adam-yauch",
+            "person:xp-beth-gibbons",
+            "person:xp-thomas-mars",
+            "person:xp-martin-gore",
+            "person:xp-regine-chassagne"
+          ],
+          "obvious": [
+            "person:Q36153"
+          ],
+          "top": [
+            "Beyoncé",
+            "Lady Gaga",
+            "Billie Eilish",
+            "Harry Styles",
+            "Bad Bunny",
+            "Frank Ocean",
+            "Lana Del Rey",
+            "Tyler, the Creator"
+          ],
+          "obviousName": "Beyoncé",
+          "says": {
+            "person:Q26876": "She has never played Coachella.",
+            "person:Q36844": "She has never headlined it.",
+            "person:Q83287": "She has never headlined it.",
+            "person:Q42493": "She has never headlined it.",
+            "person:Q28843759": "She played it, but never as the headliner.",
+            "person:Q63243883": "She has never headlined it.",
+            "person:Q47447": "He has never headlined it.",
+            "person:Q1450": "He has never headlined it."
+          }
+        },
+        {
+          "text": "Which actor has played Jay Gatsby?",
+          "short": "Played Jay Gatsby",
+          "seconds": 25,
+          "accept": [
+            "person:Q38111",
+            "person:robert-redford",
+            "person:Q346280",
+            "person:Q312073",
+            "person:Q40103",
+            "person:Q6181572",
+            "person:Q19864737",
+            "person:xk7-reeve-carney",
+            "person:xk7-isaac-cole-powell",
+            "person:xk7-jamie-muscato"
+          ],
+          "obvious": [
+            "person:Q38111"
+          ],
+          "top": [
+            "Leonardo DiCaprio",
+            "Robert Redford",
+            "Alan Ladd",
+            "Warner Baxter",
+            "Toby Stephens",
+            "Jeremy Jordan",
+            "Ryan McCartan",
+            "Reeve Carney"
+          ],
+          "obviousName": "Leonardo DiCaprio",
+          "says": {
+            "person:Q165524": "He played Nick, who tells the story.",
+            "person:Q284876": "He played Nick, who tells the story.",
+            "person:Q381768": "He played Tom Buchanan.",
+            "person:Q357001": "He played Tom Buchanan.",
+            "person:Q219655": "She played Daisy.",
+            "person:Q202725": "She played Daisy.",
+            "person:Q35332": "Never Gatsby.",
+            "person:Q1924847": "Never Gatsby.",
+            "person:Q193815": "Never Gatsby."
+          },
+          "shy": true
+        },
+        {
+          "text": "Who has played Romeo in a Romeo and Juliet film?",
+          "short": "Romeo in a film",
+          "seconds": 25,
+          "accept": [
+            "person:Q38111",
+            "person:Q545996",
+            "person:Q554412",
+            "person:Q156178",
+            "person:Q374045",
+            "person:Q44467",
+            "person:xp-josh-o-connor",
+            "person:xk7-kyle-allen-actor",
+            "person:Q902879"
+          ],
+          "obvious": [
+            "person:Q38111"
+          ],
+          "top": [
+            "Leonardo DiCaprio",
+            "Leonard Whiting",
+            "Douglas Booth",
+            "Leslie Howard",
+            "Laurence Harvey",
+            "Orlando Bloom",
+            "Josh O'Connor",
+            "Kyle Allen"
+          ],
+          "obviousName": "Leonardo DiCaprio",
+          "says": {
+            "person:Q2023710": "He played Romeo on stage in London, not in a film.",
+            "person:Q867813": "She played Juliet.",
+            "person:Q231726": "She played Juliet.",
+            "person:Q234293": "She played Juliet.",
+            "person:Q13426679": "He played Tony in West Side Story, not Romeo.",
+            "person:Q711561": "He played Tony in West Side Story, not Romeo.",
+            "person:Q193659": "He voiced Gnomeo.",
+            "person:Q310551": "He played Mercutio.",
+            "person:Q295233": "He played Tybalt.",
+            "person:Q276525": "He played Paris.",
+            "person:Q19877770": "Never Romeo in a film."
+          },
+          "shy": true
+        }
+      ],
+      "route": [
+        "person:Q184249",
+        "person:Q1924847",
+        "person:Q2023710",
+        "person:dolly-parton",
+        "person:Q36153",
+        "person:Q38111",
+        "person:Q545996"
+      ],
+      "routeNames": [
+        "Kelly Rowland",
+        "Margot Robbie",
+        "Tom Holland",
+        "Dolly Parton",
+        "Beyoncé",
+        "Leonardo DiCaprio",
+        "Leonard Whiting"
+      ]
+    }
+  }
+}
