@@ -32,6 +32,7 @@ test('Chainle opens the first archive edition and plays its recorded rounds', as
   await page.getByRole('link', { name: 'Archive', exact: true }).click()
   await page.getByText('August 2026', { exact: true }).click()
   await page.getByRole('link', { name: day, exact: true }).click()
+  await page.getByRole('button', { name: "Play today's game" }).click()
   for (const round of puzzle.pairs) {
     await expect(page.getByRole('heading', { name: round.anchors.join(' · '), exact: true })).toBeVisible()
     await page.getByRole('textbox', { name: 'Your word' }).fill(round.answers[0].word)

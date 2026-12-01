@@ -393,7 +393,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
           className={
             'inline-flex items-center gap-1.5 rounded-full border border-[var(--ink-text)] font-semibold whitespace-nowrap ' +
             'hover:opacity-90 ' +
-            (s === 'daily' ? 'bg-[var(--ink-text)] text-[var(--ink-bg)] ' : 'text-[var(--ink-text)] ') +
+            (s === 'daily' ? 'bg-[var(--ink-text)] text-[var(--ink-bg)] ' : 'bg-[var(--ink-bg)] text-[var(--ink-text)] ') +
             (compact ? 'min-h-9 px-3 py-1 text-xs' : 'min-h-9 px-3.5 py-1.5 text-sm')
           }
         >

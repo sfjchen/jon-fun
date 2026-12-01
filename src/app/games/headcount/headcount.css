@@ -177,12 +177,10 @@
 }
 
 .hc-title-top {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 4;
   display: flex;
+  justify-content: flex-end;
   gap: 6px;
+  padding: 10px 10px 0;
 }
 
 .hc-top-pill {

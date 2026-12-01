@@ -420,7 +420,8 @@ test('an open game follows a run played on another device without a reload', asy
   )
   await page.clock.install()
   await page.goto('/games/chainle')
-  await expect(page.getByText('Round 1 of 5')).toBeVisible()
+  await page.getByRole('button', { name: "Play today's game" }).click()
+  await expect(page.getByText(/round 1 of 5/i)).toBeVisible()
   // The state mirror writes the other device's newer run and announces it.
   await page.evaluate(
     ([key, run]) => {
@@ -429,7 +430,7 @@ test('an open game follows a run played on another device without a reload', asy
     },
     [`chainle:v1:${today}:${today}`, JSON.stringify(words.slice(0, 3))],
   )
-  await expect(page.getByText('Round 4 of 5')).toBeVisible()
+  await expect(page.getByText(/round 4 of 5/i)).toBeVisible()
   // The other device finishes, and the next check for a saved result opens it here.
   await page.route('**/api/results/run', (route) =>
     route.fulfill({ json: { result: { score: 4000, stats: { n: 5 }, moves: [...words.slice(0, 4), 'miss'] } } }),
@@ -496,6 +497,7 @@ test('MapTap scores 5 taps with the server floor and posts the weighted total', 
   await serveEdition(page, 'maptap', '2026-11-29')
   await page.route('**/api/daily/maptap/floor?**', (route) => route.fulfill({ json: { floor: 0 } }))
   await page.goto('/games/maptap')
+  await page.getByRole('button', { name: /Welcome to MapTap/ }).click()
   const map = page.locator('.anthro-map')
   const box = (await map.boundingBox())!
   for (let i = 0; i < 5; i++) {

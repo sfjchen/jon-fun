@@ -16,6 +16,7 @@ test('rooms play as cards, resume after a reload and show in the archive', async
   })
 
   await page.goto('/games/headcount')
+  await page.getByRole('button', { name: /COME IN\./ }).click({ timeout: 25_000 })
   const kitchen = page.getByRole('region', { name: 'Kitchen' })
   await expect(kitchen).toBeVisible({ timeout: 25_000 })
   await expect(page.getByRole('region', { name: 'Living Room' })).toContainText('Opens after the room before it.')
