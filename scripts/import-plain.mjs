@@ -1,13 +1,17 @@
 /**
  * Captures the published Plain archive after the publisher reveals a finished day's seven rounds.
- * Preserves reveal labels, values, candidate tables and image references in publisher order.
+ * Preserves reveal labels, values and image references in publisher order.
+ * Use --answers with one date to capture complete candidate tables for private replay.
  */
 import { parse } from 'node-html-parser'
 import { siteDay, validDay } from '../src/lib/daily.ts'
+import { plainAnswerTable } from '../src/lib/publisher-editions/formats.ts'
 import { savePublisherEdition } from '../src/lib/publisher-editions/local.ts'
 
-const requested = process.argv[2] ?? 'archive'
-if (requested !== 'archive' && !validDay(requested)) throw new Error('Expected archive or YYYY-MM-DD')
+const [requested = 'archive', option] = process.argv.slice(2)
+const includeAnswers = option === '--answers' && validDay(requested)
+if ((requested !== 'archive' && !validDay(requested)) || (option && !includeAnswers))
+  throw new Error('Expected archive or YYYY-MM-DD [--answers]')
 const base = 'https://playplain.app'
 /** Reads a successful publisher HTML page with a bounded wait. */
 async function documentAt(url) {
@@ -48,6 +52,17 @@ for (const path of paths) {
     }
   })
   if (rounds.length !== 7) throw new Error('Incomplete Plain edition ' + date)
+  if (includeAnswers) {
+    for (const [i, round] of rounds.entries()) {
+      if (!round.reveal.split('\n').some((line) => /^Target/i.test(line))) continue
+      const url = new URL('/api/round/answers', base)
+      url.search = new URLSearchParams({ puzzleId: date, roundIndex: String(i) }).toString()
+      const response = await fetch(url, { signal: AbortSignal.timeout(15000) })
+      if (!response.ok)
+        throw new Error(`Plain answer table for ${date} round ${i + 1} returned HTTP ${response.status}`)
+      round.answerTable = plainAnswerTable.parse(await response.json())
+    }
+  }
   await savePublisherEdition('plain', date, {
     format: 'publisher-edition/v1',
     game: 'plain',

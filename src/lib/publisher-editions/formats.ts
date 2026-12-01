@@ -141,10 +141,29 @@ const plainImage = z.looseObject({
   alt: z.string().nullable().optional(),
 })
 
+export const plainAnswerTable = z.looseObject({
+  puzzleId: day,
+  roundIndex: z.number().int().min(0).max(6),
+  categoryId: text,
+  answers: z
+    .array(
+      z.looseObject({
+        id: text,
+        name: text,
+        value: z.number().positive(),
+        tier: z.enum(['dialed', 'close', 'warm', 'cold', 'miss']),
+        points: z.number().int().min(0).max(100),
+        aka: z.array(text).optional(),
+      }),
+    )
+    .min(1),
+})
+
 const plainRound = z.looseObject({
   prompt: text,
   reveal: text,
   images: z.array(plainImage).optional(),
+  answerTable: plainAnswerTable.optional(),
 })
 
 export const plainEdition = z.looseObject({
@@ -413,7 +432,15 @@ export function validatePublisherEdition(game: PublisherGame, sourceDate: string
   if (game === 'famous') famousEdition.parse(payload)
   if (game === 'fermi') fermiEdition.parse(payload)
   if (game === 'daily-roll') dailyRollEdition.parse(payload)
-  if (game === 'plain') plainEdition.parse(payload)
+  if (game === 'plain') {
+    const { rounds } = plainEdition.parse(payload)
+    if (
+      rounds.some(
+        ({ answerTable }, i) => answerTable && (answerTable.puzzleId !== sourceDate || answerTable.roundIndex !== i),
+      )
+    )
+      throw new Error('Plain answer table has a different date or round')
+  }
   if (game === 'perceptle') perceptleEdition.parse(payload)
   if (game === 'poople') poopleEdition.parse(payload)
   if (game === 'worldle') worldleEdition.parse(payload)

@@ -311,6 +311,55 @@ test('Plain replays a real sheet with Golden, year and Finale rounds', () => {
   }
 })
 
+test('Plain replays a published candidate outside the reveal chips for flight #34', () => {
+  // /api/round/answers?puzzleId=2026-11-20&roundIndex=0 lists 287 tours.
+  // These entries exercise the publisher's Warm and Miss tiers without storing its catalogue.
+  const answerTable = {
+    puzzleId: real1120.sourceDate,
+    roundIndex: 0,
+    categoryId: 'concert-tour-gross',
+    answers: [
+      {
+        id: 'm72-world-tour-metallica',
+        name: 'M72 World Tour (Metallica)',
+        value: 668400000,
+        tier: 'warm',
+        points: 79,
+        aka: ['M72 Tour', 'Metallica M72 World Tour'],
+      },
+      {
+        id: 'michael-jackson-the-immortal-world-tour-cirque-du-soleil',
+        name: 'Michael Jackson: The Immortal World Tour (Cirque du Soleil)',
+        value: 371000000,
+        tier: 'miss',
+        points: 24,
+      },
+    ],
+  }
+  const rounds = real1120.payload.rounds.map((round, index) => (index === 0 ? { ...round, answerTable } : round))
+  const edition = validatePublisherEdition('plain', real1120.sourceDate, { ...real1120, payload: { rounds } })
+  const sheet = { ...plainEdition.parse(edition.payload), date: edition.sourceDate }
+  const parsed = sheet.rounds.map((round, index) => parsePlainRound(round, index, sheet.date))
+  const moves: (number | string)[] = parsed.map((round) => round.target)
+  for (const candidate of answerTable.answers) {
+    const result = replayPlain(sheet, moves.with(0, candidate.aka?.[0] ?? candidate.name))
+    assert.equal(typeof result, 'object')
+    if (typeof result === 'string') assert.fail(result)
+    assert.equal(result.rounds[0]?.tier.toLowerCase(), candidate.tier)
+    assert.equal(result.rounds[0]?.points, candidate.points)
+    assert.equal(result.score, PLAIN_MAX_POINTS - 125 + candidate.points)
+  }
+  assert.match(String(replayPlain(sheet, moves)), /Invalid Plain guess in round 1/)
+  assert.throws(
+    () =>
+      validatePublisherEdition('plain', real1120.sourceDate, {
+        ...real1120,
+        payload: { rounds: rounds.with(0, { ...rounds[0]!, answerTable: { ...answerTable, roundIndex: 1 } }) },
+      }),
+    /different date or round/,
+  )
+})
+
 test('Plain scores a real percent round on the linear scale and keeps duration rounds on the ratio curve', () => {
   const sheet = { ...plainEdition.parse(real1113.payload), date: real1113.sourceDate }
   const parsed = sheet.rounds.map((r, i) => parsePlainRound(r, i, sheet.date))

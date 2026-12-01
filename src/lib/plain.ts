@@ -168,7 +168,7 @@ export function parsePlainRound(round: PlainRawRound, index: number, day?: strin
       percentMode,
       k,
       target: targetVal,
-      candidates,
+      candidates: round.answerTable?.answers ?? candidates,
     }
   }
 
@@ -262,7 +262,14 @@ export function replayPlain(
     const input = guesses[i]
     let numericGuess: number | null = null
 
-    if (typeof input === 'number') {
+    if (rawRound.answerTable && input !== null) {
+      const guess = typeof input === 'string' ? input.trim().toLowerCase() : null
+      const candidate =
+        rawRound.answerTable.answers.find((answer) => answer.name.toLowerCase() === guess) ??
+        rawRound.answerTable.answers.find((answer) => answer.aka?.some((alias) => alias.toLowerCase() === guess))
+      if (!candidate) return `Invalid Plain guess in round ${i + 1}`
+      numericGuess = candidate.value
+    } else if (typeof input === 'number') {
       if (!Number.isFinite(input) || input <= 0) return `Plain guess in round ${i + 1} must be positive`
       numericGuess = input
     } else if (typeof input === 'string') {
