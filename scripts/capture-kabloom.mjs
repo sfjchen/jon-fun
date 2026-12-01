@@ -16,11 +16,21 @@ try {
       .map((entry) => entry.name)
       .find((url) => /^https:\/\/kabloom\.io\/assets\/refused-[\w-]+\.js$/.test(url))
     if (!dictionaryUrl) throw new Error('Publisher dictionary build needs review')
-    const dictionary = await import(dictionaryUrl)
-    if (!['u', 'o', 'p', 'f'].every((key) => typeof dictionary[key] === 'function'))
-      throw new Error('Publisher dictionary API changed')
-    await dictionary.u(undefined, ['film', 'music', 'game', 'tv'])
-    const deck = dictionary.o({ deck: 'anything' })
+    // Export names change with every publisher build, so each function is found by its own source.
+    const exports = Object.values(await import(dictionaryUrl)).filter((value) => typeof value === 'function')
+    const find = (test) => {
+      const hits = exports.filter((fn) => test(String(fn)))
+      if (hits.length !== 1) throw new Error('Publisher dictionary API changed')
+      return hits[0]
+    }
+    const dictionary = {
+      load: find((src) => src.includes('??fetch(') && src.includes('Promise.all')),
+      deck: find((src) => src.includes('unknown deck')),
+      canonical: find((src) => /^function \w+\(\w+,\w+\)\{return \w+\?\w+\(\w+\)\.key\.get\(\w+\.id\)\?\?\w+\.id/.test(src)),
+      equivalents: find((src) => /^function \w+\(\w+,\w+\)\{let \w+=\w+\(\w+\),\w+=\w+\.key\.get/.test(src) && src.includes('.members.get(')),
+    }
+    await dictionary.load(undefined, ['film', 'music', 'game', 'tv'])
+    const deck = dictionary.deck({ deck: 'anything' })
     let day
     for (const button of document.querySelectorAll('button')) {
       const key = Object.keys(button).find((key) => key.startsWith('__reactFiber'))
@@ -36,17 +46,22 @@ try {
     const date = new Date(Date.UTC(2026, 9, 26 + day.n - 1)).toISOString().slice(0, 10)
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date())
     if (today !== date) throw new Error('Edition ID does not match the current publisher day')
+    // Answers the publisher accepted after release, which its player polls from /api/adds and also takes.
+    const adds = await fetch(`/api/adds?daily=${day.n}`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((r) => r.adds ?? {}, () => ({}))
     const answerMap = new Map()
-    const rounds = day.questions.map((question) => {
+    const rounds = day.questions.map((question, i) => {
       if (question.seconds !== 25) throw new Error('Publisher clock changed')
       const accepted = new Set()
-      for (const id of question.accept) {
+      const added = adds[question.qid ?? `${day.n}:${i + 1}`]
+      for (const id of new Set([...question.accept, ...(Array.isArray(added) ? added : [])])) {
         const item = deck.byId[id]
         if (!item) throw new Error('Incomplete answer dictionary for ' + id)
-        const canonical = dictionary.p(deck, item) || id
+        const canonical = dictionary.canonical(deck, item) || id
         const previous = answerMap.get(canonical)
         const names = new Set(previous?.aliases)
-        for (const equivalent of dictionary.f(deck, item)) {
+        for (const equivalent of dictionary.equivalents(deck, item)) {
           names.add(equivalent.name)
           for (const alias of equivalent.aliases ?? []) names.add(alias)
         }
