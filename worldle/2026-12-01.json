@@ -1,0 +1,169 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-01",
+  "sourceDate": "2026-12-01",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-01.json",
+  "payload": {
+    "countryCode": "AQ",
+    "landmarkData": {
+      "landmarkCode": 39,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "BV",
+        "GS",
+        "FK",
+        "HM",
+        "CL",
+        "AR",
+        "TF"
+      ],
+      "flag": {
+        "choices": [
+          "HM",
+          "GS",
+          "CL",
+          "BV",
+          "AQ",
+          "AR",
+          "FK",
+          "TF"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "inCommonwealth",
+            "femaleLeader",
+            "mandatoryMilitary",
+            "isTerritory"
+          ],
+          "answer": "isTerritory"
+        },
+        "general": {
+          "question": "Most of the people who stay in Antarctica live in _______.",
+          "choices": [
+            "Very Thick Tents",
+            "Theme Parks",
+            "Temporary Research Stations",
+            "Ice Caves"
+          ],
+          "answer": "Temporary Research Stations"
+        },
+        "history": {
+          "question": "The first expedition to reach the geographic South Pole in 1911 was led by Norwegian explorer _______.",
+          "choices": [
+            "Roald Amundsen",
+            "Robert Falcon Scott",
+            "Fridtjof Nansen",
+            "Ernest Shackleton"
+          ],
+          "answer": "Roald Amundsen"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 39,
+        "imageCode": 1,
+        "name": "South Pole (ceremonial)",
+        "imageChoices": [
+          {
+            "landmarkCode": 39,
+            "imageCode": 1,
+            "countryCode": "AQ",
+            "name": "South Pole (ceremonial)"
+          },
+          {
+            "landmarkCode": 385,
+            "imageCode": 1,
+            "countryCode": "GH",
+            "name": "Cape Coast Castle"
+          },
+          {
+            "landmarkCode": 296,
+            "imageCode": 1,
+            "countryCode": "DO",
+            "name": "Altos de Chavón"
+          },
+          {
+            "landmarkCode": 625,
+            "imageCode": 1,
+            "countryCode": "MH",
+            "name": "Enewetak Atoll"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 39,
+            "imageCode": 1,
+            "countryCode": "AQ",
+            "name": "South Pole (ceremonial)"
+          },
+          {
+            "landmarkCode": 895,
+            "imageCode": 1,
+            "countryCode": "LK",
+            "name": "Sri Dalada Maligawa"
+          },
+          {
+            "landmarkCode": 974,
+            "imageCode": 1,
+            "countryCode": "UG",
+            "name": "Queen Elizabeth National Park"
+          },
+          {
+            "landmarkCode": 194,
+            "imageCode": 1,
+            "countryCode": "CV",
+            "name": "Sao Filipe Royale Fortress"
+          },
+          {
+            "landmarkCode": 622,
+            "imageCode": 1,
+            "countryCode": "MT",
+            "name": "Ħal Saflieni Hypogeum"
+          },
+          {
+            "landmarkCode": 139,
+            "imageCode": 1,
+            "countryCode": "BA",
+            "name": "Blagaj Tekija"
+          },
+          {
+            "landmarkCode": 518,
+            "imageCode": 1,
+            "countryCode": "JO",
+            "name": "Roman theatre"
+          },
+          {
+            "landmarkCode": 464,
+            "imageCode": 1,
+            "countryCode": "IN",
+            "name": "Jal Mahal"
+          }
+        ]
+      },
+      "area": {
+        "choices": [
+          {
+            "code": "AR",
+            "name": "Argentina",
+            "size": 2780400
+          },
+          {
+            "code": "AQ",
+            "name": "Antarctica",
+            "size": 14200000
+          }
+        ],
+        "largestCode": "AQ"
+      }
+    }
+  }
+}

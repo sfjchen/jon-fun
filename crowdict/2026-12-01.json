@@ -1,0 +1,51 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 48,
+  "sourceDate": "2026-12-01",
+  "sourceUrl": "https://crowdict.com/archive/48",
+  "payload": {
+    "prompts": [
+      {
+        "id": "fictional-detective",
+        "text": "Name a fictional detective"
+      },
+      {
+        "id": "amusement-ride",
+        "text": "Name a type of amusement park ride"
+      },
+      {
+        "id": "cheese-kind",
+        "text": "Name a kind of cheese"
+      },
+      {
+        "id": "romantasy-novel",
+        "text": "Name a romantasy novel"
+      },
+      {
+        "id": "nyc-attraction",
+        "text": "Name a tourist attraction in New York City"
+      },
+      {
+        "id": "tony-best-musical",
+        "text": "Name a musical that won the Tony Award for Best Musical"
+      },
+      {
+        "id": "geo-region-americas",
+        "text": "Name a UN member country in the Americas, using the UN statistical regions"
+      },
+      {
+        "id": "supermarket-chain",
+        "text": "Name a supermarket chain"
+      },
+      {
+        "id": "christmas-movie",
+        "text": "Name a Christmas movie"
+      },
+      {
+        "id": "dance-style",
+        "text": "Name a type of dance"
+      }
+    ]
+  }
+}

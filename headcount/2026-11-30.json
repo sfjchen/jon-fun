@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 41,
+  "sourceDate": "2026-11-30",
+  "sourceUrl": "https://headcountgame.com/archive/41",
+  "payload": {
+    "date": "2026-11-30",
+    "party": {
+      "date": "2026-11-30",
+      "number": 41,
+      "questions": [
+        {
+          "type": "split",
+          "text": "You can't remember the name of someone who clearly remembers yours. Do you ask?",
+          "options": [
+            "Bluff through",
+            "Ask"
+          ],
+          "crowd": [
+            81,
+            19
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Where do you do your best thinking?",
+          "options": [
+            "Shower",
+            "Lying in bed",
+            "Driving",
+            "On a walk"
+          ],
+          "crowd": [
+            29,
+            28,
+            22,
+            21
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many keys are on your keychain?",
+          "unit": "keys",
+          "median": 3
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to pastry?",
+          "options": [
+            "Cinnamon roll",
+            "Croissant",
+            "Pain au chocolat",
+            "Danish"
+          ],
+          "crowd": [
+            40,
+            26,
+            26,
+            8
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "You get one of these as a sidekick. Which?",
+          "options": [
+            "A dog",
+            "A cat",
+            "A raccoon",
+            "A parrot"
+          ],
+          "crowd": [
+            51,
+            22,
+            18,
+            9
+          ]
+        }
+      ]
+    }
+  }
+}

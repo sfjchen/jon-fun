@@ -1,0 +1,35 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 128,
+  "sourceDate": "2026-12-01",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q685",
+        "prompt": "If you unwound a classic metal Slinky and pulled its wire out straight, how long would it be?",
+        "unit": "meters",
+        "answer": 19,
+        "source": "NBC News, Slinky factory report",
+        "qualifier": "The standard Original Slinky sold today."
+      },
+      {
+        "id": "q671",
+        "prompt": "How long would it take to stay one night in every hotel room in Tokyo?",
+        "unit": "years",
+        "answer": 600,
+        "source": "Japan's Health Ministry, 2025 report",
+        "qualifier": "Counting every licensed hotel and ryokan room in Tokyo, not hostels or home rentals."
+      },
+      {
+        "id": "q652",
+        "prompt": "In 2025, how many bottles of Scotch whisky did Scotland export every second, on average?",
+        "unit": "bottles",
+        "answer": 43,
+        "source": "Scotch Whisky Association, 2025 exports",
+        "qualifier": "Counted in standard 70 cl (about 24 fl oz) bottles."
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 893,
+  "sourceDate": "2026-12-01",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December1.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-01-conclave",
+        "title": "The Longest Papal Election",
+        "name": "Vatican City",
+        "orangeText": "The world's smallest country, entirely inside Rome.",
+        "showTriviaPicture": "./assets/December1/conclave1.jpeg",
+        "credit": "Sailko / CC BY 3.0",
+        "p2": "./assets/December1/conclave1.jpeg",
+        "c2": "Sailko / CC BY 3.0",
+        "p3": "./assets/December1/conclave2.jpeg",
+        "c3": "Defendi Semeghini / L'Illustrazione Italiana",
+        "p4": "./assets/December1/conclave2.jpeg",
+        "c4": "Defendi Semeghini / L'Illustrazione Italiana",
+        "lat": 41.9029,
+        "lng": 12.4534,
+        "labelLat": 35,
+        "labelLng": -5,
+        "trivia": "Pope Clement IV died November 29, 1268, and so the Catholic Church's cardinals gathered in Viterbo (~an hour's drive from here) to elect a new pope today, December 1st. There were only ~20 of them, but they were deeply divided over politics. A new pope needed a 2/3rds majority, and neither side would budge.(p)Months passed. Then a year. Then 2 years. Still no pope.(n)(n)The people of Viterbo were getting fed up. Hosting the cardinals and their entourages was expensive, and the Church had been leaderless for a year. In late 1269, the town's authorities locked the cardinals inside the papal palace, hoping to force a decision.(p)That didn't work. So they reduced their food. That didn't work either. So they removed part of the roof, exposing the cardinals to cold and rain. Still no decision.(p)The cardinals finally agreed to create a small committee to choose for them. On September 1, 1271, after more than 1,000 days without a pope, the committee selected Teobaldo Visconti.(p)He wasn't a cardinal. He wasn't even a priest. He also wasn't in Italy. He was more than a thousand miles away, accompanying a crusade. He returned to Italy and became Pope Gregory X.(p)In 1274, he introduced new rules for papal elections. Cardinals would be locked away from the outside world until they chose a pope. After 3 days without a decision, meals would be reduced. After 8 days, they would receive only bread, water, and wine.(p)The system became known as a conclave, and it's the system we still use today ... except, we don't starve the cardinals into submission any more.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/1268%E2%80%931271_papal_election",
+          "https://en.wikipedia.org/wiki/Ubi_periculum",
+          "https://en.wikipedia.org/wiki/Pope_Gregory_X"
+        ]
+      },
+      {
+        "id": "2026-12-01-komnene",
+        "title": "The Princess Historian",
+        "name": "Istanbul, Türkiye",
+        "orangeText": "Straddles Europe and Asia across the Bosphorus Strait.",
+        "showTriviaPicture": "./assets/December1/komnene1.jpeg",
+        "credit": "Les femmes illustres de l'Europe (1852) / Gallica, BnF",
+        "p2": "./assets/December1/komnene1.jpeg",
+        "c2": "Les femmes illustres de l'Europe (1852) / Gallica, BnF",
+        "p3": "./assets/December1/komnene2.jpeg",
+        "c3": "Vatican Library, Vat. gr. 666 / Public domain",
+        "p4": "./assets/December1/komnene2.jpeg",
+        "c4": "Vatican Library, Vat. gr. 666 / Public domain",
+        "p5": "./assets/December1/komnene3.jpeg",
+        "c5": "Sailko / CC BY 3.0",
+        "lat": 41.0082,
+        "lng": 28.9784,
+        "labelLat": 41.5,
+        "labelLng": 60,
+        "trivia": "Anna Komnene, born December 1, 1083, in Constantinople (today: Istanbul). Her father was Emperor Alexios, ruler of the Byzantine Empire. As a baby, she was engaged to the heir to the throne. When she was 3, her brother John was born, and so the throne became his.(p)Anna received an extraordinary education. She studied philosophy, mathematics, medicine, theology, and history. Her parents thought ancient Greek poetry was dangerous for a girl, so they didn't allow her that ... Anna studied it in secret. She was one of the most educated women of her era.(p)In 1097, when she was 13, the armies of the First Crusade camped outside the city walls. She got a good look at one of their leaders, Bohemond, and wrote, \"a certain charm hung about this man but was partly marred by a general air of the horrible\".(p)Her father died in 1118, and, it's a little unclear, but there was drama about succession. Anna and her husband could have had a claim to the throne, but power passed on to her brother. After, Anna would spend her last decades in a convent.(p)In her 60s, she wrote the 'Alexiad', a massive 15-book history. It covered her father's wars, political struggles, and encounters with the First Crusade. It is the most important account we have of the First Crusade from the Byzantine side.(p)Though she clearly knows which side she is on, she also tries to present the strengths and weaknesses of both sides. \"[The Historian] must never shirk either blaming his friends or praising his enemies.\" It is 900 years later, and we still look to her for understanding the First Crusade.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Anna_Komnene",
+          "https://sourcebooks.fordham.edu/basis/AnnaComnena-Alexiad13.asp",
+          "https://sourcebooks.fordham.edu/basis/AnnaComnena-Alexiad00.asp"
+        ]
+      },
+      {
+        "id": "2026-12-01-ukraine",
+        "title": "Ukraine Votes Yes",
+        "name": "Kyiv, Ukraine",
+        "orangeText": "Sits on the Dnipro, Europe's 4th longest river.",
+        "showTriviaPicture": "./assets/December1/ukraine1.jpeg",
+        "credit": "European Commission / CC BY 4.0",
+        "p2": "./assets/December1/ukraine2.jpeg",
+        "c2": "Guillaume Le Vasseur de Beauplan / Public domain",
+        "p3": "./assets/December1/ukraine2.jpeg",
+        "c3": "Guillaume Le Vasseur de Beauplan / Public domain",
+        "p4": "./assets/December1/ukraine3.jpeg",
+        "c4": "Mykhaylo Markiv, Presidential Administration of Ukraine / CC BY 4.0",
+        "p5": "./assets/December1/ukraine3.jpeg",
+        "c5": "Mykhaylo Markiv, Presidential Administration of Ukraine / CC BY 4.0",
+        "lat": 50.4501,
+        "lng": 30.5234,
+        "labelLat": 35,
+        "labelLng": 120,
+        "trivia": "Today, December 1, 1991, Ukrainians voted to confirm their independence from the Soviet Union. 90.32% voted in favor, with a majority in every region of Ukraine, including Crimea. That same day, Leonid Kravchuk was elected Ukraine's first president.(p)30 years later, Russia invaded (February 24, 2022). Russia claims there is no such thing as a Ukrainian ... they're all Russians. So it's simply reclaiming land.(p)Which is interesting, because Kyiv was already a capital by 882 CE, and Moscow doesn't appear in the records until 1147. Kyiv was the capital of a state called Rus'. Rus' is the shared ancestor of Ukrainians, Russians and Belarusians. Over the next few centuries, they grew apart.(p)The word \"Ukraina\" was first used in 1187, for the borderlands around Kyiv. By the 1500s, people there were writing in their own language, and by 1648, Cossacks led by a man named Bohdan Khmelnytsky drove out their Polish rulers and built a state they called Ukraine.(p)The Russian Empire later absorbed most of it. An 1863 order declared that the Ukrainian language \"never existed, does not exist, and shall not exist\".(n)(n)Every Ukrainian president has taken the oath of office on the Peresopnytsia Gospel ... a gospel that was translated into Ukrainian starting in 1556. Now that I think about it, maybe we have it backwards ... maybe the Russians are actually all Ukrainian.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/1991_Ukrainian_independence_referendum",
+          "https://en.wikipedia.org/wiki/Valuev_Circular",
+          "https://en.wikipedia.org/wiki/Peresopnytsia_Gospel"
+        ]
+      },
+      {
+        "id": "2026-12-01-antonia",
+        "title": "The Prison Angel",
+        "name": "Tijuana, Baja California, Mexico",
+        "orangeText": "The Western Hemisphere's busiest border crossing.",
+        "showTriviaPicture": "./assets/December1/antonia1.jpeg",
+        "credit": "Cover of The Prison Angel, Mary Jordan & Kevin Sullivan (Penguin Press, 2005)",
+        "p2": "./assets/December1/antonia1.jpeg",
+        "c2": "Cover of The Prison Angel, Mary Jordan & Kevin Sullivan (Penguin Press, 2005)",
+        "p3": "./assets/December1/antonia2.jpeg",
+        "c3": "The Daily Beast",
+        "p4": "./assets/December1/antonia3.jpeg",
+        "c4": "Eudist Servants of the 11th Hour (eudistservants.org)",
+        "lat": 32.5149,
+        "lng": -117.0382,
+        "labelLat": 45,
+        "labelLng": -145,
+        "trivia": "Mary Clarke, born December 1, 1926, in Los Angeles. Her father was a successful businessman, and she grew up surrounded by wealthy friends and Hollywood celebrities. She married at 19, had 7 children, and helped run the family business. Over the decades, she spent more and more time in charity.(p)In 1965, she went with a priest to deliver medicine to La Mesa prison in Tijuana, Mexico. The prison was overcrowded, filthy, and violent. She came back and brought food. Then again, with blankets and supplies. On each visit, she got to know the prisoners, listened to their stories, and helped them contact their families.(p)In 1977, at 50 years old, she gave away most of her wealth and decided to become a nun. Religious orders didn't love her background ... she'd been divorced twice, and she had 7 children. This was not the typical resume of a nun.(p)So she did it without a religious order. She made her own habit, took the name Mother Antonia, and moved into the prison. She lived in a tiny cell, ate the same food as the prisoners, and lined up for morning roll call. Antonia arranged medical care, brought supplies, and sometimes paid bail for prisoners who couldn't afford it. She became known as the \"Prison Angel\".(p)In 1994, a riot broke out in the prison. Antonia walked into the middle of it. Tear gas filled the air, and gunfire was going off all around her ... but as she stepped into the courtyard, the fighting stopped. She convinced the prisoners to surrender, promising to take their grievances to the warden. The riot ended, and conditions in the prison improved.(p)She voluntarily lived inside the prison for more than 30 years. In 1998, she founded a religious community for older women who wanted to devote their lives to helping the poor.(n)(n)\"I think prison freed me.\"",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Antonia_Brenner",
+          "https://www.npr.org/sections/thetwo-way/2013/10/18/236990583/mexicos-prison-angel-sister-antonio-brenner-dies-at-86",
+          "https://eudistservants.org/"
+        ]
+      },
+      {
+        "id": "2026-12-01-hornaday",
+        "title": "Counting the Bison",
+        "name": "Lawton, Oklahoma, USA",
+        "orangeText": "Geronimo is buried at Fort Sill, just north of town.",
+        "showTriviaPicture": "./assets/December1/hornaday1.jpeg",
+        "credit": "Smithsonian Institution Archives",
+        "p2": "./assets/December1/hornaday2.jpeg",
+        "c2": "Smithsonian Institution Archives",
+        "p3": "./assets/December1/hornaday2.jpeg",
+        "c3": "Smithsonian Institution Archives",
+        "p4": "./assets/December1/hornaday3.jpeg",
+        "c4": "American Bison Society / Internet Archive",
+        "p5": "./assets/December1/hornaday4.jpeg",
+        "c5": "Larry Smith / CC BY 2.0",
+        "lat": 34.615695,
+        "lng": -98.416223,
+        "labelLat": 40,
+        "labelLng": -70,
+        "trivia": "William Temple Hornaday, born December 1, 1854, in Avon, Indiana. He stuffed animals for a living. By the 1880s, he was the chief taxidermist at the Smithsonian in Washington.(p)The museum wanted a display of American bison. William wrote to ranchers, hunters and army officers across the West, asking how many were left, and where he could find one. As recently as 1867, estimates had the bison population at ~15 million. But William was struggling to find any herds. In a letter to his boss, he said \"the extermination of all the large herds of buffalo is already an accomplished fact.\"(p)In 1886 he went to the Musselshell River in Montana, where some of the last wild herds lived. He was trying to do what the Smithsonian asked of him ... kill some bison, stuff them, and put them in the museum. He shot several, and shipped them back to be mounted, so that future generations would know what one had looked like.(p)The trip changed him. In 1889, he estimated ~1,000 bison left in all of North America. He returned home, and would spend the rest of his life trying to save them. He became the first director of the Bronx Zoo, started a herd there, and in 1905, he founded the American Bison Society.(p)In 1907 William picked 15 of his zoo bison and sent them by train to the Wichita Mountains, near Lawton, Oklahoma. There had been no bison on the southern plains for 30 years.(n)(n)Today, bison are back in North America. There are ~30,000 wild bison in conservation herds, and ~500,000 in all, most of them on ranches across the West. ",
+        "sources": [
+          "https://en.wikipedia.org/wiki/William_Temple_Hornaday",
+          "https://en.wikipedia.org/wiki/Wichita_Mountains_Wildlife_Refuge"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-01-conclave",
+      "2026-12-01-komnene",
+      "2026-12-01-ukraine",
+      "2026-12-01-antonia",
+      "2026-12-01-hornaday"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

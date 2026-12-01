@@ -1,0 +1,46 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 44,
+  "sourceDate": "2026-11-30",
+  "sourceUrl": "https://playplain.app/archive/44",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "What percentage of a raw cucumber is water?",
+        "reveal": "Round 1·🧬 Body & People\nWhat percentage of a raw cucumber is water?\nThe answer\n95%\nWikipedia’s nutrition table counts 95.2 g of water in 100 g of raw cucumber with the peel.",
+        "images": []
+      },
+      {
+        "prompt": "How many books are in the main Harry Potter series?",
+        "reveal": "Round 2·📚 Books & Words\nHow many books are in the main Harry Potter series?\nThe answer\n7 books\nThe first three held the top three spots on the New York Times bestseller list for more than a year.",
+        "images": []
+      },
+      {
+        "prompt": "How long is the world’s longest bridge?",
+        "reveal": "Round 3·🗼 Landmarks by Numbers\nHow long is the world’s longest bridge?\nThe answer\n165 km\nIt’s China’s Danyang–Kunshan Grand Bridge, a railway viaduct; about 9 km of it crosses open water.",
+        "images": []
+      },
+      {
+        "prompt": "How long was the longest blue whale ever recorded?",
+        "reveal": "Round 4·🎲 Everyday NumbersGolden Round ×2\nHow long was the longest blue whale ever recorded?\nThe answer\n34 m\nGuinness’s record whale, a female, was landed in South Georgia in 1909: 33.57 m.",
+        "images": []
+      },
+      {
+        "prompt": "How much does the iPhone 18 Pro Max weigh?",
+        "reveal": "Round 5·🎲 Everyday Numbers\nHow much does the iPhone 18 Pro Max weigh?\nThe answer\n249 grams\nIt’s 16 g heavier than the iPhone 17 Pro Max.",
+        "images": []
+      },
+      {
+        "prompt": "How many people did Amazon employ at the end of 2025?",
+        "reveal": "Round 6·🎲 Everyday Numbers\nHow many people did Amazon employ at the end of 2025?\nThe answer\n1.58M employees\nThat doesn’t count its contractors and temporary staff.",
+        "images": []
+      },
+      {
+        "prompt": "How many official goals had Cristiano Ronaldo scored by 24 November 2026?",
+        "reveal": "Round 7·⚽ Football RecordsFinale\nHow many official goals had Cristiano Ronaldo scored by 24 November 2026?\nThe answer\n987 goals\nHe was 13 short of 1,000 (841 for his clubs, 146 for Portugal).",
+        "images": []
+      }
+    ]
+  }
+}
