@@ -256,7 +256,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
           </div>
         )}
         {clock && readSec > 0 && !run.over && (
-          <div className="kb-reading-pill" role="status">
+          <div className="kb-reading-pill" role="timer">
             Getting to a safe distance... {readSec}
           </div>
         )}

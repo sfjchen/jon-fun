@@ -32,7 +32,7 @@ test('climb resumes after a reload and reaches the summit', async ({ page }) => 
   await expect(status).toHaveText('Coal is already used.')
 
   await page.reload()
-  await expect(page.getByText('Round 2 of 7')).toBeVisible({ timeout: 25_000 })
+  await expect(page.getByText('QUESTION 2 OF 7')).toBeVisible({ timeout: 25_000 })
   await send('ember')
   await expect(status).toHaveText('Ember clears round 2.')
   await send('twigg')

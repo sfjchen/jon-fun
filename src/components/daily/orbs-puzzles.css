@@ -346,7 +346,6 @@
   row-gap: 0.35rem;
   padding: 0 0 0.75rem;
   margin-bottom: 1rem;
-  border-bottom: 1px solid var(--base-subtle);
 }
 
 .tile-header-text {

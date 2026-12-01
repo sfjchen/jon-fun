@@ -1508,7 +1508,7 @@ function Round({
               </svg>
             </button>
             {!helpTipDismissed && (
-              <span className="help-hint-inline" role="status">
+              <span className="help-hint-inline" role="tooltip">
                 <span>Tap ? for help.</span>
                 <button type="button" className="help-hint-close" aria-label="Dismiss help tip" onClick={dismissHelpTip}>
                   ×

@@ -91,7 +91,7 @@ test('Orbs plays the publisher edition, posts its attempts and restores its resu
   await open(/Word list/)
   await type('plum')
   await type('pear')
-  await page.getByRole('button', { name: 'Show answers' }).click()
+  await page.getByRole('button', { name: 'Reveal answers' }).click()
   await page.getByRole('button', { name: 'Reveal', exact: true }).click()
   await page.getByRole('link', { name: /All four puzzles/ }).click()
   await expect(page.getByTestId('orbs-result')).toHaveText('5/12 orbs')

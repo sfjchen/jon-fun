@@ -57,26 +57,34 @@ async function readSnapshot(day: string): Promise<Snapshot | null> {
   return parsed.data
 }
 
-/** Uses the saved edition first; concurrent first fetches return the same retained copy. */
+/**
+ * Uses the saved edition first; concurrent first fetches return the same retained copy. Today's copy is fetched
+ * again once it is an hour old and replaced, since the publisher edits a day's wording after release (2026-12-01's
+ * Soviet or Nyet? description) and the page must read as the original does. A failed refresh keeps the saved copy.
+ */
 async function load(day: string): Promise<Snapshot> {
   const saved = await readSnapshot(day)
-  if (saved) return saved
+  if (saved && (day !== siteDay() || Date.now() - Date.parse(saved.fetchedAt) < 3_600_000)) return saved
 
   const sourceUrl = `${UPSTREAM}?date=${day}`
-  const response = await fetch(sourceUrl, { signal: AbortSignal.timeout(12000), cache: 'no-store' })
+  const response = await fetch(sourceUrl, { signal: AbortSignal.timeout(12000), cache: 'no-store' }).catch(() => null)
+  if (saved && !response?.ok) return saved
+  if (!response) throw new Error(`Daily Orbs has not served a usable edition for ${day}.`)
   if (response.status === 404 && day === siteDay()) throw new OrbsNotOutYet(`Daily Orbs has not released ${day} yet.`)
   if (!response.ok) throw new Error(`Daily Orbs has not served a usable edition for ${day}.`)
 
   const edition = editionSchema.safeParse(await response.json())
-  if (!edition.success || edition.data.dateKey !== day)
+  if (!edition.success || edition.data.dateKey !== day) {
+    if (saved) return saved
     throw new Error(`Daily Orbs did not return the published edition for ${day}.`)
+  }
 
   const snapshot: Snapshot = { format: FORMAT, sourceUrl, fetchedAt: new Date().toISOString(), edition: edition.data }
   const { error } = await supabaseAdmin
     .from('daily_game_content')
     .upsert(
       { game: GAME, source_day: day, payload: snapshot },
-      { onConflict: 'game,source_day', ignoreDuplicates: true },
+      { onConflict: 'game,source_day', ignoreDuplicates: !saved },
     )
   if (error) throw new Error('Could not save the Daily Orbs snapshot.')
 
