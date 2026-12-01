@@ -227,7 +227,33 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
       </div>
 
       {run.start === null && !run.over && (
-        <div className="kb-card text-center">
+        <div className="kb-card items-center text-center">
+          <svg
+            viewBox="0 0 220 112"
+            className="mx-auto h-28 w-56"
+            role="img"
+            aria-label="Volcano illustration"
+          >
+            <defs>
+              <linearGradient id="kb-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#1b0e18" />
+                <stop offset="100%" stopColor="#3b1620" />
+              </linearGradient>
+              <linearGradient id="kb-cone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#4c2320" />
+                <stop offset="100%" stopColor="#261114" />
+              </linearGradient>
+            </defs>
+            <rect width="220" height="112" rx="12" fill="url(#kb-sky)" />
+            <circle cx="96" cy="24" r="9" fill="#ff9e44" opacity="0.22" />
+            <circle cx="110" cy="18" r="12" fill="#ffb86c" opacity="0.18" />
+            <circle cx="124" cy="25" r="8" fill="#ff7a2f" opacity="0.2" />
+            <path d="M24 106 L86 38 L134 38 L196 106 Z" fill="url(#kb-cone)" stroke="#ff7a2f" strokeOpacity="0.35" strokeWidth="1.5" />
+            <path d="M86 38 Q110 46 134 38 L128 45 Q110 52 92 45 Z" fill="#ff5a1f" />
+            <path d="M104 44 L98 66 L106 78 M118 45 L124 64 L118 76" stroke="#ff9e44" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.85" />
+            <circle cx="104" cy="28" r="2.5" fill="#ffd166" />
+            <circle cx="117" cy="23" r="2" fill="#ff7a2f" />
+          </svg>
           <p className="kb-label">Daily climb</p>
           <p className="text-base font-bold">
             {KABLOOM_ROUNDS} rounds · {Math.round(puzzle.answerMs / 1000)} seconds each · each answer once

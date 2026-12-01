@@ -4,21 +4,18 @@
 
 
 .dr-board {
+  --ink-bg: #0a1622;
+  --ink-paper: #112236;
+  --ink-text: #e7f0f7;
+  --ink-muted: #8da5bb;
+  --ink-border: #1f3954;
   font-family: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  background: #edf3f7;
-  color: #0f2236;
-  border: 1px solid #d3e2ec;
+  background: var(--ink-bg);
+  color: var(--ink-text);
+  border: 1px solid var(--ink-border);
   border-radius: 20px;
   padding: 14px;
   font-variant-numeric: tabular-nums;
-}
-
-@media (prefers-color-scheme: dark) {
-  .dr-board {
-    background: #0a1622;
-    color: #e7f0f7;
-    border-color: #1f3954;
-  }
 }
 
 .dr-display {

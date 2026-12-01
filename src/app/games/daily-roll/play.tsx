@@ -175,21 +175,21 @@ function SnowballHill({
     <div className="relative">
       <svg
         viewBox="0 0 320 96"
-        className="h-28 w-full rounded-xl border border-[#C9DDEA] bg-gradient-to-b from-[#B9DAEE] to-[#EAF3F9] dark:border-[#1F3954] dark:from-[#060F19] dark:to-[#17304C]"
+        className="h-28 w-full rounded-xl border border-[#1F3954] bg-gradient-to-b from-[#060F19] to-[#17304C]"
         aria-hidden="true"
       >
         <path
           d="M0 54 L46 28 L94 48 L152 22 L214 50 L268 30 L320 52 L320 96 L0 96 Z"
-          className="fill-[#D3E5F0] dark:fill-[#1A3450]"
+          className="fill-[#1A3450]"
         />
-        <path d="M0 52 Q110 42 220 62 T320 72 L320 96 L0 96 Z" className="fill-[#E6F0F6] dark:fill-[#24445F]" />
+        <path d="M0 52 Q110 42 220 62 T320 72 L320 96 L0 96 Z" className="fill-[#24445F]" />
         {[28, 76, 250, 294].map((tx, idx) => {
           const ty = 42 + (tx / 320) * 28
           return (
             <polygon
               key={idx}
               points={`${tx},${ty - 14} ${tx - 6},${ty} ${tx + 6},${ty}`}
-              className="fill-[#A3BFD1] dark:fill-[#2C4C6A]"
+              className="fill-[#2C4C6A]"
             />
           )
         })}
@@ -205,7 +205,7 @@ function SnowballHill({
           ))}
         <path
           d="M0 36 L320 74 L320 96 L0 96 Z"
-          className="fill-[#FBFDFF] stroke-[#BFD8E8] dark:fill-[#DCE8F1] dark:stroke-[#9FBBD0]"
+          className="fill-[#DCE8F1] stroke-[#9FBBD0]"
           strokeWidth="1.4"
         />
         <g transform={`translate(${cx}, ${slopeY - radius + 3})`}>
@@ -379,8 +379,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
     }
   }
 
-  const card =
-    'rounded-2xl border border-[#D3E2EC] bg-[#FFFFFF] text-[#0F2236] p-4 sm:p-5 dark:border-[#1F3954] dark:bg-[#112236] dark:text-[#E7F0F7]'
+  const card = 'rounded-2xl border border-[#1F3954] bg-[#112236] text-[#E7F0F7] p-4 sm:p-5'
   const button = 'min-h-11 rounded-full bg-[#2F7FB5] px-5 py-2 font-semibold text-white hover:brightness-95'
   const share = dailyRollShareText(puzzle, live.replay)
 
@@ -421,31 +420,31 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
                 type="button"
                 onClick={() => setHelpOpen(true)}
                 aria-label="How to play Daily Roll"
-                className="flex h-5 w-5 items-center justify-center rounded-full border border-[#D3E2EC] text-[11px] font-bold text-[#5A6F82] hover:border-[#2F7FB5] hover:text-[#2F7FB5] dark:border-[#1F3954] dark:text-[#8DA5BB]"
+                className="flex h-5 w-5 items-center justify-center rounded-full border border-[#1F3954] text-[11px] font-bold text-[#8DA5BB] hover:border-[#2F7FB5] hover:text-[#2F7FB5]"
               >
                 ?
               </button>
             </div>
-            <p className="text-xs text-[#5A6F82] dark:text-[#8DA5BB]">
+            <p className="text-xs text-[#8DA5BB]">
               Edition #{puzzle.editionId} · {puzzle.category.unit}
               {poolSize !== null ? ` (${live.replay.n}/${poolSize})` : ` (${live.replay.n})`}
             </p>
           </div>
           <div className="grid grid-cols-3 gap-1.5 text-center tabular-nums">
-            <div className="rounded-xl border border-[#D3E2EC] bg-[#EDF3F7]/80 px-2.5 py-1 dark:border-[#1F3954] dark:bg-[#0A1622]/70">
-              <p className="text-[10px] font-bold tracking-wider text-[#5A6F82] uppercase dark:text-[#8DA5BB]">
+            <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/70 px-2.5 py-1">
+              <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">
                 {levelWord || 'Mult'}
               </p>
               <p className="text-sm font-extrabold" style={{ color: multColor }}>
                 {live.mult}×
               </p>
             </div>
-            <div className="rounded-xl border border-[#D3E2EC] bg-[#EDF3F7]/80 px-2.5 py-1 dark:border-[#1F3954] dark:bg-[#0A1622]/70">
-              <p className="text-[10px] font-bold tracking-wider text-[#5A6F82] uppercase dark:text-[#8DA5BB]">Score</p>
+            <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/70 px-2.5 py-1">
+              <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">Score</p>
               <p className="text-sm font-extrabold">{live.replay.score.toLocaleString()}</p>
             </div>
-            <div className="rounded-xl border border-[#D3E2EC] bg-[#EDF3F7]/80 px-2.5 py-1 dark:border-[#1F3954] dark:bg-[#0A1622]/70">
-              <p className="text-[10px] font-bold tracking-wider text-[#5A6F82] uppercase dark:text-[#8DA5BB]">Time</p>
+            <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/70 px-2.5 py-1">
+              <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">Time</p>
               <p
                 className={`text-sm font-extrabold ${
                   live.timeLeftS <= 8 && run.startedAt !== null && !run.over ? 'text-[#E4532A]' : ''
@@ -467,14 +466,14 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
         />
 
         {live.replay.n > 0 && (
-          <p className="text-center text-xs font-medium text-[#5A6F82] dark:text-[#8DA5BB]">
+          <p className="text-center text-xs font-medium text-[#8DA5BB]">
             ⛄ {snowball.height} tall · {snowball.tall}
           </p>
         )}
 
         {(live.mult > 1 || live.prog > 0) && !run.over && (
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-[#5A6F82] dark:text-[#8DA5BB]">
+            <div className="flex items-center justify-between text-xs text-[#8DA5BB]">
               <span className="flex items-center gap-1.5 font-semibold">
                 <span>Streak</span>
                 <span className="flex gap-1">
@@ -493,7 +492,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
                 Stall drop in {Math.max(0, DAILY_ROLL_STALL_S - live.stallS).toFixed(1)}s
               </span>
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#D3E2EC] dark:bg-[#1F3954]">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1F3954]">
               <div
                 className="h-full rounded-full transition-[width] duration-100 motion-reduce:transition-none"
                 style={{ width: `${stallPct}%`, backgroundColor: multColor }}
@@ -639,7 +638,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
             role="dialog"
             aria-modal="true"
             aria-label="How to Play Daily Roll"
-            className="max-h-[85vh] w-full max-w-md space-y-3 overflow-y-auto rounded-2xl border border-[#D3E2EC] bg-[#FFFFFF] p-5 text-[#0F2236] shadow-xl dark:border-[#1F3954] dark:bg-[#112236] dark:text-[#E7F0F7]"
+            className="max-h-[85vh] w-full max-w-md space-y-3 overflow-y-auto rounded-2xl border border-[#1F3954] bg-[#112236] p-5 text-[#E7F0F7] shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">

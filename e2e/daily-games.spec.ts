@@ -497,8 +497,9 @@ test('MapTap scores 5 taps with the server floor and posts the weighted total', 
   await page.route('**/api/daily/maptap/floor?**', (route) => route.fulfill({ json: { floor: 0 } }))
   await page.goto('/games/maptap')
   const map = page.locator('.anthro-map')
+  const box = (await map.boundingBox())!
   for (let i = 0; i < 5; i++) {
-    await map.click({ position: { x: 60 + i * 40, y: 120 } })
+    await map.click({ position: { x: box.width / 2 - 80 + i * 40, y: box.height / 2 } })
     await page.getByRole('button', { name: 'Confirm tap', exact: true }).click()
     await page.getByRole('button', { name: i < 4 ? 'Next location' : 'See result', exact: true }).click()
   }

@@ -255,6 +255,31 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
         </div>
       </div>
 
+      {moves.length === 0 && !reveal && (
+        <div className="hc-card flex items-center gap-3.5">
+          <svg
+            viewBox="0 0 64 76"
+            className="h-16 w-14 shrink-0"
+            role="img"
+            aria-label="Party door illustration"
+          >
+            <rect x="6" y="4" width="52" height="68" rx="4" fill="#1b1430" stroke="#7c6aa8" strokeWidth="2" />
+            <rect x="13" y="11" width="38" height="24" rx="2" fill="#2b2048" stroke="#ffb547" strokeOpacity="0.6" strokeWidth="1.5" />
+            <circle cx="24" cy="23" r="3" fill="#ffb547" opacity="0.85" />
+            <circle cx="33" cy="20" r="2.5" fill="#71d8dd" opacity="0.85" />
+            <circle cx="41" cy="24" r="3" fill="#ff7a90" opacity="0.85" />
+            <rect x="13" y="42" width="38" height="22" rx="2" fill="#231a3d" stroke="#7c6aa8" strokeOpacity="0.5" strokeWidth="1.5" />
+            <circle cx="45" cy="40" r="3" fill="#ffb547" />
+          </svg>
+          <div className="min-w-0">
+            <p className="hc-label">Welcome to Party #{puzzle.number}</p>
+            <p className="mt-0.5 text-sm text-[#cfc8e8]">
+              Step through all 5 rooms and predict how the crowd voted.
+            </p>
+          </div>
+        </div>
+      )}
+
       {rooms.map((room, i) => {
         const question = puzzle.questions[i]!
         const active = i === index && !!q

@@ -140,6 +140,54 @@ const HOW: Record<DailyGameId, string[]> = {
   ],
 }
 
+/** Per-game visual theme for the "not published yet" / "no edition" error state. */
+const UNAVAILABLE_STYLE: Partial<Record<DailyGameId, { card: string; btn: string }>> = {
+  kabloom: {
+    card: 'rounded-2xl border border-[#ff7a2f]/40 bg-[#241418] p-5 text-[#fff4e0] shadow-lg',
+    btn: 'mt-3 inline-flex min-h-10 items-center rounded-full bg-[#ff5a1f] px-4 py-1.5 text-sm font-bold text-white hover:brightness-110',
+  },
+  headcount: {
+    card: 'border border-[#7c6aa8]/50 bg-[#161224] p-5 font-mono text-[#e9e3ff]',
+    btn: 'mt-3 inline-flex min-h-10 items-center border border-[#ffb547] bg-[#ffb547] px-4 py-1.5 text-xs font-bold text-[#161224] uppercase hover:brightness-110',
+  },
+  chainle: {
+    card: 'rounded-2xl border border-[#7c3aed]/35 bg-[#f7f4ff] p-5 text-[#1e1b4b] dark:bg-[#1a162b] dark:text-[#ede9fe]',
+    btn: 'mt-3 inline-flex min-h-10 items-center rounded-full bg-[#7c3aed] px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110',
+  },
+  famous: {
+    card: 'rounded-2xl border border-[#1a73e8]/30 bg-[var(--ink-paper)] p-5 text-[var(--ink-text)]',
+    btn: 'mt-3 inline-flex min-h-10 items-center rounded-full bg-[#1a73e8] px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110',
+  },
+  fermi: {
+    card: 'rounded-[24px] bg-[#FF5E3A] p-5 text-white shadow-lg',
+    btn: 'mt-3 inline-flex min-h-10 items-center rounded-full bg-[#FFE566] px-4 py-1.5 text-sm font-extrabold text-[#191817] hover:brightness-105',
+  },
+  worldle: {
+    card: 'rounded-2xl border border-emerald-500/35 bg-[#111827] p-5 text-[#f3f4f6]',
+    btn: 'mt-3 inline-flex min-h-10 items-center rounded-lg bg-[#16a34a] px-4 py-1.5 text-sm font-bold text-white hover:brightness-110',
+  },
+  travle: {
+    card: 'rounded-2xl border border-[#504945] bg-[#282828] p-5 text-[#ebdbb2]',
+    btn: 'mt-3 inline-flex min-h-10 items-center rounded-lg bg-[#689d6a] px-4 py-1.5 text-sm font-bold text-[#fbf1c7] hover:brightness-110',
+  },
+  maptap: {
+    card: 'rounded-2xl border border-[#44f8fb]/40 bg-[#000011] p-5 text-[#cfe8ff]',
+    btn: 'mt-3 inline-flex min-h-10 items-center rounded-full bg-gradient-to-r from-[#44f8fb] to-[#00bfff] px-4 py-1.5 text-sm font-bold text-[#0f1923] hover:brightness-105',
+  },
+  'daily-roll': {
+    card: 'rounded-2xl border border-[#1F3954] bg-[#0a1622] p-5 text-[#e7f0f7]',
+    btn: 'mt-3 inline-flex min-h-10 items-center rounded-full bg-[#2F7FB5] px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110',
+  },
+  perceptle: {
+    card: 'border border-[rgba(230,237,243,0.16)] bg-[#0c1014] p-5 font-mono text-[#e6edf3]',
+    btn: 'mt-3 inline-flex min-h-10 items-center border border-[#2ed9ff] bg-[#2ed9ff] px-4 py-1.5 text-sm font-bold text-[#05242d] hover:brightness-110',
+  },
+  poople: {
+    card: 'rounded-lg border border-black/10 bg-[#eeeeee] p-5 text-[#111111] dark:border-white/10 dark:bg-[#202020] dark:text-[#d3d3d3]',
+    btn: 'mt-3 inline-flex min-h-10 items-center rounded bg-[#915d36] px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110 dark:bg-[#67320b]',
+  },
+}
+
 /**
  * Renders the daily game for the `?d=` day, or today.
  */
@@ -218,9 +266,20 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
         </p>
       )}
       {error && (
-        <div className="rounded-lg border p-4">
-          <p role="alert">{error}</p>
-          <button type="button" className="mt-2 underline" onClick={retry}>
+        <div
+          className={
+            UNAVAILABLE_STYLE[game]?.card ??
+            'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-5 text-[var(--ink-text)]'
+          }
+        >
+          <p className="text-sm font-medium" role="alert">
+            {error}
+          </p>
+          <button
+            type="button"
+            className={UNAVAILABLE_STYLE[game]?.btn ?? 'mt-3 text-sm font-semibold underline'}
+            onClick={retry}
+          >
             Try again
           </button>
         </div>

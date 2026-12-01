@@ -29,11 +29,30 @@ function areaPath(linePath: string, width: number, height: number): string {
   return linePath ? `${linePath} L ${width - 6} ${height - 6} L 6 ${height - 6} Z` : ''
 }
 
+const TOPIC_PALETTES = [
+  ['#1a73e8', '#0d47a1', '#64b5f6'],
+  ['#0f9d58', '#065f46', '#6ee7b7'],
+  ['#e37400', '#9a3412', '#fdba74'],
+  ['#9334e6', '#581c87', '#d8b4fe'],
+  ['#d93025', '#7f1d1d', '#fca5a5'],
+  ['#00838f', '#134e4a', '#5eead4'],
+] as const
+
+function topicHash(name: string): number {
+  let h = 0
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0
+  return h
+}
+
 /**
- * Renders a topic photo with its credit line, falling back to an initial badge if the image is unavailable.
+ * Renders a topic photo with its credit line, falling back to an original SVG illustration when unavailable.
  */
 function TopicPhoto({ topic }: { topic: FamousTopic }) {
   const [failed, setFailed] = useState(false)
+  const h = topicHash(topic.name)
+  const [c1, c2, c3] = TOPIC_PALETTES[h % TOPIC_PALETTES.length]!
+  const gradId = `famous-art-${h}`
+  const peakX = 48 + (h % 64)
   return (
     <div className="space-y-1">
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[var(--ink-border)] bg-[var(--ink-bg)]">
@@ -49,9 +68,30 @@ function TopicPhoto({ topic }: { topic: FamousTopic }) {
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-3xl font-bold text-[var(--ink-muted)]">
-            {topic.name.slice(0, 1).toUpperCase()}
-          </div>
+          <svg viewBox="0 0 160 120" className="h-full w-full" role="img" aria-label={topic.name}>
+            <defs>
+              <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor={c1} />
+                <stop offset="100%" stopColor={c2} />
+              </linearGradient>
+            </defs>
+            <rect width="160" height="120" fill={`url(#${gradId})`} />
+            <circle cx={118 - (h % 40)} cy={32 + (h % 18)} r="16" fill={c3} opacity="0.28" />
+            <path d={`M0 120 L0 86 Q${peakX} 56 160 88 L160 120 Z`} fill="#000000" opacity="0.22" />
+            <path d="M0 120 L0 98 Q96 82 160 100 L160 120 Z" fill="#000000" opacity="0.22" />
+            <text
+              x="80"
+              y="68"
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fill="#ffffff"
+              fontSize="36"
+              fontWeight="800"
+              opacity="0.92"
+            >
+              {topic.name.slice(0, 1).toUpperCase()}
+            </text>
+          </svg>
         )}
       </div>
       {(topic.image.credit || topic.image.license) && (
@@ -168,6 +208,7 @@ function TrendChart({
 export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle; dailyDay: string }) {
   const key = famousRunKey(dailyDay)
   const [moves, setMoves] = useState<string[] | null>(null)
+  const [started, setStarted] = useState(false)
   const [revealRound, setRevealRound] = useState<number | null>(null)
   const [revealProgress, setRevealProgress] = useState(1)
   const [helpOpen, setHelpOpen] = useState(false)
@@ -301,7 +342,28 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
         </div>
       </div>
 
-      {playing && left && right && (
+      {!started && moves.length === 0 && (
+        <div className={`${card} space-y-3 py-6 text-center`}>
+          <p className="text-xs font-bold tracking-wider text-[#1a73e8] uppercase">
+            Who&apos;s More Famous? · #{puzzle.editionId}
+          </p>
+          <h2 className="text-2xl font-bold">5 search-trend comparisons</h2>
+          <p className="mx-auto max-w-sm text-sm text-[var(--ink-muted)]">
+            Pick the topic with higher Google Trends interest over the last 5 years. The winner stays on as the next
+            comparison.
+          </p>
+          <button
+            type="button"
+            onClick={() => setStarted(true)}
+            data-hotkey="Enter Space"
+            className="min-h-11 cursor-pointer rounded-full bg-[#1a73e8] px-6 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
+          >
+            Start game
+          </button>
+        </div>
+      )}
+
+      {(started || moves.length > 0) && playing && left && right && (
         <div className={`${card} space-y-3`}>
           <p className="text-center text-sm text-[var(--ink-muted)]">
             {revealed

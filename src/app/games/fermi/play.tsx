@@ -156,6 +156,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
   const key = fermiRunKey(dailyDay)
   const padKey = `${key}:scratch`
   const [moves, setMoves] = useState<number[] | null>(null)
+  const [started, setStarted] = useState(false)
   const [revealRound, setRevealRound] = useState<number | null>(null)
   const [draft, setDraft] = useState('')
   const [inputError, setInputError] = useState('')
@@ -287,7 +288,27 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
         </p>
       </div>
 
-      {playing && round && (
+      {!started && moves.length === 0 && (
+        <div className="rounded-[24px] bg-[#FF5E3A] p-6 text-center text-white shadow-lg sm:p-7">
+          <p className="text-xs font-extrabold tracking-widest text-white/80 uppercase">
+            Daily Fermi · No. {puzzle.editionId}
+          </p>
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">3 estimation rounds</h2>
+          <p className="mx-auto mt-2 max-w-sm text-sm text-white/90">
+            Estimate each quantity. Your score is the geometric mean error factor — 1.00× is exact.
+          </p>
+          <button
+            type="button"
+            onClick={() => setStarted(true)}
+            data-hotkey="Enter Space"
+            className="mt-5 min-h-11 cursor-pointer rounded-full bg-[#FFE566] px-6 py-2.5 text-sm font-extrabold text-[#191817] transition hover:brightness-105"
+          >
+            Start game
+          </button>
+        </div>
+      )}
+
+      {(started || moves.length > 0) && playing && round && (
         <div className="rounded-[24px] bg-[#FF5E3A] p-5 text-white shadow-lg transition-colors duration-300 sm:p-6">
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2 text-xs font-extrabold tracking-widest text-white/80 uppercase">

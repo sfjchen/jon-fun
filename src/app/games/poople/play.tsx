@@ -202,22 +202,51 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
   const share = replay && typeof replay !== 'string' ? poopleShareText(puzzle, replay) : ''
   const overPar = steps - puzzle.par
 
-  const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
-  const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
+  const card = 'rounded-lg border border-black/10 bg-[#eeeeee] p-4 text-[#111111] sm:p-5 dark:border-white/10 dark:bg-[#202020] dark:text-[#d3d3d3]'
+  const button = 'min-h-11 rounded bg-[#915d36] px-5 py-2 font-semibold text-white transition hover:brightness-110 dark:bg-[#67320b]'
 
   return (
     <section className="mx-auto w-full max-w-xl space-y-3" data-testid="poople-play">
       <style>{`
-        .poople-box {
+        .poople-shell {
+          --poople-bg: #eeeeee;
+          --poople-primary: #111111;
+          --poople-secondary: #666666;
           --poople-brown: #915d36;
-          border: 2px solid var(--ink-border);
-          background-color: transparent;
-          color: var(--ink-text);
+          --poople-key-bg: rgba(0, 0, 0, 0.14);
+          --poople-key-hover: rgba(0, 0, 0, 0.22);
+          --poople-key-active: rgba(0, 0, 0, 0.3);
         }
         @media (prefers-color-scheme: dark) {
-          .poople-box {
+          .poople-shell {
+            --poople-bg: #202020;
+            --poople-primary: #d3d3d3;
+            --poople-secondary: #707070;
             --poople-brown: #67320b;
+            --poople-key-bg: rgba(255, 255, 255, 0.14);
+            --poople-key-hover: rgba(255, 255, 255, 0.22);
+            --poople-key-active: rgba(255, 255, 255, 0.3);
           }
+        }
+        .dark .poople-shell {
+          --poople-bg: #202020;
+          --poople-primary: #d3d3d3;
+          --poople-secondary: #707070;
+          --poople-brown: #67320b;
+          --poople-key-bg: rgba(255, 255, 255, 0.14);
+          --poople-key-hover: rgba(255, 255, 255, 0.22);
+          --poople-key-active: rgba(255, 255, 255, 0.3);
+        }
+        .poople-box {
+          width: min(4rem, 15vw);
+          height: min(4rem, 15vw);
+          margin: 0.2rem;
+          font-size: 2rem;
+          line-height: 1;
+          font-weight: 700;
+          border: 2px solid var(--poople-secondary);
+          background-color: transparent;
+          color: var(--poople-primary);
         }
         .poople-box-hit {
           animation: poople-highlight-flip 0.5s forwards linear;
@@ -250,7 +279,32 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
           animation: poople-jump 0.75s forwards cubic-bezier(0.25, 0.75, 0.75, 1) 3;
         }
         @keyframes poople-jump {
-          50% { translate: 0 -24px; animation-timing-function: cubic-bezier(0.25, 0, 0.75, 0.25); }
+          50% { translate: 0 -50px; animation-timing-function: cubic-bezier(0.25, 0, 0.75, 0.25); }
+        }
+        .poople-fade-scroll {
+          -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 16px, black calc(100% - 16px), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, black 16px, black calc(100% - 16px), transparent 100%);
+        }
+        .poople-fade-scroll::-webkit-scrollbar {
+          display: none;
+        }
+        .poople-key {
+          flex: 1 1 0;
+          min-width: 0;
+          max-width: 2.6rem;
+          height: min(2.67rem, 10.67vw);
+          margin: 2px;
+          border-radius: 2px;
+          background-color: var(--poople-key-bg);
+          color: var(--poople-primary);
+          font-weight: 700;
+          transition: background-color 0.1s;
+        }
+        .poople-key:hover {
+          background-color: var(--poople-key-hover);
+        }
+        .poople-key:active {
+          background-color: var(--poople-key-active);
         }
         .poople-raindrop {
           position: fixed;
@@ -279,6 +333,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
         }
       `}</style>
 
+      <div className="poople-shell space-y-3">
       {justWon && (
         <div aria-hidden="true">
           {raindrops.map((drop, i) => (
@@ -298,11 +353,11 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
         </div>
       )}
 
-      <div className={`${card} flex items-center justify-between py-3 font-semibold`}>
+      <div className={`${card} flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3 font-semibold whitespace-nowrap`}>
         <p className="tracking-wider uppercase">
           {puzzle.startWord} → {POOPLE_TARGET}
         </p>
-        <p className="text-sm text-[var(--ink-muted)]">
+        <p className="text-sm text-[#666666] dark:text-[#707070]">
           #{puzzle.editionId} · Par {puzzle.par}
         </p>
         <div className="flex items-center gap-2">
@@ -313,33 +368,38 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
             type="button"
             onClick={() => setHelpOpen(true)}
             aria-label="How to play Poople"
-            className="flex h-6 w-6 items-center justify-center rounded-full border border-[var(--ink-border)] text-xs font-bold text-[var(--ink-muted)] hover:border-[#915d36] hover:text-[#915d36]"
+            className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#666666]/40 text-xs font-bold text-[#666666] hover:border-[#915d36] hover:text-[#915d36] dark:border-[#707070]/50 dark:text-[#a0a0a0]"
           >
             ?
           </button>
         </div>
       </div>
 
-      <div className={`${card} space-y-3`}>
-        <p className="min-h-5 text-center text-sm text-[var(--ink-muted)]" role="alert">
+      <div className={`${card} space-y-2`}>
+        <p
+          className={`min-h-5 text-center text-sm text-[#666666] transition-opacity duration-200 dark:text-[#909090] ${
+            invalidEntry && errorMessage ? 'opacity-100' : 'opacity-0'
+          }`}
+          role="alert"
+        >
           {invalidEntry ? errorMessage : ''}
         </p>
 
         <div
           ref={scrollRef}
-          className={`mx-auto max-h-[42vh] min-h-[12rem] space-y-1.5 overflow-y-auto px-2 py-2 ${
+          className={`poople-fade-scroll mx-auto max-h-[42vh] min-h-[12rem] overflow-y-auto px-4 py-4 ${
             justWon ? 'poople-jump' : ''
           }`}
         >
           {words.map((word, rowIdx) => (
-            <div key={`${rowIdx}-${word}`} className="poople-row flex justify-center gap-1.5">
+            <div key={`${rowIdx}-${word}`} className="poople-row flex justify-center">
               {Array.from({ length: 4 }, (_, colIdx) => {
                 const letter = word[colIdx] ?? ''
                 const isHit = letter === POOPLE_TARGET[colIdx]
                 return (
                   <div
                     key={colIdx}
-                    className={`poople-box flex h-14 w-14 items-center justify-center rounded-sm text-2xl font-bold uppercase select-none sm:h-16 sm:w-16 ${
+                    className={`poople-box flex items-center justify-center uppercase select-none ${
                       isHit ? 'poople-box-hit' : ''
                     }`}
                   >
@@ -353,7 +413,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
           {!solved && (
             <div
               id="currentWordRow"
-              className={`poople-row poople-row-in flex justify-center gap-1.5 ${invalidEntry ? 'poople-wiggle' : ''}`}
+              className={`poople-row poople-row-in flex justify-center ${invalidEntry ? 'poople-wiggle' : ''}`}
             >
               {Array.from({ length: 4 }, (_, colIdx) => {
                 const letter = currentWord[colIdx] ?? ''
@@ -361,7 +421,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
                 return (
                   <div
                     key={colIdx}
-                    className={`poople-box flex h-14 w-14 items-center justify-center rounded-sm text-2xl font-bold uppercase select-none sm:h-16 sm:w-16 ${
+                    className={`poople-box flex items-center justify-center uppercase select-none ${
                       isCursor ? '!border-[#915d36] dark:!border-[#c48b5c]' : ''
                     }`}
                   >
@@ -374,9 +434,9 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
         </div>
 
         {!solved && (
-          <div className="space-y-1.5 pt-2" aria-label="On-screen keyboard">
+          <div className="mx-auto w-full max-w-[26rem] pt-1" aria-label="On-screen keyboard">
             {KEYBOARD_ROWS.map((row, rowIdx) => (
-              <div key={rowIdx} className="flex justify-center gap-1">
+              <div key={rowIdx} className="flex justify-center">
                 {row.map((k) => {
                   const isAction = k === 'Enter' || k === 'Backspace'
                   return (
@@ -385,8 +445,8 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
                       type="button"
                       onClick={() => handleKey(k)}
                       aria-label={k === 'Backspace' ? 'Backspace' : k}
-                      className={`flex h-11 items-center justify-center rounded border border-[var(--ink-border)] bg-[var(--ink-bg)] font-bold text-[var(--ink-text)] transition-colors select-none hover:brightness-95 active:brightness-90 ${
-                        isAction ? 'px-2.5 text-xs sm:px-3.5 sm:text-sm' : 'w-8 text-sm uppercase sm:w-10 sm:text-base'
+                      className={`poople-key flex cursor-pointer items-center justify-center select-none ${
+                        isAction ? 'max-w-[4rem] grow-[1.6] px-1 text-xs sm:text-sm' : 'text-sm uppercase sm:text-base'
                       }`}
                     >
                       {k === 'Backspace' ? '⌫' : k}
@@ -403,11 +463,11 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
         <div className={`${card} space-y-3 text-center`}>
           <h2 className="text-2xl font-bold tabular-nums">
             {steps} {steps === 1 ? 'guess' : 'guesses'}{' '}
-            <span className="text-base font-normal text-[var(--ink-muted)]">
+            <span className="text-base font-normal text-[#666666] dark:text-[#909090]">
               ({overPar === 0 ? 'Par' : overPar > 0 ? `+${overPar} over par` : `${overPar} under par`})
             </span>
           </h2>
-          <p className="text-sm text-[var(--ink-muted)]">
+          <p className="text-sm text-[#666666] dark:text-[#909090]">
             You used <strong>{steps} guesses</strong>. The best solution was <strong>{puzzle.par} guesses</strong>.
           </p>
           {share && (
@@ -423,8 +483,8 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
                   setNotice(share)
                 }
               }}
-              className={`mx-auto block w-full max-w-xs rounded-lg border border-[var(--ink-border)] px-3 py-2 text-xs transition-colors ${
-                copiedFlash ? 'bg-[#915d36]/20' : 'bg-[var(--ink-bg)] hover:bg-[var(--ink-bg)]/70'
+              className={`mx-auto block w-full max-w-xs cursor-pointer rounded border border-black/15 px-3 py-2 text-xs transition-colors dark:border-white/15 ${
+                copiedFlash ? 'bg-[#915d36]/20' : 'bg-white/60 hover:bg-white/90 dark:bg-black/25 dark:hover:bg-black/40'
               }`}
             >
               <p className="font-mono whitespace-pre-line">{share.split('\n').slice(1, -1).join('\n')}</p>
@@ -433,7 +493,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
               </p>
             </button>
           )}
-          <p className="text-sm text-[var(--ink-muted)]">
+          <p className="text-sm text-[#666666] dark:text-[#909090]">
             <SavedNote />
           </p>
           <button
@@ -467,7 +527,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
             role="dialog"
             aria-modal="true"
             aria-label="How to Play Poople"
-            className="max-h-[85vh] w-full max-w-md space-y-3 overflow-y-auto rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-5 shadow-xl"
+            className="max-h-[85vh] w-full max-w-md space-y-3 overflow-y-auto rounded-lg border border-black/15 bg-[#eeeeee] p-5 text-[#111111] shadow-xl dark:border-white/15 dark:bg-[#202020] dark:text-[#d3d3d3]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -476,7 +536,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
                 type="button"
                 onClick={() => setHelpOpen(false)}
                 aria-label="Close help"
-                className="rounded-md px-2 py-1 text-sm font-semibold text-[var(--ink-muted)] hover:bg-[var(--ink-bg)]"
+                className="cursor-pointer rounded px-2 py-1 text-sm font-semibold text-[#666666] hover:bg-black/5 dark:text-[#909090] dark:hover:bg-white/10"
               >
                 ✕
               </button>
@@ -484,7 +544,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
             <p className="text-sm">
               Turn the starting word into <b>POOP</b> in as few guesses as possible.
             </p>
-            <ul className="list-disc space-y-1 pl-5 text-xs text-[var(--ink-muted)]">
+            <ul className="list-disc space-y-1 pl-5 text-xs text-[#666666] dark:text-[#909090]">
               <li>Each word must be a valid 4-letter word in the dictionary.</li>
               <li>Each guess must differ by exactly one letter from the word above it.</li>
               <li>Letters that match POOP in the same position turn brown.</li>
@@ -492,6 +552,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
           </div>
         </div>
       )}
+      </div>
     </section>
   )
 }
