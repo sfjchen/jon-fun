@@ -9,6 +9,7 @@ import {
   plainK,
   plainRoundAltitude,
   plainRunKey,
+  plainPercentile,
   plainShareText,
   replayPlain,
   scorePlainRound,
@@ -403,4 +404,19 @@ test('Plain replays a live-captured same-day sheet (#45, 2026-12-01) through the
       puzzleId: String(real1201.editionId),
     },
   })
+})
+
+test('Plain share text follows the publisher: altitude, marks, Top N% from the curve, streak', () => {
+  const replay = { rounds: [{ tier: 'Dialed' }, { tier: 'Close' }, { tier: 'Miss' }] } as never
+  const curve = { status: 'ready', binSize: 100, histogram: [10, 30, 40, 20] }
+  assert.equal(plainPercentile(curve, 350), 90)
+  assert.equal(plainPercentile({ ...curve, status: 'pending' }, 350), null)
+  assert.equal(
+    plainShareText({ editionId: 45 }, replay, 12345, 3, 90),
+    'Plain #45 ✈️ 12,345 m\n🎯🟩🟥\nTop 10% today · 🔥 3-day streak\nsfjc.dev/games/plain',
+  )
+  assert.equal(
+    plainShareText({ editionId: 45 }, replay, -40, 0, 40),
+    'Plain #45 ✈️ −40 m\n🎯🟩🟥\nsfjc.dev/games/plain',
+  )
 })

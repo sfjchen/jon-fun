@@ -16,6 +16,7 @@ import {
   PLAIN_ROUNDS,
   plainRoundAltitude,
   plainRunKey,
+  plainPercentile,
   plainShareText,
   PLAIN_RUN_PREFIX,
   PLAIN_PERCENT_MAX,
@@ -236,12 +237,27 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
 
   const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
   const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
+  const [percentile, setPercentile] = useState<number | null>(null)
+  // Ranks the finished flight among the day's players from the publisher's curve, for the share text's "Top N%".
+  const done = Boolean(finalReplay)
+  useEffect(() => {
+    if (!done) return
+    let live = true
+    fetch('/api/daily/plain/curve?d=' + puzzle.date)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((c) => live && c && setPercentile(plainPercentile(c, totalAltitude)))
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [done, puzzle.date, totalAltitude])
   const share = finalReplay
     ? plainShareText(
         puzzle,
         finalReplay,
         totalAltitude,
         storedStreak(PLAIN_RUN_PREFIX, dailyDay, (raw) => restoreRaw(raw).length === PLAIN_ROUNDS),
+        percentile,
       )
     : ''
   const sortedCandidates = activeRound ? [...activeRound.candidates].sort((a, b) => a.name.localeCompare(b.name)) : []

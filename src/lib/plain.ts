@@ -321,20 +321,46 @@ const TIER_MARK: Record<PlainTier, string> = {
 }
 
 /**
- * Formats the share summary for a completed Plain sheet as playplain.app's share function does: the flight number and
- * final altitude, the tier marks, and a streak line from 2 days on.
+ * Returns the share of the day's players whose altitude is below `meters`, from playplain.app's public
+ * `/api/curve/<day>` histogram (`binSize` metres per bin), counting the player's own bin as half below, or null
+ * while the curve is not ready.
+ */
+export function plainPercentile(curve: { status: string; binSize: number; histogram: number[] }, meters: number) {
+  const total = curve.histogram.reduce((a, b) => a + b, 0)
+  if (curve.status !== 'ready' || !total || !(curve.binSize > 0)) return null
+  const bin = Math.floor(meters / curve.binSize)
+  let below = 0
+  curve.histogram.forEach((n, i) => {
+    if (i < bin) below += n
+    else if (i === bin) below += n / 2
+  })
+  return (100 * below) / total
+}
+
+/**
+ * Formats the share summary for a completed Plain sheet as playplain.app's share function does (module 252190):
+ * `Plain #<n> ✈️ <altitude>`, the tier marks, then `Top <p>% today` (when p, 100 minus the floored percentile, is 50
+ * or less) and the streak from 2 days on joined by ` · `, then the link.
  */
 export function plainShareText(
   puzzle: { editionId: number | string },
   replay: PlainReplay,
   meters: number,
   streak = 0,
+  percentile: number | null = null,
 ): string {
   const marks = replay.rounds.map((r) => TIER_MARK[r.tier]).join('')
+  const m = Math.round(meters)
+  const extras: string[] = []
+  if (percentile !== null && Number.isFinite(percentile)) {
+    const top = Math.max(1, 100 - Math.floor(Math.min(100, Math.max(0, percentile))))
+    if (top <= 50) extras.push(`Top ${top}% today`)
+  }
+  if (streak >= 2) extras.push(`🔥 ${streak}-day streak`)
   return [
-    `Plain #${puzzle.editionId} ✈️ ${Math.round(meters).toLocaleString('en-US')} m`,
+    `Plain #${puzzle.editionId} ✈️ ${m < 0 ? '−' : ''}${Math.abs(m).toLocaleString('en-US')} m`,
     marks,
-    ...(streak >= 2 ? [`🔥 ${streak}-day streak`] : []),
+    ...(extras.length ? [extras.join(' · ')] : []),
     'sfjc.dev/games/plain',
   ].join('\n')
 }
