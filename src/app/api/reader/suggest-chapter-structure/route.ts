@@ -197,8 +197,8 @@ export async function POST(req: Request) {
   let modelLabel: string
   let content: string
 
-  const flashModel = process.env.READER_CHAPTER_GEMINI_MODEL ?? 'gemini-2.5-flash'
-  const escalationModel = process.env.READER_CHAPTER_GEMINI_ESCALATION_MODEL ?? 'gemini-2.5-pro'
+  const flashModel = process.env.READER_CHAPTER_GEMINI_MODEL ?? 'gemini-3.8-flash'
+  const escalationModel = process.env.READER_CHAPTER_GEMINI_ESCALATION_MODEL ?? 'gemini-pro-latest'
 
   try {
     if (useGoogle) {

@@ -111,8 +111,8 @@ const cases: Case[] = [
   { label: 'OpenRouter google/gemini-2.5-flash-lite', run: () => testOpenRouter('google/gemini-2.5-flash-lite') },
   { label: 'OpenRouter google/gemini-2.5-flash', run: () => testOpenRouter('google/gemini-2.5-flash') },
   { label: 'OpenRouter openai/gpt-4o-mini', run: () => testOpenRouter('openai/gpt-4o-mini') },
-  { label: 'Gemini direct gemini-2.5-flash-lite', run: () => testGemini('gemini-2.5-flash-lite') },
-  { label: 'Gemini direct gemini-2.5-flash', run: () => testGemini('gemini-2.5-flash') },
+  { label: 'Gemini direct gemini-3.5-flash-lite', run: () => testGemini('gemini-3.5-flash-lite') },
+  { label: 'Gemini direct gemini-3.8-flash', run: () => testGemini('gemini-3.8-flash') },
 ]
 
 async function main() {

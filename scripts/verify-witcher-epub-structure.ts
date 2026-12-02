@@ -44,7 +44,7 @@ async function maybeGeminiAudit(titles: string[]): Promise<void> {
     console.log('SKIP Gemini audit (no GEMINI_API_KEY / GOOGLE_GENERATIVE_AI_API_KEY in env or .env.local).')
     return
   }
-  const model = process.env.READER_CHAPTER_GEMINI_MODEL ?? 'gemini-2.5-flash'
+  const model = process.env.READER_CHAPTER_GEMINI_MODEL ?? 'gemini-3.8-flash'
   const prompt = `Check an EPUB table-of-contents for Andrzej Sapkowski "The Last Wish" after import.
 The list may include front matter (Copyright, Contents, Preface) and back matter (Meet the Author, publisher blurb). That is normal.
 

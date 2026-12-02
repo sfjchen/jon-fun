@@ -8,7 +8,7 @@ Tiptap notes vault with inline AI lookups. Sync and owner access: `docs/SYNC.md`
 - Storage: markdown string in `NoteSession.notes`. Images are `[📷 id]` plus `session.screenshots[id].base64`.
 - AI: SSE `POST /api/notes/lookup`, parallel streams via `streamByLookupId`. `POST /api/notes/embed` re-ranks context with Gemini embeddings.
 - Sync: localStorage plus Supabase `note_sessions` (also `notes_sources`, `notes_glossary`). API-only, no Realtime.
-- Models: lookup `gemini-2.5-flash-lite`, follow-up/images `gemini-2.5-flash`, embed `gemini-embedding-001`.
+- Models: lookup `gemini-3.5-flash-lite`, follow-up/images `gemini-3.8-flash`, embed `gemini-embedding-001`.
 
 ## Paths
 

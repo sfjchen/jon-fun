@@ -16,9 +16,9 @@ export type PromptContext = {
 export const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
 
 /** Fast lookups — Gemini Flash Lite class (speed + cost). */
-export const DEFAULT_LOOKUP_MODEL = 'google/gemini-2.5-flash-lite'
+export const DEFAULT_LOOKUP_MODEL = 'google/gemini-3.5-flash-lite'
 /** Decode-all / follow-ups with screenshots — stronger but still cheap. */
-export const DEFAULT_DECODE_MODEL = 'google/gemini-2.5-flash'
+export const DEFAULT_DECODE_MODEL = 'google/gemini-3.8-flash'
 
 export function geminiApiKey(): string | undefined {
   return process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY
@@ -357,7 +357,7 @@ export function modelFallbackChain(
         'google/gemini-2.5-flash-lite',
         'openai/gpt-4o-mini',
       ]),
-      gemini: uniqueModels([geminiPrimary, 'gemini-2.5-flash', 'gemini-2.5-flash-lite']),
+      gemini: uniqueModels([geminiPrimary, 'gemini-3.8-flash', 'gemini-3.5-flash-lite']),
     }
   }
   return {
@@ -367,7 +367,7 @@ export function modelFallbackChain(
       'google/gemini-2.5-flash',
       'openai/gpt-4o-mini',
     ]),
-    gemini: uniqueModels([geminiPrimary, 'gemini-2.5-flash-lite', 'gemini-2.5-flash']),
+    gemini: uniqueModels([geminiPrimary, 'gemini-3.5-flash-lite', 'gemini-3.8-flash']),
   }
 }
 

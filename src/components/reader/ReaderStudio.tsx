@@ -809,7 +809,7 @@ export function ReaderStudio({ routeBase }: ReaderStudioProps) {
                 <code className="rounded bg-black/5 px-1">GEMINI_API_KEY</code> or{' '}
                 <code className="rounded bg-black/5 px-1">GOOGLE_GENERATIVE_AI_API_KEY</code> is set (model{' '}
                 <code className="rounded bg-black/5 px-1">READER_CHAPTER_GEMINI_MODEL</code>, default{' '}
-                <code className="rounded bg-black/5 px-1">gemini-3.1-flash-lite-preview</code>), otherwise{' '}
+                <code className="rounded bg-black/5 px-1">gemini-3.8-flash</code>), otherwise{' '}
                 <strong style={{ color: 'var(--ink-text)' }}>OpenRouter</strong> via{' '}
                 <code className="rounded bg-black/5 px-1">READER_CHAPTER_LLM_KEY</code> or{' '}
                 <code className="rounded bg-black/5 px-1">OPENROUTER_API_KEY</code>. Override with{' '}
