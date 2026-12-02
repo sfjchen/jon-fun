@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-02",
+  "sourceDate": "2026-12-02",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-02.json",
+  "payload": {
+    "countryCode": "KM",
+    "landmarkData": {
+      "landmarkCode": 234,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 6,
+      "historyFactCode": 3
+    },
+    "bonus": {
+      "neighbours": [
+        "YT",
+        "MG",
+        "TZ",
+        "MZ"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 809,
+            "name": "Moroni",
+            "acceptedNames": [
+              "Moroni",
+              "モロニ"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-809"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Moroni",
+        "toCountryCode": "TZ",
+        "toCountryName": "Tanzania",
+        "toCapitalName": "Dodoma",
+        "targetBearingDeg": 306,
+        "targetDistanceKm": 1029
+      },
+      "flag": {
+        "choices": [
+          "KM",
+          "KE",
+          "SC",
+          "TZ",
+          "MZ",
+          "YT",
+          "MW",
+          "MG"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "arabLeague",
+            "femaleLeader",
+            "apec",
+            "top20ChocolateConsumption"
+          ],
+          "answer": "arabLeague"
+        },
+        "general": {
+          "question": "Besides Grande Comore and Mohéli, the third major island of the Comoros is _______.",
+          "choices": [
+            "Zanzibar",
+            "Anjouan",
+            "Pemba",
+            "Nosy Be"
+          ],
+          "answer": "Anjouan"
+        },
+        "history": {
+          "question": "From 1912 until 1946, the Comoro Islands were governed by France as part of the colony of neighbouring _______.",
+          "choices": [
+            "Réunion",
+            "Madagascar",
+            "Mauritius",
+            "Seychelles"
+          ],
+          "answer": "Madagascar"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 234,
+        "imageCode": 1,
+        "name": "Lake Niamawi",
+        "imageChoices": [
+          {
+            "landmarkCode": 234,
+            "imageCode": 1,
+            "countryCode": "KM",
+            "name": "Lake Niamawi"
+          },
+          {
+            "landmarkCode": 835,
+            "imageCode": 1,
+            "countryCode": "ST",
+            "name": "Lagoa Azul Lighthouse"
+          },
+          {
+            "landmarkCode": 1063,
+            "imageCode": 1,
+            "countryCode": "BA",
+            "name": "Cathedral of Saint Bonaventure"
+          },
+          {
+            "landmarkCode": 994,
+            "imageCode": 1,
+            "countryCode": "US",
+            "name": "Gateway Arch"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 889,
+            "imageCode": 1,
+            "countryCode": "ES",
+            "name": "La Sagrada Familia"
+          },
+          {
+            "landmarkCode": 234,
+            "imageCode": 1,
+            "countryCode": "KM",
+            "name": "Lake Niamawi"
+          },
+          {
+            "landmarkCode": 141,
+            "imageCode": 1,
+            "countryCode": "BW",
+            "name": "Okavango Delta"
+          },
+          {
+            "landmarkCode": 133,
+            "imageCode": 1,
+            "countryCode": "BO",
+            "name": "Plaza Murillo"
+          },
+          {
+            "landmarkCode": 1068,
+            "imageCode": 1,
+            "countryCode": "AL",
+            "name": "Fortress of Krujë"
+          },
+          {
+            "landmarkCode": 707,
+            "imageCode": 1,
+            "countryCode": "NI",
+            "name": "Leon Cathedral"
+          },
+          {
+            "landmarkCode": 108,
+            "imageCode": 1,
+            "countryCode": "BY",
+            "name": "Church of Saints Simon and Helena"
+          },
+          {
+            "landmarkCode": 30,
+            "imageCode": 1,
+            "countryCode": "AO",
+            "name": "Kalandula Falls"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "PY",
+          "MV",
+          "SK",
+          "MG",
+          "KM",
+          "MZ",
+          "TV",
+          "BM"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "swb",
+            "name": "Comorian",
+            "percentage": 96.9,
+            "phrase": "Lina langu ni"
+          },
+          {
+            "code": "fra",
+            "name": "French",
+            "percentage": 25.97,
+            "phrase": "Je m'appelle"
+          }
+        ],
+        "choices": [
+          {
+            "code": "fra",
+            "name": "French"
+          },
+          {
+            "code": "gdq",
+            "name": "Mehri"
+          },
+          {
+            "code": "ake",
+            "name": "Kapóng"
+          },
+          {
+            "code": "gcr",
+            "name": "French Guianese Creole"
+          },
+          {
+            "code": "nep",
+            "name": "Nepali"
+          },
+          {
+            "code": "glk",
+            "name": "Gilaki"
+          },
+          {
+            "code": "swb",
+            "name": "Comorian"
+          },
+          {
+            "code": "xho",
+            "name": "Xhosa"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 1377,
+        "bracket": "$1K - $2.5K",
+        "comparisonCountries": [
+          {
+            "code": "MG",
+            "name": "Madagascar",
+            "gdpPerCapita": 652
+          },
+          {
+            "code": "MZ",
+            "name": "Mozambique",
+            "gdpPerCapita": 663
+          },
+          {
+            "code": "TZ",
+            "name": "Tanzania",
+            "gdpPerCapita": 1325
+          },
+          {
+            "code": "KM",
+            "name": "Comoros",
+            "gdpPerCapita": 1377
+          }
+        ],
+        "highestCode": "KM"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 944388,
+          "bracket": "500k - 1 million",
+          "choices": [
+            "< 50 thousand",
+            "50 - 500 thousand",
+            "500k - 1 million",
+            "1+ million"
+          ]
+        },
+        "currency": {
+          "name": "Franc",
+          "choices": [
+            "Pound",
+            "Franc",
+            "Kip",
+            "Dollar"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 809,
+          "name": "Moroni",
+          "population": 111326
+        },
+        {
+          "index": 810,
+          "name": "Mutsamudu",
+          "population": 25471
+        },
+        {
+          "index": 808,
+          "name": "Ouani",
+          "population": 22501
+        },
+        {
+          "index": 807,
+          "name": "Mandza",
+          "population": 21000
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "KM",
+            "name": "Comoros",
+            "size": 2235
+          },
+          {
+            "code": "MU",
+            "name": "Mauritius",
+            "size": 2040
+          }
+        ],
+        "largestCode": "KM"
+      }
+    }
+  }
+}

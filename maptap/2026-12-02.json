@@ -1,0 +1,155 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 894,
+  "sourceDate": "2026-12-02",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December2.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-02-winkie",
+        "title": "The Oil-Soaked Pigeon",
+        "name": "Dundee, Scotland",
+        "orangeText": "Scotland's fourth-largest city, on the Firth of Tay.",
+        "showTriviaPicture": "./assets/December2/winkie1.jpeg",
+        "credit": "Royal Air Force / Imperial War Museums",
+        "p2": "./assets/December2/winkie1.jpeg",
+        "c2": "Royal Air Force / Imperial War Museums",
+        "p3": "./assets/December2/winkie2.jpeg",
+        "c3": "G. Woodbine, Royal Air Force / Imperial War Museums",
+        "p4": "./assets/December2/winkie2.jpeg",
+        "c4": "G. Woodbine, Royal Air Force / Imperial War Museums",
+        "p5": "./assets/December2/winkie3.jpeg",
+        "c5": "Iain Lees / CC BY-SA 2.0",
+        "lat": 56.4605555555556,
+        "lng": -2.97,
+        "labelLat": 32,
+        "labelLng": -20,
+        "trivia": "Winkie, the blue checker pigeon, born ~1940, in Scotland. She belonged to George Ross, a pigeon breeder. Actually, they aren't called pigeon breeders, they're called 'pigeon fanciers', which is pretty great. From now on, I'm calling myself a MapTap fancier. (p)She was bred to be a racing bird, but when war broke out, thousands of private racing birds were lent to the National Pigeon Service, which retrained the birds for the military. In Britain's Royal Air Force (RAF), bombers often carried a pigeon in case the radio failed or a plane went down at sea, too far away for the radio to be heard.(p)On February 23, 1942, she was loaded onto a bomber with the No. 42 Squadron. The plane was hit by enemy fire off the coast of Norway, and it crashed into the North Sea. Rescue planes searched all night and found nothing.(p)The four crew and Winkie had survived. The bird got free of the oily water and flew ~120 miles (~190 km) home to Dundee. She landed, exhausted, and covered in oil.(p)She wasn't carrying a message ... but the fact that she had made it home was message enough. The RAF worked her flight backwards. They calculated the time, the wind, and how much the oil would have slowed her down. They had been searching too far out, and sent new search planes for closer to shore. And there, they found the crew in their rescue boat. Cold, but very much alive. (p)Maria Dickin (1870 - 1951) spent much of her life taking care of animals who didn't get adequate healthcare. She also invented the Dickin Medal, to award to animals for extraordinary bravery in service to humans, and today, December 2, 1943, Maria awarded the first medals ... including one for Winkie, for saving her crew.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Winkie_(pigeon)",
+          "https://www.pdsa.org.uk/get-involved/dm75/the-relentless/winkie",
+          "https://visitdundee.com/dundees-wartime-hero-pigeon-winkie-and-how-you-can-taste-history/"
+        ]
+      },
+      {
+        "id": "2026-12-02-antis",
+        "title": "The Puppy in the Jacket",
+        "name": "Gibraltar",
+        "orangeText": "A British territory of 6.8 km², at the mouth of the Mediterranean.",
+        "showTriviaPicture": "./assets/December2/antis1.jpeg",
+        "credit": "Unknown photographer / Wikimedia Commons",
+        "p2": "./assets/December2/antis2.jpeg",
+        "c2": "Unknown photographer / Bozděch family archive",
+        "p3": "./assets/December2/antis2.jpeg",
+        "c3": "Unknown photographer / Bozděch family archive",
+        "p4": "./assets/December2/antis3.jpeg",
+        "c4": "Olgierd Rudak / CC BY-SA 4.0",
+        "lat": 36.1408,
+        "lng": -5.3536,
+        "labelLat": 45,
+        "labelLng": 110,
+        "highlight": "none",
+        "trivia": "In early 1940, Václav Robert Bozděch was flying in the gunner's position when his plane was hit and came down in no man's land, France. He hid with his injured pilot in an abandoned farmhouse. In the farmhouse was a German Shepherd puppy ... and it was starving.(p)They fed it a little food, then left it in the house. As they moved away, the dog started howling, and Václav went back. The dog was going to give away their position, and he was going to have to silence it. In describing the moment, Václav says he went in with a rock ... and came out with the puppy tucked inside his flight jacket.(p)The airmen named the dog Ant, after a Soviet bomber, the ANT-40. At Gibraltar, their ferry wouldn't take dogs. So Václav left Ant on the shore, boarded, and then climbed down a ladder on the outside of the hull. He called, and Ant swam ~100 yards (~90 meters) out to him. Václav smuggled him onto the ship.(p)In Britain, Václav was assigned to the 311 Squadron, the Czech bomber unit. Ant came along, for a total of ~30 missions, all of which were against regulations. In 1948, after the war, the two of them were back home when communists took over Czechoslovakia and began arresting anyone who had fought for the West. Václav ran for the border that night ... (p)Ant led him around the searchlights and a machine gun post into West Germany. On January 28, 1949, Ant received the Dickin Medal for his years of service. ",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Antis_(dog)",
+          "https://victoriacrossonline.co.uk/antis-dm/"
+        ]
+      },
+      {
+        "id": "2026-12-02-roselle",
+        "title": "Thunder Dog",
+        "name": "Santa Barbara, California, USA",
+        "orangeText": "Its mission was founded December 4, 1786, Saint Barbara's feast day.",
+        "showTriviaPicture": "./assets/December2/rose1.jpeg",
+        "credit": "American Kennel Club",
+        "p2": "./assets/December2/rose2.jpeg",
+        "c2": "Instagram / twintowers__nyc",
+        "p3": "./assets/December2/rose2.jpeg",
+        "c3": "Instagram / twintowers__nyc",
+        "p4": "./assets/December2/rose3.jpeg",
+        "c4": "Reddit r/dogswithjobs",
+        "p5": "./assets/December2/rose3.jpeg",
+        "c5": "Reddit r/dogswithjobs",
+        "lat": 34.4208,
+        "lng": -119.6982,
+        "labelLat": 40,
+        "labelLng": -170,
+        "trivia": "Roselle was a yellow Labrador, born March 12, 1998, at Guide Dogs for the Blind in San Rafael, California. A Santa Barbara family raised her as a puppy, and then she went to school to learn how to guide. In November 1999, she was matched with Michael Hingson, a computer sales manager. He had been blind since birth. She was calm and steady at work, with one exception ... thunder terrified her.(p)Michael lived in New Jersey. At ~12:30am, September 11, 2001, a storm rumbled in the distance and Roselle woke up, shaking. Michael got up to comfort her and they went back to sleep. A few hours later, he got up for work, and the two of them made their way to the World Trade Center. Michael worked on the 78th floor, and Roselle slept under his desk.(p)At 8:46am, American Airlines Flight 11 hit the tower ~15 floors above them. They had to evacuate. Quickly. Roselle got up and led Michael to the stairwell. They went down 1,463 steps through smoke, heat and a crowd, passing firefighters on their way up. It took more than an hour. At the bottom she was panting hard and drank from puddles in the lobby.(p)Just after they got clear, the South Tower collapsed behind them. \"Everyone ran in panic. Roselle remained totally focused on her job\", he said. She then led him into a subway station, where they helped a woman who'd been blinded by falling debris.(p)In March 2002, she shared a Dickin Medal with Salty, another guide dog who led his owner down from the 71st floor. Michael left sales and went to work for Guide Dogs for the Blind, the place in San Rafael where Roselle was born. He wrote a book about that day, it's called \"Thunder Dog: The True Story of a Blind Man, His Guide Dog, and the Triumph of Trust\". It is a New York Times best seller.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Salty_and_Roselle",
+          "https://www.pdsa.org.uk/what-we-do/animal-awards-programme/pdsa-dickin-medal/appollo-roselle-and-salty",
+          "https://www.newsnationnow.com/us-news/sept11-anniversary/9-11-tower-escape-guide-dog-michael-hingson/amp/"
+        ]
+      },
+      {
+        "id": "2026-12-02-gander",
+        "title": "Sergeant Gander",
+        "name": "Gander, Newfoundland and Labrador, Canada",
+        "orangeText": "Joined Canada in 1949, along with the rest of Newfoundland.",
+        "showTriviaPicture": "./assets/December2/gander1.jpeg",
+        "credit": "Royal Air Force / Imperial War Museums",
+        "p2": "./assets/December2/gander2.jpeg",
+        "c2": "Library and Archives Canada",
+        "p3": "./assets/December2/gander2.jpeg",
+        "c3": "Library and Archives Canada",
+        "p4": "./assets/December2/gander2.jpeg",
+        "c4": "Library and Archives Canada",
+        "p5": "./assets/December2/gander2.jpeg",
+        "c5": "Library and Archives Canada",
+        "lat": 48.9566,
+        "lng": -54.6083,
+        "labelLat": 47,
+        "labelLng": -89,
+        "trivia": "Warning, this story has a sad ending.(n)(n)Pal, born ~1935. He was a black Newfoundland, and he belonged to a family in Gander, Newfoundland, an airport town. He loved pulling children on sleds, and chasing airplanes down the runway. He grew to be huge ... ~140 pounds (65 kg). At some point, the family gave him up. He was too much to handle.(p)In 1940, he went to the Royal Rifles of Canada, a regiment stationed at the airport. The soldiers renamed him Gander, after the town he came from. They made him a sergeant.(p)In 1941, as World War II was spreading, the regiment was sent to protect Hong Kong. They couldn't bear to leave him behind, so Sergeant Gander boarded the ship too. A soldier named Fred Kelly fed him and cared for him.(p)On December 7, 1941, Japan attacked Pearl Harbor. It was part of a broader campaign ... on December 8, they attacked Hong Kong. Most of the fighting was at night, and Gander was black. He came out of the dark growling and snapping at the legs of advancing soldiers. The reports say he twice stopped an enemy advance, including once protecting wounded Canadians lying in a road.(p)On December 18th, at the Battle of Lye Mun on Hong Kong Island, Gander was protecting a group of 7 wounded Canadian soldiers who couldn't move. A live grenade landed amongst them. Gander picked up the grenade with his mouth, and ran away from his soldiers and towards the enemies. A few seconds later, it exploded. Gander was killed.(p)Veterans campaigned for Gander ... but the medal wasn't being given out any more. The last one went out in 1949. 51 years later, Maria's organization (the PDSA) brought the Dickin Medal back ... and the first award went to Gander. Fred Kelly, the soldier who had cared for him, was now in his 80s. He accepted the award, October 27, 2000. ",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Gander_(dog)",
+          "https://www.pdsa.org.uk/what-we-do/animal-awards-programme/pdsa-dickin-medal/gander",
+          "https://veterans.gc.ca/en/remembrance/classroom-materials/lesson-plans/sergeant-gander-mascot-and-hero/mascot-dog-saves-his-human-comrades"
+        ]
+      },
+      {
+        "id": "2026-12-02-khan",
+        "title": "The Borrowed Dog",
+        "name": "Vlissingen, Netherlands",
+        "orangeText": "Where the Scheldt meets the North Sea.",
+        "showTriviaPicture": "./assets/December2/khan1.jpeg",
+        "credit": "Grunge",
+        "p2": "./assets/December2/khan1.jpeg",
+        "c2": "Grunge",
+        "p3": "./assets/December2/khan2.jpeg",
+        "c3": "The Tank Museum",
+        "p4": "./assets/December2/khan2.jpeg",
+        "c4": "The Tank Museum",
+        "p5": "./assets/December2/khan2.jpeg",
+        "c5": "The Tank Museum",
+        "lat": 51.4425,
+        "lng": 3.5736,
+        "labelLat": 40,
+        "labelLng": 40,
+        "trivia": "Khan, a German Shepherd born ~1940. He belonged to a family in Surrey, England. By 1941, Britain needed more dogs for the war effort ... guard dogs, patrol dogs, mine sniffing dogs. The country reached out to the public and asked people to \"lend\" their pup for the war.(p)The response was overwhelming. Families across the country volunteered ... and Khan was one of them. He went to War Dog Training School where officers called him their \"star pupil\". He was assigned to the Scottish Rifles, and his handler was Lance Corporal James Muldoon.(p)In November 1944, the battalion was part of the attack on Walcheren, a Dutch island. The Allies needed the island to open the port of Antwerp. Khan and Jimmy were in an assault boat when a searchlight detected them. The boat came under heavy fire, capsized, and threw everyone into the water. The soldiers and Khan swam to shore. But Jimmy wasn't there ... he couldn't swim. (p)Khan turned around, swam 200 yards (180 m), under shell fire, found Jimmy, and pulled him in. He kept dragging him up the shoreline, through the mud, until they reached solid ground. Exhausted, Khan collapsed next to Jimmy. (p)Khan won the Dickin Medal on March 27, 1945. When the war ended, he went home to his family ... but when the family saw Khan and Jimmy reunited at a parade in 1947, they asked if Jimmy wanted (needed?) to keep him permanently.(p)Jimmy said yes, and the two lived out their years together in Strathaven, Scotland. If you go to Strathaven, you'll see a bronze statue of Khan and Jimmy. It was unveiled in 2021, by Jimmy's son.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Rifleman_Khan",
+          "https://www.pdsa.org.uk/get-involved/dm75/the-fearless/rifleman-khan"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-02-winkie",
+      "2026-12-02-khan",
+      "2026-12-02-antis",
+      "2026-12-02-gander",
+      "2026-12-02-roselle"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

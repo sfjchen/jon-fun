@@ -1,0 +1,33 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 129,
+  "sourceDate": "2026-12-02",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q709",
+        "prompt": "How many cans of Red Bull would it take to weigh as much as Red Bull's RB22 Formula 1 car?",
+        "unit": "cans",
+        "answer": 2800,
+        "source": "FIA 2026 F1 regulations and Red Bull",
+        "qualifier": "A standard 8.4 fl oz (250 ml) can, full. The car at F1's 2026 minimum weight, driver in, no fuel."
+      },
+      {
+        "id": "q710",
+        "prompt": "In 2025, how long did it take the world's population to grow by the population of Iceland?",
+        "unit": "hours",
+        "answer": 50,
+        "source": "UN World Population Prospects 2024"
+      },
+      {
+        "id": "q712",
+        "prompt": "If you spent 6 seconds looking at every painting on display at the Louvre, how long would it take to see them all?",
+        "unit": "hours",
+        "answer": 5.7,
+        "source": "Louvre Department of Paintings"
+      }
+    ]
+  }
+}

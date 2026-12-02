@@ -1,0 +1,2253 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 38,
+  "sourceDate": "2026-12-02",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Nature",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name an insect that can sting you.",
+        "accepted": [
+          "animal:=bee",
+          "animal:=wasp",
+          "animal:=hornet",
+          "animal:xa-yellowjacket",
+          "animal:=ant",
+          "animal:xa-velvet-ant",
+          "animal:xa-tarantula-hawk",
+          "animal:xa-mud-dauber",
+          "animal:xa-caterpillar",
+          "animal:xa8-leafcutter-bee"
+        ],
+        "publisherQuestion": {
+          "text": "Name an insect that can sting you.",
+          "short": "Can sting you",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-bee",
+            "animal:xa-wasp",
+            "animal:xa-hornet",
+            "animal:xa-yellowjacket",
+            "animal:xa4-fire-ant",
+            "animal:xa-ant",
+            "animal:xa-bullet-ant",
+            "animal:xa-army-ant",
+            "animal:xa-velvet-ant",
+            "animal:xa-tarantula-hawk",
+            "animal:xa-asian-giant-hornet",
+            "animal:xa-paper-wasp",
+            "animal:xa-bald-faced-hornet",
+            "animal:xa-mud-dauber",
+            "animal:xa-carpenter-bee",
+            "animal:xa-sweat-bee",
+            "animal:xa-caterpillar",
+            "animal:xa8-leafcutter-bee"
+          ],
+          "obvious": [
+            "animal:xa-bee"
+          ],
+          "top": [
+            "Bee",
+            "Wasp",
+            "Hornet",
+            "Yellowjacket",
+            "Fire ant",
+            "Ant",
+            "Bullet ant",
+            "Army ant"
+          ],
+          "obviousName": "Bee",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-scorpion": "It stings, but it isn't an insect.",
+            "animal:xa-jellyfish": "It stings, but it isn't an insect.",
+            "animal:xa-stingray": "It stings, but it's a fish.",
+            "animal:xa-spider": "Spiders bite. And they aren't insects.",
+            "animal:xa-mosquito": "It bites. No stinger.",
+            "animal:xa-fly": "Flies bite. No stinger.",
+            "animal:xa-tick": "It bites. And it isn't an insect.",
+            "animal:xa-flea": "It bites. No stinger.",
+            "animal:xa-bedbug": "It bites. No stinger.",
+            "animal:xa-centipede": "It bites. And it isn't an insect.",
+            "animal:xa-ladybird": "It can nip. No stinger.",
+            "animal:xa-beetle": "It bites or squirts. No stinger.",
+            "animal:xa-butterfly": "No stinger at all.",
+            "animal:xa-moth": "No stinger at all.",
+            "animal:xa-dragonfly": "No stinger. It can't hurt you.",
+            "animal:xa-praying-mantis": "It grabs and bites. No stinger.",
+            "animal:xa-termite": "It bites. No stinger.",
+            "animal:xa-cockroach": "Gross, but no stinger.",
+            "animal:xa-stingless-bee": "No stinger, as its name says.",
+            "animal:xa-carpenter-ant": "It bites. No stinger.",
+            "animal:xa-leafcutter-ant": "It bites. No stinger."
+          },
+          "hint": "It makes honey."
+        }
+      },
+      {
+        "prompt": "Pick a fish from Finding Nemo.",
+        "accepted": [
+          "animal:xa-clownfish",
+          "animal:xa-blue-tang",
+          "animal:xa-moorish-idol",
+          "animal:xa-pufferfish",
+          "animal:xa-yellow-tang",
+          "animal:xa-damselfish",
+          "animal:xa-royal-gramma",
+          "animal:xa-great-white-shark",
+          "animal:xa-hammerhead-shark",
+          "animal:xa-mako",
+          "animal:xa-shark",
+          "animal:xa-spotted-eagle-ray",
+          "animal:xa-stingray",
+          "animal:xa-manta-ray",
+          "animal:xa-seahorse",
+          "animal:xa-butterflyfish",
+          "animal:xa-anglerfish",
+          "animal:xa-barracuda",
+          "animal:xa-moonfish",
+          "animal:xa-grouper",
+          "animal:xa-goldfish",
+          "animal:xa-flounder",
+          "animal:xa-swordfish"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a fish from Finding Nemo.",
+          "short": "In Finding Nemo",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-clownfish",
+            "animal:xa-blue-tang",
+            "animal:xa-moorish-idol",
+            "animal:xa-pufferfish",
+            "animal:xa-yellow-tang",
+            "animal:xa-damselfish",
+            "animal:xa-royal-gramma",
+            "animal:xa-great-white-shark",
+            "animal:xa-hammerhead-shark",
+            "animal:xa-mako",
+            "animal:xa-shark",
+            "animal:xa-spotted-eagle-ray",
+            "animal:xa-stingray",
+            "animal:xa-manta-ray",
+            "animal:xa-seahorse",
+            "animal:xa-butterflyfish",
+            "animal:xa-anglerfish",
+            "animal:xa-barracuda",
+            "animal:xa-moonfish",
+            "animal:xa-grouper"
+          ],
+          "obvious": [
+            "animal:xa-clownfish"
+          ],
+          "top": [
+            "Clownfish",
+            "Blue tang",
+            "Moorish idol",
+            "Pufferfish",
+            "Yellow tang",
+            "Damselfish",
+            "Royal gramma",
+            "Great white shark"
+          ],
+          "obviousName": "Clownfish",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-turtle": "Crush is a sea turtle. Not a fish.",
+            "animal:xa-starfish": "Peach is a starfish. Not a fish.",
+            "animal:xa-octopus": "Pearl is an octopus. Not a fish.",
+            "animal:xa-shrimp": "Jacques is a shrimp. Not a fish.",
+            "animal:xa-pelican": "Nigel is a bird.",
+            "animal:xa-seagull": "Mine! A bird, not a fish.",
+            "animal:xa-whale": "A whale is a mammal, not a fish.",
+            "animal:xa-blue-whale": "A whale is a mammal, not a fish.",
+            "animal:xa-jellyfish": "Jellyfish aren't really fish.",
+            "animal:xa-crab": "A crab, not a fish.",
+            "animal:xa-lobster": "A lobster, not a fish.",
+            "animal:xa-krill": "Krill aren't fish.",
+            "animal:xa-marlin": "Nemo's dad is called Marlin. What kind of fish is he?",
+            "animal:xa-coral": "Nemo's mom is called Coral. What kind of fish was she?",
+            "animal:xa-whale-shark": "Destiny is in Finding Dory.",
+            "animal:xa-beluga": "Bailey is in Finding Dory.",
+            "animal:xa-sea-lion": "They're in Finding Dory.",
+            "animal:xa-goldfish": "No goldfish in that movie.",
+            "animal:xa-dolphin": "No dolphin in that movie. And it's a mammal."
+          },
+          "hint": "Nemo himself."
+        }
+      },
+      {
+        "prompt": "Think of an animal that hibernates.",
+        "accepted": [
+          "animal:xa-bear",
+          "animal:xa-black-bear",
+          "animal:xa-brown-bear",
+          "animal:xa-grizzly-bear",
+          "animal:xa-polar-bear",
+          "animal:xa-groundhog",
+          "animal:xa-marmot",
+          "animal:xa-hedgehog",
+          "animal:xa-chipmunk",
+          "animal:xa-squirrel",
+          "animal:xa-prairie-dog",
+          "animal:xa-dormouse",
+          "animal:xa-bat",
+          "animal:=echidna",
+          "animal:xa-fat-tailed-dwarf-lemur",
+          "animal:xa-common-poorwill",
+          "animal:xa-skunk",
+          "animal:xa-frog",
+          "animal:xa-toad",
+          "animal:xa-turtle",
+          "animal:xa-snake",
+          "animal:xa-rattlesnake",
+          "animal:xa-garter-snake",
+          "animal:xa-lizard",
+          "animal:xa-salamander",
+          "animal:xa-alligator",
+          "animal:xa-snail",
+          "animal:=bee",
+          "animal:=wasp",
+          "animal:=hornet",
+          "animal:xa-yellowjacket",
+          "animal:=ant",
+          "animal:xa-ladybird",
+          "animal:xa-mosquito",
+          "animal:xa-butterfly",
+          "animal:xa-tortoise",
+          "animal:xa-hamster",
+          "animal:xa-kodiak-bear",
+          "animal:xa-lemur",
+          "animal:xa-gopher",
+          "animal:xa-caterpillar"
+        ],
+        "publisherQuestion": {
+          "text": "Think of an animal that hibernates.",
+          "short": "Hibernates",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-bear",
+            "animal:xa-black-bear",
+            "animal:xa-brown-bear",
+            "animal:xa-grizzly-bear",
+            "animal:xa-polar-bear",
+            "animal:xa-groundhog",
+            "animal:xa-marmot",
+            "animal:xa-hedgehog",
+            "animal:xa-chipmunk",
+            "animal:xa-squirrel",
+            "animal:xa-prairie-dog",
+            "animal:xa-dormouse",
+            "animal:xa-bat",
+            "animal:xa-echidna",
+            "animal:Q193182",
+            "animal:xa-long-beaked-echidna",
+            "animal:xa-fat-tailed-dwarf-lemur",
+            "animal:xa-common-poorwill",
+            "animal:xa-skunk",
+            "animal:xa-frog",
+            "animal:xa-toad",
+            "animal:xa-turtle",
+            "animal:xa-snake",
+            "animal:xa-rattlesnake",
+            "animal:xa-garter-snake",
+            "animal:xa-lizard",
+            "animal:xa-salamander",
+            "animal:xa-alligator",
+            "animal:xa-snail",
+            "animal:xa-bee",
+            "animal:xa-wasp",
+            "animal:xa-hornet",
+            "animal:xa-yellowjacket",
+            "animal:xa-ant",
+            "animal:xa-ladybird",
+            "animal:xa-mosquito",
+            "animal:xa-butterfly",
+            "animal:xa-tortoise",
+            "animal:xa-hamster",
+            "animal:xa-kodiak-bear",
+            "animal:xa-lemur",
+            "animal:xa-gopher",
+            "animal:xa-caterpillar"
+          ],
+          "obvious": [
+            "animal:xa-bear",
+            "animal:xa-groundhog"
+          ],
+          "top": [
+            "Bear",
+            "Black bear",
+            "Brown bear",
+            "Grizzly bear",
+            "Polar bear",
+            "Groundhog",
+            "Marmot",
+            "Hedgehog"
+          ],
+          "obviousName": "Bear",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-raccoon": "It sleeps a lot in winter, but it doesn't hibernate.",
+            "animal:xa-badger": "It sleeps a lot in winter, but it doesn't hibernate.",
+            "animal:xa-hummingbird": "It goes still every night, but it doesn't hibernate.",
+            "animal:xa-penguin": "It huddles through the winter, wide awake.",
+            "animal:xa-wolf": "Awake all winter.",
+            "animal:xa-deer": "Awake all winter.",
+            "animal:xa-moose": "Awake all winter.",
+            "animal:xa-fox": "Awake all winter.",
+            "animal:xa-owl": "Awake all winter.",
+            "animal:xa-rabbit": "Awake all winter.",
+            "animal:xa-goose": "It flies south instead.",
+            "animal:xa-giant-panda": "Awake all winter.",
+            "animal:xa-koala": "Awake all winter.",
+            "animal:xa-sloth": "Awake all winter. It's always warm where it lives."
+          },
+          "hint": "It's big, furry and sleeps in a cave."
+        }
+      },
+      {
+        "prompt": "What mammal lays eggs? One has a bill like a duck.",
+        "accepted": [
+          "animal:xa-platypus",
+          "animal:=echidna"
+        ],
+        "publisherQuestion": {
+          "text": "What mammal lays eggs? One has a bill like a duck.",
+          "short": "A mammal that lays eggs",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-platypus",
+            "animal:xa-echidna",
+            "animal:Q193182",
+            "animal:xa-long-beaked-echidna"
+          ],
+          "obvious": [
+            "animal:xa-platypus"
+          ],
+          "top": [
+            "Platypus",
+            "Echidna",
+            "Short-beaked echidna",
+            "Long-beaked echidna"
+          ],
+          "obviousName": "Platypus",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-chicken": "A bird, not a mammal.",
+            "animal:xa-duck": "A bird. The mammal only has a bill like one.",
+            "animal:xa-ostrich": "A bird, not a mammal.",
+            "animal:xa-penguin": "A bird, not a mammal.",
+            "animal:xa-snake": "A reptile, not a mammal.",
+            "animal:xa-turtle": "A reptile, not a mammal.",
+            "animal:xa-lizard": "A reptile, not a mammal.",
+            "animal:xa-crocodile": "A reptile, not a mammal.",
+            "animal:xa-alligator": "A reptile, not a mammal.",
+            "animal:xa-frog": "An amphibian, not a mammal.",
+            "animal:xa-shark": "A fish, not a mammal.",
+            "animal:xa-seahorse": "A fish, not a mammal.",
+            "animal:xa-kangaroo": "Its baby is born tiny and grows in a pouch. No egg.",
+            "animal:xa-koala": "Its baby is born tiny and grows in a pouch. No egg.",
+            "animal:xa-opossum": "Its babies are born tiny and grow in a pouch. No egg.",
+            "animal:xa-hedgehog": "Born alive, spines and all.",
+            "animal:xa-dolphin": "Its baby is born alive.",
+            "animal:xa-whale": "Its baby is born alive.",
+            "animal:xa-bat": "Its baby is born alive.",
+            "animal:xa-mole": "Its babies are born alive.",
+            "animal:xa-naked-mole-rat": "Its babies are born alive.",
+            "animal:xa-bird": "A bird, not a mammal.",
+            "animal:xa-emu": "A bird, not a mammal.",
+            "animal:xa-fish": "A fish, not a mammal.",
+            "animal:xa-bear": "Its cubs are born alive."
+          }
+        }
+      },
+      {
+        "prompt": "Which animal lives in a colony with a queen?",
+        "accepted": [
+          "animal:=bee",
+          "animal:=ant",
+          "animal:xa-termite",
+          "animal:=wasp",
+          "animal:=hornet",
+          "animal:xa-yellowjacket",
+          "animal:xa-naked-mole-rat",
+          "animal:xa-damaraland-mole-rat"
+        ],
+        "publisherQuestion": {
+          "text": "Which animal lives in a colony with a queen?",
+          "short": "A colony with a queen",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-bee",
+            "animal:xa-ant",
+            "animal:xa-termite",
+            "animal:xa-wasp",
+            "animal:xa-hornet",
+            "animal:xa-yellowjacket",
+            "animal:xa4-fire-ant",
+            "animal:xa-bullet-ant",
+            "animal:xa-army-ant",
+            "animal:xa-honeypot-ant",
+            "animal:xa-leafcutter-ant",
+            "animal:xa-carpenter-ant",
+            "animal:xa-paper-wasp",
+            "animal:xa-asian-giant-hornet",
+            "animal:xa-bald-faced-hornet",
+            "animal:xa-stingless-bee",
+            "animal:xa-sweat-bee",
+            "animal:xa-naked-mole-rat",
+            "animal:xa-damaraland-mole-rat"
+          ],
+          "obvious": [
+            "animal:xa-bee"
+          ],
+          "top": [
+            "Bee",
+            "Ant",
+            "Termite",
+            "Wasp",
+            "Hornet",
+            "Yellowjacket",
+            "Fire ant",
+            "Bullet ant"
+          ],
+          "obviousName": "Bee",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-carpenter-bee": "It lives alone. No queen.",
+            "animal:xa8-leafcutter-bee": "It lives alone. No queen.",
+            "animal:xa-mud-dauber": "It lives alone. No queen.",
+            "animal:xa-velvet-ant": "It lives alone. No queen.",
+            "animal:xa-tarantula-hawk": "It lives alone. No queen.",
+            "animal:xa-lion": "A pride has no queen.",
+            "animal:xa-gorilla": "A troop has a boss, not a queen.",
+            "animal:xa-wolf": "A pack has a pair in charge, not a queen.",
+            "animal:xa-meerkat": "A mob has a boss female, but she's no queen.",
+            "animal:xa-penguin": "A colony, yes. But no queen.",
+            "animal:xa-bat": "A colony, yes. But no queen.",
+            "animal:xa-prairie-dog": "A colony, yes. But no queen.",
+            "animal:xa-seagull": "A colony, yes. But no queen.",
+            "animal:xa-coral": "A colony, yes. But no queen.",
+            "animal:xa-beaver": "A family, no queen.",
+            "animal:xa-chicken": "A pecking order, but no queen.",
+            "animal:xa-spider": "Some live in groups, but none has a queen.",
+            "animal:xa-butterfly": "No colony, no queen.",
+            "animal:xa-shrimp": "Most shrimp have no queen."
+          }
+        }
+      },
+      {
+        "prompt": "Some fish can switch from male to female. Name one.",
+        "accepted": [
+          "animal:xa-clownfish",
+          "animal:xa-barramundi",
+          "animal:xa-snook",
+          "animal:xa-gilthead-seabream",
+          "animal:xa-black-porgy",
+          "animal:xa-flathead",
+          "animal:xa-ribbon-eel",
+          "animal:xa-goby",
+          "animal:xa-angelfish",
+          "animal:xa-wrasse",
+          "animal:xa-grouper",
+          "animal:xa-damselfish"
+        ],
+        "publisherQuestion": {
+          "text": "Some fish can switch from male to female. Name one.",
+          "short": "Turns from male into female",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-clownfish",
+            "animal:xa-barramundi",
+            "animal:xa-snook",
+            "animal:xa-gilthead-seabream",
+            "animal:xa-black-porgy",
+            "animal:xa-flathead",
+            "animal:xa-ribbon-eel",
+            "animal:xa-goby",
+            "animal:xa-angelfish",
+            "animal:xa-wrasse",
+            "animal:xa-grouper",
+            "animal:xa-damselfish"
+          ],
+          "obvious": [
+            "animal:xa-clownfish"
+          ],
+          "top": [
+            "Clownfish",
+            "Barramundi",
+            "Snook",
+            "Gilthead seabream",
+            "Black porgy",
+            "Flathead",
+            "Ribbon eel",
+            "Goby"
+          ],
+          "obviousName": "Clownfish",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-parrotfish": "Female to male only. Never the other way.",
+            "animal:xa-seahorse": "The dad carries the babies, but he stays male.",
+            "animal:xa-blue-tang": "It stays the same all its life.",
+            "animal:xa-pufferfish": "It stays the same all its life.",
+            "animal:xa-goldfish": "It stays the same all its life.",
+            "animal:xa-salmon": "It stays the same all its life.",
+            "animal:xa-tuna": "It stays the same all its life.",
+            "animal:xa-shark": "It stays the same, though some can have babies without a dad.",
+            "animal:xa-eel": "Most eels don't.",
+            "animal:xa-oyster": "Oysters can, but they aren't fish.",
+            "animal:xa-frog": "Some frogs can, but they aren't fish.",
+            "animal:xa-marlin": "Marlin is the name of Nemo's dad. Name the kind of fish."
+          },
+          "shy": true
+        }
+      },
+      {
+        "prompt": "Name a mammal that's venomous.",
+        "accepted": [
+          "animal:xa-platypus",
+          "animal:xa-slow-loris",
+          "animal:xa-solenodon",
+          "animal:xa-short-tailed-shrew",
+          "animal:xa-water-shrew",
+          "animal:xa-shrew"
+        ],
+        "publisherQuestion": {
+          "text": "Name a mammal that's venomous.",
+          "short": "A venomous mammal",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-platypus",
+            "animal:xa-slow-loris",
+            "animal:xa-solenodon",
+            "animal:xa-short-tailed-shrew",
+            "animal:xa-water-shrew",
+            "animal:xa-shrew"
+          ],
+          "obvious": [
+            "animal:xa-platypus"
+          ],
+          "top": [
+            "Platypus",
+            "Slow loris",
+            "Solenodon",
+            "Short-tailed shrew",
+            "Water shrew",
+            "Shrew"
+          ],
+          "obviousName": "Platypus",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-echidna": "Its leg spur has no venom.",
+            "animal:Q193182": "Its leg spur has no venom.",
+            "animal:xa-bat": "Most bats have no venom. A vampire bat's spit only stops blood clotting.",
+            "animal:xa-skunk": "It sprays, but that's not venom.",
+            "animal:xa-hedgehog": "It smears on toad venom, but makes none.",
+            "animal:xa-honey-badger": "It shrugs off venom. It has none.",
+            "animal:xa-mongoose": "It fights cobras, but has no venom.",
+            "animal:xa-porcupine": "Sharp quills, no venom.",
+            "animal:xa-tasmanian-devil": "A nasty bite, but no venom.",
+            "animal:xa-raccoon": "Rabies isn't venom.",
+            "animal:xa-komodo-dragon": "Venomous, yes. But a reptile.",
+            "animal:xa-gila-monster": "Venomous, yes. But a reptile.",
+            "animal:xa-snake": "A reptile, not a mammal.",
+            "animal:xa-cobra": "A reptile, not a mammal.",
+            "animal:xa-rattlesnake": "A reptile, not a mammal.",
+            "animal:xa-spider": "Not a mammal.",
+            "animal:xa-scorpion": "Not a mammal.",
+            "animal:xa-jellyfish": "Not a mammal.",
+            "animal:xa-stingray": "Not a mammal.",
+            "animal:xa-pufferfish": "Poisonous to eat, and a fish.",
+            "animal:xa-poison-dart-frog": "Poisonous, but a frog.",
+            "animal:xa-octopus": "Not a mammal.",
+            "animal:xa-box-jellyfish": "Not a mammal.",
+            "animal:xa-mole": "No venom.",
+            "animal:xa-rat": "No venom."
+          },
+          "shy": true
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "animal:=bee",
+        "label": "Sweat bee",
+        "aliases": [
+          "Bee",
+          "bees",
+          "honey bee",
+          "honeybee",
+          "bumblebee",
+          "honey bees",
+          "honeybees",
+          "bumblebees",
+          "abeja",
+          "abeille",
+          "biene",
+          "bij",
+          "abelha",
+          "killer bee",
+          "killer bees",
+          "africanized bee",
+          "africanized bees",
+          "africanized honey bee",
+          "african bee",
+          "african bees",
+          "african killer bee",
+          "Carpenter bees",
+          "abeja carpintera",
+          "abejorro carpintero",
+          "ape legnaiola",
+          "xylocope",
+          "Sweat bees",
+          "abeja del sudor",
+          "Stingless bees",
+          "melipona",
+          "abeja sin aguijon",
+          "abelha sem ferrao",
+          "Carpenter bee",
+          "Bee (animal)",
+          "Stingless bee"
+        ]
+      },
+      {
+        "id": "animal:=wasp",
+        "label": "Paper wasp",
+        "aliases": [
+          "Paper wasps",
+          "avispa papelera",
+          "vespa cartonaia",
+          "poliste",
+          "Wasp",
+          "wasps",
+          "avispa",
+          "vespa",
+          "guepe",
+          "wespe",
+          "wesp",
+          "african wasp",
+          "asian wasp",
+          "giant wasp",
+          "black wasp",
+          "yellow wasp",
+          "red wasp",
+          "executioner wasp",
+          "Wasp (animal)"
+        ]
+      },
+      {
+        "id": "animal:=hornet",
+        "label": "Bald-faced hornet",
+        "aliases": [
+          "murder hornet",
+          "northern giant hornet",
+          "giant hornet",
+          "Asian giant hornets",
+          "murder hornets",
+          "northern giant hornets",
+          "giant hornets",
+          "avispon gigante asiatico",
+          "avispa asiatica gigante",
+          "calabrone gigante asiatico",
+          "bald faced hornet",
+          "Bald-faced hornets",
+          "bald faced hornets",
+          "white faced hornet",
+          "hornets",
+          "avispon",
+          "calabrone",
+          "frelon",
+          "hornisse",
+          "horzel",
+          "vespao",
+          "hornit",
+          "asian hornet",
+          "asian hornets",
+          "Hornet",
+          "Asian giant hornet"
+        ]
+      },
+      {
+        "id": "animal:xa-yellowjacket",
+        "label": "Yellowjacket",
+        "aliases": [
+          "yellow jacket",
+          "yellowjackets",
+          "yellow jackets"
+        ]
+      },
+      {
+        "id": "animal:=ant",
+        "label": "Carpenter ant",
+        "aliases": [
+          "ants",
+          "hormiga",
+          "formica",
+          "fourmi",
+          "ameise",
+          "mier",
+          "formiga",
+          "black ant",
+          "black ants",
+          "Bullet ants",
+          "hormiga bala",
+          "conga",
+          "tocandira",
+          "24 hour ant",
+          "honey ant",
+          "honeypot",
+          "Honeypot ants",
+          "honey ants",
+          "honeypots",
+          "hormiga mielera",
+          "hormiga de miel",
+          "leaf cutter ant",
+          "leaf-cutter ant",
+          "Leafcutter ants",
+          "leaf cutter ants",
+          "leaf-cutter ants",
+          "hormiga cortadora",
+          "hormiga arriera",
+          "zompopo",
+          "sauva",
+          "sauba",
+          "Army ants",
+          "hormiga legionaria",
+          "marabunta",
+          "formiga de correicao",
+          "Carpenter ants",
+          "hormiga carpintera",
+          "formica carpentiere",
+          "fourmi charpentiere",
+          "fire ants",
+          "red ant",
+          "hormiga de fuego",
+          "formiga de fogo",
+          "formica di fuoco",
+          "feuerameise",
+          "Ant",
+          "Fire ant",
+          "Bullet ant",
+          "Army ant",
+          "Honeypot ant",
+          "Leafcutter ant"
+        ]
+      },
+      {
+        "id": "animal:xa-velvet-ant",
+        "label": "Velvet ant",
+        "aliases": [
+          "cow killer",
+          "cow ant",
+          "Velvet ants",
+          "cow killers",
+          "cow ants",
+          "hormiga de terciopelo"
+        ]
+      },
+      {
+        "id": "animal:xa-tarantula-hawk",
+        "label": "Tarantula hawk",
+        "aliases": [
+          "tarantula hawk wasp",
+          "Tarantula hawks",
+          "tarantula hawk wasps",
+          "avispa caza tarantulas"
+        ]
+      },
+      {
+        "id": "animal:xa-mud-dauber",
+        "label": "Mud dauber",
+        "aliases": [
+          "mud dauber wasp",
+          "Mud daubers",
+          "mud dauber wasps",
+          "dirt dauber",
+          "avispa alfarera"
+        ]
+      },
+      {
+        "id": "animal:xa-caterpillar",
+        "label": "Caterpillar",
+        "aliases": [
+          "inchworm",
+          "caterpillars",
+          "inchworms",
+          "catepillar",
+          "caterpiller",
+          "oruga",
+          "bruco",
+          "chenille",
+          "raupe",
+          "rups",
+          "lagarta",
+          "saddleback caterpillar",
+          "puss caterpillar"
+        ]
+      },
+      {
+        "id": "animal:xa8-leafcutter-bee",
+        "label": "Leafcutter bee",
+        "aliases": [
+          "leafcutter bees",
+          "leaf cutter bee",
+          "leaf-cutter bee",
+          "megachile"
+        ]
+      },
+      {
+        "id": "animal:xa-clownfish",
+        "label": "Clownfish",
+        "aliases": [
+          "clown fish",
+          "anemonefish",
+          "pez payaso",
+          "pesce pagliaccio",
+          "poisson clown",
+          "clownvis",
+          "peixe palhaco",
+          "nemo",
+          "nemo's dad",
+          "nemos dad",
+          "nemo dad",
+          "nemo's mom",
+          "nemos mom"
+        ]
+      },
+      {
+        "id": "animal:xa-blue-tang",
+        "label": "Blue tang",
+        "aliases": [
+          "regal tang",
+          "royal blue tang",
+          "palette surgeonfish",
+          "hippo tang",
+          "tang",
+          "tang fish",
+          "surgeonfish",
+          "Blue tangs",
+          "regal tangs",
+          "royal blue tangs",
+          "hippo tangs",
+          "tangs",
+          "cirujano azul",
+          "pez cirujano azul",
+          "pesce chirurgo blu",
+          "chirurgien bleu",
+          "dory"
+        ]
+      },
+      {
+        "id": "animal:xa-moorish-idol",
+        "label": "Moorish idol",
+        "aliases": [
+          "Moorish idols",
+          "moorish idol fish",
+          "idolo moro",
+          "idolo moresco",
+          "gill",
+          "gil"
+        ]
+      },
+      {
+        "id": "animal:xa-pufferfish",
+        "label": "Pufferfish",
+        "aliases": [
+          "puffer fish",
+          "blowfish",
+          "fugu",
+          "fugus",
+          "pez globo",
+          "pesce palla",
+          "poisson globe",
+          "kugelfisch",
+          "kogelvis",
+          "baiacu"
+        ]
+      },
+      {
+        "id": "animal:xa-yellow-tang",
+        "label": "Yellow tang",
+        "aliases": [
+          "Yellow tangs",
+          "yellow tang fish",
+          "cirujano amarillo",
+          "pesce chirurgo giallo"
+        ]
+      },
+      {
+        "id": "animal:xa-damselfish",
+        "label": "Damselfish",
+        "aliases": [
+          "damsel fish",
+          "four-stripe damselfish",
+          "humbug damselfish",
+          "domino damselfish",
+          "damsel",
+          "damsels",
+          "pez damisela"
+        ]
+      },
+      {
+        "id": "animal:xa-royal-gramma",
+        "label": "Royal gramma",
+        "aliases": [
+          "Royal grammas",
+          "fairy basslet",
+          "royal gramma fish"
+        ]
+      },
+      {
+        "id": "animal:xa-great-white-shark",
+        "label": "Great white shark",
+        "aliases": [
+          "white shark",
+          "great white",
+          "Bruce",
+          "Great white sharks",
+          "white sharks",
+          "great whites",
+          "gran tiburon blanco",
+          "tiburon blanco",
+          "squalo bianco",
+          "grand requin blanc",
+          "weisser hai",
+          "witte haai",
+          "tubarao branco"
+        ]
+      },
+      {
+        "id": "animal:xa-hammerhead-shark",
+        "label": "Hammerhead shark",
+        "aliases": [
+          "hammerhead",
+          "Hammerhead sharks",
+          "hammerheads",
+          "hammer head",
+          "tiburon martillo",
+          "pez martillo",
+          "squalo martello",
+          "requin marteau",
+          "hammerhai",
+          "hamerhaai",
+          "tubarao martelo"
+        ]
+      },
+      {
+        "id": "animal:xa-mako",
+        "label": "Mako",
+        "aliases": [
+          "mako shark",
+          "makos",
+          "mako sharks",
+          "shortfin mako",
+          "marrajo",
+          "squalo mako",
+          "requin mako",
+          "tubarao mako"
+        ]
+      },
+      {
+        "id": "animal:xa-shark",
+        "label": "Shark (animal)",
+        "aliases": [
+          "Shark",
+          "sharks",
+          "a shark",
+          "requin",
+          "squalo",
+          "hai",
+          "haai",
+          "tiburon",
+          "tubarao",
+          "sharck"
+        ]
+      },
+      {
+        "id": "animal:xa-spotted-eagle-ray",
+        "label": "Spotted eagle ray",
+        "aliases": [
+          "eagle ray",
+          "Spotted eagle rays",
+          "eagle rays",
+          "raya aguila",
+          "chucho pintado"
+        ]
+      },
+      {
+        "id": "animal:xa-stingray",
+        "label": "Stingray (animal)",
+        "aliases": [
+          "Stingray",
+          "sting ray",
+          "stingrays",
+          "sting rays",
+          "raya",
+          "pastinaca",
+          "raie",
+          "rochen",
+          "stechrochen",
+          "pijlstaartrog",
+          "arraia",
+          "stingrey"
+        ]
+      },
+      {
+        "id": "animal:xa-manta-ray",
+        "label": "Manta ray",
+        "aliases": [
+          "manta",
+          "ray",
+          "devil ray",
+          "Manta rays",
+          "mantas",
+          "rays",
+          "devil rays",
+          "mante",
+          "mantarochen",
+          "reuzenmanta",
+          "raia manta"
+        ]
+      },
+      {
+        "id": "animal:xa-seahorse",
+        "label": "Seahorse",
+        "aliases": [
+          "sea horse",
+          "seahorses",
+          "sea horses",
+          "caballito de mar",
+          "caballito marino",
+          "cavalo marinho",
+          "cavalluccio marino",
+          "hippocampe",
+          "seepferdchen",
+          "zeepaardje"
+        ]
+      },
+      {
+        "id": "animal:xa-butterflyfish",
+        "label": "Butterflyfish",
+        "aliases": [
+          "butterfly fish",
+          "pez mariposa",
+          "pesce farfalla",
+          "poisson papillon",
+          "falterfisch"
+        ]
+      },
+      {
+        "id": "animal:xa-anglerfish",
+        "label": "Anglerfish",
+        "aliases": [
+          "angler fish",
+          "monkfish",
+          "pez abisal",
+          "rana pescatrice",
+          "baudroie",
+          "lotte",
+          "seeteufel",
+          "zeeduivel",
+          "peixe pescador"
+        ]
+      },
+      {
+        "id": "animal:xa-barracuda",
+        "label": "Barracuda",
+        "aliases": [
+          "barracudas",
+          "barracuda fish",
+          "picuda"
+        ]
+      },
+      {
+        "id": "animal:xa-moonfish",
+        "label": "Moonfish",
+        "aliases": [
+          "opah",
+          "opahs",
+          "pez luna"
+        ]
+      },
+      {
+        "id": "animal:xa-grouper",
+        "label": "Grouper",
+        "aliases": [
+          "groupers"
+        ]
+      },
+      {
+        "id": "animal:xa-goldfish",
+        "label": "Goldfish",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-flounder",
+        "label": "Flounder",
+        "aliases": [
+          "flounders"
+        ]
+      },
+      {
+        "id": "animal:xa-swordfish",
+        "label": "Swordfish (animal)",
+        "aliases": [
+          "Swordfish"
+        ]
+      },
+      {
+        "id": "animal:xa-bear",
+        "label": "Bear (animal)",
+        "aliases": [
+          "Bear",
+          "bears",
+          "ursa",
+          "urso",
+          "orso",
+          "ursidae",
+          "oso",
+          "ours",
+          "baer"
+        ]
+      },
+      {
+        "id": "animal:xa-black-bear",
+        "label": "Black bear",
+        "aliases": [
+          "American black bear",
+          "Black bears",
+          "blackbear",
+          "baribal",
+          "oso negro",
+          "orso nero",
+          "ours noir",
+          "schwarzbar",
+          "zwarte beer",
+          "urso negro"
+        ]
+      },
+      {
+        "id": "animal:xa-brown-bear",
+        "label": "Brown bear",
+        "aliases": [
+          "Alaskan brown bear",
+          "Brown bears",
+          "oso pardo",
+          "ours brun",
+          "braunbär",
+          "orso bruno",
+          "urso pardo",
+          "oso cafe",
+          "bruine beer"
+        ]
+      },
+      {
+        "id": "animal:xa-grizzly-bear",
+        "label": "Grizzly bear",
+        "aliases": [
+          "grizzly",
+          "Grizzly bears",
+          "grizzlies",
+          "oso grizzly",
+          "ours grizzli",
+          "grizzley",
+          "grizly"
+        ]
+      },
+      {
+        "id": "animal:xa-polar-bear",
+        "label": "Polar bear",
+        "aliases": [
+          "polar bears",
+          "ice bear",
+          "white bear",
+          "ice bears",
+          "white bears",
+          "oso polar",
+          "urso polar",
+          "orso polare",
+          "ours polaire",
+          "eisbär",
+          "ijsbeer",
+          "ursus maritimus",
+          "oso blanco",
+          "ours blanc"
+        ]
+      },
+      {
+        "id": "animal:xa-groundhog",
+        "label": "Groundhog",
+        "aliases": [
+          "woodchuck",
+          "groundhogs",
+          "woodchucks",
+          "whistle pig",
+          "marmota",
+          "punxsutawney phil"
+        ]
+      },
+      {
+        "id": "animal:xa-marmot",
+        "label": "Marmot",
+        "aliases": [
+          "marmots",
+          "marmotta",
+          "marmotte",
+          "murmeltier",
+          "marmott",
+          "yellow-bellied marmot",
+          "yellow bellied marmot",
+          "alpine marmot"
+        ]
+      },
+      {
+        "id": "animal:xa-hedgehog",
+        "label": "Hedgehog",
+        "aliases": [
+          "hedgehogs",
+          "erizo",
+          "hérisson",
+          "igel",
+          "riccio",
+          "egel",
+          "ourico"
+        ]
+      },
+      {
+        "id": "animal:xa-chipmunk",
+        "label": "Chipmunk",
+        "aliases": [
+          "chipmunks",
+          "ardilla listada",
+          "tamia",
+          "streifenhornchen",
+          "tamia rayado"
+        ]
+      },
+      {
+        "id": "animal:xa-squirrel",
+        "label": "Squirrel",
+        "aliases": [
+          "squirrels",
+          "ground squirrel",
+          "ground squirrels",
+          "Arctic ground squirrel",
+          "Arctic squirrel",
+          "squirell",
+          "ardilla",
+          "scoiattolo",
+          "ecureuil",
+          "eichhornchen",
+          "eekhoorn",
+          "esquilo"
+        ]
+      },
+      {
+        "id": "animal:xa-prairie-dog",
+        "label": "Prairie dog",
+        "aliases": [
+          "Prairie dogs",
+          "perrito de la pradera",
+          "perro de la pradera",
+          "cane della prateria",
+          "chien de prairie",
+          "prariehund",
+          "prairiehond"
+        ]
+      },
+      {
+        "id": "animal:xa-dormouse",
+        "label": "Dormouse",
+        "aliases": [
+          "dormouses",
+          "dormice",
+          "liron",
+          "ghiro",
+          "loir",
+          "siebenschlafer",
+          "slaapmuis",
+          "arganaz"
+        ]
+      },
+      {
+        "id": "animal:xa-bat",
+        "label": "Bat",
+        "aliases": [
+          "bats",
+          "vampire bat",
+          "fruit bat",
+          "flying fox",
+          "flying foxes",
+          "vampire bats",
+          "fruit bats",
+          "a bat",
+          "murciélago",
+          "morcego",
+          "pipistrello",
+          "chauve-souris",
+          "fledermaus",
+          "vleermuis",
+          "little brown bat",
+          "brown bat"
+        ]
+      },
+      {
+        "id": "animal:=echidna",
+        "label": "Long-beaked echidna",
+        "aliases": [
+          "spiny anteater",
+          "echidnas",
+          "spiny anteaters",
+          "equidna",
+          "ameisenigel",
+          "echnida",
+          "mierenegel",
+          "long beaked echidna",
+          "Long-beaked echidnas",
+          "long beaked echidnas",
+          "zaglossus",
+          "equidna de hocico largo",
+          "equidna de hocico corto",
+          "Echidna",
+          "Short-beaked echidna"
+        ]
+      },
+      {
+        "id": "animal:xa-fat-tailed-dwarf-lemur",
+        "label": "Fat-tailed dwarf lemur",
+        "aliases": [
+          "Fat-tailed dwarf lemurs"
+        ]
+      },
+      {
+        "id": "animal:xa-common-poorwill",
+        "label": "Common poorwill",
+        "aliases": [
+          "poorwill",
+          "Common poorwills",
+          "poorwills"
+        ]
+      },
+      {
+        "id": "animal:xa-skunk",
+        "label": "Skunk",
+        "aliases": [
+          "skunks",
+          "zorrillo",
+          "mofeta",
+          "stinktier",
+          "moufette",
+          "zorrino",
+          "puzzola"
+        ]
+      },
+      {
+        "id": "animal:xa-frog",
+        "label": "Frog (animal)",
+        "aliases": [
+          "Frog",
+          "frogs",
+          "wood frog",
+          "wood frogs",
+          "froggy",
+          "rana",
+          "grenouille",
+          "frosch",
+          "kikker"
+        ]
+      },
+      {
+        "id": "animal:xa-toad",
+        "label": "Toad (animal)",
+        "aliases": [
+          "Toad",
+          "toads",
+          "sapo",
+          "rospo",
+          "crapaud",
+          "krote"
+        ]
+      },
+      {
+        "id": "animal:xa-turtle",
+        "label": "Turtle",
+        "aliases": [
+          "turtles",
+          "sea turtle",
+          "box turtle",
+          "sea turtles",
+          "box turtles",
+          "a turtle",
+          "tortuga",
+          "tartaruga",
+          "tortue",
+          "schildkröte",
+          "schildpad"
+        ]
+      },
+      {
+        "id": "animal:xa-snake",
+        "label": "Snake",
+        "aliases": [
+          "snakes",
+          "serpiente",
+          "serpente",
+          "schlange",
+          "serpentes",
+          "snek",
+          "culebra",
+          "serpent"
+        ]
+      },
+      {
+        "id": "animal:xa-rattlesnake",
+        "label": "Rattlesnake",
+        "aliases": [
+          "rattler",
+          "diamondback",
+          "diamondback rattlesnake",
+          "rattlesnakes",
+          "rattlers",
+          "diamondbacks",
+          "diamondback rattlesnakes",
+          "serpiente de cascabel",
+          "klapperschlange",
+          "crotale",
+          "cascabel",
+          "vibora de cascabel",
+          "serpente a sonagli",
+          "ratelslang",
+          "cascavel"
+        ]
+      },
+      {
+        "id": "animal:xa-garter-snake",
+        "label": "Garter snake",
+        "aliases": [
+          "Garter snakes",
+          "garden snake",
+          "gardener snake",
+          "culebra listonada"
+        ]
+      },
+      {
+        "id": "animal:xa-lizard",
+        "label": "Lizard (animal)",
+        "aliases": [
+          "Lizard",
+          "lizards",
+          "lagarto",
+          "lagartija",
+          "lucertola",
+          "lezard",
+          "eidechse",
+          "hagedis",
+          "lizzard"
+        ]
+      },
+      {
+        "id": "animal:xa-salamander",
+        "label": "Salamander (animal)",
+        "aliases": [
+          "Salamander",
+          "newt",
+          "salamanders",
+          "newts",
+          "salamandra",
+          "salamandre",
+          "salamandar"
+        ]
+      },
+      {
+        "id": "animal:xa-alligator",
+        "label": "Alligator",
+        "aliases": [
+          "alligators",
+          "gator",
+          "gators",
+          "aligátor",
+          "allegator",
+          "american alligator",
+          "alligatore",
+          "aligator americano",
+          "jacare"
+        ]
+      },
+      {
+        "id": "animal:xa-snail",
+        "label": "Snail",
+        "aliases": [
+          "snails",
+          "caracol",
+          "lumaca",
+          "chiocciola",
+          "escargot",
+          "schnecke",
+          "slak"
+        ]
+      },
+      {
+        "id": "animal:xa-ladybird",
+        "label": "Ladybird",
+        "aliases": [
+          "ladybug",
+          "ladybirds",
+          "ladybugs",
+          "lady bird",
+          "lady beetle",
+          "mariquita",
+          "catarina",
+          "vaquita de san antonio",
+          "coccinella",
+          "coccinelle",
+          "marienkafer",
+          "lieveheersbeestje",
+          "joaninha"
+        ]
+      },
+      {
+        "id": "animal:xa-mosquito",
+        "label": "Mosquito",
+        "aliases": [
+          "mosquitoes",
+          "mosquitos",
+          "a mosquito",
+          "zancudo",
+          "moustique",
+          "zanzara",
+          "mücke",
+          "mug",
+          "pernilongo",
+          "skeeter",
+          "mosqito"
+        ]
+      },
+      {
+        "id": "animal:xa-butterfly",
+        "label": "Butterfly",
+        "aliases": [
+          "butterflies",
+          "monarch butterfly",
+          "monarch butterflies",
+          "butterfy",
+          "mariposa",
+          "farfalla",
+          "papillon",
+          "schmetterling",
+          "vlinder",
+          "borboleta"
+        ]
+      },
+      {
+        "id": "animal:xa-tortoise",
+        "label": "Tortoise",
+        "aliases": [
+          "Galápagos tortoise",
+          "giant tortoise",
+          "tortoises",
+          "giant tortoises"
+        ]
+      },
+      {
+        "id": "animal:xa-hamster",
+        "label": "Hamster",
+        "aliases": [
+          "hamsters"
+        ]
+      },
+      {
+        "id": "animal:xa-kodiak-bear",
+        "label": "Kodiak bear",
+        "aliases": [
+          "Kodiak",
+          "Kodiak bears"
+        ]
+      },
+      {
+        "id": "animal:xa-lemur",
+        "label": "Lemur",
+        "aliases": [
+          "lemurs",
+          "ring-tailed lemur",
+          "ring-tailed lemurs"
+        ]
+      },
+      {
+        "id": "animal:xa-gopher",
+        "label": "Gopher",
+        "aliases": [
+          "gophers"
+        ]
+      },
+      {
+        "id": "animal:xa-platypus",
+        "label": "Platypus",
+        "aliases": [
+          "duck-billed platypus",
+          "platypuses",
+          "ornitorrinco",
+          "ornithorynque",
+          "schnabeltier",
+          "vogelbekdier"
+        ]
+      },
+      {
+        "id": "animal:xa-termite",
+        "label": "Termite",
+        "aliases": [
+          "termites",
+          "white ant",
+          "cupim"
+        ]
+      },
+      {
+        "id": "animal:xa-naked-mole-rat",
+        "label": "Naked mole-rat",
+        "aliases": [
+          "naked mole rat",
+          "mole rat",
+          "mole-rat",
+          "rata topo desnuda",
+          "ratto talpa nudo",
+          "rat taupe nu",
+          "nacktmull",
+          "naakte molrat",
+          "rato toupeira pelado"
+        ]
+      },
+      {
+        "id": "animal:xa-damaraland-mole-rat",
+        "label": "Damaraland mole-rat",
+        "aliases": [
+          "damaraland mole rat",
+          "Damaraland mole-rats",
+          "damaraland mole rats",
+          "damara mole rat"
+        ]
+      },
+      {
+        "id": "animal:xa-barramundi",
+        "label": "Barramundi",
+        "aliases": [
+          "Asian sea bass",
+          "Asian seabass",
+          "giant perch",
+          "barra",
+          "barramundis",
+          "giant perches",
+          "barras"
+        ]
+      },
+      {
+        "id": "animal:xa-snook",
+        "label": "Snook",
+        "aliases": [
+          "common snook",
+          "robalo",
+          "snooks",
+          "common snooks",
+          "robalos",
+          "robalo blanco"
+        ]
+      },
+      {
+        "id": "animal:xa-gilthead-seabream",
+        "label": "Gilthead seabream",
+        "aliases": [
+          "gilthead bream",
+          "gilthead sea bream",
+          "sea bream",
+          "seabream",
+          "dorade",
+          "orata",
+          "Gilthead seabreams",
+          "gilthead breams",
+          "gilthead sea breams",
+          "sea breams",
+          "seabreams",
+          "dorades",
+          "oratas",
+          "dorada",
+          "daurade",
+          "goldbrasse",
+          "goudbrasem",
+          "dourada"
+        ]
+      },
+      {
+        "id": "animal:xa-black-porgy",
+        "label": "Black porgy",
+        "aliases": [
+          "black seabream",
+          "black sea bream",
+          "Black porgies",
+          "black seabreams",
+          "black sea breams"
+        ]
+      },
+      {
+        "id": "animal:xa-flathead",
+        "label": "Flathead",
+        "aliases": [
+          "flathead fish",
+          "dusky flathead",
+          "flatheads",
+          "dusky flatheads"
+        ]
+      },
+      {
+        "id": "animal:xa-ribbon-eel",
+        "label": "Ribbon eel",
+        "aliases": [
+          "Ribbon eels",
+          "blue ribbon eel",
+          "morena cinta"
+        ]
+      },
+      {
+        "id": "animal:xa-goby",
+        "label": "Goby",
+        "aliases": [
+          "gobies",
+          "coral goby",
+          "bluebanded goby",
+          "blue-banded goby",
+          "coral gobies",
+          "bluebanded gobies",
+          "blue-banded gobies"
+        ]
+      },
+      {
+        "id": "animal:xa-angelfish",
+        "label": "Angelfish",
+        "aliases": [
+          "dwarf angelfish",
+          "pygmy angelfish"
+        ]
+      },
+      {
+        "id": "animal:xa-wrasse",
+        "label": "Wrasse",
+        "aliases": [
+          "wrasses",
+          "cleaner wrasse",
+          "bluehead wrasse",
+          "bluestreak cleaner wrasse"
+        ]
+      },
+      {
+        "id": "animal:xa-slow-loris",
+        "label": "Slow loris",
+        "aliases": [
+          "loris",
+          "Slow lorises",
+          "loris lento",
+          "lori lento",
+          "plumplori",
+          "loris perezoso"
+        ]
+      },
+      {
+        "id": "animal:xa-solenodon",
+        "label": "Solenodon",
+        "aliases": [
+          "Hispaniolan solenodon",
+          "Cuban solenodon",
+          "solenodons",
+          "almiqui"
+        ]
+      },
+      {
+        "id": "animal:xa-short-tailed-shrew",
+        "label": "Short-tailed shrew",
+        "aliases": [
+          "northern short-tailed shrew",
+          "short tailed shrew",
+          "Short-tailed shrews",
+          "northern short-tailed shrews",
+          "short tailed shrews"
+        ]
+      },
+      {
+        "id": "animal:xa-water-shrew",
+        "label": "Water shrew",
+        "aliases": [
+          "Eurasian water shrew",
+          "Water shrews",
+          "musarana acuatica",
+          "toporagno d'acqua",
+          "toporagno acquatico",
+          "wasserspitzmaus",
+          "waterspitsmuis"
+        ]
+      },
+      {
+        "id": "animal:xa-shrew",
+        "label": "Shrew",
+        "aliases": [
+          "shrews",
+          "musarana",
+          "toporagno",
+          "musaraigne",
+          "spitzmaus",
+          "spitsmuis",
+          "musaranho",
+          "srew"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 38,
+      "start": "t_nature",
+      "questions": [
+        {
+          "text": "Name an insect that can sting you.",
+          "short": "Can sting you",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-bee",
+            "animal:xa-wasp",
+            "animal:xa-hornet",
+            "animal:xa-yellowjacket",
+            "animal:xa4-fire-ant",
+            "animal:xa-ant",
+            "animal:xa-bullet-ant",
+            "animal:xa-army-ant",
+            "animal:xa-velvet-ant",
+            "animal:xa-tarantula-hawk",
+            "animal:xa-asian-giant-hornet",
+            "animal:xa-paper-wasp",
+            "animal:xa-bald-faced-hornet",
+            "animal:xa-mud-dauber",
+            "animal:xa-carpenter-bee",
+            "animal:xa-sweat-bee",
+            "animal:xa-caterpillar",
+            "animal:xa8-leafcutter-bee"
+          ],
+          "obvious": [
+            "animal:xa-bee"
+          ],
+          "top": [
+            "Bee",
+            "Wasp",
+            "Hornet",
+            "Yellowjacket",
+            "Fire ant",
+            "Ant",
+            "Bullet ant",
+            "Army ant"
+          ],
+          "obviousName": "Bee",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-scorpion": "It stings, but it isn't an insect.",
+            "animal:xa-jellyfish": "It stings, but it isn't an insect.",
+            "animal:xa-stingray": "It stings, but it's a fish.",
+            "animal:xa-spider": "Spiders bite. And they aren't insects.",
+            "animal:xa-mosquito": "It bites. No stinger.",
+            "animal:xa-fly": "Flies bite. No stinger.",
+            "animal:xa-tick": "It bites. And it isn't an insect.",
+            "animal:xa-flea": "It bites. No stinger.",
+            "animal:xa-bedbug": "It bites. No stinger.",
+            "animal:xa-centipede": "It bites. And it isn't an insect.",
+            "animal:xa-ladybird": "It can nip. No stinger.",
+            "animal:xa-beetle": "It bites or squirts. No stinger.",
+            "animal:xa-butterfly": "No stinger at all.",
+            "animal:xa-moth": "No stinger at all.",
+            "animal:xa-dragonfly": "No stinger. It can't hurt you.",
+            "animal:xa-praying-mantis": "It grabs and bites. No stinger.",
+            "animal:xa-termite": "It bites. No stinger.",
+            "animal:xa-cockroach": "Gross, but no stinger.",
+            "animal:xa-stingless-bee": "No stinger, as its name says.",
+            "animal:xa-carpenter-ant": "It bites. No stinger.",
+            "animal:xa-leafcutter-ant": "It bites. No stinger."
+          },
+          "hint": "It makes honey."
+        },
+        {
+          "text": "Pick a fish from Finding Nemo.",
+          "short": "In Finding Nemo",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-clownfish",
+            "animal:xa-blue-tang",
+            "animal:xa-moorish-idol",
+            "animal:xa-pufferfish",
+            "animal:xa-yellow-tang",
+            "animal:xa-damselfish",
+            "animal:xa-royal-gramma",
+            "animal:xa-great-white-shark",
+            "animal:xa-hammerhead-shark",
+            "animal:xa-mako",
+            "animal:xa-shark",
+            "animal:xa-spotted-eagle-ray",
+            "animal:xa-stingray",
+            "animal:xa-manta-ray",
+            "animal:xa-seahorse",
+            "animal:xa-butterflyfish",
+            "animal:xa-anglerfish",
+            "animal:xa-barracuda",
+            "animal:xa-moonfish",
+            "animal:xa-grouper"
+          ],
+          "obvious": [
+            "animal:xa-clownfish"
+          ],
+          "top": [
+            "Clownfish",
+            "Blue tang",
+            "Moorish idol",
+            "Pufferfish",
+            "Yellow tang",
+            "Damselfish",
+            "Royal gramma",
+            "Great white shark"
+          ],
+          "obviousName": "Clownfish",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-turtle": "Crush is a sea turtle. Not a fish.",
+            "animal:xa-starfish": "Peach is a starfish. Not a fish.",
+            "animal:xa-octopus": "Pearl is an octopus. Not a fish.",
+            "animal:xa-shrimp": "Jacques is a shrimp. Not a fish.",
+            "animal:xa-pelican": "Nigel is a bird.",
+            "animal:xa-seagull": "Mine! A bird, not a fish.",
+            "animal:xa-whale": "A whale is a mammal, not a fish.",
+            "animal:xa-blue-whale": "A whale is a mammal, not a fish.",
+            "animal:xa-jellyfish": "Jellyfish aren't really fish.",
+            "animal:xa-crab": "A crab, not a fish.",
+            "animal:xa-lobster": "A lobster, not a fish.",
+            "animal:xa-krill": "Krill aren't fish.",
+            "animal:xa-marlin": "Nemo's dad is called Marlin. What kind of fish is he?",
+            "animal:xa-coral": "Nemo's mom is called Coral. What kind of fish was she?",
+            "animal:xa-whale-shark": "Destiny is in Finding Dory.",
+            "animal:xa-beluga": "Bailey is in Finding Dory.",
+            "animal:xa-sea-lion": "They're in Finding Dory.",
+            "animal:xa-goldfish": "No goldfish in that movie.",
+            "animal:xa-dolphin": "No dolphin in that movie. And it's a mammal."
+          },
+          "hint": "Nemo himself."
+        },
+        {
+          "text": "Think of an animal that hibernates.",
+          "short": "Hibernates",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-bear",
+            "animal:xa-black-bear",
+            "animal:xa-brown-bear",
+            "animal:xa-grizzly-bear",
+            "animal:xa-polar-bear",
+            "animal:xa-groundhog",
+            "animal:xa-marmot",
+            "animal:xa-hedgehog",
+            "animal:xa-chipmunk",
+            "animal:xa-squirrel",
+            "animal:xa-prairie-dog",
+            "animal:xa-dormouse",
+            "animal:xa-bat",
+            "animal:xa-echidna",
+            "animal:Q193182",
+            "animal:xa-long-beaked-echidna",
+            "animal:xa-fat-tailed-dwarf-lemur",
+            "animal:xa-common-poorwill",
+            "animal:xa-skunk",
+            "animal:xa-frog",
+            "animal:xa-toad",
+            "animal:xa-turtle",
+            "animal:xa-snake",
+            "animal:xa-rattlesnake",
+            "animal:xa-garter-snake",
+            "animal:xa-lizard",
+            "animal:xa-salamander",
+            "animal:xa-alligator",
+            "animal:xa-snail",
+            "animal:xa-bee",
+            "animal:xa-wasp",
+            "animal:xa-hornet",
+            "animal:xa-yellowjacket",
+            "animal:xa-ant",
+            "animal:xa-ladybird",
+            "animal:xa-mosquito",
+            "animal:xa-butterfly",
+            "animal:xa-tortoise",
+            "animal:xa-hamster",
+            "animal:xa-kodiak-bear",
+            "animal:xa-lemur",
+            "animal:xa-gopher",
+            "animal:xa-caterpillar"
+          ],
+          "obvious": [
+            "animal:xa-bear",
+            "animal:xa-groundhog"
+          ],
+          "top": [
+            "Bear",
+            "Black bear",
+            "Brown bear",
+            "Grizzly bear",
+            "Polar bear",
+            "Groundhog",
+            "Marmot",
+            "Hedgehog"
+          ],
+          "obviousName": "Bear",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-raccoon": "It sleeps a lot in winter, but it doesn't hibernate.",
+            "animal:xa-badger": "It sleeps a lot in winter, but it doesn't hibernate.",
+            "animal:xa-hummingbird": "It goes still every night, but it doesn't hibernate.",
+            "animal:xa-penguin": "It huddles through the winter, wide awake.",
+            "animal:xa-wolf": "Awake all winter.",
+            "animal:xa-deer": "Awake all winter.",
+            "animal:xa-moose": "Awake all winter.",
+            "animal:xa-fox": "Awake all winter.",
+            "animal:xa-owl": "Awake all winter.",
+            "animal:xa-rabbit": "Awake all winter.",
+            "animal:xa-goose": "It flies south instead.",
+            "animal:xa-giant-panda": "Awake all winter.",
+            "animal:xa-koala": "Awake all winter.",
+            "animal:xa-sloth": "Awake all winter. It's always warm where it lives."
+          },
+          "hint": "It's big, furry and sleeps in a cave."
+        },
+        {
+          "text": "What mammal lays eggs? One has a bill like a duck.",
+          "short": "A mammal that lays eggs",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-platypus",
+            "animal:xa-echidna",
+            "animal:Q193182",
+            "animal:xa-long-beaked-echidna"
+          ],
+          "obvious": [
+            "animal:xa-platypus"
+          ],
+          "top": [
+            "Platypus",
+            "Echidna",
+            "Short-beaked echidna",
+            "Long-beaked echidna"
+          ],
+          "obviousName": "Platypus",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-chicken": "A bird, not a mammal.",
+            "animal:xa-duck": "A bird. The mammal only has a bill like one.",
+            "animal:xa-ostrich": "A bird, not a mammal.",
+            "animal:xa-penguin": "A bird, not a mammal.",
+            "animal:xa-snake": "A reptile, not a mammal.",
+            "animal:xa-turtle": "A reptile, not a mammal.",
+            "animal:xa-lizard": "A reptile, not a mammal.",
+            "animal:xa-crocodile": "A reptile, not a mammal.",
+            "animal:xa-alligator": "A reptile, not a mammal.",
+            "animal:xa-frog": "An amphibian, not a mammal.",
+            "animal:xa-shark": "A fish, not a mammal.",
+            "animal:xa-seahorse": "A fish, not a mammal.",
+            "animal:xa-kangaroo": "Its baby is born tiny and grows in a pouch. No egg.",
+            "animal:xa-koala": "Its baby is born tiny and grows in a pouch. No egg.",
+            "animal:xa-opossum": "Its babies are born tiny and grow in a pouch. No egg.",
+            "animal:xa-hedgehog": "Born alive, spines and all.",
+            "animal:xa-dolphin": "Its baby is born alive.",
+            "animal:xa-whale": "Its baby is born alive.",
+            "animal:xa-bat": "Its baby is born alive.",
+            "animal:xa-mole": "Its babies are born alive.",
+            "animal:xa-naked-mole-rat": "Its babies are born alive.",
+            "animal:xa-bird": "A bird, not a mammal.",
+            "animal:xa-emu": "A bird, not a mammal.",
+            "animal:xa-fish": "A fish, not a mammal.",
+            "animal:xa-bear": "Its cubs are born alive."
+          }
+        },
+        {
+          "text": "Which animal lives in a colony with a queen?",
+          "short": "A colony with a queen",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-bee",
+            "animal:xa-ant",
+            "animal:xa-termite",
+            "animal:xa-wasp",
+            "animal:xa-hornet",
+            "animal:xa-yellowjacket",
+            "animal:xa4-fire-ant",
+            "animal:xa-bullet-ant",
+            "animal:xa-army-ant",
+            "animal:xa-honeypot-ant",
+            "animal:xa-leafcutter-ant",
+            "animal:xa-carpenter-ant",
+            "animal:xa-paper-wasp",
+            "animal:xa-asian-giant-hornet",
+            "animal:xa-bald-faced-hornet",
+            "animal:xa-stingless-bee",
+            "animal:xa-sweat-bee",
+            "animal:xa-naked-mole-rat",
+            "animal:xa-damaraland-mole-rat"
+          ],
+          "obvious": [
+            "animal:xa-bee"
+          ],
+          "top": [
+            "Bee",
+            "Ant",
+            "Termite",
+            "Wasp",
+            "Hornet",
+            "Yellowjacket",
+            "Fire ant",
+            "Bullet ant"
+          ],
+          "obviousName": "Bee",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-carpenter-bee": "It lives alone. No queen.",
+            "animal:xa8-leafcutter-bee": "It lives alone. No queen.",
+            "animal:xa-mud-dauber": "It lives alone. No queen.",
+            "animal:xa-velvet-ant": "It lives alone. No queen.",
+            "animal:xa-tarantula-hawk": "It lives alone. No queen.",
+            "animal:xa-lion": "A pride has no queen.",
+            "animal:xa-gorilla": "A troop has a boss, not a queen.",
+            "animal:xa-wolf": "A pack has a pair in charge, not a queen.",
+            "animal:xa-meerkat": "A mob has a boss female, but she's no queen.",
+            "animal:xa-penguin": "A colony, yes. But no queen.",
+            "animal:xa-bat": "A colony, yes. But no queen.",
+            "animal:xa-prairie-dog": "A colony, yes. But no queen.",
+            "animal:xa-seagull": "A colony, yes. But no queen.",
+            "animal:xa-coral": "A colony, yes. But no queen.",
+            "animal:xa-beaver": "A family, no queen.",
+            "animal:xa-chicken": "A pecking order, but no queen.",
+            "animal:xa-spider": "Some live in groups, but none has a queen.",
+            "animal:xa-butterfly": "No colony, no queen.",
+            "animal:xa-shrimp": "Most shrimp have no queen."
+          }
+        },
+        {
+          "text": "Some fish can switch from male to female. Name one.",
+          "short": "Turns from male into female",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-clownfish",
+            "animal:xa-barramundi",
+            "animal:xa-snook",
+            "animal:xa-gilthead-seabream",
+            "animal:xa-black-porgy",
+            "animal:xa-flathead",
+            "animal:xa-ribbon-eel",
+            "animal:xa-goby",
+            "animal:xa-angelfish",
+            "animal:xa-wrasse",
+            "animal:xa-grouper",
+            "animal:xa-damselfish"
+          ],
+          "obvious": [
+            "animal:xa-clownfish"
+          ],
+          "top": [
+            "Clownfish",
+            "Barramundi",
+            "Snook",
+            "Gilthead seabream",
+            "Black porgy",
+            "Flathead",
+            "Ribbon eel",
+            "Goby"
+          ],
+          "obviousName": "Clownfish",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-parrotfish": "Female to male only. Never the other way.",
+            "animal:xa-seahorse": "The dad carries the babies, but he stays male.",
+            "animal:xa-blue-tang": "It stays the same all its life.",
+            "animal:xa-pufferfish": "It stays the same all its life.",
+            "animal:xa-goldfish": "It stays the same all its life.",
+            "animal:xa-salmon": "It stays the same all its life.",
+            "animal:xa-tuna": "It stays the same all its life.",
+            "animal:xa-shark": "It stays the same, though some can have babies without a dad.",
+            "animal:xa-eel": "Most eels don't.",
+            "animal:xa-oyster": "Oysters can, but they aren't fish.",
+            "animal:xa-frog": "Some frogs can, but they aren't fish.",
+            "animal:xa-marlin": "Marlin is the name of Nemo's dad. Name the kind of fish."
+          },
+          "shy": true
+        },
+        {
+          "text": "Name a mammal that's venomous.",
+          "short": "A venomous mammal",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-platypus",
+            "animal:xa-slow-loris",
+            "animal:xa-solenodon",
+            "animal:xa-short-tailed-shrew",
+            "animal:xa-water-shrew",
+            "animal:xa-shrew"
+          ],
+          "obvious": [
+            "animal:xa-platypus"
+          ],
+          "top": [
+            "Platypus",
+            "Slow loris",
+            "Solenodon",
+            "Short-tailed shrew",
+            "Water shrew",
+            "Shrew"
+          ],
+          "obviousName": "Platypus",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-echidna": "Its leg spur has no venom.",
+            "animal:Q193182": "Its leg spur has no venom.",
+            "animal:xa-bat": "Most bats have no venom. A vampire bat's spit only stops blood clotting.",
+            "animal:xa-skunk": "It sprays, but that's not venom.",
+            "animal:xa-hedgehog": "It smears on toad venom, but makes none.",
+            "animal:xa-honey-badger": "It shrugs off venom. It has none.",
+            "animal:xa-mongoose": "It fights cobras, but has no venom.",
+            "animal:xa-porcupine": "Sharp quills, no venom.",
+            "animal:xa-tasmanian-devil": "A nasty bite, but no venom.",
+            "animal:xa-raccoon": "Rabies isn't venom.",
+            "animal:xa-komodo-dragon": "Venomous, yes. But a reptile.",
+            "animal:xa-gila-monster": "Venomous, yes. But a reptile.",
+            "animal:xa-snake": "A reptile, not a mammal.",
+            "animal:xa-cobra": "A reptile, not a mammal.",
+            "animal:xa-rattlesnake": "A reptile, not a mammal.",
+            "animal:xa-spider": "Not a mammal.",
+            "animal:xa-scorpion": "Not a mammal.",
+            "animal:xa-jellyfish": "Not a mammal.",
+            "animal:xa-stingray": "Not a mammal.",
+            "animal:xa-pufferfish": "Poisonous to eat, and a fish.",
+            "animal:xa-poison-dart-frog": "Poisonous, but a frog.",
+            "animal:xa-octopus": "Not a mammal.",
+            "animal:xa-box-jellyfish": "Not a mammal.",
+            "animal:xa-mole": "No venom.",
+            "animal:xa-rat": "No venom."
+          },
+          "shy": true
+        }
+      ],
+      "route": [
+        "animal:xa-wasp",
+        "animal:xa-blue-tang",
+        "animal:xa-groundhog",
+        "animal:xa-echidna",
+        "animal:xa-ant",
+        "animal:xa-clownfish",
+        "animal:xa-platypus"
+      ],
+      "routeNames": [
+        "Wasp",
+        "Blue tang",
+        "Groundhog",
+        "Echidna",
+        "Ant",
+        "Clownfish",
+        "Platypus"
+      ]
+    }
+  }
+}

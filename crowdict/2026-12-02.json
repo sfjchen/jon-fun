@@ -1,0 +1,821 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 49,
+  "sourceDate": "2026-12-02",
+  "sourceUrl": "https://crowdict.com/archive/49",
+  "payload": {
+    "prompts": [
+      {
+        "id": "noodle",
+        "text": "Name a kind of noodle",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 13,
+            "canonical": "Spaghetti",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Ramen",
+            "band": 3
+          },
+          {
+            "aid": 63,
+            "canonical": "Macaroni",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Udon",
+            "band": 2
+          },
+          {
+            "aid": 64,
+            "canonical": "Penne",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Instant noodles",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "Rice noodles",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Egg noodles",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Pho",
+            "band": 1
+          },
+          {
+            "aid": 39,
+            "canonical": "Fettuccine",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            13,
+            0.406
+          ],
+          [
+            0,
+            0.348
+          ],
+          [
+            63,
+            0.034
+          ],
+          [
+            4,
+            0.032
+          ],
+          [
+            64,
+            0.026
+          ]
+        ],
+        "others": 0.154
+      },
+      {
+        "id": "mythical-creature",
+        "text": "Name a creature from myth or folklore",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Dragon",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Unicorn",
+            "band": 3
+          },
+          {
+            "aid": 21,
+            "canonical": "Bigfoot",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Vampire",
+            "band": 2
+          },
+          {
+            "aid": 17,
+            "canonical": "Fairy",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Mermaid",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Minotaur",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Cyclops",
+            "band": 1
+          },
+          {
+            "aid": 26,
+            "canonical": "Medusa",
+            "band": 1
+          },
+          {
+            "aid": 75,
+            "canonical": "Loch Ness Monster",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.203
+          ],
+          [
+            1,
+            0.182
+          ],
+          [
+            21,
+            0.077
+          ],
+          [
+            4,
+            0.051
+          ],
+          [
+            17,
+            0.047
+          ]
+        ],
+        "others": 0.44
+      },
+      {
+        "id": "board-game-box",
+        "text": "Name a piece or item inside a board game box",
+        "category": "sport",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Dice",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Game board",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Cards",
+            "band": 3
+          },
+          {
+            "aid": 8,
+            "canonical": "Game pieces",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Pawns",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Instructions",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Tokens",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Play money",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Chess pieces",
+            "band": 1
+          },
+          {
+            "aid": 25,
+            "canonical": "King",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.486
+          ],
+          [
+            1,
+            0.179
+          ],
+          [
+            2,
+            0.08
+          ],
+          [
+            8,
+            0.053
+          ],
+          [
+            3,
+            0.04
+          ]
+        ],
+        "others": 0.162
+      },
+      {
+        "id": "metallica-song",
+        "text": "Name a song by Metallica",
+        "category": "music",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Enter Sandman",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Master of Puppets",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Nothing Else Matters",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "One",
+            "band": 2
+          },
+          {
+            "aid": 10,
+            "canonical": "Fuel",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "The Unforgiven",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Fade to Black",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Sad but True",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "For Whom the Bell Tolls",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Seek & Destroy",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.501
+          ],
+          [
+            2,
+            0.207
+          ],
+          [
+            1,
+            0.098
+          ],
+          [
+            3,
+            0.057
+          ],
+          [
+            10,
+            0.016
+          ]
+        ],
+        "others": 0.121
+      },
+      {
+        "id": "leonardo-dicaprio-feature",
+        "text": "Name a feature film featuring Leonardo DiCaprio as an actor",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Titanic",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "The Wolf of Wall Street",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Inception",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "The Great Gatsby",
+            "band": 2
+          },
+          {
+            "aid": 10,
+            "canonical": "Romeo + Juliet",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "The Revenant",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Catch Me If You Can",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Shutter Island",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Django Unchained",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "The Departed",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.754
+          ],
+          [
+            2,
+            0.093
+          ],
+          [
+            1,
+            0.033
+          ],
+          [
+            4,
+            0.025
+          ],
+          [
+            10,
+            0.016
+          ]
+        ],
+        "others": 0.079
+      },
+      {
+        "id": "song-by-michael-jackson",
+        "text": "Name a song by Michael Jackson",
+        "category": "music",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Thriller",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Billie Jean",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Beat It",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Bad",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Smooth Criminal",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Black or White",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Man in the Mirror",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Don't Stop 'Til You Get Enough",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Dirty Diana",
+            "band": 1
+          },
+          {
+            "aid": 94,
+            "canonical": "Chicago",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.382
+          ],
+          [
+            0,
+            0.27
+          ],
+          [
+            2,
+            0.169
+          ],
+          [
+            6,
+            0.053
+          ],
+          [
+            3,
+            0.035
+          ]
+        ],
+        "others": 0.091
+      },
+      {
+        "id": "buffy-character",
+        "text": "Name a character from Buffy the Vampire Slayer",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Buffy Summers",
+            "band": 4
+          },
+          {
+            "aid": 4,
+            "canonical": "Angel",
+            "band": 3
+          },
+          {
+            "aid": 32,
+            "canonical": "Dracula",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Spike",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Willow Rosenberg",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Xander Harris",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "Rupert Giles",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Cordelia Chase",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Faith Lehane",
+            "band": 1
+          },
+          {
+            "aid": 20,
+            "canonical": "Andrew Wells",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.89
+          ],
+          [
+            4,
+            0.017
+          ],
+          [
+            32,
+            0.016
+          ],
+          [
+            5,
+            0.013
+          ],
+          [
+            1,
+            0.012
+          ]
+        ],
+        "others": 0.052
+      },
+      {
+        "id": "newspaper",
+        "text": "Name a newspaper, past or present",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "The New York Times",
+            "band": 4
+          },
+          {
+            "aid": 6,
+            "canonical": "The Times",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "The Washington Post",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "The Wall Street Journal",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "The Sun",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "USA Today",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Los Angeles Times",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "The Guardian",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Daily Mail",
+            "band": 1
+          },
+          {
+            "aid": 17,
+            "canonical": "New York Daily News",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.701
+          ],
+          [
+            6,
+            0.108
+          ],
+          [
+            1,
+            0.018
+          ],
+          [
+            2,
+            0.017
+          ],
+          [
+            9,
+            0.016
+          ]
+        ],
+        "others": 0.14
+      },
+      {
+        "id": "video-game-console",
+        "text": "Name a home or handheld video game console",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Nintendo Switch",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "PlayStation 5",
+            "band": 3
+          },
+          {
+            "aid": 9,
+            "canonical": "PlayStation",
+            "band": 3
+          },
+          {
+            "aid": 16,
+            "canonical": "Xbox",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Nintendo Wii",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "PlayStation 4",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Game Boy",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Nintendo Entertainment System",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Nintendo DS",
+            "band": 1
+          },
+          {
+            "aid": 22,
+            "canonical": "PlayStation Portable",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.28
+          ],
+          [
+            1,
+            0.175
+          ],
+          [
+            9,
+            0.175
+          ],
+          [
+            16,
+            0.125
+          ],
+          [
+            6,
+            0.061
+          ]
+        ],
+        "others": 0.184
+      },
+      {
+        "id": "solo-hobby",
+        "text": "Name a hobby you can do by yourself",
+        "category": "sport",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Reading",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Drawing",
+            "band": 3
+          },
+          {
+            "aid": 17,
+            "canonical": "Playing video games",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Painting",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Knitting",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Crocheting",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Cooking",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Running",
+            "band": 1
+          },
+          {
+            "aid": 21,
+            "canonical": "Singing",
+            "band": 1
+          },
+          {
+            "aid": 114,
+            "canonical": "Working out",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.222
+          ],
+          [
+            1,
+            0.151
+          ],
+          [
+            17,
+            0.106
+          ],
+          [
+            2,
+            0.091
+          ],
+          [
+            4,
+            0.091
+          ]
+        ],
+        "others": 0.339
+      }
+    ]
+  }
+}
