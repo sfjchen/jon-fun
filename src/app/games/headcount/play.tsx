@@ -1,40 +1,241 @@
 'use client'
 
 /**
- * Plays a Headcount party: five rooms of crowd questions, each guess saved on the device and the total logged as the
- * day's result. Matches headcountgame.com's night-party CRT scanline palette (#15122b, #ffb547, #ff4f8b, #8b7cff),
- * Silkscreen + Space Mono typography, sharp 1px borders, stacked pie bar, crowd-reveal bars, and moon-phase strip.
+ * Plays a Headcount party: front-door start screen with neon marquee and board standings, 3-step foyer walkthrough
+ * with interactive practice slider, five rooms over full-bleed pixel-art scenes, Web Audio feedback, and a ruled
+ * torn-edge scorecard notepad.
  */
 
-import { useState } from 'react'
+import Link from 'next/link'
+import { useEffect, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import { rooms, roomPoints, type Party, type Question, type Guess } from '@/lib/headcount'
 import { runKey } from '@/lib/daily/saved-run'
-import { logResult } from '@/lib/results'
+import { boardUrl, getPlayer, logResult, type BoardRow } from '@/lib/results'
+import { DoorScene, ExteriorScene, FoyerScene, RoomScene } from './scenes'
 import './headcount.css'
 
 const SLICE_COLORS = ['#ffb547', '#ff4f8b', '#8b7cff', '#f4ede4', '#34d399'] as const
 
+const ROOM_RULES: Record<Question['type'], string> = {
+  split: 'The closer your % is to the real one, the more points.',
+  ranking: '5 points for each answer in the right spot. 3 if it is one spot off.',
+  typical: 'The closer your number is to the real median, the more points.',
+  underdog: 'Spot the answer with the smallest share of the crowd.',
+  pie: 'The closer each of your slices is to the real one, the more points.',
+}
+
+type BoardSummary = {
+  guests: number
+  winner: { name: string; score: number } | null
+}
+
+/** Shifts an ISO YYYY-MM-DD date string by delta days in UTC. */
+function shiftIsoDay(day: string, delta: number): string {
+  const d = new Date(`${day}T12:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + delta)
+  return d.toISOString().slice(0, 10)
+}
+
+/** Computes yesterday's guest count and last week's Monday–Sunday winner from board rows. */
+function summarizeBoard(rows: BoardRow[], today: string): BoardSummary {
+  const yesterday = shiftIsoDay(today, -1)
+  const guests = rows.filter((r) => r.day === yesterday).length
+
+  // Find the Monday of today's week, then take the prior Mon–Sun window.
+  const now = new Date(`${today}T12:00:00Z`)
+  const dow = (now.getUTCDay() + 6) % 7
+  const thisMonday = shiftIsoDay(today, -dow)
+  const prevMonday = shiftIsoDay(thisMonday, -7)
+
+  const totals = new Map<string, number>()
+  for (const r of rows) {
+    if (r.day >= prevMonday && r.day < thisMonday) {
+      totals.set(r.name, (totals.get(r.name) ?? 0) + r.score)
+    }
+  }
+  let winner: { name: string; score: number } | null = null
+  for (const [name, score] of totals) {
+    if (!winner || score > winner.score) winner = { name, score }
+  }
+  return { guests, winner }
+}
+
 /** Returns the moon-phase emoji for a 0–20 room score. */
 function roomMoon(pts: number): string {
-  if (pts === 20) return '🌕'
+  if (pts >= 20) return '🌕'
   if (pts >= 15) return '🌔'
-  if (pts >= 10) return '🌓'
+  if (pts >= 8) return '🌓'
   if (pts > 0) return '🌒'
   return '🌑'
 }
 
-/** Renders headcountgame.com's horizontal stacked percentage bar for the `pie` room. */
-function PiePreview({ values }: { values: readonly number[] }) {
+/** Returns the window progress state class for a 0–20 room score. */
+function windowBand(pts: number): string {
+  if (pts >= 20) return 'perfect'
+  if (pts >= 15) return 'great'
+  if (pts >= 8) return 'okay'
+  return 'missed'
+}
+
+/** Returns a deterministic short verdict label for a 0–20 room score. */
+function roomVerdict(pts: number, seed: number): string {
+  const great = ['Close.', 'Almost.', 'Warm.', 'Not bad at all.', 'Very close.', 'Good eye.', 'So close.']
+  const okay = ['Not far off.', 'In the ballpark.', 'Fair enough.', 'Close-ish.', 'Middle of the pack.']
+  const missed = ['Tough crowd.', 'Wrong room.', 'Way off.', 'Missed it.', 'Not your crowd.']
+  if (pts >= 20) return 'Dead on!'
+  if (pts >= 15) return great[Math.abs(seed) % great.length]!
+  if (pts >= 8) return okay[Math.abs(seed) % okay.length]!
+  return missed[Math.abs(seed) % missed.length]!
+}
+
+/** Plays a brief Web Audio tone or chord when sound is enabled. */
+function playTone(enabled: boolean, notes: number[], duration = 0.08, type: OscillatorType = 'triangle') {
+  if (!enabled || typeof window === 'undefined') return
+  try {
+    const AudioCtx =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioCtx) return
+    const ctx = new AudioCtx()
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      const start = ctx.currentTime + idx * 0.065
+      osc.type = type
+      osc.frequency.value = freq
+      gain.gain.setValueAtTime(0.06, start)
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration)
+      osc.connect(gain)
+      gain.connect(ctx.destination)
+      osc.start(start)
+      osc.stop(start + duration)
+      if (idx === notes.length - 1) osc.onended = () => ctx.close().catch(() => {})
+    })
+  } catch {
+    // Audio context blocked or unavailable
+  }
+}
+
+/** Renders headcountgame.com's pixel-square tactile slider for split and practice rounds. */
+function TactileSlider({
+  value,
+  label,
+  practiceTarget,
+  onChange,
+}: {
+  value: number
+  label: string
+  practiceTarget?: number | null
+  onChange: (next: number) => void
+}) {
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [dragging, setDragging] = useState(false)
+
+  const valueAt = (clientX: number) => {
+    const rect = trackRef.current?.getBoundingClientRect()
+    if (!rect || rect.width <= 0) return value
+    return Math.max(0, Math.min(100, Math.round(((clientX - rect.left) / rect.width) * 100)))
+  }
+
+  const startDrag = (startX: number) => {
+    setDragging(true)
+    onChange(valueAt(startX))
+    const onMove = (e: PointerEvent) => onChange(valueAt(e.clientX))
+    const onUp = () => {
+      setDragging(false)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+    }
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+  }
+
+  const hasTarget = practiceTarget !== undefined && practiceTarget !== null
+  const gapLeft = hasTarget ? Math.min(value, practiceTarget) : 0
+  const gapWidth = hasTarget ? Math.abs(value - practiceTarget) : 0
+
+  return (
+    <div
+      role="slider"
+      tabIndex={0}
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={value}
+      className={`hc-tslider${dragging ? ' hc-tslider--active' : ''}`}
+      onPointerDown={(e) => {
+        e.preventDefault()
+        startDrag(e.clientX)
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault()
+          onChange(Math.max(0, value - 1))
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault()
+          onChange(Math.min(100, value + 1))
+        }
+      }}
+    >
+      <div ref={trackRef} className="hc-tslider-track">
+        <div className="hc-tslider-fill" style={{ width: `${value}%` }} />
+        {hasTarget && (
+          <>
+            <div className="hc-walk-gap" style={{ left: `${gapLeft}%`, width: `${gapWidth}%` }} />
+            <div className="hc-walk-target" style={{ left: `${practiceTarget}%` }}>
+              <span className="hc-walk-target-label">they said {practiceTarget}%</span>
+            </div>
+          </>
+        )}
+        <div className="hc-tslider-knob" style={{ left: `${value}%` }} />
+      </div>
+    </div>
+  )
+}
+
+/** Renders an interactive stacked percentage bar with draggable dividers for the `pie` room. */
+function PieEditor({
+  values,
+  onChange,
+}: {
+  values: number[]
+  onChange: (next: number[]) => void
+}) {
+  const trackRef = useRef<HTMLDivElement>(null)
   const total = Math.max(
     1,
     values.reduce((a, b) => a + Math.max(0, b), 0),
   )
+
+  const startDrag = (dividerIndex: number, startX: number) => {
+    const track = trackRef.current
+    if (!track) return
+    const rect = track.getBoundingClientRect()
+    const snapshot = [...values]
+    const pairSum = (snapshot[dividerIndex] ?? 0) + (snapshot[dividerIndex + 1] ?? 0)
+
+    const onMove = (clientX: number) => {
+      const deltaPct = Math.round(((clientX - startX) / Math.max(1, rect.width)) * 100)
+      const left = Math.max(0, Math.min(pairSum, (snapshot[dividerIndex] ?? 0) + deltaPct))
+      const next = [...snapshot]
+      next[dividerIndex] = left
+      next[dividerIndex + 1] = pairSum - left
+      onChange(next)
+    }
+
+    const handleMove = (e: PointerEvent) => onMove(e.clientX)
+    const handleUp = () => {
+      window.removeEventListener('pointermove', handleMove)
+      window.removeEventListener('pointerup', handleUp)
+    }
+    window.addEventListener('pointermove', handleMove)
+    window.addEventListener('pointerup', handleUp)
+  }
+
   return (
-    <div className="hc-pie" aria-hidden="true">
+    <div ref={trackRef} className="hc-pie">
       {values.map((val, i) => {
         const pct = (Math.max(0, val) / total) * 100
-        if (pct <= 0) return null
         return (
           <div
             key={i}
@@ -45,139 +246,391 @@ function PiePreview({ values }: { values: readonly number[] }) {
           </div>
         )
       })}
+      {values.slice(0, -1).map((_, i) => {
+        const pos = values.slice(0, i + 1).reduce((a, b) => a + Math.max(0, b), 0)
+        return (
+          <div
+            key={i}
+            role="slider"
+            tabIndex={0}
+            aria-label={`Divider ${i + 1}`}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={pos}
+            className="hc-pie-handle"
+            style={{ left: `${(pos / total) * 100}%` }}
+            onPointerDown={(e) => {
+              e.preventDefault()
+              startDrag(i, e.clientX)
+            }}
+            onKeyDown={(e) => {
+              if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+              e.preventDefault()
+              const step = e.key === 'ArrowRight' ? 2 : -2
+              const next = [...values]
+              const a = next[i] ?? 0
+              const b = next[i + 1] ?? 0
+              const clamped = Math.max(0, Math.min(a + b, a + step))
+              next[i] = clamped
+              next[i + 1] = a + b - clamped
+              onChange(next)
+            }}
+          />
+        )
+      })}
     </div>
   )
 }
 
-/** Collects 1 guess for a room's question in the form its type asks for. */
-function Room({ q, onGuess }: { q: Question; onGuess: (g: Guess) => void }) {
+/** Renders the 3-step How It Works foyer walkthrough with an interactive practice round. */
+function WalkthroughScreen({
+  soundOn,
+  onToggleSound,
+  onClose,
+}: {
+  soundOn: boolean
+  onToggleSound: () => void
+  onClose: () => void
+}) {
+  const [step, setStep] = useState(0)
+  const [practiceVal, setPracticeVal] = useState(50)
+  const [practiceLocked, setPracticeLocked] = useState(false)
+  const target = 31
+  const practicePts = Math.max(0, Math.min(20, Math.round(20 - Math.max(0, Math.abs(practiceVal - target) - 3) / 2.4)))
+
+  return (
+    <div className="hc-stage">
+      <FoyerScene className="hc-scene-bg" />
+      <div className="hc-inner">
+        <div className="hc-topbar">
+          <div className="hc-over">HOW IT WORKS · {step + 1} / 3</div>
+          <div className="hc-top-actions">
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close how it works"
+              className="hc-top-btn hc-top-btn--help"
+            >
+              ✕
+            </button>
+            <button type="button" onClick={onToggleSound} aria-pressed={soundOn} className="hc-top-btn">
+              SOUND: {soundOn ? 'ON' : 'OFF'}
+            </button>
+          </div>
+        </div>
+
+        <div className="hc-art-gap" />
+
+        <div className="hc-panel">
+          <div className="hc-walk-dots" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className={`hc-walk-dot${i === step ? ' hc-walk-dot--on' : ''}`} />
+            ))}
+          </div>
+
+          {step === 0 && (
+            <>
+              <h2 className="hc-walk-title">Last night, people around the world answered some questions.</h2>
+              <p className="m-0 text-sm text-[#f4ede4]">Tonight you guess how they answered.</p>
+              <p className="m-0 text-sm text-[#f4ede4]">Compare your score with friends on your board at the end.</p>
+              <button
+                type="button"
+                className="hc-btn hc-btn--primary"
+                onClick={() => {
+                  playTone(soundOn, [880], 0.05)
+                  setStep(1)
+                }}
+              >
+                Next
+              </button>
+            </>
+          )}
+
+          {step === 1 && (
+            <>
+              <h2 className="hc-walk-title">Try a practice one. It doesn&apos;t count.</h2>
+              <div className="hc-walk-example">
+                <span className="hc-steplabel hc-steplabel--practice">Practice</span>
+                <p className="m-0 text-[15px] text-[#f4ede4]">Do you sleep with socks on?</p>
+                <p className="m-0 text-base font-bold text-[#ffb547]">What % said yes?</p>
+                <div className="pt-4">
+                  <TactileSlider
+                    value={practiceVal}
+                    label="Do you sleep with socks on?"
+                    practiceTarget={practiceLocked ? target : null}
+                    onChange={(next) => {
+                      setPracticeVal(next)
+                      setPracticeLocked(false)
+                    }}
+                  />
+                </div>
+                <p className="m-0 text-xs font-bold tracking-wider uppercase text-[#f4ede4]">You: {practiceVal}%</p>
+                {practiceLocked && (
+                  <div className="grid gap-1.5">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="m-0 text-[15px] font-bold text-[#f4ede4]">
+                        {practiceVal === target ? 'Spot on.' : `You were ${Math.abs(practiceVal - target)} off.`}
+                      </p>
+                      <span className="font-[family-name:var(--font-logo)] text-[22px] text-[#ffb547]">
+                        +{practicePts}
+                      </span>
+                    </div>
+                    <p className="m-0 text-xs text-[#f4ede4]/60">
+                      Closer = more points. Spot on = 20. Drag it and see.
+                    </p>
+                  </div>
+                )}
+              </div>
+              <button
+                type="button"
+                className="hc-btn hc-btn--primary"
+                onClick={() => {
+                  if (!practiceLocked) {
+                    playTone(soundOn, [523, 659, 784], 0.14)
+                    setPracticeLocked(true)
+                  } else {
+                    playTone(soundOn, [880], 0.05)
+                    setStep(2)
+                  }
+                }}
+              >
+                {practiceLocked ? 'Next' : 'Lock it in'}
+              </button>
+            </>
+          )}
+
+          {step === 2 && (
+            <>
+              <h2 className="hc-walk-title">5 rooms, 5 ways to guess.</h2>
+              <ul className="m-0 grid list-none gap-1.5 p-0 text-xs text-[#f4ede4]/85">
+                <li>
+                  <strong className="text-[#ffb547]">Kitchen:</strong> slide the % split between two picks.
+                </li>
+                <li>
+                  <strong className="text-[#ffb547]">Living Room:</strong> rank four answers from most to least.
+                </li>
+                <li>
+                  <strong className="text-[#ffb547]">Backyard / Basement:</strong> estimate the median or spot the
+                  underdog.
+                </li>
+                <li>
+                  <strong className="text-[#ffb547]">Rooftop:</strong> drag the dividers to split 100%.
+                </li>
+              </ul>
+              <button
+                type="button"
+                className="hc-btn hc-btn--primary"
+                onClick={() => {
+                  playTone(soundOn, [880], 0.05)
+                  onClose()
+                }}
+              >
+                Got it.
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Collects 1 guess for the active room in headcountgame.com's control style. */
+function Room({
+  q,
+  roomIndex,
+  partyNumber,
+  soundOn,
+  onGuess,
+}: {
+  q: Question
+  roomIndex: number
+  partyNumber: number
+  soundOn: boolean
+  onGuess: (g: Guess) => void
+}) {
+  const equalSplit =
+    q.type === 'pie'
+      ? q.options.map((_, i) =>
+          i === q.options.length - 1
+            ? 100 - Math.floor(100 / q.options.length) * (q.options.length - 1)
+            : Math.floor(100 / q.options.length),
+        )
+      : []
+
   const [values, setValues] = useState<number[]>(
     q.type === 'ranking'
-      ? q.options.map((_, i) => i)
+      ? []
       : q.type === 'pie'
-        ? q.options.map((_, i) => (i === 0 ? 100 : 0))
+        ? equalSplit
         : q.type === 'split'
           ? [50]
           : [],
   )
+
   const update = (i: number, x: number) =>
     setValues((prev) => {
       const next = [...prev]
       next[i] = x
       return next
     })
+
+  const ready =
+    q.type === 'ranking'
+      ? values.length === q.options.length && roomPoints(q, values) !== null
+      : roomPoints(q, values) !== null
+
   return (
     <form
-      className="space-y-4"
+      className="grid gap-3"
       onSubmit={(e) => {
         e.preventDefault()
-        if (roomPoints(q, values) !== null) onGuess(values)
+        if (ready) onGuess(values)
       }}
     >
-      <h2 className="hc-question">{q.text}</h2>
+      <span className="hc-steplabel">
+        Party #{partyNumber} · {rooms[roomIndex]}
+      </span>
+      <h2 className="hc-question">“{q.text}”</h2>
+
       {q.type === 'split' && (
-        <label className="block space-y-2 select-none">
-          <div className="flex justify-between text-xs font-bold">
-            <span className="text-[#ffb547]">
-              {q.options[0]} · {values[0]}%
-            </span>
-            <span className="text-[#8b7cff]">
-              {q.options[1]} · {100 - values[0]!}%
-            </span>
-          </div>
-          <div className="hc-pie" style={{ height: 22 }}>
-            <div className="hc-pie-seg" style={{ width: `${values[0]}%`, backgroundColor: '#ffb547' }} />
-            <div className="hc-pie-seg" style={{ width: `${100 - values[0]!}%`, backgroundColor: '#8b7cff' }} />
-          </div>
-          <input
-            className="hc-slider block h-9 w-full"
-            style={{
-              background: `linear-gradient(to right, #ffb547 0%, #ffb547 ${values[0]}%, rgba(244, 237, 228, 0.25) ${values[0]}%, rgba(244, 237, 228, 0.25) 100%)`,
-            }}
-            type="range"
-            min="0"
-            max="100"
-            value={values[0]}
-            onChange={(e) => update(0, +e.target.value)}
+        <div className="grid gap-2 select-none">
+          <p className="hc-task">What % picked “{q.options[0]}”?</p>
+          <p className="hc-readout">{values[0]}%</p>
+          <p className="m-0 text-center text-xs text-[#f4ede4]/65">
+            {values[0]}% {q.options[0]} · {100 - values[0]!}% {q.options[1]}
+          </p>
+          <TactileSlider
+            value={values[0]!}
+            label={`Percentage for ${q.options[0]}`}
+            onChange={(next) => update(0, next)}
           />
-        </label>
+          <div className="flex justify-between px-3 text-[11px] text-[#f4ede4]/55">
+            <span>0%</span>
+            <span>Slide the box.</span>
+            <span>100%</span>
+          </div>
+        </div>
       )}
+
+      {q.type === 'ranking' && (
+        <div className="grid gap-2">
+          <p className="hc-task">Tap them from most picked to least.</p>
+          <div className="hc-slots">
+            {q.options.map((_, slot) => {
+              const optIdx = values[slot]
+              const filled = optIdx !== undefined
+              return (
+                <button
+                  key={slot}
+                  type="button"
+                  disabled={!filled}
+                  onClick={() => {
+                    if (!filled) return
+                    playTone(soundOn, [600], 0.04, 'square')
+                    setValues((prev) => prev.filter((_, idx) => idx !== slot))
+                  }}
+                  className={`hc-slot${filled ? ' hc-slot--filled' : ''}`}
+                >
+                  <span className="hc-slot-num">{slot + 1}</span>
+                  <span className="flex-1 truncate">{filled ? q.options[optIdx] : ''}</span>
+                </button>
+              )
+            })}
+          </div>
+          <div className="hc-option-list pt-1">
+            {q.options.map((opt, idx) => {
+              if (values.includes(idx)) return null
+              return (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => {
+                    playTone(soundOn, [880], 0.04)
+                    setValues((prev) => [...prev, idx])
+                  }}
+                  className="hc-btn"
+                >
+                  {opt}
+                </button>
+              )
+            })}
+          </div>
+          <div className="grid grid-cols-[auto_1fr] gap-2 pt-1">
+            <button
+              type="button"
+              disabled={values.length === 0}
+              onClick={() => {
+                playTone(soundOn, [600], 0.04, 'square')
+                setValues((prev) => prev.slice(0, -1))
+              }}
+              className="hc-btn"
+            >
+              Undo
+            </button>
+            <button type="submit" disabled={!ready} className="hc-btn hc-btn--primary">
+              Lock in
+            </button>
+          </div>
+        </div>
+      )}
+
+      {q.type === 'underdog' && (
+        <div className="grid gap-2">
+          <p className="hc-task">
+            Which answer only got <span className="underline underline-offset-4">{Math.min(...q.crowd)}%</span>?
+          </p>
+          <div className="hc-option-list">
+            {q.options.map((option, i) => (
+              <button
+                key={option}
+                type="button"
+                onClick={() => onGuess([i])}
+                className="hc-btn"
+              >
+                {option}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {q.type === 'typical' && (
-        <label className="block space-y-1.5 text-xs">
-          <span className="block text-[#f4ede4]/75">Guess the median ({q.unit ?? 'number'})</span>
+        <div className="grid gap-2">
+          <p className="hc-task">What was the median answer?</p>
           <input
             required
             min="0"
             step="any"
             type="number"
-            className="hc-field w-28"
+            aria-label={`Median (${q.unit ?? 'number'})`}
+            className="hc-typical-input"
             value={values[0] ?? ''}
             onChange={(e) => setValues(e.target.value === '' ? [] : [+e.target.value])}
           />
-        </label>
+          <p className="m-0 text-center text-[11px] tracking-[0.16em] text-[#f4ede4]/55 uppercase">
+            {q.unit ?? 'number'}
+          </p>
+        </div>
       )}
-      {q.type === 'underdog' && (
-        <fieldset className="space-y-1.5">
-          <legend className="mb-1 text-xs text-[#f4ede4]/75">Which answer got {Math.min(...q.crowd)}%?</legend>
-          {q.options.map((option, i) => (
-            <label className={`hc-option${values[0] === i ? ' hc-option--picked' : ''}`} key={option}>
-              <input
-                type="radio"
-                name="underdog"
-                className="accent-[#ff4f8b]"
-                checked={values[0] === i}
-                onChange={() => update(0, i)}
-              />
-              <span>{option}</span>
-            </label>
-          ))}
-        </fieldset>
-      )}
-      {q.type === 'ranking' && (
-        <fieldset>
-          <legend className="mb-1 text-xs text-[#f4ede4]/75">Rank the answers from most picked to least picked.</legend>
-          {values.map((option, i) => (
-            <div key={option} className="flex items-center gap-3 border-b border-[#f4ede4]/20 py-2">
-              <span className="flex-1">
-                <span className="font-bold text-[#ffb547]">{i + 1}.</span> {q.options[option]}
-              </span>
-              {[-1, 1].map((step) => (
-                <button
-                  key={step}
-                  type="button"
-                  disabled={i + step < 0 || i + step >= values.length}
-                  aria-label={q.options[option] + ' ' + (step < 0 ? 'up' : 'down')}
-                  className="hc-field px-2.5 py-1 text-xs disabled:opacity-30"
-                  onClick={() => {
-                    const next = [...values]
-                    next[i] = next[i + step]!
-                    next[i + step] = option
-                    setValues(next)
-                  }}
-                >
-                  {step < 0 ? '↑' : '↓'}
-                </button>
-              ))}
-            </div>
-          ))}
-        </fieldset>
-      )}
+
       {q.type === 'pie' && (
-        <fieldset className="space-y-3">
-          <legend className="text-xs text-[#f4ede4]/75">Split 100% among the answers.</legend>
-          <PiePreview values={values} />
-          <div className="space-y-1.5">
+        <div className="grid gap-2.5">
+          <p className="hc-task">How did the picks split?</p>
+          <PieEditor values={values} onChange={setValues} />
+          <p className="m-0 text-center text-[11px] text-[#f4ede4]/55">Drag the lines.</p>
+          <div className="grid gap-1.5">
             {q.options.map((option, i) => (
-              <label key={option} className="flex items-center justify-between gap-2 text-xs">
-                <span className="flex items-center gap-2 truncate">
+              <label key={option} className="grid grid-cols-[1fr_4em] items-center gap-2 text-[13px]">
+                <span className="flex min-w-0 items-center gap-2">
                   <span
-                    className="inline-block h-2.5 w-2.5 shrink-0"
+                    className="inline-block h-3 w-3 shrink-0 border border-[#15122b]"
                     style={{ backgroundColor: SLICE_COLORS[i % SLICE_COLORS.length] }}
                   />
                   <span className="truncate">{option}</span>
                 </span>
                 <input
-                  className="hc-field w-20"
+                  className="hc-field w-full text-center tabular-nums"
                   aria-label={option + ' percent'}
                   type="number"
                   min="0"
@@ -187,24 +640,238 @@ function Room({ q, onGuess }: { q: Question; onGuess: (g: Guess) => void }) {
                 />
               </label>
             ))}
-            <p
-              className={`text-xs font-bold ${
-                values.reduce((a, b) => a + b, 0) === 100 ? 'text-[#34d399]' : 'text-[#ff4f8b]'
-              }`}
-            >
-              Total {values.reduce((a, b) => a + b, 0)}%
-            </p>
+            {values.reduce((a, b) => a + b, 0) !== 100 && (
+              <p className="m-0 text-right text-xs font-bold text-[#ff4f8b]">
+                Total {values.reduce((a, b) => a + b, 0)}% (must be 100%)
+              </p>
+            )}
           </div>
-        </fieldset>
+        </div>
       )}
-      <button disabled={roomPoints(q, values) === null} className="hc-btn hc-btn--cta">
-        Lock in
-      </button>
+
+      {q.type !== 'ranking' && q.type !== 'underdog' && (
+        <button type="submit" disabled={!ready} className="hc-btn hc-btn--primary">
+          Lock in
+        </button>
+      )}
     </form>
   )
 }
 
-/** Shows the 5 rooms as cards: finished ones with the crowd answer and points, the open one with its question. */
+/** Renders the post-guess reveal inside the active room panel with tap-to-skip timing. */
+function RoomReveal({
+  q,
+  guess,
+  pts,
+  seed,
+  isLast,
+  onNext,
+}: {
+  q: Question
+  guess: Guess
+  pts: number
+  seed: number
+  isLast: boolean
+  onNext: () => void
+}) {
+  const [landed, setLanded] = useState(false)
+
+  useEffect(() => {
+    const reduced =
+      typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const timer = setTimeout(() => setLanded(true), reduced ? 0 : 750)
+    return () => clearTimeout(timer)
+  }, [])
+
+  const crowdLine =
+    q.type === 'typical'
+      ? `Median: ${q.median} ${q.unit ?? ''}`.trim()
+      : q.options.map((o, i) => `${o} ${q.crowd[i]}%`).join(' · ')
+
+  return (
+    <div className="grid gap-3" onClick={() => setLanded(true)}>
+      <h2 className="hc-question">{q.text}</h2>
+
+      <div className="text-center">
+        <p className="m-0 text-[10px] font-bold tracking-[0.2em] text-[#f4ede4]/55 uppercase">Your points</p>
+        <div className="mt-1 flex items-baseline justify-center gap-2">
+          <span className={`hc-points${pts >= 15 ? ' hc-points--great' : pts === 0 ? ' hc-points--missed' : ''}`}>
+            +{pts}
+            <small className="text-lg text-[#f4ede4]/55"> /20</small>
+          </span>
+        </div>
+      </div>
+
+      {q.type === 'split' && (
+        <div className="grid gap-2">
+          <div className="flex items-baseline justify-between text-xs">
+            <span className="tracking-wider text-[#f4ede4]/70 uppercase">{q.options[0]}</span>
+            <span className="font-bold text-[#ff4f8b]">{q.crowd[0]}%</span>
+          </div>
+          <div className="hc-race-track">
+            <div className="hc-race-fill" style={{ width: `${q.crowd[0]}%` }} />
+            <div aria-hidden="true" className="hc-race-ghost" style={{ left: `${guess[0] ?? 50}%` }} />
+          </div>
+          <p className="m-0 text-xs text-[#f4ede4]/75">{crowdLine}</p>
+        </div>
+      )}
+
+      {q.type === 'ranking' && (
+        <div className="hc-rank-table">
+          <div className="hc-rank-row hc-rank-head">
+            <span />
+            <span>The party</span>
+            <span>You</span>
+            <span />
+          </div>
+          {q.crowd
+            .map((pct, i) => ({ opt: q.options[i]!, pct, idx: i }))
+            .sort((a, b) => b.pct - a.pct)
+            .map((row, pos) => {
+              const userIdx = guess[pos]!
+              const userPct = q.crowd[userIdx] ?? 0
+              const dist = Math.abs(userPct - row.pct) <= 2 ? 0 : null
+              const tied = q.crowd.filter((c) => Math.abs(c - row.pct) <= 2 && c !== row.pct).length > 0
+              const exact = userIdx === row.idx || dist === 0
+              const spotPts = exact ? 5 : Math.abs((guess.indexOf(row.idx) ?? 9) - pos) === 1 ? 3 : 0
+              return (
+                <div key={row.idx} className="hc-rank-row">
+                  <span className="font-[family-name:var(--font-logo)] text-[#ffb547]">{pos + 1}</span>
+                  <span className="flex min-w-0 justify-between gap-2">
+                    <span>{row.opt}</span>
+                    <span className="shrink-0 text-right text-[#ffb547]">
+                      {row.pct}%{tied ? <span className="hc-rank-tie">Tie</span> : null}
+                    </span>
+                  </span>
+                  <span className={`hc-rank-mine${exact ? ' font-bold text-[#ffb547]' : ' text-[#f4ede4]/75'}`}>
+                    {q.options[userIdx] ?? ''}
+                  </span>
+                  <span className={`text-right text-xs${spotPts > 0 ? ' font-bold text-[#ffb547]' : ' text-[#f4ede4]/45'}`}>
+                    {spotPts > 0 ? `+${spotPts}` : ''}
+                  </span>
+                </div>
+              )
+            })}
+        </div>
+      )}
+
+      {q.type === 'underdog' && (
+        <div className="grid gap-2 text-xs">
+          {q.options.map((opt, idx) => {
+            const picked = guess[0] === idx
+            const isMin = q.crowd[idx] === Math.min(...q.crowd)
+            const missed = picked && !isMin
+            return (
+              <div key={opt} className={`grid gap-1${missed ? ' opacity-45' : ''}`}>
+                <div className="flex justify-between">
+                  <span className={missed ? 'line-through text-[#f4ede4]/70' : isMin ? 'font-bold text-[#ff4f8b]' : ''}>
+                    {opt}
+                    {picked ? ' · your pick' : ''}
+                  </span>
+                  <span className={isMin ? 'font-bold text-[#ffb547]' : 'text-[#f4ede4]/70'}>{q.crowd[idx]}%</span>
+                </div>
+                <div className="hc-bar" style={{ height: 18 }}>
+                  <div
+                    className="hc-bar-fill"
+                    style={{
+                      width: `${q.crowd[idx] ?? 0}%`,
+                      backgroundColor: isMin ? '#ffb547' : '#8b7cff',
+                    }}
+                  />
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      {q.type === 'typical' && (
+        <div className="grid gap-2">
+          <p className="m-0 text-center text-[10px] font-bold tracking-[0.2em] text-[#f4ede4]/55 uppercase">
+            Median answer
+          </p>
+          <p className="hc-giant-num m-0">{q.median}</p>
+          <div className="hc-guess-line">
+            <span className="text-[10px] font-bold tracking-[0.16em] text-[#f4ede4]/55 uppercase">Your guess</span>
+            <span className="font-[family-name:var(--font-logo)] text-lg text-[#ffb547]">
+              {guess[0]} {q.unit ?? ''}
+            </span>
+          </div>
+        </div>
+      )}
+
+      {q.type === 'pie' && (
+        <div className="grid gap-2 text-xs">
+          <p className="m-0 text-[10px] font-bold tracking-[0.16em] text-[#f4ede4]/55 uppercase">The party</p>
+          <div className="hc-pie hc-pie--still">
+            {q.crowd.map((pct, i) => (
+              <div
+                key={i}
+                className="hc-pie-seg"
+                style={{ width: `${pct}%`, backgroundColor: SLICE_COLORS[i % SLICE_COLORS.length] }}
+              >
+                {pct >= 12 ? `${pct}%` : ''}
+              </div>
+            ))}
+          </div>
+          <p className="m-0 text-[10px] font-bold tracking-[0.16em] text-[#f4ede4]/55 uppercase">You</p>
+          <div className="hc-pie hc-pie--still">
+            {guess.map((pct, i) => (
+              <div
+                key={i}
+                className="hc-pie-seg"
+                style={{ width: `${pct}%`, backgroundColor: SLICE_COLORS[i % SLICE_COLORS.length] }}
+              >
+                {pct >= 12 ? `${pct}%` : ''}
+              </div>
+            ))}
+          </div>
+          <div className="grid gap-1 pt-1">
+            <div className="grid grid-cols-[1fr_5.5em_3.2em] text-[10px] font-bold tracking-[0.14em] text-[#f4ede4]/55 uppercase">
+              <span />
+              <span className="text-right">They said</span>
+              <span className="text-right">You</span>
+            </div>
+            {q.options.map((opt, idx) => (
+              <div key={opt} className="grid grid-cols-[1fr_5.5em_3.2em] items-center gap-1 text-xs">
+                <span className="flex min-w-0 items-center gap-2">
+                  <span
+                    className="inline-block h-2.5 w-2.5 shrink-0"
+                    style={{ backgroundColor: SLICE_COLORS[idx % SLICE_COLORS.length] }}
+                  />
+                  <span className="truncate">{opt}</span>
+                </span>
+                <span className="text-right text-[#ffb547] tabular-nums">{q.crowd[idx]}%</span>
+                <span className="text-right tabular-nums">{guess[idx]}%</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="flex items-center justify-between pt-1">
+        <span className="text-2xl">{roomMoon(pts)}</span>
+        {pts >= 20 ? (
+          <span className="hc-disco" aria-label="Dead on">
+            🪩
+          </span>
+        ) : (
+          <span className="text-base text-[#f4ede4]">{roomVerdict(pts, seed)}</span>
+        )}
+      </div>
+
+      {!landed && (
+        <p className="m-0 text-center text-[10px] tracking-[0.18em] text-[#f4ede4]/55 uppercase">Tap to skip</p>
+      )}
+
+      <button type="button" className="hc-btn hc-btn--primary" onClick={onNext}>
+        {isLast ? 'See result' : 'Next room'}
+      </button>
+    </div>
+  )
+}
+
+/** Shows the full-bleed Headcount party flow: front door, walkthrough, 5 rooms, and ruled scorecard notepad. */
 export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
   const key = runKey('headcount', puzzle.date, puzzle.date)
   const [moves, setMoves] = useState<Guess[]>(() => {
@@ -223,249 +890,233 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
   const [entered, setEntered] = useState(false)
   const [soundOn, setSoundOn] = useState(true)
   const [helpOpen, setHelpOpen] = useState(false)
+  const [showGuesses, setShowGuesses] = useState(false)
+  const [showPointsHow, setShowPointsHow] = useState(false)
   const [copiedFlash, setCopiedFlash] = useState(false)
   const [notice, setNotice] = useState('')
+  const [boardStats, setBoardStats] = useState<BoardSummary | null>(null)
+
+  useEffect(() => {
+    const player = getPlayer()
+    if (!player?.group) return
+    let active = true
+    fetch(boardUrl({ group: player.group, game: 'headcount', days: 14 }))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((body: { rows?: BoardRow[] } | null) => {
+        if (!active || !body?.rows) return
+        setBoardStats(summarizeBoard(body.rows, puzzle.date))
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [puzzle.date])
+
   const points = moves.map((g, i) => roomPoints(puzzle.questions[i]!, g)!)
   const total = points.reduce((a, b) => a + b, 0)
   const index = moves.length - (reveal ? 1 : 0)
   const q = puzzle.questions[index]
   const moonLine = points.map(roomMoon).join('')
-  const share = `Headcount #${puzzle.number} · ${total}/100\n${moonLine}`
+  const share = `Headcount 🏠 #${puzzle.number} · ${total}/100\n${moonLine}`
 
-  /** Describes what the crowd answered, shown once a room is locked in. */
-  const crowd = (question: Question) =>
-    question.type === 'typical'
-      ? 'Median: ' + question.median + ' ' + (question.unit ?? '')
-      : question.options.map((o, i) => o + ' ' + question.crowd[i] + '%').join(' · ')
+  const copyShare = async () => {
+    try {
+      await navigator.clipboard.writeText(share)
+      setCopiedFlash(true)
+      setNotice('Result copied.')
+      setTimeout(() => setCopiedFlash(false), 1800)
+    } catch {
+      setNotice(share)
+    }
+  }
 
-  if (moves.length === 0 && !reveal && !entered) {
+  if (helpOpen) {
     return (
       <div className="hc-board" data-testid="headcount-party">
-        <div className="hc-door-hero">
-          <div className="hc-title-top">
-            <button
-              type="button"
-              onClick={() => setHelpOpen(true)}
-              aria-label="How to play Headcount"
-              className="hc-top-pill"
-            >
-              ?
-            </button>
-            <button
-              type="button"
-              onClick={() => setSoundOn((s) => !s)}
-              aria-pressed={soundOn}
-              className="hc-top-pill"
-            >
-              SOUND: {soundOn ? 'ON' : 'OFF'}
-            </button>
-          </div>
+        <WalkthroughScreen
+          soundOn={soundOn}
+          onToggleSound={() => setSoundOn((s) => !s)}
+          onClose={() => setHelpOpen(false)}
+        />
+      </div>
+    )
+  }
 
-          <svg
-            viewBox="0 -26 240 246"
-            className="hc-door-svg"
-            shapeRendering="crispEdges"
-            role="img"
-            aria-label="Headcount party door"
-          >
-            {/* Awning extension above marquee */}
-            <rect x="0" y="-26" width="240" height="26" fill="#8b8378" />
-            {/* Brick walls left and right */}
-            <rect x="0" y="0" width="240" height="164" fill="#d9d2c5" />
-            <g fill="#c4bcad">
-              <rect x="0" y="16" width="44" height="3" />
-              <rect x="0" y="32" width="44" height="3" />
-              <rect x="0" y="48" width="44" height="3" />
-              <rect x="196" y="16" width="44" height="3" />
-              <rect x="196" y="32" width="44" height="3" />
-              <rect x="196" y="48" width="44" height="3" />
-            </g>
-            {/* Glowing side windows */}
-            <rect x="0" y="44" width="16" height="58" fill="#15122b" />
-            <rect x="0" y="48" width="12" height="50" fill="#ffb547" />
-            <rect x="224" y="44" width="16" height="58" fill="#15122b" />
-            <rect x="228" y="48" width="12" height="50" fill="#ff4f8b" />
-            {/* Awning top */}
-            <rect x="0" y="0" width="240" height="12" fill="#8b8378" />
-            {/* Wood door surround */}
-            <rect x="44" y="12" width="152" height="152" fill="#6b4428" />
-            <rect x="50" y="12" width="140" height="152" fill="#4f311b" />
-            {/* Warm sidelight panes */}
-            <g fill="#f0c878">
-              <rect x="54" y="28" width="14" height="24" />
-              <rect x="54" y="56" width="14" height="24" />
-              <rect x="54" y="84" width="14" height="24" />
-              <rect x="54" y="112" width="14" height="24" />
-              <rect x="172" y="28" width="14" height="24" />
-              <rect x="172" y="56" width="14" height="24" />
-              <rect x="172" y="84" width="14" height="24" />
-              <rect x="172" y="112" width="14" height="24" />
-            </g>
-            {/* Double doors */}
-            <rect x="74" y="28" width="44" height="134" fill="#15122b" stroke="#0c0a1a" strokeWidth="2" />
-            <rect x="122" y="28" width="44" height="134" fill="#15122b" stroke="#0c0a1a" strokeWidth="2" />
-            {/* Door panels & peepholes */}
-            <rect x="82" y="36" width="28" height="44" fill="#1e193d" />
-            <rect x="130" y="36" width="28" height="44" fill="#1e193d" />
-            <rect x="93" y="52" width="6" height="6" fill="#ffb547" />
-            <rect x="141" y="52" width="6" height="6" fill="#ffb547" />
-            {/* Brass handles */}
-            <rect x="111" y="88" width="4" height="18" fill="#ffb547" />
-            <rect x="125" y="88" width="4" height="18" fill="#ffb547" />
-            {/* Threshold */}
-            <rect x="70" y="160" width="100" height="4" fill="#ffb547" />
-            {/* Overhead marquee */}
-            <rect x="64" y="10" width="112" height="18" fill="#15122b" stroke="#ffb547" strokeWidth="2" />
-            <text
-              className="hc-door-title"
-              x="120"
-              y="22.5"
-              textAnchor="middle"
-              fill="#ffb547"
-              fontSize="10"
-              fontWeight="bold"
-              letterSpacing="2"
-            >
-              HEADCOUNT
-            </text>
-            {/* Hanging lanterns */}
-            <polygon points="34,42 48,58 34,74 20,58" fill="#ffb547" opacity="0.28" />
-            <rect x="30" y="48" width="8" height="14" fill="#1e193d" />
-            <rect x="32" y="51" width="4" height="8" fill="#ffe699" />
-            <polygon points="206,42 220,58 206,74 192,58" fill="#ffb547" opacity="0.28" />
-            <rect x="202" y="48" width="8" height="14" fill="#1e193d" />
-            <rect x="204" y="51" width="4" height="8" fill="#ffe699" />
-            {/* Potted plants + red Solo cups */}
-            <rect x="8" y="136" width="22" height="28" fill="#2c2648" />
-            <rect x="17" y="114" width="4" height="22" fill="#5c3a21" />
-            <rect x="10" y="98" width="18" height="16" fill="#2f9e59" />
-            <polygon points="10,124 18,124 16,136 12,136" fill="#e03131" />
-            <rect x="210" y="136" width="22" height="28" fill="#2c2648" />
-            <rect x="219" y="114" width="4" height="22" fill="#5c3a21" />
-            <rect x="212" y="98" width="18" height="16" fill="#2f9e59" />
-            <polygon points="222,124 230,124 228,136 224,136" fill="#e03131" />
-            {/* Delivery box */}
-            <rect x="164" y="152" width="14" height="12" fill="#8c5a2b" />
-            <line x1="171" y1="152" x2="171" y2="164" stroke="#5c3a21" strokeWidth="1.5" />
-            {/* Stone porch */}
-            <rect x="0" y="164" width="240" height="56" fill="#5b546b" />
-            <g stroke="#443e52" strokeWidth="1.5">
-              <line x1="0" y1="182" x2="240" y2="182" />
-              <line x1="0" y1="200" x2="240" y2="200" />
-              <line x1="60" y1="164" x2="40" y2="220" />
-              <line x1="120" y1="164" x2="120" y2="220" />
-              <line x1="180" y1="164" x2="200" y2="220" />
-            </g>
-          </svg>
+  // Start Door screen
+  if (moves.length === 0 && !reveal && !entered) {
+    const guestLabel =
+      boardStats && boardStats.guests > 0
+        ? `${boardStats.guests.toLocaleString('en-US')} ${boardStats.guests === 1 ? 'guest' : 'guests'} last night`
+        : puzzle.date
 
-          <div className="hc-door-box">
-            <p className="hc-door-meta">PARTY #{puzzle.number} · {puzzle.date}</p>
-            <button type="button" className="hc-come-in" onClick={() => setEntered(true)}>
-              <span className="hc-come-in__title">COME IN.</span>
-              <span className="hc-come-in__sub">
-                A nightly game. Walk through the party&apos;s five rooms and guess how the crowd answered.
-              </span>
-            </button>
+    return (
+      <div className="hc-board" data-testid="headcount-party">
+        <div className="hc-stage">
+          <DoorScene className="hc-scene-bg" />
+          <div className="hc-inner">
+            <div className="hc-topbar">
+              <div className="hc-top-actions">
+                <button
+                  type="button"
+                  onClick={() => setHelpOpen(true)}
+                  aria-label="How to play Headcount"
+                  className="hc-top-btn hc-top-btn--help"
+                >
+                  ?
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSoundOn((s) => !s)}
+                  aria-pressed={soundOn}
+                  className="hc-top-btn"
+                >
+                  SOUND: {soundOn ? 'ON' : 'OFF'}
+                </button>
+              </div>
+            </div>
+
+            <div className="hc-logo-stack">
+              <h1 className="hc-logo-sign">Headcount</h1>
+              <div className="hc-splash" aria-hidden="true">
+                <span className="hc-splash-text">Share = hint!</span>
+              </div>
+            </div>
+
+            <div className="hc-art-gap" />
+
+            <div className="hc-panel">
+              <p className="hc-label">
+                Party #{puzzle.number} · {guestLabel}
+              </p>
+              {boardStats?.winner && (
+                <p className="hc-winner-line">
+                  ♛ Last week&apos;s winner: {boardStats.winner.name} · headcount{' '}
+                  {boardStats.winner.score.toLocaleString('en-US')}
+                </p>
+              )}
+              <button
+                type="button"
+                className="hc-btn hc-btn--primary hc-btn--two"
+                onClick={() => {
+                  playTone(soundOn, [440, 554, 659], 0.09)
+                  setEntered(true)
+                }}
+              >
+                <span>COME IN.</span>
+                <span className="hc-btn-sub">
+                  A nightly game. Walk through the party&apos;s five rooms and guess how the crowd answered.
+                </span>
+              </button>
+            </div>
+
+            <footer className="hc-footer">
+              <button type="button" className="hc-link-btn" onClick={() => setHelpOpen(true)}>
+                How to play
+              </button>
+              <Link href="/games/headcount/archive" className="hc-link-btn">
+                Archive
+              </Link>
+            </footer>
           </div>
         </div>
 
         <section className="hc-what" aria-labelledby="hc-what-title">
           <h2 id="hc-what-title" className="hc-what__title">
-            WHAT IS HEADCOUNT?
+            What is Headcount?
           </h2>
           <p>
-            Headcount is a free party game you play once a night. Tonight you walk through the party&apos;s five rooms,
-            the Kitchen, the Living Room, the Backyard, the Basement and the Rooftop, and guess how the crowd answered.
+            Headcount is a free nightly party game. Tonight you walk through the party&apos;s five rooms, the Kitchen,
+            the Living Room, the Backyard, the Basement and the Rooftop, and guess how the crowd answered.
           </p>
           <p>
             Nothing is right or wrong. The closer your guess, the more points: each room is worth 20, and a perfect
             night is 100.
           </p>
+          <ul className="hc-what-links">
+            <li>
+              <button type="button" onClick={() => setHelpOpen(true)}>
+                How to play
+              </button>
+              <span>each room&apos;s rules, with a practice example</span>
+            </li>
+            <li>
+              <Link href="/games/headcount/archive">Archive</Link>
+              <span>every past night on your shelf</span>
+            </li>
+          </ul>
         </section>
-
-        {helpOpen && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-            onClick={() => setHelpOpen(false)}
-          >
-            <div
-              role="dialog"
-              aria-modal="true"
-              aria-label="How to Play Headcount"
-              className="hc-card max-h-[85vh] w-full max-w-md overflow-y-auto"
-              style={{ background: '#15122b', borderColor: '#f4ede4' }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between">
-                <h2 className="hc-logo">How to Play</h2>
-                <button type="button" onClick={() => setHelpOpen(false)} aria-label="Close help" className="hc-btn-help">
-                  ✕
-                </button>
-              </div>
-              <p className="text-xs text-[#f4ede4]/85">
-                Walk through all 5 rooms and predict how the crowd voted. Each room scores up to 20 points (100 max).
-              </p>
-              <ul className="list-disc space-y-1 pl-5 text-xs text-[#f4ede4]/75">
-                <li>Kitchen (Split): slide the percentage split between two options.</li>
-                <li>Living Room (Ranking): order options from most picked to least picked.</li>
-                <li>Backyard (Underdog): pick the least-chosen option.</li>
-                <li>Basement (Typical): estimate the crowd median.</li>
-                <li>Rooftop (Pie): split 100% across all options.</li>
-              </ul>
-            </div>
-          </div>
-        )}
       </div>
     )
   }
 
-  return (
-    <div className="hc-board" data-testid="headcount-party">
-      <div className="hc-topbar">
-        <span className="hc-logo">Party #{puzzle.number}</span>
-        <span className="hc-moons" aria-hidden="true">
-          {rooms.map((_, i) => (i < points.length ? roomMoon(points[i]!) : '·')).join(' ')}
-        </span>
-        <div className="flex items-center gap-2">
-          <span className="hc-total" data-testid="headcount-total">
-            {total}/100
-          </span>
-          <button
-            type="button"
-            onClick={() => setHelpOpen(true)}
-            aria-label="How to play Headcount"
-            className="hc-btn-help"
-          >
-            ?
-          </button>
-        </div>
-      </div>
-
-      {rooms.map((room, i) => {
-        const question = puzzle.questions[i]!
-        const active = i === index && !!q
-        const locked = i < moves.length
-        return (
-          <section
-            key={room}
-            aria-label={room}
-            className={`hc-card${active ? ' hc-card--active' : locked ? ' hc-card--locked' : ' hc-card--dim'}`}
-          >
-            <div className="flex items-baseline justify-between gap-2">
-              <p className="hc-label">{room}</p>
-              {locked && (
-                <strong className="text-[#ffb547] tabular-nums">
-                  {roomMoon(points[i]!)} {points[i]}/20
-                </strong>
-              )}
+  // Active Room screen
+  if (q) {
+    const activePts = points[index]
+    return (
+      <div className="hc-board" data-testid="headcount-party">
+        <div className="hc-stage">
+          <RoomScene room={index} className="hc-scene-bg" />
+          <div className="hc-inner">
+            <div className="hc-topbar">
+              <div className="hc-over">
+                <span>
+                  {index + 1}/5 · {rooms[index]}
+                </span>
+                <span className="hc-windows" aria-hidden="true">
+                  {rooms.map((_, i) => {
+                    const cls =
+                      i < moves.length && points[i] !== undefined
+                        ? ` hc-window--${windowBand(points[i]!)}`
+                        : i === index
+                          ? ' hc-window--here'
+                          : ''
+                    return <span key={i} className={`hc-window${cls}`} />
+                  })}
+                </span>
+                <span data-testid="headcount-total" className="sr-only">
+                  {total}/100
+                </span>
+              </div>
+              <div className="hc-top-actions">
+                <button
+                  type="button"
+                  onClick={() => setHelpOpen(true)}
+                  aria-label="How to play Headcount"
+                  className="hc-top-btn hc-top-btn--help"
+                >
+                  ?
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSoundOn((s) => !s)}
+                  aria-pressed={soundOn}
+                  className="hc-top-btn"
+                >
+                  SOUND: {soundOn ? 'ON' : 'OFF'}
+                </button>
+              </div>
             </div>
-            {active && !reveal ? (
-              <div className="mt-1">
+
+            <div className="hc-art-gap hc-art-gap--small" />
+
+            <section
+              aria-label={rooms[index]}
+              className={`hc-panel${reveal ? ' hc-panel--reveal' : ''}${reveal && activePts === 20 ? ' hc-panel--perfect' : ''}`}
+            >
+              {!reveal ? (
                 <Room
                   key={index}
-                  q={question}
+                  q={q}
+                  roomIndex={index}
+                  partyNumber={puzzle.number}
+                  soundOn={soundOn}
                   onGuess={(guess) => {
                     const next = [...moves, guess]
+                    const pts = roomPoints(q, guess)!
+                    if (pts >= 20) playTone(soundOn, [523, 659, 784, 1047, 1319], 0.14)
+                    else if (pts >= 15) playTone(soundOn, [523, 659, 784, 1047], 0.11)
+                    else if (pts >= 8) playTone(soundOn, [523, 659, 784], 0.09)
+                    else playTone(soundOn, [440, 220], 0.15)
                     try {
                       localStorage.setItem(key, JSON.stringify(next))
                     } catch {
@@ -473,133 +1124,199 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
                     }
                     setMoves(next)
                     setReveal(true)
-                    if (next.length === 5)
-                      logResult('headcount', total + roomPoints(question, guess)!, 5, puzzle.date, {
+                    if (next.length === 5) {
+                      logResult('headcount', total + pts, 5, puzzle.date, {
                         moves: next,
                         sourceDate: puzzle.date,
                       })
+                    }
                   }}
                 />
-              </div>
-            ) : locked ? (
-              <div className="space-y-2">
-                <h2 className="font-bold text-[#f4ede4]">{question.text}</h2>
-                <p className="text-xs text-[#f4ede4]/75">{crowd(question)}</p>
-                {question.type !== 'typical' && (
-                  <div className="space-y-1.5">
-                    {question.options.map((opt, idx) => (
-                      <div key={opt} className="flex items-center gap-2 text-xs">
-                        <span className="w-28 truncate text-[#f4ede4]/85">{opt}</span>
-                        <div className="hc-bar flex-1">
-                          <div
-                            className="hc-bar-fill"
-                            style={{
-                              width: `${question.crowd[idx] ?? 0}%`,
-                              backgroundColor: SLICE_COLORS[idx % SLICE_COLORS.length],
-                            }}
-                          />
+              ) : (
+                <RoomReveal
+                  q={q}
+                  guess={moves[index]!}
+                  pts={activePts!}
+                  seed={puzzle.number * 5 + index}
+                  isLast={index === 4}
+                  onNext={() => {
+                    playTone(soundOn, [880], 0.05)
+                    setReveal(false)
+                  }}
+                />
+              )}
+            </section>
+
+            {rooms.map((room, i) =>
+              i > index ? (
+                <section key={room} aria-label={room} className="sr-only">
+                  Opens after the room before it.
+                </section>
+              ) : null,
+            )}
+
+            {notice && (
+              <p role="status" className="m-0 text-center text-xs text-[#ffb547]">
+                {notice}
+              </p>
+            )}
+
+            <footer className="hc-footer">
+              <button type="button" className="hc-link-btn" onClick={() => setHelpOpen(true)}>
+                How to play
+              </button>
+              <Link href="/games/headcount/archive" className="hc-link-btn">
+                Archive
+              </Link>
+            </footer>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  // Final Scorecard screen
+  return (
+    <div className="hc-board" data-testid="headcount-party">
+      <div className="hc-stage">
+        <ExteriorScene className="hc-scene-bg" />
+        <div className="hc-inner">
+          <div className="hc-topbar">
+            <div className="hc-over">
+              <span>
+                PARTY #{puzzle.number} · {puzzle.date}
+              </span>
+              <span data-testid="headcount-total" className="sr-only">
+                {total}/100
+              </span>
+            </div>
+            <div className="hc-top-actions">
+              <button
+                type="button"
+                onClick={() => setHelpOpen(true)}
+                aria-label="How to play Headcount"
+                className="hc-top-btn hc-top-btn--help"
+              >
+                ?
+              </button>
+              <button
+                type="button"
+                onClick={() => setSoundOn((s) => !s)}
+                aria-pressed={soundOn}
+                className="hc-top-btn"
+              >
+                SOUND: {soundOn ? 'ON' : 'OFF'}
+              </button>
+            </div>
+          </div>
+
+          <div className="hc-panel">
+            <div className="hc-paper-sheet">
+              <span className="hc-paper-tape" aria-hidden="true" />
+              <div className="hc-paper-list">
+                <div className="hc-doors-stamp">PARTY #{puzzle.number}</div>
+                <div className="hc-paper-title">Your night</div>
+                <div className="hc-score-big">
+                  {total}
+                  <small>/100</small>
+                </div>
+
+                <div className="hc-result-rows">
+                  {rooms.map((room, i) => (
+                    <div key={room} className="hc-result-row">
+                      <div className="hc-result-topic">
+                        <strong className="uppercase">{room}</strong>{' '}
+                        <span className="text-[11px] text-[#1e1a2e]/65">· {puzzle.questions[i]!.text}</span>
+                      </div>
+                      <span className="text-base leading-none">{roomMoon(points[i]!)}</span>
+                      <span className="hc-result-pts">{points[i]}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="hc-sheet-links">
+                  <button
+                    type="button"
+                    className="hc-points-link"
+                    aria-expanded={showGuesses}
+                    onClick={() => setShowGuesses((b) => !b)}
+                  >
+                    {showGuesses ? 'Hide guesses ⌄' : 'My guesses ›'}
+                  </button>
+                  <button
+                    type="button"
+                    className="hc-points-link"
+                    aria-expanded={showPointsHow}
+                    onClick={() => setShowPointsHow((b) => !b)}
+                  >
+                    {showPointsHow ? 'Hide rules ⌄' : 'How points work ›'}
+                  </button>
+                </div>
+
+                {showGuesses && (
+                  <div className="mt-3 grid gap-2 border-t border-[#1e1a2e]/20 pt-2 text-xs">
+                    {rooms.map((room, i) => {
+                      const question = puzzle.questions[i]!
+                      const summary =
+                        question.type === 'typical'
+                          ? `Median ${question.median} ${question.unit ?? ''} · You ${moves[i]![0]}`
+                          : question.options.map((o, idx) => `${o} ${question.crowd[idx]}%`).join(' · ')
+                      return (
+                        <div key={room}>
+                          <p className="m-0 text-[11px] font-bold tracking-wider text-[#c2185b] uppercase">{room}</p>
+                          <p className="m-0 text-[#1e1a2e]/80">{summary}</p>
                         </div>
-                        <span className="w-9 text-right text-[#f4ede4]/80 tabular-nums">{question.crowd[idx]}%</span>
+                      )
+                    })}
+                  </div>
+                )}
+
+                {showPointsHow && (
+                  <div className="mt-3 grid gap-2 border-t border-[#1e1a2e]/20 pt-2 text-xs">
+                    <p className="m-0 text-[#1e1a2e]/85">
+                      Every room is worth up to 20 points. The closer you are to the crowd, the more you get.
+                    </p>
+                    {rooms.map((room, i) => (
+                      <div key={room}>
+                        <p className="m-0 text-[11px] font-bold tracking-wider text-[#c2185b] uppercase">{room}</p>
+                        <p className="m-0 text-[#1e1a2e]/80">{ROOM_RULES[puzzle.questions[i]!.type]}</p>
                       </div>
                     ))}
                   </div>
                 )}
-                {active && reveal && (
-                  <button type="button" className="hc-btn hc-btn--cta mt-2" onClick={() => setReveal(false)}>
-                    {index === 4 ? 'See result' : 'Next room'}
-                  </button>
-                )}
               </div>
-            ) : (
-              <p className="text-xs text-[#f4ede4]/60">Opens after the room before it.</p>
-            )}
-          </section>
-        )
-      })}
+            </div>
 
-      {!q && (
-        <div className="hc-card hc-card--locked text-center">
-          <p className="hc-label">Party #{puzzle.number}</p>
-          <p className="hc-total text-3xl text-[#ffb547]">{total}/100</p>
-          <button
-            type="button"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(share)
-                setCopiedFlash(true)
-                setNotice('Result copied.')
-                setTimeout(() => setCopiedFlash(false), 1200)
-              } catch {
-                setNotice(share)
-              }
-            }}
-            className={`hc-share-box${copiedFlash ? ' hc-share-box--copied' : ''}`}
-          >
-            <p className="text-2xl">{moonLine}</p>
-            <p className="mt-1 text-[11px] font-bold text-[#ffb547]">
-              {copiedFlash ? 'Copied!' : 'Tap to copy results'}
-            </p>
-          </button>
-          <p className="text-xs text-[#f4ede4]/70">
-            <SavedNote />
-          </p>
-          <div>
             <button
               type="button"
-              className="hc-btn hc-btn--cta"
+              onClick={copyShare}
               data-hotkey="s"
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(share)
-                  setNotice('Result copied.')
-                } catch {
-                  setNotice(share)
-                }
-              }}
+              className="hc-btn hc-btn--primary hc-btn--two"
             >
-              Copy result
+              <span>{copiedFlash ? 'Copied. Paste it in a chat.' : 'Copy results'}</span>
+              <span className="hc-btn-sub text-base">{moonLine}</span>
             </button>
-          </div>
-        </div>
-      )}
 
-      <p role="status" className="text-xs text-[#ffb547]">
-        {notice}
-      </p>
-
-      {helpOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-          onClick={() => setHelpOpen(false)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="How to Play Headcount"
-            className="hc-card hc-card--locked max-h-[85vh] w-full max-w-md overflow-y-auto bg-[#15122b]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between">
-              <h2 className="hc-logo" style={{ fontSize: '0.95rem' }}>
-                How to Play Headcount
-              </h2>
-              <button
-                type="button"
-                onClick={() => setHelpOpen(false)}
-                aria-label="Close help"
-                className="hc-btn-help"
-              >
-                ✕
-              </button>
-            </div>
-            <p className="text-xs">Move through 5 party rooms and predict how the crowd answered each question.</p>
-            <ul className="list-disc space-y-1 pl-5 text-xs text-[#f4ede4]/80">
-              <li>Each room is worth up to 20 points (100 points total).</li>
-              <li>Lock in your estimate to reveal the real crowd breakdown and moon rating (🌑 to 🌕).</li>
-            </ul>
+            <p className="m-0 text-center text-xs text-[#f4ede4]/65">
+              <SavedNote />
+            </p>
+            {notice && (
+              <p role="status" className="m-0 text-center text-xs text-[#ffb547]">
+                {notice}
+              </p>
+            )}
           </div>
+
+          <footer className="hc-footer">
+            <button type="button" className="hc-link-btn" onClick={() => setHelpOpen(true)}>
+              How to play
+            </button>
+            <Link href="/games/headcount/archive" className="hc-link-btn">
+              Archive
+            </Link>
+          </footer>
         </div>
-      )}
+      </div>
     </div>
   )
 }
