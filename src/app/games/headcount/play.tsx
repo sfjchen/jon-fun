@@ -442,12 +442,17 @@ function Room({
   partyNumber,
   soundOn,
   onGuess,
+  loadDraft,
+  onDraft,
 }: {
   q: Question
   roomIndex: number
   partyNumber: number
   soundOn: boolean
   onGuess: (g: Guess) => void
+  // Restore and keep the room's unsent answer across help opening and closing, which unmounts the room.
+  loadDraft: () => number[] | undefined
+  onDraft: (values: number[]) => void
 }) {
   const equalSplit =
     q.type === 'pie'
@@ -459,14 +464,17 @@ function Room({
       : []
 
   const [values, setValues] = useState<number[]>(
-    q.type === 'ranking'
+    () =>
+      loadDraft() ??
+    (q.type === 'ranking'
       ? []
       : q.type === 'pie'
         ? equalSplit
         : q.type === 'split'
           ? [50]
-          : [],
+          : []),
   )
+  useEffect(() => onDraft(values), [onDraft, values])
 
   const update = (i: number, x: number) =>
     setValues((prev) => {
@@ -873,6 +881,7 @@ function RoomReveal({
 
 /** Shows the full-bleed Headcount party flow: front door, walkthrough, 5 rooms, and ruled scorecard notepad. */
 export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
+  const drafts = useRef<Record<number, number[]>>({})
   const key = runKey('headcount', puzzle.date, puzzle.date)
   const [moves, setMoves] = useState<Guess[]>(() => {
     try {
@@ -1110,6 +1119,10 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
                   roomIndex={index}
                   partyNumber={puzzle.number}
                   soundOn={soundOn}
+                  loadDraft={() => drafts.current[index]}
+                  onDraft={(values) => {
+                    drafts.current[index] = values
+                  }}
                   onGuess={(guess) => {
                     const next = [...moves, guess]
                     const pts = roomPoints(q, guess)!
