@@ -1,8 +1,9 @@
 'use client'
 
 /**
- * Interactive SVG world map for Travle: renders start, target, avoided, connected/disconnected guessed countries,
- * progressive hint outlines, hidden-guess toggles, pan/zoom controls, and hover tooltips matching travle.earth.
+ * Interactive SVG world map for Travle: projects equirectangular country paths into a route-centered
+ * Lambert azimuthal equal-area projection with a curved lat/lon graticule, full-world pan/zoom bounds
+ * computed from the projected shapes, progressive hint outlines, hidden-guess toggles, and hover tooltips.
  */
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
@@ -16,8 +17,10 @@ type CountryShape = {
 
 type ViewBox = { x: number; y: number; w: number; h: number }
 
-const WORLD_BOX: ViewBox = { x: 0, y: 20, w: 720, h: 320 }
-const MIN_FIT_W = 90
+const MAP_ASPECT = 1.45
+const PROJ_R = 200
+const MIN_FIT_W = 55
+const ANTIPODE_JUMP = PROJ_R * 1.35
 
 const COLOR_START = '#d3869b'
 const COLOR_TARGET = '#7daea3'
@@ -39,21 +42,113 @@ function loadShapes(): Promise<Record<string, CountryShape>> {
   })
 }
 
-/** Clamps a 2:1 viewBox inside the 720x360 world bounds. */
-function clampBox(box: ViewBox): ViewBox {
-  const w = Math.max(24, Math.min(720, box.w))
-  const h = w / 2
-  const x = Math.max(0, Math.min(720 - w, box.x))
-  const y = Math.max(0, Math.min(360 - h, box.y))
+/** Projects (lon, lat) in degrees to Lambert azimuthal equal-area coordinates around (lon0, lat0). */
+function projectPoint(lon: number, lat: number, lon0: number, lat0: number): [number, number] {
+  const rad = Math.PI / 180
+  const lam = lon * rad
+  const phi = lat * rad
+  const lam0 = lon0 * rad
+  const phi0 = lat0 * rad
+  const dLam = lam - lam0
+  const cosPhi = Math.cos(phi)
+  const sinPhi = Math.sin(phi)
+  const cosPhi0 = Math.cos(phi0)
+  const sinPhi0 = Math.sin(phi0)
+  const denom = Math.max(0.02, 1 + sinPhi0 * sinPhi + cosPhi0 * cosPhi * Math.cos(dLam))
+  const k = Math.sqrt(2 / denom)
+  const x = PROJ_R * k * cosPhi * Math.sin(dLam)
+  const y = -PROJ_R * k * (cosPhi0 * sinPhi - sinPhi0 * cosPhi * Math.cos(dLam))
+  return [x, y]
+}
+
+/** Re-projects an equirectangular 720x360 SVG path into the route-centered curved projection. */
+function projectPath(d: string, lon0: number, lat0: number): CountryShape {
+  const tokens = d.match(/[MLZ]|-?\d+(?:\.\d+)?/g)
+  if (!tokens) return { d: '', b: [0, 0, 0, 0] }
+  const out: string[] = []
+  let minX = Infinity
+  let minY = Infinity
+  let maxX = -Infinity
+  let maxY = -Infinity
+  let prevX = 0
+  let prevY = 0
+  let cmd = 'M'
+  let i = 0
+  while (i < tokens.length) {
+    const tok = tokens[i]!
+    if (tok === 'M' || tok === 'L') {
+      cmd = tok
+      i += 1
+      continue
+    }
+    if (tok === 'Z') {
+      out.push('Z')
+      i += 1
+      continue
+    }
+    const ex = Number(tok)
+    const ey = Number(tokens[i + 1])
+    i += 2
+    if (!Number.isFinite(ex) || !Number.isFinite(ey)) continue
+    const lon = ex / 2 - 180
+    const lat = 90 - ey / 2
+    const [px, py] = projectPoint(lon, lat, lon0, lat0)
+    if (px < minX) minX = px
+    if (py < minY) minY = py
+    if (px > maxX) maxX = px
+    if (py > maxY) maxY = py
+    const jump = cmd === 'L' && Math.hypot(px - prevX, py - prevY) > ANTIPODE_JUMP
+    out.push(`${jump ? 'M' : cmd}${px.toFixed(1)},${py.toFixed(1)}`)
+    prevX = px
+    prevY = py
+    cmd = 'L'
+  }
+  if (!Number.isFinite(minX)) return { d: '', b: [0, 0, 0, 0] }
+  return { d: out.join(''), b: [minX, minY, maxX, maxY] }
+}
+
+/** Builds a curved lat/lon graticule path in the same projection. */
+function buildGraticule(lon0: number, lat0: number): string {
+  const parts: string[] = []
+  const addLine = (pts: ReadonlyArray<[number, number]>) => {
+    let prevX = 0
+    let prevY = 0
+    pts.forEach(([lon, lat], idx) => {
+      const [px, py] = projectPoint(lon, lat, lon0, lat0)
+      const jump = idx > 0 && Math.hypot(px - prevX, py - prevY) > ANTIPODE_JUMP
+      parts.push(`${idx === 0 || jump ? 'M' : 'L'}${px.toFixed(1)},${py.toFixed(1)}`)
+      prevX = px
+      prevY = py
+    })
+  }
+  for (let lon = -180; lon < 180; lon += 15) {
+    const pts: [number, number][] = []
+    for (let lat = -75; lat <= 75; lat += 5) pts.push([lon, lat])
+    addLine(pts)
+  }
+  for (let lat = -75; lat <= 75; lat += 15) {
+    const pts: [number, number][] = []
+    for (let lon = -180; lon <= 180; lon += 5) pts.push([lon, lat])
+    addLine(pts)
+  }
+  return parts.join('')
+}
+
+/** Clamps a 1.45:1 viewBox inside the full projected world bounds. */
+function clampBox(box: ViewBox, world: ViewBox): ViewBox {
+  const w = Math.max(20, Math.min(world.w, box.w))
+  const h = w / MAP_ASPECT
+  const x = Math.max(world.x, Math.min(world.x + world.w - w, box.x))
+  const y = Math.max(world.y, Math.min(world.y + world.h - h, box.y))
   return { x, y, w, h }
 }
 
-/** Computes a padded 2:1 viewBox covering the given country codes. */
-function computeFitBox(shapes: Record<string, CountryShape>, codes: readonly string[]): ViewBox {
-  let minX = 720
-  let minY = 360
-  let maxX = 0
-  let maxY = 0
+/** Computes a padded 1.45:1 viewBox covering the given country codes. */
+function computeFitBox(shapes: Record<string, CountryShape>, codes: readonly string[], world: ViewBox): ViewBox {
+  let minX = Infinity
+  let minY = Infinity
+  let maxX = -Infinity
+  let maxY = -Infinity
   let found = false
   for (const code of codes) {
     const shape = shapes[code]
@@ -65,15 +160,13 @@ function computeFitBox(shapes: Record<string, CountryShape>, codes: readonly str
     if (x1 > maxX) maxX = x1
     if (y1 > maxY) maxY = y1
   }
-  if (!found) return WORLD_BOX
+  if (!found) return world
   const spanW = maxX - minX
   const spanH = maxY - minY
-  if (spanW > 360) return WORLD_BOX
-  const w = Math.max(MIN_FIT_W, spanW * 1.45, spanH * 2 * 1.45)
-  const h = w / 2
+  const w = Math.max(MIN_FIT_W, spanW * 1.55, spanH * MAP_ASPECT * 1.55)
   const cx = (minX + maxX) / 2
   const cy = (minY + maxY) / 2
-  return clampBox({ x: cx - w / 2, y: cy - h / 2, w, h })
+  return clampBox({ x: cx - w / 2, y: cy - w / (2 * MAP_ASPECT), w, h: w / MAP_ASPECT }, world)
 }
 
 /** Renders the interactive Travle route map. */
@@ -98,7 +191,7 @@ export default function TravleMap({
   hintsUsed: number
   finished: boolean
 }) {
-  const [shapes, setShapes] = useState<Record<string, CountryShape> | null>(null)
+  const [rawShapes, setRawShapes] = useState<Record<string, CountryShape> | null>(null)
   const [failed, setFailed] = useState(false)
   const [manualBox, setManualBox] = useState<{ key: string; box: ViewBox } | null>(null)
   const [hovered, setHovered] = useState<string | null>(null)
@@ -110,7 +203,7 @@ export default function TravleMap({
     let active = true
     loadShapes()
       .then((data) => {
-        if (active) setShapes(data)
+        if (active) setRawShapes(data)
       })
       .catch(() => {
         if (active) setFailed(true)
@@ -120,16 +213,53 @@ export default function TravleMap({
     }
   }, [])
 
+  const { shapes, worldBox, graticule } = useMemo(() => {
+    if (!rawShapes) return { shapes: null, worldBox: { x: -400, y: -276, w: 800, h: 552 }, graticule: '' }
+    const sBox = rawShapes[start]?.b
+    const tBox = rawShapes[target]?.b
+    const refBoxes = [sBox, tBox].filter((b): b is [number, number, number, number] => Boolean(b))
+    const cx = refBoxes.length ? refBoxes.reduce((sum, b) => sum + (b[0] + b[2]) / 2, 0) / refBoxes.length : 360
+    const cy = refBoxes.length ? refBoxes.reduce((sum, b) => sum + (b[1] + b[3]) / 2, 0) / refBoxes.length : 180
+    const lon0 = cx / 2 - 180
+    const lat0 = Math.max(-70, Math.min(70, 90 - cy / 2))
+
+    const projected: Record<string, CountryShape> = {}
+    let minX = Infinity
+    let minY = Infinity
+    let maxX = -Infinity
+    let maxY = -Infinity
+    for (const [code, raw] of Object.entries(rawShapes)) {
+      const p = projectPath(raw.d, lon0, lat0)
+      projected[code] = p
+      if (p.b[0] < minX) minX = p.b[0]
+      if (p.b[1] < minY) minY = p.b[1]
+      if (p.b[2] > maxX) maxX = p.b[2]
+      if (p.b[3] > maxY) maxY = p.b[3]
+    }
+    const pad = 24
+    const spanW = maxX - minX + pad * 2
+    const spanH = maxY - minY + pad * 2
+    const w = Math.max(spanW, spanH * MAP_ASPECT)
+    const h = w / MAP_ASPECT
+    const wcx = (minX + maxX) / 2
+    const wcy = (minY + maxY) / 2
+    return {
+      shapes: projected,
+      worldBox: { x: wcx - w / 2, y: wcy - h / 2, w, h },
+      graticule: buildGraticule(lon0, lat0),
+    }
+  }, [rawShapes, start, target])
+
   const attemptMap = useMemo(() => new Map(attempts.map((a) => [a.code, a])), [attempts])
   const avoidSet = useMemo(() => new Set(avoid ?? []), [avoid])
 
   const fitKey = `${start}|${target}|${attempts.length}|${hintCode ?? ''}`
   const fitBox = useMemo(() => {
-    if (!shapes) return WORLD_BOX
+    if (!shapes) return worldBox
     const codes = [start, target, ...(avoid ?? []), ...attempts.map((a) => a.code)]
     if (hintCode) codes.push(hintCode)
-    return computeFitBox(shapes, codes)
-  }, [shapes, start, target, avoid, attempts, hintCode])
+    return computeFitBox(shapes, codes, worldBox)
+  }, [shapes, worldBox, start, target, avoid, attempts, hintCode])
 
   const viewBox = manualBox && manualBox.key === fitKey ? manualBox.box : fitBox
 
@@ -143,13 +273,13 @@ export default function TravleMap({
 
   /** Zooms the SVG viewBox around its current center. */
   function zoomBy(factor: number) {
-    const nextW = Math.max(24, Math.min(720, viewBox.w * factor))
-    const nextH = nextW / 2
+    const nextW = Math.max(20, Math.min(worldBox.w, viewBox.w * factor))
+    const nextH = nextW / MAP_ASPECT
     const cx = viewBox.x + viewBox.w / 2
     const cy = viewBox.y + viewBox.h / 2
     setManualBox({
       key: fitKey,
-      box: clampBox({ x: cx - nextW / 2, y: cy - nextH / 2, w: nextW, h: nextH }),
+      box: clampBox({ x: cx - nextW / 2, y: cy - nextH / 2, w: nextW, h: nextH }, worldBox),
     })
   }
 
@@ -171,7 +301,7 @@ export default function TravleMap({
     const dy = ((e.clientY - drag.y) / rect.height) * drag.box.h
     setManualBox({
       key: fitKey,
-      box: clampBox({ ...drag.box, x: drag.box.x - dx, y: drag.box.y - dy }),
+      box: clampBox({ ...drag.box, x: drag.box.x - dx, y: drag.box.y - dy }, worldBox),
     })
   }
 
@@ -222,15 +352,15 @@ export default function TravleMap({
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
         >
-          {/* Subtle map graticule grid lines */}
-          <g stroke="rgba(255, 255, 255, 0.08)" strokeWidth={Math.max(0.4, viewBox.w / 700)} vectorEffect="non-scaling-stroke" pointerEvents="none">
-            {[0.15, 0.35, 0.55, 0.75, 0.9].map((f) => (
-              <line key={`v-${f}`} x1={viewBox.x + viewBox.w * f} y1={viewBox.y} x2={viewBox.x + viewBox.w * f} y2={viewBox.y + viewBox.h} />
-            ))}
-            {[0.2, 0.45, 0.7, 0.9].map((f) => (
-              <line key={`h-${f}`} x1={viewBox.x} y1={viewBox.y + viewBox.h * f} x2={viewBox.x + viewBox.w} y2={viewBox.y + viewBox.h * f} />
-            ))}
-          </g>
+          {/* Curved lat/lon graticule */}
+          <path
+            d={graticule}
+            fill="none"
+            stroke="rgba(255, 255, 255, 0.08)"
+            strokeWidth={Math.max(0.4, viewBox.w / 700)}
+            vectorEffect="non-scaling-stroke"
+            pointerEvents="none"
+          />
           {entries.map(([code, shape]) => {
             if (!outlineCodes.has(code)) return null
             const isHintTarget = code === hintCode
@@ -305,9 +435,6 @@ export default function TravleMap({
 
         <div className="pointer-events-none absolute bottom-2 left-2.5 flex items-center gap-2 select-none">
           <span className="text-lg font-bold tracking-tight opacity-25">travle</span>
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#7daea3] text-[11px] text-[#7daea3]">
-            ⚡
-          </span>
         </div>
 
         {hovered && (

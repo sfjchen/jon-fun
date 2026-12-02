@@ -5,8 +5,12 @@
 
 .maptap-board {
   font-family: 'Quicksand', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  background: transparent;
-  padding: 0;
+  background: #000011;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: calc(100dvh - 110px);
+  padding: 0 0 16px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -15,7 +19,7 @@
 }
 
 .maptap-board .maptap-globe {
-  height: max(500px, 70dvh);
+  height: max(520px, 74dvh);
 }
 
 .maptap-board .maptap-welcome {

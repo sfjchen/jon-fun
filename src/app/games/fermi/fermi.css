@@ -65,7 +65,8 @@
 @media (min-width: 641px) {
   .fermi-square {
     min-height: 512px;
-    padding: 64px 44px 32px;
+    padding: 52px 44px 28px;
+    justify-content: space-between;
   }
 
   .fermi-square--summary {
@@ -125,7 +126,7 @@
 /* Handwritten hero word & headline */
 .fermi-hero-word {
   font-family: 'Caveat', 'Bradley Hand', 'Comic Sans MS', cursive;
-  font-size: clamp(3.3rem, 13vw, 4.35rem);
+  font-size: clamp(3.5rem, 13vw, 4.75rem);
   line-height: 0.78;
   font-weight: 700;
   color: #ffe566;
@@ -136,14 +137,14 @@
 .fermi-wide-caret {
   position: relative;
   display: inline-block;
-  width: 0.24em;
+  width: 0.14em;
 }
 
 .fermi-wide-caret::after {
   content: '^';
   position: absolute;
   left: 50%;
-  top: 0.66em;
+  top: 0.68em;
   transform: translateX(-50%);
   font-size: 0.34em;
   font-weight: 800;

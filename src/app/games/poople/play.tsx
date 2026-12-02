@@ -209,20 +209,27 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
   const share = replay && typeof replay !== 'string' ? poopleShareText(puzzle, replay) : ''
   const overPar = steps - puzzle.par
 
-  const card = 'rounded-lg border border-black/10 bg-[#eeeeee] p-4 text-[#111111] sm:p-5 dark:border-white/10 dark:bg-[#202020] dark:text-[#d3d3d3]'
+  const card = 'p-3 text-[#111111] sm:p-4 dark:text-[#d3d3d3]'
   const button = 'min-h-11 rounded bg-[#915d36] px-5 py-2 font-semibold text-white transition hover:brightness-110 dark:bg-[#67320b]'
 
   return (
-    <section className="mx-auto w-full max-w-xl space-y-3" data-testid="poople-play">
+    <section className="w-full" data-testid="poople-play">
       <style>{`
         .poople-shell {
           --poople-bg: #eeeeee;
           --poople-primary: #111111;
           --poople-secondary: #666666;
           --poople-brown: #915d36;
-          --poople-key-bg: rgba(0, 0, 0, 0.14);
-          --poople-key-hover: rgba(0, 0, 0, 0.22);
-          --poople-key-active: rgba(0, 0, 0, 0.3);
+          --poople-key-bg: rgba(0, 0, 0, 0.24);
+          --poople-key-hover: rgba(0, 0, 0, 0.32);
+          --poople-key-active: rgba(0, 0, 0, 0.4);
+          width: 100vw;
+          max-width: 100vw;
+          margin-left: calc(50% - 50vw);
+          min-height: calc(100dvh - 110px);
+          background-color: var(--poople-bg);
+          color: var(--poople-primary);
+          padding: 0.75rem 0.75rem 2rem;
         }
         @media (prefers-color-scheme: dark) {
           .poople-shell {
@@ -230,9 +237,9 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
             --poople-primary: #d3d3d3;
             --poople-secondary: #707070;
             --poople-brown: #67320b;
-            --poople-key-bg: rgba(255, 255, 255, 0.14);
-            --poople-key-hover: rgba(255, 255, 255, 0.22);
-            --poople-key-active: rgba(255, 255, 255, 0.3);
+            --poople-key-bg: rgba(255, 255, 255, 0.16);
+            --poople-key-hover: rgba(255, 255, 255, 0.24);
+            --poople-key-active: rgba(255, 255, 255, 0.32);
           }
         }
         .dark .poople-shell {
@@ -240,9 +247,9 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
           --poople-primary: #d3d3d3;
           --poople-secondary: #707070;
           --poople-brown: #67320b;
-          --poople-key-bg: rgba(255, 255, 255, 0.14);
-          --poople-key-hover: rgba(255, 255, 255, 0.22);
-          --poople-key-active: rgba(255, 255, 255, 0.3);
+          --poople-key-bg: rgba(255, 255, 255, 0.16);
+          --poople-key-hover: rgba(255, 255, 255, 0.24);
+          --poople-key-active: rgba(255, 255, 255, 0.32);
         }
         .poople-box {
           width: min(4rem, 15vw);
@@ -301,7 +308,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
           max-width: 2.6rem;
           height: min(2.67rem, 10.67vw);
           margin: 2px;
-          border-radius: 2px;
+          border-radius: 4px;
           background-color: var(--poople-key-bg);
           color: var(--poople-primary);
           font-weight: 700;
@@ -340,7 +347,8 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
         }
       `}</style>
 
-      <div className="poople-shell space-y-3">
+      <div className="poople-shell">
+        <div className="mx-auto w-full max-w-xl space-y-2">
       {justWon && (
         <div aria-hidden="true">
           {raindrops.map((drop, i) => (
@@ -559,6 +567,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
           </div>
         </div>
       )}
+      </div>
       </div>
     </section>
   )

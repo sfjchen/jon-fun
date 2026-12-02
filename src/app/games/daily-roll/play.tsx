@@ -7,6 +7,7 @@
  * snowball size & rarest-flake breakdown, and Help modal while keeping shared score sync.
  */
 
+import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import './daily-roll.css'
@@ -437,64 +438,71 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
       {preStart ? (
         <div className="space-y-4">
           {/* Big DAILY ROLL logo with snowball banner */}
-          <svg viewBox="0 0 320 96" className="block h-auto w-full" role="img" aria-label="Daily Roll">
-            <g transform="rotate(6 140 42)">
+          <svg viewBox="0 0 340 104" className="block h-auto w-full" role="img" aria-label="Daily Roll">
+            <g transform="rotate(6 150 44)">
               <text
-                x="14"
-                y="48"
+                x="10"
+                y="52"
                 className="dr-display"
                 fill="#FFFFFF"
-                fontSize="44"
+                fontSize="52"
                 fontWeight="900"
                 letterSpacing="1"
               >
                 DAILY
               </text>
               <text
-                x="114"
-                y="48"
+                x="128"
+                y="52"
                 className="dr-display"
                 fill="#8FD3FF"
                 stroke="#2C5E9E"
-                strokeWidth="1.5"
-                fontSize="44"
+                strokeWidth="1.8"
+                fontSize="52"
                 fontWeight="900"
                 letterSpacing="1"
               >
                 ROLL
               </text>
             </g>
-            <path d="M0 52 L320 92 L320 96 L0 96 Z" fill="#DCE8F1" />
-            <path d="M0 52 L320 92" stroke="#9FBBD0" strokeWidth="2" />
-            <line x1="215" y1="68" x2="245" y2="72" stroke="#8FD3FF" strokeWidth="2" strokeLinecap="round" />
-            <line x1="222" y1="74" x2="244" y2="77" stroke="#8FD3FF" strokeWidth="1.5" strokeLinecap="round" />
-            <circle cx="248" cy="70" r="2.2" fill="#FFFFFF" />
-            <circle cx="255" cy="75" r="1.5" fill="#FFFFFF" />
-            <circle cx="278" cy="68" r="16" fill="#FFFFFF" stroke="#BFD8E8" strokeWidth="2" />
-            <circle cx="272" cy="63" r="3" fill="#E3EFF7" />
-            <circle cx="283" cy="72" r="2.2" fill="#E3EFF7" />
+            <path d="M0 56 L340 99 L340 104 L0 104 Z" fill="#DCE8F1" />
+            <path d="M0 56 L340 99" stroke="#9FBBD0" strokeWidth="2.2" />
+            <line x1="224" y1="73" x2="258" y2="77" stroke="#8FD3FF" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="232" y1="80" x2="256" y2="83" stroke="#8FD3FF" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="262" cy="75" r="2.4" fill="#FFFFFF" />
+            <circle cx="270" cy="80" r="1.6" fill="#FFFFFF" />
+            <circle cx="294" cy="72" r="19" fill="#FFFFFF" stroke="#BFD8E8" strokeWidth="2.2" />
+            <circle cx="287" cy="66" r="3.5" fill="#E3EFF7" />
+            <circle cx="300" cy="77" r="2.5" fill="#E3EFF7" />
           </svg>
 
-          <div className="flex items-center justify-between text-xs font-bold text-[#8DA5BB]">
-            <button
-              type="button"
-              onClick={() => setHelpOpen(true)}
-              aria-label="How to play Daily Roll"
-              className="flex h-6 w-6 items-center justify-center rounded-full border border-[#1F3954] text-[11px] font-bold text-[#8DA5BB] hover:border-[#2F7FB5] hover:text-[#2F7FB5]"
+          <div className="flex items-center gap-3 text-xs font-bold tracking-wider text-[#8DA5BB]">
+            <span
+              aria-hidden="true"
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-[#1F3954] bg-[#112236] text-[#5492E2]"
             >
-              ?
-            </button>
-            <span>#{puzzle.editionId}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </span>
+            <Link
+              href="/games/archives"
+              className="rounded-full border border-[#2C5E9E] bg-[#112236] px-3 py-1 text-[11px] font-extrabold tracking-widest text-[#8FD3FF] uppercase transition hover:border-[#5492E2] hover:text-white"
+            >
+              ARCHIVE &amp; PACKS
+            </Link>
+            <span className="text-[#8DA5BB]">#{puzzle.editionId}</span>
           </div>
 
           <div>
-            <p className="text-[11px] font-bold tracking-widest text-[#8DA5BB] uppercase">
+            <p className="text-xs font-bold tracking-widest text-[#8DA5BB] uppercase">
               Today&apos;s category · revealed when you start
             </p>
-            <h2 className="dr-display text-3xl font-black tracking-wide text-[#47719B]">???</h2>
+            <h2 className="dr-display text-4xl font-black tracking-wide text-[#47719B]">???</h2>
           </div>
 
-          <ul className={`${card} space-y-3 text-sm leading-snug`}>
+          <ul className={`${card} space-y-3.5 text-[15px] leading-snug`}>
             <li className="flex items-start gap-3">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1C324B] text-xs font-extrabold text-[#5492E2]">
                 {DAILY_ROLL_START_TIME_S}
@@ -534,18 +542,18 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
           <button
             type="button"
             aria-label="Start roll"
-            className="min-h-13 w-full cursor-pointer rounded-full bg-[#5492E2] px-6 py-3 text-base font-extrabold text-white shadow-[0_4px_0_#2C5E9E] transition hover:brightness-105 active:translate-y-0.5 active:shadow-none"
+            className="min-h-14 w-full cursor-pointer rounded-full bg-[#5492E2] px-6 py-3.5 text-lg font-extrabold text-white shadow-[0_4px_0_#2C5E9E] transition hover:brightness-105 active:translate-y-0.5 active:shadow-none"
             data-hotkey="Enter Space"
             onClick={startRoll}
           >
             Let&apos;s Roll!
           </button>
-          <label className="flex cursor-pointer items-center justify-center gap-2 text-xs text-[#8DA5BB] select-none">
+          <label className="flex cursor-pointer items-center justify-center gap-2 text-sm text-[#8DA5BB] select-none">
             <input
               type="checkbox"
               checked={autoAccept}
               onChange={(e) => setAutoAccept(e.target.checked)}
-              className="h-4 w-4 rounded border-[#1F3954] bg-[#112236] accent-[#5492E2]"
+              className="h-4 w-4 appearance-none rounded border border-[#4A627A] bg-[#16283B] checked:border-[#5492E2] checked:bg-[#5492E2]"
             />
             <span>Auto-accept answers (no Enter needed)</span>
           </label>

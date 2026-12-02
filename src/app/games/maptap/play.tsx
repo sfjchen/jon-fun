@@ -198,30 +198,34 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
   const countryFlag = extraField(city, 'countryFlag')
 
   return (
-    <section className="maptap-board w-full space-y-2" data-testid="maptap-play">
-      <div className="flex items-center justify-between bg-[#44f8fb] px-3 py-1.5 text-xs font-bold text-[#000011] sm:text-sm">
+    <section className="maptap-board space-y-2" data-testid="maptap-play">
+      <div className="flex items-center justify-between border-b border-white/10 bg-[#000011] px-4 py-2 font-mono text-xs tracking-wider text-[#8A9BB0] uppercase">
         <button
           type="button"
           onClick={() => setHelpOpen(true)}
           aria-label="How to play MapTap"
-          className="inline-flex items-center gap-1.5 font-bold text-[#000011] hover:opacity-75"
+          className="inline-flex items-center gap-1.5 font-bold text-white hover:text-[#44f8fb]"
         >
           <span aria-hidden="true">≡</span>
-          <span>Menu</span>
+          <span>MENU</span>
         </button>
-        <span>MapTap #{puzzle.editionId}</span>
+        <span>MAPTAP #{puzzle.editionId}</span>
         <span>{formatMapTapDate(puzzle.date)}</span>
       </div>
 
       {playing && city && (
         <div className="relative">
-          <div className="pointer-events-none absolute top-2 left-2 z-10 flex items-start justify-between gap-2 right-2">
-            <div className="inline-flex flex-col items-center border border-[#44f8fb] bg-[#000011]/90 px-2.5 py-1 leading-none">
-              <span className="text-[10px] font-bold tracking-widest text-[#44f8fb] uppercase">Score</span>
-              <p className="maptap-score text-2xl font-extrabold text-white tabular-nums">
-                {String(totalScore).padStart(3, '0')}
-              </p>
-            </div>
+          <div className="pointer-events-none absolute top-2 right-3 left-3 z-10 flex items-start justify-between gap-2">
+            {moves.length > 0 || draftPin || revealed ? (
+              <div className="inline-flex flex-col items-center border border-[#44f8fb] bg-[#000011]/90 px-2.5 py-1 leading-none">
+                <span className="text-[10px] font-bold tracking-widest text-[#44f8fb] uppercase">Score</span>
+                <p className="maptap-score text-2xl font-extrabold text-white tabular-nums">
+                  {String(totalScore).padStart(3, '0')}
+                </p>
+              </div>
+            ) : (
+              <span />
+            )}
 
             <div className="rounded-lg border border-[#44f8fb]/50 bg-[#000011]/90 px-3 py-1.5 text-right shadow-md">
               <p className="text-sm font-bold text-white sm:text-base">
@@ -412,6 +416,7 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
               <p className="font-semibold text-[#44f8fb]">Marks</p>
               <p className="text-xs text-[#99f8fb]/90">🎯 100 · 🟩 80–99 · 🟨 50–79 · 🟥 0–49</p>
             </div>
+            <p className="text-xs text-[#8A9BB0]">Globe imagery: NASA Blue Marble (public domain).</p>
           </div>
         </div>
       )}

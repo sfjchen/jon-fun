@@ -746,8 +746,9 @@ function Guess({
   return (
     <form
       className={
-        (slot === undefined ? 'flex items-center gap-2' : 'mx-1 inline-flex items-center gap-1 align-middle') +
-        (rejected ? ' orbs-mask-reject' : '')
+        (slot === undefined
+          ? 'relative flex items-center'
+          : 'mx-1 inline-flex items-center gap-1 align-middle') + (rejected ? ' orbs-mask-reject' : '')
       }
       onSubmit={(event) => {
         event.preventDefault()
@@ -755,7 +756,7 @@ function Guess({
       }}
     >
       <input
-        className={field + (slot === undefined && !mask.size ? ' flex-1' : '')}
+        className={field + (slot === undefined && !mask.size ? ' flex-1 pr-10' : slot === undefined ? ' pr-10' : '')}
         aria-label={label}
         value={value}
         size={mask.size ? Math.floor(mask.size) : slot === undefined ? undefined : 10}
@@ -770,15 +771,28 @@ function Guess({
         maxLength={200}
         placeholder={placeholder}
       />
-      <button
-        type="submit"
-        className={action + ' min-h-10 border border-[var(--ink-border)]'}
-        disabled={!value.trim()}
-        // Keeps the input focused, so pressing the button does not also play the guess by leaving the input.
-        onMouseDown={(event) => event.preventDefault()}
-      >
-        Submit
-      </button>
+      {slot === undefined ? (
+        <button
+          type="submit"
+          aria-label="Submit"
+          className="orbs-inline-submit"
+          disabled={!value.trim()}
+          // Keeps the input focused, so pressing the button does not also play the guess by leaving the input.
+          onMouseDown={(event) => event.preventDefault()}
+        >
+          ↵
+        </button>
+      ) : (
+        <button
+          type="submit"
+          className={action + ' min-h-10 border border-[var(--ink-border)]'}
+          disabled={!value.trim()}
+          // Keeps the input focused, so pressing the button does not also play the guess by leaving the input.
+          onMouseDown={(event) => event.preventDefault()}
+        >
+          Submit
+        </button>
+      )}
     </form>
   )
 }

@@ -418,6 +418,43 @@
   z-index: 20;
 }
 
+@media (max-width: 480px) {
+  .help-hint-inline {
+    white-space: normal;
+    width: max-content;
+    max-width: 7.25rem;
+    line-height: 1.15;
+    align-items: flex-start;
+  }
+}
+
+.orbs-inline-submit {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.orbs-inline-submit:hover:not(:disabled) {
+  color: var(--color-primary);
+}
+
+.orbs-inline-submit:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .help-hint-close {
   display: inline-flex;
   align-items: center;

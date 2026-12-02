@@ -666,9 +666,9 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
             </span>
             <span className="fermi-card-num">No. {puzzle.editionId}</span>
 
-            <div className="my-auto flex flex-col items-center justify-center py-4">
+            <div className="my-auto flex flex-col items-center justify-center py-1">
               {/* Mobile stacked lockup */}
-              <h2 className="m-0 text-[3.05rem] leading-[0.86] font-extrabold tracking-tight sm:hidden">
+              <h2 className="m-0 text-[3.15rem] leading-[0.86] font-extrabold tracking-tight sm:hidden">
                 Make an
                 <br />
                 <span className="fermi-hero-word">educated</span>
@@ -678,14 +678,14 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
 
               {/* Tablet / desktop wide lockup */}
               <div className="hidden flex-col items-center sm:flex">
-                <h2 className="m-0 text-[3.65rem] leading-[0.95] font-extrabold tracking-tight">
+                <h2 className="m-0 text-[4.2rem] leading-[0.92] font-extrabold tracking-tight">
                   Make a<span className="fermi-wide-caret" aria-hidden="true" /> guess.
                 </h2>
-                <span className="fermi-hero-word mt-1">educated</span>
+                <span className="fermi-hero-word -mt-1">educated</span>
               </div>
             </div>
 
-            <div className="flex flex-col items-center gap-4 pt-4">
+            <div className="flex flex-col items-center gap-3 pt-2">
               <p className="m-0 text-sm font-bold tracking-[0.08em] opacity-90">
                 Fermi #{puzzle.editionId} - {formatFermiDate(puzzle.date)}
               </p>
@@ -741,7 +741,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
 
             {!revealed ? (
               <form onSubmit={submitGuess} className="space-y-4">
-                <div className="flex items-center gap-3 rounded-[19px] bg-white/18 px-5 py-3.5 focus-within:ring-2 focus-within:ring-white/55">
+                <div className="flex items-center gap-3 rounded-[19px] bg-white/22 px-5 py-3.5 transition-colors focus-within:bg-white/28">
                   <label className="sr-only" htmlFor="fermi-guess-input">
                     Your estimate in {round.unit}
                   </label>
@@ -788,13 +788,6 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                       className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white/60 bg-white/10 text-white transition hover:bg-white/20"
                     >
                       <CalcIcon size={20} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setToolOpen('scratch')}
-                      className="min-h-11 shrink-0 cursor-pointer rounded-full border border-white/50 bg-white/10 px-3 text-[10px] font-bold tracking-widest text-white uppercase hover:bg-white/20"
-                    >
-                      Scratch
                     </button>
                   </div>
                   <button

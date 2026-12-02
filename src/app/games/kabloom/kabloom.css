@@ -26,96 +26,58 @@
   --pixel-q: 'Jersey 20', 'Jersey 15', 'Jersey 10', ui-monospace, monospace;
   --pixel-l: 'Jersey 25', 'Jersey 15', ui-monospace, monospace;
 
-  background: linear-gradient(
-    180deg,
-    #1e1428 0%,
-    #2b1b3d 34%,
-    #5d304c 58%,
-    #b0564a 74%,
-    #284b70 75%,
-    #233a57 100%
-  );
+  background: #233a57;
   color: var(--cream);
   width: 100vw;
   max-width: 100vw;
   margin-left: calc(50% - 50vw);
-  padding: 8px 0 24px;
+  padding: 0 0 28px;
   min-height: calc(100dvh - 110px);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
   overflow-x: clip;
+}
+
+.kb-sky-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 10px;
+  background: #1e1428;
   transition: background 0.35s ease;
 }
 
-.kb-board--night {
-  background: linear-gradient(
-    180deg,
-    #1a1124 0%,
-    #271838 36%,
-    #522b48 60%,
-    #9c4a46 74%,
-    #284b70 75%,
-    #233a57 100%
-  );
+.kb-board--night .kb-sky-top {
+  background: #1e1428;
 }
 
-.kb-board--sunset {
-  background: linear-gradient(
-    180deg,
-    #211530 0%,
-    #372047 34%,
-    #7c384b 58%,
-    #d47148 74%,
-    #284b70 75%,
-    #233a57 100%
-  );
+.kb-board--sunset .kb-sky-top {
+  background: #211530;
 }
 
-.kb-board--angry {
-  background: linear-gradient(
-    180deg,
-    #241022 0%,
-    #4b1d2e 36%,
-    #98322c 60%,
-    #df6b39 74%,
-    #284b70 75%,
-    #233a57 100%
-  );
+.kb-board--angry .kb-sky-top {
+  background: #241022;
 }
 
-.kb-board--golden {
-  background: linear-gradient(
-    180deg,
-    #251936 0%,
-    #4d2e4c 34%,
-    #b26146 58%,
-    #f0b05c 74%,
-    #2a557c 75%,
-    #1d3c5c 100%
-  );
+.kb-board--golden .kb-sky-top {
+  background: #251936;
 }
 
-.kb-board--lava {
-  background: linear-gradient(
-    180deg,
-    #1e0f1c 0%,
-    #451821 36%,
-    #8f2d22 60%,
-    #e85f2a 74%,
-    #233f5e 75%,
-    #182b42 100%
-  );
+.kb-board--lava .kb-sky-top {
+  background: #1e0f1c;
 }
 
 .kb-col {
   width: 100%;
-  max-width: 560px;
+  max-width: 500px;
   margin: 0 auto;
-  padding: 0 12px;
+  padding: 0 14px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  position: relative;
+  z-index: 3;
 }
 
 .kb-topbar {
@@ -192,12 +154,14 @@
   position: relative;
   background: var(--panel);
   color: var(--ink);
-  border: 3px solid var(--plum);
+  border: 3px solid var(--plum-dark);
   box-shadow:
     inset 0 3px 0 var(--panel-hi),
-    inset 0 0 0 3px #d9b67a,
-    0 5px 0 rgba(12, 7, 18, 0.45);
-  border-radius: 2px;
+    inset 0 -3px 0 #d9b67a,
+    inset 3px 0 0 var(--panel-hi),
+    inset -3px 0 0 #d9b67a,
+    0 5px 0 rgba(12, 7, 18, 0.5);
+  border-radius: 0;
   padding: 12px 16px 14px;
   display: flex;
   flex-direction: column;
@@ -214,7 +178,7 @@
   height: 0;
   border-left: 11px solid transparent;
   border-right: 11px solid transparent;
-  border-top: 11px solid var(--plum);
+  border-top: 11px solid var(--plum-dark);
 }
 
 .kb-bubble::after {
@@ -267,42 +231,62 @@
   overflow: hidden;
 }
 
-.kb-volcano-svg {
+.kb-outer-world {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: clamp(235px, 37dvh, 345px);
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.kb-volcano-svg {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  height: auto;
   display: block;
   image-rendering: pixelated;
 }
 
-.kb-stage--quake-2 .kb-volcano-svg {
+.kb-stage--quake-2 .kb-volcano-svg,
+.kb-stage--quake-2 .kb-outer-world {
   animation: kb-quake 0.24s steps(2, end) infinite;
 }
 
-.kb-stage--quake-3 .kb-volcano-svg {
+.kb-stage--quake-3 .kb-volcano-svg,
+.kb-stage--quake-3 .kb-outer-world {
   animation: kb-quake-hard 0.16s steps(2, end) infinite;
 }
 
 .kb-banners {
   position: absolute;
-  bottom: 14px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(100%, 520px);
-  padding: 0 12px;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  z-index: 2;
+  max-width: calc(100% - 16px);
+}
+
+.kb-signpost {
+  width: 5px;
+  height: 56px;
+  background: #6e472b;
+  border: 2px solid var(--plum-dark);
+  margin-right: -2px;
+  flex-shrink: 0;
+}
+
+.kb-banners__stack {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
-  z-index: 2;
-}
-
-@media (min-width: 768px) {
-  .kb-banners {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
+  gap: 3px;
+  margin-bottom: 10px;
 }
 
 .kb-banner-red {
@@ -311,10 +295,11 @@
   border: 2.5px solid var(--plum);
   box-shadow: inset 0 2px 0 #d8553a, 0 3px 0 var(--plum);
   font-family: var(--pixel);
-  font-size: 1.05rem;
+  font-size: clamp(0.88rem, 2.8vw, 1.05rem);
   letter-spacing: 0.05em;
   padding: 2px 10px;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .kb-banner-gold {
@@ -326,16 +311,17 @@
   border: 2.5px solid var(--plum);
   box-shadow: inset 0 2px 0 #ffe58f, 0 3px 0 var(--plum);
   font-family: var(--pixel-m);
-  font-size: 1.15rem;
+  font-size: clamp(0.95rem, 3vw, 1.15rem);
   letter-spacing: 0.03em;
-  padding: 2px 20px 2px 10px;
+  padding: 2px 18px 2px 10px;
   clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+  white-space: nowrap;
 }
 
 .kb-banner-gold__eyebrow {
   color: var(--rust);
   font-family: var(--pixel);
-  font-size: 0.9rem;
+  font-size: clamp(0.8rem, 2.5vw, 0.9rem);
   letter-spacing: 0.04em;
 }
 
@@ -405,9 +391,9 @@
 
 .kb-prompt {
   font-family: var(--pixel-q);
-  font-size: 1.75rem;
+  font-size: clamp(1.6rem, 4.8vw, 2.05rem);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.06;
   color: var(--ink);
   margin: 0;
 }
@@ -418,7 +404,7 @@
   gap: 10px;
 }
 
-.kb-input {
+.kb-board .kb-input {
   border: 2.5px solid var(--plum);
   background: var(--field);
   box-shadow: inset 0 4px 0 rgba(43, 27, 61, 0.16);
@@ -426,7 +412,7 @@
   height: 50px;
   color: var(--ink);
   font-family: var(--pixel);
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   border-radius: 2px;
   flex: 1;
   padding: 0 10px;
@@ -481,14 +467,16 @@
   opacity: 0.6;
 }
 
-.kb-btn-lava {
+.kb-board .kb-btn-lava {
   background: var(--lava);
   color: var(--plum);
   font-family: var(--pixel-m);
-  font-size: 1.4rem;
-  padding: 0 14px;
+  font-size: 1.45rem;
+  padding: 0 18px 0 14px;
   white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
   box-shadow:
+    inset 4px 0 0 #d99b52,
     inset 0 3px 0 #ffa866,
     inset 0 -4px 0 #c85214,
     0 4px 0 var(--plum);
@@ -721,7 +709,9 @@
 @media (prefers-reduced-motion: reduce) {
   .kb-shake,
   .kb-stage--quake-2 .kb-volcano-svg,
-  .kb-stage--quake-3 .kb-volcano-svg {
+  .kb-stage--quake-2 .kb-outer-world,
+  .kb-stage--quake-3 .kb-volcano-svg,
+  .kb-stage--quake-3 .kb-outer-world {
     animation: none;
     transition: none;
   }

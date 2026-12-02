@@ -21,8 +21,9 @@ const MIN_ZOOM = 1
 const MAX_ZOOM = 8
 
 let cachedWorld: Promise<Basemap> | null = null
+let cachedTexture: Promise<ImageData> | null = null
 
-/** Loads and caches the low-detail Natural Earth basemap for the globe. */
+/** Loads and caches the low-detail Natural Earth basemap for country borders and fallback land. */
 function loadWorld(): Promise<Basemap> {
   return (cachedWorld ??= fetch('/maps/basemap/world-lo.json')
     .then((r) => {
@@ -33,6 +34,28 @@ function loadWorld(): Promise<Basemap> {
       cachedWorld = null
       throw err
     }))
+}
+
+/** Loads and caches the public-domain NASA Blue Marble equirectangular texture as ImageData. */
+function loadBlueMarble(): Promise<ImageData> {
+  return (cachedTexture ??= new Promise<ImageData>((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => {
+      const off = document.createElement('canvas')
+      off.width = img.naturalWidth
+      off.height = img.naturalHeight
+      const octx = off.getContext('2d')
+      if (!octx) return reject(new Error('No 2d context'))
+      octx.drawImage(img, 0, 0)
+      resolve(octx.getImageData(0, 0, off.width, off.height))
+    }
+    img.onerror = () => reject(new Error('Texture unavailable'))
+    // NASA Blue Marble (public domain), Wikimedia Commons "Whole world - land and oceans.jpg" scaled to 2048 x 1024.
+    img.src = '/maps/blue-marble.jpg'
+  })).catch((err) => {
+    cachedTexture = null
+    throw err
+  })
 }
 
 /** Projects geographic (lat, lon) onto an orthographic sphere centered at (lat0, lon0). */
@@ -87,7 +110,7 @@ function invertOrtho(
   return { lat: Math.max(-90, Math.min(90, phi * RAD)), lon }
 }
 
-/** Draws a single ring or polyline on the orthographic globe, clipping segments on the far side. */
+/** Draws a closed polygon ring on the orthographic globe, clamping back-hemisphere points to the rim. */
 function traceRing(
   ctx: CanvasRenderingContext2D,
   coords: readonly number[][],
@@ -96,22 +119,40 @@ function traceRing(
   cx: number,
   cy: number,
   r: number,
+  isPolygon = true,
 ) {
   let penDown = false
   for (let i = 0; i < coords.length; i++) {
     const pt = coords[i]!
     const p = projectOrtho(pt[1]!, pt[0]!, lat0, lon0, cx, cy, r)
-    if (p.cosC >= -0.05) {
-      if (!penDown) {
-        ctx.moveTo(p.x, p.y)
-        penDown = true
+    if (!isPolygon) {
+      if (p.cosC >= 0) {
+        if (!penDown) {
+          ctx.moveTo(p.x, p.y)
+          penDown = true
+        } else {
+          ctx.lineTo(p.x, p.y)
+        }
       } else {
-        ctx.lineTo(p.x, p.y)
+        penDown = false
       }
-    } else {
-      penDown = false
+      continue
     }
+    let px = p.x
+    let py = p.y
+    if (p.cosC < 0) {
+      const dx = px - cx
+      const dy = py - cy
+      const len = Math.hypot(dx, dy)
+      if (len > 1e-4) {
+        px = cx + (dx / len) * r
+        py = cy + (dy / len) * r
+      }
+    }
+    if (i === 0) ctx.moveTo(px, py)
+    else ctx.lineTo(px, py)
   }
+  if (isPolygon && coords.length > 0) ctx.closePath()
 }
 
 /** Renders the globe and converts pointer positions into geographic guesses. */
@@ -125,10 +166,12 @@ export default function MapTapGlobe({
   target?: Pin | undefined
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const sphereBufRef = useRef<HTMLCanvasElement | null>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
   const [world, setWorld] = useState<Basemap | null>(null)
+  const [texture, setTexture] = useState<ImageData | null>(null)
   const [failed, setFailed] = useState(false)
-  const [view, setView] = useState({ lat: 20, lon: 0, zoom: 1 })
+  const [view, setView] = useState({ lat: 24, lon: -96, zoom: 1 })
   const [pannedTarget, setPannedTarget] = useState<Pin | undefined>(undefined)
   const dragRef = useRef<{
     id: number
@@ -153,6 +196,11 @@ export default function MapTapGlobe({
       .catch(() => {
         if (!dead) setFailed(true)
       })
+    loadBlueMarble()
+      .then((img) => {
+        if (!dead) setTexture(img)
+      })
+      .catch(() => {})
     return () => {
       dead = true
     }
@@ -185,10 +233,31 @@ export default function MapTapGlobe({
 
     const cx = w / 2
     const cy = h / 2
-    const r = Math.min(w, h) * 0.48 * activeZoom
+    const r = Math.min(w, h) * 0.44 * activeZoom
 
     ctx.fillStyle = '#000011'
     ctx.fillRect(0, 0, w, h)
+
+    // Subtle starry space field
+    ctx.fillStyle = '#ffffff'
+    for (let i = 0; i < 110; i++) {
+      const sx = ((i * 197 + 31) % 997) / 997 * w
+      const sy = ((i * 313 + 73) % 991) / 991 * h
+      const alpha = 0.15 + ((i * 53) % 10) * 0.055
+      const sz = i % 11 === 0 ? 2 : 1.2
+      ctx.globalAlpha = alpha
+      ctx.fillRect(sx, sy, sz, sz)
+    }
+    ctx.globalAlpha = 1
+
+    // Outer cyan atmosphere glow
+    const halo = ctx.createRadialGradient(cx, cy, r * 0.88, cx, cy, r * 1.1)
+    halo.addColorStop(0, 'rgba(68, 248, 251, 0.22)')
+    halo.addColorStop(1, 'rgba(68, 248, 251, 0)')
+    ctx.fillStyle = halo
+    ctx.beginPath()
+    ctx.arc(cx, cy, r * 1.1, 0, Math.PI * 2)
+    ctx.fill()
 
     // Ocean disc + subtle cyan atmosphere rim
     ctx.save()
@@ -200,30 +269,65 @@ export default function MapTapGlobe({
     oceanGrad.addColorStop(1, '#020b1f')
     ctx.fillStyle = oceanGrad
     ctx.fill()
-    ctx.lineWidth = 1.5
-    ctx.strokeStyle = 'rgba(68, 248, 251, 0.4)'
-    ctx.stroke()
     ctx.clip()
 
-    // Graticule every 30 degrees
-    ctx.strokeStyle = 'rgba(68, 248, 251, 0.06)'
-    ctx.lineWidth = 0.75
-    for (let lat = -60; lat <= 60; lat += 30) {
-      ctx.beginPath()
-      const pts: number[][] = []
-      for (let lon = -180; lon <= 180; lon += 6) pts.push([lon, lat])
-      traceRing(ctx, pts, activeLat, activeLon, cx, cy, r)
-      ctx.stroke()
-    }
-    for (let lon = -180; lon < 180; lon += 30) {
-      ctx.beginPath()
-      const pts: number[][] = []
-      for (let lat = -90; lat <= 90; lat += 6) pts.push([lon, lat])
-      traceRing(ctx, pts, activeLat, activeLon, cx, cy, r)
-      ctx.stroke()
-    }
-
-    if (world?.land) {
+    if (texture) {
+      const bufSize = Math.max(200, Math.min(420, Math.round(r * 2)))
+      const buf = (sphereBufRef.current ??= document.createElement('canvas'))
+      if (buf.width !== bufSize || buf.height !== bufSize) {
+        buf.width = bufSize
+        buf.height = bufSize
+      }
+      const bctx = buf.getContext('2d')
+      if (bctx) {
+        const out = bctx.createImageData(bufSize, bufSize)
+        const dst = out.data
+        const src = texture.data
+        const tw = texture.width
+        const th = texture.height
+        const half = bufSize / 2
+        const phi0 = activeLat * DEG
+        const lam0 = activeLon * DEG
+        const sinPhi0 = Math.sin(phi0)
+        const cosPhi0 = Math.cos(phi0)
+        for (let py = 0; py < bufSize; py++) {
+          const dy = (half - py) / half
+          for (let px = 0; px < bufSize; px++) {
+            const dx = (px - half) / half
+            const rho2 = dx * dx + dy * dy
+            if (rho2 > 1) continue
+            const rho = Math.sqrt(rho2)
+            let phi: number
+            let lam: number
+            if (rho < 1e-6) {
+              phi = phi0
+              lam = lam0
+            } else {
+              const c = Math.asin(rho)
+              const sinC = Math.sin(c)
+              const cosC = Math.cos(c)
+              phi = Math.asin(cosC * sinPhi0 + (dy * sinC * cosPhi0) / rho)
+              lam = lam0 + Math.atan2(dx * sinC, rho * cosPhi0 * cosC - dy * sinPhi0 * sinC)
+            }
+            let lonDeg = (lam * RAD) % 360
+            if (lonDeg > 180) lonDeg -= 360
+            if (lonDeg < -180) lonDeg += 360
+            const latDeg = phi * RAD
+            const tx = Math.min(tw - 1, Math.max(0, Math.floor(((lonDeg + 180) / 360) * tw)))
+            const ty = Math.min(th - 1, Math.max(0, Math.floor(((90 - latDeg) / 180) * th)))
+            const si = (ty * tw + tx) * 4
+            const di = (py * bufSize + px) * 4
+            const shade = 0.72 + 0.28 * Math.sqrt(Math.max(0, 1 - rho2))
+            dst[di] = src[si]! * shade
+            dst[di + 1] = src[si + 1]! * shade
+            dst[di + 2] = src[si + 2]! * shade
+            dst[di + 3] = 255
+          }
+        }
+        bctx.putImageData(out, 0, 0)
+        ctx.drawImage(buf, cx - r, cy - r, r * 2, r * 2)
+      }
+    } else if (world?.land) {
       const landGrad = ctx.createLinearGradient(cx, cy - r, cx, cy + r)
       landGrad.addColorStop(0, '#3a6e29')
       landGrad.addColorStop(0.5, '#4b7328')
@@ -233,27 +337,27 @@ export default function MapTapGlobe({
       ctx.lineWidth = 0.8
       ctx.beginPath()
       for (const poly of world.land.coordinates) {
-        if (poly[0]) traceRing(ctx, poly[0], activeLat, activeLon, cx, cy, r)
+        if (poly[0]) traceRing(ctx, poly[0], activeLat, activeLon, cx, cy, r, true)
       }
       ctx.fill()
       ctx.stroke()
-    }
 
-    if (world?.lakes) {
-      ctx.fillStyle = '#072047'
-      ctx.beginPath()
-      for (const poly of world.lakes.coordinates) {
-        if (poly[0]) traceRing(ctx, poly[0], activeLat, activeLon, cx, cy, r)
+      if (world?.lakes) {
+        ctx.fillStyle = '#072047'
+        ctx.beginPath()
+        for (const poly of world.lakes.coordinates) {
+          if (poly[0]) traceRing(ctx, poly[0], activeLat, activeLon, cx, cy, r, true)
+        }
+        ctx.fill()
       }
-      ctx.fill()
     }
 
     if (world?.borders) {
-      ctx.strokeStyle = 'rgba(0, 0, 17, 0.55)'
+      ctx.strokeStyle = texture ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 17, 0.55)'
       ctx.lineWidth = 0.6
       ctx.beginPath()
       for (const line of world.borders.coordinates) {
-        traceRing(ctx, line, activeLat, activeLon, cx, cy, r)
+        traceRing(ctx, line, activeLat, activeLon, cx, cy, r, false)
       }
       ctx.stroke()
     }
@@ -320,7 +424,7 @@ export default function MapTapGlobe({
     if (target) drawMarker(target, '#4bd88a')
 
     ctx.restore()
-  }, [size, world, activeLat, activeLon, activeZoom, pin, target])
+  }, [size, world, texture, activeLat, activeLon, activeZoom, pin, target])
 
   return (
     <div className="maptap-globe anthro-map relative w-full overflow-hidden bg-[#000011]">
@@ -368,7 +472,7 @@ export default function MapTapGlobe({
             const rect = e.currentTarget.getBoundingClientRect()
             const x = e.clientX - rect.left
             const y = e.clientY - rect.top
-            const r = Math.min(rect.width, rect.height) * 0.48 * activeZoom
+            const r = Math.min(rect.width, rect.height) * 0.44 * activeZoom
             const hit = invertOrtho(x, y, activeLat, activeLon, rect.width / 2, rect.height / 2, r)
             if (hit) onChange(hit)
           }}
