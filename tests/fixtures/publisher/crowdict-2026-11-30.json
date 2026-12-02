@@ -1,0 +1,352 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 47,
+  "sourceDate": "2026-11-30",
+  "sourceUrl": "https://crowdict.com/archive/47",
+  "payload": {
+    "players": 163503,
+    "prompts": [
+      {
+        "id": "sneaker-brand",
+        "text": "Name a brand that makes sneakers",
+        "answered": 162574,
+        "distinct": 109,
+        "top": [
+          {
+            "name": "Nike",
+            "count": 144341,
+            "share": 88.8
+          },
+          {
+            "name": "Adidas",
+            "count": 8139,
+            "share": 5
+          },
+          {
+            "name": "Skechers",
+            "count": 3361,
+            "share": 2.1
+          },
+          {
+            "name": "Converse",
+            "count": 1414,
+            "share": 0.9
+          },
+          {
+            "name": "Jordan",
+            "count": 1048,
+            "share": 0.6
+          }
+        ],
+        "once": "Atoms"
+      },
+      {
+        "id": "non-alcoholic-drink",
+        "text": "Name a non-alcoholic drink",
+        "answered": 162777,
+        "distinct": 133,
+        "top": [
+          {
+            "name": "Water",
+            "count": 78693,
+            "share": 48.3
+          },
+          {
+            "name": "Coca-Cola",
+            "count": 45752,
+            "share": 28.1
+          },
+          {
+            "name": "Soda",
+            "count": 16608,
+            "share": 10.2
+          },
+          {
+            "name": "Juice",
+            "count": 4528,
+            "share": 2.8
+          },
+          {
+            "name": "Shirley Temple",
+            "count": 2483,
+            "share": 1.5
+          }
+        ],
+        "once": "Barq's"
+      },
+      {
+        "id": "pixar-film",
+        "text": "Name a Pixar film",
+        "answered": 160188,
+        "distinct": 31,
+        "top": [
+          {
+            "name": "Toy Story",
+            "count": 73833,
+            "share": 46.1
+          },
+          {
+            "name": "Up",
+            "count": 37113,
+            "share": 23.2
+          },
+          {
+            "name": "Cars",
+            "count": 22291,
+            "share": 13.9
+          },
+          {
+            "name": "Inside Out",
+            "count": 5501,
+            "share": 3.4
+          },
+          {
+            "name": "WALL-E",
+            "count": 5432,
+            "share": 3.4
+          }
+        ],
+        "once": null
+      },
+      {
+        "id": "geo-region-southern-europe",
+        "text": "Name a UN member country in Southern Europe, according to UN statistical regions",
+        "answered": 143290,
+        "distinct": 14,
+        "top": [
+          {
+            "name": "Italy",
+            "count": 92196,
+            "share": 64.3
+          },
+          {
+            "name": "Spain",
+            "count": 36608,
+            "share": 25.5
+          },
+          {
+            "name": "Greece",
+            "count": 8835,
+            "share": 6.2
+          },
+          {
+            "name": "Portugal",
+            "count": 1475,
+            "share": 1
+          },
+          {
+            "name": "Croatia",
+            "count": 1383,
+            "share": 1
+          }
+        ],
+        "once": null
+      },
+      {
+        "id": "winter-olympic-sport",
+        "text": "Name a sport or event contested at the Winter Olympics",
+        "answered": 159889,
+        "distinct": 25,
+        "top": [
+          {
+            "name": "Skiing",
+            "count": 91850,
+            "share": 57.4
+          },
+          {
+            "name": "Figure skating",
+            "count": 36193,
+            "share": 22.6
+          },
+          {
+            "name": "Ice hockey",
+            "count": 12769,
+            "share": 8
+          },
+          {
+            "name": "Snowboarding",
+            "count": 9517,
+            "share": 6
+          },
+          {
+            "name": "Ski jumping",
+            "count": 2460,
+            "share": 1.5
+          }
+        ],
+        "once": "Bandy"
+      },
+      {
+        "id": "billion-dollar-film",
+        "text": "Name a movie that grossed over $1 billion worldwide",
+        "answered": 141489,
+        "distinct": 57,
+        "top": [
+          {
+            "name": "Avengers: Endgame",
+            "count": 35015,
+            "share": 24.7
+          },
+          {
+            "name": "Avatar",
+            "count": 31849,
+            "share": 22.5
+          },
+          {
+            "name": "The Avengers",
+            "count": 22145,
+            "share": 15.7
+          },
+          {
+            "name": "Titanic",
+            "count": 21340,
+            "share": 15.1
+          },
+          {
+            "name": "Barbie",
+            "count": 11615,
+            "share": 8.2
+          }
+        ],
+        "once": "Captain America: Civil War"
+      },
+      {
+        "id": "metal-element",
+        "text": "Name a metal on the periodic table",
+        "answered": 162045,
+        "distinct": 82,
+        "top": [
+          {
+            "name": "Iron",
+            "count": 88793,
+            "share": 54.8
+          },
+          {
+            "name": "Gold",
+            "count": 41722,
+            "share": 25.7
+          },
+          {
+            "name": "Aluminum",
+            "count": 9332,
+            "share": 5.8
+          },
+          {
+            "name": "Silver",
+            "count": 6513,
+            "share": 4
+          },
+          {
+            "name": "Copper",
+            "count": 4283,
+            "share": 2.6
+          }
+        ],
+        "once": "Dubnium"
+      },
+      {
+        "id": "hozier-song",
+        "text": "Name a song by Hozier",
+        "answered": 132148,
+        "distinct": 69,
+        "top": [
+          {
+            "name": "Take Me to Church",
+            "count": 105406,
+            "share": 79.8
+          },
+          {
+            "name": "Too Sweet",
+            "count": 17339,
+            "share": 13.1
+          },
+          {
+            "name": "Work Song",
+            "count": 2499,
+            "share": 1.9
+          },
+          {
+            "name": "Do I Wanna Know?",
+            "count": 1145,
+            "share": 0.9
+          },
+          {
+            "name": "Cherry Wine",
+            "count": 1015,
+            "share": 0.8
+          }
+        ],
+        "once": "Anything But"
+      },
+      {
+        "id": "horse-breed",
+        "text": "Name a breed of horse",
+        "answered": 80030,
+        "distinct": 95,
+        "top": [
+          {
+            "name": "Arabian",
+            "count": 21788,
+            "share": 27.2
+          },
+          {
+            "name": "Shetland pony",
+            "count": 13544,
+            "share": 16.9
+          },
+          {
+            "name": "Thoroughbred",
+            "count": 12532,
+            "share": 15.7
+          },
+          {
+            "name": "Quarter Horse",
+            "count": 10620,
+            "share": 13.3
+          },
+          {
+            "name": "Clydesdale",
+            "count": 10419,
+            "share": 13
+          }
+        ],
+        "once": "American Bashkir Curly"
+      },
+      {
+        "id": "school-book",
+        "text": "Name a book often assigned in school",
+        "answered": 148013,
+        "distinct": 165,
+        "top": [
+          {
+            "name": "To Kill a Mockingbird",
+            "count": 35668,
+            "share": 24.1
+          },
+          {
+            "name": "Romeo and Juliet",
+            "count": 15765,
+            "share": 10.7
+          },
+          {
+            "name": "The Great Gatsby",
+            "count": 12342,
+            "share": 8.3
+          },
+          {
+            "name": "Of Mice and Men",
+            "count": 9216,
+            "share": 6.2
+          },
+          {
+            "name": "The Outsiders",
+            "count": 6443,
+            "share": 4.4
+          }
+        ],
+        "once": "Cry, the Beloved Country"
+      }
+    ]
+  }
+}

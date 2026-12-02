@@ -1,0 +1,151 @@
+/**
+ * Replays and scores Contexto guesses against a captured top-500 sheet and resolved word ranks.
+ * Covers the date-to-id rule, guess normalization, tip rank selection, color bands and share bars.
+ */
+
+export const CONTEXTO_EPOCH = '2022-09-18'
+export const CONTEXTO_RUN_PREFIX = 'contexto:v1'
+export const CONTEXTO_GREEN_BELOW = 300
+export const CONTEXTO_YELLOW_BELOW = 1500
+
+export type ContextoColor = 'green' | 'yellow' | 'red'
+export type ContextoTipMode = 'easy' | 'medium' | 'hard'
+
+export type ContextoResolvedGuess = {
+  word: string
+  distance: number
+  hint?: boolean
+}
+
+export type ContextoReplay = {
+  score: number
+  guesses: number
+  hints: number
+  solved: boolean
+  rounds: ContextoResolvedGuess[]
+}
+
+/** Returns the browser storage key for one day's Contexto run. */
+export function contextoRunKey(day: string): string {
+  return `${CONTEXTO_RUN_PREFIX}:${day}:${day}`
+}
+
+/** Converts a YYYY-MM-DD date to Contexto's English edition number using the 2022-09-18 epoch. */
+export function contextoEditionId(day: string): number {
+  return Math.round((Date.parse(day) - Date.parse(CONTEXTO_EPOCH)) / 86400000)
+}
+
+/** Normalizes a Contexto guess (lowercase, trimmed) and rejects empty or multi-word inputs. */
+export function normalizeContextoGuess(raw: string): string | null {
+  const cleaned = raw.toLowerCase().trim()
+  if (!cleaned || /\s/.test(cleaned)) return null
+  return cleaned
+}
+
+/** Maps a 0-based Contexto distance to its green (<300), yellow (<1500) or red band. */
+export function contextoColor(distance: number): ContextoColor {
+  if (distance < CONTEXTO_GREEN_BELOW) return 'green'
+  if (distance < CONTEXTO_YELLOW_BELOW) return 'yellow'
+  return 'red'
+}
+
+/** Chooses the next tip rank (0-based distance) using Contexto's half/next/random rules. */
+export function contextoTipDistance(
+  distances: readonly number[],
+  mode: ContextoTipMode = 'medium',
+  randomValue = Math.random(),
+): number {
+  if (mode === 'hard') {
+    const used = new Set(distances)
+    let pick = Math.floor(randomValue * 299 - 1) + 1
+    while (used.has(pick)) {
+      pick = (pick % 298) + 1
+    }
+    return pick
+  }
+  if (mode === 'easy') {
+    const best = distances.length > 0 ? Math.min(...distances, 299) : 299
+    if (best > 1) return best - 1
+    let next = 2
+    while (distances.includes(next)) next += 1
+    return next
+  }
+  const best = distances.length > 0 ? Math.min(...distances, 598) : 598
+  if (best > 1) return Math.floor(best / 2)
+  let next = 2
+  while (distances.includes(next)) next += 1
+  return next
+}
+
+/**
+ * Replays resolved Contexto guesses and returns the guess count score (0 if given up) or an error reason.
+ * Rejects empty runs, duplicate words, guesses after the secret word is found, and unfinished runs.
+ */
+export function replayContexto(
+  guesses: readonly ContextoResolvedGuess[],
+  opts: { gaveUp?: boolean } = {},
+): ContextoReplay | string {
+  if (guesses.length === 0) return 'Contexto needs at least one guess'
+  const seen = new Set<string>()
+  let found = false
+  let hints = 0
+  const rounds: ContextoResolvedGuess[] = []
+  for (const entry of guesses) {
+    if (found) return 'Contexto has guesses after the secret word was found'
+    const word = normalizeContextoGuess(entry.word)
+    if (!word) return 'Contexto guesses must be a single word'
+    if (!Number.isInteger(entry.distance) || entry.distance < 0) return 'Invalid Contexto word distance'
+    if (seen.has(word)) return 'Duplicate Contexto guess'
+    seen.add(word)
+    if (entry.hint) hints += 1
+    if (entry.distance === 0) found = true
+    rounds.push({ word, distance: entry.distance, ...(entry.hint ? { hint: true } : {}) })
+  }
+  const gaveUp = Boolean(opts.gaveUp)
+  if (!found && !gaveUp) return 'Contexto run is neither solved nor given up'
+  const solved = found && !gaveUp
+  return {
+    score: solved ? rounds.length : 0,
+    guesses: rounds.length,
+    hints,
+    solved,
+    rounds,
+  }
+}
+
+/** Scales a single color bar count to Contexto's 5/10/15/20-block share width. */
+function barCount(count: number, total: number, maxBlocks: number): number {
+  if (count <= 0 || total <= 0) return 0
+  const scaled = Math.round((count / total) * maxBlocks)
+  return Math.min(count, Math.max(1, scaled))
+}
+
+/** Formats Contexto's share summary with scaled green/yellow/red bars. */
+export function contextoShareText(
+  editionId: number,
+  guesses: readonly ContextoResolvedGuess[],
+  opts: { gaveUp?: boolean } = {},
+): string {
+  let green = 0
+  let yellow = 0
+  let red = 0
+  let hints = 0
+  for (const g of guesses) {
+    if (g.hint) hints += 1
+    const color = contextoColor(g.distance)
+    if (color === 'green') green += 1
+    else if (color === 'yellow') yellow += 1
+    else red += 1
+  }
+  const maxBand = Math.max(green, yellow, red)
+  const scale = maxBand <= 25 ? 5 : maxBand <= 50 ? 10 : maxBand <= 100 ? 15 : 20
+  const total = guesses.length
+  const gBar = '🟩'.repeat(barCount(green, total, scale))
+  const yBar = '🟨'.repeat(barCount(yellow, total, scale))
+  const rBar = '🟥'.repeat(barCount(red, total, scale))
+  const hintNote = hints > 0 ? ` and ${hints} ${hints === 1 ? 'hint' : 'hints'}` : ''
+  const head = opts.gaveUp
+    ? `I gave up on contexto.me #${editionId} after ${total} guesses${hintNote}.`
+    : `I played contexto.me #${editionId} and got it in ${total} guesses${hintNote}.`
+  return `${head}\n\n${gBar} ${green}\n${yBar} ${yellow}\n${rBar} ${red}`
+}

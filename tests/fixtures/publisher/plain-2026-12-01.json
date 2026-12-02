@@ -1,0 +1,1685 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 45,
+  "sourceDate": "2026-12-01",
+  "sourceUrl": "https://playplain.app/archive/45",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year did World War I begin?",
+        "reveal": "Round 1 · Guess the Year\nIn what year did World War I begin?\nThe answer\n1914\nAustria-Hungary declared war on Serbia on 28 July, a month after the assassination in Sarajevo."
+      },
+      {
+        "prompt": "How many NBA titles did Michael Jordan win?",
+        "reveal": "Round 2 · Sport by Numbers\nHow many NBA titles did Michael Jordan win?\nThe answer\n6 titles\nHe won them in two three-peats with the Chicago Bulls, 1991–93 and 1996–98."
+      },
+      {
+        "prompt": "What percentage of your Earth weight would a scale show on the Moon?",
+        "reveal": "Round 3 · Planet & Space\nWhat percentage of your Earth weight would a scale show on the Moon?\nThe answer\n16.5%\nMoon gravity is about one-sixth of Earth’s, so a scale reading 82 kg at home would show under 14 kg there."
+      },
+      {
+        "prompt": "About how much does an adult human heart weigh?",
+        "reveal": "Round 4 · Body & Mind · Golden Round\nAbout how much does an adult human heart weigh?\nThe answer\n300 grams\nMost weigh 250 to 350 g, a little more for bigger bodies and for men."
+      },
+      {
+        "prompt": "How many Champions League titles had Real Madrid won by the end of 2025–26?",
+        "reveal": "Round 5 · Football Records\nHow many Champions League titles had Real Madrid won by the end of 2025–26?\nThe answer\n15 titles\nThat’s more than double the total of their nearest rivals, AC Milan, and came from 18 appearances in the final."
+      },
+      {
+        "prompt": "What percentage of the world’s people live in the US, in 2026?",
+        "reveal": "Round 6 · Everyday Numbers\nWhat percentage of the world’s people live in the US, in 2026?\nThe answer\n4.2%\nAbout 349 million of the world’s 8.3 billion people."
+      },
+      {
+        "prompt": "In which country do the fewest people live?",
+        "reveal": "Round 7 · Country Population · Finale\nIn which country do the fewest people live?\nTarget 496\nBest answer\nVatican City\nDialed\n496",
+        "answerTable": {
+          "puzzleId": "2026-12-01",
+          "roundIndex": 6,
+          "categoryId": "country-population",
+          "answers": [
+            {
+              "id": "vat",
+              "name": "Vatican City",
+              "value": 496,
+              "tier": "dialed",
+              "points": 100,
+              "aka": [
+                "Holy See",
+                "Vatican City State"
+              ]
+            },
+            {
+              "id": "tuv",
+              "name": "Tuvalu",
+              "value": 9816,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "nru",
+              "name": "Nauru",
+              "value": 11875,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "plw",
+              "name": "Palau",
+              "value": 17727,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "smr",
+              "name": "San Marino",
+              "value": 33733,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "mhl",
+              "name": "Marshall Islands",
+              "value": 38827,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "mco",
+              "name": "Monaco",
+              "value": 38956,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "lie",
+              "name": "Liechtenstein",
+              "value": 39598,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "kna",
+              "name": "Saint Kitts and Nevis",
+              "value": 46758,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "St Kitts"
+              ]
+            },
+            {
+              "id": "dma",
+              "name": "Dominica",
+              "value": 66510,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "and",
+              "name": "Andorra",
+              "value": 80856,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "atg",
+              "name": "Antigua and Barbuda",
+              "value": 93316,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "vct",
+              "name": "Saint Vincent and the Grenadines",
+              "value": 101323,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "St Vincent"
+              ]
+            },
+            {
+              "id": "ton",
+              "name": "Tonga",
+              "value": 104597,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "fsm",
+              "name": "Micronesia",
+              "value": 112630,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Federated States of Micronesia",
+                "FSM"
+              ]
+            },
+            {
+              "id": "grd",
+              "name": "Grenada",
+              "value": 117081,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "syc",
+              "name": "Seychelles",
+              "value": 127951,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "kir",
+              "name": "Kiribati",
+              "value": 132530,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "lca",
+              "name": "Saint Lucia",
+              "value": 179285,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "wsm",
+              "name": "Samoa",
+              "value": 216663,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Western Samoa"
+              ]
+            },
+            {
+              "id": "stp",
+              "name": "São Tomé and Príncipe",
+              "value": 230871,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "brb",
+              "name": "Barbados",
+              "value": 282336,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "vut",
+              "name": "Vanuatu",
+              "value": 320409,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "New Hebrides"
+              ]
+            },
+            {
+              "id": "isl",
+              "name": "Iceland",
+              "value": 387558,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "bhs",
+              "name": "Bahamas",
+              "value": 399440,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "blz",
+              "name": "Belize",
+              "value": 411106,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "British Honduras"
+              ]
+            },
+            {
+              "id": "brn",
+              "name": "Brunei",
+              "value": 458949,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Brunei Darussalam"
+              ]
+            },
+            {
+              "id": "cpv",
+              "name": "Cape Verde",
+              "value": 522331,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Cabo Verde"
+              ]
+            },
+            {
+              "id": "mdv",
+              "name": "Maldives",
+              "value": 525994,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "mlt",
+              "name": "Malta",
+              "value": 532956,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "sur",
+              "name": "Suriname",
+              "value": 628886,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Dutch Guiana"
+              ]
+            },
+            {
+              "id": "mne",
+              "name": "Montenegro",
+              "value": 633552,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "lux",
+              "name": "Luxembourg",
+              "value": 665098,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "btn",
+              "name": "Bhutan",
+              "value": 786385,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "slb",
+              "name": "Solomon Islands",
+              "value": 800005,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Solomons"
+              ]
+            },
+            {
+              "id": "guy",
+              "name": "Guyana",
+              "value": 826353,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "British Guiana"
+              ]
+            },
+            {
+              "id": "com",
+              "name": "Comoros",
+              "value": 850387,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "fji",
+              "name": "Fiji",
+              "value": 924145,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "dji",
+              "name": "Djibouti",
+              "value": 1152944,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "swz",
+              "name": "Eswatini",
+              "value": 1230506,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Swaziland"
+              ]
+            },
+            {
+              "id": "mus",
+              "name": "Mauritius",
+              "value": 1273588,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "cyp",
+              "name": "Cyprus",
+              "value": 1344976,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "est",
+              "name": "Estonia",
+              "value": 1367196,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "tls",
+              "name": "East Timor",
+              "value": 1384286,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Timor-Leste"
+              ]
+            },
+            {
+              "id": "tto",
+              "name": "Trinidad and Tobago",
+              "value": 1502932,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "bhr",
+              "name": "Bahrain",
+              "value": 1569666,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "mkd",
+              "name": "North Macedonia",
+              "value": 1831802,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "gnq",
+              "name": "Equatorial Guinea",
+              "value": 1847549,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "lva",
+              "name": "Latvia",
+              "value": 1882396,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "svn",
+              "name": "Slovenia",
+              "value": 2118396,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "gnb",
+              "name": "Guinea-Bissau",
+              "value": 2153339,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "lso",
+              "name": "Lesotho",
+              "value": 2311472,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Basutoland"
+              ]
+            },
+            {
+              "id": "bwa",
+              "name": "Botswana",
+              "value": 2480244,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Bechuanaland"
+              ]
+            },
+            {
+              "id": "gab",
+              "name": "Gabon",
+              "value": 2484789,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "gmb",
+              "name": "Gambia",
+              "value": 2697845,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "alb",
+              "name": "Albania",
+              "value": 2811655,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "jam",
+              "name": "Jamaica",
+              "value": 2839786,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "ltu",
+              "name": "Lithuania",
+              "value": 2854099,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "arm",
+              "name": "Armenia",
+              "value": 2943393,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "nam",
+              "name": "Namibia",
+              "value": 2963095,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "South West Africa"
+              ]
+            },
+            {
+              "id": "qat",
+              "name": "Qatar",
+              "value": 2979082,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "mda",
+              "name": "Moldova",
+              "value": 3067070,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Republic of Moldova"
+              ]
+            },
+            {
+              "id": "bih",
+              "name": "Bosnia and Herzegovina",
+              "value": 3185073,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Bosnia-Herzegovina",
+                "BiH"
+              ]
+            },
+            {
+              "id": "ury",
+              "name": "Uruguay",
+              "value": 3388081,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "mng",
+              "name": "Mongolia",
+              "value": 3431932,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "eri",
+              "name": "Eritrea",
+              "value": 3470390,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "geo",
+              "name": "Georgia",
+              "value": 3807492,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "hrv",
+              "name": "Croatia",
+              "value": 3896023,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Hrvatska"
+              ]
+            },
+            {
+              "id": "pan",
+              "name": "Panama",
+              "value": 4458759,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "kwt",
+              "name": "Kuwait",
+              "value": 4838782,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "mrt",
+              "name": "Mauritania",
+              "value": 5022441,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "omn",
+              "name": "Oman",
+              "value": 5049269,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "cri",
+              "name": "Costa Rica",
+              "value": 5105525,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "caf",
+              "name": "Central African Republic",
+              "value": 5152421,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "CAR"
+              ]
+            },
+            {
+              "id": "nzl",
+              "name": "New Zealand",
+              "value": 5172836,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "NZ",
+                "Aotearoa"
+              ]
+            },
+            {
+              "id": "irl",
+              "name": "Ireland",
+              "value": 5196630,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Republic of Ireland",
+                "Éire"
+              ]
+            },
+            {
+              "id": "pse",
+              "name": "Palestine",
+              "value": 5409202,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "State of Palestine",
+                "Palestinian territories"
+              ]
+            },
+            {
+              "id": "lbr",
+              "name": "Liberia",
+              "value": 5493031,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "svk",
+              "name": "Slovakia",
+              "value": 5518055,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Slovak Republic"
+              ]
+            },
+            {
+              "id": "nor",
+              "name": "Norway",
+              "value": 5519167,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Norge"
+              ]
+            },
+            {
+              "id": "fin",
+              "name": "Finland",
+              "value": 5601185,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Suomi"
+              ]
+            },
+            {
+              "id": "lbn",
+              "name": "Lebanon",
+              "value": 5773493,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "sgp",
+              "name": "Singapore",
+              "value": 5789090,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "dnk",
+              "name": "Denmark",
+              "value": 5948136,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "cog",
+              "name": "Republic of the Congo",
+              "value": 6182885,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Congo-Brazzaville",
+                "Republic of Congo",
+                "Congo Republic"
+              ]
+            },
+            {
+              "id": "slv",
+              "name": "El Salvador",
+              "value": 6309624,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "srb",
+              "name": "Serbia",
+              "value": 6773201,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "bgr",
+              "name": "Bulgaria",
+              "value": 6795803,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "nic",
+              "name": "Nicaragua",
+              "value": 6823613,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "pry",
+              "name": "Paraguay",
+              "value": 6844146,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "kgz",
+              "name": "Kyrgyzstan",
+              "value": 7073516,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Kyrgyz Republic",
+                "Kirghizia"
+              ]
+            },
+            {
+              "id": "lby",
+              "name": "Libya",
+              "value": 7305659,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "tkm",
+              "name": "Turkmenistan",
+              "value": 7364438,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "lao",
+              "name": "Laos",
+              "value": 7664993,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Lao PDR",
+                "Lao People's Democratic Republic"
+              ]
+            },
+            {
+              "id": "sle",
+              "name": "Sierra Leone",
+              "value": 8460512,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "che",
+              "name": "Switzerland",
+              "value": 8870561,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Swiss Confederation"
+              ]
+            },
+            {
+              "id": "blr",
+              "name": "Belarus",
+              "value": 9115680,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Belorussia",
+                "Byelorussia"
+              ]
+            },
+            {
+              "id": "aut",
+              "name": "Austria",
+              "value": 9130429,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "isr",
+              "name": "Israel",
+              "value": 9256314,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "tgo",
+              "name": "Togo",
+              "value": 9304337,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "hun",
+              "name": "Hungary",
+              "value": 9686463,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "grc",
+              "name": "Greece",
+              "value": 10242908,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Hellas"
+              ]
+            },
+            {
+              "id": "aze",
+              "name": "Azerbaijan",
+              "value": 10318207,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "png",
+              "name": "Papua New Guinea",
+              "value": 10389635,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "PNG"
+              ]
+            },
+            {
+              "id": "tjk",
+              "name": "Tajikistan",
+              "value": 10389799,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "prt",
+              "name": "Portugal",
+              "value": 10430738,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "swe",
+              "name": "Sweden",
+              "value": 10551494,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Sverige"
+              ]
+            },
+            {
+              "id": "are",
+              "name": "United Arab Emirates",
+              "value": 10642081,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "UAE"
+              ]
+            },
+            {
+              "id": "hnd",
+              "name": "Honduras",
+              "value": 10644851,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "cze",
+              "name": "Czechia",
+              "value": 10809716,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Czech Republic"
+              ]
+            },
+            {
+              "id": "cub",
+              "name": "Cuba",
+              "value": 11019931,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "dom",
+              "name": "Dominican Republic",
+              "value": 11331265,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "jor",
+              "name": "Jordan",
+              "value": 11439213,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "ssd",
+              "name": "South Sudan",
+              "value": 11483374,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "hti",
+              "name": "Haiti",
+              "value": 11637398,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "bel",
+              "name": "Belgium",
+              "value": 11712893,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "tun",
+              "name": "Tunisia",
+              "value": 12200431,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "bol",
+              "name": "Bolivia",
+              "value": 12244159,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Plurinational State of Bolivia"
+              ]
+            },
+            {
+              "id": "bdi",
+              "name": "Burundi",
+              "value": 13689450,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "rwa",
+              "name": "Rwanda",
+              "value": 13954471,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "ben",
+              "name": "Benin",
+              "value": 14111034,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Dahomey"
+              ]
+            },
+            {
+              "id": "gin",
+              "name": "Guinea",
+              "value": 14405468,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Guinea-Conakry"
+              ]
+            },
+            {
+              "id": "zwe",
+              "name": "Zimbabwe",
+              "value": 16340822,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Rhodesia"
+              ]
+            },
+            {
+              "id": "khm",
+              "name": "Cambodia",
+              "value": 17423880,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Kampuchea"
+              ]
+            },
+            {
+              "id": "ecu",
+              "name": "Ecuador",
+              "value": 17980083,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "sen",
+              "name": "Senegal",
+              "value": 18077573,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "nld",
+              "name": "Netherlands",
+              "value": 18092524,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Holland",
+                "Nederland"
+              ]
+            },
+            {
+              "id": "gtm",
+              "name": "Guatemala",
+              "value": 18124838,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "som",
+              "name": "Somalia",
+              "value": 18358615,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "rou",
+              "name": "Romania",
+              "value": 19118479,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "tcd",
+              "name": "Chad",
+              "value": 19319064,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "chl",
+              "name": "Chile",
+              "value": 19658835,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "kaz",
+              "name": "Kazakhstan",
+              "value": 20330104,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "zmb",
+              "name": "Zambia",
+              "value": 20723965,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Northern Rhodesia"
+              ]
+            },
+            {
+              "id": "mwi",
+              "name": "Malawi",
+              "value": 21104482,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Nyasaland"
+              ]
+            },
+            {
+              "id": "lka",
+              "name": "Sri Lanka",
+              "value": 22971617,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Ceylon"
+              ]
+            },
+            {
+              "id": "bfa",
+              "name": "Burkina Faso",
+              "value": 23025776,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Upper Volta"
+              ]
+            },
+            {
+              "id": "twn",
+              "name": "Taiwan",
+              "value": 23317145,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Republic of China",
+                "Chinese Taipei",
+                "ROC",
+                "Formosa"
+              ]
+            },
+            {
+              "id": "syr",
+              "name": "Syria",
+              "value": 23594623,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Syrian Arab Republic"
+              ]
+            },
+            {
+              "id": "mli",
+              "name": "Mali",
+              "value": 23769127,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "ner",
+              "name": "Niger",
+              "value": 26159867,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "prk",
+              "name": "North Korea",
+              "value": 26418204,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "DPRK",
+                "Democratic People's Republic of Korea",
+                "N Korea"
+              ]
+            },
+            {
+              "id": "aus",
+              "name": "Australia",
+              "value": 26451124,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "ven",
+              "name": "Venezuela",
+              "value": 28300854,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Bolivarian Republic of Venezuela"
+              ]
+            },
+            {
+              "id": "cmr",
+              "name": "Cameroon",
+              "value": 28372687,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "npl",
+              "name": "Nepal",
+              "value": 29694614,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "civ",
+              "name": "Ivory Coast",
+              "value": 31165654,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Côte d'Ivoire"
+              ]
+            },
+            {
+              "id": "mdg",
+              "name": "Madagascar",
+              "value": 31195932,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "sau",
+              "name": "Saudi Arabia",
+              "value": 33264292,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "KSA"
+              ]
+            },
+            {
+              "id": "moz",
+              "name": "Mozambique",
+              "value": 33635160,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "gha",
+              "name": "Ghana",
+              "value": 33787914,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Gold Coast"
+              ]
+            },
+            {
+              "id": "per",
+              "name": "Peru",
+              "value": 33845617,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "mys",
+              "name": "Malaysia",
+              "value": 35126298,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "uzb",
+              "name": "Uzbekistan",
+              "value": 35652307,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "ago",
+              "name": "Angola",
+              "value": 36749906,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "mar",
+              "name": "Morocco",
+              "value": 37712505,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "ukr",
+              "name": "Ukraine",
+              "value": 37732836,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "pol",
+              "name": "Poland",
+              "value": 38762844,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Polska"
+              ]
+            },
+            {
+              "id": "can",
+              "name": "Canada",
+              "value": 39299105,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "yem",
+              "name": "Yemen",
+              "value": 39390799,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "afg",
+              "name": "Afghanistan",
+              "value": 41454761,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "irq",
+              "name": "Iraq",
+              "value": 45074049,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "arg",
+              "name": "Argentina",
+              "value": 45538401,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "dza",
+              "name": "Algeria",
+              "value": 46164219,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "esp",
+              "name": "Spain",
+              "value": 47911579,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "España"
+              ]
+            },
+            {
+              "id": "uga",
+              "name": "Uganda",
+              "value": 48656601,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "sdn",
+              "name": "Sudan",
+              "value": 50042791,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "kor",
+              "name": "South Korea",
+              "value": 51748739,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Republic of Korea",
+                "ROK",
+                "S Korea"
+              ]
+            },
+            {
+              "id": "col",
+              "name": "Colombia",
+              "value": 52321152,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "mmr",
+              "name": "Myanmar",
+              "value": 54133798,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Burma"
+              ]
+            },
+            {
+              "id": "ken",
+              "name": "Kenya",
+              "value": 55339003,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "ita",
+              "name": "Italy",
+              "value": 59499453,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Italia"
+              ]
+            },
+            {
+              "id": "zaf",
+              "name": "South Africa",
+              "value": 63212384,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "RSA"
+              ]
+            },
+            {
+              "id": "fra",
+              "name": "France",
+              "value": 66438822,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "tza",
+              "name": "Tanzania",
+              "value": 66617606,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "United Republic of Tanzania"
+              ]
+            },
+            {
+              "id": "gbr",
+              "name": "United Kingdom",
+              "value": 68682962,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "UK",
+                "United Kingdom of Great Britain and Northern Ireland",
+                "England",
+                "Scotland",
+                "Wales",
+                "GB"
+              ]
+            },
+            {
+              "id": "tha",
+              "name": "Thailand",
+              "value": 71702435,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Siam"
+              ]
+            },
+            {
+              "id": "deu",
+              "name": "Germany",
+              "value": 84548231,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Deutschland"
+              ]
+            },
+            {
+              "id": "tur",
+              "name": "Turkey",
+              "value": 87270501,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Türkiye"
+              ]
+            },
+            {
+              "id": "irn",
+              "name": "Iran",
+              "value": 90608707,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Persia",
+                "Islamic Republic of Iran"
+              ]
+            },
+            {
+              "id": "vnm",
+              "name": "Vietnam",
+              "value": 100352192,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "cod",
+              "name": "DR Congo",
+              "value": 105789731,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Democratic Republic of the Congo",
+                "Democratic Republic of Congo",
+                "Congo-Kinshasa",
+                "Zaire"
+              ]
+            },
+            {
+              "id": "egy",
+              "name": "Egypt",
+              "value": 114535772,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "phl",
+              "name": "Philippines",
+              "value": 114891199,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "jpn",
+              "name": "Japan",
+              "value": 124370947,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Nippon",
+                "Nihon"
+              ]
+            },
+            {
+              "id": "eth",
+              "name": "Ethiopia",
+              "value": 128691692,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Abyssinia"
+              ]
+            },
+            {
+              "id": "mex",
+              "name": "Mexico",
+              "value": 129739759,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "rus",
+              "name": "Russia",
+              "value": 145440500,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Russian Federation",
+                "Soviet Union",
+                "USSR"
+              ]
+            },
+            {
+              "id": "bgd",
+              "name": "Bangladesh",
+              "value": 171466990,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "East Pakistan"
+              ]
+            },
+            {
+              "id": "bra",
+              "name": "Brazil",
+              "value": 211140729,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Brasil"
+              ]
+            },
+            {
+              "id": "nga",
+              "name": "Nigeria",
+              "value": 227882945,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "pak",
+              "name": "Pakistan",
+              "value": 247504495,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "idn",
+              "name": "Indonesia",
+              "value": 281190067,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "usa",
+              "name": "United States",
+              "value": 343477335,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "USA",
+                "United States of America",
+                "The States"
+              ]
+            },
+            {
+              "id": "chn",
+              "name": "China",
+              "value": 1422584933,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "PRC",
+                "People's Republic of China",
+                "Mainland China"
+              ]
+            },
+            {
+              "id": "ind",
+              "name": "India",
+              "value": 1438069596,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Bharat"
+              ]
+            }
+          ],
+          "counts": {
+            "dialed": 1,
+            "close": 0,
+            "warm": 0,
+            "cold": 0,
+            "miss": 195
+          }
+        }
+      }
+    ]
+  }
+}
