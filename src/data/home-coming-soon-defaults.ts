@@ -24,5 +24,6 @@ export const HOME_COMING_SOON_DEFAULTS: HomeComingSoonCopy = {
     'Private SQL Logs: research on learning from enterprise query and SQL logs and datasets under privacy constraints',
     'Field Nomenclature: synthesize consistent field names and definitions across a domain\'s datasets',
     'AI Microdrama Studio: tools for producers of short vertical drama series',
+    'Gift Studio: turn a shared photo album into a gift site, with a montage, flipbook, cards and games made from it',
   ],
 }
