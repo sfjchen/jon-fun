@@ -12,7 +12,7 @@ import {
   replayContexto,
 } from '../src/lib/contexto'
 import { contextoForDay, lookupContextoWord } from '../src/lib/daily/contexto'
-import { contextoVerifier } from '../src/lib/daily/verify'
+import { VERIFIERS } from '../src/lib/daily/verify'
 import { validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import realEdition from './fixtures/publisher/contexto-2026-12-01.json'
 
@@ -137,10 +137,10 @@ test('Contexto loader, cached >500 lookup and verifier replay real edition #1535
   assert.deepEqual(secondMiss, { lemma: 'apple', distance: 1651, fromSheet: false })
   assert.equal(upstreamCalls, 1)
 
-  const parsed = contextoVerifier.moves.parse({
+  const parsed = VERIFIERS.contexto.moves.parse({
     guesses: [{ word: 'apple' }, { word: 'day' }, { word: 'date' }],
   })
-  assert.deepEqual(await contextoVerifier.check(realEdition.sourceDate, parsed as never, {}), {
+  assert.deepEqual(await VERIFIERS.contexto.check(realEdition.sourceDate, parsed as never, {}), {
     score: 3,
     stats: {
       n: 3,

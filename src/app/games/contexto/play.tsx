@@ -19,7 +19,7 @@ import {
   type ContextoTipMode,
 } from '@/lib/contexto'
 import type { ContextoPuzzle } from '@/lib/daily/contexto'
-import { logResult, type GameId } from '@/lib/results'
+import { logResult } from '@/lib/results'
 import './contexto.css'
 
 type StoredContextoRun = {
@@ -127,7 +127,7 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
     if (isSolved || nextGaveUp) {
       const replayed = replayContexto(nextGuesses, { gaveUp: nextGaveUp })
       if (typeof replayed !== 'string') {
-        logResult('contexto' as GameId, replayed.score, replayed.guesses, dailyDay, {
+        logResult('contexto', replayed.score, replayed.guesses, dailyDay, {
           moves: {
             guesses: nextGuesses.map((g) => ({ word: g.word, ...(g.hint ? { hint: true } : {}) })),
             ...(nextGaveUp ? { gaveUp: true } : {}),

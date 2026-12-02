@@ -6,7 +6,6 @@ export const COLLECTION_PLAYERS = [
   { id: 'whos-more-famous', title: 'Who’s More Famous?', site: 'https://whosmorefamous.com' },
   { id: 'plain', title: 'Plain', site: 'https://playplain.app' },
   { id: 'bandle', title: 'Bandle', site: 'https://bandle.app/menu' },
-  { id: 'contexto', title: 'Contexto', site: 'https://contexto.me' },
 ] as const
 
 /** Identifies publishers that refuse to play inside a frame (Worldle covers it with a notice), so their pages link out. */

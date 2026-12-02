@@ -99,6 +99,10 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Enter', 'Add the answer'],
     ['S', 'Copy the result'],
   ],
+  contexto: [
+    ['A-Z', 'Type a word'],
+    ['Enter', 'Guess the word'],
+  ],
   poople: [
     ['A-Z', 'Type a word'],
     ['Enter', 'Add the word'],

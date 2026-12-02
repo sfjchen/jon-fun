@@ -452,6 +452,37 @@ export const VERIFIERS: Record<GameId, Verifier> = {
           },
         }
   }),
+  // Contexto resolves each guess to its rank on the day's list and stores the guess count (0 for a give-up).
+  contexto: verifier(
+    z.object({
+      guesses: z
+        .array(z.object({ word: z.string().min(1).max(60), hint: z.boolean().optional() }))
+        .min(1)
+        .max(500),
+      gaveUp: z.boolean().optional(),
+    }),
+    async (day, moves) => {
+      const sheet = await contextoForDay(day)
+      // Looks words up 1 at a time, so a long run never sends the publisher a burst of requests.
+      const resolved = []
+      for (const g of moves.guesses) {
+        const hit = await lookupContextoWord(day, g.word)
+        resolved.push({ word: hit.lemma, distance: hit.distance, ...(g.hint ? { hint: true } : {}) })
+      }
+      const result = replayContexto(resolved, { gaveUp: Boolean(moves.gaveUp) })
+      return typeof result === 'string'
+        ? result
+        : {
+            score: result.score,
+            stats: {
+              n: result.guesses,
+              solved: result.solved,
+              sourceDate: sheet.date,
+              puzzleId: String(sheet.editionId),
+            },
+          }
+    },
+  ),
   // Poople replays the word ladder against the day's archived edition and stores its step count.
   poople: verifier(
     z
@@ -490,38 +521,6 @@ export const plainVerifier = verifier(
             n: PLAIN_ROUNDS,
             max: PLAIN_MAX_POINTS,
             solved: result.dialedCount === PLAIN_ROUNDS,
-            sourceDate: sheet.date,
-            puzzleId: String(sheet.editionId),
-          },
-        }
-  },
-)
-
-/** Replays Contexto guesses against the archived top-500 sheet and per-day cached word ranks. */
-export const contextoVerifier = verifier(
-  z.object({
-    guesses: z
-      .array(z.object({ word: z.string().min(1).max(60), hint: z.boolean().optional() }))
-      .min(1)
-      .max(500),
-    gaveUp: z.boolean().optional(),
-  }),
-  async (day, moves) => {
-    const sheet = await contextoForDay(day)
-    const resolved = await Promise.all(
-      moves.guesses.map(async (g) => {
-        const hit = await lookupContextoWord(day, g.word)
-        return { word: hit.lemma, distance: hit.distance, ...(g.hint ? { hint: true } : {}) }
-      }),
-    )
-    const result = replayContexto(resolved, { gaveUp: Boolean(moves.gaveUp) })
-    return typeof result === 'string'
-      ? result
-      : {
-          score: result.score,
-          stats: {
-            n: result.guesses,
-            solved: result.solved,
             sourceDate: sheet.date,
             puzzleId: String(sheet.editionId),
           },

@@ -30,6 +30,7 @@ export type GameId =
   | 'daily-roll'
   | 'perceptle'
   | 'poople'
+  | 'contexto'
 export const GAMES: Record<
   GameId,
   { title: string; url: string; max: number; unit: string; rules: string; lowerIsBetter?: boolean }
@@ -91,6 +92,15 @@ export const GAMES: Record<
     lowerIsBetter: true,
     rules:
       'Change 1 letter at a time, through real 4-letter words, from the day’s start word to POOP. Fewer steps is better, and par is the shortest ladder. Your first finished ladder ranks.',
+  },
+  contexto: {
+    title: 'Contexto',
+    url: '/games/contexto',
+    max: 0,
+    unit: 'guesses',
+    lowerIsBetter: true,
+    rules:
+      'Find the secret word. Each guess shows how close it is in meaning, ranked by an AI over every word. Fewer guesses is better, hints count as guesses, and giving up ranks last. Your first finished run ranks.',
   },
   travle: {
     title: 'Travle',
@@ -230,6 +240,7 @@ export const BETA_IDS: GameId[] = [
   'daily-roll',
   'perceptle',
   'poople',
+  'contexto',
 ]
 /** Every game with a daily puzzle and a verified score, Daily first. Each shelf lists its own in this order. */
 export const GAME_IDS: GameId[] = [...DAILY_IDS, ...BETA_IDS]
@@ -293,6 +304,7 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'worldle') return `${score > 0 ? 7 - score : 'X'}/6`
   if (game === 'travle') return score > 0 ? `+${6 - score}` : 'X'
   if (game === 'poople') return `${score} steps`
+  if (game === 'contexto') return score > 0 ? `${score} guesses` : 'Gave up'
   if (game === 'maptap' || game === 'perceptle') return `${score}/${GAMES[game].max}`
   return game === 'mini'
     ? formatTime(Math.round(score))
@@ -303,7 +315,11 @@ export function formatGameScore(game: GameId, score: number): string {
         : formatScore(score)
 }
 export function bestGameScore(game: GameId, scores: number[]): number {
-  return GAMES[game].lowerIsBetter ? Math.min(...scores) : Math.max(...scores)
+  if (!GAMES[game].lowerIsBetter) return Math.max(...scores)
+  if (game !== 'contexto') return Math.min(...scores)
+  // Contexto stores 0 for a give-up, which ranks below any solve.
+  const done = scores.filter((s) => s > 0)
+  return done.length ? Math.min(...done) : 0
 }
 export function compareResults(a: Result, b: Result): number {
   if (a.game === 'connections') {
@@ -313,6 +329,7 @@ export function compareResults(a: Result, b: Result): number {
     if (ac !== bc) return ac ? -1 : 1
     return ac && bc ? a.stats.seconds! - b.stats.seconds! : b.score - a.score
   }
+  if (a.game === 'contexto' && (a.score === 0) !== (b.score === 0)) return a.score === 0 ? 1 : -1
   return (a.score - b.score) * (GAMES[a.game].lowerIsBetter ? 1 : -1)
 }
 export function resultLabel(r: Result): string {

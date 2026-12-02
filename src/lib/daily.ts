@@ -38,6 +38,7 @@ export function firstDay(game: string): string {
   if (game === 'worldle' || game === 'travle' || game === 'maptap') return '2026-11-28'
   if (game === 'daily-roll') return '2026-11-28'
   if (game === 'perceptle' || game === 'poople') return '2026-11-29'
+  if (game === 'contexto') return '2026-12-01'
   if (game === 'headcount') return '2026-11-26'
   if (game === 'chainle') return '2026-08-20'
   if (game === 'orbs') return PUBLISHER_ORBS_FIRST_DAY
