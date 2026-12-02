@@ -903,7 +903,7 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
             type="button"
             onClick={() => setHelpOpen(true)}
             aria-label="How to play Perceptle"
-            className="flex h-7 w-7 cursor-pointer items-center justify-center border border-[rgba(230,237,243,0.16)] text-xs font-bold text-[rgba(230,237,243,0.55)] hover:border-[#2ed9ff] hover:text-[#2ed9ff]"
+            className="tap-pad relative flex h-7 w-7 cursor-pointer items-center justify-center border border-[rgba(230,237,243,0.16)] text-xs font-bold text-[rgba(230,237,243,0.55)] hover:border-[#2ed9ff] hover:text-[#2ed9ff]"
           >
             ?
           </button>

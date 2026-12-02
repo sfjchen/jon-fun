@@ -167,7 +167,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
   const todayCount = today(shelf),
     streak = streakOf(shelf)
   const push = usePushStatus(player)
-  const nudges = useNudgeState(player, open)
+  const nudges = useNudgeState(player, open, shelf)
   const [nudged, setNudged] = useState<Record<string, string>>({})
   const btn = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
@@ -237,11 +237,13 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
     return () => document.removeEventListener('keydown', onKey)
   }, [open, close])
   // The drawer opens by itself on a player's first home page visit each session, and whenever a nudge notification
-  // opens the site with ?daily=1 (the param is dropped). Visitors with no saved name see the plain home page.
+  // opens the site with ?daily=1, or ?daily=beta on the Beta shelf (the param is dropped). Visitors with no saved name
+  // see the plain home page.
   useEffect(() => {
     if (compact) return
     const u = new URL(window.location.href),
-      nudged = u.searchParams.get('daily') === '1'
+      via = u.searchParams.get('daily'),
+      nudged = via === '1' || via === 'beta'
     let first = false
     try {
       first = u.pathname === '/' && !!getPlayer() && !sessionStorage.getItem(OPENED)
@@ -254,11 +256,12 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
       window.history.replaceState(null, '', u)
     }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Opens once after hydration from state the server cannot see.
+    if (via === 'beta') setChosen('beta')
     if (nudged || first) setOpen(true)
   }, [compact])
   const isToday = !now || sel === now
-  // Nudges are about the Daily games, so only that shelf offers them.
-  const canNudge = shelf === 'daily' && isToday && friends.length > 0
+  // Each shelf nudges for its own games, once per friend per day.
+  const canNudge = isToday && friends.length > 0
   // Today links to the bare game path, which pins the day when it opens, and other days add the ?d= day param.
   const q = isToday ? '' : `?d=${sel}`
   const dayName = isToday
@@ -399,7 +402,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
         >
           {SHELVES[s].title}
           {player && <Ring done={today(s)} of={SHELVES[s].ids.length} size={compact ? 14 : 16} />}
-          {player && s === 'daily' && !!streakOf(s) && !compact && (s === shelf ? flame : `🔥${streakOf(s)}`)}
+          {player && !!streakOf(s) && !compact && (s === shelf ? flame : `🔥${streakOf(s)}`)}
         </button>
       ))}
       {!compact && (
@@ -478,7 +481,10 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
             </div>
             {player ? (
               <p className="mb-4 text-sm text-[var(--ink-muted)]">
-                {todayCount}/{ids.length} today · {flame} · <PlayerName />
+                {todayCount}/{ids.length} today · {flame} · <PlayerName /> ·{' '}
+                <Link href={shelf === 'beta' ? '/leaderboards?shelf=beta' : '/leaderboards'} onClick={close} className="underline">
+                  Leaderboard
+                </Link>
                 {(push === 'off' || push === 'on') && (
                   <button
                     type="button"
@@ -508,14 +514,6 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
             ) : (
               <p className="mb-4 flex flex-wrap items-center gap-1 rounded-xl bg-[var(--ink-paper)] p-3 text-sm">
                 Set your name to track scores and streaks: <PlayerName />
-              </p>
-            )}
-            {shelf === 'beta' && (
-              <p className="mb-3 text-xs text-[var(--ink-muted)]">
-                Still being built. These games can change and never count toward Daily.{' '}
-                <Link href="/leaderboards?shelf=beta" onClick={close} className="underline">
-                  Beta leaderboard
-                </Link>
               </p>
             )}
             {/* 2 columns, and a last tile left alone on its row spans both, so any number of games fills the grid. */}
@@ -553,12 +551,16 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                 </li>
               ))}
             </ul>
-            <h3 className="mt-3 mb-1.5 text-sm font-semibold text-[var(--ink-muted)]">
-              Together <span className="font-normal">· 1 puzzle shared with your board</span>
-            </h3>
-            <ul aria-label="Played together" className={grid}>
-              {ids.filter((g) => COLLAB_IDS.includes(g)).map(tile)}
-            </ul>
+            {ids.some((g) => COLLAB_IDS.includes(g)) && (
+              <>
+                <h3 className="mt-3 mb-1.5 text-sm font-semibold text-[var(--ink-muted)]">
+                  Together <span className="font-normal">· 1 puzzle shared with your board</span>
+                </h3>
+                <ul aria-label="Played together" className={grid}>
+                  {ids.filter((g) => COLLAB_IDS.includes(g)).map(tile)}
+                </ul>
+              </>
+            )}
             {nudged[''] && !canNudge && <p className="mt-3 text-xs text-[var(--ink-muted)]">{nudged['']}</p>}
             {push === 'install' && canNudge && (
               <p className="mb-3 text-xs text-[var(--ink-muted)]">
@@ -592,7 +594,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                   {friends.map((f) => {
                     const key = f.name.toLowerCase()
                     // A friend nudged earlier today stays ticked after a reload, and one with nudges off is marked.
-                    const sent = nudged[f.name] ?? (nudges?.nudged.includes(key) ? 'Nudged' : undefined)
+                    const sent = nudged[`${shelf}:${f.name}`] ?? (nudges?.nudged.includes(key) ? 'Nudged' : undefined)
                     const off = !!nudges && !nudges.reachable.includes(key)
                     return (
                       <button
@@ -620,9 +622,9 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                                 )
                           void gate.then((block) => {
                             if (block) return setNudged((m) => ({ ...m, '': block }))
-                            setNudged((m) => ({ ...m, '': '', [f.name]: 'Sending…' }))
-                            void nudge(player, f.name).then((err) =>
-                              setNudged((m) => ({ ...m, [f.name]: err || 'Nudged' })),
+                            setNudged((m) => ({ ...m, '': '', [`${shelf}:${f.name}`]: 'Sending…' }))
+                            void nudge(player, f.name, shelf).then((err) =>
+                              setNudged((m) => ({ ...m, [`${shelf}:${f.name}`]: err || 'Nudged' })),
                             )
                           })
                         }}

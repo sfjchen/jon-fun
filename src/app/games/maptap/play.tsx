@@ -199,33 +199,29 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
 
   return (
     <section className="maptap-board space-y-2" data-testid="maptap-play">
-      <div className="flex items-center justify-between border-b border-white/10 bg-[#000011] px-4 py-2 font-mono text-xs tracking-wider text-[#8A9BB0] uppercase">
+      <div className="flex items-center justify-between rounded-t-md bg-[#44f8fb] px-4 py-1.5 text-sm font-bold text-[#000011]">
         <button
           type="button"
           onClick={() => setHelpOpen(true)}
           aria-label="How to play MapTap"
-          className="inline-flex items-center gap-1.5 font-bold text-white hover:text-[#44f8fb]"
+          className="tap-pad relative inline-flex items-center gap-1.5 font-medium hover:opacity-70"
         >
           <span aria-hidden="true">≡</span>
-          <span>MENU</span>
+          <span>Menu</span>
         </button>
-        <span>MAPTAP #{puzzle.editionId}</span>
+        <span>MapTap #{puzzle.editionId}</span>
         <span>{formatMapTapDate(puzzle.date)}</span>
       </div>
 
       {playing && city && (
         <div className="relative">
           <div className="pointer-events-none absolute top-2 right-3 left-3 z-10 flex items-start justify-between gap-2">
-            {moves.length > 0 || draftPin || revealed ? (
-              <div className="inline-flex flex-col items-center border border-[#44f8fb] bg-[#000011]/90 px-2.5 py-1 leading-none">
-                <span className="text-[10px] font-bold tracking-widest text-[#44f8fb] uppercase">Score</span>
-                <p className="maptap-score text-2xl font-extrabold text-white tabular-nums">
-                  {String(totalScore).padStart(3, '0')}
-                </p>
-              </div>
-            ) : (
-              <span />
-            )}
+            <div className="inline-flex flex-col items-center border-2 border-[#44f8fb] bg-[#000011]/90 px-1.5 pt-0.5 leading-none">
+              <span className="text-sm text-[#44f8fb] uppercase">Score</span>
+              <p className="maptap-score text-3xl font-extrabold text-white tabular-nums">
+                {String(totalScore).padStart(3, '0')}
+              </p>
+            </div>
 
             <div className="rounded-lg border border-[#44f8fb]/50 bg-[#000011]/90 px-3 py-1.5 text-right shadow-md">
               <p className="text-sm font-bold text-white sm:text-base">

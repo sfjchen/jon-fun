@@ -164,7 +164,14 @@ export default function MapTapGlobe({
   const [world, setWorld] = useState<Basemap | null>(null)
   const [texture, setTexture] = useState<ImageData | null>(null)
   const [failed, setFailed] = useState(false)
-  const [view, setView] = useState({ lat: 24, lon: -96, zoom: 1 })
+  // A phone opens close in on the Americas, the globe wider than the screen, as maptap.gg does. Wider screens see more.
+  const [view, setView] = useState(() => ({
+    lat: 28,
+    lon: -88,
+    zoom: typeof window !== 'undefined' && window.innerWidth < 640 ? 2.4 : 1.4,
+  }))
+  const touchRef = useRef(new Map<number, { x: number; y: number }>())
+  const pinchRef = useRef<{ d: number; zoom: number } | null>(null)
   const [pannedTarget, setPannedTarget] = useState<Pin | undefined>(undefined)
   const dragRef = useRef<{
     id: number
@@ -427,9 +434,19 @@ export default function MapTapGlobe({
       <canvas
         ref={canvasRef}
         role="application"
-        aria-label="Interactive 3D globe. Drag to rotate, scroll to zoom, click to place a pin."
+        aria-label="Interactive 3D globe. Drag to rotate, pinch or scroll to zoom, tap to place a pin."
         className="block h-full w-full cursor-crosshair touch-none select-none"
         onPointerDown={(e) => {
+          touchRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+          e.currentTarget.setPointerCapture(e.pointerId)
+          // A second finger turns the gesture into a pinch zoom, which never places a pin. A third finger is ignored.
+          if (touchRef.current.size > 2) return
+          if (touchRef.current.size === 2) {
+            const [a, b] = [...touchRef.current.values()]
+            pinchRef.current = { d: Math.hypot(a!.x - b!.x, a!.y - b!.y), zoom: activeZoom }
+            dragRef.current = null
+            return
+          }
           dragRef.current = {
             id: e.pointerId,
             startX: e.clientX,
@@ -438,9 +455,22 @@ export default function MapTapGlobe({
             lastY: e.clientY,
             moved: false,
           }
-          e.currentTarget.setPointerCapture(e.pointerId)
         }}
         onPointerMove={(e) => {
+          if (touchRef.current.has(e.pointerId)) touchRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+          const p = pinchRef.current
+          if (p && touchRef.current.size === 2) {
+            const [a, b] = [...touchRef.current.values()]
+            const d = Math.hypot(a!.x - b!.x, a!.y - b!.y)
+            setPannedTarget(target)
+            if (p.d > 0)
+              setView({
+                lat: activeLat,
+                lon: activeLon,
+                zoom: Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, (p.zoom * d) / p.d)),
+              })
+            return
+          }
           const d = dragRef.current
           if (!d || d.id !== e.pointerId) return
           const dx = e.clientX - d.lastX
@@ -461,7 +491,22 @@ export default function MapTapGlobe({
             return { lat: Math.max(-85, Math.min(85, baseLat + dy * sens)), lon, zoom: baseZoom }
           })
         }}
+        onPointerCancel={(e) => {
+          touchRef.current.delete(e.pointerId)
+          pinchRef.current = null
+          dragRef.current = null
+        }}
         onPointerUp={(e) => {
+          touchRef.current.delete(e.pointerId)
+          if (pinchRef.current || (touchRef.current.size && !dragRef.current)) {
+            // A finger left on the globe after a pinch rotates on from where it is and never places a pin.
+            pinchRef.current = null
+            const [rest] = [...touchRef.current]
+            dragRef.current = rest
+              ? { id: rest[0], startX: rest[1].x, startY: rest[1].y, lastX: rest[1].x, lastY: rest[1].y, moved: true }
+              : null
+            return
+          }
           const d = dragRef.current
           dragRef.current = null
           if (!d || d.id !== e.pointerId || d.moved || target) return

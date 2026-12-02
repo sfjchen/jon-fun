@@ -7,7 +7,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { nextSiteMidnight, shiftDay, siteDay } from '@/lib/daily'
-import { PLAYING_KEY, type GameId } from '@/lib/results'
+import { PLAYING_KEY, markStarted, type GameId } from '@/lib/results'
 
 const RESUME_MS = 3600000
 
@@ -62,16 +62,11 @@ export function usePlayDay(requested: string | null, game?: GameId | 'set'): str
     if (!game) return
     let last = 0
     const mark = (event: Event) => {
-      if (event.target instanceof Element && event.target.closest('header')) return
+      if (event.target instanceof Element && event.target.closest('header, [data-testid=name-prompt]')) return
       if (Date.now() - last < 30000) return
-      try {
-        const prev = JSON.parse(localStorage.getItem(PLAYING_KEY + game) ?? 'null')
-        // A finished game (at 0) stays finished, so clicks on its result screen never make a reload resume it.
-        if (prev?.day !== day || prev.at)
-          localStorage.setItem(PLAYING_KEY + game, JSON.stringify({ day, at: (last = Date.now()) }))
-      } catch {
-        /* Storage can be disabled in a private browser. */
-      }
+      // A finished game (at 0) stays finished, so clicks on its result screen never make a reload resume it.
+      markStarted(game, day)
+      last = Date.now()
     }
     const events = ['keydown', 'pointerdown']
     for (const e of events) window.addEventListener(e, mark, true)

@@ -383,7 +383,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
             type="button"
             onClick={() => setHelpOpen(true)}
             aria-label="How to play Poople"
-            className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#666666]/40 text-xs font-bold text-[#666666] hover:border-[#915d36] hover:text-[#915d36] dark:border-[#707070]/50 dark:text-[#a0a0a0]"
+            className="tap-pad relative flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#666666]/40 text-xs font-bold text-[#666666] hover:border-[#915d36] hover:text-[#915d36] dark:border-[#707070]/50 dark:text-[#a0a0a0]"
           >
             ?
           </button>

@@ -1,9 +1,9 @@
 import { shiftDay } from '@/lib/daily'
-import { compareResults, type BoardRow, type GameId } from '@/lib/results'
+import { compareResults, isUnranked, type BoardRow, type GameId } from '@/lib/results'
 export function winners(rows: BoardRow[]): string[] {
   if (new Set(rows.map((r) => r.name)).size < 2) return []
   const eligible = rows.filter(
-    (r) => r.game !== 'connections' || (r.score === 4 && typeof r.stats.seconds === 'number'),
+    (r) => !isUnranked(r) && (r.game !== 'connections' || (r.score === 4 && typeof r.stats.seconds === 'number')),
   )
   if (!eligible.length) return []
   const best = [...eligible].sort(compareResults)[0]!

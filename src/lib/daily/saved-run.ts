@@ -160,18 +160,21 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
     const key = runKey('mini', day, date)
     return {
       key,
-      done: (v: { firstSolveSeconds?: number | null } | null) => typeof v?.firstSolveSeconds === 'number',
+      // A result of 0 is a grid finished with Check or Reveal: complete, assisted and untimed.
+      done: (v: { firstSolveSeconds?: number | null; complete?: boolean } | null) =>
+        !!v?.complete || typeof v?.firstSolveSeconds === 'number',
       fill: (s) => ({
         [key]: {
           entries: s.moves,
-          elapsedMs: s.score * 1000,
+          elapsedMs: (s.score || s.stats.seconds || 0) * 1000,
           activeSince: null,
           started: true,
           complete: true,
-          assisted: false,
-          firstSolveSeconds: s.score,
+          assisted: s.score === 0,
+          firstSolveSeconds: s.score === 0 ? null : s.score,
           pencil: [],
           confirmed: [],
+          v: 2,
         },
       }),
     }

@@ -20,6 +20,7 @@ import {
 } from '../src/lib/krillion'
 import { artifactScore, regionDistance, type Artifact } from '../src/lib/artifact-scoring'
 import { winners } from '../src/lib/score-stats'
+import { bestGameScore, formatGameScore } from '../src/lib/results'
 import { score, check, rankIdx } from '../src/lib/spelling-bee'
 import { judgeAnswer, krillionForDay } from '../src/lib/daily/krillion'
 const mini: MiniPuzzle = {
@@ -166,9 +167,25 @@ test('Anthropeum matches original interval and polygon-edge scoring formulas', (
   assert.equal(later.years, 250)
   assert.equal(later.time, Math.round(5000 * Math.exp(-0.25)))
 })
-test('Mini winners use lower time, Connections uses completion time; zero-second Mini is valid', () => {
-  const row = { day: '2026-11-17', game: 'mini' as const, stats: {}, name: 'Alice', score: 0 }
+test('Mini winners use lower time, Connections uses completion time; an assisted Mini (0) ranks last', () => {
+  const row = { day: '2026-11-17', game: 'mini' as const, stats: {}, name: 'Alice', score: 15 }
   assert.deepEqual(winners([row, { ...row, name: 'Bob', score: 20 }]), ['Alice'])
+  assert.deepEqual(
+    winners([
+      { ...row, score: 0 },
+      { ...row, name: 'Bob', score: 20 },
+    ]),
+    ['Bob'],
+  )
+  assert.deepEqual(
+    winners([
+      { ...row, score: 0 },
+      { ...row, name: 'Bob', score: 0 },
+    ]),
+    [],
+  )
+  assert.equal(formatGameScore('mini', 0), 'Assisted')
+  assert.equal(bestGameScore('mini', [0, 42, 31]), 31)
   assert.deepEqual(
     winners([
       { ...row, game: 'connections', score: 4, stats: { mistakes: 1, seconds: 80 } },

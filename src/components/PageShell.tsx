@@ -38,6 +38,13 @@ function isChwaziPath(pathname: string): boolean {
 export function PageShell({ children }: PageShellProps) {
   useEffect(() => {
     void ensureSyncIdentity()
+    // iOS Safari zooms the page into any focused field set under 16px (the name box, the date picker, guess boxes) and
+    // stays zoomed. A maximum scale stops that, and iOS still lets players pinch-zoom. Android keeps the plain viewport.
+    const ios =
+      /iP(hone|ad|od)/.test(navigator.userAgent) ||
+      (navigator.userAgent.includes('Mac') && navigator.maxTouchPoints > 1)
+    const meta = document.querySelector<HTMLMetaElement>('meta[name=viewport]')
+    if (ios && meta && !meta.content.includes('maximum-scale')) meta.content += ', maximum-scale=1'
     return startStateSync()
   }, [])
   const pathname = usePathname()

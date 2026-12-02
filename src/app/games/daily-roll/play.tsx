@@ -548,7 +548,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
           >
             Let&apos;s Roll!
           </button>
-          <label className="flex cursor-pointer items-center justify-center gap-2 text-sm text-[#8DA5BB] select-none">
+          <label className="flex min-h-10 cursor-pointer items-center justify-center gap-2 text-sm text-[#8DA5BB] select-none">
             <input
               type="checkbox"
               checked={autoAccept}

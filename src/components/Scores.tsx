@@ -26,6 +26,7 @@ import {
   boardChanged,
   boardName,
   compareResults,
+  isUnranked,
   flushResults,
   formatGameScore,
   formatScore,
@@ -146,8 +147,11 @@ function PlayerForm({ player, onDone }: { player: Player | null; onDone: () => v
  */
 function Trend({ rows: all, day }: { rows: BoardRow[]; day: string }) {
   const dates = Array.from({ length: 14 }, (_, i) => shiftDay(day, i - 13))
-  // Connections plots solve time, so unfinished runs, which have no ranked time, stay off the chart.
-  const rows = all.filter((r) => r.game !== 'connections' || (r.score === 4 && r.stats.seconds !== undefined))
+  // Connections plots solve time, so unfinished runs, which have no ranked time, stay off the chart, as do give-ups
+  // and assisted solves.
+  const rows = all.filter(
+    (r) => !isUnranked(r) && (r.game !== 'connections' || (r.score === 4 && r.stats.seconds !== undefined)),
+  )
   const value = (r: BoardRow) => (r.game === 'connections' ? (r.stats.seconds ?? 0) : r.score)
   const max = Math.max(1, ...rows.filter((r) => dates.includes(r.day)).map(value))
   const dots = dates.flatMap((d, i) => {
@@ -409,7 +413,8 @@ function DeviceSplit({ rows, games }: { rows: BoardRow[]; games: GameId[] }) {
   const of = (k: string) => rows.filter((r) => (r.device ?? 'unknown') === k)
   const avg = (g: GameId, k: string) => {
     const own = of(k).filter(
-      (r) => r.game === g && (g !== 'connections' || (r.score === 4 && r.stats.seconds !== undefined)),
+      (r) =>
+        r.game === g && !isUnranked(r) && (g !== 'connections' || (r.score === 4 && r.stats.seconds !== undefined)),
     )
     return own.length
       ? { v: average(own.map((r) => (g === 'connections' ? r.stats.seconds! : r.score))), n: own.length }
@@ -532,7 +537,7 @@ export function ScoresHub() {
         const scores =
           tab === 'connections'
             ? own.filter((r) => r.score === 4 && r.stats.seconds !== undefined).map((r) => r.stats.seconds!)
-            : own.map((r) => r.score)
+            : own.filter((r) => !isUnranked(r)).map((r) => r.score)
         return {
           name,
           played: tab === 'all' ? new Set(own.map((r) => r.day)).size : own.length,

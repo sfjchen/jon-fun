@@ -876,3 +876,21 @@ html.notebook-theme-root {
     animation-delay: 0s !important;
   }
 }
+
+/* Touch screens: taps fire at once with no double-tap zoom wait, and .tap-pad gives a small control an invisible 8px
+   border of extra hit area without changing how it looks. The control needs a position other than static. */
+@media (pointer: coarse) {
+  button,
+  a,
+  input,
+  select,
+  label,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+  .tap-pad::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+}

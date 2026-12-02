@@ -198,6 +198,8 @@ export default function TravleMap({
 
   const svgRef = useRef<SVGSVGElement>(null)
   const dragRef = useRef<{ x: number; y: number; box: ViewBox } | null>(null)
+  const touchRef = useRef(new Map<number, { x: number; y: number }>())
+  const pinchRef = useRef<{ d: number; box: ViewBox } | null>(null)
 
   useEffect(() => {
     let active = true
@@ -271,27 +273,44 @@ export default function TravleMap({
     )
   }
 
-  /** Zooms the SVG viewBox around its current center. */
-  function zoomBy(factor: number) {
-    const nextW = Math.max(20, Math.min(worldBox.w, viewBox.w * factor))
+  /** Zooms the SVG viewBox (or the box a pinch started from) around its center. */
+  function zoomBy(factor: number, from = viewBox) {
+    const nextW = Math.max(20, Math.min(worldBox.w, from.w * factor))
     const nextH = nextW / MAP_ASPECT
-    const cx = viewBox.x + viewBox.w / 2
-    const cy = viewBox.y + viewBox.h / 2
+    const cx = from.x + from.w / 2
+    const cy = from.y + from.h / 2
     setManualBox({
       key: fitKey,
       box: clampBox({ x: cx - nextW / 2, y: cy - nextH / 2, w: nextW, h: nextH }, worldBox),
     })
   }
 
-  /** Starts a pan gesture on pointer down. */
+  /** Measures the distance between the first 2 fingers on the map. */
+  const spread = () => {
+    const [a, b] = [...touchRef.current.values()]
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0
+  }
+
+  /** Starts a pan with 1 pointer, or a pinch zoom once a second finger lands. */
   function onPointerDown(e: PointerEvent<SVGSVGElement>) {
     if (e.button !== 0) return
     e.currentTarget.setPointerCapture(e.pointerId)
-    dragRef.current = { x: e.clientX, y: e.clientY, box: viewBox }
+    touchRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (touchRef.current.size === 2) {
+      dragRef.current = null
+      pinchRef.current = { d: spread(), box: viewBox }
+    } else dragRef.current = { x: e.clientX, y: e.clientY, box: viewBox }
   }
 
-  /** Updates the panned viewBox as the pointer moves. */
+  /** Pans with 1 pointer, or zooms by how far 2 fingers spread from where the pinch began. */
   function onPointerMove(e: PointerEvent<SVGSVGElement>) {
+    if (touchRef.current.has(e.pointerId)) touchRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    const pinch = pinchRef.current
+    if (pinch && touchRef.current.size === 2) {
+      const d = spread()
+      if (d > 0 && pinch.d > 0) zoomBy(pinch.d / d, pinch.box)
+      return
+    }
     const drag = dragRef.current
     const svg = svgRef.current
     if (!drag || !svg) return
@@ -305,12 +324,13 @@ export default function TravleMap({
     })
   }
 
-  /** Ends a pan gesture. */
+  /** Ends a pan or pinch. A finger left on the map after a pinch pans on from where it is, without a jump. */
   function onPointerUp(e: PointerEvent<SVGSVGElement>) {
-    if (dragRef.current) {
-      e.currentTarget.releasePointerCapture(e.pointerId)
-      dragRef.current = null
-    }
+    touchRef.current.delete(e.pointerId)
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
+    pinchRef.current = null
+    const [rest] = [...touchRef.current.values()]
+    dragRef.current = rest ? { x: rest.x, y: rest.y, box: viewBox } : null
   }
 
   /** Formats the hover/tap tooltip text for a country code, masking unguessed outlines until hint 3. */
@@ -418,7 +438,7 @@ export default function TravleMap({
               type="button"
               onClick={() => zoomBy(0.7)}
               aria-label="Zoom in"
-              className="flex h-7 w-7 items-center justify-center rounded-t-lg border-2 border-[#857761] bg-[var(--ink-paper)]/90 text-sm font-bold text-[#857761] transition-colors hover:bg-[#857761] hover:text-white"
+              className="flex h-10 w-10 items-center justify-center rounded-t-lg border-2 border-[#857761] bg-[var(--ink-paper)]/90 text-xl font-bold text-[#857761] transition-colors hover:bg-[#857761] hover:text-white"
             >
               +
             </button>
@@ -426,7 +446,7 @@ export default function TravleMap({
               type="button"
               onClick={() => zoomBy(1.4)}
               aria-label="Zoom out"
-              className="-mt-[2px] flex h-7 w-7 items-center justify-center rounded-b-lg border-2 border-[#857761] bg-[var(--ink-paper)]/90 text-sm font-bold text-[#857761] transition-colors hover:bg-[#857761] hover:text-white"
+              className="-mt-[2px] flex h-10 w-10 items-center justify-center rounded-b-lg border-2 border-[#857761] bg-[var(--ink-paper)]/90 text-xl font-bold text-[#857761] transition-colors hover:bg-[#857761] hover:text-white"
             >
               −
             </button>

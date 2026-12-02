@@ -134,16 +134,21 @@ export type NudgeState = { nudged: string[]; reachable: string[] }
  * Loads, while the drawer is open, who the player already nudged today and which players can receive nudges, both
  * as lowercased names. Null until the first reply.
  */
-export function useNudgeState(player: Player | null, open: boolean): NudgeState | null {
-  const [state, setState] = useState<NudgeState | null>(null)
-  const key = player && open ? `${player.group}:${player.name}` : ''
+export function useNudgeState(
+  player: Player | null,
+  open: boolean,
+  shelf: 'daily' | 'beta' = 'daily',
+): NudgeState | null {
+  // The state carries the key it was loaded for, so another shelf's list never shows while this one loads.
+  const [state, setState] = useState<{ key: string; s: NudgeState } | null>(null)
+  const key = player && open ? `${player.group}:${player.name}:${shelf}` : ''
   useEffect(() => {
     if (!key || !player) return
     let live = true
     const load = () =>
-      void fetch(`/api/push/nudge?group=${player.group}&from=${encodeURIComponent(player.name)}`)
+      void fetch(`/api/push/nudge?group=${player.group}&from=${encodeURIComponent(player.name)}&shelf=${shelf}`)
         .then((r) => (r.ok ? (r.json() as Promise<NudgeState>) : null))
-        .then((d) => live && d && setState(d))
+        .then((d) => live && d && setState({ key, s: d }))
         .catch(() => {})
     load()
     window.addEventListener(CHANGED, load)
@@ -154,17 +159,17 @@ export function useNudgeState(player: Player | null, open: boolean): NudgeState 
     // Reloads only when the name or group changes, or the drawer opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key])
-  return state
+  return state?.key === key ? state.s : null
 }
 
 /**
  * Nudges a friend, returning '' once it reaches at least 1 of their browsers, or the reason it did not.
  */
-export async function nudge(player: Player, to: string): Promise<string> {
+export async function nudge(player: Player, to: string, shelf: 'daily' | 'beta' = 'daily'): Promise<string> {
   const r = await fetch('/api/push/nudge', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ group: player.group, from: player.name, to }),
+    body: JSON.stringify({ group: player.group, from: player.name, to, shelf }),
   }).catch(() => null)
   if (!r) return 'Offline'
   const d = (await r.json().catch(() => ({}))) as { error?: string; delivered?: number }

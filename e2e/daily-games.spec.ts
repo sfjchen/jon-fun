@@ -143,7 +143,11 @@ test('Mini solves, saves, restores, navigates dates, and ranks only unassisted p
   await page.getByRole('button', { name: 'Reveal ▾', exact: true }).click()
   await page.getByRole('menuitem', { name: 'Puzzle', exact: true }).click()
   await expect(page.getByTestId('mini-result')).toContainText('Assisted · not ranked')
-  expect(rows.filter((r) => r.game === 'mini')).toHaveLength(1)
+  // The assisted solve still counts as completed, sent as 0 so it ranks below every timed solve.
+  await expect.poll(() => rows.filter((r) => r.game === 'mini').length).toBe(2)
+  expect(rows.find((r) => r.game === 'mini' && r.score === 0)?.stats.solved).toBe(false)
+  await page.reload()
+  await expect(page.getByTestId('mini-result')).toContainText('Assisted · not ranked')
   await page.goto(`/games/mini?d=${shiftDay(today, 1)}`)
   await expect(page.getByText('Future preview · practice only, not ranked')).toBeVisible()
 })

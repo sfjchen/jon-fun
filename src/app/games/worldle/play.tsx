@@ -346,12 +346,12 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
           <span className="text-[#16a34a]">L</span>
           <span>DLE</span>
         </p>
-        <div className="flex w-16 items-center justify-end gap-1">
+        <div className="flex w-16 items-center justify-end gap-2">
           <button
             type="button"
             onClick={() => updatePrefs({ unit: prefs.unit === 'km' ? 'mi' : 'km' })}
             aria-label={`Distance unit: ${prefs.unit}. Switch to ${prefs.unit === 'km' ? 'miles' : 'kilometers'}`}
-            className="rounded-full border border-[var(--ink-border)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)] hover:border-[var(--game-color)]"
+            className="tap-pad relative rounded-full border border-[var(--ink-border)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)] hover:border-[var(--game-color)]"
           >
             {prefs.unit}
           </button>
@@ -361,7 +361,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
             onClick={() => updatePrefs({ rotate: !prefs.rotate })}
             aria-label="Toggle rotated silhouette"
             title="Rotate silhouette"
-            className={`rounded-full border px-1.5 py-0.5 text-[11px] font-semibold ${
+            className={`tap-pad relative rounded-full border px-1.5 py-0.5 text-[11px] font-semibold ${
               prefs.rotate
                 ? 'border-[var(--game-color)] text-[var(--game-color)]'
                 : 'border-[var(--ink-border)] text-[var(--ink-muted)]'
@@ -375,7 +375,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
             onClick={() => updatePrefs({ hideImage: !prefs.hideImage })}
             aria-label="Toggle blind mode (hide silhouette)"
             title="Blind mode (hide silhouette)"
-            className={`rounded-full border px-1.5 py-0.5 text-[11px] font-semibold ${
+            className={`tap-pad relative rounded-full border px-1.5 py-0.5 text-[11px] font-semibold ${
               prefs.hideImage
                 ? 'border-[var(--game-color)] text-[var(--game-color)]'
                 : 'border-[var(--ink-border)] text-[var(--ink-muted)]'
@@ -453,7 +453,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
                       setInputError('')
                     }
                   }}
-                  className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                  className="tap-pad absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-800"
                 >
                   🎲
                 </button>
@@ -513,7 +513,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
             type="button"
             onClick={() => setHintDismissed(true)}
             aria-label="Dismiss hint"
-            className="shrink-0 font-bold text-slate-500 hover:text-slate-800"
+            className="tap-pad relative shrink-0 px-1 font-bold text-slate-500 hover:text-slate-800"
           >
             ×
           </button>

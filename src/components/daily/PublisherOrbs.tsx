@@ -36,7 +36,7 @@ import {
   type PublisherOrbsEdition,
   type PublisherPuzzle,
 } from '@/lib/publisher-orbs'
-import { GAMES, getPlayer, logResult } from '@/lib/results'
+import { GAMES, getPlayer, logResult, markStarted } from '@/lib/results'
 import { STATE_PULLED } from '@/lib/stateSync'
 import './orbs-puzzles.css'
 
@@ -1839,6 +1839,11 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
   const over = (runs: Record<OrbColor, Progress>) => ORB_COLORS.every((slot) => orbsScored(playable[slot], runs[slot]))
   const finished = over(progress)
   const ranked = day >= PUBLISHER_ORBS_RANKED_FROM && ORB_COLORS.every((slot) => progress[slot].moves)
+  // A day with a move and orbs still to win shows as started on the shelf, including rounds synced from another device.
+  useEffect(() => {
+    const moved = ORB_COLORS.some((slot) => progress[slot].moves?.length || progress[slot].ended)
+    if ((moved || !untouched) && !finished) markStarted('orbs', day)
+  }, [progress, untouched, finished, day])
   const orbs = (slot: OrbColor) => orbsOrbCount(playable[slot], progress[slot])
   const total = ORB_COLORS.reduce((sum, slot) => sum + orbs(slot), 0)
   const share =

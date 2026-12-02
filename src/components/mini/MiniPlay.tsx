@@ -62,6 +62,9 @@ function Menu({ label, items }: { label: string; items: [string, () => void][] }
   )
 }
 
+/** Keeps the player's Autocheck choice across puzzles. */
+const AUTOCHECK = 'mini:autocheck'
+
 export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dailyDay?: string }) {
   const storageKey = runKey('mini', dailyDay ?? 'archive', puzzle.date)
   // A fresh puzzle starts its clock on load; only a puzzle paused by leaving the page asks to continue.
@@ -80,9 +83,18 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     [direction, setDirection] = useState('Across'),
     [clock, setClock] = useState(() => Date.now())
   const [pencil, setPencil] = useState(false),
-    [autocheck, setAutocheck] = useState(false),
+    [autocheck, setAutocheck] = useState(() => {
+      try {
+        return localStorage.getItem(AUTOCHECK) === '1'
+      } catch {
+        return false
+      }
+    }),
     [rebus, setRebus] = useState(false)
-  const [wrong, setWrong] = useState<number[]>([]),
+  // With Autocheck on, a reloaded grid shows its wrong letters again.
+  const [wrong, setWrong] = useState<number[]>(() =>
+      autocheck ? puzzle.cells.flatMap((a, i) => (a && run.entries[i] && run.entries[i] !== a ? [i] : [])) : [],
+    ),
     [message, setMessage] = useState(''),
     [copied, setCopied] = useState(false)
   const save = useCallback(
@@ -130,17 +142,21 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
       save(current.current)
     }
   }, [save])
+  // An unassisted solve sends its time. A grid finished with Check or Reveal sends 0, so it shows as completed on
+  // the shelf and the boards while ranking below every timed solve.
+  const unranked = run.complete && run.assisted && run.firstSolveSeconds === null,
+    solo = run.firstSolveSeconds !== null && !run.assisted
   useEffect(() => {
-    if (dailyDay && run.firstSolveSeconds !== null && !run.assisted)
-      logResult('mini', run.firstSolveSeconds, undefined, dailyDay, {
-        moves: run.entries,
-        seconds: run.firstSolveSeconds,
-        solved: true,
-        sourceDate: puzzle.date,
-        puzzleId: `mini:${puzzle.date}`,
-        scoringVersion: 2,
-      })
-  }, [run.firstSolveSeconds, run.assisted, run.entries, dailyDay, puzzle.date])
+    if (!dailyDay || (!solo && !unranked)) return
+    logResult('mini', solo ? run.firstSolveSeconds! : 0, undefined, dailyDay, {
+      moves: run.entries,
+      seconds: solo ? run.firstSolveSeconds! : Math.round(run.elapsedMs / 1000),
+      solved: solo,
+      sourceDate: puzzle.date,
+      puzzleId: `mini:${puzzle.date}`,
+      scoringVersion: 2,
+    })
+  }, [solo, unranked, run.firstSolveSeconds, run.entries, run.elapsedMs, dailyDay, puzzle.date])
   function focus(i: number, d = direction) {
     if (puzzle.cells[i]) {
       setActive(i)
@@ -209,6 +225,24 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
         ? 'Correct letters revealed. Assisted solve.'
         : 'Checked filled squares. Incorrect letters are marked; confirmed letters are blue.',
     )
+  }
+  /**
+   * Turns Autocheck on or off and keeps the choice for later puzzles. Turning it on checks the letters already in the
+   * grid at once, as the NYT Mini does, without marking the solve assisted.
+   */
+  function toggleAutocheck(on: boolean) {
+    setAutocheck(on)
+    try {
+      localStorage.setItem(AUTOCHECK, on ? '1' : '0')
+    } catch {}
+    if (!on) return setWrong([])
+    const r = current.current,
+      filled = puzzle.cells.flatMap((a, i) => (a && r.entries[i] ? [i] : []))
+    commit({
+      ...r,
+      confirmed: [...new Set([...r.confirmed, ...filled.filter((i) => r.entries[i] === puzzle.cells[i])])],
+    })
+    setWrong(filled.filter((i) => r.entries[i] !== puzzle.cells[i]))
   }
   function clearPuzzle() {
     const r = { ...emptyMini(puzzle), assisted: run.assisted, firstSolveSeconds: run.firstSolveSeconds }
@@ -285,12 +319,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
           <Menu
             label="Check"
             items={[
-              [
-                'Autocheck' + (autocheck ? ' ✓' : ''),
-                () => {
-                  setAutocheck(!autocheck)
-                },
-              ],
+              ['Autocheck' + (autocheck ? ' ✓' : ''), () => toggleAutocheck(!autocheck)],
               ['Square', () => help(false, 'square')],
               ['Word', () => help(false, 'word')],
               ['Puzzle', () => help(false, 'puzzle')],
@@ -354,7 +383,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
             <span className="flex-1 px-2 text-center font-semibold">{status}</span>
           ) : (
             <>
-              <button className="px-2 py-2 text-lg" aria-label="Previous clue" onClick={() => nextClue(-1)}>
+              <button className="min-w-10 px-2 py-2 text-xl" aria-label="Previous clue" onClick={() => nextClue(-1)}>
                 ‹
               </button>
               <span className="flex-1">
@@ -368,7 +397,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                   </>
                 )}
               </span>
-              <button className="px-2 py-2 text-lg" aria-label="Next clue" onClick={() => nextClue(1)}>
+              <button className="min-w-10 px-2 py-2 text-xl" aria-label="Next clue" onClick={() => nextClue(1)}>
                 ›
               </button>
             </>

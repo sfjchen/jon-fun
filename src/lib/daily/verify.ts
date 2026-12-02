@@ -62,7 +62,7 @@ import { validRoomId } from '@/lib/puzzle-rooms/types'
 /** A recomputed result: the score to store and the stats it replaces, or the reason the moves are not a valid game. */
 type Replayed = { score: number; stats: Stats } | string
 /** The sent stats a check may read: the hard-mode claim and the solve time, neither of which the moves can show. */
-type Sent = { hard?: boolean | undefined; seconds?: number | undefined }
+type Sent = { hard?: boolean | undefined; seconds?: number | undefined; solved?: boolean | undefined }
 type Verifier = { moves: z.ZodType; check: (day: string, moves: never, sent: Sent) => Promise<Replayed> }
 
 /**
@@ -142,11 +142,13 @@ export const VERIFIERS: Record<GameId, Verifier> = {
     },
   ),
   // The Mini's grid must match the solution. Its time cannot be replayed, so the sent unassisted time is the score.
+  // A grid finished with Check or Reveal (sent as not solved) is complete but unranked, stored as 0.
   mini: verifier(z.array(z.string().max(10)), async (day, entries, stats) => {
     const pz = (await dailyPuzzle('mini', day)).puzzle as MiniPuzzle
-    if (stats.seconds === undefined) return 'Mini needs a completed solve time'
     if (entries.length !== pz.cells.length || pz.cells.some((a, i) => a && entries[i] !== a))
       return 'The grid is not solved'
+    if (stats.solved === false) return { score: 0, stats: { solved: false } }
+    if (stats.seconds === undefined) return 'Mini needs a completed solve time'
     if (stats.seconds < pz.cells.filter(Boolean).length * MIN_CELL_SECONDS)
       return 'That solve time is too fast to count'
     return { score: stats.seconds, stats: { solved: true } }

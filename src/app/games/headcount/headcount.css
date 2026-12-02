@@ -1135,3 +1135,17 @@
     transition: none;
   }
 }
+
+/* Touch screens: the small top and footer buttons keep their look and get an 8px invisible margin of hit area. */
+@media (pointer: coarse) {
+  .hc-top-btn,
+  .hc-link-btn {
+    position: relative;
+  }
+  .hc-top-btn::after,
+  .hc-link-btn::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+}

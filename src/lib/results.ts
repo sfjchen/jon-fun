@@ -307,17 +307,26 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'contexto') return score > 0 ? `${score} guesses` : 'Gave up'
   if (game === 'maptap' || game === 'perceptle') return `${score}/${GAMES[game].max}`
   return game === 'mini'
-    ? formatTime(Math.round(score))
+    ? score > 0
+      ? formatTime(Math.round(score))
+      : 'Assisted'
     : game === 'connections'
       ? `${Number.isInteger(score) ? score : score.toFixed(1)}/4`
       : game === 'fivefold'
         ? triesLabel(score)
         : formatScore(score)
 }
+/**
+ * Tells whether a finished game ranks below every real score: a Contexto give-up or a Mini solved with Check or
+ * Reveal, both stored as 0. They count as played and finished, and stay out of averages and wins.
+ */
+export function isUnranked(r: { game: GameId; score: number }): boolean {
+  return (r.game === 'contexto' || r.game === 'mini') && r.score === 0
+}
 export function bestGameScore(game: GameId, scores: number[]): number {
   if (!GAMES[game].lowerIsBetter) return Math.max(...scores)
-  if (game !== 'contexto') return Math.min(...scores)
-  // Contexto stores 0 for a give-up, which ranks below any solve.
+  if (game !== 'contexto' && game !== 'mini') return Math.min(...scores)
+  // A give-up or an assisted solve stores 0, which ranks below any real score.
   const done = scores.filter((s) => s > 0)
   return done.length ? Math.min(...done) : 0
 }
@@ -329,7 +338,7 @@ export function compareResults(a: Result, b: Result): number {
     if (ac !== bc) return ac ? -1 : 1
     return ac && bc ? a.stats.seconds! - b.stats.seconds! : b.score - a.score
   }
-  if (a.game === 'contexto' && (a.score === 0) !== (b.score === 0)) return a.score === 0 ? 1 : -1
+  if (isUnranked(a) !== isUnranked(b)) return isUnranked(a) ? 1 : -1
   return (a.score - b.score) * (GAMES[a.game].lowerIsBetter ? 1 : -1)
 }
 export function resultLabel(r: Result): string {
@@ -375,6 +384,18 @@ export function boardName(group: string): string {
 const QUEUE_KEY = 'sfjc_results_queue_v2'
 /** Marks the day a player is mid-game on, per game, so usePlayDay can resume it after a reload past midnight. */
 export const PLAYING_KEY = 'sfjc_playing:'
+/**
+ * Marks a game as started on a day in this browser, which the shelf drawer shows as a half ring until a result lands.
+ * A game already finished that day (at 0) stays finished.
+ */
+export function markStarted(game: string, day: string): void {
+  try {
+    const prev = JSON.parse(localStorage.getItem(PLAYING_KEY + game) ?? 'null') as { day?: string; at?: number } | null
+    if (prev?.day !== day || prev.at) localStorage.setItem(PLAYING_KEY + game, JSON.stringify({ day, at: Date.now() }))
+  } catch {
+    /* Storage can be disabled in a private browser. */
+  }
+}
 export const PLAYER_CHANGED = PLAYER_IDENTITY_CHANGED
 export const RESULTS_CHANGED = 'sfjc-results-changed'
 /** Fires when a result is saved on this device, before it syncs. */

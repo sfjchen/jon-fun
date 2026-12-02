@@ -318,7 +318,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
           <button
             type="button"
             onClick={openHelp}
-            className="inline-flex items-center gap-1 rounded-full bg-[#7daea3] px-3 py-1 text-xs font-semibold text-[#1d2021] transition-colors hover:bg-[#8ec0b5]"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#7daea3] px-3.5 py-1.5 text-base font-semibold text-[#1d2021] transition-colors hover:bg-[#8ec0b5]"
           >
             <span aria-hidden="true">?</span> Help
           </button>
@@ -326,9 +326,9 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
           <button
             type="button"
             onClick={copyShare}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#7daea3] transition-colors hover:underline"
+            className="inline-flex min-h-9 items-center gap-1.5 text-base font-semibold text-[#7daea3] transition-colors hover:underline"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
             </svg>
             Share
@@ -478,7 +478,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
                       aria-selected={idx === activeIndex}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => submitCountry(country)}
-                      className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-sm ${
+                      className={`flex min-h-11 w-full items-center justify-between px-3.5 py-2 text-left text-base ${
                         idx === activeIndex ? 'bg-[#a9b665] text-white' : 'hover:bg-[var(--ink-bg)]'
                       }`}
                     >
@@ -500,7 +500,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-sm font-semibold">Past guesses (click to show/hide):</h3>
+        <h3 className="text-lg font-semibold">Past guesses (click to show/hide):</h3>
         {progress.attempts.length > 0 && (
           <ol className="flex flex-wrap gap-2" aria-label="Guesses">
             {progress.attempts.map((attempt) => {
@@ -513,7 +513,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
                     onClick={() => toggleHiddenCountry(attempt.code)}
                     title={badge.title}
                     aria-pressed={!isHidden}
-                    className={`inline-flex items-center gap-1.5 rounded-md border border-[var(--ink-border)] px-2.5 py-1 text-sm font-medium transition-opacity ${
+                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-md border border-[var(--ink-border)] px-2.5 py-1.5 text-base font-medium transition-opacity ${
                       isHidden
                         ? 'bg-[var(--ink-bg)] line-through opacity-50'
                         : 'bg-[var(--ink-bg)] hover:border-[#a9b665]'
@@ -531,7 +531,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
 
       {!finished && (
         <div className="space-y-2">
-          <h3 className="text-sm font-semibold">Get a hint ({hints.count}/3):</h3>
+          <h3 className="text-lg font-semibold">Get a hint ({hints.count}/3):</h3>
           <div className="space-y-1.5">
             {hintLabels.map((label, idx) => {
               const enabled = hints.count === idx
@@ -542,7 +542,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
                   type="button"
                   disabled={!enabled}
                   onClick={() => revealHint(idx)}
-                  className={`w-full rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
+                  className={`min-h-10 w-full rounded-lg border px-3 py-2 text-base font-medium transition-colors ${
                     enabled
                       ? 'border-[#a9b665] text-[#a9b665] hover:bg-[#a9b665] hover:text-white'
                       : used

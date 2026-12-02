@@ -280,6 +280,11 @@ For each game above that has its loader and server check and no `src/app/games/<
    - Daily Roll: logo and type at the original's sizes (ours about 15% smaller), its row of sun icon, "ARCHIVE & PACKS" pill (our archive) and #N, no extra "?" circle; checkbox under the button as the original.
 
 18. Plain parity - Plain's player (`src/app/games/plain/play.tsx`) is not yet on the shelf. Same bar and method as job 13 against playplain.app (start, each round, reveal, finale, share), then Claude registers it.
+19. Still apart at 375 px after the 2026-12-02 mobile pass (Claude's side-by-sides `~/dev/logs/mobile-1202/<game>.png`, ours left; same bar and method as job 13). Tap targets stay at least 40 px or use the `tap-pad` class (`globals.css`), which adds hit area without changing the look.
+   - Poople: the original's top bar (Poople logo with its emoji, "#N: WORD" centred, Privacy and About links) and the "Yesterday's answer / Show stats / How to play" row under the keyboard; ours shows "ZONE → POOP", a guess count and "#N · Par 5" instead.
+   - Kabloom: the island art is still about 70% of the original's width and detail at 375 px (village row, market, people on the trail).
+   - Worldle: the original has no km, rotate and eye pills under the logo; its settings sit in its header menu. Move ours into a menu in the same place.
+   - MapTap: the cyan bar and score box now match; the bar should sit flush on the globe with no gap, and the city label matches the original's placement once a round starts.
 
 Perceptle and Poople need no crowd data (Claude, 2026-12-01): Perceptle's own end screen calls a stubbed `xn()` that returns null and shows "saved on this browser", and Poople's shows only local guesses and best solution, so ours matches by showing the same and nothing more.
 
