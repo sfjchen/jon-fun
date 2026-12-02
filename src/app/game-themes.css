@@ -147,6 +147,10 @@
 @media (prefers-color-scheme: dark) {
   [data-game-theme='famous'] {
     --ink-bg: #131416;
+    --ink-paper: #1e1f22;
+    --ink-text: #e8eaed;
+    --ink-muted: #a3a8ae;
+    --ink-border: #3c4043;
   }
 }
 [data-game-theme='fermi'] {
@@ -185,6 +189,12 @@
 }
 [data-game-theme='perceptle'] {
   --game-color: var(--g-perceptle);
+  --ink-bg: #0c1014;
+  --ink-paper: #11161c;
+  --ink-text: #e6edf3;
+  --ink-muted: rgba(230, 237, 243, 0.55);
+  --ink-accent: #2ed9ff;
+  --ink-border: rgba(230, 237, 243, 0.16);
 }
 [data-game-theme='poople'] {
   --game-color: var(--g-poople);

@@ -296,13 +296,13 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
   const hintLabels = ['Show next country outline', 'Show all country outlines', 'Show country initials']
 
   return (
-    <section className="travle-board mx-auto w-full max-w-xl space-y-3" data-testid="travle-play">
+    <section className="travle-board mx-auto w-full max-w-[540px] space-y-3" data-testid="travle-play">
       <canvas ref={confettiRef} className="pointer-events-none fixed inset-0 z-50 h-full w-full" />
 
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         <div className="space-y-1 text-center">
-          <p className="text-[13.5px] sm:text-lg">
-            Today I’d like to <b className="font-bold">travle</b> from{' '}
+          <p className="text-[13.5px] sm:text-xl">
+            Today I’d like to <b className="font-bold text-[#ddc7a1]">travle</b> from{' '}
             <b className="font-bold text-[#d3869b]">{puzzle.startName}</b> to{' '}
             <b className="font-bold text-[#7daea3]">{puzzle.targetName}</b>
           </p>
@@ -314,24 +314,31 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-3 text-sm">
+        <div className="flex items-center justify-center gap-4 text-sm">
           <button
             type="button"
             onClick={openHelp}
-            className="inline-flex items-center gap-1 rounded-full bg-[#7daea3] px-3 py-1 text-xs font-semibold text-[#1d2021] transition-colors hover:bg-[#8ec0b5]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#7daea3] px-3 py-1 text-xs font-bold text-[#1d2021] transition-colors hover:bg-[#8ec0b5]"
           >
-            <span aria-hidden="true">?</span> Help
+            <span
+              aria-hidden="true"
+              className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#ebe8df] text-[10px] font-extrabold text-[#2c2b25]"
+            >
+              ?
+            </span>
+            Help
           </button>
 
           <button
             type="button"
             onClick={copyShare}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#7daea3] transition-colors hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7daea3] transition-colors hover:underline"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
             </svg>
-            Share
+            <span className="sm:hidden">Share</span>
+            <span className="hidden sm:inline">Send this route to a friend</span>
           </button>
 
           {finished && (
@@ -500,7 +507,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-sm font-semibold">Past guesses (click to show/hide):</h3>
+        <h3 className="text-[15px] font-medium text-[#ddc7a1]">Past guesses (click to show/hide):</h3>
         {progress.attempts.length > 0 && (
           <ol className="flex flex-wrap gap-2" aria-label="Guesses">
             {progress.attempts.map((attempt) => {
@@ -531,7 +538,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
 
       {!finished && (
         <div className="space-y-2">
-          <h3 className="text-sm font-semibold">Get a hint ({hints.count}/3):</h3>
+          <h3 className="text-[15px] font-medium text-[#ddc7a1]">Get a hint ({hints.count}/3):</h3>
           <div className="space-y-1.5">
             {hintLabels.map((label, idx) => {
               const enabled = hints.count === idx
