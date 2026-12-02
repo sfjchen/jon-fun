@@ -647,10 +647,13 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
-            className="min-h-11 flex-1 rounded-lg border border-[var(--ink-border)] bg-[var(--ink-bg)] px-3 text-base"
+            className="min-h-11 flex-1 rounded-2xl border-2 border-[#67c3f3] bg-[var(--ink-bg)] px-3.5 text-sm sm:text-base"
           />
-          <button type="submit" className={button}>
-            Add
+          <button
+            type="submit"
+            className="min-h-11 shrink-0 rounded-full bg-[#4c88d8] px-5 text-sm font-bold text-white shadow-[0_3px_0_#2b5ea3] transition-colors hover:bg-[#5c96e4] active:translate-y-0.5"
+          >
+            Go
           </button>
         </form>
       )}

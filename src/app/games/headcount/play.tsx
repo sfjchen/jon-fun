@@ -90,7 +90,10 @@ function Room({ q, onGuess }: { q: Question; onGuess: (g: Guess) => void }) {
             <div className="hc-pie-seg" style={{ width: `${100 - values[0]!}%`, backgroundColor: '#8b7cff' }} />
           </div>
           <input
-            className="block h-9 w-full accent-[#ff4f8b]"
+            className="hc-slider block h-9 w-full"
+            style={{
+              background: `linear-gradient(to right, #ffb547 0%, #ffb547 ${values[0]}%, rgba(244, 237, 228, 0.25) ${values[0]}%, rgba(244, 237, 228, 0.25) 100%)`,
+            }}
             type="range"
             min="0"
             max="100"
@@ -259,12 +262,14 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
           </div>
 
           <svg
-            viewBox="0 0 240 220"
-            className="block h-auto w-full"
+            viewBox="0 -26 240 246"
+            className="hc-door-svg"
             shapeRendering="crispEdges"
             role="img"
             aria-label="Headcount party door"
           >
+            {/* Awning extension above marquee */}
+            <rect x="0" y="-26" width="240" height="26" fill="#8b8378" />
             {/* Brick walls left and right */}
             <rect x="0" y="0" width="240" height="164" fill="#d9d2c5" />
             <g fill="#c4bcad">

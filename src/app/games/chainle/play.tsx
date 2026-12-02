@@ -56,8 +56,8 @@ const SHARE_TIERS: [number, string][] = [
 
 const CHAINLE_EPOCH = Date.UTC(2026, 7, 20)
 
-/** Formats YYYY-MM-DD as "Tuesday, December 1, puzzle 104" matching chainle.io. */
-function formatChainleDate(date: string): string {
+/** Formats YYYY-MM-DD as "Tuesday, December 1, puzzle 104" (or without puzzle number) matching chainle.io. */
+function formatChainleDate(date: string, withNumber = true): string {
   const [y, m, d] = date.split('-').map(Number)
   if (!y || !m || !d) return date
   const ms = Date.UTC(y, m - 1, d)
@@ -67,6 +67,7 @@ function formatChainleDate(date: string): string {
     day: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(ms))
+  if (!withNumber) return label
   const num = Math.round((ms - CHAINLE_EPOCH) / 86400000) + 1
   return num >= 1 ? `${label}, puzzle ${num}` : label
 }
@@ -133,6 +134,9 @@ function drawLink(
   const height = len * 0.6
   const wire = Math.max(1.4, height * 0.2)
   ctx.save()
+  ctx.shadowColor = 'rgba(29, 43, 48, 0.2)'
+  ctx.shadowBlur = wire * 2.2
+  ctx.shadowOffsetY = height * 0.25
   ctx.translate(x, y)
   ctx.rotate(angle)
   if (!flat) {
@@ -262,10 +266,28 @@ function ChainCanvas({
       list.push({ x: nx, y: ny, px: nx - d.x * v, py: ny - d.y * v })
     }
 
+    const pullTip = (s: 0 | 1) => {
+      const list = sides[s]
+      if (list.length < 2) return
+      const tip = list[list.length - 1]!
+      const count = list.length - 1
+      const m = s === 0 ? mountA : mountB
+      const d = dir(s)
+      const halfSpan = Math.hypot(mountB.x - mountA.x, mountB.y - mountA.y) / 2
+      const sag = Math.max(0.06, Math.abs(d.x))
+      const reach = count >= perSide ? halfSpan : Math.min(count * pitch * (0.955 + (1 - sag) * 0.035), halfSpan - pitch * 0.5)
+      const tx = m.x + d.x * reach
+      const ty = m.y + d.y * reach
+      tip.x += (tx - tip.x) * 0.09
+      tip.y += (ty - tip.y) * 0.09
+    }
+
     const substep = () => {
       const g = 0.22
       for (const s of [0, 1] as const) {
         const list = sides[s]
+        const d = dir(s)
+        const sag = Math.max(0.06, Math.abs(d.x))
         for (let i = 1; i < list.length; i++) {
           const n = list[i]!
           const vx = (n.x - n.px) * 0.985
@@ -273,7 +295,7 @@ function ChainCanvas({
           n.px = n.x
           n.py = n.y
           n.x += vx
-          n.y += vy + g
+          n.y += vy + g * sag
         }
       }
       for (let iter = 0; iter < 6; iter++) {
@@ -310,6 +332,9 @@ function ChainCanvas({
           a.y = my
           b.x = mx
           b.y = my
+        } else {
+          if (held?.side !== 0) pullTip(0)
+          if (held?.side !== 1) pullTip(1)
         }
         if (held) {
           const n = sides[held.side][held.idx]
@@ -346,7 +371,7 @@ function ChainCanvas({
       for (let i = 0; i < aCount; i++) addNode(0, false)
       for (let i = 0; i < bCount; i++) addNode(1, false)
       if (!animate && target.a >= 8 && target.b >= 8) joined = true
-      for (let i = 0; i < 120; i++) substep()
+      for (let i = 0; i < 360; i++) substep()
     }
 
     const render = (now: number) => {
@@ -615,6 +640,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   const [started, setStarted] = useState(false)
   const [served, setServed] = useState<{ run: string; points: number[] }>({ run: '', points: [] })
   const [revealedIdx, setRevealedIdx] = useState<number | null>(null)
+  const [linking, setLinking] = useState(false)
   const [freshFinal, setFreshFinal] = useState(false)
   const [busy, setBusy] = useState(false)
   const [retry, setRetry] = useState(0)
@@ -656,6 +682,12 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
     }
   }, [puzzle.scoring, puzzle.date, run, served.run, retry])
 
+  useEffect(() => {
+    if (!linking) return
+    const timer = setTimeout(() => setLinking(false), 650)
+    return () => clearTimeout(timer)
+  }, [linking])
+
   if (!moves) return <p className="chainle-board">Loading round…</p>
 
   if (moves.length === 0 && !started && revealedIdx === null) {
@@ -666,7 +698,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
             <FitWord className="chainle-plate__word" word="chain" />
           </span>
           <span className="chainle-gap-wrap">
-            <ChainCanvas className="chainle-gap" links={{ a: 8, b: 8 }} animate={false} />
+            <ChainCanvas className="chainle-gap" links={{ a: 8, b: 8 }} animate />
           </span>
           <span className="chainle-plate chainle-plate--right">
             <FitWord className="chainle-plate__word" word="le" />
@@ -822,6 +854,8 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
 
     setNotice('')
     if (next.length === 5) logResult('chainle', scored, 5, puzzle.date, { moves: next, sourceDate: puzzle.date })
+    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setLinking(!reduced)
     setMoves(next)
     setRevealedIdx(moves!.length)
     try {
@@ -835,7 +869,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   if (!round) {
     return (
       <section className="chainle-board chainle-final">
-        <p className="chainle-final__date">{puzzle.date}</p>
+        <p className="chainle-final__date">{formatChainleDate(puzzle.date, false)}</p>
         <h1 className="chainle-final__total" data-testid="chainle-result">
           <AnimatedNumber to={total} duration={1.4} instant={!freshFinal} />
           <span className="chainle-final__of">/5,000</span>
@@ -868,7 +902,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
                         key={j}
                         className="chainle-tally__trio-chain"
                         links={{ a: lk, b: lk }}
-                        mounts={{ a: { x: 0.1 + j * 0.4, y: 0 }, b: { x: 0.5, y: 1 } }}
+                        mounts={{ a: { x: 0.1 + j * 0.4, y: 0.05 }, b: { x: 0.5, y: 0.95 } }}
                         animate={false}
                         still
                       />
@@ -882,7 +916,8 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
             )
           })}
         </ol>
-        <p className="chainle-final__note">
+        <p className="chainle-final__note">That was today&apos;s puzzle. A new one arrives tomorrow.</p>
+        <p className="chainle-final__saved">
           <SavedNote />
         </p>
         <div className="chainle-final__actions">
@@ -902,6 +937,9 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
           >
             Copy result
           </button>
+          <Link href="/games/chainle/archive" className="chainle-btn chainle-btn--secondary">
+            Browse archive
+          </Link>
         </div>
         <p role="status" className="chainle-note">
           {notice}
@@ -913,7 +951,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   const format = FORMAT_INFO.find((f) => f.count === round.anchors.length) ?? FORMAT_INFO[0]
   const isOne = round.anchors.length === 1
   const isTrio = round.anchors.length === 3
-  const showHint = activeIdx === 0 && !isRevealed
+  const showHint = !isRevealed && !puzzle.pairs.slice(0, activeIdx).some((p) => p.anchors.length === round.anchors.length)
   const inputProps: Omit<InputHTMLAttributes<HTMLInputElement>, 'value'> & { value: string } = {
     form: 'chainle-ask-form',
     value: guess,
@@ -1050,6 +1088,10 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
               {notice || (busy ? 'Getting the word scores ready…' : '')}
             </p>
           </div>
+        ) : linking ? (
+          <p className="chainle-ask__prompt">
+            Linking with <span className="chainle-reveal__word">{revealedWord}</span>
+          </p>
         ) : (
           <div className="chainle-reveal">
             <p className="chainle-ask__prompt">

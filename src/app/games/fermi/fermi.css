@@ -31,8 +31,7 @@
   font-weight: 700;
   color: #ffe566;
   display: inline-block;
-  padding: 0 6px;
-  background: linear-gradient(180deg, transparent 58%, rgba(255, 229, 102, 0.22) 58% 92%, transparent 92%);
+  padding: 0 4px;
 }
 
 .fermi-howto-title {

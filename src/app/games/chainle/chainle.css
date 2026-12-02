@@ -52,9 +52,13 @@
   }
 }
 
-.chainle-board :focus-visible {
+.chainle-board :focus-visible:not(.chainle-plate__input):not(.chainle-ask__input) {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
+}
+
+.chainle-board .chainle-plate__input:focus-visible {
+  outline: none;
 }
 
 .chainle-rail {
@@ -690,7 +694,7 @@
 }
 
 .chainle-note--error {
-  color: var(--error);
+  color: var(--ink);
 }
 
 .chainle-shake {
@@ -866,6 +870,14 @@
   margin: 1.5rem 0 0;
   font-style: italic;
   font-size: 0.9375rem;
+}
+
+.chainle-final__saved {
+  font-family: var(--serif);
+  color: var(--ink-soft);
+  margin: 0.5rem 0 0;
+  font-style: italic;
+  font-size: 0.875rem;
 }
 
 .chainle-final__actions {
