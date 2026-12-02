@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 42,
+  "sourceDate": "2026-12-01",
+  "sourceUrl": "https://headcountgame.com/archive/42",
+  "payload": {
+    "date": "2026-12-01",
+    "party": {
+      "date": "2026-12-01",
+      "number": 42,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Is it OK to recline your seat on a plane?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            53,
+            47
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "What's the best present to get?",
+          "options": [
+            "Something picked out",
+            "Cash",
+            "Experience",
+            "Gift card"
+          ],
+          "crowd": [
+            38,
+            34,
+            23,
+            5
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many books did you read in the last year?",
+          "unit": "books",
+          "median": 4
+        },
+        {
+          "type": "underdog",
+          "text": "You have to play one of these sports. Which?",
+          "options": [
+            "Volleyball",
+            "Soccer (football)",
+            "Basketball",
+            "Tennis"
+          ],
+          "crowd": [
+            31,
+            25,
+            22,
+            22
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "You're out with people and realize your deodorant has failed. You...",
+          "options": [
+            "Keep your arms down and carry on",
+            "Wash up in a bathroom",
+            "Mention it before anyone else does",
+            "Head home"
+          ],
+          "crowd": [
+            59,
+            28,
+            10,
+            3
+          ]
+        }
+      ]
+    }
+  }
+}
