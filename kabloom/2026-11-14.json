@@ -1,0 +1,5564 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 20,
+  "sourceDate": "2026-11-14",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "History",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a leader of ancient Rome.",
+        "accepted": [
+          "person:julius-caesar",
+          "person:augustus",
+          "person:nero",
+          "person:marcus-aurelius",
+          "person:caligula",
+          "person:constantine-the-great",
+          "person:mark-antony",
+          "person:brutus",
+          "person:pompey",
+          "person:cicero",
+          "person:Q175121",
+          "person:Q483783",
+          "person:scipio-africanus",
+          "person:Q177975",
+          "person:Q105452",
+          "person:Q48174",
+          "person:Q191039",
+          "person:Q207370",
+          "person:Q212109",
+          "person:Q297183",
+          "person:justinian-i",
+          "person:Q130601",
+          "person:xh-romulus",
+          "person:Q193047",
+          "person:xh-cincinnatus",
+          "person:Q193506",
+          "person:Q180081",
+          "person:xh-fabius-maximus",
+          "person:xh-pontius-pilate",
+          "person:tiberius",
+          "person:claudius",
+          "person:trajan",
+          "person:hadrian",
+          "person:commodus",
+          "person:Q1419",
+          "person:Q1421",
+          "person:Q1423",
+          "person:Q43107",
+          "person:Q46696",
+          "person:Q33941",
+          "person:Q1429",
+          "person:Q1442",
+          "person:Q1414",
+          "person:Q1446",
+          "person:Q1416",
+          "person:Q46780",
+          "person:Q1417",
+          "person:Q1762",
+          "person:Q1424",
+          "person:Q1769",
+          "person:Q1830",
+          "person:Q1440",
+          "person:Q1752",
+          "person:Q1436",
+          "person:Q131195",
+          "person:Q1817",
+          "person:Q46418",
+          "person:Q160353",
+          "person:Q1433",
+          "person:Q46720",
+          "person:Q46750",
+          "person:Q1777",
+          "person:Q172471",
+          "person:Q46762",
+          "person:Q1782",
+          "person:Q1812",
+          "person:Q184549",
+          "person:Q181764",
+          "person:Q46734",
+          "person:Q104475",
+          "person:Q183089",
+          "person:Q46768",
+          "person:Q187068",
+          "person:Q1797",
+          "person:Q172168",
+          "person:Q177980",
+          "person:Q185844",
+          "person:Q34074",
+          "person:Q171023",
+          "person:Q177988",
+          "person:Q182070",
+          "person:Q1805",
+          "person:Q1803",
+          "person:Q189108",
+          "person:Q187004",
+          "person:Q46840",
+          "person:Q199946",
+          "person:Q185538",
+          "person:Q190097",
+          "person:Q46814",
+          "person:Q46837",
+          "person:Q189095",
+          "person:Q46846",
+          "person:Q46821",
+          "person:Q202222",
+          "person:Q273253",
+          "person:Q211396",
+          "person:Q297494"
+        ],
+        "publisherQuestion": {
+          "text": "Name a leader of ancient Rome.",
+          "short": "A leader of ancient Rome",
+          "seconds": 25,
+          "accept": [
+            "person:julius-caesar",
+            "person:augustus",
+            "person:nero",
+            "person:marcus-aurelius",
+            "person:caligula",
+            "person:constantine-the-great",
+            "person:mark-antony",
+            "person:brutus",
+            "person:pompey",
+            "person:cicero",
+            "person:Q175121",
+            "person:Q483783",
+            "person:scipio-africanus",
+            "person:Q177975",
+            "person:Q105452",
+            "person:Q48174",
+            "person:Q191039",
+            "person:Q207370",
+            "person:Q212109",
+            "person:Q297183",
+            "person:justinian-i",
+            "person:Q130601",
+            "person:xh-romulus",
+            "person:Q193047",
+            "person:xh-cincinnatus",
+            "person:Q193506",
+            "person:Q180081",
+            "person:xh-fabius-maximus",
+            "person:xh-pontius-pilate",
+            "person:tiberius",
+            "person:claudius",
+            "person:trajan",
+            "person:hadrian",
+            "person:commodus",
+            "person:Q1419",
+            "person:Q1421",
+            "person:Q1423",
+            "person:Q43107",
+            "person:Q46696",
+            "person:Q33941",
+            "person:Q1429",
+            "person:Q1442",
+            "person:Q1414",
+            "person:Q1446",
+            "person:Q1416",
+            "person:Q46780",
+            "person:Q1417",
+            "person:Q1762",
+            "person:Q1424",
+            "person:Q1769",
+            "person:Q1830",
+            "person:Q1440",
+            "person:Q1752",
+            "person:Q1436",
+            "person:Q131195",
+            "person:Q1817",
+            "person:Q46418",
+            "person:Q160353",
+            "person:Q1433",
+            "person:Q46720",
+            "person:Q46750",
+            "person:Q1777",
+            "person:Q172471",
+            "person:Q46762",
+            "person:Q1782",
+            "person:Q1812",
+            "person:Q184549",
+            "person:Q181764",
+            "person:Q46734",
+            "person:Q104475",
+            "person:Q183089",
+            "person:Q46768",
+            "person:Q187068",
+            "person:Q1797",
+            "person:Q172168",
+            "person:Q177980",
+            "person:Q185844",
+            "person:Q34074",
+            "person:Q171023",
+            "person:Q177988",
+            "person:Q182070",
+            "person:Q1805",
+            "person:Q1803",
+            "person:Q189108",
+            "person:Q187004",
+            "person:Q46840",
+            "person:Q199946",
+            "person:Q185538",
+            "person:Q190097",
+            "person:Q46814",
+            "person:Q46837",
+            "person:Q189095",
+            "person:Q46846",
+            "person:Q46821",
+            "person:Q202222",
+            "person:Q273253",
+            "person:Q211396",
+            "person:Q297494"
+          ],
+          "obvious": [
+            "person:julius-caesar"
+          ],
+          "top": [
+            "Julius Caesar",
+            "Augustus",
+            "Nero",
+            "Marcus Aurelius",
+            "Caligula",
+            "Constantine the Great",
+            "Mark Antony",
+            "Brutus"
+          ],
+          "obviousName": "Julius Caesar"
+        }
+      },
+      {
+        "prompt": "Which ruler went down in history as “the Great”?",
+        "accepted": [
+          "person:alexander-the-great",
+          "person:catherine-the-great",
+          "person:peter-the-great",
+          "person:alfred-the-great",
+          "person:cyrus-the-great",
+          "person:frederick-the-great",
+          "person:constantine-the-great",
+          "person:herod-the-great",
+          "person:charlemagne",
+          "person:ramesses-ii",
+          "person:pompey",
+          "person:ashoka",
+          "person:xerxes-i",
+          "person:louis-xiv",
+          "person:Q46696",
+          "person:justinian-i",
+          "person:Q171185",
+          "person:kamehameha-i",
+          "person:Q199461",
+          "person:Q52938",
+          "person:Q936976",
+          "person:Q185126",
+          "person:Q43954",
+          "person:Q42827",
+          "person:genghis-khan",
+          "person:napoleon",
+          "person:darius-the-great",
+          "person:sejong-the-great",
+          "person:pakal-the-great",
+          "person:cnut-the-great",
+          "person:akbar",
+          "person:Q43915",
+          "person:Q105105",
+          "person:Q171349",
+          "person:Q14974",
+          "person:Q201303",
+          "person:Q3365",
+          "person:Q53457",
+          "person:Q218186",
+          "person:Q218134",
+          "person:Q152727"
+        ],
+        "publisherQuestion": {
+          "text": "Which ruler went down in history as “the Great”?",
+          "short": "Went down as “the Great”",
+          "seconds": 25,
+          "accept": [
+            "person:alexander-the-great",
+            "person:catherine-the-great",
+            "person:peter-the-great",
+            "person:alfred-the-great",
+            "person:cyrus-the-great",
+            "person:frederick-the-great",
+            "person:constantine-the-great",
+            "person:herod-the-great",
+            "person:charlemagne",
+            "person:ramesses-ii",
+            "person:pompey",
+            "person:ashoka",
+            "person:xerxes-i",
+            "person:louis-xiv",
+            "person:Q46696",
+            "person:justinian-i",
+            "person:Q171185",
+            "person:kamehameha-i",
+            "person:Q199461",
+            "person:Q52938",
+            "person:Q936976",
+            "person:Q185126",
+            "person:Q43954",
+            "person:Q42827",
+            "person:genghis-khan",
+            "person:napoleon",
+            "person:darius-the-great",
+            "person:sejong-the-great",
+            "person:pakal-the-great",
+            "person:cnut-the-great",
+            "person:akbar",
+            "person:Q43915",
+            "person:Q105105",
+            "person:Q171349",
+            "person:Q14974",
+            "person:Q201303",
+            "person:Q3365",
+            "person:Q53457",
+            "person:Q218186",
+            "person:Q218134",
+            "person:Q152727"
+          ],
+          "obvious": [
+            "person:alexander-the-great"
+          ],
+          "top": [
+            "Alexander the Great",
+            "Catherine the Great",
+            "Peter the Great",
+            "Alfred the Great",
+            "Cyrus the Great",
+            "Frederick the Great",
+            "Constantine the Great",
+            "Herod the Great"
+          ],
+          "obviousName": "Alexander the Great"
+        }
+      },
+      {
+        "prompt": "Pick a pharaoh or queen who reigned over ancient Egypt.",
+        "accepted": [
+          "person:cleopatra",
+          "person:tutankhamun",
+          "person:ramesses-ii",
+          "person:nefertiti",
+          "person:hatshepsut",
+          "person:Q161904",
+          "person:akhenaten",
+          "person:Q157899",
+          "person:Q157918",
+          "person:Q42606",
+          "person:Q174367",
+          "person:Q189582",
+          "person:Q189574",
+          "person:Q199861",
+          "person:Q200986",
+          "person:Q189371",
+          "person:Q210535",
+          "person:Q230863",
+          "person:Q1528",
+          "person:Q1526",
+          "person:Q158043",
+          "person:Q6198",
+          "person:Q125102",
+          "person:Q158003",
+          "person:Q146029",
+          "person:Q157995",
+          "person:Q157962",
+          "person:Q158025",
+          "person:Q157985",
+          "person:Q157966",
+          "person:Q158052",
+          "person:Q296439",
+          "person:Q19248",
+          "person:Q313126",
+          "person:Q7222",
+          "person:Q311811",
+          "person:Q244985",
+          "person:Q228951",
+          "person:xh-twosret",
+          "person:xh-taharqa",
+          "person:xh-psamtik-i",
+          "person:alexander-the-great",
+          "person:Q295530",
+          "person:Q207847",
+          "person:Q168261",
+          "person:Q39576",
+          "person:Q39602",
+          "person:Q39595",
+          "person:Q39957",
+          "person:Q39952",
+          "person:Q3350",
+          "person:Q3340",
+          "person:Q3345",
+          "person:Q39991",
+          "person:Q39938",
+          "person:Q40017",
+          "person:Q39589",
+          "person:Q40252",
+          "person:Q40247",
+          "person:Q40003",
+          "person:Q40234",
+          "person:Q40258",
+          "person:Q40022"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a pharaoh or queen who reigned over ancient Egypt.",
+          "short": "Reigned over ancient Egypt",
+          "seconds": 25,
+          "accept": [
+            "person:cleopatra",
+            "person:tutankhamun",
+            "person:ramesses-ii",
+            "person:nefertiti",
+            "person:hatshepsut",
+            "person:Q161904",
+            "person:akhenaten",
+            "person:Q157899",
+            "person:Q157918",
+            "person:Q42606",
+            "person:Q174367",
+            "person:Q189582",
+            "person:Q189574",
+            "person:Q199861",
+            "person:Q200986",
+            "person:Q189371",
+            "person:Q210535",
+            "person:Q230863",
+            "person:Q1528",
+            "person:Q1526",
+            "person:Q158043",
+            "person:Q6198",
+            "person:Q125102",
+            "person:Q158003",
+            "person:Q146029",
+            "person:Q157995",
+            "person:Q157962",
+            "person:Q158025",
+            "person:Q157985",
+            "person:Q157966",
+            "person:Q158052",
+            "person:Q296439",
+            "person:Q19248",
+            "person:Q313126",
+            "person:Q7222",
+            "person:Q311811",
+            "person:Q244985",
+            "person:Q228951",
+            "person:xh-twosret",
+            "person:xh-taharqa",
+            "person:xh-psamtik-i",
+            "person:alexander-the-great",
+            "person:Q295530",
+            "person:Q207847",
+            "person:Q168261",
+            "person:Q39576",
+            "person:Q39602",
+            "person:Q39595",
+            "person:Q39957",
+            "person:Q39952",
+            "person:Q3350",
+            "person:Q3340",
+            "person:Q3345",
+            "person:Q39991",
+            "person:Q39938",
+            "person:Q40017",
+            "person:Q39589",
+            "person:Q40252",
+            "person:Q40247",
+            "person:Q40003",
+            "person:Q40234",
+            "person:Q40258",
+            "person:Q40022"
+          ],
+          "obvious": [
+            "person:cleopatra",
+            "person:tutankhamun"
+          ],
+          "top": [
+            "Cleopatra",
+            "Tutankhamun",
+            "Ramesses II",
+            "Nefertiti",
+            "Hatshepsut",
+            "Khufu",
+            "Akhenaten",
+            "Thutmose III"
+          ],
+          "obviousName": "Cleopatra"
+        }
+      },
+      {
+        "prompt": "Name a famous queen from history.",
+        "accepted": [
+          "person:cleopatra",
+          "person:queen-elizabeth-ii",
+          "person:queen-victoria",
+          "person:elizabeth-i",
+          "person:marie-antoinette",
+          "person:catherine-the-great",
+          "person:nefertiti",
+          "person:mary-queen-of-scots",
+          "person:anne-boleyn",
+          "person:mary-i-of-england",
+          "person:isabella-i-of-castile",
+          "person:hatshepsut",
+          "person:boudica",
+          "person:maria-theresa",
+          "person:Q119702",
+          "person:Q130812",
+          "person:Q162356",
+          "person:Q10633",
+          "person:Q152239",
+          "person:Q162819",
+          "person:Q182637",
+          "person:Q57126",
+          "person:Q188926",
+          "person:Q192943",
+          "person:eleanor-of-aquitaine",
+          "person:Q150872",
+          "person:Q207953",
+          "person:Q231145",
+          "person:Q161159",
+          "person:Q152260",
+          "person:Q76927",
+          "person:Q848615",
+          "person:Q588852",
+          "person:Q228885",
+          "person:Q131552",
+          "person:Q182021",
+          "person:Q151209",
+          "person:Q220845",
+          "person:Q190058",
+          "person:Q229286",
+          "person:Q171480",
+          "person:Q157130",
+          "person:Q157491",
+          "person:Q231674",
+          "person:Q152549",
+          "person:Q201143",
+          "person:Q230889",
+          "person:Q230073",
+          "person:Q171136",
+          "person:Q183085",
+          "person:Q156548",
+          "person:Q331575",
+          "person:Q52937",
+          "person:Q52933",
+          "person:Q152308",
+          "person:Q230238",
+          "person:Q211749",
+          "person:Q202266",
+          "person:Q102139",
+          "person:Q131045",
+          "person:Q154423",
+          "person:Q229159",
+          "person:Q150747",
+          "person:Q154946",
+          "person:Q29574",
+          "person:Q130752",
+          "person:Q15208",
+          "person:Q160165",
+          "person:Q152094",
+          "person:empress-elisabeth",
+          "person:Q50926",
+          "person:Q158229",
+          "person:Q152782",
+          "person:Q53449",
+          "person:Q233989",
+          "person:Q154412",
+          "person:Q244007",
+          "person:Q57666",
+          "person:Q57629",
+          "person:Q155178",
+          "person:Q773874",
+          "person:Q221145",
+          "person:Q149192",
+          "person:Q170335",
+          "person:Q204843",
+          "person:Q41666",
+          "person:Q41659",
+          "person:Q206737",
+          "person:Q371670",
+          "person:Q469701",
+          "person:Q154732",
+          "person:Q229871",
+          "person:Q237907",
+          "person:Q229246",
+          "person:zenobia",
+          "person:Q464777",
+          "person:Q223134",
+          "person:Q210535",
+          "person:Q230863",
+          "person:Q228951",
+          "person:xh-twosret",
+          "person:Q152230",
+          "person:Q230548",
+          "person:Q40252",
+          "person:Q40247",
+          "person:Q40003",
+          "person:Q40234",
+          "person:Q40258",
+          "person:Q40022",
+          "person:wu-zetian",
+          "person:empress-dowager-cixi",
+          "person:Q87610",
+          "person:Q234805",
+          "person:Q231693",
+          "person:Q541530",
+          "person:Q465076",
+          "person:Q181878",
+          "person:rani-lakshmibai",
+          "person:Q107288",
+          "person:queen-nzinga",
+          "person:Q148524",
+          "person:Q164518",
+          "person:Q238539",
+          "person:Q233326"
+        ],
+        "publisherQuestion": {
+          "text": "Name a famous queen from history.",
+          "short": "A famous queen",
+          "seconds": 25,
+          "accept": [
+            "person:cleopatra",
+            "person:queen-elizabeth-ii",
+            "person:queen-victoria",
+            "person:elizabeth-i",
+            "person:marie-antoinette",
+            "person:catherine-the-great",
+            "person:nefertiti",
+            "person:mary-queen-of-scots",
+            "person:anne-boleyn",
+            "person:mary-i-of-england",
+            "person:isabella-i-of-castile",
+            "person:hatshepsut",
+            "person:boudica",
+            "person:maria-theresa",
+            "person:Q119702",
+            "person:Q130812",
+            "person:Q162356",
+            "person:Q10633",
+            "person:Q152239",
+            "person:Q162819",
+            "person:Q182637",
+            "person:Q57126",
+            "person:Q188926",
+            "person:Q192943",
+            "person:eleanor-of-aquitaine",
+            "person:Q150872",
+            "person:Q207953",
+            "person:Q231145",
+            "person:Q161159",
+            "person:Q152260",
+            "person:Q76927",
+            "person:Q848615",
+            "person:Q588852",
+            "person:Q228885",
+            "person:Q131552",
+            "person:Q182021",
+            "person:Q151209",
+            "person:Q220845",
+            "person:Q190058",
+            "person:Q229286",
+            "person:Q171480",
+            "person:Q157130",
+            "person:Q157491",
+            "person:Q231674",
+            "person:Q152549",
+            "person:Q201143",
+            "person:Q230889",
+            "person:Q230073",
+            "person:Q171136",
+            "person:Q183085",
+            "person:Q156548",
+            "person:Q331575",
+            "person:Q52937",
+            "person:Q52933",
+            "person:Q152308",
+            "person:Q230238",
+            "person:Q211749",
+            "person:Q202266",
+            "person:Q102139",
+            "person:Q131045",
+            "person:Q154423",
+            "person:Q229159",
+            "person:Q150747",
+            "person:Q154946",
+            "person:Q29574",
+            "person:Q130752",
+            "person:Q15208",
+            "person:Q160165",
+            "person:Q152094",
+            "person:empress-elisabeth",
+            "person:Q50926",
+            "person:Q158229",
+            "person:Q152782",
+            "person:Q53449",
+            "person:Q233989",
+            "person:Q154412",
+            "person:Q244007",
+            "person:Q57666",
+            "person:Q57629",
+            "person:Q155178",
+            "person:Q773874",
+            "person:Q221145",
+            "person:Q149192",
+            "person:Q170335",
+            "person:Q204843",
+            "person:Q41666",
+            "person:Q41659",
+            "person:Q206737",
+            "person:Q371670",
+            "person:Q469701",
+            "person:Q154732",
+            "person:Q229871",
+            "person:Q237907",
+            "person:Q229246",
+            "person:zenobia",
+            "person:Q464777",
+            "person:Q223134",
+            "person:Q210535",
+            "person:Q230863",
+            "person:Q228951",
+            "person:xh-twosret",
+            "person:Q152230",
+            "person:Q230548",
+            "person:Q40252",
+            "person:Q40247",
+            "person:Q40003",
+            "person:Q40234",
+            "person:Q40258",
+            "person:Q40022",
+            "person:wu-zetian",
+            "person:empress-dowager-cixi",
+            "person:Q87610",
+            "person:Q234805",
+            "person:Q231693",
+            "person:Q541530",
+            "person:Q465076",
+            "person:Q181878",
+            "person:rani-lakshmibai",
+            "person:Q107288",
+            "person:queen-nzinga",
+            "person:Q148524",
+            "person:Q164518",
+            "person:Q238539",
+            "person:Q233326"
+          ],
+          "obvious": [
+            "person:cleopatra",
+            "person:queen-elizabeth-ii",
+            "person:queen-victoria"
+          ],
+          "top": [
+            "Cleopatra",
+            "Queen Elizabeth II",
+            "Queen Victoria",
+            "Elizabeth I",
+            "Marie Antoinette",
+            "Catherine the Great",
+            "Nefertiti",
+            "Mary, Queen of Scots"
+          ],
+          "obviousName": "Cleopatra",
+          "was": [
+            "person:genghis-khan",
+            "person:napoleon",
+            "person:alexander-the-great",
+            "person:julius-caesar",
+            "person:attila",
+            "person:william-the-conqueror",
+            "person:charlemagne",
+            "person:hannibal",
+            "person:kublai-khan",
+            "person:timur",
+            "person:cyrus-the-great",
+            "person:hernan-cortes",
+            "person:francisco-pizarro",
+            "person:suleiman-the-magnificent",
+            "person:mehmed-ii",
+            "person:saladin",
+            "person:augustus",
+            "person:trajan",
+            "person:xerxes-i",
+            "person:darius-the-great",
+            "person:qin-shi-huang",
+            "person:ashoka",
+            "person:akbar",
+            "person:babur",
+            "person:shaka-zulu",
+            "person:peter-the-great",
+            "person:frederick-the-great",
+            "person:louis-xiv",
+            "person:henry-v",
+            "person:edward-i",
+            "person:cnut-the-great",
+            "person:ramesses-ii",
+            "person:Q157899",
+            "person:philip-ii-of-macedon",
+            "person:pompey",
+            "person:scipio-africanus",
+            "person:ivan-the-terrible",
+            "person:montezuma-ii",
+            "person:pachacuti",
+            "person:huayna-capac",
+            "person:kamehameha-i",
+            "person:shivaji",
+            "person:sundiata-keita",
+            "person:charles-v",
+            "person:philip-ii-of-spain",
+            "person:otto-von-bismarck",
+            "person:Q7721",
+            "person:adolf-hitler",
+            "person:benito-mussolini",
+            "person:joseph-stalin",
+            "person:hirohito",
+            "person:Q160847",
+            "person:richard-the-lionheart",
+            "person:Q26918",
+            "person:Q8467",
+            "person:Q189271",
+            "person:Q175138",
+            "person:Q177320",
+            "person:Q7519",
+            "person:nebuchadnezzar-ii",
+            "person:Q199461",
+            "person:hammurabi",
+            "person:Q171191",
+            "person:mansa-musa",
+            "person:oliver-cromwell",
+            "person:harald-hardrada",
+            "person:Q273773",
+            "person:Q314492",
+            "person:Q102371",
+            "person:clovis-i",
+            "person:Q3301",
+            "person:justinian-i",
+            "person:constantine-the-great",
+            "person:tokugawa-ieyasu",
+            "person:oda-nobunaga",
+            "person:toyotomi-hideyoshi",
+            "person:Q192868",
+            "person:Q494660",
+            "person:osman-i",
+            "person:Q128358",
+            "person:Q96261",
+            "person:Q52938",
+            "person:Q52934",
+            "person:frederick-barbarossa",
+            "person:Q19825",
+            "person:Q12967",
+            "person:Q162296",
+            "person:Q207381",
+            "person:Q191455",
+            "person:Q172353",
+            "person:Q200401",
+            "person:Q168261",
+            "person:Q188541",
+            "person:Q1133363",
+            "person:Q7225",
+            "person:kangxi-emperor",
+            "person:Q9957",
+            "person:Q9965",
+            "person:Q182483",
+            "person:Q60040",
+            "person:juan-ponce-de-leon",
+            "person:Q171185",
+            "person:Q41833",
+            "person:Q43915",
+            "person:Q105105",
+            "person:Q103333",
+            "person:mark-antony",
+            "person:Q483783",
+            "person:Q177975",
+            "person:Q191039",
+            "person:Q48174",
+            "person:claudius",
+            "person:Q1419",
+            "person:Q1421",
+            "person:Q1442",
+            "person:Q46780"
+          ]
+        }
+      },
+      {
+        "prompt": "Which Roman leader had a love affair with Cleopatra?",
+        "accepted": [
+          "person:julius-caesar",
+          "person:mark-antony"
+        ],
+        "publisherQuestion": {
+          "text": "Which Roman leader had a love affair with Cleopatra?",
+          "short": "Cleopatra's Roman lover",
+          "seconds": 25,
+          "accept": [
+            "person:julius-caesar",
+            "person:mark-antony"
+          ],
+          "obvious": [
+            "person:julius-caesar"
+          ],
+          "top": [
+            "Julius Caesar",
+            "Mark Antony"
+          ],
+          "obviousName": "Julius Caesar",
+          "was": [
+            "person:napoleon",
+            "person:hammurabi",
+            "person:justinian-i",
+            "person:Q160353",
+            "person:Q297417"
+          ]
+        }
+      },
+      {
+        "prompt": "Which pharaoh was of Greek blood, not Egyptian?",
+        "accepted": [
+          "person:alexander-the-great",
+          "person:cleopatra",
+          "person:Q168261",
+          "person:Q39576",
+          "person:Q39602",
+          "person:Q39595",
+          "person:Q39957",
+          "person:Q39952",
+          "person:Q3350",
+          "person:Q3340",
+          "person:Q3345",
+          "person:Q39991",
+          "person:Q39938",
+          "person:Q40017",
+          "person:Q39589",
+          "person:Q40252",
+          "person:Q40247",
+          "person:Q40003",
+          "person:Q40234",
+          "person:Q40258",
+          "person:Q40022",
+          "person:Q295530",
+          "person:Q207847"
+        ],
+        "publisherQuestion": {
+          "text": "Which pharaoh was of Greek blood, not Egyptian?",
+          "short": "A pharaoh of Greek blood",
+          "seconds": 25,
+          "accept": [
+            "person:alexander-the-great",
+            "person:cleopatra",
+            "person:Q168261",
+            "person:Q39576",
+            "person:Q39602",
+            "person:Q39595",
+            "person:Q39957",
+            "person:Q39952",
+            "person:Q3350",
+            "person:Q3340",
+            "person:Q3345",
+            "person:Q39991",
+            "person:Q39938",
+            "person:Q40017",
+            "person:Q39589",
+            "person:Q40252",
+            "person:Q40247",
+            "person:Q40003",
+            "person:Q40234",
+            "person:Q40258",
+            "person:Q40022",
+            "person:Q295530",
+            "person:Q207847"
+          ],
+          "obvious": [
+            "person:alexander-the-great",
+            "person:cleopatra"
+          ],
+          "top": [
+            "Alexander the Great",
+            "Cleopatra",
+            "Ptolemy I Soter",
+            "Ptolemy II Philadelphus",
+            "Ptolemy III Euergetes",
+            "Ptolemy IV Philopator",
+            "Ptolemy V Epiphanes",
+            "Ptolemy VI Philometor"
+          ],
+          "obviousName": "Alexander the Great"
+        }
+      },
+      {
+        "prompt": "Whose name lives on as a month of the year?",
+        "accepted": [
+          "person:julius-caesar",
+          "person:augustus"
+        ],
+        "publisherQuestion": {
+          "text": "Whose name lives on as a month of the year?",
+          "short": "A month named after him",
+          "seconds": 25,
+          "accept": [
+            "person:julius-caesar",
+            "person:augustus"
+          ],
+          "obvious": [
+            "person:julius-caesar"
+          ],
+          "top": [
+            "Julius Caesar",
+            "Augustus"
+          ],
+          "obviousName": "Julius Caesar"
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "person:julius-caesar",
+        "label": "Julius Caesar",
+        "aliases": [
+          "Caesar",
+          "Gaius Julius Caesar",
+          "Jules César",
+          "Caio Giulio Cesare",
+          "Divine Julius",
+          "Ceaser",
+          "Ceasar",
+          "Julius Ceaser",
+          "Julius Ceasar",
+          "Giulio Cesare",
+          "Julio César"
+        ]
+      },
+      {
+        "id": "person:augustus",
+        "label": "Augustus",
+        "aliases": [
+          "Octavian",
+          "Caesar Augustus",
+          "Octavius",
+          "Gaius Octavius",
+          "Augusto",
+          "César Auguste",
+          "octavio augusto",
+          "Octavianus",
+          "Gaius Julius Caesar",
+          "Augustus Caesar",
+          "Caesar Octavianus",
+          "Caius Julius Cæsar Octavianus",
+          "Caius Octavius",
+          "Caius Octavius Thurinus",
+          "Gaius Caesar",
+          "Gaius Julius Caesar Augustus",
+          "Gaius Julius Caesar Octavianus",
+          "Gaius Julius Caesar Octavianus Augustus",
+          "Gaius Octavian",
+          "Gaius Octavius Caepias",
+          "Gaius Octavius Thurinus",
+          "Emperor Augustus"
+        ]
+      },
+      {
+        "id": "person:nero",
+        "label": "Nero",
+        "aliases": [
+          "Emperor Nero",
+          "neron",
+          "nerone",
+          "Emperor of Rome Nero",
+          "Nero Claudius Caesar Augustus Germanicus",
+          "Nero Claudius Caesar Drusus Germanicus",
+          "Nero Claudius Drusus Germanicus",
+          "Nero Claudius Drusus Germanicus Caesar"
+        ]
+      },
+      {
+        "id": "person:marcus-aurelius",
+        "label": "Marcus Aurelius",
+        "aliases": [
+          "Antoninus",
+          "Marcus Annius Verus",
+          "Caesar Marcus Aurelius Antoninus Augustus",
+          "Marcus Aurelius Verus",
+          "Marcus Catilius Severus Annius Verus",
+          "Verissimus",
+          "Marc Aurel",
+          "Marco Aurelio",
+          "Marc Aurèle"
+        ]
+      },
+      {
+        "id": "person:caligula",
+        "label": "Caligula",
+        "aliases": [
+          "Gaius Caesar",
+          "Gaius Caligula",
+          "Gaius",
+          "Emperor of Rome Caligula",
+          "Emperor of Rome Gaius",
+          "Emperor of Rome Gaius Caesar Germanicus",
+          "Gaius Caesar Germanicus",
+          "Gaius Iulius Caesar Germanicus Caligula",
+          "Gaius Julius Caesar Augustus Germanicus",
+          "Gaius Julius Caesar Germanicus",
+          "Gaius Julius Caesar Germanicus Minor",
+          "Julius Caesar Germanicus, Emperor of Rome Gaius"
+        ]
+      },
+      {
+        "id": "person:constantine-the-great",
+        "label": "Constantine the Great",
+        "aliases": [
+          "Constantine I",
+          "Constantine",
+          "constantine 1",
+          "constantine the first",
+          "constantino el grande",
+          "costantino il grande",
+          "constantin le grand",
+          "konstantin der große",
+          "Saint Constantine",
+          "Flavius Constantinus",
+          "Constantinus I",
+          "Flavius Valerius Aurelius Constantinus",
+          "Flavius Valerius Aurelius Constantinus Augustus",
+          "Flavius Valerius Constantinus",
+          "Gaius Flavius Valerius Aurelius Constantinus",
+          "Gaius Flavius Valerius Constantinus",
+          "Imperator Caesar Flavius Valerius Aurelius Constantinus Augustus",
+          "Lucius Flavius Valerius Constantinus",
+          "Marcus Flavius Valerius Constantinus",
+          "Trachala"
+        ]
+      },
+      {
+        "id": "person:mark-antony",
+        "label": "Mark Antony",
+        "aliases": [
+          "Marcus Antonius",
+          "Marc Antony",
+          "Antony",
+          "Marco Antonio",
+          "Antoine",
+          "Mark Anthony",
+          "Marc Anthony"
+        ]
+      },
+      {
+        "id": "person:brutus",
+        "label": "Brutus",
+        "aliases": [
+          "Marcus Junius Brutus",
+          "Marcus Brutus",
+          "marco junio bruto",
+          "Marcus Iunius Brutus",
+          "Marcus Junius Brutus the Younger",
+          "Q. Caepio Brutus",
+          "Quintus Caepio Brutus",
+          "Quintus Servilius Caepio Brutus",
+          "Quintus Servilius Caepio Junianus"
+        ]
+      },
+      {
+        "id": "person:pompey",
+        "label": "Pompey",
+        "aliases": [
+          "Pompey the Great",
+          "Gnaeus Pompeius Magnus",
+          "pompeyo",
+          "pompeu",
+          "pompée",
+          "Cn. Pompeius Magnus",
+          "Pompey Magnus"
+        ]
+      },
+      {
+        "id": "person:cicero",
+        "label": "Cicero",
+        "aliases": [
+          "Marcus Tullius Cicero",
+          "Tully",
+          "cicerone",
+          "M. Tullii Ciceronis",
+          "M. Tullius Cicero"
+        ]
+      },
+      {
+        "id": "person:Q175121",
+        "label": "Marcus Licinius Crassus",
+        "aliases": [
+          "Crassus",
+          "marco licinio craso",
+          "craso"
+        ]
+      },
+      {
+        "id": "person:Q483783",
+        "label": "Sulla",
+        "aliases": [
+          "Lucius Cornelius Sulla",
+          "Epaphroditus",
+          "Lucius Cornelius Sulla Felix",
+          "LVCIVS·CORNELIVS·L·F·P·N·SVLLA·FELIX",
+          "LVCIVS·CORNELIVS·SVLLA",
+          "lucio cornelio sila"
+        ]
+      },
+      {
+        "id": "person:scipio-africanus",
+        "label": "Scipio Africanus",
+        "aliases": [
+          "Scipio",
+          "Publius Cornelius Scipio",
+          "escipión el africano",
+          "scipione l'africano",
+          "scipion l'africain",
+          "Africanus Scipio",
+          "P. Cornelius Scipio, the Elder",
+          "Publius Cornelius Scipio Africanus",
+          "Publius Cornelius Scipio Africanus Major",
+          "Scipio Africanus the Elder",
+          "Scipio the African",
+          "Scipio the Elder",
+          "Scipio the Great"
+        ]
+      },
+      {
+        "id": "person:Q177975",
+        "label": "Gaius Marius",
+        "aliases": [
+          "Caius Marius",
+          "cayo mario",
+          "gaio mario",
+          "caio mário"
+        ]
+      },
+      {
+        "id": "person:Q105452",
+        "label": "Lepidus",
+        "aliases": [
+          "Marcus Aemilius Lepidus",
+          "marco emilio lepido"
+        ]
+      },
+      {
+        "id": "person:Q48174",
+        "label": "Marcus Vipsanius Agrippa",
+        "aliases": [
+          "Agrippa",
+          "M. Vipsanius Agrippa",
+          "Marcus Agrippa",
+          "marco vipsanio agripa"
+        ]
+      },
+      {
+        "id": "person:Q191039",
+        "label": "Germanicus",
+        "aliases": [
+          "Caesar Germanicus",
+          "Cæsar Germanicus",
+          "Germanicus Caesar",
+          "Germanicus Julius Caesar",
+          "germanico"
+        ]
+      },
+      {
+        "id": "person:Q207370",
+        "label": "Gaius Cassius Longinus",
+        "aliases": [
+          "Cassius",
+          "Caius Cassius"
+        ]
+      },
+      {
+        "id": "person:Q212109",
+        "label": "Tiberius Gracchus",
+        "aliases": [
+          "Tiberius Sempronius Gracchus",
+          "tiberio graco",
+          "tiberio gracco"
+        ]
+      },
+      {
+        "id": "person:Q297183",
+        "label": "Gaius Gracchus",
+        "aliases": [
+          "Caius Sempronius Gracchus",
+          "Gaius Sempronius Gracchus"
+        ]
+      },
+      {
+        "id": "person:justinian-i",
+        "label": "Justinian I",
+        "aliases": [
+          "Justinian",
+          "Justinian the Great",
+          "justinian 1",
+          "emperor justinian",
+          "giustiniano i",
+          "justinien ier",
+          "Flavius Petrus Sabbatius Justinianus",
+          "Flāvius Petrus Sabbatius Jūstīniānus",
+          "Flavius Petrus Sabbatius Justinianus Magnus",
+          "Imperator Caesar Flavius Petrus Sabbatius Iustinianus Augustus",
+          "Ioustinianos I",
+          "Iustinianus I",
+          "Petrus Sabbatius",
+          "Petrus Sabbatius Iustinianus"
+        ]
+      },
+      {
+        "id": "person:Q130601",
+        "label": "Romulus Augustulus",
+        "aliases": [
+          "Romulus Augustus",
+          "Flavius Romulus",
+          "rómulo augústulo",
+          "romolo augustolo"
+        ]
+      },
+      {
+        "id": "person:xh-romulus",
+        "label": "Romulus (person)",
+        "aliases": [
+          "Romulus of Rome",
+          "rómulo",
+          "romolo"
+        ]
+      },
+      {
+        "id": "person:Q193047",
+        "label": "Lucius Tarquinius Superbus",
+        "aliases": [
+          "King of Rome Tarquinio Superbo",
+          "King of Rome Tarquinius Superbus Lucius",
+          "Tarquin the Proud",
+          "tarquinio el soberbio",
+          "tarquinio il superbo"
+        ]
+      },
+      {
+        "id": "person:xh-cincinnatus",
+        "label": "Cincinnatus",
+        "aliases": [
+          "Lucius Quinctius Cincinnatus"
+        ]
+      },
+      {
+        "id": "person:Q193506",
+        "label": "Cato the Younger",
+        "aliases": [
+          "Marcus Portius Cato",
+          "Cato Minor",
+          "Cato of Utica",
+          "Cato Uticensis",
+          "Marcus Porcius Cato Uticensis",
+          "catón el joven",
+          "catone l'uticense"
+        ]
+      },
+      {
+        "id": "person:Q180081",
+        "label": "Cato the Elder",
+        "aliases": [
+          "Cato Censor",
+          "Cato Major",
+          "Cato Sapiens",
+          "Marcus Porcius Cato Maior",
+          "Marcus Porcius Cato Major",
+          "Marcus Porcius Cato Sapiens",
+          "Marcus Porcius Catus",
+          "catón el viejo"
+        ]
+      },
+      {
+        "id": "person:xh-fabius-maximus",
+        "label": "Fabius Maximus",
+        "aliases": [
+          "Quintus Fabius Maximus",
+          "Fabius Maximus Verrucosus",
+          "Fabius Cunctator",
+          "Fabius the Delayer"
+        ]
+      },
+      {
+        "id": "person:xh-pontius-pilate",
+        "label": "Pontius Pilate",
+        "aliases": [
+          "Pilate",
+          "poncio pilato",
+          "ponce pilate",
+          "ponzio pilato"
+        ]
+      },
+      {
+        "id": "person:tiberius",
+        "label": "Tiberius",
+        "aliases": [
+          "Tiberius Caesar",
+          "Tibère",
+          "Tiberio",
+          "Caesar Tiberius",
+          "Emperor of Rome Tiberius",
+          "Emperor of Rome Tiberius Claudius Nero",
+          "Emperor Tiberius",
+          "Imperator Caesar Divi filius Augustus",
+          "Marcus Gallius Claudianus",
+          "Tibeius Gallius Claudianus",
+          "Tiberius Caesar Augustus",
+          "Tiberius Julius Caesar",
+          "Tiberius Julius Caesar Augustus"
+        ]
+      },
+      {
+        "id": "person:claudius",
+        "label": "Claudius",
+        "aliases": [
+          "Emperor Claudius",
+          "claudio",
+          "Tiberius Claudius Nero",
+          "Claudius I",
+          "Claudius Caesar",
+          "Tiberius Claudius Caesar Augustus Germanicus",
+          "Tiberius Claudius Drusus Germanicus",
+          "Tiberius Claudius Drusus Nero Germanicus",
+          "Tiberius Claudius Nero Caesar Drusus",
+          "Tiberius Claudius Nero Drusus Germanicus",
+          "Tiberius Claudius Nero Germanicus"
+        ]
+      },
+      {
+        "id": "person:trajan",
+        "label": "Trajan",
+        "aliases": [
+          "Emperor Trajan",
+          "trajan the roman emperor",
+          "traiano",
+          "Traianus",
+          "Caesar Divi Nervae Filius Nerva Traianus Optimus Augustus",
+          "Caesar Nerva Traianus Germanicus",
+          "Marcus Ulpius Trajan",
+          "Optimus Princeps",
+          "Ulpius Crinitus Traianus"
+        ]
+      },
+      {
+        "id": "person:hadrian",
+        "label": "Hadrian",
+        "aliases": [
+          "Emperor Hadrian",
+          "Adrian",
+          "Hadrianus",
+          "Caesar Publius Aelius Traianus Hadrianus Buccellanus Augustus",
+          "Caesar Traianus Hadrianus Augustus",
+          "Emperor of Rome Adrian",
+          "Emperor of Rome Hadrian",
+          "Emperor Publius Aelius Hadrianus",
+          "Publius Aelius Hadrianus Buccellanus",
+          "Publius Aelius Traianus Hadrianus Augustus"
+        ]
+      },
+      {
+        "id": "person:commodus",
+        "label": "Commodus",
+        "aliases": [
+          "Emperor Commodus",
+          "Roman Emperor Commodus",
+          "comodo",
+          "commode",
+          "commodus gladiator",
+          "Caesar Marcus Aurelius Commodus Antoninus Augustus",
+          "Lucius Aelius Aurelius Gaius Augustus",
+          "Lucius Aurelius Commodus Antoninus",
+          "Marcus Aurelius Gaius Antoninus"
+        ]
+      },
+      {
+        "id": "person:Q1419",
+        "label": "Vespasian",
+        "aliases": [
+          "Vespasianus",
+          "Caesar Vespasianus Augustus",
+          "Emperor Vespasian",
+          "Mulio"
+        ]
+      },
+      {
+        "id": "person:Q1421",
+        "label": "Titus",
+        "aliases": [
+          "Titus Flavius Vespasianus",
+          "Flavius Vespasianus Titus",
+          "Titus Caesar Vespasianus",
+          "Titus Flavius Sabinus Vespasianus",
+          "Titus Vespasianus Augustus",
+          "emperor titus"
+        ]
+      },
+      {
+        "id": "person:Q1423",
+        "label": "Domitian",
+        "aliases": [
+          "Domitianus",
+          "Caesar Domitianus Augustus",
+          "emperor domitian",
+          "domiziano",
+          "titus flavius domitianus"
+        ]
+      },
+      {
+        "id": "person:Q43107",
+        "label": "Diocletian",
+        "aliases": [
+          "Marcus Aurelius Gaius Valerius Diocletianus",
+          "Diocletianus",
+          "Caius Aurelius Valerius Diocletianus",
+          "Gaius Aurelius Valerius Diocletianus"
+        ]
+      },
+      {
+        "id": "person:Q46696",
+        "label": "Theodosius I",
+        "aliases": [
+          "Theodosios I",
+          "Dominus Noster Flavius Theodosius Augustus",
+          "Emperor of Rome Theodosius I",
+          "Flavius Theodosius Augustus",
+          "Theodosios I the Great",
+          "Theodosius I, the Great",
+          "theodosius 1",
+          "théodose ier"
+        ]
+      },
+      {
+        "id": "person:Q33941",
+        "label": "Julian",
+        "aliases": [
+          "Julian II",
+          "Flavius Claudius Iulianus",
+          "Julian the Apostate",
+          "Julianus II",
+          "Julian III",
+          "Flavius Claudius Julianus",
+          "Julianus III",
+          "Imperator Caesar Flavius Claudius Julianus Augustus",
+          "emperor julian",
+          "juliano el apóstata"
+        ]
+      },
+      {
+        "id": "person:Q1429",
+        "label": "Antoninus Pius",
+        "aliases": [
+          "Antoninus",
+          "Caesar Aelius Hadrianus Antoninus Augustus Pius",
+          "Caesar Titus Aelius Hadrianus Antoninus Augustus Pius",
+          "Titus Aurelius Fulvius Boionius Arrius Antoninus",
+          "Titus Aurelius Fulvus Boionius Arrius Antoninus",
+          "antonino pío",
+          "antonin le pieux"
+        ]
+      },
+      {
+        "id": "person:Q1442",
+        "label": "Septimius Severus",
+        "aliases": [
+          "L. Septimius Severus",
+          "Lucius Septimius Severus Emperor of Rome",
+          "Lucius Septimius Severus Pertinax",
+          "Lucius Septimius Severus Pius Pertinax Augustus Arabicus Adiabenicus",
+          "Lucius Septimius, Emperor of Rome Severus",
+          "Septimius, Emperor of Rome Severus",
+          "septimio severo",
+          "septime sévère"
+        ]
+      },
+      {
+        "id": "person:Q1414",
+        "label": "Galba",
+        "aliases": [
+          "Lucius Livius Ocella Sulpicius Galba",
+          "Servius Galba Caesar Augustus",
+          "Servius Sulpicius Galba",
+          "Servius Sulpicius Galba Caesar",
+          "Servius Sulpicius Galba Caesar Augustus",
+          "Servius Sulpicius Galba Imperator Caesar Augustus",
+          "emperor galba",
+          "servio sulpicio galba"
+        ]
+      },
+      {
+        "id": "person:Q1446",
+        "label": "Caracalla",
+        "aliases": [
+          "Marcus Aurelius Antoninus",
+          "Antoninus Caracallus",
+          "Caracallus",
+          "Divus Antoninus Magnus",
+          "Marcus Aurelius Antoninus Caracallus",
+          "Tarautas",
+          "caracala",
+          "caracalla emperor",
+          "emperor caracalla",
+          "marco aurelio antonino"
+        ]
+      },
+      {
+        "id": "person:Q1416",
+        "label": "Otho",
+        "aliases": [
+          "Marcus Otho Caesar Augustus",
+          "Marcus Salvius Otho",
+          "Nero Otho",
+          "otón",
+          "otone"
+        ]
+      },
+      {
+        "id": "person:Q46780",
+        "label": "Aurelian",
+        "aliases": [
+          "Aurelianus",
+          "Lucius Domiticus Aurelianus",
+          "Lucius Domitius Aurelianus",
+          "emperor aurelian"
+        ]
+      },
+      {
+        "id": "person:Q1417",
+        "label": "Vitellius",
+        "aliases": [
+          "Aulus Vitellius Germanicus",
+          "emperor vitellius",
+          "vitelio",
+          "vitellio"
+        ]
+      },
+      {
+        "id": "person:Q1762",
+        "label": "Elagabalus",
+        "aliases": [
+          "Marcus Aurelius Antoninus Augustus",
+          "Marcus Aurelius Antoninus Heliogabalus",
+          "Sextus Varius Avitus Bassianus",
+          "Tiberinus",
+          "Varius Avitus",
+          "Varius Avitus Bassianus",
+          "Heliogabalus",
+          "emperor elagabalus"
+        ]
+      },
+      {
+        "id": "person:Q1424",
+        "label": "Nerva",
+        "aliases": [
+          "marcus cocceius nerva",
+          "emperor nerva",
+          "nerva cesar"
+        ]
+      },
+      {
+        "id": "person:Q1769",
+        "label": "Severus Alexander",
+        "aliases": [
+          "Alexianus",
+          "Alexander Severus",
+          "Alexander Mammaeae",
+          "Alexander of Mammaea",
+          "Alexianus Bassianus",
+          "Marcus Aurelius Severus Alexander",
+          "Marcus Aurelius Severus Alexianus",
+          "emperor alexander severus",
+          "severo alejandro",
+          "alessandro severo",
+          "sévère alexandre"
+        ]
+      },
+      {
+        "id": "person:Q1830",
+        "label": "Decius",
+        "aliases": [
+          "Gaius Messius Quintus Decius",
+          "Gaius Messius Quintus Traianus Decius",
+          "Gaius Messius Quintus Trajanus Decius",
+          "Trajan Decius",
+          "trajano decio",
+          "decio"
+        ]
+      },
+      {
+        "id": "person:Q1440",
+        "label": "Didius Julianus",
+        "aliases": [
+          "Julian I",
+          "Julianus I",
+          "Marcus Didius Iulianus",
+          "Marcus Didius Severus Iulianus",
+          "Marcus Didius Severus Julianus",
+          "emperor didius julianus",
+          "didio juliano",
+          "didio giuliano"
+        ]
+      },
+      {
+        "id": "person:Q1752",
+        "label": "Macrinus",
+        "aliases": [
+          "Marcus Opellius Severus Macrinus Augustus",
+          "macrino",
+          "macrin"
+        ]
+      },
+      {
+        "id": "person:Q1436",
+        "label": "Pertinax",
+        "aliases": [
+          "Helvius Pertinax",
+          "Publius Helvius Pertinax",
+          "emperor pertinax"
+        ]
+      },
+      {
+        "id": "person:Q131195",
+        "label": "Constantius Chlorus",
+        "aliases": [
+          "Chlorus",
+          "Flavius Valerius Constantius",
+          "Gaius Flavius Valerius Constantius",
+          "Marcus Flavius Valerius Constantius",
+          "constantius i",
+          "constantius 1",
+          "constancio cloro",
+          "costanzo cloro",
+          "constance chlore"
+        ]
+      },
+      {
+        "id": "person:Q1817",
+        "label": "Philip the Arab",
+        "aliases": [
+          "Philip",
+          "Philip I",
+          "Marcus Julius Philippus Arabs",
+          "Philippus Arabs",
+          "philip 1",
+          "felipe el árabe",
+          "filippo l'arabo",
+          "philippe l'arabe"
+        ]
+      },
+      {
+        "id": "person:Q46418",
+        "label": "Constantius II",
+        "aliases": [
+          "Flavius Iulius Constantius",
+          "Constantius II of Rome",
+          "Constantius the Apostate",
+          "Fl. Iulius Constantius",
+          "Fl. Julius Constantius",
+          "Flavius Julius Constantius",
+          "Flavius Julius Constantius Augustus",
+          "constancio ii",
+          "costanzo ii",
+          "constance ii"
+        ]
+      },
+      {
+        "id": "person:Q160353",
+        "label": "Theodosius II",
+        "aliases": [
+          "Emperor of Rome Theodosius II",
+          "Flavius Theodosius Junior Augustus",
+          "Theodosius Flavius Secundus",
+          "Theodosius the Calligrapher",
+          "Theodosius the Younger",
+          "teodosio ii",
+          "théodose ii"
+        ]
+      },
+      {
+        "id": "person:Q1433",
+        "label": "Lucius Verus",
+        "aliases": [
+          "Lucius Aurelius Verus",
+          "Lucius Ceionius Commodus Verus Armeniacus",
+          "lucio vero",
+          "lucio aurelio vero"
+        ]
+      },
+      {
+        "id": "person:Q46720",
+        "label": "Valentinian I",
+        "aliases": [
+          "Imperator Caesar Flavius Valentinianus Augustus",
+          "Valentinianus I",
+          "valentinian 1",
+          "valentinian the first",
+          "valentinien ier"
+        ]
+      },
+      {
+        "id": "person:Q46750",
+        "label": "Valerian",
+        "aliases": [
+          "Publius Licinius Valerianus",
+          "Valerianus",
+          "Colobius",
+          "Lucinius Valerianus",
+          "valérien"
+        ]
+      },
+      {
+        "id": "person:Q1777",
+        "label": "Maximinus Thrax",
+        "aliases": [
+          "C. Iulius Verus Maximinus",
+          "C. Julius Verus Maximinus",
+          "Gaius Iulius Verus Maximinus",
+          "Gaius Julius Verus Maximinus",
+          "Maximinus I",
+          "maximinus the thracian",
+          "maximino el tracio",
+          "maximin le thrace"
+        ]
+      },
+      {
+        "id": "person:Q172471",
+        "label": "Valens",
+        "aliases": [
+          "Flavius Valens",
+          "Valens II",
+          "flavius julius valens",
+          "valente",
+          "valens augustus"
+        ]
+      },
+      {
+        "id": "person:Q46762",
+        "label": "Claudius Gothicus",
+        "aliases": [
+          "Claudius II",
+          "Claudius II Gothicus",
+          "Emperor Claudius II Gothicus of Rome",
+          "Emperor of Rome Claudius II",
+          "Emperor of Rome Claudius II Gothicus",
+          "Gothicus",
+          "Marcus Aurelius Claudius",
+          "Marcus Aurelius Claudius Gothicus",
+          "claudio el gótico",
+          "claudio il gotico"
+        ]
+      },
+      {
+        "id": "person:Q1782",
+        "label": "Gordian I",
+        "aliases": [
+          "Emperor of Rome Gordian I",
+          "Gordianus I",
+          "Marcus Antonius Gordianus Sempronianus Romanus",
+          "gordian 1",
+          "gordian the first",
+          "gordien ier"
+        ]
+      },
+      {
+        "id": "person:Q1812",
+        "label": "Gordian III",
+        "aliases": [
+          "Gordianus III",
+          "Marcus Antonius Gordianus",
+          "Marcus Antonius Gordianus Pius",
+          "gordian the third"
+        ]
+      },
+      {
+        "id": "person:Q184549",
+        "label": "Licinius",
+        "aliases": [
+          "Valerius Licinianus Licinius",
+          "licinio",
+          "licinius augustus"
+        ]
+      },
+      {
+        "id": "person:Q181764",
+        "label": "Maurice",
+        "aliases": [
+          "Mauricius",
+          "Flavius Mauricius Tiberius Augustus",
+          "Mauricius Tiberius",
+          "Maurikios",
+          "emperor maurice",
+          "maurizio",
+          "maurice of byzantium"
+        ]
+      },
+      {
+        "id": "person:Q46734",
+        "label": "Constantine II",
+        "aliases": [
+          "Caesar Constantinus Alamannicus",
+          "Constantine II of Rome",
+          "Constantine Junior",
+          "Constantinus II",
+          "constantine the second"
+        ]
+      },
+      {
+        "id": "person:Q104475",
+        "label": "Gallienus",
+        "aliases": [
+          "Publius Licinius Egnatius Gallienus",
+          "galieno",
+          "gallieno",
+          "gallien"
+        ]
+      },
+      {
+        "id": "person:Q183089",
+        "label": "Geta",
+        "aliases": [
+          "Publius Septimius Geta",
+          "Geta Lucius Septimius",
+          "Geta Publius Septimius",
+          "L. Sept. Geta",
+          "L. Septimius Geta",
+          "Lucius Septimius Bassianus",
+          "P. Sept. Geta",
+          "P. Septimius Geta",
+          "emperor geta",
+          "gueta",
+          "getta"
+        ]
+      },
+      {
+        "id": "person:Q46768",
+        "label": "Maximian",
+        "aliases": [
+          "Marcus Aurelius Valerius Maximianus",
+          "maximianus",
+          "maximian herculius"
+        ]
+      },
+      {
+        "id": "person:Q187068",
+        "label": "Probus",
+        "aliases": [
+          "Equitius",
+          "Imperator Caesar M. Aurelius Probus Augustus",
+          "Marcus Aurelius Probus",
+          "Marcus Aurelius Valerius Probus",
+          "emperor probus",
+          "probo"
+        ]
+      },
+      {
+        "id": "person:Q1797",
+        "label": "Pupienus",
+        "aliases": [
+          "Marcus Clodius Pupienus Maximus",
+          "Pupienus Maximus",
+          "pupieno",
+          "pupien"
+        ]
+      },
+      {
+        "id": "person:Q172168",
+        "label": "Galerius",
+        "aliases": [
+          "Iovius",
+          "Herculianus",
+          "Maximinus",
+          "Armentarius",
+          "Caius Gaius Galerius Valerius Maximianus Augustus",
+          "Caius Gaius Galerius Valerius Maximianus Caesar",
+          "galerio",
+          "emperor galerius"
+        ]
+      },
+      {
+        "id": "person:Q177980",
+        "label": "Aemilianus",
+        "aliases": [
+          "Aemilian",
+          "Marcus Aemilius Aemilianus",
+          "emiliano",
+          "émilien"
+        ]
+      },
+      {
+        "id": "person:Q185844",
+        "label": "Quintillus",
+        "aliases": [
+          "M. Aurelius Claudius Quintillus",
+          "Marcus Aurelius Claudius Quintillus",
+          "quintilo"
+        ]
+      },
+      {
+        "id": "person:Q34074",
+        "label": "Jovian",
+        "aliases": [
+          "Flavius Claudius Iovianus",
+          "Flavius Claudius Jovianus",
+          "Flavius Jovianus",
+          "Iovianus",
+          "emperor jovian"
+        ]
+      },
+      {
+        "id": "person:Q171023",
+        "label": "Trebonianus Gallus",
+        "aliases": [
+          "Gaius Vibius Trebonianus Gallus",
+          "treboniano galo",
+          "treboniano gallo",
+          "trébonien galle"
+        ]
+      },
+      {
+        "id": "person:Q177988",
+        "label": "Tacitus (200 person)",
+        "aliases": [
+          "Claudius Tacitus",
+          "Marcus Claudius Tacitus",
+          "Gothicus Maximus",
+          "Marcus Claudius Tacitus Gothicus Maximus",
+          "Marcus Claudius Tacitus Pius Felix Augustus",
+          "tacito",
+          "tacite"
+        ]
+      },
+      {
+        "id": "person:Q182070",
+        "label": "Maxentius",
+        "aliases": [
+          "Emperor of Rome Marcus Aurelius Valerius Maxentius",
+          "Emperor of Rome Maxentius",
+          "Marcus Aurelius Valerius Maxentius",
+          "Marcus Aurelius Valerius, Emperor of Rome Maxentius",
+          "maxence",
+          "maxenzio",
+          "majencio",
+          "maxêncio"
+        ]
+      },
+      {
+        "id": "person:Q1805",
+        "label": "Balbinus",
+        "aliases": [
+          "Decimus Caelius Calvinus Balbinus",
+          "balbino",
+          "balbin",
+          "emperor balbinus"
+        ]
+      },
+      {
+        "id": "person:Q1803",
+        "label": "Gordian II",
+        "aliases": [
+          "Emperor of Rome Gordian II",
+          "gordian the second",
+          "gordianus ii"
+        ]
+      },
+      {
+        "id": "person:Q189108",
+        "label": "Gratian",
+        "aliases": [
+          "Gratianus",
+          "Augustus Gratianus",
+          "Emperor of Rome Flavius Gratian",
+          "Emperor of Rome Flavius Gratianus",
+          "Emperor of Rome Flavius Gratianus Augustus",
+          "Emperor of Rome Gratian",
+          "Emperor of Rome Gratianus",
+          "Flavius Gratianus Augustus",
+          "graciano",
+          "graziano"
+        ]
+      },
+      {
+        "id": "person:Q187004",
+        "label": "Carus",
+        "aliases": [
+          "Marcus Aurelius Carus",
+          "Marcus Aurelius Numerius Carus",
+          "Marcus Numerius Aurelius Carus",
+          "Marcus Numerius Carus",
+          "emperor carus"
+        ]
+      },
+      {
+        "id": "person:Q46840",
+        "label": "Diadumenian",
+        "aliases": [
+          "Diadumenus",
+          "Diadumenianus",
+          "Diadematus",
+          "Antoninus Diadumenus",
+          "Diadumenius",
+          "Marcus Opellius Antoninus Diadumenianus",
+          "Marcus Opellius Diadumenianus",
+          "Marcus Opellius Diadumenus"
+        ]
+      },
+      {
+        "id": "person:Q199946",
+        "label": "Florianus",
+        "aliases": [
+          "Florian",
+          "Emperor of Rome Florianus",
+          "Marcus Annius Florianus",
+          "Marcus Annius Florianus Augustus",
+          "Marcus Annius Florianus Pius Felix Invictus Augustus"
+        ]
+      },
+      {
+        "id": "person:Q185538",
+        "label": "Constans",
+        "aliases": [
+          "Constans I",
+          "Flavius Julius Constans",
+          "Flavius Julius Constans Augustus",
+          "constante i"
+        ]
+      },
+      {
+        "id": "person:Q190097",
+        "label": "Carinus",
+        "aliases": [
+          "Marcus Aurelius Carinus",
+          "Marcus Aurelius Numerius Carinus",
+          "Marcus Numerius Aurelius Carinus",
+          "Marcus Numerius Carinus",
+          "carino",
+          "carin",
+          "emperor carinus"
+        ]
+      },
+      {
+        "id": "person:Q46814",
+        "label": "Severus II",
+        "aliases": [
+          "Flavius Valerius Severus"
+        ]
+      },
+      {
+        "id": "person:Q46837",
+        "label": "Hostilian",
+        "aliases": [
+          "Gaius Valens Hostilianus Messius Quintus",
+          "Gaius Valentius Hostilianus Messius Quintus",
+          "Hostilianus",
+          "Hostilianus Perpenna",
+          "Valens Hostilianus",
+          "emperor hostilian"
+        ]
+      },
+      {
+        "id": "person:Q189095",
+        "label": "Maximinus Daza",
+        "aliases": [
+          "Daza",
+          "Gaius Valerius Daza",
+          "Gaius Valerius Galerius Maximinus",
+          "Galerius Valerius Maximinus Daza",
+          "Maximinus Daia",
+          "Maximinus II"
+        ]
+      },
+      {
+        "id": "person:Q46846",
+        "label": "Valentinian II",
+        "aliases": [
+          "Flavius Valentinianus Iunior",
+          "Valentinianus II"
+        ]
+      },
+      {
+        "id": "person:Q46821",
+        "label": "Numerian",
+        "aliases": [
+          "Numerianus",
+          "Imp. Caes. M. Aurelius [Numerius] Numerianus",
+          "M. Aurelius Numerius Numerianus",
+          "Marcus Aurelius Numerius Numerianus"
+        ]
+      },
+      {
+        "id": "person:Q202222",
+        "label": "Volusianus",
+        "aliases": [
+          "Volusian",
+          "Gaius Vibius Afinius Gallus Vendumnianus Volusianus",
+          "Gaius Vibius Volusianus"
+        ]
+      },
+      {
+        "id": "person:Q273253",
+        "label": "Herennius Etruscus",
+        "aliases": [
+          "Quintus Herennius Etruscus Messius Decius",
+          "herennio etrusco"
+        ]
+      },
+      {
+        "id": "person:Q211396",
+        "label": "Magnus Maximus",
+        "aliases": [
+          "Macsen Wledig",
+          "Dominus Noster Magnus Maximus Pius Felix Augustus",
+          "magno máximo"
+        ]
+      },
+      {
+        "id": "person:Q297494",
+        "label": "Saloninus",
+        "aliases": [
+          "Publius Licinius Cornelius Saloninus",
+          "Publius Licinius Cornelius Saloninus Valerianus",
+          "saloninus augustus",
+          "salonino",
+          "salonín"
+        ]
+      },
+      {
+        "id": "person:alexander-the-great",
+        "label": "Alexander the Great",
+        "aliases": [
+          "Alexander III of Macedon",
+          "Alexander of Macedon",
+          "Aleksandr Makedonski",
+          "alexandre o grande",
+          "Alexander",
+          "Sikandar",
+          "Alexandros",
+          "Alexander III",
+          "Eskandar",
+          "Alexander III of Macedonia",
+          "Alexander of Macedonia",
+          "Alexandros III",
+          "Alexandros III of Macedon",
+          "Alexandros III of Macedonia",
+          "Alexandros the Great",
+          "Great Alexander",
+          "the Great Alexander",
+          "Alejandro Magno",
+          "Alessandro Magno",
+          "Alexandre le Grand",
+          "Alexander der Große",
+          "Aleksander Wielki"
+        ]
+      },
+      {
+        "id": "person:catherine-the-great",
+        "label": "Catherine the Great",
+        "aliases": [
+          "Catherine II",
+          "Catherine II of Russia",
+          "Yekaterina II",
+          "Sophie of Anhalt-Zerbst",
+          "Catalina la Grande",
+          "katharina die große",
+          "Empress Catherine II",
+          "Catharine II the Great",
+          "Catharine II, the Great",
+          "Catharine II.",
+          "Catherine Alexeievna Romanova",
+          "Catherine II, Czarina of Russia",
+          "Catherine II, Empress of Russia",
+          "Catherine Romanova",
+          "Ekaterina Alexeyevna of Russia",
+          "Ekaterina Alexeyevna Romanova",
+          "Ekaterina II of Russia",
+          "Sophie Friederike Auguste of Anhalt-Zerbst",
+          "Sophie Friederike Auguste von Anhalt-Zerbst"
+        ]
+      },
+      {
+        "id": "person:peter-the-great",
+        "label": "Peter the Great",
+        "aliases": [
+          "Peter I of Russia",
+          "Tsar Peter the Great",
+          "Pyotr Alexeyevich",
+          "Pyotr I",
+          "Pierre le Grand",
+          "peter 1",
+          "pedro el grande",
+          "pedro o grande",
+          "pietro il grande",
+          "peter der große",
+          "Pyotr Velikiy",
+          "Peter I",
+          "Petr Alekseevich Romanov",
+          "Petr I Alekseevich",
+          "Pyotr Alekseyevich",
+          "Pyotr Alexeyevich Romanov"
+        ]
+      },
+      {
+        "id": "person:alfred-the-great",
+        "label": "Alfred the Great",
+        "aliases": [
+          "King Alfred",
+          "Alfred of Wessex",
+          "alfred the grate",
+          "alfredo el grande",
+          "alfred le grand",
+          "alfred der große",
+          "Alfred",
+          "Aelfred",
+          "Aelfred of Wessex",
+          "Aelfred the Great",
+          "Aelfred the Great of Wessex",
+          "Aelfred the Great, king of Wessex",
+          "Aelfred, king of Wessex",
+          "Alfred of England",
+          "Alfred the Great of Wessex",
+          "Alfred the Great, king of the English",
+          "Alfred the Great, king of the Saxons",
+          "Alfred the Wise",
+          "Alfred the Wise of England"
+        ]
+      },
+      {
+        "id": "person:cyrus-the-great",
+        "label": "Cyrus the Great",
+        "aliases": [
+          "Cyrus II",
+          "Cyrus II of Persia",
+          "Kourosh",
+          "ciro el grande",
+          "ciro il grande",
+          "kyros der große",
+          "cyrus le grand",
+          "Cyrus II the Elder",
+          "Cyrus the Elder",
+          "Kabir Kurushi",
+          "King Cyrus",
+          "King Cyrus the Great",
+          "King of Persia Cyrus",
+          "King of Persia Cyrus II",
+          "King of Persia Cyrus the Great",
+          "King of Persia Kyros",
+          "King of Persia Siroe",
+          "Cyrus",
+          "Kurosh"
+        ]
+      },
+      {
+        "id": "person:frederick-the-great",
+        "label": "Frederick the Great",
+        "aliases": [
+          "Frederick II of Prussia",
+          "Friedrich der Grosse",
+          "Old Fritz",
+          "federico el grande",
+          "frédéric le grand",
+          "Frederick II",
+          "The Old Fritz",
+          "Father Fritz"
+        ]
+      },
+      {
+        "id": "person:herod-the-great",
+        "label": "Herod the Great",
+        "aliases": [
+          "Herod I",
+          "King Herod",
+          "herodes el grande",
+          "Herod"
+        ]
+      },
+      {
+        "id": "person:charlemagne",
+        "label": "Charlemagne",
+        "aliases": [
+          "Charles the Great",
+          "Karl der Große",
+          "Carolus Magnus",
+          "karel de grote",
+          "Charles I",
+          "Karolus Magnus",
+          "Carlus Magnus",
+          "Charlemagne the Franc",
+          "Emperor Charlemagne",
+          "Karl the Great",
+          "Karol Wielki",
+          "Carlo Magno",
+          "Carlomagno"
+        ]
+      },
+      {
+        "id": "person:ramesses-ii",
+        "label": "Ramesses II",
+        "aliases": [
+          "Ramses II",
+          "Ramesses the Great",
+          "Ramses the Great",
+          "Ozymandias",
+          "usermaatre setepenre",
+          "Rameses",
+          "Ramses",
+          "King Ramses",
+          "Pharaoh Ramses",
+          "Ramses Second",
+          "Ramses 2",
+          "Ramses the Second",
+          "Ramses the 2nd",
+          "Ramesses 2"
+        ]
+      },
+      {
+        "id": "person:ashoka",
+        "label": "Ashoka",
+        "aliases": [
+          "Asoka",
+          "Ashoka the Great",
+          "Ashok",
+          "Samrat Ashok",
+          "Asok",
+          "Ashok Mahan",
+          "Ashoka Mahan",
+          "Ashoka Maurya",
+          "Ashoka Samrat",
+          "Chakravarty Samrat Ashok",
+          "Emperor Ashoka",
+          "Mauryan Ashoka",
+          "The Great Ashoka"
+        ]
+      },
+      {
+        "id": "person:xerxes-i",
+        "label": "Xerxes I",
+        "aliases": [
+          "Xerxes",
+          "Xerxes the Great",
+          "xerxes 1",
+          "jerjes i",
+          "jerjes",
+          "serse i",
+          "xerxès ier",
+          "Xerxes I of Persia"
+        ]
+      },
+      {
+        "id": "person:louis-xiv",
+        "label": "Louis XIV",
+        "aliases": [
+          "Louis XIV of France",
+          "Sun King",
+          "The Sun King",
+          "Louis the Great",
+          "Le Roi Soleil",
+          "Louis Quatorze",
+          "Ludwig XIV",
+          "Luigi XIV",
+          "Louis Dieudonné",
+          "Louis le Grand",
+          "Lewis the Fourteenth",
+          "Lewis XIV",
+          "Louis le Grand Monarque",
+          "Louis the Grand Monarch",
+          "the Sun King",
+          "Louis 14",
+          "Louis the 14th",
+          "King Louis XIV",
+          "Louis the Fourteenth"
+        ]
+      },
+      {
+        "id": "person:Q171185",
+        "label": "Ivan III of Russia",
+        "aliases": [
+          "Ivan III of Moscow",
+          "Ivan III",
+          "Ivan III the Great",
+          "Ivan III Vasilyevich",
+          "Ivan the Great",
+          "iván el grande",
+          "ivan le grand"
+        ]
+      },
+      {
+        "id": "person:kamehameha-i",
+        "label": "Kamehameha I",
+        "aliases": [
+          "Kamehameha",
+          "Kamehameha the Great",
+          "King Kamehameha"
+        ]
+      },
+      {
+        "id": "person:Q199461",
+        "label": "Sargon of Akkad",
+        "aliases": [
+          "Sargon I, King of Agade",
+          "Sargon the Great",
+          "sargón de acad"
+        ]
+      },
+      {
+        "id": "person:Q52938",
+        "label": "Gustavus Adolphus",
+        "aliases": [
+          "Gustavus Adolphus of Sweden",
+          "Gustav Adolf",
+          "Gustav II Adolf",
+          "Gustav II Adolf of Sweden",
+          "Gustav Adolph the Great",
+          "Gustavo II.a Adolfo Suediakoa",
+          "Gustavus II Adolphus",
+          "The Father of Modern Warfare"
+        ]
+      },
+      {
+        "id": "person:Q936976",
+        "label": "Henry IV of France",
+        "aliases": [
+          "Le Vert Galant",
+          "Henri de Bourbon",
+          "Good King Henry",
+          "Henry the Great",
+          "the Verdant Gallant",
+          "henry 4 of france",
+          "henri de navarre",
+          "enrique iv de francia",
+          "henri quatre"
+        ]
+      },
+      {
+        "id": "person:Q185126",
+        "label": "Mithridates VI Eupator",
+        "aliases": [
+          "Mithridates VI of Pontus",
+          "Mithridates",
+          "Mithradates",
+          "Mithradatēs ho Megas",
+          "Mithradates VI Eupator",
+          "Mithradates VI Eupator Dionysus",
+          "Mithridates Philopator Philadelphus",
+          "Mithridates the Great",
+          "mithridates 6"
+        ]
+      },
+      {
+        "id": "person:Q43954",
+        "label": "Pope Leo I",
+        "aliases": [
+          "Leo the Great",
+          "Pope Leo the Great",
+          "saint leo the great",
+          "león i",
+          "papa león i"
+        ]
+      },
+      {
+        "id": "person:Q42827",
+        "label": "Pope Gregory I",
+        "aliases": [
+          "Gregory I",
+          "Gregory",
+          "St Gregory",
+          "Saint Gregory",
+          "Saint Gregory the Great",
+          "Saint Gregory I",
+          "gregorio magno"
+        ]
+      },
+      {
+        "id": "person:genghis-khan",
+        "label": "Genghis Khan",
+        "aliases": [
+          "Temujin",
+          "Temüjin",
+          "Chinggis Khan",
+          "Dschingis Khan",
+          "genghis kan",
+          "Chingiz",
+          "Emperor Taizu",
+          "Jenghiz Khan",
+          "Chengjisihan",
+          "Tai Zu",
+          "Genghis",
+          "Borjigin Temüjin",
+          "Chengiz Khan",
+          "Chingiz Khaan",
+          "Chingiz Khan",
+          "Jenghis",
+          "Jenghis Khan",
+          "Jenghiz",
+          "Ghangas Khan",
+          "Gengis Khan",
+          "Genghis Kahn",
+          "Genghiz Khan",
+          "Gengis Kahn"
+        ]
+      },
+      {
+        "id": "person:napoleon",
+        "label": "Napoleon Bonaparte",
+        "aliases": [
+          "Napoleon",
+          "Napoleon I",
+          "Bonaparte",
+          "Napoléon Bonaparte",
+          "Emperor Napoleon",
+          "Napoléon le Grand",
+          "The Little Corporal",
+          "Napoleon I of France",
+          "Emperador dels Francesos Napoleó I",
+          "Empereur des Français Napoléon I",
+          "Little Corporal",
+          "Napoleon Buonaparte",
+          "Napoleone Bonaparte",
+          "Napulione Buonaparte",
+          "Napulione di Buonaparte",
+          "the Corsican Napolean",
+          "Napoleon 1",
+          "Napoleon the First",
+          "Napoleon the 1st",
+          "Nepolian",
+          "Napolian",
+          "Nepolean",
+          "Napeolan",
+          "Nepolan",
+          "Neoplian",
+          "Napolean",
+          "Napoleone",
+          "Napolion"
+        ]
+      },
+      {
+        "id": "person:darius-the-great",
+        "label": "Darius the Great",
+        "aliases": [
+          "Darius I",
+          "Darius I of Persia",
+          "darius 1",
+          "darío i",
+          "Dareios",
+          "Dārayavahuš",
+          "Dārayavauš",
+          "Darayavaush",
+          "Dāriyūsh",
+          "Dāryūsh",
+          "Darius"
+        ]
+      },
+      {
+        "id": "person:sejong-the-great",
+        "label": "Sejong the Great",
+        "aliases": [
+          "King Sejong",
+          "Sejong",
+          "sejong of joseon",
+          "sejong el grande",
+          "sejong le grand",
+          "Li Tao",
+          "Yuanzheng",
+          "Zhuangxian",
+          "Shizong",
+          "Yingling",
+          "King of Korea Sedzhon",
+          "King of Korea Sejong",
+          "King of Korea Yi Do",
+          "King of Korea Yi Sejong",
+          "Se Jong",
+          "the Great Seijong",
+          "Yingwenruiwurenshengmingxiaodaiwang"
+        ]
+      },
+      {
+        "id": "person:pakal-the-great",
+        "label": "Pakal the Great",
+        "aliases": [
+          "K'inich Janaab' Pakal",
+          "Pacal the Great",
+          "Pakal",
+          "Pacal"
+        ]
+      },
+      {
+        "id": "person:cnut-the-great",
+        "label": "Cnut the Great",
+        "aliases": [
+          "Canute",
+          "King Canute",
+          "Knut the Great",
+          "Cnut",
+          "knud den store",
+          "Canute II Sveynsson, King of England and Denmark",
+          "Canute the Dane",
+          "Canute, the Dane"
+        ]
+      },
+      {
+        "id": "person:akbar",
+        "label": "Akbar the Great",
+        "aliases": [
+          "Akbar",
+          "Jalal-ud-din Muhammad Akbar",
+          "Akbar I",
+          "emperor akbar",
+          "Abu'l-Fath Jalal-ud-din Muhammad Akbar",
+          "Akbar Mahan",
+          "Jalal-ud-Din Muhammad Akbar"
+        ]
+      },
+      {
+        "id": "person:Q43915",
+        "label": "Otto the Great",
+        "aliases": [
+          "Otto I the Great",
+          "Otto I",
+          "Otto I 'the Great', Holy Roman Emperor (962-973)",
+          "Otto I Magnus",
+          "Otto I, Holy Roman Emperor",
+          "Otto Magnus",
+          "otto 1",
+          "otto der große",
+          "otón i",
+          "otto il grande"
+        ]
+      },
+      {
+        "id": "person:Q105105",
+        "label": "Theodoric the Great",
+        "aliases": [
+          "Flavius Theodoricus II",
+          "Theoderic",
+          "Theodoric",
+          "teodorico el grande"
+        ]
+      },
+      {
+        "id": "person:Q171349",
+        "label": "Abbas the Great",
+        "aliases": [
+          "Abbas I of Safavid",
+          "shah abbas",
+          "abbas i",
+          "abbas 1",
+          "abbas the first"
+        ]
+      },
+      {
+        "id": "person:Q14974",
+        "label": "Vladimir the Great",
+        "aliases": [
+          "Vladimir Svyatoslavich",
+          "Valdamar",
+          "Volodimer",
+          "Volodymyr of Kyiv",
+          "Volodymyr Sviatoslavych",
+          "Volodymyr the Great",
+          "vladimir i",
+          "vladimir of kiev",
+          "saint vladimir",
+          "vladimir i of kiev"
+        ]
+      },
+      {
+        "id": "person:Q201303",
+        "label": "Tigranes the Great",
+        "aliases": [
+          "Tigranes II",
+          "tigranes el grande",
+          "tigrane le grand"
+        ]
+      },
+      {
+        "id": "person:Q3365",
+        "label": "Antiochus III the Great",
+        "aliases": [
+          "Antiochus III",
+          "antíoco iii"
+        ]
+      },
+      {
+        "id": "person:Q53457",
+        "label": "Casimir III the Great",
+        "aliases": [
+          "Casimir",
+          "Kazimierz Wielki",
+          "Casimirus III Magnus",
+          "Kazimierz III Wielki",
+          "casimiro iii el grande"
+        ]
+      },
+      {
+        "id": "person:Q218186",
+        "label": "Vytautas the Great",
+        "aliases": [
+          "Vytautas",
+          "Witold"
+        ]
+      },
+      {
+        "id": "person:Q218134",
+        "label": "Stephen the Great",
+        "aliases": [
+          "Stephen III of Moldavia",
+          "Ștefan cel Mare",
+          "Stephen III the Great",
+          "Stephen of Bogdan-Mușat",
+          "Stephen the Great of Moldavia"
+        ]
+      },
+      {
+        "id": "person:Q152727",
+        "label": "Frederick William, the Great Elector",
+        "aliases": [
+          "Frederick William of Brandenburg",
+          "Friedrich Wilhelm",
+          "Frederick William",
+          "Great Elector",
+          "der große kurfürst"
+        ]
+      },
+      {
+        "id": "person:cleopatra",
+        "label": "Cleopatra",
+        "aliases": [
+          "Cleopatra VII",
+          "Cleopatra VII Philopator",
+          "cleopatra of egypt",
+          "Cleopatra Philopator",
+          "Cleopatra VII Thea Philopator",
+          "Kleopatra",
+          "Queen Cleopatra"
+        ]
+      },
+      {
+        "id": "person:tutankhamun",
+        "label": "Tutankhamun",
+        "aliases": [
+          "King Tut",
+          "Tutankhamen",
+          "Tutankhaten",
+          "tutankhamun pharaoh",
+          "Tutenkhamen",
+          "Tutenkhamon",
+          "Tut",
+          "King Tutankhamun",
+          "King Tutankhamen",
+          "Tutencarmun",
+          "Tutancarmoon",
+          "Tutankarmoon",
+          "Tutu Carmoon",
+          "Tutan Carmoon",
+          "Toetanchamon",
+          "Touthankamon",
+          "Toetagamon",
+          "Tutankamun",
+          "Tutankamen",
+          "Tutancamon",
+          "Tutankhamon",
+          "Tutankamon"
+        ]
+      },
+      {
+        "id": "person:nefertiti",
+        "label": "Nefertiti",
+        "aliases": [
+          "Queen Nefertiti",
+          "nefertiti of egypt",
+          "nefertiti queen of egypt",
+          "Nefiti",
+          "Nephiti",
+          "Nefiri",
+          "Nofretete",
+          "Nophretete",
+          "Nefertitti"
+        ]
+      },
+      {
+        "id": "person:hatshepsut",
+        "label": "Hatshepsut",
+        "aliases": [
+          "Queen Hatshepsut",
+          "pharaoh hatshepsut",
+          "Hatasou",
+          "Hatasu",
+          "Hatchepsut",
+          "Hatsehpsut"
+        ]
+      },
+      {
+        "id": "person:Q161904",
+        "label": "Khufu",
+        "aliases": [
+          "Cheops",
+          "Khnum-Khufu",
+          "Salhuk",
+          "Saurid",
+          "Sofe",
+          "Suphis",
+          "keops"
+        ]
+      },
+      {
+        "id": "person:akhenaten",
+        "label": "Akhenaten",
+        "aliases": [
+          "Amenhotep IV",
+          "Akhenaton",
+          "Ikhnaton",
+          "Akhnaten",
+          "Echnaton",
+          "Amenophis IV",
+          "Akenaten",
+          "Amenhotep mi padre",
+          "Khuenaten"
+        ]
+      },
+      {
+        "id": "person:Q157899",
+        "label": "Thutmose III",
+        "aliases": [
+          "Thothmes",
+          "Tuthmosis",
+          "Tuthmosis the Great",
+          "tutmés iii"
+        ]
+      },
+      {
+        "id": "person:Q157918",
+        "label": "Seti I",
+        "aliases": [
+          "seti the first",
+          "sethos i"
+        ]
+      },
+      {
+        "id": "person:Q42606",
+        "label": "Amenhotep III",
+        "aliases": [
+          "Amenophis III",
+          "Nibmuarea",
+          "Nimmuria",
+          "Nimu'wareya",
+          "Nimuwareya",
+          "amenhotep the third"
+        ]
+      },
+      {
+        "id": "person:Q174367",
+        "label": "Djoser",
+        "aliases": [
+          "Zoser",
+          "Djeser",
+          "Sesorthos",
+          "Tosorthros",
+          "netjerikhet",
+          "necherjet"
+        ]
+      },
+      {
+        "id": "person:Q189582",
+        "label": "Narmer",
+        "aliases": [
+          "king narmer",
+          "pharaoh narmer",
+          "narmar"
+        ]
+      },
+      {
+        "id": "person:Q189574",
+        "label": "Menes",
+        "aliases": [
+          "meni",
+          "pharaoh menes"
+        ]
+      },
+      {
+        "id": "person:Q199861",
+        "label": "Khafre",
+        "aliases": [
+          "Khafra",
+          "Chephren",
+          "Cheophren",
+          "Khaefre",
+          "Khefren"
+        ]
+      },
+      {
+        "id": "person:Q200986",
+        "label": "Menkaure",
+        "aliases": [
+          "mycerinus",
+          "micerino",
+          "mykerinos"
+        ]
+      },
+      {
+        "id": "person:Q189371",
+        "label": "Sneferu",
+        "aliases": [
+          "Snofru",
+          "Snefru",
+          "Soris"
+        ]
+      },
+      {
+        "id": "person:Q210535",
+        "label": "Nefertari",
+        "aliases": [
+          "Nefertari Meritmut",
+          "Nefertiry",
+          "queen nefertari"
+        ]
+      },
+      {
+        "id": "person:Q230863",
+        "label": "Ankhesenamun",
+        "aliases": [
+          "Ankhes-en-pa-aten",
+          "Ankhesenamen",
+          "ankhesenpaaten",
+          "ankhesenamun queen"
+        ]
+      },
+      {
+        "id": "person:Q1528",
+        "label": "Ramesses III",
+        "aliases": [
+          "Ramses",
+          "Usimare Ramesses III",
+          "Ramses III",
+          "Rameses III"
+        ]
+      },
+      {
+        "id": "person:Q1526",
+        "label": "Ramesses I",
+        "aliases": [
+          "Ramesses",
+          "Menpehtyre",
+          "Pa-ra-mes-su",
+          "ramses i",
+          "rameses i",
+          "ramses 1",
+          "ramesses 1",
+          "ramsès ier"
+        ]
+      },
+      {
+        "id": "person:Q158043",
+        "label": "Merneptah",
+        "aliases": [
+          "merenptah baenre"
+        ]
+      },
+      {
+        "id": "person:Q6198",
+        "label": "Pepi II Neferkare",
+        "aliases": [
+          "Pepi II",
+          "Pepy II"
+        ]
+      },
+      {
+        "id": "person:Q125102",
+        "label": "Necho II",
+        "aliases": [
+          "Necos"
+        ]
+      },
+      {
+        "id": "person:Q158003",
+        "label": "Smenkhkare",
+        "aliases": []
+      },
+      {
+        "id": "person:Q146029",
+        "label": "Ay",
+        "aliases": [
+          "Aya (II)",
+          "aye",
+          "pharaoh ay"
+        ]
+      },
+      {
+        "id": "person:Q157995",
+        "label": "Horemheb",
+        "aliases": [
+          "Haremhab",
+          "Horemhab"
+        ]
+      },
+      {
+        "id": "person:Q157962",
+        "label": "Thutmose I",
+        "aliases": [
+          "thutmose 1",
+          "tuthmosis i",
+          "tutmosis i"
+        ]
+      },
+      {
+        "id": "person:Q158025",
+        "label": "Thutmose II",
+        "aliases": [
+          "tuthmosis ii",
+          "tutmosis ii"
+        ]
+      },
+      {
+        "id": "person:Q157985",
+        "label": "Thutmose IV",
+        "aliases": [
+          "tuthmosis iv",
+          "tutmosis iv"
+        ]
+      },
+      {
+        "id": "person:Q157966",
+        "label": "Amenhotep I",
+        "aliases": [
+          "amenhotep 1",
+          "amenophis i",
+          "amenofis i",
+          "amenophis 1"
+        ]
+      },
+      {
+        "id": "person:Q158052",
+        "label": "Amenhotep II",
+        "aliases": [
+          "Amenhotpe II",
+          "Amenophis II"
+        ]
+      },
+      {
+        "id": "person:Q296439",
+        "label": "Mentuhotep II",
+        "aliases": [
+          "II. Montuhotep"
+        ]
+      },
+      {
+        "id": "person:Q19248",
+        "label": "Senusret III",
+        "aliases": [
+          "Sesostris al III-lea"
+        ]
+      },
+      {
+        "id": "person:Q313126",
+        "label": "Nectanebo II",
+        "aliases": []
+      },
+      {
+        "id": "person:Q7222",
+        "label": "Ahmose I",
+        "aliases": [
+          "Ahmose",
+          "Ahmes",
+          "Aah-mes",
+          "Ahmosi",
+          "Amoses",
+          "Amosis",
+          "ahmose 1",
+          "amosis i"
+        ]
+      },
+      {
+        "id": "person:Q311811",
+        "label": "Shoshenq I",
+        "aliases": []
+      },
+      {
+        "id": "person:Q244985",
+        "label": "Unas",
+        "aliases": [
+          "Unis",
+          "Wenis",
+          "Oenas",
+          "Onnos"
+        ]
+      },
+      {
+        "id": "person:Q228951",
+        "label": "Sobekneferu",
+        "aliases": [
+          "Neferusobek",
+          "Sebeknefru",
+          "Skemiophris (in Manetho)",
+          "sobeknofrou",
+          "queen sobekneferu"
+        ]
+      },
+      {
+        "id": "person:xh-twosret",
+        "label": "Twosret",
+        "aliases": [
+          "Tausret",
+          "Tawosret",
+          "taousert"
+        ]
+      },
+      {
+        "id": "person:xh-taharqa",
+        "label": "Taharqa",
+        "aliases": [
+          "Taharka",
+          "tirhakah"
+        ]
+      },
+      {
+        "id": "person:xh-psamtik-i",
+        "label": "Psamtik I",
+        "aliases": [
+          "Psammetichus I",
+          "Psamtik",
+          "Psammetichus",
+          "psamético i"
+        ]
+      },
+      {
+        "id": "person:Q295530",
+        "label": "Philip III of Macedon",
+        "aliases": [
+          "Arrhidaios",
+          "Arridaios",
+          "Philip Arrhidaeus",
+          "Philippos Arrhidaios",
+          "philip 3",
+          "filipo iii de macedonia"
+        ]
+      },
+      {
+        "id": "person:Q207847",
+        "label": "Alexander IV of Macedon",
+        "aliases": [
+          "Alexandros IV of Macedon",
+          "alexander 4",
+          "alexander iv aegus",
+          "alexander iv of macedonia",
+          "alexandre iv de macédoine",
+          "alessandro iv di macedonia"
+        ]
+      },
+      {
+        "id": "person:Q168261",
+        "label": "Ptolemy I Soter",
+        "aliases": [
+          "Ptolemy son of Lagus",
+          "Ptolemy",
+          "Ptolemy I",
+          "Ptolemy 1",
+          "Ptolemy Soter",
+          "ptolemy the first",
+          "ptolomeo i",
+          "ptolemaios i",
+          "ptolémée ier",
+          "ptolomeu i",
+          "tolomeo i"
+        ]
+      },
+      {
+        "id": "person:Q39576",
+        "label": "Ptolemy II Philadelphus",
+        "aliases": [
+          "Ptolemy Philadelphus",
+          "Ptolemy II",
+          "Ptolemy 2",
+          "ptolomeo ii",
+          "tolomeo ii filadelfo",
+          "ptolémée ii philadelphe"
+        ]
+      },
+      {
+        "id": "person:Q39602",
+        "label": "Ptolemy III Euergetes",
+        "aliases": [
+          "Ptolemy III",
+          "ptolemy 3 euergetes",
+          "ptolemy euergetes i",
+          "ptolomeo iii",
+          "ptolemaios iii"
+        ]
+      },
+      {
+        "id": "person:Q39595",
+        "label": "Ptolemy IV Philopator",
+        "aliases": [
+          "Ptolemy IV",
+          "ptolomeo iv",
+          "ptolemaios iv"
+        ]
+      },
+      {
+        "id": "person:Q39957",
+        "label": "Ptolemy V Epiphanes",
+        "aliases": [
+          "Ptolemy Epiphanes",
+          "Ptolemy V",
+          "ptolomeo v",
+          "ptolemaios v"
+        ]
+      },
+      {
+        "id": "person:Q39952",
+        "label": "Ptolemy VI Philometor",
+        "aliases": [
+          "Ptolemy VI",
+          "ptolomeo vi",
+          "ptolemaios vi"
+        ]
+      },
+      {
+        "id": "person:Q3350",
+        "label": "Ptolemy VIII Physcon",
+        "aliases": [
+          "Ptolemy Physco",
+          "Ptolemy VII Euergetes II",
+          "Ptolemy VIII Euergetes II",
+          "Ptolemy VIII",
+          "ptolomeo viii",
+          "ptolemaios viii"
+        ]
+      },
+      {
+        "id": "person:Q3340",
+        "label": "Ptolemy IX Soter",
+        "aliases": [
+          "Ptolemy IX Lathyros",
+          "Ptolemy IX Soter II",
+          "Ptolemy Lathyrus",
+          "Ptolemy VIII Soter II",
+          "Ptolemy IX",
+          "ptolomeo ix",
+          "ptolemaios ix"
+        ]
+      },
+      {
+        "id": "person:Q3345",
+        "label": "Ptolemy X Alexander I",
+        "aliases": [
+          "Ptolemy X",
+          "ptolomeo x",
+          "ptolemaios x"
+        ]
+      },
+      {
+        "id": "person:Q39991",
+        "label": "Ptolemy XII Auletes",
+        "aliases": [
+          "ptolemy 12",
+          "ptolomeo xii",
+          "ptolémée xii",
+          "ptolemaios xii"
+        ]
+      },
+      {
+        "id": "person:Q39938",
+        "label": "Ptolemy XIII Theos Philopator",
+        "aliases": [
+          "Ptolemy XII",
+          "Ptolemy XIII",
+          "ptolemy 13",
+          "ptolomeo xiii",
+          "ptolemaios xiii"
+        ]
+      },
+      {
+        "id": "person:Q40017",
+        "label": "Ptolemy XIV Philopator",
+        "aliases": [
+          "Ptolemy XIV of Egypt",
+          "Ptolemy XIII the Infant King",
+          "Ptolemy XIV",
+          "Ptolemy XIV the Infant King",
+          "ptolemy 14",
+          "ptolemy 14 philopator",
+          "ptolomeo xiv",
+          "ptolemaios xiv"
+        ]
+      },
+      {
+        "id": "person:Q39589",
+        "label": "Caesarion",
+        "aliases": [
+          "Ptolemy Caesar",
+          "Ptolemy Caesar Theos Philopator Philometor",
+          "Ptolemy XV Cesarion",
+          "Ptolemy XV Philopator Philometor Caesar",
+          "ptolemy 15"
+        ]
+      },
+      {
+        "id": "person:Q40252",
+        "label": "Cleopatra I Syra",
+        "aliases": [
+          "cleopatra 1",
+          "cleopatra the syrian",
+          "cleopatra i of egypt",
+          "cléopâtre i",
+          "kleopatra i"
+        ]
+      },
+      {
+        "id": "person:Q40247",
+        "label": "Cleopatra II",
+        "aliases": [
+          "Cleopatra II of Egypt",
+          "cleopatra the second"
+        ]
+      },
+      {
+        "id": "person:Q40003",
+        "label": "Cleopatra III",
+        "aliases": [
+          "Cleopatra III of Egypt",
+          "Cleopatra Euergetis",
+          "Cleopatra Kokke",
+          "Cleopatra Philometor Soteira",
+          "cleopatra the third"
+        ]
+      },
+      {
+        "id": "person:Q40234",
+        "label": "Arsinoe II",
+        "aliases": [
+          "Arsinoe II Philadelphus",
+          "arsinoe the second",
+          "arsinoe ii of egypt"
+        ]
+      },
+      {
+        "id": "person:Q40258",
+        "label": "Arsinoe III",
+        "aliases": [
+          "Arsinoe III of Egypt",
+          "Arsinoe III Philopator",
+          "arsinoe the third"
+        ]
+      },
+      {
+        "id": "person:Q40022",
+        "label": "Berenice IV",
+        "aliases": [
+          "Berenice IV of Egypt",
+          "Berenice Epiphaneia",
+          "Berenice IV Epiphaneia",
+          "berenice the fourth",
+          "berenice fourth"
+        ]
+      },
+      {
+        "id": "person:queen-elizabeth-ii",
+        "label": "Queen Elizabeth II",
+        "aliases": [
+          "Elizabeth II",
+          "Queen Elizabeth the Second",
+          "Queen Liz",
+          "reina isabel ii",
+          "rainha elizabeth ii",
+          "elisabetta ii",
+          "Elizabeth Windsor",
+          "Elizabeth Alexandra Mary Windsor",
+          "Queen Elizabeth",
+          "Elizabeth 2",
+          "Queen Elizabeth 2",
+          "Elizabeth the Second"
+        ]
+      },
+      {
+        "id": "person:queen-victoria",
+        "label": "Queen Victoria",
+        "aliases": [
+          "Victoria",
+          "Alexandrina Victoria",
+          "Victoria of the United Kingdom",
+          "Victoria Regina",
+          "Reina Victoria",
+          "victoria of england",
+          "rainha vitória",
+          "königin viktoria",
+          "Alexandrina Hanover",
+          "Alexandrina Victoria von Hannover",
+          "Princess Victoria of Kent",
+          "Queen of Great Britain Victoria",
+          "Queen Victoria, Queen of the United Kingdom",
+          "Victoria Alexandrina",
+          "Victoria Hanover",
+          "Victoria, Queen of Great Britain"
+        ]
+      },
+      {
+        "id": "person:elizabeth-i",
+        "label": "Elizabeth I",
+        "aliases": [
+          "Queen Elizabeth I",
+          "Elizabeth I of England",
+          "The Virgin Queen",
+          "Good Queen Bess",
+          "Gloriana",
+          "isabel i",
+          "isabel i de inglaterra",
+          "Elisabeth I",
+          "Elisabetta I",
+          "Elizabeth I, Queen of England",
+          "Elizabeth the Virgin Queen",
+          "Queen Bess",
+          "Elizabeth Tudor",
+          "Lady Elizabeth",
+          "Virgin Queen",
+          "Princess Elizabeth of England",
+          "Elizabeth 1",
+          "Queen Elizabeth 1",
+          "Elizabeth the First",
+          "Queen Elizabeth the First"
+        ]
+      },
+      {
+        "id": "person:marie-antoinette",
+        "label": "Marie Antoinette",
+        "aliases": [
+          "Maria Antonia",
+          "Queen Marie Antoinette",
+          "Madame Deficit",
+          "María Antonia",
+          "Maria Antonia Josepha Johanna",
+          "Marie Antoinette Joséphe Jeanne of Austria-Lorraine",
+          "Marie-Antoinette Josephus Joan",
+          "Mary Antionette Queen",
+          "Mary Antoinette",
+          "Queen consort of Louis XVI Marie Antoinette",
+          "Queen Marie Antoinette consort of Louis XVI King of France",
+          "Queen of France Marie Antoinette",
+          "Queen, consort of Louis XVI, King of France Marie Antoinette",
+          "The Austrian Woman"
+        ]
+      },
+      {
+        "id": "person:mary-queen-of-scots",
+        "label": "Mary, Queen of Scots",
+        "aliases": [
+          "Mary Queen of Scots",
+          "Mary Stuart",
+          "Mary I of Scotland",
+          "maría estuardo",
+          "maria stuarda",
+          "Mary",
+          "Mary Stewart",
+          "Queen Mary",
+          "Alys Stuart",
+          "Mary Stewart, Queen of Scots",
+          "Mary, Queen of Scotland",
+          "Queen of Scots Mary"
+        ]
+      },
+      {
+        "id": "person:anne-boleyn",
+        "label": "Anne Boleyn",
+        "aliases": [
+          "Queen Anne Boleyn",
+          "Ana la mona",
+          "Anne Bullen",
+          "Anna Bolina",
+          "Anna de Boullan",
+          "Anne Boleyn, Marquess of Pembroke",
+          "Anne Boullan",
+          "Anne, Queen consort of England",
+          "Lady Anne Boleyn",
+          "Queen Anne Boleyn of England",
+          "Queen Anne of England"
+        ]
+      },
+      {
+        "id": "person:mary-i-of-england",
+        "label": "Mary I of England",
+        "aliases": [
+          "Mary I",
+          "Bloody Mary",
+          "Mary Tudor",
+          "Queen Mary I",
+          "mary 1",
+          "maría i de inglaterra",
+          "Queen Mary",
+          "Queen Mary I of England and Ireland",
+          "Mary I Queen of England"
+        ]
+      },
+      {
+        "id": "person:isabella-i-of-castile",
+        "label": "Isabella I of Castile",
+        "aliases": [
+          "Isabella the Catholic",
+          "Queen Isabella",
+          "Isabella I",
+          "Isabel la Católica",
+          "isabel i de castilla",
+          "isabel de castilla",
+          "isabella 1",
+          "Isabel of Castile",
+          "Isabella I of Spain",
+          "la Católica, Queen of Spain Isabel I",
+          "Queen Isabella of Spain",
+          "Queen of Castile and Leon Isabella",
+          "Queen of Castile and León Isabella",
+          "Queen of Spain Helisaba I",
+          "Queen of Spain Isabel I",
+          "Queen of Spain Isabella I",
+          "Isabella",
+          "Isabella of Castile",
+          "Isabella of Spain"
+        ]
+      },
+      {
+        "id": "person:boudica",
+        "label": "Boudica",
+        "aliases": [
+          "Boudicca",
+          "Boadicea",
+          "Buddug",
+          "queen boudica"
+        ]
+      },
+      {
+        "id": "person:maria-theresa",
+        "label": "Maria Theresa",
+        "aliases": [
+          "Maria Theresa of Austria",
+          "Maria Theresia",
+          "Empress Maria Theresa",
+          "maria teresa de austria",
+          "marie-thérèse d'autriche",
+          "Empress Maria-Theresa",
+          "Empress of Austria Maria Theresa",
+          "Empress of Austria Maria Therese",
+          "Empress of Austria Maria Theresia",
+          "Holy Roman Empress consort and Queen consort of Germany Maria Theresa",
+          "Maria Theresa I",
+          "Maria Theresa Walburga Amalia Christina",
+          "Maria Theresa, Empress of Germany",
+          "Maria-Theresa Holy Roman Empress",
+          "Mariya tereziya"
+        ]
+      },
+      {
+        "id": "person:Q119702",
+        "label": "Anne, Queen of Great Britain",
+        "aliases": [
+          "Anne of Great Britain",
+          "Anne, Queen of England",
+          "Anne, Lord of Ireland",
+          "Anne, Queen of Ireland",
+          "Anne, Queen of Scotland",
+          "Lady Anne of England",
+          "Lady Anne Stuart",
+          "Queen Anne",
+          "reina ana",
+          "ana de gran bretaña"
+        ]
+      },
+      {
+        "id": "person:Q130812",
+        "label": "Mary II",
+        "aliases": [
+          "Mary II of England",
+          "Mary II of Ireland",
+          "Mary II of Scotland",
+          "Mary II Stuart",
+          "Mary II, Queen of Great Britain",
+          "The Lady Mary of England",
+          "The Lady Mary Stuart",
+          "maría ii de inglaterra"
+        ]
+      },
+      {
+        "id": "person:Q162356",
+        "label": "Lady Jane Grey",
+        "aliases": [
+          "Lady Jane Dudley",
+          "Queen Jane",
+          "The Nine Days' Queen"
+        ]
+      },
+      {
+        "id": "person:Q10633",
+        "label": "Queen Elizabeth the Queen Mother",
+        "aliases": [
+          "Elizabeth, Queen Consort of the British Empire",
+          "Elizabeth Angela Marguerite, Duchess of York",
+          "Elizabeth, Duchess of York",
+          "Hon. Elizabeth Angela Marguerite Bowes-Lyon",
+          "Hon. Elizabeth Bowes-Lyon",
+          "Lady Elizabeth Angela Marguerite Bowes-Lyon",
+          "Lady Elizabeth Bowes-Lyon",
+          "Queen Mother",
+          "The Queen Mother",
+          "the queen mum",
+          "reina madre"
+        ]
+      },
+      {
+        "id": "person:Q152239",
+        "label": "Queen Camilla",
+        "aliases": [
+          "Camilla Rosemary Shand",
+          "Queen Camilla, Queen Consort of the United Kingdom",
+          "Camilla Windsor",
+          "Camilla Parker Bowles",
+          "Camilla Rosemary Parker Bowles",
+          "Queen Camilla of the United Kingdom",
+          "Camilla",
+          "Camilla Parker-Bowles",
+          "Queen Consort Camilla",
+          "reina camila"
+        ]
+      },
+      {
+        "id": "person:Q162819",
+        "label": "Catherine of Aragon",
+        "aliases": [
+          "Catalina de Aragón y Castilla",
+          "Catalina de Castilla",
+          "Catalina of Aragon",
+          "Catalina of Castile",
+          "Catharine of Aragon",
+          "Catherine of Arragon",
+          "Catherine of Aragon and Castile",
+          "Katherine of Aragon",
+          "caterina d'aragona",
+          "queen catherine of aragon"
+        ]
+      },
+      {
+        "id": "person:Q182637",
+        "label": "Jane Seymour",
+        "aliases": [
+          "Seymour Jane",
+          "queen jane seymour",
+          "jane seymour henry viii",
+          "jane seymour tudor"
+        ]
+      },
+      {
+        "id": "person:Q57126",
+        "label": "Anne of Cleves",
+        "aliases": [
+          "Anne von der Mark-Kleve",
+          "ana de cleves",
+          "anna di clèves"
+        ]
+      },
+      {
+        "id": "person:Q188926",
+        "label": "Catherine Howard",
+        "aliases": [
+          "Katherine Howard",
+          "Katheryn Howard",
+          "queen catherine howard",
+          "catalina howard",
+          "catherine howard tudor"
+        ]
+      },
+      {
+        "id": "person:Q192943",
+        "label": "Catherine Parr",
+        "aliases": [
+          "Catharine Parr",
+          "Katherine Parr",
+          "Kateryn Parr",
+          "Katharine Parr",
+          "queen catherine parr",
+          "catalina parr"
+        ]
+      },
+      {
+        "id": "person:eleanor-of-aquitaine",
+        "label": "Eleanor of Aquitaine",
+        "aliases": [
+          "Aliénor d'Aquitaine",
+          "eleanor",
+          "leonor de aquitania",
+          "leonore von aquitanien",
+          "eleonora d'aquitania",
+          "Aliénor of Aquitaine",
+          "Duchess Eleanor of Aquitaine",
+          "Eleanor of Aquitain",
+          "Eleanor, Duchess of Aquitaine",
+          "Eleanor, Queen Consort of England",
+          "Eleanor, Queen Consort of France",
+          "Queen Eleanor of England",
+          "Queen Eleanor of France"
+        ]
+      },
+      {
+        "id": "person:Q150872",
+        "label": "Empress Matilda",
+        "aliases": [
+          "Maud",
+          "Empress Maude",
+          "Lady of England",
+          "Matilda of England",
+          "Matilda the Empress",
+          "Matilde o Mahaut",
+          "Maud of England",
+          "matilde de inglaterra",
+          "mathilde l'emperesse"
+        ]
+      },
+      {
+        "id": "person:Q207953",
+        "label": "Elizabeth of York",
+        "aliases": [
+          "Elizabeth Plantagenet",
+          "liz of york",
+          "isabel de york",
+          "elisabetta di york"
+        ]
+      },
+      {
+        "id": "person:Q231145",
+        "label": "Margaret of Anjou",
+        "aliases": [
+          "La petite créature",
+          "Margaret, Queen consort of England",
+          "Queen Margaret of England",
+          "marguerite d'anjou",
+          "marguerite d anjou",
+          "margarita de anjou",
+          "margherita d'angiò",
+          "margarete von anjou"
+        ]
+      },
+      {
+        "id": "person:Q161159",
+        "label": "Charlotte of Mecklenburg-Strelitz",
+        "aliases": [
+          "Queen Charlotte",
+          "Charlotte Sophia, Queen of Great Britain",
+          "Queen consort of George III Charlotte",
+          "Queen of England Charlotte Sophia",
+          "Queen of Great Britain Charlotte",
+          "Queen, consort of George III Charlotte Sophia",
+          "Sophie Charlotte von Mecklenburg-Strelitz",
+          "carlota de mecklemburgo-strelitz"
+        ]
+      },
+      {
+        "id": "person:Q152260",
+        "label": "Alexandra of Denmark",
+        "aliases": [
+          "Queen Alexandra",
+          "Alexandra Caroline Marie Charlotte Louise Julia",
+          "Alexandra of Denmark, Queen of the United Kingdom",
+          "Alexandra, Queen of the United Kingdom",
+          "Princess Alexandra Caroline Marie Charlotte Louise Julia of Denmark",
+          "Prinsess Alexandra of Denmark",
+          "Prinsesse Alexandra af Denmark",
+          "Queen Alexandra of the United Kingdom",
+          "alexandra de dinamarca",
+          "alexandra de danemark",
+          "alexandra von dänemark"
+        ]
+      },
+      {
+        "id": "person:Q76927",
+        "label": "Mary of Teck",
+        "aliases": [
+          "Victoria Mary of Teck",
+          "Ga-no-ron-gwa",
+          "Mary, Queen consort of the United Kingdom",
+          "Mary, Queen of the UK",
+          "Mary, Queen of the United Kingdom",
+          "Mary, Queen of the United Kingdom, Empress of India",
+          "May of Teck",
+          "Princess May of Teck",
+          "maría de teck",
+          "marie de teck"
+        ]
+      },
+      {
+        "id": "person:Q848615",
+        "label": "Henrietta Maria of France",
+        "aliases": [
+          "Henriette Marie de France",
+          "Dowager Queen Henrietta Maria",
+          "enriqueta maría de francia",
+          "enrichetta maria di francia"
+        ]
+      },
+      {
+        "id": "person:Q588852",
+        "label": "Mary Tudor, Queen of France",
+        "aliases": [
+          "Mary Queen of France",
+          "marie tudor",
+          "maría tudor reina de francia"
+        ]
+      },
+      {
+        "id": "person:Q228885",
+        "label": "Eleanor of Provence",
+        "aliases": [
+          "Aliénor de Provence",
+          "eleanor of provence queen",
+          "queen eleanor of provence",
+          "leonor de provenza",
+          "eleonora di provenza"
+        ]
+      },
+      {
+        "id": "person:Q131552",
+        "label": "Catherine de' Medici",
+        "aliases": [
+          "Catharine de' Medici",
+          "Catherine de Medicis",
+          "Catherine de, Queen, consort of Henry II, King of France Medici",
+          "Catherine de, Queen, consort of Henry II, King of France Médicis",
+          "Catherine of Medici Ji",
+          "Catherine, Queen, consort of Henry II, King of France De Medici",
+          "Catherine, Queen, consort of Henry II, King of France De Médicis",
+          "Queen Catherine de Médicis consort of Henry II King of France",
+          "catalina de médici"
+        ]
+      },
+      {
+        "id": "person:Q182021",
+        "label": "Marie de' Medici",
+        "aliases": [
+          "Marie de Médicis",
+          "consort of Henry IV, King of France Marie de Médicis",
+          "de Médicis, koningin van Frankrijk Maria",
+          "Königin Maria Frankreich",
+          "Maria de', Queen, consort of Henry IV, King of France Medici"
+        ]
+      },
+      {
+        "id": "person:Q151209",
+        "label": "Anne of Austria",
+        "aliases": [
+          "Ana de Austria",
+          "Anna of Austria (1601-1666)",
+          "Anna van Habsburg (1601-1666)",
+          "Anne d'Autriche",
+          "anna von österreich"
+        ]
+      },
+      {
+        "id": "person:Q220845",
+        "label": "Margaret of Valois",
+        "aliases": [
+          "Queen Margot",
+          "Marguerite of Navarre",
+          "Marguerite of Valois",
+          "margarita de valois"
+        ]
+      },
+      {
+        "id": "person:Q190058",
+        "label": "Marguerite de Navarre",
+        "aliases": [
+          "Margaret of Valois-Angoulême",
+          "Margaret of Navarre",
+          "Margaret de Valois Queen of Navarre",
+          "Margaret of Angoulême",
+          "Marguerite de Valois-Angoulême",
+          "marguerite d angouleme"
+        ]
+      },
+      {
+        "id": "person:Q229286",
+        "label": "Jeanne d'Albret",
+        "aliases": [
+          "Joan III",
+          "Jane d' Albert",
+          "Jeanne III",
+          "Jeanne III of Navarre",
+          "juana iii de navarra"
+        ]
+      },
+      {
+        "id": "person:Q171480",
+        "label": "Joséphine de Beauharnais",
+        "aliases": [
+          "Empress consort of Napoleon I Josephine",
+          "Empress Joséphine",
+          "Empress of France Josephine",
+          "Empress of the French Josephine",
+          "Empress, consort of Napoleon I, Emperor of the French Josephine",
+          "Imperatrice",
+          "joséphine bonaparte",
+          "josefina de beauharnais"
+        ]
+      },
+      {
+        "id": "person:Q157130",
+        "label": "Eugénie de Montijo",
+        "aliases": [
+          "Eugenia de Montijo",
+          "Eugénie, ex-Empress of the French",
+          "imperatrice consorte di Napoleon III Eugenie de Montijo"
+        ]
+      },
+      {
+        "id": "person:Q157491",
+        "label": "Marie Louise, Duchess of Parma",
+        "aliases": [
+          "Marie Louise",
+          "Archduchess of Austria Marie Louise",
+          "Duchess of Parma Maria Luigia",
+          "Duchess of Parma Marie Louise",
+          "Empress of France Marie-Louise",
+          "Empress, consort of Napoleon I Marie Louise",
+          "maria luisa de austria",
+          "marie louise d'autriche"
+        ]
+      },
+      {
+        "id": "person:Q231674",
+        "label": "Marie Leszczyńska",
+        "aliases": [
+          "Marie-Catherine Leszczyńska",
+          "queen of France Marie Leszczyńska",
+          "marie leschzinska"
+        ]
+      },
+      {
+        "id": "person:Q152549",
+        "label": "Maria Theresa of Spain",
+        "aliases": [
+          "Infanta María Teresa of Spain",
+          "Infanta Marie-Thérèse of Spain",
+          "Queen María Teresa, Queen Consort of France",
+          "Queen María Teresa, The Queen Consort of France",
+          "Queen Marie-Thérèse of France",
+          "Queen Marie-Thérèse, Queen Consort of France",
+          "Queen Marie-Thérèse, The Queen Consort of France",
+          "maría teresa de españa"
+        ]
+      },
+      {
+        "id": "person:Q201143",
+        "label": "Anne of Brittany",
+        "aliases": [
+          "Anne de Bretagne",
+          "ana de bretaña",
+          "anna di bretagna",
+          "anna von bretagne"
+        ]
+      },
+      {
+        "id": "person:Q230889",
+        "label": "Margaret of Provence",
+        "aliases": [
+          "marguerite de provence",
+          "marguerite of provence",
+          "margarita de provenza",
+          "margherita di provenza",
+          "queen margaret of provence"
+        ]
+      },
+      {
+        "id": "person:Q230073",
+        "label": "Anne of Kiev",
+        "aliases": [
+          "Anne of Kyiv",
+          "Anne of Russia",
+          "Anna Yaroslavna",
+          "ana de kiev"
+        ]
+      },
+      {
+        "id": "person:Q171136",
+        "label": "Joanna of Castile",
+        "aliases": [
+          "Juana I of Castile",
+          "Juana la Loca",
+          "Joan the Mad",
+          "Joanna I of Aragon",
+          "Joanna I of Castile and Aragon",
+          "Joanna the Mad",
+          "Juana I of Aragon",
+          "Juana I of Castile and Aragon",
+          "juana de castilla",
+          "juana i de castilla",
+          "jeanne la folle",
+          "joana de castela"
+        ]
+      },
+      {
+        "id": "person:Q183085",
+        "label": "Isabella II",
+        "aliases": [
+          "Isabella II of Spain",
+          "Isabel II",
+          "Doña Isabel de Borbón Reina de España",
+          "Elisabeth II of Spain",
+          "Isabel de Borbón",
+          "Isabel II de España",
+          "Isabel II, Queen of Spain and the Indiess",
+          "isabelle ii d'espagne"
+        ]
+      },
+      {
+        "id": "person:Q156548",
+        "label": "Queen Sofía of Spain",
+        "aliases": [
+          "Princess Sophia of Greece and Denmark",
+          "Queen Sofía",
+          "Queen Sofía, Queen Consort of Spain",
+          "sofía de españa",
+          "sofía de grecia",
+          "sophie de grèce"
+        ]
+      },
+      {
+        "id": "person:Q331575",
+        "label": "Isabella of Portugal",
+        "aliases": [
+          "Isabel de Portugal",
+          "isabella del portogallo"
+        ]
+      },
+      {
+        "id": "person:Q52937",
+        "label": "Christina, Queen of Sweden",
+        "aliases": [
+          "Christina of Sweden",
+          "Queen of Sweden Christiana",
+          "Queen of Sweden Christina",
+          "Queen of Sweden Christina Alessandra",
+          "Queen of Sweden Christina Alexandra",
+          "Queen of Sweden Christina Augusta",
+          "Queen of Sweden Christine",
+          "Queen of Sweden Kristiina",
+          "kristina",
+          "cristina de suecia",
+          "christine de suède"
+        ]
+      },
+      {
+        "id": "person:Q52933",
+        "label": "Ulrika Eleonora of Sweden",
+        "aliases": [
+          "Ulrika Eleonora I of Sweden",
+          "Ulrika Eleonora",
+          "Queen of Sweden Ulrica Eleonora",
+          "Queen of Sweden Ulrika Eleonora",
+          "Queen of Sweden Ulrika Eleonora II",
+          "Ulrica Eleanor",
+          "Ulrica Leonora",
+          "Ulrika Eleonora the Younger",
+          "ulrica eleonora de suecia",
+          "ulrique éléonore de suède",
+          "ulrika eleonora la jeune"
+        ]
+      },
+      {
+        "id": "person:Q152308",
+        "label": "Queen Silvia of Sweden",
+        "aliases": [
+          "Queen Silvia",
+          "Queen Silvia Renate of Sweden",
+          "Silvia of Sweden",
+          "Silvia Renate, Queen of Sweden",
+          "Silvia Sommerlath",
+          "drottning silvia",
+          "silvia de suecia",
+          "silvia de suède",
+          "silvia bernadotte"
+        ]
+      },
+      {
+        "id": "person:Q230238",
+        "label": "Astrid of Sweden",
+        "aliases": [
+          "Queen Astrid",
+          "Astrid of Belgium",
+          "Astrid Sofia Lovisa Thyra",
+          "Astrid, Duchess of Brabant",
+          "Astrid, Queen of the Belgians",
+          "Princess Astrid of Sweden",
+          "Princess Astrid Sofia Lovisa Thyra of Sweden",
+          "Princess Astrid, Duchess of Brabant",
+          "astrid de suède",
+          "astrid de suecia",
+          "astrid av sverige"
+        ]
+      },
+      {
+        "id": "person:Q211749",
+        "label": "Désirée Clary",
+        "aliases": [
+          "Desideria",
+          "Queen Desideria",
+          "Bernhardine Eugénie Désirée Clary",
+          "Desideria of Sweden and Norway",
+          "Eugenia Bernhardina Desideria"
+        ]
+      },
+      {
+        "id": "person:Q202266",
+        "label": "Margaret I of Denmark",
+        "aliases": [
+          "Margaret I of Scandinavia",
+          "Margaret of Denmark",
+          "Margreth I of Denmark",
+          "Queen Margreth I",
+          "margrete i",
+          "margrete 1",
+          "margarita i de dinamarca",
+          "marguerite ire de danemark",
+          "margarethe i"
+        ]
+      },
+      {
+        "id": "person:Q102139",
+        "label": "Margrethe II",
+        "aliases": [
+          "Margrethe II of Denmark",
+          "Ingahild Grathmer",
+          "queen margrethe",
+          "margaret ii of denmark",
+          "margarita ii de dinamarca",
+          "dronning margrethe"
+        ]
+      },
+      {
+        "id": "person:Q131045",
+        "label": "Queen Sonja of Norway",
+        "aliases": [
+          "Queen Sonja",
+          "Sonja of Norway",
+          "Sonja, Queen of Norway",
+          "sonja haraldsen",
+          "dronning sonja",
+          "sonia de noruega",
+          "sonja de norvège"
+        ]
+      },
+      {
+        "id": "person:Q154423",
+        "label": "Maud of Wales",
+        "aliases": [
+          "Maud Charlotte Mary Victoria Queen of Norway Princess Maud of Wales",
+          "Maud of Walesy",
+          "Maud Windsor",
+          "Maud, Queen of Norway",
+          "Princess Charles of Denmark",
+          "Princess Maud Charlotte Mary Victoria Windsor",
+          "Princess Maud of Wales",
+          "Mallt",
+          "dronning maud",
+          "maud de gales",
+          "maud de norvège"
+        ]
+      },
+      {
+        "id": "person:Q229159",
+        "label": "Margaret, Maid of Norway",
+        "aliases": [
+          "Fair Maid of Norway",
+          "Maid of Norway",
+          "Margaret 'Maid of Norway' Eriksdottir, Queen of Scotland",
+          "margarita de noruega"
+        ]
+      },
+      {
+        "id": "person:Q150747",
+        "label": "Wilhelmina of the Netherlands",
+        "aliases": [
+          "Queen Wilhelmina of the Netherlands",
+          "Wilhelmina I",
+          "Wilhelmina Koningin der Nederlanden",
+          "Queen Wilhelmina",
+          "Wilhelmina",
+          "guillermina de los países bajos"
+        ]
+      },
+      {
+        "id": "person:Q154946",
+        "label": "Juliana of the Netherlands",
+        "aliases": [
+          "Juliana der Nederlanden",
+          "Juliana I of the Netherlands",
+          "Juliana Louise Emma Marie Wilhelmina",
+          "Juliana Louise Emma Marie Wilhelmina of the Netherlands",
+          "Princess Juliana Louise Emma Marie Wilhelmina of the Netherlands",
+          "Princess Juliana of the Netherlands",
+          "Queen Juliana",
+          "Queen Juliana Louise Emma Marie Wilhelmina of the Netherlands",
+          "juliana de los países bajos",
+          "juliana des pays-bas",
+          "koningin juliana"
+        ]
+      },
+      {
+        "id": "person:Q29574",
+        "label": "Beatrix of the Netherlands",
+        "aliases": [
+          "Beatrix der Nederlanden",
+          "Beatrix Koningin der Nederlanden, Prinses van Oranje-Nassau",
+          "Beatrix of Orange",
+          "Beatrix van Oranje",
+          "Beatrix Wilhelmina Armgard",
+          "Princess Beatrix of Orange-Nassau",
+          "Princess Beatrix of the Netherlands",
+          "Queen Beatrix",
+          "beatriz de los países bajos"
+        ]
+      },
+      {
+        "id": "person:Q130752",
+        "label": "Elizabeth of Russia",
+        "aliases": [
+          "Elizabeth I of Russia",
+          "Elisabeth of Russia",
+          "Elisabeth Petrovna Romanova",
+          "Elizabeta Petrovna Romanov, Tsarina of Russia",
+          "Elizabeta Petrovna Romanova, Tsarina of Russia",
+          "Elizabeth Petrovna",
+          "Elizabeth Petrovna Romanova",
+          "Elizabeth Romanova",
+          "empress elizabeth",
+          "isabel i de rusia"
+        ]
+      },
+      {
+        "id": "person:Q15208",
+        "label": "Catherine I of Russia",
+        "aliases": [
+          "Catharine I",
+          "Ekaterina I of Russia",
+          "catherine 1",
+          "catalina i de rusia",
+          "catarina i da rússia",
+          "catherine ire de russie"
+        ]
+      },
+      {
+        "id": "person:Q160165",
+        "label": "Anna of Russia",
+        "aliases": [
+          "Anna I of Russia",
+          "Anna Ivanovna",
+          "Anna Ioannovna",
+          "Anne Iwanowna",
+          "empress anna",
+          "anna of courland",
+          "ana de rusia"
+        ]
+      },
+      {
+        "id": "person:Q152094",
+        "label": "Alexandra Feodorovna",
+        "aliases": [
+          "Alexandra Feodorovna (Alix of Hesse)",
+          "Alexandra Feodorovna Romanova",
+          "Alice Victoria Helena Louise Beatrice",
+          "Alix of Hesse",
+          "Alix of Hesse and Rhine",
+          "Alix Viktoria Helene Luise Beatrix",
+          "tsarina alexandra",
+          "empress alexandra",
+          "alix of hesse and by rhine"
+        ]
+      },
+      {
+        "id": "person:empress-elisabeth",
+        "label": "Empress Elisabeth of Austria",
+        "aliases": [
+          "Sisi",
+          "Sissi",
+          "Empress Sisi",
+          "Elisabeth of Bavaria",
+          "Elisabeth of Austria",
+          "isabel de baviera",
+          "élisabeth d'autriche",
+          "Empress Elisabeth",
+          "Duchess Elisabeth in Bavaria",
+          "Empress Sissi",
+          "Empress, consort of Franz Joseph I Elisabeth",
+          "Empress, consort of Franz Joseph I, Emperor of Austria Elisabeth",
+          "Empress, consort of Franz Joseph I, Emperor of Austria Elizabeth"
+        ]
+      },
+      {
+        "id": "person:Q50926",
+        "label": "Zita of Bourbon-Parma",
+        "aliases": [
+          "Empress Zita",
+          "Empress Zita of Austria",
+          "Servant of God Zita of Austria-Hungary",
+          "zita",
+          "zita de borbón-parma",
+          "zita di borbone-parma",
+          "zita de bourbon-parme"
+        ]
+      },
+      {
+        "id": "person:Q158229",
+        "label": "Maria Carolina of Austria",
+        "aliases": [
+          "Maria Carolina",
+          "Archduchess Maria Karolina Luise Josepha Johanna Antonia",
+          "koningin van Napels Maria Carolina",
+          "Maria Carolina d'Austria",
+          "Maria Karolina von Österreich",
+          "Queen consort of Ferdinand I Maria Carolina",
+          "marie-caroline d'autriche"
+        ]
+      },
+      {
+        "id": "person:Q152782",
+        "label": "Caroline Bonaparte",
+        "aliases": [
+          "Caroline-Marie Bonaparte",
+          "maria annunziata carolina bonaparte",
+          "caroline murat",
+          "carolina murat",
+          "queen caroline of naples"
+        ]
+      },
+      {
+        "id": "person:Q53449",
+        "label": "Jadwiga of Poland",
+        "aliases": [
+          "Jadwiga I of Poland",
+          "Hedwig of Hungary",
+          "Saint of European unification",
+          "Jadwiga Andegaweńska",
+          "Jadwiga Andegawenska",
+          "queen jadwiga",
+          "eduvigis de polonia",
+          "jadwiga de polonia"
+        ]
+      },
+      {
+        "id": "person:Q233989",
+        "label": "Anna Jagiellon",
+        "aliases": [
+          "Anne of Poland"
+        ]
+      },
+      {
+        "id": "person:Q154412",
+        "label": "Mary, Queen of Hungary",
+        "aliases": [
+          "Mary I of Hungary",
+          "Mary of Anjou",
+          "Maria I",
+          "mária királynő",
+          "maría i de hungría"
+        ]
+      },
+      {
+        "id": "person:Q244007",
+        "label": "Tamar of Georgia",
+        "aliases": [
+          "Queen Tamar",
+          "Queen Tamara",
+          "Tamar mepe",
+          "Tamar the Great",
+          "King Tamar"
+        ]
+      },
+      {
+        "id": "person:Q57666",
+        "label": "Marie of Romania",
+        "aliases": [
+          "Queen Marie of Romania",
+          "Maria of Romania",
+          "Maria of Saxe-Coburg and Gotha",
+          "Maria, Queen of Romania",
+          "Marie Alexandra Victoria of Saxe-Coburg and Gotha",
+          "Marie of Edinburgh",
+          "Marie of Edinburgh, Queen of Romania",
+          "Marie of Saxe-Coburg and Gotha",
+          "Regina Maria",
+          "maria a româniei",
+          "maría de rumanía",
+          "marie de roumanie"
+        ]
+      },
+      {
+        "id": "person:Q57629",
+        "label": "Elisabeth of Wied",
+        "aliases": [
+          "Carmen Sylva",
+          "Carmen Silva",
+          "Carmen Silva Carmen Sylva Pauline Elisabeth Ottilie Louise of Wied",
+          "Elisabeth Pauline Ottilie Luise zu Wied",
+          "Elisabeth, Queen of Roumania",
+          "Pauline Elisabeth Ottilie Luise of Wied",
+          "Pauline Elisabeth Ottilie Luise zu Wied",
+          "Queen Elisabeth of Romania",
+          "elisabeta a româniei",
+          "isabel de wied"
+        ]
+      },
+      {
+        "id": "person:Q155178",
+        "label": "Olga Constantinovna of Russia",
+        "aliases": [
+          "Olga of Greece",
+          "Queen Olga of Greece",
+          "olga konstantinowna romanowa",
+          "olga konstantinovna romanova",
+          "olga constantinovna de rusia"
+        ]
+      },
+      {
+        "id": "person:Q773874",
+        "label": "Maria I of Portugal",
+        "aliases": [
+          "Maria Francisca Isabel Josefa Antónia Gertrudes Rita Joana",
+          "Maria the Mad",
+          "Maria the Pious",
+          "dona maria i",
+          "maria a louca",
+          "maria a piedosa"
+        ]
+      },
+      {
+        "id": "person:Q221145",
+        "label": "Maria II of Portugal",
+        "aliases": [
+          "Maria II the Educator",
+          "Maria II the Good Mother",
+          "maria 2 of portugal",
+          "dona maria ii",
+          "maria da glória"
+        ]
+      },
+      {
+        "id": "person:Q149192",
+        "label": "Catherine Cornaro",
+        "aliases": [
+          "Caterina Cornaro",
+          "Aikaterini Cornaro",
+          "Catalina Cornaro",
+          "Catarina Corner",
+          "Caterina Cornano",
+          "queen catherine of cyprus"
+        ]
+      },
+      {
+        "id": "person:Q170335",
+        "label": "Constance I of Sicily",
+        "aliases": [
+          "Costanza I of Sicily",
+          "Constantia",
+          "constance of hauteville",
+          "costanza d'altavilla",
+          "constanza i de sicilia",
+          "constance de hauteville"
+        ]
+      },
+      {
+        "id": "person:Q204843",
+        "label": "Theodora",
+        "aliases": [
+          "Empress Theodora",
+          "Empress Theodora of Byzantium",
+          "Teodora, Imperatrice di Bisanzio",
+          "theodora wife of justinian"
+        ]
+      },
+      {
+        "id": "person:Q41666",
+        "label": "Theodora Porphyrogenita",
+        "aliases": [
+          "Theodora, Empress of Constantinople",
+          "teodora porfirogenita",
+          "theodora the younger"
+        ]
+      },
+      {
+        "id": "person:Q41659",
+        "label": "Zoe Porphyrogenita",
+        "aliases": [
+          "Zoe",
+          "Zoe I",
+          "Zoë, Empress of Constantinople",
+          "zoe porfirogenita"
+        ]
+      },
+      {
+        "id": "person:Q206737",
+        "label": "Irene of Athens",
+        "aliases": [
+          "Eirene",
+          "Eirene Sarantapechaina",
+          "Irene of Bulgaria",
+          "Irene Sarantapechaina",
+          "Sarantapechaena",
+          "empress irene",
+          "irene the athenian",
+          "irene de atenas",
+          "irène l'athénienne"
+        ]
+      },
+      {
+        "id": "person:Q371670",
+        "label": "Amalasuintha",
+        "aliases": [
+          "Amalasuntha",
+          "Amalasontha",
+          "Amalasuentha"
+        ]
+      },
+      {
+        "id": "person:Q469701",
+        "label": "Livia",
+        "aliases": [
+          "Livia Drusilla",
+          "Empress Livia",
+          "Empress, consort of Augustus Livia",
+          "Empress, consort of Augustus, Emperor of Rome Augusta",
+          "Empress, consort of Augustus, Emperor of Rome Julia Augusta",
+          "Empress, consort of Augustus, Emperor of Rome Livia",
+          "livie"
+        ]
+      },
+      {
+        "id": "person:Q154732",
+        "label": "Agrippina the Younger",
+        "aliases": [
+          "Agrippina",
+          "Agrippina Minor",
+          "Iulia Agrippina",
+          "Julia Agrippina",
+          "Julia Augusta Agrippina",
+          "agrippina la jeune",
+          "agripina la menor",
+          "agrippina die jüngere"
+        ]
+      },
+      {
+        "id": "person:Q229871",
+        "label": "Messalina",
+        "aliases": [
+          "Lycisca",
+          "Valeria Messallina"
+        ]
+      },
+      {
+        "id": "person:Q237907",
+        "label": "Galla Placidia",
+        "aliases": [
+          "Aelia Galla Placidia"
+        ]
+      },
+      {
+        "id": "person:Q229246",
+        "label": "Julia Domna",
+        "aliases": [
+          "Julia Domina",
+          "empress julia domna"
+        ]
+      },
+      {
+        "id": "person:zenobia",
+        "label": "Zenobia",
+        "aliases": [
+          "Queen Zenobia",
+          "Septimia Zenobia",
+          "zenobia of palmyra",
+          "zenobia de palmira",
+          "Julia Augusta",
+          "Iulia Aurelia Zenobia",
+          "Julia Aurelia Zenobia",
+          "Septima Zenobia",
+          "Zenobia Augusta"
+        ]
+      },
+      {
+        "id": "person:Q464777",
+        "label": "Tomyris",
+        "aliases": [
+          "Tomris",
+          "Queen of the Massagetai Tomyris",
+          "Queen Tomiri",
+          "Tamyris",
+          "Thamaris",
+          "Thomyris",
+          "Tomiri",
+          "Tomiride",
+          "tomiris reina"
+        ]
+      },
+      {
+        "id": "person:Q223134",
+        "label": "Olympias",
+        "aliases": [
+          "Olympiada Anayka",
+          "olimpias",
+          "olimpiade",
+          "olympias of epirus",
+          "queen olympias"
+        ]
+      },
+      {
+        "id": "person:Q152230",
+        "label": "Tiye",
+        "aliases": [
+          "Tiyi",
+          "Taia",
+          "Tiy",
+          "KV35EL",
+          "queen tiye",
+          "teye",
+          "tije",
+          "tye"
+        ]
+      },
+      {
+        "id": "person:Q230548",
+        "label": "Merneith",
+        "aliases": [
+          "queen merneith"
+        ]
+      },
+      {
+        "id": "person:wu-zetian",
+        "label": "Wu Zetian",
+        "aliases": [
+          "Empress Wu",
+          "Wu Zhao",
+          "wu tse tien",
+          "Empress Consort Wu",
+          "shunsheng huanghou",
+          "Wu mei",
+          "Wuzetian",
+          "Zetian dasheng huanghou"
+        ]
+      },
+      {
+        "id": "person:empress-dowager-cixi",
+        "label": "Empress Dowager Cixi",
+        "aliases": [
+          "Cixi",
+          "Empress Cixi",
+          "Dowager Empress Cixi",
+          "Tzu Hsi",
+          "Cixi Taihou",
+          "Dowager Empress Tzu-hsi",
+          "Empress Tzu-hsi",
+          "Tzu-hsi"
+        ]
+      },
+      {
+        "id": "person:Q87610",
+        "label": "Empress Michiko",
+        "aliases": [
+          "Michiko",
+          "Crown Princess Michiko of Japan",
+          "Empress Emerita Michiko",
+          "Jōkōgō Heika",
+          "Jōkōgō Michiko",
+          "Kōgō Heika",
+          "Kōgō Michiko",
+          "Kōtaishi Akihito Shinnō-hi Michiko Denka",
+          "michiko shoda"
+        ]
+      },
+      {
+        "id": "person:Q234805",
+        "label": "Börte",
+        "aliases": [
+          "börte üjin",
+          "börte khatun"
+        ]
+      },
+      {
+        "id": "person:Q231693",
+        "label": "Mumtaz Mahal",
+        "aliases": [
+          "Arjumand Banu",
+          "Arjumand, Empress, consort of Shahjahan, Emperor of India Banu",
+          "Begum Mumtaz-Mahal Mogulreich",
+          "Empress, consort of Shahjahan Mumtaz Mahal",
+          "Empress, consort of Shahjahan, Emperor of India Arjumand Banu",
+          "Empress, consort of Shahjahan, Emperor of India Mumatāza Mahala",
+          "Empress, consort of Shahjahan, Emperor of India Mumtaz Mahal",
+          "Empress, consort of Shahjahan, Emperor of India Mumtaz Mahall"
+        ]
+      },
+      {
+        "id": "person:Q541530",
+        "label": "Nur Jahan",
+        "aliases": [
+          "Noor Jehan",
+          "Bur Jehan",
+          "Mher-ul-Nissa",
+          "Noor Janan"
+        ]
+      },
+      {
+        "id": "person:Q465076",
+        "label": "Razia Sultan",
+        "aliases": [
+          "Razia Sultana",
+          "Razia",
+          "Radiyya bint Iltutmish",
+          "razia of delhi",
+          "razia al-din"
+        ]
+      },
+      {
+        "id": "person:Q181878",
+        "label": "Lakshmibai, Rani of Jhansi",
+        "aliases": [
+          "Manikarnika",
+          "Jhansi ki Rani",
+          "Laxmi Bai",
+          "Laxmibai",
+          "rani lakshmi bai"
+        ]
+      },
+      {
+        "id": "person:rani-lakshmibai",
+        "label": "Rani Lakshmibai",
+        "aliases": [
+          "Rani of Jhansi",
+          "Lakshmibai",
+          "Lakshmi Bai",
+          "Manikarnika Tambe"
+        ]
+      },
+      {
+        "id": "person:Q107288",
+        "label": "Liliʻuokalani",
+        "aliases": [
+          "Liliuokalani",
+          "Lydia K. Dominis",
+          "Lydia Kamakaʻeha Pākī",
+          "Lydia Liliʻu Loloku Walania Wewehi Kamakaʻeha",
+          "Queen Liliʻuokalani",
+          "Queen Liliuokalani",
+          "Queen Lydia Liliuokalani",
+          "Queen of Hawaii Lili‘uokalani"
+        ]
+      },
+      {
+        "id": "person:queen-nzinga",
+        "label": "Queen Nzinga",
+        "aliases": [
+          "Nzinga",
+          "Njinga",
+          "Nzinga Mbande",
+          "Nzinga of Ndongo and Matamba",
+          "Ana de Sousa Nzinga Mbande",
+          "rainha njinga",
+          "rainha ginga",
+          "Nzingha Mbande",
+          "Ana de Sousa Nzingha Mbande",
+          "Anna Zinga",
+          "Anna Zingha",
+          "Njinga Mbandi",
+          "Nzinga a Mbandi",
+          "Nzinga di Ndongo e Matamba",
+          "Nzinga Mbanda",
+          "Nzingha of Ndongo and Matamba",
+          "Queen Anna Nzinga"
+        ]
+      },
+      {
+        "id": "person:Q148524",
+        "label": "Zewditu",
+        "aliases": [
+          "Zewditu I of Ethiopia",
+          "Askala Mariam",
+          "Askala Maryam",
+          "Zewditu Menelik",
+          "Zewditu Menilek",
+          "empress zewditu",
+          "zauditu"
+        ]
+      },
+      {
+        "id": "person:Q164518",
+        "label": "Sirikit",
+        "aliases": [
+          "Queen Sirikit",
+          "Sirikit Kitiyakara",
+          "Somdet Phra Nangchao Sirikit Phra Borommarachininat",
+          "sirikit of thailand",
+          "queen mother sirikit",
+          "reina sirikit"
+        ]
+      },
+      {
+        "id": "person:Q238539",
+        "label": "Fawzia of Egypt",
+        "aliases": [
+          "Princess Fawzia Fuad of Egypt",
+          "Princess Fawzia of Egypt",
+          "Empress Fawzia of Iran",
+          "Empress Fawzia, Empress Consort of Iran",
+          "fawzia bint fuad",
+          "fawzia d'égypte"
+        ]
+      },
+      {
+        "id": "person:Q233326",
+        "label": "Ranavalona III",
+        "aliases": [
+          "Razafy",
+          "Queen of Madagascar",
+          "Queen Ranavalona III",
+          "Ranavalo III",
+          "Ranavalo Manjaka III",
+          "Ranavalona III of Madagascar",
+          "ranavalona the third"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 20,
+      "v": 2,
+      "start": "t_history",
+      "questions": [
+        {
+          "text": "Name a leader of ancient Rome.",
+          "short": "A leader of ancient Rome",
+          "seconds": 25,
+          "accept": [
+            "person:julius-caesar",
+            "person:augustus",
+            "person:nero",
+            "person:marcus-aurelius",
+            "person:caligula",
+            "person:constantine-the-great",
+            "person:mark-antony",
+            "person:brutus",
+            "person:pompey",
+            "person:cicero",
+            "person:Q175121",
+            "person:Q483783",
+            "person:scipio-africanus",
+            "person:Q177975",
+            "person:Q105452",
+            "person:Q48174",
+            "person:Q191039",
+            "person:Q207370",
+            "person:Q212109",
+            "person:Q297183",
+            "person:justinian-i",
+            "person:Q130601",
+            "person:xh-romulus",
+            "person:Q193047",
+            "person:xh-cincinnatus",
+            "person:Q193506",
+            "person:Q180081",
+            "person:xh-fabius-maximus",
+            "person:xh-pontius-pilate",
+            "person:tiberius",
+            "person:claudius",
+            "person:trajan",
+            "person:hadrian",
+            "person:commodus",
+            "person:Q1419",
+            "person:Q1421",
+            "person:Q1423",
+            "person:Q43107",
+            "person:Q46696",
+            "person:Q33941",
+            "person:Q1429",
+            "person:Q1442",
+            "person:Q1414",
+            "person:Q1446",
+            "person:Q1416",
+            "person:Q46780",
+            "person:Q1417",
+            "person:Q1762",
+            "person:Q1424",
+            "person:Q1769",
+            "person:Q1830",
+            "person:Q1440",
+            "person:Q1752",
+            "person:Q1436",
+            "person:Q131195",
+            "person:Q1817",
+            "person:Q46418",
+            "person:Q160353",
+            "person:Q1433",
+            "person:Q46720",
+            "person:Q46750",
+            "person:Q1777",
+            "person:Q172471",
+            "person:Q46762",
+            "person:Q1782",
+            "person:Q1812",
+            "person:Q184549",
+            "person:Q181764",
+            "person:Q46734",
+            "person:Q104475",
+            "person:Q183089",
+            "person:Q46768",
+            "person:Q187068",
+            "person:Q1797",
+            "person:Q172168",
+            "person:Q177980",
+            "person:Q185844",
+            "person:Q34074",
+            "person:Q171023",
+            "person:Q177988",
+            "person:Q182070",
+            "person:Q1805",
+            "person:Q1803",
+            "person:Q189108",
+            "person:Q187004",
+            "person:Q46840",
+            "person:Q199946",
+            "person:Q185538",
+            "person:Q190097",
+            "person:Q46814",
+            "person:Q46837",
+            "person:Q189095",
+            "person:Q46846",
+            "person:Q46821",
+            "person:Q202222",
+            "person:Q273253",
+            "person:Q211396",
+            "person:Q297494"
+          ],
+          "obvious": [
+            "person:julius-caesar"
+          ],
+          "top": [
+            "Julius Caesar",
+            "Augustus",
+            "Nero",
+            "Marcus Aurelius",
+            "Caligula",
+            "Constantine the Great",
+            "Mark Antony",
+            "Brutus"
+          ],
+          "obviousName": "Julius Caesar"
+        },
+        {
+          "text": "Which ruler went down in history as “the Great”?",
+          "short": "Went down as “the Great”",
+          "seconds": 25,
+          "accept": [
+            "person:alexander-the-great",
+            "person:catherine-the-great",
+            "person:peter-the-great",
+            "person:alfred-the-great",
+            "person:cyrus-the-great",
+            "person:frederick-the-great",
+            "person:constantine-the-great",
+            "person:herod-the-great",
+            "person:charlemagne",
+            "person:ramesses-ii",
+            "person:pompey",
+            "person:ashoka",
+            "person:xerxes-i",
+            "person:louis-xiv",
+            "person:Q46696",
+            "person:justinian-i",
+            "person:Q171185",
+            "person:kamehameha-i",
+            "person:Q199461",
+            "person:Q52938",
+            "person:Q936976",
+            "person:Q185126",
+            "person:Q43954",
+            "person:Q42827",
+            "person:genghis-khan",
+            "person:napoleon",
+            "person:darius-the-great",
+            "person:sejong-the-great",
+            "person:pakal-the-great",
+            "person:cnut-the-great",
+            "person:akbar",
+            "person:Q43915",
+            "person:Q105105",
+            "person:Q171349",
+            "person:Q14974",
+            "person:Q201303",
+            "person:Q3365",
+            "person:Q53457",
+            "person:Q218186",
+            "person:Q218134",
+            "person:Q152727"
+          ],
+          "obvious": [
+            "person:alexander-the-great"
+          ],
+          "top": [
+            "Alexander the Great",
+            "Catherine the Great",
+            "Peter the Great",
+            "Alfred the Great",
+            "Cyrus the Great",
+            "Frederick the Great",
+            "Constantine the Great",
+            "Herod the Great"
+          ],
+          "obviousName": "Alexander the Great"
+        },
+        {
+          "text": "Pick a pharaoh or queen who reigned over ancient Egypt.",
+          "short": "Reigned over ancient Egypt",
+          "seconds": 25,
+          "accept": [
+            "person:cleopatra",
+            "person:tutankhamun",
+            "person:ramesses-ii",
+            "person:nefertiti",
+            "person:hatshepsut",
+            "person:Q161904",
+            "person:akhenaten",
+            "person:Q157899",
+            "person:Q157918",
+            "person:Q42606",
+            "person:Q174367",
+            "person:Q189582",
+            "person:Q189574",
+            "person:Q199861",
+            "person:Q200986",
+            "person:Q189371",
+            "person:Q210535",
+            "person:Q230863",
+            "person:Q1528",
+            "person:Q1526",
+            "person:Q158043",
+            "person:Q6198",
+            "person:Q125102",
+            "person:Q158003",
+            "person:Q146029",
+            "person:Q157995",
+            "person:Q157962",
+            "person:Q158025",
+            "person:Q157985",
+            "person:Q157966",
+            "person:Q158052",
+            "person:Q296439",
+            "person:Q19248",
+            "person:Q313126",
+            "person:Q7222",
+            "person:Q311811",
+            "person:Q244985",
+            "person:Q228951",
+            "person:xh-twosret",
+            "person:xh-taharqa",
+            "person:xh-psamtik-i",
+            "person:alexander-the-great",
+            "person:Q295530",
+            "person:Q207847",
+            "person:Q168261",
+            "person:Q39576",
+            "person:Q39602",
+            "person:Q39595",
+            "person:Q39957",
+            "person:Q39952",
+            "person:Q3350",
+            "person:Q3340",
+            "person:Q3345",
+            "person:Q39991",
+            "person:Q39938",
+            "person:Q40017",
+            "person:Q39589",
+            "person:Q40252",
+            "person:Q40247",
+            "person:Q40003",
+            "person:Q40234",
+            "person:Q40258",
+            "person:Q40022"
+          ],
+          "obvious": [
+            "person:cleopatra",
+            "person:tutankhamun"
+          ],
+          "top": [
+            "Cleopatra",
+            "Tutankhamun",
+            "Ramesses II",
+            "Nefertiti",
+            "Hatshepsut",
+            "Khufu",
+            "Akhenaten",
+            "Thutmose III"
+          ],
+          "obviousName": "Cleopatra"
+        },
+        {
+          "text": "Name a famous queen from history.",
+          "short": "A famous queen",
+          "seconds": 25,
+          "accept": [
+            "person:cleopatra",
+            "person:queen-elizabeth-ii",
+            "person:queen-victoria",
+            "person:elizabeth-i",
+            "person:marie-antoinette",
+            "person:catherine-the-great",
+            "person:nefertiti",
+            "person:mary-queen-of-scots",
+            "person:anne-boleyn",
+            "person:mary-i-of-england",
+            "person:isabella-i-of-castile",
+            "person:hatshepsut",
+            "person:boudica",
+            "person:maria-theresa",
+            "person:Q119702",
+            "person:Q130812",
+            "person:Q162356",
+            "person:Q10633",
+            "person:Q152239",
+            "person:Q162819",
+            "person:Q182637",
+            "person:Q57126",
+            "person:Q188926",
+            "person:Q192943",
+            "person:eleanor-of-aquitaine",
+            "person:Q150872",
+            "person:Q207953",
+            "person:Q231145",
+            "person:Q161159",
+            "person:Q152260",
+            "person:Q76927",
+            "person:Q848615",
+            "person:Q588852",
+            "person:Q228885",
+            "person:Q131552",
+            "person:Q182021",
+            "person:Q151209",
+            "person:Q220845",
+            "person:Q190058",
+            "person:Q229286",
+            "person:Q171480",
+            "person:Q157130",
+            "person:Q157491",
+            "person:Q231674",
+            "person:Q152549",
+            "person:Q201143",
+            "person:Q230889",
+            "person:Q230073",
+            "person:Q171136",
+            "person:Q183085",
+            "person:Q156548",
+            "person:Q331575",
+            "person:Q52937",
+            "person:Q52933",
+            "person:Q152308",
+            "person:Q230238",
+            "person:Q211749",
+            "person:Q202266",
+            "person:Q102139",
+            "person:Q131045",
+            "person:Q154423",
+            "person:Q229159",
+            "person:Q150747",
+            "person:Q154946",
+            "person:Q29574",
+            "person:Q130752",
+            "person:Q15208",
+            "person:Q160165",
+            "person:Q152094",
+            "person:empress-elisabeth",
+            "person:Q50926",
+            "person:Q158229",
+            "person:Q152782",
+            "person:Q53449",
+            "person:Q233989",
+            "person:Q154412",
+            "person:Q244007",
+            "person:Q57666",
+            "person:Q57629",
+            "person:Q155178",
+            "person:Q773874",
+            "person:Q221145",
+            "person:Q149192",
+            "person:Q170335",
+            "person:Q204843",
+            "person:Q41666",
+            "person:Q41659",
+            "person:Q206737",
+            "person:Q371670",
+            "person:Q469701",
+            "person:Q154732",
+            "person:Q229871",
+            "person:Q237907",
+            "person:Q229246",
+            "person:zenobia",
+            "person:Q464777",
+            "person:Q223134",
+            "person:Q210535",
+            "person:Q230863",
+            "person:Q228951",
+            "person:xh-twosret",
+            "person:Q152230",
+            "person:Q230548",
+            "person:Q40252",
+            "person:Q40247",
+            "person:Q40003",
+            "person:Q40234",
+            "person:Q40258",
+            "person:Q40022",
+            "person:wu-zetian",
+            "person:empress-dowager-cixi",
+            "person:Q87610",
+            "person:Q234805",
+            "person:Q231693",
+            "person:Q541530",
+            "person:Q465076",
+            "person:Q181878",
+            "person:rani-lakshmibai",
+            "person:Q107288",
+            "person:queen-nzinga",
+            "person:Q148524",
+            "person:Q164518",
+            "person:Q238539",
+            "person:Q233326"
+          ],
+          "obvious": [
+            "person:cleopatra",
+            "person:queen-elizabeth-ii",
+            "person:queen-victoria"
+          ],
+          "top": [
+            "Cleopatra",
+            "Queen Elizabeth II",
+            "Queen Victoria",
+            "Elizabeth I",
+            "Marie Antoinette",
+            "Catherine the Great",
+            "Nefertiti",
+            "Mary, Queen of Scots"
+          ],
+          "obviousName": "Cleopatra",
+          "was": [
+            "person:genghis-khan",
+            "person:napoleon",
+            "person:alexander-the-great",
+            "person:julius-caesar",
+            "person:attila",
+            "person:william-the-conqueror",
+            "person:charlemagne",
+            "person:hannibal",
+            "person:kublai-khan",
+            "person:timur",
+            "person:cyrus-the-great",
+            "person:hernan-cortes",
+            "person:francisco-pizarro",
+            "person:suleiman-the-magnificent",
+            "person:mehmed-ii",
+            "person:saladin",
+            "person:augustus",
+            "person:trajan",
+            "person:xerxes-i",
+            "person:darius-the-great",
+            "person:qin-shi-huang",
+            "person:ashoka",
+            "person:akbar",
+            "person:babur",
+            "person:shaka-zulu",
+            "person:peter-the-great",
+            "person:frederick-the-great",
+            "person:louis-xiv",
+            "person:henry-v",
+            "person:edward-i",
+            "person:cnut-the-great",
+            "person:ramesses-ii",
+            "person:Q157899",
+            "person:philip-ii-of-macedon",
+            "person:pompey",
+            "person:scipio-africanus",
+            "person:ivan-the-terrible",
+            "person:montezuma-ii",
+            "person:pachacuti",
+            "person:huayna-capac",
+            "person:kamehameha-i",
+            "person:shivaji",
+            "person:sundiata-keita",
+            "person:charles-v",
+            "person:philip-ii-of-spain",
+            "person:otto-von-bismarck",
+            "person:Q7721",
+            "person:adolf-hitler",
+            "person:benito-mussolini",
+            "person:joseph-stalin",
+            "person:hirohito",
+            "person:Q160847",
+            "person:richard-the-lionheart",
+            "person:Q26918",
+            "person:Q8467",
+            "person:Q189271",
+            "person:Q175138",
+            "person:Q177320",
+            "person:Q7519",
+            "person:nebuchadnezzar-ii",
+            "person:Q199461",
+            "person:hammurabi",
+            "person:Q171191",
+            "person:mansa-musa",
+            "person:oliver-cromwell",
+            "person:harald-hardrada",
+            "person:Q273773",
+            "person:Q314492",
+            "person:Q102371",
+            "person:clovis-i",
+            "person:Q3301",
+            "person:justinian-i",
+            "person:constantine-the-great",
+            "person:tokugawa-ieyasu",
+            "person:oda-nobunaga",
+            "person:toyotomi-hideyoshi",
+            "person:Q192868",
+            "person:Q494660",
+            "person:osman-i",
+            "person:Q128358",
+            "person:Q96261",
+            "person:Q52938",
+            "person:Q52934",
+            "person:frederick-barbarossa",
+            "person:Q19825",
+            "person:Q12967",
+            "person:Q162296",
+            "person:Q207381",
+            "person:Q191455",
+            "person:Q172353",
+            "person:Q200401",
+            "person:Q168261",
+            "person:Q188541",
+            "person:Q1133363",
+            "person:Q7225",
+            "person:kangxi-emperor",
+            "person:Q9957",
+            "person:Q9965",
+            "person:Q182483",
+            "person:Q60040",
+            "person:juan-ponce-de-leon",
+            "person:Q171185",
+            "person:Q41833",
+            "person:Q43915",
+            "person:Q105105",
+            "person:Q103333",
+            "person:mark-antony",
+            "person:Q483783",
+            "person:Q177975",
+            "person:Q191039",
+            "person:Q48174",
+            "person:claudius",
+            "person:Q1419",
+            "person:Q1421",
+            "person:Q1442",
+            "person:Q46780"
+          ]
+        },
+        {
+          "text": "Which Roman leader had a love affair with Cleopatra?",
+          "short": "Cleopatra's Roman lover",
+          "seconds": 25,
+          "accept": [
+            "person:julius-caesar",
+            "person:mark-antony"
+          ],
+          "obvious": [
+            "person:julius-caesar"
+          ],
+          "top": [
+            "Julius Caesar",
+            "Mark Antony"
+          ],
+          "obviousName": "Julius Caesar",
+          "was": [
+            "person:napoleon",
+            "person:hammurabi",
+            "person:justinian-i",
+            "person:Q160353",
+            "person:Q297417"
+          ]
+        },
+        {
+          "text": "Which pharaoh was of Greek blood, not Egyptian?",
+          "short": "A pharaoh of Greek blood",
+          "seconds": 25,
+          "accept": [
+            "person:alexander-the-great",
+            "person:cleopatra",
+            "person:Q168261",
+            "person:Q39576",
+            "person:Q39602",
+            "person:Q39595",
+            "person:Q39957",
+            "person:Q39952",
+            "person:Q3350",
+            "person:Q3340",
+            "person:Q3345",
+            "person:Q39991",
+            "person:Q39938",
+            "person:Q40017",
+            "person:Q39589",
+            "person:Q40252",
+            "person:Q40247",
+            "person:Q40003",
+            "person:Q40234",
+            "person:Q40258",
+            "person:Q40022",
+            "person:Q295530",
+            "person:Q207847"
+          ],
+          "obvious": [
+            "person:alexander-the-great",
+            "person:cleopatra"
+          ],
+          "top": [
+            "Alexander the Great",
+            "Cleopatra",
+            "Ptolemy I Soter",
+            "Ptolemy II Philadelphus",
+            "Ptolemy III Euergetes",
+            "Ptolemy IV Philopator",
+            "Ptolemy V Epiphanes",
+            "Ptolemy VI Philometor"
+          ],
+          "obviousName": "Alexander the Great"
+        },
+        {
+          "text": "Whose name lives on as a month of the year?",
+          "short": "A month named after him",
+          "seconds": 25,
+          "accept": [
+            "person:julius-caesar",
+            "person:augustus"
+          ],
+          "obvious": [
+            "person:julius-caesar"
+          ],
+          "top": [
+            "Julius Caesar",
+            "Augustus"
+          ],
+          "obviousName": "Julius Caesar"
+        }
+      ],
+      "route": [
+        "person:marcus-aurelius",
+        "person:catherine-the-great",
+        "person:tutankhamun",
+        "person:queen-victoria",
+        "person:mark-antony",
+        "person:cleopatra",
+        "person:augustus"
+      ],
+      "routeNames": [
+        "Marcus Aurelius",
+        "Catherine the Great",
+        "Tutankhamun",
+        "Queen Victoria",
+        "Mark Antony",
+        "Cleopatra",
+        "Augustus"
+      ]
+    }
+  }
+}

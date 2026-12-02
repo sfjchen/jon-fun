@@ -1,0 +1,1538 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 23,
+  "sourceDate": "2026-11-17",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Celebrities",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Which wrestler became a movie star?",
+        "accepted": [
+          "person:Q10738",
+          "person:Q44437",
+          "person:Q44158",
+          "person:hulk-hogan",
+          "person:Q44313",
+          "person:xc-roddy-piper",
+          "person:Q44368",
+          "person:xc-kevin-nash",
+          "person:xc-the-miz",
+          "person:Q215447",
+          "person:Q44567",
+          "person:Q44449",
+          "person:Q44378",
+          "person:Q44354",
+          "person:xa-goldberg",
+          "person:Q311161",
+          "person:xa-randy-savage",
+          "person:xa-becky-lynch",
+          "person:xc-sasha-banks",
+          "person:Q242201",
+          "person:Q275971",
+          "person:xc-sheamus",
+          "person:Q44304",
+          "person:Q44453",
+          "person:xc-chyna",
+          "person:xc-trish-stratus",
+          "person:Q1366768",
+          "person:xa-mick-foley",
+          "person:xa-ric-flair",
+          "person:Q44152",
+          "person:Q715014",
+          "person:xa-cody-rhodes",
+          "person:Q81324",
+          "person:Q31317",
+          "person:Q44144",
+          "person:Q44164",
+          "person:Q24451685",
+          "person:Q295107",
+          "person:Q44333953"
+        ],
+        "publisherQuestion": {
+          "text": "Which wrestler became a movie star?",
+          "short": "A wrestler turned movie star",
+          "seconds": 25,
+          "accept": [
+            "person:Q10738",
+            "person:Q44437",
+            "person:Q44158",
+            "person:hulk-hogan",
+            "person:Q44313",
+            "person:xc-roddy-piper",
+            "person:Q44368",
+            "person:xc-kevin-nash",
+            "person:xc-the-miz",
+            "person:Q215447",
+            "person:Q44567",
+            "person:Q44449",
+            "person:Q44378",
+            "person:Q44354",
+            "person:xa-goldberg",
+            "person:Q311161",
+            "person:xa-randy-savage",
+            "person:xa-becky-lynch",
+            "person:xc-sasha-banks",
+            "person:Q242201",
+            "person:Q275971",
+            "person:xc-sheamus",
+            "person:Q44304",
+            "person:Q44453",
+            "person:xc-chyna",
+            "person:xc-trish-stratus",
+            "person:Q1366768",
+            "person:xa-mick-foley",
+            "person:xa-ric-flair",
+            "person:Q44152",
+            "person:Q715014",
+            "person:xa-cody-rhodes",
+            "person:Q81324",
+            "person:Q31317",
+            "person:Q44144",
+            "person:Q44164",
+            "person:Q24451685",
+            "person:Q295107",
+            "person:Q44333953"
+          ],
+          "obvious": [
+            "person:Q10738"
+          ],
+          "top": [
+            "Dwayne Johnson",
+            "John Cena",
+            "Dave Bautista",
+            "Hulk Hogan",
+            "Stone Cold Steve Austin",
+            "Roddy Piper",
+            "André the Giant",
+            "Kevin Nash"
+          ],
+          "obviousName": "Dwayne Johnson"
+        }
+      },
+      {
+        "prompt": "Name a star whose first name is Taylor.",
+        "accepted": [
+          "person:Q26876",
+          "person:Q23359",
+          "person:Q193509",
+          "person:xc-taylor-kitsch",
+          "person:xa-taylor-fritz",
+          "person:Q312395",
+          "person:xc-taylor-frankie-paul",
+          "person:xc-taylor-tomlinson",
+          "person:xc-taylor-zakhar-perez",
+          "person:xc-taylor-kinney",
+          "person:xc-taylor-sheridan",
+          "person:xc-taylor-russell",
+          "person:xc-taylor-hill",
+          "person:xc-taylor-lewan",
+          "person:xc-taylor-heinicke",
+          "person:xc-taylor-hall",
+          "person:xc-taylor-townsend",
+          "person:xc-taylor-rooks",
+          "person:xc-taylor-dayne",
+          "person:xc-taylor-schilling",
+          "person:xc-taylor-jenkins-reid",
+          "person:xc-taylor-york",
+          "person:xc-taylor-hanson",
+          "person:xc-taylor-hicks",
+          "person:xc-taylor-dooley"
+        ],
+        "publisherQuestion": {
+          "text": "Name a star whose first name is Taylor.",
+          "short": "First name Taylor",
+          "seconds": 25,
+          "accept": [
+            "person:Q26876",
+            "person:Q23359",
+            "person:Q193509",
+            "person:xc-taylor-kitsch",
+            "person:xa-taylor-fritz",
+            "person:Q312395",
+            "person:xc-taylor-frankie-paul",
+            "person:xc-taylor-tomlinson",
+            "person:xc-taylor-zakhar-perez",
+            "person:xc-taylor-kinney",
+            "person:xc-taylor-sheridan",
+            "person:xc-taylor-russell",
+            "person:xc-taylor-hill",
+            "person:xc-taylor-lewan",
+            "person:xc-taylor-heinicke",
+            "person:xc-taylor-hall",
+            "person:xc-taylor-townsend",
+            "person:xc-taylor-rooks",
+            "person:xc-taylor-dayne",
+            "person:xc-taylor-schilling",
+            "person:xc-taylor-jenkins-reid",
+            "person:xc-taylor-york",
+            "person:xc-taylor-hanson",
+            "person:xc-taylor-hicks",
+            "person:xc-taylor-dooley"
+          ],
+          "obvious": [
+            "person:Q26876"
+          ],
+          "top": [
+            "Taylor Swift",
+            "Taylor Lautner",
+            "Taylor Momsen",
+            "Taylor Kitsch",
+            "Taylor Fritz",
+            "Taylor Hawkins",
+            "Taylor Sheridan",
+            "Taylor Schilling"
+          ],
+          "obviousName": "Taylor Swift"
+        }
+      },
+      {
+        "prompt": "Pick an actor from the Fast & Furious cast.",
+        "accepted": [
+          "person:Q178166",
+          "person:Q10738",
+          "person:paul-walker",
+          "person:Q169963",
+          "person:Q184219",
+          "person:Q230827",
+          "person:Q311232",
+          "person:Q193676",
+          "person:Q185654",
+          "person:Q44437",
+          "person:Q315271",
+          "person:Q80046",
+          "person:Q29328",
+          "person:Q349391",
+          "person:Q103157",
+          "person:xc-sung-kang",
+          "person:xc-nathalie-emmanuel",
+          "person:Q29033668",
+          "person:Q342604",
+          "person:Q6159535",
+          "person:Q192682",
+          "person:Q618352",
+          "person:xc-scott-eastwood",
+          "person:xc-lucas-black",
+          "person:xc-bow-wow",
+          "person:Q170606",
+          "person:Q298682",
+          "person:Q722001",
+          "person:Q230123",
+          "person:xc-don-omar",
+          "person:xc-tego-calderon",
+          "person:Q229760",
+          "person:Q2748803",
+          "person:xc-alan-ritchson",
+          "person:Q51883189",
+          "person:xc-pete-davidson",
+          "person:Q525065",
+          "person:Q572761",
+          "person:Q298551",
+          "person:Q233017",
+          "person:xc-joaquim-de-almeida",
+          "person:xc-rick-yune",
+          "person:xc-ja-rule",
+          "person:xc-cole-hauser",
+          "person:Q230817",
+          "person:Q242201",
+          "person:Q275971",
+          "person:xc-anna-sawai",
+          "person:Q44333953",
+          "person:Q230151"
+        ],
+        "publisherQuestion": {
+          "text": "Pick an actor from the Fast & Furious cast.",
+          "short": "In Fast & Furious",
+          "seconds": 25,
+          "accept": [
+            "person:Q178166",
+            "person:Q10738",
+            "person:paul-walker",
+            "person:Q169963",
+            "person:Q184219",
+            "person:Q230827",
+            "person:Q311232",
+            "person:Q193676",
+            "person:Q185654",
+            "person:Q44437",
+            "person:Q315271",
+            "person:Q80046",
+            "person:Q29328",
+            "person:Q349391",
+            "person:Q103157",
+            "person:xc-sung-kang",
+            "person:xc-nathalie-emmanuel",
+            "person:Q29033668",
+            "person:Q342604",
+            "person:Q6159535",
+            "person:Q192682",
+            "person:Q618352",
+            "person:xc-scott-eastwood",
+            "person:xc-lucas-black",
+            "person:xc-bow-wow",
+            "person:Q170606",
+            "person:Q298682",
+            "person:Q722001",
+            "person:Q230123",
+            "person:xc-don-omar",
+            "person:xc-tego-calderon",
+            "person:Q229760",
+            "person:Q2748803",
+            "person:xc-alan-ritchson",
+            "person:Q51883189",
+            "person:xc-pete-davidson",
+            "person:Q525065",
+            "person:Q572761",
+            "person:Q298551",
+            "person:Q233017",
+            "person:xc-joaquim-de-almeida",
+            "person:xc-rick-yune",
+            "person:xc-ja-rule",
+            "person:xc-cole-hauser",
+            "person:Q230817",
+            "person:Q242201",
+            "person:Q275971",
+            "person:xc-anna-sawai",
+            "person:Q44333953",
+            "person:Q230151"
+          ],
+          "obvious": [
+            "person:Q178166",
+            "person:Q10738"
+          ],
+          "top": [
+            "Vin Diesel",
+            "Dwayne Johnson",
+            "Paul Walker",
+            "Jason Statham",
+            "Michelle Rodriguez",
+            "Jordana Brewster",
+            "Tyrese Gibson",
+            "Ludacris"
+          ],
+          "obviousName": "Vin Diesel"
+        }
+      },
+      {
+        "prompt": "Who married Travis Kelce or Tom Holland?",
+        "accepted": [
+          "person:Q26876",
+          "person:Q189489"
+        ],
+        "publisherQuestion": {
+          "text": "Who married Travis Kelce or Tom Holland?",
+          "short": "Married Travis Kelce or Tom Holland",
+          "seconds": 25,
+          "accept": [
+            "person:Q26876",
+            "person:Q189489"
+          ],
+          "obvious": [
+            "person:Q26876",
+            "person:Q189489"
+          ],
+          "top": [
+            "Taylor Swift",
+            "Zendaya"
+          ],
+          "obviousName": "Taylor Swift"
+        }
+      },
+      {
+        "prompt": "Who has been in both a Jumanji movie and a Fast & Furious movie?",
+        "accepted": [
+          "person:Q10738",
+          "person:Q618352"
+        ],
+        "publisherQuestion": {
+          "text": "Who has been in both a Jumanji movie and a Fast & Furious movie?",
+          "short": "In Jumanji and Fast & Furious",
+          "seconds": 25,
+          "accept": [
+            "person:Q10738",
+            "person:Q618352"
+          ],
+          "obvious": [
+            "person:Q10738"
+          ],
+          "top": [
+            "Dwayne Johnson",
+            "Kevin Hart"
+          ],
+          "obviousName": "Dwayne Johnson"
+        }
+      },
+      {
+        "prompt": "Which actress has played Chani in a Dune movie?",
+        "accepted": [
+          "person:Q189489",
+          "person:Q230736"
+        ],
+        "publisherQuestion": {
+          "text": "Which actress has played Chani in a Dune movie?",
+          "short": "Played Chani in Dune",
+          "seconds": 25,
+          "accept": [
+            "person:Q189489",
+            "person:Q230736"
+          ],
+          "obvious": [
+            "person:Q189489"
+          ],
+          "top": [
+            "Zendaya",
+            "Sean Young"
+          ],
+          "obviousName": "Zendaya",
+          "was": [
+            "person:Q76478",
+            "person:Q227129",
+            "person:Q231058",
+            "person:Q147077",
+            "person:Q231726",
+            "person:Q229775",
+            "person:xc-laura-harrier"
+          ]
+        }
+      },
+      {
+        "prompt": "Which singer has been TIME's Person of the Year?",
+        "accepted": [
+          "person:Q26876",
+          "person:Q834621"
+        ],
+        "publisherQuestion": {
+          "text": "Which singer has been TIME's Person of the Year?",
+          "short": "TIME's Person of the Year",
+          "seconds": 25,
+          "accept": [
+            "person:Q26876",
+            "person:Q834621"
+          ],
+          "obvious": [
+            "person:Q26876"
+          ],
+          "top": [
+            "Taylor Swift",
+            "Bono"
+          ],
+          "obviousName": "Taylor Swift"
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "person:Q10738",
+        "label": "Dwayne Johnson",
+        "aliases": [
+          "Dwayne The Rock Johnson",
+          "The Rock",
+          "dwayne the rock johnson",
+          "dwayne the rock",
+          "dwane the rock",
+          "Rocky Maivia",
+          "a rocha"
+        ]
+      },
+      {
+        "id": "person:Q44437",
+        "label": "John Cena",
+        "aliases": [
+          "Cena",
+          "John Félix Anthony Cena",
+          "john xina"
+        ]
+      },
+      {
+        "id": "person:Q44158",
+        "label": "Dave Bautista",
+        "aliases": [
+          "Batista",
+          "David Bautista",
+          "David Michael Baustista",
+          "david michael bautista jr"
+        ]
+      },
+      {
+        "id": "person:hulk-hogan",
+        "label": "Hulk Hogan",
+        "aliases": [
+          "Terry Bollea",
+          "Hulkster",
+          "Hollywood Hogan",
+          "Terry \"Hulk\" Hogan",
+          "Terry Gene Bollea"
+        ]
+      },
+      {
+        "id": "person:Q44313",
+        "label": "Stone Cold Steve Austin",
+        "aliases": [
+          "Steven James Anderson",
+          "Steven James Williams",
+          "Steve Williams",
+          "The Ringmaster",
+          "Steve Austin",
+          "austin 3:16",
+          "the texas rattlesnake"
+        ]
+      },
+      {
+        "id": "person:xc-roddy-piper",
+        "label": "Roddy Piper",
+        "aliases": [
+          "Rowdy Roddy Piper"
+        ]
+      },
+      {
+        "id": "person:Q44368",
+        "label": "André the Giant",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-kevin-nash",
+        "label": "Kevin Nash",
+        "aliases": [
+          "big sexy",
+          "kevin nash diesel",
+          "vinnie vegas"
+        ]
+      },
+      {
+        "id": "person:xc-the-miz",
+        "label": "The Miz",
+        "aliases": [
+          "Mike Mizanin"
+        ]
+      },
+      {
+        "id": "person:Q215447",
+        "label": "CM Punk",
+        "aliases": [
+          "Phil Brooks",
+          "Phillip Jack Brooks",
+          "Sien Ponk",
+          "the straight edge superstar"
+        ]
+      },
+      {
+        "id": "person:Q44567",
+        "label": "Triple H",
+        "aliases": [
+          "Hunter Hearst Helmsley",
+          "Jean-Paul Lévesque",
+          "Paul \"Triple H\" Levesque",
+          "Paul Michael Levesque",
+          "Terra Ryzing",
+          "Paul Levesque",
+          "the cerebral assassin"
+        ]
+      },
+      {
+        "id": "person:Q44449",
+        "label": "Randy Orton",
+        "aliases": [
+          "Keith Viper",
+          "Randal Keith Orton",
+          "the legend killer"
+        ]
+      },
+      {
+        "id": "person:Q44378",
+        "label": "Big Show",
+        "aliases": [
+          "Paul Wight",
+          "paul white",
+          "paul wight ii"
+        ]
+      },
+      {
+        "id": "person:Q44354",
+        "label": "Kane",
+        "aliases": [
+          "Corporate Kane",
+          "Glenn Jacobs",
+          "Glenn Thomas Jacobs",
+          "Unabomb",
+          "the big red machine",
+          "kane wwe"
+        ]
+      },
+      {
+        "id": "person:xa-goldberg",
+        "label": "Goldberg",
+        "aliases": [
+          "Bill Goldberg",
+          "william goldberg",
+          "william scott goldberg",
+          "golberg"
+        ]
+      },
+      {
+        "id": "person:Q311161",
+        "label": "Jesse Ventura",
+        "aliases": [
+          "James George Janos",
+          "Jesse \"The Body\" Ventura",
+          "Surf Ventura"
+        ]
+      },
+      {
+        "id": "person:xa-randy-savage",
+        "label": "Randy Savage",
+        "aliases": [
+          "Macho Man Randy Savage",
+          "randall poffo",
+          "randy poffo"
+        ]
+      },
+      {
+        "id": "person:xa-becky-lynch",
+        "label": "Becky Lynch",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-sasha-banks",
+        "label": "Sasha Banks",
+        "aliases": [
+          "Mercedes Moné",
+          "Mercedes Mone",
+          "Mercedes Varnado"
+        ]
+      },
+      {
+        "id": "person:Q242201",
+        "label": "Ronda Rousey",
+        "aliases": [
+          "Rowdy",
+          "ronda jean rousey"
+        ]
+      },
+      {
+        "id": "person:Q275971",
+        "label": "Roman Reigns",
+        "aliases": [
+          "Joe Anoa'i",
+          "Joe Anoi'a",
+          "Leati Joseph Anoa'i",
+          "Roman Leakee",
+          "the tribal chief",
+          "the big dog"
+        ]
+      },
+      {
+        "id": "person:xc-sheamus",
+        "label": "Sheamus",
+        "aliases": []
+      },
+      {
+        "id": "person:Q44304",
+        "label": "The Undertaker",
+        "aliases": [
+          "Mark Calaway",
+          "Mark Callous",
+          "Mark William Calaway",
+          "Mean Mark Callous",
+          "taker",
+          "the deadman",
+          "the phenom",
+          "the american badass"
+        ]
+      },
+      {
+        "id": "person:Q44453",
+        "label": "Kurt Angle",
+        "aliases": [
+          "Kurt Steven Angle"
+        ]
+      },
+      {
+        "id": "person:xc-chyna",
+        "label": "Chyna",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-trish-stratus",
+        "label": "Trish Stratus",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1366768",
+        "label": "Tommy Lister Jr.",
+        "aliases": [
+          "Zeus",
+          "Thomas Lister",
+          "Thomas \"Tiny\" Lister",
+          "Thomas \"Tiny\" Lister Jr.",
+          "Thomas \"Tommy\" Lister",
+          "Thomas \"Tommy\" Lister Jr.",
+          "Thomas Lister Jr.",
+          "Tiny Lister"
+        ]
+      },
+      {
+        "id": "person:xa-mick-foley",
+        "label": "Mick Foley",
+        "aliases": [
+          "Mankind"
+        ]
+      },
+      {
+        "id": "person:xa-ric-flair",
+        "label": "Ric Flair",
+        "aliases": []
+      },
+      {
+        "id": "person:Q44152",
+        "label": "Rey Mysterio",
+        "aliases": [
+          "Óscar Gutiérrez",
+          "Rey Mysterio Jr"
+        ]
+      },
+      {
+        "id": "person:Q715014",
+        "label": "Seth Rollins",
+        "aliases": [
+          "Tyler Black",
+          "Colby \"Seth Rollins\" Lopez",
+          "Colby Daniel Lopez",
+          "Colby Devil Black",
+          "Colby Lopez",
+          "Colby Lopez Seth Rollins",
+          "Seth Freakin' Rollins"
+        ]
+      },
+      {
+        "id": "person:xa-cody-rhodes",
+        "label": "Cody Rhodes",
+        "aliases": []
+      },
+      {
+        "id": "person:Q81324",
+        "label": "Bret Hart",
+        "aliases": [
+          "Brett Hart",
+          "Bret \"The Hitman\" Hart",
+          "Bret Sergeant Hart",
+          "Courageous Chief"
+        ]
+      },
+      {
+        "id": "person:Q31317",
+        "label": "Shawn Michaels",
+        "aliases": [
+          "HBK",
+          "Sean Michaels",
+          "Michael Shawn Hickenbottom",
+          "Mr. WrestleMania"
+        ]
+      },
+      {
+        "id": "person:Q44144",
+        "label": "Chris Jericho",
+        "aliases": [
+          "Capt. Spectacular",
+          "Captain Spectacular",
+          "Christopher Keith Irvine",
+          "Corazón de León",
+          "Lion Do",
+          "Moongoose McQueen",
+          "Y2J"
+        ]
+      },
+      {
+        "id": "person:Q44164",
+        "label": "Edge (1973 person)",
+        "aliases": [
+          "Cope",
+          "Adam Copeland",
+          "Adam Joseph Copeland",
+          "Damon Striker",
+          "Devil Copeland",
+          "Robert Knapik",
+          "Adam Robert Copeland"
+        ]
+      },
+      {
+        "id": "person:Q24451685",
+        "label": "Logan Paul",
+        "aliases": [
+          "Logan Alexander Paul",
+          "Logan Alexander Paul III",
+          "logan paul youtuber",
+          "logan paul wwe"
+        ]
+      },
+      {
+        "id": "person:Q295107",
+        "label": "Mr. T",
+        "aliases": [
+          "Lawrence Tureaud"
+        ]
+      },
+      {
+        "id": "person:Q44333953",
+        "label": "Bad Bunny",
+        "aliases": [
+          "Benito Antonio Martínez Ocasio",
+          "Benito",
+          "el conejo malo",
+          "conejo malo"
+        ]
+      },
+      {
+        "id": "person:Q26876",
+        "label": "Taylor Swift",
+        "aliases": [
+          "Tay Tay",
+          "Blank Space Taylor",
+          "tswift",
+          "t swift",
+          "taylor alison swift"
+        ]
+      },
+      {
+        "id": "person:Q23359",
+        "label": "Taylor Lautner",
+        "aliases": []
+      },
+      {
+        "id": "person:Q193509",
+        "label": "Taylor Momsen",
+        "aliases": [
+          "Taylor Michel Momsen"
+        ]
+      },
+      {
+        "id": "person:xc-taylor-kitsch",
+        "label": "Taylor Kitsch",
+        "aliases": []
+      },
+      {
+        "id": "person:xa-taylor-fritz",
+        "label": "Taylor Fritz",
+        "aliases": [
+          "taylor harry fritz"
+        ]
+      },
+      {
+        "id": "person:Q312395",
+        "label": "Taylor Hawkins",
+        "aliases": [
+          "Oliver Taylor Hawkins"
+        ]
+      },
+      {
+        "id": "person:xc-taylor-frankie-paul",
+        "label": "Taylor Frankie Paul",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-tomlinson",
+        "label": "Taylor Tomlinson",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-zakhar-perez",
+        "label": "Taylor Zakhar Perez",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-kinney",
+        "label": "Taylor Kinney",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-sheridan",
+        "label": "Taylor Sheridan",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-russell",
+        "label": "Taylor Russell",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-hill",
+        "label": "Taylor Hill",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-lewan",
+        "label": "Taylor Lewan",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-heinicke",
+        "label": "Taylor Heinicke",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-hall",
+        "label": "Taylor Hall",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-townsend",
+        "label": "Taylor Townsend",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-rooks",
+        "label": "Taylor Rooks",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-dayne",
+        "label": "Taylor Dayne",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-schilling",
+        "label": "Taylor Schilling",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-jenkins-reid",
+        "label": "Taylor Jenkins Reid",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-york",
+        "label": "Taylor York",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-hanson",
+        "label": "Taylor Hanson",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-hicks",
+        "label": "Taylor Hicks",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-taylor-dooley",
+        "label": "Taylor Dooley",
+        "aliases": []
+      },
+      {
+        "id": "person:Q178166",
+        "label": "Vin Diesel",
+        "aliases": [
+          "Mark Sinclair"
+        ]
+      },
+      {
+        "id": "person:paul-walker",
+        "label": "Paul Walker",
+        "aliases": [
+          "Paul William Walker",
+          "Paul Walker IV",
+          "Paul William Walker IV"
+        ]
+      },
+      {
+        "id": "person:Q169963",
+        "label": "Jason Statham",
+        "aliases": []
+      },
+      {
+        "id": "person:Q184219",
+        "label": "Michelle Rodriguez",
+        "aliases": [
+          "Mayte Michelle Rodriguez"
+        ]
+      },
+      {
+        "id": "person:Q230827",
+        "label": "Jordana Brewster",
+        "aliases": [
+          "j brewster"
+        ]
+      },
+      {
+        "id": "person:Q311232",
+        "label": "Tyrese Gibson",
+        "aliases": [
+          "Tyrese",
+          "Tyrese Darnell Gibson"
+        ]
+      },
+      {
+        "id": "person:Q193676",
+        "label": "Ludacris",
+        "aliases": [
+          "Bronze Bridges",
+          "Velvet Jones",
+          "luda",
+          "ludicrous",
+          "chris bridges",
+          "christopher brian bridges"
+        ]
+      },
+      {
+        "id": "person:Q185654",
+        "label": "Gal Gadot",
+        "aliases": [
+          "Gal Gadot Varsano"
+        ]
+      },
+      {
+        "id": "person:Q315271",
+        "label": "Jason Momoa",
+        "aliases": [
+          "Joseph Jason Namakaeha Momoa"
+        ]
+      },
+      {
+        "id": "person:Q80046",
+        "label": "Charlize Theron",
+        "aliases": []
+      },
+      {
+        "id": "person:Q29328",
+        "label": "Brie Larson",
+        "aliases": [
+          "Brianne Desaulniers",
+          "Brianne Larson",
+          "brie",
+          "brianne sidonie desaulniers"
+        ]
+      },
+      {
+        "id": "person:Q349391",
+        "label": "Helen Mirren",
+        "aliases": [
+          "Helen Lydia Mironoff",
+          "Illiana Lydia Petrovna Mironova",
+          "dame helen mirren",
+          "helen mirren actress"
+        ]
+      },
+      {
+        "id": "person:Q103157",
+        "label": "Kurt Russell",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-sung-kang",
+        "label": "Sung Kang",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-nathalie-emmanuel",
+        "label": "Nathalie Emmanuel",
+        "aliases": []
+      },
+      {
+        "id": "person:Q29033668",
+        "label": "Cardi B",
+        "aliases": [
+          "Belcalis Almánzar",
+          "Belcalis Almánzar-Cephus",
+          "belcalis marlenis almánzar"
+        ]
+      },
+      {
+        "id": "person:Q342604",
+        "label": "Idris Elba",
+        "aliases": [
+          "Big Driis the Londoner",
+          "DJ Big Driis",
+          "Idrissa Akuna Elba Obe"
+        ]
+      },
+      {
+        "id": "person:Q6159535",
+        "label": "Vanessa Kirby",
+        "aliases": [
+          "Vanessa Noola Kirby"
+        ]
+      },
+      {
+        "id": "person:Q192682",
+        "label": "Ryan Reynolds",
+        "aliases": [
+          "Golfian",
+          "Ryan Rodney Reynolds",
+          "Ryan Reynolds Deadpool"
+        ]
+      },
+      {
+        "id": "person:Q618352",
+        "label": "Kevin Hart",
+        "aliases": [
+          "Kevin Darnell Hart",
+          "Hart and Cube",
+          "kevin hart comedian",
+          "hart"
+        ]
+      },
+      {
+        "id": "person:xc-scott-eastwood",
+        "label": "Scott Eastwood",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-lucas-black",
+        "label": "Lucas Black",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-bow-wow",
+        "label": "Bow Wow",
+        "aliases": [
+          "Lil Bow Wow",
+          "Shad Moss",
+          "shad gregory moss"
+        ]
+      },
+      {
+        "id": "person:Q170606",
+        "label": "Eva Mendes",
+        "aliases": [
+          "Eva de la Caridad Méndez",
+          "Eva Méndez"
+        ]
+      },
+      {
+        "id": "person:Q298682",
+        "label": "Djimon Hounsou",
+        "aliases": []
+      },
+      {
+        "id": "person:Q722001",
+        "label": "Luke Evans",
+        "aliases": []
+      },
+      {
+        "id": "person:Q230123",
+        "label": "Elsa Pataky",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-don-omar",
+        "label": "Don Omar",
+        "aliases": [
+          "King of Reggaeton",
+          "William Omar Landrón Rivera",
+          "don omar el rey"
+        ]
+      },
+      {
+        "id": "person:xc-tego-calderon",
+        "label": "Tego Calderón",
+        "aliases": [
+          "Tego Calderon",
+          "Tegui Calderón Rosario"
+        ]
+      },
+      {
+        "id": "person:Q229760",
+        "label": "Rita Ora",
+        "aliases": [
+          "Rita Sahatçiu Ora"
+        ]
+      },
+      {
+        "id": "person:Q2748803",
+        "label": "Iggy Azalea",
+        "aliases": [
+          "amethyst kelly"
+        ]
+      },
+      {
+        "id": "person:xc-alan-ritchson",
+        "label": "Alan Ritchson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q51883189",
+        "label": "Daniela Melchior",
+        "aliases": [
+          "Daniela Melchior dos Reis Lopes Pereira"
+        ]
+      },
+      {
+        "id": "person:xc-pete-davidson",
+        "label": "Pete Davidson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q525065",
+        "label": "Michael Rooker",
+        "aliases": []
+      },
+      {
+        "id": "person:Q572761",
+        "label": "Eiza González",
+        "aliases": [
+          "Eiza Gonzalez Reyna"
+        ]
+      },
+      {
+        "id": "person:Q298551",
+        "label": "Tony Jaa",
+        "aliases": []
+      },
+      {
+        "id": "person:Q233017",
+        "label": "Gina Carano",
+        "aliases": [
+          "gina joy carano"
+        ]
+      },
+      {
+        "id": "person:xc-joaquim-de-almeida",
+        "label": "Joaquim de Almeida",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-rick-yune",
+        "label": "Rick Yune",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-ja-rule",
+        "label": "Ja Rule",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-cole-hauser",
+        "label": "Cole Hauser",
+        "aliases": []
+      },
+      {
+        "id": "person:Q230817",
+        "label": "Devon Aoki",
+        "aliases": [
+          "Devon Edwenna Aoki"
+        ]
+      },
+      {
+        "id": "person:xc-anna-sawai",
+        "label": "Anna Sawai",
+        "aliases": []
+      },
+      {
+        "id": "person:Q230151",
+        "label": "Rita Moreno",
+        "aliases": [
+          "Rosa Dolores Alverio Marcano",
+          "Rosita Moreno"
+        ]
+      },
+      {
+        "id": "person:Q189489",
+        "label": "Zendaya",
+        "aliases": [
+          "Zendaya Coleman",
+          "Zendaya Maree Stoermer Coleman",
+          "Zendaya Stoermer Coleman"
+        ]
+      },
+      {
+        "id": "person:Q230736",
+        "label": "Sean Young",
+        "aliases": [
+          "Mary Sean Young"
+        ]
+      },
+      {
+        "id": "person:Q834621",
+        "label": "Bono",
+        "aliases": [
+          "paul hewson",
+          "bono vox",
+          "bonno"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 23,
+      "start": "t_person",
+      "questions": [
+        {
+          "text": "Which wrestler became a movie star?",
+          "short": "A wrestler turned movie star",
+          "seconds": 25,
+          "accept": [
+            "person:Q10738",
+            "person:Q44437",
+            "person:Q44158",
+            "person:hulk-hogan",
+            "person:Q44313",
+            "person:xc-roddy-piper",
+            "person:Q44368",
+            "person:xc-kevin-nash",
+            "person:xc-the-miz",
+            "person:Q215447",
+            "person:Q44567",
+            "person:Q44449",
+            "person:Q44378",
+            "person:Q44354",
+            "person:xa-goldberg",
+            "person:Q311161",
+            "person:xa-randy-savage",
+            "person:xa-becky-lynch",
+            "person:xc-sasha-banks",
+            "person:Q242201",
+            "person:Q275971",
+            "person:xc-sheamus",
+            "person:Q44304",
+            "person:Q44453",
+            "person:xc-chyna",
+            "person:xc-trish-stratus",
+            "person:Q1366768",
+            "person:xa-mick-foley",
+            "person:xa-ric-flair",
+            "person:Q44152",
+            "person:Q715014",
+            "person:xa-cody-rhodes",
+            "person:Q81324",
+            "person:Q31317",
+            "person:Q44144",
+            "person:Q44164",
+            "person:Q24451685",
+            "person:Q295107",
+            "person:Q44333953"
+          ],
+          "obvious": [
+            "person:Q10738"
+          ],
+          "top": [
+            "Dwayne Johnson",
+            "John Cena",
+            "Dave Bautista",
+            "Hulk Hogan",
+            "Stone Cold Steve Austin",
+            "Roddy Piper",
+            "André the Giant",
+            "Kevin Nash"
+          ],
+          "obviousName": "Dwayne Johnson"
+        },
+        {
+          "text": "Name a star whose first name is Taylor.",
+          "short": "First name Taylor",
+          "seconds": 25,
+          "accept": [
+            "person:Q26876",
+            "person:Q23359",
+            "person:Q193509",
+            "person:xc-taylor-kitsch",
+            "person:xa-taylor-fritz",
+            "person:Q312395",
+            "person:xc-taylor-frankie-paul",
+            "person:xc-taylor-tomlinson",
+            "person:xc-taylor-zakhar-perez",
+            "person:xc-taylor-kinney",
+            "person:xc-taylor-sheridan",
+            "person:xc-taylor-russell",
+            "person:xc-taylor-hill",
+            "person:xc-taylor-lewan",
+            "person:xc-taylor-heinicke",
+            "person:xc-taylor-hall",
+            "person:xc-taylor-townsend",
+            "person:xc-taylor-rooks",
+            "person:xc-taylor-dayne",
+            "person:xc-taylor-schilling",
+            "person:xc-taylor-jenkins-reid",
+            "person:xc-taylor-york",
+            "person:xc-taylor-hanson",
+            "person:xc-taylor-hicks",
+            "person:xc-taylor-dooley"
+          ],
+          "obvious": [
+            "person:Q26876"
+          ],
+          "top": [
+            "Taylor Swift",
+            "Taylor Lautner",
+            "Taylor Momsen",
+            "Taylor Kitsch",
+            "Taylor Fritz",
+            "Taylor Hawkins",
+            "Taylor Sheridan",
+            "Taylor Schilling"
+          ],
+          "obviousName": "Taylor Swift"
+        },
+        {
+          "text": "Pick an actor from the Fast & Furious cast.",
+          "short": "In Fast & Furious",
+          "seconds": 25,
+          "accept": [
+            "person:Q178166",
+            "person:Q10738",
+            "person:paul-walker",
+            "person:Q169963",
+            "person:Q184219",
+            "person:Q230827",
+            "person:Q311232",
+            "person:Q193676",
+            "person:Q185654",
+            "person:Q44437",
+            "person:Q315271",
+            "person:Q80046",
+            "person:Q29328",
+            "person:Q349391",
+            "person:Q103157",
+            "person:xc-sung-kang",
+            "person:xc-nathalie-emmanuel",
+            "person:Q29033668",
+            "person:Q342604",
+            "person:Q6159535",
+            "person:Q192682",
+            "person:Q618352",
+            "person:xc-scott-eastwood",
+            "person:xc-lucas-black",
+            "person:xc-bow-wow",
+            "person:Q170606",
+            "person:Q298682",
+            "person:Q722001",
+            "person:Q230123",
+            "person:xc-don-omar",
+            "person:xc-tego-calderon",
+            "person:Q229760",
+            "person:Q2748803",
+            "person:xc-alan-ritchson",
+            "person:Q51883189",
+            "person:xc-pete-davidson",
+            "person:Q525065",
+            "person:Q572761",
+            "person:Q298551",
+            "person:Q233017",
+            "person:xc-joaquim-de-almeida",
+            "person:xc-rick-yune",
+            "person:xc-ja-rule",
+            "person:xc-cole-hauser",
+            "person:Q230817",
+            "person:Q242201",
+            "person:Q275971",
+            "person:xc-anna-sawai",
+            "person:Q44333953",
+            "person:Q230151"
+          ],
+          "obvious": [
+            "person:Q178166",
+            "person:Q10738"
+          ],
+          "top": [
+            "Vin Diesel",
+            "Dwayne Johnson",
+            "Paul Walker",
+            "Jason Statham",
+            "Michelle Rodriguez",
+            "Jordana Brewster",
+            "Tyrese Gibson",
+            "Ludacris"
+          ],
+          "obviousName": "Vin Diesel"
+        },
+        {
+          "text": "Who married Travis Kelce or Tom Holland?",
+          "short": "Married Travis Kelce or Tom Holland",
+          "seconds": 25,
+          "accept": [
+            "person:Q26876",
+            "person:Q189489"
+          ],
+          "obvious": [
+            "person:Q26876",
+            "person:Q189489"
+          ],
+          "top": [
+            "Taylor Swift",
+            "Zendaya"
+          ],
+          "obviousName": "Taylor Swift"
+        },
+        {
+          "text": "Who has been in both a Jumanji movie and a Fast & Furious movie?",
+          "short": "In Jumanji and Fast & Furious",
+          "seconds": 25,
+          "accept": [
+            "person:Q10738",
+            "person:Q618352"
+          ],
+          "obvious": [
+            "person:Q10738"
+          ],
+          "top": [
+            "Dwayne Johnson",
+            "Kevin Hart"
+          ],
+          "obviousName": "Dwayne Johnson"
+        },
+        {
+          "text": "Which actress has played Chani in a Dune movie?",
+          "short": "Played Chani in Dune",
+          "seconds": 25,
+          "accept": [
+            "person:Q189489",
+            "person:Q230736"
+          ],
+          "obvious": [
+            "person:Q189489"
+          ],
+          "top": [
+            "Zendaya",
+            "Sean Young"
+          ],
+          "obviousName": "Zendaya",
+          "was": [
+            "person:Q76478",
+            "person:Q227129",
+            "person:Q231058",
+            "person:Q147077",
+            "person:Q231726",
+            "person:Q229775",
+            "person:xc-laura-harrier"
+          ]
+        },
+        {
+          "text": "Which singer has been TIME's Person of the Year?",
+          "short": "TIME's Person of the Year",
+          "seconds": 25,
+          "accept": [
+            "person:Q26876",
+            "person:Q834621"
+          ],
+          "obvious": [
+            "person:Q26876"
+          ],
+          "top": [
+            "Taylor Swift",
+            "Bono"
+          ],
+          "obviousName": "Taylor Swift"
+        }
+      ],
+      "route": [
+        "person:Q44437",
+        "person:Q23359",
+        "person:Q178166",
+        "person:Q26876",
+        "person:Q10738",
+        "person:Q189489",
+        "person:Q834621"
+      ],
+      "routeNames": [
+        "John Cena",
+        "Taylor Lautner",
+        "Vin Diesel",
+        "Taylor Swift",
+        "Dwayne Johnson",
+        "Zendaya",
+        "Bono"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3880 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 27,
+  "sourceDate": "2026-11-21",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "History",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a famous artist from Renaissance Italy.",
+        "accepted": [
+          "person:leonardo-da-vinci",
+          "person:michelangelo",
+          "person:raphael",
+          "person:sandro-botticelli",
+          "person:donatello",
+          "person:titian",
+          "person:Q47551",
+          "person:caravaggio",
+          "person:giotto",
+          "person:filippo-brunelleschi",
+          "person:gian-lorenzo-bernini",
+          "person:Q5811",
+          "person:Q5664",
+          "person:Q9440",
+          "person:Q9319",
+          "person:Q128027",
+          "person:Q182046",
+          "person:Q177692",
+          "person:Q7793",
+          "person:Q212657",
+          "person:Q191423",
+          "person:Q17169",
+          "person:Q290407",
+          "person:Q5681",
+          "person:Q5822",
+          "person:Q8459",
+          "person:Q183458",
+          "person:Q7751",
+          "person:Q190116",
+          "person:Q236038",
+          "person:Q5827",
+          "person:Q15792",
+          "person:Q7803",
+          "person:Q15790",
+          "person:Q5571",
+          "person:Q5594",
+          "person:Q192488",
+          "person:Q8457",
+          "person:Q109061",
+          "person:Q208125",
+          "person:Q205148",
+          "person:Q221043",
+          "person:Q207929",
+          "person:Q5581",
+          "person:Q7031",
+          "person:Q7824",
+          "person:Q9348",
+          "person:Q296265",
+          "person:Q211562",
+          "person:Q215305",
+          "person:Q5591",
+          "person:Q7780",
+          "person:Q280851",
+          "person:Q310973",
+          "person:Q311082",
+          "person:Q334262",
+          "person:Q333323",
+          "person:Q220136"
+        ],
+        "publisherQuestion": {
+          "text": "Name a famous artist from Renaissance Italy.",
+          "short": "Renaissance Italy",
+          "seconds": 25,
+          "accept": [
+            "person:leonardo-da-vinci",
+            "person:michelangelo",
+            "person:raphael",
+            "person:sandro-botticelli",
+            "person:donatello",
+            "person:titian",
+            "person:Q47551",
+            "person:caravaggio",
+            "person:giotto",
+            "person:filippo-brunelleschi",
+            "person:gian-lorenzo-bernini",
+            "person:Q5811",
+            "person:Q5664",
+            "person:Q9440",
+            "person:Q9319",
+            "person:Q128027",
+            "person:Q182046",
+            "person:Q177692",
+            "person:Q7793",
+            "person:Q212657",
+            "person:Q191423",
+            "person:Q17169",
+            "person:Q290407",
+            "person:Q5681",
+            "person:Q5822",
+            "person:Q8459",
+            "person:Q183458",
+            "person:Q7751",
+            "person:Q190116",
+            "person:Q236038",
+            "person:Q5827",
+            "person:Q15792",
+            "person:Q7803",
+            "person:Q15790",
+            "person:Q5571",
+            "person:Q5594",
+            "person:Q192488",
+            "person:Q8457",
+            "person:Q109061",
+            "person:Q208125",
+            "person:Q205148",
+            "person:Q221043",
+            "person:Q207929",
+            "person:Q5581",
+            "person:Q7031",
+            "person:Q7824",
+            "person:Q9348",
+            "person:Q296265",
+            "person:Q211562",
+            "person:Q215305",
+            "person:Q5591",
+            "person:Q7780",
+            "person:Q280851",
+            "person:Q310973",
+            "person:Q311082",
+            "person:Q334262",
+            "person:Q333323",
+            "person:Q220136"
+          ],
+          "obvious": [
+            "person:leonardo-da-vinci"
+          ],
+          "top": [
+            "Leonardo da Vinci",
+            "Michelangelo",
+            "Raphael",
+            "Sandro Botticelli",
+            "Donatello",
+            "Titian",
+            "Titian",
+            "Caravaggio"
+          ],
+          "obviousName": "Leonardo da Vinci",
+          "says": {
+            "person:vincent-van-gogh": "Dutch, and 300 years too late.",
+            "person:rembrandt": "Dutch, not Italian.",
+            "person:johannes-vermeer": "Dutch, not Italian.",
+            "person:albrecht-durer": "German, not Italian.",
+            "person:pablo-picasso": "Spanish, and 400 years later.",
+            "person:salvador-dali": "Spanish, and 400 years later.",
+            "person:claude-monet": "French, and 400 years later.",
+            "person:galileo-galilei": "A scientist, not an artist.",
+            "person:niccolo-machiavelli": "A writer, not an artist.",
+            "person:dante": "A poet, not an artist.",
+            "person:lorenzo-de-medici": "He paid the artists. Name one of them."
+          },
+          "hint": "He painted the Mona Lisa."
+        }
+      },
+      {
+        "prompt": "Name a real pirate who sailed the Caribbean.",
+        "accepted": [
+          "person:Q213518",
+          "person:xh-william-kidd",
+          "person:Q215502",
+          "person:Q312905",
+          "person:xh-anne-bonny",
+          "person:Q234421",
+          "person:xh-bartholomew-roberts",
+          "person:xh-stede-bonnet",
+          "person:francis-drake",
+          "person:xh-samuel-bellamy",
+          "person:xh-charles-vane",
+          "person:xh-benjamin-hornigold",
+          "person:xh-edward-low",
+          "person:xh-jean-lafitte",
+          "person:xh-francois-lolonnais",
+          "person:xh-henry-every",
+          "person:xh-john-hawkins",
+          "person:xh-laurens-de-graaf",
+          "person:xh-piet-hein",
+          "person:xh-edward-england",
+          "person:xh-howell-davis",
+          "person:Q221125",
+          "person:walter-raleigh",
+          "person:xh-roche-brasiliano",
+          "person:xh-bartolomeu-portugues",
+          "person:xh-olivier-levasseur",
+          "person:xh-john-coxon",
+          "person:xh-jacquotte-delahaye",
+          "person:xh-black-caesar",
+          "person:xh-israel-hands",
+          "person:xh-christopher-condent",
+          "person:xh-george-lowther",
+          "person:xh-thomas-tew"
+        ],
+        "publisherQuestion": {
+          "text": "Name a real pirate who sailed the Caribbean.",
+          "short": "The Caribbean",
+          "seconds": 25,
+          "accept": [
+            "person:Q213518",
+            "person:xh-william-kidd",
+            "person:Q215502",
+            "person:Q312905",
+            "person:xh-anne-bonny",
+            "person:Q234421",
+            "person:xh-bartholomew-roberts",
+            "person:xh-stede-bonnet",
+            "person:francis-drake",
+            "person:xh-samuel-bellamy",
+            "person:xh-charles-vane",
+            "person:xh-benjamin-hornigold",
+            "person:xh-edward-low",
+            "person:xh-jean-lafitte",
+            "person:xh-francois-lolonnais",
+            "person:xh-henry-every",
+            "person:xh-john-hawkins",
+            "person:xh-laurens-de-graaf",
+            "person:xh-piet-hein",
+            "person:xh-edward-england",
+            "person:xh-howell-davis",
+            "person:Q221125",
+            "person:walter-raleigh",
+            "person:xh-roche-brasiliano",
+            "person:xh-bartolomeu-portugues",
+            "person:xh-olivier-levasseur",
+            "person:xh-john-coxon",
+            "person:xh-jacquotte-delahaye",
+            "person:xh-black-caesar",
+            "person:xh-israel-hands",
+            "person:xh-christopher-condent",
+            "person:xh-george-lowther",
+            "person:xh-thomas-tew"
+          ],
+          "obvious": [
+            "person:Q213518"
+          ],
+          "top": [
+            "Blackbeard",
+            "William Kidd",
+            "Henry Morgan",
+            "John Rackham",
+            "Anne Bonny",
+            "Mary Read",
+            "Bartholomew Roberts",
+            "Stede Bonnet"
+          ],
+          "obviousName": "Blackbeard",
+          "says": {
+            "person:Q200582": "He raided the Mediterranean, not the Caribbean.",
+            "person:xh-oruc-reis": "He raided the Mediterranean, not the Caribbean.",
+            "person:xh-grace-omalley": "She raided around Ireland.",
+            "person:Q266715": "She ruled the South China Sea."
+          },
+          "hint": "He was named after his beard."
+        }
+      },
+      {
+        "prompt": "Pick a leader of the American civil rights movement.",
+        "accepted": [
+          "person:martin-luther-king-jr",
+          "person:rosa-parks",
+          "person:malcolm-x",
+          "person:Q45380",
+          "person:xh-medgar-evers",
+          "person:xh-ralph-abernathy",
+          "person:xh-fannie-lou-hamer",
+          "person:xh-bayard-rustin",
+          "person:Q310586",
+          "person:xh-thurgood-marshall",
+          "person:xh-a-philip-randolph",
+          "person:xh-ella-baker",
+          "person:xh-stokely-carmichael",
+          "person:Q230969",
+          "person:Q158060",
+          "person:frederick-douglass",
+          "person:harriet-tubman",
+          "person:Q319871",
+          "person:Q289428",
+          "person:sojourner-truth",
+          "person:Q272504",
+          "person:Q160456",
+          "person:Q273210",
+          "person:Q239657",
+          "person:Q214959",
+          "person:jackie-robinson",
+          "person:Q213500",
+          "person:xh-james-farmer",
+          "person:xh-andrew-young",
+          "person:xh-dorothy-height",
+          "person:xh-claudette-colvin",
+          "person:xh-diane-nash",
+          "person:xh-julian-bond",
+          "person:xh-roy-wilkins",
+          "person:xh-whitney-young",
+          "person:xh-huey-newton",
+          "person:xh-bobby-seale",
+          "person:xh-fred-shuttlesworth",
+          "person:xh-hosea-williams",
+          "person:xh-joseph-lowery",
+          "person:xh-ct-vivian",
+          "person:xh-james-meredith",
+          "person:xh-daisy-bates",
+          "person:xh-mary-mcleod-bethune",
+          "person:xh-septima-clark",
+          "person:xh-constance-baker-motley",
+          "person:xh-elijah-muhammad",
+          "person:xh-james-bevel",
+          "person:xh-bob-moses-activist",
+          "person:xh-jo-ann-robinson",
+          "person:xh-ed-nixon",
+          "person:xh-myrlie-evers",
+          "person:xh-betty-shabazz",
+          "person:xh-wyatt-tee-walker",
+          "person:xh-h-rap-brown",
+          "person:xh-amelia-boynton",
+          "person:xh-viola-liuzzo"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a leader of the American civil rights movement.",
+          "short": "Civil rights",
+          "seconds": 25,
+          "accept": [
+            "person:martin-luther-king-jr",
+            "person:rosa-parks",
+            "person:malcolm-x",
+            "person:Q45380",
+            "person:xh-medgar-evers",
+            "person:xh-ralph-abernathy",
+            "person:xh-fannie-lou-hamer",
+            "person:xh-bayard-rustin",
+            "person:Q310586",
+            "person:xh-thurgood-marshall",
+            "person:xh-a-philip-randolph",
+            "person:xh-ella-baker",
+            "person:xh-stokely-carmichael",
+            "person:Q230969",
+            "person:Q158060",
+            "person:frederick-douglass",
+            "person:harriet-tubman",
+            "person:Q319871",
+            "person:Q289428",
+            "person:sojourner-truth",
+            "person:Q272504",
+            "person:Q160456",
+            "person:Q273210",
+            "person:Q239657",
+            "person:Q214959",
+            "person:jackie-robinson",
+            "person:Q213500",
+            "person:xh-james-farmer",
+            "person:xh-andrew-young",
+            "person:xh-dorothy-height",
+            "person:xh-claudette-colvin",
+            "person:xh-diane-nash",
+            "person:xh-julian-bond",
+            "person:xh-roy-wilkins",
+            "person:xh-whitney-young",
+            "person:xh-huey-newton",
+            "person:xh-bobby-seale",
+            "person:xh-fred-shuttlesworth",
+            "person:xh-hosea-williams",
+            "person:xh-joseph-lowery",
+            "person:xh-ct-vivian",
+            "person:xh-james-meredith",
+            "person:xh-daisy-bates",
+            "person:xh-mary-mcleod-bethune",
+            "person:xh-septima-clark",
+            "person:xh-constance-baker-motley",
+            "person:xh-elijah-muhammad",
+            "person:xh-james-bevel",
+            "person:xh-bob-moses-activist",
+            "person:xh-jo-ann-robinson",
+            "person:xh-ed-nixon",
+            "person:xh-myrlie-evers",
+            "person:xh-betty-shabazz",
+            "person:xh-wyatt-tee-walker",
+            "person:xh-h-rap-brown",
+            "person:xh-amelia-boynton",
+            "person:xh-viola-liuzzo"
+          ],
+          "obvious": [
+            "person:martin-luther-king-jr",
+            "person:rosa-parks"
+          ],
+          "top": [
+            "Martin Luther King Jr.",
+            "Rosa Parks",
+            "Malcolm X",
+            "John Lewis",
+            "Medgar Evers",
+            "Ralph Abernathy",
+            "Fannie Lou Hamer",
+            "Bayard Rustin"
+          ],
+          "obviousName": "Martin Luther King Jr.",
+          "says": {
+            "person:abraham-lincoln": "He ended slavery, a century before the movement.",
+            "person:martin-luther": "That's the German monk of the 1500s. Type the whole name."
+          },
+          "hint": "\"I have a dream.\""
+        }
+      },
+      {
+        "prompt": "Who made the first light bulbs that lit up homes?",
+        "accepted": [
+          "person:thomas-edison",
+          "person:xh-joseph-swan",
+          "person:xh-lewis-latimer",
+          "person:xh-hiram-maxim"
+        ],
+        "publisherQuestion": {
+          "text": "Who made the first light bulbs that lit up homes?",
+          "short": "Bulbs in homes",
+          "seconds": 25,
+          "accept": [
+            "person:thomas-edison",
+            "person:xh-joseph-swan",
+            "person:xh-lewis-latimer",
+            "person:xh-hiram-maxim"
+          ],
+          "obvious": [
+            "person:thomas-edison"
+          ],
+          "top": [
+            "Thomas Edison",
+            "Joseph Swan",
+            "Lewis Latimer",
+            "Hiram Maxim"
+          ],
+          "obviousName": "Thomas Edison",
+          "says": {
+            "person:nikola-tesla": "His lamp came in the 1890s, after homes were lit.",
+            "person:benjamin-franklin": "His kite came a century before any bulb.",
+            "person:alexander-graham-bell": "He made the telephone.",
+            "person:Q131761": "His arc lamp was far too bright for a home.",
+            "person:alessandro-volta": "He made the battery."
+          }
+        }
+      },
+      {
+        "prompt": "Whose art can you see in the Louvre?",
+        "accepted": [
+          "person:leonardo-da-vinci",
+          "person:michelangelo",
+          "person:raphael",
+          "person:donatello",
+          "person:rembrandt",
+          "person:johannes-vermeer",
+          "person:caravaggio",
+          "person:titian",
+          "person:Q47551",
+          "person:sandro-botticelli",
+          "person:Q33477",
+          "person:Q83155",
+          "person:Q23380",
+          "person:Q184212",
+          "person:albrecht-durer",
+          "person:diego-velazquez",
+          "person:francisco-goya",
+          "person:peter-paul-rubens",
+          "person:jan-van-eyck",
+          "person:Q5547",
+          "person:phidias",
+          "person:giotto",
+          "person:filippo-brunelleschi",
+          "person:hieronymus-bosch",
+          "person:pieter-bruegel-the-elder",
+          "person:el-greco",
+          "person:gian-lorenzo-bernini",
+          "person:william-blake",
+          "person:jmw-turner",
+          "person:Q104884",
+          "person:Q41554",
+          "person:Q182046",
+          "person:Q128027",
+          "person:Q170373",
+          "person:Q9319",
+          "person:Q150679",
+          "person:Q171344",
+          "person:Q209615",
+          "person:Q192062",
+          "person:Q5811",
+          "person:Q9440",
+          "person:Q177692",
+          "person:Q5664",
+          "person:Q148475",
+          "person:Q7793",
+          "person:Q212657",
+          "person:Q191423",
+          "person:Q17169",
+          "person:Q159297",
+          "person:Q192720",
+          "person:Q48319",
+          "person:Q182664",
+          "person:Q5681",
+          "person:Q183221",
+          "person:Q194402",
+          "person:Q213163",
+          "person:Q297838",
+          "person:Q167654",
+          "person:Q5822",
+          "person:Q8459",
+          "person:Q186202",
+          "person:Q151759",
+          "person:Q183458",
+          "person:Q7751",
+          "person:Q190116",
+          "person:Q123150",
+          "person:Q236038",
+          "person:Q5827",
+          "person:Q15792",
+          "person:Q7803",
+          "person:Q15790",
+          "person:Q68631",
+          "person:Q180932",
+          "person:Q191748",
+          "person:Q5571",
+          "person:Q5594",
+          "person:Q127171",
+          "person:Q192488",
+          "person:Q8457",
+          "person:Q216822",
+          "person:Q295929",
+          "person:Q109061",
+          "person:Q123098",
+          "person:Q105290",
+          "person:Q4768",
+          "person:Q214074",
+          "person:Q205863",
+          "person:Q203371",
+          "person:Q208125",
+          "person:Q271676",
+          "person:Q106851",
+          "person:Q205148",
+          "person:Q153746",
+          "person:Q154338",
+          "person:Q192211",
+          "person:Q221043",
+          "person:Q47812",
+          "person:Q273849",
+          "person:Q313701",
+          "person:Q223725",
+          "person:Q207929",
+          "person:Q192222",
+          "person:Q299687",
+          "person:Q193422",
+          "person:Q207447",
+          "person:Q5581",
+          "person:Q7031",
+          "person:Q7824",
+          "person:Q76718",
+          "person:Q290407",
+          "person:Q311398",
+          "person:Q9348",
+          "person:Q296265",
+          "person:Q211562",
+          "person:Q213612",
+          "person:Q122328",
+          "person:Q215305",
+          "person:Q5591",
+          "person:Q7780",
+          "person:Q122382",
+          "person:Q255828",
+          "person:Q164688",
+          "person:Q312635",
+          "person:Q333323",
+          "person:Q334262",
+          "person:Q209050",
+          "person:Q220136",
+          "person:Q316307",
+          "person:Q359421",
+          "person:Q310973",
+          "person:Q214062",
+          "person:Q280851",
+          "person:Q80442",
+          "person:Q311082"
+        ],
+        "publisherQuestion": {
+          "text": "Whose art can you see in the Louvre?",
+          "short": "The Louvre",
+          "seconds": 25,
+          "accept": [
+            "person:leonardo-da-vinci",
+            "person:michelangelo",
+            "person:raphael",
+            "person:donatello",
+            "person:rembrandt",
+            "person:johannes-vermeer",
+            "person:caravaggio",
+            "person:titian",
+            "person:Q47551",
+            "person:sandro-botticelli",
+            "person:Q33477",
+            "person:Q83155",
+            "person:Q23380",
+            "person:Q184212",
+            "person:albrecht-durer",
+            "person:diego-velazquez",
+            "person:francisco-goya",
+            "person:peter-paul-rubens",
+            "person:jan-van-eyck",
+            "person:Q5547",
+            "person:phidias",
+            "person:giotto",
+            "person:filippo-brunelleschi",
+            "person:hieronymus-bosch",
+            "person:pieter-bruegel-the-elder",
+            "person:el-greco",
+            "person:gian-lorenzo-bernini",
+            "person:william-blake",
+            "person:jmw-turner",
+            "person:Q104884",
+            "person:Q41554",
+            "person:Q182046",
+            "person:Q128027",
+            "person:Q170373",
+            "person:Q9319",
+            "person:Q150679",
+            "person:Q171344",
+            "person:Q209615",
+            "person:Q192062",
+            "person:Q5811",
+            "person:Q9440",
+            "person:Q177692",
+            "person:Q5664",
+            "person:Q148475",
+            "person:Q7793",
+            "person:Q212657",
+            "person:Q191423",
+            "person:Q17169",
+            "person:Q159297",
+            "person:Q192720",
+            "person:Q48319",
+            "person:Q182664",
+            "person:Q5681",
+            "person:Q183221",
+            "person:Q194402",
+            "person:Q213163",
+            "person:Q297838",
+            "person:Q167654",
+            "person:Q5822",
+            "person:Q8459",
+            "person:Q186202",
+            "person:Q151759",
+            "person:Q183458",
+            "person:Q7751",
+            "person:Q190116",
+            "person:Q123150",
+            "person:Q236038",
+            "person:Q5827",
+            "person:Q15792",
+            "person:Q7803",
+            "person:Q15790",
+            "person:Q68631",
+            "person:Q180932",
+            "person:Q191748",
+            "person:Q5571",
+            "person:Q5594",
+            "person:Q127171",
+            "person:Q192488",
+            "person:Q8457",
+            "person:Q216822",
+            "person:Q295929",
+            "person:Q109061",
+            "person:Q123098",
+            "person:Q105290",
+            "person:Q4768",
+            "person:Q214074",
+            "person:Q205863",
+            "person:Q203371",
+            "person:Q208125",
+            "person:Q271676",
+            "person:Q106851",
+            "person:Q205148",
+            "person:Q153746",
+            "person:Q154338",
+            "person:Q192211",
+            "person:Q221043",
+            "person:Q47812",
+            "person:Q273849",
+            "person:Q313701",
+            "person:Q223725",
+            "person:Q207929",
+            "person:Q192222",
+            "person:Q299687",
+            "person:Q193422",
+            "person:Q207447",
+            "person:Q5581",
+            "person:Q7031",
+            "person:Q7824",
+            "person:Q76718",
+            "person:Q290407",
+            "person:Q311398",
+            "person:Q9348",
+            "person:Q296265",
+            "person:Q211562",
+            "person:Q213612",
+            "person:Q122328",
+            "person:Q215305",
+            "person:Q5591",
+            "person:Q7780",
+            "person:Q122382",
+            "person:Q255828",
+            "person:Q164688",
+            "person:Q312635",
+            "person:Q333323",
+            "person:Q334262",
+            "person:Q209050",
+            "person:Q220136",
+            "person:Q316307",
+            "person:Q359421",
+            "person:Q310973",
+            "person:Q214062",
+            "person:Q280851",
+            "person:Q80442",
+            "person:Q311082"
+          ],
+          "obvious": [
+            "person:leonardo-da-vinci"
+          ],
+          "top": [
+            "Leonardo da Vinci",
+            "Michelangelo",
+            "Raphael",
+            "Donatello",
+            "Rembrandt",
+            "Johannes Vermeer",
+            "Caravaggio",
+            "Titian"
+          ],
+          "obviousName": "Leonardo da Vinci",
+          "says": {
+            "person:vincent-van-gogh": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:claude-monet": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:pierre-auguste-renoir": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:edgar-degas": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:paul-cezanne": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:edouard-manet": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:paul-gauguin": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:pablo-picasso": "Paris has a whole museum of his. It isn't the Louvre.",
+            "person:salvador-dali": "Not in the Louvre.",
+            "person:frida-kahlo": "Her painting in Paris hangs at the Pompidou, not the Louvre.",
+            "person:napoleon": "He's in the paintings. He didn't paint them."
+          }
+        }
+      },
+      {
+        "prompt": "Which pirate died fighting the Royal Navy?",
+        "accepted": [
+          "person:Q213518",
+          "person:xh-bartholomew-roberts"
+        ],
+        "publisherQuestion": {
+          "text": "Which pirate died fighting the Royal Navy?",
+          "short": "Killed by the Navy",
+          "seconds": 25,
+          "accept": [
+            "person:Q213518",
+            "person:xh-bartholomew-roberts"
+          ],
+          "obvious": [
+            "person:Q213518"
+          ],
+          "top": [
+            "Blackbeard",
+            "Bartholomew Roberts"
+          ],
+          "obviousName": "Blackbeard",
+          "says": {
+            "person:xh-william-kidd": "He was hanged in London.",
+            "person:Q312905": "He was hanged in Jamaica.",
+            "person:Q215502": "He died rich, in his bed in Jamaica.",
+            "person:xh-anne-bonny": "Nobody knows how she died.",
+            "person:Q234421": "She died of a fever in a Jamaican jail.",
+            "person:xh-stede-bonnet": "He was hanged in Charleston.",
+            "person:xh-charles-vane": "He was hanged in Jamaica.",
+            "person:xh-samuel-bellamy": "He drowned when his ship sank in a storm.",
+            "person:francis-drake": "He died of a fever at sea.",
+            "person:xh-oruc-reis": "He died fighting the Spanish.",
+            "person:Q200582": "He died in his bed in Istanbul."
+          }
+        }
+      },
+      {
+        "prompt": "Think of an inventor who had a feud with Nikola Tesla.",
+        "accepted": [
+          "person:thomas-edison",
+          "person:guglielmo-marconi",
+          "person:xh-michael-pupin"
+        ],
+        "publisherQuestion": {
+          "text": "Think of an inventor who had a feud with Nikola Tesla.",
+          "short": "Tesla's feud",
+          "seconds": 25,
+          "accept": [
+            "person:thomas-edison",
+            "person:guglielmo-marconi",
+            "person:xh-michael-pupin"
+          ],
+          "obvious": [
+            "person:thomas-edison"
+          ],
+          "top": [
+            "Thomas Edison",
+            "Guglielmo Marconi",
+            "Michael Pupin"
+          ],
+          "obviousName": "Thomas Edison",
+          "says": {
+            "person:albert-einstein": "Tesla mocked his theories, but they never feuded.",
+            "person:Q262367": "He was on Tesla's side.",
+            "person:Q54168": "He funded Tesla, then stopped. No feud.",
+            "person:alexander-graham-bell": "No feud with Tesla there."
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "person:leonardo-da-vinci",
+        "label": "Leonardo da Vinci",
+        "aliases": [
+          "Leonardo",
+          "da Vinci",
+          "Divinche",
+          "Divinchi",
+          "Da Vinchi",
+          "Davinchi",
+          "Leonardo Davinchi"
+        ]
+      },
+      {
+        "id": "person:michelangelo",
+        "label": "Michelangelo",
+        "aliases": [
+          "Michelangelo Buonarroti",
+          "miguel ángel",
+          "Michaelangelo",
+          "Michael Agnolo",
+          "Michael Angel",
+          "Michael Angelo Bonalotti",
+          "Michael Angelo Bonnarotti",
+          "Michael Angelo Buona Rota",
+          "Michael Angelo Buona Roti",
+          "Michael Angelo Buonarota",
+          "Michael Angelo Buonaroti",
+          "Michael Angelo Buonarotti",
+          "Michael Angelo de Bonarotti",
+          "Michael Angelo di Buonarotti",
+          "Michael Anglelo",
+          "Micheangiolo Buonarroti"
+        ]
+      },
+      {
+        "id": "person:raphael",
+        "label": "Raphael",
+        "aliases": [
+          "Raffaello Sanzio",
+          "Raphael Sanzio",
+          "Raffaello",
+          "Rafael Sanzio",
+          "Raffaello Sanzio da Urbino",
+          "Raffale Sanzio",
+          "Santi Raphael"
+        ]
+      },
+      {
+        "id": "person:sandro-botticelli",
+        "label": "Sandro Botticelli",
+        "aliases": [
+          "Botticelli",
+          "A. Boticello",
+          "A. Botticelli",
+          "Alessandro Boticelli",
+          "Alessandro Botticelli",
+          "Alessandro Di Filipepi",
+          "Alessandro di Mariano di Vanni de Filipepi",
+          "Alessandro di Mariano Filipepi",
+          "Alessandro Di Mariano Filipepi",
+          "Alessandro Filipepi",
+          "alessandro filipepi botticelli",
+          "Alessandro Filipepi Botticelli",
+          "Alexander Botticelli",
+          "Allessandro Filipepi Botticelli",
+          "boticelli"
+        ]
+      },
+      {
+        "id": "person:donatello",
+        "label": "Donatello",
+        "aliases": [
+          "Donato di Niccolò di Betto Bardi",
+          "Donatello Donato",
+          "Donato di Niccolo di Betto Bardi"
+        ]
+      },
+      {
+        "id": "person:titian",
+        "label": "Titian",
+        "aliases": [
+          "Tiziano Vecellio",
+          "Tiziano"
+        ]
+      },
+      {
+        "id": "person:Q47551",
+        "label": "Titian (person)",
+        "aliases": [
+          "tizian v.",
+          "tizian vecelli",
+          "tizian vecellio",
+          "Tiziano veccelio",
+          "Tiziano veccelli",
+          "Tiziano Veccellio",
+          "Tiziano Vecelli Cavaliere",
+          "Tiziano Vecelli da Cador",
+          "le titien",
+          "tiziano painter",
+          "tician"
+        ]
+      },
+      {
+        "id": "person:caravaggio",
+        "label": "Caravaggio",
+        "aliases": [
+          "Michelangelo Merisi da Caravaggio",
+          "Michelangelo Merisi",
+          "merisi",
+          "caravagio",
+          "caravaggio painter",
+          "Caravaggi",
+          "A. Caravaggio",
+          "Amerighi Caravaggio",
+          "Amerighi Michelangelo da Caravaggio",
+          "Averigi of Carravaggio",
+          "Carabacho",
+          "Carage",
+          "Caravacci",
+          "Caravaccio",
+          "Caravach",
+          "Caravacho",
+          "Caravacio",
+          "Caravaggica",
+          "Caravaggio Amerighi",
+          "Caravaggio Michelangelo"
+        ]
+      },
+      {
+        "id": "person:giotto",
+        "label": "Giotto",
+        "aliases": [
+          "Giotto di Bondone",
+          "giotto painter",
+          "Giotti",
+          "Ambrogio Bondone",
+          "Ambrogio Bondone Giotto",
+          "Ambrogio di Bondone",
+          "Ambrogio di Bondone Giotto",
+          "Angelus de, detto Giotto Bondonis",
+          "di Bondone Giotto",
+          "Dzhiotto",
+          "Dzhotto di Bondone",
+          "Giott`e",
+          "Giottè",
+          "Giotto da Vespignano",
+          "Giotto de Bondone",
+          "Giotto Di Bondone",
+          "Giotto Fiorentino"
+        ]
+      },
+      {
+        "id": "person:filippo-brunelleschi",
+        "label": "Filippo Brunelleschi",
+        "aliases": [
+          "Brunelleschi",
+          "Brunellesco",
+          "Filippo Brunellesco",
+          "Filippo Brunelleski",
+          "Filippo di Ser Brunelleschi",
+          "Filippo di ser Brunellesco",
+          "Filippo di ser Brunellesco Lippi"
+        ]
+      },
+      {
+        "id": "person:gian-lorenzo-bernini",
+        "label": "Gian Lorenzo Bernini",
+        "aliases": [
+          "Bernini",
+          "Gianlorenzo Bernini",
+          "Giovanni Lorenzo Bernini",
+          "Bernin",
+          "Gian Lorenzo",
+          "Bernino",
+          "Berneni",
+          "Birnini",
+          "C Ter Bernini",
+          "C. Bernin",
+          "C. Bernini",
+          "C. Bernino",
+          "c. l. bernini",
+          "Cav: Bernino",
+          "Cav. Bernini",
+          "Cav. Bernino"
+        ]
+      },
+      {
+        "id": "person:Q5811",
+        "label": "Masaccio",
+        "aliases": [
+          "Tommaso Guidi",
+          "called da San Giovanni Thomaso Masaccio",
+          "called Masaccio Tomaso Guidi da S. Giovanni",
+          "Florentin Thomas Masaccio",
+          "Le Masaccio",
+          "Masalio",
+          "Massaccio",
+          "Massacio",
+          "tommaso di ser giovanni",
+          "tommaso di ser giovanni di mone cassai",
+          "masaccio painter"
+        ]
+      },
+      {
+        "id": "person:Q5664",
+        "label": "Fra Angelico",
+        "aliases": [
+          "Fiesole",
+          "Beato Angelico",
+          "Fra Beato Angelico",
+          "Beato Giovanni",
+          "Da Fiesole",
+          "angelic master",
+          "Angelico (fra)",
+          "B. Angelico",
+          "fra angelico painter",
+          "guido di pietro"
+        ]
+      },
+      {
+        "id": "person:Q9440",
+        "label": "Paolo Veronese",
+        "aliases": [
+          "Pablo Baronis",
+          "Pablo Beronis",
+          "Pablo de Berona",
+          "Pablo Veroneus",
+          "paolo caliari",
+          "paolo cagliari"
+        ]
+      },
+      {
+        "id": "person:Q9319",
+        "label": "Tintoretto",
+        "aliases": [
+          "Jacopo Tintoretto",
+          "Jacopo Comin",
+          "Il Furioso",
+          "Jacopo di Giovanni Battista Robusti",
+          "le tintoret"
+        ]
+      },
+      {
+        "id": "person:Q128027",
+        "label": "Giorgio Vasari",
+        "aliases": [
+          "Aretino",
+          "Giorgino",
+          "Arettino",
+          "Dzhordzho Vazari",
+          "George Vasari",
+          "Georges Vasari",
+          "vasari painter"
+        ]
+      },
+      {
+        "id": "person:Q182046",
+        "label": "Leon Battista Alberti",
+        "aliases": [
+          "L. B. Alberti",
+          "Leo Baptista Alberti",
+          "Leo-Battista degli Alberti",
+          "Leon Batista Alberti",
+          "Leon Battista degli Alberti",
+          "Leone Battista Alberti"
+        ]
+      },
+      {
+        "id": "person:Q177692",
+        "label": "Andrea Palladio",
+        "aliases": [
+          "Palladio",
+          "A. Palladio",
+          "André Palladio",
+          "Andrea di Pietro",
+          "Andrea di Pietro della Gondola",
+          "Andrea di Pietro della Gondola Palladio",
+          "palladio architect"
+        ]
+      },
+      {
+        "id": "person:Q7793",
+        "label": "Donato Bramante",
+        "aliases": [
+          "Bramante",
+          "Donato D'Urbino",
+          "Bramante da Urbino",
+          "Bramante de Asdrubaldinis",
+          "Bramantes Asdryvaldinus",
+          "Bramanti",
+          "Bromarti",
+          "Donato Bramante da Urbino",
+          "donato di pascuccio d'antonio",
+          "bramante architect"
+        ]
+      },
+      {
+        "id": "person:Q212657",
+        "label": "Artemisia Gentileschi",
+        "aliases": [
+          "Artemisia",
+          "Artemisa",
+          "Artemesia Schiattesi",
+          "Artemiggia",
+          "Artemiggia Gentileschi",
+          "Artemiscia Gentoleschi",
+          "Artemisia del Gentileschi",
+          "Artemisia Gentilesca"
+        ]
+      },
+      {
+        "id": "person:Q191423",
+        "label": "Domenico Ghirlandaio",
+        "aliases": [
+          "Bigordi Ghirlandaio",
+          "D. Ghirlandaio",
+          "Dom. Ghirlandaio",
+          "Domenico Bigordi",
+          "Domenico Bigordi Ghirlandaio",
+          "Domenico Currado Bigordi",
+          "Domenico del Grillandaio",
+          "Domenico di Tommaso Curradi di Doffo Bigordi"
+        ]
+      },
+      {
+        "id": "person:Q17169",
+        "label": "Giovanni Bellini",
+        "aliases": [
+          "Bellino",
+          "Belleni",
+          "Jean Belin",
+          "Bellin",
+          "Belini",
+          "J. Belin",
+          "Belino",
+          "giambellino",
+          "giovan bellino"
+        ]
+      },
+      {
+        "id": "person:Q290407",
+        "label": "Gentile Bellini",
+        "aliases": [
+          "Bellin Gentil",
+          "Gen. Bellini",
+          "Gentil Belin",
+          "Gentil Belino",
+          "Gentil Bellino",
+          "Gentil`e Bellino",
+          "Gentile Bellini Pittore Antico Veneziano",
+          "gentile bellini painter"
+        ]
+      },
+      {
+        "id": "person:Q5681",
+        "label": "Andrea Mantegna",
+        "aliases": [
+          "Mantiglia",
+          "Mantuani",
+          "Mantegna",
+          "Montegna",
+          "A. de Mantegna",
+          "A. Mantagna",
+          "A. Mantegna",
+          "A. Martegna",
+          "andrea mantegna painter"
+        ]
+      },
+      {
+        "id": "person:Q5822",
+        "label": "Piero della Francesca",
+        "aliases": [
+          "Piero",
+          "Dei Franceschi",
+          "della Francesca Piero",
+          "P. della Francesca",
+          "P'ero",
+          "Piero de' Franceschi",
+          "piero di benedetto de' franceschi"
+        ]
+      },
+      {
+        "id": "person:Q8459",
+        "label": "Giorgione",
+        "aliases": [
+          "Giorgion di Castelfranco",
+          "Giorgione (Giorgio Da Castelfranco)",
+          "Giorgione da Castelfranco",
+          "Giorgione de Castel Franco",
+          "Giorgione del Castel-franco",
+          "Giorgione di Castel Franco",
+          "giorgio barbarelli da castelfranco",
+          "zorzi da castelfranco",
+          "giorgione painter"
+        ]
+      },
+      {
+        "id": "person:Q183458",
+        "label": "Andrea del Verrocchio",
+        "aliases": [
+          "Verrocchio",
+          "A. Verocchio",
+          "A. Verochio",
+          "A. Verrocchio",
+          "And. Verocchio",
+          "And. Verochio",
+          "Andrea Choni",
+          "Andrea Cioni",
+          "andrea di michele di francesco de' cioni"
+        ]
+      },
+      {
+        "id": "person:Q7751",
+        "label": "Giuseppe Arcimboldo",
+        "aliases": [
+          "Arcimboldi",
+          "Arcimboldo",
+          "Archimboldo",
+          "Arcimlardo",
+          "Giuseppe Archimboldo",
+          "Giuseppe Arcimboldi",
+          "Guiseppe Archimboldi",
+          "Josephus Arcimboldus",
+          "arcimboldo painter"
+        ]
+      },
+      {
+        "id": "person:Q190116",
+        "label": "Benvenuto Cellini",
+        "aliases": [
+          "B. Cellini",
+          "Benevenuto Cellini",
+          "Benvenuto Celini",
+          "Benvenuto di Maestro Giovanni Cellini Fiorentino",
+          "cellini sculptor"
+        ]
+      },
+      {
+        "id": "person:Q236038",
+        "label": "Sofonisba Anguissola",
+        "aliases": [
+          "Sifonisba",
+          "Sifonisma Angosciola",
+          "Sinfonisba",
+          "Sinfonisba Anguissola",
+          "So. Angusiola",
+          "Sofenisma Angisolu",
+          "soffonisba",
+          "Soffonisba Anguissola",
+          "anguissola painter"
+        ]
+      },
+      {
+        "id": "person:Q5827",
+        "label": "Pietro Perugino",
+        "aliases": [
+          "Pietro Vannucci",
+          "Perugino",
+          "Perugi",
+          "Peruggi",
+          "Perugini",
+          "Vannucci",
+          "Perosini",
+          "Peruggino",
+          "il perugino",
+          "le pérugin",
+          "pietro di cristoforo vannucci"
+        ]
+      },
+      {
+        "id": "person:Q15792",
+        "label": "Duccio",
+        "aliases": [
+          "di Buoninsegna Duccio",
+          "Duccio de Buoninsegna",
+          "Duccio di Boninsegna",
+          "Duccio di Buoninsigna",
+          "Ducio",
+          "duccio di sienna"
+        ]
+      },
+      {
+        "id": "person:Q7803",
+        "label": "Bronzino",
+        "aliases": [
+          "Bronzini",
+          "(Agnolo di Cosimo) Bronzino",
+          "A. Bronzino",
+          "Ag. Bronzino",
+          "Agniolo Bronzino",
+          "Agniolo Di Cosimo di Mariano Tori",
+          "Agniolo di Cosimo di Mariano Tori Bronzino",
+          "Agnolo Bronsino"
+        ]
+      },
+      {
+        "id": "person:Q15790",
+        "label": "Cimabue",
+        "aliases": [
+          "Benciviene di Pepo",
+          "Benvenuto de Giuseppe",
+          "Cenni Benciviene de Pepo",
+          "Cenni de Pepo Cimabue",
+          "Cenni di Pepe",
+          "Cenni Di Pepi"
+        ]
+      },
+      {
+        "id": "person:Q5571",
+        "label": "Andrea del Sarto",
+        "aliases": [
+          "André Delfart",
+          "André Delsaltre",
+          "André Delsart",
+          "André Delsarte",
+          "André Delsartes",
+          "André Delsarto",
+          "André Delsate",
+          "André Delzatte",
+          "andrea d'agnolo"
+        ]
+      },
+      {
+        "id": "person:Q5594",
+        "label": "Antonello da Messina",
+        "aliases": [
+          "da Messina Antonello",
+          "Antonello",
+          "Antonio da Messina",
+          "A. di Messina",
+          "An. Da Messina",
+          "Ant. da Messine",
+          "Ant. de Messine",
+          "Antonella di Messina",
+          "antonello degli antoni"
+        ]
+      },
+      {
+        "id": "person:Q192488",
+        "label": "Paolo Uccello",
+        "aliases": [
+          "Uccello",
+          "paolo ucello",
+          "Paul Uccello",
+          "paolo di dono"
+        ]
+      },
+      {
+        "id": "person:Q8457",
+        "label": "Antonio da Correggio",
+        "aliases": [
+          "Antonio da Coreggio",
+          "antonio da correggio allegri",
+          "Antonio da Corregio",
+          "Antonio da, eigentl. Antonio Allegri Correggio",
+          "antonio de alegri gen. correggio",
+          "Antonio de Allegris",
+          "antonio de carreggio",
+          "Antonio del Correggio",
+          "il correggio"
+        ]
+      },
+      {
+        "id": "person:Q109061",
+        "label": "Guido Reni",
+        "aliases": [
+          "Guidozeni",
+          "Guydo",
+          "Guydo Reni",
+          "Haido reno",
+          "Huido reno",
+          "Huido reyno",
+          "Il Guido",
+          "Il Guido Reni"
+        ]
+      },
+      {
+        "id": "person:Q208125",
+        "label": "Lorenzo Ghiberti",
+        "aliases": [
+          "Ghiberti",
+          "L. Ghiberti",
+          "Lorentso Giberti",
+          "Lorent︠s︡o Giberti",
+          "lorenzo di bartolo"
+        ]
+      },
+      {
+        "id": "person:Q205148",
+        "label": "Filippo Lippi",
+        "aliases": [
+          "Filippo",
+          "Fra Filippo Lippi",
+          "F. Filippo Lippi",
+          "Filippo di Tommaso Lippi",
+          "Filippo, Fra Lippi",
+          "Fra Filippo",
+          "Fra Filippo del Carmine"
+        ]
+      },
+      {
+        "id": "person:Q221043",
+        "label": "Simone Martini",
+        "aliases": [
+          "Simon Memmi",
+          "Simone di Martini",
+          "Simone Memmi",
+          "Simone Memmi of Sienna",
+          "Simone Menimi",
+          "Simone Mommi"
+        ]
+      },
+      {
+        "id": "person:Q207929",
+        "label": "Pontormo",
+        "aliases": [
+          "Jacques",
+          "Giacomo",
+          "Jacopo",
+          "Iacopo",
+          "Jacomo",
+          "called il Puntormo Giacomo Carucci",
+          "Carrucci Pontormo",
+          "Carucci",
+          "jacopo da pontormo"
+        ]
+      },
+      {
+        "id": "person:Q5581",
+        "label": "Vittore Carpaccio",
+        "aliases": [
+          "Carpaccio",
+          "Carpaceri",
+          "Carpacico",
+          "Carpacio",
+          "Carpazio",
+          "Scarpatio",
+          "scarpazo",
+          "scarpazza"
+        ]
+      },
+      {
+        "id": "person:Q7031",
+        "label": "Luca Signorelli",
+        "aliases": [
+          "Signorelli",
+          "Luca d'Egidio di maestro Ventura de' Signorelli",
+          "Luca Signorelli da Cortona",
+          "luca signorelli gen. luca da cortona",
+          "Luca Signorilli",
+          "Lucas Cortonensis",
+          "Lucas Signorelli"
+        ]
+      },
+      {
+        "id": "person:Q7824",
+        "label": "Annibale Carracci",
+        "aliases": [
+          "Annibale",
+          "Anibal",
+          "An. Carrache",
+          "Annibale Caracciolo",
+          "a. caracci",
+          "a. carracci",
+          "A. Carracho",
+          "A. Carratz"
+        ]
+      },
+      {
+        "id": "person:Q9348",
+        "label": "Parmigianino",
+        "aliases": [
+          "Francesco Mazzolino",
+          "francesco mazzuela gen. il parmegianino",
+          "Francesco Mazzuola gen. Il Parmiggionino",
+          "Francesco Mazzuola gen. il Parmigiano",
+          "Francesco Mazzuola gen. Jl. Parmegianino",
+          "Francesco Mazzuola gen. Parmigianino",
+          "girolamo francesco maria mazzola"
+        ]
+      },
+      {
+        "id": "person:Q296265",
+        "label": "Filippino Lippi",
+        "aliases": [
+          "Filippino Fiorentino",
+          "Philippe Lippi fils"
+        ]
+      },
+      {
+        "id": "person:Q211562",
+        "label": "Ambrogio Lorenzetti",
+        "aliases": [
+          "Lorenzetti",
+          "Ambrogio Laurati",
+          "Ambrozio Lorenzelle",
+          "Ambruogio Laurati",
+          "i Lorenzetti",
+          "ambroise lorenzetti"
+        ]
+      },
+      {
+        "id": "person:Q215305",
+        "label": "Giulio Romano",
+        "aliases": [
+          "giulio pipi",
+          "giulio pippi",
+          "jules romain",
+          "julio romani"
+        ]
+      },
+      {
+        "id": "person:Q5591",
+        "label": "Pinturicchio",
+        "aliases": [
+          "Pintoricchio",
+          "Bernardino Betti",
+          "Bernardino Betti Pintoricchio",
+          "Bernardino Betti Pinturicchio",
+          "Bernardino di Betto",
+          "Bernardino di Betto Pintoricchio",
+          "Bernardino di Betto Pinturicchio",
+          "Bernardino Di Betto-Benedetto di Biagio"
+        ]
+      },
+      {
+        "id": "person:Q7780",
+        "label": "Fra Bartolomeo",
+        "aliases": [
+          "Fra Bartolommeo",
+          "Baccio della Porto",
+          "fra bartolomeo di san marco"
+        ]
+      },
+      {
+        "id": "person:Q280851",
+        "label": "Piero di Cosimo",
+        "aliases": [
+          "Piero da Cosimo",
+          "Piero di Lorenzo",
+          "Piero di Lorenzo di Piero d'Antonio",
+          "Pietro da Cosimo",
+          "piero di lorenzo di chimenti"
+        ]
+      },
+      {
+        "id": "person:Q310973",
+        "label": "Lorenzo Lotto",
+        "aliases": [
+          "Lotto",
+          "Loti",
+          "Lorenzo Lotti",
+          "L. Lotti",
+          "L. Lotto",
+          "Laurenso Lotto",
+          "Laurent Lotto",
+          "Laurentio Lotto"
+        ]
+      },
+      {
+        "id": "person:Q311082",
+        "label": "Pisanello",
+        "aliases": [
+          "Antonio Pisano",
+          "Antonio di Puccio da Cereto",
+          "Antonio di Puccio Pisano",
+          "Antonio di Puccio Pisano Pisanello",
+          "Antonio Pisanello",
+          "Antonio Pisano Pisanello",
+          "Enea Pisano",
+          "Il Pisanello"
+        ]
+      },
+      {
+        "id": "person:Q334262",
+        "label": "Guercino",
+        "aliases": [
+          "Francesco Barbieri",
+          "Francesco Barberi",
+          "Barbieri",
+          "Guerino",
+          "Guerrino",
+          "B. Guercino da Centro",
+          "Barbieri da Cento",
+          "Barbieri detto Il Guercino",
+          "giovanni francesco barbieri",
+          "giovan francesco barbieri",
+          "le guerchin"
+        ]
+      },
+      {
+        "id": "person:Q333323",
+        "label": "Pietro da Cortona",
+        "aliases": [
+          "pietro berrettini",
+          "pierre de cortone"
+        ]
+      },
+      {
+        "id": "person:Q220136",
+        "label": "Giambologna",
+        "aliases": [
+          "Jean de Boulogne",
+          "John Of Bologna",
+          "giovanni da bologna"
+        ]
+      },
+      {
+        "id": "person:Q213518",
+        "label": "Blackbeard",
+        "aliases": [
+          "Edward Teach",
+          "Capt. Blackbeard",
+          "Captain Blackbeard",
+          "Edward Thatch",
+          "Black Beard",
+          "Barbanera",
+          "Barba Nera",
+          "Teach",
+          "Barbe Noire",
+          "Barba Negra",
+          "Barbanegra",
+          "Schwarzbart"
+        ]
+      },
+      {
+        "id": "person:xh-william-kidd",
+        "label": "William Kidd",
+        "aliases": [
+          "Captain Kidd",
+          "Captain William Kidd",
+          "captain kid",
+          "capt kidd"
+        ]
+      },
+      {
+        "id": "person:Q215502",
+        "label": "Henry Morgan",
+        "aliases": [
+          "Sir Henry Morgan",
+          "Morgan",
+          "Captain Morgan",
+          "Captain Henry Morgan"
+        ]
+      },
+      {
+        "id": "person:Q312905",
+        "label": "John Rackham",
+        "aliases": [
+          "Calico Jack",
+          "\"Calico Jack\" Rackham",
+          "Jack Rackham"
+        ]
+      },
+      {
+        "id": "person:xh-anne-bonny",
+        "label": "Anne Bonny",
+        "aliases": [
+          "Ann Bonny",
+          "Anne Bonney",
+          "anne cormac"
+        ]
+      },
+      {
+        "id": "person:Q234421",
+        "label": "Mary Read",
+        "aliases": [
+          "Mark Read",
+          "mary read the pirate",
+          "m read"
+        ]
+      },
+      {
+        "id": "person:xh-bartholomew-roberts",
+        "label": "Bartholomew Roberts",
+        "aliases": [
+          "Black Bart",
+          "Black Bart Roberts",
+          "Barti Ddu"
+        ]
+      },
+      {
+        "id": "person:xh-stede-bonnet",
+        "label": "Stede Bonnet",
+        "aliases": [
+          "The Gentleman Pirate"
+        ]
+      },
+      {
+        "id": "person:francis-drake",
+        "label": "Francis Drake",
+        "aliases": [
+          "Sir Francis Drake",
+          "Drake",
+          "el draque"
+        ]
+      },
+      {
+        "id": "person:xh-samuel-bellamy",
+        "label": "Samuel Bellamy",
+        "aliases": [
+          "Black Sam Bellamy",
+          "Black Sam",
+          "Sam Bellamy"
+        ]
+      },
+      {
+        "id": "person:xh-charles-vane",
+        "label": "Charles Vane",
+        "aliases": [
+          "Captain Vane"
+        ]
+      },
+      {
+        "id": "person:xh-benjamin-hornigold",
+        "label": "Benjamin Hornigold",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-edward-low",
+        "label": "Edward Low",
+        "aliases": [
+          "Ned Low"
+        ]
+      },
+      {
+        "id": "person:xh-jean-lafitte",
+        "label": "Jean Lafitte",
+        "aliases": [
+          "Jean Laffite",
+          "Lafitte"
+        ]
+      },
+      {
+        "id": "person:xh-francois-lolonnais",
+        "label": "François l'Olonnais",
+        "aliases": [
+          "Francois l'Olonnais",
+          "L'Olonnais",
+          "Francois Lolonnais",
+          "Jean-David Nau",
+          "Jean David Nau"
+        ]
+      },
+      {
+        "id": "person:xh-henry-every",
+        "label": "Henry Every",
+        "aliases": [
+          "Henry Avery",
+          "Long Ben"
+        ]
+      },
+      {
+        "id": "person:xh-john-hawkins",
+        "label": "John Hawkins (naval commander)",
+        "aliases": [
+          "John Hawkins",
+          "John Hawkyns",
+          "Sir John Hawkins"
+        ]
+      },
+      {
+        "id": "person:xh-laurens-de-graaf",
+        "label": "Laurens de Graaf",
+        "aliases": [
+          "Laurens de Graff",
+          "Lorencillo"
+        ]
+      },
+      {
+        "id": "person:xh-piet-hein",
+        "label": "Piet Hein (naval officer)",
+        "aliases": [
+          "Piet Hein",
+          "Pieter Pieterszoon Hein"
+        ]
+      },
+      {
+        "id": "person:xh-edward-england",
+        "label": "Edward England",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-howell-davis",
+        "label": "Howell Davis",
+        "aliases": []
+      },
+      {
+        "id": "person:Q221125",
+        "label": "William Dampier",
+        "aliases": [
+          "Dampier",
+          "captain dampier",
+          "will dampier"
+        ]
+      },
+      {
+        "id": "person:walter-raleigh",
+        "label": "Walter Raleigh",
+        "aliases": [
+          "Sir Walter Raleigh",
+          "Raleigh",
+          "Walter Ralegh",
+          "Sir Walter Ralegh",
+          "Walter, Sir Raleigh"
+        ]
+      },
+      {
+        "id": "person:xh-roche-brasiliano",
+        "label": "Roche Braziliano",
+        "aliases": [
+          "Roche Brasiliano",
+          "Rock Brasiliano"
+        ]
+      },
+      {
+        "id": "person:xh-bartolomeu-portugues",
+        "label": "Bartolomeu Português",
+        "aliases": [
+          "Bartholomew the Portuguese",
+          "Bartolomeu Portugues"
+        ]
+      },
+      {
+        "id": "person:xh-olivier-levasseur",
+        "label": "Olivier Levasseur",
+        "aliases": [
+          "La Buse",
+          "The Buzzard"
+        ]
+      },
+      {
+        "id": "person:xh-john-coxon",
+        "label": "John Coxon",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-jacquotte-delahaye",
+        "label": "Jacquotte Delahaye",
+        "aliases": [
+          "back from the dead red"
+        ]
+      },
+      {
+        "id": "person:xh-black-caesar",
+        "label": "Black Caesar (pirate)",
+        "aliases": [
+          "Black Caesar"
+        ]
+      },
+      {
+        "id": "person:xh-israel-hands",
+        "label": "Israel Hands",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-christopher-condent",
+        "label": "Christopher Condent",
+        "aliases": [
+          "Christopher Condon",
+          "William Condon",
+          "captain condent",
+          "billy one hand"
+        ]
+      },
+      {
+        "id": "person:xh-george-lowther",
+        "label": "George Lowther",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-thomas-tew",
+        "label": "Thomas Tew",
+        "aliases": [
+          "captain tew",
+          "tom tew",
+          "the rhode island pirate"
+        ]
+      },
+      {
+        "id": "person:martin-luther-king-jr",
+        "label": "Martin Luther King Jr.",
+        "aliases": [
+          "MLK",
+          "Martin Luther King",
+          "Dr. King",
+          "Martin Luther King Junior",
+          "Doctor King"
+        ]
+      },
+      {
+        "id": "person:rosa-parks",
+        "label": "Rosa Parks",
+        "aliases": [
+          "Rosa Louise Parks",
+          "Rosa \"Lee\" Louise McCauley Parks",
+          "Rosa Louise McCauley",
+          "Rosa Louise McCauley Parks",
+          "Rosa McCauley",
+          "Rosa McCauley Parks"
+        ]
+      },
+      {
+        "id": "person:malcolm-x",
+        "label": "Malcolm X",
+        "aliases": [
+          "Malcolm Little",
+          "El-Hajj Malik El-Shabazz",
+          "malcom x",
+          "Malachi Shabazz",
+          "Malcolm Shabazz",
+          "Malik El-Shabazz"
+        ]
+      },
+      {
+        "id": "person:Q45380",
+        "label": "John Lewis",
+        "aliases": [
+          "John Robert Lewis",
+          "rep john lewis",
+          "congressman john lewis",
+          "john louis"
+        ]
+      },
+      {
+        "id": "person:xh-medgar-evers",
+        "label": "Medgar Evers",
+        "aliases": [
+          "Medgar Wiley Evers"
+        ]
+      },
+      {
+        "id": "person:xh-ralph-abernathy",
+        "label": "Ralph Abernathy",
+        "aliases": [
+          "Ralph David Abernathy"
+        ]
+      },
+      {
+        "id": "person:xh-fannie-lou-hamer",
+        "label": "Fannie Lou Hamer",
+        "aliases": [
+          "fanny lou hammer",
+          "fannie lou townsend"
+        ]
+      },
+      {
+        "id": "person:xh-bayard-rustin",
+        "label": "Bayard Rustin",
+        "aliases": [
+          "bayard rustin activist"
+        ]
+      },
+      {
+        "id": "person:Q310586",
+        "label": "Jesse Jackson",
+        "aliases": [
+          "Jesse Jackson, Sr.",
+          "Jesse Louis Jackson Sr.",
+          "Rev. Jesse Jackson",
+          "Reverend Jackson"
+        ]
+      },
+      {
+        "id": "person:xh-thurgood-marshall",
+        "label": "Thurgood Marshall",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-a-philip-randolph",
+        "label": "A. Philip Randolph",
+        "aliases": [
+          "Asa Philip Randolph",
+          "Philip Randolph",
+          "a p randolph"
+        ]
+      },
+      {
+        "id": "person:xh-ella-baker",
+        "label": "Ella Baker",
+        "aliases": [
+          "Ella Josephine Baker",
+          "ella b",
+          "ella baker civil rights"
+        ]
+      },
+      {
+        "id": "person:xh-stokely-carmichael",
+        "label": "Stokely Carmichael",
+        "aliases": [
+          "Kwame Ture"
+        ]
+      },
+      {
+        "id": "person:Q230969",
+        "label": "Coretta Scott King",
+        "aliases": [
+          "Coretta King",
+          "Coretta Scott"
+        ]
+      },
+      {
+        "id": "person:Q158060",
+        "label": "W. E. B. Du Bois",
+        "aliases": [
+          "WEB Du Bois",
+          "William Edward Burghardt Du Bois",
+          "dubois"
+        ]
+      },
+      {
+        "id": "person:frederick-douglass",
+        "label": "Frederick Douglass",
+        "aliases": [
+          "Douglass",
+          "Frederick Bailey",
+          "Fred Bailey",
+          "Freddie Bailey",
+          "Frederick Augustus Washington Bailey",
+          "Frederick Augustus Washington Baly"
+        ]
+      },
+      {
+        "id": "person:harriet-tubman",
+        "label": "Harriet Tubman",
+        "aliases": [
+          "Tubman",
+          "Araminta Ross"
+        ]
+      },
+      {
+        "id": "person:Q319871",
+        "label": "Booker T. Washington",
+        "aliases": [
+          "Booker Washington",
+          "Booker Taliaferro Washington"
+        ]
+      },
+      {
+        "id": "person:Q289428",
+        "label": "Ida B. Wells",
+        "aliases": [
+          "Ida B. Wells-Barnett",
+          "Ida Bell Wells",
+          "Ida Bell Wells-Barnett",
+          "Ida Wells",
+          "Ida Wells-Barnett"
+        ]
+      },
+      {
+        "id": "person:sojourner-truth",
+        "label": "Sojourner Truth",
+        "aliases": [
+          "Isabella Baumfree"
+        ]
+      },
+      {
+        "id": "person:Q272504",
+        "label": "Marcus Garvey",
+        "aliases": [
+          "Maakos Gyaavi",
+          "Marcus Mosiah Garvey",
+          "Marcus Mosiah Garvey Jr."
+        ]
+      },
+      {
+        "id": "person:Q160456",
+        "label": "Angela Davis",
+        "aliases": [
+          "Angela Yvonne Davis."
+        ]
+      },
+      {
+        "id": "person:Q273210",
+        "label": "James Baldwin",
+        "aliases": [
+          "james arthur baldwin",
+          "jimmy baldwin"
+        ]
+      },
+      {
+        "id": "person:Q239657",
+        "label": "Shirley Chisholm",
+        "aliases": []
+      },
+      {
+        "id": "person:Q214959",
+        "label": "Harry Belafonte",
+        "aliases": [
+          "Harold George Belafonte",
+          "Harold George Belafonte Jr.",
+          "Harold George Bellanfanti Jr.",
+          "Harry Bellanfanti Jr.",
+          "King of Calypso",
+          "Raymond Bell",
+          "Belafonte"
+        ]
+      },
+      {
+        "id": "person:jackie-robinson",
+        "label": "Jackie Robinson",
+        "aliases": [
+          "Jack Roosevelt \"Jackie\" Robinson"
+        ]
+      },
+      {
+        "id": "person:Q213500",
+        "label": "Ralph Bunche",
+        "aliases": [
+          "Ralph J. Bunche",
+          "Ralph Johnson Bunche"
+        ]
+      },
+      {
+        "id": "person:xh-james-farmer",
+        "label": "James Farmer",
+        "aliases": [
+          "James Farmer Jr.",
+          "James L. Farmer"
+        ]
+      },
+      {
+        "id": "person:xh-andrew-young",
+        "label": "Andrew Young",
+        "aliases": [
+          "Andrew Jackson Young"
+        ]
+      },
+      {
+        "id": "person:xh-dorothy-height",
+        "label": "Dorothy Height",
+        "aliases": [
+          "Dorothy Irene Height"
+        ]
+      },
+      {
+        "id": "person:xh-claudette-colvin",
+        "label": "Claudette Colvin",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-diane-nash",
+        "label": "Diane Nash",
+        "aliases": [
+          "Diane Judith Nash"
+        ]
+      },
+      {
+        "id": "person:xh-julian-bond",
+        "label": "Julian Bond",
+        "aliases": [
+          "Horace Julian Bond"
+        ]
+      },
+      {
+        "id": "person:xh-roy-wilkins",
+        "label": "Roy Wilkins",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-whitney-young",
+        "label": "Whitney Young",
+        "aliases": [
+          "Whitney M. Young",
+          "Whitney Moore Young Jr."
+        ]
+      },
+      {
+        "id": "person:xh-huey-newton",
+        "label": "Huey P. Newton",
+        "aliases": [
+          "Huey Newton",
+          "Huey Percy Newton"
+        ]
+      },
+      {
+        "id": "person:xh-bobby-seale",
+        "label": "Bobby Seale",
+        "aliases": [
+          "Robert George Seale"
+        ]
+      },
+      {
+        "id": "person:xh-fred-shuttlesworth",
+        "label": "Fred Shuttlesworth",
+        "aliases": [
+          "Fred Lee Shuttlesworth"
+        ]
+      },
+      {
+        "id": "person:xh-hosea-williams",
+        "label": "Hosea Williams",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-joseph-lowery",
+        "label": "Joseph Lowery",
+        "aliases": [
+          "Joseph Echols Lowery"
+        ]
+      },
+      {
+        "id": "person:xh-ct-vivian",
+        "label": "C. T. Vivian",
+        "aliases": [
+          "C.T. Vivian",
+          "Cordy Tindell Vivian"
+        ]
+      },
+      {
+        "id": "person:xh-james-meredith",
+        "label": "James Meredith",
+        "aliases": [
+          "James Howard Meredith"
+        ]
+      },
+      {
+        "id": "person:xh-daisy-bates",
+        "label": "Daisy Bates",
+        "aliases": [
+          "Daisy Lee Gatson Bates"
+        ]
+      },
+      {
+        "id": "person:xh-mary-mcleod-bethune",
+        "label": "Mary McLeod Bethune",
+        "aliases": [
+          "Mary Bethune"
+        ]
+      },
+      {
+        "id": "person:xh-septima-clark",
+        "label": "Septima Clark",
+        "aliases": [
+          "Septima Poinsette Clark",
+          "s. p. clark"
+        ]
+      },
+      {
+        "id": "person:xh-constance-baker-motley",
+        "label": "Constance Baker Motley",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-elijah-muhammad",
+        "label": "Elijah Muhammad",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-james-bevel",
+        "label": "James Bevel",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-bob-moses-activist",
+        "label": "Bob Moses (activist)",
+        "aliases": [
+          "Robert Parris Moses"
+        ]
+      },
+      {
+        "id": "person:xh-jo-ann-robinson",
+        "label": "Jo Ann Robinson",
+        "aliases": [
+          "Jo Ann Gibson Robinson"
+        ]
+      },
+      {
+        "id": "person:xh-ed-nixon",
+        "label": "E. D. Nixon",
+        "aliases": [
+          "E.D. Nixon",
+          "Edgar Daniel Nixon"
+        ]
+      },
+      {
+        "id": "person:xh-myrlie-evers",
+        "label": "Myrlie Evers",
+        "aliases": [
+          "Myrlie Evers-Williams",
+          "myrlie beasley"
+        ]
+      },
+      {
+        "id": "person:xh-betty-shabazz",
+        "label": "Betty Shabazz",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-wyatt-tee-walker",
+        "label": "Wyatt Tee Walker",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-h-rap-brown",
+        "label": "H. Rap Brown",
+        "aliases": [
+          "Jamil Abdullah Al-Amin",
+          "H Rap Brown"
+        ]
+      },
+      {
+        "id": "person:xh-amelia-boynton",
+        "label": "Amelia Boynton Robinson",
+        "aliases": [
+          "Amelia Boynton",
+          "amelia platts boynton robinson",
+          "amelia platts boynton",
+          "amelia platts"
+        ]
+      },
+      {
+        "id": "person:xh-viola-liuzzo",
+        "label": "Viola Liuzzo",
+        "aliases": []
+      },
+      {
+        "id": "person:thomas-edison",
+        "label": "Thomas Edison",
+        "aliases": [
+          "Edison",
+          "Thomas Alva Edison",
+          "tom edison"
+        ]
+      },
+      {
+        "id": "person:xh-joseph-swan",
+        "label": "Joseph Swan",
+        "aliases": [
+          "Joseph Wilson Swan",
+          "Sir Joseph Swan"
+        ]
+      },
+      {
+        "id": "person:xh-lewis-latimer",
+        "label": "Lewis Latimer",
+        "aliases": [
+          "Lewis Howard Latimer"
+        ]
+      },
+      {
+        "id": "person:xh-hiram-maxim",
+        "label": "Hiram Maxim",
+        "aliases": [
+          "Hiram Stevens Maxim",
+          "Sir Hiram Maxim"
+        ]
+      },
+      {
+        "id": "person:rembrandt",
+        "label": "Rembrandt",
+        "aliases": [
+          "Rembrandt van Rijn",
+          "Rembrandt Harmenszoon van Rijn",
+          "Rembrandt Van Rijn",
+          "Rembrandt Harmensz. van Rijn",
+          "Rembrandt van Ryn",
+          "Rembrant",
+          "Rhyn",
+          "Arimbran",
+          "Bembrant",
+          "dit Rembrandt Van-Ryn",
+          "H. v. Rembrandt",
+          "H. van Rembrandt",
+          "H. van Rijn Rembrandt",
+          "Hamenzoon van Rijn Rembrandt",
+          "Haremsz Rembrandt van Rijn",
+          "Harmansz Rembrandt van Ryn",
+          "Harmensz Rembrandt"
+        ]
+      },
+      {
+        "id": "person:johannes-vermeer",
+        "label": "Johannes Vermeer",
+        "aliases": [
+          "Vermeer",
+          "Jan Vermeer",
+          "Jan van der Meer",
+          "van der Meer",
+          "Johannes Schwartz",
+          "de Delfet Vander-Meer",
+          "De Delfsche van der Meer",
+          "de Delfsche vander Meer",
+          "de Delft Vander Méer",
+          "de Delftsche van der Meer",
+          "de Delfze van der Meer",
+          "De Meere",
+          "Delfsche van der Meer",
+          "Delfter Vermeer",
+          "Delftsche Vermeer",
+          "Der Delftsche v. d. Neer",
+          "Ĭokhannes Vermer"
+        ]
+      },
+      {
+        "id": "person:Q33477",
+        "label": "Eugène Delacroix",
+        "aliases": [
+          "Delacroix"
+        ]
+      },
+      {
+        "id": "person:Q83155",
+        "label": "Jacques-Louis David",
+        "aliases": [
+          "L. David",
+          "David Louis",
+          "Louis David",
+          "Cen David",
+          "david jacques-louis",
+          "David Jak Lui",
+          "David L."
+        ]
+      },
+      {
+        "id": "person:Q23380",
+        "label": "Jean-Auguste-Dominique Ingres",
+        "aliases": [
+          "Dominique Ingres",
+          "ingres jean auguste dominique",
+          "ingres jean-auguste",
+          "J.-August Ingres",
+          "j a d ingres"
+        ]
+      },
+      {
+        "id": "person:Q184212",
+        "label": "Théodore Géricault",
+        "aliases": [
+          "t. gericault",
+          "Teodor Zheriko",
+          "th. gericault",
+          "theo. gericault",
+          "Theophile Gericault",
+          "Jean Louis André Théodore Géricault"
+        ]
+      },
+      {
+        "id": "person:albrecht-durer",
+        "label": "Albrecht Dürer",
+        "aliases": [
+          "Dürer",
+          "Albrecht Durer",
+          "Durer",
+          "Alberto Dureroe",
+          "Alberto Duri",
+          "Alberto Duro",
+          "Albertto duro",
+          "Albertus Durer",
+          "Albertus Dürer",
+          "Albertus Durerus",
+          "Albr. Durer",
+          "Albr. Dürer",
+          "Albrecht Djurer",
+          "Albrecht Duerer",
+          "Albrecht Duren",
+          "Albrecht Düren",
+          "Albrecht DurerDura",
+          "Albrecht Durrer"
+        ]
+      },
+      {
+        "id": "person:diego-velazquez",
+        "label": "Diego Velázquez",
+        "aliases": [
+          "Diego Velazquez",
+          "Velázquez",
+          "Velazquez"
+        ]
+      },
+      {
+        "id": "person:francisco-goya",
+        "label": "Francisco Goya",
+        "aliases": [
+          "Goya",
+          "Francisco de Goya",
+          "francisco de goya y lucientes",
+          "Francisco José de Goya y Lucientes",
+          "de goya y lucientes francisco jose",
+          "Don Francesco Goya",
+          "f. de goya",
+          "F. Goya",
+          "f. j. de goya",
+          "fr. goya",
+          "fr. j. de goya y lucientes",
+          "fr. jose de goya",
+          "franc. jose de goya y lucientes",
+          "francesco goya",
+          "Francesco Goya",
+          "francesco jose goya"
+        ]
+      },
+      {
+        "id": "person:peter-paul-rubens",
+        "label": "Peter Paul Rubens",
+        "aliases": [
+          "Rubens",
+          "pedro pablo rubens",
+          "Peter Paul Ruebens",
+          "Petri Paulo Rubbens",
+          "Pierre Rubens",
+          "Pieter Paul Rubbens",
+          "Pieter Paul Rubens"
+        ]
+      },
+      {
+        "id": "person:jan-van-eyck",
+        "label": "Jan van Eyck",
+        "aliases": [
+          "Van Eyck",
+          "A. V. Eyck",
+          "A. VAN EYCK",
+          "dit de Bruges Jean Van-Eyck",
+          "Eyck",
+          "Gio. Vannuch",
+          "I. V. Eyk",
+          "J. de Bruge",
+          "J. v. Eyck",
+          "J. V. Eycke",
+          "J. Van Eck",
+          "J. Van Eick",
+          "J. Van Eyck",
+          "J. Van Eyk",
+          "J. Vanheyck",
+          "J.V. Eyck"
+        ]
+      },
+      {
+        "id": "person:Q5547",
+        "label": "Antonio Canova",
+        "aliases": [
+          "Canova",
+          "Antoine Canova",
+          "anton canova",
+          "Antonio Kanova",
+          "canova antonio",
+          "M. Canova"
+        ]
+      },
+      {
+        "id": "person:phidias",
+        "label": "Phidias",
+        "aliases": [
+          "Pheidias",
+          "phidias of athens",
+          "Fidias",
+          "The Great Pheidias"
+        ]
+      },
+      {
+        "id": "person:hieronymus-bosch",
+        "label": "Hieronymus Bosch",
+        "aliases": [
+          "Bosch",
+          "Jheronimus Bosch",
+          "Jeroen Bosch",
+          "jerónimo bosco",
+          "El Bosco",
+          "Ambrosius Bosch",
+          "Hieronimus Bosch",
+          "Hieronimus de Bosch",
+          "Hieronymous Bosch",
+          "Hieronymus Bosch van Aiken",
+          "Hieronymus Bosco",
+          "Hieronymus van Aeken",
+          "Hieronymus van Aken",
+          "Hieronymus Van Aken",
+          "Hieronymus van Aken Bosch",
+          "Hieronymus van Bos"
+        ]
+      },
+      {
+        "id": "person:pieter-bruegel-the-elder",
+        "label": "Pieter Bruegel the Elder",
+        "aliases": [
+          "Pieter Bruegel",
+          "Pieter Brueghel",
+          "Bruegel",
+          "Brueghel",
+          "pieter bruegel el viejo",
+          "Pieter Brueghel the Elder",
+          "Old Breughel",
+          "Boeren Brueghel",
+          "Peasant Bruegel",
+          "Peasant Brueghel Bruegel",
+          "Peeter Brueghel the Elder",
+          "Peter Bruegel the Elder",
+          "Peter Brueghel",
+          "Peter Brueghel the Elder",
+          "Pierre Bruegel",
+          "Pieter Breughel the Elder",
+          "Pieter Bruegel I",
+          "Pieter Brueghel I",
+          "Pieter Brueghel Sr.",
+          "Pieter I Bruegel",
+          "Pieter I Brueghel"
+        ]
+      },
+      {
+        "id": "person:el-greco",
+        "label": "El Greco",
+        "aliases": [
+          "Doménikos Theotokópoulos",
+          "Domenikos Theotokopoulos",
+          "Domenico Greco",
+          "El Griego",
+          "Le Grec",
+          "Dom Thoepotuli",
+          "Domenico Greco Teotocopuli",
+          "Domenico Greco Teotocópuli",
+          "Domenico Tehocopopuli",
+          "Domenico Teoscopoli",
+          "Domenico Teotocopulo",
+          "Domenico Teotopopuli",
+          "Domenico Theocopoli",
+          "Domenico Theocopuli",
+          "Domenico Theocópuli",
+          "Domenico Theopoli",
+          "Domenico Theoscopoli"
+        ]
+      },
+      {
+        "id": "person:william-blake",
+        "label": "William Blake",
+        "aliases": [
+          "Blake",
+          "Uil'iam Bleik",
+          "W. Blake"
+        ]
+      },
+      {
+        "id": "person:jmw-turner",
+        "label": "J. M. W. Turner",
+        "aliases": [
+          "Turner",
+          "William Turner",
+          "Joseph Mallord William Turner",
+          "JMW Turner",
+          "James Mallord William Turner",
+          "Joseph Mallard William Turner",
+          "Joseph Mallord W. Turner"
+        ]
+      },
+      {
+        "id": "person:Q104884",
+        "label": "Caspar David Friedrich",
+        "aliases": [
+          "Friedrich Caspar David",
+          "Kaspar David Fridrikh",
+          "kaspar david friedrich"
+        ]
+      },
+      {
+        "id": "person:Q41554",
+        "label": "Nicolas Poussin",
+        "aliases": [
+          "Poussin",
+          "Le Poussin",
+          "Niccolo Pussino",
+          "Nicholas Poussin",
+          "Nicola Poussin",
+          "Nicolo Poussin"
+        ]
+      },
+      {
+        "id": "person:Q170373",
+        "label": "Christopher Wren",
+        "aliases": [
+          "Sir Christopher Wren",
+          "Christopher Michael Wren",
+          "Christopher, Sir Wren",
+          "Sir Christopher Michael Wren",
+          "Sir Wren",
+          "chris wren",
+          "christopher ren"
+        ]
+      },
+      {
+        "id": "person:Q150679",
+        "label": "Anthony van Dyck",
+        "aliases": [
+          "Ant. v. Dyk",
+          "Ant. van Dick",
+          "Ant. van Dyk",
+          "Ant. van Dyks",
+          "Ant. Vandeick",
+          "Ant. Vandeyck"
+        ]
+      },
+      {
+        "id": "person:Q171344",
+        "label": "William Hogarth",
+        "aliases": [
+          "Hogarth",
+          "Guglielmo Hogarth",
+          "Hogard",
+          "Hogardt",
+          "Hogart",
+          "hogarth sir w.",
+          "hogarth w.",
+          "Horarth"
+        ]
+      },
+      {
+        "id": "person:Q209615",
+        "label": "Francisco de Zurbarán",
+        "aliases": [
+          "F. Zurbaran",
+          "fran.^Tco^R zurbaran",
+          "francesco de zurbaran",
+          "francesco zurbaran"
+        ]
+      },
+      {
+        "id": "person:Q192062",
+        "label": "Bartolomé Esteban Murillo",
+        "aliases": [
+          "Murillo"
+        ]
+      },
+      {
+        "id": "person:Q148475",
+        "label": "Jean-Baptiste-Camille Corot",
+        "aliases": [
+          "Keluo",
+          "B. C. Corot",
+          "b. camille corot"
+        ]
+      },
+      {
+        "id": "person:Q159297",
+        "label": "John Constable",
+        "aliases": [
+          "Constable",
+          "Dzhon Konstabŭl",
+          "Dzhon Konsteblʹ",
+          "J. Constable",
+          "J. Constable R.A.",
+          "Jn. Constable"
+        ]
+      },
+      {
+        "id": "person:Q192720",
+        "label": "Thomas Gainsborough",
+        "aliases": [
+          "Gainsborough",
+          "&c. Gainsborough",
+          "Gainsboroagh",
+          "gainsborough t.",
+          "gainsborough thomas",
+          "Gainsborouh",
+          "tom gainsborough"
+        ]
+      },
+      {
+        "id": "person:Q48319",
+        "label": "Hans Holbein the Younger",
+        "aliases": [
+          "Ubeno",
+          "Holbein",
+          "Helbin",
+          "Hans Hohlbein",
+          "Hohlbein",
+          "Holbe",
+          "Albens",
+          "Holbeins",
+          "hans holbein der jüngere"
+        ]
+      },
+      {
+        "id": "person:Q182664",
+        "label": "Canaletto",
+        "aliases": [
+          "Giovanni Antonio Canal",
+          "A. C. Canaletto",
+          "a. canal",
+          "A. Canaletti"
+        ]
+      },
+      {
+        "id": "person:Q183221",
+        "label": "Antoine Watteau",
+        "aliases": [
+          "Jean-Antoine Watteau",
+          "Waltau",
+          "Watau",
+          "Wataux",
+          "Wateau",
+          "Wateaux",
+          "Watheau",
+          "Wattau"
+        ]
+      },
+      {
+        "id": "person:Q194402",
+        "label": "Joshua Reynolds",
+        "aliases": [
+          "Jos. Reynolds",
+          "Mr. Reynolds",
+          "Sir J R",
+          "Sir J Reynolds"
+        ]
+      },
+      {
+        "id": "person:Q213163",
+        "label": "Élisabeth Vigée Le Brun",
+        "aliases": [
+          "Élisabeth Louise Vigée Le Brun",
+          "Elisabeth Louise Vigée-Lebrun",
+          "Marie Brun",
+          "E. L. Vigée le Brun",
+          "e. vigee le brun",
+          "e. vigee-lebrun",
+          "el. luise le brun geb. vigee",
+          "Elisabeth Le Brun",
+          "madame le brun"
+        ]
+      },
+      {
+        "id": "person:Q297838",
+        "label": "Jusepe de Ribera",
+        "aliases": [
+          "Ribera",
+          "Lo Spagnoletto",
+          "Jose de Ribera",
+          "Joseph Ribera",
+          "Jusepe Ribera"
+        ]
+      },
+      {
+        "id": "person:Q167654",
+        "label": "Frans Hals",
+        "aliases": [
+          "Franciscus Hals",
+          "Franck Halls",
+          "François Haals",
+          "François Hall",
+          "f hals"
+        ]
+      },
+      {
+        "id": "person:Q186202",
+        "label": "Giovanni Battista Tiepolo",
+        "aliases": [
+          "Giovanni Tiepolo",
+          "Tipolo",
+          "C. B. Tiepolo",
+          "Diebolo",
+          "Diepolo",
+          "Dzhovanni Battista Tʹepolo",
+          "F. B. Tiepolo",
+          "giambattista tiepolo"
+        ]
+      },
+      {
+        "id": "person:Q151759",
+        "label": "Karl Friedrich Schinkel",
+        "aliases": [
+          "C. F. Schinkel",
+          "Carl Friedrich Schinkel",
+          "K. F. Schinkel",
+          "Karl Fr. Schinkel"
+        ]
+      },
+      {
+        "id": "person:Q123150",
+        "label": "Francesco Borromini",
+        "aliases": [
+          "Francesco Castello",
+          "Francesco Castelli",
+          "Fr. Borromini",
+          "Francesco Boromini",
+          "Francesco Boromino",
+          "Francesco Borromino"
+        ]
+      },
+      {
+        "id": "person:Q68631",
+        "label": "Rogier van der Weyden",
+        "aliases": [
+          "Van der Weyde",
+          "Rogier",
+          "Rogier de Le Pasture",
+          "Weyden",
+          "called Roger of Bruges Roger Vander Weyde",
+          "de Bruges, élève de Van Eyck Roger"
+        ]
+      },
+      {
+        "id": "person:Q180932",
+        "label": "François Boucher",
+        "aliases": [
+          "Le Boucher",
+          "Baucher",
+          "Bouchier",
+          "Boucher",
+          "Francis Boucher",
+          "Bouchet",
+          "f boucher"
+        ]
+      },
+      {
+        "id": "person:Q191748",
+        "label": "Lucas Cranach the Elder",
+        "aliases": [
+          "Cranaccio",
+          "Cranach d. Ä. Lucas",
+          "Cranach Luc.",
+          "cranach lucas d. alt.",
+          "cranach lucas der altere",
+          "Cranack",
+          "Cranak",
+          "Cronach",
+          "lucas cranach el viejo",
+          "lucas cranach l'ancien"
+        ]
+      },
+      {
+        "id": "person:Q127171",
+        "label": "Jean-Honoré Fragonard",
+        "aliases": [
+          "Fragonard",
+          "Frago",
+          "Fragoard",
+          "Fragona",
+          "Fragonard Père",
+          "Fragonart",
+          "Fragonnard",
+          "Frangnoard"
+        ]
+      },
+      {
+        "id": "person:Q216822",
+        "label": "Apelles",
+        "aliases": [
+          "Apelles of Ephesus",
+          "Apelles of Kolophon",
+          "Apelles of Kos"
+        ]
+      },
+      {
+        "id": "person:Q295929",
+        "label": "Inigo Jones",
+        "aliases": [
+          "Enego Jones",
+          "Henygo Jones",
+          "Inigo Iones",
+          "Innigo Jones"
+        ]
+      },
+      {
+        "id": "person:Q123098",
+        "label": "Angelica Kauffman",
+        "aliases": [
+          "Angelica Kauffmann",
+          "Angelica",
+          "Angelica Kaufmann",
+          "A. Kaufman",
+          "A. Haufman",
+          "A. Kauffmann"
+        ]
+      },
+      {
+        "id": "person:Q105290",
+        "label": "Praxiteles",
+        "aliases": [
+          "Prassitele",
+          "Prassiteles",
+          "Praxiteles II",
+          "Praxitelis",
+          "praxiteles of athens"
+        ]
+      },
+      {
+        "id": "person:Q4768",
+        "label": "Karl Bryullov",
+        "aliases": [
+          "Briullov",
+          "Carl Bruloff",
+          "Carl Pavlovitch Brulov",
+          "Carlo Brulleau",
+          "Carlo Brullo",
+          "Charles Bruleau",
+          "K. P. Bri︠u︡llov",
+          "K. P. Bryullov"
+        ]
+      },
+      {
+        "id": "person:Q214074",
+        "label": "Claude Lorrain",
+        "aliases": [
+          "Claude Gellée",
+          "Claude Lorraine",
+          "le lorrain"
+        ]
+      },
+      {
+        "id": "person:Q205863",
+        "label": "Jan Steen",
+        "aliases": [
+          "Stein",
+          "Steens",
+          "J. Steen",
+          "Jansteen",
+          "Steen",
+          "Jan Stein",
+          "Johann von Stein",
+          "Eleve de Adrien Van Ostade Van-Stem"
+        ]
+      },
+      {
+        "id": "person:Q203371",
+        "label": "Georges de La Tour",
+        "aliases": [
+          "La Tour",
+          "Latour",
+          "de la Tour",
+          "Dumesnil La Tour",
+          "g. de la tour",
+          "George see La Tour For de La Tour"
+        ]
+      },
+      {
+        "id": "person:Q271676",
+        "label": "Charles Le Brun",
+        "aliases": [
+          "Lebrun",
+          "Le Brun",
+          "M. Le Brun",
+          "C. Le Brun",
+          "C. Lebrun",
+          "Carlo le Brun"
+        ]
+      },
+      {
+        "id": "person:Q106851",
+        "label": "Hans Memling",
+        "aliases": [
+          "John of Bruges",
+          "Memling",
+          "Emelinck",
+          "Emmelinck",
+          "Emmelinkx",
+          "Hamelinck",
+          "Hammelmik",
+          "Hans Hemelinck"
+        ]
+      },
+      {
+        "id": "person:Q153746",
+        "label": "Albrecht Altdorfer",
+        "aliases": [
+          "Altdorfer, Albrecht",
+          "A. Altorfer",
+          "Albert Altdorffer",
+          "Albert Altorfer",
+          "Albr. Altorfer",
+          "Albrecht Alldorfer",
+          "Albrecht Altdorffer",
+          "Albrecht Altorffer"
+        ]
+      },
+      {
+        "id": "person:Q154338",
+        "label": "Matthias Grünewald",
+        "aliases": [
+          "der Maler Mathis",
+          "Gothardt Grunewald",
+          "Gri︠u︡nevalʹd",
+          "M. N. Grunewald",
+          "Martin Grunewald",
+          "Math. Grunwald",
+          "mathis gothart nithart"
+        ]
+      },
+      {
+        "id": "person:Q192211",
+        "label": "Myron",
+        "aliases": [
+          "Myron of Eleutherai",
+          "Myron of Eleutherae",
+          "miron",
+          "mirón de eléuteras",
+          "mirone",
+          "myron of athens"
+        ]
+      },
+      {
+        "id": "person:Q47812",
+        "label": "Bertel Thorvaldsen",
+        "aliases": [
+          "Thorwaldsen",
+          "Thorvaldsen",
+          "Bertel Thorwaldsen",
+          "(Karl Albert) Bertel Thorvaldsen",
+          "Albert Bertel Thorvaldsen",
+          "Albert Thorvaldsen",
+          "Alberto Thorvaldsen",
+          "Alberto Thorwaldsen"
+        ]
+      },
+      {
+        "id": "person:Q273849",
+        "label": "André Le Nôtre",
+        "aliases": []
+      },
+      {
+        "id": "person:Q313701",
+        "label": "François Mansart",
+        "aliases": [
+          "François Nicolas Mansart",
+          "Jacques François Mansart"
+        ]
+      },
+      {
+        "id": "person:Q223725",
+        "label": "Francesco Hayez",
+        "aliases": [
+          "Hayes",
+          "Ajez",
+          "francesco hayer",
+          "Francisco Hayez",
+          "Hayez",
+          "f hayez"
+        ]
+      },
+      {
+        "id": "person:Q192222",
+        "label": "Lysippos",
+        "aliases": [
+          "Lysippus",
+          "Lisippo",
+          "Lysipp",
+          "Lysippos of Sikyon"
+        ]
+      },
+      {
+        "id": "person:Q299687",
+        "label": "Francesco Bartolomeo Rastrelli",
+        "aliases": [
+          "Bartholomeo Francesco Rastrelli",
+          "Bartolomeo Francesco Rastrelli",
+          "Franchesko Bartolomeo Rastrelli",
+          "Varfolomeĭ Varfolomeevich Rastrelli",
+          "Varfolomeĭ Varfolomeevich, graf Rastrelli"
+        ]
+      },
+      {
+        "id": "person:Q193422",
+        "label": "Polykleitos",
+        "aliases": [
+          "Polycletus",
+          "Polyclitus",
+          "Polycleitus",
+          "Polyclitus the Elder",
+          "Polykleitos the Elder",
+          "Polyklet",
+          "Polykletos",
+          "policleto"
+        ]
+      },
+      {
+        "id": "person:Q207447",
+        "label": "Jean Siméon Chardin",
+        "aliases": [
+          "M. Chardin",
+          "N. Chardin",
+          "S. Chardin",
+          "Simeon Chardin",
+          "Simon Chardin",
+          "Simon Sharden"
+        ]
+      },
+      {
+        "id": "person:Q76718",
+        "label": "Anton Raphael Mengs",
+        "aliases": [
+          "Meng",
+          "Meins",
+          "Mengs",
+          "Raffaele Morghen",
+          "Menges",
+          "^Idit^R Le Chevalier Mengs Antoine Raphael",
+          "A. R. Mengs",
+          "A. Raphael Mengs"
+        ]
+      },
+      {
+        "id": "person:Q311398",
+        "label": "Jean Fouquet",
+        "aliases": [
+          "Jehan Fouquet",
+          "Jean-Pierre Fouquet",
+          "Jean Foucquet",
+          "Jehan Foucquet",
+          "Zhan Fuke"
+        ]
+      },
+      {
+        "id": "person:Q213612",
+        "label": "Jacob van Ruisdael",
+        "aliases": [
+          "Ruysdael",
+          "Jacob Salomonsz van Ruysdael",
+          "Ruisdael",
+          "Jacob van Ruysdael",
+          "Giacobbe van Ruysdaal",
+          "Giacomo Roiisdall",
+          "I. Ruysdael",
+          "Iac. Ruysdal"
+        ]
+      },
+      {
+        "id": "person:Q122328",
+        "label": "Carlo Maderno",
+        "aliases": []
+      },
+      {
+        "id": "person:Q122382",
+        "label": "Henry Fuseli",
+        "aliases": [
+          "Fuseli",
+          "Esq. Henry Fuseli",
+          "Esq.R.A. H. Fuseli",
+          "fuseli h.",
+          "Fuseli R.A.",
+          "Fusely",
+          "Fuzeli",
+          "Fuzelli"
+        ]
+      },
+      {
+        "id": "person:Q255828",
+        "label": "Pieter Brueghel the Younger",
+        "aliases": [
+          "Breugel",
+          "Breughel",
+          "Breughal",
+          "Breughell",
+          "Brughel",
+          "Brughell"
+        ]
+      },
+      {
+        "id": "person:Q164688",
+        "label": "Bernardo Bellotto",
+        "aliases": [
+          "Fabio Canal",
+          "Belota",
+          "antonio belotto",
+          "Art des Bellotto",
+          "b. b. canaletto",
+          "b. belloto",
+          "b. bellotto"
+        ]
+      },
+      {
+        "id": "person:Q312635",
+        "label": "Robert Adam",
+        "aliases": []
+      },
+      {
+        "id": "person:Q209050",
+        "label": "Jan Brueghel the Elder",
+        "aliases": [
+          "Jan, il vecchio Brucoli",
+          "Jan, Samtbreughel Breughel",
+          "Jan, the elder Breugel",
+          "Jan, the elder Breughel",
+          "Jan, the Elder Bruegel",
+          "Jan, the Elder Brueghel",
+          "Jan. Breughel",
+          "Jean Breugel"
+        ]
+      },
+      {
+        "id": "person:Q316307",
+        "label": "Giovanni Battista Piranesi",
+        "aliases": [
+          "Giovanni Battista",
+          "Dzhovanni Battista Piranezi",
+          "G. B. Piranesi",
+          "Gian Battista Piranesi",
+          "Giovan Battta Piranesi",
+          "Le Piranaise"
+        ]
+      },
+      {
+        "id": "person:Q359421",
+        "label": "Salvator Rosa",
+        "aliases": [
+          "Salvatore Rosa"
+        ]
+      },
+      {
+        "id": "person:Q214062",
+        "label": "Joseph Wright of Derby",
+        "aliases": [
+          "Wright",
+          "Thomas Wright",
+          "J. Wright",
+          "Joseph Wright",
+          "Wright of Derby",
+          "james, of Derby wright",
+          "Jos. Wright of derby",
+          "Joseph (Wright Of Derby) Wright"
+        ]
+      },
+      {
+        "id": "person:Q80442",
+        "label": "Robert Campin",
+        "aliases": [
+          "Campin"
+        ]
+      },
+      {
+        "id": "person:guglielmo-marconi",
+        "label": "Guglielmo Marconi",
+        "aliases": [
+          "Marconi",
+          "guillermo marconi",
+          "Guglielmo Giovanni Maria Marconi, 1st Marquis of Marconi",
+          "Guglielmo Marchese Marconi",
+          "Senatore Guglielmo Marconi"
+        ]
+      },
+      {
+        "id": "person:xh-michael-pupin",
+        "label": "Michael Pupin",
+        "aliases": [
+          "Mihajlo Pupin",
+          "Michael Idvorsky Pupin",
+          "Mihailo Pupin"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 27,
+      "start": "t_history",
+      "questions": [
+        {
+          "text": "Name a famous artist from Renaissance Italy.",
+          "short": "Renaissance Italy",
+          "seconds": 25,
+          "accept": [
+            "person:leonardo-da-vinci",
+            "person:michelangelo",
+            "person:raphael",
+            "person:sandro-botticelli",
+            "person:donatello",
+            "person:titian",
+            "person:Q47551",
+            "person:caravaggio",
+            "person:giotto",
+            "person:filippo-brunelleschi",
+            "person:gian-lorenzo-bernini",
+            "person:Q5811",
+            "person:Q5664",
+            "person:Q9440",
+            "person:Q9319",
+            "person:Q128027",
+            "person:Q182046",
+            "person:Q177692",
+            "person:Q7793",
+            "person:Q212657",
+            "person:Q191423",
+            "person:Q17169",
+            "person:Q290407",
+            "person:Q5681",
+            "person:Q5822",
+            "person:Q8459",
+            "person:Q183458",
+            "person:Q7751",
+            "person:Q190116",
+            "person:Q236038",
+            "person:Q5827",
+            "person:Q15792",
+            "person:Q7803",
+            "person:Q15790",
+            "person:Q5571",
+            "person:Q5594",
+            "person:Q192488",
+            "person:Q8457",
+            "person:Q109061",
+            "person:Q208125",
+            "person:Q205148",
+            "person:Q221043",
+            "person:Q207929",
+            "person:Q5581",
+            "person:Q7031",
+            "person:Q7824",
+            "person:Q9348",
+            "person:Q296265",
+            "person:Q211562",
+            "person:Q215305",
+            "person:Q5591",
+            "person:Q7780",
+            "person:Q280851",
+            "person:Q310973",
+            "person:Q311082",
+            "person:Q334262",
+            "person:Q333323",
+            "person:Q220136"
+          ],
+          "obvious": [
+            "person:leonardo-da-vinci"
+          ],
+          "top": [
+            "Leonardo da Vinci",
+            "Michelangelo",
+            "Raphael",
+            "Sandro Botticelli",
+            "Donatello",
+            "Titian",
+            "Titian",
+            "Caravaggio"
+          ],
+          "obviousName": "Leonardo da Vinci",
+          "says": {
+            "person:vincent-van-gogh": "Dutch, and 300 years too late.",
+            "person:rembrandt": "Dutch, not Italian.",
+            "person:johannes-vermeer": "Dutch, not Italian.",
+            "person:albrecht-durer": "German, not Italian.",
+            "person:pablo-picasso": "Spanish, and 400 years later.",
+            "person:salvador-dali": "Spanish, and 400 years later.",
+            "person:claude-monet": "French, and 400 years later.",
+            "person:galileo-galilei": "A scientist, not an artist.",
+            "person:niccolo-machiavelli": "A writer, not an artist.",
+            "person:dante": "A poet, not an artist.",
+            "person:lorenzo-de-medici": "He paid the artists. Name one of them."
+          },
+          "hint": "He painted the Mona Lisa."
+        },
+        {
+          "text": "Name a real pirate who sailed the Caribbean.",
+          "short": "The Caribbean",
+          "seconds": 25,
+          "accept": [
+            "person:Q213518",
+            "person:xh-william-kidd",
+            "person:Q215502",
+            "person:Q312905",
+            "person:xh-anne-bonny",
+            "person:Q234421",
+            "person:xh-bartholomew-roberts",
+            "person:xh-stede-bonnet",
+            "person:francis-drake",
+            "person:xh-samuel-bellamy",
+            "person:xh-charles-vane",
+            "person:xh-benjamin-hornigold",
+            "person:xh-edward-low",
+            "person:xh-jean-lafitte",
+            "person:xh-francois-lolonnais",
+            "person:xh-henry-every",
+            "person:xh-john-hawkins",
+            "person:xh-laurens-de-graaf",
+            "person:xh-piet-hein",
+            "person:xh-edward-england",
+            "person:xh-howell-davis",
+            "person:Q221125",
+            "person:walter-raleigh",
+            "person:xh-roche-brasiliano",
+            "person:xh-bartolomeu-portugues",
+            "person:xh-olivier-levasseur",
+            "person:xh-john-coxon",
+            "person:xh-jacquotte-delahaye",
+            "person:xh-black-caesar",
+            "person:xh-israel-hands",
+            "person:xh-christopher-condent",
+            "person:xh-george-lowther",
+            "person:xh-thomas-tew"
+          ],
+          "obvious": [
+            "person:Q213518"
+          ],
+          "top": [
+            "Blackbeard",
+            "William Kidd",
+            "Henry Morgan",
+            "John Rackham",
+            "Anne Bonny",
+            "Mary Read",
+            "Bartholomew Roberts",
+            "Stede Bonnet"
+          ],
+          "obviousName": "Blackbeard",
+          "says": {
+            "person:Q200582": "He raided the Mediterranean, not the Caribbean.",
+            "person:xh-oruc-reis": "He raided the Mediterranean, not the Caribbean.",
+            "person:xh-grace-omalley": "She raided around Ireland.",
+            "person:Q266715": "She ruled the South China Sea."
+          },
+          "hint": "He was named after his beard."
+        },
+        {
+          "text": "Pick a leader of the American civil rights movement.",
+          "short": "Civil rights",
+          "seconds": 25,
+          "accept": [
+            "person:martin-luther-king-jr",
+            "person:rosa-parks",
+            "person:malcolm-x",
+            "person:Q45380",
+            "person:xh-medgar-evers",
+            "person:xh-ralph-abernathy",
+            "person:xh-fannie-lou-hamer",
+            "person:xh-bayard-rustin",
+            "person:Q310586",
+            "person:xh-thurgood-marshall",
+            "person:xh-a-philip-randolph",
+            "person:xh-ella-baker",
+            "person:xh-stokely-carmichael",
+            "person:Q230969",
+            "person:Q158060",
+            "person:frederick-douglass",
+            "person:harriet-tubman",
+            "person:Q319871",
+            "person:Q289428",
+            "person:sojourner-truth",
+            "person:Q272504",
+            "person:Q160456",
+            "person:Q273210",
+            "person:Q239657",
+            "person:Q214959",
+            "person:jackie-robinson",
+            "person:Q213500",
+            "person:xh-james-farmer",
+            "person:xh-andrew-young",
+            "person:xh-dorothy-height",
+            "person:xh-claudette-colvin",
+            "person:xh-diane-nash",
+            "person:xh-julian-bond",
+            "person:xh-roy-wilkins",
+            "person:xh-whitney-young",
+            "person:xh-huey-newton",
+            "person:xh-bobby-seale",
+            "person:xh-fred-shuttlesworth",
+            "person:xh-hosea-williams",
+            "person:xh-joseph-lowery",
+            "person:xh-ct-vivian",
+            "person:xh-james-meredith",
+            "person:xh-daisy-bates",
+            "person:xh-mary-mcleod-bethune",
+            "person:xh-septima-clark",
+            "person:xh-constance-baker-motley",
+            "person:xh-elijah-muhammad",
+            "person:xh-james-bevel",
+            "person:xh-bob-moses-activist",
+            "person:xh-jo-ann-robinson",
+            "person:xh-ed-nixon",
+            "person:xh-myrlie-evers",
+            "person:xh-betty-shabazz",
+            "person:xh-wyatt-tee-walker",
+            "person:xh-h-rap-brown",
+            "person:xh-amelia-boynton",
+            "person:xh-viola-liuzzo"
+          ],
+          "obvious": [
+            "person:martin-luther-king-jr",
+            "person:rosa-parks"
+          ],
+          "top": [
+            "Martin Luther King Jr.",
+            "Rosa Parks",
+            "Malcolm X",
+            "John Lewis",
+            "Medgar Evers",
+            "Ralph Abernathy",
+            "Fannie Lou Hamer",
+            "Bayard Rustin"
+          ],
+          "obviousName": "Martin Luther King Jr.",
+          "says": {
+            "person:abraham-lincoln": "He ended slavery, a century before the movement.",
+            "person:martin-luther": "That's the German monk of the 1500s. Type the whole name."
+          },
+          "hint": "\"I have a dream.\""
+        },
+        {
+          "text": "Who made the first light bulbs that lit up homes?",
+          "short": "Bulbs in homes",
+          "seconds": 25,
+          "accept": [
+            "person:thomas-edison",
+            "person:xh-joseph-swan",
+            "person:xh-lewis-latimer",
+            "person:xh-hiram-maxim"
+          ],
+          "obvious": [
+            "person:thomas-edison"
+          ],
+          "top": [
+            "Thomas Edison",
+            "Joseph Swan",
+            "Lewis Latimer",
+            "Hiram Maxim"
+          ],
+          "obviousName": "Thomas Edison",
+          "says": {
+            "person:nikola-tesla": "His lamp came in the 1890s, after homes were lit.",
+            "person:benjamin-franklin": "His kite came a century before any bulb.",
+            "person:alexander-graham-bell": "He made the telephone.",
+            "person:Q131761": "His arc lamp was far too bright for a home.",
+            "person:alessandro-volta": "He made the battery."
+          }
+        },
+        {
+          "text": "Whose art can you see in the Louvre?",
+          "short": "The Louvre",
+          "seconds": 25,
+          "accept": [
+            "person:leonardo-da-vinci",
+            "person:michelangelo",
+            "person:raphael",
+            "person:donatello",
+            "person:rembrandt",
+            "person:johannes-vermeer",
+            "person:caravaggio",
+            "person:titian",
+            "person:Q47551",
+            "person:sandro-botticelli",
+            "person:Q33477",
+            "person:Q83155",
+            "person:Q23380",
+            "person:Q184212",
+            "person:albrecht-durer",
+            "person:diego-velazquez",
+            "person:francisco-goya",
+            "person:peter-paul-rubens",
+            "person:jan-van-eyck",
+            "person:Q5547",
+            "person:phidias",
+            "person:giotto",
+            "person:filippo-brunelleschi",
+            "person:hieronymus-bosch",
+            "person:pieter-bruegel-the-elder",
+            "person:el-greco",
+            "person:gian-lorenzo-bernini",
+            "person:william-blake",
+            "person:jmw-turner",
+            "person:Q104884",
+            "person:Q41554",
+            "person:Q182046",
+            "person:Q128027",
+            "person:Q170373",
+            "person:Q9319",
+            "person:Q150679",
+            "person:Q171344",
+            "person:Q209615",
+            "person:Q192062",
+            "person:Q5811",
+            "person:Q9440",
+            "person:Q177692",
+            "person:Q5664",
+            "person:Q148475",
+            "person:Q7793",
+            "person:Q212657",
+            "person:Q191423",
+            "person:Q17169",
+            "person:Q159297",
+            "person:Q192720",
+            "person:Q48319",
+            "person:Q182664",
+            "person:Q5681",
+            "person:Q183221",
+            "person:Q194402",
+            "person:Q213163",
+            "person:Q297838",
+            "person:Q167654",
+            "person:Q5822",
+            "person:Q8459",
+            "person:Q186202",
+            "person:Q151759",
+            "person:Q183458",
+            "person:Q7751",
+            "person:Q190116",
+            "person:Q123150",
+            "person:Q236038",
+            "person:Q5827",
+            "person:Q15792",
+            "person:Q7803",
+            "person:Q15790",
+            "person:Q68631",
+            "person:Q180932",
+            "person:Q191748",
+            "person:Q5571",
+            "person:Q5594",
+            "person:Q127171",
+            "person:Q192488",
+            "person:Q8457",
+            "person:Q216822",
+            "person:Q295929",
+            "person:Q109061",
+            "person:Q123098",
+            "person:Q105290",
+            "person:Q4768",
+            "person:Q214074",
+            "person:Q205863",
+            "person:Q203371",
+            "person:Q208125",
+            "person:Q271676",
+            "person:Q106851",
+            "person:Q205148",
+            "person:Q153746",
+            "person:Q154338",
+            "person:Q192211",
+            "person:Q221043",
+            "person:Q47812",
+            "person:Q273849",
+            "person:Q313701",
+            "person:Q223725",
+            "person:Q207929",
+            "person:Q192222",
+            "person:Q299687",
+            "person:Q193422",
+            "person:Q207447",
+            "person:Q5581",
+            "person:Q7031",
+            "person:Q7824",
+            "person:Q76718",
+            "person:Q290407",
+            "person:Q311398",
+            "person:Q9348",
+            "person:Q296265",
+            "person:Q211562",
+            "person:Q213612",
+            "person:Q122328",
+            "person:Q215305",
+            "person:Q5591",
+            "person:Q7780",
+            "person:Q122382",
+            "person:Q255828",
+            "person:Q164688",
+            "person:Q312635",
+            "person:Q333323",
+            "person:Q334262",
+            "person:Q209050",
+            "person:Q220136",
+            "person:Q316307",
+            "person:Q359421",
+            "person:Q310973",
+            "person:Q214062",
+            "person:Q280851",
+            "person:Q80442",
+            "person:Q311082"
+          ],
+          "obvious": [
+            "person:leonardo-da-vinci"
+          ],
+          "top": [
+            "Leonardo da Vinci",
+            "Michelangelo",
+            "Raphael",
+            "Donatello",
+            "Rembrandt",
+            "Johannes Vermeer",
+            "Caravaggio",
+            "Titian"
+          ],
+          "obviousName": "Leonardo da Vinci",
+          "says": {
+            "person:vincent-van-gogh": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:claude-monet": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:pierre-auguste-renoir": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:edgar-degas": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:paul-cezanne": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:edouard-manet": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:paul-gauguin": "His paintings are across the river, at the Musée d'Orsay.",
+            "person:pablo-picasso": "Paris has a whole museum of his. It isn't the Louvre.",
+            "person:salvador-dali": "Not in the Louvre.",
+            "person:frida-kahlo": "Her painting in Paris hangs at the Pompidou, not the Louvre.",
+            "person:napoleon": "He's in the paintings. He didn't paint them."
+          }
+        },
+        {
+          "text": "Which pirate died fighting the Royal Navy?",
+          "short": "Killed by the Navy",
+          "seconds": 25,
+          "accept": [
+            "person:Q213518",
+            "person:xh-bartholomew-roberts"
+          ],
+          "obvious": [
+            "person:Q213518"
+          ],
+          "top": [
+            "Blackbeard",
+            "Bartholomew Roberts"
+          ],
+          "obviousName": "Blackbeard",
+          "says": {
+            "person:xh-william-kidd": "He was hanged in London.",
+            "person:Q312905": "He was hanged in Jamaica.",
+            "person:Q215502": "He died rich, in his bed in Jamaica.",
+            "person:xh-anne-bonny": "Nobody knows how she died.",
+            "person:Q234421": "She died of a fever in a Jamaican jail.",
+            "person:xh-stede-bonnet": "He was hanged in Charleston.",
+            "person:xh-charles-vane": "He was hanged in Jamaica.",
+            "person:xh-samuel-bellamy": "He drowned when his ship sank in a storm.",
+            "person:francis-drake": "He died of a fever at sea.",
+            "person:xh-oruc-reis": "He died fighting the Spanish.",
+            "person:Q200582": "He died in his bed in Istanbul."
+          }
+        },
+        {
+          "text": "Think of an inventor who had a feud with Nikola Tesla.",
+          "short": "Tesla's feud",
+          "seconds": 25,
+          "accept": [
+            "person:thomas-edison",
+            "person:guglielmo-marconi",
+            "person:xh-michael-pupin"
+          ],
+          "obvious": [
+            "person:thomas-edison"
+          ],
+          "top": [
+            "Thomas Edison",
+            "Guglielmo Marconi",
+            "Michael Pupin"
+          ],
+          "obviousName": "Thomas Edison",
+          "says": {
+            "person:albert-einstein": "Tesla mocked his theories, but they never feuded.",
+            "person:Q262367": "He was on Tesla's side.",
+            "person:Q54168": "He funded Tesla, then stopped. No feud.",
+            "person:alexander-graham-bell": "No feud with Tesla there."
+          }
+        }
+      ],
+      "route": [
+        "person:raphael",
+        "person:xh-william-kidd",
+        "person:rosa-parks",
+        "person:thomas-edison",
+        "person:leonardo-da-vinci",
+        "person:Q213518",
+        "person:guglielmo-marconi"
+      ],
+      "routeNames": [
+        "Raphael",
+        "William Kidd",
+        "Rosa Parks",
+        "Thomas Edison",
+        "Leonardo da Vinci",
+        "Blackbeard",
+        "Guglielmo Marconi"
+      ]
+    }
+  }
+}

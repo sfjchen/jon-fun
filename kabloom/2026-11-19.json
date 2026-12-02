@@ -1,0 +1,661 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 25,
+  "sourceDate": "2026-11-19",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Science",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Which metal is spinach famous for?",
+        "accepted": [
+          "element:xe-iron",
+          "element:xe-magnesium",
+          "element:xe-calcium",
+          "element:xe-potassium",
+          "element:xe-manganese"
+        ],
+        "publisherQuestion": {
+          "text": "Which metal is spinach famous for?",
+          "short": "Spinach",
+          "seconds": 25,
+          "accept": [
+            "element:xe-iron",
+            "element:xe-magnesium",
+            "element:xe-calcium",
+            "element:xe-potassium",
+            "element:xe-manganese"
+          ],
+          "obvious": [
+            "element:xe-iron"
+          ],
+          "top": [
+            "Iron",
+            "Magnesium",
+            "Calcium",
+            "Potassium",
+            "Manganese"
+          ],
+          "obviousName": "Iron",
+          "was": [
+            "element:xe-silver",
+            "element:xe-gold",
+            "element:xe-mercury",
+            "element:xe-platinum",
+            "element:xe-tin",
+            "element:xe-lead",
+            "element:xe-copper",
+            "element:xe-cobalt",
+            "element:xe-zinc",
+            "element:xe-gallium",
+            "element:xe-osmium"
+          ],
+          "hint": "It's the metal that rusts."
+        }
+      },
+      {
+        "prompt": "Think of a mineral in an electrolyte drink.",
+        "accepted": [
+          "element:xe-sodium",
+          "element:xe-potassium",
+          "element:xe-magnesium",
+          "element:xe-calcium",
+          "element:xe-chlorine",
+          "element:xe-phosphorus",
+          "element:xe-zinc"
+        ],
+        "publisherQuestion": {
+          "text": "Think of a mineral in an electrolyte drink.",
+          "short": "In an electrolyte drink",
+          "seconds": 25,
+          "accept": [
+            "element:xe-sodium",
+            "element:xe-potassium",
+            "element:xe-magnesium",
+            "element:xe-calcium",
+            "element:xe-chlorine",
+            "element:xe-phosphorus",
+            "element:xe-zinc"
+          ],
+          "obvious": [
+            "element:xe-sodium"
+          ],
+          "top": [
+            "Sodium",
+            "Potassium",
+            "Magnesium",
+            "Calcium",
+            "Chlorine",
+            "Phosphorus",
+            "Zinc"
+          ],
+          "obviousName": "Sodium",
+          "hint": "It's why sweat tastes salty."
+        }
+      },
+      {
+        "prompt": "Pick a gas that makes balloons float or signs glow.",
+        "accepted": [
+          "element:xe-helium",
+          "element:xe-neon",
+          "element:xe-hydrogen",
+          "element:xe-argon",
+          "element:xe-krypton",
+          "element:xe-xenon"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a gas that makes balloons float or signs glow.",
+          "short": "Balloons and signs",
+          "seconds": 25,
+          "accept": [
+            "element:xe-helium",
+            "element:xe-neon",
+            "element:xe-hydrogen",
+            "element:xe-argon",
+            "element:xe-krypton",
+            "element:xe-xenon"
+          ],
+          "obvious": [
+            "element:xe-helium",
+            "element:xe-neon"
+          ],
+          "top": [
+            "Helium",
+            "Neon",
+            "Hydrogen",
+            "Argon",
+            "Krypton",
+            "Xenon"
+          ],
+          "obviousName": "Helium",
+          "hint": "Breathe it in and your voice goes squeaky."
+        }
+      },
+      {
+        "prompt": "What liquid metal is in a thermometer?",
+        "accepted": [
+          "element:xe-mercury",
+          "element:xe-gallium",
+          "element:xe-indium",
+          "element:xe-tin"
+        ],
+        "publisherQuestion": {
+          "text": "What liquid metal is in a thermometer?",
+          "short": "In a thermometer",
+          "seconds": 25,
+          "accept": [
+            "element:xe-mercury",
+            "element:xe-gallium",
+            "element:xe-indium",
+            "element:xe-tin"
+          ],
+          "obvious": [
+            "element:xe-mercury"
+          ],
+          "top": [
+            "Mercury",
+            "Gallium",
+            "Indium",
+            "Tin"
+          ],
+          "obviousName": "Mercury"
+        }
+      },
+      {
+        "prompt": "What element is table salt made of?",
+        "accepted": [
+          "element:xe-sodium",
+          "element:xe-chlorine",
+          "element:xe-iodine",
+          "element:xe-potassium"
+        ],
+        "publisherQuestion": {
+          "text": "What element is table salt made of?",
+          "short": "Table salt",
+          "seconds": 25,
+          "accept": [
+            "element:xe-sodium",
+            "element:xe-chlorine",
+            "element:xe-iodine",
+            "element:xe-potassium"
+          ],
+          "obvious": [
+            "element:xe-sodium"
+          ],
+          "top": [
+            "Sodium",
+            "Chlorine",
+            "Iodine",
+            "Potassium"
+          ],
+          "obviousName": "Sodium"
+        }
+      },
+      {
+        "prompt": "Which metal does a magnet pick up?",
+        "accepted": [
+          "element:xe-iron",
+          "element:xe-nickel",
+          "element:xe-cobalt",
+          "element:xe-gadolinium"
+        ],
+        "publisherQuestion": {
+          "text": "Which metal does a magnet pick up?",
+          "short": "Sticks to a magnet",
+          "seconds": 25,
+          "accept": [
+            "element:xe-iron",
+            "element:xe-nickel",
+            "element:xe-cobalt",
+            "element:xe-gadolinium"
+          ],
+          "obvious": [
+            "element:xe-iron"
+          ],
+          "top": [
+            "Iron",
+            "Nickel",
+            "Cobalt",
+            "Gadolinium"
+          ],
+          "obviousName": "Iron"
+        }
+      },
+      {
+        "prompt": "Which element is a liquid at room temperature?",
+        "accepted": [
+          "element:xe-mercury",
+          "element:xe-bromine"
+        ],
+        "publisherQuestion": {
+          "text": "Which element is a liquid at room temperature?",
+          "short": "Liquid at room temperature",
+          "seconds": 25,
+          "accept": [
+            "element:xe-mercury",
+            "element:xe-bromine"
+          ],
+          "obvious": [
+            "element:xe-mercury"
+          ],
+          "top": [
+            "Mercury",
+            "Bromine"
+          ],
+          "obviousName": "Mercury",
+          "says": {
+            "element:xe-gallium": "Gallium melts at 30 °C. Just too warm for room temperature.",
+            "element:xe-cesium": "Cesium melts at 28 °C. Just too warm for room temperature.",
+            "element:xe-rubidium": "Rubidium melts at 39 °C. Too warm for room temperature.",
+            "element:xe-francium": "Francium is so rare nobody has ever seen it melt."
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "element:xe-iron",
+        "label": "Iron (element)",
+        "aliases": [
+          "Fe",
+          "Hierro",
+          "Ferro",
+          "Fer",
+          "Eisen",
+          "IJzer",
+          "Iorn"
+        ]
+      },
+      {
+        "id": "element:xe-magnesium",
+        "label": "Magnesium (element)",
+        "aliases": [
+          "Magnesum",
+          "magnesio"
+        ]
+      },
+      {
+        "id": "element:xe-calcium",
+        "label": "Calcium (element)",
+        "aliases": [
+          "Calcum",
+          "Calsium",
+          "Calcio",
+          "Cálcio",
+          "Kalzium",
+          "calciu"
+        ]
+      },
+      {
+        "id": "element:xe-potassium",
+        "label": "Potassium (element)",
+        "aliases": [
+          "Potasium",
+          "potasio",
+          "potássio",
+          "kalium"
+        ]
+      },
+      {
+        "id": "element:xe-manganese",
+        "label": "Manganese (element)",
+        "aliases": [
+          "Manganeese"
+        ]
+      },
+      {
+        "id": "element:xe-sodium",
+        "label": "Sodium (element)",
+        "aliases": [
+          "sodio",
+          "natrium",
+          "soduim"
+        ]
+      },
+      {
+        "id": "element:xe-chlorine",
+        "label": "Chlorine (element)",
+        "aliases": [
+          "Clorine",
+          "Chlorin",
+          "Chlorene",
+          "Cloro",
+          "Chlore",
+          "Chlor",
+          "Chloor"
+        ]
+      },
+      {
+        "id": "element:xe-phosphorus",
+        "label": "Phosphorus (element)",
+        "aliases": [
+          "Phosphorous",
+          "Phosporus",
+          "Fosforo",
+          "Fósforo",
+          "Fosfor",
+          "Phosphore",
+          "Phosphor"
+        ]
+      },
+      {
+        "id": "element:xe-zinc",
+        "label": "Zinc (element)",
+        "aliases": [
+          "Zink",
+          "Zn",
+          "Zinco",
+          "Zync",
+          "Cinc"
+        ]
+      },
+      {
+        "id": "element:xe-helium",
+        "label": "Helium (element)",
+        "aliases": [
+          "Helio",
+          "Hélio",
+          "Elio",
+          "Hellium",
+          "Heluim",
+          "Heliun"
+        ]
+      },
+      {
+        "id": "element:xe-neon",
+        "label": "Neon (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-hydrogen",
+        "label": "Hydrogen (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-argon",
+        "label": "Argon (element)",
+        "aliases": [
+          "Argonio",
+          "Argônio",
+          "Argonn"
+        ]
+      },
+      {
+        "id": "element:xe-krypton",
+        "label": "Krypton (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-xenon",
+        "label": "Xenon (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-mercury",
+        "label": "Mercury (element)",
+        "aliases": [
+          "mercurio",
+          "mercure",
+          "quecksilber",
+          "kwik",
+          "azogue"
+        ]
+      },
+      {
+        "id": "element:xe-gallium",
+        "label": "Gallium (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-indium",
+        "label": "Indium (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-tin",
+        "label": "Tin (element)",
+        "aliases": [
+          "Sn",
+          "Estaño",
+          "Estano",
+          "Stagno",
+          "Estanho",
+          "Étain",
+          "Etain",
+          "Zinn",
+          "Tinn"
+        ]
+      },
+      {
+        "id": "element:xe-iodine",
+        "label": "Iodine (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-nickel",
+        "label": "Nickel (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-cobalt",
+        "label": "Cobalt (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-gadolinium",
+        "label": "Gadolinium (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-bromine",
+        "label": "Bromine (element)",
+        "aliases": []
+      }
+    ],
+    "publisherDay": {
+      "n": 25,
+      "start": "t_science",
+      "questions": [
+        {
+          "text": "Which metal is spinach famous for?",
+          "short": "Spinach",
+          "seconds": 25,
+          "accept": [
+            "element:xe-iron",
+            "element:xe-magnesium",
+            "element:xe-calcium",
+            "element:xe-potassium",
+            "element:xe-manganese"
+          ],
+          "obvious": [
+            "element:xe-iron"
+          ],
+          "top": [
+            "Iron",
+            "Magnesium",
+            "Calcium",
+            "Potassium",
+            "Manganese"
+          ],
+          "obviousName": "Iron",
+          "was": [
+            "element:xe-silver",
+            "element:xe-gold",
+            "element:xe-mercury",
+            "element:xe-platinum",
+            "element:xe-tin",
+            "element:xe-lead",
+            "element:xe-copper",
+            "element:xe-cobalt",
+            "element:xe-zinc",
+            "element:xe-gallium",
+            "element:xe-osmium"
+          ],
+          "hint": "It's the metal that rusts."
+        },
+        {
+          "text": "Think of a mineral in an electrolyte drink.",
+          "short": "In an electrolyte drink",
+          "seconds": 25,
+          "accept": [
+            "element:xe-sodium",
+            "element:xe-potassium",
+            "element:xe-magnesium",
+            "element:xe-calcium",
+            "element:xe-chlorine",
+            "element:xe-phosphorus",
+            "element:xe-zinc"
+          ],
+          "obvious": [
+            "element:xe-sodium"
+          ],
+          "top": [
+            "Sodium",
+            "Potassium",
+            "Magnesium",
+            "Calcium",
+            "Chlorine",
+            "Phosphorus",
+            "Zinc"
+          ],
+          "obviousName": "Sodium",
+          "hint": "It's why sweat tastes salty."
+        },
+        {
+          "text": "Pick a gas that makes balloons float or signs glow.",
+          "short": "Balloons and signs",
+          "seconds": 25,
+          "accept": [
+            "element:xe-helium",
+            "element:xe-neon",
+            "element:xe-hydrogen",
+            "element:xe-argon",
+            "element:xe-krypton",
+            "element:xe-xenon"
+          ],
+          "obvious": [
+            "element:xe-helium",
+            "element:xe-neon"
+          ],
+          "top": [
+            "Helium",
+            "Neon",
+            "Hydrogen",
+            "Argon",
+            "Krypton",
+            "Xenon"
+          ],
+          "obviousName": "Helium",
+          "hint": "Breathe it in and your voice goes squeaky."
+        },
+        {
+          "text": "What liquid metal is in a thermometer?",
+          "short": "In a thermometer",
+          "seconds": 25,
+          "accept": [
+            "element:xe-mercury",
+            "element:xe-gallium",
+            "element:xe-indium",
+            "element:xe-tin"
+          ],
+          "obvious": [
+            "element:xe-mercury"
+          ],
+          "top": [
+            "Mercury",
+            "Gallium",
+            "Indium",
+            "Tin"
+          ],
+          "obviousName": "Mercury"
+        },
+        {
+          "text": "What element is table salt made of?",
+          "short": "Table salt",
+          "seconds": 25,
+          "accept": [
+            "element:xe-sodium",
+            "element:xe-chlorine",
+            "element:xe-iodine",
+            "element:xe-potassium"
+          ],
+          "obvious": [
+            "element:xe-sodium"
+          ],
+          "top": [
+            "Sodium",
+            "Chlorine",
+            "Iodine",
+            "Potassium"
+          ],
+          "obviousName": "Sodium"
+        },
+        {
+          "text": "Which metal does a magnet pick up?",
+          "short": "Sticks to a magnet",
+          "seconds": 25,
+          "accept": [
+            "element:xe-iron",
+            "element:xe-nickel",
+            "element:xe-cobalt",
+            "element:xe-gadolinium"
+          ],
+          "obvious": [
+            "element:xe-iron"
+          ],
+          "top": [
+            "Iron",
+            "Nickel",
+            "Cobalt",
+            "Gadolinium"
+          ],
+          "obviousName": "Iron"
+        },
+        {
+          "text": "Which element is a liquid at room temperature?",
+          "short": "Liquid at room temperature",
+          "seconds": 25,
+          "accept": [
+            "element:xe-mercury",
+            "element:xe-bromine"
+          ],
+          "obvious": [
+            "element:xe-mercury"
+          ],
+          "top": [
+            "Mercury",
+            "Bromine"
+          ],
+          "obviousName": "Mercury",
+          "says": {
+            "element:xe-gallium": "Gallium melts at 30 °C. Just too warm for room temperature.",
+            "element:xe-cesium": "Cesium melts at 28 °C. Just too warm for room temperature.",
+            "element:xe-rubidium": "Rubidium melts at 39 °C. Too warm for room temperature.",
+            "element:xe-francium": "Francium is so rare nobody has ever seen it melt."
+          }
+        }
+      ],
+      "route": [
+        "element:xe-calcium",
+        "element:xe-potassium",
+        "element:xe-neon",
+        "element:xe-mercury",
+        "element:xe-sodium",
+        "element:xe-iron",
+        "element:xe-bromine"
+      ],
+      "routeNames": [
+        "Calcium",
+        "Potassium",
+        "Neon",
+        "Mercury",
+        "Sodium",
+        "Iron",
+        "Bromine"
+      ]
+    }
+  }
+}

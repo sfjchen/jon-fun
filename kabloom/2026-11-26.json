@@ -1,0 +1,566 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 32,
+  "sourceDate": "2026-11-26",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Science",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "What is an Olympic gold medal made of?",
+        "accepted": [
+          "element:xe-gold",
+          "element:xe-silver",
+          "element:xe-iron"
+        ],
+        "publisherQuestion": {
+          "text": "What is an Olympic gold medal made of?",
+          "short": "An Olympic gold medal",
+          "seconds": 25,
+          "accept": [
+            "element:xe-gold",
+            "element:xe-silver",
+            "element:xe-iron"
+          ],
+          "obvious": [
+            "element:xe-gold"
+          ],
+          "top": [
+            "Gold",
+            "Silver",
+            "Iron"
+          ],
+          "obviousName": "Gold",
+          "says": {
+            "element:xe-copper": "Copper is for third place."
+          }
+        }
+      },
+      {
+        "prompt": "What gas is in a scuba diver's tank?",
+        "accepted": [
+          "element:xe-oxygen",
+          "element:xe-nitrogen",
+          "element:xe-helium",
+          "element:xe-argon"
+        ],
+        "publisherQuestion": {
+          "text": "What gas is in a scuba diver's tank?",
+          "short": "A scuba tank",
+          "seconds": 25,
+          "accept": [
+            "element:xe-oxygen",
+            "element:xe-nitrogen",
+            "element:xe-helium",
+            "element:xe-argon"
+          ],
+          "obvious": [
+            "element:xe-oxygen"
+          ],
+          "top": [
+            "Oxygen",
+            "Nitrogen",
+            "Helium",
+            "Argon"
+          ],
+          "obviousName": "Oxygen"
+        }
+      },
+      {
+        "prompt": "Pick the metal soda cans are made from.",
+        "accepted": [
+          "element:xe-aluminum",
+          "element:xe-tin"
+        ],
+        "publisherQuestion": {
+          "text": "Pick the metal soda cans are made from.",
+          "short": "Soda cans",
+          "seconds": 25,
+          "accept": [
+            "element:xe-aluminum",
+            "element:xe-tin"
+          ],
+          "obvious": [
+            "element:xe-aluminum",
+            "element:xe-tin"
+          ],
+          "top": [
+            "Aluminum",
+            "Tin"
+          ],
+          "obviousName": "Aluminum"
+        }
+      },
+      {
+        "prompt": "What is the Statue of Liberty built from?",
+        "accepted": [
+          "element:xe-copper",
+          "element:xe-iron"
+        ],
+        "publisherQuestion": {
+          "text": "What is the Statue of Liberty built from?",
+          "short": "The Statue of Liberty",
+          "seconds": 25,
+          "accept": [
+            "element:xe-copper",
+            "element:xe-iron"
+          ],
+          "obvious": [
+            "element:xe-copper"
+          ],
+          "top": [
+            "Copper",
+            "Iron"
+          ],
+          "obviousName": "Copper",
+          "says": {
+            "element:xe-gold": "Only the torch's flame is covered in gold."
+          }
+        }
+      },
+      {
+        "prompt": "What metal is the soccer World Cup trophy made of?",
+        "accepted": [
+          "element:xe-gold",
+          "element:xe-silver",
+          "element:xe-copper"
+        ],
+        "publisherQuestion": {
+          "text": "What metal is the soccer World Cup trophy made of?",
+          "short": "The World Cup trophy",
+          "seconds": 25,
+          "accept": [
+            "element:xe-gold",
+            "element:xe-silver",
+            "element:xe-copper"
+          ],
+          "obvious": [
+            "element:xe-gold"
+          ],
+          "top": [
+            "Gold",
+            "Silver",
+            "Copper"
+          ],
+          "obviousName": "Gold"
+        }
+      },
+      {
+        "prompt": "Which gas makes a fire burn brighter?",
+        "accepted": [
+          "element:xe-oxygen",
+          "element:xe-fluorine",
+          "element:xe-chlorine"
+        ],
+        "publisherQuestion": {
+          "text": "Which gas makes a fire burn brighter?",
+          "short": "A fire burning brighter",
+          "seconds": 25,
+          "accept": [
+            "element:xe-oxygen",
+            "element:xe-fluorine",
+            "element:xe-chlorine"
+          ],
+          "obvious": [
+            "element:xe-oxygen"
+          ],
+          "top": [
+            "Oxygen",
+            "Fluorine",
+            "Chlorine"
+          ],
+          "obviousName": "Oxygen",
+          "says": {
+            "element:xe-nitrogen": "Nitrogen does nothing for a fire.",
+            "element:xe-carbon": "Carbon is the fuel, not the gas that feeds the flame.",
+            "element:xe-hydrogen": "Hydrogen burns itself, but it doesn't feed the fire.",
+            "element:xe-helium": "Helium would put it out, if anything.",
+            "element:xe-argon": "Argon doesn't feed a flame. It smothers it.",
+            "element:xe-neon": "Neon doesn't feed a flame."
+          }
+        }
+      },
+      {
+        "prompt": "What's inside a U.S. penny?",
+        "accepted": [
+          "element:xe-copper",
+          "element:xe-zinc"
+        ],
+        "publisherQuestion": {
+          "text": "What's inside a U.S. penny?",
+          "short": "A U.S. penny",
+          "seconds": 25,
+          "accept": [
+            "element:xe-copper",
+            "element:xe-zinc"
+          ],
+          "obvious": [
+            "element:xe-copper"
+          ],
+          "top": [
+            "Copper",
+            "Zinc"
+          ],
+          "obviousName": "Copper",
+          "says": {
+            "element:xe-tin": "Old pennies had a little. Not the ones you find today.",
+            "element:xe-nickel": "That's the nickel coin, not the penny.",
+            "element:xe-iron": "Only the wartime pennies of 1943. Not today's.",
+            "element:xe-silver": "Pennies never had silver."
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "element:xe-gold",
+        "label": "Gold (element)",
+        "aliases": [
+          "Au",
+          "Oro",
+          "Ouro",
+          "Goud",
+          "Glod"
+        ]
+      },
+      {
+        "id": "element:xe-silver",
+        "label": "Silver (element)",
+        "aliases": [
+          "Ag",
+          "Plata",
+          "Prata",
+          "Argento",
+          "Argent",
+          "Silber",
+          "Zilver",
+          "Silvr"
+        ]
+      },
+      {
+        "id": "element:xe-iron",
+        "label": "Iron (element)",
+        "aliases": [
+          "Fe",
+          "Hierro",
+          "Ferro",
+          "Fer",
+          "Eisen",
+          "IJzer",
+          "Iorn"
+        ]
+      },
+      {
+        "id": "element:xe-oxygen",
+        "label": "Oxygen (element)",
+        "aliases": [
+          "O2",
+          "Oxigeno",
+          "Oxígeno",
+          "Ossigeno",
+          "Oxigênio",
+          "Oxigenio",
+          "Oxygène",
+          "Sauerstoff",
+          "Zuurstof",
+          "Oxigen",
+          "Oxygin"
+        ]
+      },
+      {
+        "id": "element:xe-nitrogen",
+        "label": "Nitrogen (element)",
+        "aliases": [
+          "N2",
+          "Nitrogeno",
+          "Nitrógeno",
+          "Azoto",
+          "Nitrogênio",
+          "Nitrogenio",
+          "Azote",
+          "Stickstoff",
+          "Stikstof",
+          "Nitrogin",
+          "Nitrogan"
+        ]
+      },
+      {
+        "id": "element:xe-helium",
+        "label": "Helium (element)",
+        "aliases": [
+          "Helio",
+          "Hélio",
+          "Elio",
+          "Hellium",
+          "Heluim",
+          "Heliun"
+        ]
+      },
+      {
+        "id": "element:xe-argon",
+        "label": "Argon (element)",
+        "aliases": [
+          "Argonio",
+          "Argônio",
+          "Argonn"
+        ]
+      },
+      {
+        "id": "element:xe-aluminum",
+        "label": "Aluminum (element)",
+        "aliases": [
+          "Aluminium",
+          "Aluminio",
+          "Alumínio",
+          "Alluminio",
+          "Alu",
+          "Alumium",
+          "Alumimum"
+        ]
+      },
+      {
+        "id": "element:xe-tin",
+        "label": "Tin (element)",
+        "aliases": [
+          "Sn",
+          "Estaño",
+          "Estano",
+          "Stagno",
+          "Estanho",
+          "Étain",
+          "Etain",
+          "Zinn",
+          "Tinn"
+        ]
+      },
+      {
+        "id": "element:xe-copper",
+        "label": "Copper (element)",
+        "aliases": [
+          "Cu",
+          "Cobre",
+          "Rame",
+          "Cuivre",
+          "Kupfer",
+          "Koper",
+          "Coper",
+          "Coppor",
+          "Copar"
+        ]
+      },
+      {
+        "id": "element:xe-fluorine",
+        "label": "Fluorine (element)",
+        "aliases": [
+          "Flourine",
+          "Florine",
+          "Fluorin",
+          "Fluor",
+          "Flúor",
+          "Fluoro"
+        ]
+      },
+      {
+        "id": "element:xe-chlorine",
+        "label": "Chlorine (element)",
+        "aliases": [
+          "Clorine",
+          "Chlorin",
+          "Chlorene",
+          "Cloro",
+          "Chlore",
+          "Chlor",
+          "Chloor"
+        ]
+      },
+      {
+        "id": "element:xe-zinc",
+        "label": "Zinc (element)",
+        "aliases": [
+          "Zink",
+          "Zn",
+          "Zinco",
+          "Zync",
+          "Cinc"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 32,
+      "start": "t_science",
+      "questions": [
+        {
+          "text": "What is an Olympic gold medal made of?",
+          "short": "An Olympic gold medal",
+          "seconds": 25,
+          "accept": [
+            "element:xe-gold",
+            "element:xe-silver",
+            "element:xe-iron"
+          ],
+          "obvious": [
+            "element:xe-gold"
+          ],
+          "top": [
+            "Gold",
+            "Silver",
+            "Iron"
+          ],
+          "obviousName": "Gold",
+          "says": {
+            "element:xe-copper": "Copper is for third place."
+          }
+        },
+        {
+          "text": "What gas is in a scuba diver's tank?",
+          "short": "A scuba tank",
+          "seconds": 25,
+          "accept": [
+            "element:xe-oxygen",
+            "element:xe-nitrogen",
+            "element:xe-helium",
+            "element:xe-argon"
+          ],
+          "obvious": [
+            "element:xe-oxygen"
+          ],
+          "top": [
+            "Oxygen",
+            "Nitrogen",
+            "Helium",
+            "Argon"
+          ],
+          "obviousName": "Oxygen"
+        },
+        {
+          "text": "Pick the metal soda cans are made from.",
+          "short": "Soda cans",
+          "seconds": 25,
+          "accept": [
+            "element:xe-aluminum",
+            "element:xe-tin"
+          ],
+          "obvious": [
+            "element:xe-aluminum",
+            "element:xe-tin"
+          ],
+          "top": [
+            "Aluminum",
+            "Tin"
+          ],
+          "obviousName": "Aluminum"
+        },
+        {
+          "text": "What is the Statue of Liberty built from?",
+          "short": "The Statue of Liberty",
+          "seconds": 25,
+          "accept": [
+            "element:xe-copper",
+            "element:xe-iron"
+          ],
+          "obvious": [
+            "element:xe-copper"
+          ],
+          "top": [
+            "Copper",
+            "Iron"
+          ],
+          "obviousName": "Copper",
+          "says": {
+            "element:xe-gold": "Only the torch's flame is covered in gold."
+          }
+        },
+        {
+          "text": "What metal is the soccer World Cup trophy made of?",
+          "short": "The World Cup trophy",
+          "seconds": 25,
+          "accept": [
+            "element:xe-gold",
+            "element:xe-silver",
+            "element:xe-copper"
+          ],
+          "obvious": [
+            "element:xe-gold"
+          ],
+          "top": [
+            "Gold",
+            "Silver",
+            "Copper"
+          ],
+          "obviousName": "Gold"
+        },
+        {
+          "text": "Which gas makes a fire burn brighter?",
+          "short": "A fire burning brighter",
+          "seconds": 25,
+          "accept": [
+            "element:xe-oxygen",
+            "element:xe-fluorine",
+            "element:xe-chlorine"
+          ],
+          "obvious": [
+            "element:xe-oxygen"
+          ],
+          "top": [
+            "Oxygen",
+            "Fluorine",
+            "Chlorine"
+          ],
+          "obviousName": "Oxygen",
+          "says": {
+            "element:xe-nitrogen": "Nitrogen does nothing for a fire.",
+            "element:xe-carbon": "Carbon is the fuel, not the gas that feeds the flame.",
+            "element:xe-hydrogen": "Hydrogen burns itself, but it doesn't feed the fire.",
+            "element:xe-helium": "Helium would put it out, if anything.",
+            "element:xe-argon": "Argon doesn't feed a flame. It smothers it.",
+            "element:xe-neon": "Neon doesn't feed a flame."
+          }
+        },
+        {
+          "text": "What's inside a U.S. penny?",
+          "short": "A U.S. penny",
+          "seconds": 25,
+          "accept": [
+            "element:xe-copper",
+            "element:xe-zinc"
+          ],
+          "obvious": [
+            "element:xe-copper"
+          ],
+          "top": [
+            "Copper",
+            "Zinc"
+          ],
+          "obviousName": "Copper",
+          "says": {
+            "element:xe-tin": "Old pennies had a little. Not the ones you find today.",
+            "element:xe-nickel": "That's the nickel coin, not the penny.",
+            "element:xe-iron": "Only the wartime pennies of 1943. Not today's.",
+            "element:xe-silver": "Pennies never had silver."
+          }
+        }
+      ],
+      "route": [
+        "element:xe-silver",
+        "element:xe-nitrogen",
+        "element:xe-aluminum",
+        "element:xe-iron",
+        "element:xe-gold",
+        "element:xe-oxygen",
+        "element:xe-copper"
+      ],
+      "routeNames": [
+        "Silver",
+        "Nitrogen",
+        "Aluminum",
+        "Iron",
+        "Gold",
+        "Oxygen",
+        "Copper"
+      ]
+    }
+  }
+}

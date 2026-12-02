@@ -1,0 +1,823 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 18,
+  "sourceDate": "2026-11-12",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "History",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name one of the first five presidents of the United States.",
+        "accepted": [
+          "person:george-washington",
+          "person:john-adams",
+          "person:thomas-jefferson",
+          "person:Q11813",
+          "person:Q11815"
+        ],
+        "publisherQuestion": {
+          "text": "Name one of the first five presidents of the United States.",
+          "short": "One of the first five presidents",
+          "seconds": 25,
+          "accept": [
+            "person:george-washington",
+            "person:john-adams",
+            "person:thomas-jefferson",
+            "person:Q11813",
+            "person:Q11815"
+          ],
+          "obvious": [
+            "person:george-washington"
+          ],
+          "top": [
+            "George Washington",
+            "John Adams",
+            "Thomas Jefferson",
+            "James Madison",
+            "James Monroe"
+          ],
+          "obviousName": "George Washington"
+        }
+      },
+      {
+        "prompt": "Name a US president who had a beard.",
+        "accepted": [
+          "person:abraham-lincoln",
+          "person:ulysses-s-grant",
+          "person:Q35686",
+          "person:Q34597",
+          "person:Q35678"
+        ],
+        "publisherQuestion": {
+          "text": "Name a US president who had a beard.",
+          "short": "A president with a beard",
+          "seconds": 25,
+          "accept": [
+            "person:abraham-lincoln",
+            "person:ulysses-s-grant",
+            "person:Q35686",
+            "person:Q34597",
+            "person:Q35678"
+          ],
+          "obvious": [
+            "person:abraham-lincoln"
+          ],
+          "top": [
+            "Abraham Lincoln",
+            "Ulysses S. Grant",
+            "Rutherford B. Hayes",
+            "James A. Garfield",
+            "Benjamin Harrison"
+          ],
+          "obviousName": "Abraham Lincoln"
+        }
+      },
+      {
+        "prompt": "Pick a person whose face is on US paper money.",
+        "accepted": [
+          "person:george-washington",
+          "person:abraham-lincoln",
+          "person:benjamin-franklin",
+          "person:alexander-hamilton",
+          "person:andrew-jackson",
+          "person:thomas-jefferson",
+          "person:ulysses-s-grant",
+          "person:Q35041",
+          "person:Q35171",
+          "person:Q11813",
+          "person:Q34296"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a person whose face is on US paper money.",
+          "short": "On US paper money",
+          "seconds": 25,
+          "accept": [
+            "person:george-washington",
+            "person:abraham-lincoln",
+            "person:benjamin-franklin",
+            "person:alexander-hamilton",
+            "person:andrew-jackson",
+            "person:thomas-jefferson",
+            "person:ulysses-s-grant",
+            "person:Q35041",
+            "person:Q35171",
+            "person:Q11813",
+            "person:Q34296"
+          ],
+          "obvious": [
+            "person:george-washington",
+            "person:abraham-lincoln",
+            "person:benjamin-franklin"
+          ],
+          "top": [
+            "George Washington",
+            "Abraham Lincoln",
+            "Benjamin Franklin",
+            "Alexander Hamilton",
+            "Andrew Jackson",
+            "Thomas Jefferson",
+            "Ulysses S. Grant",
+            "William McKinley"
+          ],
+          "obviousName": "George Washington"
+        }
+      },
+      {
+        "prompt": "Name a Founding Father of the United States.",
+        "accepted": [
+          "person:george-washington",
+          "person:benjamin-franklin",
+          "person:thomas-jefferson",
+          "person:alexander-hamilton",
+          "person:john-adams",
+          "person:Q11813",
+          "person:Q272774",
+          "person:Q212963",
+          "person:Q310847",
+          "person:thomas-paine",
+          "person:Q311885",
+          "person:Q11815",
+          "person:Q310829",
+          "person:Q219797",
+          "person:Q179090"
+        ],
+        "publisherQuestion": {
+          "text": "Name a Founding Father of the United States.",
+          "short": "A Founding Father",
+          "seconds": 25,
+          "accept": [
+            "person:george-washington",
+            "person:benjamin-franklin",
+            "person:thomas-jefferson",
+            "person:alexander-hamilton",
+            "person:john-adams",
+            "person:Q11813",
+            "person:Q272774",
+            "person:Q212963",
+            "person:Q310847",
+            "person:thomas-paine",
+            "person:Q311885",
+            "person:Q11815",
+            "person:Q310829",
+            "person:Q219797",
+            "person:Q179090"
+          ],
+          "obvious": [
+            "person:george-washington",
+            "person:benjamin-franklin",
+            "person:thomas-jefferson",
+            "person:alexander-hamilton"
+          ],
+          "top": [
+            "George Washington",
+            "Benjamin Franklin",
+            "Thomas Jefferson",
+            "Alexander Hamilton",
+            "John Adams",
+            "James Madison",
+            "John Hancock",
+            "Samuel Adams"
+          ],
+          "obviousName": "George Washington"
+        }
+      },
+      {
+        "prompt": "Who went from army general to president of the United States?",
+        "accepted": [
+          "person:george-washington",
+          "person:ulysses-s-grant",
+          "person:dwight-d-eisenhower",
+          "person:andrew-jackson",
+          "person:Q11896",
+          "person:Q11869",
+          "person:Q12312",
+          "person:Q8612",
+          "person:Q35686",
+          "person:Q34597",
+          "person:Q35498",
+          "person:Q35678"
+        ],
+        "publisherQuestion": {
+          "text": "Who went from army general to president of the United States?",
+          "short": "A general who became president",
+          "seconds": 25,
+          "accept": [
+            "person:george-washington",
+            "person:ulysses-s-grant",
+            "person:dwight-d-eisenhower",
+            "person:andrew-jackson",
+            "person:Q11896",
+            "person:Q11869",
+            "person:Q12312",
+            "person:Q8612",
+            "person:Q35686",
+            "person:Q34597",
+            "person:Q35498",
+            "person:Q35678"
+          ],
+          "obvious": [
+            "person:george-washington"
+          ],
+          "top": [
+            "George Washington",
+            "Ulysses S. Grant",
+            "Dwight D. Eisenhower",
+            "Andrew Jackson",
+            "Zachary Taylor",
+            "William Henry Harrison",
+            "Franklin Pierce",
+            "Andrew Johnson"
+          ],
+          "obviousName": "George Washington"
+        }
+      },
+      {
+        "prompt": "Which US president was assassinated in the 1800s?",
+        "accepted": [
+          "person:abraham-lincoln",
+          "person:Q34597"
+        ],
+        "publisherQuestion": {
+          "text": "Which US president was assassinated in the 1800s?",
+          "short": "Assassinated in the 1800s",
+          "seconds": 25,
+          "accept": [
+            "person:abraham-lincoln",
+            "person:Q34597"
+          ],
+          "obvious": [
+            "person:abraham-lincoln"
+          ],
+          "top": [
+            "Abraham Lincoln",
+            "James A. Garfield"
+          ],
+          "obviousName": "Abraham Lincoln"
+        }
+      },
+      {
+        "prompt": "Which president is on both Mount Rushmore and US paper money?",
+        "accepted": [
+          "person:george-washington",
+          "person:abraham-lincoln",
+          "person:thomas-jefferson"
+        ],
+        "publisherQuestion": {
+          "text": "Which president is on both Mount Rushmore and US paper money?",
+          "short": "On Mount Rushmore and on money",
+          "seconds": 25,
+          "accept": [
+            "person:george-washington",
+            "person:abraham-lincoln",
+            "person:thomas-jefferson"
+          ],
+          "obvious": [
+            "person:george-washington",
+            "person:abraham-lincoln",
+            "person:thomas-jefferson"
+          ],
+          "top": [
+            "George Washington",
+            "Abraham Lincoln",
+            "Thomas Jefferson"
+          ],
+          "obviousName": "George Washington"
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "person:george-washington",
+        "label": "George Washington",
+        "aliases": [
+          "President Washington",
+          "General Washington",
+          "Father of His Country",
+          "g washington",
+          "washinton",
+          "American Cincinnatus",
+          "American Fabius",
+          "Father of the United States"
+        ]
+      },
+      {
+        "id": "person:john-adams",
+        "label": "John Adams",
+        "aliases": [
+          "President John Adams",
+          "J. Adams"
+        ]
+      },
+      {
+        "id": "person:thomas-jefferson",
+        "label": "Thomas Jefferson",
+        "aliases": [
+          "Jefferson",
+          "President Jefferson",
+          "Thomas Jefferson of Virginia",
+          "T. Jefferson"
+        ]
+      },
+      {
+        "id": "person:Q11813",
+        "label": "James Madison",
+        "aliases": [
+          "President James Madison",
+          "President Madison",
+          "Jemmy Madison",
+          "james madison jr"
+        ]
+      },
+      {
+        "id": "person:Q11815",
+        "label": "James Monroe",
+        "aliases": [
+          "J. Monroe",
+          "President Monroe",
+          "monro"
+        ]
+      },
+      {
+        "id": "person:abraham-lincoln",
+        "label": "Abraham Lincoln",
+        "aliases": [
+          "Lincoln",
+          "Abe Lincoln",
+          "Honest Abe",
+          "President Lincoln",
+          "abe",
+          "A. Lincoln",
+          "Uncle Abe",
+          "Linkon",
+          "Abraham Linkin",
+          "Abraham Linkon",
+          "Abraham Lincon",
+          "Lincon"
+        ]
+      },
+      {
+        "id": "person:ulysses-s-grant",
+        "label": "Ulysses S. Grant",
+        "aliases": [
+          "Ulysses Grant",
+          "U. S. Grant",
+          "General Grant",
+          "President Grant",
+          "Ulysses Simpson Grant",
+          "Hiram Ulysses Grant",
+          "U.S. Grant",
+          "Ulysses Hiram Grant"
+        ]
+      },
+      {
+        "id": "person:Q35686",
+        "label": "Rutherford B. Hayes",
+        "aliases": [
+          "Rutherford Birchard Hayes",
+          "President Hayes",
+          "R. B. Hayes",
+          "Rutherford Hayes"
+        ]
+      },
+      {
+        "id": "person:Q34597",
+        "label": "James A. Garfield",
+        "aliases": [
+          "J. Garfield",
+          "President Garfield",
+          "J. A. Garfield",
+          "James Abram Garfield",
+          "James Garfield",
+          "garfeild"
+        ]
+      },
+      {
+        "id": "person:Q35678",
+        "label": "Benjamin Harrison",
+        "aliases": [
+          "B. Harrison",
+          "Ben Harrison",
+          "president benjamin harrison"
+        ]
+      },
+      {
+        "id": "person:benjamin-franklin",
+        "label": "Benjamin Franklin",
+        "aliases": [
+          "Ben Franklin",
+          "Poor Richard",
+          "The First American"
+        ]
+      },
+      {
+        "id": "person:alexander-hamilton",
+        "label": "Alexander Hamilton",
+        "aliases": [
+          "Hamilton",
+          "alex hamilton",
+          "a hamilton",
+          "hamliton",
+          "Publius",
+          "A. Ham",
+          "Alexander Hamilton, US Treasury secretary"
+        ]
+      },
+      {
+        "id": "person:andrew-jackson",
+        "label": "Andrew Jackson",
+        "aliases": [
+          "Old Hickory",
+          "President Jackson",
+          "andy jackson",
+          "A. Jackson"
+        ]
+      },
+      {
+        "id": "person:Q35041",
+        "label": "William McKinley",
+        "aliases": [
+          "President McKinley",
+          "President William McKinley",
+          "W. McKinley",
+          "W. McKinley, Jr.",
+          "William M'Kinley",
+          "William McKinley, Jr.",
+          "Mc Kinley",
+          "mckinly"
+        ]
+      },
+      {
+        "id": "person:Q35171",
+        "label": "Grover Cleveland",
+        "aliases": [
+          "Grover Cleveland Jr.",
+          "President Cleveland",
+          "S. Grover Cleveland",
+          "Stephen G. Cleveland",
+          "Stephen Grover Cleveland",
+          "Stephen Grover Cleveland Jr."
+        ]
+      },
+      {
+        "id": "person:Q34296",
+        "label": "Woodrow Wilson",
+        "aliases": [
+          "T. Wilson",
+          "President Wilson",
+          "Thomas Woodrow Wilson",
+          "T. W. Wilson",
+          "T. Woodrow Wilson",
+          "Thomas W. Wilson"
+        ]
+      },
+      {
+        "id": "person:Q272774",
+        "label": "John Hancock",
+        "aliases": [
+          "John Hancock III"
+        ]
+      },
+      {
+        "id": "person:Q212963",
+        "label": "Samuel Adams",
+        "aliases": [
+          "Sam Adams",
+          "s adams"
+        ]
+      },
+      {
+        "id": "person:Q310847",
+        "label": "John Jay",
+        "aliases": [
+          "John Jay (1745-1829)",
+          "john jay founding father",
+          "chief justice john jay"
+        ]
+      },
+      {
+        "id": "person:thomas-paine",
+        "label": "Thomas Paine",
+        "aliases": [
+          "Tom Paine",
+          "Paine",
+          "t paine",
+          "Republicus"
+        ]
+      },
+      {
+        "id": "person:Q311885",
+        "label": "Patrick Henry",
+        "aliases": [
+          "Patrick Henry Jr",
+          "pat henry"
+        ]
+      },
+      {
+        "id": "person:Q310829",
+        "label": "John Marshall",
+        "aliases": [
+          "chief justice marshall",
+          "chief justice john marshall",
+          "john marshall supreme court"
+        ]
+      },
+      {
+        "id": "person:Q219797",
+        "label": "Elbridge Gerry",
+        "aliases": [
+          "Elbridge Thomas Gerry"
+        ]
+      },
+      {
+        "id": "person:Q179090",
+        "label": "Aaron Burr",
+        "aliases": [
+          "Aaron Burr, Jr.",
+          "Vice-President Aaron Burr"
+        ]
+      },
+      {
+        "id": "person:dwight-d-eisenhower",
+        "label": "Dwight D. Eisenhower",
+        "aliases": [
+          "Eisenhower",
+          "Ike",
+          "Dwight Eisenhower",
+          "General Eisenhower",
+          "dwight eisenhaur",
+          "President Eisenhower",
+          "D. Eisenhower",
+          "Dwight David \"Ike\" Eisenhower",
+          "Ike Eisenhower"
+        ]
+      },
+      {
+        "id": "person:Q11896",
+        "label": "Zachary Taylor",
+        "aliases": [
+          "President Taylor",
+          "Old Rough and Ready",
+          "POTUS 12",
+          "President Zachary Taylor",
+          "Z. Taylor",
+          "General Taylor",
+          "zach taylor"
+        ]
+      },
+      {
+        "id": "person:Q11869",
+        "label": "William Henry Harrison",
+        "aliases": [
+          "Old Tippecanoe",
+          "W. H. Harrison",
+          "William H. Harrison"
+        ]
+      },
+      {
+        "id": "person:Q12312",
+        "label": "Franklin Pierce",
+        "aliases": [
+          "F. Pierce",
+          "President Pierce"
+        ]
+      },
+      {
+        "id": "person:Q8612",
+        "label": "Andrew Johnson",
+        "aliases": [
+          "President Andrew Johnson",
+          "a johnson"
+        ]
+      },
+      {
+        "id": "person:Q35498",
+        "label": "Chester A. Arthur",
+        "aliases": [
+          "Chester Arthur",
+          "C. A. Arthur",
+          "C. Arthur",
+          "President Arthur",
+          "chester alan arthur"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 18,
+      "v": 2,
+      "start": "t_history",
+      "questions": [
+        {
+          "text": "Name one of the first five presidents of the United States.",
+          "short": "One of the first five presidents",
+          "seconds": 25,
+          "accept": [
+            "person:george-washington",
+            "person:john-adams",
+            "person:thomas-jefferson",
+            "person:Q11813",
+            "person:Q11815"
+          ],
+          "obvious": [
+            "person:george-washington"
+          ],
+          "top": [
+            "George Washington",
+            "John Adams",
+            "Thomas Jefferson",
+            "James Madison",
+            "James Monroe"
+          ],
+          "obviousName": "George Washington"
+        },
+        {
+          "text": "Name a US president who had a beard.",
+          "short": "A president with a beard",
+          "seconds": 25,
+          "accept": [
+            "person:abraham-lincoln",
+            "person:ulysses-s-grant",
+            "person:Q35686",
+            "person:Q34597",
+            "person:Q35678"
+          ],
+          "obvious": [
+            "person:abraham-lincoln"
+          ],
+          "top": [
+            "Abraham Lincoln",
+            "Ulysses S. Grant",
+            "Rutherford B. Hayes",
+            "James A. Garfield",
+            "Benjamin Harrison"
+          ],
+          "obviousName": "Abraham Lincoln"
+        },
+        {
+          "text": "Pick a person whose face is on US paper money.",
+          "short": "On US paper money",
+          "seconds": 25,
+          "accept": [
+            "person:george-washington",
+            "person:abraham-lincoln",
+            "person:benjamin-franklin",
+            "person:alexander-hamilton",
+            "person:andrew-jackson",
+            "person:thomas-jefferson",
+            "person:ulysses-s-grant",
+            "person:Q35041",
+            "person:Q35171",
+            "person:Q11813",
+            "person:Q34296"
+          ],
+          "obvious": [
+            "person:george-washington",
+            "person:abraham-lincoln",
+            "person:benjamin-franklin"
+          ],
+          "top": [
+            "George Washington",
+            "Abraham Lincoln",
+            "Benjamin Franklin",
+            "Alexander Hamilton",
+            "Andrew Jackson",
+            "Thomas Jefferson",
+            "Ulysses S. Grant",
+            "William McKinley"
+          ],
+          "obviousName": "George Washington"
+        },
+        {
+          "text": "Name a Founding Father of the United States.",
+          "short": "A Founding Father",
+          "seconds": 25,
+          "accept": [
+            "person:george-washington",
+            "person:benjamin-franklin",
+            "person:thomas-jefferson",
+            "person:alexander-hamilton",
+            "person:john-adams",
+            "person:Q11813",
+            "person:Q272774",
+            "person:Q212963",
+            "person:Q310847",
+            "person:thomas-paine",
+            "person:Q311885",
+            "person:Q11815",
+            "person:Q310829",
+            "person:Q219797",
+            "person:Q179090"
+          ],
+          "obvious": [
+            "person:george-washington",
+            "person:benjamin-franklin",
+            "person:thomas-jefferson",
+            "person:alexander-hamilton"
+          ],
+          "top": [
+            "George Washington",
+            "Benjamin Franklin",
+            "Thomas Jefferson",
+            "Alexander Hamilton",
+            "John Adams",
+            "James Madison",
+            "John Hancock",
+            "Samuel Adams"
+          ],
+          "obviousName": "George Washington"
+        },
+        {
+          "text": "Who went from army general to president of the United States?",
+          "short": "A general who became president",
+          "seconds": 25,
+          "accept": [
+            "person:george-washington",
+            "person:ulysses-s-grant",
+            "person:dwight-d-eisenhower",
+            "person:andrew-jackson",
+            "person:Q11896",
+            "person:Q11869",
+            "person:Q12312",
+            "person:Q8612",
+            "person:Q35686",
+            "person:Q34597",
+            "person:Q35498",
+            "person:Q35678"
+          ],
+          "obvious": [
+            "person:george-washington"
+          ],
+          "top": [
+            "George Washington",
+            "Ulysses S. Grant",
+            "Dwight D. Eisenhower",
+            "Andrew Jackson",
+            "Zachary Taylor",
+            "William Henry Harrison",
+            "Franklin Pierce",
+            "Andrew Johnson"
+          ],
+          "obviousName": "George Washington"
+        },
+        {
+          "text": "Which US president was assassinated in the 1800s?",
+          "short": "Assassinated in the 1800s",
+          "seconds": 25,
+          "accept": [
+            "person:abraham-lincoln",
+            "person:Q34597"
+          ],
+          "obvious": [
+            "person:abraham-lincoln"
+          ],
+          "top": [
+            "Abraham Lincoln",
+            "James A. Garfield"
+          ],
+          "obviousName": "Abraham Lincoln"
+        },
+        {
+          "text": "Which president is on both Mount Rushmore and US paper money?",
+          "short": "On Mount Rushmore and on money",
+          "seconds": 25,
+          "accept": [
+            "person:george-washington",
+            "person:abraham-lincoln",
+            "person:thomas-jefferson"
+          ],
+          "obvious": [
+            "person:george-washington",
+            "person:abraham-lincoln",
+            "person:thomas-jefferson"
+          ],
+          "top": [
+            "George Washington",
+            "Abraham Lincoln",
+            "Thomas Jefferson"
+          ],
+          "obviousName": "George Washington"
+        }
+      ],
+      "route": [
+        "person:Q11815",
+        "person:Q35686",
+        "person:alexander-hamilton",
+        "person:Q272774",
+        "person:dwight-d-eisenhower",
+        "person:Q34597",
+        "person:thomas-jefferson"
+      ],
+      "routeNames": [
+        "James Monroe",
+        "Rutherford B. Hayes",
+        "Alexander Hamilton",
+        "John Hancock",
+        "Dwight D. Eisenhower",
+        "James A. Garfield",
+        "Thomas Jefferson"
+      ]
+    }
+  }
+}

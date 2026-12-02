@@ -1,0 +1,1360 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 31,
+  "sourceDate": "2026-11-25",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Nature",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name an animal with tusks.",
+        "accepted": [
+          "animal:=elephant",
+          "animal:xa-walrus",
+          "animal:xa-narwhal",
+          "animal:xa-warthog",
+          "animal:xa-pig",
+          "animal:xa-hippopotamus",
+          "animal:xa-woolly-mammoth",
+          "animal:xa-babirusa",
+          "animal:xa-peccary",
+          "animal:xa-dugong",
+          "animal:xa-musk-deer",
+          "animal:xa-water-deer",
+          "animal:xa-sabre-toothed-cat",
+          "animal:xa-mastodon"
+        ],
+        "publisherQuestion": {
+          "text": "Name an animal with tusks.",
+          "short": "Tusks",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-elephant",
+            "animal:xa-african-elephant",
+            "animal:xa-asian-elephant",
+            "animal:xa-walrus",
+            "animal:xa-narwhal",
+            "animal:xa-warthog",
+            "animal:xa-pig",
+            "animal:xa-hippopotamus",
+            "animal:xa-woolly-mammoth",
+            "animal:xa-babirusa",
+            "animal:xa-peccary",
+            "animal:xa-dugong",
+            "animal:xa-musk-deer",
+            "animal:xa-water-deer",
+            "animal:xa-sabre-toothed-cat",
+            "animal:xa-mastodon"
+          ],
+          "obvious": [
+            "animal:xa-elephant"
+          ],
+          "top": [
+            "Elephant",
+            "African elephant",
+            "Asian elephant",
+            "Walrus",
+            "Narwhal",
+            "Warthog",
+            "Pig",
+            "Hippopotamus"
+          ],
+          "obviousName": "Elephant",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-rhinoceros": "That's a horn, not a tusk.",
+            "animal:xa-deer": "Antlers, not tusks. Only two little deer have tusks.",
+            "animal:xa-moose": "Antlers, not tusks.",
+            "animal:xa-bull": "Horns, not tusks.",
+            "animal:xa-shark": "Lots of teeth. No tusks."
+          },
+          "hint": "It has a trunk."
+        }
+      },
+      {
+        "prompt": "Name a sea animal that can change its color.",
+        "accepted": [
+          "animal:xa-octopus",
+          "animal:xa-cuttlefish",
+          "animal:xa-squid",
+          "animal:xa-mimic-octopus",
+          "animal:xa-flounder",
+          "animal:xa-plaice",
+          "animal:xa-halibut",
+          "animal:xa-sole",
+          "animal:xa-seahorse",
+          "animal:xa-grouper",
+          "animal:xa-hogfish",
+          "animal:xa-wrasse",
+          "animal:xa-parrotfish",
+          "animal:xa-crab",
+          "animal:xa-shrimp"
+        ],
+        "publisherQuestion": {
+          "text": "Name a sea animal that can change its color.",
+          "short": "Changes its color",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-octopus",
+            "animal:xa-cuttlefish",
+            "animal:xa-squid",
+            "animal:xa-mimic-octopus",
+            "animal:xa-flounder",
+            "animal:xa-plaice",
+            "animal:xa-halibut",
+            "animal:xa-sole",
+            "animal:xa-seahorse",
+            "animal:xa-grouper",
+            "animal:xa-hogfish",
+            "animal:xa-wrasse",
+            "animal:xa-parrotfish",
+            "animal:xa-crab",
+            "animal:xa-shrimp"
+          ],
+          "obvious": [
+            "animal:xa-octopus"
+          ],
+          "top": [
+            "Octopus",
+            "Cuttlefish",
+            "Squid",
+            "Mimic octopus",
+            "Flounder",
+            "Plaice",
+            "Halibut",
+            "Sole"
+          ],
+          "obviousName": "Octopus",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-chameleon": "It changes color, yes. But on land.",
+            "animal:xa-jellyfish": "It glows, but it can't change color.",
+            "animal:xa-clownfish": "Always orange and white.",
+            "animal:xa-dolphin": "Always gray.",
+            "animal:xa-lobster": "Only once it's cooked.",
+            "animal:xa-starfish": "No color tricks."
+          },
+          "hint": "It has eight arms."
+        }
+      },
+      {
+        "prompt": "Which animal carries its baby in a pouch?",
+        "accepted": [
+          "animal:xa-kangaroo",
+          "animal:xa-koala",
+          "animal:xa-wombat",
+          "animal:xa-wallaby",
+          "animal:xa-opossum",
+          "animal:xa-tasmanian-devil",
+          "animal:xa-sugar-glider",
+          "animal:xa-quokka",
+          "animal:xa-bandicoot",
+          "animal:xa-bilby",
+          "animal:xa-quoll",
+          "animal:xa-thylacine",
+          "animal:xa-seahorse",
+          "animal:=echidna"
+        ],
+        "publisherQuestion": {
+          "text": "Which animal carries its baby in a pouch?",
+          "short": "A pouch",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-kangaroo",
+            "animal:xa-koala",
+            "animal:xa-wombat",
+            "animal:xa-wallaby",
+            "animal:xa-opossum",
+            "animal:xa-tasmanian-devil",
+            "animal:xa-sugar-glider",
+            "animal:xa-quokka",
+            "animal:xa-bandicoot",
+            "animal:xa-bilby",
+            "animal:xa-quoll",
+            "animal:xa-thylacine",
+            "animal:xa-seahorse",
+            "animal:xa-echidna"
+          ],
+          "obvious": [
+            "animal:xa-kangaroo",
+            "animal:xa-koala"
+          ],
+          "top": [
+            "Kangaroo",
+            "Koala",
+            "Wombat",
+            "Wallaby",
+            "Opossum",
+            "Tasmanian devil",
+            "Sugar glider",
+            "Quokka"
+          ],
+          "obviousName": "Kangaroo",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-pelican": "That pouch is for fish, not babies.",
+            "animal:xa-hamster": "Those pouches are for food, not babies.",
+            "animal:xa-numbat": "A marsupial with no pouch at all.",
+            "animal:xa-platypus": "It lays eggs. No pouch.",
+            "animal:xa-penguin": "It keeps its egg on its feet. No pouch.",
+            "animal:xa-emu": "The dad sits on the eggs. No pouch."
+          },
+          "hint": "Think of Australia."
+        }
+      },
+      {
+        "prompt": "Which animal has three hearts?",
+        "accepted": [
+          "animal:xa-octopus",
+          "animal:xa-squid",
+          "animal:xa-cuttlefish",
+          "animal:xa-nautilus",
+          "animal:xa-mimic-octopus"
+        ],
+        "publisherQuestion": {
+          "text": "Which animal has three hearts?",
+          "short": "Three hearts",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-octopus",
+            "animal:xa-squid",
+            "animal:xa-cuttlefish",
+            "animal:xa-nautilus",
+            "animal:xa-mimic-octopus"
+          ],
+          "obvious": [
+            "animal:xa-octopus"
+          ],
+          "top": [
+            "Octopus",
+            "Squid",
+            "Cuttlefish",
+            "Nautilus",
+            "Mimic octopus"
+          ],
+          "obviousName": "Octopus",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-hogfish": "Four hearts, not three.",
+            "animal:xa-worm": "Five pairs of heart-like pumps. Not three.",
+            "animal:xa-cow": "Four stomachs. One heart.",
+            "animal:xa-jellyfish": "No heart at all.",
+            "animal:xa-starfish": "No heart at all.",
+            "animal:xa-frog": "One heart, three chambers."
+          }
+        }
+      },
+      {
+        "prompt": "Which living animal's nose works like a hand?",
+        "accepted": [
+          "animal:=elephant",
+          "animal:xa-tapir"
+        ],
+        "publisherQuestion": {
+          "text": "Which living animal's nose works like a hand?",
+          "short": "A nose like a hand",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-elephant",
+            "animal:xa-african-elephant",
+            "animal:xa-asian-elephant",
+            "animal:xa-tapir"
+          ],
+          "obvious": [
+            "animal:xa-elephant"
+          ],
+          "top": [
+            "Elephant",
+            "African elephant",
+            "Asian elephant",
+            "Tapir"
+          ],
+          "obviousName": "Elephant",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-pig": "It digs with its nose. It can't grab.",
+            "animal:xa-star-nosed-mole": "It feels with its nose. It can't grab.",
+            "animal:xa-elephant-seal": "A big nose, but it can't grab.",
+            "animal:xa-proboscis-monkey": "A big nose, but it grabs with its hands.",
+            "animal:xa-anteater": "It grabs with its tongue, not its nose.",
+            "animal:xa-giraffe": "It grabs with its tongue, not its nose.",
+            "animal:xa-woolly-mammoth": "It had one. But none are living.",
+            "animal:xa-aardvark": "It sniffs with it. It can't grab."
+          },
+          "shy": true
+        }
+      },
+      {
+        "prompt": "Which sea animal has blue blood?",
+        "accepted": [
+          "animal:xa-octopus",
+          "animal:xa-squid",
+          "animal:xa-cuttlefish",
+          "animal:xa-nautilus",
+          "animal:xa-mimic-octopus",
+          "animal:xa-horseshoe-crab",
+          "animal:xa-crab",
+          "animal:xa-hermit-crab",
+          "animal:xa-lobster",
+          "animal:xa-shrimp",
+          "animal:xa-krill",
+          "animal:xa-crayfish",
+          "animal:xa-sea-snail",
+          "animal:xa-whelk",
+          "animal:xa-limpet",
+          "animal:xa-conch",
+          "animal:xa-barnacle"
+        ],
+        "publisherQuestion": {
+          "text": "Which sea animal has blue blood?",
+          "short": "Blue blood",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-octopus",
+            "animal:xa-squid",
+            "animal:xa-cuttlefish",
+            "animal:xa-nautilus",
+            "animal:xa-mimic-octopus",
+            "animal:xa-horseshoe-crab",
+            "animal:xa-crab",
+            "animal:xa-hermit-crab",
+            "animal:xa-lobster",
+            "animal:xa-shrimp",
+            "animal:xa-krill",
+            "animal:xa-crayfish",
+            "animal:xa-sea-snail",
+            "animal:xa-whelk",
+            "animal:xa-limpet",
+            "animal:xa-conch",
+            "animal:xa-barnacle"
+          ],
+          "obvious": [
+            "animal:xa-octopus"
+          ],
+          "top": [
+            "Octopus",
+            "Squid",
+            "Cuttlefish",
+            "Nautilus",
+            "Mimic octopus",
+            "Horseshoe crab",
+            "Crab",
+            "Hermit crab"
+          ],
+          "obviousName": "Octopus",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-blue-whale": "Blue by name. Red blood.",
+            "animal:xa-jellyfish": "No blood at all.",
+            "animal:xa-sea-anemone": "No blood at all.",
+            "animal:xa-starfish": "No blood at all. Just seawater.",
+            "animal:xa-shark": "Red blood.",
+            "animal:xa-dolphin": "Red blood.",
+            "animal:xa-sea-cucumber": "Its blood is yellowish, not blue.",
+            "animal:xa-spider": "Blue blood, yes. But it lives on land.",
+            "animal:xa-tarantula": "Blue blood, yes. But it lives on land.",
+            "animal:xa-scorpion": "Blue blood, yes. But it lives on land.",
+            "animal:xa-snail": "Blue blood, yes. Name one from the sea."
+          }
+        }
+      },
+      {
+        "prompt": "Which animal can't walk backwards?",
+        "accepted": [
+          "animal:xa-kangaroo",
+          "animal:xa-emu"
+        ],
+        "publisherQuestion": {
+          "text": "Which animal can't walk backwards?",
+          "short": "Can't walk backwards",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-kangaroo",
+            "animal:xa-emu"
+          ],
+          "obvious": [
+            "animal:xa-kangaroo"
+          ],
+          "top": [
+            "Kangaroo",
+            "Emu"
+          ],
+          "obviousName": "Kangaroo",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-crab": "It walks sideways. It can go backwards too.",
+            "animal:xa-ostrich": "It can step back.",
+            "animal:xa-penguin": "It can shuffle back.",
+            "animal:xa-snake": "It slithers. No walking at all.",
+            "animal:xa-fish": "It doesn't walk.",
+            "animal:xa-wallaby": "It can shuffle back a little.",
+            "animal:xa-koala": "It can climb back down.",
+            "animal:xa-cassowary": "It can step back."
+          },
+          "shy": true
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "animal:=elephant",
+        "label": "Asian elephant",
+        "aliases": [
+          "Elephant",
+          "elephants",
+          "elefante",
+          "elefant",
+          "olifant",
+          "éléphant",
+          "an elephant",
+          "African elephants",
+          "éléphant d'Afrique",
+          "elefante africano",
+          "afrikanischer elefant",
+          "afrikaanse olifant",
+          "elefantes africanos",
+          "Indian elephant",
+          "Asian elephants",
+          "Elephas maximus",
+          "asiatic elephant",
+          "elefante asiático",
+          "éléphant d'asie",
+          "asiatischer elefant",
+          "aziatische olifant",
+          "African bush elephant",
+          "African savanna elephant",
+          "Loxodonta africana",
+          "elefante africano de sabana",
+          "elefante africano da savana",
+          "elefante africano di savana",
+          "African forest elephant",
+          "Loxodonta cyclotis",
+          "elefante africano de bosque",
+          "elefante africano de floresta",
+          "éléphant de forêt d'afrique",
+          "afrikanischer waldelefant",
+          "Elephant (animal)",
+          "African elephant"
+        ]
+      },
+      {
+        "id": "animal:xa-walrus",
+        "label": "Walrus",
+        "aliases": [
+          "walruses",
+          "morse",
+          "morsa",
+          "walross",
+          "tricheco",
+          "Atlantic walrus",
+          "Pacific walrus",
+          "a walrus"
+        ]
+      },
+      {
+        "id": "animal:xa-narwhal",
+        "label": "Narwhal",
+        "aliases": [
+          "narwhals",
+          "narval",
+          "narwal",
+          "narvalo",
+          "sea unicorn",
+          "unicorn of the sea"
+        ]
+      },
+      {
+        "id": "animal:xa-warthog",
+        "label": "Warthog",
+        "aliases": [
+          "warthogs",
+          "facocero",
+          "facochère",
+          "warzenschwein",
+          "knobbelzwijn",
+          "wart hog"
+        ]
+      },
+      {
+        "id": "animal:xa-pig",
+        "label": "Pig",
+        "aliases": [
+          "pigs",
+          "hog",
+          "hogs",
+          "boar",
+          "wild boar",
+          "piglet",
+          "swine",
+          "razorback",
+          "boars",
+          "wild boars",
+          "piglets",
+          "razorbacks",
+          "cerdo",
+          "cochino",
+          "porco",
+          "cochon",
+          "schwein"
+        ]
+      },
+      {
+        "id": "animal:xa-hippopotamus",
+        "label": "Hippopotamus",
+        "aliases": [
+          "hippo",
+          "hippos",
+          "hippopotamuses",
+          "hipopotamo",
+          "ippopotamo",
+          "nijlpaard",
+          "nilpferd",
+          "common hippopotamus",
+          "flusspferd"
+        ]
+      },
+      {
+        "id": "animal:xa-woolly-mammoth",
+        "label": "Woolly mammoth",
+        "aliases": [
+          "mammoth",
+          "mammoths",
+          "wooly mammoth",
+          "Woolly mammoths",
+          "wooly mammoths",
+          "mamut",
+          "mammut",
+          "mammouth",
+          "mammoet",
+          "mamut lanudo",
+          "mamute lanoso",
+          "mammouth laineux",
+          "wollmammut",
+          "mammut lanoso"
+        ]
+      },
+      {
+        "id": "animal:xa-babirusa",
+        "label": "Babirusa",
+        "aliases": [
+          "babirusas",
+          "deer pig"
+        ]
+      },
+      {
+        "id": "animal:xa-peccary",
+        "label": "Peccary",
+        "aliases": [
+          "javelina",
+          "peccaries",
+          "javelinas",
+          "pecarí"
+        ]
+      },
+      {
+        "id": "animal:xa-dugong",
+        "label": "Dugong",
+        "aliases": [
+          "dugongs",
+          "dugón",
+          "a dugong"
+        ]
+      },
+      {
+        "id": "animal:xa-musk-deer",
+        "label": "Musk deer",
+        "aliases": [
+          "moschus",
+          "ciervo almizclero",
+          "cerf porte-musc"
+        ]
+      },
+      {
+        "id": "animal:xa-water-deer",
+        "label": "Water deer",
+        "aliases": [
+          "Chinese water deer",
+          "hydropotes inermis",
+          "vampire deer",
+          "ciervo de agua"
+        ]
+      },
+      {
+        "id": "animal:xa-sabre-toothed-cat",
+        "label": "Sabre-toothed cat",
+        "aliases": [
+          "sabre-toothed tiger",
+          "saber-toothed tiger",
+          "Smilodon",
+          "saber-toothed cat",
+          "sabertooth",
+          "saber tooth tiger",
+          "sabertooth tiger",
+          "sabretooth",
+          "Sabre-toothed cats",
+          "sabre-toothed tigers",
+          "saber-toothed tigers",
+          "saber-toothed cats",
+          "sabertooths",
+          "saber tooth tigers",
+          "sabertooth tigers",
+          "sabretooths",
+          "tigre dientes de sable"
+        ]
+      },
+      {
+        "id": "animal:xa-mastodon",
+        "label": "Mastodon (animal)",
+        "aliases": [
+          "mastodon",
+          "mastodonte",
+          "mastodons"
+        ]
+      },
+      {
+        "id": "animal:xa-octopus",
+        "label": "Octopus",
+        "aliases": [
+          "octopuses",
+          "octopi",
+          "blue ringed octopus",
+          "blue-ringed octopus",
+          "blue ring octopus",
+          "pulpo",
+          "polpo",
+          "octopuss",
+          "polvo",
+          "pieuvre",
+          "poulpe",
+          "krake"
+        ]
+      },
+      {
+        "id": "animal:xa-cuttlefish",
+        "label": "Cuttlefish",
+        "aliases": [
+          "sepia",
+          "seppia",
+          "inktvis",
+          "cuttle",
+          "jibia",
+          "choco",
+          "seiche"
+        ]
+      },
+      {
+        "id": "animal:xa-squid",
+        "label": "Squid",
+        "aliases": [
+          "giant squid",
+          "squids",
+          "giant squids",
+          "calamari",
+          "calamar",
+          "calamaro",
+          "colossal squid",
+          "calmar",
+          "a squid",
+          "lula",
+          "tintenfisch",
+          "pijlinktvis"
+        ]
+      },
+      {
+        "id": "animal:xa-mimic-octopus",
+        "label": "Mimic octopus",
+        "aliases": [
+          "Mimic octopuses",
+          "pulpo mimo",
+          "pulpo imitador",
+          "polvo imitador",
+          "thaumoctopus mimicus"
+        ]
+      },
+      {
+        "id": "animal:xa-flounder",
+        "label": "Flounder",
+        "aliases": [
+          "flounders"
+        ]
+      },
+      {
+        "id": "animal:xa-plaice",
+        "label": "Plaice",
+        "aliases": [
+          "plaices"
+        ]
+      },
+      {
+        "id": "animal:xa-halibut",
+        "label": "Halibut",
+        "aliases": [
+          "halibuts"
+        ]
+      },
+      {
+        "id": "animal:xa-sole",
+        "label": "Sole",
+        "aliases": [
+          "soles"
+        ]
+      },
+      {
+        "id": "animal:xa-seahorse",
+        "label": "Seahorse",
+        "aliases": [
+          "sea horse",
+          "seahorses",
+          "sea horses",
+          "caballito de mar",
+          "caballito marino",
+          "cavalo marinho",
+          "cavalluccio marino",
+          "hippocampe",
+          "seepferdchen",
+          "zeepaardje"
+        ]
+      },
+      {
+        "id": "animal:xa-grouper",
+        "label": "Grouper",
+        "aliases": [
+          "groupers"
+        ]
+      },
+      {
+        "id": "animal:xa-hogfish",
+        "label": "Hogfish",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-wrasse",
+        "label": "Wrasse",
+        "aliases": [
+          "wrasses",
+          "cleaner wrasse",
+          "bluehead wrasse",
+          "bluestreak cleaner wrasse"
+        ]
+      },
+      {
+        "id": "animal:xa-parrotfish",
+        "label": "Parrotfish",
+        "aliases": [
+          "parrot fish"
+        ]
+      },
+      {
+        "id": "animal:xa-crab",
+        "label": "Crab",
+        "aliases": [
+          "crabs",
+          "king crab",
+          "snow crab",
+          "king crabs",
+          "snow crabs",
+          "a crab",
+          "cangrejo",
+          "caranguejo",
+          "granchio",
+          "crabe",
+          "krabbe",
+          "krab"
+        ]
+      },
+      {
+        "id": "animal:xa-shrimp",
+        "label": "Shrimp",
+        "aliases": [
+          "prawn",
+          "shrimps",
+          "prawns",
+          "mantis shrimp",
+          "gamba",
+          "gambero",
+          "garnaal",
+          "a shrimp",
+          "camarón",
+          "camarones",
+          "crevette",
+          "camarão",
+          "gamberetto",
+          "garnele"
+        ]
+      },
+      {
+        "id": "animal:xa-kangaroo",
+        "label": "Kangaroo (animal)",
+        "aliases": [
+          "Kangaroo",
+          "kangaroos",
+          "roo",
+          "roos",
+          "joey",
+          "canguro",
+          "känguru",
+          "kangoeroe",
+          "kangaro"
+        ]
+      },
+      {
+        "id": "animal:xa-koala",
+        "label": "Koala",
+        "aliases": [
+          "koala bear",
+          "koalas",
+          "koala bears",
+          "coala",
+          "koalabär",
+          "a koala",
+          "kaola"
+        ]
+      },
+      {
+        "id": "animal:xa-wombat",
+        "label": "Wombat",
+        "aliases": [
+          "wombats",
+          "a wombat",
+          "vombato"
+        ]
+      },
+      {
+        "id": "animal:xa-wallaby",
+        "label": "Wallaby",
+        "aliases": [
+          "wallabies",
+          "uálabi"
+        ]
+      },
+      {
+        "id": "animal:xa-opossum",
+        "label": "Opossum",
+        "aliases": [
+          "possum",
+          "opossums",
+          "possums",
+          "zarigüeya"
+        ]
+      },
+      {
+        "id": "animal:xa-tasmanian-devil",
+        "label": "Tasmanian devil",
+        "aliases": [
+          "Tasmanian devils",
+          "tassie devil",
+          "diablo de tasmania",
+          "diabo da tasmânia",
+          "diable de tasmanie",
+          "tasmanischer teufel"
+        ]
+      },
+      {
+        "id": "animal:xa-sugar-glider",
+        "label": "Sugar glider",
+        "aliases": [
+          "Sugar gliders",
+          "petauro del azúcar",
+          "petauro do açúcar",
+          "phalanger volant",
+          "kurzkopfgleitbeutler"
+        ]
+      },
+      {
+        "id": "animal:xa-quokka",
+        "label": "Quokka",
+        "aliases": [
+          "quokkas",
+          "quoka",
+          "cuoca",
+          "quokka wallaby",
+          "short-tailed scrub wallaby"
+        ]
+      },
+      {
+        "id": "animal:xa-bandicoot",
+        "label": "Bandicoot",
+        "aliases": [
+          "bandicoots",
+          "bandikut"
+        ]
+      },
+      {
+        "id": "animal:xa-bilby",
+        "label": "Bilby",
+        "aliases": [
+          "bilbies",
+          "rabbit eared bandicoot"
+        ]
+      },
+      {
+        "id": "animal:xa-quoll",
+        "label": "Quoll",
+        "aliases": [
+          "quolls",
+          "native cat",
+          "cuol",
+          "quol"
+        ]
+      },
+      {
+        "id": "animal:xa-thylacine",
+        "label": "Thylacine",
+        "aliases": [
+          "Tasmanian tiger",
+          "Tasmanian wolf",
+          "thylacines",
+          "tilacino"
+        ]
+      },
+      {
+        "id": "animal:=echidna",
+        "label": "Echidna",
+        "aliases": [
+          "spiny anteater",
+          "echidnas",
+          "spiny anteaters",
+          "equidna",
+          "ameisenigel",
+          "echnida",
+          "mierenegel",
+          "Long-beaked echidna",
+          "long beaked echidna",
+          "Long-beaked echidnas",
+          "long beaked echidnas",
+          "zaglossus",
+          "equidna de hocico largo",
+          "Short-beaked echidna",
+          "equidna de hocico corto"
+        ]
+      },
+      {
+        "id": "animal:xa-nautilus",
+        "label": "Nautilus (animal)",
+        "aliases": [
+          "Nautilus",
+          "nautiluses",
+          "nautili",
+          "nautilo",
+          "nautile",
+          "nautilos"
+        ]
+      },
+      {
+        "id": "animal:xa-tapir",
+        "label": "Tapir",
+        "aliases": [
+          "tapirs",
+          "a tapir",
+          "danta"
+        ]
+      },
+      {
+        "id": "animal:xa-horseshoe-crab",
+        "label": "Horseshoe crab",
+        "aliases": [
+          "Horseshoe crabs",
+          "cangrejo herradura"
+        ]
+      },
+      {
+        "id": "animal:xa-hermit-crab",
+        "label": "Hermit crab",
+        "aliases": [
+          "Hermit crabs",
+          "cangrejo ermitaño",
+          "bernard l'ermite",
+          "einsiedlerkrebs"
+        ]
+      },
+      {
+        "id": "animal:xa-lobster",
+        "label": "Lobster (animal)",
+        "aliases": [
+          "Lobster",
+          "lobsters",
+          "a lobster",
+          "bogavante",
+          "homard",
+          "astice",
+          "kreeft"
+        ]
+      },
+      {
+        "id": "animal:xa-krill",
+        "label": "Krill",
+        "aliases": [
+          "kril",
+          "euphausiids",
+          "euphausiacea",
+          "eufausiáceos"
+        ]
+      },
+      {
+        "id": "animal:xa-crayfish",
+        "label": "Crayfish",
+        "aliases": [
+          "crawfish",
+          "crawdad",
+          "crawdads",
+          "cangrejo de río",
+          "écrevisse",
+          "flußkrebs"
+        ]
+      },
+      {
+        "id": "animal:xa-sea-snail",
+        "label": "Sea snail",
+        "aliases": [
+          "Sea snails"
+        ]
+      },
+      {
+        "id": "animal:xa-whelk",
+        "label": "Whelk",
+        "aliases": [
+          "whelks"
+        ]
+      },
+      {
+        "id": "animal:xa-limpet",
+        "label": "Limpet",
+        "aliases": [
+          "limpets"
+        ]
+      },
+      {
+        "id": "animal:xa-conch",
+        "label": "Conch",
+        "aliases": [
+          "conches"
+        ]
+      },
+      {
+        "id": "animal:xa-barnacle",
+        "label": "Barnacle",
+        "aliases": [
+          "barnacles"
+        ]
+      },
+      {
+        "id": "animal:xa-emu",
+        "label": "Emu",
+        "aliases": [
+          "emus"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 31,
+      "start": "t_nature",
+      "questions": [
+        {
+          "text": "Name an animal with tusks.",
+          "short": "Tusks",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-elephant",
+            "animal:xa-african-elephant",
+            "animal:xa-asian-elephant",
+            "animal:xa-walrus",
+            "animal:xa-narwhal",
+            "animal:xa-warthog",
+            "animal:xa-pig",
+            "animal:xa-hippopotamus",
+            "animal:xa-woolly-mammoth",
+            "animal:xa-babirusa",
+            "animal:xa-peccary",
+            "animal:xa-dugong",
+            "animal:xa-musk-deer",
+            "animal:xa-water-deer",
+            "animal:xa-sabre-toothed-cat",
+            "animal:xa-mastodon"
+          ],
+          "obvious": [
+            "animal:xa-elephant"
+          ],
+          "top": [
+            "Elephant",
+            "African elephant",
+            "Asian elephant",
+            "Walrus",
+            "Narwhal",
+            "Warthog",
+            "Pig",
+            "Hippopotamus"
+          ],
+          "obviousName": "Elephant",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-rhinoceros": "That's a horn, not a tusk.",
+            "animal:xa-deer": "Antlers, not tusks. Only two little deer have tusks.",
+            "animal:xa-moose": "Antlers, not tusks.",
+            "animal:xa-bull": "Horns, not tusks.",
+            "animal:xa-shark": "Lots of teeth. No tusks."
+          },
+          "hint": "It has a trunk."
+        },
+        {
+          "text": "Name a sea animal that can change its color.",
+          "short": "Changes its color",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-octopus",
+            "animal:xa-cuttlefish",
+            "animal:xa-squid",
+            "animal:xa-mimic-octopus",
+            "animal:xa-flounder",
+            "animal:xa-plaice",
+            "animal:xa-halibut",
+            "animal:xa-sole",
+            "animal:xa-seahorse",
+            "animal:xa-grouper",
+            "animal:xa-hogfish",
+            "animal:xa-wrasse",
+            "animal:xa-parrotfish",
+            "animal:xa-crab",
+            "animal:xa-shrimp"
+          ],
+          "obvious": [
+            "animal:xa-octopus"
+          ],
+          "top": [
+            "Octopus",
+            "Cuttlefish",
+            "Squid",
+            "Mimic octopus",
+            "Flounder",
+            "Plaice",
+            "Halibut",
+            "Sole"
+          ],
+          "obviousName": "Octopus",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-chameleon": "It changes color, yes. But on land.",
+            "animal:xa-jellyfish": "It glows, but it can't change color.",
+            "animal:xa-clownfish": "Always orange and white.",
+            "animal:xa-dolphin": "Always gray.",
+            "animal:xa-lobster": "Only once it's cooked.",
+            "animal:xa-starfish": "No color tricks."
+          },
+          "hint": "It has eight arms."
+        },
+        {
+          "text": "Which animal carries its baby in a pouch?",
+          "short": "A pouch",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-kangaroo",
+            "animal:xa-koala",
+            "animal:xa-wombat",
+            "animal:xa-wallaby",
+            "animal:xa-opossum",
+            "animal:xa-tasmanian-devil",
+            "animal:xa-sugar-glider",
+            "animal:xa-quokka",
+            "animal:xa-bandicoot",
+            "animal:xa-bilby",
+            "animal:xa-quoll",
+            "animal:xa-thylacine",
+            "animal:xa-seahorse",
+            "animal:xa-echidna"
+          ],
+          "obvious": [
+            "animal:xa-kangaroo",
+            "animal:xa-koala"
+          ],
+          "top": [
+            "Kangaroo",
+            "Koala",
+            "Wombat",
+            "Wallaby",
+            "Opossum",
+            "Tasmanian devil",
+            "Sugar glider",
+            "Quokka"
+          ],
+          "obviousName": "Kangaroo",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-pelican": "That pouch is for fish, not babies.",
+            "animal:xa-hamster": "Those pouches are for food, not babies.",
+            "animal:xa-numbat": "A marsupial with no pouch at all.",
+            "animal:xa-platypus": "It lays eggs. No pouch.",
+            "animal:xa-penguin": "It keeps its egg on its feet. No pouch.",
+            "animal:xa-emu": "The dad sits on the eggs. No pouch."
+          },
+          "hint": "Think of Australia."
+        },
+        {
+          "text": "Which animal has three hearts?",
+          "short": "Three hearts",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-octopus",
+            "animal:xa-squid",
+            "animal:xa-cuttlefish",
+            "animal:xa-nautilus",
+            "animal:xa-mimic-octopus"
+          ],
+          "obvious": [
+            "animal:xa-octopus"
+          ],
+          "top": [
+            "Octopus",
+            "Squid",
+            "Cuttlefish",
+            "Nautilus",
+            "Mimic octopus"
+          ],
+          "obviousName": "Octopus",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-hogfish": "Four hearts, not three.",
+            "animal:xa-worm": "Five pairs of heart-like pumps. Not three.",
+            "animal:xa-cow": "Four stomachs. One heart.",
+            "animal:xa-jellyfish": "No heart at all.",
+            "animal:xa-starfish": "No heart at all.",
+            "animal:xa-frog": "One heart, three chambers."
+          }
+        },
+        {
+          "text": "Which living animal's nose works like a hand?",
+          "short": "A nose like a hand",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-elephant",
+            "animal:xa-african-elephant",
+            "animal:xa-asian-elephant",
+            "animal:xa-tapir"
+          ],
+          "obvious": [
+            "animal:xa-elephant"
+          ],
+          "top": [
+            "Elephant",
+            "African elephant",
+            "Asian elephant",
+            "Tapir"
+          ],
+          "obviousName": "Elephant",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-pig": "It digs with its nose. It can't grab.",
+            "animal:xa-star-nosed-mole": "It feels with its nose. It can't grab.",
+            "animal:xa-elephant-seal": "A big nose, but it can't grab.",
+            "animal:xa-proboscis-monkey": "A big nose, but it grabs with its hands.",
+            "animal:xa-anteater": "It grabs with its tongue, not its nose.",
+            "animal:xa-giraffe": "It grabs with its tongue, not its nose.",
+            "animal:xa-woolly-mammoth": "It had one. But none are living.",
+            "animal:xa-aardvark": "It sniffs with it. It can't grab."
+          },
+          "shy": true
+        },
+        {
+          "text": "Which sea animal has blue blood?",
+          "short": "Blue blood",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-octopus",
+            "animal:xa-squid",
+            "animal:xa-cuttlefish",
+            "animal:xa-nautilus",
+            "animal:xa-mimic-octopus",
+            "animal:xa-horseshoe-crab",
+            "animal:xa-crab",
+            "animal:xa-hermit-crab",
+            "animal:xa-lobster",
+            "animal:xa-shrimp",
+            "animal:xa-krill",
+            "animal:xa-crayfish",
+            "animal:xa-sea-snail",
+            "animal:xa-whelk",
+            "animal:xa-limpet",
+            "animal:xa-conch",
+            "animal:xa-barnacle"
+          ],
+          "obvious": [
+            "animal:xa-octopus"
+          ],
+          "top": [
+            "Octopus",
+            "Squid",
+            "Cuttlefish",
+            "Nautilus",
+            "Mimic octopus",
+            "Horseshoe crab",
+            "Crab",
+            "Hermit crab"
+          ],
+          "obviousName": "Octopus",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-blue-whale": "Blue by name. Red blood.",
+            "animal:xa-jellyfish": "No blood at all.",
+            "animal:xa-sea-anemone": "No blood at all.",
+            "animal:xa-starfish": "No blood at all. Just seawater.",
+            "animal:xa-shark": "Red blood.",
+            "animal:xa-dolphin": "Red blood.",
+            "animal:xa-sea-cucumber": "Its blood is yellowish, not blue.",
+            "animal:xa-spider": "Blue blood, yes. But it lives on land.",
+            "animal:xa-tarantula": "Blue blood, yes. But it lives on land.",
+            "animal:xa-scorpion": "Blue blood, yes. But it lives on land.",
+            "animal:xa-snail": "Blue blood, yes. Name one from the sea."
+          }
+        },
+        {
+          "text": "Which animal can't walk backwards?",
+          "short": "Can't walk backwards",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-kangaroo",
+            "animal:xa-emu"
+          ],
+          "obvious": [
+            "animal:xa-kangaroo"
+          ],
+          "top": [
+            "Kangaroo",
+            "Emu"
+          ],
+          "obviousName": "Kangaroo",
+          "start": "t_animal",
+          "says": {
+            "animal:xa-crab": "It walks sideways. It can go backwards too.",
+            "animal:xa-ostrich": "It can step back.",
+            "animal:xa-penguin": "It can shuffle back.",
+            "animal:xa-snake": "It slithers. No walking at all.",
+            "animal:xa-fish": "It doesn't walk.",
+            "animal:xa-wallaby": "It can shuffle back a little.",
+            "animal:xa-koala": "It can climb back down.",
+            "animal:xa-cassowary": "It can step back."
+          },
+          "shy": true
+        }
+      ],
+      "route": [
+        "animal:xa-walrus",
+        "animal:xa-octopus",
+        "animal:xa-koala",
+        "animal:xa-cuttlefish",
+        "animal:xa-elephant",
+        "animal:xa-squid",
+        "animal:xa-kangaroo"
+      ],
+      "routeNames": [
+        "Walrus",
+        "Octopus",
+        "Koala",
+        "Cuttlefish",
+        "Elephant",
+        "Squid",
+        "Kangaroo"
+      ]
+    }
+  }
+}

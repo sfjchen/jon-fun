@@ -1,0 +1,1886 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 29,
+  "sourceDate": "2026-11-23",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Countries",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Which country has a giant statue of Jesus looking over a city?",
+        "accepted": [
+          "country:BRA",
+          "country:PRT",
+          "country:BOL",
+          "country:POL",
+          "country:PER",
+          "country:MEX",
+          "country:COL",
+          "country:TLS",
+          "country:AGO",
+          "country:VNM",
+          "country:IDN",
+          "country:ITA",
+          "country:ESP",
+          "country:HND",
+          "country:DOM",
+          "country:CUB",
+          "country:NIC",
+          "country:ARG",
+          "country:SLV",
+          "country:NGA",
+          "country:LBN",
+          "country:USA",
+          "country:VAT",
+          "country:CHL",
+          "country:PHL"
+        ],
+        "publisherQuestion": {
+          "text": "Which country has a giant statue of Jesus looking over a city?",
+          "short": "A giant statue of Jesus over a city",
+          "seconds": 25,
+          "accept": [
+            "country:BRA",
+            "country:PRT",
+            "country:BOL",
+            "country:POL",
+            "country:PER",
+            "country:MEX",
+            "country:COL",
+            "country:TLS",
+            "country:AGO",
+            "country:VNM",
+            "country:IDN",
+            "country:ITA",
+            "country:ESP",
+            "country:HND",
+            "country:DOM",
+            "country:CUB",
+            "country:NIC",
+            "country:ARG",
+            "country:SLV",
+            "country:NGA",
+            "country:LBN",
+            "country:USA",
+            "country:VAT",
+            "country:CHL",
+            "country:PHL"
+          ],
+          "obvious": [
+            "country:BRA"
+          ],
+          "top": [
+            "Brazil",
+            "Portugal",
+            "Bolivia",
+            "Poland",
+            "Peru",
+            "Mexico",
+            "Colombia",
+            "East Timor"
+          ],
+          "obviousName": "Brazil",
+          "hint": "The city is Rio de Janeiro."
+        }
+      },
+      {
+        "prompt": "What's an African nation that's an island?",
+        "accepted": [
+          "country:MDG",
+          "country:MUS",
+          "country:SYC",
+          "country:CPV",
+          "country:COM",
+          "country:STP"
+        ],
+        "publisherQuestion": {
+          "text": "What's an African nation that's an island?",
+          "short": "An African island nation",
+          "seconds": 25,
+          "accept": [
+            "country:MDG",
+            "country:MUS",
+            "country:SYC",
+            "country:CPV",
+            "country:COM",
+            "country:STP"
+          ],
+          "obvious": [
+            "country:MDG"
+          ],
+          "top": [
+            "Madagascar",
+            "Mauritius",
+            "Seychelles",
+            "Cape Verde",
+            "Comoros",
+            "Sao Tome and Principe"
+          ],
+          "obviousName": "Madagascar",
+          "says": {
+            "country:TZA": "Zanzibar is its island. Most of it is mainland.",
+            "country:GNQ": "Part of it is an island. Most of it is mainland.",
+            "country:MDV": "Islands, yes. But that's Asia.",
+            "country:LKA": "An island, yes. But that's Asia.",
+            "country:IDN": "Islands, yes. But that's Asia.",
+            "country:PHL": "Islands, yes. But that's Asia.",
+            "country:JPN": "Islands, yes. But that's Asia.",
+            "country:JAM": "An island, yes. But that's the Caribbean.",
+            "country:CUB": "An island, yes. But that's the Caribbean.",
+            "country:BHS": "Islands, yes. But that's the Caribbean.",
+            "country:HTI": "It shares its island. And that's the Caribbean.",
+            "country:FJI": "Islands, yes. But that's the Pacific.",
+            "country:AUS": "A very big island. Wrong continent.",
+            "country:ZAF": "That's the mainland, right at the bottom."
+          },
+          "hint": "A DreamWorks movie is named after it."
+        }
+      },
+      {
+        "prompt": "Pick a nation with a city famous for its canals.",
+        "accepted": [
+          "country:ITA",
+          "country:NLD",
+          "country:BEL",
+          "country:THA",
+          "country:DNK",
+          "country:SWE",
+          "country:RUS",
+          "country:CHN",
+          "country:DEU",
+          "country:FRA",
+          "country:GBR",
+          "country:USA",
+          "country:JPN",
+          "country:IND",
+          "country:MEX",
+          "country:PRT",
+          "country:CAN",
+          "country:PAN",
+          "country:EGY",
+          "country:GRC",
+          "country:IRL",
+          "country:ARE",
+          "country:BRA",
+          "country:POL",
+          "country:SGP",
+          "country:AUS"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a nation with a city famous for its canals.",
+          "short": "A city famous for its canals",
+          "seconds": 25,
+          "accept": [
+            "country:ITA",
+            "country:NLD",
+            "country:BEL",
+            "country:THA",
+            "country:DNK",
+            "country:SWE",
+            "country:RUS",
+            "country:CHN",
+            "country:DEU",
+            "country:FRA",
+            "country:GBR",
+            "country:USA",
+            "country:JPN",
+            "country:IND",
+            "country:MEX",
+            "country:PRT",
+            "country:CAN",
+            "country:PAN",
+            "country:EGY",
+            "country:GRC",
+            "country:IRL",
+            "country:ARE",
+            "country:BRA",
+            "country:POL",
+            "country:SGP",
+            "country:AUS"
+          ],
+          "obvious": [
+            "country:ITA",
+            "country:NLD"
+          ],
+          "top": [
+            "Italy",
+            "Netherlands",
+            "Belgium",
+            "Thailand",
+            "Denmark",
+            "Sweden",
+            "Russia",
+            "China"
+          ],
+          "obviousName": "Italy",
+          "hint": "Think of gondolas."
+        }
+      },
+      {
+        "prompt": "Which kingdom's palace guards wear tall furry hats?",
+        "accepted": [
+          "country:GBR",
+          "country:DNK",
+          "country:SWE",
+          "country:BEL",
+          "country:NLD",
+          "country:CAN",
+          "country:THA",
+          "country:JOR"
+        ],
+        "publisherQuestion": {
+          "text": "Which kingdom's palace guards wear tall furry hats?",
+          "short": "Palace guards in tall furry hats",
+          "seconds": 25,
+          "accept": [
+            "country:GBR",
+            "country:DNK",
+            "country:SWE",
+            "country:BEL",
+            "country:NLD",
+            "country:CAN",
+            "country:THA",
+            "country:JOR"
+          ],
+          "obvious": [
+            "country:GBR"
+          ],
+          "top": [
+            "United Kingdom",
+            "Denmark",
+            "Sweden",
+            "Belgium",
+            "Netherlands",
+            "Canada",
+            "Thailand",
+            "Jordan"
+          ],
+          "obviousName": "United Kingdom",
+          "says": {
+            "country:RUS": "Furry hats, yes. Tall ones, no.",
+            "country:ITA": "Furry hats, yes. But no king.",
+            "country:VAT": "Those guards wear stripes and feathers. No fur.",
+            "country:GRC": "Those guards wear a tassel and pom-pom shoes. No fur.",
+            "country:FRA": "Those guards wear shiny helmets. No fur.",
+            "country:NOR": "Those guards wear a plumed hat. No fur.",
+            "country:IND": "Those guards wear turbans. No fur."
+          }
+        }
+      },
+      {
+        "prompt": "Think of a nation famous for its Carnival.",
+        "accepted": [
+          "country:BRA",
+          "country:ITA",
+          "country:USA",
+          "country:TTO",
+          "country:DEU",
+          "country:ESP",
+          "country:FRA",
+          "country:MEX",
+          "country:COL",
+          "country:PRT",
+          "country:GBR",
+          "country:NLD",
+          "country:BEL",
+          "country:CHE",
+          "country:BOL",
+          "country:URY",
+          "country:ARG",
+          "country:CUB",
+          "country:DOM",
+          "country:HTI",
+          "country:PAN",
+          "country:VEN",
+          "country:PRY",
+          "country:ECU",
+          "country:PER",
+          "country:CPV",
+          "country:HRV",
+          "country:SVN",
+          "country:HUN",
+          "country:GRC",
+          "country:MLT",
+          "country:JAM",
+          "country:BRB",
+          "country:GRD",
+          "country:LCA",
+          "country:ATG",
+          "country:CAN",
+          "country:DNK",
+          "country:AUT",
+          "country:BGR",
+          "country:LUX",
+          "country:BHS",
+          "country:DMA",
+          "country:VCT",
+          "country:KNA",
+          "country:GUY",
+          "country:AGO",
+          "country:IND",
+          "country:SYC",
+          "country:LIE",
+          "country:CYP",
+          "country:HND",
+          "country:BLZ",
+          "country:MNE",
+          "country:MKD",
+          "country:GNB",
+          "country:CZE",
+          "country:AUS",
+          "country:PHL",
+          "country:CHL",
+          "country:NGA",
+          "country:ZAF"
+        ],
+        "publisherQuestion": {
+          "text": "Think of a nation famous for its Carnival.",
+          "short": "Famous for its Carnival",
+          "seconds": 25,
+          "accept": [
+            "country:BRA",
+            "country:ITA",
+            "country:USA",
+            "country:TTO",
+            "country:DEU",
+            "country:ESP",
+            "country:FRA",
+            "country:MEX",
+            "country:COL",
+            "country:PRT",
+            "country:GBR",
+            "country:NLD",
+            "country:BEL",
+            "country:CHE",
+            "country:BOL",
+            "country:URY",
+            "country:ARG",
+            "country:CUB",
+            "country:DOM",
+            "country:HTI",
+            "country:PAN",
+            "country:VEN",
+            "country:PRY",
+            "country:ECU",
+            "country:PER",
+            "country:CPV",
+            "country:HRV",
+            "country:SVN",
+            "country:HUN",
+            "country:GRC",
+            "country:MLT",
+            "country:JAM",
+            "country:BRB",
+            "country:GRD",
+            "country:LCA",
+            "country:ATG",
+            "country:CAN",
+            "country:DNK",
+            "country:AUT",
+            "country:BGR",
+            "country:LUX",
+            "country:BHS",
+            "country:DMA",
+            "country:VCT",
+            "country:KNA",
+            "country:GUY",
+            "country:AGO",
+            "country:IND",
+            "country:SYC",
+            "country:LIE",
+            "country:CYP",
+            "country:HND",
+            "country:BLZ",
+            "country:MNE",
+            "country:MKD",
+            "country:GNB",
+            "country:CZE",
+            "country:AUS",
+            "country:PHL",
+            "country:CHL",
+            "country:NGA",
+            "country:ZAF"
+          ],
+          "obvious": [
+            "country:BRA",
+            "country:ITA"
+          ],
+          "top": [
+            "Brazil",
+            "Italy",
+            "United States",
+            "Trinidad and Tobago",
+            "Germany",
+            "Spain",
+            "France",
+            "Mexico"
+          ],
+          "obviousName": "Brazil"
+        }
+      },
+      {
+        "prompt": "What island country are lemurs from?",
+        "accepted": [
+          "country:MDG",
+          "country:COM"
+        ],
+        "publisherQuestion": {
+          "text": "What island country are lemurs from?",
+          "short": "Home of the lemurs",
+          "seconds": 25,
+          "accept": [
+            "country:MDG",
+            "country:COM"
+          ],
+          "obvious": [
+            "country:MDG"
+          ],
+          "top": [
+            "Madagascar",
+            "Comoros"
+          ],
+          "obviousName": "Madagascar",
+          "says": {
+            "country:MUS": "No lemurs there. It had the dodo.",
+            "country:SYC": "No lemurs there. Giant tortoises, though.",
+            "country:PHL": "Its flying lemur isn't a real lemur.",
+            "country:IDN": "Its flying lemur isn't a real lemur.",
+            "country:MYS": "Its flying lemur isn't a real lemur.",
+            "country:LKA": "Those are lorises. Close cousins, not lemurs.",
+            "country:AUS": "Koalas and possums, yes. No lemurs.",
+            "country:NZL": "No lemurs there. No monkeys either.",
+            "country:ZAF": "Those are bush babies. And it's no island.",
+            "country:TZA": "Those are bush babies. And it's no island."
+          }
+        }
+      },
+      {
+        "prompt": "Which country did the Pilgrims live in before sailing to America?",
+        "accepted": [
+          "country:GBR",
+          "country:NLD"
+        ],
+        "publisherQuestion": {
+          "text": "Which country did the Pilgrims live in before sailing to America?",
+          "short": "The Pilgrims' home before America",
+          "seconds": 25,
+          "accept": [
+            "country:GBR",
+            "country:NLD"
+          ],
+          "obvious": [
+            "country:GBR"
+          ],
+          "top": [
+            "United Kingdom",
+            "Netherlands"
+          ],
+          "obviousName": "United Kingdom",
+          "says": {
+            "country:USA": "That's where they were going."
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "country:BRA",
+        "label": "Brazil",
+        "aliases": [
+          "brazil",
+          "federative republic of brazil",
+          "brasil",
+          "republica federativa do brasil",
+          "brasilien",
+          "brazilië"
+        ]
+      },
+      {
+        "id": "country:PRT",
+        "label": "Portugal",
+        "aliases": [
+          "portugal",
+          "portuguese republic",
+          "portuguesa",
+          "republica portuguesa"
+        ]
+      },
+      {
+        "id": "country:BOL",
+        "label": "Bolivia",
+        "aliases": [
+          "bolivia",
+          "plurinational state of bolivia",
+          "buliwya",
+          "wuliwya",
+          "bolivia plurinational state of",
+          "estado plurinacional de bolivia",
+          "buliwya mamallaqta",
+          "wuliwya suyu",
+          "teta volivia",
+          "bolivien"
+        ]
+      },
+      {
+        "id": "country:POL",
+        "label": "Poland",
+        "aliases": [
+          "poland",
+          "republic of poland",
+          "rzeczpospolita polska",
+          "Polska",
+          "Pologne",
+          "Polen",
+          "polonia",
+          "polen",
+          "pologne",
+          "polônia"
+        ]
+      },
+      {
+        "id": "country:PER",
+        "label": "Peru",
+        "aliases": [
+          "peru",
+          "republic of peru",
+          "republica del peru",
+          "Pérou"
+        ]
+      },
+      {
+        "id": "country:MEX",
+        "label": "Mexico",
+        "aliases": [
+          "mexico",
+          "united mexican states",
+          "mexicanos",
+          "Mexique",
+          "méjico",
+          "messico"
+        ]
+      },
+      {
+        "id": "country:COL",
+        "label": "Colombia",
+        "aliases": [
+          "colombia",
+          "republic of colombia",
+          "republica de colombia",
+          "Columbia",
+          "kolumbien"
+        ]
+      },
+      {
+        "id": "country:TLS",
+        "label": "East Timor",
+        "aliases": [
+          "timor leste",
+          "east timor",
+          "democratic republic of timor leste",
+          "timor",
+          "republica democratica de timor leste",
+          "republika demokratika timor leste",
+          "timor lorosa e",
+          "timor lorosae",
+          "timor oriental",
+          "osttimor",
+          "timor est"
+        ]
+      },
+      {
+        "id": "country:AGO",
+        "label": "Angola",
+        "aliases": [
+          "angola",
+          "republic of angola",
+          "republica de angola",
+          "publika de an la",
+          "Angolie"
+        ]
+      },
+      {
+        "id": "country:VNM",
+        "label": "Vietnam",
+        "aliases": [
+          "vietnam",
+          "socialist republic of vietnam",
+          "cong hoa xa hoi chu nghia viet nam",
+          "viet nam",
+          "vietnã",
+          "vietman"
+        ]
+      },
+      {
+        "id": "country:IDN",
+        "label": "Indonesia",
+        "aliases": [
+          "indonesia",
+          "republic of indonesia",
+          "republik indonesia",
+          "Dutch East Indies"
+        ]
+      },
+      {
+        "id": "country:ITA",
+        "label": "Italy",
+        "aliases": [
+          "italy",
+          "italian republic",
+          "repubblica italiana",
+          "italia",
+          "italien",
+          "l'italia"
+        ]
+      },
+      {
+        "id": "country:ESP",
+        "label": "Spain",
+        "aliases": [
+          "spain",
+          "kingdom of spain",
+          "reino de espana",
+          "espana",
+          "Espagne",
+          "spagna",
+          "spanien",
+          "spanje"
+        ]
+      },
+      {
+        "id": "country:HND",
+        "label": "Honduras",
+        "aliases": [
+          "honduras",
+          "republic of honduras",
+          "republica de honduras",
+          "Le Honduras",
+          "Spanish Honduras"
+        ]
+      },
+      {
+        "id": "country:DOM",
+        "label": "Dominican Republic",
+        "aliases": [
+          "dominican republic",
+          "republica dominicana",
+          "Dominicana",
+          "République dominicaine",
+          "dominikanische republik",
+          "rep dominicana",
+          "república dominicana",
+          "dominican rep"
+        ]
+      },
+      {
+        "id": "country:CUB",
+        "label": "Cuba",
+        "aliases": [
+          "cuba",
+          "republic of cuba",
+          "republica de cuba",
+          "kuba"
+        ]
+      },
+      {
+        "id": "country:NIC",
+        "label": "Nicaragua",
+        "aliases": [
+          "nicaragua",
+          "republic of nicaragua",
+          "republica de nicaragua"
+        ]
+      },
+      {
+        "id": "country:ARG",
+        "label": "Argentina",
+        "aliases": [
+          "argentina",
+          "argentine republic",
+          "republica argentina",
+          "argentinien",
+          "la argentina"
+        ]
+      },
+      {
+        "id": "country:SLV",
+        "label": "El Salvador",
+        "aliases": [
+          "el salvador",
+          "republic of el salvador",
+          "republica de el salvador"
+        ]
+      },
+      {
+        "id": "country:NGA",
+        "label": "Nigeria",
+        "aliases": [
+          "nigeria",
+          "federal republic of nigeria",
+          "nijeriya",
+          "naijiria",
+          "Naija"
+        ]
+      },
+      {
+        "id": "country:LBN",
+        "label": "Lebanon",
+        "aliases": [
+          "lebanon",
+          "lebanese republic",
+          "al jumhuriyah al libnaniyah",
+          "Liban",
+          "libanon",
+          "lebnan",
+          "republic of lebanon",
+          "lebannon",
+          "lebenon"
+        ]
+      },
+      {
+        "id": "country:USA",
+        "label": "United States",
+        "aliases": [
+          "united states",
+          "united states of america",
+          "america",
+          "usa",
+          "us",
+          "u s",
+          "u s a",
+          "estados unidos",
+          "estados unidos de america",
+          "eeuu",
+          "ee uu",
+          "amerika",
+          "merica",
+          "murica",
+          "etats unis",
+          "etat unis",
+          "stati uniti",
+          "Les États-Unis d'Amérique",
+          "vereinigte staaten",
+          "verenigde staten",
+          "eua"
+        ]
+      },
+      {
+        "id": "country:VAT",
+        "label": "Vatican City",
+        "aliases": [
+          "vatican city",
+          "vatican city state",
+          "holy see vatican city state",
+          "vatican",
+          "stato della citta del vaticano",
+          "holy see",
+          "ciudad del vaticano",
+          "el vaticano",
+          "vaticanstad",
+          "vatikanstadt"
+        ]
+      },
+      {
+        "id": "country:CHL",
+        "label": "Chile",
+        "aliases": [
+          "chile",
+          "republic of chile",
+          "republica de chile",
+          "chili",
+          "chille",
+          "chile sudamérica",
+          "cile"
+        ]
+      },
+      {
+        "id": "country:PHL",
+        "label": "Philippines",
+        "aliases": [
+          "philippines",
+          "republic of the philippines",
+          "republika ng pilipinas",
+          "Filipinas",
+          "las Filipinas",
+          "Philippine Islands",
+          "Iles Philippines",
+          "filippine",
+          "filipijnen"
+        ]
+      },
+      {
+        "id": "country:MDG",
+        "label": "Madagascar",
+        "aliases": [
+          "madagascar",
+          "republic of madagascar",
+          "repoblikan i madagasikara",
+          "republique de madagascar",
+          "madagaskar"
+        ]
+      },
+      {
+        "id": "country:MUS",
+        "label": "Mauritius",
+        "aliases": [
+          "mauritius",
+          "republic of mauritius",
+          "republique de maurice",
+          "mauricio",
+          "île maurice"
+        ]
+      },
+      {
+        "id": "country:SYC",
+        "label": "Seychelles",
+        "aliases": [
+          "seychelles",
+          "republic of seychelles",
+          "repiblik sesel",
+          "republique des seychelles",
+          "seszele",
+          "seychels",
+          "islas seychelles",
+          "ilhas seicheles"
+        ]
+      },
+      {
+        "id": "country:CPV",
+        "label": "Cape Verde",
+        "aliases": [
+          "cape verde",
+          "republic of cabo verde",
+          "republica de cabo verde",
+          "cabo verde",
+          "cap vert",
+          "kaapverdie",
+          "cape verde islands"
+        ]
+      },
+      {
+        "id": "country:COM",
+        "label": "Comoros",
+        "aliases": [
+          "comoros",
+          "union of the comoros",
+          "union des comores",
+          "udzima wa komori",
+          "al ittihad al qumuri",
+          "comore",
+          "komoren",
+          "comoro",
+          "comoro islands"
+        ]
+      },
+      {
+        "id": "country:STP",
+        "label": "Sao Tome and Principe",
+        "aliases": [
+          "sao tome and principe",
+          "democratic republic of sao tome and principe",
+          "republica democratica de sao tome e principe",
+          "sao tome",
+          "sao tome principe",
+          "santo tomé y príncipe"
+        ]
+      },
+      {
+        "id": "country:NLD",
+        "label": "Netherlands",
+        "aliases": [
+          "netherlands",
+          "kingdom of the netherlands",
+          "holland",
+          "nederland",
+          "pays bas",
+          "paises bajos",
+          "Holanda",
+          "olanda"
+        ]
+      },
+      {
+        "id": "country:BEL",
+        "label": "Belgium",
+        "aliases": [
+          "belgium",
+          "kingdom of belgium",
+          "belgie",
+          "belgien",
+          "belgique",
+          "koninkrijk belgie",
+          "royaume de belgique",
+          "konigreich belgien",
+          "Bélgica",
+          "belgum"
+        ]
+      },
+      {
+        "id": "country:THA",
+        "label": "Thailand",
+        "aliases": [
+          "thailand",
+          "kingdom of thailand",
+          "prathet",
+          "thai",
+          "ratcha anachak thai",
+          "Siam",
+          "Tailandia",
+          "tailand",
+          "thailan"
+        ]
+      },
+      {
+        "id": "country:DNK",
+        "label": "Denmark",
+        "aliases": [
+          "denmark",
+          "kingdom of denmark",
+          "danmark",
+          "kongeriget danmark",
+          "Dinamarca",
+          "denemarken"
+        ]
+      },
+      {
+        "id": "country:SWE",
+        "label": "Sweden",
+        "aliases": [
+          "sweden",
+          "kingdom of sweden",
+          "konungariket sverige",
+          "Sverige",
+          "Szwecja",
+          "Suecia",
+          "Schweden",
+          "svezia"
+        ]
+      },
+      {
+        "id": "country:RUS",
+        "label": "Russia",
+        "aliases": [
+          "russia",
+          "russian federation",
+          "Rusia",
+          "Russland",
+          "Russie",
+          "Rossiya",
+          "Rosja",
+          "rusland"
+        ]
+      },
+      {
+        "id": "country:CHN",
+        "label": "China",
+        "aliases": [
+          "china",
+          "people s republic of china",
+          "zhongguo",
+          "zhonghua",
+          "zhonghua renmin gongheguo",
+          "chine",
+          "China PR",
+          "PRC",
+          "Chine populaire",
+          "Red China",
+          "republica popular china",
+          "republique populaire de chine",
+          "cina",
+          "volksrepublik china",
+          "chna"
+        ]
+      },
+      {
+        "id": "country:DEU",
+        "label": "Germany",
+        "aliases": [
+          "germany",
+          "federal republic of germany",
+          "bundesrepublik deutschland",
+          "Allemagne",
+          "Niemcy",
+          "Federated Germany",
+          "West Germany",
+          "alemanha",
+          "duitsland",
+          "alemania",
+          "germania",
+          "allemagne"
+        ]
+      },
+      {
+        "id": "country:FRA",
+        "label": "France",
+        "aliases": [
+          "france",
+          "french republic",
+          "republique francaise",
+          "Frankreich",
+          "Francia",
+          "França",
+          "frankrijk",
+          "la france",
+          "frace",
+          "frnace"
+        ]
+      },
+      {
+        "id": "country:GBR",
+        "label": "United Kingdom",
+        "aliases": [
+          "united kingdom",
+          "united kingdom of great britain and northern ireland",
+          "great britain",
+          "uk",
+          "britain",
+          "reino unido",
+          "royaume uni",
+          "Großbritannien",
+          "vereinigtes königreich",
+          "verenigd koninkrijk",
+          "gb"
+        ]
+      },
+      {
+        "id": "country:JPN",
+        "label": "Japan",
+        "aliases": [
+          "japan",
+          "nippon",
+          "nihon",
+          "japn",
+          "Japon",
+          "japão",
+          "giappone",
+          "jpan"
+        ]
+      },
+      {
+        "id": "country:IND",
+        "label": "India",
+        "aliases": [
+          "india",
+          "republic of india",
+          "bharat",
+          "bharat ganrajya",
+          "Inde",
+          "Dominion of India",
+          "Indian Union",
+          "Union of India",
+          "Indien",
+          "indai"
+        ]
+      },
+      {
+        "id": "country:CAN",
+        "label": "Canada",
+        "aliases": [
+          "canada",
+          "kanada",
+          "le canada",
+          "canda"
+        ]
+      },
+      {
+        "id": "country:PAN",
+        "label": "Panama",
+        "aliases": [
+          "panama",
+          "republic of panama",
+          "republica de panama"
+        ]
+      },
+      {
+        "id": "country:EGY",
+        "label": "Egypt",
+        "aliases": [
+          "egypt",
+          "arab republic of egypt",
+          "egpt",
+          "Egipto",
+          "Misr",
+          "ägypten",
+          "aegypten"
+        ]
+      },
+      {
+        "id": "country:GRC",
+        "label": "Greece",
+        "aliases": [
+          "greece",
+          "hellenic republic",
+          "ellada",
+          "Grèce",
+          "Grecia",
+          "Griechenland",
+          "griekenland",
+          "hellas",
+          "greec"
+        ]
+      },
+      {
+        "id": "country:IRL",
+        "label": "Ireland",
+        "aliases": [
+          "ireland",
+          "republic of ireland",
+          "eire",
+          "poblacht na heireann",
+          "irland",
+          "irlanda",
+          "irlande",
+          "République d'Irlande"
+        ]
+      },
+      {
+        "id": "country:ARE",
+        "label": "United Arab Emirates",
+        "aliases": [
+          "united arab emirates",
+          "emirates",
+          "uae",
+          "Emiratos Árabes Unidos",
+          "Émirats arabes unis",
+          "u a e",
+          "emirati arabi uniti",
+          "vereinigte arabische emirate",
+          "verenigde arabische emiraten"
+        ]
+      },
+      {
+        "id": "country:SGP",
+        "label": "Singapore",
+        "aliases": [
+          "singapore",
+          "republic of singapore",
+          "singapura",
+          "republik singapura"
+        ]
+      },
+      {
+        "id": "country:AUS",
+        "label": "Australia",
+        "aliases": [
+          "australia",
+          "commonwealth of australia",
+          "aus"
+        ]
+      },
+      {
+        "id": "country:JOR",
+        "label": "Jordan",
+        "aliases": [
+          "jordan",
+          "hashemite kingdom of jordan",
+          "al mamlakah al urduniyah al hashimiyah",
+          "Jordanie",
+          "Transjordan",
+          "Jordania",
+          "al urdun",
+          "jordon"
+        ]
+      },
+      {
+        "id": "country:TTO",
+        "label": "Trinidad and Tobago",
+        "aliases": [
+          "trinidad and tobago",
+          "republic of trinidad and tobago",
+          "trinidad",
+          "trinidad tobago",
+          "trindade e tobago",
+          "trinité-et-tobago"
+        ]
+      },
+      {
+        "id": "country:CHE",
+        "label": "Switzerland",
+        "aliases": [
+          "switzerland",
+          "swiss confederation",
+          "schweiz",
+          "suisse",
+          "svizzera",
+          "svizra",
+          "Suiza",
+          "suíça",
+          "helvetia",
+          "Swiss"
+        ]
+      },
+      {
+        "id": "country:URY",
+        "label": "Uruguay",
+        "aliases": [
+          "uruguay",
+          "oriental republic of uruguay",
+          "republica oriental del uruguay"
+        ]
+      },
+      {
+        "id": "country:HTI",
+        "label": "Haiti",
+        "aliases": [
+          "haiti",
+          "republic of haiti",
+          "republique d haiti",
+          "repiblik ayiti",
+          "hati",
+          "hayti"
+        ]
+      },
+      {
+        "id": "country:VEN",
+        "label": "Venezuela",
+        "aliases": [
+          "venezuela",
+          "bolivarian republic of venezuela",
+          "venezuela bolivarian republic of",
+          "republica bolivariana de venezuela"
+        ]
+      },
+      {
+        "id": "country:PRY",
+        "label": "Paraguay",
+        "aliases": [
+          "paraguay",
+          "republic of paraguay",
+          "republica del paraguay",
+          "teta paraguai"
+        ]
+      },
+      {
+        "id": "country:ECU",
+        "label": "Ecuador",
+        "aliases": [
+          "ecuador",
+          "republic of ecuador",
+          "republica del ecuador",
+          "equateur",
+          "Equador",
+          "Colombia's neighbour Ecuador"
+        ]
+      },
+      {
+        "id": "country:HRV",
+        "label": "Croatia",
+        "aliases": [
+          "croatia",
+          "republic of croatia",
+          "hrvatska",
+          "republika hrvatska",
+          "Kroatien"
+        ]
+      },
+      {
+        "id": "country:SVN",
+        "label": "Slovenia",
+        "aliases": [
+          "slovenia",
+          "republic of slovenia",
+          "republika slovenija",
+          "Slowenien"
+        ]
+      },
+      {
+        "id": "country:HUN",
+        "label": "Hungary",
+        "aliases": [
+          "hungary",
+          "Magyarország",
+          "Hongrie",
+          "Ungarn",
+          "Hungría",
+          "ungheria"
+        ]
+      },
+      {
+        "id": "country:MLT",
+        "label": "Malta",
+        "aliases": [
+          "malta",
+          "republic of malta",
+          "repubblika ta malta",
+          "malte"
+        ]
+      },
+      {
+        "id": "country:JAM",
+        "label": "Jamaica",
+        "aliases": [
+          "jamaica",
+          "jaimaca",
+          "Jamaïque",
+          "giamaica"
+        ]
+      },
+      {
+        "id": "country:BRB",
+        "label": "Barbados",
+        "aliases": [
+          "barbados",
+          "Bim",
+          "barbardos"
+        ]
+      },
+      {
+        "id": "country:GRD",
+        "label": "Grenada",
+        "aliases": [
+          "grenada",
+          "granada caribe"
+        ]
+      },
+      {
+        "id": "country:LCA",
+        "label": "Saint Lucia",
+        "aliases": [
+          "saint lucia",
+          "st lucia"
+        ]
+      },
+      {
+        "id": "country:ATG",
+        "label": "Antigua and Barbuda",
+        "aliases": [
+          "antigua and barbuda",
+          "antigua",
+          "antigua y barbuda",
+          "antígua e barbuda",
+          "antigua et barbuda"
+        ]
+      },
+      {
+        "id": "country:AUT",
+        "label": "Austria",
+        "aliases": [
+          "austria",
+          "republic of austria",
+          "osterreich",
+          "oesterreich",
+          "Autriche",
+          "oostenrijk"
+        ]
+      },
+      {
+        "id": "country:BGR",
+        "label": "Bulgaria",
+        "aliases": [
+          "bulgaria",
+          "republic of bulgaria",
+          "Bulgarie",
+          "Bulgarien",
+          "Bulgaria on the Black Sea"
+        ]
+      },
+      {
+        "id": "country:LUX",
+        "label": "Luxembourg",
+        "aliases": [
+          "luxembourg",
+          "grand duchy of luxembourg",
+          "grand duche de luxembourg",
+          "gro herzogtum luxemburg",
+          "groussherzogtum letzebuerg",
+          "Lëtzebuerg",
+          "Lussemburgo",
+          "Luxemborg",
+          "luxemburgo",
+          "luxemburg"
+        ]
+      },
+      {
+        "id": "country:BHS",
+        "label": "Bahamas",
+        "aliases": [
+          "bahamas",
+          "commonwealth of the bahamas",
+          "las bahamas",
+          "as bahamas",
+          "les bahamas",
+          "bahama islands"
+        ]
+      },
+      {
+        "id": "country:DMA",
+        "label": "Dominica",
+        "aliases": [
+          "dominica",
+          "commonwealth of dominica",
+          "dominique",
+          "wai tu kubuli"
+        ]
+      },
+      {
+        "id": "country:VCT",
+        "label": "Saint Vincent and the Grenadines",
+        "aliases": [
+          "saint vincent and the grenadines",
+          "st vincent",
+          "saint vincent",
+          "st vincent and the grenadines",
+          "saint vincent and grenadines",
+          "san vicente y las granadinas",
+          "saint-vincent-et-les-grenadines"
+        ]
+      },
+      {
+        "id": "country:KNA",
+        "label": "Saint Kitts and Nevis",
+        "aliases": [
+          "saint kitts and nevis",
+          "federation of saint christopher and nevis",
+          "st kitts and nevis",
+          "st kitts",
+          "saint kitts",
+          "san cristóbal y nieves",
+          "são cristóvão e névis",
+          "saint-christophe-et-niévès"
+        ]
+      },
+      {
+        "id": "country:GUY",
+        "label": "Guyana",
+        "aliases": [
+          "guyana",
+          "co operative republic of guyana",
+          "British Guiana",
+          "Guayana"
+        ]
+      },
+      {
+        "id": "country:LIE",
+        "label": "Liechtenstein",
+        "aliases": [
+          "liechtenstein",
+          "principality of liechtenstein",
+          "furstentum liechtenstein",
+          "principado de liechtenstein"
+        ]
+      },
+      {
+        "id": "country:CYP",
+        "label": "Cyprus",
+        "aliases": [
+          "cyprus",
+          "republic of cyprus",
+          "kypros",
+          "k br s",
+          "k br s cumhuriyeti",
+          "zypern",
+          "chipre",
+          "chypre",
+          "cipro"
+        ]
+      },
+      {
+        "id": "country:BLZ",
+        "label": "Belize",
+        "aliases": [
+          "belize",
+          "British Hondouras"
+        ]
+      },
+      {
+        "id": "country:MNE",
+        "label": "Montenegro",
+        "aliases": [
+          "montenegro",
+          "crna gora"
+        ]
+      },
+      {
+        "id": "country:MKD",
+        "label": "North Macedonia",
+        "aliases": [
+          "north macedonia",
+          "republic of north macedonia",
+          "former yugoslav republic of macedonia",
+          "macedonia the former yugoslav republic of",
+          "macedonia",
+          "Severna Makedonija",
+          "Macédoine du Nord",
+          "FYROM",
+          "macedonia del norte",
+          "macedônia do norte",
+          "macedonia del nord",
+          "nordmazedonien"
+        ]
+      },
+      {
+        "id": "country:GNB",
+        "label": "Guinea-Bissau",
+        "aliases": [
+          "guinea bissau",
+          "republic of guinea bissau",
+          "republica da guine bissau"
+        ]
+      },
+      {
+        "id": "country:CZE",
+        "label": "Czechia",
+        "aliases": [
+          "czechia",
+          "czech republic",
+          "ceska republika",
+          "cesko",
+          "chequia",
+          "tchequie",
+          "République tchèque",
+          "czech",
+          "republica checa",
+          "tschechien"
+        ]
+      },
+      {
+        "id": "country:ZAF",
+        "label": "South Africa",
+        "aliases": [
+          "south africa",
+          "republic of south africa",
+          "suid afrika",
+          "sudafrica",
+          "Afrique du Sud",
+          "RSA",
+          "s africa",
+          "africa do sul"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 29,
+      "start": "t_country",
+      "questions": [
+        {
+          "text": "Which country has a giant statue of Jesus looking over a city?",
+          "short": "A giant statue of Jesus over a city",
+          "seconds": 25,
+          "accept": [
+            "country:BRA",
+            "country:PRT",
+            "country:BOL",
+            "country:POL",
+            "country:PER",
+            "country:MEX",
+            "country:COL",
+            "country:TLS",
+            "country:AGO",
+            "country:VNM",
+            "country:IDN",
+            "country:ITA",
+            "country:ESP",
+            "country:HND",
+            "country:DOM",
+            "country:CUB",
+            "country:NIC",
+            "country:ARG",
+            "country:SLV",
+            "country:NGA",
+            "country:LBN",
+            "country:USA",
+            "country:VAT",
+            "country:CHL",
+            "country:PHL"
+          ],
+          "obvious": [
+            "country:BRA"
+          ],
+          "top": [
+            "Brazil",
+            "Portugal",
+            "Bolivia",
+            "Poland",
+            "Peru",
+            "Mexico",
+            "Colombia",
+            "East Timor"
+          ],
+          "obviousName": "Brazil",
+          "hint": "The city is Rio de Janeiro."
+        },
+        {
+          "text": "What's an African nation that's an island?",
+          "short": "An African island nation",
+          "seconds": 25,
+          "accept": [
+            "country:MDG",
+            "country:MUS",
+            "country:SYC",
+            "country:CPV",
+            "country:COM",
+            "country:STP"
+          ],
+          "obvious": [
+            "country:MDG"
+          ],
+          "top": [
+            "Madagascar",
+            "Mauritius",
+            "Seychelles",
+            "Cape Verde",
+            "Comoros",
+            "Sao Tome and Principe"
+          ],
+          "obviousName": "Madagascar",
+          "says": {
+            "country:TZA": "Zanzibar is its island. Most of it is mainland.",
+            "country:GNQ": "Part of it is an island. Most of it is mainland.",
+            "country:MDV": "Islands, yes. But that's Asia.",
+            "country:LKA": "An island, yes. But that's Asia.",
+            "country:IDN": "Islands, yes. But that's Asia.",
+            "country:PHL": "Islands, yes. But that's Asia.",
+            "country:JPN": "Islands, yes. But that's Asia.",
+            "country:JAM": "An island, yes. But that's the Caribbean.",
+            "country:CUB": "An island, yes. But that's the Caribbean.",
+            "country:BHS": "Islands, yes. But that's the Caribbean.",
+            "country:HTI": "It shares its island. And that's the Caribbean.",
+            "country:FJI": "Islands, yes. But that's the Pacific.",
+            "country:AUS": "A very big island. Wrong continent.",
+            "country:ZAF": "That's the mainland, right at the bottom."
+          },
+          "hint": "A DreamWorks movie is named after it."
+        },
+        {
+          "text": "Pick a nation with a city famous for its canals.",
+          "short": "A city famous for its canals",
+          "seconds": 25,
+          "accept": [
+            "country:ITA",
+            "country:NLD",
+            "country:BEL",
+            "country:THA",
+            "country:DNK",
+            "country:SWE",
+            "country:RUS",
+            "country:CHN",
+            "country:DEU",
+            "country:FRA",
+            "country:GBR",
+            "country:USA",
+            "country:JPN",
+            "country:IND",
+            "country:MEX",
+            "country:PRT",
+            "country:CAN",
+            "country:PAN",
+            "country:EGY",
+            "country:GRC",
+            "country:IRL",
+            "country:ARE",
+            "country:BRA",
+            "country:POL",
+            "country:SGP",
+            "country:AUS"
+          ],
+          "obvious": [
+            "country:ITA",
+            "country:NLD"
+          ],
+          "top": [
+            "Italy",
+            "Netherlands",
+            "Belgium",
+            "Thailand",
+            "Denmark",
+            "Sweden",
+            "Russia",
+            "China"
+          ],
+          "obviousName": "Italy",
+          "hint": "Think of gondolas."
+        },
+        {
+          "text": "Which kingdom's palace guards wear tall furry hats?",
+          "short": "Palace guards in tall furry hats",
+          "seconds": 25,
+          "accept": [
+            "country:GBR",
+            "country:DNK",
+            "country:SWE",
+            "country:BEL",
+            "country:NLD",
+            "country:CAN",
+            "country:THA",
+            "country:JOR"
+          ],
+          "obvious": [
+            "country:GBR"
+          ],
+          "top": [
+            "United Kingdom",
+            "Denmark",
+            "Sweden",
+            "Belgium",
+            "Netherlands",
+            "Canada",
+            "Thailand",
+            "Jordan"
+          ],
+          "obviousName": "United Kingdom",
+          "says": {
+            "country:RUS": "Furry hats, yes. Tall ones, no.",
+            "country:ITA": "Furry hats, yes. But no king.",
+            "country:VAT": "Those guards wear stripes and feathers. No fur.",
+            "country:GRC": "Those guards wear a tassel and pom-pom shoes. No fur.",
+            "country:FRA": "Those guards wear shiny helmets. No fur.",
+            "country:NOR": "Those guards wear a plumed hat. No fur.",
+            "country:IND": "Those guards wear turbans. No fur."
+          }
+        },
+        {
+          "text": "Think of a nation famous for its Carnival.",
+          "short": "Famous for its Carnival",
+          "seconds": 25,
+          "accept": [
+            "country:BRA",
+            "country:ITA",
+            "country:USA",
+            "country:TTO",
+            "country:DEU",
+            "country:ESP",
+            "country:FRA",
+            "country:MEX",
+            "country:COL",
+            "country:PRT",
+            "country:GBR",
+            "country:NLD",
+            "country:BEL",
+            "country:CHE",
+            "country:BOL",
+            "country:URY",
+            "country:ARG",
+            "country:CUB",
+            "country:DOM",
+            "country:HTI",
+            "country:PAN",
+            "country:VEN",
+            "country:PRY",
+            "country:ECU",
+            "country:PER",
+            "country:CPV",
+            "country:HRV",
+            "country:SVN",
+            "country:HUN",
+            "country:GRC",
+            "country:MLT",
+            "country:JAM",
+            "country:BRB",
+            "country:GRD",
+            "country:LCA",
+            "country:ATG",
+            "country:CAN",
+            "country:DNK",
+            "country:AUT",
+            "country:BGR",
+            "country:LUX",
+            "country:BHS",
+            "country:DMA",
+            "country:VCT",
+            "country:KNA",
+            "country:GUY",
+            "country:AGO",
+            "country:IND",
+            "country:SYC",
+            "country:LIE",
+            "country:CYP",
+            "country:HND",
+            "country:BLZ",
+            "country:MNE",
+            "country:MKD",
+            "country:GNB",
+            "country:CZE",
+            "country:AUS",
+            "country:PHL",
+            "country:CHL",
+            "country:NGA",
+            "country:ZAF"
+          ],
+          "obvious": [
+            "country:BRA",
+            "country:ITA"
+          ],
+          "top": [
+            "Brazil",
+            "Italy",
+            "United States",
+            "Trinidad and Tobago",
+            "Germany",
+            "Spain",
+            "France",
+            "Mexico"
+          ],
+          "obviousName": "Brazil"
+        },
+        {
+          "text": "What island country are lemurs from?",
+          "short": "Home of the lemurs",
+          "seconds": 25,
+          "accept": [
+            "country:MDG",
+            "country:COM"
+          ],
+          "obvious": [
+            "country:MDG"
+          ],
+          "top": [
+            "Madagascar",
+            "Comoros"
+          ],
+          "obviousName": "Madagascar",
+          "says": {
+            "country:MUS": "No lemurs there. It had the dodo.",
+            "country:SYC": "No lemurs there. Giant tortoises, though.",
+            "country:PHL": "Its flying lemur isn't a real lemur.",
+            "country:IDN": "Its flying lemur isn't a real lemur.",
+            "country:MYS": "Its flying lemur isn't a real lemur.",
+            "country:LKA": "Those are lorises. Close cousins, not lemurs.",
+            "country:AUS": "Koalas and possums, yes. No lemurs.",
+            "country:NZL": "No lemurs there. No monkeys either.",
+            "country:ZAF": "Those are bush babies. And it's no island.",
+            "country:TZA": "Those are bush babies. And it's no island."
+          }
+        },
+        {
+          "text": "Which country did the Pilgrims live in before sailing to America?",
+          "short": "The Pilgrims' home before America",
+          "seconds": 25,
+          "accept": [
+            "country:GBR",
+            "country:NLD"
+          ],
+          "obvious": [
+            "country:GBR"
+          ],
+          "top": [
+            "United Kingdom",
+            "Netherlands"
+          ],
+          "obviousName": "United Kingdom",
+          "says": {
+            "country:USA": "That's where they were going."
+          }
+        }
+      ],
+      "route": [
+        "country:PRT",
+        "country:MUS",
+        "country:BEL",
+        "country:GBR",
+        "country:BRA",
+        "country:MDG",
+        "country:NLD"
+      ],
+      "routeNames": [
+        "Portugal",
+        "Mauritius",
+        "Belgium",
+        "United Kingdom",
+        "Brazil",
+        "Madagascar",
+        "Netherlands"
+      ]
+    }
+  }
+}

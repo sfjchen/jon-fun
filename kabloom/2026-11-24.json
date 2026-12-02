@@ -1,0 +1,4333 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 30,
+  "sourceDate": "2026-11-24",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Celebrities",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Which celebrity chef runs a TV cooking competition?",
+        "accepted": [
+          "person:Q15280",
+          "person:xc-guy-fieri",
+          "person:xc-bobby-flay",
+          "person:xc-alton-brown",
+          "person:xc-tom-colicchio",
+          "person:xc-kristen-kish",
+          "person:xc-padma-lakshmi",
+          "person:xc-paul-hollywood",
+          "person:xc-prue-leith",
+          "person:xc-mary-berry",
+          "person:xc-buddy-valastro",
+          "person:xc-duff-goldman",
+          "person:xc-joe-bastianich",
+          "person:xc-christina-tosi",
+          "person:xc-aaron-sanchez",
+          "person:xc-graham-elliot",
+          "person:xc-anne-burrell",
+          "person:xc-rachael-ray",
+          "person:xc-robert-irvine",
+          "person:xc-ted-allen",
+          "person:xc-giada-de-laurentiis",
+          "person:xc-carla-hall",
+          "person:xc-nigella-lawson",
+          "person:Q426582",
+          "person:xc-marcus-samuelsson",
+          "person:xc-geoffrey-zakarian",
+          "person:xc-alex-guarnaschelli",
+          "person:xc-michael-symon",
+          "person:xc-masaharu-morimoto",
+          "person:xc-cat-cora",
+          "person:Q234606",
+          "person:xc-jose-andres",
+          "person:xc-marco-pierre-white",
+          "person:xc-curtis-stone",
+          "person:xc-tyler-florence",
+          "person:xc-wolfgang-puck",
+          "person:xc-emeril-lagasse",
+          "person:Q190051",
+          "person:xc-scott-conant",
+          "person:xc-maneet-chauhan",
+          "person:xc-antonia-lofaso",
+          "person:xc-sunny-anderson",
+          "person:xc-richard-blais",
+          "person:xc-gail-simmons",
+          "person:xc-valerie-bertinelli",
+          "person:xc-jet-tila",
+          "person:xc-stephanie-izard",
+          "person:xc-brooke-williamson",
+          "person:xc-amanda-freitag",
+          "person:xc-tiffani-faison",
+          "person:xc-molly-yeh",
+          "person:xc-kardea-brown",
+          "person:xc-jeff-mauro",
+          "person:xc-damaris-phillips",
+          "person:xc-antoni-porowski",
+          "person:xc-ming-tsai",
+          "person:xc-nancy-silverton",
+          "person:xc-marcus-wareing",
+          "person:xc-monica-galetti",
+          "person:xc-john-torode",
+          "person:xc-jacques-torres",
+          "person:xc-ludo-lefebvre",
+          "person:xc-nadiya-hussain",
+          "person:xc-heston-blumenthal",
+          "person:xc-ree-drummond",
+          "person:xc-dominique-crenn",
+          "person:xc-eric-ripert",
+          "person:xc-tom-kerridge",
+          "person:xc-raymond-blanc",
+          "person:xc-michel-roux-jr",
+          "person:xc-mario-batali",
+          "person:xc-andrew-zimmern",
+          "person:xc-daniel-boulud",
+          "person:xc-angela-hartnett",
+          "person:xc-jason-atherton",
+          "person:xc-rick-bayless",
+          "person:xc-david-chang",
+          "person:xc-sanjeev-kapoor",
+          "person:xc-vikas-khanna",
+          "person:xc-ainsley-harriott",
+          "person:xc-magda-gessler",
+          "person:xc-alvin-leung",
+          "person:xc-juna-rorimpandey",
+          "person:xc-bruno-barbieri",
+          "person:xc-antonino-cannavacciuolo",
+          "person:xc-carlo-cracco",
+          "person:xc-giorgio-locatelli",
+          "person:xc-jordi-cruz",
+          "person:xc-pepe-rodriguez",
+          "person:xc-tim-malzer",
+          "person:xc-ranveer-brar",
+          "person:xc-philippe-etchebest",
+          "person:xc-cyril-lignac",
+          "person:xc-helene-darroze",
+          "person:xc-george-calombaris",
+          "person:xc-gary-mehigan",
+          "person:xc-matt-preston",
+          "person:xc-manu-feildel",
+          "person:xc-gregg-wallace",
+          "person:xc-paola-carosella",
+          "person:xc-erick-jacquin",
+          "person:xc-henrique-fogaca",
+          "person:xc-herman-den-blijker",
+          "person:xc-nicole-byer",
+          "person:xc-gino-d-acampo",
+          "person:xc-bjorn-frantzen",
+          "person:xc-noel-fielding",
+          "person:xc-alison-hammond",
+          "person:xc-frank-rosin",
+          "person:xc-alberto-chicote",
+          "person:xc-alessandro-borghese",
+          "person:xc-steffen-henssler",
+          "person:xc-catalin-scarlatescu",
+          "person:xc-sorin-bontea",
+          "person:xc-ljubomir-stanisic",
+          "person:xc-robert-van-beckhoven",
+          "person:xc-racz-jeno",
+          "person:xc-mette-blomsterberg",
+          "person:xc-adriano-zumbo",
+          "person:xc-assaf-granit",
+          "person:xc-eyvind-hellstrm",
+          "person:xc-leif-mannerstrom"
+        ],
+        "publisherQuestion": {
+          "text": "Which celebrity chef runs a TV cooking competition?",
+          "short": "A chef with a TV cooking contest",
+          "seconds": 25,
+          "accept": [
+            "person:Q15280",
+            "person:xc-guy-fieri",
+            "person:xc-bobby-flay",
+            "person:xc-alton-brown",
+            "person:xc-tom-colicchio",
+            "person:xc-kristen-kish",
+            "person:xc-padma-lakshmi",
+            "person:xc-paul-hollywood",
+            "person:xc-prue-leith",
+            "person:xc-mary-berry",
+            "person:xc-buddy-valastro",
+            "person:xc-duff-goldman",
+            "person:xc-joe-bastianich",
+            "person:xc-christina-tosi",
+            "person:xc-aaron-sanchez",
+            "person:xc-graham-elliot",
+            "person:xc-anne-burrell",
+            "person:xc-rachael-ray",
+            "person:xc-robert-irvine",
+            "person:xc-ted-allen",
+            "person:xc-giada-de-laurentiis",
+            "person:xc-carla-hall",
+            "person:xc-nigella-lawson",
+            "person:Q426582",
+            "person:xc-marcus-samuelsson",
+            "person:xc-geoffrey-zakarian",
+            "person:xc-alex-guarnaschelli",
+            "person:xc-michael-symon",
+            "person:xc-masaharu-morimoto",
+            "person:xc-cat-cora",
+            "person:Q234606",
+            "person:xc-jose-andres",
+            "person:xc-marco-pierre-white",
+            "person:xc-curtis-stone",
+            "person:xc-tyler-florence",
+            "person:xc-wolfgang-puck",
+            "person:xc-emeril-lagasse",
+            "person:Q190051",
+            "person:xc-scott-conant",
+            "person:xc-maneet-chauhan",
+            "person:xc-antonia-lofaso",
+            "person:xc-sunny-anderson",
+            "person:xc-richard-blais",
+            "person:xc-gail-simmons",
+            "person:xc-valerie-bertinelli",
+            "person:xc-jet-tila",
+            "person:xc-stephanie-izard",
+            "person:xc-brooke-williamson",
+            "person:xc-amanda-freitag",
+            "person:xc-tiffani-faison",
+            "person:xc-molly-yeh",
+            "person:xc-kardea-brown",
+            "person:xc-jeff-mauro",
+            "person:xc-damaris-phillips",
+            "person:xc-antoni-porowski",
+            "person:xc-ming-tsai",
+            "person:xc-nancy-silverton",
+            "person:xc-marcus-wareing",
+            "person:xc-monica-galetti",
+            "person:xc-john-torode",
+            "person:xc-jacques-torres",
+            "person:xc-ludo-lefebvre",
+            "person:xc-nadiya-hussain",
+            "person:xc-heston-blumenthal",
+            "person:xc-ree-drummond",
+            "person:xc-dominique-crenn",
+            "person:xc-eric-ripert",
+            "person:xc-tom-kerridge",
+            "person:xc-raymond-blanc",
+            "person:xc-michel-roux-jr",
+            "person:xc-mario-batali",
+            "person:xc-andrew-zimmern",
+            "person:xc-daniel-boulud",
+            "person:xc-angela-hartnett",
+            "person:xc-jason-atherton",
+            "person:xc-rick-bayless",
+            "person:xc-david-chang",
+            "person:xc-sanjeev-kapoor",
+            "person:xc-vikas-khanna",
+            "person:xc-ainsley-harriott",
+            "person:xc-magda-gessler",
+            "person:xc-alvin-leung",
+            "person:xc-juna-rorimpandey",
+            "person:xc-bruno-barbieri",
+            "person:xc-antonino-cannavacciuolo",
+            "person:xc-carlo-cracco",
+            "person:xc-giorgio-locatelli",
+            "person:xc-jordi-cruz",
+            "person:xc-pepe-rodriguez",
+            "person:xc-tim-malzer",
+            "person:xc-ranveer-brar",
+            "person:xc-philippe-etchebest",
+            "person:xc-cyril-lignac",
+            "person:xc-helene-darroze",
+            "person:xc-george-calombaris",
+            "person:xc-gary-mehigan",
+            "person:xc-matt-preston",
+            "person:xc-manu-feildel",
+            "person:xc-gregg-wallace",
+            "person:xc-paola-carosella",
+            "person:xc-erick-jacquin",
+            "person:xc-henrique-fogaca",
+            "person:xc-herman-den-blijker",
+            "person:xc-nicole-byer",
+            "person:xc-gino-d-acampo",
+            "person:xc-bjorn-frantzen",
+            "person:xc-noel-fielding",
+            "person:xc-alison-hammond",
+            "person:xc-frank-rosin",
+            "person:xc-alberto-chicote",
+            "person:xc-alessandro-borghese",
+            "person:xc-steffen-henssler",
+            "person:xc-catalin-scarlatescu",
+            "person:xc-sorin-bontea",
+            "person:xc-ljubomir-stanisic",
+            "person:xc-robert-van-beckhoven",
+            "person:xc-racz-jeno",
+            "person:xc-mette-blomsterberg",
+            "person:xc-adriano-zumbo",
+            "person:xc-assaf-granit",
+            "person:xc-eyvind-hellstrm",
+            "person:xc-leif-mannerstrom"
+          ],
+          "obvious": [
+            "person:Q15280"
+          ],
+          "top": [
+            "Gordon Ramsay",
+            "Guy Fieri",
+            "Bobby Flay",
+            "Alton Brown",
+            "Tom Colicchio",
+            "Kristen Kish",
+            "Padma Lakshmi",
+            "Paul Hollywood"
+          ],
+          "obviousName": "Gordon Ramsay",
+          "says": {
+            "person:Q214477": "She taught America to cook. No contests, though.",
+            "person:xc-ina-garten": "She cooks for her friends. No contests.",
+            "person:xc-paula-deen": "She cooks with butter. No contest of her own.",
+            "person:xc-salt-bae": "He salts steaks on Instagram. No TV contest.",
+            "person:colonel-sanders": "He sold fried chicken. No TV contest.",
+            "person:Q83287": "Her show has chefs. No contest, though.",
+            "person:Q6096": "He cooks with Martha. He's no chef, though.",
+            "person:xc-nick-digiovanni": "He competed on one. He doesn't run one.",
+            "person:xc-uncle-roger": "He roasts cooks online. No TV contest.",
+            "person:xc-jeremy-allen-white": "He plays a chef on TV. He isn't one."
+          },
+          "hint": "Think of Hell's Kitchen."
+        }
+      },
+      {
+        "prompt": "Which star is known as “the King”?",
+        "accepted": [
+          "person:elvis-presley",
+          "person:michael-jackson",
+          "person:Q36159",
+          "person:xa-richard-petty",
+          "person:Q9434",
+          "person:pele",
+          "person:Q71243",
+          "person:xc-jerry-lawler",
+          "person:Q188969",
+          "person:xc-george-strait",
+          "person:bob-marley",
+          "person:Q9535",
+          "person:Q213854",
+          "person:Q170328",
+          "person:Q187198",
+          "person:xc-felix-hernandez",
+          "person:xa-henrik-lundqvist",
+          "person:xa-derrick-henry",
+          "person:Q1426",
+          "person:Q137042",
+          "person:xc-king-von",
+          "person:xc-joe-exotic",
+          "person:Q43274",
+          "person:Q272591",
+          "person:Q44333953",
+          "person:Q165911",
+          "person:Q46755",
+          "person:Q295919",
+          "person:Q311607",
+          "person:Q179157",
+          "person:Q214227",
+          "person:Q130798",
+          "person:Q44567",
+          "person:xa-randy-savage",
+          "person:Q39829",
+          "person:xc-howard-stern",
+          "person:Q10132",
+          "person:Q47122",
+          "person:Q214959",
+          "person:xc-g-dragon",
+          "person:xc-romeo-santos",
+          "person:Q191499",
+          "person:Q310819",
+          "person:Q159347",
+          "person:Q217839",
+          "person:Q5608",
+          "person:Q44561",
+          "person:xc-vicente-fernandez",
+          "person:Q1354960",
+          "person:Q45901",
+          "person:Q1000592",
+          "person:xa-ryan-garcia",
+          "person:xc-king-bach",
+          "person:tutankhamun",
+          "person:Q155700",
+          "person:Q106839925",
+          "nature:xn-regulus"
+        ],
+        "publisherQuestion": {
+          "text": "Which star is known as “the King”?",
+          "short": "Known as “the King”",
+          "seconds": 25,
+          "accept": [
+            "person:elvis-presley",
+            "person:michael-jackson",
+            "person:Q36159",
+            "person:xa-richard-petty",
+            "person:Q9434",
+            "person:pele",
+            "person:Q71243",
+            "person:xc-jerry-lawler",
+            "person:Q188969",
+            "person:xc-george-strait",
+            "person:bob-marley",
+            "person:Q9535",
+            "person:Q213854",
+            "person:Q170328",
+            "person:Q187198",
+            "person:xc-felix-hernandez",
+            "person:xa-henrik-lundqvist",
+            "person:xa-derrick-henry",
+            "person:Q1426",
+            "person:Q137042",
+            "person:xc-king-von",
+            "person:xc-joe-exotic",
+            "person:Q43274",
+            "person:Q272591",
+            "person:Q44333953",
+            "person:Q165911",
+            "person:Q46755",
+            "person:Q295919",
+            "person:Q311607",
+            "person:Q179157",
+            "person:Q214227",
+            "person:Q130798",
+            "person:Q44567",
+            "person:xa-randy-savage",
+            "person:Q39829",
+            "person:xc-howard-stern",
+            "person:Q10132",
+            "person:Q47122",
+            "person:Q214959",
+            "person:xc-g-dragon",
+            "person:xc-romeo-santos",
+            "person:Q191499",
+            "person:Q310819",
+            "person:Q159347",
+            "person:Q217839",
+            "person:Q5608",
+            "person:Q44561",
+            "person:xc-vicente-fernandez",
+            "person:Q1354960",
+            "person:Q45901",
+            "person:Q1000592",
+            "person:xa-ryan-garcia",
+            "person:xc-king-bach",
+            "person:tutankhamun",
+            "person:Q155700",
+            "person:Q106839925",
+            "nature:xn-regulus"
+          ],
+          "obvious": [
+            "person:elvis-presley"
+          ],
+          "top": [
+            "Elvis Presley",
+            "Michael Jackson",
+            "LeBron James",
+            "Richard Petty",
+            "Arnold Palmer",
+            "Pelé",
+            "Clark Gable",
+            "Jerry Lawler"
+          ],
+          "obviousName": "Elvis Presley",
+          "says": {
+            "person:martin-luther-king-jr": "King is his last name. The question wants a nickname.",
+            "person:Q213430": "King is his last name. The question wants a nickname.",
+            "person:xc-don-king": "King is his last name. The question wants a nickname.",
+            "person:Q234544": "King is her last name. The question wants a nickname.",
+            "person:Q54527": "King is her last name. The question wants a nickname.",
+            "person:Q217787": "King is her last name. The question wants a nickname.",
+            "person:Q36153": "That's a queen. The question wants a king.",
+            "person:Q1744": "That's a queen. The question wants a king.",
+            "person:aretha-franklin": "That's a queen. The question wants a king.",
+            "person:Q1112005": "That's a queen. The question wants a king.",
+            "person:queen-elizabeth-ii": "That's a queen. The question wants a king.",
+            "person:freddie-mercury": "He sang in Queen. No crown of his own.",
+            "person:prince": "A prince, not a king. One step short.",
+            "person:muhammad-ali": "He was “the Greatest”. No crown.",
+            "person:Q41421": "He was “His Airness”. No crown.",
+            "person:Q1225": "He's “the Boss”. No crown.",
+            "person:Q5950": "He was the Godfather of Soul. No crown.",
+            "person:chadwick-boseman": "He played a king. The question wants a nickname."
+          },
+          "hint": "Think of rock and roll."
+        }
+      },
+      {
+        "prompt": "Name an actor who has played Superman.",
+        "accepted": [
+          "person:Q295498",
+          "person:Q174311",
+          "person:xc-david-corenswet",
+          "person:Q200261",
+          "person:xc-brandon-routh",
+          "person:xc-dean-cain",
+          "person:xc-tyler-hoechlin",
+          "person:xc-george-reeves",
+          "person:xc-kirk-alyn",
+          "person:Q42869",
+          "person:xc-tim-daly",
+          "person:xc-george-newbern",
+          "person:Q212064",
+          "person:Q313039",
+          "person:xc-jack-quaid",
+          "person:Q295502",
+          "person:xc-jerry-o-connell",
+          "person:xc-bud-collyer",
+          "person:xc-gerard-christopher",
+          "person:xc-john-haymes-newton",
+          "person:xc-benjamin-bratt",
+          "person:xc-yuri-lowenthal",
+          "person:xc-nolan-north",
+          "person:Q315340",
+          "person:Q207506",
+          "person:Q312161",
+          "person:Q296774",
+          "person:Q214223",
+          "person:Q483118"
+        ],
+        "publisherQuestion": {
+          "text": "Name an actor who has played Superman.",
+          "short": "Played Superman",
+          "seconds": 25,
+          "accept": [
+            "person:Q295498",
+            "person:Q174311",
+            "person:xc-david-corenswet",
+            "person:Q200261",
+            "person:xc-brandon-routh",
+            "person:xc-dean-cain",
+            "person:xc-tyler-hoechlin",
+            "person:xc-george-reeves",
+            "person:xc-kirk-alyn",
+            "person:Q42869",
+            "person:xc-tim-daly",
+            "person:xc-george-newbern",
+            "person:Q212064",
+            "person:Q313039",
+            "person:xc-jack-quaid",
+            "person:Q295502",
+            "person:xc-jerry-o-connell",
+            "person:xc-bud-collyer",
+            "person:xc-gerard-christopher",
+            "person:xc-john-haymes-newton",
+            "person:xc-benjamin-bratt",
+            "person:xc-yuri-lowenthal",
+            "person:xc-nolan-north",
+            "person:Q315340",
+            "person:Q207506",
+            "person:Q312161",
+            "person:Q296774",
+            "person:Q214223",
+            "person:Q483118"
+          ],
+          "obvious": [
+            "person:Q295498",
+            "person:Q174311",
+            "person:xc-david-corenswet"
+          ],
+          "top": [
+            "Henry Cavill",
+            "Christopher Reeve",
+            "David Corenswet",
+            "Tom Welling",
+            "Brandon Routh",
+            "Dean Cain",
+            "Tyler Hoechlin",
+            "George Reeves"
+          ],
+          "obviousName": "Henry Cavill",
+          "says": {
+            "person:Q36767": "That's Batman. Wrong cape.",
+            "person:Q45772": "That's Batman. Wrong cape.",
+            "person:Q138005": "That's Batman. Wrong cape.",
+            "person:Q23844": "That's Batman. Wrong cape.",
+            "person:Q191084": "That's Batman. Wrong cape.",
+            "person:Q351156": "That's Batman. Wrong cape.",
+            "person:Q2023710": "That's Spider-Man. No cape at all.",
+            "person:Q165524": "That's Spider-Man. No cape at all.",
+            "person:Q23891": "That's Spider-Man. No cape at all.",
+            "person:Q139638": "That's Shazam. Red suit, other hero.",
+            "person:Q315271": "That's Aquaman. Same league, other hero.",
+            "person:Q508049": "That's the Flash. Same league, other hero.",
+            "person:Q185654": "That's Wonder Woman. Same league, other hero.",
+            "person:xc-lynda-carter": "That's Wonder Woman. Same league, other hero.",
+            "person:Q10738": "That's Black Adam. He fought him, though.",
+            "person:Q178348": "That's Captain America. Other universe.",
+            "person:Q54314": "That's Thor. He has the cape, though.",
+            "person:Q165219": "That's Iron Man. Other universe.",
+            "person:Q46677": "That's Supergirl. His cousin.",
+            "person:xc-helen-slater": "That's Supergirl. His cousin.",
+            "person:xc-sasha-calle": "That's Supergirl. His cousin.",
+            "person:xc-milly-alcock": "That's Supergirl. His cousin.",
+            "person:xc-michael-rosenbaum": "That's Lex Luthor. The bald one.",
+            "person:Q150943": "That's Lex Luthor. The bad guy.",
+            "person:Q219512": "That's Lex Luthor. The bad guy.",
+            "person:Q298347": "That's Lex Luthor. The bald one.",
+            "person:Q25144": "That's Lex Luthor. The bad guy.",
+            "person:Q481832": "That's Lois Lane. She gets the story.",
+            "person:Q234471": "That's Lois Lane. She gets the story.",
+            "person:Q15937109": "That's Lois Lane. She gets the story.",
+            "person:Q181490": "That's Lois Lane. She gets the story.",
+            "person:Q129817": "That's his father on Krypton.",
+            "person:marlon-brando": "That's his father on Krypton.",
+            "person:Q11930": "That's his dad on the farm."
+          },
+          "hint": "Think of Man of Steel."
+        }
+      },
+      {
+        "prompt": "Which superstar kept a chimpanzee as a pet?",
+        "accepted": [
+          "person:michael-jackson",
+          "person:elvis-presley",
+          "person:xc-leo-ferre"
+        ],
+        "publisherQuestion": {
+          "text": "Which superstar kept a chimpanzee as a pet?",
+          "short": "A pet chimpanzee",
+          "seconds": 25,
+          "accept": [
+            "person:michael-jackson",
+            "person:elvis-presley",
+            "person:xc-leo-ferre"
+          ],
+          "obvious": [
+            "person:michael-jackson"
+          ],
+          "top": [
+            "Michael Jackson",
+            "Elvis Presley",
+            "Léo Ferré"
+          ],
+          "obviousName": "Michael Jackson",
+          "says": {
+            "person:Q34086": "That was a capuchin monkey. Not a chimp.",
+            "person:jane-goodall": "She studied them in the wild. No pets.",
+            "person:ronald-reagan": "He acted with one in a movie. No pet.",
+            "person:Q43203": "That was an orangutan, and only in the movies.",
+            "person:Q188792": "Ross's monkey was a capuchin. And not his.",
+            "person:Q79031": "Tigers. Not chimps.",
+            "person:Q47899": "A kinkajou. Not a chimp.",
+            "person:salvador-dali": "An ocelot and an anteater. No chimp."
+          },
+          "shy": true
+        }
+      },
+      {
+        "prompt": "Which singer's life story became a hit movie?",
+        "accepted": [
+          "person:elvis-presley",
+          "person:michael-jackson",
+          "person:freddie-mercury",
+          "person:Q2808",
+          "person:bob-marley",
+          "person:johnny-cash",
+          "person:Q544387",
+          "person:whitney-houston",
+          "person:Q392",
+          "person:Q1225",
+          "person:amy-winehouse",
+          "person:aretha-franklin",
+          "person:tina-turner",
+          "person:Q23543",
+          "person:tupac-shakur",
+          "person:Q179157",
+          "person:Q5608",
+          "person:Q6060",
+          "person:prince",
+          "person:Q272931",
+          "person:Q233253",
+          "person:Q273080",
+          "person:Q206181",
+          "person:Q309725",
+          "person:Q5977",
+          "person:jim-morrison",
+          "person:Q5950",
+          "person:Q202729",
+          "person:edith-piaf",
+          "person:judy-garland",
+          "person:Q104358",
+          "person:Q174957",
+          "person:Q128297",
+          "person:john-lennon",
+          "person:Q47875",
+          "person:Q8349",
+          "person:Q6078",
+          "person:Q173637",
+          "person:Q36804",
+          "person:Q313013",
+          "person:xc-frankie-valli",
+          "person:Q207867",
+          "person:Q47878",
+          "person:david-bowie",
+          "person:xc-liberace",
+          "person:Q311267",
+          "person:Q14313",
+          "person:Q5105",
+          "person:xc-helen-reddy",
+          "person:Q1250861",
+          "person:jimi-hendrix",
+          "person:janis-joplin",
+          "person:kurt-cobain",
+          "person:Q231106",
+          "person:xc-cherie-currie",
+          "person:xc-vince-neil",
+          "person:xc-tommy-lee",
+          "person:xc-nikki-sixx",
+          "person:xc-al-jolson",
+          "person:xc-fanny-brice",
+          "person:Q11617",
+          "person:xc-jenni-rivera",
+          "person:dolly-parton",
+          "person:Q15873",
+          "person:Q15880",
+          "person:Q34086",
+          "person:Q42493",
+          "person:Q26876",
+          "person:Q36153",
+          "person:Q1744",
+          "person:Q29564107",
+          "person:Q19848",
+          "person:Q83287",
+          "person:Q11975",
+          "person:Q3626966",
+          "person:Q775231",
+          "person:Q3626950",
+          "person:Q2756349",
+          "person:Q3624971",
+          "person:Q201656",
+          "person:Q191088",
+          "person:Q210172",
+          "person:Q151892",
+          "person:Q17198340",
+          "person:Q41173",
+          "person:Q63243883",
+          "person:Q47447",
+          "person:Q13605596",
+          "person:Q52151598",
+          "person:Q28561969",
+          "person:Q29388200",
+          "person:avicii",
+          "person:Q15935",
+          "person:Q62766",
+          "person:Q2121062",
+          "person:Q155700",
+          "person:Q2643",
+          "person:Q2599",
+          "person:Q2632",
+          "person:Q295919",
+          "person:ozzy-osbourne",
+          "person:luciano-pavarotti",
+          "person:Q42402",
+          "person:Q40715",
+          "person:Q160009",
+          "person:Q82222",
+          "person:Q5921",
+          "person:Q22338877",
+          "person:Q21075020",
+          "person:Q16236223",
+          "person:Q20514446",
+          "person:Q229375",
+          "person:Q1785"
+        ],
+        "publisherQuestion": {
+          "text": "Which singer's life story became a hit movie?",
+          "short": "A life story that became a movie",
+          "seconds": 25,
+          "accept": [
+            "person:elvis-presley",
+            "person:michael-jackson",
+            "person:freddie-mercury",
+            "person:Q2808",
+            "person:bob-marley",
+            "person:johnny-cash",
+            "person:Q544387",
+            "person:whitney-houston",
+            "person:Q392",
+            "person:Q1225",
+            "person:amy-winehouse",
+            "person:aretha-franklin",
+            "person:tina-turner",
+            "person:Q23543",
+            "person:tupac-shakur",
+            "person:Q179157",
+            "person:Q5608",
+            "person:Q6060",
+            "person:prince",
+            "person:Q272931",
+            "person:Q233253",
+            "person:Q273080",
+            "person:Q206181",
+            "person:Q309725",
+            "person:Q5977",
+            "person:jim-morrison",
+            "person:Q5950",
+            "person:Q202729",
+            "person:edith-piaf",
+            "person:judy-garland",
+            "person:Q104358",
+            "person:Q174957",
+            "person:Q128297",
+            "person:john-lennon",
+            "person:Q47875",
+            "person:Q8349",
+            "person:Q6078",
+            "person:Q173637",
+            "person:Q36804",
+            "person:Q313013",
+            "person:xc-frankie-valli",
+            "person:Q207867",
+            "person:Q47878",
+            "person:david-bowie",
+            "person:xc-liberace",
+            "person:Q311267",
+            "person:Q14313",
+            "person:Q5105",
+            "person:xc-helen-reddy",
+            "person:Q1250861",
+            "person:jimi-hendrix",
+            "person:janis-joplin",
+            "person:kurt-cobain",
+            "person:Q231106",
+            "person:xc-cherie-currie",
+            "person:xc-vince-neil",
+            "person:xc-tommy-lee",
+            "person:xc-nikki-sixx",
+            "person:xc-al-jolson",
+            "person:xc-fanny-brice",
+            "person:Q11617",
+            "person:xc-jenni-rivera",
+            "person:dolly-parton",
+            "person:Q15873",
+            "person:Q15880",
+            "person:Q34086",
+            "person:Q42493",
+            "person:Q26876",
+            "person:Q36153",
+            "person:Q1744",
+            "person:Q29564107",
+            "person:Q19848",
+            "person:Q83287",
+            "person:Q11975",
+            "person:Q3626966",
+            "person:Q775231",
+            "person:Q3626950",
+            "person:Q2756349",
+            "person:Q3624971",
+            "person:Q201656",
+            "person:Q191088",
+            "person:Q210172",
+            "person:Q151892",
+            "person:Q17198340",
+            "person:Q41173",
+            "person:Q63243883",
+            "person:Q47447",
+            "person:Q13605596",
+            "person:Q52151598",
+            "person:Q28561969",
+            "person:Q29388200",
+            "person:avicii",
+            "person:Q15935",
+            "person:Q62766",
+            "person:Q2121062",
+            "person:Q155700",
+            "person:Q2643",
+            "person:Q2599",
+            "person:Q2632",
+            "person:Q295919",
+            "person:ozzy-osbourne",
+            "person:luciano-pavarotti",
+            "person:Q42402",
+            "person:Q40715",
+            "person:Q160009",
+            "person:Q82222",
+            "person:Q5921",
+            "person:Q22338877",
+            "person:Q21075020",
+            "person:Q16236223",
+            "person:Q20514446",
+            "person:Q229375",
+            "person:Q1785"
+          ],
+          "obvious": [
+            "person:elvis-presley",
+            "person:michael-jackson"
+          ],
+          "top": [
+            "Elvis Presley",
+            "Michael Jackson",
+            "Freddie Mercury",
+            "Elton John",
+            "Bob Marley",
+            "Johnny Cash",
+            "Ray Charles",
+            "Whitney Houston"
+          ],
+          "obviousName": "Elvis Presley",
+          "says": {
+            "person:wolfgang-amadeus-mozart": "Amadeus was a hit. But he wrote music, he didn't sing it.",
+            "person:Q4636": "She starred in one. It wasn't her own life.",
+            "person:Q469954": "He played the singer. Name the singer.",
+            "person:xc-jaafar-jackson": "He played the singer. Name the singer.",
+            "person:Q375590": "He played the singer. Name the singer.",
+            "person:Q16239385": "He played the singer. Name the singer.",
+            "person:Q19877770": "He played the singer. Name the singer.",
+            "person:Q185140": "He played the singer. Name the singer.",
+            "person:Q171905": "He played the singer. Name the singer."
+          }
+        }
+      },
+      {
+        "prompt": "Which famous chef has a restaurant with three Michelin stars?",
+        "accepted": [
+          "person:Q15280",
+          "person:xc-heston-blumenthal",
+          "person:xc-thomas-keller",
+          "person:xc-alain-ducasse",
+          "person:xc-massimo-bottura",
+          "person:xc-eric-ripert",
+          "person:xc-clare-smyth",
+          "person:xc-daniel-humm",
+          "person:xc-dominique-crenn",
+          "person:xc-anne-sophie-pic",
+          "person:xc-pierre-gagnaire",
+          "person:xc-corey-lee",
+          "person:xc-bjorn-frantzen",
+          "person:xc-yannick-alleno",
+          "person:xc-alain-passard",
+          "person:xc-martin-berasategui",
+          "person:xc-dabiz-munoz",
+          "person:xc-mauro-colagreco",
+          "person:xc-helene-darroze",
+          "person:xc-simon-rogan",
+          "person:xc-alain-roux",
+          "person:xc-joan-roca",
+          "person:xc-brett-graham",
+          "person:xc-rasmus-kofoed",
+          "person:xc-rene-redzepi",
+          "person:xc-joel-robuchon",
+          "person:xc-paul-bocuse",
+          "person:xc-marco-pierre-white",
+          "person:xc-ferran-adria",
+          "person:xc-grant-achatz",
+          "person:xc-masa-takayama",
+          "person:xc-guy-savoy",
+          "person:xc-michel-roux",
+          "person:xc-jiro-ono",
+          "person:xc-jean-georges-vongerichten",
+          "person:xc-daniel-boulud",
+          "person:xc-curtis-duffy",
+          "person:xc-jordi-cruz"
+        ],
+        "publisherQuestion": {
+          "text": "Which famous chef has a restaurant with three Michelin stars?",
+          "short": "Three Michelin stars",
+          "seconds": 25,
+          "accept": [
+            "person:Q15280",
+            "person:xc-heston-blumenthal",
+            "person:xc-thomas-keller",
+            "person:xc-alain-ducasse",
+            "person:xc-massimo-bottura",
+            "person:xc-eric-ripert",
+            "person:xc-clare-smyth",
+            "person:xc-daniel-humm",
+            "person:xc-dominique-crenn",
+            "person:xc-anne-sophie-pic",
+            "person:xc-pierre-gagnaire",
+            "person:xc-corey-lee",
+            "person:xc-bjorn-frantzen",
+            "person:xc-yannick-alleno",
+            "person:xc-alain-passard",
+            "person:xc-martin-berasategui",
+            "person:xc-dabiz-munoz",
+            "person:xc-mauro-colagreco",
+            "person:xc-helene-darroze",
+            "person:xc-simon-rogan",
+            "person:xc-alain-roux",
+            "person:xc-joan-roca",
+            "person:xc-brett-graham",
+            "person:xc-rasmus-kofoed",
+            "person:xc-rene-redzepi",
+            "person:xc-joel-robuchon",
+            "person:xc-paul-bocuse",
+            "person:xc-marco-pierre-white",
+            "person:xc-ferran-adria",
+            "person:xc-grant-achatz",
+            "person:xc-masa-takayama",
+            "person:xc-guy-savoy",
+            "person:xc-michel-roux",
+            "person:xc-jiro-ono",
+            "person:xc-jean-georges-vongerichten",
+            "person:xc-daniel-boulud",
+            "person:xc-curtis-duffy",
+            "person:xc-jordi-cruz"
+          ],
+          "obvious": [
+            "person:Q15280"
+          ],
+          "top": [
+            "Gordon Ramsay",
+            "Heston Blumenthal",
+            "Thomas Keller",
+            "Alain Ducasse",
+            "Massimo Bottura",
+            "Eric Ripert",
+            "Clare Smyth",
+            "Daniel Humm"
+          ],
+          "obviousName": "Gordon Ramsay",
+          "says": {
+            "person:xc-guy-fieri": "Flavortown has no Michelin stars.",
+            "person:xc-bobby-flay": "One star, once. Never three.",
+            "person:xc-wolfgang-puck": "Two stars was his best.",
+            "person:Q190051": "No Michelin stars for him.",
+            "person:xc-emeril-lagasse": "No Michelin stars for him.",
+            "person:xc-jose-andres": "Two stars is his best.",
+            "person:xc-nobu-matsuhisa": "One star was his best.",
+            "person:xc-masaharu-morimoto": "One star was his best.",
+            "person:xc-david-chang": "Two stars was his best.",
+            "person:xc-curtis-stone": "One star at a time. Never three.",
+            "person:xc-raymond-blanc": "Two stars, for forty years. Never three.",
+            "person:xc-tom-kerridge": "Two stars, in a pub. Never three.",
+            "person:xc-michel-roux-jr": "Two stars was his best.",
+            "person:xc-marcus-wareing": "Two stars was his best.",
+            "person:xc-jason-atherton": "Two stars is his best.",
+            "person:Q426582": "He wrote about kitchens. No stars of his own.",
+            "person:xc-rachael-ray": "No restaurant, no stars.",
+            "person:Q234606": "No restaurant, no stars.",
+            "person:Q214477": "She never ran a restaurant.",
+            "person:xc-alton-brown": "No Michelin stars for him.",
+            "person:xc-giada-de-laurentiis": "No Michelin stars for her.",
+            "person:xc-rick-stein": "No Michelin stars for him.",
+            "person:xc-salt-bae": "Gold on the steak. No stars on the door."
+          },
+          "shy": true
+        }
+      },
+      {
+        "prompt": "Which star was once married to Elvis Presley's daughter?",
+        "accepted": [
+          "person:michael-jackson",
+          "person:Q42869",
+          "person:xc-danny-keough",
+          "person:xc-michael-lockwood"
+        ],
+        "publisherQuestion": {
+          "text": "Which star was once married to Elvis Presley's daughter?",
+          "short": "Married Elvis Presley's daughter",
+          "seconds": 25,
+          "accept": [
+            "person:michael-jackson",
+            "person:Q42869",
+            "person:xc-danny-keough",
+            "person:xc-michael-lockwood"
+          ],
+          "obvious": [
+            "person:michael-jackson"
+          ],
+          "top": [
+            "Michael Jackson",
+            "Nicolas Cage",
+            "Danny Keough",
+            "Michael Lockwood"
+          ],
+          "obviousName": "Michael Jackson",
+          "says": {
+            "person:elvis-presley": "He's the father.",
+            "person:Q234773": "That's her mother.",
+            "person:Q237324": "That's the daughter. Name a husband.",
+            "person:xc-riley-keough": "That's the granddaughter.",
+            "person:Q469954": "He played Elvis. He didn't marry into the family.",
+            "person:Q53909401": "He played Elvis. He didn't marry into the family."
+          },
+          "shy": true
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "person:Q15280",
+        "label": "Gordon Ramsay",
+        "aliases": [
+          "Gordon J. Ramsay",
+          "Gordon James Ramsay",
+          "Chef Ramsay",
+          "Gordon Ramsey",
+          "Chef Ramsey",
+          "Chef Gordon Ramsay",
+          "Gordon Ramsay Jr"
+        ]
+      },
+      {
+        "id": "person:xc-guy-fieri",
+        "label": "Guy Fieri",
+        "aliases": [
+          "guy fieri chef",
+          "guy ramsay fieri",
+          "guy ferry",
+          "the mayor of flavortown",
+          "guy fieri food network"
+        ]
+      },
+      {
+        "id": "person:xc-bobby-flay",
+        "label": "Bobby Flay",
+        "aliases": [
+          "robert flay",
+          "robert william flay",
+          "chef bobby flay"
+        ]
+      },
+      {
+        "id": "person:xc-alton-brown",
+        "label": "Alton Brown",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-tom-colicchio",
+        "label": "Tom Colicchio",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-kristen-kish",
+        "label": "Kristen Kish",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-padma-lakshmi",
+        "label": "Padma Lakshmi",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-paul-hollywood",
+        "label": "Paul Hollywood",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-prue-leith",
+        "label": "Prue Leith",
+        "aliases": [
+          "dame prue leith"
+        ]
+      },
+      {
+        "id": "person:xc-mary-berry",
+        "label": "Mary Berry",
+        "aliases": [
+          "dame mary berry",
+          "mary rosa alleyne berry"
+        ]
+      },
+      {
+        "id": "person:xc-buddy-valastro",
+        "label": "Buddy Valastro",
+        "aliases": [
+          "Cake Boss"
+        ]
+      },
+      {
+        "id": "person:xc-duff-goldman",
+        "label": "Duff Goldman",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-joe-bastianich",
+        "label": "Joe Bastianich",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-christina-tosi",
+        "label": "Christina Tosi",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-aaron-sanchez",
+        "label": "Aarón Sánchez",
+        "aliases": [
+          "Aaron Sanchez"
+        ]
+      },
+      {
+        "id": "person:xc-graham-elliot",
+        "label": "Graham Elliot",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-anne-burrell",
+        "label": "Anne Burrell",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-rachael-ray",
+        "label": "Rachael Ray",
+        "aliases": [
+          "Rachel Ray"
+        ]
+      },
+      {
+        "id": "person:xc-robert-irvine",
+        "label": "Robert Irvine",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-ted-allen",
+        "label": "Ted Allen",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-giada-de-laurentiis",
+        "label": "Giada De Laurentiis",
+        "aliases": [
+          "Giada"
+        ]
+      },
+      {
+        "id": "person:xc-carla-hall",
+        "label": "Carla Hall",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-nigella-lawson",
+        "label": "Nigella Lawson",
+        "aliases": [
+          "nigella lucy lawson"
+        ]
+      },
+      {
+        "id": "person:Q426582",
+        "label": "Anthony Bourdain",
+        "aliases": [
+          "Tony Michael Bourdain",
+          "Anthony M. Bourdain",
+          "Anthony Michael \"Tony\" Bourdain",
+          "Tony M. Bourdain"
+        ]
+      },
+      {
+        "id": "person:xc-marcus-samuelsson",
+        "label": "Marcus Samuelsson",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-geoffrey-zakarian",
+        "label": "Geoffrey Zakarian",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-alex-guarnaschelli",
+        "label": "Alex Guarnaschelli",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-michael-symon",
+        "label": "Michael Symon",
+        "aliases": [
+          "chef michael symon"
+        ]
+      },
+      {
+        "id": "person:xc-masaharu-morimoto",
+        "label": "Masaharu Morimoto",
+        "aliases": [
+          "Morimoto"
+        ]
+      },
+      {
+        "id": "person:xc-cat-cora",
+        "label": "Cat Cora",
+        "aliases": []
+      },
+      {
+        "id": "person:Q234606",
+        "label": "Martha Stewart",
+        "aliases": [
+          "Martha Helen Grace Kostyra",
+          "Martha Helen Grace Stewart",
+          "Martha Helen Kostyra",
+          "Martha Helen Stewart",
+          "Martha Kostyra Stewart"
+        ]
+      },
+      {
+        "id": "person:xc-jose-andres",
+        "label": "José Andrés",
+        "aliases": [
+          "Jose Andres"
+        ]
+      },
+      {
+        "id": "person:xc-marco-pierre-white",
+        "label": "Marco Pierre White",
+        "aliases": [
+          "mpw"
+        ]
+      },
+      {
+        "id": "person:xc-curtis-stone",
+        "label": "Curtis Stone",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-tyler-florence",
+        "label": "Tyler Florence",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-wolfgang-puck",
+        "label": "Wolfgang Puck",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-emeril-lagasse",
+        "label": "Emeril Lagasse",
+        "aliases": [
+          "Emeril"
+        ]
+      },
+      {
+        "id": "person:Q190051",
+        "label": "Jamie Oliver",
+        "aliases": [
+          "James Oliver",
+          "James Trevor Oliver",
+          "Jamie Trevor Oliver",
+          "Jamie Olive Oil",
+          "Mr. Chilli Jam",
+          "the naked chef"
+        ]
+      },
+      {
+        "id": "person:xc-scott-conant",
+        "label": "Scott Conant",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-maneet-chauhan",
+        "label": "Maneet Chauhan",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-antonia-lofaso",
+        "label": "Antonia Lofaso",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-sunny-anderson",
+        "label": "Sunny Anderson",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-richard-blais",
+        "label": "Richard Blais",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-gail-simmons",
+        "label": "Gail Simmons",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-valerie-bertinelli",
+        "label": "Valerie Bertinelli",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-jet-tila",
+        "label": "Jet Tila",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-stephanie-izard",
+        "label": "Stephanie Izard",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-brooke-williamson",
+        "label": "Brooke Williamson",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-amanda-freitag",
+        "label": "Amanda Freitag",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-tiffani-faison",
+        "label": "Tiffani Faison",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-molly-yeh",
+        "label": "Molly Yeh",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-kardea-brown",
+        "label": "Kardea Brown",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-jeff-mauro",
+        "label": "Jeff Mauro",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-damaris-phillips",
+        "label": "Damaris Phillips",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-antoni-porowski",
+        "label": "Antoni Porowski",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-ming-tsai",
+        "label": "Ming Tsai",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-nancy-silverton",
+        "label": "Nancy Silverton",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-marcus-wareing",
+        "label": "Marcus Wareing",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-monica-galetti",
+        "label": "Monica Galetti",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-john-torode",
+        "label": "John Torode",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-jacques-torres",
+        "label": "Jacques Torres",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-ludo-lefebvre",
+        "label": "Ludo Lefebvre",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-nadiya-hussain",
+        "label": "Nadiya Hussain",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-heston-blumenthal",
+        "label": "Heston Blumenthal",
+        "aliases": [
+          "Heston",
+          "heston marc blumenthal"
+        ]
+      },
+      {
+        "id": "person:xc-ree-drummond",
+        "label": "Ree Drummond",
+        "aliases": [
+          "The Pioneer Woman",
+          "Pioneer Woman"
+        ]
+      },
+      {
+        "id": "person:xc-dominique-crenn",
+        "label": "Dominique Crenn",
+        "aliases": [
+          "chef crenn"
+        ]
+      },
+      {
+        "id": "person:xc-eric-ripert",
+        "label": "Eric Ripert",
+        "aliases": [
+          "chef ripert"
+        ]
+      },
+      {
+        "id": "person:xc-tom-kerridge",
+        "label": "Tom Kerridge",
+        "aliases": [
+          "chef tom kerridge"
+        ]
+      },
+      {
+        "id": "person:xc-raymond-blanc",
+        "label": "Raymond Blanc",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-michel-roux-jr",
+        "label": "Michel Roux Jr",
+        "aliases": [
+          "Michel Roux Junior"
+        ]
+      },
+      {
+        "id": "person:xc-mario-batali",
+        "label": "Mario Batali",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-andrew-zimmern",
+        "label": "Andrew Zimmern",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-daniel-boulud",
+        "label": "Daniel Boulud",
+        "aliases": [
+          "chef boulud"
+        ]
+      },
+      {
+        "id": "person:xc-angela-hartnett",
+        "label": "Angela Hartnett",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-jason-atherton",
+        "label": "Jason Atherton",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-rick-bayless",
+        "label": "Rick Bayless",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-david-chang",
+        "label": "David Chang",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-sanjeev-kapoor",
+        "label": "Sanjeev Kapoor",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-vikas-khanna",
+        "label": "Vikas Khanna",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-ainsley-harriott",
+        "label": "Ainsley Harriott",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-magda-gessler",
+        "label": "Magda Gessler",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-alvin-leung",
+        "label": "Alvin Leung",
+        "aliases": [
+          "Demon Chef"
+        ]
+      },
+      {
+        "id": "person:xc-juna-rorimpandey",
+        "label": "Juna Rorimpandey",
+        "aliases": [
+          "Chef Juna",
+          "Juna"
+        ]
+      },
+      {
+        "id": "person:xc-bruno-barbieri",
+        "label": "Bruno Barbieri",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-antonino-cannavacciuolo",
+        "label": "Antonino Cannavacciuolo",
+        "aliases": [
+          "Cannavacciuolo",
+          "Chef Cannavacciuolo"
+        ]
+      },
+      {
+        "id": "person:xc-carlo-cracco",
+        "label": "Carlo Cracco",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-giorgio-locatelli",
+        "label": "Giorgio Locatelli",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-jordi-cruz",
+        "label": "Jordi Cruz",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-pepe-rodriguez",
+        "label": "Pepe Rodríguez",
+        "aliases": [
+          "Pepe Rodriguez"
+        ]
+      },
+      {
+        "id": "person:xc-tim-malzer",
+        "label": "Tim Mälzer",
+        "aliases": [
+          "Tim Malzer",
+          "Tim Maelzer"
+        ]
+      },
+      {
+        "id": "person:xc-ranveer-brar",
+        "label": "Ranveer Brar",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-philippe-etchebest",
+        "label": "Philippe Etchebest",
+        "aliases": [
+          "Etchebest",
+          "Chef Etchebest"
+        ]
+      },
+      {
+        "id": "person:xc-cyril-lignac",
+        "label": "Cyril Lignac",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-helene-darroze",
+        "label": "Hélène Darroze",
+        "aliases": [
+          "Helene Darroze",
+          "chef darroze"
+        ]
+      },
+      {
+        "id": "person:xc-george-calombaris",
+        "label": "George Calombaris",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-gary-mehigan",
+        "label": "Gary Mehigan",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-matt-preston",
+        "label": "Matt Preston",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-manu-feildel",
+        "label": "Manu Feildel",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-gregg-wallace",
+        "label": "Gregg Wallace",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-paola-carosella",
+        "label": "Paola Carosella",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-erick-jacquin",
+        "label": "Érick Jacquin",
+        "aliases": [
+          "Erick Jacquin"
+        ]
+      },
+      {
+        "id": "person:xc-henrique-fogaca",
+        "label": "Henrique Fogaça",
+        "aliases": [
+          "Henrique Fogaca"
+        ]
+      },
+      {
+        "id": "person:xc-herman-den-blijker",
+        "label": "Herman den Blijker",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-nicole-byer",
+        "label": "Nicole Byer",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-gino-d-acampo",
+        "label": "Gino D'Acampo",
+        "aliases": [
+          "Gino DAcampo",
+          "Gino"
+        ]
+      },
+      {
+        "id": "person:xc-bjorn-frantzen",
+        "label": "Björn Frantzén",
+        "aliases": [
+          "Bjorn Frantzen"
+        ]
+      },
+      {
+        "id": "person:xc-noel-fielding",
+        "label": "Noel Fielding",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-alison-hammond",
+        "label": "Alison Hammond",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-frank-rosin",
+        "label": "Frank Rosin",
+        "aliases": [
+          "Rosin"
+        ]
+      },
+      {
+        "id": "person:xc-alberto-chicote",
+        "label": "Alberto Chicote",
+        "aliases": [
+          "Chicote"
+        ]
+      },
+      {
+        "id": "person:xc-alessandro-borghese",
+        "label": "Alessandro Borghese",
+        "aliases": [
+          "Borghese"
+        ]
+      },
+      {
+        "id": "person:xc-steffen-henssler",
+        "label": "Steffen Henssler",
+        "aliases": [
+          "Henssler",
+          "Steffen Hensler"
+        ]
+      },
+      {
+        "id": "person:xc-catalin-scarlatescu",
+        "label": "Cătălin Scărlătescu",
+        "aliases": [
+          "Catalin Scarlatescu",
+          "Scarlatescu",
+          "Scărlătescu"
+        ]
+      },
+      {
+        "id": "person:xc-sorin-bontea",
+        "label": "Sorin Bontea",
+        "aliases": [
+          "Bontea"
+        ]
+      },
+      {
+        "id": "person:xc-ljubomir-stanisic",
+        "label": "Ljubomir Stanišić",
+        "aliases": [
+          "Ljubomir Stanisic",
+          "Ljubomir",
+          "Chef Ljubomir"
+        ]
+      },
+      {
+        "id": "person:xc-robert-van-beckhoven",
+        "label": "Robert van Beckhoven",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-racz-jeno",
+        "label": "Rácz Jenő",
+        "aliases": [
+          "Racz Jeno",
+          "Jenő Rácz",
+          "Jeno Racz"
+        ]
+      },
+      {
+        "id": "person:xc-mette-blomsterberg",
+        "label": "Mette Blomsterberg",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-adriano-zumbo",
+        "label": "Adriano Zumbo",
+        "aliases": [
+          "Zumbo"
+        ]
+      },
+      {
+        "id": "person:xc-assaf-granit",
+        "label": "Assaf Granit",
+        "aliases": [
+          "Asaf Granit"
+        ]
+      },
+      {
+        "id": "person:xc-eyvind-hellstrm",
+        "label": "Eyvind Hellstrøm",
+        "aliases": [
+          "Eivind Hellstrøm",
+          "Eyvind Hellstrom",
+          "Eivind Hellstrom",
+          "Hellstrøm",
+          "Hellstrom"
+        ]
+      },
+      {
+        "id": "person:xc-leif-mannerstrom",
+        "label": "Leif Mannerström",
+        "aliases": [
+          "Leif Mannerstrom",
+          "Mannerström"
+        ]
+      },
+      {
+        "id": "person:elvis-presley",
+        "label": "Elvis Presley",
+        "aliases": [
+          "Elvis",
+          "The King of Rock and Roll",
+          "Elvis A. Presley",
+          "The King of Rock'n'Roll",
+          "King of Rock'n'Roll",
+          "Elvis Aaron Presley"
+        ]
+      },
+      {
+        "id": "person:michael-jackson",
+        "label": "Michael Jackson",
+        "aliases": [
+          "King of Pop",
+          "Jacko",
+          "Michael Joseph Jackson",
+          "Michael Josef Jackson",
+          "mike jackson",
+          "rey del pop",
+          "MJ"
+        ]
+      },
+      {
+        "id": "person:Q36159",
+        "label": "LeBron James",
+        "aliases": [
+          "LeBron",
+          "King James",
+          "bron bron",
+          "lebron raymone james"
+        ]
+      },
+      {
+        "id": "person:xa-richard-petty",
+        "label": "Richard Petty",
+        "aliases": [
+          "dick petty",
+          "richard lee petty"
+        ]
+      },
+      {
+        "id": "person:Q9434",
+        "label": "Arnold Palmer",
+        "aliases": [
+          "arnold daniel palmer"
+        ]
+      },
+      {
+        "id": "person:pele",
+        "label": "Pelé",
+        "aliases": [
+          "Pele",
+          "king pele",
+          "O Rei",
+          "Edson Arantes do Nascimento"
+        ]
+      },
+      {
+        "id": "person:Q71243",
+        "label": "Clark Gable",
+        "aliases": [
+          "The King of Hollywood",
+          "William Clark Gable",
+          "William Gable"
+        ]
+      },
+      {
+        "id": "person:xc-jerry-lawler",
+        "label": "Jerry Lawler",
+        "aliases": [
+          "Jerry \"The King\" Lawler",
+          "Jerry The King Lawler"
+        ]
+      },
+      {
+        "id": "person:Q188969",
+        "label": "B. B. King",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-george-strait",
+        "label": "George Strait",
+        "aliases": []
+      },
+      {
+        "id": "person:bob-marley",
+        "label": "Bob Marley",
+        "aliases": [
+          "Marley",
+          "Robert Nesta Marley",
+          "Robert Marley",
+          "Tuff Gong",
+          "Bab Maali",
+          "Donald Marley",
+          "Nesta Robert Marley",
+          "Rabat Nesta Maali",
+          "Robert Nesta \"Bob\" Marley"
+        ]
+      },
+      {
+        "id": "person:Q9535",
+        "label": "Shah Rukh Khan",
+        "aliases": [
+          "King of Bollywood",
+          "SRK",
+          "King Khan",
+          "Shahrukh Khan",
+          "Bollywood Badshah",
+          "King of romance",
+          "Shahrukh Meer Taj Mohamed Khan"
+        ]
+      },
+      {
+        "id": "person:Q213854",
+        "label": "Virat Kohli",
+        "aliases": [
+          "King Kohli",
+          "chiku"
+        ]
+      },
+      {
+        "id": "person:Q170328",
+        "label": "Eric Cantona",
+        "aliases": [
+          "king eric"
+        ]
+      },
+      {
+        "id": "person:Q187198",
+        "label": "Kenny Dalglish",
+        "aliases": [
+          "Kenneth Mathieson Dalglish",
+          "Sir Kenneth Mathieson Dalglish",
+          "Sir Kenny Dalglish",
+          "king kenny"
+        ]
+      },
+      {
+        "id": "person:xc-felix-hernandez",
+        "label": "Félix Hernández",
+        "aliases": [
+          "Felix Hernandez",
+          "King Felix"
+        ]
+      },
+      {
+        "id": "person:xa-henrik-lundqvist",
+        "label": "Henrik Lundqvist",
+        "aliases": []
+      },
+      {
+        "id": "person:xa-derrick-henry",
+        "label": "Derrick Henry",
+        "aliases": [
+          "King Henry",
+          "derrick henry jr",
+          "derek henry"
+        ]
+      },
+      {
+        "id": "person:Q1426",
+        "label": "Roger Federer",
+        "aliases": [
+          "fed",
+          "king roger"
+        ]
+      },
+      {
+        "id": "person:Q137042",
+        "label": "Nat King Cole",
+        "aliases": [
+          "Nathaniel Adams Coles"
+        ]
+      },
+      {
+        "id": "person:xc-king-von",
+        "label": "King Von",
+        "aliases": [
+          "Dayvon Bennett"
+        ]
+      },
+      {
+        "id": "person:xc-joe-exotic",
+        "label": "Joe Exotic",
+        "aliases": [
+          "Joseph Maldonado-Passage",
+          "Tiger King",
+          "The Tiger King"
+        ]
+      },
+      {
+        "id": "person:Q43274",
+        "label": "Charles III",
+        "aliases": [
+          "C III",
+          "Charles III of England",
+          "Charles III of the United Kingdom",
+          "Charles Philip Arthur George Windsor",
+          "Charles Philip Arthur George, Prince of Wales",
+          "Charles the Third",
+          "Charles Wales",
+          "Charles Windsor",
+          "King Charles",
+          "King Charles III",
+          "Charles 3",
+          "rey carlos iii",
+          "charles iii du royaume-uni"
+        ]
+      },
+      {
+        "id": "person:Q272591",
+        "label": "Daddy Yankee",
+        "aliases": [
+          "Winchester",
+          "Ramón Ayala",
+          "El Cangri",
+          "Ramón Luis Ayala Rodríguez",
+          "Winchester Yankee",
+          "Dady Yankee",
+          "dy",
+          "el big boss"
+        ]
+      },
+      {
+        "id": "person:Q44333953",
+        "label": "Bad Bunny",
+        "aliases": [
+          "Benito Antonio Martínez Ocasio",
+          "Benito",
+          "el conejo malo",
+          "conejo malo"
+        ]
+      },
+      {
+        "id": "person:Q165911",
+        "label": "Usher",
+        "aliases": []
+      },
+      {
+        "id": "person:Q46755",
+        "label": "Benny Goodman",
+        "aliases": [
+          "Benjamin David \"Benny\" Goodman",
+          "Benjamin David Goodman"
+        ]
+      },
+      {
+        "id": "person:Q295919",
+        "label": "Sam Cooke",
+        "aliases": [
+          "Samuel Cook",
+          "Dale Cook",
+          "the king of soul"
+        ]
+      },
+      {
+        "id": "person:Q311607",
+        "label": "Jack Kirby",
+        "aliases": [
+          "Charles Nicholas",
+          "Curt Davis",
+          "Jack Curtiss",
+          "Ted Grey",
+          "jacob kurtzberg",
+          "king kirby",
+          "jack the king kirby"
+        ]
+      },
+      {
+        "id": "person:Q179157",
+        "label": "The Notorious B.I.G.",
+        "aliases": [
+          "MC CWest",
+          "Biggie",
+          "Biggie Smalls",
+          "Notorious BIG",
+          "Notorious B.I.G.",
+          "christopher wallace",
+          "christopher george latore wallace"
+        ]
+      },
+      {
+        "id": "person:Q214227",
+        "label": "T.I.",
+        "aliases": [
+          "Tip",
+          "clifford harris",
+          "clifford joseph harris jr"
+        ]
+      },
+      {
+        "id": "person:Q130798",
+        "label": "Kendrick Lamar",
+        "aliases": [
+          "k dot",
+          "kdot",
+          "kung fu kenny",
+          "kendrick lamar duckworth"
+        ]
+      },
+      {
+        "id": "person:Q44567",
+        "label": "Triple H",
+        "aliases": [
+          "Hunter Hearst Helmsley",
+          "Jean-Paul Lévesque",
+          "Paul \"Triple H\" Levesque",
+          "Paul Michael Levesque",
+          "Terra Ryzing",
+          "Paul Levesque",
+          "the cerebral assassin"
+        ]
+      },
+      {
+        "id": "person:xa-randy-savage",
+        "label": "Randy Savage",
+        "aliases": [
+          "Macho Man Randy Savage",
+          "randall poffo",
+          "randy poffo"
+        ]
+      },
+      {
+        "id": "person:Q39829",
+        "label": "Stephen King",
+        "aliases": [
+          "Richard Richard",
+          "John Swithen",
+          "stephen edwin king",
+          "richard bachman"
+        ]
+      },
+      {
+        "id": "person:xc-howard-stern",
+        "label": "Howard Stern",
+        "aliases": []
+      },
+      {
+        "id": "person:Q10132",
+        "label": "Rafael Nadal",
+        "aliases": [
+          "king of clay",
+          "el rey de la arcilla"
+        ]
+      },
+      {
+        "id": "person:Q47122",
+        "label": "Enrique Iglesias",
+        "aliases": [
+          "Enrique Miguel Iglesias",
+          "Enrique Miguel Iglesias Preysler"
+        ]
+      },
+      {
+        "id": "person:Q214959",
+        "label": "Harry Belafonte",
+        "aliases": [
+          "Harold George Belafonte",
+          "Harold George Belafonte Jr.",
+          "Harold George Bellanfanti Jr.",
+          "Harry Bellanfanti Jr.",
+          "King of Calypso",
+          "Raymond Bell",
+          "Belafonte"
+        ]
+      },
+      {
+        "id": "person:xc-g-dragon",
+        "label": "G-Dragon",
+        "aliases": [
+          "GD",
+          "G Dragon",
+          "Kwon Ji-yong"
+        ]
+      },
+      {
+        "id": "person:xc-romeo-santos",
+        "label": "Romeo Santos",
+        "aliases": []
+      },
+      {
+        "id": "person:Q191499",
+        "label": "Scott Joplin",
+        "aliases": [
+          "The king of Ragtime"
+        ]
+      },
+      {
+        "id": "person:Q310819",
+        "label": "Johnny Carson",
+        "aliases": [
+          "John William Carson",
+          "The Great Carsoni"
+        ]
+      },
+      {
+        "id": "person:Q159347",
+        "label": "Steve McQueen",
+        "aliases": [
+          "King of Cool",
+          "Terrence Stephen McQueen"
+        ]
+      },
+      {
+        "id": "person:Q217839",
+        "label": "Otis Redding",
+        "aliases": []
+      },
+      {
+        "id": "person:Q5608",
+        "label": "Eminem",
+        "aliases": [
+          "MC Double M",
+          "Evil",
+          "Slim Shady",
+          "M&M",
+          "Marshall Mathers",
+          "EMINƎM",
+          "Marshall Bruce Mathers",
+          "Marshall Bruce Mathers III"
+        ]
+      },
+      {
+        "id": "person:Q44561",
+        "label": "Kevin James",
+        "aliases": [
+          "Kevin George Knipfing",
+          "Kevin Knipfing",
+          "kevin james the comedian"
+        ]
+      },
+      {
+        "id": "person:xc-vicente-fernandez",
+        "label": "Vicente Fernández",
+        "aliases": [
+          "Vicente Fernandez",
+          "Chente",
+          "Vicente Fernández Gómez",
+          "El Charro de Huentitán",
+          "El Rey"
+        ]
+      },
+      {
+        "id": "person:Q1354960",
+        "label": "Mohamed Salah",
+        "aliases": [
+          "Mo Salah",
+          "Mohamed Salah Hamed Mahrous Ghaly",
+          "Egyptian King"
+        ]
+      },
+      {
+        "id": "person:Q45901",
+        "label": "Thierry Henry",
+        "aliases": [
+          "Thierry Daniel Henry",
+          "Titi Henry",
+          "th14"
+        ]
+      },
+      {
+        "id": "person:Q1000592",
+        "label": "Tyson Fury",
+        "aliases": [
+          "The Gypsy King",
+          "tyson luke fury"
+        ]
+      },
+      {
+        "id": "person:xa-ryan-garcia",
+        "label": "Ryan Garcia",
+        "aliases": [
+          "king ry",
+          "kingry",
+          "ryan garcia boxer"
+        ]
+      },
+      {
+        "id": "person:xc-king-bach",
+        "label": "King Bach",
+        "aliases": [
+          "Andrew Bachelor"
+        ]
+      },
+      {
+        "id": "person:tutankhamun",
+        "label": "Tutankhamun",
+        "aliases": [
+          "King Tut",
+          "Tutankhamen",
+          "Tutankhaten",
+          "tutankhamun pharaoh",
+          "Tutenkhamen",
+          "Tutenkhamon",
+          "Tut",
+          "King Tutankhamun",
+          "King Tutankhamen",
+          "Tutencarmun",
+          "Tutancarmoon",
+          "Tutankarmoon",
+          "Tutu Carmoon",
+          "Tutan Carmoon",
+          "Toetanchamon",
+          "Touthankamon",
+          "Toetagamon",
+          "Tutankamun",
+          "Tutankamen",
+          "Tutancamon",
+          "Tutankhamon",
+          "Tutankamon"
+        ]
+      },
+      {
+        "id": "person:Q155700",
+        "label": "Chris Brown",
+        "aliases": [
+          "CB",
+          "C. Sizzle",
+          "chris breezy",
+          "christopher brown",
+          "chris brown singer",
+          "christopher maurice brown"
+        ]
+      },
+      {
+        "id": "person:Q106839925",
+        "label": "Khaby Lame",
+        "aliases": [
+          "Khabane Lame",
+          "khabe lame",
+          "Khaby",
+          "Kaby Lame",
+          "Khabi Lame"
+        ]
+      },
+      {
+        "id": "nature:xn-regulus",
+        "label": "Regulus",
+        "aliases": [
+          "Alpha Leonis",
+          "King star",
+          "The King star"
+        ]
+      },
+      {
+        "id": "person:Q295498",
+        "label": "Henry Cavill",
+        "aliases": []
+      },
+      {
+        "id": "person:Q174311",
+        "label": "Christopher Reeve",
+        "aliases": [
+          "Christopher D'Olier Reeve",
+          "Chris Reeve",
+          "Christopher Reeves",
+          "Chris Reeves"
+        ]
+      },
+      {
+        "id": "person:xc-david-corenswet",
+        "label": "David Corenswet",
+        "aliases": []
+      },
+      {
+        "id": "person:Q200261",
+        "label": "Tom Welling",
+        "aliases": [
+          "Thomas Joseph Welling",
+          "Thomas Welling"
+        ]
+      },
+      {
+        "id": "person:xc-brandon-routh",
+        "label": "Brandon Routh",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-dean-cain",
+        "label": "Dean Cain",
+        "aliases": [
+          "dean kane"
+        ]
+      },
+      {
+        "id": "person:xc-tyler-hoechlin",
+        "label": "Tyler Hoechlin",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-george-reeves",
+        "label": "George Reeves",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-kirk-alyn",
+        "label": "Kirk Alyn",
+        "aliases": []
+      },
+      {
+        "id": "person:Q42869",
+        "label": "Nicolas Cage",
+        "aliases": [
+          "Nicolas Kim Coppola",
+          "Nic Cage",
+          "Nick Cage",
+          "Nicholas Cage",
+          "Nicolas Coppola",
+          "Nic Coppola"
+        ]
+      },
+      {
+        "id": "person:xc-tim-daly",
+        "label": "Tim Daly",
+        "aliases": [
+          "Timothy Daly"
+        ]
+      },
+      {
+        "id": "person:xc-george-newbern",
+        "label": "George Newbern",
+        "aliases": []
+      },
+      {
+        "id": "person:Q212064",
+        "label": "Channing Tatum",
+        "aliases": [
+          "Channing Matthew Tatum"
+        ]
+      },
+      {
+        "id": "person:Q313039",
+        "label": "John Krasinski",
+        "aliases": [
+          "John Burke Krasinski"
+        ]
+      },
+      {
+        "id": "person:xc-jack-quaid",
+        "label": "Jack Quaid",
+        "aliases": []
+      },
+      {
+        "id": "person:Q295502",
+        "label": "Darren Criss",
+        "aliases": [
+          "Darren Everett Criss"
+        ]
+      },
+      {
+        "id": "person:xc-jerry-o-connell",
+        "label": "Jerry O'Connell",
+        "aliases": [
+          "Jerry OConnell"
+        ]
+      },
+      {
+        "id": "person:xc-bud-collyer",
+        "label": "Bud Collyer",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-gerard-christopher",
+        "label": "Gerard Christopher",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-john-haymes-newton",
+        "label": "John Haymes Newton",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-benjamin-bratt",
+        "label": "Benjamin Bratt",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-yuri-lowenthal",
+        "label": "Yuri Lowenthal",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-nolan-north",
+        "label": "Nolan North",
+        "aliases": []
+      },
+      {
+        "id": "person:Q315340",
+        "label": "Matt Bomer",
+        "aliases": [
+          "Matthew Bomer",
+          "Matthew Staton \"Matt\" Bomer",
+          "Matthew Staton Bomer"
+        ]
+      },
+      {
+        "id": "person:Q207506",
+        "label": "Kyle MacLachlan",
+        "aliases": [
+          "Kyle Merritt MacLachlan"
+        ]
+      },
+      {
+        "id": "person:Q312161",
+        "label": "Adam Baldwin",
+        "aliases": []
+      },
+      {
+        "id": "person:Q296774",
+        "label": "Mark Harmon",
+        "aliases": [
+          "Thomas Mark Harmon"
+        ]
+      },
+      {
+        "id": "person:Q214223",
+        "label": "Jason Isaacs",
+        "aliases": []
+      },
+      {
+        "id": "person:Q483118",
+        "label": "Ben Affleck",
+        "aliases": [
+          "Ben Affleck-Boldt",
+          "Benjamin Affleck-Boldt",
+          "Benjamin Géza Affleck",
+          "Benjamin Géza Affleck-Boldt"
+        ]
+      },
+      {
+        "id": "person:xc-leo-ferre",
+        "label": "Léo Ferré",
+        "aliases": [
+          "Leo Ferre"
+        ]
+      },
+      {
+        "id": "person:freddie-mercury",
+        "label": "Freddie Mercury",
+        "aliases": [
+          "Farrokh Bulsara",
+          "Larry Lurex"
+        ]
+      },
+      {
+        "id": "person:Q2808",
+        "label": "Elton John",
+        "aliases": [
+          "Tripe",
+          "Ann Orson",
+          "Dinah Card",
+          "Elton Hercules John né Reginald Kenneth Dwight",
+          "Lord Choc Ice",
+          "Nancy Treadlight",
+          "Prince Rhino",
+          "Rockaday Johnnie",
+          "sir elton john"
+        ]
+      },
+      {
+        "id": "person:johnny-cash",
+        "label": "Johnny Cash",
+        "aliases": [
+          "The Man in Black",
+          "J. R. Cash",
+          "John R. Cash"
+        ]
+      },
+      {
+        "id": "person:Q544387",
+        "label": "Ray Charles",
+        "aliases": [
+          "Ray Charles Robinson/Raymond Charles Robinson Peter"
+        ]
+      },
+      {
+        "id": "person:whitney-houston",
+        "label": "Whitney Houston",
+        "aliases": [
+          "Whitney",
+          "Whitney Elizabeth Houston"
+        ]
+      },
+      {
+        "id": "person:Q392",
+        "label": "Bob Dylan",
+        "aliases": [
+          "Jack Frost",
+          "Dylan",
+          "Sergei Petrov",
+          "Robert Zimmerman",
+          "Blind Boy Grunt",
+          "Bob Landy",
+          "Boo Wilbury",
+          "Elston Gunn",
+          "Zimmy",
+          "Robert Allen Zimmerman",
+          "bob dillon"
+        ]
+      },
+      {
+        "id": "person:Q1225",
+        "label": "Bruce Springsteen",
+        "aliases": []
+      },
+      {
+        "id": "person:amy-winehouse",
+        "label": "Amy Winehouse",
+        "aliases": [
+          "Winehouse",
+          "AJW",
+          "Amy J"
+        ]
+      },
+      {
+        "id": "person:aretha-franklin",
+        "label": "Aretha Franklin",
+        "aliases": [
+          "Aretha",
+          "Queen of Soul",
+          "The Queen of Soul",
+          "Aretha Louise Franklin"
+        ]
+      },
+      {
+        "id": "person:tina-turner",
+        "label": "Tina Turner",
+        "aliases": [
+          "Anna Mae Bullock",
+          "Martha Nell Bullock",
+          "Tina Turner-Bullock"
+        ]
+      },
+      {
+        "id": "person:Q23543",
+        "label": "Selena",
+        "aliases": [
+          "Selena Pérez",
+          "Selena Q.",
+          "Selena Quintanilla",
+          "Selena Quintanilla-Pérez",
+          "queen of tejano"
+        ]
+      },
+      {
+        "id": "person:tupac-shakur",
+        "label": "Tupac Shakur",
+        "aliases": [
+          "Tupac",
+          "2Pac",
+          "Makaveli",
+          "pac"
+        ]
+      },
+      {
+        "id": "person:Q6060",
+        "label": "50 Cent",
+        "aliases": [
+          "fifty cent",
+          "fiddy cent",
+          "curtis jackson"
+        ]
+      },
+      {
+        "id": "person:prince",
+        "label": "Prince",
+        "aliases": [
+          "Prince Rogers Nelson",
+          "tafkap",
+          "the purple one",
+          "@3RDEYEGIRL",
+          "@PRINCE3EG",
+          "Artist Formerly Known as Prince",
+          "Azifwekaré",
+          "Ecnirp",
+          "The Artist (Formerly Known As Prince)",
+          "The artist formerly known as Prince",
+          "Yo Grandma!",
+          "Camille",
+          "Christopher",
+          "The Symbol",
+          "Jamie Starr",
+          "Ƭ̵̬̊",
+          "Alexander Nevermind",
+          "Austra Chanel"
+        ]
+      },
+      {
+        "id": "person:Q272931",
+        "label": "Loretta Lynn",
+        "aliases": [
+          "Loretta Webb"
+        ]
+      },
+      {
+        "id": "person:Q233253",
+        "label": "June Carter Cash",
+        "aliases": [
+          "June Carter",
+          "Valerie June Carter Cash"
+        ]
+      },
+      {
+        "id": "person:Q273080",
+        "label": "Patsy Cline",
+        "aliases": [
+          "Virginia Patterson Hensley"
+        ]
+      },
+      {
+        "id": "person:Q206181",
+        "label": "Hank Williams",
+        "aliases": [
+          "Hank Senior",
+          "Hank Williams, Sr.",
+          "Hiram King \"Hank\" Williams",
+          "Hiram King Williams, Sr."
+        ]
+      },
+      {
+        "id": "person:Q309725",
+        "label": "Ritchie Valens",
+        "aliases": [
+          "Richard Steven Valenzuela",
+          "Richard Valenzuela"
+        ]
+      },
+      {
+        "id": "person:Q5977",
+        "label": "Buddy Holly",
+        "aliases": [
+          "Charles Holley",
+          "Charles Hardin Holley"
+        ]
+      },
+      {
+        "id": "person:jim-morrison",
+        "label": "Jim Morrison",
+        "aliases": [
+          "James Morrison",
+          "Jimbo",
+          "Lizard King",
+          "The Lizard King",
+          "James Douglas Morrison",
+          "James Douglas \"Jim\" Morrison",
+          "Mojo Risin",
+          "Mr. Mojo Risin'"
+        ]
+      },
+      {
+        "id": "person:Q5950",
+        "label": "James Brown",
+        "aliases": [
+          "Mr. Dynamite",
+          "Soul Brother #1ffff",
+          "The Godfather of Soul"
+        ]
+      },
+      {
+        "id": "person:Q202729",
+        "label": "Jerry Lee Lewis",
+        "aliases": []
+      },
+      {
+        "id": "person:edith-piaf",
+        "label": "Édith Piaf",
+        "aliases": [
+          "Edith Piaf",
+          "Piaf",
+          "Édith Gassion",
+          "La môme Piaf",
+          "La Señora Piaf",
+          "The Little Sparrow"
+        ]
+      },
+      {
+        "id": "person:judy-garland",
+        "label": "Judy Garland",
+        "aliases": [
+          "Frances Gumm",
+          "Frances Ethel Gumm"
+        ]
+      },
+      {
+        "id": "person:Q104358",
+        "label": "Billie Holiday",
+        "aliases": [
+          "Eleanora Fagan",
+          "Eleanora Fagan Gough",
+          "Lady Day"
+        ]
+      },
+      {
+        "id": "person:Q174957",
+        "label": "Nina Simone",
+        "aliases": [
+          "High Priestess of Soul",
+          "The Songstress",
+          "Eunice Kathleen pop",
+          "eunice waymon"
+        ]
+      },
+      {
+        "id": "person:Q128297",
+        "label": "Maria Callas",
+        "aliases": [
+          "Maria Meneghini Callas",
+          "La Divina",
+          "Maria Anna Cecilia Sofia Kalogeropoulos",
+          "Maria Kalogeropoulou"
+        ]
+      },
+      {
+        "id": "person:john-lennon",
+        "label": "John Lennon",
+        "aliases": [
+          "Lennon",
+          "John Winston Lennon",
+          "john winston ono lennon"
+        ]
+      },
+      {
+        "id": "person:Q47875",
+        "label": "Robbie Williams",
+        "aliases": [
+          "Robert Peter \"Robbie\" Williams"
+        ]
+      },
+      {
+        "id": "person:Q8349",
+        "label": "\"Weird Al\" Yankovic",
+        "aliases": [
+          "Al Yankovic",
+          "Alfred Matthew \"Weird Al\" Yankovic"
+        ]
+      },
+      {
+        "id": "person:Q6078",
+        "label": "Dr. Dre",
+        "aliases": [
+          "Dre",
+          "Brickhard",
+          "doctor dre",
+          "andre young"
+        ]
+      },
+      {
+        "id": "person:Q173637",
+        "label": "Ice Cube",
+        "aliases": [
+          "O'Shea Jackson",
+          "O'Shea Jackson Senior",
+          "O'Shea Jackson Sr."
+        ]
+      },
+      {
+        "id": "person:Q36804",
+        "label": "Eazy-E",
+        "aliases": [
+          "Eric Wright",
+          "Eric 'Eazy-E' Wright",
+          "easy e",
+          "eric lynn wright"
+        ]
+      },
+      {
+        "id": "person:Q313013",
+        "label": "Brian Wilson",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-frankie-valli",
+        "label": "Frankie Valli",
+        "aliases": []
+      },
+      {
+        "id": "person:Q207867",
+        "label": "Ian Curtis",
+        "aliases": [
+          "Ian Kevin Curtis"
+        ]
+      },
+      {
+        "id": "person:Q47878",
+        "label": "Sid Vicious",
+        "aliases": [
+          "John Beverley",
+          "John Simon Ritchie",
+          "John Simon Ritchie-Beverly",
+          "Simon Beverley",
+          "Simon John Ritchie"
+        ]
+      },
+      {
+        "id": "person:david-bowie",
+        "label": "David Bowie",
+        "aliases": [
+          "Bowie",
+          "David Robert Jones",
+          "Ziggy Stardust",
+          "David Bowey",
+          "Thin White Duke",
+          "Halloween Jack",
+          "David Jones",
+          "Davy Jones"
+        ]
+      },
+      {
+        "id": "person:xc-liberace",
+        "label": "Liberace",
+        "aliases": []
+      },
+      {
+        "id": "person:Q311267",
+        "label": "Bobby Darin",
+        "aliases": [
+          "Walden Cassotto",
+          "Walden R. Cassotto",
+          "Walden Robert Cassotto"
+        ]
+      },
+      {
+        "id": "person:Q14313",
+        "label": "Pharrell Williams",
+        "aliases": [
+          "Auto Goon",
+          "Magnum, the Verb Lord",
+          "Pharrell",
+          "Pharrell Lanscilo Williams",
+          "Skateboard P",
+          "Station Wagon P",
+          "Sk8brd",
+          "Yellow Lightning"
+        ]
+      },
+      {
+        "id": "person:Q5105",
+        "label": "Celine Dion",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-helen-reddy",
+        "label": "Helen Reddy",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1250861",
+        "label": "Karen Carpenter",
+        "aliases": [
+          "Karen Anne Carpenter"
+        ]
+      },
+      {
+        "id": "person:jimi-hendrix",
+        "label": "Jimi Hendrix",
+        "aliases": [
+          "Hendrix",
+          "Jimmy Hendrix",
+          "JHX"
+        ]
+      },
+      {
+        "id": "person:janis-joplin",
+        "label": "Janis Joplin",
+        "aliases": [
+          "Janis Lyn Joplin"
+        ]
+      },
+      {
+        "id": "person:kurt-cobain",
+        "label": "Kurt Cobain",
+        "aliases": [
+          "Cobain",
+          "Kurt D. Cobain",
+          "Kurt Donald Cobain"
+        ]
+      },
+      {
+        "id": "person:Q231106",
+        "label": "Joan Jett",
+        "aliases": [
+          "Joan Marie Larkin"
+        ]
+      },
+      {
+        "id": "person:xc-cherie-currie",
+        "label": "Cherie Currie",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-vince-neil",
+        "label": "Vince Neil",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-tommy-lee",
+        "label": "Tommy Lee",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-nikki-sixx",
+        "label": "Nikki Sixx",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-al-jolson",
+        "label": "Al Jolson",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-fanny-brice",
+        "label": "Fanny Brice",
+        "aliases": []
+      },
+      {
+        "id": "person:Q11617",
+        "label": "Aaliyah",
+        "aliases": [
+          "Baby Girl"
+        ]
+      },
+      {
+        "id": "person:xc-jenni-rivera",
+        "label": "Jenni Rivera",
+        "aliases": []
+      },
+      {
+        "id": "person:dolly-parton",
+        "label": "Dolly Parton",
+        "aliases": [
+          "Dolly",
+          "dolly rebecca parton"
+        ]
+      },
+      {
+        "id": "person:Q15873",
+        "label": "Brian May",
+        "aliases": [
+          "BH May",
+          "B. H. May",
+          "Brian Harold May",
+          "sir brian may"
+        ]
+      },
+      {
+        "id": "person:Q15880",
+        "label": "Roger Taylor",
+        "aliases": []
+      },
+      {
+        "id": "person:Q34086",
+        "label": "Justin Bieber",
+        "aliases": [
+          "Biebs",
+          "JB",
+          "Bieb's remix",
+          "justin drew bieber",
+          "justin beaver"
+        ]
+      },
+      {
+        "id": "person:Q42493",
+        "label": "Katy Perry",
+        "aliases": [
+          "Katy Hudson",
+          "Katheryn Brand",
+          "Katheryn Elizabeth Hudson",
+          "Katheryn Elizabeth Hudson Perry",
+          "Katheryn Hudson",
+          "Katheryn Perry",
+          "Keti Perri",
+          "Kety Perry"
+        ]
+      },
+      {
+        "id": "person:Q26876",
+        "label": "Taylor Swift",
+        "aliases": [
+          "Tay Tay",
+          "Blank Space Taylor",
+          "tswift",
+          "t swift",
+          "taylor alison swift"
+        ]
+      },
+      {
+        "id": "person:Q36153",
+        "label": "Beyoncé",
+        "aliases": [
+          "Queen B",
+          "Third Ward Trill",
+          "Harmonies by the Hive",
+          "Queen Bey",
+          "Beyoncé Giselle Knowles Carter",
+          "Bey",
+          "Sasha Fierce",
+          "Bee Knowles",
+          "yoncé"
+        ]
+      },
+      {
+        "id": "person:Q1744",
+        "label": "Madonna",
+        "aliases": [
+          "Madge",
+          "Madonna Ciccone",
+          "Madonna L. Ciccone",
+          "Madonna Louise Ciccone",
+          "Queen of Pop",
+          "maddona"
+        ]
+      },
+      {
+        "id": "person:Q29564107",
+        "label": "Billie Eilish",
+        "aliases": [
+          "Billie Eilish Pirate Baird O'Connell",
+          "Billi Irish",
+          "billie eyelash"
+        ]
+      },
+      {
+        "id": "person:Q19848",
+        "label": "Lady Gaga",
+        "aliases": [
+          "Stefani Germanotta",
+          "Stefani Joanne Angelina Germanotta",
+          "Mother Monster"
+        ]
+      },
+      {
+        "id": "person:Q83287",
+        "label": "Selena Gomez",
+        "aliases": [
+          "Selena Marie Gomez"
+        ]
+      },
+      {
+        "id": "person:Q11975",
+        "label": "Britney Spears",
+        "aliases": [
+          "Britney Bitch",
+          "Britney Jean Spears",
+          "Brit Brit",
+          "brittany spears"
+        ]
+      },
+      {
+        "id": "person:Q3626966",
+        "label": "Harry Styles",
+        "aliases": [
+          "Harry Edward Styles",
+          "Hazza"
+        ]
+      },
+      {
+        "id": "person:Q775231",
+        "label": "Niall Horan",
+        "aliases": [
+          "Niall James Horan",
+          "Neil Horan"
+        ]
+      },
+      {
+        "id": "person:Q3626950",
+        "label": "Zayn Malik",
+        "aliases": [
+          "Zayn",
+          "Zayn Javadd Malik"
+        ]
+      },
+      {
+        "id": "person:Q2756349",
+        "label": "Liam Payne",
+        "aliases": [
+          "Liam James Payne"
+        ]
+      },
+      {
+        "id": "person:Q3624971",
+        "label": "Louis Tomlinson",
+        "aliases": [
+          "Louis William Tomlinson.",
+          "Lou Tommo"
+        ]
+      },
+      {
+        "id": "person:Q201656",
+        "label": "Nick Jonas",
+        "aliases": [
+          "Nicholas Jerry \"Nick\" Jonas",
+          "Nick J"
+        ]
+      },
+      {
+        "id": "person:Q191088",
+        "label": "Joe Jonas",
+        "aliases": [
+          "Joseph Jonas",
+          "Joseph Adam Jonas"
+        ]
+      },
+      {
+        "id": "person:Q210172",
+        "label": "Kevin Jonas",
+        "aliases": [
+          "Paul Kevin Jonas II",
+          "Kevin Jr."
+        ]
+      },
+      {
+        "id": "person:Q151892",
+        "label": "Ariana Grande",
+        "aliases": [
+          "ari",
+          "ariana grande-butera"
+        ]
+      },
+      {
+        "id": "person:Q17198340",
+        "label": "Shawn Mendes",
+        "aliases": [
+          "Shawn Peter Raul Mendes",
+          "Sean Mendes"
+        ]
+      },
+      {
+        "id": "person:Q41173",
+        "label": "Demi Lovato",
+        "aliases": [
+          "Demetria Devonne \"Demi\" Lovato",
+          "Demetria Devonne Lovato"
+        ]
+      },
+      {
+        "id": "person:Q63243883",
+        "label": "Olivia Rodrigo",
+        "aliases": [
+          "olivia rodriguez"
+        ]
+      },
+      {
+        "id": "person:Q47447",
+        "label": "Ed Sheeran",
+        "aliases": [
+          "edward sheeran"
+        ]
+      },
+      {
+        "id": "person:Q13605596",
+        "label": "Travis Scott",
+        "aliases": [
+          "Jacques Bermon Webster",
+          "Jacques Webster II",
+          "la flame"
+        ]
+      },
+      {
+        "id": "person:Q52151598",
+        "label": "Juice Wrld",
+        "aliases": [
+          "jarad higgins",
+          "jarad anthony higgins"
+        ]
+      },
+      {
+        "id": "person:Q28561969",
+        "label": "XXXTentacion",
+        "aliases": [
+          "Jah",
+          "jahseh onfroy",
+          "jahseh dwayne ricardo onfroy"
+        ]
+      },
+      {
+        "id": "person:Q29388200",
+        "label": "Lil Peep",
+        "aliases": [
+          "Gustav Åhr",
+          "Gustav E. Åhr",
+          "Gustav Elijah Åhr"
+        ]
+      },
+      {
+        "id": "person:avicii",
+        "label": "Avicii",
+        "aliases": [
+          "Tim Bergling",
+          "avichi"
+        ]
+      },
+      {
+        "id": "person:Q15935",
+        "label": "Kanye West",
+        "aliases": [
+          "Kanye",
+          "Ye",
+          "Kanye Omari West",
+          "Yeezy"
+        ]
+      },
+      {
+        "id": "person:Q62766",
+        "label": "Jay-Z",
+        "aliases": [
+          "Shawn Carter",
+          "Shawn Corey Carter",
+          "jayz",
+          "jay z",
+          "hov",
+          "hova",
+          "jay zee",
+          "jigga"
+        ]
+      },
+      {
+        "id": "person:Q2121062",
+        "label": "The Weeknd",
+        "aliases": [
+          "abel tesfaye",
+          "abel makkonen tesfaye",
+          "The Weekend",
+          "Weekend",
+          "the weeknd",
+          "theweeknd"
+        ]
+      },
+      {
+        "id": "person:Q2643",
+        "label": "George Harrison",
+        "aliases": [
+          "George O'Hara",
+          "Carl Harrison",
+          "Nelson Wilbury",
+          "Spike Wilbury",
+          "the quiet beatle",
+          "george from the beatles"
+        ]
+      },
+      {
+        "id": "person:Q2599",
+        "label": "Paul McCartney",
+        "aliases": [
+          "Paul Ramon",
+          "Ian Iachimoe",
+          "Apollo C. Vermouth",
+          "James McCartney",
+          "Macca",
+          "paul mccartney beatles",
+          "sir paul",
+          "sir paul mccartney"
+        ]
+      },
+      {
+        "id": "person:Q2632",
+        "label": "Ringo Starr",
+        "aliases": [
+          "Richard Starkey",
+          "sir ringo starr"
+        ]
+      },
+      {
+        "id": "person:ozzy-osbourne",
+        "label": "Ozzy Osbourne",
+        "aliases": [
+          "Ozzy",
+          "Prince of Darkness",
+          "John Michael Osbourne",
+          "John Michael \"Ozzy\" Osbourne",
+          "The Prince of Darkness"
+        ]
+      },
+      {
+        "id": "person:luciano-pavarotti",
+        "label": "Luciano Pavarotti",
+        "aliases": [
+          "Pavarotti"
+        ]
+      },
+      {
+        "id": "person:Q42402",
+        "label": "Andrea Bocelli",
+        "aliases": []
+      },
+      {
+        "id": "person:Q40715",
+        "label": "Jennifer Lopez",
+        "aliases": [
+          "J.Lo",
+          "JLo",
+          "J Lo",
+          "Jennifer Lopez Affleck",
+          "Jennifer Lynn Lopez",
+          "Jennifer Lynn Affleck"
+        ]
+      },
+      {
+        "id": "person:Q160009",
+        "label": "Pink",
+        "aliases": [
+          "Alecia B. Moore",
+          "Alecia Hart",
+          "P!NK",
+          "Alecia Beth Hart-Moore",
+          "pinc"
+        ]
+      },
+      {
+        "id": "person:Q82222",
+        "label": "Little Richard",
+        "aliases": [
+          "Richard Penniman",
+          "Richard Wayne Penniman"
+        ]
+      },
+      {
+        "id": "person:Q5921",
+        "label": "Chuck Berry",
+        "aliases": [
+          "Charles Edward Anderson",
+          "Charles Edward Anderson Berry",
+          "Charles Edward Anderson Chuck Berry",
+          "Charles Edward Berry"
+        ]
+      },
+      {
+        "id": "person:Q22338877",
+        "label": "Jung Kook",
+        "aliases": [
+          "Jeon Jeong-guk",
+          "Jeon Jung-kook",
+          "Jungkook",
+          "Kookie",
+          "JK",
+          "Jeon Jungkook"
+        ]
+      },
+      {
+        "id": "person:Q21075020",
+        "label": "Suga",
+        "aliases": [
+          "Agust D",
+          "Min Yoon-gi",
+          "yoongi"
+        ]
+      },
+      {
+        "id": "person:Q16236223",
+        "label": "J-Hope",
+        "aliases": [
+          "Jung Ho-seok",
+          "Jung Hoseok",
+          "Hobi",
+          "jhope"
+        ]
+      },
+      {
+        "id": "person:Q20514446",
+        "label": "RM",
+        "aliases": [
+          "Real Me",
+          "Kim Nam-joon",
+          "Rap Monster",
+          "Joon",
+          "rapmon",
+          "namjoon",
+          "rm bts"
+        ]
+      },
+      {
+        "id": "person:Q229375",
+        "label": "Linda Ronstadt",
+        "aliases": [
+          "Linda Marie Ronstadt"
+        ]
+      },
+      {
+        "id": "person:Q1785",
+        "label": "Charles Aznavour",
+        "aliases": [
+          "Shahnour Vaghenag Aznavourian",
+          "Shahnour Vaghinag Aznavourian"
+        ]
+      },
+      {
+        "id": "person:xc-thomas-keller",
+        "label": "Thomas Keller",
+        "aliases": [
+          "chef thomas keller",
+          "chef keller",
+          "tom keller"
+        ]
+      },
+      {
+        "id": "person:xc-alain-ducasse",
+        "label": "Alain Ducasse",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-massimo-bottura",
+        "label": "Massimo Bottura",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-clare-smyth",
+        "label": "Clare Smyth",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-daniel-humm",
+        "label": "Daniel Humm",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-anne-sophie-pic",
+        "label": "Anne-Sophie Pic",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-pierre-gagnaire",
+        "label": "Pierre Gagnaire",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-corey-lee",
+        "label": "Corey Lee",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-yannick-alleno",
+        "label": "Yannick Alléno",
+        "aliases": [
+          "Yannick Alleno"
+        ]
+      },
+      {
+        "id": "person:xc-alain-passard",
+        "label": "Alain Passard",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-martin-berasategui",
+        "label": "Martín Berasategui",
+        "aliases": [
+          "Martin Berasategui"
+        ]
+      },
+      {
+        "id": "person:xc-dabiz-munoz",
+        "label": "Dabiz Muñoz",
+        "aliases": [
+          "David Muñoz",
+          "David Munoz",
+          "Dabiz Munoz"
+        ]
+      },
+      {
+        "id": "person:xc-mauro-colagreco",
+        "label": "Mauro Colagreco",
+        "aliases": [
+          "Chef Mauro Colagreco"
+        ]
+      },
+      {
+        "id": "person:xc-simon-rogan",
+        "label": "Simon Rogan",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-alain-roux",
+        "label": "Alain Roux",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-joan-roca",
+        "label": "Joan Roca",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-brett-graham",
+        "label": "Brett Graham",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-rasmus-kofoed",
+        "label": "Rasmus Kofoed",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-rene-redzepi",
+        "label": "René Redzepi",
+        "aliases": [
+          "Rene Redzepi"
+        ]
+      },
+      {
+        "id": "person:xc-joel-robuchon",
+        "label": "Joël Robuchon",
+        "aliases": [
+          "Joel Robuchon"
+        ]
+      },
+      {
+        "id": "person:xc-paul-bocuse",
+        "label": "Paul Bocuse",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-ferran-adria",
+        "label": "Ferran Adrià",
+        "aliases": [
+          "Ferran Adria"
+        ]
+      },
+      {
+        "id": "person:xc-grant-achatz",
+        "label": "Grant Achatz",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-masa-takayama",
+        "label": "Masa Takayama",
+        "aliases": [
+          "Masayoshi Takayama",
+          "Masa"
+        ]
+      },
+      {
+        "id": "person:xc-guy-savoy",
+        "label": "Guy Savoy",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-michel-roux",
+        "label": "Michel Roux",
+        "aliases": [
+          "Michel Roux Sr."
+        ]
+      },
+      {
+        "id": "person:xc-jiro-ono",
+        "label": "Jiro Ono",
+        "aliases": [
+          "Jiro"
+        ]
+      },
+      {
+        "id": "person:xc-jean-georges-vongerichten",
+        "label": "Jean-Georges Vongerichten",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-curtis-duffy",
+        "label": "Curtis Duffy",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-danny-keough",
+        "label": "Danny Keough",
+        "aliases": [
+          "Danny Keogh"
+        ]
+      },
+      {
+        "id": "person:xc-michael-lockwood",
+        "label": "Michael Lockwood",
+        "aliases": []
+      }
+    ],
+    "publisherDay": {
+      "n": 30,
+      "start": "t_person",
+      "questions": [
+        {
+          "text": "Which celebrity chef runs a TV cooking competition?",
+          "short": "A chef with a TV cooking contest",
+          "seconds": 25,
+          "accept": [
+            "person:Q15280",
+            "person:xc-guy-fieri",
+            "person:xc-bobby-flay",
+            "person:xc-alton-brown",
+            "person:xc-tom-colicchio",
+            "person:xc-kristen-kish",
+            "person:xc-padma-lakshmi",
+            "person:xc-paul-hollywood",
+            "person:xc-prue-leith",
+            "person:xc-mary-berry",
+            "person:xc-buddy-valastro",
+            "person:xc-duff-goldman",
+            "person:xc-joe-bastianich",
+            "person:xc-christina-tosi",
+            "person:xc-aaron-sanchez",
+            "person:xc-graham-elliot",
+            "person:xc-anne-burrell",
+            "person:xc-rachael-ray",
+            "person:xc-robert-irvine",
+            "person:xc-ted-allen",
+            "person:xc-giada-de-laurentiis",
+            "person:xc-carla-hall",
+            "person:xc-nigella-lawson",
+            "person:Q426582",
+            "person:xc-marcus-samuelsson",
+            "person:xc-geoffrey-zakarian",
+            "person:xc-alex-guarnaschelli",
+            "person:xc-michael-symon",
+            "person:xc-masaharu-morimoto",
+            "person:xc-cat-cora",
+            "person:Q234606",
+            "person:xc-jose-andres",
+            "person:xc-marco-pierre-white",
+            "person:xc-curtis-stone",
+            "person:xc-tyler-florence",
+            "person:xc-wolfgang-puck",
+            "person:xc-emeril-lagasse",
+            "person:Q190051",
+            "person:xc-scott-conant",
+            "person:xc-maneet-chauhan",
+            "person:xc-antonia-lofaso",
+            "person:xc-sunny-anderson",
+            "person:xc-richard-blais",
+            "person:xc-gail-simmons",
+            "person:xc-valerie-bertinelli",
+            "person:xc-jet-tila",
+            "person:xc-stephanie-izard",
+            "person:xc-brooke-williamson",
+            "person:xc-amanda-freitag",
+            "person:xc-tiffani-faison",
+            "person:xc-molly-yeh",
+            "person:xc-kardea-brown",
+            "person:xc-jeff-mauro",
+            "person:xc-damaris-phillips",
+            "person:xc-antoni-porowski",
+            "person:xc-ming-tsai",
+            "person:xc-nancy-silverton",
+            "person:xc-marcus-wareing",
+            "person:xc-monica-galetti",
+            "person:xc-john-torode",
+            "person:xc-jacques-torres",
+            "person:xc-ludo-lefebvre",
+            "person:xc-nadiya-hussain",
+            "person:xc-heston-blumenthal",
+            "person:xc-ree-drummond",
+            "person:xc-dominique-crenn",
+            "person:xc-eric-ripert",
+            "person:xc-tom-kerridge",
+            "person:xc-raymond-blanc",
+            "person:xc-michel-roux-jr",
+            "person:xc-mario-batali",
+            "person:xc-andrew-zimmern",
+            "person:xc-daniel-boulud",
+            "person:xc-angela-hartnett",
+            "person:xc-jason-atherton",
+            "person:xc-rick-bayless",
+            "person:xc-david-chang",
+            "person:xc-sanjeev-kapoor",
+            "person:xc-vikas-khanna",
+            "person:xc-ainsley-harriott",
+            "person:xc-magda-gessler",
+            "person:xc-alvin-leung",
+            "person:xc-juna-rorimpandey",
+            "person:xc-bruno-barbieri",
+            "person:xc-antonino-cannavacciuolo",
+            "person:xc-carlo-cracco",
+            "person:xc-giorgio-locatelli",
+            "person:xc-jordi-cruz",
+            "person:xc-pepe-rodriguez",
+            "person:xc-tim-malzer",
+            "person:xc-ranveer-brar",
+            "person:xc-philippe-etchebest",
+            "person:xc-cyril-lignac",
+            "person:xc-helene-darroze",
+            "person:xc-george-calombaris",
+            "person:xc-gary-mehigan",
+            "person:xc-matt-preston",
+            "person:xc-manu-feildel",
+            "person:xc-gregg-wallace",
+            "person:xc-paola-carosella",
+            "person:xc-erick-jacquin",
+            "person:xc-henrique-fogaca",
+            "person:xc-herman-den-blijker",
+            "person:xc-nicole-byer",
+            "person:xc-gino-d-acampo",
+            "person:xc-bjorn-frantzen",
+            "person:xc-noel-fielding",
+            "person:xc-alison-hammond",
+            "person:xc-frank-rosin",
+            "person:xc-alberto-chicote",
+            "person:xc-alessandro-borghese",
+            "person:xc-steffen-henssler",
+            "person:xc-catalin-scarlatescu",
+            "person:xc-sorin-bontea",
+            "person:xc-ljubomir-stanisic",
+            "person:xc-robert-van-beckhoven",
+            "person:xc-racz-jeno",
+            "person:xc-mette-blomsterberg",
+            "person:xc-adriano-zumbo",
+            "person:xc-assaf-granit",
+            "person:xc-eyvind-hellstrm",
+            "person:xc-leif-mannerstrom"
+          ],
+          "obvious": [
+            "person:Q15280"
+          ],
+          "top": [
+            "Gordon Ramsay",
+            "Guy Fieri",
+            "Bobby Flay",
+            "Alton Brown",
+            "Tom Colicchio",
+            "Kristen Kish",
+            "Padma Lakshmi",
+            "Paul Hollywood"
+          ],
+          "obviousName": "Gordon Ramsay",
+          "says": {
+            "person:Q214477": "She taught America to cook. No contests, though.",
+            "person:xc-ina-garten": "She cooks for her friends. No contests.",
+            "person:xc-paula-deen": "She cooks with butter. No contest of her own.",
+            "person:xc-salt-bae": "He salts steaks on Instagram. No TV contest.",
+            "person:colonel-sanders": "He sold fried chicken. No TV contest.",
+            "person:Q83287": "Her show has chefs. No contest, though.",
+            "person:Q6096": "He cooks with Martha. He's no chef, though.",
+            "person:xc-nick-digiovanni": "He competed on one. He doesn't run one.",
+            "person:xc-uncle-roger": "He roasts cooks online. No TV contest.",
+            "person:xc-jeremy-allen-white": "He plays a chef on TV. He isn't one."
+          },
+          "hint": "Think of Hell's Kitchen."
+        },
+        {
+          "text": "Which star is known as “the King”?",
+          "short": "Known as “the King”",
+          "seconds": 25,
+          "accept": [
+            "person:elvis-presley",
+            "person:michael-jackson",
+            "person:Q36159",
+            "person:xa-richard-petty",
+            "person:Q9434",
+            "person:pele",
+            "person:Q71243",
+            "person:xc-jerry-lawler",
+            "person:Q188969",
+            "person:xc-george-strait",
+            "person:bob-marley",
+            "person:Q9535",
+            "person:Q213854",
+            "person:Q170328",
+            "person:Q187198",
+            "person:xc-felix-hernandez",
+            "person:xa-henrik-lundqvist",
+            "person:xa-derrick-henry",
+            "person:Q1426",
+            "person:Q137042",
+            "person:xc-king-von",
+            "person:xc-joe-exotic",
+            "person:Q43274",
+            "person:Q272591",
+            "person:Q44333953",
+            "person:Q165911",
+            "person:Q46755",
+            "person:Q295919",
+            "person:Q311607",
+            "person:Q179157",
+            "person:Q214227",
+            "person:Q130798",
+            "person:Q44567",
+            "person:xa-randy-savage",
+            "person:Q39829",
+            "person:xc-howard-stern",
+            "person:Q10132",
+            "person:Q47122",
+            "person:Q214959",
+            "person:xc-g-dragon",
+            "person:xc-romeo-santos",
+            "person:Q191499",
+            "person:Q310819",
+            "person:Q159347",
+            "person:Q217839",
+            "person:Q5608",
+            "person:Q44561",
+            "person:xc-vicente-fernandez",
+            "person:Q1354960",
+            "person:Q45901",
+            "person:Q1000592",
+            "person:xa-ryan-garcia",
+            "person:xc-king-bach",
+            "person:tutankhamun",
+            "person:Q155700",
+            "person:Q106839925",
+            "nature:xn-regulus"
+          ],
+          "obvious": [
+            "person:elvis-presley"
+          ],
+          "top": [
+            "Elvis Presley",
+            "Michael Jackson",
+            "LeBron James",
+            "Richard Petty",
+            "Arnold Palmer",
+            "Pelé",
+            "Clark Gable",
+            "Jerry Lawler"
+          ],
+          "obviousName": "Elvis Presley",
+          "says": {
+            "person:martin-luther-king-jr": "King is his last name. The question wants a nickname.",
+            "person:Q213430": "King is his last name. The question wants a nickname.",
+            "person:xc-don-king": "King is his last name. The question wants a nickname.",
+            "person:Q234544": "King is her last name. The question wants a nickname.",
+            "person:Q54527": "King is her last name. The question wants a nickname.",
+            "person:Q217787": "King is her last name. The question wants a nickname.",
+            "person:Q36153": "That's a queen. The question wants a king.",
+            "person:Q1744": "That's a queen. The question wants a king.",
+            "person:aretha-franklin": "That's a queen. The question wants a king.",
+            "person:Q1112005": "That's a queen. The question wants a king.",
+            "person:queen-elizabeth-ii": "That's a queen. The question wants a king.",
+            "person:freddie-mercury": "He sang in Queen. No crown of his own.",
+            "person:prince": "A prince, not a king. One step short.",
+            "person:muhammad-ali": "He was “the Greatest”. No crown.",
+            "person:Q41421": "He was “His Airness”. No crown.",
+            "person:Q1225": "He's “the Boss”. No crown.",
+            "person:Q5950": "He was the Godfather of Soul. No crown.",
+            "person:chadwick-boseman": "He played a king. The question wants a nickname."
+          },
+          "hint": "Think of rock and roll."
+        },
+        {
+          "text": "Name an actor who has played Superman.",
+          "short": "Played Superman",
+          "seconds": 25,
+          "accept": [
+            "person:Q295498",
+            "person:Q174311",
+            "person:xc-david-corenswet",
+            "person:Q200261",
+            "person:xc-brandon-routh",
+            "person:xc-dean-cain",
+            "person:xc-tyler-hoechlin",
+            "person:xc-george-reeves",
+            "person:xc-kirk-alyn",
+            "person:Q42869",
+            "person:xc-tim-daly",
+            "person:xc-george-newbern",
+            "person:Q212064",
+            "person:Q313039",
+            "person:xc-jack-quaid",
+            "person:Q295502",
+            "person:xc-jerry-o-connell",
+            "person:xc-bud-collyer",
+            "person:xc-gerard-christopher",
+            "person:xc-john-haymes-newton",
+            "person:xc-benjamin-bratt",
+            "person:xc-yuri-lowenthal",
+            "person:xc-nolan-north",
+            "person:Q315340",
+            "person:Q207506",
+            "person:Q312161",
+            "person:Q296774",
+            "person:Q214223",
+            "person:Q483118"
+          ],
+          "obvious": [
+            "person:Q295498",
+            "person:Q174311",
+            "person:xc-david-corenswet"
+          ],
+          "top": [
+            "Henry Cavill",
+            "Christopher Reeve",
+            "David Corenswet",
+            "Tom Welling",
+            "Brandon Routh",
+            "Dean Cain",
+            "Tyler Hoechlin",
+            "George Reeves"
+          ],
+          "obviousName": "Henry Cavill",
+          "says": {
+            "person:Q36767": "That's Batman. Wrong cape.",
+            "person:Q45772": "That's Batman. Wrong cape.",
+            "person:Q138005": "That's Batman. Wrong cape.",
+            "person:Q23844": "That's Batman. Wrong cape.",
+            "person:Q191084": "That's Batman. Wrong cape.",
+            "person:Q351156": "That's Batman. Wrong cape.",
+            "person:Q2023710": "That's Spider-Man. No cape at all.",
+            "person:Q165524": "That's Spider-Man. No cape at all.",
+            "person:Q23891": "That's Spider-Man. No cape at all.",
+            "person:Q139638": "That's Shazam. Red suit, other hero.",
+            "person:Q315271": "That's Aquaman. Same league, other hero.",
+            "person:Q508049": "That's the Flash. Same league, other hero.",
+            "person:Q185654": "That's Wonder Woman. Same league, other hero.",
+            "person:xc-lynda-carter": "That's Wonder Woman. Same league, other hero.",
+            "person:Q10738": "That's Black Adam. He fought him, though.",
+            "person:Q178348": "That's Captain America. Other universe.",
+            "person:Q54314": "That's Thor. He has the cape, though.",
+            "person:Q165219": "That's Iron Man. Other universe.",
+            "person:Q46677": "That's Supergirl. His cousin.",
+            "person:xc-helen-slater": "That's Supergirl. His cousin.",
+            "person:xc-sasha-calle": "That's Supergirl. His cousin.",
+            "person:xc-milly-alcock": "That's Supergirl. His cousin.",
+            "person:xc-michael-rosenbaum": "That's Lex Luthor. The bald one.",
+            "person:Q150943": "That's Lex Luthor. The bad guy.",
+            "person:Q219512": "That's Lex Luthor. The bad guy.",
+            "person:Q298347": "That's Lex Luthor. The bald one.",
+            "person:Q25144": "That's Lex Luthor. The bad guy.",
+            "person:Q481832": "That's Lois Lane. She gets the story.",
+            "person:Q234471": "That's Lois Lane. She gets the story.",
+            "person:Q15937109": "That's Lois Lane. She gets the story.",
+            "person:Q181490": "That's Lois Lane. She gets the story.",
+            "person:Q129817": "That's his father on Krypton.",
+            "person:marlon-brando": "That's his father on Krypton.",
+            "person:Q11930": "That's his dad on the farm."
+          },
+          "hint": "Think of Man of Steel."
+        },
+        {
+          "text": "Which superstar kept a chimpanzee as a pet?",
+          "short": "A pet chimpanzee",
+          "seconds": 25,
+          "accept": [
+            "person:michael-jackson",
+            "person:elvis-presley",
+            "person:xc-leo-ferre"
+          ],
+          "obvious": [
+            "person:michael-jackson"
+          ],
+          "top": [
+            "Michael Jackson",
+            "Elvis Presley",
+            "Léo Ferré"
+          ],
+          "obviousName": "Michael Jackson",
+          "says": {
+            "person:Q34086": "That was a capuchin monkey. Not a chimp.",
+            "person:jane-goodall": "She studied them in the wild. No pets.",
+            "person:ronald-reagan": "He acted with one in a movie. No pet.",
+            "person:Q43203": "That was an orangutan, and only in the movies.",
+            "person:Q188792": "Ross's monkey was a capuchin. And not his.",
+            "person:Q79031": "Tigers. Not chimps.",
+            "person:Q47899": "A kinkajou. Not a chimp.",
+            "person:salvador-dali": "An ocelot and an anteater. No chimp."
+          },
+          "shy": true
+        },
+        {
+          "text": "Which singer's life story became a hit movie?",
+          "short": "A life story that became a movie",
+          "seconds": 25,
+          "accept": [
+            "person:elvis-presley",
+            "person:michael-jackson",
+            "person:freddie-mercury",
+            "person:Q2808",
+            "person:bob-marley",
+            "person:johnny-cash",
+            "person:Q544387",
+            "person:whitney-houston",
+            "person:Q392",
+            "person:Q1225",
+            "person:amy-winehouse",
+            "person:aretha-franklin",
+            "person:tina-turner",
+            "person:Q23543",
+            "person:tupac-shakur",
+            "person:Q179157",
+            "person:Q5608",
+            "person:Q6060",
+            "person:prince",
+            "person:Q272931",
+            "person:Q233253",
+            "person:Q273080",
+            "person:Q206181",
+            "person:Q309725",
+            "person:Q5977",
+            "person:jim-morrison",
+            "person:Q5950",
+            "person:Q202729",
+            "person:edith-piaf",
+            "person:judy-garland",
+            "person:Q104358",
+            "person:Q174957",
+            "person:Q128297",
+            "person:john-lennon",
+            "person:Q47875",
+            "person:Q8349",
+            "person:Q6078",
+            "person:Q173637",
+            "person:Q36804",
+            "person:Q313013",
+            "person:xc-frankie-valli",
+            "person:Q207867",
+            "person:Q47878",
+            "person:david-bowie",
+            "person:xc-liberace",
+            "person:Q311267",
+            "person:Q14313",
+            "person:Q5105",
+            "person:xc-helen-reddy",
+            "person:Q1250861",
+            "person:jimi-hendrix",
+            "person:janis-joplin",
+            "person:kurt-cobain",
+            "person:Q231106",
+            "person:xc-cherie-currie",
+            "person:xc-vince-neil",
+            "person:xc-tommy-lee",
+            "person:xc-nikki-sixx",
+            "person:xc-al-jolson",
+            "person:xc-fanny-brice",
+            "person:Q11617",
+            "person:xc-jenni-rivera",
+            "person:dolly-parton",
+            "person:Q15873",
+            "person:Q15880",
+            "person:Q34086",
+            "person:Q42493",
+            "person:Q26876",
+            "person:Q36153",
+            "person:Q1744",
+            "person:Q29564107",
+            "person:Q19848",
+            "person:Q83287",
+            "person:Q11975",
+            "person:Q3626966",
+            "person:Q775231",
+            "person:Q3626950",
+            "person:Q2756349",
+            "person:Q3624971",
+            "person:Q201656",
+            "person:Q191088",
+            "person:Q210172",
+            "person:Q151892",
+            "person:Q17198340",
+            "person:Q41173",
+            "person:Q63243883",
+            "person:Q47447",
+            "person:Q13605596",
+            "person:Q52151598",
+            "person:Q28561969",
+            "person:Q29388200",
+            "person:avicii",
+            "person:Q15935",
+            "person:Q62766",
+            "person:Q2121062",
+            "person:Q155700",
+            "person:Q2643",
+            "person:Q2599",
+            "person:Q2632",
+            "person:Q295919",
+            "person:ozzy-osbourne",
+            "person:luciano-pavarotti",
+            "person:Q42402",
+            "person:Q40715",
+            "person:Q160009",
+            "person:Q82222",
+            "person:Q5921",
+            "person:Q22338877",
+            "person:Q21075020",
+            "person:Q16236223",
+            "person:Q20514446",
+            "person:Q229375",
+            "person:Q1785"
+          ],
+          "obvious": [
+            "person:elvis-presley",
+            "person:michael-jackson"
+          ],
+          "top": [
+            "Elvis Presley",
+            "Michael Jackson",
+            "Freddie Mercury",
+            "Elton John",
+            "Bob Marley",
+            "Johnny Cash",
+            "Ray Charles",
+            "Whitney Houston"
+          ],
+          "obviousName": "Elvis Presley",
+          "says": {
+            "person:wolfgang-amadeus-mozart": "Amadeus was a hit. But he wrote music, he didn't sing it.",
+            "person:Q4636": "She starred in one. It wasn't her own life.",
+            "person:Q469954": "He played the singer. Name the singer.",
+            "person:xc-jaafar-jackson": "He played the singer. Name the singer.",
+            "person:Q375590": "He played the singer. Name the singer.",
+            "person:Q16239385": "He played the singer. Name the singer.",
+            "person:Q19877770": "He played the singer. Name the singer.",
+            "person:Q185140": "He played the singer. Name the singer.",
+            "person:Q171905": "He played the singer. Name the singer."
+          }
+        },
+        {
+          "text": "Which famous chef has a restaurant with three Michelin stars?",
+          "short": "Three Michelin stars",
+          "seconds": 25,
+          "accept": [
+            "person:Q15280",
+            "person:xc-heston-blumenthal",
+            "person:xc-thomas-keller",
+            "person:xc-alain-ducasse",
+            "person:xc-massimo-bottura",
+            "person:xc-eric-ripert",
+            "person:xc-clare-smyth",
+            "person:xc-daniel-humm",
+            "person:xc-dominique-crenn",
+            "person:xc-anne-sophie-pic",
+            "person:xc-pierre-gagnaire",
+            "person:xc-corey-lee",
+            "person:xc-bjorn-frantzen",
+            "person:xc-yannick-alleno",
+            "person:xc-alain-passard",
+            "person:xc-martin-berasategui",
+            "person:xc-dabiz-munoz",
+            "person:xc-mauro-colagreco",
+            "person:xc-helene-darroze",
+            "person:xc-simon-rogan",
+            "person:xc-alain-roux",
+            "person:xc-joan-roca",
+            "person:xc-brett-graham",
+            "person:xc-rasmus-kofoed",
+            "person:xc-rene-redzepi",
+            "person:xc-joel-robuchon",
+            "person:xc-paul-bocuse",
+            "person:xc-marco-pierre-white",
+            "person:xc-ferran-adria",
+            "person:xc-grant-achatz",
+            "person:xc-masa-takayama",
+            "person:xc-guy-savoy",
+            "person:xc-michel-roux",
+            "person:xc-jiro-ono",
+            "person:xc-jean-georges-vongerichten",
+            "person:xc-daniel-boulud",
+            "person:xc-curtis-duffy",
+            "person:xc-jordi-cruz"
+          ],
+          "obvious": [
+            "person:Q15280"
+          ],
+          "top": [
+            "Gordon Ramsay",
+            "Heston Blumenthal",
+            "Thomas Keller",
+            "Alain Ducasse",
+            "Massimo Bottura",
+            "Eric Ripert",
+            "Clare Smyth",
+            "Daniel Humm"
+          ],
+          "obviousName": "Gordon Ramsay",
+          "says": {
+            "person:xc-guy-fieri": "Flavortown has no Michelin stars.",
+            "person:xc-bobby-flay": "One star, once. Never three.",
+            "person:xc-wolfgang-puck": "Two stars was his best.",
+            "person:Q190051": "No Michelin stars for him.",
+            "person:xc-emeril-lagasse": "No Michelin stars for him.",
+            "person:xc-jose-andres": "Two stars is his best.",
+            "person:xc-nobu-matsuhisa": "One star was his best.",
+            "person:xc-masaharu-morimoto": "One star was his best.",
+            "person:xc-david-chang": "Two stars was his best.",
+            "person:xc-curtis-stone": "One star at a time. Never three.",
+            "person:xc-raymond-blanc": "Two stars, for forty years. Never three.",
+            "person:xc-tom-kerridge": "Two stars, in a pub. Never three.",
+            "person:xc-michel-roux-jr": "Two stars was his best.",
+            "person:xc-marcus-wareing": "Two stars was his best.",
+            "person:xc-jason-atherton": "Two stars is his best.",
+            "person:Q426582": "He wrote about kitchens. No stars of his own.",
+            "person:xc-rachael-ray": "No restaurant, no stars.",
+            "person:Q234606": "No restaurant, no stars.",
+            "person:Q214477": "She never ran a restaurant.",
+            "person:xc-alton-brown": "No Michelin stars for him.",
+            "person:xc-giada-de-laurentiis": "No Michelin stars for her.",
+            "person:xc-rick-stein": "No Michelin stars for him.",
+            "person:xc-salt-bae": "Gold on the steak. No stars on the door."
+          },
+          "shy": true
+        },
+        {
+          "text": "Which star was once married to Elvis Presley's daughter?",
+          "short": "Married Elvis Presley's daughter",
+          "seconds": 25,
+          "accept": [
+            "person:michael-jackson",
+            "person:Q42869",
+            "person:xc-danny-keough",
+            "person:xc-michael-lockwood"
+          ],
+          "obvious": [
+            "person:michael-jackson"
+          ],
+          "top": [
+            "Michael Jackson",
+            "Nicolas Cage",
+            "Danny Keough",
+            "Michael Lockwood"
+          ],
+          "obviousName": "Michael Jackson",
+          "says": {
+            "person:elvis-presley": "He's the father.",
+            "person:Q234773": "That's her mother.",
+            "person:Q237324": "That's the daughter. Name a husband.",
+            "person:xc-riley-keough": "That's the granddaughter.",
+            "person:Q469954": "He played Elvis. He didn't marry into the family.",
+            "person:Q53909401": "He played Elvis. He didn't marry into the family."
+          },
+          "shy": true
+        }
+      ],
+      "route": [
+        "person:xc-guy-fieri",
+        "person:Q36159",
+        "person:Q174311",
+        "person:elvis-presley",
+        "person:freddie-mercury",
+        "person:Q15280",
+        "person:michael-jackson"
+      ],
+      "routeNames": [
+        "Guy Fieri",
+        "LeBron James",
+        "Christopher Reeve",
+        "Elvis Presley",
+        "Freddie Mercury",
+        "Gordon Ramsay",
+        "Michael Jackson"
+      ]
+    }
+  }
+}

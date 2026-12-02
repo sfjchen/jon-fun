@@ -1,0 +1,2613 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 28,
+  "sourceDate": "2026-11-22",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "TV shows",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a show about coworkers in an office.",
+        "accepted": [
+          "tv:office",
+          "tv:parks and recreation",
+          "tv:severance",
+          "tv:brooklyn nine nine",
+          "tv:silicon valley",
+          "tv:30 rock",
+          "tv:workaholics",
+          "tv:it crowd",
+          "tv:mad men",
+          "tv:suits",
+          "tv:ugly betty",
+          "tv:veep",
+          "tv:better off ted",
+          "tv:newsroom",
+          "tv:industry",
+          "tv:mythic quest",
+          "tv:good wife",
+          "tv:billions",
+          "tv:halt and catch fire",
+          "tv:murphy brown",
+          "tv:wkrp in cincinnati",
+          "tv:mary tyler moore show",
+          "tv:ally mcbeal",
+          "tv:boston legal",
+          "tv:damages",
+          "tv:bold type",
+          "tv:emily in paris",
+          "tv:space force",
+          "tv:yes minister",
+          "tv:spin city",
+          "tv:just shoot me",
+          "tv:newsradio",
+          "tv:designing women",
+          "tv:mr robot",
+          "tv:succession",
+          "tv:morning show",
+          "tv:corporate",
+          "tv:dilbert",
+          "tv:paper",
+          "tv:w1a",
+          "tv:twenty twelve",
+          "tv:thick of it",
+          "tv:better call saul",
+          "tv:shrinking",
+          "tv:bureau",
+          "tv:stromberg",
+          "tv:abbott elementary",
+          "tv:superstore"
+        ],
+        "publisherQuestion": {
+          "text": "Name a show about coworkers in an office.",
+          "short": "Coworkers in an office",
+          "seconds": 25,
+          "accept": [
+            "tv:Q23831",
+            "tv:Q218035",
+            "tv:Q101096725",
+            "tv:Q13417244",
+            "tv:Q15956708",
+            "tv:Q189350",
+            "tv:Q636495",
+            "tv:Q239672",
+            "tv:Q23829",
+            "tv:Q223977",
+            "tv:Q370185",
+            "tv:Q276528",
+            "tv:Q74801",
+            "tv:Q832431",
+            "tv:Q276180",
+            "tv:Q65047096",
+            "tv:Q56277122",
+            "tv:Q19570",
+            "tv:Q20656755",
+            "tv:Q15072819",
+            "tv:Q521718",
+            "tv:Q2056641",
+            "tv:Q615944",
+            "tv:Q244803",
+            "tv:Q308984",
+            "tv:Q912437",
+            "tv:Q29515721",
+            "tv:Q64584978",
+            "tv:Q60649578",
+            "tv:Q732383",
+            "tv:Q256527",
+            "tv:Q1419644",
+            "tv:Q427583",
+            "tv:Q739122",
+            "tv:Q18844729",
+            "tv:Q30599007",
+            "tv:Q54958411",
+            "tv:xt2-corporate",
+            "tv:xt2-dilbert",
+            "tv:xt2-the-paper",
+            "tv:Q15732968",
+            "tv:xt2-twenty-twelve",
+            "tv:Q568201",
+            "tv:Q14925221",
+            "tv:Q111942171",
+            "tv:Q19593743",
+            "tv:xt3-stromberg",
+            "tv:Q107072019",
+            "tv:Q19863018"
+          ],
+          "obvious": [
+            "tv:Q23831"
+          ],
+          "top": [
+            "The Office",
+            "Parks and Recreation",
+            "Severance",
+            "Brooklyn Nine-Nine",
+            "Silicon Valley",
+            "30 Rock",
+            "Workaholics",
+            "The IT Crowd"
+          ],
+          "obviousName": "The Office",
+          "says": {
+            "tv:Q485668": "That's a hospital, not an office.",
+            "tv:Q438406": "That's a hospital, not an office.",
+            "tv:Q131431817": "That's a hospital, not an office.",
+            "tv:Q112761982": "That's a restaurant kitchen, not an office.",
+            "tv:Q96407897": "That's a soccer club, not an office.",
+            "tv:Q732063": "That's a bar, not an office.",
+            "tv:Q23670": "That's a bar, not an office.",
+            "tv:Q79784": "Friends in a coffee shop, not coworkers in an office.",
+            "tv:Q8539": "Scientists, but mostly at home, not in an office."
+          },
+          "hint": "Dunder Mifflin, Scranton."
+        }
+      },
+      {
+        "prompt": "What's a show where kids fight monsters?",
+        "accepted": [
+          "tv:stranger things",
+          "tv:gravity falls",
+          "tv:wednesday",
+          "tv:goosebumps",
+          "tv:=scooby doo",
+          "tv:=power rangers",
+          "tv:ben 10",
+          "tv:teen wolf",
+          "tv:buffy the vampire slayer",
+          "tv:danny phantom",
+          "tv:percy jackson and the olympians",
+          "tv:=pokemon",
+          "tv:trollhunters tales of arcadia",
+          "tv:3below tales of arcadia",
+          "tv:wizards tales of arcadia",
+          "tv:hilda",
+          "tv:over the garden wall",
+          "tv:last kids on earth",
+          "tv:=yu gi oh",
+          "tv:=digimon",
+          "tv:monster rancher",
+          "tv:duel masters",
+          "tv:bakugan battle brawlers",
+          "tv:all of us are dead",
+          "tv:sweet home",
+          "tv:locke and key",
+          "tv:owl house",
+          "tv:amphibia",
+          "tv:kipo and the age of wonderbeasts",
+          "tv:teenage mutant ninja turtles",
+          "tv:sailor moon",
+          "tv:demon slayer kimetsu no yaiba",
+          "tv:jujutsu kaisen",
+          "tv:attack on titan",
+          "tv:chainsaw man",
+          "tv:my hero academia",
+          "tv:inuyasha",
+          "tv:yu yu hakusho",
+          "tv:ghost stories",
+          "tv:are you afraid of the dark",
+          "tv:eerie indiana",
+          "tv:haunting hour the series",
+          "tv:dead boy detectives",
+          "tv:paper girls",
+          "tv:ninjago",
+          "tv:courage the cowardly dog",
+          "tv:mob psycho 100",
+          "tv:dandadan",
+          "tv:avatar",
+          "tv:miraculous tales of ladybug and cat noir",
+          "tv:=teen titans",
+          "tv:=dragon ball",
+          "tv:lockwood and co",
+          "tv:sarah jane adventures",
+          "tv:spiderwick chronicles",
+          "tv:shadow and bone",
+          "tv:his dark materials",
+          "tv:neon genesis evangelion",
+          "tv:bleach",
+          "tv:=naruto",
+          "tv:kaiju no 8",
+          "tv:my babysitters a vampire",
+          "tv:chilling adventures of sabrina",
+          "tv:code lyoko",
+          "tv:grim adventures of billy and mandy",
+          "tv:adventure time",
+          "tv:it welcome to derry",
+          "tv:troop",
+          "tv:henry danger",
+          "tv:pj masks",
+          "tv:codename kids next door",
+          "tv:slugterra",
+          "tv:harry potter"
+        ],
+        "publisherQuestion": {
+          "text": "What's a show where kids fight monsters?",
+          "short": "Kids fight monsters",
+          "seconds": 25,
+          "accept": [
+            "tv:Q19798734",
+            "tv:Q550555",
+            "tv:Q105553568",
+            "tv:Q32824",
+            "tv:Q936279",
+            "tv:Q513809",
+            "tv:Q207746",
+            "tv:Q836393",
+            "tv:Q183513",
+            "tv:Q83978",
+            "tv:Q96749211",
+            "tv:Q239937",
+            "tv:Q115035452",
+            "tv:Q680462",
+            "tv:xt2-what-s-new-scooby-doo",
+            "tv:xt2-a-pup-named-scooby-doo",
+            "tv:xt2-trollhunters-tales-of-arcadia",
+            "tv:xt2-3below-tales-of-arcadia",
+            "tv:xt2-wizards-tales-of-arcadia",
+            "tv:xt2-hilda",
+            "tv:Q17065414",
+            "tv:xt2-the-last-kids-on-earth",
+            "tv:Q14192726",
+            "tv:Q689114",
+            "tv:Q1945339",
+            "tv:Q912997",
+            "tv:Q632746",
+            "tv:Q96414952",
+            "tv:Q65266317",
+            "tv:Q56274745",
+            "tv:Q55635444",
+            "tv:Q55603855",
+            "tv:xt2-kipo-and-the-age-of-wonderbeasts",
+            "tv:Q249056",
+            "tv:Q158869",
+            "tv:Q501338",
+            "tv:Q704353",
+            "tv:Q63350570",
+            "tv:xt2-jujutsu-kaisen",
+            "tv:Q22126305",
+            "tv:Q104211858",
+            "tv:xt2-my-hero-academia",
+            "tv:xt2-inuyasha",
+            "tv:xt2-yu-yu-hakusho",
+            "tv:Q704581",
+            "tv:Q1418462",
+            "tv:Q1295458",
+            "tv:Q1639107",
+            "tv:Q117210102",
+            "tv:Q106547128",
+            "tv:Q851818",
+            "tv:Q641486",
+            "tv:xt2-mob-psycho-100",
+            "tv:xt2-dandadan",
+            "tv:Q11572",
+            "tv:Q6470744",
+            "tv:Q638600",
+            "tv:Q3809524",
+            "tv:Q239506",
+            "tv:Q110124169",
+            "tv:Q32816",
+            "tv:Q114056639",
+            "tv:Q85800564",
+            "tv:Q56195117",
+            "tv:Q662",
+            "tv:Q5362638",
+            "tv:Q25929253",
+            "tv:xt2-kaiju-no-8",
+            "tv:Q35023",
+            "tv:Q50809037",
+            "tv:Q637190",
+            "tv:Q13923",
+            "tv:Q53093",
+            "tv:Q112845107",
+            "tv:Q260895",
+            "tv:Q17328326",
+            "tv:xt2-pj-masks",
+            "tv:Q738305",
+            "tv:xt2-slugterra",
+            "tv:Q117662601"
+          ],
+          "obvious": [
+            "tv:Q19798734"
+          ],
+          "top": [
+            "Stranger Things",
+            "Gravity Falls",
+            "Wednesday",
+            "Goosebumps",
+            "Scooby-Doo, Where Are You!",
+            "Mighty Morphin Power Rangers",
+            "Ben 10",
+            "Teen Wolf"
+          ],
+          "obviousName": "Stranger Things",
+          "says": {
+            "tv:Q130585": "Those monster hunters are grown men.",
+            "tv:Q232737": "Mostly grown-ups fighting zombies there.",
+            "tv:Q34316": "The Doctor is a grown-up, and an alien.",
+            "tv:xt2-the-real-ghostbusters": "Those ghost hunters are grown-ups.",
+            "tv:xt2-gargoyles": "Those heroes are grown-ups, and gargoyles.",
+            "tv:xt2-monster-high": "There the kids are the monsters."
+          },
+          "hint": "Eleven and the Demogorgon."
+        }
+      },
+      {
+        "prompt": "Pick a sitcom where friends always meet at the same café or bar.",
+        "accepted": [
+          "tv:friends",
+          "tv:how i met your mother",
+          "tv:cheers",
+          "tv:seinfeld",
+          "tv:its always sunny in philadelphia",
+          "tv:new girl",
+          "tv:brooklyn nine nine",
+          "tv:frasier",
+          "tv:happy days",
+          "tv:boy meets world",
+          "tv:saved by the bell",
+          "tv:big bang theory",
+          "tv:2 broke girls",
+          "tv:gilmore girls",
+          "tv:coupling",
+          "tv:only fools and horses",
+          "tv:icarly",
+          "tv:hannah montana",
+          "tv:ellen",
+          "tv:becker",
+          "tv:drew carey show",
+          "tv:zoey 101",
+          "tv:wizards of waverly place",
+          "tv:ted lasso",
+          "tv:shameless",
+          "tv:victorious",
+          "tv:glee",
+          "tv:simpsons",
+          "tv:family guy",
+          "tv:girl meets world",
+          "tv:happy endings",
+          "tv:how i met your father",
+          "tv:sex and the city"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a sitcom where friends always meet at the same café or bar.",
+          "short": "The friends' café or bar",
+          "seconds": 25,
+          "accept": [
+            "tv:Q79784",
+            "tv:Q147235",
+            "tv:Q732063",
+            "tv:Q23733",
+            "tv:Q23670",
+            "tv:Q844059",
+            "tv:Q13417244",
+            "tv:Q209282",
+            "tv:Q518589",
+            "tv:Q509485",
+            "tv:Q1026823",
+            "tv:Q8539",
+            "tv:Q32488",
+            "tv:Q193462",
+            "tv:Q1137587",
+            "tv:Q1247858",
+            "tv:Q3013",
+            "tv:Q126631",
+            "tv:Q82226",
+            "tv:Q540864",
+            "tv:Q1258715",
+            "tv:Q218281",
+            "tv:Q184342",
+            "tv:Q96407897",
+            "tv:Q23599",
+            "tv:Q4533",
+            "tv:Q152178",
+            "tv:Q886",
+            "tv:Q5930",
+            "tv:Q15070536",
+            "tv:Q1584299",
+            "tv:Q108619693",
+            "tv:Q35791"
+          ],
+          "obvious": [
+            "tv:Q79784",
+            "tv:Q147235"
+          ],
+          "top": [
+            "Friends",
+            "How I Met Your Mother",
+            "Cheers",
+            "Seinfeld",
+            "It's Always Sunny in Philadelphia",
+            "New Girl",
+            "Brooklyn Nine-Nine",
+            "Frasier"
+          ],
+          "obviousName": "Friends",
+          "says": {
+            "tv:Q23001951": "Pop's is their spot, but that's a drama, not a sitcom.",
+            "tv:Q438406": "Joe's is their bar, but that's a drama, not a sitcom.",
+            "tv:Q208072": "Their spot is Eric's basement.",
+            "tv:Q23831": "They meet at work, not at a café or bar."
+          },
+          "hint": "Central Perk."
+        }
+      },
+      {
+        "prompt": "Which series is about a teacher who gets diagnosed with cancer?",
+        "accepted": [
+          "tv:breaking bad",
+          "tv:big c"
+        ],
+        "publisherQuestion": {
+          "text": "Which series is about a teacher who gets diagnosed with cancer?",
+          "short": "A teacher with cancer",
+          "seconds": 25,
+          "accept": [
+            "tv:Q1079",
+            "tv:Q1341527"
+          ],
+          "obvious": [
+            "tv:Q1079"
+          ],
+          "top": [
+            "Breaking Bad",
+            "The Big C"
+          ],
+          "obviousName": "Breaking Bad",
+          "says": {
+            "tv:Q23609": "A mom selling weed, but nobody has cancer.",
+            "tv:Q14925221": "Jimmy is a lawyer, not a teacher.",
+            "tv:Q25205293": "A money man, not a teacher.",
+            "tv:Q438406": "Doctors, not teachers.",
+            "tv:Q23558": "Doctors, not teachers.",
+            "tv:Q107072019": "Teachers, but nobody gets cancer.",
+            "tv:Q152178": "Teachers and a choir, but nobody gets cancer.",
+            "tv:Q131758": "Lynette beats cancer, but she isn't a teacher."
+          }
+        }
+      },
+      {
+        "prompt": "Which comedy is filmed like a documentary?",
+        "accepted": [
+          "tv:office",
+          "tv:parks and recreation",
+          "tv:modern family",
+          "tv:abbott elementary",
+          "tv:what we do in the shadows",
+          "tv:trailer park boys",
+          "tv:arrested development",
+          "tv:reno 911",
+          "tv:american vandal",
+          "tv:summer heights high",
+          "tv:angry boys",
+          "tv:people just do nothing",
+          "tv:this country",
+          "tv:derek",
+          "tv:twenty twelve",
+          "tv:w1a",
+          "tv:thick of it",
+          "tv:documentary now",
+          "tv:comeback",
+          "tv:nathan for you",
+          "tv:jury duty",
+          "tv:cunk on earth",
+          "tv:muppets",
+          "tv:come fly with me",
+          "tv:curb your enthusiasm",
+          "tv:veep",
+          "tv:kath and kim",
+          "tv:people of earth",
+          "tv:stromberg",
+          "tv:paper"
+        ],
+        "publisherQuestion": {
+          "text": "Which comedy is filmed like a documentary?",
+          "short": "Filmed like a documentary",
+          "seconds": 25,
+          "accept": [
+            "tv:Q23831",
+            "tv:Q218035",
+            "tv:Q16756",
+            "tv:Q107072019",
+            "tv:Q55637582",
+            "tv:Q1400775",
+            "tv:Q23829",
+            "tv:Q11598",
+            "tv:xt2-reno-911",
+            "tv:xt2-american-vandal",
+            "tv:xt2-summer-heights-high",
+            "tv:xt2-angry-boys",
+            "tv:xt2-people-just-do-nothing",
+            "tv:xt2-this-country",
+            "tv:Q3964185",
+            "tv:xt2-twenty-twelve",
+            "tv:Q15732968",
+            "tv:Q568201",
+            "tv:xt2-documentary-now",
+            "tv:Q478037",
+            "tv:Q10935299",
+            "tv:xt2-jury-duty",
+            "tv:xt2-cunk-on-earth",
+            "tv:Q19880940",
+            "tv:Q1113852",
+            "tv:Q23722",
+            "tv:Q74801",
+            "tv:xt3-kath-and-kim",
+            "tv:xt3-people-of-earth",
+            "tv:xt3-stromberg",
+            "tv:xt2-the-paper"
+          ],
+          "obvious": [
+            "tv:Q23831"
+          ],
+          "top": [
+            "The Office",
+            "Parks and Recreation",
+            "Modern Family",
+            "Abbott Elementary",
+            "What We Do in the Shadows",
+            "Trailer Park Boys",
+            "The Office",
+            "Arrested Development"
+          ],
+          "obviousName": "The Office",
+          "says": {
+            "tv:Q13417244": "Same office jokes, but nobody talks to a camera crew.",
+            "tv:Q19863018": "Same feel, but no camera crew in the story.",
+            "tv:Q485668": "J.D. talks to you in voice-over, not to a camera crew.",
+            "tv:Q728553": "Only one episode does that.",
+            "tv:Q88306935": "That one is a real documentary.",
+            "tv:Q465616": "Real stunts, not a comedy shot like a documentary.",
+            "tv:Q2029180": "Hidden-camera pranks, not a comedy shot like a documentary."
+          }
+        }
+      },
+      {
+        "prompt": "Which show is set in Indiana?",
+        "accepted": [
+          "tv:stranger things",
+          "tv:parks and recreation",
+          "tv:middle",
+          "tv:eerie indiana",
+          "tv:one day at a time",
+          "tv:close to home",
+          "tv:american crime",
+          "tv:=garfield",
+          "tv:fugitive",
+          "tv:breaking away",
+          "tv:maggie winters",
+          "tv:mcgee and me",
+          "tv:ms pat show",
+          "tv:stick",
+          "tv:jeff foxworthy show",
+          "tv:5 mrs buchanans",
+          "tv:armed and famous",
+          "tv:bust down",
+          "tv:girls incarcerated",
+          "tv:glory daze",
+          "tv:good american family"
+        ],
+        "publisherQuestion": {
+          "text": "Which show is set in Indiana?",
+          "short": "Set in Indiana",
+          "seconds": 25,
+          "accept": [
+            "tv:Q19798734",
+            "tv:Q218035",
+            "tv:Q1138000",
+            "tv:Q1295458",
+            "tv:xt2-eerie-indiana-the-other-dimension",
+            "tv:Q1248669",
+            "tv:Q700733",
+            "tv:Q16863042",
+            "tv:Q576501",
+            "tv:Q917543",
+            "tv:Q137034",
+            "tv:xt2-breaking-away",
+            "tv:xt2-maggie-winters",
+            "tv:xt2-mcgee-and-me",
+            "tv:xt2-the-ms-pat-show",
+            "tv:xt2-stick",
+            "tv:xt2-the-jeff-foxworthy-show",
+            "tv:xt2-the-5-mrs-buchanans",
+            "tv:xt2-armed-and-famous",
+            "tv:xt2-bust-down",
+            "tv:xt2-girls-incarcerated",
+            "tv:xt2-glory-daze",
+            "tv:Q130250737"
+          ],
+          "obvious": [
+            "tv:Q19798734"
+          ],
+          "top": [
+            "Stranger Things",
+            "Parks and Recreation",
+            "The Middle",
+            "Eerie, Indiana",
+            "Eerie, Indiana: The Other Dimension",
+            "One Day at a Time",
+            "Close to Home",
+            "American Crime"
+          ],
+          "obviousName": "Stranger Things",
+          "says": {
+            "tv:Q152178": "That's Lima, Ohio. Next door.",
+            "tv:Q28059498": "That remake is in Los Angeles. Type the 1975 show's year with it.",
+            "tv:Q575373": "That's Illinois. Next door.",
+            "tv:Q56471830": "That's Illinois. Next door.",
+            "tv:Q23599": "That's Chicago. Next door.",
+            "tv:Q180228": "That's Kansas.",
+            "tv:Q550555": "That's Oregon.",
+            "tv:Q25205293": "That's Missouri.",
+            "tv:Q30014613": "That's Texas.",
+            "tv:Q4507": "That's Texas.",
+            "tv:Q1079": "That's New Mexico.",
+            "tv:Q14925221": "That's New Mexico.",
+            "tv:Q105553568": "Nevermore is in Vermont.",
+            "tv:Q2085": "That's Washington State.",
+            "tv:Q23831": "That's Pennsylvania.",
+            "tv:Q15931555": "That's Minnesota and North Dakota."
+          }
+        }
+      },
+      {
+        "prompt": "Which series stars Aaron Paul?",
+        "accepted": [
+          "tv:breaking bad",
+          "tv:bojack horseman",
+          "tv:westworld",
+          "tv:path",
+          "tv:truth be told",
+          "tv:black mirror",
+          "tv:big love",
+          "tv:better call saul"
+        ],
+        "publisherQuestion": {
+          "text": "Which series stars Aaron Paul?",
+          "short": "Stars Aaron Paul",
+          "seconds": 25,
+          "accept": [
+            "tv:Q1079",
+            "tv:Q17733404",
+            "tv:Q17572811",
+            "tv:Q20758225",
+            "tv:Q48812966",
+            "tv:Q558112",
+            "tv:Q859050",
+            "tv:Q14925221"
+          ],
+          "obvious": [
+            "tv:Q1079"
+          ],
+          "top": [
+            "Breaking Bad",
+            "BoJack Horseman",
+            "Westworld",
+            "The Path",
+            "Truth Be Told",
+            "Black Mirror",
+            "Big Love",
+            "Better Call Saul"
+          ],
+          "obviousName": "Breaking Bad",
+          "says": {
+            "tv:Q23670": "Only a guest spot there, as himself.",
+            "tv:Q55614601": "Only a guest voice there.",
+            "tv:Q242596": "That's Bryan Cranston, not him.",
+            "tv:Q65118624": "That's Bryan Cranston, not him."
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "tv:office",
+        "label": "The Office (2001 TV series)",
+        "aliases": [
+          "Flor cabrera",
+          "The Office US",
+          "The Office (US)",
+          "The American Office",
+          "Office US",
+          "Dunder Mifflin",
+          "theoffice",
+          "The Office UK",
+          "The Office (UK)",
+          "The British Office",
+          "Office UK",
+          "the office tv show",
+          "The Office"
+        ]
+      },
+      {
+        "id": "tv:parks and recreation",
+        "label": "Parks and Recreation",
+        "aliases": [
+          "Parks and Rec",
+          "Parks"
+        ]
+      },
+      {
+        "id": "tv:severance",
+        "label": "Severance",
+        "aliases": []
+      },
+      {
+        "id": "tv:brooklyn nine nine",
+        "label": "Brooklyn Nine-Nine",
+        "aliases": [
+          "B99",
+          "Brooklyn 9-9",
+          "Brooklyn 99",
+          "b-99"
+        ]
+      },
+      {
+        "id": "tv:silicon valley",
+        "label": "Silicon Valley",
+        "aliases": [
+          "HBO: Silicon Valley"
+        ]
+      },
+      {
+        "id": "tv:30 rock",
+        "label": "30 Rock",
+        "aliases": [
+          "30Rock",
+          "Thirty Rock"
+        ]
+      },
+      {
+        "id": "tv:workaholics",
+        "label": "Workaholics",
+        "aliases": []
+      },
+      {
+        "id": "tv:it crowd",
+        "label": "The IT Crowd",
+        "aliases": []
+      },
+      {
+        "id": "tv:mad men",
+        "label": "Mad Men",
+        "aliases": []
+      },
+      {
+        "id": "tv:suits",
+        "label": "Suits",
+        "aliases": [
+          "A Legal Mind",
+          "Suits (2018 TV series)"
+        ]
+      },
+      {
+        "id": "tv:ugly betty",
+        "label": "Ugly Betty",
+        "aliases": []
+      },
+      {
+        "id": "tv:veep",
+        "label": "Veep",
+        "aliases": [
+          "veep hbo",
+          "veep show",
+          "veep tv",
+          "veep series",
+          "vep"
+        ]
+      },
+      {
+        "id": "tv:better off ted",
+        "label": "Better Off Ted",
+        "aliases": []
+      },
+      {
+        "id": "tv:newsroom",
+        "label": "The Newsroom",
+        "aliases": []
+      },
+      {
+        "id": "tv:industry",
+        "label": "Industry",
+        "aliases": []
+      },
+      {
+        "id": "tv:mythic quest",
+        "label": "Mythic Quest",
+        "aliases": [
+          "mythic quest ravens banquet"
+        ]
+      },
+      {
+        "id": "tv:good wife",
+        "label": "The Good Wife",
+        "aliases": [
+          "The Good Wife (2016 TV series)"
+        ]
+      },
+      {
+        "id": "tv:billions",
+        "label": "Billions",
+        "aliases": []
+      },
+      {
+        "id": "tv:halt and catch fire",
+        "label": "Halt and Catch Fire",
+        "aliases": []
+      },
+      {
+        "id": "tv:murphy brown",
+        "label": "Murphy Brown",
+        "aliases": []
+      },
+      {
+        "id": "tv:wkrp in cincinnati",
+        "label": "WKRP in Cincinnati",
+        "aliases": []
+      },
+      {
+        "id": "tv:mary tyler moore show",
+        "label": "The Mary Tyler Moore Show",
+        "aliases": []
+      },
+      {
+        "id": "tv:ally mcbeal",
+        "label": "Ally McBeal",
+        "aliases": []
+      },
+      {
+        "id": "tv:boston legal",
+        "label": "Boston Legal",
+        "aliases": []
+      },
+      {
+        "id": "tv:damages",
+        "label": "Damages",
+        "aliases": []
+      },
+      {
+        "id": "tv:bold type",
+        "label": "The Bold Type",
+        "aliases": []
+      },
+      {
+        "id": "tv:emily in paris",
+        "label": "Emily in Paris",
+        "aliases": []
+      },
+      {
+        "id": "tv:space force",
+        "label": "Space Force",
+        "aliases": []
+      },
+      {
+        "id": "tv:yes minister",
+        "label": "Yes Minister",
+        "aliases": []
+      },
+      {
+        "id": "tv:spin city",
+        "label": "Spin City",
+        "aliases": []
+      },
+      {
+        "id": "tv:just shoot me",
+        "label": "Just Shoot Me!",
+        "aliases": []
+      },
+      {
+        "id": "tv:newsradio",
+        "label": "NewsRadio",
+        "aliases": [
+          "News Radio"
+        ]
+      },
+      {
+        "id": "tv:designing women",
+        "label": "Designing Women",
+        "aliases": []
+      },
+      {
+        "id": "tv:mr robot",
+        "label": "Mr. Robot",
+        "aliases": []
+      },
+      {
+        "id": "tv:succession",
+        "label": "Succession",
+        "aliases": []
+      },
+      {
+        "id": "tv:morning show",
+        "label": "The Morning Show",
+        "aliases": [
+          "Morning Wars"
+        ]
+      },
+      {
+        "id": "tv:corporate",
+        "label": "Corporate (TV series)",
+        "aliases": [
+          "Corporate"
+        ]
+      },
+      {
+        "id": "tv:dilbert",
+        "label": "Dilbert (TV series)",
+        "aliases": [
+          "Dilbert"
+        ]
+      },
+      {
+        "id": "tv:paper",
+        "label": "The Paper (TV series)",
+        "aliases": [
+          "The Paper",
+          "the paper tv show",
+          "the paper office spinoff"
+        ]
+      },
+      {
+        "id": "tv:w1a",
+        "label": "W1A",
+        "aliases": [
+          "w 1 a",
+          "w one a",
+          "w1a bbc"
+        ]
+      },
+      {
+        "id": "tv:twenty twelve",
+        "label": "Twenty Twelve",
+        "aliases": [
+          "twenty twelve bbc"
+        ]
+      },
+      {
+        "id": "tv:thick of it",
+        "label": "The Thick of It",
+        "aliases": [
+          "In The Thick of It",
+          "the thick of it bbc",
+          "bbc the thick of it"
+        ]
+      },
+      {
+        "id": "tv:better call saul",
+        "label": "Better Call Saul",
+        "aliases": [
+          "BCS"
+        ]
+      },
+      {
+        "id": "tv:shrinking",
+        "label": "Shrinking",
+        "aliases": []
+      },
+      {
+        "id": "tv:bureau",
+        "label": "The Bureau",
+        "aliases": [
+          "Le Bureau des légendes"
+        ]
+      },
+      {
+        "id": "tv:stromberg",
+        "label": "Stromberg",
+        "aliases": [
+          "stromberg serie"
+        ]
+      },
+      {
+        "id": "tv:abbott elementary",
+        "label": "Abbott Elementary",
+        "aliases": [
+          "abbott",
+          "abbott elementary school",
+          "abbott elem"
+        ]
+      },
+      {
+        "id": "tv:superstore",
+        "label": "Superstore",
+        "aliases": []
+      },
+      {
+        "id": "tv:stranger things",
+        "label": "Stranger Things",
+        "aliases": []
+      },
+      {
+        "id": "tv:gravity falls",
+        "label": "Gravity Falls",
+        "aliases": [
+          "gravity falls series",
+          "gravity falls un verano de misterios",
+          "gravity falls um verão de mistérios",
+          "souvenirs de gravity falls"
+        ]
+      },
+      {
+        "id": "tv:wednesday",
+        "label": "Wednesday",
+        "aliases": [
+          "wednesday addams",
+          "wensday",
+          "wendsday",
+          "wednsday"
+        ]
+      },
+      {
+        "id": "tv:goosebumps",
+        "label": "Goosebumps (2023 TV series)",
+        "aliases": [
+          "goose bumps",
+          "goosebums",
+          "goosbumps",
+          "Goosebumps (1995 TV series)"
+        ]
+      },
+      {
+        "id": "tv:=scooby doo",
+        "label": "A Pup Named Scooby-Doo",
+        "aliases": [
+          "Scooby-Doo",
+          "Scooby Doo",
+          "Whats New Scooby-Doo",
+          "Scooby-Doo, Where Are You!",
+          "Scooby-Doo! Mystery Incorporated",
+          "What's New, Scooby-Doo?"
+        ]
+      },
+      {
+        "id": "tv:=power rangers",
+        "label": "Mighty Morphin Power Rangers",
+        "aliases": [
+          "Power Rangers Beast Morphers",
+          "Saban's Power Rangers Beast Morphers",
+          "Go Go Power Rangers",
+          "Mighty Morphin",
+          "mmpr",
+          "los power rangers",
+          "Power Rangers Mystic Force",
+          "Mystic Force",
+          "Power Ranger Mystic Force",
+          "PRMF",
+          "Power Rangers Samurai",
+          "Power Rangers Super Samurai",
+          "Power Rangers Megaforce",
+          "Power Rangers Super Mega Force",
+          "Power Rangers Super Megaforce",
+          "Power Rangers Mega Force",
+          "Power Rangers S.P.D.",
+          "Power Rangers SPD",
+          "Power Rangers SPD Space Patrol Delta",
+          "Space Patrol Delta",
+          "Super Police Delta",
+          "Power Rangers RPM",
+          "Power Rangers RPM 17",
+          "PRRPM",
+          "Power Rangers Turbo"
+        ]
+      },
+      {
+        "id": "tv:ben 10",
+        "label": "Ben 10",
+        "aliases": [
+          "Ben10",
+          "Classic Ben 10",
+          "Classic Ben10",
+          "Ben Ten",
+          "Ben 10: Alien Force",
+          "Ben 10: Ultimate Alien"
+        ]
+      },
+      {
+        "id": "tv:teen wolf",
+        "label": "Teen Wolf",
+        "aliases": []
+      },
+      {
+        "id": "tv:buffy the vampire slayer",
+        "label": "Buffy the Vampire Slayer",
+        "aliases": [
+          "Buffy"
+        ]
+      },
+      {
+        "id": "tv:danny phantom",
+        "label": "Danny Phantom",
+        "aliases": []
+      },
+      {
+        "id": "tv:percy jackson and the olympians",
+        "label": "Percy Jackson and the Olympians (TV series)",
+        "aliases": [
+          "percy jackson series",
+          "percy jackson"
+        ]
+      },
+      {
+        "id": "tv:=pokemon",
+        "label": "Pokémon (anime series)",
+        "aliases": [
+          "Pocket Monsters",
+          "pokémon the series",
+          "pokémon le dessin animé",
+          "Pokémon Concierge",
+          "Pokémon Origins",
+          "Pocket Monsters: The Origin"
+        ]
+      },
+      {
+        "id": "tv:trollhunters tales of arcadia",
+        "label": "Trollhunters: Tales of Arcadia",
+        "aliases": [
+          "Trollhunters"
+        ]
+      },
+      {
+        "id": "tv:3below tales of arcadia",
+        "label": "3Below: Tales of Arcadia",
+        "aliases": [
+          "3Below"
+        ]
+      },
+      {
+        "id": "tv:wizards tales of arcadia",
+        "label": "Wizards: Tales of Arcadia",
+        "aliases": []
+      },
+      {
+        "id": "tv:hilda",
+        "label": "Hilda",
+        "aliases": []
+      },
+      {
+        "id": "tv:over the garden wall",
+        "label": "Over the Garden Wall",
+        "aliases": []
+      },
+      {
+        "id": "tv:last kids on earth",
+        "label": "The Last Kids on Earth",
+        "aliases": []
+      },
+      {
+        "id": "tv:=yu gi oh",
+        "label": "Yu-Gi-Oh! (anime series)",
+        "aliases": [
+          "Yu-Gi-Oh! Capsule Monsters",
+          "Yu-Gi-Oh! Go Rush!!",
+          "yugioh",
+          "yugi oh",
+          "yugio",
+          "Yu-Gi-Oh! Sevens",
+          "Yu-Gi-Oh! GX",
+          "Yu-Gi-Oh! Zexal",
+          "Yu-Gi-Oh! 5D's",
+          "Yu-Gi-Oh! Duel Monsters",
+          "Rulers of the Duel",
+          "Yu-Gi-Oh! Arc-V"
+        ]
+      },
+      {
+        "id": "tv:=digimon",
+        "label": "Digimon Adventure",
+        "aliases": [
+          "Digimon",
+          "Digimon Fusion",
+          "Digimon Fusion Battles",
+          "Digimon Xros Wars",
+          "Digimon Xros Wars - The Young Hunters Who Leapt Through Time",
+          "Digimon Frontier",
+          "Digimon Data Squad",
+          "Digimon Savers",
+          "Digimon Tamers",
+          "Digimon Adventure 02",
+          "Digimon 02"
+        ]
+      },
+      {
+        "id": "tv:monster rancher",
+        "label": "Monster Rancher",
+        "aliases": []
+      },
+      {
+        "id": "tv:duel masters",
+        "label": "Duel Masters",
+        "aliases": [
+          "Duel Masters VS"
+        ]
+      },
+      {
+        "id": "tv:bakugan battle brawlers",
+        "label": "Bakugan Battle Brawlers",
+        "aliases": [
+          "Bakugan"
+        ]
+      },
+      {
+        "id": "tv:all of us are dead",
+        "label": "All of Us Are Dead",
+        "aliases": [
+          "We Are All Dead",
+          "We're All Dead",
+          "We Are Dead",
+          "all of us are dead netflix",
+          "allofusaredead",
+          "estamos muertos",
+          "estamos todos mortos",
+          "jigeum uri hakgyoneun"
+        ]
+      },
+      {
+        "id": "tv:sweet home",
+        "label": "Sweet Home",
+        "aliases": []
+      },
+      {
+        "id": "tv:locke and key",
+        "label": "Locke & Key",
+        "aliases": []
+      },
+      {
+        "id": "tv:owl house",
+        "label": "The Owl House",
+        "aliases": []
+      },
+      {
+        "id": "tv:amphibia",
+        "label": "Amphibia",
+        "aliases": []
+      },
+      {
+        "id": "tv:kipo and the age of wonderbeasts",
+        "label": "Kipo and the Age of Wonderbeasts",
+        "aliases": [
+          "Kipo"
+        ]
+      },
+      {
+        "id": "tv:teenage mutant ninja turtles",
+        "label": "Teenage Mutant Ninja Turtles (2012 animated series)",
+        "aliases": [
+          "2003 Ninja Turtles",
+          "2003 Teenage Mutant Ninja Turtles",
+          "2003 TMNT",
+          "Ninja Turtles 2003",
+          "Teenage Mutant Ninja Turtles: The Animated Series",
+          "TMNT 2003",
+          "1987 Ninja Turtles",
+          "1987 Teenage Mutant Ninja Turtles",
+          "1987 TMNT",
+          "Hero Turtles",
+          "Ninja Turtles 1987",
+          "TMNT 1987",
+          "Ninja Turtles",
+          "Ninja Turtle",
+          "Teenage Mutant Turtles",
+          "Mutant Ninja Turtles",
+          "2012 TMNT",
+          "Ninja Turtles 2012",
+          "Tales of the Teenage Mutant Ninja Turtles 2012",
+          "TMNT 2012",
+          "2012 Ninja Turtles",
+          "2012 Teenage Mutant Ninja Turtles",
+          "Teenage Mutant Ninja Turtles (1987 animated series)",
+          "Teenage Mutant Ninja Turtles (2003 animated series)"
+        ]
+      },
+      {
+        "id": "tv:sailor moon",
+        "label": "Sailor Moon (anime series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:demon slayer kimetsu no yaiba",
+        "label": "Demon Slayer: Kimetsu no Yaiba (anime series)",
+        "aliases": [
+          "Demon Slayer"
+        ]
+      },
+      {
+        "id": "tv:jujutsu kaisen",
+        "label": "Jujutsu Kaisen (anime series)",
+        "aliases": [
+          "Jujutsu Kaisen",
+          "JJK"
+        ]
+      },
+      {
+        "id": "tv:attack on titan",
+        "label": "Attack on Titan (anime series)",
+        "aliases": [
+          "Attack on Titan (anime)",
+          "Attack of Titan"
+        ]
+      },
+      {
+        "id": "tv:chainsaw man",
+        "label": "Chainsaw Man (anime series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:my hero academia",
+        "label": "My Hero Academia (anime series)",
+        "aliases": [
+          "My Hero Academia",
+          "Boku no Hero Academia",
+          "MHA",
+          "bnha",
+          "my hero academy",
+          "mha"
+        ]
+      },
+      {
+        "id": "tv:inuyasha",
+        "label": "Inuyasha (anime series)",
+        "aliases": [
+          "Inuyasha"
+        ]
+      },
+      {
+        "id": "tv:yu yu hakusho",
+        "label": "Yu Yu Hakusho (anime series)",
+        "aliases": [
+          "Yu Yu Hakusho",
+          "YuYu Hakusho"
+        ]
+      },
+      {
+        "id": "tv:ghost stories",
+        "label": "Ghost Stories (anime series)",
+        "aliases": [
+          "Gakkō no Kaidan",
+          "Gakkou no Kaidan",
+          "School Ghost Stories",
+          "Ghosts at School"
+        ]
+      },
+      {
+        "id": "tv:are you afraid of the dark",
+        "label": "Are You Afraid of the Dark?",
+        "aliases": []
+      },
+      {
+        "id": "tv:eerie indiana",
+        "label": "Eerie, Indiana: The Other Dimension",
+        "aliases": [
+          "eerie, indiana 1991",
+          "Eerie, Indiana"
+        ]
+      },
+      {
+        "id": "tv:haunting hour the series",
+        "label": "The Haunting Hour: The Series",
+        "aliases": [
+          "R.L. Stine's The Haunting Hour",
+          "R. L. Stine's The Haunting Hour: The Series"
+        ]
+      },
+      {
+        "id": "tv:dead boy detectives",
+        "label": "Dead Boy Detectives",
+        "aliases": []
+      },
+      {
+        "id": "tv:paper girls",
+        "label": "Paper Girls",
+        "aliases": []
+      },
+      {
+        "id": "tv:ninjago",
+        "label": "Ninjago",
+        "aliases": [
+          "Ninjago: Masters of Spinjitzu",
+          "lego ninjago masters of spinjitzu",
+          "ninjago cartoon"
+        ]
+      },
+      {
+        "id": "tv:courage the cowardly dog",
+        "label": "Courage the Cowardly Dog",
+        "aliases": [
+          "Courage the Dog",
+          "coraje el perro cobarde",
+          "agallas el perro cobarde",
+          "coragem o cão covarde",
+          "courage le chien froussard",
+          "leone il cane fifone"
+        ]
+      },
+      {
+        "id": "tv:mob psycho 100",
+        "label": "Mob Psycho 100",
+        "aliases": []
+      },
+      {
+        "id": "tv:dandadan",
+        "label": "Dandadan (anime series)",
+        "aliases": [
+          "Dandadan",
+          "Dan Da Dan"
+        ]
+      },
+      {
+        "id": "tv:avatar",
+        "label": "Avatar: The Last Airbender",
+        "aliases": [
+          "Avatar: The Legend of Aang",
+          "ATLA",
+          "Avatar",
+          "avatar la leyenda de aang",
+          "avatar a lenda de aang",
+          "avatar le dernier maître de l'air",
+          "avatar der herr der elemente",
+          "Avatar: The Last Airbender (2024 TV series)"
+        ]
+      },
+      {
+        "id": "tv:miraculous tales of ladybug and cat noir",
+        "label": "Miraculous: Tales of Ladybug & Cat Noir",
+        "aliases": [
+          "Miraculous",
+          "Miraculous Ladybug",
+          "Miraculous, les aventures de Ladybug et Chat Noir",
+          "miraculous las aventuras de ladybug",
+          "miraculous ladybug e cat noir"
+        ]
+      },
+      {
+        "id": "tv:=teen titans",
+        "label": "Teen Titans Go!",
+        "aliases": [
+          "TTG",
+          "Teenager Titans",
+          "Teen Titans"
+        ]
+      },
+      {
+        "id": "tv:=dragon ball",
+        "label": "Dragon Ball (anime series)",
+        "aliases": [
+          "Dragon Ball Z",
+          "DBZ",
+          "dragonballz",
+          "dbz",
+          "Dragon Ball Super",
+          "DBS",
+          "db super",
+          "dbs",
+          "Dragon Ball GT",
+          "DBGT",
+          "db",
+          "dragonball",
+          "dragon bal",
+          "Dragon Ball Z Kai",
+          "Dragon Ball Kai",
+          "Dragon Ball Daima"
+        ]
+      },
+      {
+        "id": "tv:lockwood and co",
+        "label": "Lockwood & Co.",
+        "aliases": [
+          "lockwood and company",
+          "lockwood and co"
+        ]
+      },
+      {
+        "id": "tv:sarah jane adventures",
+        "label": "The Sarah Jane Adventures",
+        "aliases": []
+      },
+      {
+        "id": "tv:spiderwick chronicles",
+        "label": "The Spiderwick Chronicles (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:shadow and bone",
+        "label": "Shadow and Bone",
+        "aliases": [
+          "Six of Crows"
+        ]
+      },
+      {
+        "id": "tv:his dark materials",
+        "label": "His Dark Materials (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:neon genesis evangelion",
+        "label": "Neon Genesis Evangelion",
+        "aliases": [
+          "Evangelion",
+          "NGE",
+          "Shin Seiki Evangelion",
+          "Shinseiki Evangelion"
+        ]
+      },
+      {
+        "id": "tv:bleach",
+        "label": "Bleach (anime series)",
+        "aliases": [
+          "Bleach: Thousand-Year Blood War",
+          "Bleach: Sennen Kessen-hen",
+          "TYBW"
+        ]
+      },
+      {
+        "id": "tv:=naruto",
+        "label": "Naruto (anime series)",
+        "aliases": [
+          "Naruto: Shippūden"
+        ]
+      },
+      {
+        "id": "tv:kaiju no 8",
+        "label": "Kaiju No. 8 (anime series)",
+        "aliases": [
+          "Kaiju No. 8",
+          "Kaiju No 8",
+          "Kaiju Number 8"
+        ]
+      },
+      {
+        "id": "tv:my babysitters a vampire",
+        "label": "My Babysitter's a Vampire",
+        "aliases": []
+      },
+      {
+        "id": "tv:chilling adventures of sabrina",
+        "label": "Chilling Adventures of Sabrina",
+        "aliases": []
+      },
+      {
+        "id": "tv:code lyoko",
+        "label": "Code Lyoko",
+        "aliases": [
+          "Code Lyoko: Evolution",
+          "Lyoko Evolution Heroes",
+          "Lyoko's Evolution Heroes",
+          "Atbal Lyoko Al Mtorol"
+        ]
+      },
+      {
+        "id": "tv:grim adventures of billy and mandy",
+        "label": "The Grim Adventures of Billy & Mandy",
+        "aliases": [
+          "Billy and Mandy",
+          "GAoBaM",
+          "GAoBM",
+          "Grim & Evil"
+        ]
+      },
+      {
+        "id": "tv:adventure time",
+        "label": "Adventure Time",
+        "aliases": [
+          "Adventure Time with Finn & Jake",
+          "hora de aventura",
+          "hora de aventuras",
+          "l'heure de l'aventure",
+          "Adventure Time: Side Quests"
+        ]
+      },
+      {
+        "id": "tv:it welcome to derry",
+        "label": "It – Welcome to Derry",
+        "aliases": [
+          "Welcome to Derry",
+          "Welcome to Derry: From the World of It"
+        ]
+      },
+      {
+        "id": "tv:troop",
+        "label": "The Troop",
+        "aliases": []
+      },
+      {
+        "id": "tv:henry danger",
+        "label": "Henry Danger",
+        "aliases": []
+      },
+      {
+        "id": "tv:pj masks",
+        "label": "PJ Masks",
+        "aliases": [
+          "PJ Mask",
+          "PJMasks"
+        ]
+      },
+      {
+        "id": "tv:codename kids next door",
+        "label": "Codename: Kids Next Door",
+        "aliases": [
+          "Amy Rose Dudley Squat"
+        ]
+      },
+      {
+        "id": "tv:slugterra",
+        "label": "SlugTerra",
+        "aliases": [
+          "Slug Terra"
+        ]
+      },
+      {
+        "id": "tv:harry potter",
+        "label": "Harry Potter (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:friends",
+        "label": "Friends",
+        "aliases": [
+          "friends the sitcom",
+          "friendz",
+          "Friends (2002 TV series)"
+        ]
+      },
+      {
+        "id": "tv:how i met your mother",
+        "label": "How I Met Your Mother",
+        "aliases": [
+          "HIMYM",
+          "cómo conocí a vuestra madre",
+          "cómo conocí a tu madre",
+          "how i met your mom"
+        ]
+      },
+      {
+        "id": "tv:cheers",
+        "label": "Cheers",
+        "aliases": []
+      },
+      {
+        "id": "tv:seinfeld",
+        "label": "Seinfeld",
+        "aliases": [
+          "the seinfeld show",
+          "jerry seinfeld show"
+        ]
+      },
+      {
+        "id": "tv:its always sunny in philadelphia",
+        "label": "It's Always Sunny in Philadelphia",
+        "aliases": [
+          "Always Sunny",
+          "Always Sunny in Philadelphia",
+          "IASIP"
+        ]
+      },
+      {
+        "id": "tv:new girl",
+        "label": "New Girl",
+        "aliases": []
+      },
+      {
+        "id": "tv:frasier",
+        "label": "Frasier",
+        "aliases": [
+          "frazier",
+          "fraiser",
+          "Frasier (2023 TV series)"
+        ]
+      },
+      {
+        "id": "tv:happy days",
+        "label": "Happy Days",
+        "aliases": []
+      },
+      {
+        "id": "tv:boy meets world",
+        "label": "Boy Meets World",
+        "aliases": []
+      },
+      {
+        "id": "tv:saved by the bell",
+        "label": "Saved by the Bell",
+        "aliases": [
+          "Saved by the Bell: The College Years",
+          "SBTB"
+        ]
+      },
+      {
+        "id": "tv:big bang theory",
+        "label": "The Big Bang Theory",
+        "aliases": [
+          "TBBT",
+          "la teoría del big bang",
+          "big bang"
+        ]
+      },
+      {
+        "id": "tv:2 broke girls",
+        "label": "2 Broke Girls",
+        "aliases": [
+          "2 Broke Girl$",
+          "Two Broke Girls"
+        ]
+      },
+      {
+        "id": "tv:gilmore girls",
+        "label": "Gilmore Girls",
+        "aliases": [
+          "Gilmore Girls: A Year in the Life"
+        ]
+      },
+      {
+        "id": "tv:coupling",
+        "label": "Coupling",
+        "aliases": []
+      },
+      {
+        "id": "tv:only fools and horses",
+        "label": "Only Fools and Horses",
+        "aliases": []
+      },
+      {
+        "id": "tv:icarly",
+        "label": "iCarly",
+        "aliases": [
+          "i carley",
+          "iCarly (2021 TV series)"
+        ]
+      },
+      {
+        "id": "tv:hannah montana",
+        "label": "Hannah Montana",
+        "aliases": [
+          "Hannah Montana Forever"
+        ]
+      },
+      {
+        "id": "tv:ellen",
+        "label": "Ellen",
+        "aliases": [
+          "These Friends of Mine"
+        ]
+      },
+      {
+        "id": "tv:becker",
+        "label": "Becker",
+        "aliases": []
+      },
+      {
+        "id": "tv:drew carey show",
+        "label": "The Drew Carey Show",
+        "aliases": []
+      },
+      {
+        "id": "tv:zoey 101",
+        "label": "Zoey 101",
+        "aliases": []
+      },
+      {
+        "id": "tv:wizards of waverly place",
+        "label": "Wizards of Waverly Place",
+        "aliases": [
+          "WOWP",
+          "Waverly Place",
+          "Wizard of Waverly Place",
+          "Wizards of Waverly Places",
+          "los hechiceros de waverly place",
+          "os feiticeiros de waverly place",
+          "les sorciers de waverly place",
+          "i maghi di waverly"
+        ]
+      },
+      {
+        "id": "tv:ted lasso",
+        "label": "Ted Lasso",
+        "aliases": []
+      },
+      {
+        "id": "tv:shameless",
+        "label": "Shameless",
+        "aliases": [
+          "Shameless (2004 TV series)"
+        ]
+      },
+      {
+        "id": "tv:victorious",
+        "label": "Victorious",
+        "aliases": [
+          "victorioso",
+          "victoriuos"
+        ]
+      },
+      {
+        "id": "tv:glee",
+        "label": "Glee",
+        "aliases": []
+      },
+      {
+        "id": "tv:simpsons",
+        "label": "The Simpsons",
+        "aliases": [
+          "los simpson",
+          "los simpsons",
+          "os simpsons",
+          "les simpson",
+          "i simpson",
+          "die simpsons"
+        ]
+      },
+      {
+        "id": "tv:family guy",
+        "label": "Family Guy",
+        "aliases": [
+          "Griffins",
+          "The Griffins",
+          "padre de familia",
+          "uma família da pesada",
+          "les griffin",
+          "i griffin"
+        ]
+      },
+      {
+        "id": "tv:girl meets world",
+        "label": "Girl Meets World",
+        "aliases": []
+      },
+      {
+        "id": "tv:happy endings",
+        "label": "Happy Endings",
+        "aliases": []
+      },
+      {
+        "id": "tv:how i met your father",
+        "label": "How I Met Your Father",
+        "aliases": []
+      },
+      {
+        "id": "tv:sex and the city",
+        "label": "Sex and the City",
+        "aliases": [
+          "SATC",
+          "sexo en nueva york",
+          "sexo y la ciudad"
+        ]
+      },
+      {
+        "id": "tv:breaking bad",
+        "label": "Breaking Bad",
+        "aliases": [
+          "BB",
+          "BrBa",
+          "breaking bad series"
+        ]
+      },
+      {
+        "id": "tv:big c",
+        "label": "The Big C",
+        "aliases": []
+      },
+      {
+        "id": "tv:modern family",
+        "label": "Modern Family",
+        "aliases": [
+          "familia moderna",
+          "modern fam"
+        ]
+      },
+      {
+        "id": "tv:what we do in the shadows",
+        "label": "What We Do in the Shadows",
+        "aliases": []
+      },
+      {
+        "id": "tv:trailer park boys",
+        "label": "Trailer Park Boys",
+        "aliases": []
+      },
+      {
+        "id": "tv:arrested development",
+        "label": "Arrested Development",
+        "aliases": []
+      },
+      {
+        "id": "tv:reno 911",
+        "label": "Reno 911!",
+        "aliases": [
+          "Reno 911"
+        ]
+      },
+      {
+        "id": "tv:american vandal",
+        "label": "American Vandal",
+        "aliases": []
+      },
+      {
+        "id": "tv:summer heights high",
+        "label": "Summer Heights High",
+        "aliases": []
+      },
+      {
+        "id": "tv:angry boys",
+        "label": "Angry Boys",
+        "aliases": []
+      },
+      {
+        "id": "tv:people just do nothing",
+        "label": "People Just Do Nothing",
+        "aliases": []
+      },
+      {
+        "id": "tv:this country",
+        "label": "This Country",
+        "aliases": []
+      },
+      {
+        "id": "tv:derek",
+        "label": "Derek",
+        "aliases": [
+          "derek:The Special"
+        ]
+      },
+      {
+        "id": "tv:documentary now",
+        "label": "Documentary Now!",
+        "aliases": [
+          "Documentary Now"
+        ]
+      },
+      {
+        "id": "tv:comeback",
+        "label": "The Comeback",
+        "aliases": []
+      },
+      {
+        "id": "tv:nathan for you",
+        "label": "Nathan for You",
+        "aliases": []
+      },
+      {
+        "id": "tv:jury duty",
+        "label": "Jury Duty",
+        "aliases": []
+      },
+      {
+        "id": "tv:cunk on earth",
+        "label": "Cunk on Earth",
+        "aliases": [
+          "Cunk on Britain",
+          "Philomena Cunk"
+        ]
+      },
+      {
+        "id": "tv:muppets",
+        "label": "The Muppets (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:come fly with me",
+        "label": "Come Fly with Me",
+        "aliases": []
+      },
+      {
+        "id": "tv:curb your enthusiasm",
+        "label": "Curb Your Enthusiasm",
+        "aliases": []
+      },
+      {
+        "id": "tv:kath and kim",
+        "label": "Kath & Kim",
+        "aliases": [
+          "Kath and Kim"
+        ]
+      },
+      {
+        "id": "tv:people of earth",
+        "label": "People of Earth",
+        "aliases": []
+      },
+      {
+        "id": "tv:middle",
+        "label": "The Middle",
+        "aliases": []
+      },
+      {
+        "id": "tv:one day at a time",
+        "label": "One Day at a Time (1975 TV series)",
+        "aliases": [
+          "One Day at a Time",
+          "odaat"
+        ]
+      },
+      {
+        "id": "tv:close to home",
+        "label": "Close to Home",
+        "aliases": []
+      },
+      {
+        "id": "tv:american crime",
+        "label": "American Crime",
+        "aliases": []
+      },
+      {
+        "id": "tv:=garfield",
+        "label": "The Garfield Show",
+        "aliases": [
+          "Garfield",
+          "Garfield and Friends"
+        ]
+      },
+      {
+        "id": "tv:fugitive",
+        "label": "The Fugitive (1963 TV series)",
+        "aliases": [
+          "The Fugitive (2000 TV series)"
+        ]
+      },
+      {
+        "id": "tv:breaking away",
+        "label": "Breaking Away (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:maggie winters",
+        "label": "Maggie Winters",
+        "aliases": []
+      },
+      {
+        "id": "tv:mcgee and me",
+        "label": "McGee and Me!",
+        "aliases": []
+      },
+      {
+        "id": "tv:ms pat show",
+        "label": "The Ms. Pat Show",
+        "aliases": [
+          "Ms. Pat Show",
+          "Ms Pat Show"
+        ]
+      },
+      {
+        "id": "tv:stick",
+        "label": "Stick (TV series)",
+        "aliases": [
+          "Stick"
+        ]
+      },
+      {
+        "id": "tv:jeff foxworthy show",
+        "label": "The Jeff Foxworthy Show",
+        "aliases": []
+      },
+      {
+        "id": "tv:5 mrs buchanans",
+        "label": "The 5 Mrs. Buchanans",
+        "aliases": [
+          "The Five Mrs. Buchanans"
+        ]
+      },
+      {
+        "id": "tv:armed and famous",
+        "label": "Armed & Famous",
+        "aliases": []
+      },
+      {
+        "id": "tv:bust down",
+        "label": "Bust Down",
+        "aliases": []
+      },
+      {
+        "id": "tv:girls incarcerated",
+        "label": "Girls Incarcerated",
+        "aliases": []
+      },
+      {
+        "id": "tv:glory daze",
+        "label": "Glory Daze (TV series)",
+        "aliases": [
+          "Glory Daze"
+        ]
+      },
+      {
+        "id": "tv:good american family",
+        "label": "Good American Family",
+        "aliases": []
+      },
+      {
+        "id": "tv:bojack horseman",
+        "label": "BoJack Horseman",
+        "aliases": []
+      },
+      {
+        "id": "tv:westworld",
+        "label": "Westworld",
+        "aliases": [
+          "West World"
+        ]
+      },
+      {
+        "id": "tv:path",
+        "label": "The Path",
+        "aliases": []
+      },
+      {
+        "id": "tv:truth be told",
+        "label": "Truth Be Told",
+        "aliases": [
+          "Are You Sleeping"
+        ]
+      },
+      {
+        "id": "tv:black mirror",
+        "label": "Black Mirror",
+        "aliases": []
+      },
+      {
+        "id": "tv:big love",
+        "label": "Big Love",
+        "aliases": []
+      }
+    ],
+    "publisherDay": {
+      "n": 28,
+      "start": "t_tv",
+      "questions": [
+        {
+          "text": "Name a show about coworkers in an office.",
+          "short": "Coworkers in an office",
+          "seconds": 25,
+          "accept": [
+            "tv:Q23831",
+            "tv:Q218035",
+            "tv:Q101096725",
+            "tv:Q13417244",
+            "tv:Q15956708",
+            "tv:Q189350",
+            "tv:Q636495",
+            "tv:Q239672",
+            "tv:Q23829",
+            "tv:Q223977",
+            "tv:Q370185",
+            "tv:Q276528",
+            "tv:Q74801",
+            "tv:Q832431",
+            "tv:Q276180",
+            "tv:Q65047096",
+            "tv:Q56277122",
+            "tv:Q19570",
+            "tv:Q20656755",
+            "tv:Q15072819",
+            "tv:Q521718",
+            "tv:Q2056641",
+            "tv:Q615944",
+            "tv:Q244803",
+            "tv:Q308984",
+            "tv:Q912437",
+            "tv:Q29515721",
+            "tv:Q64584978",
+            "tv:Q60649578",
+            "tv:Q732383",
+            "tv:Q256527",
+            "tv:Q1419644",
+            "tv:Q427583",
+            "tv:Q739122",
+            "tv:Q18844729",
+            "tv:Q30599007",
+            "tv:Q54958411",
+            "tv:xt2-corporate",
+            "tv:xt2-dilbert",
+            "tv:xt2-the-paper",
+            "tv:Q15732968",
+            "tv:xt2-twenty-twelve",
+            "tv:Q568201",
+            "tv:Q14925221",
+            "tv:Q111942171",
+            "tv:Q19593743",
+            "tv:xt3-stromberg",
+            "tv:Q107072019",
+            "tv:Q19863018"
+          ],
+          "obvious": [
+            "tv:Q23831"
+          ],
+          "top": [
+            "The Office",
+            "Parks and Recreation",
+            "Severance",
+            "Brooklyn Nine-Nine",
+            "Silicon Valley",
+            "30 Rock",
+            "Workaholics",
+            "The IT Crowd"
+          ],
+          "obviousName": "The Office",
+          "says": {
+            "tv:Q485668": "That's a hospital, not an office.",
+            "tv:Q438406": "That's a hospital, not an office.",
+            "tv:Q131431817": "That's a hospital, not an office.",
+            "tv:Q112761982": "That's a restaurant kitchen, not an office.",
+            "tv:Q96407897": "That's a soccer club, not an office.",
+            "tv:Q732063": "That's a bar, not an office.",
+            "tv:Q23670": "That's a bar, not an office.",
+            "tv:Q79784": "Friends in a coffee shop, not coworkers in an office.",
+            "tv:Q8539": "Scientists, but mostly at home, not in an office."
+          },
+          "hint": "Dunder Mifflin, Scranton."
+        },
+        {
+          "text": "What's a show where kids fight monsters?",
+          "short": "Kids fight monsters",
+          "seconds": 25,
+          "accept": [
+            "tv:Q19798734",
+            "tv:Q550555",
+            "tv:Q105553568",
+            "tv:Q32824",
+            "tv:Q936279",
+            "tv:Q513809",
+            "tv:Q207746",
+            "tv:Q836393",
+            "tv:Q183513",
+            "tv:Q83978",
+            "tv:Q96749211",
+            "tv:Q239937",
+            "tv:Q115035452",
+            "tv:Q680462",
+            "tv:xt2-what-s-new-scooby-doo",
+            "tv:xt2-a-pup-named-scooby-doo",
+            "tv:xt2-trollhunters-tales-of-arcadia",
+            "tv:xt2-3below-tales-of-arcadia",
+            "tv:xt2-wizards-tales-of-arcadia",
+            "tv:xt2-hilda",
+            "tv:Q17065414",
+            "tv:xt2-the-last-kids-on-earth",
+            "tv:Q14192726",
+            "tv:Q689114",
+            "tv:Q1945339",
+            "tv:Q912997",
+            "tv:Q632746",
+            "tv:Q96414952",
+            "tv:Q65266317",
+            "tv:Q56274745",
+            "tv:Q55635444",
+            "tv:Q55603855",
+            "tv:xt2-kipo-and-the-age-of-wonderbeasts",
+            "tv:Q249056",
+            "tv:Q158869",
+            "tv:Q501338",
+            "tv:Q704353",
+            "tv:Q63350570",
+            "tv:xt2-jujutsu-kaisen",
+            "tv:Q22126305",
+            "tv:Q104211858",
+            "tv:xt2-my-hero-academia",
+            "tv:xt2-inuyasha",
+            "tv:xt2-yu-yu-hakusho",
+            "tv:Q704581",
+            "tv:Q1418462",
+            "tv:Q1295458",
+            "tv:Q1639107",
+            "tv:Q117210102",
+            "tv:Q106547128",
+            "tv:Q851818",
+            "tv:Q641486",
+            "tv:xt2-mob-psycho-100",
+            "tv:xt2-dandadan",
+            "tv:Q11572",
+            "tv:Q6470744",
+            "tv:Q638600",
+            "tv:Q3809524",
+            "tv:Q239506",
+            "tv:Q110124169",
+            "tv:Q32816",
+            "tv:Q114056639",
+            "tv:Q85800564",
+            "tv:Q56195117",
+            "tv:Q662",
+            "tv:Q5362638",
+            "tv:Q25929253",
+            "tv:xt2-kaiju-no-8",
+            "tv:Q35023",
+            "tv:Q50809037",
+            "tv:Q637190",
+            "tv:Q13923",
+            "tv:Q53093",
+            "tv:Q112845107",
+            "tv:Q260895",
+            "tv:Q17328326",
+            "tv:xt2-pj-masks",
+            "tv:Q738305",
+            "tv:xt2-slugterra",
+            "tv:Q117662601"
+          ],
+          "obvious": [
+            "tv:Q19798734"
+          ],
+          "top": [
+            "Stranger Things",
+            "Gravity Falls",
+            "Wednesday",
+            "Goosebumps",
+            "Scooby-Doo, Where Are You!",
+            "Mighty Morphin Power Rangers",
+            "Ben 10",
+            "Teen Wolf"
+          ],
+          "obviousName": "Stranger Things",
+          "says": {
+            "tv:Q130585": "Those monster hunters are grown men.",
+            "tv:Q232737": "Mostly grown-ups fighting zombies there.",
+            "tv:Q34316": "The Doctor is a grown-up, and an alien.",
+            "tv:xt2-the-real-ghostbusters": "Those ghost hunters are grown-ups.",
+            "tv:xt2-gargoyles": "Those heroes are grown-ups, and gargoyles.",
+            "tv:xt2-monster-high": "There the kids are the monsters."
+          },
+          "hint": "Eleven and the Demogorgon."
+        },
+        {
+          "text": "Pick a sitcom where friends always meet at the same café or bar.",
+          "short": "The friends' café or bar",
+          "seconds": 25,
+          "accept": [
+            "tv:Q79784",
+            "tv:Q147235",
+            "tv:Q732063",
+            "tv:Q23733",
+            "tv:Q23670",
+            "tv:Q844059",
+            "tv:Q13417244",
+            "tv:Q209282",
+            "tv:Q518589",
+            "tv:Q509485",
+            "tv:Q1026823",
+            "tv:Q8539",
+            "tv:Q32488",
+            "tv:Q193462",
+            "tv:Q1137587",
+            "tv:Q1247858",
+            "tv:Q3013",
+            "tv:Q126631",
+            "tv:Q82226",
+            "tv:Q540864",
+            "tv:Q1258715",
+            "tv:Q218281",
+            "tv:Q184342",
+            "tv:Q96407897",
+            "tv:Q23599",
+            "tv:Q4533",
+            "tv:Q152178",
+            "tv:Q886",
+            "tv:Q5930",
+            "tv:Q15070536",
+            "tv:Q1584299",
+            "tv:Q108619693",
+            "tv:Q35791"
+          ],
+          "obvious": [
+            "tv:Q79784",
+            "tv:Q147235"
+          ],
+          "top": [
+            "Friends",
+            "How I Met Your Mother",
+            "Cheers",
+            "Seinfeld",
+            "It's Always Sunny in Philadelphia",
+            "New Girl",
+            "Brooklyn Nine-Nine",
+            "Frasier"
+          ],
+          "obviousName": "Friends",
+          "says": {
+            "tv:Q23001951": "Pop's is their spot, but that's a drama, not a sitcom.",
+            "tv:Q438406": "Joe's is their bar, but that's a drama, not a sitcom.",
+            "tv:Q208072": "Their spot is Eric's basement.",
+            "tv:Q23831": "They meet at work, not at a café or bar."
+          },
+          "hint": "Central Perk."
+        },
+        {
+          "text": "Which series is about a teacher who gets diagnosed with cancer?",
+          "short": "A teacher with cancer",
+          "seconds": 25,
+          "accept": [
+            "tv:Q1079",
+            "tv:Q1341527"
+          ],
+          "obvious": [
+            "tv:Q1079"
+          ],
+          "top": [
+            "Breaking Bad",
+            "The Big C"
+          ],
+          "obviousName": "Breaking Bad",
+          "says": {
+            "tv:Q23609": "A mom selling weed, but nobody has cancer.",
+            "tv:Q14925221": "Jimmy is a lawyer, not a teacher.",
+            "tv:Q25205293": "A money man, not a teacher.",
+            "tv:Q438406": "Doctors, not teachers.",
+            "tv:Q23558": "Doctors, not teachers.",
+            "tv:Q107072019": "Teachers, but nobody gets cancer.",
+            "tv:Q152178": "Teachers and a choir, but nobody gets cancer.",
+            "tv:Q131758": "Lynette beats cancer, but she isn't a teacher."
+          }
+        },
+        {
+          "text": "Which comedy is filmed like a documentary?",
+          "short": "Filmed like a documentary",
+          "seconds": 25,
+          "accept": [
+            "tv:Q23831",
+            "tv:Q218035",
+            "tv:Q16756",
+            "tv:Q107072019",
+            "tv:Q55637582",
+            "tv:Q1400775",
+            "tv:Q23829",
+            "tv:Q11598",
+            "tv:xt2-reno-911",
+            "tv:xt2-american-vandal",
+            "tv:xt2-summer-heights-high",
+            "tv:xt2-angry-boys",
+            "tv:xt2-people-just-do-nothing",
+            "tv:xt2-this-country",
+            "tv:Q3964185",
+            "tv:xt2-twenty-twelve",
+            "tv:Q15732968",
+            "tv:Q568201",
+            "tv:xt2-documentary-now",
+            "tv:Q478037",
+            "tv:Q10935299",
+            "tv:xt2-jury-duty",
+            "tv:xt2-cunk-on-earth",
+            "tv:Q19880940",
+            "tv:Q1113852",
+            "tv:Q23722",
+            "tv:Q74801",
+            "tv:xt3-kath-and-kim",
+            "tv:xt3-people-of-earth",
+            "tv:xt3-stromberg",
+            "tv:xt2-the-paper"
+          ],
+          "obvious": [
+            "tv:Q23831"
+          ],
+          "top": [
+            "The Office",
+            "Parks and Recreation",
+            "Modern Family",
+            "Abbott Elementary",
+            "What We Do in the Shadows",
+            "Trailer Park Boys",
+            "The Office",
+            "Arrested Development"
+          ],
+          "obviousName": "The Office",
+          "says": {
+            "tv:Q13417244": "Same office jokes, but nobody talks to a camera crew.",
+            "tv:Q19863018": "Same feel, but no camera crew in the story.",
+            "tv:Q485668": "J.D. talks to you in voice-over, not to a camera crew.",
+            "tv:Q728553": "Only one episode does that.",
+            "tv:Q88306935": "That one is a real documentary.",
+            "tv:Q465616": "Real stunts, not a comedy shot like a documentary.",
+            "tv:Q2029180": "Hidden-camera pranks, not a comedy shot like a documentary."
+          }
+        },
+        {
+          "text": "Which show is set in Indiana?",
+          "short": "Set in Indiana",
+          "seconds": 25,
+          "accept": [
+            "tv:Q19798734",
+            "tv:Q218035",
+            "tv:Q1138000",
+            "tv:Q1295458",
+            "tv:xt2-eerie-indiana-the-other-dimension",
+            "tv:Q1248669",
+            "tv:Q700733",
+            "tv:Q16863042",
+            "tv:Q576501",
+            "tv:Q917543",
+            "tv:Q137034",
+            "tv:xt2-breaking-away",
+            "tv:xt2-maggie-winters",
+            "tv:xt2-mcgee-and-me",
+            "tv:xt2-the-ms-pat-show",
+            "tv:xt2-stick",
+            "tv:xt2-the-jeff-foxworthy-show",
+            "tv:xt2-the-5-mrs-buchanans",
+            "tv:xt2-armed-and-famous",
+            "tv:xt2-bust-down",
+            "tv:xt2-girls-incarcerated",
+            "tv:xt2-glory-daze",
+            "tv:Q130250737"
+          ],
+          "obvious": [
+            "tv:Q19798734"
+          ],
+          "top": [
+            "Stranger Things",
+            "Parks and Recreation",
+            "The Middle",
+            "Eerie, Indiana",
+            "Eerie, Indiana: The Other Dimension",
+            "One Day at a Time",
+            "Close to Home",
+            "American Crime"
+          ],
+          "obviousName": "Stranger Things",
+          "says": {
+            "tv:Q152178": "That's Lima, Ohio. Next door.",
+            "tv:Q28059498": "That remake is in Los Angeles. Type the 1975 show's year with it.",
+            "tv:Q575373": "That's Illinois. Next door.",
+            "tv:Q56471830": "That's Illinois. Next door.",
+            "tv:Q23599": "That's Chicago. Next door.",
+            "tv:Q180228": "That's Kansas.",
+            "tv:Q550555": "That's Oregon.",
+            "tv:Q25205293": "That's Missouri.",
+            "tv:Q30014613": "That's Texas.",
+            "tv:Q4507": "That's Texas.",
+            "tv:Q1079": "That's New Mexico.",
+            "tv:Q14925221": "That's New Mexico.",
+            "tv:Q105553568": "Nevermore is in Vermont.",
+            "tv:Q2085": "That's Washington State.",
+            "tv:Q23831": "That's Pennsylvania.",
+            "tv:Q15931555": "That's Minnesota and North Dakota."
+          }
+        },
+        {
+          "text": "Which series stars Aaron Paul?",
+          "short": "Stars Aaron Paul",
+          "seconds": 25,
+          "accept": [
+            "tv:Q1079",
+            "tv:Q17733404",
+            "tv:Q17572811",
+            "tv:Q20758225",
+            "tv:Q48812966",
+            "tv:Q558112",
+            "tv:Q859050",
+            "tv:Q14925221"
+          ],
+          "obvious": [
+            "tv:Q1079"
+          ],
+          "top": [
+            "Breaking Bad",
+            "BoJack Horseman",
+            "Westworld",
+            "The Path",
+            "Truth Be Told",
+            "Black Mirror",
+            "Big Love",
+            "Better Call Saul"
+          ],
+          "obviousName": "Breaking Bad",
+          "says": {
+            "tv:Q23670": "Only a guest spot there, as himself.",
+            "tv:Q55614601": "Only a guest voice there.",
+            "tv:Q242596": "That's Bryan Cranston, not him.",
+            "tv:Q65118624": "That's Bryan Cranston, not him."
+          }
+        }
+      ],
+      "route": [
+        "tv:Q101096725",
+        "tv:Q550555",
+        "tv:Q732063",
+        "tv:Q1341527",
+        "tv:Q23831",
+        "tv:Q19798734",
+        "tv:Q1079"
+      ],
+      "routeNames": [
+        "Severance",
+        "Gravity Falls",
+        "Cheers",
+        "The Big C",
+        "The Office",
+        "Stranger Things",
+        "Breaking Bad"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2288 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 19,
+  "sourceDate": "2026-11-13",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Films",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a film with a lion as one of the main characters.",
+        "accepted": [
+          "film:=lion king",
+          "film:madagascar",
+          "film:wizard of oz",
+          "film:chronicles of narnia",
+          "film:ghost and the darkness",
+          "film:sing",
+          "film:wild"
+        ],
+        "publisherQuestion": {
+          "text": "Name a film with a lion as one of the main characters.",
+          "short": "A lion in the lead",
+          "seconds": 25,
+          "accept": [
+            "film:lion-king",
+            "film:Q174555",
+            "film:Q193695",
+            "film:Q485803",
+            "film:Q114242678",
+            "film:Q27044293",
+            "film:Q191803",
+            "film:Q223217",
+            "film:Q188474",
+            "film:Q244247",
+            "film:Q222023",
+            "film:Q474082",
+            "film:Q728488",
+            "film:Q30933418",
+            "film:Q757250"
+          ],
+          "obvious": [
+            "film:lion-king"
+          ],
+          "top": [
+            "The Lion King",
+            "Madagascar",
+            "The Wizard of Oz",
+            "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+            "Mufasa: The Lion King",
+            "The Lion King",
+            "The Lion King II: Simba's Pride",
+            "The Lion King 1½"
+          ],
+          "obviousName": "The Lion King"
+        }
+      },
+      {
+        "prompt": "What's a film starring Leonardo DiCaprio?",
+        "accepted": [
+          "film:titanic",
+          "film:inception",
+          "film:departed",
+          "film:catch me if you can",
+          "film:wolf of wall street",
+          "film:django unchained",
+          "film:revenant",
+          "film:shutter island",
+          "film:once upon a time in hollywood",
+          "film:gangs of new york",
+          "film:aviator",
+          "film:blood diamond",
+          "film:great gatsby",
+          "film:beach",
+          "film:one battle after another",
+          "film:dont look up",
+          "film:killers of the flower moon",
+          "film:whats eating gilbert grape",
+          "film:body of lies",
+          "film:quick and the dead",
+          "film:j edgar",
+          "film:romeo juliet",
+          "film:revolutionary road",
+          "film:man in the iron mask",
+          "film:this boys life",
+          "film:basketball diaries",
+          "film:marvins room",
+          "film:total eclipse",
+          "film:celebrity",
+          "film:critters",
+          "film:poison ivy"
+        ],
+        "publisherQuestion": {
+          "text": "What's a film starring Leonardo DiCaprio?",
+          "short": "With DiCaprio",
+          "seconds": 25,
+          "accept": [
+            "film:Q44578",
+            "film:Q25188",
+            "film:Q172975",
+            "film:Q208108",
+            "film:Q1392744",
+            "film:Q571032",
+            "film:Q18002795",
+            "film:Q210364",
+            "film:Q47300912",
+            "film:Q154581",
+            "film:Q201924",
+            "film:Q74958",
+            "film:Q892735",
+            "film:Q470692",
+            "film:Q117085614",
+            "film:Q100361490",
+            "film:Q66316924",
+            "film:Q660894",
+            "film:Q578312",
+            "film:Q756416",
+            "film:Q1137236",
+            "film:Q463313",
+            "film:Q276299",
+            "film:Q1123463",
+            "film:Q956250",
+            "film:Q962809",
+            "film:Q559907",
+            "film:Q543462",
+            "film:Q1052826",
+            "film:Q1140559",
+            "film:Q2100881"
+          ],
+          "obvious": [
+            "film:Q44578"
+          ],
+          "top": [
+            "Titanic",
+            "Inception",
+            "The Departed",
+            "Catch Me If You Can",
+            "The Wolf of Wall Street",
+            "Django Unchained",
+            "The Revenant",
+            "Shutter Island"
+          ],
+          "obviousName": "Titanic"
+        }
+      },
+      {
+        "prompt": "Name an animated Disney film from the 1990s.",
+        "accepted": [
+          "film:=lion king",
+          "film:aladdin",
+          "film:beauty and the beast",
+          "film:mulan",
+          "film:toy story",
+          "film:a bugs life",
+          "film:a goofy movie",
+          "film:nightmare before christmas",
+          "film:ducktales the movie treasure of the lost lamp",
+          "film:return of jafar",
+          "film:aladdin and the king of thieves",
+          "film:pocahontas",
+          "film:anastasia",
+          "film:rescuers down under",
+          "film:hunchback of notre dame",
+          "film:hercules",
+          "film:tarzan"
+        ],
+        "publisherQuestion": {
+          "text": "Name an animated Disney film from the 1990s.",
+          "short": "1990s Disney cartoon",
+          "seconds": 25,
+          "accept": [
+            "film:lion-king",
+            "film:aladdin",
+            "film:beauty-and-the-beast",
+            "film:mulan",
+            "film:toy-story",
+            "film:a-bugs-life",
+            "film:toy-story-2",
+            "film:Q869993",
+            "film:Q322328",
+            "film:Q1263501",
+            "film:Q817261",
+            "film:Q817003",
+            "film:Q191803",
+            "film:Q1349588",
+            "film:Q486609",
+            "film:rescuers-down-under",
+            "film:pocahontas",
+            "film:hunchback-of-notre-dame",
+            "film:hercules",
+            "film:tarzan"
+          ],
+          "obvious": [
+            "film:lion-king",
+            "film:aladdin",
+            "film:beauty-and-the-beast",
+            "film:toy-story",
+            "film:mulan"
+          ],
+          "top": [
+            "The Lion King",
+            "Aladdin",
+            "Beauty and the Beast",
+            "Mulan",
+            "Toy Story",
+            "A Bug's Life",
+            "Toy Story 2",
+            "A Goofy Movie"
+          ],
+          "obviousName": "The Lion King"
+        }
+      },
+      {
+        "prompt": "Pick a film that made over a billion dollars at the box office.",
+        "accepted": [
+          "film:titanic",
+          "film:avatar",
+          "film:avengers",
+          "film:frozen",
+          "film:barbie",
+          "film:super mario galaxy movie",
+          "film:odyssey",
+          "film:=harry potter",
+          "film:zootopia",
+          "film:moana",
+          "film:toy story",
+          "film:=finding nemo",
+          "film:incredibles",
+          "film:inside out",
+          "film:iron man",
+          "film:captain america",
+          "film:black panther",
+          "film:captain marvel",
+          "film:spider man",
+          "film:deadpool and wolverine",
+          "film:dark knight",
+          "film:=jurassic park",
+          "film:lord of the rings",
+          "film:=star wars",
+          "film:pirates of the caribbean",
+          "film:skyfall",
+          "film:joker",
+          "film:hobbit",
+          "film:alice in wonderland",
+          "film:minions",
+          "film:aquaman",
+          "film:aladdin",
+          "film:transformers",
+          "film:=fast and furious",
+          "film:despicable me",
+          "film:=lion king",
+          "film:beauty and the beast",
+          "film:super mario bros",
+          "film:top gun",
+          "film:michael",
+          "film:lilo and stitch",
+          "film:ne zha"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a film that made over a billion dollars at the box office.",
+          "short": "Made a billion",
+          "seconds": 25,
+          "accept": [
+            "film:Q44578",
+            "film:Q24871",
+            "marvel:avengers-endgame",
+            "film:frozen",
+            "film:Q55436290",
+            "film:Q29580929",
+            "film:Q124806421",
+            "film:Q131547207",
+            "film:Q102438",
+            "film:zootopia",
+            "film:frozen-2",
+            "film:moana-2",
+            "film:zootopia-2",
+            "film:toy-story-3",
+            "film:finding-dory",
+            "film:incredibles-2",
+            "film:toy-story-4",
+            "film:inside-out-2",
+            "film:toy-story-5",
+            "marvel:the-avengers",
+            "marvel:iron-man-3",
+            "marvel:avengers-age-of-ultron",
+            "marvel:captain-america-civil-war",
+            "marvel:black-panther",
+            "marvel:avengers-infinity-war",
+            "marvel:captain-marvel",
+            "marvel:spider-man-far-from-home",
+            "marvel:spider-man-no-way-home",
+            "marvel:deadpool-and-wolverine",
+            "marvel:spider-man-brand-new-day",
+            "film:Q163872",
+            "film:Q167726",
+            "film:Q131074",
+            "film:Q165713",
+            "film:Q161087",
+            "film:Q232009",
+            "film:Q4941",
+            "film:Q42759035",
+            "film:Q6074",
+            "film:Q183555",
+            "film:Q80379",
+            "film:Q174385",
+            "film:Q189330",
+            "film:Q3604746",
+            "film:Q13619743",
+            "film:Q22998395",
+            "film:Q3512046",
+            "film:Q27188178",
+            "film:Q232774",
+            "film:Q18486021",
+            "film:Q14650496",
+            "film:Q22997984",
+            "film:Q27044293",
+            "film:Q19946102",
+            "film:Q19829521",
+            "film:Q19590955",
+            "film:Q108671102",
+            "film:Q20977110",
+            "film:Q6151665",
+            "film:Q55178974",
+            "film:Q21877685",
+            "film:Q31202708",
+            "film:Q116677364",
+            "film:Q59395971",
+            "film:Q131937861"
+          ],
+          "obvious": [
+            "film:Q44578",
+            "film:Q24871",
+            "marvel:avengers-endgame",
+            "film:frozen"
+          ],
+          "top": [
+            "Titanic",
+            "Avatar",
+            "Avengers: Endgame",
+            "Frozen",
+            "Barbie",
+            "Avatar: Fire and Ash",
+            "The Super Mario Galaxy Movie",
+            "The Odyssey"
+          ],
+          "obviousName": "Titanic"
+        }
+      },
+      {
+        "prompt": "Which film won 11 Oscars, the most ever?",
+        "accepted": [
+          "film:titanic",
+          "film:ben hur",
+          "film:lord of the rings"
+        ],
+        "publisherQuestion": {
+          "text": "Which film won 11 Oscars, the most ever?",
+          "short": "11 Oscars",
+          "seconds": 25,
+          "accept": [
+            "film:Q44578",
+            "film:Q180098",
+            "film:Q131074"
+          ],
+          "obvious": [
+            "film:Q44578"
+          ],
+          "top": [
+            "Titanic",
+            "Ben-Hur",
+            "The Lord of the Rings: The Return of the King"
+          ],
+          "obviousName": "Titanic"
+        }
+      },
+      {
+        "prompt": "Which film stars both Kate Winslet and Leonardo DiCaprio?",
+        "accepted": [
+          "film:titanic",
+          "film:revolutionary road"
+        ],
+        "publisherQuestion": {
+          "text": "Which film stars both Kate Winslet and Leonardo DiCaprio?",
+          "short": "Winslet and DiCaprio",
+          "seconds": 25,
+          "accept": [
+            "film:Q44578",
+            "film:Q276299"
+          ],
+          "obvious": [
+            "film:Q44578"
+          ],
+          "top": [
+            "Titanic",
+            "Revolutionary Road"
+          ],
+          "obviousName": "Titanic"
+        }
+      },
+      {
+        "prompt": "Which Disney cartoon was remade for cinemas in 2019?",
+        "accepted": [
+          "film:=lion king",
+          "film:aladdin",
+          "film:dumbo"
+        ],
+        "publisherQuestion": {
+          "text": "Which Disney cartoon was remade for cinemas in 2019?",
+          "short": "Remade in 2019",
+          "seconds": 25,
+          "accept": [
+            "film:lion-king",
+            "film:aladdin",
+            "film:dumbo"
+          ],
+          "obvious": [
+            "film:lion-king"
+          ],
+          "top": [
+            "The Lion King",
+            "Aladdin",
+            "Dumbo"
+          ],
+          "obviousName": "The Lion King"
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "film:=lion king",
+        "label": "The Lion King",
+        "aliases": [
+          "Lion King",
+          "el rey león",
+          "o rei leão",
+          "le roi lion",
+          "il re leone",
+          "der könig der löwen",
+          "de leeuwenkoning",
+          "1994 Lion King",
+          "1994 The Lion King",
+          "The Lion King 2: Simba's Pride",
+          "Simba's Pride",
+          "The Lion King II",
+          "el rey león 2",
+          "o rei leão 2",
+          "le roi lion 2",
+          "The Lion King (2019 film)",
+          "2019 Lion King",
+          "2019 The Lion King",
+          "el rey león 2019",
+          "o rei leão 2019",
+          "live action lion king",
+          "The Lion King 1 1/2",
+          "The Lion King 3: Hakuna Matata",
+          "The Lion King One and a Half",
+          "Mufasa",
+          "Mufasa: The Lion King",
+          "The Lion King 1½",
+          "The Lion King II: Simba's Pride",
+          "The Lion King (film)"
+        ]
+      },
+      {
+        "id": "film:madagascar",
+        "label": "Madagascar 3: Europe's Most Wanted",
+        "aliases": [
+          "madagaskar",
+          "madagascar 2005",
+          "madagascar 1",
+          "madagascar the movie",
+          "Madagascar 2",
+          "Madagascar: Escape to Africa",
+          "Madagascar 2: Escape to Africa",
+          "madagascar 2 la grande évasion",
+          "Madagascar: Europe's Most Wanted",
+          "Madagascar 3",
+          "madagascar 3 de marcha por europa",
+          "madagascar 3 los fugitivos",
+          "madagascar 3 bons baisers d'europe",
+          "Madagascar (film)",
+          "Madagascar: Escape 2 Africa"
+        ]
+      },
+      {
+        "id": "film:wizard of oz",
+        "label": "The Wizard of Oz",
+        "aliases": [
+          "Le Magicien d'Oz",
+          "Il mago di Oz",
+          "O Mágico de Oz",
+          "Der Zauberer von Oz",
+          "The Wizard of Oz (1982 film)",
+          "The Wizard of Oz 1982"
+        ]
+      },
+      {
+        "id": "film:chronicles of narnia",
+        "label": "The Chronicles of Narnia: The Voyage of the Dawn Treader",
+        "aliases": [
+          "Le Monde de Narnia",
+          "Las crónicas de Narnia",
+          "narnia",
+          "narnia 1",
+          "el león la bruja y el armario",
+          "o leão a feiticeira e o guarda-roupa",
+          "le lion la sorcière blanche et l'armoire magique",
+          "el león, la bruja y el ropero",
+          "le cronache di narnia",
+          "el principe caspian",
+          "il principe caspian",
+          "principe caspian",
+          "la travesia del viajero del alba",
+          "il viaggio del veliero",
+          "a viagem do peregrino da alvorada",
+          "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+          "The Chronicles of Narnia: Prince Caspian"
+        ]
+      },
+      {
+        "id": "film:ghost and the darkness",
+        "label": "The Ghost and the Darkness",
+        "aliases": []
+      },
+      {
+        "id": "film:sing",
+        "label": "Sing 2",
+        "aliases": [
+          "Sing",
+          "sing 2016",
+          "sing ven y canta",
+          "sing quem canta seus males espanta",
+          "tous en scène"
+        ]
+      },
+      {
+        "id": "film:wild",
+        "label": "The Wild",
+        "aliases": [
+          "Wild (2014 film)"
+        ]
+      },
+      {
+        "id": "film:titanic",
+        "label": "Titanic (film)",
+        "aliases": [
+          "Titanic 1997",
+          "james cameron's titanic",
+          "titanik",
+          "titantic"
+        ]
+      },
+      {
+        "id": "film:inception",
+        "label": "Inception",
+        "aliases": [
+          "el origen",
+          "a origem",
+          "origem",
+          "nolan's inception"
+        ]
+      },
+      {
+        "id": "film:departed",
+        "label": "The Departed",
+        "aliases": [
+          "Les Infiltrés",
+          "Infiltrados",
+          "the departed 2006",
+          "los infiltrados",
+          "os infiltrados",
+          "il bene e il male"
+        ]
+      },
+      {
+        "id": "film:catch me if you can",
+        "label": "Catch Me If You Can",
+        "aliases": [
+          "Atrápame si puedes",
+          "catchmeifyoucan",
+          "prenda-me se for capaz",
+          "arrête-moi si tu peux"
+        ]
+      },
+      {
+        "id": "film:wolf of wall street",
+        "label": "The Wolf of Wall Street",
+        "aliases": [
+          "wolf of wall st",
+          "el lobo de wall street",
+          "o lobo de wall street",
+          "le loup de wall street"
+        ]
+      },
+      {
+        "id": "film:django unchained",
+        "label": "Django Unchained",
+        "aliases": [
+          "Django",
+          "django unchained 2012",
+          "django sin cadenas",
+          "django desencadenado",
+          "django livre",
+          "django senza catene"
+        ]
+      },
+      {
+        "id": "film:revenant",
+        "label": "The Revenant",
+        "aliases": [
+          "el renacido",
+          "o regresso",
+          "the revenant le revenant",
+          "le revenant",
+          "revenant redivivo"
+        ]
+      },
+      {
+        "id": "film:shutter island",
+        "label": "Shutter Island",
+        "aliases": [
+          "shutter island 2010",
+          "la isla siniestra",
+          "ilha do medo",
+          "isla siniestra"
+        ]
+      },
+      {
+        "id": "film:once upon a time in hollywood",
+        "label": "Once Upon a Time in Hollywood",
+        "aliases": [
+          "Once In Hollywood",
+          "OUATIH",
+          "once upon a time in hollywood 2019",
+          "once upon a time in hollywood tarantino",
+          "erase una vez en hollywood",
+          "era uma vez em hollywood",
+          "il était une fois à hollywood",
+          "c'era una volta a hollywood"
+        ]
+      },
+      {
+        "id": "film:gangs of new york",
+        "label": "Gangs of New York",
+        "aliases": [
+          "gangs of ny",
+          "pandillas de nueva york",
+          "gangues de nova york",
+          "gangs of new york scorsese"
+        ]
+      },
+      {
+        "id": "film:aviator",
+        "label": "The Aviator",
+        "aliases": [
+          "the aviator 2004",
+          "el aviador",
+          "l'aviateur",
+          "o aviador",
+          "the aviatior"
+        ]
+      },
+      {
+        "id": "film:blood diamond",
+        "label": "Blood Diamond",
+        "aliases": [
+          "diamante de sangre",
+          "diamante de sangue",
+          "diamant de sang",
+          "diamanti di sangue"
+        ]
+      },
+      {
+        "id": "film:great gatsby",
+        "label": "The Great Gatsby (2013 film)",
+        "aliases": [
+          "el gran gatsby",
+          "o grande gatsby",
+          "gatsby le magnifique",
+          "der große gatsby",
+          "il grande gatsby",
+          "The Great Gatsby (1974 film)",
+          "The Great Gatsby (2000 film)"
+        ]
+      },
+      {
+        "id": "film:beach",
+        "label": "The Beach",
+        "aliases": [
+          "la playa",
+          "la plage",
+          "a praia",
+          "the beach leo dicaprio"
+        ]
+      },
+      {
+        "id": "film:one battle after another",
+        "label": "One Battle After Another",
+        "aliases": [
+          "BC Project",
+          "The Battle of Baktan Cross",
+          "Desert Highway",
+          "Baktan Cross",
+          "obaa",
+          "una batalla tras otra",
+          "une bataille après l'autre",
+          "una battaglia dopo l'altra",
+          "uma batalha após a outra"
+        ]
+      },
+      {
+        "id": "film:dont look up",
+        "label": "Don't Look Up",
+        "aliases": [
+          "no mires arriba",
+          "não olhe para cima"
+        ]
+      },
+      {
+        "id": "film:killers of the flower moon",
+        "label": "Killers of the Flower Moon",
+        "aliases": [
+          "los asesinos de la luna",
+          "assassinos da lua das flores",
+          "kotfm"
+        ]
+      },
+      {
+        "id": "film:whats eating gilbert grape",
+        "label": "What's Eating Gilbert Grape",
+        "aliases": [
+          "a quién ama gilbert grape",
+          "gilbert grape aprendiz de sonhador",
+          "gilbert grape 1993"
+        ]
+      },
+      {
+        "id": "film:body of lies",
+        "label": "Body of Lies",
+        "aliases": []
+      },
+      {
+        "id": "film:quick and the dead",
+        "label": "The Quick and the Dead",
+        "aliases": []
+      },
+      {
+        "id": "film:j edgar",
+        "label": "J. Edgar",
+        "aliases": []
+      },
+      {
+        "id": "film:romeo juliet",
+        "label": "Romeo + Juliet",
+        "aliases": [
+          "William Shakespeare's Romeo & Juliet",
+          "Romeo And Juliet (Luhrmann)",
+          "William Shakespeare's Romeo + Juliet",
+          "1996 Romeo and Juliet",
+          "Romeo and Juliet",
+          "romeo plus juliet",
+          "romeo y julieta",
+          "romeo e giulietta",
+          "baz luhrmann's romeo and juliet"
+        ]
+      },
+      {
+        "id": "film:revolutionary road",
+        "label": "Revolutionary Road",
+        "aliases": [
+          "Les Noces rebelles",
+          "solo un sueño",
+          "foi apenas um sonho"
+        ]
+      },
+      {
+        "id": "film:man in the iron mask",
+        "label": "The Man in the Iron Mask",
+        "aliases": [
+          "el hombre de la máscara de hierro",
+          "l'homme au masque de fer",
+          "o homem da máscara de ferro"
+        ]
+      },
+      {
+        "id": "film:this boys life",
+        "label": "This Boy's Life",
+        "aliases": []
+      },
+      {
+        "id": "film:basketball diaries",
+        "label": "The Basketball Diaries",
+        "aliases": []
+      },
+      {
+        "id": "film:marvins room",
+        "label": "Marvin's Room",
+        "aliases": [
+          "Marvins Room"
+        ]
+      },
+      {
+        "id": "film:total eclipse",
+        "label": "Total Eclipse",
+        "aliases": [
+          "El cochinote"
+        ]
+      },
+      {
+        "id": "film:celebrity",
+        "label": "Celebrity",
+        "aliases": [
+          "Celebrity 1998"
+        ]
+      },
+      {
+        "id": "film:critters",
+        "label": "Critters 3",
+        "aliases": [
+          "critters three",
+          "critters3",
+          "critters 3 1991",
+          "Critters",
+          "Critters 4",
+          "Critters 2: The Main Course",
+          "Critters 2"
+        ]
+      },
+      {
+        "id": "film:poison ivy",
+        "label": "Poison Ivy (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:aladdin",
+        "label": "Aladdin",
+        "aliases": [
+          "aladin",
+          "alladin",
+          "alladin disney",
+          "aladim",
+          "Aladdin (film)",
+          "Aladdin 2019",
+          "Aladdin remake",
+          "Disney's Aladdin remake"
+        ]
+      },
+      {
+        "id": "film:beauty and the beast",
+        "label": "Beauty and the Beast (2017 film)",
+        "aliases": [
+          "La Bella y la Bestia",
+          "a bela e a fera",
+          "la bella e la bestia",
+          "die schöne und das biest",
+          "belle en het beest",
+          "Beauty and the Beast (1991 film)",
+          "Beauty and the Beast: The Enchanted Christmas",
+          "Beauty and the Beast (1946 film)",
+          "Beauty and the Beast"
+        ]
+      },
+      {
+        "id": "film:mulan",
+        "label": "Mulan",
+        "aliases": [
+          "mulan disney",
+          "disney mulan",
+          "mulan 1998",
+          "moo lan",
+          "Mulan (film)",
+          "Mulan II"
+        ]
+      },
+      {
+        "id": "film:toy story",
+        "label": "Toy Story 5",
+        "aliases": [
+          "Historia de juguetes",
+          "toy story 1",
+          "toy story 1995",
+          "toy story two",
+          "toy story 2 woody e buzz alla riscossa",
+          "Toy Story Three",
+          "toystory3",
+          "toy story 3 2010",
+          "toystory4",
+          "toy story 4 2019",
+          "Toy Story Four",
+          "toystory5",
+          "Toy Story of Terror!",
+          "Toy Story of Terror",
+          "Toy Story That Time Forgot",
+          "Toy Story",
+          "Toy Story 2",
+          "Toy Story 3",
+          "Toy Story 4"
+        ]
+      },
+      {
+        "id": "film:a bugs life",
+        "label": "A Bug's Life",
+        "aliases": [
+          "Bug's Life",
+          "1001 Pattes",
+          "Bichos",
+          "bichos una aventura en miniatura",
+          "vida de inseto",
+          "das große krabbeln"
+        ]
+      },
+      {
+        "id": "film:a goofy movie",
+        "label": "A Goofy Movie",
+        "aliases": [
+          "Goofy Movie",
+          "goofy e hijo",
+          "dingo et max",
+          "in viaggio con pippo",
+          "der goofy film"
+        ]
+      },
+      {
+        "id": "film:nightmare before christmas",
+        "label": "The Nightmare Before Christmas",
+        "aliases": [
+          "Tim Burton's The Nightmare Before Christmas",
+          "nightmare b4 christmas",
+          "tnbc",
+          "pesadilla antes de navidad",
+          "el extraño mundo de jack",
+          "o estranho mundo de jack",
+          "l'étrange noël de monsieur jack",
+          "nightmare before xmas"
+        ]
+      },
+      {
+        "id": "film:ducktales the movie treasure of the lost lamp",
+        "label": "DuckTales the Movie: Treasure of the Lost Lamp",
+        "aliases": [
+          "DuckTales the Movie"
+        ]
+      },
+      {
+        "id": "film:return of jafar",
+        "label": "The Return of Jafar",
+        "aliases": [
+          "Aladdin 2: The Return of Jafar",
+          "The Revenge of Jafar",
+          "aladdin 2",
+          "el retorno de jafar",
+          "le retour de jafar",
+          "il ritorno di jafar",
+          "o retorno de jafar"
+        ]
+      },
+      {
+        "id": "film:aladdin and the king of thieves",
+        "label": "Aladdin and the King of Thieves",
+        "aliases": [
+          "Aladdin 3: The King of Thieves"
+        ]
+      },
+      {
+        "id": "film:pocahontas",
+        "label": "Pocahontas (film)",
+        "aliases": [
+          "Pocahontas film",
+          "Pocahontas",
+          "pocahontus",
+          "pocahontes",
+          "disney pocahontas",
+          "pocahontas 1995",
+          "pocahontas movie",
+          "pocahontaz",
+          "Pocahontas II: Journey to a New World",
+          "Pocahontas 2"
+        ]
+      },
+      {
+        "id": "film:anastasia",
+        "label": "Anastasia",
+        "aliases": [
+          "anastasia 1997",
+          "anastasia movie",
+          "Anastasia (1956 film)",
+          "Anastasia: The Mystery of Anna"
+        ]
+      },
+      {
+        "id": "film:rescuers down under",
+        "label": "The Rescuers Down Under",
+        "aliases": [
+          "Rescuers Down Under",
+          "the rescuers 2",
+          "bernardo y bianca en cangurolandia",
+          "bernard et bianca au pays des kangourous"
+        ]
+      },
+      {
+        "id": "film:hunchback of notre dame",
+        "label": "The Hunchback of Notre Dame",
+        "aliases": [
+          "Hunchback of Notre Dame",
+          "Le Bossu de Notre-Dame",
+          "Il gobbo di Notre Dame",
+          "el jorobado de notre dame",
+          "o corcunda de notre dame",
+          "The Bells of Notre Dame",
+          "The Hunchback of Notre Dame II"
+        ]
+      },
+      {
+        "id": "film:hercules",
+        "label": "Hercules",
+        "aliases": [
+          "hercules disney",
+          "disney hercules",
+          "hercules 1997",
+          "Hercules (film)"
+        ]
+      },
+      {
+        "id": "film:tarzan",
+        "label": "Tarzan",
+        "aliases": [
+          "disney tarzan",
+          "1999 Tarzan",
+          "Tarzan (Disney)",
+          "Tarzan II",
+          "Tarzan 2",
+          "Tarzan 2: The Legend Begins"
+        ]
+      },
+      {
+        "id": "film:avatar",
+        "label": "Avatar: The Way of Water",
+        "aliases": [
+          "James Cameron's Avatar",
+          "Avatar 1",
+          "avatar 2009",
+          "avtar",
+          "avater",
+          "Avatar 2",
+          "Avatar 2: The Way of Water",
+          "Avatar II",
+          "Avatar La Voie de l'eau",
+          "avatar el camino del agua",
+          "avatar la forma del agua",
+          "avatar o caminho da água",
+          "Avatar 3",
+          "Avatar III",
+          "avatar fuego y ceniza",
+          "avatar fogo e cinzas",
+          "avatar fuego y cenizas",
+          "Avatar",
+          "Avatar: Fire and Ash"
+        ]
+      },
+      {
+        "id": "film:avengers",
+        "label": "Avengers: Infinity War",
+        "aliases": [
+          "Avengers",
+          "Marvel's The Avengers",
+          "Avengers Assemble",
+          "Marvel Avengers Assemble",
+          "Avengers 1",
+          "Los Vengadores",
+          "the avengers 2012",
+          "the avengers os vingadores",
+          "les avengers",
+          "Age of Ultron",
+          "Avengers 2",
+          "AOU",
+          "L'Ère d'Ultron",
+          "los vengadores la era de ultrón",
+          "vengadores era de ultron",
+          "vingadores era de ultron",
+          "era de ultron",
+          "The Avengers 2",
+          "The Avengers2",
+          "Infinity War",
+          "Avengers 3",
+          "Vengadores: Infinity War",
+          "Avengers La guerre de l'infini",
+          "avengers three",
+          "avengers iw",
+          "los vengadores infinity war",
+          "Endgame",
+          "Avengers 4",
+          "Vengadores: Endgame",
+          "Vingadores Ultimato",
+          "los vengadores endgame",
+          "End Game",
+          "Avengers: Doomsday",
+          "Marvel's Avengers 5",
+          "Marvel's Avengers: Doomsday",
+          "Doomsday",
+          "Avengers: Endgame",
+          "The Avengers",
+          "Avengers: Age of Ultron"
+        ]
+      },
+      {
+        "id": "film:frozen",
+        "label": "Frozen",
+        "aliases": [
+          "La Reine des neiges",
+          "frozen 1",
+          "frozen 2013",
+          "frozen una aventura congelada",
+          "frozen el reino del hielo",
+          "frozen uma aventura congelante",
+          "die eiskönigin",
+          "frozen il regno di ghiaccio",
+          "Frozen II",
+          "Frozen 2",
+          "frozen2",
+          "die eiskönigin 2",
+          "Disney's Frozen 2",
+          "Disney's Frozen II",
+          "Frozen Two",
+          "Frozen 3",
+          "Frozen III"
+        ]
+      },
+      {
+        "id": "film:barbie",
+        "label": "Barbie (film)",
+        "aliases": [
+          "barbie 2023",
+          "the barbie movie",
+          "barbie greta gerwig",
+          "barbie margot robbie",
+          "Barbie: Fairytopia",
+          "Barbie Fairytopia",
+          "Barbie – Fairytopia",
+          "Barbie: Princess Charm School",
+          "Princess Charm School",
+          "Barbie: A Fashion Fairytale",
+          "A Fashion Fairytale",
+          "Barbie: Mermaidia",
+          "Barbie Fairytopia: Mermaidia",
+          "Barbie: The Princess & the Popstar",
+          "The Princess & the Popstar",
+          "Barbie: A Fairy Secret",
+          "A Fairy Secret"
+        ]
+      },
+      {
+        "id": "film:super mario galaxy movie",
+        "label": "The Super Mario Galaxy Movie",
+        "aliases": [
+          "The Super Mario Bros. Movie 2",
+          "The Super Mario Bros. Movie sequel",
+          "super mario movie 2",
+          "super mario galaxy la película",
+          "super mario galaxy o filme"
+        ]
+      },
+      {
+        "id": "film:odyssey",
+        "label": "The Odyssey (film)",
+        "aliases": [
+          "2026 Odyssey",
+          "2026 The Odyssey",
+          "Christopher Nolan Odyssey",
+          "Christopher Nolan The Odyssey",
+          "the odessy",
+          "the odysey",
+          "la odisea",
+          "a odisseia",
+          "l'odyssée"
+        ]
+      },
+      {
+        "id": "film:=harry potter",
+        "label": "Harry Potter and the Deathly Hallows – Part 2",
+        "aliases": [
+          "Harry Potter and the Sorcerer's Stone",
+          "Harry Potter",
+          "Harry Potter 1",
+          "Harry Potter y la piedra filosofal",
+          "Harry Potter à l'école des sorciers",
+          "hp1",
+          "harry potter e a pedra filosofal",
+          "harry potter e la pietra filosofale",
+          "Harry Potter and the Chamber of Secrets (film)",
+          "Harry Potter 2",
+          "La cámara secreta",
+          "Potter 2",
+          "harry potter y la camara secreta",
+          "harry potter e la camera dei segreti",
+          "harry potter e a camara secreta",
+          "harry potter et la chambre des secrets",
+          "Harry Potter and the Goblet of Fire",
+          "Harry Potter 4",
+          "harry potter y el caliz de fuego",
+          "harry potter e il calice di fuoco",
+          "harry potter e o calice de fogo",
+          "harry potter et la coupe de feu",
+          "goblet of fir",
+          "Harry Potter and the Prisoner of Azkaban (film)",
+          "Harry Potter 3",
+          "azkaban",
+          "harry potter y el prisionero de azkaban",
+          "harry potter e il prigioniero di azkaban",
+          "harry potter e o prisioneiro de azkaban",
+          "Harry Potter and the Half-Blood Prince (film)",
+          "Harry Potter 6",
+          "harry potter y el misterio del principe",
+          "harry potter e il principe mezzosangue",
+          "harry potter e o enigma do principe",
+          "Harry Potter and the Order of the Phoenix (film)",
+          "La orden del Fénix",
+          "harry potter 5",
+          "harry potter y la orden del fenix",
+          "harry potter e l'ordine della fenice",
+          "harry potter e a ordem da fenix",
+          "Harry Potter and the Deathly Hallows – Part 1",
+          "Harry Potter 7",
+          "Deathly Hallows 1",
+          "harry potter 7 part 1",
+          "harry potter y las reliquias de la muerte parte 1",
+          "harry potter e i doni della morte parte 1",
+          "harry potter e as reliquias da morte parte 1",
+          "deathly hollows part 1",
+          "Harry Potter 8",
+          "Deathly Hallows 2",
+          "harry potter 7 part 2",
+          "harry potter y las reliquias de la muerte parte 2",
+          "harry potter e i doni della morte parte 2",
+          "harry potter e as reliquias da morte parte 2",
+          "deathly hollows part 2",
+          "Harry Potter 20th Anniversary: Return to Hogwarts",
+          "Return to Hogwarts",
+          "Harry Potter and the Forbidden Journey",
+          "Harry Potter and the Philosopher's Stone (film)"
+        ]
+      },
+      {
+        "id": "film:zootopia",
+        "label": "Zootopia",
+        "aliases": [
+          "Zootropolis",
+          "Zoomania",
+          "zoopolis",
+          "zootopia 2016",
+          "zootopa",
+          "Zootopia 2",
+          "Zootropolis 2",
+          "Zoomania 2",
+          "zootopia two",
+          "zootopia2"
+        ]
+      },
+      {
+        "id": "film:moana",
+        "label": "Moana",
+        "aliases": [
+          "Vaiana",
+          "Oceania",
+          "Moana 2",
+          "Vaiana 2",
+          "Oceania 2",
+          "moana two",
+          "moana2",
+          "Moana II",
+          "Moana (film)"
+        ]
+      },
+      {
+        "id": "film:=finding nemo",
+        "label": "Finding Dory",
+        "aliases": [
+          "Finding Nemo",
+          "Buscando a Nemo",
+          "Le Monde de Nemo",
+          "procurando nemo",
+          "alla ricerca di nemo",
+          "findet nemo",
+          "Nemo",
+          "Buscando a Dory",
+          "Le Monde de Dory",
+          "procurando dory",
+          "alla ricerca di dory",
+          "findet dorie",
+          "Dory",
+          "Finding Nemo 2"
+        ]
+      },
+      {
+        "id": "film:incredibles",
+        "label": "The Incredibles",
+        "aliases": [
+          "Incredibles",
+          "Los Increíbles",
+          "Les Indestructibles",
+          "Incredibles 2",
+          "The Incredibles 2",
+          "incredibles two",
+          "incredibles2",
+          "os incríveis 2",
+          "gli incredibili 2"
+        ]
+      },
+      {
+        "id": "film:inside out",
+        "label": "Inside Out 2",
+        "aliases": [
+          "Inside Out",
+          "Del revés",
+          "Intensa-Mente",
+          "insideout2",
+          "inside out two",
+          "intensamente 2",
+          "divertida mente 2",
+          "vice-versa 2",
+          "alles steht kopf 2"
+        ]
+      },
+      {
+        "id": "film:iron man",
+        "label": "Iron Man 3",
+        "aliases": [
+          "Iron Man",
+          "Iron Man 1",
+          "Iron Man 2",
+          "Iron Man Three",
+          "ironman3",
+          "hombre de hierro 3",
+          "homem de ferro 3",
+          "Iron Man: Rise of Technovore",
+          "Iron Man & Hulk: Heroes United",
+          "Iron Man and Captain America: Heroes United"
+        ]
+      },
+      {
+        "id": "film:captain america",
+        "label": "Captain America: Civil War",
+        "aliases": [
+          "Captain America: The First Avenger",
+          "The First Avenger",
+          "First Avenger",
+          "Captain America",
+          "Captain America 1",
+          "Captain America: The Winter Soldier",
+          "The Winter Soldier",
+          "Winter Soldier",
+          "Captain America 2",
+          "Civil War",
+          "Captain America 3",
+          "Civil War 2016",
+          "cap america civil war",
+          "capitan america guerra civil",
+          "capitão américa guerra civil",
+          "the first avenger civil war",
+          "The Avengers2.5",
+          "Captain America: Brave New World",
+          "Brave New World",
+          "Captain America 4",
+          "Captain America: New World Order"
+        ]
+      },
+      {
+        "id": "film:black panther",
+        "label": "Black Panther",
+        "aliases": [
+          "Black Panther 1",
+          "Pantera Negra",
+          "Panthère noire",
+          "blackpanther",
+          "black panther 2018",
+          "la pantera negra",
+          "Black Panther: Wakanda Forever",
+          "Wakanda Forever",
+          "Black Panther 2",
+          "Black Panther II"
+        ]
+      },
+      {
+        "id": "film:captain marvel",
+        "label": "Captain Marvel",
+        "aliases": [
+          "Captain Marvel 1",
+          "Capitana Marvel",
+          "capt marvel",
+          "cpt marvel"
+        ]
+      },
+      {
+        "id": "film:spider man",
+        "label": "Spider-Man: Brand New Day",
+        "aliases": [
+          "Spider-Man: Homecoming",
+          "Homecoming",
+          "Spider-Man: Homecoming An IMAX 3D Experience",
+          "Spider-Man: Homecoming The IMAX 2D Experience",
+          "Far From Home",
+          "FFH",
+          "spiderman ffh",
+          "spiderman lejos de casa",
+          "homem aranha longe de casa",
+          "No Way Home",
+          "NWH",
+          "spiderman nwh",
+          "spiderman sin camino a casa",
+          "spider-man no way home 2021",
+          "homem aranha sem volta para casa",
+          "Brand New Day",
+          "Spider-Man 4",
+          "spiderman bnd",
+          "spider-man un nuevo día",
+          "Spider-Man (film)",
+          "Spiderman",
+          "Spider-Man 2",
+          "Spider-Man: Into the Spider-Verse",
+          "Spiderverse",
+          "Into the Spiderverse",
+          "Spider-Man 3",
+          "Spider-Man: Across the Spider-Verse",
+          "Across the Spider-Verse",
+          "Across the Spiderverse",
+          "Spider-Man: Beyond the Spider-Verse",
+          "Spider-Man: Across the Spider-Verse (Part Two)",
+          "Spider-Man Strikes Back",
+          "Spider-Man (1978 film)",
+          "Supaidāman",
+          "Spider-Man (1977 film)",
+          "Spider-Man 1977",
+          "Spider-Man: The Dragon's Challenge",
+          "Spider-Man: Far From Home",
+          "Spider-Man: No Way Home"
+        ]
+      },
+      {
+        "id": "film:deadpool and wolverine",
+        "label": "Deadpool & Wolverine",
+        "aliases": [
+          "Deadpool and Wolverine",
+          "Deadpool 3",
+          "deadpool x wolverine",
+          "deadpool y wolverine",
+          "deadpool e wolverine",
+          "deadpool et wolverine"
+        ]
+      },
+      {
+        "id": "film:dark knight",
+        "label": "The Dark Knight Rises",
+        "aliases": [
+          "Batman: The Dark Knight",
+          "tdk",
+          "caballero oscuro",
+          "el caballero oscuro",
+          "batman el caballero de la noche",
+          "o cavaleiro das trevas",
+          "il cavaliere oscuro",
+          "le chevalier noir",
+          "Batman 3",
+          "Anne Hathaway catwoman",
+          "tdkr",
+          "batman el caballero de la noche asciende",
+          "el caballero oscuro la leyenda renace",
+          "o cavaleiro das trevas ressurge",
+          "il cavaliere oscuro il ritorno",
+          "The Dark Knight"
+        ]
+      },
+      {
+        "id": "film:=jurassic park",
+        "label": "Jurassic World: Fallen Kingdom",
+        "aliases": [
+          "Parque Jurásico",
+          "jurassic park 1993",
+          "parque dos dinossauros",
+          "The Lost World: Jurassic Park",
+          "Jurassic Park: The Lost World",
+          "el mundo perdido jurassic park",
+          "o mundo perdido jurassic park",
+          "jurassic world 2015",
+          "mundo jurásico",
+          "Jurassic Park III",
+          "Jurassic Park 3",
+          "jurassic park three",
+          "jurassic world dominion 2022",
+          "jurassic world dominação",
+          "jurassic world le monde d'après",
+          "Jurassic World 2: Fallen Kingdom",
+          "Jurassic World II: Fallen Kingdom",
+          "jurassic world el reino caído",
+          "jurassic world reino ameaçado",
+          "Jurassic World Rebirth",
+          "Jurassic Park",
+          "Jurassic World",
+          "Jurassic World Dominion"
+        ]
+      },
+      {
+        "id": "film:lord of the rings",
+        "label": "The Lord of the Rings: The Return of the King",
+        "aliases": [
+          "The Lord of the Rings: The Fellowship of the Ring",
+          "LOTR 1",
+          "La comunidad del anillo",
+          "lord of the rings 1",
+          "el señor de los anillos la comunidad del anillo",
+          "o senhor dos anéis a sociedade do anel",
+          "la communauté de l'anneau",
+          "LOTR 3",
+          "Le Retour du roi",
+          "Il ritorno del re",
+          "lotr rotk",
+          "rotk",
+          "lord of the rings 3",
+          "el retorno del rey",
+          "o retorno do rei",
+          "die rückkehr des königs",
+          "The Lord of the Rings: The Two Towers",
+          "LOTR 2",
+          "Las dos torres",
+          "Seigneur des anneaux 2",
+          "Les Deux Tours",
+          "LOTR The Two Towers",
+          "Le Seigneur des anneaux : Les Deux Tours",
+          "The Lord of the Rings (film)",
+          "The Lord of the Rings: The War of the Rohirrim",
+          "The Lord of the Rings: The Hunt for Gollum",
+          "Hunt for Gollum",
+          "Lord of the Rings: Hunt for Gollum",
+          "Lord of the Rings: The Hunt for Gollum",
+          "The Hunt for Gollum",
+          "The Lord of the Rings: Hunt for Gollum"
+        ]
+      },
+      {
+        "id": "film:=star wars",
+        "label": "Star Wars: The Rise of Skywalker",
+        "aliases": [
+          "Star Wars (film)",
+          "A New Hope",
+          "Star Wars: A New Hope",
+          "1977 Star Wars",
+          "Star Wars IV",
+          "Star Wars: Episode IV",
+          "Skywalker Saga",
+          "The Skywalker Saga",
+          "Star Wars Original Trilogy",
+          "Starwars",
+          "La guerra de las galaxias",
+          "Star Wars: Episode IV - A New Hope",
+          "una nueva esperanza",
+          "un nouvel espoir",
+          "guerre des étoiles",
+          "guerra stellari",
+          "krieg der sterne",
+          "uma nova esperança",
+          "The Phantom Menace",
+          "Star Wars Episode I",
+          "Star Wars Phantom Menace",
+          "Star Wars the Phantom Menace",
+          "Phantom Menace",
+          "Star Wars Episode 1",
+          "star wars 1",
+          "la amenaza fantasma",
+          "a ameaça fantasma",
+          "la menace fantôme",
+          "la minaccia fantasma",
+          "Star Wars: Episode III – Revenge of the Sith",
+          "Star Wars Episode III",
+          "Star Wars: Revenge of the Sith",
+          "star wars 3",
+          "rots",
+          "la venganza de los sith",
+          "a vingança dos sith",
+          "la revanche des sith",
+          "la vendetta dei sith",
+          "The Empire Strikes Back",
+          "Star Wars 5",
+          "Star Wars V",
+          "Star Wars Empire Strikes Back",
+          "Star Wars: The Empire Strikes Back",
+          "Star Wars The Empire Strikes Back",
+          "Star Wars Episode V",
+          "Star Wars Episode 5",
+          "Empire Strikes Back",
+          "Star Wars: Episode V - The Empire Strikes Back",
+          "el imperio contraataca",
+          "o império contra-ataca",
+          "l'empire contre-attaque",
+          "l'impero colpisce ancora",
+          "Return of the Jedi",
+          "Star Wars Return of the Jedi",
+          "Star Wars: Return of the Jedi",
+          "Star Wars Episode VI",
+          "Star Wars Episode 6",
+          "star wars 6",
+          "rotj",
+          "el retorno del jedi",
+          "el regreso del jedi",
+          "o retorno de jedi",
+          "le retour du jedi",
+          "il ritorno dello jedi",
+          "Star Wars: Episode II – Attack of the Clones",
+          "Attack of the Clones",
+          "Star Wars Attack of the Clones",
+          "Star Wars Episode 2",
+          "star wars 2",
+          "aotc",
+          "el ataque de los clones",
+          "ataque dos clones",
+          "l'attaque des clones",
+          "l'attacco dei cloni",
+          "Star Wars: Episode VII – The Force Awakens",
+          "Star Wars 7",
+          "Star Wars: Episode 7",
+          "Star Wars: Episode VII",
+          "Star Wars: TFA",
+          "Star Wars VII",
+          "Le Réveil de la Force",
+          "el despertar de la fuerza",
+          "o despertar da força",
+          "il risveglio della forza",
+          "Star Wars: Episode VIII – The Last Jedi",
+          "Star Wars 8",
+          "Star Wars: The Last Jedi An IMAX 3D Experience",
+          "Star Wars: The Last Jedi The IMAX 2D Experience",
+          "star wars episode 8",
+          "los últimos jedi",
+          "os últimos jedi",
+          "les derniers jedi",
+          "gli ultimi jedi",
+          "Rogue One: A Star Wars Story",
+          "Rogue One: A Star Wars Story 3D",
+          "Rogue One: A Star Wars Story An IMAX 3D Experience",
+          "Star Wars: Rogue One",
+          "rogue 1",
+          "rogue one una historia de star wars",
+          "rogue one uma história star wars",
+          "Star Wars: Episode IX – The Rise of Skywalker",
+          "TROS",
+          "Rise of Skywalker",
+          "Episode IX",
+          "Star Wars 9",
+          "star wars episode 9",
+          "el ascenso de skywalker",
+          "l'ascension de skywalker",
+          "l'ascesa di skywalker",
+          "a ascensao skywalker",
+          "Solo: A Star Wars Story",
+          "Solo",
+          "Solo: A Star Wars Story 3D",
+          "Solo: A Star Wars Story An IMAX 3D Experience",
+          "Solo: A Star Wars Story The IMAX 2D Experience",
+          "han solo una historia de star wars",
+          "han solo uma história star wars",
+          "Star Wars: The Clone Wars",
+          "Clone Wars",
+          "clone wars movie",
+          "star wars clone wars movie",
+          "star wars la guerra de los clones",
+          "clone wars 2008",
+          "The Mandalorian and Grogu",
+          "Star Wars: The Mandalorian and Grogu",
+          "mando and grogu",
+          "mandalorian movie",
+          "the mandalorian y grogu",
+          "le mandalorien et grogu",
+          "Empire of Dreams: The Story of the Star Wars Trilogy",
+          "Empire of Dreams",
+          "From Star Wars to Jedi: The Making of a Saga",
+          "From Star Wars to Jedi",
+          "The Star Wars Holiday Special",
+          "Star Wars: Holiday Special",
+          "Star Wars Holiday Special",
+          "Star Wars: Episode I – The Phantom Menace",
+          "Star Wars: The Force Awakens",
+          "Star Wars: The Last Jedi",
+          "Rogue One"
+        ]
+      },
+      {
+        "id": "film:pirates of the caribbean",
+        "label": "Pirates of the Caribbean: On Stranger Tides",
+        "aliases": [
+          "Pirates of the Caribbean: The Curse of the Black Pearl",
+          "Curse of the Black Pearl",
+          "POTC1",
+          "PotC 1",
+          "Pirates of the Caribbean",
+          "Piratas del Caribe",
+          "pirates of the caribbean 1",
+          "pirates of the carribean 1",
+          "piratas del caribe la maldición de la perla negra",
+          "piratas do caribe a maldição do pérola negra",
+          "pirates des caraïbes la malédiction du black pearl",
+          "Pirates of the Caribbean: At World's End",
+          "At World's End",
+          "Pirates of the Caribbean 3: At World's End",
+          "POTC3",
+          "PotC 3",
+          "Dead Man's Chest",
+          "POTC2",
+          "PotC 2",
+          "pirates of the caribbean 2",
+          "pirates 2",
+          "piratas del caribe el cofre del hombre muerto",
+          "pirates des caraïbes le secret du coffre maudit",
+          "POTC4",
+          "PotC 4",
+          "On Stranger Tides",
+          "pirates of the caribbean 4",
+          "pirates 4",
+          "piratas del caribe en mareas misteriosas",
+          "piratas del caribe navegando aguas misteriosas",
+          "la fontaine de jouvence",
+          "pirates des caraïbes la fontaine de jouvence",
+          "Pirates of the Caribbean: Dead Men Tell No Tales",
+          "Pirates of the Caribbean: Dead Men Tell no Tales 3D",
+          "Pirates of the Caribbean: Dead Men Tell no Tales an IMAX 3D Experience",
+          "Pirates of the Caribbean: Dead Men Tell no Tales ScreenX",
+          "Pirates of the Caribbean: Salazar's Revenge",
+          "Pirates of the Caribbean: the Revenge of Salazar",
+          "Dead Men Tell no Tales",
+          "Salazar's Revenge",
+          "POTC5",
+          "Pirates of the Caribbean: Dead Man's Chest"
+        ]
+      },
+      {
+        "id": "film:skyfall",
+        "label": "Skyfall",
+        "aliases": [
+          "James Bond Skyfall",
+          "Bond 23",
+          "007 skyfall",
+          "skyfall 007",
+          "007 operação skyfall",
+          "operacion skyfall"
+        ]
+      },
+      {
+        "id": "film:joker",
+        "label": "Joker",
+        "aliases": [
+          "joker 2019",
+          "guason",
+          "joker joaquin phoenix",
+          "Joker: Folie à Deux",
+          "Joker 2"
+        ]
+      },
+      {
+        "id": "film:hobbit",
+        "label": "The Hobbit: An Unexpected Journey",
+        "aliases": [
+          "An Unexpected Journey",
+          "el hobbit un viaje inesperado",
+          "o hobbit uma jornada inesperada",
+          "lo hobbit un viaggio inaspettato",
+          "le hobbit un voyage inattendu",
+          "The Hobbit: The Desolation of Smaug",
+          "The Desolation of Smaug",
+          "Le Hobbit : La Désolation de Smaug",
+          "The Hobbit: The Battle of the Five Armies",
+          "The Hobbit 3",
+          "La batalla de los cinco ejércitos"
+        ]
+      },
+      {
+        "id": "film:alice in wonderland",
+        "label": "Alice in Wonderland (2010 film)",
+        "aliases": [
+          "Alice in Wonderland",
+          "alicia en el país de las maravillas",
+          "alice no país das maravilhas",
+          "alice au pays des merveilles",
+          "alice nel paese delle meraviglie",
+          "alice",
+          "Alice in Wonderland (1903 film)"
+        ]
+      },
+      {
+        "id": "film:minions",
+        "label": "Minions",
+        "aliases": [
+          "minions 2015",
+          "minions movie",
+          "minions 1",
+          "minions 2015 movie",
+          "Minions: The Rise of Gru",
+          "Minions 2"
+        ]
+      },
+      {
+        "id": "film:aquaman",
+        "label": "Aquaman",
+        "aliases": [
+          "aquaman 1",
+          "aquaman 2018",
+          "aqua man 2018"
+        ]
+      },
+      {
+        "id": "film:transformers",
+        "label": "Transformers: Age of Extinction",
+        "aliases": [
+          "Transformers",
+          "Transformers: Movie",
+          "Transformers 3: Dark of the Moon",
+          "Transformers: Dark of the Moon 3D",
+          "transformers dark side of the moon",
+          "transformers el lado oscuro de la luna",
+          "transformers o lado oculto da lua",
+          "transformers la face cachée de la lune",
+          "Transformers: Revenge of the Fallen",
+          "Transformers 2: Revenge of the Fallen",
+          "Transformers 2",
+          "Transformers 4",
+          "transformers la era de la extinción",
+          "transformers l'âge de l'extinction",
+          "transformers a era da extinção",
+          "Transformers: The Last Knight",
+          "The Last Knight",
+          "Transformers 5",
+          "Transformers: The Last Knight 3D",
+          "Transformers: The Last Knight An IMAX 3D Experience",
+          "Transformers: The Last Knight Optimus Prime Time",
+          "Transformers: The Last Knight Optimus Prime Time 3D",
+          "Transformers: Rise of the Beasts",
+          "The Transformers: The Movie",
+          "Transformers: The Movie",
+          "Transformers: Dark of the Moon"
+        ]
+      },
+      {
+        "id": "film:=fast and furious",
+        "label": "The Fate of the Furious",
+        "aliases": [
+          "The Fast and the Furious",
+          "Rapidos y furiosos",
+          "fast and furious 1",
+          "fast and furious 2001",
+          "velozes e furiosos",
+          "The Fast and the Furious: Tokyo Drift",
+          "Fast and the Furious 3",
+          "Furious Seven",
+          "Rápidos y furiosos 7",
+          "fast and furious 7",
+          "fast 7",
+          "velozes e furiosos 7",
+          "Fast Five",
+          "Fast & Furious 5",
+          "Fast & Furious 5: Rio Heist",
+          "Fast & Furious",
+          "Fast & Furious 4",
+          "2 Fast 2 Furious",
+          "The Fast and the Furious 2",
+          "F8",
+          "F8 of the Furious",
+          "Fast 8",
+          "Furious 8",
+          "The Fate of the Furious 3D",
+          "The Fate of the Furious: The IMAX 3D Experience",
+          "fast and furious 8",
+          "velozes e furiosos 8",
+          "Fast & Furious 6",
+          "F&F 6",
+          "Fast Six",
+          "Hobbs & Shaw",
+          "F9",
+          "Fast 9",
+          "FF9",
+          "Furious 9",
+          "The Fast & The Furious 9",
+          "Fast X",
+          "Furious 7"
+        ]
+      },
+      {
+        "id": "film:despicable me",
+        "label": "Despicable Me 3",
+        "aliases": [
+          "Despicable Me",
+          "despicable me 1",
+          "despicable me one",
+          "mi villano favorito",
+          "gru mi villano favorito",
+          "moi moche et méchant",
+          "meu malvado favorito",
+          "cattivissimo me",
+          "ich einfach unverbesserlich",
+          "Despicable Me 2",
+          "Despicable M3",
+          "Despicable Me Three",
+          "mi villano favorito 3",
+          "gru mi villano favorito 3",
+          "meu malvado favorito 3",
+          "moi moche et méchant 3",
+          "cattivissimo me 3",
+          "Despicable Me 4"
+        ]
+      },
+      {
+        "id": "film:super mario bros",
+        "label": "The Super Mario Bros. Movie",
+        "aliases": [
+          "Super Mario Movie",
+          "2023 The Super Mario Bros. Movie",
+          "super mario bros la película",
+          "super mario bros o filme",
+          "super mario bros le film",
+          "mario",
+          "Super Mario Bros. (film)",
+          "Super Mario: Goddess of the Demon World Empire",
+          "1993 Super Mario Bros."
+        ]
+      },
+      {
+        "id": "film:top gun",
+        "label": "Top Gun: Maverick",
+        "aliases": [
+          "Top Gun",
+          "top gun 1986",
+          "top gun ídolos del aire",
+          "top gun ases indomáveis",
+          "Top Gun 3"
+        ]
+      },
+      {
+        "id": "film:michael",
+        "label": "Michael",
+        "aliases": []
+      },
+      {
+        "id": "film:lilo and stitch",
+        "label": "Lilo & Stitch (film)",
+        "aliases": [
+          "Lilo & Stitch",
+          "Lilo and Stitch",
+          "lilo y stitch",
+          "lilo e stitch",
+          "lilo et stitch",
+          "Lilo & Stitch (2002)",
+          "Lilo and Stitch (2002)",
+          "Lilo & Stitch live action",
+          "Lilo & Stitch 2: Stitch Has a Glitch",
+          "Stitch Has a Glitch"
+        ]
+      },
+      {
+        "id": "film:ne zha",
+        "label": "Ne Zha 2",
+        "aliases": [
+          "Ne Zha II",
+          "Nezha Zhi Mo Tong Nao Hai",
+          "Nezha: Mo tong nao hai",
+          "Nezha 2",
+          "Ne Zha"
+        ]
+      },
+      {
+        "id": "film:ben hur",
+        "label": "Ben-Hur",
+        "aliases": [
+          "ben hur 1959",
+          "ben herr",
+          "Ben-Hur (2016 film)",
+          "Ben-Hur: A Tale of the Christ (film)"
+        ]
+      },
+      {
+        "id": "film:dumbo",
+        "label": "Dumbo",
+        "aliases": [
+          "disney's dumbo",
+          "dummbo",
+          "dumbbo",
+          "Dumbo (film)"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 19,
+      "start": "t_film",
+      "questions": [
+        {
+          "text": "Name a film with a lion as one of the main characters.",
+          "short": "A lion in the lead",
+          "seconds": 25,
+          "accept": [
+            "film:lion-king",
+            "film:Q174555",
+            "film:Q193695",
+            "film:Q485803",
+            "film:Q114242678",
+            "film:Q27044293",
+            "film:Q191803",
+            "film:Q223217",
+            "film:Q188474",
+            "film:Q244247",
+            "film:Q222023",
+            "film:Q474082",
+            "film:Q728488",
+            "film:Q30933418",
+            "film:Q757250"
+          ],
+          "obvious": [
+            "film:lion-king"
+          ],
+          "top": [
+            "The Lion King",
+            "Madagascar",
+            "The Wizard of Oz",
+            "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+            "Mufasa: The Lion King",
+            "The Lion King",
+            "The Lion King II: Simba's Pride",
+            "The Lion King 1½"
+          ],
+          "obviousName": "The Lion King"
+        },
+        {
+          "text": "What's a film starring Leonardo DiCaprio?",
+          "short": "With DiCaprio",
+          "seconds": 25,
+          "accept": [
+            "film:Q44578",
+            "film:Q25188",
+            "film:Q172975",
+            "film:Q208108",
+            "film:Q1392744",
+            "film:Q571032",
+            "film:Q18002795",
+            "film:Q210364",
+            "film:Q47300912",
+            "film:Q154581",
+            "film:Q201924",
+            "film:Q74958",
+            "film:Q892735",
+            "film:Q470692",
+            "film:Q117085614",
+            "film:Q100361490",
+            "film:Q66316924",
+            "film:Q660894",
+            "film:Q578312",
+            "film:Q756416",
+            "film:Q1137236",
+            "film:Q463313",
+            "film:Q276299",
+            "film:Q1123463",
+            "film:Q956250",
+            "film:Q962809",
+            "film:Q559907",
+            "film:Q543462",
+            "film:Q1052826",
+            "film:Q1140559",
+            "film:Q2100881"
+          ],
+          "obvious": [
+            "film:Q44578"
+          ],
+          "top": [
+            "Titanic",
+            "Inception",
+            "The Departed",
+            "Catch Me If You Can",
+            "The Wolf of Wall Street",
+            "Django Unchained",
+            "The Revenant",
+            "Shutter Island"
+          ],
+          "obviousName": "Titanic"
+        },
+        {
+          "text": "Name an animated Disney film from the 1990s.",
+          "short": "1990s Disney cartoon",
+          "seconds": 25,
+          "accept": [
+            "film:lion-king",
+            "film:aladdin",
+            "film:beauty-and-the-beast",
+            "film:mulan",
+            "film:toy-story",
+            "film:a-bugs-life",
+            "film:toy-story-2",
+            "film:Q869993",
+            "film:Q322328",
+            "film:Q1263501",
+            "film:Q817261",
+            "film:Q817003",
+            "film:Q191803",
+            "film:Q1349588",
+            "film:Q486609",
+            "film:rescuers-down-under",
+            "film:pocahontas",
+            "film:hunchback-of-notre-dame",
+            "film:hercules",
+            "film:tarzan"
+          ],
+          "obvious": [
+            "film:lion-king",
+            "film:aladdin",
+            "film:beauty-and-the-beast",
+            "film:toy-story",
+            "film:mulan"
+          ],
+          "top": [
+            "The Lion King",
+            "Aladdin",
+            "Beauty and the Beast",
+            "Mulan",
+            "Toy Story",
+            "A Bug's Life",
+            "Toy Story 2",
+            "A Goofy Movie"
+          ],
+          "obviousName": "The Lion King"
+        },
+        {
+          "text": "Pick a film that made over a billion dollars at the box office.",
+          "short": "Made a billion",
+          "seconds": 25,
+          "accept": [
+            "film:Q44578",
+            "film:Q24871",
+            "marvel:avengers-endgame",
+            "film:frozen",
+            "film:Q55436290",
+            "film:Q29580929",
+            "film:Q124806421",
+            "film:Q131547207",
+            "film:Q102438",
+            "film:zootopia",
+            "film:frozen-2",
+            "film:moana-2",
+            "film:zootopia-2",
+            "film:toy-story-3",
+            "film:finding-dory",
+            "film:incredibles-2",
+            "film:toy-story-4",
+            "film:inside-out-2",
+            "film:toy-story-5",
+            "marvel:the-avengers",
+            "marvel:iron-man-3",
+            "marvel:avengers-age-of-ultron",
+            "marvel:captain-america-civil-war",
+            "marvel:black-panther",
+            "marvel:avengers-infinity-war",
+            "marvel:captain-marvel",
+            "marvel:spider-man-far-from-home",
+            "marvel:spider-man-no-way-home",
+            "marvel:deadpool-and-wolverine",
+            "marvel:spider-man-brand-new-day",
+            "film:Q163872",
+            "film:Q167726",
+            "film:Q131074",
+            "film:Q165713",
+            "film:Q161087",
+            "film:Q232009",
+            "film:Q4941",
+            "film:Q42759035",
+            "film:Q6074",
+            "film:Q183555",
+            "film:Q80379",
+            "film:Q174385",
+            "film:Q189330",
+            "film:Q3604746",
+            "film:Q13619743",
+            "film:Q22998395",
+            "film:Q3512046",
+            "film:Q27188178",
+            "film:Q232774",
+            "film:Q18486021",
+            "film:Q14650496",
+            "film:Q22997984",
+            "film:Q27044293",
+            "film:Q19946102",
+            "film:Q19829521",
+            "film:Q19590955",
+            "film:Q108671102",
+            "film:Q20977110",
+            "film:Q6151665",
+            "film:Q55178974",
+            "film:Q21877685",
+            "film:Q31202708",
+            "film:Q116677364",
+            "film:Q59395971",
+            "film:Q131937861"
+          ],
+          "obvious": [
+            "film:Q44578",
+            "film:Q24871",
+            "marvel:avengers-endgame",
+            "film:frozen"
+          ],
+          "top": [
+            "Titanic",
+            "Avatar",
+            "Avengers: Endgame",
+            "Frozen",
+            "Barbie",
+            "Avatar: Fire and Ash",
+            "The Super Mario Galaxy Movie",
+            "The Odyssey"
+          ],
+          "obviousName": "Titanic"
+        },
+        {
+          "text": "Which film won 11 Oscars, the most ever?",
+          "short": "11 Oscars",
+          "seconds": 25,
+          "accept": [
+            "film:Q44578",
+            "film:Q180098",
+            "film:Q131074"
+          ],
+          "obvious": [
+            "film:Q44578"
+          ],
+          "top": [
+            "Titanic",
+            "Ben-Hur",
+            "The Lord of the Rings: The Return of the King"
+          ],
+          "obviousName": "Titanic"
+        },
+        {
+          "text": "Which film stars both Kate Winslet and Leonardo DiCaprio?",
+          "short": "Winslet and DiCaprio",
+          "seconds": 25,
+          "accept": [
+            "film:Q44578",
+            "film:Q276299"
+          ],
+          "obvious": [
+            "film:Q44578"
+          ],
+          "top": [
+            "Titanic",
+            "Revolutionary Road"
+          ],
+          "obviousName": "Titanic"
+        },
+        {
+          "text": "Which Disney cartoon was remade for cinemas in 2019?",
+          "short": "Remade in 2019",
+          "seconds": 25,
+          "accept": [
+            "film:lion-king",
+            "film:aladdin",
+            "film:dumbo"
+          ],
+          "obvious": [
+            "film:lion-king"
+          ],
+          "top": [
+            "The Lion King",
+            "Aladdin",
+            "Dumbo"
+          ],
+          "obviousName": "The Lion King"
+        }
+      ],
+      "route": [
+        "film:Q174555",
+        "film:Q25188",
+        "film:mulan",
+        "film:frozen",
+        "film:Q180098",
+        "film:Q44578",
+        "film:lion-king"
+      ],
+      "routeNames": [
+        "Madagascar",
+        "Inception",
+        "Mulan",
+        "Frozen",
+        "Ben-Hur",
+        "Titanic",
+        "The Lion King"
+      ]
+    }
+  }
+}
