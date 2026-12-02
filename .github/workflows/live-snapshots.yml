@@ -1,0 +1,28 @@
+name: Tag live snapshots
+
+# Tags the commit sfjc.dev ran on each day (live/YYYY-MM-DD) and thins old tags, so versions older than Vercel's
+# 7-day deployment retention can still be rebuilt. See scripts/live-snapshots.mjs.
+on:
+  schedule:
+    - cron: '50 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-snapshots
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/live-snapshots.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
