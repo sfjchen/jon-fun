@@ -13,12 +13,27 @@ test('Headcount replays all five rooms and rejects malformed moves', () => {
   const perfect = [[44], [1, 2, 0, 3], [3], [1], [46, 22, 32]]
   const invalid = [[101], [0, 0, 2, 3], [-1], [9], [46, 22, 31]]
   for (const [i, q] of board.questions.entries()) {
-    assert.equal(roomPoints(q, perfect[i]!), 20)
-    assert.equal(roomPoints(q, invalid[i]!), null)
+    assert.equal(roomPoints(q, perfect[i]!, board.number), 20)
+    assert.equal(roomPoints(q, invalid[i]!, board.number), null)
   }
-  assert.equal(roomPoints(board.questions[0]!, [37]), 18)
-  assert.equal(roomPoints(board.questions[3]!, [0]), 20)
-  assert.equal(roomPoints(board.questions[4]!, [36, 32, 32]), 17)
+  assert.equal(roomPoints(board.questions[0]!, [37], board.number), 18)
+  assert.equal(roomPoints(board.questions[3]!, [0], board.number), 20)
+  assert.equal(roomPoints(board.questions[4]!, [36, 32, 32], board.number), 17)
+})
+
+test('Headcount scores each party by the rules the publisher used that night', () => {
+  // Expected points come from headcountgame.com's own scoring functions (Jr, Xn, Vr) run in node; a sweep of 369,000
+  // random guesses over all 41 archived parties at party numbers 1, 4, 5, 40, 41 and their own matched every one.
+  const ranking = { type: 'ranking' as const, text: '', options: ['a', 'b', 'c', 'd'], crowd: [30, 28, 26, 16] }
+  assert.equal(roomPoints(ranking, [2, 1, 0, 3], 40), 16)
+  assert.equal(roomPoints(ranking, [2, 1, 0, 3], 41), 20)
+  assert.equal(roomPoints(ranking, [2, 3, 0, 1], 41), 13)
+  const early = { ...ranking, crowd: [46, 25, 17, 12] }
+  assert.equal(roomPoints(early, [2, 0, 1, 3], 2), 13)
+  assert.equal(roomPoints(early, [2, 3, 1, 0], 2), 7)
+  const underdog = { type: 'underdog' as const, text: '', options: ['a', 'b', 'c', 'd'], crowd: [40, 26, 26, 8] }
+  assert.deepEqual([0, 1, 2, 3].map((g) => roomPoints(underdog, [g], 2)), [0, 6, 13, 20])
+  assert.deepEqual([0, 1, 2, 3].map((g) => roomPoints(underdog, [g], 5)), [0, 2, 2, 20])
 })
 
 test('Headcount keeps Supabase capture first, reads archive only for past days with none, and replays real #39', async (t) => {

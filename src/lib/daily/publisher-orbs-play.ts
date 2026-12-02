@@ -104,6 +104,7 @@ const puzzleSchema = z.discriminatedUnion('type', [
     categoryIcons: z.record(text, text).optional(),
     categoryButtonLabels: z.record(text, text).optional().catch(undefined),
     showCategoryRemainingCounts: z.boolean().optional().catch(undefined),
+    categoryLayout: z.enum(['stacked', 'side-by-side']).optional().catch(undefined),
     items: z
       .array(z.object({ id: text, text, description: optionalText, category: text, reveal: optionalText }))
       .min(1),

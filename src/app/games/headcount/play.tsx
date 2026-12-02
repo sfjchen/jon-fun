@@ -485,8 +485,8 @@ function Room({
 
   const ready =
     q.type === 'ranking'
-      ? values.length === q.options.length && roomPoints(q, values) !== null
-      : roomPoints(q, values) !== null
+      ? values.length === q.options.length && roomPoints(q, values, partyNumber) !== null
+      : roomPoints(q, values, partyNumber) !== null
 
   return (
     <form
@@ -888,7 +888,7 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
       const v: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')
       return Array.isArray(v) &&
         v.length <= 5 &&
-        v.every((g, i) => Array.isArray(g) && roomPoints(puzzle.questions[i]!, g) !== null)
+        v.every((g, i) => Array.isArray(g) && roomPoints(puzzle.questions[i]!, g, puzzle.number) !== null)
         ? (v as Guess[])
         : []
     } catch {
@@ -921,7 +921,7 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
     }
   }, [puzzle.date])
 
-  const points = moves.map((g, i) => roomPoints(puzzle.questions[i]!, g)!)
+  const points = moves.map((g, i) => roomPoints(puzzle.questions[i]!, g, puzzle.number)!)
   const total = points.reduce((a, b) => a + b, 0)
   const index = moves.length - (reveal ? 1 : 0)
   const q = puzzle.questions[index]
@@ -1125,7 +1125,7 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
                   }}
                   onGuess={(guess) => {
                     const next = [...moves, guess]
-                    const pts = roomPoints(q, guess)!
+                    const pts = roomPoints(q, guess, puzzle.number)!
                     if (pts >= 20) playTone(soundOn, [523, 659, 784, 1047, 1319], 0.14)
                     else if (pts >= 15) playTone(soundOn, [523, 659, 784, 1047], 0.11)
                     else if (pts >= 8) playTone(soundOn, [523, 659, 784], 0.09)

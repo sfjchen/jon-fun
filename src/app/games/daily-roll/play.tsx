@@ -18,14 +18,19 @@ import {
   DAILY_ROLL_STEP,
   DAILY_ROLL_TIME_BONUS_S,
   dailyRollAnswerPct,
+  dailyRollFirstNote,
+  dailyRollFirsts,
+  dailyRollFlake,
   dailyRollRunKey,
   dailyRollShareText,
   dailyRollSnowball,
+  dailyRollWithRun,
   isDailyRollRare,
   matchDailyRollGuess,
   normalizeDailyRoll,
   replayDailyRoll,
   type DailyRollMove,
+  type DailyRollRarity,
   type DailyRollReplay,
 } from '@/lib/daily-roll'
 import type { DailyRollPuzzle } from '@/lib/daily/daily-roll'
@@ -257,6 +262,24 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
   const multColor = MULT_COLORS[Math.min(MULT_COLORS.length - 1, Math.max(0, live.mult - 1))]
   const levelWord = LEVEL_WORDS[live.mult] ?? ''
   const snowball = dailyRollSnowball(puzzle.category, live.replay.n)
+  const [before, setBefore] = useState<DailyRollRarity | null>(null)
+  const firsts = dailyRollFirsts(live.replay.foundNames, before)
+  // The publisher counts its own players only: a finished run joins the day's counts, as on its result card.
+  const rarity = run.over ? dailyRollWithRun(before, live.replay.foundNames) : before
+
+  // Loads the publisher's counts for the day once, before the run, so first finds compare against other players.
+  useEffect(() => {
+    let off = false
+    fetch('/api/daily/daily-roll/rarity?d=' + puzzle.date)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: DailyRollRarity | null) => {
+        if (!off && data && typeof data.players === 'number') setBefore(data)
+      })
+      .catch(() => {})
+    return () => {
+      off = true
+    }
+  }, [puzzle.date])
 
   // Re-syncs state if another tab updates the stored run or the day changes.
   useEffect(() => {
@@ -387,23 +410,15 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
 
   const card = 'rounded-2xl border border-[#1F3954] bg-[#112236] text-[#E7F0F7] p-4 sm:p-5'
   const button = 'min-h-11 rounded-full bg-[#2F7FB5] px-5 py-2 font-semibold text-white hover:brightness-95'
-  const share = dailyRollShareText(puzzle, live.replay)
+  const share = dailyRollShareText(puzzle, live.replay, rarity, firsts.length)
 
-  const sortedFound = useMemo(() => {
-    const rev = [...live.replay.foundNames].reverse()
-    const rareList = rev.filter((n) => isDailyRollRare(puzzle.category, n))
-    const regularList = rev.filter((n) => !isDailyRollRare(puzzle.category, n))
-    return [...rareList, ...regularList]
-  }, [live.replay.foundNames, puzzle.category])
+  const newestFirst = [...live.replay.foundNames].reverse()
+  const sortedFound = [
+    ...newestFirst.filter((n) => isDailyRollRare(puzzle.category, n, rarity)),
+    ...newestFirst.filter((n) => !isDailyRollRare(puzzle.category, n, rarity)),
+  ]
 
-  const rarestPick = useMemo(() => {
-    let best: { name: string; pct: number } | null = null
-    for (const name of live.replay.foundNames) {
-      const pct = dailyRollAnswerPct(puzzle.category, name)
-      if (!best || pct < best.pct) best = { name, pct }
-    }
-    return best
-  }, [live.replay.foundNames, puzzle.category])
+  const rarestPick = dailyRollFlake(puzzle.category, compiled.names, live.replay.foundNames, rarity, firsts)
 
   const missedAnswers =
     run.over && !puzzle.category.numeric && puzzle.category.answers
@@ -675,9 +690,10 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
           {rarestPick && (
             <div className="mx-auto max-w-xs rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs">
               <p className="font-bold text-amber-700 dark:text-amber-300">❄️ Rarest Flake · {rarestPick.name}</p>
-              <p className="text-[var(--ink-muted)]">Estimated {rarestPick.pct}% rarity</p>
+              <p className="text-[var(--ink-muted)]">{rarestPick.note}</p>
             </div>
           )}
+          {firsts.length > 0 && <p className="text-sm font-semibold">{dailyRollFirstNote(firsts)}</p>}
           <p className="text-sm text-[var(--ink-muted)]">
             <SavedNote />
           </p>
@@ -710,8 +726,8 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
           </h4>
           <ul className="flex flex-wrap gap-1.5">
             {(run.over ? sortedFound : [...live.replay.foundNames].reverse()).map((name) => {
-              const pct = dailyRollAnswerPct(puzzle.category, name)
-              const rare = isDailyRollRare(puzzle.category, name)
+              const pct = dailyRollAnswerPct(puzzle.category, name, rarity)
+              const rare = isDailyRollRare(puzzle.category, name, rarity)
               return (
                 <li
                   key={name}

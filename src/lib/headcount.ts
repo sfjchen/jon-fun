@@ -25,7 +25,23 @@ export type Guess = number[]
 export const rooms = ['Kitchen', 'Living Room', 'Backyard', 'Basement', 'Rooftop']
 const bounded = (points: number) => Math.max(0, Math.min(20, Math.round(points)))
 
-export function roomPoints(q: Question, guess: Guess): number | null {
+/** Crowd shares within this many points count as a tie (publisher's Xs). */
+const TIE = 2
+/** Parties before #5 scored rankings and underdogs by plain rank (publisher's Vo). */
+const EARLY = 5
+/** From party #41 a ranking's ties chain into groups (publisher's ap). */
+const CHAINED = 41
+
+/** Orders option indexes by crowd share, largest first, earlier option first on equal shares (publisher's Ge). */
+const byCrowd = (crowd: number[]) => crowd.map((_, i) => i).sort((a, b) => crowd[b]! - crowd[a]! || a - b)
+
+/**
+ * Scores 1 room out of 20 as headcountgame.com's own script does (its Jr and helpers), or returns null for a guess
+ * that does not fit the room. Party number n picks the rule set the publisher used that night: before #5 rankings
+ * pay 5, 3, 2 by exact place and underdogs 20, 13, 6 by rank; from #5 ties within 2 points share places; from #41
+ * those ties chain into groups.
+ */
+export function roomPoints(q: Question, guess: Guess, n: number): number | null {
   const first = guess[0]
   if (first === undefined || !guess.every(Number.isFinite)) return null
   if (q.type === 'typical') {
@@ -42,8 +58,12 @@ export function roomPoints(q: Question, guess: Guess): number | null {
       : null
   if (q.type === 'underdog') {
     if (guess.length !== 1 || q.crowd[first] === undefined) return null
+    if (n < EARLY) {
+      const order = byCrowd(q.crowd)
+      return [20, 13, 6][order.length - 1 - order.indexOf(first)] ?? 0
+    }
     const gap = q.crowd[first]! - Math.min(...q.crowd)
-    return gap <= 2 ? 20 : bounded(20 - gap)
+    return gap <= TIE ? 20 : bounded(20 - gap)
   }
   if (guess.length !== q.options.length) return null
   if (q.type === 'pie') {
@@ -52,12 +72,24 @@ export function roomPoints(q: Question, guess: Guess): number | null {
     return bounded(20 - Math.max(0, misplaced - 4) / 2)
   }
   if (new Set(guess).size !== guess.length || guess.some((x) => q.crowd[x] === undefined)) return null
-  const order = q.crowd.map((_, i) => i).sort((a, b) => q.crowd[b]! - q.crowd[a]!)
+  const order = byCrowd(q.crowd)
+  const early = n < EARLY
+  const pay = early ? [5, 3, 2] : [5, 3]
+  // From #41 each place joins the group of the place above it when their shares tie.
+  const group: number[] = []
+  for (const [i, v] of order.entries())
+    group.push(i && Math.abs(q.crowd[v]! - q.crowd[order[i - 1]!]!) <= TIE ? group[i - 1]! : i)
   return guess.reduce((sum, option, position) => {
-    const distances = order.flatMap((v, i) =>
-      Math.abs(q.crowd[v]! - q.crowd[option]!) <= 2 ? [Math.abs(i - position)] : [],
+    const mine = group[order.indexOf(option)]
+    const places = order.flatMap((v, i) =>
+      n >= CHAINED
+        ? group[i] === mine
+          ? [i]
+          : []
+        : v === option || (!early && Math.abs(q.crowd[v]! - q.crowd[option]!) <= TIE)
+          ? [i]
+          : [],
     )
-    const distance = Math.min(...distances)
-    return sum + (distance === 0 ? 5 : distance === 1 ? 3 : 0)
+    return sum + (pay[Math.min(...places.map((i) => Math.abs(i - position)))] ?? 0)
   }, 0)
 }

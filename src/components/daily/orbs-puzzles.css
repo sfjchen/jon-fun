@@ -1172,3 +1172,11 @@
     text-align: left;
   }
 }
+
+/* Widens the 2 side-by-side category buttons of the publisher's Real or Lore puzzles on desktop pointers. */
+@media (min-width: 601px) and (hover: hover) and (pointer: fine) {
+  [data-puzzle-id='real-or-lore-ii'] .cat-popover-side-by-side .cat-btn,
+  [data-puzzle-id='real-or-lore'] .cat-popover-side-by-side .cat-btn {
+    min-width: 5.5rem;
+  }
+}

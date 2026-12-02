@@ -187,7 +187,7 @@ export const VERIFIERS: Record<GameId, Verifier> = {
     const party = await headcountForDay(day)
     let score = 0
     for (const [i, guess] of moves.entries()) {
-      const points = roomPoints(party.questions[i]!, guess)
+      const points = roomPoints(party.questions[i]!, guess, party.number)
       if (points === null) return 'Invalid Headcount guess'
       score += points
     }

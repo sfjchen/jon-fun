@@ -353,6 +353,70 @@ export function dailyRollRarestOfDay(
   return top.length === 1 ? top[0]! : null
 }
 
+/** Other players a day needs before a name nobody else found counts as a first find (publisher's FIRST_MIN_PLAYERS). */
+export const DAILY_ROLL_FIRST_MIN_PLAYERS = 10
+
+/**
+ * Returns the names this run found that no other player had named, from the day's counts taken before the run,
+ * once enough others have played. The publisher marks these as first finds the moment they are typed.
+ */
+export function dailyRollFirsts(foundNames: readonly string[], before?: DailyRollRarity | null): string[] {
+  if (!before || before.players < DAILY_ROLL_FIRST_MIN_PLAYERS) return []
+  return foundNames.filter((n) => !before.counts[n])
+}
+
+/** Adds a finished run to the day's counts, as the publisher does once a counted round ends. */
+export function dailyRollWithRun(before: DailyRollRarity | null | undefined, foundNames: readonly string[]) {
+  if (!before) return null
+  const counts = { ...before.counts }
+  for (const n of foundNames) counts[n] = (counts[n] || 0) + 1
+  return { players: before.players + 1, counts }
+}
+
+/**
+ * Picks the run's Rarest Flake and its caption like the publisher's result card: the least named answer (a first find
+ * always wins), gold when it is the day's single rarest on a closed list, or a first find or under 1% on an open list.
+ */
+export function dailyRollFlake(
+  category: DailyRollCategory,
+  names: readonly string[],
+  foundNames: readonly string[],
+  rarity: DailyRollRarity | null | undefined,
+  firsts: readonly string[],
+): { name: string; note: string; gold: boolean } | null {
+  const live = rarity && rarity.players >= 3 ? rarity : null
+  const real = Boolean(rarity && rarity.players >= DAILY_ROLL_RARITY_MIN_PLAYERS)
+  const freq = (n: string) => (live ? (live.counts[n] || 0) / live.players : dailyRollAnswerPct(category, n) / 100)
+  let rare = ''
+  for (const n of foundNames) if (!rare || freq(n) < freq(rare)) rare = n
+  rare = foundNames.find((n) => firsts.includes(n)) ?? rare
+  if (!rare) return null
+  const pct = dailyRollAnswerPct(category, rare, rarity)
+  const gold = category.open
+    ? firsts.includes(rare) ||
+      Boolean(rarity && rarity.players >= DAILY_ROLL_GOLD_MIN_PLAYERS && real && freq(rare) * 100 < 1)
+    : dailyRollRarestOfDay(names, rarity, category.numeric) === rare
+  const note = firsts.includes(rare)
+    ? '🏅 You were the first to find it today'
+    : gold && category.open
+      ? 'Named by under 1% of players'
+      : gold
+        ? real
+          ? `Rarest answer of the day · ${pct}% of players named it`
+          : 'Rarest answer of the day'
+        : real
+          ? `${pct}% of players named this one`
+          : 'Your rarest answer'
+  return { name: rare, note, gold }
+}
+
+/** Joins first-found names as the publisher's result note does ("A, B and C"). */
+export function dailyRollFirstNote(firsts: readonly string[]): string {
+  if (!firsts.length) return ''
+  const list = firsts.length === 1 ? firsts[0] : firsts.slice(0, -1).join(', ') + ' and ' + firsts[firsts.length - 1]
+  return `🏅 You were the first to find ${list} today.`
+}
+
 /** Returns the snowball's height text ("6.1 ft") and its "taller than ..." phrase after n answers. */
 export function dailyRollSnowball(category: DailyRollCategory, n: number): { height: string; tall: string } {
   const pool = category.numeric ? Infinity : (category.answers?.length ?? 0)
@@ -378,12 +442,13 @@ export function dailyRollSnowball(category: DailyRollCategory, n: number): { hei
 
 /**
  * Formats the share summary for a completed Daily Roll run, with the snowball height and the rare-pick lines.
- * The "first to find" line needs the count before the player's own run, which the browser does not keep, so it is left out.
+ * The "first to find" count comes from the day's publisher counts taken before the run (dailyRollFirsts).
  */
 export function dailyRollShareText(
   puzzle: { date: string; editionId: number | string; category: DailyRollCategory },
   replay: DailyRollReplay,
   rarity?: DailyRollRarity | null,
+  firsts = 0,
 ): string {
   const cat = puzzle.category
   // The publisher counts against the list only when it is closed: an open or numeric category shows no total or bar.
@@ -404,6 +469,8 @@ export function dailyRollShareText(
   // A name's share of players: live counts from 3 players, otherwise the category's estimate.
   const freq = (name: string) =>
     rarity && rarity.players >= 3 ? (rarity.counts[name] || 0) / rarity.players : dailyRollAnswerPct(cat, name) / 100
+  // No answer names in the share text, as the publisher's: they would spoil the day for friends.
+  if (firsts) lines.push(`🏅 First to find ${firsts} ${firsts === 1 ? 'answer' : 'answers'}`)
   let rare = ''
   for (const name of replay.foundNames) if (!rare || freq(name) < freq(rare)) rare = name
   const rareCount = replay.foundNames.filter((name) => isDailyRollRare(cat, name, rarity)).length

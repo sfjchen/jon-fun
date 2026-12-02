@@ -611,7 +611,12 @@ function Sorting({ puzzle, run, over, check, flagged, onFlag }: Play<'categoriza
               )}
             </div>
             {open ? (
-              <div className="orbs-cat-popover cat-popover">
+              <div
+                className={
+                  'orbs-cat-popover cat-popover' +
+                  (puzzle.categoryLayout === 'side-by-side' ? ' cat-popover-side-by-side' : '')
+                }
+              >
                 {puzzle.categories.map((category) => {
                   const left = remaining.filter((entry) => entry.category === category).length
                   const disabled = !!puzzle.showCategoryRemainingCounts && !left

@@ -5,10 +5,14 @@ import test from 'node:test'
 import {
   compileDailyRollCategory,
   dailyRollAnswerPct,
+  dailyRollFirstNote,
+  dailyRollFirsts,
+  dailyRollFlake,
   dailyRollRarestOfDay,
   dailyRollRunKey,
   dailyRollShareText,
   dailyRollSnowball,
+  dailyRollWithRun,
   isDailyRollRare,
   matchDailyRollGuess,
   normalizeDailyRoll,
@@ -154,6 +158,35 @@ test('Daily Roll helpers format storage keys and share text', () => {
         live,
       ),
       /✨ 5 rare picks · Rarest Flake: named by under 1% of players\n2000-01-01/,
+    )
+
+    // First finds follow the publisher's script: names no other player had, once 10 others have played, and a first
+    // find is always the Rarest Flake, captioned as on its result card.
+    const before = { players: 12, counts: { Earth: 11, Mars: 9, Venus: 4, Saturn: 3 } }
+    const firsts = dailyRollFirsts(replay.foundNames, before)
+    assert.deepEqual(firsts, ['Mercury', 'Jupiter'])
+    assert.deepEqual(dailyRollFirsts(replay.foundNames, { ...before, players: 9 }), [])
+    assert.equal(dailyRollFirstNote(firsts), '🏅 You were the first to find Mercury and Jupiter today.')
+    const after = dailyRollWithRun(before, replay.foundNames)
+    assert.equal(after?.players, 13)
+    assert.equal(after?.counts.Mercury, 1)
+    assert.deepEqual(dailyRollFlake(puzzle.category, replay.foundNames, replay.foundNames, after, firsts), {
+      name: 'Mercury',
+      note: '🏅 You were the first to find it today',
+      gold: false,
+    })
+    assert.equal(
+      dailyRollFlake(puzzle.category, replay.foundNames, replay.foundNames, after, [])?.note,
+      '8% of players named this one',
+    )
+    assert.match(
+      dailyRollShareText(
+        { date: synthetic.sourceDate, editionId: synthetic.editionId, category: puzzle.category },
+        replay,
+        after,
+        firsts.length,
+      ),
+      /🏅 First to find 2 answers\n✨/,
     )
   }
 })
