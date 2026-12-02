@@ -1,0 +1,821 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 48,
+  "sourceDate": "2026-12-01",
+  "sourceUrl": "https://crowdict.com/archive/48",
+  "payload": {
+    "prompts": [
+      {
+        "id": "fictional-detective",
+        "text": "Name a fictional detective",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Sherlock Holmes",
+            "band": 4
+          },
+          {
+            "aid": 63,
+            "canonical": "Conan Edogawa",
+            "band": 3
+          },
+          {
+            "aid": 150,
+            "canonical": "Batman",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Nancy Drew",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Inspector Gadget",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Hercule Poirot",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "Columbo",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Dick Tracy",
+            "band": 1
+          },
+          {
+            "aid": 18,
+            "canonical": "Olivia Benson",
+            "band": 1
+          },
+          {
+            "aid": 41,
+            "canonical": "Patrick Jane",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.828
+          ],
+          [
+            63,
+            0.027
+          ],
+          [
+            150,
+            0.018
+          ],
+          [
+            4,
+            0.013
+          ],
+          [
+            7,
+            0.013
+          ]
+        ],
+        "others": 0.101
+      },
+      {
+        "id": "amusement-ride",
+        "text": "Name a type of amusement park ride",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Roller Coaster",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Ferris Wheel",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Carousel",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Water Slide",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Bumper Cars",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Drop Tower",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Log Flume",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Teacups",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Swing Ride",
+            "band": 1
+          },
+          {
+            "aid": 33,
+            "canonical": "Train",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.856
+          ],
+          [
+            1,
+            0.054
+          ],
+          [
+            2,
+            0.02
+          ],
+          [
+            4,
+            0.011
+          ],
+          [
+            3,
+            0.009
+          ]
+        ],
+        "others": 0.05
+      },
+      {
+        "id": "cheese-kind",
+        "text": "Name a kind of cheese",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Cheddar",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Mozzarella",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "American cheese",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Parmesan",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Emmental",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Brie",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Gouda",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Cottage cheese",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Blue cheese",
+            "band": 1
+          },
+          {
+            "aid": 21,
+            "canonical": "Goat cheese",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.548
+          ],
+          [
+            1,
+            0.147
+          ],
+          [
+            4,
+            0.065
+          ],
+          [
+            3,
+            0.049
+          ],
+          [
+            2,
+            0.038
+          ]
+        ],
+        "others": 0.153
+      },
+      {
+        "id": "romantasy-novel",
+        "text": "Name a romantasy novel",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "A Court of Thorns and Roses",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Twilight",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Fourth Wing",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Iron Flame",
+            "band": 2
+          },
+          {
+            "aid": 10,
+            "canonical": "Throne of Glass",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "A Court of Mist and Fury",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Onyx Storm",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "The Cruel Prince",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Powerless",
+            "band": 1
+          },
+          {
+            "aid": 22,
+            "canonical": "New Moon",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.17
+          ],
+          [
+            3,
+            0.13
+          ],
+          [
+            1,
+            0.12
+          ],
+          [
+            4,
+            0.03
+          ],
+          [
+            10,
+            0.03
+          ]
+        ],
+        "others": 0.52
+      },
+      {
+        "id": "nyc-attraction",
+        "text": "Name a tourist attraction in New York City",
+        "category": "places",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Statue of Liberty",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Times Square",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Empire State Building",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Central Park",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Broadway",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Brooklyn Bridge",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Rockefeller Center",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Metropolitan Museum of Art",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "9/11 Memorial",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Wall Street",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.489
+          ],
+          [
+            1,
+            0.222
+          ],
+          [
+            3,
+            0.149
+          ],
+          [
+            2,
+            0.051
+          ],
+          [
+            7,
+            0.016
+          ]
+        ],
+        "others": 0.073
+      },
+      {
+        "id": "tony-best-musical",
+        "text": "Name a musical that won the Tony Award for Best Musical",
+        "category": "music",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Hamilton",
+            "band": 4
+          },
+          {
+            "aid": 4,
+            "canonical": "Cats",
+            "band": 3
+          },
+          {
+            "aid": 10,
+            "canonical": "Annie",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "The Lion King",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "The Phantom of the Opera",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Les Misérables",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "The Sound of Music",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Rent",
+            "band": 1
+          },
+          {
+            "aid": 15,
+            "canonical": "Hairspray",
+            "band": 1
+          },
+          {
+            "aid": 33,
+            "canonical": "The Outsiders",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.532
+          ],
+          [
+            4,
+            0.084
+          ],
+          [
+            10,
+            0.048
+          ],
+          [
+            3,
+            0.046
+          ],
+          [
+            1,
+            0.041
+          ]
+        ],
+        "others": 0.249
+      },
+      {
+        "id": "geo-region-americas",
+        "text": "Name a UN member country in the Americas, using the UN statistical regions",
+        "category": "places",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 3,
+            "canonical": "Mexico",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Canada",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "United States",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Brazil",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Cuba",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Argentina",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Colombia",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Chile",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Jamaica",
+            "band": 1
+          },
+          {
+            "aid": 21,
+            "canonical": "Haiti",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            3,
+            0.215
+          ],
+          [
+            2,
+            0.2
+          ],
+          [
+            0,
+            0.19
+          ],
+          [
+            1,
+            0.1
+          ],
+          [
+            5,
+            0.045
+          ]
+        ],
+        "others": 0.25
+      },
+      {
+        "id": "supermarket-chain",
+        "text": "Name a supermarket chain",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Walmart",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Target",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Costco",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Tesco",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Kroger",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Aldi",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Trader Joe's",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Whole Foods",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Safeway",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Publix",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.535
+          ],
+          [
+            2,
+            0.15
+          ],
+          [
+            1,
+            0.058
+          ],
+          [
+            6,
+            0.034
+          ],
+          [
+            7,
+            0.028
+          ]
+        ],
+        "others": 0.195
+      },
+      {
+        "id": "christmas-movie",
+        "text": "Name a Christmas movie",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Home Alone",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Elf",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "The Grinch",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "A Christmas Story",
+            "band": 2
+          },
+          {
+            "aid": 15,
+            "canonical": "Die Hard",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "It's a Wonderful Life",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "National Lampoon's Christmas Vacation",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "The Santa Clause",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "A Christmas Carol",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Love Actually",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.535
+          ],
+          [
+            1,
+            0.144
+          ],
+          [
+            2,
+            0.101
+          ],
+          [
+            3,
+            0.029
+          ],
+          [
+            15,
+            0.021
+          ]
+        ],
+        "others": 0.17
+      },
+      {
+        "id": "dance-style",
+        "text": "Name a type of dance",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 2,
+            "canonical": "Salsa",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Ballet",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Hip-hop dance",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Tango",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Breakdance",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Tap dance",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Waltz",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Jazz dance",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Samba",
+            "band": 1
+          },
+          {
+            "aid": 119,
+            "canonical": "Floss",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            2,
+            0.218
+          ],
+          [
+            0,
+            0.165
+          ],
+          [
+            1,
+            0.134
+          ],
+          [
+            4,
+            0.081
+          ],
+          [
+            6,
+            0.048
+          ]
+        ],
+        "others": 0.354
+      }
+    ]
+  }
+}

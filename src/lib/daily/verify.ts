@@ -35,6 +35,7 @@ import { MAPTAP_MAX, MAPTAP_ROUNDS, replayMapTap } from '../maptap'
 import { replayDailyRoll } from '../daily-roll'
 import { PLAIN_MAX_POINTS, PLAIN_ROUNDS, replayPlain } from '../plain'
 import { replayContexto } from '../contexto'
+import { NOILLIRK_MAX_POINTS, NOILLIRK_ROUNDS, replayNoillirk } from '../noillirk'
 import { PERCEPTLE_EVENTS, replayPerceptle } from '../perceptle'
 import { replayPoople } from '../poople'
 import { kabloomForDay } from './kabloom'
@@ -46,6 +47,7 @@ import { maptapForDay, maptapWithFloors } from './maptap'
 import { dailyRollForDay } from './daily-roll'
 import { plainForDay } from './plain'
 import { contextoForDay, lookupContextoWord } from './contexto'
+import { noillirkForDay } from './noillirk'
 import { perceptleForDay } from './perceptle'
 import { poopleForDay } from './poople'
 import { headcountForDay } from './headcount'
@@ -520,6 +522,27 @@ export const contextoVerifier = verifier(
           stats: {
             n: result.guesses,
             solved: result.solved,
+            sourceDate: sheet.date,
+            puzzleId: String(sheet.editionId),
+          },
+        }
+  },
+)
+
+/** Replays ten Noillirk (Crowdict) prompt answers against the day's archived edition; ready to wire on registration. */
+export const noillirkVerifier = verifier(
+  z.array(z.union([z.string().max(120), z.null()])).length(NOILLIRK_ROUNDS),
+  async (day, answers) => {
+    const sheet = await noillirkForDay(day)
+    const result = replayNoillirk(sheet, answers)
+    return typeof result === 'string'
+      ? result
+      : {
+          score: result.score,
+          stats: {
+            n: NOILLIRK_ROUNDS,
+            max: NOILLIRK_MAX_POINTS,
+            solved: result.rounds.some((r) => r.band !== null),
             sourceDate: sheet.date,
             puzzleId: String(sheet.editionId),
           },

@@ -428,13 +428,24 @@ const crowdictTopAnswer = z.looseObject({
   share: z.number().nonnegative(),
 })
 
+const crowdictBoardAnswer = z.strictObject({
+  aid: z.number().int().nonnegative(),
+  canonical: text,
+  band: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+})
+
 export const crowdictPrompt = z.looseObject({
   id: text,
   text: text,
+  category: text.optional(),
+  difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
   answered: z.number().int().nonnegative().optional(),
   distinct: z.number().int().nonnegative().optional(),
   top: z.array(crowdictTopAnswer).min(1).max(5).optional(),
   once: text.nullable().optional(),
+  board: z.array(crowdictBoardAnswer).min(1).optional(),
+  crowd: z.array(z.tuple([z.number().int().nonnegative(), z.number().nonnegative()])).optional(),
+  others: z.number().nonnegative().optional(),
 })
 
 export const crowdictEdition = z.looseObject({
