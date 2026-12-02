@@ -56,12 +56,16 @@ export function contextoTipDistance(
   randomValue = Math.random(),
 ): number {
   if (mode === 'hard') {
+    // Picks a random unused rank from 1 to 299, never the answer, then the next unused rank once those run out.
     const used = new Set(distances)
-    let pick = Math.floor(randomValue * 299 - 1) + 1
-    while (used.has(pick)) {
-      pick = (pick % 298) + 1
+    const start = Math.min(299, Math.max(1, Math.floor(randomValue * 299 - 1) + 1))
+    for (let i = 0; i < 299; i++) {
+      const pick = ((start - 1 + i) % 299) + 1
+      if (!used.has(pick)) return pick
     }
-    return pick
+    let next = 300
+    while (used.has(next)) next += 1
+    return next
   }
   if (mode === 'easy') {
     const best = distances.length > 0 ? Math.min(...distances, 299) : 299

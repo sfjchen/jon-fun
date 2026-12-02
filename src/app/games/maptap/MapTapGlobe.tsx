@@ -82,15 +82,7 @@ function projectOrtho(
 }
 
 /** Inverse-projects a canvas (x, y) point back to geographic (lat, lon) on the orthographic sphere. */
-function invertOrtho(
-  x: number,
-  y: number,
-  lat0: number,
-  lon0: number,
-  cx: number,
-  cy: number,
-  r: number,
-): Pin | null {
+function invertOrtho(x: number, y: number, lat0: number, lon0: number, cx: number, cy: number, r: number): Pin | null {
   const dx = (x - cx) / r
   const dy = (cy - y) / r
   const rho = Math.hypot(dx, dy)
@@ -167,6 +159,7 @@ export default function MapTapGlobe({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const sphereBufRef = useRef<HTMLCanvasElement | null>(null)
+  const sphereImgRef = useRef<ImageData | null>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
   const [world, setWorld] = useState<Basemap | null>(null)
   const [texture, setTexture] = useState<ImageData | null>(null)
@@ -241,8 +234,8 @@ export default function MapTapGlobe({
     // Subtle starry space field
     ctx.fillStyle = '#ffffff'
     for (let i = 0; i < 110; i++) {
-      const sx = ((i * 197 + 31) % 997) / 997 * w
-      const sy = ((i * 313 + 73) % 991) / 991 * h
+      const sx = (((i * 197 + 31) % 997) / 997) * w
+      const sy = (((i * 313 + 73) % 991) / 991) * h
       const alpha = 0.15 + ((i * 53) % 10) * 0.055
       const sz = i % 11 === 0 ? 2 : 1.2
       ctx.globalAlpha = alpha
@@ -280,7 +273,9 @@ export default function MapTapGlobe({
       }
       const bctx = buf.getContext('2d')
       if (bctx) {
-        const out = bctx.createImageData(bufSize, bufSize)
+        // Reuses 1 pixel buffer per size, since a drag redraws the globe on every move.
+        if (sphereImgRef.current?.width !== bufSize) sphereImgRef.current = bctx.createImageData(bufSize, bufSize)
+        const out = sphereImgRef.current
         const dst = out.data
         const src = texture.data
         const tw = texture.width
@@ -369,12 +364,13 @@ export default function MapTapGlobe({
       const lam1 = pin.lon * DEG
       const phi2 = target.lat * DEG
       const lam2 = target.lon * DEG
-      const d = 2 * Math.asin(
-        Math.sqrt(
-          Math.sin((phi2 - phi1) / 2) ** 2 +
-            Math.cos(phi1) * Math.cos(phi2) * Math.sin((lam2 - lam1) / 2) ** 2,
-        ),
-      )
+      const d =
+        2 *
+        Math.asin(
+          Math.sqrt(
+            Math.sin((phi2 - phi1) / 2) ** 2 + Math.cos(phi1) * Math.cos(phi2) * Math.sin((lam2 - lam1) / 2) ** 2,
+          ),
+        )
       if (d > 1e-4) {
         ctx.save()
         ctx.strokeStyle = '#ffb86c'
@@ -434,61 +430,61 @@ export default function MapTapGlobe({
         aria-label="Interactive 3D globe. Drag to rotate, scroll to zoom, click to place a pin."
         className="block h-full w-full cursor-crosshair touch-none select-none"
         onPointerDown={(e) => {
-            dragRef.current = {
-              id: e.pointerId,
-              startX: e.clientX,
-              startY: e.clientY,
-              lastX: e.clientX,
-              lastY: e.clientY,
-              moved: false,
-            }
-            e.currentTarget.setPointerCapture(e.pointerId)
-          }}
-          onPointerMove={(e) => {
-            const d = dragRef.current
-            if (!d || d.id !== e.pointerId) return
-            const dx = e.clientX - d.lastX
-            const dy = e.clientY - d.lastY
-            if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) > 5) d.moved = true
-            d.lastX = e.clientX
-            d.lastY = e.clientY
-            if (!d.moved) return
-            setPannedTarget(target)
-            const sens = 0.35 / activeZoom
-            setView((v) => {
-              const baseLat = target && pannedTarget !== target ? target.lat : v.lat
-              const baseLon = target && pannedTarget !== target ? target.lon : v.lon
-              const baseZoom = target && pannedTarget !== target ? Math.max(v.zoom, 1.8) : v.zoom
-              let lon = baseLon - dx * sens
-              while (lon > 180) lon -= 360
-              while (lon < -180) lon += 360
-              return { lat: Math.max(-85, Math.min(85, baseLat + dy * sens)), lon, zoom: baseZoom }
-            })
-          }}
-          onPointerUp={(e) => {
-            const d = dragRef.current
-            dragRef.current = null
-            if (!d || d.id !== e.pointerId || d.moved || target) return
-            const rect = e.currentTarget.getBoundingClientRect()
-            const x = e.clientX - rect.left
-            const y = e.clientY - rect.top
-            const r = Math.min(rect.width, rect.height) * 0.44 * activeZoom
-            const hit = invertOrtho(x, y, activeLat, activeLon, rect.width / 2, rect.height / 2, r)
-            if (hit) onChange(hit)
-          }}
-          onWheel={(e) => {
-            e.preventDefault()
-            setPannedTarget(target)
-            const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15
-            const clampZoom = (z: number) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z))
-            setView({ lat: activeLat, lon: activeLon, zoom: clampZoom(activeZoom * factor) })
-          }}
-        />
-        {failed && (
-          <p className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-sm text-[#99f8fb]">
-            Globe unavailable.
-          </p>
-        )}
-      </div>
+          dragRef.current = {
+            id: e.pointerId,
+            startX: e.clientX,
+            startY: e.clientY,
+            lastX: e.clientX,
+            lastY: e.clientY,
+            moved: false,
+          }
+          e.currentTarget.setPointerCapture(e.pointerId)
+        }}
+        onPointerMove={(e) => {
+          const d = dragRef.current
+          if (!d || d.id !== e.pointerId) return
+          const dx = e.clientX - d.lastX
+          const dy = e.clientY - d.lastY
+          if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) > 5) d.moved = true
+          d.lastX = e.clientX
+          d.lastY = e.clientY
+          if (!d.moved) return
+          setPannedTarget(target)
+          const sens = 0.35 / activeZoom
+          setView((v) => {
+            const baseLat = target && pannedTarget !== target ? target.lat : v.lat
+            const baseLon = target && pannedTarget !== target ? target.lon : v.lon
+            const baseZoom = target && pannedTarget !== target ? Math.max(v.zoom, 1.8) : v.zoom
+            let lon = baseLon - dx * sens
+            while (lon > 180) lon -= 360
+            while (lon < -180) lon += 360
+            return { lat: Math.max(-85, Math.min(85, baseLat + dy * sens)), lon, zoom: baseZoom }
+          })
+        }}
+        onPointerUp={(e) => {
+          const d = dragRef.current
+          dragRef.current = null
+          if (!d || d.id !== e.pointerId || d.moved || target) return
+          const rect = e.currentTarget.getBoundingClientRect()
+          const x = e.clientX - rect.left
+          const y = e.clientY - rect.top
+          const r = Math.min(rect.width, rect.height) * 0.44 * activeZoom
+          const hit = invertOrtho(x, y, activeLat, activeLon, rect.width / 2, rect.height / 2, r)
+          if (hit) onChange(hit)
+        }}
+        onWheel={(e) => {
+          e.preventDefault()
+          setPannedTarget(target)
+          const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15
+          const clampZoom = (z: number) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z))
+          setView({ lat: activeLat, lon: activeLon, zoom: clampZoom(activeZoom * factor) })
+        }}
+      />
+      {failed && (
+        <p className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-sm text-[#99f8fb]">
+          Globe unavailable.
+        </p>
+      )}
+    </div>
   )
 }

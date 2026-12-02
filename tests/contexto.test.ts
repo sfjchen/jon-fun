@@ -40,6 +40,8 @@ test('Contexto tip selection follows half, next and random rules', () => {
   assert.equal(contextoTipDistance([50], 'easy'), 49)
   assert.equal(contextoTipDistance([1, 2], 'easy'), 3)
   assert.equal(contextoTipDistance([10], 'hard', 0.5), 149)
+  assert.equal(contextoTipDistance([], 'hard', 0), 1)
+  assert.equal(contextoTipDistance(Array.from({ length: 300 }, (_, i) => i), 'hard', 0.4), 300)
 })
 
 test('Contexto replays solved/gaveUp runs, rejects invalid moves and formats share text', () => {
