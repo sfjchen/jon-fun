@@ -4564,6 +4564,8 @@
   "fermi": {
    "scripts": [
     "/_app/immutable/chunks/B0heyRYi.js",
+    "/_app/immutable/chunks/B77r2Q0U.js",
+    "/_app/immutable/chunks/B7btLRUp.js",
     "/_app/immutable/chunks/BClJPQC2.js",
     "/_app/immutable/chunks/BUAXJ9tU.js",
     "/_app/immutable/chunks/BX07syQ0.js",
@@ -4581,22 +4583,20 @@
     "/_app/immutable/chunks/ChPa_kjy.js",
     "/_app/immutable/chunks/CpZPuGiW.js",
     "/_app/immutable/chunks/CvtPYv_c.js",
-    "/_app/immutable/chunks/D183YFV6.js",
     "/_app/immutable/chunks/DJuBJC_w.js",
     "/_app/immutable/chunks/DPcrjAeG.js",
-    "/_app/immutable/chunks/DQyiJ5lp.js",
-    "/_app/immutable/chunks/DVtCtTpQ.js",
+    "/_app/immutable/chunks/DV8RGRD8.js",
     "/_app/immutable/chunks/DnSGHiL6.js",
     "/_app/immutable/chunks/DrDIdq0f.js",
     "/_app/immutable/chunks/DtMbBuxp.js",
-    "/_app/immutable/chunks/LeBpPj4q.js",
     "/_app/immutable/chunks/MZ0SahYK.js",
     "/_app/immutable/chunks/OA8UcISh.js",
+    "/_app/immutable/chunks/Ri8Xv6_j.js",
     "/_app/immutable/chunks/zklENCz8.js",
-    "/_app/immutable/entry/app.BjAgwkRK.js",
-    "/_app/immutable/entry/start.DiDsosn3.js",
-    "/_app/immutable/nodes/0.Bh0tk4La.js",
-    "/_app/immutable/nodes/2.Davs1Xil.js"
+    "/_app/immutable/entry/app.D6S3wAEN.js",
+    "/_app/immutable/entry/start.CvHVrJ--.js",
+    "/_app/immutable/nodes/0.DAXs5ks_.js",
+    "/_app/immutable/nodes/2.ykBrbRwH.js"
    ],
    "stylesheets": [
     "/_app/immutable/assets/0.BTOEr8BT.css",
@@ -5323,11 +5323,14 @@
    },
    "scriptTokens": {
     "/_app/immutable/chunks/B0heyRYi.js": [],
+    "/_app/immutable/chunks/B77r2Q0U.js": [],
+    "/_app/immutable/chunks/B7btLRUp.js": [
+     "close",
+     "streak"
+    ],
     "/_app/immutable/chunks/BClJPQC2.js": [],
     "/_app/immutable/chunks/BUAXJ9tU.js": [],
-    "/_app/immutable/chunks/BX07syQ0.js": [],
-    "/_app/immutable/chunks/BYe_PuxN.js": [],
-    "/_app/immutable/chunks/Ba0b0c0V.js": []
+    "/_app/immutable/chunks/BX07syQ0.js": []
    },
    "dataShape": [
     "editionId:number",
@@ -7187,14 +7190,14 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-CAFWE4z-.js",
-    "/assets/skins-DbnP9pBK.js"
+    "/assets/index-mr_nwCNG.js",
+    "/assets/skins-Dyt_LUyX.js"
    ],
    "stylesheets": [
-    "/assets/index-Bz1iTvCA.css"
+    "/assets/index-BsIjX6DN.css"
    ],
    "cssRules": {
-    "/assets/index-Bz1iTvCA.css": [
+    "/assets/index-BsIjX6DN.css": [
      "#root:has(>.backdrop)>.backdrop",
      "#root:has(>.unl-flow)>.backdrop",
      "*",
@@ -8805,12 +8808,15 @@
      "@media (width>=700px) and (width<=899px) and (height>=760px) and (height<=879px)",
      "@media (width>=900px)",
      "@property --st",
+     "[data-cat=animals]",
      "[data-cat=famous-people]",
      "[data-cat=films]",
      "[data-cat=geography]",
      "[data-cat=history]",
      "[data-cat=music]",
      "[data-cat=sport]",
+     "[data-cat=tv-shows]",
+     "[data-cat=video-games]",
      "[data-cat]",
      "a",
      "a,a:hover",
@@ -8930,7 +8936,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-CAFWE4z-.js": [
+    "/assets/index-mr_nwCNG.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
@@ -8962,7 +8968,7 @@
      "miss",
      "streak"
     ],
-    "/assets/skins-DbnP9pBK.js": [
+    "/assets/skins-Dyt_LUyX.js": [
      "/api/broadcast",
      "/api/visits",
      "BASE_URL",
