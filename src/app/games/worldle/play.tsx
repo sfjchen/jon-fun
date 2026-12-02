@@ -342,7 +342,9 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
             <circle cx="12" cy="12" r="10" fill="#60a5fa" stroke="#0f172a" strokeWidth="1.5" />
             <path d="M7 8c2-2 5-1 6 1s3 1 4 3c1 2-1 5-3 6-2 1-4 0-5-2s-4-2-4-4 1-3 2-4Z" fill="#22c55e" />
           </svg>
-          <span>RLDLE</span>
+          <span>R</span>
+          <span className="text-[#16a34a]">L</span>
+          <span>DLE</span>
         </p>
         <div className="flex w-16 items-center justify-end gap-1">
           <button
@@ -436,7 +438,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
                   aria-controls="worldle-suggestions"
                   aria-expanded={menuOpen && suggestions.length > 0}
                   autoComplete="off"
-                  className="min-h-11 w-full rounded-full border-2 border-[#84cc16] bg-white py-2 pr-10 pl-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#65a30d] focus:outline-none"
+                  className="min-h-11 w-full rounded-[10px] border-2 border-[#84cc16] bg-white py-2 pr-10 pl-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#65a30d] focus:outline-none dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400"
                 />
                 <button
                   type="button"
@@ -583,8 +585,8 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
                 key={i}
                 className={`flex min-h-8 items-center justify-center rounded-md px-3 text-xs font-bold tracking-wider uppercase ${
                   isCurrent
-                    ? 'bg-slate-200 text-slate-700'
-                    : 'border border-dashed border-slate-300 bg-slate-50 text-transparent'
+                    ? 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
+                    : 'border border-dashed border-slate-300 bg-slate-50 text-transparent dark:border-slate-700 dark:bg-slate-800/50'
                 }`}
               >
                 {isCurrent ? `GUESS ${i + 1} / ${WORLDLE_MAX_GUESSES}` : `${i + 1}.`}

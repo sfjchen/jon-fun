@@ -750,7 +750,7 @@ function EventStage({
         />
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-3">
           {phase === 'ready' && (
-            <div className="pointer-events-auto flex max-w-md flex-col items-center gap-3 bg-[#0c1014]/92 px-4 py-5 text-center sm:gap-4 sm:py-6">
+            <div className="pointer-events-auto flex max-w-md flex-col items-center gap-3 bg-[#0c1014] px-4 py-5 text-center sm:gap-4 sm:py-6">
               <div className="font-mono text-xs tracking-[0.35em] text-[rgba(230,237,243,0.55)]">
                 EVENT {eventIndex + 1} OF {totalEvents}
               </div>
@@ -883,37 +883,22 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
   const share = finalReplay ? perceptleShareText(puzzle, finalReplay.scores) : ''
 
   return (
-    <section className="mx-auto w-full max-w-2xl space-y-3" data-testid="perceptle-play">
-      <div className={`${card} flex items-center justify-between py-2.5 font-mono font-semibold`}>
-        <div className="flex items-center gap-1.5">
-          {puzzle.events.map((id, i) => {
-            const done = i < scores.length && !(pendingReveal !== null && i === activeIndex)
-            const current = playing && i === activeIndex
-            return (
-              <span
-                key={id}
-                title={PERCEPTLE_META[id].name}
-                className={`inline-flex h-7 w-7 items-center justify-center border text-xs font-bold ${
-                  current
-                    ? 'border-[#2ed9ff] bg-[#2ed9ff] text-[#05242d]'
-                    : done
-                      ? 'border-[rgba(46,217,255,0.4)] bg-[#11161c] text-[#2ed9ff]'
-                      : 'border-[rgba(230,237,243,0.16)] bg-[#11161c] text-[rgba(230,237,243,0.55)]'
-                }`}
-              >
-                {i + 1}
-              </span>
-            )
-          })}
-        </div>
-        <p className="text-xs tracking-[0.15em] text-[rgba(230,237,243,0.55)] uppercase sm:text-sm">
-          #{puzzle.editionId}
-          {puzzle.variant === 'friday' ? ' · 🃏' : ''}
+    <section className="mx-auto w-full max-w-[880px] space-y-3" data-testid="perceptle-play">
+      <div className="relative flex items-center justify-center py-1.5 font-mono">
+        <p className="text-sm font-bold tracking-[0.25em] text-[#e6edf3] uppercase sm:text-base">
+          PERCEPTLE{' '}
+          <span className="font-normal tracking-[0.1em] text-[rgba(230,237,243,0.55)]">
+            #{puzzle.editionId}
+            {puzzle.variant === 'friday' ? ' · 🃏' : ''}
+          </span>
         </p>
-        <div className="flex items-center gap-2">
-          <p className="tabular-nums" data-testid={playing ? undefined : 'perceptle-result'}>
+        <div className="absolute right-0 flex items-center gap-2">
+          <span
+            className="font-mono text-xs text-[rgba(230,237,243,0.55)] tabular-nums"
+            data-testid={playing ? undefined : 'perceptle-result'}
+          >
             {finalReplay ? `${finalReplay.grade} (${finalReplay.total})` : `${scores.length}/${puzzle.events.length}`}
-          </p>
+          </span>
           <button
             type="button"
             onClick={() => setHelpOpen(true)}
@@ -926,48 +911,38 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
       </div>
 
       {playing && activeEvent && (
-        <div className="border border-[rgba(230,237,243,0.16)] bg-[#0c1014] text-[#e6edf3]">
-          <div className="flex items-center justify-between border-b border-[rgba(230,237,243,0.16)] bg-[#11161c] px-4 py-2 font-mono text-xs font-semibold">
-            <span className="text-[#2ed9ff]">
-              {PERCEPTLE_META[activeEvent].emoji} {PERCEPTLE_META[activeEvent].name}
-            </span>
-            <span className="tracking-[0.2em] text-[rgba(230,237,243,0.55)] uppercase">
-              Event {activeIndex + 1} of {puzzle.events.length}
-            </span>
-          </div>
-          <div className="space-y-3 p-3 sm:p-4">
-            <EventStage
-              key={`${activeIndex}-${activeEvent}`}
-              eventId={activeEvent}
-              eventIndex={activeIndex}
-              totalEvents={puzzle.events.length}
-              revealedScore={pendingReveal !== null ? (scores[activeIndex] ?? null) : null}
-              seed={puzzle.seed}
-              variant={puzzle.variant}
-              onComplete={handleEventComplete}
-            />
-            {pendingReveal !== null && (
-              <div className="flex flex-col items-center gap-2.5 border border-[rgba(230,237,243,0.16)] bg-[#11161c] p-3.5">
-                <p className="font-mono text-base font-bold text-[#2ed9ff] tabular-nums">
-                  {PERCEPTLE_META[activeEvent].emoji} {PERCEPTLE_META[activeEvent].name}: {scores[activeIndex]}/100
-                </p>
-                <div className="h-1.5 w-48 overflow-hidden bg-[rgba(230,237,243,0.16)]">
-                  <div
-                    className="h-full bg-[#2ed9ff] transition-[width] duration-300 motion-reduce:transition-none"
-                    style={{ width: `${scores[activeIndex] ?? 0}%` }}
-                  />
-                </div>
-                <button
-                  type="button"
-                  className={button}
-                  data-hotkey="Enter Space"
-                  onClick={() => setPendingReveal(null)}
-                >
-                  {activeIndex + 1 < puzzle.events.length ? 'Next test' : 'See grade'}
-                </button>
+        <div className="space-y-3 text-[#e6edf3]">
+          <EventStage
+            key={`${activeIndex}-${activeEvent}`}
+            eventId={activeEvent}
+            eventIndex={activeIndex}
+            totalEvents={puzzle.events.length}
+            revealedScore={pendingReveal !== null ? (scores[activeIndex] ?? null) : null}
+            seed={puzzle.seed}
+            variant={puzzle.variant}
+            onComplete={handleEventComplete}
+          />
+          {pendingReveal !== null && (
+            <div className="flex flex-col items-center gap-2.5 border border-[rgba(230,237,243,0.16)] bg-[#11161c] p-3.5">
+              <p className="font-mono text-base font-bold text-[#2ed9ff] tabular-nums">
+                {PERCEPTLE_META[activeEvent].emoji} {PERCEPTLE_META[activeEvent].name}: {scores[activeIndex]}/100
+              </p>
+              <div className="h-1.5 w-48 overflow-hidden bg-[rgba(230,237,243,0.16)]">
+                <div
+                  className="h-full bg-[#2ed9ff] transition-[width] duration-300 motion-reduce:transition-none"
+                  style={{ width: `${scores[activeIndex] ?? 0}%` }}
+                />
               </div>
-            )}
-          </div>
+              <button
+                type="button"
+                className={button}
+                data-hotkey="Enter Space"
+                onClick={() => setPendingReveal(null)}
+              >
+                {activeIndex + 1 < puzzle.events.length ? 'Next test' : 'See grade'}
+              </button>
+            </div>
+          )}
         </div>
       )}
 

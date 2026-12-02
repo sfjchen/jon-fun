@@ -1022,6 +1022,7 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
               <button type="button" className="hc-link-btn" onClick={() => setHelpOpen(true)}>
                 How to play
               </button>
+              <span aria-hidden="true">·</span>
               <Link href="/games/headcount/archive" className="hc-link-btn">
                 Archive
               </Link>
@@ -1178,6 +1179,7 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
               <button type="button" className="hc-link-btn" onClick={() => setHelpOpen(true)}>
                 How to play
               </button>
+              <span aria-hidden="true">·</span>
               <Link href="/games/headcount/archive" className="hc-link-btn">
                 Archive
               </Link>

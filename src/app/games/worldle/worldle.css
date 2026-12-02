@@ -32,7 +32,7 @@
 
 .worldle-btn {
   min-height: 42px;
-  border-radius: 999px;
+  border-radius: 10px;
   background: #cbd5e1;
   color: #334155;
   padding: 0.45rem 1.1rem;
@@ -43,11 +43,6 @@
   justify-content: center;
   gap: 0.4rem;
   transition: background-color 0.14s ease, color 0.14s ease;
-}
-
-.worldle-btn:hover {
-  background: #16a34a;
-  color: #fff;
 }
 
 .worldle-btn--active {
@@ -61,8 +56,22 @@
 
 @media (prefers-color-scheme: dark) {
   .worldle-board {
+    --ink-bg: #1e293b;
+    --ink-paper: #1e293b;
+    --ink-border: #334155;
+    --ink-muted: #94a3b8;
     background: #0f172a;
     color: #f1f5f9;
+  }
+
+  .worldle-btn {
+    background: #334155;
+    color: #cbd5e1;
+  }
+
+  .worldle-btn--active {
+    background: #16a34a;
+    color: #fff;
   }
 
   .worldle-silhouette-box {

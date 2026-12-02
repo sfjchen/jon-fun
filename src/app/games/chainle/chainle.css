@@ -245,11 +245,11 @@
   font-variant-numeric: tabular-nums;
   color: var(--steel);
   pointer-events: none;
-  justify-content: center;
+  justify-content: space-between;
   font-size: 0.6875rem;
   display: flex;
   position: absolute;
-  inset: auto 0.25rem -0.45rem;
+  inset: auto 0.25rem -0.4rem;
 }
 
 /* 3-anchor trio span */
@@ -454,10 +454,8 @@
   transition: background-color 0.16s, opacity 0.16s, transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@media (hover: hover) {
-  .chainle-btn:hover:not(:disabled) {
-    transform: scale(1.03);
-  }
+.chainle-btn:not(:disabled) {
+  animation: chainle-btn-float 3.6s ease-in-out infinite;
 }
 
 .chainle-btn:active:not(:disabled) {
@@ -763,6 +761,7 @@
 
 .chainle-reveal__actions {
   margin-top: 1.5rem;
+  animation: chainle-fade-up 0.28s ease-out 0.6s both;
 }
 
 .chainle-round__choose {
@@ -988,6 +987,16 @@
   }
 }
 
+@keyframes chainle-btn-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(0.35deg);
+  }
+}
+
 @keyframes chainle-shake {
   0%,
   100% {
@@ -1066,7 +1075,20 @@
     width: 6rem;
   }
 
-  .chainle-gap {
+  .chainle-home .chainle-gap {
+    min-height: 9rem;
+  }
+
+  .chainle-round {
+    flex: 1;
+  }
+
+  .chainle-round .chainle-span {
+    flex: 1;
+    grid-template-rows: auto minmax(7rem, 1fr) auto;
+  }
+
+  .chainle-round .chainle-gap {
     min-height: 7rem;
   }
 
@@ -1100,8 +1122,23 @@
     padding-inline: 0.3rem;
   }
 
-  .chainle-ask {
+  .chainle-round .chainle-ask {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     margin-top: 0.75rem;
+  }
+
+  .chainle-round .chainle-ask--guessing {
+    min-height: clamp(4.75rem, 100svh - 25.5rem, 12.75rem);
+  }
+
+  .chainle-round--hint:not(.chainle-round--plate) .chainle-ask--guessing {
+    min-height: clamp(4.75rem, 100svh - 32.5rem, 12.75rem);
+  }
+
+  .chainle-round .chainle-note {
+    margin-top: 0.5rem;
   }
 
   .chainle-ask__prompt {
@@ -1109,6 +1146,7 @@
   }
 
   .chainle-round--plate .chainle-ask {
+    justify-content: flex-start;
     margin-top: 1rem;
   }
 
@@ -1131,14 +1169,89 @@
   }
 }
 
+@media (height <= 34rem) and (width >= 40.01rem) {
+  .chainle-board {
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .chainle-rail {
+    margin-bottom: 1rem;
+  }
+
+  .chainle-round__format {
+    margin: 0 0 0.75rem;
+  }
+
+  .chainle-hint {
+    margin: -0.25rem auto 0.75rem;
+    padding-block: 0.45rem;
+  }
+
+  .chainle-plate {
+    min-height: 4rem;
+    padding-block: 0.6rem;
+  }
+
+  .chainle-span--hero .chainle-plate {
+    min-height: 4.5rem;
+  }
+
+  .chainle-span--hero {
+    margin: 2rem 0 1.5rem;
+  }
+
+  .chainle-gap {
+    min-height: 4rem;
+  }
+
+  .chainle-trio-span {
+    height: 13rem;
+  }
+
+  .chainle-ask {
+    min-height: 0;
+    margin-top: 1rem;
+  }
+
+  .chainle-ask__prompt {
+    margin-bottom: 0.6rem;
+  }
+
+  .chainle-reveal__aside {
+    margin-top: 0.2rem;
+  }
+
+  .chainle-reveal__actions {
+    margin-top: 0.9rem;
+  }
+
+  .chainle-home__actions,
+  .chainle-final__actions {
+    margin-top: 1.25rem;
+  }
+
+  .chainle-final__verdict {
+    margin: 0.5rem 0 1.25rem;
+  }
+}
+
+@media (width <= 40rem) and (height <= 40rem) {
+  .chainle-trio-span {
+    height: 14rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .chainle-plate--left,
   .chainle-plate--right,
   .chainle-plate--latch-left,
   .chainle-plate--latch-right,
   .chainle-reveal,
+  .chainle-reveal__actions,
   .chainle-tally__row,
   .chainle-shake,
+  .chainle-btn:not(:disabled),
   .chainle-btn--secondary {
     animation: none;
   }

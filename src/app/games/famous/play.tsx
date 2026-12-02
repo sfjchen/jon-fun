@@ -59,13 +59,14 @@ function topicHash(name: string): number {
  */
 function TopicPhoto({ topic, side }: { topic: FamousTopic; side: 'left' | 'right' }) {
   const [failed, setFailed] = useState(false)
+  const contain = /\.png(?:$|\?)/i.test(topic.image.src ?? '')
   const h = topicHash(topic.name)
   const [c1, c2, c3] = TOPIC_PALETTES[h % TOPIC_PALETTES.length]!
   const gradId = `famous-art-${h}`
   const peakX = 48 + (h % 64)
   return (
     <div
-      className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-[var(--ink-bg)] sm:h-20 sm:w-20"
+      className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 sm:h-20 sm:w-20 ${contain ? 'bg-[#f1f3f4] p-1' : 'bg-[var(--ink-bg)]'}`}
       style={{ borderColor: side === 'left' ? 'var(--pen-a)' : 'var(--pen-b)' }}
     >
       {!failed && topic.image.src ? (
@@ -77,7 +78,7 @@ function TopicPhoto({ topic, side }: { topic: FamousTopic; side: 'left' | 'right
           loading="eager"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
-          className="h-full w-full object-cover"
+          className={`h-full w-full ${contain ? 'object-contain' : 'object-cover'}`}
         />
       ) : (
         <svg viewBox="0 0 160 120" className="h-full w-full" role="img" aria-label={topic.name}>
@@ -332,7 +333,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
               ?
             </button>
           </div>
-          <h2 className="famous-hero-title">
+          <h2 className="famous-hero-title mb-2">
             Who&apos;s <span className="text-[var(--pen-a)]">more</span> famous
             <span className="text-[var(--pen-b)]">?</span>
           </h2>
@@ -368,7 +369,16 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
               <div className="w-[38px]" />
             )}
             <div className="famous-pill">
-              <span className="font-bold tabular-nums">{playing ? `${activeIndex + 1}/${FAMOUS_ROUNDS}` : 'Done'}</span>
+              <span className="tabular-nums">
+                {playing ? (
+                  <>
+                    <span className="font-bold">{activeIndex + 1}</span>
+                    <span className="text-[var(--ink-soft)]">/{FAMOUS_ROUNDS}</span>
+                  </>
+                ) : (
+                  <span className="font-bold">Done</span>
+                )}
+              </span>
               <div className="flex items-center gap-1" aria-hidden="true">
                 {Array.from({ length: FAMOUS_ROUNDS }, (_, i) => {
                   const pick = moves[i]
@@ -400,7 +410,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
 
           {playing && left && right && (
             <div className="space-y-4 pt-1">
-              <p className="text-center text-xs font-semibold tracking-wider text-[var(--ink-soft)] uppercase">
+              <p className="text-center text-xs font-semibold tracking-wide text-[var(--ink-soft)]">
                 whosmorefamous.com · Sheet #{puzzle.editionId}
               </p>
               <h2 className="text-center text-2xl leading-tight font-extrabold sm:text-[28px]">
@@ -565,20 +575,22 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
         {notice}
       </p>
 
-      <footer className="famous-footer">
-        <h2>More categories</h2>
-        <ul className="flex flex-wrap gap-2">
-          {CATEGORIES.map(([label, slug]) => (
-            <li key={slug}>
-              <a className="famous-pill" href={`https://whosmorefamous.com/play/${slug}`}>
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <h2>How to play</h2>
-        <p>In each of 5 rounds, pick the topic you think people searched for more worldwide over the past 5 years.</p>
-      </footer>
+      {(onHome || !playing) && (
+        <footer className="famous-footer">
+          <h2>More categories</h2>
+          <ul className="flex flex-wrap gap-2">
+            {CATEGORIES.map(([label, slug]) => (
+              <li key={slug}>
+                <a className="famous-pill" href={`https://whosmorefamous.com/play/${slug}`}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <h2>How to play</h2>
+          <p>In each of 5 rounds, pick the topic you think people searched for more worldwide over the past 5 years.</p>
+        </footer>
+      )}
 
       {helpOpen && (
         <div

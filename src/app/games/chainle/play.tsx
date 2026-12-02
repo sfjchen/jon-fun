@@ -21,7 +21,25 @@ type MountSpec = { x: number; y: number; offsetY?: number }
 
 const STEEL: LinkPalette = { light: '#f4f7f8', mid: '#aeb9be', dark: '#67767c', edge: '#3d4a50' }
 const BRASS: LinkPalette = { light: '#fff4d2', mid: '#e3b452', dark: '#9b6a17', edge: '#5b3d0b' }
-const LINK_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight']
+const LINK_WORDS = [
+  'Zero',
+  'One',
+  'Two',
+  'Three',
+  'Four',
+  'Five',
+  'Six',
+  'Seven',
+  'Eight',
+  'Nine',
+  'Ten',
+  'Eleven',
+  'Twelve',
+  'Thirteen',
+  'Fourteen',
+  'Fifteen',
+  'Sixteen',
+]
 
 const FORMAT_INFO = [
   {
@@ -1243,7 +1261,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   const format = FORMAT_INFO.find((f) => f.count === round.anchors.length) ?? FORMAT_INFO[0]
   const isOne = round.anchors.length === 1
   const isTrio = round.anchors.length === 3
-  const showHint = !isRevealed && !puzzle.pairs.slice(0, activeIdx).some((p) => p.anchors.length === round.anchors.length)
+  const showHint = !puzzle.pairs.slice(0, activeIdx).some((p) => p.anchors.length === round.anchors.length)
   const inputProps: Omit<InputHTMLAttributes<HTMLInputElement>, 'value'> & { value: string } = {
     form: 'chainle-ask-form',
     value: guess,
@@ -1262,7 +1280,9 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   }
 
   return (
-    <section className={`chainle-board chainle-round${isOne || isTrio ? ' chainle-round--plate' : ''}`}>
+    <section
+      className={`chainle-board chainle-round${isOne || isTrio ? ' chainle-round--plate' : ''}${showHint ? ' chainle-round--hint' : ''}`}
+    >
       <header className="chainle-rail">
         <p className="chainle-rail__item">
           Today&apos;s game, round <span className="chainle-rail__value">{activeIdx + 1}</span> of 5
