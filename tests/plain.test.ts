@@ -20,6 +20,7 @@ import synthetic from './fixtures/publisher/plain-synthetic.json'
 import real1120 from './fixtures/publisher/plain-2026-11-20.json'
 import real1019 from './fixtures/publisher/plain-2026-10-19.json'
 import real1113 from './fixtures/publisher/plain-2026-11-13.json'
+import real1201 from './fixtures/publisher/plain-2026-12-01.json'
 
 const puzzle = plainEdition.parse(synthetic.payload)
 
@@ -386,4 +387,20 @@ test('Plain scores a real percent round on the linear scale and keeps duration r
   assert.match(String(replayPlain(sheet, moves.with(1, 0.5))), /Invalid Plain percent/)
   assert.match(String(replayPlain(sheet, moves.with(1, 101))), /Invalid Plain percent/)
   assert.equal(typeof replayPlain(sheet, moves), 'object')
+})
+
+test('Plain replays a live-captured same-day sheet (#45, 2026-12-01) through the verifier', async (t) => {
+  validatePublisherEdition('plain', real1201.sourceDate, real1201)
+  t.mock.method(globalThis, 'fetch', async () => Response.json(real1201))
+  const parsed = plainVerifier.moves.parse([1914, 6, '16.5%', 300, 15, '4.2%', 'Holy See'])
+  assert.deepEqual(await plainVerifier.check(real1201.sourceDate, parsed as never, {}), {
+    score: PLAIN_MAX_POINTS,
+    stats: {
+      n: 7,
+      max: PLAIN_MAX_POINTS,
+      solved: true,
+      sourceDate: real1201.sourceDate,
+      puzzleId: String(real1201.editionId),
+    },
+  })
 })

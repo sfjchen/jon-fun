@@ -422,6 +422,43 @@ function validateKabloom(value: unknown) {
     throw new Error('Kabloom has duplicate or undeclared answer IDs')
 }
 
+const crowdictTopAnswer = z.looseObject({
+  name: text,
+  count: z.number().int().nonnegative(),
+  share: z.number().nonnegative(),
+})
+
+export const crowdictPrompt = z.looseObject({
+  id: text,
+  text: text,
+  answered: z.number().int().nonnegative().optional(),
+  distinct: z.number().int().nonnegative().optional(),
+  top: z.array(crowdictTopAnswer).min(1).max(5).optional(),
+  once: text.nullable().optional(),
+})
+
+export const crowdictEdition = z.looseObject({
+  players: z.number().int().nonnegative().optional(),
+  prompts: z
+    .array(crowdictPrompt)
+    .length(10)
+    .refine((prompts) => new Set(prompts.map((p) => p.id)).size === 10, {
+      message: 'Crowdict prompts must have 10 distinct IDs',
+    }),
+})
+export type CrowdictPrompt = z.infer<typeof crowdictPrompt>
+export type CrowdictEdition = z.infer<typeof crowdictEdition>
+
+export const contextoEdition = z.looseObject({
+  words: z
+    .array(text)
+    .length(500)
+    .refine((words) => new Set(words).size === 500, {
+      message: 'Contexto edition must have 500 distinct words',
+    }),
+})
+export type ContextoEdition = z.infer<typeof contextoEdition>
+
 /** Retains the exact supplied payload and checks its embedded date where the source exposes one. */
 export function validatePublisherEdition(game: PublisherGame, sourceDate: string, value: unknown): PublisherEdition {
   const result = edition.parse(value)
@@ -429,6 +466,8 @@ export function validatePublisherEdition(game: PublisherGame, sourceDate: string
     throw new Error('Publisher returned a different edition')
   const { payload } = result
   if (game === 'kabloom') validateKabloom(payload)
+  if (game === 'contexto') contextoEdition.parse(payload)
+  if (game === 'crowdict') crowdictEdition.parse(payload)
   if (game === 'famous') famousEdition.parse(payload)
   if (game === 'fermi') fermiEdition.parse(payload)
   if (game === 'daily-roll') dailyRollEdition.parse(payload)

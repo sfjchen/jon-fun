@@ -34,6 +34,7 @@ import { replayTravle } from '../travle'
 import { MAPTAP_MAX, MAPTAP_ROUNDS, replayMapTap } from '../maptap'
 import { replayDailyRoll } from '../daily-roll'
 import { PLAIN_MAX_POINTS, PLAIN_ROUNDS, replayPlain } from '../plain'
+import { replayContexto } from '../contexto'
 import { PERCEPTLE_EVENTS, replayPerceptle } from '../perceptle'
 import { replayPoople } from '../poople'
 import { kabloomForDay } from './kabloom'
@@ -44,6 +45,7 @@ import { travleForDay } from './travle'
 import { maptapForDay, maptapWithFloors } from './maptap'
 import { dailyRollForDay } from './daily-roll'
 import { plainForDay } from './plain'
+import { contextoForDay, lookupContextoWord } from './contexto'
 import { perceptleForDay } from './perceptle'
 import { poopleForDay } from './poople'
 import { headcountForDay } from './headcount'
@@ -486,6 +488,38 @@ export const plainVerifier = verifier(
             n: PLAIN_ROUNDS,
             max: PLAIN_MAX_POINTS,
             solved: result.dialedCount === PLAIN_ROUNDS,
+            sourceDate: sheet.date,
+            puzzleId: String(sheet.editionId),
+          },
+        }
+  },
+)
+
+/** Replays Contexto guesses against the archived top-500 sheet and per-day cached word ranks. */
+export const contextoVerifier = verifier(
+  z.object({
+    guesses: z
+      .array(z.object({ word: z.string().min(1).max(60), hint: z.boolean().optional() }))
+      .min(1)
+      .max(500),
+    gaveUp: z.boolean().optional(),
+  }),
+  async (day, moves) => {
+    const sheet = await contextoForDay(day)
+    const resolved = await Promise.all(
+      moves.guesses.map(async (g) => {
+        const hit = await lookupContextoWord(day, g.word)
+        return { word: hit.lemma, distance: hit.distance, ...(g.hint ? { hint: true } : {}) }
+      }),
+    )
+    const result = replayContexto(resolved, { gaveUp: Boolean(moves.gaveUp) })
+    return typeof result === 'string'
+      ? result
+      : {
+          score: result.score,
+          stats: {
+            n: result.guesses,
+            solved: result.solved,
             sourceDate: sheet.date,
             puzzleId: String(sheet.editionId),
           },

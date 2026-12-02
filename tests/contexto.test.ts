@@ -1,0 +1,154 @@
+/** Checks exact-date Contexto loading, ID mapping, word lookup caching, replay and share text. */
+
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {
+  contextoColor,
+  contextoEditionId,
+  contextoRunKey,
+  contextoShareText,
+  contextoTipDistance,
+  normalizeContextoGuess,
+  replayContexto,
+} from '../src/lib/contexto'
+import { contextoForDay, lookupContextoWord } from '../src/lib/daily/contexto'
+import { contextoVerifier } from '../src/lib/daily/verify'
+import { validatePublisherEdition } from '../src/lib/publisher-editions/formats'
+import realEdition from './fixtures/publisher/contexto-2026-12-01.json'
+
+test('Contexto maps dates to English IDs, normalizes guesses and assigns color bands', () => {
+  assert.equal(contextoEditionId('2022-09-18'), 0)
+  assert.equal(contextoEditionId('2026-12-01'), 1535)
+  assert.equal(contextoRunKey('2026-12-01'), 'contexto:v1:2026-12-01:2026-12-01')
+
+  assert.equal(normalizeContextoGuess('  Date  '), 'date')
+  assert.equal(normalizeContextoGuess(''), null)
+  assert.equal(normalizeContextoGuess('two words'), null)
+
+  assert.equal(contextoColor(0), 'green')
+  assert.equal(contextoColor(299), 'green')
+  assert.equal(contextoColor(300), 'yellow')
+  assert.equal(contextoColor(1499), 'yellow')
+  assert.equal(contextoColor(1500), 'red')
+})
+
+test('Contexto tip selection follows half, next and random rules', () => {
+  assert.equal(contextoTipDistance([], 'medium'), 299)
+  assert.equal(contextoTipDistance([100, 400], 'medium'), 50)
+  assert.equal(contextoTipDistance([1, 2], 'medium'), 3)
+  assert.equal(contextoTipDistance([], 'easy'), 298)
+  assert.equal(contextoTipDistance([50], 'easy'), 49)
+  assert.equal(contextoTipDistance([1, 2], 'easy'), 3)
+  assert.equal(contextoTipDistance([10], 'hard', 0.5), 149)
+})
+
+test('Contexto replays solved/gaveUp runs, rejects invalid moves and formats share text', () => {
+  const solved = replayContexto([
+    { word: 'apple', distance: 1651 },
+    { word: 'month', distance: 5, hint: true },
+    { word: 'day', distance: 1 },
+    { word: 'date', distance: 0 },
+  ])
+  assert.deepEqual(solved, {
+    score: 4,
+    guesses: 4,
+    hints: 1,
+    solved: true,
+    rounds: [
+      { word: 'apple', distance: 1651 },
+      { word: 'month', distance: 5, hint: true },
+      { word: 'day', distance: 1 },
+      { word: 'date', distance: 0 },
+    ],
+  })
+
+  const gaveUp = replayContexto([{ word: 'apple', distance: 1651 }], { gaveUp: true })
+  assert.notEqual(typeof gaveUp, 'string')
+  if (typeof gaveUp !== 'string') {
+    assert.equal(gaveUp.score, 0)
+    assert.equal(gaveUp.solved, false)
+  }
+
+  assert.match(String(replayContexto([])), /at least one guess/)
+  assert.match(
+    String(
+      replayContexto([
+        { word: 'day', distance: 1 },
+        { word: 'day', distance: 1 },
+      ]),
+    ),
+    /Duplicate/,
+  )
+  assert.match(
+    String(
+      replayContexto([
+        { word: 'date', distance: 0 },
+        { word: 'day', distance: 1 },
+      ]),
+    ),
+    /after the secret word/,
+  )
+  assert.match(String(replayContexto([{ word: 'day', distance: 1 }])), /neither solved nor given up/)
+
+  assert.equal(
+    contextoShareText(1535, [
+      { word: 'apple', distance: 1651 },
+      { word: 'month', distance: 5, hint: true },
+      { word: 'day', distance: 1 },
+      { word: 'date', distance: 0 },
+    ]),
+    'I played contexto.me #1535 and got it in 4 guesses and 1 hint.\n\n🟩🟩🟩 3\n 0\n🟥 1',
+  )
+})
+
+test('Contexto loader, cached >500 lookup and verifier replay real edition #1535 (2026-12-01)', async (t) => {
+  validatePublisherEdition('contexto', realEdition.sourceDate, realEdition)
+  const incomplete = structuredClone(realEdition)
+  incomplete.payload.words.pop()
+  assert.throws(() => validatePublisherEdition('contexto', realEdition.sourceDate, incomplete))
+
+  let upstreamCalls = 0
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (String(url).includes('publisher-archive/contexto/')) {
+      return String(url).includes(realEdition.sourceDate)
+        ? Response.json(realEdition)
+        : new Response(null, { status: 404 })
+    }
+    if (String(url).includes('api.contexto.me/machado/en/game/1535/apple')) {
+      upstreamCalls += 1
+      return Response.json({ distance: 1651, lemma: 'apple', word: 'apple' })
+    }
+    return new Response(null, { status: 500 })
+  })
+
+  const sheet = await contextoForDay(realEdition.sourceDate)
+  assert.equal(sheet.editionId, 1535)
+  assert.equal(sheet.words[0], 'date')
+
+  // In-sheet lookup uses zero upstream requests.
+  const inSheet = await lookupContextoWord(realEdition.sourceDate, 'day')
+  assert.deepEqual(inSheet, { lemma: 'day', distance: 1, fromSheet: true })
+  assert.equal(upstreamCalls, 0)
+
+  // Past-500 lookup calls upstream once and caches per day.
+  const firstMiss = await lookupContextoWord(realEdition.sourceDate, 'apple')
+  const secondMiss = await lookupContextoWord(realEdition.sourceDate, 'apple')
+  assert.deepEqual(firstMiss, { lemma: 'apple', distance: 1651, fromSheet: false })
+  assert.deepEqual(secondMiss, { lemma: 'apple', distance: 1651, fromSheet: false })
+  assert.equal(upstreamCalls, 1)
+
+  const parsed = contextoVerifier.moves.parse({
+    guesses: [{ word: 'apple' }, { word: 'day' }, { word: 'date' }],
+  })
+  assert.deepEqual(await contextoVerifier.check(realEdition.sourceDate, parsed as never, {}), {
+    score: 3,
+    stats: {
+      n: 3,
+      solved: true,
+      sourceDate: realEdition.sourceDate,
+      puzzleId: '1535',
+    },
+  })
+
+  await assert.rejects(contextoForDay('2000-01-02'), /not released yet/)
+})
