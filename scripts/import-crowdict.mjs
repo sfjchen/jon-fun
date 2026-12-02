@@ -2,11 +2,13 @@
  * Archives Crowdict's ten ordered prompts and boards as a publisher-edition/v1 sheet.
  * Uses /api/results/<date> for past days and 1 scripted pass-only /api/play/sessions run for today.
  */
-import { randomBytes } from 'node:crypto'
-import { access } from 'node:fs/promises'
+import { randomBytes, randomUUID } from 'node:crypto'
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { parse } from 'node-html-parser'
 import { shiftDay, siteDay, validDay } from '../src/lib/daily.ts'
+import { crowdictBoardVersion } from '../src/lib/daily/noillirk.ts'
+import { validatePublisherEdition } from '../src/lib/publisher-editions/formats.ts'
 import { savePublisherEdition } from '../src/lib/publisher-editions/local.ts'
 
 const epoch = '2026-10-15'
@@ -135,31 +137,92 @@ async function fetchArchiveFallback(date, editionId) {
   return { sourceUrl, payload: { prompts } }
 }
 
+const archiveBase = 'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/crowdict/'
+
+function boardRank(edition) {
+  const prompts = edition?.payload?.prompts
+  if (!Array.isArray(prompts) || prompts.length !== 10) return 0
+  if (prompts.every((p) => Array.isArray(p.board) && p.board.length > 0)) return 2
+  if (prompts.some((p) => (Array.isArray(p.board) && p.board.length > 0) || (Array.isArray(p.top) && p.top.length > 0)))
+    return 1
+  return 0
+}
+
+async function readExistingEdition(date) {
+  const localPath = path.resolve(process.cwd(), '.publisher-editions', 'crowdict', `${date}.json`)
+  try {
+    return validatePublisherEdition('crowdict', date, JSON.parse(await readFile(localPath, 'utf8')))
+  } catch (error) {
+    if (error?.code !== 'ENOENT') throw error
+  }
+  const response = await fetch(`${archiveBase}${date}.json`, { signal: AbortSignal.timeout(8000) }).catch(() => null)
+  if (!response?.ok) return null
+  return validatePublisherEdition('crowdict', date, await response.json())
+}
+
+async function writeAtomicJson(destination, data) {
+  await mkdir(path.dirname(destination), { recursive: true, mode: 0o700 })
+  const temporary = path.join(path.dirname(destination), `.${randomUUID()}.tmp`)
+  try {
+    await writeFile(temporary, JSON.stringify(data, null, 2) + '\n', { mode: 0o600, flag: 'wx' })
+    await rename(temporary, destination)
+  } finally {
+    await rm(temporary, { force: true })
+  }
+}
+
 for (let date = first; date <= last; date = shiftDay(date, 1)) {
-  const existing = path.resolve(process.cwd(), '.publisher-editions', 'crowdict', `${date}.json`)
-  const alreadySaved = await access(existing).then(
-    () => true,
-    () => false,
-  )
-  if (alreadySaved) {
+  const editionId = 1 + (Date.parse(date) - Date.parse(epoch)) / 86400000
+  const existing = await readExistingEdition(date)
+  const oldRank = boardRank(existing)
+  if (oldRank === 2) {
     console.log(date, 'already archived')
     continue
   }
-  const editionId = 1 + (Date.parse(date) - Date.parse(epoch)) / 86400000
-  const captured =
-    date < siteDay()
-      ? ((await fetchPastResults(date, editionId)) ??
-        (await fetchSessionBoard(date, editionId).catch(() => null)) ??
-        (await fetchArchiveFallback(date, editionId)))
-      : await fetchSessionBoard(date, editionId)
 
-  await savePublisherEdition('crowdict', date, {
+  let captured = null
+  if (date < siteDay()) {
+    captured =
+      (await fetchSessionBoard(date, editionId).catch(() => null)) ??
+      (oldRank === 0 ? await fetchPastResults(date, editionId) : null) ??
+      (existing ? null : await fetchArchiveFallback(date, editionId))
+  } else {
+    captured = await fetchSessionBoard(date, editionId)
+  }
+
+  if (!captured) {
+    console.log(date, 'no upgrade available')
+    continue
+  }
+
+  const boardVersion = crowdictBoardVersion(captured.payload.prompts)
+  const nextEdition = validatePublisherEdition('crowdict', date, {
     format: 'publisher-edition/v1',
     game: 'crowdict',
     editionId,
     sourceDate: date,
     sourceUrl: captured.sourceUrl,
-    payload: captured.payload,
+    payload: { ...captured.payload, boardVersion },
   })
-  console.log(date, editionId, captured.payload.prompts.length)
+  const newRank = boardRank(nextEdition)
+
+  if (existing) {
+    const oldVersion = crowdictBoardVersion(existing.payload.prompts)
+    if (newRank <= oldRank || boardVersion === oldVersion) {
+      console.log(date, 'no upgrade available')
+      continue
+    }
+    const dir = path.resolve(process.cwd(), '.publisher-editions', 'crowdict')
+    const archivedOld = validatePublisherEdition('crowdict', date, {
+      ...existing,
+      payload: { ...existing.payload, boardVersion: oldVersion },
+    })
+    await writeAtomicJson(path.join(dir, `${date}.${oldVersion}.json`), archivedOld)
+    await writeAtomicJson(path.join(dir, `${date}.json`), nextEdition)
+    console.log(date, editionId, 'upgraded', oldVersion, '->', boardVersion)
+    continue
+  }
+
+  await savePublisherEdition('crowdict', date, nextEdition)
+  console.log(date, editionId, captured.payload.prompts.length, boardVersion)
 }

@@ -2,7 +2,7 @@
 
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { noillirkDailyStats, noillirkForDay, noillirkLeaderboard } from '../src/lib/daily/noillirk'
+import { crowdictBoardVersion, noillirkDailyStats, noillirkForDay, noillirkLeaderboard } from '../src/lib/daily/noillirk'
 import { noillirkVerifier } from '../src/lib/daily/verify'
 import {
   cleanNoillirkText,
@@ -219,4 +219,67 @@ test('Noillirk loader, verifier and live leaderboard/stats handle archived, prom
   await assert.rejects(noillirkForDay('2026-10-14'), /not released yet/)
   assert.throws(() => validatePublisherEdition('crowdict', '2026-11-30', { ...pastFixture, payload: { prompts: [] } }))
   assert.ok(mock.mock.calls.length >= 5)
+})
+
+test('Noillirk board versioning replays 2026-12-01 under its first and its upgraded board', async (t) => {
+  const firstBoard = {
+    ...todayFixture,
+    payload: {
+      prompts: todayPuzzle.prompts.map((p) => ({
+        id: p.id,
+        text: p.text,
+        top: p.board!.slice(0, 5).map((entry, idx) => ({
+          name: entry.canonical,
+          count: 50 - idx * 5,
+          share: 0.2 - idx * 0.03,
+        })),
+      })),
+    },
+  }
+  const firstVersion = crowdictBoardVersion(firstBoard.payload.prompts)
+  const upgradedVersion = crowdictBoardVersion(todayPuzzle.prompts)
+  assert.notEqual(firstVersion, upgradedVersion)
+
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith(`/crowdict/2026-12-01.${firstVersion}.json`)) return Response.json(firstBoard)
+    if (url.endsWith('/crowdict/2026-12-01.json')) return Response.json(todayFixture)
+    return new Response(null, { status: 404 })
+  })
+
+  const current = await noillirkForDay('2026-12-01')
+  assert.equal(current.boardVersion, upgradedVersion)
+
+  // Prompt 3 (weight 2) band-1 answer is outside the top-5 first board (scores 10*2=20) but on the upgraded board (scores 25*2=50).
+  const p3b1 = todayPuzzle.prompts[3]!.board!.find((b) => b.band === 1)!
+  const p0b4 = todayPuzzle.prompts[0]!.board!.find((b) => b.band === 4)!
+  const answers: (string | null)[] = [p0b4.canonical, null, null, p3b1.canonical, ...Array(6).fill(null)]
+
+  const firstRes = await noillirkVerifier.check(
+    '2026-12-01',
+    noillirkVerifier.moves.parse({ answers, boardVersion: firstVersion }) as never,
+    {},
+  )
+  assert.deepEqual(firstRes, {
+    score: 120,
+    stats: { n: 10, max: 2500, solved: true, sourceDate: '2026-12-01', puzzleId: '48' },
+  })
+
+  const upgradedRes = await noillirkVerifier.check(
+    '2026-12-01',
+    noillirkVerifier.moves.parse({ answers, boardVersion: upgradedVersion }) as never,
+    {},
+  )
+  assert.deepEqual(upgradedRes, {
+    score: 150,
+    stats: { n: 10, max: 2500, solved: true, sourceDate: '2026-12-01', puzzleId: '48' },
+  })
+
+  await assert.rejects(
+    noillirkVerifier.check(
+      '2026-12-01',
+      noillirkVerifier.moves.parse({ answers, boardVersion: '000000000000' }) as never,
+      {},
+    ),
+    /not available/,
+  )
 })

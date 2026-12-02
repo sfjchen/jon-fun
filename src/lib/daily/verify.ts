@@ -529,11 +529,24 @@ export const contextoVerifier = verifier(
   },
 )
 
-/** Replays ten Noillirk (Crowdict) prompt answers against the day's archived edition; ready to wire on registration. */
+const noillirkAnswer = z.union([z.string().max(120), z.null()])
+
+/** Replays ten Noillirk (Crowdict) prompt answers against the exact boardVersion the player saw. */
 export const noillirkVerifier = verifier(
-  z.array(z.union([z.string().max(120), z.null()])).length(NOILLIRK_ROUNDS),
-  async (day, answers) => {
-    const sheet = await noillirkForDay(day)
+  z.union([
+    z.array(noillirkAnswer).length(NOILLIRK_ROUNDS),
+    z.object({
+      answers: z.array(noillirkAnswer).length(NOILLIRK_ROUNDS),
+      boardVersion: z
+        .string()
+        .regex(/^[0-9a-f]{8,64}$/)
+        .optional(),
+    }),
+  ]),
+  async (day, moves) => {
+    const answers = Array.isArray(moves) ? moves : moves.answers
+    const boardVersion = Array.isArray(moves) ? undefined : moves.boardVersion
+    const sheet = await noillirkForDay(day, boardVersion)
     const result = replayNoillirk(sheet, answers)
     return typeof result === 'string'
       ? result

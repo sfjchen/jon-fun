@@ -1,8 +1,11 @@
-/** Loads the dated Noillirk (Crowdict) sheet and live leaderboard/stats from Crowdict. */
+/** Loads the dated Noillirk (Crowdict) sheet (and archived board versions) and live leaderboard/stats from Crowdict. */
 
+import { createHash } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 import { z } from 'zod'
 import { validDay } from '@/lib/daily'
-import { crowdictEdition, validatePublisherEdition } from '@/lib/publisher-editions/formats'
+import { crowdictEdition, validatePublisherEdition, type CrowdictPrompt } from '@/lib/publisher-editions/formats'
 import { readPublisherEdition } from '@/lib/publisher-editions/local'
 
 const leaderboardSchema = z.object({
@@ -24,18 +27,51 @@ const dailyStatsSchema = z.object({
 export type CrowdictLeaderboard = z.infer<typeof leaderboardSchema>
 export type CrowdictDailyStats = z.infer<typeof dailyStatsSchema>
 
-/** Returns the requested dated Crowdict sheet, or throws when its snapshot is unavailable. */
-export async function noillirkForDay(day: string) {
+const BOARD_VERSION_RE = /^[0-9a-f]{8,64}$/
+const ARCHIVE_BASE = 'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/crowdict/'
+
+/** Computes a deterministic version hash over each prompt's board, top-5 and once answers. */
+export function crowdictBoardVersion(prompts: readonly CrowdictPrompt[]): string {
+  const key = prompts.map((p) => ({
+    id: p.id,
+    board: p.board ?? null,
+    top: p.top ?? null,
+    once: p.once ?? null,
+  }))
+  return createHash('sha256').update(JSON.stringify(key)).digest('hex').slice(0, 12)
+}
+
+/** Reads a specific archived board version from local .publisher-editions or GitHub publisher-archive. */
+async function readVersionedEdition(day: string, version: string) {
+  const localPath = path.resolve(process.cwd(), '.publisher-editions', 'crowdict', `${day}.${version}.json`)
+  try {
+    const raw = JSON.parse(await readFile(localPath, 'utf8'))
+    return validatePublisherEdition('crowdict', day, raw)
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+  }
+  const url = `${ARCHIVE_BASE}${day}.${version}.json`
+  const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+  if (response.status === 404) throw new Error(`Noillirk board version ${version} for ${day} is not available`)
+  if (!response.ok) throw new Error('Could not load Noillirk board version')
+  return validatePublisherEdition('crowdict', day, await response.json())
+}
+
+/** Returns the requested dated Crowdict sheet (or a specific boardVersion), or throws when unavailable. */
+export async function noillirkForDay(day: string, requestedVersion?: string) {
   if (!validDay(day)) throw new Error('Invalid Noillirk date')
+  if (requestedVersion !== undefined && !BOARD_VERSION_RE.test(requestedVersion)) {
+    throw new Error('Invalid Noillirk board version')
+  }
   const edition = await readPublisherEdition('crowdict', day).catch(async (error: NodeJS.ErrnoException) => {
     if (error.code !== 'ENOENT') throw error
-    const url = 'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/crowdict/' + day + '.json'
+    const url = `${ARCHIVE_BASE}${day}.json`
     const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) })
     if (response.status === 404) throw new Error('Noillirk edition for this date is not released yet')
     if (!response.ok) throw new Error('Could not load Noillirk edition')
     return validatePublisherEdition('crowdict', day, await response.json())
   })
-  const parsed = crowdictEdition.parse(edition.payload)
+  let parsed = crowdictEdition.parse(edition.payload)
   if (parsed.prompts.every((p) => !p.board?.length && !p.top?.length)) {
     const res = await fetch(`https://crowdict.com/api/results/${day}`, {
       cache: 'no-store',
@@ -49,19 +85,29 @@ export async function noillirkForDay(day: string) {
       } | null
       const enriched =
         raw?.date === day ? crowdictEdition.safeParse({ players: raw.players, prompts: raw.prompts }) : null
-      if (enriched?.success) {
-        return {
-          date: edition.sourceDate,
-          editionId: edition.editionId,
-          ...enriched.data,
-        }
-      }
+      if (enriched?.success) parsed = enriched.data
     }
   }
+  const boardVersion = crowdictBoardVersion(parsed.prompts)
+  if (!requestedVersion || boardVersion === requestedVersion) {
+    return {
+      date: edition.sourceDate,
+      editionId: edition.editionId,
+      boardVersion,
+      ...parsed,
+    }
+  }
+  const versioned = await readVersionedEdition(day, requestedVersion)
+  const versionedParsed = crowdictEdition.parse(versioned.payload)
+  const versionedHash = crowdictBoardVersion(versionedParsed.prompts)
+  if (versionedHash !== requestedVersion) {
+    throw new Error(`Noillirk board version mismatch for ${day}`)
+  }
   return {
-    date: edition.sourceDate,
-    editionId: edition.editionId,
-    ...parsed,
+    date: versioned.sourceDate,
+    editionId: versioned.editionId,
+    boardVersion: versionedHash,
+    ...versionedParsed,
   }
 }
 

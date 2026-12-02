@@ -33,7 +33,7 @@ jobs:
           node --import tsx scripts/import-daily-roll.mjs "$day" || failed=1
           node --import tsx scripts/import-perceptle.mjs "$day" || failed=1
           node --import tsx scripts/import-poople.mjs "$day" || failed=1
-          node --import tsx scripts/import-crowdict.mjs "$day" || failed=1
+          node --import tsx scripts/import-crowdict.mjs "$(date -u -d "$day -1 day" +%F)" "$day" || failed=1
           node --import tsx scripts/import-contexto.mjs "$day" || failed=1
           node --import tsx scripts/import-fermi.mjs archive || failed=1
           node --import tsx scripts/import-headcount.mjs archive || failed=1
@@ -56,7 +56,11 @@ jobs:
           for game in worldle travle maptap fermi kabloom crowdict contexto daily-roll plain famous perceptle poople headcount; do
             if [[ -d ".publisher-editions/$game" ]]; then
               mkdir -p "$RUNNER_TEMP/archive/$game"
-              rsync --ignore-existing .publisher-editions/"$game"/*.json "$RUNNER_TEMP/archive/$game/"
+              if [[ "$game" == "crowdict" ]]; then
+                rsync .publisher-editions/"$game"/*.json "$RUNNER_TEMP/archive/$game/"
+              else
+                rsync --ignore-existing .publisher-editions/"$game"/*.json "$RUNNER_TEMP/archive/$game/"
+              fi
             fi
           done
           # Archives the parity snapshot and fails the step after the push when a captured edition fails its format check.

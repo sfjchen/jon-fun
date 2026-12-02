@@ -449,6 +449,7 @@ export const crowdictPrompt = z.looseObject({
 })
 
 export const crowdictEdition = z.looseObject({
+  boardVersion: text.optional(),
   players: z.number().int().nonnegative().optional(),
   prompts: z
     .array(crowdictPrompt)
