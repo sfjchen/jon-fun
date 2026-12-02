@@ -6,7 +6,7 @@
  *   npx tsx scripts/krillion-probes.mts score [-v] [judge.ts]   scores a judge on every recorded day
  *
  * Data stays outside the repo, in $KRILLION_PROBES or ~/dev/logs/krillion-probes/<day>/ (`reveal.json` is the
- * original's answer list, `verdicts.json` holds rows { set, kind, pi, text, theirs }). The score weights each day
+ * original's answer review, `verdicts.json` holds rows { set, kind, pi, text, theirs }). The score weights each day
  * by 0.5 per 7 days of age, so a new rule of the original outweighs old behavior within about a week. `score` exits
  * with 2 when the newest day's mix agrees under 97%, which is the sign that the original changed.
  */
@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { homedir } from 'node:os'
 import path from 'node:path'
 import type { AnswerLookup, KrillionAnswer, KrillionReview } from '../src/lib/krillion'
+import { downloadKrillionReview } from '../src/lib/krillion-original'
 
 type Verdict = { set: string; kind: string; pi: number; text: string; theirs: string | null; base?: string }
 const DIR = process.env.KRILLION_PROBES ?? path.join(homedir(), 'dev/logs/krillion-probes')
@@ -111,18 +112,15 @@ function plan(prompt: KrillionReview['prompts'][number], lookup: AnswerLookup, s
  * Records the original's verdicts on today's test answers, once per day, 300 ms apart.
  */
 async function probe() {
-  const date = ((await (await fetch('https://krillion.io/api/today')).json()) as { date: string }).date
+  const review = await downloadKrillionReview(),
+    date = review.date,
+    playerId = crypto.randomUUID()
   const dir = path.join(DIR, date),
     file = path.join(dir, 'verdicts.json')
   const rows: Verdict[] = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : []
   if (rows.some((r) => r.set === 'daily')) return console.log(`${date} is already recorded`)
-  const reveal = await fetch(`https://krillion.io/api/reveal?date=${date}`)
-  if (!reveal.ok) throw Error(`reveal ${reveal.status}`)
-  const text = await reveal.text(),
-    review = JSON.parse(text) as KrillionReview,
-    playerId = crypto.randomUUID()
   mkdirSync(dir, { recursive: true })
-  writeFileSync(path.join(dir, 'reveal.json'), text)
+  writeFileSync(path.join(dir, 'reveal.json'), JSON.stringify(review))
   for (const [pi, prompt] of review.prompts.entries())
     for (const p of plan(prompt, K.answerLookup(prompt.answers), +date.replaceAll('-', '') + pi)) {
       const r = await fetch('https://krillion.io/api/submit', {

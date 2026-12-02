@@ -12,6 +12,7 @@ import {
   type KrillionPuzzle,
   type KrillionJudgment,
 } from '@/lib/krillion'
+import { downloadKrillionReview } from '@/lib/krillion-original'
 const cache = new Map<string, Promise<KrillionReview>>()
 function checked(value: unknown, date: string): KrillionReview {
   const r = value as KrillionReview
@@ -36,14 +37,6 @@ function checked(value: unknown, date: string): KrillionReview {
   )
     throw Error('The original answer review is incomplete')
   return r
-}
-async function downloadReview(date: string): Promise<KrillionReview> {
-  const r = await fetch(`https://krillion.io/api/reveal?date=${date}`, {
-    signal: AbortSignal.timeout(20000),
-    cache: 'no-store',
-  })
-  if (!r.ok) throw Error('The original answer review is not available for this date. Choose a published day.')
-  return checked(await r.json(), date)
 }
 async function storeReview(review: KrillionReview) {
   const payload = {
@@ -75,7 +68,7 @@ async function loadReview(date: string): Promise<KrillionReview> {
     if (stored.data?.payload?.gzipBase64)
       return checked(JSON.parse(gunzipSync(Buffer.from(stored.data.payload.gzipBase64, 'base64')).toString()), date)
   }
-  const review = await downloadReview(date)
+  const review = checked(await downloadKrillionReview(date), date)
   if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
     await storeReview(review)
   }
@@ -99,14 +92,11 @@ export async function captureKrillion(): Promise<{
   prompts: { id: string; text: string }[]
   officialScoring: true
 }> {
-  const r = await fetch('https://krillion.io/api/today', { signal: AbortSignal.timeout(10000), cache: 'no-store' })
-  if (!r.ok) throw Error('Could not capture public daily prompts')
-  const data = (await r.json()) as { date: string; prompts: { id: string; text: string }[] }
-  if (!validDay(data.date) || data.prompts?.length !== 7) throw Error('Invalid daily prompts')
-  const review = await downloadReview(data.date)
+  const review = await downloadKrillionReview()
+  checked(review, review.date)
   await storeReview(review)
-  cache.set(data.date, Promise.resolve(review))
-  return { date: data.date, prompts: review.prompts.map(({ id, text }) => ({ id, text })), officialScoring: true }
+  cache.set(review.date, Promise.resolve(review))
+  return { date: review.date, prompts: review.prompts.map(({ id, text }) => ({ id, text })), officialScoring: true }
 }
 export async function krillionForDay(day: string): Promise<KrillionPuzzle> {
   const review = await krillionReview(day)

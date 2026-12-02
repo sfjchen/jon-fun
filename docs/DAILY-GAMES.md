@@ -55,7 +55,7 @@ The full-size Crossword switches to the NYT daily on November 29 to preserve ope
 - NYT games load by exact publication date: bundled year archive (`public/puzzle-archives/<game>/<year>.json`), then the `daily_game_content` snapshot, then the NYT's public dated JSON. No login, no rotating list, no other-day fallback. A missing day shows an unavailable message.
 - Archive coverage starts 2021-06-19 (Wordle), 2018-05-06 (Bee), 2014-08-21 (Mini), 2023-06-12 (Connections). `public/puzzle-archives/manifest.json` records counts, source URLs, hashes and unavailable days (Bee 2018-06-30 has a conflicting answer list and is left out).
 - Wordle accepts the 14,855 words of the NYT client (`public/fivefold/words.json`, refreshed by `scripts/sync-wordle-words.py`).
-- Krillion uses the original's same-date prompts and answer review (accepted answers, aliases, rarity scores). A day's review is bundled or fetched from the original on first request, then stored.
+- Krillion uses the original's same-date prompts and answer review (accepted answers, aliases, rarity scores). A day's review is bundled or fetched from the original on first request, then stored. The original serves a review only while its day is open, through the `renderDailyAnswerRound` server action whose id `src/lib/krillion-original.ts` reads from its scripts, so `/api/cron/krillion` stores each day's review before the reset.
 - Kabloom reads the publisher's `publisher-edition/v1` export for the exact date from `.publisher-editions/kabloom/` (ignored by Git and Vercel, filled by `scripts/publisher-editions.ts refresh|archive kabloom`). A date with no capture shows unavailable, so the game plays only on a machine holding the archive. `/games/kabloom/archive` lists the captured dates before today, from 2026-11-12 (#18, where the publisher's archive starts).
 - Anthropeum uses the original's public artifacts and historical polygons, bundled per day in `data/anthropeum`.
 - Orbs ranks the publisher's Daily Orbs edition of the date, from 2026-11-26 (`PUBLISHER_ORBS_RANKED_FROM`). The 1 score before that came from the sfjc.dev bank, which is now practice only: `/games/orbs/archive` plays its rounds by category or date, unranked, and `/api/daily/orbs` still serves it. From 2026-12-07 a date without an authored practice edition combines 4 archive rounds on a fixed schedule.
@@ -107,7 +107,7 @@ The full-size Crossword switches to the NYT daily on November 29 to preserve ope
 ## Scripts and tests
 
 - `python3 scripts/sync-nyt-archives.py --through YYYY-MM-DD` resumes the archive download. `--verify-existing` rechecks saved days.
-- `python3 scripts/refresh-daily-archives.py krillion` saves the current Krillion review into `data/krillion/review`. `npx tsx scripts/capture-krillion-review.ts` saves it to the database.
+- `npx tsx scripts/capture-krillion-review.ts` saves the current Krillion review to the database, `--file` into `data/krillion/review`.
 - `npx tsx scripts/verify-nyt-daily.ts [day]` checks that all 4 NYT games return that exact day.
 - `npm test` runs `tests/*.test.ts` (NYT validation, original mechanics, ranking, SET). `e2e/daily-games.spec.ts` plays each game through to score delivery.
 - `scripts/build-basemap.py` rebuilds the Anthropeum map tiles in `public/maps/basemap`.

@@ -1,4 +1,4 @@
-"""Refresh historical banks and capture the current-day original Krillion answer review."""
+"""Refresh historical banks."""
 import collections
 import datetime
 import json
@@ -73,19 +73,7 @@ def bee():
     metadata('bee',games,'https://github.com/tedmiston/spelling-bee-answers')
     print('Bee:', len(games))
 
-def krillion():
-    import gzip
-    game = fetch('https://krillion.io/api/today')
-    review = fetch('https://krillion.io/api/reveal?date=' + game['date'])
-    assert review['date'] == game['date'] and len(review['prompts']) == 7
-    for prompt in review['prompts']:
-        assert prompt['answers'] and all(a['score'] in [10,15,30,60,85,100] for a in prompt['answers'])
-    target = ROOT / 'data/krillion/review' / (game['date']+'.json.gz')
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(gzip.compress(json.dumps(review, ensure_ascii=False,separators=(',',':')).encode(),mtime=0))
-    print('Krillion original review captured:', game['date'], sum(len(p['answers']) for p in review['prompts']), 'answers')
-
 if __name__ == '__main__':
     import sys
-    tasks = {'connections': connections, 'bee': bee, 'krillion': krillion}
+    tasks = {'connections': connections, 'bee': bee}
     for name in (sys.argv[1:] or tasks): tasks[name]()
