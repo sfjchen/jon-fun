@@ -15,16 +15,30 @@ const years = new Map<string, Promise<Map<string, { date: string }>>>()
 const configured = () => Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY)
 
 /**
- * Reads a day's puzzle from the bundled archive. Each year file is parsed once per server instance, since the results
- * API replays every posted game against it.
+ * Reads a year archive from the local checkout, or on Vercel from the site's own static copy, which keeps the 10 MB
+ * of archives out of every deployment's function bundles.
+ */
+async function archiveText(key: string): Promise<string> {
+  try {
+    return await readFile(path.join(process.cwd(), 'public/puzzle-archives', `${key}.json`), 'utf8')
+  } catch (error) {
+    const host = process.env.VERCEL_PROJECT_PRODUCTION_URL
+    if (!host) throw error
+    const r = await fetch(`https://${host}/puzzle-archives/${key}.json`)
+    if (!r.ok) throw new Error(`Archive ${key} returned ${r.status}`)
+    return r.text()
+  }
+}
+
+/**
+ * Reads a day's puzzle from the archive. Each year file is parsed once per server instance, since the results API
+ * replays every posted game against it.
  */
 async function exactSnapshot(game: NytGame, day: string): Promise<unknown | null> {
   const key = `${game}/${day.slice(0, 4)}`
   let year = years.get(key)
   if (!year) {
-    year = readFile(path.join(process.cwd(), 'public/puzzle-archives', `${key}.json`), 'utf8').then(
-      (text) => new Map((JSON.parse(text) as { date: string }[]).map((p) => [p.date, p])),
-    )
+    year = archiveText(key).then((text) => new Map((JSON.parse(text) as { date: string }[]).map((p) => [p.date, p])))
     years.set(key, year)
   }
   try {

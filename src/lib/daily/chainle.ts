@@ -15,6 +15,7 @@ import {
   type ChainleSpace,
 } from '@/lib/chainle-score'
 import { shiftDay, validDay } from '@/lib/daily'
+import { supabaseAdmin } from '@/lib/supabase'
 import { validatePublisherEdition } from '@/lib/publisher-editions/formats'
 
 const answer = z.object({ word: z.string(), points: z.number().int().min(0).max(1000) })
@@ -90,14 +91,27 @@ export async function chainleForDay(day: string): Promise<ChainlePuzzle> {
 }
 
 /**
+ * Reads 1 word space file from the local checkout, or on Vercel from the private Supabase bucket `server-data`, which
+ * keeps the 11 MB out of every deployment's function bundles. After rebuilding the space, upload both files there.
+ */
+async function spaceFile(name: string): Promise<Buffer> {
+  try {
+    return await readFile(path.join(process.cwd(), 'data/chainle-space', name))
+  } catch {
+    const { data, error } = await supabaseAdmin.storage.from('server-data').download(`chainle-space/${name}`)
+    if (error || !data) throw new Error(`Chainle word space ${name} is unavailable`)
+    return Buffer.from(await data.arrayBuffer())
+  }
+}
+
+/**
  * Reads the original's word space, built by `scripts/build-chainle-space.mts`, once for the life of the server.
  */
 export function chainleSpace(): Promise<ChainleSpace> {
   return (space ??= (async () => {
-    const dir = path.join(process.cwd(), 'data/chainle-space')
     const [lists, bytes] = await Promise.all([
-      readFile(path.join(dir, 'space.json'), 'utf8'),
-      readFile(path.join(dir, 'vectors.bin')),
+      spaceFile('space.json').then((b) => b.toString('utf8')),
+      spaceFile('vectors.bin'),
     ])
     const forms = z.record(z.string(), z.array(z.string()))
     const parsed = z

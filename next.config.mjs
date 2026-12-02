@@ -1,6 +1,9 @@
-/** Every daily puzzle source the server reads: the NYT archives and the Anthropeum and Krillion snapshots. */
+/**
+ * Every bundled daily puzzle source the server reads: the Anthropeum, Krillion, Orbs, Chainle and MapTap snapshots.
+ * The NYT archives (`public/puzzle-archives`) and Chainle's word space stay out of the bundles: the server reads them
+ * from the site's static files and a Supabase bucket, so each deployment stores less (src/lib/daily/nyt.ts, chainle.ts).
+ */
 const PUZZLES = [
-  './public/puzzle-archives/**/*',
   './data/anthropeum/**/*',
   './data/krillion/review/**/*',
   './data/orbs/**/*',
@@ -16,17 +19,18 @@ const nextConfig = {
    * pdf.js loads `pdf.worker.mjs` via dynamic import; Next/Vercel file tracing can omit it from the
    * serverless bundle, causing "pdf.worker.mjs not found" at runtime. Force-include the worker build.
    */
+  // Read at run time from static files and Supabase instead (see PUZZLES), so no function bundle carries them.
+  outputFileTracingExcludes: { '*': ['./public/puzzle-archives/**/*', './data/chainle-space/**/*'] },
   outputFileTracingIncludes: {
     '/games/chainle': ['./data/chainle/*.json'],
     '/api/krillion/*': ['./data/krillion/review/**/*'],
     // The results API replays every daily game's moves against the same puzzles, plus the Wordle word list.
-    '/api/results': [...PUZZLES, './data/chainle-space/*', './public/fivefold/words.json'],
-    '/api/chainle/score': ['./data/chainle/*', './data/chainle-space/*'],
+    '/api/results': [...PUZZLES, './public/fivefold/words.json'],
+    '/api/chainle/score': ['./data/chainle/*'],
     '/api/cron/daily': PUZZLES,
     '/api/cron/krillion': ['./data/krillion/review/**/*'],
     '/api/daily/*': PUZZLES,
     '/api/daily/maptap/floor': ['./data/maptap/*'],
-    '/api/puzzle-rooms': ['./public/puzzle-archives/mini/*.json'],
     '/api/reader/extract-pdf': [
       './node_modules/pdfjs-dist/legacy/build/**/*',
       './node_modules/pdf-parse/node_modules/pdfjs-dist/legacy/build/**/*',
