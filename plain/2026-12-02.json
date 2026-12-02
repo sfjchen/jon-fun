@@ -1,0 +1,39 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 46,
+  "sourceDate": "2026-12-02",
+  "sourceUrl": "https://playplain.app/archive/46",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How many Plains were there before today's?",
+        "reveal": "Round 1 · Everyday Numbers\nHow many Plains were there before today's?\nThe answer\n45 Plains\nPlain #1 was on 18 October 2026; today's is #46."
+      },
+      {
+        "prompt": "How many time zones does Russia have?",
+        "reveal": "Round 2 · Planet & Space\nHow many time zones does Russia have?\nThe answer\n11 time zones\nThey run from UTC+2 in Kaliningrad to UTC+12 in Kamchatka."
+      },
+      {
+        "prompt": "How many buildings in New York City are at least 150 m tall, in 2026?",
+        "reveal": "Round 3 · Landmarks by Numbers\nHow many buildings in New York City are at least 150 m tall, in 2026?\nThe answer\n325 buildings\nOnly Hong Kong and Shenzhen have more; 19 of New York's are taller than 300 m."
+      },
+      {
+        "prompt": "How tall was the tallest cut Christmas tree ever, per Guinness?",
+        "reveal": "Round 4 · Everyday Numbers · Golden Round\nHow tall was the tallest cut Christmas tree ever, per Guinness?\nThe answer\n65 m\nA Douglas fir set up in Seattle in December 1950; the often-quoted 67 m is a wrong citation."
+      },
+      {
+        "prompt": "What percentage of Nutella is hazelnuts?",
+        "reveal": "Round 5 · Everyday Numbers\nWhat percentage of Nutella is hazelnuts?\nThe answer\n13%\nSugar and palm oil come first on the label, before the hazelnuts."
+      },
+      {
+        "prompt": "How much milk does a US dairy cow give per day on average?",
+        "reveal": "Round 6 · Everyday Numbers\nHow much milk does a US dairy cow give per day on average?\nThe answer\n29 litres\nOver a year that's 24,390 pounds (about 11,000 kg) per cow, the 2025 US average."
+      },
+      {
+        "prompt": "How many seasons did Tom Brady play in the NFL?",
+        "reveal": "Round 7 · Sport by Numbers · Finale\nHow many seasons did Tom Brady play in the NFL?\nThe answer\n23 seasons\nHe played from 2000 to 2022, 20 seasons with the New England Patriots."
+      }
+    ]
+  }
+}
