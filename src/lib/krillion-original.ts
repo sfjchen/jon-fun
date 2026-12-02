@@ -1,10 +1,11 @@
 /**
  * Reads the original Krillion's answer review (each prompt's accepted answers, aliases and rarity tiers) for the
  * day the original has open. The original renders a round's answer sheet through a Next.js server action, whose id
- * changes with each of its deploys, so the id is read from its page scripts. Past days are not public, so a day's
- * review has to be read while that day is open. Every request goes out 1 at a time.
+ * changes with each of its deploys, so the id is read from its page scripts. Past days come from the original's paid
+ * archive with the unlock token in KRILLION_UNLOCK, whose answer sheets have no aliases, so each open day is stored
+ * before the reset. Every request goes out 1 at a time.
  */
-import type { KrillionAnswer, KrillionReview } from './krillion'
+import { krillionDiveNumber, type KrillionAnswer, type KrillionReview } from './krillion'
 
 const ORIGIN = 'https://krillion.io'
 let actionId: string | undefined
@@ -69,8 +70,8 @@ async function answerSheet(id: string, date: string, promptId: string): Promise<
 }
 
 /**
- * Downloads the review of the day the original has open, in the stored `krillion-review-v1` shape. With a date, it
- * throws unless that date is the open one. A stale action id is looked up again once.
+ * Downloads a day's review in the stored `krillion-review-v1` shape: the open day's, or with a past date, that day's
+ * from the paid archive. A stale action id is looked up again once.
  */
 export async function downloadKrillionReview(date?: string): Promise<KrillionReview> {
   const today = JSON.parse(await get(`${ORIGIN}/api/today`)) as {
@@ -78,7 +79,17 @@ export async function downloadKrillionReview(date?: string): Promise<KrillionRev
     prompts: { id: string; text: string }[]
   }
   const closed = 'The original answer review is not available for this date. Choose a published day.'
-  if ((date && today.date !== date) || today.prompts?.length !== 7) throw Error(closed)
+  if (date && today.date !== date) {
+    const unlock = process.env.KRILLION_UNLOCK
+    if (!unlock) throw Error(closed)
+    const sheet = JSON.parse(
+      await get(`${ORIGIN}/api/archive/${krillionDiveNumber(date)}/reveal`, {
+        headers: { 'x-krillion-unlock': unlock },
+      }),
+    ) as { rounds?: { round: string; text: string; answers: KrillionAnswer[] }[] }
+    return { date, prompts: (sheet.rounds ?? []).map(({ round, text, answers }) => ({ id: round, text, answers })) }
+  }
+  if (today.prompts?.length !== 7) throw Error(closed)
   // Reads the 7 answer sheets with 1 action id.
   const read = async (id: string) => {
     const prompts = []

@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server'
 import { krillionReview } from '@/lib/daily/krillion'
-import { validDay, siteDay, DAILY_EPOCH } from '@/lib/daily'
+import { validDay, siteDay, firstDay } from '@/lib/daily'
 import { KRILLION_TIERS, type KrillionTier } from '@/lib/krillion'
 export const maxDuration = 60
 export async function GET(req: Request) {
   const q = new URL(req.url).searchParams,
     day = q.get('d') ?? siteDay(),
     index = Number(q.get('prompt') ?? 0)
-  if (!validDay(day) || day < DAILY_EPOCH || !Number.isInteger(index) || index < 0 || index > 6)
+  if (!validDay(day) || day < firstDay('krillion') || !Number.isInteger(index) || index < 0 || index > 6)
     return NextResponse.json({ error: 'Invalid date or prompt' }, { status: 400 })
   try {
     const prompt = (await krillionReview(day)).prompts[index]!

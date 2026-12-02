@@ -4,12 +4,12 @@
  */
 import { NextResponse } from 'next/server'
 import { krillionPercentile } from '@/lib/daily/krillion'
-import { DAILY_EPOCH, validDay } from '@/lib/daily'
+import { firstDay, validDay } from '@/lib/daily'
 export async function GET(req: Request) {
   const q = new URL(req.url).searchParams,
     day = q.get('d') ?? '',
     score = Number(q.get('score'))
-  if (!validDay(day) || day < DAILY_EPOCH || !Number.isInteger(score) || score < 0 || score > 700)
+  if (!validDay(day) || day < firstDay('krillion') || !Number.isInteger(score) || score < 0 || score > 700)
     return NextResponse.json({ error: 'Invalid date or score' }, { status: 400 })
   const result = await krillionPercentile(day, score).catch(() => null)
   return result
