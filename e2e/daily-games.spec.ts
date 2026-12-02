@@ -436,7 +436,7 @@ test('an open game follows a run played on another device without a reload', asy
     route.fulfill({ json: { result: { score: 4000, stats: { n: 5 }, moves: [...words.slice(0, 4), 'miss'] } } }),
   )
   await page.clock.fastForward(16000)
-  await expect(page.getByTestId('chainle-result')).toHaveText('4,000/5,000')
+  await expect(page.getByTestId('chainle-result')).toHaveText(/4,000\s*of 5000/)
 })
 
 /**

@@ -39,7 +39,7 @@ test('Chainle opens the first archive edition and plays its recorded rounds', as
     await page.getByRole('button', { name: 'Link', exact: true }).click()
     await page.getByRole('button', { name: /^(Next round|See final score)$/ }).click()
   }
-  await expect(page.getByRole('button', { name: 'Copy result', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Share', exact: true })).toBeVisible()
 })
 
 test('original geography games open from their old URLs and play natively with no publisher frame', async ({
