@@ -5746,7 +5746,17 @@
      "streak",
      "warm"
     ]
-   }
+   },
+   "dataShape": [
+    "editionId:number",
+    "format:string",
+    "game:string",
+    "payload.rounds[]",
+    "payload.rounds[].prompt:string",
+    "payload.rounds[].reveal:string",
+    "sourceDate:string",
+    "sourceUrl:string"
+   ]
   },
   "famous": {
    "scripts": [
