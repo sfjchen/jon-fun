@@ -96,6 +96,8 @@ function useDaily(sel: string, open: boolean, ids: GameId[]) {
       all.filter((r) => r.name === player?.name && r.day === day && SHELVES[s].ids.includes(r.game)).length,
     picked: done(sel),
     everyone: [...rows.filter((r) => r.day === sel), ...filling],
+    /** Games players on the board started on the picked day with no result yet, from any device. */
+    starts: board.starts.filter((s) => s.day === sel && ids.includes(s.game)),
     /** Returns the player's run of days with a finished game on a shelf. */
     streakOf: (s: Shelf) =>
       streaks(
@@ -163,7 +165,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
   const [chosen, setChosen] = useState<Shelf>()
   const shelf = chosen ?? home
   const { title, ids } = SHELVES[shelf]
-  const { player, today, picked: done, everyone, streakOf, loaded, friends } = useDaily(sel, open, ids)
+  const { player, today, picked: done, everyone, starts, streakOf, loaded, friends } = useDaily(sel, open, ids)
   const todayCount = today(shelf),
     streak = streakOf(shelf)
   const push = usePushStatus(player)
@@ -310,6 +312,8 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
         at?: number
       }
       if (!r && mark?.day === sel && mark.at) state = 'started'
+      // A start sent from this player's other device counts too.
+      if (!r && starts.some((s) => s.game === g && s.name === player?.name)) state = 'started'
     } catch {
       /* Storage can be disabled in a private browser. */
     }
@@ -396,7 +400,9 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
           className={
             'inline-flex items-center gap-1.5 rounded-full border border-[var(--ink-text)] font-semibold whitespace-nowrap ' +
             'hover:opacity-90 ' +
-            (s === 'daily' ? 'bg-[var(--ink-text)] text-[var(--ink-bg)] ' : 'bg-[var(--ink-bg)] text-[var(--ink-text)] ') +
+            (s === 'daily'
+              ? 'bg-[var(--ink-text)] text-[var(--ink-bg)] '
+              : 'bg-[var(--ink-bg)] text-[var(--ink-text)] ') +
             (compact ? 'min-h-9 px-3 py-1 text-xs' : 'min-h-9 px-3.5 py-1.5 text-sm')
           }
         >
@@ -483,7 +489,11 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
             {player ? (
               <p className="mb-4 text-sm text-[var(--ink-muted)]">
                 {todayCount}/{ids.length} today · {flame} · <PlayerName /> ·{' '}
-                <Link href={shelf === 'beta' ? '/leaderboards?shelf=beta' : '/leaderboards'} onClick={close} className="underline">
+                <Link
+                  href={shelf === 'beta' ? '/leaderboards?shelf=beta' : '/leaderboards'}
+                  onClick={close}
+                  className="underline"
+                >
                   Leaderboard
                 </Link>
                 {(push === 'off' || push === 'on') && (
@@ -572,8 +582,8 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
               <h3 className="mb-2 text-sm font-semibold text-[var(--ink-muted)]">
                 {isToday ? 'Played today' : `Played · ${dayName}`}
               </h3>
-              {everyone.length ? (
-                <ScoreTable rows={everyone} me={player?.name} q={q} marks games={ids} />
+              {everyone.length || starts.length ? (
+                <ScoreTable rows={everyone} starts={starts} me={player?.name} q={q} marks games={ids} />
               ) : !loaded ? (
                 <div role="status" aria-label="Loading players" className="animate-pulse space-y-1.5">
                   {[0, 1].map((i) => (

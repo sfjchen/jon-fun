@@ -6,9 +6,9 @@
  */
 
 import { useEffect, useState } from 'react'
-import { GAMES, RESULTS_CHANGED, boardUrl, onLiveRefresh, type BoardRow } from '@/lib/results'
+import { GAMES, RESULTS_CHANGED, boardUrl, onLiveRefresh, type BoardRow, type GameStart } from '@/lib/results'
 
-type Loaded = { key: string; at: number; rows: BoardRow[]; legacyRows: BoardRow[] }
+type Loaded = { key: string; at: number; rows: BoardRow[]; legacyRows: BoardRow[]; starts: GameStart[] }
 /** Keeps each board's last history, so a remount shows it at once. */
 const cache = new Map<string, Loaded>()
 
@@ -19,8 +19,9 @@ async function read(key: string, query: Record<string, string | number>, signal:
   const at = Date.now()
   const r = await fetch(boardUrl(query), { signal })
   if (!r.ok) throw new Error('Could not load scores. Saved scores retry on their own.')
-  const d = (await r.json()) as { rows: BoardRow[]; legacyRows?: BoardRow[] }
-  return { key, at, rows: d.rows.filter((x) => GAMES[x.game]), legacyRows: d.legacyRows ?? [] }
+  const d = (await r.json()) as { rows: BoardRow[]; legacyRows?: BoardRow[]; starts?: GameStart[] }
+  const starts = (d.starts ?? []).filter((x) => GAMES[x.game])
+  return { key, at, rows: d.rows.filter((x) => GAMES[x.game]), legacyRows: d.legacyRows ?? [], starts }
 }
 
 /**
@@ -83,9 +84,15 @@ export function useBoard(group: string, days: number, day: string, live = true) 
   const h = hist?.key === histKey ? hist : cache.get(histKey)
   // A day read that started before the history did may lack a result this device just posted, so the history wins.
   const f = fresh?.key === dayKey && fresh.at >= (h?.at ?? 0) ? fresh : null
-  const merged = (k: 'rows' | 'legacyRows') => {
-    const all = h?.[k] ?? []
-    return f ? [...all.filter((r) => r.day > day), ...f[k], ...all.filter((r) => r.day < day)] : all
+  const merged = <T extends { day: string }>(pick: (l: Loaded) => T[]): T[] => {
+    const all = h ? pick(h) : []
+    return f ? [...all.filter((r) => r.day > day), ...pick(f), ...all.filter((r) => r.day < day)] : all
   }
-  return { rows: merged('rows'), legacyRows: merged('legacyRows'), loaded: !!h, error }
+  return {
+    rows: merged((l) => l.rows),
+    legacyRows: merged((l) => l.legacyRows),
+    starts: merged((l) => l.starts),
+    loaded: !!h,
+    error,
+  }
 }

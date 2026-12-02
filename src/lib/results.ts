@@ -384,14 +384,28 @@ export function boardName(group: string): string {
 const QUEUE_KEY = 'sfjc_results_queue_v2'
 /** Marks the day a player is mid-game on, per game, so usePlayDay can resume it after a reload past midnight. */
 export const PLAYING_KEY = 'sfjc_playing:'
+/** A game a player started on a day with no result yet, as the results read returns it. */
+export type GameStart = { name: string; game: GameId; day: string }
 /**
  * Marks a game as started on a day in this browser, which the shelf drawer shows as a half ring until a result lands.
- * A game already finished that day (at 0) stays finished.
+ * A game already finished that day (at 0) stays finished. The first start of a game and day is also sent once for
+ * the saved player, so friends' drawers show it too.
  */
 export function markStarted(game: string, day: string): void {
   try {
     const prev = JSON.parse(localStorage.getItem(PLAYING_KEY + game) ?? 'null') as { day?: string; at?: number } | null
-    if (prev?.day !== day || prev.at) localStorage.setItem(PLAYING_KEY + game, JSON.stringify({ day, at: Date.now() }))
+    if (prev?.day === day && !prev.at) return
+    localStorage.setItem(PLAYING_KEY + game, JSON.stringify({ day, at: Date.now() }))
+    const player = getPlayer(),
+      sent = `sfjc_start_sent:${game}:${day}:${player?.group}:${player?.name}`
+    if (!player || !GAMES[game as GameId] || localStorage.getItem(sent)) return
+    localStorage.setItem(sent, '1')
+    void fetch('/api/results/start', {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ group: player.group, name: player.name, game, day }),
+    }).catch(() => localStorage.removeItem(sent))
   } catch {
     /* Storage can be disabled in a private browser. */
   }

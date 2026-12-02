@@ -15,6 +15,8 @@ async function scoreMock(page: Page, player = true) {
     const request = route.request()
     // The saved-run lookup shares this address prefix. It answers that no earlier result exists.
     if (new URL(request.url()).pathname.endsWith('/run')) return route.fulfill({ json: { result: null } })
+    // Game starts only light up friends' drawers. They are not results.
+    if (new URL(request.url()).pathname.endsWith('/start')) return route.fulfill({ json: { ok: true } })
     if (request.method() === 'POST') {
       const b = request.postDataJSON()
       const index = rows.findIndex((r) => r.name === b.name && r.day === b.today && r.game === b.game)

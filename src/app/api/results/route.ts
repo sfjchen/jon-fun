@@ -241,8 +241,17 @@ export async function GET(req: Request) {
     const { device_kind, conflict, ...rest } = r
     return { ...rest, ...(device_kind ? { device: device_kind } : {}), ...(conflict ? { conflict } : {}) }
   }
+  // Games players started without a result yet, so drawers can mark them started. A failed read only drops the marks.
+  const startQuery = supabaseAdmin
+    .from('game_starts')
+    .select('name,game,day')
+    .eq('group_code', g.data)
+    .in('game', game ? [game] : GAME_IDS)
+  const started = await (day ? startQuery.eq('day', day) : startQuery.gte('day', since)).limit(5000)
+  const done = new Set(all.map((r) => `${r.name}|${r.game}|${r.day}`))
+  const starts = (started.data ?? []).filter((s) => !done.has(`${s.name}|${s.game}|${s.day}`))
   return NextResponse.json(
-    { rows: all.filter(current).map(out), legacyRows: all.filter((r) => !current(r)).map(out) },
+    { rows: all.filter(current).map(out), legacyRows: all.filter((r) => !current(r)).map(out), starts },
     { headers: { 'Cache-Control': day ? 'no-store' : CACHE } },
   )
 }

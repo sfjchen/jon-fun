@@ -140,6 +140,8 @@ test.describe('Connections', () => {
     await page.route('**/api/results**', (route) => {
       // The saved-run lookup shares this address prefix. It answers that no earlier result exists.
       if (new URL(route.request().url()).pathname.endsWith('/run')) return route.fulfill({ json: { result: null } })
+      // Game starts are not results.
+      if (new URL(route.request().url()).pathname.endsWith('/start')) return route.fulfill({ json: { ok: true } })
       if (route.request().method() === 'POST') posts.push(route.request().postDataJSON() as Record<string, unknown>)
       return route.fulfill({ json: route.request().method() === 'POST' ? { ok: true } : { rows: [] } })
     })

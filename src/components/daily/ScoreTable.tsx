@@ -9,7 +9,16 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useHoverTip } from '@/components/HoverTip'
-import { COLLAB_IDS, GAMES, compareResults, formatTime, resultLabel, type BoardRow, type GameId } from '@/lib/results'
+import {
+  COLLAB_IDS,
+  GAMES,
+  compareResults,
+  formatTime,
+  resultLabel,
+  type BoardRow,
+  type GameId,
+  type GameStart,
+} from '@/lib/results'
 
 /**
  * Returns a 1-line label short enough for a grid cell: Connections shows only its solve time (or groups found)
@@ -113,6 +122,8 @@ type ScoreTableProps = {
   marks?: boolean
   /** The shelf's games, 1 column each. */
   games: GameId[]
+  /** With marks, games players started with no result yet, shown as started. */
+  starts?: GameStart[]
 }
 
 /**
@@ -130,15 +141,17 @@ export default function ScoreTable({
   onGame,
   marks,
   games,
+  starts = [],
 }: ScoreTableProps) {
   const rows = allRows.filter((row) => games.includes(row.game))
+  const started = (n: string, g: GameId) => !!marks && starts.some((s) => s.name === n && s.game === g)
   const best = new Map(games.map((g) => [g, rows.filter((r) => r.game === g).sort(compareResults)[0]]))
   const tip = useHoverTip()
   const count = (n: string) => rows.filter((r) => r.name === n).length
   // The shelf's collaborative games come last, and the first of them carries the rule that sets the segment apart.
   const together = games.filter((g) => COLLAB_IDS.includes(g))
   const rule = (g: GameId) => (g === together[0] ? 'border-l border-[var(--ink-border)]' : '')
-  const names = [...new Set(rows.map((r) => r.name))].sort(
+  const names = [...new Set([...rows.map((r) => r.name), ...(marks ? starts.map((s) => s.name) : [])])].sort(
     (a, b) =>
       (wins ? (wins.get(b) ?? 0) - (wins.get(a) ?? 0) : Number(b === me) - Number(a === me)) ||
       count(b) - count(a) ||
@@ -242,8 +255,12 @@ export default function ScoreTable({
                         {shownScore(r)}
                       </span>
                     ) : marks ? (
-                      <span {...tip.on(`${n} · ${GAMES[g].title} · ${STATE_NAME[playState(r)]}`)}>
-                        <Mark state={playState(r)} size={16} />
+                      <span
+                        {...tip.on(
+                          `${n} · ${GAMES[g].title} · ${STATE_NAME[!r && started(n, g) ? 'started' : playState(r)]}`,
+                        )}
+                      >
+                        <Mark state={!r && started(n, g) ? 'started' : playState(r)} size={16} />
                       </span>
                     ) : r ? (
                       <span
