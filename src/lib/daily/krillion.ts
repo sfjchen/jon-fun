@@ -12,7 +12,7 @@ import {
   type KrillionPuzzle,
   type KrillionJudgment,
 } from '@/lib/krillion'
-import { downloadKrillionReview } from '@/lib/krillion-original'
+import { downloadKrillionCurve, downloadKrillionReview } from '@/lib/krillion-original'
 const cache = new Map<string, Promise<KrillionReview>>()
 function checked(value: unknown, date: string): KrillionReview {
   const r = value as KrillionReview
@@ -148,7 +148,7 @@ async function liveKrillionCurve(date: string, score: number) {
 /**
  * Places a score in the original game's player distribution: 20 bins of 35 points across 0-700. While the
  * original still has the date open it answers live, and each answer is saved, so a closed day falls back to its
- * last saved curve with the percentile read from the bins.
+ * last saved curve, or to the paid archive's curve, which is then saved, with the percentile read from the bins.
  */
 export async function krillionPercentile(date: string, score: number): Promise<KrillionPercentile | null> {
   try {
@@ -167,18 +167,31 @@ export async function krillionPercentile(date: string, score: number): Promise<K
     .eq('game', 'krillion-dist')
     .eq('source_day', date)
     .maybeSingle()
-  const dist = stored.data?.payload?.dist as number[] | undefined
-  if (!Array.isArray(dist) || dist.length !== 20) return null
+  let curve = stored.data?.payload as { dist?: number[]; sample?: number } | undefined
+  if (curve?.dist?.length !== 20) {
+    curve = (await downloadKrillionCurve(date).catch(() => null)) ?? undefined
+    if (curve)
+      await supabaseAdmin
+        .from('daily_game_content')
+        .upsert({ game: 'krillion-dist', source_day: date, payload: { ...curve, at: new Date().toISOString() } })
+  }
+  const dist = curve?.dist
+  if (!dist || dist.length !== 20) return null
   const total = dist.reduce((a, b) => a + b, 0),
     bin = Math.min(19, Math.floor(score / 35))
   if (!total) return null
   const below = dist.slice(0, bin).reduce((a, b) => a + b, 0) + dist[bin]! * ((score - bin * 35) / 35)
-  return { betterThan: Math.round((below / total) * 100), dist, sample: stored.data?.payload?.sample, live: false }
+  return {
+    betterThan: Math.round((below / total) * 100),
+    dist,
+    ...(curve?.sample ? { sample: curve.sample } : {}),
+    live: false,
+  }
 }
 /**
  * Saves the player curve of the date the original has open right now and returns that date. Every cron run calls
  * it, at any hour, so each day has a curve even when nobody played here, and the last run before the original's
- * reset leaves the most complete one. A closed date's curve can no longer be fetched, so a failed save throws.
+ * reset leaves the most complete one. A failed save throws.
  */
 export async function captureKrillionDist(): Promise<string> {
   const r = await fetch('https://krillion.io/api/today', { signal: AbortSignal.timeout(10000), cache: 'no-store' })

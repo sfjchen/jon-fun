@@ -68,7 +68,7 @@ The full-size Crossword switches to the NYT daily on November 29 to preserve ope
 ## Cron (`vercel.json`)
 
 - `/api/cron/daily` runs at 07, 08, 09, 10 and 11 UTC. Hobby crons fire anywhere inside their hour and are not retried, so the runs overlap: 07 and 08 cover Pacific midnight in both offsets, the rest recover late feeds. The handler skips unless the Pacific hour is 0-3, fetches all registered puzzles and the publisher’s Daily Orbs edition for the day, and saves the previous day's Anthropeum player statistics.
-- `/api/cron/krillion` runs in each hour from 00 to 04 UTC and saves the original's player curve for its open day on every run, as does `/api/cron/daily`. The curve cannot be fetched after the original's Eastern reset (04:00 or 05:00 UTC), so the last run before it leaves the saved one, and a day nobody played here still has a curve.
+- `/api/cron/krillion` runs in each hour from 00 to 04 UTC and saves the original's player curve for its open day on every run, as does `/api/cron/daily`. The last run before the original's Eastern reset (04:00 or 05:00 UTC) leaves the saved curve. A day with no saved curve gets the paid archive's curve on first request.
 - `/api/poker/cleanup` removes rooms idle for 24 hours (poker, 24, party, Triples).
 - Every cron route needs `CRON_SECRET` and rejects all calls when it is unset (`src/lib/api-guards.ts`).
 - Requests also fetch on demand, so a late feed recovers without waiting for the next run.

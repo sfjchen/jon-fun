@@ -8,6 +8,7 @@
 import { krillionDiveNumber, type KrillionAnswer, type KrillionReview } from './krillion'
 
 const ORIGIN = 'https://krillion.io'
+const CLOSED = 'The original answer review is not available for this date. Choose a published day.'
 let actionId: string | undefined
 
 /**
@@ -70,6 +71,16 @@ async function answerSheet(id: string, date: string, promptId: string): Promise<
 }
 
 /**
+ * Reads a past day's page of the original's paid archive with the unlock token in KRILLION_UNLOCK.
+ */
+async function archive(date: string, route: string, init: RequestInit = {}) {
+  const unlock = process.env.KRILLION_UNLOCK
+  if (!unlock) throw Error(CLOSED)
+  const url = `${ORIGIN}/api/archive/${krillionDiveNumber(date)}${route}`
+  return JSON.parse(await get(url, { ...init, headers: { ...init.headers, 'x-krillion-unlock': unlock } }))
+}
+
+/**
  * Downloads a day's review in the stored `krillion-review-v1` shape: the open day's, or with a past date, that day's
  * from the paid archive. A stale action id is looked up again once.
  */
@@ -78,24 +89,19 @@ export async function downloadKrillionReview(date?: string): Promise<KrillionRev
     date: string
     prompts: { id: string; text: string }[]
   }
-  const closed = 'The original answer review is not available for this date. Choose a published day.'
   if (date && today.date !== date) {
-    const unlock = process.env.KRILLION_UNLOCK
-    if (!unlock) throw Error(closed)
-    const sheet = JSON.parse(
-      await get(`${ORIGIN}/api/archive/${krillionDiveNumber(date)}/reveal`, {
-        headers: { 'x-krillion-unlock': unlock },
-      }),
-    ) as { rounds?: { round: string; text: string; answers: KrillionAnswer[] }[] }
+    const sheet = (await archive(date, '/reveal')) as {
+      rounds?: { round: string; text: string; answers: KrillionAnswer[] }[]
+    }
     return { date, prompts: (sheet.rounds ?? []).map(({ round, text, answers }) => ({ id: round, text, answers })) }
   }
-  if (today.prompts?.length !== 7) throw Error(closed)
+  if (today.prompts?.length !== 7) throw Error(CLOSED)
   // Reads the 7 answer sheets with 1 action id.
   const read = async (id: string) => {
     const prompts = []
     for (const { id: promptId, text } of today.prompts) {
       const answers = await answerSheet(id, today.date, promptId)
-      if (!answers) throw Error(closed)
+      if (!answers) throw Error(CLOSED)
       prompts.push({ id: promptId, text, answers })
     }
     return { date: today.date, prompts }
@@ -106,4 +112,19 @@ export async function downloadKrillionReview(date?: string): Promise<KrillionRev
     } catch {}
   actionId = await findActionId()
   return read(actionId)
+}
+
+/**
+ * Reads a past day's player curve from the paid archive: 20 bins of 35 points across 0-700 and the sample size. It
+ * sends no run receipts, so the original records no play.
+ */
+export async function downloadKrillionCurve(date: string): Promise<{ dist: number[]; sample?: number } | null> {
+  const r = (await archive(date, '/complete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ playerId: crypto.randomUUID(), score: 0, receipts: [] }),
+  })) as { dist?: number[]; sample?: number }
+  return Array.isArray(r.dist) && r.dist.length === 20
+    ? { dist: r.dist, ...(r.sample ? { sample: r.sample } : {}) }
+    : null
 }
