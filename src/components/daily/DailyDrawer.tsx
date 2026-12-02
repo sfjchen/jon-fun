@@ -402,7 +402,8 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
         >
           {SHELVES[s].title}
           {player && <Ring done={today(s)} of={SHELVES[s].ids.length} size={compact ? 14 : 16} />}
-          {player && !!streakOf(s) && !compact && (s === shelf ? flame : `🔥${streakOf(s)}`)}
+          {/* The home header has room for 1 flame at phone width, so Beta's streak shows inside its drawer. */}
+          {player && s === 'daily' && !!streakOf(s) && !compact && (s === shelf ? flame : `🔥${streakOf(s)}`)}
         </button>
       ))}
       {!compact && (
