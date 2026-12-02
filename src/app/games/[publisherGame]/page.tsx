@@ -25,6 +25,19 @@ export default async function Page({ params }: Props) {
   const { publisherGame } = await params
   const game = COLLECTION_PLAYERS.find((game) => game.id === publisherGame)
   if (!game) notFound()
+  if (game.id === 'bandle') {
+    return (
+      <div className="relative left-1/2 -mb-6 w-screen -translate-x-1/2 md:-mb-8">
+        <h1 className="sr-only">{game.title}</h1>
+        <iframe
+          title={game.title + ' daily game'}
+          src={game.site}
+          allow="fullscreen; clipboard-write; autoplay"
+          className="block h-[calc(100dvh-2.75rem)] w-full border-0 md:h-[calc(100dvh-3.25rem)]"
+        />
+      </div>
+    )
+  }
   const host = new URL(game.site).host
   return (
     <main className="mx-auto max-w-3xl space-y-4">

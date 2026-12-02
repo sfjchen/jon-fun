@@ -56,6 +56,14 @@ const SHARE_TIERS: [number, string][] = [
 
 const CHAINLE_EPOCH = Date.UTC(2026, 7, 20)
 
+/** Returns the puzzle number for YYYY-MM-DD (puzzle 1 = 2026-08-20), or null if earlier. */
+function chainleNumber(date: string): number | null {
+  const [y, m, d] = date.split('-').map(Number)
+  if (!y || !m || !d) return null
+  const num = Math.round((Date.UTC(y, m - 1, d) - CHAINLE_EPOCH) / 86400000) + 1
+  return num >= 1 ? num : null
+}
+
 /** Formats YYYY-MM-DD as "Tuesday, December 1, puzzle 104" (or without puzzle number) matching chainle.io. */
 function formatChainleDate(date: string, withNumber = true): string {
   const [y, m, d] = date.split('-').map(Number)
@@ -68,8 +76,8 @@ function formatChainleDate(date: string, withNumber = true): string {
     timeZone: 'UTC',
   }).format(new Date(ms))
   if (!withNumber) return label
-  const num = Math.round((ms - CHAINLE_EPOCH) / 86400000) + 1
-  return num >= 1 ? `${label}, puzzle ${num}` : label
+  const num = chainleNumber(date)
+  return num ? `${label}, puzzle ${num}` : label
 }
 
 /** Returns the chainle.io verdict line for a 5-round total out of 5,000. */
@@ -105,7 +113,7 @@ async function judge(day: string, moves: string[]): Promise<Judged> {
   }
 }
 
-/** Draws a rounded-rectangle path compatible with older Canvas contexts. */
+/** Traces a capsule/rounded-rectangle path compatible with older Canvas contexts. */
 function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   const rad = Math.max(0, Math.min(r, w / 2, h / 2))
   if (typeof ctx.roundRect === 'function') {
@@ -120,88 +128,214 @@ function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: num
   ctx.closePath()
 }
 
-/** Draws one chain link oval or flat pin with metallic gradient shading. */
-function drawLink(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  angle: number,
-  pitch: number,
-  flat: boolean,
-  palette: LinkPalette,
-) {
+/** Computes link dimensions from pitch. */
+function linkDims(pitch: number) {
   const len = pitch * 1.62
   const height = len * 0.6
   const wire = Math.max(1.4, height * 0.2)
+  return { len, height, wire }
+}
+
+/** Traces a centered capsule outline for a chain link. */
+function traceCapsule(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  ctx.beginPath()
+  roundedRect(ctx, -w / 2, -h / 2, w, h, Math.min(w, h) / 2)
+}
+
+/** Draws an upright oval chain link with 5-stop metallic shading and top specular highlight. */
+function drawOvalLink(ctx: CanvasRenderingContext2D, dims: ReturnType<typeof linkDims>, palette: LinkPalette) {
+  const rw = dims.len - dims.wire
+  const rh = dims.height - dims.wire
+  traceCapsule(ctx, rw, rh)
+  ctx.lineWidth = dims.wire + 1.4
+  ctx.strokeStyle = palette.edge
+  ctx.stroke()
+
+  const grad = ctx.createLinearGradient(0, -dims.height / 2, 0, dims.height / 2)
+  grad.addColorStop(0, palette.light)
+  grad.addColorStop(0.32, palette.mid)
+  grad.addColorStop(0.62, palette.dark)
+  grad.addColorStop(0.85, palette.mid)
+  grad.addColorStop(1, palette.dark)
+  traceCapsule(ctx, rw, rh)
+  ctx.lineWidth = dims.wire
+  ctx.strokeStyle = grad
+  ctx.stroke()
+
   ctx.save()
-  ctx.shadowColor = 'rgba(29, 43, 48, 0.2)'
-  ctx.shadowBlur = wire * 2.2
-  ctx.shadowOffsetY = height * 0.25
-  ctx.translate(x, y)
-  ctx.rotate(angle)
-  if (!flat) {
-    const rw = len - wire
-    const rh = height - wire
-    ctx.beginPath()
-    roundedRect(ctx, -rw / 2, -rh / 2, rw, rh, Math.min(rw, rh) / 2)
-    ctx.lineWidth = wire + 1.4
-    ctx.strokeStyle = palette.edge
-    ctx.stroke()
-    const grad = ctx.createLinearGradient(0, -height / 2, 0, height / 2)
-    grad.addColorStop(0, palette.light)
-    grad.addColorStop(0.32, palette.mid)
-    grad.addColorStop(0.62, palette.dark)
-    grad.addColorStop(1, palette.dark)
-    ctx.lineWidth = wire
-    ctx.strokeStyle = grad
-    ctx.stroke()
-    ctx.beginPath()
-    ctx.moveTo(-rw * 0.25, -rh * 0.45)
-    ctx.lineTo(rw * 0.25, -rh * 0.45)
-    ctx.lineWidth = Math.max(0.6, wire * 0.26)
-    ctx.strokeStyle = 'rgba(255,255,255,0.75)'
-    ctx.stroke()
-  } else {
-    const pw = len
-    const ph = wire * 1.8
-    ctx.beginPath()
-    roundedRect(ctx, -(pw + 1.4) / 2, -(ph + 1.4) / 2, pw + 1.4, ph + 1.4, Math.min(pw, ph) / 2)
-    ctx.fillStyle = palette.edge
-    ctx.fill()
-    const grad = ctx.createLinearGradient(0, -ph / 2, 0, ph / 2)
-    grad.addColorStop(0, palette.light)
-    grad.addColorStop(0.45, palette.mid)
-    grad.addColorStop(1, palette.dark)
-    ctx.beginPath()
-    roundedRect(ctx, -pw / 2, -ph / 2, pw, ph, Math.min(pw, ph) / 2)
-    ctx.fillStyle = grad
-    ctx.fill()
-  }
+  ctx.beginPath()
+  ctx.rect(-dims.len, -dims.height, dims.len * 2, dims.height * 0.92)
+  ctx.clip()
+  traceCapsule(ctx, rw, rh - dims.wire * 0.35)
+  ctx.translate(0, -dims.wire * 0.18)
+  ctx.lineWidth = Math.max(0.6, dims.wire * 0.26)
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'
+  ctx.stroke()
   ctx.restore()
 }
 
-/** Draws the end-cap shackle mounted to a plate edge. */
-function drawMount(ctx: CanvasRenderingContext2D, pt: { x: number; y: number }, angle: number, pitch: number) {
-  const len = pitch * 1.62
-  const height = len * 0.6
-  const wire = Math.max(1.4, height * 0.2)
-  const r = height * 0.36
+/** Draws an edge-on flat pin link with center slot and top specular highlight. */
+function drawPinLink(ctx: CanvasRenderingContext2D, dims: ReturnType<typeof linkDims>, palette: LinkPalette) {
+  const pw = dims.len
+  const ph = dims.wire * 1.8
+  traceCapsule(ctx, pw + 1.4, ph + 1.4)
+  ctx.fillStyle = palette.edge
+  ctx.fill()
+
+  const grad = ctx.createLinearGradient(0, -ph / 2, 0, ph / 2)
+  grad.addColorStop(0, palette.light)
+  grad.addColorStop(0.45, palette.mid)
+  grad.addColorStop(1, palette.dark)
+  traceCapsule(ctx, pw, ph)
+  ctx.fillStyle = grad
+  ctx.fill()
+
+  ctx.beginPath()
+  ctx.moveTo(-pw / 2 + dims.wire * 1.1, 0)
+  ctx.lineTo(pw / 2 - dims.wire * 1.1, 0)
+  ctx.lineWidth = Math.max(0.5, dims.wire * 0.32)
+  ctx.lineCap = 'round'
+  ctx.strokeStyle = 'rgba(40, 52, 58, 0.55)'
+  ctx.stroke()
+
+  ctx.beginPath()
+  ctx.moveTo(-pw / 2 + ph * 0.5, -ph * 0.26)
+  ctx.lineTo(pw / 2 - ph * 0.5, -ph * 0.26)
+  ctx.lineWidth = Math.max(0.5, dims.wire * 0.2)
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)'
+  ctx.stroke()
+}
+
+/** Draws the mounting collar and shackle ring (back pass or clipped front pass). */
+function drawMount(
+  ctx: CanvasRenderingContext2D,
+  pt: { x: number; y: number },
+  angle: number,
+  dims: ReturnType<typeof linkDims>,
+  frontOnly: boolean,
+) {
+  const r = dims.height * 0.36
   ctx.save()
   ctx.translate(pt.x, pt.y)
   ctx.rotate(angle)
+  if (!frontOnly) {
+    ctx.beginPath()
+    roundedRect(ctx, -dims.wire * 1.6, -dims.height * 0.62, dims.wire * 1.9, dims.height * 1.24, 2)
+    const plateGrad = ctx.createLinearGradient(-dims.wire, 0, dims.wire, 0)
+    plateGrad.addColorStop(0, STEEL.dark)
+    plateGrad.addColorStop(0.5, STEEL.mid)
+    plateGrad.addColorStop(1, STEEL.dark)
+    ctx.fillStyle = plateGrad
+    ctx.fill()
+    ctx.lineWidth = 1
+    ctx.strokeStyle = STEEL.edge
+    ctx.stroke()
+  }
+  ctx.save()
+  if (frontOnly) {
+    ctx.beginPath()
+    ctx.rect(-r * 2, -r * 2, r * 4, r * 2)
+    ctx.clip()
+  }
   ctx.beginPath()
   ctx.ellipse(0, 0, r * 0.45, r, 0, 0, Math.PI * 2)
-  ctx.lineWidth = wire * 1.15 + 1.2
+  ctx.lineWidth = dims.wire * 1.15 + 1.2
   ctx.strokeStyle = STEEL.edge
   ctx.stroke()
-  const grad = ctx.createLinearGradient(0, -r, 0, r)
-  grad.addColorStop(0, STEEL.light)
-  grad.addColorStop(0.5, STEEL.mid)
-  grad.addColorStop(1, STEEL.dark)
-  ctx.lineWidth = wire * 1.15
-  ctx.strokeStyle = grad
+  const ringGrad = ctx.createLinearGradient(0, -r, 0, r)
+  ringGrad.addColorStop(0, STEEL.light)
+  ringGrad.addColorStop(0.5, STEEL.mid)
+  ringGrad.addColorStop(1, STEEL.dark)
+  ctx.lineWidth = dims.wire * 1.15
+  ctx.strokeStyle = ringGrad
   ctx.stroke()
   ctx.restore()
+  ctx.restore()
+}
+
+type LinkPose = { k: number; x: number; y: number; angle: number }
+
+/** Renders the complete chain scene with unified shadows, shackles, interlocking links, and brass heat glow. */
+function drawChainScene(
+  ctx: CanvasRenderingContext2D,
+  poses: LinkPose[],
+  pitch: number,
+  mountA: { x: number; y: number },
+  mountB: { x: number; y: number },
+  joined: boolean,
+  perSide: number,
+  heat: number,
+  dark: boolean,
+) {
+  const dims = linkDims(pitch)
+  const baseAng = Math.atan2(mountB.y - mountA.y, mountB.x - mountA.x)
+  const paletteFor = (p: LinkPose) => (joined && p.k === perSide - 1 ? BRASS : STEEL)
+  const ovals = poses.filter((p) => p.k % 2 === 0)
+  const pins = poses.filter((p) => p.k % 2 === 1)
+
+  if (heat > 0.01) {
+    const tips = poses.filter((p) => p.k === perSide - 1)
+    const center =
+      tips.length === 2
+        ? { x: (tips[0]!.x + tips[1]!.x) / 2, y: (tips[0]!.y + tips[1]!.y) / 2 }
+        : { x: (mountA.x + mountB.x) / 2, y: (mountA.y + mountB.y) / 2 }
+    const rad = dims.len * (2.2 + heat * 1.5)
+    const grad = ctx.createRadialGradient(center.x, center.y, 0, center.x, center.y, rad)
+    grad.addColorStop(0, `rgba(245, 190, 80, ${0.55 * heat})`)
+    grad.addColorStop(1, 'rgba(245, 190, 80, 0)')
+    ctx.fillStyle = grad
+    ctx.fillRect(center.x - rad, center.y - rad, rad * 2, rad * 2)
+  }
+
+  ctx.save()
+  ctx.shadowColor = dark ? 'rgba(0, 0, 0, 0.6)' : 'rgba(29, 43, 48, 0.22)'
+  ctx.shadowBlur = dims.wire * 2.4
+  ctx.shadowOffsetY = dims.height * 0.28
+  ctx.globalAlpha = 0.5
+  for (const p of poses) {
+    ctx.save()
+    ctx.translate(p.x, p.y)
+    ctx.rotate(p.angle)
+    traceCapsule(ctx, dims.len - dims.wire, p.k % 2 === 0 ? dims.height - dims.wire : dims.wire * 1.4)
+    ctx.lineWidth = dims.wire
+    ctx.strokeStyle = dark ? 'rgba(0, 0, 0, 0.7)' : 'rgba(29, 43, 48, 0.35)'
+    ctx.stroke()
+    ctx.restore()
+  }
+  ctx.restore()
+
+  drawMount(ctx, mountA, baseAng, dims, false)
+  drawMount(ctx, mountB, baseAng + Math.PI, dims, false)
+
+  for (const p of ovals) {
+    ctx.save()
+    ctx.translate(p.x, p.y)
+    ctx.rotate(p.angle)
+    drawOvalLink(ctx, dims, paletteFor(p))
+    ctx.restore()
+  }
+  for (const p of pins) {
+    ctx.save()
+    ctx.translate(p.x, p.y)
+    ctx.rotate(p.angle)
+    drawPinLink(ctx, dims, paletteFor(p))
+    ctx.restore()
+  }
+  for (const p of ovals) {
+    ctx.save()
+    ctx.translate(p.x, p.y)
+    ctx.rotate(p.angle)
+    ctx.beginPath()
+    const cap = dims.height * 0.66
+    ctx.rect(dims.len / 2 - cap, -dims.height, cap + 2, dims.height)
+    ctx.rect(-dims.len / 2 - 2, -dims.height, cap + 2, dims.height)
+    ctx.clip()
+    drawOvalLink(ctx, dims, paletteFor(p))
+    ctx.restore()
+  }
+
+  drawMount(ctx, mountA, baseAng, dims, true)
+  drawMount(ctx, mountB, baseAng + Math.PI, dims, true)
 }
 
 /** Interactive Verlet-physics chain canvas between two plates or mounts. */
@@ -211,15 +345,23 @@ function ChainCanvas({
   still = false,
   className = '',
   mounts,
+  onLatch,
+  onSettle,
 }: {
   links: { a: number; b: number } | null
   animate: boolean
   still?: boolean
   className?: string
   mounts?: { a: MountSpec; b: MountSpec }
+  onLatch?: () => void
+  onSettle?: () => void
 }) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const callbacksRef = useRef({ onLatch, onSettle })
+  useEffect(() => {
+    callbacksRef.current = { onLatch, onSettle }
+  })
   const target = links ?? { a: 0, b: 0 }
 
   useEffect(() => {
@@ -229,6 +371,8 @@ function ChainCanvas({
     if (!wrap || !canvas || !ctx) return
 
     const pad = 44
+    const stepDt = 1 / 120
+    const feedMs = 92
     let dpr = Math.min(window.devicePixelRatio || 1, 2)
     let w = 0
     let h = 0
@@ -238,15 +382,23 @@ function ChainCanvas({
     let perSide = 8
     let sides: [ChainNode[], ChainNode[]] = [[], []]
     let joined = false
+    let closingAt: number | null = null
+    let settledAt: number | null = null
+    let announced = false
     let heat = 0
+    let ring = 1
+    let ringAt = { x: 0, y: 0 }
     let sparks: Spark[] = []
     let held: { side: 0 | 1; idx: number } | null = null
     let holdAt = { x: 0, y: 0 }
     let fedA = animate ? 0 : target.a
     let fedB = animate ? 0 : target.b
     let nextFeed = performance.now() + 45
+    let acc = 0
+    let clock = 0
     let raf = 0
     let lastT = performance.now()
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
 
     const dir = (s: 0 | 1) => {
       const [p, q] = s === 0 ? [mountA, mountB] : [mountB, mountA]
@@ -262,7 +414,7 @@ function ChainCanvas({
       const prev = list[list.length - 1]!
       const nx = prev.x + d.x * pitch
       const ny = prev.y + d.y * pitch
-      const v = kick ? pitch * 0.42 : 0
+      const v = kick ? pitch * 0.45 : 0
       list.push({ x: nx, y: ny, px: nx - d.x * v, py: ny - d.y * v })
     }
 
@@ -275,43 +427,88 @@ function ChainCanvas({
       const d = dir(s)
       const halfSpan = Math.hypot(mountB.x - mountA.x, mountB.y - mountA.y) / 2
       const sag = Math.max(0.06, Math.abs(d.x))
-      const reach = count >= perSide ? halfSpan : Math.min(count * pitch * (0.955 + (1 - sag) * 0.035), halfSpan - pitch * 0.5)
+      const reach =
+        count >= perSide
+          ? halfSpan
+          : Math.min(count * pitch * (0.955 + (1 - sag) * 0.035), halfSpan - pitch * 0.5)
       const tx = m.x + d.x * reach
       const ty = m.y + d.y * reach
-      tip.x += (tx - tip.x) * 0.09
-      tip.y += (ty - tip.y) * 0.09
+      const rate = 0.16 / 14
+      tip.x += (tx - tip.x) * rate
+      tip.y += (ty - tip.y) * rate
+    }
+
+    const stretchFor = (s: 0 | 1) => (held && (joined || held.side === s) ? 1.07 : 1)
+
+    const clampHold = (hNode: { side: 0 | 1; idx: number }, pt: { x: number; y: number }) => {
+      const other: 0 | 1 = hNode.side === 0 ? 1 : 0
+      const maxLen = pitch * stretchFor(hNode.side) * 0.985
+      const limits: [{ x: number; y: number }, number][] = [
+        [hNode.side === 0 ? mountA : mountB, hNode.idx * maxLen],
+      ]
+      if (joined) {
+        const countA = sides[hNode.side].length - 1
+        const countB = sides[other].length - 1
+        limits.push([other === 0 ? mountA : mountB, (countA - hNode.idx + countB) * maxLen])
+      }
+      const res = { ...pt }
+      for (let i = 0; i < 6; i++) {
+        for (const [anchor, rad] of limits) {
+          const dx = res.x - anchor.x
+          const dy = res.y - anchor.y
+          const dist = Math.hypot(dx, dy)
+          if (dist > rad) {
+            res.x = anchor.x + (dx / dist) * rad
+            res.y = anchor.y + (dy / dist) * rad
+          }
+        }
+      }
+      return res
     }
 
     const substep = () => {
-      const g = 0.22
+      clock += stepDt
+      const g = 1500 * stepDt * stepDt
+      const wind = still ? 0 : 1
       for (const s of [0, 1] as const) {
         const list = sides[s]
         const d = dir(s)
         const sag = Math.max(0.06, Math.abs(d.x))
         for (let i = 1; i < list.length; i++) {
           const n = list[i]!
-          const vx = (n.x - n.px) * 0.985
-          const vy = (n.y - n.py) * 0.985
+          const vx = (n.x - n.px) * 0.991
+          const vy = (n.y - n.py) * 0.991
+          const breeze = Math.sin(clock * 1.7 + i * 0.55 + s * 2) * 0.012 * wind
           n.px = n.x
           n.py = n.y
-          n.x += vx
-          n.y += vy + g * sag
+          n.x += vx - d.y * breeze
+          n.y += vy + g * sag + d.x * breeze
         }
       }
-      for (let iter = 0; iter < 6; iter++) {
+      const clampedHold = held ? clampHold(held, holdAt) : null
+      for (let iter = 0; iter < 14; iter++) {
+        if (held && clampedHold) {
+          const n = sides[held.side][held.idx]
+          if (n) {
+            n.x += (clampedHold.x - n.x) * 0.45
+            n.y += (clampedHold.y - n.y) * 0.45
+          }
+        }
         for (const s of [0, 1] as const) {
           const list = sides[s]
           if (list.length === 0) continue
           const m = s === 0 ? mountA : mountB
           list[0]!.x = m.x
           list[0]!.y = m.y
+          const maxLen = pitch * stretchFor(s)
           for (let i = 0; i < list.length - 1; i++) {
             const a = list[i]!
             const b = list[i + 1]!
             const dx = b.x - a.x
             const dy = b.y - a.y
-            const dist = Math.hypot(dx, dy) || 0.001
-            const diff = (dist - pitch) / dist
+            const dist = Math.hypot(dx, dy) || 1e-4
+            if (dist >= pitch && dist <= maxLen) continue
+            const diff = (dist - (dist > maxLen ? maxLen : pitch)) / dist
             if (i === 0) {
               b.x -= dx * diff
               b.y -= dy * diff
@@ -336,14 +533,33 @@ function ChainCanvas({
           if (held?.side !== 0) pullTip(0)
           if (held?.side !== 1) pullTip(1)
         }
-        if (held) {
-          const n = sides[held.side][held.idx]
-          if (n) {
-            n.x = holdAt.x
-            n.y = holdAt.y
-          }
-        }
       }
+    }
+
+    const latchJoin = (now: number) => {
+      joined = true
+      heat = 1
+      ring = 0
+      settledAt = now
+      const tipA = sides[0][sides[0].length - 1]
+      const tipB = sides[1][sides[1].length - 1]
+      const cx = tipA && tipB ? (tipA.x + tipB.x) / 2 : (mountA.x + mountB.x) / 2
+      const cy = tipA && tipB ? (tipA.y + tipB.y) / 2 : (mountA.y + mountB.y) / 2
+      ringAt = { x: cx, y: cy }
+      sparks = Array.from({ length: 34 }, () => {
+        const ang = Math.random() * Math.PI * 2
+        const spd = 420 * (0.35 + Math.random() * 0.9)
+        const maxLife = 0.45 + Math.random() * 0.5
+        return {
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - spd * 0.25,
+          life: maxLife,
+          maxLife,
+        }
+      })
+      callbacksRef.current.onLatch?.()
     }
 
     const rebuild = () => {
@@ -361,7 +577,7 @@ function ChainCanvas({
       mountA = mounts ? toPt(mounts.a) : vertical ? { x: w / 2, y: pad } : { x: pad, y: h * 0.46 }
       mountB = mounts ? toPt(mounts.b) : vertical ? { x: w / 2, y: h - pad } : { x: w - pad, y: h * 0.46 }
       const span = Math.hypot(mountB.x - mountA.x, mountB.y - mountA.y)
-      const mult = vertical || mounts ? Math.max(1, Math.ceil(span / 2 / 8 / 14)) : 1
+      const mult = vertical || mounts ? Math.max(1, Math.ceil(span / 2 / 8 / 15)) : 1
       perSide = 8 * mult
       pitch = (span / 2 / perSide) * 1.018
       sides = [[], []]
@@ -377,38 +593,59 @@ function ChainCanvas({
     const render = (now: number) => {
       const dt = Math.min(now - lastT, 50) / 1000
       lastT = now
-      if (animate && (fedA < target.a || fedB < target.b) && now >= nextFeed) {
-        const mult = perSide / 8
-        if (fedA < target.a) {
-          fedA++
-          for (let i = 0; i < mult; i++) addNode(0, true)
+      const mult = perSide / 8
+      const willJoin = target.a >= 8 && target.b >= 8
+      if (animate && (fedA < target.a || fedB < target.b)) {
+        if (now >= nextFeed) {
+          if (fedA < target.a) {
+            fedA++
+            for (let i = 0; i < mult; i++) addNode(0, true)
+          }
+          if (fedB < target.b) {
+            fedB++
+            for (let i = 0; i < mult; i++) addNode(1, true)
+          }
+          nextFeed = now + feedMs
         }
-        if (fedB < target.b) {
-          fedB++
-          for (let i = 0; i < mult; i++) addNode(1, true)
+      } else if (animate && !joined && !settledAt) {
+        if (willJoin) {
+          if (mounts) {
+            latchJoin(now)
+          } else {
+            if (closingAt === null) closingAt = now
+            const tipA = sides[0][sides[0].length - 1]
+            const tipB = sides[1][sides[1].length - 1]
+            const gap = tipA && tipB ? Math.hypot(tipB.x - tipA.x, tipB.y - tipA.y) : Infinity
+            if (gap < pitch * 0.4 || now - closingAt > 700) latchJoin(now)
+          }
+        } else {
+          settledAt = now
         }
-        nextFeed = now + 55
-      } else if (!joined && target.a >= 8 && target.b >= 8 && fedA >= 8 && fedB >= 8) {
-        joined = true
-        heat = 1
-        const tipA = sides[0][sides[0].length - 1]
-        const tipB = sides[1][sides[1].length - 1]
-        const cx = tipA && tipB ? (tipA.x + tipB.x) / 2 : (mountA.x + mountB.x) / 2
-        const cy = tipA && tipB ? (tipA.y + tipB.y) / 2 : (mountA.y + mountB.y) / 2
-        sparks = Array.from({ length: 24 }, () => {
-          const ang = Math.random() * Math.PI * 2
-          const spd = 80 + Math.random() * 160
-          return { x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 0, maxLife: 0.45 + Math.random() * 0.35 }
-        })
       }
 
-      if (!still) substep()
-      heat *= Math.exp(-dt * 1.4)
+      if (animate && settledAt !== null && !announced) {
+        const waitMs = joined ? 850 : target.a + target.b === 0 ? 250 : 520
+        if (now - settledAt >= waitMs) {
+          announced = true
+          callbacksRef.current.onSettle?.()
+        }
+      }
+
+      if (!still) {
+        acc = Math.min(acc + dt, 0.1)
+        while (acc >= stepDt) {
+          substep()
+          acc -= stepDt
+        }
+      }
+      heat *= Math.exp(-dt * 1.3)
+      if (ring < 1) ring = Math.min(1, ring + dt / 0.75)
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
 
-      if (!joined) {
+      const feeding = animate && (fedA < target.a || fedB < target.b || (willJoin && !joined))
+      if (!joined && !feeding) {
         const tipA = sides[0][sides[0].length - 1] ?? mountA
         const tipB = sides[1][sides[1].length - 1] ?? mountB
         if (Math.hypot(tipB.x - tipA.x, tipB.y - tipA.y) > 6) {
@@ -425,44 +662,53 @@ function ChainCanvas({
         }
       }
 
-      if (heat > 0.02) {
-        const cx = (mountA.x + mountB.x) / 2
-        const cy = (mountA.y + mountB.y) / 2
-        const rad = pitch * 3.5
-        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad)
-        g.addColorStop(0, `rgba(245, 190, 80, ${0.5 * heat})`)
-        g.addColorStop(1, 'rgba(245, 190, 80, 0)')
-        ctx.fillStyle = g
-        ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2)
-      }
-
-      const baseAng = Math.atan2(mountB.y - mountA.y, mountB.x - mountA.x)
-      drawMount(ctx, mountA, baseAng, pitch)
-      drawMount(ctx, mountB, baseAng + Math.PI, pitch)
-
+      const poses: LinkPose[] = []
       for (const s of [0, 1] as const) {
         const list = sides[s]
         for (let i = 0; i < list.length - 1; i++) {
           const a = list[i]!
           const b = list[i + 1]!
-          const pal = joined && i === perSide - 1 ? BRASS : STEEL
-          drawLink(ctx, (a.x + b.x) / 2, (a.y + b.y) / 2, Math.atan2(b.y - a.y, b.x - a.x), pitch, i % 2 === 1, pal)
+          poses.push({
+            k: i,
+            x: (a.x + b.x) / 2,
+            y: (a.y + b.y) / 2,
+            angle: Math.atan2(b.y - a.y, b.x - a.x),
+          })
         }
+      }
+      drawChainScene(ctx, poses, pitch, mountA, mountB, joined, perSide, heat, mq.matches)
+
+      if (ring < 1) {
+        const len = linkDims(pitch).len
+        ctx.save()
+        ctx.beginPath()
+        ctx.arc(ringAt.x, ringAt.y, len * (0.4 + ring * 2.4), 0, Math.PI * 2)
+        ctx.lineWidth = 2 * (1 - ring)
+        ctx.strokeStyle = `rgba(214, 150, 40, ${0.6 * (1 - ring)})`
+        ctx.stroke()
+        ctx.restore()
       }
 
       if (sparks.length > 0) {
-        sparks = sparks.filter((sp) => sp.life < sp.maxLife)
+        ctx.save()
+        ctx.lineCap = 'round'
         for (const sp of sparks) {
-          sp.life += dt
+          sp.vy += 900 * dt
+          sp.vx *= 0.985
           sp.x += sp.vx * dt
           sp.y += sp.vy * dt
-          sp.vy += 260 * dt
-          const alpha = Math.max(0, 1 - sp.life / sp.maxLife)
-          ctx.fillStyle = `rgba(245, 190, 80, ${alpha})`
+          sp.life -= dt
+          if (sp.life <= 0) continue
+          const t = sp.life / sp.maxLife
           ctx.beginPath()
-          ctx.arc(sp.x, sp.y, 1.8, 0, Math.PI * 2)
-          ctx.fill()
+          ctx.moveTo(sp.x, sp.y)
+          ctx.lineTo(sp.x - sp.vx * 0.028, sp.y - sp.vy * 0.028)
+          ctx.lineWidth = 1 + t * 1.6
+          ctx.strokeStyle = `rgba(${230 + 25 * t}, ${150 + 80 * t}, ${40 + 120 * t}, ${t})`
+          ctx.stroke()
         }
+        sparks = sparks.filter((sp) => sp.life > 0)
+        ctx.restore()
       }
 
       if (!still) raf = requestAnimationFrame(render)
@@ -472,15 +718,17 @@ function ChainCanvas({
       const r = canvas.getBoundingClientRect()
       return { x: e.clientX - r.left, y: e.clientY - r.top }
     }
+    const hitR = () => Math.max(24, linkDims(pitch).height * 1.1)
     const onDown = (e: PointerEvent) => {
       if (still) return
       const pt = toLocal(e)
       let best: { side: 0 | 1; idx: number; dist: number } | null = null
+      const limit = hitR()
       for (const s of [0, 1] as const) {
         sides[s].forEach((n, idx) => {
           if (idx === 0) return
           const d = Math.hypot(n.x - pt.x, n.y - pt.y)
-          if (d < 26 && (!best || d < best.dist)) best = { side: s, idx, dist: d }
+          if (d < limit && (!best || d < best.dist)) best = { side: s, idx, dist: d }
         })
       }
       if (best) {
@@ -496,7 +744,10 @@ function ChainCanvas({
       if (held) {
         holdAt = pt
       } else {
-        const near = ([0, 1] as const).some((s) => sides[s].some((n, i) => i > 0 && Math.hypot(n.x - pt.x, n.y - pt.y) < 26))
+        const limit = hitR()
+        const near = ([0, 1] as const).some((s) =>
+          sides[s].some((n, i) => i > 0 && Math.hypot(n.x - pt.x, n.y - pt.y) < limit),
+        )
         canvas.style.cursor = near ? 'grab' : ''
       }
     }
@@ -509,6 +760,10 @@ function ChainCanvas({
 
     rebuild()
     render(performance.now())
+    const onScheme = () => {
+      if (still) render(performance.now())
+    }
+    mq.addEventListener('change', onScheme)
     const ro = new ResizeObserver(() => {
       rebuild()
       if (still) render(performance.now())
@@ -523,6 +778,7 @@ function ChainCanvas({
     return () => {
       cancelAnimationFrame(raf)
       ro.disconnect()
+      mq.removeEventListener('change', onScheme)
       canvas.removeEventListener('pointerdown', onDown)
       canvas.removeEventListener('pointermove', onMove)
       canvas.removeEventListener('pointerup', onUp)
@@ -535,7 +791,13 @@ function ChainCanvas({
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        style={{ position: 'absolute', left: -44, top: -44, pointerEvents: still ? 'none' : 'auto', touchAction: 'none' }}
+        style={{
+          position: 'absolute',
+          left: -44,
+          top: -44,
+          pointerEvents: still ? 'none' : 'auto',
+          touchAction: 'none',
+        }}
       />
     </div>
   )
@@ -641,12 +903,32 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   const [served, setServed] = useState<{ run: string; points: number[] }>({ run: '', points: [] })
   const [revealedIdx, setRevealedIdx] = useState<number | null>(null)
   const [linking, setLinking] = useState(false)
+  const [latched, setLatched] = useState(false)
   const [freshFinal, setFreshFinal] = useState(false)
   const [busy, setBusy] = useState(false)
   const [retry, setRetry] = useState(0)
   const [guess, setGuess] = useState('')
   const [notice, setNotice] = useState('')
-  const [shakeKey, setShakeKey] = useState(0)
+  const [copiedLabel, setCopiedLabel] = useState<string | null>(null)
+  const [finePointer] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches)
+  const shakeRef = useRef<HTMLDivElement>(null)
+  const inputShakeRef = useRef<HTMLInputElement>(null)
+
+  function triggerShake() {
+    const el = shakeRef.current ?? inputShakeRef.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    el.animate(
+      [
+        { transform: 'translateX(0)' },
+        { transform: 'translateX(-9px)' },
+        { transform: 'translateX(8px)' },
+        { transform: 'translateX(-6px)' },
+        { transform: 'translateX(4px)' },
+        { transform: 'translateX(0)' },
+      ],
+      { duration: 380, easing: 'cubic-bezier(0.36, 0.07, 0.19, 0.97)' },
+    )
+  }
 
   useEffect(() => {
     function restore() {
@@ -684,9 +966,15 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
 
   useEffect(() => {
     if (!linking) return
-    const timer = setTimeout(() => setLinking(false), 650)
+    const timer = setTimeout(() => setLinking(false), 2200)
     return () => clearTimeout(timer)
   }, [linking])
+
+  useEffect(() => {
+    if (!copiedLabel) return
+    const timer = setTimeout(() => setCopiedLabel(null), 2200)
+    return () => clearTimeout(timer)
+  }, [copiedLabel])
 
   if (!moves) return <p className="chainle-board">Loading round…</p>
 
@@ -819,22 +1107,24 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   const roundLinks = isRevealed ? pointsToLinks(revealedPts) : 0
 
   const emojis = points.map((n) => SHARE_TIERS.find(([min]) => (n ?? 0) >= min)?.[1] ?? '🟥').join('')
-  const share = `Chainle · ${puzzle.date} · ${total.toLocaleString('en-US')} 🔗\n${emojis}\nsfjc.dev/games/chainle`
+  const num = chainleNumber(puzzle.date)
+  const shareTitle = num ? `Chainle #${num}` : `Chainle · ${puzzle.date}`
+  const share = `${shareTitle} · ${total.toLocaleString('en-US')} 🔗\n${emojis}\nsfjc.dev/games/chainle`
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     if (!round || busy || isRevealed) return
     const raw = guess.trim().toLowerCase()
     if (!raw) {
-      setShakeKey((k) => k + 1)
+      triggerShake()
       return setNotice('Type a word first.')
     }
     if (/\s/.test(raw)) {
-      setShakeKey((k) => k + 1)
+      triggerShake()
       return setNotice('One word only.')
     }
     if (!/^[a-z]+$/.test(raw)) {
-      setShakeKey((k) => k + 1)
+      triggerShake()
       return setNotice('Letters only.')
     }
 
@@ -845,7 +1135,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
       const judged = await judge(puzzle.date, next)
       setBusy(false)
       if (!judged.points || judged.refused) {
-        setShakeKey((k) => k + 1)
+        triggerShake()
         return setNotice(judged.refused ?? judged.error ?? 'Could not score the guess.')
       }
       setServed({ run: next.join(' '), points: judged.points })
@@ -855,6 +1145,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
     setNotice('')
     if (next.length === 5) logResult('chainle', scored, 5, puzzle.date, { moves: next, sourceDate: puzzle.date })
     const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setLatched(false)
     setLinking(!reduced)
     setMoves(next)
     setRevealedIdx(moves!.length)
@@ -872,7 +1163,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
         <p className="chainle-final__date">{formatChainleDate(puzzle.date, false)}</p>
         <h1 className="chainle-final__total" data-testid="chainle-result">
           <AnimatedNumber to={total} duration={1.4} instant={!freshFinal} />
-          <span className="chainle-final__of">/5,000</span>
+          <span className="chainle-final__of">of 5000</span>
         </h1>
         <p className="chainle-final__verdict">{finalVerdict(total)}</p>
         <ol className="chainle-tally">
@@ -929,13 +1220,14 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(share)
-                setNotice('Result copied.')
+                setCopiedLabel('Copied!')
               } catch {
+                setCopiedLabel("Couldn't copy")
                 setNotice(share)
               }
             }}
           >
-            Copy result
+            {copiedLabel ?? 'Share'}
           </button>
           <Link href="/games/chainle/archive" className="chainle-btn chainle-btn--secondary">
             Browse archive
@@ -955,7 +1247,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   const inputProps: Omit<InputHTMLAttributes<HTMLInputElement>, 'value'> & { value: string } = {
     form: 'chainle-ask-form',
     value: guess,
-    autoFocus: true,
+    autoFocus: finePointer,
     autoComplete: 'off',
     autoCapitalize: 'none',
     autoCorrect: 'off',
@@ -1019,6 +1311,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
                   links={isRevealed ? { a: roundLinks, b: roundLinks } : null}
                   mounts={{ a: { x: (j + 0.5) / 3, y: 0, offsetY: 60 }, b: { x: 0.5, y: 1, offsetY: -60 } }}
                   animate={isRevealed}
+                  {...(j === 0 && { onSettle: () => setLinking(false) })}
                 />
               ))}
             </div>
@@ -1032,8 +1325,8 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
               ))}
             </div>
             <div
-              key={shakeKey}
-              className={`chainle-plate chainle-trio-span__answer${isRevealed ? '' : ' chainle-plate--input'}${shakeKey > 0 && notice ? ' chainle-shake' : ''}`}
+              ref={shakeRef}
+              className={`chainle-plate chainle-trio-span__answer${isRevealed ? '' : ' chainle-plate--input'}`}
             >
               {isRevealed ? (
                 <FitWord className="chainle-plate__word" word={revealedWord} />
@@ -1045,7 +1338,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
         </div>
       ) : (
         <div className="chainle-span" key={activeIdx}>
-          <div className="chainle-plate chainle-plate--left">
+          <div className={`chainle-plate chainle-plate--left${latched ? ' chainle-plate--latch-left' : ''}`}>
             <FitWord className="chainle-plate__word" word={round.anchors[0]!} />
           </div>
           <div className="chainle-gap-wrap">
@@ -1053,11 +1346,13 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
               className="chainle-gap"
               links={isRevealed ? { a: roundLinks, b: roundLinks } : null}
               animate={isRevealed}
+              onLatch={() => setLatched(true)}
+              onSettle={() => setLinking(false)}
             />
           </div>
           <div
-            key={shakeKey}
-            className={`chainle-plate chainle-plate--right${isOne && !isRevealed ? ' chainle-plate--input' : ''}${shakeKey > 0 && isOne && notice ? ' chainle-shake' : ''}`}
+            ref={isOne ? shakeRef : undefined}
+            className={`chainle-plate chainle-plate--right${latched ? ' chainle-plate--latch-right' : ''}${isOne && !isRevealed ? ' chainle-plate--input' : ''}`}
           >
             {isOne && !isRevealed ? (
               <FitPlateInput placeholder="your word" {...inputProps} />
@@ -1074,8 +1369,8 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
             <form id="chainle-ask-form" className="chainle-ask__form" onSubmit={onSubmit} autoComplete="off">
               {!isTrio && !isOne && (
                 <input
-                  key={shakeKey}
-                  className={`chainle-ask__input${shakeKey > 0 && notice ? ' chainle-shake' : ''}`}
+                  ref={inputShakeRef}
+                  className="chainle-ask__input"
                   placeholder="your word"
                   {...inputProps}
                 />
@@ -1124,6 +1419,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
                 autoFocus
                 onClick={() => {
                   if (revealedIdx === 4) setFreshFinal(true)
+                  setLatched(false)
                   setRevealedIdx(null)
                 }}
               >
