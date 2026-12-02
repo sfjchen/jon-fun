@@ -39,7 +39,7 @@ function buildTodayRound(round, sub, answerTable) {
     sub.isGolden ? 'Golden Round' : null,
     round.isFinale ? 'Finale' : null,
   ].filter(Boolean)
-  if (round.isFinale || !sub.estimate) {
+  if (round.kind === 'target' || !sub.estimate) {
     const targetVal = sub.unit === 'percent' ? `${sub.target}%` : String(sub.target)
     const lines = [flags.join(' · '), round.prompt, `Target ${targetVal}`]
     if (sub.best?.name) {
@@ -116,7 +116,7 @@ if (requested === 'today') {
     if (sub.rejected) throw new Error(`Plain rejected round ${r.index + 1}: ${sub.rejected.message ?? 'unknown'}`)
 
     let answerTable
-    if (r.isFinale || !sub.estimate) {
+    if (r.kind === 'target' || !sub.estimate) {
       const ansUrl = new URL('/api/round/answers', base)
       ansUrl.search = new URLSearchParams({ puzzleId, roundIndex: String(r.index) }).toString()
       const ansRes = await fetch(ansUrl, {
