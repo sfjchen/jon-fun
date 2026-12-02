@@ -301,7 +301,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
 
       <div className="space-y-3">
         <div className="space-y-1 text-center">
-          <p className="text-base sm:text-lg">
+          <p className="text-[13.5px] sm:text-lg">
             Today I’d like to <b className="font-bold">travle</b> from{' '}
             <b className="font-bold text-[#d3869b]">{puzzle.startName}</b> to{' '}
             <b className="font-bold text-[#7daea3]">{puzzle.targetName}</b>

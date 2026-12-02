@@ -214,85 +214,110 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
 
       <div className={`kb-scene${mood.quake >= 2 ? ` kb-stage--quake-${mood.quake}` : ''}`}>
         <svg
-          viewBox="0 0 240 165"
+          viewBox="0 0 280 165"
           className="kb-volcano-svg"
-          style={{ width: '100%', height: 'auto', maxWidth: '24rem' }}
+          style={{ width: '100%', height: 'auto', maxWidth: '34rem' }}
           shapeRendering="crispEdges"
           role="img"
           aria-label={`${cleared} of ${KABLOOM_ROUNDS} rounds climbed`}
         >
           {/* Night sky stars */}
           <g fill="#fff4e0">
-            <rect x="24" y="18" width="2" height="2" opacity="0.8" />
-            <rect x="64" y="12" width="2" height="2" opacity="0.6" />
-            <rect x="108" y="8" width="2" height="2" opacity="0.9" />
-            <rect x="156" y="16" width="2" height="2" opacity="0.7" />
-            <rect x="196" y="10" width="2" height="2" opacity="0.85" />
-            <rect x="218" y="32" width="2" height="2" opacity="0.6" />
+            <rect x="18" y="14" width="2" height="2" opacity="0.8" />
+            <rect x="44" y="26" width="2" height="2" opacity="0.55" />
+            <rect x="76" y="10" width="2" height="2" opacity="0.65" />
+            <rect x="122" y="8" width="2" height="2" opacity="0.9" />
+            <rect x="168" y="16" width="2" height="2" opacity="0.7" />
+            <rect x="208" y="10" width="2" height="2" opacity="0.85" />
+            <rect x="242" y="24" width="2" height="2" opacity="0.6" />
+            <rect x="262" y="42" width="2" height="2" opacity="0.75" />
             <rect x="14" y="54" width="2" height="2" opacity="0.5" />
-            <rect x="184" y="48" width="2" height="2" opacity="0.7" />
+            <rect x="220" y="48" width="2" height="2" opacity="0.7" />
           </g>
-          {/* Crescent moon */}
-          <path d="M36 44a10 10 0 1 0 10 12 8 8 0 1 1-10-12z" fill="#ffe699" />
+          {/* Crescent moon on start, rising sun during climb */}
+          {run.start === null && !run.over ? (
+            <path d="M52 44a10 10 0 1 0 10 12 8 8 0 1 1-10-12z" fill="#ffe699" />
+          ) : (
+            <g>
+              <circle cx="222" cy="84" r="14" fill="#ffe699" opacity="0.28" />
+              <circle cx="222" cy="84" r="10" fill="#fff0b3" />
+            </g>
+          )}
           {/* Pixel clouds */}
-          <g fill="#3a2850" opacity="0.75">
-            <rect x="52" y="38" width="20" height="4" />
-            <rect x="56" y="35" width="12" height="3" />
-            <rect x="168" y="56" width="24" height="4" />
-            <rect x="174" y="53" width="12" height="3" />
+          <g fill={run.start === null ? '#3a2850' : '#f4b488'} opacity={run.start === null ? 0.75 : 0.85}>
+            <rect x="34" y="38" width="24" height="4" />
+            <rect x="40" y="35" width="12" height="3" />
+            <rect x="192" y="46" width="26" height="4" />
+            <rect x="198" y="43" width="14" height="3" />
           </g>
-          {/* Sleeping Zzz */}
-          {run.start === null && !run.over && (
+          {/* Sleeping Zzz or smoke puffs */}
+          {run.start === null && !run.over ? (
             <g fill="#fff4e0" fontFamily="monospace" fontSize="9" fontWeight="bold">
-              <text x="142" y="36">Z</text>
-              <text x="152" y="26" fontSize="7">z</text>
+              <text x="162" y="34">Z</text>
+              <text x="172" y="24" fontSize="7">z</text>
+            </g>
+          ) : !run.over && (
+            <g fill="#cbb8cf" opacity="0.75">
+              <rect x="137" y="28" width="6" height="4" />
+              <rect x="141" y="20" width="8" height="4" />
+              <rect x="135" y="13" width="5" height="3" />
             </g>
           )}
           {/* Eruption */}
           {run.over && cleared < KABLOOM_ROUNDS && (
             <g className="kabloom-erupt" fill="#ff7a2f">
-              <rect x="108" y="22" width="14" height="14" />
-              <rect x="118" y="14" width="14" height="14" fill="#ffc94d" />
-              <rect x="128" y="24" width="12" height="12" />
+              <rect x="128" y="22" width="14" height="14" />
+              <rect x="138" y="14" width="14" height="14" fill="#ffc94d" />
+              <rect x="148" y="24" width="12" height="12" />
             </g>
           )}
-          {/* Volcano cone */}
-          <path d="M62 134 98 46h44l36 88Z" fill="#6b5566" stroke="#1e1428" strokeWidth="3" strokeLinejoin="round" />
+          {/* Volcano cone with rocky & grassy slopes */}
+          <path d="M74 134 114 44h52l40 90Z" fill="#6b5566" stroke="#1e1428" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M76 134 94 94l16 6 24-4 24 8 18-10 28 40Z" fill="#4f8e56" />
           {/* Glowing lava streams down slopes */}
-          <path d="M98 48h8l-6 18 4 16-8 24-6 26h-6l6-28 8-22-4-16Z" fill="#ff7a2f" />
-          <path d="M134 48h8l4 18-6 16 8 24 6 26h-6l-6-28-8-22 6-16Z" fill="#ff7a2f" />
-          <path d="M100 48h4l-5 16 3 16-7 22h-3l6-22-3-16Z" fill="#ffc94d" />
-          <path d="M136 48h4l3 16-5 16 7 22h-3l-6-22 5-16Z" fill="#ffc94d" />
-          {/* Volcano face: sleeping vs angry */}
+          <path d="M116 46h8l-6 18 4 16-8 24-6 28h-6l6-30 8-22-4-16Z" fill="#ff7a2f" />
+          <path d="M156 46h8l4 18-6 16 8 24 6 28h-6l-6-30-8-22 6-16Z" fill="#ff7a2f" />
+          <path d="M118 46h4l-5 16 3 16-7 22h-3l6-22-3-16Z" fill="#ffc94d" />
+          <path d="M158 46h4l3 16-5 16 7 22h-3l-6-22 5-16Z" fill="#ffc94d" />
+          {/* Volcano face: sleeping vs awake/angry with blush */}
+          <rect x="122" y="72" width="5" height="3" fill="#e58a8a" opacity="0.7" />
+          <rect x="153" y="72" width="5" height="3" fill="#e58a8a" opacity="0.7" />
           {run.start === null && !run.over ? (
             <g fill="#1e1428">
-              <rect x="108" y="68" width="7" height="2" />
-              <rect x="125" y="68" width="7" height="2" />
-              <rect x="117" y="76" width="6" height="2" />
+              <rect x="127" y="66" width="7" height="2" />
+              <rect x="146" y="66" width="7" height="2" />
+              <rect x="137" y="74" width="6" height="2" />
             </g>
           ) : mood.sky === 'angry' ? (
             <g fill="#1e1428">
-              <rect x="108" y="66" width="6" height="4" />
-              <rect x="126" y="66" width="6" height="4" />
-              <rect x="114" y="76" width="12" height="4" />
+              <rect x="128" y="64" width="6" height="4" />
+              <rect x="146" y="64" width="6" height="4" />
+              <rect x="134" y="74" width="12" height="4" />
             </g>
-          ) : null}
+          ) : (
+            <g fill="#1e1428">
+              <rect x="129" y="65" width="5" height="3" />
+              <rect x="146" y="65" width="5" height="3" />
+              <rect x="136" y="74" width="8" height="2" />
+            </g>
+          )}
           {/* Climb ledges */}
           {puzzle.rounds.map((_, i) => (
             <line
               key={i}
-              x1={96 - (6 - i) * 5}
-              x2={144 + (6 - i) * 5}
+              x1={116 - (6 - i) * 5}
+              x2={164 + (6 - i) * 5}
               y1={124 - i * 11}
               y2={124 - i * 11}
-              stroke={i < cleared ? '#ff7a2f' : '#cbb8cf55'}
+              stroke={i < cleared ? '#ff7a2f' : '#cbb8cf66'}
               strokeWidth="2.5"
+              strokeDasharray={i < cleared ? undefined : '2 3'}
             />
           ))}
-          {cleared === KABLOOM_ROUNDS && <path d="M120 46V30l12 4-12 4" fill="#ffc94d" stroke="#fff4e0" strokeWidth="1.2" />}
+          {cleared === KABLOOM_ROUNDS && <path d="M140 44V28l12 4-12 4" fill="#ffc94d" stroke="#fff4e0" strokeWidth="1.2" />}
           <circle
             className="kabloom-climber"
-            cx="120"
+            cx="140"
             cy="0"
             r="4.5"
             fill="#fff4e0"
@@ -300,24 +325,30 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
             strokeWidth="2"
             style={{ transform: `translateY(${cleared ? 124 - (cleared - 1) * 11 - 5 : 131}px)` }}
           />
-          {/* Green ground & pixel village */}
-          <rect x="0" y="132" width="240" height="22" fill="#469652" />
-          <rect x="0" y="132" width="240" height="3" fill="#63b568" />
-          <rect x="0" y="154" width="240" height="11" fill="#284b70" />
-          {/* Left cottages */}
-          <rect x="18" y="128" width="16" height="14" fill="#f2e2c4" stroke="#1e1428" strokeWidth="1.5" />
-          <path d="M16 128l10-8 10 8z" fill="#c44536" stroke="#1e1428" strokeWidth="1.5" />
-          <rect x="24" y="135" width="4" height="7" fill="#6e472b" />
-          <rect x="48" y="131" width="14" height="12" fill="#f2e2c4" stroke="#1e1428" strokeWidth="1.5" />
-          <path d="M46 131l9-7 9 7z" fill="#3a86a8" stroke="#1e1428" strokeWidth="1.5" />
-          <rect x="53" y="137" width="4" height="6" fill="#ffc94d" />
-          {/* Right cottages */}
-          <rect x="176" y="130" width="14" height="12" fill="#f2e2c4" stroke="#1e1428" strokeWidth="1.5" />
-          <path d="M174 130l9-7 9 7z" fill="#3a86a8" stroke="#1e1428" strokeWidth="1.5" />
-          <rect x="181" y="136" width="4" height="6" fill="#ffc94d" />
-          <rect x="204" y="128" width="18" height="14" fill="#f2e2c4" stroke="#1e1428" strokeWidth="1.5" />
-          <path d="M202 128l11-8 11 8z" fill="#c44536" stroke="#1e1428" strokeWidth="1.5" />
-          <rect x="211" y="135" width="4" height="7" fill="#6e472b" />
+          {/* Green island shore & ocean strip */}
+          <rect x="0" y="132" width="280" height="19" fill="#469652" />
+          <rect x="0" y="132" width="280" height="3" fill="#63b568" />
+          <rect x="0" y="151" width="280" height="3" fill="#e6cf98" />
+          <rect x="0" y="154" width="280" height="11" fill="#284b70" />
+          <rect x="34" y="158" width="10" height="2" fill="#4d79a3" />
+          <rect x="142" y="160" width="14" height="2" fill="#4d79a3" />
+          <rect x="228" y="157" width="12" height="2" fill="#4d79a3" />
+          {/* Left cottages & trees */}
+          <rect x="12" y="130" width="6" height="8" fill="#2d6e3a" />
+          <rect x="28" y="128" width="16" height="14" fill="#f2e2c4" stroke="#1e1428" strokeWidth="1.5" />
+          <path d="M26 128l10-8 10 8z" fill="#c44536" stroke="#1e1428" strokeWidth="1.5" />
+          <rect x="34" y="135" width="4" height="7" fill="#6e472b" />
+          <rect x="58" y="131" width="14" height="12" fill="#f2e2c4" stroke="#1e1428" strokeWidth="1.5" />
+          <path d="M56 131l9-7 9 7z" fill="#3a86a8" stroke="#1e1428" strokeWidth="1.5" />
+          <rect x="63" y="137" width="4" height="6" fill="#ffc94d" />
+          {/* Right cottages & trees */}
+          <rect x="206" y="130" width="14" height="12" fill="#f2e2c4" stroke="#1e1428" strokeWidth="1.5" />
+          <path d="M204 130l9-7 9 7z" fill="#3a86a8" stroke="#1e1428" strokeWidth="1.5" />
+          <rect x="211" y="136" width="4" height="6" fill="#ffc94d" />
+          <rect x="234" y="128" width="18" height="14" fill="#f2e2c4" stroke="#1e1428" strokeWidth="1.5" />
+          <path d="M232 128l11-8 11 8z" fill="#c44536" stroke="#1e1428" strokeWidth="1.5" />
+          <rect x="241" y="135" width="4" height="7" fill="#6e472b" />
+          <rect x="262" y="130" width="6" height="8" fill="#2d6e3a" />
         </svg>
         {run.start === null && !run.over && (
           <div className="kb-banners">
@@ -344,6 +375,11 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
           WAKE THE VOLCANO
         </button>
       )}
+
+      {/* The verdict sits right above the answer field in a cream pixel card. */}
+      <p role="status" className={note ? 'kb-status kb-status--toast' : 'kb-status'}>
+        {note}
+      </p>
 
       {clock && prompt && !run.over && (
         <form
@@ -469,11 +505,6 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
           </div>
         </div>
       )}
-
-      {/* The verdict sits under the answer field, where a phone keeps it on screen above the keyboard. */}
-      <p role="status" className="kb-status">
-        {note}
-      </p>
 
       {(run.over || cleared > 0) && (
         <div className="kb-card">

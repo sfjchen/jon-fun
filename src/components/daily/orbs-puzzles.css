@@ -392,8 +392,18 @@
   color: var(--color-primary);
 }
 
-.help-hint-inline {
+.help-hint-anchor {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.help-hint-inline {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;

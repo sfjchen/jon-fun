@@ -25,10 +25,10 @@ import { fermiErrorFactor } from '@/lib/publisher-editions/formats'
 import { logResult } from '@/lib/results'
 import './fermi.css'
 
-const SIDE_LABEL: Record<FermiSide, string> = {
-  high: 'Too high · ↑',
-  low: 'Too low · ↓',
-  exact: 'Exact · =',
+const LANDED_LABEL: Record<FermiSide, string> = {
+  high: 'Too High',
+  low: 'Too Low',
+  exact: 'Exact',
 }
 
 const SIDE_ARROW: Record<FermiSide, string> = { high: '↑', low: '↓', exact: '=' }
@@ -273,35 +273,6 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
 
   return (
     <section className="fermi-board mx-auto w-full max-w-xl space-y-4" data-testid="fermi-play">
-      {(started || moves.length > 0) && (
-        <div className={`${card} flex items-center justify-between py-3 font-semibold`}>
-          <div className="flex items-center gap-1.5">
-            {Array.from({ length: FERMI_ROUNDS }, (_, i) => {
-              const done = i < moves.length && !(revealed && i === revealRound)
-              const current = i === activeIndex
-              return (
-                <span
-                  key={i}
-                  className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold tabular-nums ${
-                    current
-                      ? 'bg-[#FF5E3A] text-white'
-                      : done
-                        ? 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300'
-                        : 'bg-[var(--ink-bg)] text-[var(--ink-muted)]'
-                  }`}
-                >
-                  0{i + 1}
-                </span>
-              )
-            })}
-          </div>
-          <p className="text-sm text-[var(--ink-muted)]">No. {puzzle.editionId}</p>
-          <p className="tabular-nums" data-testid={playing ? undefined : 'fermi-result'}>
-            {currentScore !== null ? formatFermiFactor(currentScore) : '—'}
-          </p>
-        </div>
-      )}
-
       {!started && moves.length === 0 && (
         <>
           <div className="rounded-[24px] bg-[#FF5E3A] p-6 text-center text-white shadow-lg sm:p-8">
@@ -544,33 +515,48 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
               </form>
             </div>
           ) : (
-            <div className="mt-5 space-y-4 rounded-2xl bg-black/20 p-4">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <p className="text-xs font-bold tracking-wide text-white/70 uppercase">Your estimate</p>
-                  <p className="text-xl font-extrabold tabular-nums">
-                    {revealedGuess !== undefined ? formatQuantity(revealedGuess) : '—'}
+            <div className="mt-4 space-y-3.5">
+              <div className="rounded-2xl bg-black/15 px-4 py-3">
+                <p className="text-[11px] font-bold tracking-widest text-white/75 uppercase">You guessed</p>
+                <p className="text-2xl font-extrabold tabular-nums">
+                  {revealedGuess !== undefined ? formatQuantity(revealedGuess) : '—'}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border-2 border-[#FFE566] bg-[#fffbf2] px-4 py-3 text-[#191817]">
+                <p className="text-[11px] font-bold tracking-widest text-[#5f5b55] uppercase">Answer</p>
+                <p className="text-2xl font-extrabold tabular-nums">{formatQuantity(round.answer)}</p>
+                <p className="text-xs font-bold text-[#3f3c37]">{round.unit}</p>
+                {(round.source || round.reference) && (
+                  <p className="mt-1.5 text-[11px] text-[#5f5b55]">
+                    Source:{' '}
+                    {round.reference ? (
+                      <a
+                        href={round.reference}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline hover:text-[#191817]"
+                      >
+                        {round.source ?? round.reference}
+                      </a>
+                    ) : (
+                      round.source
+                    )}
                   </p>
-                </div>
-                <div>
-                  <p className="text-xs font-bold tracking-wide text-white/70 uppercase">Official answer</p>
-                  <p className="text-xl font-extrabold text-[#FFE566] tabular-nums">{formatQuantity(round.answer)}</p>
-                </div>
+                )}
               </div>
 
               {revealedFactor !== undefined && revealedSide && revealedGuess !== undefined && (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm font-bold">
-                    <span className="rounded-full bg-black/25 px-2.5 py-0.5 text-xs tracking-wide uppercase">
-                      {SIDE_LABEL[revealedSide]}
-                    </span>
-                    <span className="fermi-stamp rounded-lg border-2 border-[#FFE566] bg-black/25 px-2.5 py-0.5 text-lg font-extrabold text-[#FFE566] tabular-nums">
-                      {formatFermiFactor(revealedFactor)}
-                    </span>
+                <div className="space-y-2.5 pt-1">
+                  <div>
+                    <p className="text-[11px] font-bold tracking-widest text-white/80 uppercase">You landed</p>
+                    <p className="fermi-stamp text-2xl font-extrabold text-[#FFE566] tabular-nums">
+                      {formatFermiFactor(revealedFactor)} {LANDED_LABEL[revealedSide]}
+                    </p>
                   </div>
 
                   {/* Log-scale plot centered on official answer (50%), with crowd histogram when available */}
-                  <div className="relative h-24 w-full overflow-hidden rounded-xl bg-black/20 px-2 pt-3 pb-5">
+                  <div className="relative h-24 w-full overflow-hidden rounded-xl bg-black/15 px-2 pt-3 pb-5">
                     {crowd && (
                       <div className="absolute inset-x-2 top-3 bottom-5 flex items-end gap-0.5">
                         {crowd.bars.map((count, idx) => {
@@ -602,7 +588,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                         You
                       </span>
                     </div>
-                    <div className="absolute inset-x-2 bottom-1 flex justify-between text-[10px] font-bold text-white/70">
+                    <div className="absolute inset-x-2 bottom-1 flex justify-between text-[10px] font-bold text-white/75">
                       <span>÷1,000</span>
                       <span>÷10</span>
                       <span>Answer</span>
@@ -617,7 +603,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                     </p>
                   )}
 
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-black/25">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/20">
                     <div
                       className="h-full rounded-full bg-[#FFE566] transition-[width] duration-300 motion-reduce:transition-none"
                       style={{ width: `${closenessPercent(revealedFactor)}%` }}
@@ -626,38 +612,16 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                 </div>
               )}
 
-              {(round.source || round.reference) && (
-                <p className="text-xs text-white/80">
-                  Source:{' '}
-                  {round.reference ? (
-                    <a
-                      href={round.reference}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline hover:text-white"
-                    >
-                      {round.source ?? round.reference}
-                    </a>
-                  ) : (
-                    round.source
-                  )}
-                </p>
-              )}
-
-              <div className="flex justify-center pt-1">
-                <button
-                  type="button"
-                  className="min-h-11 rounded-full bg-[#FFE566] px-6 py-2 text-sm font-extrabold tracking-wider text-[#191817] uppercase shadow-md hover:brightness-95"
-                  data-hotkey="Enter Space"
-                  onClick={() => setRevealRound(null)}
-                >
-                  {moves.length >= FERMI_ROUNDS
-                    ? 'See result'
-                    : activeIndex + 1 < FERMI_ROUNDS
-                      ? 'Next question'
-                      : 'See result'}
-                </button>
-              </div>
+              <button
+                type="button"
+                className="mt-1 min-h-11 w-full cursor-pointer rounded-full bg-white px-6 py-2.5 text-xs font-extrabold tracking-widest text-[#FF5E3A] uppercase shadow-md hover:brightness-95"
+                data-hotkey="Enter Space"
+                onClick={() => setRevealRound(null)}
+              >
+                {moves.length >= FERMI_ROUNDS
+                  ? 'See results →'
+                  : `Question ${activeIndex + 2} →`}
+              </button>
             </div>
           )}
         </div>
@@ -666,7 +630,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
       {!playing && currentScore !== null && (
         <div className="space-y-3 rounded-[24px] bg-[#FF5E3A] p-6 text-center text-white shadow-lg">
           <p className="text-xs font-extrabold tracking-widest text-white/80 uppercase">Average error factor</p>
-          <h2 className="text-4xl font-extrabold tracking-tight text-[#FFE566] tabular-nums">
+          <h2 className="text-4xl font-extrabold tracking-tight text-[#FFE566] tabular-nums" data-testid="fermi-result">
             {formatFermiFactor(currentScore)}
           </h2>
           <p className="text-sm text-white/90">
@@ -692,7 +656,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
         </div>
       )}
 
-      {moves.length > 0 && (
+      {!playing && moves.length > 0 && (
         <ol className={`${card} space-y-1 text-sm`}>
           {moves.map((guess, i) => {
             const item = puzzle.rounds[i]!

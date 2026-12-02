@@ -417,26 +417,45 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
             className={`relative w-full space-y-2 ${shakeKey > 0 ? 'worldle-shake' : ''}`}
           >
             <div className="flex gap-2">
-              <input
-                type="text"
-                role="combobox"
-                value={draft}
-                onChange={(e) => {
-                  setDraft(e.target.value)
-                  setHighlight(0)
-                  setMenuOpen(true)
-                  setInputError('')
-                }}
-                onFocus={() => setMenuOpen(true)}
-                onKeyDown={handleInputKeyDown}
-                placeholder="Country, territory..."
-                aria-label="Guess a country or territory"
-                aria-autocomplete="list"
-                aria-controls="worldle-suggestions"
-                aria-expanded={menuOpen && suggestions.length > 0}
-                autoComplete="off"
-                className="min-h-11 w-full rounded-full border-2 border-[#84cc16] bg-white px-4 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#65a30d] focus:outline-none"
-              />
+              <div className="relative flex-1">
+                <input
+                  type="text"
+                  role="combobox"
+                  value={draft}
+                  onChange={(e) => {
+                    setDraft(e.target.value)
+                    setHighlight(0)
+                    setMenuOpen(true)
+                    setInputError('')
+                  }}
+                  onFocus={() => setMenuOpen(true)}
+                  onKeyDown={handleInputKeyDown}
+                  placeholder="Country, territory..."
+                  aria-label="Guess a country or territory"
+                  aria-autocomplete="list"
+                  aria-controls="worldle-suggestions"
+                  aria-expanded={menuOpen && suggestions.length > 0}
+                  autoComplete="off"
+                  className="min-h-11 w-full rounded-full border-2 border-[#84cc16] bg-white py-2 pr-10 pl-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#65a30d] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  aria-label="Pick a random territory"
+                  title="Random territory"
+                  onClick={() => {
+                    const pool = WORLDLE_COUNTRIES.filter((c) => !guessedSet.has(c.code))
+                    const pick = pool[Math.floor(Math.random() * pool.length)]
+                    if (pick) {
+                      setDraft(pick.name)
+                      setMenuOpen(false)
+                      setInputError('')
+                    }
+                  }}
+                  className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                >
+                  🎲
+                </button>
+              </div>
               <button
                 type="submit"
                 className={`${button}${draft.trim() ? ' worldle-btn--active' : ''} shrink-0`}

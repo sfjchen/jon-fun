@@ -110,6 +110,14 @@ function TopicPhoto({ topic, side }: { topic: FamousTopic; side: 'left' | 'right
 /**
  * Plots one or two five-year weekly trend series on a shared vertical scale, animating the newly revealed curve.
  */
+/** Formats large search counts compactly (e.g. 1.7B, 12.3M, 45K) matching whosmorefamous.com. */
+function formatSearchCount(n: number): string {
+  if (n >= 1e9) return `${(n / 1e9).toFixed(1).replace(/\.0$/, '')}B`
+  if (n >= 1e6) return `${(n / 1e6).toFixed(1).replace(/\.0$/, '')}M`
+  if (n >= 1e4) return `${Math.round(n / 1e3)}K`
+  return n.toLocaleString('en-US')
+}
+
 function famousVerdict(correct: number, total: number): string {
   const ratio = correct / Math.max(1, total)
   if (ratio >= 1) return 'Terminally online'
@@ -162,7 +170,7 @@ function TrendChart({
           x2={CHART_W - 6}
           y2={CHART_H * 0.5}
           stroke="var(--ink-border)"
-          strokeDasharray="3 3"
+          strokeOpacity="0.45"
         />
         <line
           x1="6"
@@ -304,9 +312,9 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
   }
 
   const displayTotal = (topic: FamousTopic, visibleBefore: boolean) => {
-    if (visibleBefore) return topic.total.toLocaleString('en-US')
-    if (!revealed) return '?'
-    return Math.round(topic.total * revealProgress).toLocaleString('en-US')
+    if (visibleBefore) return formatSearchCount(topic.total)
+    if (!revealed) return '88.8M'
+    return formatSearchCount(Math.round(topic.total * revealProgress))
   }
 
   const emojiStrip = moves
@@ -394,12 +402,12 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <p className="truncate text-sm leading-snug font-bold sm:text-base">{topic.name}</p>
                     <p
-                      className={`text-sm font-extrabold tabular-nums sm:text-base ${
-                        visibleBefore || revealed
-                          ? side === 'left'
+                      className={`text-base font-extrabold tabular-nums sm:text-lg ${
+                        !visibleBefore && !revealed
+                          ? 'famous-counter-pill famous-counter-pill--hidden'
+                          : side === 'left'
                             ? 'text-[var(--pen-a)]'
                             : 'text-[var(--pen-b)]'
-                          : 'text-[var(--pen-b)]'
                       }`}
                     >
                       {displayTotal(topic, visibleBefore)}
