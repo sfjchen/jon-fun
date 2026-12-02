@@ -3,6 +3,7 @@
   "buildCommand": "npm run build",
   "devCommand": "npm run dev",
   "installCommand": "npm install",
+  "ignoreCommand": "git diff --quiet ${VERCEL_GIT_PREVIOUS_SHA:-HEAD^} HEAD -- . ':(exclude)docs' ':(exclude)tests' ':(exclude)e2e' ':(exclude).github' ':(exclude)supabase' ':(exclude)AGENTS.md' ':(exclude)CLAUDE.md' ':(exclude)README.md'",
   "git": {
     "deploymentEnabled": {
       "main": true,
