@@ -54,9 +54,9 @@ overwriting the archive.
 
 ```sh
 # One publisher date from a licensed feed
-node --env-file-if-exists=.env.local --import tsx scripts/publisher-editions.ts refresh kabloom YYYY-MM-DD
+kc run -- node --env-file-if-exists=.env.local --import tsx scripts/publisher-editions.ts refresh kabloom YYYY-MM-DD
 # Historical range from the same feed. Missing dates are reported individually.
-node --env-file-if-exists=.env.local --import tsx scripts/publisher-editions.ts archive kabloom FIRST_DATE LAST_DATE
+kc run -- node --env-file-if-exists=.env.local --import tsx scripts/publisher-editions.ts archive kabloom FIRST_DATE LAST_DATE
 # Capture an edition from an existing public source. Also accepts chainle or headcount.
 node --import tsx scripts/publisher-editions.ts capture orbs 2026-04-29
 # Import and replay the synthetic format fixture without credentials

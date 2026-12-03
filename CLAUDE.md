@@ -6,7 +6,7 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4 + Supabase, deployed to Verce
 
 ## Run
 
-- `npm install && npm run dev` (http://localhost:3000). Env in `.env.local`, names listed in `README.md`.
+- `npm install && npm run dev` (http://localhost:3000). Env in macOS Keychain via `kc` (see AGENTS.md), names listed in `README.md`.
 - `npm run lint`, `npm run type-check`, `npm test` (unit tests in `tests/`). `npm run build` before pushing risky changes.
 - Work in `~/dev/jon-fun`, never a copy under Desktop or Documents (iCloud evicts files and makes `* 2.*` conflict copies there).
 

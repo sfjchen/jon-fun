@@ -9,7 +9,7 @@ Read `CLAUDE.md` first: run, test, migrations, deploy, docs and conventions are 
 - Lean, fast, simple. Smallest change that meets the goal. No extra docs, verbose copy or new test files beyond 1 per game. Verify with `npm run type-check`, `npm run lint`, `npm test` and a quick browser check.
 - Commit, push and deploy everything, always. A push to `main` deploys to sfjc.dev. Check the Vercel build is Ready before calling it live.
 - Work in `~/dev/jon-fun`. Other sessions share this checkout and leave uncommitted work, so run `git status` first, and use `git worktree add ~/dev/<name> origin/main` for a broad change. A worktree with a symlinked `node_modules` needs `npx next dev --webpack`.
-- Vercel and Supabase CLIs are already logged in and linked (`vercel ls`, `vercel env ls production`, `npm run db:push`). Env keys are in `.env.local`. Never ask for tokens.
+- Vercel and Supabase CLIs are already logged in and linked (`vercel ls`, `vercel env ls production`, `npm run db:push`). Env keys are in macOS Keychain (`kc ls`, project `jon-fun`): `npm run dev` loads them, other commands run as `kc run -- <cmd>`. Refresh from Vercel with `vercel env pull /tmp/j.env && kc import /tmp/j.env && rm /tmp/j.env`, never into `.env.local`. Never ask for tokens.
 
 ## Habits that prevent failed commands
 

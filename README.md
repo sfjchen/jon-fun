@@ -19,7 +19,7 @@ Built with Next.js 16 (App Router), TypeScript, Tailwind v4 and Supabase (Postgr
 
 ```bash
 npm install
-# create .env.local with the variables below
+# create .env.local with the variables below (on the owner's Mac they live in Keychain: kc import)
 npm run dev                  # http://localhost:3000
 ```
 
@@ -55,7 +55,7 @@ Docs:
 
 ## Environment variables
 
-Set in `.env.local` locally and in the Vercel dashboard for production.
+Set in `.env.local` locally (macOS Keychain via `kc` on the owner's Mac) and in the Vercel dashboard for production.
 
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY` (recommended, server routes that bypass RLS)
