@@ -1,0 +1,33 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 130,
+  "sourceDate": "2026-12-03",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q705",
+        "prompt": "How many Kinder Surprise eggs would it take to weigh as much as one ostrich egg?",
+        "unit": "Kinder eggs",
+        "answer": 75,
+        "source": "San Diego Zoo and Kinder pack label"
+      },
+      {
+        "id": "q702",
+        "prompt": "How many hazelnuts go into one jar of Nutella?",
+        "unit": "hazelnuts",
+        "answer": 52,
+        "source": "Nutella FAQ (Ferrero)",
+        "qualifier": "One 400 g (14 oz) jar."
+      },
+      {
+        "id": "q708",
+        "prompt": "How many jars of Nutella are sold around the world each day?",
+        "unit": "jars",
+        "answer": 2100000,
+        "source": "QuiFinanza and L'Unione Sarda, 2021-22"
+      }
+    ]
+  }
+}

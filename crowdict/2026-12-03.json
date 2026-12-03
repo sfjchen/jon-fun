@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 50,
+  "sourceDate": "2026-12-03",
+  "sourceUrl": "https://crowdict.com/archive/50",
+  "payload": {
+    "prompts": [
+      {
+        "id": "music-festival",
+        "text": "Name a music festival",
+        "category": "music",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Coachella",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Woodstock",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Lollapalooza",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Glastonbury",
+            "band": 2
+          },
+          {
+            "aid": 28,
+            "canonical": "Burning Man",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Bonnaroo",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Tomorrowland",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Electric Daisy Carnival",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Rolling Loud",
+            "band": 1
+          },
+          {
+            "aid": 53,
+            "canonical": "Fyre Festival",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.704
+          ],
+          [
+            2,
+            0.069
+          ],
+          [
+            3,
+            0.04
+          ],
+          [
+            1,
+            0.037
+          ],
+          [
+            28,
+            0.032
+          ]
+        ],
+        "others": 0.118
+      },
+      {
+        "id": "waterfall",
+        "text": "Name a famous waterfall",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Niagara Falls",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Victoria Falls",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Angel Falls",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Iguazu Falls",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Yosemite Falls",
+            "band": 2
+          },
+          {
+            "aid": 8,
+            "canonical": "Multnomah Falls",
+            "band": 1
+          },
+          {
+            "aid": 15,
+            "canonical": "Yellowstone Falls",
+            "band": 1
+          },
+          {
+            "aid": 27,
+            "canonical": "Great Falls",
+            "band": 1
+          },
+          {
+            "aid": 28,
+            "canonical": "Ruby Falls",
+            "band": 1
+          },
+          {
+            "aid": 114,
+            "canonical": "Paradise Falls",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.91
+          ],
+          [
+            1,
+            0.022
+          ],
+          [
+            3,
+            0.017
+          ],
+          [
+            2,
+            0.008
+          ],
+          [
+            4,
+            0.006
+          ]
+        ],
+        "others": 0.037
+      },
+      {
+        "id": "famous-painter",
+        "text": "Name a well-known painter",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 2,
+            "canonical": "Pablo Picasso",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Vincent van Gogh",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Leonardo da Vinci",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Claude Monet",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Michelangelo",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Salvador Dalí",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Rembrandt",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Frida Kahlo",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Andy Warhol",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Henri Matisse",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            2,
+            0.22
+          ],
+          [
+            1,
+            0.21
+          ],
+          [
+            0,
+            0.12
+          ],
+          [
+            3,
+            0.08
+          ],
+          [
+            4,
+            0.05
+          ]
+        ],
+        "others": 0.32
+      },
+      {
+        "id": "kanto-pokemon",
+        "text": "Name a Pokémon from the original 151 in the Kanto Pokédex",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Pikachu",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Charizard",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Charmander",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Bulbasaur",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Squirtle",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Mewtwo",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Eevee",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Jigglypuff",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Snorlax",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Meowth",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.8
+          ],
+          [
+            2,
+            0.064
+          ],
+          [
+            7,
+            0.036
+          ],
+          [
+            5,
+            0.015
+          ],
+          [
+            6,
+            0.012
+          ]
+        ],
+        "others": 0.073
+      },
+      {
+        "id": "shakespeare-play",
+        "text": "Name a play by Shakespeare",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Romeo and Juliet",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Hamlet",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Macbeth",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Othello",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "A Midsummer Night's Dream",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Julius Caesar",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "King Lear",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "The Merchant of Venice",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "The Taming of the Shrew",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "The Tempest",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.762
+          ],
+          [
+            1,
+            0.119
+          ],
+          [
+            2,
+            0.069
+          ],
+          [
+            3,
+            0.01
+          ],
+          [
+            4,
+            0.008
+          ]
+        ],
+        "others": 0.032
+      },
+      {
+        "id": "my-chemical-romance-song",
+        "text": "Name a song by My Chemical Romance",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Welcome to the Black Parade",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Teenagers",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Helena",
+            "band": 3
+          },
+          {
+            "aid": 56,
+            "canonical": "Romance",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "I'm Not Okay (I Promise)",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Na Na Na (Na Na Na Na Na Na Na Na Na)",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "The Ghost of You",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "I Don't Love You",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Cancer",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Sing",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.45
+          ],
+          [
+            3,
+            0.165
+          ],
+          [
+            2,
+            0.102
+          ],
+          [
+            56,
+            0.045
+          ],
+          [
+            1,
+            0.024
+          ]
+        ],
+        "others": 0.214
+      },
+      {
+        "id": "nyc-neighborhood",
+        "text": "Name a neighborhood or borough in New York City",
+        "category": "places",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Manhattan",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Brooklyn",
+            "band": 3
+          },
+          {
+            "aid": 10,
+            "canonical": "The Bronx",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Queens",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Harlem",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "SoHo",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Upper East Side",
+            "band": 1
+          },
+          {
+            "aid": 19,
+            "canonical": "Financial District",
+            "band": 1
+          },
+          {
+            "aid": 22,
+            "canonical": "Staten Island",
+            "band": 1
+          },
+          {
+            "aid": 26,
+            "canonical": "Times Square",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.313
+          ],
+          [
+            1,
+            0.224
+          ],
+          [
+            10,
+            0.183
+          ],
+          [
+            4,
+            0.098
+          ],
+          [
+            2,
+            0.028
+          ]
+        ],
+        "others": 0.154
+      },
+      {
+        "id": "gift-for-mum",
+        "text": "Name a gift you might give your mother",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Flowers",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "A card",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "A necklace",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Jewelry",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "A candle",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Chocolate",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Perfume",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "A bouquet of roses",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "A mug",
+            "band": 1
+          },
+          {
+            "aid": 149,
+            "canonical": "Money",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.562
+          ],
+          [
+            2,
+            0.059
+          ],
+          [
+            6,
+            0.049
+          ],
+          [
+            3,
+            0.046
+          ],
+          [
+            5,
+            0.039
+          ]
+        ],
+        "others": 0.245
+      },
+      {
+        "id": "vitamin-or-mineral",
+        "text": "Name a vitamin or a dietary mineral",
+        "category": "body",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Vitamin C",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Vitamin D",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Vitamin A",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Iron",
+            "band": 2
+          },
+          {
+            "aid": 37,
+            "canonical": "Vitamin B complex",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Calcium",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Vitamin B12",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Zinc",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Magnesium",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Sodium",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.469
+          ],
+          [
+            1,
+            0.209
+          ],
+          [
+            4,
+            0.064
+          ],
+          [
+            2,
+            0.058
+          ],
+          [
+            37,
+            0.049
+          ]
+        ],
+        "others": 0.151
+      },
+      {
+        "id": "video-game",
+        "text": "Name a video game",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Minecraft",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Fortnite",
+            "band": 3
+          },
+          {
+            "aid": 8,
+            "canonical": "Roblox",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Grand Theft Auto V",
+            "band": 2
+          },
+          {
+            "aid": 170,
+            "canonical": "Mario Kart",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Super Mario Bros.",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Pac-Man",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Call of Duty",
+            "band": 1
+          },
+          {
+            "aid": 163,
+            "canonical": "The Legend of Zelda",
+            "band": 1
+          },
+          {
+            "aid": 171,
+            "canonical": "Pokémon",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.32
+          ],
+          [
+            2,
+            0.256
+          ],
+          [
+            8,
+            0.054
+          ],
+          [
+            3,
+            0.052
+          ],
+          [
+            170,
+            0.049
+          ]
+        ],
+        "others": 0.269
+      }
+    ],
+    "boardVersion": "0c995ad0f7d7"
+  }
+}

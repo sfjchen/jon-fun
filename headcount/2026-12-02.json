@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 43,
+  "sourceDate": "2026-12-02",
+  "sourceUrl": "https://headcountgame.com/archive/43",
+  "payload": {
+    "date": "2026-12-02",
+    "party": {
+      "date": "2026-12-02",
+      "number": 43,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Leftover pizza: warm it up or eat it cold?",
+          "options": [
+            "Warm it up",
+            "Eat it cold"
+          ],
+          "crowd": [
+            62,
+            38
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Of these, your kind of camping?",
+          "options": [
+            "Cabin",
+            "Tent",
+            "Never camping",
+            "RV (camper)"
+          ],
+          "crowd": [
+            32,
+            26,
+            25,
+            17
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many seconds can you hold your breath?",
+          "unit": "seconds",
+          "median": 45
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to card game?",
+          "options": [
+            "Uno",
+            "Poker",
+            "Solitaire",
+            "Go Fish"
+          ],
+          "crowd": [
+            64,
+            22,
+            10,
+            4
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "A neighbor catches you dancing alone through your window. You...",
+          "options": [
+            "Close the curtains",
+            "Dive out of view",
+            "Keep dancing",
+            "Wave"
+          ],
+          "crowd": [
+            37,
+            27,
+            19,
+            17
+          ]
+        }
+      ]
+    }
+  }
+}

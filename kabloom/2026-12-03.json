@@ -1,0 +1,1050 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 39,
+  "sourceDate": "2026-12-03",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Science",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name an element that's also a color.",
+        "accepted": [
+          "element:xe-gold",
+          "element:xe-silver",
+          "element:xe-copper",
+          "element:xe-platinum",
+          "element:xe-cobalt",
+          "element:xe-neon",
+          "element:xe-carbon",
+          "element:xe-zinc",
+          "element:xe-nickel"
+        ],
+        "publisherQuestion": {
+          "text": "Name an element that's also a color.",
+          "short": "Also a color",
+          "seconds": 25,
+          "accept": [
+            "element:xe-gold",
+            "element:xe-silver",
+            "element:xe-copper",
+            "element:xe-platinum",
+            "element:xe-cobalt",
+            "element:xe-neon"
+          ],
+          "obvious": [
+            "element:xe-gold"
+          ],
+          "top": [
+            "Gold",
+            "Silver",
+            "Copper",
+            "Platinum",
+            "Cobalt",
+            "Neon"
+          ],
+          "obviousName": "Gold",
+          "says": {
+            "element:xe-iron": "Iron is a metal, not a color.",
+            "element:xe-carbon": "Carbon isn't a color.",
+            "element:xe-lead": "Lead grey, maybe. Not quite a color on its own."
+          },
+          "hint": "Think of a first-place medal."
+        }
+      },
+      {
+        "prompt": "Think of an element whose name ends in \"-on\".",
+        "accepted": [
+          "element:xe-carbon",
+          "element:xe-neon",
+          "element:xe-iron",
+          "element:xe-silicon",
+          "element:xe-boron",
+          "element:xe-argon",
+          "element:xe-krypton",
+          "element:xe-xenon",
+          "element:xe-radon",
+          "element:xe-oganesson"
+        ],
+        "publisherQuestion": {
+          "text": "Think of an element whose name ends in \"-on\".",
+          "short": "Ends in -on",
+          "seconds": 25,
+          "accept": [
+            "element:xe-carbon",
+            "element:xe-neon",
+            "element:xe-iron",
+            "element:xe-silicon",
+            "element:xe-boron",
+            "element:xe-argon",
+            "element:xe-krypton",
+            "element:xe-xenon",
+            "element:xe-radon",
+            "element:xe-oganesson"
+          ],
+          "obvious": [
+            "element:xe-carbon"
+          ],
+          "top": [
+            "Carbon",
+            "Neon",
+            "Iron",
+            "Silicon",
+            "Boron",
+            "Argon",
+            "Krypton",
+            "Xenon"
+          ],
+          "obviousName": "Carbon",
+          "says": {
+            "element:xe-oxygen": "Oxygen ends in -gen.",
+            "element:xe-hydrogen": "Hydrogen ends in -gen.",
+            "element:xe-nitrogen": "Nitrogen ends in -gen.",
+            "element:xe-helium": "Helium ends in -ium.",
+            "element:xe-sodium": "Sodium ends in -ium.",
+            "element:xe-calcium": "Calcium ends in -ium.",
+            "element:xe-uranium": "Uranium ends in -ium."
+          },
+          "hint": "Diamonds are made of it."
+        }
+      },
+      {
+        "prompt": "Pick an element your body is made of.",
+        "accepted": [
+          "element:xe-oxygen",
+          "element:xe-carbon",
+          "element:xe-hydrogen",
+          "element:xe-nitrogen",
+          "element:xe-calcium",
+          "element:xe-phosphorus",
+          "element:xe-potassium",
+          "element:xe-sulfur",
+          "element:xe-sodium",
+          "element:xe-chlorine",
+          "element:xe-magnesium",
+          "element:xe-iron",
+          "element:xe-zinc",
+          "element:xe-copper",
+          "element:xe-iodine",
+          "element:xe-selenium",
+          "element:xe-fluorine",
+          "element:xe-manganese",
+          "element:xe-cobalt",
+          "element:xe-molybdenum",
+          "element:xe-chromium",
+          "element:xe-silicon",
+          "element:xe-boron",
+          "element:xe-nickel",
+          "element:xe-lithium",
+          "element:xe-bromine",
+          "element:xe-vanadium",
+          "element:xe-gold",
+          "element:xe-yttrium",
+          "element:xe-aluminum",
+          "element:xe-tin"
+        ],
+        "publisherQuestion": {
+          "text": "Pick an element your body is made of.",
+          "short": "In your body",
+          "seconds": 25,
+          "accept": [
+            "element:xe-oxygen",
+            "element:xe-carbon",
+            "element:xe-hydrogen",
+            "element:xe-nitrogen",
+            "element:xe-calcium",
+            "element:xe-phosphorus",
+            "element:xe-potassium",
+            "element:xe-sulfur",
+            "element:xe-sodium",
+            "element:xe-chlorine",
+            "element:xe-magnesium",
+            "element:xe-iron",
+            "element:xe-zinc",
+            "element:xe-copper",
+            "element:xe-iodine",
+            "element:xe-selenium",
+            "element:xe-fluorine",
+            "element:xe-manganese",
+            "element:xe-cobalt",
+            "element:xe-molybdenum",
+            "element:xe-chromium",
+            "element:xe-silicon",
+            "element:xe-boron",
+            "element:xe-nickel",
+            "element:xe-lithium",
+            "element:xe-bromine",
+            "element:xe-vanadium"
+          ],
+          "obvious": [
+            "element:xe-oxygen",
+            "element:xe-calcium"
+          ],
+          "top": [
+            "Oxygen",
+            "Carbon",
+            "Hydrogen",
+            "Nitrogen",
+            "Calcium",
+            "Phosphorus",
+            "Potassium",
+            "Sulfur"
+          ],
+          "obviousName": "Oxygen"
+        }
+      },
+      {
+        "prompt": "Which element is named after a planet?",
+        "accepted": [
+          "element:xe-uranium",
+          "element:xe-mercury",
+          "element:xe-plutonium",
+          "element:xe-neptunium",
+          "element:xe-tellurium",
+          "element:xe-cerium"
+        ],
+        "publisherQuestion": {
+          "text": "Which element is named after a planet?",
+          "short": "Named after a planet",
+          "seconds": 25,
+          "accept": [
+            "element:xe-uranium",
+            "element:xe-mercury",
+            "element:xe-plutonium",
+            "element:xe-neptunium",
+            "element:xe-tellurium",
+            "element:xe-cerium"
+          ],
+          "obvious": [
+            "element:xe-uranium"
+          ],
+          "top": [
+            "Uranium",
+            "Mercury",
+            "Plutonium",
+            "Neptunium",
+            "Tellurium",
+            "Cerium"
+          ],
+          "obviousName": "Uranium",
+          "says": {
+            "element:xe-helium": "Named after the Sun, not a planet.",
+            "element:xe-selenium": "Named after the Moon, not a planet.",
+            "element:xe-gold": "Gold isn't named after anything in space."
+          }
+        }
+      },
+      {
+        "prompt": "Name a precious metal.",
+        "accepted": [
+          "element:xe-gold",
+          "element:xe-silver",
+          "element:xe-platinum",
+          "element:xe-palladium",
+          "element:xe-rhodium",
+          "element:xe-iridium",
+          "element:xe-osmium",
+          "element:xe-ruthenium"
+        ],
+        "publisherQuestion": {
+          "text": "Name a precious metal.",
+          "short": "A precious metal",
+          "seconds": 25,
+          "accept": [
+            "element:xe-gold",
+            "element:xe-silver",
+            "element:xe-platinum",
+            "element:xe-palladium",
+            "element:xe-rhodium",
+            "element:xe-iridium",
+            "element:xe-osmium",
+            "element:xe-ruthenium"
+          ],
+          "obvious": [
+            "element:xe-gold"
+          ],
+          "top": [
+            "Gold",
+            "Silver",
+            "Platinum",
+            "Palladium",
+            "Rhodium",
+            "Iridium",
+            "Osmium",
+            "Ruthenium"
+          ],
+          "obviousName": "Gold",
+          "says": {
+            "element:xe-copper": "Useful, but not a precious metal.",
+            "element:xe-titanium": "Strong, but not a precious metal.",
+            "element:xe-iron": "Useful, but not a precious metal.",
+            "element:xe-aluminum": "Useful, but not a precious metal.",
+            "element:xe-nickel": "Useful, but not a precious metal.",
+            "element:xe-cobalt": "Useful, but not a precious metal."
+          }
+        }
+      },
+      {
+        "prompt": "What element is found in diamonds?",
+        "accepted": [
+          "element:xe-carbon",
+          "element:xe-boron",
+          "element:xe-nitrogen",
+          "element:xe-hydrogen"
+        ],
+        "publisherQuestion": {
+          "text": "What element is found in diamonds?",
+          "short": "In diamonds",
+          "seconds": 25,
+          "accept": [
+            "element:xe-carbon",
+            "element:xe-boron",
+            "element:xe-nitrogen",
+            "element:xe-hydrogen"
+          ],
+          "obvious": [
+            "element:xe-carbon"
+          ],
+          "top": [
+            "Carbon",
+            "Boron",
+            "Nitrogen",
+            "Hydrogen"
+          ],
+          "obviousName": "Carbon",
+          "says": {
+            "element:xe-silicon": "That's in moissanite, a diamond look-alike.",
+            "element:xe-zirconium": "That's cubic zirconia, the fake.",
+            "element:xe-oxygen": "Not in a diamond.",
+            "element:xe-gold": "Only in the ring around it.",
+            "element:xe-platinum": "Only in the ring around it.",
+            "element:xe-silver": "Only in the ring around it."
+          }
+        }
+      },
+      {
+        "prompt": "Coal is made of which element?",
+        "accepted": [
+          "element:xe-carbon",
+          "element:xe-sulfur",
+          "element:xe-hydrogen",
+          "element:xe-oxygen",
+          "element:xe-nitrogen"
+        ],
+        "publisherQuestion": {
+          "text": "Coal is made of which element?",
+          "short": "In coal",
+          "seconds": 25,
+          "accept": [
+            "element:xe-carbon",
+            "element:xe-sulfur",
+            "element:xe-hydrogen",
+            "element:xe-oxygen",
+            "element:xe-nitrogen"
+          ],
+          "obvious": [
+            "element:xe-carbon"
+          ],
+          "top": [
+            "Carbon",
+            "Sulfur",
+            "Hydrogen",
+            "Oxygen",
+            "Nitrogen"
+          ],
+          "obviousName": "Carbon",
+          "says": {
+            "element:xe-iron": "Coal is burned to make iron. It doesn't hold any.",
+            "element:xe-uranium": "That's nuclear fuel, not coal."
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "element:xe-gold",
+        "label": "Gold (element)",
+        "aliases": [
+          "Au",
+          "Oro",
+          "Ouro",
+          "Goud",
+          "Glod"
+        ]
+      },
+      {
+        "id": "element:xe-silver",
+        "label": "Silver (element)",
+        "aliases": [
+          "Ag",
+          "Plata",
+          "Prata",
+          "Argento",
+          "Argent",
+          "Silber",
+          "Zilver",
+          "Silvr"
+        ]
+      },
+      {
+        "id": "element:xe-copper",
+        "label": "Copper (element)",
+        "aliases": [
+          "Cu",
+          "Cobre",
+          "Rame",
+          "Cuivre",
+          "Kupfer",
+          "Koper",
+          "Coper",
+          "Coppor",
+          "Copar"
+        ]
+      },
+      {
+        "id": "element:xe-platinum",
+        "label": "Platinum (element)",
+        "aliases": [
+          "Pt",
+          "Platino",
+          "Platina",
+          "Platine",
+          "Platnum",
+          "Platinium",
+          "Platin"
+        ]
+      },
+      {
+        "id": "element:xe-cobalt",
+        "label": "Cobalt (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-neon",
+        "label": "Neon (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-carbon",
+        "label": "Carbon (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-zinc",
+        "label": "Zinc (element)",
+        "aliases": [
+          "Zink",
+          "Zn",
+          "Zinco",
+          "Zync",
+          "Cinc"
+        ]
+      },
+      {
+        "id": "element:xe-nickel",
+        "label": "Nickel (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-iron",
+        "label": "Iron (element)",
+        "aliases": [
+          "Fe",
+          "Hierro",
+          "Ferro",
+          "Fer",
+          "Eisen",
+          "IJzer",
+          "Iorn"
+        ]
+      },
+      {
+        "id": "element:xe-silicon",
+        "label": "Silicon (element)",
+        "aliases": [
+          "Silicium"
+        ]
+      },
+      {
+        "id": "element:xe-boron",
+        "label": "Boron (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-argon",
+        "label": "Argon (element)",
+        "aliases": [
+          "Argonio",
+          "Argônio",
+          "Argonn"
+        ]
+      },
+      {
+        "id": "element:xe-krypton",
+        "label": "Krypton (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-xenon",
+        "label": "Xenon (element)",
+        "aliases": [
+          "Zenon"
+        ]
+      },
+      {
+        "id": "element:xe-radon",
+        "label": "Radon (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-oganesson",
+        "label": "Oganesson (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-oxygen",
+        "label": "Oxygen (element)",
+        "aliases": [
+          "O2",
+          "Oxigeno",
+          "Oxígeno",
+          "Ossigeno",
+          "Oxigênio",
+          "Oxigenio",
+          "Oxygène",
+          "Sauerstoff",
+          "Zuurstof",
+          "Oxigen",
+          "Oxygin"
+        ]
+      },
+      {
+        "id": "element:xe-hydrogen",
+        "label": "Hydrogen (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-nitrogen",
+        "label": "Nitrogen (element)",
+        "aliases": [
+          "N2",
+          "Nitrogeno",
+          "Nitrógeno",
+          "Azoto",
+          "Nitrogênio",
+          "Nitrogenio",
+          "Azote",
+          "Stickstoff",
+          "Stikstof",
+          "Nitrogin",
+          "Nitrogan"
+        ]
+      },
+      {
+        "id": "element:xe-calcium",
+        "label": "Calcium (element)",
+        "aliases": [
+          "Calcum",
+          "Calsium",
+          "Calcio",
+          "Cálcio",
+          "Kalzium",
+          "calciu"
+        ]
+      },
+      {
+        "id": "element:xe-phosphorus",
+        "label": "Phosphorus (element)",
+        "aliases": [
+          "Phosphorous",
+          "Phosporus",
+          "Fosforo",
+          "Fósforo",
+          "Fosfor",
+          "Phosphore",
+          "Phosphor"
+        ]
+      },
+      {
+        "id": "element:xe-potassium",
+        "label": "Potassium (element)",
+        "aliases": [
+          "Potasium",
+          "potasio",
+          "potássio",
+          "kalium"
+        ]
+      },
+      {
+        "id": "element:xe-sulfur",
+        "label": "Sulfur (element)",
+        "aliases": [
+          "Sulphur"
+        ]
+      },
+      {
+        "id": "element:xe-sodium",
+        "label": "Sodium (element)",
+        "aliases": [
+          "sodio",
+          "natrium",
+          "soduim"
+        ]
+      },
+      {
+        "id": "element:xe-chlorine",
+        "label": "Chlorine (element)",
+        "aliases": [
+          "Clorine",
+          "Chlorin",
+          "Chlorene",
+          "Cloro",
+          "Chlore",
+          "Chlor",
+          "Chloor"
+        ]
+      },
+      {
+        "id": "element:xe-magnesium",
+        "label": "Magnesium (element)",
+        "aliases": [
+          "Magnesum",
+          "magnesio"
+        ]
+      },
+      {
+        "id": "element:xe-iodine",
+        "label": "Iodine (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-selenium",
+        "label": "Selenium (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-fluorine",
+        "label": "Fluorine (element)",
+        "aliases": [
+          "Flourine",
+          "Florine",
+          "Fluorin",
+          "Fluor",
+          "Flúor",
+          "Fluoro"
+        ]
+      },
+      {
+        "id": "element:xe-manganese",
+        "label": "Manganese (element)",
+        "aliases": [
+          "Manganeese"
+        ]
+      },
+      {
+        "id": "element:xe-molybdenum",
+        "label": "Molybdenum (element)",
+        "aliases": [
+          "Molybdenium"
+        ]
+      },
+      {
+        "id": "element:xe-chromium",
+        "label": "Chromium (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-lithium",
+        "label": "Lithium (element)",
+        "aliases": [
+          "Lithum"
+        ]
+      },
+      {
+        "id": "element:xe-bromine",
+        "label": "Bromine (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-vanadium",
+        "label": "Vanadium (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-yttrium",
+        "label": "Yttrium (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-aluminum",
+        "label": "Aluminum (element)",
+        "aliases": [
+          "Aluminium",
+          "Aluminio",
+          "Alumínio",
+          "Alluminio",
+          "Alu",
+          "Alumium",
+          "Alumimum"
+        ]
+      },
+      {
+        "id": "element:xe-tin",
+        "label": "Tin (element)",
+        "aliases": [
+          "Sn",
+          "Estaño",
+          "Estano",
+          "Stagno",
+          "Estanho",
+          "Étain",
+          "Etain",
+          "Zinn",
+          "Tinn"
+        ]
+      },
+      {
+        "id": "element:xe-uranium",
+        "label": "Uranium (element)",
+        "aliases": [
+          "Uranus"
+        ]
+      },
+      {
+        "id": "element:xe-mercury",
+        "label": "Mercury (element)",
+        "aliases": [
+          "mercurio",
+          "mercure",
+          "quecksilber",
+          "kwik",
+          "azogue"
+        ]
+      },
+      {
+        "id": "element:xe-plutonium",
+        "label": "Plutonium (element)",
+        "aliases": [
+          "Pluto",
+          "Pluton"
+        ]
+      },
+      {
+        "id": "element:xe-neptunium",
+        "label": "Neptunium (element)",
+        "aliases": [
+          "Neptune"
+        ]
+      },
+      {
+        "id": "element:xe-tellurium",
+        "label": "Tellurium (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-cerium",
+        "label": "Cerium (element)",
+        "aliases": [
+          "Ceres"
+        ]
+      },
+      {
+        "id": "element:xe-palladium",
+        "label": "Palladium (element)",
+        "aliases": [
+          "Paladium"
+        ]
+      },
+      {
+        "id": "element:xe-rhodium",
+        "label": "Rhodium (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-iridium",
+        "label": "Iridium (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-osmium",
+        "label": "Osmium (element)",
+        "aliases": []
+      },
+      {
+        "id": "element:xe-ruthenium",
+        "label": "Ruthenium (element)",
+        "aliases": []
+      }
+    ],
+    "publisherDay": {
+      "n": 39,
+      "start": "t_science",
+      "questions": [
+        {
+          "text": "Name an element that's also a color.",
+          "short": "Also a color",
+          "seconds": 25,
+          "accept": [
+            "element:xe-gold",
+            "element:xe-silver",
+            "element:xe-copper",
+            "element:xe-platinum",
+            "element:xe-cobalt",
+            "element:xe-neon"
+          ],
+          "obvious": [
+            "element:xe-gold"
+          ],
+          "top": [
+            "Gold",
+            "Silver",
+            "Copper",
+            "Platinum",
+            "Cobalt",
+            "Neon"
+          ],
+          "obviousName": "Gold",
+          "says": {
+            "element:xe-iron": "Iron is a metal, not a color.",
+            "element:xe-carbon": "Carbon isn't a color.",
+            "element:xe-lead": "Lead grey, maybe. Not quite a color on its own."
+          },
+          "hint": "Think of a first-place medal."
+        },
+        {
+          "text": "Think of an element whose name ends in \"-on\".",
+          "short": "Ends in -on",
+          "seconds": 25,
+          "accept": [
+            "element:xe-carbon",
+            "element:xe-neon",
+            "element:xe-iron",
+            "element:xe-silicon",
+            "element:xe-boron",
+            "element:xe-argon",
+            "element:xe-krypton",
+            "element:xe-xenon",
+            "element:xe-radon",
+            "element:xe-oganesson"
+          ],
+          "obvious": [
+            "element:xe-carbon"
+          ],
+          "top": [
+            "Carbon",
+            "Neon",
+            "Iron",
+            "Silicon",
+            "Boron",
+            "Argon",
+            "Krypton",
+            "Xenon"
+          ],
+          "obviousName": "Carbon",
+          "says": {
+            "element:xe-oxygen": "Oxygen ends in -gen.",
+            "element:xe-hydrogen": "Hydrogen ends in -gen.",
+            "element:xe-nitrogen": "Nitrogen ends in -gen.",
+            "element:xe-helium": "Helium ends in -ium.",
+            "element:xe-sodium": "Sodium ends in -ium.",
+            "element:xe-calcium": "Calcium ends in -ium.",
+            "element:xe-uranium": "Uranium ends in -ium."
+          },
+          "hint": "Diamonds are made of it."
+        },
+        {
+          "text": "Pick an element your body is made of.",
+          "short": "In your body",
+          "seconds": 25,
+          "accept": [
+            "element:xe-oxygen",
+            "element:xe-carbon",
+            "element:xe-hydrogen",
+            "element:xe-nitrogen",
+            "element:xe-calcium",
+            "element:xe-phosphorus",
+            "element:xe-potassium",
+            "element:xe-sulfur",
+            "element:xe-sodium",
+            "element:xe-chlorine",
+            "element:xe-magnesium",
+            "element:xe-iron",
+            "element:xe-zinc",
+            "element:xe-copper",
+            "element:xe-iodine",
+            "element:xe-selenium",
+            "element:xe-fluorine",
+            "element:xe-manganese",
+            "element:xe-cobalt",
+            "element:xe-molybdenum",
+            "element:xe-chromium",
+            "element:xe-silicon",
+            "element:xe-boron",
+            "element:xe-nickel",
+            "element:xe-lithium",
+            "element:xe-bromine",
+            "element:xe-vanadium"
+          ],
+          "obvious": [
+            "element:xe-oxygen",
+            "element:xe-calcium"
+          ],
+          "top": [
+            "Oxygen",
+            "Carbon",
+            "Hydrogen",
+            "Nitrogen",
+            "Calcium",
+            "Phosphorus",
+            "Potassium",
+            "Sulfur"
+          ],
+          "obviousName": "Oxygen"
+        },
+        {
+          "text": "Which element is named after a planet?",
+          "short": "Named after a planet",
+          "seconds": 25,
+          "accept": [
+            "element:xe-uranium",
+            "element:xe-mercury",
+            "element:xe-plutonium",
+            "element:xe-neptunium",
+            "element:xe-tellurium",
+            "element:xe-cerium"
+          ],
+          "obvious": [
+            "element:xe-uranium"
+          ],
+          "top": [
+            "Uranium",
+            "Mercury",
+            "Plutonium",
+            "Neptunium",
+            "Tellurium",
+            "Cerium"
+          ],
+          "obviousName": "Uranium",
+          "says": {
+            "element:xe-helium": "Named after the Sun, not a planet.",
+            "element:xe-selenium": "Named after the Moon, not a planet.",
+            "element:xe-gold": "Gold isn't named after anything in space."
+          }
+        },
+        {
+          "text": "Name a precious metal.",
+          "short": "A precious metal",
+          "seconds": 25,
+          "accept": [
+            "element:xe-gold",
+            "element:xe-silver",
+            "element:xe-platinum",
+            "element:xe-palladium",
+            "element:xe-rhodium",
+            "element:xe-iridium",
+            "element:xe-osmium",
+            "element:xe-ruthenium"
+          ],
+          "obvious": [
+            "element:xe-gold"
+          ],
+          "top": [
+            "Gold",
+            "Silver",
+            "Platinum",
+            "Palladium",
+            "Rhodium",
+            "Iridium",
+            "Osmium",
+            "Ruthenium"
+          ],
+          "obviousName": "Gold",
+          "says": {
+            "element:xe-copper": "Useful, but not a precious metal.",
+            "element:xe-titanium": "Strong, but not a precious metal.",
+            "element:xe-iron": "Useful, but not a precious metal.",
+            "element:xe-aluminum": "Useful, but not a precious metal.",
+            "element:xe-nickel": "Useful, but not a precious metal.",
+            "element:xe-cobalt": "Useful, but not a precious metal."
+          }
+        },
+        {
+          "text": "What element is found in diamonds?",
+          "short": "In diamonds",
+          "seconds": 25,
+          "accept": [
+            "element:xe-carbon",
+            "element:xe-boron",
+            "element:xe-nitrogen",
+            "element:xe-hydrogen"
+          ],
+          "obvious": [
+            "element:xe-carbon"
+          ],
+          "top": [
+            "Carbon",
+            "Boron",
+            "Nitrogen",
+            "Hydrogen"
+          ],
+          "obviousName": "Carbon",
+          "says": {
+            "element:xe-silicon": "That's in moissanite, a diamond look-alike.",
+            "element:xe-zirconium": "That's cubic zirconia, the fake.",
+            "element:xe-oxygen": "Not in a diamond.",
+            "element:xe-gold": "Only in the ring around it.",
+            "element:xe-platinum": "Only in the ring around it.",
+            "element:xe-silver": "Only in the ring around it."
+          }
+        },
+        {
+          "text": "Coal is made of which element?",
+          "short": "In coal",
+          "seconds": 25,
+          "accept": [
+            "element:xe-carbon",
+            "element:xe-sulfur",
+            "element:xe-hydrogen",
+            "element:xe-oxygen",
+            "element:xe-nitrogen"
+          ],
+          "obvious": [
+            "element:xe-carbon"
+          ],
+          "top": [
+            "Carbon",
+            "Sulfur",
+            "Hydrogen",
+            "Oxygen",
+            "Nitrogen"
+          ],
+          "obviousName": "Carbon",
+          "says": {
+            "element:xe-iron": "Coal is burned to make iron. It doesn't hold any.",
+            "element:xe-uranium": "That's nuclear fuel, not coal."
+          }
+        }
+      ],
+      "route": [
+        "element:xe-silver",
+        "element:xe-neon",
+        "element:xe-calcium",
+        "element:xe-uranium",
+        "element:xe-gold",
+        "element:xe-carbon",
+        "element:xe-sulfur"
+      ],
+      "routeNames": [
+        "Silver",
+        "Neon",
+        "Calcium",
+        "Uranium",
+        "Gold",
+        "Carbon",
+        "Sulfur"
+      ]
+    }
+  }
+}

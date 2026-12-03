@@ -1,0 +1,39 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 47,
+  "sourceDate": "2026-12-03",
+  "sourceUrl": "https://playplain.app/archive/47",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How long could a Snapchat snap originally be viewed, at most?",
+        "reveal": "Round 1 · Everyday Numbers\nHow long could a Snapchat snap originally be viewed, at most?\nThe answer\n10 seconds\nSenders could pick 1 to 10 seconds; since 2017 a snap can also stay open with no time limit."
+      },
+      {
+        "prompt": "How tall is Mount Elbrus, the highest mountain in Europe?",
+        "reveal": "Round 2 · Planet & Space\nHow tall is Mount Elbrus, the highest mountain in Europe?\nThe answer\n5,642 m\nElbrus is a dormant volcano in the Caucasus; its lower east summit is 5,621 m."
+      },
+      {
+        "prompt": "How many Oreo cookies are sold worldwide each year?",
+        "reveal": "Round 3 · Everyday Numbers\nHow many Oreo cookies are sold worldwide each year?\nThe answer\n60B cookies\nOreos have been made since 1912."
+      },
+      {
+        "prompt": "What percentage of your body’s energy does the brain use at rest?",
+        "reveal": "Round 4 · Body & Mind · Golden Round\nWhat percentage of your body’s energy does the brain use at rest?\nThe answer\n20%\nThat works out to about 12 watts, so your brain runs on a fifth of the power of an old 60-watt light bulb."
+      },
+      {
+        "prompt": "How many teams race in the 2026 Formula 1 season?",
+        "reveal": "Round 5 · Sport by Numbers\nHow many teams race in the 2026 Formula 1 season?\nThe answer\n11 teams\nCadillac joined the grid as the 11th team in 2026."
+      },
+      {
+        "prompt": "Out of every 1,000 births worldwide, how many are twins?",
+        "reveal": "Round 6 · Body & People\nOut of every 1,000 births worldwide, how many are twins?\nThe answer\n12 twin births\nTwinning rose by a third since the 1980s, mainly because of fertility treatment (2010–2015 figure)."
+      },
+      {
+        "prompt": "How many solo studio albums did Michael Jackson release in his lifetime?",
+        "reveal": "Round 7 · Books & Words · Finale\nHow many solo studio albums did Michael Jackson release in his lifetime?\nThe answer\n10 albums\nFrom Got to Be There (1972) to Invincible (2001); Thriller is still the best-selling album ever."
+      }
+    ]
+  }
+}

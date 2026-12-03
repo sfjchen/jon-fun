@@ -1,0 +1,300 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-03",
+  "sourceDate": "2026-12-03",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-03.json",
+  "payload": {
+    "countryCode": "QA",
+    "landmarkData": {
+      "landmarkCode": 783,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "SA"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 560,
+            "name": "Doha",
+            "acceptedNames": [
+              "Doha",
+              "ドーハ"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-560"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Doha",
+        "toCountryCode": "SA",
+        "toCountryName": "Saudi Arabia",
+        "toCapitalName": "Riyadh",
+        "targetBearingDeg": 262,
+        "targetDistanceKm": 489
+      },
+      "flag": {
+        "choices": [
+          "KW",
+          "SA",
+          "OM",
+          "BH",
+          "QA",
+          "YE",
+          "IR",
+          "AE"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "top20RailSize",
+            "isMonarchy",
+            "isTerritory",
+            "observesDST"
+          ],
+          "answer": "isMonarchy"
+        },
+        "general": {
+          "question": "In Doha, visitors can take evening cruises along the Corniche on traditional wooden boats known as _______.",
+          "choices": [
+            "Dhows",
+            "Abras",
+            "Longtail Boats",
+            "Junks"
+          ],
+          "answer": "Dhows"
+        },
+        "history": {
+          "question": "Before oil transformed its economy, Qatar was known for fleets of wooden boats harvesting _______ from the waters of the Persian Gulf.",
+          "choices": [
+            "Coral",
+            "Natural Pearls",
+            "Sponges",
+            "Tuna Fish"
+          ],
+          "answer": "Natural Pearls"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 783,
+        "imageCode": 1,
+        "name": "The Pearl Monument",
+        "imageChoices": [
+          {
+            "landmarkCode": 133,
+            "imageCode": 1,
+            "countryCode": "BO",
+            "name": "Plaza Murillo"
+          },
+          {
+            "landmarkCode": 745,
+            "imageCode": 1,
+            "countryCode": "PW",
+            "name": "Ngardmau Waterfalls"
+          },
+          {
+            "landmarkCode": 783,
+            "imageCode": 1,
+            "countryCode": "QA",
+            "name": "The Pearl Monument"
+          },
+          {
+            "landmarkCode": 514,
+            "imageCode": 1,
+            "countryCode": "JP",
+            "name": "Nara Park"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 977,
+            "imageCode": 2,
+            "countryCode": "UA",
+            "name": "Kamianets-Podilskyi Castle"
+          },
+          {
+            "landmarkCode": 1010,
+            "imageCode": 1,
+            "countryCode": "UZ",
+            "name": "Ulugh Beg Observatory"
+          },
+          {
+            "landmarkCode": 783,
+            "imageCode": 1,
+            "countryCode": "QA",
+            "name": "The Pearl Monument"
+          },
+          {
+            "landmarkCode": 905,
+            "imageCode": 2,
+            "countryCode": "SJ",
+            "name": "Svalbard Church"
+          },
+          {
+            "landmarkCode": 565,
+            "imageCode": 1,
+            "countryCode": "LB",
+            "name": "Cedars of God"
+          },
+          {
+            "landmarkCode": 518,
+            "imageCode": 1,
+            "countryCode": "JO",
+            "name": "Roman theatre"
+          },
+          {
+            "landmarkCode": 192,
+            "imageCode": 2,
+            "countryCode": "CA",
+            "name": "Château Frontenac"
+          },
+          {
+            "landmarkCode": 241,
+            "imageCode": 1,
+            "countryCode": "CK",
+            "name": "St. Joseph's Cathedral"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "NR",
+          "HN",
+          "TR",
+          "MY",
+          "AS",
+          "MD",
+          "QA",
+          "CD"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "ara",
+            "name": "Arabic",
+            "phrase": "اسمي"
+          },
+          {
+            "code": "fas",
+            "name": "Persian",
+            "phrase": "اسم من است"
+          }
+        ],
+        "choices": [
+          {
+            "code": "gug",
+            "name": "Guarani"
+          },
+          {
+            "code": "kor",
+            "name": "Korean"
+          },
+          {
+            "code": "fas",
+            "name": "Persian"
+          },
+          {
+            "code": "uzb",
+            "name": "Uzbek"
+          },
+          {
+            "code": "dyo",
+            "name": "Jola-Fogny"
+          },
+          {
+            "code": "ara",
+            "name": "Arabic"
+          },
+          {
+            "code": "cab",
+            "name": "Garifuna"
+          },
+          {
+            "code": "xsb",
+            "name": "Sambal"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 63634,
+        "bracket": "$60K - $90K"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 3214609,
+          "bracket": "3 - 5 million",
+          "choices": [
+            "< 3 million",
+            "3 - 5 million",
+            "5 - 8 million",
+            "8+ million"
+          ]
+        },
+        "currency": {
+          "name": "Riyal",
+          "choices": [
+            "Dollar",
+            "Riyal",
+            "Dinar",
+            "Guarani"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 560,
+          "name": "Doha",
+          "population": 1186023
+        },
+        {
+          "index": 561,
+          "name": "Al Rayyan",
+          "population": 605712
+        },
+        {
+          "index": 563,
+          "name": "Umm Salal",
+          "population": 90835
+        },
+        {
+          "index": 562,
+          "name": "Al Wakrah",
+          "population": 87970
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "KW",
+            "name": "Kuwait",
+            "size": 17818
+          },
+          {
+            "code": "QA",
+            "name": "Qatar",
+            "size": 11000
+          }
+        ],
+        "largestCode": "KW"
+      }
+    }
+  }
+}

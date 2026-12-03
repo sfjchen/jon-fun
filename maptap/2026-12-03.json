@@ -1,0 +1,152 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 895,
+  "sourceDate": "2026-12-03",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December3.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-03-huber",
+        "title": "Eyes for the Bees",
+        "name": "Geneva, Switzerland",
+        "orangeText": "Joined Switzerland in 1815, as its 22nd canton.",
+        "showTriviaPicture": "./assets/December3/francois1.jpeg",
+        "credit": "Popular Science Monthly",
+        "p2": "./assets/December3/francois1.jpeg",
+        "c2": "Popular Science Monthly",
+        "p3": "./assets/December3/francois1.jpeg",
+        "c3": "Popular Science Monthly",
+        "p4": "./assets/December3/francois2.jpeg",
+        "c4": "Encyclopædia Britannica, 1911",
+        "p5": "./assets/December3/francois2.jpeg",
+        "c5": "Encyclopædia Britannica, 1911",
+        "lat": 46.2044,
+        "lng": 6.1432,
+        "labelLat": 50,
+        "labelLng": 80,
+        "trivia": "François Huber, born July 2, 1750, in Geneva, Switzerland. He loved the natural world, but at 15, his eyesight began to fail. By his early 20s, he was completely blind.(p)He had fallen in love with Marie-Aimée Lullin, the daughter of a wealthy family. Her father opposed their marriage because François was blind. He tried to persuade her to marry someone else ... she refused. She waited until she turned 25, when she could legally marry without her father's permission. They married April 28, 1776.(p)François was fascinated by honeybees. How did queens reproduce? Where do bees get their wax? How does the colony work? No one knew, and François wanted to find out. He worked with his wife and a young assistant named François Burnens, who became his eyes.(p)Together, they invented a special beehive with frames that opened like the pages of a book, allowing them to examine the hive without destroying it.(p)They demonstrated that queen bees mate in flight, outside the hive. They showed that worker bees could lay eggs that developed into male drones, and that bees produce their own wax rather than collecting it from flowers. In 1792, Huber published 'New Observations on Bees', one of the most important books ever written about honeybees. His work became famous across Europe, and Charles Darwin praised his work.(p)Marie-Aimée died in 1822. They had been married for 46 years. François said that as long as she was alive, he had never felt blind.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Huber",
+          "https://en.wikipedia.org/wiki/Marie-Aim%C3%A9e_Lullin",
+          "https://www.lindahall.org/about/news/scientist-of-the-day/francois-huber/"
+        ]
+      },
+      {
+        "id": "2026-12-03-seneb",
+        "title": "Seneb's Family Portrait",
+        "name": "Giza, Egypt",
+        "orangeText": "On the Nile's west bank, facing Cairo across the river.",
+        "showTriviaPicture": "./assets/December3/seneb1.jpeg",
+        "credit": "kallerna / CC BY-SA 3.0",
+        "p2": "./assets/December3/seneb2.jpeg",
+        "c2": "KU Leuven EuroPhot",
+        "p3": "./assets/December3/seneb3.jpeg",
+        "c3": "Djehouty / CC BY-SA 4.0",
+        "p4": "./assets/December3/seneb3.jpeg",
+        "c4": "Djehouty / CC BY-SA 4.0",
+        "lat": 30.0131,
+        "lng": 31.2089,
+        "labelLat": 15,
+        "labelLng": 32,
+        "focusOnMe": 1,
+        "trivia": "Today is International Day of Persons with Disabilities!(n)(n)Seneb, born ~2520 BCE, in ancient Egypt. He was born with dwarfism. Seneb rose to become a wealthy and powerful court official. Records from the time suggest he held ~20 titles, including overseer of royal weaving workshops and priest in the funerary cults of two pharaohs.(p)He was wealthy ... he owned large herds of cattle. He married a woman named Senetites who was a priestess of the goddesses Hathor and Neith. And together, they had 3 children.(p)In 1926, archaeologists excavating Seneb's tomb at Giza discovered this limestone statue of his family. Seneb sits cross-legged beside his wife, who wraps an arm affectionately around his shoulders. Their son and daughter stand below him, each with a finger in their mouth, the traditional Egyptian way of depicting young children.(p)If you look closely, you'll see the sculptor placed their children where Seneb's legs would have been if he were of average height. His portrait has the same balanced composition found in any other Egyptian family portrait ... and achieves it without hiding his dwarfism.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Seneb"
+        ]
+      },
+      {
+        "id": "2026-12-03-hamadtou",
+        "title": "Paddle in His Teeth",
+        "name": "Agadir, Morocco",
+        "orangeText": "Rebuilt from scratch after a 1960 earthquake leveled it.",
+        "showTriviaPicture": "./assets/December3/pingpong1.jpeg",
+        "credit": "Australia Men's Health",
+        "p2": "./assets/December3/pingpong1.jpeg",
+        "c2": "Australia Men's Health",
+        "p3": "./assets/December3/pingpong2.jpeg",
+        "c3": "Youtube / paralympics",
+        "p4": "./assets/December3/pingpong2.jpeg",
+        "c4": "Youtube / paralympics",
+        "lat": 30.4213,
+        "lng": -9.583,
+        "specialWrap": 45,
+        "labelLat": 22,
+        "labelLng": -19,
+        "link3": "https://www.youtube.com/shorts/noOfeIUGyF8",
+        "link4": "https://www.youtube.com/shorts/noOfeIUGyF8",
+        "trivia": "Ibrahim Hamadtou, born July 1, 1973, in Damietta, Egypt. When he was 10, he lost both arms in a train accident. As a teenager, he wanted to play sports with his friends. He tried soccer, but without arms to break his falls, it was too dangerous. He became a referee for table tennis matches instead. He decided to see if he could learn to play.(p)He started experimenting. He tried holding the paddle under his arm, but that didn't work. Then he tried holding it in his mouth. He practiced in secret, early in the morning and late at night, embarrassed to let people watch. Slowly, he learned to control the paddle by moving his head and neck. To serve, he balanced the ball on the toes of his right foot, tossed it into the air, and struck it with the paddle clenched between his teeth.(p)He has been practicing for decades. In 2013 and 2015, he won silver medals at the African Para Table Tennis Championships, the second in Agadir. In 2016, at age 43, he made his Paralympic debut in Rio. He went on to compete in Tokyo too.(n)(n)If you haven't seen him play, it's truly incredible. There's a great video, tap here, and it will open in another window.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Ibrahim_Hamadtou",
+          "https://www.paralympic.org/feature/meet-ibrahim-hamadtou-paralympian-who-plays-table-tennis-his-mouth-and-foot",
+          "https://www.middleeasteye.net/news/tokyo-paralympics-egypt-hamadtou-athlete-table-tennis-using-mouth"
+        ]
+      },
+      {
+        "id": "2026-12-03-aleijadinho",
+        "title": "The Prophets of Congonhas",
+        "name": "Ouro Preto, Minas Gerais, Brazil",
+        "orangeText": "Its name means 'black gold', for the dark gold found here.",
+        "showTriviaPicture": "./assets/December3/antonio1.jpeg",
+        "credit": "Euclásio Ventura / Public domain",
+        "p2": "./assets/December3/antonio2.jpeg",
+        "c2": "Ricardo André Frantz - Tetraktys / CC BY-SA 4.0",
+        "p3": "./assets/December3/antonio3.jpeg",
+        "c3": "Rkieferbaum / CC BY-SA 4.0",
+        "lat": -20.38567,
+        "lng": -43.50362,
+        "labelLat": 25,
+        "labelLng": -90,
+        "trivia": "Antônio Francisco Lisboa, born ~1738 in Brazil. His father was a Portuguese architect, and his mother was an African slave. Antônio learned from his father and became a gifted architect and sculptor. He designed churches, carved elaborate stone facades, and created religious sculptures from wood and soapstone. He became one of the most celebrated artists in colonial Brazil.(p)When he was ~40, Antônio developed a disease that gradually disfigured his body. We don't know what it was. He lost fingers and toes, his hands became severely deformed, and walking became increasingly difficult. People began calling him Aleijadinho, Portuguese for \"Little Cripple\".(p)He refused to stop working. His assistants strapped hammers and chisels to his damaged hands so he could continue carving. Between 1796 and 1805, at a hilltop sanctuary in Congonhas, Brazil, Antônio and his team carved 66 wooden figures depicting the Passion of Christ, and sculpted 12 life-size statues of biblical prophets standing outside the church. It is considered his greatest masterpiece, and in 1985, the sanctuary became a UNESCO World Heritage Site.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Aleijadinho",
+          "https://en.wikipedia.org/wiki/Sanctuary_of_Bom_Jesus_do_Congonhas",
+          "https://whc.unesco.org/en/list/334/"
+        ]
+      },
+      {
+        "id": "2026-12-03-tai",
+        "title": "Feeling the Drum",
+        "name": "Yichang, Hubei, China",
+        "orangeText": "Home of the Three Gorges Dam, the world's largest power station.",
+        "showTriviaPicture": "./assets/December3/tai1.jpeg",
+        "credit": "www.mydream.org.cn",
+        "p2": "./assets/December3/tai1.jpeg",
+        "c2": "www.mydream.org.cn",
+        "p3": "./assets/December3/tai1.jpeg",
+        "c3": "www.mydream.org.cn",
+        "p4": "./assets/December3/tai2.jpeg",
+        "c4": "Tzu Chi USA",
+        "p5": "./assets/December3/tai3.jpeg",
+        "c5": "espanol.cctv.com",
+        "lat": 30.708333,
+        "lng": 111.280278,
+        "labelLat": 35,
+        "labelLng": 150,
+        "trivia": "Tai Lihua, born November 9, 1976, in Yichang, China. When she was 2, she got sick. She had a dangerously high fever, and doctors gave her antibiotic injections (streptomycin). It destroyed her hearing.(p)At 7, she attended a school for deaf children. During a rhythm lesson, her teacher beat a drum against the wooden floor. Tai could feel the vibrations, and she loved it. She lay down on the floor so she could feel what music felt like.(p)Tai fell in love with dancing. She practiced for hours every day. She wore long pants to hide all the bruises on her legs from her mother. Tai began dancing professionally at 15 years old. She went on to perform at La Scala in Milan and Carnegie Hall in New York.(p)Perhaps her most famous performance came in 2005, when she led 20 other deaf dancers in a piece called \"Thousand-Hand Guanyin\". It was part of China's Spring Festival Gala ... the dancers stood in a single line, one behind another, and extended their arms in perfectly synchronized patterns, creating the illusion of a Buddhist goddess with a thousand hands.(p)None of the 21 dancers could hear the music. They memorized every movement and kept time by watching the sign-language translators standing at the corners of the stage.(n)(n)The performance made Tai famous across China. She went on to lead the performing arts troupe, helping other dancers with disabilities build careers of their own.",
+        "sources": [
+          "https://en.chinaculture.org/library/2008-01/21/content_78362.htm",
+          "https://zh.wikipedia.org/wiki/%E9%82%B0%E4%B8%BD%E5%8D%8E",
+          "https://www.chinadaily.com.cn/a/202503/06/WS67c8e75ea310c240449d8e95_3.html"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-03-huber",
+      "2026-12-03-seneb",
+      "2026-12-03-hamadtou",
+      "2026-12-03-aleijadinho",
+      "2026-12-03-tai"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}
