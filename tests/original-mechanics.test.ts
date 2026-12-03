@@ -17,6 +17,7 @@ import {
   pauseKrillionRun,
   answerLookup,
   judgeWith,
+  type KrillionAnswer,
 } from '../src/lib/krillion'
 import { artifactScore, regionDistance, type Artifact } from '../src/lib/artifact-scoring'
 import { winners } from '../src/lib/score-stats'
@@ -136,6 +137,22 @@ test('Krillion corrections follow verdicts recorded from the original checker', 
     assert.equal(j.correction?.to ?? (j.accepted ? `=${j.matchedAnswer}` : null), verdict, typed)
     assert.equal(judgeWith(lookup, typed).accepted, verdict !== null, typed)
   }
+})
+test('Krillion days without aliases correct a short name inside exactly 1 answer', () => {
+  const list: KrillionAnswer[] = [
+    { answer: 'Miffy the Movie', tier: 'plankton', score: 30 },
+    { answer: 'Brother Bear', tier: 'plankton', score: 30 },
+    { answer: 'Brother Bear 2', tier: 'tooclever', score: 60 },
+    { answer: 'Tetra', tier: 'plankton', score: 30 },
+  ]
+  const bare = answerLookup(list),
+    aliased = answerLookup([...list, { answer: 'Babe', aliases: ['babe pig'], tier: 'plankton', score: 30 }])
+  assert.equal(judgeWith(bare, 'miffy', true).correction?.to, 'Miffy the Movie')
+  assert.equal(judgeWith(bare, 'miffy').score, 30)
+  assert.equal(judgeWith(bare, 'brother').accepted, false)
+  assert.equal(judgeWith(bare, 'bear').accepted, false)
+  assert.equal(judgeWith(bare, 'blackskirt tetra').accepted, false)
+  assert.equal(judgeWith(aliased, 'miffy').accepted, false)
 })
 test('Anthropeum matches original interval and polygon-edge scoring formulas', () => {
   const polygons = [
