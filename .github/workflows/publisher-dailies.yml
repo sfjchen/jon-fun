@@ -1,7 +1,10 @@
 name: Archive publisher dailies
+# Captures each publisher's edition for the site's Pacific day into the publisher-archive branch. The schedule starts
+# after Pacific midnight in both PST and PDT; GitHub runs only some scheduled runs, and ~/dev/scripts/sfjc-capture-guard
+# dispatches one when no run has succeeded since Pacific midnight. A run whose editions are all archived stops early.
 on:
   schedule:
-    - cron: '14 7,8,10 * * *'
+    - cron: '14 8,9,11 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,65 +14,124 @@ concurrency:
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - name: Capture dated editions
-        id: capture
+      - uses: actions/checkout@v7
+      # Mounts the archive as .publisher-editions, so every script sees the editions earlier runs saved.
+      - name: Check archived editions
+        id: archive
         shell: bash
         run: |
           day=$(TZ=America/Los_Angeles date +%F)
-          failed=0
-          for game in worldle travle maptap; do
-            node --import tsx scripts/import-geography.mjs "$game" "$day" || failed=1
-          done
-          node --import tsx scripts/import-plain.mjs "$(date -u -d "$day -1 day" +%F)" || failed=1
-          node --import tsx scripts/import-plain.mjs today || failed=1
-          node --import tsx scripts/import-daily-roll.mjs "$day" || failed=1
-          node --import tsx scripts/import-perceptle.mjs "$day" || failed=1
-          node --import tsx scripts/import-poople.mjs "$day" || failed=1
-          node --import tsx scripts/import-crowdict.mjs "$(date -u -d "$day -1 day" +%F)" "$day" || failed=1
-          node --import tsx scripts/import-contexto.mjs "$day" || failed=1
-          node --import tsx scripts/import-fermi.mjs archive || failed=1
-          node --import tsx scripts/import-headcount.mjs archive || failed=1
-          if npx --no-install playwright install --with-deps chromium; then
-            node --import tsx scripts/capture-famous.mjs "$day" || failed=1
-            node --import tsx scripts/capture-kabloom.mjs archive || failed=1
-          else
-            failed=1
-          fi
-          echo "failed=$failed" >> "$GITHUB_OUTPUT"
-      - name: Publish newly captured editions and parity watch
-        shell: bash
-        run: |
-          if git ls-remote --exit-code origin refs/heads/publisher-archive; then
+          yday=$(date -u -d "$day -1 day" +%F)
+          # Only a missing branch (exit 2) starts a new archive; a failed lookup stops the run before any play.
+          status=0
+          git ls-remote --exit-code origin refs/heads/publisher-archive || status=$?
+          if ((status == 0)); then
             git fetch --depth=1 origin publisher-archive
             git worktree add --detach "$RUNNER_TEMP/archive" FETCH_HEAD
-          else
+          elif ((status == 2)); then
             git worktree add --orphan -b publisher-archive "$RUNNER_TEMP/archive"
+          else
+            exit "$status"
           fi
-          for game in worldle travle maptap fermi kabloom crowdict contexto daily-roll plain famous perceptle poople headcount; do
-            if [[ -d ".publisher-editions/$game" ]]; then
-              mkdir -p "$RUNNER_TEMP/archive/$game"
-              if [[ "$game" == "crowdict" ]]; then
-                rsync .publisher-editions/"$game"/*.json "$RUNNER_TEMP/archive/$game/"
-              else
-                rsync --ignore-existing .publisher-editions/"$game"/*.json "$RUNNER_TEMP/archive/$game/"
-              fi
-            fi
+          ln -s "$RUNNER_TEMP/archive" .publisher-editions
+          missing=
+          for key in worldle/$day travle/$day maptap/$day plain/$yday plain/$day daily-roll/$day perceptle/$day \
+            poople/$day crowdict/$day contexto/$day fermi/$day headcount/$yday famous/$day \
+            kabloom/$day originals-watch/$day; do
+            [[ -f .publisher-editions/$key.json || -f .publisher-editions/$key.attempted ]] || missing+=" $key"
           done
-          # Archives the parity snapshot and fails the step after the push when a captured edition fails its format check.
-          watch=0
-          node --import tsx scripts/originals-watch.mts \
-            --validate-dir .publisher-editions \
-            --archive-dir "$RUNNER_TEMP/archive/originals-watch" \
-            --no-fail-on-change | tee -a "$GITHUB_STEP_SUMMARY" || watch=1
+          echo "Missing:${missing:- none}"
+          { echo "day=$day"; echo "yday=$yday"; echo "missing=$missing"; } >> "$GITHUB_OUTPUT"
+      - if: steps.archive.outputs.missing != ''
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - if: steps.archive.outputs.missing != ''
+        id: modules
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+      - if: steps.archive.outputs.missing != '' && steps.modules.outputs.cache-hit != 'true'
+        run: npm ci
+      - name: Capture dated editions
+        if: steps.archive.outputs.missing != ''
+        id: capture
+        shell: bash
+        env:
+          DAY: ${{ steps.archive.outputs.day }}
+          YDAY: ${{ steps.archive.outputs.yday }}
+        run: |
+          failed=()
+          # Runs 1 capture unless its key edition is archived, retrying a read-only one after 30 s and 60 s, and fails
+          # it when the script exits cleanly without saving the key edition. A 1-try capture spends a daily play, so
+          # it leaves a <key>.attempted marker that keeps later runs from playing that day again.
+          capture() {
+            local name=$1 key=$2 tries=$3
+            shift 3
+            if [[ -f .publisher-editions/$key.json ]]; then
+              echo "Already archived $key"
+              echo "- $name: already archived" >> "$GITHUB_STEP_SUMMARY"
+              return
+            fi
+            if [[ -f .publisher-editions/$key.attempted ]]; then
+              echo "$name was already attempted for $key, not repeated"
+              echo "- $name: attempted in an earlier run, not repeated" >> "$GITHUB_STEP_SUMMARY"
+              return
+            fi
+            for ((i = 1; ; i++)); do
+              if "$@" && [[ -f .publisher-editions/$key.json ]]; then
+                echo "- $name: captured" >> "$GITHUB_STEP_SUMMARY"
+                return
+              fi
+              ((i < tries)) || break
+              echo "Retrying $name in $((30 * i)) s"
+              sleep $((30 * i))
+            done
+            ((tries > 1)) || { mkdir -p "$(dirname ".publisher-editions/$key")" && touch ".publisher-editions/$key.attempted"; }
+            failed+=("$name")
+            echo "- $name: **failed**, $key not saved" >> "$GITHUB_STEP_SUMMARY"
+          }
+          echo "### Captures for $DAY" >> "$GITHUB_STEP_SUMMARY"
+          # Plain's same-day sheet costs its 1 daily play, and Crowdict's a pass-only session, so neither retries, and
+          # both run first so a timed-out job cannot lose a capture that was already played.
+          capture "plain today" "plain/$DAY" 1 node --import tsx scripts/import-plain.mjs today
+          capture crowdict "crowdict/$DAY" 1 node --import tsx scripts/import-crowdict.mjs "$YDAY" "$DAY"
+          for game in worldle travle maptap; do
+            capture "$game" "$game/$DAY" 3 node --import tsx scripts/import-geography.mjs "$game" "$DAY"
+          done
+          capture "plain $YDAY" "plain/$YDAY" 3 node --import tsx scripts/import-plain.mjs "$YDAY"
+          capture daily-roll "daily-roll/$DAY" 3 node --import tsx scripts/import-daily-roll.mjs "$DAY"
+          capture perceptle "perceptle/$DAY" 3 node --import tsx scripts/import-perceptle.mjs "$DAY"
+          capture poople "poople/$DAY" 3 node --import tsx scripts/import-poople.mjs "$DAY"
+          capture contexto "contexto/$DAY" 3 node --import tsx scripts/import-contexto.mjs "$DAY"
+          capture fermi "fermi/$DAY" 3 node --import tsx scripts/import-fermi.mjs archive
+          capture headcount "headcount/$YDAY" 3 node --import tsx scripts/import-headcount.mjs archive
+          if [[ ! -f .publisher-editions/famous/$DAY.json || ! -f .publisher-editions/kabloom/$DAY.json ]]; then
+            if npx --no-install playwright install --with-deps --only-shell chromium; then
+              capture famous "famous/$DAY" 3 node --import tsx scripts/capture-famous.mjs "$DAY"
+              capture kabloom "kabloom/$DAY" 3 node --import tsx scripts/capture-kabloom.mjs archive
+            else
+              failed+=(playwright)
+            fi
+          fi
+          echo "failed=${failed[*]}" >> "$GITHUB_OUTPUT"
+      # Publishes whatever was captured even after a failed or timed-out capture step, so no play is lost.
+      - name: Publish newly captured editions and parity watch
+        if: always() && steps.archive.outputs.missing != ''
+        shell: bash
+        run: |
           cd "$RUNNER_TEMP/archive"
+          # Commits and pushes the archive, so captures land before the slower parity crawl.
+          publish() {
+            git add --all
+            git diff --cached --quiet && return
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "$1"
+            git push origin HEAD:refs/heads/publisher-archive
+          }
           python3 - <<'PYTHON'
           import json
           from pathlib import Path
@@ -77,12 +139,21 @@ jobs:
           if days:
               Path('kabloom/dates.json').write_text(json.dumps(days) + '\n')
           PYTHON
-          git add --all
-          if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Archive dated publisher editions"
-            git push origin HEAD:refs/heads/publisher-archive
-          fi
+          publish "Archive dated publisher editions"
+          # Archives the parity snapshot and fails the step after the push when a captured edition fails its format check.
+          cd "$GITHUB_WORKSPACE"
+          watch=0
+          node --import tsx scripts/originals-watch.mts \
+            --validate-dir .publisher-editions \
+            --archive-dir .publisher-editions/originals-watch \
+            --no-fail-on-change | tee -a "$GITHUB_STEP_SUMMARY" || watch=1
+          cd "$RUNNER_TEMP/archive"
+          publish "Archive the originals parity snapshot"
           exit $watch
-      - name: Report missing sources
-        if: steps.capture.outputs.failed == '1'
-        run: exit 1
+      - name: Report failed captures
+        if: always() && steps.capture.outputs.failed != ''
+        env:
+          FAILED: ${{ steps.capture.outputs.failed }}
+        run: |
+          echo "::error::Failed captures: $FAILED"
+          exit 1

@@ -26,15 +26,20 @@ const base = 'https://headcountgame.com'
 const requested = process.argv[2] ?? 'archive'
 if (requested !== 'archive' && !validDay(requested)) throw new Error('Expected archive or YYYY-MM-DD')
 
-/** Parses "Headcount #39 — Nov 28" into { editionId: 39, date: "2026-11-28" }. */
-function parseArchiveLabel(label) {
+/**
+ * Parses "Headcount #39 — Nov 28" into { editionId: 39, date: "2026-11-28" }. The label has no year, so the date comes
+ * from the publisher's 1 party a day since #1 on 2026-10-21, and the label's month and day must agree with it.
+ */
+export function parseArchiveLabel(label) {
   const match = label.match(/Headcount #(\d+)\s*[—-]\s*([A-Z][a-z]{2})\s+(\d{1,2})/)
   if (!match) return null
   const month = MONTHS[match[2]]
   if (!month) return null
   const editionId = Number(match[1])
-  const day = String(Number(match[3])).padStart(2, '0')
-  return { editionId, date: `2026-${month}-${day}` }
+  const date = new Date(Date.UTC(2026, 9, 20 + editionId)).toISOString().slice(0, 10)
+  if (date.slice(5) !== `${month}-${String(Number(match[3])).padStart(2, '0')}`)
+    throw new Error(`Headcount #${editionId} is labeled ${match[2]} ${match[3]}, not ${date} as its number gives`)
+  return { editionId, date }
 }
 
 const ROOM_TYPES = {
@@ -95,7 +100,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (date > siteDay() || (requested !== 'archive' && requested !== date)) continue
     // A party the daily capture already archived keeps that copy: players scored on it, and its archive page has
     // another source URL and later crowd counts, which the archive refuses as a different edition.
-    if (requested === 'archive' && (await readPublisherEdition('headcount', date).then(() => true, () => false))) {
+    if (
+      requested === 'archive' &&
+      (await readPublisherEdition('headcount', date).then(
+        () => true,
+        () => false,
+      ))
+    ) {
       count++
       continue
     }

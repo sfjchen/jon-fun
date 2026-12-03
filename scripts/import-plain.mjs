@@ -69,11 +69,18 @@ if (requested === 'today') {
   const today = await todayRes.json()
   const puzzleId = today.id
   if (!validDay(puzzleId) || !Array.isArray(today.rounds) || today.rounds.length !== 7)
-    throw new Error('Unexpected Plain today payload')
+    throw new Error(
+      `Unexpected Plain today payload: id ${puzzleId}, ${today.rounds?.length ?? 'no'} rounds, expected 7`,
+    )
 
   const existing = await readPublisherEdition('plain', puzzleId).catch(() => null)
   if (existing) {
     console.log('Already archived Plain', puzzleId)
+    process.exit(0)
+  }
+  // Plain's day does not always match the site's Pacific day, and its 1 daily play is kept for the site's own day.
+  if (puzzleId !== siteDay()) {
+    console.log('Plain today is', puzzleId, 'but the site day is', siteDay() + ', not played')
     process.exit(0)
   }
 

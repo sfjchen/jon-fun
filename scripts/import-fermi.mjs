@@ -5,7 +5,7 @@
 import { readFile } from 'node:fs/promises'
 import ts from 'typescript'
 import { siteDay, validDay } from '../src/lib/daily.ts'
-import { savePublisherEdition } from '../src/lib/publisher-editions/local.ts'
+import { readPublisherEdition, savePublisherEdition } from '../src/lib/publisher-editions/local.ts'
 
 const origin = 'https://fermi.gg/'
 const [day = siteDay(), file] = process.argv.slice(2)
@@ -74,7 +74,19 @@ function visit(node) {
 visit(source)
 const wanted = day === 'archive' ? [...dates.keys()].filter((date) => date <= siteDay()).sort() : [day]
 if (!wanted.length) throw new Error('Empty schedule')
+let kept = 0
 for (const date of wanted) {
+  // An archive pass keeps days already saved, as players scored on them, even if the publisher later edits a round.
+  if (
+    day === 'archive' &&
+    (await readPublisherEdition('fermi', date).then(
+      () => true,
+      () => false,
+    ))
+  ) {
+    kept++
+    continue
+  }
   const ids = dates.get(date)
   if (!ids || ids.length !== 3) throw new Error('Missing Fermi edition for ' + date)
   const editionId = 1 + (Date.parse(date) - Date.parse('2026-07-27')) / 86400000
@@ -87,4 +99,6 @@ for (const date of wanted) {
     payload: { rounds: ids.map((id) => questions.get(id)) },
   })
 }
-console.log('Archived', wanted.length, 'Fermi editions from', wanted[0], 'through', wanted.at(-1))
+console.log(
+  `Archived ${wanted.length - kept} Fermi editions (${kept} already archived), ${wanted[0]} to ${wanted.at(-1)}`,
+)

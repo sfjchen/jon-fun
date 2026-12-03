@@ -1,10 +1,12 @@
 /**
  * Captures Kabloom climbs from the publisher's own player. With no argument it saves the edition the free daily player
  * shows. With `archive` it also saves every earlier day the player's bundle ships (its archive page lists #18 on, with
- * each day's theme), skipping days already saved, and never a day after today's. Publisher module exports are
+ * each day's theme), skipping days already saved, and never a day after the site's Pacific day (the publisher's day
+ * starts at New York midnight, 3 hours earlier). Publisher module exports are
  * build-specific, so a changed bundle requires review before accepting new data.
  */
 import { chromium } from 'playwright'
+import { siteDay } from '../src/lib/daily.ts'
 import { readPublisherEdition, savePublisherEdition } from '../src/lib/publisher-editions/local.ts'
 
 const mode = process.argv[2]
@@ -18,7 +20,7 @@ try {
   // Reads each past day's theme from the publisher's public archive list, the days its archive offers.
   const themes = {}
   if (mode === 'archive') {
-    await page.goto('https://kabloom.io/archive')
+    await page.goto('https://kabloom.io/archive', { waitUntil: 'domcontentloaded' })
     await page
       .getByText(/^#\d+ · /)
       .first()
@@ -26,7 +28,7 @@ try {
     for (const [, n, theme] of (await page.innerText('body')).matchAll(/^#(\d+) · \w+, \w+ \d+ (.+)$/gm))
       themes[n] = theme.trim()
   }
-  await page.goto(url)
+  await page.goto(url, { waitUntil: 'domcontentloaded' })
   await page.getByText('Wake the volcano', { exact: true }).first().waitFor()
   const editions = await page.evaluate(
     async ({ mode, themes }) => {
@@ -101,8 +103,12 @@ try {
             () => ({}),
           )
         const answerMap = new Map()
+        // The player's answer clock is the publisher's own per-question seconds, which must agree within 1 day.
+        const seconds = new Set(day.questions.map((question) => question.seconds))
+        const [answerSeconds] = seconds
+        if (seconds.size !== 1 || !Number.isInteger(answerSeconds) || answerSeconds <= 0)
+          throw new Error(`Kabloom #${day.n} has question clocks ${[...seconds].join(', ')}, expected 1 shared value`)
         const rounds = day.questions.map((question, i) => {
-          if (question.seconds !== 25) throw new Error('Publisher clock changed')
           const accepted = new Set()
           const added = adds[question.qid ?? `${day.n}:${i + 1}`]
           for (const id of new Set([...question.accept, ...(Array.isArray(added) ? added : [])])) {
@@ -131,7 +137,7 @@ try {
           payload: {
             category,
             readingMs: 2000,
-            answerMs: 25000,
+            answerMs: answerSeconds * 1000,
             rounds,
             answers: [...answerMap.values()],
             publisherDay: day,
@@ -142,6 +148,11 @@ try {
     { mode, themes },
   )
   for (const [i, edition] of editions.entries()) {
+    // Between New York and Pacific midnight the publisher already serves the site's tomorrow, which stays unsaved.
+    if (edition.sourceDate > siteDay()) {
+      console.log('Kabloom', edition.sourceDate, 'is after the site day, not saved')
+      continue
+    }
     // Days already archived stay as saved (in archive mode today's too), since the publisher may since have added
     // answers to them.
     if (
