@@ -246,7 +246,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
     restore()
     window.addEventListener('storage', restore)
     return () => window.removeEventListener('storage', restore)
-  }, [key, puzzle])
+  }, [key, puzzle, rounds])
 
   // Counts up the hidden total over REVEAL_MS when a round is revealed, unless reduced motion is preferred.
   useEffect(() => {
