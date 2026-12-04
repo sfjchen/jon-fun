@@ -1838,6 +1838,8 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
   const untouched = ORB_COLORS.every((slot) => !progress[slot].correct.length && !progress[slot].misses)
   const over = (runs: Record<OrbColor, Progress>) => ORB_COLORS.every((slot) => orbsScored(playable[slot], runs[slot]))
   const finished = over(progress)
+  // The rounds whose orbs are not final yet. The day counts only once every round is final.
+  const left = ORB_COLORS.filter((slot) => !orbsScored(playable[slot], progress[slot]))
   const ranked = day >= PUBLISHER_ORBS_RANKED_FROM && ORB_COLORS.every((slot) => progress[slot].moves)
   // A day with a move and orbs still to win shows as started on the shelf, including rounds synced from another device.
   useEffect(() => {
@@ -1951,6 +1953,13 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
           </h2>
           <p className="text-sm text-[var(--color-text-muted)]">{ranked ? <SavedNote /> : 'Practice · not ranked'}</p>
         </div>
+      )}
+      {!finished && !untouched && (
+        <p className={panel + ' my-3 text-center text-sm'} data-testid="orbs-left">
+          {left.length === 1 ? '1 round' : left.length + ' rounds'} left before the day counts:{' '}
+          {left.map((slot) => playable[slot].title).join(', ')}. A round ends when you find every answer, earn all 3
+          orbs, run out of lives or reveal the answers.
+        </p>
       )}
       <nav aria-label="Publisher Orbs puzzles" className="daily-grid" data-arrows="grab">
         {ORB_COLORS.map((slot, i) => (
