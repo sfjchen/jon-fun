@@ -2,7 +2,15 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { artifactScore, ARTIFACT_TIME_WINDOW, historicalYear, type Artifact, type Pin } from '@/lib/artifact-scoring'
+import {
+  artifactRunDone,
+  artifactScore,
+  ARTIFACT_TIME_WINDOW,
+  historicalYear,
+  restoreArtifactRun,
+  type Artifact,
+  type ArtifactGuess,
+} from '@/lib/artifact-scoring'
 import { ANTHROPEUM_BUCKET_SIZE, anthropeumPlacement, type AnthropeumDistribution } from '@/lib/daily/anthropeum-stats'
 import { shiftDay, siteDay } from '@/lib/daily'
 import { usePlayer } from '@/lib/use-player'
@@ -15,8 +23,6 @@ import {
   RESULTS_CHANGED,
   type BoardRow,
 } from '@/lib/results'
-
-export type ArtifactGuess = { pin: Pin; year: number; total: number }
 
 function PlayerBoard({ day, score }: { day: string; score: number }) {
   const player = usePlayer()
@@ -108,7 +114,8 @@ function PlayerBoard({ day, score }: { day: string; score: number }) {
   )
 }
 
-function PersonalScores() {
+/** Includes this completed run even before its parent saves it to local storage. */
+function PersonalScores({ day, score }: { day: string; score: number }) {
   const days = new Map<string, number>()
   const today = siteDay()
   try {
@@ -116,14 +123,15 @@ function PersonalScores() {
       const match = /^anthropeum:v2:(\d{4}-\d{2}-\d{2}):\1$/.exec(key)
       const day = match?.[1]
       if (!day || day > today || isPracticeResult('anthropeum', day)) continue
-      const guesses: unknown = JSON.parse(localStorage.getItem(key) ?? 'null')
-      if (!Array.isArray(guesses) || guesses.length !== 10 || !guesses.every((g) => Number.isFinite(g?.total))) continue
+      const run = restoreArtifactRun(JSON.parse(localStorage.getItem(key) ?? 'null'), 10)
+      if (!artifactRunDone(run, 10) || !run.guesses.every((g) => Number.isFinite(g?.total))) continue
       days.set(
         day,
-        guesses.reduce((sum, guess) => sum + guess.total, 0),
+        run.guesses.reduce((sum, guess) => sum + guess.total, 0),
       )
     }
   } catch {}
+  days.set(day, score)
   const scores = [...days.values()]
   if (!scores.length) return null
   let streak = 0
@@ -292,7 +300,7 @@ export default function AnthropeumResults({
             )}
           </div>
           <PlayerBoard day={day} score={score} />
-          <PersonalScores />
+          <PersonalScores day={day} score={score} />
         </>
       )}
       <div className="space-y-3 border-t pt-5">

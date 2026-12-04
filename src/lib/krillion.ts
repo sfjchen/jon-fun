@@ -291,8 +291,26 @@ export type KrillionRun = {
 export function newKrillionRun(): KrillionRun {
   return { phase: 'ready', index: 0, endsAt: null, draft: '', outcomes: [] }
 }
+// The original reads each prompt for 3 s (krillion.io PREVIEW_MS) before the 25 s answer clock. The owner removed that
+// wait on 2026-11-20, so it stays 0 until the owner decides whether to bring it back.
+const KRILLION_PREVIEW_MS = 0
+export const KRILLION_ANSWER_MS = 25000
+
+/** Starts the reading clock before the 25-second answer window. */
 export function beginKrillionRound(run: KrillionRun, now: number): KrillionRun {
-  return { ...run, phase: 'answering', index: run.outcomes.length, endsAt: now + 25000, pausedAt: undefined, draft: '' }
+  return {
+    ...run,
+    phase: 'answering',
+    index: run.outcomes.length,
+    endsAt: now + KRILLION_PREVIEW_MS + KRILLION_ANSWER_MS,
+    pausedAt: undefined,
+    draft: '',
+  }
+}
+
+/** Checks whether the prompt's reading clock is still running. */
+export function isKrillionPreview(run: KrillionRun, now: number): boolean {
+  return run.endsAt !== null && run.endsAt - (run.pausedAt ?? now) > KRILLION_ANSWER_MS
 }
 export function completeKrillionRound(run: KrillionRun, result: KrillionResult): KrillionRun {
   if (run.phase !== 'answering' || run.outcomes.length !== run.index) return run

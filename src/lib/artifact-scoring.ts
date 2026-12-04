@@ -1,4 +1,7 @@
+/** Anthropeum's saved progress and map and period scoring. */
 export type Pin = { lat: number; lon: number }
+export type ArtifactGuess = { pin: Pin; year: number; total: number }
+export type ArtifactRun = { guesses: ArtifactGuess[]; round: number }
 export type Artifact = {
   id: number
   title: string
@@ -15,6 +18,27 @@ export type Artifact = {
   target?: Pin
   polygons?: number[][][][]
   country?: string
+}
+
+/** Restores the round shown on screen, including the last reveal. Older arrays resumed at the next round. */
+export function restoreArtifactRun(value: unknown, rounds: number): ArtifactRun {
+  if (Array.isArray(value) && value.length <= rounds) return { guesses: value, round: value.length }
+  const run = value as ArtifactRun | null
+  if (
+    !run ||
+    !Array.isArray(run.guesses) ||
+    run.guesses.length > rounds ||
+    !Number.isInteger(run.round) ||
+    run.round < Math.max(0, run.guesses.length - 1) ||
+    run.round > run.guesses.length
+  )
+    return { guesses: [], round: 0 }
+  return run
+}
+
+/** Counts a run when the player advances from the final reveal to the result. */
+export function artifactRunDone(run: ArtifactRun, rounds: number): boolean {
+  return run.guesses.length === rounds && run.round === rounds
 }
 export const ARTIFACT_TIME_WINDOW = 250
 export function distanceKm(a: Pin, b: Pin): number {

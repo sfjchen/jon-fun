@@ -32,6 +32,7 @@ import {
   isPangram,
   makePuzzle,
   praise,
+  BEE_MAX_ENTRY_LENGTH,
   rankIdx,
   rankMins,
   score,
@@ -544,7 +545,7 @@ export default function SpellingBee() {
 
   const type = useCallback(
     (c: string) => {
-      if (!busy && !revealed) setEntry((v) => (v.length < 19 ? v + c : v))
+      if (!busy && !revealed) setEntry((v) => (v.length < BEE_MAX_ENTRY_LENGTH ? v + c : v))
     },
     [busy, revealed],
   )
