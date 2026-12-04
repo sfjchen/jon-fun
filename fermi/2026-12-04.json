@@ -1,0 +1,33 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 131,
+  "sourceDate": "2026-12-04",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q707",
+        "prompt": "How many people live in countries where cars drive on the left side of the road?",
+        "unit": "people",
+        "answer": 2900000000,
+        "source": "World Bank population data, 2024"
+      },
+      {
+        "id": "q704",
+        "prompt": "NASA's Curiosity rover landed on Mars in 2012 and is still driving. By the end of 2025, how far had it traveled in total?",
+        "unit": "miles",
+        "answer": 22.5,
+        "source": "NASA JPL Curiosity drive log"
+      },
+      {
+        "id": "q680",
+        "prompt": "How many footballs (soccer balls) could fit in a 40-foot (12 meter) shipping container?",
+        "unit": "footballs",
+        "answer": 7800,
+        "source": "IFAB Law 2 and Maersk container spec",
+        "qualifier": "Full-size inflated balls"
+      }
+    ]
+  }
+}

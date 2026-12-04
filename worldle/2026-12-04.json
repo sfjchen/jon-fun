@@ -1,0 +1,303 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-04",
+  "sourceDate": "2026-12-04",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-04.json",
+  "payload": {
+    "countryCode": "TN",
+    "landmarkData": {
+      "landmarkCode": 952,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "DZ",
+        "LY"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 692,
+            "name": "Tunis",
+            "acceptedNames": [
+              "Tunis",
+              "Túnez",
+              "チュニス",
+              "Tunes"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-692"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Tunis",
+        "toCountryCode": "LY",
+        "toCountryName": "Libya",
+        "toCapitalName": "Tripoli",
+        "targetBearingDeg": 147,
+        "targetDistanceKm": 513
+      },
+      "flag": {
+        "choices": [
+          "DZ",
+          "SM",
+          "LY",
+          "VA",
+          "TN",
+          "IT",
+          "MT",
+          "MC"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "hasGoogleStreetView",
+            "top20TourismRate",
+            "bottom20PopulationDensity",
+            "nato"
+          ],
+          "answer": "hasGoogleStreetView"
+        },
+        "general": {
+          "question": "The spicy chili paste that has become a hallmark of Tunisian cuisine, often served with bread or couscous, is called _______.",
+          "choices": [
+            "Chimichurri",
+            "Chefchan",
+            "Hummus",
+            "Harissa"
+          ],
+          "answer": "Harissa"
+        },
+        "history": {
+          "question": "The 2010–2011 uprising in Tunisia that helped trigger the wider Arab Spring is often called the “_______ Revolution.”",
+          "choices": [
+            "Rose",
+            "Orange",
+            "Jasmine",
+            "Cedar"
+          ],
+          "answer": "Jasmine"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 952,
+        "imageCode": 1,
+        "name": "Ribat of Sousse",
+        "imageChoices": [
+          {
+            "landmarkCode": 837,
+            "imageCode": 1,
+            "countryCode": "ST",
+            "name": "São Sebastião Museum"
+          },
+          {
+            "landmarkCode": 487,
+            "imageCode": 1,
+            "countryCode": "IM",
+            "name": "Castle Rushden"
+          },
+          {
+            "landmarkCode": 952,
+            "imageCode": 1,
+            "countryCode": "TN",
+            "name": "Ribat of Sousse"
+          },
+          {
+            "landmarkCode": 674,
+            "imageCode": 3,
+            "countryCode": "MS",
+            "name": "Soufriere Hills"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 202,
+            "imageCode": 2,
+            "countryCode": "CF",
+            "name": "Notre Dame of Bangui Cathedral"
+          },
+          {
+            "landmarkCode": 662,
+            "imageCode": 1,
+            "countryCode": "MC",
+            "name": "Cathedral of Our Lady Immaculate"
+          },
+          {
+            "landmarkCode": 641,
+            "imageCode": 2,
+            "countryCode": "YT",
+            "name": "Dziani Dzaha"
+          },
+          {
+            "landmarkCode": 441,
+            "imageCode": 1,
+            "countryCode": "HN",
+            "name": "St. Peter the Apostle Cathedral"
+          },
+          {
+            "landmarkCode": 829,
+            "imageCode": 1,
+            "countryCode": "WS",
+            "name": "Immaculate Conception Cathedral"
+          },
+          {
+            "landmarkCode": 4,
+            "imageCode": 1,
+            "countryCode": "AF",
+            "name": "Qargha Reservoir"
+          },
+          {
+            "landmarkCode": 584,
+            "imageCode": 1,
+            "countryCode": "LI",
+            "name": "Alte Rheinbrücke"
+          },
+          {
+            "landmarkCode": 952,
+            "imageCode": 1,
+            "countryCode": "TN",
+            "name": "Ribat of Sousse"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "LV",
+          "VI",
+          "CK",
+          "IO",
+          "TN",
+          "CX",
+          "KM",
+          "PH"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "ara",
+            "name": "Arabic",
+            "phrase": "اسمي"
+          },
+          {
+            "code": "fra",
+            "name": "French",
+            "phrase": "Je m'appelle"
+          }
+        ],
+        "choices": [
+          {
+            "code": "fud",
+            "name": "Futunian"
+          },
+          {
+            "code": "ind",
+            "name": "Indonesian"
+          },
+          {
+            "code": "eng",
+            "name": "English"
+          },
+          {
+            "code": "fra",
+            "name": "French"
+          },
+          {
+            "code": "men",
+            "name": "Mende"
+          },
+          {
+            "code": "slv",
+            "name": "Slovene"
+          },
+          {
+            "code": "yuz",
+            "name": "Yuracaré"
+          },
+          {
+            "code": "ara",
+            "name": "Arabic"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 4530,
+        "bracket": "$2.5K - $7.5K"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 11972169,
+          "bracket": "< 15 million",
+          "choices": [
+            "< 15 million",
+            "15 - 25 million",
+            "25 - 35 million",
+            "35+ million"
+          ]
+        },
+        "currency": {
+          "name": "Dinar",
+          "choices": [
+            "Dinar",
+            "Franc",
+            "Kyat",
+            "Dirham"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 692,
+          "name": "Tunis",
+          "population": 693210
+        },
+        {
+          "index": 693,
+          "name": "Sfax",
+          "population": 341999
+        },
+        {
+          "index": 694,
+          "name": "Sousse",
+          "population": 314071
+        },
+        {
+          "index": 695,
+          "name": "Kairouan",
+          "population": 210313
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "TN",
+            "name": "Tunisia",
+            "size": 163610
+          },
+          {
+            "code": "GR",
+            "name": "Greece",
+            "size": 131626
+          }
+        ],
+        "largestCode": "TN"
+      }
+    }
+  }
+}

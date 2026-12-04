@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 51,
+  "sourceDate": "2026-12-04",
+  "sourceUrl": "https://crowdict.com/archive/51",
+  "payload": {
+    "prompts": [
+      {
+        "id": "home-electronic-device",
+        "text": "Name an electronic device you might have at home",
+        "category": "body",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Phone",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Television",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Computer",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Refrigerator",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Microwave",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Laptop",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Tablet",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Toaster",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Games console",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Speaker",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.57
+          ],
+          [
+            0,
+            0.26
+          ],
+          [
+            2,
+            0.037
+          ],
+          [
+            5,
+            0.028
+          ],
+          [
+            4,
+            0.021
+          ]
+        ],
+        "others": 0.084
+      },
+      {
+        "id": "card-game",
+        "text": "Name a game played with cards",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Poker",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Uno",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Blackjack",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Solitaire",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Go Fish",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Snap",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Rummy",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "War",
+            "band": 1
+          },
+          {
+            "aid": 21,
+            "canonical": "Pokemon Trading Card Game",
+            "band": 1
+          },
+          {
+            "aid": 37,
+            "canonical": "Cheat",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.492
+          ],
+          [
+            2,
+            0.242
+          ],
+          [
+            1,
+            0.062
+          ],
+          [
+            3,
+            0.055
+          ],
+          [
+            4,
+            0.041
+          ]
+        ],
+        "others": 0.108
+      },
+      {
+        "id": "fictional-dog",
+        "text": "Name a fictional dog",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Scooby-Doo",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Clifford",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Snoopy",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Pluto",
+            "band": 2
+          },
+          {
+            "aid": 10,
+            "canonical": "Bolt",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Goofy",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Lassie",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Brian Griffin",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Toto",
+            "band": 1
+          },
+          {
+            "aid": 32,
+            "canonical": "Bluey",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.23
+          ],
+          [
+            2,
+            0.199
+          ],
+          [
+            1,
+            0.164
+          ],
+          [
+            3,
+            0.068
+          ],
+          [
+            10,
+            0.035
+          ]
+        ],
+        "others": 0.304
+      },
+      {
+        "id": "ancient-writer",
+        "text": "Name a writer from the ancient world",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Homer",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Plato",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Aristotle",
+            "band": 3
+          },
+          {
+            "aid": 106,
+            "canonical": "Sun Tzu",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Virgil",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Sappho",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Cicero",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Ovid",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Sophocles",
+            "band": 1
+          },
+          {
+            "aid": 67,
+            "canonical": "Marcus Aurelius",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.23
+          ],
+          [
+            1,
+            0.07
+          ],
+          [
+            2,
+            0.07
+          ],
+          [
+            106,
+            0.03
+          ],
+          [
+            3,
+            0.03
+          ]
+        ],
+        "others": 0.57
+      },
+      {
+        "id": "sugar-substitute",
+        "text": "Name a sugar substitute or artificial sweetener",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Stevia",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Sucralose",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Aspartame",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Saccharin",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Monk Fruit",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Xylitol",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Erythritol",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Acesulfame Potassium",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Allulose",
+            "band": 1
+          },
+          {
+            "aid": 27,
+            "canonical": "Glycerol",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.43
+          ],
+          [
+            2,
+            0.197
+          ],
+          [
+            1,
+            0.174
+          ],
+          [
+            3,
+            0.046
+          ],
+          [
+            4,
+            0.022
+          ]
+        ],
+        "others": 0.131
+      },
+      {
+        "id": "one-direction-song",
+        "text": "Name a One Direction song",
+        "category": "music",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "What Makes You Beautiful",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Night Changes",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Story of My Life",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Best Song Ever",
+            "band": 2
+          },
+          {
+            "aid": 10,
+            "canonical": "Perfect",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "One Thing",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Steal My Girl",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Drag Me Down",
+            "band": 1
+          },
+          {
+            "aid": 65,
+            "canonical": "One Way or Another (Teenage Kicks)",
+            "band": 1
+          },
+          {
+            "aid": 87,
+            "canonical": "Up All Night",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.584
+          ],
+          [
+            3,
+            0.068
+          ],
+          [
+            1,
+            0.063
+          ],
+          [
+            2,
+            0.039
+          ],
+          [
+            10,
+            0.032
+          ]
+        ],
+        "others": 0.214
+      },
+      {
+        "id": "bottled-water-brand",
+        "text": "Name a brand of bottled water",
+        "category": "food",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Fiji",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Dasani",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Evian",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Aquafina",
+            "band": 2
+          },
+          {
+            "aid": 8,
+            "canonical": "Poland Spring",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Smartwater",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Voss",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Pure Life",
+            "band": 1
+          },
+          {
+            "aid": 18,
+            "canonical": "Kirkland Signature",
+            "band": 1
+          },
+          {
+            "aid": 69,
+            "canonical": "Spa",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.252
+          ],
+          [
+            2,
+            0.25
+          ],
+          [
+            0,
+            0.124
+          ],
+          [
+            3,
+            0.068
+          ],
+          [
+            8,
+            0.05
+          ]
+        ],
+        "others": 0.256
+      },
+      {
+        "id": "poker-term",
+        "text": "Name a term used in poker",
+        "category": "sport",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "All-in",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Fold",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Flush",
+            "band": 3
+          },
+          {
+            "aid": 9,
+            "canonical": "Check",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Royal Flush",
+            "band": 2
+          },
+          {
+            "aid": 0,
+            "canonical": "Bluff",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Call",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Full House",
+            "band": 1
+          },
+          {
+            "aid": 61,
+            "canonical": "Poker face",
+            "band": 1
+          },
+          {
+            "aid": 163,
+            "canonical": "Bet",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.187
+          ],
+          [
+            2,
+            0.136
+          ],
+          [
+            7,
+            0.12
+          ],
+          [
+            9,
+            0.059
+          ],
+          [
+            3,
+            0.054
+          ]
+        ],
+        "others": 0.444
+      },
+      {
+        "id": "bird-kind",
+        "text": "Name a kind of bird",
+        "category": "body",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 8,
+            "canonical": "Pigeon",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Eagle",
+            "band": 3
+          },
+          {
+            "aid": 9,
+            "canonical": "Crow",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Parrot",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Robin",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Chicken",
+            "band": 1
+          },
+          {
+            "aid": 19,
+            "canonical": "Hummingbird",
+            "band": 1
+          },
+          {
+            "aid": 26,
+            "canonical": "Dove",
+            "band": 1
+          },
+          {
+            "aid": 30,
+            "canonical": "Cardinal",
+            "band": 1
+          },
+          {
+            "aid": 58,
+            "canonical": "Mockingbird",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            8,
+            0.237
+          ],
+          [
+            0,
+            0.21
+          ],
+          [
+            9,
+            0.065
+          ],
+          [
+            1,
+            0.047
+          ],
+          [
+            6,
+            0.047
+          ]
+        ],
+        "others": 0.394
+      },
+      {
+        "id": "spice-rack",
+        "text": "Name a spice or dried herb you would keep in a spice rack",
+        "category": "food",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Black pepper",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Cinnamon",
+            "band": 3
+          },
+          {
+            "aid": 16,
+            "canonical": "Salt",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Garlic powder",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Basil",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Paprika",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "Cumin",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Oregano",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Chili powder",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Thyme",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.115
+          ],
+          [
+            1,
+            0.11
+          ],
+          [
+            16,
+            0.085
+          ],
+          [
+            7,
+            0.08
+          ],
+          [
+            5,
+            0.065
+          ]
+        ],
+        "others": 0.545
+      }
+    ],
+    "boardVersion": "1acce11e5c16"
+  }
+}

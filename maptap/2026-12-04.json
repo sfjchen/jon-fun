@@ -1,0 +1,155 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 896,
+  "sourceDate": "2026-12-04",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December4.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-04-kalema",
+        "title": "Uganda's Wildlife Vet",
+        "name": "Kampala, Uganda",
+        "orangeText": "Built on seven hills, beside Lake Victoria.",
+        "showTriviaPicture": "./assets/December4/gladys1.jpeg",
+        "credit": "The United Nations",
+        "p2": "./assets/December4/gladys2.jpeg",
+        "c2": "Giles Laurent / CC BY-SA 4.0",
+        "p3": "./assets/December4/gladys2.jpeg",
+        "c3": "Giles Laurent / CC BY-SA 4.0",
+        "p4": "./assets/December4/gladys3.jpeg",
+        "c4": "Ebriskin / CC BY-SA 4.0",
+        "p5": "./assets/December4/gladys3.jpeg",
+        "c5": "Ebriskin / CC BY-SA 4.0",
+        "lat": 0.3476,
+        "lng": 32.5825,
+        "labelLat": 30,
+        "labelLng": -15,
+        "trivia": "Gladys Kalema-Zikusoka, born January 8, 1970, in Kampala, Uganda. She loved animals. At 12, she started a wildlife club at her school, and at 17, she began volunteering with orphaned and injured wildlife. She went to London to study veterinary medicine, and then came home in 1996. She was Uganda's first wildlife veterinarian. (p)In 1996, she was working in the Bwindi Impenetrable Forest, home to some of the world's last mountain gorillas. A group of the gorillas developed a terrible skin disease. They had scabies ... tiny mites that burrow into the skin. She suspected the gorillas had been infected by contaminated clothing that hung on scarecrows in nearby farmers' fields. (p)In 2003, Gladys co-founded Conservation Through Public Health, and she went to work, helping the villagers. She helped treat and train locals how to reduce scabies. \"It's much easier for us to go to the doctor than for the gorillas.\"(p)Many of these families were desperately poor. In 2015, she launched Gorilla Conservation Coffee, helping local farmers earn better incomes by selling their coffee to international buyers. \"It was not possible to keep the gorillas healthy without improving the health of their human neighbors.\"(p)Mountain gorillas have made a remarkable recovery. Their global population has grown from ~600 in 1996 to more than 1,000 today. They are the only great ape whose population is currently increasing.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Gladys_Kalema-Zikusoka",
+          "https://en.wikipedia.org/wiki/Mountain_gorilla"
+        ]
+      },
+      {
+        "id": "2026-12-04-brack",
+        "title": "The Golden Fleece",
+        "name": "Huancayo, Peru",
+        "orangeText": "About 3,260 m up, in the Mantaro Valley.",
+        "showTriviaPicture": "./assets/December4/antonio1.jpeg",
+        "credit": "Congreso de la República del Perú / CC BY 2.0",
+        "p2": "./assets/December4/antonio2.jpeg",
+        "c2": "Marie Thérèse Hébert & Jean Robert Thibault / CC BY-SA 2.0",
+        "p3": "./assets/December4/antonio3.jpeg",
+        "c3": "Sorrrowolf / CC BY-SA 4.0",
+        "p4": "./assets/December4/antonio4.jpeg",
+        "c4": "Melchorin / CC BY-SA 4.0",
+        "lat": -12.0666,
+        "lng": -75.2166,
+        "labelLat": 25,
+        "labelLng": -100,
+        "trivia": "Antonio Brack Egg, born June 3, 1940, in Oxapampa province, Peru. He grew up on a coffee farm, at the edge of the mountains and the rainforest. His school had just one teacher, and each row of desks was a different grade. He spent his childhood exploring the forest, fascinated by its animals and plants.(p)He trained as a biology teacher, and eventually earned a doctorate in natural sciences in Germany in 1973. He returned to Peru, and devoted himself to protecting the country's wildlife. He was particularly worried about the vicuña ... a wild relative of the llama.(p)Its wool is one of the finest and most expensive in the world. Hunters had nearly wiped the species out. In 1979, Antonio took charge of Peru's national vicuña project. \"For conservation to succeed in this poor land, it must accrue in people's wallets. Any other approach is pure romanticism.\"(p)Hunting was one way to harvest the wool ... but there was another. It is an ancient practice called the chaccu, where villagers make a circle around a herd, slowly close in, shear them alive, and release them back into the wild. The vicuña live and can be harvested again in 2 years. Even better, the herd grows. (p)In the 1960s, the vicuña had dropped to about 5,000 in Peru. In 2025, Peru counted ~360,000. The country later named its National Environmental Award after him.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Antonio_Brack_Egg",
+          "https://www.nwf.org/Magazines/National-Wildlife/2002/Return-of-the-Golden-Fleece",
+          "https://www.actualidadambiental.pe/peru-registra-360-mil-vicunas-distribuidas-en-16-departamentos-cuales-son-sus-principales-amenazas/"
+        ]
+      },
+      {
+        "id": "2026-12-04-plowright",
+        "title": "The Cattle Plague",
+        "name": "Arusha, Tanzania",
+        "orangeText": "Sits at the foot of Mount Meru, Tanzania's second-highest peak.",
+        "showTriviaPicture": "./assets/December4/walter1.jpeg",
+        "credit": "World Food Prize Foundation",
+        "p2": "./assets/December4/walter2.jpeg",
+        "c2": "Cornell University College of Veterinary Medicine",
+        "p3": "./assets/December4/walter2.jpeg",
+        "c3": "Cornell University College of Veterinary Medicine",
+        "p4": "./assets/December4/walter3.jpeg",
+        "c4": "Daniel Rosengren / CC BY 4.0",
+        "p5": "./assets/December4/walter4.jpeg",
+        "c5": "Daniel Zaas",
+        "lat": -3.3666,
+        "lng": 36.6833,
+        "labelLat": 20,
+        "labelLng": 60,
+        "trivia": "Walter Plowright, born July 20, 1923, in Holbeach, England. He became a veterinarian, and in the 1950s, he went to work at a research lab in Kenya. His goal was to fight rinderpest ... a virus that killed cattle. Rinderpest had been killing cattle in Africa since the late 1800s, and it was devastating. In the 1890s, ~90% of Ethiopia's cattle died. And then about a third of Ethiopia's people died in the famine that followed. (p)The virus didn't stop at cattle. Buffalo, giraffes and wildebeest died too.(n)(n)Walter borrowed a trick from the new polio vaccine ... grow the virus over and over again (in a lab dish), and it will weaken over time. Then, eventually, use the weakened version as a vaccine against the full-strength version in the wild. His vaccine was cheap, and one dose was enough.(p)The cattle around the Serengeti were vaccinated. And then, with no sick cattle left to catch it from, the virus vanished from the wild herds too. In 1960, there were ~250,000 wildebeest in the Serengeti. By 1977, there were ~1.3 million.(p)In 2011, rinderpest was declared eradicated worldwide ... only the second disease in history, after smallpox. The Serengeti healed too. All those wildebeest eat a lot of grass ... and less grass means fewer wildfires. And with fewer fires, trees have been growing back across the plains.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Walter_Plowright",
+          "https://en.wikipedia.org/wiki/Rinderpest"
+        ]
+      },
+      {
+        "id": "2026-12-04-ompusunggu",
+        "title": "Seedlings for Medicine",
+        "name": "Pontianak, Kalimantan, Indonesia",
+        "orangeText": "The equator runs right through the city.",
+        "showTriviaPicture": "./assets/December4/hotlin1.jpeg",
+        "credit": "National Geographic Kids",
+        "p2": "./assets/December4/hotlin2.jpeg",
+        "c2": "Tom from the Netherlands / CC BY-SA 2.0",
+        "p3": "./assets/December4/hotlin3.jpeg",
+        "c3": "Josh Estey/AusAID / CC BY 2.0",
+        "p4": "./assets/December4/hotlin4.jpeg",
+        "c4": "Midori / CC BY 3.0",
+        "p5": "./assets/December4/hotlin5.jpeg",
+        "c5": "Zaigham priatna / CC BY-SA 4.0",
+        "lat": -0.0205,
+        "lng": 109.3413,
+        "focusOnMe": 1,
+        "labelLat": 40,
+        "labelLng": -165,
+        "trivia": "Happy World Wildlife Conservation Day!(n)(n)This is Hotlin Ompusunggu, born July 19, 1974, in Indonesia. She trained as a dentist and spent years bringing healthcare to remote villages. In 2007, she co-founded a clinic near Gunung Palung National Park. The park is home to one of the world's largest remaining populations of orangutans.(p)The forest was being cut down. Local villagers were cutting down the trees, illegally, and selling the timber. They needed the money to survive ... many of the families were using the money to pay medical bills. Between 1992 and 2004, the forest had shrunk by nearly 20%. (p)Donors around the world were willing to help. Hotlin established a clinic that provided medical care for poor people in remote villages. If a village agreed to stop illegal logging, they received 70% discounts in medical care. And for those people who still couldn't pay, providing seedlings, or goat and cow manure for fertilizer, could cover the last 30%.(p)Instead of more enforcement of the laws already in place, Hotlin used the donations to provide healthcare ... and in exchange, the villagers agreed to help protect and expand the forest. How did that work out?(p)Households involved in illegal logging dropped by 91%. Illegal logging fell by 70%. Infant mortality dropped by 67%. More than 700,000 seedlings have been planted, and there's been 81 square miles (210 sq km) for secondary forest regrowth over the past 15 years. (n)(n)\"If you give people alternatives and sustainable ways of living they can live alongside the forest.\"",
+        "sources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7668090/",
+          "https://healthinharmony.org/indonesia/",
+          "https://alamsehatlestari.org/"
+        ]
+      },
+      {
+        "id": "2026-12-04-redcrabs",
+        "title": "The Red Crab March",
+        "name": "Flying Fish Cove, Christmas Island, Australia",
+        "orangeText": "About 1,700 people live on the whole island.",
+        "showTriviaPicture": "./assets/December4/crab1.jpeg",
+        "credit": "Paul McFarlane / CC BY-SA 2.0",
+        "p2": "./assets/December4/crab2.jpeg",
+        "c2": "ChrisBrayPhotography / CC BY-SA 4.0",
+        "p3": "./assets/December4/crab2.jpeg",
+        "c3": "ChrisBrayPhotography / CC BY-SA 4.0",
+        "p4": "./assets/December4/crab5.jpeg",
+        "c4": "Earth Touch News",
+        "p5": "./assets/December4/crab5.jpeg",
+        "c5": "Earth Touch News",
+        "lat": -10.4913,
+        "lng": 105.6171,
+        "labelLat": 25,
+        "labelLng": 130,
+        "trivia": "Christmas Island is an Australian territory, out here in the middle of nowhere, south of Java. It doesn't have much to do with Christmas ... it was just named on Christmas Day in the 1600s, so, Christmas Island. (p)Christmas Island is home to tens of millions of red crabs, and they are native to this island. They live on the forest floor, eating fallen leaves and seedlings.(p)Every year, when the rains come, millions of them march down to the sea to breed. The island closes its roads for them. Apparently, there's even a crab bridge.(p)About a hundred years ago (ish), yellow crazy ants were accidentally introduced to the island. They didn't do much harm, until the 1990s ... another invader, a tiny sap-sucking bug, covered the trees in sugary honeydew, and the ants fed on it. The ant population exploded. (p)The ants began forming supercolonies that sprawled across a quarter of the forest. The ants sprayed crabs with acid, killing millions of them. A team led by a scientist named Peter Green went looking for the bug's natural enemy. In Malaysia, they found a small wasp that kills the sap-sucking bug, and nothing else. They released it on the island.(p)The wasp never touches the ants. It kills and eats the sap-sucking bug, and that, in turn, starves the ants. By 2025, the crab population had doubled, to more than 100 million. (n)(n)The migration is apparently an incredible sight to see and it started November 16! The crabs are expected to spawn this weekend! Let's have the first MapTap convention on the beach. See you there.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Christmas_Island_red_crab",
+          "https://theconversation.com/speaking-with-peter-green-on-saving-the-christmas-island-red-crab-73207",
+          "https://www.islandconservation.org/wasp-save-christmas-island-red-crab/"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-04-kalema",
+      "2026-12-04-brack",
+      "2026-12-04-plowright",
+      "2026-12-04-ompusunggu",
+      "2026-12-04-redcrabs"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

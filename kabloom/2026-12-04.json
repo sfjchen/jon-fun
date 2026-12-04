@@ -1,0 +1,2281 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 40,
+  "sourceDate": "2026-12-04",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Films",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a movie about time travel.",
+        "accepted": [
+          "film:back to the future",
+          "film:avengers",
+          "film:tenet",
+          "film:looper",
+          "film:terminator",
+          "film:groundhog day",
+          "film:edge of tomorrow",
+          "film:hot tub time machine",
+          "film:=bill and ted",
+          "film:=harry potter",
+          "film:time machine",
+          "film:12 monkeys",
+          "film:primer",
+          "film:about time",
+          "film:midnight in paris",
+          "film:men in black",
+          "film:x men",
+          "film:star trek",
+          "film:butterfly effect",
+          "film:donnie darko",
+          "film:kate and leopold",
+          "film:happy death day",
+          "film:palm springs",
+          "film:source code",
+          "film:deja vu",
+          "film:timecop",
+          "film:frequency",
+          "film:adam project",
+          "film:meet the robinsons",
+          "film:mr peabody and sherman",
+          "film:flash",
+          "film:austin powers",
+          "film:somewhere in time",
+          "film:interstellar",
+          "film:tomorrow war",
+          "film:13 going on 30",
+          "film:safety not guaranteed",
+          "film:time bandits",
+          "film:predestination",
+          "film:timeline",
+          "film:black knight",
+          "film:army of darkness",
+          "film:your name",
+          "film:girl who leapt through time",
+          "film:doctor strange",
+          "film:click",
+          "film:lake house",
+          "film:terminator genisys",
+          "film:arrival",
+          "film:planet of the apes",
+          "film:lightyear",
+          "film:run lola run",
+          "film:final countdown",
+          "film:idiocracy",
+          "film:time travelers wife",
+          "film:peggy sue got married",
+          "film:flight of the navigator",
+          "film:la jetee",
+          "film:stand by me doraemon"
+        ],
+        "publisherQuestion": {
+          "text": "Name a movie about time travel.",
+          "short": "Time travel",
+          "seconds": 25,
+          "accept": [
+            "film:Q91540",
+            "film:Q109331",
+            "film:Q230552",
+            "marvel:avengers-endgame",
+            "film:Q63985561",
+            "film:Q53719",
+            "film:Q162255",
+            "film:Q170564",
+            "film:Q488655",
+            "film:Q1187607",
+            "film:Q925072",
+            "film:xf-bill-and-teds-excellent-adventure",
+            "film:xf-bill-and-teds-bogus-journey",
+            "film:Q102448",
+            "film:Q499633",
+            "film:Q1217787",
+            "film:Q175038",
+            "film:xf7-primer",
+            "film:Q4668586",
+            "film:Q206124",
+            "film:Q327713",
+            "film:Q4985891",
+            "film:Q471842",
+            "film:Q221109",
+            "film:Q426828",
+            "film:Q1334550",
+            "film:Q29514884",
+            "film:xf7-happy-death-day-2u",
+            "film:Q65084655",
+            "film:Q266209",
+            "film:Q252409",
+            "film:Q240849",
+            "film:Q1003845",
+            "film:xf7-the-adam-project",
+            "film:meet-the-robinsons",
+            "film:Q6929072",
+            "film:Q23562553",
+            "film:Q487978",
+            "film:xf7-somewhere-in-time-1980",
+            "film:Q13417189",
+            "film:xf7-the-tomorrow-war",
+            "film:Q224187",
+            "film:xf7-safety-not-guaranteed",
+            "film:Q1426318",
+            "film:xf7-predestination",
+            "film:xf7-timeline-2003",
+            "film:xf7-black-knight-2001",
+            "film:Q471992",
+            "film:Q21697406",
+            "film:Q336012",
+            "marvel:doctor-strange",
+            "film:Q496654",
+            "film:Q487138",
+            "film:Q15140437",
+            "film:Q39072454",
+            "film:xf-bill-and-ted-face-the-music",
+            "film:Q20382729",
+            "film:Q59534",
+            "film:lightyear",
+            "film:Q468697",
+            "film:xf7-the-final-countdown-1980",
+            "film:Q1347609",
+            "film:Q785406",
+            "film:Q903257",
+            "film:Q1193503",
+            "film:Q451434",
+            "film:Q15293047"
+          ],
+          "obvious": [
+            "film:Q91540"
+          ],
+          "top": [
+            "Back to the Future",
+            "Back to the Future Part II",
+            "Back to the Future Part III",
+            "Avengers: Endgame",
+            "Tenet",
+            "Looper",
+            "The Terminator",
+            "Terminator 2: Judgment Day"
+          ],
+          "obviousName": "Back to the Future",
+          "says": {
+            "film:Q25188": "Dreams inside dreams, but nobody goes back in time.",
+            "film:Q83495": "A fake world, not time travel."
+          },
+          "hint": "A DeLorean hits 88 miles per hour."
+        }
+      },
+      {
+        "prompt": "Pick a movie where astronauts try to save humanity.",
+        "accepted": [
+          "film:interstellar",
+          "film:armageddon",
+          "film:project hail mary",
+          "film:sunshine",
+          "film:deep impact",
+          "film:moonfall",
+          "film:ad astra",
+          "film:titan ae",
+          "film:lost in space",
+          "film:wandering earth",
+          "film:space cowboys",
+          "film:pandorum",
+          "film:core",
+          "film:greenland",
+          "film:fantastic four"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a movie where astronauts try to save humanity.",
+          "short": "Astronauts save humanity",
+          "seconds": 25,
+          "accept": [
+            "film:Q13417189",
+            "film:Q208344",
+            "film:Q107105860",
+            "film:Q478212",
+            "film:Q49498",
+            "film:Q101440388",
+            "film:Q38774788",
+            "film:Q59781",
+            "film:Q502908",
+            "film:xf-the-wandering-earth",
+            "film:Q502189",
+            "film:Q314942",
+            "film:Q1051469",
+            "film:Q73897733"
+          ],
+          "obvious": [
+            "film:Q13417189"
+          ],
+          "top": [
+            "Interstellar",
+            "Armageddon",
+            "Project Hail Mary",
+            "Sunshine",
+            "Deep Impact",
+            "Moonfall",
+            "Ad Astra",
+            "Titan A.E."
+          ],
+          "obviousName": "Interstellar",
+          "says": {
+            "film:Q2579784": "She's trying to get herself home, not save humanity.",
+            "film:Q18547944": "He's saving himself, not humanity.",
+            "film:Q106428": "They're trying to get home, not save humanity.",
+            "film:Q100361490": "The scientists try. No astronauts save the day.",
+            "film:Q105387": "Pilots save the day, not astronauts.",
+            "film:wall-e": "A robot, not astronauts.",
+            "film:lightyear": "Buzz is trying to get his crew home."
+          },
+          "hint": "Matthew McConaughey leaves his family behind."
+        }
+      },
+      {
+        "prompt": "What's a movie where robots turn against humans?",
+        "accepted": [
+          "film:terminator",
+          "film:terminator salvation",
+          "film:terminator genisys",
+          "film:=matrix",
+          "film:i robot",
+          "film:m3gan",
+          "film:m3gan 2 0",
+          "film:avengers",
+          "film:ex machina",
+          "film:westworld",
+          "film:mitchells vs the machines",
+          "film:small soldiers",
+          "film:atlas",
+          "film:subservience",
+          "film:upgrade",
+          "film:eagle eye",
+          "film:stealth",
+          "film:2001 a space odyssey",
+          "film:blade runner",
+          "film:creator",
+          "film:transformers",
+          "film:=alien",
+          "film:maximum overdrive",
+          "film:9",
+          "film:futureworld",
+          "film:chopping mall",
+          "film:screamers",
+          "film:wall e",
+          "film:enthiran",
+          "film:meet the robinsons"
+        ],
+        "publisherQuestion": {
+          "text": "What's a movie where robots turn against humans?",
+          "short": "Robots turn against humans",
+          "seconds": 25,
+          "accept": [
+            "film:Q162255",
+            "film:Q170564",
+            "film:Q29054009",
+            "film:Q191543",
+            "film:Q15140437",
+            "film:Q39072454",
+            "film:Q83495",
+            "film:Q189600",
+            "film:Q207536",
+            "film:Q80322391",
+            "film:Q200572",
+            "film:Q110661062",
+            "film:Q116258185",
+            "marvel:avengers-age-of-ultron",
+            "film:Q16635326",
+            "film:Q503343",
+            "film:Q54021143",
+            "film:Q1332263",
+            "film:xf7-atlas-2024",
+            "film:xf7-subservience",
+            "film:xf7-upgrade-2018",
+            "film:Q158474",
+            "film:Q1148499",
+            "film:Q103474",
+            "film:Q184843",
+            "film:Q110617876",
+            "film:Q171453",
+            "film:Q103569",
+            "film:xf7-maximum-overdrive",
+            "film:Q685785",
+            "film:xf7-futureworld",
+            "film:xf7-chopping-mall",
+            "film:xf7-screamers-1995"
+          ],
+          "obvious": [
+            "film:Q162255",
+            "film:Q83495"
+          ],
+          "top": [
+            "The Terminator",
+            "Terminator 2: Judgment Day",
+            "Terminator 3: Rise of the Machines",
+            "Terminator Salvation",
+            "Terminator Genisys",
+            "Terminator: Dark Fate",
+            "The Matrix",
+            "The Matrix Reloaded"
+          ],
+          "obviousName": "The Terminator",
+          "says": {
+            "film:wall-e": "WALL-E is the good guy.",
+            "film:big-hero-6": "Baymax is on the humans' side.",
+            "film:Q372514": "He's the hero, fighting for people.",
+            "film:Q867283": "The giant saves the town.",
+            "film:Q261759": "The robots fight each other for sport."
+          },
+          "hint": "\"I'll be back.\""
+        }
+      },
+      {
+        "prompt": "In what film do people sneak into someone else's dream?",
+        "accepted": [
+          "film:inception",
+          "film:a nightmare on elm street",
+          "film:freddy vs jason",
+          "film:paprika",
+          "film:cell",
+          "film:dreamscape",
+          "film:slumberland",
+          "film:dream scenario",
+          "film:inside out",
+          "film:doctor sleep"
+        ],
+        "publisherQuestion": {
+          "text": "In what film do people sneak into someone else's dream?",
+          "short": "Sneak into a dream",
+          "seconds": 25,
+          "accept": [
+            "film:Q25188",
+            "film:Q329434",
+            "film:Q373362",
+            "film:Q965859",
+            "film:Q578595",
+            "film:xf7-the-cell",
+            "film:xf7-dreamscape-1984",
+            "film:xf7-slumberland-2022",
+            "film:xf7-dream-scenario",
+            "film:inside-out",
+            "film:Q56881169"
+          ],
+          "obvious": [
+            "film:Q25188"
+          ],
+          "top": [
+            "Inception",
+            "A Nightmare on Elm Street",
+            "A Nightmare on Elm Street 3: Dream Warriors",
+            "Freddy vs. Jason",
+            "Paprika",
+            "The Cell",
+            "Dreamscape",
+            "Slumberland"
+          ],
+          "obviousName": "Inception",
+          "says": {
+            "film:Q83495": "A fake world, not a dream.",
+            "film:Q210364": "It's all in his head, but nobody comes in.",
+            "film:Q13417189": "Space, not dreams.",
+            "film:Q208269": "They erase memories there. Nobody sneaks into a dream."
+          }
+        }
+      },
+      {
+        "prompt": "Which movie traps its hero in a fake world?",
+        "accepted": [
+          "film:=matrix",
+          "film:truman show",
+          "film:free guy",
+          "film:total recall",
+          "film:dark city",
+          "film:thirteenth floor",
+          "film:vanilla sky",
+          "film:shutter island",
+          "film:village",
+          "film:pleasantville",
+          "film:tron",
+          "film:jumanji",
+          "film:source code",
+          "film:dont worry darling",
+          "film:existenz",
+          "film:coraline",
+          "film:ready player one",
+          "film:inception",
+          "film:spy kids",
+          "film:lego movie",
+          "film:open your eyes",
+          "film:divergent",
+          "film:cabin in the woods",
+          "film:a minecraft movie"
+        ],
+        "publisherQuestion": {
+          "text": "Which movie traps its hero in a fake world?",
+          "short": "A fake world",
+          "seconds": 25,
+          "accept": [
+            "film:Q83495",
+            "film:Q189600",
+            "film:Q207536",
+            "film:Q80322391",
+            "film:Q214801",
+            "film:Q38685497",
+            "film:Q222018",
+            "film:Q1127281",
+            "film:Q630289",
+            "film:Q110278",
+            "film:Q210364",
+            "film:Q465227",
+            "film:Q729794",
+            "film:Q626483",
+            "film:Q18954",
+            "film:Q20762680",
+            "film:Q266209",
+            "film:Q100801718",
+            "film:Q1050838",
+            "film:Q632668",
+            "film:Q22000542",
+            "film:Q25188",
+            "film:Q550196",
+            "film:Q2608065",
+            "film:Q1136400",
+            "film:Q8561227",
+            "film:Q45394"
+          ],
+          "obvious": [
+            "film:Q83495"
+          ],
+          "top": [
+            "The Matrix",
+            "The Matrix Reloaded",
+            "The Matrix Revolutions",
+            "The Matrix Resurrections",
+            "The Truman Show",
+            "Free Guy",
+            "Total Recall",
+            "Dark City"
+          ],
+          "obviousName": "The Matrix",
+          "says": {
+            "film:Q24871": "Pandora is a real world there.",
+            "film:Q212965": "The arena is real, sadly."
+          }
+        }
+      },
+      {
+        "prompt": "Think of a film where someone secretly plants a thought, memory or order in another person's mind.",
+        "accepted": [
+          "film:inception",
+          "film:manchurian candidate",
+          "film:dark city",
+          "film:total recall",
+          "film:zoolander"
+        ],
+        "publisherQuestion": {
+          "text": "Think of a film where someone secretly plants a thought, memory or order in another person's mind.",
+          "short": "Plants something in someone's mind",
+          "seconds": 25,
+          "accept": [
+            "film:Q25188",
+            "film:Q3589",
+            "film:xf7-the-manchurian-candidate-2004",
+            "film:Q1127281",
+            "film:Q222018",
+            "film:Q634810",
+            "film:Q220192"
+          ],
+          "obvious": [
+            "film:Q25188"
+          ],
+          "top": [
+            "Inception",
+            "The Manchurian Candidate",
+            "The Manchurian Candidate",
+            "Dark City",
+            "Total Recall",
+            "Total Recall",
+            "Zoolander"
+          ],
+          "obviousName": "Inception",
+          "says": {
+            "film:Q208269": "They erase memories there. Nothing is planted.",
+            "film:Q25136235": "Hypnosis, and worse. No idea is planted.",
+            "film:Q83495": "They wake people up there. Nothing is planted.",
+            "film:Q578595": "They sneak into dreams there, but nobody plants an idea."
+          }
+        }
+      },
+      {
+        "prompt": "Name a film that won Sir Michael Caine an Oscar.",
+        "accepted": [
+          "film:hannah and her sisters",
+          "film:cider house rules"
+        ],
+        "publisherQuestion": {
+          "text": "Name a film that won Sir Michael Caine an Oscar.",
+          "short": "Won Michael Caine an Oscar",
+          "seconds": 25,
+          "accept": [
+            "film:Q845057",
+            "film:Q648977"
+          ],
+          "obvious": [
+            "film:Q845057"
+          ],
+          "top": [
+            "Hannah and Her Sisters",
+            "The Cider House Rules"
+          ],
+          "obviousName": "Hannah and Her Sisters",
+          "says": {
+            "film:Q1356395": "Nominated, but he didn't win for it.",
+            "film:Q1419980": "Nominated, but he didn't win for it.",
+            "film:xf7-educating-rita": "Nominated, but he didn't win for it.",
+            "film:xf7-the-quiet-american-2002": "Nominated, but he didn't win for it.",
+            "film:Q13417189": "A great role, but no Oscar for it.",
+            "film:Q25188": "A great role, but no Oscar for it.",
+            "film:Q46551": "A great role, but no Oscar for it.",
+            "film:Q163872": "His Alfred, but no Oscar for it. Heath Ledger won one.",
+            "film:Q166262": "His Alfred, but no Oscar for it.",
+            "film:Q189330": "His Alfred, but no Oscar for it.",
+            "film:xf-the-muppet-christmas-carol": "His Scrooge! But no Oscar for it.",
+            "film:Q1051032": "A classic, but no Oscar for it.",
+            "film:Q3576280": "His first big role, but no Oscar for it.",
+            "film:Q1010099": "A classic, but no Oscar for it.",
+            "film:Q221090": "A great role, but no Oscar for it.",
+            "film:Q15068238": "He's in it, but no Oscar for it."
+          },
+          "shy": true
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "film:back to the future",
+        "label": "Back to the Future Part III",
+        "aliases": [
+          "Retour vers le futur",
+          "Regreso al futuro",
+          "bttf",
+          "volver al futuro",
+          "de volta para o futuro",
+          "ritorno al futuro",
+          "zurück in die zukunft",
+          "Back to the Future: The Ride",
+          "Back to the Future",
+          "Back to the Future Part II"
+        ]
+      },
+      {
+        "id": "film:avengers",
+        "label": "Avengers: Age of Ultron",
+        "aliases": [
+          "The Avengers",
+          "Avengers",
+          "Marvel's The Avengers",
+          "Avengers Assemble",
+          "Marvel Avengers Assemble",
+          "Avengers 1",
+          "Los Vengadores",
+          "the avengers 2012",
+          "the avengers os vingadores",
+          "les avengers",
+          "Age of Ultron",
+          "Avengers 2",
+          "AOU",
+          "L'Ère d'Ultron",
+          "los vengadores la era de ultrón",
+          "vengadores era de ultron",
+          "vingadores era de ultron",
+          "era de ultron",
+          "The Avengers 2",
+          "The Avengers2",
+          "Avengers: Infinity War",
+          "Infinity War",
+          "Avengers 3",
+          "Vengadores: Infinity War",
+          "Avengers La guerre de l'infini",
+          "avengers three",
+          "avengers iw",
+          "los vengadores infinity war",
+          "Endgame",
+          "Avengers 4",
+          "Vengadores: Endgame",
+          "Vingadores Ultimato",
+          "los vengadores endgame",
+          "End Game",
+          "Avengers: Doomsday",
+          "Marvel's Avengers 5",
+          "Marvel's Avengers: Doomsday",
+          "Doomsday",
+          "Avengers: Endgame"
+        ]
+      },
+      {
+        "id": "film:tenet",
+        "label": "Tenet",
+        "aliases": [
+          "tenet 2020",
+          "nolan's tenet"
+        ]
+      },
+      {
+        "id": "film:looper",
+        "label": "Looper",
+        "aliases": []
+      },
+      {
+        "id": "film:terminator",
+        "label": "Terminator: Dark Fate",
+        "aliases": [
+          "terminator 1",
+          "terminator i",
+          "terminator 1984",
+          "o exterminador do futuro",
+          "T2",
+          "Terminator 2",
+          "Terminator 2 – Judgement Day",
+          "terminator 2 el juicio final",
+          "terminator 2 le jugement dernier",
+          "T3",
+          "Terminator 3",
+          "Terminator 6",
+          "The Terminator",
+          "Terminator 2: Judgment Day",
+          "Terminator 3: Rise of the Machines"
+        ]
+      },
+      {
+        "id": "film:groundhog day",
+        "label": "Groundhog Day",
+        "aliases": []
+      },
+      {
+        "id": "film:edge of tomorrow",
+        "label": "Edge of Tomorrow",
+        "aliases": [
+          "Live Die Repeat: Edge of Tomorrow",
+          "Live. Die. Repeat.",
+          "Al filo del mañana"
+        ]
+      },
+      {
+        "id": "film:hot tub time machine",
+        "label": "Hot Tub Time Machine",
+        "aliases": [
+          "Hot Tub Time Machine 2"
+        ]
+      },
+      {
+        "id": "film:=bill and ted",
+        "label": "Bill & Ted Face the Music",
+        "aliases": [
+          "Bill and Ted",
+          "Bill & Ted",
+          "Bill & Ted's Excellent Adventure",
+          "Bill & Ted's Bogus Journey"
+        ]
+      },
+      {
+        "id": "film:=harry potter",
+        "label": "Harry Potter and the Prisoner of Azkaban (film)",
+        "aliases": [
+          "Harry Potter and the Philosopher's Stone (film)",
+          "Harry Potter and the Sorcerer's Stone",
+          "Harry Potter",
+          "Harry Potter 1",
+          "Harry Potter y la piedra filosofal",
+          "Harry Potter à l'école des sorciers",
+          "hp1",
+          "harry potter e a pedra filosofal",
+          "harry potter e la pietra filosofale",
+          "Harry Potter and the Chamber of Secrets (film)",
+          "Harry Potter 2",
+          "La cámara secreta",
+          "Potter 2",
+          "harry potter y la camara secreta",
+          "harry potter e la camera dei segreti",
+          "harry potter e a camara secreta",
+          "harry potter et la chambre des secrets",
+          "Harry Potter and the Goblet of Fire",
+          "Harry Potter 4",
+          "harry potter y el caliz de fuego",
+          "harry potter e il calice di fuoco",
+          "harry potter e o calice de fogo",
+          "harry potter et la coupe de feu",
+          "goblet of fir",
+          "Harry Potter 3",
+          "azkaban",
+          "harry potter y el prisionero de azkaban",
+          "harry potter e il prigioniero di azkaban",
+          "harry potter e o prisioneiro de azkaban",
+          "Harry Potter and the Half-Blood Prince (film)",
+          "Harry Potter 6",
+          "harry potter y el misterio del principe",
+          "harry potter e il principe mezzosangue",
+          "harry potter e o enigma do principe",
+          "Harry Potter and the Order of the Phoenix (film)",
+          "La orden del Fénix",
+          "harry potter 5",
+          "harry potter y la orden del fenix",
+          "harry potter e l'ordine della fenice",
+          "harry potter e a ordem da fenix",
+          "Harry Potter and the Deathly Hallows – Part 1",
+          "Harry Potter 7",
+          "Deathly Hallows 1",
+          "harry potter 7 part 1",
+          "harry potter y las reliquias de la muerte parte 1",
+          "harry potter e i doni della morte parte 1",
+          "harry potter e as reliquias da morte parte 1",
+          "deathly hollows part 1",
+          "Harry Potter and the Deathly Hallows – Part 2",
+          "Harry Potter 8",
+          "Deathly Hallows 2",
+          "harry potter 7 part 2",
+          "harry potter y las reliquias de la muerte parte 2",
+          "harry potter e i doni della morte parte 2",
+          "harry potter e as reliquias da morte parte 2",
+          "deathly hollows part 2",
+          "Harry Potter 20th Anniversary: Return to Hogwarts",
+          "Return to Hogwarts",
+          "Harry Potter and the Forbidden Journey"
+        ]
+      },
+      {
+        "id": "film:time machine",
+        "label": "The Time Machine (1960 film)",
+        "aliases": [
+          "1960 The Time Machine",
+          "1960 Time Machine",
+          "the time machine movie",
+          "la máquina del tiempo",
+          "la machine à explorer le temps",
+          "a máquina do tempo",
+          "die zeitmaschine",
+          "The Time Machine (2002 film)"
+        ]
+      },
+      {
+        "id": "film:12 monkeys",
+        "label": "12 Monkeys",
+        "aliases": [
+          "Twelve Monkeys"
+        ]
+      },
+      {
+        "id": "film:primer",
+        "label": "Primer",
+        "aliases": []
+      },
+      {
+        "id": "film:about time",
+        "label": "About Time",
+        "aliases": [
+          "About time movie",
+          "Cuestión de tiempo"
+        ]
+      },
+      {
+        "id": "film:midnight in paris",
+        "label": "Midnight in Paris",
+        "aliases": [
+          "minuit à paris",
+          "medianoche en parís",
+          "meia-noite em paris"
+        ]
+      },
+      {
+        "id": "film:men in black",
+        "label": "Men in Black 3",
+        "aliases": [
+          "Men in Black",
+          "men in black 1",
+          "hombres de negro",
+          "hombres en negro",
+          "homens de preto",
+          "mi b",
+          "Men in Black II",
+          "MIB 2",
+          "Men in Black 2",
+          "Men in Black III",
+          "MIB 3",
+          "mib3",
+          "men in black three",
+          "hombres de negro 3",
+          "homens de preto 3",
+          "men in black 3 movie",
+          "Men in Black: International",
+          "MIB Int"
+        ]
+      },
+      {
+        "id": "film:x men",
+        "label": "X-Men: Days of Future Past",
+        "aliases": [
+          "X-Men",
+          "La patrulla X",
+          "xmen",
+          "x-men 1",
+          "x-men 2000",
+          "x-men la película",
+          "Days of Future Past",
+          "X-Men: The Last Stand",
+          "X-Men 3",
+          "X-Men 3 - The Last Stand",
+          "X-Men Origins: Wolverine",
+          "X-Men: Apocalypse",
+          "X-Men: First Class"
+        ]
+      },
+      {
+        "id": "film:star trek",
+        "label": "Star Trek IV: The Voyage Home",
+        "aliases": [
+          "Star Trek (film)",
+          "Star Trek 11",
+          "Star Trek 09",
+          "Star Trek 2009",
+          "star trek xi",
+          "star trek reboot",
+          "jj abrams star trek",
+          "viaje a las estrellas",
+          "Star Trek Into Darkness",
+          "Star Trek 12",
+          "Star Trek XII",
+          "STID",
+          "star trek en la oscuridad",
+          "além da escuridão star trek",
+          "Star Trek: First Contact",
+          "First Contact",
+          "Star Trek 8",
+          "ST:FC",
+          "Star Trek VIII",
+          "Star Trek VIII - First Contact",
+          "star trek primer contacto",
+          "star trek premier contact",
+          "jornada nas estrelas primeiro contato",
+          "primo contatto star trek",
+          "Star Trek: The Motion Picture",
+          "Star Trek 1",
+          "Star Trek I",
+          "The Motion Picture",
+          "star trek tmp",
+          "star trek 1979",
+          "star trek la película",
+          "star trek le film",
+          "star trek il film",
+          "Star Trek II: The Wrath of Khan",
+          "Star Trek 2",
+          "Star Trek 2: The Wrath of Khan",
+          "star trek 2 wrath of khan",
+          "la ira de khan",
+          "la colère de khan",
+          "Star Trek IV",
+          "Star Trek 4",
+          "The Voyage Home",
+          "star trek iv zurück in die gegenwart",
+          "star trek iv retour sur terre",
+          "Star Trek Beyond",
+          "Star Trek 13",
+          "Star Trek 3: Beyond",
+          "Star Trek XIII",
+          "Star Trek III: The Search for Spock",
+          "Star Trek 3",
+          "star trek 3 the search for spock",
+          "star trek iii à la recherche de spock",
+          "Star Trek VI: The Undiscovered Country",
+          "Star Trek 6",
+          "star trek vi terre inconnue",
+          "Star Trek: Nemesis",
+          "ST:N",
+          "Star Trek X",
+          "Star Trek X - Nemesis",
+          "Star Trek 10",
+          "Star Trek V: The Final Frontier",
+          "Star Trek 5",
+          "star trek v l'ultime frontière",
+          "Star Trek: Insurrection",
+          "Insurrection",
+          "Star Trek 9",
+          "ST:I",
+          "Star Trek IX",
+          "star trek der aufstand",
+          "Star Trek Generations",
+          "Star Trek 7",
+          "ST:G",
+          "Star Trek VII - Generations AKA Star Trek: Generations (1994)",
+          "Star Trek VII - Generations",
+          "generazioni",
+          "star trek la próxima generacion",
+          "Star Trek: Section 31",
+          "Section 31"
+        ]
+      },
+      {
+        "id": "film:butterfly effect",
+        "label": "The Butterfly Effect",
+        "aliases": [
+          "The Butterfly Effect 2",
+          "Butterfly Effect 2",
+          "The Butterfly Effect 3: Revelations",
+          "Butterfly Effect 3: Revelations"
+        ]
+      },
+      {
+        "id": "film:donnie darko",
+        "label": "Donnie Darko",
+        "aliases": [
+          "donnie darko 2001"
+        ]
+      },
+      {
+        "id": "film:kate and leopold",
+        "label": "Kate & Leopold",
+        "aliases": []
+      },
+      {
+        "id": "film:happy death day",
+        "label": "Happy Death Day 2U",
+        "aliases": [
+          "Half to Death",
+          "Happy Death Day"
+        ]
+      },
+      {
+        "id": "film:palm springs",
+        "label": "Palm Springs",
+        "aliases": []
+      },
+      {
+        "id": "film:source code",
+        "label": "Source Code",
+        "aliases": []
+      },
+      {
+        "id": "film:deja vu",
+        "label": "Déjà Vu",
+        "aliases": []
+      },
+      {
+        "id": "film:timecop",
+        "label": "Timecop",
+        "aliases": []
+      },
+      {
+        "id": "film:frequency",
+        "label": "Frequency",
+        "aliases": []
+      },
+      {
+        "id": "film:adam project",
+        "label": "The Adam Project",
+        "aliases": [
+          "Adam Project"
+        ]
+      },
+      {
+        "id": "film:meet the robinsons",
+        "label": "Meet the Robinsons",
+        "aliases": [
+          "la familia del futuro",
+          "bienvenue chez les robinson",
+          "i robinson una famiglia spaziale",
+          "a família do futuro"
+        ]
+      },
+      {
+        "id": "film:mr peabody and sherman",
+        "label": "Mr. Peabody & Sherman",
+        "aliases": []
+      },
+      {
+        "id": "film:flash",
+        "label": "The Flash (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:austin powers",
+        "label": "Austin Powers: The Spy Who Shagged Me",
+        "aliases": [
+          "Austin Powers: International Man of Mystery"
+        ]
+      },
+      {
+        "id": "film:somewhere in time",
+        "label": "Somewhere in Time (film)",
+        "aliases": [
+          "Somewhere in Time"
+        ]
+      },
+      {
+        "id": "film:interstellar",
+        "label": "Interstellar",
+        "aliases": [
+          "interstellar 2014",
+          "nolan's interstellar"
+        ]
+      },
+      {
+        "id": "film:tomorrow war",
+        "label": "The Tomorrow War",
+        "aliases": [
+          "Tomorrow War"
+        ]
+      },
+      {
+        "id": "film:13 going on 30",
+        "label": "13 Going on 30",
+        "aliases": [
+          "13 ans bientôt 30",
+          "30 sinon rien",
+          "Si tuviera 30",
+          "Si j'avais 30 ans"
+        ]
+      },
+      {
+        "id": "film:safety not guaranteed",
+        "label": "Safety Not Guaranteed",
+        "aliases": []
+      },
+      {
+        "id": "film:time bandits",
+        "label": "Time Bandits",
+        "aliases": []
+      },
+      {
+        "id": "film:predestination",
+        "label": "Predestination",
+        "aliases": []
+      },
+      {
+        "id": "film:timeline",
+        "label": "Timeline (film)",
+        "aliases": [
+          "Timeline"
+        ]
+      },
+      {
+        "id": "film:black knight",
+        "label": "Black Knight (film)",
+        "aliases": [
+          "Black Knight"
+        ]
+      },
+      {
+        "id": "film:army of darkness",
+        "label": "Army of Darkness",
+        "aliases": [
+          "Bruce Campbell vs Army of Darkness"
+        ]
+      },
+      {
+        "id": "film:your name",
+        "label": "Your Name",
+        "aliases": [
+          "Kimi no Na wa"
+        ]
+      },
+      {
+        "id": "film:girl who leapt through time",
+        "label": "The Girl Who Leapt Through Time",
+        "aliases": [
+          "Toki o Kakeru Shōjo",
+          "Toki o Kakeru Shoujo",
+          "Toki wo Kakeru Shōjo",
+          "Toki wo Kakeru Shoujo"
+        ]
+      },
+      {
+        "id": "film:doctor strange",
+        "label": "Doctor Strange",
+        "aliases": [
+          "Dr. Strange",
+          "Doctor Strange 1",
+          "doctor extraño",
+          "doutor estranho",
+          "Dr Strange",
+          "Doctor Strange IMAX 3D",
+          "Dr. Strange IMAX 3D",
+          "Doctor Strange in the Multiverse of Madness",
+          "Multiverse of Madness",
+          "Doctor Strange 2",
+          "Dr. Strange 2",
+          "doctor strange mom",
+          "doctor strange en el multiverso de la locura",
+          "doutor estranho no multiverso da loucura",
+          "Doctor Strange: The Sorcerer Supreme",
+          "The Sorcerer Supreme"
+        ]
+      },
+      {
+        "id": "film:click",
+        "label": "Click",
+        "aliases": []
+      },
+      {
+        "id": "film:lake house",
+        "label": "The Lake House",
+        "aliases": []
+      },
+      {
+        "id": "film:terminator genisys",
+        "label": "Terminator Genisys",
+        "aliases": [
+          "T5",
+          "Terminator 5",
+          "o exterminador do futuro gênesis"
+        ]
+      },
+      {
+        "id": "film:arrival",
+        "label": "Arrival",
+        "aliases": [
+          "La llegada"
+        ]
+      },
+      {
+        "id": "film:planet of the apes",
+        "label": "Planet of the Apes",
+        "aliases": [
+          "planet of the apes 1968",
+          "el planeta de los simios",
+          "la planète des singes",
+          "o planeta dos macacos",
+          "il pianeta delle scimmie",
+          "Planet of the Apes (2001 film)",
+          "planet der affen"
+        ]
+      },
+      {
+        "id": "film:lightyear",
+        "label": "Lightyear",
+        "aliases": [
+          "Buzz Lightyear Movie",
+          "The Buzz Lightyear Movie",
+          "Buzz Lightyear the Movie",
+          "light year",
+          "lightyear pixar",
+          "lightyear disney"
+        ]
+      },
+      {
+        "id": "film:run lola run",
+        "label": "Run Lola Run",
+        "aliases": []
+      },
+      {
+        "id": "film:final countdown",
+        "label": "The Final Countdown (film)",
+        "aliases": [
+          "The Final Countdown",
+          "Final Countdown"
+        ]
+      },
+      {
+        "id": "film:idiocracy",
+        "label": "Idiocracy",
+        "aliases": []
+      },
+      {
+        "id": "film:time travelers wife",
+        "label": "The Time Traveler's Wife",
+        "aliases": []
+      },
+      {
+        "id": "film:peggy sue got married",
+        "label": "Peggy Sue Got Married",
+        "aliases": []
+      },
+      {
+        "id": "film:flight of the navigator",
+        "label": "Flight of the Navigator",
+        "aliases": []
+      },
+      {
+        "id": "film:la jetee",
+        "label": "La Jetée",
+        "aliases": []
+      },
+      {
+        "id": "film:stand by me doraemon",
+        "label": "Stand by Me Doraemon",
+        "aliases": [
+          "Doraemon 3D",
+          "Stand by Me Doraemon 2"
+        ]
+      },
+      {
+        "id": "film:armageddon",
+        "label": "Armageddon",
+        "aliases": [
+          "armageddon 1998"
+        ]
+      },
+      {
+        "id": "film:project hail mary",
+        "label": "Project Hail Mary",
+        "aliases": [
+          "Project Hail Mary (Movie)",
+          "Hail Mary",
+          "Hailmary"
+        ]
+      },
+      {
+        "id": "film:sunshine",
+        "label": "Sunshine",
+        "aliases": [
+          "Sunshine 2007"
+        ]
+      },
+      {
+        "id": "film:deep impact",
+        "label": "Deep Impact",
+        "aliases": []
+      },
+      {
+        "id": "film:moonfall",
+        "label": "Moonfall",
+        "aliases": []
+      },
+      {
+        "id": "film:ad astra",
+        "label": "Ad Astra",
+        "aliases": [
+          "ad astra movie",
+          "ad astra brad pitt",
+          "ad astra 2019"
+        ]
+      },
+      {
+        "id": "film:titan ae",
+        "label": "Titan A.E.",
+        "aliases": [
+          "Titan After Earth"
+        ]
+      },
+      {
+        "id": "film:lost in space",
+        "label": "Lost in Space",
+        "aliases": [
+          "Perdus dans l'espace"
+        ]
+      },
+      {
+        "id": "film:wandering earth",
+        "label": "The Wandering Earth",
+        "aliases": []
+      },
+      {
+        "id": "film:space cowboys",
+        "label": "Space Cowboys",
+        "aliases": []
+      },
+      {
+        "id": "film:pandorum",
+        "label": "Pandorum",
+        "aliases": [
+          "pandorum 2009",
+          "pandorum movie",
+          "pandorum film"
+        ]
+      },
+      {
+        "id": "film:core",
+        "label": "The Core",
+        "aliases": []
+      },
+      {
+        "id": "film:greenland",
+        "label": "Greenland",
+        "aliases": [
+          "Greenland 2: Migration",
+          "Greenland: Migration"
+        ]
+      },
+      {
+        "id": "film:fantastic four",
+        "label": "The Fantastic Four: First Steps",
+        "aliases": [
+          "Fantastic Four",
+          "First Steps",
+          "Fantastic 4",
+          "los 4 fantásticos primeros pasos",
+          "quarteto fantástico primeiros passos",
+          "les quatre fantastiques premiers pas",
+          "The Fantastic Four",
+          "The Fantastic 4",
+          "The Fantastic 4: First Steps",
+          "Fantastic 4: First Steps",
+          "Fantastic Four (2005 film)",
+          "Les 4 Fantastiques",
+          "Fantastic Four (2015 film)",
+          "Fant4stic",
+          "Fantastic Four: Rise of the Silver Surfer"
+        ]
+      },
+      {
+        "id": "film:terminator salvation",
+        "label": "Terminator Salvation",
+        "aliases": [
+          "T4",
+          "Terminator 4",
+          "terminator la salvación",
+          "o exterminador do futuro 4",
+          "terminator renaissance"
+        ]
+      },
+      {
+        "id": "film:=matrix",
+        "label": "The Matrix Resurrections",
+        "aliases": [
+          "Matrix 1",
+          "the matrix 1999",
+          "matrix movie",
+          "The Matrix 2",
+          "The Matrix II",
+          "The Matrix 3",
+          "Matrix 4",
+          "The Matrix IV",
+          "The Matrix",
+          "The Matrix Reloaded",
+          "The Matrix Revolutions"
+        ]
+      },
+      {
+        "id": "film:i robot",
+        "label": "I, Robot",
+        "aliases": []
+      },
+      {
+        "id": "film:m3gan",
+        "label": "M3GAN",
+        "aliases": [
+          "Megan",
+          "M☰GAN",
+          "m 3 gan",
+          "m3gan 2022",
+          "megan movie"
+        ]
+      },
+      {
+        "id": "film:m3gan 2 0",
+        "label": "M3GAN 2.0",
+        "aliases": [
+          "M☰GAN 2.0",
+          "M3GAN Resurgence",
+          "Megan 2.0"
+        ]
+      },
+      {
+        "id": "film:ex machina",
+        "label": "Ex Machina",
+        "aliases": []
+      },
+      {
+        "id": "film:westworld",
+        "label": "Westworld (film)",
+        "aliases": [
+          "westworld 1973",
+          "almas de metal",
+          "mondwest",
+          "il mondo dei robot"
+        ]
+      },
+      {
+        "id": "film:mitchells vs the machines",
+        "label": "The Mitchells vs. the Machines",
+        "aliases": [
+          "Connected"
+        ]
+      },
+      {
+        "id": "film:small soldiers",
+        "label": "Small Soldiers",
+        "aliases": [
+          "Little Warriors",
+          "Pequeños guerreros"
+        ]
+      },
+      {
+        "id": "film:atlas",
+        "label": "Atlas (2024 film)",
+        "aliases": [
+          "Atlas"
+        ]
+      },
+      {
+        "id": "film:subservience",
+        "label": "Subservience",
+        "aliases": []
+      },
+      {
+        "id": "film:upgrade",
+        "label": "Upgrade (film)",
+        "aliases": [
+          "Upgrade"
+        ]
+      },
+      {
+        "id": "film:eagle eye",
+        "label": "Eagle Eye",
+        "aliases": []
+      },
+      {
+        "id": "film:stealth",
+        "label": "Stealth",
+        "aliases": []
+      },
+      {
+        "id": "film:2001 a space odyssey",
+        "label": "2001: A Space Odyssey",
+        "aliases": [
+          "A Space Odyssey",
+          "Space Odyssey",
+          "2001 Space Odyssey",
+          "Space Odyssey 2001",
+          "2001 Odisea en el espacio",
+          "2001 Odissea nello spazio",
+          "2001",
+          "2001 l'Odyssée de l'espace",
+          "2001 odisea del espacio",
+          "2001 una odisea del espacio",
+          "2001 uma odisseia no espaço"
+        ]
+      },
+      {
+        "id": "film:blade runner",
+        "label": "Blade Runner",
+        "aliases": [
+          "blade runner 1982",
+          "Blade Runner 2049",
+          "Blade Runner 2",
+          "Blade Runner 2049 3D",
+          "Blade Runner 2049: The IMAX 2D Experience"
+        ]
+      },
+      {
+        "id": "film:creator",
+        "label": "The Creator",
+        "aliases": [
+          "Creator (film)"
+        ]
+      },
+      {
+        "id": "film:transformers",
+        "label": "Transformers",
+        "aliases": [
+          "Transformers: Movie",
+          "Transformers: Dark of the Moon",
+          "Transformers 3: Dark of the Moon",
+          "Transformers: Dark of the Moon 3D",
+          "transformers dark side of the moon",
+          "transformers el lado oscuro de la luna",
+          "transformers o lado oculto da lua",
+          "transformers la face cachée de la lune",
+          "Transformers: Revenge of the Fallen",
+          "Transformers 2: Revenge of the Fallen",
+          "Transformers 2",
+          "Transformers: Age of Extinction",
+          "Transformers 4",
+          "transformers la era de la extinción",
+          "transformers l'âge de l'extinction",
+          "transformers a era da extinção",
+          "Transformers: The Last Knight",
+          "The Last Knight",
+          "Transformers 5",
+          "Transformers: The Last Knight 3D",
+          "Transformers: The Last Knight An IMAX 3D Experience",
+          "Transformers: The Last Knight Optimus Prime Time",
+          "Transformers: The Last Knight Optimus Prime Time 3D",
+          "Transformers: Rise of the Beasts",
+          "The Transformers: The Movie",
+          "Transformers: The Movie"
+        ]
+      },
+      {
+        "id": "film:=alien",
+        "label": "Alien",
+        "aliases": [
+          "Alien 1979",
+          "ridley scott's alien",
+          "alien el octavo pasajero",
+          "alien o oitavo passageiro",
+          "alien le huitième passager",
+          "alien das unheimliche wesen aus einer fremden welt",
+          "Aliens",
+          "Aliens le retour",
+          "aliens 1986",
+          "aliens el regreso",
+          "aliens o resgate",
+          "aliens scontro finale",
+          "Alien 3",
+          "Alien III",
+          "Alien3",
+          "alien three",
+          "Alien Resurrection",
+          "alien iv",
+          "alien resurrection 1997",
+          "alien la resurrección",
+          "alien ressurreição",
+          "alien la résurrection",
+          "alien die wiedergeburt",
+          "Alien: Covenant",
+          "Prometheus 2",
+          "Alien: Romulus"
+        ]
+      },
+      {
+        "id": "film:maximum overdrive",
+        "label": "Maximum Overdrive",
+        "aliases": []
+      },
+      {
+        "id": "film:9",
+        "label": "9",
+        "aliases": []
+      },
+      {
+        "id": "film:futureworld",
+        "label": "Futureworld",
+        "aliases": [
+          "Future World"
+        ]
+      },
+      {
+        "id": "film:chopping mall",
+        "label": "Chopping Mall",
+        "aliases": []
+      },
+      {
+        "id": "film:screamers",
+        "label": "Screamers (1995 film)",
+        "aliases": [
+          "Screamers"
+        ]
+      },
+      {
+        "id": "film:wall e",
+        "label": "WALL-E",
+        "aliases": [
+          "WALL·E",
+          "wal-e",
+          "disney wall e",
+          "Walle"
+        ]
+      },
+      {
+        "id": "film:enthiran",
+        "label": "Enthiran",
+        "aliases": [
+          "Endhiran",
+          "Robo",
+          "Robot"
+        ]
+      },
+      {
+        "id": "film:inception",
+        "label": "Inception",
+        "aliases": [
+          "el origen",
+          "a origem",
+          "origem",
+          "nolan's inception"
+        ]
+      },
+      {
+        "id": "film:a nightmare on elm street",
+        "label": "A Nightmare on Elm Street 3: Dream Warriors",
+        "aliases": [
+          "nightmare on elm st",
+          "pesadilla en elm street",
+          "pesadilla en la calle elm",
+          "les griffes de la nuit",
+          "a hora do pesadelo",
+          "nightmare dal profondo della notte",
+          "Freddy Krueger",
+          "Nightmare on Elm Street 3: Dream Warriors",
+          "A Nightmare on Elm Street 2: Freddy's Revenge",
+          "Nightmare on Elm Street 2: Freddy's Revenge",
+          "A Nightmare on Elm Street (2010 film)",
+          "A Nightmare on Elm Street 4: The Dream Master",
+          "Nightmare on Elm Street 4: The Dream Master",
+          "A Nightmare on Elm Street 5: The Dream Child",
+          "Nightmare on Elm Street 5: The Dream Child",
+          "A Nightmare on Elm Street"
+        ]
+      },
+      {
+        "id": "film:freddy vs jason",
+        "label": "Freddy vs. Jason",
+        "aliases": []
+      },
+      {
+        "id": "film:paprika",
+        "label": "Paprika",
+        "aliases": []
+      },
+      {
+        "id": "film:cell",
+        "label": "The Cell",
+        "aliases": []
+      },
+      {
+        "id": "film:dreamscape",
+        "label": "Dreamscape (film)",
+        "aliases": [
+          "Dreamscape"
+        ]
+      },
+      {
+        "id": "film:slumberland",
+        "label": "Slumberland (film)",
+        "aliases": [
+          "Slumberland"
+        ]
+      },
+      {
+        "id": "film:dream scenario",
+        "label": "Dream Scenario",
+        "aliases": []
+      },
+      {
+        "id": "film:inside out",
+        "label": "Inside Out",
+        "aliases": [
+          "Del revés",
+          "Intensa-Mente",
+          "Inside Out 2",
+          "insideout2",
+          "inside out two",
+          "intensamente 2",
+          "divertida mente 2",
+          "vice-versa 2",
+          "alles steht kopf 2"
+        ]
+      },
+      {
+        "id": "film:doctor sleep",
+        "label": "Doctor Sleep",
+        "aliases": []
+      },
+      {
+        "id": "film:truman show",
+        "label": "The Truman Show",
+        "aliases": []
+      },
+      {
+        "id": "film:free guy",
+        "label": "Free Guy",
+        "aliases": [
+          "free guy tomando el control",
+          "free guy eroe per gioco",
+          "free guy assumindo o controle"
+        ]
+      },
+      {
+        "id": "film:total recall",
+        "label": "Total Recall (2012 film)",
+        "aliases": [
+          "desafío total",
+          "el vengador del futuro",
+          "Total Recall"
+        ]
+      },
+      {
+        "id": "film:dark city",
+        "label": "Dark City",
+        "aliases": []
+      },
+      {
+        "id": "film:thirteenth floor",
+        "label": "The Thirteenth Floor",
+        "aliases": []
+      },
+      {
+        "id": "film:vanilla sky",
+        "label": "Vanilla Sky",
+        "aliases": []
+      },
+      {
+        "id": "film:shutter island",
+        "label": "Shutter Island",
+        "aliases": [
+          "shutter island 2010",
+          "la isla siniestra",
+          "ilha do medo",
+          "isla siniestra"
+        ]
+      },
+      {
+        "id": "film:village",
+        "label": "The Village",
+        "aliases": [
+          "Le Village"
+        ]
+      },
+      {
+        "id": "film:pleasantville",
+        "label": "Pleasantville",
+        "aliases": []
+      },
+      {
+        "id": "film:tron",
+        "label": "Tron: Legacy",
+        "aliases": [
+          "tronn",
+          "tron el legado",
+          "tron o legado",
+          "Tron: Ares",
+          "TR3N",
+          "Tron 3",
+          "Tron III",
+          "Tron"
+        ]
+      },
+      {
+        "id": "film:jumanji",
+        "label": "Jumanji: Welcome to the Jungle",
+        "aliases": [
+          "Jumanji",
+          "Welcome to the Jungle",
+          "Jumanji 2",
+          "jumanji en la selva",
+          "jumanji bienvenidos a la jungla",
+          "jumanji benvenuti nella giungla",
+          "jumanji bem vindo a selva",
+          "Jumanji: The Next Level",
+          "Jumanji 3",
+          "jumanji siguiente nivel",
+          "jumanji proxima fase",
+          "Jumanji: Open World"
+        ]
+      },
+      {
+        "id": "film:dont worry darling",
+        "label": "Don't Worry Darling",
+        "aliases": []
+      },
+      {
+        "id": "film:existenz",
+        "label": "Existenz",
+        "aliases": []
+      },
+      {
+        "id": "film:coraline",
+        "label": "Coraline",
+        "aliases": [
+          "Coraline 3D",
+          "coraline y la puerta secreta",
+          "coraline e o mundo secreto",
+          "coraline e la porta magica",
+          "coraline et la porte magique",
+          "caroline"
+        ]
+      },
+      {
+        "id": "film:ready player one",
+        "label": "Ready Player One",
+        "aliases": [
+          "Ready Player 1",
+          "rpo",
+          "ready player one movie",
+          "ready player one 2018",
+          "ready player one comienza el juego",
+          "ready player one jogador numero 1"
+        ]
+      },
+      {
+        "id": "film:spy kids",
+        "label": "Spy Kids 3-D: Game Over",
+        "aliases": [
+          "Spy Kids",
+          "Spy Kids 3: Game Over",
+          "Spy Kids 3",
+          "Spy Kids 3-D",
+          "spy kids 3d",
+          "mini espias 3",
+          "Spy Kids 2: The Island of Lost Dreams",
+          "Spy Kids 2",
+          "Spy Kids: All the Time in the World",
+          "Spy Kids 4",
+          "Spy Kids 4: All the Time in the World",
+          "Spy Kids 4D",
+          "Spy Kids: All the Time in the World in 4D",
+          "All the Time in the World",
+          "Spy Kids: Armageddon"
+        ]
+      },
+      {
+        "id": "film:lego movie",
+        "label": "The Lego Movie",
+        "aliases": [
+          "the lego film",
+          "la gran aventura lego",
+          "la lego película",
+          "la grande aventure lego",
+          "uma aventura lego",
+          "The Lego Movie 2: The Second Part",
+          "Lego Movie II",
+          "The Lego Movie 2 – They come in Pieces",
+          "The Lego Movie Sequel",
+          "The Lego Movie: Part 2",
+          "The Lego Movie: Part II",
+          "The Lego Movie: The Second Part",
+          "The Lego Movie 2",
+          "lego movie two",
+          "la gran aventura lego 2",
+          "la grande aventure lego 2",
+          "uma aventura lego 2"
+        ]
+      },
+      {
+        "id": "film:open your eyes",
+        "label": "Open Your Eyes",
+        "aliases": [
+          "Abre los ojos"
+        ]
+      },
+      {
+        "id": "film:divergent",
+        "label": "Divergent",
+        "aliases": []
+      },
+      {
+        "id": "film:cabin in the woods",
+        "label": "The Cabin in the Woods",
+        "aliases": []
+      },
+      {
+        "id": "film:a minecraft movie",
+        "label": "A Minecraft Movie",
+        "aliases": [
+          "Minecraft Movie",
+          "Minecraft: The Movie",
+          "una película de minecraft",
+          "um filme minecraft",
+          "minecraft le film",
+          "minecraft la pelicula",
+          "minecraft o filme"
+        ]
+      },
+      {
+        "id": "film:manchurian candidate",
+        "label": "The Manchurian Candidate (2004 film)",
+        "aliases": [
+          "The Manchurian Candidate (1962 film)",
+          "The Manchurian Candidate"
+        ]
+      },
+      {
+        "id": "film:zoolander",
+        "label": "Zoolander",
+        "aliases": [
+          "zoolander 2001",
+          "zoolander movie",
+          "zoolander un descerebrado de moda",
+          "Zoolander 2",
+          "Zoolander No. 2"
+        ]
+      },
+      {
+        "id": "film:hannah and her sisters",
+        "label": "Hannah and Her Sisters",
+        "aliases": []
+      },
+      {
+        "id": "film:cider house rules",
+        "label": "The Cider House Rules",
+        "aliases": []
+      }
+    ],
+    "publisherDay": {
+      "n": 40,
+      "start": "t_film",
+      "retry": {
+        "ask": "Why do we fall, sir?",
+        "button": "So that we can learn to pick ourselves up"
+      },
+      "questions": [
+        {
+          "text": "Name a movie about time travel.",
+          "short": "Time travel",
+          "seconds": 25,
+          "accept": [
+            "film:Q91540",
+            "film:Q109331",
+            "film:Q230552",
+            "marvel:avengers-endgame",
+            "film:Q63985561",
+            "film:Q53719",
+            "film:Q162255",
+            "film:Q170564",
+            "film:Q488655",
+            "film:Q1187607",
+            "film:Q925072",
+            "film:xf-bill-and-teds-excellent-adventure",
+            "film:xf-bill-and-teds-bogus-journey",
+            "film:Q102448",
+            "film:Q499633",
+            "film:Q1217787",
+            "film:Q175038",
+            "film:xf7-primer",
+            "film:Q4668586",
+            "film:Q206124",
+            "film:Q327713",
+            "film:Q4985891",
+            "film:Q471842",
+            "film:Q221109",
+            "film:Q426828",
+            "film:Q1334550",
+            "film:Q29514884",
+            "film:xf7-happy-death-day-2u",
+            "film:Q65084655",
+            "film:Q266209",
+            "film:Q252409",
+            "film:Q240849",
+            "film:Q1003845",
+            "film:xf7-the-adam-project",
+            "film:meet-the-robinsons",
+            "film:Q6929072",
+            "film:Q23562553",
+            "film:Q487978",
+            "film:xf7-somewhere-in-time-1980",
+            "film:Q13417189",
+            "film:xf7-the-tomorrow-war",
+            "film:Q224187",
+            "film:xf7-safety-not-guaranteed",
+            "film:Q1426318",
+            "film:xf7-predestination",
+            "film:xf7-timeline-2003",
+            "film:xf7-black-knight-2001",
+            "film:Q471992",
+            "film:Q21697406",
+            "film:Q336012",
+            "marvel:doctor-strange",
+            "film:Q496654",
+            "film:Q487138",
+            "film:Q15140437",
+            "film:Q39072454",
+            "film:xf-bill-and-ted-face-the-music",
+            "film:Q20382729",
+            "film:Q59534",
+            "film:lightyear",
+            "film:Q468697",
+            "film:xf7-the-final-countdown-1980",
+            "film:Q1347609",
+            "film:Q785406",
+            "film:Q903257",
+            "film:Q1193503",
+            "film:Q451434",
+            "film:Q15293047"
+          ],
+          "obvious": [
+            "film:Q91540"
+          ],
+          "top": [
+            "Back to the Future",
+            "Back to the Future Part II",
+            "Back to the Future Part III",
+            "Avengers: Endgame",
+            "Tenet",
+            "Looper",
+            "The Terminator",
+            "Terminator 2: Judgment Day"
+          ],
+          "obviousName": "Back to the Future",
+          "says": {
+            "film:Q25188": "Dreams inside dreams, but nobody goes back in time.",
+            "film:Q83495": "A fake world, not time travel."
+          },
+          "hint": "A DeLorean hits 88 miles per hour."
+        },
+        {
+          "text": "Pick a movie where astronauts try to save humanity.",
+          "short": "Astronauts save humanity",
+          "seconds": 25,
+          "accept": [
+            "film:Q13417189",
+            "film:Q208344",
+            "film:Q107105860",
+            "film:Q478212",
+            "film:Q49498",
+            "film:Q101440388",
+            "film:Q38774788",
+            "film:Q59781",
+            "film:Q502908",
+            "film:xf-the-wandering-earth",
+            "film:Q502189",
+            "film:Q314942",
+            "film:Q1051469",
+            "film:Q73897733"
+          ],
+          "obvious": [
+            "film:Q13417189"
+          ],
+          "top": [
+            "Interstellar",
+            "Armageddon",
+            "Project Hail Mary",
+            "Sunshine",
+            "Deep Impact",
+            "Moonfall",
+            "Ad Astra",
+            "Titan A.E."
+          ],
+          "obviousName": "Interstellar",
+          "says": {
+            "film:Q2579784": "She's trying to get herself home, not save humanity.",
+            "film:Q18547944": "He's saving himself, not humanity.",
+            "film:Q106428": "They're trying to get home, not save humanity.",
+            "film:Q100361490": "The scientists try. No astronauts save the day.",
+            "film:Q105387": "Pilots save the day, not astronauts.",
+            "film:wall-e": "A robot, not astronauts.",
+            "film:lightyear": "Buzz is trying to get his crew home."
+          },
+          "hint": "Matthew McConaughey leaves his family behind."
+        },
+        {
+          "text": "What's a movie where robots turn against humans?",
+          "short": "Robots turn against humans",
+          "seconds": 25,
+          "accept": [
+            "film:Q162255",
+            "film:Q170564",
+            "film:Q29054009",
+            "film:Q191543",
+            "film:Q15140437",
+            "film:Q39072454",
+            "film:Q83495",
+            "film:Q189600",
+            "film:Q207536",
+            "film:Q80322391",
+            "film:Q200572",
+            "film:Q110661062",
+            "film:Q116258185",
+            "marvel:avengers-age-of-ultron",
+            "film:Q16635326",
+            "film:Q503343",
+            "film:Q54021143",
+            "film:Q1332263",
+            "film:xf7-atlas-2024",
+            "film:xf7-subservience",
+            "film:xf7-upgrade-2018",
+            "film:Q158474",
+            "film:Q1148499",
+            "film:Q103474",
+            "film:Q184843",
+            "film:Q110617876",
+            "film:Q171453",
+            "film:Q103569",
+            "film:xf7-maximum-overdrive",
+            "film:Q685785",
+            "film:xf7-futureworld",
+            "film:xf7-chopping-mall",
+            "film:xf7-screamers-1995"
+          ],
+          "obvious": [
+            "film:Q162255",
+            "film:Q83495"
+          ],
+          "top": [
+            "The Terminator",
+            "Terminator 2: Judgment Day",
+            "Terminator 3: Rise of the Machines",
+            "Terminator Salvation",
+            "Terminator Genisys",
+            "Terminator: Dark Fate",
+            "The Matrix",
+            "The Matrix Reloaded"
+          ],
+          "obviousName": "The Terminator",
+          "says": {
+            "film:wall-e": "WALL-E is the good guy.",
+            "film:big-hero-6": "Baymax is on the humans' side.",
+            "film:Q372514": "He's the hero, fighting for people.",
+            "film:Q867283": "The giant saves the town.",
+            "film:Q261759": "The robots fight each other for sport."
+          },
+          "hint": "\"I'll be back.\""
+        },
+        {
+          "text": "In what film do people sneak into someone else's dream?",
+          "short": "Sneak into a dream",
+          "seconds": 25,
+          "accept": [
+            "film:Q25188",
+            "film:Q329434",
+            "film:Q373362",
+            "film:Q965859",
+            "film:Q578595",
+            "film:xf7-the-cell",
+            "film:xf7-dreamscape-1984",
+            "film:xf7-slumberland-2022",
+            "film:xf7-dream-scenario",
+            "film:inside-out",
+            "film:Q56881169"
+          ],
+          "obvious": [
+            "film:Q25188"
+          ],
+          "top": [
+            "Inception",
+            "A Nightmare on Elm Street",
+            "A Nightmare on Elm Street 3: Dream Warriors",
+            "Freddy vs. Jason",
+            "Paprika",
+            "The Cell",
+            "Dreamscape",
+            "Slumberland"
+          ],
+          "obviousName": "Inception",
+          "says": {
+            "film:Q83495": "A fake world, not a dream.",
+            "film:Q210364": "It's all in his head, but nobody comes in.",
+            "film:Q13417189": "Space, not dreams.",
+            "film:Q208269": "They erase memories there. Nobody sneaks into a dream."
+          }
+        },
+        {
+          "text": "Which movie traps its hero in a fake world?",
+          "short": "A fake world",
+          "seconds": 25,
+          "accept": [
+            "film:Q83495",
+            "film:Q189600",
+            "film:Q207536",
+            "film:Q80322391",
+            "film:Q214801",
+            "film:Q38685497",
+            "film:Q222018",
+            "film:Q1127281",
+            "film:Q630289",
+            "film:Q110278",
+            "film:Q210364",
+            "film:Q465227",
+            "film:Q729794",
+            "film:Q626483",
+            "film:Q18954",
+            "film:Q20762680",
+            "film:Q266209",
+            "film:Q100801718",
+            "film:Q1050838",
+            "film:Q632668",
+            "film:Q22000542",
+            "film:Q25188",
+            "film:Q550196",
+            "film:Q2608065",
+            "film:Q1136400",
+            "film:Q8561227",
+            "film:Q45394"
+          ],
+          "obvious": [
+            "film:Q83495"
+          ],
+          "top": [
+            "The Matrix",
+            "The Matrix Reloaded",
+            "The Matrix Revolutions",
+            "The Matrix Resurrections",
+            "The Truman Show",
+            "Free Guy",
+            "Total Recall",
+            "Dark City"
+          ],
+          "obviousName": "The Matrix",
+          "says": {
+            "film:Q24871": "Pandora is a real world there.",
+            "film:Q212965": "The arena is real, sadly."
+          }
+        },
+        {
+          "text": "Think of a film where someone secretly plants a thought, memory or order in another person's mind.",
+          "short": "Plants something in someone's mind",
+          "seconds": 25,
+          "accept": [
+            "film:Q25188",
+            "film:Q3589",
+            "film:xf7-the-manchurian-candidate-2004",
+            "film:Q1127281",
+            "film:Q222018",
+            "film:Q634810",
+            "film:Q220192"
+          ],
+          "obvious": [
+            "film:Q25188"
+          ],
+          "top": [
+            "Inception",
+            "The Manchurian Candidate",
+            "The Manchurian Candidate",
+            "Dark City",
+            "Total Recall",
+            "Total Recall",
+            "Zoolander"
+          ],
+          "obviousName": "Inception",
+          "says": {
+            "film:Q208269": "They erase memories there. Nothing is planted.",
+            "film:Q25136235": "Hypnosis, and worse. No idea is planted.",
+            "film:Q83495": "They wake people up there. Nothing is planted.",
+            "film:Q578595": "They sneak into dreams there, but nobody plants an idea."
+          }
+        },
+        {
+          "text": "Name a film that won Sir Michael Caine an Oscar.",
+          "short": "Won Michael Caine an Oscar",
+          "seconds": 25,
+          "accept": [
+            "film:Q845057",
+            "film:Q648977"
+          ],
+          "obvious": [
+            "film:Q845057"
+          ],
+          "top": [
+            "Hannah and Her Sisters",
+            "The Cider House Rules"
+          ],
+          "obviousName": "Hannah and Her Sisters",
+          "says": {
+            "film:Q1356395": "Nominated, but he didn't win for it.",
+            "film:Q1419980": "Nominated, but he didn't win for it.",
+            "film:xf7-educating-rita": "Nominated, but he didn't win for it.",
+            "film:xf7-the-quiet-american-2002": "Nominated, but he didn't win for it.",
+            "film:Q13417189": "A great role, but no Oscar for it.",
+            "film:Q25188": "A great role, but no Oscar for it.",
+            "film:Q46551": "A great role, but no Oscar for it.",
+            "film:Q163872": "His Alfred, but no Oscar for it. Heath Ledger won one.",
+            "film:Q166262": "His Alfred, but no Oscar for it.",
+            "film:Q189330": "His Alfred, but no Oscar for it.",
+            "film:xf-the-muppet-christmas-carol": "His Scrooge! But no Oscar for it.",
+            "film:Q1051032": "A classic, but no Oscar for it.",
+            "film:Q3576280": "His first big role, but no Oscar for it.",
+            "film:Q1010099": "A classic, but no Oscar for it.",
+            "film:Q221090": "A great role, but no Oscar for it.",
+            "film:Q15068238": "He's in it, but no Oscar for it."
+          },
+          "shy": true
+        }
+      ],
+      "route": [
+        "film:Q91540",
+        "film:Q208344",
+        "film:Q162255",
+        "film:Q329434",
+        "film:Q83495",
+        "film:Q25188",
+        "film:Q845057"
+      ],
+      "routeNames": [
+        "Back to the Future",
+        "Armageddon",
+        "The Terminator",
+        "A Nightmare on Elm Street",
+        "The Matrix",
+        "Inception",
+        "Hannah and Her Sisters"
+      ]
+    }
+  }
+}

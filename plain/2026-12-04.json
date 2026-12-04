@@ -1,0 +1,39 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 48,
+  "sourceDate": "2026-12-04",
+  "sourceUrl": "https://playplain.app/archive/48",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How much did the PlayStation 5 with disc drive cost at its US launch?",
+        "reveal": "Round 1 · What It Sold For\nHow much did the PlayStation 5 with disc drive cost at its US launch?\nThe answer\n$499\nThe Digital Edition, without a disc drive, cost $100 less."
+      },
+      {
+        "prompt": "How tall is The Shard in London?",
+        "reveal": "Round 2 · Landmarks by Numbers\nHow tall is The Shard in London?\nThe answer\n310 m\nIt's the tallest building in the UK; its steel structure stops at 308.5 m."
+      },
+      {
+        "prompt": "How many Apple Stores are there worldwide, in 2026?",
+        "reveal": "Round 3 · Everyday Numbers\nHow many Apple Stores are there worldwide, in 2026?\nThe answer\n537 stores\nAbout half of them, 269, are in the United States."
+      },
+      {
+        "prompt": "How many views did YouTube's most-watched video have in November 2026?",
+        "reveal": "Round 4 · Everyday Numbers · Golden Round\nHow many views did YouTube's most-watched video have in November 2026?\nThe answer\n17.6B views\nIt's Baby Shark Dance, which overtook Despacito on 2 November 2020."
+      },
+      {
+        "prompt": "How many glass panes make up the Louvre Pyramid?",
+        "reveal": "Round 5 · Landmarks by Numbers\nHow many glass panes make up the Louvre Pyramid?\nThe answer\n673 panes\n603 diamonds and 70 triangles; the rumour that there are 666 goes back to a 1980s brochure."
+      },
+      {
+        "prompt": "How many steps does the average person walk per day?",
+        "reveal": "Round 6 · Body & People\nHow many steps does the average person walk per day?\nThe answer\n4,961 steps\nThat's from a Stanford study of 717,527 smartphone users in 111 countries; Hong Kong walked the most."
+      },
+      {
+        "prompt": "How many PGA Tour wins does Tiger Woods have?",
+        "reveal": "Round 7 · Sport by Numbers · Finale\nHow many PGA Tour wins does Tiger Woods have?\nThe answer\n82 wins\nThat ties Sam Snead's all-time record of 82 PGA Tour wins."
+      }
+    ]
+  }
+}
