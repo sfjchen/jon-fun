@@ -186,7 +186,7 @@ export const GAMES: Record<
     max: 12,
     unit: 'orbs',
     rules:
-      'The 4 Daily Orbs puzzles of the day, each worth up to 3 orbs for its correct answers. Your first finished day counts.',
+      'The 4 Daily Orbs puzzles of the day, each worth up to 3 orbs for its correct answers. 6 orbs win the day, and rounds still open keep adding to your score.',
   },
   crossword: {
     title: 'Crossword',
@@ -547,8 +547,9 @@ export function logResult(game: GameId, score: number, n?: number, day = siteDay
     const index = saved.findIndex(
       (q) => q.game === game && q.day === day && JSON.stringify(q.player) === JSON.stringify(player),
     )
-    // Every game keeps its first finished result. Spelling Bee is the exception: its score grows through the day.
-    if (index >= 0 && (game !== 'bee' || saved[index]!.score >= score)) {
+    // Every game keeps its first finished result. Spelling Bee and Orbs are the exceptions: their scores grow through
+    // the day, as words are found or rounds still open after an Orbs win add orbs.
+    if (index >= 0 && ((game !== 'bee' && game !== 'orbs') || saved[index]!.score >= score)) {
       void flushResults()
       return
     }

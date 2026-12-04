@@ -287,6 +287,18 @@ export function orbsScored(puzzle: PublisherPuzzle, run: OrbsRun) {
   return orbsDone(puzzle, run) || run.misses >= ORB_LIVES || orbsOrbCount(puzzle, run) === 3
 }
 
+/** Orbs that win the day, as in the original's `ls` outcome: its Victory screen opens at the 6th orb. */
+export const ORBS_WIN = 6
+
+/**
+ * Tells whether a day counts, by the original's outcome: won at 6 orbs, or done once every round's orbs are final.
+ * Rounds still open after a win go on scoring, so the day's total can grow to 12.
+ */
+export function orbsDayCounts(puzzles: Record<OrbColor, PublisherPuzzle>, runs: Record<OrbColor, OrbsRun>) {
+  const total = ORB_COLORS.reduce((sum, c) => sum + orbsOrbCount(puzzles[c], runs[c]), 0)
+  return total >= ORBS_WIN || ORB_COLORS.every((c) => orbsScored(puzzles[c], runs[c]))
+}
+
 /**
  * An attempt's verdict: the answer id it finds, the feedback line, whether a miss is free, whether the input mask
  * refused the guess, and what the run keeps.

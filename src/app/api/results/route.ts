@@ -140,7 +140,19 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Could not save score. It remains queued on your device.' }, { status: 503 })
   // Set when the day already holds a different finished game, so the sender can show that one in place of its own.
   let other = false
-  if (inserted.error?.code === '23505' && !words) {
+  // An Orbs day counts at its win, and rounds still open add orbs later, so a higher replayed score replaces the row.
+  const grown =
+    inserted.error?.code === '23505' && b.game === 'orbs'
+      ? await supabaseAdmin
+          .from('game_results')
+          .update({ score, moves: m.data, stats: value.stats })
+          .match(key)
+          .lt('score', score)
+          .select('score')
+      : null
+  if (grown?.error)
+    return NextResponse.json({ error: 'Could not save score. It remains queued on your device.' }, { status: 503 })
+  if (inserted.error?.code === '23505' && !words && !grown?.data?.length) {
     // A result saved before moves were kept gains them when the same game is sent again, matched by its score.
     await supabaseAdmin.from('game_results').update({ moves: m.data }).match(key).eq('score', score).is('moves', null)
     // A different finished game from another device under the same name is kept beside the first one as a
@@ -181,7 +193,7 @@ export async function POST(req: Request) {
     if (update.error) return NextResponse.json({ error: 'Could not sync score' }, { status: 503 })
   }
   // Every game's first finished result is immutable, so clearing a board or browser data cannot replace it. Spelling
-  // Bee only grows, since its score rises as more words are found the same day.
+  // Bee and Orbs only grow, since their scores rise as more words or orbs are found the same day.
   return NextResponse.json({ ok: true, name, ...(other && { kept: true }) })
 }
 // History reads are large and shared, so the CDN keeps each one for 10 seconds and many open pages cost 1 database

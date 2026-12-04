@@ -363,7 +363,10 @@ test('the Orbs score check replays a finished publisher day and turns away unfin
   assert.ok(schema.safeParse({ ...moves, orange: [['a'.repeat(400), 'b']] }).success)
   assert.equal(schema.safeParse({ ...moves, purple: undefined }).success, false)
   assert.deepEqual(await check(day, moves as never, {}), { score: 6, stats: { n: 6, solved: false } })
-  assert.equal(await check(day, { ...moves, purple: [['pear']] } as never, {}), 'Invalid or unfinished Orbs run')
+  assert.equal(await check(day, { ...moves, purple: [['pear']] } as never, {}), 'Unfinished Orbs run')
+  // As in the original, 6 orbs win the day while a round is still open.
+  const won = { ...moves, orange: [...moves.orange.slice(0, 2), ['Trout', 'Fish']], purple: [['pear']] }
+  assert.deepEqual(await check(day, won as never, {}), { score: 6, stats: { n: 6, solved: false } })
   // A round at 3 orbs is final without its last answer, and an answer found after the lives ran out adds nothing.
   const late = { ...moves, orange: [...moves.orange, ['Trout', 'Fish']], purple: [['pear'], ['mango'], ['apple']] }
   assert.deepEqual(await check(day, late as never, {}), { score: 7, stats: { n: 7, solved: false } })

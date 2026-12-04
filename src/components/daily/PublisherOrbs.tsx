@@ -18,8 +18,10 @@ import {
   answerText,
   ORB_COLORS,
   ORB_LIVES,
+  ORBS_WIN,
   orbsAnswerName,
   orbsClueIds,
+  orbsDayCounts,
   orbsDone,
   orbsOrbCount,
   orbsScored,
@@ -1836,9 +1838,9 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
     return () => clearInterval(id)
   }, [])
   const untouched = ORB_COLORS.every((slot) => !progress[slot].correct.length && !progress[slot].misses)
-  const over = (runs: Record<OrbColor, Progress>) => ORB_COLORS.every((slot) => orbsScored(playable[slot], runs[slot]))
-  const finished = over(progress)
-  // The rounds whose orbs are not final yet. The day counts only once every round is final.
+  // The day counts as in the original: won at 6 orbs, or done once every round's orbs are final.
+  const finished = orbsDayCounts(playable, progress)
+  // The rounds whose orbs are not final yet.
   const left = ORB_COLORS.filter((slot) => !orbsScored(playable[slot], progress[slot]))
   const ranked = day >= PUBLISHER_ORBS_RANKED_FROM && ORB_COLORS.every((slot) => progress[slot].moves)
   // A day with a move and orbs still to win shows as started on the shelf, including rounds synced from another device.
@@ -1860,17 +1862,17 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
     ' · sfjc.dev'
 
   // Stores the changed rounds only, so a round synced from another device is not overwritten by this page's older
-  // copy. Sends the day's attempts for the server to replay once every round's orbs are final. The first result sent is
-  // the one kept, so playing on for fun changes nothing.
+  // copy. Sends the day's attempts for the server to replay once the day counts, and again whenever a round still open
+  // after a win adds orbs. Victory plays at the 6th orb, as in the original.
   function saveAll(next: Record<OrbColor, Progress>, changed: readonly OrbColor[] = ORB_COLORS, send = true) {
     setProgress(next)
     for (const slot of changed)
       try {
         localStorage.setItem(storageKey(slot), JSON.stringify(next[slot]))
       } catch {}
-    if (!send || day < PUBLISHER_ORBS_RANKED_FROM || !over(next)) return
     const score = ORB_COLORS.reduce((sum, slot) => sum + orbsOrbCount(playable[slot], next[slot]), 0)
-    if (!finished && score >= 6) setCelebrating(true)
+    if (send && total < ORBS_WIN && score >= ORBS_WIN) setCelebrating(true)
+    if (!send || day < PUBLISHER_ORBS_RANKED_FROM || !orbsDayCounts(playable, next)) return
     const moves = Object.fromEntries(ORB_COLORS.map((slot) => [slot, next[slot].moves])) as Partial<OrbsMoves>
     if (!ORB_COLORS.every((slot) => moves[slot])) return
     logResult('orbs', score, score, day, { moves, solved: score === GAMES.orbs.max, sourceDate: day })
@@ -1907,13 +1909,11 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
         const moves = saved?.result?.moves
         // A round started here while the lookup was out keeps this device's run.
         if (!moves || ORB_COLORS.some((slot) => loadProgress(storageKey(slot), playable[slot]).moves?.length)) return
-        const runs = ORB_COLORS.map((slot) => replayOrbs(playable[slot], moves[slot] ?? []))
-        if (runs.every((run, i) => run && orbsScored(playable[ORB_COLORS[i]!], run)))
-          saveAll(
-            Object.fromEntries(ORB_COLORS.map((slot, i) => [slot, runs[i]])) as Record<OrbColor, Progress>,
-            ORB_COLORS,
-            false,
-          )
+        const runs = Object.fromEntries(
+          ORB_COLORS.map((slot) => [slot, replayOrbs(playable[slot], moves[slot] ?? [])]),
+        ) as Record<OrbColor, Progress | null>
+        if (ORB_COLORS.every((slot) => runs[slot]) && orbsDayCounts(playable, runs as Record<OrbColor, Progress>))
+          saveAll(runs as Record<OrbColor, Progress>, ORB_COLORS, false)
       })
       .catch(() => {})
     return () => controller.abort()
@@ -1952,13 +1952,18 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
             {total}/{GAMES.orbs.max} orbs
           </h2>
           <p className="text-sm text-[var(--color-text-muted)]">{ranked ? <SavedNote /> : 'Practice · not ranked'}</p>
+          {left.length > 0 && total >= ORBS_WIN && (
+            <p className="text-sm text-[var(--color-text-muted)]">
+              Orbs from {left.map((slot) => playable[slot].title).join(', ')} still add to your score.
+            </p>
+          )}
         </div>
       )}
       {!finished && !untouched && (
         <p className={panel + ' my-3 text-center text-sm'} data-testid="orbs-left">
-          {left.length === 1 ? '1 round' : left.length + ' rounds'} left before the day counts:{' '}
-          {left.map((slot) => playable[slot].title).join(', ')}. A round ends when you find every answer, earn all 3
-          orbs, run out of lives or reveal the answers.
+          {ORBS_WIN - total} more {ORBS_WIN - total === 1 ? 'orb wins' : 'orbs win'} the day. Otherwise it counts once{' '}
+          {left.map((slot) => playable[slot].title).join(', ')} {left.length === 1 ? 'is' : 'are'} over: every answer
+          found, all 3 orbs, no lives left or answers revealed.
         </p>
       )}
       <nav aria-label="Publisher Orbs puzzles" className="daily-grid" data-arrows="grab">

@@ -54,7 +54,14 @@ import { headcountForDay } from './headcount'
 import { chainleJudge } from './chainle'
 import { publisherOrbsForDay } from './publisher-orbs'
 import { publisherOrbsPlayable } from './publisher-orbs-play'
-import { ORB_COLORS, orbsOrbCount, orbsScored, PUBLISHER_ORBS_RANKED_FROM, replayOrbs } from '../publisher-orbs'
+import {
+  ORB_COLORS,
+  orbsDayCounts,
+  orbsOrbCount,
+  PUBLISHER_ORBS_RANKED_FROM,
+  replayOrbs,
+  type OrbsRun,
+} from '../publisher-orbs'
 import type { MiniPuzzle } from '@/lib/mini'
 import { solvedCrossword } from '@/lib/puzzle-rooms/server'
 import { validRoomId } from '@/lib/puzzle-rooms/types'
@@ -218,20 +225,23 @@ export const VERIFIERS: Record<GameId, Verifier> = {
         }
   }),
   // Orbs replays each round's attempts against the publisher's edition of the day: its answers, lives and orb
-  // thresholds, up to the point each round's orbs are final. Days before the publisher's editions ranked were scored
-  // on the sfjc.dev bank and take no new result.
+  // thresholds. A day counts once won at 6 orbs or once every round's orbs are final, and a later send from the same
+  // day may raise the score. Days before the publisher's editions ranked were scored on the sfjc.dev bank and take no
+  // new result.
   orbs: verifier(
     z.record(z.enum(ORB_COLORS), z.array(z.array(z.string().max(1000)).max(3)).max(400)),
     async (day, moves) => {
       if (day < PUBLISHER_ORBS_RANKED_FROM)
         return 'Orbs ranks the publisher’s editions from ' + PUBLISHER_ORBS_RANKED_FROM
       const playable = publisherOrbsPlayable((await publisherOrbsForDay(day)).edition.puzzles, day)
-      let score = 0
+      const runs = {} as Record<(typeof ORB_COLORS)[number], OrbsRun>
       for (const color of ORB_COLORS) {
-        const run = replayOrbs(playable[color], moves[color])
-        if (!run || !orbsScored(playable[color], run)) return 'Invalid or unfinished Orbs run'
-        score += orbsOrbCount(playable[color], run)
+        const run = replayOrbs(playable[color], moves[color] ?? [])
+        if (!run) return 'Invalid Orbs run'
+        runs[color] = run
       }
+      if (!orbsDayCounts(playable, runs)) return 'Unfinished Orbs run'
+      const score = ORB_COLORS.reduce((sum, color) => sum + orbsOrbCount(playable[color], runs[color]), 0)
       return { score, stats: { n: score, solved: score === 12 } }
     },
   ),
