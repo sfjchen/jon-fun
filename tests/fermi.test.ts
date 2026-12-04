@@ -1,4 +1,4 @@
-/** Checks exact-date sheet loading and replay on a synthetic Fermi edition. */
+/** Checks Fermi loading, input conversion and replay against synthetic and published rounds. */
 
 import assert from 'node:assert/strict'
 import test from 'node:test'
@@ -6,9 +6,12 @@ import { fermiForDay } from '../src/lib/daily/fermi'
 import { VERIFIERS } from '../src/lib/daily/verify'
 import {
   fermiAverageFactor,
+  fermiReveal,
   fermiRunKey,
   fermiShareText,
   fermiSide,
+  fermiUnit,
+  fermiUnitSystem,
   formatFermiFactor,
   parseFermiInput,
   replayFermi,
@@ -66,13 +69,6 @@ test('Fermi verifier scores only the requested archived sheet', async (t) => {
 })
 
 test('Fermi helpers format keys, sides, factors and share text', () => {
-  assert.equal(parseFermiInput('1,500'), 1500)
-  assert.equal(parseFermiInput('2.5k'), 2500)
-  assert.equal(parseFermiInput('1.2M'), 1_200_000)
-  assert.equal(parseFermiInput('1e4'), 10_000)
-  assert.equal(parseFermiInput('0'), null)
-  assert.equal(parseFermiInput('-5'), null)
-  assert.equal(parseFermiInput('abc'), null)
   assert.equal(fermiRunKey('2026-07-27'), 'fermi:v1:2026-07-27:2026-07-27')
   assert.equal(fermiSide(150, 100), 'high')
   assert.equal(fermiSide(50, 100), 'low')
@@ -84,4 +80,69 @@ test('Fermi helpers format keys, sides, factors and share text', () => {
     fermiShareText({ ...puzzle, editionId: synthetic.editionId }, [200, 250, 50]),
     `Fermi · No. ${synthetic.editionId}\n01 ↑ 2.00×\n02 ↓ 4.00×\n03 = 1.00×\n─────────\n2.00× score\nsfjc.dev/games/fermi`,
   )
+})
+
+// Scoring fields from the saved October 26 edition. Prompts are irrelevant to the input rules.
+const october26 = {
+  ...synthetic,
+  editionId: 92,
+  sourceDate: '2026-10-26',
+  sourceUrl: 'https://fermi.gg/',
+  payload: {
+    rounds: [
+      { id: 'q485', prompt: 'q485', unit: 'pounds', answer: 770 },
+      { id: 'q462', prompt: 'q462', unit: 'US dollars', answer: 794000 },
+      { id: 'q517', prompt: 'q517', unit: 'minutes', answer: 3208, stopwatch: true },
+    ] as const,
+  },
+}
+const [pounds, dollars, minutes] = october26.payload.rounds
+
+test('Fermi matches publisher locale, unit conversion, fixed units and reveal labels', () => {
+  assert.equal(fermiUnitSystem(['en-GB', 'en-US'], null), 'imperial')
+  assert.equal(fermiUnitSystem(['en-LR'], null), 'imperial')
+  assert.equal(fermiUnitSystem(['my-MM'], null), 'imperial')
+  assert.equal(fermiUnitSystem(['en-GB'], null), 'metric')
+  assert.equal(fermiUnitSystem(['en-US'], 'metric'), 'metric')
+  assert.deepEqual(fermiUnit(pounds, 'metric'), { label: 'kilograms', factor: 0.45359237, canSwap: true })
+  assert.equal(parseFermiInput('350', pounds, 'metric'), 350 / 0.45359237)
+  assert.equal(parseFermiInput('350', pounds, 'imperial'), 350)
+  assert.deepEqual(fermiReveal(pounds, 350 / 0.45359237, 'metric'), {
+    label: 'Kilograms',
+    answer: 349,
+    guess: 350,
+    swapped: true,
+  })
+  const fixed = { ...pounds, fixedUnit: true }
+  assert.deepEqual(fermiUnit(fixed, 'metric'), { label: 'pounds', factor: 1, canSwap: false })
+  assert.equal(parseFermiInput('350', fixed, 'metric'), 350)
+  assert.equal(fermiReveal({ ...dollars, unit: 'cards', answer: 1, unitOne: 'card' }, 2, 'metric').label, 'Card')
+})
+
+test('Fermi takes positive digits only, with 18 digits for numbers and 6 for the clock', () => {
+  for (const input of ['', '0', '-5', '2.5', '1e4', '2k', '1,500', ' 15 ', '1234567890123456789']) {
+    assert.equal(parseFermiInput(input, dollars, 'metric'), null, input)
+  }
+  assert.equal(parseFermiInput('123456789012345678', dollars, 'metric'), Number('123456789012345678'))
+  assert.equal(parseFermiInput('532800', minutes, 'metric'), 3208)
+  assert.equal(parseFermiInput('30', minutes, 'imperial'), 0.5)
+  assert.equal(parseFermiInput('99', minutes, 'imperial'), 99 / 60)
+  assert.equal(parseFermiInput('000000', minutes, 'metric'), null)
+  assert.equal(parseFermiInput('0532800', minutes, 'metric'), null)
+  assert.equal(parseFermiInput('53:28:00', minutes, 'metric'), null)
+})
+
+test('Fermi verifier replays the saved October 26 metric and stopwatch guesses', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => Response.json(october26))
+  const moves = [{ input: '175', system: 'metric' }, 794000, { input: '532800', system: 'imperial' }]
+  const factor = 770 / (175 / 0.45359237)
+  const expected = Math.round(10 ** (Math.log10(factor) / 3) * 100)
+  const parsed = VERIFIERS.fermi.moves.parse(moves)
+  assert.deepEqual(await VERIFIERS.fermi.check(october26.sourceDate, parsed as never, {}), {
+    score: expected,
+    stats: { n: 3, solved: false, sourceDate: october26.sourceDate, puzzleId: '92' },
+  })
+  moves[2] = { input: '5328000', system: 'metric' }
+  const invalid = VERIFIERS.fermi.moves.parse(moves)
+  assert.match(String(await VERIFIERS.fermi.check(october26.sourceDate, invalid as never, {})), /positive numbers/)
 })

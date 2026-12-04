@@ -6,20 +6,32 @@
  * log-scale reveal plot, and average error factor summary while preserving sfjc.dev's scoring and sync.
  */
 
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react'
+import { z } from 'zod'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import type { FermiPuzzle } from '@/lib/daily/fermi'
 import {
+  FERMI_MAX_DIGITS,
   FERMI_MAX_FACTOR,
   FERMI_ROUNDS,
+  FERMI_STOPWATCH_DIGITS,
+  FERMI_UNIT_KEY,
   fermiAverageFactor,
+  fermiClockScale,
+  fermiGuess,
+  fermiMove,
+  fermiReveal,
   fermiRunKey,
   fermiShareText,
   fermiSide,
+  fermiUnit,
+  fermiUnitSystem,
   formatFermiFactor,
   parseFermiInput,
   replayFermi,
+  type FermiMove,
   type FermiSide,
+  type FermiUnitSystem,
 } from '@/lib/fermi'
 import { fermiErrorFactor } from '@/lib/publisher-editions/formats'
 import { logResult } from '@/lib/results'
@@ -539,15 +551,159 @@ function ToolsModal({
   )
 }
 
+const NUMBER_MESSAGES = [
+  'Numbers only, friend.',
+  'Digits, please.',
+  'Words can’t guess.',
+  'No letters in this house.',
+  'Just give me a number.',
+  'Strictly numerical, sorry.',
+]
+const CLOCK_PARTS = ['hrs', 'min', 'sec']
+const savedMoves = z.array(fermiMove).max(FERMI_ROUNDS)
+
+/** Keeps the clock digits right-aligned, with arrow keys and taps for editing one pair. */
+function StopwatchInput({
+  draft,
+  onDraft,
+  onInvalid,
+}: {
+  draft: string
+  onDraft: (next: string) => void
+  onInvalid: () => void
+}) {
+  const digits = draft.padStart(FERMI_STOPWATCH_DIGITS, '0')
+  const [part, setPart] = useState<number | null>(null)
+  const [typed, setTyped] = useState(0)
+  const input = useRef<HTMLInputElement>(null)
+
+  /** Selects one pair or returns to whole-clock entry. */
+  function selectPart(next: number | null) {
+    setPart(next)
+    setTyped(0)
+  }
+
+  /** Applies text entry, paste or backspace to the full clock or the selected pair. */
+  function editClock(element: HTMLInputElement) {
+    const value = element.value
+    let next = digits
+    let active = part
+    let count = typed
+
+    if (digits.startsWith(value) && value.length < digits.length) {
+      for (let i = value.length; i < digits.length; i++) {
+        if (active === null) next = '0' + next.slice(0, -1)
+        else {
+          const start = active * 2
+          next = next.slice(0, start) + '0' + next[start] + next.slice(start + 2)
+          count = Math.max(0, count - 1)
+        }
+      }
+    } else if (value !== digits) {
+      const extending = value.startsWith(digits)
+      const added = extending ? value.slice(digits.length) : value
+      if (!extending) {
+        next = '0'.repeat(FERMI_STOPWATCH_DIGITS)
+        active = null
+        count = 0
+      }
+      if (/\D/.test(added)) onInvalid()
+      for (const digit of added.replace(/\D/g, '')) {
+        if (active === null) {
+          if (next[0] === '0') next = next.slice(1) + digit
+        } else {
+          const start = active * 2
+          next = next.slice(0, start) + next[start + 1] + digit + next.slice(start + 2)
+          count++
+          if (count === 2 && active < 2) {
+            active++
+            count = 0
+          }
+        }
+      }
+    }
+    setPart(active)
+    setTyped(count)
+    onDraft(next)
+    element.value = next
+    element.setSelectionRange(next.length, next.length)
+  }
+
+  return (
+    <div className="relative flex min-w-0 flex-1 items-center gap-2">
+      <input
+        ref={input}
+        id="fermi-guess-input"
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        spellCheck={false}
+        autoFocus
+        aria-label="Your guess, in hours, minutes and seconds. Use the left and right arrows to change one part."
+        value={digits}
+        className="absolute inset-0 h-full w-full opacity-0"
+        onChange={(event) => editClock(event.currentTarget)}
+        onClick={(event) => {
+          event.currentTarget.setSelectionRange(digits.length, digits.length)
+          selectPart(null)
+        }}
+        onFocus={(event) => event.currentTarget.setSelectionRange(digits.length, digits.length)}
+        onBlur={() => selectPart(null)}
+        onKeyDown={(event) => {
+          if (event.metaKey || event.ctrlKey) return
+          if (event.key === 'ArrowLeft') selectPart(part === null ? 2 : Math.max(0, part - 1))
+          else if (event.key === 'ArrowRight') selectPart(part === null || part === 2 ? null : part + 1)
+          else if (event.key === 'Escape' && part !== null) selectPart(null)
+          else if (!['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return
+          event.preventDefault()
+        }}
+      />
+      {CLOCK_PARTS.map((label, i) => (
+        <div
+          key={label}
+          aria-hidden="true"
+          className="relative flex cursor-text items-start gap-2 text-center"
+          onPointerDown={(event) => {
+            event.preventDefault()
+            input.current?.focus()
+            selectPart(i)
+          }}
+        >
+          {i > 0 && <span className="text-[26px] font-bold sm:text-[34px]">:</span>}
+          <div>
+            <span
+              className={`block rounded px-1 text-[26px] font-bold tabular-nums sm:text-[34px] ${part === i ? 'bg-white/30' : ''}`}
+            >
+              {digits.slice(i * 2, i * 2 + 2)}
+            </span>
+            <span className="block text-xs font-extrabold uppercase">{label}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** Formats a stopwatch reveal in hours, minutes and seconds. */
+function formatClock(value: number): string {
+  const total = Math.round(value)
+  const hours = Math.floor(total / 3600)
+  const minutes = Math.floor((total % 3600) / 60)
+  const seconds = total % 60
+  return [hours && `${hours}h`, minutes && `${minutes}m`, seconds && `${seconds}s`].filter(Boolean).join(' ') || '0s'
+}
+
 /** Plays a three-round Fermi sheet and syncs the finished average error factor. */
 export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; dailyDay: string }) {
   const key = fermiRunKey(dailyDay)
   const padKey = `${key}:scratch`
-  const [moves, setMoves] = useState<number[] | null>(null)
+  const [moves, setMoves] = useState<FermiMove[] | null>(null)
   const [started, setStarted] = useState(false)
   const [revealRound, setRevealRound] = useState<number | null>(null)
   const [draft, setDraft] = useState('')
   const [inputError, setInputError] = useState('')
+  const errorTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const [system, setSystem] = useState<FermiUnitSystem>('metric')
   const [notice, setNotice] = useState('')
   const [copied, setCopied] = useState(false)
   const [toolOpen, setToolOpen] = useState<'calc' | 'scratch' | null>(null)
@@ -555,14 +711,29 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
   const [scratch, setScratch] = useState('')
 
   useEffect(() => {
+    const languages = navigator.languages.length ? navigator.languages : [navigator.language]
+    let preference = null
+    try {
+      preference = localStorage.getItem(FERMI_UNIT_KEY)
+    } catch {
+      // Uses browser languages when local storage is unavailable.
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Reads browser-only language and storage after hydration.
+    setSystem(fermiUnitSystem(languages, preference))
+    return () => clearTimeout(errorTimer.current)
+  }, [])
+
+  useEffect(() => {
+    /** Restores raw input moves and numeric guesses saved before unit conversion. */
     function restore() {
       try {
         const value: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')
-        const valid =
-          Array.isArray(value) &&
-          value.length <= FERMI_ROUNDS &&
-          value.every((n) => typeof n === 'number' && Number.isFinite(n) && n > 0)
-        setMoves(valid ? (value as number[]) : [])
+        const parsed = savedMoves.safeParse(value)
+        setMoves(
+          parsed.success && parsed.data.every((move, i) => fermiGuess(puzzle.rounds[i]!, move) !== null)
+            ? parsed.data
+            : [],
+        )
       } catch {
         setMoves([])
       }
@@ -581,7 +752,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
     restore()
     window.addEventListener('storage', changed)
     return () => window.removeEventListener('storage', changed)
-  }, [key, padKey])
+  }, [key, padKey, puzzle.rounds])
 
   if (!moves) return <p>Loading sheet…</p>
 
@@ -590,31 +761,70 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
   const round = playing ? puzzle.rounds[activeIndex]! : null
   const revealed = revealRound !== null && round !== null
 
-  const factors = moves.map((guess, i) => fermiErrorFactor(guess, puzzle.rounds[i]!.answer))
+  const guesses = moves.map((move, i) => fermiGuess(puzzle.rounds[i]!, move)!)
+  const factors = guesses.map((guess, i) => fermiErrorFactor(guess, puzzle.rounds[i]!.answer))
   const currentScore = factors.length > 0 ? fermiAverageFactor(factors) : null
   const share = fermiShareText(puzzle, moves)
 
-  const revealedGuess = revealed ? moves[revealRound] : undefined
+  const revealedGuess = revealed ? guesses[revealRound] : undefined
   const revealedFactor =
     revealed && revealedGuess !== undefined ? fermiErrorFactor(revealedGuess, round.answer) : undefined
   const revealedSide = revealed && revealedGuess !== undefined ? fermiSide(revealedGuess, round.answer) : undefined
   const crowd = revealed ? crowdInfo(round as unknown as Record<string, unknown>) : null
 
-  const parsedDraft = parseFermiInput(draft)
+  const clockScale = round ? fermiClockScale(round) : undefined
+  const unit = round ? fermiUnit(round, system) : null
+  const otherSystem = system === 'metric' ? 'imperial' : 'metric'
+  const otherUnit = round ? fermiUnit(round, otherSystem).label : undefined
+  const reveal = revealed && revealedGuess !== undefined ? fermiReveal(round, revealedGuess, system) : null
+  const parsedDraft = round ? parseFermiInput(draft, round, system) : null
   const calcValue = evaluateCalc(calcExpr)
+
+  /** Switches the current and future rounds to the other measurement system. */
+  function swapUnit() {
+    setSystem(otherSystem)
+    try {
+      localStorage.setItem(FERMI_UNIT_KEY, otherSystem)
+    } catch {
+      // Keeps the preference for this session.
+    }
+  }
+
+  /** Shows a publisher validation message for 1.8 seconds after the last invalid input. */
+  function showInputError() {
+    setInputError((message) => message || NUMBER_MESSAGES[Math.floor(Math.random() * NUMBER_MESSAGES.length)]!)
+    clearTimeout(errorTimer.current)
+    errorTimer.current = setTimeout(() => setInputError(''), 1800)
+  }
+
+  /** Applies the digit cap while keeping invalid text visible so it can be corrected. */
+  function editNumber(value: string) {
+    const digitsOnly = /^\d*$/.test(value)
+    const next = digitsOnly ? value.slice(0, FERMI_MAX_DIGITS) : value
+    setDraft(next)
+    if (!digitsOnly) showInputError()
+    return next
+  }
+
+  /** Keeps a typed comma invalid while accepting comma separators pasted from another source. */
+  function typeNumber(event: ReactKeyboardEvent<HTMLInputElement>) {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.key.length !== 1) return
+    if (event.key !== ',' && !draft.includes(',')) return
+    event.preventDefault()
+    const input = event.currentTarget
+    const start = input.selectionStart ?? draft.length
+    const end = input.selectionEnd ?? start
+    editNumber(draft.slice(0, start) + event.key + draft.slice(end))
+    requestAnimationFrame(() => input.setSelectionRange(start + 1, start + 1))
+  }
 
   /** Records one positive estimate, reveals the official answer, and logs the final score on round 3. */
   function submitGuess(event: FormEvent) {
     event.preventDefault()
-    if (!moves || revealed || moves.length >= FERMI_ROUNDS) return
-    const guess = parseFermiInput(draft)
-    if (guess === null) {
-      setInputError('Enter a positive number (e.g. 2500, 2.5k, or 1e4).')
-      return
-    }
+    if (!moves || revealed || parsedDraft === null) return
     setInputError('')
     const roundIdx = moves.length
-    const next = [...moves, guess]
+    const next = [...moves, { input: draft, system }]
     if (next.length === FERMI_ROUNDS) {
       const replayed = replayFermi(puzzle, next)
       if (typeof replayed !== 'string') {
@@ -742,33 +952,60 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
             {!revealed ? (
               <form onSubmit={submitGuess} className="space-y-4">
                 <div className="flex items-center gap-3 rounded-[19px] bg-white/22 px-5 py-3.5 transition-colors focus-within:bg-white/28">
-                  <label className="sr-only" htmlFor="fermi-guess-input">
-                    Your estimate in {round.unit}
-                  </label>
-                  <input
-                    id="fermi-guess-input"
-                    type="text"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    autoFocus
-                    value={draft}
-                    onChange={(e) => {
-                      setDraft(e.target.value)
-                      if (inputError) setInputError('')
-                    }}
-                    placeholder="your guess"
-                    className="min-h-9 min-w-0 flex-1 bg-transparent text-[26px] font-bold text-white tabular-nums placeholder:text-[20px] placeholder:font-bold placeholder:text-white/60 focus:outline-none sm:text-[34px]"
-                  />
-                  <span className="shrink-0 text-xs font-extrabold tracking-wider text-white/80 uppercase">
-                    {round.unit}
-                  </span>
+                  {clockScale ? (
+                    <StopwatchInput key={activeIndex} draft={draft} onDraft={setDraft} onInvalid={showInputError} />
+                  ) : (
+                    <>
+                      <label className="sr-only" htmlFor="fermi-guess-input">
+                        Your estimate in {unit?.label}
+                      </label>
+                      <input
+                        id="fermi-guess-input"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        autoFocus
+                        value={draft}
+                        aria-invalid={/\D/.test(draft)}
+                        onChange={(event) => {
+                          const value = event.target.value
+                          editNumber(draft.includes(',') ? value : value.replace(/,/g, ''))
+                        }}
+                        onKeyDown={typeNumber}
+                        onPaste={(event) => {
+                          event.preventDefault()
+                          const input = event.currentTarget
+                          const start = input.selectionStart ?? draft.length
+                          const end = input.selectionEnd ?? start
+                          const pasted = event.clipboardData.getData('text').replace(/,/g, '')
+                          const next = editNumber(draft.slice(0, start) + pasted + draft.slice(end))
+                          const caret = Math.min(start + pasted.length, next.length)
+                          requestAnimationFrame(() => input.setSelectionRange(caret, caret))
+                        }}
+                        onBlur={() => {
+                          if (/^\d+$/.test(draft)) setDraft(draft.replace(/^0+(?=\d)/, ''))
+                        }}
+                        placeholder="your guess"
+                        className="min-h-9 min-w-0 flex-1 bg-transparent text-[26px] font-bold text-white tabular-nums placeholder:text-[20px] placeholder:font-bold placeholder:text-white/60 focus:outline-none sm:text-[34px]"
+                      />
+                      {unit?.canSwap ? (
+                        <button
+                          type="button"
+                          onClick={swapUnit}
+                          title={`Switch to ${otherUnit}`}
+                          aria-label={`Guessing in ${unit.label}. Switch to ${otherUnit}`}
+                          className="shrink-0 cursor-pointer text-xs font-extrabold tracking-wider text-white/80 uppercase"
+                        >
+                          {unit.label} <span aria-hidden="true">⇄</span>
+                        </button>
+                      ) : (
+                        <span className="shrink-0 text-xs font-extrabold tracking-wider text-white/80 uppercase">
+                          {unit?.label}
+                        </span>
+                      )}
+                    </>
+                  )}
                 </div>
-
-                {parsedDraft !== null && draft.trim() !== String(parsedDraft) && (
-                  <p className="m-0 px-2 text-xs font-semibold text-white/90 tabular-nums">
-                    = {formatQuantity(parsedDraft)} {round.unit}
-                  </p>
-                )}
 
                 {inputError && (
                   <p
@@ -792,7 +1029,8 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                   </div>
                   <button
                     type="submit"
-                    className="min-h-11 shrink-0 cursor-pointer rounded-full border-2 border-white/80 bg-white/10 px-5 py-2.5 text-xs font-extrabold tracking-[0.16em] whitespace-nowrap text-white uppercase hover:bg-white/20"
+                    disabled={parsedDraft === null}
+                    className="min-h-11 shrink-0 cursor-pointer rounded-full border-2 border-white/80 bg-white/10 px-5 py-2.5 text-xs font-extrabold tracking-[0.16em] whitespace-nowrap text-white uppercase hover:bg-white/20 disabled:cursor-default disabled:opacity-50"
                   >
                     LOCK IT IN ↵
                   </button>
@@ -806,16 +1044,30 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                       You guessed
                     </p>
                     <p className="m-0 mt-1 text-3xl font-extrabold tabular-nums sm:text-4xl">
-                      {revealedGuess !== undefined ? formatQuantity(revealedGuess) : '—'}
+                      {reveal
+                        ? clockScale
+                          ? formatClock(reveal.guess * clockScale)
+                          : formatQuantity(reveal.guess)
+                        : '—'}
                     </p>
+                    {clockScale && reveal && (
+                      <p className="m-0 mt-0.5 text-xs font-bold">
+                        {formatQuantity(reveal.guess)} {round.unit}
+                      </p>
+                    )}
                   </div>
 
                   <div className="rounded-[18px] border-[3px] border-[#F4D53B] bg-[#fffbf2] px-5 py-3 text-[#191817] shadow-md">
                     <p className="m-0 text-[11px] font-extrabold tracking-[0.18em] text-[#5f5b55] uppercase">Answer</p>
                     <p className="m-0 mt-1 text-3xl font-extrabold tabular-nums sm:text-4xl">
-                      {formatQuantity(round.answer)}
+                      {clockScale
+                        ? formatClock(round.answer * clockScale)
+                        : formatQuantity(reveal?.answer ?? round.answer)}
                     </p>
-                    <p className="m-0 mt-0.5 text-xs font-bold text-[#3f3c37]">{round.unit}</p>
+                    <p className="m-0 mt-0.5 text-xs font-bold text-[#3f3c37]">
+                      {clockScale ? `${formatQuantity(round.answer)} ${round.unit}` : reveal?.label}
+                      {reveal?.swapped && ` (${formatQuantity(round.answer)} ${round.unit})`}
+                    </p>
                     {(round.source || round.reference) && (
                       <p className="m-0 mt-1 text-[11px] text-[#5f5b55]">
                         Source:{' '}
@@ -990,7 +1242,7 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
             <div>
               <p className="m-0 mb-2 text-[11px] font-extrabold tracking-[0.18em] uppercase opacity-65">Questions</p>
               <ol className="m-0 list-none divide-y divide-black/15 p-0 text-[13px]">
-                {moves.map((guess, i) => {
+                {guesses.map((guess, i) => {
                   const item = puzzle.rounds[i]!
                   const factor = fermiErrorFactor(guess, item.answer)
                   const side = fermiSide(guess, item.answer)
@@ -1027,8 +1279,13 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
           onCalcChange={setCalcExpr}
           onScratchChange={updateScratch}
           onUseValue={(val) => {
-            setDraft(String(val))
-            setInputError('')
+            if (clockScale) {
+              const seconds = Math.round(val * clockScale)
+              const clock = [Math.floor(seconds / 3600), Math.floor((seconds % 3600) / 60), seconds % 60]
+              if (clock[0]! < 100) setDraft(clock.map((part) => String(part).padStart(2, '0')).join(''))
+            } else {
+              editNumber(String(val))
+            }
           }}
           onClose={() => setToolOpen(null)}
         />
