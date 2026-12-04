@@ -1,0 +1,197 @@
+{
+ "name": "chainle",
+ "about": "Chainle 2026-12-03: help, empty/2-word/refused guesses, 5 correct rounds (ridge shell cloud cruise dirt), reload mid-run, final. POST /api/chainle/score is a read-only judge.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/chainle?d=2026-12-03",
+   "strict": true,
+   "allowPost": [
+    "/api/chainle/score"
+   ],
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "button:has-text(\"Play today\")",
+   "steps": [
+    {
+     "capture": 800,
+     "mark": "open"
+    },
+    {
+     "click": "button:has-text(\"Play today\")"
+    },
+    {
+     "waitFor": "input[aria-label=\"Your word\"]"
+    },
+    {
+     "capture": 1000,
+     "mark": "round-1"
+    },
+    {
+     "click": "button:has-text(\"Link\")"
+    },
+    {
+     "waitFor": "text=Type a word first"
+    },
+    {
+     "capture": 600,
+     "mark": "empty"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Your word\"]",
+      "two words"
+     ]
+    },
+    {
+     "click": "button:has-text(\"Link\")"
+    },
+    {
+     "waitFor": "text=One word only"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Your word\"]",
+      "qzxqzxq"
+     ]
+    },
+    {
+     "click": "button:has-text(\"Link\")"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "capture": 800,
+     "mark": "refused"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Your word\"]",
+      "ridge"
+     ]
+    },
+    {
+     "click": "button:has-text(\"Link\")"
+    },
+    {
+     "waitFor": "text=Linking with"
+    },
+    {
+     "capture": 2400,
+     "mark": "linking"
+    },
+    {
+     "waitFor": "button:has-text(\"Next round\")"
+    },
+    {
+     "capture": 1500,
+     "mark": "reveal-1"
+    },
+    {
+     "click": "button:has-text(\"Next round\")"
+    },
+    {
+     "waitFor": "input[aria-label=\"Your word\"]"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Your word\"]",
+      "shell"
+     ]
+    },
+    {
+     "click": "button:has-text(\"Link\")"
+    },
+    {
+     "waitFor": "text=Linking with"
+    },
+    {
+     "wait": 2400
+    },
+    {
+     "waitFor": "button:has-text(\"Next round\")"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "input[aria-label=\"Your word\"]"
+    },
+    {
+     "capture": 800,
+     "mark": "after-reload"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Your word\"]",
+      "cloud"
+     ]
+    },
+    {
+     "click": "button:has-text(\"Link\")"
+    },
+    {
+     "wait": 2400
+    },
+    {
+     "click": "button:has-text(\"Next round\")"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Your word\"]",
+      "cruise"
+     ]
+    },
+    {
+     "click": "button:has-text(\"Link\")"
+    },
+    {
+     "wait": 2400
+    },
+    {
+     "click": "button:has-text(\"Next round\")"
+    },
+    {
+     "capture": 800,
+     "mark": "round-5"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Your word\"]",
+      "dirt"
+     ]
+    },
+    {
+     "click": "button:has-text(\"Link\")"
+    },
+    {
+     "wait": 2400
+    },
+    {
+     "waitFor": "button:has-text(\"See final score\")"
+    },
+    {
+     "capture": 1500,
+     "mark": "reveal-5"
+    },
+    {
+     "click": "button:has-text(\"See final score\")"
+    },
+    {
+     "waitFor": "[data-testid=chainle-result]"
+    },
+    {
+     "capture": 1500,
+     "mark": "final"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[data-testid=chainle-result]"
+    }
+   ]
+  }
+ }
+}

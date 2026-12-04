@@ -1,0 +1,215 @@
+{
+ "name": "kabloom",
+ "about": "Kabloom 2026-12-03: help popup, start, correct, wrong, suggestion, reload mid-round, give up; side ours-b runs the clock out.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/kabloom?d=2026-12-03",
+   "strict": true,
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "button[aria-label=\"Start the climb\"]",
+   "steps": [
+    {
+     "capture": 800,
+     "mark": "open"
+    },
+    {
+     "click": "button[aria-label=\"How to play Kabloom\"]"
+    },
+    {
+     "waitFor": "[role=dialog]"
+    },
+    {
+     "capture": 500,
+     "mark": "help-open"
+    },
+    {
+     "click": "button[aria-label=\"Close help\"]"
+    },
+    {
+     "expectGone": "[role=dialog]"
+    },
+    {
+     "click": "button[aria-label=\"Start the climb\"]"
+    },
+    {
+     "waitFor": "[role=timer]"
+    },
+    {
+     "capture": 2200,
+     "mark": "reading"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Your answer\"]",
+      "Gold"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "text=clears round 1"
+    },
+    {
+     "waitFor": "button:has-text(\"Next question\")"
+    },
+    {
+     "capture": 1500,
+     "mark": "correct"
+    },
+    {
+     "click": "button:has-text(\"Next question\")"
+    },
+    {
+     "capture": 2200,
+     "mark": "reading-2"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Your answer\"]",
+      "Banana"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "text=Not this one"
+    },
+    {
+     "capture": 800,
+     "mark": "wrong"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Your answer\"]",
+      "Neon"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "text=clears round 2"
+    },
+    {
+     "click": "button:has-text(\"Next question\")"
+    },
+    {
+     "capture": 2200,
+     "mark": "reading-3"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Your answer\"]",
+      "Hydrogn"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "text=Did you mean"
+    },
+    {
+     "capture": 500,
+     "mark": "suggest"
+    },
+    {
+     "click": "button:has-text(\"(element)?\")"
+    },
+    {
+     "waitFor": "text=clears round 3"
+    },
+    {
+     "click": "button:has-text(\"Next question\")"
+    },
+    {
+     "wait": 300
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "text=QUESTION 4 OF 7"
+    },
+    {
+     "waitFor": "input[aria-label=\"Your answer\"]"
+    },
+    {
+     "capture": 500,
+     "mark": "after-reload"
+    },
+    {
+     "wait": 7000
+    },
+    {
+     "waitFor": "button:has-text(\"Give up\")"
+    },
+    {
+     "click": "button:has-text(\"Give up\")"
+    },
+    {
+     "waitFor": "[data-testid=kabloom-result]"
+    },
+    {
+     "capture": 2500,
+     "mark": "gave-up"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[data-testid=kabloom-result]"
+    },
+    {
+     "capture": 500,
+     "mark": "end-after-reload"
+    }
+   ]
+  },
+  "ours-b": {
+   "url": "{base}/games/kabloom?d=2026-12-03",
+   "strict": true,
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "button[aria-label=\"Start the climb\"]",
+   "steps": [
+    {
+     "click": "button[aria-label=\"Start the climb\"]"
+    },
+    {
+     "wait": 2200
+    },
+    {
+     "capture": 1000,
+     "mark": "timeout-start"
+    },
+    {
+     "wait": 18000
+    },
+    {
+     "capture": 3000,
+     "mark": "timeout-low"
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "waitFor": "text=Time ran out."
+    },
+    {
+     "waitFor": "[data-testid=kabloom-result]"
+    },
+    {
+     "capture": 3000,
+     "mark": "timeout-end"
+    },
+    {
+     "expectGone": "input[aria-label=\"Your answer\"]"
+    }
+   ]
+  }
+ }
+}

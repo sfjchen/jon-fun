@@ -1,0 +1,235 @@
+{
+ "name": "perceptle",
+ "about": "Perceptle 2026-12-03 (count, predict, level, tempo, split): help, bad/good count guess, canvas clicks, synthetic level drag (setPointerCapture stubbed), Space taps, reload mid-test, grade screen, reload.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/perceptle?d=2026-12-03",
+   "strict": true,
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "button:has-text(\"Begin\")",
+   "steps": [
+    {
+     "capture": 800,
+     "mark": "open"
+    },
+    {
+     "click": "button[aria-label=\"How to play Perceptle\"]"
+    },
+    {
+     "waitFor": "[role=dialog]"
+    },
+    {
+     "capture": 500,
+     "mark": "help-open"
+    },
+    {
+     "click": "button[aria-label=\"Close help\"]"
+    },
+    {
+     "expectGone": "[role=dialog]"
+    },
+    {
+     "click": "button:has-text(\"Begin\")"
+    },
+    {
+     "capture": 1500,
+     "mark": "count-dots"
+    },
+    {
+     "wait": 2800
+    },
+    {
+     "waitFor": "#perceptle-count-in"
+    },
+    {
+     "capture": 500,
+     "mark": "count-input"
+    },
+    {
+     "fill": [
+      "#perceptle-count-in",
+      "abc"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "#perceptle-count-in"
+    },
+    {
+     "fill": [
+      "#perceptle-count-in",
+      "25"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "button:has-text(\"Next test\")"
+    },
+    {
+     "capture": 2000,
+     "mark": "count-reveal"
+    },
+    {
+     "click": "button:has-text(\"Next test\")"
+    },
+    {
+     "click": "button:has-text(\"Begin\")"
+    },
+    {
+     "wait": 2500
+    },
+    {
+     "click": "canvas"
+    },
+    {
+     "waitFor": "button:has-text(\"Next test\")"
+    },
+    {
+     "capture": 2000,
+     "mark": "predict-reveal"
+    },
+    {
+     "click": "button:has-text(\"Next test\")"
+    },
+    {
+     "click": "button:has-text(\"Begin\")"
+    },
+    {
+     "capture": 500,
+     "mark": "level-start"
+    },
+    {
+     "eval": "(() => { const c = document.querySelector('canvas'); const r = c.getBoundingClientRect();\nconst P = (x, y) => ({ clientX: r.left + x * r.width / 800, clientY: r.top + y * r.height / 500, pointerId: 1, bubbles: true, isPrimary: true, pointerType: 'mouse' });\nc.setPointerCapture = () => {};\nconst fire = (t, x, y) => c.dispatchEvent(new PointerEvent(t, P(x, y)));\nfire('pointerdown', 585, 250);\nfor (const a of [10, 25, 40, 60]) fire('pointermove', 400 + 185 * Math.cos(a * Math.PI / 180), 250 - 185 * Math.sin(a * Math.PI / 180));\nfire('pointerup', 400 + 185 * Math.cos(1.05), 250 - 185 * Math.sin(1.05)); })()"
+    },
+    {
+     "waitFor": "button:has-text(\"Next test\")"
+    },
+    {
+     "capture": 2000,
+     "mark": "level-reveal"
+    },
+    {
+     "click": "button:has-text(\"Next test\")"
+    },
+    {
+     "click": "button:has-text(\"Begin\")"
+    },
+    {
+     "wait": 600
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "button:has-text(\"Begin\")"
+    },
+    {
+     "waitFor": "text=EVENT 4 OF 5"
+    },
+    {
+     "capture": 500,
+     "mark": "after-reload"
+    },
+    {
+     "click": "button:has-text(\"Begin\")"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "press": "Space"
+    },
+    {
+     "press": "Space"
+    },
+    {
+     "press": "Space"
+    },
+    {
+     "press": "Space"
+    },
+    {
+     "capture": 2500,
+     "mark": "tempo-silent"
+    },
+    {
+     "press": "Space"
+    },
+    {
+     "press": "Space"
+    },
+    {
+     "press": "Space"
+    },
+    {
+     "press": "Space"
+    },
+    {
+     "press": "Space"
+    },
+    {
+     "press": "Space"
+    },
+    {
+     "press": "Space"
+    },
+    {
+     "press": "Space"
+    },
+    {
+     "waitFor": "button:has-text(\"Next test\")"
+    },
+    {
+     "capture": 2000,
+     "mark": "tempo-reveal"
+    },
+    {
+     "click": "button:has-text(\"Next test\")"
+    },
+    {
+     "click": "button:has-text(\"Begin\")"
+    },
+    {
+     "capture": 500,
+     "mark": "split-start"
+    },
+    {
+     "click": "canvas"
+    },
+    {
+     "waitFor": "button:has-text(\"See grade\")"
+    },
+    {
+     "capture": 2000,
+     "mark": "split-reveal"
+    },
+    {
+     "click": "button:has-text(\"See grade\")"
+    },
+    {
+     "waitFor": "[data-testid=perceptle-result]"
+    },
+    {
+     "capture": 1500,
+     "mark": "grade"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[data-testid=perceptle-result]"
+    },
+    {
+     "capture": 500,
+     "mark": "grade-after-reload"
+    }
+   ]
+  }
+ }
+}

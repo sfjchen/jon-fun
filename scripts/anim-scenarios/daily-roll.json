@@ -1,0 +1,216 @@
+{
+ "name": "daily-roll",
+ "about": "Daily Roll 2026-12-03 (MCU): help, countdown, correct, wrong, repeat, reload mid-run, give up confirm; ours-b runs the clock out.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/daily-roll?d=2026-12-03",
+   "strict": true,
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "button[aria-label=\"Start roll\"]",
+   "steps": [
+    {
+     "capture": 800,
+     "mark": "open"
+    },
+    {
+     "click": "button[aria-label=\"Start roll\"]"
+    },
+    {
+     "waitFor": "[data-testid=daily-roll-clock]"
+    },
+    {
+     "capture": 1000,
+     "mark": "countdown"
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "fill": [
+      "input[type=text]",
+      "Iron Man"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "text=pts"
+    },
+    {
+     "capture": 1500,
+     "mark": "correct"
+    },
+    {
+     "fill": [
+      "input[type=text]",
+      "zzzzq"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "text=Not on the list"
+    },
+    {
+     "capture": 800,
+     "mark": "wrong"
+    },
+    {
+     "fill": [
+      "input[type=text]",
+      "Iron Man"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "text=Already named"
+    },
+    {
+     "capture": 800,
+     "mark": "repeat"
+    },
+    {
+     "fill": [
+      "input[type=text]",
+      "Thor"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "fill": [
+      "input[type=text]",
+      "Hulk"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "text=+7s"
+    },
+    {
+     "capture": 2000,
+     "mark": "bonus"
+    },
+    {
+     "click": "button[aria-label=\"How to play Daily Roll\"]"
+    },
+    {
+     "waitFor": "[role=dialog]"
+    },
+    {
+     "capture": 500,
+     "mark": "help-open"
+    },
+    {
+     "click": "button[aria-label=\"Close help\"]"
+    },
+    {
+     "expectGone": "[role=dialog]"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[data-testid=daily-roll-clock]"
+    },
+    {
+     "waitFor": "input[type=text]"
+    },
+    {
+     "waitFor": "text=\u26c4"
+    },
+    {
+     "capture": 800,
+     "mark": "after-reload"
+    },
+    {
+     "click": "button[aria-label=\"How to play Daily Roll\"]"
+    },
+    {
+     "click": "button:has-text(\"Give up\")"
+    },
+    {
+     "waitFor": "button:has-text(\"Confirm give up\")"
+    },
+    {
+     "click": "button:has-text(\"Confirm give up\")"
+    },
+    {
+     "waitFor": "[data-testid=daily-roll-result]"
+    },
+    {
+     "expectGone": "[role=dialog]"
+    },
+    {
+     "capture": 1500,
+     "mark": "gave-up"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[data-testid=daily-roll-result]"
+    }
+   ]
+  },
+  "ours-b": {
+   "url": "{base}/games/daily-roll?d=2026-12-03",
+   "strict": true,
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "button[aria-label=\"Start roll\"]",
+   "steps": [
+    {
+     "click": "button[aria-label=\"Start roll\"]"
+    },
+    {
+     "wait": 3500
+    },
+    {
+     "fill": [
+      "input[type=text]",
+      "Loki"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "capture": 1000,
+     "mark": "timeout-start"
+    },
+    {
+     "wait": 22000
+    },
+    {
+     "capture": 3000,
+     "mark": "timeout-low"
+    },
+    {
+     "wait": 6000
+    },
+    {
+     "waitFor": "[data-testid=daily-roll-result]"
+    },
+    {
+     "waitFor": "text=Time is up"
+    },
+    {
+     "expectGone": "input[type=text]"
+    },
+    {
+     "capture": 2000,
+     "mark": "timeout-end"
+    }
+   ]
+  }
+ }
+}

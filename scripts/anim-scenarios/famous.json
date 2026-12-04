@@ -1,0 +1,137 @@
+{
+ "name": "famous",
+ "about": "Famous 2026-12-03: R wins round 1 (EU vs Microwave), L wins round 2 (Microwave vs Ohtani). Help, correct, wrong, reload mid-run, finish.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/famous?d=2026-12-03",
+   "strict": true,
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "text=Play today",
+   "steps": [
+    {
+     "capture": 800,
+     "mark": "open"
+    },
+    {
+     "click": "button[aria-label=\"How to play Who's More Famous\"]"
+    },
+    {
+     "waitFor": "[role=dialog]"
+    },
+    {
+     "capture": 500,
+     "mark": "help-open"
+    },
+    {
+     "click": "button[aria-label=\"Close help\"]"
+    },
+    {
+     "expectGone": "[role=dialog]"
+    },
+    {
+     "click": "text=Play today"
+    },
+    {
+     "waitFor": "text=Tap the one Googled more"
+    },
+    {
+     "capture": 800,
+     "mark": "round-1"
+    },
+    {
+     "click": ".famous-topic-btn >> nth=1"
+    },
+    {
+     "waitFor": "text=Correct"
+    },
+    {
+     "waitFor": "button:has-text(\"Next comparison\")"
+    },
+    {
+     "capture": 2500,
+     "mark": "correct"
+    },
+    {
+     "click": "button:has-text(\"Next comparison\")"
+    },
+    {
+     "expectGone": "button:has-text(\"Next comparison\")"
+    },
+    {
+     "capture": 800,
+     "mark": "round-2"
+    },
+    {
+     "click": ".famous-topic-btn >> nth=1"
+    },
+    {
+     "waitFor": "text=Missed"
+    },
+    {
+     "capture": 2500,
+     "mark": "wrong"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": ".famous-topic-btn"
+    },
+    {
+     "expectGone": "text=Play today"
+    },
+    {
+     "capture": 800,
+     "mark": "after-reload"
+    },
+    {
+     "click": ".famous-topic-btn >> nth=0"
+    },
+    {
+     "waitFor": "button:has-text(\"Next comparison\")"
+    },
+    {
+     "click": "button:has-text(\"Next comparison\")"
+    },
+    {
+     "click": ".famous-topic-btn >> nth=0"
+    },
+    {
+     "click": "button:has-text(\"Next comparison\")"
+    },
+    {
+     "click": ".famous-topic-btn >> nth=1"
+    },
+    {
+     "waitFor": "button:has-text(\"See result\")"
+    },
+    {
+     "capture": 2500,
+     "mark": "last-reveal"
+    },
+    {
+     "click": "button:has-text(\"See result\")"
+    },
+    {
+     "waitFor": "[data-testid=famous-result]"
+    },
+    {
+     "capture": 1500,
+     "mark": "result"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[data-testid=famous-result]"
+    },
+    {
+     "capture": 500,
+     "mark": "result-after-reload"
+    }
+   ]
+  }
+ }
+}

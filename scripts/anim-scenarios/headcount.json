@@ -1,0 +1,182 @@
+{
+ "name": "headcount",
+ "about": "Headcount 2026-12-03: walkthrough, slider (correct-ish), ranking, typical, reload mid-party, underdog wrong, pie, scorecard, reload.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/headcount?d=2026-12-03",
+   "strict": true,
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "button:has-text(\"COME IN\")",
+   "steps": [
+    {
+     "capture": 800,
+     "mark": "open"
+    },
+    {
+     "click": "button:has-text(\"HOW TO PLAY\")"
+    },
+    {
+     "waitFor": "text=HOW IT WORKS"
+    },
+    {
+     "capture": 600,
+     "mark": "walk-1"
+    },
+    {
+     "click": "button:has-text(\"Next\")"
+    },
+    {
+     "click": "button:has-text(\"Lock it in\")"
+    },
+    {
+     "waitFor": "text=off"
+    },
+    {
+     "capture": 600,
+     "mark": "walk-practice"
+    },
+    {
+     "click": "button:has-text(\"Next\")"
+    },
+    {
+     "click": "button:has-text(\"Got it.\")"
+    },
+    {
+     "expectGone": "text=HOW IT WORKS"
+    },
+    {
+     "click": "button:has-text(\"COME IN\")"
+    },
+    {
+     "waitFor": "[role=slider]"
+    },
+    {
+     "capture": 800,
+     "mark": "room-1"
+    },
+    {
+     "click": "[role=slider]"
+    },
+    {
+     "press": "ArrowRight"
+    },
+    {
+     "click": "button:has-text(\"Lock in\")"
+    },
+    {
+     "waitFor": "text=Your points"
+    },
+    {
+     "capture": 2000,
+     "mark": "reveal-1"
+    },
+    {
+     "click": "button:has-text(\"Next room\")"
+    },
+    {
+     "click": "button:has-text(\"Say excuse me\")"
+    },
+    {
+     "click": "button:has-text(\"Laugh it off\")"
+    },
+    {
+     "click": "button:has-text(\"Act like it\")"
+    },
+    {
+     "click": "button:has-text(\"Look at someone\")"
+    },
+    {
+     "capture": 500,
+     "mark": "ranking-filled"
+    },
+    {
+     "click": "button:has-text(\"Lock in\")"
+    },
+    {
+     "waitFor": "text=Your points"
+    },
+    {
+     "capture": 2000,
+     "mark": "reveal-2"
+    },
+    {
+     "click": "button:has-text(\"Next room\")"
+    },
+    {
+     "fill": [
+      "input[aria-label^=\"Median\"]",
+      "2"
+     ]
+    },
+    {
+     "click": "button:has-text(\"Lock in\")"
+    },
+    {
+     "waitFor": "text=Your points"
+    },
+    {
+     "capture": 2000,
+     "mark": "reveal-3"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "text=Which answer only got"
+    },
+    {
+     "capture": 800,
+     "mark": "after-reload"
+    },
+    {
+     "click": "button:has-text(\"Find the host\")"
+    },
+    {
+     "waitFor": "text=Your points"
+    },
+    {
+     "capture": 2000,
+     "mark": "reveal-4-wrong"
+    },
+    {
+     "click": "button:has-text(\"Next room\")"
+    },
+    {
+     "waitFor": "text=How did the picks split"
+    },
+    {
+     "click": "button:has-text(\"Lock in\")"
+    },
+    {
+     "waitFor": "button:has-text(\"See result\")"
+    },
+    {
+     "capture": 2000,
+     "mark": "reveal-5"
+    },
+    {
+     "click": "button:has-text(\"See result\")"
+    },
+    {
+     "waitFor": "text=Your night"
+    },
+    {
+     "capture": 1500,
+     "mark": "scorecard"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "text=Your night"
+    },
+    {
+     "capture": 500,
+     "mark": "scorecard-after-reload"
+    }
+   ]
+  }
+ }
+}

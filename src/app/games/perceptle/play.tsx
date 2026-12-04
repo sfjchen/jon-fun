@@ -832,6 +832,15 @@ function EventStage({
   )
 }
 
+/** Reads the stored per-test result lines, kept beside the raw errors so the final screen survives a reload. */
+function restoreSummaries(key: string): string[] {
+  try {
+    const raw: unknown = JSON.parse(localStorage.getItem(key + ':notes') ?? '[]')
+    if (Array.isArray(raw) && raw.every((v) => typeof v === 'string')) return raw as string[]
+  } catch {}
+  return []
+}
+
 /** Plays Perceptle's five daily perception tests and logs the finished score. */
 export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptlePuzzle; dailyDay: string }) {
   const key = perceptleRunKey(dailyDay)
@@ -845,6 +854,7 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
   useEffect(() => {
     function sync() {
       setErrors(restoreErrors(key))
+      setSummaries(restoreSummaries(key))
       setPendingReveal(null)
     }
     sync()
@@ -865,11 +875,12 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
     const round = errors.length
     const next = [...errors, rawError]
     setErrors(next)
-    setSummaries((prev) => {
-      const copy = [...prev]
-      copy[round] = summary
-      return copy
-    })
+    const notes = [...summaries]
+    notes[round] = summary
+    setSummaries(notes)
+    try {
+      localStorage.setItem(key + ':notes', JSON.stringify(notes))
+    } catch {}
     setPendingReveal(round)
     // A reload during the last reveal can resume that test. Only results after the reveal are final.
     if (next.length === puzzle.events.length) return

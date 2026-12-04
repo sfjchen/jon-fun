@@ -1,0 +1,140 @@
+{
+ "name": "poople",
+ "about": "Poople 2026-12-03 (whew -> poop, ladder chew chow chop coop poop): help, invalid word, too-far word, correct steps, reload mid-game, win.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/poople?d=2026-12-03",
+   "strict": true,
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "[data-testid=poople-play]",
+   "steps": [
+    {
+     "capture": 800,
+     "mark": "open"
+    },
+    {
+     "click": "button[aria-label=\"How to play Poople\"]"
+    },
+    {
+     "waitFor": "[role=dialog]"
+    },
+    {
+     "capture": 500,
+     "mark": "help-open"
+    },
+    {
+     "click": "button[aria-label=\"Close help\"]"
+    },
+    {
+     "expectGone": "[role=dialog]"
+    },
+    {
+     "type": "zzzz"
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "text=Not in word list"
+    },
+    {
+     "capture": 1500,
+     "mark": "invalid-word"
+    },
+    {
+     "expectGone": "text=Not in word list"
+    },
+    {
+     "type": "poop"
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "text=Not one letter different"
+    },
+    {
+     "capture": 1500,
+     "mark": "too-far"
+    },
+    {
+     "type": "chew"
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "capture": 800,
+     "mark": "step-1"
+    },
+    {
+     "type": "chow"
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "capture": 800,
+     "mark": "step-2"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "text=/c\\s?h\\s?o\\s?w/i"
+    },
+    {
+     "expectGone": "text=Not in word list"
+    },
+    {
+     "capture": 800,
+     "mark": "after-reload"
+    },
+    {
+     "type": "chop"
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "type": "coop"
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "type": "poop"
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "[data-testid=poople-result]"
+    },
+    {
+     "capture": 3000,
+     "mark": "win"
+    },
+    {
+     "type": "a"
+    },
+    {
+     "capture": 500,
+     "mark": "after-win-key"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[data-testid=poople-result]"
+    },
+    {
+     "capture": 800,
+     "mark": "win-after-reload"
+    }
+   ]
+  }
+ }
+}
