@@ -1,0 +1,105 @@
+{
+  "name": "krillion",
+  "about": "Krillion daily prompt 1 (2026-12-04: a country with L): begin, 3 s preview, an answer that misses the rule, a valid answer, then the next prompt. The original's answer check (krillion.io/api/submit) is allowed, as the probe routine already uses it.",
+  "step": 100,
+  "viewport": "phone",
+  "sides": {
+    "original": {
+      "url": "https://krillion.io",
+      "steps": [
+        {
+          "click": "text=BEGIN DESCENT",
+          "force": true
+        },
+        {
+          "wait": 4500
+        },
+        {
+          "click": "text=BEGIN DESCENT"
+        },
+        {
+          "capture": 3500,
+          "mark": "preview"
+        },
+        {
+          "fill": [
+            "input",
+            "France"
+          ]
+        },
+        {
+          "press": "Enter"
+        },
+        {
+          "capture": 3000,
+          "mark": "wrong"
+        },
+        {
+          "fill": [
+            "input",
+            "Poland"
+          ]
+        },
+        {
+          "press": "Enter"
+        },
+        {
+          "capture": 5000,
+          "mark": "correct"
+        },
+        {
+          "dump": true
+        }
+      ],
+      "allowPost": [
+        "krillion.io/api/submit"
+      ]
+    },
+    "ours": {
+      "url": "{base}/games/krillion",
+      "strict": true,
+      "ready": "[aria-label='Begin dive']",
+      "allowPost": [
+        "/api/krillion/judge"
+      ],
+      "steps": [
+        {
+          "click": "[aria-label='Begin dive']"
+        },
+        {
+          "capture": 3500,
+          "mark": "preview"
+        },
+        {
+          "fill": [
+            "input[aria-label='Your answer']",
+            "France"
+          ]
+        },
+        {
+          "press": "Enter"
+        },
+        {
+          "capture": 3000,
+          "mark": "wrong"
+        },
+        {
+          "fill": [
+            "input[aria-label='Your answer']",
+            "Poland"
+          ]
+        },
+        {
+          "press": "Enter"
+        },
+        {
+          "capture": 5000,
+          "mark": "correct"
+        },
+        {
+          "dump": true
+        }
+      ]
+    }
+  }
+}

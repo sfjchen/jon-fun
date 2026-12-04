@@ -1479,6 +1479,8 @@ function Round({
     const next = playOrbs(puzzle, progress, move)
     if (!next) return
     setFeedback(next.message)
+    // Each move replaces the tip on screen, as on dailyorbs.com, so a new tip never waits behind an old one.
+    setHints([])
     if (next.run !== progress) {
       queueHints(progress, next.run)
       save(next.run)
@@ -1488,7 +1490,14 @@ function Round({
   const play = { run: progress, over, check, flagged: flags, onFlag: setFlagging }
 
   return (
-    <section className={'space-y-3 theme-' + color} data-puzzle-id={puzzle.id}>
+    <section
+      className={'space-y-3 theme-' + color}
+      data-puzzle-id={puzzle.id}
+      // Closes the tip on the player's next press anywhere in the round, as the original does, but not on the tip itself.
+      onPointerDownCapture={(e) => {
+        if (hints.length && !(e.target as Element).closest('[aria-label="Puzzle hint"]')) setHints([])
+      }}
+    >
       <div className="tile-header-status">
         <div className="tile-header-bar">
           <Link

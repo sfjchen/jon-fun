@@ -111,6 +111,13 @@ Each game's current keys are the `GAME_KEYS` rows, the 1 place they are written 
 - States every game shows - loading, source unavailable with Try again, future preview (unranked), already played on another device, finished.
 - Words - plain, sentence case, numerals, status in a `role="status"` line, every icon button has an `aria-label`.
 
+## Animation checks
+
+- `npm run anim -- scripts/anim-scenarios/<game>.json [--side ours] [--no-video]` with `npm run dev` on :3000. It runs each side on Playwright's fake clock and seeks every CSS animation to it, so a 150 ms pop-up shows in several frames and the original and ours line up to the millisecond.
+- Output in `.publisher-editions/anim/<game>/<time>/` - `report.md` (each animation's name, duration, delay and easing, DOM adds and removes with their text, class changes, errors, endless or 3 s+ animations, failed expectations), `timeline-<side>.json`, frames, a slowed side-by-side `<mark>.mp4` and a `<mark>-sheet.png`. The report is text, so Codex and Antigravity can compare without vision.
+- A scenario lists each side's URL and steps (click, fill, press, wait, capture with a mark, waitFor, expect, reload, dump). Non-GET requests are blocked unless a side names an answer check in `allowPost`, so no board ever gets a row. Exits 1 when an expectation fails or our page throws.
+- Use it for every change to an animation, pop-up or timed phase, and in parity work: the 2 sides' reports should match in order and timing.
+
 ## Scores and stats
 
 - 1 number per day per player, with `max`, `unit` and `lowerIsBetter` set in `GAMES`. Every game counts the same toward wins, streaks and drawer progress.
