@@ -1870,13 +1870,27 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
       try {
         localStorage.setItem(storageKey(slot), JSON.stringify(next[slot]))
       } catch {}
+    if (!send) return
     const score = ORB_COLORS.reduce((sum, slot) => sum + orbsOrbCount(playable[slot], next[slot]), 0)
-    if (send && total < ORBS_WIN && score >= ORBS_WIN) setCelebrating(true)
-    if (!send || day < PUBLISHER_ORBS_RANKED_FROM || !orbsDayCounts(playable, next)) return
-    const moves = Object.fromEntries(ORB_COLORS.map((slot) => [slot, next[slot].moves])) as Partial<OrbsMoves>
+    if (total < ORBS_WIN && score >= ORBS_WIN) setCelebrating(true)
+    sendDay(next)
+  }
+
+  // Sends the day's attempts for the server to replay, once the day counts.
+  function sendDay(runs: Record<OrbColor, Progress>) {
+    if (day < PUBLISHER_ORBS_RANKED_FROM || !orbsDayCounts(playable, runs)) return
+    const score = ORB_COLORS.reduce((sum, slot) => sum + orbsOrbCount(playable[slot], runs[slot]), 0)
+    const moves = Object.fromEntries(ORB_COLORS.map((slot) => [slot, runs[slot].moves])) as Partial<OrbsMoves>
     if (!ORB_COLORS.every((slot) => moves[slot])) return
     logResult('orbs', score, score, day, { moves, solved: score === GAMES.orbs.max, sourceDate: day })
   }
+
+  // A day that already counts sends its result on opening, so a win reached before wins counted at 6 orbs, or a send
+  // that never left the device, reaches the board. The server keeps the first result or a higher one.
+  useEffect(() => {
+    sendDay(progress)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [day])
 
   // Rounds another device played arrive through the state mirror and replace this page's copy.
   useEffect(() => {
