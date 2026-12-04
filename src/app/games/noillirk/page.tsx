@@ -1,22 +1,19 @@
+/** Embeds the selected Classic Daily from Crowdict and links to personal score logging. */
+
 import Link from 'next/link'
 import { siteDay, validDay } from '@/lib/daily'
+import { NOILLIRK_FIRST_DAY, noillirkEditionNumber } from '@/lib/noillirk'
 
 export const metadata = { title: 'Noillirk' }
 
-const firstDay = '2026-10-15'
 const publisher = 'https://crowdict.com'
-const dayMs = 86400000
 
-/** Crowdict numbers its consecutive daily editions from October 15, 2026. */
-function editionNumber(day: string) {
-  return 1 + (Date.parse(day) - Date.parse(firstDay)) / dayMs
-}
-
+/** Renders today's Crowdict iframe or the archive iframe for a selected date. */
 export default async function Page({ searchParams }: { searchParams: Promise<{ d?: string | string[] }> }) {
   const { d } = await searchParams
   const today = siteDay()
-  const day = validDay(d) && d >= firstDay && d <= today ? d : undefined
-  const source = day ? publisher + '/archive/' + editionNumber(day) : publisher
+  const day = validDay(d) && d >= NOILLIRK_FIRST_DAY && d <= today ? d : undefined
+  const source = day ? publisher + '/archive/' + noillirkEditionNumber(day) : publisher
   const invalid = d !== undefined && day === undefined
 
   return (
@@ -39,7 +36,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
           type="date"
           required
           defaultValue={day ?? today}
-          min={firstDay}
+          min={NOILLIRK_FIRST_DAY}
           max={today}
           className="rounded border border-[var(--ink-border)] bg-[var(--ink-paper)] p-2"
         />
@@ -59,10 +56,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
             </a>
             .
           </p>
+          <p className="text-sm text-[var(--ink-muted)]">
+            After Classic Crowd, choose Share &amp; challenge → Copy text, then{' '}
+            <Link className="underline" href="/games/daily-collection#noillirk">
+              log your result
+            </Link>
+            .
+          </p>
           <iframe
             title={day ? 'Crowdict puzzle for ' + day : 'Crowdict daily puzzle'}
             src={source}
             sandbox="allow-same-origin allow-scripts allow-forms"
+            allow="clipboard-write"
             className="min-h-[42rem] w-full rounded-xl border border-[var(--ink-border)] bg-white"
           />
         </>

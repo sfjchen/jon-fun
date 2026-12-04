@@ -2,6 +2,7 @@
 
 import type { CrowdictEdition, CrowdictPrompt } from './publisher-editions/formats'
 
+export const NOILLIRK_FIRST_DAY = '2026-10-15'
 export const NOILLIRK_ROUNDS = 10
 export const NOILLIRK_ROUND_MS = 30_000
 export const NOILLIRK_MAX_ANSWER_LENGTH = 40
@@ -29,6 +30,11 @@ export const NOILLIRK_BANDS: readonly NoillirkBandMeta[] = [
 ]
 
 export const NOILLIRK_MISS_CIRCLE = '⚫'
+
+/** Returns the Classic Daily edition number for a valid calendar date. */
+export function noillirkEditionNumber(day: string): number {
+  return 1 + (Date.parse(day) - Date.parse(NOILLIRK_FIRST_DAY)) / 86_400_000
+}
 
 export interface NoillirkBoardEntry {
   aid?: number
@@ -139,6 +145,32 @@ export function matchNoillirkAnswer(prompt: CrowdictPrompt, rawGuess: string): N
 /** Computes the normalized crowd people count for one round's points (`floor(points / 25)`). */
 export function noillirkPeople(points: number): number {
   return Math.floor(Math.max(0, points) / 25)
+}
+
+/** Totals the scoring dots in a Classic Crowd share. The text can be edited, so the score is unverified. */
+export function noillirkSharedScore(share: string, day: string): number | null {
+  const [header = '', second = '', third = ''] = share
+    .trim()
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+  const match = /^(?:Crowdict|Noillirk) #([\d,]+) · (?:🧍(\d{1,3})\/100|[\d,.]+\s?(?:km|m))$/u.exec(header)
+  const edition = noillirkEditionNumber(day)
+  if (!match || edition < 1 || match[1] !== edition.toLocaleString('en-US')) return null
+
+  // Tabletop puts the dots after the header. Sky Climb includes a zone line first.
+  const dots = [...(match[2] === undefined ? third : second).replace(/\uFE0F/g, '')]
+  if (dots.length !== NOILLIRK_ROUNDS) return null
+  let score = 0
+  let people = 0
+  for (const [index, dot] of dots.entries()) {
+    if (dot === NOILLIRK_MISS_CIRCLE) continue
+    const band = NOILLIRK_BANDS.find((band) => band.circle === dot)
+    if (!band) return null
+    const points = band.points * NOILLIRK_WEIGHTS[index]!
+    score += points
+    people += noillirkPeople(points)
+  }
+  return match[2] === undefined || Number(match[2]) === people ? score : null
 }
 
 /** Replays ten raw prompt answers against a dated Crowdict sheet and returns the scored result. */

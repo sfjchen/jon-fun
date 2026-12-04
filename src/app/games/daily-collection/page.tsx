@@ -8,8 +8,10 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { DailyHeader } from '@/components/daily/DailyDrawer'
-import { siteDay } from '@/lib/daily'
+import { siteDay, validDay } from '@/lib/daily'
+import { NOILLIRK_FIRST_DAY, NOILLIRK_MAX_POINTS, noillirkSharedScore } from '@/lib/noillirk'
 import { FRAMED_IDS, playUrl } from '@/lib/publisher-play'
+import { STATE_PULLED } from '@/lib/stateSync'
 
 import { COLLECTION_PLAYERS, TOP_LEVEL_PLAY } from '@/lib/publisher-collection'
 
@@ -49,7 +51,7 @@ const groups = [
 ] as const
 
 const prefix = 'daily-collection:v1:'
-type Saved = { title: string; day: string; result: string }
+type Saved = { title: string; day: string; result: string; score?: number }
 
 /**
  * Renders the game list, the result form of the game being logged, and the saved history with its export.
@@ -60,6 +62,10 @@ export default function Page() {
   const [day, setDay] = useState('')
   const [result, setResult] = useState('')
   const [notice, setNotice] = useState('')
+  const today = siteDay()
+  const noillirkDone = records.find((r) => r.title === 'Noillirk' && r.day === today && r.score !== undefined)
+
+  /** Reads personal results and scores any Classic Crowd shares that match their saved date. */
   function read() {
     const rows: Saved[] = []
     for (const key of Object.keys(localStorage)) {
@@ -71,8 +77,10 @@ export default function Page() {
           typeof row.result === 'string' &&
           typeof row.day === 'string' &&
           titles.some(([t]) => t === row.title)
-        )
-          rows.push(row)
+        ) {
+          const score = row.title === 'Noillirk' && validDay(row.day) ? noillirkSharedScore(row.result, row.day) : null
+          rows.push({ title: row.title, day: row.day, result: row.result, ...(score !== null && { score }) })
+        }
       } catch {
         continue
       }
@@ -83,10 +91,12 @@ export default function Page() {
     const initialRead = window.setTimeout(read, 0)
     window.addEventListener('storage', read)
     window.addEventListener('focus', read)
+    window.addEventListener(STATE_PULLED, read)
     return () => {
       window.clearTimeout(initialRead)
       window.removeEventListener('storage', read)
       window.removeEventListener('focus', read)
+      window.removeEventListener(STATE_PULLED, read)
     }
   }, [])
   return (
@@ -103,7 +113,12 @@ export default function Page() {
             {list.map(([title, url]) => (
               <section
                 key={title}
-                className={`flex flex-col justify-center rounded-xl border px-3 py-1.5 ${editing === title ? 'col-span-2' : ''}`}
+                id={title === 'Noillirk' ? 'noillirk' : undefined}
+                className={
+                  'flex flex-col justify-center rounded-xl border px-3 py-1.5' +
+                  (editing === title ? ' col-span-2' : '') +
+                  (title === 'Noillirk' && noillirkDone ? ' bg-green-500/15' : '')
+                }
               >
                 {url.startsWith('/') ? (
                   <Link className="block py-1.5 font-semibold hover:underline" href={url}>
@@ -114,6 +129,11 @@ export default function Page() {
                     {title} ↗
                   </a>
                 )}
+                {title === 'Noillirk' && noillirkDone && (
+                  <p className="pb-1.5 text-sm">
+                    Done · {noillirkDone.score}/{NOILLIRK_MAX_POINTS} · Unverified
+                  </p>
+                )}
                 {(title === 'Noillirk' ||
                   FRAMED_IDS.some((id) => playUrl(id) === url) ||
                   COLLECTION_PLAYERS.some((game) => game.title === title)) && (
@@ -121,8 +141,8 @@ export default function Page() {
                     className="self-start pb-1.5 text-sm text-[var(--ink-muted)] underline"
                     onClick={() => {
                       setEditing(title)
-                      setDay(siteDay())
-                      setResult(records.find((r) => r.title === title && r.day === siteDay())?.result ?? '')
+                      setDay(today)
+                      setResult(records.find((r) => r.title === title && r.day === today)?.result ?? '')
                       setNotice('')
                     }}
                   >
@@ -134,15 +154,22 @@ export default function Page() {
                     className="w-full space-y-2"
                     onSubmit={(e) => {
                       e.preventDefault()
-                      if (!result.trim()) return
+                      const share = result.trim()
+                      if (!share) return
+                      if (
+                        title === 'Noillirk' &&
+                        (!validDay(day) || day > siteDay() || noillirkSharedScore(share, day) === null)
+                      ) {
+                        setNotice('Paste the Classic Crowd share text for the selected edition.')
+                        return
+                      }
                       try {
-                        localStorage.setItem(
-                          prefix + title + ':' + day,
-                          JSON.stringify({ title, day, result: result.trim() }),
-                        )
+                        localStorage.setItem(prefix + title + ':' + day, JSON.stringify({ title, day, result: share }))
                         read()
                         setEditing('')
-                        setNotice('Result saved.')
+                        setNotice(
+                          title === 'Noillirk' ? 'Unverified score saved to personal history.' : 'Result saved.',
+                        )
                       } catch {
                         setNotice('Could not save this result on this device.')
                       }
@@ -153,7 +180,8 @@ export default function Page() {
                       <input
                         required
                         type="date"
-                        max={siteDay()}
+                        min={title === 'Noillirk' ? NOILLIRK_FIRST_DAY : undefined}
+                        max={today}
                         value={day}
                         onChange={(e) => {
                           setDay(e.target.value)
@@ -161,6 +189,11 @@ export default function Page() {
                         }}
                       />
                     </label>
+                    {title === 'Noillirk' && (
+                      <p className="text-sm text-[var(--ink-muted)]">
+                        Paste the text from Crowdict’s Share &amp; challenge → Copy text. Scores are unverified.
+                      </p>
+                    )}
                     <textarea
                       className="w-full rounded border p-2"
                       aria-label="Shared result"
@@ -201,6 +234,7 @@ export default function Page() {
         <details key={r.title + r.day}>
           <summary>
             {r.day} · {r.title}
+            {r.score !== undefined && ` · ${r.score}/${NOILLIRK_MAX_POINTS} · Unverified`}
           </summary>
           <p className="whitespace-pre-wrap">{r.result}</p>
         </details>

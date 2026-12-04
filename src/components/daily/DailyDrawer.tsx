@@ -16,6 +16,7 @@ import { usePathname } from 'next/navigation'
 import DayPicker from '@/components/daily/DayPicker'
 import { titleTransition } from '@/components/daily/DayNav'
 import PlayerName from '@/components/PlayerName'
+import { noillirkSharedScore } from '@/lib/noillirk'
 import ScoreTable, { Mark, playState, shownScore, type PlayState } from '@/components/daily/ScoreTable'
 import { disableNudges, enableNudges, nudge, useNudgeState, usePushStatus } from '@/lib/push'
 import { FIRST_DAY, firstDay, isNytGame, shiftDay, siteDay } from '@/lib/daily'
@@ -294,12 +295,20 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
   }
   const grid = 'grid grid-cols-2 gap-1.5 sm:gap-2 [&>li:last-child:nth-child(odd)]:col-span-2'
   /** Renders a game's tile for the picked day: its link, and the player's mark, score or words found. */
-  /** Reports whether an unscored shelf link was opened on the picked day in this browser. */
-  const opened = (id: string) => {
+  /**
+   * Returns an unscored shelf link's mark for the picked day: done once its share text is logged with a valid score
+   * (Noillirk's Classic Crowd share, saved from the collection page), started once it was opened in this browser.
+   */
+  const linkState = (id: string): PlayState => {
     try {
-      return localStorage.getItem(LINK_OPENED + id) === sel
+      const row = JSON.parse(localStorage.getItem('daily-collection:v1:Noillirk:' + sel) ?? 'null') as {
+        result?: unknown
+      } | null
+      if (id === 'noillirk' && typeof row?.result === 'string' && noillirkSharedScore(row.result, sel) !== null)
+        return 'done'
+      return localStorage.getItem(LINK_OPENED + id) === sel ? 'started' : 'none'
     } catch {
-      return false
+      return 'none'
     }
   }
   const tile = (g: GameId) => {
@@ -535,16 +544,16 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                   <Link
                     href={l.url + q}
                     onClick={() => {
-                      // An unscored game has no result to read, so opening it on the day is what fills its circle.
+                      // Opening an unscored game marks it started. Its logged share text marks it done.
                       try {
                         localStorage.setItem(LINK_OPENED + l.id, sel)
                       } catch {}
                       close()
                     }}
-                    title="Played here, with no score on the boards yet"
+                    title="Played on the publisher's page. Log its share text to mark it done."
                     className={
                       'flex min-w-0 items-center gap-1.5 rounded-xl border p-2 sm:gap-2.5 ' +
-                      (opened(l.id)
+                      (linkState(l.id) === 'done'
                         ? 'border-transparent bg-[var(--ink-paper)] hover:brightness-95'
                         : 'border-[var(--ink-border)] hover:bg-[var(--ink-paper)]')
                     }
@@ -557,7 +566,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                       className="h-6 w-6 shrink-0 sm:h-8 sm:w-8"
                     />
                     <span className="min-w-0 flex-1 truncate text-[13px] font-semibold sm:text-[15px]">{l.title}</span>
-                    <Mark state={opened(l.id) ? 'done' : 'none'} />
+                    <Mark state={linkState(l.id)} />
                   </Link>
                 </li>
               ))}
