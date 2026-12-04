@@ -10,6 +10,7 @@
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
+import { siteDay } from '@/lib/daily'
 import './daily-roll.css'
 import {
   compileDailyRollCategory,
@@ -25,6 +26,7 @@ import {
   dailyRollRunKey,
   dailyRollShareText,
   dailyRollSnowball,
+  dailyRollStartsAt,
   dailyRollWithRun,
   isDailyRollRare,
   matchDailyRollGuess,
@@ -255,10 +257,13 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
   const [shakeCount, setShakeCount] = useState(0)
   const [toastText, setToastText] = useState<{ id: number; text: string } | null>(null)
   const [helpOpen, setHelpOpen] = useState(false)
+  const [giveUpUntil, setGiveUpUntil] = useState(0)
   const [autoAccept, setAutoAccept] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   const live = computeLiveState(puzzle, run, now)
+  const countdown = run.startedAt === null ? 0 : Math.max(0, Math.ceil((run.startedAt - now) / 1000))
+  const confirmingGiveUp = helpOpen && giveUpUntil > now
   const poolSize = puzzle.category.numeric ? null : (puzzle.category.answers?.length ?? 0)
   const multColor = MULT_COLORS[Math.min(MULT_COLORS.length - 1, Math.max(0, live.mult - 1))]
   const levelWord = LEVEL_WORDS[live.mult] ?? ''
@@ -319,7 +324,8 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
   function startRoll() {
     if (run.startedAt !== null || run.over) return
     const t = nowMs()
-    const next: DailyRollRun = { moves: [], startedAt: t, lastMoveAt: t, over: false }
+    const startsAt = dailyRollStartsAt(t, puzzle.date === siteDay(new Date(t)))
+    const next: DailyRollRun = { moves: [], startedAt: startsAt, lastMoveAt: startsAt, over: false }
     setNow(t)
     setRun(next)
     setNotice('')
@@ -333,6 +339,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
     if (run.startedAt === null || run.over || run.lastMoveAt === null || !trimmed) return
 
     const t = nowMs()
+    if (t < run.startedAt) return
     const dtS = Math.max(0, (t - run.lastMoveAt) / 1000)
     if (live.replay.remainingTimeS - dtS <= 0) {
       const expired: DailyRollRun = { ...run, over: true }
@@ -346,9 +353,10 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
     const foundSet = new Set(
       live.replay.foundNames.map((name) => compiled.names.indexOf(name)).filter((idx) => idx >= 0),
     )
-    const idx = matchDailyRollGuess(compiled, trimmed, foundSet)
+    const idx = matchDailyRollGuess(compiled, trimmed, foundSet, !showMiss)
     if (idx < 0) {
       if (!showMiss) return
+      setDraft('')
       setNotice('Not on the list — try another.')
       setShakeCount((c) => c + 1)
       inputRef.current?.select()
@@ -356,6 +364,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
     }
     if (foundSet.has(idx) || (puzzle.category.numeric && foundNamesSet.has(compiled.names[idx]!))) {
       if (!showMiss) return
+      setDraft('')
       setNotice(`Already named ${compiled.names[idx]}.`)
       setShakeCount((c) => c + 1)
       inputRef.current?.select()
@@ -407,6 +416,17 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
   function submitGuess(event: React.FormEvent) {
     event.preventDefault()
     acceptGuess(draft.trim(), true)
+  }
+
+  /** Ends a run with its earned score if the player confirms within four seconds. */
+  function giveUp() {
+    if (run.startedAt === null || run.over || nowMs() >= giveUpUntil) return
+    const next = { ...run, over: true }
+    setGiveUpUntil(0)
+    setHelpOpen(false)
+    setRun(next)
+    setNotice('Gave up.')
+    persistRun(key, next, dailyDay, puzzle, live.replay)
   }
 
   const card = 'rounded-2xl border border-[#1F3954] bg-[#112236] text-[#E7F0F7] p-4 sm:p-5'
@@ -670,13 +690,15 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
+            readOnly={countdown > 0}
             className="min-h-11 flex-1 rounded-2xl border-2 border-[#67c3f3] bg-[var(--ink-bg)] px-3.5 text-sm sm:text-base"
           />
           <button
             type="submit"
+            disabled={countdown > 0}
             className="min-h-11 shrink-0 rounded-full bg-[#4c88d8] px-5 text-sm font-bold text-white shadow-[0_3px_0_#2b5ea3] transition-colors hover:bg-[#5c96e4] active:translate-y-0.5"
           >
-            Go
+            {countdown || 'Go'}
           </button>
         </form>
       )}
@@ -811,6 +833,23 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
                 <b>Whiteout</b> — naming every answer on the list awards +10 points per remaining second.
               </li>
             </ul>
+            {run.startedAt !== null && !run.over && (
+              <div>
+                <button
+                  type="button"
+                  className={button}
+                  disabled={confirmingGiveUp}
+                  onClick={() => setGiveUpUntil(nowMs() + 4000)}
+                >
+                  Give up
+                </button>
+                {confirmingGiveUp && (
+                  <button type="button" className={button} onClick={giveUp}>
+                    Confirm give up
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}

@@ -9,6 +9,7 @@ import countryAliases from '../../data/travle/country-aliases.json'
 import type { TravleEdition } from './publisher-editions/formats'
 
 export const TRAVLE_RUN_PREFIX = 'travle:v1'
+export const TRAVLE_MAX_SCORE = 9
 
 export type TravleMark = 'perfect' | 'near' | 'good' | 'poor'
 export type TravleAttempt = { code: string; name: string; mark: TravleMark }
@@ -200,7 +201,7 @@ function joinCost(g: Graph, start: string, target: string, free: ReadonlySet<str
  * Replays partial or finished Travle country-code guesses against a dated route. Returns attempts with the
  * publisher's marks (perfect: shortens the route and joins the start, near: shortens it, good: keeps it within 1,
  * poor: otherwise), solved state, extra guesses over the shortest route, the countries still missing, whether every
- * guess joined the start, and the score (`max(1, 6 - extra)` on a win, `0` on a loss), or an error message.
+ * guess joined the start, and the score (`TRAVLE_MAX_SCORE - extra` on a win, `0` on a loss), or an error message.
  */
 export function travleProgress(
   puzzle: TravleRoute,
@@ -238,11 +239,11 @@ export function travleProgress(
     }
   }
   const extra = Math.max(0, guesses.length - minGuesses)
-  return { score: solved ? Math.max(1, 6 - extra) : 0, solved, extra, remaining, perfect, attempts }
+  return { score: solved ? TRAVLE_MAX_SCORE - extra : 0, solved, extra, remaining, perfect, attempts }
 }
 
 /**
- * Replays ordered Travle country-code guesses against a dated route. Scores `max(1, 6 - extra)` on a win and `0` on
+ * Replays ordered Travle country-code guesses against a dated route. Scores `TRAVLE_MAX_SCORE - extra` on a win and `0` on
  * a loss at the guess limit, or returns an error message when the run is invalid or unfinished.
  */
 export function replayTravle(

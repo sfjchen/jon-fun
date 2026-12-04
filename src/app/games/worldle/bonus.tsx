@@ -17,13 +17,15 @@ import {
   WORLDLE_GDP_NUMBER_MAX_GUESSES,
   WORLDLE_LANDMARK_MAX_GUESSES,
   WORLDLE_LANGUAGE_SPOKEN_MAX_GUESSES,
-  normalizeWorldleCityName,
   replayWorldleBonus,
+  resolveWorldleCountry,
   worldleAngularDiff,
   worldleCapitalPinpointMaxGuesses,
+  worldleCityIndex,
   worldleCountry,
   worldleNeighboursMaxGuesses,
   worldleOrientationDistanceToleranceKm,
+  worldleOrientationMaxDistanceKm,
   type WorldleBonusMoves,
 } from '@/lib/worldle'
 
@@ -154,14 +156,17 @@ function NeighboursRound({
   function submit(e: FormEvent) {
     e.preventDefault()
     if (done) return
-    const exact = WORLDLE_COUNTRIES.find((c) => c.code !== targetCode && c.name.toLowerCase() === needle)
-    const chosen = exact ?? suggestions[0]
+    const chosen = resolveWorldleCountry(draft)
     if (!chosen) {
       setError('No matching territory found.')
       return
     }
     if (guessedSet.has(chosen.code)) {
       setError(`${chosen.name} was already guessed.`)
+      return
+    }
+    if (chosen.code === targetCode) {
+      setError('Guess a neighbouring territory.')
       return
     }
     pick(chosen.code)
@@ -200,7 +205,7 @@ function NeighboursRound({
                 <button
                   key={c.code}
                   type="button"
-                  onClick={() => pick(c.code)}
+                  onClick={() => setDraft(c.name)}
                   className="rounded-md border border-[var(--ink-border)] bg-[var(--ink-bg)] px-2.5 py-1 text-xs hover:border-[var(--game-color)]"
                 >
                   {c.name}
@@ -258,8 +263,8 @@ function CapitalRound({
 }) {
   const [draft, setDraft] = useState('')
   const names = moves.names ?? []
-  const accepted = new Set(capital.capitals.flatMap((c) => c.acceptedNames.map(normalizeWorldleCityName)))
-  const nameSolved = names.some((n) => accepted.has(normalizeWorldleCityName(n)))
+  const accepted = new Set(capital.capitals.map((c) => c.index))
+  const nameSolved = names.some((n) => accepted.has(worldleCityIndex(n) ?? -1))
   const nameDone = nameSolved || names.length >= WORLDLE_CAPITAL_NAME_MAX_GUESSES
 
   const pinpoint = capital.pinpoint
@@ -274,7 +279,8 @@ function CapitalRound({
 
   function submitName(e: FormEvent) {
     e.preventDefault()
-    if (nameDone || !draft.trim()) return
+    const index = worldleCityIndex(draft)
+    if (nameDone || index === undefined || names.some((name) => worldleCityIndex(name) === index)) return
     onChange({ ...moves, names: [...names, draft.trim()] })
     setDraft('')
   }
@@ -306,7 +312,7 @@ function CapitalRound({
         {names.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {names.map((n, i) => {
-              const hit = accepted.has(normalizeWorldleCityName(n))
+              const hit = accepted.has(worldleCityIndex(n) ?? -1)
               return (
                 <span
                   key={i}
@@ -341,7 +347,7 @@ function CapitalRound({
                 <button
                   key={id}
                   type="button"
-                  disabled={pinDone || picked}
+                  disabled={!nameDone || pinDone || picked}
                   onClick={() => onChange({ ...moves, pins: [...pins, id] })}
                   className={`min-h-10 rounded-lg border px-3 py-1.5 text-xs font-medium ${
                     picked
@@ -382,6 +388,7 @@ function OrientationRound({
   const dirOk = dirSubmitted && worldleAngularDiff(moves.directionAngle!, orientation.targetBearingDeg) <= 36
   const distSubmitted = moves.distanceKm !== undefined
   const tol = worldleOrientationDistanceToleranceKm(orientation.targetDistanceKm)
+  const maxKm = worldleOrientationMaxDistanceKm(orientation.targetDistanceKm)
   const distOk = distSubmitted && Math.abs(moves.distanceKm! - orientation.targetDistanceKm) <= tol
 
   function submitAngle(e: FormEvent) {
@@ -395,9 +402,9 @@ function OrientationRound({
 
   function submitDistance(e: FormEvent) {
     e.preventDefault()
-    if (distSubmitted) return
+    if (!dirSubmitted || distSubmitted || !kmDraft.trim()) return
     const val = Number(kmDraft)
-    if (!Number.isFinite(val) || val < 0) return
+    if (!Number.isFinite(val) || val < 0 || val > maxKm) return
     onChange({ ...moves, distanceKm: Math.round(val) })
   }
 
@@ -446,7 +453,8 @@ function OrientationRound({
           <input
             type="number"
             min={0}
-            disabled={distSubmitted}
+            max={maxKm}
+            disabled={!dirSubmitted || distSubmitted}
             value={kmDraft}
             onChange={(e) => setKmDraft(e.target.value)}
             placeholder="Distance in km…"
@@ -456,6 +464,7 @@ function OrientationRound({
           {!distSubmitted && (
             <button
               type="submit"
+              disabled={!dirSubmitted}
               className="min-h-10 shrink-0 rounded-lg bg-[var(--game-color)] px-4 text-sm font-semibold text-white"
             >
               Lock
@@ -551,6 +560,7 @@ function TriviaRound({
       {keys.map((key) => {
         const q = trivia[key]!
         const picked = moves[key]
+        const locked = keys.slice(0, keys.indexOf(key)).some((previous) => moves[previous] === undefined)
         const prompt = q.question ?? `Which statement is ${q.mode === 'false' ? 'FALSE' : 'TRUE'} about ${countryName}?`
         return (
           <div key={key} className="space-y-2 border-t border-[var(--ink-border)] pt-3 first:border-t-0 first:pt-0">
@@ -564,7 +574,7 @@ function TriviaRound({
                   <button
                     key={choice}
                     type="button"
-                    disabled={picked !== undefined}
+                    disabled={locked || picked !== undefined}
                     onClick={() => onChange({ ...moves, [key]: choice })}
                     className={`min-h-10 rounded-lg border px-3 py-2 text-left text-xs font-medium ${
                       picked !== undefined
@@ -657,7 +667,7 @@ function LandmarkRound({
               <button
                 key={c.landmarkCode}
                 type="button"
-                disabled={nameDone || picked}
+                disabled={!imgDone || nameDone || picked}
                 onClick={() => onChange({ ...moves, names: [...nameGuesses, c.name] })}
                 className={`min-h-10 rounded-lg border px-3 py-2 text-left text-xs font-medium ${
                   picked
@@ -870,7 +880,7 @@ function GdpRound({
                 <button
                   key={c.code}
                   type="button"
-                  disabled={locked}
+                  disabled={!bracketDone || locked}
                   onClick={() => onChange({ ...moves, comparisonCode: c.code })}
                   className={`min-h-10 rounded-lg border px-3 py-2 text-left text-xs font-medium ${
                     locked
@@ -957,7 +967,7 @@ function PopulationCurrencyRound({
                 <button
                   key={c}
                   type="button"
-                  disabled={locked}
+                  disabled={locked || (data.population !== undefined && moves.populationBracket === undefined)}
                   onClick={() => onChange({ ...moves, currencyName: c })}
                   className={`min-h-10 rounded-lg border px-3 py-2 text-xs font-medium ${
                     locked

@@ -10,9 +10,11 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import type { PerceptlePuzzle } from '@/lib/daily/perceptle'
 import {
+  PERCEPTLE_COUNT_MAX_LENGTH,
   PERCEPTLE_EVENTS,
   PERCEPTLE_META,
   perceptleGrade,
+  perceptleCountGuess,
   perceptleRunKey,
   perceptleShareText,
   replayPerceptle,
@@ -271,18 +273,15 @@ function EventStage({
 
     if (eventId === 'count') {
       ;(async () => {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        if (!reduced) {
-          for (const label of ['3', '2', '1']) {
-            if (cancelled) return
-            clearStage()
-            g.fillStyle = '#E6EDF3'
-            g.font = '600 96px ui-monospace, monospace'
-            g.textAlign = 'center'
-            g.textBaseline = 'middle'
-            g.fillText(label, STAGE_W / 2, STAGE_H / 2)
-            await new Promise((r) => setTimeout(r, 550))
-          }
+        for (const label of ['3', '2', '1']) {
+          if (cancelled) return
+          clearStage()
+          g.fillStyle = '#E6EDF3'
+          g.font = '600 96px ui-monospace, monospace'
+          g.textAlign = 'center'
+          g.textBaseline = 'middle'
+          g.fillText(label, STAGE_W / 2, STAGE_H / 2)
+          await new Promise((r) => setTimeout(r, 650))
         }
         const t0 = performance.now()
         while (!cancelled) {
@@ -486,6 +485,7 @@ function EventStage({
 
       const pointerDeg = (p: { x: number; y: number }) => normDeg(Math.atan2(-(p.y - cy), p.x - cx) / DEG)
       const onDown = (e: PointerEvent) => {
+        if (dragging) return
         const pt = toLogical(canvas, e)
         const displayAngle = friday ? angle : normDeg(angle)
         const hx = cx + Math.cos(displayAngle * DEG) * radius
@@ -517,10 +517,12 @@ function EventStage({
       canvas.addEventListener('pointerdown', onDown)
       canvas.addEventListener('pointermove', onMove)
       canvas.addEventListener('pointerup', onUp)
+      canvas.addEventListener('pointercancel', onUp)
       cleanups.push(() => {
         canvas.removeEventListener('pointerdown', onDown)
         canvas.removeEventListener('pointermove', onMove)
         canvas.removeEventListener('pointerup', onUp)
+        canvas.removeEventListener('pointercancel', onUp)
       })
       draw(false)
     } else if (eventId === 'tempo') {
@@ -529,7 +531,7 @@ function EventStage({
       const friday = variant === 'friday'
       const offsetBeats = friday ? 0.5 : 1
       const T = tempoStim.T
-      const startMs = performance.now() + 800
+      const startMs = performance.now() + 900
       const beatTimes: number[] = []
       const guidedTaps: number[] = []
       const silentTaps: number[] = []
@@ -647,7 +649,7 @@ function EventStage({
       const hi = variant === 'friday' ? 760 : splitStim.x2
       const span = splitStim.x2 - splitStim.x1
       let markX: number | null = null
-      let dragging = false
+      let dragPointer: number | null = null
 
       const draw = (showTruth: boolean) => {
         clearStage()
@@ -690,35 +692,42 @@ function EventStage({
       }
 
       const onDown = (e: PointerEvent) => {
-        dragging = true
+        if (dragPointer !== null) return
+        dragPointer = e.pointerId
         canvas.setPointerCapture(e.pointerId)
         markX = clamp(toLogical(canvas, e).x, lo, hi)
         draw(false)
       }
       const onMove = (e: PointerEvent) => {
-        if (!dragging) return
+        if (dragPointer !== null && e.pointerId !== dragPointer) return
         markX = clamp(toLogical(canvas, e).x, lo, hi)
         draw(false)
       }
       const onUp = (e: PointerEvent) => {
-        if (!dragging) return
-        dragging = false
+        if (dragPointer !== e.pointerId) return
+        dragPointer = null
         const finalX = clamp(toLogical(canvas, e).x, lo, hi)
         markX = finalX
         canvas.removeEventListener('pointerdown', onDown)
         canvas.removeEventListener('pointermove', onMove)
         canvas.removeEventListener('pointerup', onUp)
+        canvas.removeEventListener('pointercancel', onCancel)
         const err = splitError(finalX, splitStim.targetX, span)
         draw(true)
         finish(err, `${(err * 100).toFixed(1)}% off the mark`)
       }
+      const onCancel = (e: PointerEvent) => {
+        if (dragPointer === e.pointerId) dragPointer = null
+      }
       canvas.addEventListener('pointerdown', onDown)
       canvas.addEventListener('pointermove', onMove)
       canvas.addEventListener('pointerup', onUp)
+      canvas.addEventListener('pointercancel', onCancel)
       cleanups.push(() => {
         canvas.removeEventListener('pointerdown', onDown)
         canvas.removeEventListener('pointermove', onMove)
         canvas.removeEventListener('pointerup', onUp)
+        canvas.removeEventListener('pointercancel', onCancel)
       })
       draw(false)
     }
@@ -772,8 +781,11 @@ function EventStage({
             <form
               onSubmit={(e) => {
                 e.preventDefault()
-                const parsed = Number.parseInt(countDraft.trim(), 10)
-                if (!Number.isFinite(parsed) || parsed < 0) return
+                const parsed = perceptleCountGuess(countDraft)
+                if (parsed === null) {
+                  setCountDraft('')
+                  return
+                }
                 countResolveRef.current?.(parsed)
                 countResolveRef.current = null
                 setCountDraft('')
@@ -788,9 +800,11 @@ function EventStage({
               </label>
               <input
                 id="perceptle-count-in"
-                type="number"
-                min={0}
-                max={999}
+                type="text"
+                inputMode="numeric"
+                maxLength={PERCEPTLE_COUNT_MAX_LENGTH}
+                autoComplete="off"
+                spellCheck={false}
                 autoFocus
                 value={countDraft}
                 onChange={(e) => setCountDraft(e.target.value)}
@@ -845,24 +859,11 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
   const finished = errors.length === puzzle.events.length ? replayPerceptle(puzzle, errors) : null
   const finalReplay = finished && typeof finished !== 'string' ? finished : null
 
-  /** Records one test's raw error, shows its score, and logs the final result on test 5. */
+  /** Records one test's raw error and shows its reveal. */
   function handleEventComplete(rawError: number, summary: string) {
     if (pendingReveal !== null || errors.length >= puzzle.events.length) return
     const round = errors.length
     const next = [...errors, rawError]
-    if (next.length === puzzle.events.length) {
-      const replayed = replayPerceptle(puzzle, next)
-      if (typeof replayed !== 'string') {
-        logResult('perceptle', replayed.total, PERCEPTLE_EVENTS.length, dailyDay, {
-          moves: next,
-          n: PERCEPTLE_EVENTS.length,
-          max: 100,
-          solved: replayed.total >= 95,
-          sourceDate: puzzle.date,
-          puzzleId: String(puzzle.editionId),
-        })
-      }
-    }
     setErrors(next)
     setSummaries((prev) => {
       const copy = [...prev]
@@ -870,8 +871,30 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
       return copy
     })
     setPendingReveal(round)
+    // A reload during the last reveal can resume that test. Only results after the reveal are final.
+    if (next.length === puzzle.events.length) return
     try {
       localStorage.setItem(key, JSON.stringify(next))
+    } catch {
+      setNotice('Progress is available only in this tab.')
+    }
+  }
+
+  /** Advances from the reveal and commits the daily score after the last test. */
+  function advanceReveal() {
+    if (pendingReveal === null) return
+    setPendingReveal(null)
+    if (!finalReplay) return
+    logResult('perceptle', finalReplay.total, PERCEPTLE_EVENTS.length, dailyDay, {
+      moves: errors,
+      n: PERCEPTLE_EVENTS.length,
+      max: 100,
+      solved: finalReplay.grade === 'S',
+      sourceDate: puzzle.date,
+      puzzleId: String(puzzle.editionId),
+    })
+    try {
+      localStorage.setItem(key, JSON.stringify(errors))
     } catch {
       setNotice('Progress is available only in this tab.')
     }
@@ -933,12 +956,7 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
                   style={{ width: `${scores[activeIndex] ?? 0}%` }}
                 />
               </div>
-              <button
-                type="button"
-                className={button}
-                data-hotkey="Enter Space"
-                onClick={() => setPendingReveal(null)}
-              >
+              <button type="button" className={button} data-hotkey="Enter Space" onClick={advanceReveal}>
                 {activeIndex + 1 < puzzle.events.length ? 'Next test' : 'See grade'}
               </button>
             </div>

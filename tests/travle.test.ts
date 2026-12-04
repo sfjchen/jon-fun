@@ -9,6 +9,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { travleForDay } from '../src/lib/daily/travle'
+import { formatGameScore } from '../src/lib/results'
 import { VERIFIERS } from '../src/lib/daily/verify'
 
 const travleVerifier = VERIFIERS.travle
@@ -53,7 +54,7 @@ test('Travle marks and scores match the publisher on the captured 2026-11-29 edi
     optimal.attempts.map((a) => ({ perfect: '✅', near: '🟩', good: '🟧', poor: '🟥' })[a.mark]).join(''),
     '✅✅✅✅✅✅',
   )
-  assert.deepEqual([optimal.score, optimal.extra, optimal.solved, optimal.perfect], [6, 0, true, true])
+  assert.deepEqual([optimal.score, optimal.extra, optimal.solved, optimal.perfect], [9, 0, true, true])
 
   const detour = marks(['BRA', 'COL', 'PAN', 'BOL', 'CRI', 'NIC', 'HND', 'GTM'])
   assert.ok(typeof detour !== 'string')
@@ -61,7 +62,7 @@ test('Travle marks and scores match the publisher on the captured 2026-11-29 edi
     detour.attempts.map((a) => a.mark),
     ['good', 'perfect', 'perfect', 'good', 'perfect', 'perfect', 'perfect', 'perfect'],
   )
-  assert.deepEqual([detour.score, detour.extra], [4, 2])
+  assert.deepEqual([detour.score, detour.extra], [7, 2])
 
   const loose = marks(['PAN', 'CRI', 'COL', 'NIC', 'GTM', 'HND'])
   assert.ok(typeof loose !== 'string')
@@ -78,6 +79,24 @@ test('Travle marks and scores match the publisher on the captured 2026-11-29 edi
   assert.ok(loss.attempts.every((a) => a.mark === 'good'))
   assert.match(String(replayTravle(real, lost.slice(0, 10))), /unfinished/)
   assert.match(String(replayTravle(real, [...lost, 'CAN'])), /1 to 11/)
+})
+
+test('Travle ranks wins with 5 through 8 extra guesses separately', () => {
+  // The publisher reports extra_guesses, including routes that take more than five extra guesses.
+  const route = ['COL', 'PAN', 'CRI', 'NIC', 'HND', 'GTM', 'BLZ', 'USA', 'CAN', 'CHN', 'DEU', 'FXX', 'ESP']
+  const pieces = [real.start, ...route, real.target].map((code) => `${code}#1`)
+  const adjacency = Object.fromEntries(
+    pieces.map((node, i) => [node, [pieces[i - 1], pieces[i + 1]].filter((n) => n !== undefined)]),
+  )
+  const extended = { ...real, distance: route.length + 1, adjacency }
+  const detours = ['ECU', 'BRA', 'ARG', 'URY', 'PRY', 'BOL', 'CHL', 'VEN']
+  for (const extra of [5, 6, 7, 8]) {
+    const run = replayTravle(extended, [...detours.slice(0, extra), ...route])
+    assert.ok(typeof run !== 'string')
+    assert.equal(run.extra, extra)
+    assert.equal(run.score, 9 - extra)
+    assert.equal(formatGameScore('travle', run.score), `+${extra}`)
+  }
 })
 
 test('Travle rejects invalid runs and drops avoided countries from the graph', () => {
@@ -99,7 +118,7 @@ test('Travle refuses malformed routes and verifier checks only the requested she
   const archive = t.mock.method(globalThis, 'fetch', async () => Response.json(synthetic))
   const moves = travleVerifier.moves.parse(['CHE', 'FXX', 'ESP'])
   assert.deepEqual(await travleVerifier.check(synthetic.sourceDate, moves as never, {}), {
-    score: 6,
+    score: 9,
     stats: {
       n: 3,
       max: 7,
@@ -172,7 +191,7 @@ test('Travle accepts translated country names and matches without accents', () =
 
   const translatedRun = replayTravle(real, ['Kolumbien', 'panama', 'Costa Rica', 'Nicaragua', 'Honduras', 'Guatemala'])
   assert.ok(typeof translatedRun !== 'string')
-  assert.equal(translatedRun.score, 6)
+  assert.equal(translatedRun.score, 9)
   assert.deepEqual(
     translatedRun.attempts.map((a) => a.code),
     ['COL', 'PAN', 'CRI', 'NIC', 'HND', 'GTM'],

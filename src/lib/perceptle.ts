@@ -12,6 +12,7 @@ export const PERCEPTLE_EPOCH = '2026-07-18'
 export const PERCEPTLE_FRIDAY_MIN_EDITION = 14
 export const PERCEPTLE_RUN_PREFIX = 'perceptle:v1'
 export const PERCEPTLE_EVENTS = perceptleEventIds
+export const PERCEPTLE_COUNT_MAX_LENGTH = 3
 
 export type PerceptleVariant = 'normal' | 'friday'
 export type PerceptleGrade = 'S' | 'A' | 'B' | 'C' | 'D' | 'F'
@@ -60,6 +61,12 @@ export function perceptleGrade(score: number): PerceptleGrade {
   if (score >= 55) return 'C'
   if (score >= 40) return 'D'
   return 'F'
+}
+
+/** Parses the Count form's 3-character non-negative guess. */
+export function perceptleCountGuess(raw: string): number | null {
+  const guess = Number.parseInt(raw.slice(0, PERCEPTLE_COUNT_MAX_LENGTH).trim(), 10)
+  return Number.isFinite(guess) && guess >= 0 ? guess : null
 }
 
 /** Scores a single perception event from its raw error and variant sigma. */

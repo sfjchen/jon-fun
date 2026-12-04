@@ -68,6 +68,7 @@ export function contextoTipDistance(
     return next
   }
   if (mode === 'easy') {
+    if (distances.length === 0) return 299
     const best = distances.length > 0 ? Math.min(...distances, 299) : 299
     if (best > 1) return best - 1
     let next = 2
@@ -83,13 +84,12 @@ export function contextoTipDistance(
 
 /**
  * Replays resolved Contexto guesses and returns the guess count score (0 if given up) or an error reason.
- * Rejects empty runs, duplicate words, guesses after the secret word is found, and unfinished runs.
+ * Counts typed guesses separately from hints and rejects duplicate words, moves after solving and unfinished runs.
  */
 export function replayContexto(
   guesses: readonly ContextoResolvedGuess[],
   opts: { gaveUp?: boolean } = {},
 ): ContextoReplay | string {
-  if (guesses.length === 0) return 'Contexto needs at least one guess'
   const seen = new Set<string>()
   let found = false
   let hints = 0
@@ -100,19 +100,34 @@ export function replayContexto(
     if (!word) return 'Contexto guesses must be a single word'
     if (!Number.isInteger(entry.distance) || entry.distance < 0) return 'Invalid Contexto word distance'
     if (seen.has(word)) return 'Duplicate Contexto guess'
+    if (entry.hint) {
+      if (entry.distance === 0 || entry.distance >= 500) return 'Invalid Contexto hint distance'
+      if (
+        entry.distance > 299 &&
+        entry.distance !==
+          contextoTipDistance(
+            rounds.map((g) => g.distance),
+            'hard',
+            0,
+          )
+      ) {
+        return 'Invalid Contexto hint distance'
+      }
+    }
     seen.add(word)
     if (entry.hint) hints += 1
     if (entry.distance === 0) found = true
     rounds.push({ word, distance: entry.distance, ...(entry.hint ? { hint: true } : {}) })
   }
   const gaveUp = Boolean(opts.gaveUp)
+  if (found && gaveUp) return 'Contexto cannot give up after solving'
   if (!found && !gaveUp) return 'Contexto run is neither solved nor given up'
-  const solved = found && !gaveUp
+  const attempts = rounds.length - hints
   return {
-    score: solved ? rounds.length : 0,
-    guesses: rounds.length,
+    score: found ? attempts : 0,
+    guesses: attempts,
     hints,
-    solved,
+    solved: found,
     rounds,
   }
 }
@@ -148,8 +163,9 @@ export function contextoShareText(
   const yBar = '🟨'.repeat(barCount(yellow, total, scale))
   const rBar = '🟥'.repeat(barCount(red, total, scale))
   const hintNote = hints > 0 ? ` and ${hints} ${hints === 1 ? 'hint' : 'hints'}` : ''
+  const attempts = total - hints
   const head = opts.gaveUp
-    ? `I gave up on contexto.me #${editionId} after ${total} guesses${hintNote}.`
-    : `I played contexto.me #${editionId} and got it in ${total} guesses${hintNote}.`
+    ? `I gave up on contexto.me #${editionId} after ${attempts} guesses${hintNote}.`
+    : `I played contexto.me #${editionId} and got it in ${attempts} guesses${hintNote}.`
   return `${head}\n\n${gBar} ${green}\n${yBar} ${yellow}\n${rBar} ${red}`
 }

@@ -16,6 +16,7 @@ import {
   WORLDLE_MAX_GUESSES,
   replayWorldle,
   replayWorldleBonus,
+  resolveWorldleCountry,
   worldleCountry,
   worldleDirection,
   worldleDistance,
@@ -260,7 +261,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
     }
   }
 
-  /** Submits the highlighted suggestion or an exact name match from the text input. */
+  /** Submits a territory name or alias from the text input. */
   function handleFormSubmit(event: FormEvent) {
     event.preventDefault()
     if (finished) return
@@ -269,7 +270,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
       showInputError('Type a country or territory name.')
       return
     }
-    const exact = WORLDLE_COUNTRIES.find((c) => normalizeQuery(c.name) === needle)
+    const exact = resolveWorldleCountry(draft)
     if (exact) {
       if (guessedSet.has(exact.code)) {
         showInputError(`${exact.name} was already guessed.`)
@@ -278,17 +279,17 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
       submitCountry(exact)
       return
     }
-    const pick = suggestions[activeIndex]
-    if (pick) {
-      submitCountry(pick)
-      return
-    }
     showInputError('No matching territory found.')
   }
 
   /** Moves through autocomplete suggestions with arrow keys and closes on Escape. */
   function handleInputKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key === 'ArrowDown' && suggestions.length > 0) {
+    const pick = menuOpen && suggestions[activeIndex]
+    if (event.key === 'Enter' && pick && !resolveWorldleCountry(draft)) {
+      event.preventDefault()
+      setDraft(pick.name)
+      setMenuOpen(false)
+    } else if (event.key === 'ArrowDown' && suggestions.length > 0) {
       event.preventDefault()
       setMenuOpen(true)
       setHighlight((i) => (i + 1) % suggestions.length)
@@ -481,7 +482,10 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
                       role="option"
                       aria-selected={idx === activeIndex}
                       onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => submitCountry(country)}
+                      onClick={() => {
+                        setDraft(country.name)
+                        setMenuOpen(false)
+                      }}
                       className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-sm ${
                         idx === activeIndex ? 'bg-[var(--game-color)] text-white' : 'hover:bg-[var(--ink-bg)]'
                       }`}

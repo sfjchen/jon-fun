@@ -96,6 +96,25 @@ test('MapTap helpers format keys and share text', () => {
   )
 })
 
+test('MapTap uses the dated scoring config for the displayed and verified rounds', async (t) => {
+  // clickForGuess uses the active scoring config for both the floor and its cap.
+  const scoring = { roundScoring: { countryFloor: 70, continentFloor: 50, scoreCap: 95 } }
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ ...synthetic, payload: { ...parsed, scoring } }))
+  const sheet = await maptapForDay(synthetic.sourceDate)
+  const taps = [{ lat: 55.95, lng: -3.19 }, ...exactTaps.slice(1)]
+  const scoredTaps = await maptapWithFloors(sheet, taps)
+  assert.equal(scoredTaps[0]!.floor, 70)
+  const replay = replayMapTap(sheet, scoredTaps)
+  assert.ok(typeof replay !== 'string')
+  assert.equal(replay.rounds[0]!.score, 95)
+  const verified = await maptapVerifier.check(synthetic.sourceDate, maptapVerifier.moves.parse(taps) as never, {})
+  assert.equal(typeof verified === 'string' ? verified : verified.score, replay.score)
+
+  const nearPerfectTaps = [{ lat: exactTaps[0]!.lat + 0.09, lng: exactTaps[0]!.lng }, ...exactTaps.slice(1)]
+  const perfect = await maptapVerifier.check(synthetic.sourceDate, nearPerfectTaps as never, {})
+  assert.deepEqual(typeof perfect === 'string' ? perfect : [perfect.score, perfect.stats.solved], [1000, true])
+})
+
 test('MapTap floors lift a round in the right country or continent, capped at 80', () => {
   // floor + base% of the rest: 25 + 0.5 * 75 and 10 + 0.5 * 90.
   assert.equal(maptapRoundScore(3218, 25).score, 63)
