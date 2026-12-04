@@ -81,24 +81,25 @@ Rules:
 7. **Same key, same job** - a key from the table keeps its job in every game. The 1 exception is rule 2: where the original gives a key another job (Esc is rebus in a crossword), the original wins and the ⓘ row says so. The other way round, a letter grid's arrows always move 1 square and turn the word to follow, where the NYT turns first without moving: a press that moves nothing reads as a dead key.
 8. **A game on its own page** (Spelling Bee, the crossword) skips `DailyGame` and the saved run, but still passes its `GAME_KEYS` row to `DayNav` or `Info` and sends results with `logResult`.
 
-| Job                                      | Key                                                       |
-| ---------------------------------------- | --------------------------------------------------------- |
-| Submit, confirm, start, next round       | Enter (and Space where Space is not typed)                |
-| Erase 1 step                             | ⌫ (Del clears in place)                                   |
-| Deselect, close, go back                 | Esc                                                       |
-| The game's second action (shuffle, turn) | Space                                                     |
-| Pick a tile by its spot                  | `1234` `QWER` `ASDF` `ZXCV` (`gridKey`, `gridKeyIndex`)   |
-| Pick a numbered answer                   | `1`-`9`                                                   |
-| Walk tiles or options                    | Arrows, Home, End                                         |
-| Next and previous item (clue, page)      | Tab and Shift+Tab or `]` `[` in a grid, `→` `←` elsewhere |
-| Hint                                     | `H`                                                       |
-| Pause                                    | `P` (Shift+Esc in a typing game)                          |
-| Check and reveal                         | Alt+`S` `W` `P` square, word, puzzle. Add Shift to reveal |
-| Expand, zoom                             | `F`, `+` `-` `0`                                          |
-| Share or copy the result                 | `S`                                                       |
-| How to play and keys                     | `?`                                                       |
-| Previous day, next day, today            | `←` `→` `T` after clicking the date                       |
-| Jump anywhere                            | Ctrl/⌘ K                                                  |
+| Job                                      | Key                                                         |
+| ---------------------------------------- | ----------------------------------------------------------- |
+| Submit, confirm, start, next round       | Enter (and Space where Space is not typed)                  |
+| Erase 1 step                             | ⌫ (Del clears in place)                                     |
+| Deselect, close, go back                 | Esc                                                         |
+| The game's second action (shuffle, turn) | Space                                                       |
+| Pick a tile by its spot                  | `1234` `QWER` `ASDF` `ZXCV` (`gridKey`, `gridKeyIndex`)     |
+| Pick a numbered answer                   | `1`-`9`                                                     |
+| Walk tiles or options                    | Arrows, Home, End                                           |
+| Next and previous item (clue, page)      | Tab and Shift+Tab or `]` `[` in a grid, `→` `←` elsewhere   |
+| Hint                                     | `H`                                                         |
+| Pause                                    | `P` (Shift+Esc in a typing game)                            |
+| Check and reveal                         | Alt+`S` `W` `P` square, word, puzzle. Add Shift to reveal   |
+| Expand, zoom                             | `F`, `+` `-` `0`                                            |
+| Share or copy the result                 | `S`                                                         |
+| How to play and keys                     | `?`                                                         |
+| Previous day, next day, today            | Shift+`←` `→` anywhere, `←` `→` `T` after clicking the date |
+| Home                                     | Shift+`H`                                                   |
+| Jump anywhere                            | Ctrl/⌘ K                                                    |
 
 Each game's current keys are the `GAME_KEYS` rows, the 1 place they are written down.
 
