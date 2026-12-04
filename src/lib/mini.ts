@@ -50,8 +50,7 @@ export function emptyMini(puzzle: MiniPuzzle): MiniRun {
   }
 }
 export function miniElapsed(run: MiniRun, now: number): number {
-  const since = run.activeSince
-  return run.elapsedMs + (since === null ? 0 : Math.max(0, Math.floor(now / 1000) - Math.floor(since / 1000)) * 1000)
+  return run.elapsedMs + (run.activeSince === null ? 0 : Math.max(0, now - run.activeSince))
 }
 export function pauseMini(run: MiniRun, now: number): MiniRun {
   return { ...run, elapsedMs: miniElapsed(run, now), activeSince: null }

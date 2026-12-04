@@ -16,7 +16,7 @@ import {
 } from '../src/lib/mini'
 import { normalizeNytCrossword } from '../src/lib/daily/nyt-puzzles'
 
-test('Mini banks whole-second intervals and clearing preserves elapsed time and confirmed cells', () => {
+test('Mini clearing preserves elapsed time and confirmed cells', () => {
   const puzzle: MiniPuzzle = {
     date: '2026-11-19',
     width: 2,
@@ -32,7 +32,7 @@ test('Mini banks whole-second intervals and clearing preserves elapsed time and 
   assert.deepEqual(cleared.entries, ['A', ''])
   assert.equal(cleared.activeSince, 10500)
   const solved = finishMini({ ...cleared, entries: ['A', 'B'] }, puzzle, 12800)
-  assert.equal(solved.firstSolveSeconds, 5)
+  assert.equal(solved.firstSolveSeconds, 6)
   assert.equal(clearMini(solved), solved)
 })
 
