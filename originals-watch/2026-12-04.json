@@ -4602,39 +4602,39 @@
   "fermi": {
    "scripts": [
     "/_app/immutable/chunks/B0heyRYi.js",
-    "/_app/immutable/chunks/B9hlqRKL.js",
+    "/_app/immutable/chunks/BBl5EZ7F.js",
     "/_app/immutable/chunks/BClJPQC2.js",
-    "/_app/immutable/chunks/BNY-wiqW.js",
     "/_app/immutable/chunks/BYe_PuxN.js",
     "/_app/immutable/chunks/Ba0b0c0V.js",
     "/_app/immutable/chunks/BcKBXFxA.js",
     "/_app/immutable/chunks/BdQD0uXh.js",
-    "/_app/immutable/chunks/Bj7NtWX1.js",
     "/_app/immutable/chunks/BlfEl9K6.js",
     "/_app/immutable/chunks/BsTfr6fp.js",
+    "/_app/immutable/chunks/C2VFj7cI.js",
     "/_app/immutable/chunks/C6B9t2SD.js",
     "/_app/immutable/chunks/C9ZfHQRa.js",
-    "/_app/immutable/chunks/CHf-PCZ5.js",
+    "/_app/immutable/chunks/CAJNPmdL.js",
+    "/_app/immutable/chunks/CFgs-3u6.js",
     "/_app/immutable/chunks/CLLp44Qt.js",
     "/_app/immutable/chunks/CWj6FrbW.js",
-    "/_app/immutable/chunks/CeMcxAXm.js",
     "/_app/immutable/chunks/ChPa_kjy.js",
     "/_app/immutable/chunks/CvtPYv_c.js",
-    "/_app/immutable/chunks/DC34lqgO.js",
+    "/_app/immutable/chunks/D-2CkHOk.js",
     "/_app/immutable/chunks/DJuBJC_w.js",
     "/_app/immutable/chunks/DPcrjAeG.js",
-    "/_app/immutable/chunks/DkPBn5Dw.js",
     "/_app/immutable/chunks/DnSGHiL6.js",
+    "/_app/immutable/chunks/DngJ20hu.js",
     "/_app/immutable/chunks/DrDIdq0f.js",
     "/_app/immutable/chunks/DtMbBuxp.js",
-    "/_app/immutable/chunks/DwkoJVUe.js",
+    "/_app/immutable/chunks/KowZK7ZQ.js",
     "/_app/immutable/chunks/OA8UcISh.js",
-    "/_app/immutable/chunks/f42YvFRM.js",
+    "/_app/immutable/chunks/SAKufYyv.js",
+    "/_app/immutable/chunks/gaIF15NJ.js",
     "/_app/immutable/chunks/zklENCz8.js",
-    "/_app/immutable/entry/app.MVUiSayY.js",
-    "/_app/immutable/entry/start.86bqYaYc.js",
-    "/_app/immutable/nodes/0.CmBnArrc.js",
-    "/_app/immutable/nodes/2.paOIxlUW.js"
+    "/_app/immutable/entry/app.D9Y_OGhU.js",
+    "/_app/immutable/entry/start.DpgU_AsX.js",
+    "/_app/immutable/nodes/0.CUuTy7ut.js",
+    "/_app/immutable/nodes/2.BbHLolwK.js"
    ],
    "stylesheets": [
     "/_app/immutable/assets/0.BTOEr8BT.css",
@@ -5361,62 +5361,11 @@
    },
    "scriptTokens": {
     "/_app/immutable/chunks/B0heyRYi.js": [],
-    "/_app/immutable/chunks/B9hlqRKL.js": [
-     "ADJACENT",
-     "CHANGE",
-     "CHANGED",
-     "CHOICE",
-     "COLLISION",
-     "CONCERN",
-     "CONFIDENCE",
-     "DATE",
-     "DATETIME_LOCAL",
-     "DATETIME_LOCAL_MS",
-     "DATETIME_LOCAL_SECONDS",
-     "DDTHH",
-     "DEDUPE",
-     "DISAMBIGUATION",
-     "DRIFT",
-     "FAOSTAT",
-     "FIRST",
-     "GATE",
-     "HTML5_FMT",
-     "IDEA",
-     "IGME",
-     "ISO_8601",
-     "LLLL",
-     "MONTH",
-     "NASA",
-     "OVERLAP",
-     "PAIR",
-     "PASSES",
-     "RESEARCH",
-     "RFC_2822",
-     "RISK",
-     "ROUNDED",
-     "RSPCA",
-     "SCOPE",
-     "SIBLING",
-     "SIBLINGS",
-     "SPLIT",
-     "STALENESS",
-     "TIME",
-     "TIME_MS",
-     "TIME_SECONDS",
-     "USDA",
-     "WEEK",
-     "bonus",
-     "close",
-     "cold",
-     "dialed",
-     "golden",
-     "miss",
-     "warm"
-    ],
+    "/_app/immutable/chunks/BBl5EZ7F.js": [],
     "/_app/immutable/chunks/BClJPQC2.js": [],
-    "/_app/immutable/chunks/BNY-wiqW.js": [],
     "/_app/immutable/chunks/BYe_PuxN.js": [],
-    "/_app/immutable/chunks/Ba0b0c0V.js": []
+    "/_app/immutable/chunks/Ba0b0c0V.js": [],
+    "/_app/immutable/chunks/BcKBXFxA.js": []
    },
    "dataShape": [
     "editionId:number",
@@ -9394,12 +9343,12 @@
   },
   "orbs": {
    "scripts": [
-    "/assets/RootErrorBoundary-3t4jBDQt.js",
-    "/assets/main-ULqKIWVg.js"
+    "/assets/RootErrorBoundary-Ciimqre3.js",
+    "/assets/main-MADNri8k.js"
    ],
    "stylesheets": [
     "/assets/RootErrorBoundary-Bc34mZ_L.css",
-    "/assets/main-BG3b3OtQ.css"
+    "/assets/main-D20DLuwK.css"
    ],
    "cssRules": {
     "/assets/RootErrorBoundary-Bc34mZ_L.css": [
@@ -9864,14 +9813,17 @@
      "input,button,textarea,select",
      "strong"
     ],
-    "/assets/main-BG3b3OtQ.css": [
+    "/assets/main-D20DLuwK.css": [
      ".about-content .about-email",
      ".about-discord-link",
      ".about-social-link",
      ".about-social-link .social-logo",
      ".account-back-link",
+     ".account-delete-button:disabled",
      ".account-delete-content p:last-child",
      ".account-delete-content ul",
+     ".account-delete-form",
+     ".account-delete-form input",
      ".account-delete-link",
      ".account-delete-note",
      ".account-email",
@@ -10154,6 +10106,8 @@
      ".pricing-terms",
      ".public-page-main .about-content p:last-child",
      ".public-page-main .about-content section",
+     ".public-page-main .account-delete-button",
+     ".public-page-main .account-delete-button:hover,.public-page-main .account-delete-button:focus-visible",
      ".public-page-main .account-delete-content section",
      ".public-page-main .account-delete-content section:first-child",
      ".public-page-main .how-to-play-body p",
@@ -10162,8 +10116,6 @@
      ".public-page-main .how-to-play-section h2",
      ".public-page-main .pricing-content section",
      ".public-page-main .pricing-price",
-     ".public-page-main a.account-delete-button",
-     ".public-page-main a.account-delete-button:hover,.public-page-main a.account-delete-button:focus-visible",
      ".puzzle-admin-tools",
      ".puzzle-footer",
      ".puzzle-footer button,.puzzle-footer .game-actions a",
@@ -10417,7 +10369,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/RootErrorBoundary-3t4jBDQt.js": [
+    "/assets/RootErrorBoundary-Ciimqre3.js": [
      "/api/auth/claim-profile",
      "/api/auth/me",
      "/api/beta/status",
@@ -10425,7 +10377,7 @@
      "STATS_RELEASE",
      "close"
     ],
-    "/assets/main-ULqKIWVg.js": [
+    "/assets/main-MADNri8k.js": [
      "ACTIVE_TIME_BUCKET_MS",
      "ACTIVE_TIME_CAP_MS",
      "ACTIVE_TIME_MAX_BUCKET",
@@ -10488,8 +10440,8 @@
   "headcount": {
    "scripts": [
     "/assets/base-DQEdK5T-.js",
-    "/assets/game-BDjs0JGU.js",
-    "/assets/main--7FcvPCR.js"
+    "/assets/game-CdFISLSx.js",
+    "/assets/main-rFYjbMkx.js"
    ],
    "stylesheets": [
     "/assets/styles-BXWtDfZo.css"
@@ -11306,7 +11258,7 @@
      "streak",
      "warm"
     ],
-    "/assets/game-BDjs0JGU.js": [
+    "/assets/game-CdFISLSx.js": [
      "/api/host",
      "/api/party",
      "/api/play",
@@ -11325,7 +11277,7 @@
      "streak",
      "warm"
     ],
-    "/assets/main--7FcvPCR.js": []
+    "/assets/main-rFYjbMkx.js": []
    }
   },
   "chainle": {
