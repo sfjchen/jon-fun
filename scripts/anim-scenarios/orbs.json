@@ -1,0 +1,150 @@
+{
+  "name": "orbs",
+  "about": "Daily Orbs 2026-12-03, orange round: open, correct pair, wrong pair (life loss), repeated pair, then 2 more wrong pairs to end the round on lives.",
+  "step": 50,
+  "viewport": "phone",
+  "sides": {
+    "original": {
+      "url": "https://dailyorbs.com",
+      "steps": [
+        {
+          "click": "text=Origin Stories III"
+        },
+        {
+          "capture": 1500,
+          "mark": "open-round"
+        },
+        {
+          "click": "button:has-text(\"Pull out all the stops\")"
+        },
+        {
+          "capture": 500,
+          "mark": "select"
+        },
+        {
+          "click": "button:has-text(\"Pipe organs\")"
+        },
+        {
+          "capture": 3000,
+          "mark": "correct"
+        },
+        {
+          "click": "button:has-text(\"Cut to the chase\")"
+        },
+        {
+          "click": "button:has-text(\"Sailing\")"
+        },
+        {
+          "capture": 3000,
+          "mark": "wrong"
+        },
+        {
+          "click": "button:has-text(\"Cut to the chase\")"
+        },
+        {
+          "click": "button:has-text(\"Sailing\")",
+          "optional": true
+        },
+        {
+          "capture": 1500,
+          "mark": "repeat"
+        },
+        {
+          "click": "button:has-text(\"Go berserk\")"
+        },
+        {
+          "click": "button:has-text(\"Cricket\")"
+        },
+        {
+          "capture": 2000,
+          "mark": "wrong-2"
+        },
+        {
+          "click": "button:has-text(\"Blue-chip\")"
+        },
+        {
+          "click": "button:has-text(\"Shakespeare\")"
+        },
+        {
+          "capture": 4000,
+          "mark": "out-of-lives"
+        },
+        {
+          "dump": true
+        }
+      ]
+    },
+    "ours": {
+      "url": "{base}/games/orbs?d=2026-12-03&puzzle=orange",
+      "strict": true,
+      "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+      "steps": [
+        {
+          "waitFor": "button:has-text(\"Pipe organs\")"
+        },
+        {
+          "capture": 1500,
+          "mark": "open-round"
+        },
+        {
+          "click": "button:has-text(\"Pull out all the stops\")"
+        },
+        {
+          "capture": 500,
+          "mark": "select"
+        },
+        {
+          "click": "button:has-text(\"Pipe organs\")"
+        },
+        {
+          "capture": 3000,
+          "mark": "correct"
+        },
+        {
+          "click": "button:has-text(\"Cut to the chase\")"
+        },
+        {
+          "click": "button:has-text(\"Sailing\")"
+        },
+        {
+          "capture": 3000,
+          "mark": "wrong"
+        },
+        {
+          "click": "button:has-text(\"Cut to the chase\")"
+        },
+        {
+          "click": "button:has-text(\"Sailing\")",
+          "optional": true
+        },
+        {
+          "capture": 1500,
+          "mark": "repeat"
+        },
+        {
+          "click": "button:has-text(\"Go berserk\")"
+        },
+        {
+          "click": "button:has-text(\"Cricket\")"
+        },
+        {
+          "capture": 2000,
+          "mark": "wrong-2"
+        },
+        {
+          "click": "button:has-text(\"Blue-chip\")"
+        },
+        {
+          "click": "button:has-text(\"Shakespeare\")"
+        },
+        {
+          "capture": 4000,
+          "mark": "out-of-lives"
+        },
+        {
+          "dump": true
+        }
+      ]
+    }
+  }
+}
