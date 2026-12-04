@@ -1,6 +1,6 @@
 /**
- * Coordinates party room transitions and atomic score updates, so 2 racing requests advance a room once and
- * concurrent votes never lose points.
+ * Coordinates party room transitions, so 2 racing requests advance a room once, and scores each transition exactly
+ * once, together with its next phase.
  */
 import { NextResponse } from 'next/server'
 import { supabaseAdmin as supabase } from '@/lib/supabase'
@@ -41,7 +41,9 @@ async function currentRoom(pin: string) {
 
 /**
  * Claims a transition from the caller's room snapshot, runs its writes, then publishes the next phase. With writes,
- * the room sits in TRANSITION_PHASE meanwhile, so a racing request sees the claim and returns the current room. When
+ * the room sits in TRANSITION_PHASE meanwhile, so a racing request sees the claim and returns the current room. The
+ * writes report points through award() instead of adding them, and party_publish_transition adds them in the same
+ * transaction that publishes the phase, so a failed and retried transition never scores twice. When
  * the writes fail or throw, the room goes back to its old phase so the host can try again instead of being stuck.
  * A claim left by a request that died (older than STUCK_TRANSITION_MS) can be taken over only by a reset to the
  * lobby, which the host can always send.
@@ -51,7 +53,7 @@ export async function transitionRoom(
   patch: { phase: string } & Record<string, unknown>,
   nowIso: string,
   room: { phase: string; version: number; updated_at?: string | null },
-  apply?: () => Promise<{ error?: string } | void>,
+  apply?: (award: (playerId: string, delta: number) => void) => Promise<{ error?: string } | void>,
 ) {
   const { phase, version } = room
   const abandoned = Date.now() - Date.parse(room.updated_at ?? '') > STUCK_TRANSITION_MS
@@ -61,8 +63,9 @@ export async function transitionRoom(
 
   if (apply) {
     let failed: string | undefined
+    const awards: { player: string; delta: number }[] = []
     try {
-      failed = (await apply())?.error
+      failed = (await apply((player, delta) => awards.push({ player, delta })))?.error
     } catch (e) {
       failed = e instanceof Error ? e.message : 'Transition failed'
     }
@@ -71,15 +74,14 @@ export async function transitionRoom(
       await bumpRoom(pin, { phase: back }, nowIso, TRANSITION_PHASE, version + 1)
       return NextResponse.json({ error: failed }, { status: 500 })
     }
-    if (!(await bumpRoom(pin, patch, nowIso, TRANSITION_PHASE, version + 1))) return currentRoom(pin)
+    const { data: published, error } = await supabase.rpc('party_publish_transition', {
+      p_pin: pin,
+      p_version: version + 1,
+      p_patch: patch,
+      p_awards: awards,
+    })
+    if (error) throw error
+    if (!published) return currentRoom(pin)
   }
   return NextResponse.json({ success: true })
-}
-
-/**
- * Adds points in 1 SQL update, without reading the player's score first.
- */
-export async function addScore(pin: string, playerId: string, delta: number) {
-  const { error } = await supabase.rpc('party_add_score', { p_pin: pin, p_player: playerId, p_delta: delta })
-  if (error) throw error
 }

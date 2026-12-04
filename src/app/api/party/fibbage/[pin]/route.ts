@@ -8,7 +8,7 @@ import { shuffle } from '@/lib/random'
 import { ANSWER_MAX_LEN, PARTY_PHASE_SECONDS_DEFAULT } from '@/lib/party/constants'
 import { FIBBAGE_SUGGESTED_LIES } from '@/lib/party/prompts-fibbage'
 import { insertFibbageRound } from '@/lib/party/fibbage-next-round'
-import { addScore, transitionRoom, TRANSITION_PHASE } from '@/lib/party/room'
+import { transitionRoom, TRANSITION_PHASE } from '@/lib/party/room'
 
 type OptRow = { text: string; truth: boolean; authorId: string | null }
 
@@ -130,7 +130,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       const picked = new Set((picks ?? []).map((p) => p.player_id))
       const allPicked = playerList.every((p) => picked.has(p.player_id))
       if (allPicked) {
-        return await transitionRoom(pin, { phase: 'fibbage_scores', deadline_at: null }, now, room, async () => {
+        return await transitionRoom(pin, { phase: 'fibbage_scores', deadline_at: null }, now, room, async (award) => {
           const mult = room.round_index === 1 ? 1 : room.round_index === 2 ? 2 : 3
           const truthIdx = order.findIndex((o) => o.truth)
           const fullPicks =
@@ -138,7 +138,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
           const fooledBy = new Map<string, number>()
           for (const pk of fullPicks) {
             if (pk.picked_index === truthIdx) {
-              await addScore(pin, pk.player_id, 1000 * mult)
+              award(pk.player_id, 1000 * mult)
             } else {
               const opt = order[pk.picked_index]
               if (opt && !opt.truth && opt.authorId) {
@@ -154,12 +154,12 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
               .eq('player_id', author)
               .single()
             const half = lieRow?.from_suggestion ? 0.5 : 1
-            await addScore(pin, author, Math.floor(500 * mult * half * cnt))
+            award(author, Math.floor(500 * mult * half * cnt))
           }
 
           const { data: likes } = await supabase.from('party_fibbage_likes').select('*').eq('round_id', currentRound.id)
           for (const lk of likes ?? []) {
-            await addScore(pin, lk.to_player_id, 5)
+            award(lk.to_player_id, 5)
           }
         })
       }

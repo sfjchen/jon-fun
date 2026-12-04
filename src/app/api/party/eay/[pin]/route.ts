@@ -9,7 +9,7 @@ import { shuffle } from '@/lib/random'
 import { ANSWER_MAX_LEN, PARTY_PHASE_SECONDS_DEFAULT } from '@/lib/party/constants'
 import { EAY_INTAKE_QUESTIONS } from '@/lib/party/prompts-eay'
 import { FIBBAGE_SUGGESTED_LIES } from '@/lib/party/prompts-fibbage'
-import { addScore, transitionRoom, TRANSITION_PHASE } from '@/lib/party/room'
+import { transitionRoom, TRANSITION_PHASE } from '@/lib/party/room'
 
 type OptRow = { text: string; truth: boolean; authorId: string | null }
 type FinalPairSlot = { text: string; isTruth: boolean }
@@ -231,7 +231,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       const picked = new Set((picks ?? []).map((p) => p.player_id))
       const allPicked = pickers.every((p) => picked.has(p.player_id))
       if (allPicked) {
-        return await transitionRoom(pin, { phase: 'eay_scores', deadline_at: null }, now, room, async () => {
+        return await transitionRoom(pin, { phase: 'eay_scores', deadline_at: null }, now, room, async (award) => {
           const mult = room.round_index <= 2 ? room.round_index : 2
           const truthIdx = order.findIndex((o) => o.truth)
           const fullPicks =
@@ -239,7 +239,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
           let repBonus = 0
           for (const pk of fullPicks) {
             if (pk.picked_index === truthIdx) {
-              await addScore(pin, pk.player_id, 1000 * mult)
+              award(pk.player_id, 1000 * mult)
               repBonus++
             } else {
               const opt = order[pk.picked_index]
@@ -251,15 +251,15 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
                   .eq('player_id', opt.authorId)
                   .single()
                 const half = lr?.from_suggestion ? 0.5 : 1
-                await addScore(pin, opt.authorId, Math.floor(500 * mult * half))
+                award(opt.authorId, Math.floor(500 * mult * half))
               }
             }
           }
-          await addScore(pin, currentEay.subject_player_id, 1000 * repBonus)
+          award(currentEay.subject_player_id, 1000 * repBonus)
 
           const { data: likes } = await supabase.from('party_eay_likes').select('*').eq('round_id', currentEay.id)
           for (const lk of likes ?? []) {
-            await addScore(pin, lk.to_player_id, 5)
+            award(lk.to_player_id, 5)
           }
         })
       }
@@ -404,7 +404,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
               deadline_at: new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString(),
             }
           : { phase: 'eay_final_scores', deadline_at: null }
-        return await transitionRoom(pin, patch, now, room, async () => {
+        return await transitionRoom(pin, patch, now, room, async (award) => {
           const correctIdx = pair.findIndex((p) => p.isTruth)
           const full =
             (
@@ -416,9 +416,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
             ).data ?? []
           for (const pk of full) {
             if (pk.choice_index === correctIdx) {
-              await addScore(pin, pk.voter_player_id, 500)
+              award(pk.voter_player_id, 500)
             } else {
-              await addScore(pin, subject.player_id, 250)
+              award(subject.player_id, 250)
             }
           }
         })

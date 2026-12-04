@@ -8,7 +8,7 @@ import { ANSWER_MAX_LEN, PARTY_PHASE_SECONDS_DEFAULT, PARTY_VOTE_SECONDS_DEFAULT
 import { QUIPLASH_FINAL_PROMPTS } from '@/lib/party/prompts-quiplash'
 import { scoreFinalRound, scoreHeadToHead } from '@/lib/party/quiplash-scoring'
 import { seedQuiplashRound2 } from '@/lib/party/quiplash-round2'
-import { addScore, transitionRoom, TRANSITION_PHASE } from '@/lib/party/room'
+import { transitionRoom, TRANSITION_PHASE } from '@/lib/party/room'
 
 /**
  * Handles submissions and advances the room when a round is ready.
@@ -172,9 +172,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
                 step_index: nextStep,
                 deadline_at: new Date(Date.now() + PARTY_VOTE_SECONDS_DEFAULT * 1000).toISOString(),
               }
-        return await transitionRoom(pin, patch, now, room, async () => {
-          await addScore(pin, m.player_a, ptsA)
-          await addScore(pin, m.player_b, ptsB)
+        return await transitionRoom(pin, patch, now, room, async (award) => {
+          award(m.player_a, ptsA)
+          award(m.player_b, ptsB)
         })
       } else {
         await supabase.from('party_rooms').update({ last_activity: now }).eq('pin', pin)
@@ -291,9 +291,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
           counts.set(v.target_player_id, (counts.get(v.target_player_id) ?? 0) + 1)
         }
         const pts = scoreFinalRound(counts)
-        return await transitionRoom(pin, { phase: 'quiplash_final_scores', deadline_at: null }, now, room, async () => {
+        return await transitionRoom(pin, { phase: 'quiplash_final_scores', deadline_at: null }, now, room, async (award) => {
           for (const [pid, add] of pts) {
-            await addScore(pin, pid, add)
+            award(pid, add)
           }
         })
       }
