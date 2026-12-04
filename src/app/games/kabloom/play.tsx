@@ -143,15 +143,21 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
     setDraft('')
     setNow(t)
     setNote(`${label(v.id)} clears round ${moves.length}.`)
-    save({ moves, start: summit ? null : t, over: summit })
+    // As on kabloom.io, the next clock starts only when the player taps Next question.
+    save({ moves, start: null, over: summit })
   }
 
+  // kabloom.io offers Give up once 6 seconds of the answer clock have run.
+  const canGiveUp = answering && !!clock && puzzle.answerMs - clock.left >= 6000
+
   const cleared = run.moves.length
-  const mood = stageMood(run.over, cleared, run.start !== null, clock?.left ?? puzzle.answerMs, puzzle.answerMs)
+  const mood = stageMood(run.over, cleared, run.start !== null || cleared > 0, clock?.left ?? puzzle.answerMs, puzzle.answerMs)
   const shareGrid =
     '🟩'.repeat(cleared) + (cleared < KABLOOM_ROUNDS ? '💥' + '⬜'.repeat(KABLOOM_ROUNDS - cleared - 1) : '🌋')
   const share = `Kabloom · ${puzzle.date}\n${shareGrid}\n${cleared}/${KABLOOM_ROUNDS} · sfjc.dev/games/kabloom`
-  const prompt = puzzle.rounds[round]
+  // Between a clear and Next question the cleared question stays up, as on kabloom.io.
+  const waiting = run.start === null && round > 0 && !run.over
+  const prompt = puzzle.rounds[waiting ? round - 1 : round]
   const readSec = clock?.reading ? Math.ceil(clock.reading / 1000) : 0
   const answerSec = clock ? Math.ceil(clock.left / 1000) : Math.round(puzzle.answerMs / 1000)
   const answerRatio = clock ? Math.max(0, Math.min(1, clock.left / puzzle.answerMs)) : 1
@@ -196,9 +202,11 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
             <div className="kb-bubble">
               <div className="kb-bubble__head">
                 <p className="kb-label">
-                  {run.start === null ? 'THE VOLCANO · NEW GAME' : `QUESTION ${round + 1} OF ${KABLOOM_ROUNDS}`}
+                  {run.start === null && !waiting
+                    ? 'THE VOLCANO · NEW GAME'
+                    : `QUESTION ${waiting ? round : round + 1} OF ${KABLOOM_ROUNDS}`}
                 </p>
-                {run.start !== null && (
+                {(run.start !== null || waiting) && (
                   <span className="kb-ticks" aria-hidden="true">
                     <svg width="10" height="12" viewBox="0 0 10 12" shapeRendering="crispEdges">
                       <rect x="1" y="1" width="2" height="10" fill="#2b1b3d" />
@@ -210,7 +218,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                   </span>
                 )}
               </div>
-              {run.start === null ? (
+              {run.start === null && !waiting ? (
                 <p className="kb-prompt">Zzz... Seven questions. Run out of time and... KABOOM.</p>
               ) : (
                 prompt && <h2 className="kb-prompt">{prompt.prompt}</h2>
@@ -286,7 +294,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
       />
 
       <div className="kb-col">
-        {run.start === null && !run.over && (
+        {run.start === null && !run.over && round === 0 && (
           <button
             className="kb-wake-btn"
             aria-label="Start the climb"
@@ -294,6 +302,15 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
             onClick={() => save({ moves: [], start: Date.now(), over: false })}
           >
             WAKE THE VOLCANO
+          </button>
+        )}
+        {run.start === null && !run.over && round > 0 && (
+          <button
+            className="kb-btn kb-btn-lava w-full"
+            data-hotkey="Enter Space"
+            onClick={() => save({ ...run, start: Date.now() })}
+          >
+            Next question ↑
           </button>
         )}
 
@@ -364,6 +381,19 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                 LOCK IN
               </button>
             </div>
+            {canGiveUp && (
+              <button
+                type="button"
+                className="kb-btn kb-btn-small"
+                onClick={() => {
+                  setHint(null)
+                  setNote('You gave up.')
+                  save({ ...run, over: true })
+                }}
+              >
+                Give up
+              </button>
+            )}
             {hint && (
               <div>
                 <button

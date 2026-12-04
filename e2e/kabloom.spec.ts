@@ -28,17 +28,24 @@ test('climb resumes after a reload and reaches the summit', async ({ page }) => 
   await expect(status).toHaveText('Not this one. Try again.')
   await send('coal')
   await expect(status).toHaveText('Coal clears round 1.')
+  // As on kabloom.io, the next clock waits for Next question, and the wait survives a reload.
+  await page.reload()
+  await expect(page.getByText('QUESTION 1 OF 7')).toBeVisible({ timeout: 25_000 })
+  const next = () => page.getByRole('button', { name: /Next question/ }).click()
+  await next()
+  await expect(page.getByText('QUESTION 2 OF 7')).toBeVisible()
   await send('coal')
   await expect(status).toHaveText('Coal is already used.')
-
-  await page.reload()
-  await expect(page.getByText('QUESTION 2 OF 7')).toBeVisible({ timeout: 25_000 })
   await send('ember')
   await expect(status).toHaveText('Ember clears round 2.')
+  await next()
   await send('twigg')
   await expect(status).toHaveText('Did you mean Twig? Send it again to confirm.')
   await page.getByRole('button', { name: 'Twig?' }).click()
-  for (const word of referenceRuns.complete.answers.slice(3)) await send(word)
+  for (const word of referenceRuns.complete.answers.slice(3)) {
+    await next()
+    await send(word)
+  }
   await expect(page.getByTestId('kabloom-result')).toHaveText('7/7 cleared')
   await expect(page.getByRole('heading', { name: 'Summit!' })).toBeVisible()
 })
