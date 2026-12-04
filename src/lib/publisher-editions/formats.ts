@@ -381,6 +381,15 @@ export const maptapEdition = z
   .looseObject({
     cities: z.array(maptapCity).min(5),
     readOrder: z.array(text).length(5),
+    scoring: z
+      .looseObject({
+        roundScoring: z.object({
+          countryFloor: z.number().min(0).max(100),
+          continentFloor: z.number().min(0).max(100),
+          scoreCap: z.number().min(0).max(100),
+        }),
+      })
+      .optional(),
   })
   .refine(
     (data) => new Set(data.readOrder).size === 5 && data.readOrder.every((id) => data.cities.some((c) => c.id === id)),

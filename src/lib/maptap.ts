@@ -38,7 +38,11 @@ export function maptapDistanceKm(lat1: number, lng1: number, lat2: number, lng2:
  * Converts a kilometer distance into MapTap's 0-to-100 round score. A floor (25 in the target's country, 10 in its
  * continent) rescales the score up from that floor, capped at 80, and never lowers a better distance score.
  */
-export function maptapRoundScore(distanceKm: number, floor = 0): { floatScore: number; score: number } {
+export function maptapRoundScore(
+  distanceKm: number,
+  floor = 0,
+  cap = MAPTAP_FLOOR_CAP,
+): { floatScore: number; score: number } {
   const floatScore =
     distanceKm >= MAPTAP_MAX_DISTANCE_KM
       ? distanceKm < MAPTAP_ZERO_CUTOFF_KM
@@ -48,7 +52,7 @@ export function maptapRoundScore(distanceKm: number, floor = 0): { floatScore: n
   const base = Math.round(Math.max(0, Math.min(100, 100 * floatScore)))
   return {
     floatScore,
-    score: Math.round(Math.max(base, Math.min(floor + (base / 100) * (100 - floor), MAPTAP_FLOOR_CAP))),
+    score: Math.round(Math.max(base, Math.min(floor + (base / 100) * (100 - floor), cap))),
   }
 }
 
@@ -63,7 +67,7 @@ export function maptapOrderedCities({ cities, readOrder }: Pick<MapTapEdition, '
  * `floor` is applied as given, so the server sets it from the outlines before it replays a run.
  */
 export function replayMapTap(
-  puzzle: Pick<MapTapEdition, 'cities' | 'readOrder'>,
+  puzzle: Pick<MapTapEdition, 'cities' | 'readOrder' | 'scoring'>,
   taps: readonly MapTapGuess[],
 ): { score: number; rounds: MapTapRoundResult[] } | string {
   if (taps.length !== MAPTAP_ROUNDS) return 'MapTap needs five taps'
@@ -83,7 +87,7 @@ export function replayMapTap(
     }
     const city = ordered[i]!
     const distanceKm = maptapDistanceKm(tap.lat, tap.lng, city.lat, city.lng)
-    const { score } = maptapRoundScore(distanceKm, tap.floor)
+    const { score } = maptapRoundScore(distanceKm, tap.floor, puzzle.scoring?.roundScoring.scoreCap)
     total += score * MAPTAP_WEIGHTS[i]!
     rounds.push({ id: city.id, name: city.name, distanceKm, score })
   }
@@ -92,7 +96,7 @@ export function replayMapTap(
 
 /** Formats the share summary for a completed MapTap edition. */
 export function maptapShareText(
-  puzzle: Pick<MapTapEdition, 'cities' | 'readOrder'> & { date: string; editionId: number | string },
+  puzzle: Pick<MapTapEdition, 'cities' | 'readOrder' | 'scoring'> & { date: string; editionId: number | string },
   taps: readonly MapTapGuess[],
 ): string {
   const replayed = replayMapTap(puzzle, taps)

@@ -6,7 +6,7 @@ import path from 'node:path'
 import { validDay } from '@/lib/daily'
 import { maptapOrderedCities, type MapTapCity, type MapTapGuess } from '@/lib/maptap'
 import { maptapFloor, type MapTapRegions } from '@/lib/maptap-floor'
-import { maptapEdition, validatePublisherEdition } from '@/lib/publisher-editions/formats'
+import { maptapEdition, validatePublisherEdition, type MapTapEdition } from '@/lib/publisher-editions/formats'
 import { readPublisherEdition } from '@/lib/publisher-editions/local'
 
 /** Returns the requested dated MapTap sheet with rounds ordered by `readOrder` and resolved image URLs. */
@@ -45,7 +45,10 @@ let regions: Promise<MapTapRegions> | undefined
  * Returns the taps with the floor each one earns against its round's target, read from the publisher's country and
  * state outlines. A floor a browser sent is replaced, so only the server decides it.
  */
-export async function maptapWithFloors(sheet: { cities: readonly MapTapCity[] }, taps: readonly MapTapGuess[]) {
+export async function maptapWithFloors(
+  sheet: { cities: readonly MapTapCity[]; scoring?: MapTapEdition['scoring'] },
+  taps: readonly MapTapGuess[],
+) {
   regions ??= readFile(path.join(process.cwd(), 'data/maptap/regions.json'), 'utf8').then(
     (raw) => JSON.parse(raw) as MapTapRegions,
   )
@@ -53,5 +56,9 @@ export async function maptapWithFloors(sheet: { cities: readonly MapTapCity[] },
     regions = undefined
     throw error
   })
-  return taps.map((tap, i) => ({ lat: tap.lat, lng: tap.lng, floor: maptapFloor(tap, sheet.cities[i]!, loaded) }))
+  return taps.map((tap, i) => ({
+    lat: tap.lat,
+    lng: tap.lng,
+    floor: maptapFloor(tap, sheet.cities[i]!, loaded, sheet.scoring?.roundScoring),
+  }))
 }

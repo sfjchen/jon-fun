@@ -57,6 +57,16 @@ test('Poople helpers format storage keys and share text', () => {
   }
 })
 
+test('Poople accepts long ladders with legal revisits', async (t) => {
+  // The publisher's v0 and Enter handler validate only the next step until the first poop.
+  t.mock.method(globalThis, 'fetch', async () => Response.json(synthetic))
+  const backtracks = Array.from({ length: 251 }, () => ['born', 'barn']).flat()
+  const path = ['barn', ...backtracks, 'born', 'boon', 'boop', 'poop']
+  const moves = VERIFIERS.poople.moves.parse(path)
+  const checked = await VERIFIERS.poople.check(synthetic.sourceDate, moves as never, {})
+  assert.equal(typeof checked === 'string' ? checked : checked.score, 506)
+})
+
 test('Poople replays a real captured sheet (#472, 2026-11-29) against the publisher word list', () => {
   // Checked against the bundle of https://poople.io/ (index-*.js): the day number Zt() is 472 on 2026-11-29 and
   // Wl() returns row 472 of its start-word table, "furl" (not row 471, "trek"); par jt("furl") is 5 in its word list.

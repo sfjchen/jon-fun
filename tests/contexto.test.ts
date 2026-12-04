@@ -36,12 +36,19 @@ test('Contexto tip selection follows half, next and random rules', () => {
   assert.equal(contextoTipDistance([], 'medium'), 299)
   assert.equal(contextoTipDistance([100, 400], 'medium'), 50)
   assert.equal(contextoTipDistance([1, 2], 'medium'), 3)
-  assert.equal(contextoTipDistance([], 'easy'), 298)
+  assert.equal(contextoTipDistance([], 'easy'), 299)
   assert.equal(contextoTipDistance([50], 'easy'), 49)
   assert.equal(contextoTipDistance([1, 2], 'easy'), 3)
   assert.equal(contextoTipDistance([10], 'hard', 0.5), 149)
   assert.equal(contextoTipDistance([], 'hard', 0), 1)
-  assert.equal(contextoTipDistance(Array.from({ length: 300 }, (_, i) => i), 'hard', 0.4), 300)
+  assert.equal(
+    contextoTipDistance(
+      Array.from({ length: 300 }, (_, i) => i),
+      'hard',
+      0.4,
+    ),
+    300,
+  )
 })
 
 test('Contexto replays solved/gaveUp runs, rejects invalid moves and formats share text', () => {
@@ -52,8 +59,8 @@ test('Contexto replays solved/gaveUp runs, rejects invalid moves and formats sha
     { word: 'date', distance: 0 },
   ])
   assert.deepEqual(solved, {
-    score: 4,
-    guesses: 4,
+    score: 3,
+    guesses: 3,
     hints: 1,
     solved: true,
     rounds: [
@@ -71,7 +78,11 @@ test('Contexto replays solved/gaveUp runs, rejects invalid moves and formats sha
     assert.equal(gaveUp.solved, false)
   }
 
-  assert.match(String(replayContexto([])), /at least one guess/)
+  assert.match(String(replayContexto([])), /neither solved nor given up/)
+  assert.deepEqual(replayContexto([], { gaveUp: true }), { score: 0, guesses: 0, hints: 0, solved: false, rounds: [] })
+  assert.match(String(replayContexto([{ word: 'date', distance: 0, hint: true }])), /Invalid Contexto hint/)
+  assert.match(String(replayContexto([{ word: 'month', distance: 400, hint: true }])), /Invalid Contexto hint/)
+  assert.match(String(replayContexto([{ word: 'date', distance: 0 }], { gaveUp: true })), /after solving/)
   assert.match(
     String(
       replayContexto([
@@ -99,7 +110,7 @@ test('Contexto replays solved/gaveUp runs, rejects invalid moves and formats sha
       { word: 'day', distance: 1 },
       { word: 'date', distance: 0 },
     ]),
-    'I played contexto.me #1535 and got it in 4 guesses and 1 hint.\n\n🟩🟩🟩 3\n 0\n🟥 1',
+    'I played contexto.me #1535 and got it in 3 guesses and 1 hint.\n\n🟩🟩🟩 3\n 0\n🟥 1',
   )
 })
 
@@ -140,17 +151,20 @@ test('Contexto loader, cached >500 lookup and verifier replay real edition #1535
   assert.equal(upstreamCalls, 1)
 
   const parsed = VERIFIERS.contexto.moves.parse({
-    guesses: [{ word: 'apple' }, { word: 'day' }, { word: 'date' }],
+    guesses: [{ word: 'apple' }, { word: 'day', hint: true }, { word: 'date' }],
   })
   assert.deepEqual(await VERIFIERS.contexto.check(realEdition.sourceDate, parsed as never, {}), {
-    score: 3,
+    score: 2,
     stats: {
-      n: 3,
+      n: 2,
       solved: true,
       sourceDate: realEdition.sourceDate,
       puzzleId: '1535',
     },
   })
+  const surrender = VERIFIERS.contexto.moves.parse({ guesses: [], gaveUp: true })
+  const surrendered = await VERIFIERS.contexto.check(realEdition.sourceDate, surrender as never, {})
+  assert.deepEqual(typeof surrendered === 'string' ? surrendered : [surrendered.score, surrendered.stats.n], [0, 0])
 
   await assert.rejects(contextoForDay('2000-01-02'), /not released yet/)
 })

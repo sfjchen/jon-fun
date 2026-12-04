@@ -91,6 +91,11 @@ export function dailyRollRunKey(day: string): string {
   return `${DAILY_ROLL_RUN_PREFIX}:${day}:${day}`
 }
 
+/** Returns the playable-clock start after the publisher's daily reveal or archive countdown. */
+export function dailyRollStartsAt(now: number, isToday: boolean): number {
+  return now + (isToday ? 4700 : 3000)
+}
+
 /** Normalizes a Daily Roll guess or alias using the publisher's normalization rules. */
 export function normalizeDailyRoll(raw: string): string {
   return raw
@@ -223,8 +228,17 @@ function matchOne(compiled: CompiledCategory, raw: string, foundSet: ReadonlySet
   return bestD <= tol && !tie ? best : -1
 }
 
-/** Resolves a guess against the compiled category, honoring St-as-State when enabled. */
-export function matchDailyRollGuess(compiled: CompiledCategory, raw: string, foundSet: ReadonlySet<number>): number {
+/** Resolves a guess, or checks only unclaimed exact names and aliases for auto-accept. */
+export function matchDailyRollGuess(
+  compiled: CompiledCategory,
+  raw: string,
+  foundSet: ReadonlySet<number>,
+  exactOnly = false,
+): number {
+  if (exactOnly) {
+    if (compiled.category.numeric) return -1
+    return compiled.exact.get(normalizeDailyRoll(raw))?.find((i) => !foundSet.has(i)) ?? -1
+  }
   if (compiled.category.stState && /\bst\b\.?/i.test(raw)) {
     const alt = raw.replace(/\bst\b\.?/gi, 'State')
     const ex = (k: string) => {

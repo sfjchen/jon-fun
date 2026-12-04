@@ -154,9 +154,8 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
       setJustWon(true)
       const replayed = replayPoople(puzzle, next)
       if (typeof replayed !== 'string') {
-        logResult('poople', replayed.steps, replayed.steps, dailyDay, {
+        logResult('poople', replayed.steps, undefined, dailyDay, {
           moves: next,
-          n: replayed.steps,
           solved: true,
           sourceDate: puzzle.date,
           puzzleId: String(puzzle.editionId),

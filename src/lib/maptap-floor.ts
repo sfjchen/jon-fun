@@ -5,11 +5,14 @@
  * needs the publisher's country and state outlines in `data/maptap/regions.json`.
  */
 
+import type { MapTapEdition } from './publisher-editions/formats'
+import { MAPTAP_FLOOR_CAP } from './maptap'
+
 /** A country or state with its polygons, each a list of rings of `[lng, lat]` points with the outer ring first. */
 export type MapTapRegion = { name: string; polys: number[][][][]; area?: number }
 export type MapTapRegions = { countries: MapTapRegion[]; states: MapTapRegion[] }
 /** The publisher's live floors, from `maptap.gg/data/scoring-config.json` (version 2, 2026-06-19). */
-export const MAPTAP_FLOORS = { country: 25, continent: 10, cap: 80 } as const
+const MAPTAP_FLOORS = { countryFloor: 25, continentFloor: 10, scoreCap: MAPTAP_FLOOR_CAP }
 
 const MIDDLE_EAST_RE =
   /\b(?:israel|jerusalem|tel aviv|turkey|ankara|istanbul|iran|tehran|iraq|baghdad|saudi|riyadh|jordan|amman|lebanon|beirut|syria|damascus|yemen|sanaa|oman|muscat|qatar|doha|bahrain|manama|kuwait|emirates|dubai|abu dhabi|palestine|gaza)\b/
@@ -142,11 +145,12 @@ export function maptapFloor(
     isRegionOnly?: unknown
   },
   regions: MapTapRegions,
+  config: NonNullable<MapTapEdition['scoring']>['roundScoring'] = MAPTAP_FLOORS,
 ): number {
   if (city.isCountryOnly || city.isStateOnly || city.isRegionOnly) return 0
   const [to, from] = [maptapCountryAt(city.lat, city.lng, regions), maptapCountryAt(tap.lat, tap.lng, regions)]
   if (!from) return 0
-  if (to === from) return MAPTAP_FLOORS.country
+  if (to === from) return config.countryFloor
   const land = maptapContinent(city.lat, city.lng, to || city.name || '')
-  return land && land === maptapContinent(tap.lat, tap.lng, from) ? MAPTAP_FLOORS.continent : 0
+  return land && land === maptapContinent(tap.lat, tap.lng, from) ? config.continentFloor : 0
 }

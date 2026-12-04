@@ -115,6 +115,7 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
   const solved = guesses.some((g) => g.distance === 0) && !gaveUp
   const finished = solved || gaveUp
   const hintsUsed = guesses.filter((g) => g.hint).length
+  const attempts = guesses.length - hintsUsed
   const sorted = [...guesses].sort((a, b) => a.distance - b.distance)
   const currentGuess = lastWord ? guesses.find((g) => g.word === lastWord) : guesses.at(-1)
   const secretWord = puzzle.words[0] ?? ''
@@ -301,7 +302,7 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
           </span>
           <span className="flex items-center gap-3">
             <span>
-              GUESSES: <strong className="text-sm font-black">{guesses.length}</strong>
+              GUESSES: <strong className="text-sm font-black">{attempts}</strong>
             </span>
             {hintsUsed > 0 && (
               <span>
@@ -319,7 +320,7 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
             <p className="text-sm font-semibold">
               {solved ? (
                 <>
-                  You got it in <strong>{guesses.length}</strong> {guesses.length === 1 ? 'guess' : 'guesses'}
+                  You got it in <strong>{attempts}</strong> {attempts === 1 ? 'guess' : 'guesses'}
                   {hintsUsed > 0 ? ` and ${hintsUsed} ${hintsUsed === 1 ? 'hint' : 'hints'}` : ''}.
                 </>
               ) : (

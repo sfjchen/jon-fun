@@ -17,6 +17,7 @@ import {
   normalizeWorldleCityName,
   replayWorldle,
   replayWorldleBonus,
+  resolveWorldleCountry,
   worldleAngularDiff,
   worldleCapitalPinpointMaxGuesses,
   worldleCountry,
@@ -25,6 +26,7 @@ import {
   worldleGdpBracket,
   worldleNeighboursMaxGuesses,
   worldleOrientationDistanceToleranceKm,
+  worldleOrientationMaxDistanceKm,
   worldlePopulationBracket,
   worldleProximity,
   worldleRunKey,
@@ -37,6 +39,14 @@ import realEdition from './fixtures/publisher/worldle-2026-11-29.json'
 import synthetic from './fixtures/publisher/worldle-synthetic.json'
 
 const parsed = worldleEdition.parse(synthetic.payload)
+
+test('Worldle accepts exact published territory names and their translations', () => {
+  // main.149697a5.js module 98017 resolves names from the public common/countries.json catalog.
+  assert.equal(resolveWorldleCountry('  bELGIUM  ')?.code, 'BE')
+  assert.equal(resolveWorldleCountry('  Malaisie  ')?.code, 'MY')
+  assert.equal(resolveWorldleCountry('Belg'), undefined)
+  assert.equal(resolveWorldleCountry('BE'), undefined)
+})
 
 test('Worldle computes distance, direction, proximity and emoji squares', () => {
   const be = worldleCountry('BE')!
@@ -173,12 +183,37 @@ test('Worldle bonus helpers match bundle limits, brackets and tolerances', () =>
   assert.equal(worldleCapitalPinpointMaxGuesses(2), 3)
   assert.equal(worldleOrientationDistanceToleranceKm(100), 25)
   assert.equal(worldleOrientationDistanceToleranceKm(317), 32)
+  assert.equal(worldleOrientationMaxDistanceKm(317), 1400)
+  assert.equal(worldleOrientationMaxDistanceKm(1500), 2900)
+  assert.equal(worldleOrientationMaxDistanceKm(10000), 7000)
   assert.equal(worldleAngularDiff(350, 10), 20)
   assert.equal(normalizeWorldleCityName("N'Djamena (City)"), 'ndjamenacity')
   assert.equal(worldleGdpBracket(15_981), '$7.5K - $20K')
   assert.equal(worldleGdpBracket(95_000), '$90K+')
   assert.equal(worldlePopulationBracket(34_374_300).bracket, '25 - 35 million')
   assert.equal(worldlePopulationBracket(500).bracket, '100 - 2000')
+})
+
+test('Worldle bonus stages unlock after the preceding stage ends, even on a loss', () => {
+  const real = worldleEdition.parse(realEdition.payload)
+  const replay = (moves: Parameters<typeof replayWorldleBonus>[2]) =>
+    replayWorldleBonus(real.bonus, real.countryCode, moves)
+  assert.match(String(replay({ capital: { pins: ['right-412'] } })), /capital name/)
+  assert.match(String(replay({ capital: { names: ['Not a city'] } })), /Unknown Worldle city/)
+  assert.match(String(replay({ orientation: { distanceKm: 317 } })), /direction before distance/)
+  assert.match(String(replay({ orientation: { directionAngle: 131, distanceKm: 1401 } })), /Invalid .* distance/)
+  assert.match(String(replay({ trivia: { history: 'North Borneo' } })), /preceding .* trivia/)
+  assert.match(String(replay({ landmark: { names: ['Langkawi Sky Bridge'] } })), /landmark image/)
+  assert.match(String(replay({ gdp: { comparisonCode: 'SG' } })), /GDP bracket/)
+  assert.match(String(replay({ populationCurrency: { currencyName: 'Ringgit' } })), /population question/)
+
+  const lossThenWin = replay({
+    capital: { names: ['Paris', 'Rome', 'Taipei'], pins: ['right-412', 'right-867'] },
+    orientation: { directionAngle: 270, distanceKm: 317 },
+  })
+  assert.ok(typeof lossThenWin !== 'string')
+  assert.equal(lossThenWin.emojis, '📍📏')
+  assert.notEqual(typeof replay({ capital: { names: ['クアラルンプール'] } }), 'string')
 })
 
 test('Worldle replays all 12 bonus rounds on captured 2026-11-29 edition from raw moves', async (t) => {

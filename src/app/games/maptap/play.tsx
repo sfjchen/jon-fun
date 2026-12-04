@@ -121,7 +121,7 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
   const roundResults = moves.map((tap, i) => {
     const target = puzzle.cities[i]!
     const distanceKm = maptapDistanceKm(tap.lat, tap.lng, target.lat, target.lng)
-    const { score } = maptapRoundScore(distanceKm, tap.floor)
+    const { score } = maptapRoundScore(distanceKm, tap.floor, puzzle.scoring?.roundScoring.scoreCap)
     return { id: target.id, name: target.name, distanceKm, score, floor: tap.floor ?? 0 }
   })
   const totalScore = roundResults.reduce((sum, r, i) => sum + r.score * MAPTAP_WEIGHTS[i]!, 0)
@@ -138,8 +138,7 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
 
   /**
    * Locks in the current map pin, asks the server for its country or continent floor, reveals the target location,
-   * and logs the final score on round 5. A floor that cannot be fetched counts as none here: the results check
-   * works every floor out again, so the saved score is right either way.
+   * and logs the final score on round 5. Leaves the pin editable if the floor lookup fails.
    */
   async function confirmTap() {
     if (!moves || !draftPin || revealed || busy || moves.length >= MAPTAP_ROUNDS) return
@@ -153,16 +152,21 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
     })
     const floor = await fetch(`/api/daily/maptap/floor?${at}`, { signal: AbortSignal.timeout(6000) })
       .then((res) => (res.ok ? res.json() : null))
-      .then((body: { floor?: unknown } | null) => (typeof body?.floor === 'number' ? body.floor : 0))
-      .catch(() => 0)
+      .then((body: { floor?: unknown } | null) => (typeof body?.floor === 'number' ? body.floor : null))
+      .catch(() => null)
     setBusy(false)
+    if (floor === null) {
+      setNotice('Could not score that pin. Try again.')
+      return
+    }
+    setNotice('')
     const next = [...moves, { ...draftPin, floor }]
     if (next.length === MAPTAP_ROUNDS) {
       const replayed = replayMapTap(puzzle, next)
       if (typeof replayed !== 'string') {
         logResult('maptap', replayed.score, MAPTAP_ROUNDS, dailyDay, {
           moves: next.map(({ lat, lng }) => ({ lat, lng })),
-          solved: replayed.rounds.every((r) => r.distanceKm === 0),
+          solved: replayed.score === MAPTAP_MAX,
           sourceDate: puzzle.date,
           puzzleId: String(puzzle.editionId),
           max: MAPTAP_MAX,

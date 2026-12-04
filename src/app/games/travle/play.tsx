@@ -120,7 +120,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
   const [helpOpen, setHelpOpen] = useState(false)
   const [copiedFlash, setCopiedFlash] = useState(false)
   const [draft, setDraft] = useState('')
-  const [highlight, setHighlight] = useState(0)
+  const [highlight, setHighlight] = useState(-1)
   const [menuOpen, setMenuOpen] = useState(false)
   const [inputError, setInputError] = useState('')
   const [notice, setNotice] = useState('')
@@ -136,7 +136,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
       const isDone = typeof checked !== 'string' && (checked.solved || restored.length >= puzzle.maxGuesses)
       setShowResults(isDone)
       setDraft('')
-      setHighlight(0)
+      setHighlight(-1)
       setMenuOpen(false)
       setInputError('')
     }
@@ -168,7 +168,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
   const guessedSet = new Set(guesses)
   const finished = progress.solved || guesses.length >= puzzle.maxGuesses
   const suggestions = finished ? [] : matchingTravleCountries(puzzle.countries, draft, guessedSet, MAX_SUGGESTIONS)
-  const activeIndex = Math.min(highlight, Math.max(0, suggestions.length - 1))
+  const activeIndex = menuOpen ? Math.min(highlight, suggestions.length - 1) : -1
   const share = finished ? travleShareText(puzzle, guesses, hints.count) : ''
   const emojiRow = progress.attempts.map((a) => MARK_BADGE[a.mark].icon).join('')
 
@@ -192,7 +192,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
     }
     setGuesses(next)
     setDraft('')
-    setHighlight(0)
+    setHighlight(-1)
     setMenuOpen(false)
     setInputError('')
     try {
@@ -202,7 +202,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
     }
   }
 
-  /** Submits an exact country match or the currently highlighted suggestion. */
+  /** Submits an exact, highlighted or sole match. A partial match with several options fills the draft. */
   function handleFormSubmit(event: FormEvent) {
     event.preventDefault()
     if (finished) return
@@ -222,9 +222,14 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
       submitCountry(exact)
       return
     }
-    const pick = suggestions[activeIndex]
+    const pick = suggestions[activeIndex] ?? (suggestions.length === 1 ? suggestions[0] : undefined)
     if (pick) {
       submitCountry(pick)
+      return
+    }
+    if (suggestions[0]) {
+      setDraft(suggestions[0].name)
+      setHighlight(-1)
       return
     }
     setInputError('No matching country in this route graph.')
@@ -239,9 +244,10 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
     } else if (event.key === 'ArrowUp' && suggestions.length > 0) {
       event.preventDefault()
       setMenuOpen(true)
-      setHighlight((i) => (i - 1 + suggestions.length) % suggestions.length)
+      setHighlight((i) => (i <= 0 ? suggestions.length - 1 : i - 1))
     } else if (event.key === 'Escape') {
       setMenuOpen(false)
+      setHighlight(-1)
     }
   }
 
@@ -251,7 +257,8 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
     let nextState: HintState = { count: step + 1, hintCode: hints.hintCode }
     if (step === 0) {
       const { needed } = travleShortestPath(puzzle, guesses)
-      nextState = { count: 1, hintCode: needed[0] ?? null }
+      if (!needed[0]) return
+      nextState = { count: 1, hintCode: needed[0] }
     }
     setHints(nextState)
     try {
@@ -441,7 +448,7 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
                 value={draft}
                 onChange={(e) => {
                   setDraft(e.target.value)
-                  setHighlight(0)
+                  setHighlight(-1)
                   setMenuOpen(true)
                   setInputError('')
                 }}

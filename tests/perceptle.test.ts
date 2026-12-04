@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
+  perceptleCountGuess,
   perceptleGrade,
   perceptlePuzzleNumber,
   perceptleRunKey,
@@ -26,6 +27,14 @@ import {
 } from '../src/lib/perceptle-stimuli'
 
 const puzzle = perceptleEdition.parse(synthetic.payload)
+
+test('Perceptle Count limits the text to three characters before parsing it', () => {
+  assert.equal(perceptleCountGuess('1000'), 100)
+  assert.equal(perceptleCountGuess('1e2'), 1)
+  assert.equal(perceptleCountGuess(' 0 '), 0)
+  assert.equal(perceptleCountGuess('-1'), null)
+  assert.equal(perceptleCountGuess(''), null)
+})
 
 test('Perceptle computes puzzle numbers, Friday mode, Gaussian scores and grades', () => {
   assert.equal(perceptlePuzzleNumber('2026-07-18'), 1)

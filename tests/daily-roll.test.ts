@@ -12,6 +12,7 @@ import {
   dailyRollRunKey,
   dailyRollShareText,
   dailyRollSnowball,
+  dailyRollStartsAt,
   dailyRollWithRun,
   isDailyRollRare,
   matchDailyRollGuess,
@@ -36,6 +37,22 @@ test('Daily Roll normalizes guesses, matches aliases, plurals, substrings and ty
   assert.equal(matchDailyRollGuess(compiled, 'jupiters', found), 4)
   assert.equal(matchDailyRollGuess(compiled, 'satrun', found), 5)
   assert.equal(matchDailyRollGuess(compiled, 'pluto', found), -1)
+})
+
+test('Daily Roll auto-accepts only unclaimed exact names and aliases in closed lists', () => {
+  // The page's autoCheck reads exact before calling submit.
+  const compiled = compileDailyRollCategory(puzzle.category)
+  assert.equal(matchDailyRollGuess(compiled, 'Red Planet', new Set(), true), 3)
+  assert.equal(matchDailyRollGuess(compiled, 'Red Planet', new Set([3]), true), -1)
+  assert.equal(matchDailyRollGuess(compiled, 'satrun', new Set(), true), -1)
+  assert.equal(matchDailyRollGuess(compiled, 'jupiters', new Set(), true), -1)
+  const numeric = compileDailyRollCategory({ ...puzzle.category, numeric: true })
+  assert.equal(matchDailyRollGuess(numeric, '42', new Set(), true), -1)
+})
+
+test('Daily Roll delays the active clock for the daily reveal and archive countdown', () => {
+  assert.equal(dailyRollStartsAt(1000, true), 5700)
+  assert.equal(dailyRollStartsAt(1000, false), 4000)
 })
 
 test('Daily Roll replays scoring, +7s bonus, streak multiplier, stall drain and Whiteout', () => {

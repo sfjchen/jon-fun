@@ -1,9 +1,12 @@
 /**
  * Replays Worldle country guesses with distance, bearing, proximity and 6-guess scoring. Rules checked against the
- * publisher's bundle worldle.teuteuf.fr/static/js/main.fe140e7f.js (see tests/worldle.test.ts).
+ * publisher's bundle worldle.teuteuf.fr/static/js/main.149697a5.js (see tests/worldle.test.ts).
+ * Country aliases and city indexes come from the public common/countries.json and common/cities.json files.
  */
 
 import type { WorldleBonus } from './publisher-editions/formats'
+import cityNames from '../../data/worldle/city-names.json'
+import aliases from '../../data/worldle/country-aliases.json'
 import countries from '../../data/worldle/countries.json'
 
 export const WORLDLE_MAX_GUESSES = 6
@@ -68,6 +71,18 @@ export type WorldleAttempt = {
 export const WORLDLE_COUNTRIES: readonly WorldleCountry[] = countries
 
 const COUNTRY_BY_CODE = new Map(WORLDLE_COUNTRIES.map((country) => [country.code, country]))
+const COUNTRY_ALIASES: Partial<Record<string, string[]>> = aliases
+const CITY_BY_NAME: Partial<Record<string, number>> = cityNames
+
+/** Matches a submitted territory name against the publisher's name and translations, ignoring case and outer spaces. */
+export function resolveWorldleCountry(raw: string): WorldleCountry | undefined {
+  const guess = raw.trim().toUpperCase()
+  return WORLDLE_COUNTRIES.find(
+    (country) =>
+      country.name.toUpperCase() === guess ||
+      COUNTRY_ALIASES[country.code]?.some((name) => name.toUpperCase() === guess),
+  )
+}
 
 /** Returns the browser storage key for one day's Worldle run. */
 export function worldleRunKey(day: string): string {
@@ -208,6 +223,11 @@ export function worldleOrientationDistanceToleranceKm(targetKm: number): number 
   return Math.max(25, Math.round(0.1 * targetKm))
 }
 
+/** Returns the upper bound for the publisher's orientation distance control. */
+export function worldleOrientationMaxDistanceKm(targetKm: number): number {
+  return Math.min(7000, Math.max(1400, Math.ceil((1.9 * targetKm) / 100) * 100))
+}
+
 /** Computes the shortest angular difference in degrees between two bearings (92391 `j`). */
 export function worldleAngularDiff(a: number, b: number): number {
   const normA = ((a % 360) + 360) % 360
@@ -223,6 +243,12 @@ export function normalizeWorldleCityName(name: string): string {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[- '()]/g, '')
     .toLowerCase()
+}
+
+/** Resolves a typed city using the publisher's ordered city-name catalog. */
+export function worldleCityIndex(name: string): number | undefined {
+  const key = normalizeWorldleCityName(name)
+  return Object.hasOwn(CITY_BY_NAME, key) ? CITY_BY_NAME[key] : undefined
 }
 
 /** Maps a GDP per capita value to Worldle's USD compact bracket label (954 `B`). */
@@ -329,15 +355,16 @@ export function replayWorldleBonus(
     if (!bonus?.capital || isCapitalExcluded) return 'Worldle capital round is not eligible'
     let capEmoji = ''
     if (moves.capital.names !== undefined) {
-      const accepted = new Set(bonus.capital.capitals.flatMap((c) => c.acceptedNames.map(normalizeWorldleCityName)))
+      const indexes = moves.capital.names.map(worldleCityIndex)
+      if (indexes.some((index) => index === undefined)) return 'Unknown Worldle city'
+      const accepted = new Set(bonus.capital.capitals.map((c) => String(c.index)))
       const res = replayChoiceGuesses(
         'capital name',
-        moves.capital.names,
+        indexes.map(String),
         WORLDLE_CAPITAL_NAME_MAX_GUESSES,
         null,
         (v) => accepted.has(v),
         1,
-        normalizeWorldleCityName,
       )
       if (typeof res === 'string') return res
       rounds.capitalName = res
@@ -346,6 +373,9 @@ export function replayWorldleBonus(
     if (moves.capital.pins !== undefined) {
       const pin = bonus.capital.pinpoint
       if (!pin) return 'Worldle capital pinpoint round is not eligible'
+      if (!rounds.capitalName && moves.capital.names?.length !== WORLDLE_CAPITAL_NAME_MAX_GUESSES) {
+        return 'Finish the Worldle capital name before pinpointing'
+      }
       const right = new Set(pin.rightIds)
       const allowed = new Set([...pin.rightIds, ...pin.wrongIds])
       const maxPins = worldleCapitalPinpointMaxGuesses(bonus.capital.capitals.length)
@@ -377,8 +407,11 @@ export function replayWorldleBonus(
       if (ok) oriEmoji += '🗺️'
     }
     if (moves.orientation.distanceKm !== undefined) {
+      if (moves.orientation.directionAngle === undefined) return 'Finish the Worldle direction before distance'
       const km = moves.orientation.distanceKm
-      if (!Number.isFinite(km) || km < 0) return 'Invalid orientation distance'
+      if (!Number.isFinite(km) || km < 0 || km > worldleOrientationMaxDistanceKm(bonus.orientation.targetDistanceKm)) {
+        return 'Invalid orientation distance'
+      }
       const tol = worldleOrientationDistanceToleranceKm(bonus.orientation.targetDistanceKm)
       const ok = Math.abs(km - bonus.orientation.targetDistanceKm) <= tol
       rounds.orientationDistance = ok
@@ -399,11 +432,16 @@ export function replayWorldleBonus(
   if (moves.trivia !== undefined) {
     if (!bonus?.trivia) return 'Worldle trivia round is not eligible'
     let correct = 0
+    let pending = false
     for (const key of ['facts', 'general', 'history'] as const) {
       const ans = moves.trivia[key]
-      if (ans === undefined) continue
       const q = bonus.trivia[key]
+      if (ans === undefined) {
+        pending ||= q !== undefined
+        continue
+      }
       if (!q) return `Worldle trivia ${key} is not eligible`
+      if (pending) return 'Finish the preceding Worldle trivia question first'
       if (!q.choices.includes(ans)) return `Invalid trivia ${key} choice: ${ans}`
       if (ans === q.answer) correct += 1
     }
@@ -430,6 +468,9 @@ export function replayWorldleBonus(
       if (res) lmEmoji += '🗿'
     }
     if (moves.landmark.names !== undefined) {
+      if (!rounds.landmarkImage && moves.landmark.imageCodes?.length !== WORLDLE_LANDMARK_MAX_GUESSES) {
+        return 'Finish the Worldle landmark image before naming it'
+      }
       const allowed = new Set(bonus.landmark.nameChoices.map((c) => c.name.trim().toLowerCase()))
       const ans = bonus.landmark.name.trim().toLowerCase()
       const res = replayChoiceGuesses(
@@ -477,6 +518,9 @@ export function replayWorldleBonus(
       if (res) langEmoji += '🔤'
     }
     if (moves.spokenLanguages.phrases !== undefined) {
+      if (!rounds.spokenLanguages && moves.spokenLanguages.spoken?.length !== WORLDLE_LANGUAGE_SPOKEN_MAX_GUESSES) {
+        return 'Finish the Worldle spoken-language guesses before matching phrases'
+      }
       const pairs = moves.spokenLanguages.phrases
       if (pairs.length !== 2) return 'Language phrases requires 2 pairs'
       const expected = new Map(bonus.spokenLanguages.languages.map((l) => [l.code.toLowerCase(), l.phrase ?? '']))
@@ -518,6 +562,9 @@ export function replayWorldleBonus(
       if (!bonus.gdp.comparisonCountries || !bonus.gdp.highestCode) {
         return 'Worldle GDP comparison round is not eligible'
       }
+      if (!rounds.gdpNumber && moves.gdp.brackets?.length !== WORLDLE_GDP_NUMBER_MAX_GUESSES) {
+        return 'Finish the Worldle GDP bracket before comparing countries'
+      }
       const allowed = new Set(bonus.gdp.comparisonCountries.map((c) => c.code.toUpperCase()))
       const choice = moves.gdp.comparisonCode.trim().toUpperCase()
       if (!allowed.has(choice)) return `Invalid GDP comparison country: ${moves.gdp.comparisonCode}`
@@ -542,6 +589,9 @@ export function replayWorldleBonus(
       if (ok) pcEmoji += '👫'
     }
     if (moves.populationCurrency.currencyName !== undefined) {
+      if (bonus.populationCurrency.population && moves.populationCurrency.populationBracket === undefined) {
+        return 'Finish the Worldle population question before currency'
+      }
       const cur = bonus.populationCurrency.currency
       if (!cur) return 'Worldle currency round is not eligible'
       const allowed = new Set(cur.choices.map((c) => c.trim().toLowerCase()))

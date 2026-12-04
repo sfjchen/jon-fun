@@ -495,7 +495,7 @@ test('Travle marks a detour and posts the finished route', async ({ page }) => {
   await expect(page.getByTestId('travle-result')).toBeVisible()
   await expect
     .poll(() => rows.find((r) => r.game === 'travle'))
-    .toMatchObject({ score: 5, stats: { moves: ['BRA', 'COL', 'PAN', 'CRI', 'NIC', 'HND', 'GTM'], solved: true } })
+    .toMatchObject({ score: 8, stats: { moves: ['BRA', 'COL', 'PAN', 'CRI', 'NIC', 'HND', 'GTM'], solved: true } })
 })
 
 test('MapTap scores 5 taps with the server floor and posts the weighted total', async ({ page }) => {
@@ -528,6 +528,7 @@ test('Daily Roll takes answers, rejects a miss, keeps its run on reload and post
   }
   await page.goto('/games/daily-roll')
   await page.getByRole('button', { name: 'Start roll', exact: true }).click()
+  await page.clock.fastForward(4700)
   await answer('Mountain')
   await answer('zzzz')
   await expect(page.getByText('Not on the list — try another.')).toBeVisible()
@@ -561,6 +562,7 @@ test('Perceptle plays Count, restores it, and posts all 5 errors after the last 
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
   await page.mouse.down()
   await page.mouse.up()
+  expect(rows.find((r) => r.game === 'perceptle')).toBeUndefined()
   await page.getByRole('button', { name: 'See grade', exact: true }).click()
   const score = Number((await page.getByTestId('perceptle-result').innerText()).match(/\d+/)![0])
   await expect.poll(() => rows.find((r) => r.game === 'perceptle')?.score).toBe(score)

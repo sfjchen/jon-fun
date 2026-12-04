@@ -1,6 +1,7 @@
 import { siteDay } from '@/lib/daily'
 import { FAMOUS_MAX_ROUNDS, famousRounds } from '@/lib/famous'
 import { rankAutochecked, type MiniRun } from '@/lib/mini'
+import { TRAVLE_MAX_SCORE } from '@/lib/travle'
 import {
   getDevicePlayer,
   saveDevicePlayer,
@@ -101,15 +102,15 @@ export const GAMES: Record<
     unit: 'guesses',
     lowerIsBetter: true,
     rules:
-      'Find the secret word. Each guess shows how close it is in meaning, ranked by an AI over every word. Fewer guesses is better, hints count as guesses, and giving up ranks last. Your first finished run ranks.',
+      'Find the secret word. Each guess shows how close it is in meaning. Fewer guesses is better. Hints have their own count, and giving up ranks last. Your first finished run ranks.',
   },
   travle: {
     title: 'Travle',
     url: '/games/travle',
-    max: 6,
+    max: TRAVLE_MAX_SCORE,
     unit: 'points',
     rules:
-      'Link 2 countries through their neighbours. 6 points for the shortest route, 1 less per extra guess, 0 when the 5 extra guesses run out. Your first finished route ranks.',
+      'Link 2 countries through their neighbours. Fewer extra guesses ranks higher. Your first finished route ranks.',
   },
   maptap: {
     title: 'MapTap',
@@ -301,9 +302,9 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'crossword') return score > 0 ? 'Solved' : '–'
   if (game === 'kabloom' || game === 'famous') return `${score}/${GAMES[game].max}`
   if (game === 'fermi') return formatFactor(score / 100)
-  // Both score 7 minus the guess that solved it, shown the publisher's way: Worldle's guess count, Travle's extras.
+  // Shows the publisher's Worldle guess count or Travle extra-guess count.
   if (game === 'worldle') return `${score > 0 ? 7 - score : 'X'}/6`
-  if (game === 'travle') return score > 0 ? `+${6 - score}` : 'X'
+  if (game === 'travle') return score > 0 ? `+${TRAVLE_MAX_SCORE - score}` : 'X'
   if (game === 'poople') return `${score} steps`
   if (game === 'contexto') return score > 0 ? `${score} guesses` : 'Gave up'
   if (game === 'maptap' || game === 'perceptle') return `${score}/${GAMES[game].max}`

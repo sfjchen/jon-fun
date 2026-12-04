@@ -131,7 +131,7 @@ const HOW: Record<DailyGameId, string[]> = {
   ],
   travle: [
     'Link the 2 countries by naming the ones between them, in any order.',
-    'Green is on a shortest route, orange is a detour that still helps, red does not help. You get 5 guesses beyond the shortest route.',
+    'Green is on a shortest route, orange is a detour that still helps, red does not help. Longer routes allow more extra guesses.',
   ],
   maptap: [
     'Drop a pin where each of the 5 places is, then lock it in.',
