@@ -21,7 +21,8 @@ def normalize(game,d,date):
   b=d['body'][0];width,height=b['dimensions']['width'],b['dimensions']['height'];cells=[c.get('answer')or None for c in b['cells']];assert len(cells)==width*height and any(cells)
   clues=[dict(number=str(c['label']),direction=c['direction'],text=''.join(t.get('plain','')for t in c['text']),cells=c['cells'],answer=''.join(cells[i]for i in c['cells']))for c in b['clues']]
   assert clues and all(c['cells']and c['direction']in ['Across','Down']for c in clues)
-  return dict(date=date,id=d['id'],constructors=d.get('constructors',[]),editor=d.get('editor',''),copyright=d.get('copyright',''),width=width,height=height,cells=cells,clues=clues)
+  alternatives={str(i):c['moreAnswers']['valid'] for i,c in enumerate(b['cells']) if c.get('moreAnswers',{}).get('valid')}
+  return dict(date=date,id=d['id'],constructors=d.get('constructors',[]),editor=d.get('editor',''),copyright=d.get('copyright',''),width=width,height=height,cells=cells,clues=clues,**({'alternatives':alternatives} if alternatives else {}))
  cats=d['categories'];assert len(cats)==4 and all(len(c['cards'])==4 for c in cats)
  words=[w.get('content') or w.get('image_alt_text') for c in cats for w in c['cards']];assert len(set(words))==16 and all(isinstance(w,str)and w.strip()for w in words),'Unsupported visual puzzle'
  slug='nyt-archive-'+date

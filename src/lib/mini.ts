@@ -1,3 +1,4 @@
+/** Mini grid, entry checks and active solve clock shared by the player and score verifier. */
 export type MiniPuzzle = {
   date: string
   constructors: string[]
@@ -5,7 +6,21 @@ export type MiniPuzzle = {
   width: number
   height: number
   cells: (string | null)[]
+  alternatives?: Record<number, string[]>
   clues: { number: string; direction: string; text: string; cells: number[]; answer: string }[]
+}
+
+/** Matches the cell's published answer or one of its published alternatives. */
+export function miniCellMatches(puzzle: MiniPuzzle, i: number, entry: string): boolean {
+  return entry === puzzle.cells[i] || !!puzzle.alternatives?.[i]?.includes(entry)
+}
+
+/** Checks every open cell against the publisher's accepted entries. */
+export function miniGridMatches(puzzle: MiniPuzzle, entries: string[]): boolean {
+  return (
+    entries.length === puzzle.cells.length &&
+    puzzle.cells.every((a, i) => (a ? miniCellMatches(puzzle, i, entries[i]!) : entries[i] === ''))
+  )
 }
 export type MiniRun = {
   entries: string[]
@@ -35,7 +50,8 @@ export function emptyMini(puzzle: MiniPuzzle): MiniRun {
   }
 }
 export function miniElapsed(run: MiniRun, now: number): number {
-  return run.elapsedMs + (run.activeSince === null ? 0 : Math.max(0, now - run.activeSince))
+  const since = run.activeSince
+  return run.elapsedMs + (since === null ? 0 : Math.max(0, Math.floor(now / 1000) - Math.floor(since / 1000)) * 1000)
 }
 export function pauseMini(run: MiniRun, now: number): MiniRun {
   return { ...run, elapsedMs: miniElapsed(run, now), activeSince: null }
@@ -43,8 +59,17 @@ export function pauseMini(run: MiniRun, now: number): MiniRun {
 export function resumeMini(run: MiniRun, now: number): MiniRun {
   return run.complete ? run : { ...run, started: true, activeSince: now }
 }
+/** Clears editable cells without resetting the timer or clearing confirmed cells. */
+export function clearMini(run: MiniRun): MiniRun {
+  if (run.complete) return run
+  return {
+    ...run,
+    entries: run.entries.map((entry, i) => (run.confirmed.includes(i) ? entry : '')),
+    pencil: run.pencil.filter((i) => run.confirmed.includes(i)),
+  }
+}
 export function finishMini(run: MiniRun, puzzle: MiniPuzzle, now: number): MiniRun {
-  if (!puzzle.cells.every((a, i) => !a || run.entries[i] === a)) return run
+  if (!miniGridMatches(puzzle, run.entries)) return run
   const stopped = pauseMini(run, now)
   return {
     ...stopped,
@@ -69,7 +94,7 @@ export function restoreMini(value: unknown, puzzle: MiniPuzzle): MiniRun {
     !r ||
     !Array.isArray(r.entries) ||
     r.entries.length !== puzzle.cells.length ||
-    !r.entries.every((s) => typeof s === 'string' && /^[A-Z]*$/.test(s)) ||
+    !r.entries.every((s) => typeof s === 'string') ||
     !Number.isFinite(r.elapsedMs) ||
     r.elapsedMs < 0 ||
     typeof r.assisted !== 'boolean' ||
@@ -80,6 +105,6 @@ export function restoreMini(value: unknown, puzzle: MiniPuzzle): MiniRun {
   return rankAutochecked({
     ...r,
     activeSince: null,
-    complete: puzzle.cells.every((a, i) => !a || r.entries[i] === a),
+    complete: miniGridMatches(puzzle, r.entries),
   })
 }

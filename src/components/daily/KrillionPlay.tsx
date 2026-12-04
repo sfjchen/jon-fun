@@ -6,6 +6,7 @@ import { runKey } from '@/lib/daily/saved-run'
 import {
   answerLookup,
   beginKrillionRound,
+  isKrillionPreview,
   completeKrillionRound,
   judgeWith,
   krillionDiveNumber,
@@ -71,7 +72,8 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
     current.current = next
     setRunState(next)
   }, [])
-  const remaining = Math.max(0, (run.endsAt ?? clock) - (run.pausedAt ?? clock)),
+  const previewing = isKrillionPreview(run, clock),
+    remaining = Math.min(puzzle.answerMs, Math.max(0, (run.endsAt ?? clock) - (run.pausedAt ?? clock))),
     total = run.outcomes.reduce((sum, r) => sum + r.score, 0),
     feedback = run.outcomes.at(-1)
   const finish = useCallback(
@@ -127,8 +129,8 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
       })
   }, [run, total, dailyDay, puzzle.date, storageKey])
   useEffect(() => {
-    if (run.phase === 'answering') input.current?.focus()
-  }, [run.phase, run.index])
+    if (run.phase === 'answering' && !previewing) input.current?.focus()
+  }, [run.phase, run.index, previewing])
   useEffect(() => {
     if (run.phase !== 'done') return
     const ctl = new AbortController()
@@ -160,13 +162,20 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
       const answer = state.draft.trim(),
         index = state.index
       // A blank answer only gets judged when time runs out, so it can close the round.
-      if (state.phase !== 'answering' || pending.current || (!answer && !final)) return
+      if (
+        state.phase !== 'answering' ||
+        state.pausedAt !== undefined ||
+        pending.current ||
+        isKrillionPreview(state, Date.now()) ||
+        (!answer && !final)
+      )
+        return
       // Anything but an answer's own name first comes back as the original's correction, which replaces the typed
       // text. Sending it again scores it, and so does the clock running out.
       const preview = !final
       const apply = (data: KrillionJudgment) => {
         setFix(null)
-        if (data.correction && !final && Date.now() < (current.current.endsAt ?? 0)) {
+        if (data.correction && !final) {
           const { correction } = data
           setFix(correction)
           setRun((r) => ({ ...r, draft: correction.to }))
@@ -179,6 +188,7 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
         input.current?.focus()
         input.current?.select()
       }
+      if (!answer) return finish({ answer, accepted: false, score: 0, reason: 'The clock beat you to it.' })
       const local = lookups.current.get(index)
       if (local) {
         setMessage('')
@@ -727,7 +737,7 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
                     enterKeyHint="go"
                     maxLength={256}
                     readOnly={busy}
-                    disabled={remaining <= 0}
+                    disabled={previewing || remaining <= 0}
                     value={run.draft}
                     onChange={(e) => {
                       setFix(null)
@@ -755,7 +765,11 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
                     </button>
                   )}
                 </label>
-                <button aria-label="Dive · submit answer" className={button} disabled={busy || remaining <= 0}>
+                <button
+                  aria-label="Dive · submit answer"
+                  className={button}
+                  disabled={busy || previewing || remaining <= 0}
+                >
                   {busy ? 'Checking…' : 'DIVE'}
                 </button>
                 {fix && fix.to === run.draft ? (

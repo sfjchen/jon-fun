@@ -141,7 +141,12 @@ export function normalizeNytCrossword(value: unknown, day: string) {
         .array(
           z.object({
             dimensions: z.object({ width: z.number().int().min(1).max(25), height: z.number().int().min(1).max(25) }),
-            cells: z.array(z.object({ answer: z.string().optional() })),
+            cells: z.array(
+              z.object({
+                answer: z.string().optional(),
+                moreAnswers: z.object({ valid: z.array(z.string()).optional() }).optional(),
+              }),
+            ),
             clues: z
               .array(
                 z.object({
@@ -159,7 +164,10 @@ export function normalizeNytCrossword(value: unknown, day: string) {
     .parse(value)
   const b = p.body[0]!,
     { width, height } = b.dimensions,
-    cells = b.cells.map((c) => c.answer || null)
+    cells = b.cells.map((c) => c.answer || null),
+    alternatives = Object.fromEntries(
+      b.cells.flatMap((c, i) => (c.moreAnswers?.valid?.length ? [[i, c.moreAnswers.valid]] : [])),
+    )
   if (
     p.publicationDate !== day ||
     cells.length !== width * height ||
@@ -175,6 +183,7 @@ export function normalizeNytCrossword(value: unknown, day: string) {
     width,
     height,
     cells,
+    ...(Object.keys(alternatives).length ? { alternatives } : {}),
     clues: b.clues.map((c) => ({
       number: String(c.label),
       direction: c.direction,

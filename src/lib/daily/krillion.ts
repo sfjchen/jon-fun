@@ -7,6 +7,7 @@ import {
   answerLookup,
   judgeWith,
   type AnswerLookup,
+  KRILLION_ANSWER_MS,
   KRILLION_TIERS,
   type KrillionReview,
   type KrillionPuzzle,
@@ -103,7 +104,7 @@ export async function krillionForDay(day: string): Promise<KrillionPuzzle> {
   return {
     date: review.date,
     prompts: review.prompts.map(({ id, text }) => ({ id, text })),
-    answerMs: 25000,
+    answerMs: KRILLION_ANSWER_MS,
     officialScoring: true,
   }
 }

@@ -1,22 +1,30 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { artifactScore, snapYear, type Artifact, type Pin } from '@/lib/artifact-scoring'
+import {
+  artifactRunDone,
+  artifactScore,
+  restoreArtifactRun,
+  snapYear,
+  type Artifact,
+  type Pin,
+} from '@/lib/artifact-scoring'
 import { logResult, markPracticeIfFuture, isPracticeResult } from '@/lib/results'
 import { runKey } from '@/lib/daily/saved-run'
 import ArtifactTimeline from './ArtifactTimeline'
-import AnthropeumResults, { type ArtifactGuess } from './AnthropeumResults'
+import AnthropeumResults from './AnthropeumResults'
 import { artifactHintText, hintsRemaining, revealArtifactHint, type ArtifactHints } from '@/lib/artifact-hints'
 import MapPicker from '@/components/daily/MapPicker'
 export type ArtifactDay = { date: string; artifacts: Artifact[] }
 export default function AnthropeumPlay({ puzzle, dailyDay }: { puzzle: ArtifactDay; dailyDay: string }) {
   const storageKey = runKey('anthropeum', dailyDay, puzzle.date)
-  const [guesses, setGuesses] = useState<ArtifactGuess[]>(() => {
+  const [run, setRun] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem(storageKey) ?? '[]') as ArtifactGuess[]
+      return restoreArtifactRun(JSON.parse(localStorage.getItem(storageKey) ?? 'null'), puzzle.artifacts.length)
     } catch {
-      return []
+      return { guesses: [], round: 0 }
     }
   })
+  const { guesses, round } = run
   const [started, setStarted] = useState(() => {
     try {
       return localStorage.getItem(`${storageKey}:started`) === '1' || guesses.length > 0
@@ -24,7 +32,6 @@ export default function AnthropeumPlay({ puzzle, dailyDay }: { puzzle: ArtifactD
       return false
     }
   })
-  const [round, setRound] = useState(() => Math.min(guesses.length, puzzle.artifacts.length))
   const [pin, setPin] = useState<Pin | null>(null),
     [year, setYear] = useState<number | null>(null)
   const [image, setImage] = useState(0),
@@ -98,14 +105,14 @@ export default function AnthropeumPlay({ puzzle, dailyDay }: { puzzle: ArtifactD
       if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
     }
   }, [expanded])
-  const done = guesses.length === puzzle.artifacts.length
+  const done = artifactRunDone(run, puzzle.artifacts.length)
   const artifact = puzzle.artifacts[Math.min(round, puzzle.artifacts.length - 1)]!
   const guess = guesses[round],
     detail = guess && artifactScore(artifact, guess.pin, guess.year)
   const total = guesses.reduce((sum, g) => sum + g.total, 0)
   useEffect(() => {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(guesses))
+      localStorage.setItem(storageKey, JSON.stringify(run))
     } catch {}
     if (done)
       logResult('anthropeum', total, guesses.length, dailyDay, {
@@ -115,7 +122,7 @@ export default function AnthropeumPlay({ puzzle, dailyDay }: { puzzle: ArtifactD
         max: 100000,
         scoringVersion: 2,
       })
-  }, [guesses, done, total, dailyDay, puzzle.date, storageKey])
+  }, [run, guesses, done, total, dailyDay, puzzle.date, storageKey])
   /**
    * Shares the score band row through the phone share sheet, or copies it on desktop.
    */
@@ -347,7 +354,7 @@ export default function AnthropeumPlay({ puzzle, dailyDay }: { puzzle: ArtifactD
             className="anthro-button anthro-submit"
             data-hotkey="Enter Space"
             onClick={() => {
-              setRound((r) => r + 1)
+              setRun((r) => (r.round < r.guesses.length ? { ...r, round: r.round + 1 } : r))
               setPin(null)
               setYear(null)
               setImage(0)
@@ -367,7 +374,11 @@ export default function AnthropeumPlay({ puzzle, dailyDay }: { puzzle: ArtifactD
               if (pin && year !== null) {
                 markPracticeIfFuture('anthropeum', dailyDay)
                 const total = artifactScore(artifact, pin, year).total
-                setGuesses((previous) => [...previous, { pin, year, total }])
+                setRun((r) =>
+                  r.round === round && r.guesses.length === round
+                    ? { ...r, guesses: [...r.guesses, { pin, year, total }] }
+                    : r,
+                )
               }
             }}
           >

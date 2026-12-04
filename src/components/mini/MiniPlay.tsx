@@ -5,7 +5,9 @@ import { usePinnedBar } from '@/lib/use-pinned-bar'
 import { formatTime, logResult, isPracticeResult, markPracticeIfFuture } from '@/lib/results'
 import { runKey } from '@/lib/daily/saved-run'
 import {
+  clearMini,
   emptyMini,
+  miniCellMatches,
   miniElapsed,
   pauseMini,
   resumeMini,
@@ -90,10 +92,14 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
         return false
       }
     }),
-    [rebus, setRebus] = useState(false)
+    [rebus, setRebus] = useState<{ index: number; draft: string } | null>(null)
   // With Autocheck on, a reloaded grid shows its wrong letters again.
   const [wrong, setWrong] = useState<number[]>(() =>
-      autocheck ? puzzle.cells.flatMap((a, i) => (a && run.entries[i] && run.entries[i] !== a ? [i] : [])) : [],
+      autocheck
+        ? puzzle.cells.flatMap((a, i) =>
+            a && run.entries[i] && !miniCellMatches(puzzle, i, run.entries[i]!) ? [i] : [],
+          )
+        : [],
     ),
     [message, setMessage] = useState(''),
     [copied, setCopied] = useState(false)
@@ -179,15 +185,15 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     else if (offset < indices.length - 1) focus(indices[offset + 1]!)
     else nextClue(1)
   }
-  function enter(i: number, value: string) {
+  function enter(i: number, value: string, fromRebus = false) {
     if (paused || run.complete) return
     markPracticeIfFuture('mini', dailyDay)
-    const letters = value.toUpperCase().replace(/[^A-Z]/g, ''),
-      text = rebus ? letters : letters.slice(-1)
+    const upper = value.toUpperCase()
+    const text = fromRebus ? upper.trim() : upper.replace(/[^A-Z0-9–—-]/g, '').slice(-1)
     const r = current.current,
       entries = r.entries.map((v, j) => (j === i ? text : v))
-    const confirmed =
-      autocheck && text === puzzle.cells[i] ? [...new Set([...r.confirmed, i])] : r.confirmed.filter((j) => j !== i)
+    const correct = miniCellMatches(puzzle, i, text)
+    const confirmed = autocheck && correct ? [...new Set([...r.confirmed, i])] : r.confirmed.filter((j) => j !== i)
     const next = {
       ...r,
       entries,
@@ -200,9 +206,9 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     setClock(now)
     setMessage('')
     setWrong((previous) =>
-      autocheck && text && text !== puzzle.cells[i] ? [...new Set([...previous, i])] : previous.filter((j) => j !== i),
+      autocheck && text && !correct ? [...new Set([...previous, i])] : previous.filter((j) => j !== i),
     )
-    if (text && !rebus) advance()
+    if (text && !fromRebus) advance()
   }
   function help(reveal: boolean, scope: string) {
     const indices =
@@ -214,13 +220,13 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     const r = current.current,
       entries = reveal ? r.entries.map((v, i) => (indices.includes(i) ? (puzzle.cells[i] ?? '') : v)) : r.entries
     const confirmed = [
-      ...new Set([...r.confirmed, ...indices.filter((i) => entries[i] && entries[i] === puzzle.cells[i])]),
+      ...new Set([...r.confirmed, ...indices.filter((i) => entries[i] && miniCellMatches(puzzle, i, entries[i]!))]),
     ]
     // eslint-disable-next-line react-hooks/purity -- Called only by a help-button event, never while rendering.
     const now = Date.now()
     commit(finishMini({ ...r, entries, confirmed, assisted: true }, puzzle, now))
     setClock(now)
-    setWrong(indices.filter((i) => entries[i] && entries[i] !== puzzle.cells[i]))
+    setWrong(indices.filter((i) => entries[i] && !miniCellMatches(puzzle, i, entries[i]!)))
     setMessage(
       reveal
         ? 'Correct letters revealed. Assisted solve.'
@@ -241,25 +247,21 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
       filled = puzzle.cells.flatMap((a, i) => (a && r.entries[i] ? [i] : []))
     commit({
       ...r,
-      confirmed: [...new Set([...r.confirmed, ...filled.filter((i) => r.entries[i] === puzzle.cells[i])])],
+      confirmed: [...new Set([...r.confirmed, ...filled.filter((i) => miniCellMatches(puzzle, i, r.entries[i]!))])],
     })
-    setWrong(filled.filter((i) => r.entries[i] !== puzzle.cells[i]))
+    setWrong(filled.filter((i) => !miniCellMatches(puzzle, i, r.entries[i]!)))
   }
   function clearPuzzle() {
-    const r = { ...emptyMini(puzzle), assisted: run.assisted, firstSolveSeconds: run.firstSolveSeconds }
-    // eslint-disable-next-line react-hooks/purity -- Explicit clear-button event resets the active clock.
-    const now = Date.now()
-    // Undo puts back the letters and the clock as they were, without counting the seconds the grid sat cleared.
-    const prev = pauseMini(run, now)
-    undoable('Grid cleared and timer restarted', {
+    const prev = current.current
+    if (prev.complete) return
+    undoable('Grid cleared', {
       undo: () => {
-        const at = Date.now()
-        commit(resumeMini(prev, at))
-        setClock(at)
+        if (current.current.complete) return
+        commit({ ...current.current, entries: prev.entries, confirmed: prev.confirmed, pencil: prev.pencil })
+        setWrong(wrong)
       },
     })
-    commit(resumeMini(r, now))
-    setClock(now)
+    commit(clearMini(prev))
     setWrong([])
     setMessage('')
     focus(puzzle.cells.findIndex(Boolean))
@@ -438,7 +440,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                     autoCapitalize="characters"
                     spellCheck={false}
                     readOnly={run.complete}
-                    value={run.entries[i]}
+                    value={rebus?.index === i ? rebus.draft : run.entries[i]}
                     className="h-full w-full min-w-0 bg-transparent pt-2 text-center text-xl font-semibold outline-offset-[-3px]"
                     style={{
                       color: wrong.includes(i)
@@ -457,8 +459,26 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                       if (document.activeElement === e.currentTarget)
                         setDirection((d) => (d === 'Across' ? 'Down' : 'Across'))
                     }}
-                    onChange={(e) => enter(i, e.target.value)}
+                    onChange={(e) => {
+                      if (rebus?.index === i) setRebus({ index: i, draft: e.target.value })
+                      else enter(i, e.target.value)
+                    }}
+                    onBlur={() => {
+                      if (rebus?.index !== i) return
+                      setRebus(null)
+                      enter(i, rebus.draft, true)
+                    }}
                     onKeyDown={(e) => {
+                      if (rebus?.index === i && !(e.key === 'Escape' && e.shiftKey)) {
+                        e.stopPropagation()
+                        if (e.key === 'Tab') e.preventDefault()
+                        if (e.key === 'Enter' || e.key === 'Escape') {
+                          e.preventDefault()
+                          setRebus(null)
+                          if (e.key === 'Enter') enter(i, rebus.draft, true)
+                        }
+                        return
+                      }
                       // Alt+S, W or P checks the square, word or puzzle, and with Shift reveals it.
                       if (e.altKey && !e.metaKey && !e.ctrlKey) {
                         const scope = ({ KeyS: 'square', KeyW: 'word', KeyP: 'puzzle' } as const)[e.code as 'KeyS']
@@ -486,6 +506,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                       }
                       if (e.key === 'Escape' && e.shiftKey && !run.complete) {
                         e.preventDefault()
+                        setRebus(null)
                         setClock(Date.now())
                         commit(pauseMini(current.current, Date.now()))
                         return
@@ -495,17 +516,14 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                         enter(i, '')
                         return
                       }
-                      if (e.key === 'Escape') {
+                      if (e.key === 'Escape' && !run.complete) {
                         e.preventDefault()
-                        setRebus((v) => !v)
+                        setRebus({ index: i, draft: current.current.entries[i] ?? '' })
                         return
                       }
                       if (e.key === 'Enter') {
                         e.preventDefault()
-                        if (rebus) {
-                          setRebus(false)
-                          advance()
-                        } else nextClue(1)
+                        nextClue(1)
                         return
                       }
                       if (e.key === ' ') {
@@ -531,7 +549,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                         return
                       }
                       if (run.complete) return
-                      if (!rebus && /^[a-z]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
+                      if (!rebus && /^[a-z0-9–—-]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
                         e.preventDefault()
                         enter(i, e.key)
                         return

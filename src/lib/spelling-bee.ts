@@ -6,6 +6,8 @@
 
 export type Puzzle = { id: string; center: string; outer: string[]; answers: string[]; pangrams: string[]; max: number }
 
+export const BEE_MAX_ENTRY_LENGTH = 19
+
 export const RANKS: [string, number][] = [
   ['Beginner', 0],
   ['Good Start', 0.02],
@@ -75,6 +77,7 @@ export function makePuzzle(id: string, words: string[]): Puzzle {
  */
 export function check(entry: string, pz: Puzzle, found: string[]): string | null {
   if (entry.length < 4) return 'Too short'
+  if (entry.length > BEE_MAX_ENTRY_LENGTH) return 'Too long'
   if ([...entry].some((c) => !pz.id.includes(c))) return 'Bad letters'
   if (!entry.includes(pz.center)) return 'Missing center letter'
   if (found.includes(entry)) return 'Already found'

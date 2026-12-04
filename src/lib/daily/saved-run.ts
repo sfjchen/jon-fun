@@ -12,7 +12,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { siteDay } from '@/lib/daily'
-import { artifactScore, type Artifact } from '@/lib/artifact-scoring'
+import { artifactRunDone, artifactScore, restoreArtifactRun, type Artifact } from '@/lib/artifact-scoring'
 import { FIVEFOLD_TRIES } from '@/lib/daily/fivefold'
 import {
   getPlayer,
@@ -183,13 +183,16 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
     const key = runKey('anthropeum', day, date)
     return {
       key,
-      done: (v: unknown[] | null) => v?.length === artifacts.length,
+      done: (v: unknown) => artifactRunDone(restoreArtifactRun(v, artifacts.length), artifacts.length),
       fill: (s) => ({
-        [key]: (s.moves as { lat: number; lon: number; year: number }[]).map(({ year, ...pin }, i) => ({
-          pin,
-          year,
-          total: artifactScore(artifacts[i]!, pin, year).total,
-        })),
+        [key]: {
+          round: artifacts.length,
+          guesses: (s.moves as { lat: number; lon: number; year: number }[]).map(({ year, ...pin }, i) => ({
+            pin,
+            year,
+            total: artifactScore(artifacts[i]!, pin, year).total,
+          })),
+        },
       }),
     }
   },

@@ -12,8 +12,8 @@ import type { GameId, Stats } from '@/lib/results'
 import { dailyPuzzle } from '@/lib/daily/server'
 import { replayFivefold } from '@/lib/daily/fivefold'
 import { judgeAnswer } from '@/lib/daily/krillion'
-import { score as beeScore } from '@/lib/spelling-bee'
-import { findMatchingGroup, wordKey, type ConnectionsPuzzle } from '@/lib/connections'
+import { BEE_MAX_ENTRY_LENGTH, score as beeScore } from '@/lib/spelling-bee'
+import { findMatchingGroup, guessKey, wordKey, type ConnectionsPuzzle } from '@/lib/connections'
 import { artifactScore, type Artifact } from '@/lib/artifact-scoring'
 import { roomPoints } from '../headcount'
 import { replayKabloom } from '../kabloom'
@@ -62,7 +62,7 @@ import {
   replayOrbs,
   type OrbsRun,
 } from '../publisher-orbs'
-import type { MiniPuzzle } from '@/lib/mini'
+import { miniGridMatches, type MiniPuzzle } from '@/lib/mini'
 import { solvedCrossword } from '@/lib/puzzle-rooms/server'
 import { validRoomId } from '@/lib/puzzle-rooms/types'
 
@@ -110,7 +110,13 @@ export const VERIFIERS: Record<GameId, Verifier> = {
   // Spelling Bee sums the points of each distinct found word, every one of which must be on the day's answer list.
   bee: verifier(
     z
-      .array(z.string().regex(/^[a-z]{4,20}$/))
+      .array(
+        z
+          .string()
+          .min(4)
+          .max(BEE_MAX_ENTRY_LENGTH)
+          .regex(/^[a-z]+$/),
+      )
       .min(1)
       .max(500),
     async (day, found) => {
@@ -129,17 +135,23 @@ export const VERIFIERS: Record<GameId, Verifier> = {
     z.object({ guesses: z.array(z.array(z.string().max(60)).length(4)).max(7), gaveUp: z.boolean() }),
     async (day, { guesses, gaveUp }, stats) => {
       const pz = (await dailyPuzzle('connections', day)).puzzle as ConnectionsPuzzle
-      const found = new Set<string>(),
+      const available = new Set(pz.groups.flatMap((group) => group.words.map(wordKey)))
+      const found = new Set<ConnectionsPuzzle['groups'][number]>(),
         seen = new Set<string>()
       let mistakes = 0
       for (const g of guesses) {
         if (found.size === 4 || mistakes >= 4) return 'Guesses continue after the game ended'
-        const key = g.map(wordKey).sort().join('|')
+        const keys = g.map(wordKey)
+        if (new Set(keys).size !== 4 || keys.some((word) => !available.has(word)))
+          return 'A guess must use four distinct unsolved tiles'
+        const key = guessKey(g)
         if (seen.has(key)) return 'A guess is repeated'
         seen.add(key)
         const group = findMatchingGroup(pz.groups, g)
-        if (group) found.add(group.category)
-        else mistakes++
+        if (group) {
+          found.add(group)
+          for (const word of keys) available.delete(word)
+        } else mistakes++
       }
       if (found.size < 4 && mistakes < 4 && !gaveUp) return 'The game is not finished'
       if (found.size === 4 && stats.seconds !== undefined && stats.seconds < guesses.length * MIN_GUESS_SECONDS) {
@@ -150,10 +162,9 @@ export const VERIFIERS: Record<GameId, Verifier> = {
   ),
   // The Mini's grid must match the solution. Its time cannot be replayed, so the sent unassisted time is the score.
   // A grid finished with Check or Reveal (sent as not solved) is complete but unranked, stored as 0.
-  mini: verifier(z.array(z.string().max(10)), async (day, entries, stats) => {
+  mini: verifier(z.array(z.string().max(40)), async (day, entries, stats) => {
     const pz = (await dailyPuzzle('mini', day)).puzzle as MiniPuzzle
-    if (entries.length !== pz.cells.length || pz.cells.some((a, i) => a && entries[i] !== a))
-      return 'The grid is not solved'
+    if (!miniGridMatches(pz, entries)) return 'The grid is not solved'
     if (stats.solved === false) return { score: 0, stats: { solved: false } }
     if (stats.seconds === undefined) return 'Mini needs a completed solve time'
     if (stats.seconds < pz.cells.filter(Boolean).length * MIN_CELL_SECONDS)
