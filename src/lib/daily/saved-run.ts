@@ -14,6 +14,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { siteDay } from '@/lib/daily'
 import { artifactRunDone, artifactScore, restoreArtifactRun, type Artifact } from '@/lib/artifact-scoring'
 import { FIVEFOLD_TRIES } from '@/lib/daily/fivefold'
+import { famousRounds } from '@/lib/famous'
 import {
   getPlayer,
   isPracticeResult,
@@ -74,7 +75,7 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
   },
   famous: (day) => {
     const key = runKey('famous', day, day)
-    return { key, done: (v: unknown) => Array.isArray(v) && v.length === 5, fill: ({ moves }) => ({ [key]: moves }) }
+    return { key, done: (v: unknown) => Array.isArray(v) && v.length === famousRounds(day), fill: ({ moves }) => ({ [key]: moves }) }
   },
   fermi: (day) => {
     const key = runKey('fermi', day, day)

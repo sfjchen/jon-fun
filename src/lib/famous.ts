@@ -3,9 +3,15 @@
 import type { FamousEdition } from './publisher-editions/formats'
 
 export const FAMOUS_ROUNDS = 5
+export const FAMOUS_MAX_ROUNDS = 7
 export const FAMOUS_RUN_PREFIX = 'famous:v1'
 
 export type FamousTopic = FamousEdition['chain'][number]
+
+/** Returns the publisher's daily round count for the sheet date. */
+export function famousRounds(day: string): number {
+  return day >= '2026-12-05' ? FAMOUS_MAX_ROUNDS : FAMOUS_ROUNDS
+}
 
 /** Returns the browser storage key for one day's Who’s More Famous? run. */
 export function famousRunKey(day: string): string {
@@ -14,12 +20,12 @@ export function famousRunKey(day: string): string {
 
 /** Returns the topic with the greater published total in a pair. */
 export function famousWinner(left: FamousTopic, right: FamousTopic): FamousTopic {
-  return left.total > right.total ? left : right
+  return right.total > left.total ? right : left
 }
 
 /** Counts picks with the greater published total and rejects picks outside their comparison. */
 export function replayFamous({ chain }: FamousEdition, picks: readonly string[]): number | string {
-  if (picks.length !== FAMOUS_ROUNDS) return 'Who’s More Famous? needs five picks'
+  if (picks.length !== chain.length - 1) return 'Who’s More Famous? needs one pick in each comparison'
   let score = 0
   for (const [i, pick] of picks.entries()) {
     const left = chain[i]!
@@ -30,17 +36,25 @@ export function replayFamous({ chain }: FamousEdition, picks: readonly string[])
   return score
 }
 
+/** Returns the final score once a completed sheet has left the last reveal. */
+export function famousOutcome(puzzle: FamousEdition, picks: readonly string[], revealing: boolean) {
+  if (revealing) return null
+  const score = replayFamous(puzzle, picks)
+  return typeof score === 'number' ? score : null
+}
+
 /** Formats the share summary for a completed Who’s More Famous? sheet. */
 export function famousShareText(
   puzzle: Pick<FamousEdition, 'chain'> & { date: string; editionId: number | string },
   picks: readonly string[],
 ): string {
+  const rounds = puzzle.chain.length - 1
   const marks = picks
-    .slice(0, FAMOUS_ROUNDS)
+    .slice(0, rounds)
     .map((pick, i) => (pick === famousWinner(puzzle.chain[i]!, puzzle.chain[i + 1]!).id ? '🟩' : '🟥'))
     .join('')
   const score = replayFamous(puzzle, picks)
-  return `Who’s More Famous? #${puzzle.editionId} · ${puzzle.date}\n${marks}\n${typeof score === 'number' ? score : 0}/${FAMOUS_ROUNDS} · sfjc.dev/games/famous`
+  return `Who’s More Famous? #${puzzle.editionId} · ${puzzle.date}\n${marks}\n${typeof score === 'number' ? score : 0}/${rounds} · sfjc.dev/games/famous`
 }
 
 /** Builds an SVG polyline path for a topic's weekly trend series against a shared maximum. */

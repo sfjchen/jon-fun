@@ -7,8 +7,10 @@ import { VERIFIERS } from '../src/lib/daily/verify'
 import { publisherOrbsPlayable } from '../src/lib/daily/publisher-orbs-play'
 import {
   findOrbsAnswer,
+  orbsDayCounts,
   orbsDone,
   orbsOrbCount,
+  orbsResultMoves,
   orbsScored,
   orbsSize,
   orbsTyped,
@@ -145,7 +147,7 @@ test('a round replays its attempts into correct answers, misses and its end', ()
   ])
   assert.ok(full && orbsDone(orange, full))
   const maxed = replayOrbs(purple, [['apple'], ['pear'], ['peach'], ['plum'], ['mango']])
-  assert.deepEqual([maxed?.correct.length, maxed?.moves?.length, orbsOrbCount(purple, maxed!)], [4, 3, 3])
+  assert.deepEqual([maxed?.correct.length, maxed?.moves?.length, orbsOrbCount(purple, maxed!)], [4, 4, 3])
   const clues = { ...blue, starThresholds: [1, 1, 1] as [number, number, number] }
   const more = { id: 'x', hint: 'Fruit', answers: ['Apple'] }
   const themed = replayOrbs({ ...clues, clues: [...clues.clues, more] }, [
@@ -166,8 +168,12 @@ test('a round replays its attempts into correct answers, misses and its end', ()
     ['Quartz', 'Mineral'],
   ])
   assert.deepEqual([pairs?.correct, pairs?.misses, pairs?.wrong], [['a', 'b', 'c'], 1, [['Maple', 'Mineral']]])
+  const neutral = replayOrbs({ ...orange, ...strict }, [['Maple', 'Fish'], ['Maple', 'Fish']])
+  assert.deepEqual([neutral?.neutral, neutral?.misses, neutral?.moves], [[['Maple', 'Fish']], 0, [['Maple', 'Fish']]])
+  assert.equal(replayOrbs({ ...orange, ...strict }, [['Unknown', 'Fish']]), null)
   // A sorted item has 1 try: a miss closes it, and the round is over once every item has had its try.
   const sorting = { ...green, ...strict }
+  assert.equal(replayOrbs(sorting, [['s', 'Unknown']]), null)
   const sorted = replayOrbs(sorting, [['s', 'Liquid']])
   assert.deepEqual([sorted?.correct, sorted?.misses, sorted && orbsDone(sorting, sorted)], [[], 1, true])
   assert.equal(
@@ -242,6 +248,8 @@ test('written answers are judged like the original: pools, blocked names, parts 
   // A dictionary pool compares letters only and takes no near miss. 2 different numbers never match.
   const word = (guess: string) => findOrbsAnswer(guess, ['apple', 'pear'], purple.matching!)
   assert.deepEqual([word('Ap-ple 2'), word('aple')], ['apple', null])
+  // main-Cu5EbO2m.js Bn caps input before the dictionary filter.
+  assert.equal(orbsTyped('a'.repeat(99) + '-' + 'b', purple), 'a'.repeat(99))
   assert.equal(findOrbsAnswer('12346', ['12345'], blue.pools.n!), null)
   assert.deepEqual(blue.pools.p!.pool, { 'Vincent van Gogh': ['van Gogh'] })
 
@@ -330,6 +338,22 @@ test('a clue with several answers wants each of them, and an input mask refuses 
   assert.deepEqual([orbsSize(old), closed?.correct, closed?.misses], [3, ['r'], 1])
 })
 
+test('Orbs still needs the last round to end when its 3 orbs leave the day below 6', () => {
+  // main-Cu5EbO2m.js ls records complete, give-up or 3 hearts lost for each color in a below-6 day.
+  const purple = replayOrbs(fixture.purple, [['pear'], ['apple'], ['peach']])!
+  const ended = { correct: [], misses: 0, ended: true }
+  const runs = { orange: ended, green: ended, blue: ended, purple }
+  assert.equal(orbsScored(fixture.purple, purple), true)
+  assert.equal(orbsDayCounts(fixture, runs), false)
+  const revealed = playOrbs(fixture.purple, purple, [])!.run
+  const finished = playOrbs(fixture.purple, purple, ['mango'])!.run
+  for (const round of [revealed, finished]) {
+    assert.equal(orbsDayCounts(fixture, { ...runs, purple: round }), true)
+    assert.equal(orbsDone(fixture.purple, replayOrbs(fixture.purple, round.moves!)!), true)
+  }
+  assert.deepEqual(orbsResultMoves(fixture.purple, { ...finished, moves: purple.moves! }), [...purple.moves!, []])
+})
+
 test('the Orbs score check replays a finished publisher day and turns away unfinished or early ones', async (t) => {
   const day = '2026-11-26'
   const snapshot = {
@@ -362,13 +386,17 @@ test('the Orbs score check replays a finished publisher day and turns away unfin
   assert.ok(schema.safeParse(moves).success)
   assert.ok(schema.safeParse({ ...moves, orange: [['a'.repeat(400), 'b']] }).success)
   assert.equal(schema.safeParse({ ...moves, purple: undefined }).success, false)
-  assert.deepEqual(await check(day, moves as never, {}), { score: 6, stats: { n: 6, solved: false } })
+  assert.deepEqual(await check(day, moves as never, {}), { score: 6, stats: { n: 6, solved: true } })
   assert.equal(await check(day, { ...moves, purple: [['pear']] } as never, {}), 'Unfinished Orbs run')
   // As in the original, 6 orbs win the day while a round is still open.
   const won = { ...moves, orange: [...moves.orange.slice(0, 2), ['Trout', 'Fish']], purple: [['pear']] }
-  assert.deepEqual(await check(day, won as never, {}), { score: 6, stats: { n: 6, solved: false } })
+  assert.deepEqual(await check(day, won as never, {}), { score: 6, stats: { n: 6, solved: true } })
   // A round at 3 orbs is final without its last answer, and an answer found after the lives ran out adds nothing.
   const late = { ...moves, orange: [...moves.orange, ['Trout', 'Fish']], purple: [['pear'], ['mango'], ['apple']] }
-  assert.deepEqual(await check(day, late as never, {}), { score: 7, stats: { n: 7, solved: false } })
+  assert.deepEqual(await check(day, late as never, {}), { score: 7, stats: { n: 7, solved: true } })
+  const below = { orange: [[]], green: [[]], blue: [[]], purple: [['pear'], ['apple'], ['peach']] }
+  assert.equal(await check(day, below as never, {}), 'Unfinished Orbs run')
+  const ended = { ...below, purple: [...below.purple, []] }
+  assert.deepEqual(await check(day, ended as never, {}), { score: 3, stats: { n: 3, solved: false } })
   assert.match((await check('2026-11-25', moves as never, {})) as string, /ranks the publisher/)
 })

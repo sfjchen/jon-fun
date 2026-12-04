@@ -9,7 +9,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
-import { rooms, roomPoints, type Party, type Question, type Guess } from '@/lib/headcount'
+import { headcountOutcome, initialPie, rooms, roomPoints, type Party, type Question, type Guess } from '@/lib/headcount'
 import { runKey } from '@/lib/daily/saved-run'
 import { boardUrl, getPlayer, logResult, type BoardRow } from '@/lib/results'
 import { DoorScene, ExteriorScene, FoyerScene, RoomScene } from './scenes'
@@ -454,22 +454,13 @@ function Room({
   loadDraft: () => number[] | undefined
   onDraft: (values: number[]) => void
 }) {
-  const equalSplit =
-    q.type === 'pie'
-      ? q.options.map((_, i) =>
-          i === q.options.length - 1
-            ? 100 - Math.floor(100 / q.options.length) * (q.options.length - 1)
-            : Math.floor(100 / q.options.length),
-        )
-      : []
-
   const [values, setValues] = useState<number[]>(
     () =>
       loadDraft() ??
     (q.type === 'ranking'
       ? []
       : q.type === 'pie'
-        ? equalSplit
+        ? initialPie(q.options.length)
         : q.type === 'split'
           ? [50]
           : []),
@@ -883,6 +874,8 @@ function RoomReveal({
 export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
   const drafts = useRef<Record<number, number[]>>({})
   const key = runKey('headcount', puzzle.date, puzzle.date)
+  const pendingKey = 'pending-result:' + key
+  const pending = useRef(false)
   const [moves, setMoves] = useState<Guess[]>(() => {
     try {
       const v: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')
@@ -922,6 +915,22 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
   }, [puzzle.date])
 
   const points = moves.map((g, i) => roomPoints(puzzle.questions[i]!, g, puzzle.number)!)
+  const outcome = headcountOutcome(points, reveal)
+  const finishedScore = outcome?.score
+  useEffect(() => {
+    if (finishedScore === undefined) return
+    // A reload skips the reveal. Only a party this device has yet to submit needs to be sent.
+    try {
+      if (!pending.current && localStorage.getItem(pendingKey) !== '1') return
+    } catch {
+      if (!pending.current) return
+    }
+    logResult('headcount', finishedScore, rooms.length, puzzle.date, { moves, sourceDate: puzzle.date })
+    pending.current = false
+    try {
+      localStorage.removeItem(pendingKey)
+    } catch {}
+  }, [finishedScore, moves, pendingKey, puzzle.date])
   const total = points.reduce((a, b) => a + b, 0)
   const index = moves.length - (reveal ? 1 : 0)
   const q = puzzle.questions[index]
@@ -1131,19 +1140,15 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
                     else if (pts >= 15) playTone(soundOn, [523, 659, 784, 1047], 0.11)
                     else if (pts >= 8) playTone(soundOn, [523, 659, 784], 0.09)
                     else playTone(soundOn, [440, 220], 0.15)
+                    pending.current = next.length === rooms.length
                     try {
+                      if (pending.current) localStorage.setItem(pendingKey, '1')
                       localStorage.setItem(key, JSON.stringify(next))
                     } catch {
                       setNotice('Progress could not be saved on this device.')
                     }
                     setMoves(next)
                     setReveal(true)
-                    if (next.length === 5) {
-                      logResult('headcount', total + pts, 5, puzzle.date, {
-                        moves: next,
-                        sourceDate: puzzle.date,
-                      })
-                    }
                   }}
                 />
               ) : (

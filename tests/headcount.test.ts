@@ -4,9 +4,19 @@ import party from '../data/headcount/2026-11-26.json'
 import { siteDay } from '../src/lib/daily'
 import { headcountForDay } from '../src/lib/daily/headcount'
 import { VERIFIERS } from '../src/lib/daily/verify'
-import { headcountEdition, roomPoints } from '../src/lib/headcount'
+import { headcountEdition, headcountOutcome, initialPie, roomPoints } from '../src/lib/headcount'
 import { supabaseAdmin } from '../src/lib/supabase'
 import archived20261128 from './fixtures/publisher/headcount-2026-11-28.json'
+
+test('Headcount gives leftover pie points to the first slices and sends the party after the final reveal', () => {
+  // game-BDjs0JGU.js O0 initializes pie slices. next calls uc/js after the last reveal.
+  assert.deepEqual(initialPie(2), [50, 50])
+  assert.deepEqual(initialPie(3), [34, 33, 33])
+  assert.deepEqual(initialPie(4), [25, 25, 25, 25])
+  assert.equal(headcountOutcome([20, 19, 18, 17], false), null)
+  assert.equal(headcountOutcome([20, 19, 18, 17, 0], true), null)
+  assert.deepEqual(headcountOutcome([20, 19, 18, 17, 0], false), { score: 74, stats: { n: 5, solved: true } })
+})
 
 test('Headcount replays all five rooms and rejects malformed moves', () => {
   const board = headcountEdition.parse(party)

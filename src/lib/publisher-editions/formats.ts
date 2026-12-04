@@ -1,7 +1,7 @@
 /** Validates publisher-provided inputs for private local player development. */
 import { z } from 'zod'
 import { validDay } from '@/lib/daily'
-import { FAMOUS_ROUNDS } from '@/lib/famous'
+import { FAMOUS_MAX_ROUNDS, FAMOUS_ROUNDS, famousRounds } from '@/lib/famous'
 import { headcountEdition } from '@/lib/headcount'
 
 export const publisherGames = [
@@ -65,7 +65,7 @@ const famousTopic = z.looseObject({
 export const famousEdition = z.object({
   chain: z
     .array(famousTopic)
-    .length(FAMOUS_ROUNDS + 1)
+    .refine((chain) => [FAMOUS_ROUNDS + 1, FAMOUS_MAX_ROUNDS + 1].includes(chain.length))
     .refine((chain) =>
       chain.slice(1).every((topic, i) => {
         const previous = chain[i]!
@@ -480,7 +480,8 @@ export function validatePublisherEdition(game: PublisherGame, sourceDate: string
   if (game === 'kabloom') validateKabloom(payload)
   if (game === 'contexto') contextoEdition.parse(payload)
   if (game === 'crowdict') crowdictEdition.parse(payload)
-  if (game === 'famous') famousEdition.parse(payload)
+  if (game === 'famous' && famousEdition.parse(payload).chain.length !== famousRounds(sourceDate) + 1)
+    throw new Error('Wrong comparison count for the dated Who’s More Famous? sheet')
   if (game === 'fermi') fermiEdition.parse(payload)
   if (game === 'daily-roll') dailyRollEdition.parse(payload)
   if (game === 'plain') {

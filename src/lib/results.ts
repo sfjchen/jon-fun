@@ -1,4 +1,5 @@
 import { siteDay } from '@/lib/daily'
+import { FAMOUS_MAX_ROUNDS, famousRounds } from '@/lib/famous'
 import { rankAutochecked, type MiniRun } from '@/lib/mini'
 import {
   getDevicePlayer,
@@ -46,10 +47,10 @@ export const GAMES: Record<
   famous: {
     title: 'Who’s More Famous?',
     url: '/games/famous',
-    max: 5,
+    max: FAMOUS_MAX_ROUNDS,
     unit: 'picks',
     rules:
-      'Pick the topic with more search interest in 5 comparisons. A point per correct pick. Your first finished sheet ranks.',
+      'Pick the topic with more search interest in each comparison. A point per correct pick. Your first finished sheet ranks.',
   },
   fermi: {
     title: 'Fermi',
@@ -350,6 +351,7 @@ export function resultLabel(r: Result): string {
   }
   // The crossword is solved together, so each player's own number is the words they filled in.
   if (r.game === 'crossword' && r.score > 0 && r.stats.n !== undefined) return `Solved · ${r.stats.n}`
+  if (r.game === 'famous') return `${r.score}/${r.stats.max ?? famousRounds(r.day)}`
   // Hard-mode Wordle results carry the same * that Wordle puts on its own share text.
   return formatGameScore(r.game, r.score) + (r.game === 'fivefold' && r.stats.hard ? '*' : '')
 }

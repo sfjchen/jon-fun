@@ -2,16 +2,16 @@
 
 /**
  * Who’s More Famous? player: opens on the original's home card ("Play today's game") when unstarted, then plays
- * five ordered head-to-head comparisons from a dated sheet. Each round pairs the current topic against the next
+ * ordered head-to-head comparisons from a dated sheet. Each round pairs the current topic against the next
  * challenger; picking one reveals both totals with a counter, plots the hidden five-year trend series on a shared
- * scale, and advances until the five-round chain is complete.
+ * scale, and advances until the chain is complete.
  */
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import type { FamousPuzzle } from '@/lib/daily/famous'
 import {
-  FAMOUS_ROUNDS,
+  famousOutcome,
   famousRunKey,
   famousShareText,
   famousTrendPath,
@@ -118,7 +118,7 @@ function formatSearchCount(n: number): string {
   return n.toLocaleString('en-US')
 }
 
-/** Returns the end-screen rank label for a completed five-round sheet. */
+/** Returns the end-screen rank label for a completed sheet. */
 function famousVerdict(correct: number, total: number): string {
   const ratio = correct / Math.max(1, total)
   if (ratio >= 1) return 'Terminally online'
@@ -210,10 +210,13 @@ function TrendChart({
 }
 
 /**
- * Plays a five-round Who’s More Famous? sheet and syncs the finished score.
+ * Plays a Who’s More Famous? sheet and syncs the finished score.
  */
 export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle; dailyDay: string }) {
   const key = famousRunKey(dailyDay)
+  const rounds = puzzle.chain.length - 1
+  const pendingKey = 'pending-result:' + key
+  const pending = useRef(false)
   const [moves, setMoves] = useState<string[] | null>(null)
   const [started, setStarted] = useState(false)
   const [revealRound, setRevealRound] = useState<number | null>(null)
@@ -228,7 +231,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
         const value: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')
         const valid =
           Array.isArray(value) &&
-          value.length <= FAMOUS_ROUNDS &&
+          value.length <= rounds &&
           value.every(
             (id, i) => typeof id === 'string' && (id === puzzle.chain[i]?.id || id === puzzle.chain[i + 1]?.id),
           )
@@ -259,10 +262,31 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
     return () => cancelAnimationFrame(raf)
   }, [revealRound])
 
+  const finishedScore = moves ? famousOutcome(puzzle, moves, revealRound !== null) : null
+  useEffect(() => {
+    if (!moves || finishedScore === null) return
+    try {
+      if (!pending.current && localStorage.getItem(pendingKey) !== '1') return
+    } catch {
+      if (!pending.current) return
+    }
+    logResult('famous', finishedScore, rounds, dailyDay, {
+      moves,
+      solved: finishedScore === rounds,
+      sourceDate: puzzle.date,
+      puzzleId: String(puzzle.editionId),
+      max: rounds,
+    })
+    pending.current = false
+    try {
+      localStorage.removeItem(pendingKey)
+    } catch {}
+  }, [dailyDay, finishedScore, moves, pendingKey, puzzle.date, puzzle.editionId, rounds])
+
   if (!moves) return <p>Loading sheet…</p>
 
   const activeIndex = revealRound !== null ? revealRound : moves.length
-  const playing = activeIndex < FAMOUS_ROUNDS
+  const playing = activeIndex < rounds
   const onHome = !started && moves.length === 0
   const left = playing ? puzzle.chain[activeIndex]! : null
   const right = playing ? puzzle.chain[activeIndex + 1]! : null
@@ -277,28 +301,17 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
   const share = famousShareText(puzzle, moves)
   const dayNum = Number(puzzle.date.slice(-2)) || 1
 
-  /** Records one comparison pick, reveals the outcome, and logs the final score on round 5. */
+  /** Records one comparison pick and reveals the outcome. */
   function choose(pickId: string) {
-    if (!moves || revealed || moves.length >= FAMOUS_ROUNDS) return
+    if (!moves || revealed || moves.length >= rounds) return
     const round = moves.length
     const next = [...moves, pickId]
-    if (next.length === FAMOUS_ROUNDS) {
-      const finalScore = next.reduce(
-        (sum, id, i) => sum + (id === famousWinner(puzzle.chain[i]!, puzzle.chain[i + 1]!).id ? 1 : 0),
-        0,
-      )
-      logResult('famous', finalScore, FAMOUS_ROUNDS, dailyDay, {
-        moves: next,
-        solved: finalScore === FAMOUS_ROUNDS,
-        sourceDate: puzzle.date,
-        puzzleId: String(puzzle.editionId),
-        max: FAMOUS_ROUNDS,
-      })
-    }
+    pending.current = next.length === rounds
     setMoves(next)
     setRevealProgress(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0)
     setRevealRound(round)
     try {
+      if (pending.current) localStorage.setItem(pendingKey, '1')
       localStorage.setItem(key, JSON.stringify(next))
     } catch {
       setNotice('Progress is available only in this tab.')
@@ -344,7 +357,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
             <div className="space-y-1">
               <p className="text-xl font-extrabold text-[var(--ink)] sm:text-2xl">Play today&apos;s game</p>
               <p className="text-xs leading-relaxed text-[var(--ink-soft)] sm:text-sm">
-                5 rounds, about two minutes, one new game a day.
+                {rounds} rounds, about two minutes, one new game a day.
               </p>
             </div>
             <div className="famous-calendar-tile" aria-hidden="true">
@@ -373,14 +386,14 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
                 {playing ? (
                   <>
                     <span className="font-bold">{activeIndex + 1}</span>
-                    <span className="text-[var(--ink-soft)]">/{FAMOUS_ROUNDS}</span>
+                    <span className="text-[var(--ink-soft)]">/{rounds}</span>
                   </>
                 ) : (
                   <span className="font-bold">Done</span>
                 )}
               </span>
               <div className="flex items-center gap-1" aria-hidden="true">
-                {Array.from({ length: FAMOUS_ROUNDS }, (_, i) => {
+                {Array.from({ length: rounds }, (_, i) => {
                   const pick = moves[i]
                   const dot = !pick
                     ? playing && i === activeIndex
@@ -489,7 +502,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
                     data-hotkey="Enter Space"
                     onClick={() => setRevealRound(null)}
                   >
-                    {activeIndex + 1 < FAMOUS_ROUNDS ? 'Next comparison' : 'See result'}
+                    {activeIndex + 1 < rounds ? 'Next comparison' : 'See result'}
                   </button>
                 </div>
               )}
@@ -502,9 +515,9 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
                 Sheet #{puzzle.editionId}
               </p>
               <h2 className="text-3xl font-extrabold tabular-nums" data-testid="famous-result">
-                {correctCount}/{FAMOUS_ROUNDS}
+                {correctCount}/{rounds}
               </h2>
-              <p className="text-sm font-semibold text-[var(--pen-a)]">{famousVerdict(correctCount, FAMOUS_ROUNDS)}</p>
+              <p className="text-sm font-semibold text-[var(--pen-a)]">{famousVerdict(correctCount, rounds)}</p>
               <button
                 type="button"
                 onClick={async () => {
@@ -588,7 +601,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
             ))}
           </ul>
           <h2>How to play</h2>
-          <p>In each of 5 rounds, pick the topic you think people searched for more worldwide over the past 5 years.</p>
+          <p>In each round, pick the topic you think people searched for more worldwide over the past 5 years.</p>
         </footer>
       )}
 
@@ -626,7 +639,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
                 Picking a card reveals the <b className="text-[var(--pen-b)]">red curve</b> and counts up the hidden
                 total.
               </li>
-              <li>A daily sheet has 5 comparisons; use keys 1 / 2 or Left / Right arrows to pick.</li>
+              <li>This daily sheet has {rounds} comparisons; use keys 1 / 2 or Left / Right arrows to pick.</li>
             </ul>
           </div>
         </div>

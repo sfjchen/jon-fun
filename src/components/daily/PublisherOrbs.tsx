@@ -18,12 +18,14 @@ import {
   answerText,
   ORB_COLORS,
   ORB_LIVES,
+  ORBS_INPUT_LIMIT,
   ORBS_WIN,
   orbsAnswerName,
   orbsClueIds,
   orbsDayCounts,
   orbsDone,
   orbsOrbCount,
+  orbsResultMoves,
   orbsScored,
   orbsSlotted,
   orbsTyped,
@@ -432,11 +434,13 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
     }
     wrongCountRef.current = wrong.length
   }, [wrong.length])
-  // A wrong pair already tried cannot be picked again.
+  // A wrong or neutral pair already tried cannot be picked again.
   const tried = (side: 'itemA' | 'itemB', text: string) =>
     !!selection &&
     selection.side !== side &&
-    wrong.some(([a, b]) => (side === 'itemA' ? a === text && b === selection.text : a === selection.text && b === text))
+    [...wrong, ...(run.neutral ?? [])].some(([a, b]) =>
+      side === 'itemA' ? a === text && b === selection.text : a === selection.text && b === text,
+    )
 
   /** Picks a tile, or with a tile of the other column picked plays the pair. */
   function tap(side: 'itemA' | 'itemB', text: string) {
@@ -770,7 +774,7 @@ function Guess({
         autoComplete="off"
         autoCorrect="off"
         autoCapitalize="none"
-        maxLength={200}
+        maxLength={puzzle.original ? ORBS_INPUT_LIMIT : 200}
         placeholder={placeholder}
       />
       {slot === undefined ? (
@@ -1838,10 +1842,12 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
     return () => clearInterval(id)
   }, [])
   const untouched = ORB_COLORS.every((slot) => !progress[slot].correct.length && !progress[slot].misses)
-  // The day counts as in the original: won at 6 orbs, or done once every round's orbs are final.
+  // The day counts at 6 orbs or once every round ends or runs out of lives.
   const finished = orbsDayCounts(playable, progress)
-  // The rounds whose orbs are not final yet.
-  const left = ORB_COLORS.filter((slot) => !orbsScored(playable[slot], progress[slot]))
+  // The rounds still open: not ended and with lives left.
+  const left = ORB_COLORS.filter(
+    (slot) => !orbsDone(playable[slot], progress[slot]) && progress[slot].misses < ORB_LIVES,
+  )
   const ranked = day >= PUBLISHER_ORBS_RANKED_FROM && ORB_COLORS.every((slot) => progress[slot].moves)
   // A day with a move and orbs still to win shows as started on the shelf, including rounds synced from another device.
   useEffect(() => {
@@ -1880,9 +1886,11 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
   function sendDay(runs: Record<OrbColor, Progress>) {
     if (day < PUBLISHER_ORBS_RANKED_FROM || !orbsDayCounts(playable, runs)) return
     const score = ORB_COLORS.reduce((sum, slot) => sum + orbsOrbCount(playable[slot], runs[slot]), 0)
-    const moves = Object.fromEntries(ORB_COLORS.map((slot) => [slot, runs[slot].moves])) as Partial<OrbsMoves>
+    const moves = Object.fromEntries(
+      ORB_COLORS.map((slot) => [slot, orbsResultMoves(playable[slot], runs[slot])]),
+    ) as Partial<OrbsMoves>
     if (!ORB_COLORS.every((slot) => moves[slot])) return
-    logResult('orbs', score, score, day, { moves, solved: score === GAMES.orbs.max, sourceDate: day })
+    logResult('orbs', score, score, day, { moves, solved: score >= ORBS_WIN, sourceDate: day })
   }
 
   // A day that already counts sends its result on opening, so a win reached before wins counted at 6 orbs, or a send
@@ -1977,7 +1985,7 @@ function Edition({ edition, color }: { edition: PublisherOrbsEdition; color: Orb
         <p className={panel + ' my-3 text-center text-sm'} data-testid="orbs-left">
           {ORBS_WIN - total} more {ORBS_WIN - total === 1 ? 'orb wins' : 'orbs win'} the day. Otherwise it counts once{' '}
           {left.map((slot) => playable[slot].title).join(', ')} {left.length === 1 ? 'is' : 'are'} over: every answer
-          found, all 3 orbs, no lives left or answers revealed.
+          found, no lives left or answers revealed.
         </p>
       )}
       <nav aria-label="Publisher Orbs puzzles" className="daily-grid" data-arrows="grab">

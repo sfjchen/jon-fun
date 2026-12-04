@@ -1,9 +1,10 @@
 /**
- * Captures the six people or topics in an official dated Who's More Famous sheet.
+ * Captures the people or topics in an official dated Who's More Famous sheet.
  * Keeps the publisher's ordering, totals, weekly curves, credits and image references.
  */
 import { chromium } from 'playwright'
 import { shiftDay, siteDay, validDay } from '../src/lib/daily.ts'
+import { famousRounds } from '../src/lib/famous.ts'
 import { savePublisherEdition } from '../src/lib/publisher-editions/local.ts'
 
 const [first = siteDay(), last = first] = process.argv.slice(2)
@@ -20,17 +21,18 @@ try {
     const editionId = Number((await response.text()).match(/<title>[^<]*sheet N°(\d+)[^<]*<\/title>/i)?.[1])
     if (editionId !== 1 + (Date.parse(date) - Date.parse('2026-10-01')) / 86400000)
       throw new Error('Publisher sheet number does not match the date')
-    await page.getByText('1/5', { exact: true }).first().waitFor()
-    const chain = await page.evaluate(() => {
+    const rounds = famousRounds(date)
+    await page.getByText('1/' + rounds, { exact: true }).first().waitFor()
+    const chain = await page.evaluate((size) => {
       for (const button of document.querySelectorAll('button')) {
         const key = Object.keys(button).find((k) => k.startsWith('__reactFiber'))
         for (let f = button[key]; f; f = f.return) {
           const chain = f.memoizedProps?.chain
-          if (Array.isArray(chain) && chain.length === 6) return chain
+          if (Array.isArray(chain) && chain.length === size) return chain
         }
       }
       throw new Error('Missing publisher comparison chain')
-    })
+    }, rounds + 1)
     if (
       chain.some(
         (item) =>

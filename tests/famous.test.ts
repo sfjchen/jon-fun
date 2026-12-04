@@ -4,7 +4,16 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { famousForDay } from '../src/lib/daily/famous'
 import { VERIFIERS } from '../src/lib/daily/verify'
-import { famousRunKey, famousShareText, famousTrendPath, famousWinner, replayFamous } from '../src/lib/famous'
+import {
+  famousOutcome,
+  famousRounds,
+  famousRunKey,
+  famousShareText,
+  famousTrendPath,
+  famousWinner,
+  replayFamous,
+} from '../src/lib/famous'
+import { resultLabel } from '../src/lib/results'
 import { famousEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import synthetic from './fixtures/publisher/famous-synthetic.json'
 
@@ -16,8 +25,33 @@ test('Famous scores the greater total in each adjacent pair and rejects out-of-r
   assert.equal(replayFamous(puzzle, winners), 5)
   assert.equal(replayFamous(puzzle, misses), 0)
   assert.equal(replayFamous(puzzle, [...winners.slice(0, 3), ...misses.slice(3)]), 3)
-  assert.match(String(replayFamous(puzzle, winners.slice(0, 4))), /five picks/)
+  assert.match(String(replayFamous(puzzle, winners.slice(0, 4))), /one pick in each comparison/)
   assert.match(String(replayFamous(puzzle, [...winners.slice(0, 4), 'silver'])), /does not belong/)
+  const first = puzzle.chain[0]!
+  assert.equal(famousWinner(first, { ...first, id: 'tied' }).id, first.id)
+})
+
+test('Famous switches to 7 comparisons on December 5 and sends the full sheet after the final reveal', async (t) => {
+  // Community-BE__Bjlw.js R sets the round count; tg's ye calls he/Os from the final verdict.
+  const day = '2026-12-05'
+  assert.equal(famousRounds('2026-12-04'), 5)
+  assert.equal(famousRounds(day), 7)
+  const [first, second] = puzzle.chain
+  const chain = [...puzzle.chain, { ...first!, id: 'aluminum', total: 0 }, { ...second!, id: 'lead', total: 1 }]
+  const future = { ...synthetic, sourceDate: day, editionId: '66', payload: { chain } }
+  const picks = [...winners, chain[5]!.id, 'lead']
+  assert.throws(() => validatePublisherEdition('famous', day, { ...future, payload: synthetic.payload }), /count/)
+  assert.equal(famousOutcome(future.payload, picks.slice(0, 5), false), null)
+  assert.equal(famousOutcome(future.payload, picks, true), null)
+  assert.equal(famousOutcome(future.payload, picks, false), 7)
+  t.mock.method(globalThis, 'fetch', async () => Response.json(future))
+  const { check, moves } = VERIFIERS.famous
+  assert.deepEqual(await check(day, moves.parse(picks) as never, {}), {
+    score: 7,
+    stats: { n: 7, max: 7, solved: true, sourceDate: day, puzzleId: '66' },
+  })
+  assert.equal(resultLabel({ game: 'famous', day, score: 7, stats: { max: 7 } }), '7/7')
+  assert.equal(resultLabel({ game: 'famous', day: '2026-12-04', score: 4, stats: {} }), '4/5')
 })
 
 test('Famous refuses ambiguous pairs and incomplete sheets', () => {

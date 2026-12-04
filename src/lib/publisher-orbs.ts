@@ -234,6 +234,9 @@ export const orbsClueIds = (clue: Clue) =>
  */
 export const orbsSlotted = (clue: Clue) => orbsClueIds(clue).length > 1 && clue.hint.split('{{input}}').length > 2
 
+/** Caps the original's written answer fields before puzzle-specific masks. */
+export const ORBS_INPUT_LIMIT = 100
+
 /**
  * Types a guess the way the original's input does. A dictionary puzzle keeps letters and a domain lowercase letters
  * and periods. The puzzle's input mask, with the clue's own on top, then drops the characters outside `allow` and
@@ -243,6 +246,7 @@ export const orbsSlotted = (clue: Clue) => orbsClueIds(clue).length > 1 && clue.
 export function orbsTyped(raw: string, puzzle: WrittenPuzzle, clue?: Clue) {
   const matching = puzzle.type === 'themed' ? orbsListed(puzzle.pools, clue?.pool ?? '') : puzzle.matching
   if (!matching) return raw
+  raw = raw.slice(0, ORBS_INPUT_LIMIT)
   const mask: PublisherMask = { ...puzzle.inputMask, ...clue?.inputMask }
   const allowed = orbsListed({ letters: /[^a-zA-Z]/g, digits: /\D/g, alphanumeric: /[^a-zA-Z0-9]/g }, mask.allow ?? '')
   const banned = mask.disallowChars?.replace(/[\\\]^-]/g, '\\$&')
@@ -251,7 +255,7 @@ export function orbsTyped(raw: string, puzzle: WrittenPuzzle, clue?: Clue) {
   if (allowed) text = text.replace(allowed, '')
   if (banned) text = text.replace(new RegExp('[' + banned + ']', 'gi'), '')
   text = mask.case === 'upper' ? text.toUpperCase() : mask.case === 'lower' ? text.toLowerCase() : text
-  return mask.maxLength === undefined ? text : text.slice(0, mask.maxLength)
+  return text.slice(0, Math.min(mask.maxLength ?? ORBS_INPUT_LIMIT, ORBS_INPUT_LIMIT))
 }
 
 /**
@@ -291,12 +295,12 @@ export function orbsScored(puzzle: PublisherPuzzle, run: OrbsRun) {
 export const ORBS_WIN = 6
 
 /**
- * Tells whether a day counts, by the original's outcome: won at 6 orbs, or done once every round's orbs are final.
+ * Tells whether a day counts, by the original's outcome: won at 6 orbs, or done once every round ends or runs out of lives.
  * Rounds still open after a win go on scoring, so the day's total can grow to 12.
  */
 export function orbsDayCounts(puzzles: Record<OrbColor, PublisherPuzzle>, runs: Record<OrbColor, OrbsRun>) {
   const total = ORB_COLORS.reduce((sum, c) => sum + orbsOrbCount(puzzles[c], runs[c]), 0)
-  return total >= ORBS_WIN || ORB_COLORS.every((c) => orbsScored(puzzles[c], runs[c]))
+  return total >= ORBS_WIN || ORB_COLORS.every((c) => orbsDone(puzzles[c], runs[c]) || runs[c].misses >= ORB_LIVES)
 }
 
 /**
@@ -438,12 +442,17 @@ export function judgeOrbs(puzzle: PublisherPuzzle, run: OrbsRun, move: OrbsMove)
   if (first === undefined) return null
   if (puzzle.type === 'bijection') {
     if (second === undefined) return null
+    const available = puzzle.pairs.filter((entry) => !correct.includes(entry.id))
+    if (puzzle.original && (!available.some((p) => p.itemA === first) || !available.some((p) => p.itemB === second)))
+      return null
     const matches = (pair: { itemA: string; itemB: string }) => pair.itemA === first && pair.itemB === second
-    const pair = puzzle.pairs.find((entry) => !correct.includes(entry.id) && matches(entry))
+    const pair = available.find(matches)
     const neutral = puzzle.neutralPairs?.find(matches)
     const wrong = puzzle.expectedWrong?.find(matches)
     // By the original's rules a wrong pair tried again is free.
-    const tried = puzzle.original && (run.wrong ?? []).some(([left, right]) => left === first && right === second)
+    const tried =
+      puzzle.original &&
+      [...(run.wrong ?? []), ...(run.neutral ?? [])].some(([left, right]) => left === first && right === second)
     const miss = tried
       ? 'You already tried that match.'
       : (pairNudge(puzzle, first, second) ?? 'Try a different match.')
@@ -451,13 +460,14 @@ export function judgeOrbs(puzzle: PublisherPuzzle, run: OrbsRun, move: OrbsMove)
       id: pair?.id ?? null,
       message: pair?.display ?? neutral?.display ?? wrong?.display ?? (pair ? 'Match found.' : miss),
       neutral: !!neutral || !!tried,
+      ...(puzzle.original && neutral && !tried && { keep: [first, second] }),
       ...(puzzle.original && !pair && !neutral && !tried && { wrong: [first, second] }),
     }
   }
   if (puzzle.type === 'categorization') {
     const closed = puzzle.original ? (run.wrong ?? []).map(([id]) => id) : []
     const item = puzzle.items.find((entry) => entry.id === first && ![...correct, ...closed].includes(entry.id))
-    if (!item || second === undefined) return null
+    if (!item || second === undefined || (puzzle.original && !puzzle.categories.includes(second))) return null
     if (item.category === second) return { id: item.id, message: item.reveal ?? 'Correct category.' }
     // By the original's rules an item has 1 try: a miss closes it and shows where it belongs.
     return puzzle.original
@@ -529,8 +539,8 @@ export function judgeOrbs(puzzle: PublisherPuzzle, run: OrbsRun, move: OrbsMove)
  * Applies 1 attempt to a round and returns the new state with the publisher's feedback line, or null when the round
  * is over or cannot take the attempt. An answer found twice and a free miss change nothing, apart from a non-answer
  * accepted for the first time, which the run keeps. A long list has no lives but keeps its misses. `[]` ends the round
- * at any time. Once the orbs are final the round goes on for fun: a miss costs no life, the attempts are no longer
- * kept, and an answer found after the lives ran out does not score. By the original's rules the last pair of a
+ * at any time. Once the orbs are final the round goes on for fun: a miss costs no life and an answer found after the
+ * lives ran out does not score. At 3 orbs, keeps the moves needed to replay completion. The last pair of a
  * matching round is matched along with the pair before it. `refused` marks a guess the input mask turned away.
  */
 export function playOrbs(
@@ -540,9 +550,12 @@ export function playOrbs(
 ): { run: OrbsRun; message: string; refused?: boolean | undefined } | null {
   if (orbsDone(puzzle, run)) return null
   const fun = orbsScored(puzzle, run)
-  const moves = run.moves && !fun ? [...run.moves, move] : run.moves
-  const next = (change: Partial<OrbsRun>) => ({ ...run, ...change, ...(moves && { moves }) })
-  if (!move.length) return { run: next({ ended: true }), message: '' }
+  const next = (change: Partial<OrbsRun>, closes = false) => ({
+    ...run,
+    ...change,
+    ...(run.moves && (!fun || (closes && run.misses < ORB_LIVES)) && { moves: [...run.moves, move] }),
+  })
+  if (!move.length) return { run: next({ ended: true }, true), message: '' }
   const result = judgeOrbs(puzzle, run, move)
   if (!result) return null
   const { id, message, neutral, refused, keep, wrong } = result
@@ -551,13 +564,16 @@ export function playOrbs(
     const scored = run.misses >= ORB_LIVES ? { scored: run.scored ?? run.correct.length } : {}
     const open = puzzle.type === 'bijection' && puzzle.original ? puzzle.pairs.filter((pair) => pair.id !== id) : []
     const [last, more] = open.filter((pair) => !run.correct.includes(pair.id))
-    return { run: next({ correct: [...run.correct, id, ...(last && !more ? [last.id] : [])], ...scored }), message }
+    return { run: next({ correct: [...run.correct, id, ...(last && !more ? [last.id] : [])], ...scored }, true), message }
   }
   if (keep) return { run: next({ neutral: [...(run.neutral ?? []), keep] }), message }
   const lives = !fun && puzzle.type !== 'long-list'
   if (neutral || (!lives && !wrong)) return { run, message, refused }
   const misses = run.misses + (lives ? 1 : 0)
-  return { run: next({ misses, ...(wrong && { wrong: [...(run.wrong ?? []), wrong] }) }), message }
+  return {
+    run: next({ misses, ...(wrong && { wrong: [...(run.wrong ?? []), wrong] }) }, puzzle.type === 'categorization'),
+    message,
+  }
 }
 
 /**
@@ -571,4 +587,12 @@ export function replayOrbs(puzzle: PublisherPuzzle, moves: OrbsMove[]): OrbsRun 
     run = next.run
   }
   return run
+}
+
+/** Ends a restored 3-orb round on replay if it finished when only scoring moves were saved. */
+export function orbsResultMoves(puzzle: PublisherPuzzle, run: OrbsRun) {
+  const moves = run.moves
+  if (!moves || !orbsDone(puzzle, run) || orbsOrbCount(puzzle, run) !== 3) return moves
+  const replay = replayOrbs(puzzle, moves)
+  return replay && !orbsDone(puzzle, replay) && orbsOrbCount(puzzle, replay) === 3 ? [...moves, []] : moves
 }
