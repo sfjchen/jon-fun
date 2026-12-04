@@ -25,6 +25,17 @@ export type Guess = number[]
 export const rooms = ['Kitchen', 'Living Room', 'Backyard', 'Basement', 'Rooftop']
 const bounded = (points: number) => Math.max(0, Math.min(20, Math.round(points)))
 
+/** Divides 100 whole percentage points across the slices, giving any remainder to the first slices. */
+export function initialPie(size: number): Guess {
+  return Array.from({ length: size }, (_, i) => Math.floor(100 / size) + Number(i < 100 % size))
+}
+
+/** Returns a completed party's result after the last reveal, or null while it is still in progress. */
+export function headcountOutcome(points: readonly number[], revealing: boolean) {
+  if (points.length !== rooms.length || revealing) return null
+  return { score: points.reduce((sum, pts) => sum + pts, 0), stats: { n: rooms.length, solved: true } }
+}
+
 /** Crowd shares within this many points count as a tie (publisher's Xs). */
 const TIE = 2
 /** Parties before #5 scored rankings and underdogs by plain rank (publisher's Vo). */

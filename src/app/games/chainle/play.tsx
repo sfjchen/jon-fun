@@ -7,7 +7,7 @@
 import Link from 'next/link'
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type InputHTMLAttributes } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
-import { chainlePoints } from '@/lib/chainle-score'
+import { chainleOutcome, chainlePoints } from '@/lib/chainle-score'
 import type { ChainlePuzzle } from '@/lib/daily/chainle'
 import { runKey } from '@/lib/daily/saved-run'
 import { logResult } from '@/lib/results'
@@ -916,6 +916,8 @@ function AnimatedNumber({ to, from = 0, duration = 0.8, instant = false }: { to:
 
 export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   const key = runKey('chainle', puzzle.date, puzzle.date)
+  const pendingKey = 'pending-result:' + key
+  const pending = useRef(false)
   const [moves, setMoves] = useState<string[] | null>(null)
   const [started, setStarted] = useState(false)
   const [served, setServed] = useState<{ run: string; points: number[] }>({ run: '', points: [] })
@@ -993,6 +995,25 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
     const timer = setTimeout(() => setCopiedLabel(null), 2200)
     return () => clearTimeout(timer)
   }, [copiedLabel])
+
+  const points = (moves ?? []).map((word, i) =>
+    puzzle.scoring ? (served.run === run ? (served.points[i] ?? null) : null) : chainlePoints(puzzle.pairs[i]!, word),
+  )
+  const finishedScore = chainleOutcome(points, revealedIdx !== null)?.score
+  useEffect(() => {
+    if (!moves || finishedScore === undefined) return
+    // A restored run skips the last reveal, but only a locally pending result needs to be sent.
+    try {
+      if (!pending.current && localStorage.getItem(pendingKey) !== '1') return
+    } catch {
+      if (!pending.current) return
+    }
+    logResult('chainle', finishedScore, 5, puzzle.date, { moves, sourceDate: puzzle.date })
+    pending.current = false
+    try {
+      localStorage.removeItem(pendingKey)
+    } catch {}
+  }, [finishedScore, moves, pendingKey, puzzle.date])
 
   if (!moves) return <p className="chainle-board">Loading round…</p>
 
@@ -1110,9 +1131,6 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
     )
   }
 
-  const points = moves.map((word, i) =>
-    puzzle.scoring ? (served.run === run ? served.points[i]! : null) : chainlePoints(puzzle.pairs[i]!, word),
-  )
   const total = points.reduce<number>((a, b) => a + (b ?? 0), 0)
   const ready = !points.includes(null)
   const shown = ready ? total.toLocaleString('en-US') : '…'
@@ -1147,7 +1165,6 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
     }
 
     const next = [...moves!, raw]
-    let scored = total + chainlePoints(round, raw)
     if (puzzle.scoring) {
       setBusy(true)
       const judged = await judge(puzzle.date, next)
@@ -1157,17 +1174,17 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
         return setNotice(judged.refused ?? judged.error ?? 'Could not score the guess.')
       }
       setServed({ run: next.join(' '), points: judged.points })
-      scored = judged.points.reduce((a, b) => a + b, 0)
     }
 
     setNotice('')
-    if (next.length === 5) logResult('chainle', scored, 5, puzzle.date, { moves: next, sourceDate: puzzle.date })
     const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setLatched(false)
     setLinking(!reduced)
     setMoves(next)
     setRevealedIdx(moves!.length)
+    pending.current = next.length === 5
     try {
+      if (pending.current) localStorage.setItem(pendingKey, '1')
       localStorage.setItem(key, JSON.stringify(next))
     } catch {
       setNotice('Progress is available only in this tab.')

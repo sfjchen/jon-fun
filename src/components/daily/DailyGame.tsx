@@ -101,7 +101,7 @@ const HOW: Record<DailyGameId, string[]> = {
     'The climb ends at the summit or when a clock runs out.',
   ],
   famous: [
-    '5 comparisons. Pick the topic with more search interest over the last 5 years.',
+    'Pick the topic with more search interest over the last 5 years in each comparison.',
     'The right topic stays on as the next comparison’s left side, with its total showing.',
   ],
   fermi: [

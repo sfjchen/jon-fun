@@ -15,9 +15,10 @@ import { judgeAnswer } from '@/lib/daily/krillion'
 import { BEE_MAX_ENTRY_LENGTH, score as beeScore } from '@/lib/spelling-bee'
 import { findMatchingGroup, guessKey, wordKey, type ConnectionsPuzzle } from '@/lib/connections'
 import { artifactScore, type Artifact } from '@/lib/artifact-scoring'
-import { roomPoints } from '../headcount'
+import { headcountOutcome, roomPoints } from '../headcount'
+import { chainleOutcome } from '../chainle-score'
 import { replayKabloom } from '../kabloom'
-import { FAMOUS_ROUNDS, replayFamous } from '../famous'
+import { FAMOUS_MAX_ROUNDS, FAMOUS_ROUNDS, replayFamous } from '../famous'
 import { FERMI_ROUNDS, replayFermi } from '../fermi'
 import {
   WORLDLE_EMBLEM_MAX_GUESSES,
@@ -56,6 +57,7 @@ import { publisherOrbsForDay } from './publisher-orbs'
 import { publisherOrbsPlayable } from './publisher-orbs-play'
 import {
   ORB_COLORS,
+  ORBS_WIN,
   orbsDayCounts,
   orbsOrbCount,
   PUBLISHER_ORBS_RANKED_FROM,
@@ -205,22 +207,20 @@ export const VERIFIERS: Record<GameId, Verifier> = {
   ),
   headcount: verifier(z.array(z.array(z.number()).min(1).max(4)).length(5), async (day, moves) => {
     const party = await headcountForDay(day)
-    let score = 0
+    const scores: number[] = []
     for (const [i, guess] of moves.entries()) {
       const points = roomPoints(party.questions[i]!, guess, party.number)
       if (points === null) return 'Invalid Headcount guess'
-      score += points
+      scores.push(points)
     }
-    return { score, stats: { n: 5, solved: true } }
+    return headcountOutcome(scores, false) ?? 'Incomplete Headcount party'
   }),
   chainle: verifier(z.array(z.string().trim().min(1).max(64)).length(5), async (day, moves) => {
-    // A word the original would refuse never reaches a saved run, so a replayed one scores 0.
-    const judged = await chainleJudge(day, moves)
-    const score = judged.reduce<number>((sum, points) => sum + (typeof points === 'number' ? points : 0), 0)
-    return { score, stats: { n: 5, solved: score === 5000 } }
+    return chainleOutcome(await chainleJudge(day, moves), false) ?? 'Invalid Chainle guess'
   }),
-  famous: verifier(z.array(z.string().min(1).max(120)).length(FAMOUS_ROUNDS), async (day, picks) => {
+  famous: verifier(z.array(z.string().min(1).max(120)).min(FAMOUS_ROUNDS).max(FAMOUS_MAX_ROUNDS), async (day, picks) => {
     const sheet = await famousForDay(day)
+    const rounds = sheet.chain.length - 1
     const score = replayFamous(sheet, picks)
     return typeof score === 'string'
       ? score
@@ -228,8 +228,8 @@ export const VERIFIERS: Record<GameId, Verifier> = {
           score,
           stats: {
             n: score,
-            max: FAMOUS_ROUNDS,
-            solved: score === FAMOUS_ROUNDS,
+            max: rounds,
+            solved: score === rounds,
             sourceDate: sheet.date,
             puzzleId: String(sheet.editionId),
           },
@@ -253,7 +253,7 @@ export const VERIFIERS: Record<GameId, Verifier> = {
       }
       if (!orbsDayCounts(playable, runs)) return 'Unfinished Orbs run'
       const score = ORB_COLORS.reduce((sum, color) => sum + orbsOrbCount(playable[color], runs[color]), 0)
-      return { score, stats: { n: score, solved: score === 12 } }
+      return { score, stats: { n: score, solved: score >= ORBS_WIN } }
     },
   ),
   // Krillion re-judges each round's accepted answer against the original's answer list. A round sends '' when nothing

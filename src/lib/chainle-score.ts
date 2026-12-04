@@ -64,6 +64,13 @@ export function chainlePoints(pair: ChainleRound, guess: string): number {
   return published?.points ?? (pair.related?.includes(key) ? 500 : 0)
 }
 
+/** Totals 5 scored rounds after the last reveal. A refused or unscored word cannot finish a run. */
+export function chainleOutcome(points: readonly (number | string | null)[], revealing: boolean) {
+  if (revealing || points.length !== 5 || !points.every((p) => typeof p === 'number')) return null
+  const score = points.reduce((sum, p) => sum + p, 0)
+  return { score, stats: { n: 5, solved: score === 5000 } }
+}
+
 /**
  * Scores a guess as chainle.io does, or returns why the original would turn the word away without using the guess.
  * Each clue's reach is the guess's closeness to it over the best answer's, raised to 0.7, and the points are 1,000

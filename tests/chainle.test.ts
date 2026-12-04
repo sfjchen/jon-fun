@@ -2,11 +2,20 @@
 
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { chainleLinks, chainlePoints, chainleRelated, chainleSpacePoints } from '../src/lib/chainle-score'
+import { chainleLinks, chainleOutcome, chainlePoints, chainleRelated, chainleSpacePoints } from '../src/lib/chainle-score'
 import { chainleForDay, chainleJudge, chainleSpace } from '../src/lib/daily/chainle'
 import { VERIFIERS } from '../src/lib/daily/verify'
 import recorded from './fixtures/chainle-original-scores.json'
 import synthetic from './fixtures/publisher/chainle-synthetic.json'
+
+test('Chainle sends 5 judged rounds after advancing from the last reveal', () => {
+  // index-DaGi9Vda.js Pf advances to done, then the final screen calls dm/em with 5 accepted guesses.
+  assert.equal(chainleOutcome([1000, 1000, 1000, 1000], false), null)
+  assert.equal(chainleOutcome([1000, 1000, 1000, 1000, 0], true), null)
+  assert.equal(chainleOutcome([1000, 1000, 1000, 1000, null], false), null)
+  assert.deepEqual(chainleOutcome([1000, 1000, 1000, 1000, 0], false), { score: 4000, stats: { n: 5, solved: false } })
+  assert.deepEqual(chainleOutcome([1000, 1000, 1000, 1000, 1000], false), { score: 5000, stats: { n: 5, solved: true } })
+})
 
 test('an unlisted guess needs a positive archive link to every clue and cannot repeat a clue', () => {
   const pairs = [
@@ -68,6 +77,8 @@ test('an edition from 2026-11-30 is judged by the word space, on the server and 
   assert.deepEqual(judged, [636, 1000, 1000, 707, 1000])
   assert.equal(typeof (await chainleJudge('2026-11-30', ['cages']))[0], 'string')
   const check = VERIFIERS.chainle
-  const moves = check.moves.parse(['ring', 'compound', 'data', 'topic', 'cages'])
-  assert.deepEqual(await check.check('2026-11-30', moves as never, {}), { score: 3343, stats: { n: 5, solved: false } })
+  const moves = check.moves.parse(['ring', 'compound', 'data', 'topic', 'activism'])
+  assert.deepEqual(await check.check('2026-11-30', moves as never, {}), { score: 4343, stats: { n: 5, solved: false } })
+  const refused = check.moves.parse(['ring', 'compound', 'cages', 'topic', 'activism'])
+  assert.equal(await check.check('2026-11-30', refused as never, {}), 'Invalid Chainle guess')
 })
