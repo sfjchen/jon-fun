@@ -118,7 +118,8 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     puzzle.clues.find((c) => c.cells.includes(active))
   const paused = run.activeSince === null && !run.complete
   const { area, pinned } = usePinnedBar<HTMLDivElement>()
-  const seconds = Math.floor(miniElapsed(run, clock) / 1000)
+  // The running clock counts whole seconds like the original. A solved grid shows the saved time, rounded to nearest.
+  const seconds = (run.complete ? Math.round : Math.floor)(miniElapsed(run, clock) / 1000)
   useEffect(() => {
     const timer = setInterval(() => {
       setClock(Date.now())

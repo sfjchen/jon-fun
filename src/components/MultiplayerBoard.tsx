@@ -15,9 +15,9 @@ const GAMES = [
   { id: 'set', label: 'Set', href: '/games/triples' },
 ]
 /**
- * Formats milliseconds as seconds, or a dash when missing.
+ * Formats milliseconds as whole seconds, rounded to nearest like every other game time, or a dash when missing.
  */
-const sec = (ms: number | null) => (ms == null ? '-' : `${(ms / 1000).toFixed(1)}s`)
+const sec = (ms: number | null) => (ms == null ? '-' : `${Math.round(ms / 1000)}s`)
 
 /**
  * Loads and renders the table for the chosen game and window.
