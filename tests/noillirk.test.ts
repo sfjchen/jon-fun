@@ -13,6 +13,7 @@ import {
   noillirkPeople,
   noillirkPercentile,
   noillirkRunKey,
+  noillirkSharedScore,
   noillirkShareText,
   noillirkTitle,
   noillirkTopPercent,
@@ -25,6 +26,20 @@ import todayFixture from './fixtures/publisher/crowdict-2026-12-01.json'
 
 const todayPuzzle = crowdictEdition.parse(todayFixture.payload)
 const pastPuzzle = crowdictEdition.parse(pastFixture.payload)
+
+test('Noillirk totals Classic Crowd share dots and rejects mismatched dates, modes and people counts', () => {
+  const dots = '🟡🟠🟣🔵⚪⚫⚫⚫⚫⚫'
+  const tabletop = `Crowdict #50 · 🧍13/100\r\n${dots}\r\nOwn Lane`
+  const climb = `Crowdict #50 · 219m\nForest\n${dots}\nOwn Lane`
+  assert.equal(noillirkSharedScore(tabletop, '2026-12-03'), 345)
+  assert.equal(noillirkSharedScore(climb, '2026-12-03'), 345)
+  assert.equal(noillirkSharedScore('Noillirk #50 · 🧍0/100\n⚫⚫⚫⚫⚫⚫⚫⚫⚫⚫\nFree Thinker', '2026-12-03'), 0)
+  assert.equal(noillirkSharedScore(tabletop, '2026-12-02'), null)
+  assert.equal(noillirkSharedScore(tabletop.replace('13/100', '99/100'), '2026-12-03'), null)
+  assert.equal(noillirkSharedScore(tabletop.replace('🧍13/100', 'Krillion-style · ★ 345'), '2026-12-03'), null)
+  assert.equal(noillirkSharedScore(climb.replace(dots, '🟡'), '2026-12-03'), null)
+  assert.equal(noillirkSharedScore('345', '2026-12-03'), null)
+})
 
 test('Noillirk scores all #1 answers to the 2500 cap on real 2026-12-01 board', () => {
   assert.equal(NOILLIRK_ROUND_MS, 30_000)
