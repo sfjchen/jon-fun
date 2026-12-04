@@ -90,7 +90,7 @@ export default function DayPicker({ day, today, minDay, maxDay, go, className = 
           type="button"
           className={arrow}
           aria-label="Previous day"
-          title="Previous day (Shift+←)"
+          title="Shift+←"
           data-keys={keys ? 'ArrowLeft' : undefined}
           disabled={day <= minDay}
           onClick={() => go(shiftDay(day, -1))}
@@ -122,7 +122,7 @@ export default function DayPicker({ day, today, minDay, maxDay, go, className = 
           type="button"
           className={arrow}
           aria-label="Next day"
-          title="Next day (Shift+→)"
+          title="Shift+→"
           data-keys={keys ? 'ArrowRight' : undefined}
           disabled={maxDay !== undefined && day >= maxDay}
           onClick={() => go(shiftDay(day, 1))}
