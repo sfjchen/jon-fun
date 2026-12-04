@@ -2,7 +2,8 @@
 
 /*
  * Day stepper shared by the game header and the Daily drawer: ‹ and › step 1 day, the date field jumps anywhere in
- * range, and Today returns to today. The left and right arrow keys step days and T returns to today.
+ * range, and Today returns to today. Shift+← → step days from anywhere, the plain arrows while the picker is in use,
+ * and T returns to today.
  */
 
 import { useEffect, useRef } from 'react'
@@ -48,7 +49,9 @@ export default function DayPicker({ day, today, minDay, maxDay, go, className = 
       const modal = document.querySelector('[aria-modal="true"]')
       if (modal && !modal.contains(el)) return
       const typing = isTypingTarget(t)
-      if (!(inside || armed || (keys && !typing))) return
+      // Shift+← → step days from anywhere outside a text field, so the plain arrows stay with the game.
+      const shifted = e.shiftKey && !typing && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')
+      if (!(inside || armed || shifted || (keys && !typing))) return
       const to =
         e.key === 'ArrowLeft'
           ? shiftDay(day, -1)
@@ -87,6 +90,7 @@ export default function DayPicker({ day, today, minDay, maxDay, go, className = 
           type="button"
           className={arrow}
           aria-label="Previous day"
+          title="Previous day (Shift+←)"
           data-keys={keys ? 'ArrowLeft' : undefined}
           disabled={day <= minDay}
           onClick={() => go(shiftDay(day, -1))}
@@ -118,6 +122,7 @@ export default function DayPicker({ day, today, minDay, maxDay, go, className = 
           type="button"
           className={arrow}
           aria-label="Next day"
+          title="Next day (Shift+→)"
           data-keys={keys ? 'ArrowRight' : undefined}
           disabled={maxDay !== undefined && day >= maxDay}
           onClick={() => go(shiftDay(day, 1))}

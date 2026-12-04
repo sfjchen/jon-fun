@@ -14,7 +14,9 @@ export const JUMP_KEY: KeyRow = ['Ctrl/⌘ K', 'Jump to any game or page']
 /** The keys of the shared daily header (`DayNav`), listed after the game's own. */
 export const SHARED_KEYS: KeyRow[] = [
   ['?', 'How to play and keys (outside a text square)'],
-  ['← → T', 'Previous day, next day, today (click the date first)'],
+  ['Shift+← →', 'Previous or next day'],
+  ['← → T', 'Previous day, next day, today (after clicking the date)'],
+  ['Shift+H', 'Home'],
   JUMP_KEY,
 ]
 

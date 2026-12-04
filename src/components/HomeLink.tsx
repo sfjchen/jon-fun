@@ -43,6 +43,7 @@ export function HomeLink({ variant = 'default', className = '', 'data-testid': t
     <Link
       href="/"
       aria-label="Home"
+      title="Home (Shift+H)"
       data-testid={testId ?? 'home-link'}
       className={`inline-flex shrink-0 items-center ${variantClass[variant]} ${className}`}
     >

@@ -8,6 +8,7 @@
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { isTypingTarget } from '@/lib/keyboard'
 import { GAMES, GAME_IDS } from '@/lib/results'
 import { HOME_ITEMS } from '@/lib/site-links'
 import { COLLECTION_PLAYERS } from '@/lib/publisher-collection'
@@ -53,7 +54,7 @@ function search(q: string): Item[] {
 }
 
 /**
- * Renders the menu while open and listens for Cmd/Ctrl+K anywhere on the site.
+ * Renders the menu while open and listens for Cmd/Ctrl+K anywhere on the site, and for Shift+H, which goes home.
  */
 export default function QuickJump() {
   const router = useRouter()
@@ -71,9 +72,21 @@ export default function QuickJump() {
         setOpen((o) => !o)
       }
     }
+    // Shift+H goes home from any page, outside text fields. It runs before the games' own keys, so none types an H.
+    const onHome = (e: KeyboardEvent) => {
+      if (!e.shiftKey || e.metaKey || e.ctrlKey || e.altKey || e.code !== 'KeyH' || isTypingTarget(e.target)) return
+      if (location.pathname === '/') return
+      e.preventDefault()
+      e.stopPropagation()
+      router.push('/')
+    }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
+    window.addEventListener('keydown', onHome, true)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('keydown', onHome, true)
+    }
+  }, [router])
   if (!open) return null
   const list = search(q)
   const close = () => {
