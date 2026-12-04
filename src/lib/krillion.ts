@@ -291,9 +291,8 @@ export type KrillionRun = {
 export function newKrillionRun(): KrillionRun {
   return { phase: 'ready', index: 0, endsAt: null, draft: '', outcomes: [] }
 }
-// The original reads each prompt for 3 s (krillion.io PREVIEW_MS) before the 25 s answer clock. The owner removed that
-// wait on 2026-11-20, so it stays 0 until the owner decides whether to bring it back.
-const KRILLION_PREVIEW_MS = 0
+// The original reads each prompt for 3 s (krillion.io PREVIEW_MS) before the 25 s answer clock (owner, 2026-12-03).
+const KRILLION_PREVIEW_MS = 3000
 export const KRILLION_ANSWER_MS = 25000
 
 /** Starts the reading clock before the 25-second answer window. */

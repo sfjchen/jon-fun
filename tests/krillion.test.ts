@@ -8,8 +8,9 @@ import {
   newKrillionRun,
 } from '../src/lib/krillion'
 
-test('Krillion has no reading wait before the answer clock, as the owner set on 2026-11-20', () => {
+test('Krillion opens the answer field after a 3-second reading window', () => {
   const begin = beginKrillionRound(newKrillionRun(), 1000)
-  assert.equal(isKrillionPreview(begin, 1000), false)
-  assert.equal(begin.endsAt, 26000)
+  assert.equal(isKrillionPreview(begin, 3999), true)
+  assert.equal(isKrillionPreview(begin, 4000), false)
+  assert.equal(begin.endsAt, 29000)
 })

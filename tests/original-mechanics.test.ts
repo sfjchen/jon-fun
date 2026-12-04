@@ -58,7 +58,7 @@ test('Krillion reload cannot reset an expired timer', () => {
   let r = beginKrillionRound(newKrillionRun(), 1000)
   r = restoreKrillionRun(r, 4500)
   assert.equal(r.phase, 'answering')
-  assert.equal(r.endsAt, 26000)
+  assert.equal(r.endsAt, 29000)
   const expired = restoreKrillionRun(r, 30000)
   assert.equal(expired.phase, 'feedback')
   assert.equal(expired.outcomes[0]?.score, 0)
@@ -71,10 +71,10 @@ test('Krillion clock stands still while the page is closed', () => {
   const left = pauseKrillionRun(beginKrillionRound(newKrillionRun(), 1000), 6000)
   const back = restoreKrillionRun(JSON.parse(JSON.stringify(left)), 900000)
   assert.equal(back.phase, 'answering')
-  assert.equal(back.endsAt, 920000)
+  assert.equal(back.endsAt, 923000)
   assert.equal(back.pausedAt, undefined)
   const late = beginKrillionRound(newKrillionRun(), 1000)
-  assert.equal(pauseKrillionRun(late, 26000), late)
+  assert.equal(pauseKrillionRun(late, 29000), late)
 })
 test('Original same-day Krillion key reproduces the completed reference run and includes exact aliases', async () => {
   const answers = ['Zootopia', 'Taco', 'Rhinoceros', 'Michael Jordan', 'Louisville', 'Apple', 'Jett']
