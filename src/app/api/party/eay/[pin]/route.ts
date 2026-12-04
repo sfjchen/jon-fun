@@ -1,3 +1,6 @@
+/**
+ * Handles EAY player actions and round transitions.
+ */
 import { NextRequest, NextResponse } from 'next/server'
 import { v4 as uuidv4 } from 'uuid'
 import { supabaseAdmin as supabase } from '@/lib/supabase'
@@ -6,112 +9,67 @@ import { shuffle } from '@/lib/random'
 import { ANSWER_MAX_LEN, PARTY_PHASE_SECONDS_DEFAULT } from '@/lib/party/constants'
 import { EAY_INTAKE_QUESTIONS } from '@/lib/party/prompts-eay'
 import { FIBBAGE_SUGGESTED_LIES } from '@/lib/party/prompts-fibbage'
+import { addScore, transitionRoom, TRANSITION_PHASE } from '@/lib/party/room'
 
 type OptRow = { text: string; truth: boolean; authorId: string | null }
 type FinalPairSlot = { text: string; isTruth: boolean }
 
-async function bumpRoom(pin: string, patch: Record<string, unknown>, nowIso: string) {
-  const { data: room } = await supabase.from('party_rooms').select('version').eq('pin', pin).single()
-  await supabase
-    .from('party_rooms')
-    .update({
-      ...patch,
-      updated_at: nowIso,
-      last_activity: nowIso,
-      version: (room?.version ?? 0) + 1,
-    })
-    .eq('pin', pin)
-}
-
-async function addScore(pin: string, playerId: string, delta: number) {
-  const { data: p } = await supabase
-    .from('party_players')
-    .select('score')
-    .eq('room_pin', pin)
-    .eq('player_id', playerId)
-    .single()
-  await supabase
-    .from('party_players')
-    .update({ score: (p?.score ?? 0) + delta })
-    .eq('room_pin', pin)
-    .eq('player_id', playerId)
-}
-
-async function seedEayRoundsAfterIntake(
-  pin: string,
-  playerList: { player_id: string; name: string }[],
-  nowIso: string,
-) {
-  await supabase.from('party_eay_rounds').delete().eq('room_pin', pin)
+/**
+ * Creates a round for each player with an intake answer.
+ */
+async function seedEayRoundsAfterIntake(pin: string, playerList: { player_id: string; name: string }[]) {
+  const { error: clearError } = await supabase.from('party_eay_rounds').delete().eq('room_pin', pin)
+  if (clearError) throw clearError
   let sort = 0
   for (const pl of playerList) {
-    const { data: intakes } = await supabase
+    const { data: intakes, error: intakeError } = await supabase
       .from('party_eay_intake')
       .select('*')
       .eq('room_pin', pin)
       .eq('player_id', pl.player_id)
+    if (intakeError) throw intakeError
     const answers = intakes ?? []
     if (answers.length === 0) continue
     const pick = answers[Math.floor(Math.random() * answers.length)]!
     const qMeta = EAY_INTAKE_QUESTIONS.find((q) => q.id === pick.question_id)
     const template = (qMeta?.template ?? 'Something about {name}').replace('{name}', pl.name)
-    await supabase.from('party_eay_rounds').insert({
-      id: uuidv4(),
-      room_pin: pin,
-      round_index: sort + 1,
-      subject_player_id: pl.player_id,
-      question_id: pick.question_id,
-      question_template: template,
-      truth: pick.answer,
-      option_order: null,
-    })
-    sort++
+    const { error } = await supabase.from('party_eay_rounds').upsert(
+      {
+        id: uuidv4(),
+        room_pin: pin,
+        round_index: ++sort,
+        subject_player_id: pl.player_id,
+        question_id: pick.question_id,
+        question_template: template,
+        truth: pick.answer,
+        option_order: null,
+      },
+      { onConflict: 'room_pin,round_index', ignoreDuplicates: true },
+    )
+    if (error) throw error
   }
-  const deadline = new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString()
-  const { data: r } = await supabase.from('party_rooms').select('settings,version').eq('pin', pin).single()
-  await supabase
-    .from('party_rooms')
-    .update({
-      phase: 'eay_lie',
-      round_index: 1,
-      step_index: 0,
-      deadline_at: deadline,
-      updated_at: nowIso,
-      last_activity: nowIso,
-      version: (r?.version ?? 0) + 1,
-    })
-    .eq('pin', pin)
 }
 
-async function setFinalVotePairForStep(pin: string, playerList: { player_id: string }[], step: number, nowIso: string) {
-  const subject = playerList[step]
-  if (!subject) return
-  const { data: row } = await supabase
+/**
+ * Returns a shuffled final answer pair for the given subject.
+ */
+async function loadFinalVotePair(pin: string, subjectId: string): Promise<FinalPairSlot[]> {
+  const { data: row, error } = await supabase
     .from('party_eay_final')
-    .select('*')
+    .select('truth_text,lie_text')
     .eq('room_pin', pin)
-    .eq('player_id', subject.player_id)
+    .eq('player_id', subjectId)
     .single()
-  if (!row) return
-  const pair: FinalPairSlot[] = shuffle([
+  if (error) throw error
+  return shuffle([
     { text: row.truth_text, isTruth: true },
     { text: row.lie_text, isTruth: false },
   ])
-  const { data: room } = await supabase.from('party_rooms').select('settings,version').eq('pin', pin).single()
-  const settings = { ...(room?.settings as Record<string, unknown>), eayFinalPair: pair }
-  await supabase
-    .from('party_rooms')
-    .update({
-      step_index: step,
-      settings,
-      deadline_at: new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString(),
-      updated_at: nowIso,
-      last_activity: nowIso,
-      version: (room?.version ?? 0) + 1,
-    })
-    .eq('pin', pin)
 }
 
+/**
+ * Handles submissions and advances the room when a round is ready.
+ */
 export async function POST(request: NextRequest, { params }: { params: Promise<{ pin: string }> }) {
   try {
     const { pin } = await params
@@ -128,6 +86,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const { data: room, error: re } = await supabase.from('party_rooms').select('*').eq('pin', pin).single()
     if (re || !room || room.game_kind !== 'eay') {
       return NextResponse.json({ error: 'Room not found' }, { status: 404 })
+    }
+    if (room.phase === TRANSITION_PHASE) {
+      return NextResponse.json({ success: true, room })
     }
 
     const { data: players } = await supabase
@@ -180,10 +141,13 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         }
       }
       if (allDone) {
-        await seedEayRoundsAfterIntake(
+        const deadline = new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString()
+        return await transitionRoom(
           pin,
-          playerList.map((p) => ({ player_id: p.player_id, name: p.name })),
+          { phase: 'eay_lie', round_index: 1, step_index: 0, deadline_at: deadline },
           now,
+          room,
+          () => seedEayRoundsAfterIntake(pin, playerList),
         )
       }
       return NextResponse.json({ success: true })
@@ -221,15 +185,18 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         for (const row of lies ?? []) {
           opts.push({ text: row.lie_text, truth: false, authorId: row.player_id })
         }
-        const shuffled = shuffle(opts)
-        await supabase
-          .from('party_eay_rounds')
-          .update({ option_order: shuffled as unknown as OptRow[] })
-          .eq('id', currentEay.id)
-        await bumpRoom(
+        return await transitionRoom(
           pin,
           { phase: 'eay_pick', deadline_at: new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString() },
           now,
+          room,
+          async () => {
+            const { error } = await supabase
+              .from('party_eay_rounds')
+              .update({ option_order: shuffle(opts) })
+              .eq('id', currentEay.id)
+            if (error) throw error
+          },
         )
       }
       return NextResponse.json({ success: true })
@@ -262,36 +229,37 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       const picked = new Set((picks ?? []).map((p) => p.player_id))
       const allPicked = pickers.every((p) => picked.has(p.player_id))
       if (allPicked) {
-        const mult = room.round_index <= 2 ? room.round_index : 2
-        const truthIdx = order.findIndex((o) => o.truth)
-        const fullPicks = (await supabase.from('party_eay_picks').select('*').eq('round_id', currentEay.id)).data ?? []
-        let repBonus = 0
-        for (const pk of fullPicks) {
-          if (pk.picked_index === truthIdx) {
-            await addScore(pin, pk.player_id, 1000 * mult)
-            repBonus++
-          } else {
-            const opt = order[pk.picked_index]
-            if (opt && !opt.truth && opt.authorId) {
-              const { data: lr } = await supabase
-                .from('party_eay_lies')
-                .select('from_suggestion')
-                .eq('round_id', currentEay.id)
-                .eq('player_id', opt.authorId)
-                .single()
-              const half = lr?.from_suggestion ? 0.5 : 1
-              await addScore(pin, opt.authorId, Math.floor(500 * mult * half))
+        return await transitionRoom(pin, { phase: 'eay_scores', deadline_at: null }, now, room, async () => {
+          const mult = room.round_index <= 2 ? room.round_index : 2
+          const truthIdx = order.findIndex((o) => o.truth)
+          const fullPicks =
+            (await supabase.from('party_eay_picks').select('*').eq('round_id', currentEay.id)).data ?? []
+          let repBonus = 0
+          for (const pk of fullPicks) {
+            if (pk.picked_index === truthIdx) {
+              await addScore(pin, pk.player_id, 1000 * mult)
+              repBonus++
+            } else {
+              const opt = order[pk.picked_index]
+              if (opt && !opt.truth && opt.authorId) {
+                const { data: lr } = await supabase
+                  .from('party_eay_lies')
+                  .select('from_suggestion')
+                  .eq('round_id', currentEay.id)
+                  .eq('player_id', opt.authorId)
+                  .single()
+                const half = lr?.from_suggestion ? 0.5 : 1
+                await addScore(pin, opt.authorId, Math.floor(500 * mult * half))
+              }
             }
           }
-        }
-        await addScore(pin, currentEay.subject_player_id, 1000 * repBonus)
+          await addScore(pin, currentEay.subject_player_id, 1000 * repBonus)
 
-        const { data: likes } = await supabase.from('party_eay_likes').select('*').eq('round_id', currentEay.id)
-        for (const lk of likes ?? []) {
-          await addScore(pin, lk.to_player_id, 5)
-        }
-
-        await bumpRoom(pin, { phase: 'eay_scores', deadline_at: null }, now)
+          const { data: likes } = await supabase.from('party_eay_likes').select('*').eq('round_id', currentEay.id)
+          for (const lk of likes ?? []) {
+            await addScore(pin, lk.to_player_id, 5)
+          }
+        })
       }
       return NextResponse.json({ success: true })
     }
@@ -319,36 +287,32 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       }
       if (room.phase === 'eay_scores') {
         const maxR = eayRounds?.length ?? 0
+        const deadline = new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString()
         if (room.round_index >= maxR) {
-          const { data: r0 } = await supabase.from('party_rooms').select('settings,version').eq('pin', pin).single()
-          const nextSettings = { ...(r0?.settings as Record<string, unknown>) }
+          const nextSettings = { ...room.settings }
           delete nextSettings.eayFinalPair
-          await supabase
-            .from('party_rooms')
-            .update({
+          return await transitionRoom(
+            pin,
+            {
               phase: 'eay_final_submit',
               round_index: maxR + 1,
               step_index: 0,
               settings: nextSettings,
-              deadline_at: new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString(),
-              updated_at: now,
-              last_activity: now,
-              version: (r0?.version ?? 0) + 1,
-            })
-            .eq('pin', pin)
-          return NextResponse.json({ success: true })
+              deadline_at: deadline,
+            },
+            now,
+            room,
+          )
         }
-        const deadline = new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString()
-        await bumpRoom(
+        return await transitionRoom(
           pin,
-          { phase: 'eay_lie', round_index: (room.round_index ?? 1) + 1, step_index: 0, deadline_at: deadline },
+          { phase: 'eay_lie', round_index: room.round_index + 1, step_index: 0, deadline_at: deadline },
           now,
+          room,
         )
-        return NextResponse.json({ success: true })
       }
       if (room.phase === 'eay_final_scores') {
-        await bumpRoom(pin, { phase: 'finished', deadline_at: null }, now)
-        return NextResponse.json({ success: true })
+        return await transitionRoom(pin, { phase: 'finished', deadline_at: null }, now, room)
       }
       return NextResponse.json({ error: 'Nothing to advance' }, { status: 400 })
     }
@@ -372,19 +336,19 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       const { data: finals } = await supabase.from('party_eay_final').select('player_id').eq('room_pin', pin)
       const have = new Set((finals ?? []).map((f) => f.player_id))
       const allIn = playerList.every((p) => have.has(p.player_id))
-      if (allIn) {
-        const { data: r0 } = await supabase.from('party_rooms').select('settings,version').eq('pin', pin).single()
-        await supabase
-          .from('party_rooms')
-          .update({
+      if (allIn && playerList[0]) {
+        const pair = await loadFinalVotePair(pin, playerList[0].player_id)
+        return await transitionRoom(
+          pin,
+          {
             phase: 'eay_final_vote',
             step_index: 0,
-            updated_at: now,
-            last_activity: now,
-            version: (r0?.version ?? 0) + 1,
-          })
-          .eq('pin', pin)
-        await setFinalVotePairForStep(pin, playerList, 0, now)
+            settings: { ...room.settings, eayFinalPair: pair },
+            deadline_at: new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString(),
+          },
+          now,
+          room,
+        )
       }
       return NextResponse.json({ success: true })
     }
@@ -428,28 +392,34 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       const voted = new Set((fpicks ?? []).map((f) => f.voter_player_id))
       const allVoted = voters.every((v) => voted.has(v.player_id))
       if (allVoted) {
-        const correctIdx = pair.findIndex((p) => p.isTruth)
-        const full =
-          (
-            await supabase
-              .from('party_eay_final_picks')
-              .select('*')
-              .eq('room_pin', pin)
-              .eq('subject_player_id', subject.player_id)
-          ).data ?? []
-        for (const pk of full) {
-          if (pk.choice_index === correctIdx) {
-            await addScore(pin, pk.voter_player_id, 500)
-          } else {
-            await addScore(pin, subject.player_id, 250)
-          }
-        }
         const nextStep = step + 1
-        if (nextStep >= playerList.length) {
-          await bumpRoom(pin, { phase: 'eay_final_scores', deadline_at: null }, now)
-        } else {
-          await setFinalVotePairForStep(pin, playerList, nextStep, now)
-        }
+        const nextSubject = playerList[nextStep]
+        const patch = nextSubject
+          ? {
+              phase: 'eay_final_vote',
+              step_index: nextStep,
+              settings: { ...room.settings, eayFinalPair: await loadFinalVotePair(pin, nextSubject.player_id) },
+              deadline_at: new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString(),
+            }
+          : { phase: 'eay_final_scores', deadline_at: null }
+        return await transitionRoom(pin, patch, now, room, async () => {
+          const correctIdx = pair.findIndex((p) => p.isTruth)
+          const full =
+            (
+              await supabase
+                .from('party_eay_final_picks')
+                .select('*')
+                .eq('room_pin', pin)
+                .eq('subject_player_id', subject.player_id)
+            ).data ?? []
+          for (const pk of full) {
+            if (pk.choice_index === correctIdx) {
+              await addScore(pin, pk.voter_player_id, 500)
+            } else {
+              await addScore(pin, subject.player_id, 250)
+            }
+          }
+        })
       }
       return NextResponse.json({ success: true })
     }

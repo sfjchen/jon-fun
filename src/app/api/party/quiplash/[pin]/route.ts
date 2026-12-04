@@ -1,3 +1,6 @@
+/**
+ * Handles Quiplash player actions and round transitions.
+ */
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin as supabase } from '@/lib/supabase'
 import { validateRoomPin } from '@/lib/poker'
@@ -5,31 +8,11 @@ import { ANSWER_MAX_LEN, PARTY_PHASE_SECONDS_DEFAULT, PARTY_VOTE_SECONDS_DEFAULT
 import { QUIPLASH_FINAL_PROMPTS } from '@/lib/party/prompts-quiplash'
 import { scoreFinalRound, scoreHeadToHead } from '@/lib/party/quiplash-scoring'
 import { seedQuiplashRound2 } from '@/lib/party/quiplash-round2'
+import { addScore, transitionRoom, TRANSITION_PHASE } from '@/lib/party/room'
 
-async function bumpRoom(pin: string, patch: Record<string, unknown>, nowIso: string) {
-  const { data: room } = await supabase.from('party_rooms').select('version').eq('pin', pin).single()
-  await supabase
-    .from('party_rooms')
-    .update({
-      ...patch,
-      updated_at: nowIso,
-      last_activity: nowIso,
-      version: (room?.version ?? 0) + 1,
-    })
-    .eq('pin', pin)
-}
-
-async function addScore(pin: string, playerId: string, delta: number) {
-  const { data: p } = await supabase
-    .from('party_players')
-    .select('score')
-    .eq('room_pin', pin)
-    .eq('player_id', playerId)
-    .single()
-  const next = (p?.score ?? 0) + delta
-  await supabase.from('party_players').update({ score: next }).eq('room_pin', pin).eq('player_id', playerId)
-}
-
+/**
+ * Handles submissions and advances the room when a round is ready.
+ */
 export async function POST(request: NextRequest, { params }: { params: Promise<{ pin: string }> }) {
   try {
     const { pin } = await params
@@ -47,6 +30,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const { data: room, error: re } = await supabase.from('party_rooms').select('*').eq('pin', pin).single()
     if (re || !room || room.game_kind !== 'quiplash') {
       return NextResponse.json({ error: 'Room not found' }, { status: 404 })
+    }
+    if (room.phase === TRANSITION_PHASE) {
+      return NextResponse.json({ success: true, room })
     }
 
     const { data: players } = await supabase
@@ -111,7 +97,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       }
       if (complete) {
         const deadline = new Date(Date.now() + PARTY_VOTE_SECONDS_DEFAULT * 1000).toISOString()
-        await bumpRoom(
+        return await transitionRoom(
           pin,
           {
             phase: round === 1 ? 'quiplash_1_vote' : 'quiplash_2_vote',
@@ -119,6 +105,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
             deadline_at: deadline,
           },
           now,
+          room,
         )
       } else {
         await supabase.from('party_rooms').update({ last_activity: now }).eq('pin', pin)
@@ -174,30 +161,19 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
           eligibleVoters: eligible.length,
           roundMultiplier: mult,
         })
-        await addScore(pin, m.player_a, ptsA)
-        await addScore(pin, m.player_b, ptsB)
-
         const nextStep = step + 1
-        if (nextStep >= (matchups?.length ?? 0)) {
-          await bumpRoom(
-            pin,
-            {
-              phase: round === 1 ? 'quiplash_1_scores' : 'quiplash_2_scores',
-              step_index: 0,
-              deadline_at: null,
-            },
-            now,
-          )
-        } else {
-          await bumpRoom(
-            pin,
-            {
-              step_index: nextStep,
-              deadline_at: new Date(Date.now() + PARTY_VOTE_SECONDS_DEFAULT * 1000).toISOString(),
-            },
-            now,
-          )
-        }
+        const patch =
+          nextStep >= (matchups?.length ?? 0)
+            ? { phase: round === 1 ? 'quiplash_1_scores' : 'quiplash_2_scores', step_index: 0, deadline_at: null }
+            : {
+                phase,
+                step_index: nextStep,
+                deadline_at: new Date(Date.now() + PARTY_VOTE_SECONDS_DEFAULT * 1000).toISOString(),
+              }
+        return await transitionRoom(pin, patch, now, room, async () => {
+          await addScore(pin, m.player_a, ptsA)
+          await addScore(pin, m.player_b, ptsB)
+        })
       } else {
         await supabase.from('party_rooms').update({ last_activity: now }).eq('pin', pin)
       }
@@ -211,28 +187,36 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       const phase = room.phase as string
       if (phase === 'quiplash_1_scores') {
         const ids = playerList.map((p) => p.player_id)
-        const se = await seedQuiplashRound2(pin, ids, now)
-        if (se.error) return NextResponse.json({ error: se.error }, { status: 500 })
-        return NextResponse.json({ success: true })
+        const deadline = new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString()
+        return await transitionRoom(
+          pin,
+          { phase: 'quiplash_2_answer', round_index: 2, step_index: 0, deadline_at: deadline },
+          now,
+          room,
+          () => seedQuiplashRound2(pin, ids),
+        )
       }
       if (phase === 'quiplash_2_scores') {
         const fp = QUIPLASH_FINAL_PROMPTS[Math.floor(Math.random() * QUIPLASH_FINAL_PROMPTS.length)]!
-        await supabase.from('party_quiplash_final_prompt').upsert({
-          room_pin: pin,
-          prompt_text: fp,
-          round_index: 3,
-        })
         const deadline = new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString()
-        await bumpRoom(
+        return await transitionRoom(
           pin,
           { phase: 'quiplash_final_answer', round_index: 3, step_index: 0, deadline_at: deadline },
           now,
+          room,
+          async () => {
+            const { error } = await supabase
+              .from('party_quiplash_final_prompt')
+              .upsert(
+                { room_pin: pin, prompt_text: fp, round_index: 3 },
+                { onConflict: 'room_pin', ignoreDuplicates: true },
+              )
+            if (error) throw error
+          },
         )
-        return NextResponse.json({ success: true })
       }
       if (phase === 'quiplash_final_scores') {
-        await bumpRoom(pin, { phase: 'finished', deadline_at: null }, now)
-        return NextResponse.json({ success: true })
+        return await transitionRoom(pin, { phase: 'finished', deadline_at: null }, now, room)
       }
       return NextResponse.json({ error: 'Nothing to advance' }, { status: 400 })
     }
@@ -259,13 +243,14 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       const have = new Set((ans ?? []).map((a) => a.player_id))
       const allAns = playerList.every((p) => have.has(p.player_id))
       if (allAns) {
-        await bumpRoom(
+        return await transitionRoom(
           pin,
           {
             phase: 'quiplash_final_vote',
             deadline_at: new Date(Date.now() + PARTY_VOTE_SECONDS_DEFAULT * 1000).toISOString(),
           },
           now,
+          room,
         )
       }
       return NextResponse.json({ success: true })
@@ -304,10 +289,11 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
           counts.set(v.target_player_id, (counts.get(v.target_player_id) ?? 0) + 1)
         }
         const pts = scoreFinalRound(counts)
-        for (const [pid, add] of pts) {
-          await addScore(pin, pid, add)
-        }
-        await bumpRoom(pin, { phase: 'quiplash_final_scores', deadline_at: null }, now)
+        return await transitionRoom(pin, { phase: 'quiplash_final_scores', deadline_at: null }, now, room, async () => {
+          for (const [pid, add] of pts) {
+            await addScore(pin, pid, add)
+          }
+        })
       }
       return NextResponse.json({ success: true })
     }

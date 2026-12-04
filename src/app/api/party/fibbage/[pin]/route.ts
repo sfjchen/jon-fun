@@ -1,3 +1,6 @@
+/**
+ * Handles Fibbage player actions and round transitions.
+ */
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin as supabase } from '@/lib/supabase'
 import { validateRoomPin } from '@/lib/poker'
@@ -5,36 +8,13 @@ import { shuffle } from '@/lib/random'
 import { ANSWER_MAX_LEN, PARTY_PHASE_SECONDS_DEFAULT } from '@/lib/party/constants'
 import { FIBBAGE_SUGGESTED_LIES } from '@/lib/party/prompts-fibbage'
 import { insertFibbageRound } from '@/lib/party/fibbage-next-round'
+import { addScore, transitionRoom, TRANSITION_PHASE } from '@/lib/party/room'
 
 type OptRow = { text: string; truth: boolean; authorId: string | null }
 
-async function bumpRoom(pin: string, patch: Record<string, unknown>, nowIso: string) {
-  const { data: room } = await supabase.from('party_rooms').select('version').eq('pin', pin).single()
-  await supabase
-    .from('party_rooms')
-    .update({
-      ...patch,
-      updated_at: nowIso,
-      last_activity: nowIso,
-      version: (room?.version ?? 0) + 1,
-    })
-    .eq('pin', pin)
-}
-
-async function addScore(pin: string, playerId: string, delta: number) {
-  const { data: p } = await supabase
-    .from('party_players')
-    .select('score')
-    .eq('room_pin', pin)
-    .eq('player_id', playerId)
-    .single()
-  await supabase
-    .from('party_players')
-    .update({ score: (p?.score ?? 0) + delta })
-    .eq('room_pin', pin)
-    .eq('player_id', playerId)
-}
-
+/**
+ * Handles submissions and advances the room when a round is ready.
+ */
 export async function POST(request: NextRequest, { params }: { params: Promise<{ pin: string }> }) {
   try {
     const { pin } = await params
@@ -51,6 +31,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const { data: room, error: re } = await supabase.from('party_rooms').select('*').eq('pin', pin).single()
     if (re || !room || room.game_kind !== 'fibbage') {
       return NextResponse.json({ error: 'Room not found' }, { status: 404 })
+    }
+    if (room.phase === TRANSITION_PHASE) {
+      return NextResponse.json({ success: true, room })
     }
 
     const { data: players } = await supabase
@@ -99,18 +82,21 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         for (const row of lies ?? []) {
           opts.push({ text: row.lie_text, truth: false, authorId: row.player_id })
         }
-        const shuffled = shuffle(opts)
-        await supabase
-          .from('party_fibbage_rounds')
-          .update({ option_order: shuffled as unknown as OptRow[] })
-          .eq('id', currentRound.id)
-        await bumpRoom(
+        return await transitionRoom(
           pin,
           {
             phase: 'fibbage_pick',
             deadline_at: new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString(),
           },
           now,
+          room,
+          async () => {
+            const { error } = await supabase
+              .from('party_fibbage_rounds')
+              .update({ option_order: shuffle(opts) })
+              .eq('id', currentRound.id)
+            if (error) throw error
+          },
         )
       }
       return NextResponse.json({ success: true })
@@ -142,38 +128,38 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       const picked = new Set((picks ?? []).map((p) => p.player_id))
       const allPicked = playerList.every((p) => picked.has(p.player_id))
       if (allPicked) {
-        const mult = room.round_index === 1 ? 1 : room.round_index === 2 ? 2 : 3
-        const truthIdx = order.findIndex((o) => o.truth)
-        const fullPicks =
-          (await supabase.from('party_fibbage_picks').select('*').eq('round_id', currentRound.id)).data ?? []
-        const fooledBy = new Map<string, number>()
-        for (const pk of fullPicks) {
-          if (pk.picked_index === truthIdx) {
-            await addScore(pin, pk.player_id, 1000 * mult)
-          } else {
-            const opt = order[pk.picked_index]
-            if (opt && !opt.truth && opt.authorId) {
-              fooledBy.set(opt.authorId, (fooledBy.get(opt.authorId) ?? 0) + 1)
+        return await transitionRoom(pin, { phase: 'fibbage_scores', deadline_at: null }, now, room, async () => {
+          const mult = room.round_index === 1 ? 1 : room.round_index === 2 ? 2 : 3
+          const truthIdx = order.findIndex((o) => o.truth)
+          const fullPicks =
+            (await supabase.from('party_fibbage_picks').select('*').eq('round_id', currentRound.id)).data ?? []
+          const fooledBy = new Map<string, number>()
+          for (const pk of fullPicks) {
+            if (pk.picked_index === truthIdx) {
+              await addScore(pin, pk.player_id, 1000 * mult)
+            } else {
+              const opt = order[pk.picked_index]
+              if (opt && !opt.truth && opt.authorId) {
+                fooledBy.set(opt.authorId, (fooledBy.get(opt.authorId) ?? 0) + 1)
+              }
             }
           }
-        }
-        for (const [author, cnt] of fooledBy) {
-          const { data: lieRow } = await supabase
-            .from('party_fibbage_lies')
-            .select('from_suggestion')
-            .eq('round_id', currentRound.id)
-            .eq('player_id', author)
-            .single()
-          const half = lieRow?.from_suggestion ? 0.5 : 1
-          await addScore(pin, author, Math.floor(500 * mult * half * cnt))
-        }
+          for (const [author, cnt] of fooledBy) {
+            const { data: lieRow } = await supabase
+              .from('party_fibbage_lies')
+              .select('from_suggestion')
+              .eq('round_id', currentRound.id)
+              .eq('player_id', author)
+              .single()
+            const half = lieRow?.from_suggestion ? 0.5 : 1
+            await addScore(pin, author, Math.floor(500 * mult * half * cnt))
+          }
 
-        const { data: likes } = await supabase.from('party_fibbage_likes').select('*').eq('round_id', currentRound.id)
-        for (const lk of likes ?? []) {
-          await addScore(pin, lk.to_player_id, 5)
-        }
-
-        await bumpRoom(pin, { phase: 'fibbage_scores', deadline_at: null }, now)
+          const { data: likes } = await supabase.from('party_fibbage_likes').select('*').eq('round_id', currentRound.id)
+          for (const lk of likes ?? []) {
+            await addScore(pin, lk.to_player_id, 5)
+          }
+        })
       }
       return NextResponse.json({ success: true })
     }
@@ -204,13 +190,17 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       }
       const ri = room.round_index ?? 1
       if (ri >= 3) {
-        await bumpRoom(pin, { phase: 'finished', deadline_at: null }, now)
-        return NextResponse.json({ success: true })
+        return await transitionRoom(pin, { phase: 'finished', deadline_at: null }, now, room)
       }
       const ids = playerList.map((p) => p.player_id)
-      const se = await insertFibbageRound(pin, ri + 1, ids, now)
-      if (se.error) return NextResponse.json({ error: se.error }, { status: 500 })
-      return NextResponse.json({ success: true })
+      const deadline = new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString()
+      return await transitionRoom(
+        pin,
+        { phase: 'fibbage_lie', round_index: ri + 1, step_index: 0, deadline_at: deadline },
+        now,
+        room,
+        () => insertFibbageRound(pin, ri + 1, ids),
+      )
     }
 
     return NextResponse.json({ error: 'Invalid action' }, { status: 400 })

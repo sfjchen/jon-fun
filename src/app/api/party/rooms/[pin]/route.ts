@@ -1,12 +1,20 @@
+/**
+ * Reads party rooms and handles lobby, start and reset actions.
+ */
 import { NextRequest, NextResponse } from 'next/server'
 import { v4 as uuidv4 } from 'uuid'
 import { supabaseAdmin as supabase } from '@/lib/supabase'
 import { validateRoomPin } from '@/lib/poker'
-import { PARTY_MAX_PLAYERS_DEFAULT, PARTY_NAME_MAX_LEN } from '@/lib/party/constants'
+import { PARTY_MAX_PLAYERS_DEFAULT, PARTY_NAME_MAX_LEN, PARTY_PHASE_SECONDS_DEFAULT } from '@/lib/party/constants'
 import { seedQuiplashRound1 } from '@/lib/party/quiplash-start'
 import { seedFibbageGame } from '@/lib/party/fibbage-start'
 import { seedEayIntake } from '@/lib/party/eay-start'
+import { EAY_INTAKE_QUESTIONS } from '@/lib/party/prompts-eay'
+import { transitionRoom } from '@/lib/party/room'
 
+/**
+ * Loads the room and its player list.
+ */
 async function loadPartyRoom(pin: string) {
   const { data: room, error: roomError } = await supabase.from('party_rooms').select('*').eq('pin', pin).single()
   if (roomError || !room) return { room: null as null, err: 'Room not found' as const }
@@ -19,6 +27,9 @@ async function loadPartyRoom(pin: string) {
   return { room, players: players ?? [], err: null as null }
 }
 
+/**
+ * Returns the current room and game data.
+ */
 export async function GET(_request: NextRequest, { params }: { params: Promise<{ pin: string }> }) {
   try {
     const { pin } = await params
@@ -124,6 +135,9 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
   }
 }
 
+/**
+ * Applies player and host actions to the room.
+ */
 export async function POST(request: NextRequest, { params }: { params: Promise<{ pin: string }> }) {
   try {
     const { pin } = await params
@@ -193,7 +207,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
           return NextResponse.json({ error: 'Only host can start' }, { status: 403 })
         }
         if (room.phase !== 'lobby') {
-          return NextResponse.json({ success: true, alreadyStarted: true })
+          return NextResponse.json({ success: true, alreadyStarted: true, room })
         }
         const { data: players } = await supabase.from('party_players').select('player_id').eq('room_pin', pin)
         const n = players?.length ?? 0
@@ -201,27 +215,25 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         if (n < min) {
           return NextResponse.json({ error: `Need at least ${min} players` }, { status: 400 })
         }
-        await supabase.from('party_players').update({ score: 0 }).eq('room_pin', pin)
         const playerIds = (players ?? []).map((p) => p.player_id)
-
-        if (room.game_kind === 'quiplash') {
-          const se = await seedQuiplashRound1(pin, playerIds, now)
-          if (se.error) {
-            return NextResponse.json({ error: se.error }, { status: 500 })
-          }
-        } else if (room.game_kind === 'fibbage') {
-          const se = await seedFibbageGame(pin, playerIds, now)
-          if (se.error) {
-            return NextResponse.json({ error: se.error }, { status: 500 })
-          }
-        } else {
-          const se = await seedEayIntake(pin, now)
-          if (se.error) {
-            return NextResponse.json({ error: se.error }, { status: 500 })
-          }
-        }
-
-        return NextResponse.json({ success: true })
+        const deadline = new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString()
+        const initial =
+          room.game_kind === 'quiplash'
+            ? { phase: 'quiplash_1_answer', round_index: 1 }
+            : room.game_kind === 'fibbage'
+              ? { phase: 'fibbage_lie', round_index: 1 }
+              : {
+                  phase: 'eay_intake',
+                  round_index: 0,
+                  settings: { eayQuestionIds: EAY_INTAKE_QUESTIONS.map((q) => q.id) },
+                }
+        return await transitionRoom(pin, { ...initial, step_index: 0, deadline_at: deadline }, now, room, async () => {
+          const { error } = await supabase.from('party_players').update({ score: 0 }).eq('room_pin', pin)
+          if (error) return { error: 'Failed to reset scores' }
+          if (room.game_kind === 'quiplash') return seedQuiplashRound1(pin, playerIds)
+          if (room.game_kind === 'fibbage') return seedFibbageGame(pin, playerIds)
+          await seedEayIntake(pin)
+        })
       }
 
       case 'leave': {
@@ -248,51 +260,48 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         if (room.host_id !== playerId) {
           return NextResponse.json({ error: 'Only host can reset' }, { status: 403 })
         }
-        const mids =
-          (await supabase.from('party_quiplash_matchups').select('id').eq('room_pin', pin)).data?.map((m) => m.id) ?? []
-        if (mids.length > 0) {
-          await supabase.from('party_quiplash_votes').delete().in('matchup_id', mids)
-        }
-        await supabase.from('party_quiplash_answers').delete().eq('room_pin', pin)
-        await supabase.from('party_quiplash_matchups').delete().eq('room_pin', pin)
-        await supabase.from('party_quiplash_final_votes').delete().eq('room_pin', pin)
-        await supabase.from('party_quiplash_final_answers').delete().eq('room_pin', pin)
-        await supabase.from('party_quiplash_final_prompt').delete().eq('room_pin', pin)
+        return await transitionRoom(
+          pin,
+          { phase: 'lobby', round_index: 0, step_index: 0, deadline_at: null },
+          now,
+          room,
+          async () => {
+            const mids =
+              (await supabase.from('party_quiplash_matchups').select('id').eq('room_pin', pin)).data?.map(
+                (m) => m.id,
+              ) ?? []
+            if (mids.length > 0) {
+              await supabase.from('party_quiplash_votes').delete().in('matchup_id', mids)
+            }
+            await supabase.from('party_quiplash_answers').delete().eq('room_pin', pin)
+            await supabase.from('party_quiplash_matchups').delete().eq('room_pin', pin)
+            await supabase.from('party_quiplash_final_votes').delete().eq('room_pin', pin)
+            await supabase.from('party_quiplash_final_answers').delete().eq('room_pin', pin)
+            await supabase.from('party_quiplash_final_prompt').delete().eq('room_pin', pin)
 
-        const fibRounds = (await supabase.from('party_fibbage_rounds').select('id').eq('room_pin', pin)).data ?? []
-        for (const r of fibRounds) {
-          await supabase.from('party_fibbage_likes').delete().eq('round_id', r.id)
-          await supabase.from('party_fibbage_picks').delete().eq('round_id', r.id)
-          await supabase.from('party_fibbage_lies').delete().eq('round_id', r.id)
-        }
-        await supabase.from('party_fibbage_rounds').delete().eq('room_pin', pin)
+            const fibRounds = (await supabase.from('party_fibbage_rounds').select('id').eq('room_pin', pin)).data ?? []
+            for (const r of fibRounds) {
+              await supabase.from('party_fibbage_likes').delete().eq('round_id', r.id)
+              await supabase.from('party_fibbage_picks').delete().eq('round_id', r.id)
+              await supabase.from('party_fibbage_lies').delete().eq('round_id', r.id)
+            }
+            await supabase.from('party_fibbage_rounds').delete().eq('room_pin', pin)
 
-        const eayRounds = (await supabase.from('party_eay_rounds').select('id').eq('room_pin', pin)).data ?? []
-        for (const r of eayRounds) {
-          await supabase.from('party_eay_likes').delete().eq('round_id', r.id)
-          await supabase.from('party_eay_picks').delete().eq('round_id', r.id)
-          await supabase.from('party_eay_lies').delete().eq('round_id', r.id)
-        }
-        await supabase.from('party_eay_rounds').delete().eq('room_pin', pin)
-        await supabase.from('party_eay_intake').delete().eq('room_pin', pin)
-        await supabase.from('party_eay_final_picks').delete().eq('room_pin', pin)
-        await supabase.from('party_eay_final').delete().eq('room_pin', pin)
+            const eayRounds = (await supabase.from('party_eay_rounds').select('id').eq('room_pin', pin)).data ?? []
+            for (const r of eayRounds) {
+              await supabase.from('party_eay_likes').delete().eq('round_id', r.id)
+              await supabase.from('party_eay_picks').delete().eq('round_id', r.id)
+              await supabase.from('party_eay_lies').delete().eq('round_id', r.id)
+            }
+            await supabase.from('party_eay_rounds').delete().eq('room_pin', pin)
+            await supabase.from('party_eay_intake').delete().eq('room_pin', pin)
+            await supabase.from('party_eay_final_picks').delete().eq('room_pin', pin)
+            await supabase.from('party_eay_final').delete().eq('room_pin', pin)
 
-        await supabase.from('party_players').update({ score: 0 }).eq('room_pin', pin)
-        await supabase
-          .from('party_rooms')
-          .update({
-            phase: 'lobby',
-            round_index: 0,
-            step_index: 0,
-            deadline_at: null,
-            version: (room.version ?? 0) + 1,
-            last_activity: now,
-            updated_at: now,
-          })
-          .eq('pin', pin)
-
-        return NextResponse.json({ success: true })
+            const { error } = await supabase.from('party_players').update({ score: 0 }).eq('room_pin', pin)
+            if (error) return { error: 'Failed to reset scores' }
+          },
+        )
       }
 
       default:
