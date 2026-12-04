@@ -1,5 +1,6 @@
 /**
- * Request guards shared by API routes: the bearer check for Vercel cron jobs and a small per-address rate limit.
+ * Request guards shared by API routes: the bearer check for Vercel cron jobs, a small per-address rate limit kept in
+ * 1 server instance, and a durable per-visitor cap kept in Supabase for routes that spend on paid AI calls.
  */
 
 import { NextResponse } from 'next/server'
@@ -33,4 +34,50 @@ export function rateLimited(req: Request, name: string, max: number): boolean {
   windows.set(key, rate)
   if (windows.size > 10000) for (const [k, v] of windows) if (now - v.start > 60000) windows.delete(k)
   return rate.count > max
+}
+
+/** Per-visitor caps for routes that call paid AI models: a burst window and a daily total. */
+export type PaidCap = { burst: number; burstMin: number; daily: number }
+
+/**
+ * Counts a request against the visitor's caps for route in Supabase (`veridian_demo_hit`, which takes any route
+ * name), so the caps hold across server instances. Returns 'burst' or 'daily' when a cap is reached,
+ * 'unavailable' when Supabase is unset or unreachable (each caller picks fail open or closed), else null. The visitor
+ * is a hash of the client IP: cf-connecting-ip is trusted only behind sfjc.dev's Cloudflare.
+ */
+export async function paidCapHit(
+  req: Request,
+  route: string,
+  cap: PaidCap,
+): Promise<'burst' | 'daily' | 'unavailable' | null> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const svc = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!url || !svc) return 'unavailable'
+  const h = req.headers
+  const ip =
+    (h.get('x-forwarded-host') === 'sfjc.dev' && h.get('cf-connecting-ip')) ||
+    h.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown'
+  const prefix = route === 'analyze' || route === 'chat' ? 'veridian' : route
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${prefix}:${ip}`))
+  const key = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
+  try {
+    const res = await fetch(`${url}/rest/v1/rpc/veridian_demo_hit`, {
+      method: 'POST',
+      headers: { apikey: svc, Authorization: `Bearer ${svc}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        p_key: key,
+        p_route: route,
+        p_burst: cap.burst,
+        p_burst_min: cap.burstMin,
+        p_daily: cap.daily,
+      }),
+      signal: AbortSignal.timeout(5000),
+    })
+    if (!res.ok) return 'unavailable'
+    const hit = (await res.json()) as string | null
+    return hit === 'burst' || hit === 'daily' ? hit : null
+  } catch {
+    return 'unavailable'
+  }
 }

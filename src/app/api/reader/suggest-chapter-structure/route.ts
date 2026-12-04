@@ -8,11 +8,16 @@ import {
   type IncomingSuggestBody,
   SUGGEST_SYSTEM_PROMPT,
 } from '@/lib/reader/suggest-chapter-structure-llm'
+import { paidCapHit } from '@/lib/api-guards'
 
 export const runtime = 'nodejs'
 
 const MAX_CHAPTERS = 96
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
+/** Time budget for all model calls of 1 request (fallbacks included), well inside the function's time limit. */
+const LLM_TIMEOUT_MS = 50000
+/** Caps per visitor, since anyone can import a book and each call spends on a paid model. */
+const SUGGEST_CAP = { burst: 5, burstMin: 10, daily: 20 }
 
 /** Google AI Studio / Gemini API key (not OpenRouter). */
 function geminiApiKey(): string | undefined {
@@ -39,6 +44,7 @@ async function callOpenRouter(
   model: string,
   site: string,
   userJson: string,
+  signal: AbortSignal,
 ): Promise<{ text: string; model: string }> {
   const res = await fetch(OPENROUTER_URL, {
     method: 'POST',
@@ -48,6 +54,7 @@ async function callOpenRouter(
       'HTTP-Referer': site,
       'X-Title': 'Jon-fun reader chapter structure',
     },
+    signal,
     body: JSON.stringify({
       model,
       temperature: 0.1,
@@ -85,6 +92,7 @@ async function callGoogleGeminiOnce(
   model: string,
   userJson: string,
   useResponseSchema: boolean,
+  signal: AbortSignal,
 ): Promise<Response> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`
 
@@ -105,6 +113,7 @@ async function callGoogleGeminiOnce(
       contents: [{ role: 'user', parts: [{ text: userJson }] }],
       generationConfig,
     }),
+    signal,
   })
 }
 
@@ -112,14 +121,15 @@ async function callGoogleGemini(
   apiKey: string,
   model: string,
   userJson: string,
+  signal: AbortSignal,
 ): Promise<{ text: string; model: string }> {
   const allowSchema = (process.env.READER_CHAPTER_GEMINI_JSON_SCHEMA ?? '1') !== '0'
 
-  let res = await callGoogleGeminiOnce(apiKey, model, userJson, allowSchema)
+  let res = await callGoogleGeminiOnce(apiKey, model, userJson, allowSchema, signal)
   let rawText = await res.text()
 
   if (!res.ok && allowSchema && res.status === 400) {
-    const retry = await callGoogleGeminiOnce(apiKey, model, userJson, false)
+    const retry = await callGoogleGeminiOnce(apiKey, model, userJson, false, signal)
     rawText = await retry.text()
     res = retry
   }
@@ -170,6 +180,15 @@ export async function POST(req: Request) {
     )
   }
 
+  const hit = await paidCapHit(req, 'reader-suggest', SUGGEST_CAP)
+  if (hit === 'unavailable') {
+    return Response.json({ error: 'AI chapter hints are unavailable right now. Try again later.' }, { status: 503 })
+  }
+  if (hit) {
+    const wait = hit === 'burst' ? `${SUGGEST_CAP.burstMin} minutes` : 'tomorrow'
+    return Response.json({ error: `AI chapter hints limit reached. Try again in ${wait}.` }, { status: 429 })
+  }
+
   let body: IncomingSuggestBody
   try {
     body = (await req.json()) as IncomingSuggestBody
@@ -200,21 +219,22 @@ export async function POST(req: Request) {
   const flashModel = process.env.READER_CHAPTER_GEMINI_MODEL ?? 'gemini-3.8-flash'
   const escalationModel = process.env.READER_CHAPTER_GEMINI_ESCALATION_MODEL ?? 'gemini-pro-latest'
 
+  const deadline = AbortSignal.timeout(LLM_TIMEOUT_MS)
   try {
     if (useGoogle) {
       try {
-        const out = await callGoogleGemini(gKey!, flashModel, userJson)
+        const out = await callGoogleGemini(gKey!, flashModel, userJson, deadline)
         content = out.text
         modelLabel = out.model
       } catch (firstErr) {
         if ((process.env.READER_CHAPTER_GEMINI_ESCALATE ?? '1') === '0') throw firstErr
-        const out = await callGoogleGemini(gKey!, escalationModel, userJson)
+        const out = await callGoogleGemini(gKey!, escalationModel, userJson, deadline)
         content = out.text
         modelLabel = `${out.model} (escalated)`
       }
     } else {
       modelLabel = process.env.READER_CHAPTER_LLM_MODEL ?? 'openai/gpt-4o-mini'
-      const out = await callOpenRouter(orKey!, modelLabel, site, userJson)
+      const out = await callOpenRouter(orKey!, modelLabel, site, userJson, deadline)
       content = out.text
       modelLabel = out.model
     }

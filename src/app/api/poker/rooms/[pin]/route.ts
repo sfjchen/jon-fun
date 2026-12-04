@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { supabase } from '@/lib/supabase'
+import { supabaseAdmin as supabase } from '@/lib/supabase'
 import { validateRoomPin, computeBlindSetup, rotateDealer, sortedSeatPositions } from '@/lib/poker'
 import { v4 as uuidv4 } from 'uuid'
 

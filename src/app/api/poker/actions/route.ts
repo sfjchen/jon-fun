@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { supabase } from '@/lib/supabase'
+import { supabaseAdmin as supabase } from '@/lib/supabase'
 import {
   validateRoomPin,
   BETTING_ROUNDS,
@@ -160,49 +160,36 @@ export async function POST(request: NextRequest) {
       nextActionOn = findNextActingSeat(player.position, seatPlayers, pendingUpdate)
     }
 
-    const now = new Date().toISOString()
-
-    await supabase
-      .from('poker_players')
-      .update({
-        has_acted: true,
+    /* Writes the whole action in 1 transaction that applies only while the table is still in the state this result
+       was computed from (poker_apply_action), so a double submit or 2 racing requests apply once and the loser
+       gets a 409 instead of a double bet. */
+    const { data: applied, error: applyError } = await supabase.rpc('poker_apply_action', {
+      p_pin: pin,
+      p_player: playerId,
+      p_hand: gameState.hand_number,
+      p_from_action_on: gameState.action_on,
+      p_from_round: gameState.betting_round,
+      p_from_bet: gameState.current_bet,
+      p_from_pot: gameState.pot_main,
+      p_state: {
+        current_bet: nextCurrentBet,
+        pot_main: newPotMain,
+        action_on: nextActionOn,
+        betting_round: nextBettingRound,
+      },
+      p_seat: {
         has_folded: action === 'fold',
         current_bet: newPlayerBet,
         chips: newPlayerChips,
         is_all_in: newPlayerAllIn,
-      })
-      .eq('room_pin', pin)
-      .eq('player_id', playerId)
-
-    if (raised && !roundComplete) {
-      await supabase.from('poker_players').update({ has_acted: false }).eq('room_pin', pin).neq('player_id', playerId)
-      await supabase.from('poker_players').update({ has_acted: true }).eq('room_pin', pin).eq('player_id', playerId)
-    }
-
-    if (resetStreetBets) {
-      await supabase.from('poker_players').update({ has_acted: false, current_bet: 0 }).eq('room_pin', pin)
-    }
-
-    await Promise.all([
-      supabase.from('poker_actions').insert({
-        room_pin: pin,
-        hand_number: gameState.hand_number,
-        player_id: playerId,
-        action: action as BettingAction,
-        amount: actionAmount,
-        timestamp: now,
-      }),
-      supabase.from('poker_rooms').update({ last_activity: now }).eq('pin', pin),
-      supabase
-        .from('poker_game_state')
-        .update({
-          current_bet: nextCurrentBet,
-          pot_main: newPotMain,
-          action_on: nextActionOn,
-          betting_round: nextBettingRound,
-        })
-        .eq('room_pin', pin),
-    ])
+      },
+      p_reopen: raised && !roundComplete,
+      p_reset_street: resetStreetBets,
+      p_action: action as BettingAction,
+      p_amount: actionAmount,
+    })
+    if (applyError) return NextResponse.json({ error: 'Could not apply the action' }, { status: 500 })
+    if (!applied) return NextResponse.json({ error: 'The table changed, try again' }, { status: 409 })
 
     return NextResponse.json({ success: true })
   } catch {

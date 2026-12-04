@@ -150,6 +150,32 @@ export function buildLookupParts(
   return parts
 }
 
+/** How long a model gets to send its first token. The rest of the answer may take longer. */
+const FIRST_TOKEN_MS = 30000
+
+/**
+ * Fetches a streaming model response and aborts it if no token arrives within FIRST_TOKEN_MS, which also catches a
+ * provider that sends headers or keep-alive comments and then stalls. Returns the response and a function the
+ * stream reader calls on the first token to disarm the timer. A timeout or network failure before the headers comes
+ * back as a 504 JSON error instead of a throw, so the fallback chain in the caller moves on to the next model.
+ */
+async function fetchStream(url: string, init: RequestInit): Promise<[Response, () => void]> {
+  const ctl = new AbortController()
+  const timer = setTimeout(() => ctl.abort(new Error(`no answer in ${FIRST_TOKEN_MS / 1000} s`)), FIRST_TOKEN_MS)
+  const disarm = () => clearTimeout(timer)
+  try {
+    return [await fetch(url, { ...init, signal: ctl.signal }), disarm]
+  } catch (e) {
+    disarm()
+    const why = ctl.signal.aborted ? `no response in ${FIRST_TOKEN_MS / 1000} s` : String(e)
+    const res = new Response(JSON.stringify({ error: why }), {
+      status: 504,
+      headers: { 'Content-Type': 'application/json' },
+    })
+    return [res, disarm]
+  }
+}
+
 export async function streamOpenRouter(
   apiKey: string,
   model: string,
@@ -158,7 +184,7 @@ export async function streamOpenRouter(
   userParts: OpenRouterContentPart[],
   maxTokens: number,
 ): Promise<Response> {
-  const upstream = await fetch(OPENROUTER_URL, {
+  const [upstream, gotToken] = await fetchStream(OPENROUTER_URL, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -176,6 +202,7 @@ export async function streamOpenRouter(
   })
 
   if (!upstream.ok) {
+    gotToken()
     const errText = await upstream.text().catch(() => '')
     return new Response(JSON.stringify({ error: `OpenRouter ${upstream.status}: ${errText.slice(0, 400)}` }), {
       status: 502,
@@ -211,7 +238,10 @@ export async function streamOpenRouter(
                 choices?: { delta?: { content?: string } }[]
               }
               const token = json.choices?.[0]?.delta?.content
-              if (token) controller.enqueue(encoder.encode(`data: ${JSON.stringify({ token })}\n\n`))
+              if (token) {
+                gotToken()
+                controller.enqueue(encoder.encode(`data: ${JSON.stringify({ token })}\n\n`))
+              }
             } catch {
               /* skip malformed chunks */
             }
@@ -260,7 +290,7 @@ export async function streamGemini(
   contents.push({ role: 'user', parts: geminiUserParts })
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`
-  const upstream = await fetch(url, {
+  const [upstream, gotToken] = await fetchStream(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -271,6 +301,7 @@ export async function streamGemini(
   })
 
   if (!upstream.ok) {
+    gotToken()
     const errText = await upstream.text().catch(() => '')
     return new Response(JSON.stringify({ error: `Gemini ${upstream.status}: ${errText.slice(0, 400)}` }), {
       status: 502,
@@ -303,7 +334,10 @@ export async function streamGemini(
                 candidates?: { content?: { parts?: { text?: string }[] } }[]
               }
               const token = json.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? ''
-              if (token) controller.enqueue(encoder.encode(`data: ${JSON.stringify({ token })}\n\n`))
+              if (token) {
+                gotToken()
+                controller.enqueue(encoder.encode(`data: ${JSON.stringify({ token })}\n\n`))
+              }
             } catch {
               /* skip */
             }
