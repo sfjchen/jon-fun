@@ -19,14 +19,16 @@
         "prompt": "In 2025, how long did it take the world's population to grow by the population of Iceland?",
         "unit": "hours",
         "answer": 50,
-        "source": "UN World Population Prospects 2024"
+        "source": "UN World Population Prospects 2024",
+        "stopwatch": true
       },
       {
         "id": "q712",
         "prompt": "If you spent 6 seconds looking at every painting on display at the Louvre, how long would it take to see them all?",
         "unit": "hours",
         "answer": 5.7,
-        "source": "Louvre Department of Paintings"
+        "source": "Louvre Department of Paintings",
+        "stopwatch": true
       }
     ]
   }

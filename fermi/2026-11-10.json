@@ -19,7 +19,8 @@
         "unit": "cards",
         "answer": 1,
         "source": "The Pokémon Company and the UN, 2026",
-        "qualifier": "One year here is April 2025 to March 2026."
+        "qualifier": "One year here is April 2025 to March 2026.",
+        "unitOne": "card"
       },
       {
         "id": "q549",

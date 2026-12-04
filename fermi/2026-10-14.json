@@ -11,7 +11,8 @@
         "prompt": "In 2025, how long did it take Amazon, on average, to sell $1 million worth of stuff?",
         "unit": "seconds",
         "answer": 44,
-        "source": "Amazon.com Inc. Form 10-K for 2025 (SEC filing): net sales of $716,924 million"
+        "source": "Amazon.com Inc. Form 10-K for 2025 (SEC filing): net sales of $716,924 million",
+        "stopwatch": true
       },
       {
         "id": "q541",

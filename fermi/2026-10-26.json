@@ -25,7 +25,8 @@
         "prompt": "How long would it take to watch every official James Bond film back to back, from Dr. No (1962) to No Time to Die (2021)?",
         "unit": "minutes",
         "answer": 3208,
-        "source": "Running times of the 25 official Eon Bond films (BBFC, via Wikipedia): 3,208 minutes"
+        "source": "Running times of the 25 official Eon Bond films (BBFC, via Wikipedia): 3,208 minutes",
+        "stopwatch": true
       }
     ]
   }

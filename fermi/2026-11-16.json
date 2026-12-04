@@ -26,7 +26,8 @@
         "prompt": "If you could travel at the speed of light, how long would it take to drive every road on Earth?",
         "unit": "seconds",
         "answer": 215,
-        "source": "CIA World Factbook, Roadways"
+        "source": "CIA World Factbook, Roadways",
+        "stopwatch": true
       }
     ]
   }
