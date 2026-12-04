@@ -32,8 +32,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     if (re || !room || room.game_kind !== 'fibbage') {
       return NextResponse.json({ error: 'Room not found' }, { status: 404 })
     }
+    /* Another request is mid-transition: refuses instead of dropping the action, so the client shows it and the
+       player can send it again a moment later. */
     if (room.phase === TRANSITION_PHASE) {
-      return NextResponse.json({ success: true, room })
+      return NextResponse.json({ error: 'The round is changing, try again in a moment' }, { status: 409 })
     }
 
     const { data: players } = await supabase

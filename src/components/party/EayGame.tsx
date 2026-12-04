@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useMemo, useState } from 'react'
-import { partyFetch } from '@/lib/party/constants'
+import { partyFetch, TRANSITION_PHASE } from '@/lib/party/constants'
 import { EAY_INTAKE_QUESTIONS } from '@/lib/party/prompts-eay'
 import { usePartyRoomData } from './usePartyRoomData'
 import { usePartyLobby } from './usePartyLobby'
@@ -152,7 +152,7 @@ export default function EayGame() {
               {room.pin}
             </div>
             <div className="mb-3 text-xs" style={{ color: 'var(--ink-muted)' }}>
-              {phase} · R{room.round_index} · S{room.step_index}
+              {phase === TRANSITION_PHASE ? 'updating…' : phase} · R{room.round_index} · S{room.step_index}
             </div>
             {sortedPlayers.map((p) => (
               <div
@@ -190,7 +190,7 @@ export default function EayGame() {
                 Next
               </button>
             )}
-            {phase === 'finished' && isHost && (
+            {(phase === 'finished' || phase === TRANSITION_PHASE) && isHost && (
               <button
                 type="button"
                 data-hotkey="Enter"

@@ -52,3 +52,9 @@ export function sessionKeys(kind: PartyGameKind) {
     playerName: `${p}_playerName`,
   } as const
 }
+
+/** Phase a room sits in while 1 request runs a transition's writes (see src/lib/party/room.ts). */
+export const TRANSITION_PHASE = 'party_transition'
+
+/** A transition claim older than this is treated as abandoned (its request died), and the host may reset the room. */
+export const STUCK_TRANSITION_MS = 60_000

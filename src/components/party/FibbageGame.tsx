@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useMemo, useState } from 'react'
-import { partyFetch } from '@/lib/party/constants'
+import { partyFetch, TRANSITION_PHASE } from '@/lib/party/constants'
 import { usePartyRoomData } from './usePartyRoomData'
 import { usePartyLobby } from './usePartyLobby'
 import { usePartyRoomActions } from './usePartyRoomActions'
@@ -126,7 +126,7 @@ export default function FibbageGame() {
               {room.pin}
             </div>
             <div className="mb-3 text-xs" style={{ color: 'var(--ink-muted)' }}>
-              {phase} · R{room.round_index}
+              {phase === TRANSITION_PHASE ? 'updating…' : phase} · R{room.round_index}
             </div>
             {sortedPlayers.map((p) => (
               <div
@@ -161,7 +161,7 @@ export default function FibbageGame() {
                 Next
               </button>
             )}
-            {phase === 'finished' && isHost && (
+            {(phase === 'finished' || phase === TRANSITION_PHASE) && isHost && (
               <button
                 type="button"
                 data-hotkey="Enter"
