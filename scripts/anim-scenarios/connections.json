@@ -1,0 +1,180 @@
+{
+ "name": "connections",
+ "about": "Ours only: Connections daily 2026-12-04. Info, correct, one-away, repeat, reload, lose and reveal.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/connections/daily?d=2026-12-04",
+   "strict": true,
+   "ready": "button[data-cx-tile]",
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "steps": [
+    {
+     "capture": 800,
+     "mark": "open"
+    },
+    {
+     "click": "button[aria-label='How to play']"
+    },
+    {
+     "expect": "[role=dialog][aria-label='How to play']"
+    },
+    {
+     "capture": 500,
+     "mark": "info-open"
+    },
+    {
+     "press": "Escape"
+    },
+    {
+     "expectGone": "[role=dialog][aria-label='How to play']"
+    },
+    {
+     "capture": 500,
+     "mark": "info-close"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"FOUL\")"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"FUNKY\")"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"RANK\")"
+    },
+    {
+     "capture": 300,
+     "mark": "select-3"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"RIPE\")"
+    },
+    {
+     "expect": "button:has-text('Submit'):not([disabled])"
+    },
+    {
+     "click": "button:has-text('Submit')"
+    },
+    {
+     "expect": "[data-testid=connections-revealed-group]:has-text('STINKY')"
+    },
+    {
+     "capture": 1500,
+     "mark": "correct-yellow"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"CAST\")"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"RATING\")"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"RUNTIME\")"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"CLASS\")"
+    },
+    {
+     "click": "button:has-text('Submit')"
+    },
+    {
+     "expect": "[role=status]:has-text('One away')"
+    },
+    {
+     "capture": 2800,
+     "mark": "wrong-one-away"
+    },
+    {
+     "expectGone": "[role=status]:has-text('One away')"
+    },
+    {
+     "click": "button:has-text('Submit')"
+    },
+    {
+     "expect": "[role=status]:has-text('Already guessed')"
+    },
+    {
+     "capture": 2500,
+     "mark": "repeat-guess"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[data-testid=connections-board]"
+    },
+    {
+     "capture": 800,
+     "mark": "after-reload"
+    },
+    {
+     "expect": "[data-testid=connections-revealed-group]:has-text('STINKY')"
+    },
+    {
+     "expect": "[aria-label='3 mistakes remaining']"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"CAST\")"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"RATING\")"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"CLASS\")"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"FAMILY\")"
+    },
+    {
+     "click": "button:has-text('Submit')"
+    },
+    {
+     "capture": 1000,
+     "mark": "wrong-2"
+    },
+    {
+     "click": "button:has-text('Deselect all')"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"CAST\")"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"FAMILY\")"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"JAWN\")"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"LIEU\")"
+    },
+    {
+     "click": "button:has-text('Submit')"
+    },
+    {
+     "capture": 1000,
+     "mark": "wrong-3"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"LIEU\")"
+    },
+    {
+     "click": "button[data-cx-tile]:has-text(\"THROWN\")"
+    },
+    {
+     "click": "button:has-text('Submit')"
+    },
+    {
+     "capture": 2500,
+     "mark": "lose-reveal"
+    },
+    {
+     "expect": "[data-testid=connections-revealed-group]:has-text('TAXONOMIC')"
+    },
+    {
+     "dump": true
+    }
+   ]
+  }
+ }
+}

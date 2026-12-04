@@ -1,0 +1,130 @@
+{
+ "name": "crossword",
+ "about": "Ours only: Mini edition of the shared crossword. The room API is mocked in-page by the init script (no request reaches the real rooms, WebSocket is stubbed), so nothing touches a shared board. Info, correct letters, wrong letter, direction switch, reload, solve, reload solved.",
+ "step": 50,
+ "viewport": "desktop",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/crossword?edition=mini&d=2026-12-04",
+   "strict": true,
+   "ready": "input[aria-label^='Row 1, column 1']",
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1');\n(() => {\n  const real = window.fetch.bind(window), KEY = 'anim-fake-room';\n  const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json' } });\n  const RealWS = window.WebSocket; window.WebSocket = function (url, ...rest) { return /realtime|supabase/.test(String(url)) ? { readyState: 0, send() {}, close() {}, addEventListener() {}, removeEventListener() {} } : new RealWS(url, ...rest) }; Object.assign(window.WebSocket, { CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3 });\n  window.fetch = async (input, init) => {\n    const url = typeof input === 'string' ? input : input.url;\n    if (!/\\/api\\/puzzle-rooms/.test(url)) return real(input, init);\n    const method = (init && init.method) || 'GET';\n    let room = JSON.parse(localStorage.getItem(KEY) || 'null');\n    if (method === 'GET') return room ? json(room) : json({ error: 'Room not found' }, 404);\n    const body = JSON.parse(init.body);\n    if (!room) {\n      const p = (await (await real('/api/daily/mini?d=2026-12-04')).json()).puzzle;\n      room = { id: 'fakeroom12345678', players: [{ name: body.name, words: 0 }], entries: {}, solved: false, version: 0,\n        answers: p.cells,\n        puzzle: { game: 'crossword', board: { date: p.date, title: 'Daily Mini Crossword', credit: 'Joel Fagliano',\n          width: p.width, height: p.height, blocks: p.cells.map((c) => c === null),\n          clues: p.clues.map((c) => ({ number: c.number, direction: c.direction, text: c.text, cells: c.cells })) } } };\n    }\n    if (body.action === 'edit') {\n      for (const e of body.edits) { if (e.value) room.entries[e.cell] = e.value; else delete room.entries[e.cell] }\n      room.version++;\n      room.solved = room.answers.every((a, i) => a === null || room.entries[i] === a);\n    }\n    localStorage.setItem(KEY, JSON.stringify(room));\n    return json(room);\n  };\n})()",
+   "steps": [
+    {
+     "capture": 800,
+     "mark": "open"
+    },
+    {
+     "expect": "text=squares filled"
+    },
+    {
+     "click": "button[aria-label='How to play']"
+    },
+    {
+     "expect": "[role=dialog][aria-label='How to play']"
+    },
+    {
+     "capture": 500,
+     "mark": "info-open"
+    },
+    {
+     "press": "Escape"
+    },
+    {
+     "expectGone": "[role=dialog][aria-label='How to play']"
+    },
+    {
+     "capture": 500,
+     "mark": "info-close"
+    },
+    {
+     "click": "input[aria-label='Row 1, column 1']"
+    },
+    {
+     "type": "MA"
+    },
+    {
+     "expect": "text=2 / 23 squares filled"
+    },
+    {
+     "capture": 800,
+     "mark": "correct-letters"
+    },
+    {
+     "type": "X"
+    },
+    {
+     "expect": "text=3 / 23 squares filled"
+    },
+    {
+     "capture": 800,
+     "mark": "wrong-letter"
+    },
+    {
+     "press": "Space"
+    },
+    {
+     "expect": "section[aria-label=Down] [aria-pressed=true]"
+    },
+    {
+     "capture": 500,
+     "mark": "switch-direction"
+    },
+    {
+     "reload": true
+    },
+    {
+     "eval": "fetch('/api/daily/mini?d=2026-12-04').then(r => r.text()).then(t => t.length)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "waitFor": "text=3 / 23 squares filled"
+    },
+    {
+     "capture": 800,
+     "mark": "after-reload"
+    },
+    {
+     "click": "input[aria-label='Row 1, column 3']"
+    },
+    {
+     "type": "RS"
+    },
+    {
+     "type": "WHEATAETNAHAITIDEAL"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "expect": "text=Solved together!"
+    },
+    {
+     "capture": 2000,
+     "mark": "solved"
+    },
+    {
+     "reload": true
+    },
+    {
+     "eval": "fetch('/api/daily/mini?d=2026-12-04').then(r => r.text()).then(t => t.length)"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "waitFor": "text=Solved together!"
+    },
+    {
+     "capture": 800,
+     "mark": "reload-solved"
+    },
+    {
+     "dump": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,249 @@
+{
+ "name": "anthropeum",
+ "about": "Ours only, day pinned to 2026-12-04. Side ours: landing how-to, hint and photo dialogs, wrong guess, reload, correct guess. Side ours-finish: localStorage seeded with 9 finished rounds, then round 10, final score and reload.",
+ "step": 50,
+ "viewport": "desktop",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/anthropeum?d=2026-12-04",
+   "strict": true,
+   "ready": "[data-testid=anthropeum-landing]",
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "steps": [
+    {
+     "capture": 800,
+     "mark": "open"
+    },
+    {
+     "click": "summary:has-text('How to play')"
+    },
+    {
+     "expect": "text=Examine the museum object"
+    },
+    {
+     "capture": 500,
+     "mark": "landing-how-open"
+    },
+    {
+     "click": "summary:has-text('How to play')"
+    },
+    {
+     "expectGone": "text=Examine the museum object"
+    },
+    {
+     "click": "button:has-text('Play today')"
+    },
+    {
+     "expect": "[data-testid=anthropeum-play]"
+    },
+    {
+     "capture": 1500,
+     "mark": "round-1"
+    },
+    {
+     "click": "button:has-text('Use a hint')"
+    },
+    {
+     "expect": "[role=dialog][aria-label='Artifact hints']"
+    },
+    {
+     "capture": 500,
+     "mark": "hint-open"
+    },
+    {
+     "click": "button[aria-label='Close hints']"
+    },
+    {
+     "expectGone": "[role=dialog][aria-label='Artifact hints']"
+    },
+    {
+     "capture": 500,
+     "mark": "hint-close"
+    },
+    {
+     "click": "button[aria-label='Expand artifact photograph']"
+    },
+    {
+     "expect": "[role=dialog][aria-label='Artifact photograph']"
+    },
+    {
+     "capture": 500,
+     "mark": "photo-open"
+    },
+    {
+     "press": "Escape"
+    },
+    {
+     "expectGone": "[role=dialog][aria-label='Artifact photograph']"
+    },
+    {
+     "eval": "document.querySelectorAll('details').forEach(d => { if (d.textContent.includes('Latitude')) d.open = true })"
+    },
+    {
+     "fill": [
+      "input[aria-label=Latitude]",
+      "-30"
+     ]
+    },
+    {
+     "fill": [
+      "input[aria-label=Longitude]",
+      "-60"
+     ]
+    },
+    {
+     "fill": [
+      "input[aria-label='Period start']",
+      "1500"
+     ]
+    },
+    {
+     "expect": "button[aria-label='Lock in guess']:not([disabled])"
+    },
+    {
+     "capture": 500,
+     "mark": "pin-set"
+    },
+    {
+     "click": "button[aria-label='Lock in guess']"
+    },
+    {
+     "expect": "[role=status]:has-text('/ 10,000')"
+    },
+    {
+     "capture": 3000,
+     "mark": "wrong-guess"
+    },
+    {
+     "reload": true
+    },
+    {
+     "eval": "fetch('/api/daily/anthropeum?d=2026-12-04').then(r => r.text()).then(t => t.length)"
+    },
+    {
+     "wait": 300
+    },
+    {
+     "waitFor": "[role=status]:has-text('/ 10,000')"
+    },
+    {
+     "capture": 1500,
+     "mark": "after-reload"
+    },
+    {
+     "click": "button:has-text('Next artifact')"
+    },
+    {
+     "expect": "text=Round 2 of 10"
+    },
+    {
+     "capture": 1500,
+     "mark": "round-2"
+    },
+    {
+     "eval": "document.querySelectorAll('details').forEach(d => { if (d.textContent.includes('Latitude')) d.open = true })"
+    },
+    {
+     "fill": [
+      "input[aria-label=Latitude]",
+      "38.16"
+     ]
+    },
+    {
+     "fill": [
+      "input[aria-label=Longitude]",
+      "137.4"
+     ]
+    },
+    {
+     "fill": [
+      "input[aria-label='Period start']",
+      "1700"
+     ]
+    },
+    {
+     "click": "button[aria-label='Lock in guess']"
+    },
+    {
+     "expect": "[role=status]:has-text('/ 10,000')"
+    },
+    {
+     "capture": 3000,
+     "mark": "correct-guess"
+    },
+    {
+     "dump": true
+    }
+   ]
+  },
+  "ours-finish": {
+   "url": "{base}/games/anthropeum?d=2026-12-04",
+   "strict": true,
+   "ready": "[data-testid=anthropeum-play]",
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1');if(!localStorage.getItem('anthropeum:v2:2026-12-04:2026-12-04')){localStorage.setItem('anthropeum:v2:2026-12-04:2026-12-04',JSON.stringify({guesses:Array(9).fill({pin:{lat:24.7,lon:79},year:1675,total:5000}),round:9}));localStorage.setItem('anthropeum:v2:2026-12-04:2026-12-04:started','1')}",
+   "steps": [
+    {
+     "capture": 1000,
+     "mark": "round-10"
+    },
+    {
+     "eval": "document.querySelectorAll('details').forEach(d => { if (d.textContent.includes('Latitude')) d.open = true })"
+    },
+    {
+     "fill": [
+      "input[aria-label=Latitude]",
+      "24.7"
+     ]
+    },
+    {
+     "fill": [
+      "input[aria-label=Longitude]",
+      "79"
+     ]
+    },
+    {
+     "fill": [
+      "input[aria-label='Period start']",
+      "1675"
+     ]
+    },
+    {
+     "click": "button[aria-label='Lock in guess']"
+    },
+    {
+     "expect": "[role=status]:has-text('/ 10,000')"
+    },
+    {
+     "capture": 3000,
+     "mark": "final-guess"
+    },
+    {
+     "click": "button:has-text('See final score')"
+    },
+    {
+     "expect": "[data-testid=anthropeum-result]"
+    },
+    {
+     "capture": 3000,
+     "mark": "results"
+    },
+    {
+     "reload": true
+    },
+    {
+     "eval": "fetch('/api/daily/anthropeum?d=2026-12-04').then(r => r.text()).then(t => t.length)"
+    },
+    {
+     "wait": 300
+    },
+    {
+     "waitFor": "[data-testid=anthropeum-result]"
+    },
+    {
+     "capture": 1500,
+     "mark": "results-reload"
+    }
+   ]
+  }
+ }
+}

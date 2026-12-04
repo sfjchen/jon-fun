@@ -1493,8 +1493,9 @@ function Round({
     <section
       className={'space-y-3 theme-' + color}
       data-puzzle-id={puzzle.id}
-      // Closes the tip on the player's next press anywhere in the round, as the original does, but not on the tip itself.
-      onPointerDownCapture={(e) => {
+      // Closes the tip on the player's next tap anywhere in the round, as the original does, but not on the tip itself.
+      // It waits for the click, since closing on press would shift the cards under the finger and lose the tap.
+      onClickCapture={(e) => {
         if (hints.length && !(e.target as Element).closest('[aria-label="Puzzle hint"]')) setHints([])
       }}
     >

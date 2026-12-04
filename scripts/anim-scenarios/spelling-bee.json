@@ -1,0 +1,202 @@
+{
+  "name": "spelling-bee",
+  "about": "Ours only: practice hive abcdkor (daily hive broadcasts found words to the shared board, so practice avoids it). Info, shuffle, too short, missing center, correct, repeat, pangram, hints, ranks, reload, give up and reveal. The space-after-info expectGone fails when Space/Enter after the info panel closes act on the focused info button.",
+  "step": 50,
+  "viewport": "desktop",
+  "sides": {
+    "ours": {
+      "url": "{base}/games/spelling-bee?p=abcdkor",
+      "strict": true,
+      "ready": "[data-testid=sb-entry]",
+      "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+      "steps": [
+        {
+          "capture": 800,
+          "mark": "open"
+        },
+        {
+          "click": "button[aria-label='How to play']"
+        },
+        {
+          "expect": "[role=dialog][aria-label='How to play']"
+        },
+        {
+          "capture": 500,
+          "mark": "info-open"
+        },
+        {
+          "press": "Escape"
+        },
+        {
+          "expectGone": "[role=dialog][aria-label='How to play']"
+        },
+        {
+          "capture": 500,
+          "mark": "info-close"
+        },
+        {
+          "type": "ba"
+        },
+        {
+          "press": "Enter"
+        },
+        {
+          "expectGone": "[role=dialog][aria-label='How to play']"
+        },
+        {
+          "expect": "text=Too short"
+        },
+        {
+          "capture": 1200,
+          "mark": "type-after-info"
+        },
+        {
+          "click": "[data-testid=sb-entry]"
+        },
+        {
+          "press": "Space"
+        },
+        {
+          "capture": 300,
+          "mark": "shuffle"
+        },
+        {
+          "type": "ga"
+        },
+        {
+          "press": "Enter"
+        },
+        {
+          "expect": "text=Too short"
+        },
+        {
+          "capture": 1200,
+          "mark": "too-short"
+        },
+        {
+          "type": "dork"
+        },
+        {
+          "press": "Enter"
+        },
+        {
+          "expect": "text=Missing center letter"
+        },
+        {
+          "capture": 1200,
+          "mark": "no-center"
+        },
+        {
+          "type": "back"
+        },
+        {
+          "press": "Enter"
+        },
+        {
+          "expect": "text=Good!"
+        },
+        {
+          "capture": 1500,
+          "mark": "correct-word"
+        },
+        {
+          "type": "back"
+        },
+        {
+          "press": "Enter"
+        },
+        {
+          "expect": "text=Already found"
+        },
+        {
+          "capture": 1200,
+          "mark": "repeat"
+        },
+        {
+          "type": "backdoor"
+        },
+        {
+          "press": "Enter"
+        },
+        {
+          "expect": "text=Pangram!"
+        },
+        {
+          "capture": 1500,
+          "mark": "pangram"
+        },
+        {
+          "click": "button:has-text('Hints')"
+        },
+        {
+          "expect": "[id=sb-hints]"
+        },
+        {
+          "capture": 500,
+          "mark": "hints-open"
+        },
+        {
+          "click": "button[aria-label='Close hints']"
+        },
+        {
+          "expectGone": "[id=sb-hints]"
+        },
+        {
+          "click": "button[aria-label='Show rankings']"
+        },
+        {
+          "expect": "[role=dialog][aria-label=Rankings]"
+        },
+        {
+          "capture": 500,
+          "mark": "ranks-open"
+        },
+        {
+          "press": "Escape"
+        },
+        {
+          "expectGone": "[role=dialog][aria-label=Rankings]"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": "[data-testid=sb-entry]"
+        },
+        {
+          "capture": 800,
+          "mark": "after-reload"
+        },
+        {
+          "expect": "li:has-text(\"backdoor\")"
+        },
+        {
+          "click": "button:has-text('Give up')"
+        },
+        {
+          "click": "button:has-text('Reveal')"
+        },
+        {
+          "expect": "text=Answers revealed"
+        },
+        {
+          "capture": 1500,
+          "mark": "revealed"
+        },
+        {
+          "reload": true
+        },
+        {
+          "capture": 800,
+          "mark": "reload-revealed"
+        },
+        {
+          "expect": "text=Answers revealed"
+        },
+        {
+          "dump": true
+        }
+      ]
+    }
+  }
+}

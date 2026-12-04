@@ -1,0 +1,164 @@
+{
+ "name": "mini",
+ "about": "Ours only: Mini daily 2026-12-04. Info, letters, autocheck wrong letter, reload (opens paused by design), pause, reveal puzzle, reload finished. The type-after-menu expect fails when focus is not returned to the grid after a Check menu item.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/mini?d=2026-12-04",
+   "strict": true,
+   "ready": "input[aria-label^='Row 1, column 1']",
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "steps": [
+    {
+     "capture": 800,
+     "mark": "open"
+    },
+    {
+     "click": "button[aria-label='How to play']"
+    },
+    {
+     "expect": "[role=dialog][aria-label='How to play']"
+    },
+    {
+     "capture": 500,
+     "mark": "info-open"
+    },
+    {
+     "press": "Escape"
+    },
+    {
+     "expectGone": "[role=dialog][aria-label='How to play']"
+    },
+    {
+     "capture": 500,
+     "mark": "info-close"
+    },
+    {
+     "click": "input[aria-label^='Row 1, column 1']"
+    },
+    {
+     "type": "MA"
+    },
+    {
+     "expect": "input[value=M]"
+    },
+    {
+     "capture": 500,
+     "mark": "correct-letters"
+    },
+    {
+     "click": "button:has-text('Check')"
+    },
+    {
+     "expect": "[role=menu]"
+    },
+    {
+     "capture": 300,
+     "mark": "menu-open"
+    },
+    {
+     "click": "[role=menuitem]:has-text('Autocheck')"
+    },
+    {
+     "expectGone": "[role=menu]"
+    },
+    {
+     "type": "X"
+    },
+    {
+     "expect": "input[aria-invalid=true]"
+    },
+    {
+     "capture": 300,
+     "mark": "type-after-menu"
+    },
+    {
+     "click": "input[aria-label^='Row 1, column 3']"
+    },
+    {
+     "type": "X"
+    },
+    {
+     "expect": "input[aria-invalid=true]"
+    },
+    {
+     "capture": 800,
+     "mark": "wrong-letter"
+    },
+    {
+     "click": "input[aria-label^='Row 1, column 3']"
+    },
+    {
+     "type": "R"
+    },
+    {
+     "expectGone": "input[aria-invalid=true]"
+    },
+    {
+     "capture": 300,
+     "mark": "fixed-letter"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "button[aria-label='Continue puzzle']"
+    },
+    {
+     "capture": 800,
+     "mark": "after-reload"
+    },
+    {
+     "click": "button[aria-label='Continue puzzle']"
+    },
+    {
+     "expect": "input[value=M]"
+    },
+    {
+     "capture": 500,
+     "mark": "resumed"
+    },
+    {
+     "click": "button[aria-label='Pause puzzle']"
+    },
+    {
+     "expect": "[role=dialog][aria-label='Mini paused']"
+    },
+    {
+     "capture": 800,
+     "mark": "paused"
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "expectGone": "[role=dialog][aria-label='Mini paused']"
+    },
+    {
+     "click": "button:has-text('Reveal')"
+    },
+    {
+     "click": "[role=menuitem]:has-text('Puzzle')"
+    },
+    {
+     "expect": "[data-testid=mini-result]"
+    },
+    {
+     "capture": 2000,
+     "mark": "revealed-complete"
+    },
+    {
+     "reload": true
+    },
+    {
+     "capture": 800,
+     "mark": "reload-complete"
+    },
+    {
+     "expect": "[data-testid=mini-result]"
+    }
+   ]
+  }
+ }
+}

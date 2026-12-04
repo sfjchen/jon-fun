@@ -1,0 +1,154 @@
+{
+ "name": "wordle",
+ "about": "Ours only: Daily Wordle 2026-12-04 (answer fight). Info popup, short word, bad word, valid guess, reload, stats, win.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/wordle?d=2026-12-04",
+   "strict": true,
+   "ready": "[data-testid=fivefold-play]",
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "steps": [
+    {
+     "capture": 800,
+     "mark": "open"
+    },
+    {
+     "click": "button[aria-label='How to play']"
+    },
+    {
+     "expect": "[role=dialog][aria-label='How to play']"
+    },
+    {
+     "capture": 500,
+     "mark": "info-open"
+    },
+    {
+     "press": "Escape"
+    },
+    {
+     "capture": 500,
+     "mark": "info-close"
+    },
+    {
+     "expectGone": "[role=dialog][aria-label='How to play']"
+    },
+    {
+     "click": "button[aria-label=c]"
+    },
+    {
+     "click": "button[aria-label=r]"
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "expect": "text=Not enough letters"
+    },
+    {
+     "capture": 800,
+     "mark": "short-word"
+    },
+    {
+     "type": "zzzzz"
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "expect": "text=Not in the word list"
+    },
+    {
+     "capture": 800,
+     "mark": "bad-word"
+    },
+    {
+     "press": "Backspace"
+    },
+    {
+     "press": "Backspace"
+    },
+    {
+     "press": "Backspace"
+    },
+    {
+     "press": "Backspace"
+    },
+    {
+     "press": "Backspace"
+    },
+    {
+     "press": "Backspace"
+    },
+    {
+     "press": "Backspace"
+    },
+    {
+     "type": "crane"
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "eval": "fetch('/fivefold/words.json').then(r => r.text()).then(t => t.length)"
+    },
+    {
+     "wait": 300
+    },
+    {
+     "waitFor": ".fivefold-tile[data-mark=miss]"
+    },
+    {
+     "capture": 2000,
+     "mark": "wrong-guess"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": ".fivefold-tile[data-mark=miss]"
+    },
+    {
+     "capture": 800,
+     "mark": "after-reload"
+    },
+    {
+     "click": "button:has-text('Stats')"
+    },
+    {
+     "expect": "[role=dialog][aria-label=Statistics]"
+    },
+    {
+     "capture": 500,
+     "mark": "stats-open"
+    },
+    {
+     "click": "button:has-text('Close')"
+    },
+    {
+     "expectGone": "[role=dialog][aria-label=Statistics]"
+    },
+    {
+     "type": "fight"
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "[data-testid=fivefold-result]"
+    },
+    {
+     "capture": 2500,
+     "mark": "win"
+    },
+    {
+     "expect": "[role=dialog][aria-label=Statistics]"
+    },
+    {
+     "dump": true
+    }
+   ]
+  }
+ }
+}

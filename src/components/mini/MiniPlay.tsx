@@ -36,6 +36,8 @@ function Menu({ label, items }: { label: string; items: [string, () => void][] }
       <button
         className="rounded-full px-3 py-2 text-sm font-medium hover:bg-[var(--ink-border)]/40"
         aria-expanded={open}
+        // A press keeps focus in the grid's cell, so typing after a pick still fills the grid. Keys can still reach it.
+        onPointerDown={(e) => e.preventDefault()}
         onClick={() => setOpen((o) => !o)}
       >
         {label} ▾
@@ -49,6 +51,7 @@ function Menu({ label, items }: { label: string; items: [string, () => void][] }
             <button
               key={name}
               role="menuitem"
+              onPointerDown={(e) => e.preventDefault()}
               className="block w-full px-4 py-2 text-left text-sm hover:bg-[var(--ink-border)]/40"
               onClick={() => {
                 setOpen(false)

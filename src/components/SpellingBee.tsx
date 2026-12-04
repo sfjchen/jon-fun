@@ -557,11 +557,17 @@ export default function SpellingBee() {
       if (revealed || modal || e.metaKey || e.ctrlKey || e.altKey) return
       const target = e.target as HTMLElement | null
       if (target?.closest('input, textarea, select, [contenteditable="true"]')) return
-      if ((e.key === 'Enter' || e.key === ' ') && target?.closest('button, a')) return
+      // Leaves Enter and Space to a button only when it was reached by keyboard. A button the player clicked (Info,
+      // Hints) keeps focus but not the focus ring, and the keys then play the hive as on the original.
+      if ((e.key === 'Enter' || e.key === ' ') && target?.closest('button, a')?.matches(':focus-visible')) return
       if (e.key === 'Enter') submit()
       else if (e.key === 'Backspace' || e.key === 'Delete') setEntry((v) => v.slice(0, -1))
       else if (e.key === ' ') reorder()
-      else if (/^[a-z]$/i.test(e.key)) type(e.key.toLowerCase())
+      else if (/^[a-z]$/i.test(e.key)) {
+        // Typing moves play back to the hive, so the Enter that follows submits the word, not a clicked button.
+        if (target?.closest('button, a')) (target as HTMLElement).blur()
+        type(e.key.toLowerCase())
+      }
       else return
       e.preventDefault()
     }
