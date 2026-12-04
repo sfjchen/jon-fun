@@ -1,0 +1,171 @@
+{
+ "name": "fermi",
+ "about": "Fermi 2026-12-03: intro, invalid input alert (auto-clears), calculator open/Escape, 3 rounds (exact, far, exact), reload after Q1, summary, inspect, reload. No time question that day, so no stopwatch.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/fermi?d=2026-12-03",
+   "strict": true,
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "[data-testid=fermi-play]",
+   "steps": [
+    {
+     "expect": "text=PLAY TODAY"
+    },
+    {
+     "expect": "text=How to Play"
+    },
+    {
+     "click": "button:has-text(\"PLAY TODAY\")"
+    },
+    {
+     "waitFor": "#fermi-guess-input"
+    },
+    {
+     "capture": 600,
+     "mark": "q1-open"
+    },
+    {
+     "fill": [
+      "#fermi-guess-input",
+      "abc"
+     ]
+    },
+    {
+     "expect": "p[role=alert]"
+    },
+    {
+     "capture": 600,
+     "mark": "invalid"
+    },
+    {
+     "wait": 2000
+    },
+    {
+     "expectGone": "p[role=alert]"
+    },
+    {
+     "fill": [
+      "#fermi-guess-input",
+      "75"
+     ]
+    },
+    {
+     "click": "button[aria-label=\"Open calculator\"]"
+    },
+    {
+     "expect": "[role=dialog][aria-label=\"Calculator\"]"
+    },
+    {
+     "capture": 600,
+     "mark": "calc-open"
+    },
+    {
+     "press": "Escape"
+    },
+    {
+     "capture": 400,
+     "mark": "calc-close"
+    },
+    {
+     "expectGone": "[role=dialog]"
+    },
+    {
+     "click": "button:has-text(\"LOCK IT IN\")"
+    },
+    {
+     "expect": "text=You guessed"
+    },
+    {
+     "capture": 2000,
+     "mark": "q1-correct-reveal"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "#fermi-guess-input"
+    },
+    {
+     "expect": "text=Q2/3"
+    },
+    {
+     "capture": 500,
+     "mark": "reload-mid"
+    },
+    {
+     "fill": [
+      "#fermi-guess-input",
+      "5"
+     ]
+    },
+    {
+     "click": "button:has-text(\"LOCK IT IN\")"
+    },
+    {
+     "expect": "text=You guessed"
+    },
+    {
+     "capture": 2000,
+     "mark": "q2-wrong-reveal"
+    },
+    {
+     "click": "button:has-text(\"Question 3\")"
+    },
+    {
+     "waitFor": "#fermi-guess-input"
+    },
+    {
+     "fill": [
+      "#fermi-guess-input",
+      "2100000"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "expect": "text=You guessed"
+    },
+    {
+     "capture": 1500,
+     "mark": "q3-reveal"
+    },
+    {
+     "click": "button:has-text(\"See results\")"
+    },
+    {
+     "waitFor": "[data-testid=fermi-result]"
+    },
+    {
+     "capture": 2000,
+     "mark": "summary"
+    },
+    {
+     "click": "button[aria-label=\"Inspect question 2\"]"
+    },
+    {
+     "expect": "text=You guessed"
+    },
+    {
+     "capture": 800,
+     "mark": "inspect-q2"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[data-testid=fermi-result]"
+    },
+    {
+     "capture": 500,
+     "mark": "summary-reload"
+    },
+    {
+     "dump": true
+    }
+   ]
+  }
+ }
+}

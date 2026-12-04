@@ -5,7 +5,7 @@
  * miles, an eight-point compass arrow toward the target, and proximity percentage, then logs and shares the result.
  */
 
-import { useEffect, useState, type FormEvent, type KeyboardEvent, type SyntheticEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type SyntheticEvent } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import type { WorldlePuzzle } from '@/lib/daily/worldle'
 import { storedStreak } from '@/lib/daily'
@@ -134,7 +134,8 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
   const [draft, setDraft] = useState('')
   const [prefs, setPrefs] = useState<WorldlePrefs>({ unit: 'km', rotate: false, hideImage: false })
   const [copied, setCopied] = useState(false)
-  const [shakeKey, setShakeKey] = useState(0)
+  // Replays the shake on the same form, since remounting it would drop the input's focus and close a phone keyboard.
+  const formRef = useRef<HTMLFormElement>(null)
   const [highlight, setHighlight] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [failedUrl, setFailedUrl] = useState('')
@@ -218,7 +219,10 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
   /** Shows an input validation message and triggers the input shake animation. */
   function showInputError(message: string) {
     setInputError(message)
-    setShakeKey((k) => k + 1)
+    const form = formRef.current
+    form?.classList.remove('worldle-shake')
+    void form?.offsetWidth
+    form?.classList.add('worldle-shake')
   }
 
   /**
@@ -414,11 +418,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
         </div>
 
         {!finished && (
-          <form
-            key={shakeKey}
-            onSubmit={handleFormSubmit}
-            className={`relative w-full space-y-2 ${shakeKey > 0 ? 'worldle-shake' : ''}`}
-          >
+          <form ref={formRef} onSubmit={handleFormSubmit} className="relative w-full space-y-2">
             <div className="flex gap-2">
               <div className="relative flex-1">
                 <input

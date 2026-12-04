@@ -7,7 +7,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { normalizeContextoGuess } from '@/lib/contexto'
 import { validDay } from '@/lib/daily'
-import { lookupContextoWord } from '@/lib/daily/contexto'
+import { UnknownContextoWord, lookupContextoWord } from '@/lib/daily/contexto'
 
 const query = z.object({
   d: z.string(),
@@ -27,6 +27,7 @@ export async function GET(req: Request) {
       { headers: { 'Cache-Control': 'no-store' } },
     )
   } catch (e) {
-    return NextResponse.json({ error: e instanceof Error ? e.message : 'Lookup unavailable' }, { status: 503 })
+    if (e instanceof UnknownContextoWord) return NextResponse.json({ error: e.message }, { status: 404 })
+    return NextResponse.json({ error: 'Contexto is not answering right now. Try again.' }, { status: 503 })
   }
 }

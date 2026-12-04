@@ -1,0 +1,170 @@
+{
+ "name": "worldle",
+ "about": "Worldle 2026-12-03 (Qatar): hint dismiss, unit/rotate/blind toggles, wrong, repeat, unknown (shake), near-wrong, reload, win, reload.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/worldle?d=2026-12-03",
+   "strict": true,
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "[data-testid=worldle-play]",
+   "steps": [
+    {
+     "expect": "text=Can you guess the country"
+    },
+    {
+     "click": "button[aria-label=\"Dismiss hint\"]"
+    },
+    {
+     "capture": 500,
+     "mark": "hint-dismiss"
+    },
+    {
+     "expectGone": "text=Can you guess the country"
+    },
+    {
+     "click": "button[aria-label^=\"Distance unit\"]"
+    },
+    {
+     "expect": "button[aria-label^=\"Distance unit: mi\"]"
+    },
+    {
+     "click": "button[aria-label=\"Toggle rotated silhouette\"]"
+    },
+    {
+     "capture": 800,
+     "mark": "rotate"
+    },
+    {
+     "click": "button[aria-label=\"Toggle rotated silhouette\"]"
+    },
+    {
+     "click": "button[aria-label=\"Toggle blind mode (hide silhouette)\"]"
+    },
+    {
+     "capture": 500,
+     "mark": "blind"
+    },
+    {
+     "click": "button[aria-label=\"Toggle blind mode (hide silhouette)\"]"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Guess a country or territory\"]",
+      "Japan"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "expect": "[aria-label=\"Guesses\"] >> text=Japan"
+    },
+    {
+     "capture": 1200,
+     "mark": "wrong"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Guess a country or territory\"]",
+      "Japan"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "capture": 800,
+     "mark": "repeat"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Guess a country or territory\"]",
+      "zzzqx"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "expect": "[role=alert]"
+    },
+    {
+     "capture": 1000,
+     "mark": "unknown-shake"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Guess a country or territory\"]",
+      "Saudi Arabia"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "expect": "[aria-label=\"Guesses\"] >> text=Saudi"
+    },
+    {
+     "capture": 1200,
+     "mark": "near-wrong"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[aria-label=\"Guesses\"] >> text=Saudi"
+    },
+    {
+     "expect": "[aria-label=\"Guesses\"] >> text=Japan"
+    },
+    {
+     "capture": 500,
+     "mark": "reload-mid"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Guess a country or territory\"]",
+      "Qatar"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "waitFor": "[data-testid=worldle-result]"
+    },
+    {
+     "capture": 3000,
+     "mark": "win"
+    },
+    {
+     "expect": "text=Solved in 3 guesses"
+    },
+    {
+     "expectGone": "input[aria-label=\"Guess a country or territory\"]"
+    },
+    {
+     "expect": "[data-testid=worldle-bonus]"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[data-testid=worldle-result]"
+    },
+    {
+     "expectGone": "input[aria-label=\"Guess a country or territory\"]"
+    },
+    {
+     "capture": 500,
+     "mark": "win-reload"
+    },
+    {
+     "dump": true
+    }
+   ]
+  }
+ }
+}

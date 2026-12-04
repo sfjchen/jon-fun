@@ -1,0 +1,181 @@
+{
+ "name": "maptap",
+ "about": "MapTap 2026-12-03: help, welcome toast, 5 rounds of globe tap/confirm/reveal/next (centre pin each round, floor GET), reload after round 2, result, reload.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/maptap?d=2026-12-03",
+   "strict": true,
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "[data-testid=maptap-play] canvas",
+   "steps": [
+    {
+     "expect": "text=Welcome to MapTap"
+    },
+    {
+     "click": "button[aria-label=\"How to play MapTap\"]"
+    },
+    {
+     "expect": "[aria-label=\"How to Play MapTap\"]"
+    },
+    {
+     "capture": 800,
+     "mark": "help-open"
+    },
+    {
+     "click": "button[aria-label=\"Close help\"]"
+    },
+    {
+     "capture": 500,
+     "mark": "help-close"
+    },
+    {
+     "expectGone": "[aria-label=\"How to Play MapTap\"]"
+    },
+    {
+     "click": "button:has-text(\"Welcome to MapTap\")"
+    },
+    {
+     "capture": 500,
+     "mark": "welcome-dismiss"
+    },
+    {
+     "expectGone": "text=Welcome to MapTap"
+    },
+    {
+     "click": "canvas[role=application]"
+    },
+    {
+     "expect": "button:has-text(\"Confirm tap\")"
+    },
+    {
+     "capture": 600,
+     "mark": "pin-placed"
+    },
+    {
+     "click": "button:has-text(\"Confirm tap\")"
+    },
+    {
+     "waitFor": "button:has-text(\"Next location\")"
+    },
+    {
+     "capture": 1500,
+     "mark": "reveal-1"
+    },
+    {
+     "click": "button:has-text(\"Next location\")"
+    },
+    {
+     "click": "canvas[role=application]"
+    },
+    {
+     "expect": "button:has-text(\"Confirm tap\")"
+    },
+    {
+     "click": "button:has-text(\"Confirm tap\")"
+    },
+    {
+     "waitFor": "button:has-text(\"Next location\")"
+    },
+    {
+     "capture": 600,
+     "mark": "reveal-2"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "canvas[role=application]"
+    },
+    {
+     "expect": "[data-testid=maptap-play]"
+    },
+    {
+     "capture": 500,
+     "mark": "reload-mid"
+    },
+    {
+     "click": "canvas[role=application]"
+    },
+    {
+     "expect": "button:has-text(\"Confirm tap\")"
+    },
+    {
+     "click": "button:has-text(\"Confirm tap\")"
+    },
+    {
+     "waitFor": "button:has-text(\"Next location\")"
+    },
+    {
+     "capture": 600,
+     "mark": "reveal-3"
+    },
+    {
+     "click": "button:has-text(\"Next location\")"
+    },
+    {
+     "click": "canvas[role=application]"
+    },
+    {
+     "expect": "button:has-text(\"Confirm tap\")"
+    },
+    {
+     "click": "button:has-text(\"Confirm tap\")"
+    },
+    {
+     "waitFor": "button:has-text(\"Next location\")"
+    },
+    {
+     "capture": 600,
+     "mark": "reveal-4"
+    },
+    {
+     "click": "button:has-text(\"Next location\")"
+    },
+    {
+     "click": "canvas[role=application]"
+    },
+    {
+     "expect": "button:has-text(\"Confirm tap\")"
+    },
+    {
+     "click": "button:has-text(\"Confirm tap\")"
+    },
+    {
+     "waitFor": "button:has-text(\"See result\")"
+    },
+    {
+     "capture": 1500,
+     "mark": "reveal-5"
+    },
+    {
+     "click": "button:has-text(\"See result\")"
+    },
+    {
+     "waitFor": "[data-testid=maptap-result]"
+    },
+    {
+     "capture": 2000,
+     "mark": "result"
+    },
+    {
+     "expect": "[aria-label=\"Round scores\"]"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[data-testid=maptap-result]"
+    },
+    {
+     "capture": 500,
+     "mark": "result-reload"
+    },
+    {
+     "dump": true
+    }
+   ]
+  }
+ }
+}

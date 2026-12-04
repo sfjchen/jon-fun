@@ -1,0 +1,81 @@
+{
+ "name": "noillirk",
+ "about": "Noillirk frame page: opens, date form to an archive edition, reload, Today link, log-your-result link. Never plays inside the iframe.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/noillirk",
+   "strict": true,
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "iframe",
+   "steps": [
+    {
+     "expect": "h1:has-text(\"Noillirk\")"
+    },
+    {
+     "expect": "iframe[title=\"Crowdict daily puzzle\"]"
+    },
+    {
+     "expect": "a:has-text(\"open this edition on Crowdict\")"
+    },
+    {
+     "capture": 1500,
+     "mark": "open"
+    },
+    {
+     "fill": [
+      "#crowdict-date",
+      "2026-11-01"
+     ]
+    },
+    {
+     "click": "button:has-text(\"Open edition\")"
+    },
+    {
+     "waitFor": "iframe[title=\"Crowdict puzzle for 2026-11-01\"]"
+    },
+    {
+     "capture": 1500,
+     "mark": "archive"
+    },
+    {
+     "expect": "#crowdict-date"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "iframe[title=\"Crowdict puzzle for 2026-11-01\"]"
+    },
+    {
+     "capture": 500,
+     "mark": "archive-reload"
+    },
+    {
+     "click": "a:has-text(\"Today\")"
+    },
+    {
+     "waitFor": "iframe[title=\"Crowdict daily puzzle\"]"
+    },
+    {
+     "capture": 800,
+     "mark": "today"
+    },
+    {
+     "click": "a:has-text(\"log your result\")"
+    },
+    {
+     "waitFor": "text=Noillirk"
+    },
+    {
+     "capture": 800,
+     "mark": "log-link"
+    },
+    {
+     "dump": true
+    }
+   ]
+  }
+ }
+}

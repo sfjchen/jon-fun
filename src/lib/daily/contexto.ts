@@ -37,6 +37,9 @@ export async function contextoForDay(day: string) {
   }
 }
 
+/** Marks a word the publisher does not know, which the guess route answers with 404 and the publisher's message. */
+export class UnknownContextoWord extends Error {}
+
 /**
  * Resolves a single Contexto guess: checks the archived top-500 words first, then a per-day cache,
  * and falls back to 1 upstream GET to api.contexto.me/machado/en/game/<id>/<word>.
@@ -61,9 +64,14 @@ export async function lookupContextoWord(
 
   const url = `https://api.contexto.me/machado/en/game/${sheet.editionId}/${encodeURIComponent(word)}`
   const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(10000) })
+  // The publisher answers a word it does not know with 404 and its own message, which the player shows as is.
+  if (response.status === 404) {
+    const body = (await response.json().catch(() => ({}))) as { error?: string }
+    throw new UnknownContextoWord(body.error ?? "I'm sorry, I don't know this word")
+  }
   if (!response.ok) throw new Error(`Contexto word lookup failed (HTTP ${response.status})`)
   const json = (await response.json()) as { error?: string; lemma?: string; distance?: number }
-  if (json.error) throw new Error(json.error)
+  if (json.error) throw new UnknownContextoWord(json.error)
   const parsed = upstreamLookup.parse(json)
   const entry: CachedWord = { lemma: parsed.lemma, distance: parsed.distance }
   cache.set(word, entry)

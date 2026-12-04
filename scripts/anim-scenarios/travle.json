@@ -1,0 +1,204 @@
+{
+ "name": "travle",
+ "about": "Travle 2026-12-03 IDN->MAC: help, correct (Malaysia,Thailand,Laos,China), wrong (Brazil), repeat, unknown, hint, reload mid-game, win, flip, reload.",
+ "step": 50,
+ "viewport": "phone",
+ "sides": {
+  "ours": {
+   "url": "{base}/games/travle?d=2026-12-03",
+   "strict": true,
+   "init": "localStorage.setItem('daily:name-prompt-dismissed','1')",
+   "ready": "[data-testid=travle-play]",
+   "steps": [
+    {
+     "expect": "text=Today I"
+    },
+    {
+     "click": "button:has-text(\"Help\")"
+    },
+    {
+     "expect": "[aria-label=\"How to Play Travle\"]"
+    },
+    {
+     "capture": 800,
+     "mark": "help-open"
+    },
+    {
+     "click": "button[aria-label=\"Close help\"]"
+    },
+    {
+     "capture": 500,
+     "mark": "help-close"
+    },
+    {
+     "expectGone": "[aria-label=\"How to Play Travle\"]"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Guess an intermediate country\"]",
+      "Malaysia"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "capture": 900,
+     "mark": "correct-1"
+    },
+    {
+     "expect": "[aria-label=\"Guesses\"] >> text=Malaysia"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Guess an intermediate country\"]",
+      "Brazil"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "capture": 900,
+     "mark": "wrong"
+    },
+    {
+     "expect": "[aria-label=\"Guesses\"] >> text=Brazil"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Guess an intermediate country\"]",
+      "Brazil"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "expect": "text=was already guessed"
+    },
+    {
+     "capture": 500,
+     "mark": "repeat"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Guess an intermediate country\"]",
+      "zzzqx"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "expect": "[role=alert]"
+    },
+    {
+     "capture": 500,
+     "mark": "unknown"
+    },
+    {
+     "click": "button:has-text(\"Show next country outline\")"
+    },
+    {
+     "expect": "text=Get a hint (1/3)"
+    },
+    {
+     "capture": 800,
+     "mark": "hint"
+    },
+    {
+     "click": "[aria-label=\"Guesses\"] >> text=Brazil"
+    },
+    {
+     "capture": 600,
+     "mark": "toggle-hide"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[aria-label=\"Guesses\"] >> text=Brazil"
+    },
+    {
+     "expect": "text=Get a hint (1/3)"
+    },
+    {
+     "capture": 500,
+     "mark": "reload-mid"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Guess an intermediate country\"]",
+      "Thailand"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Guess an intermediate country\"]",
+      "Laos"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "capture": 600,
+     "mark": "correct-3"
+    },
+    {
+     "fill": [
+      "input[aria-label=\"Guess an intermediate country\"]",
+      "People's Republic of China"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "capture": 3000,
+     "mark": "win"
+    },
+    {
+     "expect": "[data-testid=travle-result]"
+    },
+    {
+     "expectGone": "input[aria-label=\"Guess an intermediate country\"]"
+    },
+    {
+     "click": "button:has-text(\"See map\")"
+    },
+    {
+     "capture": 1200,
+     "mark": "flip-map"
+    },
+    {
+     "click": "button:has-text(\"See results\")"
+    },
+    {
+     "capture": 1200,
+     "mark": "flip-results"
+    },
+    {
+     "reload": true
+    },
+    {
+     "waitFor": "[data-testid=travle-result]"
+    },
+    {
+     "expectGone": "input[aria-label=\"Guess an intermediate country\"]"
+    },
+    {
+     "capture": 500,
+     "mark": "win-reload"
+    },
+    {
+     "dump": true
+    }
+   ]
+  }
+ }
+}
