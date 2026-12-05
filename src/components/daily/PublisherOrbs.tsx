@@ -460,7 +460,8 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
           order.indexOf(puzzle.revealOrder === 'B' ? b.itemB : b.itemA),
       )
     : []
-  const matched = run.correct.flatMap((id) => puzzle.pairs.find((pair) => pair.id === id) ?? [])
+  // Lists the matched pairs newest first, so the fact just earned shows at the top and earlier ones move down.
+  const matched = run.correct.flatMap((id) => puzzle.pairs.find((pair) => pair.id === id) ?? []).reverse()
 
   return (
     <>
