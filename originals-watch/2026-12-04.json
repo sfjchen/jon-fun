@@ -10436,8 +10436,8 @@
   "headcount": {
    "scripts": [
     "/assets/base-DQEdK5T-.js",
-    "/assets/game-C7tch4hA.js",
-    "/assets/main-DfI_4l9L.js"
+    "/assets/game-D8mgC8fF.js",
+    "/assets/main-BeXVVRAO.js"
    ],
    "stylesheets": [
     "/assets/styles-BXWtDfZo.css"
@@ -11254,7 +11254,7 @@
      "streak",
      "warm"
     ],
-    "/assets/game-C7tch4hA.js": [
+    "/assets/game-D8mgC8fF.js": [
      "/api/host",
      "/api/party",
      "/api/play",
@@ -11273,7 +11273,7 @@
      "streak",
      "warm"
     ],
-    "/assets/main-DfI_4l9L.js": []
+    "/assets/main-BeXVVRAO.js": []
    }
   },
   "chainle": {
