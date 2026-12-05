@@ -2389,8 +2389,8 @@
   },
   "travle": {
    "scripts": [
-    "/_app/immutable/entry/app.CbgRKp1k.js",
-    "/_app/immutable/entry/start.xWeR__dA.js",
+    "/_app/immutable/entry/app.Ba-YOeT6.js",
+    "/_app/immutable/entry/start.ClpghAH_.js",
     "https://cdn.snigelweb.com/adengine/travle.earth/loader.js",
     "https://web-components.teuteuf.fr/teuteuf-passport-offer.js",
     "https://web-components.teuteuf.fr/teuteuf-payment-return.js",
@@ -3826,8 +3826,8 @@
     ]
    },
    "scriptTokens": {
-    "/_app/immutable/entry/app.CbgRKp1k.js": [],
-    "/_app/immutable/entry/start.xWeR__dA.js": [],
+    "/_app/immutable/entry/app.Ba-YOeT6.js": [],
+    "/_app/immutable/entry/start.ClpghAH_.js": [],
     "https://cdn.snigelweb.com/adengine/travle.earth/loader.js": [],
     "https://web-components.teuteuf.fr/teuteuf-passport-offer.js": [],
     "https://web-components.teuteuf.fr/teuteuf-payment-return.js": [],
@@ -5471,8 +5471,8 @@
     "/_next/static/chunks/0vncxbz10-o2i.js",
     "/_next/static/chunks/17fms_jsrb1ne.js",
     "/_next/static/chunks/1_8tfosb18zgp.js",
+    "/_next/static/chunks/1bl1l-queg3qf.js",
     "/_next/static/chunks/1eb8dke3c1gkt.js",
-    "/_next/static/chunks/1erob4_me2-rr.js",
     "/_next/static/chunks/1m6mbpbsiuo5n.js",
     "/_next/static/chunks/1zbzsv8p7675a.js",
     "/_next/static/chunks/25eiki_mc48g5.js",
@@ -5495,12 +5495,12 @@
     "/_next/static/chunks/turbopack-077hmtqrhcoji.js"
    ],
    "stylesheets": [
-    "/_next/static/chunks/11gyf1v067_co.css",
+    "/_next/static/chunks/0a2ol0ug9h36z.css",
     "/_next/static/chunks/2m91c-hawqhbv.css",
     "/_next/static/chunks/3yy8b8_4y9s9t.css"
    ],
    "cssRules": {
-    "/_next/static/chunks/11gyf1v067_co.css": [
+    "/_next/static/chunks/0a2ol0ug9h36z.css": [
      ".T19VSG_className",
      ".T19VSG_variable",
      ".prestige-glints",
