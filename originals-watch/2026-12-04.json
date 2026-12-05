@@ -10435,9 +10435,9 @@
   },
   "headcount": {
    "scripts": [
-    "/assets/base-DQEdK5T-.js",
-    "/assets/game-D8mgC8fF.js",
-    "/assets/main-BeXVVRAO.js"
+    "/assets/base-e980wwFm.js",
+    "/assets/game-DtqyP4cw.js",
+    "/assets/main-CfhLkKT0.js"
    ],
    "stylesheets": [
     "/assets/styles-BXWtDfZo.css"
@@ -11246,7 +11246,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/base-DQEdK5T-.js": [
+    "/assets/base-e980wwFm.js": [
      "bonus",
      "close",
      "miss",
@@ -11254,7 +11254,7 @@
      "streak",
      "warm"
     ],
-    "/assets/game-D8mgC8fF.js": [
+    "/assets/game-DtqyP4cw.js": [
      "/api/host",
      "/api/party",
      "/api/play",
@@ -11273,7 +11273,7 @@
      "streak",
      "warm"
     ],
-    "/assets/main-BeXVVRAO.js": []
+    "/assets/main-CfhLkKT0.js": []
    }
   },
   "chainle": {
