@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { HereDot, useRoomPresence } from '@/lib/presence'
 import { supabase } from '@/lib/supabase'
 
 interface Player {
@@ -40,6 +41,9 @@ export default function PokerLobby({ pin, onStartGame, onBack }: PokerLobbyProps
   const [adjustingPlayer, setAdjustingPlayer] = useState<string | null>(null)
   const hostId = typeof window !== 'undefined' ? sessionStorage.getItem('poker_hostId') : null
   const isHost = hostId && room?.host_id === hostId
+  // Marks the players who have the room open right now, in the lobby or at the table.
+  const me = typeof window !== 'undefined' ? sessionStorage.getItem('poker_playerId') : null
+  const here = useRoomPresence(room && me ? `presence:poker:${pin}` : null, me ?? '')
 
   const loadRoomData = useCallback(() => {
     return fetch(`/api/poker/rooms/${pin}`)
@@ -304,7 +308,10 @@ export default function PokerLobby({ pin, onStartGame, onBack }: PokerLobbyProps
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <div className="font-semibold text-white">{player.name}</div>
+                      <div className="font-semibold text-white">
+                        {here.has(player.player_id) && <HereDot name={player.name} />}
+                        {player.name}
+                      </div>
                       {player.player_id === hostId && (
                         <span className="rounded bg-green-600 px-2 py-1 text-xs">Host</span>
                       )}

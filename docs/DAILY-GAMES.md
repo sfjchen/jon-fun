@@ -130,6 +130,9 @@ Collaborative games are shared with everyone on a player's board, with no room t
   **Change puzzle** leads to the date and edition picker, and **Play together** on
   the Mini opens the board's shared Mini grid.
 
+Both show who is playing now (see `docs/GAME-PLAYBOOK.md`, Collaborative games): the crossword draws each other
+player's square, word and name in their colour, and Spelling Bee lists them over the hive with their latest word.
+
 The Daily drawer's Played grid shows each player's own share in these 2 columns: the Spelling Bee words they were
 first on the board to send (`stats.own`, counted by `/api/results`), and the crossword words they filled, read live
 from the shared grid (`GET /api/puzzle-rooms?group=&day=`) until the solve saves it in their result.

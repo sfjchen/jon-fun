@@ -133,6 +133,7 @@ Each game's current keys are the `GAME_KEYS` rows, the 1 place they are written 
 - Each player's share is counted and shown (found words in Spelling Bee, words filled in the crossword, where a word goes to the first player to fill its last open square).
 - Everyone who took part before the finish gets the result. Joining after it earns nothing.
 - Progress is saved on the server, merges across a player's devices, and survives a reload.
+- Presence (`usePresence` in `src/lib/presence.tsx`, Supabase Realtime, nothing stored) shows who else is playing now. Updates settle for 120 ms before sending, a player with no key or tap for 60 seconds or a hidden tab drops out, and a player never sees their own tabs. Crossword - each other player's square gets an outline and name flag and their word a tint, in their colour, with a dot by their clue. Spelling Bee - a "Playing now" row over the hive with each player's latest word. Room games with their own player list (24, SET, Quiplash, Fibbage, EAY, poker) - `useRoomPresence` puts a dot by each player with the room open. SET shows no rival's picked cards, since that would give a race away.
 
 ## Decide for each new game
 

@@ -1,5 +1,6 @@
 'use client'
 
+import { HereDot, useRoomPresence } from '@/lib/presence'
 import { useCallback, useMemo, useState } from 'react'
 import { partyFetch, TRANSITION_PHASE } from '@/lib/party/constants'
 import { usePartyRoomData } from './usePartyRoomData'
@@ -79,6 +80,8 @@ export default function QuiplashGame() {
   const { startGame, playAgain } = usePartyRoomActions(room?.pin, playerId, loadOnce, setError)
 
   usePartyRoomData(room?.pin ?? (pinInput.length === 4 ? pinInput : null), 'quiplash', onPayload)
+  // Marks the players who have the room open right now.
+  const here = useRoomPresence(room && playerId ? `presence:party:${room.pin}` : null, playerId ?? '')
 
   const postQuiplash = async (body: Record<string, unknown>) => {
     if (!room?.pin || !playerId) return
@@ -167,6 +170,7 @@ export default function QuiplashGame() {
                   style={{ borderColor: 'var(--ink-border)' }}
                 >
                   <span>
+                    {here.has(p.player_id) && <HereDot name={p.name} />}
                     {p.name}
                     {p.player_id === room.host_id ? ' · host' : ''}
                   </span>

@@ -19,7 +19,7 @@ import {
   onLiveRefresh,
 } from '@/lib/results'
 import { useDeviceName } from '@/lib/use-device-name'
-import { usePresence } from '@/lib/presence'
+import { HereDot, usePresence } from '@/lib/presence'
 import { NYT_FIRST_DAY, playableDay, shiftDay, siteDay, validDay } from '@/lib/daily'
 import { usePlayDay } from '@/lib/play-day'
 import { useDailyPuzzle } from '@/lib/use-daily-puzzle'
@@ -461,12 +461,14 @@ export default function SpellingBee() {
     )
   }, [])
 
-  // Shows who else has today's hive open, and takes in a word the moment one of them finds it.
+  // Shows who else has today's hive open with the latest word each one found, and takes in a word the moment one of
+  // them finds it.
   const [tab] = useState(() => crypto.randomUUID())
-  const { peers, note } = usePresence<object, { word: string }>(
+  const [last, setLast] = useState<{ key: string; word: string } | null>(null)
+  const { peers, note } = usePresence<{ word: string | null }, { word: string }>(
     together && pz && key ? `presence:bee:${getPlayer()?.group ?? PUBLIC_GROUP}:${date}` : null,
     { key: tab, name: name.trim() || 'Guest' },
-    {},
+    { word: last?.key === key ? last.word : null },
     ({ name: who, word }) => {
       if (!pz || !key || !pz.answers.includes(word)) return
       const f = loadFound(key)
@@ -479,7 +481,10 @@ export default function SpellingBee() {
       flash(`${who} found ${word[0]!.toUpperCase()}${word.slice(1)}`, true)
     },
   )
-  const here = [...new Set(peers.map((p) => p.name))].filter((n) => n !== (name.trim() || 'Guest'))
+  // 1 entry per name, with a word from whichever of that player's tabs found one.
+  const playing = new Map<string, string | null>()
+  for (const p of peers) if (p.name !== (name.trim() || 'Guest') && !playing.get(p.name)) playing.set(p.name, p.word)
+  const here = [...playing].map(([who, word]) => ({ who, word }))
 
   const n = found.length
   useEffect(() => {
@@ -540,7 +545,10 @@ export default function SpellingBee() {
       localStorage.setItem(`sb:mine:${key}`, '1')
     } catch {}
     flash(nr === RANKS.length - 1 ? 'Queen Bee! 👑' : praise(entry), true, score(entry))
-    if (!isPractice) note({ word: entry })
+    if (!isPractice) {
+      note({ word: entry })
+      setLast({ key, word: entry })
+    }
   }, [pz, key, entry, found, busy, flash, isPractice, date, revealed, note])
 
   const type = useCallback(
@@ -567,8 +575,7 @@ export default function SpellingBee() {
         // Typing moves play back to the hive, so the Enter that follows submits the word, not a clicked button.
         if (target?.closest('button, a')) (target as HTMLElement).blur()
         type(e.key.toLowerCase())
-      }
-      else return
+      } else return
       e.preventDefault()
     }
     window.addEventListener('keydown', onKey)
@@ -670,6 +677,20 @@ export default function SpellingBee() {
         </p>
       )}
 
+      {here.length > 0 && (
+        <ul aria-label="Playing now" className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+          <li style={{ color: 'var(--ink-muted)' }}>Playing now</li>
+          {here.map(({ who, word }) => (
+            <li key={who} className="flex items-center">
+              <HereDot name={who} />
+              <span className="font-semibold">{who}</span>
+              {word && (
+                <span style={{ color: 'var(--ink-muted)' }}>&nbsp;· {word[0]!.toUpperCase() + word.slice(1)}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2 md:gap-x-10 md:gap-y-4">
         <section className="order-2 flex flex-col items-center md:order-1 md:row-span-2">
           {/* The toast sits above the entry, so a rejected word stays readable while it shakes. */}
@@ -817,7 +838,6 @@ export default function SpellingBee() {
                   `${crowd.players} player${crowd.players === 1 ? '' : 's'} ` +
                     `${date !== now ? 'on this puzzle' : 'today'}` +
                     (crowd.genius ? ` (${crowd.genius} Genius)` : ''),
-                here.length > 0 && `${here.join(', ')} here now`,
               ]
                 .filter(Boolean)
                 .join(' · ')}

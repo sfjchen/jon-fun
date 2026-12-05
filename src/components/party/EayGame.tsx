@@ -1,5 +1,6 @@
 'use client'
 
+import { HereDot, useRoomPresence } from '@/lib/presence'
 import { useCallback, useMemo, useState } from 'react'
 import { partyFetch, TRANSITION_PHASE } from '@/lib/party/constants'
 import { EAY_INTAKE_QUESTIONS } from '@/lib/party/prompts-eay'
@@ -84,6 +85,8 @@ export default function EayGame() {
   const { startGame, playAgain } = usePartyRoomActions(room?.pin, playerId, loadOnce, setError)
 
   usePartyRoomData(room?.pin ?? (pinInput.length === 4 ? pinInput : null), 'eay', onPayload)
+  // Marks the players who have the room open right now.
+  const here = useRoomPresence(room && playerId ? `presence:party:${room.pin}` : null, playerId ?? '')
 
   const postEay = async (body: Record<string, unknown>) => {
     if (!room?.pin || !playerId) return
@@ -161,6 +164,7 @@ export default function EayGame() {
                 style={{ borderColor: 'var(--ink-border)' }}
               >
                 <span>
+                  {here.has(p.player_id) && <HereDot name={p.name} />}
                   {p.name}
                   {p.player_id === room.host_id ? ' · host' : ''}
                 </span>

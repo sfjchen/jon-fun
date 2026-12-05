@@ -7,6 +7,7 @@ import { supabase } from '@/lib/supabase'
 import { useHotkeys } from '@/lib/keyboard'
 import { GAME24_MAX_PLAYERS, GAME24_MAX_ROUNDS, GAME24_ROUND_DURATION_MS, validateRoomPin } from '@/lib/game24'
 import { Solver24 } from '@/lib/solver24'
+import { HereDot, useRoomPresence } from '@/lib/presence'
 
 interface Card {
   value: number
@@ -96,6 +97,8 @@ export default function Game24() {
   const [offlineScore, setOfflineScore] = useState(0)
   const [hasSubmitted, setHasSubmitted] = useState(false)
   const phase = room ? room.status : 'idle'
+  // Marks the players who have the room open right now.
+  const here = useRoomPresence(room && playerId ? `presence:game24:${room.pin}` : null, playerId ?? '')
   const [loadingRoom, setLoadingRoom] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [roundRemainingMs, setRoundRemainingMs] = useState(0)
@@ -933,6 +936,7 @@ export default function Game24() {
                         >
                           <div className="flex items-center gap-2">
                             <div className="truncate font-semibold" style={{ color: 'var(--ink-text)' }}>
+                              {here.has(p.player_id) && <HereDot name={p.name} />}
                               {p.name}
                             </div>
                             {p.player_id === room.host_id && (

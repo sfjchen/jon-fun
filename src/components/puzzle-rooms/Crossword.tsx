@@ -128,9 +128,22 @@ function CrosswordGrid({
   const highlighted = new Set(selected?.cells)
   const { area, pinned } = usePinnedBar<HTMLElement>()
   const filled = Object.keys(entries).length
-  useEffect(() => onCell(active), [onCell, active])
-  // The square each other player is on, for a thin outline in their colour with their initial.
-  const others = new Map(peers.flatMap((peer) => (peer.cell === null ? [] : [[peer.cell, peer.name] as const])))
+  useEffect(() => onCell(active, selected?.direction ?? direction), [onCell, active, selected?.direction, direction])
+  // Each other player's square and word, for an outline and name flag on the square and a tint along the word, in
+  // their colour. The first player listed on a square wins it.
+  const cursors = new Map<number, string>()
+  const tints = new Map<number, string>()
+  const onClue = new Map<string, string[]>()
+  for (const peer of peers) {
+    if (peer.cell === null || blocks[peer.cell] !== false) continue
+    if (!cursors.has(peer.cell)) cursors.set(peer.cell, peer.name)
+    const theirs = clues.filter((clue) => clue.cells.includes(peer.cell!))
+    const word = theirs.find((clue) => clue.direction === peer.dir) ?? theirs[0]
+    if (!word) continue
+    for (const cell of word.cells) if (!tints.has(cell)) tints.set(cell, peerColor(peer.name))
+    const key = `${word.number} ${word.direction}`
+    onClue.set(key, [...(onClue.get(key) ?? []), peer.name])
+  }
   const total = blocks.filter((block) => !block).length
 
   // Keeps the selected clue in view in the clue list, where the list scrolls on its own (wide screens). On a phone
@@ -323,21 +336,32 @@ function CrosswordGrid({
                       className="pointer-events-none absolute inset-[12%] rounded-full border border-[#536777]"
                     />
                   )}
-                  {others.has(cell) && (
+                  {tints.has(cell) && active !== cell && (
                     <span
                       aria-hidden="true"
-                      title={others.get(cell)}
-                      className="pointer-events-none absolute inset-0 z-10 flex items-start justify-end"
-                      style={{ boxShadow: `inset 0 0 0 2px ${peerColor(others.get(cell)!)}` }}
+                      className="pointer-events-none absolute inset-0"
+                      style={{ background: tints.get(cell), opacity: highlighted.has(cell) ? 0.12 : 0.2 }}
+                    />
+                  )}
+                  {cursors.has(cell) && (
+                    <span
+                      aria-hidden="true"
+                      data-peer={cursors.get(cell)}
+                      className="pointer-events-none absolute inset-0 z-20"
+                      style={{ boxShadow: `inset 0 0 0 2px ${peerColor(cursors.get(cell)!)}` }}
                     >
+                      {/* The name flag sits above the square, or below it on the top row, and leans toward the
+                          middle so it never leaves the grid. */}
                       <span
-                        className="rounded-bl px-[3px] leading-tight font-semibold text-white"
-                        style={{
-                          background: peerColor(others.get(cell)!),
-                          fontSize: `clamp(6px, ${30 / width}cqw, 10px)`,
-                        }}
+                        className={
+                          'absolute max-w-24 truncate rounded-sm px-1 leading-tight font-semibold whitespace-nowrap ' +
+                          'text-white shadow-sm ' +
+                          (cell < width ? 'top-full ' : 'bottom-full ') +
+                          (cell % width >= width / 2 ? 'right-0' : 'left-0')
+                        }
+                        style={{ background: peerColor(cursors.get(cell)!), fontSize: 10 }}
                       >
-                        {others.get(cell)![0]!.toUpperCase()}
+                        {cursors.get(cell)}
                       </span>
                     </span>
                   )}
@@ -457,7 +481,15 @@ function CrosswordGrid({
                         className="flex min-h-9 w-full gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-[var(--ink-paper)] aria-pressed:bg-[#dbeafb] aria-pressed:text-[#142231]"
                       >
                         <strong className="w-6 shrink-0 tabular-nums">{clue.number}</strong>
-                        <span>{clue.text}</span>
+                        <span className="mr-auto">{clue.text}</span>
+                        {onClue.get(`${clue.number} ${clue.direction}`)?.map((who, i) => (
+                          <span
+                            key={i}
+                            title={`${who} is on this clue`}
+                            className="mt-1.5 size-2 shrink-0 rounded-full"
+                            style={{ background: peerColor(who) }}
+                          />
+                        ))}
                       </button>
                     </li>
                   ))}

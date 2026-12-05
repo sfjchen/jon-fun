@@ -1,24 +1,34 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ComponentType,
+  type ReactNode,
+} from 'react'
 import { action as button } from '@/components/daily/DayNav'
 import { getPlayer, PUBLIC_GROUP } from '@/lib/results'
-import { peerColor, usePresence, type Peer } from '@/lib/presence'
+import { HereDot, usePresence, type Peer } from '@/lib/presence'
 import { supabase } from '@/lib/supabase'
 import { useDeviceName } from '@/lib/use-device-name'
 import { roomPath, roomTopic, validRoomId, type Room, type RoomEdit, type RoomGame } from '@/lib/puzzle-rooms/types'
 
+/** Where a player is in the grid: a square, and the direction of the word they are on. */
+export type Cursor = { cell: number | null; dir: 'Across' | 'Down' }
 type Session = { seat: string; seq: number; batch: RoomEdit[]; queued: RoomEdit[] }
 export type RoomBoardProps = {
   room: Room
   seat: string
   edit: (edit: RoomEdit) => void
   controls: ReactNode
-  /** The other players with this grid open now, and the square each one is on. */
-  peers: Peer<{ cell: number | null }>[]
-  /** Reports the square this player is on. */
-  onCell: (cell: number) => void
+  /** The other players with this grid open now, and the square and direction each one is on. */
+  peers: Peer<Cursor>[]
+  /** Reports the square and direction this player is on. */
+  onCell: (cell: number, dir: Cursor['dir']) => void
 }
 type Props = {
   game: RoomGame
@@ -121,11 +131,12 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
   const wake = useRef<(() => void) | null>(null)
   const lookup = validRoomId(id)
   // Shows who else has this grid open and where they are. It starts once this browser has a seat in the room.
-  const [cell, setCell] = useState<number | null>(null)
+  const [cursor, setCursor] = useState<Cursor>({ cell: null, dir: 'Across' })
+  const onCell = useCallback((cell: number, dir: Cursor['dir']) => setCursor({ cell, dir }), [])
   const { peers } = usePresence(
     room && session ? `presence:${roomTopic(room.id)}` : null,
     { key: session?.seat ?? '', name: name.trim() || 'Guest' },
-    { cell },
+    cursor,
   )
 
   const accept = (next: Room) => {
@@ -374,6 +385,13 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
     )
 
   const here = new Set(peers.map((peer) => peer.name))
+  // Players who have the grid open but no word yet still show, so everyone here is on the roster.
+  const roster = [
+    ...room.players,
+    ...[...here]
+      .filter((who) => !room.players.some((player) => player.name === who))
+      .map((who) => ({ name: who, words: 0 })),
+  ]
   const controls = (
     <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--ink-border)] pb-3 text-sm">
       <span className="font-semibold">Shared grid</span>
@@ -404,17 +422,10 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
       </div>
       <p className="w-full break-words text-[var(--ink-muted)]">
         Words filled:{' '}
-        {room.players.map((player, i) => (
+        {roster.map((player, i) => (
           <span key={i} className="whitespace-nowrap">
             {i > 0 && ' · '}
-            {here.has(player.name) && (
-              // A small dot marks a player who has the grid open right now.
-              <span
-                title={player.name + ' is here now'}
-                className="mr-1 inline-block size-1.5 rounded-full align-middle"
-                style={{ background: peerColor(player.name) }}
-              />
-            )}
+            {here.has(player.name) && <HereDot name={player.name} />}
             {player.name} {player.words}
           </span>
         ))}
@@ -433,7 +444,7 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
       edit={edit}
       controls={controls}
       peers={peers}
-      onCell={setCell}
+      onCell={onCell}
     />
   )
 }

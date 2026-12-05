@@ -6,6 +6,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { HereDot, useRoomPresence } from '@/lib/presence'
 import { useRouter } from 'next/navigation'
 import type { RealtimeChannel } from '@supabase/supabase-js'
 import TriplesBoard from '@/components/triples/TriplesBoard'
@@ -190,6 +191,8 @@ export default function TriplesRoomPlay({ initialPin }: { initialPin: string }) 
     setRoom(null)
   }
 
+  // Marks the players who have the room open right now. A card a rival is picking stays hidden, as in a real race.
+  const here = useRoomPresence(room && session ? `presence:triples:${session.pin}` : null, session?.playerId ?? '')
   if (!ready) return null
 
   if (!session || !room) {
@@ -306,6 +309,7 @@ export default function TriplesRoomPlay({ initialPin }: { initialPin: string }) 
             title={`${p.misses} miss${p.misses === 1 ? '' : 'es'}`}
           >
             {p.id === room.hostId && <span title="Host">★ </span>}
+            {here.has(p.id) && <HereDot name={p.name} />}
             {p.name} <strong className="tabular-nums">{p.score}</strong>
           </li>
         ))}

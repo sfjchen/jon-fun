@@ -1,5 +1,6 @@
 'use client'
 
+import { HereDot, useRoomPresence } from '@/lib/presence'
 import { useCallback, useMemo, useState } from 'react'
 import { partyFetch, TRANSITION_PHASE } from '@/lib/party/constants'
 import { usePartyRoomData } from './usePartyRoomData'
@@ -65,6 +66,8 @@ export default function FibbageGame() {
   const { startGame, playAgain } = usePartyRoomActions(room?.pin, playerId, loadOnce, setError)
 
   usePartyRoomData(room?.pin ?? (pinInput.length === 4 ? pinInput : null), 'fibbage', onPayload)
+  // Marks the players who have the room open right now.
+  const here = useRoomPresence(room && playerId ? `presence:party:${room.pin}` : null, playerId ?? '')
 
   const postFib = async (body: Record<string, unknown>) => {
     if (!room?.pin || !playerId) return
@@ -134,7 +137,10 @@ export default function FibbageGame() {
                 className="flex justify-between border-b py-1 text-sm"
                 style={{ borderColor: 'var(--ink-border)' }}
               >
-                <span>{p.name}</span>
+                <span>
+                  {here.has(p.player_id) && <HereDot name={p.name} />}
+                  {p.name}
+                </span>
                 <span className="font-mono">{p.score}</span>
               </div>
             ))}

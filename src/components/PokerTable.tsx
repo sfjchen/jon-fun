@@ -1,5 +1,6 @@
 'use client'
 
+import { useRoomPresence } from '@/lib/presence'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { supabase } from '@/lib/supabase'
 import type { Player, BettingAction, Card } from '@/lib/poker'
@@ -64,6 +65,8 @@ export default function PokerTable({ pin, onBack }: PokerTableProps) {
     () => sessionStorage.getItem('poker_playerId'),
     () => null,
   )
+  // Marks the seated players who have the table open right now.
+  const here = useRoomPresence(currentPlayerId ? `presence:poker:${pin}` : null, currentPlayerId ?? '')
   const [betAmount, setBetAmount] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -440,6 +443,7 @@ export default function PokerTable({ pin, onBack }: PokerTableProps) {
                 key={seatIndex}
                 player={player || null}
                 isCurrentPlayer={player?.id === currentPlayerId}
+                here={!!player && here.has(player.id)}
                 isActionOn={gameState.action_on === seatIndex}
                 isDealer={gameState.dealer_position === seatIndex}
                 isSmallBlind={gameState.small_blind_position === seatIndex && gameState.small_blind_position >= 0}

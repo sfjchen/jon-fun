@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import { HereDot } from '@/lib/presence'
 import type { Player } from '@/lib/poker'
 import PokerChips from './PokerChips'
 
@@ -12,6 +13,8 @@ interface PokerPlayerProps {
   position: { top: string; left: string }
   timeRemaining?: number
   totalTime?: number
+  /** Whether another player sees this one with the table open right now. */
+  here?: boolean
 }
 
 function PokerPlayer({
@@ -24,6 +27,7 @@ function PokerPlayer({
   position,
   timeRemaining,
   totalTime,
+  here,
 }: PokerPlayerProps) {
   if (!player) {
     return (
@@ -74,6 +78,7 @@ function PokerPlayer({
             isActionOn ? 'font-bold text-yellow-300' : isCurrentPlayer ? 'text-blue-300' : 'text-white'
           }`}
         >
+          {here && <HereDot name={player.name} />}
           {player.name}
           {isCurrentPlayer && <span className="ml-1 text-xs">(You)</span>}
         </div>
