@@ -1,0 +1,5001 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 41,
+  "sourceDate": "2026-12-05",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "History",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Which woman led an army into battle?",
+        "accepted": [
+          "person:joan-of-arc",
+          "person:boudica",
+          "person:zenobia",
+          "person:cleopatra",
+          "person:Q464777",
+          "person:Q232128",
+          "person:xh-aethelflaed",
+          "person:Q464162",
+          "person:xh-black-agnes",
+          "person:xh-jeanne-de-clisson",
+          "person:xh-joanna-of-flanders",
+          "person:Q228642",
+          "person:Q231145",
+          "person:isabella-i-of-castile",
+          "person:xh-tomoe-gozen",
+          "person:rani-lakshmibai",
+          "person:xh-fu-hao",
+          "person:Q25418142",
+          "person:Q269989",
+          "person:queen-nzinga",
+          "person:Q2843390",
+          "person:xh-grace-omalley",
+          "person:Q266715",
+          "person:xh-khutulun",
+          "person:harriet-tubman",
+          "person:Q193198",
+          "person:xh-mavia",
+          "person:xh-khawla-bint-al-azwar",
+          "person:xh-nakano-takeko",
+          "person:Q761348",
+          "person:xh-maria-bochkareva",
+          "person:Q294136",
+          "person:xh-rani-durgavati",
+          "person:Q15408153",
+          "person:xh-chand-bibi",
+          "person:xh-lagertha",
+          "person:xh-mandukhai",
+          "person:Q244007",
+          "person:eleanor-of-aquitaine",
+          "person:xh-trung-nhi",
+          "person:Q467803",
+          "person:xh-mai-bhago",
+          "person:Q465076",
+          "person:xh-kittur-chennamma",
+          "person:xh-hazrat-mahal",
+          "person:xh-rudrama-devi",
+          "person:xh-abbakka",
+          "person:xh-qin-liangyu",
+          "person:xh-hangaku-gozen",
+          "person:xh-caterina-sforza",
+          "person:xh-sikelgaita",
+          "person:Q150872",
+          "person:Q175784",
+          "person:Q2893871",
+          "person:Q1063923",
+          "person:Q16543530",
+          "person:Q235588",
+          "person:Q284295",
+          "person:Q450826",
+          "person:Q3764678",
+          "person:Q6470671",
+          "person:Q237429",
+          "person:Q3380988",
+          "person:Q269970",
+          "person:Q445782",
+          "person:Q274041",
+          "person:Q1986188",
+          "person:Q96065506",
+          "person:Q19588379",
+          "person:Q711427",
+          "person:Q135111738",
+          "person:Q3273091",
+          "person:Q3595159",
+          "person:Q1207428",
+          "person:Q128701",
+          "person:Q716796",
+          "person:Q102870",
+          "person:Q223134",
+          "person:Q181878",
+          "person:elizabeth-i",
+          "person:Q162819",
+          "person:xr-laskarina-bouboulina",
+          "person:hatshepsut",
+          "person:Q464337",
+          "person:Q2183970",
+          "person:Q4730963",
+          "person:Q298216"
+        ],
+        "publisherQuestion": {
+          "text": "Which woman led an army into battle?",
+          "short": "Led an army into battle",
+          "seconds": 25,
+          "accept": [
+            "person:joan-of-arc",
+            "person:boudica",
+            "person:zenobia",
+            "person:cleopatra",
+            "person:Q464777",
+            "person:Q232128",
+            "person:xh-aethelflaed",
+            "person:Q464162",
+            "person:xh-black-agnes",
+            "person:xh-jeanne-de-clisson",
+            "person:xh-joanna-of-flanders",
+            "person:Q228642",
+            "person:Q231145",
+            "person:isabella-i-of-castile",
+            "person:xh-tomoe-gozen",
+            "person:rani-lakshmibai",
+            "person:xh-fu-hao",
+            "person:Q25418142",
+            "person:Q269989",
+            "person:queen-nzinga",
+            "person:Q2843390",
+            "person:xh-grace-omalley",
+            "person:Q266715",
+            "person:xh-khutulun",
+            "person:harriet-tubman",
+            "person:Q193198",
+            "person:xh-mavia",
+            "person:xh-khawla-bint-al-azwar",
+            "person:xh-nakano-takeko",
+            "person:Q761348",
+            "person:xh-maria-bochkareva",
+            "person:Q294136",
+            "person:xh-rani-durgavati",
+            "person:Q15408153",
+            "person:xh-chand-bibi",
+            "person:xh-lagertha",
+            "person:xh-mandukhai",
+            "person:Q244007",
+            "person:eleanor-of-aquitaine",
+            "person:xh-trung-nhi",
+            "person:Q467803",
+            "person:xh-mai-bhago",
+            "person:Q465076",
+            "person:xh-kittur-chennamma",
+            "person:xh-hazrat-mahal",
+            "person:xh-rudrama-devi",
+            "person:xh-abbakka",
+            "person:xh-qin-liangyu",
+            "person:xh-hangaku-gozen",
+            "person:xh-caterina-sforza",
+            "person:xh-sikelgaita",
+            "person:Q150872",
+            "person:Q175784",
+            "person:Q2893871",
+            "person:Q1063923",
+            "person:Q16543530",
+            "person:Q235588",
+            "person:Q284295",
+            "person:Q450826",
+            "person:Q3764678",
+            "person:Q6470671",
+            "person:Q237429",
+            "person:Q3380988",
+            "person:Q269970",
+            "person:Q445782",
+            "person:Q274041",
+            "person:Q1986188",
+            "person:Q96065506",
+            "person:Q19588379",
+            "person:Q711427",
+            "person:Q135111738",
+            "person:Q3273091",
+            "person:Q3595159",
+            "person:Q1207428",
+            "person:Q128701",
+            "person:Q716796",
+            "person:Q102870",
+            "person:Q223134",
+            "person:Q181878",
+            "person:elizabeth-i",
+            "person:Q162819",
+            "person:xr-laskarina-bouboulina",
+            "person:hatshepsut"
+          ],
+          "obvious": [
+            "person:joan-of-arc"
+          ],
+          "top": [
+            "Joan of Arc",
+            "Boudica",
+            "Zenobia",
+            "Cleopatra",
+            "Tomyris",
+            "Artemisia I of Caria",
+            "Æthelflæd",
+            "Matilda of Tuscany"
+          ],
+          "obviousName": "Joan of Arc",
+          "says": {
+            "person:catherine-the-great": "Her generals led her armies.",
+            "person:queen-victoria": "Her generals led her armies.",
+            "person:marie-antoinette": "She never led an army.",
+            "person:queen-elizabeth-ii": "She served as a mechanic in the war, but never led an army.",
+            "person:xh-molly-pitcher": "She fought at Monmouth, but didn't lead the army.",
+            "person:xh-deborah-sampson": "She fought as a soldier, but didn't lead the army."
+          },
+          "hint": "Her name sounds like Noah's boat."
+        }
+      },
+      {
+        "prompt": "Name an explorer who sailed for Spain.",
+        "accepted": [
+          "person:christopher-columbus",
+          "person:ferdinand-magellan",
+          "person:Q201510",
+          "person:amerigo-vespucci",
+          "person:vasco-nunez-de-balboa",
+          "person:juan-ponce-de-leon",
+          "person:hernan-cortes",
+          "person:francisco-pizarro",
+          "person:Q60040",
+          "person:xh-coronado",
+          "person:Q250763",
+          "person:xh-cabrillo",
+          "person:xh-vizcaino",
+          "person:xh-juan-de-la-cosa",
+          "person:xh-vicente-pinzon",
+          "person:xh-martin-pinzon",
+          "person:xh-alonso-de-ojeda",
+          "person:xh-juan-diaz-de-solis",
+          "person:Q207901",
+          "person:xh-narvaez",
+          "person:xh-menendez-de-aviles",
+          "person:Q313273",
+          "person:xh-queiros",
+          "person:xh-vaez-de-torres",
+          "person:xh-urdaneta",
+          "person:Q318500",
+          "person:xh-malaspina",
+          "person:Q203534",
+          "person:Q207668",
+          "person:xh-onate",
+          "person:xh-estevanico",
+          "person:xh-sebastian-cabot",
+          "person:xh-bastidas",
+          "person:Q210900",
+          "person:xh-loaisa",
+          "person:xh-juan-pardo",
+          "person:xh-sarmiento",
+          "person:xh-juan-de-fuca",
+          "person:xh-velazquez-cuellar",
+          "person:xh-portola",
+          "person:xh-ayllon",
+          "person:xh-estevao-gomes",
+          "person:Q545300",
+          "person:Q465056",
+          "person:Q8196283",
+          "person:Q703619",
+          "person:Q2837904",
+          "person:Q4760287",
+          "person:Q3622253",
+          "person:Q186138",
+          "person:Q3655529",
+          "person:Q2340694",
+          "person:Q2573722",
+          "person:Q966165",
+          "person:Q911242",
+          "person:Q8470940",
+          "person:Q1626617",
+          "person:Q423811",
+          "person:Q1406718",
+          "person:Q2317782",
+          "person:Q1628203",
+          "person:Q1442294",
+          "person:Q715754",
+          "person:Q928747",
+          "person:Q25423844",
+          "person:Q1632292",
+          "person:Q685297",
+          "person:Q3134272",
+          "person:Q3391623",
+          "person:Q291893",
+          "person:Q1118931",
+          "person:Q628475",
+          "person:Q1635390",
+          "person:Q1059097",
+          "person:Q2551899",
+          "person:Q6301217",
+          "person:Q441411",
+          "person:Q26722",
+          "person:Q960988",
+          "person:Q599852",
+          "person:Q1710479",
+          "person:Q977096",
+          "person:Q1710458",
+          "person:Q356808",
+          "person:Q548355",
+          "person:Q1376778",
+          "person:Q29232",
+          "person:Q978906",
+          "person:Q645620",
+          "person:Q434564",
+          "person:Q6070602",
+          "person:Q1392909",
+          "person:Q348340",
+          "person:Q332070",
+          "person:Q1376755",
+          "person:Q6172980",
+          "person:Q448541",
+          "person:Q310922",
+          "person:Q185974",
+          "person:Q449551",
+          "person:Q68529"
+        ],
+        "publisherQuestion": {
+          "text": "Name an explorer who sailed for Spain.",
+          "short": "Sailed for Spain",
+          "seconds": 25,
+          "accept": [
+            "person:christopher-columbus",
+            "person:ferdinand-magellan",
+            "person:Q201510",
+            "person:amerigo-vespucci",
+            "person:vasco-nunez-de-balboa",
+            "person:juan-ponce-de-leon",
+            "person:hernan-cortes",
+            "person:francisco-pizarro",
+            "person:Q60040",
+            "person:xh-coronado",
+            "person:Q250763",
+            "person:xh-cabrillo",
+            "person:xh-vizcaino",
+            "person:xh-juan-de-la-cosa",
+            "person:xh-vicente-pinzon",
+            "person:xh-martin-pinzon",
+            "person:xh-alonso-de-ojeda",
+            "person:xh-juan-diaz-de-solis",
+            "person:Q207901",
+            "person:xh-narvaez",
+            "person:xh-menendez-de-aviles",
+            "person:Q313273",
+            "person:xh-queiros",
+            "person:xh-vaez-de-torres",
+            "person:xh-urdaneta",
+            "person:Q318500",
+            "person:xh-malaspina",
+            "person:Q203534",
+            "person:Q207668",
+            "person:xh-onate",
+            "person:xh-estevanico",
+            "person:xh-sebastian-cabot",
+            "person:xh-bastidas",
+            "person:Q210900",
+            "person:xh-loaisa",
+            "person:xh-juan-pardo",
+            "person:xh-sarmiento",
+            "person:xh-juan-de-fuca",
+            "person:xh-velazquez-cuellar",
+            "person:xh-portola",
+            "person:xh-ayllon",
+            "person:xh-estevao-gomes",
+            "person:Q545300",
+            "person:Q465056",
+            "person:Q8196283",
+            "person:Q703619",
+            "person:Q2837904",
+            "person:Q4760287",
+            "person:Q3622253",
+            "person:Q186138",
+            "person:Q3655529",
+            "person:Q2340694",
+            "person:Q2573722",
+            "person:Q966165",
+            "person:Q911242",
+            "person:Q8470940",
+            "person:Q1626617",
+            "person:Q423811",
+            "person:Q1406718",
+            "person:Q2317782",
+            "person:Q1628203",
+            "person:Q1442294",
+            "person:Q715754",
+            "person:Q928747",
+            "person:Q25423844",
+            "person:Q1632292",
+            "person:Q685297",
+            "person:Q3134272",
+            "person:Q3391623",
+            "person:Q291893",
+            "person:Q1118931",
+            "person:Q628475",
+            "person:Q1635390",
+            "person:Q1059097",
+            "person:Q2551899",
+            "person:Q6301217",
+            "person:Q441411",
+            "person:Q26722",
+            "person:Q960988",
+            "person:Q599852",
+            "person:Q1710479",
+            "person:Q977096",
+            "person:Q1710458",
+            "person:Q356808",
+            "person:Q548355",
+            "person:Q1376778",
+            "person:Q29232",
+            "person:Q978906",
+            "person:Q645620",
+            "person:Q434564",
+            "person:Q6070602",
+            "person:Q1392909",
+            "person:Q348340",
+            "person:Q332070",
+            "person:Q1376755",
+            "person:Q6172980",
+            "person:Q448541",
+            "person:Q310922",
+            "person:Q185974",
+            "person:Q449551"
+          ],
+          "obvious": [
+            "person:christopher-columbus"
+          ],
+          "top": [
+            "Christopher Columbus",
+            "Ferdinand Magellan",
+            "Juan Sebastián Elcano",
+            "Amerigo Vespucci",
+            "Vasco Núñez de Balboa",
+            "Juan Ponce de León",
+            "Hernán Cortés",
+            "Francisco Pizarro"
+          ],
+          "obviousName": "Christopher Columbus",
+          "says": {
+            "person:vasco-da-gama": "He sailed for Portugal.",
+            "person:pedro-alvares-cabral": "He sailed for Portugal.",
+            "person:bartolomeu-dias": "He sailed for Portugal.",
+            "person:henry-the-navigator": "A Portuguese prince.",
+            "person:john-cabot": "He sailed for England.",
+            "person:francis-drake": "He sailed for England, against Spain.",
+            "person:henry-hudson": "He sailed for England and the Dutch.",
+            "person:jacques-cartier": "He sailed for France.",
+            "person:Q68529": "He sailed for France.",
+            "person:Q147676": "He sailed for France.",
+            "person:marco-polo": "He went by land, to China.",
+            "person:leif-erikson": "A Viking, centuries before.",
+            "person:isabella-i-of-castile": "She paid for the voyages, but didn't sail."
+          },
+          "hint": "He crossed the Atlantic in 1492."
+        }
+      },
+      {
+        "prompt": "Pick a real Viking.",
+        "accepted": [
+          "person:Q314492",
+          "person:leif-erikson",
+          "person:erik-the-red",
+          "person:xh-ivar-the-boneless",
+          "person:xh-bjorn-ironside",
+          "person:xh-lagertha",
+          "person:Q273773",
+          "person:xh-floki",
+          "person:xh-ubba",
+          "person:xh-halfdan-ragnarsson",
+          "person:xh-sigurd-snake",
+          "person:xh-guthrum",
+          "person:harald-hardrada",
+          "person:Q201041",
+          "person:Q181896",
+          "person:cnut-the-great",
+          "person:Q213801",
+          "person:Q213791",
+          "person:Q206123",
+          "person:xh-thorfinn-karlsefni",
+          "person:xh-bjarni-herjolfsson",
+          "person:xh-freydis",
+          "person:xh-thorvald-eiriksson",
+          "person:xh-egil",
+          "person:xh-hastein",
+          "person:xh-thorkell-the-tall",
+          "person:Q209138",
+          "person:Q208331",
+          "person:xh-gudrid",
+          "person:xh-gorm",
+          "person:xh-aud",
+          "person:xh-kjotvi",
+          "person:xh-gardar",
+          "person:xh-naddodd",
+          "person:xh-gunnar",
+          "person:xh-einar",
+          "person:xh-sigurd-stout",
+          "person:xh-magnus-barefoot",
+          "person:Q2437780",
+          "person:Q259114",
+          "person:Q2446633",
+          "person:Q2871732",
+          "person:Q922769",
+          "person:Q2905250",
+          "person:Q3049451",
+          "person:Q29017",
+          "person:Q1410638",
+          "person:Q737030",
+          "person:Q10981599",
+          "person:Q461614",
+          "person:Q922057",
+          "person:Q2718796",
+          "person:Q3111482",
+          "person:Q352985",
+          "person:Q1809664",
+          "person:Q31704",
+          "person:Q182680",
+          "person:Q10856742",
+          "person:Q345762",
+          "person:Q2787996",
+          "person:Q504932",
+          "person:Q1058153",
+          "person:Q610698",
+          "person:Q934558",
+          "person:Q11162089",
+          "person:Q3417502",
+          "person:Q2416063",
+          "person:Q1367604",
+          "person:Q719517",
+          "person:Q2535985",
+          "person:Q1772419",
+          "person:Q3106272",
+          "person:Q31709",
+          "person:Q582257",
+          "person:Q246812",
+          "person:Q719528",
+          "person:Q500833",
+          "person:Q3156264",
+          "person:Q190091",
+          "person:Q6131983",
+          "person:Q193198",
+          "person:Q1058572",
+          "person:Q7990"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a real Viking.",
+          "short": "A real Viking",
+          "seconds": 25,
+          "accept": [
+            "person:Q314492",
+            "person:leif-erikson",
+            "person:erik-the-red",
+            "person:xh-ivar-the-boneless",
+            "person:xh-bjorn-ironside",
+            "person:xh-lagertha",
+            "person:Q273773",
+            "person:xh-floki",
+            "person:xh-ubba",
+            "person:xh-halfdan-ragnarsson",
+            "person:xh-sigurd-snake",
+            "person:xh-guthrum",
+            "person:harald-hardrada",
+            "person:Q201041",
+            "person:Q181896",
+            "person:cnut-the-great",
+            "person:Q213801",
+            "person:Q213791",
+            "person:Q206123",
+            "person:xh-thorfinn-karlsefni",
+            "person:xh-bjarni-herjolfsson",
+            "person:xh-freydis",
+            "person:xh-thorvald-eiriksson",
+            "person:xh-egil",
+            "person:xh-hastein",
+            "person:xh-thorkell-the-tall",
+            "person:Q209138",
+            "person:Q208331",
+            "person:xh-gudrid",
+            "person:xh-gorm",
+            "person:xh-aud",
+            "person:xh-kjotvi",
+            "person:xh-gardar",
+            "person:xh-naddodd",
+            "person:xh-gunnar",
+            "person:xh-einar",
+            "person:xh-sigurd-stout",
+            "person:xh-magnus-barefoot",
+            "person:Q2437780",
+            "person:Q259114",
+            "person:Q2446633",
+            "person:Q2871732",
+            "person:Q922769",
+            "person:Q2905250",
+            "person:Q3049451",
+            "person:Q29017",
+            "person:Q1410638",
+            "person:Q737030",
+            "person:Q10981599",
+            "person:Q461614",
+            "person:Q922057",
+            "person:Q2718796",
+            "person:Q3111482",
+            "person:Q352985",
+            "person:Q1809664",
+            "person:Q31704",
+            "person:Q182680",
+            "person:Q10856742",
+            "person:Q345762",
+            "person:Q2787996",
+            "person:Q504932",
+            "person:Q1058153",
+            "person:Q610698",
+            "person:Q934558",
+            "person:Q11162089",
+            "person:Q3417502",
+            "person:Q2416063",
+            "person:Q1367604",
+            "person:Q719517",
+            "person:Q2535985",
+            "person:Q1772419",
+            "person:Q3106272",
+            "person:Q31709",
+            "person:Q582257",
+            "person:Q246812",
+            "person:Q719528",
+            "person:Q500833",
+            "person:Q3156264",
+            "person:Q190091",
+            "person:Q6131983",
+            "person:Q193198",
+            "person:Q1058572"
+          ],
+          "obvious": [
+            "person:Q314492",
+            "person:leif-erikson"
+          ],
+          "top": [
+            "Ragnar Lodbrok",
+            "Leif Erikson",
+            "Erik the Red",
+            "Ivar the Boneless",
+            "Björn Ironside",
+            "Lagertha",
+            "Rollo",
+            "Hrafna-Flóki Vilgerðarson"
+          ],
+          "obviousName": "Ragnar Lodbrok",
+          "hint": "Think of the TV show Vikings."
+        }
+      },
+      {
+        "prompt": "Who united the Mongol tribes?",
+        "accepted": [
+          "person:genghis-khan",
+          "person:xh-khabul-khan",
+          "person:xh-khaidu",
+          "person:xh-dayan-khan",
+          "person:xh-mandukhai",
+          "person:xh-esen-taishi"
+        ],
+        "publisherQuestion": {
+          "text": "Who united the Mongol tribes?",
+          "short": "United the Mongol tribes",
+          "seconds": 25,
+          "accept": [
+            "person:genghis-khan",
+            "person:xh-khabul-khan",
+            "person:xh-khaidu",
+            "person:xh-dayan-khan",
+            "person:xh-mandukhai",
+            "person:xh-esen-taishi"
+          ],
+          "obvious": [
+            "person:genghis-khan"
+          ],
+          "top": [
+            "Genghis Khan",
+            "Khabul Khan",
+            "Khaidu Khan",
+            "Dayan Khan",
+            "Mandukhai",
+            "Esen Taishi"
+          ],
+          "obviousName": "Genghis Khan",
+          "says": {
+            "person:kublai-khan": "He ruled an empire already united.",
+            "person:Q7519": "He ruled an empire already united.",
+            "person:Q175138": "He ruled an empire already united.",
+            "person:attila": "A Hun, centuries before the Mongols.",
+            "person:timur": "He was a Turkic conqueror, not the Mongols' uniter.",
+            "person:xh-yesugei": "He led one clan, not all the tribes.",
+            "person:xh-jamukha": "He tried, and lost."
+          }
+        }
+      },
+      {
+        "prompt": "Think of an explorer who reached the Americas.",
+        "accepted": [
+          "person:christopher-columbus",
+          "person:amerigo-vespucci",
+          "person:ferdinand-magellan",
+          "person:leif-erikson",
+          "person:erik-the-red",
+          "person:xh-thorfinn-karlsefni",
+          "person:xh-bjarni-herjolfsson",
+          "person:xh-freydis",
+          "person:xh-thorvald-eiriksson",
+          "person:john-cabot",
+          "person:xh-sebastian-cabot",
+          "person:pedro-alvares-cabral",
+          "person:vasco-nunez-de-balboa",
+          "person:juan-ponce-de-leon",
+          "person:hernan-cortes",
+          "person:francisco-pizarro",
+          "person:Q60040",
+          "person:xh-coronado",
+          "person:Q250763",
+          "person:xh-cabrillo",
+          "person:xh-vizcaino",
+          "person:xh-juan-de-la-cosa",
+          "person:xh-vicente-pinzon",
+          "person:xh-martin-pinzon",
+          "person:xh-alonso-de-ojeda",
+          "person:xh-juan-diaz-de-solis",
+          "person:Q207901",
+          "person:xh-narvaez",
+          "person:xh-menendez-de-aviles",
+          "person:Q201510",
+          "person:Q203534",
+          "person:Q207668",
+          "person:xh-onate",
+          "person:xh-estevanico",
+          "person:xh-malaspina",
+          "person:jacques-cartier",
+          "person:Q68529",
+          "person:Q147676",
+          "person:henry-hudson",
+          "person:francis-drake",
+          "person:walter-raleigh",
+          "person:xh-frobisher",
+          "person:xh-humphrey-gilbert",
+          "person:xh-john-davis-explorer",
+          "person:Q228024",
+          "person:xh-marquette",
+          "person:xh-jolliet",
+          "person:Q298156",
+          "person:Q127641",
+          "person:james-cook",
+          "person:Q205485",
+          "person:alexander-von-humboldt",
+          "person:charles-darwin",
+          "person:xh-gudrid",
+          "person:xh-corte-real",
+          "person:Q319657",
+          "person:Q200564",
+          "person:xh-estevao-gomes",
+          "person:xh-brule",
+          "person:xh-robert-gray",
+          "person:Q545300",
+          "person:Q465056",
+          "person:Q8196283",
+          "person:Q703619",
+          "person:Q2837904",
+          "person:Q4760287",
+          "person:Q3622253",
+          "person:Q186138",
+          "person:Q3655529",
+          "person:Q2340694",
+          "person:Q2573722",
+          "person:Q966165",
+          "person:Q911242",
+          "person:Q8470940",
+          "person:Q1626617",
+          "person:Q423811",
+          "person:Q1406718",
+          "person:Q2317782",
+          "person:Q1628203",
+          "person:Q1442294",
+          "person:Q715754",
+          "person:Q928747",
+          "person:Q1632292",
+          "person:Q685297",
+          "person:Q3134272",
+          "person:Q3391623",
+          "person:Q1118931",
+          "person:Q628475",
+          "person:Q1635390",
+          "person:Q1059097",
+          "person:Q2551899",
+          "person:Q6301217",
+          "person:Q441411",
+          "person:Q26722",
+          "person:Q960988",
+          "person:Q599852",
+          "person:Q977096",
+          "person:Q1710458",
+          "person:Q356808",
+          "person:Q548355",
+          "person:Q1376778",
+          "person:Q29232",
+          "person:Q978906",
+          "person:Q645620",
+          "person:Q434564",
+          "person:Q6070602",
+          "person:Q1392909",
+          "person:Q348340",
+          "person:Q332070",
+          "person:Q1376755",
+          "person:Q6172980",
+          "person:Q448541",
+          "person:Q405702",
+          "person:Q4712253",
+          "person:Q344661",
+          "person:Q578479",
+          "person:Q32765",
+          "person:Q4718877",
+          "person:Q586595",
+          "person:Q27940724",
+          "person:Q611334",
+          "person:Q864038",
+          "person:Q2566879",
+          "person:Q2517920",
+          "person:Q26681",
+          "person:Q3002931",
+          "person:Q763043",
+          "person:Q1282520",
+          "person:Q3045368",
+          "person:Q1356381",
+          "person:Q45185",
+          "person:Q3443980",
+          "person:Q3622310",
+          "person:Q1364169",
+          "person:Q5493443",
+          "person:Q458036",
+          "person:Q5499033",
+          "person:Q282922",
+          "person:Q589005",
+          "person:Q715344",
+          "person:Q62656",
+          "person:Q61580",
+          "person:Q670843",
+          "person:Q244764",
+          "person:Q119687",
+          "person:Q370308",
+          "person:Q946774",
+          "person:Q3148191",
+          "person:Q6143210",
+          "person:Q735121",
+          "person:Q1685552",
+          "person:Q956537",
+          "person:Q3655979",
+          "person:Q213570",
+          "person:Q169011",
+          "person:Q18527167",
+          "person:Q56635",
+          "person:Q3182237",
+          "person:Q546572",
+          "person:Q348325",
+          "person:Q715984",
+          "person:Q3115062",
+          "person:Q724303",
+          "person:Q1710415",
+          "person:Q1731573",
+          "person:Q25999449",
+          "person:Q2348503",
+          "person:Q635242",
+          "person:Q489931",
+          "person:Q704141",
+          "person:Q25183145",
+          "person:Q748766",
+          "person:Q2466898",
+          "person:Q2005636",
+          "person:Q3296057",
+          "person:Q1702303",
+          "person:Q4569718",
+          "person:Q708284",
+          "person:Q940706",
+          "person:Q370705",
+          "person:Q3026864",
+          "person:Q1361936",
+          "person:Q7173974",
+          "person:Q1534846",
+          "person:Q981962",
+          "person:Q2636414",
+          "person:Q737964",
+          "person:Q715285",
+          "person:Q7528299",
+          "person:Q7588208",
+          "person:Q3482793",
+          "person:Q67064",
+          "person:Q439123",
+          "person:Q2029038",
+          "person:Q709776",
+          "person:Q777148",
+          "person:Q8014559",
+          "person:Q8055353",
+          "person:Q169549",
+          "person:Q160627",
+          "person:Q76323",
+          "person:xh-urdaneta",
+          "person:Q310922",
+          "person:Q130377",
+          "person:xh-velazquez-cuellar",
+          "person:Q72292",
+          "person:xh-loaisa",
+          "person:xh-portola",
+          "person:Q58062",
+          "person:Q237220",
+          "person:Q288210",
+          "person:Q153408",
+          "person:xh-juan-de-fuca",
+          "person:xh-juan-pardo",
+          "person:Q185974",
+          "person:xh-ayllon",
+          "person:Q62530",
+          "person:Q976683",
+          "person:Q318500",
+          "person:Q210900",
+          "person:xh-queiros",
+          "person:xh-sarmiento",
+          "person:roald-amundsen",
+          "person:Q186585",
+          "person:xh-bastidas",
+          "person:Q449551",
+          "person:Q238960",
+          "person:Q55807",
+          "person:Q221125",
+          "person:Q313273",
+          "person:Q125057",
+          "person:Q294478"
+        ],
+        "publisherQuestion": {
+          "text": "Think of an explorer who reached the Americas.",
+          "short": "Reached the Americas",
+          "seconds": 25,
+          "accept": [
+            "person:christopher-columbus",
+            "person:amerigo-vespucci",
+            "person:ferdinand-magellan",
+            "person:leif-erikson",
+            "person:erik-the-red",
+            "person:xh-thorfinn-karlsefni",
+            "person:xh-bjarni-herjolfsson",
+            "person:xh-freydis",
+            "person:xh-thorvald-eiriksson",
+            "person:john-cabot",
+            "person:xh-sebastian-cabot",
+            "person:pedro-alvares-cabral",
+            "person:vasco-nunez-de-balboa",
+            "person:juan-ponce-de-leon",
+            "person:hernan-cortes",
+            "person:francisco-pizarro",
+            "person:Q60040",
+            "person:xh-coronado",
+            "person:Q250763",
+            "person:xh-cabrillo",
+            "person:xh-vizcaino",
+            "person:xh-juan-de-la-cosa",
+            "person:xh-vicente-pinzon",
+            "person:xh-martin-pinzon",
+            "person:xh-alonso-de-ojeda",
+            "person:xh-juan-diaz-de-solis",
+            "person:Q207901",
+            "person:xh-narvaez",
+            "person:xh-menendez-de-aviles",
+            "person:Q201510",
+            "person:Q203534",
+            "person:Q207668",
+            "person:xh-onate",
+            "person:xh-estevanico",
+            "person:xh-malaspina",
+            "person:jacques-cartier",
+            "person:Q68529",
+            "person:Q147676",
+            "person:henry-hudson",
+            "person:francis-drake",
+            "person:walter-raleigh",
+            "person:xh-frobisher",
+            "person:xh-humphrey-gilbert",
+            "person:xh-john-davis-explorer",
+            "person:Q228024",
+            "person:xh-marquette",
+            "person:xh-jolliet",
+            "person:Q298156",
+            "person:Q127641",
+            "person:james-cook",
+            "person:Q205485",
+            "person:alexander-von-humboldt",
+            "person:charles-darwin",
+            "person:xh-gudrid",
+            "person:xh-corte-real",
+            "person:Q319657",
+            "person:Q200564",
+            "person:xh-estevao-gomes",
+            "person:xh-brule",
+            "person:xh-robert-gray",
+            "person:Q545300",
+            "person:Q465056",
+            "person:Q8196283",
+            "person:Q703619",
+            "person:Q2837904",
+            "person:Q4760287",
+            "person:Q3622253",
+            "person:Q186138",
+            "person:Q3655529",
+            "person:Q2340694",
+            "person:Q2573722",
+            "person:Q966165",
+            "person:Q911242",
+            "person:Q8470940",
+            "person:Q1626617",
+            "person:Q423811",
+            "person:Q1406718",
+            "person:Q2317782",
+            "person:Q1628203",
+            "person:Q1442294",
+            "person:Q715754",
+            "person:Q928747",
+            "person:Q1632292",
+            "person:Q685297",
+            "person:Q3134272",
+            "person:Q3391623",
+            "person:Q1118931",
+            "person:Q628475",
+            "person:Q1635390",
+            "person:Q1059097",
+            "person:Q2551899",
+            "person:Q6301217",
+            "person:Q441411",
+            "person:Q26722",
+            "person:Q960988",
+            "person:Q599852",
+            "person:Q977096",
+            "person:Q1710458",
+            "person:Q356808",
+            "person:Q548355",
+            "person:Q1376778",
+            "person:Q29232",
+            "person:Q978906",
+            "person:Q645620",
+            "person:Q434564",
+            "person:Q6070602",
+            "person:Q1392909",
+            "person:Q348340",
+            "person:Q332070",
+            "person:Q1376755",
+            "person:Q6172980",
+            "person:Q448541",
+            "person:Q405702",
+            "person:Q4712253",
+            "person:Q344661",
+            "person:Q578479",
+            "person:Q32765",
+            "person:Q4718877",
+            "person:Q586595",
+            "person:Q27940724",
+            "person:Q611334",
+            "person:Q864038",
+            "person:Q2566879",
+            "person:Q2517920",
+            "person:Q26681",
+            "person:Q3002931",
+            "person:Q763043",
+            "person:Q1282520",
+            "person:Q3045368",
+            "person:Q1356381",
+            "person:Q45185",
+            "person:Q3443980",
+            "person:Q3622310",
+            "person:Q1364169",
+            "person:Q5493443",
+            "person:Q458036",
+            "person:Q5499033",
+            "person:Q282922",
+            "person:Q589005",
+            "person:Q715344",
+            "person:Q62656",
+            "person:Q61580",
+            "person:Q670843",
+            "person:Q244764",
+            "person:Q119687",
+            "person:Q370308",
+            "person:Q946774",
+            "person:Q3148191",
+            "person:Q6143210",
+            "person:Q735121",
+            "person:Q1685552",
+            "person:Q956537",
+            "person:Q3655979",
+            "person:Q213570",
+            "person:Q169011",
+            "person:Q18527167",
+            "person:Q56635",
+            "person:Q3182237",
+            "person:Q546572",
+            "person:Q348325",
+            "person:Q715984",
+            "person:Q3115062",
+            "person:Q724303",
+            "person:Q1710415",
+            "person:Q1731573",
+            "person:Q25999449",
+            "person:Q2348503",
+            "person:Q635242",
+            "person:Q489931",
+            "person:Q704141",
+            "person:Q25183145",
+            "person:Q748766",
+            "person:Q2466898",
+            "person:Q2005636",
+            "person:Q3296057",
+            "person:Q1702303",
+            "person:Q4569718",
+            "person:Q708284",
+            "person:Q940706",
+            "person:Q370705",
+            "person:Q3026864",
+            "person:Q1361936",
+            "person:Q7173974",
+            "person:Q1534846",
+            "person:Q981962",
+            "person:Q2636414",
+            "person:Q737964",
+            "person:Q715285",
+            "person:Q7528299",
+            "person:Q7588208",
+            "person:Q3482793",
+            "person:Q67064",
+            "person:Q439123",
+            "person:Q2029038",
+            "person:Q709776",
+            "person:Q777148",
+            "person:Q8014559",
+            "person:Q8055353",
+            "person:Q169549",
+            "person:Q160627",
+            "person:Q76323",
+            "person:xh-urdaneta",
+            "person:Q310922",
+            "person:Q130377",
+            "person:xh-velazquez-cuellar",
+            "person:Q72292",
+            "person:xh-loaisa",
+            "person:xh-portola",
+            "person:Q58062",
+            "person:Q237220",
+            "person:Q288210",
+            "person:Q153408",
+            "person:xh-juan-de-fuca",
+            "person:xh-juan-pardo",
+            "person:Q185974",
+            "person:xh-ayllon",
+            "person:Q62530",
+            "person:Q976683",
+            "person:Q318500",
+            "person:Q210900",
+            "person:xh-queiros",
+            "person:xh-sarmiento",
+            "person:roald-amundsen",
+            "person:Q186585",
+            "person:xh-bastidas",
+            "person:Q449551",
+            "person:Q238960",
+            "person:Q55807",
+            "person:Q221125",
+            "person:Q313273"
+          ],
+          "obvious": [
+            "person:christopher-columbus"
+          ],
+          "top": [
+            "Christopher Columbus",
+            "Amerigo Vespucci",
+            "Ferdinand Magellan",
+            "Leif Erikson",
+            "Erik the Red",
+            "Thorfinn Karlsefni",
+            "Bjarni Herjólfsson",
+            "Freydís Eiríksdóttir"
+          ],
+          "obviousName": "Christopher Columbus",
+          "says": {
+            "person:marco-polo": "He went east, to China.",
+            "person:ibn-battuta": "He travelled Africa and Asia.",
+            "person:vasco-da-gama": "He sailed around Africa to India.",
+            "person:zheng-he": "His fleets reached Africa. The Americas story is a myth.",
+            "person:meriwether-lewis": "Born in America already.",
+            "person:william-clark": "Born in America already.",
+            "person:sacagawea": "Born in America already.",
+            "person:pocahontas": "Born in America already."
+          }
+        }
+      },
+      {
+        "prompt": "Which saint commanded a French army?",
+        "accepted": [
+          "person:joan-of-arc",
+          "person:louis-ix",
+          "person:Q295086",
+          "person:Q337189",
+          "person:Q714931"
+        ],
+        "publisherQuestion": {
+          "text": "Which saint commanded a French army?",
+          "short": "A saint at the head of a French army",
+          "seconds": 25,
+          "accept": [
+            "person:joan-of-arc",
+            "person:louis-ix",
+            "person:Q295086",
+            "person:Q337189",
+            "person:Q714931"
+          ],
+          "obvious": [
+            "person:joan-of-arc"
+          ],
+          "top": [
+            "Joan of Arc",
+            "Louis IX",
+            "Guntram"
+          ],
+          "obviousName": "Joan of Arc",
+          "says": {
+            "person:charlemagne": "Frankish, and never made a saint by Rome.",
+            "person:napoleon": "Never a saint.",
+            "person:charles-de-gaulle": "Never a saint.",
+            "person:Q48438": "He's England's saint.",
+            "person:Q133704": "A Roman soldier, never a commander."
+          }
+        }
+      },
+      {
+        "prompt": "Name a ruler whose DNA is thought to live on in millions of men.",
+        "accepted": [
+          "person:genghis-khan",
+          "person:xh-niall",
+          "person:xh-giocangga",
+          "person:Q276938",
+          "person:cao-cao"
+        ],
+        "publisherQuestion": {
+          "text": "Name a ruler whose DNA is thought to live on in millions of men.",
+          "short": "A ruler's DNA in millions of men",
+          "seconds": 25,
+          "accept": [
+            "person:genghis-khan",
+            "person:xh-niall",
+            "person:xh-giocangga"
+          ],
+          "obvious": [
+            "person:genghis-khan"
+          ],
+          "top": [
+            "Genghis Khan",
+            "Niall of the Nine Hostages",
+            "Giocangga"
+          ],
+          "obviousName": "Genghis Khan",
+          "says": {
+            "person:charlemagne": "Many descend from him, but no DNA line has been traced to him.",
+            "person:xh-somerled": "About half a million men. Not millions.",
+            "person:kublai-khan": "The studies trace that line to an ancestor of his.",
+            "person:Q311189": "The study traces that line to an ancestor of his."
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "person:joan-of-arc",
+        "label": "Joan of Arc",
+        "aliases": [
+          "Jeanne d'Arc",
+          "Saint Joan of Arc",
+          "Saint Joan",
+          "Maid of Orléans",
+          "Johanna von Orléans",
+          "Juana de Arco",
+          "joan of ark",
+          "st joan",
+          "saint joan",
+          "st. joan",
+          "Jeanne la Pucelle",
+          "La Pucelle",
+          "Giovanna d'Arco",
+          "Dziewica Orleańska",
+          "Jeanne van Orléans",
+          "Ioana d'Arc",
+          "Joana d'Arc",
+          "giovanna d'arco",
+          "joan arc",
+          "jean arc",
+          "jean d arc",
+          "jeanne arc",
+          "jean of arc",
+          "joan d arc",
+          "johanne of arc",
+          "The Maid of Orleans",
+          "Maid of Orleans",
+          "St. Joan of Arc",
+          "The Maid of Orléans"
+        ]
+      },
+      {
+        "id": "person:boudica",
+        "label": "Boudica",
+        "aliases": [
+          "Boudicca",
+          "Boadicea",
+          "Buddug",
+          "queen boudica"
+        ]
+      },
+      {
+        "id": "person:zenobia",
+        "label": "Zenobia",
+        "aliases": [
+          "Queen Zenobia",
+          "Septimia Zenobia",
+          "zenobia of palmyra",
+          "zenobia de palmira",
+          "Julia Augusta",
+          "Iulia Aurelia Zenobia",
+          "Julia Aurelia Zenobia",
+          "Septima Zenobia",
+          "Zenobia Augusta"
+        ]
+      },
+      {
+        "id": "person:cleopatra",
+        "label": "Cleopatra",
+        "aliases": [
+          "Cleopatra VII",
+          "Cleopatra VII Philopator",
+          "cleopatra of egypt",
+          "Cleopatra Philopator",
+          "Cleopatra VII Thea Philopator",
+          "Kleopatra",
+          "Queen Cleopatra"
+        ]
+      },
+      {
+        "id": "person:Q464777",
+        "label": "Tomyris",
+        "aliases": [
+          "Tomris",
+          "Queen of the Massagetai Tomyris",
+          "Queen Tomiri",
+          "Tamyris",
+          "Thamaris",
+          "Thomyris",
+          "Tomiri",
+          "Tomiride",
+          "tomiris reina"
+        ]
+      },
+      {
+        "id": "person:Q232128",
+        "label": "Artemisia I of Caria",
+        "aliases": [
+          "Artemisia of Halicarnassus"
+        ]
+      },
+      {
+        "id": "person:xh-aethelflaed",
+        "label": "Æthelflæd",
+        "aliases": [
+          "Aethelflaed",
+          "Ethelfleda",
+          "Lady of the Mercians",
+          "Aethelflaed of Mercia"
+        ]
+      },
+      {
+        "id": "person:Q464162",
+        "label": "Matilda of Tuscany",
+        "aliases": [
+          "la Gran Contessa",
+          "Mathilda of Tuscany",
+          "Matilda of Canossa",
+          "Matilde di Canossa",
+          "Matilde of Tuscany",
+          "Maud d'Este"
+        ]
+      },
+      {
+        "id": "person:xh-black-agnes",
+        "label": "Agnes Randolph, Countess of Dunbar",
+        "aliases": [
+          "Black Agnes",
+          "Agnes Randolph",
+          "Agnes of Dunbar"
+        ]
+      },
+      {
+        "id": "person:xh-jeanne-de-clisson",
+        "label": "Jeanne de Clisson",
+        "aliases": [
+          "Lioness of Brittany",
+          "Jeanne de Belleville"
+        ]
+      },
+      {
+        "id": "person:xh-joanna-of-flanders",
+        "label": "Joanna of Flanders",
+        "aliases": [
+          "Jeanne de Flandre",
+          "Joanna of Montfort"
+        ]
+      },
+      {
+        "id": "person:Q228642",
+        "label": "Isabella of France",
+        "aliases": [
+          "She-wolf of France"
+        ]
+      },
+      {
+        "id": "person:Q231145",
+        "label": "Margaret of Anjou",
+        "aliases": [
+          "La petite créature",
+          "Margaret, Queen consort of England",
+          "Queen Margaret of England",
+          "marguerite d'anjou",
+          "marguerite d anjou",
+          "margarita de anjou",
+          "margherita d'angiò",
+          "margarete von anjou"
+        ]
+      },
+      {
+        "id": "person:isabella-i-of-castile",
+        "label": "Isabella I of Castile",
+        "aliases": [
+          "Isabella the Catholic",
+          "Queen Isabella",
+          "Isabella I",
+          "Isabel la Católica",
+          "isabel i de castilla",
+          "isabel de castilla",
+          "isabella 1",
+          "Isabel of Castile",
+          "Isabella I of Spain",
+          "la Católica, Queen of Spain Isabel I",
+          "Queen Isabella of Spain",
+          "Queen of Castile and Leon Isabella",
+          "Queen of Castile and León Isabella",
+          "Queen of Spain Helisaba I",
+          "Queen of Spain Isabel I",
+          "Queen of Spain Isabella I",
+          "Isabella",
+          "Isabella of Castile",
+          "Isabella of Spain"
+        ]
+      },
+      {
+        "id": "person:xh-tomoe-gozen",
+        "label": "Tomoe Gozen",
+        "aliases": []
+      },
+      {
+        "id": "person:rani-lakshmibai",
+        "label": "Rani Lakshmibai",
+        "aliases": [
+          "Rani of Jhansi",
+          "Lakshmibai",
+          "Lakshmi Bai",
+          "Manikarnika Tambe"
+        ]
+      },
+      {
+        "id": "person:xh-fu-hao",
+        "label": "Fu Hao",
+        "aliases": [
+          "Lady Hao",
+          "Fu Zi"
+        ]
+      },
+      {
+        "id": "person:Q25418142",
+        "label": "Trưng Trắc",
+        "aliases": [
+          "Trưng sisters",
+          "las hermanas Trưng",
+          "trung sisters",
+          "the trung sisters",
+          "Hai Bà Trưng"
+        ]
+      },
+      {
+        "id": "person:Q269989",
+        "label": "Lady Triệu",
+        "aliases": [
+          "Ba Trieu",
+          "Triệu Thị Trinh",
+          "Trieu Thi Trinh",
+          "Lady Trieu",
+          "Bà Triệu"
+        ]
+      },
+      {
+        "id": "person:queen-nzinga",
+        "label": "Queen Nzinga",
+        "aliases": [
+          "Nzinga",
+          "Njinga",
+          "Nzinga Mbande",
+          "Nzinga of Ndongo and Matamba",
+          "Ana de Sousa Nzinga Mbande",
+          "rainha njinga",
+          "rainha ginga",
+          "Nzingha Mbande",
+          "Ana de Sousa Nzingha Mbande",
+          "Anna Zinga",
+          "Anna Zingha",
+          "Njinga Mbandi",
+          "Nzinga a Mbandi",
+          "Nzinga di Ndongo e Matamba",
+          "Nzinga Mbanda",
+          "Nzingha of Ndongo and Matamba",
+          "Queen Anna Nzinga"
+        ]
+      },
+      {
+        "id": "person:Q2843390",
+        "label": "Amina of Zazzau",
+        "aliases": [
+          "Queen Amina"
+        ]
+      },
+      {
+        "id": "person:xh-grace-omalley",
+        "label": "Grace O'Malley",
+        "aliases": [
+          "Grainne O'Malley",
+          "Granuaile",
+          "Grace O Malley",
+          "Gráinne Mhaol",
+          "Grainne Mhaol"
+        ]
+      },
+      {
+        "id": "person:Q266715",
+        "label": "Zheng Yi Sao",
+        "aliases": [
+          "Ching Shih",
+          "Cheng I Sao",
+          "Ching Shih Shih",
+          "Shih Heang Koo",
+          "Shih Yang",
+          "Madame Cheng",
+          "Madame Ching"
+        ]
+      },
+      {
+        "id": "person:xh-khutulun",
+        "label": "Khutulun",
+        "aliases": [
+          "Aigiarne",
+          "Khotol Tsagaan"
+        ]
+      },
+      {
+        "id": "person:harriet-tubman",
+        "label": "Harriet Tubman",
+        "aliases": [
+          "Tubman",
+          "Araminta Ross"
+        ]
+      },
+      {
+        "id": "person:Q193198",
+        "label": "Olga of Kiev",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-mavia",
+        "label": "Mavia",
+        "aliases": [
+          "Queen Mavia",
+          "Mawiyya"
+        ]
+      },
+      {
+        "id": "person:xh-khawla-bint-al-azwar",
+        "label": "Khawla bint al-Azwar",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-nakano-takeko",
+        "label": "Nakano Takeko",
+        "aliases": []
+      },
+      {
+        "id": "person:Q761348",
+        "label": "Juana Azurduy de Padilla",
+        "aliases": [
+          "Juana Azurduy"
+        ]
+      },
+      {
+        "id": "person:xh-maria-bochkareva",
+        "label": "Maria Bochkareva",
+        "aliases": [
+          "Yashka",
+          "Maria Botchkareva"
+        ]
+      },
+      {
+        "id": "person:Q294136",
+        "label": "Emilia Plater",
+        "aliases": [
+          "Countess Emilia Broel-Plater",
+          "Countess Emilia Plater",
+          "Emilia Plater-Broel"
+        ]
+      },
+      {
+        "id": "person:xh-rani-durgavati",
+        "label": "Rani Durgavati",
+        "aliases": []
+      },
+      {
+        "id": "person:Q15408153",
+        "label": "Velu Nachiyar",
+        "aliases": [
+          "Rani Velu Nachiyar"
+        ]
+      },
+      {
+        "id": "person:xh-chand-bibi",
+        "label": "Chand Bibi",
+        "aliases": [
+          "Chand Sultana"
+        ]
+      },
+      {
+        "id": "person:xh-lagertha",
+        "label": "Lagertha",
+        "aliases": [
+          "Ladgerda",
+          "Lathgertha"
+        ]
+      },
+      {
+        "id": "person:xh-mandukhai",
+        "label": "Mandukhai",
+        "aliases": [
+          "Mandukhai Khatun",
+          "Mandukhai the Wise",
+          "Manduhai"
+        ]
+      },
+      {
+        "id": "person:Q244007",
+        "label": "Tamar of Georgia",
+        "aliases": [
+          "Queen Tamar",
+          "Queen Tamara",
+          "Tamar mepe",
+          "Tamar the Great",
+          "King Tamar"
+        ]
+      },
+      {
+        "id": "person:eleanor-of-aquitaine",
+        "label": "Eleanor of Aquitaine",
+        "aliases": [
+          "Aliénor d'Aquitaine",
+          "eleanor",
+          "leonor de aquitania",
+          "leonore von aquitanien",
+          "eleonora d'aquitania",
+          "Aliénor of Aquitaine",
+          "Duchess Eleanor of Aquitaine",
+          "Eleanor of Aquitain",
+          "Eleanor, Duchess of Aquitaine",
+          "Eleanor, Queen Consort of England",
+          "Eleanor, Queen Consort of France",
+          "Queen Eleanor of England",
+          "Queen Eleanor of France"
+        ]
+      },
+      {
+        "id": "person:xh-trung-nhi",
+        "label": "Trưng Nhị",
+        "aliases": [
+          "Trung Nhi"
+        ]
+      },
+      {
+        "id": "person:Q467803",
+        "label": "Yaa Asantewaa",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-mai-bhago",
+        "label": "Mai Bhago",
+        "aliases": [
+          "Mata Bhag Kaur"
+        ]
+      },
+      {
+        "id": "person:Q465076",
+        "label": "Razia Sultan",
+        "aliases": [
+          "Razia Sultana",
+          "Razia",
+          "Radiyya bint Iltutmish",
+          "razia of delhi",
+          "razia al-din"
+        ]
+      },
+      {
+        "id": "person:xh-kittur-chennamma",
+        "label": "Kittur Chennamma",
+        "aliases": [
+          "Rani Chennamma"
+        ]
+      },
+      {
+        "id": "person:xh-hazrat-mahal",
+        "label": "Begum Hazrat Mahal",
+        "aliases": [
+          "Hazrat Mahal"
+        ]
+      },
+      {
+        "id": "person:xh-rudrama-devi",
+        "label": "Rudrama Devi",
+        "aliases": [
+          "Rudramadevi"
+        ]
+      },
+      {
+        "id": "person:xh-abbakka",
+        "label": "Abbakka Chowta",
+        "aliases": [
+          "Rani Abbakka",
+          "Abbakka Rani"
+        ]
+      },
+      {
+        "id": "person:xh-qin-liangyu",
+        "label": "Qin Liangyu",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-hangaku-gozen",
+        "label": "Hangaku Gozen",
+        "aliases": [
+          "Itagaki"
+        ]
+      },
+      {
+        "id": "person:xh-caterina-sforza",
+        "label": "Caterina Sforza",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-sikelgaita",
+        "label": "Sikelgaita",
+        "aliases": [
+          "Sichelgaita",
+          "Sichelgaita of Salerno"
+        ]
+      },
+      {
+        "id": "person:Q150872",
+        "label": "Empress Matilda",
+        "aliases": [
+          "Maud",
+          "Empress Maude",
+          "Lady of England",
+          "Matilda of England",
+          "Matilda the Empress",
+          "Matilde o Mahaut",
+          "Maud of England",
+          "matilde de inglaterra",
+          "mathilde l'emperesse"
+        ]
+      },
+      {
+        "id": "person:Q175784",
+        "label": "Amanirenas",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2893871",
+        "label": "Begum Samru",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1063923",
+        "label": "Bùi Thị Xuân",
+        "aliases": []
+      },
+      {
+        "id": "person:Q16543530",
+        "label": "Carlota Lucumí",
+        "aliases": []
+      },
+      {
+        "id": "person:Q235588",
+        "label": "Cynane",
+        "aliases": []
+      },
+      {
+        "id": "person:Q284295",
+        "label": "Dihya",
+        "aliases": []
+      },
+      {
+        "id": "person:Q450826",
+        "label": "Gwenllian ferch Gruffydd",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3764678",
+        "label": "Keladi Chennamma",
+        "aliases": []
+      },
+      {
+        "id": "person:Q6470671",
+        "label": "Lady Xian",
+        "aliases": []
+      },
+      {
+        "id": "person:Q237429",
+        "label": "Laskarina Bouboulina",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3380988",
+        "label": "Liang Hongyu",
+        "aliases": []
+      },
+      {
+        "id": "person:Q269970",
+        "label": "Manto Mavrogenous",
+        "aliases": []
+      },
+      {
+        "id": "person:Q445782",
+        "label": "Mavia (queen)",
+        "aliases": []
+      },
+      {
+        "id": "person:Q274041",
+        "label": "Nanny of the Maroons",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1986188",
+        "label": "Nicola de la Haie",
+        "aliases": []
+      },
+      {
+        "id": "person:Q96065506",
+        "label": "Nieves Fernandez",
+        "aliases": []
+      },
+      {
+        "id": "person:Q19588379",
+        "label": "Petra Herrera",
+        "aliases": []
+      },
+      {
+        "id": "person:Q711427",
+        "label": "Princess Pingyang",
+        "aliases": []
+      },
+      {
+        "id": "person:Q135111738",
+        "label": "Sarraounia Mangou",
+        "aliases": [
+          "queen mangou",
+          "sarraounia"
+        ]
+      },
+      {
+        "id": "person:Q3273091",
+        "label": "Tachibana Ginchiyo",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3595159",
+        "label": "Tarabai",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1207428",
+        "label": "Trưng sisters (person)",
+        "aliases": [
+          "hermanas trưng"
+        ]
+      },
+      {
+        "id": "person:Q128701",
+        "label": "Urraca of León and Castile",
+        "aliases": []
+      },
+      {
+        "id": "person:Q716796",
+        "label": "Wang Cong'er",
+        "aliases": []
+      },
+      {
+        "id": "person:Q102870",
+        "label": "Harriet Tubman (person)",
+        "aliases": [
+          "Araminta Harriet Ross",
+          "Araminta Ross Broadus",
+          "Black Moses",
+          "Garriet Tabman",
+          "Harriet Ross Tubman",
+          "Harriet Tubman Davis",
+          "Minty Ross"
+        ]
+      },
+      {
+        "id": "person:Q223134",
+        "label": "Olympias",
+        "aliases": [
+          "Olympiada Anayka",
+          "olimpias",
+          "olimpiade",
+          "olympias of epirus",
+          "queen olympias"
+        ]
+      },
+      {
+        "id": "person:Q181878",
+        "label": "Lakshmibai, Rani of Jhansi",
+        "aliases": [
+          "Manikarnika",
+          "Jhansi ki Rani",
+          "Laxmi Bai",
+          "Laxmibai",
+          "rani lakshmi bai"
+        ]
+      },
+      {
+        "id": "person:elizabeth-i",
+        "label": "Elizabeth I",
+        "aliases": [
+          "Queen Elizabeth I",
+          "Elizabeth I of England",
+          "The Virgin Queen",
+          "Good Queen Bess",
+          "Gloriana",
+          "isabel i",
+          "isabel i de inglaterra",
+          "Elisabeth I",
+          "Elisabetta I",
+          "Elizabeth I, Queen of England",
+          "Elizabeth the Virgin Queen",
+          "Queen Bess",
+          "Elizabeth Tudor",
+          "Lady Elizabeth",
+          "Virgin Queen",
+          "Princess Elizabeth of England",
+          "Elizabeth 1",
+          "Queen Elizabeth 1",
+          "Elizabeth the First",
+          "Queen Elizabeth the First"
+        ]
+      },
+      {
+        "id": "person:Q162819",
+        "label": "Catherine of Aragon",
+        "aliases": [
+          "Catalina de Aragón y Castilla",
+          "Catalina de Castilla",
+          "Catalina of Aragon",
+          "Catalina of Castile",
+          "Catharine of Aragon",
+          "Catherine of Arragon",
+          "Catherine of Aragon and Castile",
+          "Katherine of Aragon",
+          "caterina d'aragona",
+          "queen catherine of aragon"
+        ]
+      },
+      {
+        "id": "person:xr-laskarina-bouboulina",
+        "label": "Laskarina Bouboulina",
+        "aliases": [
+          "Bouboulina",
+          "Bubulina"
+        ]
+      },
+      {
+        "id": "person:hatshepsut",
+        "label": "Hatshepsut",
+        "aliases": [
+          "Queen Hatshepsut",
+          "pharaoh hatshepsut",
+          "Hatasou",
+          "Hatasu",
+          "Hatchepsut",
+          "Hatsehpsut"
+        ]
+      },
+      {
+        "id": "person:Q464337",
+        "label": "Gabriela Silang",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2183970",
+        "label": "Cut Nyak Dhien",
+        "aliases": []
+      },
+      {
+        "id": "person:Q4730963",
+        "label": "Aisha",
+        "aliases": [
+          "Ayesha",
+          "Aishah",
+          "Aisha bint Abu Bakr",
+          "Āʾishah bint Abī Bakr"
+        ]
+      },
+      {
+        "id": "person:Q298216",
+        "label": "Taytu Betul",
+        "aliases": [
+          "Empress Taytu"
+        ]
+      },
+      {
+        "id": "person:christopher-columbus",
+        "label": "Christopher Columbus",
+        "aliases": [
+          "Columbus",
+          "Cristoforo Colombo",
+          "Cristóbal Colón",
+          "columbo",
+          "cristobal colon",
+          "cristoforo colombo",
+          "chris columbus",
+          "colombus",
+          "colombo",
+          "cristóbal colón",
+          "Cristoffer Columbus",
+          "Cristobal Colon",
+          "Don Cristobál Colón",
+          "Columb",
+          "Kolumb",
+          "Krzysztof Kolumb",
+          "Cristóvão Colombo",
+          "Christophe Colomb",
+          "Kolumbus",
+          "Christoph Kolumbus",
+          "Colombos",
+          "Columbi"
+        ]
+      },
+      {
+        "id": "person:ferdinand-magellan",
+        "label": "Ferdinand Magellan",
+        "aliases": [
+          "Magellan",
+          "Fernão de Magalhães",
+          "Fernando de Magallanes",
+          "magallanes",
+          "Magallanes",
+          "Fernan de Magalhaes",
+          "Fernan de Magalhães",
+          "Fernan de Magalhāes",
+          "Fernand de Magaglianes",
+          "Fernando de Magalhães",
+          "Hernando de Magallanes",
+          "Magelin",
+          "Magelan"
+        ]
+      },
+      {
+        "id": "person:Q201510",
+        "label": "Juan Sebastián Elcano",
+        "aliases": [
+          "Elcano",
+          "Cano",
+          "De Cano",
+          "De Elcan",
+          "De Elcano",
+          "Del Cano",
+          "Elcano (explorer)",
+          "Juan Sebastián de Cano",
+          "el cano",
+          "elcano",
+          "del cano"
+        ]
+      },
+      {
+        "id": "person:amerigo-vespucci",
+        "label": "Amerigo Vespucci",
+        "aliases": [
+          "Vespucci",
+          "Americus Vespucius",
+          "amerigo vespucci explorer",
+          "Americo Vespucio"
+        ]
+      },
+      {
+        "id": "person:vasco-nunez-de-balboa",
+        "label": "Vasco Núñez de Balboa",
+        "aliases": [
+          "Balboa",
+          "Vasco Nunez de Balboa"
+        ]
+      },
+      {
+        "id": "person:juan-ponce-de-leon",
+        "label": "Juan Ponce de León",
+        "aliases": [
+          "Ponce de León",
+          "Ponce de Leon",
+          "Juan Ponce de Leon"
+        ]
+      },
+      {
+        "id": "person:hernan-cortes",
+        "label": "Hernán Cortés",
+        "aliases": [
+          "Hernando Cortés",
+          "Cortés",
+          "Cortes",
+          "Hernan Cortes",
+          "Cortez",
+          "Fernand Cortez",
+          "Fernando Cortees",
+          "Fernando Corteés",
+          "Hernaán Corteéz",
+          "Hernán, marqués del Valle de Oaxaca Cortés",
+          "Hernando Corteés",
+          "Hernando Cortees Valle de Oaxaca",
+          "Hernando Corteés Valle de Oaxaca",
+          "Hernando Corteés, marqueés del Valle de Oaxaca",
+          "Hernando Corteés, marqueés del Valle De Oaxaca",
+          "Hernando Corteés, marqués del Valle",
+          "Hernan Cortez"
+        ]
+      },
+      {
+        "id": "person:francisco-pizarro",
+        "label": "Francisco Pizarro",
+        "aliases": [
+          "Pizarro",
+          "francisco pizarro gonzález"
+        ]
+      },
+      {
+        "id": "person:Q60040",
+        "label": "Hernando de Soto",
+        "aliases": [
+          "desoto"
+        ]
+      },
+      {
+        "id": "person:xh-coronado",
+        "label": "Francisco Vázquez de Coronado",
+        "aliases": [
+          "Francisco Vazquez de Coronado",
+          "Francisco Coronado"
+        ]
+      },
+      {
+        "id": "person:Q250763",
+        "label": "Álvar Núñez Cabeza de Vaca",
+        "aliases": [
+          "cabeza de vaca"
+        ]
+      },
+      {
+        "id": "person:xh-cabrillo",
+        "label": "Juan Rodríguez Cabrillo",
+        "aliases": [
+          "Juan Rodriguez Cabrillo",
+          "João Rodrigues Cabrilho"
+        ]
+      },
+      {
+        "id": "person:xh-vizcaino",
+        "label": "Sebastián Vizcaíno",
+        "aliases": [
+          "Sebastian Vizcaino"
+        ]
+      },
+      {
+        "id": "person:xh-juan-de-la-cosa",
+        "label": "Juan de la Cosa",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-vicente-pinzon",
+        "label": "Vicente Yáñez Pinzón",
+        "aliases": [
+          "Vicente Yanez Pinzon",
+          "Vicente Pinzon"
+        ]
+      },
+      {
+        "id": "person:xh-martin-pinzon",
+        "label": "Martín Alonso Pinzón",
+        "aliases": [
+          "Martin Alonso Pinzon",
+          "Martin Pinzon"
+        ]
+      },
+      {
+        "id": "person:xh-alonso-de-ojeda",
+        "label": "Alonso de Ojeda",
+        "aliases": [
+          "Alonso de Hojeda"
+        ]
+      },
+      {
+        "id": "person:xh-juan-diaz-de-solis",
+        "label": "Juan Díaz de Solís",
+        "aliases": [
+          "Juan Diaz de Solis"
+        ]
+      },
+      {
+        "id": "person:Q207901",
+        "label": "Francisco de Orellana",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-narvaez",
+        "label": "Pánfilo de Narváez",
+        "aliases": [
+          "Panfilo de Narvaez"
+        ]
+      },
+      {
+        "id": "person:xh-menendez-de-aviles",
+        "label": "Pedro Menéndez de Avilés",
+        "aliases": [
+          "Pedro Menendez de Aviles"
+        ]
+      },
+      {
+        "id": "person:Q313273",
+        "label": "Álvaro de Mendaña de Neira",
+        "aliases": [
+          "Álvaro de Mendaña"
+        ]
+      },
+      {
+        "id": "person:xh-queiros",
+        "label": "Pedro Fernandes de Queirós",
+        "aliases": [
+          "Pedro Fernandes de Queiros",
+          "Pedro Fernández de Quirós"
+        ]
+      },
+      {
+        "id": "person:xh-vaez-de-torres",
+        "label": "Luis Váez de Torres",
+        "aliases": [
+          "Luis Vaez de Torres"
+        ]
+      },
+      {
+        "id": "person:xh-urdaneta",
+        "label": "Andrés de Urdaneta",
+        "aliases": [
+          "Andres de Urdaneta"
+        ]
+      },
+      {
+        "id": "person:Q318500",
+        "label": "Miguel López de Legazpi",
+        "aliases": [
+          "El Viejo",
+          "Don Miguel de Legazpi",
+          "El Adelantado"
+        ]
+      },
+      {
+        "id": "person:xh-malaspina",
+        "label": "Alessandro Malaspina",
+        "aliases": [
+          "Alejandro Malaspina"
+        ]
+      },
+      {
+        "id": "person:Q203534",
+        "label": "Pedro de Valdivia",
+        "aliases": [
+          "Pedro Gutiérrez de Valdivia"
+        ]
+      },
+      {
+        "id": "person:Q207668",
+        "label": "Diego de Almagro",
+        "aliases": [
+          "diegô almagrô",
+          "Diego d'Almagro"
+        ]
+      },
+      {
+        "id": "person:xh-onate",
+        "label": "Juan de Oñate",
+        "aliases": [
+          "Juan de Onate"
+        ]
+      },
+      {
+        "id": "person:xh-estevanico",
+        "label": "Estevanico",
+        "aliases": [
+          "Estebanico",
+          "Mustafa Azemmouri",
+          "Esteban the Moor"
+        ]
+      },
+      {
+        "id": "person:xh-sebastian-cabot",
+        "label": "Sebastian Cabot",
+        "aliases": [
+          "Sebastiano Caboto"
+        ]
+      },
+      {
+        "id": "person:xh-bastidas",
+        "label": "Rodrigo de Bastidas",
+        "aliases": []
+      },
+      {
+        "id": "person:Q210900",
+        "label": "Pedro de Alvarado",
+        "aliases": [
+          "Dió Brando"
+        ]
+      },
+      {
+        "id": "person:xh-loaisa",
+        "label": "García Jofre de Loaísa",
+        "aliases": [
+          "Garcia Jofre de Loaisa"
+        ]
+      },
+      {
+        "id": "person:xh-juan-pardo",
+        "label": "Juan Pardo (explorer)",
+        "aliases": [
+          "Juan Pardo"
+        ]
+      },
+      {
+        "id": "person:xh-sarmiento",
+        "label": "Pedro Sarmiento de Gamboa",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-juan-de-fuca",
+        "label": "Juan de Fuca",
+        "aliases": [
+          "Ioannis Fokas",
+          "Apostolos Valerianos"
+        ]
+      },
+      {
+        "id": "person:xh-velazquez-cuellar",
+        "label": "Diego Velázquez de Cuéllar",
+        "aliases": [
+          "Diego Velazquez de Cuellar"
+        ]
+      },
+      {
+        "id": "person:xh-portola",
+        "label": "Gaspar de Portolá",
+        "aliases": [
+          "Gaspar de Portola",
+          "Gaspar de Portolà"
+        ]
+      },
+      {
+        "id": "person:xh-ayllon",
+        "label": "Lucas Vázquez de Ayllón",
+        "aliases": [
+          "Lucas Vazquez de Ayllon"
+        ]
+      },
+      {
+        "id": "person:xh-estevao-gomes",
+        "label": "Estêvão Gomes",
+        "aliases": [
+          "Esteban Gómez",
+          "Esteban Gomez",
+          "Estevao Gomes"
+        ]
+      },
+      {
+        "id": "person:Q545300",
+        "label": "Alonso de Salazar",
+        "aliases": []
+      },
+      {
+        "id": "person:Q465056",
+        "label": "Alonso de Santa Cruz",
+        "aliases": [
+          "alonzo de santa cruz"
+        ]
+      },
+      {
+        "id": "person:Q8196283",
+        "label": "Alonso Vélez de Mendoza",
+        "aliases": []
+      },
+      {
+        "id": "person:Q703619",
+        "label": "Alonso Álvarez de Pineda",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2837904",
+        "label": "Andrés de Morales",
+        "aliases": []
+      },
+      {
+        "id": "person:Q4760287",
+        "label": "Andrés de San Martín",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3622253",
+        "label": "Andrés Niño",
+        "aliases": []
+      },
+      {
+        "id": "person:Q186138",
+        "label": "Bartolomeo Columbus",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3655529",
+        "label": "Bartolomé Ruiz",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2340694",
+        "label": "Bruno de Heceta",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2573722",
+        "label": "Cayetano Valdés y Flores",
+        "aliases": []
+      },
+      {
+        "id": "person:Q966165",
+        "label": "Diego de Lepe",
+        "aliases": []
+      },
+      {
+        "id": "person:Q911242",
+        "label": "Diego de Ordaz",
+        "aliases": []
+      },
+      {
+        "id": "person:Q8470940",
+        "label": "Diego García de Moguer",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1626617",
+        "label": "Dionisio Alcalá Galiano",
+        "aliases": []
+      },
+      {
+        "id": "person:Q423811",
+        "label": "Domingo Martínez de Irala",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1406718",
+        "label": "Fernando Columbus",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2317782",
+        "label": "Francisco Antonio Mourelle",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1628203",
+        "label": "Francisco de Eliza",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1442294",
+        "label": "Francisco de Hoces",
+        "aliases": []
+      },
+      {
+        "id": "person:Q715754",
+        "label": "Francisco de Ulloa",
+        "aliases": []
+      },
+      {
+        "id": "person:Q928747",
+        "label": "Gil González Dávila",
+        "aliases": []
+      },
+      {
+        "id": "person:Q25423844",
+        "label": "Gonzalo Gómez de Espinosa",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1632292",
+        "label": "Gonzalo López de Haro",
+        "aliases": []
+      },
+      {
+        "id": "person:Q685297",
+        "label": "Hernando de Alarcón",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3134272",
+        "label": "Hernando de Grijalva",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3391623",
+        "label": "Isabel Barreto",
+        "aliases": []
+      },
+      {
+        "id": "person:Q291893",
+        "label": "Iñigo Ortiz de Retes",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1118931",
+        "label": "José de Bustamante y Guerra",
+        "aliases": []
+      },
+      {
+        "id": "person:Q628475",
+        "label": "José María Narváez",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1635390",
+        "label": "Juan Carrasco",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1059097",
+        "label": "Juan de Ayala",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2551899",
+        "label": "Juan de Bermúdez",
+        "aliases": []
+      },
+      {
+        "id": "person:Q6301217",
+        "label": "Juan de Cartagena",
+        "aliases": []
+      },
+      {
+        "id": "person:Q441411",
+        "label": "Juan de Garay",
+        "aliases": []
+      },
+      {
+        "id": "person:Q26722",
+        "label": "Juan de Grijalva",
+        "aliases": []
+      },
+      {
+        "id": "person:Q960988",
+        "label": "Juan Fernández",
+        "aliases": []
+      },
+      {
+        "id": "person:Q599852",
+        "label": "Juan Francisco de la Bodega y Quadra",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1710479",
+        "label": "Juan Gaetano",
+        "aliases": []
+      },
+      {
+        "id": "person:Q977096",
+        "label": "Juan José Pérez Hernández",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1710458",
+        "label": "Juan Ladrillero",
+        "aliases": []
+      },
+      {
+        "id": "person:Q356808",
+        "label": "Luís Vaz de Torres",
+        "aliases": []
+      },
+      {
+        "id": "person:Q548355",
+        "label": "Manuel Quimper",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1376778",
+        "label": "Melchor Díaz",
+        "aliases": []
+      },
+      {
+        "id": "person:Q29232",
+        "label": "Pascual de Andagoya",
+        "aliases": []
+      },
+      {
+        "id": "person:Q978906",
+        "label": "Pedro Alonso Niño",
+        "aliases": []
+      },
+      {
+        "id": "person:Q645620",
+        "label": "Pedro de Heredia",
+        "aliases": []
+      },
+      {
+        "id": "person:Q434564",
+        "label": "Pedro de Mendoza",
+        "aliases": []
+      },
+      {
+        "id": "person:Q6070602",
+        "label": "Pedro de Unamuno",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1392909",
+        "label": "Salvador Fidalgo",
+        "aliases": []
+      },
+      {
+        "id": "person:Q348340",
+        "label": "Sebastian Cabot (explorer)",
+        "aliases": []
+      },
+      {
+        "id": "person:Q332070",
+        "label": "Sebastián de Belalcázar",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1376755",
+        "label": "Sebastián de Ocampo",
+        "aliases": []
+      },
+      {
+        "id": "person:Q6172980",
+        "label": "Álvaro de Mezquita",
+        "aliases": []
+      },
+      {
+        "id": "person:Q448541",
+        "label": "Álvaro de Saavedra Cerón",
+        "aliases": []
+      },
+      {
+        "id": "person:Q310922",
+        "label": "Antonio Pigafetta",
+        "aliases": [
+          "Antonio Lombardo",
+          "Pigafetta",
+          "Anthony Pigapheta",
+          "Anthoyne Pigaphete",
+          "Antonio Pedro Pigafetta",
+          "Antony Pigafetta",
+          "Pigapheta",
+          "Pigaphete"
+        ]
+      },
+      {
+        "id": "person:Q185974",
+        "label": "Juan Ponce de León (person)",
+        "aliases": [
+          "juan ponce deleon",
+          "ponce de leon explorer"
+        ]
+      },
+      {
+        "id": "person:Q449551",
+        "label": "Ruy López de Villalobos",
+        "aliases": []
+      },
+      {
+        "id": "person:Q68529",
+        "label": "Samuel de Champlain",
+        "aliases": [
+          "Samuel Champlain"
+        ]
+      },
+      {
+        "id": "person:Q314492",
+        "label": "Ragnar Lodbrok",
+        "aliases": [
+          "Héctor Loðbrók",
+          "Héctor Lothbrok",
+          "ragnar",
+          "ragnar lothbrok",
+          "ragnar lothbroke",
+          "ragnar lodbrock"
+        ]
+      },
+      {
+        "id": "person:leif-erikson",
+        "label": "Leif Erikson",
+        "aliases": [
+          "Leif Eriksson",
+          "Leif Ericson",
+          "Leif the Lucky",
+          "Leifr Eiríksson",
+          "leif",
+          "leif ericson",
+          "leif eriksson",
+          "leif the lucky",
+          "erik leaf",
+          "eric leaf",
+          "leif erik",
+          "Leif Eiricson",
+          "Leifur Eiriksson",
+          "Leifur Eriksson",
+          "Leifur Eríksson"
+        ]
+      },
+      {
+        "id": "person:erik-the-red",
+        "label": "Erik the Red",
+        "aliases": [
+          "Eric the Red",
+          "Erik Thorvaldsson",
+          "Eiríkr rauði",
+          "erik el rojo",
+          "erik le rouge",
+          "erik der rote",
+          "Eirik Raude",
+          "Eirikr Thorvaldsson",
+          "Eiríkur Rauði"
+        ]
+      },
+      {
+        "id": "person:xh-ivar-the-boneless",
+        "label": "Ivar the Boneless",
+        "aliases": [
+          "Ivar Ragnarsson",
+          "Ivarr",
+          "ivar"
+        ]
+      },
+      {
+        "id": "person:xh-bjorn-ironside",
+        "label": "Björn Ironside",
+        "aliases": [
+          "Bjorn Ironside"
+        ]
+      },
+      {
+        "id": "person:Q273773",
+        "label": "Rollo",
+        "aliases": [
+          "Hrólfr",
+          "Göngu Hrólfr",
+          "Hrolf",
+          "Rolf the Ganger",
+          "Rollo, Count of Rouen"
+        ]
+      },
+      {
+        "id": "person:xh-floki",
+        "label": "Hrafna-Flóki Vilgerðarson",
+        "aliases": [
+          "Floki",
+          "Flóki",
+          "Hrafna-Floki",
+          "Floki Vilgerdarson",
+          "Raven-Floki"
+        ]
+      },
+      {
+        "id": "person:xh-ubba",
+        "label": "Ubba",
+        "aliases": [
+          "Hubba",
+          "ubbe"
+        ]
+      },
+      {
+        "id": "person:xh-halfdan-ragnarsson",
+        "label": "Halfdan Ragnarsson",
+        "aliases": [
+          "Healfdene",
+          "halfdan"
+        ]
+      },
+      {
+        "id": "person:xh-sigurd-snake",
+        "label": "Sigurd Snake-in-the-Eye",
+        "aliases": [
+          "Sigurd Snake in the Eye",
+          "Sigurd Ragnarsson"
+        ]
+      },
+      {
+        "id": "person:xh-guthrum",
+        "label": "Guthrum",
+        "aliases": [
+          "Æthelstan of East Anglia"
+        ]
+      },
+      {
+        "id": "person:harald-hardrada",
+        "label": "Harald Hardrada",
+        "aliases": [
+          "Harald III of Norway",
+          "Harald Sigurdsson",
+          "Harald III Sigurdsson",
+          "Harald Fairhair",
+          "Harald the fairhaired",
+          "Araltes"
+        ]
+      },
+      {
+        "id": "person:Q201041",
+        "label": "Harald Bluetooth",
+        "aliases": [
+          "Harald \"Bluetooth\" Gormsson",
+          "Harald Blåtand",
+          "Harald Blatand"
+        ]
+      },
+      {
+        "id": "person:Q181896",
+        "label": "Swein Forkbeard",
+        "aliases": [
+          "Sweyn I of Denmark",
+          "Sweyn Forkbeard",
+          "Sweyn, King of Denmark"
+        ]
+      },
+      {
+        "id": "person:cnut-the-great",
+        "label": "Cnut the Great",
+        "aliases": [
+          "Canute",
+          "King Canute",
+          "Knut the Great",
+          "Cnut",
+          "knud den store",
+          "Canute II Sveynsson, King of England and Denmark",
+          "Canute the Dane",
+          "Canute, the Dane"
+        ]
+      },
+      {
+        "id": "person:Q213801",
+        "label": "Olaf Tryggvason",
+        "aliases": [
+          "Olaf I of Norway",
+          "Olav Tryggvesson, King of Norway"
+        ]
+      },
+      {
+        "id": "person:Q213791",
+        "label": "Eric Bloodaxe",
+        "aliases": [
+          "Eirik I, King of Norway and Northumbria",
+          "Eric Haraldsson"
+        ]
+      },
+      {
+        "id": "person:Q206123",
+        "label": "Harald Fairhair",
+        "aliases": [
+          "Harold I of Norway",
+          "Harald the fairhaired",
+          "Harald Hårfagre",
+          "Harald Harfagre"
+        ]
+      },
+      {
+        "id": "person:xh-thorfinn-karlsefni",
+        "label": "Thorfinn Karlsefni",
+        "aliases": [
+          "Þorfinnr Karlsefni",
+          "Karlsefni",
+          "thorfinn"
+        ]
+      },
+      {
+        "id": "person:xh-bjarni-herjolfsson",
+        "label": "Bjarni Herjólfsson",
+        "aliases": [
+          "Bjarni Herjolfsson",
+          "bjarni"
+        ]
+      },
+      {
+        "id": "person:xh-freydis",
+        "label": "Freydís Eiríksdóttir",
+        "aliases": [
+          "Freydis Eiriksdottir",
+          "freydis"
+        ]
+      },
+      {
+        "id": "person:xh-thorvald-eiriksson",
+        "label": "Thorvald Eiríksson",
+        "aliases": [
+          "Thorvald Eiriksson",
+          "Thorvald Erikson",
+          "Þorvaldr Eiríksson"
+        ]
+      },
+      {
+        "id": "person:xh-egil",
+        "label": "Egill Skallagrímsson",
+        "aliases": [
+          "Egil Skallagrimsson",
+          "Egill Skallagrimsson",
+          "egil"
+        ]
+      },
+      {
+        "id": "person:xh-hastein",
+        "label": "Hastein",
+        "aliases": [
+          "Hastingus"
+        ]
+      },
+      {
+        "id": "person:xh-thorkell-the-tall",
+        "label": "Thorkell the Tall",
+        "aliases": [
+          "Thorkell"
+        ]
+      },
+      {
+        "id": "person:Q209138",
+        "label": "Ingólfr Arnarson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q208331",
+        "label": "Olaf Haraldsson",
+        "aliases": [
+          "Olaf II of Norway",
+          "Olaf the Big",
+          "Olaf the Holy",
+          "Olaf the Large",
+          "Olaf the Lawbreaker",
+          "Olaf the Stout",
+          "St. Olaf",
+          "Olav den hellige",
+          "Saint Olaf",
+          "St Olaf",
+          "Olaf II"
+        ]
+      },
+      {
+        "id": "person:xh-gudrid",
+        "label": "Guðríður Þorbjarnardóttir",
+        "aliases": [
+          "Gudrid Thorbjarnardottir",
+          "Gudrid Thorbjarnardóttir",
+          "Gudrid the Far-Traveller"
+        ]
+      },
+      {
+        "id": "person:xh-gorm",
+        "label": "Gorm the Old",
+        "aliases": [
+          "Gorm"
+        ]
+      },
+      {
+        "id": "person:xh-aud",
+        "label": "Aud the Deep-Minded",
+        "aliases": [
+          "Unn the Deep-Minded",
+          "Auðr djúpúðga"
+        ]
+      },
+      {
+        "id": "person:xh-kjotvi",
+        "label": "Kjötvi the Rich",
+        "aliases": [
+          "Kjotve the Rich",
+          "Kjotvi the Rich"
+        ]
+      },
+      {
+        "id": "person:xh-gardar",
+        "label": "Garðar Svavarsson",
+        "aliases": [
+          "Gardar Svavarsson"
+        ]
+      },
+      {
+        "id": "person:xh-naddodd",
+        "label": "Naddodd",
+        "aliases": [
+          "Naddoddur"
+        ]
+      },
+      {
+        "id": "person:xh-gunnar",
+        "label": "Gunnar Hámundarson",
+        "aliases": [
+          "Gunnar Hamundarson",
+          "Gunnar of Hlidarendi"
+        ]
+      },
+      {
+        "id": "person:xh-einar",
+        "label": "Einar Thambarskelfir",
+        "aliases": [
+          "Einar Tambarskjelve",
+          "Einarr Þambarskelfir"
+        ]
+      },
+      {
+        "id": "person:xh-sigurd-stout",
+        "label": "Sigurd the Stout",
+        "aliases": [
+          "Sigurd Hlodvirsson"
+        ]
+      },
+      {
+        "id": "person:xh-magnus-barefoot",
+        "label": "Magnus Barefoot",
+        "aliases": [
+          "Magnus III of Norway",
+          "Magnus Barelegs"
+        ]
+      },
+      {
+        "id": "person:Q2437780",
+        "label": "Amlaíb Conung",
+        "aliases": []
+      },
+      {
+        "id": "person:Q259114",
+        "label": "Amlaíb Cuarán",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2446633",
+        "label": "Amlaíb mac Sitriuc",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2871732",
+        "label": "Auisle",
+        "aliases": []
+      },
+      {
+        "id": "person:Q922769",
+        "label": "Bagsecg",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2905250",
+        "label": "Blácaire mac Gofraid",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3049451",
+        "label": "Einarr Rognvaldarson",
+        "aliases": [
+          "torf-einarr"
+        ]
+      },
+      {
+        "id": "person:Q29017",
+        "label": "Eiríkr Hákonarson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1410638",
+        "label": "Eohric of East Anglia",
+        "aliases": []
+      },
+      {
+        "id": "person:Q737030",
+        "label": "Flóki Vilgerðarson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q10981599",
+        "label": "Geirmund Hjörsson",
+        "aliases": [
+          "geirmund heljarskinn",
+          "geirmund hjørson heljarskinn"
+        ]
+      },
+      {
+        "id": "person:Q461614",
+        "label": "Godfred",
+        "aliases": []
+      },
+      {
+        "id": "person:Q922057",
+        "label": "Godfrid, Duke of Frisia",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2718796",
+        "label": "Godred Crovan",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3111482",
+        "label": "Gofraid ua Ímair",
+        "aliases": []
+      },
+      {
+        "id": "person:Q352985",
+        "label": "Gunnbjörn Ulfsson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1809664",
+        "label": "Guthred",
+        "aliases": []
+      },
+      {
+        "id": "person:Q31704",
+        "label": "Haakon Sigurdsson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q182680",
+        "label": "Harald Greycloak",
+        "aliases": []
+      },
+      {
+        "id": "person:Q10856742",
+        "label": "Harald Sigtryggsson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q345762",
+        "label": "Hemming of Denmark",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2787996",
+        "label": "Horik I",
+        "aliases": []
+      },
+      {
+        "id": "person:Q504932",
+        "label": "Hálfdan the Black",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1058153",
+        "label": "Ingvar the Far-Travelled",
+        "aliases": []
+      },
+      {
+        "id": "person:Q610698",
+        "label": "Ketill Flatnose",
+        "aliases": []
+      },
+      {
+        "id": "person:Q934558",
+        "label": "Olaf Guthfrithson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q11162089",
+        "label": "Olaf the White",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3417502",
+        "label": "Ragnall mac Gofraid",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2416063",
+        "label": "Ragnall ua Ímair",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1367604",
+        "label": "Rognvald Eysteinsson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q719517",
+        "label": "Rorik of Dorestad",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2535985",
+        "label": "Sigtrygg Silkbeard",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1772419",
+        "label": "Sigurd Eysteinsson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3106272",
+        "label": "Sitric Cáech",
+        "aliases": []
+      },
+      {
+        "id": "person:Q31709",
+        "label": "Sveinn Hákonarson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q582257",
+        "label": "Sweyn Asleifsson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q246812",
+        "label": "Sweyn II of Denmark",
+        "aliases": []
+      },
+      {
+        "id": "person:Q719528",
+        "label": "Thorfinn the Mighty",
+        "aliases": []
+      },
+      {
+        "id": "person:Q500833",
+        "label": "Thorstein the Red",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3156264",
+        "label": "Ímar",
+        "aliases": []
+      },
+      {
+        "id": "person:Q190091",
+        "label": "Harthacnut",
+        "aliases": [
+          "Harthacanute",
+          "Hardeknud",
+          "Canute III",
+          "Cnut III",
+          "Harðacnut",
+          "Hardecanute",
+          "Hardicanute",
+          "Harthacnut Cnutsson, King of England and Denmark"
+        ]
+      },
+      {
+        "id": "person:Q6131983",
+        "label": "Oleg the Wise",
+        "aliases": [
+          "Oleh",
+          "Helge the Wise",
+          "Oleg of Kiev",
+          "Oleh of Kyiv",
+          "Oleh the Wise"
+        ]
+      },
+      {
+        "id": "person:Q1058572",
+        "label": "Sviatoslav I",
+        "aliases": [
+          "Sviatoslav I of Kiev",
+          "Sviatoslav I Igorevich",
+          "Sviatoslav I Ihorovych",
+          "Sviatoslav Khorobryi",
+          "Sviatoslav the Brave",
+          "Sviatoslav the Conqueror",
+          "Sviatoslav Zavoiovnyk",
+          "Svjatoslav Ihorovyč"
+        ]
+      },
+      {
+        "id": "person:Q7990",
+        "label": "Rurik",
+        "aliases": [
+          "Roderick",
+          "Ryurik",
+          "Riurik"
+        ]
+      },
+      {
+        "id": "person:genghis-khan",
+        "label": "Genghis Khan",
+        "aliases": [
+          "Temujin",
+          "Temüjin",
+          "Chinggis Khan",
+          "Dschingis Khan",
+          "genghis kan",
+          "Temuchin",
+          "Thành Cát Tư Hãn",
+          "Csingisz kán",
+          "Gengis Khan",
+          "Cinggis Khan",
+          "Chingiz",
+          "Emperor Taizu",
+          "Jenghiz Khan",
+          "Chengjisihan",
+          "Tai Zu",
+          "Genghis",
+          "Borjigin Temüjin",
+          "Chengiz Khan",
+          "Chingiz Khaan",
+          "Chingiz Khan",
+          "Jenghis",
+          "Jenghis Khan",
+          "Jenghiz",
+          "Ghangas Khan",
+          "Genghis Kahn",
+          "Genghiz Khan",
+          "Gengis Kahn"
+        ]
+      },
+      {
+        "id": "person:xh-khabul-khan",
+        "label": "Khabul Khan",
+        "aliases": [
+          "Kabul Khan",
+          "Qabul Khan"
+        ]
+      },
+      {
+        "id": "person:xh-khaidu",
+        "label": "Khaidu Khan",
+        "aliases": [
+          "Kaidu (11th century)",
+          "Qaidu Khan",
+          "kaidu",
+          "khaidu",
+          "qaidu"
+        ]
+      },
+      {
+        "id": "person:xh-dayan-khan",
+        "label": "Dayan Khan",
+        "aliases": [
+          "Batumöngke",
+          "Batmunkh Dayan Khan"
+        ]
+      },
+      {
+        "id": "person:xh-esen-taishi",
+        "label": "Esen Taishi",
+        "aliases": [
+          "Esen Tayisi",
+          "Esen Khan"
+        ]
+      },
+      {
+        "id": "person:john-cabot",
+        "label": "John Cabot",
+        "aliases": [
+          "Giovanni Caboto",
+          "Jean Cabot",
+          "joão caboto",
+          "Giovanni Cabot",
+          "Giovanni Chabotto",
+          "Zuan Cabotto",
+          "Zuan Chabotto"
+        ]
+      },
+      {
+        "id": "person:pedro-alvares-cabral",
+        "label": "Pedro Álvares Cabral",
+        "aliases": [
+          "Pedro Alvares Cabral",
+          "Cabral",
+          "Pedro Alvares de Cabral",
+          "Pedro Alvarez Cabral"
+        ]
+      },
+      {
+        "id": "person:jacques-cartier",
+        "label": "Jacques Cartier",
+        "aliases": [
+          "Cartier",
+          "Jakez Carter"
+        ]
+      },
+      {
+        "id": "person:Q147676",
+        "label": "Giovanni da Verrazzano",
+        "aliases": []
+      },
+      {
+        "id": "person:henry-hudson",
+        "label": "Henry Hudson",
+        "aliases": [
+          "Hendrik Hudson",
+          "Henrik Hudson"
+        ]
+      },
+      {
+        "id": "person:francis-drake",
+        "label": "Francis Drake",
+        "aliases": [
+          "Sir Francis Drake",
+          "Drake",
+          "el draque"
+        ]
+      },
+      {
+        "id": "person:walter-raleigh",
+        "label": "Walter Raleigh",
+        "aliases": [
+          "Sir Walter Raleigh",
+          "Raleigh",
+          "Walter Ralegh",
+          "Sir Walter Ralegh",
+          "Walter, Sir Raleigh"
+        ]
+      },
+      {
+        "id": "person:xh-frobisher",
+        "label": "Martin Frobisher",
+        "aliases": []
+      },
+      {
+        "id": "person:xh-humphrey-gilbert",
+        "label": "Humphrey Gilbert",
+        "aliases": [
+          "Sir Humphrey Gilbert"
+        ]
+      },
+      {
+        "id": "person:xh-john-davis-explorer",
+        "label": "John Davis (explorer)",
+        "aliases": [
+          "John Davys"
+        ]
+      },
+      {
+        "id": "person:Q228024",
+        "label": "John Smith",
+        "aliases": [
+          "Captain John Smith"
+        ]
+      },
+      {
+        "id": "person:xh-marquette",
+        "label": "Jacques Marquette",
+        "aliases": [
+          "Father Marquette",
+          "Pere Marquette"
+        ]
+      },
+      {
+        "id": "person:xh-jolliet",
+        "label": "Louis Jolliet",
+        "aliases": [
+          "Louis Joliet",
+          "joliet"
+        ]
+      },
+      {
+        "id": "person:Q298156",
+        "label": "René-Robert Cavelier, Sieur de La Salle",
+        "aliases": [
+          "Robert de La Salle",
+          "Robert Cavelier Sieur de La Salle",
+          "lasalle"
+        ]
+      },
+      {
+        "id": "person:Q127641",
+        "label": "Vitus Bering",
+        "aliases": [
+          "Bering",
+          "Cap't Bering",
+          "Capt. Bering",
+          "Captain Bering",
+          "Ivan Bering",
+          "Ivan Ivanovich Bering",
+          "vitus jonassen bering",
+          "vitus jonassen"
+        ]
+      },
+      {
+        "id": "person:james-cook",
+        "label": "James Cook",
+        "aliases": [
+          "Captain Cook",
+          "Captain James Cook",
+          "capt james cook",
+          "James Cooke",
+          "Cook, James",
+          "James Marton Cook"
+        ]
+      },
+      {
+        "id": "person:Q205485",
+        "label": "George Vancouver",
+        "aliases": [
+          "captain vancouver",
+          "captain george vancouver"
+        ]
+      },
+      {
+        "id": "person:alexander-von-humboldt",
+        "label": "Alexander von Humboldt",
+        "aliases": [
+          "Humboldt",
+          "Alexander Humboldt",
+          "alejandro de humboldt",
+          "Von Humboldt",
+          "Alexander Freiherr von Humboldt",
+          "Alexander Freiherr Von Humboldt",
+          "Alexander von Freiherr Humboldt",
+          "Alexander, Freiherr von Humboldt",
+          "De Humboldt",
+          "Friedrich Heinrich Alex., Baron von Humboldt",
+          "Friedrich Heinrich Alexander von Humboldt",
+          "M. de Humboldt"
+        ]
+      },
+      {
+        "id": "person:charles-darwin",
+        "label": "Charles Darwin",
+        "aliases": [
+          "Darwin",
+          "charles robert darwin",
+          "c darwin"
+        ]
+      },
+      {
+        "id": "person:xh-corte-real",
+        "label": "Gaspar Corte-Real",
+        "aliases": []
+      },
+      {
+        "id": "person:Q319657",
+        "label": "Alexander Mackenzie",
+        "aliases": [
+          "Sir Alexander Mackenzie"
+        ]
+      },
+      {
+        "id": "person:Q200564",
+        "label": "James Clark Ross",
+        "aliases": [
+          "Sir James Clark Ross",
+          "Admiral Sir James Ross",
+          "J.C.Ross",
+          "j c ross"
+        ]
+      },
+      {
+        "id": "person:xh-brule",
+        "label": "Étienne Brûlé",
+        "aliases": [
+          "Etienne Brule"
+        ]
+      },
+      {
+        "id": "person:xh-robert-gray",
+        "label": "Robert Gray (sea captain)",
+        "aliases": [
+          "Robert Gray",
+          "Captain Robert Gray"
+        ]
+      },
+      {
+        "id": "person:Q405702",
+        "label": "Aimé Bonpland",
+        "aliases": []
+      },
+      {
+        "id": "person:Q4712253",
+        "label": "Alberto del Canto",
+        "aliases": []
+      },
+      {
+        "id": "person:Q344661",
+        "label": "Alcide d'Orbigny",
+        "aliases": []
+      },
+      {
+        "id": "person:Q578479",
+        "label": "Aleixo Garcia",
+        "aliases": []
+      },
+      {
+        "id": "person:Q32765",
+        "label": "Aleksei Chirikov",
+        "aliases": []
+      },
+      {
+        "id": "person:Q4718877",
+        "label": "Alexander Forbes",
+        "aliases": []
+      },
+      {
+        "id": "person:Q586595",
+        "label": "Antoine de la Mothe Cadillac",
+        "aliases": []
+      },
+      {
+        "id": "person:Q27940724",
+        "label": "António Lopes Mendes",
+        "aliases": []
+      },
+      {
+        "id": "person:Q611334",
+        "label": "António Raposo Tavares",
+        "aliases": []
+      },
+      {
+        "id": "person:Q864038",
+        "label": "Binot Paulmier de Gonneville",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2566879",
+        "label": "Caramuru",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2517920",
+        "label": "Charles Albanel",
+        "aliases": []
+      },
+      {
+        "id": "person:Q26681",
+        "label": "Charles Marie de La Condamine",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3002931",
+        "label": "Cristóvão Jacques",
+        "aliases": []
+      },
+      {
+        "id": "person:Q763043",
+        "label": "David Thompson (explorer)",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1282520",
+        "label": "Ed Stafford",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3045368",
+        "label": "Ejnar Mikkelsen",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1356381",
+        "label": "Ernest Henry Wilson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q45185",
+        "label": "Eusebio Kino",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3443980",
+        "label": "Ferdinand Konščak",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3622310",
+        "label": "Francisco Garcés",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1364169",
+        "label": "Franz Engel",
+        "aliases": []
+      },
+      {
+        "id": "person:Q5493443",
+        "label": "François Xavier Aubry",
+        "aliases": []
+      },
+      {
+        "id": "person:Q458036",
+        "label": "Frederick Russell Burnham",
+        "aliases": []
+      },
+      {
+        "id": "person:Q5499033",
+        "label": "Frederick Whymper",
+        "aliases": []
+      },
+      {
+        "id": "person:Q282922",
+        "label": "George Back",
+        "aliases": []
+      },
+      {
+        "id": "person:Q589005",
+        "label": "Gino Watkins",
+        "aliases": []
+      },
+      {
+        "id": "person:Q715344",
+        "label": "Gonçalo Coelho",
+        "aliases": []
+      },
+      {
+        "id": "person:Q62656",
+        "label": "Grigori Ivanovitch Langsdorff",
+        "aliases": []
+      },
+      {
+        "id": "person:Q61580",
+        "label": "Hans Staden",
+        "aliases": []
+      },
+      {
+        "id": "person:Q670843",
+        "label": "Harriet Chalmers Adams",
+        "aliases": []
+      },
+      {
+        "id": "person:Q244764",
+        "label": "Hasekura Tsunenaga",
+        "aliases": []
+      },
+      {
+        "id": "person:Q119687",
+        "label": "Helge Ingstad",
+        "aliases": []
+      },
+      {
+        "id": "person:Q370308",
+        "label": "Henry Walter Bates",
+        "aliases": []
+      },
+      {
+        "id": "person:Q946774",
+        "label": "Henryk Arctowski",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3148191",
+        "label": "Ignacije Szentmartony",
+        "aliases": []
+      },
+      {
+        "id": "person:Q6143210",
+        "label": "James Simpson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q735121",
+        "label": "Jean Alfonse",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1685552",
+        "label": "Jean Godin des Odonais",
+        "aliases": []
+      },
+      {
+        "id": "person:Q956537",
+        "label": "Jean-Frédéric Waldeck",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3655979",
+        "label": "Johan Peter Koch",
+        "aliases": []
+      },
+      {
+        "id": "person:Q213570",
+        "label": "Johann Reinhold Forster",
+        "aliases": []
+      },
+      {
+        "id": "person:Q169011",
+        "label": "John C. Frémont",
+        "aliases": [
+          "john charles frémont"
+        ]
+      },
+      {
+        "id": "person:Q18527167",
+        "label": "John Knight",
+        "aliases": []
+      },
+      {
+        "id": "person:Q56635",
+        "label": "John Lloyd Stephens",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3182237",
+        "label": "John Oxenham",
+        "aliases": []
+      },
+      {
+        "id": "person:Q546572",
+        "label": "John Rae",
+        "aliases": []
+      },
+      {
+        "id": "person:Q348325",
+        "label": "John Wesley Powell",
+        "aliases": []
+      },
+      {
+        "id": "person:Q715984",
+        "label": "Joseph Nicollet",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3115062",
+        "label": "João Álvares Fagundes",
+        "aliases": []
+      },
+      {
+        "id": "person:Q724303",
+        "label": "Juan Galindo",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1710415",
+        "label": "Jørgen Brønlund",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1731573",
+        "label": "Karl Helbig",
+        "aliases": []
+      },
+      {
+        "id": "person:Q25999449",
+        "label": "Laura Bingham",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2348503",
+        "label": "Lionel Wafer",
+        "aliases": []
+      },
+      {
+        "id": "person:Q635242",
+        "label": "Louis Hennepin",
+        "aliases": []
+      },
+      {
+        "id": "person:Q489931",
+        "label": "Ludvig Mylius-Erichsen",
+        "aliases": []
+      },
+      {
+        "id": "person:Q704141",
+        "label": "Martim Afonso de Sousa",
+        "aliases": []
+      },
+      {
+        "id": "person:Q25183145",
+        "label": "Martin Sauer (explorer)",
+        "aliases": []
+      },
+      {
+        "id": "person:Q748766",
+        "label": "Miguel Corte-Real",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2466898",
+        "label": "Mikhail Levashev",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2005636",
+        "label": "Mikhail Tebenkov",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3296057",
+        "label": "Mirko and Stjepan Seljan",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1702303",
+        "label": "Nicolau Coelho",
+        "aliases": []
+      },
+      {
+        "id": "person:Q4569718",
+        "label": "Niels Peter Høeg Hagen",
+        "aliases": []
+      },
+      {
+        "id": "person:Q708284",
+        "label": "Paweł Edmund Strzelecki",
+        "aliases": []
+      },
+      {
+        "id": "person:Q940706",
+        "label": "Pedro Teixeira",
+        "aliases": []
+      },
+      {
+        "id": "person:Q370705",
+        "label": "Percy Harrison Fawcett",
+        "aliases": [
+          "percy fawcett"
+        ]
+      },
+      {
+        "id": "person:Q3026864",
+        "label": "Pero de Barcelos",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1361936",
+        "label": "Pero Vaz de Caminha",
+        "aliases": []
+      },
+      {
+        "id": "person:Q7173974",
+        "label": "Peter Fidler",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1534846",
+        "label": "Pierre Dugua, Sieur de Mons",
+        "aliases": []
+      },
+      {
+        "id": "person:Q981962",
+        "label": "Pierre-Jean De Smet",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2636414",
+        "label": "Pyotr Krenitsyn",
+        "aliases": []
+      },
+      {
+        "id": "person:Q737964",
+        "label": "Robert Kennicott",
+        "aliases": []
+      },
+      {
+        "id": "person:Q715285",
+        "label": "Samuel Hearne",
+        "aliases": []
+      },
+      {
+        "id": "person:Q7528299",
+        "label": "Sir Martin Lindsay, 1st Baronet",
+        "aliases": []
+      },
+      {
+        "id": "person:Q7588208",
+        "label": "St. George Littledale",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3482793",
+        "label": "Tanaka Shōsuke",
+        "aliases": []
+      },
+      {
+        "id": "person:Q67064",
+        "label": "Teoberto Maler",
+        "aliases": []
+      },
+      {
+        "id": "person:Q439123",
+        "label": "Thomas Cavendish",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2029038",
+        "label": "Thomas Coulter",
+        "aliases": []
+      },
+      {
+        "id": "person:Q709776",
+        "label": "Thomas Gann",
+        "aliases": []
+      },
+      {
+        "id": "person:Q777148",
+        "label": "William Healey Dall",
+        "aliases": []
+      },
+      {
+        "id": "person:Q8014559",
+        "label": "William Lewis Herndon",
+        "aliases": []
+      },
+      {
+        "id": "person:Q8055353",
+        "label": "York (person)",
+        "aliases": []
+      },
+      {
+        "id": "person:Q169549",
+        "label": "Zebulon Pike",
+        "aliases": [
+          "zebulon montgomery pike"
+        ]
+      },
+      {
+        "id": "person:Q160627",
+        "label": "Alfred Russel Wallace",
+        "aliases": [
+          "Wallace",
+          "Wallace, Alfred Russel",
+          "Alfred Wallace",
+          "A. R. Wallace",
+          "Alfred R. Wallace"
+        ]
+      },
+      {
+        "id": "person:Q76323",
+        "label": "Alfred Wegener",
+        "aliases": []
+      },
+      {
+        "id": "person:Q130377",
+        "label": "Bartolomeu Dias (person)",
+        "aliases": [
+          "Barthélemy Diaz",
+          "Bartholomew Diaz de Novaes",
+          "Bartolomé Díaz",
+          "Bartolomeu Dias de Novaes"
+        ]
+      },
+      {
+        "id": "person:Q72292",
+        "label": "Fridtjof Nansen",
+        "aliases": [
+          "Fridtjof Wedel-Jarlsberg Nansen"
+        ]
+      },
+      {
+        "id": "person:Q58062",
+        "label": "Georg Forster",
+        "aliases": [
+          "G.Forst.",
+          "Johann Georg Adam Forster",
+          "Johann George Adam Forster"
+        ]
+      },
+      {
+        "id": "person:Q237220",
+        "label": "Hiram Bingham III",
+        "aliases": [
+          "Hiram Bingham"
+        ]
+      },
+      {
+        "id": "person:Q288210",
+        "label": "Isabella Bird",
+        "aliases": []
+      },
+      {
+        "id": "person:Q153408",
+        "label": "Joseph Banks",
+        "aliases": [
+          "Banks",
+          "Sir Joseph Banks",
+          "Sir Joseph Banks, 1st Baronet",
+          "J. Banks",
+          "Joseph, Sir Banks",
+          "Rt. Hon. Sir Joseph Banks, 1st and last Bt.",
+          "Sir Joseph Banks, 1st and last Bt."
+        ]
+      },
+      {
+        "id": "person:Q62530",
+        "label": "Maria Sibylla Merian",
+        "aliases": [
+          "Maria Sybilla Merian",
+          "Anna Maria Sibilla Merian",
+          "Anna Maria Sibylla Merian",
+          "Die Jungfer Merianin",
+          "Graff Merian",
+          "M. S. Gräffin",
+          "M.S. Marian",
+          "Madame Merian"
+        ]
+      },
+      {
+        "id": "person:Q976683",
+        "label": "Matthew Henson",
+        "aliases": []
+      },
+      {
+        "id": "person:roald-amundsen",
+        "label": "Roald Amundsen",
+        "aliases": [
+          "Amundsen",
+          "R. Amundsen"
+        ]
+      },
+      {
+        "id": "person:Q186585",
+        "label": "Robert Peary",
+        "aliases": [
+          "Robert E. Peary",
+          "Robert Edwin Peary"
+        ]
+      },
+      {
+        "id": "person:Q238960",
+        "label": "Sacagawea (person)",
+        "aliases": [
+          "sacagewea"
+        ]
+      },
+      {
+        "id": "person:Q55807",
+        "label": "William Baffin",
+        "aliases": [
+          "will baffin"
+        ]
+      },
+      {
+        "id": "person:Q221125",
+        "label": "William Dampier",
+        "aliases": [
+          "Dampier",
+          "captain dampier",
+          "will dampier"
+        ]
+      },
+      {
+        "id": "person:Q125057",
+        "label": "Richard Francis Burton",
+        "aliases": [
+          "R. F. Burton",
+          "Sir Richard Francis Burton",
+          "Richard F. Burton",
+          "Sir Richard Burton",
+          "Captain Sir Richard Francis Burton"
+        ]
+      },
+      {
+        "id": "person:Q294478",
+        "label": "Jean-François de Galaup, comte de Lapérouse",
+        "aliases": [
+          "Jean-François de Galaup, comte de La Pérouse",
+          "La Pérouse",
+          "Jean François de Galaup de La Pérouse",
+          "Jean-François de Galaup",
+          "Lapérouse"
+        ]
+      },
+      {
+        "id": "person:louis-ix",
+        "label": "Louis IX",
+        "aliases": [
+          "Saint Louis",
+          "St. Louis",
+          "Louis IX of France",
+          "san luis de francia",
+          "louis the ninth",
+          "king louis ix",
+          "saint louis ix",
+          "st louis ix",
+          "louis the saint",
+          "saint louis the ninth",
+          "Louis IX the Saint",
+          "Saint Louis IX of France",
+          "Solomon of France"
+        ]
+      },
+      {
+        "id": "person:Q295086",
+        "label": "Guntram",
+        "aliases": []
+      },
+      {
+        "id": "person:Q337189",
+        "label": "Arnulf of Metz",
+        "aliases": [
+          "arnoul de metz",
+          "arnulf von metz",
+          "saint arnoul",
+          "saint arnulf",
+          "saint arnulf of metz"
+        ]
+      },
+      {
+        "id": "person:Q714931",
+        "label": "William of Gellone",
+        "aliases": [
+          "guilhem de gellone",
+          "guillaume de gellone",
+          "guillaume d’orange",
+          "saint guilhem",
+          "saint william of gellone",
+          "william of aquitaine"
+        ]
+      },
+      {
+        "id": "person:xh-niall",
+        "label": "Niall of the Nine Hostages",
+        "aliases": [
+          "Niall Noígíallach",
+          "Niall Noigiallach",
+          "Niall of Nine Hostages",
+          "niall"
+        ]
+      },
+      {
+        "id": "person:xh-giocangga",
+        "label": "Giocangga",
+        "aliases": [
+          "Jueqang'an",
+          "Juechang'an"
+        ]
+      },
+      {
+        "id": "person:Q276938",
+        "label": "Ismail Ibn Sharif",
+        "aliases": [
+          "Heblhejr",
+          "Mawlay Ismaʿil",
+          "Moulay Ismail ibn Sharif"
+        ]
+      },
+      {
+        "id": "person:cao-cao",
+        "label": "Cao Cao",
+        "aliases": [
+          "Ts'ao Ts'ao",
+          "Emperor Wu of Wei",
+          "Mengde",
+          "T'ai-tsu",
+          "Cho Cho",
+          "Cao Mengde",
+          "Meng-te",
+          "Tai-tsu",
+          "Taizu",
+          "Ts'ao Meng-te",
+          "Tsao Meng-te",
+          "Tsao Tsao",
+          "Wei T'ai-tsu",
+          "Wei Tai-tsu",
+          "Wei Taizu"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 41,
+      "start": "t_history",
+      "questions": [
+        {
+          "text": "Which woman led an army into battle?",
+          "short": "Led an army into battle",
+          "seconds": 25,
+          "accept": [
+            "person:joan-of-arc",
+            "person:boudica",
+            "person:zenobia",
+            "person:cleopatra",
+            "person:Q464777",
+            "person:Q232128",
+            "person:xh-aethelflaed",
+            "person:Q464162",
+            "person:xh-black-agnes",
+            "person:xh-jeanne-de-clisson",
+            "person:xh-joanna-of-flanders",
+            "person:Q228642",
+            "person:Q231145",
+            "person:isabella-i-of-castile",
+            "person:xh-tomoe-gozen",
+            "person:rani-lakshmibai",
+            "person:xh-fu-hao",
+            "person:Q25418142",
+            "person:Q269989",
+            "person:queen-nzinga",
+            "person:Q2843390",
+            "person:xh-grace-omalley",
+            "person:Q266715",
+            "person:xh-khutulun",
+            "person:harriet-tubman",
+            "person:Q193198",
+            "person:xh-mavia",
+            "person:xh-khawla-bint-al-azwar",
+            "person:xh-nakano-takeko",
+            "person:Q761348",
+            "person:xh-maria-bochkareva",
+            "person:Q294136",
+            "person:xh-rani-durgavati",
+            "person:Q15408153",
+            "person:xh-chand-bibi",
+            "person:xh-lagertha",
+            "person:xh-mandukhai",
+            "person:Q244007",
+            "person:eleanor-of-aquitaine",
+            "person:xh-trung-nhi",
+            "person:Q467803",
+            "person:xh-mai-bhago",
+            "person:Q465076",
+            "person:xh-kittur-chennamma",
+            "person:xh-hazrat-mahal",
+            "person:xh-rudrama-devi",
+            "person:xh-abbakka",
+            "person:xh-qin-liangyu",
+            "person:xh-hangaku-gozen",
+            "person:xh-caterina-sforza",
+            "person:xh-sikelgaita",
+            "person:Q150872",
+            "person:Q175784",
+            "person:Q2893871",
+            "person:Q1063923",
+            "person:Q16543530",
+            "person:Q235588",
+            "person:Q284295",
+            "person:Q450826",
+            "person:Q3764678",
+            "person:Q6470671",
+            "person:Q237429",
+            "person:Q3380988",
+            "person:Q269970",
+            "person:Q445782",
+            "person:Q274041",
+            "person:Q1986188",
+            "person:Q96065506",
+            "person:Q19588379",
+            "person:Q711427",
+            "person:Q135111738",
+            "person:Q3273091",
+            "person:Q3595159",
+            "person:Q1207428",
+            "person:Q128701",
+            "person:Q716796",
+            "person:Q102870",
+            "person:Q223134",
+            "person:Q181878",
+            "person:elizabeth-i",
+            "person:Q162819",
+            "person:xr-laskarina-bouboulina",
+            "person:hatshepsut"
+          ],
+          "obvious": [
+            "person:joan-of-arc"
+          ],
+          "top": [
+            "Joan of Arc",
+            "Boudica",
+            "Zenobia",
+            "Cleopatra",
+            "Tomyris",
+            "Artemisia I of Caria",
+            "Æthelflæd",
+            "Matilda of Tuscany"
+          ],
+          "obviousName": "Joan of Arc",
+          "says": {
+            "person:catherine-the-great": "Her generals led her armies.",
+            "person:queen-victoria": "Her generals led her armies.",
+            "person:marie-antoinette": "She never led an army.",
+            "person:queen-elizabeth-ii": "She served as a mechanic in the war, but never led an army.",
+            "person:xh-molly-pitcher": "She fought at Monmouth, but didn't lead the army.",
+            "person:xh-deborah-sampson": "She fought as a soldier, but didn't lead the army."
+          },
+          "hint": "Her name sounds like Noah's boat."
+        },
+        {
+          "text": "Name an explorer who sailed for Spain.",
+          "short": "Sailed for Spain",
+          "seconds": 25,
+          "accept": [
+            "person:christopher-columbus",
+            "person:ferdinand-magellan",
+            "person:Q201510",
+            "person:amerigo-vespucci",
+            "person:vasco-nunez-de-balboa",
+            "person:juan-ponce-de-leon",
+            "person:hernan-cortes",
+            "person:francisco-pizarro",
+            "person:Q60040",
+            "person:xh-coronado",
+            "person:Q250763",
+            "person:xh-cabrillo",
+            "person:xh-vizcaino",
+            "person:xh-juan-de-la-cosa",
+            "person:xh-vicente-pinzon",
+            "person:xh-martin-pinzon",
+            "person:xh-alonso-de-ojeda",
+            "person:xh-juan-diaz-de-solis",
+            "person:Q207901",
+            "person:xh-narvaez",
+            "person:xh-menendez-de-aviles",
+            "person:Q313273",
+            "person:xh-queiros",
+            "person:xh-vaez-de-torres",
+            "person:xh-urdaneta",
+            "person:Q318500",
+            "person:xh-malaspina",
+            "person:Q203534",
+            "person:Q207668",
+            "person:xh-onate",
+            "person:xh-estevanico",
+            "person:xh-sebastian-cabot",
+            "person:xh-bastidas",
+            "person:Q210900",
+            "person:xh-loaisa",
+            "person:xh-juan-pardo",
+            "person:xh-sarmiento",
+            "person:xh-juan-de-fuca",
+            "person:xh-velazquez-cuellar",
+            "person:xh-portola",
+            "person:xh-ayllon",
+            "person:xh-estevao-gomes",
+            "person:Q545300",
+            "person:Q465056",
+            "person:Q8196283",
+            "person:Q703619",
+            "person:Q2837904",
+            "person:Q4760287",
+            "person:Q3622253",
+            "person:Q186138",
+            "person:Q3655529",
+            "person:Q2340694",
+            "person:Q2573722",
+            "person:Q966165",
+            "person:Q911242",
+            "person:Q8470940",
+            "person:Q1626617",
+            "person:Q423811",
+            "person:Q1406718",
+            "person:Q2317782",
+            "person:Q1628203",
+            "person:Q1442294",
+            "person:Q715754",
+            "person:Q928747",
+            "person:Q25423844",
+            "person:Q1632292",
+            "person:Q685297",
+            "person:Q3134272",
+            "person:Q3391623",
+            "person:Q291893",
+            "person:Q1118931",
+            "person:Q628475",
+            "person:Q1635390",
+            "person:Q1059097",
+            "person:Q2551899",
+            "person:Q6301217",
+            "person:Q441411",
+            "person:Q26722",
+            "person:Q960988",
+            "person:Q599852",
+            "person:Q1710479",
+            "person:Q977096",
+            "person:Q1710458",
+            "person:Q356808",
+            "person:Q548355",
+            "person:Q1376778",
+            "person:Q29232",
+            "person:Q978906",
+            "person:Q645620",
+            "person:Q434564",
+            "person:Q6070602",
+            "person:Q1392909",
+            "person:Q348340",
+            "person:Q332070",
+            "person:Q1376755",
+            "person:Q6172980",
+            "person:Q448541",
+            "person:Q310922",
+            "person:Q185974",
+            "person:Q449551"
+          ],
+          "obvious": [
+            "person:christopher-columbus"
+          ],
+          "top": [
+            "Christopher Columbus",
+            "Ferdinand Magellan",
+            "Juan Sebastián Elcano",
+            "Amerigo Vespucci",
+            "Vasco Núñez de Balboa",
+            "Juan Ponce de León",
+            "Hernán Cortés",
+            "Francisco Pizarro"
+          ],
+          "obviousName": "Christopher Columbus",
+          "says": {
+            "person:vasco-da-gama": "He sailed for Portugal.",
+            "person:pedro-alvares-cabral": "He sailed for Portugal.",
+            "person:bartolomeu-dias": "He sailed for Portugal.",
+            "person:henry-the-navigator": "A Portuguese prince.",
+            "person:john-cabot": "He sailed for England.",
+            "person:francis-drake": "He sailed for England, against Spain.",
+            "person:henry-hudson": "He sailed for England and the Dutch.",
+            "person:jacques-cartier": "He sailed for France.",
+            "person:Q68529": "He sailed for France.",
+            "person:Q147676": "He sailed for France.",
+            "person:marco-polo": "He went by land, to China.",
+            "person:leif-erikson": "A Viking, centuries before.",
+            "person:isabella-i-of-castile": "She paid for the voyages, but didn't sail."
+          },
+          "hint": "He crossed the Atlantic in 1492."
+        },
+        {
+          "text": "Pick a real Viking.",
+          "short": "A real Viking",
+          "seconds": 25,
+          "accept": [
+            "person:Q314492",
+            "person:leif-erikson",
+            "person:erik-the-red",
+            "person:xh-ivar-the-boneless",
+            "person:xh-bjorn-ironside",
+            "person:xh-lagertha",
+            "person:Q273773",
+            "person:xh-floki",
+            "person:xh-ubba",
+            "person:xh-halfdan-ragnarsson",
+            "person:xh-sigurd-snake",
+            "person:xh-guthrum",
+            "person:harald-hardrada",
+            "person:Q201041",
+            "person:Q181896",
+            "person:cnut-the-great",
+            "person:Q213801",
+            "person:Q213791",
+            "person:Q206123",
+            "person:xh-thorfinn-karlsefni",
+            "person:xh-bjarni-herjolfsson",
+            "person:xh-freydis",
+            "person:xh-thorvald-eiriksson",
+            "person:xh-egil",
+            "person:xh-hastein",
+            "person:xh-thorkell-the-tall",
+            "person:Q209138",
+            "person:Q208331",
+            "person:xh-gudrid",
+            "person:xh-gorm",
+            "person:xh-aud",
+            "person:xh-kjotvi",
+            "person:xh-gardar",
+            "person:xh-naddodd",
+            "person:xh-gunnar",
+            "person:xh-einar",
+            "person:xh-sigurd-stout",
+            "person:xh-magnus-barefoot",
+            "person:Q2437780",
+            "person:Q259114",
+            "person:Q2446633",
+            "person:Q2871732",
+            "person:Q922769",
+            "person:Q2905250",
+            "person:Q3049451",
+            "person:Q29017",
+            "person:Q1410638",
+            "person:Q737030",
+            "person:Q10981599",
+            "person:Q461614",
+            "person:Q922057",
+            "person:Q2718796",
+            "person:Q3111482",
+            "person:Q352985",
+            "person:Q1809664",
+            "person:Q31704",
+            "person:Q182680",
+            "person:Q10856742",
+            "person:Q345762",
+            "person:Q2787996",
+            "person:Q504932",
+            "person:Q1058153",
+            "person:Q610698",
+            "person:Q934558",
+            "person:Q11162089",
+            "person:Q3417502",
+            "person:Q2416063",
+            "person:Q1367604",
+            "person:Q719517",
+            "person:Q2535985",
+            "person:Q1772419",
+            "person:Q3106272",
+            "person:Q31709",
+            "person:Q582257",
+            "person:Q246812",
+            "person:Q719528",
+            "person:Q500833",
+            "person:Q3156264",
+            "person:Q190091",
+            "person:Q6131983",
+            "person:Q193198",
+            "person:Q1058572"
+          ],
+          "obvious": [
+            "person:Q314492",
+            "person:leif-erikson"
+          ],
+          "top": [
+            "Ragnar Lodbrok",
+            "Leif Erikson",
+            "Erik the Red",
+            "Ivar the Boneless",
+            "Björn Ironside",
+            "Lagertha",
+            "Rollo",
+            "Hrafna-Flóki Vilgerðarson"
+          ],
+          "obviousName": "Ragnar Lodbrok",
+          "hint": "Think of the TV show Vikings."
+        },
+        {
+          "text": "Who united the Mongol tribes?",
+          "short": "United the Mongol tribes",
+          "seconds": 25,
+          "accept": [
+            "person:genghis-khan",
+            "person:xh-khabul-khan",
+            "person:xh-khaidu",
+            "person:xh-dayan-khan",
+            "person:xh-mandukhai",
+            "person:xh-esen-taishi"
+          ],
+          "obvious": [
+            "person:genghis-khan"
+          ],
+          "top": [
+            "Genghis Khan",
+            "Khabul Khan",
+            "Khaidu Khan",
+            "Dayan Khan",
+            "Mandukhai",
+            "Esen Taishi"
+          ],
+          "obviousName": "Genghis Khan",
+          "says": {
+            "person:kublai-khan": "He ruled an empire already united.",
+            "person:Q7519": "He ruled an empire already united.",
+            "person:Q175138": "He ruled an empire already united.",
+            "person:attila": "A Hun, centuries before the Mongols.",
+            "person:timur": "He was a Turkic conqueror, not the Mongols' uniter.",
+            "person:xh-yesugei": "He led one clan, not all the tribes.",
+            "person:xh-jamukha": "He tried, and lost."
+          }
+        },
+        {
+          "text": "Think of an explorer who reached the Americas.",
+          "short": "Reached the Americas",
+          "seconds": 25,
+          "accept": [
+            "person:christopher-columbus",
+            "person:amerigo-vespucci",
+            "person:ferdinand-magellan",
+            "person:leif-erikson",
+            "person:erik-the-red",
+            "person:xh-thorfinn-karlsefni",
+            "person:xh-bjarni-herjolfsson",
+            "person:xh-freydis",
+            "person:xh-thorvald-eiriksson",
+            "person:john-cabot",
+            "person:xh-sebastian-cabot",
+            "person:pedro-alvares-cabral",
+            "person:vasco-nunez-de-balboa",
+            "person:juan-ponce-de-leon",
+            "person:hernan-cortes",
+            "person:francisco-pizarro",
+            "person:Q60040",
+            "person:xh-coronado",
+            "person:Q250763",
+            "person:xh-cabrillo",
+            "person:xh-vizcaino",
+            "person:xh-juan-de-la-cosa",
+            "person:xh-vicente-pinzon",
+            "person:xh-martin-pinzon",
+            "person:xh-alonso-de-ojeda",
+            "person:xh-juan-diaz-de-solis",
+            "person:Q207901",
+            "person:xh-narvaez",
+            "person:xh-menendez-de-aviles",
+            "person:Q201510",
+            "person:Q203534",
+            "person:Q207668",
+            "person:xh-onate",
+            "person:xh-estevanico",
+            "person:xh-malaspina",
+            "person:jacques-cartier",
+            "person:Q68529",
+            "person:Q147676",
+            "person:henry-hudson",
+            "person:francis-drake",
+            "person:walter-raleigh",
+            "person:xh-frobisher",
+            "person:xh-humphrey-gilbert",
+            "person:xh-john-davis-explorer",
+            "person:Q228024",
+            "person:xh-marquette",
+            "person:xh-jolliet",
+            "person:Q298156",
+            "person:Q127641",
+            "person:james-cook",
+            "person:Q205485",
+            "person:alexander-von-humboldt",
+            "person:charles-darwin",
+            "person:xh-gudrid",
+            "person:xh-corte-real",
+            "person:Q319657",
+            "person:Q200564",
+            "person:xh-estevao-gomes",
+            "person:xh-brule",
+            "person:xh-robert-gray",
+            "person:Q545300",
+            "person:Q465056",
+            "person:Q8196283",
+            "person:Q703619",
+            "person:Q2837904",
+            "person:Q4760287",
+            "person:Q3622253",
+            "person:Q186138",
+            "person:Q3655529",
+            "person:Q2340694",
+            "person:Q2573722",
+            "person:Q966165",
+            "person:Q911242",
+            "person:Q8470940",
+            "person:Q1626617",
+            "person:Q423811",
+            "person:Q1406718",
+            "person:Q2317782",
+            "person:Q1628203",
+            "person:Q1442294",
+            "person:Q715754",
+            "person:Q928747",
+            "person:Q1632292",
+            "person:Q685297",
+            "person:Q3134272",
+            "person:Q3391623",
+            "person:Q1118931",
+            "person:Q628475",
+            "person:Q1635390",
+            "person:Q1059097",
+            "person:Q2551899",
+            "person:Q6301217",
+            "person:Q441411",
+            "person:Q26722",
+            "person:Q960988",
+            "person:Q599852",
+            "person:Q977096",
+            "person:Q1710458",
+            "person:Q356808",
+            "person:Q548355",
+            "person:Q1376778",
+            "person:Q29232",
+            "person:Q978906",
+            "person:Q645620",
+            "person:Q434564",
+            "person:Q6070602",
+            "person:Q1392909",
+            "person:Q348340",
+            "person:Q332070",
+            "person:Q1376755",
+            "person:Q6172980",
+            "person:Q448541",
+            "person:Q405702",
+            "person:Q4712253",
+            "person:Q344661",
+            "person:Q578479",
+            "person:Q32765",
+            "person:Q4718877",
+            "person:Q586595",
+            "person:Q27940724",
+            "person:Q611334",
+            "person:Q864038",
+            "person:Q2566879",
+            "person:Q2517920",
+            "person:Q26681",
+            "person:Q3002931",
+            "person:Q763043",
+            "person:Q1282520",
+            "person:Q3045368",
+            "person:Q1356381",
+            "person:Q45185",
+            "person:Q3443980",
+            "person:Q3622310",
+            "person:Q1364169",
+            "person:Q5493443",
+            "person:Q458036",
+            "person:Q5499033",
+            "person:Q282922",
+            "person:Q589005",
+            "person:Q715344",
+            "person:Q62656",
+            "person:Q61580",
+            "person:Q670843",
+            "person:Q244764",
+            "person:Q119687",
+            "person:Q370308",
+            "person:Q946774",
+            "person:Q3148191",
+            "person:Q6143210",
+            "person:Q735121",
+            "person:Q1685552",
+            "person:Q956537",
+            "person:Q3655979",
+            "person:Q213570",
+            "person:Q169011",
+            "person:Q18527167",
+            "person:Q56635",
+            "person:Q3182237",
+            "person:Q546572",
+            "person:Q348325",
+            "person:Q715984",
+            "person:Q3115062",
+            "person:Q724303",
+            "person:Q1710415",
+            "person:Q1731573",
+            "person:Q25999449",
+            "person:Q2348503",
+            "person:Q635242",
+            "person:Q489931",
+            "person:Q704141",
+            "person:Q25183145",
+            "person:Q748766",
+            "person:Q2466898",
+            "person:Q2005636",
+            "person:Q3296057",
+            "person:Q1702303",
+            "person:Q4569718",
+            "person:Q708284",
+            "person:Q940706",
+            "person:Q370705",
+            "person:Q3026864",
+            "person:Q1361936",
+            "person:Q7173974",
+            "person:Q1534846",
+            "person:Q981962",
+            "person:Q2636414",
+            "person:Q737964",
+            "person:Q715285",
+            "person:Q7528299",
+            "person:Q7588208",
+            "person:Q3482793",
+            "person:Q67064",
+            "person:Q439123",
+            "person:Q2029038",
+            "person:Q709776",
+            "person:Q777148",
+            "person:Q8014559",
+            "person:Q8055353",
+            "person:Q169549",
+            "person:Q160627",
+            "person:Q76323",
+            "person:xh-urdaneta",
+            "person:Q310922",
+            "person:Q130377",
+            "person:xh-velazquez-cuellar",
+            "person:Q72292",
+            "person:xh-loaisa",
+            "person:xh-portola",
+            "person:Q58062",
+            "person:Q237220",
+            "person:Q288210",
+            "person:Q153408",
+            "person:xh-juan-de-fuca",
+            "person:xh-juan-pardo",
+            "person:Q185974",
+            "person:xh-ayllon",
+            "person:Q62530",
+            "person:Q976683",
+            "person:Q318500",
+            "person:Q210900",
+            "person:xh-queiros",
+            "person:xh-sarmiento",
+            "person:roald-amundsen",
+            "person:Q186585",
+            "person:xh-bastidas",
+            "person:Q449551",
+            "person:Q238960",
+            "person:Q55807",
+            "person:Q221125",
+            "person:Q313273"
+          ],
+          "obvious": [
+            "person:christopher-columbus"
+          ],
+          "top": [
+            "Christopher Columbus",
+            "Amerigo Vespucci",
+            "Ferdinand Magellan",
+            "Leif Erikson",
+            "Erik the Red",
+            "Thorfinn Karlsefni",
+            "Bjarni Herjólfsson",
+            "Freydís Eiríksdóttir"
+          ],
+          "obviousName": "Christopher Columbus",
+          "says": {
+            "person:marco-polo": "He went east, to China.",
+            "person:ibn-battuta": "He travelled Africa and Asia.",
+            "person:vasco-da-gama": "He sailed around Africa to India.",
+            "person:zheng-he": "His fleets reached Africa. The Americas story is a myth.",
+            "person:meriwether-lewis": "Born in America already.",
+            "person:william-clark": "Born in America already.",
+            "person:sacagawea": "Born in America already.",
+            "person:pocahontas": "Born in America already."
+          }
+        },
+        {
+          "text": "Which saint commanded a French army?",
+          "short": "A saint at the head of a French army",
+          "seconds": 25,
+          "accept": [
+            "person:joan-of-arc",
+            "person:louis-ix",
+            "person:Q295086",
+            "person:Q337189",
+            "person:Q714931"
+          ],
+          "obvious": [
+            "person:joan-of-arc"
+          ],
+          "top": [
+            "Joan of Arc",
+            "Louis IX",
+            "Guntram"
+          ],
+          "obviousName": "Joan of Arc",
+          "says": {
+            "person:charlemagne": "Frankish, and never made a saint by Rome.",
+            "person:napoleon": "Never a saint.",
+            "person:charles-de-gaulle": "Never a saint.",
+            "person:Q48438": "He's England's saint.",
+            "person:Q133704": "A Roman soldier, never a commander."
+          }
+        },
+        {
+          "text": "Name a ruler whose DNA is thought to live on in millions of men.",
+          "short": "A ruler's DNA in millions of men",
+          "seconds": 25,
+          "accept": [
+            "person:genghis-khan",
+            "person:xh-niall",
+            "person:xh-giocangga"
+          ],
+          "obvious": [
+            "person:genghis-khan"
+          ],
+          "top": [
+            "Genghis Khan",
+            "Niall of the Nine Hostages",
+            "Giocangga"
+          ],
+          "obviousName": "Genghis Khan",
+          "says": {
+            "person:charlemagne": "Many descend from him, but no DNA line has been traced to him.",
+            "person:xh-somerled": "About half a million men. Not millions.",
+            "person:kublai-khan": "The studies trace that line to an ancestor of his.",
+            "person:Q311189": "The study traces that line to an ancestor of his."
+          }
+        }
+      ],
+      "route": [
+        "person:boudica",
+        "person:ferdinand-magellan",
+        "person:Q314492",
+        "person:xh-khabul-khan",
+        "person:christopher-columbus",
+        "person:joan-of-arc",
+        "person:genghis-khan"
+      ],
+      "routeNames": [
+        "Boudica",
+        "Ferdinand Magellan",
+        "Ragnar Lodbrok",
+        "Khabul Khan",
+        "Christopher Columbus",
+        "Joan of Arc",
+        "Genghis Khan"
+      ]
+    }
+  }
+}

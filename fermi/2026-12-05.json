@@ -1,0 +1,35 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 132,
+  "sourceDate": "2026-12-05",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q703",
+        "prompt": "When Usain Bolt ran the 100 meters (109 yards) in a world record 9.58 seconds in 2009, how many strides did he take?",
+        "unit": "strides",
+        "answer": 41,
+        "source": "Bioengineering journal, Bolt 9.58 analysis",
+        "qualifier": "Counting every time a foot hit the track."
+      },
+      {
+        "id": "q719",
+        "prompt": "As of December 2026, how many Pokémon species have a number in the official National Pokédex?",
+        "unit": "species",
+        "answer": 1025,
+        "source": "Pokémon.com official Pokédex",
+        "qualifier": "Each species counts once, so Mega Evolutions and regional forms add nothing."
+      },
+      {
+        "id": "q700",
+        "prompt": "Paris is nicknamed the City of Light. How many streetlights are there in the city of Paris?",
+        "unit": "streetlights",
+        "answer": 120000,
+        "source": "Ville de Paris, activity report 2024",
+        "qualifier": "Every public light fixture the city runs, from lamp posts to wall lamps."
+      }
+    ]
+  }
+}

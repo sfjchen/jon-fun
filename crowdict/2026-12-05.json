@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 52,
+  "sourceDate": "2026-12-05",
+  "sourceUrl": "https://crowdict.com/archive/52",
+  "payload": {
+    "prompts": [
+      {
+        "id": "japanese-dish",
+        "text": "Name a dish from Japanese cuisine",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Sushi",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Ramen",
+            "band": 3
+          },
+          {
+            "aid": 8,
+            "canonical": "Teriyaki",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Miso soup",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Sashimi",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Tempura",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Udon",
+            "band": 1
+          },
+          {
+            "aid": 26,
+            "canonical": "Mochi",
+            "band": 1
+          },
+          {
+            "aid": 33,
+            "canonical": "Edamame",
+            "band": 1
+          },
+          {
+            "aid": 35,
+            "canonical": "Tofu",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.758
+          ],
+          [
+            1,
+            0.165
+          ],
+          [
+            8,
+            0.01
+          ],
+          [
+            6,
+            0.009
+          ],
+          [
+            3,
+            0.007
+          ]
+        ],
+        "others": 0.051
+      },
+      {
+        "id": "human-virus",
+        "text": "Name a virus that infects humans",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "COVID-19",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Influenza",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Common Cold",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "HIV",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Ebola",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Chickenpox",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Herpes",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Measles",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Polio",
+            "band": 1
+          },
+          {
+            "aid": 15,
+            "canonical": "Smallpox",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.601
+          ],
+          [
+            0,
+            0.237
+          ],
+          [
+            3,
+            0.038
+          ],
+          [
+            2,
+            0.036
+          ],
+          [
+            4,
+            0.012
+          ]
+        ],
+        "others": 0.076
+      },
+      {
+        "id": "heavyweight-boxing-champion",
+        "text": "Name a boxer who has held a world heavyweight title",
+        "category": "sport",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 41,
+            "canonical": "Mike Tyson",
+            "band": 4
+          },
+          {
+            "aid": 22,
+            "canonical": "Muhammad Ali",
+            "band": 3
+          },
+          {
+            "aid": 74,
+            "canonical": "Tyson Fury",
+            "band": 3
+          },
+          {
+            "aid": 77,
+            "canonical": "Anthony Joshua",
+            "band": 2
+          },
+          {
+            "aid": 18,
+            "canonical": "Rocky Marciano",
+            "band": 2
+          },
+          {
+            "aid": 15,
+            "canonical": "Joe Louis",
+            "band": 1
+          },
+          {
+            "aid": 25,
+            "canonical": "Joe Frazier",
+            "band": 1
+          },
+          {
+            "aid": 26,
+            "canonical": "George Foreman",
+            "band": 1
+          },
+          {
+            "aid": 45,
+            "canonical": "Evander Holyfield",
+            "band": 1
+          },
+          {
+            "aid": 49,
+            "canonical": "Lennox Lewis",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            41,
+            0.464
+          ],
+          [
+            22,
+            0.408
+          ],
+          [
+            74,
+            0.022
+          ],
+          [
+            77,
+            0.018
+          ],
+          [
+            18,
+            0.017
+          ]
+        ],
+        "others": 0.071
+      },
+      {
+        "id": "studio-ghibli-film",
+        "text": "Name a feature film listed by Studio Ghibli",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Spirited Away",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "My Neighbor Totoro",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Howl’s Moving Castle",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Ponyo",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Castle in the Sky",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Princess Mononoke",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Kiki’s Delivery Service",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "The Boy and the Heron",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Grave of the Fireflies",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Nausicaä of the Valley of the Wind",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.441
+          ],
+          [
+            1,
+            0.209
+          ],
+          [
+            3,
+            0.116
+          ],
+          [
+            5,
+            0.044
+          ],
+          [
+            7,
+            0.032
+          ]
+        ],
+        "others": 0.158
+      },
+      {
+        "id": "planet-or-moon",
+        "text": "Name a moon in our solar system",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "The Moon",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Titan",
+            "band": 3
+          },
+          {
+            "aid": 50,
+            "canonical": "Pluto",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Io",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Europa",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Ganymede",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Callisto",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Phobos",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Triton",
+            "band": 1
+          },
+          {
+            "aid": 49,
+            "canonical": "Ceres",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.887
+          ],
+          [
+            1,
+            0.027
+          ],
+          [
+            50,
+            0.017
+          ],
+          [
+            3,
+            0.014
+          ],
+          [
+            2,
+            0.012
+          ]
+        ],
+        "others": 0.043
+      },
+      {
+        "id": "food-song",
+        "text": "Name a song with a food or drink in its title",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Watermelon Sugar",
+            "band": 4
+          },
+          {
+            "aid": 5,
+            "canonical": "Espresso",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Cake by the Ocean",
+            "band": 3
+          },
+          {
+            "aid": 30,
+            "canonical": "Soda Pop",
+            "band": 2
+          },
+          {
+            "aid": 32,
+            "canonical": "Water",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Milkshake",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Sugar",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Butter",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "Tequila",
+            "band": 1
+          },
+          {
+            "aid": 25,
+            "canonical": "Escape (The Piña Colada Song)",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.169
+          ],
+          [
+            5,
+            0.08
+          ],
+          [
+            4,
+            0.042
+          ],
+          [
+            30,
+            0.039
+          ],
+          [
+            32,
+            0.036
+          ]
+        ],
+        "others": 0.634
+      },
+      {
+        "id": "us-state-capital",
+        "text": "Name the capital city of a US state",
+        "category": "places",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Austin",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Sacramento",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Boston",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Denver",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Atlanta",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Nashville",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Phoenix",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Honolulu",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Salt Lake City",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Columbus",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.1
+          ],
+          [
+            0,
+            0.075
+          ],
+          [
+            2,
+            0.065
+          ],
+          [
+            5,
+            0.065
+          ],
+          [
+            3,
+            0.06
+          ]
+        ],
+        "others": 0.635
+      },
+      {
+        "id": "london-landmark",
+        "text": "Name a London landmark",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Big Ben",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "London Eye",
+            "band": 3
+          },
+          {
+            "aid": 21,
+            "canonical": "London Bridge",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Buckingham Palace",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Tower of London",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Tower Bridge",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Houses of Parliament",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Westminster Abbey",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "The Shard",
+            "band": 1
+          },
+          {
+            "aid": 147,
+            "canonical": "River Thames",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.788
+          ],
+          [
+            3,
+            0.049
+          ],
+          [
+            21,
+            0.048
+          ],
+          [
+            2,
+            0.037
+          ],
+          [
+            4,
+            0.02
+          ]
+        ],
+        "others": 0.058
+      },
+      {
+        "id": "banana-food",
+        "text": "Name a food or dessert made with bananas",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Banana split",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Banana bread",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Banana pudding",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Banana cream pie",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "Banana cake",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Banana smoothie",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Banoffee pie",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Bananas Foster",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Banana milkshake",
+            "band": 1
+          },
+          {
+            "aid": 18,
+            "canonical": "Banana ice cream",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.436
+          ],
+          [
+            0,
+            0.325
+          ],
+          [
+            2,
+            0.097
+          ],
+          [
+            5,
+            0.025
+          ],
+          [
+            9,
+            0.025
+          ]
+        ],
+        "others": 0.092
+      },
+      {
+        "id": "boy-band",
+        "text": "Name a boy band from anywhere in the world",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 2,
+            "canonical": "One Direction",
+            "band": 4
+          },
+          {
+            "aid": 4,
+            "canonical": "BTS",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Backstreet Boys",
+            "band": 3
+          },
+          {
+            "aid": 29,
+            "canonical": "The Beatles",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "NSYNC",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "New Kids on the Block",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "The Jackson 5",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Boyz II Men",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Big Time Rush",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Jonas Brothers",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            2,
+            0.448
+          ],
+          [
+            4,
+            0.22
+          ],
+          [
+            0,
+            0.118
+          ],
+          [
+            29,
+            0.085
+          ],
+          [
+            1,
+            0.049
+          ]
+        ],
+        "others": 0.08
+      }
+    ],
+    "boardVersion": "953b38eedd4d"
+  }
+}

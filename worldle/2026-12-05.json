@@ -1,0 +1,331 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-05",
+  "sourceDate": "2026-12-05",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-05.json",
+  "payload": {
+    "countryCode": "IQ",
+    "landmarkData": {
+      "landmarkCode": 478,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "IR",
+        "JO",
+        "KW",
+        "SA",
+        "SY",
+        "TR"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 320,
+            "name": "Baghdad",
+            "acceptedNames": [
+              "Baghdad",
+              "Bagdad",
+              "バグダッド",
+              "Bagdá",
+              "Bagdade"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-320"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Baghdad",
+        "toCountryCode": "SY",
+        "toCountryName": "Syria",
+        "toCapitalName": "Damascus",
+        "targetBearingDeg": 274,
+        "targetDistanceKm": 751
+      },
+      "flag": {
+        "choices": [
+          "IR",
+          "TR",
+          "SY",
+          "KW",
+          "SA",
+          "IQ",
+          "LB",
+          "JO"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "hasGoogleStreetView",
+            "mandatoryMilitary",
+            "nato",
+            "top20TourismRate"
+          ],
+          "answer": "hasGoogleStreetView"
+        },
+        "general": {
+          "question": "A famous Iraqi dish of butterflied carp grilled over open flames along the rivers is called _______.",
+          "choices": [
+            "Mansaf",
+            "Masgouf",
+            "Kabsa",
+            "Maqluba"
+          ],
+          "answer": "Masgouf"
+        },
+        "history": {
+          "question": "The political organization that brought Saddam Hussein to power in Iraq was the Arab Socialist _______ Party.",
+          "choices": [
+            "Nahda",
+            "Ba'ath",
+            "Unity",
+            "Baidar"
+          ],
+          "answer": "Ba'ath"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 478,
+        "imageCode": 1,
+        "name": "Ziggurat of Ur",
+        "imageChoices": [
+          {
+            "landmarkCode": 744,
+            "imageCode": 1,
+            "countryCode": "PW",
+            "name": "Jellyfish Lake"
+          },
+          {
+            "landmarkCode": 478,
+            "imageCode": 1,
+            "countryCode": "IQ",
+            "name": "Ziggurat of Ur"
+          },
+          {
+            "landmarkCode": 600,
+            "imageCode": 1,
+            "countryCode": "MG",
+            "name": "Tsingy Rouge"
+          },
+          {
+            "landmarkCode": 192,
+            "imageCode": 1,
+            "countryCode": "CA",
+            "name": "Château Frontenac"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 772,
+            "imageCode": 1,
+            "countryCode": "PT",
+            "name": "Belem Tower"
+          },
+          {
+            "landmarkCode": 27,
+            "imageCode": 1,
+            "countryCode": "AD",
+            "name": "Mirador Roc Del Quer | Canillo"
+          },
+          {
+            "landmarkCode": 653,
+            "imageCode": 1,
+            "countryCode": "MD",
+            "name": "Soroca Fort"
+          },
+          {
+            "landmarkCode": 958,
+            "imageCode": 1,
+            "countryCode": "TR",
+            "name": "Süleymaniye Mosque"
+          },
+          {
+            "landmarkCode": 478,
+            "imageCode": 1,
+            "countryCode": "IQ",
+            "name": "Ziggurat of Ur"
+          },
+          {
+            "landmarkCode": 1007,
+            "imageCode": 1,
+            "countryCode": "UZ",
+            "name": "Chorsu Bazaar"
+          },
+          {
+            "landmarkCode": 390,
+            "imageCode": 1,
+            "countryCode": "GI",
+            "name": "Europa Point Lighthouse"
+          },
+          {
+            "landmarkCode": 190,
+            "imageCode": 1,
+            "countryCode": "CA",
+            "name": "Niagara Falls"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "IN",
+          "IQ",
+          "CU",
+          "KR",
+          "AX",
+          "CZ",
+          "MX",
+          "SG"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "ara",
+            "name": "Arabic",
+            "phrase": "اسمي"
+          },
+          {
+            "code": "kur",
+            "name": "Kurdish",
+            "phrase": "Navim"
+          }
+        ],
+        "choices": [
+          {
+            "code": "lec",
+            "name": "Leco"
+          },
+          {
+            "code": "gux",
+            "name": "Gourmanché"
+          },
+          {
+            "code": "kaz",
+            "name": "Kazakh"
+          },
+          {
+            "code": "nde",
+            "name": "Ndebele"
+          },
+          {
+            "code": "kur",
+            "name": "Kurdish"
+          },
+          {
+            "code": "glg",
+            "name": "Galician"
+          },
+          {
+            "code": "ara",
+            "name": "Arabic"
+          },
+          {
+            "code": "men",
+            "name": "Mende"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 5258,
+        "bracket": "$2.5K - $7.5K",
+        "comparisonCountries": [
+          {
+            "code": "JO",
+            "name": "Jordan",
+            "gdpPerCapita": 5598
+          },
+          {
+            "code": "SY",
+            "name": "Syria",
+            "gdpPerCapita": 1057
+          },
+          {
+            "code": "TR",
+            "name": "Türkiye",
+            "gdpPerCapita": 21079
+          },
+          {
+            "code": "IQ",
+            "name": "Iraq",
+            "gdpPerCapita": 5258
+          }
+        ],
+        "highestCode": "TR"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 46118793,
+          "bracket": "35+ million",
+          "choices": [
+            "< 15 million",
+            "15 - 25 million",
+            "25 - 35 million",
+            "35+ million"
+          ]
+        },
+        "currency": {
+          "name": "Dinar",
+          "choices": [
+            "Dinar",
+            "Rupee",
+            "Rial",
+            "Manat"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 320,
+          "name": "Baghdad",
+          "population": 8126755
+        },
+        {
+          "index": 322,
+          "name": "Mosul",
+          "population": 1792000
+        },
+        {
+          "index": 321,
+          "name": "Basra",
+          "population": 1485000
+        },
+        {
+          "index": 323,
+          "name": "Kirkuk",
+          "population": 1249197
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "IQ",
+            "name": "Iraq",
+            "size": 438317
+          },
+          {
+            "code": "SY",
+            "name": "Syria",
+            "size": 185180
+          }
+        ],
+        "largestCode": "IQ"
+      }
+    }
+  }
+}

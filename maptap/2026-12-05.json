@@ -1,0 +1,159 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 897,
+  "sourceDate": "2026-12-05",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December5.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-05-estonia",
+        "title": "Estonia's Forest Trash",
+        "name": "Tallinn, Estonia",
+        "orangeText": "About half of Estonia is covered in forest.",
+        "showTriviaPicture": "./assets/December5/estonia1.jpeg",
+        "credit": "Wayne National Forest / CC BY 2.0",
+        "p2": "./assets/December5/estonia2.jpeg",
+        "c2": "Let's Do It World / CC BY 2.0",
+        "p3": "./assets/December5/estonia3.jpeg",
+        "c3": "Sillerkiil / CC BY-SA 4.0",
+        "p4": "./assets/December5/estonia4.jpeg",
+        "c4": ".waldec / CC BY 2.0",
+        "p5": "./assets/December5/estonia4.jpeg",
+        "c5": ".waldec / CC BY 2.0",
+        "lat": 59.437,
+        "lng": 24.7536,
+        "focusOnMe": 1,
+        "labelLat": 45,
+        "labelLng": 85,
+        "trivia": "Happy International Volunteer Day!(n)(n)In the early 2000s, Estonia's forests were filling up with trash. When a lot of trash piles up, people start treating an area like a landfill ... even if it is in the middle of a forest. (p)In August 2007, a member of parliament, Toomas Trapido, was pitching environmental ideas to a businessman, Rainer Nõlvak. On slide 2 of his pitch deck, he was showing a plan to clear the illegal dumps. It would take ~5 to 7 years. Rainer interrupted him ... \"Stop. We will do it, but we will do it in just one day.\"(p)Step 1: figure out where all the trash was accumulating. Ahti Heinla (one of the engineers who built Skype) wrote the mapping software. Over 7 months, 720 volunteers logged 10,656 dumps across the country. They built the map, and the cleanup plan. Step 2: they needed the people. They put out a call for volunteers.(p)On May 3, 2008, ~50,000 people answered the call. Nearly 4% of the entire population of Estonia. Volunteers walked through the forest, following Ahti's maps, and cleaned up thousands of dumps. They collected ~10,000 tons of trash. In 5 hours. (p)The government estimated that the usual way to do this would have taken at least a few years and cost €22.5 million. Estonia's forest cleanup? 1 day, total cost, €500,000. (p)Lithuania read about the plan and copied it. Its slogan: \"Don't be slower than an Estonian!\" Apparently, Estonians being slow is a running joke in Lithuania.",
+        "sources": [
+          "https://drumliber.ro/cum-a-fost-lets-do-it-2008-estonia/",
+          "https://estonianworld.com/life/crazy-estonian-idea-urges-people-clean-countries-one-day/",
+          "https://en.wikipedia.org/wiki/Let%27s_Do_It_2008"
+        ]
+      },
+      {
+        "id": "2026-12-05-cajun",
+        "title": "The Cajun Navy",
+        "name": "New Orleans, Louisiana, USA",
+        "orangeText": "About half the city sits below sea level.",
+        "showTriviaPicture": "./assets/December5/boats1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December5/boats2.jpeg",
+        "c2": "Zinn Education Project",
+        "p3": "./assets/December5/boats3.jpeg",
+        "c3": "NARA and DVIDS Public Domain Archives",
+        "p4": "./assets/December5/boats4.jpeg",
+        "c4": "The Advocate",
+        "p5": "./assets/December5/boat5.jpeg",
+        "c5": "LA Times",
+        "lat": 29.9511,
+        "lng": -90.0715,
+        "labelLat": 45,
+        "labelLng": -150,
+        "trivia": "In August 2005, Hurricane Katrina devastated Louisiana. The levees protecting New Orleans failed, and ~80% of the city flooded. Thousands of people were trapped in their homes. As the waters rose, some were forced to climb onto their rooftops to escape them. The Coast Guard, National Guard, and emergency crews were overwhelmed.(p)Louisiana has a lot of people who own boats ... fishing boats, duck-hunting boats. What do you do if you own a boat, and people are trapped on their roofs from flooding? Obviously, you stop what you are doing, and rescue them.(p)A state senator, Nick Gautreaux, went on local TV and radio and asked for boats to meet him at 4am. He expected maybe 25. ~400 boats showed up. No one was paid. One man bought a brand new boat and motor that day so he could go. They took their boats into the flooded streets, dodging submerged cars and power lines, and pulled people from rooftops, balconies, and second-story windows. (p)The volunteers became known as the Cajun Navy.(n)(n)Twelve years later, in August 2017, Hurricane Harvey dumped more than 50 inches (127 cm) of rain on Texas. The Cajun Navy returned. This time, they had smartphones and a walkie-talkie app called Zello. Stranded families posted their addresses, volunteers relayed locations, and boat crews navigated flooded neighborhoods to reach them.",
+        "sources": [
+          "https://www.cbsnews.com/news/remembering-the-cajun-navy-10-years-after-hurricane-katrina/",
+          "https://acadianhouse.com/posts/5651",
+          "https://en.wikipedia.org/wiki/Cajun_Navy"
+        ]
+      },
+      {
+        "id": "2026-12-05-irmela",
+        "title": "The Graffiti Grandma",
+        "name": "Stuttgart, Germany",
+        "orangeText": "Home of both Mercedes-Benz and Porsche.",
+        "showTriviaPicture": "./assets/December5/irmela1.jpeg",
+        "credit": "Facebook / DW Stories",
+        "p2": "./assets/December5/irmela2.jpeg",
+        "c2": "The Telegraph",
+        "p3": "./assets/December5/irmela3.jpeg",
+        "c3": "Picture Alliance",
+        "p4": "./assets/December5/irmela4.jpeg",
+        "c4": "GCN Magazine",
+        "p5": "./assets/December5/irmela5.jpeg",
+        "c5": "www.sueddeutsche.de",
+        "lat": 48.7758,
+        "lng": 9.1829,
+        "labelLat": 47,
+        "labelLng": -30,
+        "trivia": "Irmela Mensah-Schramm, born December 5, 1945, in Stuttgart, Germany. She became a special education teacher in Berlin. She spent most of her career helping children who needed extra support.(p)One morning in 1986, when she was 40, Irmela noticed a sticker at the bus stop outside her house demanding freedom for Rudolf Hess, Hitler's former deputy, who was serving a life sentence in a Berlin prison. She was in a hurry, and left it. When she came home that night, the sticker was still there. Nobody had touched it. She took out her keys and scraped it off.(p)The stickers were everywhere. She began carrying a scraper, nail polish remover, paint, and a camera everywhere she went. She would take a picture of the message, then remove it. Swastikas, racist slogans, neo-Nazi propaganda. She traveled all over Germany, at least four days a week, paying for it out of her pension. People began calling her the \"Graffiti Grandma\".(p)In 2019, a court in Eisenach convicted and fined her for spraying a heart over a Nazi slogan. She appealed, and the conviction was thrown out. By 2021, she had removed more than 90,000 stickers and painted over 10,000 pieces of graffiti, by her own count. Today, Irmela turns 81. She's still doing it.(n)(n)\"I can't stand the indifference.\"",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Irmela_Mensah-Schramm",
+          "https://www.dw.com/en/anti-nazi-graffiti-grandma-fined-after-painting-over-nazi-tag/a-50803853",
+          "https://www.test.de/Mutmacherin-Irmela-Mensah-Schramm-aktiv-gegen-Gleichgueltigkeit-5640432-0/",
+          "https://www.hass-vernichtet.de/"
+        ]
+      },
+      {
+        "id": "2026-12-05-khalsa",
+        "title": "Two Trucks and a Van",
+        "name": "Pristina, Kosovo",
+        "orangeText": "Kosovo uses the euro, but isn't in the EU.",
+        "showTriviaPicture": "./assets/December5/ravi3.jpeg",
+        "credit": "Englishseva / CC BY-SA 4.0",
+        "p2": "./assets/December5/ravi3.jpeg",
+        "c2": "Englishseva / CC BY-SA 4.0",
+        "p3": "./assets/December5/ravi2.jpeg",
+        "c3": "Jonuz Kola / CC BY-SA 4.0",
+        "p4": "./assets/December5/ravi2.jpeg",
+        "c4": "Jonuz Kola / CC BY-SA 4.0",
+        "lat": 42.6629,
+        "lng": 21.1655,
+        "labelLat": 25,
+        "labelLng": 27,
+        "trivia": "In 1699, the tenth Sikh Guru, Gobind Singh, established a community (the Khalsa) committed to defending the oppressed. The event is celebrated every year in mid-April, where Sikhs celebrate with parades, prayers, and free meals, open to everyone. The celebration is called Vaisakhi.(p)Ravi Singh was born September 16, 1969. When he was young, his family moved to Britain, and he grew up in the Sikh community. In 1999, Ravi was watching the war in Kosovo on TV. Hundreds of thousands of ethnic Albanians (mostly Muslim) were fleeing their homes in Pristina and across Kosovo. He saw footage of them desperate for bread.(p)At the same time, Sikhs were celebrating Vaisakhi, with huge amounts of free food. The only problem was none of it was reaching the refugees, who needed it the most. Ravi read in the newspaper about a small group organizing an aid convoy to Albania. He called them and asked to join. Within 2 weeks, they had enough supplies to fill two trucks and a van, and they started the drive from Britain to Albania.(p)That convoy became Khalsa Aid, dedicated to providing humanitarian assistance wherever it is needed. They helped survivors of the 2004 Indian Ocean tsunami, earthquake victims in Haiti and Nepal, refugees fleeing Myanmar, and families displaced by war in Ukraine. Last year, on just a few million in donations, they reached over a million people in 15 countries.(n)(n)\"More helping, less judging.\"",
+        "sources": [
+          "https://www.khalsaaid.org/about-us",
+          "https://www.darpanmagazine.com/magazine/spotlight/ravi-singh-doing-seva-around-the-world/",
+          "https://www.maidenhead-advertiser.co.uk/news/religion/199289/khalsa-aid-cites-rising-intolerance-as-biggest-challenge-on-25th-anniversary.html",
+          "https://register-of-charities.charitycommission.gov.uk/en/charity-search?_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_objectiveId=A18228482&_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_priv_r_p_mvcRenderCommandName=%2Ffull-print&_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_priv_r_p_organisationNumber=5059051&p_p_cacheability=cacheLevelPage&p_p_id=uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet&p_p_lifecycle=2&p_p_mode=view&p_p_resource_id=%2Faccounts-resource&p_p_state=maximized"
+        ]
+      },
+      {
+        "id": "2026-12-05-kissinger",
+        "title": "Five Mosquitoes",
+        "name": "Camagüey, Cuba",
+        "orangeText": "Cuba's third-largest city.",
+        "showTriviaPicture": "./assets/December5/fever1.jpeg",
+        "credit": "Public Domain / Carlos Finley",
+        "p2": "./assets/December5/fever1.jpeg",
+        "c2": "Public Domain / Carlos Finley",
+        "p3": "./assets/December5/fever2.jpeg",
+        "c3": "Public Domain / Walter Reed",
+        "p4": "./assets/December5/fever3.jpeg",
+        "c4": "Smithsonian Institution Archives",
+        "p5": "./assets/December5/fever3.jpeg",
+        "c5": "Smithsonian Institution Archives",
+        "lat": 21.3786,
+        "lng": -77.9186,
+        "labelLat": 8,
+        "labelLng": -90,
+        "trivia": "Yellow fever is one of the deadliest diseases in human history. It devastated cities, and changed the outcome of wars. In 1793, yellow fever killed 10% of all of Philadelphia. In 1802, Napoleon sent an enormous army to suppress the Haitian Revolution. Yellow fever devastated his troops. France lost. (p)Nobody knew how it spread. Most doctors blamed filthy clothing and bedding. A Cuban doctor from Camagüey, Carlos Finlay, thought it was mosquitoes. Other doctors laughed at him. They called him \"the mosquito man\".(p)In 1900, a US Army team (led by Walter Reed) went to Cuba to research this. Which brings up a problem ... How do you prove if yellow fever is spread by mosquitoes? You let infected mosquitoes bite healthy people, and see what happens. Walter offered $100 in gold to anyone who would volunteer, and another $100 if they got sick.(p)John Kissinger, born July 25, 1877, in Ohio. He was 23 years old, and he stepped forward to volunteer. So did a civilian clerk named Moran. They had one condition ... they refused to take the money. (n)(n)Today, December 5, 1900, at 2pm, John lay down on a bed and let 5 infected mosquitoes bite him. Three days later, he had yellow fever. It was the first case ever produced under controlled conditions. Carlos had been right.(p)John survived. Reed wrote, \"In my opinion, this show of moral courage has never been surpassed in the history of the Army of the United States.\"(n)(n)Years later, back in Indiana, John collapsed walking home and lost the use of his legs for ~13 years. His wife, Ida, got a job washing and scrubbed post office floors to pay for the family, until Congress awarded him a pension in 1907.",
+        "sources": [
+          "https://www.montana.edu/historybug/documents/Cope%201996.pdf",
+          "https://archive.org/details/yellowfevercompi00owen",
+          "https://journals.indianapolis.iu.edu/index.php/ias/article/download/4493/4669/10672"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-05-estonia",
+      "2026-12-05-cajun",
+      "2026-12-05-irmela",
+      "2026-12-05-khalsa",
+      "2026-12-05-kissinger"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

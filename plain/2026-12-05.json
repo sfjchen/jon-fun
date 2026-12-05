@@ -1,0 +1,39 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 49,
+  "sourceDate": "2026-12-05",
+  "sourceUrl": "https://playplain.app/archive/49",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year was Starbucks founded?",
+        "reveal": "Round 1 · Guess the Year\nIn what year was Starbucks founded?\nThe answer\n1971\nThe first shop opened on 30 March 1971 in Seattle, selling coffee beans, not drinks."
+      },
+      {
+        "prompt": "How many feature films has Christopher Nolan directed, as of 2026?",
+        "reveal": "Round 2 · Books & Words\nHow many feature films has Christopher Nolan directed, as of 2026?\nThe answer\n13 films\nFrom Following (1998) to The Odyssey, which came out in July 2026."
+      },
+      {
+        "prompt": "How fast is the fastest greyhound ever timed, according to Guinness?",
+        "reveal": "Round 3 · Everyday Numbers\nHow fast is the fastest greyhound ever timed, according to Guinness?\nThe answer\n67 km/h\nStar Title ran 366 m in 19.57 seconds in Australia in 1994."
+      },
+      {
+        "prompt": "What's the most ever paid for a watch at auction?",
+        "reveal": "Round 4 · What It Sold For · Golden Round\nWhat's the most ever paid for a watch at auction?\nThe answer\n$31.19M\nA Patek Philippe Grandmaster Chime, sold at Christie's Geneva in 2019 for the Only Watch charity auction."
+      },
+      {
+        "prompt": "What percentage of the world's people were Christian in 2020?",
+        "reveal": "Round 5 · Body & People\nWhat percentage of the world's people were Christian in 2020?\nThe answer\n28.8%\nThat's about 2.3 billion people, 122 million more than in 2010, but a smaller share."
+      },
+      {
+        "prompt": "How many songs had passed 1 billion Spotify streams by November 2026?",
+        "reveal": "Round 6 · Everyday Numbers\nHow many songs had passed 1 billion Spotify streams by November 2026?\nThe answer\n1,485 songs\nDie With A Smile by Lady Gaga and Bruno Mars got there in just 96 days."
+      },
+      {
+        "prompt": "How old was Lamine Yamal when he made his Barcelona debut?",
+        "reveal": "Round 7 · Football Records · Finale\nHow old was Lamine Yamal when he made his Barcelona debut?\nThe answer\n15 years\nHe debuted on 29 April 2023 against Real Betis, aged 15 years and 290 days."
+      }
+    ]
+  }
+}
