@@ -231,6 +231,7 @@ Rule checks against the originals (once jobs 11 to 13 here) are Claude's jobs 3 
 For each game above that has its loader and server check and no `src/app/games/<game>/play.tsx`, build the player, modelled on `src/app/games/famous/play.tsx`, in the order of the data jobs.
 
 0. **Minute Cryptic (first in queue)** — Add Minute Cryptic (`minutecryptic.com`) in the same fashion and goal as the other games, aiming to be indistinguishable from the original in format, styles, themes, colors, art, timing, animations, and all visual/UX aspects, except for sfjc.dev's stats, additions, and improvements. Codex/Claude own the daily fetch, clue/answer/hint data, and gameplay/scoring rules; Antigravity owns the player, look, and motion.
+0a. **Finish leftover Antigravity work (owner, 2026-12-06)** - Before any other item, check for unfinished Antigravity work and finish it: pushed `codex/cycle-*` branches marked NOT LANDED (`git ls-remote --heads origin 'codex/*'`), the last turns of each `~/dev/logs/sfjc-cycle-*.log` (jobs a turn left open or said were left), and recent sessions under `~/.gemini/antigravity-cli/brain/*/.system_generated/logs/transcript.jsonl` whose last request was not completed. Finish each in its own files under this section's scope (look and motion; rules, scoring and data go back to Claude/Codex), rebase onto main, and end with a table of item, source, and finished or why not. This item does not cover job 0.
 
 1. ~~Poople player~~ - done in 1129c.
 2. ~~A map for Travle~~ - done in 1129c (outlines from `data/maptap/regions.json`).
