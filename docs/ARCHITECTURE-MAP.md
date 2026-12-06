@@ -6,15 +6,15 @@ Reading order: [`README.md`](../README.md) (projects, scripts, env), this file, 
 
 ## Routes
 
-| Prefix          | Purpose                                                   |
-| --------------- | --------------------------------------------------------- |
-| `/`             | Home grid and the Daily drawer                            |
-| `/games/*`      | Every game and tool                                       |
-| `/leaderboards` | Daily results, standings and stats per group              |
-| `/admin/*`      | Owner admin (TMR, Notes)                                  |
-| `/veridian/*`   | Rewrite to the external whiteboard (`VERIDIAN_ORIGIN`)    |
-| `/maddie/*`     | Rewrite to the wedding gift site (unlisted, no home chip) |
-| `/api/*`        | Route handlers                                            |
+| Prefix          | Purpose                                                                                            |
+| --------------- | -------------------------------------------------------------------------------------------------- |
+| `/`             | Home grid and the Daily drawer                                                                     |
+| `/games/*`      | Every game and tool                                                                                |
+| `/leaderboards` | Daily results, standings and stats per group; `?tab=games` for 24, Set and Poker (`match_results`) |
+| `/admin/*`      | Owner admin (TMR, Notes)                                                                           |
+| `/veridian/*`   | Rewrite to the external whiteboard (`VERIDIAN_ORIGIN`)                                             |
+| `/maddie/*`     | Rewrite to the wedding gift site (unlisted, no home chip)                                          |
+| `/api/*`        | Route handlers                                                                                     |
 
 Old `/notebook` and `/theme2` URLs redirect in `next.config.mjs`.
 
@@ -27,7 +27,7 @@ Old `/notebook` and `/theme2` URLs redirect in `next.config.mjs`.
 | Notes             | `/games/notes`                                                                               | localStorage + Supabase                                     | `/api/notes/*`                                                                                     |
 | E-reader          | `/games/e-reader`                                                                            | IndexedDB + optional Supabase                               | `/api/reader/*`                                                                                    |
 | Daily log         | `/games/daily-log`                                                                           | localStorage + Supabase                                     | `/api/daily-learn/*`                                                                               |
-| Poker             | `/games/poker/*`                                                                             | session + Supabase rooms                                    | `/api/poker/*`                                                                                     |
+| Poker             | `/games/poker/*`                                                                             | session + Supabase rooms                                    | `/api/poker/*`, `/api/match-results`                                                               |
 | Party games       | quip-clash, fib-it, enough-about-you                                                         | sessionStorage + Realtime                                   | `/api/party/*`                                                                                     |
 | Connections shelf | `/games/connections`                                                                         | Supabase shelf                                              | `/api/connections/*`                                                                               |
 | Jeopardy          | `/games/jeopardy`                                                                            | Supabase boards, synced recents, optional buzzer room       | `/api/jeopardy/*`                                                                                  |

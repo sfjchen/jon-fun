@@ -100,3 +100,20 @@ export function brokenFeatures(cards: number[]): string[] {
   const fs = cards.map(features)
   return FEATURE_NAMES.filter((_, i) => fs.reduce((s, f) => s + f[i]!, 0) % 3 !== 0)
 }
+
+/**
+ * Replays a solo game from its shuffled deck order (the first deal's board, then its deck): the order must hold all
+ * 81 cards once each, every claim must be a triple on the board at that point, and the last claim must leave the game
+ * over. Returns true for a real full-deck clear.
+ */
+export function replayClear(order: number[], claims: number[][]): boolean {
+  if (order.length !== 81 || new Set(order).size !== 81 || order.some((c) => !Number.isInteger(c) || c < 0 || c > 80))
+    return false
+  let deal = topUp({ deck: order.slice(BOARD_SIZE), board: order.slice(0, BOARD_SIZE) })
+  for (const c of claims) {
+    if (c.length !== 3 || new Set(c).size !== 3 || !c.every((x) => deal.board.includes(x))) return false
+    if (!isTriple(c[0]!, c[1]!, c[2]!)) return false
+    deal = removeTriple(deal, c)
+  }
+  return isOver(deal)
+}

@@ -1,5 +1,6 @@
 /**
- * Server-side writes for the Multiplayer leaderboard: records one row per player when a 24 or SET room finishes.
+ * Server-side writes for the group boards of the Games leaderboard: 1 row per player when a 24 or SET room finishes
+ * or a Poker hand is paid out. Solo runs are saved by /api/match-results.
  */
 
 import { supabaseAdmin } from '@/lib/supabase'
@@ -17,7 +18,12 @@ export type MatchPlayer = {
 /**
  * Ranks players by score (ties share a rank, all top scorers win) and inserts the rows, ignoring duplicates.
  */
-export async function recordMatch(game: '24' | 'set', pin: string, startedAt: string, players: MatchPlayer[]) {
+export async function recordMatch(
+  game: '24' | 'set' | 'poker',
+  pin: string,
+  startedAt: string,
+  players: MatchPlayer[],
+) {
   if (players.length < 2) return
   const rows = players.map((p) => {
     const rank = 1 + players.filter((o) => o.score > p.score).length

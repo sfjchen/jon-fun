@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin as supabase } from '@/lib/supabase'
 import { validateRoomPin, computeBlindSetup, rotateDealer, sortedSeatPositions } from '@/lib/poker'
 import { v4 as uuidv4 } from 'uuid'
+import { recordMatch } from '@/lib/match-results'
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ pin: string }> }) {
   try {
@@ -306,6 +307,19 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
             is_game_active: true,
           })
           .eq('room_pin', pin)
+
+        // Each paid-out hand counts on the Games leaderboard: the winner takes the hand and the pot as chips won.
+        if (potAmount > 0)
+          await recordMatch(
+            'poker',
+            `${pin}:${gameState.hand_number ?? 1}`,
+            room.created_at,
+            players.map((p) => ({
+              id: p.player_id,
+              name: p.name,
+              score: p.player_id === winnerId ? potAmount : 0,
+            })),
+          )
 
         return NextResponse.json({ success: true })
       }

@@ -121,3 +121,35 @@ test('home shelf uses Set and Wordle and links the leaderboard beside Daily', as
   await expect(page.getByRole('button', { name: 'Beta', exact: true })).toBeVisible()
   await expect(shelf.getByRole('link', { name: 'Daily leaderboard', exact: true })).toHaveCount(0)
 })
+
+test('the top switch opens the Anytime games board with Solo and Group sections', async ({ page }) => {
+  await mockSyncIdentity(page)
+  await page.addInitScript(() =>
+    localStorage.setItem('sfjc_player', JSON.stringify({ name: 'Me', group: 'e2e-group' })),
+  )
+  await page.route('**/api/results**', (r) => r.fulfill({ json: { rows: [] } }))
+  const row = { wins: 0, total: 1, sets: 0, avgMs: null }
+  await page.route('**/api/match-results**', (r) =>
+    r.fulfill({
+      json: {
+        rows: [
+          { ...row, mode: 'solo', game: '24', name: 'Jon', played: 5, bestMs: 3000 },
+          { ...row, mode: 'solo', game: '24', name: 'Me', played: 9, bestMs: 6000 },
+          { ...row, mode: 'solo', game: 'set', name: 'Me', played: 2, bestMs: 400000 },
+          { ...row, mode: 'group', game: 'poker', name: 'Jon', played: 4, wins: 3, total: 1200, bestMs: null },
+        ],
+      },
+    }),
+  )
+  await page.goto('/leaderboards')
+  await page.getByRole('navigation', { name: 'Leaderboard' }).getByRole('link', { name: 'Anytime games' }).click()
+  await expect(page).toHaveURL(/tab=games/)
+  const solo24 = page.getByRole('region', { name: '24 solo' })
+  await expect(solo24.getByRole('row').nth(1)).toContainText('Me')
+  await expect(solo24.getByRole('row').nth(2)).toContainText('Jon')
+  await expect(page.getByRole('region', { name: 'Set solo' })).toContainText('6:40')
+  await expect(page.getByRole('region', { name: "Hold'em group" })).toContainText('1,200')
+  await expect(page.getByRole('region', { name: 'Set group' })).toContainText('Nobody yet')
+  await page.getByRole('link', { name: 'Daily games' }).click()
+  await expect(page.getByTestId('scores-hub')).toBeVisible()
+})

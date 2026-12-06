@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
-import { MultiplayerBoard } from '@/components/MultiplayerBoard'
+import { GamesBoard } from '@/components/GamesBoard'
 import { ScoresHub } from '@/components/Scores'
 
 export const metadata: Metadata = { title: 'Leaderboard' }
 
 /**
- * Shows the Daily leaderboard, or the Multiplayer room leaderboard for ?tab=multiplayer.
+ * Shows the Daily games leaderboard, or the Anytime games one for ?tab=games (?tab=multiplayer, its old address).
  */
 export default async function LeaderboardsPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
-  return (await searchParams).tab === 'multiplayer' ? <MultiplayerBoard /> : <ScoresHub />
+  const { tab } = await searchParams
+  return tab === 'games' || tab === 'multiplayer' ? <GamesBoard /> : <ScoresHub />
 }

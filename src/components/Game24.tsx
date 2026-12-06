@@ -7,6 +7,7 @@ import { supabase } from '@/lib/supabase'
 import { useHotkeys } from '@/lib/keyboard'
 import { GAME24_MAX_PLAYERS, GAME24_MAX_ROUNDS, GAME24_ROUND_DURATION_MS, validateRoomPin } from '@/lib/game24'
 import { Solver24 } from '@/lib/solver24'
+import { postSoloRun } from '@/lib/solo-runs'
 import { HereDot, useRoomPresence } from '@/lib/presence'
 
 interface Card {
@@ -108,6 +109,9 @@ export default function Game24() {
   const [practicePendingOp, setPracticePendingOp] = useState<string | null>(null)
   const [practiceNumbers, setPracticeNumbers] = useState<number[]>([4, 6, 8, 1])
   const practiceMessageRef = useRef<NodeJS.Timeout | null>(null)
+  // When play on the practice puzzle began (its first card tap): 0 before then, -1 once its solve is posted or its
+  // solution is shown, so it counts once.
+  const [practiceDealt, setPracticeDealt] = useState(0)
 
   const pendingAdvanceRef = useRef(false)
   const messageTimeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -621,6 +625,7 @@ export default function Game24() {
         break
       }
     }
+    setPracticeDealt(0)
     setPracticeNumbers(numbers)
     setPracticeCards(buildCards(numbers))
     setPracticeSelected(null)
@@ -707,6 +712,17 @@ export default function Game24() {
 
         const solved = updated.length === 1 && Math.abs(updated[0]!.value - 24) < 0.001
         if (solved) {
+          // A solve without the shown solution counts on the Games leaderboard.
+          if (practiceDealt > 0) {
+            setPracticeDealt(-1)
+            postSoloRun({
+              game: '24',
+              startedAt: new Date(practiceDealt).toISOString(),
+              ms: Date.now() - practiceDealt,
+              numbers: practiceNumbers,
+              expression: updated[0]!.expression,
+            })
+          }
           setOfflineScore((prev) => prev + 1)
           practiceMessageRef.current = setTimeout(() => {
             showTemporaryMessage('Solved! New puzzle coming up.', 1800)
@@ -719,18 +735,19 @@ export default function Game24() {
         return updated
       })
     },
-    [practicePendingOp, practiceSelected, generatePractice, showTemporaryMessage],
+    [practicePendingOp, practiceSelected, practiceNumbers, practiceDealt, generatePractice, showTemporaryMessage],
   )
 
   const selectPracticeCard = useCallback(
     (index: number) => {
+      if (!practiceDealt) setPracticeDealt(Date.now())
       if (practicePendingOp !== null && practiceSelected !== null && index !== practiceSelected) {
         performPractice(index)
         return
       }
       setPracticeSelected((prev) => (prev === index && practicePendingOp === null ? null : index))
     },
-    [practicePendingOp, practiceSelected, performPractice],
+    [practicePendingOp, practiceSelected, practiceDealt, performPractice],
   )
 
   const addPracticeOp = useCallback(
@@ -782,6 +799,7 @@ export default function Game24() {
   )
 
   const showPracticeSolution = useCallback(() => {
+    setPracticeDealt(-1)
     const solution = solver.getSolution(practiceNumbers)
     if (solution) {
       showTemporaryMessage(`Solution: ${solution}`)

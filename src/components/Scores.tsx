@@ -14,6 +14,7 @@ import { DailyHeader } from '@/components/daily/DailyDrawer'
 import { Info, icon } from '@/components/daily/DayNav'
 import DayPicker from '@/components/daily/DayPicker'
 import { HomeLink } from '@/components/HomeLink'
+import { BoardSwitch } from '@/components/GamesBoard'
 import { PencilIcon } from '@/components/PlayerName'
 import ScoreTable from '@/components/daily/ScoreTable'
 import {
@@ -590,7 +591,7 @@ export function ScoresHub() {
           : ({ '--game-color': `var(--g-${tab})`, '--ink-accent': `var(--g-${tab})` } as React.CSSProperties)
       }
     >
-      <header className="space-y-1 border-b border-[var(--ink-border)] pb-2">
+      <header className="space-y-2 border-b border-[var(--ink-border)] pb-2">
         <div className="daily-heading flex min-h-12 items-center gap-1 sm:gap-2">
           <HomeLink className="inline-flex h-10 w-10 shrink-0 items-center justify-center" />
           <h1 className="mr-auto min-w-0 truncate font-lora text-xl font-bold md:text-2xl">Leaderboard</h1>
@@ -640,6 +641,7 @@ export function ScoresHub() {
             </p>
           </Info>
         </div>
+        <BoardSwitch anytime={false} />
         <div className="flex flex-wrap items-center gap-1">
           <DayPicker day={day} today={today} minDay={FIRST_DAY} maxDay={today} go={pick} keys />
           <div role="tablist" aria-label="Shelf" className="mr-auto flex rounded-full bg-[var(--ink-paper)] p-0.5">
@@ -908,23 +910,18 @@ export function ScoresHub() {
           </div>
         </section>
       )}
-      <footer className={`space-y-2 px-1 text-xs ${muted}`}>
-        <Link href="/leaderboards?tab=multiplayer" className="inline-block py-2 underline">
-          Multiplayer: 24 and Set →
-        </Link>
-        {!!legacyRows.length && (
-          <details>
-            <summary className="cursor-pointer">Earlier scoring versions ({legacyRows.length})</summary>
-            <ul className="mt-2 space-y-1">
-              {legacyRows.map((r) => (
-                <li key={`${r.game}:${r.day}:${r.name}`}>
-                  {r.day} · {r.name} · {GAMES[r.game].title}: {formatScore(r.score)}
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
-      </footer>
+      {!!legacyRows.length && (
+        <details className={`px-1 text-xs ${muted}`}>
+          <summary className="cursor-pointer">Earlier scoring versions ({legacyRows.length})</summary>
+          <ul className="mt-2 space-y-1">
+            {legacyRows.map((r) => (
+              <li key={`${r.game}:${r.day}:${r.name}`}>
+                {r.day} · {r.name} · {GAMES[r.game].title}: {formatScore(r.score)}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   )
 }

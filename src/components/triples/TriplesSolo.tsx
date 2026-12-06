@@ -1,7 +1,8 @@
 'use client'
 
 /**
- * Plays Triples alone against the clock: clear the 81-card deck, with hints and a saved best time.
+ * Plays Triples alone against the clock: clear the 81-card deck, with hints and a saved best time. Each clear posts
+ * its deck order and sets to the Games leaderboard, which replays them before the time counts.
  */
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
@@ -9,6 +10,7 @@ import TriplesBoard from '@/components/triples/TriplesBoard'
 import { brokenFeatures, findTriple, isOver, isTriple, newDeal, removeTriple, type Deal } from '@/lib/triples'
 import { formatTime } from '@/lib/results'
 import { useHotkeys } from '@/lib/keyboard'
+import { postSoloRun } from '@/lib/solo-runs'
 
 const BEST_KEY = 'triples_best_seconds'
 const pill = 'rounded-full border px-4 py-2 text-sm font-semibold active:scale-95 disabled:opacity-40'
@@ -34,9 +36,10 @@ export default function TriplesSolo() {
     () => false,
   )
   const [deal, setDeal] = useState<Deal | null>(null)
+  const [order, setOrder] = useState<number[]>([])
+  const [claims, setClaims] = useState<number[][]>([])
   const [selected, setSelected] = useState<number[]>([])
   const [hinted, setHinted] = useState<number[]>([])
-  const [found, setFound] = useState(0)
   const [hints, setHints] = useState(0)
   const [startedAt, setStartedAt] = useState(0)
   const [endedAt, setEndedAt] = useState(0)
@@ -47,10 +50,12 @@ export default function TriplesSolo() {
 
   /** Starts a new game. `at` is 0 during the first render; the clock tick then fills in the start time. */
   const restart = useCallback((at: number) => {
-    setDeal(newDeal())
+    const first = newDeal()
+    setDeal(first)
+    setOrder([...first.board, ...first.deck])
+    setClaims([])
     setSelected([])
     setHinted([])
-    setFound(0)
     setHints(0)
     setStartedAt(at)
     setNow(at)
@@ -97,7 +102,7 @@ export default function TriplesSolo() {
     if (isTriple(next[0]!, next[1]!, next[2]!)) {
       const after = removeTriple(deal, next)
       setDeal(after)
-      setFound((f) => f + 1)
+      setClaims([...claims, next])
       setSelected([])
       setHinted([])
       setMsg('Set!')
@@ -105,6 +110,14 @@ export default function TriplesSolo() {
         const end = Date.now()
         const took = Math.floor((end - startedAt) / 1000)
         setEndedAt(end)
+        postSoloRun({
+          game: 'set',
+          startedAt: new Date(startedAt).toISOString(),
+          ms: end - startedAt,
+          order,
+          claims: [...claims, next],
+          hints,
+        })
         if (!hints && (!best || took < best)) {
           setBest(took)
           try {
@@ -129,7 +142,7 @@ export default function TriplesSolo() {
         <span className="tabular-nums" title="Time">
           ⏱ {formatTime(seconds)}
         </span>
-        <span title="Sets found">{found} found</span>
+        <span title="Sets found">{claims.length} found</span>
         <span title="Cards left to deal">{deal.deck.length} in deck</span>
       </div>
       <p role="status" className="h-5 text-center text-sm font-medium">
@@ -147,7 +160,7 @@ export default function TriplesSolo() {
         <div className="space-y-2 text-center">
           <p className="font-lora text-xl font-semibold">Deck cleared in {formatTime(seconds)}</p>
           <p className="text-sm" style={{ color: 'var(--ink-muted)' }}>
-            {found} sets · {hints} hint{hints === 1 ? '' : 's'}
+            {claims.length} sets · {hints} hint{hints === 1 ? '' : 's'}
             {best ? ` · best ${formatTime(best)} (no hints)` : ''}
           </p>
           <button

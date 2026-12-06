@@ -4,31 +4,10 @@ import {
   GAME24_INTERMISSION_MS,
   GAME24_ROUND_DURATION_MS,
   Game24Status,
+  check24,
   scoreForElapsed,
   validateRoomPin,
 } from '@/lib/game24'
-
-const isExpressionSafe = (expression: string) => /^[\d+\-*/().\s]+$/.test(expression)
-
-const extractNumbers = (expression: string): number[] =>
-  (expression.match(/\d+/g) || []).map((n) => parseInt(n, 10)).filter((n) => !Number.isNaN(n))
-
-const multisetEquals = (a: number[], b: number[]) => {
-  if (a.length !== b.length) return false
-  const sortedA = [...a].sort((x, y) => x - y)
-  const sortedB = [...b].sort((x, y) => x - y)
-  return sortedA.every((v, i) => v === sortedB[i])
-}
-
-const evaluateExpression = (expression: string): number | null => {
-  try {
-    const fn = new Function(`return (${expression});`)
-    const result = fn()
-    return typeof result === 'number' && Number.isFinite(result) ? result : null
-  } catch {
-    return null
-  }
-}
 
 export async function POST(request: NextRequest) {
   try {
@@ -41,12 +20,6 @@ export async function POST(request: NextRequest) {
 
     if (!playerId || !expression || typeof expression !== 'string') {
       return NextResponse.json({ error: 'playerId and expression are required' }, { status: 400 })
-    }
-
-    const normalizedExpression = expression.replace(/×/g, '*').replace(/÷/g, '/')
-
-    if (!isExpressionSafe(normalizedExpression)) {
-      return NextResponse.json({ error: 'Invalid characters in expression' }, { status: 400 })
     }
 
     const { data: room, error: roomError } = await supabase.from('game24_rooms').select('*').eq('pin', pin).single()
@@ -81,17 +54,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Round not found' }, { status: 404 })
     }
 
-    const usedNumbers = extractNumbers(normalizedExpression)
     const roundNumbers = Array.isArray(round.numbers) ? round.numbers.map((n: number) => Number(n)) : []
-
-    if (!multisetEquals(usedNumbers, roundNumbers)) {
-      return NextResponse.json({ error: 'Expression must use the provided numbers' }, { status: 400 })
-    }
-
-    const result = evaluateExpression(normalizedExpression)
-    if (result === null || Math.abs(result - 24) > 0.001) {
-      return NextResponse.json({ error: 'Expression does not evaluate to 24' }, { status: 400 })
-    }
+    const wrong = check24(expression, roundNumbers)
+    if (wrong) return NextResponse.json({ error: wrong }, { status: 400 })
 
     const { count: existing } = await supabase
       .from('game24_submissions')
