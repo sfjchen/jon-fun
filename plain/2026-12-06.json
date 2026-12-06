@@ -1,0 +1,39 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 50,
+  "sourceDate": "2026-12-06",
+  "sourceUrl": "https://playplain.app/archive/50",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year was Mount Everest first climbed?",
+        "reveal": "Round 1 · Guess the Year\nIn what year was Mount Everest first climbed?\nThe answer\n1953\nEdmund Hillary and Tenzing Norgay reached the top at 11:30 a.m. on 29 May 1953."
+      },
+      {
+        "prompt": "How long is the Nile?",
+        "reveal": "Round 2 · Planet & Space\nHow long is the Nile?\nThe answer\n6,650 km\nSome measurements make it 7,088 km; whether the Nile or the Amazon is longer depends on where you measure from."
+      },
+      {
+        "prompt": "About what percentage of a Pringles crisp is potato?",
+        "reveal": "Round 3 · Everyday Numbers\nAbout what percentage of a Pringles crisp is potato?\nThe answer\n42%\nThe figure came out in a UK court case over whether Pringles count as crisps."
+      },
+      {
+        "prompt": "How much money did GTA VI make in retail sales on its first day?",
+        "reveal": "Round 4 · What It Sold For · Golden Round\nHow much money did GTA VI make in retail sales on its first day?\nThe answer\n$3.79B\nIt had already sold 32.5 million copies before it came out on 19 November 2026."
+      },
+      {
+        "prompt": "What did a Big Mac cost in the US in July 2026?",
+        "reveal": "Round 5 · Everyday Numbers\nWhat did a Big Mac cost in the US in July 2026?\nThe answer\n$6.22\nSwitzerland had the priciest Big Mac in that Big Mac Index, at $9.04."
+      },
+      {
+        "prompt": "What is the Guinness record for the fastest golf drive?",
+        "reveal": "Round 6 · Sport by Numbers\nWhat is the Guinness record for the fastest golf drive?\nThe answer\n378 km/h\nThomas Fliniks set it in 2026, beating Ryan Winther's 349.38 km/h, which had stood since 2013."
+      },
+      {
+        "prompt": "How many people lived in South Korea in 2025, by the census?",
+        "reveal": "Round 7 · Everyday Numbers · Finale\nHow many people lived in South Korea in 2025, by the census?\nThe answer\n51.8M people\nForeign residents reached a record 4.1% of the population that year."
+      }
+    ]
+  }
+}

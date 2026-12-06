@@ -1,0 +1,320 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-06",
+  "sourceDate": "2026-12-06",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-06.json",
+  "payload": {
+    "countryCode": "NL",
+    "landmarkData": {
+      "landmarkCode": 698,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "BE",
+        "DE"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 476,
+            "name": "Amsterdam",
+            "acceptedNames": [
+              "Amsterdam",
+              "Ámsterdam",
+              "アムステルダム",
+              "Amsterdão",
+              "Amsterdã"
+            ]
+          },
+          {
+            "index": 478,
+            "name": "The Hague",
+            "acceptedNames": [
+              "The Hague",
+              "Haga",
+              "Den Haag",
+              "La Haya",
+              "La Haye",
+              "ジ・ヘーグ",
+              "A Haia"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-476",
+            "right-478"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Amsterdam",
+        "toCountryCode": "DE",
+        "toCountryName": "Germany",
+        "toCapitalName": "Berlin",
+        "targetBearingDeg": 85,
+        "targetDistanceKm": 577
+      },
+      "flag": {
+        "choices": [
+          "GG",
+          "LU",
+          "JE",
+          "NL",
+          "BE",
+          "DK",
+          "DE",
+          "CH"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "mongolEmpire",
+            "apec",
+            "inCommonwealth",
+            "nato"
+          ],
+          "answer": "nato"
+        },
+        "general": {
+          "question": "In the Netherlands, a popular sweet treat often eaten with coffee is the caramel-filled cookie known as a _______.",
+          "choices": [
+            "Luftwaffe",
+            "Cannoli",
+            "Stroopwafel",
+            "Oplatky"
+          ],
+          "answer": "Stroopwafel"
+        },
+        "history": {
+          "question": "During the Eighty Years’ War, the northern provinces of the Low Countries fought to break away from _______ rule.",
+          "choices": [
+            "French",
+            "Austrian",
+            "Danish",
+            "Spanish"
+          ],
+          "answer": "Spanish"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 698,
+        "imageCode": 1,
+        "name": "Anne Frank House",
+        "imageChoices": [
+          {
+            "landmarkCode": 637,
+            "imageCode": 1,
+            "countryCode": "MU",
+            "name": "Chamarel Waterfall"
+          },
+          {
+            "landmarkCode": 698,
+            "imageCode": 1,
+            "countryCode": "NL",
+            "name": "Anne Frank House"
+          },
+          {
+            "landmarkCode": 1006,
+            "imageCode": 1,
+            "countryCode": "UY",
+            "name": "Nuestra Señora de la Candelaria"
+          },
+          {
+            "landmarkCode": 956,
+            "imageCode": 1,
+            "countryCode": "TR",
+            "name": "Derinkuyu"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 528,
+            "imageCode": 1,
+            "countryCode": "KE",
+            "name": "Amboseli National Park"
+          },
+          {
+            "landmarkCode": 698,
+            "imageCode": 1,
+            "countryCode": "NL",
+            "name": "Anne Frank House"
+          },
+          {
+            "landmarkCode": 417,
+            "imageCode": 2,
+            "countryCode": "GG",
+            "name": "The Little Chapel"
+          },
+          {
+            "landmarkCode": 80,
+            "imageCode": 1,
+            "countryCode": "AZ",
+            "name": "Heydar Mosque"
+          },
+          {
+            "landmarkCode": 151,
+            "imageCode": 1,
+            "countryCode": "IO",
+            "name": "Salomon Islands"
+          },
+          {
+            "landmarkCode": 222,
+            "imageCode": 1,
+            "countryCode": "CX",
+            "name": "Dolly Beach"
+          },
+          {
+            "landmarkCode": 970,
+            "imageCode": 1,
+            "countryCode": "TV",
+            "name": "Funafala"
+          },
+          {
+            "landmarkCode": 732,
+            "imageCode": 1,
+            "countryCode": "NO",
+            "name": "Frogner Park"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "AG",
+          "CZ",
+          "ML",
+          "NL",
+          "SA",
+          "MU",
+          "SL",
+          "PH"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "nld",
+            "name": "Dutch",
+            "percentage": 94.24,
+            "phrase": "Mijn naam is"
+          },
+          {
+            "code": "deu",
+            "name": "German",
+            "percentage": 1.64,
+            "phrase": "Ich heiße"
+          }
+        ],
+        "choices": [
+          {
+            "code": "eng",
+            "name": "English"
+          },
+          {
+            "code": "cax",
+            "name": "Chiquitano"
+          },
+          {
+            "code": "xsb",
+            "name": "Sambal"
+          },
+          {
+            "code": "yuz",
+            "name": "Yuracaré"
+          },
+          {
+            "code": "deu",
+            "name": "German"
+          },
+          {
+            "code": "kmb",
+            "name": "Kimbundu"
+          },
+          {
+            "code": "mfe",
+            "name": "Mauritian Creole"
+          },
+          {
+            "code": "nld",
+            "name": "Dutch"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 78535,
+        "bracket": "$60K - $90K"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 18130208,
+          "bracket": "15 - 25 million",
+          "choices": [
+            "< 15 million",
+            "15 - 25 million",
+            "25 - 35 million",
+            "35+ million"
+          ]
+        },
+        "currency": {
+          "name": "Euro",
+          "choices": [
+            "Franc",
+            "Euro",
+            "Krone",
+            "Pound"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 476,
+          "name": "Amsterdam",
+          "population": 921402
+        },
+        {
+          "index": 477,
+          "name": "Rotterdam",
+          "population": 868135
+        },
+        {
+          "index": 478,
+          "name": "The Hague",
+          "population": 549163
+        },
+        {
+          "index": 479,
+          "name": "Utrecht",
+          "population": 374411
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "CH",
+            "name": "Switzerland",
+            "size": 41284
+          },
+          {
+            "code": "NL",
+            "name": "Netherlands",
+            "size": 41526
+          }
+        ],
+        "largestCode": "NL"
+      }
+    }
+  }
+}

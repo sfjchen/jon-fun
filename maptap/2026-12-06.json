@@ -1,0 +1,157 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 898,
+  "sourceDate": "2026-12-06",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December6.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-06-jayfai",
+        "title": "The Woman in Ski Goggles",
+        "name": "Bangkok, Thailand",
+        "orangeText": "Its full ceremonial name runs to 168 letters.",
+        "showTriviaPicture": "./assets/December6/jay1.jpeg",
+        "credit": "Coyote and Saint / CC BY 3.0",
+        "p2": "./assets/December6/jay2.jpeg",
+        "c2": "Krista / CC BY 2.0",
+        "p3": "./assets/December6/jay3.jpeg",
+        "c3": "Christine Rondeau / CC BY 2.0",
+        "p4": "./assets/December6/jay4.jpeg",
+        "c4": "Streets of Food / CC BY 2.0",
+        "p5": "./assets/December6/jay5.jpeg",
+        "c5": "Sais.isa / CC BY-SA 4.0",
+        "lat": 13.7563,
+        "lng": 100.5018,
+        "labelLat": 15,
+        "labelLng": 130,
+        "trivia": "Supinya Junsuta, born ~1945 in Bangkok, Thailand. Her family was poor. Her mother and sisters sold noodles for a living. She left school after 4th grade and became a seamstress. She spent years sewing clothes to support herself, until a fire destroyed everything. With no job, she turned to cooking. She started with her mother's noodles.(p)She practiced relentlessly, sometimes making the same dish over and over until she got it right. In the 1980s, she opened a tiny street-side restaurant in Bangkok. She was making street food, but she wanted it to be great. She bought the finest seafood she could find, and she charged far more than other street vendors.(p)Her signature dish was a crab omelette, stuffed with enormous chunks of fresh crab meat, rolled into a golden cylinder, and fried over a charcoal fire. She wore ski goggles to protect her eyes. She became known as Jay Fai (\"Sister Mole\") for the mole on her face.(p)Today, December 6, 2017, Michelin published its first restaurant guide to Bangkok. Among the elegant dining rooms and luxury hotels to win a Michelin star ... there was Jay Fai's little street-side restaurant. Her street food had won a Michelin star. She was 72 years old.(p)Suddenly, tourists from around the world were lining up for hours. But she refused to expand or hire other cooks. She insisted on preparing every dish herself. She's 81 now, and her restaurant is still there ... and this year, she won her tenth consecutive Michelin star.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Jay_Fai",
+          "https://nationthailand.com/life/30368551",
+          "https://en.wikipedia.org/wiki/List_of_Michelin-starred_restaurants_in_Thailand"
+        ]
+      },
+      {
+        "id": "2026-12-06-candles",
+        "title": "Two Candles in the Window",
+        "name": "Tampere, Finland",
+        "orangeText": "Built on a strip of land between two lakes.",
+        "showTriviaPicture": "./assets/December6/finland1.jpeg",
+        "credit": "Helsinki City Museum / CC BY 4.0",
+        "p2": "./assets/December6/finland2.jpeg",
+        "c2": "Suomen Jääkärit, 1933",
+        "p3": "./assets/December6/finland3.jpeg",
+        "c3": "Eric Sundström / Finnish Heritage Agency",
+        "p4": "./assets/December6/finland4.jpeg",
+        "c4": "Museum of Tampere",
+        "p5": "./assets/December6/finland5.jpeg",
+        "c5": "Facebook / View from your window",
+        "lat": 61.4978,
+        "lng": 23.761,
+        "labelLat": 35,
+        "labelLng": -20,
+        "trivia": "For most of the past 800 years, the area we think of as Finland was ruled by Sweden. In 1809, Russia took control. The Finnish people had their own language and culture, but not their own country. By the early 1900s, a growing independence movement was challenging Russian rule. In 1915, Finnish men began traveling to Germany for military training, hoping to return and fight for independence.(p)The Russians considered them traitors. Families who supported independence would place two candles in their windows to signal that their homes were safe places for these men to spend the night.(p)In 1917, Russia was collapsing as two revolutions threw it into chaos. Finland seized its chance, and declared independence. It was a difficult path. A bloody civil war erupted in 1918. And then 20 years later, Finland had to fight the Soviet Union to preserve its independence.(p)In 1927, a tradition began ... celebrate independence day with two candles in the window. Today, December 6, as the sun sets across Finland, people will place two candles in the windows of their home.(p)What's the symbolism? A Finnish person would say one candle represents home, and the other represents the homeland. Together they honor those who fought and died for Finland. (n)(n)Happy Independence Day, Finland.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Independence_Day_(Finland)",
+          "https://en.wikipedia.org/wiki/J%C3%A4ger_Movement"
+        ]
+      },
+      {
+        "id": "2026-12-06-coleman",
+        "title": "The Last Message",
+        "name": "Halifax, Nova Scotia, Canada",
+        "orangeText": "Capital of Nova Scotia, founded by the British in 1749.",
+        "showTriviaPicture": "./assets/December6/train1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December6/train1.jpeg",
+        "c2": "Wikipedia",
+        "p3": "./assets/December6/train1.jpeg",
+        "c3": "Wikipedia",
+        "p4": "./assets/December6/train1.jpeg",
+        "c4": "Wikipedia",
+        "p5": "./assets/December6/train2.jpeg",
+        "c5": "Wikipedia",
+        "lat": 44.6488,
+        "lng": -63.5752,
+        "focusOnMe": 1,
+        "labelLat": 40,
+        "labelLng": -100,
+        "trivia": "Vincent Coleman, born March 13, 1872, in Halifax, Nova Scotia. He grew up and became a railway dispatcher for Canadian Government Railways. He married, and had four children.(p)Today, December 6, 1917, two ships collided in Halifax Harbour. One was a French cargo ship (the 'Mont-Blanc'). It was loaded with explosives. It was supposed to deliver them to allied troops to support World War I.(p)The collision started a fire. The crew abandoned ship, knowing what would happen if the fire reached the cargo. The ship drifted towards the waterfront. A sailor came running to warn the railway workers that the ship was about to explode.(p)Coleman and his colleagues were working at the telegraph office near the harbor. They heard the message, and began evacuating. Then Coleman remembered that a passenger train was approaching Halifax, carrying hundreds of people. He returned to his telegraph, and sent a message down the line ...(p)\"Hold up the train. Ammunition ship afire in harbor making for Pier 6 and will explode. Guess this will be my last message. Goodbye boys.\"(n)(n)The warning reached Rockingham, several miles away. The approaching train stopped.(p)Moments later, at 9:04am, the Mont-Blanc exploded. It was the largest manmade explosion in history, and wouldn't be exceeded until the atomic bomb of Hiroshima. The harbor was devastated. More than 12,000 buildings were badly damaged or destroyed. It killed nearly 2,000 people, including Coleman, who died at his telegraph desk.(p)His warning reached railway stations across Nova Scotia. They now knew Halifax was facing a catastrophe, and within hours, relief trains were dispatched carrying doctors, nurses, firefighters and medical supplies. By nightfall, a dozen trains had arrived ... just before a massive blizzard.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Vincent_Coleman",
+          "https://en.wikipedia.org/wiki/Halifax_Explosion"
+        ]
+      },
+      {
+        "id": "2026-12-06-budanova",
+        "title": "Katya's Yak-1",
+        "name": "Smolensk, Smolensk Oblast, Russia",
+        "orangeText": "First mentioned in 863.",
+        "showTriviaPicture": "./assets/December6/katya1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December6/katya1.jpeg",
+        "c2": "Wikipedia",
+        "p3": "./assets/December6/katya2.jpeg",
+        "c3": "Yakov Davidzon / TASS",
+        "p4": "./assets/December6/katya2.jpeg",
+        "c4": "Yakov Davidzon / TASS",
+        "p5": "./assets/December6/katya3.jpeg",
+        "c5": "Yevgeny Khaldei / Wikimedia Commons",
+        "lat": 54.7903,
+        "lng": 32.05,
+        "labelLat": 40,
+        "labelLng": 50,
+        "trivia": "Yekaterina (Katya) Budanova, born December 6, 1916, in a small Russian village. Her father died when she was young. Her mom raised the family, and they were extremely poor. Katya went to work as a teenager, and then moved to Moscow to work in an aircraft factory. She joined a flying club, learned to fly, and became a flight instructor.(p)In 1941, Germany invaded the Soviet Union. Katya volunteered to fight. The Soviet Union had three women's flight regiments, organized by a pilot named Marina Raskova. At first, Katya defended Soviet cities from German bombers. Then she was transferred to the front lines, flying a Yak-1 fighter against some of the best German pilots.(p)She was fearless. In one battle, she attacked a formation of 13 German aircraft by herself, breaking up their formation and shooting one down. She flew alongside another amazing pilot, Lydia Litvyak. Together, they were the only two women in history recognized as aces (at least 5 confirmed kills) in World War II.(p)On July 19, 1943, she was escorting Soviet aircraft over Ukraine when German fighters attacked. She fought back, shooting down one enemy plane, but her own aircraft was badly damaged. She died from her wounds after landing her crippled plane. She was 26.(p)During World War II, ~800,000 Soviet women served, including pilots, snipers, machine gunners, medics, and anti-aircraft crews. It was the largest mobilization of women in military history.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Yekaterina_Budanova",
+          "https://en.wikipedia.org/wiki/586th_Fighter_Aviation_Regiment",
+          "https://en.wikipedia.org/wiki/Lydia_Litvyak"
+        ]
+      },
+      {
+        "id": "2026-12-06-kimura",
+        "title": "Waiting for Fog",
+        "name": "Kiska Island, Aleutian Islands, Alaska, USA",
+        "orangeText": "Its volcano rises 1,220 m at the island's north end.",
+        "showTriviaPicture": "./assets/December6/kiska1.jpeg",
+        "credit": "National Museum of the U.S. Air Force",
+        "p2": "./assets/December6/kiska1.jpeg",
+        "c2": "National Museum of the U.S. Air Force",
+        "p3": "./assets/December6/kiska2.jpeg",
+        "c3": "Unknown photographer / Public domain",
+        "p4": "./assets/December6/kiska3.jpeg",
+        "c4": "U.S. Navy / National Museum of the U.S. Navy",
+        "p5": "./assets/December6/kiska4.jpeg",
+        "c5": "George Meyers / U.S. Army",
+        "lat": 51.98,
+        "lng": 177.53,
+        "labelLat": 40,
+        "labelLng": -165,
+        "trivia": "In 1942, during World War II, Japan occupied Kiska Island in Alaska's Aleutian Islands. In 1943, the Americans recaptured the nearby island of Attu. Americans were patrolling the waters, and bombing Kiska Island.(p)Masatomi Kimura, born December 6, 1891, in Shizuoka, Japan. He joined the Japanese Navy and spent much of his career commanding destroyers. In November 1942, Masatomi was promoted to rear admiral. The following summer, he was given command of a destroyer squadron and ordered to evacuate the garrison from Kiska.(p)The Aleutian Islands are notorious for dense fog. Masatomi's plan was to use that fog as cover. In July 1943, he approached Kiska, but the fog cleared. His officers urged him to go in anyway. He aborted the mission. \"Let's go home. If we go home, we can come back.\"(p)On July 28, he tried again. This time, the fog held. His fleet slipped past the American blockade and entered Kiska Harbor. In less than an hour, they loaded ~5,200 soldiers aboard. And then they snuck back out. Every Japanese soldier on the island had been rescued. There were no casualties.(p)The Americans had no idea. For more than two weeks, their ships and aircraft continued bombarding the deserted island. On August 15, ~39,000 American and Canadian troops landed on Kiska, expecting a bloody battle. They found an empty island.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Masatomi_Kimura",
+          "https://ja.wikipedia.org/wiki/%E6%9C%A8%E6%9D%91%E6%98%8C%E7%A6%8F",
+          "https://en.wikipedia.org/wiki/Operation_Cottage"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-06-jayfai",
+      "2026-12-06-candles",
+      "2026-12-06-coleman",
+      "2026-12-06-budanova",
+      "2026-12-06-kimura"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

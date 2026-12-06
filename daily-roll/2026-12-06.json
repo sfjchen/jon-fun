@@ -1,0 +1,90 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "daily-roll",
+  "editionId": 42,
+  "sourceDate": "2026-12-06",
+  "sourceUrl": "https://playdailyroll.com/",
+  "payload": {
+    "categoryKey": "nba",
+    "category": {
+      "name": "NBA Teams",
+      "short": "NBA Teams",
+      "unit": "teams named",
+      "placeholder": "Type an NBA team, press Enter",
+      "answers": [
+        "Atlanta Hawks|hawks|atlanta|atl hawks|st louis hawks",
+        "Boston Celtics|celtics|boston|celts",
+        "Brooklyn Nets|nets|brooklyn|new jersey nets|nj nets",
+        "Charlotte Hornets|hornets|charlotte|charlotte bobcats|bobcats",
+        "Chicago Bulls|bulls|chicago",
+        "Cleveland Cavaliers|cavaliers|cavs|cleveland",
+        "Dallas Mavericks|mavericks|mavs|dallas",
+        "Denver Nuggets|nuggets|denver",
+        "Detroit Pistons|pistons|detroit",
+        "Golden State Warriors|warriors|golden state|gsw|dubs|golden state warriors",
+        "Houston Rockets|rockets|houston",
+        "Indiana Pacers|pacers|indiana",
+        "Los Angeles Clippers|clippers|la clippers|clips|los angeles|san diego clippers|buffalo braves",
+        "Los Angeles Lakers|lakers|la lakers|los angeles|minneapolis lakers",
+        "Memphis Grizzlies|grizzlies|memphis|grizz|vancouver grizzlies",
+        "Miami Heat|heat|miami",
+        "Milwaukee Bucks|bucks|milwaukee",
+        "Minnesota Timberwolves|timberwolves|wolves|t-wolves|twolves|minnesota",
+        "New Orleans Pelicans|pelicans|new orleans|pels|new orleans hornets|nola|nola pelicans",
+        "New York Knicks|knicks|new york|ny knicks|knickerbockers",
+        "Oklahoma City Thunder|thunder|okc|okc thunder|oklahoma city|seattle supersonics|supersonics|sonics",
+        "Orlando Magic|magic|orlando",
+        "Philadelphia 76ers|76ers|sixers|philadelphia|philly|seventy sixers",
+        "Phoenix Suns|suns|phoenix",
+        "Portland Trail Blazers|trail blazers|blazers|portland|trailblazers|rip city|blazer",
+        "Sacramento Kings|kings|sacramento|kansas city kings|kc kings",
+        "San Antonio Spurs|spurs|san antonio",
+        "Toronto Raptors|raptors|toronto",
+        "Utah Jazz|jazz|utah",
+        "Washington Wizards|wizards|washington|washington bullets|bullets|wiz|dc"
+      ],
+      "tiers": {
+        "common": [
+          "Los Angeles Lakers",
+          "Boston Celtics",
+          "Golden State Warriors",
+          "Chicago Bulls",
+          "Miami Heat",
+          "New York Knicks",
+          "Brooklyn Nets",
+          "Dallas Mavericks"
+        ],
+        "mid": [
+          "Los Angeles Clippers",
+          "Houston Rockets",
+          "Philadelphia 76ers",
+          "Phoenix Suns",
+          "Denver Nuggets",
+          "Milwaukee Bucks",
+          "Cleveland Cavaliers",
+          "Oklahoma City Thunder",
+          "San Antonio Spurs",
+          "Toronto Raptors"
+        ],
+        "rare": [
+          "Charlotte Hornets",
+          "Memphis Grizzlies",
+          "New Orleans Pelicans",
+          "Sacramento Kings",
+          "Utah Jazz",
+          "Washington Wizards",
+          "Orlando Magic",
+          "Indiana Pacers",
+          "Portland Trail Blazers",
+          "Minnesota Timberwolves"
+        ]
+      },
+      "pct": {
+        "common": 85,
+        "mid": 64,
+        "rare": 40,
+        "other": 52
+      }
+    }
+  }
+}

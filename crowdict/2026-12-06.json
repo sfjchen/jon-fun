@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 53,
+  "sourceDate": "2026-12-06",
+  "sourceUrl": "https://crowdict.com/archive/53",
+  "payload": {
+    "prompts": [
+      {
+        "id": "olympic-swimmer",
+        "text": "Name a swimmer who has competed at the Olympics",
+        "category": "sport",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Michael Phelps",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Katie Ledecky",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Mark Spitz",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Ryan Lochte",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Caeleb Dressel",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Ian Thorpe",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Missy Franklin",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Léon Marchand",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Dara Torres",
+            "band": 1
+          },
+          {
+            "aid": 148,
+            "canonical": "David Popovici",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.894
+          ],
+          [
+            1,
+            0.034
+          ],
+          [
+            3,
+            0.015
+          ],
+          [
+            2,
+            0.011
+          ],
+          [
+            6,
+            0.006
+          ]
+        ],
+        "others": 0.04
+      },
+      {
+        "id": "dc-superhero",
+        "text": "Name a DC Comics superhero",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Superman",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Batman",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Wonder Woman",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "The Flash",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Aquaman",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Green Lantern",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Robin",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Supergirl",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Green Arrow",
+            "band": 1
+          },
+          {
+            "aid": 24,
+            "canonical": "Harley Quinn",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.53
+          ],
+          [
+            1,
+            0.389
+          ],
+          [
+            2,
+            0.023
+          ],
+          [
+            3,
+            0.018
+          ],
+          [
+            4,
+            0.005
+          ]
+        ],
+        "others": 0.035
+      },
+      {
+        "id": "world-desert",
+        "text": "Name a desert anywhere in the world",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Sahara",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Gobi",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Mojave",
+            "band": 3
+          },
+          {
+            "aid": 8,
+            "canonical": "Antarctic",
+            "band": 2
+          },
+          {
+            "aid": 48,
+            "canonical": "Death Valley",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Kalahari",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Atacama",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Arabian",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Sonoran",
+            "band": 1
+          },
+          {
+            "aid": 49,
+            "canonical": "Outback",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.887
+          ],
+          [
+            1,
+            0.039
+          ],
+          [
+            2,
+            0.017
+          ],
+          [
+            8,
+            0.015
+          ],
+          [
+            48,
+            0.006
+          ]
+        ],
+        "others": 0.036
+      },
+      {
+        "id": "sam-fender-song",
+        "text": "Name a song by Sam Fender",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Rein Me In",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Seventeen Going Under",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "People Watching",
+            "band": 3
+          },
+          {
+            "aid": 19,
+            "canonical": "You Can't Always Get What You Want",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Spit of You",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Hypersonic Missiles",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "The Borders",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Play God",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Getting Started",
+            "band": 1
+          },
+          {
+            "aid": 17,
+            "canonical": "Remember My Name",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.418
+          ],
+          [
+            0,
+            0.26
+          ],
+          [
+            3,
+            0.028
+          ],
+          [
+            19,
+            0.026
+          ],
+          [
+            4,
+            0.019
+          ]
+        ],
+        "others": 0.249
+      },
+      {
+        "id": "horror-author",
+        "text": "Name an author known for horror fiction",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Stephen King",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Edgar Allan Poe",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "R. L. Stine",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Mary Shelley",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "H. P. Lovecraft",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Bram Stoker",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Dean Koontz",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Shirley Jackson",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Anne Rice",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Ray Bradbury",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.786
+          ],
+          [
+            1,
+            0.058
+          ],
+          [
+            5,
+            0.047
+          ],
+          [
+            3,
+            0.031
+          ],
+          [
+            2,
+            0.017
+          ]
+        ],
+        "others": 0.061
+      },
+      {
+        "id": "skateboard-trick",
+        "text": "Name a skateboarding trick",
+        "category": "sport",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Ollie",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Kickflip",
+            "band": 3
+          },
+          {
+            "aid": 66,
+            "canonical": "360",
+            "band": 3
+          },
+          {
+            "aid": 11,
+            "canonical": "Manual",
+            "band": 2
+          },
+          {
+            "aid": 56,
+            "canonical": "Grind",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Heelflip",
+            "band": 1
+          },
+          {
+            "aid": 33,
+            "canonical": "Kickturn",
+            "band": 1
+          },
+          {
+            "aid": 50,
+            "canonical": "Tic-tac",
+            "band": 1
+          },
+          {
+            "aid": 82,
+            "canonical": "Slide",
+            "band": 1
+          },
+          {
+            "aid": 113,
+            "canonical": "Backflip",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.505
+          ],
+          [
+            1,
+            0.318
+          ],
+          [
+            66,
+            0.028
+          ],
+          [
+            11,
+            0.022
+          ],
+          [
+            56,
+            0.019
+          ]
+        ],
+        "others": 0.108
+      },
+      {
+        "id": "luxury-fashion-brand",
+        "text": "Name a luxury fashion brand",
+        "category": "body",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Gucci",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Louis Vuitton",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Chanel",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Dior",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Prada",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Hermès",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Versace",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Balenciaga",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Armani",
+            "band": 1
+          },
+          {
+            "aid": 35,
+            "canonical": "Calvin Klein",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.563
+          ],
+          [
+            0,
+            0.162
+          ],
+          [
+            2,
+            0.101
+          ],
+          [
+            4,
+            0.048
+          ],
+          [
+            3,
+            0.031
+          ]
+        ],
+        "others": 0.095
+      },
+      {
+        "id": "playground-equipment",
+        "text": "Name a piece of playground equipment",
+        "category": "sport",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Slide",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Swing",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Monkey Bars",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Seesaw",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Jungle Gym",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Sandbox",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Merry-Go-Round",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Climbing Wall",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Tire Swing",
+            "band": 1
+          },
+          {
+            "aid": 30,
+            "canonical": "Trampoline",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.514
+          ],
+          [
+            1,
+            0.388
+          ],
+          [
+            3,
+            0.032
+          ],
+          [
+            2,
+            0.022
+          ],
+          [
+            4,
+            0.01
+          ]
+        ],
+        "others": 0.034
+      },
+      {
+        "id": "fruit-kind",
+        "text": "Name a kind of fruit",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Apple",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Strawberry",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Banana",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Orange",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "Mango",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Grape",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Watermelon",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Pineapple",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Peach",
+            "band": 1
+          },
+          {
+            "aid": 39,
+            "canonical": "Tomato",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.728
+          ],
+          [
+            3,
+            0.091
+          ],
+          [
+            1,
+            0.08
+          ],
+          [
+            2,
+            0.026
+          ],
+          [
+            9,
+            0.016
+          ]
+        ],
+        "others": 0.059
+      },
+      {
+        "id": "island",
+        "text": "Name an island",
+        "category": "places",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 7,
+            "canonical": "Hawaii",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Greenland",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Madagascar",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Iceland",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Ireland",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Great Britain",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Cuba",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Jamaica",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Bali",
+            "band": 1
+          },
+          {
+            "aid": 226,
+            "canonical": "Little Saint James",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            7,
+            0.427
+          ],
+          [
+            0,
+            0.084
+          ],
+          [
+            1,
+            0.055
+          ],
+          [
+            2,
+            0.048
+          ],
+          [
+            3,
+            0.048
+          ]
+        ],
+        "others": 0.338
+      }
+    ],
+    "boardVersion": "ee7d8aec53e1"
+  }
+}
