@@ -361,6 +361,7 @@ function ChainCanvas({
   links,
   animate,
   still = false,
+  hero = false,
   className = '',
   mounts,
   onLatch,
@@ -369,6 +370,7 @@ function ChainCanvas({
   links: { a: number; b: number } | null
   animate: boolean
   still?: boolean
+  hero?: boolean
   className?: string
   mounts?: { a: MountSpec; b: MountSpec }
   onLatch?: () => void
@@ -657,6 +659,7 @@ function ChainCanvas({
         }
       }
       heat *= Math.exp(-dt * 1.3)
+      if (hero && joined && heat < 0.5) heat = 0.5
       if (ring < 1) ring = Math.min(1, ring + dt / 0.75)
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -802,7 +805,7 @@ function ChainCanvas({
       canvas.removeEventListener('pointerup', onUp)
       canvas.removeEventListener('pointercancel', onUp)
     }
-  }, [target.a, target.b, animate, still, mounts])
+  }, [target.a, target.b, animate, still, hero, mounts])
 
   return (
     <div ref={wrapRef} className={className} style={{ position: 'relative' }}>
@@ -911,7 +914,7 @@ function AnimatedNumber({ to, from = 0, duration = 0.8, instant = false }: { to:
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
   }, [to, from, duration, instant, reduced])
-  return <>{(instant || reduced ? to : val).toLocaleString('en-US')}</>
+  return <>{instant || reduced ? to : val}</>
 }
 
 export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
@@ -1025,7 +1028,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
             <FitWord className="chainle-plate__word" word="chain" />
           </span>
           <span className="chainle-gap-wrap">
-            <ChainCanvas className="chainle-gap" links={{ a: 8, b: 8 }} animate />
+            <ChainCanvas className="chainle-gap" links={{ a: 8, b: 8 }} animate hero />
           </span>
           <span className="chainle-plate chainle-plate--right">
             <FitWord className="chainle-plate__word" word="le" />
@@ -1133,7 +1136,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
 
   const total = points.reduce<number>((a, b) => a + (b ?? 0), 0)
   const ready = !points.includes(null)
-  const shown = ready ? total.toLocaleString('en-US') : '…'
+  const shown = ready ? String(total) : '…'
 
   const activeIdx = revealedIdx !== null ? revealedIdx : moves.length
   const round = activeIdx < 5 ? puzzle.pairs[activeIdx] : undefined

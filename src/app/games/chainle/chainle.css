@@ -763,7 +763,7 @@
 
 .chainle-reveal__actions {
   margin-top: 1.5rem;
-  animation: chainle-fade-up 0.28s ease-out 0.6s both;
+  animation: chainle-fade-up 0.28s ease-out both;
 }
 
 .chainle-round__choose {
