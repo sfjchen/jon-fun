@@ -141,7 +141,6 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
   const [failedUrl, setFailedUrl] = useState('')
   const [croppedShape, setCroppedShape] = useState<{ source: string; image: string }>()
   const [inputError, setInputError] = useState('')
-  const [hintDismissed, setHintDismissed] = useState(false)
   const [notice, setNotice] = useState('')
 
   useEffect(() => {
@@ -339,8 +338,8 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
 
   return (
     <section className="worldle-board mx-auto w-full max-w-xl space-y-3" data-testid="worldle-play">
-      <div className="flex items-center justify-between gap-2 border-b border-[var(--ink-border)] pb-2">
-        <div className="w-16" />
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-[var(--ink-border)] pb-2">
+        <div />
         <p className="worldle-heading flex items-center gap-0.5 text-xl font-black tracking-tight sm:text-2xl">
           <span>W</span>
           <svg width="22" height="22" viewBox="0 0 24 24" className="inline-block shrink-0" aria-hidden="true">
@@ -351,7 +350,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
           <span className="text-[#16a34a]">L</span>
           <span>DLE</span>
         </p>
-        <div className="flex w-16 items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-1.5">
           <button
             type="button"
             onClick={() => updatePrefs({ unit: prefs.unit === 'km' ? 'mi' : 'km' })}
@@ -507,23 +506,6 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
         )}
       </div>
 
-      {!finished && guesses.length === 0 && !hintDismissed && (
-        <div className="flex items-start justify-between gap-2 rounded-lg bg-amber-100 px-3 py-2 text-xs text-slate-800">
-          <p>
-            <span aria-hidden="true">💡 </span>
-            Can you guess the country (or territory) from its shape? Type your answer above.
-          </p>
-          <button
-            type="button"
-            onClick={() => setHintDismissed(true)}
-            aria-label="Dismiss hint"
-            className="tap-pad relative shrink-0 px-1 font-bold text-slate-500 hover:text-slate-800"
-          >
-            ×
-          </button>
-        </div>
-      )}
-
       {finished && (
         <div className={`${card} space-y-3 text-center`}>
           <h2 className="worldle-heading text-2xl font-bold">
@@ -541,7 +523,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
           <div className="flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
-              className={button}
+              className={`${button} worldle-btn--active`}
               data-hotkey="s"
               onClick={async () => {
                 try {

@@ -55,8 +55,16 @@
 }
 
 @media (prefers-color-scheme: dark) {
+  [data-game-theme='geo']:has(.worldle-board) {
+    --ink-bg: #0f172a;
+    --ink-paper: #1e293b;
+    --ink-text: #f8fafc;
+    --ink-muted: #94a3b8;
+    --ink-border: #334155;
+  }
+
   .worldle-board {
-    --ink-bg: #1e293b;
+    --ink-bg: #0f172a;
     --ink-paper: #1e293b;
     --ink-border: #334155;
     --ink-muted: #94a3b8;

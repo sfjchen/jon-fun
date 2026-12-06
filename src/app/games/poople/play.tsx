@@ -228,7 +228,9 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
           min-height: calc(100dvh - 110px);
           background-color: var(--poople-bg);
           color: var(--poople-primary);
-          padding: 0.75rem 0.75rem 2rem;
+          padding: 0 0.75rem 1.25rem;
+          display: flex;
+          flex-direction: column;
         }
         @media (prefers-color-scheme: dark) {
           .poople-shell {
@@ -347,7 +349,32 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
       `}</style>
 
       <div className="poople-shell">
-        <div className="mx-auto w-full max-w-xl space-y-2">
+        <header className="-mx-3 flex items-center justify-between border-b border-black/15 px-3 py-2 sm:px-6 dark:border-white/15">
+          <div className="flex items-center gap-1.5 text-lg font-extrabold tracking-tight sm:hidden">
+            <span>Poople</span>
+            <span aria-hidden="true">💩</span>
+          </div>
+          <div className="hidden w-8 sm:block" />
+          <div className="text-center">
+            <div className="hidden items-center justify-center gap-2 text-2xl font-extrabold tracking-tight sm:flex">
+              <span>Poople</span>
+              <span aria-hidden="true">💩</span>
+            </div>
+            <p className="text-sm font-medium text-[#666666] uppercase dark:text-[#909090]">
+              #{puzzle.editionId}: {puzzle.startWord}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setHelpOpen(true)}
+            aria-label="How to play Poople"
+            className="tap-pad relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-xs font-semibold text-[#666666] hover:text-[#111111] dark:text-[#909090] dark:hover:text-[#d3d3d3]"
+          >
+            ?
+          </button>
+        </header>
+
+        <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-between gap-2 pt-2">
       {justWon && (
         <div aria-hidden="true">
           {raindrops.map((drop, i) => (
@@ -367,29 +394,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
         </div>
       )}
 
-      <div className={`${card} flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3 font-semibold whitespace-nowrap`}>
-        <p className="tracking-wider uppercase">
-          {puzzle.startWord} → {POOPLE_TARGET}
-        </p>
-        <p className="text-sm text-[#666666] dark:text-[#707070]">
-          #{puzzle.editionId} · Par {puzzle.par}
-        </p>
-        <div className="flex items-center gap-2">
-          <p className="tabular-nums" data-testid={solved ? 'poople-result' : undefined}>
-            {steps} {steps === 1 ? 'guess' : 'guesses'}
-          </p>
-          <button
-            type="button"
-            onClick={() => setHelpOpen(true)}
-            aria-label="How to play Poople"
-            className="tap-pad relative flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#666666]/40 text-xs font-bold text-[#666666] hover:border-[#915d36] hover:text-[#915d36] dark:border-[#707070]/50 dark:text-[#a0a0a0]"
-          >
-            ?
-          </button>
-        </div>
-      </div>
-
-      <div className={`${card} space-y-2`}>
+      <div className={`${card} flex flex-1 flex-col justify-between space-y-2`}>
         <p
           className={`min-h-5 text-center text-sm text-[#666666] transition-opacity duration-200 dark:text-[#909090] ${
             invalidEntry && errorMessage ? 'opacity-100' : 'opacity-0'
@@ -431,13 +436,10 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
             >
               {Array.from({ length: 4 }, (_, colIdx) => {
                 const letter = currentWord[colIdx] ?? ''
-                const isCursor = colIdx === currentWord.length
                 return (
                   <div
                     key={colIdx}
-                    className={`poople-box flex items-center justify-center uppercase select-none ${
-                      isCursor ? '!border-[#915d36] dark:!border-[#c48b5c]' : ''
-                    }`}
+                    className="poople-box flex items-center justify-center uppercase select-none"
                   >
                     {letter}
                   </div>
@@ -448,34 +450,45 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
         </div>
 
         {!solved && (
-          <div className="mx-auto w-full max-w-[26rem] pt-1" aria-label="On-screen keyboard">
-            {KEYBOARD_ROWS.map((row, rowIdx) => (
-              <div key={rowIdx} className="flex justify-center">
-                {row.map((k) => {
-                  const isAction = k === 'Enter' || k === 'Backspace'
-                  return (
-                    <button
-                      key={k}
-                      type="button"
-                      onClick={() => handleKey(k)}
-                      aria-label={k === 'Backspace' ? 'Backspace' : k}
-                      className={`poople-key flex cursor-pointer items-center justify-center select-none ${
-                        isAction ? 'max-w-[4rem] grow-[1.6] px-1 text-xs sm:text-sm' : 'text-sm uppercase sm:text-base'
-                      }`}
-                    >
-                      {k === 'Backspace' ? '⌫' : k}
-                    </button>
-                  )
-                })}
-              </div>
-            ))}
+          <div className="mx-auto w-full max-w-[26rem] space-y-2 pt-1">
+            <div aria-label="On-screen keyboard">
+              {KEYBOARD_ROWS.map((row, rowIdx) => (
+                <div key={rowIdx} className="flex justify-center">
+                  {row.map((k) => {
+                    const isAction = k === 'Enter' || k === 'Backspace'
+                    return (
+                      <button
+                        key={k}
+                        type="button"
+                        onClick={() => handleKey(k)}
+                        aria-label={k === 'Backspace' ? 'Backspace' : k}
+                        className={`poople-key flex cursor-pointer items-center justify-center select-none ${
+                          isAction ? 'max-w-[4rem] grow-[1.6] px-1 text-xs sm:text-sm' : 'text-sm uppercase sm:text-base'
+                        }`}
+                      >
+                        {k === 'Backspace' ? '⌫' : k}
+                      </button>
+                    )
+                  })}
+                </div>
+              ))}
+            </div>
+            <div className="flex justify-center pt-1">
+              <button
+                type="button"
+                onClick={() => setHelpOpen(true)}
+                className="cursor-pointer text-xs text-[#666666] hover:text-[#111111] dark:text-[#909090] dark:hover:text-[#d3d3d3]"
+              >
+                How to play
+              </button>
+            </div>
           </div>
         )}
       </div>
 
       {solved && (
         <div className={`${card} space-y-3 text-center`}>
-          <h2 className="text-2xl font-bold tabular-nums">
+          <h2 className="text-2xl font-bold tabular-nums" data-testid="poople-result">
             {steps} {steps === 1 ? 'guess' : 'guesses'}{' '}
             <span className="text-base font-normal text-[#666666] dark:text-[#909090]">
               ({overPar === 0 ? 'Par' : overPar > 0 ? `+${overPar} over par` : `${overPar} under par`})
@@ -545,7 +558,8 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold">How to Play Poople</h2>
+              <div className="w-7" />
+              <h2 className="text-lg font-medium">How to play Poople</h2>
               <button
                 type="button"
                 onClick={() => setHelpOpen(false)}
@@ -555,14 +569,39 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
                 ✕
               </button>
             </div>
+            <p className="text-sm font-bold">Get to &quot;POOP&quot; in as few steps as possible</p>
+            <p className="text-sm">Each word must be exactly one letter different from the last:</p>
+            <div className="flex flex-col items-center gap-1 py-1" aria-hidden="true">
+              {['BARN', 'BORN'].map((ex) => (
+                <div key={ex} className="flex gap-1">
+                  {ex.split('').map((ch, idx) => (
+                    <span
+                      key={idx}
+                      className={`flex h-9 w-9 items-center justify-center border-2 text-lg font-bold ${
+                        idx === 1
+                          ? 'border-[#5a6c8e] bg-[#364156] text-white'
+                          : 'border-[#666666] bg-[#222222] text-white'
+                      }`}
+                    >
+                      {ch}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
             <p className="text-sm">
-              Turn the starting word into <b>POOP</b> in as few guesses as possible.
+              A random starting word is chosen daily. Can you find the shortest path? Letters that match POOP in the
+              same position turn brown.
             </p>
-            <ul className="list-disc space-y-1 pl-5 text-xs text-[#666666] dark:text-[#909090]">
-              <li>Each word must be a valid 4-letter word in the dictionary.</li>
-              <li>Each guess must differ by exactly one letter from the word above it.</li>
-              <li>Letters that match POOP in the same position turn brown.</li>
-            </ul>
+            <div className="pt-1 text-center">
+              <button
+                type="button"
+                onClick={() => setHelpOpen(false)}
+                className="cursor-pointer text-base font-medium text-[#666666] hover:text-[#111111] dark:text-[#909090] dark:hover:text-[#d3d3d3]"
+              >
+                Click here to play!
+              </button>
+            </div>
           </div>
         </div>
       )}

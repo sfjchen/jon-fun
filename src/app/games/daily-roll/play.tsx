@@ -263,10 +263,9 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
 
   const live = computeLiveState(puzzle, run, now)
   const countdown = run.startedAt === null ? 0 : Math.max(0, Math.ceil((run.startedAt - now) / 1000))
-  const confirmingGiveUp = helpOpen && giveUpUntil > now
+  const confirmingGiveUp = giveUpUntil > now
   const poolSize = puzzle.category.numeric ? null : (puzzle.category.answers?.length ?? 0)
   const multColor = MULT_COLORS[Math.min(MULT_COLORS.length - 1, Math.max(0, live.mult - 1))]
-  const levelWord = LEVEL_WORDS[live.mult] ?? ''
   const snowball = dailyRollSnowball(puzzle.category, live.replay.n)
   const [before, setBefore] = useState<DailyRollRarity | null>(null)
   const firsts = dailyRollFirsts(live.replay.foundNames, before)
@@ -579,128 +578,160 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
           </label>
         </div>
       ) : (
-        <div className={`${card} space-y-3`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="dr-display text-2xl font-black tracking-tight sm:text-3xl">{puzzle.category.name}</h2>
-                <button
-                  type="button"
-                  onClick={() => setHelpOpen(true)}
-                  aria-label="How to play Daily Roll"
-                  className="flex h-5 w-5 items-center justify-center rounded-full border border-[#1F3954] text-[11px] font-bold text-[#8DA5BB] hover:border-[#2F7FB5] hover:text-[#2F7FB5]"
-                >
-                  ?
-                </button>
+        <div className="space-y-3">
+          <div className={`${card} space-y-3`}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="grid grid-cols-3 gap-1.5 text-center tabular-nums">
+                <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/75 px-3 py-1.5 text-left">
+                  <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">Time</p>
+                  <p
+                    className={`text-lg leading-tight font-extrabold ${
+                      live.timeLeftS <= 8 && run.startedAt !== null && !run.over ? 'text-[#E4532A]' : ''
+                    }`}
+                    data-testid="daily-roll-clock"
+                  >
+                    {Math.ceil(live.timeLeftS)}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/75 px-3 py-1.5 text-left">
+                  <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">Named</p>
+                  <p className="text-lg leading-tight font-extrabold">{live.replay.n}</p>
+                </div>
+                <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/75 px-3 py-1.5 text-left">
+                  <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">Score</p>
+                  <p className="text-lg leading-tight font-extrabold">{live.replay.score.toLocaleString()}</p>
+                </div>
               </div>
-              <p className="text-xs text-[#8DA5BB]">
-                Edition #{puzzle.editionId} · {puzzle.category.unit}
-                {poolSize !== null ? ` (${live.replay.n}/${poolSize})` : ` (${live.replay.n})`}
-              </p>
+              <button
+                type="button"
+                onClick={() => setHelpOpen(true)}
+                aria-label="How to play Daily Roll"
+                className="flex h-6 w-6 items-center justify-center rounded-full border border-[#1F3954] text-xs font-bold text-[#8DA5BB] hover:border-[#2F7FB5] hover:text-[#2F7FB5]"
+              >
+                ?
+              </button>
             </div>
-            <div className="grid grid-cols-3 gap-1.5 text-center tabular-nums">
-              <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/70 px-2.5 py-1">
-                <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">
-                  {levelWord || 'Mult'}
-                </p>
-                <p className="text-sm font-extrabold" style={{ color: multColor }}>
-                  {live.mult}×
-                </p>
-              </div>
-              <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/70 px-2.5 py-1">
-                <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">Score</p>
-                <p className="text-sm font-extrabold">{live.replay.score.toLocaleString()}</p>
-              </div>
-              <div className="rounded-xl border border-[#1F3954] bg-[#0A1622]/70 px-2.5 py-1">
-                <p className="text-[10px] font-bold tracking-wider text-[#8DA5BB] uppercase">Time</p>
-                <p
-                  className={`text-sm font-extrabold ${
-                    live.timeLeftS <= 8 && run.startedAt !== null && !run.over ? 'text-[#E4532A]' : ''
-                  }`}
-                  data-testid="daily-roll-clock"
-                >
-                  {live.timeLeftS.toFixed(1)}s
-                </p>
-              </div>
-            </div>
-          </div>
 
-          <SnowballHill
-            count={live.replay.n}
-            mult={live.mult}
-            whiteout={live.replay.whiteoutBonus > 0}
-            active={run.startedAt !== null && !run.over}
-            toastText={toastText}
-          />
-
-          {live.replay.n > 0 && (
-            <p className="text-center text-xs font-medium text-[#8DA5BB]">
-              ⛄ {snowball.height} tall · {snowball.tall}
-            </p>
-          )}
-
-          {(live.mult > 1 || live.prog > 0) && !run.over && (
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs text-[#8DA5BB]">
-                <span className="flex items-center gap-1.5 font-semibold">
-                  <span>Streak</span>
-                  <span className="flex gap-1">
+            {!run.over && (
+              <div className="flex items-center gap-3 rounded-xl border border-[#1F3954] bg-[#0A1622]/75 px-3 py-2">
+                <span className="dr-display text-2xl leading-none font-black" style={{ color: multColor }}>
+                  x{live.mult}
+                </span>
+                <div className="flex-1 space-y-1.5">
+                  <div className="grid grid-cols-3 gap-1.5">
                     {Array.from({ length: DAILY_ROLL_STEP }, (_, i) => (
                       <span
                         key={i}
-                        className="inline-block h-2 w-4 rounded-full transition-colors"
+                        className="h-2.5 rounded-sm transition-colors"
                         style={{
-                          backgroundColor: i < live.prog ? multColor : 'rgba(148,163,184,0.35)',
+                          backgroundColor: i < live.prog ? multColor : '#1C324B',
                         }}
                       />
                     ))}
-                  </span>
-                </span>
-                <span className="tabular-nums">
-                  Stall drop in {Math.max(0, DAILY_ROLL_STALL_S - live.stallS).toFixed(1)}s
-                </span>
+                  </div>
+                  <div className="h-1 w-full overflow-hidden rounded-full bg-[#1F3954]">
+                    <div
+                      className="h-full rounded-full transition-[width] duration-100 motion-reduce:transition-none"
+                      style={{ width: `${stallPct}%`, backgroundColor: '#E4532A' }}
+                    />
+                  </div>
+                </div>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1F3954]">
-                <div
-                  className="h-full rounded-full transition-[width] duration-100 motion-reduce:transition-none"
-                  style={{ width: `${stallPct}%`, backgroundColor: multColor }}
-                />
+            )}
+
+            {!run.over && (
+              <div className="text-center">
+                <p className="text-xs font-bold tracking-widest text-[#8DA5BB] uppercase">Today&apos;s category</p>
+                <h2 className="dr-display text-3xl font-black tracking-tight text-[#5492E2] sm:text-4xl">
+                  {puzzle.category.name}
+                </h2>
               </div>
+            )}
+
+            <SnowballHill
+              count={live.replay.n}
+              mult={live.mult}
+              whiteout={live.replay.whiteoutBonus > 0}
+              active={run.startedAt !== null && !run.over}
+              toastText={toastText}
+            />
+
+            <div className="flex items-center justify-between gap-2">
+              <span className="rounded-md bg-[#1C324B] px-2 py-1 text-[11px] font-semibold text-[#8DA5BB]">
+                {live.replay.n > 0 ? `⛄ ${snowball.height} · ${snowball.tall}` : 'Size of a marble'}
+              </span>
+              <span className="text-[11px] text-[#8DA5BB]">
+                #{puzzle.editionId} · {puzzle.category.unit}
+                {poolSize !== null ? ` (${live.replay.n}/${poolSize})` : ''}
+              </span>
             </div>
-          )}
+
+            {confirmingGiveUp && !run.over && (
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#1F3954] bg-[#0A1622]/90 px-3 py-2">
+                <span className="text-xs font-bold text-[#E7F0F7]">End this round?</span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={giveUp}
+                    className="rounded-full border border-[#1F3954] bg-[#112236] px-3 py-1 text-xs font-bold text-[#8DA5BB] hover:text-white"
+                  >
+                    End it
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGiveUpUntil(0)}
+                    className="rounded-full bg-[#5492E2] px-3.5 py-1 text-xs font-bold text-white shadow-[0_2px_0_#2C5E9E]"
+                  >
+                    Keep playing
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       )}
 
       {run.startedAt !== null && !run.over && (
-        <form
-          key={shakeCount}
-          onSubmit={submitGuess}
-          className={`${card} flex gap-2 ${shakeCount > 0 ? 'dr-shake' : ''}`}
-        >
-          <input
-            ref={inputRef}
-            type="text"
-            value={draft}
-            onChange={(e) => {
-              const val = e.target.value
-              setDraft(val)
-              if (autoAccept) acceptGuess(val.trim(), false)
-            }}
-            placeholder={puzzle.category.placeholder ?? 'Type an answer, press Enter'}
-            autoComplete="off"
-            autoCorrect="off"
-            spellCheck={false}
-            readOnly={countdown > 0}
-            className="min-h-11 flex-1 rounded-2xl border-2 border-[#67c3f3] bg-[var(--ink-bg)] px-3.5 text-sm sm:text-base"
-          />
-          <button
-            type="submit"
-            disabled={countdown > 0}
-            className="min-h-11 shrink-0 rounded-full bg-[#4c88d8] px-5 text-sm font-bold text-white shadow-[0_3px_0_#2b5ea3] transition-colors hover:bg-[#5c96e4] active:translate-y-0.5"
+        <div className="space-y-2">
+          <form
+            key={shakeCount}
+            onSubmit={submitGuess}
+            className={`flex gap-2 ${shakeCount > 0 ? 'dr-shake' : ''}`}
           >
-            {countdown || 'Go'}
-          </button>
-        </form>
+            <input
+              ref={inputRef}
+              type="text"
+              value={draft}
+              onChange={(e) => {
+                const val = e.target.value
+                setDraft(val)
+                if (autoAccept) acceptGuess(val.trim(), false)
+              }}
+              placeholder={puzzle.category.placeholder ?? 'Type an answer, press Enter'}
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              readOnly={countdown > 0}
+              className="min-h-12 flex-1 rounded-2xl border-2 border-[#67c3f3] bg-[#0E1E2E] px-4 text-sm text-[#E7F0F7] placeholder:text-[#8DA5BB] sm:text-base"
+            />
+            <button
+              type="submit"
+              disabled={countdown > 0}
+              className="min-h-12 shrink-0 rounded-full bg-[#5492E2] px-5 text-sm font-extrabold text-white shadow-[0_3px_0_#2C5E9E] transition hover:brightness-105 active:translate-y-0.5"
+            >
+              {countdown || 'Go'}
+            </button>
+          </form>
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => setGiveUpUntil(nowMs() + 6000)}
+              className="rounded-full border border-[#1F3954] bg-[#112236] px-3.5 py-1.5 text-xs font-bold text-[#8DA5BB] transition hover:border-[#2F7FB5] hover:text-white"
+            >
+              Give up
+            </button>
+          </div>
+        </div>
       )}
 
       {run.over && (
@@ -729,7 +760,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
           </p>
           <button
             type="button"
-            className={button}
+            className="rounded-full bg-[#5492E2] px-6 py-2.5 text-sm font-extrabold text-white shadow-[0_3px_0_#2C5E9E] transition hover:brightness-105 active:translate-y-0.5"
             data-hotkey="s"
             onClick={async () => {
               try {

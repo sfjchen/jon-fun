@@ -200,10 +200,11 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
   const triviaNote = extraField(city, 'orangeText')
   const triviaTitle = extraField(city, 'title')
   const countryFlag = extraField(city, 'countryFlag')
+  const roundStarted = welcomeDismissed || moves.length > 0 || Boolean(draftPin) || revealed
 
   return (
-    <section className="maptap-board space-y-2" data-testid="maptap-play">
-      <div className="flex items-center justify-between rounded-t-md bg-[#44f8fb] px-4 py-1.5 text-sm font-bold text-[#000011]">
+    <section className="maptap-board" data-testid="maptap-play">
+      <div className="flex items-center justify-between bg-[#44f8fb] px-4 py-1.5 text-sm font-bold text-[#000011]">
         <button
           type="button"
           onClick={() => setHelpOpen(true)}
@@ -219,26 +220,34 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
 
       {playing && city && (
         <div className="relative">
-          <div className="pointer-events-none absolute top-2 right-3 left-3 z-10 flex items-start justify-between gap-2">
-            <div className="inline-flex flex-col items-center border-2 border-[#44f8fb] bg-[#000011]/90 px-1.5 pt-0.5 leading-none">
+          <div className="pointer-events-none absolute top-2 right-3 left-3 z-10 flex items-start justify-center">
+            <div className="absolute top-0 left-0 inline-flex flex-col items-center border-2 border-[#44f8fb] bg-[#000011]/90 px-1.5 pt-0.5 leading-none">
               <span className="text-sm text-[#44f8fb] uppercase">Score</span>
               <p className="maptap-score text-3xl font-extrabold text-white tabular-nums">
                 {String(totalScore).padStart(3, '0')}
               </p>
             </div>
 
-            <div className="rounded-lg border border-[#44f8fb]/50 bg-[#000011]/90 px-3 py-1.5 text-right shadow-md">
-              <p className="text-sm font-bold text-white sm:text-base">
-                {countryFlag ? `${countryFlag} ` : ''}
-                {city.name}
-              </p>
-              {revealed && revealedResult && (
-                <p className="font-mono text-xs font-bold tabular-nums" style={{ color: scoreColor(revealedResult.score) }}>
-                  {roundMark(revealedResult.score)} {revealedResult.distanceKm.toLocaleString('en-US')} km · +
-                  {revealedResult.score * MAPTAP_WEIGHTS[revealRound]!}
+            {roundStarted && (
+              <div className="px-22 text-center [text-shadow:0_1px_4px_rgba(0,0,17,0.95),0_0_12px_rgba(0,0,17,0.85)]">
+                <p className="text-base leading-tight font-bold text-white sm:text-xl">
+                  Find{' '}
+                  <span className="text-[#44f8fb]">
+                    {countryFlag ? `${countryFlag} ` : ''}
+                    {city.name}
+                  </span>
                 </p>
-              )}
-            </div>
+                <p className="mt-0.5 text-[11px] font-semibold tracking-[0.18em] text-white/80 uppercase">
+                  Round {Math.min(activeIndex + 1, MAPTAP_ROUNDS)} of {MAPTAP_ROUNDS}
+                </p>
+                {revealed && revealedResult && (
+                  <p className="mt-0.5 font-mono text-xs font-bold tabular-nums" style={{ color: scoreColor(revealedResult.score) }}>
+                    {roundMark(revealedResult.score)} {revealedResult.distanceKm.toLocaleString('en-US')} km · +
+                    {revealedResult.score * MAPTAP_WEIGHTS[revealRound]!}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           <div
@@ -318,7 +327,7 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
       )}
 
       {!playing && (
-        <div className={`${panel} space-y-3 text-center`}>
+        <div className={`${panel} mt-2 space-y-3 text-center`}>
           <p className="text-xs font-semibold tracking-wide text-[#99f8fb] uppercase">
             MapTap #{puzzle.editionId} · {puzzle.date}
           </p>
