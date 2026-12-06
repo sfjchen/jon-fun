@@ -126,7 +126,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     puzzle.clues.find((c) => c.direction === direction && c.cells.includes(active)) ??
     puzzle.clues.find((c) => c.cells.includes(active))
   const paused = run.activeSince === null && !run.complete
-  const { area, pinned } = usePinnedBar<HTMLDivElement>()
+  const { area, bar, pinned, gap } = usePinnedBar<HTMLDivElement>()
   // The running clock counts whole seconds like the original. A solved grid shows the saved time, rounded to nearest.
   const seconds = (run.complete ? Math.round : Math.floor)(miniElapsed(run, clock) / 1000)
   useEffect(() => {
@@ -375,8 +375,9 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
       {rebus && <p className="text-sm">Rebus: type several letters, then Enter. Escape exits.</p>}
       <div ref={area} className="mx-auto w-full max-w-sm space-y-2">
         {/* Keeps the grid in place while the pinned clue bar is lifted out of the page flow. */}
-        {pinned && <div aria-hidden className="min-h-12" />}
+        {pinned && <div aria-hidden style={{ height: gap }} />}
         <div
+          ref={bar}
           role="status"
           aria-live="polite"
           className={
