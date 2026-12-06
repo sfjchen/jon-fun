@@ -49,8 +49,6 @@ import { plainForDay } from './plain'
 import { noillirkForDay } from './noillirk'
 import { perceptleForDay } from './perceptle'
 import { poopleForDay } from './poople'
-import { minuteCrypticForDay } from './minute-cryptic'
-import { crypticParDelta, isCrypticSolved } from '../minute-cryptic'
 import { headcountForDay } from './headcount'
 import { chainleJudge } from './chainle'
 import { publisherOrbsForDay } from './publisher-orbs'
@@ -498,27 +496,6 @@ export const VERIFIERS: Record<GameId, Verifier> = {
               puzzleId: String(sheet.editionId),
             },
           }
-    },
-  ),
-  'minute-cryptic': verifier(
-    z.object({
-      guess: z.string().min(1).max(64),
-      hintsUsed: z.number().int().min(0).max(10),
-      lettersRevealed: z.number().int().min(0).max(64),
-    }),
-    async (day, body) => {
-      const sheet = await minuteCrypticForDay(day)
-      if (!isCrypticSolved(body.guess, sheet.answer)) return 'Incorrect answer'
-      const score = crypticParDelta(body.hintsUsed, body.lettersRevealed, sheet.par)
-      return {
-        score,
-        stats: {
-          n: score,
-          solved: true,
-          sourceDate: sheet.date,
-          puzzleId: String(sheet.editionId),
-        },
-      }
     },
   ),
 }

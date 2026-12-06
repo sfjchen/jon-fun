@@ -45,11 +45,6 @@ export async function dailyPuzzle(
     const puzzle = await poopleForDay(day)
     return { day, sourceDate: puzzle.date, puzzle }
   }
-  if (game === 'minute-cryptic') {
-    const { minuteCrypticForDay } = await import('./minute-cryptic')
-    const puzzle = await minuteCrypticForDay(day)
-    return { day, sourceDate: puzzle.date, puzzle }
-  }
   if (game === 'worldle') {
     const { worldleForDay } = await import('./worldle')
     const puzzle = await worldleForDay(day)
