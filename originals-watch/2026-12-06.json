@@ -6773,8 +6773,7 @@
     "/assets/sparks-BB6USXm0.js": [
      "FIRE",
      "GOOGLE"
-    ],
-    "https://analytics.eliottgandiolle.fr/script.js": []
+    ]
    },
    "dataShape": [
     "editionId:number",
@@ -7255,7 +7254,7 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-6xDONp22.js",
+    "/assets/index-DU1M9TuC.js",
     "/assets/skins-Dp1CorRZ.js"
    ],
    "stylesheets": [
@@ -9183,7 +9182,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-6xDONp22.js": [
+    "/assets/index-DU1M9TuC.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
@@ -9265,8 +9264,8 @@
   },
   "orbs": {
    "scripts": [
-    "/assets/RootErrorBoundary-D3o4RAsl.js",
-    "/assets/main-DKehqknN.js"
+    "/assets/RootErrorBoundary-CCPleDaV.js",
+    "/assets/main-obD_i7tg.js"
    ],
    "stylesheets": [
     "/assets/RootErrorBoundary-D4-2LcO_.css",
@@ -10293,7 +10292,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/RootErrorBoundary-D3o4RAsl.js": [
+    "/assets/RootErrorBoundary-CCPleDaV.js": [
      "/api/auth/claim-profile",
      "/api/auth/me",
      "/api/beta/status",
@@ -10301,7 +10300,7 @@
      "STATS_RELEASE",
      "close"
     ],
-    "/assets/main-DKehqknN.js": [
+    "/assets/main-obD_i7tg.js": [
      "ACTIVE_TIME_BUCKET_MS",
      "ACTIVE_TIME_CAP_MS",
      "ACTIVE_TIME_MAX_BUCKET",
@@ -11206,17 +11205,35 @@
   },
   "chainle": {
    "scripts": [
-    "/assets/index-DaGi9Vda.js",
+    "/assets/index-B1kp1vp5.js",
     "/assets/modulepreload-polyfill-P2Xu9kJm.js",
     "https://scripts.mediavine.com/tags/651f3629-ec5a-457e-b857-ae91d5a69c76.js"
    ],
    "stylesheets": [
-    "/assets/index-DvyhW0MZ.css"
+    "/assets/index-CmUbXLG5.css"
    ],
    "cssRules": {
-    "/assets/index-DvyhW0MZ.css": [
+    "/assets/index-CmUbXLG5.css": [
      "#root",
      "*,:before,:after",
+     ".account .archive__note a",
+     ".account__actions",
+     ".account__actions .settings__change:disabled",
+     ".account__address",
+     ".account__body",
+     ".account__body .logbook__account",
+     ".account__error",
+     ".account__field",
+     ".account__field:focus-within",
+     ".account__form",
+     ".account__heading",
+     ".account__input",
+     ".account__input:focus",
+     ".account__label",
+     ".account__name",
+     ".account__plate",
+     ".account__sync,.account__note",
+     ".account__text",
      ".archive",
      ".archive--closing::backdrop",
      ".archive--closing[open]",
@@ -11267,6 +11284,33 @@
      ".btn-float",
      ".btn:disabled",
      ".btn__label",
+     ".chains .archive__scroll",
+     ".chains-button",
+     ".chains-button__gap",
+     ".chains-button__new",
+     ".chains__hang",
+     ".chains__head",
+     ".chains__list",
+     ".chains__lock",
+     ".chains__name",
+     ".chains__row",
+     ".chains__row--locked",
+     ".chains__row--locked .chains__head",
+     ".chains__row--locked .chains__sample canvas",
+     ".chains__row--locked .chains__state",
+     ".chains__row--locked:after",
+     ".chains__row--locked:hover",
+     ".chains__row--on .chains__state",
+     ".chains__row--on,.chains__row--on:hover",
+     ".chains__row--on:after",
+     ".chains__row:focus-visible",
+     ".chains__row:hover",
+     ".chains__row:not(.chains__row--on,.chains__row--locked) .chains__state",
+     ".chains__sample",
+     ".chains__sample--capped",
+     ".chains__state",
+     ".chains__trial-actions",
+     ".chains__try",
      ".corner",
      ".dist",
      ".dist__area",
@@ -11302,6 +11346,9 @@
      ".home__actions",
      ".home__actions .btn",
      ".home__actions,.final__actions",
+     ".home__actions--row",
+     ".home__actions--row .btn",
+     ".home__actions--row .btn-float",
      ".home__archive",
      ".home__archive p",
      ".home__date,.home__record",
@@ -11347,6 +11394,24 @@
      ".howto__summary-title",
      ".howto__title",
      ".howto__words",
+     ".logbook",
+     ".logbook__account",
+     ".logbook__account:focus-visible",
+     ".logbook__account:hover",
+     ".logbook__note",
+     ".logbook__stat",
+     ".logbook__stat dd",
+     ".logbook__stat dt",
+     ".logbook__stat+.logbook__stat",
+     ".logbook__stats",
+     ".mount-test",
+     ".mount-test p",
+     ".mount-test__canvas",
+     ".mount-test__controls",
+     ".mount-test__handle",
+     ".mount-test__handle:is(:hover,:focus-visible,:active)",
+     ".mount-test__stage",
+     ".mount-test__word",
      ".note",
      ".note--error",
      ".plate",
@@ -11401,7 +11466,12 @@
      ".round__choose button:disabled",
      ".round__format",
      ".settings",
+     ".settings__change",
+     ".settings__change,.chains__row:not(.chains__row--on,.chains__row--locked) .chains__state",
+     ".settings__change:focus-visible",
+     ".settings__change:hover:not(:disabled),.chains__row:not(.chains__row--on,.chains__row--locked):hover .chains__state",
      ".settings__hint",
+     ".settings__hint--name",
      ".settings__knob",
      ".settings__label",
      ".settings__list",
@@ -11410,6 +11480,7 @@
      ".settings__text",
      ".settings__toggle.btn--icon",
      ".settings__toggle.btn--icon:hover,.settings__toggle.btn--icon[aria-expanded=true]",
+     ".settings__toggle:hover .chains-button__gap,.settings__toggle[aria-expanded=true] .chains-button__gap",
      ".settings__toggle:hover .settings__knob,.settings__toggle[aria-expanded=true] .settings__knob",
      ".span",
      ".span--hero",
@@ -11418,6 +11489,12 @@
      ".sr-only",
      ".status",
      ".status code",
+     ".streak-note",
+     ".streak__line",
+     ".streak__line strong",
+     ".streak__new",
+     ".streak__new:focus-visible",
+     ".streak__new:hover",
      ".switch",
      ".switch--on",
      ".switch--on .switch__knob",
@@ -11455,19 +11532,26 @@
      "@keyframes archive-exit",
      "@keyframes archive-fade",
      "@keyframes archive-fade-out",
+     "@keyframes chains-on",
+     "@keyframes chains-ring",
      "@keyframes march",
      "@keyframes rate-pop",
      "@media (height<=34rem) and (width>=40.01rem)",
+     "@media (hover:none)",
      "@media (prefers-reduced-motion:reduce)",
+     "@media (width<=26rem)",
+     "@media (width<=30rem)",
      "@media (width<=40rem)",
      "@media (width<=40rem) and (height<=40rem)",
+     "@media (width<=40rem),(height<=34rem)",
      "[hidden]",
      "body",
      "html,body"
     ]
    },
    "scriptTokens": {
-    "/assets/index-DaGi9Vda.js": [
+    "/assets/index-B1kp1vp5.js": [
+     "/api/account",
      "/api/daily",
      "DOCUMENT_POSITION_CONTAINED_BY",
      "DOCUMENT_POSITION_CONTAINS",
@@ -11475,7 +11559,8 @@
      "DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC",
      "DOCUMENT_POSITION_PRECEDING",
      "close",
-     "miss"
+     "miss",
+     "streak"
     ],
     "https://scripts.mediavine.com/tags/651f3629-ec5a-457e-b857-ae91d5a69c76.js": [
      "BROWSER_ALIASES_MAP",
