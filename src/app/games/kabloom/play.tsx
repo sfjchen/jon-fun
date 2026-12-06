@@ -200,40 +200,44 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
 
         {!run.over && (
           <div className="kb-col">
-            <div className="kb-bubble">
-              <div className="kb-bubble__head">
-                <p className="kb-label">
-                  {run.start === null && !waiting
-                    ? 'THE VOLCANO · NEW GAME'
-                    : `QUESTION ${waiting ? round : round + 1} OF ${KABLOOM_ROUNDS}`}
-                </p>
-                {(run.start !== null || waiting) && (
-                  <span className="kb-flags" aria-hidden="true">
-                    {puzzle.rounds.map((_, i) => {
-                      const done = i < cleared
-                      const active = !waiting && i === round
-                      return (
-                        <svg
-                          key={i}
-                          className={`kb-flag${done ? ' kb-flag--done' : active ? ' kb-flag--now' : ''}`}
-                          viewBox="0 0 5 9"
-                          shapeRendering="crispEdges"
-                        >
-                          <rect x="0" y="0" width="1" height="9" fill="#bfa675" className="kb-flag__pole" />
-                          {(done || active) && (
-                            <path d="M1 0h4v2.5h-2.5v1h-1.5z" className="kb-flag__cloth" />
-                          )}
-                        </svg>
-                      )
-                    })}
-                  </span>
+            <div className="kb-bubble-wrap">
+              <div className="kb-bubble">
+                <div className="kb-bubble__head">
+                  <p className="kb-label">
+                    {run.start === null && !waiting
+                      ? 'THE VOLCANO · NEW GAME'
+                      : waiting
+                        ? `QUESTION ${round} · RIGHT`
+                        : `QUESTION ${round + 1} OF ${KABLOOM_ROUNDS}`}
+                  </p>
+                  {(run.start !== null || waiting) && (
+                    <span className="kb-flags" aria-hidden="true">
+                      {puzzle.rounds.map((_, i) => {
+                        const done = i < cleared
+                        const active = !waiting && i === round
+                        return (
+                          <svg
+                            key={i}
+                            className={`kb-flag${done ? ' kb-flag--done' : active ? ' kb-flag--now' : ''}`}
+                            viewBox="0 0 5 9"
+                            shapeRendering="crispEdges"
+                          >
+                            <rect x="0" y="0" width="1" height="9" fill="#bfa675" className="kb-flag__pole" />
+                            {(done || active) && (
+                              <path d="M1 0h4v2.5h-2.5v1h-1.5z" className="kb-flag__cloth" />
+                            )}
+                          </svg>
+                        )
+                      })}
+                    </span>
+                  )}
+                </div>
+                {run.start === null && !waiting ? (
+                  <p className="kb-prompt">Zzz... Seven questions. Run out of time and... KABOOM.</p>
+                ) : (
+                  !waiting && prompt && <h2 className="kb-prompt">{prompt.prompt}</h2>
                 )}
               </div>
-              {run.start === null && !waiting ? (
-                <p className="kb-prompt">Zzz... Seven questions. Run out of time and... KABOOM.</p>
-              ) : (
-                prompt && <h2 className="kb-prompt">{prompt.prompt}</h2>
-              )}
             </div>
           </div>
         )}
@@ -317,73 +321,79 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
           </button>
         )}
 
-        {/* The verdict sits right above the answer field in a parchment pixel card. */}
-        <p role="status" className={note ? 'kb-status kb-status--toast' : 'kb-status'}>
-          {note}
-        </p>
-
-        {!run.over && (waiting || answering) && (cleared > 0 || canGiveUp || waiting) && (
-          <div className="kb-stack-top">
-            <div>
-              {cleared > 0 && (
-                <button
-                  type="button"
-                  className="kb-used-tab"
-                  aria-expanded={showUsed}
-                  onClick={() => setShowUsed((s) => !s)}
-                >
-                  Your answers {showUsed ? '▼' : '▲'}
-                </button>
-              )}
-            </div>
-            <div>
-              {waiting && (
-                <span className="kb-pennant-green" aria-label="Still standing">
-                  ✓ STILL STANDING
-                </span>
-              )}
-              {canGiveUp && (
-                <button
-                  type="button"
-                  className="kb-pennant-giveup"
-                  onClick={() => {
-                    setHint(null)
-                    setNote('You gave up.')
-                    save({ ...run, over: true })
-                  }}
-                >
-                  Give up
-                </button>
-              )}
-            </div>
-          </div>
-        )}
-
-        {showUsed && cleared > 0 && !run.over && (
-          <div className="kb-used">
-            {run.moves.map((m) => (
-              <span key={m.id} className="kb-used__chip">
-                {label(m.id)}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {waiting && (
-          <button
-            className="kb-next-q"
-            data-hotkey="Enter Space"
-            onClick={() => {
-              setShowUsed(false)
-              save({ ...run, start: Date.now() })
-            }}
+        {/* The verdict sits right above the answer field in a parchment pixel card; cleared status stays sr-only. */}
+        <div className="kb-dock">
+          <p
+            role="status"
+            className={note ? (waiting ? 'sr-only' : run.over ? 'kb-status' : 'kb-status kb-status--toast') : 'kb-status'}
           >
-            <span>Next question</span>
-            <svg width="12" height="14" viewBox="0 0 6 7" shapeRendering="crispEdges" aria-hidden="true">
-              <path d="M2 0h2v1h-2zM1 1h4v1h-4zM0 2h6v1h-6zM2 3h2v4h-2z" fill="currentColor" />
-            </svg>
-          </button>
-        )}
+            {note}
+          </p>
+
+          {!run.over && (waiting || answering) && (cleared > 0 || canGiveUp || waiting) && (
+            <div className={`kb-stack-top${answering ? ' kb-stack-top--answering' : ''}`}>
+              <div>
+                {cleared > 0 && (
+                  <button
+                    type="button"
+                    className="kb-used-tab"
+                    aria-expanded={showUsed}
+                    onClick={() => setShowUsed((s) => !s)}
+                  >
+                    Your answers {showUsed ? '▼' : '▲'}
+                  </button>
+                )}
+              </div>
+              <div>
+                {waiting && (
+                  <span className="kb-pennant-green" aria-label="Still standing">
+                    ✓ STILL STANDING
+                  </span>
+                )}
+                {canGiveUp && (
+                  <button
+                    type="button"
+                    className="kb-pennant-giveup"
+                    onClick={() => {
+                      setHint(null)
+                      setNote('You gave up.')
+                      save({ ...run, over: true })
+                    }}
+                  >
+                    Give up
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {showUsed && cleared > 0 && !run.over && (
+            <div className="kb-used">
+              {run.moves.map((m) => (
+                <span key={m.id} className="kb-used__chip">
+                  {label(m.id)}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {waiting && (
+            <button
+              className="kb-next-q"
+              data-hotkey="Enter Space"
+              onClick={() => {
+                setShowUsed(false)
+                setNote('')
+                save({ ...run, start: Date.now() })
+              }}
+            >
+              <span>Next question</span>
+              <svg width="17.5" height="20" viewBox="0 0 7 8" shapeRendering="crispEdges" aria-hidden="true">
+                <path d="M3 0h1v1h1v1h1v1h1v1H5v4H2V4H0V3h1V2h1V1h1z" fill="currentColor" />
+              </svg>
+            </button>
+          )}
+        </div>
 
         {answering && clock && prompt && (
           <form

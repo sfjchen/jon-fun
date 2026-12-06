@@ -70,7 +70,7 @@
 }
 
 .famous-hero-title {
-  font-size: clamp(2.15rem, 8.5vw, 3.1rem);
+  font-size: clamp(2.35rem, 9.5vw, 3.25rem);
   font-weight: 800;
   line-height: 1.03;
   letter-spacing: -0.03em;
@@ -81,8 +81,8 @@
 .famous-highlight {
   display: inline-block;
   padding: 0 3px;
-  border-bottom: 4px solid var(--highlight);
-  line-height: 1.05;
+  background: linear-gradient(transparent 54%, rgba(251, 188, 4, 0.55) 54%);
+  line-height: 1.15;
   font-weight: 700;
   color: var(--ink);
 }
@@ -186,7 +186,7 @@
   background: var(--paper-card);
   border-radius: 999px;
   padding: 6px 14px;
-  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.08);
+  box-shadow: 0 1px 4px rgba(60, 64, 67, 0.14);
   font-size: 0.8125rem;
 }
 

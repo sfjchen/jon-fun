@@ -21,8 +21,8 @@ import {
 import { logResult } from '@/lib/results'
 import './famous.css'
 
-const CHART_W = 240
-const CHART_H = 88
+const CHART_W = 560
+const CHART_H = 190
 const REVEAL_MS = 550
 const CATEGORIES = [
   ['Actors', 'actors'],
@@ -154,7 +154,7 @@ function TrendChart({
     <div className="space-y-1">
       <svg
         viewBox={`0 0 ${CHART_W} ${CHART_H}`}
-        className="h-28 w-full bg-transparent"
+        className="h-auto w-full bg-transparent"
         role="img"
         aria-label={
           showRight
