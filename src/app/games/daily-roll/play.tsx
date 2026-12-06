@@ -457,7 +457,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
       {preStart ? (
         <div className="space-y-4">
           {/* Big DAILY ROLL logo with snowball banner */}
-          <svg viewBox="0 0 340 104" className="block h-auto w-full" role="img" aria-label="Daily Roll">
+          <svg viewBox="0 0 340 104" className="block h-auto w-full max-w-[360px]" role="img" aria-label="Daily Roll">
             <g transform="rotate(6 150 44)">
               <text
                 x="10"
@@ -572,7 +572,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
               type="checkbox"
               checked={autoAccept}
               onChange={(e) => setAutoAccept(e.target.checked)}
-              className="h-4 w-4 appearance-none rounded border border-[#4A627A] bg-[#16283B] checked:border-[#5492E2] checked:bg-[#5492E2]"
+              className="h-4 w-4 rounded border border-[#4A627A] bg-[#16283B] accent-[#5492E2]"
             />
             <span>Auto-accept answers (no Enter needed)</span>
           </label>

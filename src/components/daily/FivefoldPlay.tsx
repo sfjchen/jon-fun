@@ -207,7 +207,12 @@ export default function FivefoldPlay({ puzzle, dailyDay }: { puzzle: FivefoldPuz
               className={`grid grid-cols-5 gap-1.5 ${shake && r === run.guesses.length ? 'fivefold-shake' : ''}`}
             >
               {Array.from({ length: 5 }, (_, i) => (
-                <span key={i} className="fivefold-tile" data-mark={scored?.[i] ?? (word[i] ? 'typed' : 'empty')}>
+                <span
+                  key={i}
+                  className="fivefold-tile"
+                  data-mark={scored?.[i] ?? (word[i] ? 'typed' : 'empty')}
+                  style={scored ? ({ '--tile-i': i } as React.CSSProperties) : undefined}
+                >
                   {word[i] ?? ''}
                 </span>
               ))}

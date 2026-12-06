@@ -84,6 +84,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
   const [helpOpen, setHelpOpen] = useState(false)
   const [muted, setMuted] = useState(false)
   const [copiedFlash, setCopiedFlash] = useState(false)
+  const [showUsed, setShowUsed] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const round = run.moves.length
   const clock = run.start === null ? null : kabloomClock(puzzle, run.start, now)
@@ -207,14 +208,24 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                     : `QUESTION ${waiting ? round : round + 1} OF ${KABLOOM_ROUNDS}`}
                 </p>
                 {(run.start !== null || waiting) && (
-                  <span className="kb-ticks" aria-hidden="true">
-                    <svg width="10" height="12" viewBox="0 0 10 12" shapeRendering="crispEdges">
-                      <rect x="1" y="1" width="2" height="10" fill="#2b1b3d" />
-                      <rect x="3" y="1" width="6" height="5" fill="#3f9e56" />
-                    </svg>
-                    {puzzle.rounds.map((_, i) => (
-                      <span key={i} className={`kb-tick${i < cleared ? ' kb-tick--done' : ''}`} />
-                    ))}
+                  <span className="kb-flags" aria-hidden="true">
+                    {puzzle.rounds.map((_, i) => {
+                      const done = i < cleared
+                      const active = !waiting && i === round
+                      return (
+                        <svg
+                          key={i}
+                          className={`kb-flag${done ? ' kb-flag--done' : active ? ' kb-flag--now' : ''}`}
+                          viewBox="0 0 5 9"
+                          shapeRendering="crispEdges"
+                        >
+                          <rect x="0" y="0" width="1" height="9" fill="#bfa675" className="kb-flag__pole" />
+                          {(done || active) && (
+                            <path d="M1 0h4v2.5h-2.5v1h-1.5z" className="kb-flag__cloth" />
+                          )}
+                        </svg>
+                      )
+                    })}
                   </span>
                 )}
               </div>
@@ -286,6 +297,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
 
       <KabloomScene
         started={run.start !== null}
+        waiting={waiting}
         over={run.over}
         cleared={cleared}
         mood={mood}
@@ -304,22 +316,76 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
             WAKE THE VOLCANO
           </button>
         )}
-        {run.start === null && !run.over && round > 0 && (
-          <button
-            className="kb-btn kb-btn-lava w-full"
-            data-hotkey="Enter Space"
-            onClick={() => save({ ...run, start: Date.now() })}
-          >
-            Next question ↑
-          </button>
-        )}
 
         {/* The verdict sits right above the answer field in a parchment pixel card. */}
         <p role="status" className={note ? 'kb-status kb-status--toast' : 'kb-status'}>
           {note}
         </p>
 
-        {clock && prompt && !run.over && (
+        {!run.over && (waiting || answering) && (cleared > 0 || canGiveUp || waiting) && (
+          <div className="kb-stack-top">
+            <div>
+              {cleared > 0 && (
+                <button
+                  type="button"
+                  className="kb-used-tab"
+                  aria-expanded={showUsed}
+                  onClick={() => setShowUsed((s) => !s)}
+                >
+                  Your answers {showUsed ? '▼' : '▲'}
+                </button>
+              )}
+            </div>
+            <div>
+              {waiting && (
+                <span className="kb-pennant-green" aria-label="Still standing">
+                  ✓ STILL STANDING
+                </span>
+              )}
+              {canGiveUp && (
+                <button
+                  type="button"
+                  className="kb-pennant-giveup"
+                  onClick={() => {
+                    setHint(null)
+                    setNote('You gave up.')
+                    save({ ...run, over: true })
+                  }}
+                >
+                  Give up
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {showUsed && cleared > 0 && !run.over && (
+          <div className="kb-used">
+            {run.moves.map((m) => (
+              <span key={m.id} className="kb-used__chip">
+                {label(m.id)}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {waiting && (
+          <button
+            className="kb-next-q"
+            data-hotkey="Enter Space"
+            onClick={() => {
+              setShowUsed(false)
+              save({ ...run, start: Date.now() })
+            }}
+          >
+            <span>Next question</span>
+            <svg width="12" height="14" viewBox="0 0 6 7" shapeRendering="crispEdges" aria-hidden="true">
+              <path d="M2 0h2v1h-2zM1 1h4v1h-4zM0 2h6v1h-6zM2 3h2v4h-2z" fill="currentColor" />
+            </svg>
+          </button>
+        )}
+
+        {answering && clock && prompt && (
           <form
             className="space-y-2"
             onSubmit={(e) => {
@@ -328,46 +394,35 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
             }}
           >
             <div key={shakeCount} className={`kb-input-row items-center ${shakeCount > 0 ? 'kb-shake' : ''}`}>
-              <div
-                role="timer"
-                aria-label={clock.reading ? 'Reading time left' : 'Seconds left to answer'}
-                className="kb-ring-timer"
-              >
-                <svg
-                  width="50"
-                  height="50"
-                  viewBox="0 0 50 50"
-                  className="absolute inset-0 -rotate-90"
-                  aria-hidden="true"
-                >
-                  <circle cx="25" cy="25" r="20" fill="#2b1b3d" stroke="#1e1428" strokeWidth="6" />
+              <div role="timer" aria-label="Seconds left to answer" className="kb-crater-timer">
+                <svg width="52" height="52" viewBox="0 0 26 26" shapeRendering="crispEdges" aria-hidden="true">
+                  <circle cx="13" cy="13" r="12" fill="#3a2850" stroke="#1e1428" strokeWidth="2" />
+                  <circle cx="13" cy="13" r="9.5" fill="#594455" stroke="#1e1428" strokeWidth="1.5" />
                   <circle
-                    cx="25"
-                    cy="25"
-                    r="20"
+                    cx="13"
+                    cy="13"
+                    r="8"
                     fill="none"
-                    stroke={!clock.reading && clock.left <= 5000 ? '#ff7a2f' : '#ffc94d'}
-                    strokeWidth="5"
-                    strokeDasharray={2 * Math.PI * 20}
-                    strokeDashoffset={
-                      (1 - (clock.reading ? clock.reading / puzzle.readingMs : answerRatio)) * 2 * Math.PI * 20
-                    }
-                    strokeLinecap="round"
+                    stroke={clock.left <= 5000 ? '#ff7a2f' : '#ffc94d'}
+                    strokeWidth="2.5"
+                    strokeDasharray={2 * Math.PI * 8}
+                    strokeDashoffset={(1 - answerRatio) * 2 * Math.PI * 8}
+                    transform="rotate(-90 13 13)"
                   />
+                  <circle cx="13" cy="13" r="6" fill={clock.left <= 5000 ? '#d93a22' : '#ff7a2f'} />
                 </svg>
-                <span className="kb-ring-timer__sec">{clock.reading ? readSec : answerSec}</span>
+                <span className="kb-crater-timer__sec">{answerSec}</span>
               </div>
               <input
                 ref={input}
                 aria-label="Your answer"
-                placeholder={clock.reading ? 'Get ready…' : 'Type your answer'}
+                placeholder="Type your answer"
                 autoComplete="off"
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
                 enterKeyHint="send"
                 maxLength={80}
-                readOnly={!answering}
                 className="kb-input"
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
@@ -377,23 +432,10 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                   setHint(null)
                 }}
               />
-              <button className="kb-btn kb-btn-lava" aria-label="Send" disabled={!answering}>
+              <button className="kb-btn kb-btn-lava" aria-label="Send">
                 LOCK IN
               </button>
             </div>
-            {canGiveUp && (
-              <button
-                type="button"
-                className="kb-btn kb-btn-small"
-                onClick={() => {
-                  setHint(null)
-                  setNote('You gave up.')
-                  save({ ...run, over: true })
-                }}
-              >
-                Give up
-              </button>
-            )}
             {hint && (
               <div>
                 <button
@@ -403,16 +445,6 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                 >
                   {hint.label}?
                 </button>
-              </div>
-            )}
-            {cleared > 0 && (
-              <div className="kb-used">
-                <span>Used:</span>
-                {run.moves.map((m) => (
-                  <span key={m.id} className="kb-used__chip">
-                    {label(m.id)}
-                  </span>
-                ))}
               </div>
             )}
           </form>

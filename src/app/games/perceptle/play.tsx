@@ -6,6 +6,7 @@
  * Stores raw errors in localStorage, scores via Gaussian error curves and logs once finished.
  */
 
+import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import type { PerceptlePuzzle } from '@/lib/daily/perceptle'
@@ -62,6 +63,14 @@ function playClick(ctx: AudioContext | null, whenSec: number, freq = 1000, gainV
     osc.start(whenSec)
     osc.stop(whenSec + 0.05)
   } catch {}
+}
+
+/** Formats YYYY-MM-DD as "Sunday, Nov 29" matching perceptle.net's title subtitle. */
+function formatPerceptleDate(day: string): string {
+  const [y, m, d] = day.split('-').map(Number)
+  if (!y || !m || !d) return day
+  const dt = new Date(Date.UTC(y, m - 1, d))
+  return dt.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' })
 }
 
 /** Reads stored raw errors from localStorage. */
@@ -751,7 +760,7 @@ function EventStage({
 
   return (
     <div className="space-y-3">
-      <div className="relative overflow-hidden border border-[rgba(230,237,243,0.16)] bg-[#0c1014]">
+      <div className="relative min-h-[260px] overflow-hidden border border-[rgba(230,237,243,0.16)] bg-[#0c1014] sm:min-h-0">
         <canvas
           ref={canvasRef}
           className="block aspect-[8/5] w-full touch-none select-none"
@@ -944,6 +953,23 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
         </div>
       </div>
 
+      {playing && activeIndex === 0 && pendingReveal === null && (
+        <div className="flex flex-col items-center gap-2.5 py-2 text-center">
+          <h2 className="font-mono text-3xl font-bold tracking-[0.28em] text-[#e6edf3] sm:text-4xl">PERCEPTLE</h2>
+          <p className="font-mono text-xs tracking-[0.14em] text-[rgba(230,237,243,0.55)]">
+            #{puzzle.editionId} · {formatPerceptleDate(puzzle.date)}
+          </p>
+          <div className="flex items-center gap-4 py-1 text-xl" aria-hidden="true">
+            {PERCEPTLE_EVENTS.map((id) => (
+              <span key={id}>{PERCEPTLE_META[id].emoji}</span>
+            ))}
+          </div>
+          <p className="max-w-sm text-sm leading-snug text-[#e6edf3]">
+            Five tiny tests of perceptual instinct. Two minutes. One score.
+          </p>
+        </div>
+      )}
+
       {playing && activeEvent && (
         <div className="space-y-3 text-[#e6edf3]">
           <EventStage
@@ -1046,6 +1072,37 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
             )
           })}
         </ol>
+      )}
+
+      {playing && activeIndex === 0 && pendingReveal === null && (
+        <div className="flex flex-col items-center gap-3 pt-1">
+          <div className="flex w-full max-w-xs flex-col gap-2.5 sm:max-w-md sm:flex-row sm:justify-center">
+            <Link
+              href="/games/perceptle/archive"
+              className="flex min-h-11 flex-1 items-center justify-center border border-[rgba(230,237,243,0.3)] bg-transparent px-5 py-2 font-mono text-sm tracking-[0.06em] text-[#e6edf3] transition hover:border-[#2ed9ff] hover:text-[#2ed9ff]"
+            >
+              Archive
+            </Link>
+            <Link
+              href="/games/perceptle/archive"
+              className="flex min-h-11 flex-1 items-center justify-center border border-[rgba(230,237,243,0.3)] bg-transparent px-5 py-2 font-mono text-sm tracking-[0.06em] text-[#e6edf3] transition hover:border-[#2ed9ff] hover:text-[#2ed9ff]"
+            >
+              Keep playing
+            </Link>
+          </div>
+          <div className="flex items-center gap-6 pt-1 text-xs text-[rgba(230,237,243,0.55)]">
+            <button
+              type="button"
+              onClick={() => setHelpOpen(true)}
+              className="cursor-pointer hover:text-[#2ed9ff]"
+            >
+              Help
+            </button>
+            <Link href="/games/perceptle/archive" className="hover:text-[#2ed9ff]">
+              Past editions
+            </Link>
+          </div>
+        </div>
       )}
 
       <p role="status" className="min-h-5 text-sm whitespace-pre-line text-[var(--ink-muted)]">

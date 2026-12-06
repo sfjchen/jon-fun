@@ -307,8 +307,8 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
       <canvas ref={confettiRef} className="pointer-events-none fixed inset-0 z-50 h-full w-full" />
 
       <div className="space-y-3">
-        <div className="space-y-1 text-center">
-          <p className="text-[13.5px] sm:text-lg">
+        <div className="space-y-1 text-left">
+          <p className="text-[15px] sm:text-xl">
             Today I’d like to <b className="font-bold">travle</b> from{' '}
             <b className="font-bold text-[#d3869b]">{puzzle.startName}</b> to{' '}
             <b className="font-bold text-[#7daea3]">{puzzle.targetName}</b>
@@ -325,20 +325,24 @@ export default function TravlePlay({ puzzle, dailyDay }: { puzzle: TravlePuzzle;
           <button
             type="button"
             onClick={openHelp}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#7daea3] px-3.5 py-1.5 text-base font-semibold text-[#1d2021] transition-colors hover:bg-[#8ec0b5]"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#7daea3] px-3.5 py-1.5 text-sm font-semibold text-[#1d2021] transition-colors hover:bg-[#8ec0b5]"
           >
-            <span aria-hidden="true">?</span> Help
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 15.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm1.45-5.35c-.45.32-.7.63-.7 1.1v.25h-1.8v-.35c0-.95.45-1.57 1.18-2.1.62-.45.95-.8.95-1.35 0-.68-.52-1.15-1.26-1.15-.74 0-1.25.43-1.38 1.12l-1.78-.34C8.92 7.82 10.17 6.9 11.9 6.9c1.82 0 3.06 1.07 3.06 2.66 0 1.12-.57 1.88-1.51 2.59Z" />
+            </svg>
+            Help
           </button>
 
           <button
             type="button"
             onClick={copyShare}
-            className="inline-flex min-h-9 items-center gap-1.5 text-base font-semibold text-[#7daea3] transition-colors hover:underline"
+            className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-[#7daea3] transition-colors hover:underline"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
             </svg>
-            Share
+            <span className="sm:hidden">Share</span>
+            <span className="hidden sm:inline">Send this route to a friend</span>
           </button>
 
           {finished && (

@@ -1,0 +1,63 @@
+/**
+ * Night-sky runway backdrop, electric lime accent tokens, and typography matching playplain.app.
+ */
+
+.plain-board {
+  --pl-bg: #0b0d12;
+  --pl-surface: #131720;
+  --pl-surface-2: #1a202c;
+  --pl-border: rgba(255, 255, 255, 0.14);
+  --pl-fg: #f3f5f8;
+  --pl-muted: #9aa3b2;
+  --pl-lime: #d8ff2e;
+  --pl-lime-ink: #0b0d12;
+
+  background: radial-gradient(circle at 50% 0%, #1a2234 0%, #0b0d12 58%);
+  color: var(--pl-fg);
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: calc(100dvh - 110px);
+  padding: 12px 14px 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plain-inner {
+  width: 100%;
+  max-width: 42rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plain-card {
+  background: rgba(19, 23, 32, 0.92);
+  border: 1px solid var(--pl-border);
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+
+.plain-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: 12px;
+  background: var(--pl-lime);
+  color: var(--pl-lime-ink);
+  font-weight: 700;
+  padding: 10px 22px;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.plain-cta:hover {
+  filter: brightness(1.05);
+}
+
+.plain-cta:active {
+  transform: scale(0.99);
+}

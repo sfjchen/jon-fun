@@ -43,6 +43,7 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
     [saved, setSaved] = useState<{ index: number; list: string[] }>({ index: -1, list: [] }),
     [sheet, setSheet] = useState(0),
     [fix, setFix] = useState<{ from: string; to: string } | null>(null),
+    [missTick, setMissTick] = useState(0),
     [pct, setPct] = useState<{ score: number; betterThan: number; dist: number[] } | null>(null)
   // The pointer to Noillirk on the result screen, which stays hidden for the day once it is opened or closed.
   const flipKey = `sfjc_noillirk_hint:${dailyDay}`
@@ -73,6 +74,8 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
     setRunState(next)
   }, [])
   const previewing = isKrillionPreview(run, clock),
+    previewSec =
+      previewing && run.endsAt ? Math.max(1, Math.ceil((run.endsAt - puzzle.answerMs - (run.pausedAt ?? clock)) / 1000)) : 0,
     remaining = Math.min(puzzle.answerMs, Math.max(0, (run.endsAt ?? clock) - (run.pausedAt ?? clock))),
     total = run.outcomes.reduce((sum, r) => sum + r.score, 0),
     feedback = run.outcomes.at(-1)
@@ -185,6 +188,7 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
         if (data.accepted) return finish(data)
         if (final || Date.now() >= (current.current.endsAt ?? 0)) return finish({ ...data, answer, score: 0 })
         setMessage(`"${answer.length > 40 ? `${answer.slice(0, 40)}…` : answer}": no echo. try again`)
+        setMissTick((t) => t + 1)
         input.current?.focus()
         input.current?.select()
       }
@@ -713,8 +717,13 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
             <>
               <span>Prompt {run.index + 1} / 7</span>
               <h2 className="font-lora text-2xl">{puzzle.prompts[run.index]?.text}</h2>
+              {previewing ? (
+                <div className="krillion-preview-pill" role="status">
+                  descending · the clock starts in <strong>{previewSec}</strong>
+                </div>
+              ) : (
               <form
-                className="krillion-answer-form"
+                className={`krillion-answer-form krillion-dock-in${missTick > 0 ? ' krillion-crt-zap' : ''}`}
                 onSubmit={(e) => {
                   e.preventDefault()
                   void submit(remaining <= 0)
@@ -780,7 +789,11 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
                     <span>submit again to confirm · or edit</span>
                   </p>
                 ) : (
-                  message && <p role="status">{message}</p>
+                  message && (
+                    <p key={missTick} role="status" className={missTick > 0 ? 'krillion-reject-jolt' : undefined}>
+                      {message}
+                    </p>
+                  )
                 )}
                 <div className="krillion-saved" aria-label="Saved answers">
                   <button
@@ -815,6 +828,7 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
                   ))}
                 </div>
               </form>
+              )}
             </>
           )}
         </div>

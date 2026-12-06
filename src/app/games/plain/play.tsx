@@ -30,6 +30,7 @@ import {
   type PlainTier,
 } from '@/lib/plain'
 import { logResult, type GameId } from '@/lib/results'
+import './plain.css'
 
 type PlainGuess = string | number | null
 
@@ -106,12 +107,12 @@ function FlightChart({ roundScores, altitudes }: { roundScores: PlainRoundScore[
   return (
     <svg
       viewBox={`0 0 ${w} ${h}`}
-      className="h-20 w-full rounded-lg border border-[var(--ink-border)] bg-[var(--ink-bg)]"
+      className="h-20 w-full rounded-xl border border-white/10 bg-[#0b0d12]/80"
       role="img"
       aria-label={`Flight altitude ${cum.toLocaleString()} meters after ${roundScores.length} rounds`}
     >
-      <line x1={padX} y1={ptY(0)} x2={w - padX} y2={ptY(0)} stroke="var(--ink-border)" strokeDasharray="3 3" />
-      <path d={path} fill="none" stroke="var(--game-color)" strokeWidth="2.2" strokeLinecap="round" />
+      <line x1={padX} y1={ptY(0)} x2={w - padX} y2={ptY(0)} stroke="rgba(255,255,255,0.16)" strokeDasharray="3 3" />
+      <path d={path} fill="none" stroke="#d8ff2e" strokeWidth="2.2" strokeLinecap="round" />
       {points.slice(1).map((p, i) => (
         <circle key={i} cx={p.x} cy={p.y} r="4" fill={TIER_STYLE[roundScores[i]!.tier].dot} />
       ))}
@@ -126,6 +127,7 @@ function FlightChart({ roundScores, altitudes }: { roundScores: PlainRoundScore[
 export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; dailyDay: string }) {
   const key = plainRunKey(dailyDay)
   const [moves, setMoves] = useState<PlainGuess[]>(() => restoreMoves(key))
+  const [started, setStarted] = useState(() => restoreMoves(key).length > 0)
   const [altitudes, setAltitudes] = useState<number[]>(() =>
     restoreMoves(key).map((g, i) => {
       const r = puzzle.parsedRounds[i]!
@@ -144,6 +146,7 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
     function sync() {
       const next = restoreMoves(key)
       setMoves(next)
+      if (next.length > 0) setStarted(true)
       setAltitudes(
         next.map((g, i) => {
           const r = puzzle.parsedRounds[i]!
@@ -176,7 +179,6 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
     const r = puzzle.parsedRounds[i]!
     return scorePlainRound(r.target, resolveGuessValue(r, g), r)
   })
-  const runningScore = roundScores.reduce((sum, r) => sum + r.points, 0)
   const totalAltitude = altitudes.reduce((sum, a) => sum + a, 0)
 
   const finishedReplay = moves.length === PLAIN_ROUNDS ? replayPlain(puzzle, moves) : null
@@ -235,8 +237,8 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
     }
   }
 
-  const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-4 sm:p-5'
-  const button = 'min-h-11 rounded-full bg-[var(--game-color)] px-5 py-2 font-semibold text-white'
+  const card = 'plain-card'
+  const button = 'plain-cta'
   const [percentile, setPercentile] = useState<number | null>(null)
   // Ranks the finished flight among the day's players from the publisher's curve, for the share text's "Top N%".
   const done = Boolean(finalReplay)
@@ -262,18 +264,64 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
     : ''
   const sortedCandidates = activeRound ? [...activeRound.candidates].sort((a, b) => a.name.localeCompare(b.name)) : []
 
+  const onHome = !started && moves.length === 0
+
   return (
-    <section className="mx-auto w-full max-w-xl space-y-3" data-testid="plain-play">
-      <div className={`${card} space-y-3`}>
-        <div className="flex items-center justify-between font-semibold">
-          <p>{playing ? `Round ${activeIndex + 1}/${PLAIN_ROUNDS}` : 'Finished'}</p>
-          <p className="text-sm text-[var(--ink-muted)]">Flight #{puzzle.editionId}</p>
-          <p className="tabular-nums" data-testid={playing ? undefined : 'plain-result'}>
-            {runningScore}/{PLAIN_MAX_POINTS}
-          </p>
-        </div>
-        <FlightChart roundScores={roundScores} altitudes={altitudes} />
-      </div>
+    <section className="plain-board" data-testid="plain-play">
+      <div className="plain-inner">
+        {onHome ? (
+          <div className="space-y-4">
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#101622] px-5 pt-6 pb-8">
+              <svg viewBox="0 0 360 110" className="mb-3 block h-auto w-full" aria-hidden="true">
+                <rect x="0" y="72" width="360" height="38" fill="#0b0d12" opacity="0.7" />
+                <line x1="0" y1="74" x2="360" y2="74" stroke="rgba(255,255,255,0.22)" strokeDasharray="6 6" strokeWidth="2" />
+                <line x1="0" y1="84" x2="360" y2="84" stroke="rgba(255,255,255,0.14)" strokeDasharray="3 5" strokeWidth="1.5" />
+                <g transform="translate(110 46)">
+                  <path d="M0 16 L44 12 L68 16 L46 20 Z" fill="#f3f5f8" />
+                  <path d="M4 16 L-4 2 L8 2 L16 14 Z" fill="#d8ff2e" />
+                </g>
+              </svg>
+              <p className="text-xs font-bold tracking-[0.16em] text-[#9aa3b2] uppercase">
+                PLAIN #{puzzle.editionId} · {puzzle.date}
+              </p>
+              <h2 className="mt-2 text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-4xl">
+                Get as close as you can<span className="text-[#d8ff2e]">.</span>
+              </h2>
+              <p className="mt-2 max-w-md text-sm text-[#9aa3b2]">
+                7 targets a day. Name the closest thing you know, and every good answer climbs your plane.
+              </p>
+              <button
+                type="button"
+                onClick={() => setStarted(true)}
+                data-hotkey="Enter Space"
+                className="plain-cta mt-5 w-full flex-col gap-0 py-3"
+              >
+                <span className="text-base font-extrabold">Play</span>
+                <span className="text-xs font-medium opacity-75">7 rounds · about 3 min</span>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className={`${card} space-y-3`}>
+              <div className="flex items-center justify-between gap-3 text-sm font-semibold">
+                <span className="text-[#9aa3b2]">#{puzzle.editionId}</span>
+                <div className="flex flex-1 items-center gap-1" aria-hidden="true">
+                  {Array.from({ length: PLAIN_ROUNDS }, (_, i) => (
+                    <span
+                      key={i}
+                      className={`h-1 flex-1 rounded-full ${
+                        i < moves.length ? 'bg-[#d8ff2e]' : i === activeIndex ? 'bg-white' : 'bg-white/15'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="tabular-nums" data-testid={playing ? undefined : 'plain-result'}>
+                  ✈️ {totalAltitude.toLocaleString()} m
+                </span>
+              </div>
+              <FlightChart roundScores={roundScores} altitudes={altitudes} />
+            </div>
 
       {playing && activeRound && activeRaw && (
         <div className={`${card} space-y-3`}>
@@ -351,22 +399,22 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
                     activeRound.yearMode ? 'Enter a year (e.g. 1969)' : 'Enter a number (e.g. 42, $500, 3.5M)'
                   }
                   autoComplete="off"
-                  className="min-h-11 min-w-44 flex-1 rounded-lg border border-[var(--ink-border)] bg-[var(--ink-bg)] px-3 text-base"
+                  className="min-h-11 min-w-44 flex-1 rounded-xl border border-white/25 bg-[#0b0d12] px-3.5 text-base text-white placeholder:text-[#9aa3b2]"
                 />
                 <button type="submit" className={button}>
-                  Lock in
+                  ↵
                 </button>
                 <button
                   type="button"
                   onClick={() => submitGuess(null)}
-                  className="min-h-11 rounded-full border border-[var(--ink-border)] px-4 py-2 text-sm text-[var(--ink-muted)]"
+                  className="min-h-11 rounded-xl border border-white/15 px-4 py-2 text-sm text-[#9aa3b2] hover:text-white"
                 >
                   Skip
                 </button>
               </form>
             </div>
           ) : (
-            <div className="space-y-3 rounded-lg border border-[var(--ink-border)] bg-[var(--ink-bg)] p-3.5">
+            <div className="space-y-3 rounded-xl border border-white/15 bg-[#0b0d12]/70 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span
                   className={`rounded-full px-3 py-0.5 text-xs font-bold ${TIER_STYLE[roundScores[activeIndex]!.tier].badge}`}
@@ -440,6 +488,9 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
           })}
         </ol>
       )}
+          </>
+        )}
+      </div>
     </section>
   )
 }

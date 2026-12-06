@@ -418,7 +418,9 @@ function sortedColumn(pairs: Extract<PublisherPuzzle, { type: 'bijection' }>['pa
  */
 function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection'>) {
   const [selection, select] = useState<{ side: 'itemA' | 'itemB'; text: string }>()
+  const [pendingPair, setPendingPair] = useState<{ a: string; b: string; ok: boolean } | null>(null)
   const [wrongFlash, setWrongFlash] = useState(false)
+  const pendingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const separator = puzzle.separator ?? '→'
   const remaining = puzzle.pairs.filter((pair) => !run.correct.includes(pair.id))
   const left = sortedColumn(remaining, 'A')
@@ -442,14 +444,25 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
       side === 'itemA' ? a === text && b === selection.text : a === selection.text && b === text,
     )
 
+  useEffect(() => {
+    return () => {
+      if (pendingTimerRef.current) clearTimeout(pendingTimerRef.current)
+    }
+  }, [])
+
   /** Picks a tile, or with a tile of the other column picked plays the pair. */
   function tap(side: 'itemA' | 'itemB', text: string) {
     if (!selection || selection.side === side) {
       select(selection?.text === text && selection.side === side ? undefined : { side, text })
       return
     }
+    const pair: [string, string] = side === 'itemA' ? [text, selection.text] : [selection.text, text]
+    const ok = remaining.some((p) => p.itemA === pair[0] && p.itemB === pair[1])
     select(undefined)
-    check(side === 'itemA' ? [text, selection.text] : [selection.text, text])
+    if (pendingTimerRef.current) clearTimeout(pendingTimerRef.current)
+    setPendingPair({ a: pair[0], b: pair[1], ok })
+    pendingTimerRef.current = setTimeout(() => setPendingPair(null), ok ? 500 : 600)
+    check(pair)
   }
   // The pairs missed come in the order of the column the publisher reveals by.
   const order = puzzle.revealOrder === 'B' ? right : left
@@ -480,12 +493,23 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
               ))}
             </div>
           </div>
-          <div className={'bijection-strip' + (wrongFlash ? ' wrong-flash' : '')}>
+          <div
+            className={
+              'bijection-strip' +
+              (wrongFlash ? ' wrong-flash' : '') +
+              (pendingPair?.ok ? ' correct-transit' : '')
+            }
+          >
             <div
-              className={'bijection-strip-slot bijection-strip-slot-a' + (selection?.side === 'itemA' ? ' filled' : '')}
+              className={
+                'bijection-strip-slot bijection-strip-slot-a' +
+                (selection?.side === 'itemA' || pendingPair ? ' filled' : '')
+              }
             >
               {selection?.side === 'itemA' ? (
                 <Tile text={selection.text} selected onClick={() => select(undefined)} />
+              ) : pendingPair ? (
+                <Tile text={pendingPair.a} selected onClick={() => {}} />
               ) : (
                 <span className="bijection-strip-placeholder">
                   {puzzle.columnA ? <PublisherOrbsText text={puzzle.columnA} /> : 'Side A'}
@@ -496,10 +520,15 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
               ↔
             </div>
             <div
-              className={'bijection-strip-slot bijection-strip-slot-b' + (selection?.side === 'itemB' ? ' filled' : '')}
+              className={
+                'bijection-strip-slot bijection-strip-slot-b' +
+                (selection?.side === 'itemB' || pendingPair ? ' filled' : '')
+              }
             >
               {selection?.side === 'itemB' ? (
                 <Tile text={selection.text} selected onClick={() => select(undefined)} />
+              ) : pendingPair ? (
+                <Tile text={pendingPair.b} selected onClick={() => {}} />
               ) : (
                 <span className="bijection-strip-placeholder">
                   {puzzle.columnB ? <PublisherOrbsText text={puzzle.columnB} /> : 'Side B'}

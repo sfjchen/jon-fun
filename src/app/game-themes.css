@@ -287,6 +287,30 @@
   border-color: #8a8f98;
   color: #fff;
 }
+.fivefold-tile[data-mark='hit'],
+.fivefold-tile[data-mark='near'],
+.fivefold-tile[data-mark='miss'] {
+  animation: fivefold-flip 450ms ease-in-out both;
+  animation-delay: calc(var(--tile-i, 0) * 140ms);
+}
+@keyframes fivefold-flip {
+  0% {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fivefold-tile[data-mark='hit'],
+  .fivefold-tile[data-mark='near'],
+  .fivefold-tile[data-mark='miss'] {
+    animation: none;
+  }
+}
 .fivefold-key {
   min-width: 28px;
   flex: 1 1 0;
@@ -1451,4 +1475,72 @@
   font-size: 14px;
   letter-spacing: 0.12em;
   color: #7d93b8;
+}
+.krillion-preview-pill {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: center;
+  padding: 10px 18px;
+  border: 1px solid #28c9e866;
+  border-radius: 999px;
+  background: #07111dcc;
+  color: #b3c5df;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.krillion-preview-pill strong {
+  color: #4de3ff;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes krillion-dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.krillion-dock-in {
+  animation: krillion-dock-in 240ms ease-out;
+}
+@keyframes krillion-reject-jolt {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+.krillion-reject-jolt {
+  animation: krillion-reject-jolt 400ms ease;
+}
+@keyframes krillion-crt-zap {
+  0% {
+    filter: brightness(1.35) contrast(1.15);
+  }
+  100% {
+    filter: none;
+  }
+}
+.krillion-crt-zap {
+  animation: krillion-crt-zap 280ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .krillion-dock-in,
+  .krillion-reject-jolt,
+  .krillion-crt-zap {
+    animation: none;
+  }
 }

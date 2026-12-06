@@ -481,6 +481,18 @@
   font-size: 0.95rem;
   font-weight: var(--weight-normal);
   z-index: 20;
+  animation: orbs-help-hint-in 180ms ease-out;
+}
+
+@keyframes orbs-help-hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
 }
 
 @media (max-width: 480px) {
@@ -981,9 +993,24 @@
   }
 }
 
+.bijection-strip.correct-transit {
+  animation: orbs-transit-fade 350ms ease-out forwards;
+}
+
+@keyframes orbs-transit-fade {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0.35;
+    transform: translateY(10px);
+  }
+}
+
 .orbs-last-heart {
   display: inline-block;
-  animation: orbs-heart-pulse 0.9s ease-in-out infinite;
+  animation: orbs-heart-pulse 0.8s ease-in-out infinite;
 }
 
 .orbs-mask-reject {

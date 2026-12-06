@@ -212,7 +212,10 @@ export default function ConnectionsBoard({ puzzle, onComplete, initialProgress, 
   return (
     <div className="relative mx-auto w-full max-w-[600px] space-y-3 select-none" data-testid="connections-board">
       <style>{`@keyframes cx-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}
-        75%{transform:translateX(6px)}}`}</style>
+        75%{transform:translateX(6px)}}
+        @keyframes cx-reveal{0%{opacity:0;transform:scale(.92)}60%{opacity:1;transform:scale(1.025)}100%{opacity:1;transform:scale(1)}}
+        .cx-reveal{animation:cx-reveal .38s cubic-bezier(.2,.8,.2,1) both}
+        @media(prefers-reduced-motion:reduce){.cx-reveal{animation:none}}`}</style>
       {toast && (
         <div
           role="status"
@@ -228,7 +231,7 @@ export default function ConnectionsBoard({ puzzle, onComplete, initialProgress, 
             key={`${g.difficulty}-${g.category}`}
             data-testid="connections-revealed-group"
             title={neutral ? undefined : `Difficulty ${TIER_LABEL[g.difficulty]}`}
-            className="col-span-4 flex min-h-[72px] flex-col items-center justify-center rounded-md px-2 py-1 text-center sm:min-h-20"
+            className="cx-reveal col-span-4 flex min-h-[72px] flex-col items-center justify-center rounded-md px-2 py-1 text-center sm:min-h-20"
             style={{ backgroundColor: neutral ? '#d5dce4' : TIER_BG[g.difficulty], color: '#000' }}
           >
             <p className="text-sm font-bold uppercase sm:text-base">{g.category}</p>

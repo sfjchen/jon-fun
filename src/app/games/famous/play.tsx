@@ -137,12 +137,14 @@ function TrendChart({
   showLeft,
   showRight,
   animateRight,
+  roundKey,
 }: {
   left: FamousTopic
   right: FamousTopic
   showLeft: boolean
   showRight: boolean
   animateRight: boolean
+  roundKey: number
 }) {
   const maxVal = Math.max(1, ...left.weekly, ...right.weekly)
   const leftPath = famousTrendPath(left.weekly, maxVal, CHART_W, CHART_H)
@@ -175,12 +177,15 @@ function TrendChart({
           <>
             <path d={areaPath(leftPath, CHART_W, CHART_H)} fill="var(--pen-a)" fillOpacity="0.12" />
             <path
+              key={`left-${roundKey}`}
               d={leftPath}
               fill="none"
               stroke="var(--pen-a)"
               strokeWidth="2.4"
               strokeLinecap="round"
               strokeLinejoin="round"
+              pathLength={1}
+              className="famous-curve-reveal"
             />
           </>
         )}
@@ -334,7 +339,23 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
       {onHome ? (
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-extrabold tracking-wider text-[var(--ink-soft)] uppercase">
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider text-[var(--ink-soft)] uppercase">
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                <path
+                  d="M1 10 L5.5 5.5 L9 8 L15 2"
+                  stroke="var(--pen-a)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M11.5 2 H15 V5.5"
+                  stroke="var(--pen-b)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
               SHEET N°{puzzle.editionId}
             </span>
             <button
@@ -469,7 +490,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
                     >
                       <TopicPhoto topic={topic} side={side} />
                       <div className="min-w-0 flex-1 space-y-0.5">
-                        <p className="truncate text-sm leading-snug font-bold sm:text-base">{topic.name}</p>
+                        <p className="text-sm leading-tight font-bold break-words sm:text-base">{topic.name}</p>
                         <p
                           className={`text-base font-extrabold tabular-nums sm:text-lg ${
                             !visibleBefore && !revealed
@@ -488,7 +509,14 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
                 })}
               </div>
 
-              <TrendChart left={left} right={right} showLeft showRight={revealed} animateRight={revealed} />
+              <TrendChart
+                left={left}
+                right={right}
+                showLeft
+                showRight={revealed}
+                animateRight={revealed}
+                roundKey={activeIndex}
+              />
 
               {!revealed && (
                 <p className="text-center text-xs text-[var(--ink-soft)]">Tap the one Googled more, worldwide.</p>
@@ -560,7 +588,7 @@ export default function FamousPlay({ puzzle, dailyDay }: { puzzle: FamousPuzzle;
             </div>
           )}
 
-          {moves.length > 0 && (
+          {!playing && moves.length > 0 && (
             <ol className="famous-card space-y-2 text-sm">
               {moves.map((pick, i) => {
                 const a = puzzle.chain[i]!

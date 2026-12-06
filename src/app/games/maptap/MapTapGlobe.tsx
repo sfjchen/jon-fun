@@ -164,11 +164,11 @@ export default function MapTapGlobe({
   const [world, setWorld] = useState<Basemap | null>(null)
   const [texture, setTexture] = useState<ImageData | null>(null)
   const [failed, setFailed] = useState(false)
-  // A phone opens close in on the Americas, the globe wider than the screen, as maptap.gg does. Wider screens see more.
+  // Opens centered on the Americas with the full globe disc visible inside the viewport.
   const [view, setView] = useState(() => ({
     lat: 28,
     lon: -88,
-    zoom: typeof window !== 'undefined' && window.innerWidth < 640 ? 2.4 : 1.4,
+    zoom: 1.05,
   }))
   const touchRef = useRef(new Map<number, { x: number; y: number }>())
   const pinchRef = useRef<{ d: number; zoom: number } | null>(null)
