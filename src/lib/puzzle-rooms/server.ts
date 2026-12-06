@@ -14,6 +14,8 @@ type Player = {
   device?: string
   late?: true
   words?: string[]
+  /** The letters this seat first put in for each word, so a word refilled with them goes back to it. */
+  texts?: Record<string, string>
   /** The clues this seat was first to complete correctly. Never sent to a browser before the room is solved. */
   right?: string[]
 }
@@ -159,14 +161,18 @@ export async function readRoom(id: string) {
 }
 
 /**
- * Returns the seats with their word credit after an edit. Each seat keeps 2 lists.
- * `words` is the live count shown while solving: a word belongs to the player who filled its last open square,
- * right or wrong, only while every square of it stays filled, so the count never tells anyone whether a guess was
- * right. Once anyone erases a square the credit is gone, and whoever fills the word again takes it.
+ * Returns the seats with their word credit after an edit. Each seat keeps 3 records.
+ * `words` is the live count shown while solving. A full word belongs to whoever first put in its current letters:
+ * the player who filled its last open square, or who changed a letter of it. Erasing a square takes the credit away,
+ * but refilling the same letters gives it back to that first player, so retyping a word earns nothing and only a
+ * new answer moves the credit. The count follows letters alone, so it never tells anyone whether a guess was right.
+ * `texts` holds the letters each seat first put in for each word, for that hand-back.
  * `right` is the final credit, read only once the grid is solved: a word goes for good to the first player who
  * completed it with the correct answer, even if someone erased and retyped it later.
  */
-export function creditWords<P extends { seat: string; words?: string[]; right?: string[] }>(
+export function creditWords<
+  P extends { seat: string; words?: string[]; right?: string[]; texts?: Record<string, string> },
+>(
   players: P[],
   clues: { number: number | string; direction: string; cells: number[] }[],
   before: Record<number, string>,
@@ -175,32 +181,47 @@ export function creditWords<P extends { seat: string; words?: string[]; right?: 
   solution: readonly (string | null | undefined)[] = [],
 ): P[] {
   const label = (clue: { number: number | string; direction: string }) => `${clue.number} ${clue.direction}`
-  const full = (grid: Record<number, string>, clue: { cells: number[] }) => clue.cells.every((cell) => grid[cell])
+  const text = (grid: Record<number, string>, clue: { cells: number[] }) =>
+    clue.cells.every((cell) => grid[cell]) ? clue.cells.map((cell) => grid[cell]).join('|') : ''
   const correct = (grid: Record<number, string>, clue: { cells: number[] }) =>
     clue.cells.every((cell) => grid[cell] && grid[cell] === solution[cell])
-  const open = new Set(clues.filter((clue) => !full(after, clue)).map(label))
-  const kept = players.map((p) =>
-    p.words?.some((w) => open.has(w)) ? { ...p, words: p.words.filter((w) => !open.has(w)) } : p,
-  )
-  const taken = new Set(kept.flatMap((p) => p.words ?? []))
-  const won = clues
-    .filter((clue) => full(after, clue) && !full(before, clue))
-    .map(label)
-    .filter((word) => !taken.has(word))
+  const open = new Set(clues.filter((clue) => !text(after, clue)).map(label))
+  // Each word that is now full with letters it did not have before, and the seat that first put those letters in.
+  const changed = new Map<string, string>()
+  const fresh: Record<string, string> = {}
+  for (const clue of clues) {
+    const now = text(after, clue)
+    if (!now || now === text(before, clue)) continue
+    const word = label(clue)
+    const first = players.find((p) => p.texts?.[word] === now)
+    changed.set(word, first?.seat ?? actor.seat)
+    if (!first) fresh[word] = now
+  }
   const credited = new Set(players.flatMap((p) => p.right ?? []))
   const right = clues
     .filter((clue) => correct(after, clue) && !correct(before, clue))
     .map(label)
     .filter((word) => !credited.has(word))
-  return kept.map((p) =>
-    p.seat !== actor.seat
-      ? p
-      : {
-          ...p,
-          ...(won.length && { words: [...(p.words ?? []), ...won] }),
-          ...(right.length && { right: [...(p.right ?? []), ...right] }),
-        },
-  )
+  // A seat from before `texts` existed still gets back a word it held when the word was erased.
+  const held = new Map(clues.map((clue) => [label(clue), text(before, clue)]))
+  return players.map((p) => {
+    const kept = (p.words ?? []).filter((w) => !open.has(w) && !changed.has(w))
+    const won = [...changed].filter(([, seat]) => seat === p.seat).map(([word]) => word)
+    const lost = (p.words ?? []).filter((w) => !kept.includes(w) && !p.texts?.[w] && held.get(w))
+    const mine = p.seat === actor.seat
+    const texts = {
+      ...p.texts,
+      ...Object.fromEntries(lost.map((w) => [w, held.get(w)!])),
+      ...(mine ? fresh : {}),
+    }
+    if (kept.length === (p.words ?? []).length && !won.length && !(mine && (right.length || changed.size))) return p
+    return {
+      ...p,
+      ...((p.words || won.length) && { words: [...kept, ...won] }),
+      ...(Object.keys(texts).length && { texts }),
+      ...(mine && right.length && { right: [...(p.right ?? []), ...right] }),
+    }
+  })
 }
 
 /**
@@ -238,6 +259,7 @@ function apply(row: Row, action: z.infer<typeof roomAction>): Change | null {
           ...(row.solved && !mine.some((p) => !p.late) && { late: true }),
           ...(dropped.some((p) => p.words) && { words: dropped.flatMap((p) => p.words ?? []) }),
           ...(dropped.some((p) => p.right) && { right: dropped.flatMap((p) => p.right ?? []) }),
+          ...(dropped.some((p) => p.texts) && { texts: Object.assign({}, ...dropped.map((p) => p.texts)) }),
         },
       ],
     }

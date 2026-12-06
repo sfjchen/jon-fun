@@ -40,7 +40,7 @@ test('unavailable NYT editions stay unavailable and existing collaborative board
   assert.equal(source.mock.callCount(), 1)
 })
 
-test('a crossword word loses its credit when a square is erased, and the next player to fill it takes it', async () => {
+test('a crossword word goes to whoever first put in its letters, and retyping them earns nothing', async () => {
   const { creditWords } = await import('../src/lib/puzzle-rooms/server')
   const clues = [
     { number: 1, direction: 'Across', cells: [0, 1] },
@@ -48,22 +48,27 @@ test('a crossword word loses its credit when a square is erased, and the next pl
   ]
   const a = { seat: 'a' },
     b = { seat: 'b' }
-  let players: { seat: string; words?: string[] }[] = [a, b]
+  let players: { seat: string; words?: string[]; texts?: Record<string, string> }[] = [a, b]
   players = creditWords(players, clues, { 0: 'X' }, { 0: 'X', 1: 'Y' }, a)
   assert.deepEqual(players[0]!.words, ['1 Across'])
-  // Typing over a letter keeps the word filled, so the credit stays.
-  players = creditWords(players, clues, { 0: 'X', 1: 'Y' }, { 0: 'X', 1: 'Z' }, b)
+  // Erasing a square takes the credit away, and retyping the same letters hands it back.
+  players = creditWords(players, clues, { 0: 'X', 1: 'Y' }, { 0: 'X' }, b)
+  assert.deepEqual([players[0]!.words, players[1]!.words], [[], undefined])
+  players = creditWords(players, clues, { 0: 'X' }, { 0: 'X', 1: 'Y' }, b)
+  assert.deepEqual([players[0]!.words, players[1]!.words], [['1 Across'], undefined])
+  // Typing over a letter with the same letter changes nothing, and a new letter moves the word to its typist.
+  players = creditWords(players, clues, { 0: 'X', 1: 'Y' }, { 0: 'X', 1: 'Y' }, b)
   assert.deepEqual(players[0]!.words, ['1 Across'])
-  players = creditWords(players, clues, { 0: 'X', 1: 'Z' }, { 0: 'X' }, b)
-  assert.deepEqual(players[0]!.words, [])
-  players = creditWords(players, clues, { 0: 'X' }, { 0: 'X', 1: 'Q' }, b)
-  assert.deepEqual(players[1]!.words, ['1 Across'])
+  players = creditWords(players, clues, { 0: 'X', 1: 'Y' }, { 0: 'X', 1: 'Z' }, b)
+  assert.deepEqual([players[0]!.words, players[1]!.words], [[], ['1 Across']])
+  // Changing it back to the first letters returns it to the player who put them in first.
+  players = creditWords(players, clues, { 0: 'X', 1: 'Z' }, { 0: 'X', 1: 'Y' }, b)
+  assert.deepEqual([players[0]!.words, players[1]!.words], [['1 Across'], []])
   // The final credit goes for good to the first player who completed the word correctly.
   const solution = ['X', 'Y', 'W']
   let final: { seat: string; words?: string[]; right?: string[] }[] = [a, b]
   final = creditWords(final, clues, { 0: 'X' }, { 0: 'X', 1: 'Y' }, a, solution)
   final = creditWords(final, clues, { 0: 'X', 1: 'Y' }, { 0: 'X' }, b, solution)
   final = creditWords(final, clues, { 0: 'X' }, { 0: 'X', 1: 'Y' }, b, solution)
-  assert.deepEqual([final[0]!.right, final[0]!.words], [['1 Across'], []])
-  assert.deepEqual([final[1]!.right, final[1]!.words], [undefined, ['1 Across']])
+  assert.deepEqual([final[0]!.right, final[1]!.right], [['1 Across'], undefined])
 })
