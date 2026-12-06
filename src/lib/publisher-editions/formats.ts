@@ -16,6 +16,7 @@ export const publisherGames = [
   'daily-roll',
   'fermi',
   'poople',
+  'minute-cryptic',
   'perceptle',
   'travle',
   'worldle',
@@ -187,6 +188,27 @@ export const poopleEdition = z.looseObject({
   dictionary: z.array(z.string().regex(/^[a-z]{4}$/)).min(1),
 })
 export type PoopleEdition = z.infer<typeof poopleEdition>
+
+export const minuteCrypticEdition = z.looseObject({
+  puzzleId: text,
+  date: text,
+  clueText: text,
+  setterName: text,
+  answer: text,
+  config: z.array(z.number().int().min(1)).min(1),
+  par: z.number().int().min(0),
+  letterRevealOrder: z.array(z.number().int().min(0)),
+  hints: z.array(
+    z.looseObject({
+      text: text,
+      type: text,
+      colour: text,
+      highlighting: z.array(z.tuple([z.number().int().min(0), z.number().int().min(0)])),
+    }),
+  ),
+  explainerVideo: text.nullable().optional(),
+})
+export type MinuteCrypticEdition = z.infer<typeof minuteCrypticEdition>
 
 const worldleCountryCode = z.string().regex(/^[A-Z]{2}$/)
 
@@ -492,6 +514,7 @@ export function validatePublisherEdition(game: PublisherGame, sourceDate: string
   }
   if (game === 'perceptle') perceptleEdition.parse(payload)
   if (game === 'poople') poopleEdition.parse(payload)
+  if (game === 'minute-cryptic') minuteCrypticEdition.parse(payload)
   if (game === 'worldle') worldleEdition.parse(payload)
   if (game === 'travle') travleEdition.parse(payload)
   if (game === 'maptap') maptapEdition.parse(payload)
