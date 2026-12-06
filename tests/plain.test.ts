@@ -420,3 +420,27 @@ test('Plain share text follows the publisher: altitude, marks, Top N% from the c
     'Plain #45 ✈️ −40 m\n🎯🟩🟥\nsfjc.dev/games/plain',
   )
 })
+
+test('Plain formats the share result of live-captured flight #45 with publisher rounding and grouping', () => {
+  const sheet = { ...plainEdition.parse(real1201.payload), date: real1201.sourceDate }
+  const flight = { editionId: real1201.editionId }
+  const replay = replayPlain(sheet, [1914, 6, '16.5%', 300, 15, '4.2%', 'Holy See'])
+  if (typeof replay === 'string') assert.fail(replay)
+
+  const meters = replay.rounds.reduce((sum, round, i) => sum + plainRoundAltitude(round.points, i === 0 ? 3.2 : 3), 0)
+  assert.equal(meters, 9999)
+  assert.equal(
+    plainShareText(flight, replay, meters, 1000, 49.9999999999),
+    'Plain #45 ✈️ 9,999 m\n🎯🎯🎯🎯🎯🎯🎯\nTop 50% today · 🔥 1,000-day streak\nsfjc.dev/games/plain',
+  )
+  for (const [value, formatted] of [
+    [9999.5, '10,000 m'],
+    [-0.5, '0 m'],
+    [-1.5, '−1 m'],
+    [NaN, '—'],
+    [Infinity, '—'],
+    [1.0000000000000001e21, '1,000,000,000,000,000,131,072 m'],
+  ] as const) {
+    assert.equal(plainShareText(flight, replay, value).split('\n')[0], `Plain #45 ✈️ ${formatted}`)
+  }
+})

@@ -337,10 +337,15 @@ export function plainPercentile(curve: { status: string; binSize: number; histog
   return (100 * below) / total
 }
 
+/** Formats a rounded, nonnegative share number with the publisher's thousands grouping. */
+function formatPlainShareInteger(rounded: number): string {
+  return (rounded >= 1e21 ? BigInt(rounded) : rounded).toLocaleString('en-US')
+}
+
 /**
  * Formats the share summary for a completed Plain sheet as playplain.app's share function does (module 252190):
- * `Plain #<n> ✈️ <altitude>`, the tier marks, then `Top <p>% today` (when p, 100 minus the floored percentile, is 50
- * or less) and the streak from 2 days on joined by ` · `, then the link.
+ * `Plain #<n> ✈️ <altitude>`, tier marks, optional Top 50% and streak lines joined by ` · `, then the link.
+ * Module 175379 formats altitude as rounded, grouped metres with a Unicode minus or an em dash for nonfinite input.
  */
 export function plainShareText(
   puzzle: { editionId: number | string },
@@ -350,15 +355,22 @@ export function plainShareText(
   percentile: number | null = null,
 ): string {
   const marks = replay.rounds.map((r) => TIER_MARK[r.tier]).join('')
-  const m = Math.round(meters)
+  const roundedMeters = Math.round(meters)
+  const altitude = Number.isFinite(roundedMeters)
+    ? `${roundedMeters < 0 ? '−' : ''}${formatPlainShareInteger(Math.abs(roundedMeters))} m`
+    : '—'
   const extras: string[] = []
   if (percentile !== null && Number.isFinite(percentile)) {
-    const top = Math.max(1, 100 - Math.floor(Math.min(100, Math.max(0, percentile))))
+    const roundedPercentile = Number(percentile.toFixed(9))
+    const top = Math.max(1, 100 - Math.floor(Math.min(100, Math.max(0, roundedPercentile))))
     if (top <= 50) extras.push(`Top ${top}% today`)
   }
-  if (streak >= 2) extras.push(`🔥 ${streak}-day streak`)
+  if (streak >= 2) {
+    const days = Number.isFinite(streak) ? formatPlainShareInteger(Math.round(streak)) : '—'
+    extras.push(`🔥 ${days}-day streak`)
+  }
   return [
-    `Plain #${puzzle.editionId} ✈️ ${m < 0 ? '−' : ''}${Math.abs(m).toLocaleString('en-US')} m`,
+    `Plain #${puzzle.editionId} ✈️ ${altitude}`,
     marks,
     ...(extras.length ? [extras.join(' · ')] : []),
     'sfjc.dev/games/plain',
