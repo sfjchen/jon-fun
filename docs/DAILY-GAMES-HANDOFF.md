@@ -230,6 +230,8 @@ Rule checks against the originals (once jobs 11 to 13 here) are Claude's jobs 3 
 
 For each game above that has its loader and server check and no `src/app/games/<game>/play.tsx`, build the player, modelled on `src/app/games/famous/play.tsx`, in the order of the data jobs.
 
+0. **Minute Cryptic (first in queue)** — Add Minute Cryptic (`minutecryptic.com`) in the same fashion and goal as the other games, aiming to be indistinguishable from the original in format, styles, themes, colors, art, timing, animations, and all visual/UX aspects, except for sfjc.dev's stats, additions, and improvements. Codex/Claude own the daily fetch, clue/answer/hint data, and gameplay/scoring rules; Antigravity owns the player, look, and motion.
+
 1. ~~Poople player~~ - done in 1129c.
 2. ~~A map for Travle~~ - done in 1129c (outlines from `data/maptap/regions.json`).
 3. ~~The original's look~~ - done in 1129c for Fermi, Daily Roll and Perceptle. Was: the original's look for Fermi (calculator, scratch pad, crowd histogram and percentile), then Daily Roll, then Perceptle: read the publisher's page and styles and match layout, colours and motion in `play.tsx` only, with no change to scoring.
