@@ -7255,14 +7255,14 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-DYFY2Ci7.js",
+    "/assets/index-6xDONp22.js",
     "/assets/skins-Dp1CorRZ.js"
    ],
    "stylesheets": [
-    "/assets/index-D6dowHI9.css"
+    "/assets/index-BE86I5vE.css"
    ],
    "cssRules": {
-    "/assets/index-D6dowHI9.css": [
+    "/assets/index-BE86I5vE.css": [
      "#root:has(>.backdrop)>.backdrop",
      "#root:has(>.unl-flow)>.backdrop",
      "*",
@@ -7683,6 +7683,7 @@
      ".free-end .free-main:hover:before",
      ".free-end .free-main:not(:disabled):active:before",
      ".free-end .pair-row",
+     ".free-end .tomorrow",
      ".free-end .trophy-won",
      ".free-end .trophy-won-label",
      ".free-end .trophy-won-line",
@@ -8715,6 +8716,14 @@
      ".title-volcano .layer",
      ".title-volcano .sprite",
      ".told-tag",
+     ".tomorrow-head",
+     ".tomorrow-head b",
+     ".tomorrow-line",
+     ".tomorrow-line .count-clock",
+     ".tomorrow-line .heat-name",
+     ".tomorrow-skin",
+     ".tomorrow-skin b",
+     ".tomorrow-skin img",
      ".topbar",
      ".topbar .icon-btn .ropes",
      ".topbar-left",
@@ -9174,7 +9183,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-DYFY2Ci7.js": [
+    "/assets/index-6xDONp22.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
