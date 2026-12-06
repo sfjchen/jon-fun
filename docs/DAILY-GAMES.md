@@ -87,7 +87,7 @@ The full-size Crossword switches to the NYT daily on November 29 to preserve ope
 - Worldle and Travle - Worldle finishes on a correct territory or 6 guesses. Its bonus rounds add share marks after the main result. Travle finishes when the guessed countries connect the endpoints or the guess limit runs out. Its limit allows 4–8 extra guesses depending on the shortest route. Every additional guess lowers a winning board score, and a loss scores 0.
 - MapTap - 5 locked pins finish the day, including a total of 0. Rounds count 1, 1, 2, 3 and 3 times. Country and land-continent floors and the floor cap use the dated scoring config, with 25, 10 and 80 as defaults for older sheets. The last pin saves the result. The board uses nonnegative scores and scores region-only targets as points.
 - Daily Roll and Perceptle - Daily Roll starts its 30-second clock after the countdown, adds 7 seconds every 3 answers and scores 10 points times the current multiplier. Timeout, confirmed Give up or a Whiteout ends the run. Perceptle saves after the fifth reveal and ranks by the rounded mean of its 5 test scores out of 100.
-- Poople and Contexto - Poople finishes at the first `POOP` and ranks by dictionary-valid one-letter steps. Contexto finishes when the secret word is entered or the player gives up, including before a guess. Only accepted typed guesses count toward its ranking. Hints have their own counter and a surrender ranks last.
+- Poople - finishes at the first `POOP` and ranks by dictionary-valid one-letter steps.
 - SET (`/games/set`) - a generated daily board of 12 cards with exactly 6 sets, not the original's board. Not on the leaderboard. `/games/triples` is the full 81-card game with PIN rooms, where each seat holds a private credential and claims use version checks.
 - Within a shelf every game counts the same toward overall wins, streaks and drawer progress, and all show at once in its drawer and score grids. Daily and Beta are counted apart, and nudges count Daily games only.
 - Crossword - the full-size daily counts as solved for every player in a room once its grid is correct. The result carries the room and the player's seat, and the server checks both against the day's puzzle and adds the player's word count, so boards show `Solved · 12`. Mini-edition rooms do not count.
@@ -161,20 +161,20 @@ Headcount opens at `/games/headcount`, in the shared daily theme with 1 card per
 
 Aditri's daily games list (2026-11-26). Done means playable here with a ranked score.
 
-| Game              | Original                      | Status                                              |
-| ----------------- | ----------------------------- | --------------------------------------------------- |
-| Krillion          | krillion.io                   | Done                                                |
-| Wordle            | nytimes.com/games/wordle      | Done                                                |
-| Connections       | nytimes.com/games/connections | Done                                                |
-| Chainle           | chainle.io                    | Done, with archive                                  |
-| Daily Orbs        | dailyorbs.com                 | Done, ranked as Orbs                                |
-| Headcount         | headcountgame.com             | Done                                                |
-| Noillirk          | noillirk.com (Crowdict)       | On the Daily shelf as an unscored tile, embedded    |
+| Game              | Original                      | Status                                                                                                     |
+| ----------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Krillion          | krillion.io                   | Done                                                                                                       |
+| Wordle            | nytimes.com/games/wordle      | Done                                                                                                       |
+| Connections       | nytimes.com/games/connections | Done                                                                                                       |
+| Chainle           | chainle.io                    | Done, with archive                                                                                         |
+| Daily Orbs        | dailyorbs.com                 | Done, ranked as Orbs                                                                                       |
+| Headcount         | headcountgame.com             | Done                                                                                                       |
+| Noillirk          | noillirk.com (Crowdict)       | On the Daily shelf as an unscored tile, embedded                                                           |
 | Who's More Famous | whosmorefamous.com            | 5 comparisons per dated sheet, 7 from 2026-12-05. One point per correct pick, sent after the final reveal. |
-| Kabloom           | kabloom.io                    | Native player with dated publisher archive          |
-| Plain             | playplain.app                 | Official player opens separately; manual result log |
-| Daily Roll        | playdailyroll.com             | Native player on the Beta shelf                     |
-| Bandle            | bandle.app                    | Publisher player on sfjc.dev; manual result log     |
-| Dartle, Kegillion | dartle.net, kegillion.io      | Not wanted                                          |
+| Kabloom           | kabloom.io                    | Native player with dated publisher archive                                                                 |
+| Plain             | playplain.app                 | Official player opens separately; manual result log                                                        |
+| Daily Roll        | playdailyroll.com             | Native player on the Beta shelf                                                                            |
+| Bandle            | bandle.app                    | Publisher player on sfjc.dev; manual result log                                                            |
+| Dartle, Kegillion | dartle.net, kegillion.io      | Not wanted                                                                                                 |
 
 For every current and future publisher game, use its original name, exact dated edition, accepted answers, rules, scoring, controls, art, animation and share format on sfjc.dev. Add site sync, history and friend stats around that edition. A missing edition stays unavailable. Keep historical scores under their original game IDs.

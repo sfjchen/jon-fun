@@ -32,7 +32,6 @@ export type GameId =
   | 'daily-roll'
   | 'perceptle'
   | 'poople'
-  | 'contexto'
 export const GAMES: Record<
   GameId,
   { title: string; url: string; max: number; unit: string; rules: string; lowerIsBetter?: boolean }
@@ -94,15 +93,6 @@ export const GAMES: Record<
     lowerIsBetter: true,
     rules:
       'Change 1 letter at a time, through real 4-letter words, from the day’s start word to POOP. Fewer steps is better, and par is the shortest ladder. Your first finished ladder ranks.',
-  },
-  contexto: {
-    title: 'Contexto',
-    url: '/games/contexto',
-    max: 0,
-    unit: 'guesses',
-    lowerIsBetter: true,
-    rules:
-      'Find the secret word. Each guess shows how close it is in meaning. Fewer guesses is better. Hints have their own count, and giving up ranks last. Your first finished run ranks.',
   },
   travle: {
     title: 'Travle',
@@ -242,7 +232,6 @@ export const BETA_IDS: GameId[] = [
   'daily-roll',
   'perceptle',
   'poople',
-  'contexto',
 ]
 /** Every game with a daily puzzle and a verified score, Daily first. Each shelf lists its own in this order. */
 export const GAME_IDS: GameId[] = [...DAILY_IDS, ...BETA_IDS]
@@ -306,7 +295,6 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'worldle') return `${score > 0 ? 7 - score : 'X'}/6`
   if (game === 'travle') return score > 0 ? `+${TRAVLE_MAX_SCORE - score}` : 'X'
   if (game === 'poople') return `${score} steps`
-  if (game === 'contexto') return score > 0 ? `${score} guesses` : 'Gave up'
   if (game === 'maptap' || game === 'perceptle') return `${score}/${GAMES[game].max}`
   return game === 'mini'
     ? score > 0
@@ -319,16 +307,16 @@ export function formatGameScore(game: GameId, score: number): string {
         : formatScore(score)
 }
 /**
- * Tells whether a finished game ranks below every real score: a Contexto give-up or a Mini solved with Check or
- * Reveal, both stored as 0. They count as played and finished, and stay out of averages and wins.
+ * Tells whether a finished game ranks below every real score: a Mini solved with Check or Reveal, stored as 0. It
+ * counts as played and finished, and stays out of averages and wins.
  */
 export function isUnranked(r: { game: GameId; score: number }): boolean {
-  return (r.game === 'contexto' || r.game === 'mini') && r.score === 0
+  return r.game === 'mini' && r.score === 0
 }
 export function bestGameScore(game: GameId, scores: number[]): number {
   if (!GAMES[game].lowerIsBetter) return Math.max(...scores)
-  if (game !== 'contexto' && game !== 'mini') return Math.min(...scores)
-  // A give-up or an assisted solve stores 0, which ranks below any real score.
+  if (game !== 'mini') return Math.min(...scores)
+  // An assisted solve stores 0, which ranks below any real score.
   const done = scores.filter((s) => s > 0)
   return done.length ? Math.min(...done) : 0
 }

@@ -35,7 +35,6 @@ import { replayTravle } from '../travle'
 import { MAPTAP_MAX, MAPTAP_ROUNDS, replayMapTap } from '../maptap'
 import { replayDailyRoll } from '../daily-roll'
 import { PLAIN_MAX_POINTS, PLAIN_ROUNDS, replayPlain } from '../plain'
-import { replayContexto } from '../contexto'
 import { NOILLIRK_MAX_POINTS, NOILLIRK_ROUNDS, replayNoillirk } from '../noillirk'
 import { PERCEPTLE_EVENTS, replayPerceptle } from '../perceptle'
 import { replayPoople } from '../poople'
@@ -47,7 +46,6 @@ import { travleForDay } from './travle'
 import { maptapForDay, maptapWithFloors } from './maptap'
 import { dailyRollForDay } from './daily-roll'
 import { plainForDay } from './plain'
-import { contextoForDay, lookupContextoWord } from './contexto'
 import { noillirkForDay } from './noillirk'
 import { perceptleForDay } from './perceptle'
 import { poopleForDay } from './poople'
@@ -218,23 +216,26 @@ export const VERIFIERS: Record<GameId, Verifier> = {
   chainle: verifier(z.array(z.string().trim().min(1).max(64)).length(5), async (day, moves) => {
     return chainleOutcome(await chainleJudge(day, moves), false) ?? 'Invalid Chainle guess'
   }),
-  famous: verifier(z.array(z.string().min(1).max(120)).min(FAMOUS_ROUNDS).max(FAMOUS_MAX_ROUNDS), async (day, picks) => {
-    const sheet = await famousForDay(day)
-    const rounds = sheet.chain.length - 1
-    const score = replayFamous(sheet, picks)
-    return typeof score === 'string'
-      ? score
-      : {
-          score,
-          stats: {
-            n: score,
-            max: rounds,
-            solved: score === rounds,
-            sourceDate: sheet.date,
-            puzzleId: String(sheet.editionId),
-          },
-        }
-  }),
+  famous: verifier(
+    z.array(z.string().min(1).max(120)).min(FAMOUS_ROUNDS).max(FAMOUS_MAX_ROUNDS),
+    async (day, picks) => {
+      const sheet = await famousForDay(day)
+      const rounds = sheet.chain.length - 1
+      const score = replayFamous(sheet, picks)
+      return typeof score === 'string'
+        ? score
+        : {
+            score,
+            stats: {
+              n: score,
+              max: rounds,
+              solved: score === rounds,
+              sourceDate: sheet.date,
+              puzzleId: String(sheet.editionId),
+            },
+          }
+    },
+  ),
   // Orbs replays each round's attempts against the publisher's edition of the day: its answers, lives and orb
   // thresholds. A day counts once won at 6 orbs or once every round's orbs are final, and a later send from the same
   // day may raise the score. Days before the publisher's editions ranked were scored on the sfjc.dev bank and take no
@@ -394,22 +395,28 @@ export const VERIFIERS: Record<GameId, Verifier> = {
   ),
 
   // Travle replays the moves against the day's archived edition.
-  travle: verifier(z.array(z.string().regex(/^[A-Z0-9]{3}$/)).min(1).max(100), async (day, guesses) => {
-    const sheet = await travleForDay(day)
-    const result = replayTravle(sheet, guesses)
-    return typeof result === 'string'
-      ? result
-      : {
-          score: result.score,
-          stats: {
-            n: guesses.length,
-            max: sheet.maxGuesses,
-            solved: result.solved,
-            sourceDate: sheet.date,
-            puzzleId: String(sheet.editionId),
-          },
-        }
-  }),
+  travle: verifier(
+    z
+      .array(z.string().regex(/^[A-Z0-9]{3}$/))
+      .min(1)
+      .max(100),
+    async (day, guesses) => {
+      const sheet = await travleForDay(day)
+      const result = replayTravle(sheet, guesses)
+      return typeof result === 'string'
+        ? result
+        : {
+            score: result.score,
+            stats: {
+              n: guesses.length,
+              max: sheet.maxGuesses,
+              solved: result.solved,
+              sourceDate: sheet.date,
+              puzzleId: String(sheet.editionId),
+            },
+          }
+    },
+  ),
 
   // MapTap replays the moves against the day's archived edition, with each tap's country or continent floor.
   maptap: verifier(
@@ -469,50 +476,28 @@ export const VERIFIERS: Record<GameId, Verifier> = {
           },
         }
   }),
-  // Contexto resolves each guess to its rank on the day's list and stores the guess count (0 for a give-up).
-  contexto: verifier(
-    z.object({
-      guesses: z.array(z.object({ word: z.string().min(1).max(60), hint: z.boolean().optional() })).max(500),
-      gaveUp: z.boolean().optional(),
-    }),
-    async (day, moves) => {
-      const sheet = await contextoForDay(day)
-      // Looks words up 1 at a time, so a long run never sends the publisher a burst of requests.
-      const resolved = []
-      for (const g of moves.guesses) {
-        const hit = await lookupContextoWord(day, g.word)
-        resolved.push({ word: hit.lemma, distance: hit.distance, ...(g.hint ? { hint: true } : {}) })
-      }
-      const result = replayContexto(resolved, { gaveUp: Boolean(moves.gaveUp) })
+  // Poople replays the word ladder against the day's archived edition and stores its step count.
+  poople: verifier(
+    z
+      .array(z.string().regex(/^[a-zA-Z]{4}$/))
+      .min(2)
+      .max(5000),
+    async (day, path) => {
+      const sheet = await poopleForDay(day)
+      const result = replayPoople(sheet, path)
       return typeof result === 'string'
         ? result
         : {
-            score: result.score,
+            score: result.steps,
             stats: {
-              n: result.guesses,
-              solved: result.solved,
+              n: result.steps,
+              solved: true,
               sourceDate: sheet.date,
               puzzleId: String(sheet.editionId),
             },
           }
     },
   ),
-  // Poople replays the word ladder against the day's archived edition and stores its step count.
-  poople: verifier(z.array(z.string().regex(/^[a-zA-Z]{4}$/)).min(2).max(5000), async (day, path) => {
-    const sheet = await poopleForDay(day)
-    const result = replayPoople(sheet, path)
-    return typeof result === 'string'
-      ? result
-      : {
-          score: result.steps,
-          stats: {
-            n: result.steps,
-            solved: true,
-            sourceDate: sheet.date,
-            puzzleId: String(sheet.editionId),
-          },
-        }
-  }),
 }
 
 /** Replays 7 Plain round guesses against the day's archived edition; ready to wire into VERIFIERS on registration. */

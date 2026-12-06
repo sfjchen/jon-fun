@@ -45,7 +45,6 @@ const PREFIX: Record<DailyGameId, string> = {
   'daily-roll': 'daily-roll:v1',
   perceptle: 'perceptle:v1',
   poople: 'poople:v1',
-  contexto: 'contexto:v1',
   headcount: 'headcount:v1',
   chainle: 'chainle:v1',
 }
@@ -75,7 +74,11 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
   },
   famous: (day) => {
     const key = runKey('famous', day, day)
-    return { key, done: (v: unknown) => Array.isArray(v) && v.length === famousRounds(day), fill: ({ moves }) => ({ [key]: moves }) }
+    return {
+      key,
+      done: (v: unknown) => Array.isArray(v) && v.length === famousRounds(day),
+      fill: ({ moves }) => ({ [key]: moves }),
+    }
   },
   fermi: (day) => {
     const key = runKey('fermi', day, day)
@@ -111,16 +114,6 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
     return {
       key,
       done: (v: unknown) => Array.isArray(v) && v.at(-1) === 'poop',
-      fill: ({ moves }) => ({ [key]: moves }),
-    }
-  },
-  // A stored Contexto run is its resolved guesses, finished once the answer (rank 0) is among them or it was given up.
-  contexto: (day) => {
-    const key = runKey('contexto', day, day)
-    return {
-      key,
-      done: (v: { guesses?: { distance?: number }[]; gaveUp?: boolean } | null) =>
-        Boolean(v?.gaveUp) || Boolean(v?.guesses?.some((g) => g.distance === 0)),
       fill: ({ moves }) => ({ [key]: moves }),
     }
   },

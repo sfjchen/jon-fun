@@ -20,7 +20,6 @@ export const publisherGames = [
   'travle',
   'worldle',
   'maptap',
-  'contexto',
   'krillion',
   'wordle',
   'connections',
@@ -470,16 +469,6 @@ export const crowdictEdition = z.looseObject({
 export type CrowdictPrompt = z.infer<typeof crowdictPrompt>
 export type CrowdictEdition = z.infer<typeof crowdictEdition>
 
-export const contextoEdition = z.looseObject({
-  words: z
-    .array(text)
-    .length(500)
-    .refine((words) => new Set(words).size === 500, {
-      message: 'Contexto edition must have 500 distinct words',
-    }),
-})
-export type ContextoEdition = z.infer<typeof contextoEdition>
-
 /** Retains the exact supplied payload and checks its embedded date where the source exposes one. */
 export function validatePublisherEdition(game: PublisherGame, sourceDate: string, value: unknown): PublisherEdition {
   const result = edition.parse(value)
@@ -487,7 +476,6 @@ export function validatePublisherEdition(game: PublisherGame, sourceDate: string
     throw new Error('Publisher returned a different edition')
   const { payload } = result
   if (game === 'kabloom') validateKabloom(payload)
-  if (game === 'contexto') contextoEdition.parse(payload)
   if (game === 'crowdict') crowdictEdition.parse(payload)
   if (game === 'famous' && famousEdition.parse(payload).chain.length !== famousRounds(sourceDate) + 1)
     throw new Error('Wrong comparison count for the dated Who’s More Famous? sheet')

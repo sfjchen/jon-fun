@@ -5,9 +5,13 @@ import { ScoresHub } from '@/components/Scores'
 export const metadata: Metadata = { title: 'Leaderboard' }
 
 /**
- * Shows the Daily games leaderboard, or the Anytime games one for ?tab=games (?tab=multiplayer, its old address).
+ * Shows the Daily or Beta leaderboard, or the Anytime games one for ?shelf=any (also its older ?tab= addresses).
  */
-export default async function LeaderboardsPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
-  const { tab } = await searchParams
-  return tab === 'games' || tab === 'multiplayer' ? <GamesBoard /> : <ScoresHub />
+export default async function LeaderboardsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string; shelf?: string }>
+}) {
+  const { tab, shelf } = await searchParams
+  return shelf === 'any' || tab === 'games' || tab === 'multiplayer' ? <GamesBoard /> : <ScoresHub />
 }

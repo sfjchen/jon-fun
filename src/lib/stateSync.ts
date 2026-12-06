@@ -18,7 +18,6 @@ const PREFIXES = [
   'daily-roll:v1:',
   'perceptle:v1:',
   'poople:v1:',
-  'contexto:v1:',
   'daily-collection:v1:',
   'fivefold:nyt-v2:',
   'krillion:v3:',

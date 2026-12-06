@@ -27,7 +27,6 @@ import type { WorldlePuzzle } from '@/lib/daily/worldle'
 import type { DailyRollPuzzle } from '@/lib/daily/daily-roll'
 import type { PerceptlePuzzle } from '@/lib/daily/perceptle'
 import type { PooplePuzzle } from '@/lib/daily/poople'
-import type { ContextoPuzzle } from '@/lib/daily/contexto'
 import type { TravlePuzzle } from '@/lib/daily/travle'
 import type { MapTapPuzzle } from '@/lib/daily/maptap'
 import type { Edition } from '@/lib/daily/chainle'
@@ -42,7 +41,6 @@ const LOAD = {
   'daily-roll': () => import('@/app/games/daily-roll/play'),
   perceptle: () => import('@/app/games/perceptle/play'),
   poople: () => import('@/app/games/poople/play'),
-  contexto: () => import('@/app/games/contexto/play'),
   travle: () => import('@/app/games/travle/play'),
   maptap: () => import('@/app/games/maptap/play'),
   headcount: () => import('@/app/games/headcount/play'),
@@ -64,7 +62,6 @@ const WorldlePlay = dynamic(LOAD.worldle)
 const DailyRollPlay = dynamic(LOAD['daily-roll'])
 const PerceptlePlay = dynamic(LOAD.perceptle)
 const PooplePlay = dynamic(LOAD.poople)
-const ContextoPlay = dynamic(LOAD.contexto)
 const TravlePlay = dynamic(LOAD.travle)
 const MapTapPlay = dynamic(LOAD.maptap)
 const HeadcountPlay = dynamic(LOAD.headcount)
@@ -120,10 +117,6 @@ const HOW: Record<DailyGameId, string[]> = {
   poople: [
     'Change 1 letter at a time to turn the start word into POOP. Every step must be a real 4-letter word.',
     'Par is the shortest ladder. Fewer steps is better.',
-  ],
-  contexto: [
-    'Guess the secret word. Each guess shows its place in a list of every word sorted by meaning, 1 being the answer.',
-    'Guesses as many as you like. Hints reveal a closer word, and giving up shows the answer.',
   ],
   worldle: [
     'Name the country or territory from its outline in 6 guesses.',
@@ -250,7 +243,6 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
             'daily-roll',
             'perceptle',
             'poople',
-            'contexto',
           ].includes(game)
         }
         minDay={firstDay(game)}
@@ -311,7 +303,6 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
         <PerceptlePlay key={key} puzzle={data.puzzle as PerceptlePuzzle} dailyDay={day} />
       )}
       {data && game === 'poople' && <PooplePlay key={key} puzzle={data.puzzle as PooplePuzzle} dailyDay={day} />}
-      {data && game === 'contexto' && <ContextoPlay key={key} puzzle={data.puzzle as ContextoPuzzle} dailyDay={day} />}
       {data && game === 'worldle' && <WorldlePlay key={key} puzzle={data.puzzle as WorldlePuzzle} dailyDay={day} />}
       {data && game === 'travle' && <TravlePlay key={key} puzzle={data.puzzle as TravlePuzzle} dailyDay={day} />}
       {data && game === 'maptap' && <MapTapPlay key={key} puzzle={data.puzzle as MapTapPuzzle} dailyDay={day} />}

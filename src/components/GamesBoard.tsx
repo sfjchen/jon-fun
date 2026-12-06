@@ -3,48 +3,55 @@
 /**
  * Leaderboard for the anytime games on the home page, beside the Daily one. Solo boards (24 practice solves, SET
  * full-deck clears) count the viewer's board group like Daily scores. Group boards (24 and SET rooms, Hold'em hands)
- * count every room. Also exports the switch between the 2 leaderboards that sits at the top of both.
+ * count every room. Also exports the Daily | Beta | Any shelf tabs shared with the Daily board.
  */
 
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import type { MatchRow } from '@/app/api/match-results/route'
 import { Info } from '@/components/daily/DayNav'
 import { HomeLink } from '@/components/HomeLink'
-import { formatTime, PUBLIC_GROUP, boardName } from '@/lib/results'
+import { formatTime, PUBLIC_GROUP, SHELVES, boardName, type Shelf } from '@/lib/results'
 import { HOME_ITEMS } from '@/lib/site-links'
 import { usePlayer } from '@/lib/use-player'
 
 const muted = 'text-[var(--ink-muted)]'
 
 /**
- * Renders the Daily / Anytime switch as 2 links, so each board keeps its own address.
+ * Renders the leaderboard's Daily | Beta | Any shelf tabs. Daily and Beta keep the picked day, Any opens this board.
  */
-export function BoardSwitch({ anytime }: { anytime: boolean }) {
+export function ShelfTabs({ shelf, day }: { shelf: Shelf | 'any'; day?: string }) {
+  const router = useRouter()
+  const tabs = [
+    ['daily', SHELVES.daily.title, 'The main daily games', ''],
+    ['beta', SHELVES.beta.title, 'Games still being built', '&shelf=beta'],
+    ['any', 'Any', 'Anytime games: 24, Set and Poker', ''],
+  ] as const
   return (
-    <nav aria-label="Leaderboard" className="grid grid-cols-2 rounded-full bg-[var(--ink-paper)] p-0.5">
-      {(
-        [
-          ['Daily games', '/leaderboards', !anytime],
-          ['Anytime games', '/leaderboards?tab=games', anytime],
-        ] as const
-      ).map(([label, href, on]) => (
-        <Link
-          key={href}
-          href={href}
-          prefetch={false}
-          scroll={false}
-          aria-current={on ? 'page' : undefined}
+    <div role="tablist" aria-label="Shelf" className="mr-auto flex shrink-0 rounded-full bg-[var(--ink-paper)] p-0.5">
+      {tabs.map(([id, title, tip, q]) => (
+        <button
+          key={id}
+          type="button"
+          role="tab"
+          aria-selected={id === shelf}
+          title={tip}
+          onClick={() =>
+            router.push(id === 'any' ? '/leaderboards?shelf=any' : `/leaderboards?${day ? `d=${day}` : ''}${q}`, {
+              scroll: false,
+            })
+          }
           className={
-            'flex min-h-9 items-center justify-center rounded-full px-3 text-sm font-semibold ' +
-            (on ? 'bg-[var(--ink-text)] text-[var(--ink-bg)]' : muted)
+            'min-h-8 rounded-full px-3 py-1 text-xs font-semibold ' +
+            (id === shelf ? 'bg-[var(--ink-text)] text-[var(--ink-bg)]' : muted)
           }
         >
-          {label}
-        </Link>
+          {title}
+        </button>
       ))}
-    </nav>
+    </div>
   )
 }
 
@@ -256,16 +263,16 @@ export function GamesBoard() {
             </ul>
           </Info>
         </div>
-        <BoardSwitch anytime />
         <div className="flex items-center gap-2 text-xs">
-          <span className={`min-w-0 truncate ${muted}`}>
+          <ShelfTabs shelf="any" />
+          <span className={`min-w-0 flex-1 truncate ${muted}`}>
             {player
               ? `${player.name}${group === PUBLIC_GROUP ? '' : ` · ${boardName(group)}`}`
-              : 'Add a name on Daily games to save solo runs'}
+              : 'Add a name on Daily to save solo runs'}
           </span>
           <button
             type="button"
-            className={`ml-auto shrink-0 px-1 py-2 underline ${muted}`}
+            className={`shrink-0 px-1 py-2 underline ${muted}`}
             aria-label={`Show ${days ? 'all time' : 'last 30 days'}`}
             onClick={() => setDays(days ? 0 : 30)}
           >

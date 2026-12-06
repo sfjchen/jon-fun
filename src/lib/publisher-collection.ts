@@ -9,4 +9,4 @@ export const COLLECTION_PLAYERS = [
 ] as const
 
 /** Identifies publishers that refuse to play inside a frame (Worldle covers it with a notice), so their pages link out. */
-export const TOP_LEVEL_PLAY = new Set(['/games/travle', '/games/worldle', '/games/plain', '/games/contexto'])
+export const TOP_LEVEL_PLAY = new Set(['/games/travle', '/games/worldle', '/games/plain'])

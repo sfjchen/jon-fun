@@ -14,7 +14,7 @@ import { DailyHeader } from '@/components/daily/DailyDrawer'
 import { Info, icon } from '@/components/daily/DayNav'
 import DayPicker from '@/components/daily/DayPicker'
 import { HomeLink } from '@/components/HomeLink'
-import { BoardSwitch } from '@/components/GamesBoard'
+import { ShelfTabs } from '@/components/GamesBoard'
 import { PencilIcon } from '@/components/PlayerName'
 import ScoreTable from '@/components/daily/ScoreTable'
 import {
@@ -641,29 +641,9 @@ export function ScoresHub() {
             </p>
           </Info>
         </div>
-        <BoardSwitch anytime={false} />
         <div className="flex flex-wrap items-center gap-1">
           <DayPicker day={day} today={today} minDay={FIRST_DAY} maxDay={today} go={pick} keys />
-          <div role="tablist" aria-label="Shelf" className="mr-auto flex rounded-full bg-[var(--ink-paper)] p-0.5">
-            {(['daily', 'beta'] as const).map((s) => (
-              <button
-                key={s}
-                type="button"
-                role="tab"
-                aria-selected={s === shelf}
-                title={s === 'beta' ? 'Games still being built' : 'The main daily games'}
-                onClick={() =>
-                  router.push(`/leaderboards?d=${day}${s === 'beta' ? '&shelf=beta' : ''}`, { scroll: false })
-                }
-                className={
-                  'min-h-8 rounded-full px-3 py-1 text-xs font-semibold ' +
-                  (s === shelf ? 'bg-[var(--ink-text)] text-[var(--ink-bg)]' : muted)
-                }
-              >
-                {SHELVES[s].title}
-              </button>
-            ))}
-          </div>
+          <ShelfTabs shelf={shelf} day={day} />
           <button
             type="button"
             title="Edit name and group"

@@ -87,9 +87,9 @@ test('every daily game shows without an expander and counts toward wins and prog
 
   await page.route('**/api/orbs/publisher?**', (route) => route.fulfill({ status: 503, json: {} }))
   await page.goto('/games/orbs')
-  await page.getByRole('button', { name: /^Beta, 1 of 13 done today/ }).click()
+  await page.getByRole('button', { name: /^Beta, 1 of 12 done today/ }).click()
   const drawer = page.getByRole('dialog', { name: 'Beta games' })
-  await expect(drawer.getByText('1/13 today', { exact: false })).toBeVisible()
+  await expect(drawer.getByText('1/12 today', { exact: false })).toBeVisible()
   await expect(drawer.getByRole('button', { name: 'More games' })).toHaveCount(0)
   await expect(drawer.getByRole('link', { name: 'Orbs Completed' })).toBeVisible()
   await expect(drawer.getByRole('link', { name: 'Chainle Not done' })).toBeVisible()
@@ -122,7 +122,7 @@ test('home shelf uses Set and Wordle and links the leaderboard beside Daily', as
   await expect(shelf.getByRole('link', { name: 'Daily leaderboard', exact: true })).toHaveCount(0)
 })
 
-test('the top switch opens the Anytime games board with Solo and Group sections', async ({ page }) => {
+test('the Any shelf tab opens the anytime games board with Solo and Group sections', async ({ page }) => {
   await mockSyncIdentity(page)
   await page.addInitScript(() =>
     localStorage.setItem('sfjc_player', JSON.stringify({ name: 'Me', group: 'e2e-group' })),
@@ -142,14 +142,15 @@ test('the top switch opens the Anytime games board with Solo and Group sections'
     }),
   )
   await page.goto('/leaderboards')
-  await page.getByRole('navigation', { name: 'Leaderboard' }).getByRole('link', { name: 'Anytime games' }).click()
-  await expect(page).toHaveURL(/tab=games/)
+  await page.getByRole('tab', { name: 'Any', exact: true }).click()
+  await expect(page).toHaveURL(/shelf=any/)
   const solo24 = page.getByRole('region', { name: '24 solo' })
   await expect(solo24.getByRole('row').nth(1)).toContainText('Me')
   await expect(solo24.getByRole('row').nth(2)).toContainText('Jon')
   await expect(page.getByRole('region', { name: 'Set solo' })).toContainText('6:40')
   await expect(page.getByRole('region', { name: "Hold'em group" })).toContainText('1,200')
   await expect(page.getByRole('region', { name: 'Set group' })).toContainText('Nobody yet')
-  await page.getByRole('link', { name: 'Daily games' }).click()
+  await page.getByRole('tab', { name: 'Beta', exact: true }).click()
   await expect(page.getByTestId('scores-hub')).toBeVisible()
+  await expect(page).toHaveURL(/shelf=beta/)
 })

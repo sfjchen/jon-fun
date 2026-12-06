@@ -17,7 +17,6 @@
   --g-daily-roll: #2f7fb5;
   --g-perceptle: #a21caf;
   --g-poople: #915d36;
-  --g-contexto: #1d9bf0;
   --game-color: #111318;
   --ink-bg: #fff;
   --ink-paper: #f5f6f8;
@@ -199,9 +198,6 @@
 }
 [data-game-theme='poople'] {
   --game-color: var(--g-poople);
-}
-[data-game-theme='contexto'] {
-  --game-color: var(--g-contexto);
 }
 [data-game-theme='geo'] {
   --game-color: var(--g-geo);
