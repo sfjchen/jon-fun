@@ -133,16 +133,13 @@
      "mark": "after-reload"
     },
     {
-     "click": "button[aria-label=\"How to play Daily Roll\"]"
-    },
-    {
      "click": "button:has-text(\"Give up\")"
     },
     {
-     "waitFor": "button:has-text(\"Confirm give up\")"
+     "waitFor": "button:has-text(\"End it\")"
     },
     {
-     "click": "button:has-text(\"Confirm give up\")"
+     "click": "button:has-text(\"End it\")"
     },
     {
      "waitFor": "[data-testid=daily-roll-result]"

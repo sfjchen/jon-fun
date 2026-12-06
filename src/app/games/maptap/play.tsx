@@ -204,7 +204,7 @@ export default function MapTapPlay({ puzzle, dailyDay }: { puzzle: MapTapPuzzle;
 
   return (
     <section className="maptap-board" data-testid="maptap-play">
-      <div className="flex items-center justify-between bg-[#44f8fb] px-4 py-1.5 text-sm font-bold text-[#000011]">
+      <div className="flex items-center justify-between rounded-t-md bg-[#44f8fb] px-4 py-1.5 text-sm font-bold text-[#000011]">
         <button
           type="button"
           onClick={() => setHelpOpen(true)}

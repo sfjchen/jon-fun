@@ -509,7 +509,9 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
               {selection?.side === 'itemA' ? (
                 <Tile text={selection.text} selected onClick={() => select(undefined)} />
               ) : pendingPair ? (
-                <Tile text={pendingPair.a} selected onClick={() => {}} />
+                <div aria-hidden="true" inert>
+                  <Tile text={pendingPair.a} selected onClick={() => {}} />
+                </div>
               ) : (
                 <span className="bijection-strip-placeholder">
                   {puzzle.columnA ? <PublisherOrbsText text={puzzle.columnA} /> : 'Side A'}
@@ -528,7 +530,9 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
               {selection?.side === 'itemB' ? (
                 <Tile text={selection.text} selected onClick={() => select(undefined)} />
               ) : pendingPair ? (
-                <Tile text={pendingPair.b} selected onClick={() => {}} />
+                <div aria-hidden="true" inert>
+                  <Tile text={pendingPair.b} selected onClick={() => {}} />
+                </div>
               ) : (
                 <span className="bijection-strip-placeholder">
                   {puzzle.columnB ? <PublisherOrbsText text={puzzle.columnB} /> : 'Side B'}

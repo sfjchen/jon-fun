@@ -381,7 +381,7 @@ function CrosswordGrid({
                     }}
                     aria-label={`Row ${Math.floor(cell / width) + 1}, column ${(cell % width) + 1}`}
                     tabIndex={active === cell ? 0 : -1}
-                    className="absolute inset-0 size-full min-w-0 bg-transparent pt-[12%] text-center leading-none font-bold text-[#142231] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#255081]"
+                    className="absolute inset-0 size-full min-w-0 bg-transparent pt-[12%] text-center leading-none font-bold text-[#142231] selection:bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#255081]"
                     style={{
                       fontSize: `clamp(10px, ${((entries[cell]?.length ?? 0) > 1 ? 28 : 55) / width}cqw, 36px)`,
                     }}
@@ -473,27 +473,33 @@ function CrosswordGrid({
               <ol className="mt-1">
                 {clues
                   .filter((clue) => clue.direction === axis)
-                  .map((clue) => (
-                    <li key={clue.number}>
-                      <button
-                        type="button"
-                        aria-pressed={clue === selected}
-                        onClick={() => pick(clue)}
-                        className="flex min-h-9 w-full gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-[var(--ink-paper)] aria-pressed:bg-[#dbeafb] aria-pressed:text-[#142231]"
-                      >
-                        <strong className="w-6 shrink-0 tabular-nums">{clue.number}</strong>
-                        <span className="mr-auto">{clue.text}</span>
-                        {onClue.get(`${clue.number} ${clue.direction}`)?.map((who, i) => (
-                          <span
-                            key={i}
-                            title={`${who} is on this clue`}
-                            className="mt-1.5 size-2 shrink-0 rounded-full"
-                            style={{ background: peerColor(who) }}
-                          />
-                        ))}
-                      </button>
-                    </li>
-                  ))}
+                  .map((clue) => {
+                    const done = clue.cells.every((cell) => Boolean(entries[cell]))
+                    return (
+                      <li key={clue.number}>
+                        <button
+                          type="button"
+                          aria-pressed={clue === selected}
+                          onClick={() => pick(clue)}
+                          className={
+                            'flex min-h-9 w-full gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-[var(--ink-paper)] aria-pressed:bg-[#dbeafb] aria-pressed:text-[#142231] ' +
+                            (done ? 'text-[var(--ink-muted)]' : '')
+                          }
+                        >
+                          <strong className="w-6 shrink-0 tabular-nums">{clue.number}</strong>
+                          <span className="mr-auto">{clue.text}</span>
+                          {onClue.get(`${clue.number} ${clue.direction}`)?.map((who, i) => (
+                            <span
+                              key={i}
+                              title={`${who} is on this clue`}
+                              className="mt-1.5 size-2 shrink-0 rounded-full"
+                              style={{ background: peerColor(who) }}
+                            />
+                          ))}
+                        </button>
+                      </li>
+                    )
+                  })}
               </ol>
             </section>
           ))}

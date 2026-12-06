@@ -131,9 +131,9 @@
   background: rgba(21, 18, 43, 0.82);
   padding: 4px 8px;
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -698,7 +698,7 @@
 
 .hc-giant-num {
   font-family: var(--font-logo);
-  font-size: 56px;
+  font-size: 64px;
   line-height: 1;
   color: var(--light);
   text-align: center;
@@ -763,23 +763,24 @@
 }
 
 .hc-field {
-  border: 1px solid rgba(244, 237, 228, 0.45);
-  background: var(--bg);
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--light);
   font-family: var(--font-body);
   font-size: 13px;
-  padding: 3px 6px;
+  padding: 2px 2px;
 }
 
 .hc-field:focus {
   outline: none;
   border-color: var(--light);
+  background: var(--bg);
 }
 
 /* Reveal meters & bars */
 .hc-points {
   font-family: var(--font-logo);
-  font-size: 40px;
+  font-size: 44px;
   line-height: 1;
   letter-spacing: 0.04em;
   color: var(--light);
@@ -940,7 +941,9 @@
   color: var(--book-pick);
   text-transform: uppercase;
   transform: rotate(7deg);
-  animation: hc-stamp-slam 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.15s both;
+  animation:
+    hc-stamp-slam 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.5s both,
+    hc-stamp-wiggle 2.2s ease-in-out 1.4s infinite;
 }
 
 @keyframes hc-stamp-slam {
@@ -951,6 +954,16 @@
   100% {
     opacity: 0.9;
     transform: scale(1) rotate(7deg);
+  }
+}
+
+@keyframes hc-stamp-wiggle {
+  0%,
+  100% {
+    transform: rotate(7deg);
+  }
+  50% {
+    transform: rotate(5.5deg);
   }
 }
 

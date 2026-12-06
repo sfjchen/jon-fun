@@ -11,19 +11,6 @@
    "ready": "[data-testid=worldle-play]",
    "steps": [
     {
-     "expect": "text=Can you guess the country"
-    },
-    {
-     "click": "button[aria-label=\"Dismiss hint\"]"
-    },
-    {
-     "capture": 500,
-     "mark": "hint-dismiss"
-    },
-    {
-     "expectGone": "text=Can you guess the country"
-    },
-    {
      "click": "button[aria-label^=\"Distance unit\"]"
     },
     {

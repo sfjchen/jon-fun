@@ -406,17 +406,23 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
           <span>
             Depth<strong>{(total * 10).toLocaleString()}m</strong>
           </span>
-          <span className="text-center">Prompt {Math.min(run.index + 1, 7)} of 7</span>
+          <span className="krillion-hud-mid">
+            <span className="krillion-rounds" aria-label={`${run.outcomes.length} of 7 rounds completed`}>
+              {puzzle.prompts.map((p, i) => (
+                <span
+                  key={p.id}
+                  data-complete={i < run.outcomes.length}
+                  data-current={run.phase === 'answering' && i === run.index}
+                />
+              ))}
+            </span>
+            <span>Prompt {Math.min(run.index + 1, 7)} of 7</span>
+          </span>
           <span className="text-right">
-            Score<strong>{total} / 700</strong>
+            Score<strong>{total}</strong>
           </span>
         </div>
         <div className="krillion-console space-y-5">
-          <div className="krillion-rounds" aria-label={`${run.outcomes.length} of 7 rounds completed`}>
-            {puzzle.prompts.map((p, i) => (
-              <span key={p.id} data-complete={i < run.outcomes.length} />
-            ))}
-          </div>
 
           {run.phase === 'ready' ? (
             <>
@@ -715,8 +721,11 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
             </div>
           ) : (
             <>
-              <span>Prompt {run.index + 1} / 7</span>
-              <h2 className="font-lora text-2xl">{puzzle.prompts[run.index]?.text}</h2>
+              <div className="krillion-prompt-card">
+                <span className="krillion-prompt-kicker">Prompt {run.index + 1} of 7</span>
+                <h2 className="font-lora text-2xl">{puzzle.prompts[run.index]?.text}</h2>
+                <p className="krillion-prompt-hint">▼ rarer answers sink deeper ▼</p>
+              </div>
               {previewing ? (
                 <div className="krillion-preview-pill" role="status">
                   descending · the clock starts in <strong>{previewSec}</strong>

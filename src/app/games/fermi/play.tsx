@@ -936,17 +936,13 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
           <span className="fermi-card-num">No. {puzzle.editionId}</span>
 
           <div className="flex flex-1 flex-col justify-between gap-4 pt-2 sm:gap-6 sm:pt-4">
-            {!revealed ? (
+            {!revealed && (
               <div className="space-y-2.5 pt-2">
                 <h2 className="m-0 text-[26px] leading-[1.12] font-bold tracking-tight sm:text-[34px]">
                   {round.prompt}
                 </h2>
                 {round.qualifier && <p className="m-0 text-sm text-white/85">{round.qualifier}</p>}
               </div>
-            ) : (
-              <p className="m-0 truncate text-xs font-semibold text-white/80" title={round.prompt}>
-                {round.prompt}
-              </p>
             )}
 
             {!revealed ? (
@@ -1099,44 +1095,49 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                       </p>
                     </div>
 
-                    <div className="relative h-[84px] w-full overflow-hidden rounded-xl bg-black/15 px-2 pt-4 pb-5">
-                      {crowd && (
-                        <div className="absolute inset-x-2 top-4 bottom-5 flex items-end gap-0.5">
-                          {crowd.bars.map((count, idx) => {
-                            const maxBar = Math.max(1, ...crowd.bars)
-                            return (
-                              <div key={idx} className="flex h-full min-w-0 flex-1 items-end">
-                                <div
-                                  className="w-full rounded-t-sm bg-white/30"
-                                  style={{ height: `${Math.max(4, (count / maxBar) * 100)}%` }}
-                                />
-                              </div>
-                            )
-                          })}
+                    <div>
+                      <p className="m-0 mb-1.5 text-[10px] font-extrabold tracking-[0.18em] text-white/75 uppercase">
+                        How everyone guessed
+                      </p>
+                      <div className="relative h-[84px] w-full overflow-hidden rounded-xl bg-black/15 px-2 pt-4 pb-5">
+                        {crowd && (
+                          <div className="absolute inset-x-2 top-4 bottom-5 flex items-end gap-0.5">
+                            {crowd.bars.map((count, idx) => {
+                              const maxBar = Math.max(1, ...crowd.bars)
+                              return (
+                                <div key={idx} className="flex h-full min-w-0 flex-1 items-end">
+                                  <div
+                                    className="w-full rounded-t-sm bg-white/30"
+                                    style={{ height: `${Math.max(4, (count / maxBar) * 100)}%` }}
+                                  />
+                                </div>
+                              )
+                            })}
+                          </div>
+                        )}
+                        <div
+                          className="absolute top-3 bottom-5 w-0.5 -translate-x-1/2"
+                          style={{
+                            left: '50%',
+                            background:
+                              'repeating-linear-gradient(to bottom, rgba(255,255,255,0.85) 0 4px, transparent 4px 8px)',
+                          }}
+                        />
+                        <div
+                          className="fermi-marker absolute top-4 bottom-5 w-0.5 bg-[#FFE566]"
+                          style={{ left: `${logPlotPercent(revealedGuess, round.answer)}%` }}
+                        >
+                          <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#FFE566] px-1.5 py-0.5 text-[9px] leading-none font-extrabold text-[#191817]">
+                            You
+                          </span>
                         </div>
-                      )}
-                      <div
-                        className="absolute top-3 bottom-5 w-0.5 -translate-x-1/2"
-                        style={{
-                          left: '50%',
-                          background:
-                            'repeating-linear-gradient(to bottom, rgba(255,255,255,0.85) 0 4px, transparent 4px 8px)',
-                        }}
-                      />
-                      <div
-                        className="fermi-marker absolute top-4 bottom-5 w-0.5 bg-[#FFE566]"
-                        style={{ left: `${logPlotPercent(revealedGuess, round.answer)}%` }}
-                      >
-                        <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#FFE566] px-1.5 py-0.5 text-[9px] leading-none font-extrabold text-[#191817] uppercase">
-                          You
-                        </span>
-                      </div>
-                      <div className="absolute inset-x-2 bottom-1 flex justify-between text-[10px] font-bold text-white/75">
-                        <span>÷1,000</span>
-                        <span>÷10</span>
-                        <span>Answer</span>
-                        <span>×10</span>
-                        <span>×1,000</span>
+                        <div className="absolute inset-x-2 bottom-1 flex justify-between text-[10px] font-bold text-white/75">
+                          <span>÷1,000</span>
+                          <span>÷10</span>
+                          <span>Answer</span>
+                          <span>×10</span>
+                          <span>×1,000</span>
+                        </div>
                       </div>
                     </div>
 
@@ -1204,12 +1205,12 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
           </div>
           <span className="fermi-card-num">No. {puzzle.editionId}</span>
 
-          <div className="grid flex-1 gap-6 pt-3 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] sm:items-start">
-            <div className="space-y-4">
+          <div className="grid flex-1 gap-5 pt-3 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] sm:items-start">
+            <div className="space-y-3 sm:col-start-1 sm:row-start-1">
               <div>
                 <p className="m-0 text-[11px] font-extrabold tracking-[0.18em] uppercase opacity-65">Score</p>
                 <h2
-                  className="m-0 mt-1 text-[54px] leading-none font-extrabold tracking-tight tabular-nums sm:text-[64px]"
+                  className="m-0 mt-1 text-[64px] leading-none font-extrabold tracking-tight tabular-nums sm:text-[72px]"
                   data-testid="fermi-result"
                 >
                   {formatFermiFactor(currentScore)}
@@ -1219,27 +1220,9 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
               <p className="m-0 text-xs font-semibold opacity-75">
                 <SavedNote />
               </p>
-
-              <div className="grid grid-cols-2 gap-2.5 pt-1">
-                <button
-                  type="button"
-                  onClick={copyShare}
-                  data-hotkey="s"
-                  className="min-h-11 cursor-pointer rounded-full bg-[#191817] px-4 py-2.5 text-[11px] font-extrabold tracking-[0.14em] whitespace-nowrap text-[#F4D53B] uppercase shadow-sm hover:opacity-90"
-                >
-                  {copied ? 'Copied ✓' : 'Share Result'}
-                </button>
-                <button
-                  type="button"
-                  onClick={copyShare}
-                  className="min-h-11 cursor-pointer rounded-full border-2 border-[#191817] bg-transparent px-4 py-2.5 text-[11px] font-extrabold tracking-[0.14em] whitespace-nowrap text-[#191817] uppercase hover:bg-black/5"
-                >
-                  Copy Text
-                </button>
-              </div>
             </div>
 
-            <div>
+            <div className="sm:col-start-2 sm:row-span-2 sm:row-start-1">
               <p className="m-0 mb-2 text-[11px] font-extrabold tracking-[0.18em] uppercase opacity-65">Questions</p>
               <ol className="m-0 list-none divide-y divide-black/15 p-0 text-[13px]">
                 {guesses.map((guess, i) => {
@@ -1263,6 +1246,24 @@ export default function FermiPlay({ puzzle, dailyDay }: { puzzle: FermiPuzzle; d
                   )
                 })}
               </ol>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 pt-1 sm:col-start-1 sm:row-start-2">
+              <button
+                type="button"
+                onClick={copyShare}
+                data-hotkey="s"
+                className="min-h-11 cursor-pointer rounded-full bg-[#191817] px-4 py-2.5 text-[11px] font-extrabold tracking-[0.14em] whitespace-nowrap text-[#F4D53B] uppercase shadow-sm hover:opacity-90"
+              >
+                {copied ? 'Copied ✓' : 'Share Result'}
+              </button>
+              <button
+                type="button"
+                onClick={copyShare}
+                className="min-h-11 cursor-pointer rounded-full border-2 border-[#191817] bg-transparent px-4 py-2.5 text-[11px] font-extrabold tracking-[0.14em] whitespace-nowrap text-[#191817] uppercase hover:bg-black/5"
+              >
+                Copy Text
+              </button>
             </div>
           </div>
         </div>

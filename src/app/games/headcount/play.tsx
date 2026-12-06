@@ -121,11 +121,13 @@ function TactileSlider({
   value,
   label,
   practiceTarget,
+  disabled,
   onChange,
 }: {
   value: number
   label: string
   practiceTarget?: number | null
+  disabled?: boolean
   onChange: (next: number) => void
 }) {
   const trackRef = useRef<HTMLDivElement>(null)
@@ -157,17 +159,20 @@ function TactileSlider({
   return (
     <div
       role="slider"
-      tabIndex={0}
+      tabIndex={disabled ? -1 : 0}
       aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={value}
-      className={`hc-tslider${dragging ? ' hc-tslider--active' : ''}`}
+      aria-disabled={disabled || undefined}
+      className={`hc-tslider${dragging ? ' hc-tslider--active' : ''}${disabled ? ' pointer-events-none opacity-85' : ''}`}
       onPointerDown={(e) => {
+        if (disabled) return
         e.preventDefault()
         startDrag(e.clientX)
       }}
       onKeyDown={(e) => {
+        if (disabled) return
         if (e.key === 'ArrowLeft') {
           e.preventDefault()
           onChange(Math.max(0, value - 1))
@@ -628,15 +633,18 @@ function Room({
                   />
                   <span className="truncate">{option}</span>
                 </span>
-                <input
-                  className="hc-field w-full text-center tabular-nums"
-                  aria-label={option + ' percent'}
-                  type="number"
-                  min="0"
-                  max="100"
-                  value={values[i]}
-                  onChange={(e) => update(i, +e.target.value)}
-                />
+                <span className="inline-flex items-center justify-end gap-0.5">
+                  <input
+                    className="hc-field w-[3.2em] text-right tabular-nums"
+                    aria-label={option + ' percent'}
+                    type="number"
+                    min="0"
+                    max="100"
+                    value={values[i]}
+                    onChange={(e) => update(i, +e.target.value)}
+                  />
+                  <span className="text-[var(--light)]">%</span>
+                </span>
               </label>
             ))}
             {values.reduce((a, b) => a + b, 0) !== 100 && (
@@ -711,6 +719,12 @@ function RoomReveal({
             <div className="hc-race-fill" style={{ width: `${q.crowd[0]}%` }} />
             <div aria-hidden="true" className="hc-race-ghost" style={{ left: `${guess[0] ?? 50}%` }} />
           </div>
+          <p className="m-0 text-[10px] font-bold tracking-[0.16em] text-[#f4ede4]/55 uppercase">You</p>
+          <TactileSlider value={guess[0] ?? 50} label="Your guess" disabled onChange={() => {}} />
+          <div className="flex justify-between px-3 text-[11px] text-[#f4ede4]/55">
+            <span>0%</span>
+            <span>100%</span>
+          </div>
           <p className="m-0 text-xs text-[#f4ede4]/75">{crowdLine}</p>
         </div>
       )}
@@ -744,6 +758,7 @@ function RoomReveal({
                   </span>
                   <span className={`hc-rank-mine${exact ? ' font-bold text-[#ffb547]' : ' text-[#f4ede4]/75'}`}>
                     {q.options[userIdx] ?? ''}
+                    {exact ? ' ✓' : ''}
                   </span>
                   <span className={`text-right text-xs${spotPts > 0 ? ' font-bold text-[#ffb547]' : ' text-[#f4ede4]/45'}`}>
                     {spotPts > 0 ? `+${spotPts}` : ''}
@@ -792,7 +807,7 @@ function RoomReveal({
           <p className="hc-giant-num m-0">{q.median}</p>
           <div className="hc-guess-line">
             <span className="text-[10px] font-bold tracking-[0.16em] text-[#f4ede4]/55 uppercase">Your guess</span>
-            <span className="font-[family-name:var(--font-logo)] text-lg text-[#ffb547]">
+            <span className="font-[family-name:var(--font-logo)] text-lg text-[#ffb547] uppercase">
               {guess[0]} {q.unit ?? ''}
             </span>
           </div>
@@ -826,13 +841,13 @@ function RoomReveal({
             ))}
           </div>
           <div className="grid gap-1 pt-1">
-            <div className="grid grid-cols-[1fr_5.5em_3.2em] text-[10px] font-bold tracking-[0.14em] text-[#f4ede4]/55 uppercase">
+            <div className="grid grid-cols-[1fr_auto_auto] gap-4 text-[10px] font-bold tracking-[0.14em] whitespace-nowrap text-[#f4ede4]/55 uppercase">
               <span />
               <span className="text-right">They said</span>
-              <span className="text-right">You</span>
+              <span className="w-[3.2em] text-right">You</span>
             </div>
             {q.options.map((opt, idx) => (
-              <div key={opt} className="grid grid-cols-[1fr_5.5em_3.2em] items-center gap-1 text-xs">
+              <div key={opt} className="grid grid-cols-[1fr_auto_auto] items-center gap-4 text-xs">
                 <span className="flex min-w-0 items-center gap-2">
                   <span
                     className="inline-block h-2.5 w-2.5 shrink-0"
@@ -841,7 +856,7 @@ function RoomReveal({
                   <span className="truncate">{opt}</span>
                 </span>
                 <span className="text-right text-[#ffb547] tabular-nums">{q.crowd[idx]}%</span>
-                <span className="text-right tabular-nums">{guess[idx]}%</span>
+                <span className="w-[3.2em] text-right tabular-nums">{guess[idx]}%</span>
               </div>
             ))}
           </div>
@@ -996,7 +1011,7 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
             <div className="hc-logo-stack">
               <h1 className="hc-logo-sign">Headcount</h1>
               <div className="hc-splash" aria-hidden="true">
-                <span className="hc-splash-text">Share = hint!</span>
+                <span className="hc-splash-text">Share for a hint!</span>
               </div>
             </div>
 
@@ -1022,7 +1037,9 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
               >
                 <span>COME IN.</span>
                 <span className="hc-btn-sub">
-                  A nightly game. Walk through the party&apos;s five rooms and guess how the crowd answered.
+                  {boardStats && boardStats.guests > 0
+                    ? `A nightly game. Guess how ${boardStats.guests.toLocaleString('en-US')} people around the world answered.`
+                    : 'A nightly game. Guess how people around the world answered.'}
                 </span>
               </button>
             </div>
@@ -1331,6 +1348,7 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
             <button type="button" className="hc-link-btn" onClick={() => setHelpOpen(true)}>
               How to play
             </button>
+            <span aria-hidden="true">·</span>
             <Link href="/games/headcount/archive" className="hc-link-btn">
               Archive
             </Link>
