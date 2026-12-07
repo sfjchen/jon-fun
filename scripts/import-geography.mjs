@@ -491,6 +491,7 @@ switch (game) {
       new Set(payload.readOrder).size !== 5 ||
       !payload.readOrder.every(
         (id) =>
+          typeof id === 'string' &&
           id.startsWith(date + '-') &&
           payload.cities.some((city) => city.id === id && Number.isFinite(city.lat) && Number.isFinite(city.lng)),
       )
