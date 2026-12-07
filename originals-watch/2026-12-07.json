@@ -7262,7 +7262,7 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-Cndt4gKj.js",
+    "/assets/index-shTU6mOS.js",
     "/assets/skins-kqwFvY9P.js"
    ],
    "stylesheets": [
@@ -9204,7 +9204,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-Cndt4gKj.js": [
+    "/assets/index-shTU6mOS.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
@@ -9225,6 +9225,7 @@
      "/api/run",
      "/api/skin-checkout",
      "/api/skin-claim",
+     "/api/tally",
      "/api/trophies",
      "DOCUMENT_POSITION_CONTAINED_BY",
      "DOCUMENT_POSITION_CONTAINS",
