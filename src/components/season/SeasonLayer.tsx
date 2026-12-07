@@ -8,7 +8,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { ballProgress, countdownText, pileTarget, seasonNow, useSeason, type Season } from '@/lib/season'
-import { NEW_YEAR, NYE, XMAS, XMAS_DAY, XMAS_EVE, quipAt } from '@/data/season-quips'
+import { dailyQuip } from '@/data/season-quips'
 import { BallDrop, MarginDoodles, Tree } from './doodles'
 import { SeasonSky, type SkyMode } from './sky'
 
@@ -69,21 +69,22 @@ function useReducedMotion(): boolean {
 }
 
 /**
- * Returns the line above the tiles as [lead, pun]: the countdown and a daily pun before Christmas and New Year's
- * Eve, the pun alone on Christmas Eve, Christmas Day and New Year's Day. Picks by date so every visitor sees the same
- * pun that day, and shifts by year so each season starts somewhere new. Bump steps to later puns.
+ * Returns the line above the tiles: the countdown and the day's pun before Christmas and New Year's Eve, the pun alone
+ * on Christmas Eve, Christmas Day and New Year's Day. Bump steps to later puns.
  */
-function bannerText(now: number, s: Season, bump: number): [string, string] {
-  const day = new Date(now).getDate()
-  if (s.phase === 'newyear') return ['', quipAt(NEW_YEAR, s.year + bump)]
+function bannerText(now: number, s: Season, bump: number): string {
+  const d = new Date(now)
+  const day = d.getDate()
+  const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), day) / 86_400_000)
+  if (s.phase === 'newyear') return dailyQuip('newYear', n, bump)
   if (s.phase === 'nye') {
     const left = countdownText(now, s)
-    return s.midnight - now < 3_600_000 ? ['', left] : [left, quipAt(NYE, day - 26 + s.year * 5 + bump)]
+    return s.midnight - now < 3_600_000 ? left : `${left} · ${dailyQuip('nye', n, bump)}`
   }
-  if (day === 24) return ['', quipAt(XMAS_EVE, s.year + bump)]
-  if (day === 25) return ['', quipAt(XMAS_DAY, s.year + bump)]
-  const n = 25 - day
-  return [`${n} ${n === 1 ? 'day' : 'days'} 'til christmas`, quipAt(XMAS, day - 1 + s.year * 7 + bump)]
+  if (day === 24) return dailyQuip('christmasEve', n, bump)
+  if (day === 25) return dailyQuip('christmasDay', n, bump)
+  const left = 25 - day
+  return `${left} ${left === 1 ? 'day' : 'days'} 'til christmas · ${dailyQuip('christmas', n, bump)}`
 }
 
 export function SeasonLayer() {
@@ -144,7 +145,6 @@ export function SeasonLayer() {
   const finalCount = season.phase === 'nye' && left <= 10 && left > 0 ? left : 0
   const cheer = season.phase === 'newyear' && sinceMidnight < 8000
   const ball = season.phase === 'xmas' ? 0 : ballProgress(now, season)
-  const [lead, pun] = bannerText(now, season, bump)
 
   return (
     <>
@@ -165,20 +165,18 @@ export function SeasonLayer() {
           <BallDrop p={ball} year={season.year + 1} height={92} className="-my-3 h-[60px] w-[66px] lg:hidden" />
         )}
         <span
-          className="cursor-pointer select-none"
+          className="line-clamp-2 min-w-0 cursor-pointer text-balance break-words select-none"
           onPointerEnter={(e) => e.pointerType === 'mouse' && setBump((b) => b + 1)}
           onClick={() => setBump((b) => b + 1)}
         >
-          {lead}
-          {lead && (
+          {bannerText(now, season, bump)}
+          {season.phase === 'xmas' && (
             <>
-              <span className="hidden sm:inline"> · </span>
-              <br className="sm:hidden" />
+              {' '}
+              <Tree />
             </>
           )}
-          {pun}
         </span>
-        {season.phase === 'xmas' && <Tree />}
       </p>
       {(finalCount > 0 || cheer) && (
         <div

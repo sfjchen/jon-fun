@@ -196,7 +196,7 @@ export function Tree() {
       viewBox="0 0 40 48"
       width={22}
       height={26}
-      className="inline-block align-[-5px]"
+      className="inline-block shrink-0 align-[-5px]"
       aria-hidden
       {...pen}
       strokeWidth={2.2}
