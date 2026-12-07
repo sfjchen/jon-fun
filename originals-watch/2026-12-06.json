@@ -11251,7 +11251,7 @@
   },
   "chainle": {
    "scripts": [
-    "/assets/index-B1kp1vp5.js",
+    "/assets/index-DIlCgOmW.js",
     "/assets/modulepreload-polyfill-P2Xu9kJm.js",
     "https://scripts.mediavine.com/tags/651f3629-ec5a-457e-b857-ae91d5a69c76.js"
    ],
@@ -11596,7 +11596,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-B1kp1vp5.js": [
+    "/assets/index-DIlCgOmW.js": [
      "/api/account",
      "/api/daily",
      "DOCUMENT_POSITION_CONTAINED_BY",
