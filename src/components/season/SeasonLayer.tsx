@@ -96,6 +96,19 @@ export function SeasonCountdown() {
   return text ? <span className="text-base text-[var(--ink-muted)]">{text}</span> : null
 }
 
+/** Plays the final-10-seconds tick and the midnight bell and cheer (the engine drops them before a first tap). */
+function SeasonSounds({ count, cheer }: { count: number; cheer: boolean }) {
+  useEffect(() => {
+    if (count) playSound('tick')
+  }, [count])
+  useEffect(() => {
+    if (!cheer) return
+    playSound('bell')
+    playSound('win')
+  }, [cheer])
+  return null
+}
+
 export function SeasonLayer() {
   const season = useSeason()
   const now = useSecond()
@@ -189,6 +202,7 @@ export function SeasonLayer() {
   return (
     <>
       <MarginDoodles phase={season.phase} />
+      <SeasonSounds count={finalCount} cheer={cheer} />
       {season.phase !== 'xmas' && (
         <BallDrop
           p={ball}
