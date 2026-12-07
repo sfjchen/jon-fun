@@ -305,24 +305,29 @@ export class SeasonSky {
     const els = Array.from(document.querySelectorAll(TILES))
     const on = this.mode.fall === 'snow' && !!this.mode.pileTarget && els.length > 0
     this.capCanvas.style.display = on ? '' : 'none'
+    if (!on && this.capBox) {
+      this.capBox = ''
+      this.capCanvas.width = this.capCanvas.height = 0
+    }
     if (!on || !ctx) return
     const max = this.capMax()
     const rects = els.map((el) => el.getBoundingClientRect())
     const pad = Math.ceil(max * 1.5) + 4
     const { scrollX: sx, scrollY: sy } = window
-    const left = Math.max(0, Math.floor(Math.min(...rects.map((b) => b.left)) + sx) - 4)
-    const top = Math.floor(Math.min(...rects.map((b) => b.top)) + sy) - pad
+    const left = Math.max(0, Math.round(Math.min(...rects.map((b) => b.left)) + sx) - 4)
+    const top = Math.round(Math.min(...rects.map((b) => b.top)) + sy) - pad
     const right = Math.min(
-      document.documentElement.clientWidth + sx,
-      Math.ceil(Math.max(...rects.map((b) => b.right)) + sx) + 4,
+      document.documentElement.clientWidth,
+      Math.round(Math.max(...rects.map((b) => b.right)) + sx) + 4,
     )
     const bw = right - left
-    const bh = Math.ceil(Math.max(...rects.map((b) => b.top)) + sy) + 2 * pad - top
+    const bh = Math.round(Math.max(...rects.map((b) => b.top)) + sy) + 2 * pad - top
     const dpr = Math.min(2, window.devicePixelRatio || 1)
-    const box = `${left},${top},${bw},${bh},${dpr}`
+    Object.assign(this.capCanvas.style, { left: `${left}px`, top: `${top}px` })
+    const box = `${bw},${bh},${dpr}`
     if (box !== this.capBox) {
       this.capBox = box
-      Object.assign(this.capCanvas.style, { left: `${left}px`, top: `${top}px`, width: `${bw}px`, height: `${bh}px` })
+      Object.assign(this.capCanvas.style, { width: `${bw}px`, height: `${bh}px` })
       this.capCanvas.width = Math.round(bw * dpr)
       this.capCanvas.height = Math.round(bh * dpr)
     }

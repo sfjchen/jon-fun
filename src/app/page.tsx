@@ -97,12 +97,14 @@ export default function Home() {
         ))}
       </ul>
 
-      <footer className="relative z-[47] mt-16 text-center text-sm" style={{ color: 'var(--ink-muted)' }}>
-        Made by Jonathan Chen ·{' '}
-        <Link href="/about" className="underline-offset-2 hover:underline" style={{ color: 'var(--ink-accent)' }}>
-          About
-        </Link>{' '}
-        · <SoundToggle />
+      <footer className="relative z-[45] mt-16 text-center text-sm" style={{ color: 'var(--ink-muted)' }}>
+        <span className="rounded-full px-3 py-1" style={{ backgroundColor: 'var(--ink-paper)' }}>
+          Made by Jonathan Chen ·{' '}
+          <Link href="/about" className="underline-offset-2 hover:underline" style={{ color: 'var(--ink-accent)' }}>
+            About
+          </Link>{' '}
+          · <SoundToggle />
+        </span>
       </footer>
 
       {showComingSoon && (
