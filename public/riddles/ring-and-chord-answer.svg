@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">a right triangle hides in it</text>
+<circle cx="260" cy="240" r="150" fill="#efe4d0" stroke="#1a1a1a" stroke-width="3" opacity="1"/>
+<circle cx="260" cy="240" r="106" fill="#fcf9f4" stroke="#1a1a1a" stroke-width="3" opacity="1"/>
+<path d="M153.9 134Q260 134.6 366.1 134" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M153.9 133.4Q260 133.5 366.1 134.6" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M260 240L260 134L366.1 134Z" fill="#ecd0cc" stroke="none"/>
+<path d="M260 240Q259.3 187 260 134" stroke="#8c3838" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M260.6 240Q261.4 187 259.4 134" stroke="#8c3838" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M260 134Q313.1 134.9 366.1 134" stroke="#8c3838" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M260 133.7Q313.1 133.3 366.1 134.3" stroke="#8c3838" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M366.1 134Q312.3 186.3 260 240" stroke="#8c3838" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M366.1 134Q313.4 187.4 260 240" stroke="#8c3838" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="246" y="195" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="end" opacity="1">r</text>
+<text x="313.1" y="122" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="middle" opacity="1">5</text>
+<text x="335.1" y="211" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="start" opacity="1">R</text>
+<text x="540" y="170" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">R squared - r squared</text>
+<text x="540" y="202" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">= 5 squared = 25</text>
+<text x="540" y="270" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#8c3838" text-anchor="middle" opacity="1">ring = pi x 25</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<path d="M150 140L220 70" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M220 70L290 140" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M290 140L220 210" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M220 210L150 140" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M150 140L290 70" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M290 70L360 210" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M360 210L220 280" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M220 280L150 140" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M150 210L220 70" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M220 70L360 140" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M360 140L290 280" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M290 280L150 210" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M150 210L220 140" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M220 140L290 210" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M290 210L220 280" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M220 280L150 210" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M220 140L290 70" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M290 70L360 140" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M360 140L290 210" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M290 210L220 140" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M220 210L290 140" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M290 140L360 210" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M360 210L290 280" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M290 280L220 210" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"/>
+<circle cx="150" cy="70" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="150" cy="140" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="150" cy="210" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="150" cy="280" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="220" cy="70" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="220" cy="140" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="220" cy="210" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="220" cy="280" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="290" cy="70" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="290" cy="140" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="290" cy="210" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="290" cy="280" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="360" cy="70" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="360" cy="140" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="360" cy="210" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="360" cy="280" r="7" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="350" y="335" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">14 upright (9 + 4 + 1) + 6 tilted (4 + 2) = 20</text>
+<text x="350" y="370" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">tilted squares drawn in red</text>
+</svg>

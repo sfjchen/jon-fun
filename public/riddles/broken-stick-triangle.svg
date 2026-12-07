@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">a stick broken at 2 random points</text>
+<path d="M80 118L620 118L620 142L80 142Z" fill="#f0dfae" stroke="none"/>
+<path d="M80 118Q350 117.2 620 118" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M80 118.3Q350 118.8 620 117.7" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M620 118Q620.2 130 620 142" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M620.3 118Q619 130 619.7 142" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M620 142Q350 143.9 80 142" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M620 141.9Q350 142.9 80 142.1" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M80 142Q80.2 130 80 118" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M79.8 142Q80 130 80.2 118" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M225.8 100Q225.4 130 225.8 160" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M226.4 100Q224.3 130 225.2 160" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M463.4 100Q463.9 130 463.4 160" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M463.3 100Q463.3 130 463.5 160" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="152.9" y="90" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="middle" opacity="1">a</text>
+<text x="344.6" y="90" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="middle" opacity="1">b</text>
+<text x="541.7" y="90" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="middle" opacity="1">c</text>
+<path d="M199 350L401 350L294.2 270.6Z" fill="#ecd0cc" stroke="none"/>
+<path d="M199 350Q300 348.4 401 350" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M199 349.3Q300 351.1 401 350.7" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M401 350Q346.7 311.4 294.2 270.6" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M400.6 350.5Q347.5 310.4 294.5 270.1" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M294.2 270.6Q246.4 310.1 199 350" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M294.5 271Q246.1 309.7 198.7 349.6" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="350" y="378" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#8c3838" text-anchor="middle" opacity="1">b</text>
+<text x="228.6" y="310.3" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#8c3838" text-anchor="middle" opacity="1">a</text>
+<text x="365.6" y="310.3" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#8c3838" text-anchor="middle" opacity="1">c</text>
+<text x="580" y="290" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">can the 3 pieces</text>
+<text x="580" y="320" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">form a triangle?</text>
+</svg>

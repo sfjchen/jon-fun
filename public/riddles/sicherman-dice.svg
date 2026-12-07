@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">2 dice, totals 2 to 12</text>
+<path d="M95 120L155.6 155L95 190L34.4 155Z" fill="#fcf9f4" stroke="none"/>
+<path d="M155.6 225L95 260L95 190L155.6 155Z" fill="#fcf9f4" stroke="none"/>
+<path d="M34.4 225L95 260L95 190L34.4 155Z" fill="#fcf9f4" stroke="none"/>
+<path d="M95 120Q125.4 137.4 155.6 155" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M95 120Q124.7 138.5 155.6 155" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M155.6 155Q125.1 172.2 95 190" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M155.3 154.5Q125.2 172.3 95.3 190.5" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M95 190Q64.5 172.8 34.4 155" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M94.7 190.6Q65.2 171.7 34.7 154.4" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M34.4 155Q64.3 136.9 95 120" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M34.7 155.6Q64.8 137.8 94.6 119.4" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M155.6 225Q125.1 242.1 95 260" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M155.5 224.7Q125.7 243.2 95.1 260.3" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M95 260Q64.3 243.2 34.4 225" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M94.9 260.2Q65.1 241.8 34.5 224.8" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M155.6 155Q156.2 190 155.6 225" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M155.4 155Q157.1 190 155.8 225" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M95 190Q95.1 225 95 260" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M94.5 190Q94.4 225 95.5 260" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M34.4 155Q33.5 190 34.4 225" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M35.1 155Q33.2 190 33.7 225" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="95" y="164" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="30" fill="#1a1a1a" text-anchor="middle" opacity="1">1</text>
+<text x="125.3" y="216.5" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="30" fill="#1a1a1a" text-anchor="middle" opacity="1">3</text>
+<text x="64.7" y="216.5" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="30" fill="#1a1a1a" text-anchor="middle" opacity="1">2</text>
+<path d="M235 120L295.6 155L235 190L174.4 155Z" fill="#fcf9f4" stroke="none"/>
+<path d="M295.6 225L235 260L235 190L295.6 155Z" fill="#fcf9f4" stroke="none"/>
+<path d="M174.4 225L235 260L235 190L174.4 155Z" fill="#fcf9f4" stroke="none"/>
+<path d="M235 120Q265 138 295.6 155" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M234.8 120.3Q265.9 136.4 295.8 154.7" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M295.6 155Q265.4 172.7 235 190" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M295.2 154.4Q265 172 235.4 190.6" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M235 190Q204.4 173 174.4 155" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M235.1 189.8Q204 173.8 174.3 155.2" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M174.4 155Q204.4 137 235 120" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M174.5 155.2Q205.1 138.1 234.9 119.8" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M295.6 225Q265.7 243.2 235 260" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M295.6 225Q265 242 235 260" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M235 260Q204.5 242.9 174.4 225" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M235 259.9Q204.2 243.4 174.3 225.1" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M295.6 155Q295.4 190 295.6 225" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M296.4 155Q294.2 190 294.9 225" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M235 190Q234.5 225 235 260" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M235.7 190Q235 225 234.3 260" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M174.4 155Q174.4 190 174.4 225" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M174.4 155Q175.4 190 174.3 225" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="235" y="164" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="30" fill="#1a1a1a" text-anchor="middle" opacity="1">1</text>
+<text x="265.3" y="216.5" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="30" fill="#1a1a1a" text-anchor="middle" opacity="1">3</text>
+<text x="204.7" y="216.5" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="30" fill="#1a1a1a" text-anchor="middle" opacity="1">2</text>
+<text x="165" y="340" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="middle" opacity="1">each die: 1 to 6</text>
+<text x="165" y="372" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8c3838" text-anchor="middle" opacity="1">other labelings, same counts?</text>
+<path d="M390 330L412 330L412 360L390 360Z" fill="#ecd0cc" stroke="none"/>
+<path d="M390 330Q401 329.9 412 330" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M390 330.1Q401 329 412 329.9" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M412 330Q412.3 345 412 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M412.5 330Q411.7 345 411.5 360" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M412 360Q401 360.2 390 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M412 360.2Q401 360.3 390 359.8" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M390 360Q390.1 345 390 330" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M389.8 360Q390.7 345 390.2 330" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="401" y="384" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">2</text>
+<path d="M417 300L439 300L439 360L417 360Z" fill="#ecd0cc" stroke="none"/>
+<path d="M417 300Q428 299.8 439 300" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M417 299.6Q428 300.4 439 300.4" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M439 300Q439.1 330 439 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M438.4 300Q439.9 330 439.6 360" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M439 360Q428 359.7 417 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M439 360.4Q428 359.5 417 359.6" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M417 360Q417.3 330 417 300" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M417.6 360Q416.7 330 416.4 300" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="428" y="384" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">3</text>
+<path d="M444 270L466 270L466 360L444 360Z" fill="#ecd0cc" stroke="none"/>
+<path d="M444 270Q455 270.2 466 270" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M444 269.6Q455 269.5 466 270.4" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M466 270Q466.5 315 466 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M465.4 270Q465.9 315 466.6 360" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M466 360Q455 359.8 444 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M466 360.6Q455 360.2 444 359.4" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M444 360Q444.7 315 444 270" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M443.7 360Q443.6 315 444.3 270" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="455" y="384" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">4</text>
+<path d="M471 240L493 240L493 360L471 360Z" fill="#ecd0cc" stroke="none"/>
+<path d="M471 240Q482 240 493 240" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M471 240Q482 238.8 493 240" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M493 240Q491.9 300 493 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M493.7 240Q494.2 300 492.3 360" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M493 360Q482 359.9 471 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M493 360.2Q482 359.8 471 359.8" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M471 360Q469.7 300 471 240" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M470.8 360Q470.1 300 471.2 240" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="482" y="384" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">5</text>
+<path d="M498 210L520 210L520 360L498 360Z" fill="#ecd0cc" stroke="none"/>
+<path d="M498 210Q509 210.2 520 210" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M498 209.3Q509 210.8 520 210.7" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M520 210Q519.7 285 520 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M520.6 210Q520.1 285 519.4 360" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M520 360Q509 360.1 498 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M520 359.8Q509 358.9 498 360.2" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M498 360Q498.9 285 498 210" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M498.5 360Q497 285 497.5 210" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="509" y="384" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">6</text>
+<path d="M525 180L547 180L547 360L525 360Z" fill="#c98c88" stroke="none"/>
+<path d="M525 180Q536 180 547 180" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M525 180.8Q536 178.9 547 179.2" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M547 180Q545.6 270 547 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M546.4 180Q548.1 270 547.6 360" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M547 360Q536 359.9 525 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M547 360.4Q536 360.3 525 359.6" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M525 360Q525.3 270 525 180" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M525.6 360Q524.8 270 524.4 180" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="536" y="384" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">7</text>
+<path d="M552 210L574 210L574 360L552 360Z" fill="#ecd0cc" stroke="none"/>
+<path d="M552 210Q563 209.8 574 210" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M552 210Q563 209.8 574 210" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M574 210Q574.1 285 574 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M574.2 210Q575.2 285 573.8 360" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M574 360Q563 360.1 552 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M574 360.2Q563 360.8 552 359.8" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M552 360Q552.9 285 552 210" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M552 360Q552.8 285 552 210" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="563" y="384" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">8</text>
+<path d="M579 240L601 240L601 360L579 360Z" fill="#ecd0cc" stroke="none"/>
+<path d="M579 240Q590 240.1 601 240" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M579 240.4Q590 241.3 601 239.6" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M601 240Q600 300 601 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M601.3 240Q600.7 300 600.7 360" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M601 360Q590 360.1 579 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M601 360.7Q590 361 579 359.3" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M579 360Q578.1 300 579 240" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M579.3 360Q580.2 300 578.7 240" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="590" y="384" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">9</text>
+<path d="M606 270L628 270L628 360L606 360Z" fill="#ecd0cc" stroke="none"/>
+<path d="M606 270Q617 270 628 270" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M606 270.5Q617 271.3 628 269.5" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M628 270Q627.6 315 628 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M628.6 270Q629.3 315 627.4 360" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M628 360Q617 359.9 606 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M628 359.3Q617 359.3 606 360.7" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M606 360Q605.6 315 606 270" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M605.8 360Q606.1 315 606.2 270" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="617" y="384" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">10</text>
+<path d="M633 300L655 300L655 360L633 360Z" fill="#ecd0cc" stroke="none"/>
+<path d="M633 300Q644 300 655 300" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M633 299.7Q644 299.5 655 300.3" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M655 300Q654.7 330 655 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M655.5 300Q654.1 330 654.5 360" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M655 360Q644 360.1 633 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M655 360.6Q644 358.7 633 359.4" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M633 360Q633 330 633 300" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M632.8 360Q634.3 330 633.2 300" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="644" y="384" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">11</text>
+<path d="M660 330L682 330L682 360L660 360Z" fill="#ecd0cc" stroke="none"/>
+<path d="M660 330Q671 330 682 330" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M660 330.4Q671 328.7 682 329.6" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M682 330Q682.2 345 682 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M682 330Q681.1 345 682 360" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M682 360Q671 359.8 660 360" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M682 360Q671 361.4 660 360" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M660 360Q659.7 345 660 330" stroke="#8c3838" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M660.3 360Q661.1 345 659.7 330" stroke="#8c3838" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="671" y="384" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">12</text>
+<text x="530" y="130" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="middle" opacity="1">ways to make each total</text>
+</svg>

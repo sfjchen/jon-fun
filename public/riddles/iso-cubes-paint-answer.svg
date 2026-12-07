@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" role="img">
+<rect width="700" height="360" fill="#fcf9f4"/>
+<text x="350" y="60" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#8c3838" text-anchor="middle" opacity="1">top and bottom: 2 x 9 = 18 faces</text>
+<text x="350" y="120" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="23" fill="#1a1a1a" text-anchor="middle" opacity="1">every side face shows if its neighbor is shorter:</text>
+<text x="350" y="160" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="23" fill="#1a1a1a" text-anchor="middle" opacity="1">add up the height differences in all 4 directions</text>
+<text x="350" y="240" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="32" fill="#8c3838" text-anchor="middle" opacity="1">total painted = 54 unit squares</text>
+</svg>

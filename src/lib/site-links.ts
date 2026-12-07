@@ -48,6 +48,14 @@ export const HOME_ITEMS: GameCardGame[] = [
     available: true,
   },
   {
+    id: 'riddle',
+    title: 'Daily Riddle',
+    description: 'A new riddle every day, easy on Monday and hardest on the weekend, with hints and an archive',
+    icon: `${nb}/riddle.svg`,
+    href: '/games/riddle',
+    available: true,
+  },
+  {
     id: '24',
     title: "24 (Jon's favorite)",
     description: '4 numbers, basic arithmetic → make 24',

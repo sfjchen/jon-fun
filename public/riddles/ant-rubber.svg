@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" role="img">
+<rect width="700" height="330" fill="#fcf9f4"/>
+<text x="350" y="36" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#1a1a1a" text-anchor="middle" opacity="1">a rubber rope, 1 km long</text>
+<path d="M60 100Q200 98.6 340 100" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M60 100.6Q200 100.2 340 99.4" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<ellipse cx="64.2" cy="92" rx="5.4" ry="4.3" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<ellipse cx="75" cy="92" rx="4.5" ry="3.6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<ellipse cx="84.9" cy="92" rx="7.2" ry="5.8" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<path d="M70.5 92L68.7 101" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M70.5 92L68.7 83" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M76.8 92L75 101" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M76.8 92L75 83" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M83.1 92L81.3 101" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M83.1 92L81.3 83" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M75 68Q92 68.3 109 68" stroke="#8c3838" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M75 67.4Q92 67.3 109 68.6" stroke="#8c3838" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M109 68L101.3 72.6" stroke="#8c3838" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M109 68L101.3 63.4" stroke="#8c3838" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1"/>
+<text x="60" y="135" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="start" opacity="1">start</text>
+<text x="340" y="135" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="end" opacity="1">far end</text>
+<text x="350" y="175" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="23" fill="#8c3838" text-anchor="middle" opacity="1">ant: 1 cm per second</text>
+<path d="M60 230Q350 231.1 640 230" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="9 7"/>
+<path d="M60 230.2Q350 229.8 640 229.8" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.5" stroke-dasharray="9 7"/>
+<ellipse cx="139.2" cy="222" rx="5.4" ry="4.3" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<ellipse cx="150" cy="222" rx="4.5" ry="3.6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<ellipse cx="159.9" cy="222" rx="7.2" ry="5.8" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<path d="M145.5 222L143.7 231" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M145.5 222L143.7 213" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M151.8 222L150 231" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M151.8 222L150 213" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M158.1 222L156.3 231" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M158.1 222L156.3 213" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M150 198Q167 198.1 184 198" stroke="#8c3838" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M150 198.2Q167 198 184 197.8" stroke="#8c3838" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M184 198L176.3 202.6" stroke="#8c3838" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M184 198L176.3 193.4" stroke="#8c3838" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1"/>
+<text x="640" y="265" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="end" opacity="1">far end</text>
+<text x="350" y="300" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">after every second the rope stretches by another 1 km, evenly</text>
+<path d="M350 190Q349.9 201 350 212" stroke="#8a8580" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M350.3 190Q349.3 201 349.7 212" stroke="#8a8580" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M350 212L344.3 202.6" stroke="#8a8580" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M350 212L355.7 202.6" stroke="#8a8580" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+</svg>

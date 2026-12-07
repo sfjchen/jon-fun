@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<rect x="80" y="50" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="160" y="50" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="240" y="50" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="320" y="50" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="40" y="90" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="120" y="90" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="200" y="90" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="280" y="90" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="80" y="130" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="160" y="130" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="240" y="130" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="320" y="130" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="40" y="170" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="120" y="170" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="200" y="170" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="280" y="170" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="80" y="210" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="160" y="210" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="240" y="210" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="320" y="210" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="40" y="250" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="120" y="250" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="200" y="250" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="280" y="250" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="80" y="290" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="160" y="290" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="240" y="290" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="320" y="290" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="40" y="330" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="120" y="330" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="200" y="330" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<rect x="280" y="330" width="40" height="40" fill="#efe4d0" opacity="1"/>
+<path d="M80 50Q78.4 210 80 370" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M80.4 50Q80.1 210 79.6 370" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M120 50Q118 210 120 370" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M120.1 50Q118.8 210 119.9 370" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M160 50Q160.9 210 160 370" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M160.1 50Q158.9 210 159.9 370" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M200 50Q198 210 200 370" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M200.3 50Q200.5 210 199.7 370" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M240 50Q240.8 210 240 370" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M239.4 50Q239.4 210 240.6 370" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M280 50Q281.9 210 280 370" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M279.6 50Q278.7 210 280.4 370" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M320 50Q319 210 320 370" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M319.7 50Q319.8 210 320.3 370" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 90Q200 91.4 360 90" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 90.1Q200 91.4 360 89.9" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 130Q200 132 360 130" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 129.9Q200 131.2 360 130.1" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 170Q200 168.3 360 170" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 169.4Q200 169 360 170.6" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 210Q200 209 360 210" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 209.5Q200 210 360 210.5" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 250Q200 248.1 360 250" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 250.4Q200 251.3 360 249.6" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 290Q200 287.9 360 290" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 290.6Q200 290.1 360 289.4" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 330Q200 328.5 360 330" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 330Q200 329.7 360 330" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 50Q200 50.3 360 50" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 50.2Q200 48.6 360 49.8" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M360 50Q360.5 210 360 370" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M360.6 50Q361.4 210 359.4 370" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M360 370Q200 370.2 40 370" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M360 370.6Q200 369.3 40 369.4" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 370Q41.7 210 40 50" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M39.3 370Q39.6 210 40.7 50" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<rect x="123" y="173" width="74" height="34" rx="5" fill="#ecd0cc" stroke="#8c3838" stroke-width="2.8"/>
+<rect x="243" y="253" width="34" height="74" rx="5" fill="#ecd0cc" stroke="#8c3838" stroke-width="2.8"/>
+<rect x="283" y="93" width="74" height="34" rx="5" fill="#ecd0cc" stroke="#8c3838" stroke-width="2.8"/>
+<text x="530" y="120" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">2 players take turns</text>
+<text x="530" y="150" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">placing a domino</text>
+<rect x="490" y="190" width="80" height="40" rx="5" fill="#ecd0cc" stroke="#8c3838" stroke-width="2.8"/>
+<path d="M530 190L530 230" stroke="#8c3838" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<text x="530" y="262" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">covers 2 neighbors</text>
+<text x="530" y="290" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">no overlaps</text>
+<text x="530" y="350" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8c3838" text-anchor="middle" opacity="1">can't place a domino:</text>
+<text x="530" y="378" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8c3838" text-anchor="middle" opacity="1">you lose</text>
+</svg>

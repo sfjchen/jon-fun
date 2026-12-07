@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">2 vertical cuts and 1 horizontal slice</text>
+<path d="M190 195L190 290A160 52 0 0 0 510 290L510 195Z" fill="#f0dfae"/>
+<path d="M190 195Q190.5 242.5 190 290" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M190.3 195Q190.4 242.5 189.7 290" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M510 195Q510.1 242.5 510 290" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M509.5 195Q509.3 242.5 510.5 290" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M190 290A160 52 0 0 0 510 290" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<ellipse cx="350" cy="195" rx="160" ry="52" fill="#ecd0cc" stroke="#1a1a1a" stroke-width="3" opacity="1"/>
+<circle cx="350" cy="189" r="9" fill="#8c3838"/>
+<path d="M359.3 189L358.6 191L358.3 193L357 194.6L355.5 195.9L353.9 197L352 197.6L350 198L348 197.8L346.1 197.1L344.4 196L343.2 194.4L342 192.8L341.5 190.9L340.9 189L341.1 187L342.1 185.2L343.1 183.5L344.4 181.9L346.1 181L348 180.4L350 180.1L352 180.2L353.9 180.9L355.5 182L357 183.4L357.9 185.2L358.7 187L358.8 189L358.7 191L358 192.8" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M359.2 189.3L359 191.4L357.8 193.1L356.9 194.9L355.3 196.1L353.8 197.5L351.8 198L349.7 198.3L347.8 197.5L345.8 197L343.9 196.1L342.9 194.3L342.1 192.5L341.3 190.7L341.3 188.7L340.9 186.6L342.2 184.9L343.3 183.3L344.5 181.7L346.3 180.7L348.3 180.5L350.3 179.6L352.2 180.7L354.1 181.1L355.9 182.1L357.3 183.5L358.4 185.3L359 187.2L359.4 189.3L358.8 191.3L358.1 193.2" fill="none" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M190 195Q350 194.9 510 195" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="8 6"/>
+<path d="M190 194.6Q350 196.1 510 195.4" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5" stroke-dasharray="8 6"/>
+<path d="M350 143Q349.5 195 350 247" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="8 6"/>
+<path d="M349.4 143Q349.5 195 350.6 247" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5" stroke-dasharray="8 6"/>
+<path d="M190 242.5A160 52 0 0 0 510 242.5" fill="none" stroke="#8c3838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="8 6"/>
+<path d="M190 242.5Q177 242.4 164 242.5" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M190 243.2Q177 243.1 164 241.8" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M510 242.5Q523 242.5 536 242.5" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M510 242.5Q523 242.1 536 242.5" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="350" y="392" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="middle" opacity="1">4 wedges, each cut in half = 8 pieces</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">flip the color at every line</text>
+<path d="M210 380L60 380L60 320L240 230L268.2 282.9Z" fill="#ecd0cc" stroke="none"/>
+<path d="M60 320L60 140L222.3 196.8L240 230Z" fill="#f0dfae" stroke="none"/>
+<path d="M60 80L160 80L222.3 196.8L60 140Z" fill="#ecd0cc" stroke="none"/>
+<path d="M268.2 282.9L240 230L271.8 214.1L303 225Z" fill="#f0dfae" stroke="none"/>
+<path d="M303 225L271.8 214.1L325.7 187.1Z" fill="#ecd0cc" stroke="none"/>
+<path d="M222.3 196.8L271.8 214.1L240 230Z" fill="#ecd0cc" stroke="none"/>
+<path d="M160 80L390 80L325.7 187.1L271.8 214.1L222.3 196.8Z" fill="#f0dfae" stroke="none"/>
+<path d="M320 380L210 380L268.2 282.9Z" fill="#f0dfae" stroke="none"/>
+<path d="M460 280L460 380L320 380L268.2 282.9L303 225Z" fill="#ecd0cc" stroke="none"/>
+<path d="M460 120L460 280L303 225L325.7 187.1Z" fill="#f0dfae" stroke="none"/>
+<path d="M390 80L460 80L460 120L325.7 187.1Z" fill="#ecd0cc" stroke="none"/>
+<path d="M60 80Q260 81.7 460 80" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M60 80.1Q260 78.9 460 79.9" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M460 80Q460.3 230 460 380" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M459.3 80Q460.4 230 460.7 380" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M460 380Q260 380.8 60 380" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M460 379.6Q260 378.6 60 380.4" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M60 380Q58.8 230 60 80" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M59.4 380Q61.4 230 60.6 80" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M60 140Q260 209.9 460 280" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M59.9 140.3Q259.8 210.6 460.1 279.7" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M60 320Q260.5 220.9 460 120" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M60.2 320.4Q259.9 219.9 459.8 119.6" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M160 80Q241.9 229 320 380" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M159.7 80.1Q238.8 230.6 320.3 379.9" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M390 80Q300.9 230.6 210 380" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M390.2 80.1Q299.1 229.5 209.8 379.9" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="560" y="160" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">cross a line:</text>
+<text x="560" y="190" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">color flips</text>
+<text x="560" y="260" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">works for any</text>
+<text x="560" y="290" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">number of lines</text>
+</svg>

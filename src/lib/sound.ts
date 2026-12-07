@@ -416,6 +416,7 @@ const GAMES = [
   'jeopardy',
   'poker',
   'quip-clash',
+  'riddle',
   'set',
   'triples',
   'mental-obstacle-course',

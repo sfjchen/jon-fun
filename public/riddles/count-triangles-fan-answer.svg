@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<path d="M350 50Q223.5 188.6 100 330" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M349.7 49.7Q225.5 190.4 100.3 330.3" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M100 330Q350 328.1 600 330" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M100 329.8Q350 330.7 600 330.2" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M600 330Q474.7 190.2 350 50" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M600.2 329.8Q474.8 190.2 349.8 50.2" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M350 50Q287.4 190 225 330" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M349.4 49.7Q286.3 189.4 225.6 330.3" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M350 50Q352 190 350 330" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M349.5 50Q350.2 190 350.5 330" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M350 50Q412.7 189.9 475 330" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M350.4 49.8Q412.6 189.9 474.6 330.2" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M225 190Q350 190.4 475 190" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M225 190.4Q350 188.5 475 189.6" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M225 190L475 190" stroke="#8c3838" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M100 330L600 330" stroke="#3f5f86" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="1"/>
+<text x="350" y="372" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#3f5f86" text-anchor="middle" opacity="1">10 triangles use the bottom edge (blue) as a base</text>
+<text x="350" y="402" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">+ 10 use the red cross line = 20</text>
+<text x="350" y="28" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="21" fill="#8a8580" text-anchor="middle" opacity="1">choose 2 of the 5 lines from the top: 10 pairs per base</text>
+</svg>

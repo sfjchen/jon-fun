@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">5x5 grid of dots</text>
+<path d="M100 92Q162 90.8 224 92" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M100 91.8Q162 90.5 224 92.2" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M224 92Q225.2 154 224 216" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M224.4 92Q224.2 154 223.6 216" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M224 216Q162 215.1 100 216" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M224 215.9Q162 215.1 100 216.1" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M100 216Q98.8 154 100 92" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M100.5 216Q100.2 154 99.5 92" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M162 92Q254.7 123.8 348 154" stroke="#8c3838" stroke-width="3.4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M161.8 92.7Q254.8 123.7 348.2 153.3" stroke="#8c3838" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M348 154Q315.4 246.5 286 340" stroke="#8c3838" stroke-width="3.4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M347.3 153.8Q315.7 246.6 286.7 340.2" stroke="#8c3838" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M286 340Q192.5 310.4 100 278" stroke="#8c3838" stroke-width="3.4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M286.1 339.7Q193.3 308.1 99.9 278.3" stroke="#8c3838" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M100 278Q132.5 185.5 162 92" stroke="#8c3838" stroke-width="3.4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M99.8 277.9Q132.2 185.4 162.2 92.1" stroke="#8c3838" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+<circle cx="100" cy="92" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="100" cy="154" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="100" cy="216" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="100" cy="278" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="100" cy="340" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="162" cy="92" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="162" cy="154" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="162" cy="216" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="162" cy="278" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="162" cy="340" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="224" cy="92" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="224" cy="154" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="224" cy="216" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="224" cy="278" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="224" cy="340" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="286" cy="92" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="286" cy="154" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="286" cy="216" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="286" cy="278" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="286" cy="340" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="348" cy="92" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="348" cy="154" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="348" cy="216" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="348" cy="278" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="348" cy="340" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="560" y="150" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">squares with all</text>
+<text x="560" y="180" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">4 corners on dots</text>
+<text x="560" y="210" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1"></text>
+<text x="560" y="240" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">tilted ones count</text>
+<text x="560" y="270" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">too (red)</text>
+<text x="560" y="330" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">how many in all?</text>
+</svg>

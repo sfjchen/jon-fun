@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">5x5 chocolate bar</text>
+<text x="350" y="70" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">bottom-left square is poison</text>
+<rect x="70" y="100" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="122" y="100" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="174" y="100" width="52" height="52" fill="#ecd0cc" opacity="1"/>
+<rect x="226" y="100" width="52" height="52" fill="#ecd0cc" opacity="1"/>
+<rect x="278" y="100" width="52" height="52" fill="#ecd0cc" opacity="1"/>
+<rect x="70" y="152" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="122" y="152" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="174" y="152" width="52" height="52" fill="#ecd0cc" opacity="1"/>
+<rect x="226" y="152" width="52" height="52" fill="#ecd0cc" opacity="1"/>
+<rect x="278" y="152" width="52" height="52" fill="#ecd0cc" opacity="1"/>
+<rect x="70" y="204" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="122" y="204" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="174" y="204" width="52" height="52" fill="#ecd0cc" opacity="1"/>
+<rect x="226" y="204" width="52" height="52" fill="#ecd0cc" opacity="1"/>
+<rect x="278" y="204" width="52" height="52" fill="#ecd0cc" opacity="1"/>
+<rect x="70" y="256" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="122" y="256" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="174" y="256" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="226" y="256" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="278" y="256" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="70" y="308" width="52" height="52" fill="#8c3838" opacity="1"/>
+<rect x="122" y="308" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="174" y="308" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="226" y="308" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<rect x="278" y="308" width="52" height="52" fill="#f0dfae" opacity="1"/>
+<path d="M122 100Q121.4 230 122 360" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M122.1 100Q121.7 230 121.9 360" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M174 100Q172.9 230 174 360" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M174.2 100Q173.6 230 173.8 360" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M226 100Q226.2 230 226 360" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M225.4 100Q227.1 230 226.6 360" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M278 100Q277.7 230 278 360" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M278.8 100Q278.2 230 277.2 360" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M70 152Q200 151.9 330 152" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M70 152Q200 153.2 330 152" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M70 204Q200 203.5 330 204" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M70 204Q200 205 330 204" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M70 256Q200 255.4 330 256" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M70 256Q200 257.4 330 256" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M70 308Q200 306.3 330 308" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M70 307.7Q200 307.5 330 308.3" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M70 100Q200 101.5 330 100" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M70 99.9Q200 98.7 330 100.1" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M330 100Q331.2 230 330 360" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M330.2 100Q329.9 230 329.8 360" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M330 360Q200 361.5 70 360" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M330 360Q200 360.4 70 360" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M70 360Q70.2 230 70 100" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M70.5 360Q71.5 230 69.5 100" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<circle cx="96" cy="334" r="14" fill="#fcf9f4"/>
+<path d="M110 334L110 337.2L108.7 340.1L106.8 342.6L104.7 344.9L102 346.4L99.2 347.8L96 348.2L92.9 347.6L90 346.4L87.1 345.1L84.8 342.9L83.2 340.2L82.4 337.1L81.6 334L82.1 330.8L83.7 328.1L84.9 325.2L87.4 323.2L89.7 321L92.9 320.5L96 320L99.1 320.6L102.1 321.4L104.6 323.2L107.2 325.1L108.4 328L110 330.8L110.1 334L109.8 337.2L108.6 340.1" fill="none" stroke="#fcf9f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M110.3 334.6L109.6 337.7L107.8 340.3L106.7 343.2L104.4 345.5L101.4 346.4L98.5 347.4L95.4 348.4L92.3 347.8L89.4 346.5L87 344.4L85.2 341.9L82.6 339.8L81.9 336.6L81.6 333.4L82 330.2L84.2 327.8L85.8 325.2L87.8 322.8L90.5 321.4L93.5 320.5L96.5 320.3L99.6 320.5L102.6 321.6L105.3 323.2L107.7 325.4L109.3 328.2L110.4 331.3L109.7 334.5L110.1 337.8L108.3 340.5" fill="none" stroke="#fcf9f4" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M89 345.8L103 345.8L103 354.2L89 354.2Z" fill="#fcf9f4" stroke="none"/>
+<path d="M89 345.8L103 345.8" stroke="#fcf9f4" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M103 345.8L103 354.2" stroke="#fcf9f4" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M103 354.2L89 354.2" stroke="#fcf9f4" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M89 354.2L89 345.8" stroke="#fcf9f4" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<circle cx="90.4" cy="333" r="3.1" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="101.6" cy="333" r="3.1" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="200" cy="230" r="7" fill="#8c3838"/>
+<path d="M206.8 230L206.8 231.5L206.2 233L205.5 234.4L204.3 235.4L203 236.1L201.6 237L200 236.9L198.4 237L197 236.3L195.7 235.4L194.6 234.3L193.8 233L193.3 231.5L193 230L193.3 228.5L193.7 227L194.4 225.5L195.6 224.5L197 223.7L198.4 223.1L200 223.1L201.6 223L203.1 223.7L204.3 224.7L205.4 225.7L206.3 227L206.7 228.5L206.9 230L206.9 231.6L206.3 233" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M206.6 230.6L206.4 232.1L205.8 233.5L205 234.9L203.7 235.6L202.3 236.3L200.9 237.1L199.3 236.9L197.9 236.4L196.2 236.2L194.9 235.2L194.3 233.7L193.7 232.3L192.9 230.9L192.9 229.3L193.5 227.8L193.8 226.2L195.1 225.2L196.3 224.4L197.7 223.7L199.1 223.1L200.7 222.8L202.3 223.1L203.5 224.2L204.9 225L206.1 226.1L206.5 227.6L207 229.1L207.1 230.7L206.6 232.2L205.7 233.5" fill="none" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M430 160L458 160L458 188L430 188Z" fill="#8c3838" stroke="none"/>
+<path d="M430 160Q444 160.1 458 160" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M430 159.3Q444 158.6 458 160.7" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M458 160Q458.2 174 458 188" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M457.4 160Q459 174 458.6 188" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M458 188Q444 187.9 430 188" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M458 188.6Q444 187.1 430 187.4" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M430 188Q430.1 174 430 160" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M430.2 188Q430.9 174 429.8 160" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="475" y="184" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="start" opacity="1">poison</text>
+<path d="M430 208L458 208L458 236L430 236Z" fill="#ecd0cc" stroke="none"/>
+<path d="M430 208Q444 208 458 208" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M430 208.5Q444 209 458 207.5" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M458 208Q458.1 222 458 236" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M457.4 208Q459.4 222 458.6 236" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M458 236Q444 236.1 430 236" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M458 235.3Q444 237.3 430 236.7" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M430 236Q429.9 222 430 208" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M430 236Q429.1 222 430 208" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="475" y="232" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="start" opacity="1">eaten by that pick</text>
+<text x="430" y="290" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="start" opacity="1">pick a square (dot):</text>
+<text x="430" y="318" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="start" opacity="1">it and all above and</text>
+<text x="430" y="346" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="start" opacity="1">to the right go</text>
+</svg>

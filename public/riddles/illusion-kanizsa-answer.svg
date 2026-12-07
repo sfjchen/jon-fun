@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" role="img">
+<rect width="700" height="440" fill="#fcf9f4"/>
+<path d="M350 95 L321 145.2 A58 58 0 1 1 379 145.2 Z" fill="#1a1a1a"/>
+<path d="M220.1 320 L278.1 320 A58 58 0 1 1 249.1 269.8 Z" fill="#1a1a1a"/>
+<path d="M479.9 320 L450.9 269.8 A58 58 0 1 1 421.9 320 Z" fill="#1a1a1a"/>
+<path d="M350 95L220.1 320" stroke="#8c3838" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="8 6"/>
+<path d="M220.1 320L479.9 320" stroke="#8c3838" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="8 6"/>
+<path d="M479.9 320L350 95" stroke="#8c3838" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="8 6"/>
+<text x="350" y="415" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="23" fill="#8c3838" text-anchor="middle" opacity="1">dashed: where the triangle seems to be - no ink there</text>
+</svg>

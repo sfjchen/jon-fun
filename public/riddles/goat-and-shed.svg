@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">a goat tied to a square shed</text>
+<path d="M206 186L290 186L290 270L206 270Z" fill="#efe4d0" stroke="none"/>
+<path d="M206 186Q248 185.2 290 186" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M206 186.4Q248 186.9 290 185.6" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M290 186Q290.5 228 290 270" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M290.3 186Q290.3 228 289.7 270" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M290 270Q248 269 206 270" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M290 269.9Q248 268.8 206 270.1" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M206 270Q206.5 228 206 186" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M205.5 270Q206.1 228 206.5 186" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="248" y="236" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#1a1a1a" text-anchor="middle" opacity="1">shed</text>
+<text x="248" y="298" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">6 m wall</text>
+<path d="M290 270Q353 270.6 416 270" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M290 269.4Q353 270.9 416 270.6" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<circle cx="290" cy="270" r="6" fill="#8c3838"/>
+<path d="M295.9 270L295.8 271.3L295.5 272.6L294.7 273.8L293.7 274.6L292.6 275.5L291.4 276L290 276.2L288.7 275.8L287.4 275.3L286.2 274.8L285.4 273.6L284.6 272.6L284.2 271.3L284.1 270L284.2 268.7L284.6 267.4L285.2 266.2L286.2 265.2L287.4 264.6L288.7 264.3L290 264L291.4 264.1L292.5 264.7L293.8 265.3L294.8 266.1L295.5 267.3L295.8 268.7L296 270L295.9 271.4L295.5 272.7" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M295.7 270.2L295.8 271.6L295.1 272.7L294.7 274.1L293.4 274.6L292.5 275.7L291.1 276L289.8 276L288.5 275.7L287.1 275.4L286.2 274.4L285.2 273.6L284.3 272.5L284.1 271.1L283.7 269.8L284.1 268.4L284.9 267.3L285.3 266L286.5 265.2L287.6 264.6L288.8 263.9L290.2 264L291.6 264L292.7 264.8L293.9 265.5L294.6 266.6L295.4 267.7L295.9 268.9L296.2 270.2L296.1 271.6L295.4 272.8" fill="none" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<ellipse cx="446" cy="248.2" rx="30.6" ry="17" fill="#fcf9f4" stroke="#1a1a1a" stroke-width="2.2" opacity="1"/>
+<path d="M425.6 261.8L425.6 282.2" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M435.8 261.8L435.8 282.2" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M459.6 261.8L459.6 282.2" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M469.8 261.8L469.8 282.2" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M469.8 238Q478.5 228 486.8 217.6" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M469.7 237.9Q478.9 228.3 486.9 217.7" stroke="#1a1a1a" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<circle cx="490.2" cy="214.2" r="10.2" fill="#fcf9f4"/>
+<path d="M500.2 214.2L499.9 216.4L499.3 218.6L498.1 220.5L496.4 222L494.6 223.3L492.5 224.2L490.2 224.4L487.9 224.1L485.8 223.3L483.9 222.1L482.4 220.4L481 218.6L480.3 216.5L479.9 214.2L480.1 211.9L480.9 209.7L482 207.7L483.7 206.1L485.9 205.2L487.9 204.2L490.2 203.8L492.5 204.3L494.7 204.8L496.6 206.1L498 208L499.5 209.7L499.9 212L500.2 214.2L500.4 216.5L499.3 218.6" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M499.9 216.4L499.7 218.7L498.4 220.7L496.3 221.8L494.8 223.6L492.5 224.1L490.2 224.5L488.1 223.7L485.9 223.3L483.8 222.3L482.3 220.5L481.4 218.5L480.4 216.5L479.9 214.2L480.1 211.9L480.9 209.8L482 207.7L483.8 206.3L485.8 205.1L487.9 204.4L490.2 204.3L492.5 203.8L494.8 204.6L496.3 206.5L498 207.9L499.7 209.6L500.1 211.9L500.5 214.2L500.4 216.5L499 218.4L498.1 220.4" fill="none" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M486.8 204L480 190.4" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M493.6 204L497 190.4" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<text x="353" y="300" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">rope 9 m</text>
+<text x="585" y="90" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">the goat cannot</text>
+<text x="585" y="122" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">enter the shed</text>
+<text x="585" y="154" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1"></text>
+<text x="585" y="186" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">grass it can</text>
+<text x="585" y="218" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">reach?</text>
+</svg>

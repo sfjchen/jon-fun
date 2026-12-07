@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" role="img">
+<rect width="700" height="360" fill="#fcf9f4"/>
+<path d="M55 90L165 90L165 250L55 250Z" fill="#fcf9f4" stroke="none"/>
+<path d="M55 90Q110 89.2 165 90" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M55 89.4Q110 91.3 165 90.6" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M165 90Q164 170 165 250" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M165.2 90Q165.8 170 164.8 250" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M165 250Q110 249 55 250" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M165 250.7Q110 249.6 55 249.3" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M55 250Q54.1 170 55 90" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M54.2 250Q54.5 170 55.8 90" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M62 97L158 97" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M158 97L158 243" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M158 243L62 243" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M62 243L62 97" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<text x="110" y="190" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="70" fill="#8c3838" text-anchor="middle" opacity="1">E</text>
+<path d="M205 90L315 90L315 250L205 250Z" fill="#fcf9f4" stroke="none"/>
+<path d="M205 90Q260 89.5 315 90" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M205 90.7Q260 91.4 315 89.3" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M315 90Q315 170 315 250" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M314.8 90Q316.2 170 315.2 250" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M315 250Q260 249.5 205 250" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M315 249.8Q260 250.7 205 250.2" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M205 250Q206 170 205 90" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M204.8 250Q204.2 170 205.2 90" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M212 97L308 97" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M308 97L308 243" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M308 243L212 243" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M212 243L212 97" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<text x="260" y="190" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="70" fill="#1a1a1a" text-anchor="middle" opacity="1">K</text>
+<path d="M355 90L465 90L465 250L355 250Z" fill="#fcf9f4" stroke="none"/>
+<path d="M355 90Q410 91.2 465 90" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M355 89.4Q410 90.2 465 90.6" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M465 90Q465.3 170 465 250" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M464.4 90Q465 170 465.6 250" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M465 250Q410 248.9 355 250" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M465 249.9Q410 249.7 355 250.1" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M355 250Q355 170 355 90" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M355.2 250Q353.8 170 354.8 90" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M362 97L458 97" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M458 97L458 243" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M458 243L362 243" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M362 243L362 97" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<text x="410" y="190" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="70" fill="#8c3838" text-anchor="middle" opacity="1">4</text>
+<path d="M505 90L615 90L615 250L505 250Z" fill="#fcf9f4" stroke="none"/>
+<path d="M505 90Q560 91.1 615 90" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M505 89.3Q560 90.9 615 90.7" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M615 90Q613.8 170 615 250" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M614.3 90Q615.3 170 615.7 250" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M615 250Q560 250.4 505 250" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M615 250.1Q560 250.7 505 249.9" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M505 250Q504.7 170 505 90" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M505.6 250Q505 170 504.4 90" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M512 97L608 97" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M608 97L608 243" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M608 243L512 243" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M512 243L512 97" stroke="#8a8580" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="1"/>
+<text x="560" y="190" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="70" fill="#1a1a1a" text-anchor="middle" opacity="1">7</text>
+<text x="350" y="46" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">each card: a letter on one side, a number on the other</text>
+<text x="350" y="296" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#8c3838" text-anchor="middle" opacity="1">rule: if a card shows a vowel,</text>
+<text x="350" y="330" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#8c3838" text-anchor="middle" opacity="1">its back is an even number</text>
+</svg>

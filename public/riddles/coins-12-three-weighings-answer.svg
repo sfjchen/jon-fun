@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" role="img">
+<rect width="700" height="440" fill="#fcf9f4"/>
+<path d="M185 20L515 20L515 60L185 60Z" fill="#fcf9f4" stroke="none"/>
+<path d="M185 20Q350 18.7 515 20" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M185 20Q350 21.4 515 20" stroke="#8c3838" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M515 20Q514.6 40 515 60" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M514.6 20Q514.5 40 515.4 60" stroke="#8c3838" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M515 60Q350 59.2 185 60" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M515 59.2Q350 61.2 185 60.8" stroke="#8c3838" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M185 60Q185.4 40 185 20" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M184.3 60Q184.9 40 185.7 20" stroke="#8c3838" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="350" y="47" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="21" fill="#8c3838" text-anchor="middle" opacity="1">1 2 3 4   vs   5 6 7 8</text>
+<text x="350" y="18" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="18" fill="#8a8580" text-anchor="middle" opacity="1">weighing 1</text>
+<path d="M350 60Q227.2 87.7 105 118" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M350.2 60.7Q227.8 90.4 104.8 117.3" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M105 118L112.9 110.3" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M105 118L115.5 121.3" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M350 60Q350.4 89 350 118" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M349.6 60Q350.2 89 350.4 118" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M350 118L344.3 108.6" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M350 118L355.7 108.6" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M350 60Q472.3 89.9 595 118" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M349.9 60.4Q472.4 89.3 595.1 117.6" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M595 118L584.5 121.3" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M595 118L587.1 110.3" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<text x="190" y="95" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="19" fill="#8a8580" text-anchor="middle" opacity="1">left down</text>
+<text x="350" y="95" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="19" fill="#8a8580" text-anchor="middle" opacity="1">balanced</text>
+<text x="510" y="95" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="19" fill="#8a8580" text-anchor="middle" opacity="1">right down</text>
+<path d="M10 120L200 120L200 160L10 160Z" fill="#fcf9f4" stroke="none"/>
+<path d="M10 120Q105 118.6 200 120" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M10 119.3Q105 119.6 200 120.7" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M200 120Q200.3 140 200 160" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M199.4 120Q199.8 140 200.6 160" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M200 160Q105 159.9 10 160" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M200 160.4Q105 158.7 10 159.6" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M10 160Q10.2 140 10 120" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M10.8 160Q11 140 9.2 120" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="105" y="147" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="21" fill="#1a1a1a" text-anchor="middle" opacity="1">5 6 1  vs  7 8 2</text>
+<path d="M255 120L445 120L445 160L255 160Z" fill="#fcf9f4" stroke="none"/>
+<path d="M255 120Q350 120.8 445 120" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M255 120.7Q350 120.3 445 119.3" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M445 120Q444.9 140 445 160" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M444.5 120Q445.7 140 445.5 160" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M445 160Q350 158.2 255 160" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M445 159.5Q350 159.5 255 160.5" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M255 160Q254.6 140 255 120" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M254.9 160Q255.1 140 255.1 120" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="350" y="147" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="21" fill="#1a1a1a" text-anchor="middle" opacity="1">9 10 11  vs  1 2 3</text>
+<path d="M500 120L690 120L690 160L500 160Z" fill="#fcf9f4" stroke="none"/>
+<path d="M500 120Q595 121.7 690 120" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M500 119.5Q595 121.3 690 120.5" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M690 120Q690.1 140 690 160" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M689.8 120Q690.9 140 690.2 160" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M690 160Q595 159.8 500 160" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M690 160.3Q595 159.4 500 159.7" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M500 160Q499.7 140 500 120" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M499.3 160Q501.4 140 500.7 120" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="595" y="147" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="21" fill="#1a1a1a" text-anchor="middle" opacity="1">1 2 5  vs  3 4 6</text>
+<text x="350" y="190" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="18" fill="#8a8580" text-anchor="middle" opacity="1">weighing 2</text>
+<text x="120" y="228" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="19" fill="#8a8580" text-anchor="middle" opacity="1">each outcome leaves</text>
+<text x="120" y="252" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="19" fill="#8a8580" text-anchor="middle" opacity="1">2 or 3 suspects</text>
+<text x="350" y="228" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="19" fill="#8a8580" text-anchor="middle" opacity="1">each outcome leaves</text>
+<text x="350" y="252" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="19" fill="#8a8580" text-anchor="middle" opacity="1">1 to 3 suspects</text>
+<text x="580" y="228" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="19" fill="#8a8580" text-anchor="middle" opacity="1">each outcome leaves</text>
+<text x="580" y="252" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="19" fill="#8a8580" text-anchor="middle" opacity="1">2 or 3 suspects</text>
+<text x="350" y="300" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8c3838" text-anchor="middle" opacity="1">weighing 3 settles the last 2-3 suspects:</text>
+<text x="350" y="330" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="21" fill="#1a1a1a" text-anchor="middle" opacity="1">weigh one against another, or against a known-good coin</text>
+<text x="350" y="360" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="21" fill="#8a8580" text-anchor="middle" opacity="1">3 weighings x 3 outcomes = 27 results >= 24 cases (12 coins x heavy/light)</text>
+<text x="350" y="400" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="21" fill="#8c3838" text-anchor="middle" opacity="1">2 weighings give only 9 results, too few</text>
+</svg>

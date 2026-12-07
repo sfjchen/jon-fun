@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" role="img">
+<rect width="700" height="330" fill="#fcf9f4"/>
+<path d="M150 100L550 100" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M150 100L184 66" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M150 100L184 134" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M550 100L516 66" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M550 100L516 134" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M150 230L550 230" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M150 230L116 196" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M150 230L116 264" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M550 230L584 196" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M550 230L584 264" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<text x="60" y="108" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="30" fill="#8c3838" text-anchor="middle" opacity="1">A</text>
+<text x="60" y="238" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="30" fill="#8c3838" text-anchor="middle" opacity="1">B</text>
+<path d="M150 40L150 290" stroke="#8c3838" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="6 6"/>
+<path d="M550 40L550 290" stroke="#8c3838" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="6 6"/>
+<text x="350" y="318" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">the ends line up exactly: same length</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">arrival times as a point (A, B)</text>
+<path d="M90 352L162.5 352L380 134.5L380 62L307.5 62L90 279.5Z" fill="#ecd0cc" stroke="none"/>
+<path d="M90 62Q235 63.4 380 62" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M90 62Q235 60.6 380 62" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M380 62Q381.7 207 380 352" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M380.7 62Q379.8 207 379.3 352" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M380 352Q235 353.1 90 352" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M380 352.7Q235 352.5 90 351.3" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M90 352Q91.9 207 90 62" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M89.5 352Q89.8 207 90.5 62" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M90 279.5Q200.2 172.2 307.5 62" stroke="#8c3838" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M90.5 280Q197.7 169.7 307 61.5" stroke="#8c3838" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M162.5 352Q271 243 380 134.5" stroke="#8c3838" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M162.9 352.4Q271.6 243.6 379.6 134.1" stroke="#8c3838" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="90" y="378" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">0</text>
+<text x="78" y="359" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="end" opacity="1">0</text>
+<text x="162.5" y="378" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">15</text>
+<text x="78" y="286.5" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="end" opacity="1">15</text>
+<text x="307.5" y="378" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">45</text>
+<text x="78" y="141.5" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="end" opacity="1">45</text>
+<text x="380" y="378" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">60</text>
+<text x="78" y="69" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="end" opacity="1">60</text>
+<text x="235" y="406" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">A arrives (min after 12:00)</text>
+<text x="36" y="215" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#8a8580" text-anchor="middle" opacity="1">B</text>
+<text x="530" y="150" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">they meet if</text>
+<text x="530" y="180" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="middle" opacity="1">|A - B| &lt; 15</text>
+<text x="530" y="250" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">unshaded: 2 triangles,</text>
+<text x="530" y="280" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">legs 45 min each</text>
+</svg>

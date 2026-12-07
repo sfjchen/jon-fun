@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">unroll the post into a rectangle</text>
+<path d="M130 100L450 100L450 340L130 340Z" fill="#f0dfae" stroke="none"/>
+<path d="M130 100Q290 100.4 450 100" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M130 99.4Q290 98.7 450 100.6" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M450 100Q449.8 220 450 340" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M450.2 100Q448.9 220 449.8 340" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M450 340Q290 340.1 130 340" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M450 340.4Q290 338.9 130 339.6" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M130 340Q131.8 220 130 100" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M130 340Q130.6 220 130 100" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M210 100Q212 220 210 340" stroke="#8a8580" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="5 5"/>
+<path d="M210.5 100Q209.1 220 209.5 340" stroke="#8a8580" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.5" stroke-dasharray="5 5"/>
+<path d="M290 100Q287.9 220 290 340" stroke="#8a8580" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="5 5"/>
+<path d="M290.6 100Q288.5 220 289.4 340" stroke="#8a8580" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.5" stroke-dasharray="5 5"/>
+<path d="M370 100Q371.8 220 370 340" stroke="#8a8580" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="5 5"/>
+<path d="M370.2 100Q369 220 369.8 340" stroke="#8a8580" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.5" stroke-dasharray="5 5"/>
+<path d="M130 340Q290.9 221.3 450 100" stroke="#8c3838" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M130.4 340.5Q290.1 220.2 449.6 99.5" stroke="#8c3838" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="290" y="370" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="middle" opacity="1">16 ft (4 turns x 4 ft)</text>
+<text x="118" y="228" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="end" opacity="1">12 ft</text>
+<text x="250" y="210" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="30" fill="#8c3838" text-anchor="middle" opacity="1">20 ft</text>
+<text x="350" y="400" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">12, 16, 20 is a 3-4-5 triangle</text>
+</svg>

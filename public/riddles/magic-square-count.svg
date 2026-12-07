@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">3x3 magic square</text>
+<text x="350" y="70" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">numbers 1 to 9, each used once</text>
+<rect x="70" y="172" width="76" height="76" fill="#ecd0cc" opacity="1"/>
+<rect x="146" y="172" width="76" height="76" fill="#ecd0cc" opacity="1"/>
+<rect x="222" y="172" width="76" height="76" fill="#ecd0cc" opacity="1"/>
+<path d="M146 96Q147.2 210 146 324" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M145.3 96Q144.9 210 146.7 324" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M222 96Q223.9 210 222 324" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M221.5 96Q222.2 210 222.5 324" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M70 172Q184 170.3 298 172" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M70 172.1Q184 172.7 298 171.9" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M70 248Q184 249.3 298 248" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M70 248Q184 247 298 248" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M70 96Q184 94.4 298 96" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M70 95.8Q184 97.4 298 96.2" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M298 96Q298.2 210 298 324" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M298.4 96Q296.8 210 297.6 324" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M298 324Q184 322.3 70 324" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M298 324.2Q184 323 70 323.8" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M70 324Q72 210 70 96" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M70.4 324Q69.5 210 69.6 96" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M62 332Q182.8 208.8 306 88" stroke="#8c3838" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="7 6"/>
+<path d="M61.9 331.9Q184.8 210.8 306.1 88.1" stroke="#8c3838" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.5" stroke-dasharray="7 6"/>
+<text x="184" y="364" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">every row, column and diagonal</text>
+<text x="184" y="390" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">adds to the same total</text>
+<text x="520" y="170" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="middle" opacity="1">total = ?</text>
+<text x="520" y="208" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="middle" opacity="1">center = ?</text>
+<text x="520" y="246" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="middle" opacity="1">how many different</text>
+<text x="520" y="284" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="middle" opacity="1">squares?</text>
+</svg>

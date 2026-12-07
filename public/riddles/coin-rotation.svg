@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 460" role="img">
+<rect width="700" height="460" fill="#fcf9f4"/>
+<circle cx="350" cy="230" r="50" fill="#fcf9f4"/>
+<path d="M400.1 230L398.4 241L394.3 251.3L389.3 261.3L380.9 268.7L371.7 275.1L361.4 279.8L350 280.4L339.1 277.7L328.2 275.3L319.5 268.2L310.6 261.4L305.6 251.4L300.7 241.2L299.7 230L302.7 219.2L304.1 207.9L312 199.7L318 189.9L327.7 183.6L338.5 179.8L350 180.6L361.1 181.6L371.7 184.9L380.8 191.4L388.2 199.6L396.1 207.8L398.8 218.9L399.5 230L397.8 240.9L395.8 252.1" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M396.6 242.9L392.2 252.8L388.7 263.9L378 268.7L369.9 276.8L359.2 281.3L347.7 280.3L336.9 277.1L326 274.4L316.3 268.4L308.2 260.3L304.6 249.3L301.3 238.8L301.6 227.7L302.5 216.8L306.9 206.7L312 196.7L319.7 188.1L331.2 185.7L341 179.8L352.4 178.7L362.9 183.4L374.2 185.2L382.6 192.8L391.4 200L397.3 209.9L398.8 221.2L398.3 232.3L398.4 243.4L392.5 253L386.2 261.7" fill="none" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<text x="350" y="236" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="18" fill="#8a8580" text-anchor="middle" opacity="1">FIXED</text>
+<circle cx="350" cy="230" r="100" fill="none" stroke="#8a8580" stroke-width="2" opacity="0.7" stroke-dasharray="7 7"/>
+<circle cx="450" cy="230" r="50" fill="#efe4d0"/>
+<path d="M501.3 230L499.4 241.3L493.8 251.1L489.8 261.8L480.7 268.5L472 275.6L461.3 279.5L450 279.3L439.2 277.4L427.8 276L418 270.1L410.8 261.2L403.9 252.2L400.2 241.4L400.2 230L401.5 218.9L405.8 208.7L409.9 198L419.3 191.6L427.9 184.1L438.9 181.3L450 180.9L461.3 180.4L471.5 185.3L481.9 190L488.4 199.4L494.9 208.4L498.3 219L500.9 230L498.4 241L495.2 251.8" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M498.2 244.9L494.9 256L486.2 263.7L478.8 272.3L468.1 276.1L457.6 280.7L446.2 279.9L435.8 275.8L424.9 273.5L415.5 267.1L407.5 258.9L401.2 249.1L401.1 237.3L402.5 226.4L403 215.5L406.3 204.7L413.1 195.7L421.1 187.6L432.2 184.5L442.7 181.5L453.9 178.5L464.5 183.2L474.5 187.7L483.2 194.3L492 201.4L494.7 212.5L500 222.5L501.9 233.9L496.6 244.4L492.6 254.6L487.4 264.8" fill="none" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M450 230L450 194" stroke="#8c3838" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M450 194L455.7 203.4" stroke="#8c3838" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M450 194L444.3 203.4" stroke="#8c3838" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<circle cx="450" cy="230" r="4" fill="#8c3838" stroke="#8c3838" stroke-width="1" opacity="1"/>
+<text x="350" y="40" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">a coin rolls (no slipping) around an identical fixed coin</text>
+<text x="350" y="400" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">the arrow starts pointing up. Back at the start,</text>
+<text x="350" y="432" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="25" fill="#8c3838" text-anchor="middle" opacity="1">how many full turns has the arrow made?</text>
+</svg>

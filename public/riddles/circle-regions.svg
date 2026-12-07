@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<path d="M409.4 215L407.4 250.9L392.7 283.7L375.2 314.9L349.3 339.5L319.4 359.1L286 372.5L250 374.2L214.6 369.9L180.2 360L149.4 341.1L125.8 314L106.9 283.9L94.2 250.6L90.2 215L92.8 179.1L105 145.1L125.3 115.6L149.3 88.8L180.8 71.2L214.6 59.7L250 54.1L285.9 57.7L318.7 72.3L348.9 90.9L376.3 114.3L393.3 146L405.4 179.5L411.3 215L405.6 250.5L394.9 284.8" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M405 253.3L391.6 286.3L372.8 316.6L347.9 342.3L316.4 359.4L282.6 370.8L247.2 373.4L211.3 371.4L178.6 356.8L148.3 337.9L124.9 311.1L105.2 281.6L94.6 247.6L92.6 212.2L93.8 176.4L105.8 142.3L126.9 113.2L153.3 89.2L183 69.2L217.2 58.5L252.9 54.7L288.4 59.5L322.6 70.9L351.5 92.3L378 116.6L396.3 147.7L408.6 181.8L407.7 217.8L405.2 253.4L393.7 287.4L375 318.4" fill="none" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M250 55Q326.5 109.7 402.2 165.6" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M250.3 54.6Q326.7 109.4 401.9 165.9" stroke="#1a1a1a" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M250 55Q295.1 200.3 344 344.4" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M250.1 55Q296.7 199.8 344 344.5" stroke="#1a1a1a" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M250 55Q201.1 199.1 156 344.4" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M250.6 55.2Q203.7 200 155.3 344.2" stroke="#1a1a1a" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M250 55Q174 110.4 97.8 165.6" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M250.3 55.3Q174 110.4 97.6 165.2" stroke="#1a1a1a" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M402.2 165.6Q371.3 254.4 344 344.4" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M402 165.5Q374 255.3 344.2 344.5" stroke="#1a1a1a" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M402.2 165.6Q279.1 255.1 156 344.4" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M401.9 165.3Q279.8 256 156.2 344.7" stroke="#1a1a1a" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M402.2 165.6Q250 164 97.8 165.6" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M402.2 165.4Q250 165.3 97.8 165.7" stroke="#1a1a1a" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M344 344.4Q250 346.2 156 344.4" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M344 344Q250 345.2 156 344.9" stroke="#1a1a1a" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M344 344.4Q220.1 256.2 97.8 165.6" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M343.9 344.7Q220.4 255.7 98 165.3" stroke="#1a1a1a" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M156 344.4Q125.7 255.4 97.8 165.6" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M155.8 344.5Q126.4 255.2 98 165.5" stroke="#1a1a1a" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<circle cx="250" cy="55" r="5" fill="#8c3838" stroke="#8c3838" stroke-width="1" opacity="1"/>
+<circle cx="402.2" cy="165.6" r="5" fill="#8c3838" stroke="#8c3838" stroke-width="1" opacity="1"/>
+<circle cx="344" cy="344.4" r="5" fill="#8c3838" stroke="#8c3838" stroke-width="1" opacity="1"/>
+<circle cx="156" cy="344.4" r="5" fill="#8c3838" stroke="#8c3838" stroke-width="1" opacity="1"/>
+<circle cx="97.8" cy="165.6" r="5" fill="#8c3838" stroke="#8c3838" stroke-width="1" opacity="1"/>
+<text x="510" y="120" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="25" fill="#1a1a1a" text-anchor="start" opacity="1">n = 1  ->  1 regions</text>
+<text x="510" y="160" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="25" fill="#1a1a1a" text-anchor="start" opacity="1">n = 2  ->  2 regions</text>
+<text x="510" y="200" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="25" fill="#1a1a1a" text-anchor="start" opacity="1">n = 3  ->  4 regions</text>
+<text x="510" y="240" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="25" fill="#1a1a1a" text-anchor="start" opacity="1">n = 4  ->  8 regions</text>
+<text x="510" y="280" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="25" fill="#1a1a1a" text-anchor="start" opacity="1">n = 5  ->  16 regions</text>
+<text x="510" y="340" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="start" opacity="1">n = 6  ->  ?</text>
+<text x="250" y="410" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="21" fill="#8a8580" text-anchor="middle" opacity="1">every pair of points joined by a chord</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">the two break points as (x, y)</text>
+<path d="M90 80L390 80L390 380L90 380Z" fill="#fcf9f4" stroke="none"/>
+<path d="M90 80Q240 78.9 390 80" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M90 79.2Q240 79.2 390 80.8" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M390 80Q391.4 230 390 380" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M390 80Q389.2 230 390 380" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M390 380Q240 379.3 90 380" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M390 379.9Q240 380.9 90 380.1" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M90 380Q90.1 230 90 80" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M89.5 380Q89 230 90.5 80" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M90 230L240 230L240 80Z" fill="#ecd0cc" stroke="none"/>
+<path d="M90 230Q165 229.2 240 230" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M90 229.4Q165 229.7 240 230.6" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M240 230Q239.5 155 240 80" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M239.3 230Q239.8 155 240.7 80" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M240 80Q164.9 154.9 90 230" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M240.4 80.4Q165.7 155.7 89.6 229.6" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M240 380L240 230L390 230Z" fill="#ecd0cc" stroke="none"/>
+<path d="M240 380Q239.1 305 240 230" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M240.6 380Q241.3 305 239.4 230" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M240 230Q315 229.4 390 230" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M240 230.5Q315 229.1 390 229.5" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M390 230Q316.3 306.3 240 380" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M390.5 230.5Q314.6 304.6 239.5 379.5" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M90 380Q240.1 230.1 390 80" stroke="#8a8580" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="6 6"/>
+<path d="M90.3 380.3Q239.8 229.8 389.7 79.7" stroke="#8a8580" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5" stroke-dasharray="6 6"/>
+<text x="90" y="406" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">0</text>
+<text x="78" y="387" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="end" opacity="1">0</text>
+<text x="240" y="406" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">1/2</text>
+<text x="78" y="237" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="end" opacity="1">1/2</text>
+<text x="390" y="406" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">1</text>
+<text x="78" y="87" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="end" opacity="1">1</text>
+<text x="240" y="432" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="middle" opacity="1">x</text>
+<text x="520" y="160" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">shaded: every piece</text>
+<text x="520" y="190" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">under 1/2</text>
+<text x="520" y="250" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">2 triangles, each</text>
+<text x="520" y="280" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">1/8 of the square</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" role="img">
+<rect width="700" height="440" fill="#fcf9f4"/>
+<path d="M220 50L370 50L370 410L220 410Z" fill="#efe4d0" stroke="none"/>
+<path d="M220 50Q295 50.4 370 50" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M220 49.3Q295 51 370 50.7" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M370 50Q369.7 230 370 410" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M369.5 50Q370.9 230 370.5 410" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M370 410Q295 411.2 220 410" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M370 409.8Q295 409 220 410.2" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M220 410Q222 230 220 50" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M219.5 410Q220.6 230 220.5 50" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M220 68L370 68" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 86L370 86" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 104L370 104" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 122L370 122" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 140L370 140" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 158L370 158" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 176L370 176" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 194L370 194" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 212L370 212" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 230L370 230" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 248L370 248" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 266L370 266" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 284L370 284" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 302L370 302" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 320L370 320" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 338L370 338" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 356L370 356" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 374L370 374" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M220 392L370 392" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.35"/>
+<path d="M200 56Q210 55.8 220 56" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M200 56.7Q210 57.2 220 55.3" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="190" y="62" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#1a1a1a" text-anchor="end" opacity="1">100</text>
+<path d="M200 140Q210 140 220 140" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M200 140.1Q210 141.4 220 139.9" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="190" y="152" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#1a1a1a" text-anchor="end" opacity="1">75</text>
+<path d="M200 230Q210 230.1 220 230" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M200 230.7Q210 229.9 220 229.3" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="190" y="242" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#1a1a1a" text-anchor="end" opacity="1">50</text>
+<path d="M200 320Q210 320 220 320" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M200 320.3Q210 320.6 220 319.7" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="190" y="332" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#1a1a1a" text-anchor="end" opacity="1">25</text>
+<path d="M200 392Q210 392.2 220 392" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M200 391.5Q210 391.9 220 392.5" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="190" y="404" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#1a1a1a" text-anchor="end" opacity="1">1</text>
+<text x="295" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">100 floors</text>
+<ellipse cx="470" cy="330" rx="22" ry="28" fill="#fcf9f4" stroke="#1a1a1a" stroke-width="2.2" opacity="1"/>
+<ellipse cx="530" cy="330" rx="22" ry="28" fill="#fcf9f4" stroke="#1a1a1a" stroke-width="2.2" opacity="1"/>
+<text x="500" y="385" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#1a1a1a" text-anchor="middle" opacity="1">2 eggs</text>
+<text x="550" y="120" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="21" fill="#8a8580" text-anchor="middle" opacity="1">drop from floor f or higher</text>
+<text x="550" y="148" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="21" fill="#8a8580" text-anchor="middle" opacity="1">= breaks</text>
+<text x="550" y="180" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="25" fill="#8c3838" text-anchor="middle" opacity="1">f is unknown</text>
+</svg>

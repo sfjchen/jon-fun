@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">unfold 2 faces flat</text>
+<path d="M130 120L280 120L280 270L130 270Z" fill="#f0dfae" stroke="none"/>
+<path d="M130 120Q205 118.8 280 120" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M130 120.3Q205 120.7 280 119.7" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M280 120Q278.8 195 280 270" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M280.8 120Q279.1 195 279.2 270" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M280 270Q205 270.1 130 270" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M280 269.5Q205 269.3 130 270.5" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M130 270Q131.1 195 130 120" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M130 270Q130.5 195 130 120" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M280 120L430 120L430 270L280 270Z" fill="#f6ecd0" stroke="none"/>
+<path d="M280 120Q355 118.8 430 120" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M280 120Q355 119.5 430 120" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M430 120Q429.9 195 430 270" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M430.2 120Q428.7 195 429.8 270" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M430 270Q355 268.8 280 270" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M430 269.5Q355 269.1 280 270.5" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M280 270Q280.1 195 280 120" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M279.6 270Q281.1 195 280.4 120" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M130 270Q281 196.9 430 120" stroke="#8c3838" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M129.7 269.4Q280.5 196 430.3 120.6" stroke="#8c3838" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M152 254L136.7 267.6" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M152 254L136.7 240.4" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M152 254L148.6 267.6" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M152 254L148.6 240.4" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M152 254L160.5 267.6" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M152 254L160.5 240.4" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<ellipse cx="152" cy="254" rx="11.9" ry="7.6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="169" cy="254" r="6.8" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<ellipse cx="131.6" cy="254" rx="13.6" ry="9.3" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="430" cy="120" r="9" fill="#fcf9f4"/>
+<path d="M439.1 120L438.8 122L438.1 123.9L437.2 125.7L435.6 127.1L433.9 128.1L432 128.7L430 129L428 128.7L426 128.3L424.3 127.2L422.8 125.7L422 123.9L421.1 122L420.7 120L421.4 118L422.1 116.2L422.8 114.2L424.4 113L426 111.7L428 111.2L430 110.8L432 111.2L433.8 112.1L435.6 112.9L437 114.4L438.3 116L438.9 118L439 120L438.6 122L438.1 123.9" fill="none" stroke="#8c3838" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M439 122.7L438 124.6L436.7 126.2L435.3 127.7L433.5 128.7L431.4 128.8L429.4 129.1L427.5 128.2L425.4 128L424 126.5L422.9 124.9L421.6 123.3L420.8 121.4L420.9 119.4L421.2 117.3L421.8 115.3L423.7 114.2L425 112.8L426.6 111.3L428.6 111L430.6 110.9L432.7 111.1L434.6 111.9L436 113.5L437.6 114.8L438.7 116.5L439.3 118.6L438.9 120.6L438.4 122.6L437.9 124.6L436.4 125.9" fill="none" stroke="#8c3838" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<text x="205" y="300" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="middle" opacity="1">1 m</text>
+<text x="355" y="300" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="middle" opacity="1">1 m</text>
+<text x="114" y="203" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="end" opacity="1">1 m</text>
+<text x="530" y="200" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">a straight line</text>
+<text x="530" y="232" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">on the flat strip</text>
+<text x="530" y="290" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="middle" opacity="1">sqrt(1 + 4)</text>
+<text x="530" y="326" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="middle" opacity="1">= 2.24 m</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" role="img">
+<rect width="700" height="440" fill="#fcf9f4"/>
+<path d="M350 65Q414.5 177.8 479.9 290" stroke="#1a1a1a" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M350.7 64.6Q414.6 177.7 479.2 290.4" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M479.9 290Q350 289.2 220.1 290" stroke="#1a1a1a" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M479.9 290Q350 289.4 220.1 290" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M220.1 290Q285.4 177.7 350 65" stroke="#1a1a1a" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M220.6 290.3Q285.1 177.6 349.5 64.7" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M350 365Q285.2 252.4 220.1 140" stroke="#1a1a1a" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M349.8 365.1Q284 253.1 220.3 139.9" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M220.1 140Q350 138.4 479.9 140" stroke="#1a1a1a" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M220.1 140.5Q350 138.9 479.9 139.5" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M479.9 140Q414.5 252.2 350 365" stroke="#1a1a1a" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M480.3 140.3Q413.7 251.8 349.6 364.7" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M350 65Q351.8 215 350 365" stroke="#8c3838" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M350.5 65Q348.8 215 349.5 365" stroke="#8c3838" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="350" y="410" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8c3838" text-anchor="middle" opacity="1">star alone: 8 triangles (6 tips + 2 big)  +  10 using the red line = 18</text>
+</svg>

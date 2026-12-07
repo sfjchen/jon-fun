@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<path d="M250 40L430 40L430 380L250 380Z" fill="#efe4d0" stroke="none"/>
+<path d="M250 40L430 40" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M430 40L430 380" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M430 380L250 380" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M250 380L250 40" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M60 360L250 255.5" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<circle cx="520" cy="51" r="7" fill="#8c3838" stroke="#8c3838" stroke-width="1" opacity="1"/>
+<text x="555" y="59" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="start" opacity="1">A</text>
+<circle cx="520" cy="163" r="7" fill="#8c3838" stroke="#8c3838" stroke-width="1" opacity="1"/>
+<text x="555" y="171" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="start" opacity="1">B</text>
+<circle cx="520" cy="107" r="7" fill="#8c3838" stroke="#8c3838" stroke-width="1" opacity="1"/>
+<text x="555" y="115" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#8c3838" text-anchor="start" opacity="1">C</text>
+<text x="350" y="410" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="21" fill="#8a8580" text-anchor="middle" opacity="1">the line goes behind the tan bar and comes out the other side</text>
+</svg>

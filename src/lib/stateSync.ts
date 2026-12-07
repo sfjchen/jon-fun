@@ -12,6 +12,7 @@ const PREFIXES = [
   'chainle:v1:',
   'famous:v1:',
   'fermi:v1:',
+  'riddle:v1:',
   'worldle:v1:',
   'travle:v1:',
   'maptap:v1:',

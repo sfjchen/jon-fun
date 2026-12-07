@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 430" role="img">
+<rect width="700" height="430" fill="#fcf9f4"/>
+<path d="M240 380L460 380L460 364L410 364L410 160L290 160L290 364L240 364Z" fill="#efe4d0" stroke="none"/>
+<path d="M240 380L460 380" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M460 380L460 364" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M460 364L410 364" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M410 364L410 160" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M410 160L290 160" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M290 160L290 364" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M290 364L240 364" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M240 364L240 380" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M290 329L410 329L410 351L290 351Z" fill="#8c3838" stroke="none"/>
+<path d="M290 329L410 329" stroke="#8c3838" stroke-width="1" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M410 329L410 351" stroke="#8c3838" stroke-width="1" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M410 351L290 351" stroke="#8c3838" stroke-width="1" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M290 351L290 329" stroke="#8c3838" stroke-width="1" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M240 380L240 160" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="6 5"/>
+<path d="M240 160L460 160" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="6 5"/>
+<path d="M460 160L460 380" stroke="#8c3838" stroke-width="3" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="6 5"/>
+<text x="350" y="28" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">a dashed square: height = brim width = 220</text>
+</svg>

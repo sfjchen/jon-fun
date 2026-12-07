@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<rect x="50" y="40" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="176" y="40" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="302" y="40" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="92" y="82" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="176" y="82" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="260" y="82" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="134" y="124" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="176" y="124" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="218" y="124" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="50" y="166" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="92" y="166" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="134" y="166" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="218" y="166" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="260" y="166" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="302" y="166" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="344" y="166" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="134" y="208" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="176" y="208" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="218" y="208" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="92" y="250" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="176" y="250" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="260" y="250" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="50" y="292" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="176" y="292" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="302" y="292" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="176" y="334" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<rect x="344" y="334" width="42" height="42" fill="#ecd0cc" opacity="1"/>
+<path d="M92 40Q90.6 208 92 376" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M92.6 40Q93.1 208 91.4 376" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M134 40Q132.2 208 134 376" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M134.3 40Q134.4 208 133.7 376" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M176 40Q175.4 208 176 376" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M175.9 40Q177.2 208 176.1 376" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M218 40Q218.4 208 218 376" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M218.8 40Q216.8 208 217.2 376" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M260 40Q261.1 208 260 376" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M260.2 40Q261 208 259.8 376" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M302 40Q302.2 208 302 376" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M301.4 40Q301.9 208 302.6 376" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M344 40Q344.4 208 344 376" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M344.6 40Q343.5 208 343.4 376" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M50 82Q218 82.7 386 82" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M50 81.5Q218 82.6 386 82.5" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M50 124Q218 125.8 386 124" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M50 123.7Q218 123.6 386 124.3" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M50 166Q218 167.9 386 166" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M50 166.7Q218 166.9 386 165.3" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M50 208Q218 210.1 386 208" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M50 207.5Q218 209.5 386 208.5" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M50 250Q218 249.8 386 250" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M50 250.6Q218 250.1 386 249.4" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M50 292Q218 293.5 386 292" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M50 291.8Q218 293.2 386 292.2" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M50 334Q218 334.8 386 334" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M50 333.6Q218 332.9 386 334.4" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M50 40Q218 40.1 386 40" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M50 39.9Q218 41.1 386 40.1" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M386 40Q387.3 208 386 376" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M386.7 40Q386.6 208 385.3 376" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M386 376Q218 374.8 50 376" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M386 376.5Q218 375.9 50 375.5" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M50 376Q50.6 208 50 40" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M50.3 376Q48.5 208 49.7 40" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="71" y="398" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">a</text>
+<text x="113" y="398" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">b</text>
+<text x="155" y="398" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">c</text>
+<text x="197" y="398" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">d</text>
+<text x="239" y="398" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">e</text>
+<text x="281" y="398" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">f</text>
+<text x="323" y="398" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">g</text>
+<text x="365" y="398" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">h</text>
+<text x="36" y="68" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">8</text>
+<text x="36" y="110" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">7</text>
+<text x="36" y="152" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">6</text>
+<text x="36" y="194" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">5</text>
+<text x="36" y="236" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">4</text>
+<text x="36" y="278" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">3</text>
+<text x="36" y="320" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">2</text>
+<text x="36" y="362" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="20" fill="#8a8580" text-anchor="middle" opacity="1">1</text>
+<path d="M186.5 201L185 181.5L191 187.5L193.2 177L197 186.8L200.8 177L203 187.5L209 181.5L207.5 201Z" fill="#fcf9f4" stroke="none"/>
+<path d="M186.5 201L185 181.5" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M185 181.5L191 187.5" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M191 187.5L193.2 177" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M193.2 177L197 186.8" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M197 186.8L200.8 177" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M200.8 177L203 187.5" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M203 187.5L209 181.5" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M209 181.5L207.5 201" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M207.5 201L186.5 201" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1"/>
+<circle cx="185" cy="180" r="1.8" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="193.2" cy="175.5" r="1.8" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="200.8" cy="175.5" r="1.8" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<circle cx="209" cy="180" r="1.8" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="530" y="120" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#1a1a1a" text-anchor="middle" opacity="1">a queen attacks</text>
+<text x="530" y="152" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#1a1a1a" text-anchor="middle" opacity="1">along its row,</text>
+<text x="530" y="184" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#1a1a1a" text-anchor="middle" opacity="1">column and</text>
+<text x="530" y="216" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#1a1a1a" text-anchor="middle" opacity="1">both diagonals</text>
+<path d="M430 250L456 250L456 276L430 276Z" fill="#ecd0cc" stroke="none"/>
+<path d="M430 250Q443 250.1 456 250" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M430 250.6Q443 248.9 456 249.4" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M456 250Q455.9 263 456 276" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M455.7 250Q455.2 263 456.3 276" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M456 276Q443 275.9 430 276" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M456 275.3Q443 275.2 430 276.7" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M430 276Q429.9 263 430 250" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M430 276Q429.8 263 430 250" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="472" y="272" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="start" opacity="1">attacked</text>
+<text x="530" y="335" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">fewest queens so every</text>
+<text x="530" y="365" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">square is occupied or</text>
+<text x="530" y="395" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">attacked?</text>
+</svg>

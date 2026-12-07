@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">3 special dice</text>
+<text x="350" y="70" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">pick a die, friend picks another, higher roll wins</text>
+<text x="140" y="128" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="36" fill="#8c3838" text-anchor="middle" opacity="1">A</text>
+<path d="M70 150L210 150L210 290L70 290Z" fill="#fcf9f4" stroke="none"/>
+<path d="M70 150Q140 148.4 210 150" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M70 150.4Q140 148.6 210 149.6" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M210 150Q209.1 220 210 290" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M209.3 150Q210.1 220 210.7 290" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M210 290Q140 290.2 70 290" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M210 290.6Q140 289.6 70 289.4" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M70 290Q68.4 220 70 150" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M70.2 290Q69.1 220 69.8 150" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="98" y="205" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">2</text>
+<text x="140" y="205" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">2</text>
+<text x="182" y="205" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">4</text>
+<text x="98" y="253" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">4</text>
+<text x="140" y="253" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">9</text>
+<text x="182" y="253" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">9</text>
+<text x="350" y="128" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="36" fill="#8c3838" text-anchor="middle" opacity="1">B</text>
+<path d="M280 150L420 150L420 290L280 290Z" fill="#fcf9f4" stroke="none"/>
+<path d="M280 150Q350 149.8 420 150" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M280 149.3Q350 151.2 420 150.7" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M420 150Q420.6 220 420 290" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M420.4 150Q418.6 220 419.6 290" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M420 290Q350 290 280 290" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M420 289.8Q350 290.5 280 290.2" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M280 290Q279.8 220 280 150" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M279.6 290Q279.1 220 280.4 150" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="308" y="205" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">1</text>
+<text x="350" y="205" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">1</text>
+<text x="392" y="205" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">6</text>
+<text x="308" y="253" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">6</text>
+<text x="350" y="253" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">8</text>
+<text x="392" y="253" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">8</text>
+<text x="560" y="128" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="36" fill="#8c3838" text-anchor="middle" opacity="1">C</text>
+<path d="M490 150L630 150L630 290L490 290Z" fill="#fcf9f4" stroke="none"/>
+<path d="M490 150Q560 151.4 630 150" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M490 149.8Q560 151 630 150.2" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M630 150Q629.7 220 630 290" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M629.8 150Q630.9 220 630.2 290" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M630 290Q560 289.9 490 290" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M630 289.6Q560 290.9 490 290.4" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M490 290Q489.9 220 490 150" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M490.4 290Q489.6 220 489.6 150" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="518" y="205" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">3</text>
+<text x="560" y="205" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">3</text>
+<text x="602" y="205" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">5</text>
+<text x="518" y="253" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">5</text>
+<text x="560" y="253" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">7</text>
+<text x="602" y="253" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="34" fill="#1a1a1a" text-anchor="middle" opacity="1">7</text>
+<text x="350" y="350" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">each die has 6 faces, as shown</text>
+</svg>

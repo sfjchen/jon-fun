@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 390" role="img">
+<rect width="700" height="390" fill="#fcf9f4"/>
+<path d="M115.8 150.9Q114.3 206.7 113.7 262.5" stroke="#c9a56a" stroke-width="7" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M116.3 150.9Q115.8 206.7 113.3 262.5" stroke="#c9a56a" stroke-width="3.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M115.8 150.9Q114.3 206.7 113.7 262.5" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M116.3 150.9Q115.8 206.7 113.3 262.5" stroke="#1a1a1a" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.2"/>
+<circle cx="115.8" cy="150.9" r="7" fill="#8c3838" stroke="#1a1a1a" stroke-width="1.5" opacity="1"/>
+<path d="M202 141.3Q198.5 199 194.2 256.7" stroke="#c9a56a" stroke-width="7" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M202.6 141.3Q199.5 199.1 193.7 256.7" stroke="#c9a56a" stroke-width="3.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M202 141.3Q198.5 199 194.2 256.7" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M202.6 141.3Q199.5 199.1 193.7 256.7" stroke="#1a1a1a" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.2"/>
+<circle cx="202" cy="141.3" r="7" fill="#8c3838" stroke="#1a1a1a" stroke-width="1.5" opacity="1"/>
+<path d="M276.1 144.7Q280.4 199.4 284.1 254.2" stroke="#c9a56a" stroke-width="7" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M275.7 144.7Q279.3 199.5 284.5 254.2" stroke="#c9a56a" stroke-width="3.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M276.1 144.7Q280.4 199.4 284.1 254.2" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M275.7 144.7Q279.3 199.5 284.5 254.2" stroke="#1a1a1a" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.2"/>
+<circle cx="276.1" cy="144.7" r="7" fill="#8c3838" stroke="#1a1a1a" stroke-width="1.5" opacity="1"/>
+<path d="M365.4 149.5Q365.5 201.8 367.6 253.9" stroke="#c9a56a" stroke-width="7" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M365 149.5Q366.5 201.7 368 253.9" stroke="#c9a56a" stroke-width="3.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M365.4 149.5Q365.5 201.8 367.6 253.9" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M365 149.5Q366.5 201.7 368 253.9" stroke="#1a1a1a" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.2"/>
+<circle cx="365.4" cy="149.5" r="7" fill="#8c3838" stroke="#1a1a1a" stroke-width="1.5" opacity="1"/>
+<path d="M442.2 157.4Q441.5 214.3 442.5 271.2" stroke="#c9a56a" stroke-width="7" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M441.6 157.4Q440.9 214.3 443.1 271.2" stroke="#c9a56a" stroke-width="3.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M442.2 157.4Q441.5 214.3 442.5 271.2" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M441.6 157.4Q440.9 214.3 443.1 271.2" stroke="#1a1a1a" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.2"/>
+<circle cx="442.2" cy="157.4" r="7" fill="#8c3838" stroke="#1a1a1a" stroke-width="1.5" opacity="1"/>
+<path d="M522.7 141.3Q524.8 197 526.9 252.7" stroke="#c9a56a" stroke-width="7" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M523.1 141.3Q524 197 526.5 252.8" stroke="#c9a56a" stroke-width="3.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M522.7 141.3Q524.8 197 526.9 252.7" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M523.1 141.3Q524 197 526.5 252.8" stroke="#1a1a1a" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.2"/>
+<circle cx="522.7" cy="141.3" r="7" fill="#8c3838" stroke="#1a1a1a" stroke-width="1.5" opacity="1"/>
+<text x="350" y="50" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">6 identical matches</text>
+<text x="350" y="320" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="25" fill="#8c3838" text-anchor="middle" opacity="1">make 4 equilateral triangles,</text>
+<text x="350" y="356" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="25" fill="#8c3838" text-anchor="middle" opacity="1">every side exactly 1 match long</text>
+</svg>

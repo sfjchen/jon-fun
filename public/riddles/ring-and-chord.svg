@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">a ring with a chord</text>
+<text x="350" y="70" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">the chord just touches the inner circle</text>
+<circle cx="260" cy="240" r="150" fill="#efe4d0" stroke="#1a1a1a" stroke-width="3" opacity="1"/>
+<circle cx="260" cy="240" r="106" fill="#fcf9f4" stroke="#1a1a1a" stroke-width="3" opacity="1"/>
+<path d="M153.9 134Q260 134.6 366.1 134" stroke="#8c3838" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M153.9 133.4Q260 133.5 366.1 134.6" stroke="#8c3838" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.5"/>
+<circle cx="260" cy="134" r="5" fill="#8c3838" stroke="#8c3838" stroke-width="1" opacity="1"/>
+<text x="260" y="122" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#8c3838" text-anchor="middle" opacity="1">10 cm</text>
+<text x="540" y="190" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#1a1a1a" text-anchor="middle" opacity="1">area of the</text>
+<text x="540" y="222" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="26" fill="#1a1a1a" text-anchor="middle" opacity="1">ring (shaded)?</text>
+</svg>

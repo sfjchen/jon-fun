@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">2 friends, random arrivals 12:00-13:00</text>
+<text x="350" y="70" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">each waits 15 min, then leaves</text>
+<path d="M90 230Q350 228.6 610 230" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M90 229.4Q350 230.3 610 230.6" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M90 221Q90.1 230 90 239" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M89.5 221Q89.8 230 90.5 239" stroke="#1a1a1a" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="90" y="266" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">12:00</text>
+<path d="M220 221Q219.8 230 220 239" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M219.8 221Q220.5 230 220.2 239" stroke="#1a1a1a" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="220" y="266" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">12:15</text>
+<path d="M350 221Q350.1 230 350 239" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M350.8 221Q351.3 230 349.2 239" stroke="#1a1a1a" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="350" y="266" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">12:30</text>
+<path d="M480 221Q480 230 480 239" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M479.5 221Q478.5 230 480.5 239" stroke="#1a1a1a" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="480" y="266" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">12:45</text>
+<path d="M610 221Q610.1 230 610 239" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M610.5 221Q610 230 609.5 239" stroke="#1a1a1a" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.5"/>
+<text x="610" y="266" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8a8580" text-anchor="middle" opacity="1">13:00</text>
+<circle cx="220" cy="230" r="9" fill="#8c3838"/>
+<path d="M229.1 230L228.8 232L228.2 233.9L227.1 235.7L225.5 236.8L223.9 238.1L222 238.7L220 239.1L217.9 239L216.1 238L214.3 237.2L213 235.6L211.9 233.9L211.2 232L211.1 230L211.1 228L212 226.1L213 224.5L214.4 223L216.1 221.9L218 221.2L220 220.8L222 221.2L223.9 221.8L225.7 222.9L227 224.4L228.3 226L228.5 228.1L229.1 230L228.8 232L228.3 234" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M228.6 230.5L228.7 232.5L227.7 234.3L226.6 235.9L225.1 237.1L223.6 238.6L221.5 238.9L219.5 238.9L217.5 238.5L215.8 237.5L213.9 236.8L212.6 235.3L211.5 233.5L211 231.5L211.3 229.5L211.3 227.5L212.4 225.8L213.1 223.8L214.9 222.9L216.7 222L218.5 221.2L220.5 220.9L222.6 221L224.4 222.1L226.2 223.1L227.2 224.9L228.2 226.6L229.2 228.4L229.3 230.5L228.6 232.5L228.2 234.6" fill="none" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<text x="220" y="152" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">A arrives</text>
+<path d="M220.0 208L350.0 208M220.0 200L220.0 216" fill="none" stroke="#8c3838" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M350.0 200L350.0 216" fill="none" stroke="#8c3838" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<text x="285" y="188" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8c3838" text-anchor="middle" opacity="1">waits 15</text>
+<circle cx="334.4" cy="230" r="9" fill="#3f5f86"/>
+<path d="M343.3 230L343 232L342.4 233.8L341.3 235.5L340.2 237.2L338.3 238.1L336.4 238.6L334.4 239L332.4 238.9L330.6 237.9L328.7 237.2L327.4 235.6L326.2 233.9L325.6 232L325.3 230L325.4 227.9L326.2 226L327.4 224.4L328.8 223L330.6 222.1L332.4 221.1L334.4 221L336.4 221.3L338.2 222.1L339.9 223.1L341.6 224.2L342.4 226.1L343.3 228L343.1 230L343.1 232L342.3 233.8" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M343.2 230L343.2 232L342.8 234.1L341.3 235.5L340.2 237.4L338.4 238.3L336.4 239L334.4 239.1L332.3 239L330.5 238.2L328.6 237.2L327.3 235.7L326.6 233.7L326 231.9L325.2 230L325.3 227.9L326 225.9L327.2 224.3L328.6 222.7L330.6 222L332.4 221L334.4 221L336.4 221.4L338.3 221.9L340.1 222.9L341.5 224.4L342.6 226.1L342.8 228.1L343.4 230L343.1 232L342.2 233.8" fill="none" stroke="#1a1a1a" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<text x="334.4" y="364" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#3f5f86" text-anchor="middle" opacity="1">B arrives</text>
+<path d="M334.4 240Q334.1 266 334.4 292" stroke="#3f5f86" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="4 4"/>
+<path d="M334.1 240Q334.2 266 334.7 292" stroke="#3f5f86" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5" stroke-dasharray="4 4"/>
+<path d="M334.4 300L464.4 300M334.4 292L334.4 308M464.4 292L464.4 308" fill="none" stroke="#3f5f86" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<text x="399.4" y="332" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#3f5f86" text-anchor="middle" opacity="1">waits 15</text>
+</svg>

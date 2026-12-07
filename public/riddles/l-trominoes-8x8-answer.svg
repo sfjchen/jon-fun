@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">split in 4, tile the middle</text>
+<rect x="160" y="182" width="40" height="40" fill="#ecd0cc" opacity="1"/>
+<rect x="200" y="182" width="40" height="40" fill="#ecd0cc" opacity="1"/>
+<rect x="200" y="222" width="40" height="40" fill="#ecd0cc" opacity="1"/>
+<path d="M80 62Q78.1 222 80 382" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M80.4 62Q79.4 222 79.6 382" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M120 62Q118.4 222 120 382" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M119.8 62Q120.4 222 120.2 382" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M160 62Q159.2 222 160 382" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M160.4 62Q158.7 222 159.6 382" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M200 62Q201.9 222 200 382" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M199.3 62Q199.7 222 200.7 382" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M240 62Q239.7 222 240 382" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M240.4 62Q240 222 239.6 382" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M280 62Q280.9 222 280 382" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M279.7 62Q280.4 222 280.3 382" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M320 62Q321.7 222 320 382" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M320.4 62Q321.2 222 319.6 382" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 102Q200 100.9 360 102" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 101.4Q200 102.2 360 102.6" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 142Q200 143.6 360 142" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 142.2Q200 141.6 360 141.8" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 182Q200 183.9 360 182" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 182.7Q200 182.9 360 181.3" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 222Q200 221.3 360 222" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 221.3Q200 221.1 360 222.7" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 262Q200 261.1 360 262" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 262.3Q200 261.6 360 261.7" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 302Q200 303 360 302" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 302.6Q200 300.9 360 301.4" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 342Q200 341.5 360 342" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 341.5Q200 342.2 360 342.5" stroke="#1a1a1a" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 62Q200 60.4 360 62" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M40 61.7Q200 62.1 360 62.3" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M360 62Q359.4 222 360 382" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M360.2 62Q359.7 222 359.8 382" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M360 382Q200 382.8 40 382" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M360 381.4Q200 383.4 40 382.6" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M40 382Q39.6 222 40 62" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M39.4 382Q41.4 222 40.6 62" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+<rect x="122" y="264" width="36" height="36" fill="#fcf9f4" opacity="1"/>
+<path d="M124 266Q140 266 156 266" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="5 4"/>
+<path d="M124 265.4Q140 266.8 156 266.6" stroke="#8c3838" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5" stroke-dasharray="5 4"/>
+<path d="M156 266Q156.3 282 156 298" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="5 4"/>
+<path d="M155.3 266Q155.7 282 156.7 298" stroke="#8c3838" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5" stroke-dasharray="5 4"/>
+<path d="M156 298Q140 297.9 124 298" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="5 4"/>
+<path d="M156 297.9Q140 298.4 124 298.1" stroke="#8c3838" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5" stroke-dasharray="5 4"/>
+<path d="M124 298Q124.1 282 124 266" stroke="#8c3838" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="5 4"/>
+<path d="M123.6 298Q125.3 282 124.4 266" stroke="#8c3838" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5" stroke-dasharray="5 4"/>
+<path d="M160 182L240 182" stroke="#8c3838" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M240 182L240 262" stroke="#8c3838" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M240 262L200 262" stroke="#8c3838" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M200 262L200 222" stroke="#8c3838" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M200 222L160 222" stroke="#8c3838" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M160 222L160 182" stroke="#8c3838" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M200 62L200 382" stroke="#8c3838" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="8 6"/>
+<path d="M40 222L360 222" stroke="#8c3838" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="1" stroke-dasharray="8 6"/>
+<text x="540" y="150" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">each 4x4 quarter</text>
+<text x="540" y="180" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">now misses 1 square</text>
+<text x="540" y="250" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">the middle piece</text>
+<text x="540" y="280" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="22" fill="#8c3838" text-anchor="middle" opacity="1">is the hole of 3 quarters</text>
+<text x="540" y="350" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="middle" opacity="1">repeat inside each</text>
+</svg>

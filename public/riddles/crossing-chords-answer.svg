@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img">
+<rect width="700" height="420" fill="#fcf9f4"/>
+<text x="350" y="38" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="28" fill="#1a1a1a" text-anchor="middle" opacity="1">same 4 points, 3 ways to pair them</text>
+<path d="M211.6 225L208.8 243L205 261.1L193.2 275.4L181.3 289.3L165.4 298.5L147.9 303.6L130 308L111.7 305.2L94.9 297.9L79.7 288.1L66.3 275.8L55.8 260.7L48.7 243.6L48.2 225L50.4 206.8L55.6 189.2L65.4 173.5L78.3 160.2L93.8 149.8L112 146.1L130 142.7L148.1 145.9L165.8 150.6L180.9 161.1L193 174.8L204.9 188.9L209.9 206.8L212.7 225L209.6 243.2L204.3 260.8" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M211 227.5L207.4 245.2L203.9 263.4L193.5 278.9L177.8 288.9L163.3 300L145.8 305.3L127.4 309.4L108.8 306.2L93.1 295.9L77.9 286.4L63.3 275L54.4 258.6L48.9 240.9L47.9 222.5L50.1 204.2L58.4 187.8L65.7 170.4L82.2 161.1L97.5 151.8L114.2 144.8L132.5 144L150.6 146L168.1 151.7L181.7 164.1L195.7 175.8L202.6 192.7L210.2 209.2L209.9 227.4L207 245.1L201.8 262.3" fill="none" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M72 167Q130 167.4 188 167" stroke="#8c3838" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M72 167.6Q130 167.9 188 166.4" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M188 283Q130 283.6 72 283" stroke="#3f5f86" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M188 282.6Q130 283.7 72 283.4" stroke="#3f5f86" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<circle cx="72" cy="167" r="6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="55" y="158" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">A</text>
+<circle cx="188" cy="167" r="6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="205" y="158" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">B</text>
+<circle cx="188" cy="283" r="6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="205" y="308" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">C</text>
+<circle cx="72" cy="283" r="6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="55" y="308" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">D</text>
+<text x="130" y="355" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="middle" opacity="1">AB and CD</text>
+<text x="130" y="385" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="middle" opacity="1">no cross</text>
+<path d="M433 225L429.7 243.2L424.2 260.7L414.5 276.4L402 290.2L386 299.8L368.4 305.5L350 307.9L332 303.7L313.9 300L299.6 288.2L286.8 275.4L276.7 260.3L269.9 243.3L268.2 225L269.1 206.5L275.9 189.3L284.7 172.9L298.2 160.1L315 152.3L331.9 145.7L350 144.3L368.3 144.7L385.2 151.9L401.5 160.4L413.8 174.1L424.6 189.1L429.1 207L430.7 225L430 243.3L424.9 261.1" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M429.4 238.5L427 256.9L418 273.2L403.3 284.7L390.7 298.7L372.7 303.9L354.6 307.7L336 307.3L318.3 301.5L302.8 291.5L289.8 278.8L276.1 265.8L269.4 248.2L268.7 229.5L271.1 211.6L274 193.5L283.2 177.6L294.8 163.2L311.3 155L326.8 144.3L345.5 144.1L363.8 143.6L381.1 149.9L396.1 160.1L409.7 171.7L423.8 184.3L430 202L430 220.5L432.5 239L426.9 256.9L417.4 272.8" fill="none" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M292 167Q348.9 226.1 408 283" stroke="#8c3838" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M292.5 166.6Q349.4 225.6 407.5 283.4" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M408 167Q348.8 223.8 292 283" stroke="#3f5f86" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M408 167Q350.3 225.3 292 283" stroke="#3f5f86" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<circle cx="292" cy="167" r="6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="275" y="158" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">A</text>
+<circle cx="408" cy="167" r="6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="425" y="158" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">B</text>
+<circle cx="408" cy="283" r="6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="425" y="308" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">C</text>
+<circle cx="292" cy="283" r="6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="275" y="308" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">D</text>
+<text x="350" y="355" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="middle" opacity="1">AC and BD</text>
+<text x="350" y="385" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8c3838" text-anchor="middle" opacity="1">cross</text>
+<path d="M652.6 225L650 243.3L644.8 261L633.1 275.3L620.8 288.7L606.1 300L588.2 304.7L570 305.9L551.7 305.3L534.1 299.6L518.7 289.3L506.1 276L497.5 259.9L489.2 243.4L488.7 225L490.4 206.8L496.4 189.5L506.4 174.3L517.9 159.7L533.7 149.7L551.5 143.8L570 143.4L588 146.3L605.3 151.7L622 159.8L633.1 174.6L644.4 189.2L649.4 206.9L651.7 225L649.2 243.1L642.4 259.9" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M650.3 244.4L645.6 262.6L634.3 277.7L621.1 290.9L603.6 297.1L587.1 304.8L568.9 307.9L550.7 304.9L534.5 296.4L518.1 288.4L505.6 275L497.9 258.6L491.2 241.9L488.8 223.9L491.9 206.1L497.9 189.1L505.3 172L520.3 161L535.6 151L552.3 142.7L571.1 143.8L589.6 144L606.5 151.8L622 161.5L632.9 176.2L646.4 189.5L649.2 208L652.8 226.1L650.7 244.5L645.6 262.7L633.7 277.2" fill="none" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M512 167Q511.3 225 512 283" stroke="#8c3838" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M512.6 167Q511.4 225 511.4 283" stroke="#8c3838" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M628 167Q626.7 225 628 283" stroke="#3f5f86" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="1"/>
+<path d="M627.7 167Q628.5 225 628.3 283" stroke="#3f5f86" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
+<circle cx="512" cy="167" r="6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="495" y="158" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">A</text>
+<circle cx="628" cy="167" r="6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="645" y="158" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">B</text>
+<circle cx="628" cy="283" r="6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="645" y="308" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">C</text>
+<circle cx="512" cy="283" r="6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1" opacity="1"/>
+<text x="495" y="308" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#1a1a1a" text-anchor="middle" opacity="1">D</text>
+<text x="570" y="355" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="middle" opacity="1">AD and BC</text>
+<text x="570" y="385" font-family="Patrick Hand, 'Comic Sans MS', cursive" font-size="24" fill="#8a8580" text-anchor="middle" opacity="1">no cross</text>
+</svg>
