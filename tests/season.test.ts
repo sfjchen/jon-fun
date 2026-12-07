@@ -38,8 +38,11 @@ test('the ball creeps down until the last minute, then lands at midnight', () =>
 test('every theme has distinct short puns, and the daily pick wraps and steps', () => {
   for (const [theme, bank] of Object.entries(QUIPS)) {
     assert.ok(bank.length >= 2, theme)
-    assert.equal(new Set(bank).size, bank.length, theme)
-    for (const q of bank) assert.ok(q.length <= 45, q)
+    assert.equal(new Set(bank.map((q) => JSON.stringify(q))).size, bank.length, theme)
+    for (const q of bank) {
+      if (typeof q === 'string') assert.ok(q.length <= 45, q)
+      else assert.ok(q.q.length <= 45 && q.a.length <= 30, q.q)
+    }
   }
   const len = QUIPS.christmas.length
   assert.equal(dailyQuip('christmas', 0), QUIPS.christmas[0])

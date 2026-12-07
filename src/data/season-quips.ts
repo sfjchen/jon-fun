@@ -1,12 +1,17 @@
 /*
  * Pun banks for the seasonal line above the home tiles, keyed by theme. Each day shows 1 line per theme, the same for
- * every visitor, and hovering or tapping the line steps to the next one. Themes beyond the live Christmas season hold
+ * every visitor, and hovering or tapping the line steps to the next one. A line is a one-liner, or a { q, a } joke
+ * whose punchline shows on the next hover or tap. Themes beyond the live Christmas season hold
  * placeholder lines until their banks are written.
  */
+
+/** Names 1 line: a one-liner, or a setup and its punchline. */
+export type Quip = string | { q: string; a: string }
 
 /** Holds the lines for each theme. */
 export const QUIPS = {
   christmas: [
+    { q: 'what do snowmen eat for breakfast?', a: 'frosted flakes' },
   "snow joke, we're almost there",
   'let it snow, let it solve',
   "i'm dreaming of a white board",
@@ -55,6 +60,7 @@ export const QUIPS = {
   'the best gift today is time',
   ],
   nye: [
+    { q: 'what did the calendar say on dec 31?', a: 'my days are numbered' },
   'drop the ball, not the streak',
   'countdown to a clean grid',
   'resolutions: solve more',
@@ -223,7 +229,7 @@ export const QUIPS = {
     'chag sameach, light the way',
     'chag sameach, with latkes and light',
   ],
-} satisfies Record<string, string[]>
+} satisfies Record<string, Quip[]>
 
 /** Names a theme with a pun bank. */
 export type QuipTheme = keyof typeof QUIPS
@@ -232,8 +238,8 @@ export type QuipTheme = keyof typeof QUIPS
  * Returns the pun for a theme on a given day: day counts days since the epoch, so the pick changes daily and is the
  * same for everyone, and bump steps to later lines.
  */
-export function dailyQuip(theme: QuipTheme, day: number, bump = 0): string {
-  const bank = QUIPS[theme]
+export function dailyQuip(theme: QuipTheme, day: number, bump = 0): Quip {
+  const bank: readonly Quip[] = QUIPS[theme]
   const i = day + bump
   return bank[((i % bank.length) + bank.length) % bank.length]!
 }

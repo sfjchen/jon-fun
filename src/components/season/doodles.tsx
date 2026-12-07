@@ -209,7 +209,8 @@ export function BallDrop({
   height,
   className,
   style,
-}: { p: number; year: number; height: number } & Partial<Spot>) {
+  onClick,
+}: { p: number; year: number; height: number; onClick?: () => void } & Partial<Spot>) {
   const top = 26
   const bottom = height - 40
   const r = height > 120 ? 20 : 8
@@ -224,14 +225,15 @@ export function BallDrop({
       className={className}
       style={style}
       aria-hidden
+      onClick={onClick}
       {...pen}
     >
       <path d={`M42 ${top - 8} H58 M50 ${top - 8} V${bottom}`} />
       <path d={`M34 ${bottom} H66 L62 ${bottom + 6} H38 Z`} fill={PAPER} />
-      <g transform={`translate(50 ${cy})`}>
+      <g style={{ transform: `translate(50px, ${cy}px)`, transition: 'transform 700ms ease-in' }}>
         <circle r={r} fill="#dfe9f5" />
         <path
-          d={`M${-r} 0 H${r} M0 ${-r} V${r} M${-r * 0.7} ${-r * 0.7} Q0 ${-r * 0.2} ${r * 0.7} ${-r * 0.7} M${-r * 0.7} ${r * 0.7} Q0 ${r * 0.2} ${r * 0.7} ${r * 0.7}`}
+          d={`M${-r} 0 Q0 ${r * 0.3} ${r} 0 M${-r * 0.7} ${-r * 0.7} Q0 ${-r * 0.2} ${r * 0.7} ${-r * 0.7} M${-r * 0.7} ${r * 0.7} Q0 ${r * 0.2} ${r * 0.7} ${r * 0.7}`}
           strokeWidth={1.4}
         />
         <circle r={r * 0.22} cx={-r * 0.4} cy={-r * 0.45} fill="#ffffff" stroke="none" />

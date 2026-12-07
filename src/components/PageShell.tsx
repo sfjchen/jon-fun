@@ -6,6 +6,7 @@ import { useEffect, useSyncExternalStore } from 'react'
 import { DailyHeader } from '@/components/daily/DailyDrawer'
 import { HomeLink } from '@/components/HomeLink'
 import { LogoHat } from '@/components/season/doodles'
+import { HomeEggs } from '@/components/eggs/HomeEggs'
 import { SeasonLayer } from '@/components/season/SeasonLayer'
 import NamePrompt from '@/components/NamePrompt'
 import { startStateSync } from '@/lib/stateSync'
@@ -232,6 +233,7 @@ export function PageShell({ children }: PageShellProps) {
           <div className={isHome ? 'hidden flex-1 sm:block' : 'flex-1'} />
           <Link
             href={homeHref}
+            data-sfjc-logo={isHome || undefined}
             className={`relative shrink-0 rounded font-lora font-semibold hover:opacity-80 focus-visible:ring-2 focus-visible:ring-[var(--ink-accent)] focus-visible:ring-offset-2 focus-visible:outline-none ${logoSize}`}
             style={{ color: 'var(--ink-text)' }}
           >
@@ -262,6 +264,7 @@ export function PageShell({ children }: PageShellProps) {
       >
         {usesName && <NamePrompt />}
         {isHome && isNotebook && <SeasonLayer />}
+        {isHome && <HomeEggs />}
         {children}
       </main>
     </div>
