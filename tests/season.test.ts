@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { ballProgress, countdownText, headerCountdown, pileTarget, seasonAt } from '../src/lib/season'
-import { QUIPS, dailyQuip } from '../src/data/season-quips'
+import { QUIPS, dailyQuip, seasonQuip } from '../src/data/season-quips'
 
 process.env.TZ = 'America/Los_Angeles'
 const at = (iso: string) => new Date(iso).getTime()
@@ -58,4 +58,18 @@ test('the header countdown runs to Christmas, then to the new year until its las
   const nye = seasonAt(at('2026-12-29T21:00:00'))!
   assert.equal(headerCountdown(at('2026-12-29T21:00:00'), nye), '2d 3h till 2027')
   assert.equal(headerCountdown(at('2026-12-31T23:30:00'), nye), '')
+})
+
+test('a holiday with 2+ puns takes the eve too, with a different pick, and a holiday on the day beats an eve', () => {
+  const pick = (iso: string) => seasonQuip(new Date(iso), 'christmas')
+  for (const y of [2026, 2027, 2028]) {
+    const eve = pick(`${y}-12-23T12:00:00`)
+    const day = pick(`${y}-12-24T12:00:00`)
+    assert.ok((QUIPS.christmasEve as readonly unknown[]).includes(eve))
+    assert.notEqual(JSON.stringify(eve), JSON.stringify(day))
+    assert.ok((QUIPS.christmasEve as readonly unknown[]).includes(day))
+    assert.ok((QUIPS.christmasDay as readonly unknown[]).includes(pick(`${y}-12-25T12:00:00`)))
+    assert.ok((QUIPS.christmas as readonly unknown[]).includes(pick(`${y}-12-22T12:00:00`)))
+    assert.ok((QUIPS.nye as readonly unknown[]).includes(seasonQuip(new Date(`${y}-12-31T12:00:00`), 'nye')))
+  }
 })

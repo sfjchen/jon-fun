@@ -1,8 +1,9 @@
 /*
  * Pun banks for the seasonal line above the home tiles, keyed by theme. Each day shows 1 line per theme, the same for
  * every visitor, and hovering or tapping the line steps to the next one. A line is a one-liner, or a { q, a } joke
- * whose punchline shows on the next hover or tap. Themes beyond the live Christmas season hold
- * placeholder lines until their banks are written.
+ * whose punchline shows on the next hover or tap. A single-day holiday with 2+ lines also takes the line on the day
+ * before, with a different pick than the day itself. Themes beyond the live Christmas season hold placeholder lines
+ * until their banks are written.
  */
 
 /** Names 1 line: a one-liner, or a setup and its punchline. */
@@ -242,4 +243,31 @@ export function dailyQuip(theme: QuipTheme, day: number, bump = 0): Quip {
   const bank: readonly Quip[] = QUIPS[theme]
   const i = day + bump
   return bank[((i % bank.length) + bank.length) % bank.length]!
+}
+
+/** Lists the single-day holidays the pun line follows, by local month (0-based) and day. */
+const HOLIDAYS: { theme: QuipTheme; m: number; d: number }[] = [
+  { theme: 'christmasEve', m: 11, d: 24 },
+  { theme: 'christmasDay', m: 11, d: 25 },
+  { theme: 'nye', m: 11, d: 31 },
+  { theme: 'newYear', m: 0, d: 1 },
+]
+
+/**
+ * Returns the pun for a local date: a holiday's own line on its day, else the next day's holiday line when its bank
+ * holds 2+ (the eve picks 1 past the day's pick, so the 2 days never repeat), else the theme's daily line. A holiday
+ * on the date itself beats the next day's eve.
+ */
+export function seasonQuip(date: Date, theme: QuipTheme, bump = 0): Quip {
+  const [y, mo, d] = [date.getFullYear(), date.getMonth(), date.getDate()]
+  const n = Math.floor(Date.UTC(y, mo, d) / 86_400_000)
+  const on = (k: number) => {
+    const t = new Date(y, mo, d + k)
+    return HOLIDAYS.find((h) => h.m === t.getMonth() && h.d === t.getDate())
+  }
+  const today = on(0)
+  if (today) return dailyQuip(today.theme, n, bump)
+  const next = on(1)
+  if (next && QUIPS[next.theme].length >= 2) return dailyQuip(next.theme, n + 2, bump)
+  return dailyQuip(theme, n, bump)
 }

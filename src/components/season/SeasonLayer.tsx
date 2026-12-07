@@ -16,7 +16,7 @@ import {
   useSeason,
   type Season,
 } from '@/lib/season'
-import { dailyQuip, type Quip } from '@/data/season-quips'
+import { seasonQuip, type Quip } from '@/data/season-quips'
 import { BallDrop, MarginDoodles, Tree } from './doodles'
 import { SeasonSky, type SkyMode } from './sky'
 
@@ -81,14 +81,8 @@ function useReducedMotion(): boolean {
  * countdowns before that sit quietly in the header. Bump steps to later puns.
  */
 function bannerText(now: number, s: Season, bump: number): Quip {
-  const d = new Date(now)
-  const day = d.getDate()
-  const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), day) / 86_400_000)
-  if (s.phase === 'newyear') return dailyQuip('newYear', n, bump)
-  if (s.phase === 'nye') return s.midnight - now < 3_600_000 ? countdownText(now, s) : dailyQuip('nye', n, bump)
-  if (day === 24) return dailyQuip('christmasEve', n, bump)
-  if (day === 25) return dailyQuip('christmasDay', n, bump)
-  return dailyQuip('christmas', n, bump)
+  if (s.phase === 'nye' && s.midnight - now < 3_600_000) return countdownText(now, s)
+  return seasonQuip(new Date(now), s.phase === 'xmas' ? 'christmas' : s.phase === 'nye' ? 'nye' : 'newYear', bump)
 }
 
 /** Renders the quiet countdown for the header (days to Christmas, time to the new year), or nothing. */
