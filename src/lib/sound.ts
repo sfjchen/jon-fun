@@ -54,7 +54,7 @@ export type Kit = {
 
 const KEY_ON = 'sfjc-sound-on'
 const KEY_VOL = 'sfjc-sound-vol'
-const MAX_VOICES = 24
+const MAX_VOICES = 32
 const MIN_GAP = 0.035
 const GAP: Partial<Record<Cue, number>> = { scratch: 0.12, tick: 0.06, type: 0.045, whoosh: 0.15, page: 0.12 }
 const LADDER = [0, 2, 4, 7, 9]
@@ -93,7 +93,11 @@ export function createEngine(makeCtx: () => Ctx | null, rng: Rng = Math.random) 
   /** Creates the context and master chain on first use. */
   const init = (): Ctx | null => {
     if (ctx) return ctx
-    ctx = makeCtx()
+    try {
+      ctx = makeCtx()
+    } catch {
+      ctx = null
+    }
     if (!ctx) return null
     master = ctx.createGain()
     master.gain.value = vol
@@ -187,7 +191,9 @@ export function createEngine(makeCtx: () => Ctx | null, rng: Rng = Math.random) 
     s.connect(flt)
     flt.connect(g)
     g.connect(out ?? master!)
-    s.start(t, rng() * 1.0, dur + 0.03)
+    s.loop = true
+    s.start(t, rng() * 1.0)
+    s.stop(t + dur + 0.03)
     track(s, g)
   }
 
@@ -299,12 +305,15 @@ export function createEngine(makeCtx: () => Ctx | null, rng: Rng = Math.random) 
     const c = init()
     if (!c || !ready(c)) return
     const now = c.currentTime
-    if (now - (last[key] ?? -1) < gap) return
-    last[key] = now
+    const wall = performance.now() / 1000
+    if (wall - (last[key] ?? -1) < gap) return
+    last[key] = wall
     pm = o.step ? ladder(o.step) : 1
     gm = o.gain ?? 1
     try {
       f(now + 0.005)
+    } catch {
+      /* audio failures never break the caller's game logic */
     } finally {
       pm = 1
       gm = 1

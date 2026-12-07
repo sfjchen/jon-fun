@@ -14,6 +14,7 @@ Read `CLAUDE.md` first: run, test, migrations, deploy, docs and conventions are 
 ## Habits that prevent failed commands
 
 - Quote globs in zsh (`--include='*.ts'`).
+- Prettier's Tailwind plugin drops the leading space in class ternaries (`` `a${x ? ' b' : ''}` `` becomes `ab`), so put the space outside the quotes.
 - Don't run a command in the same batch as the one that makes its input.
 - `git pull --rebase --autostash` before pushing `main`.
 - Cleanup deletes only the exact rows a check made (room id, name + day), never a whole test board.
