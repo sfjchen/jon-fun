@@ -616,6 +616,7 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
  */
 function Sorting({ puzzle, run, over, check, flagged, onFlag }: Play<'categorization'>) {
   const [activeId, setActiveId] = useState<string>()
+  const side = puzzle.categoryLayout === 'side-by-side'
   const picked = new Map((puzzle.original ? (run.wrong ?? []) : []).map(([id, category]) => [id, category]))
   const remaining = puzzle.items.filter((item) => !run.correct.includes(item.id) && !picked.has(item.id))
   // An answered item names its category with the category's icon, unless the icon is a picture.
@@ -629,105 +630,127 @@ function Sorting({ puzzle, run, over, check, flagged, onFlag }: Play<'categoriza
         const wrongPick = picked.get(item.id)
         const open = !over && !correct && wrongPick === undefined
         const active = open && activeId === item.id
+        const at = item.text.indexOf('{{row-break}}')
         return (
-          <li
-            key={item.id}
-            data-active={active ? 'true' : undefined}
-            className={
-              'orbs-cat-row cat-row-main ' + (open ? 'cat-tappable' : !correct ? 'text-[var(--color-text-muted)]' : '')
-            }
-            onMouseEnter={open ? () => setActiveId(item.id) : undefined}
-            onMouseLeave={open ? () => setActiveId((cur) => (cur === item.id ? undefined : cur)) : undefined}
-            onClick={open ? () => setActiveId((cur) => (cur === item.id ? undefined : item.id)) : undefined}
-          >
-            <div className="cat-text min-w-0">
-              <span className="cat-name">
-                <PublisherOrbsText text={item.text} />
-              </span>
-              {item.description && (
-                <span className="cat-description">
-                  <PublisherOrbsText block text={item.description} />
-                </span>
-              )}
-            </div>
-            {open ? (
-              <div
-                className={
-                  'orbs-cat-popover cat-popover' +
-                  (puzzle.categoryLayout === 'side-by-side' ? ' cat-popover-side-by-side' : '')
-                }
-              >
-                {puzzle.categories.map((category) => {
-                  const left = remaining.filter((entry) => entry.category === category).length
-                  const disabled = !!puzzle.showCategoryRemainingCounts && !left
-                  const label = (
-                    (puzzle.categoryIcons?.[category] ?? '') +
-                    ' ' +
-                    (puzzle.categoryButtonLabels?.[category] ?? category)
-                  ).trim()
-                  return (
-                    <div key={category} className="cat-btn-with-count flex flex-col items-center">
-                      <button
-                        type="button"
-                        disabled={disabled}
-                        aria-label={puzzle.categoryButtonLabels?.[category] !== undefined ? category : undefined}
-                        className="btn-muted cat-btn text-sm"
-                        onClick={(event) => {
-                          event.stopPropagation()
-                          setActiveId(undefined)
-                          check([item.id, category])
-                        }}
-                      >
-                        <PublisherOrbsText text={label} />
-                      </button>
-                      {puzzle.showCategoryRemainingCounts && (
-                        <span className="cat-btn-remaining">
-                          <strong>{left}</strong> more
-                        </span>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-            ) : (
-              <div className="cat-chip shrink-0 text-sm">
-                {wrongPick !== undefined && (
+          <li key={item.id} data-cat-item={item.id}>
+            <div
+              className={
+                'cat-row-main' +
+                (open ? ' cat-tappable' : correct ? '' : ' text-[var(--color-text-muted)]') +
+                (at < 0 ? '' : ' cat-row-break') +
+                (active ? ' cat-active' : '')
+              }
+              onMouseEnter={open ? () => setActiveId(item.id) : undefined}
+              onMouseLeave={open ? () => setActiveId((cur) => (cur === item.id ? undefined : cur)) : undefined}
+              onClick={open ? () => setActiveId((cur) => (cur === item.id ? undefined : item.id)) : undefined}
+            >
+              <div className="cat-text min-w-0">
+                {at < 0 ? (
+                  <span className="cat-name">
+                    <PublisherOrbsText text={item.text} />
+                  </span>
+                ) : (
                   <>
-                    <s>
-                      <PublisherOrbsText text={named(wrongPick)} />
-                    </s>
-                    {' → '}
+                    <span className="cat-lead">
+                      <PublisherOrbsText text={item.text.slice(0, at)} />
+                    </span>
+                    <span className="cat-name">
+                      <PublisherOrbsText text={item.text.slice(at + 13)} />
+                    </span>
                   </>
                 )}
-                <PublisherOrbsText text={named(item.category)} />
-                {correct ? (
-                  ' ✓'
-                ) : wrongPick !== undefined ? (
-                  <button
-                    type="button"
-                    className="ml-1.5 inline-flex items-center gap-1 hover:text-[var(--color-text)]"
-                    aria-label="Flag this as should-be-accepted"
-                    onClick={() =>
-                      onFlag({
-                        key: 'cat:' + item.id,
-                        label: item.text + ' → ' + item.category,
-                        defaultMessage: `Please take a look whether "${item.text}" belongs in "${item.category}".`,
-                      })
-                    }
-                  >
-                    <span>✗</span>
-                    <FlagIcon />
-                    {flagged['cat:' + item.id] && (
-                      <span className="text-xs font-medium text-[var(--color-text)]">Flagged</span>
-                    )}
-                  </button>
-                ) : (
-                  ''
+                {item.description && (
+                  <span className="cat-description">
+                    <PublisherOrbsText block text={item.description} />
+                  </span>
                 )}
               </div>
-            )}
+              {open ? (
+                <div
+                  className={
+                    'cat-popover' + (side ? ' cat-popover-side-by-side' : '') + (active ? ' cat-popover-visible' : '')
+                  }
+                >
+                  {puzzle.categories.map((category) => {
+                    const left = remaining.filter((entry) => entry.category === category).length
+                    const disabled = !!puzzle.showCategoryRemainingCounts && !left
+                    const icon = puzzle.categoryIcons?.[category]
+                    const label = puzzle.categoryButtonLabels?.[category] ?? category
+                    return (
+                      <span key={category} className="cat-btn-with-count">
+                        <button
+                          type="button"
+                          disabled={disabled}
+                          aria-label={puzzle.categoryButtonLabels?.[category] !== undefined ? category : undefined}
+                          className="btn-muted cat-btn"
+                          onClick={(event) => {
+                            event.stopPropagation()
+                            setActiveId(undefined)
+                            check([item.id, category])
+                          }}
+                        >
+                          {icon ? (
+                            <span className={'cat-btn-content' + (side ? ' cat-btn-content-stacked' : '')}>
+                              <span className="cat-btn-icon">
+                                <PublisherOrbsText text={icon} />
+                              </span>
+                              <span className="cat-btn-label">
+                                <PublisherOrbsText text={label} />
+                              </span>
+                            </span>
+                          ) : (
+                            <PublisherOrbsText text={label} />
+                          )}
+                        </button>
+                        {puzzle.showCategoryRemainingCounts && (
+                          <span className="cat-btn-remaining">
+                            <strong>{left}</strong> more
+                          </span>
+                        )}
+                      </span>
+                    )
+                  })}
+                </div>
+              ) : (
+                <div className="cat-chip shrink-0 text-sm">
+                  {wrongPick !== undefined && (
+                    <>
+                      <s>
+                        <PublisherOrbsText text={named(wrongPick)} />
+                      </s>
+                      {' → '}
+                    </>
+                  )}
+                  <PublisherOrbsText text={named(item.category)} />
+                  {correct ? (
+                    ' ✓'
+                  ) : wrongPick !== undefined ? (
+                    <button
+                      type="button"
+                      className="ml-1.5 inline-flex items-center gap-1 hover:text-[var(--color-text)]"
+                      aria-label="Flag this as should-be-accepted"
+                      onClick={() =>
+                        onFlag({
+                          key: 'cat:' + item.id,
+                          label: item.text + ' → ' + item.category,
+                          defaultMessage: `Please take a look whether "${item.text}" belongs in "${item.category}".`,
+                        })
+                      }
+                    >
+                      <span>✗</span>
+                      <FlagIcon />
+                      {flagged['cat:' + item.id] && (
+                        <span className="text-xs font-medium text-[var(--color-text)]">Flagged</span>
+                      )}
+                    </button>
+                  ) : (
+                    ''
+                  )}
+                </div>
+              )}
+            </div>
             {!open && item.reveal && (
-              <div className="cat-reveal col-span-full text-sm text-[var(--color-text-muted)]">
+              <div className="cat-reveal">
                 <PublisherOrbsText block text={item.reveal} />
               </div>
             )}

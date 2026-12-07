@@ -127,7 +127,7 @@ export function GameCard({ game, onComingSoonClick, linePaper, compact, hideDesc
         type="button"
         onClick={onComingSoonClick}
         disabled={!clientReady}
-        className={`${cardClass} disabled:opacity-50${homeTile ? 'text-center' : ''}`}
+        className={`${cardClass} disabled:opacity-50 ${homeTile ? 'text-center' : ''}`}
         aria-label={homeTile ? 'Preview coming soon projects' : undefined}
       >
         {content}

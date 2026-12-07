@@ -26,7 +26,7 @@ function ImageContent({ src, crop }: { src: string; crop?: AttachmentDisplay['cr
     : undefined
 
   return (
-    <div className={`note-attachment__image-wrap${crop ? 'note-attachment__image-wrap--crop' : ''}`}>
+    <div className={`note-attachment__image-wrap ${crop ? 'note-attachment__image-wrap--crop' : ''}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
@@ -185,7 +185,7 @@ export default function NoteAttachmentView({ node, selected, editor }: NodeViewP
     return (
       <NodeViewWrapper
         as="figure"
-        className={`note-attachment${selected ? 'note-attachment--selected' : ''}`}
+        className={`note-attachment ${selected ? 'note-attachment--selected' : ''}`}
         data-testid="notes-attachment"
         data-attachment-id={id}
       >
