@@ -167,6 +167,13 @@ export function SeasonLayer() {
   /* Every 7th swap admits defeat for a moment before the puns carry on. */
   const tired = bump > 0 && bump % 7 === 0
   const line = tired ? "ok, that's all of them. (it isn't)" : joke ? quip.q : quip
+  const punch = joke && shown && !tired ? quip.a : ''
+  /*
+   * Steps the font down so any line fits in 2 balanced lines on a 375 px phone: a revealed joke takes 1 line for the
+   * setup and 1 for the punchline, so it sizes by its longer half as if it filled both lines.
+   */
+  const len = punch ? 2 * Math.max(line.length, punch.length) : line.length
+  const size = len <= 45 ? 'text-lg' : len <= 80 ? 'text-base' : len <= 110 ? 'text-sm' : 'text-xs'
   /** Shows a joke's punchline first, then steps to the next line. */
   const next = () => {
     if (joke && !shown && !tired) return setShown(true)
@@ -200,18 +207,18 @@ export function SeasonLayer() {
           />
         )}
         <span
-          className="line-clamp-2 min-w-0 cursor-pointer text-balance break-words select-none"
+          className={`min-w-0 cursor-pointer text-balance break-words select-none ${size}`}
           onPointerEnter={(e) => e.pointerType === 'mouse' && next()}
           onClick={next}
         >
           {line}
-          {joke && shown && !tired && <span className="season-pop inline-block font-semibold"> {quip.a}</span>}
           {season.phase === 'xmas' && (
             <>
               {' '}
               <Tree />
             </>
           )}
+          {punch && <span className="season-pop block font-semibold">{punch}</span>}
         </span>
       </p>
       {(finalCount > 0 || cheer) && (
