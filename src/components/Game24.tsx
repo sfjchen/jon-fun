@@ -1240,7 +1240,8 @@ export default function Game24() {
 
       {message && (
         <div
-          className="fixed top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2 transform rounded-lg border px-4 py-2 shadow-lg"
+          role="status"
+          className="pointer-events-none fixed top-4 left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg border px-4 py-2 text-center text-sm shadow-lg"
           style={{ backgroundColor: 'var(--ink-paper)', borderColor: 'var(--ink-border)', color: 'var(--ink-text)' }}
         >
           {message}
