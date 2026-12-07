@@ -83,7 +83,9 @@ function useReducedMotion(): boolean {
  */
 function bannerText(now: number, s: Season, bump: number): Quip {
   if (s.phase === 'nye' && s.midnight - now < 3_600_000) return countdownText(now, s)
-  return seasonQuip(new Date(now), s.phase === 'xmas' ? 'christmas' : s.phase === 'nye' ? 'nye' : 'newYear', bump)
+  if (s.phase === 'xmas') return seasonQuip(new Date(now), 'christmas', new Date(s.year, 11, 1), bump)
+  if (s.phase === 'nye') return seasonQuip(new Date(now), 'nye', new Date(s.year, 11, 26), bump)
+  return seasonQuip(new Date(now), 'newYear', new Date(s.year + 1, 0, 1), bump)
 }
 
 /** Renders the quiet countdown for the header (days to Christmas, time to the new year), or nothing. */
@@ -167,10 +169,11 @@ export function SeasonLayer() {
   const line = tired ? "ok, that's all of them. (it isn't)" : joke ? quip.q : quip
   const punch = joke && shown && !tired ? quip.a : ''
   /*
-   * Steps the font down so any line fits in 2 balanced lines on a 375 px phone: a revealed joke takes 1 line for the
-   * setup and 1 for the punchline, so it sizes by its longer half as if it filled both lines.
+   * Steps the font down so any line fits in 2 balanced lines on a 375 px phone. A revealed joke puts its punchline on
+   * its own line when both halves fit 1 line each, sizing by the longer half, else runs it on after the setup.
    */
-  const len = punch ? 2 * Math.max(line.length, punch.length) : line.length
+  const split = !!punch && 2 * Math.max(line.length, punch.length) <= 90
+  const len = split ? 2 * Math.max(line.length, punch.length) : line.length + (punch ? punch.length + 1 : 0)
   const size = len <= 45 ? 'text-lg' : len <= 80 ? 'text-base' : len <= 110 ? 'text-sm' : 'text-xs'
   /**
    * Shows a joke's punchline first, then steps to the next line. Runs on a tap or click only: a mouse hover just
@@ -220,7 +223,12 @@ export function SeasonLayer() {
               <Tree />
             </>
           )}
-          {punch && <span className="season-pop block font-semibold">{punch}</span>}
+          {punch && (
+            <>
+              {split ? '' : ' '}
+              <span className={`season-pop font-semibold ${split ? 'block' : ''}`}>{punch}</span>
+            </>
+          )}
         </span>
       </p>
       {(finalCount > 0 || cheer) && (

@@ -40,8 +40,8 @@ test('every theme has distinct short puns, and the daily pick wraps and steps', 
     assert.ok(bank.length >= 2, theme)
     assert.equal(new Set(bank.map((q) => JSON.stringify(q))).size, bank.length, theme)
     for (const q of bank) {
-      if (typeof q === 'string') assert.ok(q.length <= 45, q)
-      else assert.ok(q.q.length <= 45 && q.a.length <= 30, q.q)
+      const len = typeof q === 'string' ? q.length : q.q.length + 1 + q.a.length
+      assert.ok(len <= 110, typeof q === 'string' ? q : q.q)
     }
   }
   const len = QUIPS.christmas.length
@@ -60,20 +60,17 @@ test('the header countdown runs to Christmas, then to the new year until its las
   assert.equal(headerCountdown(at('2026-12-31T23:30:00'), nye), '')
 })
 
-test('a holiday with 2+ puns takes the eve too, with a different pick, and a holiday on the day beats an eve', () => {
-  const pick = (iso: string) => seasonQuip(new Date(iso), 'christmas')
+test('a holiday shows its best pun on the day and its second on the eve, and a holiday on the day beats an eve', () => {
   for (const y of [2026, 2027, 2028]) {
-    const eve = pick(`${y}-12-23T12:00:00`)
-    const day = pick(`${y}-12-24T12:00:00`)
-    assert.ok((QUIPS.christmasEve as readonly unknown[]).includes(eve))
-    assert.notEqual(JSON.stringify(eve), JSON.stringify(day))
-    assert.ok((QUIPS.christmasEve as readonly unknown[]).includes(day))
-    assert.ok((QUIPS.christmasDay as readonly unknown[]).includes(pick(`${y}-12-25T12:00:00`)))
-    assert.ok((QUIPS.christmas as readonly unknown[]).includes(pick(`${y}-12-22T12:00:00`)))
-    assert.ok((QUIPS.nye as readonly unknown[]).includes(seasonQuip(new Date(`${y}-12-31T12:00:00`), 'nye')))
-    const may3 = seasonQuip(new Date(`${y}-05-03T12:00:00`), 'spring')
-    const may4 = seasonQuip(new Date(`${y}-05-04T12:00:00`), 'spring')
-    assert.ok([may3, may4].every((q) => (QUIPS.may4th as readonly unknown[]).includes(q)))
-    assert.notEqual(JSON.stringify(may3), JSON.stringify(may4))
+    const pick = (iso: string) => seasonQuip(new Date(iso), 'christmas', new Date(y, 11, 1))
+    assert.equal(pick(`${y}-12-01T12:00:00`), QUIPS.christmas[0])
+    assert.equal(pick(`${y}-12-22T12:00:00`), QUIPS.christmas[21 % QUIPS.christmas.length])
+    assert.equal(pick(`${y}-12-23T12:00:00`), QUIPS.christmasEve[1])
+    assert.equal(pick(`${y}-12-24T12:00:00`), QUIPS.christmasEve[0])
+    assert.equal(pick(`${y}-12-25T12:00:00`), QUIPS.christmasDay[0])
+    const nye = (d: number) => seasonQuip(new Date(y, 11, d, 12), 'nye', new Date(y, 11, 26))
+    assert.deepEqual([26, 27, 28, 29, 30, 31].map(nye), QUIPS.nye.slice(0, 6))
+    const may = (d: number) => seasonQuip(new Date(y, 4, d, 12), 'spring', new Date(y, 2, 20))
+    assert.deepEqual([may(3), may(4)], [QUIPS.may4th[1], QUIPS.may4th[0]])
   }
 })
