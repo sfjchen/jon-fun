@@ -40,8 +40,8 @@ export async function POST(req: Request) {
   // A browser that just turned nudges on gets 1 notification, which shows the player that this device receives them.
   if (!known.data?.length && pushReady())
     await pushTo([{ endpoint: s.endpoint, p256dh: s.keys.p256dh, auth: s.keys.auth }], {
-      title: 'Nudges are on',
-      body: `This device now gets nudges for ${name}.`,
+      title: 'Nudges on',
+      body: 'Friends can nudge you now.',
       url: '/?daily=1',
       tag: 'nudges-on',
     })

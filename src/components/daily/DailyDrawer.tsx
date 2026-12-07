@@ -537,7 +537,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
               </p>
             ) : (
               <p className="mb-4 flex flex-wrap items-center gap-1 rounded-xl bg-[var(--ink-paper)] p-3 text-sm">
-                Set your name to track scores and streaks: <PlayerName />
+                Add a name to save scores: <PlayerName />
               </p>
             )}
             {/* 2 columns, and a last tile left alone on its row spans both, so any number of games fills the grid. */}
@@ -587,9 +587,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
             )}
             {nudged[''] && !canNudge && <p className="mt-3 text-xs text-[var(--ink-muted)]">{nudged['']}</p>}
             {push === 'install' && canNudge && (
-              <p className="mb-3 text-xs text-[var(--ink-muted)]">
-                Add sfjc.dev to your Home Screen to get nudges from friends.
-              </p>
+              <p className="mb-3 text-xs text-[var(--ink-muted)]">Add sfjc.dev to your Home Screen for nudges.</p>
             )}
             <section aria-label={`Played ${dayName}`} className="mt-4 sm:mt-5">
               <h3 className="mb-2 text-sm font-semibold text-[var(--ink-muted)]">
@@ -639,9 +637,9 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                               ? enableNudges(player)
                               : Promise.resolve(
                                   push === 'denied'
-                                    ? 'Allow notifications for sfjc.dev in your browser settings to nudge friends.'
+                                    ? 'Allow notifications in browser settings to nudge friends.'
                                     : push === 'install'
-                                      ? 'Add sfjc.dev to your Home Screen and turn on nudges to nudge friends.'
+                                      ? 'Add sfjc.dev to your Home Screen to nudge friends.'
                                       : '',
                                 )
                           void gate.then((block) => {

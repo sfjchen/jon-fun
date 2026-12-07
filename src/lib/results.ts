@@ -413,6 +413,8 @@ export const PLAYER_CHANGED = PLAYER_IDENTITY_CHANGED
 export const RESULTS_CHANGED = 'sfjc-results-changed'
 /** Fires when a result is saved on this device, before it syncs. */
 export const RESULT_QUEUED = 'sfjc-score-queued'
+/** Fires when the player finishes a scored game or a solo run, named or not, so prompts can follow a first win. */
+export const GAME_DONE = 'sfjc-game-done'
 /** Fired with `{ game, day }` when the board already held a different finished game for a result this device sent. */
 export const RESULT_KEPT = 'sfjc-result-kept'
 export function getPlayer(): Player | null {
@@ -525,6 +527,22 @@ export function isPracticeResult(game: GameId, day: string): boolean {
     return false
   }
 }
+const DONE_KEY = 'sfjc_done_games'
+/**
+ * Fires GAME_DONE the first time a game and day is finished on this device. Spelling Bee and Orbs log a growing
+ * score mid-game, so they never count as finished here.
+ */
+function announceDone(game: GameId, day: string): void {
+  if (game === 'bee' || game === 'orbs') return
+  try {
+    const seen = JSON.parse(localStorage.getItem(DONE_KEY) ?? '[]') as string[]
+    if (seen.includes(`${game}:${day}`)) return
+    localStorage.setItem(DONE_KEY, JSON.stringify([...seen, `${game}:${day}`].slice(-60)))
+    window.dispatchEvent(new Event(GAME_DONE))
+  } catch {
+    /* Storage can be disabled in a private browser. */
+  }
+}
 /** Persist before sending; results earned before setting a player are sent after setup. */
 export function logResult(game: GameId, score: number, n?: number, day = siteDay(), stats: Stats = {}): void {
   markPracticeIfFuture(game, day)
@@ -556,6 +574,7 @@ export function logResult(game: GameId, score: number, n?: number, day = siteDay
     else saved.push(item)
     localStorage.setItem(QUEUE_KEY, JSON.stringify(saved))
     window.dispatchEvent(new Event(RESULT_QUEUED))
+    announceDone(game, day)
     void flushResults()
   } catch {
     /* Storage can be disabled in a private browser. */
