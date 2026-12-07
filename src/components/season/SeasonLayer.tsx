@@ -116,7 +116,6 @@ export function SeasonLayer() {
   const off = useSyncExternalStore(subscribeOff, readOff, () => '') === String(season?.year)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [bump, setBump] = useState(0)
-  const [shown, setShown] = useState(false)
   const [early, setEarly] = useState(0)
   const skyRef = useRef<SeasonSky | null>(null)
 
@@ -180,22 +179,17 @@ export function SeasonLayer() {
   /* Every 7th swap admits defeat for a moment before the puns carry on. */
   const tired = bump > 0 && bump % 7 === 0
   const line = tired ? "ok, that's all of them. (it isn't)" : joke ? quip.q : quip
-  const punch = joke && shown && !tired ? quip.a : ''
+  const punch = joke && !tired ? quip.a : ''
   /*
-   * Steps the font down so any line fits in 2 balanced lines on a 375 px phone. A revealed joke puts its punchline on
-   * its own line when both halves fit 1 line each, sizing by the longer half, else runs it on after the setup.
+   * Steps the font down so any line fits in 2 balanced lines on a 375 px phone. A joke puts its punchline on its own
+   * line when both halves fit 1 line each, sizing by the longer half, else runs it on after the setup.
    */
   const split = !!punch && 2 * Math.max(line.length, punch.length) <= 90
   const len = split ? 2 * Math.max(line.length, punch.length) : line.length + (punch ? punch.length + 1 : 0)
   const size = len <= 45 ? 'text-lg' : len <= 80 ? 'text-base' : len <= 110 ? 'text-sm' : 'text-xs'
-  /**
-   * Shows a joke's punchline first, then steps to the next line. Runs on a tap or click only: a mouse hover just
-   * reveals the punchline, so the line never races past while the pointer moves.
-   */
+  /** Steps to the next line on a tap or click. */
   const next = () => {
     playSound('flip')
-    if (joke && !shown && !tired) return setShown(true)
-    setShown(false)
     setBump((b) => b + 1)
   }
 
@@ -225,11 +219,7 @@ export function SeasonLayer() {
             className="-my-3 h-[60px] w-[66px] cursor-pointer lg:hidden"
           />
         )}
-        <span
-          className={`min-w-0 cursor-pointer text-balance break-words select-none ${size}`}
-          onPointerEnter={(e) => e.pointerType === 'mouse' && joke && !tired && setShown(true)}
-          onClick={next}
-        >
+        <span className={`min-w-0 cursor-pointer text-balance break-words select-none ${size}`} onClick={next}>
           {line}
           {season.phase === 'xmas' && (
             <>
@@ -240,7 +230,7 @@ export function SeasonLayer() {
           {punch && (
             <>
               {split ? '' : ' '}
-              <span className={`season-pop font-semibold ${split ? 'block' : ''}`}>{punch}</span>
+              <span className={`font-semibold ${split ? 'block' : ''}`}>{punch}</span>
             </>
           )}
         </span>

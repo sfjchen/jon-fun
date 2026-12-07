@@ -9,6 +9,7 @@ import { LogoHat } from '@/components/season/doodles'
 import { HomeEggs } from '@/components/eggs/HomeEggs'
 import { SeasonCountdown, SeasonLayer } from '@/components/season/SeasonLayer'
 import NamePrompt from '@/components/NamePrompt'
+import { HomeScreenTip } from '@/components/HomeScreenTip'
 import { startStateSync } from '@/lib/stateSync'
 import { ensureSyncIdentity } from '@/lib/syncIdentity'
 import { useSeason } from '@/lib/season'
@@ -267,6 +268,7 @@ export function PageShell({ children }: PageShellProps) {
         {usesName && <NamePrompt />}
         {isHome && isNotebook && <SeasonLayer />}
         {isHome && <HomeEggs />}
+        {isHome && <HomeScreenTip />}
         {children}
       </main>
     </div>

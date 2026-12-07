@@ -1,7 +1,7 @@
 /*
  * Pun banks for the seasonal line above the home tiles, keyed by theme, each sorted best first (Jon's rated favorites
  * lead). Each day shows 1 line, the same for every visitor, walking a theme's bank from its first day, and tapping the
- * line steps to the next one. A line is a one-liner, or a { q, a } joke whose punchline shows on hover or the next tap.
+ * line steps to the next one. A line is a one-liner, or a { q, a } joke shown with its punchline.
  * A single-day holiday shows its best line on the day and, with 2+ lines, its second on the day before. `general`
  * holds any-day lines; eid, holi, juneteenth, muertos and crossword still hold placeholders.
  */
