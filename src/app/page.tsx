@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { GameCard } from '@/components/GameCard'
+import { SoundToggle } from '@/components/SoundToggle'
 import { HOME_ITEMS as items } from '@/lib/site-links'
 import Link from 'next/link'
 import { HOME_COMING_SOON_DEFAULTS, type HomeComingSoonCopy } from '@/data/home-coming-soon-defaults'
@@ -100,7 +101,8 @@ export default function Home() {
         Made by Jonathan Chen ·{' '}
         <Link href="/about" className="underline-offset-2 hover:underline" style={{ color: 'var(--ink-accent)' }}>
           About
-        </Link>
+        </Link>{' '}
+        · <SoundToggle />
       </footer>
 
       {showComingSoon && (
