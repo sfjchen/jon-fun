@@ -4,6 +4,7 @@ import { getDevicePlayer, saveDevicePlayer } from '@/lib/syncIdentity'
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { supabase } from '@/lib/supabase'
+import { playSound } from '@/lib/sound'
 import { useHotkeys } from '@/lib/keyboard'
 import { GAME24_MAX_PLAYERS, GAME24_MAX_ROUNDS, GAME24_ROUND_DURATION_MS, validateRoomPin } from '@/lib/game24'
 import { Solver24 } from '@/lib/solver24'
@@ -303,6 +304,7 @@ export default function Game24() {
   }, [])
 
   const resetSelections = useCallback(() => {
+    playSound('undo')
     if (phase === 'active' && (round?.numbers?.length ?? 0) > 0) {
       setGameState({
         numbers: round!.numbers,
@@ -318,6 +320,7 @@ export default function Game24() {
   }, [phase, practiceNumbers, round])
 
   const selectCard = useCallback((index: number) => {
+    playSound('tap')
     setGameState((prev) => {
       if (prev.selectedCard === index && prev.pendingOperation === null) {
         return { ...prev, selectedCard: null }
@@ -331,6 +334,7 @@ export default function Game24() {
 
   const addOperator = useCallback(
     (op: string) => {
+      playSound('tick')
       setGameState((prev) => {
         if (phase !== 'active' || prev.selectedCard === null) return prev
         return { ...prev, pendingOperation: op }
@@ -356,13 +360,14 @@ export default function Game24() {
         return
       }
       showTemporaryMessage(`Submitted! +${data.scoreAwarded ?? 0} pts`, 1500)
+      playSound('correct', { step: playerCorrectCounts[playerId] ?? 0 })
       supabase.channel(`game24:room:${pinInput}`).send({ type: 'broadcast', event: 'player_solved', payload: {} })
       if (data.roundFinished) {
         supabase.channel(`game24:room:${pinInput}`).send({ type: 'broadcast', event: 'round_finished', payload: {} })
         await loadRoomData(pinInput, true)
       }
     },
-    [room, playerId, pinInput, hasSubmitted, phase, showTemporaryMessage, loadRoomData],
+    [room, playerId, pinInput, hasSubmitted, phase, showTemporaryMessage, loadRoomData, playerCorrectCounts],
   )
 
   const performOperation = useCallback(
@@ -448,6 +453,7 @@ export default function Game24() {
         if (target.closest('.game-card') && !target.closest('.game-card.selected')) {
           const cardIndex = gameState.cards.findIndex((_, index) => target.closest(`[data-card-index="${index}"]`))
           if (cardIndex !== -1 && cardIndex !== gameState.selectedCard) {
+            playSound(gameState.pendingOperation === '/' && gameState.cards[cardIndex]!.value === 0 ? 'wrong' : 'place')
             performOperation(cardIndex)
           }
         }
@@ -662,6 +668,12 @@ export default function Game24() {
     }
   }, [])
 
+  // Deals a new practice hand with a sound, for the new-puzzle button, its hotkey and the post-solve deal.
+  const dealPractice = useCallback(() => {
+    playSound('deal')
+    generatePractice()
+  }, [generatePractice])
+
   const performPractice = useCallback(
     (secondIndex: number) => {
       if (practiceSelected === null || practicePendingOp === null) return
@@ -726,7 +738,7 @@ export default function Game24() {
           setOfflineScore((prev) => prev + 1)
           practiceMessageRef.current = setTimeout(() => {
             showTemporaryMessage('Solved! New puzzle coming up.', 1800)
-            generatePractice()
+            dealPractice()
           }, 100)
         }
 
@@ -735,24 +747,27 @@ export default function Game24() {
         return updated
       })
     },
-    [practicePendingOp, practiceSelected, practiceNumbers, practiceDealt, generatePractice, showTemporaryMessage],
+    [practicePendingOp, practiceSelected, practiceNumbers, practiceDealt, dealPractice, showTemporaryMessage],
   )
 
   const selectPracticeCard = useCallback(
     (index: number) => {
       if (!practiceDealt) setPracticeDealt(Date.now())
+      playSound('tap')
       if (practicePendingOp !== null && practiceSelected !== null && index !== practiceSelected) {
+        playSound(practicePendingOp === '/' && practiceCards[index]?.value === 0 ? 'wrong' : 'place')
         performPractice(index)
         return
       }
       setPracticeSelected((prev) => (prev === index && practicePendingOp === null ? null : index))
     },
-    [practicePendingOp, practiceSelected, practiceDealt, performPractice],
+    [practicePendingOp, practiceSelected, practiceDealt, practiceCards, performPractice],
   )
 
   const addPracticeOp = useCallback(
     (op: string) => {
       if (practiceSelected === null) return
+      playSound('tick')
       setPracticePendingOp(op)
     },
     [practiceSelected],
@@ -820,7 +835,7 @@ export default function Game24() {
     const op = { '+': 'plus', '=': 'plus', '-': 'minus', '*': 'multiply', x: 'multiply', '/': 'divide' }[k]
     if (op) return press(`.operator-btn.${op}`)
     if (k === 'r') return (resetSelections(), true)
-    if (k === 'n' && phase !== 'active') return (generatePractice(), true)
+    if (k === 'n' && phase !== 'active') return (dealPractice(), true)
     if (k === 'Backspace' || k === 'Escape') {
       if (phase === 'active') clearSelections()
       else {
@@ -830,6 +845,26 @@ export default function Game24() {
       return true
     }
   })
+
+  // Plays state-change cues once per change: solved practice, last-5s ticks, round start and finish.
+  const prevScoreRef = useRef(0)
+  const prevRoundKeyRef = useRef('')
+  const tickSecs = room?.status === 'active' ? Math.ceil(roundRemainingMs / 1000) : 0
+  useEffect(() => {
+    if (offlineScore > prevScoreRef.current) playSound('correct', { step: offlineScore - 1 })
+    prevScoreRef.current = offlineScore
+  }, [offlineScore])
+  useEffect(() => {
+    if (tickSecs >= 1 && tickSecs <= 5) playSound('tick', { step: 5 - tickSecs })
+  }, [tickSecs])
+  useEffect(() => {
+    const key = room ? `${room.status}:${room.round_number}` : ''
+    if (prevRoundKeyRef.current && key !== prevRoundKeyRef.current) {
+      if (room?.status === 'active') playSound('deal')
+      else if (room?.status === 'finished') playSound('win')
+    }
+    prevRoundKeyRef.current = key
+  }, [room])
 
   const roundProgressRatio =
     room?.status === 'active' && GAME24_ROUND_DURATION_MS > 0
@@ -1038,11 +1073,7 @@ export default function Game24() {
                   <button
                     key={b.label}
                     onClick={() =>
-                      b.key === 'reset'
-                        ? resetSelections()
-                        : b.key === 'new'
-                          ? generatePractice()
-                          : showPracticeSolution()
+                      b.key === 'reset' ? resetSelections() : b.key === 'new' ? dealPractice() : showPracticeSolution()
                     }
                     className="flex h-11 w-11 items-center justify-center rounded-lg border hover:opacity-80"
                     style={{

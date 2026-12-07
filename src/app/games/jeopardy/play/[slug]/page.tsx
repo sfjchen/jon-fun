@@ -8,6 +8,7 @@ import BuzzerHostPanel from '@/components/BuzzerHostPanel'
 import type { JeopardyBoard } from '@/lib/jeopardy'
 import { normalizeBoard } from '@/lib/jeopardy-ops'
 import { pushRecent } from '@/lib/jeopardy-identity'
+import { playSound } from '@/lib/sound'
 import {
   applyPlayOp,
   defaultPlayState,
@@ -94,6 +95,7 @@ export default function JeopardyPlayPage() {
 
   const dispatchPlayOp = useCallback(
     (op: JeopardyPlayOp) => {
+      if (op.kind === 'adjustTeamScore') playSound(op.delta >= 0 ? 'correct' : 'wrong')
       // Optimistic local apply.
       setPlayState((prev) => applyPlayOp(prev, op))
       pendingRef.current += 1

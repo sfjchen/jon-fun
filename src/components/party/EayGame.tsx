@@ -8,6 +8,8 @@ import { usePartyRoomData } from './usePartyRoomData'
 import { usePartyLobby } from './usePartyLobby'
 import { usePartyRoomActions } from './usePartyRoomActions'
 import PartyLobbyForm from './PartyLobbyForm'
+import { usePartySfx } from './usePartySfx'
+import { playSound } from '@/lib/sound'
 
 type Player = { player_id: string; name: string; score: number }
 type Room = {
@@ -121,6 +123,8 @@ export default function EayGame() {
   const myLie = currentRound ? lies.find((l) => l.round_id === currentRound.id && l.player_id === playerId) : null
   const myPick = currentRound ? picks.find((p) => p.round_id === currentRound.id && p.player_id === playerId) : null
   const myFinal = playerId ? finals.find((f) => f.player_id === playerId) : null
+  const truth = myPick ? (currentRound?.option_order?.[myPick.picked_index]?.truth ?? null) : null
+  usePartySfx(room?.phase, players.length, sortedPlayers[0]?.player_id === playerId, truth)
 
   const finalSubject = players[room?.step_index ?? 0]
   const finalPair = room?.settings?.eayFinalPair ?? []
@@ -268,7 +272,10 @@ export default function EayGame() {
                           className="w-full rounded border px-3 py-2 text-left disabled:opacity-60"
                           style={{ borderColor: 'var(--ink-border)' }}
                           data-hotkey={String(i + 1)}
-                          onClick={() => postEay({ action: 'submitPick', pickedIndex: i })}
+                          onClick={() => {
+                            playSound('tap')
+                            void postEay({ action: 'submitPick', pickedIndex: i })
+                          }}
                         >
                           {opt.text}
                         </button>
@@ -284,7 +291,10 @@ export default function EayGame() {
                           type="button"
                           className="rounded border px-2 py-1 text-xs"
                           style={{ borderColor: 'var(--ink-border)' }}
-                          onClick={() => postEay({ action: 'submitLike', targetPlayerId: p.player_id })}
+                          onClick={() => {
+                            playSound('pop')
+                            void postEay({ action: 'submitLike', targetPlayerId: p.player_id })
+                          }}
                         >
                           👍 {p.name}
                         </button>
@@ -331,7 +341,10 @@ export default function EayGame() {
                         className="rounded border px-3 py-2 text-left"
                         style={{ borderColor: 'var(--ink-accent)' }}
                         data-hotkey={String(i + 1)}
-                        onClick={() => postEay({ action: 'submitFinalPick', choiceIndex: i })}
+                        onClick={() => {
+                          playSound('tap')
+                          void postEay({ action: 'submitFinalPick', choiceIndex: i })
+                        }}
                       >
                         {slot.text}
                       </button>
@@ -367,6 +380,7 @@ function IntakeQuestionForm({
       onSubmit={(e) => {
         e.preventDefault()
         if (!v.trim()) return
+        playSound('place')
         onSubmit(v.trim())
         setV('')
       }}
@@ -399,6 +413,7 @@ function LieInputEay({ onSubmit, onSuggest }: { onSubmit: (t: string) => void; o
         onSubmit={(e) => {
           e.preventDefault()
           if (!v.trim()) return
+          playSound('scratch')
           onSubmit(v.trim())
           setV('')
         }}
@@ -419,7 +434,15 @@ function LieInputEay({ onSubmit, onSuggest }: { onSubmit: (t: string) => void; o
           Submit
         </button>
       </form>
-      <button type="button" onClick={onSuggest} className="text-sm underline" style={{ color: 'var(--ink-accent)' }}>
+      <button
+        type="button"
+        onClick={() => {
+          playSound('pop')
+          onSuggest()
+        }}
+        className="text-sm underline"
+        style={{ color: 'var(--ink-accent)' }}
+      >
         Suggest for me
       </button>
     </div>
@@ -435,6 +458,7 @@ function FinalSubmitForm({ onSubmit }: { onSubmit: (t: string, l: string) => voi
       onSubmit={(e) => {
         e.preventDefault()
         if (!truth.trim() || !lie.trim()) return
+        playSound('scratch')
         onSubmit(truth.trim(), lie.trim())
       }}
     >

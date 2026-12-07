@@ -7,6 +7,7 @@ import { downloadBoard, getClueValue } from '@/lib/jeopardy'
 import type { JeopardyOp } from '@/lib/jeopardy-ops'
 import type { Collaborator, Lock, LockKey, SaveStatus } from '@/lib/jeopardy-collab'
 import { initialsFrom } from '@/lib/jeopardy-identity'
+import { playSound } from '@/lib/sound'
 
 interface JeopardyEditorProps {
   board: JeopardyBoard
@@ -176,6 +177,7 @@ export default function JeopardyEditor({
   const saveCell = useCallback(
     (colIndex: number, rowIndex: number, clue: JeopardyClue) => {
       sendOp({ kind: 'setClue', col: colIndex, row: rowIndex, question: clue.question, answer: clue.answer })
+      playSound('correct')
       closeCell()
     },
     [sendOp, closeCell],
@@ -258,7 +260,10 @@ export default function JeopardyEditor({
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex overflow-hidden rounded-lg border" style={{ borderColor: 'var(--ink-border)' }}>
             <button
-              onClick={() => sendOp({ kind: 'addRow' })}
+              onClick={() => {
+                sendOp({ kind: 'addRow' })
+                playSound('place')
+              }}
               className="px-3 py-2 hover:opacity-90"
               style={{ backgroundColor: 'var(--ink-paper)', color: 'var(--ink-text)' }}
               title="Add row"
@@ -270,7 +275,9 @@ export default function JeopardyEditor({
                 if (rowsCount <= 1) return
                 // The shared removal waits for the undo window, since it deletes clues for everyone.
                 undoable('Removing the bottom row for everyone', {
-                  commit: () => sendOp({ kind: 'removeRow' }),
+                  commit: () => {
+                    sendOp({ kind: 'removeRow' })
+                  },
                   undo: () => {},
                 })
               }}
@@ -287,7 +294,10 @@ export default function JeopardyEditor({
           </div>
           <div className="inline-flex overflow-hidden rounded-lg border" style={{ borderColor: 'var(--ink-border)' }}>
             <button
-              onClick={() => sendOp({ kind: 'addCol' })}
+              onClick={() => {
+                sendOp({ kind: 'addCol' })
+                playSound('place')
+              }}
               className="px-3 py-2 hover:opacity-90"
               style={{ backgroundColor: 'var(--ink-paper)', color: 'var(--ink-text)' }}
               title="Add category column"
@@ -298,7 +308,9 @@ export default function JeopardyEditor({
               onClick={() => {
                 if (board.categories.length <= 1) return
                 undoable('Removing the last category for everyone', {
-                  commit: () => sendOp({ kind: 'removeCol' }),
+                  commit: () => {
+                    sendOp({ kind: 'removeCol' })
+                  },
                   undo: () => {},
                 })
               }}
@@ -331,7 +343,10 @@ export default function JeopardyEditor({
           </button>
           {onPlay && (
             <button
-              onClick={onPlay}
+              onClick={() => {
+                playSound('whoosh')
+                onPlay()
+              }}
               className="rounded-lg px-4 py-2 text-white hover:opacity-90"
               style={{ backgroundColor: 'rgb(22 101 52)' }}
             >

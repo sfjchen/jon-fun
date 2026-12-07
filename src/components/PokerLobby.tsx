@@ -1,6 +1,7 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { playSound } from '@/lib/sound'
 import { HereDot, useRoomPresence } from '@/lib/presence'
 import { supabase } from '@/lib/supabase'
 
@@ -44,6 +45,14 @@ export default function PokerLobby({ pin, onStartGame, onBack }: PokerLobbyProps
   // Marks the players who have the room open right now, in the lobby or at the table.
   const me = typeof window !== 'undefined' ? sessionStorage.getItem('poker_playerId') : null
   const here = useRoomPresence(room && me ? `presence:poker:${pin}` : null, me ?? '')
+
+  // Plays a chip cue when another player sits down after the first load.
+  const seated = useRef<number | null>(null)
+  useEffect(() => {
+    if (loading) return
+    if (seated.current !== null && players.length > seated.current) playSound('chip')
+    seated.current = players.length
+  }, [loading, players.length])
 
   const loadRoomData = useCallback(() => {
     return fetch(`/api/poker/rooms/${pin}`)
@@ -132,6 +141,7 @@ export default function PokerLobby({ pin, onStartGame, onBack }: PokerLobbyProps
         throw new Error(data.error || 'Failed to start game')
       }
 
+      playSound('deal')
       onStartGame()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to start game')

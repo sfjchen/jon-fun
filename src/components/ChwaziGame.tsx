@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { playSound } from '@/lib/sound'
 
 type Status = 'idle' | 'primed' | 'selecting' | 'winner'
 
@@ -75,6 +76,7 @@ export default function ChwaziGame() {
       const winner = priority?.id ?? touchesList[0]?.id ?? null
       setWinnerId(winner)
       setStatusSafe('winner')
+      playSound('win')
     }, SELECT_DELAY_MS)
   }, [])
 
@@ -83,6 +85,7 @@ export default function ChwaziGame() {
     primeTimerRef.current = setTimeout(() => {
       if (touchesRef.current.size < 2) return
       setStatusSafe('selecting')
+      playSound('whoosh')
       startSelectionCountdown()
     }, PRIME_DELAY_MS)
   }, [startSelectionCountdown])
@@ -110,6 +113,7 @@ export default function ChwaziGame() {
     }
 
     if (statusRef.current === 'selecting') {
+      playSound('tick')
       startSelectionCountdown()
     }
   }, [startPrimeCountdown, startSelectionCountdown])
@@ -117,6 +121,11 @@ export default function ChwaziGame() {
   useEffect(() => {
     const container = containerRef.current
     if (!container) return
+
+    // Pops once per finger, rising with the fingers already down (pointerdown, since audio never starts on touchstart).
+    const handlePointerDown = (e: PointerEvent) => {
+      if (!touchTargetIsLink(e.target)) playSound('pop', { step: touchesRef.current.size })
+    }
 
     const handleTouchStart = (e: TouchEvent) => {
       if (touchTargetIsLink(e.target)) return
@@ -177,12 +186,14 @@ export default function ChwaziGame() {
       evaluateState()
     }
 
+    container.addEventListener('pointerdown', handlePointerDown)
     container.addEventListener('touchstart', handleTouchStart, { passive: false })
     container.addEventListener('touchmove', handleTouchMove, { passive: false })
     container.addEventListener('touchend', handleTouchEnd, { passive: false })
     container.addEventListener('touchcancel', handleTouchEnd, { passive: false })
 
     return () => {
+      container.removeEventListener('pointerdown', handlePointerDown)
       container.removeEventListener('touchstart', handleTouchStart)
       container.removeEventListener('touchmove', handleTouchMove)
       container.removeEventListener('touchend', handleTouchEnd)

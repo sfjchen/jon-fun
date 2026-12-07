@@ -3,6 +3,7 @@ import { useDeviceName } from '@/lib/use-device-name'
 import { getDevicePlayer, saveDevicePlayer } from '@/lib/syncIdentity'
 
 import { useState } from 'react'
+import { playSound } from '@/lib/sound'
 import { useRouter } from 'next/navigation'
 import PokerJoinForm from '@/components/PokerJoinForm'
 
@@ -47,6 +48,7 @@ export default function PokerPage() {
       sessionStorage.setItem('poker_playerName', hostName.trim())
       saveDevicePlayer({ name: hostName, group: getDevicePlayer()?.group ?? 'public' })
 
+      playSound('chip')
       router.push(`${base}/games/poker/lobby/${data.pin}`)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to create room')
@@ -105,6 +107,7 @@ export default function PokerPage() {
       sessionStorage.setItem('poker_playerId', data.playerId)
       sessionStorage.setItem('poker_playerName', playerName.trim())
 
+      playSound('chip')
       router.push(`${base}/games/poker/lobby/${joinPin}`)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to join room')

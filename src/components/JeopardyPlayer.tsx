@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { JeopardyBoard } from '@/lib/jeopardy'
 import { getClueValue } from '@/lib/jeopardy'
 import { MAX_TEAMS, type JeopardyPlayOp, type JeopardyPlayState } from '@/lib/jeopardy-play-ops'
+import { playSound } from '@/lib/sound'
 
 interface JeopardyPlayerProps {
   board: JeopardyBoard
@@ -42,14 +43,18 @@ export default function JeopardyPlayer({
   }, [teamCount])
 
   const closeTile = useCallback(() => {
-    setOpen((current) => {
-      if (current && revealed) {
-        dispatchPlayOp({ kind: 'markUsed', col: current.col, row: current.row, used: true, lastAnswered: true })
-      }
-      return null
-    })
+    if (!open) return
+    if (revealed) dispatchPlayOp({ kind: 'markUsed', col: open.col, row: open.row, used: true, lastAnswered: true })
+    playSound('place')
+    setOpen(null)
     setRevealed(false)
-  }, [revealed, dispatchPlayOp])
+  }, [open, revealed, dispatchPlayOp])
+
+  // Shows or hides the answer, playing the reveal cue when it appears.
+  const toggleReveal = useCallback(() => {
+    if (!revealed) playSound('reveal')
+    setRevealed(!revealed)
+  }, [revealed])
 
   // Clue overlay hotkeys. The arrows walk the board through its data-arrows group while no clue is open.
   useEffect(() => {
@@ -57,16 +62,17 @@ export default function JeopardyPlayer({
       if (open) {
         if (e.key === ' ') {
           e.preventDefault()
-          setRevealed((r) => !r)
+          toggleReveal()
         }
         if (e.key === 'Escape') closeTile()
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [open, closeTile])
+  }, [open, closeTile, toggleReveal])
 
   const openTile = useCallback((col: number, row: number) => {
+    playSound('flip')
     setOpen({ col, row })
     setRevealed(false)
   }, [])
@@ -87,12 +93,14 @@ export default function JeopardyPlayer({
 
   const resetTiles = useCallback(() => {
     dispatchPlayOp({ kind: 'resetTiles' })
+    playSound('erase')
     setOpen(null)
     setRevealed(false)
   }, [dispatchPlayOp])
 
   const resetTilesAndScores = useCallback(() => {
     dispatchPlayOp({ kind: 'resetTilesAndScores' })
+    playSound('erase')
     setOpen(null)
     setRevealed(false)
   }, [dispatchPlayOp])
@@ -308,7 +316,7 @@ export default function JeopardyPlayer({
           </div>
           <div className="absolute top-2 right-2">
             <button
-              onClick={() => setRevealed((r) => !r)}
+              onClick={toggleReveal}
               className="min-h-11 rounded-lg border px-4 py-2"
               style={{
                 backgroundColor: 'var(--ink-paper)',

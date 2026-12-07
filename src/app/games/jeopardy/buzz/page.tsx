@@ -3,6 +3,7 @@
 import { useCallback, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { isValidBuzzerPin } from '@/lib/jeopardy-buzzer'
+import { playSound } from '@/lib/sound'
 
 const surface = {
   backgroundColor: 'var(--ink-paper)',
@@ -18,9 +19,13 @@ export default function BuzzerLandingPage() {
 
   const join = useCallback(async () => {
     setError(null)
+    const fail = (msg: string) => {
+      setError(msg)
+      playSound('wrong')
+    }
     const candidate = pin.trim()
     if (!isValidBuzzerPin(candidate)) {
-      setError('Enter the 4-digit PIN shown on the host screen')
+      fail('Enter the 4-digit PIN shown on the host screen')
       return
     }
     setLoading(true)
@@ -28,16 +33,17 @@ export default function BuzzerLandingPage() {
       // Resolve to verify the PIN exists before pushing — better UX than dumping into a broken page.
       const res = await fetch(`/api/jeopardy/buzzer/sessions/${candidate}`, { cache: 'no-store' })
       if (res.status === 404) {
-        setError('No buzzer session for that PIN. Ask the host to enable Buzzer Mode.')
+        fail('No buzzer session for that PIN. Ask the host to enable Buzzer Mode.')
         return
       }
       if (!res.ok) {
-        setError('Could not reach server, try again.')
+        fail('Could not reach server, try again.')
         return
       }
+      playSound('chime')
       router.push(`/games/jeopardy/buzz/${candidate}`)
     } catch {
-      setError('Network error, try again.')
+      fail('Network error, try again.')
     } finally {
       setLoading(false)
     }

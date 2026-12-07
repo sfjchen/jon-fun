@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useEffectEvent, useState } from 'react'
+import { playSound } from '@/lib/sound'
 import { FiveCanDoodle } from '@/components/FiveCanDoodle'
 import {
   CAN_BRAND_NAMES,
@@ -99,6 +100,7 @@ export default function FiveCanGame() {
   const pick = useCallback(
     (i: number) => {
       if (g.won) return
+      playSound('tap')
       if (first === null) {
         setFirst(i)
         return
@@ -132,6 +134,7 @@ export default function FiveCanGame() {
           : applyShiftInsert(g.current, first, second)
     const fb = countCorrect(next, g.target)
     const moveNum = g.moves + 1
+    playSound(fb === 5 ? 'win' : fb > currentCorrect ? 'chime' : fb < currentCorrect ? 'scratch' : 'place')
     setG((prev) => ({
       ...prev,
       current: next,
@@ -144,6 +147,7 @@ export default function FiveCanGame() {
   }
 
   const newGame = useCallback(() => {
+    playSound('deal')
     setG(initialState())
     setFirst(null)
     setSecond(null)

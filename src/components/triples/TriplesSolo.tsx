@@ -11,6 +11,7 @@ import { brokenFeatures, findTriple, isOver, isTriple, newDeal, removeTriple, ty
 import { formatTime } from '@/lib/results'
 import { useHotkeys } from '@/lib/keyboard'
 import { postSoloRun } from '@/lib/solo-runs'
+import { playSound } from '@/lib/sound'
 
 const BEST_KEY = 'triples_best_seconds'
 const pill = 'rounded-full border px-4 py-2 text-sm font-semibold active:scale-95 disabled:opacity-40'
@@ -63,6 +64,11 @@ export default function TriplesSolo() {
     setMsg('')
     setBest(readBest())
   }, [])
+  /** Plays the deal cue, then starts a new game now. */
+  const again = () => {
+    playSound('deal')
+    restart(Date.now())
+  }
   useEffect(() => {
     if (hydrated && !deal) queueMicrotask(() => restart(Date.now()))
   }, [hydrated, deal, restart])
@@ -81,12 +87,13 @@ export default function TriplesSolo() {
   const hint = () => {
     const t = deal && findTriple(deal.board)
     if (!t) return
+    playSound('chime')
     setHints((h) => h + 1)
     setHinted(t.slice(0, Math.min(3, hinted.length + 1)))
   }
   // H hints, Backspace or Escape clears the picked cards, and Enter deals again once the deck is cleared.
   useHotkeys((k) => {
-    if (endedAt) return k === 'Enter' ? (restart(Date.now()), true) : false
+    if (endedAt) return k === 'Enter' ? (again(), true) : false
     if (k === 'h' || k === '?') return (hint(), true)
     if (k === 'Backspace' || k === 'Escape') return (setSelected([]), true)
   })
@@ -98,7 +105,7 @@ export default function TriplesSolo() {
   const pick = (card: number) => {
     if (endedAt || shake) return
     const next = selected.includes(card) ? selected.filter((c) => c !== card) : [...selected, card]
-    if (next.length < 3) return setSelected(next)
+    if (next.length < 3) return (playSound('tap'), setSelected(next))
     if (isTriple(next[0]!, next[1]!, next[2]!)) {
       const after = removeTriple(deal, next)
       setDeal(after)
@@ -106,6 +113,7 @@ export default function TriplesSolo() {
       setSelected([])
       setHinted([])
       setMsg('Set!')
+      playSound(isOver(after) ? 'win' : 'found', { step: claims.length + 1 })
       if (isOver(after)) {
         const end = Date.now()
         const took = Math.floor((end - startedAt) / 1000)
@@ -128,6 +136,7 @@ export default function TriplesSolo() {
       return
     }
     setSelected(next)
+    playSound('wrong')
     setShake(true)
     setMsg(`Not a set: check ${brokenFeatures(next).join(', ')}`)
     setTimeout(() => {
@@ -163,12 +172,7 @@ export default function TriplesSolo() {
             {claims.length} sets · {hints} hint{hints === 1 ? '' : 's'}
             {best ? ` · best ${formatTime(best)} (no hints)` : ''}
           </p>
-          <button
-            className={pill}
-            style={{ borderColor: 'currentColor' }}
-            data-keys="Enter"
-            onClick={() => restart(Date.now())}
-          >
+          <button className={pill} style={{ borderColor: 'currentColor' }} data-keys="Enter" onClick={again}>
             New game
           </button>
         </div>
@@ -183,7 +187,7 @@ export default function TriplesSolo() {
           >
             Hint
           </button>
-          <button className={pill} style={{ borderColor: 'currentColor' }} onClick={() => restart(Date.now())}>
+          <button className={pill} style={{ borderColor: 'currentColor' }} onClick={again}>
             New game
           </button>
         </div>

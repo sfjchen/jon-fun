@@ -5,6 +5,7 @@ import { useDeviceName } from '@/lib/use-device-name'
 import { getDevicePlayer, saveDevicePlayer } from '@/lib/syncIdentity'
 import { partyFetch, sessionKeys } from '@/lib/party/constants'
 import type { PartyGameKind } from '@/lib/party/types'
+import { playSound } from '@/lib/sound'
 
 type SessionPatch = { pin?: string; playerId?: string; hostId?: string | null; playerName?: string }
 
@@ -96,6 +97,7 @@ export function usePartyLobby(gameKind: PartyGameKind, onPayload: (data: unknown
       setPlayerId(data.playerId)
       setHostId(data.hostId)
       saveSession({ pin: data.pin, playerId: data.playerId, hostId: data.hostId, playerName: nameInput.trim() })
+      playSound('bell')
       await loadOnce(data.pin)
     } catch (e) {
       setError(fetchError(e, 'Create failed'))
@@ -121,6 +123,7 @@ export function usePartyLobby(gameKind: PartyGameKind, onPayload: (data: unknown
       if (!res.ok) throw new Error(data.error || 'Join failed')
       setPlayerId(data.playerId)
       saveSession({ pin: pinInput, playerId: data.playerId, playerName: nameInput.trim() })
+      playSound('chime')
       await loadOnce(pinInput)
     } catch (e) {
       setError(fetchError(e, 'Join failed'))

@@ -7,6 +7,8 @@ import { usePartyRoomData } from './usePartyRoomData'
 import { usePartyLobby } from './usePartyLobby'
 import { usePartyRoomActions } from './usePartyRoomActions'
 import PartyLobbyForm from './PartyLobbyForm'
+import { usePartySfx } from './usePartySfx'
+import { playSound } from '@/lib/sound'
 
 type Player = { player_id: string; name: string; score: number }
 type Room = { pin: string; host_id: string | null; phase: string; round_index: number; step_index: number }
@@ -115,6 +117,7 @@ export default function QuiplashGame() {
   const nameOf = (id: string) => players.find((p) => p.player_id === id)?.name ?? id.slice(0, 6)
 
   const sortedPlayers = useMemo(() => [...players].sort((a, b) => (b.score ?? 0) - (a.score ?? 0)), [players])
+  usePartySfx(room?.phase, players.length, sortedPlayers[0]?.player_id === playerId, null)
 
   const cardStyle = {
     backgroundColor: 'var(--ink-paper)',
@@ -270,7 +273,10 @@ export default function QuiplashGame() {
                           className="w-full rounded border px-4 py-2 text-left"
                           style={{ borderColor: 'var(--ink-accent)' }}
                           data-hotkey={String(idx + 1)}
-                          onClick={() => postQuiplash({ action: 'submitVote', choice: idx })}
+                          onClick={() => {
+                            playSound('tap')
+                            void postQuiplash({ action: 'submitVote', choice: idx })
+                          }}
                         >
                           <span className="block text-xs" style={{ color: 'var(--ink-muted)' }}>
                             {nameOf(pid)}
@@ -317,7 +323,10 @@ export default function QuiplashGame() {
                         type="button"
                         className="rounded border px-2 py-1 text-xs"
                         style={{ borderColor: 'var(--ink-border)' }}
-                        onClick={() => postQuiplash({ action: 'submitFinalVote', slot, targetPlayerId: a.player_id })}
+                        onClick={() => {
+                          playSound('tap')
+                          void postQuiplash({ action: 'submitFinalVote', slot, targetPlayerId: a.player_id })
+                        }}
                       >
                         {nameOf(a.player_id)}
                       </button>
@@ -345,6 +354,7 @@ function AnswerForm({ onSubmit }: { onSubmit: (body: string) => void }) {
       onSubmit={(e) => {
         e.preventDefault()
         if (!v.trim()) return
+        playSound('place')
         onSubmit(v.trim())
         setV('')
       }}

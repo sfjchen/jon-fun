@@ -2,6 +2,7 @@
 
 import { useCallback } from 'react'
 import { partyFetch } from '@/lib/party/constants'
+import { playSound } from '@/lib/sound'
 
 type RoomAction = 'start' | 'play-again'
 
@@ -22,6 +23,7 @@ export function usePartyRoomActions(
       })
       const data = await res.json()
       if (!res.ok) setError(data.error || failLabel)
+      else playSound('whoosh')
       await loadOnce(pin)
     },
     [pin, playerId, loadOnce, setError],

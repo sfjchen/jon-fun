@@ -7,6 +7,8 @@ import { usePartyRoomData } from './usePartyRoomData'
 import { usePartyLobby } from './usePartyLobby'
 import { usePartyRoomActions } from './usePartyRoomActions'
 import PartyLobbyForm from './PartyLobbyForm'
+import { usePartySfx } from './usePartySfx'
+import { playSound } from '@/lib/sound'
 
 type Player = { player_id: string; name: string; score: number }
 type Room = { pin: string; host_id: string | null; phase: string; round_index: number }
@@ -98,6 +100,8 @@ export default function FibbageGame() {
 
   const myLie = currentRound ? lies.find((l) => l.round_id === currentRound.id && l.player_id === playerId) : null
   const myPick = currentRound ? picks.find((p) => p.round_id === currentRound.id && p.player_id === playerId) : null
+  const truth = myPick ? (currentRound?.option_order?.[myPick.picked_index]?.truth ?? null) : null
+  usePartySfx(room?.phase, players.length, sortedPlayers[0]?.player_id === playerId, truth)
 
   return (
     <div className={`mx-auto w-full max-w-6xl px-4 ${notebookLayout ? 'py-4 lg:py-6' : 'py-10'}`}>
@@ -216,7 +220,10 @@ export default function FibbageGame() {
                       className="w-full rounded border px-3 py-2 text-left disabled:opacity-60"
                       style={{ borderColor: 'var(--ink-border)' }}
                       data-hotkey={String(i + 1)}
-                      onClick={() => postFib({ action: 'submitPick', pickedIndex: i })}
+                      onClick={() => {
+                        playSound('tap')
+                        void postFib({ action: 'submitPick', pickedIndex: i })
+                      }}
                     >
                       {opt.text}
                     </button>
@@ -232,7 +239,10 @@ export default function FibbageGame() {
                       type="button"
                       className="rounded border px-2 py-1 text-xs"
                       style={{ borderColor: 'var(--ink-border)' }}
-                      onClick={() => postFib({ action: 'submitLike', targetPlayerId: p.player_id })}
+                      onClick={() => {
+                        playSound('pop')
+                        void postFib({ action: 'submitLike', targetPlayerId: p.player_id })
+                      }}
                     >
                       👍 {p.name}
                     </button>
@@ -263,6 +273,7 @@ function LieInput({ onSubmit, onSuggest }: { onSubmit: (t: string) => void; onSu
         onSubmit={(e) => {
           e.preventDefault()
           if (!v.trim()) return
+          playSound('scratch')
           onSubmit(v.trim())
           setV('')
         }}
@@ -283,7 +294,15 @@ function LieInput({ onSubmit, onSuggest }: { onSubmit: (t: string) => void; onSu
           Submit
         </button>
       </form>
-      <button type="button" onClick={onSuggest} className="text-sm underline" style={{ color: 'var(--ink-accent)' }}>
+      <button
+        type="button"
+        onClick={() => {
+          playSound('pop')
+          onSuggest()
+        }}
+        className="text-sm underline"
+        style={{ color: 'var(--ink-accent)' }}
+      >
         Lie for me
       </button>
     </div>

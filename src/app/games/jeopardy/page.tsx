@@ -8,6 +8,7 @@ import { readBoardFromFile } from '@/lib/jeopardy'
 import { getRecents, removeRecent, syncRecents, type RecentBoard } from '@/lib/jeopardy-identity'
 import { useJeopardyLibrary } from '@/lib/jeopardy-library-client'
 import { SAMPLE_BOARD } from '@/lib/jeopardy-sample'
+import { playSound } from '@/lib/sound'
 
 // Magic string that, when typed into the join field, unlocks the saved library.
 // Mirrors `DEFAULT_LIBRARY_PASSCODE` server-side; both must match (or both be overridden via env).
@@ -51,6 +52,7 @@ export default function JeopardyPage() {
 
   const showError = useCallback((msg: string, ttl = 3000) => {
     setError(msg)
+    playSound('wrong')
     setTimeout(() => setError(null), ttl)
   }, [])
 
@@ -67,6 +69,7 @@ export default function JeopardyPage() {
       try {
         const kept = reuseKey ? localStorage.getItem(reuseKey) : null
         if (kept && (await fetch(`/api/jeopardy/boards/${encodeURIComponent(kept)}`, { cache: 'no-store' })).ok) {
+          playSound('flip')
           router.push(`/games/jeopardy/${mode}/${kept}`)
           return
         }
@@ -78,6 +81,7 @@ export default function JeopardyPage() {
         if (!res.ok) throw new Error('fail')
         const data = await res.json()
         if (reuseKey) localStorage.setItem(reuseKey, data.slug)
+        playSound('flip')
         router.push(`/games/jeopardy/${mode}/${data.slug}`)
       } catch {
         showError('Could not create board. Check your connection and try again.', 3500)
@@ -101,6 +105,7 @@ export default function JeopardyPage() {
       return
     }
     const m = code.match(/\/(?:edit|play)\/([a-z0-9-]+)/)
+    playSound('tap')
     router.push(`/games/jeopardy/edit/${m?.[1] || code}`)
   }, [joinCode, library, router, showError])
 

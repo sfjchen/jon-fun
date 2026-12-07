@@ -10,6 +10,7 @@ import {
   type BuzzerStatus,
 } from '@/lib/jeopardy-buzzer'
 import { getOrCreateIdentity, setEditorName, type EditorIdentity } from '@/lib/jeopardy-identity'
+import { playSound } from '@/lib/sound'
 
 interface BuzzerPlayerProps {
   pin: string
@@ -212,6 +213,19 @@ export default function BuzzerPlayer({ pin, initialSession, initialQueue, boardT
   const myRank = myBuzz?.rank ?? null
   const annotated = useMemo(() => annotateQueue(queue), [queue])
 
+  // Plays the arm cue when the host arms a new round, the correct cue when my buzz lands first, and wrong on a reject.
+  const armedRoundRef = useRef(initialSession.status === 'armed' ? initialSession.currentRoundId : null)
+  useEffect(() => {
+    if (session.status !== 'armed') armedRoundRef.current = null
+    else if (armedRoundRef.current !== session.currentRoundId) {
+      armedRoundRef.current = session.currentRoundId
+      playSound('arm')
+    }
+  }, [session.status, session.currentRoundId])
+  useEffect(() => {
+    if (rejectReason) playSound('wrong')
+  }, [rejectReason])
+
   const handleBuzz = useCallback(async () => {
     if (!identity) return
     if (session.status !== 'armed') return
@@ -220,6 +234,7 @@ export default function BuzzerPlayer({ pin, initialSession, initialQueue, boardT
     const clientPressAt = Date.now()
     setPendingBuzz(true)
     setRejectReason(null)
+    playSound('pop') // after the timestamp, never awaited
     if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
       try {
         navigator.vibrate(60)

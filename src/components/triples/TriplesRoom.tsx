@@ -14,6 +14,7 @@ import { cardLabel } from '@/components/triples/TriplesCard'
 import { supabase } from '@/lib/supabase'
 import { getDevicePlayer, saveDevicePlayer } from '@/lib/syncIdentity'
 import { useDeviceName } from '@/lib/use-device-name'
+import { playSound } from '@/lib/sound'
 import { brokenFeatures, validateRoomPin, type TriplesRoom } from '@/lib/triples'
 
 const SESSION_KEY = 'triples_session'
@@ -193,6 +194,19 @@ export default function TriplesRoomPlay({ initialPin }: { initialPin: string }) 
 
   // Marks the players who have the room open right now. A card a rival is picking stays hidden, as in a real race.
   const here = useRoomPresence(room && session ? `presence:triples:${session.pin}` : null, session?.playerId ?? '')
+  // Plays deal when a round starts and win or lose when it ends, skipping the first room state seen.
+  const lastStatus = useRef<string>(undefined)
+  useEffect(() => {
+    const s = room?.status,
+      prev = lastStatus.current
+    lastStatus.current = s
+    if (!room || !prev || prev === s) return
+    if (s === 'active') return playSound('deal')
+    if (s !== 'finished') return
+    const top = [...room.players].sort((a, b) => b.score - a.score || a.misses - b.misses)[0]
+    const mine = room.players.find((p) => p.id === session?.playerId)
+    playSound(mine && top && mine.score === top.score && mine.misses === top.misses ? 'win' : 'lose')
+  }, [room, session?.playerId])
   if (!ready) return null
 
   if (!session || !room) {
@@ -261,11 +275,14 @@ export default function TriplesRoomPlay({ initialPin }: { initialPin: string }) 
     if (room.status !== 'active' || busy) return
     const next = selected.includes(card) ? selected.filter((c) => c !== card) : [...selected, card]
     setSelected(next)
-    if (next.length < 3) return
+    if (next.length < 3) return playSound('tap')
     setBusy(true)
     const data = await act({ action: 'claim', cards: next })
     setBusy(false)
+    const mine = data?.room?.players.find((p) => p.id === session.playerId)
+    if (data?.room?.lastClaim?.ok) playSound('found', { step: mine?.score ?? 0 })
     if (data?.room?.lastClaim?.ok === false) {
+      playSound('wrong')
       setShake(true)
       setTimeout(() => {
         setShake(false)

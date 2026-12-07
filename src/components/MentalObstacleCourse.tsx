@@ -1,6 +1,7 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
+import { playSound } from '@/lib/sound'
 import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from 'react'
 import { HomeLink } from '@/components/HomeLink'
 import {
@@ -127,6 +128,7 @@ function ReactionPhase({ onDone, quickE2e }: { onDone: (score: number) => void; 
     clearGoTimer()
     goTimerRef.current = window.setTimeout(() => {
       goTimerRef.current = null
+      playSound('bell')
       setPhase('go')
       goAt.current = performance.now()
     }, mocScheduleReactionDelayMs(quickE2e))
@@ -148,6 +150,7 @@ function ReactionPhase({ onDone, quickE2e }: { onDone: (score: number) => void; 
   const tap = () => {
     if (phase === 'wait') {
       clearGoTimer()
+      playSound('wrong')
       setPhase('tooSoon')
       clearPenaltyTimer()
       penaltyTimerRef.current = window.setTimeout(() => {
@@ -159,6 +162,7 @@ function ReactionPhase({ onDone, quickE2e }: { onDone: (score: number) => void; 
     if (phase === 'tooSoon') return
     if (phase === 'go') {
       const rt = performance.now() - goAt.current
+      playSound('pop')
       rts.current.push(rt)
       trial.current += 1
       if (trial.current >= 8) {
@@ -225,6 +229,7 @@ function ArithmeticPhase({ onDone, quickE2e }: { onDone: (score: number) => void
     if (done) return
     const n = parseInt(input.trim().replace(/\u2212/g, '-'), 10)
     if (Number.isNaN(n)) return
+    playSound(n === prob.answer ? 'correct' : 'wrong')
     if (n === prob.answer) setCorrect((c) => c + 1)
     else setWrong((w) => w + 1)
     setInput('')
@@ -301,6 +306,7 @@ function LogicPhase({ onDone, quickE2e }: { onDone: (score: number) => void; qui
     if (total >= 6) return
     const elapsed = at - roundStart
     times.current.push(elapsed)
+    playSound(n === prob.answer ? 'correct' : 'wrong')
     const nextCorrect = correct + (n === prob.answer ? 1 : 0)
     const nextTotal = total + 1
     setCorrect(nextCorrect)
@@ -361,6 +367,7 @@ function MemoryPhase({ onDone, quickE2e }: { onDone: (score: number) => void; qu
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
     if (phase !== 'input') return
+    playSound(value === digits ? 'correct' : 'lose')
     if (value === digits) {
       maxAchieved.current = Math.max(maxAchieved.current, len)
       if (len >= 10) {
@@ -463,6 +470,7 @@ function WordsPhase({
   if (touchMode) {
     const tapLetter = (ch: string) => {
       if (done) return
+      playSound(ch === target[picked.length] ? 'tap' : 'wrong')
       setPicked((p) => {
         const nextIdx = p.length
         if (ch !== target[nextIdx]) {
@@ -531,7 +539,10 @@ function WordsPhase({
       <input
         type="text"
         value={typed}
-        onChange={(e) => setTyped(e.target.value)}
+        onChange={(e) => {
+          playSound('type')
+          setTyped(e.target.value)
+        }}
         className="w-full rounded-lg border px-3 py-2 font-mono"
         style={{ borderColor: 'var(--ink-border)', backgroundColor: 'var(--ink-paper)', color: 'var(--ink-text)' }}
         autoFocus
@@ -595,6 +606,7 @@ function TriviaPhase({
 
   const pick = (i: number) => {
     if (done) return
+    playSound(i === q.correct ? 'correct' : 'wrong')
     const nextCorrect = correct + (i === q.correct ? 1 : 0)
     correctRef.current = nextCorrect
     setCorrect(nextCorrect)
@@ -702,6 +714,7 @@ export default function MentalObstacleCourse() {
   const onRoundComplete = useCallback(
     (domain: MentalDomain, score: number) => {
       accRef.current = { ...accRef.current, [domain]: score }
+      playSound(domain === DOMAIN_ORDER[DOMAIN_ORDER.length - 1] ? 'win' : 'chime')
       const idx = DOMAIN_ORDER.indexOf(domain)
       const isLast = idx === DOMAIN_ORDER.length - 1
       if (isLast) {

@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase'
 import type { Player, BettingAction, Card } from '@/lib/poker'
 import PokerPlayer from './PokerPlayer'
 import PokerChips from './PokerChips'
+import { playSound, type Cue } from '@/lib/sound'
 
 interface GameStateData {
   room_pin: string
@@ -217,7 +218,7 @@ export default function PokerTable({ pin, onBack }: PokerTableProps) {
     return () => clearInterval(intervalId)
   }, [gameState?.action_on, room?.timer_per_turn])
 
-  const handleAction = async (action: BettingAction, amount?: number) => {
+  const handleAction = async (action: BettingAction, amount?: number, auto = false) => {
     if (!currentPlayerId || !gameState) return
 
     const currentPlayer = players.find((p) => p.id === currentPlayerId)
@@ -259,6 +260,11 @@ export default function PokerTable({ pin, onBack }: PokerTableProps) {
         throw new Error(data.error || 'Action failed')
       }
 
+      if (!auto) {
+        const cues: Partial<Record<BettingAction, Cue>> = { fold: 'flip', check: 'tap', 'all-in': 'allin' }
+        playSound(cues[action] ?? 'chip')
+        if (action === 'raise') setTimeout(() => playSound('chip'), 90)
+      }
       setBetAmount(0)
       setError('')
     } catch (err) {
@@ -281,9 +287,57 @@ export default function PokerTable({ pin, onBack }: PokerTableProps) {
     timerExpiredRef.current = gameState.action_on
 
     const callAmt = Math.max(0, gameState.current_bet - currentPlayer.currentBet)
-    void handleAction(callAmt === 0 ? 'check' : 'fold')
+    playSound('wrong')
+    void handleAction(callAmt === 0 ? 'check' : 'fold', 0, true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timeRemaining, gameState?.action_on, currentPlayerId, players])
+
+  // Plays cues for state changes: new hand, board cards, my turn, hand over and opponents' actions
+  const prevRef = useRef<{
+    hand: number
+    cards: number
+    mine: boolean
+    over: boolean
+    ps: Record<string, Player>
+  } | null>(null)
+  useEffect(() => {
+    if (!gameState) return
+    const me = players.find((p) => p.id === currentPlayerId)
+    const cur = {
+      hand: gameState.hand_number,
+      cards: gameState.community_cards.length,
+      mine: !!me && gameState.action_on === me.position,
+      over: gameState.action_on === -1,
+      ps: Object.fromEntries(players.map((p) => [p.id, p])),
+    }
+    const old = prevRef.current
+    prevRef.current = cur
+    if (!old) return
+    const newHand = cur.hand !== old.hand
+    if (newHand) playSound('deal')
+    else if (cur.cards > old.cards) {
+      const n = old.cards === 0 && cur.cards === 3 ? 3 : 1
+      for (let i = 0; i < n; i++) setTimeout(() => playSound('deal'), i * 60)
+    }
+    if (cur.mine && !old.mine) playSound('chime')
+    if (cur.over && !old.over) playSound('bell')
+    if (newHand) return
+    players.forEach((p) => {
+      const o = old.ps[p.id]
+      if (!o || p.id === currentPlayerId) return
+      if (p.hasFolded && !o.hasFolded) playSound('flip', { gain: 0.5 })
+      else if (p.isAllIn && !o.isAllIn) playSound('allin', { gain: 0.5 })
+      else if (p.currentBet > o.currentBet) playSound('chip', { gain: 0.5 })
+      else if (p.hasActed && !o.hasActed) playSound('tap', { gain: 0.5 })
+    })
+  }, [gameState, players, currentPlayerId])
+
+  // Ticks once per second while the acting seat has 5 seconds or less left
+  const actingRem = gameState && gameState.action_on >= 0 ? timeRemaining[gameState.action_on] : undefined
+  const tickGain = players.find((p) => p.id === currentPlayerId)?.position === gameState?.action_on ? 1 : 0.5
+  useEffect(() => {
+    if (actingRem !== undefined && actingRem > 0 && actingRem <= 5) playSound('tick', { gain: tickGain })
+  }, [actingRem, tickGain])
 
   const handleNextHand = async () => {
     if (!hostId || !nextHandWinner) return
@@ -301,6 +355,7 @@ export default function PokerTable({ pin, onBack }: PokerTableProps) {
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Failed to start next hand')
+      playSound(nextHandWinner === currentPlayerId ? 'win' : 'chime')
       setNextHandWinner('')
       timerExpiredRef.current = null
     } catch (err) {

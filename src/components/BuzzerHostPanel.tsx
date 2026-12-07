@@ -5,6 +5,7 @@ import QRCode from 'qrcode'
 import { supabase } from '@/lib/supabase'
 import { annotateQueue, type Buzz, type BuzzerSession, type BuzzerStatus } from '@/lib/jeopardy-buzzer'
 import type { JeopardyPlayOp, JeopardyPlayState } from '@/lib/jeopardy-play-ops'
+import { playSound } from '@/lib/sound'
 
 interface BuzzerHostPanelProps {
   slug: string
@@ -60,32 +61,6 @@ const STATUS_COLOR: Record<BuzzerStatus, string> = {
   locked: '#dc2626',
 }
 
-// Short, satisfying "ding" — Web Audio synth so we don't ship an audio file.
-function playBuzzDing() {
-  if (typeof window === 'undefined') return
-  type WindowWithAudio = Window & { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }
-  const w = window as WindowWithAudio
-  const Ctor = w.AudioContext || w.webkitAudioContext
-  if (!Ctor) return
-  try {
-    const ctx = new Ctor()
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    osc.type = 'sine'
-    osc.frequency.setValueAtTime(880, ctx.currentTime)
-    osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.18)
-    gain.gain.setValueAtTime(0.001, ctx.currentTime)
-    gain.gain.exponentialRampToValueAtTime(0.35, ctx.currentTime + 0.02)
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22)
-    osc.connect(gain).connect(ctx.destination)
-    osc.start()
-    osc.stop(ctx.currentTime + 0.25)
-    setTimeout(() => ctx.close().catch(() => {}), 400)
-  } catch {
-    /* audio blocked — silent fail */
-  }
-}
-
 export default function BuzzerHostPanel({
   slug,
   playState,
@@ -101,6 +76,7 @@ export default function BuzzerHostPanel({
   const sessionVersionRef = useRef(0)
   const queueRoundRef = useRef<string | null>(null)
   const seenBuzzIdsRef = useRef<Set<string>>(new Set())
+  const dingedRoundRef = useRef<string | null>(null) // round whose first buzz already rang the bell
 
   // ----- Create / fetch session for this board -----
   useEffect(() => {
@@ -126,6 +102,7 @@ export default function BuzzerHostPanel({
             if (!cancelled) {
               setQueue(d.queue)
               d.queue.forEach((b) => seenBuzzIdsRef.current.add(b.id))
+              if (d.queue.length) dingedRoundRef.current = data.session.currentRoundId
             }
           }
         }
@@ -212,9 +189,10 @@ export default function BuzzerHostPanel({
             next.sort((a, b) => Date.parse(a.effectiveServerPressAt) - Date.parse(b.effectiveServerPressAt))
             return next
           })
-          if (isFirstSeen && queue.length === 0) {
-            // First buzz of the round → audio cue.
-            playBuzzDing()
+          if (isFirstSeen && dingedRoundRef.current !== row.round_id) {
+            // First buzz of the round → bell.
+            dingedRoundRef.current = row.round_id
+            playSound('bell')
           }
         },
       )
@@ -231,6 +209,8 @@ export default function BuzzerHostPanel({
   const doPatch = useCallback(
     async (kind: 'arm' | 'clear' | 'lock' | 'unlock') => {
       if (!session) return
+      if (kind === 'arm') playSound('arm')
+      else playSound(kind === 'clear' ? 'erase' : 'tap')
       setPendingOp(true)
       try {
         const res = await fetch(`/api/jeopardy/buzzer/sessions/${session.pin}`, {

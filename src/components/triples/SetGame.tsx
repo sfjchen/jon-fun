@@ -11,6 +11,7 @@ import { playableDay } from '@/lib/daily'
 import { usePlayDay } from '@/lib/play-day'
 import { formatTime, PLAYING_KEY } from '@/lib/results'
 import { useHotkeys } from '@/lib/keyboard'
+import { playSound } from '@/lib/sound'
 type Run = { found: number[][]; assisted: boolean; elapsedMs: number; activeSince: number | null; started: boolean }
 const fresh = (): Run => ({ found: [], assisted: false, elapsedMs: 0, activeSince: null, started: false })
 const elapsed = (r: Run, now: number) => r.elapsedMs + (r.activeSince === null ? 0 : Math.max(0, now - r.activeSince))
@@ -78,6 +79,7 @@ function DailyPlay({ day }: { day: string }) {
     }
   }, [commit, persist])
   function resume() {
+    playSound('deal')
     setClock(Date.now())
     commit({ ...current.current, activeSince: Date.now(), started: true })
   }
@@ -87,19 +89,22 @@ function DailyPlay({ day }: { day: string }) {
     setSelected(cards)
     setHinted([])
     setMessage('')
-    if (cards.length !== 3) return
+    if (cards.length !== 3) return playSound('tap')
     setSelected([])
     if (!isTriple(cards[0]!, cards[1]!, cards[2]!)) {
+      playSound('wrong')
       setMessage(`Not a set — check ${brokenFeatures(cards).join(' and ')}.`)
       return
     }
     if (run.found.some((c) => setKey(c) === setKey(cards))) {
+      playSound('nudge')
       setMessage('You already found that set.')
       return
     }
     const found = [...run.found, cards],
       r = current.current
     commit({ ...r, found, ...(found.length === 6 ? { elapsedMs: elapsed(r, Date.now()), activeSince: null } : {}) })
+    playSound(found.length === 6 ? 'win' : 'found', { step: found.length })
     setMessage(found.length === 6 ? 'All six sets found!' : 'Set found!')
     if (found.length === 6) {
       try {
@@ -115,6 +120,7 @@ function DailyPlay({ day }: { day: string }) {
     const next = allSets(board).find((c) => !run.found.some((f) => setKey(f) === setKey(c)))
     if (next) {
       commit({ ...current.current, assisted: true })
+      playSound('chime')
       setHinted(next)
       setMessage('Hint shown.')
     }
