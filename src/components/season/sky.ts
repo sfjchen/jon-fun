@@ -85,6 +85,9 @@ export class SeasonSky {
   private h = 0
   private pile: number[] = []
   private caps: number[] = []
+  private capCanvas = document.createElement('canvas')
+  private capCtx = this.capCanvas.getContext('2d')
+  private capBox = ''
   private flakes: Flake[] = []
   private wiped = 0
   private font = ''
@@ -107,6 +110,9 @@ export class SeasonSky {
     this.mode = mode
     this.font = getComputedStyle(document.querySelector('main') ?? document.body).fontFamily
     this.coarse = window.matchMedia('(pointer: coarse)').matches
+    this.capCanvas.setAttribute('aria-hidden', 'true')
+    Object.assign(this.capCanvas.style, { position: 'absolute', pointerEvents: 'none', zIndex: '44', display: 'none' })
+    document.body.append(this.capCanvas)
     this.resize()
     this.restorePile()
     const listen = <K extends keyof WindowEventMap>(type: K, fn: (e: WindowEventMap[K]) => void) => {
@@ -151,6 +157,7 @@ export class SeasonSky {
     cancelAnimationFrame(this.raf)
     window.clearTimeout(this.saveTimer)
     this.savePile()
+    this.capCanvas.remove()
     for (const f of this.off) f()
   }
 
@@ -287,36 +294,60 @@ export class SeasonSky {
 
   /**
    * Draws a bumpy snow cap along the top edge of every tile, thinner on narrow phone tiles, slowly regrowing the ones
-   * that were knocked off.
+   * that were knocked off. Caps go on their own canvas laid over the tile grid in page space, so they scroll with the
+   * tiles natively instead of trailing them like a fixed canvas redrawn after each scroll.
    */
   private drawCaps(dt: number) {
-    if (this.mode.fall !== 'snow' || !this.mode.pileTarget) return
-    const { ctx } = this
+    const ctx = this.capCtx
+    const els = Array.from(document.querySelectorAll(TILES))
+    const on = this.mode.fall === 'snow' && !!this.mode.pileTarget && els.length > 0
+    this.capCanvas.style.display = on ? '' : 'none'
+    if (!on || !ctx) return
     const max = this.capMax()
+    const rects = els.map((el) => el.getBoundingClientRect())
+    const pad = Math.ceil(max * 1.5) + 4
+    const { scrollX: sx, scrollY: sy } = window
+    const left = Math.max(0, Math.floor(Math.min(...rects.map((b) => b.left)) + sx) - 4)
+    const top = Math.floor(Math.min(...rects.map((b) => b.top)) + sy) - pad
+    const right = Math.min(
+      document.documentElement.clientWidth + sx,
+      Math.ceil(Math.max(...rects.map((b) => b.right)) + sx) + 4,
+    )
+    const bw = right - left
+    const bh = Math.ceil(Math.max(...rects.map((b) => b.top)) + sy) + 2 * pad - top
+    const dpr = Math.min(2, window.devicePixelRatio || 1)
+    const box = `${left},${top},${bw},${bh},${dpr}`
+    if (box !== this.capBox) {
+      this.capBox = box
+      Object.assign(this.capCanvas.style, { left: `${left}px`, top: `${top}px`, width: `${bw}px`, height: `${bh}px` })
+      this.capCanvas.width = Math.round(bw * dpr)
+      this.capCanvas.height = Math.round(bh * dpr)
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.clearRect(0, 0, bw, bh)
     ctx.lineWidth = 1.6
     ctx.strokeStyle = INK
     ctx.fillStyle = '#ffffff'
-    document.querySelectorAll(TILES).forEach((el, i) => {
+    rects.forEach((r, i) => {
       const c = Math.min(max, (this.caps[i] ?? max) + (max / CAP_REFILL_S) * dt)
       this.caps[i] = c
       if (c < 1.5) return
-      const b = el.getBoundingClientRect()
-      if (b.bottom < 0 || b.top > this.h) return
-      const hc = c * Math.min(1, Math.max(0.5, b.width / 380))
-      const x0 = b.left + 3
-      const x1 = b.right - 3
+      const hc = c * Math.min(1, Math.max(0.5, r.width / 380))
+      const x0 = r.left + sx - left + 3
+      const x1 = r.right + sx - left - 3
+      const y = r.top + sy - top
       const bumps = Math.max(4, Math.round((x1 - x0) / 34))
       const step = (x1 - x0) / bumps
       ctx.beginPath()
-      ctx.moveTo(x0 - 2, b.top + 5)
+      ctx.moveTo(x0 - 2, y + 5)
       for (let k = 0; k < bumps; k++) {
         const hk = hc * (0.75 + 0.25 * Math.sin(i * 1.7 + k * 2.3))
-        ctx.quadraticCurveTo(x0 + step * (k + 0.5), b.top - hk * 1.4, x0 + step * (k + 1), b.top - hk * 0.35)
+        ctx.quadraticCurveTo(x0 + step * (k + 0.5), y - hk * 1.4, x0 + step * (k + 1), y - hk * 0.35)
       }
-      ctx.lineTo(x1 + 2, b.top + 5)
-      ctx.quadraticCurveTo(x1 - 6, b.top + 9, x1 - 12, b.top + 4)
-      ctx.lineTo(x0 + 12, b.top + 4)
-      ctx.quadraticCurveTo(x0 + 6, b.top + 10, x0 - 2, b.top + 5)
+      ctx.lineTo(x1 + 2, y + 5)
+      ctx.quadraticCurveTo(x1 - 6, y + 9, x1 - 12, y + 4)
+      ctx.lineTo(x0 + 12, y + 4)
+      ctx.quadraticCurveTo(x0 + 6, y + 10, x0 - 2, y + 5)
       ctx.closePath()
       ctx.fill()
       ctx.stroke()

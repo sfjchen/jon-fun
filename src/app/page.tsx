@@ -96,7 +96,7 @@ export default function Home() {
         ))}
       </ul>
 
-      <footer className="mt-16 text-center text-sm" style={{ color: 'var(--ink-muted)' }}>
+      <footer className="relative z-[47] mt-16 text-center text-sm" style={{ color: 'var(--ink-muted)' }}>
         Made by Jonathan Chen ·{' '}
         <Link href="/about" className="underline-offset-2 hover:underline" style={{ color: 'var(--ink-accent)' }}>
           About
