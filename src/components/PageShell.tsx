@@ -38,13 +38,6 @@ function isChwaziPath(pathname: string): boolean {
 export function PageShell({ children }: PageShellProps) {
   useEffect(() => {
     void ensureSyncIdentity()
-    // iOS Safari zooms the page into any focused field set under 16px (the name box, the date picker, guess boxes) and
-    // stays zoomed. A maximum scale stops that, and iOS still lets players pinch-zoom. Android keeps the plain viewport.
-    const ios =
-      /iP(hone|ad|od)/.test(navigator.userAgent) ||
-      (navigator.userAgent.includes('Mac') && navigator.maxTouchPoints > 1)
-    const meta = document.querySelector<HTMLMetaElement>('meta[name=viewport]')
-    if (ios && meta && !meta.content.includes('maximum-scale')) meta.content += ', maximum-scale=1'
     return startStateSync()
   }, [])
   const pathname = usePathname()
@@ -150,6 +143,27 @@ export function PageShell({ children }: PageShellProps) {
     else root.classList.remove('notebook-theme-root')
     return () => root.classList.remove('notebook-theme-root')
   }, [notebookTypographyRoot])
+
+  /**
+   * Stops iPhone and iPad Safari from zooming the page in when a field under 16px gets focus (a crossword square, the
+   * date picker, the name box) and staying zoomed, which pushes clue bars and banners off screen. iOS still allows
+   * pinch zoom with this cap, and Android, which never zooms on focus, keeps the plain viewport. Watches the head,
+   * since client navigation puts the original viewport tag back.
+   */
+  useEffect(() => {
+    const ios =
+      /iP(hone|ad|od)/.test(navigator.userAgent) ||
+        (navigator.userAgent.includes('Mac') && navigator.maxTouchPoints > 1)
+    if (!ios) return
+    const cap = () => {
+      const meta = document.querySelector<HTMLMetaElement>('meta[name=viewport]')
+      if (meta && !meta.content.includes('maximum-scale')) meta.content += ', maximum-scale=1'
+    }
+    cap()
+    const watch = new MutationObserver(cap)
+    watch.observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ['content'] })
+    return () => watch.disconnect()
+  }, [])
 
   useEffect(() => {
     if (!fullBleed) return
