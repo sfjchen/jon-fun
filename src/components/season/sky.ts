@@ -92,6 +92,7 @@ export class SeasonSky {
   private capBox = ''
   private flakes: Flake[] = []
   private wiped = 0
+  private scratchAt = 0
   private font = ''
   private coarse = false
   private puffs: Puff[] = []
@@ -246,7 +247,11 @@ export class SeasonSky {
       moved += cut
     }
     if (!moved) return
-    playSound('scratch')
+    const now = performance.now()
+    if (now - this.scratchAt > 160) {
+      this.scratchAt = now
+      playSound('scratch')
+    }
     this.wiped += moved
     for (let pass = 0; pass < 2; pass++) {
       for (let i = Math.max(1, c0 - 3); i <= Math.min(this.pile.length - 2, c1 + 3); i++) {
