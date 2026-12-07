@@ -54,10 +54,15 @@ export type Kit = {
 
 const KEY_ON = 'sfjc-sound-on'
 const KEY_VOL = 'sfjc-sound-vol'
-const MAX_VOICES = 10
+const MAX_VOICES = 24
 const MIN_GAP = 0.035
 const GAP: Partial<Record<Cue, number>> = { scratch: 0.12, tick: 0.06, type: 0.045, whoosh: 0.15, page: 0.12 }
 const LADDER = [0, 2, 4, 7, 9]
+const MUSIC_GAIN = 0.5
+const KEY_MUSIC = 'sfjc-music-on'
+
+/** A melody for the music box: notes as [semitones from C5, beats], at a tempo in beats per minute. */
+export type Song = { bpm: number; notes: [number, number][] }
 
 /** Returns the pitch multiplier for a pentatonic ladder step, capped at step 8. */
 export const ladder = (step: number) => {
@@ -79,8 +84,11 @@ export function createEngine(makeCtx: () => Ctx | null, rng: Rng = Math.random) 
   let vol = 0.6
   let pm = 1
   let gm = 1
+  let out: GainNode | null = null
   const voices: { stop: () => void }[] = []
   const last: Record<string, number> = {}
+  let bus: GainNode | null = null
+  let tune: ReturnType<typeof setInterval> | null = null
 
   /** Creates the context and master chain on first use. */
   const init = (): Ctx | null => {
@@ -151,7 +159,7 @@ export function createEngine(makeCtx: () => Ctx | null, rng: Rng = Math.random) 
     if (glide !== 1) o.frequency.exponentialRampToValueAtTime(f * pm * glide, t + dur)
     env(g, t, peak, dur)
     o.connect(g)
-    g.connect(master!)
+    g.connect(out ?? master!)
     o.start(t)
     o.stop(t + dur + 0.03)
     track(o, g)
@@ -178,7 +186,7 @@ export function createEngine(makeCtx: () => Ctx | null, rng: Rng = Math.random) 
     env(g, t, peak, dur)
     s.connect(flt)
     flt.connect(g)
-    g.connect(master!)
+    g.connect(out ?? master!)
     s.start(t, rng() * 1.0, dur + 0.03)
     track(s, g)
   }
@@ -306,6 +314,10 @@ export function createEngine(makeCtx: () => Ctx | null, rng: Rng = Math.random) 
   return {
     /** Plays a cue if sound is on and the context is usable; rate-limits repeats of the same cue. */
     play(cue: Cue, o: PlayOpts = {}) {
+      if (bus && ctx && (cue === 'win' || cue === 'firework' || cue === 'combo')) {
+        bus.gain.setTargetAtTime(MUSIC_GAIN * 0.35, ctx.currentTime, 0.05)
+        bus.gain.setTargetAtTime(MUSIC_GAIN, ctx.currentTime + 1, 0.3)
+      }
       run(cue, GAP[cue] ?? MIN_GAP, o, recipes[cue])
     },
     /** Plays a custom recipe built from the kit, rate-limited under its own key. */
@@ -317,6 +329,44 @@ export function createEngine(makeCtx: () => Ctx | null, rng: Rng = Math.random) 
       if (!on) return
       const c = init()
       if (c && c.state !== 'running') void c.resume().catch(() => {})
+    },
+    /** Starts looping the songs as a quiet music box on its own bus, or stops it with null. */
+    music(songs: Song[] | null) {
+      if (tune) clearInterval(tune)
+      tune = null
+      if (bus && ctx) bus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.3)
+      bus = null
+      if (!songs?.length || !on) return
+      const c = init()
+      if (!c) return
+      const b = c.createGain()
+      b.gain.setValueAtTime(0.0001, c.currentTime)
+      b.gain.setTargetAtTime(MUSIC_GAIN, c.currentTime, 0.5)
+      b.connect(master!)
+      bus = b
+      let si = Math.floor(rng() * songs.length)
+      let ni = 0
+      let at = c.currentTime + 0.3
+      tune = setInterval(() => {
+        if (c.state !== 'running') return void (at = c.currentTime + 0.3)
+        while (at < c.currentTime + 0.5) {
+          const sg = songs[si]!
+          const [n, beats] = sg.notes[ni]!
+          const sec = (60 / sg.bpm) * beats
+          out = b
+          const f = 523.25 * 2 ** (n / 12)
+          tone(at, f, Math.min(1.6, sec + 0.6), 0.16)
+          tone(at, f * 2, 0.5, 0.04)
+          if (beats >= 2) tone(at, f / 2, sec, 0.05, 'triangle')
+          out = null
+          at += sec
+          if (++ni >= sg.notes.length) {
+            ni = 0
+            si = (si + 1) % songs.length
+            at += (60 / sg.bpm) * 8
+          }
+        }
+      }, 120)
     },
     /** Suspends the context while the page is hidden. */
     sleep() {
@@ -383,6 +433,7 @@ export function installSound() {
   loaded = true
   try {
     engine.setOn(localStorage.getItem(KEY_ON) !== '0')
+    musicPref = localStorage.getItem(KEY_MUSIC) === '1'
     const v = parseFloat(localStorage.getItem(KEY_VOL) ?? '')
     if (!Number.isNaN(v)) engine.setVol(v)
   } catch {
@@ -390,7 +441,11 @@ export function installSound() {
   }
   const un = () => engine.unlock()
   for (const ev of ['pointerup', 'touchend', 'keydown']) window.addEventListener(ev, un, { passive: true })
-  document.addEventListener('visibilitychange', () => (document.hidden ? engine.sleep() : engine.unlock()))
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) engine.sleep()
+    else engine.unlock()
+    syncMusic()
+  })
   window.addEventListener(
     'pointerdown',
     (e) => {
@@ -434,6 +489,7 @@ export function soundOn() {
 export function setSoundOn(v: boolean) {
   installSound()
   engine.setOn(v)
+  syncMusic()
   try {
     localStorage.setItem(KEY_ON, v ? '1' : '0')
   } catch {
@@ -467,4 +523,39 @@ export function onSoundChange(f: () => void) {
   return () => {
     subs.delete(f)
   }
+}
+
+let songs: Song[] | null = null
+let musicPref = false
+
+/** Applies the music state: plays the current songs only while sound and music are on and the page is visible. */
+const syncMusic = () =>
+  engine.music(
+    musicPref && engine.isOn() && songs && typeof document !== 'undefined' && !document.hidden ? songs : null,
+  )
+
+/** Returns whether the music box is on (off by default). */
+export function musicOn() {
+  installSound()
+  return musicPref
+}
+
+/** Turns the music box on or off, saves it and notifies subscribers. */
+export function setMusicOn(v: boolean) {
+  installSound()
+  musicPref = v
+  try {
+    localStorage.setItem(KEY_MUSIC, v ? '1' : '0')
+  } catch {
+    /* storage blocked */
+  }
+  syncMusic()
+  subs.forEach((f) => f())
+}
+
+/** Sets the songs the current page offers (null when it unmounts) and starts or stops the music to match. */
+export function setSongs(s: Song[] | null) {
+  installSound()
+  songs = s
+  syncMusic()
 }
