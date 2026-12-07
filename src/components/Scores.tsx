@@ -45,6 +45,7 @@ import { useBoard } from '@/lib/use-board'
 import { average, overallDay, streaks, winners, winsByPlayer } from '@/lib/score-stats'
 import { DEVICE_KINDS } from '@/lib/syncIdentity'
 import { useHoverTip } from '@/components/HoverTip'
+import { playSound } from '@/lib/sound'
 
 const card = 'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-bg)] p-3 sm:p-4'
 const muted = 'text-[var(--ink-muted)]'
@@ -66,6 +67,7 @@ function PlayerAdmin({ player, name }: { player: Player; name: string }) {
     // Renaming the admin's own name moves this device with it.
     if (d?.name && name === player.name) setPlayer({ ...player, name: d.name })
     boardChanged()
+    playSound(change.action === 'remove' ? 'erase' : 'correct')
   }
   const button = 'rounded px-1 text-xs font-normal opacity-50 hover:bg-[var(--ink-paper)] hover:opacity-100'
   return (
@@ -114,6 +116,7 @@ function PlayerForm({ player, onDone }: { player: Player | null; onDone: () => v
         e.preventDefault()
         if (!ok) return
         setPlayer({ name: name.trim(), group: code })
+        playSound('correct')
         onDone()
       }}
     >
@@ -277,7 +280,7 @@ function Calendar({
           aria-label="Previous month"
           className="h-9 w-9 rounded-lg border border-[var(--ink-border)] hover:bg-[var(--ink-border)]/40 disabled:opacity-30"
           disabled={month <= '2014-08'}
-          onClick={() => setMonth(shiftDay(first, -1).slice(0, 7))}
+          onClick={() => (playSound('flip'), setMonth(shiftDay(first, -1).slice(0, 7)))}
         >
           ‹
         </button>
@@ -292,7 +295,7 @@ function Calendar({
           aria-label="Next month"
           className="h-9 w-9 rounded-lg border border-[var(--ink-border)] hover:bg-[var(--ink-border)]/40 disabled:opacity-30"
           disabled={month >= today.slice(0, 7)}
-          onClick={() => setMonth(shiftDay(`${month}-${count}`, 1).slice(0, 7))}
+          onClick={() => (playSound('flip'), setMonth(shiftDay(`${month}-${count}`, 1).slice(0, 7)))}
         >
           ›
         </button>
@@ -356,7 +359,7 @@ function Calendar({
               aria-label={`${d}, ${what}`}
               aria-pressed={day === d}
               disabled={d < FIRST_DAY || d > today}
-              onClick={() => onPick(d)}
+              onClick={() => (playSound('tick'), onPick(d))}
               {...tip.on(detail)}
               style={fill ? { background: fill } : undefined}
               className={`aspect-square rounded-lg leading-none tabular-nums transition-opacity disabled:opacity-30 ${
@@ -382,7 +385,7 @@ function Calendar({
             <li key={x}>
               <button
                 aria-pressed={pinned === x}
-                onClick={() => setPinned(pinned === x ? '' : x)}
+                onClick={() => (playSound(pinned === x ? 'undo' : 'pop'), setPinned(pinned === x ? '' : x))}
                 onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(x)}
                 onPointerLeave={() => setHovered('')}
                 className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 ${pinned === x ? 'border-[var(--ink-text)]' : 'border-[var(--ink-border)]'}`}
@@ -611,6 +614,7 @@ export function ScoresHub() {
                   )
                   .then(
                     () => {
+                      playSound('chime')
                       setCopied(true)
                       setTimeout(() => setCopied(false), 1500)
                     },

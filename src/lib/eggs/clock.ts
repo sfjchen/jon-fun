@@ -37,7 +37,7 @@ function pie() {
   b.addEventListener('click', (e) => {
     e.preventDefault()
     e.stopPropagation()
-    playSound('pop')
+    playSound('nom')
     b.innerHTML = `<span style="font-family:${HAND};font-size:18px;color:#8c3838">nom</span>`
     window.setTimeout(done, 900)
   })

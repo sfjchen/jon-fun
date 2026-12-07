@@ -9,6 +9,7 @@
 import { useEffect, useRef } from 'react'
 import { shiftDay, validDay } from '@/lib/daily'
 import { isTypingTarget } from '@/lib/keyboard'
+import { playSound } from '@/lib/sound'
 
 /** Whether the player last used a day picker, which keeps the arrow keys on it until they click or type elsewhere. */
 let armed = false
@@ -38,7 +39,16 @@ const arrow =
  * Renders the arrows and date field as 1 joined box, plus a Today button off today, calling `go` with any valid day
  * the player picks.
  */
-export default function DayPicker({ day, today, minDay, maxDay, go, className = '', keys = false }: DayPickerProps) {
+export default function DayPicker({
+  day,
+  today,
+  minDay,
+  maxDay,
+  go: pick,
+  className = '',
+  keys = false,
+}: DayPickerProps) {
+  const go = (d: string) => (playSound('tick'), pick(d))
   const nav = useRef<HTMLElement>(null)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

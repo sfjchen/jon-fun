@@ -16,6 +16,7 @@ import { HomeLink } from '@/components/HomeLink'
 import { formatTime, PUBLIC_GROUP, SHELVES, boardName, type Shelf } from '@/lib/results'
 import { HOME_ITEMS } from '@/lib/site-links'
 import { usePlayer } from '@/lib/use-player'
+import { playSound } from '@/lib/sound'
 
 const muted = 'text-[var(--ink-muted)]'
 
@@ -38,11 +39,12 @@ export function ShelfTabs({ shelf, day }: { shelf: Shelf | 'any'; day?: string }
           role="tab"
           aria-selected={id === shelf}
           title={tip}
-          onClick={() =>
+          onClick={() => {
+            playSound('flip')
             router.push(id === 'any' ? '/leaderboards?shelf=any' : `/leaderboards?${day ? `d=${day}` : ''}${q}`, {
               scroll: false,
             })
-          }
+          }}
           className={
             'min-h-8 rounded-full px-3 py-1 text-xs font-semibold ' +
             (id === shelf ? 'bg-[var(--ink-text)] text-[var(--ink-bg)]' : muted)

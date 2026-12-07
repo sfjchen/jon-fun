@@ -7,6 +7,7 @@
  * itself to screen readers.
  */
 import { useEffect, useSyncExternalStore } from 'react'
+import { playSound } from '@/lib/sound'
 
 type Pending = {
   id: number
@@ -45,6 +46,7 @@ function flush() {
  */
 export function undoable(message: string, { commit = () => {}, undo }: { commit?: () => void; undo: () => void }) {
   flush()
+  playSound('erase')
   const id = ++seq
   pending = { id, message, commit, undo, timer: setTimeout(() => pending?.id === id && flush(), 6000) }
   emit()
@@ -78,6 +80,7 @@ export default function UndoBar() {
             type="button"
             className="rounded-lg px-3 py-1.5 font-semibold hover:bg-white/15"
             onClick={() => {
+              playSound('undo')
               clearTimeout(p.timer)
               pending = null
               emit()

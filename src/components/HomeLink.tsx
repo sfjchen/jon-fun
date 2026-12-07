@@ -1,4 +1,10 @@
+'use client'
+
+/*
+ * Standard sfjc.dev home control: a house icon link to the home page that plays a whoosh when pressed.
+ */
 import Link from 'next/link'
+import { playSound } from '@/lib/sound'
 
 type HomeLinkProps = {
   /** Header accent (default), Notes workspace, or dark overlay (Chwazi). */
@@ -43,6 +49,7 @@ export function HomeLink({ variant = 'default', className = '', 'data-testid': t
     <Link
       href="/"
       aria-label="Home"
+      onClick={() => playSound('whoosh')}
       title="Shift+H"
       data-testid={testId ?? 'home-link'}
       className={`inline-flex shrink-0 items-center ${variantClass[variant]} ${className}`}

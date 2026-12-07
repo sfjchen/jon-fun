@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ensureSyncIdentity } from '@/lib/syncIdentity'
 import { setPlayer } from '@/lib/results'
 import { usePlayer } from '@/lib/use-player'
+import { playSound } from '@/lib/sound'
 
 export function PencilIcon() {
   return (
@@ -44,6 +45,7 @@ export default function PlayerName() {
           e.preventDefault()
           if (draft.trim()) {
             setPlayer({ name: draft.trim(), group: player?.group ?? 'public' })
+            playSound('correct')
             setEditing(false)
           }
         }}

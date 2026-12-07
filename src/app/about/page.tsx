@@ -4,6 +4,7 @@
  */
 
 import type { Metadata } from 'next'
+import { SoundToggle } from '@/components/SoundToggle'
 
 export const metadata: Metadata = { title: 'About' }
 
@@ -48,6 +49,9 @@ export default function AboutPage() {
               </a>
             </li>
           ))}
+          <li>
+            <SoundToggle />
+          </li>
         </ul>
       </div>
     </div>

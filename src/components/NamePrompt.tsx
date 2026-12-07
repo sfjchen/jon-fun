@@ -13,6 +13,7 @@ import { enableNudges, usePushStatus } from '@/lib/push'
 import { GAME_DONE, getPlayer, pendingResults, PUBLIC_GROUP, setPlayer } from '@/lib/results'
 import { ensureSyncIdentity } from '@/lib/syncIdentity'
 import { usePlayer } from '@/lib/use-player'
+import { playSound } from '@/lib/sound'
 
 const SKIPPED = 'sfjc_name_prompt_skipped'
 const PLAYED = 'sfjc_played'
@@ -131,6 +132,7 @@ export default function NamePrompt() {
           e.preventDefault()
           if (!draft.trim()) return
           setPlayer({ name: draft.trim(), group: PUBLIC_GROUP })
+          playSound('correct')
           finish('Saved.')
         }}
       >
@@ -174,7 +176,13 @@ export default function NamePrompt() {
           <button
             type="button"
             className={btn}
-            onClick={() => void enableNudges(player).then((err) => (err ? finish(err, 5000) : finish('Nudges on.')))}
+            onClick={() =>
+              void enableNudges(player).then((err) => {
+                playSound(err ? 'wrong' : 'correct')
+                if (err) finish(err, 5000)
+                else finish('Nudges on.')
+              })
+            }
           >
             Turn on
           </button>

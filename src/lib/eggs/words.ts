@@ -6,7 +6,7 @@
 
 import { isTypingTarget } from '@/lib/keyboard'
 import { motionOk, overlay } from './util'
-import { playSound } from '@/lib/sound'
+import { playSound, type Cue } from '@/lib/sound'
 
 const PEN = 'fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
 /** Returns a 6-armed snowflake path with a V of branches on each arm, so it never reads as a plus or an x. */
@@ -97,6 +97,9 @@ const EFFECTS: Record<string, () => void> = {
   moon,
 }
 
+/** Maps each magic word to its sound cue. */
+const CUES: Record<string, Cue> = { snow: 'chime', heart: 'pop', pi: 'pop', boo: 'ghost', moon: 'bell' }
+
 /** Listens for the magic words. Returns the cleanup. */
 export function startWords(): () => void {
   let typed = ''
@@ -108,7 +111,7 @@ export function startWords(): () => void {
       if (typed.endsWith(w) && !used.has(w) && !(w === 'pi' && typed.endsWith('api'))) {
         used.add(w)
         typed = ''
-        playSound('chime')
+        playSound(CUES[w] ?? 'chime')
         EFFECTS[w]!()
       }
     }

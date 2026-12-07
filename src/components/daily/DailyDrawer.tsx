@@ -22,6 +22,7 @@ import { disableNudges, enableNudges, nudge, useNudgeState, usePushStatus } from
 import { FIRST_DAY, firstDay, isNytGame, shiftDay, siteDay } from '@/lib/daily'
 import { useSiteDay } from '@/lib/play-day'
 import { usePlayer } from '@/lib/use-player'
+import { playSound } from '@/lib/sound'
 import { useBoard } from '@/lib/use-board'
 import {
   COLLAB_IDS,
@@ -181,6 +182,11 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
     setDrag(0)
     btn.current?.focus()
   }, [])
+  // Closes with a page-turn sound, for the close button, backdrop, Escape and a swipe down, not for tile links.
+  const dismiss = useCallback(() => {
+    playSound('flip')
+    close()
+  }, [close])
   const grab = useRef<{ y: number; t: number; on: boolean } | null>(null)
   const sheet = {
     onPointerDown: (e: React.PointerEvent) => {
@@ -202,7 +208,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
       grab.current = null
       if (!g?.on) return
       const dy = e.clientY - g.y
-      if (dy > 90 || dy / (e.timeStamp - g.t) > 0.6) close()
+      if (dy > 90 || dy / (e.timeStamp - g.t) > 0.6) dismiss()
       else setDrag(0)
     },
     onPointerCancel: () => {
@@ -215,7 +221,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
     const first = panel.current?.querySelector<HTMLElement>('a,button,input')
     first?.focus()
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') return close()
+      if (e.key === 'Escape') return dismiss()
       // Up and down walk the list of games, so Enter opens the one in focus.
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         const rows = [...(panel.current?.querySelectorAll<HTMLElement>('ul a') ?? [])]
@@ -238,7 +244,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [open, close])
+  }, [open, dismiss])
   // The drawer opens by itself on a player's first home page visit each session, and whenever a nudge notification
   // opens the site with ?daily=1, or ?daily=beta on the Beta shelf (the param is dropped). Visitors with no saved name
   // see the plain home page.
@@ -402,6 +408,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
           aria-label={status(s)}
           title={s === 'beta' ? 'Beta: games still being built' : undefined}
           onClick={() => {
+            playSound('flip')
             setPicked('')
             setChosen(s)
             setOpen(true)
@@ -448,7 +455,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
             type="button"
             tabIndex={-1}
             aria-label={`Close ${title} drawer`}
-            onClick={close}
+            onClick={dismiss}
             className="absolute inset-0 bg-black/40"
           />
           <div
@@ -479,7 +486,10 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                     type="button"
                     role="tab"
                     aria-selected={s === shelf}
-                    onClick={() => setChosen(s)}
+                    onClick={() => {
+                      playSound('flip')
+                      setChosen(s)
+                    }}
                     className={
                       'rounded-full px-2.5 py-1.5 text-[15px] font-bold tracking-tight sm:px-3 sm:text-base ' +
                       (s === shelf ? 'bg-[var(--ink-text)] text-[var(--ink-bg)]' : 'text-[var(--ink-muted)]')
@@ -492,7 +502,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
               <DayPicker day={sel} today={now} minDay={FIRST_DAY} go={setPicked} className="ml-auto" keys />
               <button
                 type="button"
-                onClick={close}
+                onClick={dismiss}
                 aria-label="Close"
                 className="absolute top-0 -right-1 h-10 w-10 shrink-0 rounded-full border border-[color-mix(in_srgb,var(--ink-text)_22%,transparent)] text-2xl leading-none hover:bg-[var(--ink-paper)]"
               >
@@ -517,11 +527,12 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                     title={
                       push === 'on' ? 'Nudges are on. Tap to turn off.' : 'Get a notification when a friend nudges you'
                     }
-                    onClick={() =>
+                    onClick={() => {
+                      playSound(push === 'on' ? 'undo' : 'pop')
                       void (push === 'on'
                         ? disableNudges()
                         : enableNudges(player).then((err) => err && setNudged((m) => ({ ...m, '': err }))))
-                    }
+                    }}
                   >
                     {push === 'on' ? '🔔' : '🔕 Get nudges'}
                   </button>
@@ -643,11 +654,15 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                                       : '',
                                 )
                           void gate.then((block) => {
-                            if (block) return setNudged((m) => ({ ...m, '': block }))
+                            if (block) {
+                              playSound('wrong')
+                              return setNudged((m) => ({ ...m, '': block }))
+                            }
                             setNudged((m) => ({ ...m, '': '', [`${shelf}:${f.name}`]: 'Sending…' }))
-                            void nudge(player, f.name, shelf).then((err) =>
-                              setNudged((m) => ({ ...m, [`${shelf}:${f.name}`]: err || 'Nudged' })),
-                            )
+                            void nudge(player, f.name, shelf).then((err) => {
+                              playSound(err ? 'wrong' : 'nudge')
+                              setNudged((m) => ({ ...m, [`${shelf}:${f.name}`]: err || 'Nudged' }))
+                            })
                           })
                         }}
                         className={

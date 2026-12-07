@@ -9,12 +9,13 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { isTypingTarget } from '@/lib/keyboard'
+import { playSound, setSoundOn, soundOn } from '@/lib/sound'
 import { GAMES, GAME_IDS } from '@/lib/results'
 import { HOME_ITEMS } from '@/lib/site-links'
 import { COLLECTION_PLAYERS } from '@/lib/publisher-collection'
 import { FRAMED_IDS, PUBLISHER_PLAY, playUrl } from '@/lib/publisher-play'
 
-type Item = { title: string; href: string; icon?: string; group: string }
+type Item = { title: string; href: string; icon?: string; group: string; run?: () => void }
 
 const ITEMS: Item[] = [
   ...GAME_IDS.map((g) => ({
@@ -28,6 +29,7 @@ const ITEMS: Item[] = [
   { title: 'Leaderboard', href: '/leaderboards', group: 'Pages' },
   { title: 'Past NYT puzzles', href: '/games/archives', group: 'Pages' },
   { title: 'Home', href: '/', group: 'Pages' },
+  { title: 'Sound on/off (Shift+M)', href: '#sound', group: 'Settings', run: () => setSoundOn(!soundOn()) },
   ...HOME_ITEMS.filter((i) => i.available && !GAME_IDS.some((game) => GAMES[game].url === i.href)).map((i) => ({
     title: i.title,
     href: i.href,
@@ -78,6 +80,7 @@ export default function QuickJump() {
       if (location.pathname === '/') return
       e.preventDefault()
       e.stopPropagation()
+      playSound('whoosh')
       router.push('/')
     }
     window.addEventListener('keydown', onKey)
@@ -87,6 +90,9 @@ export default function QuickJump() {
       window.removeEventListener('keydown', onHome, true)
     }
   }, [router])
+  useEffect(() => {
+    if (open) playSound('flip')
+  }, [open])
   if (!open) return null
   const list = search(q)
   const close = () => {
@@ -96,6 +102,8 @@ export default function QuickJump() {
   const go = (i: Item | undefined) => {
     if (!i) return
     setOpen(false)
+    if (i.run) return i.run()
+    playSound(i.href === '/' ? 'whoosh' : 'tap')
     if (i.href.startsWith('http')) window.location.href = i.href
     else router.push(i.href)
   }
