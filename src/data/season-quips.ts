@@ -170,6 +170,12 @@ export const QUIPS = {
     'summer: grids, shades, lemonade',
     'happy 4th of july, solve with a bang',
   ],
+  may4th: [
+    { q: 'what did yoda say when he saw himself in 4k?', a: 'hdmi' },
+    { q: 'what program do jedi use to open pdfs?', a: 'adobe wan kenobi' },
+    { q: 'where did luke get his new hand?', a: 'the second-hand store' },
+    { q: 'why did anakin cross the road?', a: 'to get to the dark side' },
+  ],
   tauDay: [
     'happy tau day, twice the pi',
     'tau day: a full circle, finally',
@@ -251,6 +257,7 @@ const HOLIDAYS: { theme: QuipTheme; m: number; d: number }[] = [
   { theme: 'christmasDay', m: 11, d: 25 },
   { theme: 'nye', m: 11, d: 31 },
   { theme: 'newYear', m: 0, d: 1 },
+  { theme: 'may4th', m: 4, d: 4 },
 ]
 
 /**

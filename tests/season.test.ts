@@ -71,5 +71,9 @@ test('a holiday with 2+ puns takes the eve too, with a different pick, and a hol
     assert.ok((QUIPS.christmasDay as readonly unknown[]).includes(pick(`${y}-12-25T12:00:00`)))
     assert.ok((QUIPS.christmas as readonly unknown[]).includes(pick(`${y}-12-22T12:00:00`)))
     assert.ok((QUIPS.nye as readonly unknown[]).includes(seasonQuip(new Date(`${y}-12-31T12:00:00`), 'nye')))
+    const may3 = seasonQuip(new Date(`${y}-05-03T12:00:00`), 'spring')
+    const may4 = seasonQuip(new Date(`${y}-05-04T12:00:00`), 'spring')
+    assert.ok([may3, may4].every((q) => (QUIPS.may4th as readonly unknown[]).includes(q)))
+    assert.notEqual(JSON.stringify(may3), JSON.stringify(may4))
   }
 })
