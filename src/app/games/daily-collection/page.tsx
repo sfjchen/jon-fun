@@ -7,6 +7,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { playSound } from '@/lib/sound'
 import { DailyHeader } from '@/components/daily/DailyDrawer'
 import { siteDay, validDay } from '@/lib/daily'
 import { NOILLIRK_FIRST_DAY, NOILLIRK_MAX_POINTS, noillirkSharedScore } from '@/lib/noillirk'
@@ -170,11 +171,13 @@ export default function Page() {
                       try {
                         localStorage.setItem(prefix + title + ':' + day, JSON.stringify({ title, day, result: share }))
                         read()
+                        playSound('correct')
                         setEditing('')
                         setNotice(
                           title === 'Noillirk' ? 'Unverified score saved to personal history.' : 'Result saved.',
                         )
                       } catch {
+                        playSound('wrong')
                         setNotice('Could not save this result on this device.')
                       }
                     }}

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef, useSyncExternalStore, type ChangeEvent } from 'react'
 import { usePathname } from 'next/navigation'
 import PlayerName from '@/components/PlayerName'
+import { playSound } from '@/lib/sound'
 import { HomeLink } from '@/components/HomeLink'
 import {
   loadEntries,
@@ -169,6 +170,7 @@ export default function DailyLearnManager() {
     setSaving(false)
     setSaved(ok)
     setSyncFailed(!ok)
+    playSound(ok ? 'correct' : 'wrong')
     if (ok) {
       todayDirtyRef.current = false
       setRemoteTodayHint(null)
@@ -183,6 +185,7 @@ export default function DailyLearnManager() {
     setSyncFailed(false)
     const ok = await saveEntry({ date: editingDate, text: editingText.trim() })
     setSaving(false)
+    playSound(ok ? 'correct' : 'wrong')
     if (ok) {
       setEditingDate(null)
       setEditingText('')

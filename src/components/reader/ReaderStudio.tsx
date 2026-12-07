@@ -1,6 +1,7 @@
 'use client'
 
 import { undoable } from '@/components/UndoBar'
+import { playSound } from '@/lib/sound'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { v4 as uuidv4 } from 'uuid'
 import Link from 'next/link'
@@ -335,6 +336,7 @@ export function ReaderStudio({ routeBase }: ReaderStudioProps) {
 
     await saveReaderPublication(publication)
     await loadLibrary()
+    playSound('deal')
     setDraft(null)
     setPasteText('')
     setSelectedFile(null)

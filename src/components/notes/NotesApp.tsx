@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { assembleClientContextAsync } from '@/lib/notes/contextAssembler'
+import { playSound } from '@/lib/sound'
 import {
   formatSplitFullNotes,
   mergeSplitEditorContext,
@@ -1079,12 +1080,14 @@ export default function NotesApp() {
 
   const handleExportMd = useCallback(() => {
     downloadSessionMarkdown(state.session)
+    playSound('whoosh')
   }, [state.session])
 
   const handleExportPdf = useCallback(async () => {
     setPdfExportBusy(true)
     try {
       await downloadSessionPdf(state.session)
+      playSound('whoosh')
     } finally {
       setPdfExportBusy(false)
     }
@@ -1138,6 +1141,7 @@ export default function NotesApp() {
       dispatch({ type: 'SPLIT_CLOSE' })
       dispatch({ type: 'PANEL', open: true })
       dispatch({ type: 'NOTES_LIST', open: true })
+      playSound('flip')
       if (fid) {
         setExpandedFolderIds((prevIds) => {
           if (prevIds.includes(fid)) return prevIds
@@ -1316,6 +1320,7 @@ export default function NotesApp() {
     (sessionId: string) => {
       void deleteSessionOnServer(sessionId)
       const next = deleteSession(sessionId)
+      playSound('erase')
       dispatch({ type: 'SET_SESSIONS', sessions: loadSessions() })
       if (state.splitSessionId === sessionId) dispatch({ type: 'SPLIT_CLOSE' })
       if (next) dispatch({ type: 'LOAD_SESSION', session: next })

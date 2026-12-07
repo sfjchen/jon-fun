@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { playSound } from '@/lib/sound'
 import { useEffect, useState } from 'react'
 import { NYT_FIRST_DAY, siteDay, validDay, type NytGame } from '@/lib/daily'
 
@@ -74,7 +75,10 @@ export default function PuzzleArchives() {
         <button
           className="rounded border px-3 py-2"
           disabled={!dates.length}
-          onClick={() => setDate(dates[Math.floor(Math.random() * dates.length)] ?? '')}
+          onClick={() => {
+            playSound('flip')
+            setDate(dates[Math.floor(Math.random() * dates.length)] ?? '')
+          }}
         >
           Random past puzzle
         </button>

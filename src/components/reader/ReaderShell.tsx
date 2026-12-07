@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { HomeLink } from '@/components/HomeLink'
+import { playSound } from '@/lib/sound'
 import { useRouter } from 'next/navigation'
 import { ReaderBody } from '@/components/reader/ReaderBody'
 import { ReaderChapterEndNav } from '@/components/reader/ReaderChapterEndNav'
@@ -330,6 +331,7 @@ export function ReaderShell({ publication, initialChapterId, routeBase }: Reader
       const idx = readerParagraphIndexFromBlockId(blockId)
       if (idx == null) return
       const raw = chapter.paragraphs[idx] ?? ''
+      playSound('scratch')
       setAnnBundle((cur) => ({
         ...cur,
         highlights: [...cur.highlights, newHighlight(blockId, start, end, raw, 'yellow')],
@@ -345,6 +347,7 @@ export function ReaderShell({ publication, initialChapterId, routeBase }: Reader
       const idx = readerParagraphIndexFromBlockId(blockId)
       if (idx == null) return
       const raw = normalizeParagraphText(chapter.paragraphs[idx] ?? '')
+      playSound('scratch')
       setAnnBundle((cur) => {
         const inBlock = (h: (typeof cur.highlights)[0]) => h.blockId === blockId
         const same = cur.highlights.find((h) => inBlock(h) && h.position.start === start && h.position.end === end)
@@ -578,6 +581,7 @@ export function ReaderShell({ publication, initialChapterId, routeBase }: Reader
       }
 
       pendingRestoreRef.current = scrollY
+      playSound('page')
       window.speechSynthesis?.cancel()
       setIsSpeaking(false)
       setChapterId(nextChapterId)
@@ -787,6 +791,7 @@ export function ReaderShell({ publication, initialChapterId, routeBase }: Reader
     }
     saveReaderBookmark(publication.id, next.chapterId, next.scrollY, anchor ?? undefined)
     setBookmark(next)
+    playSound('pop')
     showFlash('Saved bookmark')
   }, [chapter, publication.id, showFlash])
 
