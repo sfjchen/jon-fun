@@ -1,13 +1,13 @@
 /**
  * Kabloom's sound, ported from kabloom.io's synthesized cue table (notes, durations, volumes and delays kept).
  * Its room reverb has no kit equivalent and brown noise becomes plain lowpassed noise.
- * kaboom uses the original's own synth fallback; the original
- * plays an eruption mp3 there, which is not copied. The mute key and format match the original ("kb-sound",
- * "off" when muted, sound on by default).
+ * kaboom plays the original's eruption.mp3 from /sounds/kabloom/eruption.mp3, falling back to the synth
+ * recipe if audio playback fails. The mute key and format match the original ("kb-sound", "off" when muted,
+ * sound on by default).
  */
 
 import { createMute } from '@/lib/clone-mute'
-import type { Kit } from '@/lib/sound'
+import { soundOn, soundVol, type Kit } from '@/lib/sound'
 
 export const kabloomMute = createMute('kb-sound', 'off', 'on')
 
@@ -65,4 +65,16 @@ const CUES: Record<Cue, (k: Kit, t: number) => void> = {
 }
 
 /** Plays one of the original's cues when the clone's own switch and the sitewide sound are on. */
-export const kabloomSfx = (cue: Cue) => kabloomMute.play(`kb-${cue}`, CUES[cue])
+export const kabloomSfx = (cue: Cue) => {
+  if (cue === 'kaboom' && kabloomMute.get() && soundOn() && typeof Audio !== 'undefined') {
+    try {
+      const a = new Audio('/sounds/kabloom/eruption.mp3')
+      a.volume = Math.max(0, Math.min(1, soundVol()))
+      void a.play().catch(() => kabloomMute.play('kb-kaboom', CUES.kaboom))
+      return
+    } catch {
+      /* fall through to synth */
+    }
+  }
+  kabloomMute.play(`kb-${cue}`, CUES[cue])
+}
