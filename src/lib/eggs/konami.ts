@@ -5,6 +5,7 @@
 
 import { isTypingTarget } from '@/lib/keyboard'
 import { motionOk } from './util'
+import { playSound } from '@/lib/sound'
 
 const KEYS = [
   'ArrowUp',
@@ -22,6 +23,7 @@ const SWIPES = KEYS.slice(0, 8)
 
 /** Rolls the main column, then tilts each tile and lets it settle back. */
 function roll() {
+  playSound('whoosh')
   const main = document.querySelector('main')
   const tiles = Array.from(document.querySelectorAll<HTMLElement>('main ul[data-arrows] > li'))
   const move = motionOk()

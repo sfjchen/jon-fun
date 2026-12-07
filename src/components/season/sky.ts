@@ -6,6 +6,8 @@
  * empty page space.
  */
 
+import { playSound } from '@/lib/sound'
+
 export type SkyMode = {
   /** Falling particles: snowflakes, New Year's confetti, or none. */
   fall: 'snow' | 'confetti' | 'none'
@@ -244,6 +246,7 @@ export class SeasonSky {
       moved += cut
     }
     if (!moved) return
+    playSound('scratch')
     this.wiped += moved
     for (let pass = 0; pass < 2; pass++) {
       for (let i = Math.max(1, c0 - 3); i <= Math.min(this.pile.length - 2, c1 + 3); i++) {
@@ -364,6 +367,7 @@ export class SeasonSky {
 
   /** Starts a rocket from the bottom of the screen that bursts at (x, y). */
   private launch(x: number, y: number) {
+    playSound('firework')
     const n = Math.round(rand(11, 16))
     const rays = Array.from({ length: n }, (_, k) => (k / n) * Math.PI * 2 + rand(-0.12, 0.12))
     this.bursts.push({

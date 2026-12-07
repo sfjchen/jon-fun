@@ -6,6 +6,7 @@
 
 import { isTypingTarget } from '@/lib/keyboard'
 import { motionOk, overlay } from './util'
+import { playSound } from '@/lib/sound'
 
 const PEN = 'fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
 /** Returns a 6-armed snowflake path with a V of branches on each arm, so it never reads as a plus or an x. */
@@ -107,6 +108,7 @@ export function startWords(): () => void {
       if (typed.endsWith(w) && !used.has(w) && !(w === 'pi' && typed.endsWith('api'))) {
         used.add(w)
         typed = ''
+        playSound('chime')
         EFFECTS[w]!()
       }
     }

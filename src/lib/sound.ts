@@ -126,7 +126,10 @@ export function createEngine(makeCtx: () => Ctx | null, rng: Rng = Math.random) 
     track(s, g)
   }
 
-  const SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5]
+  const SCALE: number[] = [523.25, 587.33, 659.25, 783.99, 880, 1046.5]
+
+  /** Picks a random scale note with index in [a, b). */
+  const pick = (a: number, b: number) => SCALE[Math.floor(rr(a, b))]!
 
   /** Maps each cue to its synthesis recipe, with per-play random variation. */
   const recipes: Record<Cue, (t: number) => void> = {
@@ -136,11 +139,11 @@ export function createEngine(makeCtx: () => Ctx | null, rng: Rng = Math.random) 
     type: t => { hiss(t, 0.02, 0.18, 'highpass', rr(2400, 3200), 2400); tone(t, rr(1100, 1300), 0.03, 0.04, 'triangle') },
     erase: t => hiss(t, 0.13, 0.16, 'bandpass', rr(2000, 2600), 1400, 0.7),
     undo: t => { tone(t, 520, 0.07, 0.12, 'triangle'); tone(t + 0.06, 390, 0.09, 0.12, 'triangle') },
-    correct: t => { const b = SCALE[Math.floor(rr(0, 3))]; bell(t, b, 0.5, 0.16); bell(t + 0.08, b * 1.5, 0.55, 0.13) },
+    correct: t => { const b = pick(0, 3); bell(t, b, 0.5, 0.16); bell(t + 0.08, b * 1.5, 0.55, 0.13) },
     wrong: t => tone(t, rr(160, 190), 0.16, 0.24, 'triangle', 0.8),
-    found: t => { const b = SCALE[Math.floor(rr(1, 4))]; bell(t, b, 0.4, 0.15) },
-    combo: t => [0, 1, 2, 3].forEach(i => bell(t + i * 0.07, SCALE[i + 1], 0.35, 0.12)),
-    win: t => [0, 2, 3, 5].forEach((n, i) => bell(t + i * 0.12, SCALE[n], 0.8, 0.15)),
+    found: t => { const b = pick(1, 4); bell(t, b, 0.4, 0.15) },
+    combo: t => [0, 1, 2, 3].forEach(i => bell(t + i * 0.07, SCALE[i + 1]!, 0.35, 0.12)),
+    win: t => [0, 2, 3, 5].forEach((n, i) => bell(t + i * 0.12, SCALE[n]!, 0.8, 0.15)),
     lose: t => [392, 349.2, 311.1].forEach((f, i) => tone(t + i * 0.16, f, 0.4, 0.14, 'triangle')),
     tick: t => tone(t, rr(1250, 1350), 0.03, 0.1, 'square'),
     deal: t => hiss(t, 0.07, 0.2, 'bandpass', rr(3800, 5000), 2600, 1),
@@ -150,7 +153,7 @@ export function createEngine(makeCtx: () => Ctx | null, rng: Rng = Math.random) 
     bell: t => { const f = rr(1500, 1700); bell(t, f, 0.45, 0.1); bell(t + 0.11, f * 1.12, 0.45, 0.08) },
     firework: t => { hiss(t, 0.22, 0.25, 'lowpass', 1800, 300, 0.7); tone(t, rr(90, 120), 0.18, 0.18, 'sine', 0.5) },
     whoosh: t => hiss(t, 0.28, 0.14, 'bandpass', 600, 2600, 0.6),
-    chime: t => bell(t, SCALE[Math.floor(rr(0, 6))], 0.9, 0.12),
+    chime: t => bell(t, pick(0, 6), 0.9, 0.12),
   }
 
   return {

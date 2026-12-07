@@ -5,6 +5,7 @@
  */
 
 import { HAND, motionOk, visitStreak } from './util'
+import { playSound } from '@/lib/sound'
 
 /**
  * Hides the logo text and lays a copy of its letters over it, drops each letter with a spin and lets it hop back, then
@@ -81,8 +82,14 @@ export function startLogo(): () => void {
     const now = Date.now()
     taps = now - last < 900 ? taps + 1 : 1
     last = now
-    if (taps === 5) tumble(a)
-    if (taps === 10) streakNote(a)
+    if (taps === 5) {
+      playSound('pop')
+      tumble(a)
+    }
+    if (taps === 10) {
+      playSound('win')
+      streakNote(a)
+    }
   }
   document.addEventListener('click', onClick, true)
   return () => document.removeEventListener('click', onClick, true)

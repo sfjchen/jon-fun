@@ -4,6 +4,7 @@
  */
 
 import { HAND, motionOk, today } from './util'
+import { playSound } from '@/lib/sound'
 
 const PIE_KEY = 'sfjc-pie-day'
 
@@ -36,6 +37,7 @@ function pie() {
   b.addEventListener('click', (e) => {
     e.preventDefault()
     e.stopPropagation()
+    playSound('pop')
     b.innerHTML = `<span style="font-family:${HAND};font-size:18px;color:#8c3838">nom</span>`
     window.setTimeout(done, 900)
   })

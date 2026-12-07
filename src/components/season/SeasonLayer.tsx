@@ -19,6 +19,7 @@ import {
 import { seasonQuip, type Quip } from '@/data/season-quips'
 import { BallDrop, MarginDoodles, Tree } from './doodles'
 import { SeasonSky, type SkyMode } from './sky'
+import { playSound } from '@/lib/sound'
 
 const OFF_KEY = 'sfjc-season-off'
 /** Minutes after midnight that the fireworks show runs before slowing to occasional bursts. */
@@ -155,7 +156,10 @@ export function SeasonLayer() {
   /* Tapping the ball on New Year's Eve drops it early for a few seconds, then it climbs back to where it belongs. */
   const ball = season.phase === 'xmas' ? 0 : now - early < 4000 ? 1 : ballProgress(now, season)
   /** Drops the ball early. */
-  const dropEarly = () => setEarly(now)
+  const dropEarly = () => {
+    playSound('whoosh')
+    setEarly(now)
+  }
   const quip = bannerText(now, season, bump)
   const joke = typeof quip !== 'string'
   /* Every 7th swap admits defeat for a moment before the puns carry on. */
@@ -173,6 +177,7 @@ export function SeasonLayer() {
    * reveals the punchline, so the line never races past while the pointer moves.
    */
   const next = () => {
+    playSound('flip')
     if (joke && !shown && !tired) return setShown(true)
     setShown(false)
     setBump((b) => b + 1)
