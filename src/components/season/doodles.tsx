@@ -290,9 +290,13 @@ export function LogoHat({ phase }: { phase: SeasonPhase }) {
   )
 }
 
-/** Renders the margin doodles for a phase, on wide screens only: phones keep the logo hat, banner, snow and ball. */
+/**
+ * Renders the margin doodles for a phase, on wide screens only: phones keep the logo hat, banner, snow and ball. The
+ * right-hand ornaments wait for xl, where they clear the header pills.
+ */
 export function MarginDoodles({ phase }: { phase: SeasonPhase }) {
   const wide = 'hidden lg:block'
+  const wider = 'hidden xl:block'
   const xmas = phase === 'xmas'
   const c1 = xmas ? BLUE : YELLOW
   const c2 = xmas ? RED : YELLOW
@@ -311,14 +315,14 @@ export function MarginDoodles({ phase }: { phase: SeasonPhase }) {
         color={xmas ? GREEN : YELLOW}
         star={!xmas}
         style={{ right: 70, top: -120 }}
-        className={`${wide} [animation-delay:-2.5s]`}
+        className={`${wider} [animation-delay:-2.5s]`}
       />
       <Hanging
         len={96}
         color={YELLOW}
         star={!xmas}
         style={{ right: 0, top: -120 }}
-        className={`${wide} [animation-delay:-0.8s]`}
+        className={`${wider} [animation-delay:-0.8s]`}
       />
       <div className={wide}>
         {xmas ? (

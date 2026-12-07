@@ -151,9 +151,13 @@ export class SeasonSky {
     this.h = h
   }
 
-  /** Returns a column's full resting height in px, a gentle wave between 0.78 and 1 of the day's pile height. */
+  /**
+   * Returns a column's full resting height in px: the day's layer height, at most 150 px, with soft drifts between 0.72
+   * and 1 of it.
+   */
   private full(i: number): number {
-    return this.mode.pileTarget * this.h * (0.89 + 0.07 * Math.sin(i * 0.11) + 0.04 * Math.sin(i * 0.37 + 1.7))
+    const base = Math.min(150, this.mode.pileTarget * this.h)
+    return base * (0.86 + 0.1 * Math.sin(i * 0.09) + 0.04 * Math.sin(i * 0.41 + 1.7))
   }
 
   /**
@@ -347,11 +351,23 @@ export class SeasonSky {
     ctx.lineWidth = 2
     ctx.lineJoin = 'round'
     ctx.stroke()
+    ctx.save()
+    ctx.clip()
+    ctx.translate(0, 9)
+    ctx.strokeStyle = 'rgba(160, 182, 206, 0.45)'
+    ctx.lineWidth = 4
+    ctx.stroke()
+    ctx.restore()
     ctx.strokeStyle = `rgba(${SNOW_INK}, 0.22)`
     ctx.lineWidth = 1.2
-    for (let i = 3; i < pile.length; i += 9) {
-      const depth = 18 + ((i * 37) % 60)
-      if (pile[i]! > depth + 10) asterisk(ctx, i * COL, h - pile[i]! + depth, 7, i)
+    for (let i = 3; i < pile.length; i += 7) {
+      const depth = 22 + ((i * 37) % 50)
+      if (pile[i]! > depth + 8) {
+        ctx.beginPath()
+        ctx.moveTo(i * COL - 3, h - pile[i]! + depth)
+        ctx.lineTo(i * COL + 3, h - pile[i]! + depth)
+        ctx.stroke()
+      }
     }
   }
 

@@ -34,9 +34,9 @@ export function seasonAt(now: number): Season | null {
   return null
 }
 
-/** Returns the snow pile's full height as a fraction of the viewport for a December day: 6% on Dec 1 to 42% on Dec 31. */
+/** Returns the snow layer's full height as a fraction of the viewport for a December day: 4% on Dec 1 to 16% on Dec 31. */
 export function pileTarget(now: number): number {
-  return 0.06 + ((new Date(now).getDate() - 1) / 30) * 0.36
+  return 0.04 + ((new Date(now).getDate() - 1) / 30) * 0.12
 }
 
 /**
