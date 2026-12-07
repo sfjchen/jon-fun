@@ -160,6 +160,10 @@
 @media (prefers-color-scheme: dark) {
   [data-game-theme='fermi'] {
     --ink-bg: #191817;
+    --ink-paper: #262420;
+    --ink-text: #ede9e0;
+    --ink-muted: #a9a49a;
+    --ink-border: #3a3731;
   }
 }
 /* Who's More Famous?: draws the hidden second trend curve on reveal. */
