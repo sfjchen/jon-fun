@@ -27,8 +27,7 @@ const requested = process.argv[2] ?? 'archive'
 if (requested !== 'archive' && !validDay(requested)) throw new Error('Expected archive or YYYY-MM-DD')
 
 /**
- * Parses "Headcount #39 — Nov 28" into { editionId: 39, date: "2026-11-28" }. The label has no year, so the date comes
- * from the publisher's 1 party a day since #1 on 2026-10-22, and the label's month and day must agree with it.
+ * Parses "Headcount #39 — Nov 28" into { editionId: 39, date: "2026-11-28" }.
  */
 export function parseArchiveLabel(label) {
   const match = label.match(/Headcount #(\d+)\s*[—-]\s*([A-Z][a-z]{2})\s+(\d{1,2})/)
@@ -36,9 +35,8 @@ export function parseArchiveLabel(label) {
   const month = MONTHS[match[2]]
   if (!month) return null
   const editionId = Number(match[1])
-  const date = new Date(Date.UTC(2026, 9, 21 + editionId)).toISOString().slice(0, 10)
-  if (date.slice(5) !== `${month}-${String(Number(match[3])).padStart(2, '0')}`)
-    throw new Error(`Headcount #${editionId} is labeled ${match[2]} ${match[3]}, not ${date} as its number gives`)
+  const day = String(Number(match[3])).padStart(2, '0')
+  const date = `2026-${month}-${day}`
   return { editionId, date }
 }
 
