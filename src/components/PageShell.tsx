@@ -153,7 +153,7 @@ export function PageShell({ children }: PageShellProps) {
   useEffect(() => {
     const ios =
       /iP(hone|ad|od)/.test(navigator.userAgent) ||
-        (navigator.userAgent.includes('Mac') && navigator.maxTouchPoints > 1)
+      (navigator.userAgent.includes('Mac') && navigator.maxTouchPoints > 1)
     if (!ios) return
     const cap = () => {
       const meta = document.querySelector<HTMLMetaElement>('meta[name=viewport]')
@@ -181,7 +181,7 @@ export function PageShell({ children }: PageShellProps) {
   const useCompactHeader = fullBleed && !useBigLogo
   const headerPadding = useCompactHeader ? 'px-3 py-2' : 'px-4 py-3 md:py-4'
   const logoSize = useBigLogo
-    ? 'text-5xl md:text-6xl lg:text-7xl'
+    ? 'text-[2rem] sm:text-5xl md:text-6xl lg:text-7xl'
     : useCompactHeader
       ? 'text-2xl sm:text-3xl'
       : 'text-3xl md:text-4xl'

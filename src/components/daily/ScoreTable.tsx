@@ -4,8 +4,11 @@
  * Score grid shared by the Daily drawer and the leaderboard: a row per player and a column per daily game, headed by
  * the game's doodle and a dash where a player has no result. A shelf's collaborative games sit last under a
  * "Together" head, past a rule. The drawer shows a completion mark in each cell, except the score for Krillion and
- * Anthropeum and the words a player added for the collaborative games. The leaderboard shows the score.
+ * Anthropeum and the words a player added for the collaborative games. The leaderboard shows the score. A grid too
+ * wide for its box (the 12 Beta games on a phone) wraps its columns into 2 or more stacked bands, each with its own
+ * icon row, so every column keeps its full width.
  */
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useHoverTip } from '@/components/HoverTip'
@@ -157,135 +160,164 @@ export default function ScoreTable({
       count(b) - count(a) ||
       a.localeCompare(b),
   )
+  // The grid wraps into 1 more band each time it overflows its box, and starts over at 1 band when the box width, the
+  // games or the results change, so a wider screen or narrower scores fold it back up.
+  const box = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(0)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setWidth(Math.round(e!.contentRect.width)))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const key = `${width}|${games.join()}|${rows.length}|${names.length}`
+  const [fit, setFit] = useState({ key, bands: 1 })
+  const bands = fit.key === key ? fit.bands : 1
+  useLayoutEffect(() => {
+    const el = box.current
+    if (el && width && el.scrollWidth > el.clientWidth + 1 && bands < games.length) setFit({ key, bands: bands + 1 })
+  }, [key, bands, width, games.length])
+  const per = Math.ceil(games.length / bands)
+  const chunks = Array.from({ length: Math.ceil(games.length / per) }, (_, i) => games.slice(i * per, (i + 1) * per))
   return (
-    <div className="-mx-1 overflow-x-auto">
+    <div ref={box} className="-mx-1 overflow-x-auto">
       <table className="w-full border-separate border-spacing-0 text-xs">
-        <thead>
-          {together.length > 0 && (
-            <tr>
-              <td colSpan={games.length - together.length + 1} />
-              <th
-                scope="colgroup"
-                colSpan={together.length}
-                className={`pb-0.5 text-center text-[10px] font-normal tracking-wide text-[var(--ink-muted)] uppercase ${rule(together[0]!)}`}
-              >
-                Together
-              </th>
-            </tr>
-          )}
-          <tr>
-            <th scope="col" className="sr-only">
-              Player
-            </th>
-            {games.map((g) => {
-              const icon = (
-                <Image
-                  src={`/doodles/notebook/${g}.svg`}
-                  alt=""
-                  width={24}
-                  height={24}
-                  className="mx-auto h-5 w-5 sm:h-6 sm:w-6"
-                />
-              )
-              return (
-                <th key={g} scope="col" className={`pb-1.5 font-normal ${rule(g)}`}>
-                  {onGame ? (
-                    <button
-                      type="button"
-                      aria-label={GAMES[g].title}
-                      aria-pressed={game === g}
-                      onClick={() => onGame(g)}
-                      {...tip.on(game === g ? 'Show all games' : GAMES[g].title)}
-                      className={
-                        'rounded-lg border-b-2 p-1 hover:bg-[var(--ink-paper)] sm:p-1.5 ' +
-                        (game === g ? 'border-[var(--game-color)] bg-[var(--ink-paper)]' : 'border-transparent')
-                      }
-                    >
-                      {icon}
-                    </button>
-                  ) : (
-                    <Link
-                      href={GAMES[g].url + q}
-                      aria-label={GAMES[g].title}
-                      className="inline-block"
-                      {...tip.on(`Play ${GAMES[g].title}`)}
-                    >
-                      {icon}
-                    </Link>
-                  )}
-                </th>
-              )
-            })}
-          </tr>
-        </thead>
-        <tbody>
-          {names.map((n) => (
-            <tr key={n} className={n === me ? 'bg-[var(--ink-paper)]' : ''}>
-              <th scope="row" {...tip.on(n)} className="rounded-l-md px-1 py-1.5 text-left text-sm font-medium">
-                <span className={`flex items-center gap-1.5 ${color ? 'max-w-[6.5rem]' : 'max-w-[5.5rem]'}`}>
-                  {color && <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color(n) }} />}
-                  <span className="truncate">{n}</span>
-                </span>
-              </th>
-              {games.map((g, i) => {
-                const r = rows.find((x) => x.name === n && x.game === g)
-                const top = !marks && r && compareResults(r, best.get(g)!) === 0
-                const edge = i === games.length - 1 ? 'rounded-r-md' : ''
-                return (
-                  <td
-                    key={g}
-                    className={
-                      `px-0.5 py-1.5 text-center leading-tight tabular-nums transition-opacity ${edge} ${rule(g)} ` +
-                      `${game !== 'all' && game !== g ? 'opacity-35' : ''} ` +
-                      (top ? 'font-semibold text-[var(--ink-text)]' : 'text-[var(--ink-muted)]')
-                    }
+        {chunks.map((band, b) => {
+          const shared = band.filter((g) => together.includes(g))
+          return (
+            <tbody key={band.join()}>
+              {shared.length > 0 && (
+                <tr>
+                  <td colSpan={band.length - shared.length + 1} />
+                  <th
+                    scope="colgroup"
+                    colSpan={shared.length}
+                    className={`pb-0.5 text-center text-[10px] font-normal tracking-wide text-[var(--ink-muted)] uppercase ${rule(shared[0]!)}`}
                   >
-                    {marks && r && ownWords(r) !== undefined ? (
-                      <span
-                        className="font-semibold text-[var(--ink-text)]"
-                        {...tip.on(`${n} · ${GAMES[g].title} · ${wordsLabel(r)}`)}
+                    Together
+                  </th>
+                </tr>
+              )}
+              <tr>
+                <th scope="col" className={b ? 'pt-3' : ''}>
+                  <span className="sr-only">Player</span>
+                </th>
+                {band.map((g) => {
+                  const icon = (
+                    <Image
+                      src={`/doodles/notebook/${g}.svg`}
+                      alt=""
+                      width={24}
+                      height={24}
+                      className="mx-auto h-5 w-5 max-w-none sm:h-6 sm:w-6"
+                    />
+                  )
+                  return (
+                    <th
+                      key={g}
+                      scope="col"
+                      className={`pb-1.5 font-normal ${b && !shared.length ? 'pt-3' : ''} ${rule(g)}`}
+                    >
+                      {onGame ? (
+                        <button
+                          type="button"
+                          aria-label={GAMES[g].title}
+                          aria-pressed={game === g}
+                          onClick={() => onGame(g)}
+                          {...tip.on(game === g ? 'Show all games' : GAMES[g].title)}
+                          className={
+                            'rounded-lg border-b-2 p-1 hover:bg-[var(--ink-paper)] sm:p-1.5 ' +
+                            (game === g ? 'border-[var(--game-color)] bg-[var(--ink-paper)]' : 'border-transparent')
+                          }
+                        >
+                          {icon}
+                        </button>
+                      ) : (
+                        <Link
+                          href={GAMES[g].url + q}
+                          aria-label={GAMES[g].title}
+                          className="inline-block"
+                          {...tip.on(`Play ${GAMES[g].title}`)}
+                        >
+                          {icon}
+                        </Link>
+                      )}
+                    </th>
+                  )
+                })}
+              </tr>
+              {names.map((n) => (
+                <tr key={n} className={n === me ? 'bg-[var(--ink-paper)]' : ''}>
+                  <th scope="row" {...tip.on(n)} className="rounded-l-md px-1 py-1.5 text-left text-sm font-medium">
+                    <span className={`flex items-center gap-1.5 ${color ? 'max-w-[6.5rem]' : 'max-w-[5.5rem]'}`}>
+                      {color && (
+                        <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color(n) }} />
+                      )}
+                      <span className="truncate">{n}</span>
+                    </span>
+                  </th>
+                  {band.map((g, i) => {
+                    const r = rows.find((x) => x.name === n && x.game === g)
+                    const top = !marks && r && compareResults(r, best.get(g)!) === 0
+                    const edge = i === band.length - 1 ? 'rounded-r-md' : ''
+                    return (
+                      <td
+                        key={g}
+                        className={
+                          `px-0.5 py-1.5 text-center leading-tight tabular-nums transition-opacity ${edge} ${rule(g)} ` +
+                          `${game !== 'all' && game !== g ? 'opacity-35' : ''} ` +
+                          (top ? 'font-semibold text-[var(--ink-text)]' : 'text-[var(--ink-muted)]')
+                        }
                       >
-                        {ownWords(r)}
-                      </span>
-                    ) : marks && shownScore(r) ? (
-                      <span
-                        className="font-semibold whitespace-nowrap text-[var(--ink-text)]"
-                        {...tip.on(`${n} · ${GAMES[g].title} · ${resultLabel(r!)} ${GAMES[g].unit}`)}
-                      >
-                        {shownScore(r)}
-                      </span>
-                    ) : marks ? (
-                      <span
-                        {...tip.on(
-                          `${n} · ${GAMES[g].title} · ${STATE_NAME[!r && started(n, g) ? 'started' : playState(r)]}`,
+                        {marks && r && ownWords(r) !== undefined ? (
+                          <span
+                            className="font-semibold text-[var(--ink-text)]"
+                            {...tip.on(`${n} · ${GAMES[g].title} · ${wordsLabel(r)}`)}
+                          >
+                            {ownWords(r)}
+                          </span>
+                        ) : marks && shownScore(r) ? (
+                          <span
+                            className="font-semibold whitespace-nowrap text-[var(--ink-text)]"
+                            {...tip.on(`${n} · ${GAMES[g].title} · ${resultLabel(r!)} ${GAMES[g].unit}`)}
+                          >
+                            {shownScore(r)}
+                          </span>
+                        ) : marks ? (
+                          <span
+                            {...tip.on(
+                              `${n} · ${GAMES[g].title} · ${STATE_NAME[!r && started(n, g) ? 'started' : playState(r)]}`,
+                            )}
+                          >
+                            <Mark state={!r && started(n, g) ? 'started' : playState(r)} size={16} />
+                          </span>
+                        ) : r ? (
+                          <span
+                            className="whitespace-nowrap"
+                            {...tip.on(
+                              <>
+                                {n} · {GAMES[g].title}
+                                <span className="block font-semibold">
+                                  {resultLabel(r)}
+                                  {top && ' · best'}
+                                </span>
+                              </>,
+                            )}
+                          >
+                            {cellLabel(r)}
+                          </span>
+                        ) : (
+                          '–'
                         )}
-                      >
-                        <Mark state={!r && started(n, g) ? 'started' : playState(r)} size={16} />
-                      </span>
-                    ) : r ? (
-                      <span
-                        className="whitespace-nowrap"
-                        {...tip.on(
-                          <>
-                            {n} · {GAMES[g].title}
-                            <span className="block font-semibold">
-                              {resultLabel(r)}
-                              {top && ' · best'}
-                            </span>
-                          </>,
-                        )}
-                      >
-                        {cellLabel(r)}
-                      </span>
-                    ) : (
-                      '–'
-                    )}
-                  </td>
-                )
-              })}
-            </tr>
-          ))}
-        </tbody>
+                      </td>
+                    )
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          )
+        })}
       </table>
       {tip.el}
     </div>
