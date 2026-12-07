@@ -10,7 +10,9 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import { headcountOutcome, initialPie, rooms, roomPoints, type Party, type Question, type Guess } from '@/lib/headcount'
+import { useMute } from '@/lib/clone-mute'
 import { runKey } from '@/lib/daily/saved-run'
+import { headcountMute, headcountSfx, toggleHeadcountSound } from '@/lib/headcount-sound'
 import { boardUrl, getPlayer, logResult, type BoardRow } from '@/lib/results'
 import { DoorScene, ExteriorScene, FoyerScene, RoomScene } from './scenes'
 import './headcount.css'
@@ -89,33 +91,6 @@ function roomVerdict(pts: number, seed: number): string {
   return missed[Math.abs(seed) % missed.length]!
 }
 
-/** Plays a brief Web Audio tone or chord when sound is enabled. */
-function playTone(enabled: boolean, notes: number[], duration = 0.08, type: OscillatorType = 'triangle') {
-  if (!enabled || typeof window === 'undefined') return
-  try {
-    const AudioCtx =
-      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
-    if (!AudioCtx) return
-    const ctx = new AudioCtx()
-    notes.forEach((freq, idx) => {
-      const osc = ctx.createOscillator()
-      const gain = ctx.createGain()
-      const start = ctx.currentTime + idx * 0.065
-      osc.type = type
-      osc.frequency.value = freq
-      gain.gain.setValueAtTime(0.06, start)
-      gain.gain.exponentialRampToValueAtTime(0.001, start + duration)
-      osc.connect(gain)
-      gain.connect(ctx.destination)
-      osc.start(start)
-      osc.stop(start + duration)
-      if (idx === notes.length - 1) osc.onended = () => ctx.close().catch(() => {})
-    })
-  } catch {
-    // Audio context blocked or unavailable
-  }
-}
-
 /** Renders headcountgame.com's pixel-square tactile slider for split and practice rounds. */
 function TactileSlider({
   value,
@@ -141,8 +116,16 @@ function TactileSlider({
 
   const startDrag = (startX: number) => {
     setDragging(true)
-    onChange(valueAt(startX))
-    const onMove = (e: PointerEvent) => onChange(valueAt(e.clientX))
+    // The slider ticks each time the value crosses a multiple of 5.
+    let last = value
+    const move = (x: number) => {
+      const v = valueAt(x)
+      if (Math.floor(v / 5) !== Math.floor(last / 5)) headcountSfx('tick')
+      last = v
+      onChange(v)
+    }
+    move(startX)
+    const onMove = (e: PointerEvent) => move(e.clientX)
     const onUp = () => {
       setDragging(false)
       window.removeEventListener('pointermove', onMove)
@@ -199,13 +182,7 @@ function TactileSlider({
 }
 
 /** Renders an interactive stacked percentage bar with draggable dividers for the `pie` room. */
-function PieEditor({
-  values,
-  onChange,
-}: {
-  values: number[]
-  onChange: (next: number[]) => void
-}) {
+function PieEditor({ values, onChange }: { values: number[]; onChange: (next: number[]) => void }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const total = Math.max(
     1,
@@ -218,6 +195,7 @@ function PieEditor({
     const rect = track.getBoundingClientRect()
     const snapshot = [...values]
     const pairSum = (snapshot[dividerIndex] ?? 0) + (snapshot[dividerIndex + 1] ?? 0)
+    let last = snapshot[dividerIndex] ?? 0
 
     const onMove = (clientX: number) => {
       const deltaPct = Math.round(((clientX - startX) / Math.max(1, rect.width)) * 100)
@@ -225,6 +203,8 @@ function PieEditor({
       const next = [...snapshot]
       next[dividerIndex] = left
       next[dividerIndex + 1] = pairSum - left
+      if (Math.floor(left / 5) !== Math.floor(last / 5)) headcountSfx('tick')
+      last = left
       onChange(next)
     }
 
@@ -288,15 +268,8 @@ function PieEditor({
 }
 
 /** Renders the 3-step How It Works foyer walkthrough with an interactive practice round. */
-function WalkthroughScreen({
-  soundOn,
-  onToggleSound,
-  onClose,
-}: {
-  soundOn: boolean
-  onToggleSound: () => void
-  onClose: () => void
-}) {
+function WalkthroughScreen({ onClose }: { onClose: () => void }) {
+  const soundOn = useMute(headcountMute)
   const [step, setStep] = useState(0)
   const [practiceVal, setPracticeVal] = useState(50)
   const [practiceLocked, setPracticeLocked] = useState(false)
@@ -318,7 +291,7 @@ function WalkthroughScreen({
             >
               ✕
             </button>
-            <button type="button" onClick={onToggleSound} aria-pressed={soundOn} className="hc-top-btn">
+            <button type="button" onClick={toggleHeadcountSound} aria-pressed={soundOn} className="hc-top-btn">
               SOUND: {soundOn ? 'ON' : 'OFF'}
             </button>
           </div>
@@ -342,7 +315,7 @@ function WalkthroughScreen({
                 type="button"
                 className="hc-btn hc-btn--primary"
                 onClick={() => {
-                  playTone(soundOn, [880], 0.05)
+                  headcountSfx('click')
                   setStep(1)
                 }}
               >
@@ -369,7 +342,7 @@ function WalkthroughScreen({
                     }}
                   />
                 </div>
-                <p className="m-0 text-xs font-bold tracking-wider uppercase text-[#f4ede4]">You: {practiceVal}%</p>
+                <p className="m-0 text-xs font-bold tracking-wider text-[#f4ede4] uppercase">You: {practiceVal}%</p>
                 {practiceLocked && (
                   <div className="grid gap-1.5">
                     <div className="flex items-center justify-between gap-3">
@@ -391,10 +364,10 @@ function WalkthroughScreen({
                 className="hc-btn hc-btn--primary"
                 onClick={() => {
                   if (!practiceLocked) {
-                    playTone(soundOn, [523, 659, 784], 0.14)
+                    headcountSfx('reveal')
                     setPracticeLocked(true)
                   } else {
-                    playTone(soundOn, [880], 0.05)
+                    headcountSfx('click')
                     setStep(2)
                   }
                 }}
@@ -426,7 +399,7 @@ function WalkthroughScreen({
                 type="button"
                 className="hc-btn hc-btn--primary"
                 onClick={() => {
-                  playTone(soundOn, [880], 0.05)
+                  headcountSfx('click')
                   onClose()
                 }}
               >
@@ -445,7 +418,6 @@ function Room({
   q,
   roomIndex,
   partyNumber,
-  soundOn,
   onGuess,
   loadDraft,
   onDraft,
@@ -453,7 +425,6 @@ function Room({
   q: Question
   roomIndex: number
   partyNumber: number
-  soundOn: boolean
   onGuess: (g: Guess) => void
   // Restore and keep the room's unsent answer across help opening and closing, which unmounts the room.
   loadDraft: () => number[] | undefined
@@ -531,7 +502,7 @@ function Room({
                   disabled={!filled}
                   onClick={() => {
                     if (!filled) return
-                    playTone(soundOn, [600], 0.04, 'square')
+                    headcountSfx('near')
                     setValues((prev) => prev.filter((_, idx) => idx !== slot))
                   }}
                   className={`hc-slot${filled ? ' hc-slot--filled' : ''}`}
@@ -550,7 +521,7 @@ function Room({
                   key={opt}
                   type="button"
                   onClick={() => {
-                    playTone(soundOn, [880], 0.04)
+                    headcountSfx('click')
                     setValues((prev) => [...prev, idx])
                   }}
                   className="hc-btn"
@@ -565,7 +536,7 @@ function Room({
               type="button"
               disabled={values.length === 0}
               onClick={() => {
-                playTone(soundOn, [600], 0.04, 'square')
+                headcountSfx('near')
                 setValues((prev) => prev.slice(0, -1))
               }}
               className="hc-btn"
@@ -673,6 +644,7 @@ function RoomReveal({
   seed,
   isLast,
   onNext,
+  onLand,
 }: {
   q: Question
   guess: Guess
@@ -680,6 +652,7 @@ function RoomReveal({
   seed: number
   isLast: boolean
   onNext: () => void
+  onLand: () => void
 }) {
   const [landed, setLanded] = useState(false)
 
@@ -689,6 +662,11 @@ function RoomReveal({
     const timer = setTimeout(() => setLanded(true), reduced ? 0 : 750)
     return () => clearTimeout(timer)
   }, [])
+
+  // Tells the parent when the points land, for the room's chime.
+  useEffect(() => {
+    if (landed) onLand()
+  }, [landed, onLand])
 
   const crowdLine =
     q.type === 'typical'
@@ -778,7 +756,7 @@ function RoomReveal({
             return (
               <div key={opt} className={`grid gap-1${missed ? ' opacity-45' : ''}`}>
                 <div className="flex justify-between">
-                  <span className={missed ? 'line-through text-[#f4ede4]/70' : isMin ? 'font-bold text-[#ff4f8b]' : ''}>
+                  <span className={missed ? 'text-[#f4ede4]/70 line-through' : isMin ? 'font-bold text-[#ff4f8b]' : ''}>
                     {opt}
                     {picked ? ' · your pick' : ''}
                   </span>
@@ -904,8 +882,9 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
     }
   })
   const [reveal, setReveal] = useState(false)
+  const chimed = useRef(new Set<number>())
   const [entered, setEntered] = useState(false)
-  const [soundOn, setSoundOn] = useState(true)
+  const soundOn = useMute(headcountMute)
   const [helpOpen, setHelpOpen] = useState(false)
   const [showGuesses, setShowGuesses] = useState(false)
   const [showPointsHow, setShowPointsHow] = useState(false)
@@ -966,11 +945,7 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
   if (helpOpen) {
     return (
       <div className="hc-board" data-testid="headcount-party">
-        <WalkthroughScreen
-          soundOn={soundOn}
-          onToggleSound={() => setSoundOn((s) => !s)}
-          onClose={() => setHelpOpen(false)}
-        />
+        <WalkthroughScreen onClose={() => setHelpOpen(false)} />
       </div>
     )
   }
@@ -997,12 +972,7 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
                 >
                   ?
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setSoundOn((s) => !s)}
-                  aria-pressed={soundOn}
-                  className="hc-top-btn"
-                >
+                <button type="button" onClick={toggleHeadcountSound} aria-pressed={soundOn} className="hc-top-btn">
                   SOUND: {soundOn ? 'ON' : 'OFF'}
                 </button>
               </div>
@@ -1031,7 +1001,7 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
                 type="button"
                 className="hc-btn hc-btn--primary hc-btn--two"
                 onClick={() => {
-                  playTone(soundOn, [440, 554, 659], 0.09)
+                  headcountSfx('door')
                   setEntered(true)
                 }}
               >
@@ -1122,12 +1092,7 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
                 >
                   ?
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setSoundOn((s) => !s)}
-                  aria-pressed={soundOn}
-                  className="hc-top-btn"
-                >
+                <button type="button" onClick={toggleHeadcountSound} aria-pressed={soundOn} className="hc-top-btn">
                   SOUND: {soundOn ? 'ON' : 'OFF'}
                 </button>
               </div>
@@ -1145,18 +1110,12 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
                   q={q}
                   roomIndex={index}
                   partyNumber={puzzle.number}
-                  soundOn={soundOn}
                   loadDraft={() => drafts.current[index]}
                   onDraft={(values) => {
                     drafts.current[index] = values
                   }}
                   onGuess={(guess) => {
                     const next = [...moves, guess]
-                    const pts = roomPoints(q, guess, puzzle.number)!
-                    if (pts >= 20) playTone(soundOn, [523, 659, 784, 1047, 1319], 0.14)
-                    else if (pts >= 15) playTone(soundOn, [523, 659, 784, 1047], 0.11)
-                    else if (pts >= 8) playTone(soundOn, [523, 659, 784], 0.09)
-                    else playTone(soundOn, [440, 220], 0.15)
                     pending.current = next.length === rooms.length
                     try {
                       if (pending.current) localStorage.setItem(pendingKey, '1')
@@ -1175,8 +1134,18 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
                   pts={activePts!}
                   seed={puzzle.number * 5 + index}
                   isLast={index === 4}
+                  onLand={() => {
+                    // Like the original, the room's chime sounds once the points land, once per room even if the
+                    // reveal remounts: great and perfect add an ooh or a boom.
+                    if (chimed.current.has(index)) return
+                    chimed.current.add(index)
+                    const p = activePts!
+                    headcountSfx(p >= 20 ? 'perfect' : p >= 15 ? 'great' : p >= 8 ? 'reveal' : 'miss')
+                    if (p >= 20) headcountSfx('boom')
+                    else if (p >= 15) headcountSfx('ooh')
+                  }}
                   onNext={() => {
-                    playTone(soundOn, [880], 0.05)
+                    headcountSfx('click')
                     setReveal(false)
                   }}
                 />
@@ -1236,12 +1205,7 @@ export default function HeadcountPlay({ puzzle }: { puzzle: Party }) {
               >
                 ?
               </button>
-              <button
-                type="button"
-                onClick={() => setSoundOn((s) => !s)}
-                aria-pressed={soundOn}
-                className="hc-top-btn"
-              >
+              <button type="button" onClick={toggleHeadcountSound} aria-pressed={soundOn} className="hc-top-btn">
                 SOUND: {soundOn ? 'ON' : 'OFF'}
               </button>
             </div>

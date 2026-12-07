@@ -24,6 +24,8 @@ import {
   type KrillionJudgment,
 } from '@/lib/krillion'
 import { nextSiteMidnight, shiftDay, siteDay } from '@/lib/daily'
+import { useMute } from '@/lib/clone-mute'
+import { krillionMute, krillionSfx } from '@/lib/krillion-sound'
 import KrillionReview from './KrillionReview'
 export type { KrillionPuzzle } from '@/lib/krillion'
 import type { KrillionPuzzle } from '@/lib/krillion'
@@ -185,10 +187,14 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
           input.current?.focus()
           return
         }
-        if (data.accepted) return finish(data)
+        if (data.accepted) {
+          krillionSfx('submit')
+          return finish(data)
+        }
         if (final || Date.now() >= (current.current.endsAt ?? 0)) return finish({ ...data, answer, score: 0 })
         setMessage(`"${answer.length > 40 ? `${answer.slice(0, 40)}…` : answer}": no echo. try again`)
         setMissTick((t) => t + 1)
+        krillionSfx('reject')
         input.current?.focus()
         input.current?.select()
       }
@@ -255,6 +261,7 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
     return () => cancelAnimationFrame(frame)
   }, [clock, run, puzzle.answerMs, finish, submit, setRun])
   function next() {
+    krillionSfx(run.phase === 'ready' ? 'begin' : run.outcomes.length === 7 ? 'surface' : 'descend')
     setMessage('')
     setClock(Date.now())
     markPracticeIfFuture('krillion', dailyDay)
@@ -264,6 +271,33 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
   const shelf = saved.index === run.index ? saved.list : []
   // Like the original's sonar, the clock turns hot for its last 3 seconds.
   const hot = remaining <= 3050
+  // Like the original, each landed round sinks and then lands by tier, and the last 3 seconds tick once a second.
+  const soundOn = useMute(krillionMute)
+  const seen = useRef(run.outcomes.length),
+    ticked = useRef(0)
+  const rounds = run.outcomes.length,
+    tier = run.outcomes.at(-1)?.tier,
+    tickSec =
+      run.phase === 'answering' && hot && !previewing && run.pausedAt === undefined ? Math.ceil(remaining / 1000) : 0
+  useEffect(() => {
+    const first = rounds > seen.current
+    seen.current = rounds
+    if (!first) return
+    if (!tier) return krillionSfx('miss')
+    krillionSfx('sink')
+    const id = setTimeout(
+      () =>
+        krillionSfx(
+          tier === 'krillion' ? 'krillion' : tier === 'plankton' || tier === 'tooclever' ? 'land_small' : 'land_big',
+        ),
+      1300,
+    )
+    return () => clearTimeout(id)
+  }, [rounds, tier])
+  useEffect(() => {
+    if (tickSec && tickSec !== ticked.current) krillionSfx('tick')
+    ticked.current = tickSec
+  }, [tickSec])
   const button = 'krillion-action'
   const tierOf = (r: KrillionResult) =>
     r.tier ? KRILLION_TIERS[r.tier] : { ...KRILLION_MISS, name: 'Nothing landed', score: 0, blurb: '' }
@@ -360,6 +394,30 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
         data-phase={run.phase}
         style={{ backgroundColor: total >= 400 ? '#040a14' : total >= 100 ? '#09263e' : '#164765' }}
       >
+        <button
+          type="button"
+          className="krillion-mute"
+          onClick={() => krillionMute.set(!soundOn)}
+          aria-label="Sound"
+          aria-pressed={soundOn}
+          style={{ position: 'absolute', top: 8, right: 8, zIndex: 5, width: 36, height: 32, color: '#9bafd0' }}
+        >
+          <svg
+            viewBox="0 0 20 16"
+            width="20"
+            height="16"
+            fill="currentColor"
+            shapeRendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path d="M2 6h3l4-4v12l-4-4H2z" />
+            {soundOn ? (
+              <path d="M12 5h2v6h-2zM15 3h2v10h-2z" />
+            ) : (
+              <path d="M12 5h2v2h-2zM14 7h2v2h-2zM16 5h2v2h-2zM12 9h2v2h-2zM16 9h2v2h-2z" />
+            )}
+          </svg>
+        </button>
         {(run.phase === 'ready' || total === 0) && (
           <div className="krillion-sky">
             <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -423,7 +481,6 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
           </span>
         </div>
         <div className="krillion-console space-y-5">
-
           {run.phase === 'ready' ? (
             <>
               <details className="krillion-how">
@@ -731,112 +788,117 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
                   descending · the clock starts in <strong>{previewSec}</strong>
                 </div>
               ) : (
-              <form
-                className={`krillion-answer-form krillion-dock-in${missTick > 0 ? ' krillion-crt-zap' : ''}`}
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  void submit(remaining <= 0)
-                }}
-              >
-                <div role="timer" aria-label="Seconds remaining" className="krillion-timer tabular-nums" data-hot={hot}>
-                  <span className="krillion-sweep" aria-hidden="true" />
-                  <span className="relative">{Math.ceil(remaining / 1000)}</span>
-                </div>
-                <label className="krillion-input">
-                  <span className="sr-only">Your answer</span>
-                  <input
-                    ref={input}
-                    aria-label="Your answer"
-                    placeholder="type one answer…"
-                    autoComplete="off"
-                    autoCapitalize="off"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    enterKeyHint="go"
-                    maxLength={256}
-                    readOnly={busy}
-                    disabled={previewing || remaining <= 0}
-                    value={run.draft}
-                    onChange={(e) => {
-                      setFix(null)
-                      setRun((r) => ({ ...r, draft: e.target.value }))
-                    }}
-                    className="block w-full rounded border bg-[var(--ink-bg)] p-3"
-                  />
-                  <span className="krillion-fuse" data-hot={hot} aria-hidden="true">
-                    <i style={{ transform: `scaleX(${remaining / puzzle.answerMs})` }} />
-                  </span>
-                  {run.draft && !busy && (
-                    <button
-                      type="button"
-                      aria-label="Clear answer"
-                      className="krillion-clear"
-                      onPointerDown={(e) => e.preventDefault()}
-                      onClick={() => {
-                        setRun((r) => ({ ...r, draft: '' }))
-                        setMessage('')
-                        setFix(null)
-                        input.current?.focus()
-                      }}
-                    >
-                      ×
-                    </button>
-                  )}
-                </label>
-                <button
-                  aria-label="Dive · submit answer"
-                  className={button}
-                  disabled={busy || previewing || remaining <= 0}
+                <form
+                  className={`krillion-answer-form krillion-dock-in${missTick > 0 ? ' krillion-crt-zap' : ''}`}
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    void submit(remaining <= 0)
+                  }}
                 >
-                  {busy ? 'Checking…' : 'DIVE'}
-                </button>
-                {fix && fix.to === run.draft ? (
-                  <p role="status" className="krillion-fix">
-                    <span>
-                      “{fix.from}” → “{fix.to}”
-                    </span>
-                    <span>submit again to confirm · or edit</span>
-                  </p>
-                ) : (
-                  message && (
-                    <p key={missTick} role="status" className={missTick > 0 ? 'krillion-reject-jolt' : undefined}>
-                      {message}
-                    </p>
-                  )
-                )}
-                <div className="krillion-saved" aria-label="Saved answers">
-                  <button
-                    type="button"
-                    className="krillion-chip"
-                    disabled={!run.draft.trim() || shelf.includes(run.draft.trim())}
-                    onPointerDown={(e) => e.preventDefault()}
-                    onClick={() => {
-                      const a = run.draft.trim()
-                      setSaved({ index: run.index, list: [a, ...shelf].slice(0, 5) })
-                      input.current?.focus()
-                    }}
+                  <div
+                    role="timer"
+                    aria-label="Seconds remaining"
+                    className="krillion-timer tabular-nums"
+                    data-hot={hot}
                   >
-                    ☆ Save
+                    <span className="krillion-sweep" aria-hidden="true" />
+                    <span className="relative">{Math.ceil(remaining / 1000)}</span>
+                  </div>
+                  <label className="krillion-input">
+                    <span className="sr-only">Your answer</span>
+                    <input
+                      ref={input}
+                      aria-label="Your answer"
+                      placeholder="type one answer…"
+                      autoComplete="off"
+                      autoCapitalize="off"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      enterKeyHint="go"
+                      maxLength={256}
+                      readOnly={busy}
+                      disabled={previewing || remaining <= 0}
+                      value={run.draft}
+                      onChange={(e) => {
+                        setFix(null)
+                        setRun((r) => ({ ...r, draft: e.target.value }))
+                      }}
+                      className="block w-full rounded border bg-[var(--ink-bg)] p-3"
+                    />
+                    <span className="krillion-fuse" data-hot={hot} aria-hidden="true">
+                      <i style={{ transform: `scaleX(${remaining / puzzle.answerMs})` }} />
+                    </span>
+                    {run.draft && !busy && (
+                      <button
+                        type="button"
+                        aria-label="Clear answer"
+                        className="krillion-clear"
+                        onPointerDown={(e) => e.preventDefault()}
+                        onClick={() => {
+                          setRun((r) => ({ ...r, draft: '' }))
+                          setMessage('')
+                          setFix(null)
+                          input.current?.focus()
+                        }}
+                      >
+                        ×
+                      </button>
+                    )}
+                  </label>
+                  <button
+                    aria-label="Dive · submit answer"
+                    className={button}
+                    disabled={busy || previewing || remaining <= 0}
+                  >
+                    {busy ? 'Checking…' : 'DIVE'}
                   </button>
-                  {shelf.map((a) => (
+                  {fix && fix.to === run.draft ? (
+                    <p role="status" className="krillion-fix">
+                      <span>
+                        “{fix.from}” → “{fix.to}”
+                      </span>
+                      <span>submit again to confirm · or edit</span>
+                    </p>
+                  ) : (
+                    message && (
+                      <p key={missTick} role="status" className={missTick > 0 ? 'krillion-reject-jolt' : undefined}>
+                        {message}
+                      </p>
+                    )
+                  )}
+                  <div className="krillion-saved" aria-label="Saved answers">
                     <button
-                      key={a}
                       type="button"
-                      title={a}
                       className="krillion-chip"
+                      disabled={!run.draft.trim() || shelf.includes(run.draft.trim())}
                       onPointerDown={(e) => e.preventDefault()}
                       onClick={() => {
-                        setRun((r) => ({ ...r, draft: a }))
-                        setMessage('')
-                        setFix(null)
+                        const a = run.draft.trim()
+                        setSaved({ index: run.index, list: [a, ...shelf].slice(0, 5) })
                         input.current?.focus()
                       }}
                     >
-                      {a}
+                      ☆ Save
                     </button>
-                  ))}
-                </div>
-              </form>
+                    {shelf.map((a) => (
+                      <button
+                        key={a}
+                        type="button"
+                        title={a}
+                        className="krillion-chip"
+                        onPointerDown={(e) => e.preventDefault()}
+                        onClick={() => {
+                          setRun((r) => ({ ...r, draft: a }))
+                          setMessage('')
+                          setFix(null)
+                          input.current?.focus()
+                        }}
+                      >
+                        {a}
+                      </button>
+                    ))}
+                  </div>
+                </form>
               )}
             </>
           )}

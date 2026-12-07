@@ -10,6 +10,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import { runKey } from '@/lib/daily/saved-run'
+import { useMute } from '@/lib/clone-mute'
+import { kabloomMute, kabloomSfx } from '@/lib/kabloom-sound'
 import { logResult } from '@/lib/results'
 import { judgeKabloom, kabloomClock, KABLOOM_ROUNDS, type KabloomPuzzle, type KabloomRun } from '@/lib/kabloom'
 import { KabloomScene } from './KabloomScene'
@@ -82,10 +84,12 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
   const [hint, setHint] = useState<{ text: string; label: string } | null>(null)
   const [shakeCount, setShakeCount] = useState(0)
   const [helpOpen, setHelpOpen] = useState(false)
-  const [muted, setMuted] = useState(false)
+  const muted = !useMute(kabloomMute)
   const [copiedFlash, setCopiedFlash] = useState(false)
   const [showUsed, setShowUsed] = useState(false)
   const input = useRef<HTMLInputElement>(null)
+  const spent = useRef(0)
+  const prev = useRef({ over: run.over, n: run.moves.length })
   const round = run.moves.length
   const clock = run.start === null ? null : kabloomClock(puzzle, run.start, now)
   const answering = !run.over && !!clock && clock.reading === 0 && clock.left > 0
@@ -118,6 +122,33 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
     if (answering) input.current?.focus()
   }, [answering, round])
 
+  // Like kabloom.io, every button press clicks, and a cleared round survives, the summit chimes, and a lost climb erupts.
+  useEffect(() => {
+    const click = (e: PointerEvent) => {
+      if (e.target instanceof Element && e.target.closest('button:not(:disabled), a.btn, a.tile, .pill, [data-click]'))
+        kabloomSfx('click')
+    }
+    document.addEventListener('pointerdown', click, { capture: true })
+    return () => document.removeEventListener('pointerdown', click, { capture: true })
+  }, [])
+  useEffect(() => {
+    const p = prev.current
+    prev.current = { over: run.over, n: run.moves.length }
+    if (run.over && !p.over && run.moves.length === KABLOOM_ROUNDS) return kabloomSfx('summit')
+    if (run.over && !p.over) {
+      kabloomSfx('kaboom')
+      const id = setTimeout(() => kabloomSfx('laugh'), 500)
+      return () => clearTimeout(id)
+    }
+    if (run.moves.length > p.n) kabloomSfx('survive')
+  }, [run.over, run.moves.length])
+
+  // The last 5 seconds of the answer clock tick once a second.
+  const tickSec = answering && clock && clock.left <= 5000 ? Math.ceil(clock.left / 1000) : 0
+  useEffect(() => {
+    if (tickSec) kabloomSfx('tick')
+  }, [tickSec])
+
   /** Judges an answer for the open round: clears it, or explains why not and leaves the clock running. */
   function send(text: string, confirm: boolean) {
     if (!answering || run.start === null || !text.trim()) return
@@ -136,11 +167,17 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
     if (v.kind !== 'clear') {
       setShakeCount((c) => c + 1)
       input.current?.select()
+      if (v.kind !== 'spent') kabloomSfx('nope')
+      else {
+        kabloomSfx('stamp')
+        if (++spent.current >= 2) kabloomSfx('laugh')
+      }
       return setNote(v.kind === 'spent' ? `${label(v.id)} is already used.` : 'Not this one. Try again.')
     }
     const t = Date.now()
     const moves = [...run.moves, { id: v.id, ms: Math.min(puzzle.answerMs, t - run.start - puzzle.readingMs) }]
     const summit = moves.length === KABLOOM_ROUNDS
+    spent.current = 0
     setDraft('')
     setNow(t)
     setNote(`${label(v.id)} clears round ${moves.length}.`)
@@ -152,7 +189,13 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
   const canGiveUp = answering && !!clock && puzzle.answerMs - clock.left >= 6000
 
   const cleared = run.moves.length
-  const mood = stageMood(run.over, cleared, run.start !== null || cleared > 0, clock?.left ?? puzzle.answerMs, puzzle.answerMs)
+  const mood = stageMood(
+    run.over,
+    cleared,
+    run.start !== null || cleared > 0,
+    clock?.left ?? puzzle.answerMs,
+    puzzle.answerMs,
+  )
   const shareGrid =
     '🟩'.repeat(cleared) + (cleared < KABLOOM_ROUNDS ? '💥' + '⬜'.repeat(KABLOOM_ROUNDS - cleared - 1) : '🌋')
   const share = `Kabloom · ${puzzle.date}\n${shareGrid}\n${cleared}/${KABLOOM_ROUNDS} · sfjc.dev/games/kabloom`
@@ -182,7 +225,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
           <h1 className="kb-logo">Kabloom</h1>
           <button
             type="button"
-            onClick={() => setMuted((m) => !m)}
+            onClick={() => kabloomMute.set(muted)}
             aria-label={muted ? 'Unmute sound' : 'Mute sound'}
             aria-pressed={muted}
             className="kb-sign-btn"
@@ -223,9 +266,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                             shapeRendering="crispEdges"
                           >
                             <rect x="0" y="0" width="1" height="9" fill="#bfa675" className="kb-flag__pole" />
-                            {(done || active) && (
-                              <path d="M1 0h4v2.5h-2.5v1h-1.5z" className="kb-flag__cloth" />
-                            )}
+                            {(done || active) && <path d="M1 0h4v2.5h-2.5v1h-1.5z" className="kb-flag__cloth" />}
                           </svg>
                         )
                       })}

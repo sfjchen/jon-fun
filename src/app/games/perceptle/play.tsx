@@ -47,8 +47,8 @@ function shortestDeltaDeg(deg: number): number {
   return ((deg + 540) % 360) - 180
 }
 
-/** Plays a short sine click on a shared Web Audio context. */
-function playClick(ctx: AudioContext | null, whenSec: number, freq = 1000, gainVal = 0.45) {
+/** Plays a short sine click on a shared Web Audio context (the original's 1000 Hz at gain 0.5) (gameplay audio, so the sitewide mute leaves it on, like the original). */
+function playClick(ctx: AudioContext | null, whenSec: number, freq = 1000, gainVal = 0.5) {
   if (!ctx) return
   try {
     const osc = ctx.createOscillator()
@@ -98,22 +98,25 @@ function toLogical(canvas: HTMLCanvasElement, e: { clientX: number; clientY: num
 }
 
 /** Renders the 5-axis pentagon radar SVG matching Perceptle's original results chart. */
-function PerceptleRadar({
-  events,
-  scores,
-}: {
-  events: readonly PerceptleEventId[]
-  scores: readonly number[]
-}) {
+function PerceptleRadar({ events, scores }: { events: readonly PerceptleEventId[]; scores: readonly number[] }) {
   const pt = (i: number, r: number): [number, number] => {
     const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5
     return [180 + r * Math.cos(a), 168 + r * Math.sin(a)]
   }
   const poly = (radiusFn: (i: number) => number) =>
-    Array.from({ length: 5 }, (_, i) => pt(i, radiusFn(i)).map((v) => v.toFixed(1)).join(',')).join(' ')
+    Array.from({ length: 5 }, (_, i) =>
+      pt(i, radiusFn(i))
+        .map((v) => v.toFixed(1))
+        .join(','),
+    ).join(' ')
 
   return (
-    <svg className="mx-auto block w-full max-w-[340px]" viewBox="0 0 360 336" role="img" aria-label="Per-event score radar">
+    <svg
+      className="mx-auto block w-full max-w-[340px]"
+      viewBox="0 0 360 336"
+      role="img"
+      aria-label="Per-event score radar"
+    >
       {[0.25, 0.5, 0.75, 1].map((frac) => (
         <polygon
           key={frac}
@@ -1061,10 +1064,7 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
           {puzzle.events.map((id, i) => {
             const s = scores[i]
             return (
-              <li
-                key={id}
-                className="border border-[rgba(230,237,243,0.16)] bg-[#11161c] p-2"
-              >
+              <li key={id} className="border border-[rgba(230,237,243,0.16)] bg-[#11161c] p-2">
                 <div aria-hidden="true">{PERCEPTLE_META[id].emoji}</div>
                 <div className="text-xs text-[rgba(230,237,243,0.55)]">{PERCEPTLE_META[id].name}</div>
                 <div className="font-bold text-[#2ed9ff] tabular-nums">{s !== undefined ? s : '—'}</div>
@@ -1091,11 +1091,7 @@ export default function PerceptlePlay({ puzzle, dailyDay }: { puzzle: PerceptleP
             </Link>
           </div>
           <div className="flex items-center gap-6 pt-1 text-xs text-[rgba(230,237,243,0.55)]">
-            <button
-              type="button"
-              onClick={() => setHelpOpen(true)}
-              className="cursor-pointer hover:text-[#2ed9ff]"
-            >
+            <button type="button" onClick={() => setHelpOpen(true)} className="cursor-pointer hover:text-[#2ed9ff]">
               Help
             </button>
             <Link href="/games/perceptle/archive" className="hover:text-[#2ed9ff]">

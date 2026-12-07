@@ -10,6 +10,8 @@ import { SavedNote } from '@/components/daily/ScoreSync'
 import { chainleOutcome, chainlePoints } from '@/lib/chainle-score'
 import type { ChainlePuzzle } from '@/lib/daily/chainle'
 import { runKey } from '@/lib/daily/saved-run'
+import { chainleMute, chainleSfx } from '@/lib/chainle-sound'
+import { useMute } from '@/lib/clone-mute'
 import { logResult } from '@/lib/results'
 import './chainle.css'
 
@@ -366,6 +368,7 @@ function ChainCanvas({
   mounts,
   onLatch,
   onSettle,
+  onLink,
 }: {
   links: { a: number; b: number } | null
   animate: boolean
@@ -374,13 +377,14 @@ function ChainCanvas({
   className?: string
   mounts?: { a: MountSpec; b: MountSpec }
   onLatch?: () => void
-  onSettle?: () => void
+  onSettle?: (joined: boolean) => void
+  onLink?: (n: number) => void
 }) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const callbacksRef = useRef({ onLatch, onSettle })
+  const callbacksRef = useRef({ onLatch, onSettle, onLink })
   useEffect(() => {
-    callbacksRef.current = { onLatch, onSettle }
+    callbacksRef.current = { onLatch, onSettle, onLink }
   })
   const target = links ?? { a: 0, b: 0 }
 
@@ -411,6 +415,7 @@ function ChainCanvas({
     let sparks: Spark[] = []
     let held: { side: 0 | 1; idx: number } | null = null
     let holdAt = { x: 0, y: 0 }
+    let grabAt = { x: 0, y: 0 }
     let fedA = animate ? 0 : target.a
     let fedB = animate ? 0 : target.b
     let nextFeed = performance.now() + 45
@@ -463,9 +468,7 @@ function ChainCanvas({
     const clampHold = (hNode: { side: 0 | 1; idx: number }, pt: { x: number; y: number }) => {
       const other: 0 | 1 = hNode.side === 0 ? 1 : 0
       const maxLen = pitch * stretchFor(hNode.side) * 0.985
-      const limits: [{ x: number; y: number }, number][] = [
-        [hNode.side === 0 ? mountA : mountB, hNode.idx * maxLen],
-      ]
+      const limits: [{ x: number; y: number }, number][] = [[hNode.side === 0 ? mountA : mountB, hNode.idx * maxLen]]
       if (joined) {
         const countA = sides[hNode.side].length - 1
         const countB = sides[other].length - 1
@@ -625,6 +628,7 @@ function ChainCanvas({
             fedB++
             for (let i = 0; i < mult; i++) addNode(1, true)
           }
+          callbacksRef.current.onLink?.(Math.max(fedA, fedB) - 1)
           nextFeed = now + feedMs
         }
       } else if (animate && !joined && !settledAt) {
@@ -647,7 +651,7 @@ function ChainCanvas({
         const waitMs = joined ? 850 : target.a + target.b === 0 ? 250 : 520
         if (now - settledAt >= waitMs) {
           announced = true
-          callbacksRef.current.onSettle?.()
+          callbacksRef.current.onSettle?.(joined)
         }
       }
 
@@ -754,7 +758,8 @@ function ChainCanvas({
       }
       if (best) {
         held = { side: (best as { side: 0 | 1 }).side, idx: (best as { idx: number }).idx }
-        holdAt = pt
+        holdAt = grabAt = pt
+        chainleSfx('grab')
         canvas.setPointerCapture(e.pointerId)
         canvas.style.cursor = 'grabbing'
       }
@@ -775,6 +780,8 @@ function ChainCanvas({
     const onUp = (e: PointerEvent) => {
       if (!held) return
       held = null
+      const pull = Math.min(1, Math.hypot(holdAt.x - grabAt.x, holdAt.y - grabAt.y) / (pitch * 6))
+      if (pull > 0.12) chainleSfx('jangle', pull)
       if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId)
       canvas.style.cursor = ''
     }
@@ -898,7 +905,17 @@ function FitPlateInput({ value, ...rest }: InputHTMLAttributes<HTMLInputElement>
 }
 
 /** Animates a number with cubic ease-out, or snaps immediately when instant/reduced-motion is active. */
-function AnimatedNumber({ to, from = 0, duration = 0.8, instant = false }: { to: number; from?: number; duration?: number; instant?: boolean }) {
+function AnimatedNumber({
+  to,
+  from = 0,
+  duration = 0.8,
+  instant = false,
+}: {
+  to: number
+  from?: number
+  duration?: number
+  instant?: boolean
+}) {
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const [val, setVal] = useState(instant || reduced ? to : from)
   useEffect(() => {
@@ -917,6 +934,26 @@ function AnimatedNumber({ to, from = 0, duration = 0.8, instant = false }: { to:
   return <>{instant || reduced ? to : val}</>
 }
 
+/** Renders the mute switch, which keeps chainle.io's "Mute sound" wording and its saved choice. */
+function MuteSwitch() {
+  const on = useMute(chainleMute)
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={!on}
+      className="chainle-btn chainle-btn--secondary"
+      onClick={() => chainleMute.set(!on)}
+    >
+      {on ? 'Mute sound' : 'Unmute sound'}
+    </button>
+  )
+}
+
+/** Fixed anchor points for the 3 trio chains, kept stable so the chain canvas effect never restarts on re-render. */
+const TALLY_MOUNTS = [0, 1, 2].map((j) => ({ a: { x: 0.1 + j * 0.4, y: 0.05 }, b: { x: 0.5, y: 0.95 } }))
+const SPAN_MOUNTS = [0, 1, 2].map((j) => ({ a: { x: (j + 0.5) / 3, y: 0, offsetY: 60 }, b: { x: 0.5, y: 1, offsetY: -60 } }))
+
 export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   const key = runKey('chainle', puzzle.date, puzzle.date)
   const pendingKey = 'pending-result:' + key
@@ -926,6 +963,8 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   const [served, setServed] = useState<{ run: string; points: number[] }>({ run: '', points: [] })
   const [revealedIdx, setRevealedIdx] = useState<number | null>(null)
   const [linking, setLinking] = useState(false)
+  const finaleTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(finaleTimer.current), [])
   const [latched, setLatched] = useState(false)
   const [freshFinal, setFreshFinal] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -938,6 +977,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
   const inputShakeRef = useRef<HTMLInputElement>(null)
 
   function triggerShake() {
+    chainleSfx('error')
     const el = shakeRef.current ?? inputShakeRef.current
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     el.animate(
@@ -952,6 +992,22 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
       { duration: 380, easing: 'cubic-bezier(0.36, 0.07, 0.19, 0.97)' },
     )
   }
+
+  // Like chainle.io's buttons, a mouse hover ticks and a press clicks.
+  useEffect(() => {
+    const btn = (t: EventTarget | null) => (t instanceof Element ? t.closest('.chainle-btn:not(:disabled)') : null)
+    const over = (e: PointerEvent) => {
+      const b = e.pointerType === 'mouse' ? btn(e.target) : null
+      if (b && !(e.relatedTarget instanceof Node && b.contains(e.relatedTarget))) chainleSfx('hover')
+    }
+    const press = (e: MouseEvent) => btn(e.target) && chainleSfx('press')
+    document.addEventListener('pointerover', over)
+    document.addEventListener('click', press)
+    return () => {
+      document.removeEventListener('pointerover', over)
+      document.removeEventListener('click', press)
+    }
+  }, [])
 
   useEffect(() => {
     function restore() {
@@ -1041,7 +1097,14 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
         </p>
         <p className="chainle-home__date">{formatChainleDate(puzzle.date)}</p>
         <div className="chainle-home__actions">
-          <button type="button" className="chainle-btn chainle-btn--primary" onClick={() => setStarted(true)}>
+          <button
+            type="button"
+            className="chainle-btn chainle-btn--primary"
+            onClick={() => {
+              chainleSfx('arrive')
+              setStarted(true)
+            }}
+          >
             Play today&apos;s game
           </button>
         </div>
@@ -1129,6 +1192,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
             Open archive
           </Link>
           <p>Return to a date. Pick up where you left off.</p>
+          <MuteSwitch />
         </div>
       </section>
     )
@@ -1180,6 +1244,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
     }
 
     setNotice('')
+    chainleSfx('cast')
     const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setLatched(false)
     setLinking(!reduced)
@@ -1231,7 +1296,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
                         key={j}
                         className="chainle-tally__trio-chain"
                         links={{ a: lk, b: lk }}
-                        mounts={{ a: { x: 0.1 + j * 0.4, y: 0.05 }, b: { x: 0.5, y: 0.95 } }}
+                        mounts={TALLY_MOUNTS[j]!}
                         animate={false}
                         still
                       />
@@ -1270,6 +1335,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
           <Link href="/games/chainle/archive" className="chainle-btn chainle-btn--secondary">
             Browse archive
           </Link>
+          <MuteSwitch />
         </div>
         <p role="status" className="chainle-note">
           {notice}
@@ -1278,6 +1344,12 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
     )
   }
 
+  // A chain that settles unlatched slackens, or misses outright when no link was made.
+  const settle = (joined: boolean) => {
+    setLinking(false)
+    if (!joined) chainleSfx(roundLinks === 0 ? 'miss' : 'slack')
+  }
+  const chainleLink = (n: number) => chainleSfx('link', n)
   const format = FORMAT_INFO.find((f) => f.count === round.anchors.length) ?? FORMAT_INFO[0]
   const isOne = round.anchors.length === 1
   const isTrio = round.anchors.length === 3
@@ -1295,6 +1367,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
     readOnly: busy || isRevealed,
     onChange: (e) => {
       setGuess(e.target.value)
+      chainleSfx('key')
       if (notice) setNotice('')
     },
   }
@@ -1349,9 +1422,9 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
                   key={anchor}
                   className="chainle-trio-span__chain"
                   links={isRevealed ? { a: roundLinks, b: roundLinks } : null}
-                  mounts={{ a: { x: (j + 0.5) / 3, y: 0, offsetY: 60 }, b: { x: 0.5, y: 1, offsetY: -60 } }}
+                  mounts={SPAN_MOUNTS[j]!}
                   animate={isRevealed}
-                  {...(j === 0 && { onSettle: () => setLinking(false) })}
+                  {...(j === 0 && { onLink: chainleLink, onLatch: () => chainleSfx('latch'), onSettle: settle })}
                 />
               ))}
             </div>
@@ -1386,8 +1459,12 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
               className="chainle-gap"
               links={isRevealed ? { a: roundLinks, b: roundLinks } : null}
               animate={isRevealed}
-              onLatch={() => setLatched(true)}
-              onSettle={() => setLinking(false)}
+              onLink={chainleLink}
+              onLatch={() => {
+                chainleSfx('latch')
+                setLatched(true)
+              }}
+              onSettle={settle}
             />
           </div>
           <div
@@ -1458,7 +1535,10 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
                 className="chainle-btn chainle-btn--primary"
                 autoFocus
                 onClick={() => {
-                  if (revealedIdx === 4) setFreshFinal(true)
+                  if (revealedIdx === 4) {
+                    setFreshFinal(true)
+                    finaleTimer.current = setTimeout(() => chainleSfx('finale', total / 5000), 1650)
+                  } else chainleSfx('arrive')
                   setLatched(false)
                   setRevealedIdx(null)
                 }}
@@ -1471,6 +1551,7 @@ export default function ChainlePlay({ puzzle }: { puzzle: ChainlePuzzle }) {
       </div>
       <div className="chainle-round__choose">
         <Link href="/games/chainle/archive">Browse archive</Link>
+        <MuteSwitch />
       </div>
     </section>
   )

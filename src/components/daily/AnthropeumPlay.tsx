@@ -14,7 +14,45 @@ import ArtifactTimeline from './ArtifactTimeline'
 import AnthropeumResults from './AnthropeumResults'
 import { artifactHintText, hintsRemaining, revealArtifactHint, type ArtifactHints } from '@/lib/artifact-hints'
 import MapPicker from '@/components/daily/MapPicker'
+import { playSynth, soundOn } from '@/lib/sound'
 export type ArtifactDay = { date: string; artifacts: Artifact[] }
+const SOUND_KEY = 'anthropeum:sound:v1'
+const RUN_NOTES = [587.33, 659.25, 739.99, 880, 987.77, 1174.66, 1318.51, 1479.98, 1760]
+
+/**
+ * Plays the original's score sound: a rising D-major pentatonic run that slows for low scores,
+ * then a cadence by score tier (chord with sparkle, A to D, single F#, or a sad descent).
+ */
+function scoreSound(score: number) {
+  playSynth(
+    'anthropeum-score',
+    (k, t) => {
+      const o = Math.min(1, Math.max(0, score / 1e4)),
+        s = 3 + Math.round(o * 4),
+        c = 2 + Math.round(o * 6)
+      const l =
+        score >= 6000 ? 1 : score >= 3000 ? 1 + (0.55 * (6000 - score)) / 3000 : 1.8 + (0.8 * (3000 - score)) / 3000
+      const u = (e: number) => t + 0.85 * l * (e / 7) ** 1.15
+      const n = (at: number, f: number, dur: number, peak: number, to = f) =>
+        k.tone(at, f, dur, peak, 'triangle', to / f)
+      for (let i = 0; i < s; i++) n(u(i), RUN_NOTES[Math.round((i / (s - 1)) * c)]!, 0.14, 0.05 + 0.04 * (i / s))
+      const d = u(s) + (score >= 3000 && score < 6000 ? 0.09 : 0)
+      if (score >= 9000) {
+        ;[587.33, 739.99, 880, 1174.66].forEach((f, i) => n(d + i * 0.055, f, 0.75, 0.13))
+        ;[1760, 2349.32, 2959.96].forEach((f, i) => n(d + 0.2 + i * 0.07, f, 0.45, 0.05))
+      } else if (score >= 6000) {
+        n(d, 880, 0.3, 0.13)
+        n(d + 0.09, 1174.66, 0.6, 0.13)
+      } else if (score >= 3000) n(d, 739.99, 0.5, 0.12)
+      else {
+        n(d, 349.23, 0.22, 0.13)
+        n(d + 0.14, 293.66, 0.6, 0.14, 246.94)
+      }
+    },
+    { gain: 0.8 },
+  )
+}
+
 export default function AnthropeumPlay({ puzzle, dailyDay }: { puzzle: ArtifactDay; dailyDay: string }) {
   const storageKey = runKey('anthropeum', dailyDay, puzzle.date)
   const [run, setRun] = useState(() => {
@@ -25,6 +63,13 @@ export default function AnthropeumPlay({ puzzle, dailyDay }: { puzzle: ArtifactD
     }
   })
   const { guesses, round } = run
+  const [sound, setSound] = useState(() => {
+    try {
+      return localStorage.getItem(SOUND_KEY) !== 'off'
+    } catch {
+      return true
+    }
+  })
   const [started, setStarted] = useState(() => {
     try {
       return localStorage.getItem(`${storageKey}:started`) === '1' || guesses.length > 0
@@ -223,6 +268,41 @@ export default function AnthropeumPlay({ puzzle, dailyDay }: { puzzle: ArtifactD
           Round {round + 1} of {puzzle.artifacts.length}
         </p>
         <p className="text-right">
+          <button
+            type="button"
+            aria-pressed={sound}
+            aria-label="Score sound"
+            title={sound ? 'Mute the score sound' : 'Unmute the score sound'}
+            className="mr-3 align-middle"
+            onClick={() => {
+              setSound(!sound)
+              try {
+                localStorage.setItem(SOUND_KEY, sound ? 'off' : 'on')
+              } catch {}
+            }}
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M11 5 6 9H3v6h3l5 4V5z" />
+              {sound ? (
+                <>
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                  <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+                </>
+              ) : (
+                <path d="M17 9.5l4 5m0-5l-4 5" />
+              )}
+            </svg>
+          </button>
           <span className="anthro-eyebrow">Score</span>
           <strong className="ml-3 text-xl">{total.toLocaleString()}</strong>
         </p>
@@ -374,6 +454,7 @@ export default function AnthropeumPlay({ puzzle, dailyDay }: { puzzle: ArtifactD
               if (pin && year !== null) {
                 markPracticeIfFuture('anthropeum', dailyDay)
                 const total = artifactScore(artifact, pin, year).total
+                if (sound && soundOn()) scoreSound(total)
                 setRun((r) =>
                   r.round === round && r.guesses.length === round
                     ? { ...r, guesses: [...r.guesses, { pin, year, total }] }
