@@ -1,0 +1,426 @@
+/*
+ * Draws the home page's seasonal sky on 1 full-screen canvas: falling asterisk snow (or New Year's confetti), the
+ * snow pile that grows each day and that visitors wipe away by hovering or dragging a finger, and doodle fireworks.
+ * The canvas never takes clicks: wiping reads window pointer and touch events, and fireworks launch from taps on
+ * empty page space.
+ */
+
+export type SkyMode = {
+  /** Falling particles: asterisk snow, New Year's confetti, or none. */
+  fall: 'snow' | 'confetti' | 'none'
+  /** Full pile height as a fraction of the viewport, or 0 for no pile. */
+  pileTarget: number
+  /** Whether the pile refills itself as snow falls. */
+  pileGrows: boolean
+  /** Fireworks: a midnight show, occasional bursts, or none. Taps always launch one while not 'none'. */
+  fireworks: 'show' | 'occasional' | 'none'
+  /**
+   * Prefers-reduced-motion: about a third as many particles, falling at half speed without spinning, and a slower
+   * fireworks show.
+   */
+  reduced: boolean
+}
+
+type Flake = {
+  x: number
+  y: number
+  size: number
+  speed: number
+  sway: number
+  phase: number
+  rot: number
+  spin: number
+  alpha: number
+  color: string
+}
+type Puff = { x: number; y: number; vx: number; vy: number; rot: number; life: number }
+type Burst = { x: number; y: number; fromY: number; t: number; color: string; rays: number[] }
+
+const COL = 6
+const INK = '#1a1a1a'
+const SNOW_INK = '107, 99, 89'
+const COLORS = ['#e45a4f', '#9fd3a8', '#f7da21', '#a7c7e7', '#b39ddb']
+const STORE = 'sfjc-season-pile'
+/** Seconds the pile takes to refill from bare ground, besides what landing flakes add. */
+const REFILL_S = 420
+const ROCKET_S = 0.7
+const BURST_S = 1.6
+
+/** Returns a random number in [a, b). */
+function rand(a: number, b: number): number {
+  return a + Math.random() * (b - a)
+}
+
+/** Strokes a 6-armed asterisk (3 crossing lines), the site's snowflake. */
+function asterisk(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, rot: number) {
+  ctx.beginPath()
+  for (let k = 0; k < 3; k++) {
+    const a = rot + (k * Math.PI) / 3
+    const dx = (Math.cos(a) * size) / 2
+    const dy = (Math.sin(a) * size) / 2
+    ctx.moveTo(x - dx, y - dy)
+    ctx.lineTo(x + dx, y + dy)
+  }
+  ctx.stroke()
+}
+
+export class SeasonSky {
+  private mode: SkyMode
+  private w = 0
+  private h = 0
+  private pile: number[] = []
+  private flakes: Flake[] = []
+  private puffs: Puff[] = []
+  private bursts: Burst[] = []
+  private nextLaunch = 0
+  private last = 0
+  private raf = 0
+  private dead = false
+  private saveTimer = 0
+  private off: (() => void)[] = []
+
+  /** Sizes the canvas, restores the saved pile, starts listening for wipes and taps, and starts drawing. */
+  constructor(
+    private canvas: HTMLCanvasElement,
+    private ctx: CanvasRenderingContext2D,
+    mode: SkyMode,
+  ) {
+    this.mode = mode
+    this.resize()
+    this.restorePile()
+    const listen = <K extends keyof WindowEventMap>(type: K, fn: (e: WindowEventMap[K]) => void) => {
+      window.addEventListener(type, fn, { passive: true })
+      this.off.push(() => window.removeEventListener(type, fn))
+    }
+    listen('resize', () => this.resize())
+    listen('pointermove', (e) => {
+      if (e.pointerType !== 'touch') this.wipe(e.clientX, e.clientY, 60)
+    })
+    const touch = (e: TouchEvent) => {
+      for (const t of Array.from(e.changedTouches)) this.wipe(t.clientX, t.clientY, 70)
+    }
+    listen('touchstart', touch)
+    listen('touchmove', touch)
+    listen('pointerdown', (e) => this.tap(e))
+    listen('pagehide', () => this.savePile())
+    const vis = () => {
+      cancelAnimationFrame(this.raf)
+      if (document.hidden) {
+        this.savePile()
+      } else {
+        this.restorePile()
+        this.last = 0
+        this.raf = requestAnimationFrame(this.frame)
+      }
+    }
+    document.addEventListener('visibilitychange', vis)
+    this.off.push(() => document.removeEventListener('visibilitychange', vis))
+    if (!document.hidden) this.raf = requestAnimationFrame(this.frame)
+  }
+
+  /** Switches what the sky shows, e.g. from snow to confetti and fireworks at midnight. */
+  setMode(mode: SkyMode) {
+    if (mode.fall !== this.mode.fall) this.flakes = []
+    this.mode = mode
+  }
+
+  /** Stops drawing, saves the pile and removes every listener. */
+  destroy() {
+    this.dead = true
+    cancelAnimationFrame(this.raf)
+    window.clearTimeout(this.saveTimer)
+    this.savePile()
+    for (const f of this.off) f()
+  }
+
+  /** Matches the canvas to the viewport at up to 2x pixel density and resamples the pile to the new width. */
+  private resize() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1)
+    const w = window.innerWidth
+    const h = window.innerHeight
+    this.canvas.width = Math.round(w * dpr)
+    this.canvas.height = Math.round(h * dpr)
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    const n = Math.ceil(w / COL) + 1
+    const old = this.pile
+    const oldH = this.h || h
+    this.pile = Array.from({ length: n }, (_, i) =>
+      old.length ? ((old[Math.min(old.length - 1, Math.floor((i * old.length) / n))] ?? 0) * h) / oldH : 0,
+    )
+    this.w = w
+    this.h = h
+  }
+
+  /** Returns a column's full resting height in px, a gentle wave between 0.78 and 1 of the day's pile height. */
+  private full(i: number): number {
+    return this.mode.pileTarget * this.h * (0.89 + 0.07 * Math.sin(i * 0.11) + 0.04 * Math.sin(i * 0.37 + 1.7))
+  }
+
+  /**
+   * Restores the pile from localStorage as fractions of each column's full height, then refills it for the time
+   * since it was saved. A first visit starts with a full pile.
+   */
+  private restorePile() {
+    let saved: { t: number; f: number[] } | null = null
+    try {
+      saved = JSON.parse(localStorage.getItem(STORE) ?? 'null')
+    } catch {}
+    const n = this.pile.length
+    this.pile = this.pile.map((_, i) => {
+      const f = saved?.f?.length ? (saved.f[Math.floor((i * saved.f.length) / n)] ?? 1) : 1
+      return f * this.full(i)
+    })
+    if (saved?.t && this.mode.pileGrows) this.refill(Math.min(REFILL_S, (Date.now() - saved.t) / 1000))
+  }
+
+  /** Saves the pile as fractions of full height, 2 decimals per column. */
+  private savePile() {
+    if (!this.mode.pileTarget) return
+    const f = this.pile.map((v, i) => Math.round(Math.min(1, v / Math.max(1, this.full(i))) * 100) / 100)
+    try {
+      localStorage.setItem(STORE, JSON.stringify({ t: Date.now(), f }))
+    } catch {}
+  }
+
+  /** Grows every column toward its full height for `dt` seconds. */
+  private refill(dt: number) {
+    for (let i = 0; i < this.pile.length; i++) {
+      const full = this.full(i)
+      const v = this.pile[i]!
+      this.pile[i] = v >= full ? Math.min(v, full) : Math.min(full, v + (full / REFILL_S) * dt)
+    }
+  }
+
+  /**
+   * Wipes snow around a pointer that touches the pile: each pass removes about a third of the snow under it plus
+   * a few px, so 2-3 sweeps clear a patch, then softens the edges into a scoop. Throws a few flakes up for feedback
+   * and saves the pile shortly after.
+   */
+  private wipe(x: number, y: number, r: number) {
+    if (!this.mode.pileTarget) return
+    const c0 = Math.max(0, Math.floor((x - r) / COL))
+    const c1 = Math.min(this.pile.length - 1, Math.ceil((x + r) / COL))
+    let moved = 0
+    for (let i = c0; i <= c1; i++) {
+      const v = this.pile[i]!
+      if (v < 0.5 || y < this.h - v - 28) continue
+      const d = Math.abs(i * COL - x) / r
+      if (d >= 1) continue
+      const cut = (1 - d * d) * (0.34 * v + 5)
+      this.pile[i] = Math.max(0, v - cut)
+      moved += cut
+    }
+    if (!moved) return
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = Math.max(1, c0 - 3); i <= Math.min(this.pile.length - 2, c1 + 3); i++) {
+        this.pile[i] = (this.pile[i - 1]! + 2 * this.pile[i]! + this.pile[i + 1]!) / 4
+      }
+    }
+    if (this.puffs.length < 60) {
+      for (let k = 0; k < Math.min(3, Math.ceil(moved / 40)); k++) {
+        this.puffs.push({
+          x: x + rand(-r, r) / 2,
+          y: this.h - (this.pile[Math.round(x / COL)] ?? 0) - 4,
+          vx: rand(-90, 90),
+          vy: rand(-260, -120),
+          rot: rand(0, 3),
+          life: 1,
+        })
+      }
+    }
+    window.clearTimeout(this.saveTimer)
+    this.saveTimer = window.setTimeout(() => this.savePile(), 600)
+  }
+
+  /** Launches a firework where the visitor taps empty page space (not a link, button or field). */
+  private tap(e: PointerEvent) {
+    if (this.mode.fireworks === 'none') return
+    const t = e.target as Element | null
+    if (t?.closest?.('a, button, input, textarea, select, label, [role="button"], [contenteditable="true"]')) return
+    this.launch(e.clientX, e.clientY)
+  }
+
+  /** Starts a rocket from the bottom of the screen that bursts at (x, y). */
+  private launch(x: number, y: number) {
+    const n = Math.round(rand(11, 16))
+    const rays = Array.from({ length: n }, (_, k) => (k / n) * Math.PI * 2 + rand(-0.12, 0.12))
+    this.bursts.push({
+      x,
+      y,
+      fromY: this.h + 10,
+      t: 0,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)]!,
+      rays,
+    })
+  }
+
+  /** Returns a new falling particle at the top of the screen (or anywhere on screen when filling the sky). */
+  private spawn(anywhere: boolean): Flake {
+    const confetti = this.mode.fall === 'confetti'
+    return {
+      x: rand(0, this.w),
+      y: anywhere ? rand(-20, this.h) : rand(-40, -10),
+      size: confetti ? rand(6, 10) : rand(6, 13),
+      speed: confetti ? rand(40, 80) : rand(22, 58),
+      sway: rand(8, 26),
+      phase: rand(0, Math.PI * 2),
+      rot: rand(0, Math.PI),
+      spin: rand(-1.2, 1.2),
+      alpha: rand(0.35, 0.8),
+      color: confetti ? COLORS[Math.floor(Math.random() * COLORS.length)]! : '',
+    }
+  }
+
+  /** Advances and draws 1 frame, then schedules the next. */
+  private frame = (ts: number) => {
+    if (this.dead) return
+    const dt = this.last ? Math.min(0.05, (ts - this.last) / 1000) : 0
+    this.last = ts
+    const { ctx, w, h, mode } = this
+    ctx.clearRect(0, 0, w, h)
+    if (mode.pileGrows) this.refill(dt)
+    this.drawFall(dt, ts / 1000)
+    this.drawPile()
+    this.drawPuffs(dt)
+    this.drawFireworks(dt)
+    this.raf = requestAnimationFrame(this.frame)
+  }
+
+  /** Moves and draws the falling snow or confetti; snow that lands adds a little to the pile. */
+  private drawFall(dt: number, time: number) {
+    const { ctx, mode } = this
+    if (mode.fall === 'none') return
+    const want = Math.round(Math.min(130, (this.w * this.h) / 9000) * (mode.reduced ? 0.35 : 1))
+    const pace = mode.reduced ? 0.5 : 1
+    const fill = this.flakes.length === 0
+    while (this.flakes.length < want) this.flakes.push(this.spawn(fill))
+    if (this.flakes.length > want) this.flakes.length = want
+    ctx.lineCap = 'round'
+    for (let k = 0; k < this.flakes.length; k++) {
+      const f = this.flakes[k]!
+      f.y += f.speed * pace * dt
+      if (!mode.reduced) f.rot += f.spin * dt
+      const x = f.x + Math.sin(time * 0.8 + f.phase) * f.sway
+      const col = Math.max(0, Math.min(this.pile.length - 1, Math.round(x / COL)))
+      const ground = this.h - (mode.pileTarget ? this.pile[col]! : 0)
+      if (f.y >= ground) {
+        if (mode.fall === 'snow' && mode.pileGrows && this.pile[col]! < this.full(col)) {
+          for (let j = col - 1; j <= col + 1; j++)
+            if (this.pile[j] !== undefined) this.pile[j]! += j === col ? 2.4 : 1.2
+        }
+        this.flakes[k] = this.spawn(false)
+        continue
+      }
+      if (mode.fall === 'snow') {
+        ctx.strokeStyle = `rgba(${SNOW_INK}, ${f.alpha})`
+        ctx.lineWidth = f.size > 10 ? 1.8 : 1.5
+        asterisk(ctx, x, f.y, f.size, f.rot)
+      } else {
+        ctx.strokeStyle = f.color
+        ctx.lineWidth = 3
+        ctx.beginPath()
+        ctx.moveTo(x - Math.cos(f.rot) * f.size * 0.5, f.y - Math.sin(f.rot) * f.size * 0.5)
+        ctx.quadraticCurveTo(x, f.y + 3, x + Math.cos(f.rot) * f.size * 0.5, f.y + Math.sin(f.rot) * f.size * 0.5)
+        ctx.stroke()
+      }
+    }
+  }
+
+  /** Draws the pile as white snow with a smooth ink outline and faint asterisks pressed into it. */
+  private drawPile() {
+    const { ctx, pile, h } = this
+    if (!this.mode.pileTarget || !pile.some((v) => v > 0.5)) return
+    const top = (i: number) => h - pile[i]! + (pile[i]! < 0.5 ? 2 : 0)
+    ctx.beginPath()
+    ctx.moveTo(0, h + 2)
+    ctx.lineTo(0, top(0))
+    for (let i = 1; i < pile.length; i++) {
+      const mx = (i - 0.5) * COL
+      ctx.quadraticCurveTo((i - 1) * COL, top(i - 1), mx, (top(i - 1) + top(i)) / 2)
+    }
+    ctx.lineTo(this.w, top(pile.length - 1))
+    ctx.lineTo(this.w, h + 2)
+    ctx.closePath()
+    ctx.fillStyle = '#ffffff'
+    ctx.fill()
+    ctx.strokeStyle = INK
+    ctx.lineWidth = 2
+    ctx.lineJoin = 'round'
+    ctx.stroke()
+    ctx.strokeStyle = `rgba(${SNOW_INK}, 0.22)`
+    ctx.lineWidth = 1.2
+    for (let i = 3; i < pile.length; i += 9) {
+      const depth = 18 + ((i * 37) % 60)
+      if (pile[i]! > depth + 10) asterisk(ctx, i * COL, h - pile[i]! + depth, 7, i)
+    }
+  }
+
+  /** Draws the flakes thrown up by wiping, which arc and fade out. */
+  private drawPuffs(dt: number) {
+    const { ctx } = this
+    ctx.lineWidth = 1.5
+    this.puffs = this.puffs.filter((p) => (p.life -= dt * 1.4) > 0)
+    for (const p of this.puffs) {
+      p.vy += 600 * dt
+      p.x += p.vx * dt
+      p.y += p.vy * dt
+      ctx.strokeStyle = `rgba(${SNOW_INK}, ${0.8 * p.life})`
+      asterisk(ctx, p.x, p.y, 8, p.rot + p.life * 3)
+    }
+  }
+
+  /**
+   * Launches fireworks on the show's schedule (every ~0.7 s at midnight, every ~8 s otherwise) and draws each one:
+   * a wavy rocket trail up to its point, then colored ink rays that fly out with asterisk tips and fade.
+   */
+  private drawFireworks(dt: number) {
+    const { ctx, mode } = this
+    if (mode.fireworks !== 'none' && (this.nextLaunch -= dt) <= 0) {
+      const show = mode.fireworks === 'show'
+      this.nextLaunch = (show ? rand(0.4, 1) : rand(6, 11)) * (mode.reduced ? 2.5 : 1)
+      this.launch(rand(0.12, 0.88) * this.w, rand(0.12, show ? 0.5 : 0.35) * this.h)
+    }
+    ctx.lineCap = 'round'
+    this.bursts = this.bursts.filter((b) => (b.t += dt) < ROCKET_S + BURST_S)
+    for (const b of this.bursts) {
+      if (b.t < ROCKET_S) {
+        const k = b.t / ROCKET_S
+        const ease = 1 - (1 - k) * (1 - k)
+        const y = b.fromY + (b.y - b.fromY) * ease
+        ctx.strokeStyle = `rgba(${SNOW_INK}, 0.7)`
+        ctx.lineWidth = 2
+        ctx.setLineDash([4, 6])
+        ctx.beginPath()
+        ctx.moveTo(b.x, Math.min(this.h, y + 70))
+        ctx.quadraticCurveTo(b.x + 6 * Math.sin(b.t * 20), y + 35, b.x, y)
+        ctx.stroke()
+        ctx.setLineDash([])
+        continue
+      }
+      const k = (b.t - ROCKET_S) / BURST_S
+      const reach = 1 - (1 - Math.min(1, k * 2.2)) ** 3
+      const len = Math.min(this.w, this.h) * 0.14 + 40
+      const alpha = k < 0.55 ? 1 : 1 - (k - 0.55) / 0.45
+      const r1 = len * reach
+      const r0 = Math.max(0, r1 - len * 0.45) + len * 0.25 * Math.max(0, k - 0.4)
+      ctx.globalAlpha = alpha
+      for (const a of b.rays) {
+        const cx = Math.cos(a)
+        const cy = Math.sin(a) + k * 0.25
+        ctx.strokeStyle = INK
+        ctx.lineWidth = 4.5
+        ctx.beginPath()
+        ctx.moveTo(b.x + cx * r0, b.y + cy * r0)
+        ctx.lineTo(b.x + cx * r1, b.y + cy * r1)
+        ctx.stroke()
+        ctx.strokeStyle = b.color
+        ctx.lineWidth = 2.5
+        ctx.stroke()
+        ctx.strokeStyle = INK
+        ctx.lineWidth = 1.4
+        asterisk(ctx, b.x + cx * (r1 + 9), b.y + cy * (r1 + 9), 8, a)
+      }
+      ctx.globalAlpha = 1
+    }
+  }
+}

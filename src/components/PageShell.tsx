@@ -5,9 +5,12 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useSyncExternalStore } from 'react'
 import { DailyHeader } from '@/components/daily/DailyDrawer'
 import { HomeLink } from '@/components/HomeLink'
+import { LogoHat } from '@/components/season/doodles'
+import { SeasonLayer } from '@/components/season/SeasonLayer'
 import NamePrompt from '@/components/NamePrompt'
 import { startStateSync } from '@/lib/stateSync'
 import { ensureSyncIdentity } from '@/lib/syncIdentity'
+import { useSeason } from '@/lib/season'
 
 type PageShellProps = {
   children: React.ReactNode
@@ -41,6 +44,7 @@ export function PageShell({ children }: PageShellProps) {
     return startStateSync()
   }, [])
   const pathname = usePathname()
+  const season = useSeason()
   const ownDailyHeader = [
     '/games/set',
     '/games/triples',
@@ -228,9 +232,10 @@ export function PageShell({ children }: PageShellProps) {
           <div className={isHome ? 'hidden flex-1 sm:block' : 'flex-1'} />
           <Link
             href={homeHref}
-            className={`shrink-0 rounded font-lora font-semibold hover:opacity-80 focus-visible:ring-2 focus-visible:ring-[var(--ink-accent)] focus-visible:ring-offset-2 focus-visible:outline-none ${logoSize}`}
+            className={`relative shrink-0 rounded font-lora font-semibold hover:opacity-80 focus-visible:ring-2 focus-visible:ring-[var(--ink-accent)] focus-visible:ring-offset-2 focus-visible:outline-none ${logoSize}`}
             style={{ color: 'var(--ink-text)' }}
           >
+            {isHome && season && <LogoHat phase={season.phase} />}
             sfjc.dev
           </Link>
           <div className="flex flex-1 justify-end">{isHome && <DailyHeader />}</div>
@@ -242,7 +247,7 @@ export function PageShell({ children }: PageShellProps) {
             ? 'flex min-h-0 w-full max-w-none flex-1 flex-col px-0'
             : gameTheme
               ? 'game-page-main mx-auto w-full max-w-none px-4 pt-[max(0.25rem,env(safe-area-inset-top))] pb-8'
-              : `mx-auto max-w-6xl ${mainPadX} ${
+              : `${isHome ? 'relative' : ''} mx-auto max-w-6xl ${mainPadX} ${
                   isHome && outerLinePaper
                     ? 'pt-[30px] pb-8'
                     : isHome
@@ -256,6 +261,7 @@ export function PageShell({ children }: PageShellProps) {
         }
       >
         {usesName && <NamePrompt />}
+        {isHome && isNotebook && <SeasonLayer />}
         {children}
       </main>
     </div>
