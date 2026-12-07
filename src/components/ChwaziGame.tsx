@@ -207,36 +207,35 @@ export default function ChwaziGame() {
 
   return (
     <div ref={containerRef} className="fixed inset-0 touch-none overflow-hidden bg-[#05070f] text-white select-none">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(64,196,255,0.08),transparent_35%),radial-gradient(circle_at_80%_30%,rgba(255,64,129,0.12),transparent_35%),radial-gradient(circle_at_50%_80%,rgba(29,233,182,0.12),transparent_35%)]" />
+      <div
+        className="pointer-events-none absolute inset-0 transition-colors duration-300"
+        style={{
+          backgroundColor:
+            status === 'winner' && winnerId !== null ? (touches.get(winnerId)?.color ?? '#000000') : '#000000',
+        }}
+      />
 
       <div className="relative h-full w-full">
-        <div className="pointer-events-none absolute top-6 flex w-full justify-center">
-          <div className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium tracking-wide text-gray-100 backdrop-blur-sm">
-            {status === 'selecting' ? 'Selecting…' : status === 'winner' ? 'Winner chosen' : 'Chwazi'}
-          </div>
-        </div>
-
         {touches.size === 0 && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <p className="animate-pulse text-xl font-semibold tracking-wide text-gray-400">
-              Everyone hold 1 finger down
-            </p>
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3">
+            <p className="text-lg font-medium tracking-wide text-white/50">Hold fingers on screen</p>
           </div>
         )}
 
         {Array.from(touches.values()).map((touch) => {
           const isWinner = winnerId === touch.id && status === 'winner'
-          const dimmed = status === 'winner' && !isWinner
+          const lost = status === 'winner' && !isWinner
           const isSelecting = status === 'selecting'
-          const size = 96
-          const scale = isWinner ? 1.35 : isSelecting ? 1.12 : 1
+          const size = 116
+          const scale = isWinner ? 1.25 : lost ? 0.35 : isSelecting ? 1.08 : 1
           const left = touch.x - size / 2
           const top = touch.y - size / 2
+          const ringColor = isWinner ? '#000000' : touch.color
 
           return (
             <div
               key={touch.id}
-              className={`absolute will-change-transform ${dimmed ? 'opacity-35' : 'opacity-95'}`}
+              className={`absolute transition-all duration-200 will-change-transform ${lost ? 'opacity-0' : 'opacity-100'}`}
               style={{
                 left,
                 top,
@@ -245,43 +244,31 @@ export default function ChwaziGame() {
                 transform: `scale(${scale})`,
               }}
             >
+              {/* Outer concentric ring */}
               <div
-                className={`absolute inset-0 rounded-full ${isWinner ? 'animate-ping' : ''}`}
+                className={`absolute inset-0 rounded-full ${isSelecting || isWinner ? 'animate-pulse' : ''}`}
                 style={{
-                  backgroundColor: `${touch.color}2a`,
-                  boxShadow: `0 0 26px ${touch.color}66`,
-                  filter: 'blur(3px)',
+                  border: `5px solid ${ringColor}`,
                 }}
               />
 
+              {/* Solid inner circle */}
               <div
-                className="absolute inset-0 rounded-full"
+                className="absolute inset-[26px] rounded-full"
                 style={{
-                  background: `radial-gradient(circle at 30% 30%, #ffffff, ${touch.color})`,
-                  boxShadow: `0 8px 24px ${touch.color}88, inset 0 0 12px #ffffff22`,
-                  border: `3px solid ${isWinner ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.4)'}`,
+                  backgroundColor: ringColor,
                 }}
               />
-
-              <div className="absolute inset-3 rounded-full border border-white/25" />
 
               {isWinner && (
                 <div
-                  className="absolute inset-[-14px] animate-ping rounded-full"
-                  style={{ backgroundColor: `${touch.color}33` }}
+                  className="absolute inset-[-18px] animate-ping rounded-full"
+                  style={{ border: '4px solid rgba(0,0,0,0.45)' }}
                 />
               )}
             </div>
           )
         })}
-
-        {status === 'winner' && winnerId !== null && (
-          <div className="pointer-events-none absolute bottom-10 flex w-full justify-center">
-            <div className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm backdrop-blur-sm">
-              Chwazi picked the highlighted finger
-            </div>
-          </div>
-        )}
       </div>
     </div>
   )
