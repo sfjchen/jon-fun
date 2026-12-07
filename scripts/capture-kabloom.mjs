@@ -113,7 +113,14 @@ try {
           const added = adds[question.qid ?? `${day.n}:${i + 1}`]
           for (const id of new Set([...question.accept, ...(Array.isArray(added) ? added : [])])) {
             const item = deck.byId[id]
-            if (!item) throw new Error('Incomplete answer dictionary for ' + id)
+            if (!item) {
+              if (id.startsWith('new:')) {
+                const label = id.slice(4).replace(/-/g, ' ')
+                if (!answerMap.has(id)) answerMap.set(id, { id, label, aliases: [] })
+                accepted.add(id)
+              }
+              continue
+            }
             const canonical = dictionary.canonical(deck, item) || id
             const previous = answerMap.get(canonical)
             const names = new Set(previous?.aliases)
