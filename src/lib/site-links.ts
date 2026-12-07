@@ -80,6 +80,14 @@ export const HOME_ITEMS: GameCardGame[] = [
     available: true,
   },
   {
+    id: 'goonies',
+    title: 'Goonies Christmas',
+    description: 'Our Christmas party games, films and photos, with live voting from every phone',
+    icon: `${nb}/goonies.svg`,
+    href: 'https://sfjc.dev/goonies/index.html',
+    available: true,
+  },
+  {
     id: 'chwazi',
     title: 'Chwazi Finger Chooser',
     description: 'Touch screen to pick a winner',
