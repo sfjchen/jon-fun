@@ -257,7 +257,12 @@ export const SHELVES: Record<Shelf, { title: string; ids: GameId[] }> = {
 export const LINK_OPENED = 'sfjc_link_opened:'
 export const SHELF_LINKS: Record<Shelf, { id: string; title: string; url: string }[]> = {
   daily: [{ id: 'noillirk', title: 'Noillirk', url: '/games/noillirk' }],
-  beta: [],
+  beta: [
+    { id: 'statlas', title: 'Statlas', url: 'https://geographido.com/statlas' },
+    { id: 'world-warp', title: 'World Warp', url: 'https://geographido.com/world-warp' },
+    { id: 'pyralinks', title: 'Pyralinks', url: 'https://www.pyralinks.com' },
+    { id: 'wonderhop', title: 'Wonderhop: Past / Future', url: 'https://wonderhop.io/en/oldest-or-newest-game' },
+  ],
 }
 /**
  * Returns the shelf a game sits on.
