@@ -59,6 +59,7 @@ const nextConfig = {
       { source: '/games/ballpark', destination: '/games/fermi', permanent: true },
       /** The wedding gift site is a folder of plain files, so its bare address opens the page file. */
       { source: '/maddie', destination: '/maddie/index.html', permanent: false },
+      { source: '/goonies', destination: '/goonies/index.html', permanent: false },
     ]
   },
   async rewrites() {
@@ -69,6 +70,8 @@ const nextConfig = {
         { source: '/veridian/:path*', destination: `${origin}/veridian/:path*` },
         /** Maddie and Patrick's wedding gift, a static site in its own private project. */
         { source: '/maddie/:path*', destination: 'https://maddie-wedding.vercel.app/:path*' },
+        /** The Goonies Christmas games, a static site in its own project. Its live votes use /api/goonies. */
+        { source: '/goonies/:path*', destination: 'https://goonies-seven.vercel.app/:path*' },
       ],
     }
   },
