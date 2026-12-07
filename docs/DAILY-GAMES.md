@@ -4,7 +4,7 @@ Native players keep moves on sfjc.dev. Embedded players run on the publisher’s
 
 ## Games at a glance
 
-Daily is the main shelf (`DAILY_IDS`: Connections, Wordle, Mini, Krillion, Anthropeum, Spelling Bee, Crossword), plus Noillirk as an unscored tile (`SHELF_LINKS`) until it has a verified score. Beta (`BETA_IDS`) is every game still being built. The Beta shelf is opened by the Beta button beside Daily or the drawer's Beta tab, with its own boards at `/leaderboards?shelf=beta`.
+Daily is the main shelf (`DAILY_IDS`: Connections, Wordle, Mini, Krillion, Anthropeum, Orbs, Worldle, Spelling Bee, Crossword), plus Noillirk as an unscored tile (`SHELF_LINKS`) until it has a verified score. Beta (`BETA_IDS`) is every game still being built. The Beta shelf is opened by the Beta button beside Daily or the drawer's Beta tab, with its own boards at `/leaderboards?shelf=beta`.
 
 | Game (id)            | Source                            | First day  | Score                    | Ranks by                | Shared with the board |
 | -------------------- | --------------------------------- | ---------- | ------------------------ | ----------------------- | --------------------- |

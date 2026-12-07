@@ -65,8 +65,8 @@ test('every daily game shows without an expander and counts toward wins and prog
         rows: [
           { name: 'Me', game: 'fivefold', day, score: 4, stats: {} },
           { name: 'Jon', game: 'fivefold', day, score: 3, stats: {} },
-          { name: 'Me', game: 'orbs', day, score: 8, stats: {} },
-          { name: 'Jon', game: 'orbs', day, score: 12, stats: {} },
+          { name: 'Me', game: 'kabloom', day, score: 3, stats: {} },
+          { name: 'Jon', game: 'kabloom', day, score: 7, stats: {} },
         ],
       },
     }),
@@ -75,23 +75,22 @@ test('every daily game shows without an expander and counts toward wins and prog
   const board = page.getByRole('region', { name: 'Day results' })
   await expect(page.getByRole('button', { name: 'More games' })).toHaveCount(0)
   const standings = page.getByTestId('standings').getByRole('listitem')
-  // Daily counts Wordle only, and the Beta shelf counts Orbs only.
+  // Daily counts Wordle only, and the Beta shelf counts Kabloom only.
   await expect(standings.filter({ hasText: 'Me' })).toContainText('1 win')
   await expect(standings.filter({ hasText: 'Jon' })).toContainText('0 wins')
   await page.getByRole('tab', { name: 'Beta' }).click()
   await expect(standings.filter({ hasText: 'Jon' })).toContainText('1 win')
   await expect(standings.filter({ hasText: 'Me' })).toContainText('0 wins')
-  await board.getByRole('button', { name: 'Orbs', exact: true }).click()
-  await expect(page.getByTestId('board-orbs').getByRole('listitem').first()).toContainText('Jon')
-  await expect(board.getByText('12/12', { exact: true }).first()).toBeVisible()
+  await board.getByRole('button', { name: 'Kabloom', exact: true }).click()
+  await expect(page.getByTestId('board-kabloom').getByRole('listitem').first()).toContainText('Jon')
 
-  await page.route('**/api/orbs/publisher?**', (route) => route.fulfill({ status: 503, json: {} }))
-  await page.goto('/games/orbs')
-  await page.getByRole('button', { name: /^Beta, 1 of 12 done today/ }).click()
+  // The nudge link opens the Beta drawer straight away.
+  await page.goto('/?daily=beta')
+  await expect(page.getByRole('button', { name: /^Beta, 1 of 10 done today/ })).toHaveCount(1)
   const drawer = page.getByRole('dialog', { name: 'Beta games' })
-  await expect(drawer.getByText('1/12 today', { exact: false })).toBeVisible()
+  await expect(drawer.getByText('1/10 today', { exact: false })).toBeVisible()
   await expect(drawer.getByRole('button', { name: 'More games' })).toHaveCount(0)
-  await expect(drawer.getByRole('link', { name: 'Orbs Completed' })).toBeVisible()
+  await expect(drawer.getByRole('link', { name: 'Kabloom Completed' })).toBeVisible()
   await expect(drawer.getByRole('link', { name: 'Chainle Not done' })).toBeVisible()
 })
 
@@ -111,12 +110,12 @@ test('home shelf uses Set and Wordle and links the leaderboard beside Daily', as
     'href',
     '/games/wordle',
   )
-  // Orbs sits on the Beta shelf, 1 tab away in the same drawer, which the Beta button also opens.
-  await expect(shelf.getByRole('link', { name: 'Orbs Not done', exact: true })).toHaveCount(0)
+  // Kabloom sits on the Beta shelf, 1 tab away in the same drawer, which the Beta button also opens.
+  await expect(shelf.getByRole('link', { name: 'Kabloom Not done', exact: true })).toHaveCount(0)
   await shelf.getByRole('tab', { name: 'Beta' }).click()
   await expect(
-    page.getByRole('dialog', { name: 'Beta games' }).getByRole('link', { name: 'Orbs Not done', exact: true }),
-  ).toHaveAttribute('href', '/games/orbs')
+    page.getByRole('dialog', { name: 'Beta games' }).getByRole('link', { name: 'Kabloom Not done', exact: true }),
+  ).toHaveAttribute('href', '/games/kabloom')
   await page.keyboard.press('Escape')
   await expect(page.getByRole('button', { name: 'Beta', exact: true })).toBeVisible()
   await expect(shelf.getByRole('link', { name: 'Daily leaderboard', exact: true })).toHaveCount(0)

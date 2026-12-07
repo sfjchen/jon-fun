@@ -217,16 +217,24 @@ export function retiredLabel(game: RetiredId, score: number): string {
 /** The games a board plays together as 1 shared puzzle. Each shelf lists its own last, as a "Together" segment. */
 export const COLLAB_IDS: GameId[] = ['bee', 'crossword']
 /** The main games: the Daily drawer, its boards, streaks and nudges. The drawer and boards size to this list. */
-export const DAILY_IDS: GameId[] = ['connections', 'fivefold', 'mini', 'krillion', 'anthropeum', 'bee', 'crossword']
+export const DAILY_IDS: GameId[] = [
+  'connections',
+  'fivefold',
+  'mini',
+  'krillion',
+  'anthropeum',
+  'orbs',
+  'worldle',
+  'bee',
+  'crossword',
+]
 /** The games still being built. They have their own Beta drawer and boards and never count toward Daily. */
 export const BETA_IDS: GameId[] = [
   'kabloom',
   'headcount',
   'chainle',
-  'orbs',
   'famous',
   'fermi',
-  'worldle',
   'travle',
   'maptap',
   'daily-roll',

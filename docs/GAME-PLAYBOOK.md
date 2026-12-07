@@ -46,7 +46,7 @@ Automatic once step 2 is done - the Daily drawer, score grids, boards, stats, st
 
 ## Order and grouping
 
-- 2 shelves: Daily is the main shelf (`DAILY_IDS`: Connections, Wordle, Mini, Krillion, Anthropeum, Spelling Bee, Crossword), plus Noillirk as an unscored tile (`SHELF_LINKS`) until it has a verified score. Beta (`BETA_IDS`) is every game still being built. The drawer grid, ring, score grid and boards size to the lists, and a tile left alone on its row spans both columns, so a shelf stays even at any count. Each shelf has its own drawer tab, header button, score grid, standings, streak and stats, and a Beta result never counts toward Daily. Nudges are Daily only.
+- 2 shelves: Daily is the main shelf (`DAILY_IDS`: Connections, Wordle, Mini, Krillion, Anthropeum, Orbs, Worldle, Spelling Bee, Crossword), plus Noillirk as an unscored tile (`SHELF_LINKS`) until it has a verified score. Beta (`BETA_IDS`) is every game still being built. The drawer grid, ring, score grid and boards size to the lists, and a tile left alone on its row spans both columns, so a shelf stays even at any count. Each shelf has its own drawer tab, header button, score grid, standings, streak and stats, and a Beta result never counts toward Daily. Nudges are Daily only.
 - A new game starts on Beta. It moves to Daily only when the owner says so, by moving its id between the 2 lists.
 - Within a shelf the list is the only order. The drawer, score grids, boards and Quick jump all follow it.
 - Quick word puzzles first (Connections, Wordle, Mini), then the longer games (Krillion, Anthropeum), and each shelf's collaborative game (`COLLAB_IDS`: Spelling Bee, Crossword) last as its own segment.
