@@ -2,7 +2,7 @@
 
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ballProgress, countdownText, pileTarget, seasonAt } from '../src/lib/season'
+import { ballProgress, countdownText, headerCountdown, pileTarget, seasonAt } from '../src/lib/season'
 import { QUIPS, dailyQuip } from '../src/data/season-quips'
 
 process.env.TZ = 'America/Los_Angeles'
@@ -48,4 +48,14 @@ test('every theme has distinct short puns, and the daily pick wraps and steps', 
   assert.equal(dailyQuip('christmas', 0), QUIPS.christmas[0])
   assert.equal(dailyQuip('christmas', len - 1, 1), QUIPS.christmas[0])
   assert.equal(dailyQuip('christmas', -1), QUIPS.christmas[len - 1])
+})
+
+test('the header countdown runs to Christmas, then to the new year until its last hour', () => {
+  const xmas = seasonAt(at('2026-12-07T12:00:00'))!
+  assert.equal(headerCountdown(at('2026-12-07T12:00:00'), xmas), '18 days to christmas')
+  assert.equal(headerCountdown(at('2026-12-24T12:00:00'), xmas), '1 day to christmas')
+  assert.equal(headerCountdown(at('2026-12-25T12:00:00'), xmas), '')
+  const nye = seasonAt(at('2026-12-29T21:00:00'))!
+  assert.equal(headerCountdown(at('2026-12-29T21:00:00'), nye), '2d 3h till 2027')
+  assert.equal(headerCountdown(at('2026-12-31T23:30:00'), nye), '')
 })

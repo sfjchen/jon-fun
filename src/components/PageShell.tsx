@@ -7,7 +7,7 @@ import { DailyHeader } from '@/components/daily/DailyDrawer'
 import { HomeLink } from '@/components/HomeLink'
 import { LogoHat } from '@/components/season/doodles'
 import { HomeEggs } from '@/components/eggs/HomeEggs'
-import { SeasonLayer } from '@/components/season/SeasonLayer'
+import { SeasonCountdown, SeasonLayer } from '@/components/season/SeasonLayer'
 import NamePrompt from '@/components/NamePrompt'
 import { startStateSync } from '@/lib/stateSync'
 import { ensureSyncIdentity } from '@/lib/syncIdentity'
@@ -230,7 +230,9 @@ export function PageShell({ children }: PageShellProps) {
         style={{ borderColor: 'var(--ink-border)' }}
       >
         <div className={`mx-auto flex w-full items-center justify-between ${isHome ? 'max-w-3xl' : 'max-w-6xl'}`}>
-          <div className={isHome ? 'hidden flex-1 sm:block' : 'flex-1'} />
+          <div className={isHome ? 'hidden flex-1 sm:block' : 'flex-1'}>
+            {isHome && isNotebook && <SeasonCountdown />}
+          </div>
           <Link
             href={homeHref}
             data-sfjc-logo={isHome || undefined}

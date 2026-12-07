@@ -7,7 +7,15 @@
  */
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { ballProgress, countdownText, pileTarget, seasonNow, useSeason, type Season } from '@/lib/season'
+import {
+  ballProgress,
+  countdownText,
+  headerCountdown,
+  pileTarget,
+  seasonNow,
+  useSeason,
+  type Season,
+} from '@/lib/season'
 import { dailyQuip, type Quip } from '@/data/season-quips'
 import { BallDrop, MarginDoodles, Tree } from './doodles'
 import { SeasonSky, type SkyMode } from './sky'
@@ -69,22 +77,26 @@ function useReducedMotion(): boolean {
 }
 
 /**
- * Returns the line above the tiles as [lead, quip]: the countdown and the day's pun before Christmas and New Year's
- * Eve, the pun alone on Christmas Eve, Christmas Day and New Year's Day. Bump steps to later puns.
+ * Returns the line above the tiles: the day's pun, or the countdown itself in New Year's Eve's last hour. The
+ * countdowns before that sit quietly in the header. Bump steps to later puns.
  */
-function bannerText(now: number, s: Season, bump: number): [string, Quip] {
+function bannerText(now: number, s: Season, bump: number): Quip {
   const d = new Date(now)
   const day = d.getDate()
   const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), day) / 86_400_000)
-  if (s.phase === 'newyear') return ['', dailyQuip('newYear', n, bump)]
-  if (s.phase === 'nye') {
-    const left = countdownText(now, s)
-    return s.midnight - now < 3_600_000 ? ['', left] : [left, dailyQuip('nye', n, bump)]
-  }
-  if (day === 24) return ['', dailyQuip('christmasEve', n, bump)]
-  if (day === 25) return ['', dailyQuip('christmasDay', n, bump)]
-  const left = 25 - day
-  return [`${left} ${left === 1 ? 'day' : 'days'} 'til christmas`, dailyQuip('christmas', n, bump)]
+  if (s.phase === 'newyear') return dailyQuip('newYear', n, bump)
+  if (s.phase === 'nye') return s.midnight - now < 3_600_000 ? countdownText(now, s) : dailyQuip('nye', n, bump)
+  if (day === 24) return dailyQuip('christmasEve', n, bump)
+  if (day === 25) return dailyQuip('christmasDay', n, bump)
+  return dailyQuip('christmas', n, bump)
+}
+
+/** Renders the quiet countdown for the header (days to Christmas, time to the new year), or nothing. */
+export function SeasonCountdown() {
+  const season = useSeason()
+  const now = useSecond()
+  const text = season ? headerCountdown(now, season) : ''
+  return text ? <span className="text-base text-[var(--ink-muted)]">{text}</span> : null
 }
 
 export function SeasonLayer() {
@@ -150,7 +162,7 @@ export function SeasonLayer() {
   const ball = season.phase === 'xmas' ? 0 : now - early < 4000 ? 1 : ballProgress(now, season)
   /** Drops the ball early. */
   const dropEarly = () => setEarly(now)
-  const [lead, quip] = bannerText(now, season, bump)
+  const quip = bannerText(now, season, bump)
   const joke = typeof quip !== 'string'
   /* Every 7th swap admits defeat for a moment before the puns carry on. */
   const tired = bump > 0 && bump % 7 === 0
@@ -192,7 +204,7 @@ export function SeasonLayer() {
           onPointerEnter={(e) => e.pointerType === 'mouse' && next()}
           onClick={next}
         >
-          {lead ? `${lead} · ${line}` : line}
+          {line}
           {joke && shown && !tired && <span className="season-pop inline-block font-semibold"> {quip.a}</span>}
           {season.phase === 'xmas' && (
             <>

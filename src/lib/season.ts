@@ -65,6 +65,17 @@ export function countdownText(now: number, season: Season): string {
 }
 
 /**
+ * Returns the quiet countdown shown in the header beside the daily pills: days to Christmas through Dec 24, then the
+ * time to the new year until its last hour, when the big line under the title takes over. Empty otherwise.
+ */
+export function headerCountdown(now: number, season: Season): string {
+  const day = new Date(now).getDate()
+  if (season.phase === 'xmas') return day < 25 ? `${25 - day} ${day === 24 ? 'day' : 'days'} to christmas` : ''
+  if (season.phase === 'nye' && season.midnight - now >= 3_600_000) return countdownText(now, season)
+  return ''
+}
+
+/**
  * Reads `?season-at=<local ISO time>` once, so a preview can jump to any moment (e.g. 2026-12-31T23:59:40) and keep
  * ticking from there. Returns the offset in ms to add to Date.now().
  */
