@@ -12,6 +12,7 @@
 
 import { useEffect, useState } from 'react'
 import { useHotkeys } from '@/lib/keyboard'
+import { installSound } from '@/lib/sound'
 
 /** Key names as printed in the chip. Other keys print as they are, with single letters in capitals. */
 const KEY_LABEL: Record<string, string> = {
@@ -66,6 +67,7 @@ function rove(root: ParentNode, key: string): boolean {
 export default function Hotkeys() {
   const [hint, setHint] = useState<{ keys: string[]; x: number; y: number } | null>(null)
   // Shows the chip under the hovered or focused control, or above it when there is no room below.
+  useEffect(installSound, [])
   useEffect(() => {
     let at: HTMLElement | null = null
     const hide = () => {
