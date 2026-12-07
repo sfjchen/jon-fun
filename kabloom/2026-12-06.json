@@ -1,0 +1,4255 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 42,
+  "sourceDate": "2026-12-06",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "TV shows",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "What's a show where the characters have yellow skin?",
+        "accepted": [
+          "tv:simpsons",
+          "tv:spongebob squarepants",
+          "tv:saturday morning minions",
+          "tv:=pokemon",
+          "tv:adventure time",
+          "tv:ninjago",
+          "tv:teletubbies",
+          "tv:steven universe",
+          "tv:sesame street",
+          "tv:amazing world of gumball",
+          "tv:lego city adventures",
+          "tv:=looney tunes",
+          "tv:solar opposites",
+          "tv:arthur",
+          "tv:smiling friends",
+          "tv:pac man",
+          "tv:=star wars",
+          "tv:my little pony",
+          "tv:backyardigans",
+          "tv:assassination classroom",
+          "tv:wow wow wubbzy",
+          "tv:new adventures of winnie the pooh",
+          "tv:xiaolin showdown",
+          "tv:yo gabba gabba",
+          "tv:happy tree friends",
+          "tv:larva",
+          "tv:rick and morty",
+          "tv:star trek",
+          "tv:camp lazlo",
+          "tv:kamp koral spongebobs under years",
+          "tv:=digimon",
+          "tv:bananas in pyjamas",
+          "tv:big city greens",
+          "tv:sid the science kid"
+        ],
+        "publisherQuestion": {
+          "text": "What's a show where the characters have yellow skin?",
+          "short": "Yellow characters",
+          "seconds": 25,
+          "accept": [
+            "tv:Q886",
+            "tv:Q83279",
+            "tv:xt6-saturday-morning-minions",
+            "tv:Q239937",
+            "tv:Q53093",
+            "tv:Q851818",
+            "tv:Q41403",
+            "tv:Q7615342",
+            "tv:Q155629",
+            "tv:Q906186",
+            "tv:xt6-lego-city-adventures",
+            "tv:xt2-the-looney-tunes-show",
+            "tv:xt-solar-opposites",
+            "tv:Q1056342",
+            "tv:Q1111916",
+            "tv:xt2-smiling-friends",
+            "tv:xt-pac-man-tv-series",
+            "tv:xt6-lego-star-wars",
+            "tv:Q5415",
+            "tv:xt2-the-backyardigans",
+            "tv:xt2-assassination-classroom",
+            "tv:xt2-wow-wow-wubbzy",
+            "tv:xt-the-new-adventures-of-winnie-the-pooh",
+            "tv:xt4-xiaolin-showdown",
+            "tv:xt2-yo-gabba-gabba",
+            "tv:Q207627",
+            "tv:xt7-larva"
+          ],
+          "obvious": [
+            "tv:Q886"
+          ],
+          "top": [
+            "The Simpsons",
+            "SpongeBob SquarePants",
+            "Saturday Morning Minions",
+            "Pokémon",
+            "Adventure Time",
+            "Ninjago",
+            "Teletubbies",
+            "Steven Universe"
+          ],
+          "obviousName": "The Simpsons",
+          "hint": "Think of a dad who loves donuts."
+        }
+      },
+      {
+        "prompt": "Which series has a baby who can talk?",
+        "accepted": [
+          "tv:family guy",
+          "tv:rugrats",
+          "tv:baby sharks big show",
+          "tv:dinosaurs",
+          "tv:fairly oddparents",
+          "tv:simpsons",
+          "tv:peppa pig",
+          "tv:=looney tunes",
+          "tv:baby huey show",
+          "tv:cocomelon",
+          "tv:baby blues",
+          "tv:baby talk",
+          "tv:baby bob",
+          "tv:good luck charlie",
+          "book:Q120300",
+          "book:Q213841",
+          "franchise:Q11221",
+          "film:guardians of the galaxy",
+          "tv:arthur",
+          "tv:i am groot",
+          "tv:supernatural",
+          "tv:dinosaur train",
+          "tv:sesame street",
+          "tv:rick and morty",
+          "tv:south park",
+          "tv:we bare bears",
+          "tv:flintstones",
+          "tv:kim possible",
+          "tv:loud house",
+          "tv:ben 10",
+          "tv:mr peabody and sherman show",
+          "tv:barney and friends",
+          "tv:a series of unfortunate events",
+          "tv:conan the adventurer",
+          "tv:dora the explorer",
+          "tv:doctor who",
+          "tv:=teen titans",
+          "tv:tiny toon adventures",
+          "tv:bluey",
+          "tv:full house",
+          "tv:adventure time",
+          "tv:my little pony",
+          "tv:gravity falls",
+          "tv:amphibia",
+          "tv:what we do in the shadows",
+          "tv:key and peele",
+          "tv:lazytown",
+          "tv:=dragon ball",
+          "tv:futurama",
+          "tv:codename kids next door",
+          "tv:regular show",
+          "tv:johnny test",
+          "tv:adventures of jimmy neutron boy genius",
+          "tv:ninjago",
+          "tv:amazing world of gumball",
+          "tv:pororo the little penguin",
+          "tv:new adventures of winnie the pooh",
+          "tv:proud family",
+          "tv:barbapapa",
+          "tv:crayon shin chan",
+          "tv:daniel tigers neighborhood",
+          "tv:smiling friends",
+          "tv:yu yu hakusho",
+          "tv:super why"
+        ],
+        "publisherQuestion": {
+          "text": "Which series has a baby who can talk?",
+          "short": "A talking baby",
+          "seconds": 25,
+          "accept": [
+            "tv:Q5930",
+            "tv:Q304290",
+            "tv:Q46993533",
+            "tv:xt-baby-shark-s-big-show",
+            "tv:Q48773556",
+            "tv:Q1211977",
+            "tv:Q39037",
+            "tv:Q886",
+            "tv:Q938985",
+            "tv:xt6-baby-looney-tunes",
+            "tv:xt6-baby-huey-show",
+            "tv:xt6-cocomelon",
+            "tv:xt6-baby-blues",
+            "tv:xt7-baby-talk",
+            "tv:xt7-baby-bob",
+            "tv:Q366375"
+          ],
+          "obvious": [
+            "tv:Q5930"
+          ],
+          "top": [
+            "Family Guy",
+            "Rugrats",
+            "The Boss Baby: Back in Business",
+            "Baby Shark's Big Show!",
+            "Muppet Babies",
+            "Dinosaurs",
+            "The Fairly OddParents",
+            "The Simpsons"
+          ],
+          "obviousName": "Family Guy",
+          "hint": "Think of a baby with a football-shaped head."
+        }
+      },
+      {
+        "prompt": "Pick a show about superheroes.",
+        "accepted": [
+          "tv:boys",
+          "tv:invincible",
+          "tv:loki",
+          "tv:wandavision",
+          "tv:umbrella academy",
+          "tv:daredevil",
+          "tv:gen v",
+          "tv:peacemaker",
+          "tv:=teen titans",
+          "tv:ms marvel",
+          "tv:moon knight",
+          "tv:flash",
+          "tv:arrow",
+          "tv:smallville",
+          "tv:heroes",
+          "tv:miraculous tales of ladybug and cat noir",
+          "tv:pj masks",
+          "tv:my hero academia",
+          "tv:one punch man",
+          "tv:powerpuff girls",
+          "tv:batman",
+          "tv:superman and lois",
+          "tv:agents of shield",
+          "tv:jessica jones",
+          "tv:luke cage",
+          "tv:falcon and the winter soldier",
+          "tv:hawkeye",
+          "tv:she hulk attorney at law",
+          "tv:agatha all along",
+          "tv:x men 97",
+          "tv:supergirl",
+          "tv:titans",
+          "tv:doom patrol",
+          "tv:gotham",
+          "tv:tick",
+          "tv:danger force",
+          "tv:henry danger",
+          "tv:ben 10",
+          "tv:punisher",
+          "tv:misfits",
+          "tv:danny phantom",
+          "tv:kim possible",
+          "tv:el chapulin colorado",
+          "tv:kamen rider zeztz",
+          "tv:super sentai",
+          "tv:batwoman",
+          "tv:mob psycho 100",
+          "tv:sailor moon",
+          "tv:harley quinn",
+          "tv:ultimate spider man",
+          "tv:spidey and his amazing friends",
+          "tv:teenage mutant ninja turtles",
+          "tv:legends of tomorrow",
+          "tv:sonic x",
+          "tv:what if",
+          "tv:secret invasion",
+          "tv:iron fist",
+          "tv:spider man the animated series",
+          "tv:hero elementary",
+          "tv:american dragon jake long",
+          "tv:star vs the forces of evil",
+          "tv:darkwing duck",
+          "tv:x men the animated series",
+          "tv:ironheart",
+          "tv:penguin",
+          "tv:echo",
+          "tv:justice league",
+          "tv:defenders",
+          "tv:i am groot",
+          "tv:spectacular spider man",
+          "tv:batman beyond",
+          "tv:legion",
+          "tv:watchmen",
+          "tv:chouseishin gransazer",
+          "tv:neighbor",
+          "tv:extraordinary",
+          "tv:marvel disk wars the avengers",
+          "tv:baalveer",
+          "tv:robocop prime directives",
+          "tv:superboy",
+          "tv:batman and robin",
+          "tv:shaktimaan",
+          "tv:big bad beetleborgs",
+          "tv:atom man vs superman",
+          "tv:=power rangers",
+          "tv:gotham knights",
+          "tv:wonderfools",
+          "tv:thundermans",
+          "tv:cashero",
+          "tv:birds of prey",
+          "tv:lois and clark the new adventures of superman",
+          "tv:visionquest",
+          "tv:no ordinary family",
+          "tv:bionic woman",
+          "tv:amazing spider man",
+          "tv:code lyoko",
+          "tv:adventures of superman",
+          "tv:heroes reborn",
+          "tv:inhumans",
+          "tv:krypton",
+          "tv:black lightning",
+          "tv:cloak and dagger",
+          "tv:gifted",
+          "tv:swamp thing",
+          "tv:stargirl",
+          "tv:jupiters legacy",
+          "tv:helstrom",
+          "tv:marvel studios",
+          "tv:lanterns",
+          "tv:dead boy detectives",
+          "tv:spider noir",
+          "tv:avengers",
+          "tv:paw patrol",
+          "tv:dc super hero girls",
+          "tv:super hero squad show",
+          "tv:wordgirl",
+          "tv:creature commandos",
+          "tv:static shock",
+          "tv:my adventures with superman",
+          "tv:to be hero x",
+          "franchise:Q333156",
+          "franchise:Q5102879",
+          "tv:shazam",
+          "tv:ultraman",
+          "tv:moving",
+          "tv:werewolf by night",
+          "tv:imperfects",
+          "tv:wonder man",
+          "tv:supacell",
+          "tv:misfits of science",
+          "tv:wonder woman",
+          "tv:mighty med",
+          "tv:mutant x",
+          "tv:greatest american hero",
+          "tv:powerless",
+          "tv:lab rats",
+          "tv:runaways",
+          "tv:powers",
+          "tv:super inggo",
+          "tv:raising dion",
+          "tv:captain planet and the planeteers",
+          "tv:alphas",
+          "tv:dokidoki precure",
+          "tv:incredible hulk",
+          "tv:ragnarok",
+          "tv:powerpuff girls z",
+          "tv:cape",
+          "tv:marvel zombies",
+          "tv:justice league unlimited",
+          "tv:young justice",
+          "tv:epic tales of captain underpants",
+          "tv:super why"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a show about superheroes.",
+          "short": "Superheroes",
+          "seconds": 25,
+          "accept": [
+            "tv:Q48796994",
+            "tv:Q55614601",
+            "tv:Q64349029",
+            "tv:Q65980217",
+            "tv:Q44535025",
+            "tv:Q16977365",
+            "tv:Q112623392",
+            "tv:Q101089777",
+            "tv:Q3809524",
+            "tv:Q638600",
+            "tv:Q84712813",
+            "tv:Q84712802",
+            "tv:Q15711398",
+            "tv:Q1031248",
+            "tv:Q552314",
+            "tv:Q180228",
+            "tv:Q83401",
+            "tv:Q6470744",
+            "tv:xt2-pj-masks",
+            "tv:xt2-my-hero-academia",
+            "tv:xt6-one-punch-man",
+            "tv:Q1236206",
+            "tv:Q673517",
+            "tv:Q93281114",
+            "tv:Q537911",
+            "tv:Q18605540",
+            "tv:Q20646602",
+            "tv:Q65979734",
+            "tv:Q65980843",
+            "tv:Q84712806",
+            "tv:Q108837156",
+            "tv:xt2-x-men-97",
+            "tv:Q18844732",
+            "tv:Q38542856",
+            "tv:Q55952118",
+            "tv:Q15726959",
+            "tv:Q30338958",
+            "tv:Q85664642",
+            "tv:Q17328326",
+            "tv:Q207746",
+            "tv:Q27089570",
+            "tv:Q589569",
+            "tv:Q83978",
+            "tv:Q203707",
+            "tv:Q587812",
+            "tv:Q135420988",
+            "tv:xt2-super-sentai",
+            "tv:Q63607949",
+            "tv:xt2-mob-psycho-100",
+            "tv:Q704353",
+            "tv:xu-harley-quinn-tv-series",
+            "tv:Q401601",
+            "tv:xt2-spidey-and-his-amazing-friends",
+            "tv:Q158869",
+            "tv:Q19863968",
+            "tv:Q428130",
+            "tv:Q65980671",
+            "tv:Q108441863",
+            "tv:Q21148896",
+            "tv:Q113676",
+            "tv:Q569934",
+            "tv:Q81668633",
+            "tv:Q217674",
+            "tv:Q501338",
+            "tv:Q13308931",
+            "tv:Q94953",
+            "tv:Q1247201",
+            "tv:Q383914",
+            "tv:Q1340065",
+            "tv:Q108124282",
+            "tv:Q111189743",
+            "tv:Q111676994",
+            "tv:Q250036",
+            "tv:Q22988401",
+            "tv:Q108170999",
+            "tv:Q113244844",
+            "tv:Q460707",
+            "tv:Q1339570",
+            "tv:Q24279305",
+            "tv:Q56153643",
+            "tv:Q3271438",
+            "tv:Q81275966",
+            "tv:Q115858997",
+            "tv:Q15984059",
+            "tv:Q15727436",
+            "tv:Q3279701",
+            "tv:Q519682",
+            "tv:Q810855",
+            "tv:Q3345441",
+            "tv:Q2086375",
+            "tv:Q4817223",
+            "tv:Q49117245",
+            "tv:Q111594697",
+            "tv:Q130748503",
+            "tv:Q131473252",
+            "tv:Q132152067",
+            "tv:Q118689",
+            "tv:Q513809",
+            "tv:Q844607",
+            "tv:Q928007",
+            "tv:Q126092795",
+            "tv:Q1066688",
+            "tv:Q1216258",
+            "tv:Q1462394",
+            "tv:Q2014770",
+            "tv:Q2091691",
+            "tv:Q2359442",
+            "tv:Q18957824",
+            "tv:Q23781164",
+            "tv:Q24297601",
+            "tv:Q27949231",
+            "tv:Q28736747",
+            "tv:Q29018745",
+            "tv:Q59387732",
+            "tv:Q59809919",
+            "tv:Q65120863",
+            "tv:Q70209134",
+            "tv:Q104193683",
+            "tv:Q110556821",
+            "tv:Q117210102",
+            "tv:Q123956515",
+            "tv:Q113700",
+            "tv:Q15106029",
+            "tv:xt7-dc-super-hero-girls",
+            "tv:xt7-super-hero-squad-show",
+            "tv:xt7-wordgirl",
+            "tv:xt7-creature-commandos",
+            "tv:xt7-static-shock",
+            "tv:xt7-my-adventures-with-superman",
+            "tv:xt7-avengers-emh",
+            "tv:xt7-to-be-hero-x"
+          ],
+          "obvious": [
+            "tv:Q48796994",
+            "tv:Q55614601"
+          ],
+          "top": [
+            "The Boys",
+            "Invincible",
+            "Loki",
+            "WandaVision",
+            "The Umbrella Academy",
+            "Daredevil",
+            "Gen V",
+            "Peacemaker"
+          ],
+          "obviousName": "The Boys",
+          "hint": "Think of a famous team that is secretly evil."
+        }
+      },
+      {
+        "prompt": "Which show stars Jenna Ortega?",
+        "accepted": [
+          "tv:wednesday",
+          "tv:you",
+          "tv:stuck in the middle",
+          "tv:elena of avalor",
+          "tv:richie rich",
+          "tv:jane the virgin",
+          "tv:rob riggles ski master academy",
+          "tv:big city greens",
+          "tv:bizaardvark"
+        ],
+        "publisherQuestion": {
+          "text": "Which show stars Jenna Ortega?",
+          "short": "Stars Jenna Ortega",
+          "seconds": 25,
+          "accept": [
+            "tv:Q105553568",
+            "tv:Q39082126",
+            "tv:Q21870142",
+            "tv:Q24574641",
+            "tv:Q18643758",
+            "tv:Q16913682",
+            "tv:xt6-ski-master-academy",
+            "tv:xt-big-city-greens",
+            "tv:Q96390384",
+            "tv:Q23763115"
+          ],
+          "obvious": [
+            "tv:Q105553568"
+          ],
+          "top": [
+            "Wednesday",
+            "You",
+            "Stuck in the Middle",
+            "Elena of Avalor",
+            "Richie Rich",
+            "Jane the Virgin",
+            "Rob Riggle's Ski Master Academy",
+            "Big City Greens"
+          ],
+          "obviousName": "Wednesday"
+        }
+      },
+      {
+        "prompt": "Name a show where the characters never get any older.",
+        "accepted": [
+          "tv:simpsons",
+          "tv:family guy",
+          "tv:south park",
+          "tv:spongebob squarepants",
+          "tv:bobs burgers",
+          "tv:=scooby doo",
+          "tv:peppa pig",
+          "tv:king of the hill",
+          "tv:american dad",
+          "tv:futurama",
+          "tv:phineas and ferb",
+          "tv:loud house",
+          "tv:rugrats",
+          "tv:bluey",
+          "tv:arthur",
+          "tv:hey arnold",
+          "tv:=garfield",
+          "tv:fairly oddparents",
+          "tv:ed edd n eddy",
+          "tv:proud family",
+          "tv:rick and morty",
+          "tv:=pokemon",
+          "tv:paw patrol",
+          "tv:dora the explorer",
+          "tv:doraemon",
+          "tv:caillou",
+          "tv:cleveland show",
+          "tv:=tom and jerry",
+          "tv:=looney tunes",
+          "tv:gravity falls",
+          "tv:dexters laboratory",
+          "tv:courage the cowardly dog",
+          "tv:amazing world of gumball",
+          "tv:=teen titans",
+          "tv:big mouth",
+          "tv:crayon shin chan",
+          "tv:case closed",
+          "tv:sazae san",
+          "tv:chibi maruko chan",
+          "tv:powerpuff girls",
+          "tv:recess",
+          "tv:doug",
+          "tv:flintstones",
+          "tv:jetsons",
+          "tv:vampire diaries",
+          "tv:true blood",
+          "tv:originals",
+          "tv:highlander",
+          "tv:what we do in the shadows",
+          "tv:interview with the vampire",
+          "tv:adventures of tintin",
+          "tv:lucky luke",
+          "tv:alvin and the chipmunks",
+          "tv:regular show",
+          "tv:codename kids next door",
+          "tv:super why",
+          "tv:neverland",
+          "tv:once upon a time",
+          "tv:good place",
+          "tv:ghosts",
+          "tv:steven universe",
+          "tv:lucifer",
+          "tv:forever",
+          "tv:my babysitters a vampire",
+          "tv:muppets",
+          "book:Q120300",
+          "book:Q1381762",
+          "film:well just you wait",
+          "franchise:Q1071312",
+          "franchise:Q622435",
+          "tv:patrick star show",
+          "tv:sonny boy",
+          "tv:munsters",
+          "tv:gilligans island",
+          "tv:postman pat",
+          "tv:daria",
+          "tv:dead boy detectives",
+          "tv:bear in the big blue house",
+          "tv:kirby right back at ya",
+          "tv:fraggle rock",
+          "tv:smurfs",
+          "tv:asterix and obelix the big fight",
+          "tv:el chavo del ocho",
+          "tv:dinosaur train",
+          "tv:ren and stimpy show",
+          "tv:grim adventures of billy and mandy",
+          "tv:catdog",
+          "tv:sesame street",
+          "tv:sonic boom",
+          "tv:clarence",
+          "tv:richie rich",
+          "tv:we bare bears",
+          "tv:kikoriki",
+          "tv:being human",
+          "tv:kim possible",
+          "tv:happy tree friends",
+          "tv:ben 10",
+          "tv:mr peabody and sherman show",
+          "tv:muppet show",
+          "tv:barney and friends",
+          "tv:ducktales",
+          "tv:oggy and the cockroaches",
+          "tv:johnny bravo",
+          "tv:milo murphys law",
+          "tv:teenage mutant ninja turtles",
+          "tv:justice league",
+          "tv:fireman sam",
+          "tv:addams family",
+          "tv:masha and the bear",
+          "tv:camp lazlo",
+          "tv:wild kratts",
+          "tv:thunderbirds",
+          "tv:moomin",
+          "tv:penguins of madagascar",
+          "tv:veggietales",
+          "tv:marvelous misadventures of flapjack",
+          "tv:wander over yonder",
+          "tv:teletubbies",
+          "tv:annoying orange",
+          "tv:shaun the sheep",
+          "tv:mr bean",
+          "tv:mickey mouse clubhouse",
+          "tv:in the night garden",
+          "tv:thomas and friends",
+          "tv:beavis and butt head",
+          "tv:hetalia axis powers",
+          "tv:toopy and binoo",
+          "tv:angel beats",
+          "tv:chip n dale rescue rangers",
+          "tv:animaniacs",
+          "tv:immortals",
+          "tv:pat and mat",
+          "tv:archer",
+          "tv:lazytown",
+          "tv:fosters home for imaginary friends",
+          "tv:inspector gadget",
+          "tv:batman",
+          "tv:pingu",
+          "tv:monica and friends",
+          "tv:pleasant goat and big big wolf",
+          "tv:noddy",
+          "tv:cow and chicken",
+          "tv:little mole",
+          "tv:adventures of the gummi bears",
+          "tv:hazbin hotel",
+          "tv:=total drama",
+          "tv:sofia the first",
+          "tv:chowder",
+          "tv:rockos modern life",
+          "tv:johnny test",
+          "tv:adventures of jimmy neutron boy genius",
+          "tv:bubble guppies",
+          "tv:bob the builder",
+          "tv:pocoyo",
+          "tv:pippi longstocking",
+          "tv:this is america charlie brown",
+          "tv:angry birds toons",
+          "tv:baby sharks big show",
+          "tv:big city greens",
+          "tv:carmen sandiego",
+          "tv:donkey kong country",
+          "tv:octonauts",
+          "tv:pororo the little penguin",
+          "tv:rabbids invasion",
+          "tv:sealab 2021",
+          "tv:berenstain bears",
+          "tv:boondocks",
+          "tv:cuphead show",
+          "tv:legend of zelda",
+          "tv:new adventures of winnie the pooh",
+          "tv:wild thornberrys",
+          "tv:barbapapa",
+          "tv:brickleberry",
+          "tv:charlie and lola",
+          "tv:chhota bheem",
+          "tv:craig of the creek",
+          "tv:daniel tigers neighborhood",
+          "tv:doc mcstuffins",
+          "tv:franklin",
+          "tv:hilda",
+          "tv:horrid henry",
+          "tv:justice league unlimited",
+          "tv:kick buttowski suburban daredevil",
+          "tv:little einsteins",
+          "tv:martha speaks",
+          "tv:max and ruby",
+          "tv:pj masks",
+          "tv:rolie polie olie",
+          "tv:sanjay and craig",
+          "tv:shimmer and shine",
+          "tv:sid the science kid",
+          "tv:spidey and his amazing friends",
+          "tv:backyardigans",
+          "tv:magic school bus",
+          "tv:topsy and tim",
+          "tv:total dramarama",
+          "tv:tweenies",
+          "tv:uncle grandpa",
+          "tv:wait till your father gets home",
+          "tv:wow wow wubbzy",
+          "tv:yo gabba gabba",
+          "tv:epic tales of captain underpants",
+          "tv:dragon tales",
+          "tv:dungeons and dragons",
+          "tv:mike the knight",
+          "tv:cocomelon",
+          "tv:dc super hero girls",
+          "tv:wordgirl",
+          "tv:clifford the big red dog",
+          "tv:harley quinn",
+          "tv:invader zim",
+          "tv:puppy dog pals",
+          "tv:top cat"
+        ],
+        "publisherQuestion": {
+          "text": "Name a show where the characters never get any older.",
+          "short": "Never get older",
+          "seconds": 25,
+          "accept": [
+            "tv:Q886",
+            "tv:Q5930",
+            "tv:Q16538",
+            "tv:Q83279",
+            "tv:Q392396",
+            "tv:Q936279",
+            "tv:Q938985",
+            "tv:Q1135966",
+            "tv:Q210311",
+            "tv:Q73622",
+            "tv:Q217679",
+            "tv:Q20642692",
+            "tv:Q304290",
+            "tv:Q39071378",
+            "tv:Q1056342",
+            "tv:Q832054",
+            "tv:Q576501",
+            "tv:Q39037",
+            "tv:Q719856",
+            "tv:xt-the-proud-family",
+            "tv:Q15659308",
+            "tv:Q239937",
+            "tv:Q15106029",
+            "tv:Q331031",
+            "tv:Q635024",
+            "tv:Q664927",
+            "tv:Q1136431",
+            "tv:Q857007",
+            "tv:Q34397",
+            "tv:xt2-the-tom-and-jerry-show",
+            "tv:xt2-the-looney-tunes-show",
+            "tv:Q550555",
+            "tv:Q904733",
+            "tv:Q641486",
+            "tv:Q906186",
+            "tv:Q3809524",
+            "tv:Q109459739",
+            "tv:xt2-crayon-shin-chan",
+            "tv:Q5363072",
+            "tv:xt6-sazae-san",
+            "tv:xt2-chibi-maruko-chan",
+            "tv:Q1236206",
+            "tv:xt6-recess",
+            "tv:xu-doug-tv-series",
+            "tv:Q201358",
+            "tv:Q457409",
+            "tv:Q28537",
+            "tv:Q186219",
+            "tv:Q4307100",
+            "tv:Q1520493",
+            "tv:Q55637582",
+            "tv:xt4-interview-with-the-vampire",
+            "tv:xt6-tintin",
+            "tv:xt6-lucky-luke",
+            "tv:xt6-alvin",
+            "tv:Q82617",
+            "tv:Q738305",
+            "tv:Q96373536",
+            "tv:xt7-super-why",
+            "tv:Q726784",
+            "tv:Q1352415",
+            "tv:Q23673",
+            "tv:Q22908690",
+            "tv:Q107122133",
+            "tv:Q63438775",
+            "tv:Q7615342",
+            "tv:Q19520525",
+            "tv:Q16888258",
+            "tv:Q35023",
+            "tv:Q19880940"
+          ],
+          "obvious": [
+            "tv:Q5930",
+            "tv:Q886"
+          ],
+          "top": [
+            "The Simpsons",
+            "Family Guy",
+            "South Park",
+            "SpongeBob SquarePants",
+            "Bob's Burgers",
+            "Scooby-Doo, Where Are You!",
+            "Peppa Pig",
+            "King of the Hill"
+          ],
+          "obviousName": "Family Guy",
+          "says": {
+            "tv:Q53093": "Finn grows up over the show.",
+            "tv:Q11572": "Aang and the others grow up over the show.",
+            "tv:Q19798734": "The kids grow up over the seasons.",
+            "tv:Q79784": "They age with the years.",
+            "tv:Q16756": "The kids grow up over the seasons."
+          }
+        }
+      },
+      {
+        "prompt": "Think of a show where one of the family is a walking hand.",
+        "accepted": [
+          "tv:wednesday",
+          "tv:addams family",
+          "tv:new addams family"
+        ],
+        "publisherQuestion": {
+          "text": "Think of a show where one of the family is a walking hand.",
+          "short": "A walking hand in the family",
+          "seconds": 25,
+          "accept": [
+            "tv:Q105553568",
+            "tv:Q266532",
+            "tv:Q2048374",
+            "tv:xt6-addams-family-1973",
+            "tv:Q7095230"
+          ],
+          "obvious": [
+            "tv:Q105553568"
+          ],
+          "top": [
+            "Wednesday",
+            "The Addams Family",
+            "The New Addams Family",
+            "The Addams Family",
+            "Oobi"
+          ],
+          "obviousName": "Wednesday",
+          "says": {
+            "tv:Q936279": "That family only drops by for one episode.",
+            "tv:Q1188675": "That family only drops by for one episode.",
+            "tv:Q1086390": "A monster family, but no walking hand.",
+            "tv:Q27645647": "Monsters, but no walking hand."
+          }
+        }
+      },
+      {
+        "prompt": "In which show does someone work at a nuclear power plant?",
+        "accepted": [
+          "tv:simpsons",
+          "tv:chernobyl",
+          "tv:dark",
+          "tv:days",
+          "tv:fear the walking dead",
+          "tv:supergirl",
+          "tv:doctor who",
+          "tv:24"
+        ],
+        "publisherQuestion": {
+          "text": "In which show does someone work at a nuclear power plant?",
+          "short": "A nuclear power plant",
+          "seconds": 25,
+          "accept": [
+            "tv:Q886",
+            "tv:Q48741246",
+            "tv:Q28443710",
+            "tv:Q142076075",
+            "tv:xt6-the-days"
+          ],
+          "obvious": [
+            "tv:Q886"
+          ],
+          "top": [
+            "The Simpsons",
+            "Chernobyl",
+            "Dark",
+            "Meltdown: Three Mile Island",
+            "The Days"
+          ],
+          "obviousName": "The Simpsons",
+          "says": {
+            "tv:Q19798734": "A secret lab, not a power plant.",
+            "tv:Q113127312": "Vaults and bombs, not a power plant.",
+            "tv:Q1079": "A meth lab, not a power plant."
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "tv:simpsons",
+        "label": "The Simpsons",
+        "aliases": [
+          "los simpson",
+          "los simpsons",
+          "os simpsons",
+          "les simpson",
+          "i simpson",
+          "die simpsons"
+        ]
+      },
+      {
+        "id": "tv:spongebob squarepants",
+        "label": "SpongeBob SquarePants",
+        "aliases": [
+          "SpongeBob",
+          "Bob Esponja",
+          "bob l'éponge",
+          "bob l eponge",
+          "spongebob schwammkopf"
+        ]
+      },
+      {
+        "id": "tv:saturday morning minions",
+        "label": "Saturday Morning Minions",
+        "aliases": [
+          "Minions (TV series)",
+          "Minions series",
+          "Saturday Morning Minions series"
+        ]
+      },
+      {
+        "id": "tv:=pokemon",
+        "label": "Pokémon (anime series)",
+        "aliases": [
+          "Pocket Monsters",
+          "pokémon the series",
+          "pokémon le dessin animé",
+          "Pokémon Concierge",
+          "Pokémon Origins",
+          "Pocket Monsters: The Origin"
+        ]
+      },
+      {
+        "id": "tv:adventure time",
+        "label": "Adventure Time",
+        "aliases": [
+          "Adventure Time with Finn & Jake",
+          "hora de aventura",
+          "hora de aventuras",
+          "l'heure de l'aventure",
+          "Adventure Time: Side Quests"
+        ]
+      },
+      {
+        "id": "tv:ninjago",
+        "label": "Ninjago",
+        "aliases": [
+          "Ninjago: Masters of Spinjitzu",
+          "lego ninjago masters of spinjitzu",
+          "ninjago cartoon"
+        ]
+      },
+      {
+        "id": "tv:teletubbies",
+        "label": "Teletubbies",
+        "aliases": []
+      },
+      {
+        "id": "tv:steven universe",
+        "label": "Steven Universe",
+        "aliases": [
+          "SU"
+        ]
+      },
+      {
+        "id": "tv:sesame street",
+        "label": "Sesame Street",
+        "aliases": [
+          "Sesame St"
+        ]
+      },
+      {
+        "id": "tv:amazing world of gumball",
+        "label": "The Amazing World of Gumball",
+        "aliases": [
+          "Gumball",
+          "TAWOG",
+          "Amazing Gumball",
+          "Gumball and Darwin",
+          "el increíble mundo de gumball",
+          "le monde incroyable de gumball",
+          "o incrível mundo de gumball",
+          "lo straordinario mondo di gumball"
+        ]
+      },
+      {
+        "id": "tv:lego city adventures",
+        "label": "Lego City Adventures",
+        "aliases": [
+          "Lego City"
+        ]
+      },
+      {
+        "id": "tv:=looney tunes",
+        "label": "The Looney Tunes Show",
+        "aliases": [
+          "Looney Tunes",
+          "Looney Tunes Cartoons",
+          "Baby Looney Toons",
+          "Baby Looney Tunes"
+        ]
+      },
+      {
+        "id": "tv:solar opposites",
+        "label": "Solar Opposites",
+        "aliases": []
+      },
+      {
+        "id": "tv:arthur",
+        "label": "Arthur",
+        "aliases": []
+      },
+      {
+        "id": "tv:smiling friends",
+        "label": "Smiling Friends",
+        "aliases": []
+      },
+      {
+        "id": "tv:pac man",
+        "label": "Pac-Man (TV series)",
+        "aliases": [
+          "Pac-Man",
+          "Pac-Man: The Animated Series",
+          "pacman cartoon",
+          "pacman 1982"
+        ]
+      },
+      {
+        "id": "tv:=star wars",
+        "label": "Lego Star Wars: The Freemaker Adventures",
+        "aliases": [
+          "Star Wars: The Clone Wars (animated series)",
+          "Clone Wars",
+          "The Clone Wars",
+          "Star Wars Rebels",
+          "Rebels",
+          "Star Wars: Clone Wars",
+          "Star Wars: The Bad Batch",
+          "The Bad Batch",
+          "Star Wars: Ahsoka",
+          "Star Wars Resistance",
+          "Star Wars: The Acolyte",
+          "The Acolyte",
+          "Lego Star Wars",
+          "Freemaker Adventures",
+          "Star Wars: Tales of the Underworld",
+          "Tales of the Underworld",
+          "Star Wars: Skeleton Crew",
+          "Skeleton Crew"
+        ]
+      },
+      {
+        "id": "tv:my little pony",
+        "label": "My Little Pony: Friendship Is Magic",
+        "aliases": [
+          "MLP",
+          "My Little Pony: Generation 4",
+          "My Little Pony: Pony Life"
+        ]
+      },
+      {
+        "id": "tv:backyardigans",
+        "label": "The Backyardigans",
+        "aliases": []
+      },
+      {
+        "id": "tv:assassination classroom",
+        "label": "Assassination Classroom (anime series)",
+        "aliases": [
+          "Assassination Classroom"
+        ]
+      },
+      {
+        "id": "tv:wow wow wubbzy",
+        "label": "Wow! Wow! Wubbzy!",
+        "aliases": [
+          "Wow Wow Wubbzy",
+          "Wubbzy"
+        ]
+      },
+      {
+        "id": "tv:new adventures of winnie the pooh",
+        "label": "The New Adventures of Winnie the Pooh",
+        "aliases": [
+          "Winnie the Pooh",
+          "New Adventures of Winnie the Pooh"
+        ]
+      },
+      {
+        "id": "tv:xiaolin showdown",
+        "label": "Xiaolin Showdown",
+        "aliases": []
+      },
+      {
+        "id": "tv:yo gabba gabba",
+        "label": "Yo Gabba Gabba!",
+        "aliases": [
+          "Yo Gabba Gabba"
+        ]
+      },
+      {
+        "id": "tv:happy tree friends",
+        "label": "Happy Tree Friends",
+        "aliases": [
+          "HTF"
+        ]
+      },
+      {
+        "id": "tv:larva",
+        "label": "Larva (TV series)",
+        "aliases": [
+          "Larva"
+        ]
+      },
+      {
+        "id": "tv:rick and morty",
+        "label": "Rick and Morty",
+        "aliases": [
+          "rick y morty",
+          "rick e morty",
+          "rick et morty"
+        ]
+      },
+      {
+        "id": "tv:star trek",
+        "label": "Star Trek: The Next Generation",
+        "aliases": [
+          "TNG",
+          "Star Trek: Next Generation",
+          "Star Trek: TNG",
+          "STTNG",
+          "Star Trek: The Original Series",
+          "TOS",
+          "ST: TOS",
+          "Those Old Scientists",
+          "Star Trek: Voyager",
+          "Voyager",
+          "VOY",
+          "Star Trek: Deep Space Nine",
+          "Deep Space 9",
+          "Deep Space Nine",
+          "DS9",
+          "ST: DS9",
+          "Star Trek: Deep Space 9",
+          "Star Trek: Enterprise",
+          "STE",
+          "Star Trek: Discovery",
+          "DIS",
+          "DSC",
+          "ST: DSC",
+          "Star Trek: The Animated Series",
+          "TAS",
+          "Star Trek: TAS",
+          "Star Trek: Picard",
+          "Star Trek: Short Treks",
+          "Short Treks",
+          "Star Trek: Strange New Worlds",
+          "SNW",
+          "Strange New Worlds",
+          "Pike Show",
+          "Star Trek: Strange New Worlds (TV)"
+        ]
+      },
+      {
+        "id": "tv:camp lazlo",
+        "label": "Camp Lazlo",
+        "aliases": []
+      },
+      {
+        "id": "tv:kamp koral spongebobs under years",
+        "label": "Kamp Koral: SpongeBob's Under Years",
+        "aliases": [
+          "Kamp Koral",
+          "kamp koral los primeros años de bob esponja"
+        ]
+      },
+      {
+        "id": "tv:=digimon",
+        "label": "Digimon Adventure",
+        "aliases": [
+          "Digimon",
+          "Digimon Fusion",
+          "Digimon Fusion Battles",
+          "Digimon Xros Wars",
+          "Digimon Xros Wars - The Young Hunters Who Leapt Through Time",
+          "Digimon Frontier",
+          "Digimon Data Squad",
+          "Digimon Savers",
+          "Digimon Tamers",
+          "Digimon Adventure 02",
+          "Digimon 02"
+        ]
+      },
+      {
+        "id": "tv:bananas in pyjamas",
+        "label": "Bananas in Pyjamas",
+        "aliases": []
+      },
+      {
+        "id": "tv:big city greens",
+        "label": "Big City Greens",
+        "aliases": []
+      },
+      {
+        "id": "tv:sid the science kid",
+        "label": "Sid the Science Kid",
+        "aliases": []
+      },
+      {
+        "id": "tv:family guy",
+        "label": "Family Guy",
+        "aliases": [
+          "Griffins",
+          "The Griffins",
+          "padre de familia",
+          "uma família da pesada",
+          "les griffin",
+          "i griffin",
+          "family guy stewie"
+        ]
+      },
+      {
+        "id": "tv:rugrats",
+        "label": "Rugrats",
+        "aliases": [
+          "los rugrats"
+        ]
+      },
+      {
+        "id": "tv:baby sharks big show",
+        "label": "Baby Shark's Big Show!",
+        "aliases": [
+          "Baby Shark's Big Show",
+          "Baby Shark"
+        ]
+      },
+      {
+        "id": "tv:dinosaurs",
+        "label": "Dinosaurs",
+        "aliases": []
+      },
+      {
+        "id": "tv:fairly oddparents",
+        "label": "The Fairly OddParents",
+        "aliases": [
+          "Fairly Odd Parents",
+          "The Fairly Odd Parents",
+          "Odd Parents",
+          "Cosmo and Wanda",
+          "los padrinos mágicos",
+          "os padrinhos mágicos",
+          "mes parrains sont magiques",
+          "due fantagenitori",
+          "The Fairly OddParents: Fairly Odder",
+          "Fairly Odder",
+          "The Fairly OddParents Live-Action",
+          "The Fairly OddParents Reboot"
+        ]
+      },
+      {
+        "id": "tv:peppa pig",
+        "label": "Peppa Pig",
+        "aliases": [
+          "la cerdita peppa",
+          "peppa wutz",
+          "peppa la cerdita"
+        ]
+      },
+      {
+        "id": "tv:baby huey show",
+        "label": "The Baby Huey Show",
+        "aliases": [
+          "Baby Huey"
+        ]
+      },
+      {
+        "id": "tv:cocomelon",
+        "label": "CoComelon",
+        "aliases": [
+          "Cocomelon",
+          "Coco melon",
+          "CoComelon Lane"
+        ]
+      },
+      {
+        "id": "tv:baby blues",
+        "label": "Baby Blues (TV series)",
+        "aliases": [
+          "Baby Blues"
+        ]
+      },
+      {
+        "id": "tv:baby talk",
+        "label": "Baby Talk (TV series)",
+        "aliases": [
+          "Baby Talk"
+        ]
+      },
+      {
+        "id": "tv:baby bob",
+        "label": "Baby Bob",
+        "aliases": []
+      },
+      {
+        "id": "tv:good luck charlie",
+        "label": "Good Luck Charlie",
+        "aliases": []
+      },
+      {
+        "id": "book:Q120300",
+        "label": "Crayon Shin-chan",
+        "aliases": [
+          "Crayon Shinchan"
+        ]
+      },
+      {
+        "id": "book:Q213841",
+        "label": "A Series of Unfortunate Events",
+        "aliases": []
+      },
+      {
+        "id": "franchise:Q11221",
+        "label": "The Smurfs",
+        "aliases": [
+          "Les Schtroumpfs (original French name)"
+        ]
+      },
+      {
+        "id": "film:guardians of the galaxy",
+        "label": "Guardians of the Galaxy",
+        "aliases": [
+          "GOTG",
+          "Guardians",
+          "Guardians of the Galaxy Vol. 1",
+          "Guardians of the Galaxy 1",
+          "Guardiani della Galassia",
+          "Guardians 1",
+          "Les Gardiens de la galaxie",
+          "Los guardianes de la galaxia",
+          "guardians of the galaxy 2014",
+          "guardiões da galáxia",
+          "GotG 1",
+          "Guardians of the Galaxy Volume 1",
+          "Guardians of the Galaxy Vol. 2",
+          "Guardians of the Galaxy 2",
+          "Guardians of the Galaxy Volume 2",
+          "GOTG 2",
+          "GOTG Vol. 2",
+          "Guardians 2",
+          "gotg2",
+          "guardianes de la galaxia vol 2",
+          "guardiões da galáxia vol 2",
+          "GotG 2",
+          "Guardians of the Galaxy Vol. 3",
+          "Guardians of the Galaxy 3",
+          "Guardians of the Galaxy Volume 3",
+          "GOTG 3",
+          "GOTG Vol. 3",
+          "Guardians 3",
+          "gotg3",
+          "guardians vol 3",
+          "guardianes de la galaxia 3",
+          "guardiões da galáxia 3",
+          "GotG 3",
+          "The Guardians of the Galaxy Holiday Special",
+          "The Guardians of the Galaxy: Holiday Special",
+          "Guardians Christmas Special"
+        ]
+      },
+      {
+        "id": "tv:i am groot",
+        "label": "I Am Groot",
+        "aliases": [
+          "Marvel Studios' I Am Groot"
+        ]
+      },
+      {
+        "id": "tv:supernatural",
+        "label": "Supernatural",
+        "aliases": [
+          "SPN"
+        ]
+      },
+      {
+        "id": "tv:dinosaur train",
+        "label": "Dinosaur Train",
+        "aliases": []
+      },
+      {
+        "id": "tv:south park",
+        "label": "South Park",
+        "aliases": []
+      },
+      {
+        "id": "tv:we bare bears",
+        "label": "We Bare Bears",
+        "aliases": []
+      },
+      {
+        "id": "tv:flintstones",
+        "label": "The Flintstones",
+        "aliases": [
+          "los picapiedra",
+          "os flintstones",
+          "les pierrafeu",
+          "gli antenati",
+          "familie feuerstein"
+        ]
+      },
+      {
+        "id": "tv:kim possible",
+        "label": "Kim Possible",
+        "aliases": [
+          "Kim Possible od Disney"
+        ]
+      },
+      {
+        "id": "tv:loud house",
+        "label": "The Loud House",
+        "aliases": [
+          "Huize Herrie",
+          "una casa de locos",
+          "a casa loud",
+          "bienvenue chez les loud",
+          "willkommen bei den louds"
+        ]
+      },
+      {
+        "id": "tv:ben 10",
+        "label": "Ben 10",
+        "aliases": [
+          "Ben10",
+          "Classic Ben 10",
+          "Classic Ben10",
+          "Ben Ten",
+          "Ben 10: Alien Force",
+          "Ben 10: Ultimate Alien"
+        ]
+      },
+      {
+        "id": "tv:mr peabody and sherman show",
+        "label": "The Mr. Peabody & Sherman Show",
+        "aliases": []
+      },
+      {
+        "id": "tv:barney and friends",
+        "label": "Barney & Friends",
+        "aliases": [
+          "Barney"
+        ]
+      },
+      {
+        "id": "tv:a series of unfortunate events",
+        "label": "A Series of Unfortunate Events (TV series)",
+        "aliases": [
+          "asoue",
+          "a series of unfortunate event"
+        ]
+      },
+      {
+        "id": "tv:conan the adventurer",
+        "label": "Conan the Adventurer",
+        "aliases": [
+          "Conan"
+        ]
+      },
+      {
+        "id": "tv:dora the explorer",
+        "label": "Dora the Explorer",
+        "aliases": [
+          "dora"
+        ]
+      },
+      {
+        "id": "tv:doctor who",
+        "label": "Doctor Who",
+        "aliases": [
+          "dr who",
+          "dr. who"
+        ]
+      },
+      {
+        "id": "tv:=teen titans",
+        "label": "Teen Titans Go!",
+        "aliases": [
+          "TTG",
+          "Teenager Titans",
+          "Teen Titans"
+        ]
+      },
+      {
+        "id": "tv:tiny toon adventures",
+        "label": "Tiny Toon Adventures",
+        "aliases": [
+          "Steven Spielberg Presents Tiny Toon Adventures",
+          "Tiny Toons"
+        ]
+      },
+      {
+        "id": "tv:bluey",
+        "label": "Bluey",
+        "aliases": [
+          "bluey 2018",
+          "bluey the show",
+          "bluey cartoon",
+          "bluey cartoon series"
+        ]
+      },
+      {
+        "id": "tv:full house",
+        "label": "Full House",
+        "aliases": [
+          "Full House (2004 TV series)"
+        ]
+      },
+      {
+        "id": "tv:gravity falls",
+        "label": "Gravity Falls",
+        "aliases": [
+          "gravity falls series",
+          "gravity falls un verano de misterios",
+          "gravity falls um verão de mistérios",
+          "souvenirs de gravity falls"
+        ]
+      },
+      {
+        "id": "tv:amphibia",
+        "label": "Amphibia",
+        "aliases": []
+      },
+      {
+        "id": "tv:what we do in the shadows",
+        "label": "What We Do in the Shadows",
+        "aliases": []
+      },
+      {
+        "id": "tv:key and peele",
+        "label": "Key & Peele",
+        "aliases": []
+      },
+      {
+        "id": "tv:lazytown",
+        "label": "LazyTown",
+        "aliases": [
+          "Latibær",
+          "Lazy Town"
+        ]
+      },
+      {
+        "id": "tv:=dragon ball",
+        "label": "Dragon Ball GT",
+        "aliases": [
+          "Dragon Ball Z",
+          "DBZ",
+          "dragonballz",
+          "dbz",
+          "Dragon Ball Super",
+          "DBS",
+          "db super",
+          "dbs",
+          "DBGT",
+          "Dragon Ball (anime series)",
+          "db",
+          "dragonball",
+          "dragon bal",
+          "Dragon Ball Z Kai",
+          "Dragon Ball Kai",
+          "Dragon Ball Daima"
+        ]
+      },
+      {
+        "id": "tv:futurama",
+        "label": "Futurama",
+        "aliases": []
+      },
+      {
+        "id": "tv:codename kids next door",
+        "label": "Codename: Kids Next Door",
+        "aliases": [
+          "Amy Rose Dudley Squat"
+        ]
+      },
+      {
+        "id": "tv:regular show",
+        "label": "Regular Show",
+        "aliases": [
+          "Regular Show in Space"
+        ]
+      },
+      {
+        "id": "tv:johnny test",
+        "label": "Johnny Test",
+        "aliases": []
+      },
+      {
+        "id": "tv:adventures of jimmy neutron boy genius",
+        "label": "The Adventures of Jimmy Neutron, Boy Genius",
+        "aliases": [
+          "Jimmy Neutron"
+        ]
+      },
+      {
+        "id": "tv:pororo the little penguin",
+        "label": "Pororo the Little Penguin",
+        "aliases": [
+          "Pororo"
+        ]
+      },
+      {
+        "id": "tv:proud family",
+        "label": "The Proud Family",
+        "aliases": []
+      },
+      {
+        "id": "tv:barbapapa",
+        "label": "Barbapapa",
+        "aliases": []
+      },
+      {
+        "id": "tv:crayon shin chan",
+        "label": "Crayon Shin-chan (anime series)",
+        "aliases": [
+          "Shin-chan",
+          "Shinchan",
+          "Shin Chan"
+        ]
+      },
+      {
+        "id": "tv:daniel tigers neighborhood",
+        "label": "Daniel Tiger's Neighborhood",
+        "aliases": [
+          "Daniel Tiger"
+        ]
+      },
+      {
+        "id": "tv:yu yu hakusho",
+        "label": "Yu Yu Hakusho (anime series)",
+        "aliases": [
+          "Yu Yu Hakusho",
+          "YuYu Hakusho"
+        ]
+      },
+      {
+        "id": "tv:super why",
+        "label": "Super Why!",
+        "aliases": [
+          "Super Why"
+        ]
+      },
+      {
+        "id": "tv:boys",
+        "label": "The Boys",
+        "aliases": []
+      },
+      {
+        "id": "tv:invincible",
+        "label": "Invincible (animated series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:loki",
+        "label": "Loki",
+        "aliases": []
+      },
+      {
+        "id": "tv:wandavision",
+        "label": "WandaVision",
+        "aliases": []
+      },
+      {
+        "id": "tv:umbrella academy",
+        "label": "The Umbrella Academy",
+        "aliases": [
+          "TUA"
+        ]
+      },
+      {
+        "id": "tv:daredevil",
+        "label": "Daredevil: Born Again",
+        "aliases": [
+          "Marvel's Daredevil",
+          "Daredevil (TV series)"
+        ]
+      },
+      {
+        "id": "tv:gen v",
+        "label": "Gen V",
+        "aliases": [
+          "The Boys Presents: Varsity"
+        ]
+      },
+      {
+        "id": "tv:peacemaker",
+        "label": "Peacemaker",
+        "aliases": []
+      },
+      {
+        "id": "tv:ms marvel",
+        "label": "Ms. Marvel",
+        "aliases": []
+      },
+      {
+        "id": "tv:moon knight",
+        "label": "Moon Knight",
+        "aliases": []
+      },
+      {
+        "id": "tv:flash",
+        "label": "The Flash (1990 TV series)",
+        "aliases": [
+          "The Flash (2014 TV series)"
+        ]
+      },
+      {
+        "id": "tv:arrow",
+        "label": "Arrow",
+        "aliases": []
+      },
+      {
+        "id": "tv:smallville",
+        "label": "Smallville",
+        "aliases": []
+      },
+      {
+        "id": "tv:heroes",
+        "label": "Heroes",
+        "aliases": []
+      },
+      {
+        "id": "tv:miraculous tales of ladybug and cat noir",
+        "label": "Miraculous: Tales of Ladybug & Cat Noir",
+        "aliases": [
+          "Miraculous",
+          "Miraculous Ladybug",
+          "Miraculous, les aventures de Ladybug et Chat Noir",
+          "miraculous las aventuras de ladybug",
+          "miraculous ladybug e cat noir"
+        ]
+      },
+      {
+        "id": "tv:pj masks",
+        "label": "PJ Masks",
+        "aliases": [
+          "PJ Mask",
+          "PJMasks"
+        ]
+      },
+      {
+        "id": "tv:my hero academia",
+        "label": "My Hero Academia (anime series)",
+        "aliases": [
+          "My Hero Academia",
+          "Boku no Hero Academia",
+          "MHA",
+          "bnha",
+          "my hero academy",
+          "mha",
+          "My Hero"
+        ]
+      },
+      {
+        "id": "tv:one punch man",
+        "label": "One-Punch Man (anime series)",
+        "aliases": [
+          "One-Punch Man",
+          "One Punch Man",
+          "OPM"
+        ]
+      },
+      {
+        "id": "tv:powerpuff girls",
+        "label": "The Powerpuff Girls",
+        "aliases": [
+          "The Powerpuff Girls Classic",
+          "1998 Powerpuff Girls",
+          "1998 The Powerpuff Girls",
+          "ppg",
+          "las chicas superpoderosas",
+          "las supernenas",
+          "as meninas superpoderosas",
+          "les super nanas"
+        ]
+      },
+      {
+        "id": "tv:batman",
+        "label": "Batman: The Animated Series",
+        "aliases": [
+          "BTAS",
+          "The Adventures of Batman & Robin.",
+          "1992 Batman",
+          "Batman 1966",
+          "Batman (TV series)"
+        ]
+      },
+      {
+        "id": "tv:superman and lois",
+        "label": "Superman & Lois",
+        "aliases": []
+      },
+      {
+        "id": "tv:agents of shield",
+        "label": "Agents of S.H.I.E.L.D.",
+        "aliases": [
+          "Marvel's Agents of S.H.I.E.L.D.",
+          "Agents of SHIELD",
+          "Marvel's Agents of SHIELD"
+        ]
+      },
+      {
+        "id": "tv:jessica jones",
+        "label": "Jessica Jones",
+        "aliases": [
+          "A.K.A. Jessica Jones",
+          "Marvel's Jessica Jones"
+        ]
+      },
+      {
+        "id": "tv:luke cage",
+        "label": "Luke Cage",
+        "aliases": [
+          "Marvel's Luke Cage"
+        ]
+      },
+      {
+        "id": "tv:falcon and the winter soldier",
+        "label": "The Falcon and the Winter Soldier",
+        "aliases": [
+          "Falcon & Winter Soldier",
+          "Captain America and the Winter Soldier",
+          "TFatWS"
+        ]
+      },
+      {
+        "id": "tv:hawkeye",
+        "label": "Hawkeye (miniseries)",
+        "aliases": []
+      },
+      {
+        "id": "tv:she hulk attorney at law",
+        "label": "She-Hulk: Attorney at Law",
+        "aliases": [
+          "she hulk",
+          "she-hulk"
+        ]
+      },
+      {
+        "id": "tv:agatha all along",
+        "label": "Agatha All Along",
+        "aliases": [
+          "Agatha: House of Harkness",
+          "Agatha: The Lying Witch with Great Wardrobe",
+          "Agatha: Coven of Chaos",
+          "Agatha: Darkhold Diaries"
+        ]
+      },
+      {
+        "id": "tv:x men 97",
+        "label": "X-Men '97",
+        "aliases": [
+          "X-Men 97",
+          "Xmen 97"
+        ]
+      },
+      {
+        "id": "tv:supergirl",
+        "label": "Supergirl",
+        "aliases": []
+      },
+      {
+        "id": "tv:titans",
+        "label": "Titans",
+        "aliases": [
+          "Titans (2000 TV series)"
+        ]
+      },
+      {
+        "id": "tv:doom patrol",
+        "label": "Doom Patrol",
+        "aliases": []
+      },
+      {
+        "id": "tv:gotham",
+        "label": "Gotham",
+        "aliases": []
+      },
+      {
+        "id": "tv:tick",
+        "label": "The Tick",
+        "aliases": []
+      },
+      {
+        "id": "tv:danger force",
+        "label": "Danger Force",
+        "aliases": []
+      },
+      {
+        "id": "tv:henry danger",
+        "label": "Henry Danger",
+        "aliases": [
+          "kid danger"
+        ]
+      },
+      {
+        "id": "tv:punisher",
+        "label": "The Punisher (TV series)",
+        "aliases": [
+          "Marvel's The Punisher"
+        ]
+      },
+      {
+        "id": "tv:misfits",
+        "label": "Misfits (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:danny phantom",
+        "label": "Danny Phantom",
+        "aliases": []
+      },
+      {
+        "id": "tv:el chapulin colorado",
+        "label": "El Chapulín Colorado",
+        "aliases": [
+          "chapulin colorado"
+        ]
+      },
+      {
+        "id": "tv:kamen rider zeztz",
+        "label": "Kamen Rider ZEZTZ",
+        "aliases": [
+          "Kamen Raidā Zettsu",
+          "Kamen Raidāzettsu",
+          "Kamen Rider Z",
+          "Kamen Rider Zetts",
+          "Kamen Rider Zettsu",
+          "Kamen Rider ZZZ",
+          "Zeztz",
+          "Kamen Rider Zets"
+        ]
+      },
+      {
+        "id": "tv:super sentai",
+        "label": "Super Sentai",
+        "aliases": []
+      },
+      {
+        "id": "tv:batwoman",
+        "label": "Batwoman",
+        "aliases": []
+      },
+      {
+        "id": "tv:mob psycho 100",
+        "label": "Mob Psycho 100",
+        "aliases": []
+      },
+      {
+        "id": "tv:sailor moon",
+        "label": "Sailor Moon (anime series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:harley quinn",
+        "label": "Harley Quinn (TV series)",
+        "aliases": [
+          "Harley Quinn"
+        ]
+      },
+      {
+        "id": "tv:ultimate spider man",
+        "label": "Ultimate Spider-Man",
+        "aliases": [
+          "spiderman",
+          "spider-man",
+          "spider man"
+        ]
+      },
+      {
+        "id": "tv:spidey and his amazing friends",
+        "label": "Spidey and His Amazing Friends",
+        "aliases": [
+          "Spidey and Friends"
+        ]
+      },
+      {
+        "id": "tv:teenage mutant ninja turtles",
+        "label": "Teenage Mutant Ninja Turtles (1987 animated series)",
+        "aliases": [
+          "2003 Ninja Turtles",
+          "2003 Teenage Mutant Ninja Turtles",
+          "2003 TMNT",
+          "Ninja Turtles 2003",
+          "Teenage Mutant Ninja Turtles: The Animated Series",
+          "TMNT 2003",
+          "1987 Ninja Turtles",
+          "1987 Teenage Mutant Ninja Turtles",
+          "1987 TMNT",
+          "Hero Turtles",
+          "Ninja Turtles 1987",
+          "TMNT 1987",
+          "Ninja Turtles",
+          "Ninja Turtle",
+          "Teenage Mutant Turtles",
+          "Mutant Ninja Turtles",
+          "2012 TMNT",
+          "Ninja Turtles 2012",
+          "Tales of the Teenage Mutant Ninja Turtles 2012",
+          "TMNT 2012",
+          "2012 Ninja Turtles",
+          "2012 Teenage Mutant Ninja Turtles",
+          "Teenage Mutant Ninja Turtles (2003 animated series)",
+          "Teenage Mutant Ninja Turtles (2012 animated series)"
+        ]
+      },
+      {
+        "id": "tv:legends of tomorrow",
+        "label": "Legends of Tomorrow",
+        "aliases": [
+          "DC's Legends of Tomorrow"
+        ]
+      },
+      {
+        "id": "tv:sonic x",
+        "label": "Sonic X",
+        "aliases": []
+      },
+      {
+        "id": "tv:what if",
+        "label": "What If...?",
+        "aliases": [
+          "Marvel's What If...?"
+        ]
+      },
+      {
+        "id": "tv:secret invasion",
+        "label": "Secret Invasion",
+        "aliases": []
+      },
+      {
+        "id": "tv:iron fist",
+        "label": "Iron Fist",
+        "aliases": [
+          "Marvel's Iron Fist"
+        ]
+      },
+      {
+        "id": "tv:spider man the animated series",
+        "label": "Spider-Man: The Animated Series",
+        "aliases": [
+          "1994 Spider-Man"
+        ]
+      },
+      {
+        "id": "tv:hero elementary",
+        "label": "Hero Elementary",
+        "aliases": []
+      },
+      {
+        "id": "tv:american dragon jake long",
+        "label": "American Dragon: Jake Long",
+        "aliases": []
+      },
+      {
+        "id": "tv:star vs the forces of evil",
+        "label": "Star vs. the Forces of Evil",
+        "aliases": []
+      },
+      {
+        "id": "tv:darkwing duck",
+        "label": "Darkwing Duck",
+        "aliases": []
+      },
+      {
+        "id": "tv:x men the animated series",
+        "label": "X-Men: The Animated Series",
+        "aliases": [
+          "1992 X-Men"
+        ]
+      },
+      {
+        "id": "tv:ironheart",
+        "label": "Ironheart",
+        "aliases": []
+      },
+      {
+        "id": "tv:penguin",
+        "label": "The Penguin (miniseries)",
+        "aliases": []
+      },
+      {
+        "id": "tv:echo",
+        "label": "Echo",
+        "aliases": []
+      },
+      {
+        "id": "tv:justice league",
+        "label": "Justice League (animated series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:defenders",
+        "label": "The Defenders",
+        "aliases": [
+          "The Defenders (2010 TV series)",
+          "The Defenders (1961 TV series)"
+        ]
+      },
+      {
+        "id": "tv:spectacular spider man",
+        "label": "The Spectacular Spider-Man",
+        "aliases": []
+      },
+      {
+        "id": "tv:batman beyond",
+        "label": "Batman Beyond",
+        "aliases": [
+          "Batman of the Future"
+        ]
+      },
+      {
+        "id": "tv:legion",
+        "label": "Legion",
+        "aliases": []
+      },
+      {
+        "id": "tv:watchmen",
+        "label": "Watchmen (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:chouseishin gransazer",
+        "label": "Chouseishin Gransazer",
+        "aliases": []
+      },
+      {
+        "id": "tv:neighbor",
+        "label": "The Neighbor",
+        "aliases": []
+      },
+      {
+        "id": "tv:extraordinary",
+        "label": "Extraordinary",
+        "aliases": []
+      },
+      {
+        "id": "tv:marvel disk wars the avengers",
+        "label": "Marvel Disk Wars: The Avengers",
+        "aliases": []
+      },
+      {
+        "id": "tv:baalveer",
+        "label": "Baalveer",
+        "aliases": [
+          "Baal Veer"
+        ]
+      },
+      {
+        "id": "tv:robocop prime directives",
+        "label": "RoboCop: Prime Directives",
+        "aliases": [
+          "ROBOCOP PRIME DIRECTIVE"
+        ]
+      },
+      {
+        "id": "tv:superboy",
+        "label": "Superboy",
+        "aliases": [
+          "The Adventures of Superboy"
+        ]
+      },
+      {
+        "id": "tv:batman and robin",
+        "label": "Batman and Robin (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:shaktimaan",
+        "label": "Shaktimaan",
+        "aliases": []
+      },
+      {
+        "id": "tv:big bad beetleborgs",
+        "label": "Big Bad Beetleborgs",
+        "aliases": [
+          "Beetleborgs Metallix"
+        ]
+      },
+      {
+        "id": "tv:atom man vs superman",
+        "label": "Atom Man vs. Superman",
+        "aliases": []
+      },
+      {
+        "id": "tv:=power rangers",
+        "label": "Power Rangers Turbo",
+        "aliases": [
+          "Saban's Power Rangers Beast Morphers",
+          "Go Go Power Rangers",
+          "Mighty Morphin",
+          "mmpr",
+          "los power rangers",
+          "Mystic Force",
+          "Power Ranger Mystic Force",
+          "PRMF",
+          "Power Rangers Samurai",
+          "Power Rangers Super Samurai",
+          "Power Rangers Megaforce",
+          "Power Rangers Super Mega Force",
+          "Power Rangers Super Megaforce",
+          "Power Rangers Mega Force",
+          "Power Rangers S.P.D.",
+          "Power Rangers SPD",
+          "Power Rangers SPD Space Patrol Delta",
+          "Space Patrol Delta",
+          "Super Police Delta",
+          "Power Rangers RPM",
+          "Power Rangers RPM 17",
+          "PRRPM",
+          "Power Rangers Beast Morphers",
+          "Mighty Morphin Power Rangers",
+          "Power Rangers Mystic Force"
+        ]
+      },
+      {
+        "id": "tv:gotham knights",
+        "label": "Gotham Knights (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:wonderfools",
+        "label": "The Wonderfools",
+        "aliases": [
+          "The Wonder Fools"
+        ]
+      },
+      {
+        "id": "tv:thundermans",
+        "label": "The Thundermans: Undercover",
+        "aliases": [
+          "The Thundermans"
+        ]
+      },
+      {
+        "id": "tv:cashero",
+        "label": "Cashero",
+        "aliases": []
+      },
+      {
+        "id": "tv:birds of prey",
+        "label": "Birds of Prey (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:lois and clark the new adventures of superman",
+        "label": "Lois & Clark: The New Adventures of Superman",
+        "aliases": []
+      },
+      {
+        "id": "tv:visionquest",
+        "label": "VisionQuest",
+        "aliases": [
+          "Vision Quest"
+        ]
+      },
+      {
+        "id": "tv:no ordinary family",
+        "label": "No Ordinary Family",
+        "aliases": []
+      },
+      {
+        "id": "tv:bionic woman",
+        "label": "The Bionic Woman",
+        "aliases": [
+          "Bionic Woman (2007 TV series)"
+        ]
+      },
+      {
+        "id": "tv:amazing spider man",
+        "label": "The Amazing Spider-Man (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:code lyoko",
+        "label": "Code Lyoko: Evolution",
+        "aliases": [
+          "Code Lyoko",
+          "Lyoko Evolution Heroes",
+          "Lyoko's Evolution Heroes",
+          "Atbal Lyoko Al Mtorol"
+        ]
+      },
+      {
+        "id": "tv:adventures of superman",
+        "label": "Adventures of Superman",
+        "aliases": [
+          "Superman Kellogg's"
+        ]
+      },
+      {
+        "id": "tv:heroes reborn",
+        "label": "Heroes Reborn",
+        "aliases": []
+      },
+      {
+        "id": "tv:inhumans",
+        "label": "Inhumans",
+        "aliases": [
+          "Marvel's Inhumans"
+        ]
+      },
+      {
+        "id": "tv:krypton",
+        "label": "Krypton",
+        "aliases": []
+      },
+      {
+        "id": "tv:black lightning",
+        "label": "Black Lightning",
+        "aliases": []
+      },
+      {
+        "id": "tv:cloak and dagger",
+        "label": "Cloak & Dagger",
+        "aliases": []
+      },
+      {
+        "id": "tv:gifted",
+        "label": "The Gifted (2017 TV series)",
+        "aliases": [
+          "The Gifted (2018 TV series)",
+          "The Gifted: Nakrian phalang gift",
+          "The Gifted: Students With Special Powers"
+        ]
+      },
+      {
+        "id": "tv:swamp thing",
+        "label": "Swamp Thing",
+        "aliases": []
+      },
+      {
+        "id": "tv:stargirl",
+        "label": "Stargirl",
+        "aliases": [
+          "DC's Stargirl"
+        ]
+      },
+      {
+        "id": "tv:jupiters legacy",
+        "label": "Jupiter's Legacy",
+        "aliases": []
+      },
+      {
+        "id": "tv:helstrom",
+        "label": "Helstrom",
+        "aliases": []
+      },
+      {
+        "id": "tv:marvel studios",
+        "label": "Marvel Studios: Legends",
+        "aliases": [
+          "Marvel Studios: Assembled"
+        ]
+      },
+      {
+        "id": "tv:lanterns",
+        "label": "Lanterns",
+        "aliases": []
+      },
+      {
+        "id": "tv:dead boy detectives",
+        "label": "Dead Boy Detectives",
+        "aliases": []
+      },
+      {
+        "id": "tv:spider noir",
+        "label": "Spider-Noir",
+        "aliases": [
+          "Spider-Man Noir"
+        ]
+      },
+      {
+        "id": "tv:avengers",
+        "label": "The Avengers: Earth's Mightiest Heroes",
+        "aliases": [
+          "Avengers: Earth's Mightiest Heroes",
+          "Earth's Mightiest Heroes",
+          "Avengers Earths Mightiest Heroes",
+          "The Avengers (TV series)"
+        ]
+      },
+      {
+        "id": "tv:paw patrol",
+        "label": "Paw Patrol",
+        "aliases": []
+      },
+      {
+        "id": "tv:dc super hero girls",
+        "label": "DC Super Hero Girls (TV series)",
+        "aliases": [
+          "DC Super Hero Girls",
+          "DC Superhero Girls",
+          "DC Super Heroes Girls",
+          "Super Hero Girls"
+        ]
+      },
+      {
+        "id": "tv:super hero squad show",
+        "label": "The Super Hero Squad Show",
+        "aliases": [
+          "Super Hero Squad",
+          "Superhero Squad",
+          "Marvel Super Hero Squad"
+        ]
+      },
+      {
+        "id": "tv:wordgirl",
+        "label": "WordGirl",
+        "aliases": [
+          "Word Girl"
+        ]
+      },
+      {
+        "id": "tv:creature commandos",
+        "label": "Creature Commandos",
+        "aliases": []
+      },
+      {
+        "id": "tv:static shock",
+        "label": "Static Shock",
+        "aliases": []
+      },
+      {
+        "id": "tv:my adventures with superman",
+        "label": "My Adventures with Superman",
+        "aliases": []
+      },
+      {
+        "id": "tv:to be hero x",
+        "label": "To Be Hero X",
+        "aliases": []
+      },
+      {
+        "id": "franchise:Q333156",
+        "label": "Power Rangers",
+        "aliases": [
+          "TeenNick - Power Rangers Bumpers (2012-2016)",
+          "Teennick - Power Rangers Bumpers (2019 - Present)",
+          "TeenNick - Power Rangers Intermission Bumpers (2019 - Present)"
+        ]
+      },
+      {
+        "id": "franchise:Q5102879",
+        "label": "One-Punch Man",
+        "aliases": [
+          "OPM",
+          "Wanpanman"
+        ]
+      },
+      {
+        "id": "tv:shazam",
+        "label": "Shazam! (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:ultraman",
+        "label": "Ultraman",
+        "aliases": [
+          "Ultraman 80",
+          "The Ultraman (1979 anime series)"
+        ]
+      },
+      {
+        "id": "tv:moving",
+        "label": "Moving",
+        "aliases": []
+      },
+      {
+        "id": "tv:werewolf by night",
+        "label": "Werewolf by Night",
+        "aliases": []
+      },
+      {
+        "id": "tv:imperfects",
+        "label": "The Imperfects",
+        "aliases": []
+      },
+      {
+        "id": "tv:wonder man",
+        "label": "Wonder Man",
+        "aliases": []
+      },
+      {
+        "id": "tv:supacell",
+        "label": "Supacell",
+        "aliases": []
+      },
+      {
+        "id": "tv:misfits of science",
+        "label": "Misfits of Science",
+        "aliases": []
+      },
+      {
+        "id": "tv:wonder woman",
+        "label": "Wonder Woman (TV series)",
+        "aliases": [
+          "The New Adventures of Wonder Woman"
+        ]
+      },
+      {
+        "id": "tv:mighty med",
+        "label": "Mighty Med",
+        "aliases": []
+      },
+      {
+        "id": "tv:mutant x",
+        "label": "Mutant X",
+        "aliases": []
+      },
+      {
+        "id": "tv:greatest american hero",
+        "label": "The Greatest American Hero",
+        "aliases": []
+      },
+      {
+        "id": "tv:powerless",
+        "label": "Powerless (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:lab rats",
+        "label": "Lab Rats",
+        "aliases": [
+          "Lab Rats: Elite Force",
+          "Billion Dollar Freshman",
+          "Lab Rats: Bionic Island"
+        ]
+      },
+      {
+        "id": "tv:runaways",
+        "label": "Runaways",
+        "aliases": [
+          "Marvel's Runaways"
+        ]
+      },
+      {
+        "id": "tv:powers",
+        "label": "Powers",
+        "aliases": []
+      },
+      {
+        "id": "tv:super inggo",
+        "label": "Super Inggo",
+        "aliases": []
+      },
+      {
+        "id": "tv:raising dion",
+        "label": "Raising Dion",
+        "aliases": []
+      },
+      {
+        "id": "tv:captain planet and the planeteers",
+        "label": "Captain Planet and the Planeteers",
+        "aliases": [
+          "The New Adventures of Captain Planet"
+        ]
+      },
+      {
+        "id": "tv:alphas",
+        "label": "Alphas",
+        "aliases": []
+      },
+      {
+        "id": "tv:dokidoki precure",
+        "label": "DokiDoki! PreCure",
+        "aliases": [
+          "Glitter Force Doki Doki"
+        ]
+      },
+      {
+        "id": "tv:incredible hulk",
+        "label": "The Incredible Hulk (TV series)",
+        "aliases": [
+          "El Hombre Increíble",
+          "El Increíble Hulk",
+          "1977 Hulk"
+        ]
+      },
+      {
+        "id": "tv:ragnarok",
+        "label": "Ragnarok (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:powerpuff girls z",
+        "label": "Powerpuff Girls Z",
+        "aliases": [
+          "Demashita! Powerpuff Girls Z"
+        ]
+      },
+      {
+        "id": "tv:cape",
+        "label": "The Cape",
+        "aliases": [
+          "The Cape (1996 TV series)"
+        ]
+      },
+      {
+        "id": "tv:marvel zombies",
+        "label": "Marvel Zombies",
+        "aliases": []
+      },
+      {
+        "id": "tv:justice league unlimited",
+        "label": "Justice League Unlimited",
+        "aliases": []
+      },
+      {
+        "id": "tv:young justice",
+        "label": "Young Justice",
+        "aliases": []
+      },
+      {
+        "id": "tv:epic tales of captain underpants",
+        "label": "The Epic Tales of Captain Underpants",
+        "aliases": [
+          "Captain Underpants",
+          "Epic Tales of Captain Underpants"
+        ]
+      },
+      {
+        "id": "tv:wednesday",
+        "label": "Wednesday",
+        "aliases": [
+          "wednesday addams",
+          "wensday",
+          "wendsday",
+          "wednsday",
+          "wedensday",
+          "merlina",
+          "mercoledi",
+          "miercoles",
+          "mercredi"
+        ]
+      },
+      {
+        "id": "tv:you",
+        "label": "You",
+        "aliases": [
+          "you netflix"
+        ]
+      },
+      {
+        "id": "tv:stuck in the middle",
+        "label": "Stuck in the Middle",
+        "aliases": []
+      },
+      {
+        "id": "tv:elena of avalor",
+        "label": "Elena of Avalor",
+        "aliases": []
+      },
+      {
+        "id": "tv:richie rich",
+        "label": "Richie Rich (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:jane the virgin",
+        "label": "Jane the Virgin",
+        "aliases": [
+          "Jane the Virgin (2002 TV series)"
+        ]
+      },
+      {
+        "id": "tv:rob riggles ski master academy",
+        "label": "Rob Riggle's Ski Master Academy",
+        "aliases": [
+          "Ski Master Academy"
+        ]
+      },
+      {
+        "id": "tv:bizaardvark",
+        "label": "Bizaardvark",
+        "aliases": []
+      },
+      {
+        "id": "tv:bobs burgers",
+        "label": "Bob's Burgers",
+        "aliases": []
+      },
+      {
+        "id": "tv:=scooby doo",
+        "label": "Scooby-Doo, Where Are You!",
+        "aliases": [
+          "Scooby-Doo! Mystery Incorporated",
+          "Scooby-Doo",
+          "Scooby Doo",
+          "What's New, Scooby-Doo?",
+          "Whats New Scooby-Doo",
+          "A Pup Named Scooby-Doo"
+        ]
+      },
+      {
+        "id": "tv:king of the hill",
+        "label": "King of the Hill",
+        "aliases": [
+          "kingofthehill",
+          "koth",
+          "los reyes de la colina",
+          "henri pis sa gang"
+        ]
+      },
+      {
+        "id": "tv:american dad",
+        "label": "American Dad!",
+        "aliases": [
+          "american dad tv show",
+          "padre made in usa"
+        ]
+      },
+      {
+        "id": "tv:phineas and ferb",
+        "label": "Phineas and Ferb",
+        "aliases": [
+          "phineas y ferb",
+          "phineas e ferb",
+          "phinéas et ferb",
+          "finius and ferb"
+        ]
+      },
+      {
+        "id": "tv:hey arnold",
+        "label": "Hey Arnold!",
+        "aliases": []
+      },
+      {
+        "id": "tv:=garfield",
+        "label": "Garfield and Friends",
+        "aliases": [
+          "Garfield",
+          "The Garfield Show"
+        ]
+      },
+      {
+        "id": "tv:ed edd n eddy",
+        "label": "Ed, Edd n Eddy",
+        "aliases": [
+          "Ed Edd and Eddy",
+          "Ed Edd and Eddie",
+          "Ed Ed and Eddie",
+          "Ed Edd Eddy"
+        ]
+      },
+      {
+        "id": "tv:doraemon",
+        "label": "Doraemon (2005 anime series)",
+        "aliases": [
+          "Doraemon 2005",
+          "Doraemon (1973 anime series)",
+          "Doraemon (1979 anime series)"
+        ]
+      },
+      {
+        "id": "tv:caillou",
+        "label": "Caillou",
+        "aliases": []
+      },
+      {
+        "id": "tv:cleveland show",
+        "label": "The Cleveland Show",
+        "aliases": [
+          "cleveland show cartoon",
+          "el show de cleveland",
+          "le cleveland show"
+        ]
+      },
+      {
+        "id": "tv:=tom and jerry",
+        "label": "The Tom and Jerry Show",
+        "aliases": [
+          "Tom and Jerry",
+          "Tom & Jerry",
+          "Tom and Jerry Tales"
+        ]
+      },
+      {
+        "id": "tv:dexters laboratory",
+        "label": "Dexter's Laboratory",
+        "aliases": [
+          "Dexter's Lab",
+          "Dexter"
+        ]
+      },
+      {
+        "id": "tv:courage the cowardly dog",
+        "label": "Courage the Cowardly Dog",
+        "aliases": [
+          "Courage the Dog",
+          "coraje el perro cobarde",
+          "agallas el perro cobarde",
+          "coragem o cão covarde",
+          "courage le chien froussard",
+          "leone il cane fifone"
+        ]
+      },
+      {
+        "id": "tv:big mouth",
+        "label": "Big Mouth",
+        "aliases": [
+          "Big Mouse"
+        ]
+      },
+      {
+        "id": "tv:case closed",
+        "label": "Case Closed (anime series)",
+        "aliases": [
+          "detective conan"
+        ]
+      },
+      {
+        "id": "tv:sazae san",
+        "label": "Sazae-san",
+        "aliases": [
+          "Sazae san",
+          "Sazaesan"
+        ]
+      },
+      {
+        "id": "tv:chibi maruko chan",
+        "label": "Chibi Maruko-chan",
+        "aliases": []
+      },
+      {
+        "id": "tv:recess",
+        "label": "Recess (TV series)",
+        "aliases": [
+          "Recess"
+        ]
+      },
+      {
+        "id": "tv:doug",
+        "label": "Doug (TV series)",
+        "aliases": [
+          "Doug"
+        ]
+      },
+      {
+        "id": "tv:jetsons",
+        "label": "The Jetsons",
+        "aliases": [
+          "Meet the Jetsons"
+        ]
+      },
+      {
+        "id": "tv:vampire diaries",
+        "label": "The Vampire Diaries",
+        "aliases": [
+          "tvd",
+          "the vampire diary",
+          "vampire diaries"
+        ]
+      },
+      {
+        "id": "tv:true blood",
+        "label": "True Blood",
+        "aliases": []
+      },
+      {
+        "id": "tv:originals",
+        "label": "The Originals",
+        "aliases": []
+      },
+      {
+        "id": "tv:highlander",
+        "label": "Highlander: The Series",
+        "aliases": [
+          "Highlander: The Raven",
+          "highlander"
+        ]
+      },
+      {
+        "id": "tv:interview with the vampire",
+        "label": "Interview with the Vampire (TV series)",
+        "aliases": [
+          "iwtv",
+          "interview with a vampire"
+        ]
+      },
+      {
+        "id": "tv:adventures of tintin",
+        "label": "The Adventures of Tintin (TV series)",
+        "aliases": [
+          "Tintin",
+          "The Adventures of Tintin",
+          "Les Aventures de Tintin"
+        ]
+      },
+      {
+        "id": "tv:lucky luke",
+        "label": "Lucky Luke (TV series)",
+        "aliases": [
+          "Lucky Luke"
+        ]
+      },
+      {
+        "id": "tv:alvin and the chipmunks",
+        "label": "Alvin and the Chipmunks (TV series)",
+        "aliases": [
+          "Alvin and the Chipmunks",
+          "ALVINNN!!! and the Chipmunks",
+          "Alvinnn and the Chipmunks",
+          "Alvin & the Chipmunks"
+        ]
+      },
+      {
+        "id": "tv:neverland",
+        "label": "Neverland",
+        "aliases": []
+      },
+      {
+        "id": "tv:once upon a time",
+        "label": "Once Upon a Time",
+        "aliases": [
+          "OUAT"
+        ]
+      },
+      {
+        "id": "tv:good place",
+        "label": "The Good Place",
+        "aliases": [
+          "Untitled Schur Project"
+        ]
+      },
+      {
+        "id": "tv:ghosts",
+        "label": "Ghosts (2019 TV series)",
+        "aliases": [
+          "Ghosts US",
+          "Ghosts"
+        ]
+      },
+      {
+        "id": "tv:lucifer",
+        "label": "Lucifer",
+        "aliases": [
+          "Lucifer (2007 TV series)"
+        ]
+      },
+      {
+        "id": "tv:forever",
+        "label": "Forever",
+        "aliases": [
+          "Forever (2025 TV series)"
+        ]
+      },
+      {
+        "id": "tv:my babysitters a vampire",
+        "label": "My Babysitter's a Vampire",
+        "aliases": []
+      },
+      {
+        "id": "tv:muppets",
+        "label": "The Muppets (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "book:Q1381762",
+        "label": "Teenage Mutant Ninja Turtles",
+        "aliases": [
+          "Turtles"
+        ]
+      },
+      {
+        "id": "film:well just you wait",
+        "label": "Well, Just You Wait!",
+        "aliases": [
+          "Nu, Pogodi!",
+          "I'll Get You!",
+          "Just Wait!"
+        ]
+      },
+      {
+        "id": "franchise:Q1071312",
+        "label": "My Little Pony",
+        "aliases": [
+          "Serie"
+        ]
+      },
+      {
+        "id": "franchise:Q622435",
+        "label": "Looney Tunes",
+        "aliases": [
+          "Looney Toons",
+          "Looney Tune"
+        ]
+      },
+      {
+        "id": "tv:patrick star show",
+        "label": "The Patrick Star Show",
+        "aliases": [
+          "The Patrick Show"
+        ]
+      },
+      {
+        "id": "tv:sonny boy",
+        "label": "Sonny Boy",
+        "aliases": []
+      },
+      {
+        "id": "tv:munsters",
+        "label": "The Munsters",
+        "aliases": []
+      },
+      {
+        "id": "tv:gilligans island",
+        "label": "Gilligan's Island",
+        "aliases": []
+      },
+      {
+        "id": "tv:postman pat",
+        "label": "Postman Pat",
+        "aliases": [
+          "Postman Pat Special Delivery Service"
+        ]
+      },
+      {
+        "id": "tv:daria",
+        "label": "Daria",
+        "aliases": []
+      },
+      {
+        "id": "tv:bear in the big blue house",
+        "label": "Bear in the Big Blue House",
+        "aliases": []
+      },
+      {
+        "id": "tv:kirby right back at ya",
+        "label": "Kirby: Right Back at Ya!",
+        "aliases": []
+      },
+      {
+        "id": "tv:fraggle rock",
+        "label": "Fraggle Rock",
+        "aliases": []
+      },
+      {
+        "id": "tv:smurfs",
+        "label": "The Smurfs (animated series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:asterix and obelix the big fight",
+        "label": "Asterix and Obelix: The Big Fight",
+        "aliases": []
+      },
+      {
+        "id": "tv:el chavo del ocho",
+        "label": "El Chavo del Ocho",
+        "aliases": []
+      },
+      {
+        "id": "tv:ren and stimpy show",
+        "label": "The Ren & Stimpy Show",
+        "aliases": [
+          "Ren & Stimpy"
+        ]
+      },
+      {
+        "id": "tv:grim adventures of billy and mandy",
+        "label": "The Grim Adventures of Billy & Mandy",
+        "aliases": [
+          "Billy and Mandy",
+          "GAoBaM",
+          "GAoBM",
+          "Grim & Evil"
+        ]
+      },
+      {
+        "id": "tv:catdog",
+        "label": "CatDog",
+        "aliases": []
+      },
+      {
+        "id": "tv:sonic boom",
+        "label": "Sonic Boom",
+        "aliases": [
+          "Sonic Toon"
+        ]
+      },
+      {
+        "id": "tv:clarence",
+        "label": "Clarence",
+        "aliases": []
+      },
+      {
+        "id": "tv:kikoriki",
+        "label": "KikoRiki",
+        "aliases": [
+          "Balloontoons",
+          "GoGoRiki",
+          "Smeshariki"
+        ]
+      },
+      {
+        "id": "tv:being human",
+        "label": "Being Human",
+        "aliases": [
+          "Being Human (2011 TV series)"
+        ]
+      },
+      {
+        "id": "tv:muppet show",
+        "label": "The Muppet Show",
+        "aliases": []
+      },
+      {
+        "id": "tv:ducktales",
+        "label": "DuckTales",
+        "aliases": [
+          "1987 Duck Tales",
+          "1987 DuckTales",
+          "Classic Duck Tales",
+          "Classic DuckTales",
+          "Duck Tales Classic",
+          "DuckTales Classic",
+          "patoaventuras",
+          "la bande à picsou",
+          "DuckTales (2017 animated series)",
+          "2017 Duck Tales",
+          "2017 Ducktales",
+          "Disney DuckTales",
+          "DuckTales reboot"
+        ]
+      },
+      {
+        "id": "tv:oggy and the cockroaches",
+        "label": "Oggy and the Cockroaches",
+        "aliases": [
+          "Oggy",
+          "Oggy et les Cafards"
+        ]
+      },
+      {
+        "id": "tv:johnny bravo",
+        "label": "Johnny Bravo",
+        "aliases": []
+      },
+      {
+        "id": "tv:milo murphys law",
+        "label": "Milo Murphy's Law",
+        "aliases": [
+          "Mikey Murphy's Law"
+        ]
+      },
+      {
+        "id": "tv:fireman sam",
+        "label": "Fireman Sam",
+        "aliases": []
+      },
+      {
+        "id": "tv:addams family",
+        "label": "The Addams Family (1973 animated series)",
+        "aliases": [
+          "The Addams Family (1973 TV series)",
+          "Addams Family 1973",
+          "Rue",
+          "la familia addams",
+          "la famille addams",
+          "la famiglia addams",
+          "die addams family",
+          "The Addams Family (TV series)"
+        ]
+      },
+      {
+        "id": "tv:masha and the bear",
+        "label": "Masha and the Bear",
+        "aliases": [
+          "Mash and Bear",
+          "Masha i Medved'"
+        ]
+      },
+      {
+        "id": "tv:wild kratts",
+        "label": "Wild Kratts",
+        "aliases": [
+          "wild krats",
+          "wild kratz"
+        ]
+      },
+      {
+        "id": "tv:thunderbirds",
+        "label": "Thunderbirds",
+        "aliases": []
+      },
+      {
+        "id": "tv:moomin",
+        "label": "Moomin",
+        "aliases": [
+          "Moomin (1969 anime series)",
+          "Tales From Moominvalley",
+          "Tanoshii Moomin Ikka"
+        ]
+      },
+      {
+        "id": "tv:penguins of madagascar",
+        "label": "The Penguins of Madagascar",
+        "aliases": []
+      },
+      {
+        "id": "tv:veggietales",
+        "label": "VeggieTales",
+        "aliases": []
+      },
+      {
+        "id": "tv:marvelous misadventures of flapjack",
+        "label": "The Marvelous Misadventures of Flapjack",
+        "aliases": [
+          "Flapjack",
+          "Misadventures of Flapjack"
+        ]
+      },
+      {
+        "id": "tv:wander over yonder",
+        "label": "Wander Over Yonder",
+        "aliases": []
+      },
+      {
+        "id": "tv:annoying orange",
+        "label": "Annoying Orange",
+        "aliases": [
+          "AnnoyingOrange"
+        ]
+      },
+      {
+        "id": "tv:shaun the sheep",
+        "label": "Shaun the Sheep",
+        "aliases": [
+          "The Home of Shaun the Sheep"
+        ]
+      },
+      {
+        "id": "tv:mr bean",
+        "label": "Mr. Bean",
+        "aliases": [
+          "Mister Bean",
+          "Mr. Bean: The Animated Series"
+        ]
+      },
+      {
+        "id": "tv:mickey mouse clubhouse",
+        "label": "Mickey Mouse Clubhouse",
+        "aliases": [
+          "Disney Mickey Mouse Clubhouse"
+        ]
+      },
+      {
+        "id": "tv:in the night garden",
+        "label": "In the Night Garden...",
+        "aliases": []
+      },
+      {
+        "id": "tv:thomas and friends",
+        "label": "Thomas & Friends",
+        "aliases": [
+          "Calling All Engines!"
+        ]
+      },
+      {
+        "id": "tv:beavis and butt head",
+        "label": "Beavis and Butt-Head",
+        "aliases": []
+      },
+      {
+        "id": "tv:hetalia axis powers",
+        "label": "Hetalia: Axis Powers",
+        "aliases": [
+          "Hetalia"
+        ]
+      },
+      {
+        "id": "tv:toopy and binoo",
+        "label": "Toopy and Binoo",
+        "aliases": [
+          "Toupie & Binou",
+          "Toupie et Binou"
+        ]
+      },
+      {
+        "id": "tv:angel beats",
+        "label": "Angel Beats!",
+        "aliases": []
+      },
+      {
+        "id": "tv:chip n dale rescue rangers",
+        "label": "Chip 'n Dale: Rescue Rangers",
+        "aliases": [
+          "Chip and Dale Rescue Rangers",
+          "Rescue Rangers",
+          "1989 Chip 'n Dale Rescue Rangers",
+          "1989 Rescue Rangers"
+        ]
+      },
+      {
+        "id": "tv:animaniacs",
+        "label": "Animaniacs",
+        "aliases": [
+          "Steven Spielberg Presents Animaniacs"
+        ]
+      },
+      {
+        "id": "tv:immortals",
+        "label": "Immortals (web series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:pat and mat",
+        "label": "Pat & Mat",
+        "aliases": [
+          "Pat a Mat"
+        ]
+      },
+      {
+        "id": "tv:archer",
+        "label": "Archer",
+        "aliases": [
+          "ArcherFX"
+        ]
+      },
+      {
+        "id": "tv:fosters home for imaginary friends",
+        "label": "Foster's Home for Imaginary Friends",
+        "aliases": [
+          "Foster's Home",
+          "Fosters Home"
+        ]
+      },
+      {
+        "id": "tv:inspector gadget",
+        "label": "Inspector Gadget",
+        "aliases": []
+      },
+      {
+        "id": "tv:pingu",
+        "label": "Pingu",
+        "aliases": []
+      },
+      {
+        "id": "tv:monica and friends",
+        "label": "Monica and Friends",
+        "aliases": [
+          "Monica's Gang"
+        ]
+      },
+      {
+        "id": "tv:pleasant goat and big big wolf",
+        "label": "Pleasant Goat and Big Big Wolf",
+        "aliases": [
+          "Happy Lamb and Big Grey Wolf",
+          "Like sheep sheep and grey Wolf",
+          "PGaBBW",
+          "Pleasant Goat and Big Bad Wolf",
+          "Pleasant Goat and Big Grey Wolf"
+        ]
+      },
+      {
+        "id": "tv:noddy",
+        "label": "Noddy",
+        "aliases": [
+          "The Noddy Shop"
+        ]
+      },
+      {
+        "id": "tv:cow and chicken",
+        "label": "Cow and Chicken",
+        "aliases": []
+      },
+      {
+        "id": "tv:little mole",
+        "label": "The Little Mole",
+        "aliases": [
+          "Mole"
+        ]
+      },
+      {
+        "id": "tv:adventures of the gummi bears",
+        "label": "Adventures of the Gummi Bears",
+        "aliases": [
+          "Disney's Adventures of the Gummi Bears"
+        ]
+      },
+      {
+        "id": "tv:hazbin hotel",
+        "label": "Hazbin Hotel",
+        "aliases": []
+      },
+      {
+        "id": "tv:=total drama",
+        "label": "Total Drama Island",
+        "aliases": [
+          "Total Drama Action",
+          "Total Drama: Revenge of the Island",
+          "Total Drama, season 4"
+        ]
+      },
+      {
+        "id": "tv:sofia the first",
+        "label": "Sofia the First",
+        "aliases": [
+          "Princesa Sofía",
+          "Princesita Sofía"
+        ]
+      },
+      {
+        "id": "tv:chowder",
+        "label": "Chowder",
+        "aliases": []
+      },
+      {
+        "id": "tv:rockos modern life",
+        "label": "Rocko's Modern Life",
+        "aliases": []
+      },
+      {
+        "id": "tv:bubble guppies",
+        "label": "Bubble Guppies",
+        "aliases": []
+      },
+      {
+        "id": "tv:bob the builder",
+        "label": "Bob the Builder",
+        "aliases": [
+          "Bob and Friends"
+        ]
+      },
+      {
+        "id": "tv:pocoyo",
+        "label": "Pocoyo",
+        "aliases": []
+      },
+      {
+        "id": "tv:pippi longstocking",
+        "label": "Pippi Longstocking (TV series)",
+        "aliases": [
+          "1969 Pippi Longstocking"
+        ]
+      },
+      {
+        "id": "tv:this is america charlie brown",
+        "label": "This Is America, Charlie Brown",
+        "aliases": []
+      },
+      {
+        "id": "tv:angry birds toons",
+        "label": "Angry Birds Toons",
+        "aliases": [
+          "Angry Birds"
+        ]
+      },
+      {
+        "id": "tv:carmen sandiego",
+        "label": "Carmen Sandiego (TV series)",
+        "aliases": [
+          "Carmen Sandiego"
+        ]
+      },
+      {
+        "id": "tv:donkey kong country",
+        "label": "Donkey Kong Country (TV series)",
+        "aliases": [
+          "Donkey Kong Country"
+        ]
+      },
+      {
+        "id": "tv:octonauts",
+        "label": "Octonauts",
+        "aliases": [
+          "The Octonauts"
+        ]
+      },
+      {
+        "id": "tv:rabbids invasion",
+        "label": "Rabbids Invasion",
+        "aliases": []
+      },
+      {
+        "id": "tv:sealab 2021",
+        "label": "Sealab 2021",
+        "aliases": [
+          "Sealab"
+        ]
+      },
+      {
+        "id": "tv:berenstain bears",
+        "label": "The Berenstain Bears (TV series)",
+        "aliases": [
+          "The Berenstain Bears",
+          "Berenstain Bears"
+        ]
+      },
+      {
+        "id": "tv:boondocks",
+        "label": "The Boondocks",
+        "aliases": []
+      },
+      {
+        "id": "tv:cuphead show",
+        "label": "The Cuphead Show!",
+        "aliases": [
+          "The Cuphead Show",
+          "Cuphead Show"
+        ]
+      },
+      {
+        "id": "tv:legend of zelda",
+        "label": "The Legend of Zelda (TV series)",
+        "aliases": [
+          "The Legend of Zelda"
+        ]
+      },
+      {
+        "id": "tv:wild thornberrys",
+        "label": "The Wild Thornberrys",
+        "aliases": [
+          "Wild Thornberrys"
+        ]
+      },
+      {
+        "id": "tv:brickleberry",
+        "label": "Brickleberry",
+        "aliases": []
+      },
+      {
+        "id": "tv:charlie and lola",
+        "label": "Charlie and Lola",
+        "aliases": [
+          "Charlie & Lola"
+        ]
+      },
+      {
+        "id": "tv:chhota bheem",
+        "label": "Chhota Bheem",
+        "aliases": [
+          "Chota Bheem",
+          "Chotta Bheem"
+        ]
+      },
+      {
+        "id": "tv:craig of the creek",
+        "label": "Craig of the Creek",
+        "aliases": [
+          "Craig and the Creek"
+        ]
+      },
+      {
+        "id": "tv:doc mcstuffins",
+        "label": "Doc McStuffins",
+        "aliases": []
+      },
+      {
+        "id": "tv:franklin",
+        "label": "Franklin (TV series)",
+        "aliases": [
+          "Franklin"
+        ]
+      },
+      {
+        "id": "tv:hilda",
+        "label": "Hilda",
+        "aliases": []
+      },
+      {
+        "id": "tv:horrid henry",
+        "label": "Horrid Henry",
+        "aliases": []
+      },
+      {
+        "id": "tv:kick buttowski suburban daredevil",
+        "label": "Kick Buttowski: Suburban Daredevil",
+        "aliases": [
+          "Kick Buttowski"
+        ]
+      },
+      {
+        "id": "tv:little einsteins",
+        "label": "Little Einsteins",
+        "aliases": []
+      },
+      {
+        "id": "tv:martha speaks",
+        "label": "Martha Speaks",
+        "aliases": []
+      },
+      {
+        "id": "tv:max and ruby",
+        "label": "Max & Ruby",
+        "aliases": [
+          "Max and Ruby"
+        ]
+      },
+      {
+        "id": "tv:rolie polie olie",
+        "label": "Rolie Polie Olie",
+        "aliases": []
+      },
+      {
+        "id": "tv:sanjay and craig",
+        "label": "Sanjay and Craig",
+        "aliases": [
+          "Sanjay & Craig"
+        ]
+      },
+      {
+        "id": "tv:shimmer and shine",
+        "label": "Shimmer and Shine",
+        "aliases": []
+      },
+      {
+        "id": "tv:magic school bus",
+        "label": "The Magic School Bus",
+        "aliases": []
+      },
+      {
+        "id": "tv:topsy and tim",
+        "label": "Topsy and Tim",
+        "aliases": []
+      },
+      {
+        "id": "tv:total dramarama",
+        "label": "Total DramaRama",
+        "aliases": []
+      },
+      {
+        "id": "tv:tweenies",
+        "label": "Tweenies",
+        "aliases": []
+      },
+      {
+        "id": "tv:uncle grandpa",
+        "label": "Uncle Grandpa",
+        "aliases": []
+      },
+      {
+        "id": "tv:wait till your father gets home",
+        "label": "Wait Till Your Father Gets Home",
+        "aliases": []
+      },
+      {
+        "id": "tv:dragon tales",
+        "label": "Dragon Tales",
+        "aliases": []
+      },
+      {
+        "id": "tv:dungeons and dragons",
+        "label": "Dungeons & Dragons (TV series)",
+        "aliases": [
+          "Dungeons and Dragons cartoon",
+          "Dungeons & Dragons cartoon",
+          "d&d",
+          "dnd"
+        ]
+      },
+      {
+        "id": "tv:mike the knight",
+        "label": "Mike the Knight",
+        "aliases": []
+      },
+      {
+        "id": "tv:clifford the big red dog",
+        "label": "Clifford the Big Red Dog (TV series)",
+        "aliases": [
+          "Clifford"
+        ]
+      },
+      {
+        "id": "tv:invader zim",
+        "label": "Invader Zim",
+        "aliases": []
+      },
+      {
+        "id": "tv:puppy dog pals",
+        "label": "Puppy Dog Pals",
+        "aliases": []
+      },
+      {
+        "id": "tv:top cat",
+        "label": "Top Cat (TV series)",
+        "aliases": [
+          "Top Cat"
+        ]
+      },
+      {
+        "id": "tv:new addams family",
+        "label": "The New Addams Family",
+        "aliases": []
+      },
+      {
+        "id": "tv:chernobyl",
+        "label": "Chernobyl",
+        "aliases": [
+          "chernobyl hbo",
+          "Chernobyl: Zone of Exclusion"
+        ]
+      },
+      {
+        "id": "tv:dark",
+        "label": "Dark",
+        "aliases": [
+          "The Secrets of Winden",
+          "dark netflix"
+        ]
+      },
+      {
+        "id": "tv:days",
+        "label": "The Days (TV series)",
+        "aliases": [
+          "The Days"
+        ]
+      },
+      {
+        "id": "tv:fear the walking dead",
+        "label": "Fear the Walking Dead",
+        "aliases": []
+      },
+      {
+        "id": "tv:24",
+        "label": "24",
+        "aliases": [
+          "24: Live Another Day"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 42,
+      "start": "t_tv",
+      "questions": [
+        {
+          "text": "What's a show where the characters have yellow skin?",
+          "short": "Yellow characters",
+          "seconds": 25,
+          "accept": [
+            "tv:Q886",
+            "tv:Q83279",
+            "tv:xt6-saturday-morning-minions",
+            "tv:Q239937",
+            "tv:Q53093",
+            "tv:Q851818",
+            "tv:Q41403",
+            "tv:Q7615342",
+            "tv:Q155629",
+            "tv:Q906186",
+            "tv:xt6-lego-city-adventures",
+            "tv:xt2-the-looney-tunes-show",
+            "tv:xt-solar-opposites",
+            "tv:Q1056342",
+            "tv:Q1111916",
+            "tv:xt2-smiling-friends",
+            "tv:xt-pac-man-tv-series",
+            "tv:xt6-lego-star-wars",
+            "tv:Q5415",
+            "tv:xt2-the-backyardigans",
+            "tv:xt2-assassination-classroom",
+            "tv:xt2-wow-wow-wubbzy",
+            "tv:xt-the-new-adventures-of-winnie-the-pooh",
+            "tv:xt4-xiaolin-showdown",
+            "tv:xt2-yo-gabba-gabba",
+            "tv:Q207627",
+            "tv:xt7-larva"
+          ],
+          "obvious": [
+            "tv:Q886"
+          ],
+          "top": [
+            "The Simpsons",
+            "SpongeBob SquarePants",
+            "Saturday Morning Minions",
+            "Pokémon",
+            "Adventure Time",
+            "Ninjago",
+            "Teletubbies",
+            "Steven Universe"
+          ],
+          "obviousName": "The Simpsons",
+          "hint": "Think of a dad who loves donuts."
+        },
+        {
+          "text": "Which series has a baby who can talk?",
+          "short": "A talking baby",
+          "seconds": 25,
+          "accept": [
+            "tv:Q5930",
+            "tv:Q304290",
+            "tv:Q46993533",
+            "tv:xt-baby-shark-s-big-show",
+            "tv:Q48773556",
+            "tv:Q1211977",
+            "tv:Q39037",
+            "tv:Q886",
+            "tv:Q938985",
+            "tv:xt6-baby-looney-tunes",
+            "tv:xt6-baby-huey-show",
+            "tv:xt6-cocomelon",
+            "tv:xt6-baby-blues",
+            "tv:xt7-baby-talk",
+            "tv:xt7-baby-bob",
+            "tv:Q366375"
+          ],
+          "obvious": [
+            "tv:Q5930"
+          ],
+          "top": [
+            "Family Guy",
+            "Rugrats",
+            "The Boss Baby: Back in Business",
+            "Baby Shark's Big Show!",
+            "Muppet Babies",
+            "Dinosaurs",
+            "The Fairly OddParents",
+            "The Simpsons"
+          ],
+          "obviousName": "Family Guy",
+          "hint": "Think of a baby with a football-shaped head."
+        },
+        {
+          "text": "Pick a show about superheroes.",
+          "short": "Superheroes",
+          "seconds": 25,
+          "accept": [
+            "tv:Q48796994",
+            "tv:Q55614601",
+            "tv:Q64349029",
+            "tv:Q65980217",
+            "tv:Q44535025",
+            "tv:Q16977365",
+            "tv:Q112623392",
+            "tv:Q101089777",
+            "tv:Q3809524",
+            "tv:Q638600",
+            "tv:Q84712813",
+            "tv:Q84712802",
+            "tv:Q15711398",
+            "tv:Q1031248",
+            "tv:Q552314",
+            "tv:Q180228",
+            "tv:Q83401",
+            "tv:Q6470744",
+            "tv:xt2-pj-masks",
+            "tv:xt2-my-hero-academia",
+            "tv:xt6-one-punch-man",
+            "tv:Q1236206",
+            "tv:Q673517",
+            "tv:Q93281114",
+            "tv:Q537911",
+            "tv:Q18605540",
+            "tv:Q20646602",
+            "tv:Q65979734",
+            "tv:Q65980843",
+            "tv:Q84712806",
+            "tv:Q108837156",
+            "tv:xt2-x-men-97",
+            "tv:Q18844732",
+            "tv:Q38542856",
+            "tv:Q55952118",
+            "tv:Q15726959",
+            "tv:Q30338958",
+            "tv:Q85664642",
+            "tv:Q17328326",
+            "tv:Q207746",
+            "tv:Q27089570",
+            "tv:Q589569",
+            "tv:Q83978",
+            "tv:Q203707",
+            "tv:Q587812",
+            "tv:Q135420988",
+            "tv:xt2-super-sentai",
+            "tv:Q63607949",
+            "tv:xt2-mob-psycho-100",
+            "tv:Q704353",
+            "tv:xu-harley-quinn-tv-series",
+            "tv:Q401601",
+            "tv:xt2-spidey-and-his-amazing-friends",
+            "tv:Q158869",
+            "tv:Q19863968",
+            "tv:Q428130",
+            "tv:Q65980671",
+            "tv:Q108441863",
+            "tv:Q21148896",
+            "tv:Q113676",
+            "tv:Q569934",
+            "tv:Q81668633",
+            "tv:Q217674",
+            "tv:Q501338",
+            "tv:Q13308931",
+            "tv:Q94953",
+            "tv:Q1247201",
+            "tv:Q383914",
+            "tv:Q1340065",
+            "tv:Q108124282",
+            "tv:Q111189743",
+            "tv:Q111676994",
+            "tv:Q250036",
+            "tv:Q22988401",
+            "tv:Q108170999",
+            "tv:Q113244844",
+            "tv:Q460707",
+            "tv:Q1339570",
+            "tv:Q24279305",
+            "tv:Q56153643",
+            "tv:Q3271438",
+            "tv:Q81275966",
+            "tv:Q115858997",
+            "tv:Q15984059",
+            "tv:Q15727436",
+            "tv:Q3279701",
+            "tv:Q519682",
+            "tv:Q810855",
+            "tv:Q3345441",
+            "tv:Q2086375",
+            "tv:Q4817223",
+            "tv:Q49117245",
+            "tv:Q111594697",
+            "tv:Q130748503",
+            "tv:Q131473252",
+            "tv:Q132152067",
+            "tv:Q118689",
+            "tv:Q513809",
+            "tv:Q844607",
+            "tv:Q928007",
+            "tv:Q126092795",
+            "tv:Q1066688",
+            "tv:Q1216258",
+            "tv:Q1462394",
+            "tv:Q2014770",
+            "tv:Q2091691",
+            "tv:Q2359442",
+            "tv:Q18957824",
+            "tv:Q23781164",
+            "tv:Q24297601",
+            "tv:Q27949231",
+            "tv:Q28736747",
+            "tv:Q29018745",
+            "tv:Q59387732",
+            "tv:Q59809919",
+            "tv:Q65120863",
+            "tv:Q70209134",
+            "tv:Q104193683",
+            "tv:Q110556821",
+            "tv:Q117210102",
+            "tv:Q123956515",
+            "tv:Q113700",
+            "tv:Q15106029",
+            "tv:xt7-dc-super-hero-girls",
+            "tv:xt7-super-hero-squad-show",
+            "tv:xt7-wordgirl",
+            "tv:xt7-creature-commandos",
+            "tv:xt7-static-shock",
+            "tv:xt7-my-adventures-with-superman",
+            "tv:xt7-avengers-emh",
+            "tv:xt7-to-be-hero-x"
+          ],
+          "obvious": [
+            "tv:Q48796994",
+            "tv:Q55614601"
+          ],
+          "top": [
+            "The Boys",
+            "Invincible",
+            "Loki",
+            "WandaVision",
+            "The Umbrella Academy",
+            "Daredevil",
+            "Gen V",
+            "Peacemaker"
+          ],
+          "obviousName": "The Boys",
+          "hint": "Think of a famous team that is secretly evil."
+        },
+        {
+          "text": "Which show stars Jenna Ortega?",
+          "short": "Stars Jenna Ortega",
+          "seconds": 25,
+          "accept": [
+            "tv:Q105553568",
+            "tv:Q39082126",
+            "tv:Q21870142",
+            "tv:Q24574641",
+            "tv:Q18643758",
+            "tv:Q16913682",
+            "tv:xt6-ski-master-academy",
+            "tv:xt-big-city-greens",
+            "tv:Q96390384",
+            "tv:Q23763115"
+          ],
+          "obvious": [
+            "tv:Q105553568"
+          ],
+          "top": [
+            "Wednesday",
+            "You",
+            "Stuck in the Middle",
+            "Elena of Avalor",
+            "Richie Rich",
+            "Jane the Virgin",
+            "Rob Riggle's Ski Master Academy",
+            "Big City Greens"
+          ],
+          "obviousName": "Wednesday"
+        },
+        {
+          "text": "Name a show where the characters never get any older.",
+          "short": "Never get older",
+          "seconds": 25,
+          "accept": [
+            "tv:Q886",
+            "tv:Q5930",
+            "tv:Q16538",
+            "tv:Q83279",
+            "tv:Q392396",
+            "tv:Q936279",
+            "tv:Q938985",
+            "tv:Q1135966",
+            "tv:Q210311",
+            "tv:Q73622",
+            "tv:Q217679",
+            "tv:Q20642692",
+            "tv:Q304290",
+            "tv:Q39071378",
+            "tv:Q1056342",
+            "tv:Q832054",
+            "tv:Q576501",
+            "tv:Q39037",
+            "tv:Q719856",
+            "tv:xt-the-proud-family",
+            "tv:Q15659308",
+            "tv:Q239937",
+            "tv:Q15106029",
+            "tv:Q331031",
+            "tv:Q635024",
+            "tv:Q664927",
+            "tv:Q1136431",
+            "tv:Q857007",
+            "tv:Q34397",
+            "tv:xt2-the-tom-and-jerry-show",
+            "tv:xt2-the-looney-tunes-show",
+            "tv:Q550555",
+            "tv:Q904733",
+            "tv:Q641486",
+            "tv:Q906186",
+            "tv:Q3809524",
+            "tv:Q109459739",
+            "tv:xt2-crayon-shin-chan",
+            "tv:Q5363072",
+            "tv:xt6-sazae-san",
+            "tv:xt2-chibi-maruko-chan",
+            "tv:Q1236206",
+            "tv:xt6-recess",
+            "tv:xu-doug-tv-series",
+            "tv:Q201358",
+            "tv:Q457409",
+            "tv:Q28537",
+            "tv:Q186219",
+            "tv:Q4307100",
+            "tv:Q1520493",
+            "tv:Q55637582",
+            "tv:xt4-interview-with-the-vampire",
+            "tv:xt6-tintin",
+            "tv:xt6-lucky-luke",
+            "tv:xt6-alvin",
+            "tv:Q82617",
+            "tv:Q738305",
+            "tv:Q96373536",
+            "tv:xt7-super-why",
+            "tv:Q726784",
+            "tv:Q1352415",
+            "tv:Q23673",
+            "tv:Q22908690",
+            "tv:Q107122133",
+            "tv:Q63438775",
+            "tv:Q7615342",
+            "tv:Q19520525",
+            "tv:Q16888258",
+            "tv:Q35023",
+            "tv:Q19880940"
+          ],
+          "obvious": [
+            "tv:Q5930",
+            "tv:Q886"
+          ],
+          "top": [
+            "The Simpsons",
+            "Family Guy",
+            "South Park",
+            "SpongeBob SquarePants",
+            "Bob's Burgers",
+            "Scooby-Doo, Where Are You!",
+            "Peppa Pig",
+            "King of the Hill"
+          ],
+          "obviousName": "Family Guy",
+          "says": {
+            "tv:Q53093": "Finn grows up over the show.",
+            "tv:Q11572": "Aang and the others grow up over the show.",
+            "tv:Q19798734": "The kids grow up over the seasons.",
+            "tv:Q79784": "They age with the years.",
+            "tv:Q16756": "The kids grow up over the seasons."
+          }
+        },
+        {
+          "text": "Think of a show where one of the family is a walking hand.",
+          "short": "A walking hand in the family",
+          "seconds": 25,
+          "accept": [
+            "tv:Q105553568",
+            "tv:Q266532",
+            "tv:Q2048374",
+            "tv:xt6-addams-family-1973",
+            "tv:Q7095230"
+          ],
+          "obvious": [
+            "tv:Q105553568"
+          ],
+          "top": [
+            "Wednesday",
+            "The Addams Family",
+            "The New Addams Family",
+            "The Addams Family",
+            "Oobi"
+          ],
+          "obviousName": "Wednesday",
+          "says": {
+            "tv:Q936279": "That family only drops by for one episode.",
+            "tv:Q1188675": "That family only drops by for one episode.",
+            "tv:Q1086390": "A monster family, but no walking hand.",
+            "tv:Q27645647": "Monsters, but no walking hand."
+          }
+        },
+        {
+          "text": "In which show does someone work at a nuclear power plant?",
+          "short": "A nuclear power plant",
+          "seconds": 25,
+          "accept": [
+            "tv:Q886",
+            "tv:Q48741246",
+            "tv:Q28443710",
+            "tv:Q142076075",
+            "tv:xt6-the-days"
+          ],
+          "obvious": [
+            "tv:Q886"
+          ],
+          "top": [
+            "The Simpsons",
+            "Chernobyl",
+            "Dark",
+            "Meltdown: Three Mile Island",
+            "The Days"
+          ],
+          "obviousName": "The Simpsons",
+          "says": {
+            "tv:Q19798734": "A secret lab, not a power plant.",
+            "tv:Q113127312": "Vaults and bombs, not a power plant.",
+            "tv:Q1079": "A meth lab, not a power plant."
+          }
+        }
+      ],
+      "route": [
+        "tv:Q83279",
+        "tv:Q304290",
+        "tv:Q48796994",
+        "tv:Q105553568",
+        "tv:Q16538",
+        "tv:Q266532",
+        "tv:Q886"
+      ],
+      "routeNames": [
+        "SpongeBob SquarePants",
+        "Rugrats",
+        "The Boys",
+        "Wednesday",
+        "South Park",
+        "The Addams Family",
+        "The Simpsons"
+      ]
+    }
+  }
+}
