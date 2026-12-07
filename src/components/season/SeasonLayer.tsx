@@ -168,7 +168,10 @@ export function SeasonLayer() {
    */
   const len = punch ? 2 * Math.max(line.length, punch.length) : line.length
   const size = len <= 45 ? 'text-lg' : len <= 80 ? 'text-base' : len <= 110 ? 'text-sm' : 'text-xs'
-  /** Shows a joke's punchline first, then steps to the next line. */
+  /**
+   * Shows a joke's punchline first, then steps to the next line. Runs on a tap or click only: a mouse hover just
+   * reveals the punchline, so the line never races past while the pointer moves.
+   */
   const next = () => {
     if (joke && !shown && !tired) return setShown(true)
     setShown(false)
@@ -202,7 +205,7 @@ export function SeasonLayer() {
         )}
         <span
           className={`min-w-0 cursor-pointer text-balance break-words select-none ${size}`}
-          onPointerEnter={(e) => e.pointerType === 'mouse' && next()}
+          onPointerEnter={(e) => e.pointerType === 'mouse' && joke && !tired && setShown(true)}
           onClick={next}
         >
           {line}
