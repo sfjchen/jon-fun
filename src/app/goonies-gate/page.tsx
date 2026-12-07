@@ -39,7 +39,7 @@ export default function GooniesGate() {
           Goonies <span style={{ color: '#e0463c' }}>Christmas</span>
         </h1>
         <label className="grid gap-2 text-base">
-          What&apos;s Jon saved as in your phone?
+          Password - House Members+ groupchat:
           <input
             value={pw}
             onChange={(e) => setPw(e.target.value)}
