@@ -1,0 +1,330 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-07",
+  "sourceDate": "2026-12-07",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-07.json",
+  "payload": {
+    "countryCode": "TD",
+    "landmarkData": {
+      "landmarkCode": 208,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "CM",
+        "CF",
+        "LY",
+        "NE",
+        "NG",
+        "SD"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 129,
+            "name": "N'Djamena",
+            "acceptedNames": [
+              "N'Djamena",
+              "Yamena",
+              "エンジャメナ",
+              "N'Dżamena"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-129"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "N'Djamena",
+        "toCountryCode": "LY",
+        "toCountryName": "Libya",
+        "toCapitalName": "Tripoli",
+        "targetBearingDeg": 356,
+        "targetDistanceKm": 2321
+      },
+      "flag": {
+        "choices": [
+          "LY",
+          "CF",
+          "SS",
+          "SD",
+          "TD",
+          "CM",
+          "NE",
+          "NG"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "inEU",
+            "hasGoogleStreetView",
+            "antarcticTreaty",
+            "hasUnescoSite"
+          ],
+          "answer": "hasUnescoSite"
+        },
+        "general": {
+          "question": "Chad’s long-distance runners often train in the Sahara heat, and the country’s most famous annual sporting event is the desert endurance race called the _______.",
+          "choices": [
+            "Marathon Des Sables",
+            "Tour Du Tchad",
+            "Rally Of The Pharaohs",
+            "Sahara Run"
+          ],
+          "answer": "Tour Du Tchad"
+        },
+        "history": {
+          "question": "Under French colonial rule, Chad was incorporated into a larger federation officially known as French _______ Africa.",
+          "choices": [
+            "Equatorial",
+            "Equinoctial",
+            "Meridian",
+            "West"
+          ],
+          "answer": "Equatorial"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 208,
+        "imageCode": 1,
+        "name": "Lakes of Ounianga",
+        "imageChoices": [
+          {
+            "landmarkCode": 626,
+            "imageCode": 1,
+            "countryCode": "MH",
+            "name": "Bikini Atoll"
+          },
+          {
+            "landmarkCode": 1019,
+            "imageCode": 1,
+            "countryCode": "VE",
+            "name": "Plaza Francia"
+          },
+          {
+            "landmarkCode": 208,
+            "imageCode": 1,
+            "countryCode": "TD",
+            "name": "Lakes of Ounianga"
+          },
+          {
+            "landmarkCode": 394,
+            "imageCode": 1,
+            "countryCode": "GR",
+            "name": "Acropolis"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 787,
+            "imageCode": 1,
+            "countryCode": "CG",
+            "name": "Pierre Savorgnan de Brazza Memorial"
+          },
+          {
+            "landmarkCode": 479,
+            "imageCode": 1,
+            "countryCode": "IQ",
+            "name": "Rabban Hormizd Monastery"
+          },
+          {
+            "landmarkCode": 208,
+            "imageCode": 1,
+            "countryCode": "TD",
+            "name": "Lakes of Ounianga"
+          },
+          {
+            "landmarkCode": 524,
+            "imageCode": 1,
+            "countryCode": "KZ",
+            "name": "Charyn Canyon"
+          },
+          {
+            "landmarkCode": 450,
+            "imageCode": 1,
+            "countryCode": "HU",
+            "name": "Fisherman's Bastion"
+          },
+          {
+            "landmarkCode": 999,
+            "imageCode": 1,
+            "countryCode": "VI",
+            "name": "Annaberg Sugar Plantation"
+          },
+          {
+            "landmarkCode": 159,
+            "imageCode": 1,
+            "countryCode": "BN",
+            "name": "Ulu Temburong National Park"
+          },
+          {
+            "landmarkCode": 318,
+            "imageCode": 1,
+            "countryCode": "ER",
+            "name": "Great Mosque of Asmara"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "CK",
+          "TD",
+          "LI",
+          "GR",
+          "VI",
+          "VN",
+          "LV",
+          "FK"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "fra",
+            "name": "French",
+            "phrase": "Je m'appelle"
+          },
+          {
+            "code": "ara",
+            "name": "Arabic",
+            "phrase": "اسمي"
+          }
+        ],
+        "choices": [
+          {
+            "code": "trf",
+            "name": "Trinidadian Creole"
+          },
+          {
+            "code": "tam",
+            "name": "Tamil"
+          },
+          {
+            "code": "yuz",
+            "name": "Yuracaré"
+          },
+          {
+            "code": "mgm",
+            "name": "Mambai"
+          },
+          {
+            "code": "ara",
+            "name": "Arabic"
+          },
+          {
+            "code": "ssw",
+            "name": "Swazi"
+          },
+          {
+            "code": "fra",
+            "name": "French"
+          },
+          {
+            "code": "srr",
+            "name": "Serer"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 1210,
+        "bracket": "$1K - $2.5K",
+        "comparisonCountries": [
+          {
+            "code": "LY",
+            "name": "Libya",
+            "gdpPerCapita": 6800
+          },
+          {
+            "code": "CF",
+            "name": "Central African Republic",
+            "gdpPerCapita": 650
+          },
+          {
+            "code": "SD",
+            "name": "Sudan",
+            "gdpPerCapita": 624
+          },
+          {
+            "code": "TD",
+            "name": "Chad",
+            "gdpPerCapita": 1210
+          }
+        ],
+        "highestCode": "LY"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 20031602,
+          "bracket": "15 - 25 million",
+          "choices": [
+            "< 15 million",
+            "15 - 25 million",
+            "25 - 35 million",
+            "35+ million"
+          ]
+        },
+        "currency": {
+          "name": "Franc",
+          "choices": [
+            "Dinar",
+            "Dollar",
+            "Franc",
+            "Pula"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 129,
+          "name": "N'Djamena",
+          "population": 807000
+        },
+        {
+          "index": 130,
+          "name": "Moundou",
+          "population": 137929
+        },
+        {
+          "index": 131,
+          "name": "Sarh",
+          "population": 103269
+        },
+        {
+          "index": 132,
+          "name": "Abéché",
+          "population": 76492
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "TD",
+            "name": "Chad",
+            "size": 1284000
+          },
+          {
+            "code": "NE",
+            "name": "Niger",
+            "size": 1267000
+          }
+        ],
+        "largestCode": "TD"
+      }
+    }
+  }
+}

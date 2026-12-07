@@ -1,0 +1,33 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 134,
+  "sourceDate": "2026-12-07",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q714",
+        "prompt": "What average speed would you need to go all the way around the world in 80 days?",
+        "unit": "mph",
+        "answer": 13,
+        "source": "NASA Earth Fact Sheet",
+        "qualifier": "Nonstop, in a straight line around the equator."
+      },
+      {
+        "id": "q718",
+        "prompt": "If you laid out all the string in one of Roger Federer's tennis rackets end to end, how long would it be?",
+        "unit": "feet",
+        "answer": 38,
+        "source": "Wilson racket stringing instructions"
+      },
+      {
+        "id": "q215",
+        "prompt": "How many veterinarians are there in the United States?",
+        "unit": "veterinarians",
+        "answer": 130415,
+        "source": "AVMA, US veterinarian numbers 2024"
+      }
+    ]
+  }
+}

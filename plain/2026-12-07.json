@@ -1,0 +1,39 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 51,
+  "sourceDate": "2026-12-07",
+  "sourceUrl": "https://playplain.app/archive/51",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How many Wimbledon singles titles did Serena Williams win?",
+        "reveal": "Round 1 · Sport by Numbers\nHow many Wimbledon singles titles did Serena Williams win?\nThe answer\n7 titles\nShe won them between 2002 and 2016, the last one against Angelique Kerber."
+      },
+      {
+        "prompt": "What is the median age in Japan, in 2026?",
+        "reveal": "Round 2 · Body & People\nWhat is the median age in Japan, in 2026?\nThe answer\n50 years\nHalf of Japan is older than 50; the world's median age is about 31."
+      },
+      {
+        "prompt": "How much food can an Asian elephant eat in one day?",
+        "reveal": "Round 3 · Everyday Numbers\nHow much food can an Asian elephant eat in one day?\nThe answer\n150 kg\nThey spend up to 19 hours a day feeding."
+      },
+      {
+        "prompt": "How many outfits (skins) were there in Fortnite in November 2026?",
+        "reveal": "Round 4 · Everyday Numbers · Golden Round\nHow many outfits (skins) were there in Fortnite in November 2026?\nThe answer\n2,857 outfits\nCounting leaked ones that haven't come out yet, the game files hold almost 3,000."
+      },
+      {
+        "prompt": "How many people lived in Sweden at the end of 2025?",
+        "reveal": "Round 5 · Everyday Numbers\nHow many people lived in Sweden at the end of 2025?\nThe answer\n10.6M people\nThat's about as many as in Greece or Portugal, spread over a country nearly twice as big as the UK."
+      },
+      {
+        "prompt": "How many Michael Jackson songs had 1 billion Spotify streams by Nov 2026?",
+        "reveal": "Round 6 · Everyday Numbers\nHow many Michael Jackson songs had 1 billion Spotify streams by Nov 2026?\nThe answer\n6 songs\nBillie Jean leads with about 3.4 billion; Rock With You was the latest to pass a billion."
+      },
+      {
+        "prompt": "How many YouTube subscribers did MrBeast have at the end of November 2026?",
+        "reveal": "Round 7 · Everyday Numbers · Finale\nHow many YouTube subscribers did MrBeast have at the end of November 2026?\nThe answer\n529M subscribers\nHe gained about 4 million in November 2026 alone; no channel has more."
+      }
+    ]
+  }
+}

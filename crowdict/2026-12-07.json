@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 54,
+  "sourceDate": "2026-12-07",
+  "sourceUrl": "https://crowdict.com/archive/54",
+  "payload": {
+    "prompts": [
+      {
+        "id": "world-cup-winner",
+        "text": "Name a country that has won a FIFA World Cup",
+        "category": "sport",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Brazil",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Argentina",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Spain",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "France",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Germany",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Italy",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "England",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Uruguay",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "United States",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Japan",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.371
+          ],
+          [
+            2,
+            0.25
+          ],
+          [
+            5,
+            0.191
+          ],
+          [
+            3,
+            0.063
+          ],
+          [
+            1,
+            0.039
+          ]
+        ],
+        "others": 0.086
+      },
+      {
+        "id": "euro-country",
+        "text": "Name a country where the euro is the official currency",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "France",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Germany",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Spain",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Italy",
+            "band": 2
+          },
+          {
+            "aid": 8,
+            "canonical": "Ireland",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Netherlands",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Belgium",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Austria",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Portugal",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Greece",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.511
+          ],
+          [
+            0,
+            0.195
+          ],
+          [
+            3,
+            0.126
+          ],
+          [
+            2,
+            0.094
+          ],
+          [
+            8,
+            0.023
+          ]
+        ],
+        "others": 0.051
+      },
+      {
+        "id": "animal-home",
+        "text": "Name a home that an animal makes or lives in",
+        "category": "body",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Nest",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Den",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Burrow",
+            "band": 3
+          },
+          {
+            "aid": 9,
+            "canonical": "Cave",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Beehive",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Shell",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Hole",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Kennel",
+            "band": 1
+          },
+          {
+            "aid": 21,
+            "canonical": "Dam",
+            "band": 1
+          },
+          {
+            "aid": 38,
+            "canonical": "Tree",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.532
+          ],
+          [
+            2,
+            0.105
+          ],
+          [
+            1,
+            0.09
+          ],
+          [
+            9,
+            0.034
+          ],
+          [
+            3,
+            0.031
+          ]
+        ],
+        "others": 0.208
+      },
+      {
+        "id": "penelope-cruz-film",
+        "text": "Name a movie starring Penélope Cruz",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 2,
+            "canonical": "Vanilla Sky",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Pirates of the Caribbean: On Stranger Tides",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Blow",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Vicky Cristina Barcelona",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Murder on the Orient Express",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Volver",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Sahara",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Nine",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Ferrari",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Bandidas",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            2,
+            0.17
+          ],
+          [
+            0,
+            0.14
+          ],
+          [
+            3,
+            0.13
+          ],
+          [
+            1,
+            0.1
+          ],
+          [
+            5,
+            0.06
+          ]
+        ],
+        "others": 0.4
+      },
+      {
+        "id": "soccer-goalkeeper",
+        "text": "Name a famous soccer goalkeeper",
+        "category": "sport",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Manuel Neuer",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Lev Yashin",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Gianluigi Buffon",
+            "band": 3
+          },
+          {
+            "aid": 20,
+            "canonical": "Hope Solo",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Thibaut Courtois",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Iker Casillas",
+            "band": 1
+          },
+          {
+            "aid": 15,
+            "canonical": "Jordan Pickford",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "Tim Howard",
+            "band": 1
+          },
+          {
+            "aid": 44,
+            "canonical": "David James",
+            "band": 1
+          },
+          {
+            "aid": 60,
+            "canonical": "Guillermo Ochoa",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.254
+          ],
+          [
+            3,
+            0.13
+          ],
+          [
+            0,
+            0.124
+          ],
+          [
+            20,
+            0.061
+          ],
+          [
+            7,
+            0.045
+          ]
+        ],
+        "others": 0.386
+      },
+      {
+        "id": "percy-jackson-character",
+        "text": "Name a character from the Percy Jackson books",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Percy Jackson",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Annabeth Chase",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Grover Underwood",
+            "band": 3
+          },
+          {
+            "aid": 9,
+            "canonical": "Poseidon",
+            "band": 2
+          },
+          {
+            "aid": 10,
+            "canonical": "Zeus",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Nico di Angelo",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Luke Castellan",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Tyson",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Chiron",
+            "band": 1
+          },
+          {
+            "aid": 20,
+            "canonical": "Jason Grace",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.874
+          ],
+          [
+            1,
+            0.018
+          ],
+          [
+            2,
+            0.01
+          ],
+          [
+            9,
+            0.008
+          ],
+          [
+            10,
+            0.008
+          ]
+        ],
+        "others": 0.082
+      },
+      {
+        "id": "city-in-france",
+        "text": "Name a city in France",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Paris",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Nice",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Marseille",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Lyon",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Cannes",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Bordeaux",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Versailles",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Toulouse",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Strasbourg",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Saint-Tropez",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.771
+          ],
+          [
+            1,
+            0.035
+          ],
+          [
+            2,
+            0.03
+          ],
+          [
+            6,
+            0.02
+          ],
+          [
+            3,
+            0.02
+          ]
+        ],
+        "others": 0.124
+      },
+      {
+        "id": "personal-care-brand",
+        "text": "Name a brand of toiletries or personal care products",
+        "category": "body",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Dove",
+            "band": 4
+          },
+          {
+            "aid": 160,
+            "canonical": "Charmin",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Colgate",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Nivea",
+            "band": 2
+          },
+          {
+            "aid": 19,
+            "canonical": "CeraVe",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Crest",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "L'Oréal",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Gillette",
+            "band": 1
+          },
+          {
+            "aid": 44,
+            "canonical": "Tampax",
+            "band": 1
+          },
+          {
+            "aid": 46,
+            "canonical": "Always",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.307
+          ],
+          [
+            160,
+            0.078
+          ],
+          [
+            1,
+            0.07
+          ],
+          [
+            7,
+            0.069
+          ],
+          [
+            19,
+            0.052
+          ]
+        ],
+        "others": 0.424
+      },
+      {
+        "id": "rapper",
+        "text": "Name a rapper",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Eminem",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Drake",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Snoop Dogg",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Jay-Z",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Tupac Shakur",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Kanye West",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "The Notorious B.I.G.",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Kendrick Lamar",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Nicki Minaj",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "50 Cent",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.13
+          ],
+          [
+            2,
+            0.085
+          ],
+          [
+            6,
+            0.085
+          ],
+          [
+            1,
+            0.055
+          ],
+          [
+            4,
+            0.055
+          ]
+        ],
+        "others": 0.59
+      },
+      {
+        "id": "metroidvania-game",
+        "text": "Name a Metroidvania game",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Hollow Knight",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Metroid",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Castlevania",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Super Metroid",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Castlevania: Symphony of the Night",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Hollow Knight: Silksong",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Ori and the Blind Forest",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Metroid Dread",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Ori and the Will of the Wisps",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Dead Cells",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.12
+          ],
+          [
+            3,
+            0.1
+          ],
+          [
+            6,
+            0.09
+          ],
+          [
+            1,
+            0.06
+          ],
+          [
+            2,
+            0.06
+          ]
+        ],
+        "others": 0.57
+      }
+    ],
+    "boardVersion": "c9ae2aec5e7b"
+  }
+}
