@@ -203,14 +203,14 @@ export function SeasonLayer() {
       >
         <svg
           aria-hidden
-          width="13"
-          height="13"
+          width="15"
+          height="15"
           viewBox="0 0 16 16"
           stroke="currentColor"
-          strokeWidth="1.8"
+          strokeWidth="1.4"
           strokeLinecap="round"
         >
-          <path d="M8 1.5 V14.5 M2.4 4.8 L13.6 11.2 M2.4 11.2 L13.6 4.8" />
+          <path d="M8 8 L8.0 14.5 M8.0 11.6 L9.8 13.0 M8.0 11.6 L6.2 13.0 M8 8 L2.4 11.3 M4.9 9.8 L4.5 12.1 M4.9 9.8 L2.7 9.0 M8 8 L2.4 4.8 M4.9 6.2 L2.7 7.0 M4.9 6.2 L4.5 3.9 M8 8 L8.0 1.5 M8.0 4.4 L6.2 3.0 M8.0 4.4 L9.8 3.0 M8 8 L13.6 4.7 M11.1 6.2 L11.5 3.9 M11.1 6.2 L13.3 7.0 M8 8 L13.6 11.2 M11.1 9.8 L13.3 9.0 M11.1 9.8 L11.5 12.1" />
         </svg>
         {season.phase === 'newyear' ? 'confetti' : 'snow'} {off ? 'off' : 'on'}
       </button>

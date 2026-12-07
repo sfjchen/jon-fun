@@ -1,5 +1,5 @@
 /*
- * Draws the home page's seasonal sky on 1 full-screen canvas: falling asterisk snow (or New Year's confetti), the
+ * Draws the home page's seasonal sky on 1 full-screen canvas: falling branched snowflakes (or New Year's confetti), the
  * snow pile that grows each day and that visitors wipe away by hovering or dragging a finger, snow caps on the game
  * tiles that hovering or touching knocks off, and doodle fireworks.
  * The canvas never takes clicks: wiping reads window pointer and touch events, and fireworks launch from taps on
@@ -7,7 +7,7 @@
  */
 
 export type SkyMode = {
-  /** Falling particles: asterisk snow, New Year's confetti, or none. */
+  /** Falling particles: snowflakes, New Year's confetti, or none. */
   fall: 'snow' | 'confetti' | 'none'
   /** Full pile height as a fraction of the viewport, or 0 for no pile. */
   pileTarget: number
@@ -54,17 +54,29 @@ function rand(a: number, b: number): number {
   return a + Math.random() * (b - a)
 }
 
-/** Strokes a 6-armed asterisk (3 crossing lines), the site's snowflake. */
-function asterisk(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, rot: number) {
+/** Strokes a 6-armed snowflake with a V of 2 short branches on each arm, so it never reads as a plus or an x. */
+function snowflake(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, rot: number) {
+  const r = size / 2
   ctx.beginPath()
-  for (let k = 0; k < 3; k++) {
+  for (let k = 0; k < 6; k++) {
     const a = rot + (k * Math.PI) / 3
-    const dx = (Math.cos(a) * size) / 2
-    const dy = (Math.sin(a) * size) / 2
-    ctx.moveTo(x - dx, y - dy)
-    ctx.lineTo(x + dx, y + dy)
+    ctx.moveTo(x, y)
+    ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r)
+    const bx = x + Math.cos(a) * r * 0.55
+    const by = y + Math.sin(a) * r * 0.55
+    for (const t of [-0.9, 0.9]) {
+      ctx.moveTo(bx, by)
+      ctx.lineTo(bx + Math.cos(a + t) * r * 0.36, by + Math.sin(a + t) * r * 0.36)
+    }
   }
   ctx.stroke()
+}
+
+/** Fills a small round dot, used for snow clumps thrown up by wiping and firework tips. */
+function dot(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
+  ctx.beginPath()
+  ctx.arc(x, y, r, 0, Math.PI * 2)
+  ctx.fill()
 }
 
 export class SeasonSky {
@@ -74,6 +86,9 @@ export class SeasonSky {
   private pile: number[] = []
   private caps: number[] = []
   private flakes: Flake[] = []
+  private wiped = 0
+  private font = ''
+  private coarse = false
   private puffs: Puff[] = []
   private bursts: Burst[] = []
   private nextLaunch = 0
@@ -90,6 +105,8 @@ export class SeasonSky {
     mode: SkyMode,
   ) {
     this.mode = mode
+    this.font = getComputedStyle(document.querySelector('main') ?? document.body).fontFamily
+    this.coarse = window.matchMedia('(pointer: coarse)').matches
     this.resize()
     this.restorePile()
     const listen = <K extends keyof WindowEventMap>(type: K, fn: (e: WindowEventMap[K]) => void) => {
@@ -220,6 +237,7 @@ export class SeasonSky {
       moved += cut
     }
     if (!moved) return
+    this.wiped += moved
     for (let pass = 0; pass < 2; pass++) {
       for (let i = Math.max(1, c0 - 3); i <= Math.min(this.pile.length - 2, c1 + 3); i++) {
         this.pile[i] = (this.pile[i - 1]! + 2 * this.pile[i]! + this.pile[i + 1]!) / 4
@@ -333,7 +351,7 @@ export class SeasonSky {
     return {
       x: rand(0, this.w),
       y: anywhere ? rand(-20, this.h) : rand(-40, -10),
-      size: confetti ? rand(6, 10) : rand(6, 13),
+      size: confetti ? rand(6, 10) : rand(10, 17),
       speed: confetti ? rand(40, 80) : rand(22, 58),
       sway: rand(8, 26),
       phase: rand(0, Math.PI * 2),
@@ -364,7 +382,7 @@ export class SeasonSky {
   private drawFall(dt: number, time: number) {
     const { ctx, mode } = this
     if (mode.fall === 'none') return
-    const want = Math.round(Math.min(130, (this.w * this.h) / 9000) * (mode.reduced ? 0.35 : 1))
+    const want = Math.round(Math.min(70, (this.w * this.h) / 16000) * (mode.reduced ? 0.35 : 1))
     const pace = mode.reduced ? 0.5 : 1
     const fill = this.flakes.length === 0
     while (this.flakes.length < want) this.flakes.push(this.spawn(fill))
@@ -387,8 +405,8 @@ export class SeasonSky {
       }
       if (mode.fall === 'snow') {
         ctx.strokeStyle = `rgba(${SNOW_INK}, ${f.alpha})`
-        ctx.lineWidth = f.size > 10 ? 1.8 : 1.5
-        asterisk(ctx, x, f.y, f.size, f.rot)
+        ctx.lineWidth = f.size > 14 ? 1.5 : 1.3
+        snowflake(ctx, x, f.y, f.size, f.rot)
       } else {
         ctx.strokeStyle = f.color
         ctx.lineWidth = 3
@@ -400,7 +418,10 @@ export class SeasonSky {
     }
   }
 
-  /** Draws the pile as white snow with a smooth ink outline and faint asterisks pressed into it. */
+  /**
+   * Draws the pile as white snow with a smooth ink outline and faint dashes pressed into it, plus a "shovel the
+   * snow" hint in the middle that fades as the visitor wipes.
+   */
   private drawPile() {
     const { ctx, pile, h } = this
     if (!this.mode.pileTarget || !pile.some((v) => v > 0.5)) return
@@ -439,6 +460,14 @@ export class SeasonSky {
         ctx.stroke()
       }
     }
+    const mid = pile[Math.round(pile.length / 2)]!
+    const fade = Math.min(1, (mid - 60) / 10, 1 - this.wiped / 900)
+    if (fade > 0) {
+      ctx.fillStyle = `rgba(107, 99, 89, ${0.8 * fade})`
+      ctx.font = `16px ${this.font}`
+      ctx.textAlign = 'center'
+      ctx.fillText(this.coarse ? 'swipe to shovel the snow' : 'slide over to shovel the snow', this.w / 2, h - mid + 22)
+    }
   }
 
   /** Draws the flakes thrown up by wiping, which arc and fade out. */
@@ -450,14 +479,14 @@ export class SeasonSky {
       p.vy += 600 * dt
       p.x += p.vx * dt
       p.y += p.vy * dt
-      ctx.strokeStyle = `rgba(${SNOW_INK}, ${0.8 * p.life})`
-      asterisk(ctx, p.x, p.y, 8, p.rot + p.life * 3)
+      ctx.fillStyle = `rgba(${SNOW_INK}, ${0.6 * p.life})`
+      dot(ctx, p.x, p.y, 2.5)
     }
   }
 
   /**
    * Launches fireworks on the show's schedule (every ~0.7 s at midnight, every ~8 s otherwise) and draws each one:
-   * a wavy rocket trail up to its point, then colored ink rays that fly out with asterisk tips and fade.
+   * a wavy rocket trail up to its point, then colored ink rays that fly out with dot tips and fade.
    */
   private drawFireworks(dt: number) {
     const { ctx, mode } = this
@@ -502,9 +531,8 @@ export class SeasonSky {
         ctx.strokeStyle = b.color
         ctx.lineWidth = 2.5
         ctx.stroke()
-        ctx.strokeStyle = INK
-        ctx.lineWidth = 1.4
-        asterisk(ctx, b.x + cx * (r1 + 9), b.y + cy * (r1 + 9), 8, a)
+        ctx.fillStyle = b.color
+        dot(ctx, b.x + cx * (r1 + 7), b.y + cy * (r1 + 7), 3)
       }
       ctx.globalAlpha = 1
     }

@@ -111,15 +111,6 @@ function Star({ size, style }: Spot & { size: number }) {
   )
 }
 
-/** Draws a small pencil sparkle. */
-function Spark({ style }: Spot) {
-  return (
-    <svg viewBox="0 0 16 16" width={15} height={15} className="absolute" style={style} {...pen} strokeWidth={1.8}>
-      <path d="M8 2 V14 M2 8 H14" stroke="#6b6359" />
-    </svg>
-  )
-}
-
 /** Draws 2 glasses clinking with bubbles. */
 function Glasses({ style }: Spot) {
   return (
@@ -358,13 +349,6 @@ export function MarginDoodles({ phase }: { phase: SeasonPhase }) {
         )}
         <Star size={32} style={{ left: 40, top: 760 }} />
         <Star size={24} style={{ right: 40, top: 780 }} />
-        <Star size={17} style={{ left: 110, top: 700 }} />
-        <Spark style={{ left: 120, top: 200 }} />
-        <Spark style={{ left: 16, top: 390 }} />
-        <Spark style={{ right: 20, top: 420 }} />
-        <Spark style={{ right: 120, top: 330 }} />
-        <Spark style={{ left: 110, top: 620 }} />
-        <Spark style={{ right: 110, top: 690 }} />
       </div>
     </div>
   )
