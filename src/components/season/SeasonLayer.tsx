@@ -6,8 +6,9 @@
  * wipeable snow pile, confetti and fireworks). A small button turns the moving parts off for the season.
  */
 
-import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { ballProgress, countdownText, pileTarget, seasonNow, useSeason, type Season } from '@/lib/season'
+import { NEW_YEAR, NYE, XMAS, XMAS_DAY, XMAS_EVE, quipAt } from '@/data/season-quips'
 import { BallDrop, MarginDoodles, Tree } from './doodles'
 import { SeasonSky, type SkyMode } from './sky'
 
@@ -67,39 +68,22 @@ function useReducedMotion(): boolean {
   )
 }
 
-/** Holds the Dec 1-23 countdown lines, one picked per day so the line changes daily; {n} is the sleeps left. */
-const SLEEP_LINES = [
-  '{n} sleeps till christmas',
-  '{n} sleeps to go. one more puzzle?',
-  'only {n} sleeps left, tick tock',
-  '{n} sleeps till christmas. cocoa in hand',
-  'snow much to solve, {n} sleeps left',
-  '{n} sleeps till presents, grid by grid',
-  '{n} more sleeps. santa is solving too',
-  'cozy up, crack a clue. {n} sleeps',
-]
-
-/** Holds the Dec 26-31 lead-ins shown before the countdown to midnight, by date. */
-const NYE_LINES: Record<number, string> = {
-  26: 'boxing day, still unboxing',
-  27: 'the cozy in-between days',
-  28: 'leftover pie, leftover puzzles',
-  29: 'resolution: more puzzles',
-  30: 'one more lap around the sun',
-  31: 'last grid of the year',
-}
-
-/** Returns the greeting or countdown line above the tiles, with a different playful line each day. */
-function bannerText(now: number, s: Season): string {
+/**
+ * Returns the line above the tiles as [lead, pun]: the countdown and a daily pun before Christmas and New Year's
+ * Eve, the pun alone on Christmas Eve, Christmas Day and New Year's Day. Picks by date so every visitor sees the same
+ * pun that day, and shifts by year so each season starts somewhere new. Bump steps to later puns.
+ */
+function bannerText(now: number, s: Season, bump: number): [string, string] {
   const day = new Date(now).getDate()
-  if (s.phase === 'newyear') return `happy ${s.year + 1}! blank slate, fresh grid`
+  if (s.phase === 'newyear') return ['', quipAt(NEW_YEAR, s.year + bump)]
   if (s.phase === 'nye') {
     const left = countdownText(now, s)
-    return s.midnight - now < 3_600_000 ? left : `${NYE_LINES[day] ?? 'almost there'} · ${left}`
+    return s.midnight - now < 3_600_000 ? ['', left] : [left, quipAt(NYE, day - 26 + s.year * 5 + bump)]
   }
-  if (day === 24) return 'christmas eve! one more clue before bed'
-  if (day === 25) return 'merry christmas! unwrap a puzzle'
-  return SLEEP_LINES[(day * 3) % SLEEP_LINES.length]!.replace('{n}', String(25 - day))
+  if (day === 24) return ['', quipAt(XMAS_EVE, s.year + bump)]
+  if (day === 25) return ['', quipAt(XMAS_DAY, s.year + bump)]
+  const n = 25 - day
+  return [`${n} ${n === 1 ? 'day' : 'days'} 'til christmas`, quipAt(XMAS, day - 1 + s.year * 7 + bump)]
 }
 
 export function SeasonLayer() {
@@ -108,6 +92,7 @@ export function SeasonLayer() {
   const reduced = useReducedMotion()
   const off = useSyncExternalStore(subscribeOff, readOff, () => '') === String(season?.year)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [bump, setBump] = useState(0)
   const skyRef = useRef<SeasonSky | null>(null)
 
   const sinceMidnight = season ? now - season.midnight : 0
@@ -159,6 +144,7 @@ export function SeasonLayer() {
   const finalCount = season.phase === 'nye' && left <= 10 && left > 0 ? left : 0
   const cheer = season.phase === 'newyear' && sinceMidnight < 8000
   const ball = season.phase === 'xmas' ? 0 : ballProgress(now, season)
+  const [lead, pun] = bannerText(now, season, bump)
 
   return (
     <>
@@ -178,7 +164,20 @@ export function SeasonLayer() {
         {season.phase !== 'xmas' && (
           <BallDrop p={ball} year={season.year + 1} height={92} className="-my-3 h-[60px] w-[66px] lg:hidden" />
         )}
-        <span>{bannerText(now, season)}</span>
+        <span
+          className="cursor-pointer select-none"
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setBump((b) => b + 1)}
+          onClick={() => setBump((b) => b + 1)}
+        >
+          {lead}
+          {lead && (
+            <>
+              <span className="hidden sm:inline"> · </span>
+              <br className="sm:hidden" />
+            </>
+          )}
+          {pun}
+        </span>
         {season.phase === 'xmas' && <Tree />}
       </p>
       {(finalCount > 0 || cheer) && (

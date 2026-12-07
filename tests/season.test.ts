@@ -1,8 +1,9 @@
-/** Checks the home page's seasonal phases, snow pile growth and New Year's ball drop timing in Pacific time. */
+/** Checks the seasonal phases, snow pile growth, ball drop timing in Pacific time and the banner pun banks. */
 
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { ballProgress, countdownText, pileTarget, seasonAt } from '../src/lib/season'
+import { NEW_YEAR, NYE, XMAS, XMAS_DAY, XMAS_EVE, quipAt } from '../src/data/season-quips'
 
 process.env.TZ = 'America/Los_Angeles'
 const at = (iso: string) => new Date(iso).getTime()
@@ -32,4 +33,19 @@ test('the ball creeps down until the last minute, then lands at midnight', () =>
   assert.equal(ballProgress(at('2027-01-01T00:00:00'), s), 1)
   assert.equal(countdownText(at('2026-12-31T23:59:50'), s), '0:10 till 2027')
   assert.equal(countdownText(at('2026-12-29T21:00:00'), s), '2d 3h till 2027')
+})
+
+test('pun banks cover their windows without repeats and stay short', () => {
+  for (const [bank, days, max] of [
+    [XMAS, 23, 32],
+    [NYE, 6, 32],
+    [XMAS_EVE, 1, 45],
+    [XMAS_DAY, 1, 45],
+    [NEW_YEAR, 1, 45],
+  ] as const) {
+    assert.ok(bank.length >= days)
+    assert.equal(new Set(bank).size, bank.length)
+    for (const q of bank) assert.ok(q.length <= max, q)
+  }
+  assert.equal(quipAt(XMAS, -1), XMAS[XMAS.length - 1])
 })
