@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 47,
+  "sourceDate": "2026-12-06",
+  "sourceUrl": "https://headcountgame.com/archive/47",
+  "payload": {
+    "date": "2026-12-06",
+    "party": {
+      "date": "2026-12-06",
+      "number": 47,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Have you talked to yourself out loud today?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            70,
+            30
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Best way to spend a rainy day?",
+          "options": [
+            "Movies",
+            "Nap",
+            "Video games",
+            "Reading"
+          ],
+          "crowd": [
+            40,
+            23,
+            23,
+            14
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many times a week do you cook dinner at home?",
+          "unit": "times",
+          "median": 4
+        },
+        {
+          "type": "underdog",
+          "text": "Your gas (petrol) tank when you fill up?",
+          "options": [
+            "Under a quarter",
+            "Light's on",
+            "I don't drive",
+            "About half"
+          ],
+          "crowd": [
+            44,
+            27,
+            22,
+            7
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "You see someone you know at the shop and you're not in the mood. You...",
+          "options": [
+            "Pretend you didn't see them",
+            "Hide in another aisle",
+            "Say hi anyway",
+            "Leave the shop"
+          ],
+          "crowd": [
+            59,
+            26,
+            13,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}

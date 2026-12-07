@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 46,
+  "sourceDate": "2026-12-05",
+  "sourceUrl": "https://headcountgame.com/archive/46",
+  "payload": {
+    "date": "2026-12-05",
+    "party": {
+      "date": "2026-12-05",
+      "number": 46,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Would you rather know how you die or when?",
+          "options": [
+            "When",
+            "How"
+          ],
+          "crowd": [
+            61,
+            39
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "You stub your toe hard. You...",
+          "options": [
+            "Swear out loud",
+            "Hop around in silence",
+            "Blame the furniture",
+            "Lie on the floor"
+          ],
+          "crowd": [
+            52,
+            39,
+            5,
+            4
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many songs are on your favorite playlist? (0 if you don't have one)",
+          "unit": "songs",
+          "median": 83
+        },
+        {
+          "type": "underdog",
+          "text": "You've locked yourself out of your home. What do you do first?",
+          "options": [
+            "Call someone who has a spare key",
+            "Wait for someone to come home",
+            "Call the building manager or landlord",
+            "Call a locksmith"
+          ],
+          "crowd": [
+            76,
+            14,
+            8,
+            2
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Walking past a mirror, do you check yourself?",
+          "options": [
+            "Every time",
+            "Sometimes",
+            "Never"
+          ],
+          "crowd": [
+            56,
+            42,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}

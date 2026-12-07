@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 44,
+  "sourceDate": "2026-12-03",
+  "sourceUrl": "https://headcountgame.com/archive/44",
+  "payload": {
+    "date": "2026-12-03",
+    "party": {
+      "date": "2026-12-03",
+      "number": 44,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Always 10 minutes late or always 20 minutes early?",
+          "options": [
+            "20 early",
+            "10 late"
+          ],
+          "crowd": [
+            66,
+            34
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "You burp out loud in a quiet room full of people. You...",
+          "options": [
+            "Say excuse me",
+            "Laugh it off",
+            "Act like it wasn't you",
+            "Look at someone else"
+          ],
+          "crowd": [
+            73,
+            15,
+            8,
+            4
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "In how many languages can you order a coffee?",
+          "unit": "languages",
+          "median": 2
+        },
+        {
+          "type": "underdog",
+          "text": "Leaving a party, you...",
+          "options": [
+            "Find the host",
+            "Slip out quietly",
+            "Wave to the room",
+            "Hug everyone"
+          ],
+          "crowd": [
+            42,
+            22,
+            20,
+            16
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How many alarms does it usually take to get you out of bed?",
+          "options": [
+            "Two or three",
+            "One",
+            "Four or more",
+            "None, I wake up on my own"
+          ],
+          "crowd": [
+            48,
+            29,
+            19,
+            4
+          ]
+        }
+      ]
+    }
+  }
+}

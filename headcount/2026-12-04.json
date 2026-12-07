@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 45,
+  "sourceDate": "2026-12-04",
+  "sourceUrl": "https://headcountgame.com/archive/45",
+  "payload": {
+    "date": "2026-12-04",
+    "party": {
+      "date": "2026-12-04",
+      "number": 45,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Your toothbrush falls on the bathroom floor. Do you rinse it and keep using it?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            75,
+            25
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Of these, your go-to TV genre?",
+          "options": [
+            "Comedy",
+            "Crime",
+            "Reality",
+            "Sci-fi"
+          ],
+          "crowd": [
+            49,
+            25,
+            13,
+            13
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many cousins do you have?",
+          "unit": "cousins",
+          "median": 7
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your favorite mythical creature?",
+          "options": [
+            "Dragon",
+            "Unicorn",
+            "Mermaid",
+            "Bigfoot"
+          ],
+          "crowd": [
+            48,
+            23,
+            21,
+            8
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "When do you do laundry?",
+          "options": [
+            "When I run out",
+            "Weekend",
+            "Weekday"
+          ],
+          "crowd": [
+            48,
+            37,
+            15
+          ]
+        }
+      ]
+    }
+  }
+}
