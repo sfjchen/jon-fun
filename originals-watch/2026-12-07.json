@@ -4570,38 +4570,38 @@
    "scripts": [
     "/_app/immutable/chunks/B0heyRYi.js",
     "/_app/immutable/chunks/BClJPQC2.js",
-    "/_app/immutable/chunks/BFIHyEmi.js",
     "/_app/immutable/chunks/BYe_PuxN.js",
     "/_app/immutable/chunks/Ba0b0c0V.js",
     "/_app/immutable/chunks/BcKBXFxA.js",
     "/_app/immutable/chunks/BdQD0uXh.js",
-    "/_app/immutable/chunks/BkoHa1XL.js",
     "/_app/immutable/chunks/BlfEl9K6.js",
     "/_app/immutable/chunks/BsTfr6fp.js",
     "/_app/immutable/chunks/C6B9t2SD.js",
     "/_app/immutable/chunks/C9ZfHQRa.js",
-    "/_app/immutable/chunks/CAdYHSab.js",
-    "/_app/immutable/chunks/CApi1Rhh.js",
     "/_app/immutable/chunks/CLLp44Qt.js",
+    "/_app/immutable/chunks/CUHHmsAA.js",
     "/_app/immutable/chunks/CWj6FrbW.js",
     "/_app/immutable/chunks/ChPa_kjy.js",
-    "/_app/immutable/chunks/CtQT1ce4.js",
+    "/_app/immutable/chunks/ClOcMECK.js",
     "/_app/immutable/chunks/CvtPYv_c.js",
+    "/_app/immutable/chunks/D0zZgxe9.js",
     "/_app/immutable/chunks/DJuBJC_w.js",
+    "/_app/immutable/chunks/DNsX4UF7.js",
     "/_app/immutable/chunks/DPcrjAeG.js",
-    "/_app/immutable/chunks/DUn5GqHy.js",
-    "/_app/immutable/chunks/DVw8175q.js",
-    "/_app/immutable/chunks/DmnbkIbI.js",
+    "/_app/immutable/chunks/DdHMc4Ck.js",
     "/_app/immutable/chunks/DnSGHiL6.js",
     "/_app/immutable/chunks/DrDIdq0f.js",
     "/_app/immutable/chunks/DtMbBuxp.js",
+    "/_app/immutable/chunks/KQmgmK1u.js",
     "/_app/immutable/chunks/OA8UcISh.js",
-    "/_app/immutable/chunks/bWePwG4C.js",
+    "/_app/immutable/chunks/PyRdwtBa.js",
+    "/_app/immutable/chunks/TVcAwOP5.js",
+    "/_app/immutable/chunks/Tn0KcEnX.js",
     "/_app/immutable/chunks/zklENCz8.js",
-    "/_app/immutable/entry/app.CDIC0S8z.js",
-    "/_app/immutable/entry/start.fCb-x4wb.js",
-    "/_app/immutable/nodes/0.ButKmC2H.js",
-    "/_app/immutable/nodes/2.T8GUIVhv.js"
+    "/_app/immutable/entry/app.DJQOPdaC.js",
+    "/_app/immutable/entry/start.BW7Sn8Rz.js",
+    "/_app/immutable/nodes/0.BM8j4txy.js",
+    "/_app/immutable/nodes/2.BbIgorvn.js"
    ],
    "stylesheets": [
     "/_app/immutable/assets/0.BTOEr8BT.css",
@@ -5329,10 +5329,10 @@
    "scriptTokens": {
     "/_app/immutable/chunks/B0heyRYi.js": [],
     "/_app/immutable/chunks/BClJPQC2.js": [],
-    "/_app/immutable/chunks/BFIHyEmi.js": [],
     "/_app/immutable/chunks/BYe_PuxN.js": [],
     "/_app/immutable/chunks/Ba0b0c0V.js": [],
-    "/_app/immutable/chunks/BcKBXFxA.js": []
+    "/_app/immutable/chunks/BcKBXFxA.js": [],
+    "/_app/immutable/chunks/BdQD0uXh.js": []
    },
    "dataShape": [
     "editionId:number",
@@ -7262,7 +7262,7 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-CrnpDevY.js",
+    "/assets/index-SF0lPrye.js",
     "/assets/skins-3TRqlrxr.js"
    ],
    "stylesheets": [
@@ -9196,7 +9196,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-CrnpDevY.js": [
+    "/assets/index-SF0lPrye.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
@@ -11590,9 +11590,9 @@
   },
   "crowdict": {
    "scripts": [
-    "/assets/_game-BobRUQhJ.js",
-    "/assets/account-provider-C5jRjIOe.js",
-    "/assets/analytics-BbFhfOp5.js",
+    "/assets/_game-Cav3_bjk.js",
+    "/assets/account-provider-DERb7rZE.js",
+    "/assets/analytics-DJUssUHu.js",
     "/assets/app-store-badge-BCEe82Eo.js",
     "/assets/archive-BhvUbsc_.js",
     "/assets/brand-CQOjKcdR.js",
@@ -11600,7 +11600,7 @@
     "/assets/challenge-BlbuW576.js",
     "/assets/christmas-krillion-Bqandbn6.js",
     "/assets/chunk-failed-DaZvdDZ0.js",
-    "/assets/client-DMNm0OAR.js",
+    "/assets/client-DELFwSHY.js",
     "/assets/client-nSaM-qFc.js",
     "/assets/climb-head-BcQ6j8T-.js",
     "/assets/community-xF8rx-ap.js",
@@ -11621,9 +11621,9 @@
     "/assets/edition-footer-CneJk_cv.js",
     "/assets/edition-guide-Bx2j6o8g.js",
     "/assets/edition-head-BJ9LwM0z.js",
-    "/assets/edition-nav-BE-Ckvdb.js",
+    "/assets/edition-nav-pwBGo5IP.js",
     "/assets/edition-sections-BRFhcGuN.js",
-    "/assets/edition-site-header-BESe3s_X.js",
+    "/assets/edition-site-header-gBZtUZ2A.js",
     "/assets/edition-subpage-CBTqxWdl.js",
     "/assets/embed-rSIzCC2e.js",
     "/assets/football-krillion-B1x1gVkH.js",
@@ -11632,36 +11632,36 @@
     "/assets/geo-page-CuU8BpOD.js",
     "/assets/geography-krillion-CEPImw4A.js",
     "/assets/hero-guide-Cu_gHVYD.js",
-    "/assets/home-card-c_u-1zpI.js",
+    "/assets/home-card-CvISiiBd.js",
     "/assets/home-faq-DnFsT_JO.js",
     "/assets/home-head-BvyRDetA.js",
-    "/assets/home-sections-CaRIvRVX.js",
+    "/assets/home-sections-Cuks1-Wd.js",
     "/assets/identity-CRBezpQC.js",
     "/assets/intro-actions-Bxm5qF4r.js",
     "/assets/jsx-runtime-B-I_MeNi.js",
     "/assets/keys-BUEf3uSy.js",
     "/assets/krillion-seo-DQoNityN.js",
     "/assets/landing-DgCPkeVM.js",
-    "/assets/lazy-dailies-bar-BveDhtQ_.js",
-    "/assets/lazy-mascot-switch-DY2d5zpe.js",
+    "/assets/lazy-dailies-bar-B5fwKnam.js",
+    "/assets/lazy-mascot-switch-D4lW-UwJ.js",
     "/assets/lazyRouteComponent-ByO1GG-J.js",
     "/assets/league-DZqNsnRB.js",
     "/assets/league-page-Bg4KbEMb.js",
     "/assets/link-DoVA5WCh.js",
     "/assets/links-Bd-rZoBj.js",
     "/assets/lobby-story-DL26px1e.js",
-    "/assets/main-DpnLWc4q.js",
+    "/assets/main-vwrGVwvE.js",
     "/assets/medical-BI0Q_t4t.js",
     "/assets/minecraft-krillion-5hDCIghN.js",
     "/assets/movies-krillion-DXF3PkTs.js",
     "/assets/music-krillion-D_Azg_pv.js",
     "/assets/nfl-krillion-BBCFmM54.js",
     "/assets/party-Dk_vx-ns.js",
-    "/assets/party-entry-BG8-VbnX.js",
-    "/assets/party-standby-later-kohnYfhn.js",
-    "/assets/play-client-mcLL1-C3.js",
+    "/assets/party-entry-F3SDb1fj.js",
+    "/assets/party-standby-later-COE22DTu.js",
+    "/assets/play-client-Cz3-obMz.js",
     "/assets/play-head-CSdlWIEX.js",
-    "/assets/play-setup-CG7ZtZqc.js",
+    "/assets/play-setup-B5k2PgcC.js",
     "/assets/preload-helper-CQ36nxok.js",
     "/assets/react-C2VmT3MO.js",
     "/assets/react-dom-CZnO_CYG.js",
@@ -11669,7 +11669,7 @@
     "/assets/rollout-CSbwkiyn.js",
     "/assets/rooms-BDlOAWsg.js",
     "/assets/rooms-DmqjtwFI.js",
-    "/assets/route-DyMF-FLq.js",
+    "/assets/route-CvhpVySr.js",
     "/assets/route-fonts-CNydgGzZ.js",
     "/assets/rules-ZL4R99vs.js",
     "/assets/rules-fjoo_zVn.js",
@@ -11677,7 +11677,7 @@
     "/assets/safe-lazy-BnH4Bzbx.js",
     "/assets/scoring-mode-Dy9GFWce.js",
     "/assets/scoring-pref-B7XFqf3T.js",
-    "/assets/scoring-switch-Bzh_80Fe.js",
+    "/assets/scoring-switch-CPv3fVw7.js",
     "/assets/seo-CoH0yK-r.js",
     "/assets/seo-content-stY0gV8z.js",
     "/assets/share-DjnNmavo.js",
@@ -11685,21 +11685,21 @@
     "/assets/sound-gate-Bl895lFV.js",
     "/assets/sports-krillion-DtkN2uvj.js",
     "/assets/stage-choice-CHfL4X3Q.js",
-    "/assets/stage-game-DUTt6TV9.js",
-    "/assets/stage-picker-DX24Ae1s.js",
-    "/assets/stage-toggle-BhUtM50E.js",
+    "/assets/stage-game-DlIZxwqj.js",
+    "/assets/stage-picker-C_LNBbdw.js",
+    "/assets/stage-toggle--lebC6vb.js",
     "/assets/storage-CF1fxs91.js",
     "/assets/styles-CTxFEElR.js",
     "/assets/theme-toggle-BsW7mS8n.js",
     "/assets/topic-bootstrap-CPC7HaWh.js",
     "/assets/topic-head-B6XDVsok.js",
     "/assets/ui-theme-ofp4HJab.js",
-    "/assets/use-daily-setup-CJgbhSs5.js",
+    "/assets/use-daily-setup-rh_goaMH.js",
     "/assets/useRouter-DH0Vgs21.js",
     "/assets/useStore-Cm7LyDn9.js",
     "/assets/utils-BzrsP4Z4.js",
-    "/assets/waitlist-banner-D6rcYFul.js",
-    "/assets/waitlist-link-o6D4XjWI.js",
+    "/assets/waitlist-banner-78dp2ggV.js",
+    "/assets/waitlist-link-C4TUDVs5.js",
     "/assets/web-config-CyczO_kN.js"
    ],
    "stylesheets": [
@@ -11964,13 +11964,13 @@
     ]
    },
    "scriptTokens": {
-    "/assets/_game-BobRUQhJ.js": [
+    "/assets/_game-Cav3_bjk.js": [
      "/api/site-stats"
     ],
-    "/assets/account-provider-C5jRjIOe.js": [
+    "/assets/account-provider-DERb7rZE.js": [
      "close"
     ],
-    "/assets/analytics-BbFhfOp5.js": [],
+    "/assets/analytics-DJUssUHu.js": [],
     "/assets/app-store-badge-BCEe82Eo.js": [],
     "/assets/archive-BhvUbsc_.js": [],
     "/assets/brand-CQOjKcdR.js": []
@@ -11999,7 +11999,7 @@
   },
   "anthropeum": {
    "scripts": [
-    "/assets/index-D0o0c7OS.js"
+    "/assets/index-DNiv8CAL.js"
    ],
    "stylesheets": [
     "/assets/index-T34BhMhP.css"
@@ -12291,7 +12291,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-D0o0c7OS.js": [
+    "/assets/index-DNiv8CAL.js": [
      "/api/metric",
      "BBOX",
      "EPSG",
