@@ -1,6 +1,7 @@
 /*
  * Draws the home page's seasonal sky on 1 full-screen canvas: falling asterisk snow (or New Year's confetti), the
- * snow pile that grows each day and that visitors wipe away by hovering or dragging a finger, and doodle fireworks.
+ * snow pile that grows each day and that visitors wipe away by hovering or dragging a finger, snow caps on the game
+ * tiles that hovering or touching knocks off, and doodle fireworks.
  * The canvas never takes clicks: wiping reads window pointer and touch events, and fireworks launch from taps on
  * empty page space.
  */
@@ -43,6 +44,8 @@ const COLORS = ['#e45a4f', '#9fd3a8', '#f7da21', '#a7c7e7', '#b39ddb']
 const STORE = 'sfjc-season-pile'
 /** Seconds the pile takes to refill from bare ground, besides what landing flakes add. */
 const REFILL_S = 420
+const CAP_REFILL_S = 90
+const TILES = 'main ul[data-arrows] > li'
 const ROCKET_S = 0.7
 const BURST_S = 1.6
 
@@ -69,6 +72,7 @@ export class SeasonSky {
   private w = 0
   private h = 0
   private pile: number[] = []
+  private caps: number[] = []
   private flakes: Flake[] = []
   private puffs: Puff[] = []
   private bursts: Burst[] = []
@@ -202,6 +206,7 @@ export class SeasonSky {
    */
   private wipe(x: number, y: number, r: number) {
     if (!this.mode.pileTarget) return
+    this.knockCaps(x, y)
     const c0 = Math.max(0, Math.floor((x - r) / COL))
     const c1 = Math.min(this.pile.length - 1, Math.ceil((x + r) / COL))
     let moved = 0
@@ -234,6 +239,70 @@ export class SeasonSky {
     }
     window.clearTimeout(this.saveTimer)
     this.saveTimer = window.setTimeout(() => this.savePile(), 600)
+  }
+
+  /** Returns the full snow cap height in px for the day: about 14 px on Dec 1 up to 26 px on Dec 31. */
+  private capMax(): number {
+    return 10 + this.mode.pileTarget * 100
+  }
+
+  /** Knocks most of the snow off any tile cap under (x, y) and throws a few flakes up from it. */
+  private knockCaps(x: number, y: number) {
+    document.querySelectorAll(TILES).forEach((el, i) => {
+      const c = this.caps[i] ?? this.capMax()
+      if (c < 1) return
+      const b = el.getBoundingClientRect()
+      if (x < b.left || x > b.right || y < b.top - c - 12 || y > b.top + 36) return
+      this.caps[i] = c * 0.4 - 2
+      for (let k = 0; k < 3 && this.puffs.length < 60; k++) {
+        this.puffs.push({
+          x: x + rand(-20, 20),
+          y: b.top - c / 2,
+          vx: rand(-90, 90),
+          vy: rand(-200, -80),
+          rot: 0,
+          life: 1,
+        })
+      }
+    })
+  }
+
+  /**
+   * Draws a bumpy snow cap along the top edge of every tile, thinner on narrow phone tiles, slowly regrowing the ones
+   * that were knocked off.
+   */
+  private drawCaps(dt: number) {
+    if (this.mode.fall !== 'snow' || !this.mode.pileTarget) return
+    const { ctx } = this
+    const max = this.capMax()
+    ctx.lineWidth = 1.6
+    ctx.strokeStyle = INK
+    ctx.fillStyle = '#ffffff'
+    document.querySelectorAll(TILES).forEach((el, i) => {
+      const c = Math.min(max, (this.caps[i] ?? max) + (max / CAP_REFILL_S) * dt)
+      this.caps[i] = c
+      if (c < 1.5) return
+      const b = el.getBoundingClientRect()
+      if (b.bottom < 0 || b.top > this.h) return
+      const hc = c * Math.min(1, Math.max(0.5, b.width / 380))
+      const x0 = b.left + 3
+      const x1 = b.right - 3
+      const bumps = Math.max(4, Math.round((x1 - x0) / 34))
+      const step = (x1 - x0) / bumps
+      ctx.beginPath()
+      ctx.moveTo(x0 - 2, b.top + 5)
+      for (let k = 0; k < bumps; k++) {
+        const hk = hc * (0.75 + 0.25 * Math.sin(i * 1.7 + k * 2.3))
+        ctx.quadraticCurveTo(x0 + step * (k + 0.5), b.top - hk * 1.4, x0 + step * (k + 1), b.top - hk * 0.35)
+      }
+      ctx.lineTo(x1 + 2, b.top + 5)
+      ctx.quadraticCurveTo(x1 - 6, b.top + 9, x1 - 12, b.top + 4)
+      ctx.lineTo(x0 + 12, b.top + 4)
+      ctx.quadraticCurveTo(x0 + 6, b.top + 10, x0 - 2, b.top + 5)
+      ctx.closePath()
+      ctx.fill()
+      ctx.stroke()
+    })
   }
 
   /** Launches a firework where the visitor taps empty page space (not a link, button or field). */
@@ -285,6 +354,7 @@ export class SeasonSky {
     if (mode.pileGrows) this.refill(dt)
     this.drawFall(dt, ts / 1000)
     this.drawPile()
+    this.drawCaps(dt)
     this.drawPuffs(dt)
     this.drawFireworks(dt)
     this.raf = requestAnimationFrame(this.frame)

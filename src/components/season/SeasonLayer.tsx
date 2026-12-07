@@ -67,12 +67,39 @@ function useReducedMotion(): boolean {
   )
 }
 
-/** Returns the greeting or countdown line above the tiles. */
+/** Holds the Dec 1-23 countdown lines, one picked per day so the line changes daily; {n} is the sleeps left. */
+const SLEEP_LINES = [
+  '{n} sleeps till christmas',
+  '{n} sleeps to go. one more puzzle?',
+  'only {n} sleeps left, tick tock',
+  '{n} sleeps till christmas. cocoa in hand',
+  'snow much to solve, {n} sleeps left',
+  '{n} sleeps till presents, grid by grid',
+  '{n} more sleeps. santa is solving too',
+  'cozy up, crack a clue. {n} sleeps',
+]
+
+/** Holds the Dec 26-31 lead-ins shown before the countdown to midnight, by date. */
+const NYE_LINES: Record<number, string> = {
+  26: 'boxing day, still unboxing',
+  27: 'the cozy in-between days',
+  28: 'leftover pie, leftover puzzles',
+  29: 'resolution: more puzzles',
+  30: 'one more lap around the sun',
+  31: 'last grid of the year',
+}
+
+/** Returns the greeting or countdown line above the tiles, with a different playful line each day. */
 function bannerText(now: number, s: Season): string {
-  if (s.phase === 'nye') return countdownText(now, s)
-  if (s.phase === 'newyear') return `happy new year! hello, ${s.year + 1}`
-  const left = 25 - new Date(now).getDate()
-  return left ? `${left} ${left === 1 ? 'sleep' : 'sleeps'} till christmas` : 'merry christmas!'
+  const day = new Date(now).getDate()
+  if (s.phase === 'newyear') return `happy ${s.year + 1}! blank slate, fresh grid`
+  if (s.phase === 'nye') {
+    const left = countdownText(now, s)
+    return s.midnight - now < 3_600_000 ? left : `${NYE_LINES[day] ?? 'almost there'} · ${left}`
+  }
+  if (day === 24) return 'christmas eve! one more clue before bed'
+  if (day === 25) return 'merry christmas! unwrap a puzzle'
+  return SLEEP_LINES[(day * 3) % SLEEP_LINES.length]!.replace('{n}', String(25 - day))
 }
 
 export function SeasonLayer() {

@@ -82,13 +82,22 @@ function Cane({ style }: Spot) {
   )
 }
 
-/** Draws a stocking with a white cuff. */
+/** Draws a hanging Christmas stocking: fur cuff, striped leg, toe pointing sideways, heel and toe patches. */
 function Stocking({ style }: Spot) {
   return (
-    <svg viewBox="0 0 60 80" width={68} height={90} className="season-wiggle absolute" style={style} {...pen}>
-      <path d="M17 16 H41 V46 Q41 60 30 66 Q18 72 10 66 Q4 58 12 52 Q17 49 17 44 Z" fill={RED} />
-      <path d="M14 60 Q20 56 22 64" strokeWidth={1.5} />
-      <rect x={13} y={4} width={32} height={13} rx={3} fill="#ffffff" />
+    <svg viewBox="0 0 64 90" width={68} height={96} className="season-wiggle absolute" style={style} {...pen}>
+      <path d="M37 12 Q44 1 47 9 Q48 13 42 14" strokeWidth={2} />
+      <path d="M17 22 H39 V52 Q39 57 44 58 H49 Q58 59 58 68 Q58 78 48 79 H27 Q14 79 13 67 Q12 59 17 53 Z" fill={RED} />
+      <path d="M17 36 H39 M17 43 H39" stroke={GREEN} strokeWidth={3} />
+      <path d="M13.4 61 Q22 61 25 78.8 Q15 78 13 67 Z" fill={GREEN} strokeWidth={2} />
+      <path d="M49 58.2 Q43 66 47 78.9 Q58 78 58 68 Q58 59 49 58.2 Z" fill={GREEN} strokeWidth={2} />
+      <path
+        d={
+          'M13 13 Q16 10 19 13 Q22 10 25 13 Q28 10 31 13 Q34 10 37 13 Q40 10 43 13 Q45 18 43 23 Q40 26 37 23 ' +
+          'Q34 26 31 23 Q28 26 25 23 Q22 26 19 23 Q16 26 13 23 Q11 18 13 13 Z'
+        }
+        fill="#ffffff"
+      />
     </svg>
   )
 }
@@ -328,7 +337,7 @@ export function MarginDoodles({ phase }: { phase: SeasonPhase }) {
         {xmas ? (
           <>
             <Holly style={{ left: 30, top: 230, rotate: '-12deg' }} />
-            <Stocking style={{ left: 50, top: 470, rotate: '-8deg' }} />
+            <Stocking style={{ left: 50, top: 470, rotate: '-5deg' }} />
             <Cane style={{ right: 60, top: 190, rotate: '14deg' }} />
             <Holly style={{ right: 30, top: 520, rotate: '14deg' }} />
           </>
