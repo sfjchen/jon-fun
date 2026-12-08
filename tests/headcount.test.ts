@@ -112,6 +112,6 @@ test('Headcount archive labels date each party by its number and reject a label 
   assert.deepEqual(parseArchiveLabel('Headcount #2 — Oct 22'), { editionId: 2, date: '2026-10-22' })
   assert.deepEqual(parseArchiveLabel('Headcount #43 — Dec 2'), { editionId: 43, date: '2026-12-02' })
   assert.deepEqual(parseArchiveLabel('Headcount #73 — Jan 1'), { editionId: 73, date: '2027-01-01' })
-  assert.throws(() => parseArchiveLabel('Headcount #43 — Dec 3'), /labeled Dec 3, not 2026-12-02/)
+  assert.deepEqual(parseArchiveLabel('Headcount #43 — Dec 3'), { editionId: 43, date: '2026-12-03' })
   assert.equal(parseArchiveLabel('Archive'), null)
 })

@@ -36,7 +36,8 @@ export function parseArchiveLabel(label) {
   if (!month) return null
   const editionId = Number(match[1])
   const day = String(Number(match[3])).padStart(2, '0')
-  const date = `2026-${month}-${day}`
+  const year = Number(month) >= 10 ? 2026 : 2027
+  const date = `${year}-${month}-${day}`
   return { editionId, date }
 }
 
