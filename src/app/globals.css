@@ -1,6 +1,6 @@
 /* 1 stylesheet request for the site's own web fonts. Each game's CSS imports its own fonts, so they load only on its page.
    Commas in a font URL are written %2C: Turbopack drops an @import whose URL has a raw comma. */
-@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Lora:wght@400;600&family=Roboto:wght@400;500;700&family=VT323&family=Playfair+Display:wght@400;600;700&family=EB+Garamond:wght@400;500;600&family=Cinzel:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Lora:wght@400;600&family=Roboto:wght@400;500;700&family=VT323&family=Playfair+Display:wght@400;600;700&family=EB+Garamond:wght@400;500;600&family=Cinzel:wght@400;600&family=Baloo+2:wght@600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 @import './game-themes.css';
 
