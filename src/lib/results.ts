@@ -46,7 +46,8 @@ export const GAMES: Record<
     url: '/games/wonderhops',
     max: 700,
     unit: 'pts',
-    rules: 'Pick a direction (Sky, Abyss, Past, Future) and answer 7 open-ended prompts in 30 seconds each.',
+    rules:
+      'Pick a direction (Sky, Abyss, Past, Future) and answer 7 open-ended prompts in 30 seconds each.',
   },
   kabloom: {
     title: 'Kabloom',
@@ -425,10 +426,6 @@ export const ADMIN_NAME = 'jon'
 export const PUBLIC_GROUP = 'public'
 /** The name a visitor with no name plays under in collaborative games. It never shows on a board. */
 export const GUEST = 'Guest'
-/** Names that mean "no name". A score saved under one files under the board's next free Player label instead. */
-export const PLACEHOLDER_NAME = /^(anon(ymous)?|no ?name|nobody|unknown|none|n\/?a|player\d*|[?.-]+)$/i
-/** Returns the i-th Player label: Player, Player1, Player2 and so on. */
-export const playerLabel = (i: number) => (i ? `Player${i}` : 'Player')
 /** Collapses a name's spacing and escapes it for a case-insensitive exact match, so "jon" finds "Jon". */
 export function likeName(name: string): string {
   return name.replace(/\s+/g, ' ').replace(/[\\%_]/g, '\\$&')
