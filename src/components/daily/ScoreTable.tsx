@@ -4,11 +4,11 @@
  * Score grid shared by the Daily drawer and the leaderboard: a row per player and a column per daily game, headed by
  * the game's doodle and a dash where a player has no result. A shelf's collaborative games sit last under a
  * "Together" head, past a rule. The drawer shows a completion mark in each cell, except the score for Krillion and
- * Anthropeum and the words a player added for the collaborative games. The leaderboard shows the score. A grid too
- * wide for its box (the 12 Beta games on a phone) wraps its columns into 2 or more stacked bands, each with its own
- * icon row, so every column keeps its full width.
+ * Anthropeum and the words a player added for the collaborative games. The leaderboard shows the score. Each column
+ * head opens its game, and hovering it highlights that column. The grid stays 1 row of columns at any game count: the
+ * icons and spacing shrink to fit the box.
  */
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useHoverTip } from '@/components/HoverTip'
@@ -25,13 +25,22 @@ import {
 
 /**
  * Returns a 1-line label short enough for a grid cell: Connections shows only its solve time (or groups found)
- * and Anthropeum rounds to thousands, so every column stays a similar width.
+ * and Anthropeum rounds to thousands, so every column stays a similar width. `short` trims it further for a crowded
+ * grid on a phone: a fraction keeps its top, thousands read as k and a multiplier keeps 1 decimal.
  */
-function cellLabel(r: BoardRow): string {
-  if (r.game === 'connections')
-    return r.score === 4 && r.stats.seconds !== undefined ? formatTime(r.stats.seconds) : `${r.stats.n ?? r.score}/4`
-  if (r.game === 'anthropeum') return `${Math.round(r.score / 1000)}k`
-  return resultLabel(r)
+function cellLabel(r: BoardRow, short = false): string {
+  const s =
+    r.game === 'connections'
+      ? r.score === 4 && r.stats.seconds !== undefined
+        ? formatTime(r.stats.seconds)
+        : `${r.stats.n ?? r.score}/4`
+      : r.game === 'anthropeum'
+        ? `${Math.round(r.score / 1000)}k`
+        : resultLabel(r)
+  if (!short) return s
+  const n = Number(s.replace(/,/g, ''))
+  if (n >= 1000) return `${Math.round(n / 100) / 10}k`
+  return s.replace(/^(\d+)\/\d+$/, '$1').replace(/^(\d+\.\d)\d+×$/, '$1×')
 }
 
 /**
@@ -118,9 +127,8 @@ type ScoreTableProps = {
   wins?: Map<string, number>
   /** Gives each name its player color dot. */
   color?: (name: string) => string
-  /** The picked game, and the handler that turns the column heads into game filter buttons instead of links. */
+  /** The picked game, whose column stays highlighted. */
   game?: GameId | 'all'
-  onGame?: (g: GameId) => void
   /** Shows a completion mark in each cell in place of the score. */
   marks?: boolean
   /** The shelf's games, 1 column each. */
@@ -131,7 +139,7 @@ type ScoreTableProps = {
 
 /**
  * Renders the grid. The best result in each column, ties included, is bold, and the saved player's row is shaded.
- * Hovering a cell on a laptop shows the full result. With a picked game the other columns fade. With marks, cells
+ * Hovering a cell on a laptop shows the full result. With a picked or hovered game the other columns fade. With marks, cells
  * hold completion marks, own words or the 2 shown scores, and no result is bold.
  */
 export default function ScoreTable({
@@ -141,7 +149,6 @@ export default function ScoreTable({
   wins,
   color,
   game = 'all',
-  onGame,
   marks,
   games,
   starts = [],
@@ -160,8 +167,8 @@ export default function ScoreTable({
       count(b) - count(a) ||
       a.localeCompare(b),
   )
-  // The grid wraps into 1 more band each time it overflows its box, and starts over at 1 band when the box width, the
-  // games or the results change, so a wider screen or narrower scores fold it back up.
+  // The icons and their padding shrink with the room each column gets beside the name column, so every game fits on
+  // 1 row (a box that is still too narrow scrolls sideways).
   const box = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
   useEffect(() => {
@@ -172,9 +179,16 @@ export default function ScoreTable({
     return () => ro.disconnect()
   }, [])
   const chunks = [games]
+  // A narrow box (a phone) also gets a narrower name column and smaller score text.
+  const narrow = width > 0 && width < 480
+  const per = width ? (width - (narrow ? 68 : color ? 112 : 96)) / games.length : 48
+  const size = Math.max(14, Math.min(24, Math.floor(per - 12)))
+  const tight = per < 30
+  const [hot, setHot] = useState<GameId | null>(null)
+  const lit = hot ?? (game === 'all' ? null : game)
   return (
     <div ref={box} className="-mx-1 overflow-x-auto">
-      <table className="w-full border-separate border-spacing-0 text-xs">
+      <table className={`w-full border-separate border-spacing-0 ${tight ? 'text-[10px]' : 'text-xs'}`}>
         {chunks.map((band, b) => {
           const shared = band.filter((g) => together.includes(g))
           return (
@@ -196,53 +210,46 @@ export default function ScoreTable({
                   <span className="sr-only">Player</span>
                 </th>
                 {band.map((g) => {
-                  const icon = (
-                    <Image
-                      src={`/doodles/notebook/${g}.svg`}
-                      alt=""
-                      width={24}
-                      height={24}
-                      className="mx-auto h-5 w-5 max-w-none sm:h-6 sm:w-6"
-                    />
-                  )
                   return (
                     <th
                       key={g}
                       scope="col"
                       className={`pb-1.5 font-normal ${b && !shared.length ? 'pt-3' : ''} ${rule(g)}`}
                     >
-                      {onGame ? (
-                        <button
-                          type="button"
-                          aria-label={GAMES[g].title}
-                          aria-pressed={game === g}
-                          onClick={() => onGame(g)}
-                          {...tip.on(game === g ? 'Show all games' : GAMES[g].title)}
-                          className={
-                            'rounded-lg border-b-2 p-1 hover:bg-[var(--ink-paper)] sm:p-1.5 ' +
-                            (game === g ? 'border-[var(--game-color)] bg-[var(--ink-paper)]' : 'border-transparent')
-                          }
-                        >
-                          {icon}
-                        </button>
-                      ) : (
-                        <Link
-                          href={GAMES[g].url + q}
-                          aria-label={GAMES[g].title}
-                          className="inline-block"
-                          {...tip.on(`Play ${GAMES[g].title}`)}
-                        >
-                          {icon}
-                        </Link>
-                      )}
+                      <Link
+                        href={GAMES[g].url + q}
+                        aria-label={`Play ${GAMES[g].title}`}
+                        {...tip.on(`Play ${GAMES[g].title}`)}
+                        onMouseEnter={() => setHot(g)}
+                        onMouseLeave={() => setHot(null)}
+                        className={
+                          `inline-block rounded-lg border-b-2 ${tight ? 'p-0.5' : 'p-1'} ` +
+                          (lit === g ? 'border-[var(--game-color)] bg-[var(--ink-paper)]' : 'border-transparent')
+                        }
+                      >
+                        <Image
+                          src={`/doodles/notebook/${g}.svg`}
+                          alt=""
+                          width={24}
+                          height={24}
+                          className="mx-auto max-w-none"
+                          style={{ width: size, height: size }}
+                        />
+                      </Link>
                     </th>
                   )
                 })}
               </tr>
               {names.map((n) => (
                 <tr key={n} className={n === me ? 'bg-[var(--ink-paper)]' : ''}>
-                  <th scope="row" {...tip.on(n)} className="rounded-l-md px-1 py-1.5 text-left text-sm font-medium">
-                    <span className={`flex items-center gap-1.5 ${color ? 'max-w-[6.5rem]' : 'max-w-[5.5rem]'}`}>
+                  <th
+                    scope="row"
+                    {...tip.on(n)}
+                    className={`rounded-l-md px-1 py-1.5 text-left font-medium ${narrow ? 'text-xs' : 'text-sm'}`}
+                  >
+                    <span
+                      className={`flex items-center ${narrow ? 'max-w-[3rem] gap-1' : color ? 'max-w-[6.5rem] gap-1.5' : 'max-w-[5.5rem] gap-1.5'}`}
+                    >
                       {color && (
                         <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color(n) }} />
                       )}
@@ -257,8 +264,8 @@ export default function ScoreTable({
                       <td
                         key={g}
                         className={
-                          `px-0.5 py-1.5 text-center leading-tight tabular-nums transition-opacity ${edge} ${rule(g)} ` +
-                          `${game !== 'all' && game !== g ? 'opacity-35' : ''} ` +
+                          `${per < 22 ? 'px-0' : tight ? 'px-px' : 'px-0.5'} py-1.5 text-center leading-tight tabular-nums transition-opacity ${edge} ${rule(g)} ` +
+                          `${lit && lit !== g ? 'opacity-35' : ''} ` +
                           (top ? 'font-semibold text-[var(--ink-text)]' : 'text-[var(--ink-muted)]')
                         }
                       >
@@ -297,7 +304,7 @@ export default function ScoreTable({
                               </>,
                             )}
                           >
-                            {cellLabel(r)}
+                            {cellLabel(r, tight)}
                           </span>
                         ) : (
                           '–'

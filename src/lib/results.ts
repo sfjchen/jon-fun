@@ -46,8 +46,7 @@ export const GAMES: Record<
     url: '/games/wonderhops',
     max: 700,
     unit: 'pts',
-    rules:
-      'Pick a direction (Sky, Abyss, Past, Future) and answer 7 open-ended prompts in 30 seconds each.',
+    rules: 'Pick a direction (Sky, Abyss, Past, Future) and answer 7 open-ended prompts in 30 seconds each.',
   },
   kabloom: {
     title: 'Kabloom',
@@ -270,6 +269,7 @@ export const DAILY_IDS: GameId[] = [
   'anthropeum',
   'orbs',
   'worldle',
+  'famous',
   'bee',
   'crossword',
 ]
@@ -278,7 +278,6 @@ export const BETA_IDS: GameId[] = [
   'kabloom',
   'headcount',
   'chainle',
-  'famous',
   'fermi',
   'travle',
   'maptap',

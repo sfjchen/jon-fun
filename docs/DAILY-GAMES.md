@@ -4,7 +4,7 @@ Native players keep moves on sfjc.dev. Embedded players run on the publisher’s
 
 ## Games at a glance
 
-Daily is the main shelf (`DAILY_IDS`: Connections, Wordle, Mini, Krillion, Anthropeum, Orbs, Worldle, Spelling Bee, Crossword), plus Noillirk as an unscored tile (`SHELF_LINKS`) until it has a verified score. Beta (`BETA_IDS`) is every game still being built. The Beta shelf is opened by the Beta button beside Daily or the drawer's Beta tab, with its own boards at `/leaderboards?shelf=beta`.
+Daily is the main shelf (`DAILY_IDS`: Connections, Wordle, Mini, Krillion, Anthropeum, Orbs, Worldle, Who's More Famous, Spelling Bee, Crossword). Beta (`BETA_IDS`) is every game still being built. The Beta shelf is opened by the Beta button beside Daily or the drawer's Beta tab, with its own boards at `/leaderboards?shelf=beta`.
 
 | Game (id)            | Source                            | First day  | Score                    | Ranks by                | Shared with the board |
 | -------------------- | --------------------------------- | ---------- | ------------------------ | ----------------------- | --------------------- |
@@ -169,7 +169,7 @@ Aditri's daily games list (2026-11-26). Done means playable here with a ranked s
 | Chainle           | chainle.io                    | Done, with archive                                                                                         |
 | Daily Orbs        | dailyorbs.com                 | Done, ranked as Orbs                                                                                       |
 | Headcount         | headcountgame.com             | Done                                                                                                       |
-| Noillirk          | noillirk.com (Crowdict)       | On the Daily shelf as an unscored tile, embedded                                                           |
+| Noillirk          | noillirk.com (Crowdict)       | Native player on the Beta shelf                                                                            |
 | Who's More Famous | whosmorefamous.com            | 5 comparisons per dated sheet, 7 from 2026-12-05. One point per correct pick, sent after the final reveal. |
 | Kabloom           | kabloom.io                    | Native player with dated publisher archive                                                                 |
 | Plain             | playplain.app                 | Official player opens separately; manual result log                                                        |

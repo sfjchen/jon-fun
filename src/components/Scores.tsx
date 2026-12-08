@@ -724,19 +724,16 @@ export function ScoresHub() {
               <div className="mb-1 flex items-baseline justify-between gap-2 px-2">
                 <h2 className="text-sm font-semibold">{day === today ? 'Today' : 'Scores'}</h2>
                 <p className={`text-xs ${muted}`}>
-                  {tab === 'all' ? 'Tap a game icon for its board' : 'Tap the icon again for all games'}
+                  {tab === 'all' ? (
+                    'Tap a game icon to play it'
+                  ) : (
+                    <button type="button" className="underline" onClick={() => setTab('all')}>
+                      Show all games
+                    </button>
+                  )}
                 </p>
               </div>
-              <ScoreTable
-                rows={dayRows}
-                me={me}
-                q={q}
-                wins={overall.gameWins}
-                color={color}
-                game={tab}
-                onGame={(g) => setTab(tab === g ? 'all' : g)}
-                games={ids}
-              />
+              <ScoreTable rows={dayRows} me={me} q={q} wins={overall.gameWins} color={color} game={tab} games={ids} />
               {tab !== 'all' && (
                 <div className="mt-3 border-t border-[var(--ink-border)] pt-3">
                   <Link href={GAMES[tab].url + q} className="px-2 text-sm font-semibold text-[var(--ink-accent)]">
