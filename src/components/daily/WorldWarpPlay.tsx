@@ -1,28 +1,55 @@
 'use client'
 
 /**
- * Interactive World Warp daily player: renders the cartogram-warped world map,
- * continent-colored country paths, hover/tap country inspector, 4-choice statistic
- * picker, round explanations, and automatic sfjc.dev score saving.
+ * Interactive World Warp daily player: renders the Geographido-styled cartogram-warped
+ * world map, continent-colored country paths, clamped pointer/tap tooltip, continent
+ * legend, 4-choice cards with info popovers, verdict reveal transitions, keyboard
+ * shortcuts (1-4, Enter), and automatic sfjc.dev score saving.
  */
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { WORLD_WARP_ROUNDS, type WorldWarpPuzzle } from '@/lib/world-warp'
+import { WORLD_WARP_ROUNDS, type WorldWarpChoice, type WorldWarpPuzzle } from '@/lib/world-warp'
 
-const CONTINENT_COLORS: Record<string, string> = {
-  'North America': '#6ba8b4',
-  'South America': '#7da878',
-  Europe: '#9b89b5',
-  Africa: '#d49a70',
-  Asia: '#d4bb61',
-  Oceania: '#bc859d',
+const LEGEND_ITEMS: Array<{ label: string; colorVar: string }> = [
+  { label: 'North America', colorVar: 'var(--wc-north-america)' },
+  { label: 'South America', colorVar: 'var(--wc-south-america)' },
+  { label: 'Europe', colorVar: 'var(--wc-europe)' },
+  { label: 'Africa', colorVar: 'var(--wc-africa)' },
+  { label: 'Asia', colorVar: 'var(--wc-asia)' },
+  { label: 'Oceania', colorVar: 'var(--wc-oceania)' },
+  { label: 'No data', colorVar: 'var(--wc-none)' },
+]
+
+const CONTINENT_VAR: Record<string, string> = {
+  'North America': 'var(--wc-north-america)',
+  'South America': 'var(--wc-south-america)',
+  Europe: 'var(--wc-europe)',
+  Africa: 'var(--wc-africa)',
+  Asia: 'var(--wc-asia)',
+  Oceania: 'var(--wc-oceania)',
 }
 
 type Props = {
   puzzle: WorldWarpPuzzle
   backHref?: string
   backLabel?: string
+}
+
+type TipPosition = {
+  x: number
+  y: number
+  above: boolean
+  alignRight: boolean
+}
+
+function formatChoiceMeta(choice: WorldWarpChoice): string {
+  const parts: string[] = []
+  if (choice.organization) parts.push(choice.organization)
+  if (choice.year !== null && choice.year !== undefined) parts.push(String(choice.year))
+  const base = parts.join(' · ')
+  if (choice.unit) return base ? `${base} (${choice.unit})` : choice.unit
+  return base
 }
 
 export default function WorldWarpPlay({
@@ -32,12 +59,16 @@ export default function WorldWarpPlay({
 }: Props) {
   const [roundIdx, setRoundIdx] = useState(0)
   const [picks, setPicks] = useState<number[]>([])
+  const [showSummary, setShowSummary] = useState(false)
   const [hoveredCountry, setHoveredCountry] = useState<string | null>(null)
+  const [tipPos, setTipPos] = useState<TipPosition | null>(null)
+  const [openInfoIdx, setOpenInfoIdx] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
   const [saved, setSaved] = useState(false)
   const startRef = useRef<number>(Date.now())
+  const mapPanelRef = useRef<HTMLDivElement | null>(null)
 
-  const finished = picks.length >= WORLD_WARP_ROUNDS
+  const allAnswered = picks.length >= WORLD_WARP_ROUNDS
   const round = puzzle.rounds[Math.min(roundIdx, puzzle.rounds.length - 1)]
   const currentPick = picks[roundIdx]
   const answered = currentPick !== undefined
@@ -47,8 +78,13 @@ export default function WorldWarpPlay({
     [picks, puzzle.rounds],
   )
 
+  const hasTargetShares = useMemo(
+    () => (round ? Object.values(round.countries).some((c) => c.targetShare !== undefined) : false),
+    [round],
+  )
+
   useEffect(() => {
-    if (!finished || saved) return
+    if (!allAnswered || saved) return
     setSaved(true)
     const seconds = Math.max(1, Math.round((Date.now() - startRef.current) / 1000))
     fetch('/api/results', {
@@ -66,18 +102,70 @@ export default function WorldWarpPlay({
         },
       }),
     }).catch(() => {})
-  }, [finished, saved, puzzle.day, picks, correctCount])
+  }, [allAnswered, saved, puzzle.day, picks, correctCount])
 
-  function handlePick(choiceIdx: number) {
-    if (answered || finished) return
-    setPicks((prev) => [...prev, choiceIdx])
-  }
+  const handlePick = useCallback(
+    (choiceIdx: number) => {
+      if (answered || allAnswered || showSummary) return
+      setOpenInfoIdx(null)
+      setPicks((prev) => [...prev, choiceIdx])
+    },
+    [answered, allAnswered, showSummary],
+  )
 
-  function handleNext() {
+  const handleNext = useCallback(() => {
+    if (!answered) return
+    setOpenInfoIdx(null)
     if (roundIdx + 1 < WORLD_WARP_ROUNDS) {
       setRoundIdx((r) => r + 1)
       setHoveredCountry(null)
+      setTipPos(null)
+    } else {
+      setShowSummary(true)
     }
+  }, [answered, roundIdx])
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      const target = e.target as HTMLElement | null
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
+        return
+      }
+      if (e.key === 'Escape') {
+        setOpenInfoIdx(null)
+        return
+      }
+      if (showSummary) return
+      if (!answered && ['1', '2', '3', '4'].includes(e.key)) {
+        const idx = Number(e.key) - 1
+        if (round && idx < round.choices.length) {
+          e.preventDefault()
+          handlePick(idx)
+        }
+        return
+      }
+      if (answered && e.key === 'Enter') {
+        e.preventDefault()
+        handleNext()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [answered, showSummary, round, handlePick, handleNext])
+
+  function updateTipPosition(clientX: number, clientY: number) {
+    const panel = mapPanelRef.current
+    if (!panel) return
+    const rect = panel.getBoundingClientRect()
+    const x = Math.max(12, Math.min(rect.width - 12, clientX - rect.left))
+    const y = Math.max(12, Math.min(rect.height - 12, clientY - rect.top))
+    setTipPos({
+      x,
+      y,
+      above: y > rect.height * 0.65,
+      alignRight: x > rect.width * 0.68,
+    })
   }
 
   function handleShare() {
@@ -91,172 +179,289 @@ export default function WorldWarpPlay({
     })
   }
 
+  function jumpToRound(idx: number) {
+    if (idx > picks.length && !allAnswered) return
+    setShowSummary(false)
+    setRoundIdx(idx)
+    setHoveredCountry(null)
+    setTipPos(null)
+    setOpenInfoIdx(null)
+  }
+
   const hoveredMeta = hoveredCountry ? puzzle.countryMeta[hoveredCountry] : null
   const hoveredData = hoveredCountry ? round?.countries[hoveredCountry] : null
+  const correctChoice = round?.choices[round.correctIndex]
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <Link
-          href={backHref}
-          className="text-sm font-medium text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-        >
+    <div className="ww-stage">
+      <div className="ww-topbar">
+        <Link href={backHref} className="ww-btn quiet">
           ← {backLabel}
         </Link>
-        <div className="flex items-center gap-4 font-mono text-sm">
-          <span>
-            Round {Math.min(roundIdx + 1, WORLD_WARP_ROUNDS)} / {WORLD_WARP_ROUNDS}
-          </span>
-          <span className="rounded bg-neutral-100 px-2.5 py-1 font-semibold dark:bg-neutral-800">
-            {correctCount} / {WORLD_WARP_ROUNDS}
-          </span>
+        <div className="ww-rounds-track" aria-label="Rounds">
+          {puzzle.rounds.map((r, i) => {
+            const p = picks[i]
+            const done = p !== undefined
+            const ok = done && p === r.correctIndex
+            const isNow = !showSummary && i === roundIdx
+            const reachable = i <= picks.length || allAnswered
+            const cls = [
+              'ww-round-pip',
+              isNow ? 'now' : '',
+              done ? (ok ? 'won' : 'lost') : '',
+            ]
+              .filter(Boolean)
+              .join(' ')
+            return (
+              <button
+                key={r.number}
+                type="button"
+                disabled={!reachable}
+                onClick={() => jumpToRound(i)}
+                className={cls}
+                aria-label={`Map ${i + 1}`}
+                aria-current={isNow ? 'step' : undefined}
+              >
+                {i + 1}
+              </button>
+            )
+          })}
         </div>
       </div>
 
-      <h1 className="mb-1 text-2xl font-bold tracking-tight">World Warp</h1>
-      <p className="mb-4 text-sm text-neutral-600 dark:text-neutral-400">
-        {finished
-          ? `Finished ${puzzle.day} — ${correctCount} of ${WORLD_WARP_ROUNDS} correct.`
-          : 'Which statistic resized the world map?'}
-      </p>
+      <div className="ww-header">
+        <div className="ww-prompt">
+          <span className="ww-kicker">
+            {showSummary
+              ? `Edition ${puzzle.day} · ${WORLD_WARP_ROUNDS} maps`
+              : `Map ${Math.min(roundIdx + 1, WORLD_WARP_ROUNDS)} of ${WORLD_WARP_ROUNDS} · four choices`}
+          </span>
+          <h1>{showSummary ? 'World Warp' : 'Which statistic made this map?'}</h1>
+        </div>
+        <div className="ww-score" aria-live="polite">
+          {correctCount} / {WORLD_WARP_ROUNDS}
+        </div>
+      </div>
 
-      {!finished && round && (
-        <div className="space-y-4">
-          <div className="relative overflow-hidden rounded-xl border border-neutral-200 bg-[#d9edf7] dark:border-neutral-800 dark:bg-[#1a2247]">
+      {!showSummary && round && (
+        <>
+          <div
+            ref={mapPanelRef}
+            className="ww-map-panel"
+            onPointerLeave={() => {
+              setHoveredCountry(null)
+              setTipPos(null)
+            }}
+          >
             <svg
               key={round.number}
               viewBox={`0 0 ${round.width} ${round.height}`}
-              className="block h-auto w-full select-none animate-[fadeIn_0.25s_ease-out]"
+              className="ww-warp-layer block h-auto w-full"
               role="img"
               aria-label={`Warped world map for round ${round.number}`}
             >
               {Object.entries(round.countries).map(([id, c]) => {
                 const meta = puzzle.countryMeta[id]
-                const fill = (meta && CONTINENT_COLORS[meta.continent]) || '#b9bbb7'
-                const active = hoveredCountry === id
+                const noData = hasTargetShares && c.targetShare == null
+                const fill = noData
+                  ? 'var(--wc-none)'
+                  : (meta && CONTINENT_VAR[meta.continent]) || 'var(--wc-none)'
                 return (
                   <path
                     key={id}
                     d={c.d}
+                    fillRule="evenodd"
                     fill={fill}
-                    stroke={active ? '#5b3ff0' : '#2a2550'}
-                    strokeWidth={active ? 2 : 0.75}
-                    strokeLinejoin="round"
-                    vectorEffect="non-scaling-stroke"
-                    className="cursor-help transition-opacity hover:opacity-90"
-                    onMouseEnter={() => setHoveredCountry(id)}
-                    onMouseLeave={() => setHoveredCountry((cur) => (cur === id ? null : cur))}
-                    onClick={() => setHoveredCountry(id)}
+                    className="ww-country"
+                    onPointerEnter={(e) => {
+                      setHoveredCountry(id)
+                      updateTipPosition(e.clientX, e.clientY)
+                    }}
+                    onPointerMove={(e) => {
+                      if (e.pointerType !== 'touch') {
+                        if (hoveredCountry !== id) setHoveredCountry(id)
+                        updateTipPosition(e.clientX, e.clientY)
+                      }
+                    }}
+                    onClick={(e) => {
+                      setHoveredCountry(id)
+                      updateTipPosition(e.clientX, e.clientY)
+                    }}
                   />
                 )
               })}
+              {hoveredData?.d && <path d={hoveredData.d} fillRule="evenodd" className="ww-hover-outline" />}
             </svg>
-            {hoveredMeta && (
-              <div className="pointer-events-none absolute bottom-2 left-2 rounded-md bg-black/75 px-2.5 py-1 text-xs text-white backdrop-blur-sm">
-                <span className="font-semibold">{hoveredMeta.name}</span>
-                <span className="ml-1.5 text-neutral-300">({hoveredMeta.continent})</span>
-                {hoveredData?.enlarged !== undefined && (
-                  <span className="ml-1.5 text-neutral-300">
-                    · {hoveredData.enlarged ? 'Enlarged' : 'Shrunk'}
-                  </span>
+
+            {hoveredCountry && hoveredMeta && (
+              <div
+                className="ww-map-tip"
+                style={
+                  tipPos
+                    ? {
+                        left: `${tipPos.x}px`,
+                        top: `${tipPos.y}px`,
+                        transform: `translate(${tipPos.alignRight ? '-100%' : '10px'}, ${
+                          tipPos.above ? 'calc(-100% - 10px)' : '14px'
+                        })`,
+                      }
+                    : { left: '12px', bottom: '12px' }
+                }
+              >
+                <strong>{hoveredMeta.name}</strong>
+                {answered && correctChoice && <span className="ww-tip-stat">{correctChoice.title}</span>}
+                <span className="ww-tip-sub">{hoveredMeta.continent}</span>
+                {hasTargetShares && hoveredData?.targetShare == null && (
+                  <span className="ww-tip-sub">No observation available</span>
                 )}
+                {hoveredData?.enlarged && <span className="ww-tip-sub">Enlarged for visibility</span>}
               </div>
             )}
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="ww-legend" aria-label="Map color legend">
+            {LEGEND_ITEMS.map((item) => (
+              <span key={item.label}>
+                <i style={{ background: item.colorVar }} />
+                {item.label}
+              </span>
+            ))}
+          </div>
+
+          <div className="ww-options" role="group" aria-label="Choose the fact behind this map">
             {round.choices.map((choice, idx) => {
               const isPicked = currentPick === idx
               const isCorrect = idx === round.correctIndex
-              let style =
-                'border-neutral-200 bg-white hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-600'
-              if (answered) {
-                if (isCorrect) {
-                  style =
-                    'border-emerald-500 bg-emerald-50 text-emerald-950 dark:border-emerald-700 dark:bg-[#16311f] dark:text-[#9fe0b5]'
-                } else if (isPicked) {
-                  style =
-                    'border-rose-500 bg-rose-50 text-rose-950 dark:border-rose-700 dark:bg-[#3b2220] dark:text-[#f0aaa2]'
-                } else {
-                  style = 'border-neutral-200 bg-white/60 opacity-60 dark:border-neutral-800 dark:bg-neutral-900/60'
-                }
-              }
+              const stateCls = answered
+                ? isCorrect
+                  ? 'correct'
+                  : isPicked
+                    ? 'wrong'
+                    : ''
+                : ''
+              const metaLine = formatChoiceMeta(choice)
+              const infoOpen = openInfoIdx === idx
+
               return (
-                <button
-                  key={choice.id}
-                  type="button"
-                  disabled={answered}
-                  onClick={() => handlePick(idx)}
-                  className={`rounded-lg border px-4 py-3 text-left transition ${style}`}
-                >
-                  <div className="font-medium">{choice.title}</div>
-                  {choice.year && (
-                    <div className="mt-0.5 text-xs opacity-70">
-                      {choice.organization ? `${choice.organization} · ` : ''}
-                      {choice.year}
-                      {choice.unit ? ` (${choice.unit})` : ''}
-                    </div>
+                <div key={choice.id} className="ww-choice">
+                  <button
+                    type="button"
+                    disabled={answered}
+                    onClick={() => handlePick(idx)}
+                    className={`ww-option ${stateCls}`.trim()}
+                    title={metaLine ? `${choice.title} · ${metaLine}` : choice.title}
+                  >
+                    <span>{choice.title}</span>
+                    {metaLine && <span className="ww-period">{metaLine}</span>}
+                  </button>
+                  {!answered && <span className="ww-choice-key">{idx + 1}</span>}
+                  {(choice.explanation || choice.topic || metaLine) && (
+                    <>
+                      <button
+                        type="button"
+                        className="ww-info-mark"
+                        aria-label={`About ${choice.title}`}
+                        aria-expanded={infoOpen}
+                        onClick={() => setOpenInfoIdx((cur) => (cur === idx ? null : idx))}
+                      >
+                        i
+                      </button>
+                      {infoOpen && (
+                        <div className="ww-info-popover" role="dialog" aria-label={choice.title}>
+                          <h4>{choice.title}</h4>
+                          {(metaLine || choice.topic) && (
+                            <p className="ww-info-period">
+                              {[choice.topic, metaLine].filter(Boolean).join(' · ')}
+                            </p>
+                          )}
+                          {choice.explanation && <p>{choice.explanation}</p>}
+                        </div>
+                      )}
+                    </>
                   )}
-                </button>
+                </div>
               )
             })}
           </div>
 
-          {answered && (
-            <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-900">
-              <div className="mb-1 text-sm font-semibold">
-                {currentPick === round.correctIndex ? 'Correct!' : 'Not quite.'}{' '}
-                {round.choices[round.correctIndex]?.title}
+          {answered && correctChoice && (
+            <div className="ww-result" aria-live="polite">
+              <div>
+                <h3>
+                  {currentPick === round.correctIndex ? 'Correct!' : 'The answer was'} {correctChoice.title}
+                  {correctChoice.year ? ` · ${correctChoice.year}` : ''}
+                </h3>
+                {correctChoice.explanation && <p>{correctChoice.explanation}</p>}
+                {(correctChoice.organization || correctChoice.topic || correctChoice.unit) && (
+                  <p className="ww-source">
+                    {[correctChoice.organization, correctChoice.topic, correctChoice.unit]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                )}
               </div>
-              {round.choices[round.correctIndex]?.explanation && (
-                <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                  {round.choices[round.correctIndex]?.explanation}
-                </p>
-              )}
-              {roundIdx + 1 < WORLD_WARP_ROUNDS && (
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  className="mt-3 rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
-                >
-                  Next round →
-                </button>
-              )}
+              <button type="button" onClick={handleNext} className="ww-btn">
+                {roundIdx + 1 < WORLD_WARP_ROUNDS ? 'Next map →' : 'See results →'}
+              </button>
             </div>
           )}
-        </div>
+        </>
       )}
 
-      {finished && (
-        <div className="space-y-4 rounded-xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
-          <div className="flex items-center justify-between">
+      {showSummary && (
+        <div className="ww-summary-card">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <div className="text-2xl font-bold">
+              <div className="ww-kicker">
+                {correctCount === WORLD_WARP_ROUNDS ? 'All correct' : 'Daily summary'}
+              </div>
+              <div className="ww-summary-headline">
                 {correctCount} / {WORLD_WARP_ROUNDS}
               </div>
-              <div className="text-sm text-neutral-500">Daily score saved</div>
+              <p className="text-sm" style={{ color: 'var(--muted)' }}>
+                Maps identified · {puzzle.day} · Daily score saved
+              </p>
             </div>
-            <button
-              type="button"
-              onClick={handleShare}
-              className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
-            >
-              {copied ? 'Copied!' : 'Share result'}
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => jumpToRound(0)}
+                className="ww-btn ghost"
+              >
+                Explore the maps
+              </button>
+              <button type="button" onClick={handleShare} className="ww-btn">
+                {copied ? 'Copied!' : 'Share result'}
+              </button>
+            </div>
           </div>
-          <div className="space-y-2">
+
+          <div className="mt-5 space-y-2">
             {puzzle.rounds.map((r, i) => {
               const ok = picks[i] === r.correctIndex
+              const answer = r.choices[r.correctIndex]
               return (
-                <div
+                <button
                   key={r.number}
-                  className="flex items-center justify-between rounded-lg border border-neutral-100 px-3 py-2 text-sm dark:border-neutral-800"
+                  type="button"
+                  onClick={() => jumpToRound(i)}
+                  className="ww-summary-row w-full cursor-pointer text-left hover:opacity-90"
                 >
                   <span>
-                    <span className="mr-2">{ok ? '🟩' : '🟥'}</span>
-                    {r.choices[r.correctIndex]?.title}
+                    <span className={ok ? 'ww-mark-right mr-2' : 'ww-mark-wrong mr-2'}>
+                      {ok ? '✓' : '✕'}
+                    </span>
+                    <span className="font-semibold">{answer?.title}</span>
+                    {answer?.year ? (
+                      <span className="ml-1.5 text-xs" style={{ color: 'var(--muted)' }}>
+                        · {answer.year}
+                      </span>
+                    ) : null}
                   </span>
-                </div>
+                  <span className="text-xs" style={{ fontFamily: 'var(--mono)', color: 'var(--muted)' }}>
+                    Map {i + 1} →
+                  </span>
+                </button>
               )
             })}
           </div>
