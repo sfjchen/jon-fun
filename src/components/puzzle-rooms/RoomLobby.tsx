@@ -15,7 +15,15 @@ import { getPlayer, GUEST, PUBLIC_GROUP } from '@/lib/results'
 import { HereDot, usePresence, type Peer } from '@/lib/presence'
 import { supabase } from '@/lib/supabase'
 import { useDeviceName } from '@/lib/use-device-name'
-import { roomPath, roomTopic, validRoomId, type Room, type RoomEdit, type RoomGame } from '@/lib/puzzle-rooms/types'
+import {
+  roomPath,
+  roomTopic,
+  seatTag,
+  validRoomId,
+  type Room,
+  type RoomEdit,
+  type RoomGame,
+} from '@/lib/puzzle-rooms/types'
 
 /** Where a player is in the grid: a square, and the direction of the word they are on. */
 export type Cursor = { cell: number | null; dir: 'Across' | 'Down' }
@@ -133,9 +141,15 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
   // Shows who else has this grid open and where they are. It starts once this browser has a seat in the room.
   const [cursor, setCursor] = useState<Cursor>({ cell: null, dir: 'Across' })
   const onCell = useCallback((cell: number, dir: Cursor['dir']) => setCursor({ cell, dir }), [])
+  // A guest shows to the others under their room label (Guest1, Guest2), found by a hash of their seat.
+  const [tag, setTag] = useState('')
+  const seat = session?.seat
+  useEffect(() => {
+    if (seat) void seatTag(seat).then(setTag)
+  }, [seat])
   const { peers } = usePresence(
     room && session ? `presence:${roomTopic(room.id)}` : null,
-    { key: session?.seat ?? '', name: name.trim() || 'Guest' },
+    { key: session?.seat ?? '', name: name.trim() || room?.guests?.[tag] || GUEST },
     cursor,
   )
 
@@ -386,7 +400,7 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
 
   const here = new Set(peers.map((peer) => peer.name))
   // Players who have the grid open but no word yet still show, so everyone here is on the roster. Players with no
-  // name already show by their no_name label.
+  // name already show by their Guest1, Guest2 label.
   const roster = [
     ...room.players,
     ...[...here]

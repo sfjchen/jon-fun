@@ -27,9 +27,20 @@ export type Room = {
   puzzle: RoomPuzzle
   /** Each player by name, with the number of words they were first to fill in. */
   players: { name: string; words: number }[]
+  /** Each guest seat's label (Guest1, Guest2), keyed by `seatTag` of the seat. */
+  guests?: Record<string, string>
   entries: Record<number, string>
   solved: boolean
   version: number
+}
+
+/** Returns the first 12 characters of a seat's base64url SHA-256, the key of its label in `Room.guests`. */
+export async function seatTag(seat: string): Promise<string> {
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(seat)))
+  return btoa(String.fromCharCode(...d))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .slice(0, 12)
 }
 
 export const roomPath: Record<RoomGame, string> = {

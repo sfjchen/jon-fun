@@ -74,15 +74,18 @@ export const roomAction = z.discriminatedUnion('action', [
 function publicRoom(row: Row): Room {
   const { id, puzzle, entries, solved, version } = row
   // A player who rejoins from a new tab takes a new seat, so the roster lists each name once with all its words.
-  // Players with no name are told apart by device (or seat) as no_name_1, no_name_2 in the order they joined.
+  // Players with no name are told apart by device (or seat) as Guest1, Guest2 in the order they joined, and each
+  // guest seat's label is listed under a hash of the seat, so its browser can find its own without seats going out.
   const nameless = new Map<string, string>()
+  const guests: Record<string, string> = {}
   const words = new Map<string, number>()
   for (const player of row.players) {
     let who = player.name
     if (who === GUEST) {
       const dev = player.device ?? player.seat
-      who = nameless.get(dev) ?? `no_name_${nameless.size + 1}`
+      who = nameless.get(dev) ?? `${GUEST}${nameless.size + 1}`
       nameless.set(dev, who)
+      guests[createHash('sha256').update(player.seat).digest('base64url').slice(0, 12)] = who
     }
     words.set(who, (words.get(who) ?? 0) + wordCount(row, player))
   }
@@ -106,6 +109,7 @@ function publicRoom(row: Row): Room {
       },
     },
     players,
+    guests,
     entries,
     solved,
     version,
