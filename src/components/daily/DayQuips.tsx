@@ -1,23 +1,18 @@
 'use client'
 
 /*
- * A picked day's riddle and pun line for the Daily drawer. The riddle's title and setup link to that day's riddle
- * (today and earlier), and the pun line shows the line the home page shows that day, a tap stepping through a big
- * holiday's few. The drawer loads this file on its own, so the riddle bank stays out of every page's bundle.
+ * A picked day's pun line for the Daily drawer: the line the home page shows that day, a tap stepping through a big
+ * holiday's few. The drawer loads this file on its own, so the pun banks stay out of every page's bundle.
  */
 
-import Image from 'next/image'
-import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { quipsOn } from '@/data/season-quips'
-import { riddleFor } from '@/lib/riddle'
 import { playSound } from '@/lib/sound'
 
 /**
- * Renders the day's riddle link (up to `today`) and its pun line, with a counter when the day has more than 1 line.
- * `onOpen` closes the drawer as the riddle opens.
+ * Renders the day's pun line, with a counter when the day has more than 1 line.
  */
-export default function DayQuips({ day, today, onOpen }: { day: string; today: string; onOpen: () => void }) {
+export default function DayQuips({ day }: { day: string }) {
   const quips = useMemo(() => {
     const [y, m, d] = day.split('-').map(Number)
     return quipsOn(new Date(y!, m! - 1, d!))
@@ -25,21 +20,8 @@ export default function DayQuips({ day, today, onOpen }: { day: string; today: s
   const [at, setAt] = useState({ day: '', i: 0 })
   const i = at.day === day ? at.i : 0
   const quip = quips[i]
-  const riddle = day <= today ? riddleFor(day) : null
   return (
-    <section
-      aria-label="Riddle and pun of the day"
-      className="mb-4 space-y-2.5 rounded-xl bg-[var(--ink-paper)] p-3 text-sm"
-    >
-      {riddle && (
-        <Link href={`/games/riddle?d=${day}`} prefetch={false} onClick={onOpen} className="group flex items-start gap-2">
-          <Image src="/doodles/notebook/riddle.svg" alt="" width={24} height={24} className="h-6 w-6 shrink-0" />
-          <span className="min-w-0">
-            <span className="font-semibold group-hover:underline">Riddle · {riddle.title}</span>
-            <span className="line-clamp-2 text-[var(--ink-muted)]">{riddle.setup}</span>
-          </span>
-        </Link>
-      )}
+    <section aria-label="Pun of the day" className="mb-4 rounded-xl bg-[var(--ink-paper)] p-3 text-sm">
       {quip && (
         <button
           type="button"
