@@ -9390,11 +9390,11 @@
   "orbs": {
    "scripts": [
     "/assets/RootErrorBoundary-CCPleDaV.js",
-    "/assets/main-NTc-AB1x.js"
+    "/assets/main-LzeOg-Qx.js"
    ],
    "stylesheets": [
     "/assets/RootErrorBoundary-D4-2LcO_.css",
-    "/assets/main-D6noAsJ1.css"
+    "/assets/main-CjpBcouc.css"
    ],
    "cssRules": {
     "/assets/RootErrorBoundary-D4-2LcO_.css": [
@@ -9861,7 +9861,7 @@
      "input,button,textarea,select",
      "strong"
     ],
-    "/assets/main-D6noAsJ1.css": [
+    "/assets/main-CjpBcouc.css": [
      ".about-content .about-email",
      ".about-discord-link",
      ".about-social-link",
@@ -10323,6 +10323,7 @@
      "[data-puzzle-id=floaters] :is(.answer-progress-list,.clue-reveal) :is(thead,tbody)",
      "[data-puzzle-id=floaters] :is(.answer-progress-list,.clue-reveal) table",
      "[data-puzzle-id=floaters] :is(.answer-progress-list,.clue-reveal) tr",
+     "[data-puzzle-id=flyover--v1001] .bijection-container .bijection-pair-text",
      "[data-puzzle-id=flyover] .bijection-container .bijection-pair-text",
      "[data-puzzle-id=forms-of-worship-ii] .bijection-container",
      "[data-puzzle-id=forms-of-worship-ii] .bijection-pair-transit .bijection-pair-text,[data-puzzle-id=forms-of-worship-ii] .",
@@ -10425,7 +10426,7 @@
      "STATS_RELEASE",
      "close"
     ],
-    "/assets/main-NTc-AB1x.js": [
+    "/assets/main-LzeOg-Qx.js": [
      "ACTIVE_TIME_BUCKET_MS",
      "ACTIVE_TIME_CAP_MS",
      "ACTIVE_TIME_MAX_BUCKET",
