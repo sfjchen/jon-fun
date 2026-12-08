@@ -260,13 +260,12 @@ export default function ScoreTable({
                     {...tip.on(n)}
                     className={`w-px rounded-l-md py-1.5 pr-1.5 text-left font-medium ${narrow ? 'pl-0.5 text-xs' : 'pl-1 text-sm'}`}
                   >
-                    <span
-                      className={`flex w-max items-center ${narrow ? 'max-w-[5.5rem] gap-1' : color ? 'max-w-[6.5rem] gap-1.5' : 'max-w-[5.5rem] gap-1.5'}`}
-                    >
+                    <span className={`flex w-max items-center ${narrow ? 'gap-1' : 'gap-1.5'}`}>
                       {color && (
                         <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color(n) }} />
                       )}
-                      <span className="truncate">{n}</span>
+                      {/* A long name stops at about 10 characters (12 on a wide box) and ends in an ellipsis. */}
+                      <span className={`truncate ${narrow ? 'max-w-[10ch]' : 'max-w-[12ch]'}`}>{n}</span>
                     </span>
                   </th>
                   {band.map((g, i) => {
