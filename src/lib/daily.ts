@@ -34,6 +34,7 @@ export function isNytGame(game: string): game is NytGame {
  */
 export function firstDay(game: string): string {
   if (game === 'krillion') return '2026-07-16'
+  if (game === 'noillirk') return '2026-10-15'
   if (game === 'famous') return '2026-10-01'
   if (game === 'fermi') return '2026-07-27'
   if (game === 'worldle' || game === 'travle' || game === 'maptap') return '2026-11-28'

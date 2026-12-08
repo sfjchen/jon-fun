@@ -17,6 +17,7 @@ export type GameId =
   | 'connections'
   | 'mini'
   | 'krillion'
+  | 'noillirk'
   | 'anthropeum'
   | 'fivefold'
   | 'orbs'
@@ -131,6 +132,14 @@ export const GAMES: Record<
     unit: 'points',
     rules:
       'Seven 25-second rounds. Original rarity scores: 10, 15, 30, 60, 85 or 100 points per answer. Maximum 700. Your first finished dive counts.',
+  },
+  noillirk: {
+    title: 'Noillirk',
+    url: '/games/noillirk',
+    max: 2500,
+    unit: 'points',
+    rules:
+      'Ten 30-second rounds. Rarer accepted answers score more (10, 25, 50, 75, or 100 base points), multiplied by 1x–4x round weights. Maximum 2500.',
   },
   anthropeum: {
     title: 'Anthropeum',

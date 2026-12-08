@@ -298,3 +298,12 @@ test('Noillirk board versioning replays 2026-12-01 under its first and its upgra
     /not available/,
   )
 })
+
+test('Noillirk is registered in daily firstDay, VERIFIERS, and GAME_KEYS', async () => {
+  const { firstDay } = await import('../src/lib/daily')
+  const { VERIFIERS } = await import('../src/lib/daily/verify')
+  const { GAME_KEYS } = await import('../src/lib/game-keys')
+  assert.equal(firstDay('noillirk'), '2026-10-15')
+  assert.equal(typeof VERIFIERS.noillirk, 'object')
+  assert.ok(Array.isArray(GAME_KEYS.noillirk) && GAME_KEYS.noillirk.length > 0)
+})

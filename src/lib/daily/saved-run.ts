@@ -33,6 +33,7 @@ export type SavedResult = { score: number; stats: Stats; moves: unknown }
 const PREFIX: Record<DailyGameId, string> = {
   fivefold: 'fivefold:nyt-v2',
   krillion: 'krillion:v3',
+  noillirk: 'noillirk:v1',
   connections: 'connections:v2',
   mini: 'mini:v3',
   anthropeum: 'anthropeum:v2',
@@ -134,6 +135,11 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
       fill: (s) => ({ [key]: { guesses: s.moves, hard: !!s.stats.hard } }),
     }
   },
+  noillirk: (day: string) => ({
+    key: 'noillirk:v1:' + day,
+    done: (v: { phase?: string } | null) => v?.phase === 'done',
+    fill: ({ moves }: SavedResult) => ({ ['noillirk:v1:' + day]: { answers: moves, phase: 'done', savedScore: true } }),
+  }),
   krillion: (day, { date }: { date: string }) => {
     const key = runKey('krillion', day, date)
     return {

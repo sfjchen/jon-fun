@@ -1,4 +1,5 @@
 'use client'
+import type { NoillirkPuzzle } from '@/lib/daily/noillirk'
 
 /**
  * Loads one day's puzzle for a daily game and renders it under the shared header.
@@ -49,12 +50,14 @@ const LOAD = {
   connections: () => import('@/components/connections/ConnectionsPlay'),
   anthropeum: () => import('@/components/daily/AnthropeumPlay'),
   krillion: () => import('@/components/daily/KrillionPlay'),
+  noillirk: () => import('@/components/daily/NoillirkPlay'),
   fivefold: () => import('@/components/daily/FivefoldPlay'),
 }
 const MiniPlay = dynamic(LOAD.mini)
 const ConnectionsPlay = dynamic(LOAD.connections)
 const AnthropeumPlay = dynamic(LOAD.anthropeum)
 const KrillionPlay = dynamic(LOAD.krillion)
+const NoillirkPlay = dynamic(LOAD.noillirk)
 const KabloomPlay = dynamic(LOAD.kabloom)
 const FamousPlay = dynamic(LOAD.famous)
 const FermiPlay = dynamic(LOAD.fermi)
@@ -85,6 +88,11 @@ const HOW: Record<DailyGameId, string[]> = {
     '7 prompts, 25 seconds each.',
     'Name 1 answer per prompt. Rarer accepted answers score more, up to 100.',
     'Wrong answers can be retried while the clock runs.',
+  ],
+  noillirk: [
+    '10 prompts, 30 seconds each.',
+    'Name 1 answer from the crowd. Rarer accepted answers score more (10 to 100 base points).',
+    'Round weights increase from 1x to 4x, up to 2500 total points.',
   ],
   fivefold: [
     'Find the hidden 5-letter word in 6 tries. Type or tap letters, then Enter.',
@@ -321,6 +329,7 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
       {data && game === 'anthropeum' && <AnthropeumPlay key={key} puzzle={data.puzzle as ArtifactDay} dailyDay={day} />}
       {data && game === 'fivefold' && <FivefoldPlay key={key} puzzle={data.puzzle as FivefoldPuzzle} dailyDay={day} />}
       {data && game === 'krillion' && <KrillionPlay key={key} puzzle={data.puzzle as KrillionPuzzle} dailyDay={day} />}
+      {data && game === 'noillirk' && <NoillirkPlay key={key} puzzle={data.puzzle as NoillirkPuzzle} dailyDay={day} />}
     </div>
   )
 }

@@ -259,6 +259,9 @@ export const VERIFIERS: Record<GameId, Verifier> = {
   ),
   // Krillion re-judges each round's accepted answer against the original's answer list. A round sends '' when nothing
   // was accepted, which scores 0, and the per-round clock cannot be replayed.
+  get noillirk() {
+    return noillirkVerifier
+  },
   krillion: verifier(z.array(z.string().max(256)).length(7), async (day, answers) => {
     const rounds = await Promise.all(answers.map((a, i) => (a.trim() ? judgeAnswer(day, i, a) : null)))
     const accepted = rounds.filter((r) => r?.accepted)

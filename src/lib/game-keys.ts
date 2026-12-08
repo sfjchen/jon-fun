@@ -128,6 +128,9 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Esc', 'Back to the puzzles'],
     ['S', 'Copy the result'],
   ],
+  noillirk: [
+    ['Enter', 'Start / submit / next'],
+  ],
   krillion: [
     ['Enter Space', 'Start the dive, next prompt'],
     ['Enter', 'Submit the answer'],
