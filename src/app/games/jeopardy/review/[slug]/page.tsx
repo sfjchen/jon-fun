@@ -1,0 +1,242 @@
+'use client'
+
+/**
+ * Review page for a Jeopardy board's draft: every person's candidate questions by price, with approve, cut, move
+ * to another price, inline edits and added questions. Edits save by themselves and rewrite the board's clues, so
+ * the board always plays the approved card per price (else the first one not cut).
+ */
+
+import Link from 'next/link'
+import { useParams } from 'next/navigation'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { ensureSyncIdentity, getEffectiveUserId } from '@/lib/syncIdentity'
+import { PRICES, pickFor, type ReviewCard, type ReviewDoc, type ReviewPerson } from '@/lib/jeopardy-review'
+
+type Status = 'loading' | 'locked' | 'missing' | 'ready'
+
+const btn = 'rounded-full border px-3 py-1 text-sm border-ink-border bg-ink-bg text-ink-text'
+
+/**
+ * Renders the review page and keeps the draft in sync with the server.
+ */
+export default function JeopardyReviewPage() {
+  const slug = useParams<{ slug: string }>()?.slug || ''
+  const [status, setStatus] = useState<Status>('loading')
+  const [doc, setDoc] = useState<ReviewDoc | null>(null)
+  const [title, setTitle] = useState('')
+  const [saving, setSaving] = useState('')
+  const [showCuts, setShowCuts] = useState(false)
+  const ver = useRef(0)
+  const uid = useRef('')
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const docRef = useRef<ReviewDoc | null>(null)
+
+  useEffect(() => {
+    let dead = false
+    ;(async () => {
+      await ensureSyncIdentity().catch(() => {})
+      uid.current = getEffectiveUserId()
+      const r = await fetch(`/api/goonies/jeopardy?slug=${slug}&userId=${encodeURIComponent(uid.current)}`)
+      if (dead) return
+      if (r.status == 401) return setStatus('locked')
+      if (!r.ok) return setStatus('missing')
+      const j = await r.json()
+      ver.current = j.version
+      setTitle(j.title)
+      docRef.current = j.doc
+      setDoc(j.doc)
+      setStatus('ready')
+    })()
+    return () => {
+      dead = true
+    }
+  }, [slug])
+
+  // Posts the draft, and on a version clash takes the server's copy.
+  const push = useCallback(
+    async (d: ReviewDoc) => {
+      setSaving('Saving…')
+      const r = await fetch('/api/goonies/jeopardy', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ slug, userId: uid.current, version: ver.current, doc: d }),
+      }).catch(() => null)
+      if (r?.status == 409) {
+        const cur = await r.json()
+        ver.current = cur.version
+        docRef.current = cur.doc
+        setDoc(cur.doc)
+        return setSaving('Changed on another device, reloaded')
+      }
+      if (!r?.ok) return setSaving('Not saved, retrying on next edit')
+      ver.current = (await r.json()).version
+      setSaving('Saved')
+    },
+    [slug],
+  )
+
+  // Applies a change to 1 person and saves shortly after the last edit.
+  const edit = useCallback(
+    (pi: number, fn: (p: ReviewPerson) => ReviewPerson) => {
+      const d = docRef.current
+      if (!d) return
+      const next = { people: d.people.map((p, i) => (i == pi ? fn(p) : p)) }
+      docRef.current = next
+      setDoc(next)
+      setSaving('Editing…')
+      if (timer.current) clearTimeout(timer.current)
+      timer.current = setTimeout(() => push(next), 700)
+    },
+    [push],
+  )
+
+  if (status == 'loading') return <p className="text-ink-muted p-8 text-center">Loading…</p>
+  if (status == 'locked')
+    return (
+      <p className="text-ink-text p-8 text-center">
+        Enter the Tahoe password at{' '}
+        <a className="underline" href="/goonies">
+          sfjc.dev/goonies
+        </a>{' '}
+        first, then reload.
+      </p>
+    )
+  if (status == 'missing' || !doc)
+    return <p className="text-ink-text p-8 text-center">This draft isn&apos;t on this device&apos;s sync account.</p>
+
+  const total = doc.people.filter((p) => !p.off).length * PRICES.length
+  const done = doc.people
+    .filter((p) => !p.off)
+    .reduce((n, p) => n + PRICES.filter((pr) => p.cards.some((c) => c.price == pr && c.st == 'ok')).length, 0)
+
+  return (
+    <div className="bg-ink-bg text-ink-text mx-auto max-w-3xl px-3 pb-24">
+      <header className="border-ink-border bg-ink-bg sticky top-0 z-10 border-b py-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="mr-auto text-xl font-bold">Review: {title}</h1>
+          <span className="text-ink-muted text-sm">{saving}</span>
+          <Link className={btn} href={`/games/jeopardy/play/${slug}`}>
+            Play board
+          </Link>
+        </div>
+        <p className="text-ink-muted mt-1 text-sm">
+          {done}/{total} approved. Unapproved prices play the first card not cut.
+          <label className="ml-3 whitespace-nowrap">
+            <input type="checkbox" checked={showCuts} onChange={(e) => setShowCuts(e.target.checked)} /> Show cuts
+          </label>
+        </p>
+        <nav className="mt-2 flex gap-1 overflow-x-auto pb-1">
+          {doc.people.map((p) => {
+            const n = PRICES.filter((pr) => p.cards.some((c) => c.price == pr && c.st == 'ok')).length
+            return (
+              <a
+                key={p.name}
+                href={`#p-${p.name}`}
+                className={`${btn} whitespace-nowrap ${p.off ? 'opacity-40' : ''} ${n == 5 ? 'border-ink-accent' : ''}`}
+              >
+                {p.name} {n}/5
+              </a>
+            )
+          })}
+        </nav>
+      </header>
+      {doc.people.map((p, pi) => (
+        <section key={p.name} id={`p-${p.name}`} className="scroll-mt-40 pt-6">
+          <div className="flex items-center gap-3">
+            <h2 className="text-2xl font-bold">{p.name}</h2>
+            <label className="text-ink-muted text-sm">
+              <input type="checkbox" checked={!p.off} onChange={() => edit(pi, (x) => ({ ...x, off: !x.off }))} /> On
+              the board
+            </label>
+          </div>
+          {PRICES.map((pr) => (
+            <Price key={pr} p={p} pr={pr} showCuts={showCuts} edit={(fn) => edit(pi, fn)} />
+          ))}
+        </section>
+      ))}
+    </div>
+  )
+}
+
+/**
+ * Renders 1 price of a person: its cards, approved first, and a button that adds a blank card.
+ */
+function Price(props: {
+  p: ReviewPerson
+  pr: number
+  showCuts: boolean
+  edit: (fn: (p: ReviewPerson) => ReviewPerson) => void
+}) {
+  const { p, pr, showCuts, edit } = props
+  const live = pickFor(p, pr)
+  const rank = (c: ReviewCard) => (c.st == 'ok' ? 0 : c.st == 'cut' ? 2 : 1)
+  const cards = p.cards.filter((c) => c.price == pr && (showCuts || c.st != 'cut')).sort((a, b) => rank(a) - rank(b))
+  const cuts = p.cards.filter((c) => c.price == pr && c.st == 'cut').length
+  // Updates 1 card; approving it un-approves the other card approved at its price.
+  const set = (id: string, patch: Partial<ReviewCard>) =>
+    edit((x) => {
+      const me = { ...x.cards.find((k) => k.id == id)!, ...patch }
+      const clash = (c: ReviewCard) => me.st == 'ok' && c.st == 'ok' && c.price == me.price
+      return { ...x, cards: x.cards.map((c) => (c.id == id ? me : clash(c) ? { ...c, st: '' as const } : c)) }
+    })
+  return (
+    <div className="mt-4">
+      <div className="flex items-baseline gap-2">
+        <h3 className="text-ink-accent text-lg font-bold">${pr}</h3>
+        {!showCuts && cuts > 0 && <span className="text-ink-muted text-xs">{cuts} cut</span>}
+        <button
+          className="text-ink-muted ml-auto text-sm underline"
+          onClick={() =>
+            edit((x) => ({
+              ...x,
+              cards: [...x.cards, { id: `u${Date.now().toString(36)}`, q: '', a: '', src: 'Added by Jon', price: pr, st: '' }],
+            }))
+          }
+        >
+          + Add a question
+        </button>
+      </div>
+      {cards.map((c) => (
+        <div
+          key={c.id}
+          className={`mt-2 rounded-xl border p-3 ${c.st == 'ok' ? 'border-ink-accent bg-ink-paper border-2' : 'border-ink-border'} ${c.st == 'cut' ? 'opacity-40' : ''}`}
+        >
+          <textarea
+            className="w-full resize-none bg-transparent text-base outline-none"
+            rows={2}
+            value={c.q}
+            placeholder="Question"
+            onChange={(e) => set(c.id, { q: e.target.value })}
+          />
+          <input
+            className="border-ink-border w-full border-t bg-transparent pt-1 font-semibold outline-none"
+            value={c.a}
+            placeholder="Answer"
+            onChange={(e) => set(c.id, { a: e.target.value })}
+          />
+          {c.src && <p className="text-ink-muted mt-1 text-xs">{c.src}</p>}
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <button className={btn} onClick={() => set(c.id, { st: c.st == 'ok' ? '' : 'ok' })}>
+              {c.st == 'ok' ? '✓ Approved' : 'Approve'}
+            </button>
+            <button className={btn} onClick={() => set(c.id, { st: c.st == 'cut' ? '' : 'cut' })}>
+              {c.st == 'cut' ? 'Restore' : 'Cut'}
+            </button>
+            <select
+              className={btn}
+              value={c.price}
+              onChange={(e) => set(c.id, { price: Number(e.target.value), st: c.st == 'ok' ? '' : c.st })}
+            >
+              {PRICES.map((v) => (
+                <option key={v} value={v}>
+                  ${v}
+                </option>
+              ))}
+            </select>
+            {live?.id == c.id && <span className="text-ink-muted text-xs">On the board</span>}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
