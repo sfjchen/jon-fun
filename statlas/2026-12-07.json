@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 10,
+  "sourceDate": "2026-12-07",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "chilleetc",
+          "name": "Chilli and pepper fields",
+          "definition": "Share of the land harvested for green chillies and peppers, 2020.",
+          "legend": [
+            "0% of the land",
+            "0.46% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "winter-rain",
+            "name": "Rain in the coldest season",
+            "definition": "Precipitation in the coldest three months, 1981-2010.",
+            "legend": [
+              "0.2 mm",
+              "1,100 mm"
+            ],
+            "source": "CHELSA V2.1 (bio19)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "yam",
+            "name": "Yam fields",
+            "definition": "Share of the land harvested for yams, 2020.",
+            "legend": [
+              "0% of the land",
+              "8.8% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "chilleetc",
+            "name": "Chilli and pepper fields",
+            "definition": "Share of the land harvested for green chillies and peppers, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.46% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "named-cemeteries",
+            "name": "Number of cemeteries",
+            "definition": "Cemeteries in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "350 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "night-lights-1992",
+          "name": "Lights at night in 1992",
+          "definition": "How bright the land was at night, seen from space, 1992, on a scale of 0 to 63.",
+          "legend": [
+            "0",
+            "38 or more"
+          ],
+          "source": "Harmonized DMSP and VIIRS night lights (Li et al. 2020, Scientific Data), 1992",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "peachetc",
+            "name": "Peach orchards",
+            "definition": "Share of the land harvested for peaches and nectarines, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.36% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "night-lights-1992",
+            "name": "Lights at night in 1992",
+            "definition": "How bright the land was at night, seen from space, 1992, on a scale of 0 to 63.",
+            "legend": [
+              "0",
+              "38 or more"
+            ],
+            "source": "Harmonized DMSP and VIIRS night lights (Li et al. 2020, Scientific Data), 1992",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "dry-season-rain",
+            "name": "Rain in the driest season",
+            "definition": "Precipitation in the driest three months, 1981-2010.",
+            "legend": [
+              "0 mm",
+              "560 mm"
+            ],
+            "source": "CHELSA V2.1 (bio17)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "clover",
+            "name": "Clover fields",
+            "definition": "Share of the land harvested for clover, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.98% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "ammonia",
+          "name": "Ammonia emissions",
+          "definition": "Tonnes a year of ammonia, mostly from livestock and fertiliser, for each square kilometre, 2022.",
+          "legend": [
+            "0 tonnes per km²",
+            "3.2 tonnes per km² or more"
+          ],
+          "source": "EDGAR, European Commission JRC",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "cherry",
+            "name": "Cherry orchards",
+            "definition": "Share of the land harvested for cherries, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.16% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-quechuan-languages",
+            "name": "Quechuan languages",
+            "definition": "Languages of the Quechuan family of the Andes for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "0.74 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "chickpea",
+            "name": "Chickpea fields",
+            "definition": "Share of the land harvested for chickpeas, 2020.",
+            "legend": [
+              "0% of the land",
+              "9.3% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "ammonia",
+            "name": "Ammonia emissions",
+            "definition": "Tonnes a year of ammonia, mostly from livestock and fertiliser, for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "3.2 tonnes per km² or more"
+            ],
+            "source": "EDGAR, European Commission JRC",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "driest-month-moisture",
+          "name": "Water shortfall in the driest month",
+          "definition": "Climate moisture index in the driest month (precipitation minus potential evaporation), 1981-2010.",
+          "legend": [
+            "−290 mm",
+            "67 mm"
+          ],
+          "source": "CHELSA V2.1 (cmi_min)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "wettest-month",
+            "name": "Rain in the wettest month",
+            "definition": "Average precipitation in the wettest month of the year, 1981-2010.",
+            "legend": [
+              "0 mm",
+              "440 mm or more"
+            ],
+            "source": "CHELSA V2.1 (bio13)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "driest-month-moisture",
+            "name": "Water shortfall in the driest month",
+            "definition": "Climate moisture index in the driest month (precipitation minus potential evaporation), 1981-2010.",
+            "legend": [
+              "−290 mm",
+              "67 mm"
+            ],
+            "source": "CHELSA V2.1 (cmi_min)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "nh3-traffic",
+            "name": "Ammonia from road traffic",
+            "definition": "Tonnes a year of ammonia from road traffic, mostly from catalytic converters (EDGAR sector TRO), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.1 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "wetland",
+            "name": "Land covered by wetland",
+            "definition": "Share of the land that is marsh, swamp or mangrove, 2021.",
+            "legend": [
+              "0%",
+              "100% or more"
+            ],
+            "source": "ESA WorldCover 2021",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "names-ton",
+          "name": "Towns ending in -ton",
+          "definition": "Share of the towns and villages within about 50 km whose names end in -ton.",
+          "legend": [
+            "0% of towns",
+            "2.7% of towns or more"
+          ],
+          "source": "GeoNames",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "grape",
+            "name": "Vineyards",
+            "definition": "Share of the land harvested for grapes, 2020.",
+            "legend": [
+              "0% of the land",
+              "1.7% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "gdp-per-person",
+            "name": "GDP per person",
+            "definition": "Gross domestic product per person by district, 2022, in international dollars (PPP).",
+            "legend": [
+              "$0",
+              "$80,000 or more"
+            ],
+            "source": "Kummu et al. 2025, Scientific Data",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "names-ton",
+            "name": "Towns ending in -ton",
+            "definition": "Share of the towns and villages within about 50 km whose names end in -ton.",
+            "legend": [
+              "0% of towns",
+              "2.7% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "horses",
+            "name": "Horses per km²",
+            "definition": "Horses per square kilometre, 2015.",
+            "legend": [
+              "0 per km²",
+              "3.5 per km² or more"
+            ],
+            "source": "Gridded Livestock of the World 4, FAO",
+            "licence": "CC0"
+          }
+        ]
+      }
+    ]
+  }
+}
