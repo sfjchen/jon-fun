@@ -120,8 +120,10 @@ function easter(y: number): Date {
 type Run = { id: YearThemeId; from: Date; to: Date; main: Date }
 
 /**
- * Lists a year's holiday runs, first match wins: single days before multi-day runs, so Valentine's Day shows even
- * during Lunar New Year week. Hanukkah and Crossword Day fall in December and join its doodles instead.
+ * Lists a year's holiday runs. Holidays with an eve start the day before (Valentine's, Eid, St Patrick's, Holi,
+ * Easter, Mother's and Father's Day, Juneteenth, July 4, Lunar New Year); date-gimmick days (Pi Day, April Fools,
+ * Mole Day...) and the eclipse keep to their day. A holiday's main day beats another's eve or run, then the first
+ * listed run wins. Hanukkah and Crossword Day fall in December and join its doodles instead.
  */
 function runs(y: number): Run[] {
   const span = (id: YearThemeId, at: Date | null, before: number, after: number): Run | null =>
@@ -139,25 +141,25 @@ function runs(y: number): Run[] {
   const list: (Run | null)[] = [
     day('puzzleDay', 0, 29),
     day('groundhog', 1, 2),
-    day('valentine', 1, 14),
-    span('eid', lunar('eid'), 0, 0),
+    span('valentine', new Date(y, 1, 14), 1, 0),
+    span('eid', lunar('eid'), 1, 0),
     day('piDay', 2, 14),
-    day('stPatricks', 2, 17),
-    span('holi', lunar('holi'), 0, 0),
-    span('easter', easter(y), 0, 0),
+    span('stPatricks', new Date(y, 2, 17), 1, 0),
+    span('holi', lunar('holi'), 1, 0),
+    span('easter', easter(y), 1, 0),
     day('aprilFools', 3, 1),
     day('earthDay', 3, 22),
     day('may4th', 4, 4),
-    span('mothersDay', nthWeekday(y, 4, 0, 2), 0, 0),
-    day('juneteenth', 5, 19),
-    span('fathersDay', nthWeekday(y, 5, 0, 3), 0, 0),
+    span('mothersDay', nthWeekday(y, 4, 0, 2), 1, 0),
+    span('juneteenth', new Date(y, 5, 19), 1, 0),
+    span('fathersDay', nthWeekday(y, 5, 0, 3), 1, 0),
     day('tauDay', 5, 28),
-    day('july4', 6, 4),
+    span('july4', new Date(y, 6, 4), 1, 0),
     span('eclipse', lunar('eclipse'), 0, 0),
     day('pirate', 8, 19),
     day('moleDay', 9, 23),
     span('thanksgiving', nthWeekday(y, 10, 4, 4), 3, 1),
-    span('lunarNewYear', lunar('lunarNewYear'), 0, 6),
+    span('lunarNewYear', lunar('lunarNewYear'), 1, 6),
     span('perseids', new Date(y, 7, 12), 1, 1),
     span('diwali', lunar('diwali'), 2, 2),
     span('muertos', new Date(y, 10, 2), 1, 0),
@@ -181,7 +183,9 @@ export function yearThemeAt(now: number): YearTheme | null {
   if (seasonAt(now)) return null
   const d = new Date(now)
   const today = new Date(d.getFullYear(), d.getMonth(), d.getDate())
-  const run = runs(d.getFullYear()).find((r) => today >= r.from && today <= r.to)
+  const all = runs(d.getFullYear())
+  const t = today.getTime()
+  const run = all.find((r) => r.main.getTime() === t) ?? all.find((r) => today >= r.from && today <= r.to)
   return run ? { id: run.id, start: run.from } : baseSeason(today)
 }
 

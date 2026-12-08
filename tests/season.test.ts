@@ -92,6 +92,13 @@ test('the year runs base seasons broken up by holidays, and December keeps its o
   assert.equal(id('2027-02-06T12:00:00'), 'lunarNewYear')
   assert.equal(id('2027-02-12T12:00:00'), 'lunarNewYear')
   assert.equal(id('2027-02-14T12:00:00'), 'valentine')
+  assert.equal(id('2027-02-13T12:00:00'), 'valentine')
+  assert.equal(id('2027-02-05T12:00:00'), 'lunarNewYear')
+  assert.equal(id('2027-03-13T12:00:00'), 'winter')
+  assert.equal(id('2027-03-27T12:00:00'), 'easter')
+  assert.equal(id('2027-06-19T12:00:00'), 'juneteenth')
+  assert.equal(id('2027-07-03T12:00:00'), 'july4')
+  assert.equal(id('2027-10-22T12:00:00'), 'fall')
   assert.equal(id('2027-03-20T12:00:00'), 'spring')
   assert.equal(id('2027-03-28T12:00:00'), 'easter')
   assert.equal(id('2027-05-09T12:00:00'), 'mothersDay')
@@ -118,8 +125,15 @@ test('a holiday takes the pun line on its day and eve, and a base season runs on
   assert.equal(seasonQuip(new Date(2027, 1, 14), 'valentine', new Date(2027, 1, 14)), QUIPS.valentine[0])
   assert.equal(seasonQuip(new Date(2027, 1, 13), 'winter', winter), QUIPS.valentine[1])
   assert.equal(seasonQuip(new Date(2027, 0, 3), 'winter', winter, 0, true), QUIPS.winter[1])
-  const lny = new Date(2029, 1, 13)
-  assert.equal(seasonQuip(lny, 'lunarNewYear', lny), QUIPS.lunarNewYear[0])
+  const lnyEve = new Date(2029, 1, 12)
+  const lny = (d: number) => seasonQuip(new Date(2029, 1, d), 'lunarNewYear', lnyEve, 0, false, true)
+  assert.deepEqual([12, 13, 14].map(lny), [QUIPS.lunarNewYear[1], QUIPS.lunarNewYear[0], QUIPS.valentine[0]])
+  const tg = (d: number) => seasonQuip(new Date(2027, 10, d), 'thanksgiving', new Date(2027, 10, 22), 0, false, true)
+  const bank = QUIPS.thanksgiving
+  assert.deepEqual(
+    [22, 23, 24, 25, 26].map(tg),
+    [2, 3, 1, 0, 4].map((i) => bank[i % bank.length]),
+  )
   const n = QUIPS.winter.length
   assert.equal(seasonQuip(new Date(2027, 0, 2 + n), 'winter', winter, 0, true), QUIPS.general[0])
 })

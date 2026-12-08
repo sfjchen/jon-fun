@@ -422,18 +422,33 @@ export function dailyQuip(theme: QuipTheme, day: number, bump = 0): Quip {
 /**
  * Returns the pun for a local date in a theme that began on `start`: a holiday's best line on its day, else the next
  * day's holiday's second line when its bank holds 2+, else the theme's line for that many days into its run. A
- * holiday on the date itself beats the next day's eve, and a holiday that is the running theme just keeps the run's
- * order. A base season (`long`) runs through its own bank first, then the any-day bank.
+ * holiday on the date itself beats the next day's eve, and a December holiday that is the running theme just keeps
+ * the run's order. A year holiday's run (`ranked`) puts its best line on the main day, its second on the eve, and
+ * walks the rest over its other days. A base season (`long`) runs through its own bank first, then the any-day bank.
  */
-export function seasonQuip(date: Date, theme: QuipTheme, start: Date, bump = 0, long = false): Quip {
+export function seasonQuip(
+  date: Date,
+  theme: QuipTheme,
+  start: Date,
+  bump = 0,
+  long = false,
+  ranked = false,
+): Quip {
   const [y, mo, d] = [date.getFullYear(), date.getMonth(), date.getDate()]
   const k = Math.round(
     (Date.UTC(y, mo, d) - Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())) / 86_400_000,
   )
-  const today = holidayOn(date)
-  if (today) return dailyQuip(today, today === theme ? k : 0, bump)
-  const next = holidayOn(new Date(y, mo, d + 1))
+  const on = (n: number) => holidayOn(new Date(y, mo, d + n))
+  const today = on(0)
+  if (today) return dailyQuip(today, today === theme && !ranked ? k : 0, bump)
+  if (ranked && on(1) === theme) return dailyQuip(theme, 1, bump)
+  const next = on(1)
   if (next && next !== theme && QUIPS[next].length >= 2) return dailyQuip(next, 1, bump)
+  if (ranked) {
+    let taken = 0
+    for (let i = 1; i <= k; i++) if (on(-i) === theme || on(1 - i) === theme) taken++
+    return dailyQuip(theme, k + 2 - taken, bump)
+  }
   const own = QUIPS[theme].length
   if (!long || k + bump < own) return dailyQuip(theme, k, bump)
   return dailyQuip('general', k + bump - own)

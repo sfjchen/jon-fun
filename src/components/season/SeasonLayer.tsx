@@ -201,7 +201,7 @@ function YearLayer() {
   const off = useSyncExternalStore(subscribeOff, readOff, () => '') === DOODLES_OFF
   if (!theme) return null
   const base = theme.id === 'winter' || theme.id === 'spring' || theme.id === 'summer' || theme.id === 'fall'
-  const quip = seasonQuip(new Date(now), theme.id, theme.start, bump, base)
+  const quip = seasonQuip(new Date(now), theme.id, theme.start, bump, base, !base)
   return (
     <>
       {!off && <YearDoodles id={theme.id} />}
