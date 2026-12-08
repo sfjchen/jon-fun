@@ -46,7 +46,7 @@ export type Ctx = AudioContext
 
 /** Building blocks handed to custom recipes (publisher clones porting their original's synth). */
 export type Kit = {
-  tone: (t: number, f: number, dur: number, peak: number, type?: OscillatorType, glide?: number) => void
+  tone: (t: number, f: number, dur: number, peak: number, type?: OscillatorType, glide?: number, atk?: number) => void
   bell: (t: number, f: number, dur: number, peak: number) => void
   hiss: (t: number, dur: number, peak: number, type: BiquadFilterType, f0: number, f1: number, q?: number) => void
   rr: (a: number, b: number) => number
@@ -58,10 +58,12 @@ const MAX_VOICES = 32
 const MIN_GAP = 0.035
 const GAP: Partial<Record<Cue, number>> = { scratch: 0.12, tick: 0.06, type: 0.045, whoosh: 0.15, page: 0.12 }
 const LADDER = [0, 2, 4, 7, 9]
-const MUSIC_GAIN = 0.5
+const MUSIC_GAIN = 0.35
+/** Pitch of note 0 in the music box (F4), low enough to stay warm on phone speakers. */
+const MUSIC_BASE = 349.23
 const KEY_MUSIC = 'sfjc-music-on'
 
-/** A melody for the music box: notes as [semitones from C5, beats], at a tempo in beats per minute. */
+/** A melody for the music box: notes as [semitones from F4, beats], at a tempo in beats per minute. */
 export type Song = { bpm: number; notes: [number, number][] }
 
 /** Returns the pitch multiplier for a pentatonic ladder step, capped at step 8. */
@@ -146,22 +148,22 @@ export function createEngine(makeCtx: () => Ctx | null, rng: Rng = Math.random) 
     }
   }
 
-  /** Applies a click-free attack and exponential decay to a gain node. */
-  const env = (g: GainNode, t: number, peak: number, dur: number) => {
+  /** Applies a click-free attack (4 ms unless given) and exponential decay to a gain node. */
+  const env = (g: GainNode, t: number, peak: number, dur: number, atk = 0.004) => {
     g.gain.setValueAtTime(0.0001, t)
-    g.gain.linearRampToValueAtTime(Math.max(0.0002, peak * gm), t + 0.004)
+    g.gain.linearRampToValueAtTime(Math.max(0.0002, peak * gm), t + atk)
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur)
   }
 
-  /** Plays a pitched tone with optional glide; pitch follows the current ladder step. */
-  const tone: Kit['tone'] = (t, f, dur, peak, type = 'sine', glide = 1) => {
+  /** Plays a pitched tone with optional glide and attack; pitch follows the current ladder step. */
+  const tone: Kit['tone'] = (t, f, dur, peak, type = 'sine', glide = 1, atk = 0.004) => {
     const c = ctx!
     const o = c.createOscillator()
     const g = c.createGain()
     o.type = type
     o.frequency.setValueAtTime(f * pm, t)
     if (glide !== 1) o.frequency.exponentialRampToValueAtTime(f * pm * glide, t + dur)
-    env(g, t, peak, dur)
+    env(g, t, peak, dur, atk)
     o.connect(g)
     g.connect(out ?? master!)
     o.start(t)
@@ -363,10 +365,12 @@ export function createEngine(makeCtx: () => Ctx | null, rng: Rng = Math.random) 
           const [n, beats] = sg.notes[ni]!
           const sec = (60 / sg.bpm) * beats
           out = b
-          const f = 523.25 * 2 ** (n / 12)
-          tone(at, f, Math.min(1.6, sec + 0.6), 0.16)
-          tone(at, f * 2, 0.5, 0.04)
-          if (beats >= 2) tone(at, f / 2, sec, 0.05, 'triangle')
+          /* Soft 30 ms swells that fade by the next note, so notes never smear or ping. */
+          const f = MUSIC_BASE * 2 ** (n / 12)
+          const len = Math.min(1.8, sec * 0.9 + 0.3)
+          tone(at, f, len, 0.12, 'sine', 1, 0.03)
+          tone(at, f * 2, len * 0.5, 0.012, 'sine', 1, 0.03)
+          if (beats >= 2) tone(at, f / 2, sec, 0.04, 'triangle', 1, 0.05)
           out = null
           at += sec
           if (++ni >= sg.notes.length) {
