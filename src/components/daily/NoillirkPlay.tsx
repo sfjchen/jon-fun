@@ -5,6 +5,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { SavedNote } from '@/components/daily/ScoreSync'
 import { logResult } from '@/lib/results'
 import {
   NOILLIRK_BANDS,
@@ -17,31 +18,49 @@ import {
   isValidNoillirkGuess,
   matchNoillirkAnswer,
   noillirkEditionNumber,
-  noillirkPeople,
   noillirkRunKey,
   noillirkShareText,
   noillirkTitle,
+  noillirkTopAnswers,
   replayNoillirk,
+  scoreNoillirkRound,
   type NoillirkBand,
   type NoillirkRoundResult,
 } from '@/lib/noillirk'
 import type { NoillirkPuzzle } from '@/lib/daily/noillirk'
 
 type Phase = 'ready' | 'playing' | 'reveal' | 'done'
+type RoundOutcomeReason = 'answer' | 'pass' | 'timeout'
+
+interface RevealState extends NoillirkRoundResult {
+  reason: RoundOutcomeReason
+}
 
 interface SavedRun {
   answers: (string | null)[]
   phase: Phase
   roundIndex: number
   savedScore?: boolean
+  boardVersion?: string
 }
 
 const BAND_COLORS: Record<NoillirkBand, { bg: string; text: string }> = {
-  0: { bg: 'var(--band-0)', text: '#ffffff' },
+  0: { bg: 'var(--band-0)', text: '#14183a' },
   1: { bg: 'var(--band-1)', text: '#14183a' },
-  2: { bg: 'var(--band-2)', text: '#ffffff' },
-  3: { bg: 'var(--band-3)', text: '#ffffff' },
+  2: { bg: 'var(--band-2)', text: '#14183a' },
+  3: { bg: 'var(--band-3)', text: '#14183a' },
   4: { bg: 'var(--band-4)', text: '#14183a' },
+}
+
+/** Extracts an answer array from either a raw array or a `{ answers }` moves envelope. */
+function extractAnswers(raw: unknown): (string | null)[] | null {
+  const list = Array.isArray(raw)
+    ? raw
+    : raw && typeof raw === 'object' && Array.isArray((raw as { answers?: unknown }).answers)
+      ? (raw as { answers: unknown[] }).answers
+      : null
+  if (!list || list.length !== NOILLIRK_ROUNDS) return null
+  return list.map((a) => (typeof a === 'string' ? a : null))
 }
 
 /** Loads a saved Noillirk run from localStorage for the given day. */
@@ -51,12 +70,14 @@ function loadSavedRun(day: string): SavedRun | null {
     const raw = localStorage.getItem(noillirkRunKey(day))
     if (!raw) return null
     const parsed = JSON.parse(raw) as Partial<SavedRun>
-    if (!Array.isArray(parsed.answers) || parsed.answers.length !== NOILLIRK_ROUNDS) return null
+    const answers = extractAnswers(parsed.answers)
+    if (!answers) return null
     return {
-      answers: parsed.answers.map((a) => (typeof a === 'string' ? a : null)),
+      answers,
       phase: parsed.phase === 'done' ? 'done' : 'ready',
       roundIndex: typeof parsed.roundIndex === 'number' ? parsed.roundIndex : 0,
       savedScore: Boolean(parsed.savedScore),
+      ...(typeof parsed.boardVersion === 'string' ? { boardVersion: parsed.boardVersion } : {}),
     }
   } catch {
     return null
@@ -77,63 +98,64 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const initial = useMemo(() => loadSavedRun(dailyDay), [dailyDay])
   const [phase, setPhase] = useState<Phase>(() => (initial?.phase === 'done' ? 'done' : 'ready'))
   const [roundIndex, setRoundIndex] = useState<number>(() => (initial?.phase === 'done' ? NOILLIRK_ROUNDS - 1 : 0))
-  const [answers, setAnswers] = useState<(string | null)[]>(() =>
-    initial?.answers ?? Array.from({ length: NOILLIRK_ROUNDS }, () => null),
+  const [answers, setAnswers] = useState<(string | null)[]>(
+    () => initial?.answers ?? Array.from({ length: NOILLIRK_ROUNDS }, () => null),
   )
   const [input, setInput] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [msLeft, setMsLeft] = useState(NOILLIRK_ROUND_MS)
   const [copied, setCopied] = useState(false)
-  const [lastRound, setLastRound] = useState<NoillirkRoundResult | null>(null)
+  const [lastRound, setLastRound] = useState<RevealState | null>(null)
 
   const inputRef = useRef<HTMLInputElement>(null)
   const roundEndsAtRef = useRef<number>(0)
+  const pausedRemainingRef = useRef<number | null>(null)
+  const roundDoneRef = useRef<boolean>(false)
+  const answersRef = useRef<(string | null)[]>(answers)
   const savedScoreRef = useRef<boolean>(initial?.savedScore ?? false)
 
-  const edition = useMemo(() => noillirkEditionNumber(dailyDay), [dailyDay])
+  const edition = useMemo(() => puzzle.editionId ?? noillirkEditionNumber(dailyDay), [puzzle.editionId, dailyDay])
   const replay = useMemo(() => {
     const res = replayNoillirk(puzzle, answers)
     return typeof res === 'string' ? null : res
   }, [puzzle, answers])
 
   const completeRound = useCallback(
-    (rawGuess: string | null) => {
+    (rawGuess: string | null, reason: RoundOutcomeReason) => {
+      if (roundDoneRef.current) return
       const prompt = puzzle.prompts[roundIndex]
       if (!prompt) return
-      const weight = NOILLIRK_WEIGHTS[roundIndex] ?? 1
-      const matched = rawGuess ? matchNoillirkAnswer(prompt, rawGuess) : null
-      const band = matched ? matched.band : null
-      const base = band !== null ? (NOILLIRK_BANDS[band]?.points ?? 0) : 0
-      const points = base * weight
-      const roundResult: NoillirkRoundResult = {
-        promptId: prompt.id,
-        typed: rawGuess ?? '',
-        canonical: matched?.canonical ?? null,
-        band,
-        base,
-        weight,
-        points,
-        people: noillirkPeople(points),
+      roundDoneRef.current = true
+      pausedRemainingRef.current = null
+
+      const roundResult = scoreNoillirkRound(prompt, roundIndex, rawGuess)
+      const nextAnswers = [...answersRef.current]
+      nextAnswers[roundIndex] = roundResult.band !== null ? roundResult.typed : null
+      answersRef.current = nextAnswers
+      setAnswers(nextAnswers)
+
+      const isLast = roundIndex >= NOILLIRK_ROUNDS - 1
+      if (isLast) {
+        const finalReplay = replayNoillirk(puzzle, nextAnswers)
+        if (typeof finalReplay !== 'string' && !savedScoreRef.current) {
+          savedScoreRef.current = true
+          logResult('noillirk', finalReplay.score, NOILLIRK_ROUNDS, dailyDay, {
+            moves: { answers: nextAnswers, boardVersion: puzzle.boardVersion },
+            sourceDate: puzzle.date,
+            max: NOILLIRK_MAX_POINTS,
+            solved: finalReplay.rounds.some((r) => r.band !== null),
+          })
+        }
+        persistRun(dailyDay, {
+          answers: nextAnswers,
+          phase: 'done',
+          roundIndex,
+          savedScore: true,
+          boardVersion: puzzle.boardVersion,
+        })
       }
 
-      setAnswers((prev) => {
-        const next = [...prev]
-        next[roundIndex] = rawGuess
-        const isLast = roundIndex >= NOILLIRK_ROUNDS - 1
-        if (isLast) {
-          const finalReplay = replayNoillirk(puzzle, next)
-          if (typeof finalReplay !== 'string' && !savedScoreRef.current) {
-            savedScoreRef.current = true
-            logResult('noillirk', finalReplay.score, NOILLIRK_ROUNDS, dailyDay, {
-              moves: { answers: next, boardVersion: puzzle.boardVersion },
-            })
-          }
-          persistRun(dailyDay, { answers: next, phase: 'done', roundIndex, savedScore: true })
-        }
-        return next
-      })
-
-      setLastRound(roundResult)
+      setLastRound({ ...roundResult, reason })
       setError(null)
       setInput('')
       setPhase('reveal')
@@ -142,12 +164,19 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   )
 
   const startRound = useCallback((idx: number) => {
+    roundDoneRef.current = false
     setRoundIndex(idx)
     setInput('')
     setError(null)
     setLastRound(null)
     setMsLeft(NOILLIRK_ROUND_MS)
-    roundEndsAtRef.current = Date.now() + NOILLIRK_ROUND_MS
+    if (typeof document !== 'undefined' && document.hidden) {
+      pausedRemainingRef.current = NOILLIRK_ROUND_MS
+      roundEndsAtRef.current = Date.now() + NOILLIRK_ROUND_MS
+    } else {
+      pausedRemainingRef.current = null
+      roundEndsAtRef.current = Date.now() + NOILLIRK_ROUND_MS
+    }
     setPhase('playing')
   }, [])
 
@@ -159,18 +188,38 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     }
   }, [roundIndex, startRound])
 
-  // Countdown timer during active round
+  // Countdown timer during active round, paused while the tab is hidden
   useEffect(() => {
     if (phase !== 'playing') return
+    const syncVisibility = () => {
+      if (document.hidden) {
+        if (pausedRemainingRef.current === null) {
+          const remaining = Math.max(0, roundEndsAtRef.current - Date.now())
+          pausedRemainingRef.current = remaining
+          setMsLeft(remaining)
+        }
+      } else if (pausedRemainingRef.current !== null) {
+        const remaining = pausedRemainingRef.current
+        pausedRemainingRef.current = null
+        roundEndsAtRef.current = Date.now() + remaining
+        setMsLeft(remaining)
+      }
+    }
+    syncVisibility()
+    document.addEventListener('visibilitychange', syncVisibility)
     const id = setInterval(() => {
+      if (document.hidden || pausedRemainingRef.current !== null) return
       const remaining = Math.max(0, roundEndsAtRef.current - Date.now())
       setMsLeft(remaining)
       if (remaining <= 0) {
         clearInterval(id)
-        completeRound(null)
+        completeRound(null, 'timeout')
       }
     }, 100)
-    return () => clearInterval(id)
+    return () => {
+      clearInterval(id)
+      document.removeEventListener('visibilitychange', syncVisibility)
+    }
   }, [phase, completeRound])
 
   // Auto-focus input when a round starts
@@ -180,10 +229,17 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     }
   }, [phase, roundIndex])
 
-  // Keyboard shortcuts: Enter to start or advance
+  // Keyboard shortcuts: Enter to start or advance when not interacting with another control
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key !== 'Enter') return
+      if (e.key !== 'Enter' || e.repeat) return
+      const target = e.target
+      if (
+        target instanceof HTMLElement &&
+        target.closest('button, a, input, select, textarea, [role="button"], [role="link"]')
+      ) {
+        return
+      }
       if (phase === 'ready') {
         e.preventDefault()
         startRound(0)
@@ -198,13 +254,21 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (phase !== 'playing') return
+    if (phase !== 'playing' || !currentPrompt) return
     const cleaned = isValidNoillirkGuess(input)
     if (!cleaned) {
       setError(`Enter 1-${NOILLIRK_MAX_ANSWER_LENGTH} characters (no links, phone numbers, or @handles).`)
+      inputRef.current?.focus()
       return
     }
-    completeRound(cleaned)
+    const matched = matchNoillirkAnswer(currentPrompt, cleaned)
+    if (!matched) {
+      setError(`"${cleaned}" isn't on the list — try another answer.`)
+      inputRef.current?.focus()
+      inputRef.current?.select()
+      return
+    }
+    completeRound(cleaned, 'answer')
   }
 
   async function handleCopyShare() {
@@ -224,6 +288,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const secondsLeft = Math.ceil(msLeft / 1000)
   const timerPct = Math.max(0, Math.min(100, (msLeft / NOILLIRK_ROUND_MS) * 100))
   const isTimerWarn = secondsLeft <= 5
+  const topAnswers = useMemo(() => (currentPrompt ? noillirkTopAnswers(currentPrompt) : []), [currentPrompt])
 
   return (
     <div className="mx-auto max-w-2xl space-y-5 py-2">
@@ -232,7 +297,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
         <div>
           <div className="flex items-center gap-2.5">
             <h1 className="nl-display text-3xl font-extrabold text-[var(--ink)]">Noillirk</h1>
-            <span className="nl-badge bg-[var(--paper-2)] text-[var(--kicker)] border border-[var(--edge-2)]">
+            <span className="nl-badge border border-[var(--edge-2)] bg-[var(--paper-2)] text-[var(--kicker)]">
               Classic Daily #{edition}
             </span>
           </div>
@@ -247,7 +312,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               <span key={replay?.score ?? 0} className="nl-score-bump">
                 {replay?.score ?? 0}
               </span>
-              <span className="text-[var(--ink-3)] font-semibold">/ {NOILLIRK_MAX_POINTS}</span>
+              <span className="font-semibold text-[var(--ink-3)]">/ {NOILLIRK_MAX_POINTS}</span>
             </div>
           </div>
         )}
@@ -285,7 +350,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
 
       {/* Ready screen */}
       {phase === 'ready' && (
-        <div className="nl-card p-6 sm:p-8 text-center space-y-5">
+        <div className="nl-card space-y-5 p-6 text-center sm:p-8">
           <div className="space-y-2">
             <div className="nl-qmeta justify-center">
               <span>10 Prompts</span>
@@ -294,11 +359,11 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               <span>·</span>
               <span>1x–4x Multiplier</span>
             </div>
-            <h2 className="nl-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)]">
+            <h2 className="nl-display text-2xl font-extrabold text-[var(--ink)] sm:text-3xl">
               Classic Daily #{edition}
             </h2>
             <p className="mx-auto max-w-md text-sm leading-relaxed text-[var(--ink-2)]">
-              Name an answer from the crowd. Rarer accepted answers score more points, multiplied by the round weight.
+              Think like the crowd. More common accepted answers score more points, multiplied by each round’s weight.
             </p>
           </div>
 
@@ -324,7 +389,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
 
       {/* Playing screen */}
       {phase === 'playing' && currentPrompt && (
-        <div key={`play-${roundIndex}`} className="nl-card nl-qcard p-5 sm:p-6 space-y-5">
+        <div key={`play-${roundIndex}`} className="nl-card nl-qcard space-y-5 p-5 sm:p-6">
           <div className="nl-qmeta">
             <span>
               Round {roundIndex + 1} of {NOILLIRK_ROUNDS}
@@ -360,8 +425,8 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                   spellCheck={false}
                 />
               </div>
-              <button type="button" onClick={() => completeRound(null)} className="nl-skip shrink-0">
-                Skip
+              <button type="button" onClick={() => completeRound(null, 'pass')} className="nl-skip shrink-0">
+                Pass
               </button>
               <button type="submit" className="nl-go shrink-0">
                 Go
@@ -378,10 +443,10 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
 
       {/* Round reveal screen */}
       {phase === 'reveal' && lastRound && (
-        <div key={`reveal-${roundIndex}`} className="nl-card nl-chip p-6 space-y-5">
+        <div key={`reveal-${roundIndex}`} className="nl-card nl-chip space-y-5 p-6">
           <div className="nl-qmeta">
             <span>
-              Round {roundIndex + 1} · {lastRound.weight}x
+              Round {roundIndex + 1} of {NOILLIRK_ROUNDS} · {lastRound.weight}x
             </span>
             <span className="flex-1" />
             {lastRound.band !== null ? (
@@ -395,7 +460,9 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                 {NOILLIRK_BANDS[lastRound.band]?.name}
               </span>
             ) : (
-              <span className="nl-badge bg-[var(--miss)] text-[#14183a]">Miss</span>
+              <span className="nl-badge bg-[var(--miss)] text-[#14183a]">
+                {lastRound.reason === 'timeout' ? 'Out of time' : 'Passed'}
+              </span>
             )}
           </div>
 
@@ -406,7 +473,8 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               <div className="min-w-0">
                 <div className="nl-ans truncate">{lastRound.canonical}</div>
                 <div className="mt-1 text-xs font-semibold text-[var(--ink-3)]">
-                  {lastRound.base} base × {lastRound.weight}x · +{lastRound.people} people
+                  {NOILLIRK_BANDS[lastRound.band]?.name} — {lastRound.base} × {lastRound.weight}x · +{lastRound.people}{' '}
+                  {lastRound.people === 1 ? 'person' : 'people'}
                 </div>
               </div>
               <div className="nl-plus shrink-0" style={{ color: BAND_COLORS[lastRound.band].bg }}>
@@ -417,10 +485,10 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             <div className="flex items-baseline justify-between gap-4">
               <div className="min-w-0">
                 <div className="nl-ans text-[var(--ink-2)]">
-                  {lastRound.typed ? `"${lastRound.typed}"` : 'Skipped / Time up'}
+                  {lastRound.reason === 'timeout' ? 'Out of time' : 'Passed'}
                 </div>
                 <div className="mt-1 text-xs font-semibold text-[var(--ink-3)]">
-                  {lastRound.typed ? 'Not on the crowd board' : 'No answer submitted'}
+                  0 × {lastRound.weight}x · No points this round
                 </div>
               </div>
               <div className="nl-plus shrink-0 text-[var(--miss)]">+0</div>
@@ -428,7 +496,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
           )}
 
           {/* Crowdict 5-band rarity bar */}
-          <ul className="nl-bandbar" aria-label="Rarity band">
+          <ul className="nl-bandbar" aria-label="Crowd band">
             {NOILLIRK_BANDS.map((b) => {
               const active = lastRound.band === b.id
               return (
@@ -442,6 +510,32 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             })}
           </ul>
 
+          {topAnswers.length > 0 && (
+            <div className="space-y-2 pt-1">
+              <div className="nl-qmeta">
+                <span>Top Crowd Answers</span>
+              </div>
+              <ol className="nl-top-list" aria-label="Top crowd answers">
+                {topAnswers.map((item, idx) => {
+                  const isYou = lastRound.canonical === item.canonical
+                  const bColor = BAND_COLORS[item.band]
+                  return (
+                    <li key={item.canonical} className={`nl-top-item ${isYou ? 'is-you' : ''}`}>
+                      <span className="nl-top-rank" style={{ backgroundColor: bColor.bg, color: bColor.text }}>
+                        #{idx + 1}
+                      </span>
+                      <span className="min-w-0 flex-1 truncate font-semibold text-[var(--ink)]">{item.canonical}</span>
+                      {isYou && <span className="nl-badge bg-[var(--marigold)] text-[#14183a]">You</span>}
+                      {item.sharePct !== undefined && (
+                        <span className="text-xs font-bold text-[var(--ink-3)] tabular-nums">{item.sharePct}%</span>
+                      )}
+                    </li>
+                  )
+                })}
+              </ol>
+            </div>
+          )}
+
           <div className="pt-1 text-center">
             <button type="button" onClick={advanceRound} className="nl-play">
               {roundIndex >= NOILLIRK_ROUNDS - 1 ? 'See Results (Enter)' : 'Next Round (Enter)'}
@@ -453,18 +547,23 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       {/* Summary screen */}
       {phase === 'done' && replay && (
         <div className="space-y-4">
-          <div className="nl-scoreline p-6 text-center space-y-3">
+          <div className="nl-scoreline space-y-3 p-6 text-center">
             <div className="inline-flex">
-              <span className="nl-badge bg-[var(--tomato)] text-[var(--lamp-ink)]">
-                {noillirkTitle(replay.rounds)}
-              </span>
+              <span className="nl-badge bg-[var(--tomato)] text-[var(--lamp-ink)]">{noillirkTitle(replay.rounds)}</span>
             </div>
             <div className="nl-score-big">
               {replay.score.toLocaleString()}{' '}
-              <span className="text-lg font-semibold text-[var(--ink-3)]">/ {NOILLIRK_MAX_POINTS.toLocaleString()}</span>
+              <span className="text-lg font-semibold text-[var(--ink-3)]">
+                / {NOILLIRK_MAX_POINTS.toLocaleString()}
+              </span>
             </div>
             <div className="text-sm font-semibold text-[var(--ink-2)]">
-              🧍 {replay.people.toLocaleString()}/100 people · Score saved to sfjc.dev
+              🧍 {replay.people.toLocaleString()}/100 people · <SavedNote />
+            </div>
+            <div className="text-lg tracking-wider" aria-label="Round summary dots">
+              {replay.rounds
+                .map((r) => (r.band === null ? NOILLIRK_MISS_CIRCLE : NOILLIRK_BANDS[r.band]!.circle))
+                .join('')}
             </div>
             <div className="pt-2">
               <button type="button" onClick={handleCopyShare} className="nl-play">
@@ -487,12 +586,9 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                       {r.canonical ? `${r.canonical} (${r.typed})` : r.typed ? `Miss: ${r.typed}` : 'No answer'}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2.5 shrink-0">
+                  <div className="flex shrink-0 items-center gap-2.5">
                     {bandMeta && bandStyle ? (
-                      <span
-                        className="nl-badge"
-                        style={{ backgroundColor: bandStyle.bg, color: bandStyle.text }}
-                      >
+                      <span className="nl-badge" style={{ backgroundColor: bandStyle.bg, color: bandStyle.text }}>
                         {bandMeta.name}
                       </span>
                     ) : (

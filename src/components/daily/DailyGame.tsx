@@ -101,7 +101,7 @@ const HOW: Record<DailyGameId, string[]> = {
   ],
   noillirk: [
     '10 prompts, 30 seconds each.',
-    'Name 1 answer from the crowd. Rarer accepted answers score more (10 to 100 base points).',
+    'Name 1 answer from the crowd. More common accepted answers score more (10 to 100 base points).',
     'Round weights increase from 1x to 4x, up to 2500 total points.',
   ],
   fivefold: [

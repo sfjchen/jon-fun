@@ -2,7 +2,12 @@
 
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { crowdictBoardVersion, noillirkDailyStats, noillirkForDay, noillirkLeaderboard } from '../src/lib/daily/noillirk'
+import {
+  crowdictBoardVersion,
+  noillirkDailyStats,
+  noillirkForDay,
+  noillirkLeaderboard,
+} from '../src/lib/daily/noillirk'
 import { noillirkVerifier } from '../src/lib/daily/verify'
 import {
   cleanNoillirkText,
@@ -16,9 +21,11 @@ import {
   noillirkSharedScore,
   noillirkShareText,
   noillirkTitle,
+  noillirkTopAnswers,
   noillirkTopPercent,
   normalizeNoillirkAnswer,
   replayNoillirk,
+  scoreNoillirkRound,
 } from '../src/lib/noillirk'
 import { crowdictEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import pastFixture from './fixtures/publisher/crowdict-2026-11-30.json'
@@ -104,14 +111,14 @@ test('Noillirk normalizes diacritics, ampersands, punctuation, articles and enfo
   assert.equal(isValidNoillirkGuess('555-123-4567'), null)
   assert.equal(isValidNoillirkGuess('user@handle'), null)
 
-  // Punctuation/diacritic variants match real 2026-11-30 answers ("Coca-Cola", "WALL-E", "Italy").
+  // Punctuation/diacritic variants match real 2026-11-30 answers ("Coca-Cola", "WALL-E", "Italy"), while arbitrary text earns 0.
   const guesses: (string | null)[] = [
     pastPuzzle.prompts[0]!.once!, // band 0 (10) * 1 = 10 -> 0 people
     'coca cola', // band 3 (75) * 1 = 75 -> 3 people (canonical: "Coca-Cola")
     'w.a.l.l.-e', // band 2 (50) * 2 = 100 -> 4 people (canonical: "WALL-E")
     'Itály', // band 4 (100) * 2 = 200 -> 8 people (canonical: "Italy")
     'a'.repeat(41), // rejected (> 40 chars) -> 0 points
-    null,
+    'arbitrary unmatched guess', // not confirmed on board -> 0 points
     null,
     null,
     null,
@@ -126,7 +133,81 @@ test('Noillirk normalizes diacritics, ampersands, punctuation, articles and enfo
   assert.equal(res.rounds[1]!.canonical, 'Coca-Cola')
   assert.equal(res.rounds[2]!.canonical, 'WALL-E')
   assert.equal(res.rounds[4]!.band, null)
+  assert.equal(res.rounds[5]!.band, null)
+  assert.equal(res.rounds[5]!.points, 0)
   assert.equal(noillirkRunKey('2026-11-30'), 'noillirk:v1:2026-11-30:2026-11-30')
+})
+
+test('Noillirk scores arbitrary text as 0, confirmed off-board on round 3 as 20, and top answers for reveal', async (t) => {
+  const prompt5 = pastPuzzle.prompts[4]!
+  assert.equal(prompt5.once, 'Bandy')
+  const round3WithOffBoard = { ...pastPuzzle.prompts[2]!, once: 'Coco' }
+  const round3Edition = {
+    ...pastFixture,
+    payload: {
+      prompts: pastPuzzle.prompts.map((p, idx) => (idx === 2 ? round3WithOffBoard : p)),
+    },
+  }
+
+  const offRound3 = scoreNoillirkRound(round3WithOffBoard, 2, 'Coco')
+  assert.equal(offRound3.band, 0)
+  assert.equal(offRound3.base, 10)
+  assert.equal(offRound3.weight, 2)
+  assert.equal(offRound3.points, 20)
+
+  const unmatchedRound3 = scoreNoillirkRound(round3WithOffBoard, 2, 'totally arbitrary text')
+  assert.equal(unmatchedRound3.band, null)
+  assert.equal(unmatchedRound3.points, 0)
+
+  const round3Answers: (string | null)[] = ['arbitrary text', null, 'Coco', ...Array(7).fill(null)]
+  const replay = replayNoillirk(round3Edition.payload, round3Answers)
+  assert.notEqual(typeof replay, 'string')
+  if (typeof replay === 'string') return
+  assert.equal(replay.score, 20)
+  assert.equal(replay.rounds[0]!.points, 0)
+  assert.equal(replay.rounds[2]!.points, 20)
+
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-11-30.json')) return Response.json(round3Edition)
+    if (url.endsWith('/crowdict/2026-12-01.json')) return Response.json(todayFixture)
+    return new Response(null, { status: 404 })
+  })
+  const verifiedOffBoard = await noillirkVerifier.check(
+    '2026-11-30',
+    noillirkVerifier.moves.parse(round3Answers) as never,
+    {},
+  )
+  assert.equal(typeof verifiedOffBoard, 'object')
+  if (typeof verifiedOffBoard === 'string') return
+  assert.equal(verifiedOffBoard.score, 20)
+
+  const realOffBoard = replayNoillirk(pastPuzzle, [null, null, null, null, prompt5.once, ...Array(5).fill(null)])
+  assert.notEqual(typeof realOffBoard, 'string')
+  if (typeof realOffBoard === 'string') return
+  assert.equal(realOffBoard.score, 20)
+
+  const top10 = todayPuzzle.prompts.map((p) => p.board!.find((b) => b.band === 4)!.canonical)
+  const perfectPlayer = replayNoillirk(todayPuzzle, top10)
+  const perfectVerifier = await noillirkVerifier.check(
+    '2026-12-01',
+    noillirkVerifier.moves.parse({ answers: top10, boardVersion: crowdictBoardVersion(todayPuzzle.prompts) }) as never,
+    {},
+  )
+  assert.notEqual(typeof perfectPlayer, 'string')
+  assert.notEqual(typeof perfectVerifier, 'string')
+  if (typeof perfectPlayer === 'string' || typeof perfectVerifier === 'string') return
+  assert.equal(perfectPlayer.score, 2500)
+  assert.equal(perfectVerifier.score, 2500)
+
+  const revealBoardTop = noillirkTopAnswers(todayPuzzle.prompts[0]!)
+  assert.equal(revealBoardTop[0]?.canonical, 'Sherlock Holmes')
+  assert.equal(revealBoardTop[0]?.sharePct, 82.8)
+  assert.equal(revealBoardTop.length, 5)
+
+  const revealArchiveTop = noillirkTopAnswers(pastPuzzle.prompts[0]!)
+  assert.equal(revealArchiveTop[0]?.canonical, 'Nike')
+  assert.equal(revealArchiveTop[0]?.sharePct, 88.8)
+  assert.equal(revealArchiveTop.length, 5)
 })
 
 test('Noillirk sums per-round people rather than flooring total score (matches live leaderboard)', () => {
@@ -264,7 +345,7 @@ test('Noillirk board versioning replays 2026-12-01 under its first and its upgra
   const current = await noillirkForDay('2026-12-01')
   assert.equal(current.boardVersion, upgradedVersion)
 
-  // Prompt 3 (weight 2) band-1 answer is outside the top-5 first board (scores 10*2=20) but on the upgraded board (scores 25*2=50).
+  // Prompt 3 (weight 2) band-1 answer is absent from the top-5 first board (scores 0) but on the upgraded board (scores 25*2=50).
   const p3b1 = todayPuzzle.prompts[3]!.board!.find((b) => b.band === 1)!
   const p0b4 = todayPuzzle.prompts[0]!.board!.find((b) => b.band === 4)!
   const answers: (string | null)[] = [p0b4.canonical, null, null, p3b1.canonical, ...Array(6).fill(null)]
@@ -275,7 +356,7 @@ test('Noillirk board versioning replays 2026-12-01 under its first and its upgra
     {},
   )
   assert.deepEqual(firstRes, {
-    score: 120,
+    score: 100,
     stats: { n: 10, max: 2500, solved: true, sourceDate: '2026-12-01', puzzleId: '48' },
   })
 

@@ -19,15 +19,22 @@ export interface NoillirkBandMeta {
   points: number
   circle: string
   color: string
+  line: string
 }
 
 export const NOILLIRK_BANDS: readonly NoillirkBandMeta[] = [
-  { id: 0, name: 'Off the Board', points: 10, circle: '⚪', color: '#7D86A8' },
-  { id: 1, name: 'Top 10', points: 25, circle: '🔵', color: '#3FB6E0' },
-  { id: 2, name: 'Top 5', points: 50, circle: '🟣', color: '#9C7BFF' },
-  { id: 3, name: 'Runner-up', points: 75, circle: '🟠', color: '#FF7A59' },
-  { id: 4, name: '#1 Answer', points: 100, circle: '🟡', color: '#FFC83D' },
+  { id: 0, name: 'Off the Board', points: 10, circle: '⚪', color: '#7D86A8', line: 'Right, but few people said it.' },
+  { id: 1, name: 'Top 10', points: 25, circle: '🔵', color: '#3FB6E0', line: 'Made the top ten.' },
+  { id: 2, name: 'Top 5', points: 50, circle: '🟣', color: '#9C7BFF', line: "In the board's top five." },
+  { id: 3, name: 'Runner-up', points: 75, circle: '🟠', color: '#FF7A59', line: 'Second or third on the board.' },
+  { id: 4, name: '#1 Answer', points: 100, circle: '🟡', color: '#FFC83D', line: 'The answer most people give.' },
 ]
+
+export interface NoillirkTopAnswer {
+  canonical: string
+  band: NoillirkBand
+  sharePct?: number
+}
 
 export const NOILLIRK_MISS_CIRCLE = '⚫'
 
@@ -130,6 +137,44 @@ export function noillirkPromptBoard(prompt: CrowdictPrompt): NoillirkBoardEntry[
   return entries
 }
 
+/** Returns the top board answers (up to `limit`) in display order for the round reveal. */
+export function noillirkTopAnswers(prompt: CrowdictPrompt, limit = 5): NoillirkTopAnswer[] {
+  if (prompt.top && prompt.top.length > 0) {
+    return prompt.top.slice(0, limit).map((item, i) => ({
+      canonical: item.name,
+      band: (i === 0 ? 4 : i <= 2 ? 3 : 2) as NoillirkBand,
+      sharePct: item.share,
+    }))
+  }
+  if (!prompt.board || prompt.board.length === 0) return []
+
+  const byAid = new Map(prompt.board.map((entry) => [entry.aid, entry]))
+  const result: NoillirkTopAnswer[] = []
+  const seen = new Set<number>()
+
+  if (prompt.crowd && prompt.crowd.length > 0) {
+    for (const [aid, share] of prompt.crowd) {
+      const entry = byAid.get(aid)
+      if (!entry || seen.has(aid)) continue
+      seen.add(aid)
+      result.push({
+        canonical: entry.canonical,
+        band: entry.band,
+        sharePct: Math.round(share * 1000) / 10,
+      })
+      if (result.length >= limit) return result
+    }
+  }
+
+  const ranked = [...prompt.board].filter((entry) => entry.band > 0 && !seen.has(entry.aid))
+  ranked.sort((a, b) => b.band - a.band)
+  for (const entry of ranked) {
+    result.push({ canonical: entry.canonical, band: entry.band })
+    if (result.length >= limit) break
+  }
+  return result
+}
+
 /** Matches a raw typed guess against a prompt's known board entries when it passes Crowdict input rules. */
 export function matchNoillirkAnswer(prompt: CrowdictPrompt, rawGuess: string): NoillirkBoardEntry | null {
   const valid = isValidNoillirkGuess(rawGuess)
@@ -173,6 +218,32 @@ export function noillirkSharedScore(share: string, day: string): number | null {
   return match[2] === undefined || Number(match[2]) === people ? score : null
 }
 
+/** Scores one prompt answer using Crowdict's confirmed board entries and round weights. */
+export function scoreNoillirkRound(
+  prompt: CrowdictPrompt,
+  roundIndex: number,
+  rawGuess: string | null,
+): NoillirkRoundResult {
+  const typed = rawGuess === null ? '' : cleanNoillirkText(rawGuess)
+  const hit = typed ? matchNoillirkAnswer(prompt, typed) : null
+  // Only confirmed accepted answers (on the prompt board or confirmed off-board) score points.
+  const band: NoillirkBand | null = hit ? hit.band : null
+  const base = band === null ? 0 : NOILLIRK_BAND_POINTS[band]
+  const weight = NOILLIRK_WEIGHTS[roundIndex] ?? 1
+  const points = base * weight
+  const people = noillirkPeople(points)
+  return {
+    promptId: prompt.id,
+    typed,
+    canonical: hit ? hit.canonical : null,
+    band,
+    base,
+    weight,
+    points,
+    people,
+  }
+}
+
 /** Replays ten raw prompt answers against a dated Crowdict sheet and returns the scored result. */
 export function replayNoillirk(
   edition: Pick<CrowdictEdition, 'prompts'>,
@@ -187,28 +258,11 @@ export function replayNoillirk(
   let totalPeople = 0
 
   for (const [i, prompt] of edition.prompts.entries()) {
-    const raw = answers[i] ?? null
-    const typed = raw === null ? '' : cleanNoillirkText(raw)
-    const hit = typed ? matchNoillirkAnswer(prompt, typed) : null
-    // A valid answer that is not on the board still scores Off the Board (10), as the original's band 0 does.
-    const band: NoillirkBand | null = hit ? hit.band : typed && isValidNoillirkGuess(typed) ? 0 : null
-    const base = band === null ? 0 : NOILLIRK_BAND_POINTS[band]
-    const weight = NOILLIRK_WEIGHTS[i]!
-    const points = base * weight
-    const people = noillirkPeople(points)
-    if (band !== null) bands[band] += 1
-    rawScore += points
-    totalPeople += people
-    rounds.push({
-      promptId: prompt.id,
-      typed,
-      canonical: hit ? hit.canonical : null,
-      band,
-      base,
-      weight,
-      points,
-      people,
-    })
+    const round = scoreNoillirkRound(prompt, i, answers[i] ?? null)
+    if (round.band !== null) bands[round.band] += 1
+    rawScore += round.points
+    totalPeople += round.people
+    rounds.push(round)
   }
 
   return {
