@@ -106,6 +106,10 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Enter', 'Add the word'],
     ['Backspace', 'Delete a letter'],
   ],
+  'world-warp': [
+    ['1-4', 'Pick a statistic'],
+    ['Enter', 'Next round'],
+  ],
   perceptle: [
     ['0-9 Enter', 'Type the dot count and lock it in'],
     ['Space', 'Tap the beat'],

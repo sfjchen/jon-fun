@@ -44,6 +44,7 @@ const LOAD = {
   perceptle: () => import('@/app/games/perceptle/play'),
   poople: () => import('@/app/games/poople/play'),
   statlas: () => import('@/components/daily/StatlasPlay'),
+  'world-warp': () => import('@/components/daily/WorldWarpPlay'),
   travle: () => import('@/app/games/travle/play'),
   maptap: () => import('@/app/games/maptap/play'),
   headcount: () => import('@/app/games/headcount/play'),
@@ -132,6 +133,9 @@ const HOW: Record<DailyGameId, string[]> = {
   statlas: [
     'The land on each 3D globe stands as high as one statistic. Pick which statistic it is.',
     'There are 5 globes a day, 100 points each (500 max). Turn and zoom the globe, or press H for flat mode and B for borders.',
+  'world-warp': [
+    'Each round shows a world map where every country is resized in proportion to a mystery statistic.',
+    'Pick which of the 4 statistics produced the warped map across 5 daily rounds.',
   ],
   worldle: [
     'Name the country or territory from its outline in 6 guesses.',

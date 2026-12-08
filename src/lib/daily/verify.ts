@@ -39,6 +39,7 @@ import { NOILLIRK_MAX_POINTS, NOILLIRK_ROUNDS, replayNoillirk } from '../noillir
 import { PERCEPTLE_EVENTS, replayPerceptle } from '../perceptle'
 import { replayPoople } from '../poople'
 import { STATLAS_MAX_SCORE, STATLAS_ROUNDS, replayStatlas } from '../statlas'
+import { WORLD_WARP_CHOICES, WORLD_WARP_ROUNDS, replayWorldWarp } from '../world-warp'
 import { kabloomForDay } from './kabloom'
 import { famousForDay } from './famous'
 import { fermiForDay } from './fermi'
@@ -51,6 +52,7 @@ import { noillirkForDay } from './noillirk'
 import { perceptleForDay } from './perceptle'
 import { poopleForDay } from './poople'
 import { statlasForDay } from './statlas'
+import { worldWarpForDay } from './world-warp'
 import { headcountForDay } from './headcount'
 import { chainleJudge } from './chainle'
 import { publisherOrbsForDay } from './publisher-orbs'
@@ -496,6 +498,27 @@ export const VERIFIERS: Record<GameId, Verifier> = {
       },
     }
   }),
+  // World Warp replays the 5 statistic picks against the day's archived edition and scores 0..5.
+  'world-warp': verifier(
+    z.array(z.number().int().min(0).max(WORLD_WARP_CHOICES - 1)).length(WORLD_WARP_ROUNDS),
+    async (day, picks) => {
+      const puzzle = await worldWarpForDay(day)
+      if (!puzzle) return 'No World Warp puzzle for that day'
+      const result = replayWorldWarp(puzzle.rounds, picks)
+      return typeof result === 'string'
+        ? result
+        : {
+            score: result.score,
+            stats: {
+              n: result.correctCount,
+              max: WORLD_WARP_ROUNDS,
+              solved: result.correctCount > 0,
+              sourceDate: day,
+              puzzleId: day,
+            },
+          }
+    },
+  ),
   // Poople replays the word ladder against the day's archived edition and stores its step count.
   poople: verifier(
     z

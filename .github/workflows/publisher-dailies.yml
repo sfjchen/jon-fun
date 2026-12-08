@@ -47,6 +47,8 @@ jobs:
           for key in worldle/$day travle/$day maptap/$day plain/$yday plain/$day daily-roll/$day perceptle/$day \
             poople/$day crowdict/$day fermi/$day statlas/$day headcount/$yday famous/$day \
             kabloom/$day originals-watch/$day; do
+            poople/$day crowdict/$day fermi/$day headcount/$yday famous/$day \
+            kabloom/$day originals-watch/$day world-warp/$day; do
             [[ -f .publisher-editions/$key.json || -f .publisher-editions/$key.attempted ]] || missing+=" $key"
           done
           echo "Missing:${missing:- none}"
@@ -114,6 +116,7 @@ jobs:
           capture daily-roll "daily-roll/$DAY" 3 node --import tsx scripts/import-daily-roll.mjs "$DAY"
           capture perceptle "perceptle/$DAY" 3 node --import tsx scripts/import-perceptle.mjs "$DAY"
           capture poople "poople/$DAY" 3 node --import tsx scripts/import-poople.mjs "$DAY"
+          capture world-warp "world-warp/$DAY" 3 node --import tsx scripts/import-world-warp.mjs "$DAY"
           capture fermi "fermi/$DAY" 3 node --import tsx scripts/import-fermi.mjs archive
           capture statlas "statlas/$DAY" 3 node --import tsx scripts/import-statlas.mjs "$DAY"
           capture headcount "headcount/$YDAY" 3 node --import tsx scripts/import-headcount.mjs archive
