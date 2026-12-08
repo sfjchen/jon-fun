@@ -55,6 +55,11 @@ export async function dailyPuzzle(
     const puzzle = await poopleForDay(day)
     return { day, sourceDate: puzzle.date, puzzle }
   }
+  if (game === 'pyralinks') {
+    const { pyralinksForDay } = await import('./pyralinks')
+    const puzzle = await pyralinksForDay(day)
+    return { day, sourceDate: puzzle.day, puzzle }
+  }
   if (game === 'worldle') {
     const { worldleForDay } = await import('./worldle')
     const puzzle = await worldleForDay(day)

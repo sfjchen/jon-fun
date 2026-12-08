@@ -36,6 +36,7 @@ const titles = [
   ['Daily Roll', '/games/daily-roll'],
   ['Perceptle', '/games/perceptle'],
   ['Statlas', '/games/statlas'],
+  ['Pyralinks', '/games/pyralinks'],
   ...COLLECTION_PLAYERS.map((game) => [game.title, '/games/' + game.id] as const),
   ['Statlas (Beta)', 'https://geographido.com/statlas'],
   ['World Warp', '/games/world-warp'],

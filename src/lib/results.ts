@@ -35,6 +35,7 @@ export type GameId =
   | 'poople'
   | 'statlas'
   | 'world-warp'
+  | 'pyralinks'
 export const GAMES: Record<
   GameId,
   { title: string; url: string; max: number; unit: string; rules: string; lowerIsBetter?: boolean }
@@ -111,6 +112,14 @@ export const GAMES: Record<
     max: 5,
     unit: 'of 5',
     rules: 'Guess which statistic resized the world map across 5 rounds.',
+  pyralinks: {
+    title: 'Pyralinks',
+    url: '/games/pyralinks',
+    max: 0,
+    unit: 'moves',
+    lowerIsBetter: true,
+    rules:
+      'Swap tiles across the 15-node pyramid until every parent-child link is valid. Fewer moves is better. Your first solved pyramid ranks.',
   },
   travle: {
     title: 'Travle',
@@ -268,6 +277,7 @@ export const BETA_IDS: GameId[] = [
   'poople',
   'statlas',
   'world-warp',
+  'pyralinks',
 ]
 /** Every game with a daily puzzle and a verified score, Daily first. Each shelf lists its own in this order. */
 export const GAME_IDS: GameId[] = [...DAILY_IDS, ...BETA_IDS]
@@ -337,6 +347,7 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'poople') return `${score} steps`
   if (game === 'maptap' || game === 'perceptle' || game === 'statlas') return `${score}/${GAMES[game].max}`
   if (game === 'world-warp') return `${score} / 5`
+  if (game === 'pyralinks') return `${score} moves`
   if (game === 'maptap' || game === 'perceptle') return `${score}/${GAMES[game].max}`
   return game === 'mini'
     ? score > 0

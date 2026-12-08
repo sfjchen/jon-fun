@@ -47,6 +47,7 @@ const PREFIX: Record<DailyGameId, string> = {
   perceptle: 'perceptle:v1',
   poople: 'poople:v1',
   'world-warp': 'world-warp:v1',
+  pyralinks: 'pyralinks:v1',
   headcount: 'headcount:v1',
   chainle: 'chainle:v1',
 }
@@ -122,6 +123,13 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
   'world-warp': (day) => {
     const key = runKey('world-warp', day, day)
     return { key, done: (v: unknown) => Array.isArray(v) && v.length === 5, fill: ({ moves }) => ({ [key]: moves }) }
+  pyralinks: (day) => {
+    const key = runKey('pyralinks', day, day)
+    return {
+      key,
+      done: (v: unknown) => Boolean(v && typeof v === 'object' && (v as { over?: boolean }).over),
+      fill: ({ moves }) => ({ [key]: { moves, over: true } }),
+    }
   },
   headcount: (day) => {
     const key = runKey('headcount', day, day)
