@@ -438,6 +438,9 @@ export function scopeOf(path: string): 'chrome' | 'game' | 'work' | 'off' {
 let loaded = false
 const subs = new Set<() => void>()
 
+/** Returns whether the tab is the one in use: visible, in a focused window (false on the server). */
+const active = () => typeof document !== 'undefined' && !document.hidden && document.hasFocus()
+
 /** Returns the current page's scope, or chrome on the server. */
 const here = () => (typeof location === 'undefined' ? 'chrome' : scopeOf(location.pathname))
 
@@ -455,11 +458,15 @@ export function installSound() {
   }
   const un = () => engine.unlock()
   for (const ev of ['pointerup', 'touchend', 'keydown']) window.addEventListener(ev, un, { passive: true })
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) engine.sleep()
-    else engine.unlock()
+  // Sound and music stop whenever the tab is hidden or its window loses focus, and pick back up on return.
+  const wake = () => {
+    if (active()) engine.unlock()
+    else engine.sleep()
     syncMusic()
-  })
+  }
+  document.addEventListener('visibilitychange', wake)
+  window.addEventListener('blur', wake)
+  window.addEventListener('focus', wake)
   window.addEventListener(
     'pointerdown',
     (e) => {
@@ -480,7 +487,7 @@ export function installSound() {
 /** Plays a sound cue unless the page's scope mutes it. Call only from user-action handlers, never in state updaters. */
 export function playSound(cue: Cue, o: PlayOpts = {}) {
   installSound()
-  if (typeof document !== 'undefined' && document.hidden) return
+  if (!active()) return
   const s = o.force ? 'game' : here()
   if (s === 'off') return
   engine.play(cue, s === 'work' ? { ...o, gain: (o.gain ?? 1) * 0.5 } : o)
@@ -489,7 +496,7 @@ export function playSound(cue: Cue, o: PlayOpts = {}) {
 /** Plays a custom kit recipe that ignores the route scope (publisher clones whose original has this sound). */
 export function playSynth(key: string, f: (k: Kit, t: number) => void, o: PlayOpts = {}) {
   installSound()
-  if (typeof document !== 'undefined' && document.hidden) return
+  if (!active()) return
   engine.synth(key, f, o)
 }
 
@@ -542,11 +549,8 @@ export function onSoundChange(f: () => void) {
 let songs: Song[] | null = null
 let musicPref = false
 
-/** Applies the music state: plays the current songs only while sound and music are on and the page is visible. */
-const syncMusic = () =>
-  engine.music(
-    musicPref && engine.isOn() && songs && typeof document !== 'undefined' && !document.hidden ? songs : null,
-  )
+/** Applies the music state: plays the current songs only while sound and music are on and the tab is active. */
+const syncMusic = () => engine.music(musicPref && engine.isOn() && songs && active() ? songs : null)
 
 /** Returns whether the music box is on (off by default). */
 export function musicOn() {

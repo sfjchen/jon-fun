@@ -49,7 +49,8 @@ function shortestDeltaDeg(deg: number): number {
 
 /** Plays a short sine click on a shared Web Audio context (the original's 1000 Hz at gain 0.5) (gameplay audio, so the sitewide mute leaves it on, like the original). */
 function playClick(ctx: AudioContext | null, whenSec: number, freq = 1000, gainVal = 0.5) {
-  if (!ctx) return
+  // Stays quiet while the tab is hidden or its window is not focused, like every other sound on the site.
+  if (!ctx || document.hidden || !document.hasFocus()) return
   try {
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
