@@ -174,7 +174,7 @@ export const GAMES: Record<
     max: 2500,
     unit: 'points',
     rules:
-      'Ten 30-second rounds. Rarer accepted answers score more (10, 25, 50, 75, or 100 base points), multiplied by 1x–4x round weights. Maximum 2500.',
+      'Ten 30-second rounds. More common accepted answers score more (10, 25, 50, 75, or 100 base points), multiplied by 1x–4x round weights. Maximum 2500.',
   },
   anthropeum: {
     title: 'Anthropeum',
