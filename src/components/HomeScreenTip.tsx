@@ -2,20 +2,21 @@
 
 /*
  * Shows iPhone Safari visitors on any page a small card with the 3 taps that add sfjc.dev to the Home Screen,
- * each with a marked screenshot. "Not now" brings it back after a few days, and 2 skips stop it, as does opening the
- * site from the Home Screen.
+ * each with a marked screenshot, from their 2nd visit on (a visit is a browser session). "Not now" brings it back
+ * after a few days, and 2 skips stop it, as does opening the site from the Home Screen.
  */
 
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
 const KEY = 'sfjc_home_screen'
+const VISIT = 'sfjc_home_screen_visit'
 const MAX_SKIPS = 2
 const SKIP_GAP_MS = 3 * 86_400_000
 /** Lets the page settle before the card slides in. */
 const SHOW_DELAY_MS = 1500
 
-type TipState = { done?: boolean; skips: number; next: number }
+type TipState = { done?: boolean; skips: number; next: number; visits?: number }
 
 const STEPS = [
   { label: 'Tap the menu', src: '/home-screen/step1.webp', w: 660, h: 124, cls: 'w-full' },
@@ -50,8 +51,23 @@ export function HomeScreenTip() {
       saveTip({ ...readTip(), done: true })
       return
     }
+    // Counts each browser session once, so a first-time visitor never sees the card.
     const s = readTip()
-    if (!/iPhone|iPod/.test(navigator.userAgent) || s.done || s.skips >= MAX_SKIPS || Date.now() < s.next) return
+    try {
+      if (!sessionStorage.getItem(VISIT)) {
+        sessionStorage.setItem(VISIT, '1')
+        s.visits = (s.visits ?? 0) + 1
+        saveTip(s)
+      }
+    } catch {}
+    if (
+      !/iPhone|iPod/.test(navigator.userAgent) ||
+      (s.visits ?? 0) < 2 ||
+      s.done ||
+      s.skips >= MAX_SKIPS ||
+      Date.now() < s.next
+    )
+      return
     const t = window.setTimeout(() => setOpen(true), SHOW_DELAY_MS)
     return () => window.clearTimeout(t)
   }, [])
