@@ -121,7 +121,10 @@ export default function DayPicker({
           title="Pick a day"
           className={
             'bg-transparent px-1 sm:px-2 max-sm:[&::-webkit-calendar-picker-indicator]:hidden ' +
-            (fill ? 'min-w-0 flex-1 text-center text-sm' : 'w-[5.25rem] text-xs sm:w-[8.25rem] sm:text-sm')
+            (fill
+              ? 'min-w-0 flex-1 text-center text-sm [&::-webkit-date-and-time-value]:text-center ' +
+                '[&::-webkit-datetime-edit]:mx-auto [&::-webkit-datetime-edit]:flex-none'
+              : 'w-[5.25rem] text-xs sm:w-[8.25rem] sm:text-sm')
           }
           // The calendar icon is hidden on a phone to save width, so a tap on the date opens the picker.
           onClick={(e) => {
