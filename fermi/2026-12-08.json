@@ -1,0 +1,32 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 135,
+  "sourceDate": "2026-12-08",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q732",
+        "prompt": "How many women around the world are pregnant right now?",
+        "unit": "women",
+        "answer": 110000000,
+        "source": "UN World Population Prospects 2024"
+      },
+      {
+        "id": "q733",
+        "prompt": "What is the combined worldwide box office gross of all of the Fast & Furious films?",
+        "unit": "dollars",
+        "answer": 7320000000,
+        "source": "Box Office Mojo worldwide grosses"
+      },
+      {
+        "id": "q730",
+        "prompt": "How many of the 193 UN member countries are smaller in land area than the United Kingdom?",
+        "unit": "countries",
+        "answer": 115,
+        "source": "World Bank land area data"
+      }
+    ]
+  }
+}

@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 55,
+  "sourceDate": "2026-12-08",
+  "sourceUrl": "https://crowdict.com/archive/55",
+  "payload": {
+    "prompts": [
+      {
+        "id": "dreamworks-animated-feature",
+        "text": "Name an animated feature film produced by DreamWorks Animation",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Shrek",
+            "band": 4
+          },
+          {
+            "aid": 4,
+            "canonical": "How to Train Your Dragon",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Kung Fu Panda",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Madagascar",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Puss in Boots",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Shrek 2",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Bee Movie",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "The Boss Baby",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "The Croods",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Trolls",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.68
+          ],
+          [
+            4,
+            0.076
+          ],
+          [
+            2,
+            0.067
+          ],
+          [
+            3,
+            0.03
+          ],
+          [
+            6,
+            0.027
+          ]
+        ],
+        "others": 0.12
+      },
+      {
+        "id": "swimming-stroke-or-event",
+        "text": "Name a swimming stroke",
+        "category": "sport",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Freestyle",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Breaststroke",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Butterfly",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Backstroke",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Doggy paddle",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Sidestroke",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Elementary backstroke",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Treading water",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Underwater dolphin kick",
+            "band": 1
+          },
+          {
+            "aid": 17,
+            "canonical": "Floating",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.354
+          ],
+          [
+            1,
+            0.271
+          ],
+          [
+            3,
+            0.182
+          ],
+          [
+            2,
+            0.158
+          ],
+          [
+            5,
+            0.025
+          ]
+        ],
+        "others": 0.01
+      },
+      {
+        "id": "nut-kind",
+        "text": "Name a kind of nut",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Peanut",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Walnut",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Almond",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Hazelnut",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Cashew",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Pecan",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Pistachio",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Macadamia",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Chestnut",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Coconut",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.645
+          ],
+          [
+            3,
+            0.132
+          ],
+          [
+            0,
+            0.109
+          ],
+          [
+            6,
+            0.024
+          ],
+          [
+            2,
+            0.022
+          ]
+        ],
+        "others": 0.068
+      },
+      {
+        "id": "folk-singer",
+        "text": "Name a folk singer or folk band",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Bob Dylan",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Simon & Garfunkel",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Joan Baez",
+            "band": 3
+          },
+          {
+            "aid": 8,
+            "canonical": "John Denver",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Peter, Paul and Mary",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Mumford & Sons",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Joni Mitchell",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Woody Guthrie",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Pete Seeger",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Tracy Chapman",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.15
+          ],
+          [
+            1,
+            0.08
+          ],
+          [
+            2,
+            0.07
+          ],
+          [
+            8,
+            0.05
+          ],
+          [
+            5,
+            0.05
+          ]
+        ],
+        "others": 0.6
+      },
+      {
+        "id": "city-in-india",
+        "text": "Name a city in India",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Delhi",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Mumbai",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Kolkata",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Agra",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Jaipur",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Bengaluru",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Chennai",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Hyderabad",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Varanasi",
+            "band": 1
+          },
+          {
+            "aid": 21,
+            "canonical": "Kanpur",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.561
+          ],
+          [
+            0,
+            0.359
+          ],
+          [
+            3,
+            0.016
+          ],
+          [
+            6,
+            0.013
+          ],
+          [
+            7,
+            0.006
+          ]
+        ],
+        "others": 0.045
+      },
+      {
+        "id": "butterfly-moth",
+        "text": "Name a kind of butterfly or moth, such as a monarch",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Monarch",
+            "band": 4
+          },
+          {
+            "aid": 5,
+            "canonical": "Luna Moth",
+            "band": 3
+          },
+          {
+            "aid": 75,
+            "canonical": "Queen",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Swallowtail",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Red Admiral",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Painted Lady",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Cabbage White",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Silk Moth",
+            "band": 1
+          },
+          {
+            "aid": 16,
+            "canonical": "Hawk Moth",
+            "band": 1
+          },
+          {
+            "aid": 154,
+            "canonical": "Brush-footed Butterfly",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.831
+          ],
+          [
+            5,
+            0.017
+          ],
+          [
+            75,
+            0.014
+          ],
+          [
+            1,
+            0.01
+          ],
+          [
+            4,
+            0.01
+          ]
+        ],
+        "others": 0.118
+      },
+      {
+        "id": "seventies-band",
+        "text": "Name a band that was popular in the 1970s",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 3,
+            "canonical": "The Beatles",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Queen",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "ABBA",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Led Zeppelin",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Fleetwood Mac",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Pink Floyd",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Bee Gees",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "The Rolling Stones",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "AC/DC",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "KISS",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            3,
+            0.448
+          ],
+          [
+            0,
+            0.153
+          ],
+          [
+            1,
+            0.045
+          ],
+          [
+            2,
+            0.044
+          ],
+          [
+            6,
+            0.038
+          ]
+        ],
+        "others": 0.272
+      },
+      {
+        "id": "tea-kind",
+        "text": "Name a tea or herbal infusion you can drink",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Green tea",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Black tea",
+            "band": 3
+          },
+          {
+            "aid": 10,
+            "canonical": "Matcha",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Chamomile tea",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "Chai",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Earl Grey",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "English breakfast tea",
+            "band": 1
+          },
+          {
+            "aid": 18,
+            "canonical": "Iced tea",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "Mint tea",
+            "band": 1
+          },
+          {
+            "aid": 124,
+            "canonical": "Sweet tea",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.419
+          ],
+          [
+            0,
+            0.081
+          ],
+          [
+            10,
+            0.076
+          ],
+          [
+            4,
+            0.071
+          ],
+          [
+            9,
+            0.052
+          ]
+        ],
+        "others": 0.301
+      },
+      {
+        "id": "christmas-symbol",
+        "text": "Name a thing associated with Christmas",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Santa Claus",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Presents",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Christmas tree",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Snow",
+            "band": 2
+          },
+          {
+            "aid": 29,
+            "canonical": "Baby Jesus",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Reindeer",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Stocking",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Christmas lights",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Candy cane",
+            "band": 1
+          },
+          {
+            "aid": 73,
+            "canonical": "Family gathering",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.468
+          ],
+          [
+            2,
+            0.21
+          ],
+          [
+            0,
+            0.176
+          ],
+          [
+            5,
+            0.025
+          ],
+          [
+            29,
+            0.022
+          ]
+        ],
+        "others": 0.099
+      },
+      {
+        "id": "sports-equipment",
+        "text": "Name a piece of sports equipment",
+        "category": "sport",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Ball",
+            "band": 4
+          },
+          {
+            "aid": 6,
+            "canonical": "Helmet",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Football",
+            "band": 3
+          },
+          {
+            "aid": 9,
+            "canonical": "Bat",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Basketball",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Soccer ball",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Baseball bat",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Racket",
+            "band": 1
+          },
+          {
+            "aid": 17,
+            "canonical": "Gloves",
+            "band": 1
+          },
+          {
+            "aid": 144,
+            "canonical": "Cleats",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.494
+          ],
+          [
+            6,
+            0.106
+          ],
+          [
+            2,
+            0.069
+          ],
+          [
+            9,
+            0.06
+          ],
+          [
+            1,
+            0.036
+          ]
+        ],
+        "others": 0.235
+      }
+    ],
+    "boardVersion": "a98a19bda77d"
+  }
+}

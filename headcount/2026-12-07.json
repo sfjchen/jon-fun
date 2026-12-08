@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 48,
+  "sourceDate": "2026-12-07",
+  "sourceUrl": "https://headcountgame.com/archive/48",
+  "payload": {
+    "date": "2026-12-07",
+    "party": {
+      "date": "2026-12-07",
+      "number": 48,
+      "questions": [
+        {
+          "type": "split",
+          "text": "You send a text complaining about someone to that same person by mistake. Do you own up or say it was a joke?",
+          "options": [
+            "Say it was a joke",
+            "Own up"
+          ],
+          "crowd": [
+            64,
+            36
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which wait is the worst?",
+          "options": [
+            "Sit in traffic",
+            "Be on hold",
+            "Wait at the doctor",
+            "Wait in line"
+          ],
+          "crowd": [
+            42,
+            27,
+            16,
+            15
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many countries have you visited, counting your own?",
+          "unit": "countries",
+          "median": 5
+        },
+        {
+          "type": "underdog",
+          "text": "Bad haircut. You...",
+          "options": [
+            "Wear a hat",
+            "Go back",
+            "Fix it yourself",
+            "Laugh it off"
+          ],
+          "crowd": [
+            29,
+            29,
+            25,
+            17
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Leftovers in your fridge get eaten...",
+          "options": [
+            "Within a week",
+            "Next day",
+            "Thrown out eventually"
+          ],
+          "crowd": [
+            50,
+            30,
+            20
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 52,
+  "sourceDate": "2026-12-08",
+  "sourceUrl": "https://playplain.app/archive/52",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "What's the highest score you can get in darts with three darts?",
+        "reveal": "Round 1 · Sport by Numbers\nWhat's the highest score you can get in darts with three darts?\nThe answer\n180 points\nThree treble 20s. The highest finish is 170, because the last dart has to land in a double or the bullseye."
+      },
+      {
+        "prompt": "How many colours does a rainbow have?",
+        "reveal": "Round 2 · Planet & Space\nHow many colours does a rainbow have?\nThe answer\n7 colours\nIsaac Newton first named five, then added orange and indigo to match the seven notes of a musical scale."
+      },
+      {
+        "prompt": "How many people live in Berlin (city proper area)?",
+        "reveal": "Round 3 · Everyday Numbers\nHow many people live in Berlin (city proper area)?\nThe answer\n3.92M people\nThat's the register count on 30 June 2026. Counted from the 2022 census instead, it's about 3.7 million."
+      },
+      {
+        "prompt": "How much did the heaviest baby ever born weigh?",
+        "reveal": "Round 4 · Body & People · Golden Round\nHow much did the heaviest baby ever born weigh?\nThe answer\n10 kg\nHe was born in Ohio in 1879. His parents, Anna and Martin Bates, still hold the record for the tallest married couple."
+      },
+      {
+        "prompt": "How many Uber trips are there each day worldwide (rides + deliveries)?",
+        "reveal": "Round 5 · Everyday Numbers\nHow many Uber trips are there each day worldwide (rides + deliveries)?\nThe answer\n44.1M trips\nFrom July to September 2026, Uber counted 4.06 billion trips, 16% more than a year before."
+      },
+      {
+        "prompt": "How many planes take off from JFK every day (New York City airport)?",
+        "reveal": "Round 6 · Everyday Numbers\nHow many planes take off from JFK every day (New York City airport)?\nThe answer\n636 flights\nIn 2025 JFK had 464,281 takeoffs and landings, about one every 68 seconds."
+      },
+      {
+        "prompt": "Which car brand sells the most cars?",
+        "reveal": "Round 7 · Car Brand Sales · Finale\nWhich car brand sells the most cars?\nTarget 9654576\nBest answer\nToyota\nDialed\n9654576",
+        "answerTable": {
+          "puzzleId": "2026-12-08",
+          "roundIndex": 6,
+          "categoryId": "car-brand-top",
+          "answers": [
+            {
+              "id": "toyota",
+              "name": "Toyota",
+              "value": 9654576,
+              "tier": "dialed",
+              "points": 100
+            },
+            {
+              "id": "volkswagen",
+              "name": "Volkswagen",
+              "value": 4730574,
+              "tier": "miss",
+              "points": 24,
+              "aka": [
+                "VW",
+                "Volkswagen Passenger Cars"
+              ]
+            },
+            {
+              "id": "byd",
+              "name": "BYD",
+              "value": 4602436,
+              "tier": "miss",
+              "points": 23,
+              "aka": [
+                "Build Your Dreams"
+              ]
+            },
+            {
+              "id": "ford",
+              "name": "Ford",
+              "value": 4395000,
+              "tier": "miss",
+              "points": 21
+            },
+            {
+              "id": "hyundai",
+              "name": "Hyundai",
+              "value": 3887123,
+              "tier": "miss",
+              "points": 16
+            },
+            {
+              "id": "suzuki",
+              "name": "Suzuki",
+              "value": 3295013,
+              "tier": "miss",
+              "points": 12
+            },
+            {
+              "id": "nissan",
+              "name": "Nissan",
+              "value": 3202137,
+              "tier": "miss",
+              "points": 11
+            },
+            {
+              "id": "kia",
+              "name": "Kia",
+              "value": 3135873,
+              "tier": "miss",
+              "points": 11
+            },
+            {
+              "id": "maruti-suzuki",
+              "name": "Maruti Suzuki",
+              "value": 2351139,
+              "tier": "miss",
+              "points": 6
+            },
+            {
+              "id": "bmw",
+              "name": "BMW",
+              "value": 2169761,
+              "tier": "miss",
+              "points": 5
+            },
+            {
+              "id": "mercedes-benz",
+              "name": "Mercedes-Benz",
+              "value": 1800800,
+              "tier": "miss",
+              "points": 3
+            },
+            {
+              "id": "chery",
+              "name": "Chery",
+              "value": 1700940,
+              "tier": "miss",
+              "points": 3
+            },
+            {
+              "id": "tesla",
+              "name": "Tesla",
+              "value": 1636129,
+              "tier": "miss",
+              "points": 3
+            },
+            {
+              "id": "renault",
+              "name": "Renault",
+              "value": 1628030,
+              "tier": "miss",
+              "points": 3
+            },
+            {
+              "id": "audi",
+              "name": "Audi",
+              "value": 1623551,
+              "tier": "miss",
+              "points": 3
+            },
+            {
+              "id": "mazda",
+              "name": "Mazda",
+              "value": 1256215,
+              "tier": "miss",
+              "points": 2
+            },
+            {
+              "id": "skoda",
+              "name": "Škoda",
+              "value": 1043938,
+              "tier": "miss",
+              "points": 1
+            },
+            {
+              "id": "subaru",
+              "name": "Subaru",
+              "value": 923873,
+              "tier": "miss",
+              "points": 1
+            },
+            {
+              "id": "lexus",
+              "name": "Lexus",
+              "value": 882231,
+              "tier": "miss",
+              "points": 1
+            },
+            {
+              "id": "haval",
+              "name": "Haval",
+              "value": 758554,
+              "tier": "miss",
+              "points": 1
+            },
+            {
+              "id": "volvo",
+              "name": "Volvo",
+              "value": 710042,
+              "tier": "miss",
+              "points": 1,
+              "aka": [
+                "Volvo Cars"
+              ]
+            },
+            {
+              "id": "dacia",
+              "name": "Dacia",
+              "value": 697408,
+              "tier": "miss",
+              "points": 1
+            },
+            {
+              "id": "daihatsu",
+              "name": "Daihatsu",
+              "value": 675285,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "leapmotor",
+              "name": "Leapmotor",
+              "value": 596555,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "tata",
+              "name": "Tata",
+              "value": 578771,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Tata Motors"
+              ]
+            },
+            {
+              "id": "xpeng",
+              "name": "Xpeng",
+              "value": 429445,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Xiaopeng"
+              ]
+            },
+            {
+              "id": "xiaomi",
+              "name": "Xiaomi",
+              "value": 410000,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Xiaomi EV",
+                "Xiaomi Auto"
+              ]
+            },
+            {
+              "id": "li-auto",
+              "name": "Li Auto",
+              "value": 406343,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Lixiang"
+              ]
+            },
+            {
+              "id": "cupra",
+              "name": "Cupra",
+              "value": 328800,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "nio",
+              "name": "NIO",
+              "value": 326028,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "mini",
+              "name": "Mini",
+              "value": 288290,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "porsche",
+              "name": "Porsche",
+              "value": 279449,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "seat",
+              "name": "SEAT",
+              "value": 257400,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "genesis",
+              "name": "Genesis",
+              "value": 221482,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "proton",
+              "name": "Proton",
+              "value": 157976,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "polestar",
+              "name": "Polestar",
+              "value": 60119,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "rivian",
+              "name": "Rivian",
+              "value": 42247,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "lucid",
+              "name": "Lucid",
+              "value": 15841,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "ferrari",
+              "name": "Ferrari",
+              "value": 13640,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "alpine",
+              "name": "Alpine",
+              "value": 10970,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "lamborghini",
+              "name": "Lamborghini",
+              "value": 10747,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "bentley",
+              "name": "Bentley",
+              "value": 10131,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "lotus",
+              "name": "Lotus",
+              "value": 6520,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Lotus Cars"
+              ]
+            },
+            {
+              "id": "rolls-royce",
+              "name": "Rolls-Royce",
+              "value": 5664,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "aston-martin",
+              "name": "Aston Martin",
+              "value": 5448,
+              "tier": "miss",
+              "points": 0
+            }
+          ],
+          "counts": {
+            "dialed": 1,
+            "close": 0,
+            "warm": 0,
+            "cold": 0,
+            "miss": 44
+          }
+        }
+      }
+    ]
+  }
+}

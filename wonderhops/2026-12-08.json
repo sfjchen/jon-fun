@@ -1,0 +1,16 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "wonderhops",
+  "editionId": 707,
+  "sourceDate": "2026-12-08",
+  "sourceUrl": "https://wonderhop.io/en/oldest-or-newest-game",
+  "payload": {
+    "seed": "2026-12-08",
+    "modes": [
+      "sky",
+      "abyss",
+      "past",
+      "future"
+    ]
+  }
+}

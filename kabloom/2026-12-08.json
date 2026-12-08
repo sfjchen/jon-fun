@@ -1,0 +1,2483 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 44,
+  "sourceDate": "2026-12-08",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "General knowledge",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "What fruit is often sold as juice?",
+        "accepted": [
+          "=orange",
+          "=apple",
+          "product:Q10978",
+          "product:Q21546387",
+          "product:Q10817602",
+          "product:xk-mango",
+          "product:Q20638126",
+          "product:xk-lemon",
+          "product:Q13195",
+          "product:Q21552830",
+          "product:xk-pomegranate",
+          "product:Q13202263",
+          "product:Q13099586",
+          "product:Q38645",
+          "product:Q14458220",
+          "product:Q3181909",
+          "product:Q2224510",
+          "product:xk-cherry",
+          "product:xk-tangerine",
+          "product:Q190024",
+          "product:Q3733836",
+          "product:Q105428070",
+          "product:xk-acai",
+          "product:xk-blueberry",
+          "product:Q3342808",
+          "animal:xa-kiwi",
+          "product:Q2941309",
+          "product:Q12372598",
+          "product:Q12330939",
+          "product:Q234238",
+          "product:Q303669",
+          "product:Q104187337",
+          "product:Q2391283",
+          "product:Q25506558",
+          "product:Q103772657",
+          "product:Q849387",
+          "product:Q17638951",
+          "new:saskatoon-berry",
+          "product:Q102322232",
+          "product:Q103992250",
+          "product:Q104030000",
+          "product:Q104821115",
+          "product:Q1093742",
+          "product:Q12339956",
+          "product:Q13179",
+          "product:Q13191",
+          "product:Q13194",
+          "product:Q13222088",
+          "product:Q14714085",
+          "product:Q181486",
+          "product:Q181560",
+          "product:Q192147",
+          "product:Q2146147",
+          "product:Q232755",
+          "product:Q2617260",
+          "product:Q28788218",
+          "product:Q3241046",
+          "product:Q3916883",
+          "product:Q60708120",
+          "product:Q89",
+          "product:xk-melon"
+        ],
+        "publisherQuestion": {
+          "text": "What fruit is often sold as juice?",
+          "short": "Juice fruit",
+          "seconds": 25,
+          "accept": [
+            "product:xk-orange",
+            "product:xk-apple",
+            "product:Q10978",
+            "product:Q21546387",
+            "product:Q10817602",
+            "product:xk-mango",
+            "product:Q20638126",
+            "product:xk-lemon",
+            "product:Q13195",
+            "product:Q21552830",
+            "product:xk-pomegranate",
+            "product:Q13202263",
+            "product:Q13099586",
+            "product:Q38645",
+            "product:Q14458220",
+            "product:Q3181909",
+            "product:Q2224510",
+            "product:xk-cherry",
+            "product:xk-tangerine",
+            "product:Q190024",
+            "product:Q3733836",
+            "product:Q105428070",
+            "product:xk-acai",
+            "product:xk-blueberry",
+            "product:Q3342808",
+            "animal:xa-kiwi",
+            "product:Q2941309",
+            "product:Q12372598",
+            "product:Q12330939",
+            "product:Q234238",
+            "product:Q303669",
+            "product:Q104187337",
+            "product:Q2391283",
+            "product:Q25506558",
+            "product:Q103772657",
+            "product:Q849387",
+            "product:Q17638951"
+          ],
+          "obvious": [
+            "product:xk-orange"
+          ],
+          "top": [
+            "Orange",
+            "Apple",
+            "Grape",
+            "Cranberry",
+            "Pineapple",
+            "Mango",
+            "Tomato",
+            "Lemon"
+          ],
+          "obviousName": "Orange",
+          "says": {
+            "product:Q81": "A vegetable, not a fruit.",
+            "product:Q171819": "That's the phone."
+          }
+        }
+      },
+      {
+        "prompt": "Which fruit is also a color?",
+        "accepted": [
+          "=orange",
+          "product:Q13202263",
+          "product:Q13195",
+          "product:Q12372598",
+          "product:xk-cherry",
+          "product:xk-lemon",
+          "product:Q13179",
+          "product:Q3733836",
+          "product:xk-mango",
+          "product:xk-tangerine",
+          "product:xk-avocado",
+          "product:Q1621080",
+          "product:xk-blueberry",
+          "product:Q21546387",
+          "product:xk-melon",
+          "product:Q10978",
+          "product:Q14458220",
+          "product:Q38645",
+          "product:Q20638126",
+          "product:Q104245646",
+          "product:Q12533094",
+          "product:Q165308",
+          "product:Q29526",
+          "product:Q3916883",
+          "product:Q61858403",
+          "product:xk-fig",
+          "product:Q303669",
+          "product:Q104832496",
+          "product:Q105428070",
+          "product:Q1093742",
+          "product:Q111909135",
+          "product:Q12330939",
+          "product:Q13099586",
+          "product:Q13191",
+          "product:Q13222088",
+          "product:Q14714085",
+          "product:Q16136843",
+          "product:Q169",
+          "product:Q196",
+          "product:Q2391283",
+          "product:Q25505060",
+          "product:Q2941309",
+          "product:Q3181909",
+          "product:Q353817",
+          "product:Q841156",
+          "product:xk-pomegranate"
+        ],
+        "publisherQuestion": {
+          "text": "Which fruit is also a color?",
+          "short": "Fruit and color",
+          "seconds": 25,
+          "accept": [
+            "product:xk-orange",
+            "product:Q13202263",
+            "product:Q13195",
+            "product:Q12372598",
+            "product:xk-cherry",
+            "product:xk-lemon",
+            "product:Q13179",
+            "product:Q3733836",
+            "product:xk-mango",
+            "product:xk-tangerine",
+            "product:xk-avocado",
+            "product:Q1621080",
+            "product:xk-blueberry",
+            "product:Q21546387",
+            "product:xk-melon",
+            "product:Q10978",
+            "product:Q14458220",
+            "product:Q38645",
+            "product:Q20638126",
+            "product:Q104245646",
+            "product:Q12533094",
+            "product:Q165308",
+            "product:Q29526",
+            "product:Q3916883",
+            "product:Q61858403",
+            "product:xk-fig",
+            "product:Q303669"
+          ],
+          "obvious": [
+            "product:xk-orange"
+          ],
+          "top": [
+            "Orange",
+            "Peach",
+            "Lime",
+            "Plum",
+            "Cherry",
+            "Lemon",
+            "Raspberry",
+            "Apricot"
+          ],
+          "obviousName": "Orange",
+          "says": {
+            "product:xk-apple": "Apple green is a shade, but apple alone isn't a color.",
+            "product:Q503": "Bananas are yellow, but banana isn't a color.",
+            "product:Q171819": "That's the phone."
+          }
+        }
+      },
+      {
+        "prompt": "Pick a phone company named after a fruit.",
+        "accepted": [
+          "=apple",
+          "=blackberry",
+          "=orange",
+          "company:xk-cherry-mobile",
+          "product:xk-fig",
+          "product:xk-melon",
+          "product:xk-tangerine"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a phone company named after a fruit.",
+          "short": "Fruit phone company",
+          "seconds": 25,
+          "accept": [
+            "product:xk-apple",
+            "product:Q171819",
+            "product:xk-orange",
+            "company:xk-cherry-mobile"
+          ],
+          "obvious": [
+            "product:xk-apple"
+          ],
+          "top": [
+            "Apple",
+            "BlackBerry",
+            "Orange",
+            "Cherry Mobile"
+          ],
+          "obviousName": "Apple",
+          "says": {
+            "company:Q20718": "Samsung isn't named after a fruit.",
+            "product:Q2766": "The iPhone is a phone. Name the company."
+          }
+        }
+      },
+      {
+        "prompt": "Think of something from the story of Snow White.",
+        "accepted": [
+          "=apple",
+          "product:xk-mirror",
+          "character:xs-seven-dwarfs",
+          "character:xs-evil-queen",
+          "character:xs-huntsman",
+          "character:xs-prince-snow-white",
+          "product:xk-glass-coffin",
+          "product:xk-dwarfs-cottage",
+          "band:Q15862",
+          "person:prince",
+          "product:xk-comb",
+          "product:xk-laces",
+          "product:xk-pickaxe",
+          "band:Q124179",
+          "music:xs-heigh-ho",
+          "product:xk-heart",
+          "product:xk-castle",
+          "product:xk-diamonds",
+          "product:xk-wishing-well",
+          "product:xk-poison",
+          "product:xk-bed",
+          "product:xk-sewing-needle",
+          "animal:xa-deer",
+          "animal:xa-rabbit",
+          "animal:xa-bird",
+          "product:xk-gem",
+          "product:xk-mine",
+          "animal:xa-bluebird",
+          "animal:xa-horse",
+          "animal:xa-pig",
+          "animal:xa-squirrel",
+          "element:xe-gold",
+          "music:xs-whistle-while-you-work",
+          "product:Q7802",
+          "product:Q89",
+          "product:xk-mug",
+          "product:xk-pie"
+        ],
+        "publisherQuestion": {
+          "text": "Think of something from the story of Snow White.",
+          "short": "Snow White",
+          "seconds": 25,
+          "accept": [
+            "product:xk-apple",
+            "product:xk-mirror",
+            "character:xs-seven-dwarfs",
+            "character:xs-evil-queen",
+            "character:xs-huntsman",
+            "character:xs-prince-snow-white",
+            "product:xk-glass-coffin",
+            "product:xk-dwarfs-cottage",
+            "band:Q15862",
+            "person:prince",
+            "product:xk-comb",
+            "product:xk-laces",
+            "product:xk-pickaxe",
+            "band:Q124179",
+            "music:xs-heigh-ho",
+            "product:xk-heart",
+            "product:xk-castle",
+            "product:xk-diamonds",
+            "product:xk-wishing-well",
+            "product:xk-poison",
+            "product:xk-bed",
+            "product:xk-sewing-needle",
+            "animal:xa-deer",
+            "animal:xa-rabbit",
+            "animal:xa-bird",
+            "product:xk-gem",
+            "product:xk-mine"
+          ],
+          "obvious": [
+            "product:xk-apple",
+            "product:xk-mirror",
+            "character:xs-seven-dwarfs"
+          ],
+          "top": [
+            "Apple",
+            "Mirror",
+            "Seven Dwarfs",
+            "Evil Queen",
+            "Huntsman",
+            "Prince Florian",
+            "Glass coffin",
+            "Cottage"
+          ],
+          "obviousName": "Apple"
+        }
+      },
+      {
+        "prompt": "Name something you look into every morning.",
+        "accepted": [
+          "product:xk-mirror",
+          "=phone",
+          "product:xk-fridge",
+          "product:xk-window",
+          "product:xk-closet",
+          "product:Q8486",
+          "product:xk-mug",
+          "product:xk-laptop",
+          "product:xk-tv",
+          "product:xk-screen",
+          "animal:xa-monitor-lizard",
+          "product:xk-eyes",
+          "product:xk-sink",
+          "product:xk-toilet",
+          "product:xk-mailbox",
+          "product:xk-oven",
+          "product:xk-bag",
+          "product:xk-pantry",
+          "product:xk-telescope",
+          "product:xk-camera",
+          "product:xk-reflection",
+          "product:xk-drawer",
+          "product:xk-diary",
+          "product:xk-schedule",
+          "product:xk-planner",
+          "new:apple-news",
+          "new:cabinet",
+          "new:calendar",
+          "new:medicine-cabinet",
+          "new:newspaper"
+        ],
+        "publisherQuestion": {
+          "text": "Name something you look into every morning.",
+          "short": "Looked into every morning",
+          "seconds": 25,
+          "accept": [
+            "product:xk-mirror",
+            "product:xk-phone",
+            "product:xk-fridge",
+            "product:xk-window",
+            "product:xk-closet",
+            "product:Q8486",
+            "product:xk-mug",
+            "product:xk-laptop",
+            "product:xk-tv",
+            "product:xk-screen",
+            "animal:xa-monitor-lizard",
+            "product:xk-eyes",
+            "product:xk-sink",
+            "product:xk-toilet",
+            "product:xk-mailbox",
+            "product:xk-oven",
+            "product:xk-bag",
+            "product:xk-pantry",
+            "product:xk-telescope",
+            "product:xk-camera",
+            "product:xk-reflection",
+            "product:xk-drawer",
+            "product:xk-diary",
+            "product:xk-schedule",
+            "product:xk-planner"
+          ],
+          "obvious": [
+            "product:xk-mirror",
+            "product:xk-phone"
+          ],
+          "top": [
+            "Mirror",
+            "Phone",
+            "Fridge",
+            "Window",
+            "Closet",
+            "Coffee",
+            "Mug",
+            "Laptop"
+          ],
+          "obviousName": "Mirror"
+        }
+      },
+      {
+        "prompt": "What do you use to click on a computer?",
+        "accepted": [
+          "animal:xa-mouse",
+          "product:xk-trackpad",
+          "product:xk-screen",
+          "product:xk-finger",
+          "product:xk-stylus",
+          "product:xk-cursor",
+          "product:xk-trackball",
+          "tv:arrow"
+        ],
+        "publisherQuestion": {
+          "text": "What do you use to click on a computer?",
+          "short": "Used to click",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-mouse",
+            "product:xk-trackpad",
+            "product:xk-screen",
+            "product:xk-finger",
+            "product:xk-stylus",
+            "product:xk-cursor",
+            "product:xk-trackball",
+            "tv:Q552314"
+          ],
+          "obvious": [
+            "animal:xa-mouse"
+          ],
+          "top": [
+            "Mouse",
+            "Trackpad",
+            "Screen",
+            "Finger",
+            "Stylus",
+            "Cursor",
+            "Trackball",
+            "Arrow"
+          ],
+          "obviousName": "Mouse",
+          "says": {
+            "product:xk-icon": "You click on it, not with it.",
+            "product:xk-button": "You click on it, not with it.",
+            "product:xk-hyperlink": "You click on it, not with it.",
+            "character:Q568553": "You click on it, not with it.",
+            "product:xk-folder": "You click on it, not with it."
+          }
+        }
+      },
+      {
+        "prompt": "Which animal is also part of a computer?",
+        "accepted": [
+          "animal:xa-mouse",
+          "animal:xa-ram",
+          "animal:xa-monitor-lizard"
+        ],
+        "publisherQuestion": {
+          "text": "Which animal is also part of a computer?",
+          "short": "Animal and computer part",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-mouse",
+            "animal:xa-ram",
+            "animal:xa-monitor-lizard"
+          ],
+          "obvious": [
+            "animal:xa-mouse"
+          ],
+          "top": [
+            "Mouse",
+            "Ram",
+            "Monitor"
+          ],
+          "obviousName": "Mouse",
+          "says": {
+            "animal:xa-python": "A coding language, not a computer part.",
+            "animal:xa-worm": "A kind of virus, not a part of a computer.",
+            "animal:xa-insect": "A bug is a mistake in code, not a part of a computer.",
+            "animal:xa-rat": "Close, but no."
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "=orange",
+        "label": "Orange",
+        "aliases": [
+          "oranges",
+          "the orange",
+          "oj",
+          "orang",
+          "orage",
+          "ornage",
+          "orangr",
+          "orange juice",
+          "oranges juice",
+          "Orange Group",
+          "Orange SA",
+          "Orange S.A.",
+          "Orange Télécom",
+          "Groupe Orange"
+        ]
+      },
+      {
+        "id": "=apple",
+        "label": "Apple",
+        "aliases": [
+          "apples",
+          "red apple",
+          "green apple",
+          "poison apple",
+          "poisoned apple",
+          "poisonous apple",
+          "the apple",
+          "the poisoned apple",
+          "aple",
+          "applee",
+          "apples juice",
+          "apple juice",
+          "Apple Inc.",
+          "Apple (company)"
+        ]
+      },
+      {
+        "id": "product:Q10978",
+        "label": "Grape",
+        "aliases": [
+          "uva",
+          "druif",
+          "raisin",
+          "Weintraube",
+          "white grape",
+          "red grape",
+          "green grape",
+          "purple grape",
+          "white grapes",
+          "red grapes",
+          "green grapes",
+          "purple grapes"
+        ]
+      },
+      {
+        "id": "product:Q21546387",
+        "label": "Cranberry",
+        "aliases": [
+          "arándano rojo",
+          "ossicocco",
+          "canneberge"
+        ]
+      },
+      {
+        "id": "product:Q10817602",
+        "label": "Pineapple",
+        "aliases": [
+          "ananas",
+          "ananá",
+          "pinapple",
+          "piña"
+        ]
+      },
+      {
+        "id": "product:xk-mango",
+        "label": "Mango",
+        "aliases": [
+          "mangoes",
+          "mangos"
+        ]
+      },
+      {
+        "id": "product:Q20638126",
+        "label": "Tomato",
+        "aliases": [
+          "tomate",
+          "tomaat"
+        ]
+      },
+      {
+        "id": "product:xk-lemon",
+        "label": "Lemon",
+        "aliases": [
+          "lemons"
+        ]
+      },
+      {
+        "id": "product:Q13195",
+        "label": "Lime",
+        "aliases": [
+          "limetta",
+          "limoen",
+          "citron vert",
+          "Limette",
+          "lima",
+          "limes"
+        ]
+      },
+      {
+        "id": "product:Q21552830",
+        "label": "Grapefruit",
+        "aliases": [
+          "toronja",
+          "pompelmo",
+          "pamplemousse",
+          "grapefruit juice"
+        ]
+      },
+      {
+        "id": "product:xk-pomegranate",
+        "label": "Pomegranate",
+        "aliases": [
+          "pomegranates",
+          "pomegranite"
+        ]
+      },
+      {
+        "id": "product:Q13202263",
+        "label": "Peach",
+        "aliases": [
+          "melocotón",
+          "perzik",
+          "Pfirsich",
+          "durazno",
+          "peech"
+        ]
+      },
+      {
+        "id": "product:Q13099586",
+        "label": "Pear",
+        "aliases": [
+          "pera",
+          "peer",
+          "poire",
+          "Birne"
+        ]
+      },
+      {
+        "id": "product:Q38645",
+        "label": "Watermelon",
+        "aliases": [
+          "sandía",
+          "anguria",
+          "watermeloen",
+          "pastèque",
+          "Wassermelone",
+          "cocomero"
+        ]
+      },
+      {
+        "id": "product:Q14458220",
+        "label": "Strawberry",
+        "aliases": [
+          "fresa",
+          "fragola",
+          "aardbei",
+          "fraise",
+          "Erdbeere",
+          "frutilla"
+        ]
+      },
+      {
+        "id": "product:Q3181909",
+        "label": "Guava",
+        "aliases": [
+          "guayaba",
+          "guaiava",
+          "goyave",
+          "Guaven"
+        ]
+      },
+      {
+        "id": "product:Q2224510",
+        "label": "Passion fruit",
+        "aliases": [
+          "passionfruit",
+          "maracuyá",
+          "frutto della passione",
+          "passievrucht",
+          "fruit de la passion",
+          "Passionsfrucht",
+          "lilikoi"
+        ]
+      },
+      {
+        "id": "product:xk-cherry",
+        "label": "Cherry",
+        "aliases": [
+          "cherries",
+          "tart cherry",
+          "cherrie"
+        ]
+      },
+      {
+        "id": "product:xk-tangerine",
+        "label": "Tangerine",
+        "aliases": [
+          "tangerines",
+          "clementine",
+          "clementines"
+        ]
+      },
+      {
+        "id": "product:Q190024",
+        "label": "Mandarin",
+        "aliases": [
+          "mandarin orange",
+          "mandarina",
+          "mandarino",
+          "mandarijn",
+          "mandarine"
+        ]
+      },
+      {
+        "id": "product:Q3733836",
+        "label": "Apricot",
+        "aliases": [
+          "albaricoque",
+          "albicocca",
+          "abrikoos",
+          "abricot",
+          "Aprikose"
+        ]
+      },
+      {
+        "id": "product:Q105428070",
+        "label": "Lychee",
+        "aliases": [
+          "litchi",
+          "lechía",
+          "Litchi chinensis",
+          "Litschi"
+        ]
+      },
+      {
+        "id": "product:xk-acai",
+        "label": "Açaí",
+        "aliases": [
+          "acai",
+          "acai berry",
+          "açaí berry"
+        ]
+      },
+      {
+        "id": "product:xk-blueberry",
+        "label": "Blueberry",
+        "aliases": [
+          "blueberries"
+        ]
+      },
+      {
+        "id": "product:Q3342808",
+        "label": "Coconut",
+        "aliases": [
+          "noce di cocco",
+          "kokosnoot",
+          "noix de coco",
+          "Kokosnuss"
+        ]
+      },
+      {
+        "id": "animal:xa-kiwi",
+        "label": "Kiwi",
+        "aliases": [
+          "kiwi bird",
+          "kiwis",
+          "kiwi birds",
+          "oiseau kiwi",
+          "kiwivogel"
+        ]
+      },
+      {
+        "id": "product:Q2941309",
+        "label": "Blackcurrant",
+        "aliases": [
+          "grosella negra",
+          "ribes nero",
+          "zwarte aalbes",
+          "cassis",
+          "schwarze Johannisbeere"
+        ]
+      },
+      {
+        "id": "product:Q12372598",
+        "label": "Plum",
+        "aliases": [
+          "ciruela",
+          "susina",
+          "pruim",
+          "prune",
+          "Pflaumen",
+          "prugna",
+          "Pflaume",
+          "prunes",
+          "prune juice"
+        ]
+      },
+      {
+        "id": "product:Q12330939",
+        "label": "Papaya",
+        "aliases": [
+          "papaja",
+          "papaye",
+          "mamão"
+        ]
+      },
+      {
+        "id": "product:Q234238",
+        "label": "Noni",
+        "aliases": [
+          "Morinda citrifolia",
+          "noni fruit"
+        ]
+      },
+      {
+        "id": "product:Q303669",
+        "label": "Blood orange",
+        "aliases": [
+          "naranja roja",
+          "arancia rossa",
+          "bloedsinaasappel",
+          "orange sanguine",
+          "Blutorange"
+        ]
+      },
+      {
+        "id": "product:Q104187337",
+        "label": "Sea buckthorn",
+        "aliases": [
+          "sea-buckthorn fruit",
+          "Hippophae rhamnoides",
+          "olivello spinoso",
+          "duindoorn",
+          "Sanddorn"
+        ]
+      },
+      {
+        "id": "product:Q2391283",
+        "label": "Tamarind",
+        "aliases": [
+          "tamarindos",
+          "tamarindo",
+          "tamarinde",
+          "Tamarin"
+        ]
+      },
+      {
+        "id": "product:Q25506558",
+        "label": "Sour cherry",
+        "aliases": [
+          "ciliegia acida",
+          "zure kers",
+          "cerise acide",
+          "Sauerkirsche"
+        ]
+      },
+      {
+        "id": "product:Q103772657",
+        "label": "Yuzu",
+        "aliases": [
+          "yuzufruit"
+        ]
+      },
+      {
+        "id": "product:Q849387",
+        "label": "Calamansi",
+        "aliases": [
+          "Citrofortunella microcarpa",
+          "Calamondin",
+          "Calamondinorange",
+          "limau kasturi"
+        ]
+      },
+      {
+        "id": "product:Q17638951",
+        "label": "Gooseberry",
+        "aliases": [
+          "grosella espinosa",
+          "uva spina",
+          "kruisbes",
+          "groseille à maquereau",
+          "Stachelbeere"
+        ]
+      },
+      {
+        "id": "new:saskatoon-berry",
+        "label": "Saskatoon berry",
+        "aliases": []
+      },
+      {
+        "id": "product:Q102322232",
+        "label": "Acerola",
+        "aliases": [
+          "acerola cherry"
+        ]
+      },
+      {
+        "id": "product:Q103992250",
+        "label": "Boysenberry",
+        "aliases": [
+          "Boysenbes",
+          "Boysenbeere"
+        ]
+      },
+      {
+        "id": "product:Q104030000",
+        "label": "Mangosteen",
+        "aliases": [
+          "mangostan",
+          "Mangistan",
+          "mangoustan"
+        ]
+      },
+      {
+        "id": "product:Q104821115",
+        "label": "Asian pear",
+        "aliases": [
+          "Nashibirne",
+          "Nashi",
+          "Poire asiatique"
+        ]
+      },
+      {
+        "id": "product:Q1093742",
+        "label": "Lemon (fruit)",
+        "aliases": [
+          "limón",
+          "limone",
+          "Zitrone",
+          "lemmon",
+          "leemoo"
+        ]
+      },
+      {
+        "id": "product:Q12339956",
+        "label": "Lingonberry",
+        "aliases": [
+          "mirtillo rosso",
+          "Rode bosbes",
+          "airelle rouge",
+          "Preiselbeere"
+        ]
+      },
+      {
+        "id": "product:Q13179",
+        "label": "Raspberry",
+        "aliases": [
+          "frambuesa",
+          "lampone",
+          "framboos",
+          "framboise",
+          "Himbeere"
+        ]
+      },
+      {
+        "id": "product:Q13191",
+        "label": "Orange (fruit)",
+        "aliases": [
+          "naranja",
+          "arancia",
+          "sinaasappel",
+          "sweet orange",
+          "laranja"
+        ]
+      },
+      {
+        "id": "product:Q13194",
+        "label": "Kiwifruit",
+        "aliases": [
+          "Kiwifrucht",
+          "Kiwi",
+          "Kiwi fruit",
+          "golden kiwi"
+        ]
+      },
+      {
+        "id": "product:Q13222088",
+        "label": "Pomegranate fruit",
+        "aliases": [
+          "pomegranate",
+          "melagrana",
+          "granaatappel",
+          "Granatapfelfrucht",
+          "Granatapfel"
+        ]
+      },
+      {
+        "id": "product:Q14714085",
+        "label": "Redcurrant",
+        "aliases": [
+          "grosella roja",
+          "ribes rosso",
+          "rode aalbes",
+          "Rode bes",
+          "groseille rouge",
+          "rote Johannisbeere"
+        ]
+      },
+      {
+        "id": "product:Q181486",
+        "label": "Muscat (grape)",
+        "aliases": [
+          "moscatel",
+          "moscato",
+          "Muskaatdruif",
+          "Muskateller",
+          "Muscat grape"
+        ]
+      },
+      {
+        "id": "product:Q181560",
+        "label": "Carambola",
+        "aliases": [
+          "stervrucht",
+          "carambole",
+          "Karambole",
+          "Star fruit"
+        ]
+      },
+      {
+        "id": "product:Q192147",
+        "label": "Soursop",
+        "aliases": [
+          "graviola",
+          "zuurzak",
+          "Corossol",
+          "Stachelannone",
+          "guanábana"
+        ]
+      },
+      {
+        "id": "product:Q2146147",
+        "label": "Cactus pear",
+        "aliases": [
+          "prickly pear",
+          "ficodindia",
+          "Cactusvijg",
+          "figue de Barbarie",
+          "Kaktusfeige"
+        ]
+      },
+      {
+        "id": "product:Q232755",
+        "label": "Dragon fruit",
+        "aliases": [
+          "pitahaya",
+          "pitaya",
+          "Pitaja",
+          "Drachenfrucht",
+          "buah naga"
+        ]
+      },
+      {
+        "id": "product:Q2617260",
+        "label": "Goji",
+        "aliases": [
+          "Baya de goji",
+          "bacche di goji",
+          "goji-bes",
+          "baie de goji",
+          "Goji berry"
+        ]
+      },
+      {
+        "id": "product:Q28788218",
+        "label": "Cashew apple",
+        "aliases": [
+          "Cashewapfel"
+        ]
+      },
+      {
+        "id": "product:Q3241046",
+        "label": "Sweet lime",
+        "aliases": [
+          "sweet lemon",
+          "limetta dolce",
+          "mosambi"
+        ]
+      },
+      {
+        "id": "product:Q3916883",
+        "label": "Mulberry",
+        "aliases": [
+          "gelso",
+          "moerbei",
+          "Maulbeere"
+        ]
+      },
+      {
+        "id": "product:Q60708120",
+        "label": "Bilberry",
+        "aliases": [
+          "arándano",
+          "mirtillo",
+          "blauwe bosbes",
+          "myrtille",
+          "Heidelbeere"
+        ]
+      },
+      {
+        "id": "product:Q89",
+        "label": "Apple (fruit)",
+        "aliases": [
+          "manzana",
+          "mela",
+          "appel",
+          "pomme",
+          "Apfel",
+          "Tafelapfel"
+        ]
+      },
+      {
+        "id": "product:xk-melon",
+        "label": "Melon",
+        "aliases": []
+      },
+      {
+        "id": "product:xk-avocado",
+        "label": "Avocado",
+        "aliases": [
+          "avocados",
+          "avo"
+        ]
+      },
+      {
+        "id": "product:Q1621080",
+        "label": "Olive",
+        "aliases": [
+          "oliva",
+          "Aceituna",
+          "olijf"
+        ]
+      },
+      {
+        "id": "product:Q104245646",
+        "label": "Honeydew",
+        "aliases": [
+          "honeydew melon",
+          "Melón verde",
+          "melone verde",
+          "melon miel"
+        ]
+      },
+      {
+        "id": "product:Q12533094",
+        "label": "Eggplant",
+        "aliases": [
+          "berenjena",
+          "melanzana",
+          "aubergine",
+          "brinjal",
+          "baingan",
+          "berinjela"
+        ]
+      },
+      {
+        "id": "product:Q165308",
+        "label": "Pumpkin",
+        "aliases": [
+          "calabaza gigante",
+          "zucca",
+          "pompoen",
+          "citrouille",
+          "Kürbis"
+        ]
+      },
+      {
+        "id": "product:Q29526",
+        "label": "Persimmon",
+        "aliases": [
+          "caqui",
+          "cachi",
+          "kaki"
+        ]
+      },
+      {
+        "id": "product:Q61858403",
+        "label": "Cantaloupe",
+        "aliases": [
+          "Cantalupo",
+          "cantaloup",
+          "Kantalupe",
+          "Cantelope",
+          "Cantalope"
+        ]
+      },
+      {
+        "id": "product:xk-fig",
+        "label": "Fig",
+        "aliases": [
+          "figs"
+        ]
+      },
+      {
+        "id": "product:Q104832496",
+        "label": "Citron",
+        "aliases": [
+          "cédrat",
+          "Zitronatzitrone"
+        ]
+      },
+      {
+        "id": "product:Q111909135",
+        "label": "Satsuma mandarin",
+        "aliases": [
+          "satsuma",
+          "mandarine satsuma"
+        ]
+      },
+      {
+        "id": "product:Q16136843",
+        "label": "Jackfruit",
+        "aliases": [
+          "giaca",
+          "Jackfrucht",
+          "nangka",
+          "jack fruit"
+        ]
+      },
+      {
+        "id": "product:Q169",
+        "label": "Mango (fruit)",
+        "aliases": [
+          "mangue",
+          "Mangofrucht",
+          "mangoe"
+        ]
+      },
+      {
+        "id": "product:Q196",
+        "label": "Cherry (fruit)",
+        "aliases": [
+          "cereza",
+          "ciliegia",
+          "kers",
+          "cerise",
+          "Kirsche",
+          "black cherry"
+        ]
+      },
+      {
+        "id": "product:Q25505060",
+        "label": "Tangerine (fruit)",
+        "aliases": [
+          "tangerina"
+        ]
+      },
+      {
+        "id": "product:Q353817",
+        "label": "Pomelo",
+        "aliases": [
+          "pummelo",
+          "shaddock"
+        ]
+      },
+      {
+        "id": "product:Q841156",
+        "label": "Nectarine",
+        "aliases": [
+          "nectarina",
+          "nettarina",
+          "Nektarine",
+          "pesca noce"
+        ]
+      },
+      {
+        "id": "=blackberry",
+        "label": "BlackBerry",
+        "aliases": [
+          "blackbery",
+          "blackbrry",
+          "blackberries",
+          "BlackBerry Limited",
+          "Research In Motion Limited",
+          "BlackBerry Ltd",
+          "Research In Motion",
+          "The Astonishing Tribe"
+        ]
+      },
+      {
+        "id": "company:xk-cherry-mobile",
+        "label": "Cherry Mobile",
+        "aliases": [
+          "cherry mobile phones"
+        ]
+      },
+      {
+        "id": "product:xk-mirror",
+        "label": "Mirror",
+        "aliases": [
+          "mirrors",
+          "the mirror",
+          "magic mirror",
+          "the magic mirror",
+          "a mirror",
+          "bathroom mirror",
+          "mirror mirror",
+          "mirro",
+          "miror",
+          "mirrow",
+          "mirrior",
+          "makeup mirror",
+          "rearview mirror",
+          "hand mirror"
+        ]
+      },
+      {
+        "id": "character:xs-seven-dwarfs",
+        "label": "Seven Dwarfs",
+        "aliases": [
+          "dwarfs",
+          "dwarves",
+          "the seven dwarfs",
+          "7 dwarfs",
+          "the dwarfs",
+          "the dwarves",
+          "seven dwarves",
+          "dwarf",
+          "grumpy",
+          "dopey",
+          "sneezy",
+          "bashful",
+          "sleepy",
+          "drawfs",
+          "dwarfes",
+          "happy",
+          "heigh ho",
+          "heigh-ho",
+          "doc"
+        ]
+      },
+      {
+        "id": "character:xs-evil-queen",
+        "label": "Evil Queen",
+        "aliases": [
+          "the evil queen",
+          "wicked queen",
+          "the wicked queen",
+          "the queen",
+          "stepmother",
+          "evil stepmother",
+          "the witch",
+          "old hag",
+          "the stepmother",
+          "queen grimhilde",
+          "grimhilde",
+          "old woman",
+          "the old woman",
+          "old lady",
+          "peddler",
+          "iron shoes",
+          "red hot iron shoes",
+          "red hot shoes",
+          "evil mother",
+          "evil mom",
+          "evil stepmom",
+          "wicked stepmother",
+          "stepmom"
+        ]
+      },
+      {
+        "id": "character:xs-huntsman",
+        "label": "Huntsman",
+        "aliases": [
+          "the huntsman",
+          "hunter",
+          "the hunter"
+        ]
+      },
+      {
+        "id": "character:xs-prince-snow-white",
+        "label": "Prince Florian",
+        "aliases": [
+          "the prince",
+          "prince charming",
+          "florian",
+          "prince florian"
+        ]
+      },
+      {
+        "id": "product:xk-glass-coffin",
+        "label": "Glass coffin",
+        "aliases": [
+          "coffin",
+          "the glass coffin",
+          "glass casket"
+        ]
+      },
+      {
+        "id": "product:xk-dwarfs-cottage",
+        "label": "Cottage",
+        "aliases": [
+          "the cottage",
+          "dwarfs cottage",
+          "the dwarfs cottage",
+          "cabin"
+        ]
+      },
+      {
+        "id": "band:Q15862",
+        "label": "Queen",
+        "aliases": []
+      },
+      {
+        "id": "person:prince",
+        "label": "Prince",
+        "aliases": [
+          "Prince Rogers Nelson",
+          "tafkap",
+          "the purple one",
+          "@3RDEYEGIRL",
+          "@PRINCE3EG",
+          "Artist Formerly Known as Prince",
+          "Azifwekaré",
+          "Ecnirp",
+          "The Artist (Formerly Known As Prince)",
+          "The artist formerly known as Prince",
+          "Yo Grandma!",
+          "Camille",
+          "Christopher",
+          "The Symbol",
+          "Jamie Starr",
+          "Ƭ̵̬̊",
+          "Alexander Nevermind",
+          "Austra Chanel"
+        ]
+      },
+      {
+        "id": "product:xk-comb",
+        "label": "Poisoned comb",
+        "aliases": [
+          "comb",
+          "the comb",
+          "poison comb"
+        ]
+      },
+      {
+        "id": "product:xk-laces",
+        "label": "Bodice laces",
+        "aliases": [
+          "lace",
+          "laces",
+          "bodice",
+          "corset",
+          "stay laces"
+        ]
+      },
+      {
+        "id": "product:xk-pickaxe",
+        "label": "Pickaxe",
+        "aliases": [
+          "pickaxes",
+          "pick axe",
+          "pick"
+        ]
+      },
+      {
+        "id": "band:Q124179",
+        "label": "Kiss",
+        "aliases": []
+      },
+      {
+        "id": "music:xs-heigh-ho",
+        "label": "Heigh-Ho",
+        "aliases": [
+          "Heigh Ho",
+          "Hi Ho"
+        ]
+      },
+      {
+        "id": "product:xk-heart",
+        "label": "Heart",
+        "aliases": [
+          "the heart",
+          "her heart",
+          "a heart",
+          "pig heart",
+          "pigs heart",
+          "boar heart"
+        ]
+      },
+      {
+        "id": "product:xk-castle",
+        "label": "Castle",
+        "aliases": [
+          "the castle",
+          "palace",
+          "the palace"
+        ]
+      },
+      {
+        "id": "product:xk-diamonds",
+        "label": "Diamonds",
+        "aliases": [
+          "diamond",
+          "jewels",
+          "gems",
+          "the diamonds"
+        ]
+      },
+      {
+        "id": "product:xk-wishing-well",
+        "label": "Wishing well",
+        "aliases": [
+          "the wishing well",
+          "well",
+          "the well"
+        ]
+      },
+      {
+        "id": "product:xk-poison",
+        "label": "Poison (substance)",
+        "aliases": [
+          "poison",
+          "posion",
+          "poisin",
+          "poisom",
+          "poisen",
+          "the poison",
+          "poisons"
+        ]
+      },
+      {
+        "id": "product:xk-bed",
+        "label": "Bed",
+        "aliases": [
+          "beds",
+          "a bed",
+          "the bed",
+          "the beds",
+          "seven beds",
+          "little beds",
+          "dwarfs beds",
+          "my bed"
+        ]
+      },
+      {
+        "id": "product:xk-sewing-needle",
+        "label": "Needle (sewing)",
+        "aliases": [
+          "needle",
+          "sewing needle",
+          "a needle",
+          "the needle"
+        ]
+      },
+      {
+        "id": "animal:xa-deer",
+        "label": "Deer",
+        "aliases": [
+          "deers",
+          "stag",
+          "red deer",
+          "buck",
+          "doe",
+          "fawn",
+          "white-tailed deer",
+          "stags",
+          "bucks",
+          "does",
+          "fawns",
+          "a deer",
+          "ciervo",
+          "venado",
+          "cervo",
+          "veado",
+          "hirsch"
+        ]
+      },
+      {
+        "id": "animal:xa-rabbit",
+        "label": "Rabbit",
+        "aliases": [
+          "rabbits",
+          "bunny",
+          "bunnies",
+          "bunny rabbit",
+          "bunny rabbits",
+          "conejo",
+          "coelho",
+          "lapin",
+          "kaninchen",
+          "coniglio",
+          "konijn"
+        ]
+      },
+      {
+        "id": "animal:xa-bird",
+        "label": "Bird",
+        "aliases": [
+          "birds",
+          "birdie",
+          "pájaro",
+          "pássaro",
+          "oiseau",
+          "vogel"
+        ]
+      },
+      {
+        "id": "product:xk-gem",
+        "label": "Gem",
+        "aliases": [
+          "gems",
+          "gemstone",
+          "gemstones",
+          "a gem",
+          "the gems",
+          "jewel",
+          "jewels",
+          "precious stones",
+          "precious stone"
+        ]
+      },
+      {
+        "id": "product:xk-mine",
+        "label": "Mine",
+        "aliases": [
+          "the mine",
+          "a mine",
+          "mines",
+          "diamond mine",
+          "the diamond mine",
+          "dwarfs mine",
+          "the dwarfs mine",
+          "gem mine"
+        ]
+      },
+      {
+        "id": "animal:xa-bluebird",
+        "label": "Bluebird",
+        "aliases": [
+          "bluebirds",
+          "blue bird",
+          "blue birds"
+        ]
+      },
+      {
+        "id": "animal:xa-horse",
+        "label": "Horse",
+        "aliases": [
+          "horses",
+          "pony",
+          "stallion",
+          "mare",
+          "mustang",
+          "foal",
+          "ponies",
+          "stallions",
+          "mares",
+          "mustangs",
+          "foals"
+        ]
+      },
+      {
+        "id": "animal:xa-pig",
+        "label": "Pig",
+        "aliases": [
+          "pigs",
+          "hog",
+          "hogs",
+          "boar",
+          "wild boar",
+          "piglet",
+          "swine",
+          "razorback",
+          "boars",
+          "wild boars",
+          "piglets",
+          "razorbacks",
+          "cerdo",
+          "cochino",
+          "porco",
+          "cochon",
+          "schwein"
+        ]
+      },
+      {
+        "id": "animal:xa-squirrel",
+        "label": "Squirrel",
+        "aliases": [
+          "squirrels",
+          "ground squirrel",
+          "ground squirrels",
+          "Arctic ground squirrel",
+          "Arctic squirrel",
+          "squirell",
+          "ardilla",
+          "scoiattolo",
+          "ecureuil",
+          "eichhornchen",
+          "eekhoorn",
+          "esquilo"
+        ]
+      },
+      {
+        "id": "element:xe-gold",
+        "label": "Gold (element)",
+        "aliases": [
+          "Au",
+          "Oro",
+          "Ouro",
+          "Goud",
+          "Glod"
+        ]
+      },
+      {
+        "id": "music:xs-whistle-while-you-work",
+        "label": "Whistle While You Work",
+        "aliases": []
+      },
+      {
+        "id": "product:Q7802",
+        "label": "Bread",
+        "aliases": [
+          "pain",
+          "Brot"
+        ]
+      },
+      {
+        "id": "product:xk-mug",
+        "label": "Mug",
+        "aliases": [
+          "coffee mug",
+          "cup",
+          "coffee cup",
+          "my mug",
+          "tea cup"
+        ]
+      },
+      {
+        "id": "product:xk-pie",
+        "label": "Pie",
+        "aliases": [
+          "blueberry pie"
+        ]
+      },
+      {
+        "id": "=phone",
+        "label": "Phone",
+        "aliases": [
+          "my phone",
+          "cell phone",
+          "cellphone",
+          "mobile phone",
+          "mobile",
+          "smartphone",
+          "telephone",
+          "phones",
+          "fone",
+          "phone screen",
+          "iPhone",
+          "iPhone family",
+          "iPhone line",
+          "iPhone series"
+        ]
+      },
+      {
+        "id": "product:xk-fridge",
+        "label": "Fridge",
+        "aliases": [
+          "refrigerator",
+          "the fridge",
+          "freezer",
+          "frige",
+          "fridgde",
+          "frigde"
+        ]
+      },
+      {
+        "id": "product:xk-window",
+        "label": "Window",
+        "aliases": [
+          "windows",
+          "the window",
+          "a window",
+          "car window"
+        ]
+      },
+      {
+        "id": "product:xk-closet",
+        "label": "Closet",
+        "aliases": [
+          "wardrobe",
+          "the closet",
+          "the wardrobe",
+          "cupboard"
+        ]
+      },
+      {
+        "id": "product:Q8486",
+        "label": "Coffee",
+        "aliases": [
+          "brewed coffee",
+          "caffè",
+          "café",
+          "Kaffee",
+          "koffie",
+          "black coffee",
+          "black"
+        ]
+      },
+      {
+        "id": "product:xk-laptop",
+        "label": "Laptop",
+        "aliases": [
+          "computer",
+          "my laptop",
+          "pc",
+          "the computer",
+          "my computer",
+          "macbook"
+        ]
+      },
+      {
+        "id": "product:xk-tv",
+        "label": "TV",
+        "aliases": [
+          "telly",
+          "the tv",
+          "tv screen",
+          "tele",
+          "television"
+        ]
+      },
+      {
+        "id": "product:xk-screen",
+        "label": "Screen",
+        "aliases": [
+          "screens",
+          "the screen",
+          "computer screen",
+          "phone screen",
+          "touchscreen",
+          "touch screen"
+        ]
+      },
+      {
+        "id": "animal:xa-monitor-lizard",
+        "label": "Monitor",
+        "aliases": [
+          "Monitor lizard",
+          "Monitor lizards",
+          "monitors",
+          "computer monitor",
+          "pc monitor"
+        ]
+      },
+      {
+        "id": "product:xk-eyes",
+        "label": "Eyes",
+        "aliases": [
+          "eye",
+          "my eyes",
+          "someones eyes"
+        ]
+      },
+      {
+        "id": "product:xk-sink",
+        "label": "Sink",
+        "aliases": [
+          "the sink",
+          "bathroom sink"
+        ]
+      },
+      {
+        "id": "product:xk-toilet",
+        "label": "Toilet",
+        "aliases": [
+          "the toilet",
+          "toilet bowl"
+        ]
+      },
+      {
+        "id": "product:xk-mailbox",
+        "label": "Mailbox",
+        "aliases": [
+          "inbox",
+          "email",
+          "emails",
+          "my email",
+          "letterbox",
+          "mail"
+        ]
+      },
+      {
+        "id": "product:xk-oven",
+        "label": "Oven",
+        "aliases": [
+          "the oven",
+          "microwave",
+          "microwave oven"
+        ]
+      },
+      {
+        "id": "product:xk-bag",
+        "label": "Bag",
+        "aliases": [
+          "my bag",
+          "backpack",
+          "handbag",
+          "purse",
+          "wallet"
+        ]
+      },
+      {
+        "id": "product:xk-pantry",
+        "label": "Pantry",
+        "aliases": [
+          "cereal box",
+          "the pantry",
+          "kitchen cupboard"
+        ]
+      },
+      {
+        "id": "product:xk-telescope",
+        "label": "Telescope",
+        "aliases": [
+          "microscope",
+          "binoculars",
+          "telescopes"
+        ]
+      },
+      {
+        "id": "product:xk-camera",
+        "label": "Camera",
+        "aliases": [
+          "cameras",
+          "the camera",
+          "a camera",
+          "phone camera",
+          "front camera",
+          "selfie camera",
+          "webcam",
+          "selfie cam"
+        ]
+      },
+      {
+        "id": "product:xk-reflection",
+        "label": "Reflection",
+        "aliases": [
+          "my reflection",
+          "your reflection",
+          "reflections",
+          "the reflection"
+        ]
+      },
+      {
+        "id": "product:xk-drawer",
+        "label": "Drawer",
+        "aliases": [
+          "drawers",
+          "the drawer",
+          "a drawer",
+          "sock drawer",
+          "dresser",
+          "dresser drawer"
+        ]
+      },
+      {
+        "id": "product:xk-diary",
+        "label": "Diary",
+        "aliases": [
+          "a diary",
+          "my diary",
+          "the diary",
+          "diaries"
+        ]
+      },
+      {
+        "id": "product:xk-schedule",
+        "label": "Schedule",
+        "aliases": [
+          "a schedule",
+          "my schedule",
+          "the schedule",
+          "schedules",
+          "daily schedule"
+        ]
+      },
+      {
+        "id": "product:xk-planner",
+        "label": "Planner",
+        "aliases": [
+          "a planner",
+          "my planner",
+          "the planner",
+          "planners",
+          "day planner",
+          "daily planner"
+        ]
+      },
+      {
+        "id": "new:apple-news",
+        "label": "Apple News",
+        "aliases": []
+      },
+      {
+        "id": "new:cabinet",
+        "label": "cabinet",
+        "aliases": []
+      },
+      {
+        "id": "new:calendar",
+        "label": "Calendar",
+        "aliases": []
+      },
+      {
+        "id": "new:medicine-cabinet",
+        "label": "Medicine cabinet",
+        "aliases": []
+      },
+      {
+        "id": "new:newspaper",
+        "label": "Newspaper",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-mouse",
+        "label": "Mouse",
+        "aliases": [
+          "mice",
+          "computer mouse",
+          "a mouse",
+          "the mouse",
+          "wireless mouse",
+          "mouses",
+          "mouse button",
+          "optical mouse",
+          "magic mouse",
+          "laptop mouse",
+          "mous",
+          "mause",
+          "mouce",
+          "mose",
+          "ratón",
+          "souris",
+          "muizen",
+          "bluetooth mouse",
+          "gaming mouse"
+        ]
+      },
+      {
+        "id": "product:xk-trackpad",
+        "label": "Trackpad",
+        "aliases": [
+          "touchpad",
+          "touch pad",
+          "track pad",
+          "clickpad",
+          "click pad"
+        ]
+      },
+      {
+        "id": "product:xk-finger",
+        "label": "Finger",
+        "aliases": [
+          "fingers",
+          "my finger",
+          "hand",
+          "my hand",
+          "thumb",
+          "index finger"
+        ]
+      },
+      {
+        "id": "product:xk-stylus",
+        "label": "Stylus",
+        "aliases": [
+          "pen",
+          "stylus pen",
+          "apple pencil",
+          "digital pen"
+        ]
+      },
+      {
+        "id": "product:xk-cursor",
+        "label": "Cursor",
+        "aliases": [
+          "pointer",
+          "mouse pointer",
+          "mouse cursor",
+          "arrow cursor"
+        ]
+      },
+      {
+        "id": "product:xk-trackball",
+        "label": "Trackball",
+        "aliases": [
+          "track ball"
+        ]
+      },
+      {
+        "id": "tv:arrow",
+        "label": "Arrow",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-ram",
+        "label": "Ram",
+        "aliases": [
+          "rams"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 44,
+      "start": "anything",
+      "test": {
+        "start": "Today is a test day: a new kind of climb, with mixed topics. Tell us at the end what you think."
+      },
+      "questions": [
+        {
+          "text": "What fruit is often sold as juice?",
+          "short": "Juice fruit",
+          "seconds": 25,
+          "accept": [
+            "product:xk-orange",
+            "product:xk-apple",
+            "product:Q10978",
+            "product:Q21546387",
+            "product:Q10817602",
+            "product:xk-mango",
+            "product:Q20638126",
+            "product:xk-lemon",
+            "product:Q13195",
+            "product:Q21552830",
+            "product:xk-pomegranate",
+            "product:Q13202263",
+            "product:Q13099586",
+            "product:Q38645",
+            "product:Q14458220",
+            "product:Q3181909",
+            "product:Q2224510",
+            "product:xk-cherry",
+            "product:xk-tangerine",
+            "product:Q190024",
+            "product:Q3733836",
+            "product:Q105428070",
+            "product:xk-acai",
+            "product:xk-blueberry",
+            "product:Q3342808",
+            "animal:xa-kiwi",
+            "product:Q2941309",
+            "product:Q12372598",
+            "product:Q12330939",
+            "product:Q234238",
+            "product:Q303669",
+            "product:Q104187337",
+            "product:Q2391283",
+            "product:Q25506558",
+            "product:Q103772657",
+            "product:Q849387",
+            "product:Q17638951"
+          ],
+          "obvious": [
+            "product:xk-orange"
+          ],
+          "top": [
+            "Orange",
+            "Apple",
+            "Grape",
+            "Cranberry",
+            "Pineapple",
+            "Mango",
+            "Tomato",
+            "Lemon"
+          ],
+          "obviousName": "Orange",
+          "says": {
+            "product:Q81": "A vegetable, not a fruit.",
+            "product:Q171819": "That's the phone."
+          }
+        },
+        {
+          "text": "Which fruit is also a color?",
+          "short": "Fruit and color",
+          "seconds": 25,
+          "accept": [
+            "product:xk-orange",
+            "product:Q13202263",
+            "product:Q13195",
+            "product:Q12372598",
+            "product:xk-cherry",
+            "product:xk-lemon",
+            "product:Q13179",
+            "product:Q3733836",
+            "product:xk-mango",
+            "product:xk-tangerine",
+            "product:xk-avocado",
+            "product:Q1621080",
+            "product:xk-blueberry",
+            "product:Q21546387",
+            "product:xk-melon",
+            "product:Q10978",
+            "product:Q14458220",
+            "product:Q38645",
+            "product:Q20638126",
+            "product:Q104245646",
+            "product:Q12533094",
+            "product:Q165308",
+            "product:Q29526",
+            "product:Q3916883",
+            "product:Q61858403",
+            "product:xk-fig",
+            "product:Q303669"
+          ],
+          "obvious": [
+            "product:xk-orange"
+          ],
+          "top": [
+            "Orange",
+            "Peach",
+            "Lime",
+            "Plum",
+            "Cherry",
+            "Lemon",
+            "Raspberry",
+            "Apricot"
+          ],
+          "obviousName": "Orange",
+          "says": {
+            "product:xk-apple": "Apple green is a shade, but apple alone isn't a color.",
+            "product:Q503": "Bananas are yellow, but banana isn't a color.",
+            "product:Q171819": "That's the phone."
+          }
+        },
+        {
+          "text": "Pick a phone company named after a fruit.",
+          "short": "Fruit phone company",
+          "seconds": 25,
+          "accept": [
+            "product:xk-apple",
+            "product:Q171819",
+            "product:xk-orange",
+            "company:xk-cherry-mobile"
+          ],
+          "obvious": [
+            "product:xk-apple"
+          ],
+          "top": [
+            "Apple",
+            "BlackBerry",
+            "Orange",
+            "Cherry Mobile"
+          ],
+          "obviousName": "Apple",
+          "says": {
+            "company:Q20718": "Samsung isn't named after a fruit.",
+            "product:Q2766": "The iPhone is a phone. Name the company."
+          }
+        },
+        {
+          "text": "Think of something from the story of Snow White.",
+          "short": "Snow White",
+          "seconds": 25,
+          "accept": [
+            "product:xk-apple",
+            "product:xk-mirror",
+            "character:xs-seven-dwarfs",
+            "character:xs-evil-queen",
+            "character:xs-huntsman",
+            "character:xs-prince-snow-white",
+            "product:xk-glass-coffin",
+            "product:xk-dwarfs-cottage",
+            "band:Q15862",
+            "person:prince",
+            "product:xk-comb",
+            "product:xk-laces",
+            "product:xk-pickaxe",
+            "band:Q124179",
+            "music:xs-heigh-ho",
+            "product:xk-heart",
+            "product:xk-castle",
+            "product:xk-diamonds",
+            "product:xk-wishing-well",
+            "product:xk-poison",
+            "product:xk-bed",
+            "product:xk-sewing-needle",
+            "animal:xa-deer",
+            "animal:xa-rabbit",
+            "animal:xa-bird",
+            "product:xk-gem",
+            "product:xk-mine"
+          ],
+          "obvious": [
+            "product:xk-apple",
+            "product:xk-mirror",
+            "character:xs-seven-dwarfs"
+          ],
+          "top": [
+            "Apple",
+            "Mirror",
+            "Seven Dwarfs",
+            "Evil Queen",
+            "Huntsman",
+            "Prince Florian",
+            "Glass coffin",
+            "Cottage"
+          ],
+          "obviousName": "Apple"
+        },
+        {
+          "text": "Name something you look into every morning.",
+          "short": "Looked into every morning",
+          "seconds": 25,
+          "accept": [
+            "product:xk-mirror",
+            "product:xk-phone",
+            "product:xk-fridge",
+            "product:xk-window",
+            "product:xk-closet",
+            "product:Q8486",
+            "product:xk-mug",
+            "product:xk-laptop",
+            "product:xk-tv",
+            "product:xk-screen",
+            "animal:xa-monitor-lizard",
+            "product:xk-eyes",
+            "product:xk-sink",
+            "product:xk-toilet",
+            "product:xk-mailbox",
+            "product:xk-oven",
+            "product:xk-bag",
+            "product:xk-pantry",
+            "product:xk-telescope",
+            "product:xk-camera",
+            "product:xk-reflection",
+            "product:xk-drawer",
+            "product:xk-diary",
+            "product:xk-schedule",
+            "product:xk-planner"
+          ],
+          "obvious": [
+            "product:xk-mirror",
+            "product:xk-phone"
+          ],
+          "top": [
+            "Mirror",
+            "Phone",
+            "Fridge",
+            "Window",
+            "Closet",
+            "Coffee",
+            "Mug",
+            "Laptop"
+          ],
+          "obviousName": "Mirror"
+        },
+        {
+          "text": "What do you use to click on a computer?",
+          "short": "Used to click",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-mouse",
+            "product:xk-trackpad",
+            "product:xk-screen",
+            "product:xk-finger",
+            "product:xk-stylus",
+            "product:xk-cursor",
+            "product:xk-trackball",
+            "tv:Q552314"
+          ],
+          "obvious": [
+            "animal:xa-mouse"
+          ],
+          "top": [
+            "Mouse",
+            "Trackpad",
+            "Screen",
+            "Finger",
+            "Stylus",
+            "Cursor",
+            "Trackball",
+            "Arrow"
+          ],
+          "obviousName": "Mouse",
+          "says": {
+            "product:xk-icon": "You click on it, not with it.",
+            "product:xk-button": "You click on it, not with it.",
+            "product:xk-hyperlink": "You click on it, not with it.",
+            "character:Q568553": "You click on it, not with it.",
+            "product:xk-folder": "You click on it, not with it."
+          }
+        },
+        {
+          "text": "Which animal is also part of a computer?",
+          "short": "Animal and computer part",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-mouse",
+            "animal:xa-ram",
+            "animal:xa-monitor-lizard"
+          ],
+          "obvious": [
+            "animal:xa-mouse"
+          ],
+          "top": [
+            "Mouse",
+            "Ram",
+            "Monitor"
+          ],
+          "obviousName": "Mouse",
+          "says": {
+            "animal:xa-python": "A coding language, not a computer part.",
+            "animal:xa-worm": "A kind of virus, not a part of a computer.",
+            "animal:xa-insect": "A bug is a mistake in code, not a part of a computer.",
+            "animal:xa-rat": "Close, but no."
+          }
+        }
+      ],
+      "route": [
+        "product:xk-orange",
+        "product:Q13202263",
+        "product:xk-apple",
+        "product:xk-mirror",
+        "product:xk-phone",
+        "animal:xa-mouse",
+        "animal:xa-ram"
+      ],
+      "routeNames": [
+        "Orange",
+        "Peach",
+        "Apple",
+        "Mirror",
+        "Phone",
+        "Mouse",
+        "Ram"
+      ]
+    }
+  }
+}

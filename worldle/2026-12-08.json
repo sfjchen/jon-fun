@@ -1,0 +1,329 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-08",
+  "sourceDate": "2026-12-08",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-08.json",
+  "payload": {
+    "countryCode": "PE",
+    "landmarkData": {
+      "landmarkCode": 760,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "BO",
+        "BR",
+        "CL",
+        "CO",
+        "EC"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 540,
+            "name": "Lima",
+            "acceptedNames": [
+              "Lima",
+              "リマ"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-540"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Lima",
+        "toCountryCode": "CL",
+        "toCountryName": "Chile",
+        "toCapitalName": "Santiago",
+        "targetBearingDeg": 166,
+        "targetDistanceKm": 2468
+      },
+      "flag": {
+        "choices": [
+          "VE",
+          "BO",
+          "EC",
+          "PE",
+          "BR",
+          "CO",
+          "CL",
+          "PA"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "romanEmpire",
+            "antarcticTreaty",
+            "top20RailSize",
+            "arabLeague"
+          ],
+          "answer": "antarcticTreaty"
+        },
+        "general": {
+          "question": "A classic Peruvian dish of raw fish cured in lime juice with onions and chili peppers is called _______.",
+          "choices": [
+            "Sashimi",
+            "Poke",
+            "Ceviche",
+            "Carpaccio"
+          ],
+          "answer": "Ceviche"
+        },
+        "history": {
+          "question": "The last Inca emperor captured and later executed by the Spanish conquistadors in the 1530s was _______.",
+          "choices": [
+            "Huayna Capac",
+            "Montezuma",
+            "Atahualpa",
+            "Tupac Amaru"
+          ],
+          "answer": "Atahualpa"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 760,
+        "imageCode": 1,
+        "name": "Lake Titicaca",
+        "imageChoices": [
+          {
+            "landmarkCode": 809,
+            "imageCode": 1,
+            "countryCode": "SH",
+            "name": "High Knoll Fort"
+          },
+          {
+            "landmarkCode": 760,
+            "imageCode": 1,
+            "countryCode": "PE",
+            "name": "Lake Titicaca"
+          },
+          {
+            "landmarkCode": 158,
+            "imageCode": 1,
+            "countryCode": "VG",
+            "name": "Copper Mine"
+          },
+          {
+            "landmarkCode": 804,
+            "imageCode": 1,
+            "countryCode": "RW",
+            "name": "Akagera National Park"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 754,
+            "imageCode": 1,
+            "countryCode": "PG",
+            "name": "War Cemetery"
+          },
+          {
+            "landmarkCode": 760,
+            "imageCode": 1,
+            "countryCode": "PE",
+            "name": "Lake Titicaca"
+          },
+          {
+            "landmarkCode": 778,
+            "imageCode": 1,
+            "countryCode": "PR",
+            "name": "El Yunque National Forest"
+          },
+          {
+            "landmarkCode": 42,
+            "imageCode": 1,
+            "countryCode": "AQ",
+            "name": "Chapel of the Snows"
+          },
+          {
+            "landmarkCode": 980,
+            "imageCode": 1,
+            "countryCode": "UA",
+            "name": "Swallow's Nest"
+          },
+          {
+            "landmarkCode": 332,
+            "imageCode": 1,
+            "countryCode": "ET",
+            "name": "Erta Ale"
+          },
+          {
+            "landmarkCode": 1034,
+            "imageCode": 1,
+            "countryCode": "EH",
+            "name": "Moroccan sand wall"
+          },
+          {
+            "landmarkCode": 679,
+            "imageCode": 1,
+            "countryCode": "MA",
+            "name": "Bahia Palace"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "AF",
+          "TW",
+          "PE",
+          "CN",
+          "CI",
+          "KN",
+          "IR",
+          "ET"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "spa",
+            "name": "Spanish",
+            "percentage": 82.9,
+            "phrase": "Me llamo"
+          },
+          {
+            "code": "que",
+            "name": "Quechua",
+            "percentage": 13.6,
+            "phrase": "Sutiymi kan"
+          }
+        ],
+        "choices": [
+          {
+            "code": "tig",
+            "name": "Tigre"
+          },
+          {
+            "code": "spa",
+            "name": "Spanish"
+          },
+          {
+            "code": "que",
+            "name": "Quechua"
+          },
+          {
+            "code": "cav",
+            "name": "Cavineña"
+          },
+          {
+            "code": "sqi",
+            "name": "Albanian"
+          },
+          {
+            "code": "nep",
+            "name": "Nepali"
+          },
+          {
+            "code": "gla",
+            "name": "Scottish Gaelic"
+          },
+          {
+            "code": "mgm",
+            "name": "Mambai"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 11498,
+        "bracket": "$7.5K - $20K",
+        "comparisonCountries": [
+          {
+            "code": "EC",
+            "name": "Ecuador",
+            "gdpPerCapita": 7575
+          },
+          {
+            "code": "BR",
+            "name": "Brazil",
+            "gdpPerCapita": 12397
+          },
+          {
+            "code": "CO",
+            "name": "Colombia",
+            "gdpPerCapita": 10726
+          },
+          {
+            "code": "PE",
+            "name": "Peru",
+            "gdpPerCapita": 11498
+          }
+        ],
+        "highestCode": "BR"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 34352720,
+          "bracket": "25 - 35 million",
+          "choices": [
+            "< 15 million",
+            "15 - 25 million",
+            "25 - 35 million",
+            "35+ million"
+          ]
+        },
+        "currency": {
+          "name": "Sol",
+          "choices": [
+            "Sol",
+            "Peso",
+            "Dollar",
+            "Colon"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 540,
+          "name": "Lima",
+          "population": 9600000
+        },
+        {
+          "index": 541,
+          "name": "Arequipa",
+          "population": 1296278
+        },
+        {
+          "index": 542,
+          "name": "Trujillo",
+          "population": 935147
+        },
+        {
+          "index": 543,
+          "name": "Chiclayo",
+          "population": 609400
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "CO",
+            "name": "Colombia",
+            "size": 1138914
+          },
+          {
+            "code": "PE",
+            "name": "Peru",
+            "size": 1285216
+          }
+        ],
+        "largestCode": "PE"
+      }
+    }
+  }
+}

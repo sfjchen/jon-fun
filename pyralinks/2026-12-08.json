@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-08",
+  "sourceDate": "2026-12-08",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "flag"
+      },
+      {
+        "text": "stone",
+        "clue": "flat slab of rock used for paving paths"
+      },
+      {
+        "text": "ship",
+        "clue": "lead ship of a fleet; company's best product"
+      },
+      {
+        "text": "wash",
+        "clue": "wash fabric with stones for a worn look"
+      },
+      {
+        "text": "wall",
+        "clue": "delay or block by refusing to answer"
+      },
+      {
+        "text": "wreck",
+        "clue": "destruction or sinking of a ship"
+      },
+      {
+        "text": "per",
+        "clue": "person or company that sends goods"
+      },
+      {
+        "text": "out",
+        "clue": "total failure; event ruined by rain"
+      },
+      {
+        "text": "basin",
+        "clue": "sink for washing hands and face"
+      },
+      {
+        "text": "flower",
+        "clue": "shy person left out at social events"
+      },
+      {
+        "text": "aby",
+        "clue": "small kangaroo-like Australian marsupial"
+      },
+      {
+        "text": "er",
+        "clue": "tow truck; person who destroys things"
+      },
+      {
+        "text": "age",
+        "clue": "debris left after a crash or disaster"
+      },
+      {
+        "text": "fume",
+        "clue": "fragrant liquid applied to the skin"
+      },
+      {
+        "text": "ambulate",
+        "clue": "walk about at a leisurely pace"
+      }
+    ]
+  }
+}

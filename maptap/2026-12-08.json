@@ -1,0 +1,151 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 900,
+  "sourceDate": "2026-12-08",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December8.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-08-melies",
+        "title": "The Camera Jam",
+        "name": "Paris, France",
+        "orangeText": "An 1800 ban on women wearing trousers lasted until 2013.",
+        "showTriviaPicture": "./assets/December8/georges1.jpeg",
+        "credit": "Public domain",
+        "p2": "./assets/December8/georges1.jpeg",
+        "c2": "Public domain",
+        "p3": "./assets/December8/georges2.jpeg",
+        "c3": "Rijksmuseum",
+        "p4": "./assets/December8/georges3.jpeg",
+        "c4": "Georges Méliès / Public domain",
+        "lat": 48.8566,
+        "lng": 2.3522,
+        "labelLat": 45,
+        "labelLng": -30,
+        "trivia": "Georges Méliès, born December 8, 1861, in Paris, France. His father owned a boot factory, but Georges was fascinated by magic.(p)In December 1895, Georges attended one of the first 'moving pictures' demonstrations by the Lumière brothers. He wanted to buy their machine, but they wouldn't sell him one. He bought a British film projector instead and adapted it into a camera.(p)One day, as he told it, his camera jammed while he was filming a street in Paris. When he played the film back, a bus seemed to transform into a hearse. Georges realized he could perform magic with a camera.(p)In 1902, he released \"A Trip to the Moon\", a film about astronomers who fire themselves out of a cannon and get to the moon. It became a worldwide sensation, and today, we think of it as the first great science fiction film.(p)But as filmmaking grew into a massive industry, his small business struggled. In 1923, frustrated and broke, Georges destroyed many of his negatives. He ended up selling toys and candy at a Paris railway station.(p)In 1929, 8 of his films, thought to be lost, turned up in a farm building. Fans rented a concert hall to show them. All 2,540 seats filled, and more than 1,000 people were turned away.(n)(n)In 1931, he was awarded France's Legion of Honor. Louis Lumière pinned it on him personally.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Georges_M%C3%A9li%C3%A8s",
+          "https://en.wikipedia.org/wiki/A_Trip_to_the_Moon"
+        ]
+      },
+      {
+        "id": "2026-12-08-mojsov",
+        "title": "The Active Part",
+        "name": "Belgrade, Serbia",
+        "orangeText": "Where the Sava River meets the Danube.",
+        "showTriviaPicture": "./assets/December8/svetlana1.jpeg",
+        "credit": "American Peptide Society",
+        "p2": "./assets/December8/svetlana1.jpeg",
+        "c2": "American Peptide Society",
+        "p3": "./assets/December8/svetlana2.jpeg",
+        "c3": "VinFuture Prize",
+        "p4": "./assets/December8/svetlana3.jpeg",
+        "c4": "The Rockefeller University",
+        "lat": 44.7872,
+        "lng": 20.4573,
+        "labelLat": 35,
+        "labelLng": 80,
+        "trivia": "Svetlana Mojsov, born December 8, 1947, in Skopje, Yugoslavia (now North Macedonia). She loved watching and keeping a list of all the butterflies and insects she could find. She studied chemistry at the University of Belgrade, and in 1972, she moved to New York to pursue a doctorate at Rockefeller University. Her advisor, Bruce Merrifield, would later win the Nobel Prize in Chemistry.(p)In 1983, Svetlana moved to Massachusetts General Hospital in Boston. Scientists were studying a hormone called GLP-1 to help regulate blood sugar. But they were struggling. Nobody knew exactly which part of the molecule was the active part. Svetlana figured it out. She synthesized her version, and showed that it caused the pancreas to release insulin. By 1992, experiments showed that GLP-1 could lower blood sugar in people with diabetes.(p)In 1996, Svetlana learned that the hospital had patented the research, listing her colleague Joel Habener as the sole inventor. Her name wasn't there. \"I didn't want to invalidate the patents. All I wanted was to be given the credit for what I did.\" It would take 10 years, but eventually, she was added as a co-inventor on four patents.(n)(n)Her discovery helped lay the foundation for the best-selling drugs in the world.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Svetlana_Mojsov",
+          "https://www.rockefeller.edu/news/35004-her-scientific-breakthrough-took-5-years-getting-credit-took-decades/",
+          "https://explorationpub.com/Journals/eds/Article/100869"
+        ]
+      },
+      {
+        "id": "2026-12-08-fatwa",
+        "title": "Say the Words",
+        "name": "Oran, Algeria",
+        "orangeText": "Ruled by Spain for most of 1509 - 1792.",
+        "showTriviaPicture": "./assets/December8/oran1.jpeg",
+        "credit": "Francisco Pradilla / Palacio del Senado, Madrid",
+        "p2": "./assets/December8/oran1.jpeg",
+        "c2": "Francisco Pradilla / Palacio del Senado, Madrid",
+        "p3": "./assets/December8/oran2.jpeg",
+        "c3": "Pedro Longás Bartibás (1915) / Internet Archive",
+        "p4": "./assets/December8/oran3.jpeg",
+        "c4": "CSIC Biblioteca Tomás Navarro Tomás / CC BY-SA 4.0",
+        "lat": 35.6969,
+        "lng": -0.6331,
+        "labelLat": 15,
+        "labelLng": 25,
+        "trivia": "In 1492, Granada, the last Muslim kingdom in Spain, surrendered to the Spanish monarchs Ferdinand and Isabella. As part of the surrender, Muslims were promised the freedom to continue practicing their religion. But within a decade, Muslims throughout Spain were ordered to convert to Christianity or leave. (p)This created a religious dilemma. What do you do when the laws of your country require you to violate the laws of your God? (p)Ahmad ibn Abi Jum'ah (born ~1450 in northwestern Algeria) was a professor of Islamic law. On December 8, 1504, he issued a ruling (a fatwa) for Muslims in Spain. If you're forced to drink wine, drink it. If you're forced to worship in a church, direct your prayers to Allah. If you're forced to renounce Islam, say the words, but don't believe them.(n)(n)In other words, he said, God knows what's in your heart. (p)His letter was secretly copied by generations of Muslims living under Christian rule. The last known copy is from 1609 ... the same year that King Philip III decided Muslims who had converted to Christianity, and their descendants, were all to be deported. ~300,000 people were forced to leave Spain in the next 5 years.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Oran_fatwa",
+          "https://en.wikipedia.org/wiki/Ahmad_ibn_Abi_Jum%27ah",
+          "https://en.wikipedia.org/wiki/Expulsion_of_the_Moriscos"
+        ]
+      },
+      {
+        "id": "2026-12-08-shaxian",
+        "title": "Tea Eggs and Wontons",
+        "name": "Xiamen, Fujian, China",
+        "orangeText": "Taiwan-held Kinmen is visible from its beaches.",
+        "showTriviaPicture": "./assets/December8/shaxian1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December8/shaxian1.jpeg",
+        "c2": "Wikipedia",
+        "p3": "./assets/December8/shaxian2.jpeg",
+        "c3": "Ethnojunkie",
+        "p4": "./assets/December8/shaxian3.jpeg",
+        "c4": "RADII",
+        "p5": "./assets/December8/shaxian4.jpeg",
+        "c5": "Instagram / chinese cooking demystified",
+        "lat": 24.4798,
+        "lng": 118.0894,
+        "labelLat": 38,
+        "labelLng": 150,
+        "trivia": "In the early 1990s, the people in Shaxian, a small county in southeastern China, were making a lot of money. They had informal lending circles, where neighbors pooled their savings and took turns borrowing from the pot. It got excessive ... people started using new loans to pay off old ones. (p)In 1992, the whole thing collapsed, and many lost their savings. Some fled town to escape their debts. One of them was Deng Shiqi, a former soldier. He ran a photo studio, and he owed more than 100,000 yuan (or, ~40 years of an average Chinese worker's pay).(p)He and his wife packed their cooking equipment, boarded a train, and went to Xiamen. They opened a tiny restaurant selling the food they knew from home ... pork wonton soup, noodles, and tea eggs. It was a Shaxian snack shop. And it was a huge hit.(p)Word spread. Relatives and neighbors began showing up, opening their own Shaxian snack shops across the province. Owners were making far more than they could earn back home. (p)In 1997, the local government began to help. Recipes got standardized, cooks were trained, and the expansion was organized to help Shaxian residents open restaurants across China. It also declared today, December 8, the Shaxian Snack Festival.(p)Today, there are ~100,000 Shaxian snack restaurants in 81 countries, generating billions in annual sales. Most of them are tiny, independently owned, family businesses.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Shaxian_delicacies",
+          "https://www.sixthtone.com/news/1001021",
+          "https://news.cgtn.com/news/2020-12-20/The-rise-of-a-Chinese-snack-giant-Wm3czvQFBS/index.html"
+        ]
+      },
+      {
+        "id": "2026-12-08-metallica",
+        "title": "Freeze 'Em All",
+        "name": "Villa las Estrellas, Antarctica",
+        "orangeText": "Residents must have their appendix removed before moving here.",
+        "showTriviaPicture": "./assets/December8/james1.jpeg",
+        "credit": "Facebook / 60s 70s 80s 90s Rock Paradise",
+        "p2": "./assets/December8/james2.jpeg",
+        "c2": "mticket.eu",
+        "p3": "./assets/December8/james3.jpeg",
+        "c3": "Metallica.com",
+        "p4": "./assets/December8/james4.jpeg",
+        "c4": "Reddit r/SnapshotHistory",
+        "p5": "./assets/December8/james5.jpeg",
+        "c5": "Facebook / Official Flat Earth & Globe Discussion",
+        "lat": -62.2008,
+        "lng": -58.963,
+        "labelLat": 10,
+        "labelLng": -100,
+        "trivia": "James Hetfield, born August 3, 1963, in Downey, California. His father was a truck driver, and his mother was an opera singer. When he was 13, his parents divorced. When he was 16, his mom died of cancer. (p)James found an outlet in music. In 1981, at 18, he co-founded a heavy metal band called Metallica with a Danish drummer named Lars Ulrich. They went on to sell more than 160 million albums, one of the best-selling bands in history. (p)Over the past 45 years, Metallica has played more than 2,000 concerts worldwide, which if you do the math, seems insane. On average, the band has played one concert per week. For more than 4 decades. (n)(n)In 2013, they'd performed across the world and on 6 continents. There was just one continent left ... Antarctica. (p)Antarctica is a pristine environment. There are strict environmental protections that everyone has agreed to. Including avoiding loud sounds. With the help of a Coca-Cola sponsorship, they built a small transparent dome for the concert. Instead of blasting music through giant speakers, they gave everyone headphones. (p)Today, December 8th, 2013, Metallica played here, in front of an audience of ~400 ... ~120 scientists, crew, and \"300 very curious penguins\". They were the first band in history to play on all 7 continents.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Freeze_%27Em_All",
+          "https://www.guinnessworldrecords.com/news/2013/12/metallica-become-first-band-to-play-on-seven-continents-with-antarctica-gig-53609",
+          "https://www.guinnessworldrecords.com/world-records/113181-first-musical-act-to-perform-a-concert-on-every-continent"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-08-melies",
+      "2026-12-08-mojsov",
+      "2026-12-08-fatwa",
+      "2026-12-08-shaxian",
+      "2026-12-08-metallica"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}
