@@ -296,7 +296,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
           <button
             type="button"
             onClick={() => startRound(0)}
-            className="mt-2 rounded-xl bg-[var(--ink)] px-6 py-3 text-sm font-semibold text-[var(--ink-paper)] transition hover:opacity-90"
+            className="mt-2 rounded-xl bg-neutral-900 px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90 dark:bg-white dark:text-neutral-900"
           >
             Start Game (Enter)
           </button>
