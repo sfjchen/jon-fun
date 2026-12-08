@@ -37,6 +37,7 @@ import { replayDailyRoll } from '../daily-roll'
 import { PLAIN_MAX_POINTS, PLAIN_ROUNDS, replayPlain } from '../plain'
 import { NOILLIRK_MAX_POINTS, NOILLIRK_ROUNDS, replayNoillirk } from '../noillirk'
 import { PERCEPTLE_EVENTS, replayPerceptle } from '../perceptle'
+import { replayWonderhops, WONDERHOPS_MODES, WONDERHOPS_ROUNDS } from '../wonderhops'
 import { replayPoople } from '../poople'
 import { STATLAS_MAX_SCORE, STATLAS_ROUNDS, replayStatlas } from '../statlas'
 import { WORLD_WARP_CHOICES, WORLD_WARP_ROUNDS, replayWorldWarp } from '../world-warp'
@@ -51,6 +52,7 @@ import { dailyRollForDay } from './daily-roll'
 import { plainForDay } from './plain'
 import { noillirkForDay } from './noillirk'
 import { perceptleForDay } from './perceptle'
+import { wonderhopsForDay } from './wonderhops'
 import { poopleForDay } from './poople'
 import { statlasForDay } from './statlas'
 import { worldWarpForDay } from './world-warp'
@@ -466,6 +468,18 @@ export const VERIFIERS: Record<GameId, Verifier> = {
               puzzleId: String(sheet.editionId),
             },
           }
+    },
+  ),
+  wonderhops: verifier(
+    z.object({
+      mode: z.enum(WONDERHOPS_MODES),
+      answers: z.array(z.string().max(120)).length(WONDERHOPS_ROUNDS),
+    }),
+    async (day, moves, sent) => {
+      await wonderhopsForDay(day)
+      const { score, hops } = replayWonderhops(day, moves.mode, moves.answers)
+      const solved = hops.some((h) => h.score > 0)
+      return { score, stats: { solved, ...(sent.seconds != null ? { seconds: sent.seconds } : {}) } }
     },
   ),
   // Perceptle scores the 5 raw errors the player measured, since the taps and drags themselves are not replayable.

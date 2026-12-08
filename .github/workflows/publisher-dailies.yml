@@ -50,6 +50,8 @@ jobs:
             kabloom/$day originals-watch/$day; do
             poople/$day crowdict/$day fermi/$day headcount/$yday famous/$day \
             kabloom/$day originals-watch/$day world-warp/$day; do
+            poople/$day crowdict/$day fermi/$day headcount/$yday famous/$day \
+            kabloom/$day wonderhops/$day originals-watch/$day; do
             [[ -f .publisher-editions/$key.json || -f .publisher-editions/$key.attempted ]] || missing+=" $key"
           done
           echo "Missing:${missing:- none}"
@@ -116,6 +118,7 @@ jobs:
           capture "plain $YDAY" "plain/$YDAY" 3 node --import tsx scripts/import-plain.mjs "$YDAY"
           capture daily-roll "daily-roll/$DAY" 3 node --import tsx scripts/import-daily-roll.mjs "$DAY"
           capture perceptle "perceptle/$DAY" 3 node --import tsx scripts/import-perceptle.mjs "$DAY"
+          capture wonderhops "wonderhops/$DAY" 3 node --import tsx scripts/import-wonderhops.mjs "$DAY"
           capture poople "poople/$DAY" 3 node --import tsx scripts/import-poople.mjs "$DAY"
           capture world-warp "world-warp/$DAY" 3 node --import tsx scripts/import-world-warp.mjs "$DAY"
           capture pyralinks "pyralinks/$DAY" 3 node --import tsx scripts/import-pyralinks.mjs "$DAY"

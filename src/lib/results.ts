@@ -36,10 +36,19 @@ export type GameId =
   | 'statlas'
   | 'world-warp'
   | 'pyralinks'
+  | 'wonderhops'
 export const GAMES: Record<
   GameId,
   { title: string; url: string; max: number; unit: string; rules: string; lowerIsBetter?: boolean }
 > = {
+  wonderhops: {
+    title: 'Wonderhops',
+    url: '/games/wonderhops',
+    max: 700,
+    unit: 'pts',
+    rules:
+      'Pick a direction (Sky, Abyss, Past, Future) and answer 7 open-ended prompts in 30 seconds each.',
+  },
   kabloom: {
     title: 'Kabloom',
     url: '/games/kabloom',
@@ -278,6 +287,7 @@ export const BETA_IDS: GameId[] = [
   'statlas',
   'world-warp',
   'pyralinks',
+  'wonderhops',
 ]
 /** Every game with a daily puzzle and a verified score, Daily first. Each shelf lists its own in this order. */
 export const GAME_IDS: GameId[] = [...DAILY_IDS, ...BETA_IDS]
@@ -349,6 +359,7 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'world-warp') return `${score} / 5`
   if (game === 'pyralinks') return `${score} moves`
   if (game === 'maptap' || game === 'perceptle') return `${score}/${GAMES[game].max}`
+  if (game === 'maptap' || game === 'perceptle' || game === 'wonderhops') return `${score}/${GAMES[game].max}`
   return game === 'mini'
     ? score > 0
       ? formatTime(Math.round(score))

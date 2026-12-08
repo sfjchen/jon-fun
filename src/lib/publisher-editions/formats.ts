@@ -20,6 +20,7 @@ export const publisherGames = [
   'pyralinks',
   'perceptle',
   'statlas',
+  'wonderhops',
   'travle',
   'worldle',
   'maptap',
@@ -183,6 +184,12 @@ export const perceptleEdition = z.looseObject({
   events: z.array(z.enum(perceptleEventIds)).length(5),
 })
 export type PerceptleEdition = z.infer<typeof perceptleEdition>
+
+export const wonderhopsEdition = z.looseObject({
+  seed: z.string().trim().min(1),
+  modes: z.array(z.enum(['sky', 'abyss', 'past', 'future'])).length(4),
+})
+export type WonderhopsEdition = z.infer<typeof wonderhopsEdition>
 
 export const poopleEdition = z.looseObject({
   startWord: z.string().regex(/^[a-z]{4}$/),
@@ -527,6 +534,7 @@ export function validatePublisherEdition(game: PublisherGame, sourceDate: string
       throw new Error('Plain answer table has a different date or round')
   }
   if (game === 'perceptle') perceptleEdition.parse(payload)
+  if (game === 'wonderhops') wonderhopsEdition.parse(payload)
   if (game === 'poople') poopleEdition.parse(payload)
   if (game === 'statlas') statlasEdition.parse(payload)
   if (game === 'pyralinks') pyralinksEdition.parse(payload)

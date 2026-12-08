@@ -27,6 +27,7 @@ import type { FermiPuzzle } from '@/lib/daily/fermi'
 import type { WorldlePuzzle } from '@/lib/daily/worldle'
 import type { DailyRollPuzzle } from '@/lib/daily/daily-roll'
 import type { PerceptlePuzzle } from '@/lib/daily/perceptle'
+import type { WonderhopsPuzzle } from '@/lib/daily/wonderhops'
 import type { PooplePuzzle } from '@/lib/daily/poople'
 import type { StatlasPuzzle } from '@/lib/daily/statlas'
 import type { PyralinksSheet } from '@/lib/daily/pyralinks'
@@ -43,6 +44,7 @@ const LOAD = {
   worldle: () => import('@/app/games/worldle/play'),
   'daily-roll': () => import('@/app/games/daily-roll/play'),
   perceptle: () => import('@/app/games/perceptle/play'),
+  wonderhops: () => import('@/components/daily/WonderhopsPlay'),
   poople: () => import('@/app/games/poople/play'),
   statlas: () => import('@/components/daily/StatlasPlay'),
   'world-warp': () => import('@/components/daily/WorldWarpPlay'),
@@ -69,6 +71,7 @@ const FermiPlay = dynamic(LOAD.fermi)
 const WorldlePlay = dynamic(LOAD.worldle)
 const DailyRollPlay = dynamic(LOAD['daily-roll'])
 const PerceptlePlay = dynamic(LOAD.perceptle)
+const WonderhopsPlay = dynamic(LOAD.wonderhops)
 const PooplePlay = dynamic(LOAD.poople)
 const StatlasPlay = dynamic(LOAD.statlas)
 const PyralinksPlay = dynamic(LOAD.pyralinks)
@@ -128,6 +131,10 @@ const HOW: Record<DailyGameId, string[]> = {
   perceptle: [
     '5 quick tests: count the dots, mark where the ball lands, set an angle, keep a beat and split a line.',
     'Each scores up to 100 by how close you were. Fridays are harder.',
+  ],
+  wonderhops: [
+    'Pick a direction: Sky (common), Abyss (rare), Past (oldest), or Future (newest).',
+    'Answer 7 open-ended prompts in 30 seconds each.',
   ],
   poople: [
     'Change 1 letter at a time to turn the start word into POOP. Every step must be a real 4-letter word.',
@@ -335,6 +342,19 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
       )}
       {data && game === 'perceptle' && (
         <PerceptlePlay key={key} puzzle={data.puzzle as PerceptlePuzzle} dailyDay={day} />
+      )}
+      {data && game === 'wonderhops' && (
+        <WonderhopsPlay
+          key={key}
+          puzzle={data.puzzle as WonderhopsPuzzle}
+          onFinish={({ score, stats, moves }) => {
+            void fetch('/api/results', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ game: 'wonderhops', day, score, stats, moves }),
+            })
+          }}
+        />
       )}
       {data && game === 'poople' && <PooplePlay key={key} puzzle={data.puzzle as PooplePuzzle} dailyDay={day} />}
       {data && game === 'statlas' && <StatlasPlay key={key} puzzle={data.puzzle as StatlasPuzzle} dailyDay={day} />}

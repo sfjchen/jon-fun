@@ -48,6 +48,9 @@ export async function dailyPuzzle(
   if (game === 'statlas') {
     const { statlasForDay } = await import('./statlas')
     const puzzle = await statlasForDay(day)
+  if (game === 'wonderhops') {
+    const { wonderhopsForDay } = await import('./wonderhops')
+    const puzzle = await wonderhopsForDay(day)
     return { day, sourceDate: puzzle.date, puzzle }
   }
   if (game === 'poople') {
