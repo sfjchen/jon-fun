@@ -143,9 +143,11 @@ const HOW: Record<DailyGameId, string[]> = {
   statlas: [
     'The land on each 3D globe stands as high as one statistic. Pick which statistic it is.',
     'There are 5 globes a day, 100 points each (500 max). Turn and zoom the globe, or press H for flat mode and B for borders.',
+  ],
   'world-warp': [
     'Each round shows a world map where every country is resized in proportion to a mystery statistic.',
     'Pick which of the 4 statistics produced the warped map across 5 daily rounds.',
+  ],
   pyralinks: [
     'Swap tiles across the 15-node pyramid until every parent-child link is valid.',
     'Right-click any tile to lock it in place. Fewer moves is better.',
@@ -221,6 +223,7 @@ const UNAVAILABLE_STYLE: Partial<Record<DailyGameId, { card: string; btn: string
   statlas: {
     card: 'rounded-xl border border-indigo-200/60 bg-[#f4f5fc] p-5 text-[#1e2238] dark:border-indigo-900/50 dark:bg-[#191b2a] dark:text-[#eef0ff]',
     btn: 'mt-3 inline-flex min-h-10 items-center rounded-lg bg-[#454bb8] px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110',
+  },
   pyralinks: {
     card: 'rounded-xl border border-white/15 bg-[#21071b] p-5 text-[#f5eef3]',
     btn: 'mt-3 inline-flex min-h-10 items-center rounded-lg bg-[#f97316] px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110',

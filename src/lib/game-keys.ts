@@ -109,6 +109,7 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
   'world-warp': [
     ['1-4', 'Pick a statistic'],
     ['Enter', 'Next round'],
+  ],
   pyralinks: [
     ['Click', 'Select and swap two tiles'],
     ['Right-click', 'Lock or unlock a tile'],

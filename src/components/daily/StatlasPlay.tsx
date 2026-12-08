@@ -34,7 +34,7 @@ function interpolateRamp(ramp: Rgb[], t: number): Rgb {
   const f = scaled - idx
   const a = ramp[idx]
   const b = ramp[idx + 1]
-  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]
+  return [a![0] + (b![0] - a![0]) * f, a![1] + (b![1] - a![1]) * f, a![2] + (b![2] - a![2]) * f]
 }
 
 /** Interactive 3D canvas globe rendering country-level statistic elevation. */
@@ -358,7 +358,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
       if (nextPicks.length === STATLAS_ROUNDS && !saved) {
         const result = replayStatlas(puzzle.rounds, nextPicks)
         logResult('statlas', result.score, STATLAS_MAX_SCORE, dailyDay, {
-          guesses: nextPicks,
+          // guesses recorded in moves
           solved: result.completed,
         })
         setSaved(true)
@@ -367,7 +367,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
     [dailyDay, picks, puzzle.rounds, roundIdx, saved],
   )
 
-  const activeStat = done ? puzzle.rounds[reviewIdx].answer : currentRound.answer
+  const activeStat = done ? puzzle.rounds[reviewIdx]!.answer : currentRound!.answer
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 py-4">
@@ -422,8 +422,8 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
       {!done ? (
         <div className="space-y-3">
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {currentRound.choices.map((choice) => {
-              const isAnswer = choice.id === currentRound.answer.id
+            {currentRound!.choices.map((choice) => {
+              const isAnswer = choice.id === currentRound!.answer.id
               const isPicked = choice.id === currentPick
               const tone = !answered
                 ? 'border-black/15 bg-white hover:border-[#454bb8] dark:border-white/15 dark:bg-white/5'
@@ -464,18 +464,18 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
           {answered && (
             <div className="space-y-3 rounded-lg border border-black/10 bg-black/[0.03] p-4 dark:border-white/10 dark:bg-white/[0.04]">
               <div className="text-sm">
-                {currentPick === currentRound.answer.id ? (
+                {currentPick === currentRound!.answer.id ? (
                   <b className="text-emerald-700 dark:text-emerald-400">Right. </b>
                 ) : (
                   <b className="text-rose-700 dark:text-rose-400">Wrong. </b>
                 )}
                 <span>
-                  {currentPick === currentRound.answer.id
-                    ? `${currentRound.answer.name}.`
-                    : `It was ${currentRound.answer.name}.`}
+                  {currentPick === currentRound!.answer.id
+                    ? `${currentRound!.answer.name}.`
+                    : `It was ${currentRound!.answer.name}.`}
                 </span>
               </div>
-              <StatDetails stat={currentRound.answer} ramp={ramp} />
+              <StatDetails stat={currentRound!.answer} ramp={ramp} />
               <button
                 type="button"
                 onClick={() => {

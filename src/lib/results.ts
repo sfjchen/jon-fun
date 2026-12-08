@@ -121,6 +121,7 @@ export const GAMES: Record<
     max: 5,
     unit: 'of 5',
     rules: 'Guess which statistic resized the world map across 5 rounds.',
+  },
   pyralinks: {
     title: 'Pyralinks',
     url: '/games/pyralinks',
@@ -288,6 +289,7 @@ export const BETA_IDS: GameId[] = [
   'world-warp',
   'pyralinks',
   'wonderhops',
+  'noillirk',
 ]
 /** Every game with a daily puzzle and a verified score, Daily first. Each shelf lists its own in this order. */
 export const GAME_IDS: GameId[] = [...DAILY_IDS, ...BETA_IDS]
@@ -358,8 +360,7 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'maptap' || game === 'perceptle' || game === 'statlas') return `${score}/${GAMES[game].max}`
   if (game === 'world-warp') return `${score} / 5`
   if (game === 'pyralinks') return `${score} moves`
-  if (game === 'maptap' || game === 'perceptle') return `${score}/${GAMES[game].max}`
-  if (game === 'maptap' || game === 'perceptle' || game === 'wonderhops') return `${score}/${GAMES[game].max}`
+  if (game === 'wonderhops') return `${score}/${GAMES[game].max}`
   return game === 'mini'
     ? score > 0
       ? formatTime(Math.round(score))

@@ -5,7 +5,7 @@ import {
   STATLAS_ROUNDS,
   replayStatlas,
   statlasEditionNumber,
-} from '../src/lib/statlas.ts'
+} from '../src/lib/statlas'
 import type { StatlasRound } from '../src/lib/publisher-editions/formats.ts'
 
 function makeRounds(): StatlasRound[] {
@@ -50,11 +50,11 @@ test('replayStatlas scores 100 per correct globe up to 500', () => {
   assert.equal(perfect.completed, true)
 
   const partial = replayStatlas(rounds, [
-    rounds[0].answer.id,
-    rounds[1].choices[1].id,
-    rounds[2].answer.id,
-    rounds[3].choices[2].id,
-    rounds[4].answer.id,
+    rounds[0]!.answer.id,
+    rounds[1]!.choices[1]!.id,
+    rounds[2]!.answer.id,
+    rounds[3]!.choices[2]!.id,
+    rounds[4]!.answer.id,
   ])
   assert.equal(partial.score, 300)
   assert.equal(partial.correctCount, 3)

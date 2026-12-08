@@ -18,7 +18,7 @@ export const STATLAS_NIGHT_RAMP: [number, number, number][] = [
 export function statlasEditionNumber(day: string): number {
   const start = Date.UTC(2026, 10, 28)
   const [y, m, d] = day.split('-').map(Number)
-  const target = Date.UTC(y, m - 1, d)
+  const target = Date.UTC(y!, m! - 1, d!)
   return Math.max(1, Math.floor((target - start) / 86_400_000) + 1)
 }
 

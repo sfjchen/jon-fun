@@ -73,6 +73,11 @@ export function PageShell({ children }: PageShellProps) {
     '/games/orbs/archive',
     '/games/orbs/archive/play',
     '/games/spelling-bee',
+    '/games/statlas',
+    '/games/world-warp',
+    '/games/pyralinks',
+    '/games/wonderhops',
+    '/games/noillirk',
     '/games/connections/daily',
     '/leaderboards',
     '/games/daily-log',
@@ -89,6 +94,16 @@ export function PageShell({ children }: PageShellProps) {
             ? 'bee'
             : pathname === '/games/krillion'
               ? 'krillion'
+              : pathname === '/games/statlas'
+                ? 'statlas'
+                : pathname === '/games/world-warp'
+                  ? 'world-warp'
+                  : pathname === '/games/pyralinks'
+                    ? 'pyralinks'
+                    : pathname === '/games/wonderhops'
+                      ? 'wonderhops'
+                      : pathname === '/games/noillirk'
+                        ? 'noillirk'
               : pathname === '/games/anthropeum'
                 ? 'anthropeum'
                 : pathname === '/games/wordle'
