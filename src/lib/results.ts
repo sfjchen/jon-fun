@@ -306,12 +306,8 @@ export const SHELVES: Record<Shelf, { title: string; ids: GameId[] }> = {
 /** Storage prefix for the last day an unscored shelf link was opened in this browser, which fills its circle. */
 export const LINK_OPENED = 'sfjc_link_opened:'
 export const SHELF_LINKS: Record<Shelf, { id: string; title: string; url: string }[]> = {
-  daily: [{ id: 'noillirk', title: 'Noillirk', url: '/games/noillirk' }],
-  beta: [
-    { id: 'statlas', title: 'Statlas', url: 'https://geographido.com/statlas' },
-    { id: 'pyralinks', title: 'Pyralinks', url: 'https://www.pyralinks.com' },
-    { id: 'wonderhop', title: 'Wonderhop: Past / Future', url: 'https://wonderhop.io/en/oldest-or-newest-game' },
-  ],
+  daily: [],
+  beta: [],
 }
 /**
  * Returns the shelf a game sits on.

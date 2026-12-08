@@ -171,15 +171,7 @@ export default function ScoreTable({
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  const key = `${width}|${games.join()}|${rows.length}|${names.length}`
-  const [fit, setFit] = useState({ key, bands: 1 })
-  const bands = fit.key === key ? fit.bands : 1
-  useLayoutEffect(() => {
-    const el = box.current
-    if (el && width && el.scrollWidth > el.clientWidth + 1 && bands < games.length) setFit({ key, bands: bands + 1 })
-  }, [key, bands, width, games.length])
-  const per = Math.ceil(games.length / bands)
-  const chunks = Array.from({ length: Math.ceil(games.length / per) }, (_, i) => games.slice(i * per, (i + 1) * per))
+  const chunks = [games]
   return (
     <div ref={box} className="-mx-1 overflow-x-auto">
       <table className="w-full border-separate border-spacing-0 text-xs">
