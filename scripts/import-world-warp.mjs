@@ -30,7 +30,8 @@ function decodeMap(data) {
         return path.join('') + 'Z'
       })
       .join('')
-    const { rings: _rings, ...meta } = c
+    const meta = { ...c }
+    delete meta.rings
     countries[id] = { ...meta, d }
   }
   return { ...data, countries }

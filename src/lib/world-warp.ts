@@ -5,6 +5,8 @@
 
 export const WORLD_WARP_ROUNDS = 5
 export const WORLD_WARP_CHOICES = 4
+export const WORLD_WARP_POINTS_PER_ROUND = 100
+export const WORLD_WARP_MAX_POINTS = WORLD_WARP_ROUNDS * WORLD_WARP_POINTS_PER_ROUND
 
 export type WorldWarpChoice = {
   id: string
@@ -40,6 +42,7 @@ export type WorldWarpPuzzle = {
   day: string
   countryMeta: Record<string, WorldWarpCountryMeta>
   rounds: WorldWarpRound[]
+  referenceCountries?: Record<string, string>
 }
 
 /**

@@ -1,14 +1,16 @@
 /**
  * Statlas player: 5 daily 3D globes where land elevation represents a mystery
- * country-level statistic, with 4 choices per globe and automatic score saving.
+ * country-level statistic, rendered with Natural Earth borders, licensed cube-map
+ * relief, wave-rising columns, Share action, and verified score saving.
  */
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
+import { runKey } from '@/lib/daily/saved-run'
 import type { StatlasPuzzle } from '@/lib/daily/statlas'
 import type { StatlasStatMeta } from '@/lib/publisher-editions/formats'
-import { logResult } from '@/lib/results'
+import { RESULT_QUEUED, RESULTS_CHANGED, getPlayer, isPracticeResult, logResult, pendingResults } from '@/lib/results'
 import {
   STATLAS_MAX_SCORE,
   STATLAS_NIGHT_RAMP,
@@ -17,11 +19,209 @@ import {
   replayStatlas,
 } from '@/lib/statlas'
 
-const STAT_DIR = 'https://geographido.com/data/geo/stat-globe/'
 const FLAT_KEY = 'sfjc-statlas-flat'
 const BORDERS_KEY = 'sfjc-statlas-borders'
+const STORAGE_EVENT = 'sfjc-statlas-pref'
+const DEG = Math.PI / 180
+const SEA_LEVEL = 64
+const MIN_ZOOM = 0.75
+const MAX_ZOOM = 3.5
 
 type Rgb = [number, number, number]
+
+type Basemap = {
+  land?: { type: 'MultiPolygon'; coordinates: number[][][][] }
+  lakes?: { type: 'MultiPolygon'; coordinates: number[][][][] }
+  borders?: { type: 'MultiLineString'; coordinates: number[][][] }
+  coast?: { type: 'MultiLineString'; coordinates: number[][][] }
+}
+
+type CubeRelief = {
+  size: number
+  faces: Uint8Array[]
+}
+
+type SamplePoint = {
+  x: number
+  y: number
+  z: number
+  rand: number
+}
+
+const SAMPLE_POINTS: SamplePoint[] = (() => {
+  const count = 2600
+  const golden = Math.PI * (3 - Math.sqrt(5))
+  const out: SamplePoint[] = []
+  for (let i = 0; i < count; i++) {
+    const y = 1 - (i / (count - 1)) * 2
+    const r = Math.sqrt(Math.max(0, 1 - y * y))
+    const theta = golden * i
+    const x = Math.cos(theta) * r
+    const z = Math.sin(theta) * r
+    const hash = Math.sin(i * 12.9898 + 78.233) * 43758.5453
+    out.push({ x, y, z, rand: hash - Math.floor(hash) })
+  }
+  return out
+})()
+
+let cachedBasemap: Promise<Basemap> | null = null
+const reliefCache = new Map<string, Promise<CubeRelief>>()
+
+/** Loads and caches the Natural Earth basemap (coastlines and country borders). */
+function loadBasemap(): Promise<Basemap> {
+  return (cachedBasemap ??= fetch('/maps/basemap/world-lo.json')
+    .then((r) => {
+      if (!r.ok) throw new Error('Basemap unavailable')
+      return r.json() as Promise<Basemap>
+    })
+    .catch((err) => {
+      cachedBasemap = null
+      throw err
+    }))
+}
+
+/** Loads and caches the 6 cube-map height faces for a statistic from our relief relay. */
+function loadCubeRelief(statId: string): Promise<CubeRelief> {
+  const existing = reliefCache.get(statId)
+  if (existing) return existing
+  const promise = Promise.all(
+    [0, 1, 2, 3, 4, 5].map(async (face) => {
+      const url = `/api/daily/statlas/relief?stat=${encodeURIComponent(statId)}&face=${face}`
+      const res = await fetch(url)
+      if (!res.ok) throw new Error(`Relief tile ${face} returned HTTP ${res.status}`)
+      const blob = await res.blob()
+      const bmp = await createImageBitmap(blob, { colorSpaceConversion: 'none' })
+      const off = document.createElement('canvas')
+      off.width = bmp.width
+      off.height = bmp.height
+      const octx = off.getContext('2d', { willReadFrequently: true })
+      if (!octx) throw new Error('No 2D canvas context')
+      octx.drawImage(bmp, 0, 0)
+      bmp.close()
+      const data = octx.getImageData(0, 0, off.width, off.height).data
+      const ch = new Uint8Array(off.width * off.height)
+      for (let i = 0; i < ch.length; i++) ch[i] = data[i * 4]!
+      return { size: off.width, ch }
+    }),
+  )
+    .then((parts) => ({ size: parts[0]!.size, faces: parts.map((p) => p.ch) }))
+    .catch((err) => {
+      reliefCache.delete(statId)
+      throw err
+    })
+  reliefCache.set(statId, promise)
+  return promise
+}
+
+/** Samples a cube-map height byte (0..255; <=64 is sea/flat) for a unit sphere direction. */
+function sampleCubeDir(relief: CubeRelief, x: number, y: number, z: number): number {
+  const ax = Math.abs(x)
+  const ay = Math.abs(y)
+  const az = Math.abs(z)
+  let face = 0
+  let sc = 0
+  let tc = 0
+  let ma = 1
+  if (ax >= ay && ax >= az) {
+    ma = ax || 1
+    if (x > 0) {
+      face = 0
+      sc = -z
+      tc = -y
+    } else {
+      face = 1
+      sc = z
+      tc = -y
+    }
+  } else if (ay >= az) {
+    ma = ay || 1
+    if (y > 0) {
+      face = 2
+      sc = x
+      tc = z
+    } else {
+      face = 3
+      sc = x
+      tc = -z
+    }
+  } else {
+    ma = az || 1
+    if (z > 0) {
+      face = 4
+      sc = x
+      tc = -y
+    } else {
+      face = 5
+      sc = -x
+      tc = -y
+    }
+  }
+  const u = 0.5 * (sc / ma + 1)
+  const v = 0.5 * (tc / ma + 1)
+  const s = relief.size
+  const px = Math.min(s - 1, Math.max(0, Math.floor(u * s)))
+  const py = Math.min(s - 1, Math.max(0, Math.floor(v * s)))
+  return relief.faces[face]![py * s + px]!
+}
+
+/** Reads a boolean preference from localStorage without SSR hydration mismatch. */
+function useLocalPref(key: string, defaultValue: boolean): [boolean, () => void] {
+  const value = useSyncExternalStore(
+    (cb) => {
+      const onStorage = (e: StorageEvent) => {
+        if (e.key === null || e.key === key) cb()
+      }
+      window.addEventListener('storage', onStorage)
+      window.addEventListener(STORAGE_EVENT, cb)
+      return () => {
+        window.removeEventListener('storage', onStorage)
+        window.removeEventListener(STORAGE_EVENT, cb)
+      }
+    },
+    () => {
+      try {
+        const raw = localStorage.getItem(key)
+        if (raw === null) return defaultValue
+        return raw === 'yes'
+      } catch {
+        return defaultValue
+      }
+    },
+    () => defaultValue,
+  )
+
+  const toggle = useCallback(() => {
+    try {
+      const current = localStorage.getItem(key)
+      const curBool = current === null ? defaultValue : current === 'yes'
+      const next = !curBool
+      localStorage.setItem(key, next ? 'yes' : 'no')
+      window.dispatchEvent(new Event(STORAGE_EVENT))
+    } catch {
+      // Ignore storage errors in restricted environments.
+    }
+  }, [defaultValue, key])
+
+  return [value, toggle]
+}
+
+/** Tracks whether results remain queued locally for sync status accuracy. */
+function usePendingSync(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      window.addEventListener(RESULT_QUEUED, cb)
+      window.addEventListener(RESULTS_CHANGED, cb)
+      window.addEventListener('storage', cb)
+      return () => {
+        window.removeEventListener(RESULT_QUEUED, cb)
+        window.removeEventListener(RESULTS_CHANGED, cb)
+        window.removeEventListener('storage', cb)
+      }
+    },
+    () => pendingResults() > 0 && !!getPlayer(),
+    () => false,
+  )
+}
 
 /** Converts a normalized [0..1] RGB tuple into a CSS rgb() string. */
 function rgbCss(c: Rgb): string {
@@ -37,6 +237,129 @@ function interpolateRamp(ramp: Rgb[], t: number): Rgb {
   const a = ramp[idx]!
   const b = ramp[idx + 1]!
   return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]
+}
+
+/** Builds orthonormal camera basis vectors for orthographic globe viewing at (lat, lon). */
+function cameraBasis(lat: number, lon: number) {
+  const phi0 = lat * DEG
+  const lam0 = lon * DEG
+  const cosPhi = Math.cos(phi0)
+  const sinPhi = Math.sin(phi0)
+  const cosLam = Math.cos(lam0)
+  const sinLam = Math.sin(lam0)
+  const front: [number, number, number] = [cosPhi * cosLam, sinPhi, cosPhi * sinLam]
+  const right: [number, number, number] = [-sinLam, 0, cosLam]
+  const up: [number, number, number] = [-sinPhi * cosLam, cosPhi, -sinPhi * sinLam]
+  return { front, right, up }
+}
+
+/** Draws a geographic MultiLineString clipped cleanly at the sphere horizon. */
+function drawSphereLines(
+  ctx: CanvasRenderingContext2D,
+  lines: readonly number[][][],
+  basis: ReturnType<typeof cameraBasis>,
+  cx: number,
+  cy: number,
+  radius: number,
+) {
+  const { front, right, up } = basis
+  ctx.beginPath()
+  for (const line of lines) {
+    let penDown = false
+    let prev: { x: number; y: number; z: number; vx: number; vy: number; vz: number } | null = null
+    for (let i = 0; i < line.length; i++) {
+      const [lon, lat] = line[i]!
+      const phi = lat! * DEG
+      const lam = lon! * DEG
+      const cp = Math.cos(phi)
+      const x = cp * Math.cos(lam)
+      const y = Math.sin(phi)
+      const z = cp * Math.sin(lam)
+      const vz = x * front[0] + y * front[1] + z * front[2]
+      const vx = x * right[0] + y * right[1] + z * right[2]
+      const vy = x * up[0] + y * up[1] + z * up[2]
+      const cur = { x, y, z, vx, vy, vz }
+      if (vz >= 0) {
+        if (!penDown && prev && prev.vz < 0) {
+          const t = prev.vz / (prev.vz - vz)
+          const hx = prev.vx + (vx - prev.vx) * t
+          const hy = prev.vy + (vy - prev.vy) * t
+          const hLen = Math.hypot(hx, hy) || 1
+          ctx.moveTo(cx + (hx / hLen) * radius, cy - (hy / hLen) * radius)
+        }
+        if (!penDown && (!prev || prev.vz >= 0)) {
+          ctx.moveTo(cx + vx * radius, cy - vy * radius)
+        } else {
+          ctx.lineTo(cx + vx * radius, cy - vy * radius)
+        }
+        penDown = true
+      } else {
+        if (penDown && prev && prev.vz >= 0) {
+          const t = prev.vz / (prev.vz - vz)
+          const hx = prev.vx + (vx - prev.vx) * t
+          const hy = prev.vy + (vy - prev.vy) * t
+          const hLen = Math.hypot(hx, hy) || 1
+          ctx.lineTo(cx + (hx / hLen) * radius, cy - (hy / hLen) * radius)
+        }
+        penDown = false
+      }
+      prev = cur
+    }
+  }
+  ctx.stroke()
+}
+
+/** Draws a geographic MultiPolygon clipped cleanly to the visible hemisphere disc. */
+function fillSpherePolygons(
+  ctx: CanvasRenderingContext2D,
+  polys: readonly number[][][][],
+  basis: ReturnType<typeof cameraBasis>,
+  cx: number,
+  cy: number,
+  radius: number,
+) {
+  const { front, right, up } = basis
+  ctx.beginPath()
+  for (const poly of polys) {
+    const ring = poly[0]
+    if (!ring || ring.length < 3) continue
+    let anyFront = false
+    for (let i = 0; i < ring.length; i += Math.max(1, Math.floor(ring.length / 8))) {
+      const [lon, lat] = ring[i]!
+      const phi = lat! * DEG
+      const lam = lon! * DEG
+      const cp = Math.cos(phi)
+      const vz = cp * Math.cos(lam) * front[0] + Math.sin(phi) * front[1] + cp * Math.sin(lam) * front[2]
+      if (vz > -0.15) {
+        anyFront = true
+        break
+      }
+    }
+    if (!anyFront) continue
+    for (let i = 0; i < ring.length; i++) {
+      const [lon, lat] = ring[i]!
+      const phi = lat! * DEG
+      const lam = lon! * DEG
+      const cp = Math.cos(phi)
+      const x = cp * Math.cos(lam)
+      const y = Math.sin(phi)
+      const z = cp * Math.sin(lam)
+      const vz = x * front[0] + y * front[1] + z * front[2]
+      let vx = x * right[0] + y * right[1] + z * right[2]
+      let vy = x * up[0] + y * up[1] + z * up[2]
+      if (vz < 0) {
+        const len = Math.hypot(vx, vy) || 1
+        vx /= len
+        vy /= len
+      }
+      const sx = cx + vx * radius
+      const sy = cy - vy * radius
+      if (i === 0) ctx.moveTo(sx, sy)
+      else ctx.lineTo(sx, sy)
+    }
+    ctx.closePath()
+  }
+  ctx.fill()
 }
 
 /** Interactive 3D canvas globe rendering country-level statistic elevation and tools. */
@@ -59,16 +382,92 @@ function StatlasGlobe({
   infoStat: StatlasStatMeta | null
   onCloseInfo: () => void
 }) {
+  const wrapRef = useRef<HTMLDivElement | null>(null)
+  const toolsRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const sphereBufRef = useRef<HTMLCanvasElement | null>(null)
+  const sphereImgRef = useRef<ImageData | null>(null)
+  const [size, setSize] = useState(340)
   const [rot, setRot] = useState({ lat: 18, lon: 15 })
-  const [zoom, setZoom] = useState(0.85)
-  const [grow, setGrow] = useState(flat ? 0 : 1)
-  const [loading, setLoading] = useState(true)
+  const [zoom, setZoom] = useState(0.95)
+  const [basemap, setBasemap] = useState<Basemap | null>(null)
+  const [reliefState, setReliefState] = useState<
+    { statId: string; status: 'ready'; relief: CubeRelief } | { statId: string; status: 'error' } | null
+  >(null)
+  const [retryTick, setRetryTick] = useState(0)
+  const [drawTick, setDrawTick] = useState(0)
+
+  const growRef = useRef(flat ? 0 : 1)
+  const animStatRef = useRef('')
   const dragRef = useRef<{ x: number; y: number; lat: number; lon: number } | null>(null)
-  const heightDataRef = useRef<Uint8ClampedArray | null>(null)
+  const pointersRef = useRef(new Map<number, { x: number; y: number }>())
+  const pinchRef = useRef<{ dist: number; zoom: number } | null>(null)
+
+  const loading = reliefState?.statId !== statId
+  const unavailable = reliefState?.statId === statId && reliefState.status === 'error'
+  const relief = reliefState?.statId === statId && reliefState.status === 'ready' ? reliefState.relief : null
 
   const northUp = useCallback(() => {
     setRot({ lat: 18, lon: 15 })
+  }, [])
+
+  // Measures container width/height responsively so 375px and 1280px both fit without overflow.
+  useEffect(() => {
+    const el = wrapRef.current
+    if (!el) return
+    const update = () => {
+      const w = el.clientWidth - 16
+      const toolsH = toolsRef.current?.offsetHeight ?? 48
+      const h = el.clientHeight > toolsH + 80 ? el.clientHeight - toolsH - 22 : w
+      const next = Math.max(170, Math.min(500, Math.floor(Math.min(w, h))))
+      setSize((cur) => (Math.abs(cur - next) > 1 ? next : cur))
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  // Loads Natural Earth basemap once for recognizable continents and borders.
+  useEffect(() => {
+    let cancelled = false
+    loadBasemap()
+      .then((data) => {
+        if (!cancelled) setBasemap(data)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  // Loads licensed 6-face cube-map relief for the active statistic without generating noise on failure.
+  useEffect(() => {
+    let cancelled = false
+    loadCubeRelief(statId)
+      .then((data) => {
+        if (!cancelled) setReliefState({ statId, status: 'ready', relief: data })
+      })
+      .catch(() => {
+        if (!cancelled) setReliefState({ statId, status: 'error' })
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [statId, retryTick])
+
+  // Native non-passive wheel listener so zoom prevents page scroll without console warnings.
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const factor = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1
+      const px = Math.max(-200, Math.min(200, e.deltaY * factor))
+      setZoom((z) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, +(z * Math.exp(-px * 0.002)).toFixed(3))))
+    }
+    canvas.addEventListener('wheel', onWheel, { passive: false })
+    return () => canvas.removeEventListener('wheel', onWheel)
   }, [])
 
   // Keyboard shortcuts for globe navigation and view controls (N, +, -, arrows).
@@ -76,82 +475,63 @@ function StatlasGlobe({
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
       if (e.key === 'n' || e.key === 'N') northUp()
-      if (e.key === '+' || e.key === '=') setZoom((z) => Math.min(1.5, +(z + 0.15).toFixed(2)))
-      if (e.key === '-' || e.key === '_') setZoom((z) => Math.max(0.6, +(z - 0.15).toFixed(2)))
+      if (e.key === '+' || e.key === '=') setZoom((z) => Math.min(MAX_ZOOM, +(z * 1.25).toFixed(2)))
+      if (e.key === '-' || e.key === '_') setZoom((z) => Math.max(MIN_ZOOM, +(z / 1.25).toFixed(2)))
       if (e.key === 'ArrowLeft') {
         e.preventDefault()
-        setRot((r) => ({ ...r, lon: r.lon - 12 }))
+        setRot((r) => ({ ...r, lon: r.lon - 12 / zoom }))
       }
       if (e.key === 'ArrowRight') {
         e.preventDefault()
-        setRot((r) => ({ ...r, lon: r.lon + 12 }))
+        setRot((r) => ({ ...r, lon: r.lon + 12 / zoom }))
       }
       if (e.key === 'ArrowUp') {
         e.preventDefault()
-        setRot((r) => ({ ...r, lat: Math.min(80, r.lat + 10) }))
+        setRot((r) => ({ ...r, lat: Math.min(80, r.lat + 10 / zoom) }))
       }
       if (e.key === 'ArrowDown') {
         e.preventDefault()
-        setRot((r) => ({ ...r, lat: Math.max(-80, r.lat - 10) }))
+        setRot((r) => ({ ...r, lat: Math.max(-80, r.lat - 10 / zoom) }))
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [northUp])
+  }, [northUp, zoom])
 
-  // Animates column growth over 950ms when flat toggles or a new stat loads.
+  // Animates the wave of rising columns over 950ms when flat toggles or new relief arrives.
   useEffect(() => {
+    if (!relief) return
     const target = flat ? 0 : 1
-    const start = grow
-    if (Math.abs(target - start) < 0.001) return
+    const isNewStat = animStatRef.current !== statId
+    if (isNewStat) {
+      animStatRef.current = statId
+      growRef.current = 0
+    }
+    const start = growRef.current
+    if (Math.abs(target - start) < 0.001) {
+      const raf = requestAnimationFrame(() => setDrawTick((t) => t + 1))
+      return () => cancelAnimationFrame(raf)
+    }
     const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) {
-      setGrow(target)
-      return
+      growRef.current = target
+      const raf = requestAnimationFrame(() => setDrawTick((t) => t + 1))
+      return () => cancelAnimationFrame(raf)
     }
     let raf = 0
     const began = performance.now()
     const duration = 950 * Math.abs(target - start)
     const step = (now: number) => {
       const k = Math.min(1, (now - began) / Math.max(1, duration))
-      setGrow(start + (target - start) * k)
+      growRef.current = start + (target - start) * k
+      setDrawTick((t) => t + 1)
       if (k < 1) raf = requestAnimationFrame(step)
     }
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flat, statId])
+  }, [flat, relief, statId])
 
-  // Loads cube-map face 0..5 or falls back to procedural relief preview from statId.
-  useEffect(() => {
-    let cancelled = false
-    setLoading(true)
-    const img = new Image()
-    img.crossOrigin = 'anonymous'
-    img.onload = () => {
-      if (cancelled) return
-      const off = document.createElement('canvas')
-      off.width = img.width
-      off.height = img.height
-      const octx = off.getContext('2d')
-      if (octx) {
-        octx.drawImage(img, 0, 0)
-        heightDataRef.current = octx.getImageData(0, 0, img.width, img.height).data
-      }
-      setLoading(false)
-    }
-    img.onerror = () => {
-      if (cancelled) return
-      heightDataRef.current = null
-      setLoading(false)
-    }
-    img.src = `${STAT_DIR}${encodeURIComponent(statId)}/0-0.webp`
-    return () => {
-      cancelled = true
-    }
-  }, [statId])
-
-  // Draws the 3D orthographic globe with extruded columns, ocean swell, and optional graticule borders.
+  // Draws the orthographic globe: ocean, Natural Earth land/borders, cube-map heatmap, and wave columns.
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -159,103 +539,170 @@ function StatlasGlobe({
     if (!ctx) return
 
     const dpr = Math.min(2, window.devicePixelRatio || 1)
-    const size = Math.min(440, canvas.parentElement?.clientWidth ?? 360)
-    canvas.width = size * dpr
-    canvas.height = size * dpr
+    canvas.width = Math.round(size * dpr)
+    canvas.height = Math.round(size * dpr)
     canvas.style.width = `${size}px`
     canvas.style.height = `${size}px`
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
     const cx = size / 2
     const cy = size / 2
-    const radius = size * 0.38 * zoom
+    const radius = size * 0.37 * zoom
+    const grow = growRef.current
+    const basis = cameraBasis(rot.lat, rot.lon)
+    const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
 
     ctx.clearRect(0, 0, size, size)
 
-    const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
-    const oceanGrad = ctx.createRadialGradient(cx - radius * 0.3, cy - radius * 0.3, radius * 0.1, cx, cy, radius)
+    // Ocean sphere with subtle lighting gradient, clipped inside disc.
+    ctx.save()
+    ctx.beginPath()
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2)
+    ctx.clip()
+
+    const oceanGrad = ctx.createRadialGradient(cx - radius * 0.28, cy - radius * 0.28, radius * 0.08, cx, cy, radius)
     if (isDark) {
       oceanGrad.addColorStop(0, '#34418a')
       oceanGrad.addColorStop(0.7, '#1a2247')
       oceanGrad.addColorStop(1, '#10162f')
     } else {
-      oceanGrad.addColorStop(0, '#d7defa')
+      oceanGrad.addColorStop(0, '#cfd8fa')
       oceanGrad.addColorStop(0.7, '#b0bbf2')
       oceanGrad.addColorStop(1, '#7a87dc')
     }
+    ctx.fillStyle = oceanGrad
+    ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2)
+
+    if (relief) {
+      // Renders pixel-accurate land + flat/base statistic colors from the cube map with zero polygon wedges.
+      const bufSize = Math.max(180, Math.min(320, Math.round(radius * 2)))
+      const buf = (sphereBufRef.current ??= document.createElement('canvas'))
+      if (buf.width !== bufSize || buf.height !== bufSize) {
+        buf.width = bufSize
+        buf.height = bufSize
+      }
+      const bctx = buf.getContext('2d')
+      if (bctx) {
+        if (sphereImgRef.current?.width !== bufSize) {
+          sphereImgRef.current = bctx.createImageData(bufSize, bufSize)
+        }
+        const out = sphereImgRef.current
+        const dst = out.data
+        const half = bufSize / 2
+        const { front, right, up } = basis
+        const oceanBase: Rgb = isDark ? [0.1, 0.13, 0.28] : [0.69, 0.73, 0.95]
+        for (let py = 0; py < bufSize; py++) {
+          const dy = (half - py) / half
+          for (let px = 0; px < bufSize; px++) {
+            const dx = (px - half) / half
+            const rho2 = dx * dx + dy * dy
+            const di = (py * bufSize + px) * 4
+            if (rho2 > 1) {
+              dst[di + 3] = 0
+              continue
+            }
+            const dz = Math.sqrt(1 - rho2)
+            const nx = dx * right[0] + dy * up[0] + dz * front[0]
+            const ny = dx * right[1] + dy * up[1] + dz * front[1]
+            const nz = dx * right[2] + dy * up[2] + dz * front[2]
+            const val = sampleCubeDir(relief, nx, ny, nz)
+            const shade = 0.84 + 0.16 * dz
+            if (val < SEA_LEVEL) {
+              dst[di] = Math.round(oceanBase[0] * shade * 255)
+              dst[di + 1] = Math.round(oceanBase[1] * shade * 255)
+              dst[di + 2] = Math.round(oceanBase[2] * shade * 255)
+              dst[di + 3] = 255
+            } else {
+              const h = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
+              const col = interpolateRamp(ramp, h * (flat ? 1 : Math.max(0.35, 1 - grow * 0.45)))
+              dst[di] = Math.round(col[0] * shade * 255)
+              dst[di + 1] = Math.round(col[1] * shade * 255)
+              dst[di + 2] = Math.round(col[2] * shade * 255)
+              dst[di + 3] = 255
+            }
+          }
+        }
+        bctx.putImageData(out, 0, 0)
+        ctx.drawImage(buf, cx - radius, cy - radius, radius * 2, radius * 2)
+      }
+    } else if (basemap?.land) {
+      ctx.fillStyle = rgbCss(ramp[0]!)
+      fillSpherePolygons(ctx, basemap.land.coordinates, basis, cx, cy, radius)
+      if (basemap.lakes) {
+        ctx.fillStyle = isDark ? '#1a2247' : '#b0bbf2'
+        fillSpherePolygons(ctx, basemap.lakes.coordinates, basis, cx, cy, radius)
+      }
+    }
+
+    if (showBorders && basemap) {
+      ctx.lineWidth = Math.max(0.7, 0.85 * Math.sqrt(zoom))
+      if (basemap.coast) {
+        ctx.strokeStyle = isDark ? 'rgba(218, 212, 255, 0.32)' : 'rgba(29, 24, 56, 0.34)'
+        drawSphereLines(ctx, basemap.coast.coordinates, basis, cx, cy, radius)
+      }
+      if (basemap.borders) {
+        ctx.strokeStyle = isDark ? 'rgba(226, 222, 255, 0.48)' : 'rgba(29, 24, 56, 0.48)'
+        drawSphereLines(ctx, basemap.borders.coordinates, basis, cx, cy, radius)
+      }
+    }
+
+    ctx.restore()
+
+    // Globe rim stroke.
     ctx.beginPath()
     ctx.arc(cx, cy, radius, 0, Math.PI * 2)
-    ctx.fillStyle = oceanGrad
-    ctx.fill()
     ctx.strokeStyle = isDark ? '#5a4a99' : '#1d1838'
     ctx.lineWidth = 2
     ctx.stroke()
 
-    if (showBorders) {
-      ctx.strokeStyle = isDark ? 'rgba(210, 215, 242, 0.25)' : 'rgba(29, 24, 56, 0.22)'
-      ctx.lineWidth = 1
-      for (let latLine = -60; latLine <= 60; latLine += 30) {
-        const yOff = Math.sin(((latLine - rot.lat) * Math.PI) / 180) * radius
-        const rLat = Math.cos((latLine * Math.PI) / 180) * radius
-        if (Math.abs(yOff) < radius) {
-          ctx.beginPath()
-          ctx.ellipse(cx, cy + yOff * 0.6, rLat, rLat * 0.25, 0, 0, Math.PI * 2)
-          ctx.stroke()
-        }
+    // Draws wave-animated extruded columns outside the disc clip so limb towers stand proud.
+    if (relief && grow > 0.01) {
+      const { front, right, up } = basis
+      const cols: { vx: number; vy: number; vz: number; h: number; colH: number }[] = []
+      for (const p of SAMPLE_POINTS) {
+        const vz = p.x * front[0] + p.y * front[1] + p.z * front[2]
+        if (vz < -0.05) continue
+        const val = sampleCubeDir(relief, p.x, p.y, p.z)
+        if (val <= SEA_LEVEL + 1) continue
+        const h = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
+        const vx = p.x * right[0] + p.y * right[1] + p.z * right[2]
+        const vy = p.x * up[0] + p.y * up[1] + p.z * up[2]
+        const waveSeed = Math.max(0, Math.min(1, 0.65 * (vx * 0.5 + 0.5) + 0.35 * p.rand))
+        const f = Math.max(0, Math.min(1, grow * 2.2 - waveSeed * 1.2))
+        const eased = f * f * (3 - 2 * f)
+        const colH = h * eased
+        if (colH > 0.004) cols.push({ vx, vy, vz, h, colH })
       }
-    }
-
-    const latRad = (rot.lat * Math.PI) / 180
-    const lonRad = (rot.lon * Math.PI) / 180
-    const cosLat = Math.cos(latRad)
-    const sinLat = Math.sin(latRad)
-    const N = 420
-    const golden = Math.PI * (3 - Math.sqrt(5))
-    const seedHash = statId.split('').reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) | 0, 0)
-
-    const points: { x: number; y: number; z: number; h: number }[] = []
-    for (let i = 0; i < N; i++) {
-      const y0 = 1 - (i / (N - 1)) * 2
-      const r0 = Math.sqrt(Math.max(0, 1 - y0 * y0))
-      const theta = golden * i
-      const x0 = Math.cos(theta) * r0
-      const z0 = Math.sin(theta) * r0
-
-      const x1 = x0 * Math.cos(lonRad) - z0 * Math.sin(lonRad)
-      const z1 = x0 * Math.sin(lonRad) + z0 * Math.cos(lonRad)
-      const y2 = y0 * cosLat - z1 * sinLat
-      const z2 = y0 * sinLat + z1 * cosLat
-
-      if (z2 > -0.1) {
-        const noise = Math.abs(Math.sin(x0 * 4.3 + seedHash) * Math.cos(y0 * 5.1 - seedHash * 0.5))
-        const h = Math.pow(noise, 1.4)
-        points.push({ x: x1, y: y2, z: z2, h })
-      }
-    }
-
-    points.sort((a, b) => a.z - b.z)
-
-    for (const p of points) {
-      const baseR = radius
-      const extR = radius * (1 + p.h * 0.28 * grow)
-      const bx = cx + p.x * baseR
-      const by = cy - p.y * baseR
-      const tx = cx + p.x * extR
-      const ty = cy - p.y * extR
-      const col = interpolateRamp(ramp, p.h)
-      ctx.strokeStyle = rgbCss(col)
-      ctx.lineWidth = Math.max(2.2, 4.2 * zoom)
+      cols.sort((a, b) => a.vz - b.vz)
+      const strokeW = Math.max(2.2, Math.min(7, 3.2 * Math.sqrt(zoom)))
+      const capR = strokeW * 0.55
       ctx.lineCap = 'round'
-      ctx.beginPath()
-      ctx.moveTo(bx, by)
-      ctx.lineTo(tx, ty)
-      ctx.stroke()
+      for (const c of cols) {
+        const bx = cx + c.vx * radius
+        const by = cy - c.vy * radius
+        const ext = 1 + c.colH * 0.28
+        const tx = cx + c.vx * radius * ext
+        const ty = cy - c.vy * radius * ext
+        const baseRgb = interpolateRamp(ramp, c.h)
+        const shadeRgb: Rgb = [baseRgb[0] * 0.82, baseRgb[1] * 0.82, baseRgb[2] * 0.82]
+        ctx.strokeStyle = rgbCss(shadeRgb)
+        ctx.lineWidth = strokeW
+        ctx.beginPath()
+        ctx.moveTo(bx, by)
+        ctx.lineTo(tx, ty)
+        ctx.stroke()
+
+        ctx.fillStyle = rgbCss(baseRgb)
+        ctx.beginPath()
+        ctx.arc(tx, ty, capR, 0, Math.PI * 2)
+        ctx.fill()
+      }
     }
-  }, [rot, zoom, grow, ramp, showBorders, statId])
+  }, [basemap, drawTick, flat, ramp, relief, rot, showBorders, size, zoom])
 
   return (
     <div className="sg-left">
-      <div className="sg-globe">
+      <div ref={wrapRef} className="sg-globe">
         <canvas
           ref={canvasRef}
           tabIndex={0}
@@ -264,23 +711,44 @@ function StatlasGlobe({
           className="cursor-grab touch-none rounded-full active:cursor-grabbing"
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId)
-            dragRef.current = { x: e.clientX, y: e.clientY, lat: rot.lat, lon: rot.lon }
+            pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+            if (pointersRef.current.size === 2) {
+              const [a, b] = [...pointersRef.current.values()]
+              pinchRef.current = { dist: Math.max(1, Math.hypot(a!.x - b!.x, a!.y - b!.y)), zoom }
+              dragRef.current = null
+            } else {
+              dragRef.current = { x: e.clientX, y: e.clientY, lat: rot.lat, lon: rot.lon }
+            }
           }}
           onPointerMove={(e) => {
+            if (pointersRef.current.has(e.pointerId)) {
+              pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+            }
+            if (pinchRef.current && pointersRef.current.size === 2) {
+              const [a, b] = [...pointersRef.current.values()]
+              const d = Math.max(1, Math.hypot(a!.x - b!.x, a!.y - b!.y))
+              const nextZoom = pinchRef.current.zoom * (d / pinchRef.current.dist)
+              setZoom(Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, +nextZoom.toFixed(3))))
+              return
+            }
             if (!dragRef.current) return
             const dx = e.clientX - dragRef.current.x
             const dy = e.clientY - dragRef.current.y
+            const sensitivity = 0.45 / zoom
             setRot({
-              lat: Math.max(-80, Math.min(80, dragRef.current.lat + dy * 0.45)),
-              lon: dragRef.current.lon - dx * 0.45,
+              lat: Math.max(-80, Math.min(80, dragRef.current.lat + dy * sensitivity)),
+              lon: dragRef.current.lon - dx * sensitivity,
             })
           }}
-          onPointerUp={() => {
+          onPointerUp={(e) => {
+            pointersRef.current.delete(e.pointerId)
+            if (pointersRef.current.size < 2) pinchRef.current = null
             dragRef.current = null
           }}
-          onWheel={(e) => {
-            e.preventDefault()
-            setZoom((z) => Math.max(0.6, Math.min(1.5, z - e.deltaY * 0.001)))
+          onPointerCancel={(e) => {
+            pointersRef.current.delete(e.pointerId)
+            pinchRef.current = null
+            dragRef.current = null
           }}
         />
         {loading && (
@@ -296,7 +764,17 @@ function StatlasGlobe({
             </div>
           </div>
         )}
-        <div className="sg-globe-tools">
+        {unavailable && !loading && (
+          <div className="sg-wait" role="alert" style={{ pointerEvents: 'auto' }}>
+            <div className="sg-loading">
+              <span>Relief data unavailable for this globe.</span>
+              <button type="button" className="sg-tool-btn" onClick={() => setRetryTick((t) => t + 1)}>
+                Retry
+              </button>
+            </div>
+          </div>
+        )}
+        <div ref={toolsRef} className="sg-globe-tools">
           <button
             type="button"
             className="sg-tool-btn"
@@ -318,7 +796,7 @@ function StatlasGlobe({
           <button
             type="button"
             className="sg-tool-btn"
-            onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.15).toFixed(2)))}
+            onClick={() => setZoom((z) => Math.max(MIN_ZOOM, +(z / 1.25).toFixed(2)))}
             aria-label="Zoom globe out"
           >
             −
@@ -326,7 +804,7 @@ function StatlasGlobe({
           <button
             type="button"
             className="sg-tool-btn"
-            onClick={() => setZoom((z) => Math.min(1.5, +(z + 0.15).toFixed(2)))}
+            onClick={() => setZoom((z) => Math.min(MAX_ZOOM, +(z * 1.25).toFixed(2)))}
             aria-label="Zoom globe in"
           >
             +
@@ -387,46 +865,38 @@ function StatDetails({ stat, ramp }: { stat: StatlasStatMeta; ramp: Rgb[] }) {
   )
 }
 
+/** Reads previously saved Statlas picks for this day from localStorage when valid. */
+function readSavedStatlasPicks(dailyDay: string, rounds: StatlasPuzzle['rounds']): string[] {
+  if (typeof window === 'undefined') return []
+  try {
+    const raw = localStorage.getItem(runKey('statlas', dailyDay, dailyDay))
+    if (!raw) return []
+    const parsed: unknown = JSON.parse(raw)
+    if (!Array.isArray(parsed) || parsed.length === 0 || parsed.length > STATLAS_ROUNDS) return []
+    const valid = parsed.every((id, i) => typeof id === 'string' && rounds[i]?.choices.some((c) => c.id === id))
+    return valid ? (parsed as string[]) : []
+  } catch {
+    return []
+  }
+}
+
 /** Plays Statlas's 5 daily 3D globe rounds and saves the verified score. */
 export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzle; dailyDay: string }) {
-  const [roundIdx, setRoundIdx] = useState(0)
-  const [picks, setPicks] = useState<string[]>([])
-  const [done, setDone] = useState(false)
+  const [initialPicks] = useState<string[]>(() => readSavedStatlasPicks(dailyDay, puzzle.rounds))
+  const [roundIdx, setRoundIdx] = useState(() =>
+    initialPicks.length >= STATLAS_ROUNDS ? STATLAS_ROUNDS - 1 : initialPicks.length,
+  )
+  const [picks, setPicks] = useState<string[]>(initialPicks)
+  const [done, setDone] = useState(() => initialPicks.length >= STATLAS_ROUNDS)
   const [reviewIdx, setReviewIdx] = useState(STATLAS_ROUNDS - 1)
   const [infoStat, setInfoStat] = useState<StatlasStatMeta | null>(null)
-  const [foldOpen, setFoldOpen] = useState(false)
-  const [flat, setFlat] = useState(false)
-  const [showBorders, setShowBorders] = useState(true)
-  const [saved, setSaved] = useState(false)
-
-  useEffect(() => {
-    try {
-      setFlat(localStorage.getItem(FLAT_KEY) === 'yes')
-      setShowBorders(localStorage.getItem(BORDERS_KEY) !== 'no')
-    } catch {
-      // Ignore storage errors in restricted environments.
-    }
-  }, [])
-
-  const toggleFlat = useCallback(() => {
-    setFlat((prev) => {
-      const next = !prev
-      try {
-        localStorage.setItem(FLAT_KEY, next ? 'yes' : 'no')
-      } catch {}
-      return next
-    })
-  }, [])
-
-  const toggleBorders = useCallback(() => {
-    setShowBorders((prev) => {
-      const next = !prev
-      try {
-        localStorage.setItem(BORDERS_KEY, next ? 'yes' : 'no')
-      } catch {}
-      return next
-    })
-  }, [])
+  const [foldOpen, setFoldOpen] = useState(() => initialPicks.length >= STATLAS_ROUNDS)
+  const [copied, setCopied] = useState(false)
+  const [shareFallback, setShareFallback] = useState<string | null>(null)
+  const [flat, toggleFlat] = useLocalPref(FLAT_KEY, false)
+  const [showBorders, toggleBorders] = useLocalPref(BORDERS_KEY, true)
+  const pendingSync = usePendingSync()
+  const savedRef = useRef(initialPicks.length >= STATLAS_ROUNDS)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -457,21 +927,57 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
       setInfoStat(null)
       setFoldOpen(true)
 
-      if (nextPicks.length === STATLAS_ROUNDS && !saved) {
+      try {
+        localStorage.setItem(runKey('statlas', dailyDay, dailyDay), JSON.stringify(nextPicks))
+      } catch {}
+
+      if (nextPicks.length === STATLAS_ROUNDS && nextPicks.every(Boolean) && !savedRef.current) {
+        savedRef.current = true
         const result = replayStatlas(puzzle.rounds, nextPicks)
-        logResult('statlas', result.score, STATLAS_MAX_SCORE, dailyDay, {
+        logResult('statlas', result.score, result.correctCount, dailyDay, {
+          moves: nextPicks,
+          max: STATLAS_MAX_SCORE,
           solved: result.completed,
+          sourceDate: puzzle.date,
+          puzzleId: String(puzzle.editionId),
         })
-        setSaved(true)
       }
     },
-    [dailyDay, picks, puzzle.rounds, roundIdx, saved],
+    [dailyDay, picks, puzzle.date, puzzle.editionId, puzzle.rounds, roundIdx],
   )
+
+  const handleShare = useCallback(async () => {
+    const count = score / STATLAS_POINTS_PER_ROUND
+    const marks = puzzle.rounds.map((r, i) => (picks[i] === r.answer.id ? '✅' : '❌')).join('')
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://sfjc.dev'
+    const link = `${origin}/games/statlas?d=${dailyDay}`
+    const body = `I got ${count} / ${STATLAS_ROUNDS} globes (${score} / ${STATLAS_MAX_SCORE}) in Statlas #${puzzle.editionId} (${dailyDay})!\n${marks}`
+    const text = `${body}\n${link}`
+    const coarse = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+    if (coarse && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ text: body, url: link })
+        return
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return
+      }
+    }
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text)
+        setCopied(true)
+        setShareFallback(null)
+        setTimeout(() => setCopied(false), 2000)
+        return
+      } catch {}
+    }
+    setShareFallback(text)
+  }, [dailyDay, picks, puzzle.editionId, puzzle.rounds, score])
 
   const activeStat = done ? puzzle.rounds[reviewIdx]!.answer : currentRound!.answer
 
   return (
-    <div className={`sg ${foldOpen || answered ? 'sg-open' : ''} ${done ? 'sg-done' : ''}`}>
+    <div className={`sg ${foldOpen ? 'sg-open' : ''} ${done ? 'sg-done' : ''}`}>
       <div className="sg-top">
         <div className="sg-progress">
           <span>
@@ -481,13 +987,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
             {puzzle.rounds.map((r, i) => {
               const p = picks[i]
               const status =
-                p === undefined
-                  ? i === roundIdx && !done
-                    ? 'now'
-                    : ''
-                  : p === r.answer.id
-                    ? 'won'
-                    : 'lost'
+                p === undefined ? (i === roundIdx && !done ? 'now' : '') : p === r.answer.id ? 'won' : 'lost'
               return <i key={r.answer.id} className={`sg-step ${status}`} />
             })}
           </span>
@@ -516,10 +1016,10 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
               <button
                 type="button"
                 className="sg-btn sg-toggle"
-                aria-expanded={foldOpen || answered}
+                aria-expanded={foldOpen}
                 onClick={() => setFoldOpen((o) => !o)}
               >
-                {foldOpen || answered ? 'Hide choices' : 'Show choices'}
+                {foldOpen ? 'Hide choices' : 'Show choices'}
               </button>
               <div className="sg-fold">
                 <div className="sg-fold-in">
@@ -596,12 +1096,33 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
             </div>
           ) : (
             <div>
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <h2>
-                  You got {score / STATLAS_POINTS_PER_ROUND} of {STATLAS_ROUNDS}
-                </h2>
-                <SavedNote />
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2>
+                    You got {score / STATLAS_POINTS_PER_ROUND} of {STATLAS_ROUNDS}
+                  </h2>
+                  <p className="text-xs" style={{ color: 'var(--muted)' }}>
+                    {isPracticeResult('statlas', dailyDay) ? (
+                      'Future preview · not ranked'
+                    ) : pendingSync ? (
+                      'Saved on this device · sync pending'
+                    ) : (
+                      <SavedNote />
+                    )}
+                  </p>
+                </div>
+                <button type="button" onClick={handleShare} className="sg-btn">
+                  {copied ? 'Copied!' : 'Share'}
+                </button>
               </div>
+              {shareFallback && (
+                <pre
+                  className="mb-3 overflow-x-auto border p-2 text-xs"
+                  style={{ borderColor: 'var(--border)', background: 'var(--panel)' }}
+                >
+                  {shareFallback}
+                </pre>
+              )}
               <ol className="sg-rounds">
                 {puzzle.rounds.map((r, i) => {
                   const ok = picks[i] === r.answer.id

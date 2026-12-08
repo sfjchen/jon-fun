@@ -2,14 +2,24 @@
 
 /**
  * Interactive World Warp daily player: renders the Geographido-styled cartogram-warped
- * world map, continent-colored country paths, clamped pointer/tap tooltip, continent
- * legend, 4-choice cards with info popovers, verdict reveal transitions, keyboard
- * shortcuts (1-4, Enter), and automatic sfjc.dev score saving.
+ * world map with zoom/pan controls, optional Natural Earth Equal Earth reference-map toggle,
+ * continent-colored country paths, clamped pointer/tap tooltip, 250ms map fade, 4-choice
+ * cards with info popovers, keyboard shortcuts, and verified sfjc.dev score saving.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
-import { WORLD_WARP_ROUNDS, type WorldWarpChoice, type WorldWarpPuzzle } from '@/lib/world-warp'
+import ScoreSync, { SavedNote } from '@/components/daily/ScoreSync'
+import { runKey } from '@/lib/daily/saved-run'
+import { RESULT_QUEUED, RESULTS_CHANGED, getPlayer, isPracticeResult, logResult, pendingResults } from '@/lib/results'
+import {
+  WORLD_WARP_MAX_POINTS,
+  WORLD_WARP_POINTS_PER_ROUND,
+  WORLD_WARP_ROUNDS,
+  replayWorldWarp,
+  type WorldWarpChoice,
+  type WorldWarpPuzzle,
+} from '@/lib/world-warp'
 
 const LEGEND_ITEMS: Array<{ label: string; colorVar: string }> = [
   { label: 'North America', colorVar: 'var(--wc-north-america)' },
@@ -30,6 +40,48 @@ const CONTINENT_VAR: Record<string, string> = {
   Oceania: 'var(--wc-oceania)',
 }
 
+const MAX_ZOOM = 20
+const DRAG_SLOP = 4
+const RUN_EVENT = 'sfjc-ww-run'
+const EMPTY_PICKS: number[] = []
+const parsedPicksCache = new Map<string, number[]>()
+
+function readStoredPicks(storageKey: string): number[] {
+  try {
+    const raw = localStorage.getItem(storageKey)
+    if (!raw) return EMPTY_PICKS
+    const cached = parsedPicksCache.get(raw)
+    if (cached) return cached
+    const parsed: unknown = JSON.parse(raw)
+    if (!Array.isArray(parsed) || parsed.length === 0 || parsed.length > WORLD_WARP_ROUNDS) return EMPTY_PICKS
+    const valid = parsed.every((p) => typeof p === 'number' && Number.isInteger(p) && p >= 0 && p < 4)
+    if (!valid) return EMPTY_PICKS
+    const out = parsed as number[]
+    parsedPicksCache.set(raw, out)
+    return out
+  } catch {
+    return EMPTY_PICKS
+  }
+}
+
+function useStoredWorldWarpPicks(storageKey: string): number[] {
+  return useSyncExternalStore(
+    (cb) => {
+      const onStorage = (e: StorageEvent) => {
+        if (e.key === null || e.key === storageKey) cb()
+      }
+      window.addEventListener('storage', onStorage)
+      window.addEventListener(RUN_EVENT, cb)
+      return () => {
+        window.removeEventListener('storage', onStorage)
+        window.removeEventListener(RUN_EVENT, cb)
+      }
+    },
+    () => readStoredPicks(storageKey),
+    () => EMPTY_PICKS,
+  )
+}
+
 type Props = {
   puzzle: WorldWarpPuzzle
   backHref?: string
@@ -43,6 +95,13 @@ type TipPosition = {
   alignRight: boolean
 }
 
+type ViewBox = {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
 function formatChoiceMeta(choice: WorldWarpChoice): string {
   const parts: string[] = []
   if (choice.organization) parts.push(choice.organization)
@@ -52,76 +111,213 @@ function formatChoiceMeta(choice: WorldWarpChoice): string {
   return base
 }
 
+function clampView(v: ViewBox, maxW: number, maxH: number): ViewBox {
+  const w = Math.min(maxW, Math.max(maxW / MAX_ZOOM, v.w))
+  const h = (w * maxH) / maxW
+  const x = Math.min(maxW - w, Math.max(0, v.x))
+  const y = Math.min(maxH - h, Math.max(0, v.y))
+  return { x, y, w, h }
+}
+
+function usePendingSync(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      window.addEventListener(RESULT_QUEUED, cb)
+      window.addEventListener(RESULTS_CHANGED, cb)
+      window.addEventListener('storage', cb)
+      return () => {
+        window.removeEventListener(RESULT_QUEUED, cb)
+        window.removeEventListener(RESULTS_CHANGED, cb)
+        window.removeEventListener('storage', cb)
+      }
+    },
+    () => pendingResults() > 0 && !!getPlayer(),
+    () => false,
+  )
+}
+
 export default function WorldWarpPlay({
   puzzle,
   backHref = '/games/daily-collection',
   backLabel = 'Back to Daily',
 }: Props) {
-  const [roundIdx, setRoundIdx] = useState(0)
-  const [picks, setPicks] = useState<number[]>([])
-  const [showSummary, setShowSummary] = useState(false)
+  const storageKey = runKey('world-warp', puzzle.day, puzzle.day)
+  const storedPicks = useStoredWorldWarpPicks(storageKey)
+  const [fallbackPicks, setFallbackPicks] = useState<number[]>(EMPTY_PICKS)
+  const picks = storedPicks.length >= fallbackPicks.length ? storedPicks : fallbackPicks
+  const [manualRoundIdx, setManualRoundIdx] = useState<number | null>(null)
+  const [manualSummary, setManualSummary] = useState<boolean | null>(null)
+  const [comparing, setComparing] = useState(false)
+  const [viewState, setViewState] = useState<{ roundNum: number; box: ViewBox } | null>(null)
   const [hoveredCountry, setHoveredCountry] = useState<string | null>(null)
   const [tipPos, setTipPos] = useState<TipPosition | null>(null)
   const [openInfoIdx, setOpenInfoIdx] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
-  const [saved, setSaved] = useState(false)
-  const startRef = useRef<number>(Date.now())
+  const [shareFallback, setShareFallback] = useState<string | null>(null)
+
+  const pendingSync = usePendingSync()
+  const startRef = useRef<number | null>(null)
+  const savedRef = useRef(false)
   const mapPanelRef = useRef<HTMLDivElement | null>(null)
+  const svgRef = useRef<SVGSVGElement | null>(null)
+  const dragRef = useRef<{
+    id: number
+    startX: number
+    startY: number
+    vx: number
+    vy: number
+    moved: boolean
+  } | null>(null)
+  const pointersRef = useRef(new Map<number, { x: number; y: number }>())
+  const pinchRef = useRef<{ d: number; w: number; mx: number; my: number } | null>(null)
+
+  useEffect(() => {
+    if (startRef.current === null) startRef.current = Date.now()
+  }, [])
 
   const allAnswered = picks.length >= WORLD_WARP_ROUNDS
+  const showSummary = manualSummary ?? allAnswered
+  const roundIdx = manualRoundIdx ?? Math.min(picks.length, WORLD_WARP_ROUNDS - 1)
   const round = puzzle.rounds[Math.min(roundIdx, puzzle.rounds.length - 1)]
   const currentPick = picks[roundIdx]
   const answered = currentPick !== undefined
+  const hasReference = !!puzzle.referenceCountries && Object.keys(puzzle.referenceCountries).length > 0
+
+  const roundW = round?.width ?? 1000
+  const roundH = round?.height ?? 500
+  const view = useMemo<ViewBox>(() => {
+    if (round && viewState && viewState.roundNum === round.number) {
+      return viewState.box
+    }
+    return { x: 0, y: 0, w: roundW, h: roundH }
+  }, [round, roundH, roundW, viewState])
+  const isZoomed = view.w < roundW - 0.5
 
   const correctCount = useMemo(
     () => picks.reduce((acc, p, i) => acc + (p === puzzle.rounds[i]?.correctIndex ? 1 : 0), 0),
     [picks, puzzle.rounds],
   )
+  const displayPoints = correctCount * WORLD_WARP_POINTS_PER_ROUND
 
   const hasTargetShares = useMemo(
     () => (round ? Object.values(round.countries).some((c) => c.targetShare !== undefined) : false),
     [round],
   )
 
+  const setRoundView = useCallback(
+    (updater: (cur: ViewBox) => ViewBox) => {
+      if (!round) return
+      setViewState((prev) => {
+        const cur = prev && prev.roundNum === round.number ? prev.box : { x: 0, y: 0, w: round.width, h: round.height }
+        return { roundNum: round.number, box: clampView(updater(cur), round.width, round.height) }
+      })
+    },
+    [round],
+  )
+
+  const resetZoom = useCallback(() => {
+    if (!round) return
+    setViewState({ roundNum: round.number, box: { x: 0, y: 0, w: round.width, h: round.height } })
+  }, [round])
+
+  const zoomAt = useCallback(
+    (factor: number, cx: number, cy: number) => {
+      setRoundView((cur) => {
+        const nextW = Math.min(roundW, Math.max(roundW / MAX_ZOOM, cur.w * factor))
+        const nextH = (nextW * roundH) / roundW
+        const fx = (cx - cur.x) / cur.w
+        const fy = (cy - cur.y) / cur.h
+        return {
+          w: nextW,
+          h: nextH,
+          x: cx - fx * nextW,
+          y: cy - fy * nextH,
+        }
+      })
+    },
+    [roundH, roundW, setRoundView],
+  )
+
+  const clientToSvg = useCallback(
+    (clientX: number, clientY: number): [number, number] => {
+      const svg = svgRef.current
+      if (!svg) return [view.x + view.w / 2, view.y + view.h / 2]
+      const ctm = svg.getScreenCTM()
+      if (ctm && typeof svg.createSVGPoint === 'function') {
+        const pt = svg.createSVGPoint()
+        pt.x = clientX
+        pt.y = clientY
+        const mapped = pt.matrixTransform(ctm.inverse())
+        return [mapped.x, mapped.y]
+      }
+      const rect = svg.getBoundingClientRect()
+      if (!rect.width || !rect.height) return [view.x + view.w / 2, view.y + view.h / 2]
+      return [
+        view.x + ((clientX - rect.left) / rect.width) * view.w,
+        view.y + ((clientY - rect.top) / rect.height) * view.h,
+      ]
+    },
+    [view],
+  )
+
+  // Attaches a native non-passive wheel listener so zooming never scrolls the page or emits passive warnings.
   useEffect(() => {
-    if (!allAnswered || saved) return
-    setSaved(true)
-    const seconds = Math.max(1, Math.round((Date.now() - startRef.current) / 1000))
-    fetch('/api/results', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        game: 'world-warp',
-        day: puzzle.day,
-        moves: picks,
-        stats: {
-          n: correctCount,
-          max: WORLD_WARP_ROUNDS,
-          solved: correctCount > 0,
-          seconds,
-        },
-      }),
-    }).catch(() => {})
-  }, [allAnswered, saved, puzzle.day, picks, correctCount])
+    const panel = mapPanelRef.current
+    if (!panel || showSummary) return
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const px = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1)
+      const step = Math.max(-100, Math.min(100, px)) / 400
+      const [mx, my] = clientToSvg(e.clientX, e.clientY)
+      zoomAt(Math.exp(step), mx, my)
+    }
+    panel.addEventListener('wheel', onWheel, { passive: false })
+    return () => panel.removeEventListener('wheel', onWheel)
+  }, [clientToSvg, showSummary, zoomAt])
 
   const handlePick = useCallback(
     (choiceIdx: number) => {
       if (answered || allAnswered || showSummary) return
       setOpenInfoIdx(null)
-      setPicks((prev) => [...prev, choiceIdx])
+      const nextPicks = [...picks, choiceIdx]
+      setManualRoundIdx(roundIdx)
+      setManualSummary(false)
+      setFallbackPicks(nextPicks)
+
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(nextPicks))
+        window.dispatchEvent(new Event(RUN_EVENT))
+      } catch {}
+
+      if (nextPicks.length === WORLD_WARP_ROUNDS && !savedRef.current) {
+        savedRef.current = true
+        const replayed = replayWorldWarp(puzzle.rounds, nextPicks)
+        if (typeof replayed !== 'string') {
+          const seconds = Math.max(1, Math.round((Date.now() - (startRef.current ?? Date.now())) / 1000))
+          logResult('world-warp', replayed.score, replayed.correctCount, puzzle.day, {
+            moves: nextPicks,
+            max: WORLD_WARP_ROUNDS,
+            solved: replayed.correctCount > 0,
+            seconds,
+            sourceDate: puzzle.day,
+            puzzleId: puzzle.day,
+          })
+        }
+      }
     },
-    [answered, allAnswered, showSummary],
+    [allAnswered, answered, picks, puzzle.day, puzzle.rounds, roundIdx, showSummary, storageKey],
   )
 
   const handleNext = useCallback(() => {
     if (!answered) return
     setOpenInfoIdx(null)
     if (roundIdx + 1 < WORLD_WARP_ROUNDS) {
-      setRoundIdx((r) => r + 1)
+      setManualRoundIdx(roundIdx + 1)
+      setComparing(false)
       setHoveredCountry(null)
       setTipPos(null)
     } else {
-      setShowSummary(true)
+      setManualSummary(true)
     }
   }, [answered, roundIdx])
 
@@ -148,11 +344,25 @@ export default function WorldWarpPlay({
       if (answered && e.key === 'Enter') {
         e.preventDefault()
         handleNext()
+        return
+      }
+      if (e.key === '+' || e.key === '=') {
+        e.preventDefault()
+        zoomAt(1 / 1.5, view.x + view.w / 2, view.y + view.h / 2)
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault()
+        zoomAt(1.5, view.x + view.w / 2, view.y + view.h / 2)
+      } else if (e.key === '0') {
+        e.preventDefault()
+        resetZoom()
+      } else if ((e.key === 'c' || e.key === 'C') && hasReference) {
+        e.preventDefault()
+        setComparing((c) => !c)
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [answered, showSummary, round, handlePick, handleNext])
+  }, [answered, handleNext, handlePick, hasReference, resetZoom, round, showSummary, view, zoomAt])
 
   function updateTipPosition(clientX: number, clientY: number) {
     const panel = mapPanelRef.current
@@ -168,36 +378,70 @@ export default function WorldWarpPlay({
     })
   }
 
-  function handleShare() {
-    const grid = picks
-      .map((p, i) => (p === puzzle.rounds[i]?.correctIndex ? '🟩' : '🟥'))
-      .join('')
-    const text = `World Warp ${puzzle.day}\n${correctCount}/${WORLD_WARP_ROUNDS} ${grid}`
-    navigator.clipboard?.writeText(text).then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    })
+  async function handleShare() {
+    const grid = picks.map((p, i) => (p === puzzle.rounds[i]?.correctIndex ? '✅' : '❌')).join('')
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://sfjc.dev'
+    const link = `${origin}/games/world-warp?d=${puzzle.day}`
+    const body = `I got ${correctCount} / ${WORLD_WARP_ROUNDS} maps (${displayPoints} / ${WORLD_WARP_MAX_POINTS}) in World Warp (${puzzle.day})!\n${grid}`
+    const text = `${body}\n${link}`
+    const coarse = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+    if (coarse && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ text: body, url: link })
+        return
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return
+      }
+    }
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text)
+        setCopied(true)
+        setShareFallback(null)
+        setTimeout(() => setCopied(false), 2000)
+        return
+      } catch {}
+    }
+    setShareFallback(text)
   }
 
   function jumpToRound(idx: number) {
     if (idx > picks.length && !allAnswered) return
-    setShowSummary(false)
-    setRoundIdx(idx)
+    setManualSummary(false)
+    setManualRoundIdx(idx)
+    setComparing(false)
     setHoveredCountry(null)
     setTipPos(null)
     setOpenInfoIdx(null)
   }
 
+  const displayedPaths = useMemo(() => {
+    if (!round) return []
+    return Object.entries(round.countries).map(([id, c]) => {
+      const refD = comparing ? puzzle.referenceCountries?.[id] : undefined
+      return {
+        id,
+        d: refD ?? c.d,
+        enlarged: comparing ? false : c.enlarged,
+        targetShare: c.targetShare,
+      }
+    })
+  }, [comparing, puzzle.referenceCountries, round])
+
   const hoveredMeta = hoveredCountry ? puzzle.countryMeta[hoveredCountry] : null
   const hoveredData = hoveredCountry ? round?.countries[hoveredCountry] : null
+  const hoveredDisplayed = hoveredCountry ? displayedPaths.find((p) => p.id === hoveredCountry) : null
   const correctChoice = round?.choices[round.correctIndex]
 
   return (
     <div className="ww-stage">
       <div className="ww-topbar">
-        <Link href={backHref} className="ww-btn quiet">
-          ← {backLabel}
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link href={backHref} className="ww-btn quiet">
+            ← {backLabel}
+          </Link>
+          <ScoreSync />
+        </div>
         <div className="ww-rounds-track" aria-label="Rounds">
           {puzzle.rounds.map((r, i) => {
             const p = picks[i]
@@ -205,11 +449,7 @@ export default function WorldWarpPlay({
             const ok = done && p === r.correctIndex
             const isNow = !showSummary && i === roundIdx
             const reachable = i <= picks.length || allAnswered
-            const cls = [
-              'ww-round-pip',
-              isNow ? 'now' : '',
-              done ? (ok ? 'won' : 'lost') : '',
-            ]
+            const cls = ['ww-round-pip', isNow ? 'now' : '', done ? (ok ? 'won' : 'lost') : '']
               .filter(Boolean)
               .join(' ')
             return (
@@ -226,6 +466,11 @@ export default function WorldWarpPlay({
               </button>
             )
           })}
+          {allAnswered && !showSummary && (
+            <button type="button" onClick={() => setManualSummary(true)} className="ww-btn ghost ww-results-btn">
+              Results
+            </button>
+          )}
         </div>
       </div>
 
@@ -238,8 +483,24 @@ export default function WorldWarpPlay({
           </span>
           <h1>{showSummary ? 'World Warp' : 'Which statistic made this map?'}</h1>
         </div>
-        <div className="ww-score" aria-live="polite">
-          {correctCount} / {WORLD_WARP_ROUNDS}
+        <div className="ww-header-actions">
+          {!showSummary && hasReference && (
+            <button
+              type="button"
+              className="ww-btn ghost ww-compare-btn"
+              aria-pressed={comparing}
+              onClick={() => {
+                setComparing((c) => !c)
+                setHoveredCountry(null)
+                setTipPos(null)
+              }}
+            >
+              {comparing ? 'Back to the distorted map' : 'Compare geography'}
+            </button>
+          )}
+          <div className="ww-score" aria-live="polite">
+            {displayPoints} / {WORLD_WARP_MAX_POINTS}
+          </div>
         </div>
       </div>
 
@@ -249,48 +510,159 @@ export default function WorldWarpPlay({
             ref={mapPanelRef}
             className="ww-map-panel"
             onPointerLeave={() => {
-              setHoveredCountry(null)
-              setTipPos(null)
+              if (!dragRef.current) {
+                setHoveredCountry(null)
+                setTipPos(null)
+              }
+            }}
+            onPointerDown={(e) => {
+              const target = e.target as HTMLElement | null
+              if (target?.closest('.ww-map-btns')) return
+              if (e.pointerType === 'touch') {
+                pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+                if (pointersRef.current.size === 2) {
+                  const [a, b] = [...pointersRef.current.values()]
+                  const mxClient = (a!.x + b!.x) / 2
+                  const myClient = (a!.y + b!.y) / 2
+                  const [mx, my] = clientToSvg(mxClient, myClient)
+                  pinchRef.current = {
+                    d: Math.max(1, Math.hypot(a!.x - b!.x, a!.y - b!.y)),
+                    w: view.w,
+                    mx,
+                    my,
+                  }
+                  dragRef.current = null
+                  return
+                }
+              }
+              if (e.button !== 0 || !e.isPrimary) return
+              dragRef.current = {
+                id: e.pointerId,
+                startX: e.clientX,
+                startY: e.clientY,
+                vx: view.x,
+                vy: view.y,
+                moved: false,
+              }
+            }}
+            onPointerMove={(e) => {
+              if (pointersRef.current.has(e.pointerId)) {
+                pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+              }
+              if (pinchRef.current && pointersRef.current.size === 2) {
+                const [a, b] = [...pointersRef.current.values()]
+                const d = Math.max(1, Math.hypot(a!.x - b!.x, a!.y - b!.y))
+                const nextW = (pinchRef.current.w * pinchRef.current.d) / d
+                const { mx, my } = pinchRef.current
+                setRoundView((cur) => {
+                  const clampedW = Math.min(roundW, Math.max(roundW / MAX_ZOOM, nextW))
+                  const clampedH = (clampedW * roundH) / roundW
+                  const fx = (mx - cur.x) / cur.w
+                  const fy = (my - cur.y) / cur.h
+                  return {
+                    w: clampedW,
+                    h: clampedH,
+                    x: mx - fx * clampedW,
+                    y: my - fy * clampedH,
+                  }
+                })
+                return
+              }
+              const drag = dragRef.current
+              if (!drag || drag.id !== e.pointerId) return
+              const dx = e.clientX - drag.startX
+              const dy = e.clientY - drag.startY
+              if (!drag.moved && Math.hypot(dx, dy) >= DRAG_SLOP && isZoomed) {
+                drag.moved = true
+                try {
+                  e.currentTarget.setPointerCapture(e.pointerId)
+                } catch {}
+              }
+              if (drag.moved && svgRef.current) {
+                const ctm = svgRef.current.getScreenCTM()
+                const rect = svgRef.current.getBoundingClientRect()
+                const uniform = ctm?.a || Math.min(rect.width / Math.max(1, view.w), rect.height / Math.max(1, view.h))
+                const inv = 1 / Math.max(0.001, uniform)
+                setRoundView((cur) => ({
+                  ...cur,
+                  x: drag.vx - dx * inv,
+                  y: drag.vy - dy * inv,
+                }))
+              }
+            }}
+            onPointerUp={(e) => {
+              pointersRef.current.delete(e.pointerId)
+              if (pointersRef.current.size < 2) pinchRef.current = null
+              if (dragRef.current?.id === e.pointerId) dragRef.current = null
+            }}
+            onPointerCancel={(e) => {
+              pointersRef.current.delete(e.pointerId)
+              pinchRef.current = null
+              if (dragRef.current?.id === e.pointerId) dragRef.current = null
             }}
           >
+            <div className="ww-map-btns" aria-label="Map zoom controls">
+              <button
+                type="button"
+                aria-label="Zoom in"
+                onClick={() => zoomAt(1 / 1.5, view.x + view.w / 2, view.y + view.h / 2)}
+              >
+                +
+              </button>
+              <button
+                type="button"
+                aria-label="Zoom out"
+                disabled={!isZoomed}
+                onClick={() => zoomAt(1.5, view.x + view.w / 2, view.y + view.h / 2)}
+              >
+                −
+              </button>
+              <button type="button" aria-label="Reset map zoom" disabled={!isZoomed} onClick={resetZoom}>
+                □
+              </button>
+            </div>
+
             <svg
-              key={round.number}
-              viewBox={`0 0 ${round.width} ${round.height}`}
-              className="ww-warp-layer block h-auto w-full"
+              ref={svgRef}
+              key={`${round.number}-${comparing ? 'ref' : 'warp'}`}
+              viewBox={`${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.w.toFixed(2)} ${view.h.toFixed(2)}`}
+              className="ww-warp-layer block h-full w-full"
               role="img"
-              aria-label={`Warped world map for round ${round.number}`}
+              aria-label={
+                comparing
+                  ? `Reference world map for round ${round.number}`
+                  : `Warped world map for round ${round.number}`
+              }
             >
-              {Object.entries(round.countries).map(([id, c]) => {
-                const meta = puzzle.countryMeta[id]
-                const noData = hasTargetShares && c.targetShare == null
-                const fill = noData
-                  ? 'var(--wc-none)'
-                  : (meta && CONTINENT_VAR[meta.continent]) || 'var(--wc-none)'
+              {displayedPaths.map((item) => {
+                const meta = puzzle.countryMeta[item.id]
+                const noData = hasTargetShares && item.targetShare == null
+                const fill = noData ? 'var(--wc-none)' : (meta && CONTINENT_VAR[meta.continent]) || 'var(--wc-none)'
                 return (
                   <path
-                    key={id}
-                    d={c.d}
+                    key={item.id}
+                    d={item.d}
                     fillRule="evenodd"
                     fill={fill}
                     className="ww-country"
                     onPointerEnter={(e) => {
-                      setHoveredCountry(id)
+                      setHoveredCountry(item.id)
                       updateTipPosition(e.clientX, e.clientY)
                     }}
                     onPointerMove={(e) => {
                       if (e.pointerType !== 'touch') {
-                        if (hoveredCountry !== id) setHoveredCountry(id)
+                        if (hoveredCountry !== item.id) setHoveredCountry(item.id)
                         updateTipPosition(e.clientX, e.clientY)
                       }
                     }}
                     onClick={(e) => {
-                      setHoveredCountry(id)
+                      setHoveredCountry(item.id)
                       updateTipPosition(e.clientX, e.clientY)
                     }}
                   />
                 )
               })}
-              {hoveredData?.d && <path d={hoveredData.d} fillRule="evenodd" className="ww-hover-outline" />}
+              {hoveredDisplayed?.d && <path d={hoveredDisplayed.d} fillRule="evenodd" className="ww-hover-outline" />}
             </svg>
 
             {hoveredCountry && hoveredMeta && (
@@ -314,7 +686,7 @@ export default function WorldWarpPlay({
                 {hasTargetShares && hoveredData?.targetShare == null && (
                   <span className="ww-tip-sub">No observation available</span>
                 )}
-                {hoveredData?.enlarged && <span className="ww-tip-sub">Enlarged for visibility</span>}
+                {!comparing && hoveredData?.enlarged && <span className="ww-tip-sub">Enlarged for visibility</span>}
               </div>
             )}
           </div>
@@ -332,13 +704,7 @@ export default function WorldWarpPlay({
             {round.choices.map((choice, idx) => {
               const isPicked = currentPick === idx
               const isCorrect = idx === round.correctIndex
-              const stateCls = answered
-                ? isCorrect
-                  ? 'correct'
-                  : isPicked
-                    ? 'wrong'
-                    : ''
-                : ''
+              const stateCls = answered ? (isCorrect ? 'correct' : isPicked ? 'wrong' : '') : ''
               const metaLine = formatChoiceMeta(choice)
               const infoOpen = openInfoIdx === idx
 
@@ -370,9 +736,7 @@ export default function WorldWarpPlay({
                         <div className="ww-info-popover" role="dialog" aria-label={choice.title}>
                           <h4>{choice.title}</h4>
                           {(metaLine || choice.topic) && (
-                            <p className="ww-info-period">
-                              {[choice.topic, metaLine].filter(Boolean).join(' · ')}
-                            </p>
+                            <p className="ww-info-period">{[choice.topic, metaLine].filter(Boolean).join(' · ')}</p>
                           )}
                           {choice.explanation && <p>{choice.explanation}</p>}
                         </div>
@@ -394,9 +758,7 @@ export default function WorldWarpPlay({
                 {correctChoice.explanation && <p>{correctChoice.explanation}</p>}
                 {(correctChoice.organization || correctChoice.topic || correctChoice.unit) && (
                   <p className="ww-source">
-                    {[correctChoice.organization, correctChoice.topic, correctChoice.unit]
-                      .filter(Boolean)
-                      .join(' · ')}
+                    {[correctChoice.organization, correctChoice.topic, correctChoice.unit].filter(Boolean).join(' · ')}
                   </p>
                 )}
               </div>
@@ -412,29 +774,39 @@ export default function WorldWarpPlay({
         <div className="ww-summary-card">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <div className="ww-kicker">
-                {correctCount === WORLD_WARP_ROUNDS ? 'All correct' : 'Daily summary'}
-              </div>
+              <div className="ww-kicker">{correctCount === WORLD_WARP_ROUNDS ? 'All correct' : 'Daily summary'}</div>
               <div className="ww-summary-headline">
-                {correctCount} / {WORLD_WARP_ROUNDS}
+                {displayPoints} / {WORLD_WARP_MAX_POINTS}
               </div>
               <p className="text-sm" style={{ color: 'var(--muted)' }}>
-                Maps identified · {puzzle.day} · Daily score saved
+                {correctCount} of {WORLD_WARP_ROUNDS} maps identified · {puzzle.day} ·{' '}
+                {isPracticeResult('world-warp', puzzle.day) ? (
+                  'Future preview · not ranked'
+                ) : pendingSync ? (
+                  'Saved on this device · sync pending'
+                ) : (
+                  <SavedNote />
+                )}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => jumpToRound(0)}
-                className="ww-btn ghost"
-              >
+              <button type="button" onClick={() => jumpToRound(0)} className="ww-btn ghost">
                 Explore the maps
               </button>
-              <button type="button" onClick={handleShare} className="ww-btn">
+              <button type="button" onClick={() => void handleShare()} className="ww-btn">
                 {copied ? 'Copied!' : 'Share result'}
               </button>
             </div>
           </div>
+
+          {shareFallback && (
+            <pre
+              className="mt-4 overflow-x-auto border p-2 text-xs"
+              style={{ borderColor: 'var(--border)', background: 'var(--bg)' }}
+            >
+              {shareFallback}
+            </pre>
+          )}
 
           <div className="mt-5 space-y-2">
             {puzzle.rounds.map((r, i) => {
@@ -448,9 +820,7 @@ export default function WorldWarpPlay({
                   className="ww-summary-row w-full cursor-pointer text-left hover:opacity-90"
                 >
                   <span>
-                    <span className={ok ? 'ww-mark-right mr-2' : 'ww-mark-wrong mr-2'}>
-                      {ok ? '✓' : '✕'}
-                    </span>
+                    <span className={ok ? 'ww-mark-right mr-2' : 'ww-mark-wrong mr-2'}>{ok ? '✓' : '✕'}</span>
                     <span className="font-semibold">{answer?.title}</span>
                     {answer?.year ? (
                       <span className="ml-1.5 text-xs" style={{ color: 'var(--muted)' }}>
