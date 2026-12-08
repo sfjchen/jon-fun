@@ -185,8 +185,10 @@ export default function ScoreTable({
     return () => ro.disconnect()
   }, [loaded])
   const chunks = [games]
-  // A narrow box (a phone) also gets a narrower name column.
+  // A narrow box (a phone) caps names shorter. Names stay at least as large as the scores: 14px wherever each game
+  // gets 33px of the whole box, else 13px. That rule ignores the name column, so the size never feeds back into it.
   const narrow = width > 0 && width < 480
+  const roomy = !width || width / games.length >= 33
   const per = width && nameW ? (width - nameW) / games.length : 48
   const tight = per < 30
   const size = Math.max(14, Math.min(24, Math.floor(per - (tight ? 6 : 10))))
@@ -258,9 +260,9 @@ export default function ScoreTable({
                   <th
                     scope="row"
                     {...tip.on(n)}
-                    className={`w-px rounded-l-md py-1.5 pr-1.5 text-left font-medium ${narrow ? 'pl-0.5 text-xs' : 'pl-1 text-sm'}`}
+                    className={`w-px rounded-l-md py-1.5 pr-1.5 text-left font-medium ${roomy ? 'pl-2 text-sm' : 'pl-1 text-[13px]'}`}
                   >
-                    <span className={`flex w-max items-center ${narrow ? 'gap-1' : 'gap-1.5'}`}>
+                    <span className={`flex w-max items-center ${roomy ? 'gap-1.5' : 'gap-1'}`}>
                       {color && (
                         <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color(n) }} />
                       )}
