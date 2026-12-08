@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from 'react'
 import { action as button } from '@/components/daily/DayNav'
-import { getPlayer, PUBLIC_GROUP } from '@/lib/results'
+import { getPlayer, GUEST, PUBLIC_GROUP } from '@/lib/results'
 import { HereDot, usePresence, type Peer } from '@/lib/presence'
 import { supabase } from '@/lib/supabase'
 import { useDeviceName } from '@/lib/use-device-name'
@@ -385,11 +385,12 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
     )
 
   const here = new Set(peers.map((peer) => peer.name))
-  // Players who have the grid open but no word yet still show, so everyone here is on the roster.
+  // Players who have the grid open but no word yet still show, so everyone here is on the roster. Players with no
+  // name already show by their no_name label.
   const roster = [
     ...room.players,
     ...[...here]
-      .filter((who) => !room.players.some((player) => player.name === who))
+      .filter((who) => who !== GUEST && !room.players.some((player) => player.name === who))
       .map((who) => ({ name: who, words: 0 })),
   ]
   const controls = (

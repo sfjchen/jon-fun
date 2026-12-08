@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
 import { siteDay, validDay } from '@/lib/daily'
+import { GUEST } from '@/lib/results'
 import { supabaseAdmin } from '@/lib/supabase'
 import { crosswordFirstDay, crosswordForDay, type CrosswordPuzzle } from './crossword'
 import { cellEntry, type Room, type RoomGame } from './types'
@@ -73,8 +74,18 @@ export const roomAction = z.discriminatedUnion('action', [
 function publicRoom(row: Row): Room {
   const { id, puzzle, entries, solved, version } = row
   // A player who rejoins from a new tab takes a new seat, so the roster lists each name once with all its words.
+  // Players with no name are told apart by device (or seat) as no_name_1, no_name_2 in the order they joined.
+  const nameless = new Map<string, string>()
   const words = new Map<string, number>()
-  for (const player of row.players) words.set(player.name, (words.get(player.name) ?? 0) + wordCount(row, player))
+  for (const player of row.players) {
+    let who = player.name
+    if (who === GUEST) {
+      const dev = player.device ?? player.seat
+      who = nameless.get(dev) ?? `no_name_${nameless.size + 1}`
+      nameless.set(dev, who)
+    }
+    words.set(who, (words.get(who) ?? 0) + wordCount(row, player))
+  }
   const players = [...words].map(([name, words]) => ({ name, words }))
   const { date, title, credit, creditUrl, editionId, width, height, blocks, circles, clues } = puzzle.board
   return {

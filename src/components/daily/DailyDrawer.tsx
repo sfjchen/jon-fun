@@ -37,7 +37,6 @@ import {
   queue,
   getPlayer,
   isPracticeResult,
-  GUEST,
   resultLabel,
   type BoardRow,
   type GameId,
@@ -87,7 +86,7 @@ function useDaily(sel: string, open: boolean, ids: GameId[]) {
     }
   }, [open, shared, group, sel])
   const filling: BoardRow[] = (shared && grid?.key === gridKey ? grid.players : [])
-    .filter((p) => p.name !== GUEST && !rows.some((r) => r.name === p.name && r.game === 'crossword' && r.day === sel))
+    .filter((p) => !rows.some((r) => r.name === p.name && r.game === 'crossword' && r.day === sel))
     .map((p) => ({ name: p.name, game: 'crossword', day: sel, score: 0, stats: { n: p.words } }))
   const mine = player ? rows.filter((r) => r.name === player.name) : []
   const done = (d: string) => new Map(mine.filter((r) => r.day === d).map((r) => [r.game, r]))
