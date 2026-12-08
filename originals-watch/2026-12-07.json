@@ -12110,7 +12110,7 @@
   },
   "anthropeum": {
    "scripts": [
-    "/assets/index-DNiv8CAL.js"
+    "/assets/index-C2S03TC1.js"
    ],
    "stylesheets": [
     "/assets/index-T34BhMhP.css"
@@ -12402,7 +12402,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-DNiv8CAL.js": [
+    "/assets/index-C2S03TC1.js": [
      "/api/metric",
      "BBOX",
      "EPSG",
