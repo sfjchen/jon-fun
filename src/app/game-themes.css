@@ -1,7 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Pixelify+Sans:wght@400..700&display=swap');
-
 /* Daily surfaces use one clean sans system with a distinct accent per game, separate from the notebook look. */
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=DotGothic16&family=Jersey+15&display=swap');
 [data-game-theme] {
   --g-set: #6d28d9;
   --g-bee: #c2410c;
@@ -1885,7 +1882,20 @@
   width: 10px;
   height: 6px;
   background: inherit;
-  clip-path: polygon(0 0, 10px 0, 10px 2px, 8px 2px, 8px 4px, 6px 4px, 6px 6px, 4px 6px, 4px 4px, 2px 4px, 2px 2px, 0 2px);
+  clip-path: polygon(
+    0 0,
+    10px 0,
+    10px 2px,
+    8px 2px,
+    8px 4px,
+    6px 4px,
+    6px 6px,
+    4px 6px,
+    4px 4px,
+    2px 4px,
+    2px 2px,
+    0 2px
+  );
 }
 
 [data-game-theme='noillirk'] .nl-score-bump {
@@ -2210,7 +2220,9 @@
 [data-game-theme='statlas'] .sg-tool-btn[aria-pressed='true'] {
   background: var(--accent);
   color: #fff;
-  box-shadow: var(--ring-sm), 3px 3px 0 0 var(--f-shadow);
+  box-shadow:
+    var(--ring-sm),
+    3px 3px 0 0 var(--f-shadow);
 }
 
 [data-game-theme='statlas'] .sg-wait {
@@ -2319,12 +2331,17 @@
   border: 1px solid var(--f-ink);
   background: var(--panel);
   box-shadow: var(--plain-face), var(--f-bevel-sm);
-  transition: translate 80ms ease, box-shadow 80ms ease;
+  transition:
+    translate 80ms ease,
+    box-shadow 80ms ease;
 }
 
 [data-game-theme='statlas'] .sg-choice:not(.answered):hover {
   translate: -1px -1px;
-  box-shadow: var(--plain-face), var(--ring-sm), 4px 4px 0 0 var(--f-shadow);
+  box-shadow:
+    var(--plain-face),
+    var(--ring-sm),
+    4px 4px 0 0 var(--f-shadow);
 }
 
 [data-game-theme='statlas'] .sg-choice:not(.answered):active {
@@ -2412,7 +2429,9 @@
 
 [data-game-theme='statlas'] .sg-btn:active:not(:disabled) {
   translate: 2px 2px;
-  box-shadow: inset 0 2px 0 var(--key-lo), var(--f-bevel-down);
+  box-shadow:
+    inset 0 2px 0 var(--key-lo),
+    var(--f-bevel-down);
 }
 
 [data-game-theme='statlas'] .sg-verdict {
@@ -2516,14 +2535,20 @@
 
 [data-game-theme='statlas'] .sg-review:hover {
   translate: -1px -1px;
-  box-shadow: var(--plain-face), var(--ring-sm), 4px 4px 0 0 var(--f-shadow);
+  box-shadow:
+    var(--plain-face),
+    var(--ring-sm),
+    4px 4px 0 0 var(--f-shadow);
 }
 
 [data-game-theme='statlas'] .sg-review:active,
 [data-game-theme='statlas'] .sg-review[aria-pressed='true'] {
   translate: 2px 2px;
   background: var(--wash);
-  box-shadow: var(--plain-face), var(--ring-sm), 1px 1px 0 0 var(--f-shadow);
+  box-shadow:
+    var(--plain-face),
+    var(--ring-sm),
+    1px 1px 0 0 var(--f-shadow);
 }
 
 [data-game-theme='statlas'] .sg-review .step {
@@ -2801,7 +2826,10 @@
   font-weight: 600;
   box-shadow: var(--plain-face), var(--ring-sm);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, translate 0.12s;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    translate 0.12s;
 }
 
 [data-game-theme='world-warp'] .ww-round-pip:disabled {
@@ -2812,7 +2840,9 @@
 [data-game-theme='world-warp'] .ww-round-pip.now {
   background: var(--accent);
   color: #fff;
-  box-shadow: var(--ring-sm), 2px 2px 0 0 var(--f-shadow);
+  box-shadow:
+    var(--ring-sm),
+    2px 2px 0 0 var(--f-shadow);
 }
 
 [data-game-theme='world-warp'] .ww-round-pip.won {
@@ -2886,7 +2916,10 @@
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.15s, translate 0.1s, box-shadow 0.1s;
+  transition:
+    background 0.15s,
+    translate 0.1s,
+    box-shadow 0.1s;
 }
 
 [data-game-theme='world-warp'] .ww-btn:hover:not(:disabled) {
@@ -2896,7 +2929,9 @@
 
 [data-game-theme='world-warp'] .ww-btn:active:not(:disabled) {
   translate: 2px 2px;
-  box-shadow: inset 0 2px 0 var(--key-lo), var(--f-bevel-down);
+  box-shadow:
+    inset 0 2px 0 var(--key-lo),
+    var(--f-bevel-down);
 }
 
 [data-game-theme='world-warp'] .ww-btn:disabled {
@@ -2922,7 +2957,9 @@
 
 [data-game-theme='world-warp'] .ww-btn.ghost:active:not(:disabled) {
   translate: 2px 2px;
-  box-shadow: inset 0 2px 0 rgba(29, 24, 56, 0.12), var(--f-bevel-down);
+  box-shadow:
+    inset 0 2px 0 rgba(29, 24, 56, 0.12),
+    var(--f-bevel-down);
 }
 
 [data-game-theme='world-warp'] .ww-btn.quiet {
@@ -3071,14 +3108,21 @@
   text-align: left;
   cursor: pointer;
   box-shadow: var(--plain-face), var(--f-bevel-sm);
-  transition: background 0.2s, border-color 0.2s, translate 0.12s, box-shadow 0.12s;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    translate 0.12s,
+    box-shadow 0.12s;
 }
 
 [data-game-theme='world-warp'] .ww-option:hover:not(:disabled) {
   border-color: var(--text);
   background: var(--wash);
   translate: -1px -1px;
-  box-shadow: var(--plain-face), var(--ring-sm), 4px 4px 0 0 var(--f-shadow);
+  box-shadow:
+    var(--plain-face),
+    var(--ring-sm),
+    4px 4px 0 0 var(--f-shadow);
 }
 
 [data-game-theme='world-warp'] .ww-option:disabled {
