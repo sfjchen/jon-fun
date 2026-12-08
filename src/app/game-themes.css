@@ -1,4 +1,5 @@
 /* Daily surfaces use one clean sans system with a distinct accent per game, separate from the notebook look. */
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=DotGothic16&family=Jersey+15&display=swap');
 [data-game-theme] {
   --g-set: #6d28d9;
   --g-bee: #c2410c;
@@ -1585,16 +1586,626 @@
   color: #f1f5f9;
 }
 
-/* Statlas (Geographido): crisp indigo #454bb8 on light #f4f5fc */
+/* Statlas (Geographido Pixel Edition): cool lavender ground, indigo ink, pixel frames, gold keys */
 [data-game-theme='statlas'] {
-  --ink-paper: #f4f5fc;
-  --ink-text: #1e2238;
-  --ink-muted: #5c638a;
-  --ink-border: #d7dbf2;
-  --ink-card: #ffffff;
-  --ink-accent: #454bb8;
-  background-color: #f4f5fc;
-  color: #1e2238;
+  --bg: #eceaf6;
+  --panel: #fbfaff;
+  --panel-2: #e4e1f3;
+  --wash: #d9d5ee;
+  --text: #1d1838;
+  --muted: #3b3558;
+  --faint: #565173;
+  --border: #b3add0;
+  --accent: #5b3ff0;
+  --accent-bright: #ffc53d;
+  --accent-soft: #ebe6ff;
+  --accent-line: #b2a4ff;
+  --green: #198754;
+  --red: #c8323f;
+  --right: #2bb673;
+  --right-soft: #d8f3e4;
+  --wrong: #e5484d;
+  --wrong-soft: #fde2e3;
+  --ocean: #b0bbf2;
+  --ocean-swell: #7a87dc;
+  --f-ink: #1d1838;
+  --f-shadow: #1d1838;
+  --f-grid: rgba(91, 63, 240, 0.16);
+  --key: #ffc53d;
+  --key-hi: #ffe596;
+  --key-lo: #d98a00;
+  --key-ink: #1d1838;
+  --key-hover: #ffd261;
+  --ring-sm: 0 -1px 0 0 var(--f-ink), 0 1px 0 0 var(--f-ink), -1px 0 0 0 var(--f-ink), 1px 0 0 0 var(--f-ink);
+  --f-bevel-sm: var(--ring-sm), 3px 3px 0 0 var(--f-shadow);
+  --f-bevel-down: var(--ring-sm), 1px 1px 0 0 var(--f-shadow);
+  --plain-face: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 0 -3px 0 rgba(29, 24, 56, 0.12);
+  --key-face: inset 0 2px 0 var(--key-hi), inset 0 -3px 0 var(--key-lo);
+  --geo-text: 'Chakra Petch', ui-sans-serif, system-ui, sans-serif;
+  --geo-mono: 'DotGothic16', ui-monospace, monospace;
+  --geo-pixel: 'Jersey 15', ui-sans-serif, sans-serif;
+  --ink-paper: var(--panel);
+  --ink-text: var(--text);
+  --ink-muted: var(--muted);
+  --ink-border: var(--border);
+  --ink-card: var(--panel);
+  --ink-accent: var(--accent);
+  font-family: var(--geo-text);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--f-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--f-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text);
+}
+
+:root[data-theme='dark'] [data-game-theme='statlas'],
+[data-theme='dark'] [data-game-theme='statlas'] {
+  --bg: #130e26;
+  --panel: #1f1840;
+  --panel-2: #29204f;
+  --wash: #33295f;
+  --text: #f1ecff;
+  --muted: #c0b6e6;
+  --faint: #9086bd;
+  --border: #4b3f80;
+  --accent: #b09bff;
+  --accent-bright: #ffcf4d;
+  --accent-soft: #2c2160;
+  --accent-line: #6d58d6;
+  --green: #5fd68a;
+  --red: #ff6b7a;
+  --right: #5fd68a;
+  --right-soft: rgba(95, 214, 138, 0.18);
+  --wrong: #ff6b7a;
+  --wrong-soft: rgba(255, 107, 122, 0.18);
+  --ocean: #1a2247;
+  --ocean-swell: #34418a;
+  --f-ink: #5a4a99;
+  --f-shadow: #05030c;
+  --f-grid: rgba(176, 155, 255, 0.12);
+  --key: #ffcf4d;
+  --key-hi: #ffe7a3;
+  --key-lo: #c98700;
+  --key-ink: #1d1838;
+  --key-hover: #ffe475;
+  --plain-face: inset 0 2px 0 rgba(255, 255, 255, 0.08), inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+}
+
+[data-game-theme='statlas'] .daily-heading h1 {
+  font-family: var(--geo-pixel);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+[data-game-theme='statlas'] .sg {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 4px 12px 16px;
+}
+
+[data-game-theme='statlas'] .sg-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+[data-game-theme='statlas'] .sg-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--geo-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+[data-game-theme='statlas'] .sg-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+[data-game-theme='statlas'] .sg-step {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--f-ink);
+  background: #8f9bf2;
+}
+
+[data-game-theme='statlas'] .sg-step.won {
+  background: var(--right);
+}
+
+[data-game-theme='statlas'] .sg-step.lost {
+  background: var(--wrong);
+}
+
+[data-game-theme='statlas'] .sg-step.now {
+  background: #8f9bf2;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+}
+
+[data-game-theme='statlas'] .sg-score {
+  font-family: var(--geo-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+[data-game-theme='statlas'] .sg-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+[data-game-theme='statlas'] .sg-left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+[data-game-theme='statlas'] .sg-globe {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  overflow: hidden;
+  padding: 10px 8px 14px;
+}
+
+[data-game-theme='statlas'] .sg-globe-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+[data-game-theme='statlas'] .sg-tool-btn {
+  border: 1px solid var(--f-ink);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--plain-face), var(--f-bevel-sm);
+  font-family: var(--geo-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 6px 10px;
+  min-height: 34px;
+  cursor: pointer;
+  transition: transform 80ms ease;
+}
+
+[data-game-theme='statlas'] .sg-tool-btn:hover {
+  background: var(--wash);
+}
+
+[data-game-theme='statlas'] .sg-tool-btn:active:not(:disabled) {
+  translate: 2px 2px;
+  box-shadow: var(--f-bevel-down);
+}
+
+[data-game-theme='statlas'] .sg-tool-btn[aria-pressed='true'] {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--ring-sm), 3px 3px 0 0 var(--f-shadow);
+}
+
+[data-game-theme='statlas'] .sg-wait {
+  position: absolute;
+  left: 50%;
+  bottom: 54px;
+  translate: -50% 0;
+  z-index: 4;
+  padding: 10px 14px 9px;
+  border: 2px solid var(--f-ink);
+  background: var(--panel);
+  box-shadow: 3px 3px 0 0 var(--f-shadow);
+  pointer-events: none;
+}
+
+[data-game-theme='statlas'] .sg-loading {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--text);
+  font: 600 14px/1 var(--geo-text);
+}
+
+[data-game-theme='statlas'] .sg-loading b {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 34px;
+}
+
+[data-game-theme='statlas'] .sg-loading i {
+  display: block;
+  width: 10px;
+  height: 8px;
+  border: 2px solid var(--f-ink);
+  background: #8f9bf2;
+  animation: sg-rise 1s steps(5, end) infinite;
+}
+
+[data-game-theme='statlas'] .sg-loading i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+[data-game-theme='statlas'] .sg-loading i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+[data-game-theme='statlas'] .sg-loading i:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+@keyframes sg-rise {
+  0%,
+  100% {
+    height: 8px;
+  }
+  45%,
+  55% {
+    height: 34px;
+  }
+}
+
+[data-game-theme='statlas'] .sg-sheet {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 5;
+  padding: 10px 12px;
+  border: 2px solid var(--f-ink);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13.5px;
+  box-shadow: 4px 4px 0 0 var(--f-shadow);
+}
+
+[data-game-theme='statlas'] .sg-sheet h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+[data-game-theme='statlas'] .sg-sheet p {
+  margin: 0 0 4px;
+}
+
+[data-game-theme='statlas'] .sg-side h2 {
+  font-family: var(--geo-pixel);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin: 0 0 8px;
+}
+
+[data-game-theme='statlas'] .sg-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  padding: 2px 5px 5px 2px;
+}
+
+[data-game-theme='statlas'] .sg-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--f-ink);
+  background: var(--panel);
+  box-shadow: var(--plain-face), var(--f-bevel-sm);
+  transition: translate 80ms ease, box-shadow 80ms ease;
+}
+
+[data-game-theme='statlas'] .sg-choice:not(.answered):hover {
+  translate: -1px -1px;
+  box-shadow: var(--plain-face), var(--ring-sm), 4px 4px 0 0 var(--f-shadow);
+}
+
+[data-game-theme='statlas'] .sg-choice:not(.answered):active {
+  translate: 2px 2px;
+  box-shadow: var(--plain-face), var(--ring-sm);
+}
+
+[data-game-theme='statlas'] .sg-option {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  text-align: left;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 600 14px/1.25 var(--geo-text);
+  cursor: pointer;
+}
+
+[data-game-theme='statlas'] .sg-option:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+
+[data-game-theme='statlas'] .sg-choice.correct {
+  background: var(--right-soft);
+}
+
+[data-game-theme='statlas'] .sg-choice.correct .sg-option {
+  color: var(--green);
+}
+
+[data-game-theme='statlas'] .sg-choice.wrong {
+  background: var(--wrong-soft);
+}
+
+[data-game-theme='statlas'] .sg-choice.wrong .sg-option {
+  color: var(--red);
+}
+
+[data-game-theme='statlas'] .sg-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0 7px 0 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font: 500 10px/1 var(--geo-mono);
+  font-style: italic;
+  cursor: help;
+}
+
+[data-game-theme='statlas'] .sg-mark:hover,
+[data-game-theme='statlas'] .sg-mark:focus-visible,
+[data-game-theme='statlas'] .sg-mark[aria-expanded='true'] {
+  color: var(--text);
+  border-color: var(--text);
+  background: var(--wash);
+}
+
+[data-game-theme='statlas'] .sg-btn {
+  background: var(--key);
+  color: var(--key-ink);
+  border: 1px solid var(--f-ink);
+  border-radius: 0;
+  box-shadow: var(--key-face), var(--f-bevel-sm);
+  padding: 11px 16px;
+  font-family: var(--geo-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+[data-game-theme='statlas'] .sg-btn:hover {
+  background: var(--key-hover);
+}
+
+[data-game-theme='statlas'] .sg-btn:active:not(:disabled) {
+  translate: 2px 2px;
+  box-shadow: inset 0 2px 0 var(--key-lo), var(--f-bevel-down);
+}
+
+[data-game-theme='statlas'] .sg-verdict {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: start;
+  max-height: 240px;
+  margin-top: 10px;
+  overflow: hidden;
+  opacity: 1;
+  transition:
+    max-height 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
+    margin-top 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 0.2s 0.1s;
+}
+
+[data-game-theme='statlas'] .sg-verdict[data-hidden='true'] {
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    max-height 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
+    margin-top 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 0.15s;
+}
+
+[data-game-theme='statlas'] .sg-verdict-row {
+  display: contents;
+}
+
+[data-game-theme='statlas'] .sg-verdict-row .sg-btn {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  white-space: nowrap;
+}
+
+[data-game-theme='statlas'] .sg-ok {
+  color: var(--green);
+}
+
+[data-game-theme='statlas'] .sg-no {
+  color: var(--red);
+}
+
+[data-game-theme='statlas'] .sg-about {
+  grid-column: 1;
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+[data-game-theme='statlas'] .sg-about p {
+  margin: 0 0 4px;
+}
+
+[data-game-theme='statlas'] .sg-scale {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 420px;
+  margin: 4px 0;
+  font-weight: 600;
+}
+
+[data-game-theme='statlas'] .sg-scale i {
+  flex: 1;
+  height: 12px;
+  border: 1px solid var(--f-ink);
+}
+
+[data-game-theme='statlas'] .sg-source {
+  opacity: 0.75;
+}
+
+[data-game-theme='statlas'] .sg-rounds {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 2px 5px 5px 2px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+}
+
+[data-game-theme='statlas'] .sg-review {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  text-align: left;
+  border: 1px solid var(--f-ink);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: var(--plain-face), var(--f-bevel-sm);
+}
+
+[data-game-theme='statlas'] .sg-review:hover {
+  translate: -1px -1px;
+  box-shadow: var(--plain-face), var(--ring-sm), 4px 4px 0 0 var(--f-shadow);
+}
+
+[data-game-theme='statlas'] .sg-review:active,
+[data-game-theme='statlas'] .sg-review[aria-pressed='true'] {
+  translate: 2px 2px;
+  background: var(--wash);
+  box-shadow: var(--plain-face), var(--ring-sm), 1px 1px 0 0 var(--f-shadow);
+}
+
+[data-game-theme='statlas'] .sg-review .step {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--f-ink);
+  background: #8f9bf2;
+}
+
+[data-game-theme='statlas'] .sg-review .step.won {
+  background: var(--right);
+}
+
+[data-game-theme='statlas'] .sg-review .step.lost {
+  background: var(--wrong);
+}
+
+[data-game-theme='statlas'] .sg-review small {
+  display: block;
+  opacity: 0.72;
+}
+
+[data-game-theme='statlas'] .sg-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  [data-game-theme='statlas'] .sg-toggle {
+    display: block;
+    width: 100%;
+    margin: 0 0 6px;
+  }
+  [data-game-theme='statlas'] .sg-fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.34s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  [data-game-theme='statlas'] .sg-open .sg-fold {
+    grid-template-rows: 1fr;
+  }
+  [data-game-theme='statlas'] .sg-fold-in {
+    min-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  [data-game-theme='statlas'] .sg-open .sg-fold-in {
+    opacity: 1;
+    transition-delay: 0.1s;
+  }
+  [data-game-theme='statlas'] .sg-choices {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 9px;
+  }
+  [data-game-theme='statlas'] .sg-option {
+    min-height: 52px;
+    padding: 4px 2px 4px 8px;
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  [data-game-theme='statlas'] .sg-verdict {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    max-height: 360px;
+  }
+  [data-game-theme='statlas'] .sg-verdict-row .sg-btn {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100%;
+  }
+  [data-game-theme='statlas'] .sg-rounds {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-game-theme='statlas'] .sg-loading i {
+    animation: none;
+    height: 20px;
+  }
+  [data-game-theme='statlas'] .sg-fold,
+  [data-game-theme='statlas'] .sg-fold-in,
+  [data-game-theme='statlas'] .sg-verdict {
+    transition: none !important;
+  }
 }
 
 /* World Warp (Geographido): deep navy #2a2550 accent on #f4f5fc */

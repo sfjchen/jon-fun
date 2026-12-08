@@ -23,31 +23,41 @@ const BORDERS_KEY = 'sfjc-statlas-borders'
 
 type Rgb = [number, number, number]
 
+/** Converts a normalized [0..1] RGB tuple into a CSS rgb() string. */
 function rgbCss(c: Rgb): string {
   return `rgb(${Math.round(c[0] * 255)}, ${Math.round(c[1] * 255)}, ${Math.round(c[2] * 255)})`
 }
 
+/** Linearly interpolates a color along a multi-stop RGB ramp. */
 function interpolateRamp(ramp: Rgb[], t: number): Rgb {
   const clamped = Math.max(0, Math.min(1, t))
   const scaled = clamped * (ramp.length - 1)
   const idx = Math.min(ramp.length - 2, Math.floor(scaled))
   const f = scaled - idx
-  const a = ramp[idx]
-  const b = ramp[idx + 1]
-  return [a![0] + (b![0] - a![0]) * f, a![1] + (b![1] - a![1]) * f, a![2] + (b![2] - a![2]) * f]
+  const a = ramp[idx]!
+  const b = ramp[idx + 1]!
+  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]
 }
 
-/** Interactive 3D canvas globe rendering country-level statistic elevation. */
+/** Interactive 3D canvas globe rendering country-level statistic elevation and tools. */
 function StatlasGlobe({
   statId,
   ramp,
   flat,
   showBorders,
+  onToggleFlat,
+  onToggleBorders,
+  infoStat,
+  onCloseInfo,
 }: {
   statId: string
   ramp: Rgb[]
   flat: boolean
   showBorders: boolean
+  onToggleFlat: () => void
+  onToggleBorders: () => void
+  infoStat: StatlasStatMeta | null
+  onCloseInfo: () => void
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const [rot, setRot] = useState({ lat: 18, lon: 15 })
@@ -57,7 +67,39 @@ function StatlasGlobe({
   const dragRef = useRef<{ x: number; y: number; lat: number; lon: number } | null>(null)
   const heightDataRef = useRef<Uint8ClampedArray | null>(null)
 
-  // Animate column growth when flat toggles or a new stat loads.
+  const northUp = useCallback(() => {
+    setRot({ lat: 18, lon: 15 })
+  }, [])
+
+  // Keyboard shortcuts for globe navigation and view controls (N, +, -, arrows).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      if (e.key === 'n' || e.key === 'N') northUp()
+      if (e.key === '+' || e.key === '=') setZoom((z) => Math.min(1.5, +(z + 0.15).toFixed(2)))
+      if (e.key === '-' || e.key === '_') setZoom((z) => Math.max(0.6, +(z - 0.15).toFixed(2)))
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        setRot((r) => ({ ...r, lon: r.lon - 12 }))
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        setRot((r) => ({ ...r, lon: r.lon + 12 }))
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault()
+        setRot((r) => ({ ...r, lat: Math.min(80, r.lat + 10) }))
+      }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault()
+        setRot((r) => ({ ...r, lat: Math.max(-80, r.lat - 10) }))
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [northUp])
+
+  // Animates column growth over 950ms when flat toggles or a new stat loads.
   useEffect(() => {
     const target = flat ? 0 : 1
     const start = grow
@@ -80,7 +122,7 @@ function StatlasGlobe({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flat, statId])
 
-  // Load cube-map face 0..5 or fallback procedural relief preview from statId.
+  // Loads cube-map face 0..5 or falls back to procedural relief preview from statId.
   useEffect(() => {
     let cancelled = false
     setLoading(true)
@@ -109,7 +151,7 @@ function StatlasGlobe({
     }
   }, [statId])
 
-  // Draw the 3D orthographic/perspective globe with extruded hex-like columns.
+  // Draws the 3D orthographic globe with extruded columns, ocean swell, and optional graticule borders.
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -130,18 +172,27 @@ function StatlasGlobe({
 
     ctx.clearRect(0, 0, size, size)
 
-    // Ocean sphere with subtle rim lighting.
+    const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
     const oceanGrad = ctx.createRadialGradient(cx - radius * 0.3, cy - radius * 0.3, radius * 0.1, cx, cy, radius)
-    oceanGrad.addColorStop(0, '#dce6f7')
-    oceanGrad.addColorStop(0.7, '#b7c7e8')
-    oceanGrad.addColorStop(1, '#8ea3d2')
+    if (isDark) {
+      oceanGrad.addColorStop(0, '#34418a')
+      oceanGrad.addColorStop(0.7, '#1a2247')
+      oceanGrad.addColorStop(1, '#10162f')
+    } else {
+      oceanGrad.addColorStop(0, '#d7defa')
+      oceanGrad.addColorStop(0.7, '#b0bbf2')
+      oceanGrad.addColorStop(1, '#7a87dc')
+    }
     ctx.beginPath()
     ctx.arc(cx, cy, radius, 0, Math.PI * 2)
     ctx.fillStyle = oceanGrad
     ctx.fill()
+    ctx.strokeStyle = isDark ? '#5a4a99' : '#1d1838'
+    ctx.lineWidth = 2
+    ctx.stroke()
 
     if (showBorders) {
-      ctx.strokeStyle = 'rgba(255,255,255,0.28)'
+      ctx.strokeStyle = isDark ? 'rgba(210, 215, 242, 0.25)' : 'rgba(29, 24, 56, 0.22)'
       ctx.lineWidth = 1
       for (let latLine = -60; latLine <= 60; latLine += 30) {
         const yOff = Math.sin(((latLine - rot.lat) * Math.PI) / 180) * radius
@@ -154,7 +205,6 @@ function StatlasGlobe({
       }
     }
 
-    // Sampled globe columns on a Fibonacci sphere.
     const latRad = (rot.lat * Math.PI) / 180
     const lonRad = (rot.lon * Math.PI) / 180
     const cosLat = Math.cos(latRad)
@@ -171,7 +221,6 @@ function StatlasGlobe({
       const x0 = Math.cos(theta) * r0
       const z0 = Math.sin(theta) * r0
 
-      // Rotate by lon, then lat.
       const x1 = x0 * Math.cos(lonRad) - z0 * Math.sin(lonRad)
       const z1 = x0 * Math.sin(lonRad) + z0 * Math.cos(lonRad)
       const y2 = y0 * cosLat - z1 * sinLat
@@ -205,82 +254,133 @@ function StatlasGlobe({
   }, [rot, zoom, grow, ramp, showBorders, statId])
 
   return (
-    <div className="relative flex flex-col items-center">
-      <canvas
-        ref={canvasRef}
-        tabIndex={0}
-        role="img"
-        aria-label="Interactive 3D statistic globe. Drag to rotate, scroll or use plus and minus to zoom."
-        className="cursor-grab touch-none rounded-full active:cursor-grabbing"
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId)
-          dragRef.current = { x: e.clientX, y: e.clientY, lat: rot.lat, lon: rot.lon }
-        }}
-        onPointerMove={(e) => {
-          if (!dragRef.current) return
-          const dx = e.clientX - dragRef.current.x
-          const dy = e.clientY - dragRef.current.y
-          setRot({
-            lat: Math.max(-80, Math.min(80, dragRef.current.lat + dy * 0.45)),
-            lon: dragRef.current.lon - dx * 0.45,
-          })
-        }}
-        onPointerUp={() => {
-          dragRef.current = null
-        }}
-        onWheel={(e) => {
-          e.preventDefault()
-          setZoom((z) => Math.max(0.6, Math.min(1.5, z - e.deltaY * 0.001)))
-        }}
-      />
-      {loading && (
-        <span className="pointer-events-none absolute top-3 rounded-full bg-black/60 px-2.5 py-0.5 text-xs text-white">
-          Loading relief…
-        </span>
-      )}
-      <div className="mt-2 flex items-center gap-1.5 text-xs">
-        <button
-          type="button"
-          onClick={() => setZoom((z) => Math.min(1.5, +(z + 0.15).toFixed(2)))}
-          className="rounded border border-black/15 px-2 py-1 hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
-          aria-label="Zoom in"
-        >
-          +
-        </button>
-        <button
-          type="button"
-          onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.15).toFixed(2)))}
-          className="rounded border border-black/15 px-2 py-1 hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
-          aria-label="Zoom out"
-        >
-          −
-        </button>
-        <button
-          type="button"
-          onClick={() => setRot({ lat: 18, lon: 15 })}
-          className="rounded border border-black/15 px-2 py-1 hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
-        >
-          North up (N)
-        </button>
+    <div className="sg-left">
+      <div className="sg-globe">
+        <canvas
+          ref={canvasRef}
+          tabIndex={0}
+          role="img"
+          aria-label="Interactive globe. Drag or use arrow keys to rotate. Scroll or use plus and minus to zoom. Press N for north up."
+          className="cursor-grab touch-none rounded-full active:cursor-grabbing"
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId)
+            dragRef.current = { x: e.clientX, y: e.clientY, lat: rot.lat, lon: rot.lon }
+          }}
+          onPointerMove={(e) => {
+            if (!dragRef.current) return
+            const dx = e.clientX - dragRef.current.x
+            const dy = e.clientY - dragRef.current.y
+            setRot({
+              lat: Math.max(-80, Math.min(80, dragRef.current.lat + dy * 0.45)),
+              lon: dragRef.current.lon - dx * 0.45,
+            })
+          }}
+          onPointerUp={() => {
+            dragRef.current = null
+          }}
+          onWheel={(e) => {
+            e.preventDefault()
+            setZoom((z) => Math.max(0.6, Math.min(1.5, z - e.deltaY * 0.001)))
+          }}
+        />
+        {loading && (
+          <div className="sg-wait" role="status">
+            <div className="sg-loading">
+              <b>
+                <i />
+                <i />
+                <i />
+                <i />
+              </b>
+              <span>Loading…</span>
+            </div>
+          </div>
+        )}
+        <div className="sg-globe-tools">
+          <button
+            type="button"
+            className="sg-tool-btn"
+            onClick={onToggleFlat}
+            aria-pressed={!flat}
+            aria-keyshortcuts="H"
+          >
+            {flat ? 'Show columns (H)' : 'Hide columns (H)'}
+          </button>
+          <button
+            type="button"
+            className="sg-tool-btn"
+            onClick={onToggleBorders}
+            aria-pressed={showBorders}
+            aria-keyshortcuts="B"
+          >
+            {showBorders ? 'Hide borders (B)' : 'Show borders (B)'}
+          </button>
+          <button
+            type="button"
+            className="sg-tool-btn"
+            onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.15).toFixed(2)))}
+            aria-label="Zoom globe out"
+          >
+            −
+          </button>
+          <button
+            type="button"
+            className="sg-tool-btn"
+            onClick={() => setZoom((z) => Math.min(1.5, +(z + 0.15).toFixed(2)))}
+            aria-label="Zoom globe in"
+          >
+            +
+          </button>
+          <button
+            type="button"
+            className="sg-tool-btn"
+            onClick={northUp}
+            aria-keyshortcuts="N"
+            title="Press N to restore north up"
+          >
+            North up (N)
+          </button>
+        </div>
       </div>
+
+      {infoStat && (
+        <div className="sg-sheet" role="dialog" aria-label={infoStat.name}>
+          <div className="flex items-start justify-between gap-2">
+            <h3>{infoStat.name}</h3>
+            <button
+              type="button"
+              onClick={onCloseInfo}
+              aria-label="Close statistic info"
+              className="sg-mark"
+              style={{ margin: 0, cursor: 'pointer', fontStyle: 'normal' }}
+            >
+              ×
+            </button>
+          </div>
+          <p>{infoStat.definition}</p>
+          <p>
+            Flat land is {infoStat.legend[0]}. The tallest columns are {infoStat.legend[1]}.
+          </p>
+          <p className="sg-source">
+            Source: {infoStat.source} ({infoStat.licence})
+          </p>
+        </div>
+      )}
     </div>
   )
 }
 
+/** Renders the answer statistic's definition, color ramp scale, and source attribution. */
 function StatDetails({ stat, ramp }: { stat: StatlasStatMeta; ramp: Rgb[] }) {
   return (
-    <div className="space-y-1.5 text-xs">
-      <div className="font-semibold text-sm">{stat.name}</div>
-      <p className="opacity-85">{stat.definition}</p>
-      <div className="flex items-center gap-2 pt-1">
-        <span className="shrink-0 opacity-75">{stat.legend[0]}</span>
-        <i
-          className="h-2.5 flex-1 rounded-full"
-          style={{ background: `linear-gradient(90deg, ${ramp.map(rgbCss).join(', ')})` }}
-        />
-        <span className="shrink-0 opacity-75">{stat.legend[1]}</span>
+    <div className="sg-about">
+      <p>{stat.definition}</p>
+      <div className="sg-scale">
+        <span>{stat.legend[0]}</span>
+        <i style={{ background: `linear-gradient(90deg, ${ramp.map(rgbCss).join(', ')})` }} />
+        <span>{stat.legend[1]}</span>
       </div>
-      <p className="opacity-65">
+      <p className="sg-source">
         Source: {stat.source} ({stat.licence})
       </p>
     </div>
@@ -294,6 +394,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   const [done, setDone] = useState(false)
   const [reviewIdx, setReviewIdx] = useState(STATLAS_ROUNDS - 1)
   const [infoStat, setInfoStat] = useState<StatlasStatMeta | null>(null)
+  const [foldOpen, setFoldOpen] = useState(false)
   const [flat, setFlat] = useState(false)
   const [showBorders, setShowBorders] = useState(true)
   const [saved, setSaved] = useState(false)
@@ -354,11 +455,11 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
       nextPicks[roundIdx] = choiceId
       setPicks(nextPicks)
       setInfoStat(null)
+      setFoldOpen(true)
 
       if (nextPicks.length === STATLAS_ROUNDS && !saved) {
         const result = replayStatlas(puzzle.rounds, nextPicks)
         logResult('statlas', result.score, STATLAS_MAX_SCORE, dailyDay, {
-          // guesses recorded in moves
           solved: result.completed,
         })
         setSaved(true)
@@ -370,170 +471,163 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   const activeStat = done ? puzzle.rounds[reviewIdx]!.answer : currentRound!.answer
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 py-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-3 dark:border-white/10">
-        <div className="flex items-center gap-1.5">
-          {puzzle.rounds.map((r, i) => {
-            const p = picks[i]
-            const status = p === undefined ? (i === roundIdx && !done ? 'current' : 'pending') : p === r.answer.id ? 'won' : 'lost'
-            return (
-              <span
-                key={r.answer.id}
-                className={`inline-flex h-6 w-6 items-center justify-center rounded text-xs font-bold ${
-                  status === 'won'
-                    ? 'bg-emerald-600 text-white'
-                    : status === 'lost'
-                      ? 'bg-rose-600 text-white'
-                      : status === 'current'
-                        ? 'bg-[#454bb8] text-white'
-                        : 'bg-black/10 text-black/60 dark:bg-white/10 dark:text-white/60'
-                }`}
-              >
-                {i + 1}
-              </span>
-            )
-          })}
-        </div>
-        <div className="flex items-center gap-2 text-xs">
-          <button
-            type="button"
-            onClick={toggleFlat}
-            aria-pressed={!flat}
-            className="rounded border border-black/15 px-2.5 py-1 hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
-          >
-            {flat ? 'Show columns (H)' : 'Hide columns (H)'}
-          </button>
-          <button
-            type="button"
-            onClick={toggleBorders}
-            aria-pressed={showBorders}
-            className="rounded border border-black/15 px-2.5 py-1 hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
-          >
-            {showBorders ? 'Hide borders (B)' : 'Show borders (B)'}
-          </button>
-          <span className="font-mono font-semibold">
-            {score} / {STATLAS_MAX_SCORE}
+    <div className={`sg ${foldOpen || answered ? 'sg-open' : ''} ${done ? 'sg-done' : ''}`}>
+      <div className="sg-top">
+        <div className="sg-progress">
+          <span>
+            Globe {Math.min(roundIdx + 1, STATLAS_ROUNDS)} of {STATLAS_ROUNDS}
           </span>
+          <span className="sg-steps" aria-label="Round progress">
+            {puzzle.rounds.map((r, i) => {
+              const p = picks[i]
+              const status =
+                p === undefined
+                  ? i === roundIdx && !done
+                    ? 'now'
+                    : ''
+                  : p === r.answer.id
+                    ? 'won'
+                    : 'lost'
+              return <i key={r.answer.id} className={`sg-step ${status}`} />
+            })}
+          </span>
+        </div>
+        <div className="sg-score">
+          {score} / {STATLAS_MAX_SCORE} pts
         </div>
       </div>
 
-      <StatlasGlobe statId={activeStat.id} ramp={ramp} flat={flat} showBorders={showBorders} />
+      <div className="sg-body">
+        <StatlasGlobe
+          statId={activeStat.id}
+          ramp={ramp}
+          flat={flat}
+          showBorders={showBorders}
+          onToggleFlat={toggleFlat}
+          onToggleBorders={toggleBorders}
+          infoStat={infoStat}
+          onCloseInfo={() => setInfoStat(null)}
+        />
 
-      {!done ? (
-        <div className="space-y-3">
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {currentRound!.choices.map((choice) => {
-              const isAnswer = choice.id === currentRound!.answer.id
-              const isPicked = choice.id === currentPick
-              const tone = !answered
-                ? 'border-black/15 bg-white hover:border-[#454bb8] dark:border-white/15 dark:bg-white/5'
-                : isAnswer
-                  ? 'border-emerald-600 bg-emerald-50 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100'
-                  : isPicked
-                    ? 'border-rose-600 bg-rose-50 text-rose-950 dark:bg-rose-950/40 dark:text-rose-100'
-                    : 'border-black/10 opacity-60 dark:border-white/10'
-              return (
-                <div key={choice.id} className={`flex items-center rounded-lg border ${tone}`}>
-                  <button
-                    type="button"
-                    disabled={answered}
-                    onClick={() => choose(choice.id)}
-                    className="flex-1 px-3 py-2.5 text-left text-sm font-medium disabled:cursor-default"
-                  >
-                    {choice.name}
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`About ${choice.name}`}
-                    onClick={() => setInfoStat((cur) => (cur?.id === choice.id ? null : choice))}
-                    className="mr-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-current/25 text-xs font-serif italic opacity-75 hover:opacity-100"
-                  >
-                    i
-                  </button>
-                </div>
-              )
-            })}
-          </div>
-
-          {infoStat && (
-            <div className="rounded-lg border border-indigo-200 bg-indigo-50/70 p-3 dark:border-indigo-900/60 dark:bg-indigo-950/30">
-              <StatDetails stat={infoStat} ramp={ramp} />
-            </div>
-          )}
-
-          {answered && (
-            <div className="space-y-3 rounded-lg border border-black/10 bg-black/[0.03] p-4 dark:border-white/10 dark:bg-white/[0.04]">
-              <div className="text-sm">
-                {currentPick === currentRound!.answer.id ? (
-                  <b className="text-emerald-700 dark:text-emerald-400">Right. </b>
-                ) : (
-                  <b className="text-rose-700 dark:text-rose-400">Wrong. </b>
-                )}
-                <span>
-                  {currentPick === currentRound!.answer.id
-                    ? `${currentRound!.answer.name}.`
-                    : `It was ${currentRound!.answer.name}.`}
-                </span>
-              </div>
-              <StatDetails stat={currentRound!.answer} ramp={ramp} />
+        <aside className="sg-side">
+          {!done ? (
+            <div>
+              <h2>Which statistic raised this globe?</h2>
               <button
                 type="button"
-                onClick={() => {
-                  if (roundIdx + 1 < STATLAS_ROUNDS) {
-                    setRoundIdx((i) => i + 1)
-                    setInfoStat(null)
-                  } else {
-                    setDone(true)
-                    setReviewIdx(STATLAS_ROUNDS - 1)
-                  }
-                }}
-                className="rounded-lg bg-[#454bb8] px-4 py-2 text-sm font-semibold text-white hover:brightness-110"
+                className="sg-btn sg-toggle"
+                aria-expanded={foldOpen || answered}
+                onClick={() => setFoldOpen((o) => !o)}
               >
-                {roundIdx + 1 < STATLAS_ROUNDS ? 'Next globe →' : 'See your result →'}
+                {foldOpen || answered ? 'Hide choices' : 'Show choices'}
               </button>
+              <div className="sg-fold">
+                <div className="sg-fold-in">
+                  <div className="sg-choices">
+                    {currentRound!.choices.map((choice) => {
+                      const isAnswer = choice.id === currentRound!.answer.id
+                      const isPicked = choice.id === currentPick
+                      const stateClass = !answered
+                        ? ''
+                        : isAnswer
+                          ? 'answered correct'
+                          : isPicked
+                            ? 'answered wrong'
+                            : 'answered'
+                      return (
+                        <div key={choice.id} className={`sg-choice ${stateClass}`}>
+                          <button
+                            type="button"
+                            disabled={answered}
+                            onClick={() => choose(choice.id)}
+                            className="sg-option"
+                          >
+                            {choice.name}
+                          </button>
+                          <button
+                            type="button"
+                            aria-label={`About ${choice.name}`}
+                            aria-expanded={infoStat?.id === choice.id}
+                            onClick={() => setInfoStat((cur) => (cur?.id === choice.id ? null : choice))}
+                            className="sg-mark"
+                          >
+                            i
+                          </button>
+                        </div>
+                      )
+                    })}
+                  </div>
+
+                  <div className="sg-verdict" data-hidden={!answered}>
+                    <div className="sg-verdict-row">
+                      <p>
+                        {answered &&
+                          (currentPick === currentRound!.answer.id ? (
+                            <>
+                              <b className="sg-ok">Right.</b> {currentRound!.answer.name}.
+                            </>
+                          ) : (
+                            <>
+                              <b className="sg-no">Wrong.</b> It was {currentRound!.answer.name}.
+                            </>
+                          ))}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (roundIdx + 1 < STATLAS_ROUNDS) {
+                            setRoundIdx((i) => i + 1)
+                            setInfoStat(null)
+                            setFoldOpen(false)
+                          } else {
+                            setDone(true)
+                            setReviewIdx(STATLAS_ROUNDS - 1)
+                          }
+                        }}
+                        className="sg-btn"
+                      >
+                        {roundIdx + 1 < STATLAS_ROUNDS ? 'Next globe →' : 'See your result →'}
+                      </button>
+                    </div>
+                    {answered && <StatDetails stat={currentRound!.answer} ramp={ramp} />}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div>
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <h2>
+                  You got {score / STATLAS_POINTS_PER_ROUND} of {STATLAS_ROUNDS}
+                </h2>
+                <SavedNote />
+              </div>
+              <ol className="sg-rounds">
+                {puzzle.rounds.map((r, i) => {
+                  const ok = picks[i] === r.answer.id
+                  const pickedName = r.choices.find((c) => c.id === picks[i])?.name ?? ''
+                  return (
+                    <li key={r.answer.id}>
+                      <button
+                        type="button"
+                        onClick={() => setReviewIdx(i)}
+                        aria-pressed={reviewIdx === i}
+                        className="sg-review"
+                      >
+                        <i className={`step ${ok ? 'won' : 'lost'}`} />
+                        <span>
+                          <b>{r.answer.name}</b>
+                          {!ok && <small>You chose {pickedName}</small>}
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ol>
             </div>
           )}
-        </div>
-      ) : (
-        <div className="space-y-3 rounded-lg border border-black/10 bg-black/[0.03] p-4 dark:border-white/10 dark:bg-white/[0.04]">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold">
-              You got {score / STATLAS_POINTS_PER_ROUND} of {STATLAS_ROUNDS}
-            </h2>
-            <SavedNote />
-          </div>
-          <ul className="space-y-1.5">
-            {puzzle.rounds.map((r, i) => {
-              const ok = picks[i] === r.answer.id
-              const pickedName = r.choices.find((c) => c.id === picks[i])?.name ?? ''
-              return (
-                <li key={r.answer.id}>
-                  <button
-                    type="button"
-                    onClick={() => setReviewIdx(i)}
-                    aria-pressed={reviewIdx === i}
-                    className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-sm ${
-                      reviewIdx === i
-                        ? 'border-[#454bb8] bg-[#454bb8]/10'
-                        : 'border-black/10 hover:bg-black/5 dark:border-white/10 dark:hover:bg-white/5'
-                    }`}
-                  >
-                    <span
-                      className={`inline-block h-3 w-3 shrink-0 rounded-sm ${
-                        ok ? 'bg-emerald-600' : 'bg-rose-600'
-                      }`}
-                    />
-                    <span className="flex-1">
-                      <b className="block">{r.answer.name}</b>
-                      {!ok && <small className="opacity-70">You chose {pickedName}</small>}
-                    </span>
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-      )}
+        </aside>
+      </div>
     </div>
   )
 }
