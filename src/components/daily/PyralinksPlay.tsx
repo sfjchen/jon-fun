@@ -1,11 +1,11 @@
 'use client'
 /**
  * Native Pyralinks player: renders the 15-node binary pyramid (Pyraphemes word
- * pyramids and PyrithmeticPlus math pyramids) with swap, lock, undo, and
- * automatic verified score saving on sfjc.dev.
+ * pyramids and PyrithmeticPlus math pyramids) with Pyralinks-faithful SVG link
+ * indicators, swap/lock animations, win reveal, and sfjc.dev score saving.
  */
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { PyralinksSheet } from '@/lib/daily/pyralinks'
 import {
   PYRALINKS_ROWS,
@@ -21,15 +21,86 @@ type Props = {
   dailyDay: string
 }
 
+type NodeCoord = {
+  x: number
+  y: number
+  row: number
+}
+
+const PYRAMID_COORDS: readonly NodeCoord[] = PYRALINKS_ROWS.flatMap((row, rowIdx) => {
+  const y = 12 + rowIdx * 25.5
+  const count = row.length
+  return row.map((_, colIdx) => ({
+    x: ((colIdx + 0.5) / count) * 100,
+    y,
+    row: rowIdx,
+  }))
+})
+
+const CONFETTI_PIECES = [
+  { left: '12%', color: '#f97316', delay: '0ms' },
+  { left: '24%', color: '#22c55e', delay: '70ms' },
+  { left: '36%', color: '#ffa500', delay: '40ms' },
+  { left: '48%', color: '#cfc6cc', delay: '110ms' },
+  { left: '60%', color: '#f97316', delay: '30ms' },
+  { left: '72%', color: '#22c55e', delay: '90ms' },
+  { left: '84%', color: '#ffa500', delay: '50ms' },
+]
+
+/** Renders the small padlock badge shown on locked pyramid tiles. */
+function LockIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M5 6V4.5a3 3 0 1 1 6 0V6h1a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 12 14H4a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 4 6h1Zm1.5 0h3V4.5a1.5 1.5 0 1 0-3 0V6Z" />
+    </svg>
+  )
+}
+
 export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   const [arrangement, setArrangement] = useState<number[]>(() => seededShuffleIndices(puzzle.day))
   const [swaps, setSwaps] = useState<[number, number][]>([])
   const [selected, setSelected] = useState<number | null>(null)
   const [locked, setLocked] = useState<Set<number>>(() => new Set([0]))
+  const [lockMode, setLockMode] = useState(false)
   const [hovered, setHovered] = useState<number | null>(null)
+  const [justSwapped, setJustSwapped] = useState<[number, number] | null>(null)
+  const [justLocked, setJustLocked] = useState<number | null>(null)
   const [solved, setSolved] = useState(false)
   const [savedStatus, setSavedStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
   const [copied, setCopied] = useState(false)
+
+  const swapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const lockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (swapTimerRef.current) clearTimeout(swapTimerRef.current)
+      if (lockTimerRef.current) clearTimeout(lockTimerRef.current)
+    }
+  }, [])
+
+  const triggerSwapAnim = useCallback((a: number, b: number) => {
+    if (swapTimerRef.current) clearTimeout(swapTimerRef.current)
+    setJustSwapped([a, b])
+    swapTimerRef.current = setTimeout(() => setJustSwapped(null), 340)
+  }, [])
+
+  const toggleLockAt = useCallback(
+    (idx: number) => {
+      if (solved || idx === 0) return
+      setLocked((prev) => {
+        const next = new Set(prev)
+        if (next.has(idx)) next.delete(idx)
+        else next.add(idx)
+        return next
+      })
+      if (selected === idx) setSelected(null)
+      if (lockTimerRef.current) clearTimeout(lockTimerRef.current)
+      setJustLocked(idx)
+      lockTimerRef.current = setTimeout(() => setJustLocked(null), 300)
+    },
+    [selected, solved],
+  )
 
   const submitScore = useCallback(
     async (finalSwaps: [number, number][]) => {
@@ -53,8 +124,13 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   )
 
   const handleTileClick = useCallback(
-    (idx: number) => {
-      if (solved || idx === 0 || locked.has(idx)) return
+    (e: React.MouseEvent, idx: number) => {
+      if (solved || idx === 0) return
+      if (lockMode || e.shiftKey) {
+        toggleLockAt(idx)
+        return
+      }
+      if (locked.has(idx)) return
       if (selected === null) {
         setSelected(idx)
         return
@@ -69,27 +145,21 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       setArrangement(next)
       setSwaps(nextSwaps)
       setSelected(null)
+      triggerSwapAnim(selected, idx)
       if (isPyralinksSolved(puzzle, next)) {
         setSolved(true)
         void submitScore(nextSwaps)
       }
     },
-    [arrangement, locked, puzzle, selected, solved, submitScore, swaps],
+    [arrangement, lockMode, locked, puzzle, selected, solved, submitScore, swaps, toggleLockAt, triggerSwapAnim],
   )
 
   const handleToggleLock = useCallback(
     (e: React.MouseEvent, idx: number) => {
       e.preventDefault()
-      if (solved || idx === 0) return
-      setLocked((prev) => {
-        const next = new Set(prev)
-        if (next.has(idx)) next.delete(idx)
-        else next.add(idx)
-        return next
-      })
-      if (selected === idx) setSelected(null)
+      toggleLockAt(idx)
     },
-    [selected, solved],
+    [toggleLockAt],
   )
 
   const handleUndo = useCallback(() => {
@@ -101,7 +171,8 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     setArrangement(next)
     setSwaps(swaps.slice(0, -1))
     setSelected(null)
-  }, [arrangement, solved, swaps])
+    triggerSwapAnim(last[0], last[1])
+  }, [arrangement, solved, swaps, triggerSwapAnim])
 
   const handleShare = useCallback(async () => {
     const label = puzzle.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'
@@ -134,118 +205,264 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     return set
   }, [arrangement, puzzle])
 
+  const isEdgeHighlighted = useCallback(
+    (parentIdx: number, childIdx: number) =>
+      activeIdx === parentIdx || activeIdx === childIdx,
+    [activeIdx],
+  )
+
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 rounded-2xl border border-white/15 bg-[#21071b] p-4 text-[#f5eef3] shadow-xl sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-        <div>
-          <span className="rounded-full bg-[#f97316]/20 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#f97316]">
+    <div className="relative mx-auto flex w-full max-w-4xl flex-col gap-4 overflow-hidden rounded-2xl border border-[#3a3a3a] bg-[#21071b] p-4 font-sans text-[#f5eef3] shadow-[0_18px_48px_rgba(0,0,0,0.55)] sm:p-6">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(249,115,22,0.12),transparent_60%)]" />
+
+      {/* Top HUD */}
+      <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-[#3a3a3a]/80 pb-3">
+        <div className="flex items-center gap-2.5">
+          <span className="rounded-full border border-[#f97316]/50 bg-[#f97316]/15 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#f97316]">
             {puzzle.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'}
           </span>
-          <span className="ml-2 text-xs text-[#cfc6cc]">{dailyDay}</span>
+          <span className="text-xs font-medium text-[#cfc6cc]">{dailyDay}</span>
         </div>
-        <div className="flex items-center gap-3 text-sm">
-          <span className="font-mono text-[#cfc6cc]">
-            Moves: <strong className="text-white">{swaps.length}</strong>
+
+        <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+          <span className="rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2.5 py-1 font-mono text-[#cfc6cc]">
+            Moves <strong className="text-[#f5eef3]">{swaps.length}</strong>
           </span>
-          <span className="font-mono text-[#cfc6cc]">
-            Links: <strong className="text-[#22c55e]">{validLinks.size}/7</strong>
+          <span className="rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2.5 py-1 font-mono text-[#cfc6cc]">
+            Links <strong className="text-[#22c55e]">{validLinks.size}/7</strong>
           </span>
+          <button
+            type="button"
+            onClick={() => setLockMode((v) => !v)}
+            disabled={solved}
+            aria-pressed={lockMode}
+            title="Toggle lock mode (or right-click / Shift+click any tile)"
+            className={[
+              'flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors disabled:opacity-40',
+              lockMode
+                ? 'border-[#ffa500] bg-[#ffa500]/20 text-[#ffa500]'
+                : 'border-[#3a3a3a] bg-[#320b29] text-[#cfc6cc] hover:border-[#cfc6cc]/50 hover:text-white',
+            ].join(' ')}
+          >
+            <LockIcon className="h-3.5 w-3.5" />
+            Lock
+          </button>
           <button
             type="button"
             onClick={handleUndo}
             disabled={solved || swaps.length === 0}
-            className="rounded-lg border border-white/15 px-2.5 py-1 text-xs font-medium text-[#f5eef3] hover:bg-white/10 disabled:opacity-40"
+            className="rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2.5 py-1 text-xs font-semibold text-[#f5eef3] transition-colors hover:border-[#f97316]/60 hover:bg-[#3e1034] disabled:opacity-40"
           >
             Undo
           </button>
         </div>
       </div>
 
-      <div className="min-h-10 rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-center text-sm text-[#cfc6cc]">
+      {/* Clue / Status Bar */}
+      <div className="relative flex min-h-11 items-center justify-center rounded-xl border border-[#3a3a3a] bg-[#320b29]/90 px-3 py-2 text-center text-sm text-[#cfc6cc]">
         {solved ? (
-          <span className="font-semibold text-[#22c55e]">
-            Pyramid complete in {swaps.length} moves!{' '}
-            {savedStatus === 'saving'
-              ? 'Saving score...'
-              : savedStatus === 'saved'
-                ? 'Score saved.'
-                : savedStatus === 'error'
-                  ? 'Could not save score.'
-                  : ''}
-          </span>
+          <div className="flex flex-wrap items-center justify-center gap-2 font-semibold text-[#22c55e]">
+            <span>Pyramid complete in {swaps.length} moves!</span>
+            <span className="text-xs font-normal text-[#cfc6cc]">
+              {savedStatus === 'saving'
+                ? 'Saving score...'
+                : savedStatus === 'saved'
+                  ? 'Score saved.'
+                  : savedStatus === 'error'
+                    ? 'Could not save score.'
+                    : ''}
+            </span>
+          </div>
         ) : activeNode?.clue ? (
           <span>
-            <strong className="text-[#f97316]">{activeNode.text}</strong> — {activeNode.clue}
+            <strong className="font-bold text-[#f97316]">{activeNode.text}</strong>
+            <span className="mx-1.5 text-[#cfc6cc]/60">—</span>
+            <span className="text-[#f5eef3]">{activeNode.clue}</span>
           </span>
         ) : puzzle.category === 'pyrithmeticPlus' ? (
           <span>Arrange the 14 numbers so every parent equals its left &amp; right children under its operator.</span>
         ) : (
-          <span>Click two tiles to swap them. Right-click a tile to lock it.</span>
+          <span>Tap two tiles to swap. Right-click or use Lock mode to pin tiles in place.</span>
         )}
       </div>
 
-      <div className="flex flex-col gap-5 py-2">
-        {PYRALINKS_ROWS.map((row, rowIdx) => (
-          <div key={rowIdx} className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {row.map((idx) => {
-              const node = puzzle.nodes[arrangement[idx]!]
-              const isRoot = idx === 0
-              const isSelected = selected === idx
-              const isLocked = locked.has(idx)
-              const pIdx = idx > 0 ? parentIndex(idx) : -1
-              const linkOk =
-                (idx < 7 && validLinks.has(idx)) || (pIdx >= 0 && validLinks.has(pIdx))
-              const op = idx < 7 ? puzzle.operators?.[idx] : undefined
-              const [lChild, rChild] = idx < 7 ? childIndices(idx) : [-1, -1]
+      {/* Pyramid Board with SVG Link Connectors */}
+      <div className="relative overflow-x-auto pb-2">
+        <div className="relative mx-auto h-[340px] min-w-[540px] max-w-3xl sm:h-[390px]">
+          {solved && (
+            <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
+              {CONFETTI_PIECES.map((piece, i) => (
+                <span
+                  key={i}
+                  style={{
+                    left: piece.left,
+                    top: '8%',
+                    backgroundColor: piece.color,
+                    animationDelay: piece.delay,
+                  }}
+                  className="pyra-confetti absolute h-2.5 w-2 rounded-sm"
+                />
+              ))}
+            </div>
+          )}
 
+          {/* Link Indicator SVG Layer */}
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            aria-hidden="true"
+          >
+            {Array.from({ length: 7 }, (_, pIdx) => {
+              const pCoord = PYRAMID_COORDS[pIdx]!
+              const [lIdx, rIdx] = childIndices(pIdx)
+              const lCoord = PYRAMID_COORDS[lIdx]!
+              const rCoord = PYRAMID_COORDS[rIdx]!
+              const valid = validLinks.has(pIdx)
+
+              return [lIdx, rIdx].map((cIdx, branch) => {
+                const cCoord = branch === 0 ? lCoord : rCoord
+                const active = isEdgeHighlighted(pIdx, cIdx)
+                const stroke = valid
+                  ? '#00a000'
+                  : active
+                    ? '#f97316'
+                    : 'rgba(207, 198, 204, 0.24)'
+                return (
+                  <line
+                    key={`${pIdx}-${cIdx}`}
+                    x1={pCoord.x}
+                    y1={pCoord.y}
+                    x2={cCoord.x}
+                    y2={cCoord.y}
+                    stroke={stroke}
+                    strokeWidth={valid ? 0.85 : active ? 0.75 : 0.45}
+                    strokeLinecap="round"
+                  />
+                )
+              })
+            })}
+          </svg>
+
+          {/* Operator Junction Pills for Pyrithmetic+ */}
+          {puzzle.category === 'pyrithmeticPlus' &&
+            Array.from({ length: 7 }, (_, pIdx) => {
+              const op = puzzle.operators?.[pIdx]
+              if (!op) return null
+              const pCoord = PYRAMID_COORDS[pIdx]!
+              const valid = validLinks.has(pIdx)
               return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleTileClick(idx)}
-                  onContextMenu={(e) => handleToggleLock(e, idx)}
-                  onMouseEnter={() => setHovered(idx)}
-                  onMouseLeave={() => setHovered(null)}
-                  title={
-                    isRoot
-                      ? 'Root tile (locked)'
-                      : node?.clue ?? (op ? `Operator: ${op} (children ${lChild}, ${rChild})` : 'Click to swap, right-click to lock')
-                  }
+                <div
+                  key={`op-${pIdx}`}
+                  style={{
+                    left: `${pCoord.x}%`,
+                    top: `${pCoord.y + 11.5}%`,
+                  }}
                   className={[
-                    'relative flex min-w-[4.25rem] flex-col items-center justify-center rounded-xl border px-2.5 py-2 text-sm font-semibold transition-all duration-150 select-none',
-                    isRoot
-                      ? 'cursor-default border-[#f97316] bg-[#f97316] text-white shadow-md'
-                      : isSelected
-                        ? 'scale-105 border-[#f97316] bg-[#3b1231] text-white ring-2 ring-[#f97316]'
-                        : linkOk
-                          ? 'border-[#22c55e]/70 bg-[#163322] text-[#dcfce7] hover:brightness-110'
-                          : isLocked
-                            ? 'border-amber-400/60 bg-[#2d1328] text-amber-200'
-                            : 'border-white/20 bg-[#2f0d28] text-[#f5eef3] hover:border-white/40 hover:bg-[#3b1231]',
+                    'pointer-events-none absolute z-10 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border text-[11px] font-bold shadow-sm transition-colors',
+                    valid
+                      ? 'border-[#22c55e] bg-[#00a000] text-white'
+                      : 'border-[#3a3a3a] bg-[#21071b] text-[#f97316]',
                   ].join(' ')}
                 >
-                  <span className="leading-tight">{node?.text}</span>
-                  {op && (
-                    <span className="mt-0.5 text-[10px] font-bold text-[#f97316]">
-                      {op}
-                    </span>
-                  )}
-                  {isLocked && !isRoot && (
-                    <span className="mt-0.5 text-[10px] text-amber-300">locked</span>
-                  )}
-                </button>
+                  {op}
+                </div>
               )
             })}
-          </div>
-        ))}
+
+          {/* 15 Pyramid Tiles */}
+          {PYRAMID_COORDS.map((coord, idx) => {
+            const node = puzzle.nodes[arrangement[idx]!]
+            const isRoot = idx === 0
+            const isSelected = selected === idx
+            const isLocked = locked.has(idx)
+            const pIdx = idx > 0 ? parentIndex(idx) : -1
+            const linkOk =
+              (idx < 7 && validLinks.has(idx)) || (pIdx >= 0 && validLinks.has(pIdx))
+            const isSwapped = justSwapped !== null && (justSwapped[0] === idx || justSwapped[1] === idx)
+            const isLockAnim = justLocked === idx
+            const op = idx < 7 ? puzzle.operators?.[idx] : undefined
+            const [lChild, rChild] = idx < 7 ? childIndices(idx) : [-1, -1]
+
+            return (
+              <button
+                key={idx}
+                type="button"
+                onClick={(e) => handleTileClick(e, idx)}
+                onContextMenu={(e) => handleToggleLock(e, idx)}
+                onMouseEnter={() => setHovered(idx)}
+                onMouseLeave={() => setHovered(null)}
+                style={{
+                  left: `${coord.x}%`,
+                  top: `${coord.y}%`,
+                  animationDelay: solved ? `${coord.row * 85}ms` : undefined,
+                }}
+                title={
+                  isRoot
+                    ? 'Root tile (fixed)'
+                    : node?.clue ??
+                      (op
+                        ? `Operator: ${op} (children ${lChild}, ${rChild})`
+                        : 'Click to swap, right-click to lock')
+                }
+                className={[
+                  'absolute z-10 flex min-w-[3.4rem] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-xl border px-2 py-2 text-xs font-bold transition-all duration-150 select-none sm:min-w-[4.5rem] sm:px-3 sm:py-2.5 sm:text-sm',
+                  isSwapped ? 'pyra-swap-pop' : '',
+                  isLockAnim ? 'pyra-lock-bounce' : '',
+                  solved ? 'pyra-win-tile' : '',
+                  isRoot
+                    ? 'cursor-default border-[#ffa500] bg-gradient-to-b from-[#f97316] to-[#d95807] text-white shadow-[0_3px_0_rgba(0,0,0,0.5)]'
+                    : isSelected
+                      ? 'scale-105 border-[#f97316] bg-[#46133a] text-white shadow-[0_0_0_3px_rgba(249,115,22,0.35),0_4px_12px_rgba(0,0,0,0.45)]'
+                      : linkOk
+                        ? 'border-[#22c55e]/80 bg-[#12351a] text-[#dcfce7] shadow-[0_3px_0_rgba(0,0,0,0.45)] hover:brightness-110'
+                        : isLocked
+                          ? 'border-[#ffa500]/75 bg-[#381430] text-[#ffe5b4] shadow-[0_3px_0_rgba(0,0,0,0.45)]'
+                          : 'border-[#3a3a3a] bg-[#320b29] text-[#f5eef3] shadow-[0_3px_0_rgba(0,0,0,0.45)] hover:border-[#cfc6cc]/50 hover:bg-[#3f1035] active:translate-y-[-46%]',
+                ].join(' ')}
+              >
+                {isLocked && !isRoot && (
+                  <LockIcon className="absolute top-1 right-1 h-2.5 w-2.5 text-[#ffa500]" />
+                )}
+                <span className={puzzle.category === 'pyrithmeticPlus' ? 'font-mono leading-tight' : 'leading-tight'}>
+                  {node?.text}
+                </span>
+              </button>
+            )
+          })}
+        </div>
       </div>
 
+      {/* Win Reveal */}
       {solved && (
-        <div className="flex justify-center pt-2">
+        <div className="relative flex flex-col items-center gap-3 rounded-xl border border-[#22c55e]/40 bg-[#122b18]/60 p-4">
+          {puzzle.category === 'pyraphemes' && (
+            <div className="grid w-full grid-cols-1 gap-1.5 text-xs sm:grid-cols-2">
+              {Array.from({ length: 7 }, (_, pIdx) => {
+                const [lIdx, rIdx] = childIndices(pIdx)
+                const pText = puzzle.nodes[pIdx]?.text ?? ''
+                const lNode = puzzle.nodes[lIdx]
+                const rNode = puzzle.nodes[rIdx]
+                return (
+                  <div
+                    key={pIdx}
+                    className="flex items-center justify-between gap-2 rounded-lg border border-[#3a3a3a] bg-[#21071b]/80 px-2.5 py-1.5"
+                  >
+                    <span className="font-semibold text-[#f97316]">{pText}</span>
+                    <span className="truncate text-[#cfc6cc]">
+                      {lNode?.text} {lNode?.clue ? `(${lNode.clue})` : ''} · {rNode?.text}{' '}
+                      {rNode?.clue ? `(${rNode.clue})` : ''}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+
           <button
             type="button"
             onClick={() => void handleShare()}
-            className="rounded-lg bg-[#f97316] px-4 py-2 text-sm font-semibold text-white hover:brightness-110"
+            className="rounded-xl bg-[#f97316] px-5 py-2 text-sm font-bold text-white shadow-[0_3px_0_rgba(0,0,0,0.45)] transition hover:brightness-110 active:translate-y-0.5"
           >
             {copied ? 'Copied!' : 'Share Result'}
           </button>

@@ -3306,16 +3306,91 @@
   }
 }
 
-/* Pyralinks: #21071b deep plum, #cfc6cc lilac ink, #f97316 orange accent */
+/* Pyralinks: #21071b deep plum, #cfc6cc lilac ink, #f97316 orange accent, #3a3a3a neutral */
 [data-game-theme='pyralinks'] {
   --ink-paper: #21071b;
   --ink-text: #f5eef3;
   --ink-muted: #cfc6cc;
-  --ink-border: #4a1e3f;
-  --ink-card: #2e0d26;
+  --ink-border: #3a3a3a;
+  --ink-card: #320b29;
   --ink-accent: #f97316;
+  --pyra-green: #00a000;
+  --pyra-amber: #ffa500;
+  --pyra-red: #a00000;
   background-color: #21071b;
   color: #f5eef3;
+}
+
+@keyframes pyralinks-swap-pop {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.65);
+  }
+  50% {
+    transform: scale(1.09);
+    box-shadow: 0 0 18px 4px rgba(249, 115, 22, 0.45);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+  }
+}
+
+@keyframes pyralinks-lock-bounce {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.9) rotate(-3deg);
+  }
+  70% {
+    transform: scale(1.06) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes pyralinks-win-cascade {
+  0% {
+    transform: scale(0.95);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.07);
+    filter: brightness(1.28);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes pyralinks-confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-10px) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(90px) rotate(320deg) scale(0.7);
+  }
+}
+
+[data-game-theme='pyralinks'] .pyra-swap-pop {
+  animation: pyralinks-swap-pop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-game-theme='pyralinks'] .pyra-lock-bounce {
+  animation: pyralinks-lock-bounce 280ms ease-out;
+}
+
+[data-game-theme='pyralinks'] .pyra-win-tile {
+  animation: pyralinks-win-cascade 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-game-theme='pyralinks'] .pyra-confetti {
+  animation: pyralinks-confetti-fall 1.35s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
 }
 
 /* Wonderhops: #090E15 deep space, #0ea5e9 cyan accent */
