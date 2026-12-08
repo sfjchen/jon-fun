@@ -181,7 +181,7 @@ export default function ScoreTable({
   const chunks = [games]
   // A narrow box (a phone) also gets a narrower name column and smaller score text.
   const narrow = width > 0 && width < 480
-  const per = width ? (width - (narrow ? 68 : color ? 112 : 96)) / games.length : 48
+  const per = width ? (width - (narrow ? 88 : color ? 112 : 96)) / games.length : 48
   const size = Math.max(14, Math.min(24, Math.floor(per - 12)))
   const tight = per < 30
   const [hot, setHot] = useState<GameId | null>(null)
@@ -245,13 +245,16 @@ export default function ScoreTable({
                   <th
                     scope="row"
                     {...tip.on(n)}
-                    className={`rounded-l-md px-1 py-1.5 text-left font-medium ${narrow ? 'text-xs' : 'text-sm'}`}
+                    className={`rounded-l-md py-1.5 text-left font-medium ${narrow ? 'px-0.5 text-[11px]' : 'px-1 text-sm'}`}
                   >
                     <span
-                      className={`flex items-center ${narrow ? 'max-w-[3rem] gap-1' : color ? 'max-w-[6.5rem] gap-1.5' : 'max-w-[5.5rem] gap-1.5'}`}
+                      className={`flex items-center ${narrow ? 'max-w-[5rem] gap-1' : color ? 'max-w-[6.5rem] gap-1.5' : 'max-w-[5.5rem] gap-1.5'}`}
                     >
                       {color && (
-                        <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color(n) }} />
+                        <span
+                          className={`shrink-0 rounded-full ${narrow ? 'h-1.5 w-1.5' : 'h-2 w-2'}`}
+                          style={{ backgroundColor: color(n) }}
+                        />
                       )}
                       <span className="truncate">{n}</span>
                     </span>
