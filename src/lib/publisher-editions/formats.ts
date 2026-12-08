@@ -17,6 +17,7 @@ export const publisherGames = [
   'fermi',
   'poople',
   'perceptle',
+  'statlas',
   'travle',
   'worldle',
   'maptap',
@@ -187,6 +188,28 @@ export const poopleEdition = z.looseObject({
   dictionary: z.array(z.string().regex(/^[a-z]{4}$/)).min(1),
 })
 export type PoopleEdition = z.infer<typeof poopleEdition>
+
+export const statlasStatMeta = z.looseObject({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  definition: z.string(),
+  legend: z.tuple([z.string(), z.string()]),
+  source: z.string(),
+  licence: z.string(),
+})
+export type StatlasStatMeta = z.infer<typeof statlasStatMeta>
+
+export const statlasRound = z.looseObject({
+  answer: statlasStatMeta,
+  choices: z.array(statlasStatMeta).min(4),
+})
+export type StatlasRound = z.infer<typeof statlasRound>
+
+export const statlasEdition = z.looseObject({
+  quizRamp: z.array(z.tuple([z.number(), z.number(), z.number()])).length(4),
+  rounds: z.array(statlasRound).length(5),
+})
+export type StatlasEdition = z.infer<typeof statlasEdition>
 
 const worldleCountryCode = z.string().regex(/^[A-Z]{2}$/)
 
@@ -492,6 +515,7 @@ export function validatePublisherEdition(game: PublisherGame, sourceDate: string
   }
   if (game === 'perceptle') perceptleEdition.parse(payload)
   if (game === 'poople') poopleEdition.parse(payload)
+  if (game === 'statlas') statlasEdition.parse(payload)
   if (game === 'worldle') worldleEdition.parse(payload)
   if (game === 'travle') travleEdition.parse(payload)
   if (game === 'maptap') maptapEdition.parse(payload)

@@ -38,6 +38,7 @@ import { PLAIN_MAX_POINTS, PLAIN_ROUNDS, replayPlain } from '../plain'
 import { NOILLIRK_MAX_POINTS, NOILLIRK_ROUNDS, replayNoillirk } from '../noillirk'
 import { PERCEPTLE_EVENTS, replayPerceptle } from '../perceptle'
 import { replayPoople } from '../poople'
+import { STATLAS_MAX_SCORE, STATLAS_ROUNDS, replayStatlas } from '../statlas'
 import { kabloomForDay } from './kabloom'
 import { famousForDay } from './famous'
 import { fermiForDay } from './fermi'
@@ -49,6 +50,7 @@ import { plainForDay } from './plain'
 import { noillirkForDay } from './noillirk'
 import { perceptleForDay } from './perceptle'
 import { poopleForDay } from './poople'
+import { statlasForDay } from './statlas'
 import { headcountForDay } from './headcount'
 import { chainleJudge } from './chainle'
 import { publisherOrbsForDay } from './publisher-orbs'
@@ -478,6 +480,21 @@ export const VERIFIERS: Record<GameId, Verifier> = {
             puzzleId: String(sheet.editionId),
           },
         }
+  }),
+  // Statlas replays the 5 chosen statistic IDs against the day's archived edition.
+  statlas: verifier(z.array(z.string().min(1)).length(STATLAS_ROUNDS), async (day, guesses) => {
+    const sheet = await statlasForDay(day)
+    const result = replayStatlas(sheet.rounds, guesses)
+    return {
+      score: result.score,
+      stats: {
+        n: result.correctCount,
+        max: STATLAS_MAX_SCORE,
+        solved: result.completed,
+        sourceDate: sheet.date,
+        puzzleId: String(sheet.editionId),
+      },
+    }
   }),
   // Poople replays the word ladder against the day's archived edition and stores its step count.
   poople: verifier(

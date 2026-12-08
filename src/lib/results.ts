@@ -33,6 +33,7 @@ export type GameId =
   | 'daily-roll'
   | 'perceptle'
   | 'poople'
+  | 'statlas'
 export const GAMES: Record<
   GameId,
   { title: string; url: string; max: number; unit: string; rules: string; lowerIsBetter?: boolean }
@@ -85,6 +86,14 @@ export const GAMES: Record<
     unit: 'points',
     rules:
       '5 perception tests, each scored out of 100 by how far off you were. The day’s score is their average. Your first finished sheet ranks.',
+  },
+  statlas: {
+    title: 'Statlas',
+    url: '/games/statlas',
+    max: 500,
+    unit: 'points',
+    rules:
+      '5 daily 3D globes where land elevation represents a mystery statistic. Pick the right statistic for each globe (100 points each, 500 max).',
   },
   poople: {
     title: 'Poople',
@@ -249,6 +258,7 @@ export const BETA_IDS: GameId[] = [
   'daily-roll',
   'perceptle',
   'poople',
+  'statlas',
 ]
 /** Every game with a daily puzzle and a verified score, Daily first. Each shelf lists its own in this order. */
 export const GAME_IDS: GameId[] = [...DAILY_IDS, ...BETA_IDS]
@@ -317,7 +327,7 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'worldle') return `${score > 0 ? 7 - score : 'X'}/6`
   if (game === 'travle') return score > 0 ? `+${TRAVLE_MAX_SCORE - score}` : 'X'
   if (game === 'poople') return `${score} steps`
-  if (game === 'maptap' || game === 'perceptle') return `${score}/${GAMES[game].max}`
+  if (game === 'maptap' || game === 'perceptle' || game === 'statlas') return `${score}/${GAMES[game].max}`
   return game === 'mini'
     ? score > 0
       ? formatTime(Math.round(score))
