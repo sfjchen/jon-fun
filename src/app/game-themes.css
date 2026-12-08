@@ -1573,16 +1573,418 @@
   }
 }
 
-/* Noillirk (Crowdict): #0E1330 midnight navy, gold/indigo accents, crisp card pop */
+/* Noillirk (Crowdict): #0E1330 midnight navy, gold/teal accents, Baloo 2 + DM Sans typography, Crowdict card/timer/band polish */
 [data-game-theme='noillirk'] {
+  --paper: #0e1330;
+  --paper-2: #131a3f;
+  --card: #1a2250;
+  --card-glass: #1a2250f0;
+  --ink: #f5f7ff;
+  --ink-2: #cdd2ee;
+  --ink-3: #a9afd2;
+  --ink-4: #8f96bc;
+  --edge: #2b3670;
+  --edge-2: #3d4a8c;
+  --tomato: #ffc83d;
+  --tomato-2: #f2a900;
+  --tomato-text: #ffd45e;
+  --lamp: #ffc83d;
+  --lamp-2: #ffda6b;
+  --lamp-ink: #14183a;
+  --marigold: #3fe0c5;
+  --kicker: #3fe0c5;
+  --cobalt: #ff7a59;
+  --band-0: #7d86a8;
+  --band-1: #3fb6e0;
+  --band-2: #9c7bff;
+  --band-3: #ff7a59;
+  --band-4: #ffc83d;
+  --miss: #9aa3b1;
+  --font: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Baloo 2', 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.2, 1.25, 0.3, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+
   --ink-paper: #0e1330;
-  --ink-text: #f1f5f9;
-  --ink-muted: #94a3b8;
-  --ink-border: #2a3466;
-  --ink-card: #151c44;
-  --ink-accent: #f59e0b;
-  background-color: #0e1330;
-  color: #f1f5f9;
+  --ink-text: #f5f7ff;
+  --ink-muted: #a9afd2;
+  --ink-border: #2b3670;
+  --ink-card: #1a2250;
+  --ink-accent: #ffc83d;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-game-theme='noillirk'] .nl-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+[data-game-theme='noillirk'] .nl-card {
+  background: var(--card-glass);
+  border: 1.5px solid var(--edge-2);
+  border-radius: 22px;
+  box-shadow:
+    0 18px 40px -20px rgba(6, 10, 30, 0.85),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+[data-game-theme='noillirk'] .nl-qcard {
+  animation: nl-qcard-in 260ms var(--ease-out) both;
+}
+
+[data-game-theme='noillirk'] .nl-qmeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 11px / 1 var(--font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kicker);
+}
+
+[data-game-theme='noillirk'] .nl-mult {
+  background: var(--ink);
+  color: var(--paper);
+  letter-spacing: 0.03em;
+  border-radius: 99px;
+  padding: 3px 9px;
+  font-weight: 800;
+}
+
+[data-game-theme='noillirk'] .nl-hp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
+  font: 800 12px / 1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-game-theme='noillirk'] .nl-hp.is-warn {
+  color: var(--lamp-ink);
+  background: var(--tomato);
+  animation: nl-clock-pulse 0.65s ease-in-out infinite;
+}
+
+[data-game-theme='noillirk'] .nl-hp.is-ppl {
+  color: var(--tomato-text);
+  background: color-mix(in srgb, var(--tomato) 14%, transparent);
+}
+
+[data-game-theme='noillirk'] .nl-qtext {
+  font: 800 clamp(22px, 4.2vw, 28px) / 1.15 var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+[data-game-theme='noillirk'] .nl-qbar {
+  height: 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  overflow: hidden;
+}
+
+[data-game-theme='noillirk'] .nl-qbar > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--marigold), var(--tomato));
+  transform-origin: left center;
+  transition: width 100ms linear;
+}
+
+[data-game-theme='noillirk'] .nl-qbar[data-warn='true'] > i {
+  background: var(--cobalt);
+}
+
+[data-game-theme='noillirk'] .nl-field {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 15px;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow:
+    0 10px 24px -12px rgba(8, 12, 34, 0.75),
+    inset 0 0 0 1.5px rgba(20, 24, 58, 0.1);
+  transition: box-shadow 150ms var(--ease-out);
+}
+
+[data-game-theme='noillirk'] .nl-field:focus-within {
+  box-shadow:
+    0 10px 24px -12px rgba(8, 12, 34, 0.75),
+    inset 0 0 0 2.5px var(--cobalt);
+}
+
+[data-game-theme='noillirk'] .nl-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #14183a;
+  caret-color: #14183a;
+  font: 700 17px / 1.2 var(--font);
+}
+
+[data-game-theme='noillirk'] .nl-field input::placeholder {
+  color: #6b7090;
+  font-weight: 600;
+}
+
+[data-game-theme='noillirk'] .nl-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--lamp-2), var(--tomato-2));
+  color: var(--lamp-ink);
+  font: 800 16px / 1 var(--font);
+  box-shadow: 0 12px 26px -12px color-mix(in srgb, var(--tomato-2) 85%, transparent);
+  transition:
+    transform 120ms var(--ease-snap),
+    filter 120ms ease;
+  cursor: pointer;
+}
+
+[data-game-theme='noillirk'] .nl-play:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+[data-game-theme='noillirk'] .nl-play:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+[data-game-theme='noillirk'] .nl-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, var(--lamp-2), var(--tomato-2));
+  color: var(--lamp-ink);
+  font: 800 15px / 1 var(--font);
+  box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--tomato-2) 80%, transparent);
+  transition:
+    transform 120ms var(--ease-snap),
+    filter 120ms ease;
+  cursor: pointer;
+}
+
+[data-game-theme='noillirk'] .nl-go:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+[data-game-theme='noillirk'] .nl-go:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+[data-game-theme='noillirk'] .nl-skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 15px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--edge-2);
+  color: var(--ink-2);
+  font: 700 14px / 1 var(--font);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+  cursor: pointer;
+}
+
+[data-game-theme='noillirk'] .nl-skip:hover {
+  background: var(--card);
+  color: var(--ink);
+}
+
+[data-game-theme='noillirk'] .nl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font: 800 10.5px / 1 var(--font);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  box-shadow: inset 0 -2px rgba(0, 0, 0, 0.16);
+  white-space: nowrap;
+}
+
+[data-game-theme='noillirk'] .nl-chip {
+  animation: nl-chip-in 380ms var(--ease-pop) both;
+}
+
+[data-game-theme='noillirk'] .nl-ans {
+  font: 800 clamp(22px, 4.5vw, 28px) / 1.1 var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+[data-game-theme='noillirk'] .nl-plus {
+  font: 800 clamp(28px, 5vw, 34px) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-game-theme='noillirk'] .nl-bandbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 18px;
+  margin: 14px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+[data-game-theme='noillirk'] .nl-bandbar li {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  opacity: 0.32;
+  transition:
+    height 220ms var(--ease-pop),
+    opacity 220ms ease;
+}
+
+[data-game-theme='noillirk'] .nl-bandbar li.is-on {
+  opacity: 1;
+  height: 12px;
+  animation: nl-band-pop 340ms var(--ease-pop) both;
+}
+
+[data-game-theme='noillirk'] .nl-bandbar li.is-on::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 6px;
+  background: inherit;
+  clip-path: polygon(0 0, 10px 0, 10px 2px, 8px 2px, 8px 4px, 6px 4px, 6px 6px, 4px 6px, 4px 4px, 2px 4px, 2px 2px, 0 2px);
+}
+
+[data-game-theme='noillirk'] .nl-score-bump {
+  display: inline-block;
+  animation: nl-bump 300ms var(--ease-pop);
+}
+
+[data-game-theme='noillirk'] .nl-scoreline {
+  background: var(--card-glass);
+  border: 1.5px solid var(--edge-2);
+  border-radius: 22px;
+  box-shadow:
+    0 18px 40px -20px rgba(6, 10, 30, 0.85),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: nl-fade-up 280ms var(--ease-out) both;
+}
+
+[data-game-theme='noillirk'] .nl-score-big {
+  font: 800 40px / 1.05 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--tomato-text);
+}
+
+[data-game-theme='noillirk'] .nl-row {
+  background: var(--paper-2);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  transition: border-color 140ms ease;
+}
+
+[data-game-theme='noillirk'] .nl-row:hover {
+  border-color: var(--edge-2);
+}
+
+@keyframes nl-bump {
+  40% {
+    transform: scale(1.28);
+  }
+}
+
+@keyframes nl-qcard-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nl-chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nl-clock-pulse {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes nl-band-pop {
+  from {
+    transform: scaleY(0.5);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes nl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-game-theme='noillirk'] .nl-qcard,
+  [data-game-theme='noillirk'] .nl-chip,
+  [data-game-theme='noillirk'] .nl-scoreline,
+  [data-game-theme='noillirk'] .nl-bandbar li.is-on,
+  [data-game-theme='noillirk'] .nl-hp.is-warn,
+  [data-game-theme='noillirk'] .nl-score-bump {
+    animation: none;
+  }
+  [data-game-theme='noillirk'] .nl-qbar > i,
+  [data-game-theme='noillirk'] .nl-play,
+  [data-game-theme='noillirk'] .nl-go {
+    transition: none;
+  }
 }
 
 /* Statlas (Geographido): crisp indigo #454bb8 on light #f4f5fc */
