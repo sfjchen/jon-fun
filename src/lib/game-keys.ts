@@ -144,4 +144,8 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['+ - 0', 'Map: zoom in, zoom out, reset'],
     ['S', 'Share the result'],
   ],
+  wonderhops: [
+    ['Enter', 'Submit the answer for the current hop'],
+    ['S', 'Copy the result'],
+  ],
 }

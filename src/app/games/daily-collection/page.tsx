@@ -39,7 +39,7 @@ const titles = [
   ['Statlas (Beta)', 'https://geographido.com/statlas'],
   ['World Warp (Beta)', 'https://geographido.com/world-warp'],
   ['Pyralinks (Beta)', 'https://www.pyralinks.com'],
-  ['Wonderhop: Past / Future (Beta)', 'https://wonderhop.io/en/oldest-or-newest-game'],
+  ['Wonderhop: Past / Future (Beta)', '/games/wonderhops'],
 ] as const
 
 /** Whether a game is played on its publisher's site, either straight from this list or from its page here. */
