@@ -86,7 +86,12 @@ function useDaily(sel: string, open: boolean, ids: GameId[]) {
     }
   }, [open, shared, group, sel])
   const filling: BoardRow[] = (shared && grid?.key === gridKey ? grid.players : [])
-    .filter((p) => !rows.some((r) => r.name === p.name && r.game === 'crossword' && r.day === sel))
+    // A player with no name shows (as no_name_1, no_name_2) only once they fill a word.
+    .filter(
+      (p) =>
+        (p.words > 0 || !p.name.startsWith('no_name_')) &&
+        !rows.some((r) => r.name === p.name && r.game === 'crossword' && r.day === sel),
+    )
     .map((p) => ({ name: p.name, game: 'crossword', day: sel, score: 0, stats: { n: p.words } }))
   const mine = player ? rows.filter((r) => r.name === player.name) : []
   const done = (d: string) => new Map(mine.filter((r) => r.day === d).map((r) => [r.game, r]))
