@@ -167,28 +167,36 @@ export default function ScoreTable({
       count(b) - count(a) ||
       a.localeCompare(b),
   )
-  // The icons and their padding shrink with the room each column gets beside the name column, so every game fits on
-  // 1 row (a box that is still too narrow scrolls sideways).
+  // The name column hugs its longest name, and the icons, marks and score text grow with the room each game column
+  // gets beside it, so every game fits on 1 row (a box that is still too narrow scrolls sideways).
   const box = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
+  const [nameW, setNameW] = useState(0)
+  const loaded = names.length > 0
   useEffect(() => {
     const el = box.current
     if (!el) return
-    const ro = new ResizeObserver(([e]) => setWidth(Math.round(e!.contentRect.width)))
+    const ro = new ResizeObserver(() => {
+      setWidth(el.clientWidth)
+      setNameW(Math.round(el.querySelector('th[scope=row]')?.getBoundingClientRect().width ?? 0))
+    })
     ro.observe(el)
+    el.querySelectorAll('th[scope=row]').forEach((th) => ro.observe(th))
     return () => ro.disconnect()
-  }, [])
+  }, [loaded])
   const chunks = [games]
-  // A narrow box (a phone) also gets a narrower name column and smaller score text.
+  // A narrow box (a phone) also gets a narrower name column.
   const narrow = width > 0 && width < 480
-  const per = width ? (width - (narrow ? 88 : color ? 112 : 96)) / games.length : 48
-  const size = Math.max(14, Math.min(24, Math.floor(per - 12)))
+  const per = width && nameW ? (width - nameW) / games.length : 48
   const tight = per < 30
+  const size = Math.max(14, Math.min(24, Math.floor(per - (tight ? 6 : 10))))
   const [hot, setHot] = useState<GameId | null>(null)
   const lit = hot ?? (game === 'all' ? null : game)
   return (
     <div ref={box} className="-mx-1 overflow-x-auto">
-      <table className={`w-full border-separate border-spacing-0 ${tight ? 'text-[10px]' : 'text-xs'}`}>
+      <table
+        className={`w-full border-separate border-spacing-0 ${per < 25 ? 'text-[10px]' : tight ? 'text-[11px]' : 'text-xs'}`}
+      >
         {chunks.map((band, b) => {
           const shared = band.filter((g) => together.includes(g))
           return (
@@ -199,9 +207,14 @@ export default function ScoreTable({
                   <th
                     scope="colgroup"
                     colSpan={shared.length}
-                    className={`pb-0.5 text-center text-[10px] font-normal tracking-wide text-[var(--ink-muted)] uppercase ${rule(shared[0]!)}`}
+                    className={`relative h-4 font-normal text-[var(--ink-muted)] uppercase ${rule(shared[0]!)}`}
                   >
-                    Together
+                    {/* The label floats so it never widens the columns under it, and in a tight grid it ends at the right edge. */}
+                    <span
+                      className={`absolute inset-x-0 top-0 flex whitespace-nowrap ${tight ? 'justify-end text-[9px] tracking-tight' : 'justify-center text-[10px] tracking-wide'}`}
+                    >
+                      Together
+                    </span>
                   </th>
                 </tr>
               )}
@@ -245,16 +258,13 @@ export default function ScoreTable({
                   <th
                     scope="row"
                     {...tip.on(n)}
-                    className={`rounded-l-md py-1.5 text-left font-medium ${narrow ? 'px-0.5 text-[11px]' : 'px-1 text-sm'}`}
+                    className={`w-px rounded-l-md py-1.5 pr-1.5 text-left font-medium ${narrow ? 'pl-0.5 text-xs' : 'pl-1 text-sm'}`}
                   >
                     <span
-                      className={`flex items-center ${narrow ? 'max-w-[5rem] gap-1' : color ? 'max-w-[6.5rem] gap-1.5' : 'max-w-[5.5rem] gap-1.5'}`}
+                      className={`flex w-max items-center ${narrow ? 'max-w-[5.5rem] gap-1' : color ? 'max-w-[6.5rem] gap-1.5' : 'max-w-[5.5rem] gap-1.5'}`}
                     >
                       {color && (
-                        <span
-                          className={`shrink-0 rounded-full ${narrow ? 'h-1.5 w-1.5' : 'h-2 w-2'}`}
-                          style={{ backgroundColor: color(n) }}
-                        />
+                        <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color(n) }} />
                       )}
                       <span className="truncate">{n}</span>
                     </span>
@@ -292,7 +302,10 @@ export default function ScoreTable({
                               `${n} · ${GAMES[g].title} · ${STATE_NAME[!r && started(n, g) ? 'started' : playState(r)]}`,
                             )}
                           >
-                            <Mark state={!r && started(n, g) ? 'started' : playState(r)} size={16} />
+                            <Mark
+                              state={!r && started(n, g) ? 'started' : playState(r)}
+                              size={Math.max(16, Math.min(20, Math.floor(per - 8)))}
+                            />
                           </span>
                         ) : r ? (
                           <span
