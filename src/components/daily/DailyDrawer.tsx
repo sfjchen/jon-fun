@@ -45,7 +45,7 @@ import {
 } from '@/lib/results'
 import { streaks } from '@/lib/score-stats'
 
-/** A past day's riddle and pun line, loaded only once a past day is picked so the riddle bank stays out of the page. */
+/** The picked day's riddle and pun line, loaded on its own so the riddle bank stays out of every page's bundle. */
 const DayQuips = dynamic(() => import('@/components/daily/DayQuips'), { ssr: false })
 
 /**
@@ -559,7 +559,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                 Add a name to save scores: <PlayerName />
               </p>
             )}
-            {now && sel < now && <DayQuips day={sel} onOpen={close} />}
+            {now && <DayQuips day={sel} today={now} onOpen={close} />}
             {/* 2 columns, and a last tile left alone on its row spans both, so any number of games fills the grid. */}
             <ul className={grid}>
               {ids.filter((g) => !COLLAB_IDS.includes(g)).map(tile)}

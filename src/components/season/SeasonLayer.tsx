@@ -19,7 +19,7 @@ import {
   useYearTheme,
   type Season,
 } from '@/lib/season'
-import { quipAt, type Quip } from '@/data/season-quips'
+import { quipsOn, type Quip } from '@/data/season-quips'
 import { BallDrop, MarginDoodles, Tree } from './doodles'
 import { SeasonSky, type SkyMode } from './sky'
 import { YearDoodles } from './themes'
@@ -95,11 +95,11 @@ function useReducedMotion(): boolean {
 }
 
 /**
- * Returns the line above the tiles: the day's pun, or the countdown itself in New Year's Eve's last hour. The
- * countdowns before that sit quietly in the header. Bump steps to later puns.
+ * Returns the lines above the tiles: the day's puns, or the countdown itself in New Year's Eve's last hour. The
+ * countdowns before that sit quietly in the header.
  */
-function bannerText(now: number, s: Season, bump: number): Quip {
-  return s.phase === 'nye' && s.midnight - now < 3_600_000 ? countdownText(now, s) : quipAt(now, bump)
+function bannerText(now: number, s: Season): Quip[] {
+  return s.phase === 'nye' && s.midnight - now < 3_600_000 ? [countdownText(now, s)] : quipsOn(new Date(now))
 }
 
 /** Renders the quiet countdown for the header (days to Christmas, time to the new year), or nothing. */
@@ -126,26 +126,26 @@ function SeasonSounds({ count, cheer }: { count: number; cheer: boolean }) {
 /**
  * Renders the pun line above the tiles, stepping its font down so any line fits in 2 balanced lines on a 375 px
  * phone. A joke puts its punchline on its own line when both halves fit 1 line each, sizing by the longer half, else
- * runs it on after the setup. Every 7th swap admits defeat for a moment before the puns carry on. `lead` sits before
- * the text and `tail` after its first part.
+ * runs it on after the setup. A day with several lines (a big holiday) steps to its next one on a tap, wrapping
+ * around. `lead` sits before the text and `tail` after its first part.
  */
 function PunLine({
-  quip,
+  quips,
   bump,
   onNext,
   lead,
   tail,
 }: {
-  quip: Quip
+  quips: Quip[]
   bump: number
   onNext: () => void
   lead?: ReactNode
   tail?: ReactNode
 }) {
-  const joke = typeof quip !== 'string'
-  const tired = bump > 0 && bump % 7 === 0
-  const line = tired ? "ok, that's all of them. (it isn't)" : joke ? quip.q : quip
-  const punch = joke && !tired ? quip.a : ''
+  const quip = quips[bump % quips.length]!
+  const many = quips.length > 1
+  const line = typeof quip === 'string' ? quip : quip.q
+  const punch = typeof quip === 'string' ? '' : quip.a
   const split = !!punch && 2 * Math.max(line.length, punch.length) <= 90
   const len = split ? 2 * Math.max(line.length, punch.length) : line.length + (punch ? punch.length + 1 : 0)
   const size = len <= 45 ? 'text-lg' : len <= 80 ? 'text-base' : len <= 110 ? 'text-sm' : 'text-xs'
@@ -155,7 +155,10 @@ function PunLine({
       style={{ color: 'var(--ink-accent)' }}
     >
       {lead}
-      <span className={`min-w-0 cursor-pointer text-balance break-words select-none ${size}`} onClick={onNext}>
+      <span
+        className={`min-w-0 text-balance break-words select-none ${many ? 'cursor-pointer' : ''} ${size}`}
+        onClick={many ? onNext : undefined}
+      >
         {line}
         {tail && <> {tail}</>}
         {punch && (
@@ -171,7 +174,7 @@ function PunLine({
 
 /**
  * Returns how many times the visitor stepped the pun line today, and the function that steps it. The count starts over
- * at local midnight, so a page left open never carries yesterday's swaps (or the tired line) into a new day.
+ * at local midnight, so a page left open never carries yesterday's swaps into a new day.
  */
 function useDayBump(now: number): [number, () => void] {
   const d = new Date(now)
@@ -197,11 +200,10 @@ function YearLayer() {
   const [bump, next] = useDayBump(now)
   const off = useSyncExternalStore(subscribeOff, readOff, () => '') === DOODLES_OFF
   if (!theme) return null
-  const quip = quipAt(now, bump)
   return (
     <>
       {!off && <YearDoodles id={theme.id} />}
-      <PunLine quip={quip} bump={bump} onNext={next} />
+      <PunLine quips={quipsOn(new Date(now))} bump={bump} onNext={next} />
       <button
         type="button"
         onClick={() => setOff(off ? '' : DOODLES_OFF)}
@@ -274,7 +276,7 @@ export function SeasonLayer() {
     playSound('whoosh')
     setEarly(now)
   }
-  const quip = bannerText(now, season, bump)
+  const quips = bannerText(now, season)
 
   return (
     <>
@@ -295,7 +297,7 @@ export function SeasonLayer() {
         />
       )}
       <PunLine
-        quip={quip}
+        quips={quips}
         bump={bump}
         onNext={next}
         lead={

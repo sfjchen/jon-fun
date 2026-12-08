@@ -1,16 +1,15 @@
 /*
  * Pun banks for the seasonal line above the home tiles, keyed by theme, each sorted best first (Jon's rated favorites
- * lead). Each day shows 1 line, the same for every visitor, walking a theme's bank from its first day, and tapping the
- * line steps to the next one. A line is a one-liner, or a { q, a } joke shown with its punchline.
- * A single-day holiday shows its best line on the day and, with 2+ lines, its second on the day before. `general`
- * holds any-day lines; eid, holi, juneteenth, muertos and crossword still hold placeholders. Any past day's lines
- * can be listed again, so the Daily drawer shows the line a picked day had.
+ * lead). Each day shows the same line for every visitor, following the theme doodles' calendar, and big holidays hold
+ * a few lines a tap steps through. A line is a one-liner, or a { q, a } joke shown with its punchline. `general`
+ * holds any-day lines for the base seasons; eid, holi, juneteenth, muertos and crossword still hold placeholders.
+ * The Daily drawer lists any day's lines again, so past and future days show theirs.
  */
 
 /** Names 1 line: a one-liner, or a setup and its punchline. */
 export type Quip = string | { q: string; a: string }
 
-import { holidayOn, seasonAt, yearThemeAt } from '@/lib/season'
+import { baseSeason, holidayOn, runOn, seasonAt, yearThemeAt } from '@/lib/season'
 
 /** Holds the lines for each theme. */
 export const QUIPS = {
@@ -22,45 +21,22 @@ export const QUIPS = {
     "the lights were fine in storage. they've clearly been seeing each other since",
     { q: "what do you call a broke santa claus?", a: "saint nickel-less" },
     { q: "why did the police stop santa and rudolph?", a: "red lights are only allowed at the rear" },
-    { q: "how does a christmas tree get ready for a party?", a: "it spruces itself up" },
-    { q: "why was santa's little helper sad?", a: "he had low elf-esteem" },
-    { q: "i got my wife a fridge for christmas", a: "i can't wait to see her face light up when she opens it" },
-    { q: "what's the best christmas present?", a: "a broken drum. you just can't beat it" },
-    { q: "why are christmas trees bad at knitting?", a: "they keep dropping their needles" },
-    { q: "why did rudolph get bad grades?", a: "he went down in history" },
-    { q: "why did the gingerbread man go to the doctor?", a: "he was feeling crummy" },
-    { q: "what do you call an elf who sings?", a: "a wrapper" },
-    { q: "santa is surprisingly good at public speaking", a: "that guy really knows how to present" },
     { q: "what do you call a reindeer wearing earmuffs?", a: "anything you want. he can't hear you" },
-    { q: "what do you call a kid who doesn't believe in santa?", a: "a rebel without a claus" },
-    { q: "what's a sheep's favorite carol?", a: "fleece navidad" },
-    { q: "what do you call a reindeer with no eyes?", a: "no eye deer" },
-    { q: "what do you call people who are afraid of santa?", a: "claustrophobic" },
-    { q: "why does santa have 3 gardens?", a: "so he can ho ho ho" },
-    { q: "what do you call santa when he stops moving?", a: "santa pause" },
-    { q: "how much did santa pay for his sleigh?", a: "nothing. it was on the house" },
+    { q: "what's the best christmas present?", a: "a broken drum. you just can't beat it" },
+    { q: "why did rudolph get bad grades?", a: "he went down in history" },
+    { q: "why was santa's little helper sad?", a: "he had low elf-esteem" },
     { q: "how is the christmas alphabet different from the regular one?", a: "it has noel" },
+    { q: "what do you call a kid who doesn't believe in santa?", a: "a rebel without a claus" },
+    { q: "what do you call a reindeer with no eyes?", a: "no eye deer" },
+    { q: "why are christmas trees bad at knitting?", a: "they keep dropping their needles" },
+    { q: "how much did santa pay for his sleigh?", a: "nothing. it was on the house" },
+    { q: "what do you call an elf who sings?", a: "a wrapper" },
+    { q: "why does santa have 3 gardens?", a: "so he can ho ho ho" },
+    { q: "how does a christmas tree get ready for a party?", a: "it spruces itself up" },
     { q: "what do elves do after school?", a: "their gnome work" },
-    { q: "what's the most popular wine at christmas dinner?", a: "'do i have to eat my brussels sprouts?'" },
-    { q: "what do you call an obnoxious reindeer?", a: "rude-olph" },
-    { q: "what do elves learn first in school?", a: "the elf-abet" },
-    { q: "why does santa go down the chimney?", a: "because it soots him" },
-    { q: "what did the stamp say to the christmas card?", a: "stick with me and we'll go places" },
-    { q: "what kind of photos do elves take?", a: "elfies" },
-    { q: "what do you call a cat on the beach at christmas?", a: "sandy claws" },
-    { q: "what's a christmas tree's favorite candy?", a: "orna-mints" },
-    { q: "what do gingerbread men use when they break a leg?", a: "candy canes" },
+    { q: "what's a sheep's favorite carol?", a: "fleece navidad" },
     { q: "what goes 'oh oh oh'?", a: "santa walking backwards" },
-    { q: "what's green, covered in tinsel and goes ribbit?", a: "a mistle-toad" },
-    { q: "how do you scare a snowman?", a: "with a hair dryer" },
-    { q: "why is santa so good at karate?", a: "he has a black belt" },
-    "i tried to tell a wrapping paper joke. it was tearable",
-    { q: "why did the christmas tree go to the barber?", a: "it needed a trim" },
-    { q: "who delivers presents to cats?", a: "santa paws" },
-    { q: "why was the snowman looking through the carrots?", a: "he was picking his nose" },
-    { q: "what did the ornament say to the tree?", a: "quit hanging around" },
-    { q: "what do you get if you eat the christmas decorations?", a: "tinsel-itis" },
-    { q: "what do you call a snowman in july?", a: "a puddle" },
+    { q: "i got my wife a fridge for christmas", a: "i can't wait to see her face light up when she opens it" },
   ],
   christmasEve: [
     "tonight a man breaks into every house and gets thanked",
@@ -83,11 +59,14 @@ export const QUIPS = {
     { q: "what happened when an iphone and a firework were arrested?", a: "one was charged, the other let off" },
     { q: "what's count dracula's favorite new year's tradition?", a: "the countdown" },
     "my new year's resolution is to procrastinate. starting tomorrow",
+    "a new year's resolution is something that goes in one year and out the other",
+    "i forgot to go to the gym today. that's 7 years in a row",
   ],
   newYear: [
     "i'm upgrading from 1080p to 4k this january. it's my new year's resolution",
     "my resolution was to use my velcro wall more. so far i'm sticking to it",
     { q: "what was the broken-down train's new year's resolution?", a: "to get his life back on track" },
+    "my resolution was to read more, so i turned on the subtitles",
   ],
   winter: [
     "i buy my camping gear off-season. now is the winter of our discount tent",
@@ -243,10 +222,6 @@ export const QUIPS = {
     { q: "what do you call a speck in the latke pan?", a: "an unidentified frying object" },
     { q: "what did the loaf say at hanukkah?", a: "happy challah days" },
     { q: "why did the dreidel go to the doctor?", a: "dizzy spells" },
-  ],
-  backToSchool: [
-    { q: "why was the broom late for school?", a: "it over-swept" },
-    { q: "i went to school to be a magician but flunked out", a: "too many trick questions" },
   ],
   general: [
     "people who confuse entomology and etymology bug me in ways i can't put into words",
@@ -444,79 +419,53 @@ export const QUIPS = {
 /** Names a theme with a pun bank. */
 export type QuipTheme = keyof typeof QUIPS
 
-/** Returns a theme's line `day` places into its bank, wrapping around, with bump stepping to later lines. */
-export function dailyQuip(theme: QuipTheme, day: number, bump = 0): Quip {
-  const bank: readonly Quip[] = QUIPS[theme]
-  const i = day + bump
-  return bank[((i % bank.length) + bank.length) % bank.length]!
-}
+/** First day of the any-day bank's walk, so the base seasons share 1 cycle through it instead of each restarting. */
+const GENERAL_EPOCH = new Date(2026, 0, 1)
 
 /**
- * Returns the pun for a local date in a theme that began on `start`: a holiday's best line on its day, else the next
- * day's holiday's second line when its bank holds 2+, else the theme's line for that many days into its run. A
- * holiday on the date itself beats the next day's eve, and a December holiday that is the running theme just keeps
- * the run's order. A year holiday's run (`ranked`) puts its best line on the main day, its second on the eve, and
- * walks the rest over its other days. A base season (`long`) runs through its own bank first, then the any-day bank.
+ * Lists a local date's lines, following the same calendar as the theme doodles. Most days hold 1 line. Christmas
+ * Eve, Christmas Day, New Year's Day, Hanukkah's first night and each year holiday's main day hold their bank's best
+ * line, then the lines its run's other days don't use, which a tap steps through. A run's eve takes its 2nd line and
+ * its other days the lines after it in date order, borrowing the base season's line once the bank runs out. The
+ * Christmas and New Year's Eve weeks walk their bank 1 line a day, and New Year's Eve itself saves its best for the
+ * night. A base season walks its own bank, then 1 shared walk through the any-day bank.
  */
-export function seasonQuip(
-  date: Date,
-  theme: QuipTheme,
-  start: Date,
-  bump = 0,
-  long = false,
-  ranked = false,
-): Quip {
-  const [y, mo, d] = [date.getFullYear(), date.getMonth(), date.getDate()]
-  const k = Math.round(
-    (Date.UTC(y, mo, d) - Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())) / 86_400_000,
-  )
-  const on = (n: number) => holidayOn(new Date(y, mo, d + n))
-  const today = on(0)
-  if (today) return dailyQuip(today, today === theme && !ranked ? k : 0, bump)
-  if (ranked && on(1) === theme) return dailyQuip(theme, 1, bump)
-  const next = on(1)
-  if (next && next !== theme && QUIPS[next].length >= 2) return dailyQuip(next, 1, bump)
-  if (ranked) {
-    let taken = 0
-    for (let i = 1; i <= k; i++) if (on(-i) === theme || on(1 - i) === theme) taken++
-    return dailyQuip(theme, k + 2 - taken, bump)
+export function quipsOn(date: Date): Quip[] {
+  const day = new Date(date.getFullYear(), date.getMonth(), date.getDate())
+  const since = (from: Date) =>
+    Math.round(
+      (Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) -
+        Date.UTC(from.getFullYear(), from.getMonth(), from.getDate())) /
+        86_400_000,
+    )
+  const pick = (bank: readonly Quip[], i: number) => bank[i % bank.length]!
+  /** Returns a main day's lines: the best, then those past the `others` lines its run's other days take. */
+  const main = (bank: readonly Quip[], others: number) => [bank[0]!, ...bank.slice(others + 1)]
+  const noon = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 12).getTime()
+  const s = seasonAt(noon)
+  const [m, d] = [day.getMonth(), day.getDate()]
+  if (s) {
+    if (m === 11 && d === 24) return [...QUIPS.christmasEve]
+    if (m === 11 && d === 25) return [...QUIPS.christmasDay]
+    if (m === 11 && d === 31) return main(QUIPS.nye, 5)
+    if (m === 0) return [...QUIPS.newYear]
+    if (holidayOn(day) === 'hanukkah') return [...QUIPS.hanukkah]
+    return [d >= 26 ? pick(QUIPS.nye, d - 25) : pick(QUIPS.christmas, d - 1)]
   }
-  const own = QUIPS[theme].length
-  if (!long || k + bump < own) return dailyQuip(theme, k, bump)
-  return dailyQuip('general', k + bump - own)
-}
-
-/**
- * Returns the pun line for a moment with `bump` swaps: December's season bank (Christmas from Dec 1, New Year's Eve
- * from Dec 26, New Year's Day from Jan 1), else the year theme's. A base season walks its own bank, then the any-day
- * bank, and a holiday run is ranked best first from its main day.
- */
-export function quipAt(now: number, bump = 0): Quip {
-  const date = new Date(now)
-  const s = seasonAt(now)
-  if (s?.phase === 'xmas') return seasonQuip(date, 'christmas', new Date(s.year, 11, 1), bump)
-  if (s?.phase === 'nye') return seasonQuip(date, 'nye', new Date(s.year, 11, 26), bump)
-  if (s) return seasonQuip(date, 'newYear', new Date(s.year + 1, 0, 1), bump)
-  const t = yearThemeAt(now)!
-  const base = t.id === 'winter' || t.id === 'spring' || t.id === 'summer' || t.id === 'fall'
-  return seasonQuip(date, t.id, t.start, bump, base, !base)
-}
-
-/**
- * Lists a YYYY-MM-DD day's lines in the order the pun line showed them, the day's own line first and then each swap,
- * until its bank wraps back to a line already listed or 40 lines.
- */
-export function dayQuips(day: string): Quip[] {
-  const [y, m, d] = day.split('-').map(Number)
-  const noon = new Date(y!, m! - 1, d!, 12).getTime()
-  const out: Quip[] = []
-  const seen = new Set<string>()
-  for (let b = 0; out.length < 40; b++) {
-    const q = quipAt(noon, b)
-    const k = JSON.stringify(q)
-    if (seen.has(k)) break
-    seen.add(k)
-    out.push(q)
+  const t = yearThemeAt(noon)!
+  const run = runOn(day)
+  if (run) {
+    const bank: readonly Quip[] = QUIPS[run.id]
+    const k = since(run.from)
+    const at = k - since(run.main)
+    if (k === at) return main(bank, k - since(run.to))
+    const eve = at > 0
+    // Other days count from line 2 after an eve's line 1, skipping the main day and eve in date order.
+    const i = eve && k === at - 1 ? 1 : (eve ? 2 : 1) + k - (k > at ? 1 : 0) - (eve && k > at - 1 ? 1 : 0)
+    if (i < bank.length) return [bank[i]!]
   }
-  return out
+  const season = run ? baseSeason(day) : t
+  const own: readonly Quip[] = QUIPS[season.id]
+  const k = since(season.start)
+  return [k < own.length ? own[k]! : pick(QUIPS.general, since(GENERAL_EPOCH))]
 }

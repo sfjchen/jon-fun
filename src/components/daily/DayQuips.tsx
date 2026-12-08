@@ -1,28 +1,31 @@
 'use client'
 
 /*
- * A past day's riddle and pun line for the Daily drawer. The riddle's title and setup link to that day's riddle, and
- * the pun line starts on the line the home page showed that day, a tap stepping through the rest of its run. The
- * drawer loads this file only when a past day is picked, so the riddle bank stays out of every page's bundle.
+ * A picked day's riddle and pun line for the Daily drawer. The riddle's title and setup link to that day's riddle
+ * (today and earlier), and the pun line shows the line the home page shows that day, a tap stepping through a big
+ * holiday's few. The drawer loads this file on its own, so the riddle bank stays out of every page's bundle.
  */
 
 import Image from 'next/image'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
-import { dayQuips } from '@/data/season-quips'
+import { quipsOn } from '@/data/season-quips'
 import { riddleFor } from '@/lib/riddle'
 import { playSound } from '@/lib/sound'
 
 /**
- * Renders the day's riddle link and its pun line, with a counter when the day had more than 1 line. `onOpen` closes
- * the drawer as the riddle opens.
+ * Renders the day's riddle link (up to `today`) and its pun line, with a counter when the day has more than 1 line.
+ * `onOpen` closes the drawer as the riddle opens.
  */
-export default function DayQuips({ day, onOpen }: { day: string; onOpen: () => void }) {
-  const quips = useMemo(() => dayQuips(day), [day])
+export default function DayQuips({ day, today, onOpen }: { day: string; today: string; onOpen: () => void }) {
+  const quips = useMemo(() => {
+    const [y, m, d] = day.split('-').map(Number)
+    return quipsOn(new Date(y!, m! - 1, d!))
+  }, [day])
   const [at, setAt] = useState({ day: '', i: 0 })
   const i = at.day === day ? at.i : 0
   const quip = quips[i]
-  const riddle = riddleFor(day)
+  const riddle = day <= today ? riddleFor(day) : null
   return (
     <section
       aria-label="Riddle and pun of the day"

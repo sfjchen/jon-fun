@@ -117,12 +117,13 @@ function easter(y: number): Date {
 }
 
 /** A holiday run: its theme, first and last local dates, and the main day the pun line treats as the holiday. */
-type Run = { id: YearThemeId; from: Date; to: Date; main: Date }
+export type Run = { id: YearThemeId; from: Date; to: Date; main: Date }
 
 /**
- * Lists a year's holiday runs. Holidays with an eve start the day before (Valentine's, Eid, St Patrick's, Holi,
- * Easter, Mother's and Father's Day, Juneteenth, July 4, Lunar New Year); date-gimmick days (Pi Day, April Fools,
- * Mole Day...) and the eclipse keep to their day. A holiday's main day beats another's eve or run, then the first
+ * Lists a year's holiday runs. Major holidays with a real eve start the day before (Eid's Chand Raat, Holi's
+ * bonfire night, Easter, July 4, Lunar New Year's Eve), and Halloween, Thanksgiving and Diwali run longer. Smaller
+ * holidays (Valentine's, St Patrick's, Mother's and Father's Day, Juneteenth) and date-gimmick days (Pi Day, April
+ * Fools, Mole Day...) keep to their day. A holiday's main day beats another's eve or run, then the first
  * listed run wins. Hanukkah and Crossword Day fall in December and join its doodles instead.
  */
 function runs(y: number): Run[] {
@@ -141,18 +142,18 @@ function runs(y: number): Run[] {
   const list: (Run | null)[] = [
     day('puzzleDay', 0, 29),
     day('groundhog', 1, 2),
-    span('valentine', new Date(y, 1, 14), 1, 0),
+    day('valentine', 1, 14),
     span('eid', lunar('eid'), 1, 0),
     day('piDay', 2, 14),
-    span('stPatricks', new Date(y, 2, 17), 1, 0),
+    day('stPatricks', 2, 17),
     span('holi', lunar('holi'), 1, 0),
     span('easter', easter(y), 1, 0),
     day('aprilFools', 3, 1),
     day('earthDay', 3, 22),
     day('may4th', 4, 4),
-    span('mothersDay', nthWeekday(y, 4, 0, 2), 1, 0),
-    span('juneteenth', new Date(y, 5, 19), 1, 0),
-    span('fathersDay', nthWeekday(y, 5, 0, 3), 1, 0),
+    span('mothersDay', nthWeekday(y, 4, 0, 2), 0, 0),
+    day('juneteenth', 5, 19),
+    span('fathersDay', nthWeekday(y, 5, 0, 3), 0, 0),
     day('tauDay', 5, 28),
     span('july4', new Date(y, 6, 4), 1, 0),
     span('eclipse', lunar('eclipse'), 0, 0),
@@ -169,7 +170,7 @@ function runs(y: number): Run[] {
 }
 
 /** Returns the base season for a local date: winter, spring from Mar 20, summer from Jun 21, fall from Sep 22. */
-function baseSeason(d: Date): YearTheme {
+export function baseSeason(d: Date): YearTheme {
   const y = d.getFullYear()
   const md = d.getMonth() * 100 + d.getDate()
   if (md < 220) return { id: 'winter', start: new Date(y, 0, 2) }
@@ -178,15 +179,23 @@ function baseSeason(d: Date): YearTheme {
   return { id: 'fall', start: new Date(y, 8, 22) }
 }
 
+/**
+ * Returns the holiday run a local date falls in, or null. A holiday's main day beats another's run, then the first
+ * listed run wins.
+ */
+export function runOn(d: Date): Run | null {
+  const today = new Date(d.getFullYear(), d.getMonth(), d.getDate())
+  const all = runs(d.getFullYear())
+  const t = today.getTime()
+  return all.find((r) => r.main.getTime() === t) ?? all.find((r) => today >= r.from && today <= r.to) ?? null
+}
+
 /** Returns the year theme for a moment, or null while the December season (Dec 1 to Jan 2 00:00 PT) runs. */
 export function yearThemeAt(now: number): YearTheme | null {
   if (seasonAt(now)) return null
   const d = new Date(now)
-  const today = new Date(d.getFullYear(), d.getMonth(), d.getDate())
-  const all = runs(d.getFullYear())
-  const t = today.getTime()
-  const run = all.find((r) => r.main.getTime() === t) ?? all.find((r) => today >= r.from && today <= r.to)
-  return run ? { id: run.id, start: run.from } : baseSeason(today)
+  const run = runOn(d)
+  return run ? { id: run.id, start: run.from } : baseSeason(new Date(d.getFullYear(), d.getMonth(), d.getDate()))
 }
 
 /**

@@ -12,7 +12,7 @@ import {
   seasonAt,
   yearThemeAt,
 } from '../src/lib/season'
-import { QUIPS, dailyQuip, seasonQuip } from '../src/data/season-quips'
+import { QUIPS, quipsOn } from '../src/data/season-quips'
 
 process.env.TZ = 'America/Los_Angeles'
 const at = (iso: string) => new Date(iso).getTime()
@@ -44,7 +44,7 @@ test('the ball creeps down until the last minute, then lands at midnight', () =>
   assert.equal(countdownText(at('2026-12-29T21:00:00'), s), '2d 3h till 2027')
 })
 
-test('every theme has distinct short puns, and the daily pick wraps and steps', () => {
+test('every theme has distinct short puns', () => {
   for (const [theme, bank] of Object.entries(QUIPS)) {
     assert.ok(bank.length >= 2, theme)
     assert.equal(new Set(bank.map((q) => JSON.stringify(q))).size, bank.length, theme)
@@ -53,10 +53,6 @@ test('every theme has distinct short puns, and the daily pick wraps and steps', 
       assert.ok(len <= 110, typeof q === 'string' ? q : q.q)
     }
   }
-  const len = QUIPS.christmas.length
-  assert.equal(dailyQuip('christmas', 0), QUIPS.christmas[0])
-  assert.equal(dailyQuip('christmas', len - 1, 1), QUIPS.christmas[0])
-  assert.equal(dailyQuip('christmas', -1), QUIPS.christmas[len - 1])
 })
 
 test('the header countdown runs to Christmas, then to the new year until its last hour', () => {
@@ -69,19 +65,21 @@ test('the header countdown runs to Christmas, then to the new year until its las
   assert.equal(headerCountdown(at('2026-12-31T23:30:00'), nye), '')
 })
 
-test('a holiday shows its best pun on the day and its second on the eve, and a holiday on the day beats an eve', () => {
+test('December walks 1 pun a day, and its big days hold a few a tap steps through', () => {
   for (const y of [2026, 2027, 2028]) {
-    const pick = (iso: string) => seasonQuip(new Date(iso), 'christmas', new Date(y, 11, 1))
-    assert.equal(pick(`${y}-12-01T12:00:00`), QUIPS.christmas[0])
-    assert.equal(pick(`${y}-12-22T12:00:00`), QUIPS.christmas[21 % QUIPS.christmas.length])
-    assert.equal(pick(`${y}-12-23T12:00:00`), QUIPS.christmasEve[1])
-    assert.equal(pick(`${y}-12-24T12:00:00`), QUIPS.christmasEve[0])
-    assert.equal(pick(`${y}-12-25T12:00:00`), QUIPS.christmasDay[0])
-    const nye = (d: number) => seasonQuip(new Date(y, 11, d, 12), 'nye', new Date(y, 11, 26))
-    assert.deepEqual([26, 27, 28, 29, 30, 31].map(nye), QUIPS.nye.slice(0, 6))
-    const may = (d: number) => seasonQuip(new Date(y, 4, d, 12), 'spring', new Date(y, 2, 20))
-    assert.deepEqual([may(3), may(4)], [QUIPS.may4th[1], QUIPS.may4th[0]])
+    const on = (m: number, d: number) => quipsOn(new Date(y, m, d))
+    assert.deepEqual(on(11, 1), [QUIPS.christmas[0]])
+    assert.deepEqual(on(11, 22), [QUIPS.christmas[21 % QUIPS.christmas.length]])
+    assert.deepEqual(on(11, 23), [QUIPS.christmas[22 % QUIPS.christmas.length]])
+    assert.deepEqual(on(11, 24), QUIPS.christmasEve)
+    assert.deepEqual(on(11, 25), QUIPS.christmasDay)
+    assert.deepEqual([26, 27, 28, 29, 30].map((d) => on(11, d)[0]), QUIPS.nye.slice(1, 6))
+    assert.deepEqual(on(11, 31), [QUIPS.nye[0], ...QUIPS.nye.slice(6)])
+    assert.deepEqual(quipsOn(new Date(y + 1, 0, 1)), QUIPS.newYear)
+    assert.deepEqual(quipsOn(new Date(y + 1, 4, 4)), QUIPS.may4th)
+    assert.equal(quipsOn(new Date(y + 1, 4, 3)).length, 1)
   }
+  assert.deepEqual(quipsOn(new Date(2026, 11, 4)), QUIPS.hanukkah)
 })
 
 test('the year runs base seasons broken up by holidays, and December keeps its own season', () => {
@@ -92,7 +90,7 @@ test('the year runs base seasons broken up by holidays, and December keeps its o
   assert.equal(id('2027-02-06T12:00:00'), 'lunarNewYear')
   assert.equal(id('2027-02-12T12:00:00'), 'lunarNewYear')
   assert.equal(id('2027-02-14T12:00:00'), 'valentine')
-  assert.equal(id('2027-02-13T12:00:00'), 'valentine')
+  assert.equal(id('2027-02-13T12:00:00'), 'winter')
   assert.equal(id('2027-02-05T12:00:00'), 'lunarNewYear')
   assert.equal(id('2027-03-13T12:00:00'), 'winter')
   assert.equal(id('2027-03-27T12:00:00'), 'easter')
@@ -120,20 +118,19 @@ test('the year runs base seasons broken up by holidays, and December keeps its o
   assert.deepEqual(decemberExtras(at('2028-01-01T12:00:00')), ['hanukkah'])
 })
 
-test('a holiday takes the pun line on its day and eve, and a base season runs on into the any-day bank', () => {
-  const winter = new Date(2027, 0, 2)
-  assert.equal(seasonQuip(new Date(2027, 1, 14), 'valentine', new Date(2027, 1, 14)), QUIPS.valentine[0])
-  assert.equal(seasonQuip(new Date(2027, 1, 13), 'winter', winter), QUIPS.valentine[1])
-  assert.equal(seasonQuip(new Date(2027, 0, 3), 'winter', winter, 0, true), QUIPS.winter[1])
-  const lnyEve = new Date(2029, 1, 12)
-  const lny = (d: number) => seasonQuip(new Date(2029, 1, d), 'lunarNewYear', lnyEve, 0, false, true)
+test('a run gives its eve the 2nd line and its other days the rest, then the base season, which runs on', () => {
+  assert.deepEqual(quipsOn(new Date(2027, 1, 14)), QUIPS.valentine)
+  assert.equal(quipsOn(new Date(2027, 1, 13)).length, 1)
+  assert.notDeepEqual(quipsOn(new Date(2027, 1, 13)), [QUIPS.valentine[1]])
+  assert.deepEqual(quipsOn(new Date(2027, 0, 3)), [QUIPS.winter[1]])
+  const lny = (d: number) => quipsOn(new Date(2029, 1, d))[0]
   assert.deepEqual([12, 13, 14].map(lny), [QUIPS.lunarNewYear[1], QUIPS.lunarNewYear[0], QUIPS.valentine[0]])
-  const tg = (d: number) => seasonQuip(new Date(2027, 10, d), 'thanksgiving', new Date(2027, 10, 22), 0, false, true)
+  const tg = (d: number) => quipsOn(new Date(2027, 10, d))
   const bank = QUIPS.thanksgiving
-  assert.deepEqual(
-    [22, 23, 24, 25, 26].map(tg),
-    [2, 3, 1, 0, 4].map((i) => bank[i % bank.length]),
-  )
+  assert.deepEqual([22, 23, 24].map((d) => tg(d)), [[bank[2]], [bank[3]], [bank[1]]])
+  assert.deepEqual(tg(25), [bank[0]!, ...bank.slice(5)])
   const n = QUIPS.winter.length
-  assert.equal(seasonQuip(new Date(2027, 0, 2 + n), 'winter', winter, 0, true), QUIPS.general[0])
+  const day = new Date(2027, 0, 2 + n)
+  const g = Math.round((Date.UTC(2027, 0, 2 + n) - Date.UTC(2026, 0, 1)) / 86_400_000)
+  assert.deepEqual(quipsOn(day), [QUIPS.general[g % QUIPS.general.length]])
 })
