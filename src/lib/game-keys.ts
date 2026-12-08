@@ -111,8 +111,9 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Enter', 'Next round'],
   ],
   pyralinks: [
-    ['Click', 'Select and swap two tiles'],
-    ['Right-click', 'Lock or unlock a tile'],
+    ['Drag / Click', 'Swap two tiles (or move a marked group)'],
+    ['Tap link', 'Mark or unmark an orange link'],
+    ['Enter', 'Submit guess'],
     ['Z', 'Undo last swap'],
     ['S', 'Copy the result'],
   ],
@@ -145,9 +146,7 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Esc', 'Back to the puzzles'],
     ['S', 'Copy the result'],
   ],
-  noillirk: [
-    ['Enter', 'Start / submit / next'],
-  ],
+  noillirk: [['Enter', 'Start / submit / next']],
   krillion: [
     ['Enter Space', 'Start the dive, next prompt'],
     ['Enter', 'Submit the answer'],

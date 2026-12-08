@@ -15,7 +15,8 @@ import { firstDay, isNytGame, playableDay, siteDay } from '@/lib/daily'
 import { usePlayDay } from '@/lib/play-day'
 import { useDailyPuzzle } from '@/lib/use-daily-puzzle'
 import { GAME_KEYS } from '@/lib/game-keys'
-import { GAMES, getPlayer, isPracticeResult, resultLabel } from '@/lib/results'
+import { GAMES, getPlayer, isPracticeResult, logResult, resultLabel } from '@/lib/results'
+import { WONDERHOPS_MAX_SCORE } from '@/lib/wonderhops'
 import { useSavedRun, type DailyGameId } from '@/lib/daily/saved-run'
 import type { ConnectionsPuzzle } from '@/lib/connections'
 import type { ArtifactDay } from '@/components/daily/AnthropeumPlay'
@@ -134,7 +135,7 @@ const HOW: Record<DailyGameId, string[]> = {
   ],
   wonderhops: [
     'Pick a direction: Sky (common), Abyss (rare), Past (oldest), or Future (newest).',
-    'Answer 7 open-ended prompts in 30 seconds each.',
+    'Answer 7 open-ended prompts (40 seconds in Abyss, 30 seconds in other modes). Rejected answers can be retried while the clock runs.',
   ],
   poople: [
     'Change 1 letter at a time to turn the start word into POOP. Every step must be a real 4-letter word.',
@@ -149,8 +150,9 @@ const HOW: Record<DailyGameId, string[]> = {
     'Pick which of the 4 statistics produced the warped map across 5 daily rounds.',
   ],
   pyralinks: [
-    'Swap tiles across the 15-node pyramid until every parent-child link is valid.',
-    'Right-click any tile to lock it in place. Fewer moves is better.',
+    'Drag or tap two tiles to swap them across the 15-node pyramid.',
+    'Tap any link to mark it orange so connected tiles move together as a group.',
+    'Press Guess to check your pyramid (4 guesses max) — verified green links lock in place, and broken links show in red.',
   ],
   worldle: [
     'Name the country or territory from its outline in 6 guesses.',
@@ -228,6 +230,10 @@ const UNAVAILABLE_STYLE: Partial<Record<DailyGameId, { card: string; btn: string
     card: 'rounded-xl border border-white/15 bg-[#21071b] p-5 text-[#f5eef3]',
     btn: 'mt-3 inline-flex min-h-10 items-center rounded-lg bg-[#f97316] px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110',
   },
+  wonderhops: {
+    card: 'border border-[#ece6da33] bg-[#090e15] p-5 font-mono text-[#ece6da]',
+    btn: 'mt-3 inline-flex min-h-10 items-center bg-[#dccfb8] px-4 py-1.5 text-sm font-semibold text-[#141a22] hover:brightness-105',
+  },
 }
 
 /**
@@ -287,6 +293,7 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
             'poople',
             'statlas',
             'pyralinks',
+            'wonderhops',
           ].includes(game)
         }
         minDay={firstDay(game)}
@@ -350,11 +357,15 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
         <WonderhopsPlay
           key={key}
           puzzle={data.puzzle as WonderhopsPuzzle}
+          dailyDay={day}
           onFinish={({ score, stats, moves }) => {
-            void fetch('/api/results', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ game: 'wonderhops', day, score, stats, moves }),
+            logResult('wonderhops', score, stats.solved, day, {
+              seconds: stats.seconds,
+              solved: score > 0,
+              max: WONDERHOPS_MAX_SCORE,
+              sourceDate: data.sourceDate,
+              puzzleId: String((data.puzzle as WonderhopsPuzzle).editionId),
+              moves,
             })
           }}
         />

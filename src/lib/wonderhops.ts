@@ -8,10 +8,16 @@ export type WonderhopsMode = (typeof WONDERHOPS_MODES)[number]
 export const WONDERHOPS_ROUNDS = 7
 export const WONDERHOPS_MAX_SCORE = WONDERHOPS_ROUNDS * 100
 export const WONDERHOPS_SECONDS_PER_HOP = 30
+export const WONDERHOPS_ABYSS_SECONDS = 40
+
+/** Returns the hop clock duration in seconds for a Wonderhops mode (40s in Abyss, 30s otherwise). */
+export function wonderhopsSecondsForMode(mode: WonderhopsMode): number {
+  return mode === 'abyss' ? WONDERHOPS_ABYSS_SECONDS : WONDERHOPS_SECONDS_PER_HOP
+}
 
 export type WonderhopsEntry = {
   label: string
-  aliases?: string[]
+  aliases?: string[] | undefined
   popularity: number
   year: number
 }
@@ -27,6 +33,7 @@ export type WonderhopsHopResult = {
   prompt: string
   answer: string
   matchedLabel: string | null
+  accepted: boolean
   score: number
   detail: string
 }
@@ -271,42 +278,46 @@ export function wonderhopsPromptsForDay(day: string, mode: WonderhopsMode): Wond
 }
 
 function normalizeAnswer(raw: string): string {
-  return raw.trim().toLowerCase().replace(/\s+/g, ' ')
+  return raw
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
 }
 
-/** Scores a single Wonderhops answer for a prompt and mode. */
+/** Scores a single Wonderhops answer for a prompt and mode; rejects unaccepted entries with 0 points. */
 export function scoreWonderhopsAnswer(
   prompt: WonderhopsPrompt,
   mode: WonderhopsMode,
   rawAnswer: string,
 ): WonderhopsHopResult {
   const cleaned = normalizeAnswer(rawAnswer)
-  if (cleaned.length < 2) {
+  if (!cleaned) {
     return {
       promptId: prompt.id,
       prompt: prompt.prompt,
       answer: rawAnswer.trim(),
       matchedLabel: null,
+      accepted: false,
       score: 0,
-      detail: 'No valid answer',
+      detail: 'Time up',
     }
   }
 
   const match = prompt.entries.find(
-    (e) =>
-      normalizeAnswer(e.label) === cleaned ||
-      (e.aliases?.some((a) => normalizeAnswer(a) === cleaned) ?? false),
+    (e) => normalizeAnswer(e.label) === cleaned || (e.aliases?.some((a) => normalizeAnswer(a) === cleaned) ?? false),
   )
 
   if (!match) {
-    const fallback = mode === 'abyss' ? 68 : mode === 'sky' ? 28 : 42
     return {
       promptId: prompt.id,
       prompt: prompt.prompt,
       answer: rawAnswer.trim(),
       matchedLabel: null,
-      score: fallback,
-      detail: mode === 'abyss' ? `Uncommon pick (${fallback} pts)` : `Accepted (${fallback} pts)`,
+      accepted: false,
+      score: 0,
+      detail: 'Not an accepted answer for this prompt',
     }
   }
 
@@ -317,6 +328,7 @@ export function scoreWonderhopsAnswer(
       prompt: prompt.prompt,
       answer: rawAnswer.trim(),
       matchedLabel: match.label,
+      accepted: true,
       score,
       detail: `${match.label} — ${score}% crowd match`,
     }
@@ -329,6 +341,7 @@ export function scoreWonderhopsAnswer(
       prompt: prompt.prompt,
       answer: rawAnswer.trim(),
       matchedLabel: match.label,
+      accepted: true,
       score,
       detail: `${match.label} — ${100 - match.popularity}% rarity`,
     }
@@ -338,8 +351,7 @@ export function scoreWonderhopsAnswer(
   const minY = Math.min(...years)
   const maxY = Math.max(...years)
   const span = Math.max(1, maxY - minY)
-  const ratio =
-    mode === 'past' ? (maxY - match.year) / span : (match.year - minY) / span
+  const ratio = mode === 'past' ? (maxY - match.year) / span : (match.year - minY) / span
   const score = Math.max(15, Math.min(100, Math.round(15 + ratio * 85)))
   const yearText = match.year < 0 ? `${Math.abs(match.year)} BCE` : `${match.year}`
   return {
@@ -347,6 +359,7 @@ export function scoreWonderhopsAnswer(
     prompt: prompt.prompt,
     answer: rawAnswer.trim(),
     matchedLabel: match.label,
+    accepted: true,
     score,
     detail: `${match.label} (${yearText}) — ${score} pts`,
   }
@@ -357,8 +370,9 @@ export function replayWonderhops(
   day: string,
   mode: WonderhopsMode,
   answers: string[],
+  promptsOverride?: readonly WonderhopsPrompt[],
 ): { score: number; hops: WonderhopsHopResult[] } {
-  const prompts = wonderhopsPromptsForDay(day, mode)
+  const prompts = promptsOverride ?? wonderhopsPromptsForDay(day, mode)
   const hops = prompts.map((p, i) => scoreWonderhopsAnswer(p, mode, answers[i] ?? ''))
   const score = hops.reduce((sum, h) => sum + h.score, 0)
   return { score, hops }

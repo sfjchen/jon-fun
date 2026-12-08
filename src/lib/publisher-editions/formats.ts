@@ -185,9 +185,30 @@ export const perceptleEdition = z.looseObject({
 })
 export type PerceptleEdition = z.infer<typeof perceptleEdition>
 
+const wonderhopsEntrySchema = z.looseObject({
+  label: text,
+  aliases: z.array(text).optional(),
+  popularity: z.number().min(0).max(100),
+  year: z.number().finite(),
+})
+
+const wonderhopsPromptSchema = z.looseObject({
+  id: text,
+  prompt: text,
+  entries: z.array(wonderhopsEntrySchema).min(1),
+})
+
 export const wonderhopsEdition = z.looseObject({
   seed: z.string().trim().min(1),
   modes: z.array(z.enum(['sky', 'abyss', 'past', 'future'])).length(4),
+  prompts: z
+    .object({
+      sky: z.array(wonderhopsPromptSchema).length(7),
+      abyss: z.array(wonderhopsPromptSchema).length(7),
+      past: z.array(wonderhopsPromptSchema).length(7),
+      future: z.array(wonderhopsPromptSchema).length(7),
+    })
+    .optional(),
 })
 export type WonderhopsEdition = z.infer<typeof wonderhopsEdition>
 
@@ -227,7 +248,11 @@ export const pyralinksNode = z.looseObject({
 export const pyralinksEdition = z.looseObject({
   category: z.enum(['pyraphemes', 'pyrithmeticPlus']),
   nodes: z.array(pyralinksNode).length(15),
-  operators: z.array(z.enum(['+', '-', '×', '÷', '*'])).length(7).optional(),
+  operators: z
+    .array(z.enum(['+', '-', '×', '÷', '*']))
+    .length(7)
+    .optional(),
+  maxGuesses: z.number().int().min(1).max(10).optional(),
 })
 export type PyralinksEdition = z.infer<typeof pyralinksEdition>
 

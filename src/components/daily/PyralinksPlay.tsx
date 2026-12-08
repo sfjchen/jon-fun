@@ -1,18 +1,26 @@
 'use client'
 /**
  * Native Pyralinks player: renders the 15-node binary pyramid (Pyraphemes word
- * pyramids and PyrithmeticPlus math pyramids) with Pyralinks-faithful SVG link
- * indicators, swap/lock animations, win reveal, and sfjc.dev score saving.
+ * pyramids and PyrithmeticPlus math pyramids) with touch/mouse drag swaps,
+ * tappable orange links that move as groups, zoom/pan viewport, explicit Guess
+ * verification, win reveal, local run persistence, and verified logResult saving.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { SavedNote } from '@/components/daily/ScoreSync'
 import type { PyralinksSheet } from '@/lib/daily/pyralinks'
+import { runKey } from '@/lib/daily/saved-run'
+import { formatTime, logResult } from '@/lib/results'
 import {
+  PYRALINKS_DEFAULT_MAX_GUESSES,
+  PYRALINKS_EDGES,
   PYRALINKS_ROWS,
   childIndices,
-  isInternalLinkValid,
-  isPyralinksSolved,
+  computeGroupSwap,
+  evaluatePyralinksGuess,
+  lockedNodesFromEdges,
   parentIndex,
+  replayPyralinks,
   seededShuffleIndices,
 } from '@/lib/pyralinks'
 
@@ -27,8 +35,29 @@ type NodeCoord = {
   row: number
 }
 
+type GuessSummary = {
+  green: number
+  broken: number
+}
+
+type SavedPyralinksState = {
+  moves?: [number, number][]
+  groupSizes?: number[]
+  guesses?: number
+  guessHistory?: GuessSummary[]
+  seconds?: number
+  over?: boolean
+  failed?: boolean
+  marked?: number[]
+  green?: number[]
+  broken?: number[]
+}
+
+const BOARD_W = 580
+const BOARD_H = 360
+
 const PYRAMID_COORDS: readonly NodeCoord[] = PYRALINKS_ROWS.flatMap((row, rowIdx) => {
-  const y = 12 + rowIdx * 25.5
+  const y = 13 + rowIdx * 25
   const count = row.length
   return row.map((_, colIdx) => ({
     x: ((colIdx + 0.5) / count) * 100,
@@ -47,7 +76,7 @@ const CONFETTI_PIECES = [
   { left: '84%', color: '#ffa500', delay: '50ms' },
 ]
 
-/** Renders the small padlock badge shown on locked pyramid tiles. */
+/** Renders the small padlock badge shown on verified locked pyramid tiles. */
 function LockIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className={className}>
@@ -56,127 +85,351 @@ function LockIcon({ className }: { className?: string }) {
   )
 }
 
+/** Parses and replays saved local state for a Pyralinks day. */
+function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
+  const maxGuesses = puzzle.maxGuesses ?? PYRALINKS_DEFAULT_MAX_GUESSES
+  const initial = {
+    arrangement: seededShuffleIndices(puzzle.day),
+    swaps: [] as [number, number][],
+    groupSizes: [] as number[],
+    guesses: 0,
+    guessHistory: [] as GuessSummary[],
+    seconds: 0,
+    solved: false,
+    failed: false,
+    markedEdges: new Set<number>(),
+    greenEdges: new Set<number>(),
+    brokenEdges: new Set<number>(),
+  }
+  if (typeof window === 'undefined') return initial
+  try {
+    const raw = localStorage.getItem(storageKey)
+    if (!raw) return initial
+    const parsed = JSON.parse(raw) as SavedPyralinksState | null
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.moves)) return initial
+    const replayed = replayPyralinks(puzzle, parsed.moves)
+    const solved = Boolean(parsed.over && replayed.solved)
+    const failed = Boolean(parsed.over && parsed.failed && !solved)
+    const finished = solved || failed
+    const green = new Set<number>(
+      finished
+        ? Array.from({ length: 14 }, (_, i) => i + 1)
+        : (parsed.green ?? []).filter((n) => Number.isInteger(n) && n >= 1 && n <= 14),
+    )
+    const marked = new Set<number>(
+      finished ? [] : (parsed.marked ?? []).filter((n) => Number.isInteger(n) && n >= 1 && n <= 14 && !green.has(n)),
+    )
+    const broken = new Set<number>(
+      finished ? [] : (parsed.broken ?? []).filter((n) => Number.isInteger(n) && n >= 1 && n <= 14 && !green.has(n)),
+    )
+    const groupSizes = Array.isArray(parsed.groupSizes) ? parsed.groupSizes : parsed.moves.map(() => 1)
+    const guessHistory = Array.isArray(parsed.guessHistory)
+      ? parsed.guessHistory.filter(
+          (g): g is GuessSummary => Boolean(g) && typeof g.green === 'number' && typeof g.broken === 'number',
+        )
+      : []
+    const guesses =
+      typeof parsed.guesses === 'number' && parsed.guesses >= 0 ? parsed.guesses : solved ? 1 : failed ? maxGuesses : 0
+    return {
+      arrangement: failed ? Array.from({ length: 15 }, (_, i) => i) : replayed.arrangement,
+      swaps: parsed.moves,
+      groupSizes,
+      guesses,
+      guessHistory,
+      seconds: typeof parsed.seconds === 'number' && parsed.seconds >= 0 ? parsed.seconds : 0,
+      solved,
+      failed,
+      markedEdges: marked,
+      greenEdges: green,
+      brokenEdges: broken,
+    }
+  } catch {
+    return initial
+  }
+}
+
 export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
-  const [arrangement, setArrangement] = useState<number[]>(() => seededShuffleIndices(puzzle.day))
-  const [swaps, setSwaps] = useState<[number, number][]>([])
+  const storageKey = runKey('pyralinks', dailyDay, dailyDay)
+  const maxGuesses = puzzle.maxGuesses ?? PYRALINKS_DEFAULT_MAX_GUESSES
+  const restored = useMemo(() => restorePyralinksState(puzzle, storageKey), [puzzle, storageKey])
+
+  const [arrangement, setArrangement] = useState<number[]>(() => restored.arrangement)
+  const [swaps, setSwaps] = useState<[number, number][]>(() => restored.swaps)
+  const [groupSizes, setGroupSizes] = useState<number[]>(() => restored.groupSizes)
+  const [guesses, setGuesses] = useState<number>(() => restored.guesses)
+  const [guessHistory, setGuessHistory] = useState<GuessSummary[]>(() => restored.guessHistory)
+  const [seconds, setSeconds] = useState<number>(() => restored.seconds)
+  const [solved, setSolved] = useState<boolean>(() => restored.solved)
+  const [failed, setFailed] = useState<boolean>(() => restored.failed)
+  const [markedEdges, setMarkedEdges] = useState<Set<number>>(() => restored.markedEdges)
+  const [greenEdges, setGreenEdges] = useState<Set<number>>(() => restored.greenEdges)
+  const [brokenEdges, setBrokenEdges] = useState<Set<number>>(() => restored.brokenEdges)
+
   const [selected, setSelected] = useState<number | null>(null)
-  const [locked, setLocked] = useState<Set<number>>(() => new Set([0]))
-  const [lockMode, setLockMode] = useState(false)
   const [hovered, setHovered] = useState<number | null>(null)
-  const [justSwapped, setJustSwapped] = useState<[number, number] | null>(null)
-  const [justLocked, setJustLocked] = useState<number | null>(null)
-  const [solved, setSolved] = useState(false)
-  const [savedStatus, setSavedStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
+  const [justSwapped, setJustSwapped] = useState<Set<number> | null>(null)
+  const [statusMessage, setStatusMessage] = useState<string>('')
   const [copied, setCopied] = useState(false)
 
+  // Viewport fit, zoom & pan state
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const tileRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const [viewportSize, setViewportSize] = useState<{ w: number; h: number }>({ w: BOARD_W, h: BOARD_H })
+  const [zoom, setZoom] = useState<number>(1)
+  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 })
+
+  // Drag state for pointer drag-and-drop swaps
+  const [dragState, setDragState] = useState<{
+    fromIdx: number
+    overIdx: number | null
+    dx: number
+    dy: number
+  } | null>(null)
+
   const swapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const lockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const panDragRef = useRef<{
+    pointerId: number
+    startX: number
+    startY: number
+    origPanX: number
+    origPanY: number
+  } | null>(null)
+
+  const lockedNodes = useMemo(() => lockedNodesFromEdges(greenEdges), [greenEdges])
+
+  useEffect(() => {
+    const el = viewportRef.current
+    if (!el) return
+    const update = () => {
+      const rect = el.getBoundingClientRect()
+      if (rect.width > 0 && rect.height > 0) {
+        setViewportSize({ w: rect.width, h: rect.height })
+      }
+    }
+    update()
+    const obs = new ResizeObserver(update)
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+
+  const fitScale = useMemo(() => {
+    const sx = (viewportSize.w - 8) / BOARD_W
+    const sy = (viewportSize.h - 8) / BOARD_H
+    return Math.max(0.42, Math.min(1.15, Math.min(sx, sy)))
+  }, [viewportSize.h, viewportSize.w])
+
+  const effectiveScale = fitScale * zoom
+
+  const clampPan = useCallback(
+    (x: number, y: number, scale: number) => {
+      const scaledW = BOARD_W * scale
+      const scaledH = BOARD_H * scale
+      const minX = Math.min(0, viewportSize.w - scaledW - 12)
+      const maxX = Math.max(0, (viewportSize.w - scaledW) / 2)
+      const minY = Math.min(0, viewportSize.h - scaledH - 12)
+      const maxY = Math.max(0, (viewportSize.h - scaledH) / 2)
+      return {
+        x: Math.max(minX, Math.min(maxX, x)),
+        y: Math.max(minY, Math.min(maxY, y)),
+      }
+    },
+    [viewportSize.h, viewportSize.w],
+  )
+
+  const baseOffset = useMemo(
+    () => ({
+      x: Math.max(0, (viewportSize.w - BOARD_W * effectiveScale) / 2),
+      y: Math.max(0, (viewportSize.h - BOARD_H * effectiveScale) / 2),
+    }),
+    [effectiveScale, viewportSize.h, viewportSize.w],
+  )
 
   useEffect(() => {
     return () => {
       if (swapTimerRef.current) clearTimeout(swapTimerRef.current)
-      if (lockTimerRef.current) clearTimeout(lockTimerRef.current)
     }
   }, [])
 
-  const triggerSwapAnim = useCallback((a: number, b: number) => {
+  // Persist local run state whenever progress changes
+  useEffect(() => {
+    try {
+      const payload: SavedPyralinksState = {
+        moves: swaps,
+        groupSizes,
+        guesses,
+        guessHistory,
+        seconds,
+        over: solved || failed,
+        failed,
+        marked: [...markedEdges],
+        green: [...greenEdges],
+        broken: [...brokenEdges],
+      }
+      localStorage.setItem(storageKey, JSON.stringify(payload))
+    } catch {
+      // Storage unavailable
+    }
+  }, [
+    arrangement,
+    brokenEdges,
+    failed,
+    greenEdges,
+    groupSizes,
+    guessHistory,
+    guesses,
+    markedEdges,
+    seconds,
+    solved,
+    storageKey,
+    swaps,
+  ])
+
+  // Elapsed timer while unsolved
+  useEffect(() => {
+    if (solved || failed) return
+    const id = window.setInterval(() => setSeconds((s) => s + 1), 1000)
+    return () => window.clearInterval(id)
+  }, [failed, solved])
+
+  const triggerSwapAnim = useCallback((slots: number[]) => {
     if (swapTimerRef.current) clearTimeout(swapTimerRef.current)
-    setJustSwapped([a, b])
+    setJustSwapped(new Set(slots))
     swapTimerRef.current = setTimeout(() => setJustSwapped(null), 340)
   }, [])
 
-  const toggleLockAt = useCallback(
-    (idx: number) => {
-      if (solved || idx === 0) return
-      setLocked((prev) => {
-        const next = new Set(prev)
-        if (next.has(idx)) next.delete(idx)
-        else next.add(idx)
+  const performSwap = useCallback(
+    (fromIdx: number, toIdx: number) => {
+      if (solved || failed) return
+      const res = computeGroupSwap(arrangement, fromIdx, toIdx, markedEdges, lockedNodes)
+      if (!res.ok) {
+        setStatusMessage(res.reason)
+        return
+      }
+      setArrangement(res.arrangement)
+      setSwaps((prev) => [...prev, ...res.swaps])
+      setGroupSizes((prev) => [...prev, res.swaps.length])
+      setMarkedEdges(res.markedEdges)
+      setBrokenEdges((prev) => {
+        if (prev.size === 0) return prev
+        const movedSet = new Set(res.movedSlots)
+        const next = new Set<number>()
+        for (const c of prev) {
+          if (!movedSet.has(c) && !movedSet.has(parentIndex(c))) next.add(c)
+        }
         return next
       })
-      if (selected === idx) setSelected(null)
-      if (lockTimerRef.current) clearTimeout(lockTimerRef.current)
-      setJustLocked(idx)
-      lockTimerRef.current = setTimeout(() => setJustLocked(null), 300)
-    },
-    [selected, solved],
-  )
-
-  const submitScore = useCallback(
-    async (finalSwaps: [number, number][]) => {
-      setSavedStatus('saving')
-      try {
-        const res = await fetch('/api/daily/verify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            game: 'pyralinks',
-            day: dailyDay,
-            submission: finalSwaps,
-          }),
-        })
-        setSavedStatus(res.ok ? 'saved' : 'error')
-      } catch {
-        setSavedStatus('error')
-      }
-    },
-    [dailyDay],
-  )
-
-  const handleTileClick = useCallback(
-    (e: React.MouseEvent, idx: number) => {
-      if (solved || idx === 0) return
-      if (lockMode || e.shiftKey) {
-        toggleLockAt(idx)
-        return
-      }
-      if (locked.has(idx)) return
-      if (selected === null) {
-        setSelected(idx)
-        return
-      }
-      if (selected === idx) {
-        setSelected(null)
-        return
-      }
-      const next = [...arrangement]
-      ;[next[selected], next[idx]] = [next[idx]!, next[selected]!]
-      const nextSwaps: [number, number][] = [...swaps, [selected, idx]]
-      setArrangement(next)
-      setSwaps(nextSwaps)
       setSelected(null)
-      triggerSwapAnim(selected, idx)
-      if (isPyralinksSolved(puzzle, next)) {
-        setSolved(true)
-        void submitScore(nextSwaps)
-      }
+      setStatusMessage(res.swaps.length > 1 ? `Moved linked group (${res.swaps.length} swaps).` : '')
+      triggerSwapAnim(res.movedSlots)
     },
-    [arrangement, lockMode, locked, puzzle, selected, solved, submitScore, swaps, toggleLockAt, triggerSwapAnim],
+    [arrangement, failed, lockedNodes, markedEdges, solved, triggerSwapAnim],
   )
 
-  const handleToggleLock = useCallback(
-    (e: React.MouseEvent, idx: number) => {
-      e.preventDefault()
-      toggleLockAt(idx)
+  const handleToggleEdge = useCallback(
+    (childIdx: number) => {
+      if (solved || failed || greenEdges.has(childIdx)) return
+      setBrokenEdges((prev) => {
+        if (!prev.has(childIdx)) return prev
+        const next = new Set(prev)
+        next.delete(childIdx)
+        return next
+      })
+      setMarkedEdges((prev) => {
+        const next = new Set(prev)
+        if (next.has(childIdx)) next.delete(childIdx)
+        else next.add(childIdx)
+        return next
+      })
     },
-    [toggleLockAt],
+    [failed, greenEdges, solved],
   )
+
+  const handleGuess = useCallback(() => {
+    if (solved || failed) return
+    const nextGuesses = guesses + 1
+    const evaluation = evaluatePyralinksGuess(puzzle, arrangement)
+    setGuesses(nextGuesses)
+    setSelected(null)
+
+    const nextGreen = new Set(greenEdges)
+    for (const c of evaluation.greenEdges) nextGreen.add(c)
+
+    const nextHistory = [...guessHistory, { green: nextGreen.size, broken: evaluation.brokenEdges.size }]
+    setGuessHistory(nextHistory)
+
+    if (evaluation.solved) {
+      setGreenEdges(nextGreen)
+      setMarkedEdges(new Set())
+      setBrokenEdges(new Set())
+      setSolved(true)
+      setStatusMessage(`Solved in ${nextGuesses} ${nextGuesses === 1 ? 'guess' : 'guesses'} and ${swaps.length} swaps!`)
+      logResult('pyralinks', swaps.length, swaps.length, dailyDay, {
+        moves: swaps,
+        seconds,
+        mistakes: nextGuesses,
+        solved: true,
+        sourceDate: puzzle.day,
+        puzzleId: String(puzzle.editionId),
+      })
+    } else if (nextGuesses >= maxGuesses) {
+      setFailed(true)
+      setArrangement(Array.from({ length: 15 }, (_, i) => i))
+      setGreenEdges(new Set(Array.from({ length: 14 }, (_, i) => i + 1)))
+      setMarkedEdges(new Set())
+      setBrokenEdges(new Set())
+      setStatusMessage(`Out of guesses (${maxGuesses}/${maxGuesses}) — showing the solution.`)
+    } else {
+      setGreenEdges(nextGreen)
+      setMarkedEdges((prev) => {
+        const next = new Set<number>()
+        for (const c of prev) {
+          if (!nextGreen.has(c)) next.add(c)
+        }
+        return next
+      })
+      setBrokenEdges(evaluation.brokenEdges)
+      const left = maxGuesses - nextGuesses
+      setStatusMessage(
+        `${nextGreen.size}/14 links green — ${evaluation.brokenEdges.size} broken ${
+          evaluation.brokenEdges.size === 1 ? 'link' : 'links'
+        } shown in red (${left} ${left === 1 ? 'guess' : 'guesses'} left).`,
+      )
+    }
+  }, [arrangement, dailyDay, failed, greenEdges, guessHistory, guesses, maxGuesses, puzzle, seconds, solved, swaps])
 
   const handleUndo = useCallback(() => {
-    if (solved || swaps.length === 0) return
-    const last = swaps[swaps.length - 1]
-    if (!last) return
+    if (solved || failed || swaps.length === 0) return
+    const count = groupSizes[groupSizes.length - 1] ?? 1
+    const sliceStart = Math.max(0, swaps.length - count)
+    const undone = swaps.slice(sliceStart)
     const next = [...arrangement]
-    ;[next[last[0]], next[last[1]]] = [next[last[1]]!, next[last[0]]!]
+    const touched: number[] = []
+    for (let i = undone.length - 1; i >= 0; i -= 1) {
+      const [a, b] = undone[i]!
+      if (lockedNodes.has(a) || lockedNodes.has(b)) {
+        setStatusMessage('Cannot undo a tile locked by a green link.')
+        return
+      }
+      ;[next[a], next[b]] = [next[b]!, next[a]!]
+      touched.push(a, b)
+    }
     setArrangement(next)
-    setSwaps(swaps.slice(0, -1))
+    setSwaps(swaps.slice(0, sliceStart))
+    setGroupSizes(groupSizes.slice(0, -1))
     setSelected(null)
-    triggerSwapAnim(last[0], last[1])
-  }, [arrangement, solved, swaps, triggerSwapAnim])
+    setStatusMessage('')
+    triggerSwapAnim(touched)
+  }, [arrangement, failed, groupSizes, lockedNodes, solved, swaps, triggerSwapAnim])
 
   const handleShare = useCallback(async () => {
     const label = puzzle.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'
-    const text = `Pyralinks (${label}) ${dailyDay}\nSolved in ${swaps.length} moves\nhttps://sfjc.dev/games/pyralinks?d=${dailyDay}`
+    const historyLine = guessHistory.map((g, i) => `G${i + 1}: ${g.green}/14`).join(' · ')
+    const text = [
+      `Pyralinks (${label}) ${dailyDay}`,
+      `Guesses: ${failed ? 'X' : guesses}/${maxGuesses} · Swaps: ${swaps.length} · Time: ${formatTime(seconds)}`,
+      ...(historyLine ? [historyLine] : []),
+      `https://sfjc.dev/games/pyralinks?d=${dailyDay}`,
+    ].join('\n')
     try {
       await navigator.clipboard.writeText(text)
       setCopied(true)
@@ -184,258 +437,486 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     } catch {
       // Clipboard unavailable
     }
-  }, [dailyDay, puzzle.category, swaps.length])
+  }, [dailyDay, failed, guessHistory, guesses, maxGuesses, puzzle.category, seconds, swaps.length])
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return
       if (e.key === 'z' || e.key === 'Z') handleUndo()
-      if ((e.key === 's' || e.key === 'S') && solved) void handleShare()
+      if (e.key === 'Enter' && !solved && !failed) {
+        e.preventDefault()
+        handleGuess()
+      }
+      if ((e.key === 's' || e.key === 'S') && (solved || failed)) void handleShare()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [handleShare, handleUndo, solved])
+  }, [failed, handleGuess, handleShare, handleUndo, solved])
+
+  const hitTestTile = useCallback(
+    (clientX: number, clientY: number, excludeIdx: number): number | null => {
+      for (let i = 1; i < 15; i += 1) {
+        if (i === excludeIdx || lockedNodes.has(i)) continue
+        const el = tileRefs.current[i]
+        if (!el) continue
+        const r = el.getBoundingClientRect()
+        if (clientX >= r.left - 6 && clientX <= r.right + 6 && clientY >= r.top - 6 && clientY <= r.bottom + 6) {
+          return i
+        }
+      }
+      return null
+    },
+    [lockedNodes],
+  )
+
+  const handleTilePointerDown = useCallback(
+    (e: React.PointerEvent<HTMLButtonElement>, idx: number) => {
+      if (solved || failed || idx === 0 || lockedNodes.has(idx)) return
+      e.stopPropagation()
+      const pointerId = e.pointerId
+      const startX = e.clientX
+      const startY = e.clientY
+      let moved = false
+      let latestOver: number | null = null
+
+      const onMove = (ev: PointerEvent) => {
+        if (ev.pointerId !== pointerId) return
+        const dx = ev.clientX - startX
+        const dy = ev.clientY - startY
+        if (!moved && Math.hypot(dx, dy) > 6) {
+          moved = true
+        }
+        if (moved) {
+          latestOver = hitTestTile(ev.clientX, ev.clientY, idx)
+          setDragState({
+            fromIdx: idx,
+            overIdx: latestOver,
+            dx: dx / effectiveScale,
+            dy: dy / effectiveScale,
+          })
+        }
+      }
+
+      const cleanup = () => {
+        window.removeEventListener('pointermove', onMove)
+        window.removeEventListener('pointerup', onUp)
+        window.removeEventListener('pointercancel', onUp)
+      }
+
+      const onUp = (ev: PointerEvent) => {
+        if (ev.pointerId !== pointerId) return
+        cleanup()
+        setDragState(null)
+        if (moved) {
+          const dropIdx = hitTestTile(ev.clientX, ev.clientY, idx) ?? latestOver
+          if (dropIdx !== null && dropIdx !== idx) {
+            performSwap(idx, dropIdx)
+          }
+          return
+        }
+        // Tap / click fallback
+        if (selected === null) {
+          setSelected(idx)
+          setStatusMessage('')
+        } else if (selected === idx) {
+          setSelected(null)
+        } else {
+          performSwap(selected, idx)
+        }
+      }
+
+      window.addEventListener('pointermove', onMove)
+      window.addEventListener('pointerup', onUp)
+      window.addEventListener('pointercancel', onUp)
+    },
+    [effectiveScale, failed, hitTestTile, lockedNodes, performSwap, selected, solved],
+  )
+
+  const handleViewportPointerDown = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (e.target !== e.currentTarget && (e.target as HTMLElement).closest('button')) return
+      panDragRef.current = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        origPanX: pan.x,
+        origPanY: pan.y,
+      }
+    },
+    [pan.x, pan.y],
+  )
+
+  const handleViewportPointerMove = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      const p = panDragRef.current
+      if (!p || p.pointerId !== e.pointerId) return
+      const next = clampPan(p.origPanX + (e.clientX - p.startX), p.origPanY + (e.clientY - p.startY), effectiveScale)
+      setPan(next)
+    },
+    [clampPan, effectiveScale],
+  )
+
+  const handleViewportPointerUp = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (panDragRef.current?.pointerId === e.pointerId) {
+      panDragRef.current = null
+    }
+  }, [])
+
+  const adjustZoom = useCallback(
+    (nextZoom: number) => {
+      const clamped = Math.max(0.85, Math.min(2, nextZoom))
+      setZoom(clamped)
+      if (clamped === 1) setPan({ x: 0, y: 0 })
+      else setPan((prev) => clampPan(prev.x, prev.y, fitScale * clamped))
+    },
+    [clampPan, fitScale],
+  )
 
   const activeIdx = hovered ?? selected
   const activeNode = activeIdx !== null ? puzzle.nodes[arrangement[activeIdx]!] : null
-  const validLinks = useMemo(() => {
-    const set = new Set<number>()
-    for (let p = 0; p < 7; p += 1) {
-      if (isInternalLinkValid(puzzle, arrangement, p)) set.add(p)
-    }
-    return set
-  }, [arrangement, puzzle])
-
-  const isEdgeHighlighted = useCallback(
-    (parentIdx: number, childIdx: number) =>
-      activeIdx === parentIdx || activeIdx === childIdx,
-    [activeIdx],
-  )
 
   return (
-    <div className="relative mx-auto flex w-full max-w-4xl flex-col gap-4 overflow-hidden rounded-2xl border border-[#3a3a3a] bg-[#21071b] p-4 font-sans text-[#f5eef3] shadow-[0_18px_48px_rgba(0,0,0,0.55)] sm:p-6">
+    <div className="relative mx-auto flex w-full max-w-4xl flex-col gap-3 overflow-hidden rounded-2xl border border-[#3a3a3a] bg-[#21071b] p-3 font-sans text-[#f5eef3] shadow-[0_18px_48px_rgba(0,0,0,0.55)] sm:gap-4 sm:p-6">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(249,115,22,0.12),transparent_60%)]" />
 
       {/* Top HUD */}
-      <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-[#3a3a3a]/80 pb-3">
-        <div className="flex items-center gap-2.5">
-          <span className="rounded-full border border-[#f97316]/50 bg-[#f97316]/15 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#f97316]">
+      <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-[#3a3a3a]/80 pb-3">
+        <div className="flex items-center gap-2">
+          <span className="rounded-full border border-[#f97316]/50 bg-[#f97316]/15 px-2.5 py-0.5 text-xs font-bold tracking-wider text-[#f97316] uppercase">
             {puzzle.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'}
           </span>
           <span className="text-xs font-medium text-[#cfc6cc]">{dailyDay}</span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-          <span className="rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2.5 py-1 font-mono text-[#cfc6cc]">
-            Moves <strong className="text-[#f5eef3]">{swaps.length}</strong>
+        <div className="flex flex-wrap items-center gap-1.5 text-xs sm:gap-2 sm:text-sm">
+          <span className="rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2 py-1 font-mono text-[#cfc6cc]">
+            Guesses{' '}
+            <strong className="text-[#f5eef3]">
+              {guesses}/{maxGuesses}
+            </strong>
           </span>
-          <span className="rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2.5 py-1 font-mono text-[#cfc6cc]">
-            Links <strong className="text-[#22c55e]">{validLinks.size}/7</strong>
+          <span className="rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2 py-1 font-mono text-[#cfc6cc]">
+            Swaps <strong className="text-[#f5eef3]">{swaps.length}</strong>
           </span>
-          <button
-            type="button"
-            onClick={() => setLockMode((v) => !v)}
-            disabled={solved}
-            aria-pressed={lockMode}
-            title="Toggle lock mode (or right-click / Shift+click any tile)"
-            className={[
-              'flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors disabled:opacity-40',
-              lockMode
-                ? 'border-[#ffa500] bg-[#ffa500]/20 text-[#ffa500]'
-                : 'border-[#3a3a3a] bg-[#320b29] text-[#cfc6cc] hover:border-[#cfc6cc]/50 hover:text-white',
-            ].join(' ')}
-          >
-            <LockIcon className="h-3.5 w-3.5" />
-            Lock
-          </button>
+          <span className="rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2 py-1 font-mono text-[#cfc6cc]">
+            {formatTime(seconds)}
+          </span>
           <button
             type="button"
             onClick={handleUndo}
-            disabled={solved || swaps.length === 0}
-            className="rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2.5 py-1 text-xs font-semibold text-[#f5eef3] transition-colors hover:border-[#f97316]/60 hover:bg-[#3e1034] disabled:opacity-40"
+            disabled={solved || failed || swaps.length === 0}
+            className="min-h-8 rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2.5 py-1 text-xs font-semibold text-[#f5eef3] transition-colors hover:border-[#f97316]/60 hover:bg-[#3e1034] disabled:opacity-40"
           >
             Undo
+          </button>
+          <button
+            type="button"
+            onClick={handleGuess}
+            disabled={solved || failed}
+            className="min-h-8 rounded-lg bg-[#f97316] px-3 py-1 text-xs font-bold text-white shadow-sm transition hover:brightness-110 disabled:opacity-40"
+          >
+            Guess
           </button>
         </div>
       </div>
 
       {/* Clue / Status Bar */}
-      <div className="relative flex min-h-11 items-center justify-center rounded-xl border border-[#3a3a3a] bg-[#320b29]/90 px-3 py-2 text-center text-sm text-[#cfc6cc]">
+      <div
+        role="status"
+        className="relative flex min-h-11 items-center justify-center rounded-xl border border-[#3a3a3a] bg-[#320b29]/90 px-3 py-2 text-center text-xs text-[#cfc6cc] sm:text-sm"
+      >
         {solved ? (
           <div className="flex flex-wrap items-center justify-center gap-2 font-semibold text-[#22c55e]">
-            <span>Pyramid complete in {swaps.length} moves!</span>
+            <span>
+              Solved in {guesses} {guesses === 1 ? 'guess' : 'guesses'} · {swaps.length} swaps · {formatTime(seconds)}
+            </span>
             <span className="text-xs font-normal text-[#cfc6cc]">
-              {savedStatus === 'saving'
-                ? 'Saving score...'
-                : savedStatus === 'saved'
-                  ? 'Score saved.'
-                  : savedStatus === 'error'
-                    ? 'Could not save score.'
-                    : ''}
+              <SavedNote />
             </span>
           </div>
+        ) : failed ? (
+          <span className="font-semibold text-[#fca5a5]">
+            Out of guesses ({maxGuesses}/{maxGuesses}) · {swaps.length} swaps · {formatTime(seconds)} — solution
+            revealed
+          </span>
         ) : activeNode?.clue ? (
           <span>
             <strong className="font-bold text-[#f97316]">{activeNode.text}</strong>
             <span className="mx-1.5 text-[#cfc6cc]/60">—</span>
             <span className="text-[#f5eef3]">{activeNode.clue}</span>
           </span>
+        ) : statusMessage ? (
+          <span className="text-[#f5eef3]">{statusMessage}</span>
         ) : puzzle.category === 'pyrithmeticPlus' ? (
-          <span>Arrange the 14 numbers so every parent equals its left &amp; right children under its operator.</span>
+          <span>Drag tiles to swap, tap links to group in orange, then press Guess to check.</span>
         ) : (
-          <span>Tap two tiles to swap. Right-click or use Lock mode to pin tiles in place.</span>
+          <span>Drag or tap two tiles to swap. Tap any link to mark a group in orange, then press Guess.</span>
         )}
       </div>
 
-      {/* Pyramid Board with SVG Link Connectors */}
-      <div className="relative overflow-x-auto pb-2">
-        <div className="relative mx-auto h-[340px] min-w-[540px] max-w-3xl sm:h-[390px]">
-          {solved && (
-            <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
-              {CONFETTI_PIECES.map((piece, i) => (
-                <span
-                  key={i}
-                  style={{
-                    left: piece.left,
-                    top: '8%',
-                    backgroundColor: piece.color,
-                    animationDelay: piece.delay,
-                  }}
-                  className="pyra-confetti absolute h-2.5 w-2 rounded-sm"
-                />
-              ))}
-            </div>
-          )}
+      {/* Zoom & Pan Pyramid Viewport */}
+      <div className="relative flex flex-col gap-2">
+        <div
+          ref={viewportRef}
+          onPointerDown={handleViewportPointerDown}
+          onPointerMove={handleViewportPointerMove}
+          onPointerUp={handleViewportPointerUp}
+          onPointerCancel={handleViewportPointerUp}
+          onWheel={(e) => {
+            if (Math.abs(e.deltaY) < 4) return
+            e.preventDefault()
+            adjustZoom(zoom + (e.deltaY < 0 ? 0.15 : -0.15))
+          }}
+          style={{ touchAction: 'none' }}
+          className="relative h-[260px] w-full overflow-hidden rounded-xl border border-[#3a3a3a]/80 bg-[#190514] select-none sm:h-[380px]"
+        >
+          {/* Zoom controls */}
+          <div className="absolute right-2 bottom-2 z-30 flex items-center gap-1 rounded-lg border border-[#3a3a3a] bg-[#21071b]/90 p-1 font-mono text-[11px]">
+            <button
+              type="button"
+              aria-label="Zoom out"
+              onClick={() => adjustZoom(zoom - 0.2)}
+              className="flex h-6 w-6 items-center justify-center rounded text-[#cfc6cc] hover:bg-[#320b29] hover:text-white"
+            >
+              −
+            </button>
+            <button
+              type="button"
+              aria-label="Reset zoom"
+              onClick={() => adjustZoom(1)}
+              className="rounded px-1.5 py-0.5 text-[#cfc6cc] hover:bg-[#320b29] hover:text-white"
+            >
+              Fit
+            </button>
+            <button
+              type="button"
+              aria-label="Zoom in"
+              onClick={() => adjustZoom(zoom + 0.2)}
+              className="flex h-6 w-6 items-center justify-center rounded text-[#cfc6cc] hover:bg-[#320b29] hover:text-white"
+            >
+              +
+            </button>
+          </div>
 
-          {/* Link Indicator SVG Layer */}
-          <svg
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 h-full w-full"
-            aria-hidden="true"
+          <div
+            style={{
+              width: `${BOARD_W}px`,
+              height: `${BOARD_H}px`,
+              transform: `translate(${baseOffset.x + pan.x}px, ${baseOffset.y + pan.y}px) scale(${effectiveScale})`,
+              transformOrigin: 'top left',
+            }}
+            className="relative"
           >
-            {Array.from({ length: 7 }, (_, pIdx) => {
-              const pCoord = PYRAMID_COORDS[pIdx]!
-              const [lIdx, rIdx] = childIndices(pIdx)
-              const lCoord = PYRAMID_COORDS[lIdx]!
-              const rCoord = PYRAMID_COORDS[rIdx]!
-              const valid = validLinks.has(pIdx)
+            {solved && (
+              <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
+                {CONFETTI_PIECES.map((piece, i) => (
+                  <span
+                    key={i}
+                    style={{
+                      left: piece.left,
+                      top: '8%',
+                      backgroundColor: piece.color,
+                      animationDelay: piece.delay,
+                    }}
+                    className="pyra-confetti absolute h-2.5 w-2 rounded-sm"
+                  />
+                ))}
+              </div>
+            )}
 
-              return [lIdx, rIdx].map((cIdx, branch) => {
-                const cCoord = branch === 0 ? lCoord : rCoord
-                const active = isEdgeHighlighted(pIdx, cIdx)
-                const stroke = valid
-                  ? '#00a000'
-                  : active
-                    ? '#f97316'
-                    : 'rgba(207, 198, 204, 0.24)'
+            {/* SVG Link Connector Layer */}
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              aria-hidden="true"
+            >
+              {PYRALINKS_EDGES.map(([pIdx, cIdx]) => {
+                const pCoord = PYRAMID_COORDS[pIdx]!
+                const cCoord = PYRAMID_COORDS[cIdx]!
+                const isGreen = greenEdges.has(cIdx)
+                const isBroken = brokenEdges.has(cIdx)
+                const isMarked = markedEdges.has(cIdx)
+                const isActive = activeIdx === pIdx || activeIdx === cIdx
+                const stroke = isGreen
+                  ? '#22c55e'
+                  : isBroken
+                    ? '#ef4444'
+                    : isMarked
+                      ? '#f97316'
+                      : isActive
+                        ? '#ffa500'
+                        : 'rgba(207, 198, 204, 0.28)'
                 return (
                   <line
-                    key={`${pIdx}-${cIdx}`}
+                    key={`line-${cIdx}`}
                     x1={pCoord.x}
                     y1={pCoord.y}
                     x2={cCoord.x}
                     y2={cCoord.y}
                     stroke={stroke}
-                    strokeWidth={valid ? 0.85 : active ? 0.75 : 0.45}
+                    strokeWidth={isGreen || isMarked ? 0.95 : isBroken ? 0.85 : isActive ? 0.75 : 0.5}
+                    strokeDasharray={isBroken ? '2 1.6' : undefined}
                     strokeLinecap="round"
                   />
                 )
-              })
-            })}
-          </svg>
+              })}
+            </svg>
 
-          {/* Operator Junction Pills for Pyrithmetic+ */}
-          {puzzle.category === 'pyrithmeticPlus' &&
-            Array.from({ length: 7 }, (_, pIdx) => {
-              const op = puzzle.operators?.[pIdx]
-              if (!op) return null
+            {/* Tappable Link Midpoint Buttons */}
+            {PYRALINKS_EDGES.map(([pIdx, cIdx]) => {
               const pCoord = PYRAMID_COORDS[pIdx]!
-              const valid = validLinks.has(pIdx)
+              const cCoord = PYRAMID_COORDS[cIdx]!
+              const mx = (pCoord.x + cCoord.x) / 2
+              const my = (pCoord.y + cCoord.y) / 2
+              const isGreen = greenEdges.has(cIdx)
+              const isBroken = brokenEdges.has(cIdx)
+              const isMarked = markedEdges.has(cIdx)
               return (
-                <div
-                  key={`op-${pIdx}`}
-                  style={{
-                    left: `${pCoord.x}%`,
-                    top: `${pCoord.y + 11.5}%`,
+                <button
+                  key={`edge-btn-${cIdx}`}
+                  type="button"
+                  disabled={solved || failed || isGreen}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    handleToggleEdge(cIdx)
                   }}
+                  aria-label={`Link between node ${pIdx} and ${cIdx}: ${
+                    isGreen ? 'verified' : isBroken ? 'broken' : isMarked ? 'marked' : 'unmarked'
+                  }`}
+                  aria-pressed={isMarked}
+                  style={{ left: `${mx}%`, top: `${my}%` }}
                   className={[
-                    'pointer-events-none absolute z-10 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border text-[11px] font-bold shadow-sm transition-colors',
-                    valid
-                      ? 'border-[#22c55e] bg-[#00a000] text-white'
-                      : 'border-[#3a3a3a] bg-[#21071b] text-[#f97316]',
+                    'absolute z-10 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border text-[10px] font-bold transition',
+                    isGreen
+                      ? 'cursor-default border-[#22c55e] bg-[#00a000] text-white opacity-90'
+                      : isBroken
+                        ? 'border-[#ef4444] bg-[#7f1d1d] text-[#fecaca] hover:scale-110'
+                        : isMarked
+                          ? 'border-[#ffa500] bg-[#f97316] text-white shadow-[0_0_8px_rgba(249,115,22,0.65)] hover:scale-110'
+                          : 'border-[#3a3a3a]/90 bg-[#21071b]/85 text-[#cfc6cc]/75 hover:scale-110 hover:border-[#f97316] hover:text-[#f97316]',
                   ].join(' ')}
                 >
-                  {op}
-                </div>
+                  {isGreen ? '✓' : isBroken ? '✕' : isMarked ? '●' : '·'}
+                </button>
               )
             })}
 
-          {/* 15 Pyramid Tiles */}
-          {PYRAMID_COORDS.map((coord, idx) => {
-            const node = puzzle.nodes[arrangement[idx]!]
-            const isRoot = idx === 0
-            const isSelected = selected === idx
-            const isLocked = locked.has(idx)
-            const pIdx = idx > 0 ? parentIndex(idx) : -1
-            const linkOk =
-              (idx < 7 && validLinks.has(idx)) || (pIdx >= 0 && validLinks.has(pIdx))
-            const isSwapped = justSwapped !== null && (justSwapped[0] === idx || justSwapped[1] === idx)
-            const isLockAnim = justLocked === idx
-            const op = idx < 7 ? puzzle.operators?.[idx] : undefined
-            const [lChild, rChild] = idx < 7 ? childIndices(idx) : [-1, -1]
+            {/* Operator Junction Pills for Pyrithmetic+ */}
+            {puzzle.category === 'pyrithmeticPlus' &&
+              Array.from({ length: 7 }, (_, pIdx) => {
+                const op = puzzle.operators?.[pIdx]
+                if (!op) return null
+                const pCoord = PYRAMID_COORDS[pIdx]!
+                const [lIdx, rIdx] = childIndices(pIdx)
+                const valid = greenEdges.has(lIdx) && greenEdges.has(rIdx)
+                return (
+                  <div
+                    key={`op-${pIdx}`}
+                    style={{
+                      left: `${pCoord.x}%`,
+                      top: `${pCoord.y + 8}%`,
+                    }}
+                    className={[
+                      'pointer-events-none absolute z-10 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border text-[11px] font-bold shadow-sm',
+                      valid
+                        ? 'border-[#22c55e] bg-[#00a000] text-white'
+                        : 'border-[#3a3a3a] bg-[#21071b] text-[#f97316]',
+                    ].join(' ')}
+                  >
+                    {op}
+                  </div>
+                )
+              })}
 
-            return (
-              <button
-                key={idx}
-                type="button"
-                onClick={(e) => handleTileClick(e, idx)}
-                onContextMenu={(e) => handleToggleLock(e, idx)}
-                onMouseEnter={() => setHovered(idx)}
-                onMouseLeave={() => setHovered(null)}
-                style={{
-                  left: `${coord.x}%`,
-                  top: `${coord.y}%`,
-                  animationDelay: solved ? `${coord.row * 85}ms` : undefined,
-                }}
-                title={
-                  isRoot
-                    ? 'Root tile (fixed)'
-                    : node?.clue ??
-                      (op
-                        ? `Operator: ${op} (children ${lChild}, ${rChild})`
-                        : 'Click to swap, right-click to lock')
-                }
-                className={[
-                  'absolute z-10 flex min-w-[3.4rem] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-xl border px-2 py-2 text-xs font-bold transition-all duration-150 select-none sm:min-w-[4.5rem] sm:px-3 sm:py-2.5 sm:text-sm',
-                  isSwapped ? 'pyra-swap-pop' : '',
-                  isLockAnim ? 'pyra-lock-bounce' : '',
-                  solved ? 'pyra-win-tile' : '',
-                  isRoot
-                    ? 'cursor-default border-[#ffa500] bg-gradient-to-b from-[#f97316] to-[#d95807] text-white shadow-[0_3px_0_rgba(0,0,0,0.5)]'
-                    : isSelected
-                      ? 'scale-105 border-[#f97316] bg-[#46133a] text-white shadow-[0_0_0_3px_rgba(249,115,22,0.35),0_4px_12px_rgba(0,0,0,0.45)]'
-                      : linkOk
-                        ? 'border-[#22c55e]/80 bg-[#12351a] text-[#dcfce7] shadow-[0_3px_0_rgba(0,0,0,0.45)] hover:brightness-110'
-                        : isLocked
-                          ? 'border-[#ffa500]/75 bg-[#381430] text-[#ffe5b4] shadow-[0_3px_0_rgba(0,0,0,0.45)]'
-                          : 'border-[#3a3a3a] bg-[#320b29] text-[#f5eef3] shadow-[0_3px_0_rgba(0,0,0,0.45)] hover:border-[#cfc6cc]/50 hover:bg-[#3f1035] active:translate-y-[-46%]',
-                ].join(' ')}
-              >
-                {isLocked && !isRoot && (
-                  <LockIcon className="absolute top-1 right-1 h-2.5 w-2.5 text-[#ffa500]" />
-                )}
-                <span className={puzzle.category === 'pyrithmeticPlus' ? 'font-mono leading-tight' : 'leading-tight'}>
-                  {node?.text}
-                </span>
-              </button>
-            )
-          })}
+            {/* 15 Pyramid Tiles */}
+            {PYRAMID_COORDS.map((coord, idx) => {
+              const node = puzzle.nodes[arrangement[idx]!]
+              const isRoot = idx === 0
+              const isSelected = selected === idx
+              const isLocked = lockedNodes.has(idx)
+              const isSwapped = justSwapped !== null && justSwapped.has(idx)
+              const isDragging = dragState?.fromIdx === idx
+              const isDropTarget = dragState?.overIdx === idx
+              const op = idx < 7 ? puzzle.operators?.[idx] : undefined
+              const [lChild, rChild] = idx < 7 ? childIndices(idx) : [-1, -1]
+
+              return (
+                <button
+                  key={idx}
+                  ref={(el) => {
+                    tileRefs.current[idx] = el
+                  }}
+                  type="button"
+                  onPointerDown={(e) => handleTilePointerDown(e, idx)}
+                  onMouseEnter={() => setHovered(idx)}
+                  onMouseLeave={() => setHovered(null)}
+                  style={{
+                    left: `${coord.x}%`,
+                    top: `${coord.y}%`,
+                    translate: '-50% -50%',
+                    touchAction: 'none',
+                    transform: isDragging ? `translate(${dragState.dx}px, ${dragState.dy}px) scale(1.08)` : undefined,
+                    animationDelay: solved ? `${coord.row * 85}ms` : undefined,
+                  }}
+                  title={
+                    isRoot
+                      ? 'Root tile (fixed)'
+                      : (node?.clue ?? (op ? `Operator: ${op} (children ${lChild}, ${rChild})` : 'Drag or tap to swap'))
+                  }
+                  className={[
+                    'absolute flex min-h-9 min-w-[3.7rem] flex-col items-center justify-center rounded-xl border px-2 py-1.5 text-xs font-bold select-none',
+                    isDragging ? 'z-30 shadow-[0_10px_24px_rgba(0,0,0,0.65)]' : 'z-20 transition-colors duration-150',
+                    isSwapped ? 'pyra-swap-pop' : '',
+                    solved ? 'pyra-win-tile' : '',
+                    isRoot
+                      ? 'cursor-default border-[#ffa500] bg-gradient-to-b from-[#f97316] to-[#d95807] text-white shadow-[0_3px_0_rgba(0,0,0,0.5)]'
+                      : isDropTarget
+                        ? 'scale-105 border-[#ffa500] bg-[#5a184a] text-white shadow-[0_0_0_3px_rgba(255,165,0,0.45)]'
+                        : isSelected
+                          ? 'border-[#f97316] bg-[#46133a] text-white shadow-[0_0_0_3px_rgba(249,115,22,0.35),0_4px_12px_rgba(0,0,0,0.45)]'
+                          : isLocked
+                            ? 'cursor-default border-[#22c55e]/80 bg-[#12351a] text-[#dcfce7] shadow-[0_3px_0_rgba(0,0,0,0.45)]'
+                            : 'cursor-grab border-[#3a3a3a] bg-[#320b29] text-[#f5eef3] shadow-[0_3px_0_rgba(0,0,0,0.45)] hover:border-[#cfc6cc]/50 hover:bg-[#3f1035]',
+                  ].join(' ')}
+                >
+                  {isLocked && !isRoot && <LockIcon className="absolute top-1 right-1 h-2.5 w-2.5 text-[#22c55e]" />}
+                  <span className={puzzle.category === 'pyrithmeticPlus' ? 'font-mono leading-tight' : 'leading-tight'}>
+                    {node?.text}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Win Reveal */}
-      {solved && (
-        <div className="relative flex flex-col items-center gap-3 rounded-xl border border-[#22c55e]/40 bg-[#122b18]/60 p-4">
+      {/* End Reveal */}
+      {(solved || failed) && (
+        <div
+          className={[
+            'relative flex flex-col items-center gap-3 rounded-xl border p-4',
+            solved ? 'border-[#22c55e]/40 bg-[#122b18]/60' : 'border-[#ef4444]/40 bg-[#2b1218]/60',
+          ].join(' ')}
+        >
+          <div className="flex flex-wrap items-center justify-center gap-4 text-center">
+            <div>
+              <div className="text-[11px] tracking-wider text-[#cfc6cc] uppercase">Guesses</div>
+              <div className="font-mono text-lg font-bold text-[#f5eef3]">
+                {failed ? `X/${maxGuesses}` : `${guesses}/${maxGuesses}`}
+              </div>
+            </div>
+            <div>
+              <div className="text-[11px] tracking-wider text-[#cfc6cc] uppercase">Swaps</div>
+              <div className="font-mono text-lg font-bold text-[#f5eef3]">{swaps.length}</div>
+            </div>
+            <div>
+              <div className="text-[11px] tracking-wider text-[#cfc6cc] uppercase">Time</div>
+              <div className="font-mono text-lg font-bold text-[#f5eef3]">{formatTime(seconds)}</div>
+            </div>
+          </div>
+
           {puzzle.category === 'pyraphemes' && (
             <div className="grid w-full grid-cols-1 gap-1.5 text-xs sm:grid-cols-2">
               {Array.from({ length: 7 }, (_, pIdx) => {
@@ -461,10 +942,11 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
 
           <button
             type="button"
+            data-hotkey="s"
             onClick={() => void handleShare()}
             className="rounded-xl bg-[#f97316] px-5 py-2 text-sm font-bold text-white shadow-[0_3px_0_rgba(0,0,0,0.45)] transition hover:brightness-110 active:translate-y-0.5"
           >
-            {copied ? 'Copied!' : 'Share Result'}
+            {copied ? 'Copied!' : 'Share Result (S)'}
           </button>
         </div>
       )}

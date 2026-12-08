@@ -2,26 +2,31 @@
 
 /**
  * Interactive Wonderhops daily player: 4 directional modes (Sky, Abyss, Past, Future),
- * 7 open-ended prompts per run, 30-second hop timer, Wonderhop reveal animations, and score saving.
+ * 7 open-ended prompts per run, 40s Abyss / 30s other-mode hop timers, retry on rejected
+ * answers, Wonderhop reveal animations, local run persistence, and score saving.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { SavedNote } from '@/components/daily/ScoreSync'
+import { runKey } from '@/lib/daily/saved-run'
 import {
   WONDERHOPS_MAX_SCORE,
   WONDERHOPS_MODES,
   WONDERHOPS_ROUNDS,
-  WONDERHOPS_SECONDS_PER_HOP,
   replayWonderhops,
   scoreWonderhopsAnswer,
   wonderhopsModeMeta,
   wonderhopsPromptsForDay,
+  wonderhopsSecondsForMode,
   type WonderhopsHopResult,
   type WonderhopsMode,
 } from '@/lib/wonderhops'
 import type { WonderhopsPuzzle } from '@/lib/daily/wonderhops'
+import '@/app/games/wonderhops/wonderhops.css'
 
 type Props = {
   puzzle: WonderhopsPuzzle
+  dailyDay?: string
   onFinish: (result: {
     score: number
     stats: { solved: number; seconds: number }
@@ -36,6 +41,12 @@ type HopTier = {
   label: string
 }
 
+type SavedWonderhopsRun = {
+  mode?: WonderhopsMode
+  answers?: string[]
+  seconds?: number
+}
+
 /** Maps a hop result to Wonderhop's 6 visual rating tiers. */
 function hopTier(result: WonderhopsHopResult): HopTier {
   if (!result.answer.trim() && result.score === 0) return { cls: 'note-temps', label: 'TIME' }
@@ -47,50 +58,137 @@ function hopTier(result: WonderhopsHopResult): HopTier {
   return { cls: 'note-rate', label: 'MISS' }
 }
 
-export default function WonderhopsPlay({ puzzle, onFinish, onReplay, savedScore }: Props) {
-  const [mode, setMode] = useState<WonderhopsMode>('past')
-  const [started, setStarted] = useState(false)
-  const [hopIndex, setHopIndex] = useState(0)
+/** Restores a completed Wonderhops run from localStorage if present. */
+function restoreWonderhopsRun(puzzle: WonderhopsPuzzle, storageKey: string) {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = localStorage.getItem(storageKey)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as SavedWonderhopsRun | null
+    if (!parsed || !parsed.mode || !WONDERHOPS_MODES.includes(parsed.mode) || !Array.isArray(parsed.answers)) {
+      return null
+    }
+    if (parsed.answers.length !== WONDERHOPS_ROUNDS) return null
+    const prompts = puzzle.prompts?.[parsed.mode] ?? wonderhopsPromptsForDay(puzzle.date, parsed.mode)
+    const replayed = replayWonderhops(puzzle.date, parsed.mode, parsed.answers, prompts)
+    return {
+      mode: parsed.mode,
+      answers: parsed.answers,
+      results: replayed.hops,
+      seconds: typeof parsed.seconds === 'number' ? parsed.seconds : 0,
+    }
+  } catch {
+    return null
+  }
+}
+
+export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, savedScore }: Props) {
+  const playDay = dailyDay ?? puzzle.date
+  const storageKey = runKey('wonderhops', playDay, playDay)
+  const restored = useMemo(() => restoreWonderhopsRun(puzzle, storageKey), [puzzle, storageKey])
+
+  const [mode, setMode] = useState<WonderhopsMode>(() => restored?.mode ?? 'past')
+  const [started, setStarted] = useState<boolean>(() => Boolean(restored))
+  const [hopIndex, setHopIndex] = useState<number>(() => (restored ? WONDERHOPS_ROUNDS - 1 : 0))
   const [input, setInput] = useState('')
-  const [answers, setAnswers] = useState<string[]>([])
-  const [results, setResults] = useState<WonderhopsHopResult[]>([])
-  const [secondsLeft, setSecondsLeft] = useState(WONDERHOPS_SECONDS_PER_HOP)
-  const [totalSeconds, setTotalSeconds] = useState(0)
-  const [finished, setFinished] = useState(false)
+  const [answers, setAnswers] = useState<string[]>(() => restored?.answers ?? [])
+  const [results, setResults] = useState<WonderhopsHopResult[]>(() => restored?.results ?? [])
+  const [secondsLeft, setSecondsLeft] = useState<number>(() => wonderhopsSecondsForMode(restored?.mode ?? 'past'))
+  const [totalSeconds, setTotalSeconds] = useState<number>(() => restored?.seconds ?? 0)
+  const [finished, setFinished] = useState<boolean>(() => Boolean(restored))
+  const [rejectionMsg, setRejectionMsg] = useState<string>('')
   const [copied, setCopied] = useState(false)
   const [expandedRow, setExpandedRow] = useState<number | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const timeoutHandledForHop = useRef<number>(-1)
 
-  const prompts = useMemo(() => wonderhopsPromptsForDay(puzzle.date, mode), [puzzle.date, mode])
+  const modeDuration = wonderhopsSecondsForMode(mode)
+  const prompts = useMemo(
+    () => puzzle.prompts?.[mode] ?? wonderhopsPromptsForDay(puzzle.date, mode),
+    [mode, puzzle.date, puzzle.prompts],
+  )
   const currentPrompt = prompts[hopIndex]
   const meta = wonderhopsModeMeta(mode)
   const totalScore = results.reduce((sum, r) => sum + r.score, 0)
 
   const shareText = useCallback(() => {
-    const blocks = results.map((r) => (r.score >= 80 ? '🟩' : r.score >= 45 ? '🟨' : '⬛')).join('')
-    return `Wonderhops #${puzzle.editionId} ${meta.symbol} ${meta.label}\n${blocks} ${totalScore}/${WONDERHOPS_MAX_SCORE}`
-  }, [meta.label, meta.symbol, puzzle.editionId, results, totalScore])
+    const blocks = results
+      .map((r) =>
+        r.score >= 95
+          ? '🟨'
+          : r.score >= 80
+            ? '🟪'
+            : r.score >= 60
+              ? '🟦'
+              : r.score >= 35
+                ? '🟩'
+                : r.score > 0
+                  ? '🟥'
+                  : '⬛',
+      )
+      .join('')
+    return `Wonderhops #${puzzle.editionId} ${meta.symbol} ${meta.label}\n${blocks} ${totalScore}/${WONDERHOPS_MAX_SCORE}\nhttps://sfjc.dev/games/wonderhops?d=${playDay}`
+  }, [meta.label, meta.symbol, playDay, puzzle.editionId, results, totalScore])
 
-  const copyResult = useCallback(() => {
-    navigator.clipboard?.writeText(shareText())
-    setCopied(true)
+  const copyResult = useCallback(async () => {
+    try {
+      await navigator.clipboard?.writeText(shareText())
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // Clipboard unavailable
+    }
   }, [shareText])
 
+  const advanceWithResult = useCallback(
+    (cleanAnswer: string, hopResult: WonderhopsHopResult) => {
+      const nextAnswers = [...answers, cleanAnswer]
+      const nextResults = [...results, hopResult]
+      setAnswers(nextAnswers)
+      setResults(nextResults)
+      setInput('')
+      setRejectionMsg('')
+
+      if (hopIndex + 1 >= WONDERHOPS_ROUNDS) {
+        setFinished(true)
+        const finalReplay = replayWonderhops(puzzle.date, mode, nextAnswers, prompts)
+        const solved = finalReplay.hops.filter((h) => h.score > 0).length
+        try {
+          localStorage.setItem(storageKey, JSON.stringify({ mode, answers: nextAnswers, seconds: totalSeconds }))
+        } catch {
+          // Storage unavailable
+        }
+        onFinish({
+          score: finalReplay.score,
+          stats: { solved, seconds: totalSeconds },
+          moves: { mode, answers: nextAnswers },
+        })
+      } else {
+        setHopIndex((i) => i + 1)
+        setSecondsLeft(wonderhopsSecondsForMode(mode))
+      }
+    },
+    [answers, hopIndex, mode, onFinish, prompts, puzzle.date, results, storageKey, totalSeconds],
+  )
+
+  // Tick 1-second countdown without triggering state transitions inside state updater
   useEffect(() => {
     if (!started || finished) return
     const timer = window.setInterval(() => {
       setTotalSeconds((s) => s + 1)
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          submitHop('')
-          return WONDERHOPS_SECONDS_PER_HOP
-        }
-        return prev - 1
-      })
+      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0))
     }, 1000)
     return () => window.clearInterval(timer)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [started, finished, hopIndex, mode])
+
+  // Handle hop timeout exactly once when secondsLeft reaches 0
+  useEffect(() => {
+    if (!started || finished || secondsLeft > 0 || !currentPrompt) return
+    if (timeoutHandledForHop.current === hopIndex) return
+    timeoutHandledForHop.current = hopIndex
+    const timeoutResult = scoreWonderhopsAnswer(currentPrompt, mode, '')
+    advanceWithResult('', timeoutResult)
+  }, [advanceWithResult, currentPrompt, finished, hopIndex, mode, secondsLeft, started])
 
   useEffect(() => {
     if (started && !finished) inputRef.current?.focus()
@@ -105,7 +203,7 @@ export default function WonderhopsPlay({ puzzle, onFinish, onReplay, savedScore 
       }
       if (e.key === 's' || e.key === 'S') {
         e.preventDefault()
-        copyResult()
+        void copyResult()
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -113,42 +211,37 @@ export default function WonderhopsPlay({ puzzle, onFinish, onReplay, savedScore 
   }, [copyResult, finished])
 
   function startRun(nextMode: WonderhopsMode) {
+    timeoutHandledForHop.current = -1
     setMode(nextMode)
     setStarted(true)
     setHopIndex(0)
     setInput('')
     setAnswers([])
     setResults([])
-    setSecondsLeft(WONDERHOPS_SECONDS_PER_HOP)
+    setSecondsLeft(wonderhopsSecondsForMode(nextMode))
     setTotalSeconds(0)
     setFinished(false)
+    setRejectionMsg('')
     setCopied(false)
     setExpandedRow(null)
   }
 
-  function submitHop(forcedAnswer?: string) {
+  function submitHop() {
     if (!currentPrompt || finished) return
-    const raw = forcedAnswer !== undefined ? forcedAnswer : input
-    const hopResult = scoreWonderhopsAnswer(currentPrompt, mode, raw)
-    const nextAnswers = [...answers, raw.trim()]
-    const nextResults = [...results, hopResult]
-    setAnswers(nextAnswers)
-    setResults(nextResults)
-    setInput('')
-
-    if (hopIndex + 1 >= WONDERHOPS_ROUNDS) {
-      setFinished(true)
-      const finalReplay = replayWonderhops(puzzle.date, mode, nextAnswers)
-      const solved = finalReplay.hops.filter((h) => h.score > 0).length
-      onFinish({
-        score: finalReplay.score,
-        stats: { solved, seconds: totalSeconds },
-        moves: { mode, answers: nextAnswers },
-      })
-    } else {
-      setHopIndex((i) => i + 1)
-      setSecondsLeft(WONDERHOPS_SECONDS_PER_HOP)
+    const trimmed = input.trim()
+    if (!trimmed) {
+      setRejectionMsg('Type an answer before submitting.')
+      inputRef.current?.focus()
+      return
     }
+    const hopResult = scoreWonderhopsAnswer(currentPrompt, mode, trimmed)
+    if (!hopResult.accepted) {
+      setRejectionMsg(`"${trimmed}" was not accepted (${hopResult.detail.toLowerCase()}) — try another answer.`)
+      setInput('')
+      inputRef.current?.focus()
+      return
+    }
+    advanceWithResult(trimmed, hopResult)
   }
 
   if (!started) {
@@ -167,18 +260,13 @@ export default function WonderhopsPlay({ puzzle, onFinish, onReplay, savedScore 
         </div>
         <h2 className="wh-question-title mb-2">Choose your direction</h2>
         <p className="mb-6 text-sm leading-relaxed" style={{ color: 'var(--encre-douce)' }}>
-          7 open-ended prompts, 30 seconds each. Score depends on how your answer fits the mode.
+          7 open-ended prompts — 30 seconds each (40s in Abyss). Score depends on how your answer fits the mode.
         </p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {WONDERHOPS_MODES.map((m) => {
             const info = wonderhopsModeMeta(m)
             return (
-              <button
-                key={m}
-                type="button"
-                onClick={() => startRun(m)}
-                className={`wh-mode-btn mode-${m}`}
-              >
+              <button key={m} type="button" onClick={() => startRun(m)} className={`wh-mode-btn mode-${m}`}>
                 <span className="wh-mode-title">
                   {info.symbol} {info.label}
                 </span>
@@ -199,7 +287,10 @@ export default function WonderhopsPlay({ puzzle, onFinish, onReplay, savedScore 
             {meta.symbol} {meta.label} · Edition #{puzzle.editionId}
           </span>
           <span className="wh-pixel text-3xl font-bold" style={{ color: 'var(--parfait)' }}>
-            {totalScore} <small className="text-sm font-normal" style={{ color: 'var(--encre-douce)' }}>/ {WONDERHOPS_MAX_SCORE}</small>
+            {totalScore}{' '}
+            <small className="text-sm font-normal" style={{ color: 'var(--encre-douce)' }}>
+              / {WONDERHOPS_MAX_SCORE}
+            </small>
           </span>
         </div>
 
@@ -248,8 +339,12 @@ export default function WonderhopsPlay({ puzzle, onFinish, onReplay, savedScore 
           })}
         </ul>
 
+        <p className="mb-4 text-xs" style={{ color: 'var(--encre-douce)' }}>
+          <SavedNote />
+        </p>
+
         <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={copyResult} className="wh-btn wh-btn-or">
+          <button type="button" data-hotkey="s" onClick={() => void copyResult()} className="wh-btn wh-btn-or">
             {copied ? 'Copied!' : 'Share result (S)'}
           </button>
           <button
@@ -269,9 +364,8 @@ export default function WonderhopsPlay({ puzzle, onFinish, onReplay, savedScore 
 
   const lastResult = results.length > 0 ? results[results.length - 1] : null
   const lastTier = lastResult ? hopTier(lastResult) : null
-  const chronoRatio = Math.max(0, Math.min(1, secondsLeft / WONDERHOPS_SECONDS_PER_HOP))
-  const chronoCls =
-    secondsLeft <= 3 ? 'wh-chrono urgent critique' : secondsLeft <= 7 ? 'wh-chrono urgent' : 'wh-chrono'
+  const chronoRatio = Math.max(0, Math.min(1, secondsLeft / modeDuration))
+  const chronoCls = secondsLeft <= 3 ? 'wh-chrono urgent critique' : secondsLeft <= 7 ? 'wh-chrono urgent' : 'wh-chrono'
 
   return (
     <div className="mx-auto max-w-xl space-y-3">
@@ -328,20 +422,24 @@ export default function WonderhopsPlay({ puzzle, onFinish, onReplay, savedScore 
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type your answer..."
             maxLength={80}
-            className="wh-champ flex-1"
+            className="wh-champ min-w-0 flex-1"
           />
           <button type="submit" className="wh-btn wh-btn-plein">
             Hop
           </button>
         </form>
+
+        {rejectionMsg && (
+          <p role="status" className="mt-2.5 text-xs font-medium" style={{ color: 'var(--rate)' }}>
+            {rejectionMsg}
+          </p>
+        )}
       </div>
 
       {lastResult && lastTier && (
         <div key={`reveal-${results.length}`} className={`wh-verdict-trainee ${lastTier.cls}`}>
           <div className="min-w-0">
-            <div className="wh-pixel text-lg font-semibold uppercase tracking-wider leading-none">
-              {lastTier.label}
-            </div>
+            <div className="wh-pixel text-lg leading-none font-semibold tracking-wider uppercase">{lastTier.label}</div>
             <div className="truncate text-xs opacity-90">
               {lastResult.answer || '—'} · {lastResult.detail}
             </div>

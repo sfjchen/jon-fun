@@ -15,6 +15,7 @@ import { siteDay } from '@/lib/daily'
 import { artifactRunDone, artifactScore, restoreArtifactRun, type Artifact } from '@/lib/artifact-scoring'
 import { FIVEFOLD_TRIES } from '@/lib/daily/fivefold'
 import { famousRounds } from '@/lib/famous'
+import { WONDERHOPS_ROUNDS } from '@/lib/wonderhops'
 import {
   getPlayer,
   isPracticeResult,
@@ -116,7 +117,16 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
   },
   wonderhops: (day) => {
     const key = runKey('wonderhops', day, day)
-    return { key, done: (v: unknown) => Boolean(v), fill: ({ moves }) => ({ [key]: moves }) }
+    return {
+      key,
+      done: (v: { answers?: unknown[] } | null) => Array.isArray(v?.answers) && v.answers.length === WONDERHOPS_ROUNDS,
+      fill: ({ moves, stats }) => ({
+        [key]: {
+          ...(moves && typeof moves === 'object' ? moves : {}),
+          ...(typeof stats.seconds === 'number' ? { seconds: stats.seconds } : {}),
+        },
+      }),
+    }
   },
   poople: (day) => {
     const key = runKey('poople', day, day)
@@ -139,7 +149,14 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
     return {
       key,
       done: (v: unknown) => Boolean(v && typeof v === 'object' && (v as { over?: boolean }).over),
-      fill: ({ moves }) => ({ [key]: { moves, over: true } }),
+      fill: ({ moves, stats }) => ({
+        [key]: {
+          moves,
+          over: true,
+          ...(typeof stats.mistakes === 'number' ? { guesses: stats.mistakes } : {}),
+          ...(typeof stats.seconds === 'number' ? { seconds: stats.seconds } : {}),
+        },
+      }),
     }
   },
   headcount: (day) => {

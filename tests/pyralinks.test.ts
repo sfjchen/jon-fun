@@ -1,13 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  PYRALINKS_DEFAULT_MAX_GUESSES,
+  computeGroupSwap,
   evalMathOp,
+  evaluatePyralinksGuess,
   isInternalLinkValid,
   isPyralinksSolved,
+  lockedNodesFromEdges,
   replayPyralinks,
   seededShuffleIndices,
   type PyralinksPuzzle,
 } from '../src/lib/pyralinks'
+import { pyralinksForDay } from '../src/lib/daily/pyralinks'
 
 const WORD_PUZZLE: PyralinksPuzzle = {
   day: '2026-02-16',
@@ -93,4 +98,64 @@ test('replayPyralinks solves from shuffled state using swaps', () => {
   const result = replayPyralinks(WORD_PUZZLE, swaps)
   assert.equal(result.solved, true)
   assert.equal(result.moves, swaps.length)
+})
+
+test('evaluatePyralinksGuess locks verified green links and marks others broken', () => {
+  const arr = [0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10, 11, 12, 13, 14]
+  const res = evaluatePyralinksGuess(WORD_PUZZLE, arr)
+  assert.equal(res.solved, false)
+  assert.ok(res.greenEdges.has(1))
+  assert.ok(res.greenEdges.has(2))
+  assert.ok(res.greenEdges.has(3))
+  assert.ok(res.greenEdges.has(4))
+  assert.ok(res.brokenEdges.has(5))
+  assert.ok(res.brokenEdges.has(6))
+  const locked = lockedNodesFromEdges(res.greenEdges)
+  assert.ok(locked.has(1))
+  assert.ok(!locked.has(5))
+})
+
+test('computeGroupSwap moves orange-marked groups together and decomposes into swaps', () => {
+  const start = Array.from({ length: 15 }, (_, i) => i)
+  const marked = new Set([3, 4])
+  const locked = new Set([0])
+  const move = computeGroupSwap(start, 1, 2, marked, locked)
+  assert.equal(move.ok, true)
+  if (!move.ok) return
+  assert.equal(move.arrangement[2], 1)
+  assert.equal(move.arrangement[5], 3)
+  assert.equal(move.arrangement[6], 4)
+  assert.equal(move.arrangement[1], 2)
+  assert.equal(move.arrangement[3], 5)
+  assert.equal(move.arrangement[4], 6)
+  assert.ok(move.markedEdges.has(5))
+  assert.ok(move.markedEdges.has(6))
+  assert.equal(move.swaps.length, 3)
+
+  // Cannot drop a 2-row group onto the bottom row
+  const bad = computeGroupSwap(start, 1, 7, marked, locked)
+  assert.equal(bad.ok, false)
+})
+
+test('PYRALINKS_DEFAULT_MAX_GUESSES is bounded and evaluatePyralinksGuess supports math pyramids', () => {
+  assert.equal(PYRALINKS_DEFAULT_MAX_GUESSES, 4)
+  const arr = [0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 10, 11, 12, 13, 14]
+  const res = evaluatePyralinksGuess(MATH_PUZZLE, arr)
+  assert.equal(res.solved, false)
+  assert.ok(res.greenEdges.has(1))
+  assert.ok(res.greenEdges.has(2))
+  assert.ok(res.brokenEdges.has(7))
+  assert.ok(res.brokenEdges.has(8))
+
+  const solvedRes = evaluatePyralinksGuess(
+    MATH_PUZZLE,
+    Array.from({ length: 15 }, (_, i) => i),
+  )
+  assert.equal(solvedRes.solved, true)
+  assert.equal(solvedRes.greenEdges.size, 14)
+  assert.equal(solvedRes.brokenEdges.size, 0)
+})
+
+test('pyralinksForDay keeps missing dates unavailable', async () => {
+  await assert.rejects(() => pyralinksForDay('1999-01-01'), /not released|could not load/i)
 })

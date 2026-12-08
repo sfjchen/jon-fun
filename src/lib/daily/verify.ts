@@ -37,7 +37,7 @@ import { replayDailyRoll } from '../daily-roll'
 import { PLAIN_MAX_POINTS, PLAIN_ROUNDS, replayPlain } from '../plain'
 import { NOILLIRK_MAX_POINTS, NOILLIRK_ROUNDS, replayNoillirk } from '../noillirk'
 import { PERCEPTLE_EVENTS, replayPerceptle } from '../perceptle'
-import { replayWonderhops, WONDERHOPS_MODES, WONDERHOPS_ROUNDS } from '../wonderhops'
+import { WONDERHOPS_MAX_SCORE, replayWonderhops, WONDERHOPS_MODES, WONDERHOPS_ROUNDS } from '../wonderhops'
 import { replayPoople } from '../poople'
 import { STATLAS_MAX_SCORE, STATLAS_ROUNDS, replayStatlas } from '../statlas'
 import { WORLD_WARP_CHOICES, WORLD_WARP_ROUNDS, replayWorldWarp } from '../world-warp'
@@ -76,8 +76,13 @@ import { validRoomId } from '@/lib/puzzle-rooms/types'
 
 /** A recomputed result: the score to store and the stats it replaces, or the reason the moves are not a valid game. */
 type Replayed = { score: number; stats: Stats } | string
-/** The sent stats a check may read: the hard-mode claim and the solve time, neither of which the moves can show. */
-type Sent = { hard?: boolean | undefined; seconds?: number | undefined; solved?: boolean | undefined }
+/** The sent stats a check may read: the hard-mode claim, solve time, and guess/mistake count, which moves alone omit. */
+type Sent = {
+  hard?: boolean | undefined
+  seconds?: number | undefined
+  solved?: boolean | undefined
+  mistakes?: number | undefined
+}
 type Verifier = { moves: z.ZodType; check: (day: string, moves: never, sent: Sent) => Promise<Replayed> }
 
 /**
@@ -476,10 +481,20 @@ export const VERIFIERS: Record<GameId, Verifier> = {
       answers: z.array(z.string().max(120)).length(WONDERHOPS_ROUNDS),
     }),
     async (day, moves, sent) => {
-      await wonderhopsForDay(day)
-      const { score, hops } = replayWonderhops(day, moves.mode, moves.answers)
-      const solved = hops.some((h) => h.score > 0)
-      return { score, stats: { solved, ...(sent.seconds != null ? { seconds: sent.seconds } : {}) } }
+      const sheet = await wonderhopsForDay(day)
+      const { score, hops } = replayWonderhops(day, moves.mode, moves.answers, sheet.prompts[moves.mode])
+      const solvedCount = hops.filter((h) => h.score > 0).length
+      return {
+        score,
+        stats: {
+          n: solvedCount,
+          max: WONDERHOPS_MAX_SCORE,
+          solved: solvedCount > 0,
+          ...(sent.seconds != null ? { seconds: sent.seconds } : {}),
+          sourceDate: sheet.date,
+          puzzleId: String(sheet.editionId),
+        },
+      }
     },
   ),
   // Perceptle scores the 5 raw errors the player measured, since the taps and drags themselves are not replayable.
@@ -516,7 +531,15 @@ export const VERIFIERS: Record<GameId, Verifier> = {
   }),
   // World Warp replays the 5 statistic picks against the day's archived edition and scores 0..5.
   'world-warp': verifier(
-    z.array(z.number().int().min(0).max(WORLD_WARP_CHOICES - 1)).length(WORLD_WARP_ROUNDS),
+    z
+      .array(
+        z
+          .number()
+          .int()
+          .min(0)
+          .max(WORLD_WARP_CHOICES - 1),
+      )
+      .length(WORLD_WARP_ROUNDS),
     async (day, picks) => {
       const puzzle = await worldWarpForDay(day)
       if (!puzzle) return 'No World Warp puzzle for that day'
@@ -563,7 +586,7 @@ export const VERIFIERS: Record<GameId, Verifier> = {
       .array(z.tuple([z.number().int().min(1).max(14), z.number().int().min(1).max(14)]))
       .min(0)
       .max(5000),
-    async (day, swaps) => {
+    async (day, swaps, sent) => {
       const sheet = await pyralinksForDay(day)
       const result = replayPyralinks(sheet, swaps)
       if (!result.solved) return 'Pyramid is not solved'
@@ -572,6 +595,8 @@ export const VERIFIERS: Record<GameId, Verifier> = {
         stats: {
           n: result.moves,
           solved: true,
+          ...(sent.seconds != null ? { seconds: sent.seconds } : {}),
+          ...(sent.mistakes != null ? { mistakes: sent.mistakes } : {}),
           category: sheet.category,
           sourceDate: sheet.day,
           puzzleId: String(sheet.editionId),

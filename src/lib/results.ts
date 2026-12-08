@@ -46,7 +46,7 @@ export const GAMES: Record<
     url: '/games/wonderhops',
     max: 700,
     unit: 'pts',
-    rules: 'Pick a direction (Sky, Abyss, Past, Future) and answer 7 open-ended prompts in 30 seconds each.',
+    rules: 'Pick a direction (Sky, Abyss, Past, Future) and answer 7 open-ended prompts (40s in Abyss, 30s otherwise).',
   },
   kabloom: {
     title: 'Kabloom',

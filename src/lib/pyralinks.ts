@@ -6,6 +6,8 @@
 export type PyralinksCategory = 'pyraphemes' | 'pyrithmeticPlus'
 export type PyralinksOp = '+' | '-' | '×' | '÷' | '*'
 
+export const PYRALINKS_DEFAULT_MAX_GUESSES = 4
+
 export type PyralinksNode = {
   text: string
   clue?: string | undefined
@@ -16,14 +18,16 @@ export type PyralinksPuzzle = {
   category: PyralinksCategory
   nodes: PyralinksNode[]
   operators?: PyralinksOp[] | undefined
+  maxGuesses?: number | undefined
 }
 
-export const PYRALINKS_ROWS: readonly (readonly number[])[] = [
-  [0],
-  [1, 2],
-  [3, 4, 5, 6],
-  [7, 8, 9, 10, 11, 12, 13, 14],
-]
+export const PYRALINKS_ROWS: readonly (readonly number[])[] = [[0], [1, 2], [3, 4, 5, 6], [7, 8, 9, 10, 11, 12, 13, 14]]
+
+/** All 14 [parent, child] edge pairs in the 15-node pyramid, keyed by childIdx (1..14). */
+export const PYRALINKS_EDGES: readonly (readonly [number, number])[] = Array.from({ length: 14 }, (_, i) => {
+  const child = i + 1
+  return [Math.floor((child - 1) / 2), child] as const
+})
 
 /** Returns the parent node index in the 15-node binary pyramid for idx >= 1. */
 export function parentIndex(idx: number): number {
@@ -105,9 +109,7 @@ export function isInternalLinkValid(
   const [leftIdx, rightIdx] = childIndices(parentIdx)
   if (puzzle.category === 'pyraphemes') {
     return (
-      arrangement[parentIdx] === parentIdx &&
-      arrangement[leftIdx] === leftIdx &&
-      arrangement[rightIdx] === rightIdx
+      arrangement[parentIdx] === parentIdx && arrangement[leftIdx] === leftIdx && arrangement[rightIdx] === rightIdx
     )
   }
   const op = puzzle.operators?.[parentIdx]
@@ -142,15 +144,7 @@ export function replayPyralinks(
   const arrangement = seededShuffleIndices(puzzle.day)
   let moves = 0
   for (const [a, b] of swaps) {
-    if (
-      !Number.isInteger(a) ||
-      !Number.isInteger(b) ||
-      a < 1 ||
-      a > 14 ||
-      b < 1 ||
-      b > 14 ||
-      a === b
-    ) {
+    if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || a > 14 || b < 1 || b > 14 || a === b) {
       throw new Error(`Invalid Pyralinks swap [${a}, ${b}]`)
     }
     ;[arrangement[a], arrangement[b]] = [arrangement[b]!, arrangement[a]!]
@@ -160,5 +154,167 @@ export function replayPyralinks(
     arrangement,
     solved: isPyralinksSolved(puzzle, arrangement),
     moves,
+  }
+}
+
+/** Checks whether a node at `slot` matches the canonical puzzle node for that slot. */
+function slotMatchesCanonical(puzzle: PyralinksPuzzle, arrangement: readonly number[], slot: number): boolean {
+  const placed = arrangement[slot]
+  if (placed === slot) return true
+  if (puzzle.category === 'pyrithmeticPlus') {
+    return puzzle.nodes[placed!]?.text === puzzle.nodes[slot]?.text
+  }
+  return false
+}
+
+/** Evaluates all 14 parent-child edges (keyed by childIdx 1..14) for an explicit guess. */
+export function evaluatePyralinksGuess(
+  puzzle: PyralinksPuzzle,
+  arrangement: readonly number[],
+): { greenEdges: Set<number>; brokenEdges: Set<number>; solved: boolean } {
+  const greenEdges = new Set<number>()
+  const brokenEdges = new Set<number>()
+  const fullSolved = isPyralinksSolved(puzzle, arrangement)
+  if (fullSolved) {
+    for (let c = 1; c < 15; c += 1) greenEdges.add(c)
+    return { greenEdges, brokenEdges, solved: true }
+  }
+  for (let c = 1; c < 15; c += 1) {
+    const p = parentIndex(c)
+    const isCorrect = slotMatchesCanonical(puzzle, arrangement, p) && slotMatchesCanonical(puzzle, arrangement, c)
+    if (isCorrect) greenEdges.add(c)
+    else brokenEdges.add(c)
+  }
+  return { greenEdges, brokenEdges, solved: false }
+}
+
+/** Returns the set of tile indices locked in place (root 0 plus any endpoint of a green edge). */
+export function lockedNodesFromEdges(greenEdges: ReadonlySet<number>): Set<number> {
+  const locked = new Set<number>([0])
+  for (const c of greenEdges) {
+    locked.add(parentIndex(c))
+    locked.add(c)
+  }
+  return locked
+}
+
+export type GroupSwapResult =
+  | {
+      ok: true
+      arrangement: number[]
+      swaps: [number, number][]
+      markedEdges: Set<number>
+      movedSlots: number[]
+    }
+  | { ok: false; reason: string }
+
+/**
+ * Moves a tile (and any orange-marked connected group it belongs to) from fromIdx to toIdx,
+ * decomposing the resulting permutation into elementary [a, b] swaps for replay.
+ */
+export function computeGroupSwap(
+  arrangement: readonly number[],
+  fromIdx: number,
+  toIdx: number,
+  markedEdges: ReadonlySet<number>,
+  lockedNodes: ReadonlySet<number>,
+): GroupSwapResult {
+  if (fromIdx === toIdx || fromIdx < 1 || fromIdx > 14 || toIdx < 1 || toIdx > 14) {
+    return { ok: false, reason: 'Select another unlocked tile to swap.' }
+  }
+  if (lockedNodes.has(fromIdx) || lockedNodes.has(toIdx)) {
+    return { ok: false, reason: 'Verified green links stay locked in place.' }
+  }
+
+  const slotMap = new Map<number, number>([[fromIdx, toIdx]])
+  const queue = [fromIdx]
+  while (queue.length > 0) {
+    const cur = queue.shift()!
+    const mapped = slotMap.get(cur)!
+    if (cur < 7) {
+      const [lc, rc] = childIndices(cur)
+      if (markedEdges.has(lc) && !slotMap.has(lc)) {
+        const nextL = 2 * mapped + 1
+        if (nextL < 1 || nextL > 14) return { ok: false, reason: 'Linked group does not fit there.' }
+        slotMap.set(lc, nextL)
+        queue.push(lc)
+      }
+      if (markedEdges.has(rc) && !slotMap.has(rc)) {
+        const nextR = 2 * mapped + 2
+        if (nextR < 1 || nextR > 14) return { ok: false, reason: 'Linked group does not fit there.' }
+        slotMap.set(rc, nextR)
+        queue.push(rc)
+      }
+    }
+    if (cur > 0 && markedEdges.has(cur)) {
+      const par = parentIndex(cur)
+      if (!slotMap.has(par)) {
+        const nextP = parentIndex(mapped)
+        if (nextP < 1 || cur % 2 !== mapped % 2) {
+          return { ok: false, reason: 'Linked group does not fit there.' }
+        }
+        slotMap.set(par, nextP)
+        queue.push(par)
+      }
+    }
+  }
+
+  const seenTargets = new Set<number>()
+  for (const [src, dst] of slotMap) {
+    if (lockedNodes.has(src) || lockedNodes.has(dst)) {
+      return { ok: false, reason: 'Linked group would hit a locked tile.' }
+    }
+    if (seenTargets.has(dst)) {
+      return { ok: false, reason: 'Linked group does not fit there.' }
+    }
+    seenTargets.add(dst)
+  }
+
+  const sources = [...slotMap.keys()]
+  const targets = [...slotMap.values()]
+  const vacated = sources.filter((s) => !seenTargets.has(s))
+  const displaced = targets.filter((t) => !slotMap.has(t))
+  const finalTarget = new Map<number, number>(slotMap)
+  for (let i = 0; i < displaced.length; i += 1) {
+    finalTarget.set(displaced[i]!, vacated[i]!)
+  }
+
+  const affected = [...finalTarget.keys()]
+  const curSlotOfOrigin = new Map<number, number>(affected.map((s) => [s, s]))
+  const originAtSlot = new Map<number, number>(affected.map((s) => [s, s]))
+  const nextArr = [...arrangement]
+  const swaps: [number, number][] = []
+
+  for (const orig of affected) {
+    const want = finalTarget.get(orig)!
+    const cur = curSlotOfOrigin.get(orig)!
+    if (cur === want) continue
+    const other = originAtSlot.get(want)!
+    ;[nextArr[cur], nextArr[want]] = [nextArr[want]!, nextArr[cur]!]
+    swaps.push([cur, want])
+    originAtSlot.set(want, orig)
+    originAtSlot.set(cur, other)
+    curSlotOfOrigin.set(orig, want)
+    curSlotOfOrigin.set(other, cur)
+  }
+
+  const nextMarked = new Set<number>()
+  for (const edgeChild of markedEdges) {
+    const edgeParent = parentIndex(edgeChild)
+    const pMoved = slotMap.get(edgeParent)
+    const cMoved = slotMap.get(edgeChild)
+    if (pMoved !== undefined && cMoved !== undefined) {
+      nextMarked.add(cMoved)
+    } else if (!finalTarget.has(edgeParent) && !finalTarget.has(edgeChild)) {
+      nextMarked.add(edgeChild)
+    }
+  }
+
+  return {
+    ok: true,
+    arrangement: nextArr,
+    swaps,
+    markedEdges: nextMarked,
+    movedSlots: affected,
   }
 }
