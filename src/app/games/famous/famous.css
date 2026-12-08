@@ -47,28 +47,6 @@
   gap: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  .famous-board {
-    --paper: #131416;
-    --paper-card: #1e1f22;
-    --grid-minor: rgba(232, 234, 237, 0.035);
-    --ink: #e8eaed;
-    --ink-soft: #a3a8ae;
-    --pen-a: #8ab4f8;
-    --pen-a-hover: #a6c6fa;
-    --pen-b: #f28b82;
-    --pen-b-soft: rgba(242, 139, 130, 0.16);
-    --green: #81c995;
-    --green-soft: rgba(129, 201, 149, 0.14);
-    --line: #3c4043;
-    --counter: #0c0d0e;
-    --hero-card-bg: linear-gradient(135deg, rgba(26, 115, 232, 0.16) 0%, rgba(26, 115, 232, 0.08) 100%);
-    --hero-card-border: rgba(138, 180, 248, 0.3);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
-    --shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.6), 0 6px 12px rgba(0, 0, 0, 0.4);
-  }
-}
-
 .famous-hero-title {
   font-size: clamp(2.35rem, 9.5vw, 3.25rem);
   font-weight: 800;

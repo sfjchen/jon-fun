@@ -237,7 +237,7 @@ function SnowballHill({
       {toastText && (
         <div
           key={toastText.id}
-          className="dr-toast pointer-events-none absolute top-2 left-1/2 rounded-full bg-[#0F2236]/90 px-3 py-1 text-xs font-extrabold text-white shadow-md dark:bg-white/90 dark:text-[#0F2236]"
+          className="dr-toast pointer-events-none absolute top-2 left-1/2 rounded-full bg-[#0F2236]/90 px-3 py-1 text-xs font-extrabold text-white shadow-md"
         >
           {toastText.text}
         </div>
@@ -750,7 +750,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
           </p>
           {rarestPick && (
             <div className="mx-auto max-w-xs rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs">
-              <p className="font-bold text-amber-700 dark:text-amber-300">❄️ Rarest Flake · {rarestPick.name}</p>
+              <p className="font-bold text-amber-700">❄️ Rarest Flake · {rarestPick.name}</p>
               <p className="text-[var(--ink-muted)]">{rarestPick.note}</p>
             </div>
           )}
@@ -844,7 +844,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
                 type="button"
                 onClick={() => setHelpOpen(false)}
                 aria-label="Close help"
-                className="rounded-md px-2 py-1 text-sm font-semibold text-[var(--ink-muted)] hover:bg-black/5 dark:hover:bg-white/10"
+                className="rounded-md px-2 py-1 text-sm font-semibold text-[var(--ink-muted)] hover:bg-black/5"
               >
                 ✕
               </button>

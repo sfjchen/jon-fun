@@ -144,9 +144,7 @@ export default function ConnectionsLibrary({ basePath }: ConnectionsLibraryProps
       )}
 
       {error && (
-        <div className="rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-sm text-red-800 dark:bg-red-950/40 dark:text-red-200">
-          {error}
-        </div>
+        <div className="rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-sm text-red-800">{error}</div>
       )}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

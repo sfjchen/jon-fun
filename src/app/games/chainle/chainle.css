@@ -35,31 +35,6 @@
   position: relative;
 }
 
-@media (prefers-color-scheme: dark) {
-  [data-game-theme='chainle']:has(.chainle-board) {
-    --ink-paper: #1a2327;
-    --ink-text: #e4e9e6;
-    --ink-muted: #9aa9ae;
-    --ink-border: rgba(228, 233, 230, 0.16);
-  }
-
-  .chainle-board {
-    --paper: #12191c;
-    --plate: #1a2327;
-    --plate-glass: #1a2327d9;
-    --sunk: #0d1315;
-    --ink: #e4e9e6;
-    --ink-deep: #f7f8f6;
-    --ink-soft: #9aa9ae;
-    --steel: #6f8087;
-    --rule: #e4e9e621;
-    --brass: #dda040;
-    --error: #e5907c;
-    --ink-rgb: 228, 233, 230;
-    --shade-rgb: 0, 0, 0;
-  }
-}
-
 .chainle-board :focus-visible:not(.chainle-plate__input):not(.chainle-ask__input) {
   outline: 2px solid var(--ink);
   outline-offset: 3px;

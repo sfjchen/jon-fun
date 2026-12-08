@@ -1176,7 +1176,7 @@ function FlagDialog({
         <p className="text-sm text-[var(--ink-muted)]">{target.label}</p>
         {status === 'saved' ? (
           <div className="space-y-3">
-            <p role="status" className="text-sm font-medium text-emerald-700 dark:text-emerald-300">
+            <p role="status" className="text-sm font-medium text-emerald-700">
               Flagged locally{copied ? ' and copied to clipboard' : ''}.
             </p>
             <div className="flex justify-end">

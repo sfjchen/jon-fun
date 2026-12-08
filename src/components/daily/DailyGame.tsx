@@ -151,7 +151,7 @@ const UNAVAILABLE_STYLE: Partial<Record<DailyGameId, { card: string; btn: string
     btn: 'mt-3 inline-flex min-h-10 items-center border border-[#ffb547] bg-[#ffb547] px-4 py-1.5 text-xs font-bold text-[#161224] uppercase hover:brightness-110',
   },
   chainle: {
-    card: 'rounded-2xl border border-[#7c3aed]/35 bg-[#f7f4ff] p-5 text-[#1e1b4b] dark:bg-[#1a162b] dark:text-[#ede9fe]',
+    card: 'rounded-2xl border border-[#7c3aed]/35 bg-[#f7f4ff] p-5 text-[#1e1b4b]',
     btn: 'mt-3 inline-flex min-h-10 items-center rounded-full bg-[#7c3aed] px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110',
   },
   famous: {
@@ -183,8 +183,8 @@ const UNAVAILABLE_STYLE: Partial<Record<DailyGameId, { card: string; btn: string
     btn: 'mt-3 inline-flex min-h-10 items-center border border-[#2ed9ff] bg-[#2ed9ff] px-4 py-1.5 text-sm font-bold text-[#05242d] hover:brightness-110',
   },
   poople: {
-    card: 'rounded-lg border border-black/10 bg-[#eeeeee] p-5 text-[#111111] dark:border-white/10 dark:bg-[#202020] dark:text-[#d3d3d3]',
-    btn: 'mt-3 inline-flex min-h-10 items-center rounded bg-[#915d36] px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110 dark:bg-[#67320b]',
+    card: 'rounded-lg border border-black/10 bg-[#eeeeee] p-5 text-[#111111]',
+    btn: 'mt-3 inline-flex min-h-10 items-center rounded bg-[#915d36] px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110',
   },
 }
 

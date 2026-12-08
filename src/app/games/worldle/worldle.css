@@ -54,43 +54,6 @@
   background: #15803d;
 }
 
-@media (prefers-color-scheme: dark) {
-  [data-game-theme='geo']:has(.worldle-board) {
-    --ink-bg: #0f172a;
-    --ink-paper: #1e293b;
-    --ink-text: #f8fafc;
-    --ink-muted: #94a3b8;
-    --ink-border: #334155;
-  }
-
-  .worldle-board {
-    --ink-bg: #0f172a;
-    --ink-paper: #1e293b;
-    --ink-border: #334155;
-    --ink-muted: #94a3b8;
-    background: #0f172a;
-    color: #f1f5f9;
-  }
-
-  .worldle-btn {
-    background: #334155;
-    color: #cbd5e1;
-  }
-
-  .worldle-btn--active {
-    background: #16a34a;
-    color: #fff;
-  }
-
-  .worldle-silhouette-box {
-    background: transparent;
-  }
-
-  .worldle-silhouette-img {
-    filter: invert(1) brightness(0.92);
-  }
-}
-
 @keyframes worldle-shake {
   0%,
   100% {

@@ -121,11 +121,6 @@
   --game-color: var(--g-chainle);
   --ink-bg: #f7f8f6;
 }
-@media (prefers-color-scheme: dark) {
-  [data-game-theme='chainle'] {
-    --ink-bg: #12191c;
-  }
-}
 [data-game-theme='famous'] {
   --game-color: var(--g-famous);
   --ink-bg: #ffffff;
@@ -144,27 +139,9 @@
   --ink-muted: #99f8fb;
   --ink-border: rgba(68, 248, 251, 0.35);
 }
-@media (prefers-color-scheme: dark) {
-  [data-game-theme='famous'] {
-    --ink-bg: #131416;
-    --ink-paper: #1e1f22;
-    --ink-text: #e8eaed;
-    --ink-muted: #a3a8ae;
-    --ink-border: #3c4043;
-  }
-}
 [data-game-theme='fermi'] {
   --game-color: var(--g-fermi);
   --ink-bg: #e9e6de;
-}
-@media (prefers-color-scheme: dark) {
-  [data-game-theme='fermi'] {
-    --ink-bg: #191817;
-    --ink-paper: #262420;
-    --ink-text: #ede9e0;
-    --ink-muted: #a9a49a;
-    --ink-border: #3a3731;
-  }
 }
 /* Who's More Famous?: draws the hidden second trend curve on reveal. */
 .famous-curve-reveal {

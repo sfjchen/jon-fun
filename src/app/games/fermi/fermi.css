@@ -17,24 +17,6 @@
   padding: 8px 4px 36px;
 }
 
-@media (prefers-color-scheme: dark) {
-  .fermi-board {
-    --fermi-paper: #191817;
-    --fermi-ink: #ede9e0;
-    --fermi-surface: #262420;
-    --fermi-surface-2: #2f2d28;
-    --fermi-marker: rgba(244, 213, 59, 0.32);
-  }
-}
-
-:is(.dark, [data-theme='dark']) .fermi-board {
-  --fermi-paper: #191817;
-  --fermi-ink: #ede9e0;
-  --fermi-surface: #262420;
-  --fermi-surface-2: #2f2d28;
-  --fermi-marker: rgba(244, 213, 59, 0.32);
-}
-
 /* Main 688x512 card */
 .fermi-square {
   position: relative;

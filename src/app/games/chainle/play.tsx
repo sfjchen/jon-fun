@@ -285,7 +285,6 @@ function drawChainScene(
   joined: boolean,
   perSide: number,
   heat: number,
-  dark: boolean,
 ) {
   const dims = linkDims(pitch)
   const baseAng = Math.atan2(mountB.y - mountA.y, mountB.x - mountA.x)
@@ -308,7 +307,7 @@ function drawChainScene(
   }
 
   ctx.save()
-  ctx.shadowColor = dark ? 'rgba(0, 0, 0, 0.6)' : 'rgba(29, 43, 48, 0.22)'
+  ctx.shadowColor = 'rgba(29, 43, 48, 0.22)'
   ctx.shadowBlur = dims.wire * 2.4
   ctx.shadowOffsetY = dims.height * 0.28
   ctx.globalAlpha = 0.5
@@ -318,7 +317,7 @@ function drawChainScene(
     ctx.rotate(p.angle)
     traceCapsule(ctx, dims.len - dims.wire, p.k % 2 === 0 ? dims.height - dims.wire : dims.wire * 1.4)
     ctx.lineWidth = dims.wire
-    ctx.strokeStyle = dark ? 'rgba(0, 0, 0, 0.7)' : 'rgba(29, 43, 48, 0.35)'
+    ctx.strokeStyle = 'rgba(29, 43, 48, 0.35)'
     ctx.stroke()
     ctx.restore()
   }
@@ -423,7 +422,6 @@ function ChainCanvas({
     let clock = 0
     let raf = 0
     let lastT = performance.now()
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
 
     const dir = (s: 0 | 1) => {
       const [p, q] = s === 0 ? [mountA, mountB] : [mountB, mountA]
@@ -701,7 +699,7 @@ function ChainCanvas({
           })
         }
       }
-      drawChainScene(ctx, poses, pitch, mountA, mountB, joined, perSide, heat, mq.matches)
+      drawChainScene(ctx, poses, pitch, mountA, mountB, joined, perSide, heat)
 
       if (ring < 1) {
         const len = linkDims(pitch).len
@@ -788,10 +786,6 @@ function ChainCanvas({
 
     rebuild()
     render(performance.now())
-    const onScheme = () => {
-      if (still) render(performance.now())
-    }
-    mq.addEventListener('change', onScheme)
     const ro = new ResizeObserver(() => {
       rebuild()
       if (still) render(performance.now())
@@ -806,7 +800,6 @@ function ChainCanvas({
     return () => {
       cancelAnimationFrame(raf)
       ro.disconnect()
-      mq.removeEventListener('change', onScheme)
       canvas.removeEventListener('pointerdown', onDown)
       canvas.removeEventListener('pointermove', onMove)
       canvas.removeEventListener('pointerup', onUp)

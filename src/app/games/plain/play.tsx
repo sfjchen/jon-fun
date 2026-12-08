@@ -327,12 +327,12 @@ export default function PlainPlay({ puzzle, dailyDay }: { puzzle: PlainPuzzle; d
         <div className={`${card} space-y-3`}>
           <div className="flex flex-wrap items-center gap-2">
             {activeRound.golden && (
-              <span className="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-300">
+              <span className="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs font-bold text-amber-700">
                 Golden Round ×2
               </span>
             )}
             {activeRound.finale && (
-              <span className="rounded-full bg-sky-500/20 px-2.5 py-0.5 text-xs font-bold text-sky-700 dark:text-sky-300">
+              <span className="rounded-full bg-sky-500/20 px-2.5 py-0.5 text-xs font-bold text-sky-700">
                 Finale
               </span>
             )}

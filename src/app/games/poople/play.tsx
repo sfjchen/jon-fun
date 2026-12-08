@@ -208,8 +208,8 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
   const share = replay && typeof replay !== 'string' ? poopleShareText(puzzle, replay) : ''
   const overPar = steps - puzzle.par
 
-  const card = 'p-3 text-[#111111] sm:p-4 dark:text-[#d3d3d3]'
-  const button = 'min-h-11 rounded bg-[#915d36] px-5 py-2 font-semibold text-white transition hover:brightness-110 dark:bg-[#67320b]'
+  const card = 'p-3 text-[#111111] sm:p-4'
+  const button = 'min-h-11 rounded bg-[#915d36] px-5 py-2 font-semibold text-white transition hover:brightness-110'
 
   return (
     <section className="w-full" data-testid="poople-play">
@@ -231,26 +231,6 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
           padding: 0 0.75rem 1.25rem;
           display: flex;
           flex-direction: column;
-        }
-        @media (prefers-color-scheme: dark) {
-          .poople-shell {
-            --poople-bg: #202020;
-            --poople-primary: #d3d3d3;
-            --poople-secondary: #707070;
-            --poople-brown: #67320b;
-            --poople-key-bg: rgba(255, 255, 255, 0.16);
-            --poople-key-hover: rgba(255, 255, 255, 0.24);
-            --poople-key-active: rgba(255, 255, 255, 0.32);
-          }
-        }
-        .dark .poople-shell {
-          --poople-bg: #202020;
-          --poople-primary: #d3d3d3;
-          --poople-secondary: #707070;
-          --poople-brown: #67320b;
-          --poople-key-bg: rgba(255, 255, 255, 0.16);
-          --poople-key-hover: rgba(255, 255, 255, 0.24);
-          --poople-key-active: rgba(255, 255, 255, 0.32);
         }
         .poople-box {
           width: min(4rem, 15vw);
@@ -349,7 +329,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
       `}</style>
 
       <div className="poople-shell">
-        <header className="-mx-3 flex items-center justify-between border-b border-black/15 px-3 py-2 sm:px-6 dark:border-white/15">
+        <header className="-mx-3 flex items-center justify-between border-b border-black/15 px-3 py-2 sm:px-6">
           <div className="flex items-center gap-1.5 text-lg font-extrabold tracking-tight sm:hidden">
             <span>Poople</span>
             <span aria-hidden="true">💩</span>
@@ -360,7 +340,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
               <span>Poople</span>
               <span aria-hidden="true">💩</span>
             </div>
-            <p className="text-sm font-medium text-[#666666] uppercase dark:text-[#909090]">
+            <p className="text-sm font-medium text-[#666666] uppercase">
               #{puzzle.editionId}: {puzzle.startWord}
             </p>
           </div>
@@ -368,7 +348,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
             type="button"
             onClick={() => setHelpOpen(true)}
             aria-label="How to play Poople"
-            className="tap-pad relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-xs font-semibold text-[#666666] hover:text-[#111111] dark:text-[#909090] dark:hover:text-[#d3d3d3]"
+            className="tap-pad relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-xs font-semibold text-[#666666] hover:text-[#111111]"
           >
             ?
           </button>
@@ -396,7 +376,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
 
       <div className={`${card} flex flex-1 flex-col justify-between space-y-2`}>
         <p
-          className={`min-h-5 text-center text-sm text-[#666666] transition-opacity duration-200 dark:text-[#909090] ${
+          className={`min-h-5 text-center text-sm text-[#666666] transition-opacity duration-200 ${
             invalidEntry && errorMessage ? 'opacity-100' : 'opacity-0'
           }`}
           role="alert"
@@ -477,7 +457,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
               <button
                 type="button"
                 onClick={() => setHelpOpen(true)}
-                className="cursor-pointer text-xs text-[#666666] hover:text-[#111111] dark:text-[#909090] dark:hover:text-[#d3d3d3]"
+                className="cursor-pointer text-xs text-[#666666] hover:text-[#111111]"
               >
                 How to play
               </button>
@@ -490,11 +470,11 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
         <div className={`${card} space-y-3 text-center`}>
           <h2 className="text-2xl font-bold tabular-nums" data-testid="poople-result">
             {steps} {steps === 1 ? 'guess' : 'guesses'}{' '}
-            <span className="text-base font-normal text-[#666666] dark:text-[#909090]">
+            <span className="text-base font-normal text-[#666666]">
               ({overPar === 0 ? 'Par' : overPar > 0 ? `+${overPar} over par` : `${overPar} under par`})
             </span>
           </h2>
-          <p className="text-sm text-[#666666] dark:text-[#909090]">
+          <p className="text-sm text-[#666666]">
             You used <strong>{steps} guesses</strong>. The best solution was <strong>{puzzle.par} guesses</strong>.
           </p>
           {share && (
@@ -510,17 +490,17 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
                   setNotice(share)
                 }
               }}
-              className={`mx-auto block w-full max-w-xs cursor-pointer rounded border border-black/15 px-3 py-2 text-xs transition-colors dark:border-white/15 ${
-                copiedFlash ? 'bg-[#915d36]/20' : 'bg-white/60 hover:bg-white/90 dark:bg-black/25 dark:hover:bg-black/40'
+              className={`mx-auto block w-full max-w-xs cursor-pointer rounded border border-black/15 px-3 py-2 text-xs transition-colors ${
+                copiedFlash ? 'bg-[#915d36]/20' : 'bg-white/60 hover:bg-white/90'
               }`}
             >
               <p className="font-mono whitespace-pre-line">{share.split('\n').slice(1, -1).join('\n')}</p>
-              <p className="mt-1 font-medium text-[#915d36] dark:text-[#c48b5c]">
+              <p className="mt-1 font-medium text-[#915d36]">
                 {copiedFlash ? 'Copied!' : 'Tap to copy results'}
               </p>
             </button>
           )}
-          <p className="text-sm text-[#666666] dark:text-[#909090]">
+          <p className="text-sm text-[#666666]">
             <SavedNote />
           </p>
           <button
@@ -554,7 +534,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
             role="dialog"
             aria-modal="true"
             aria-label="How to Play Poople"
-            className="max-h-[85vh] w-full max-w-md space-y-3 overflow-y-auto rounded-lg border border-black/15 bg-[#eeeeee] p-5 text-[#111111] shadow-xl dark:border-white/15 dark:bg-[#202020] dark:text-[#d3d3d3]"
+            className="max-h-[85vh] w-full max-w-md space-y-3 overflow-y-auto rounded-lg border border-black/15 bg-[#eeeeee] p-5 text-[#111111] shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -564,7 +544,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
                 type="button"
                 onClick={() => setHelpOpen(false)}
                 aria-label="Close help"
-                className="cursor-pointer rounded px-2 py-1 text-sm font-semibold text-[#666666] hover:bg-black/5 dark:text-[#909090] dark:hover:bg-white/10"
+                className="cursor-pointer rounded px-2 py-1 text-sm font-semibold text-[#666666] hover:bg-black/5"
               >
                 ✕
               </button>
@@ -597,7 +577,7 @@ export default function PooplePlay({ puzzle, dailyDay }: { puzzle: PooplePuzzle;
               <button
                 type="button"
                 onClick={() => setHelpOpen(false)}
-                className="cursor-pointer text-base font-medium text-[#666666] hover:text-[#111111] dark:text-[#909090] dark:hover:text-[#d3d3d3]"
+                className="cursor-pointer text-base font-medium text-[#666666] hover:text-[#111111]"
               >
                 Click here to play!
               </button>
