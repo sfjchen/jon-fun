@@ -64,8 +64,8 @@ export default function WorldWarpPlay({
   const [tipPos, setTipPos] = useState<TipPosition | null>(null)
   const [openInfoIdx, setOpenInfoIdx] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
-  const [saved, setSaved] = useState(false)
-  const startRef = useRef<number>(Date.now())
+  const savedRef = useRef(false)
+  const [startMs] = useState(() => Date.now())
   const mapPanelRef = useRef<HTMLDivElement | null>(null)
 
   const allAnswered = picks.length >= WORLD_WARP_ROUNDS
@@ -84,9 +84,9 @@ export default function WorldWarpPlay({
   )
 
   useEffect(() => {
-    if (!allAnswered || saved) return
-    setSaved(true)
-    const seconds = Math.max(1, Math.round((Date.now() - startRef.current) / 1000))
+    if (!allAnswered || savedRef.current) return
+    savedRef.current = true
+    const seconds = Math.max(1, Math.round((Date.now() - startMs) / 1000))
     fetch('/api/results', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -102,7 +102,7 @@ export default function WorldWarpPlay({
         },
       }),
     }).catch(() => {})
-  }, [allAnswered, saved, puzzle.day, picks, correctCount])
+  }, [allAnswered, startMs, puzzle.day, picks, correctCount])
 
   const handlePick = useCallback(
     (choiceIdx: number) => {

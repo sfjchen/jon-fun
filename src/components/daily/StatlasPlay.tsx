@@ -63,7 +63,8 @@ function StatlasGlobe({
   const [rot, setRot] = useState({ lat: 18, lon: 15 })
   const [zoom, setZoom] = useState(0.85)
   const [grow, setGrow] = useState(flat ? 0 : 1)
-  const [loading, setLoading] = useState(true)
+  const [loadedId, setLoadedId] = useState<string | null>(null)
+  const loading = loadedId !== statId
   const dragRef = useRef<{ x: number; y: number; lat: number; lon: number } | null>(null)
   const heightDataRef = useRef<Uint8ClampedArray | null>(null)
 
@@ -105,13 +106,9 @@ function StatlasGlobe({
     const start = grow
     if (Math.abs(target - start) < 0.001) return
     const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) {
-      setGrow(target)
-      return
-    }
     let raf = 0
     const began = performance.now()
-    const duration = 950 * Math.abs(target - start)
+    const duration = reduced ? 0 : 950 * Math.abs(target - start)
     const step = (now: number) => {
       const k = Math.min(1, (now - began) / Math.max(1, duration))
       setGrow(start + (target - start) * k)
@@ -125,7 +122,6 @@ function StatlasGlobe({
   // Loads cube-map face 0..5 or falls back to procedural relief preview from statId.
   useEffect(() => {
     let cancelled = false
-    setLoading(true)
     const img = new Image()
     img.crossOrigin = 'anonymous'
     img.onload = () => {
@@ -138,12 +134,12 @@ function StatlasGlobe({
         octx.drawImage(img, 0, 0)
         heightDataRef.current = octx.getImageData(0, 0, img.width, img.height).data
       }
-      setLoading(false)
+      setLoadedId(statId)
     }
     img.onerror = () => {
       if (cancelled) return
       heightDataRef.current = null
-      setLoading(false)
+      setLoadedId(statId)
     }
     img.src = `${STAT_DIR}${encodeURIComponent(statId)}/0-0.webp`
     return () => {
@@ -401,6 +397,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
 
   useEffect(() => {
     try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Reads browser-only storage after hydration.
       setFlat(localStorage.getItem(FLAT_KEY) === 'yes')
       setShowBorders(localStorage.getItem(BORDERS_KEY) !== 'no')
     } catch {
