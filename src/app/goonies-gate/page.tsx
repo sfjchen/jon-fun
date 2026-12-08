@@ -2,10 +2,12 @@
 
 /**
  * The Tahoe Christmas password screen, shown in place of /goonies until the browser has the Goonies cookie. The proxy rewrites here,
- * so the address bar keeps the /goonies address and a reload after the right password opens the site.
+ * so the address bar keeps the /goonies address and a reload after the right password opens the site. It wears the home
+ * page's Christmas doodles: a Santa hat on the title and, on wide screens, baubles that swing when batted and margin toys.
  */
 
 import { useState } from 'react'
+import { LogoHat, MarginDoodles } from '@/components/season/doodles'
 
 /** Traces the bumpy snow cap along the card's top edge, like the snow on the home page's tiles in winter. */
 const CAP =
@@ -39,7 +41,10 @@ export default function GooniesGate() {
   }
 
   return (
-    <main className="notebook-line-paper flex min-h-[100svh] items-center justify-center p-6 font-['Patrick_Hand',cursive] text-[#1a1a1a]">
+    <main className="notebook-line-paper relative flex min-h-[100svh] items-center justify-center p-6 font-['Patrick_Hand',cursive] text-[#1a1a1a]">
+      <div className="pointer-events-none absolute inset-x-0 top-[120px] h-[900px] overflow-visible">
+        <MarginDoodles phase="xmas" />
+      </div>
       <form
         onSubmit={submit}
         className="relative grid w-full max-w-sm gap-4 rounded-[10px] border border-[#eee9e2] bg-[#faf6f0] px-6 pt-8 pb-6 shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
@@ -54,7 +59,11 @@ export default function GooniesGate() {
           <path d={CAP} fill="none" stroke="#1a1a1a" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
         </svg>
         <h1 className="text-center text-5xl leading-none">
-          Tahoe <span className="text-[#8c3838]">Christmas</span>
+          <span className="relative">
+            <LogoHat phase="xmas" />
+            Tahoe
+          </span>{' '}
+          <span className="text-[#8c3838]">Christmas</span>
         </h1>
         <label className="grid gap-2 text-xl">
           Password - House Members+ groupchat:
