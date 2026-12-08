@@ -106,6 +106,12 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Enter', 'Add the word'],
     ['Backspace', 'Delete a letter'],
   ],
+  pyralinks: [
+    ['Click', 'Select and swap two tiles'],
+    ['Right-click', 'Lock or unlock a tile'],
+    ['Z', 'Undo last swap'],
+    ['S', 'Copy the result'],
+  ],
   perceptle: [
     ['0-9 Enter', 'Type the dot count and lock it in'],
     ['Space', 'Tap the beat'],

@@ -38,6 +38,7 @@ import { PLAIN_MAX_POINTS, PLAIN_ROUNDS, replayPlain } from '../plain'
 import { NOILLIRK_MAX_POINTS, NOILLIRK_ROUNDS, replayNoillirk } from '../noillirk'
 import { PERCEPTLE_EVENTS, replayPerceptle } from '../perceptle'
 import { replayPoople } from '../poople'
+import { replayPyralinks } from '../pyralinks'
 import { kabloomForDay } from './kabloom'
 import { famousForDay } from './famous'
 import { fermiForDay } from './fermi'
@@ -49,6 +50,7 @@ import { plainForDay } from './plain'
 import { noillirkForDay } from './noillirk'
 import { perceptleForDay } from './perceptle'
 import { poopleForDay } from './poople'
+import { pyralinksForDay } from './pyralinks'
 import { headcountForDay } from './headcount'
 import { chainleJudge } from './chainle'
 import { publisherOrbsForDay } from './publisher-orbs'
@@ -496,6 +498,28 @@ export const VERIFIERS: Record<GameId, Verifier> = {
               puzzleId: String(sheet.editionId),
             },
           }
+    },
+  ),
+  // Pyralinks replays the swap sequence against the day's archived pyramid and stores its move count.
+  pyralinks: verifier(
+    z
+      .array(z.tuple([z.number().int().min(1).max(14), z.number().int().min(1).max(14)]))
+      .min(0)
+      .max(5000),
+    async (day, swaps) => {
+      const sheet = await pyralinksForDay(day)
+      const result = replayPyralinks(sheet, swaps)
+      if (!result.solved) return 'Pyramid is not solved'
+      return {
+        score: result.moves,
+        stats: {
+          n: result.moves,
+          solved: true,
+          category: sheet.category,
+          sourceDate: sheet.day,
+          puzzleId: String(sheet.editionId),
+        },
+      }
     },
   ),
 }

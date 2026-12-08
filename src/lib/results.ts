@@ -32,6 +32,7 @@ export type GameId =
   | 'daily-roll'
   | 'perceptle'
   | 'poople'
+  | 'pyralinks'
 export const GAMES: Record<
   GameId,
   { title: string; url: string; max: number; unit: string; rules: string; lowerIsBetter?: boolean }
@@ -93,6 +94,15 @@ export const GAMES: Record<
     lowerIsBetter: true,
     rules:
       'Change 1 letter at a time, through real 4-letter words, from the day’s start word to POOP. Fewer steps is better, and par is the shortest ladder. Your first finished ladder ranks.',
+  },
+  pyralinks: {
+    title: 'Pyralinks',
+    url: '/games/pyralinks',
+    max: 0,
+    unit: 'moves',
+    lowerIsBetter: true,
+    rules:
+      'Swap tiles across the 15-node pyramid until every parent-child link is valid. Fewer moves is better. Your first solved pyramid ranks.',
   },
   travle: {
     title: 'Travle',
@@ -240,6 +250,7 @@ export const BETA_IDS: GameId[] = [
   'daily-roll',
   'perceptle',
   'poople',
+  'pyralinks',
 ]
 /** Every game with a daily puzzle and a verified score, Daily first. Each shelf lists its own in this order. */
 export const GAME_IDS: GameId[] = [...DAILY_IDS, ...BETA_IDS]
@@ -308,6 +319,7 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'worldle') return `${score > 0 ? 7 - score : 'X'}/6`
   if (game === 'travle') return score > 0 ? `+${TRAVLE_MAX_SCORE - score}` : 'X'
   if (game === 'poople') return `${score} steps`
+  if (game === 'pyralinks') return `${score} moves`
   if (game === 'maptap' || game === 'perceptle') return `${score}/${GAMES[game].max}`
   return game === 'mini'
     ? score > 0

@@ -16,6 +16,7 @@ export const publisherGames = [
   'daily-roll',
   'fermi',
   'poople',
+  'pyralinks',
   'perceptle',
   'travle',
   'worldle',
@@ -187,6 +188,18 @@ export const poopleEdition = z.looseObject({
   dictionary: z.array(z.string().regex(/^[a-z]{4}$/)).min(1),
 })
 export type PoopleEdition = z.infer<typeof poopleEdition>
+
+export const pyralinksNode = z.looseObject({
+  text: text,
+  clue: z.string().optional(),
+})
+
+export const pyralinksEdition = z.looseObject({
+  category: z.enum(['pyraphemes', 'pyrithmeticPlus']),
+  nodes: z.array(pyralinksNode).length(15),
+  operators: z.array(z.enum(['+', '-', '×', '÷', '*'])).length(7).optional(),
+})
+export type PyralinksEdition = z.infer<typeof pyralinksEdition>
 
 const worldleCountryCode = z.string().regex(/^[A-Z]{2}$/)
 
@@ -492,6 +505,7 @@ export function validatePublisherEdition(game: PublisherGame, sourceDate: string
   }
   if (game === 'perceptle') perceptleEdition.parse(payload)
   if (game === 'poople') poopleEdition.parse(payload)
+  if (game === 'pyralinks') pyralinksEdition.parse(payload)
   if (game === 'worldle') worldleEdition.parse(payload)
   if (game === 'travle') travleEdition.parse(payload)
   if (game === 'maptap') maptapEdition.parse(payload)
