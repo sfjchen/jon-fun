@@ -454,6 +454,32 @@
   overflow: hidden;
   background: radial-gradient(ellipse at 50% 0, #12436b 0, transparent 65%), #060e19;
   border: 1px solid #29415f;
+  transition: background-color 600ms ease;
+}
+@keyframes krillion-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes krillion-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+[data-game-theme='krillion'] .krillion-sky svg {
+  animation: krillion-bob 4s ease-in-out infinite;
+}
+[data-game-theme='krillion'] .krillion-prompt-card {
+  animation: krillion-pop 220ms ease-out;
 }
 .krillion-stage::after {
   content: '';
