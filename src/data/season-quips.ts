@@ -9,6 +9,8 @@
 /** Names 1 line: a one-liner, or a setup and its punchline. */
 export type Quip = string | { q: string; a: string }
 
+import { holidayOn } from '@/lib/season'
+
 /** Holds the lines for each theme. */
 export const QUIPS = {
   christmas: [
@@ -417,33 +419,22 @@ export function dailyQuip(theme: QuipTheme, day: number, bump = 0): Quip {
   return bank[((i % bank.length) + bank.length) % bank.length]!
 }
 
-/** Lists the single-day holidays the pun line follows, by local month (0-based) and day. */
-const HOLIDAYS: { theme: QuipTheme; m: number; d: number }[] = [
-  { theme: 'christmasEve', m: 11, d: 24 },
-  { theme: 'christmasDay', m: 11, d: 25 },
-  { theme: 'nye', m: 11, d: 31 },
-  { theme: 'newYear', m: 0, d: 1 },
-  { theme: 'may4th', m: 4, d: 4 },
-]
-
 /**
  * Returns the pun for a local date in a theme that began on `start`: a holiday's best line on its day, else the next
  * day's holiday's second line when its bank holds 2+, else the theme's line for that many days into its run. A
  * holiday on the date itself beats the next day's eve, and a holiday that is the running theme just keeps the run's
- * order.
+ * order. A base season (`long`) runs through its own bank first, then the any-day bank.
  */
-export function seasonQuip(date: Date, theme: QuipTheme, start: Date, bump = 0): Quip {
+export function seasonQuip(date: Date, theme: QuipTheme, start: Date, bump = 0, long = false): Quip {
   const [y, mo, d] = [date.getFullYear(), date.getMonth(), date.getDate()]
   const k = Math.round(
     (Date.UTC(y, mo, d) - Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())) / 86_400_000,
   )
-  const on = (n: number) => {
-    const t = new Date(y, mo, d + n)
-    return HOLIDAYS.find((h) => h.m === t.getMonth() && h.d === t.getDate())
-  }
-  const today = on(0)
-  if (today) return dailyQuip(today.theme, today.theme === theme ? k : 0, bump)
-  const next = on(1)
-  if (next && next.theme !== theme && QUIPS[next.theme].length >= 2) return dailyQuip(next.theme, 1, bump)
-  return dailyQuip(theme, k, bump)
+  const today = holidayOn(date)
+  if (today) return dailyQuip(today, today === theme ? k : 0, bump)
+  const next = holidayOn(new Date(y, mo, d + 1))
+  if (next && next !== theme && QUIPS[next].length >= 2) return dailyQuip(next, 1, bump)
+  const own = QUIPS[theme].length
+  if (!long || k + bump < own) return dailyQuip(theme, k, bump)
+  return dailyQuip('general', k + bump - own)
 }

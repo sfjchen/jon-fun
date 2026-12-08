@@ -2,7 +2,16 @@
 
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ballProgress, countdownText, headerCountdown, pileTarget, seasonAt } from '../src/lib/season'
+import {
+  ballProgress,
+  countdownText,
+  decemberExtras,
+  headerCountdown,
+  holidayOn,
+  pileTarget,
+  seasonAt,
+  yearThemeAt,
+} from '../src/lib/season'
 import { QUIPS, dailyQuip, seasonQuip } from '../src/data/season-quips'
 
 process.env.TZ = 'America/Los_Angeles'
@@ -73,4 +82,44 @@ test('a holiday shows its best pun on the day and its second on the eve, and a h
     const may = (d: number) => seasonQuip(new Date(y, 4, d, 12), 'spring', new Date(y, 2, 20))
     assert.deepEqual([may(3), may(4)], [QUIPS.may4th[1], QUIPS.may4th[0]])
   }
+})
+
+test('the year runs base seasons broken up by holidays, and December keeps its own season', () => {
+  const id = (iso: string) => yearThemeAt(at(iso))?.id
+  assert.equal(id('2026-12-07T12:00:00'), undefined)
+  assert.equal(id('2027-01-02T09:00:00'), 'winter')
+  assert.equal(id('2027-01-29T12:00:00'), 'puzzleDay')
+  assert.equal(id('2027-02-06T12:00:00'), 'lunarNewYear')
+  assert.equal(id('2027-02-12T12:00:00'), 'lunarNewYear')
+  assert.equal(id('2027-02-14T12:00:00'), 'valentine')
+  assert.equal(id('2027-03-20T12:00:00'), 'spring')
+  assert.equal(id('2027-03-28T12:00:00'), 'easter')
+  assert.equal(id('2027-05-09T12:00:00'), 'mothersDay')
+  assert.equal(id('2027-06-20T12:00:00'), 'fathersDay')
+  assert.equal(id('2027-07-04T12:00:00'), 'july4')
+  assert.equal(id('2027-08-02T12:00:00'), 'eclipse')
+  assert.equal(id('2027-08-12T12:00:00'), 'perseids')
+  assert.equal(id('2027-09-22T12:00:00'), 'fall')
+  assert.equal(id('2027-10-28T12:00:00'), 'diwali')
+  assert.equal(id('2027-10-31T12:00:00'), 'halloween')
+  assert.equal(id('2027-11-25T12:00:00'), 'thanksgiving')
+  assert.equal(yearThemeAt(at('2027-10-26T12:00:00'))?.start.getDate(), 26)
+  assert.deepEqual(decemberExtras(at('2026-12-07T12:00:00')), ['hanukkah'])
+  assert.deepEqual(decemberExtras(at('2026-12-13T12:00:00')), [])
+  assert.deepEqual(decemberExtras(at('2027-12-21T12:00:00')), ['crossword'])
+  assert.equal(holidayOn(new Date(2027, 1, 14)), 'valentine')
+  assert.equal(holidayOn(new Date(2027, 1, 6)), 'lunarNewYear')
+  assert.equal(holidayOn(new Date(2027, 1, 7)), null)
+  assert.deepEqual(decemberExtras(at('2028-01-01T12:00:00')), ['hanukkah'])
+})
+
+test('a holiday takes the pun line on its day and eve, and a base season runs on into the any-day bank', () => {
+  const winter = new Date(2027, 0, 2)
+  assert.equal(seasonQuip(new Date(2027, 1, 14), 'valentine', new Date(2027, 1, 14)), QUIPS.valentine[0])
+  assert.equal(seasonQuip(new Date(2027, 1, 13), 'winter', winter), QUIPS.valentine[1])
+  assert.equal(seasonQuip(new Date(2027, 0, 3), 'winter', winter, 0, true), QUIPS.winter[1])
+  const lny = new Date(2029, 1, 13)
+  assert.equal(seasonQuip(lny, 'lunarNewYear', lny), QUIPS.lunarNewYear[0])
+  const n = QUIPS.winter.length
+  assert.equal(seasonQuip(new Date(2027, 0, 2 + n), 'winter', winter, 0, true), QUIPS.general[0])
 })

@@ -6,13 +6,14 @@ import { useEffect, useSyncExternalStore } from 'react'
 import { DailyHeader } from '@/components/daily/DailyDrawer'
 import { HomeLink } from '@/components/HomeLink'
 import { LogoHat } from '@/components/season/doodles'
+import { YearHat } from '@/components/season/themes'
 import { HomeEggs } from '@/components/eggs/HomeEggs'
 import { SeasonCountdown, SeasonLayer } from '@/components/season/SeasonLayer'
 import NamePrompt from '@/components/NamePrompt'
 import { HomeScreenTip } from '@/components/HomeScreenTip'
 import { startStateSync } from '@/lib/stateSync'
 import { ensureSyncIdentity } from '@/lib/syncIdentity'
-import { useSeason } from '@/lib/season'
+import { useSeason, useYearTheme } from '@/lib/season'
 
 type PageShellProps = {
   children: React.ReactNode
@@ -47,6 +48,7 @@ export function PageShell({ children }: PageShellProps) {
   }, [])
   const pathname = usePathname()
   const season = useSeason()
+  const yearTheme = useYearTheme()
   const ownDailyHeader = [
     '/games/set',
     '/games/triples',
@@ -257,6 +259,7 @@ export function PageShell({ children }: PageShellProps) {
             style={{ color: 'var(--ink-text)' }}
           >
             {isHome && season && <LogoHat phase={season.phase} />}
+            {isHome && isNotebook && yearTheme && <YearHat id={yearTheme.id} />}
             sfjc.dev
           </Link>
           <div className="flex flex-1 justify-end">{isHome && <DailyHeader />}</div>

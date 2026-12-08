@@ -897,16 +897,10 @@ html.notebook-theme-root {
   }
 }
 
-/* Seasonal home doodles (components/season): ornaments sway, doodles wiggle on hover, the final countdown pops. */
+/* Seasonal home doodles (components/season): ornaments sway (hang.tsx adds the swing and wiggles), the final countdown pops. */
 .season-sway {
   transform-origin: 50% 0;
   animation: season-sway 5s ease-in-out infinite;
-}
-.season-wiggle {
-  pointer-events: auto;
-}
-.season-wiggle:hover {
-  animation: season-wiggle 0.6s ease-in-out;
 }
 .season-pop {
   animation: season-pop 0.9s ease-out both;
@@ -918,14 +912,6 @@ html.notebook-theme-root {
   }
   50% {
     rotate: 3deg;
-  }
-}
-@keyframes season-wiggle {
-  30% {
-    rotate: -6deg;
-  }
-  60% {
-    rotate: 5deg;
   }
 }
 @keyframes season-pop {
@@ -944,7 +930,6 @@ html.notebook-theme-root {
 }
 @media (prefers-reduced-motion: reduce) {
   .season-sway,
-  .season-wiggle:hover,
   .season-pop {
     animation: none;
   }

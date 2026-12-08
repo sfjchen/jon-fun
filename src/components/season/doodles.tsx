@@ -4,69 +4,46 @@
  * wide screens.
  */
 
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { SeasonPhase } from '@/lib/season'
-
-const INK = '#1a1a1a'
-const RED = '#e45a4f'
-const GREEN = '#9fd3a8'
-const YELLOW = '#f7da21'
-const BLUE = '#a7c7e7'
-const PURPLE = '#b39ddb'
-const PAPER = '#fdf8ef'
+import { BLUE, GREEN, HAT, INK, Ornament, PAPER, PURPLE, RED, Toy, YELLOW, pen } from './hang'
 
 type Spot = { style: CSSProperties; className?: string }
 
-/** Shared SVG stroke attributes for every doodle. */
-const pen = {
-  fill: 'none',
-  stroke: INK,
-  strokeWidth: 2.5,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-} as const
-
-/** Draws a bauble (or, with `star`, a star) hanging on a string from above the page top. */
-function Hanging({ len, color, star, style, className }: Spot & { len: number; color: string; star?: boolean }) {
+/** Draws a glass bauble for an Ornament: cap, ball and 2 painted bands. */
+function Bauble({ color }: { color: string }) {
   return (
-    <svg
-      viewBox={`0 0 60 ${len + 60}`}
-      width={60}
-      height={len + 60}
-      className={`season-sway absolute ${className ?? ''}`}
-      style={style}
-      {...pen}
-    >
-      <path d={`M30 0 V${len + (star ? 8 : 0)}`} />
-      {star ? (
-        <path
-          transform={`translate(8 ${len + 4}) scale(1.1)`}
-          d="M20 3 L24.5 15 L37 15.5 L27 23.5 L31 36 L20 28.5 L9 36 L13 23.5 L3 15.5 L15.5 15 Z"
-          fill={color}
-        />
-      ) : (
-        <>
-          <rect x={24} y={len} width={12} height={8} rx={2} fill={PAPER} />
-          <circle cx={30} cy={len + 32} r={23} fill={color} />
-          <path d={`M8 ${len + 28} Q19 ${len + 21} 30 ${len + 28} T52 ${len + 28}`} />
-          <path d={`M10 ${len + 40} Q20 ${len + 34} 30 ${len + 40} T50 ${len + 40}`} strokeDasharray="1 6" />
-        </>
-      )}
-    </svg>
+    <>
+      <rect x={24} y={0} width={12} height={8} rx={2} fill={PAPER} />
+      <circle cx={30} cy={32} r={23} fill={color} />
+      <path d="M8 28 Q19 21 30 28 T52 28" />
+      <path d="M10 40 Q20 34 30 40 T50 40" strokeDasharray="1 6" />
+    </>
+  )
+}
+
+/** Draws a gold star for an Ornament, its top point on the string's end. */
+function HungStar() {
+  return (
+    <path
+      transform="translate(8 -1) scale(1.1)"
+      d="M20 3 L24.5 15 L37 15.5 L27 23.5 L31 36 L20 28.5 L9 36 L13 23.5 L3 15.5 L15.5 15 Z"
+      fill={YELLOW}
+    />
   )
 }
 
 /** Draws a holly sprig: 2 leaves and 3 berries. */
-function Holly({ style }: Spot) {
+function Holly({ id, style }: Spot & { id: string }) {
   return (
-    <svg viewBox="0 0 80 56" width={92} height={64} className="season-wiggle absolute" style={style} {...pen}>
+    <Toy id={id} material="leaf" viewBox="0 0 80 56" w={92} h={64} style={style}>
       <path d="M40 34 Q30 22 12 24 Q16 28 12 32 Q20 32 18 38 Q30 36 40 34 Z" fill={GREEN} />
       <path d="M40 34 Q50 20 68 20 Q64 25 68 28 Q60 29 62 35 Q50 36 40 34 Z" fill={GREEN} />
       <path d="M38 33 Q28 28 18 28 M42 33 Q54 26 62 25" strokeWidth={1.5} />
       <circle cx={37} cy={37} r={4.5} fill={RED} />
       <circle cx={46} cy={39} r={4.5} fill={RED} />
       <circle cx={40} cy={45} r={4.5} fill={RED} />
-    </svg>
+    </Toy>
   )
 }
 
@@ -74,18 +51,18 @@ function Holly({ style }: Spot) {
 function Cane({ style }: Spot) {
   const d = 'M16 96 V32 Q16 10 32 10 Q46 10 46 28'
   return (
-    <svg viewBox="0 0 54 104" width={52} height={100} className="season-wiggle absolute" style={style} fill="none">
-      <path d={d} stroke={INK} strokeWidth={14} strokeLinecap="round" />
-      <path d={d} stroke="#ffffff" strokeWidth={9} strokeLinecap="round" />
-      <path d={d} stroke={RED} strokeWidth={9} strokeDasharray="7 8" />
-    </svg>
+    <Toy id="cane" material="clink" size={0.2} viewBox="0 0 54 104" w={52} h={100} style={style}>
+      <path d={d} stroke={INK} strokeWidth={14} />
+      <path d={d} stroke="#ffffff" strokeWidth={9} />
+      <path d={d} stroke={RED} strokeWidth={9} strokeDasharray="7 8" strokeLinecap="butt" />
+    </Toy>
   )
 }
 
 /** Draws a hanging Christmas stocking: fur cuff, striped leg, toe pointing sideways, heel and toe patches. */
 function Stocking({ style }: Spot) {
   return (
-    <svg viewBox="0 0 64 90" width={68} height={96} className="season-wiggle absolute" style={style} {...pen}>
+    <Toy id="stocking" material="jingle" viewBox="0 0 64 90" w={68} h={96} style={style}>
       <path d="M37 12 Q44 1 47 9 Q48 13 42 14" strokeWidth={2} />
       <path d="M17 22 H39 V52 Q39 57 44 58 H49 Q58 59 58 68 Q58 78 48 79 H27 Q14 79 13 67 Q12 59 17 53 Z" fill={RED} />
       <path d="M17 36 H39 M17 43 H39" stroke={GREEN} strokeWidth={3} />
@@ -98,85 +75,64 @@ function Stocking({ style }: Spot) {
         }
         fill="#ffffff"
       />
-    </svg>
+    </Toy>
   )
 }
 
 /** Draws a 5-point star. */
-function Star({ size, style }: Spot & { size: number }) {
+function Star({ id, size, style }: Spot & { id: string; size: number }) {
   return (
-    <svg viewBox="0 0 40 40" width={size} height={size} className="season-wiggle absolute" style={style} {...pen}>
+    <Toy id={id} material="star" viewBox="0 0 40 40" w={size} h={size} style={style}>
       <path d="M20 3 L24.5 15 L37 15.5 L27 23.5 L31 36 L20 28.5 L9 36 L13 23.5 L3 15.5 L15.5 15 Z" fill={YELLOW} />
-    </svg>
+    </Toy>
   )
 }
 
 /** Draws 2 glasses clinking with bubbles. */
 function Glasses({ style }: Spot) {
   return (
-    <svg viewBox="0 0 80 76" width={88} height={84} className="season-wiggle absolute" style={style} {...pen}>
+    <Toy id="glasses" material="clink" viewBox="0 0 80 76" w={88} h={84} style={style}>
       <path d="M14 12 L32 8 L34 30 Q34 38 26 40 Q18 40 16 32 Z" fill={YELLOW} transform="rotate(-10 24 24)" />
       <path d="M24 42 L26 62 M18 64 L32 62" transform="rotate(-10 24 24)" />
       <path d="M48 8 L66 12 L64 32 Q62 40 54 40 Q46 38 46 30 Z" fill={YELLOW} transform="rotate(10 56 24)" />
       <path d="M56 42 L54 62 M48 62 L62 64" transform="rotate(10 56 24)" />
       <circle cx={40} cy={6} r={2.5} strokeWidth={1.6} />
       <circle cx={46} cy={0} r={1.8} strokeWidth={1.4} transform="translate(0 2)" />
-    </svg>
+    </Toy>
   )
 }
 
 /** Draws a clock reading 1 minute to midnight. */
 function Clock({ style }: Spot) {
   return (
-    <svg viewBox="0 0 60 60" width={70} height={70} className="season-wiggle absolute" style={style} {...pen}>
+    <Toy id="clock" material="tick" viewBox="0 0 60 60" w={70} h={70} style={style}>
       <circle cx={30} cy={30} r={24} fill={PAPER} />
       <path d="M30 10 V14 M50 30 H46 M30 50 V46 M10 30 H14" strokeWidth={2} />
       <path d="M30 30 L30 15 M30 30 L28 18" stroke="#8c3838" />
       <circle cx={30} cy={30} r={2} fill={INK} />
-    </svg>
+    </Toy>
   )
 }
 
 /** Draws a party horn with a curly blow-out. */
 function Horn({ style }: Spot) {
   return (
-    <svg viewBox="0 0 90 50" width={96} height={54} className="season-wiggle absolute" style={style} {...pen}>
+    <Toy id="horn" material="horn" viewBox="0 0 90 50" w={96} h={54} style={style}>
       <path d="M6 26 L40 16 L40 36 Z" fill={PURPLE} />
       <path d="M14 23 L16 31 M24 20 L26 33" strokeWidth={1.6} />
-      <path
-        d="M40 22 Q56 10 62 22 Q66 32 56 32 Q48 30 54 22 Q60 14 72 16 Q84 20 82 30"
-        fill="none"
-        stroke={RED}
-        strokeWidth={3}
-      />
-    </svg>
+      <path d="M40 22 Q56 10 62 22 Q66 32 56 32 Q48 30 54 22 Q60 14 72 16 Q84 20 82 30" stroke={RED} strokeWidth={3} />
+    </Toy>
   )
 }
 
-/** Draws a curly streamer in a color. */
-function Streamer({ color, style, className }: Spot & { color: string }) {
+/** Draws a curly streamer in a color, hanging from a short string so it swings when batted. */
+function Streamer({ id, color, style, className }: Spot & { id: string; color: string }) {
+  const d = 'M20 0 Q4 12 20 24 Q36 36 20 48 Q4 60 20 72 Q36 84 20 96 Q8 106 18 118'
   return (
-    <svg
-      viewBox="0 0 40 120"
-      width={36}
-      height={108}
-      className={`season-sway absolute ${className ?? ''}`}
-      style={style}
-      fill="none"
-    >
-      <path
-        d="M20 0 Q4 12 20 24 Q36 36 20 48 Q4 60 20 72 Q36 84 20 96 Q8 106 18 118"
-        stroke={INK}
-        strokeWidth={7}
-        strokeLinecap="round"
-      />
-      <path
-        d="M20 0 Q4 12 20 24 Q36 36 20 48 Q4 60 20 72 Q36 84 20 96 Q8 106 18 118"
-        stroke={color}
-        strokeWidth={3.5}
-        strokeLinecap="round"
-      />
-    </svg>
+    <Ornament id={id} len={4} w={40} h={120} material="paper" style={style} className={className}>
+      <path d={d} stroke={INK} strokeWidth={7} />
+      <path d={d} stroke={color} strokeWidth={3.5} />
+    </Ornament>
   )
 }
 
@@ -266,13 +222,7 @@ export function BallDrop({
  * the logo at every breakpoint.
  */
 export function LogoHat({ phase }: { phase: SeasonPhase }) {
-  const style: CSSProperties = {
-    position: 'absolute',
-    left: '-0.2em',
-    top: '-0.3em',
-    width: '0.85em',
-    rotate: '-20deg',
-  }
+  const style = HAT
   if (phase === 'xmas') {
     return (
       <svg viewBox="0 0 64 52" style={style} aria-hidden {...pen}>
@@ -294,45 +244,44 @@ export function LogoHat({ phase }: { phase: SeasonPhase }) {
 
 /**
  * Renders the margin doodles for a phase, on wide screens only: phones keep the logo hat, banner, snow and ball. The
- * right-hand ornaments wait for xl, where they clear the header pills.
+ * right-hand ornaments and the second left one wait for xl, where they clear the header pills and countdown.
+ * `extra` adds an overlapping holiday's doodles.
  */
-export function MarginDoodles({ phase }: { phase: SeasonPhase }) {
+export function MarginDoodles({ phase, extra }: { phase: SeasonPhase; extra?: ReactNode }) {
   const wide = 'hidden lg:block'
   const wider = 'hidden xl:block'
   const xmas = phase === 'xmas'
-  const c1 = xmas ? BLUE : YELLOW
-  const c2 = xmas ? RED : YELLOW
+  const hung: [number, string, CSSProperties, string, number][] = [
+    [70, xmas ? BLUE : YELLOW, { left: 4, top: -120 }, wide, 0],
+    [30, xmas ? RED : YELLOW, { left: 52, top: -120 }, wider, 1.5],
+    [44, xmas ? GREEN : YELLOW, { right: 70, top: -120 }, wider, 2.5],
+    [96, YELLOW, { right: 0, top: -120 }, wider, 0.8],
+  ]
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
-      <Hanging len={70} color={c1} star={!xmas} style={{ left: 4, top: -120 }} className={wide} />
-      <Hanging
-        len={30}
-        color={c2}
-        star={!xmas}
-        style={{ left: 52, top: -120 }}
-        className={`${wide} [animation-delay:-1.5s]`}
-      />
-      <Hanging
-        len={44}
-        color={xmas ? GREEN : YELLOW}
-        star={!xmas}
-        style={{ right: 70, top: -120 }}
-        className={`${wider} [animation-delay:-2.5s]`}
-      />
-      <Hanging
-        len={96}
-        color={YELLOW}
-        star={!xmas}
-        style={{ right: 0, top: -120 }}
-        className={`${wider} [animation-delay:-0.8s]`}
-      />
+      {hung.map(([len, color, style, cls, delay], i) => (
+        <Ornament
+          key={i}
+          id={`hang${i}`}
+          len={len}
+          w={60}
+          h={xmas ? 56 : 46}
+          material={xmas ? 'glass' : 'star'}
+          size={[0.35, 0.55, 0.7, 0.2][i]}
+          style={style}
+          className={cls}
+          delay={delay}
+        >
+          {xmas ? <Bauble color={color} /> : <HungStar />}
+        </Ornament>
+      ))}
       <div className={wide}>
         {xmas ? (
           <>
-            <Holly style={{ left: 30, top: 230, rotate: '-12deg' }} />
+            <Holly id="holly1" style={{ left: 30, top: 230, rotate: '-12deg' }} />
             <Stocking style={{ left: 50, top: 470, rotate: '-5deg' }} />
             <Cane style={{ right: 60, top: 190, rotate: '14deg' }} />
-            <Holly style={{ right: 30, top: 520, rotate: '14deg' }} />
+            <Holly id="holly2" style={{ right: 30, top: 520, rotate: '14deg' }} />
           </>
         ) : phase === 'nye' ? (
           <>
@@ -343,15 +292,16 @@ export function MarginDoodles({ phase }: { phase: SeasonPhase }) {
         ) : (
           <>
             <Glasses style={{ right: 36, top: 200 }} />
-            <Streamer color={RED} style={{ left: 130, top: 240 }} className="hidden xl:block" />
-            <Streamer color={GREEN} style={{ right: 70, top: 440 }} />
+            <Streamer id="str1" color={RED} style={{ left: 130, top: 240 }} className="hidden xl:block" />
+            <Streamer id="str2" color={GREEN} style={{ right: 70, top: 440 }} />
             <Horn style={{ left: 10, top: 680, rotate: '-10deg' }} />
-            <Streamer color={BLUE} style={{ left: 140, top: 500 }} className="hidden xl:block" />
+            <Streamer id="str3" color={BLUE} style={{ left: 140, top: 500 }} className="hidden xl:block" />
           </>
         )}
-        <Star size={32} style={{ left: 40, top: 760 }} />
-        <Star size={24} style={{ right: 40, top: 780 }} />
+        <Star id="star1" size={32} style={{ left: 40, top: 760 }} />
+        <Star id="star2" size={24} style={{ right: 40, top: 780 }} />
       </div>
+      {extra}
     </div>
   )
 }

@@ -1,24 +1,28 @@
 'use client'
 
 /*
- * The home page's seasonal layer, from Dec 1 to Jan 2 00:00 PT: a greeting or countdown line above the tiles,
+ * The home page's seasonal layer. From Dec 1 to Jan 2 00:00 PT: a greeting or countdown line above the tiles,
  * margin doodles, the New Year's ball drop, the big last-10-seconds countdown, and the canvas sky (snow, the
- * wipeable snow pile, confetti and fireworks). A small button turns the moving parts off for the season.
+ * wipeable snow pile, confetti and fireworks). The rest of the year: the day's theme (a base season or a holiday)
+ * with its pun line and doodles. A small button turns the moving parts off for the season or the theme's run.
  */
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import {
   ballProgress,
   countdownText,
   headerCountdown,
   pileTarget,
   seasonNow,
+  useDecemberExtras,
   useSeason,
+  useYearTheme,
   type Season,
 } from '@/lib/season'
 import { seasonQuip, type Quip } from '@/data/season-quips'
 import { BallDrop, MarginDoodles, Tree } from './doodles'
 import { SeasonSky, type SkyMode } from './sky'
+import { YearDoodles } from './themes'
 import { playSound } from '@/lib/sound'
 
 const OFF_KEY = 'sfjc-season-off'
@@ -52,7 +56,10 @@ function subscribeOff(cb: () => void): () => void {
 
 let offYear: string | null = null
 
-/** Returns the season year the visitor turned the moving parts off for, or ''. Blocked storage reads as on. */
+/**
+ * Returns the season year the visitor turned the moving parts off for, 'doodles' when they hid the year themes'
+ * doodles, or ''. Blocked storage reads as on.
+ */
 function readOff(): string {
   if (offYear === null) {
     try {
@@ -62,6 +69,16 @@ function readOff(): string {
     }
   }
   return offYear
+}
+
+/** Turns the moving parts off for `key` (a season year, or 'doodles' for the year themes), or back on with ''. */
+function setOff(key: string) {
+  offYear = key
+  try {
+    if (key) localStorage.setItem(OFF_KEY, key)
+    else localStorage.removeItem(OFF_KEY)
+  } catch {}
+  for (const cb of offListeners) cb()
 }
 
 /** Returns whether the visitor asked the OS for less motion. */
@@ -109,15 +126,109 @@ function SeasonSounds({ count, cheer }: { count: number; cheer: boolean }) {
   return null
 }
 
+/**
+ * Renders the pun line above the tiles, stepping its font down so any line fits in 2 balanced lines on a 375 px
+ * phone. A joke puts its punchline on its own line when both halves fit 1 line each, sizing by the longer half, else
+ * runs it on after the setup. Every 7th swap admits defeat for a moment before the puns carry on. `lead` sits before
+ * the text and `tail` after its first part.
+ */
+function PunLine({
+  quip,
+  bump,
+  onNext,
+  lead,
+  tail,
+}: {
+  quip: Quip
+  bump: number
+  onNext: () => void
+  lead?: ReactNode
+  tail?: ReactNode
+}) {
+  const joke = typeof quip !== 'string'
+  const tired = bump > 0 && bump % 7 === 0
+  const line = tired ? "ok, that's all of them. (it isn't)" : joke ? quip.q : quip
+  const punch = joke && !tired ? quip.a : ''
+  const split = !!punch && 2 * Math.max(line.length, punch.length) <= 90
+  const len = split ? 2 * Math.max(line.length, punch.length) : line.length + (punch ? punch.length + 1 : 0)
+  const size = len <= 45 ? 'text-lg' : len <= 80 ? 'text-base' : len <= 110 ? 'text-sm' : 'text-xs'
+  return (
+    <p
+      className="relative mx-auto -mt-2 mb-4 flex max-w-3xl items-center justify-center gap-2 text-center text-lg sm:mb-5"
+      style={{ color: 'var(--ink-accent)' }}
+    >
+      {lead}
+      <span className={`min-w-0 cursor-pointer text-balance break-words select-none ${size}`} onClick={onNext}>
+        {line}
+        {tail && <> {tail}</>}
+        {punch && (
+          <>
+            {split ? '' : ' '}
+            <span className={`font-semibold ${split ? 'block' : ''}`}>{punch}</span>
+          </>
+        )}
+      </span>
+    </p>
+  )
+}
+
+/**
+ * Returns how many times the visitor stepped the pun line today, and the function that steps it. The count starts over
+ * at local midnight, so a page left open never carries yesterday's swaps (or the tired line) into a new day.
+ */
+function useDayBump(now: number): [number, () => void] {
+  const d = new Date(now)
+  const day = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
+  const [b, setB] = useState({ day: '', n: 0 })
+  const bump = b.day === day ? b.n : 0
+  return [
+    bump,
+    () => {
+      playSound('flip')
+      setB({ day, n: bump + 1 })
+    },
+  ]
+}
+
+/** Marks the year themes' doodles off in the same saved slot December uses for its season year. */
+const DOODLES_OFF = 'doodles'
+
+/** Renders the year theme outside December: its pun line, its doodles and the button that hides doodles all year. */
+function YearLayer() {
+  const theme = useYearTheme()
+  const now = useSecond()
+  const [bump, next] = useDayBump(now)
+  const off = useSyncExternalStore(subscribeOff, readOff, () => '') === DOODLES_OFF
+  if (!theme) return null
+  const base = theme.id === 'winter' || theme.id === 'spring' || theme.id === 'summer' || theme.id === 'fall'
+  const quip = seasonQuip(new Date(now), theme.id, theme.start, bump, base)
+  return (
+    <>
+      {!off && <YearDoodles id={theme.id} />}
+      <PunLine quip={quip} bump={bump} onNext={next} />
+      <button
+        type="button"
+        onClick={() => setOff(off ? '' : DOODLES_OFF)}
+        aria-pressed={!off}
+        className="tap-pad fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[46] hidden items-center gap-1.5 rounded-full border bg-[var(--ink-paper)] px-3 py-1 text-sm lg:flex"
+        style={{ borderColor: 'var(--ink-text)', color: 'var(--ink-text)' }}
+      >
+        doodles {off ? 'off' : 'on'}
+      </button>
+    </>
+  )
+}
+
 export function SeasonLayer() {
   const season = useSeason()
   const now = useSecond()
   const reduced = useReducedMotion()
   const off = useSyncExternalStore(subscribeOff, readOff, () => '') === String(season?.year)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [bump, setBump] = useState(0)
+  const [bump, next] = useDayBump(now)
   const [early, setEarly] = useState(0)
   const skyRef = useRef<SeasonSky | null>(null)
+  const extras = useDecemberExtras()
 
   const sinceMidnight = season ? now - season.midnight : 0
   const mode: SkyMode | null = !season
@@ -152,17 +263,10 @@ export function SeasonLayer() {
     if (modeKey) skyRef.current?.setMode(JSON.parse(modeKey) as SkyMode)
   }, [modeKey])
 
-  if (!season) return null
+  if (!season) return <YearLayer />
 
   /** Turns the moving parts off (or back on) for the rest of the season. */
-  const toggle = () => {
-    offYear = off ? '' : String(season.year)
-    try {
-      if (offYear) localStorage.setItem(OFF_KEY, offYear)
-      else localStorage.removeItem(OFF_KEY)
-    } catch {}
-    for (const cb of offListeners) cb()
-  }
+  const toggle = () => setOff(off ? '' : String(season.year))
 
   const left = Math.ceil((season.midnight - now) / 1000)
   const finalCount = season.phase === 'nye' && left <= 10 && left > 0 ? left : 0
@@ -175,27 +279,15 @@ export function SeasonLayer() {
     setEarly(now)
   }
   const quip = bannerText(now, season, bump)
-  const joke = typeof quip !== 'string'
-  /* Every 7th swap admits defeat for a moment before the puns carry on. */
-  const tired = bump > 0 && bump % 7 === 0
-  const line = tired ? "ok, that's all of them. (it isn't)" : joke ? quip.q : quip
-  const punch = joke && !tired ? quip.a : ''
-  /*
-   * Steps the font down so any line fits in 2 balanced lines on a 375 px phone. A joke puts its punchline on its own
-   * line when both halves fit 1 line each, sizing by the longer half, else runs it on after the setup.
-   */
-  const split = !!punch && 2 * Math.max(line.length, punch.length) <= 90
-  const len = split ? 2 * Math.max(line.length, punch.length) : line.length + (punch ? punch.length + 1 : 0)
-  const size = len <= 45 ? 'text-lg' : len <= 80 ? 'text-base' : len <= 110 ? 'text-sm' : 'text-xs'
-  /** Steps to the next line on a tap or click. */
-  const next = () => {
-    playSound('flip')
-    setBump((b) => b + 1)
-  }
 
   return (
     <>
-      <MarginDoodles phase={season.phase} />
+      <MarginDoodles
+        phase={season.phase}
+        extra={extras.map((id) => (
+          <YearDoodles key={id} id={id} />
+        ))}
+      />
       <SeasonSounds count={finalCount} cheer={cheer} />
       {season.phase !== 'xmas' && (
         <BallDrop
@@ -206,35 +298,23 @@ export function SeasonLayer() {
           className="absolute top-[150px] left-[30px] z-[46] hidden cursor-pointer lg:block"
         />
       )}
-      <p
-        className="relative mx-auto -mt-2 mb-4 flex max-w-3xl items-center justify-center gap-2 text-center text-lg sm:mb-5"
-        style={{ color: 'var(--ink-accent)' }}
-      >
-        {season.phase !== 'xmas' && (
-          <BallDrop
-            p={ball}
-            year={season.year + 1}
-            height={92}
-            onClick={dropEarly}
-            className="-my-3 h-[60px] w-[66px] cursor-pointer lg:hidden"
-          />
-        )}
-        <span className={`min-w-0 cursor-pointer text-balance break-words select-none ${size}`} onClick={next}>
-          {line}
-          {season.phase === 'xmas' && (
-            <>
-              {' '}
-              <Tree />
-            </>
-          )}
-          {punch && (
-            <>
-              {split ? '' : ' '}
-              <span className={`font-semibold ${split ? 'block' : ''}`}>{punch}</span>
-            </>
-          )}
-        </span>
-      </p>
+      <PunLine
+        quip={quip}
+        bump={bump}
+        onNext={next}
+        lead={
+          season.phase !== 'xmas' && (
+            <BallDrop
+              p={ball}
+              year={season.year + 1}
+              height={92}
+              onClick={dropEarly}
+              className="-my-3 h-[60px] w-[66px] cursor-pointer lg:hidden"
+            />
+          )
+        }
+        tail={season.phase === 'xmas' && <Tree />}
+      />
       {(finalCount > 0 || cheer) && (
         <div
           aria-hidden
