@@ -162,8 +162,8 @@ export function Ornament({ id, len, w, h, material, size, style, className, dela
       st.rang = now
       ring(id, material, sz, force)
     }
-    if (still()) return
-    st.w = Math.max(-MAX_W, Math.min(MAX_W, st.w + dw))
+    const cap = still() ? MAX_W / 3 : MAX_W
+    st.w = Math.max(-cap, Math.min(cap, st.w + (still() ? dw / 2 : dw)))
     if (!st.raf) {
       st.t = now
       st.raf = requestAnimationFrame(frame)
@@ -296,11 +296,11 @@ export function Toy({ id, material, size, viewBox, w, h, style, className, alt, 
     last.current = now
     const swap = !!alt && !!box && !on
     ring(id, swap && altMaterial ? altMaterial : material, sz, Math.min(1, 0.4 + Math.hypot(...speed()) / 2000))
-    if (!still())
-      ref.current?.animate(
-        [{ transform: 'rotate(0)' }, { transform: 'rotate(-7deg) scale(1.06)' }, { transform: 'rotate(5deg)' }, {}],
-        { duration: 600, easing: 'ease-in-out' },
-      )
+    const a = still() ? 0.4 : 1
+    ref.current?.animate(
+      [{}, { transform: `rotate(${-7 * a}deg) scale(${1 + 0.06 * a})` }, { transform: `rotate(${5 * a}deg)` }, {}],
+      { duration: 600, easing: 'ease-in-out' },
+    )
     if (swap && box) {
       setFlipped(box.epoch)
       if (ref.current) box.flip(ref.current)
