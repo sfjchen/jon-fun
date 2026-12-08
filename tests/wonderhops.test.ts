@@ -1,12 +1,11 @@
+/** Tests answer matching and replay with explicit Wonderhops fixtures. */
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   WONDERHOPS_MAX_SCORE,
-  WONDERHOPS_MODES,
   WONDERHOPS_ROUNDS,
   replayWonderhops,
   scoreWonderhopsAnswer,
-  wonderhopsPromptsForDay,
   wonderhopsPuzzleNumber,
   wonderhopsSecondsForMode,
 } from '../src/lib/wonderhops'
@@ -17,21 +16,17 @@ test('wonderhopsPuzzleNumber increments daily from 2025-01-01', () => {
   assert.equal(wonderhopsPuzzleNumber('2025-01-02'), 2)
 })
 
-test('wonderhopsPromptsForDay returns 7 deterministic prompts per mode', () => {
-  for (const mode of WONDERHOPS_MODES) {
-    const a = wonderhopsPromptsForDay('2026-12-08', mode)
-    const b = wonderhopsPromptsForDay('2026-12-08', mode)
-    assert.equal(a.length, WONDERHOPS_ROUNDS)
-    assert.deepEqual(
-      a.map((p) => p.id),
-      b.map((p) => p.id),
-    )
-  }
-})
+const prompt = {
+  id: 'test-prompt',
+  prompt: 'Fixture question',
+  entries: [
+    { label: 'Common and early', popularity: 90, year: 1900 },
+    { label: 'Rare and late', popularity: 1, year: 2000 },
+  ],
+}
+const prompts = Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...prompt, id: `${prompt.id}-${i}` }))
 
 test('scoreWonderhopsAnswer scores sky vs abyss and past vs future', () => {
-  const prompts = wonderhopsPromptsForDay('2026-12-08', 'sky')
-  const prompt = prompts[0]!
   const top = [...prompt.entries].sort((a, b) => b.popularity - a.popularity)[0]!
   const rare = [...prompt.entries].sort((a, b) => a.popularity - b.popularity)[0]!
   const oldest = [...prompt.entries].sort((a, b) => a.year - b.year)[0]!
@@ -54,9 +49,8 @@ test('scoreWonderhopsAnswer scores sky vs abyss and past vs future', () => {
 })
 
 test('replayWonderhops sums 7 hops within [0, WONDERHOPS_MAX_SCORE]', () => {
-  const prompts = wonderhopsPromptsForDay('2026-12-08', 'past')
   const answers = prompts.map((p) => p.entries[0]!.label)
-  const { score, hops } = replayWonderhops('2026-12-08', 'past', answers)
+  const { score, hops } = replayWonderhops('past', answers, prompts)
   assert.equal(hops.length, WONDERHOPS_ROUNDS)
   assert.ok(score > 0 && score <= WONDERHOPS_MAX_SCORE)
 })
@@ -69,7 +63,6 @@ test('wonderhopsSecondsForMode uses 40s for abyss and 30s for other modes', () =
 })
 
 test('scoreWonderhopsAnswer rejects made-up answers with 0 points', () => {
-  const prompt = wonderhopsPromptsForDay('2026-12-08', 'abyss')[0]!
   const res = scoreWonderhopsAnswer(prompt, 'abyss', 'zzqa-invalid')
   assert.equal(res.accepted, false)
   assert.equal(res.score, 0)
@@ -83,9 +76,8 @@ test('scoreWonderhopsAnswer rejects made-up answers with 0 points', () => {
 })
 
 test('replayWonderhops uses fixture prompts and zeroes invalid or timed-out hops', () => {
-  const prompts = wonderhopsPromptsForDay('2026-12-08', 'sky')
   const answers = prompts.map((p, idx) => (idx === 0 ? 'zzqa-invalid' : idx === 1 ? '' : p.entries[0]!.label))
-  const { score, hops } = replayWonderhops('2026-12-08', 'sky', answers, prompts)
+  const { score, hops } = replayWonderhops('sky', answers, prompts)
   assert.equal(hops.length, WONDERHOPS_ROUNDS)
   assert.equal(hops[0]!.score, 0)
   assert.equal(hops[0]!.accepted, false)

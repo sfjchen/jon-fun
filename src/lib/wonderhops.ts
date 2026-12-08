@@ -1,5 +1,5 @@
 /**
- * Core game logic, daily prompt generation, and scoring for Wonderhops.
+ * Core answer matching and scoring for archived Wonderhops prompts.
  */
 
 export const WONDERHOPS_MODES = ['sky', 'abyss', 'past', 'future'] as const
@@ -58,225 +58,7 @@ export function wonderhopsPuzzleNumber(day: string): number {
   return Math.max(1, Math.floor((target - epoch) / 86400000) + 1)
 }
 
-function hashSeed(input: string): number {
-  let h = 2166136261
-  for (let i = 0; i < input.length; i++) {
-    h ^= input.charCodeAt(i)
-    h = Math.imul(h, 16777619)
-  }
-  return h >>> 0
-}
-
-function mulberry32(seed: number): () => number {
-  let a = seed >>> 0
-  return () => {
-    a |= 0
-    a = (a + 0x6d2b79f5) | 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-const PROMPT_BANK: WonderhopsPrompt[] = [
-  {
-    id: 'planet-moon',
-    prompt: 'Name a planet or moon in our solar system',
-    entries: [
-      { label: 'Mars', popularity: 96, year: -2000 },
-      { label: 'Earth', popularity: 92, year: -2000 },
-      { label: 'Jupiter', popularity: 85, year: -1000 },
-      { label: 'Saturn', popularity: 84, year: -1000 },
-      { label: 'Venus', popularity: 80, year: -2000 },
-      { label: 'Moon', aliases: ['luna'], popularity: 78, year: -3000 },
-      { label: 'Mercury', popularity: 72, year: -1000 },
-      { label: 'Uranus', popularity: 55, year: 1781 },
-      { label: 'Neptune', popularity: 54, year: 1846 },
-      { label: 'Titan', popularity: 32, year: 1655 },
-      { label: 'Europa', popularity: 28, year: 1610 },
-      { label: 'Enceladus', popularity: 14, year: 1789 },
-      { label: 'Triton', popularity: 12, year: 1846 },
-      { label: 'Phobos', popularity: 10, year: 1877 },
-      { label: 'Deimos', popularity: 8, year: 1877 },
-    ],
-  },
-  {
-    id: 'board-game',
-    prompt: 'Name a board game',
-    entries: [
-      { label: 'Monopoly', popularity: 95, year: 1935 },
-      { label: 'Chess', popularity: 93, year: 600 },
-      { label: 'Checkers', aliases: ['draughts'], popularity: 84, year: 1100 },
-      { label: 'Scrabble', popularity: 82, year: 1938 },
-      { label: 'Clue', aliases: ['cluedo'], popularity: 76, year: 1949 },
-      { label: 'Risk', popularity: 70, year: 1957 },
-      { label: 'Catan', aliases: ['settlers of catan'], popularity: 66, year: 1995 },
-      { label: 'Ticket to Ride', popularity: 50, year: 2004 },
-      { label: 'Backgammon', popularity: 45, year: -3000 },
-      { label: 'Go', aliases: ['weiqi', 'baduk'], popularity: 38, year: -500 },
-      { label: 'Wingspan', popularity: 22, year: 2019 },
-      { label: 'Azul', popularity: 20, year: 2017 },
-      { label: 'Senet', popularity: 8, year: -3100 },
-    ],
-  },
-  {
-    id: 'invention',
-    prompt: 'Name a major human invention',
-    entries: [
-      { label: 'Wheel', aliases: ['the wheel'], popularity: 95, year: -3500 },
-      { label: 'Internet', aliases: ['the internet'], popularity: 90, year: 1969 },
-      { label: 'Telephone', aliases: ['phone'], popularity: 88, year: 1876 },
-      { label: 'Lightbulb', aliases: ['light bulb'], popularity: 85, year: 1879 },
-      { label: 'Printing press', popularity: 78, year: 1440 },
-      { label: 'Airplane', aliases: ['aeroplane', 'plane'], popularity: 76, year: 1903 },
-      { label: 'Compass', popularity: 60, year: -200 },
-      { label: 'Steam engine', popularity: 55, year: 1712 },
-      { label: 'Smartphone', popularity: 68, year: 2007 },
-      { label: 'Transistor', popularity: 30, year: 1947 },
-      { label: 'CRISPR', popularity: 16, year: 2012 },
-    ],
-  },
-  {
-    id: 'instrument',
-    prompt: 'Name a musical instrument',
-    entries: [
-      { label: 'Piano', popularity: 95, year: 1700 },
-      { label: 'Guitar', popularity: 94, year: 1500 },
-      { label: 'Violin', popularity: 86, year: 1550 },
-      { label: 'Drums', aliases: ['drum'], popularity: 84, year: -5500 },
-      { label: 'Flute', popularity: 74, year: -35000 },
-      { label: 'Trumpet', popularity: 70, year: -1500 },
-      { label: 'Saxophone', popularity: 62, year: 1846 },
-      { label: 'Harp', popularity: 52, year: -3000 },
-      { label: 'Cello', popularity: 48, year: 1550 },
-      { label: 'Theremin', popularity: 14, year: 1920 },
-      { label: 'Oboe', popularity: 24, year: 1650 },
-      { label: 'Synthesizer', aliases: ['synth'], popularity: 35, year: 1964 },
-    ],
-  },
-  {
-    id: 'programming-lang',
-    prompt: 'Name a programming language',
-    entries: [
-      { label: 'Python', popularity: 96, year: 1991 },
-      { label: 'JavaScript', aliases: ['js'], popularity: 94, year: 1995 },
-      { label: 'Java', popularity: 88, year: 1995 },
-      { label: 'C++', aliases: ['cpp'], popularity: 82, year: 1985 },
-      { label: 'C', popularity: 80, year: 1972 },
-      { label: 'TypeScript', aliases: ['ts'], popularity: 72, year: 2012 },
-      { label: 'Rust', popularity: 64, year: 2010 },
-      { label: 'Go', aliases: ['golang'], popularity: 60, year: 2009 },
-      { label: 'Fortran', popularity: 35, year: 1957 },
-      { label: 'COBOL', popularity: 28, year: 1959 },
-      { label: 'Lisp', popularity: 25, year: 1958 },
-      { label: 'Zig', popularity: 14, year: 2016 },
-      { label: 'Mojo', popularity: 10, year: 2023 },
-    ],
-  },
-  {
-    id: 'landmark',
-    prompt: 'Name a famous world landmark',
-    entries: [
-      { label: 'Eiffel Tower', popularity: 96, year: 1889 },
-      { label: 'Statue of Liberty', popularity: 92, year: 1886 },
-      { label: 'Great Wall of China', aliases: ['great wall'], popularity: 88, year: -220 },
-      { label: 'Pyramids of Giza', aliases: ['pyramids', 'great pyramid'], popularity: 86, year: -2560 },
-      { label: 'Colosseum', popularity: 82, year: 80 },
-      { label: 'Taj Mahal', popularity: 80, year: 1648 },
-      { label: 'Big Ben', popularity: 74, year: 1859 },
-      { label: 'Sydney Opera House', popularity: 66, year: 1973 },
-      { label: 'Stonehenge', popularity: 62, year: -2500 },
-      { label: 'Burj Khalifa', popularity: 58, year: 2010 },
-      { label: 'Petra', popularity: 34, year: -300 },
-      { label: 'Sphere', aliases: ['las vegas sphere'], popularity: 22, year: 2023 },
-    ],
-  },
-  {
-    id: 'sport',
-    prompt: 'Name a sport',
-    entries: [
-      { label: 'Soccer', aliases: ['football'], popularity: 96, year: 1863 },
-      { label: 'Basketball', popularity: 92, year: 1891 },
-      { label: 'Tennis', popularity: 86, year: 1873 },
-      { label: 'Baseball', popularity: 84, year: 1846 },
-      { label: 'Golf', popularity: 76, year: 1457 },
-      { label: 'Swimming', popularity: 74, year: -2500 },
-      { label: 'Boxing', popularity: 68, year: -688 },
-      { label: 'Cricket', popularity: 66, year: 1598 },
-      { label: 'Volleyball', popularity: 60, year: 1895 },
-      { label: 'Pickleball', popularity: 42, year: 1965 },
-      { label: 'Curling', popularity: 26, year: 1541 },
-      { label: 'Padel', popularity: 18, year: 1969 },
-    ],
-  },
-  {
-    id: 'fruit',
-    prompt: 'Name a fruit',
-    entries: [
-      { label: 'Apple', popularity: 98, year: -4000 },
-      { label: 'Banana', popularity: 95, year: -5000 },
-      { label: 'Orange', popularity: 90, year: -2500 },
-      { label: 'Strawberry', popularity: 86, year: 1750 },
-      { label: 'Grape', aliases: ['grapes'], popularity: 80, year: -6000 },
-      { label: 'Mango', popularity: 72, year: -2000 },
-      { label: 'Pineapple', popularity: 70, year: -1200 },
-      { label: 'Watermelon', popularity: 68, year: -2000 },
-      { label: 'Kiwi', popularity: 54, year: 1904 },
-      { label: 'Dragonfruit', aliases: ['dragon fruit', 'pitaya'], popularity: 28, year: 1990 },
-      { label: 'Yuzu', popularity: 14, year: 700 },
-      { label: 'Rambutan', popularity: 12, year: 1200 },
-    ],
-  },
-  {
-    id: 'video-game',
-    prompt: 'Name a video game',
-    entries: [
-      { label: 'Minecraft', popularity: 96, year: 2011 },
-      { label: 'Mario', aliases: ['super mario', 'super mario bros'], popularity: 92, year: 1985 },
-      { label: 'Tetris', popularity: 90, year: 1984 },
-      { label: 'Fortnite', popularity: 86, year: 2017 },
-      { label: 'Pac-Man', aliases: ['pacman'], popularity: 84, year: 1980 },
-      { label: 'Pong', popularity: 72, year: 1972 },
-      { label: 'Zelda', aliases: ['the legend of zelda'], popularity: 78, year: 1986 },
-      { label: 'Elden Ring', popularity: 56, year: 2022 },
-      { label: 'Balatro', popularity: 24, year: 2024 },
-      { label: 'Spacewar!', aliases: ['spacewar'], popularity: 10, year: 1962 },
-    ],
-  },
-  {
-    id: 'social-platform',
-    prompt: 'Name a social media platform',
-    entries: [
-      { label: 'Instagram', popularity: 96, year: 2010 },
-      { label: 'TikTok', popularity: 94, year: 2016 },
-      { label: 'Facebook', popularity: 92, year: 2004 },
-      { label: 'YouTube', popularity: 90, year: 2005 },
-      { label: 'Twitter', aliases: ['x'], popularity: 88, year: 2006 },
-      { label: 'Reddit', popularity: 76, year: 2005 },
-      { label: 'LinkedIn', popularity: 72, year: 2003 },
-      { label: 'Snapchat', popularity: 70, year: 2011 },
-      { label: 'Myspace', popularity: 45, year: 2003 },
-      { label: 'Bluesky', popularity: 28, year: 2023 },
-      { label: 'Threads', popularity: 34, year: 2023 },
-      { label: 'SixDegrees', popularity: 6, year: 1997 },
-    ],
-  },
-]
-
-/** Returns the 7 deterministic prompts for a given day and mode. */
-export function wonderhopsPromptsForDay(day: string, mode: WonderhopsMode): WonderhopsPrompt[] {
-  const rng = mulberry32(hashSeed(`${day}:${mode}`))
-  const pool = [...PROMPT_BANK]
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1))
-    const a = pool[i]!
-    const b = pool[j]!
-    pool[i] = b
-    pool[j] = a
-  }
-  return pool.slice(0, WONDERHOPS_ROUNDS)
-}
-
+/** Normalizes case, accents, and whitespace for answer matching. */
 function normalizeAnswer(raw: string): string {
   return raw
     .normalize('NFD')
@@ -367,12 +149,10 @@ export function scoreWonderhopsAnswer(
 
 /** Replays a full 7-hop Wonderhops run and returns total score and per-hop results. */
 export function replayWonderhops(
-  day: string,
   mode: WonderhopsMode,
   answers: string[],
-  promptsOverride?: readonly WonderhopsPrompt[],
+  prompts: readonly WonderhopsPrompt[],
 ): { score: number; hops: WonderhopsHopResult[] } {
-  const prompts = promptsOverride ?? wonderhopsPromptsForDay(day, mode)
   const hops = prompts.map((p, i) => scoreWonderhopsAnswer(p, mode, answers[i] ?? ''))
   const score = hops.reduce((sum, h) => sum + h.score, 0)
   return { score, hops }

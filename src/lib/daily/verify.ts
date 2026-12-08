@@ -482,7 +482,7 @@ export const VERIFIERS: Record<GameId, Verifier> = {
     }),
     async (day, moves, sent) => {
       const sheet = await wonderhopsForDay(day)
-      const { score, hops } = replayWonderhops(day, moves.mode, moves.answers, sheet.prompts[moves.mode])
+      const { score, hops } = replayWonderhops(moves.mode, moves.answers, sheet.prompts[moves.mode])
       const solvedCount = hops.filter((h) => h.score > 0).length
       return {
         score,

@@ -16,7 +16,6 @@ import {
   replayWonderhops,
   scoreWonderhopsAnswer,
   wonderhopsModeMeta,
-  wonderhopsPromptsForDay,
   wonderhopsSecondsForMode,
   type WonderhopsHopResult,
   type WonderhopsMode,
@@ -69,8 +68,7 @@ function restoreWonderhopsRun(puzzle: WonderhopsPuzzle, storageKey: string) {
       return null
     }
     if (parsed.answers.length !== WONDERHOPS_ROUNDS) return null
-    const prompts = puzzle.prompts?.[parsed.mode] ?? wonderhopsPromptsForDay(puzzle.date, parsed.mode)
-    const replayed = replayWonderhops(puzzle.date, parsed.mode, parsed.answers, prompts)
+    const replayed = replayWonderhops(parsed.mode, parsed.answers, puzzle.prompts[parsed.mode])
     return {
       mode: parsed.mode,
       answers: parsed.answers,
@@ -103,10 +101,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   const timeoutHandledForHop = useRef<number>(-1)
 
   const modeDuration = wonderhopsSecondsForMode(mode)
-  const prompts = useMemo(
-    () => puzzle.prompts?.[mode] ?? wonderhopsPromptsForDay(puzzle.date, mode),
-    [mode, puzzle.date, puzzle.prompts],
-  )
+  const prompts = puzzle.prompts[mode]
   const currentPrompt = prompts[hopIndex]
   const meta = wonderhopsModeMeta(mode)
   const totalScore = results.reduce((sum, r) => sum + r.score, 0)
@@ -151,7 +146,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
 
       if (hopIndex + 1 >= WONDERHOPS_ROUNDS) {
         setFinished(true)
-        const finalReplay = replayWonderhops(puzzle.date, mode, nextAnswers, prompts)
+        const finalReplay = replayWonderhops(mode, nextAnswers, prompts)
         const solved = finalReplay.hops.filter((h) => h.score > 0).length
         try {
           localStorage.setItem(storageKey, JSON.stringify({ mode, answers: nextAnswers, seconds: totalSeconds }))
@@ -168,7 +163,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
         setSecondsLeft(wonderhopsSecondsForMode(mode))
       }
     },
-    [answers, hopIndex, mode, onFinish, prompts, puzzle.date, results, storageKey, totalSeconds],
+    [answers, hopIndex, mode, onFinish, prompts, results, storageKey, totalSeconds],
   )
 
   // Tick 1-second countdown without triggering state transitions inside state updater
