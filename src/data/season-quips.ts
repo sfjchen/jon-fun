@@ -3,13 +3,14 @@
  * lead). Each day shows 1 line, the same for every visitor, walking a theme's bank from its first day, and tapping the
  * line steps to the next one. A line is a one-liner, or a { q, a } joke shown with its punchline.
  * A single-day holiday shows its best line on the day and, with 2+ lines, its second on the day before. `general`
- * holds any-day lines; eid, holi, juneteenth, muertos and crossword still hold placeholders.
+ * holds any-day lines; eid, holi, juneteenth, muertos and crossword still hold placeholders. Any past day's lines
+ * can be listed again, so the Daily drawer shows the line a picked day had.
  */
 
 /** Names 1 line: a one-liner, or a setup and its punchline. */
 export type Quip = string | { q: string; a: string }
 
-import { holidayOn } from '@/lib/season'
+import { holidayOn, seasonAt, yearThemeAt } from '@/lib/season'
 
 /** Holds the lines for each theme. */
 export const QUIPS = {
@@ -452,4 +453,39 @@ export function seasonQuip(
   const own = QUIPS[theme].length
   if (!long || k + bump < own) return dailyQuip(theme, k, bump)
   return dailyQuip('general', k + bump - own)
+}
+
+/**
+ * Returns the pun line for a moment with `bump` swaps: December's season bank (Christmas from Dec 1, New Year's Eve
+ * from Dec 26, New Year's Day from Jan 1), else the year theme's. A base season walks its own bank, then the any-day
+ * bank, and a holiday run is ranked best first from its main day.
+ */
+export function quipAt(now: number, bump = 0): Quip {
+  const date = new Date(now)
+  const s = seasonAt(now)
+  if (s?.phase === 'xmas') return seasonQuip(date, 'christmas', new Date(s.year, 11, 1), bump)
+  if (s?.phase === 'nye') return seasonQuip(date, 'nye', new Date(s.year, 11, 26), bump)
+  if (s) return seasonQuip(date, 'newYear', new Date(s.year + 1, 0, 1), bump)
+  const t = yearThemeAt(now)!
+  const base = t.id === 'winter' || t.id === 'spring' || t.id === 'summer' || t.id === 'fall'
+  return seasonQuip(date, t.id, t.start, bump, base, !base)
+}
+
+/**
+ * Lists a YYYY-MM-DD day's lines in the order the pun line showed them, the day's own line first and then each swap,
+ * until its bank wraps back to a line already listed or 40 lines.
+ */
+export function dayQuips(day: string): Quip[] {
+  const [y, m, d] = day.split('-').map(Number)
+  const noon = new Date(y!, m! - 1, d!, 12).getTime()
+  const out: Quip[] = []
+  const seen = new Set<string>()
+  for (let b = 0; out.length < 40; b++) {
+    const q = quipAt(noon, b)
+    const k = JSON.stringify(q)
+    if (seen.has(k)) break
+    seen.add(k)
+    out.push(q)
+  }
+  return out
 }

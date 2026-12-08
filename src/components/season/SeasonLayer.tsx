@@ -19,7 +19,7 @@ import {
   useYearTheme,
   type Season,
 } from '@/lib/season'
-import { seasonQuip, type Quip } from '@/data/season-quips'
+import { quipAt, type Quip } from '@/data/season-quips'
 import { BallDrop, MarginDoodles, Tree } from './doodles'
 import { SeasonSky, type SkyMode } from './sky'
 import { YearDoodles } from './themes'
@@ -99,10 +99,7 @@ function useReducedMotion(): boolean {
  * countdowns before that sit quietly in the header. Bump steps to later puns.
  */
 function bannerText(now: number, s: Season, bump: number): Quip {
-  if (s.phase === 'nye' && s.midnight - now < 3_600_000) return countdownText(now, s)
-  if (s.phase === 'xmas') return seasonQuip(new Date(now), 'christmas', new Date(s.year, 11, 1), bump)
-  if (s.phase === 'nye') return seasonQuip(new Date(now), 'nye', new Date(s.year, 11, 26), bump)
-  return seasonQuip(new Date(now), 'newYear', new Date(s.year + 1, 0, 1), bump)
+  return s.phase === 'nye' && s.midnight - now < 3_600_000 ? countdownText(now, s) : quipAt(now, bump)
 }
 
 /** Renders the quiet countdown for the header (days to Christmas, time to the new year), or nothing. */
@@ -200,8 +197,7 @@ function YearLayer() {
   const [bump, next] = useDayBump(now)
   const off = useSyncExternalStore(subscribeOff, readOff, () => '') === DOODLES_OFF
   if (!theme) return null
-  const base = theme.id === 'winter' || theme.id === 'spring' || theme.id === 'summer' || theme.id === 'fall'
-  const quip = seasonQuip(new Date(now), theme.id, theme.start, bump, base, !base)
+  const quip = quipAt(now, bump)
   return (
     <>
       {!off && <YearDoodles id={theme.id} />}

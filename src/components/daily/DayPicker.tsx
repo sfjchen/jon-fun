@@ -28,12 +28,14 @@ type DayPickerProps = {
   className?: string
   /** Makes the arrow keys step days whenever the picker is on screen, for pages where nothing else uses them. */
   keys?: boolean
+  /** Stretches the picker across its row, the date field taking the room between the arrows and Today. */
+  fill?: boolean
 }
 
 /** Shared box for the joined arrows and date field, so each arrow is a full-height button, not just its glyph. */
 const arrow =
-  'flex w-7 items-center justify-center text-lg leading-none hover:bg-[var(--ink-border)]/40 disabled:pointer-events-none ' +
-  'disabled:opacity-30 sm:w-9'
+  'flex items-center justify-center text-lg leading-none hover:bg-[var(--ink-border)]/40 disabled:pointer-events-none ' +
+  'disabled:opacity-30'
 
 /**
  * Renders the arrows and date field as 1 joined box, plus a Today button off today, calling `go` with any valid day
@@ -47,6 +49,7 @@ export default function DayPicker({
   go: pick,
   className = '',
   keys = false,
+  fill = false,
 }: DayPickerProps) {
   const go = (d: string) => (playSound('tick'), pick(d))
   const nav = useRef<HTMLElement>(null)
@@ -93,12 +96,17 @@ export default function DayPicker({
     <nav
       ref={nav}
       aria-label="Puzzle date"
-      className={`flex shrink-0 items-center gap-1 text-sm sm:gap-1.5 ${className}`}
+      className={`flex shrink-0 items-center text-sm ${fill ? 'w-full gap-1.5' : 'gap-1 sm:gap-1.5'} ${className}`}
     >
-      <div className="flex h-9 items-stretch divide-x divide-[var(--ink-border)] overflow-hidden rounded-lg border border-[var(--ink-border)]">
+      <div
+        className={
+          'flex h-9 items-stretch divide-x divide-[var(--ink-border)] overflow-hidden rounded-lg border ' +
+          `border-[var(--ink-border)] ${fill ? 'min-w-0 flex-1' : ''}`
+        }
+      >
         <button
           type="button"
-          className={arrow}
+          className={`${arrow} ${fill ? 'w-10' : 'w-7 sm:w-9'}`}
           aria-label="Previous day"
           title="Shift+←"
           data-keys={keys ? 'ArrowLeft' : undefined}
@@ -111,7 +119,10 @@ export default function DayPicker({
           type="date"
           aria-label="Puzzle date"
           title="Pick a day"
-          className="w-[5.25rem] bg-transparent px-1 text-xs sm:w-[8.25rem] sm:px-2 sm:text-sm max-sm:[&::-webkit-calendar-picker-indicator]:hidden"
+          className={
+            'bg-transparent px-1 sm:px-2 max-sm:[&::-webkit-calendar-picker-indicator]:hidden ' +
+            (fill ? 'min-w-0 flex-1 text-center text-sm' : 'w-[5.25rem] text-xs sm:w-[8.25rem] sm:text-sm')
+          }
           // The calendar icon is hidden on a phone to save width, so a tap on the date opens the picker.
           onClick={(e) => {
             try {
@@ -130,7 +141,7 @@ export default function DayPicker({
         />
         <button
           type="button"
-          className={arrow}
+          className={`${arrow} ${fill ? 'w-10' : 'w-7 sm:w-9'}`}
           aria-label="Next day"
           title="Shift+→"
           data-keys={keys ? 'ArrowRight' : undefined}
@@ -144,7 +155,10 @@ export default function DayPicker({
         <button
           type="button"
           data-keys={keys ? 't' : undefined}
-          className="h-9 rounded-lg border border-[var(--ink-border)] px-2 text-xs font-medium hover:bg-[var(--ink-border)]/40 sm:px-2.5"
+          className={
+            'h-9 rounded-lg border border-[var(--ink-border)] font-medium hover:bg-[var(--ink-border)]/40 ' +
+            (fill ? 'shrink-0 px-3 text-sm' : 'px-2 text-xs sm:px-2.5')
+          }
           onClick={() => go(today)}
         >
           Today

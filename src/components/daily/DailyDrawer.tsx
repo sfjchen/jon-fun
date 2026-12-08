@@ -13,6 +13,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ViewTransition, useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
+import dynamic from 'next/dynamic'
 import DayPicker from '@/components/daily/DayPicker'
 import { titleTransition } from '@/components/daily/DayNav'
 import PlayerName from '@/components/PlayerName'
@@ -43,6 +44,9 @@ import {
   type Shelf,
 } from '@/lib/results'
 import { streaks } from '@/lib/score-stats'
+
+/** A past day's riddle and pun line, loaded only once a past day is picked so the riddle bank stays out of the page. */
+const DayQuips = dynamic(() => import('@/components/daily/DayQuips'), { ssr: false })
 
 /**
  * Loads the group's last 60 days once for the button's count and streak, and polls the selected day only while the
@@ -477,41 +481,41 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
             <div {...sheet} className="-mx-4 -mt-2 touch-none px-4 pt-2 sm:hidden">
               <div aria-hidden className="mx-auto mb-2 h-1.5 w-10 rounded-full bg-[var(--ink-border)]" />
             </div>
-            {/* The close button sits in the corner, so on a phone a past day's Today button wraps the picker to a 2nd line. */}
-            <div
-              {...sheet}
-              className="relative mb-3 flex touch-none flex-wrap items-center gap-1 gap-y-2 pr-11 sm:mb-4 sm:touch-auto"
-            >
+            {/* The shelf pills and close button share the 1st row and the day picker fills the 2nd, so nothing jumps
+                when a past day's Today button appears. */}
+            <div {...sheet} className="mb-3 touch-none space-y-2 sm:mb-4 sm:touch-auto">
               <h2 className="sr-only">{title} games</h2>
-              <div role="tablist" aria-label="Shelf" className="flex rounded-full bg-[var(--ink-paper)] p-0.5">
-                {(['daily', 'beta'] as const).map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    role="tab"
-                    aria-selected={s === shelf}
-                    onClick={() => {
-                      playSound('flip')
-                      setChosen(s)
-                    }}
-                    className={
-                      'rounded-full px-2.5 py-1.5 text-[15px] font-bold tracking-tight sm:px-3 sm:text-base ' +
-                      (s === shelf ? 'bg-[var(--ink-text)] text-[var(--ink-bg)]' : 'text-[var(--ink-muted)]')
-                    }
-                  >
-                    {SHELVES[s].title}
-                  </button>
-                ))}
+              <div className="flex items-center justify-between gap-2">
+                <div role="tablist" aria-label="Shelf" className="flex h-9 rounded-full bg-[var(--ink-paper)] p-0.5">
+                  {(['daily', 'beta'] as const).map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      role="tab"
+                      aria-selected={s === shelf}
+                      onClick={() => {
+                        playSound('flip')
+                        setChosen(s)
+                      }}
+                      className={
+                        'rounded-full px-3 text-[15px] font-bold tracking-tight sm:px-3.5 sm:text-base ' +
+                        (s === shelf ? 'bg-[var(--ink-text)] text-[var(--ink-bg)]' : 'text-[var(--ink-muted)]')
+                      }
+                    >
+                      {SHELVES[s].title}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={dismiss}
+                  aria-label="Close"
+                  className="h-9 w-9 shrink-0 rounded-full border border-[color-mix(in_srgb,var(--ink-text)_22%,transparent)] text-2xl leading-none hover:bg-[var(--ink-paper)]"
+                >
+                  ×
+                </button>
               </div>
-              <DayPicker day={sel} today={now} minDay={FIRST_DAY} go={setPicked} className="ml-auto" keys />
-              <button
-                type="button"
-                onClick={dismiss}
-                aria-label="Close"
-                className="absolute top-0 -right-1 h-10 w-10 shrink-0 rounded-full border border-[color-mix(in_srgb,var(--ink-text)_22%,transparent)] text-2xl leading-none hover:bg-[var(--ink-paper)]"
-              >
-                ×
-              </button>
+              <DayPicker day={sel} today={now} minDay={FIRST_DAY} go={setPicked} fill keys />
             </div>
             {player ? (
               <p className="mb-4 text-sm text-[var(--ink-muted)]">
@@ -555,6 +559,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                 Add a name to save scores: <PlayerName />
               </p>
             )}
+            {now && sel < now && <DayQuips day={sel} onOpen={close} />}
             {/* 2 columns, and a last tile left alone on its row spans both, so any number of games fills the grid. */}
             <ul className={grid}>
               {ids.filter((g) => !COLLAB_IDS.includes(g)).map(tile)}
