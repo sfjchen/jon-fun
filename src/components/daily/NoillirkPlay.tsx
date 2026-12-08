@@ -280,7 +280,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
 
       {/* Ready screen */}
       {phase === 'ready' && (
-        <div className="rounded-2xl border border-slate-800 bg-[#0f172a] p-6 text-center text-slate-100 shadow-lg space-y-4">
+        <div className="rounded-2xl border border-[#2a3466] bg-[#151c44] p-6 text-center text-slate-100 shadow-lg space-y-4">
           <h2 className="font-lora text-xl font-semibold">Classic Daily #{edition}</h2>
           <p className="text-sm text-[var(--ink-muted)]">
             10 prompts, 30 seconds each. Name an answer from the crowd — rarer accepted answers score more points,
@@ -305,7 +305,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
 
       {/* Playing screen */}
       {phase === 'playing' && currentPrompt && (
-        <div className="rounded-2xl border border-slate-800 bg-[#0f172a] p-6 text-slate-100 shadow-lg space-y-5">
+        <div className="rounded-2xl border border-[#2a3466] bg-[#151c44] p-6 text-slate-100 shadow-lg space-y-5">
           <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-muted)]">
             <span>
               Round {roundIndex + 1} of {NOILLIRK_ROUNDS}

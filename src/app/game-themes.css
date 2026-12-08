@@ -1572,3 +1572,82 @@
     animation: none;
   }
 }
+
+/* Noillirk (Crowdict): #0E1330 midnight navy, gold/indigo accents, crisp card pop */
+[data-game-theme='noillirk'] {
+  --ink-paper: #0e1330;
+  --ink-text: #f1f5f9;
+  --ink-muted: #94a3b8;
+  --ink-border: #2a3466;
+  --ink-card: #151c44;
+  --ink-accent: #f59e0b;
+  background-color: #0e1330;
+  color: #f1f5f9;
+}
+
+/* Statlas (Geographido): crisp indigo #454bb8 on light #f4f5fc */
+[data-game-theme='statlas'] {
+  --ink-paper: #f4f5fc;
+  --ink-text: #1e2238;
+  --ink-muted: #5c638a;
+  --ink-border: #d7dbf2;
+  --ink-card: #ffffff;
+  --ink-accent: #454bb8;
+  background-color: #f4f5fc;
+  color: #1e2238;
+}
+
+/* World Warp (Geographido): deep navy #2a2550 accent on #f4f5fc */
+[data-game-theme='world-warp'] {
+  --ink-paper: #f4f5fc;
+  --ink-text: #1e2238;
+  --ink-muted: #5c638a;
+  --ink-border: #d7dbf2;
+  --ink-card: #ffffff;
+  --ink-accent: #2a2550;
+  background-color: #f4f5fc;
+  color: #1e2238;
+}
+
+/* Pyralinks: #21071b deep plum, #cfc6cc lilac ink, #f97316 orange accent */
+[data-game-theme='pyralinks'] {
+  --ink-paper: #21071b;
+  --ink-text: #f5eef3;
+  --ink-muted: #cfc6cc;
+  --ink-border: #4a1e3f;
+  --ink-card: #2e0d26;
+  --ink-accent: #f97316;
+  background-color: #21071b;
+  color: #f5eef3;
+}
+
+/* Wonderhops: #090E15 deep space, #0ea5e9 cyan accent */
+[data-game-theme='wonderhops'] {
+  --ink-paper: #090e15;
+  --ink-text: #f1f5f9;
+  --ink-muted: #94a3b8;
+  --ink-border: #1e293b;
+  --ink-card: #0f1724;
+  --ink-accent: #0ea5e9;
+  background-color: #090e15;
+  color: #f1f5f9;
+}
+
+@keyframes clone-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[data-game-theme='noillirk'] section,
+[data-game-theme='statlas'] section,
+[data-game-theme='world-warp'] section,
+[data-game-theme='pyralinks'] section,
+[data-game-theme='wonderhops'] section {
+  animation: clone-card-in 200ms ease-out;
+}
