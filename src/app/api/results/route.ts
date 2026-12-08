@@ -4,9 +4,11 @@ import {
   GAMES,
   GAME_IDS,
   GUEST,
+  PLACEHOLDER_NAME,
   RETIRED_IDS,
   SCORING_VERSION,
   likeName,
+  playerLabel,
   type GameId,
   type RetiredId,
 } from '@/lib/results'
@@ -14,6 +16,7 @@ import { score as beeScore } from '@/lib/spelling-bee'
 import { firstDay, isNytGame, siteDay, validDay } from '@/lib/daily'
 import { rateLimited } from '@/lib/api-guards'
 import { supabaseAdmin } from '@/lib/supabase'
+import { SYNC_DEVICES_TABLE } from '@/lib/syncAccess'
 import { VERIFIERS } from '@/lib/daily/verify'
 import { DEVICE_KINDS, tidyName } from '@/lib/syncIdentity'
 const group = z.string().regex(/^[a-z0-9-]{3,32}$/)
@@ -91,7 +94,29 @@ export async function POST(req: Request) {
     score = game.score
   // Names are unique per board regardless of case and spacing, so "jon" on a phone files under an existing "Jon".
   // A unique index on the lowercased name backs this when 2 devices post a new name at the same moment.
-  const clean = tidyName(b.name)
+  let clean = tidyName(b.name)
+  // A placeholder name ("Anonymous", "no name") files under the board's next free Player, Player1, Player2, kept per
+  // device, so nameless players never share a row. The device takes the label on its next visit, as after a rename.
+  if (PLACEHOLDER_NAME.test(clean)) {
+    const taken = await supabaseAdmin
+      .from('game_results')
+      .select('name,device_id')
+      .eq('group_code', b.group)
+      .ilike('name', 'player%')
+    if (taken.error)
+      return NextResponse.json({ error: 'Could not save score. It remains queued on your device.' }, { status: 503 })
+    const labels = taken.data.filter((r) => /^player\d*$/i.test(r.name))
+    const used = new Set(labels.map((r) => r.name.toLowerCase()))
+    let i = 0
+    while (used.has(playerLabel(i).toLowerCase())) i++
+    const label = (b.deviceId && labels.find((r) => r.device_id === b.deviceId)?.name) || playerLabel(i)
+    if (b.deviceId && label !== clean)
+      await supabaseAdmin
+        .from(SYNC_DEVICES_TABLE)
+        .update({ player_name: label, label, player_was: clean })
+        .eq('device_id', b.deviceId)
+    clean = label
+  }
   const same = await supabaseAdmin
     .from('game_results')
     .select('name')
