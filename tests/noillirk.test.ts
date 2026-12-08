@@ -12,9 +12,12 @@ import { noillirkVerifier } from '../src/lib/daily/verify'
 import {
   cleanNoillirkText,
   isValidNoillirkGuess,
+  matchNoillirkAnswer,
   NOILLIRK_MAX_ANSWER_LENGTH,
   NOILLIRK_MAX_POINTS,
   NOILLIRK_ROUND_MS,
+  noillirkAltitude,
+  noillirkFormatAltitude,
   noillirkPeople,
   noillirkPercentile,
   noillirkRunKey,
@@ -23,6 +26,7 @@ import {
   noillirkTitle,
   noillirkTopAnswers,
   noillirkTopPercent,
+  noillirkZone,
   normalizeNoillirkAnswer,
   replayNoillirk,
   scoreNoillirkRound,
@@ -59,10 +63,12 @@ test('Noillirk scores all #1 answers to the 2500 cap on real 2026-12-01 board', 
   assert.equal(res.people, 100)
   assert.deepEqual(res.bands, [0, 0, 0, 0, 10])
   assert.equal(noillirkTitle(res.rounds), 'Mind Reader')
+  const share = noillirkShareText({ editionId: todayFixture.editionId }, res)
   assert.equal(
-    noillirkShareText({ editionId: todayFixture.editionId }, res),
-    `Noillirk #${todayFixture.editionId} · 🧍100/100\n🟡🟡🟡🟡🟡🟡🟡🟡🟡🟡\nMind Reader\nsfjc.dev/games/noillirk`,
+    share,
+    `Noillirk #${todayFixture.editionId} · 14.0 km\nThe Jet Stream\n🟡🟡🟡🟡🟡🟡🟡🟡🟡🟡\nMind Reader\nsfjc.dev/games/noillirk`,
   )
+  assert.equal(noillirkSharedScore(share, '2026-12-01'), NOILLIRK_MAX_POINTS)
 })
 
 test('Noillirk applies weights [1,1,2,2,2,3,3,3,4,4], bands [10,25,50,75,100] and real 2026-12-01 board', () => {
@@ -228,10 +234,12 @@ test('Noillirk sums per-round people rather than flooring total score (matches l
   assert.equal(lowPeople.score, 30)
   assert.equal(noillirkPeople(30), 1)
   assert.equal(lowPeople.people, 0)
+  const lowShare = noillirkShareText({ editionId: 48 }, lowPeople)
   assert.equal(
-    noillirkShareText({ editionId: 48 }, lowPeople),
-    'Noillirk #48 · 🧍0/100\n⚪⚫⚪⚫⚫⚫⚫⚫⚫⚫\nFree Thinker\nsfjc.dev/games/noillirk',
+    lowShare,
+    'Noillirk #48 · 2m\nThe Pond Path\n⚪⚫⚪⚫⚫⚫⚫⚫⚫⚫\nFree Thinker\nsfjc.dev/games/noillirk',
   )
+  assert.equal(noillirkSharedScore(lowShare, '2026-12-01'), 30)
 })
 
 test('Noillirk computes live percentile (with people tie-break), Top % badge and end titles', () => {
@@ -387,4 +395,46 @@ test('Noillirk is registered in daily firstDay, VERIFIERS, and GAME_KEYS', async
   assert.equal(firstDay('noillirk'), '2026-10-15')
   assert.equal(typeof VERIFIERS.noillirk, 'object')
   assert.ok(Array.isArray(GAME_KEYS.noillirk) && GAME_KEYS.noillirk.length > 0)
+})
+
+test('Noillirk resolves unambiguous plurals and typos, refuses ambiguous/unrelated words, and maps Sky Climb altitudes', () => {
+  const prompt = {
+    id: 'test-countries',
+    text: 'Name a country or landmark',
+    board: [
+      { aid: 1, canonical: 'Brazil', band: 4 as const },
+      { aid: 2, canonical: 'United States', band: 3 as const },
+      { aid: 3, canonical: 'Australia', band: 2 as const },
+      { aid: 4, canonical: 'Ferris Wheel', band: 1 as const },
+      { aid: 5, canonical: 'Atlas', band: 0 as const },
+      { aid: 6, canonical: 'Sable', band: 0 as const },
+      { aid: 7, canonical: 'Table', band: 0 as const },
+    ],
+  }
+
+  // Exact match, unambiguous plural/singular, and unambiguous typos
+  assert.equal(matchNoillirkAnswer(prompt, 'Brazil')?.canonical, 'Brazil')
+  assert.equal(matchNoillirkAnswer(prompt, 'Brazli')?.canonical, 'Brazil')
+  assert.equal(matchNoillirkAnswer(prompt, 'Brasil')?.canonical, 'Brazil')
+  assert.equal(matchNoillirkAnswer(prompt, 'United State')?.canonical, 'United States')
+  assert.equal(matchNoillirkAnswer(prompt, 'Ferris Wheels')?.canonical, 'Ferris Wheel')
+
+  // Unrelated words and distinct-country traps must refuse
+  assert.equal(matchNoillirkAnswer(prompt, 'Atlantis'), null)
+  assert.equal(matchNoillirkAnswer(prompt, 'Austria'), null)
+  // Ambiguous distance-1 tie across "Sable" and "Table" must refuse
+  assert.equal(matchNoillirkAnswer(prompt, 'Cable'), null)
+
+  // Off-board (band 0) at 2x weight earns 20 pts; null (pass/timeout) earns 0
+  assert.equal(scoreNoillirkRound(prompt, 0, 'Brazil').points, 100)
+  assert.equal(scoreNoillirkRound(prompt, 3, 'Atlas').points, 20)
+  assert.equal(scoreNoillirkRound(prompt, 3, null).points, 0)
+
+  // Sky Climb altitude anchors and zone thresholds
+  assert.equal(noillirkFormatAltitude(noillirkAltitude(0)), '0m')
+  assert.equal(noillirkZone(0).name, 'The Pond Path')
+  assert.equal(noillirkFormatAltitude(noillirkAltitude(100)), '30m')
+  assert.equal(noillirkZone(100).name, 'The Treetops')
+  assert.equal(noillirkFormatAltitude(noillirkAltitude(2500)), '14.0 km')
+  assert.equal(noillirkZone(2500).name, 'The Jet Stream')
 })

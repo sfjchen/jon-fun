@@ -159,11 +159,30 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
       fill: (s) => ({ [key]: { guesses: s.moves, hard: !!s.stats.hard } }),
     }
   },
-  noillirk: (day: string) => ({
-    key: 'noillirk:v1:' + day,
-    done: (v: { phase?: string } | null) => v?.phase === 'done',
-    fill: ({ moves }: SavedResult) => ({ ['noillirk:v1:' + day]: { answers: moves, phase: 'done', savedScore: true } }),
-  }),
+  noillirk: (day: string) => {
+    const key = runKey('noillirk', day, day)
+    return {
+      key,
+      done: (v: { phase?: string } | null) => v?.phase === 'done',
+      fill: ({ moves }: SavedResult) => {
+        const envelope =
+          !Array.isArray(moves) && moves && typeof moves === 'object'
+            ? (moves as { answers?: unknown; boardVersion?: unknown })
+            : null
+        const answers = Array.isArray(moves) ? moves : (envelope?.answers ?? [])
+        const boardVersion = typeof envelope?.boardVersion === 'string' ? envelope.boardVersion : undefined
+        return {
+          [key]: {
+            answers,
+            phase: 'done',
+            roundIndex: 9,
+            savedScore: true,
+            ...(boardVersion ? { boardVersion } : {}),
+          },
+        }
+      },
+    }
+  },
   krillion: (day, { date }: { date: string }) => {
     const key = runKey('krillion', day, date)
     return {

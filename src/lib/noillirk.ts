@@ -38,6 +38,299 @@ export interface NoillirkTopAnswer {
 
 export const NOILLIRK_MISS_CIRCLE = '⚫'
 
+export interface NoillirkClimbMarker {
+  alt: number
+  text: string
+}
+
+export interface NoillirkClimbZone {
+  id: string
+  name: string
+  blurb: string
+  from: number
+  to: number
+  alt: readonly [number, number]
+  screens: number
+  sky: readonly [string, string]
+  markers: readonly NoillirkClimbMarker[]
+}
+
+/** Crowdict Sky Climb zones mapping cumulative run points to meters climbed, sky palette, and landmarks. */
+export const NOILLIRK_CLIMB_ZONES: readonly NoillirkClimbZone[] = [
+  {
+    id: 'forest-floor',
+    name: 'The Pond Path',
+    blurb: 'Moss, ferns and a still pond. Time to take off.',
+    from: 0,
+    to: 40,
+    alt: [0, 3],
+    screens: 2.5,
+    sky: ['#1d5c4a', '#8fd6b0'],
+    markers: [],
+  },
+  {
+    id: 'the-trunks',
+    name: 'Among the Trunks',
+    blurb: 'Trunks like pillars, and sunbeams slanting in between.',
+    from: 40,
+    to: 100,
+    alt: [3, 30],
+    screens: 2.5,
+    sky: ['#22675a', '#94d8c0'],
+    markers: [{ alt: 30, text: 'A ten-storey building · 30 m' }],
+  },
+  {
+    id: 'the-canopy',
+    name: 'The Treetops',
+    blurb: 'The tallest trees give out here. Above them, only sky.',
+    from: 100,
+    to: 250,
+    alt: [30, 120],
+    screens: 2.5,
+    sky: ['#3f9fd2', '#b6e6ee'],
+    markers: [{ alt: 93, text: 'Statue of Liberty, torch · 93 m' }],
+  },
+  {
+    id: 'over-the-valley',
+    name: 'Over the Valley',
+    blurb: 'Fields, a river and a village, all shrinking fast.',
+    from: 250,
+    to: 550,
+    alt: [120, 800],
+    screens: 3,
+    sky: ['#2a6fc9', '#9fd0f5'],
+    markers: [{ alt: 330, text: 'Eiffel Tower · 330 m' }],
+  },
+  {
+    id: 'low-clouds',
+    name: 'Into the Overcast',
+    blurb: 'Grey cotton on both sides. The ground is gone.',
+    from: 550,
+    to: 850,
+    alt: [800, 2000],
+    screens: 3,
+    sky: ['#3a76c4', '#c3dcf2'],
+    markers: [{ alt: 1085, text: 'Table Mountain · 1,085 m' }],
+  },
+  {
+    id: 'snowline',
+    name: 'The Snowline',
+    blurb: 'Snowfields and sharp ridges. The air turns thin and cold.',
+    from: 850,
+    to: 1250,
+    alt: [2000, 5000],
+    screens: 3,
+    sky: ['#3d6fb5', '#b9d2ea'],
+    markers: [{ alt: 3776, text: 'Mount Fuji · 3,776 m' }],
+  },
+  {
+    id: 'inside-the-storm',
+    name: 'Inside the Storm',
+    blurb: 'Black cloud all round, rain blown sideways, then a flash.',
+    from: 1250,
+    to: 1650,
+    alt: [5000, 8000],
+    screens: 3,
+    sky: ['#1c2244', '#474f78'],
+    markers: [{ alt: 5895, text: 'Kilimanjaro · 5,895 m' }],
+  },
+  {
+    id: 'everest-height',
+    name: 'Everest Height',
+    blurb: 'Level with the highest summit on Earth, snow streaming off it.',
+    from: 1650,
+    to: 1900,
+    alt: [8000, 9500],
+    screens: 2.5,
+    sky: ['#2c4a86', '#e6b494'],
+    markers: [{ alt: 8849, text: 'Mount Everest · 8,849 m' }],
+  },
+  {
+    id: 'cruising-altitude',
+    name: 'Cruising Altitude',
+    blurb: 'Airliners draw white lines across the sky. The sun starts to sink.',
+    from: 1900,
+    to: 2200,
+    alt: [9500, 12000],
+    screens: 2.5,
+    sky: ['#3a3478', '#f2a070'],
+    markers: [
+      { alt: 10700, text: 'Airliners cruise · 10.7 km' },
+      { alt: 11300, text: 'Highest bird on record · 11.3 km' },
+    ],
+  },
+  {
+    id: 'jet-stream',
+    name: 'The Jet Stream',
+    blurb: 'Wind faster than a train, and the sun going down in red.',
+    from: 2200,
+    to: 2800,
+    alt: [12000, 16000],
+    screens: 3,
+    sky: ['#1a1c46', '#6b4a8a'],
+    markers: [
+      { alt: 13100, text: "A passenger jet's ceiling · 13.1 km" },
+      { alt: 14000, text: 'A perfect daily · 14 km' },
+    ],
+  },
+  {
+    id: 'ozone-layer',
+    name: 'The Ozone Layer',
+    blurb: 'Airliners are far below now. The last of the sunset clings to the curve of the world.',
+    from: 2800,
+    to: 3600,
+    alt: [16000, 30000],
+    screens: 3,
+    sky: ['#0d1230', '#23305e'],
+    markers: [
+      { alt: 18300, text: 'Concorde flew this high · 18 km' },
+      { alt: 25929, text: 'SR-71 height record · 25.9 km' },
+    ],
+  },
+  {
+    id: 'high-stratosphere',
+    name: 'The High Stratosphere',
+    blurb: 'The sky overhead has gone black. Only balloons the size of stadiums get this high.',
+    from: 3600,
+    to: 4400,
+    alt: [30000, 50000],
+    screens: 3,
+    sky: ['#090c26', '#172452'],
+    markers: [{ alt: 41419, text: "Alan Eustace's jump, 2014 · 41 km" }],
+  },
+  {
+    id: 'mesosphere',
+    name: 'The Mesosphere',
+    blurb: 'Too thin to breathe, but thick enough to set grit from space alight.',
+    from: 4400,
+    to: 5300,
+    alt: [50000, 80000],
+    screens: 3,
+    sky: ['#060920', '#111a40'],
+    markers: [
+      { alt: 53000, text: 'Highest balloon ever · 53 km' },
+      { alt: 70000, text: 'Shooting stars flare here · 70 km' },
+    ],
+  },
+  {
+    id: 'noctilucent',
+    name: 'Noctilucent Clouds',
+    blurb: 'Electric-blue ripples of ice, glowing over the night side of the world.',
+    from: 5300,
+    to: 6500,
+    alt: [80000, 100000],
+    screens: 3,
+    sky: ['#05081c', '#0f1d3a'],
+    markers: [{ alt: 83000, text: 'Night-shining clouds · 83 km' }],
+  },
+  {
+    id: 'karman-line',
+    name: 'The Karman Line',
+    blurb: 'From here up, wings are no use at all. Only a rocket keeps climbing.',
+    from: 6500,
+    to: 7100,
+    alt: [100000, 180000],
+    screens: 3,
+    sky: ['#03050f', '#070b1e'],
+    markers: [
+      { alt: 100000, text: 'Karman line · 100 km' },
+      { alt: 107960, text: "X-15's highest flight · 108 km" },
+    ],
+  },
+  {
+    id: 'aurora',
+    name: 'The Aurora',
+    blurb: 'Green curtains of light ripple over the poles, far beneath your feet.',
+    from: 7100,
+    to: 7700,
+    alt: [180000, 350000],
+    screens: 3,
+    sky: ['#02050d', '#0a1a1c'],
+    markers: [
+      { alt: 215000, text: "Sputnik 1's low point · 215 km" },
+      { alt: 300000, text: "Red aurora's upper reach · 300 km" },
+    ],
+  },
+  {
+    id: 'station-orbit',
+    name: 'Station Orbit',
+    blurb: 'A station laps the planet every hour and a half. Here comes the sunrise.',
+    from: 7700,
+    to: 8300,
+    alt: [350000, 450000],
+    screens: 3,
+    sky: ['#02040e', '#0b1638'],
+    markers: [
+      { alt: 390000, text: 'Tiangong station · 390 km' },
+      { alt: 420000, text: 'The ISS · 420 km' },
+    ],
+  },
+  {
+    id: 'low-earth-orbit',
+    name: 'Low Earth Orbit',
+    blurb: 'Day on one side, night on the other, and satellites everywhere you look.',
+    from: 8300,
+    to: 9000,
+    alt: [450000, 2000000],
+    screens: 3,
+    sky: ['#01030a', '#081030'],
+    markers: [
+      { alt: 480000, text: 'Hubble telescope · 480 km' },
+      { alt: 1000000, text: 'Radiation belts begin · 1,000 km' },
+    ],
+  },
+]
+
+const ZONE_SCREEN_OFFSETS: number[] = []
+let totalScreens = 0
+for (const zone of NOILLIRK_CLIMB_ZONES) {
+  ZONE_SCREEN_OFFSETS.push(totalScreens)
+  totalScreens += zone.screens
+}
+
+/** Returns the index of the Sky Climb altitude zone for a cumulative point total. */
+export function noillirkZoneIndex(points: number): number {
+  if (points <= 0) return 0
+  if (points >= 9000) return NOILLIRK_CLIMB_ZONES.length - 1
+  const found = NOILLIRK_CLIMB_ZONES.findIndex((z) => points < z.to)
+  return found >= 0 ? found : NOILLIRK_CLIMB_ZONES.length - 1
+}
+
+/** Returns the Sky Climb zone metadata for a cumulative point total. */
+export function noillirkZone(points: number): NoillirkClimbZone {
+  return NOILLIRK_CLIMB_ZONES[noillirkZoneIndex(points)]!
+}
+
+/** Maps a cumulative point total to Sky Climb altitude in meters using Crowdict's zone formula. */
+export function noillirkAltitude(points: number): number {
+  if (points <= 0) return 0
+  if (points >= 9000) return 2_000_000 * 10 ** ((points - 9000) / 1000)
+  const zone = noillirkZone(points)
+  const t = (points - zone.from) / (zone.to - zone.from)
+  const [low, high] = zone.alt
+  return low > 0 && high / low >= 4 ? low * (high / low) ** t : low + (high - low) * t
+}
+
+/** Returns cumulative visual stage height (in screen units) for a given point total. */
+export function noillirkClimbScreen(points: number): number {
+  if (points <= 0) return 0
+  const last = NOILLIRK_CLIMB_ZONES[NOILLIRK_CLIMB_ZONES.length - 1]!
+  if (points >= 9000) {
+    return totalScreens + ((points - 9000) / (last.to - last.from)) * last.screens
+  }
+  const idx = noillirkZoneIndex(points)
+  const zone = NOILLIRK_CLIMB_ZONES[idx]!
+  return (ZONE_SCREEN_OFFSETS[idx] ?? 0) + ((points - zone.from) / (zone.to - zone.from)) * zone.screens
+}
+
+/** Formats Sky Climb altitude in meters to Crowdict's compact readout (`0m`, `30m`, `14.0 km`). */
+export function noillirkFormatAltitude(meters: number): string {
+  if (meters < 10_000) return `${Math.round(meters).toLocaleString('en-US')}m`
+  const km = meters / 1000
+  const tenths = Math.round(km * 10) / 10
+  return tenths < 100 ? `${tenths.toFixed(1)} km` : `${Math.round(km).toLocaleString('en-US')} km`
+}
+
 /** Returns the Classic Daily edition number for a valid calendar date. */
 export function noillirkEditionNumber(day: string): number {
   return 1 + (Date.parse(day) - Date.parse(NOILLIRK_FIRST_DAY)) / 86_400_000
@@ -175,16 +468,124 @@ export function noillirkTopAnswers(prompt: CrowdictPrompt, limit = 5): NoillirkT
   return result
 }
 
-/** Matches a raw typed guess against a prompt's known board entries when it passes Crowdict input rules. */
+/** Returns normalized singular/plural forms of a normalized phrase by inflecting the final word. */
+function pluralForms(norm: string): string[] {
+  const words = norm.split(' ')
+  const last = words.pop()
+  if (!last || last.length < 3) return [norm]
+  const prefix = words.length > 0 ? `${words.join(' ')} ` : ''
+  const out = new Set<string>([norm])
+  if (last.endsWith('ies') && last.length >= 5 && !/[aeiou]/.test(last[last.length - 4]!)) {
+    out.add(`${prefix}${last.slice(0, -3)}y`)
+  }
+  if (last.endsWith('es') && last.length >= 4) {
+    out.add(`${prefix}${last.slice(0, -2)}`)
+  }
+  if (last.endsWith('s') && last.length >= 4 && !/(?:ss|us|is)$/.test(last)) {
+    out.add(`${prefix}${last.slice(0, -1)}`)
+  }
+  if (/[^aeiou]y$/.test(last)) {
+    out.add(`${prefix}${last.slice(0, -1)}ies`)
+  } else {
+    out.add(`${prefix}${last}${/(?:s|x|z|ch|sh)$/.test(last) ? 'es' : 's'}`)
+  }
+  return [...out]
+}
+
+/** Computes Optimal String Alignment (Damerau-Levenshtein) edit distance, early-exiting past `cap`. */
+function osaDistance(a: string, b: string, cap: number): number {
+  const n = a.length
+  const m = b.length
+  if (Math.abs(n - m) > cap) return cap + 1
+  const prev2 = Array.from({ length: m + 1 }, (_, j) => j)
+  const prev = Array.from({ length: m + 1 }, (_, j) => j)
+  const curr = new Array<number>(m + 1).fill(0)
+  for (let i = 1; i <= n; i++) {
+    curr[0] = i
+    let rowMin = i
+    for (let j = 1; j <= m; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      let d = Math.min(prev[j]! + 1, curr[j - 1]! + 1, prev[j - 1]! + cost)
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d = Math.min(d, prev2[j - 2]! + 1)
+      }
+      curr[j] = d
+      if (d < rowMin) rowMin = d
+    }
+    if (rowMin > cap) return cap + 1
+    for (let j = 0; j <= m; j++) {
+      prev2[j] = prev[j]!
+      prev[j] = curr[j]!
+    }
+  }
+  return prev[m]!
+}
+
+/** Tells whether two strings of the same length differ by a single adjacent swap. */
+function isAdjacentSwap(a: string, b: string): boolean {
+  if (a.length !== b.length || a.length < 2) return false
+  let i = 0
+  while (i < a.length && a[i] === b[i]) i++
+  return i < a.length - 1 && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2)
+}
+
+/**
+ * Matches a raw typed guess against a prompt's confirmed board entries:
+ * exact normalized match first, then unambiguous singular/plural, then unambiguous close typo.
+ */
 export function matchNoillirkAnswer(prompt: CrowdictPrompt, rawGuess: string): NoillirkBoardEntry | null {
   const valid = isValidNoillirkGuess(rawGuess)
   if (!valid) return null
   const normalized = normalizeNoillirkAnswer(valid)
   if (!normalized) return null
-  for (const entry of noillirkPromptBoard(prompt)) {
-    if (normalizeNoillirkAnswer(entry.canonical) === normalized) return entry
+
+  const candidates = noillirkPromptBoard(prompt).map((entry) => ({
+    entry,
+    norm: normalizeNoillirkAnswer(entry.canonical),
+  }))
+
+  for (const item of candidates) {
+    if (item.norm === normalized) return item.entry
   }
-  return null
+
+  // Unambiguous English plural / singular resolution against confirmed answers.
+  const guessForms = new Set(pluralForms(normalized))
+  const pluralHits = new Map<string, NoillirkBoardEntry>()
+  for (const item of candidates) {
+    if (!item.norm) continue
+    if (pluralForms(item.norm).some((f) => guessForms.has(f)) && !pluralHits.has(item.norm)) {
+      pluralHits.set(item.norm, item.entry)
+    }
+  }
+  if (pluralHits.size === 1) {
+    return pluralHits.values().next().value ?? null
+  }
+  if (pluralHits.size > 1) return null
+
+  // Unambiguous close typo resolution (4 chars: adjacent swap only; 5-9: 1 edit; 10+: up to 2 edits).
+  let bestDist = Infinity
+  let winners = new Map<string, NoillirkBoardEntry>()
+  for (const item of candidates) {
+    if (!item.norm) continue
+    const maxLen = Math.max(normalized.length, item.norm.length)
+    const minLen = Math.min(normalized.length, item.norm.length)
+    if (minLen < 4) continue
+    let dist = Infinity
+    if (maxLen === 4) {
+      if (isAdjacentSwap(normalized, item.norm)) dist = 1
+    } else {
+      const cap = maxLen >= 10 ? 2 : 1
+      const d = osaDistance(normalized, item.norm, cap)
+      if (d <= cap) dist = d
+    }
+    if (dist < bestDist) {
+      bestDist = dist
+      winners = new Map([[item.norm, item.entry]])
+    } else if (dist === bestDist && dist < Infinity && !winners.has(item.norm)) {
+      winners.set(item.norm, item.entry)
+    }
+  }
+  return winners.size === 1 ? (winners.values().next().value ?? null) : null
 }
 
 /** Computes the normalized crowd people count for one round's points (`floor(points / 25)`). */
@@ -322,15 +723,23 @@ export function noillirkTitle(rounds: readonly Pick<NoillirkRoundResult, 'band'>
   return 'Free Thinker'
 }
 
-/** Formats Crowdict's share summary for a completed daily run. */
+/** Formats Crowdict's Sky Climb share summary (altitude, zone, 10 dots, title, link). */
 export function noillirkShareText(
   puzzle: { editionId: number | string },
-  result: { rounds: readonly Pick<NoillirkRoundResult, 'band' | 'people'>[]; people?: number },
+  result: {
+    rounds: readonly (Pick<NoillirkRoundResult, 'band' | 'people'> & { points?: number })[]
+    score?: number
+    people?: number
+  },
 ): string {
   const dots = result.rounds
     .map((r) => (r.band === null ? NOILLIRK_MISS_CIRCLE : NOILLIRK_BANDS[r.band]!.circle))
     .join('')
-  const people = result.people ?? result.rounds.reduce((sum, r) => sum + r.people, 0)
+  const score =
+    result.score ?? result.rounds.reduce((sum, r) => sum + (typeof r.points === 'number' ? r.points : r.people * 25), 0)
+  const altitude = noillirkFormatAltitude(noillirkAltitude(score))
+  const zone = noillirkZone(score).name
   const title = noillirkTitle(result.rounds)
-  return `Noillirk #${puzzle.editionId} · 🧍${people}/100\n${dots}\n${title}\nsfjc.dev/games/noillirk`
+  const num = typeof puzzle.editionId === 'number' ? puzzle.editionId.toLocaleString('en-US') : puzzle.editionId
+  return `Noillirk #${num} · ${altitude}\n${zone}\n${dots}\n${title}\nsfjc.dev/games/noillirk`
 }
