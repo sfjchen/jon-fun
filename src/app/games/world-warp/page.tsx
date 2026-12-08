@@ -11,28 +11,37 @@ import { worldWarpForDay } from '@/lib/daily/world-warp'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'World Warp' }
 
-export default async function WorldWarpPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ d?: string }>
-}) {
+export default async function WorldWarpPage({ searchParams }: { searchParams: Promise<{ d?: string }> }) {
   const params = await searchParams
-  const day = params.d && validDay(params.d) ? params.d : siteDay()
-  const puzzle = await worldWarpForDay(day)
+  const rawDay = params.d?.trim()
+  const day = rawDay || siteDay()
+
+  let puzzle = null
+  let loadFailed = false
+  if (validDay(day)) {
+    try {
+      puzzle = await worldWarpForDay(day)
+    } catch {
+      loadFailed = true
+    }
+  }
 
   if (!puzzle) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-12 text-center">
-        <h1 className="mb-2 text-2xl font-bold">World Warp</h1>
-        <p className="mb-6 text-sm text-neutral-600 dark:text-neutral-400">
-          No World Warp edition is archived for {day} yet.
-        </p>
-        <Link
-          href="/games/daily-collection"
-          className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white dark:bg-neutral-100 dark:text-neutral-900"
-        >
-          Back to Daily
-        </Link>
+      <div className="ww-stage">
+        <div className="ww-summary-card mx-auto my-12 max-w-xl text-center">
+          <h1 className="mb-2 text-2xl font-bold">World Warp</h1>
+          <p className="mb-6 text-sm" style={{ color: 'var(--muted)' }}>
+            {!validDay(day)
+              ? `Invalid World Warp date (${day}).`
+              : loadFailed
+                ? `Could not load World Warp edition for ${day}.`
+                : `No World Warp edition is archived for ${day} yet.`}
+          </p>
+          <Link href="/games/daily-collection" className="ww-btn">
+            Back to Daily
+          </Link>
+        </div>
       </div>
     )
   }
