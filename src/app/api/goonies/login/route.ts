@@ -1,5 +1,5 @@
 /**
- * Checks the Goonies Christmas password and, when it matches, sets the cookie that opens /goonies for a year.
+ * Checks the Tahoe Christmas password and, when it matches, sets the cookie that opens /goonies for a year.
  */
 
 import { NextResponse } from 'next/server'

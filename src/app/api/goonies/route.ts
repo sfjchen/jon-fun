@@ -1,5 +1,5 @@
 /**
- * Live votes for the Goonies Christmas site at /goonies (a static site in its own Vercel project, rewritten in by
+ * Live votes for the Tahoe Christmas site at /goonies (a static site in its own Vercel project, rewritten in by
  * next.config.mjs). GET returns the card on the TV and the current round's votes. POST takes a phone's vote, or a host
  * step: a new card, or revealing the votes. Writes use the service role, since the tables only allow anon reads.
  */

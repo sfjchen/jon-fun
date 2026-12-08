@@ -1,11 +1,20 @@
 'use client'
 
 /**
- * The password screen shown in place of /goonies until the browser has the Goonies cookie. The proxy rewrites here,
+ * The Tahoe Christmas password screen, shown in place of /goonies until the browser has the Goonies cookie. The proxy rewrites here,
  * so the address bar keeps the /goonies address and a reload after the right password opens the site.
  */
 
 import { useState } from 'react'
+
+/** Traces the bumpy snow cap along the card's top edge, like the snow on the home page's tiles in winter. */
+const CAP =
+  'M0 16' +
+  Array.from(
+    { length: 6 },
+    (_, i) =>
+      ` Q${i * 64 + 16} ${i % 2 ? 3 : -2} ${i * 64 + 32} 16 Q${i * 64 + 48} ${i % 2 ? -2 : 4} ${i * 64 + 64} 16`,
+  ).join('')
 
 /**
  * Renders the password form and reloads the page once the password is accepted.
@@ -30,33 +39,40 @@ export default function GooniesGate() {
   }
 
   return (
-    <main
-      className="flex min-h-[80vh] items-center justify-center p-6"
-      style={{ background: '#141213', color: '#f7f5f1' }}
-    >
-      <form onSubmit={submit} className="grid w-full max-w-sm gap-4">
-        <h1 className="text-4xl font-black">
-          Goonies <span style={{ color: '#e0463c' }}>Christmas</span>
+    <main className="notebook-line-paper flex min-h-[100svh] items-center justify-center p-6 font-['Patrick_Hand',cursive] text-[#1a1a1a]">
+      <form
+        onSubmit={submit}
+        className="relative grid w-full max-w-sm gap-4 rounded-[10px] border border-[#eee9e2] bg-[#faf6f0] px-6 pt-8 pb-6 shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
+      >
+        <svg
+          viewBox="0 0 384 22"
+          preserveAspectRatio="none"
+          aria-hidden
+          className="absolute -top-[15px] right-[3px] left-[3px] h-[22px] w-[calc(100%-6px)]"
+        >
+          <path d={CAP + ' V22 H0 Z'} fill="#fff" />
+          <path d={CAP} fill="none" stroke="#1a1a1a" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
+        </svg>
+        <h1 className="text-center text-5xl leading-none">
+          Tahoe <span className="text-[#8c3838]">Christmas</span>
         </h1>
-        <label className="grid gap-2 text-base">
+        <label className="grid gap-2 text-xl">
           Password - House Members+ groupchat:
           <input
             value={pw}
             onChange={(e) => setPw(e.target.value)}
             autoFocus
             autoComplete="off"
-            className="min-h-12 rounded-lg border px-3 text-base"
-            style={{ background: '#1e1b1c', borderColor: '#a39b9d', color: '#f7f5f1' }}
+            className="min-h-12 rounded-xl border-[1.5px] border-[#1a1a1a] bg-white px-3 text-xl"
           />
         </label>
         <button
           disabled={busy || !pw.trim()}
-          className="min-h-12 rounded-lg font-bold text-white disabled:opacity-50"
-          style={{ background: '#e0463c' }}
+          className="min-h-12 rounded-full bg-[#1a1a1a] text-xl text-white disabled:opacity-50"
         >
           Let me in
         </button>
-        <p className="min-h-6" style={{ color: '#f3cfd3' }} aria-live="polite">
+        <p className="min-h-6 text-center text-lg text-[#8c3838]" aria-live="polite">
           {err}
         </p>
       </form>

@@ -89,7 +89,7 @@ export const HOME_ITEMS: GameCardGame[] = [
   },
   {
     id: 'goonies',
-    title: 'Christmas Tahoe Games',
+    title: 'Tahoe Christmas',
     description: 'Our Christmas party games, films and photos, with live voting from every phone',
     icon: `${nb}/goonies.svg`,
     href: 'https://sfjc.dev/goonies/index.html',

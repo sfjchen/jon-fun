@@ -1,5 +1,5 @@
 /**
- * Access to the Goonies Christmas site at /goonies: a forgiving password check and the cookie token that proves it.
+ * Access to the Tahoe Christmas site at /goonies: a forgiving password check and the cookie token that proves it.
  * The password (GOONIES_PASSWORD) and the key shared with the static site's origin (GOONIES_KEY) live in env vars.
  */
 
