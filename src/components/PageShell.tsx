@@ -199,6 +199,7 @@ export function PageShell({ children }: PageShellProps) {
     return (
       <div className="flex h-dvh flex-col overflow-hidden" style={{ backgroundColor: 'var(--uv-bg-base, #ffffff)' }}>
         <main className="flex min-h-0 flex-1 flex-col">{children}</main>
+        <HomeScreenTip />
       </div>
     )
   }
@@ -266,9 +267,9 @@ export function PageShell({ children }: PageShellProps) {
         }
       >
         {usesName && <NamePrompt />}
+        <HomeScreenTip />
         {isHome && isNotebook && <SeasonLayer />}
         {isHome && <HomeEggs />}
-        {isHome && <HomeScreenTip />}
         {children}
       </main>
     </div>

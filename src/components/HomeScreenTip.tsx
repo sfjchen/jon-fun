@@ -1,7 +1,7 @@
 'use client'
 
 /*
- * Shows iPhone Safari visitors on the home page a small card with the 3 taps that add sfjc.dev to the Home Screen,
+ * Shows iPhone Safari visitors on any page a small card with the 3 taps that add sfjc.dev to the Home Screen,
  * each with a marked screenshot. "Not now" brings it back after a few days, and 2 skips stop it, as does opening the
  * site from the Home Screen.
  */
