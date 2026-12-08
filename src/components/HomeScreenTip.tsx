@@ -2,8 +2,8 @@
 
 /*
  * Shows iPhone Safari visitors on the home page a small card with the 3 taps that add sfjc.dev to the Home Screen,
- * each with a marked screenshot. "I added it" stops it for good, and so does opening the site from the Home Screen.
- * "Not now" brings it back after a few days, and 2 skips stop it.
+ * each with a marked screenshot. "Not now" brings it back after a few days, and 2 skips stop it, as does opening the
+ * site from the Home Screen.
  */
 
 import Image from 'next/image'
@@ -58,10 +58,10 @@ export function HomeScreenTip() {
 
   if (!open) return null
 
-  /** Closes the card, for good after "I added it", else until the next gap. */
-  const close = (added: boolean) => {
+  /** Closes the card until the next gap. */
+  const close = () => {
     const s = readTip()
-    saveTip(added ? { ...s, done: true } : { ...s, skips: s.skips + 1, next: Date.now() + SKIP_GAP_MS })
+    saveTip({ ...s, skips: s.skips + 1, next: Date.now() + SKIP_GAP_MS })
     setOpen(false)
   }
 
@@ -91,16 +91,13 @@ export function HomeScreenTip() {
           </li>
         ))}
       </ol>
-      <div className="mt-3 flex items-center justify-end gap-3">
-        <button type="button" className="min-h-9 px-1 underline" onClick={() => close(false)}>
-          Not now
-        </button>
+      <div className="mt-3 flex justify-end">
         <button
           type="button"
           className="min-h-9 rounded border border-[var(--ink-border)] px-3 font-semibold"
-          onClick={() => close(true)}
+          onClick={close}
         >
-          I added it
+          Not now
         </button>
       </div>
     </div>
