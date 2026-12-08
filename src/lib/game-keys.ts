@@ -112,6 +112,13 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Enter Space', 'Next test'],
     ['S', 'Copy the result'],
   ],
+  statlas: [
+    ['Drag', 'Rotate the 3D globe'],
+    ['Scroll + -', 'Zoom in or out'],
+    ['H', 'Toggle columns flat or raised'],
+    ['B', 'Toggle country borders'],
+    ['N', 'Reset North up'],
+  ],
   headcount: [
     ['Tab', 'Move between controls'],
     ['← → ↑ ↓', 'Adjust a slider or choose an option'],
