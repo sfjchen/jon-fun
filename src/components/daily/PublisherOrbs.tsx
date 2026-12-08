@@ -1367,7 +1367,7 @@ function topicLabel(topic: string): string {
   return spaced.charAt(0).toUpperCase() + spaced.slice(1)
 }
 
-function FooterIcon({ kind }: { kind: 'eye' | 'share' | 'stats' | 'home' | 'history' | 'pencil' }) {
+function FooterIcon({ kind }: { kind: 'eye' | 'share' | 'stats' | 'history' | 'pencil' }) {
   if (kind === 'eye')
     return (
       <svg aria-hidden="true" fill="currentColor" width="20" height="20" viewBox="0 0 20 20">
@@ -1392,15 +1392,9 @@ function FooterIcon({ kind }: { kind: 'eye' | 'share' | 'stats' | 'home' | 'hist
         <path d="M10 4a6 6 0 1 1-5.98 5.54.5.5 0 1 0-1-.08A7 7 0 1 0 5 5.1V3.5a.5.5 0 0 0-1 0v3c0 .28.22.5.5.5h3a.5.5 0 0 0 0-1H5.53c1.1-1.23 2.7-2 4.47-2Zm0 2.5a.5.5 0 0 0-1 0v4c0 .28.22.5.5.5h3a.5.5 0 0 0 0-1H10V6.5Z" />
       </svg>
     )
-  if (kind === 'pencil')
-    return (
-      <svg aria-hidden="true" fill="currentColor" width="20" height="20" viewBox="0 0 20 20">
-        <path d="M17.18 2.93a2.97 2.97 0 0 0-4.26-.06l-9.37 9.38c-.33.33-.56.74-.66 1.2l-.88 3.94a.5.5 0 0 0 .6.6l3.93-.87c.46-.1.9-.34 1.23-.68l9.36-9.36a2.97 2.97 0 0 0 .05-4.15Zm-3.55.65a1.97 1.97 0 1 1 2.8 2.8l-.68.66-2.8-2.79.68-.67Zm-1.38 1.38 2.8 2.8-7.99 7.97c-.2.2-.46.35-.74.41l-3.16.7.7-3.18c.07-.27.2-.51.4-.7l8-8Z" />
-      </svg>
-    )
   return (
     <svg aria-hidden="true" fill="currentColor" width="20" height="20" viewBox="0 0 20 20">
-      <path d="M9 2.39a1.5 1.5 0 0 1 2 0l5.5 4.94c.32.28.5.69.5 1.12v7.05c0 .83-.67 1.5-1.5 1.5H13a1.5 1.5 0 0 1-1.5-1.5V12a.5.5 0 0 0-.5-.5H9a.5.5 0 0 0-.5.5v3.5c0 .83-.67 1.5-1.5 1.5H4.5A1.5 1.5 0 0 1 3 15.5V8.45c0-.43.18-.84.5-1.12L9 2.39Zm1.33.74a.5.5 0 0 0-.66 0l-5.5 4.94a.5.5 0 0 0-.17.38v7.05c0 .28.22.5.5.5H7a.5.5 0 0 0 .5-.5V12c0-.83.67-1.5 1.5-1.5h2c.83 0 1.5.67 1.5 1.5v3.5c0 .28.22.5.5.5h2.5a.5.5 0 0 0 .5-.5V8.45a.5.5 0 0 0-.17-.38l-5.5-4.94Z" />
+      <path d="M17.18 2.93a2.97 2.97 0 0 0-4.26-.06l-9.37 9.38c-.33.33-.56.74-.66 1.2l-.88 3.94a.5.5 0 0 0 .6.6l3.93-.87c.46-.1.9-.34 1.23-.68l9.36-9.36a2.97 2.97 0 0 0 .05-4.15Zm-3.55.65a1.97 1.97 0 1 1 2.8 2.8l-.68.66-2.8-2.79.68-.67Zm-1.38 1.38 2.8 2.8-7.99 7.97c-.2.2-.46.35-.74.41l-3.16.7.7-3.18c.07-.27.2-.51.4-.7l8-8Z" />
     </svg>
   )
 }
@@ -1545,6 +1539,24 @@ function Round({
     return next.refused
   }
   const play = { run: progress, over, check, flagged: flags, onFlag: setFlagging }
+  // Site extra: buttons to the previous and next of the 4 puzzles (wrapping around) and back to all 4, for players
+  // who use neither the number keys nor the browser's back button.
+  const at = ORB_COLORS.indexOf(color)
+  const prev = ORB_COLORS[(at + 3) % 4]!
+  const next = ORB_COLORS[(at + 1) % 4]!
+  const pager = (
+    <nav aria-label="Other puzzles" className="orbs-pager">
+      <Link href={editionHref(day, prev)} prefetch={false} aria-label={`Previous puzzle: ${playable[prev].title}`}>
+        ‹ <span>{playable[prev].title}</span>
+      </Link>
+      <Link href={editionHref(day)} prefetch={false}>
+        All puzzles
+      </Link>
+      <Link href={editionHref(day, next)} prefetch={false} aria-label={`Next puzzle: ${playable[next].title}`}>
+        <span>{playable[next].title}</span> ›
+      </Link>
+    </nav>
+  )
 
   return (
     <section
@@ -1574,6 +1586,7 @@ function Round({
           </svg>
         </Link>
       </div>
+      {pager}
       <div className="game-header game-header--tile">
         <div className="tile-header-text">
           <h2 className="tile-header-title">
@@ -1704,6 +1717,53 @@ function Round({
         </div>
       )}
       <div className="puzzle-footer">
+        <div className="game-actions footer-actions">
+          {!over && (
+            <button
+              type="button"
+              className="btn-muted footer-button"
+              aria-label="Reveal answers"
+              onClick={() => (scored ? check([]) : ask(true))}
+            >
+              <FooterIcon kind="eye" />
+              reveal
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn-muted footer-button"
+            aria-label="Share puzzle"
+            onClick={() =>
+              navigator.clipboard.writeText(shareText).then(
+                () => setFooterNotice('Result copied.'),
+                () => setFooterNotice(shareText),
+              )
+            }
+          >
+            <FooterIcon kind="share" />
+            share
+          </button>
+          <button
+            type="button"
+            className="btn-muted footer-button"
+            aria-label="Worldwide stats"
+            onClick={() => setShowStats((was) => !was)}
+          >
+            <FooterIcon kind="stats" />
+            stats
+          </button>
+        </div>
+        {footerNotice && (
+          <p role="status" className="text-sm whitespace-pre-line text-[var(--color-text-muted)]">
+            {footerNotice}
+          </p>
+        )}
+        {showStats && (
+          <div className={panel + ' text-sm text-[var(--color-text-muted)]'}>
+            {orbsOrbCount(puzzle, progress)}/3 orbs · {progress.correct.length} found · {progress.misses} misses
+          </div>
+        )}
+        {pager}
         <div className="puzzle-rating-footer">
           <div className="puzzle-rating">
             <span className="puzzle-rating-label">How much fun is this puzzle?</span>
@@ -1779,56 +1839,6 @@ function Round({
           )}
           {noteSaved && <p className="text-sm text-[var(--color-success)]">Saved on this device.</p>}
         </div>
-        <div className="game-actions footer-actions">
-          {!over && (
-            <button
-              type="button"
-              className="btn-muted footer-button"
-              aria-label="Reveal answers"
-              onClick={() => (scored ? check([]) : ask(true))}
-            >
-              <FooterIcon kind="eye" />
-              reveal
-            </button>
-          )}
-          <button
-            type="button"
-            className="btn-muted footer-button"
-            aria-label="Share puzzle"
-            onClick={() =>
-              navigator.clipboard.writeText(shareText).then(
-                () => setFooterNotice('Result copied.'),
-                () => setFooterNotice(shareText),
-              )
-            }
-          >
-            <FooterIcon kind="share" />
-            share
-          </button>
-          <button
-            type="button"
-            className="btn-muted footer-button"
-            aria-label="Worldwide stats"
-            onClick={() => setShowStats((was) => !was)}
-          >
-            <FooterIcon kind="stats" />
-            stats
-          </button>
-          <Link className="btn-muted footer-button tile-nav-back" aria-label="Back to home" href={editionHref(day)} prefetch={false}>
-            <FooterIcon kind="home" />
-            home
-          </Link>
-        </div>
-        {footerNotice && (
-          <p role="status" className="text-sm whitespace-pre-line text-[var(--color-text-muted)]">
-            {footerNotice}
-          </p>
-        )}
-        {showStats && (
-          <div className={panel + ' text-sm text-[var(--color-text-muted)]'}>
-            {orbsOrbCount(puzzle, progress)}/3 orbs · {progress.correct.length} found · {progress.misses} misses
-          </div>
-        )}
         {puzzle.topics && puzzle.topics.length > 0 && (
           <p className="puzzle-topic-tags">Tags: {puzzle.topics.map(topicLabel).join(', ')}</p>
         )}
