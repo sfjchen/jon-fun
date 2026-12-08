@@ -45,6 +45,7 @@ const PREFIX: Record<DailyGameId, string> = {
   'daily-roll': 'daily-roll:v1',
   perceptle: 'perceptle:v1',
   poople: 'poople:v1',
+  'world-warp': 'world-warp:v1',
   headcount: 'headcount:v1',
   chainle: 'chainle:v1',
 }
@@ -116,6 +117,10 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
       done: (v: unknown) => Array.isArray(v) && v.at(-1) === 'poop',
       fill: ({ moves }) => ({ [key]: moves }),
     }
+  },
+  'world-warp': (day) => {
+    const key = runKey('world-warp', day, day)
+    return { key, done: (v: unknown) => Array.isArray(v) && v.length === 5, fill: ({ moves }) => ({ [key]: moves }) }
   },
   headcount: (day) => {
     const key = runKey('headcount', day, day)

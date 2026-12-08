@@ -32,6 +32,7 @@ export type GameId =
   | 'daily-roll'
   | 'perceptle'
   | 'poople'
+  | 'world-warp'
 export const GAMES: Record<
   GameId,
   { title: string; url: string; max: number; unit: string; rules: string; lowerIsBetter?: boolean }
@@ -93,6 +94,13 @@ export const GAMES: Record<
     lowerIsBetter: true,
     rules:
       'Change 1 letter at a time, through real 4-letter words, from the day’s start word to POOP. Fewer steps is better, and par is the shortest ladder. Your first finished ladder ranks.',
+  },
+  'world-warp': {
+    title: 'World Warp',
+    url: '/games/world-warp',
+    max: 5,
+    unit: 'of 5',
+    rules: 'Guess which statistic resized the world map across 5 rounds.',
   },
   travle: {
     title: 'Travle',
@@ -240,6 +248,7 @@ export const BETA_IDS: GameId[] = [
   'daily-roll',
   'perceptle',
   'poople',
+  'world-warp',
 ]
 /** Every game with a daily puzzle and a verified score, Daily first. Each shelf lists its own in this order. */
 export const GAME_IDS: GameId[] = [...DAILY_IDS, ...BETA_IDS]
@@ -259,7 +268,6 @@ export const SHELF_LINKS: Record<Shelf, { id: string; title: string; url: string
   daily: [{ id: 'noillirk', title: 'Noillirk', url: '/games/noillirk' }],
   beta: [
     { id: 'statlas', title: 'Statlas', url: 'https://geographido.com/statlas' },
-    { id: 'world-warp', title: 'World Warp', url: 'https://geographido.com/world-warp' },
     { id: 'pyralinks', title: 'Pyralinks', url: 'https://www.pyralinks.com' },
     { id: 'wonderhop', title: 'Wonderhop: Past / Future', url: 'https://wonderhop.io/en/oldest-or-newest-game' },
   ],
@@ -308,6 +316,7 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'worldle') return `${score > 0 ? 7 - score : 'X'}/6`
   if (game === 'travle') return score > 0 ? `+${TRAVLE_MAX_SCORE - score}` : 'X'
   if (game === 'poople') return `${score} steps`
+  if (game === 'world-warp') return `${score} / 5`
   if (game === 'maptap' || game === 'perceptle') return `${score}/${GAMES[game].max}`
   return game === 'mini'
     ? score > 0

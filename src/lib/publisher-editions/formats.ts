@@ -16,6 +16,7 @@ export const publisherGames = [
   'daily-roll',
   'fermi',
   'poople',
+  'world-warp',
   'perceptle',
   'travle',
   'worldle',

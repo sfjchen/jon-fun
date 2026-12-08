@@ -37,7 +37,7 @@ const titles = [
   ['Perceptle', '/games/perceptle'],
   ...COLLECTION_PLAYERS.map((game) => [game.title, '/games/' + game.id] as const),
   ['Statlas (Beta)', 'https://geographido.com/statlas'],
-  ['World Warp (Beta)', 'https://geographido.com/world-warp'],
+  ['World Warp', '/games/world-warp'],
   ['Pyralinks (Beta)', 'https://www.pyralinks.com'],
   ['Wonderhop: Past / Future (Beta)', 'https://wonderhop.io/en/oldest-or-newest-game'],
 ] as const

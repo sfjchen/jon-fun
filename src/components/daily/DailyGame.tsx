@@ -41,6 +41,7 @@ const LOAD = {
   'daily-roll': () => import('@/app/games/daily-roll/play'),
   perceptle: () => import('@/app/games/perceptle/play'),
   poople: () => import('@/app/games/poople/play'),
+  'world-warp': () => import('@/components/daily/WorldWarpPlay'),
   travle: () => import('@/app/games/travle/play'),
   maptap: () => import('@/app/games/maptap/play'),
   headcount: () => import('@/app/games/headcount/play'),
@@ -117,6 +118,10 @@ const HOW: Record<DailyGameId, string[]> = {
   poople: [
     'Change 1 letter at a time to turn the start word into POOP. Every step must be a real 4-letter word.',
     'Par is the shortest ladder. Fewer steps is better.',
+  ],
+  'world-warp': [
+    'Each round shows a world map where every country is resized in proportion to a mystery statistic.',
+    'Pick which of the 4 statistics produced the warped map across 5 daily rounds.',
   ],
   worldle: [
     'Name the country or territory from its outline in 6 guesses.',
