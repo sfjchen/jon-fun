@@ -7396,14 +7396,14 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-BUY-nY3s.js",
+    "/assets/index-DHFMypHg.js",
     "/assets/skins-Bb6OA0Ps.js"
    ],
    "stylesheets": [
-    "/assets/index-CK_N11BJ.css"
+    "/assets/index-nLiyRRKn.css"
    ],
    "cssRules": {
-    "/assets/index-CK_N11BJ.css": [
+    "/assets/index-nLiyRRKn.css": [
      "#root:has(>.backdrop)>.backdrop",
      "#root:has(>.unl-flow)>.backdrop",
      "*",
@@ -9188,6 +9188,7 @@
      "@media (resolution<=1.5x)",
      "@media (resolution>=2x)",
      "@media (resolution>=3x)",
+     "@media (width<=1379px)",
      "@media (width<=349px)",
      "@media (width<=380px)",
      "@media (width<=440px)",
@@ -9298,7 +9299,6 @@
      "html.hrlook :is(.hx-mobile,.hx-leader,.hx-inline):before",
      "html.hrlook :is(.play-side .folds .fold-head,.hx-mobile,.hx-leader,.hx-inline,.unl-body:has(.unl-price)):before",
      "html.result-fresh .ad-bar",
-     "html.vm-page .ad-side-right",
      "html:has(#root>.backdrop) .app:not(.world-page):not(.unl-pick) .case-tabs",
      "html:has(#root>.backdrop) .app:not(.world-page):not(.unl-pick) .case-tabs .case-tab",
      "html:has(#root>.backdrop) .app:not(.world-page):not(.unl-pick) .case-tabs .case-tab.on",
@@ -9339,7 +9339,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-BUY-nY3s.js": [
+    "/assets/index-DHFMypHg.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
