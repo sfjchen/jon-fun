@@ -7396,8 +7396,8 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-Cm4j7sj-.js",
-    "/assets/skins-Dvmx6-b5.js"
+    "/assets/index-BUY-nY3s.js",
+    "/assets/skins-Bb6OA0Ps.js"
    ],
    "stylesheets": [
     "/assets/index-CK_N11BJ.css"
@@ -9339,7 +9339,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-Cm4j7sj-.js": [
+    "/assets/index-BUY-nY3s.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
@@ -9372,7 +9372,7 @@
      "miss",
      "streak"
     ],
-    "/assets/skins-Dvmx6-b5.js": [
+    "/assets/skins-Bb6OA0Ps.js": [
      "/api/broadcast",
      "/api/visits",
      "BASE_URL",
@@ -9423,11 +9423,11 @@
   "orbs": {
    "scripts": [
     "/assets/RootErrorBoundary-CCPleDaV.js",
-    "/assets/main-qpesqJ9A.js"
+    "/assets/main-6J6WubXo.js"
    ],
    "stylesheets": [
     "/assets/RootErrorBoundary-D4-2LcO_.css",
-    "/assets/main-DqxXs5RD.css"
+    "/assets/main-DQJ_zRVu.css"
    ],
    "cssRules": {
     "/assets/RootErrorBoundary-D4-2LcO_.css": [
@@ -9894,7 +9894,7 @@
      "input,button,textarea,select",
      "strong"
     ],
-    "/assets/main-DqxXs5RD.css": [
+    "/assets/main-DQJ_zRVu.css": [
      ".about-content .about-email",
      ".about-discord-link",
      ".about-social-link",
@@ -10460,7 +10460,7 @@
      "STATS_RELEASE",
      "close"
     ],
-    "/assets/main-qpesqJ9A.js": [
+    "/assets/main-6J6WubXo.js": [
      "ACTIVE_TIME_BUCKET_MS",
      "ACTIVE_TIME_CAP_MS",
      "ACTIVE_TIME_MAX_BUCKET",
