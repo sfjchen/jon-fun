@@ -564,7 +564,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
               <p className="mb-4 flex flex-wrap items-center gap-1 rounded-xl bg-[var(--ink-paper)] p-3 text-sm">
                 Add a name to save scores: <PlayerName />
                 <Link href="/sync" prefetch={false} onClick={close} className="ml-auto underline">
-                  Sync another device
+                  Sync devices
                 </Link>
               </p>
             )}
