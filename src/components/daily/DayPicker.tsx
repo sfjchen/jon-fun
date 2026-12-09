@@ -28,9 +28,14 @@ type DayPickerProps = {
   className?: string
   /** Makes the arrow keys step days whenever the picker is on screen, for pages where nothing else uses them. */
   keys?: boolean
-  /** Stretches the picker across its row, the date field taking the room between the arrows and Today. */
+  /**
+   * Stretches the picker across the room its row leaves, showing a short centered date ("Dec 8", the year only off
+   * today's year) so it fits beside other controls on a narrow phone.
+   */
   fill?: boolean
 }
+
+const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
 
 /** Shared box for the joined arrows and date field, so each arrow is a full-height button, not just its glyph. */
 const arrow =
@@ -96,7 +101,7 @@ export default function DayPicker({
     <nav
       ref={nav}
       aria-label="Puzzle date"
-      className={`flex shrink-0 items-center text-sm ${fill ? 'w-full gap-1.5' : 'gap-1 sm:gap-1.5'} ${className}`}
+      className={`flex items-center text-sm ${fill ? 'min-w-0 flex-1 gap-1' : 'shrink-0 gap-1 sm:gap-1.5'} ${className}`}
     >
       <div
         className={
@@ -106,7 +111,7 @@ export default function DayPicker({
       >
         <button
           type="button"
-          className={`${arrow} ${fill ? 'w-10' : 'w-7 sm:w-9'}`}
+          className={`${arrow} w-7 shrink-0 sm:w-9`}
           aria-label="Previous day"
           title="Shift+←"
           data-keys={keys ? 'ArrowLeft' : undefined}
@@ -115,36 +120,47 @@ export default function DayPicker({
         >
           ‹
         </button>
-        <input
-          type="date"
-          aria-label="Puzzle date"
-          title="Pick a day"
-          className={
-            'bg-transparent px-1 sm:px-2 max-sm:[&::-webkit-calendar-picker-indicator]:hidden ' +
-            (fill
-              ? 'min-w-0 flex-1 text-center text-sm [&::-webkit-date-and-time-value]:text-center ' +
-                '[&::-webkit-datetime-edit]:mx-auto [&::-webkit-datetime-edit]:flex-none'
-              : 'w-[5.25rem] text-xs sm:w-[8.25rem] sm:text-sm')
-          }
-          // The calendar icon is hidden on a phone to save width, so a tap on the date opens the picker.
-          onClick={(e) => {
-            try {
-              e.currentTarget.showPicker()
-            } catch {}
-          }}
-          max={maxDay}
-          min={minDay}
-          value={day}
-          onChange={(e) =>
-            validDay(e.target.value) &&
-            e.target.value >= minDay &&
-            (maxDay === undefined || e.target.value <= maxDay) &&
-            go(e.target.value)
-          }
-        />
+        <div className={`relative flex ${fill ? 'min-w-0 flex-1' : ''}`}>
+          {fill && (
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 flex items-center justify-center truncate"
+            >
+              {MONTHS[+day.slice(5, 7) - 1]} {+day.slice(8)}
+              {day.slice(0, 4) !== (today || day).slice(0, 4) && `, ${day.slice(0, 4)}`}
+            </span>
+          )}
+          <input
+            type="date"
+            aria-label="Puzzle date"
+            title="Pick a day"
+            className={
+              'bg-transparent px-1 sm:px-2 max-sm:[&::-webkit-calendar-picker-indicator]:hidden ' +
+              (fill
+                ? 'w-full min-w-0 text-transparent [&::-webkit-calendar-picker-indicator]:hidden ' +
+                  '[&::-webkit-datetime-edit]:opacity-0'
+                : 'w-[5.25rem] text-xs sm:w-[8.25rem] sm:text-sm')
+            }
+            // The calendar icon is hidden on a phone to save width, so a tap on the date opens the picker.
+            onClick={(e) => {
+              try {
+                e.currentTarget.showPicker()
+              } catch {}
+            }}
+            max={maxDay}
+            min={minDay}
+            value={day}
+            onChange={(e) =>
+              validDay(e.target.value) &&
+              e.target.value >= minDay &&
+              (maxDay === undefined || e.target.value <= maxDay) &&
+              go(e.target.value)
+            }
+          />
+        </div>
         <button
           type="button"
-          className={`${arrow} ${fill ? 'w-10' : 'w-7 sm:w-9'}`}
+          className={`${arrow} w-7 shrink-0 sm:w-9`}
           aria-label="Next day"
           title="Shift+→"
           data-keys={keys ? 'ArrowRight' : undefined}
@@ -160,7 +176,7 @@ export default function DayPicker({
           data-keys={keys ? 't' : undefined}
           className={
             'h-9 rounded-lg border border-[var(--ink-border)] font-medium hover:bg-[var(--ink-border)]/40 ' +
-            (fill ? 'shrink-0 px-3 text-sm' : 'px-2 text-xs sm:px-2.5')
+            (fill ? 'shrink-0 px-1.5 text-xs sm:px-3 sm:text-sm' : 'px-2 text-xs sm:px-2.5')
           }
           onClick={() => go(today)}
         >

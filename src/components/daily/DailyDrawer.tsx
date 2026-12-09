@@ -13,7 +13,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ViewTransition, useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import dynamic from 'next/dynamic'
 import DayPicker from '@/components/daily/DayPicker'
 import { titleTransition } from '@/components/daily/DayNav'
 import PlayerName from '@/components/PlayerName'
@@ -46,7 +45,6 @@ import {
 import { streaks } from '@/lib/score-stats'
 
 /** The picked day's pun line, loaded on its own so the pun banks stay out of every page's bundle. */
-const DayQuips = dynamic(() => import('@/components/daily/DayQuips'), { ssr: false })
 
 /**
  * Loads the group's last 60 days once for the button's count and streak, and polls the selected day only while the
@@ -481,12 +479,12 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
             <div {...sheet} className="-mx-4 -mt-2 touch-none px-4 pt-2 sm:hidden">
               <div aria-hidden className="mx-auto mb-2 h-1.5 w-10 rounded-full bg-[var(--ink-border)]" />
             </div>
-            {/* The shelf pills and close button share the 1st row and the day picker fills the 2nd, so nothing jumps
-                when a past day's Today button appears. */}
-            <div {...sheet} className="mb-3 touch-none space-y-2 sm:mb-4 sm:touch-auto">
+            {/* The shelf pills, day picker and close button share 1 row that never wraps: the picker takes the room
+                between them and shows a short date, so a past day's Today button still fits on a narrow phone. */}
+            <div {...sheet} className="mb-3 touch-none sm:mb-4 sm:touch-auto">
               <h2 className="sr-only">{title} games</h2>
-              <div className="flex items-center justify-between gap-2">
-                <div role="tablist" aria-label="Shelf" className="flex h-9 rounded-full bg-[var(--ink-paper)] p-0.5">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div role="tablist" aria-label="Shelf" className="flex h-9 shrink-0 rounded-full bg-[var(--ink-paper)] p-0.5">
                   {(['daily', 'beta'] as const).map((s) => (
                     <button
                       key={s}
@@ -498,7 +496,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                         setChosen(s)
                       }}
                       className={
-                        'rounded-full px-3 text-[15px] font-bold tracking-tight sm:px-3.5 sm:text-base ' +
+                        'rounded-full px-2.5 text-[15px] font-bold tracking-tight sm:px-3.5 sm:text-base ' +
                         (s === shelf ? 'bg-[var(--ink-text)] text-[var(--ink-bg)]' : 'text-[var(--ink-muted)]')
                       }
                     >
@@ -506,6 +504,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                     </button>
                   ))}
                 </div>
+                <DayPicker day={sel} today={now} minDay={FIRST_DAY} go={setPicked} fill keys />
                 <button
                   type="button"
                   onClick={dismiss}
@@ -515,7 +514,6 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                   ×
                 </button>
               </div>
-              <DayPicker day={sel} today={now} minDay={FIRST_DAY} go={setPicked} fill keys />
             </div>
             {player ? (
               <p className="mb-4 text-sm text-[var(--ink-muted)]">
@@ -559,7 +557,6 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                 Add a name to save scores: <PlayerName />
               </p>
             )}
-            {now && <DayQuips day={sel} />}
             {/* 2 columns, and a last tile left alone on its row spans both, so any number of games fills the grid. */}
             <ul className={grid}>
               {ids.filter((g) => !COLLAB_IDS.includes(g)).map(tile)}
