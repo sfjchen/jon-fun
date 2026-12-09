@@ -10,6 +10,41 @@ export const WONDERHOPS_MAX_SCORE = WONDERHOPS_ROUNDS * 100
 export const WONDERHOPS_SECONDS_PER_HOP = 30
 export const WONDERHOPS_ABYSS_SECONDS = 40
 
+export type WonderhopsTier = 'parfait' | 'excellent' | 'bien' | 'bof' | 'rate' | 'temps'
+
+export const WONDERHOPS_TIER_ORDER: readonly Exclude<WonderhopsTier, 'temps'>[] = [
+  'parfait',
+  'excellent',
+  'bien',
+  'bof',
+  'rate',
+]
+
+export const WONDERHOPS_TIER_POINTS: Record<WonderhopsTier, number> = {
+  parfait: 100,
+  excellent: 80,
+  bien: 60,
+  bof: 30,
+  rate: 10,
+  temps: 0,
+}
+
+export const WONDERHOPS_TIER_META: Record<
+  WonderhopsTier,
+  {
+    cls: 'note-parfait' | 'note-excellent' | 'note-bien' | 'note-bof' | 'note-rate' | 'note-temps'
+    label: string
+    emoji: string
+  }
+> = {
+  parfait: { cls: 'note-parfait', label: 'PERFECT', emoji: '⭐' },
+  excellent: { cls: 'note-excellent', label: 'EXCELLENT', emoji: '🟩' },
+  bien: { cls: 'note-bien', label: 'GREAT', emoji: '🟨' },
+  bof: { cls: 'note-bof', label: 'OK', emoji: '🟧' },
+  rate: { cls: 'note-rate', label: 'WEAK', emoji: '🟥' },
+  temps: { cls: 'note-temps', label: 'TIME', emoji: '⬜' },
+}
+
 /** Returns the hop clock duration in seconds for a Wonderhops mode (40s in Abyss, 30s otherwise). */
 export function wonderhopsSecondsForMode(mode: WonderhopsMode): number {
   return mode === 'abyss' ? WONDERHOPS_ABYSS_SECONDS : WONDERHOPS_SECONDS_PER_HOP
@@ -34,8 +69,20 @@ export type WonderhopsHopResult = {
   answer: string
   matchedLabel: string | null
   accepted: boolean
+  tier: WonderhopsTier
   score: number
+  popularity?: number | undefined
+  year?: number | undefined
+  rank?: number | undefined
   detail: string
+}
+
+export type WonderhopsComparisonItem = {
+  label: string
+  popularity: number
+  year: number
+  tier?: WonderhopsTier | undefined
+  isPlayer?: boolean | undefined
 }
 
 const MODE_META: Record<WonderhopsMode, { label: string; symbol: string; hint: string }> = {
@@ -281,12 +328,95 @@ function normalizeAnswer(raw: string): string {
   return raw
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .trim()
     .toLowerCase()
+    .replace(/[’‘`´]/g, "'")
+    .trim()
     .replace(/\s+/g, ' ')
+    .replace(/([a-z])\s?\+\+(?![a-z0-9])/g, '$1 plus plus')
+    .replace(/([a-z])#(?![a-z0-9])/g, '$1 sharp')
 }
 
-/** Scores a single Wonderhops answer for a prompt and mode; rejects unaccepted entries with 0 points. */
+function foldAnswer(raw: string): string {
+  const norm = normalizeAnswer(raw)
+  const noArticle = norm.replace(/^(?:the|a|an)\s+/, '')
+  return noArticle.replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+}
+
+function matchesEntry(entry: WonderhopsEntry, rawAnswer: string): boolean {
+  const normInput = normalizeAnswer(rawAnswer)
+  if (!normInput) return false
+  const foldedInput = foldAnswer(rawAnswer)
+  const candidates = [entry.label, ...(entry.aliases ?? [])]
+  return candidates.some((cand) => {
+    if (normalizeAnswer(cand) === normInput) return true
+    const foldedCand = foldAnswer(cand)
+    return foldedCand.length >= 2 && foldedCand === foldedInput
+  })
+}
+
+/** Formats a Wonderhops entry year with BCE for negative years. */
+export function formatWonderhopsYear(year: number): string {
+  return year < 0 ? `${Math.abs(year)} BCE` : `${year}`
+}
+
+function classifyWonderhopsTier(prompt: WonderhopsPrompt, mode: WonderhopsMode, entry: WonderhopsEntry): {
+  tier: Exclude<WonderhopsTier, 'temps'>
+  rank: number
+} {
+  if (mode === 'sky') {
+    const top = Math.max(...prompt.entries.map((e) => e.popularity))
+    const rank = prompt.entries.filter((e) => e.popularity > entry.popularity).length + 1
+    const tier: Exclude<WonderhopsTier, 'temps'> =
+      entry.popularity >= top
+        ? 'parfait'
+        : entry.popularity >= Math.max(8, top * 0.6)
+          ? 'excellent'
+          : entry.popularity >= Math.max(8, top * 0.3)
+            ? 'bien'
+            : entry.popularity >= 4
+              ? 'bof'
+              : 'rate'
+    return { tier, rank }
+  }
+
+  if (mode === 'abyss') {
+    const min = Math.min(...prompt.entries.map((e) => e.popularity))
+    const total = prompt.entries.reduce((sum, e) => sum + e.popularity, 0)
+    const heavier = prompt.entries.filter((e) => e.popularity > entry.popularity).reduce((sum, e) => sum + e.popularity, 0)
+    const equal = prompt.entries.filter((e) => e.popularity === entry.popularity).reduce((sum, e) => sum + e.popularity, 0)
+    const rarity = total > 0 ? Math.min(1, (heavier + Math.max(equal, entry.popularity) / 2) / total) : 1
+    const rank = prompt.entries.filter((e) => e.popularity < entry.popularity).length + 1
+    const tier: Exclude<WonderhopsTier, 'temps'> =
+      entry.popularity <= min || rarity >= 0.97
+        ? 'parfait'
+        : rarity >= 0.78
+          ? 'excellent'
+          : rarity >= 0.6
+            ? 'bien'
+            : rarity >= 0.4
+              ? 'bof'
+              : 'rate'
+    return { tier, rank }
+  }
+
+  const years = prompt.entries.map((e) => e.year)
+  const strictlyBetter = years.filter((y) => (mode === 'past' ? y < entry.year : y > entry.year)).length
+  const ratio = years.length > 0 ? strictlyBetter / years.length : 0
+  const rank = strictlyBetter + 1
+  const tier: Exclude<WonderhopsTier, 'temps'> =
+    strictlyBetter === 0 || ratio <= 0.03
+      ? 'parfait'
+      : ratio <= 0.12
+        ? 'excellent'
+        : ratio <= 0.25
+          ? 'bien'
+          : ratio <= 0.5
+            ? 'bof'
+            : 'rate'
+  return { tier, rank }
+}
+
+/** Scores a single Wonderhops answer using the publisher's tier thresholds and points table. */
 export function scoreWonderhopsAnswer(
   prompt: WonderhopsPrompt,
   mode: WonderhopsMode,
@@ -300,14 +430,13 @@ export function scoreWonderhopsAnswer(
       answer: rawAnswer.trim(),
       matchedLabel: null,
       accepted: false,
+      tier: 'temps',
       score: 0,
       detail: 'Time up',
     }
   }
 
-  const match = prompt.entries.find(
-    (e) => normalizeAnswer(e.label) === cleaned || (e.aliases?.some((a) => normalizeAnswer(a) === cleaned) ?? false),
-  )
+  const match = prompt.entries.find((e) => matchesEntry(e, rawAnswer))
 
   if (!match) {
     return {
@@ -316,53 +445,141 @@ export function scoreWonderhopsAnswer(
       answer: rawAnswer.trim(),
       matchedLabel: null,
       accepted: false,
+      tier: 'rate',
       score: 0,
       detail: 'Not an accepted answer for this prompt',
     }
   }
 
+  const { tier, rank } = classifyWonderhopsTier(prompt, mode, match)
+  const score = WONDERHOPS_TIER_POINTS[tier]
+
   if (mode === 'sky') {
-    const score = Math.max(10, Math.min(100, match.popularity))
     return {
       promptId: prompt.id,
       prompt: prompt.prompt,
       answer: rawAnswer.trim(),
       matchedLabel: match.label,
       accepted: true,
+      tier,
       score,
-      detail: `${match.label} — ${score}% crowd match`,
+      popularity: match.popularity,
+      year: match.year,
+      rank,
+      detail:
+        rank === 1
+          ? `${match.label} — #1 answer (${match.popularity}%)`
+          : tier === 'rate'
+            ? `${match.label} — ${match.popularity}% (too rare)`
+            : `${match.label} — #${rank} answer (${match.popularity}%)`,
     }
   }
 
   if (mode === 'abyss') {
-    const score = Math.max(10, Math.min(100, 105 - match.popularity))
     return {
       promptId: prompt.id,
       prompt: prompt.prompt,
       answer: rawAnswer.trim(),
       matchedLabel: match.label,
       accepted: true,
+      tier,
       score,
-      detail: `${match.label} — ${100 - match.popularity}% rarity`,
+      popularity: match.popularity,
+      year: match.year,
+      rank,
+      detail:
+        tier === 'rate'
+          ? `${match.label} — ${match.popularity}% (too common)`
+          : `${match.label} — only ${match.popularity}% gave it`,
     }
   }
 
-  const years = prompt.entries.map((e) => e.year)
-  const minY = Math.min(...years)
-  const maxY = Math.max(...years)
-  const span = Math.max(1, maxY - minY)
-  const ratio = mode === 'past' ? (maxY - match.year) / span : (match.year - minY) / span
-  const score = Math.max(15, Math.min(100, Math.round(15 + ratio * 85)))
-  const yearText = match.year < 0 ? `${Math.abs(match.year)} BCE` : `${match.year}`
+  const yearText = formatWonderhopsYear(match.year)
+  const edgeLabel = mode === 'past' ? 'oldest' : 'most recent'
   return {
     promptId: prompt.id,
     prompt: prompt.prompt,
     answer: rawAnswer.trim(),
     matchedLabel: match.label,
     accepted: true,
+    tier,
     score,
-    detail: `${match.label} (${yearText}) — ${score} pts`,
+    popularity: match.popularity,
+    year: match.year,
+    rank,
+    detail:
+      tier === 'rate'
+        ? `${match.label} (${yearText}) — ${mode === 'past' ? 'too recent' : 'too old'}`
+        : rank === 1
+          ? `${match.label} (${yearText}) — ${edgeLabel} on list`
+          : `${match.label} (${yearText}) — #${rank} ${edgeLabel}`,
   }
+}
+
+/** Builds Wonderhop's post-hop comparison rows (top 4 in Sky, 1 per tier in Abyss/Past/Future). */
+export function wonderhopsComparisons(
+  prompt: WonderhopsPrompt,
+  mode: WonderhopsMode,
+  result: WonderhopsHopResult,
+): WonderhopsComparisonItem[] {
+  const playerLabel = result.matchedLabel
+  if (mode === 'sky') {
+    const sorted = [...prompt.entries].sort((a, b) => b.popularity - a.popularity)
+    const top4 = sorted.slice(0, 4)
+    const rows: WonderhopsComparisonItem[] = top4.map((e) => ({
+      label: e.label,
+      popularity: e.popularity,
+      year: e.year,
+      isPlayer: playerLabel === e.label,
+    }))
+    if (playerLabel && !top4.some((e) => e.label === playerLabel)) {
+      const playerEntry = prompt.entries.find((e) => e.label === playerLabel)
+      if (playerEntry) {
+        rows.push({
+          label: playerEntry.label,
+          popularity: playerEntry.popularity,
+          year: playerEntry.year,
+          isPlayer: true,
+        })
+      }
+    }
+    return rows
+  }
+
+  const sorted = [...prompt.entries].sort((a, b) => b.popularity - a.popularity)
+  const repByTier = new Map<Exclude<WonderhopsTier, 'temps'>, WonderhopsEntry>()
+  for (const entry of sorted) {
+    const { tier } = classifyWonderhopsTier(prompt, mode, entry)
+    if (!repByTier.has(tier)) repByTier.set(tier, entry)
+  }
+
+  const playerEntry = playerLabel ? prompt.entries.find((e) => e.label === playerLabel) : undefined
+  const playerTier = playerEntry ? classifyWonderhopsTier(prompt, mode, playerEntry).tier : undefined
+
+  const rows: WonderhopsComparisonItem[] = []
+  for (const tier of WONDERHOPS_TIER_ORDER) {
+    if (playerEntry && playerTier === tier) {
+      rows.push({
+        label: playerEntry.label,
+        popularity: playerEntry.popularity,
+        year: playerEntry.year,
+        tier,
+        isPlayer: true,
+      })
+      continue
+    }
+    const rep = repByTier.get(tier)
+    if (rep) {
+      rows.push({
+        label: rep.label,
+        popularity: rep.popularity,
+        year: rep.year,
+        tier,
+        isPlayer: false,
+      })
+    }
+  }
+  return rows
 }
 
 /** Replays a full 7-hop Wonderhops run and returns total score and per-hop results. */

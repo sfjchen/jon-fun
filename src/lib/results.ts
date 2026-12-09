@@ -128,7 +128,7 @@ export const GAMES: Record<
     unit: 'moves',
     lowerIsBetter: true,
     rules:
-      'Swap tiles across the 15-node pyramid until every parent-child link is valid. Fewer moves is better. Your first solved pyramid ranks.',
+      'Swap tiles across the 15-node pyramid until every parent-child link is valid within the guess limit. Fewer moves is better. Your first finished attempt ranks.',
   },
   travle: {
     title: 'Travle',
@@ -354,7 +354,7 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'poople') return `${score} steps`
   if (game === 'maptap' || game === 'perceptle' || game === 'statlas') return `${score}/${GAMES[game].max}`
   if (game === 'world-warp') return `${score} / 5`
-  if (game === 'pyralinks') return `${score} moves`
+  if (game === 'pyralinks') return score > 0 ? `${score} moves` : 'X'
   if (game === 'wonderhops') return `${score}/${GAMES[game].max}`
   return game === 'mini'
     ? score > 0
@@ -371,12 +371,12 @@ export function formatGameScore(game: GameId, score: number): string {
  * counts as played and finished, and stays out of averages and wins.
  */
 export function isUnranked(r: { game: GameId; score: number }): boolean {
-  return r.game === 'mini' && r.score === 0
+  return (r.game === 'mini' || r.game === 'pyralinks') && r.score === 0
 }
 export function bestGameScore(game: GameId, scores: number[]): number {
   if (!GAMES[game].lowerIsBetter) return Math.max(...scores)
-  if (game !== 'mini') return Math.min(...scores)
-  // An assisted solve stores 0, which ranks below any real score.
+  if (game !== 'mini' && game !== 'pyralinks') return Math.min(...scores)
+  // An assisted Mini or failed Pyralinks run stores 0, which ranks below any solved score.
   const done = scores.filter((s) => s > 0)
   return done.length ? Math.min(...done) : 0
 }

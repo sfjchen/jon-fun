@@ -9,7 +9,11 @@ import { savePublisherEdition } from '../src/lib/publisher-editions/local.ts'
 
 const BASE = 'https://www.pyralinks.com'
 const day = process.argv[2] ?? siteDay()
+const requestedCategory = process.argv[3]
 if (!validDay(day) || day > siteDay()) throw new Error('Expected a released Pyralinks date')
+if (requestedCategory && requestedCategory !== 'pyraphemes' && requestedCategory !== 'pyrithmeticPlus') {
+  throw new Error('Expected Pyralinks category to be pyraphemes or pyrithmeticPlus')
+}
 
 /** Reads all entries from a ZIP buffer via its Central Directory. */
 function readZipEntries(buf) {
@@ -91,10 +95,11 @@ const daily = manifest.daily ?? {}
 const monthly = manifest.monthly ?? {}
 const monthDays = manifest.monthDays ?? {}
 
+const categories = requestedCategory ? [requestedCategory] : ['pyraphemes', 'pyrithmeticPlus']
 let category = null
 let zipRelPath = null
 let isMonthly = false
-for (const cat of ['pyraphemes', 'pyrithmeticPlus']) {
+for (const cat of categories) {
   const key = `${cat}:${day}`
   if (daily[key]) {
     category = cat
@@ -106,7 +111,7 @@ for (const cat of ['pyraphemes', 'pyrithmeticPlus']) {
 if (!category) {
   const monthKey = day.slice(0, 7)
   const dayNum = Number(day.slice(8, 10))
-  for (const cat of ['pyraphemes', 'pyrithmeticPlus']) {
+  for (const cat of categories) {
     const mKey = `${cat}:${monthKey}`
     if (!monthly[mKey]) continue
     if (monthDays[mKey] && !parseMonthDays(monthDays[mKey]).has(dayNum)) continue
@@ -117,6 +122,14 @@ if (!category) {
   }
 }
 if (!category || !zipRelPath) throw new Error(`No Pyralinks entry for ${day}`)
+
+const manifestKey = `${category}:${day}`
+const maxGuesses =
+  typeof manifest.maxGuesses?.[manifestKey] === 'number'
+    ? manifest.maxGuesses[manifestKey]
+    : category === 'pyraphemes' || category === 'pyrithmeticPlus'
+      ? 4
+      : 3
 
 const zipRes = await fetch(`${BASE}/puzzles/${zipRelPath}`, {
   headers: { Cookie: cookieHeader },
@@ -162,6 +175,7 @@ const sheet = validatePublisherEdition('pyralinks', day, {
   sourceUrl: `${BASE}/`,
   payload: {
     category,
+    maxGuesses,
     nodes,
     ...(operators ? { operators } : {}),
   },

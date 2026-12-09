@@ -4,8 +4,10 @@ import {
   WONDERHOPS_MAX_SCORE,
   WONDERHOPS_MODES,
   WONDERHOPS_ROUNDS,
+  WONDERHOPS_TIER_POINTS,
   replayWonderhops,
   scoreWonderhopsAnswer,
+  wonderhopsComparisons,
   wonderhopsPromptsForDay,
   wonderhopsPuzzleNumber,
   wonderhopsSecondsForMode,
@@ -29,7 +31,7 @@ test('wonderhopsPromptsForDay returns 7 deterministic prompts per mode', () => {
   }
 })
 
-test('scoreWonderhopsAnswer scores sky vs abyss and past vs future', () => {
+test('scoreWonderhopsAnswer scores sky top-answer, abyss relative rarity, and past/future date ranking', () => {
   const prompts = wonderhopsPromptsForDay('2026-12-08', 'sky')
   const prompt = prompts[0]!
   const top = [...prompt.entries].sort((a, b) => b.popularity - a.popularity)[0]!
@@ -37,20 +39,56 @@ test('scoreWonderhopsAnswer scores sky vs abyss and past vs future', () => {
   const oldest = [...prompt.entries].sort((a, b) => a.year - b.year)[0]!
   const newest = [...prompt.entries].sort((a, b) => b.year - a.year)[0]!
 
-  assert.ok(
-    scoreWonderhopsAnswer(prompt, 'sky', top.label).score >= scoreWonderhopsAnswer(prompt, 'sky', rare.label).score,
-  )
-  assert.ok(
-    scoreWonderhopsAnswer(prompt, 'abyss', rare.label).score >= scoreWonderhopsAnswer(prompt, 'abyss', top.label).score,
-  )
-  assert.ok(
-    scoreWonderhopsAnswer(prompt, 'past', oldest.label).score >=
-      scoreWonderhopsAnswer(prompt, 'past', newest.label).score,
-  )
-  assert.ok(
-    scoreWonderhopsAnswer(prompt, 'future', newest.label).score >=
-      scoreWonderhopsAnswer(prompt, 'future', oldest.label).score,
-  )
+  const skyTop = scoreWonderhopsAnswer(prompt, 'sky', top.label)
+  const skyRare = scoreWonderhopsAnswer(prompt, 'sky', rare.label)
+  assert.equal(skyTop.tier, 'parfait')
+  assert.equal(skyTop.score, WONDERHOPS_TIER_POINTS.parfait)
+  assert.ok(skyTop.score > skyRare.score)
+
+  const abyssRare = scoreWonderhopsAnswer(prompt, 'abyss', rare.label)
+  const abyssTop = scoreWonderhopsAnswer(prompt, 'abyss', top.label)
+  assert.equal(abyssRare.tier, 'parfait')
+  assert.equal(abyssRare.score, 100)
+  assert.equal(abyssTop.tier, 'rate')
+  assert.equal(abyssTop.score, 10)
+
+  const pastOldest = scoreWonderhopsAnswer(prompt, 'past', oldest.label)
+  const pastNewest = scoreWonderhopsAnswer(prompt, 'past', newest.label)
+  assert.equal(pastOldest.tier, 'parfait')
+  assert.equal(pastOldest.score, 100)
+  assert.equal(pastNewest.tier, 'rate')
+  assert.equal(pastNewest.score, 10)
+
+  const futureNewest = scoreWonderhopsAnswer(prompt, 'future', newest.label)
+  const futureOldest = scoreWonderhopsAnswer(prompt, 'future', oldest.label)
+  assert.equal(futureNewest.tier, 'parfait')
+  assert.equal(futureNewest.score, 100)
+  assert.equal(futureOldest.tier, 'rate')
+  assert.equal(futureOldest.score, 10)
+})
+
+test('scoreWonderhopsAnswer accepts normalized aliases and builds mode comparisons', () => {
+  const planet = wonderhopsPromptsForDay('2026-12-08', 'sky').find((p) => p.id === 'planet-moon')
+    ?? {
+      id: 'planet-moon',
+      prompt: 'Name a planet or moon in our solar system',
+      entries: [
+        { label: 'Mars', popularity: 96, year: -2000 },
+        { label: 'Moon', aliases: ['luna'], popularity: 78, year: -3000 },
+        { label: 'Titan', popularity: 32, year: 1655 },
+        { label: 'Deimos', popularity: 8, year: 1877 },
+      ],
+    }
+  const aliasRes = scoreWonderhopsAnswer(planet, 'sky', '  Luna ')
+  assert.equal(aliasRes.accepted, true)
+  assert.equal(aliasRes.matchedLabel, 'Moon')
+  assert.ok(aliasRes.score === 80 || aliasRes.score === 60)
+
+  const skyComps = wonderhopsComparisons(planet, 'sky', aliasRes)
+  assert.ok(skyComps.some((c) => c.label === 'Moon' && c.isPlayer))
+  const abyssRes = scoreWonderhopsAnswer(planet, 'abyss', 'Deimos')
+  const abyssComps = wonderhopsComparisons(planet, 'abyss', abyssRes)
+  assert.ok(abyssComps.some((c) => c.isPlayer && c.label === 'Deimos'))
 })
 
 test('replayWonderhops sums 7 hops within [0, WONDERHOPS_MAX_SCORE]', () => {

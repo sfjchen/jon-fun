@@ -21,6 +21,25 @@ export type PyralinksPuzzle = {
   maxGuesses?: number | undefined
 }
 
+/** Returns the guess budget for a Pyralinks puzzle (defaults to 4 when unspecified). */
+export function pyralinksMaxGuesses(puzzle: Pick<PyralinksPuzzle, 'maxGuesses'>): number {
+  return typeof puzzle.maxGuesses === 'number' && puzzle.maxGuesses >= 1
+    ? puzzle.maxGuesses
+    : PYRALINKS_DEFAULT_MAX_GUESSES
+}
+
+export type PyralinksGuessSummary = {
+  green: number
+  broken: number
+  solved: boolean
+  edges: ('green' | 'broken')[]
+}
+
+export type PyralinksMoves = {
+  swaps: [number, number][]
+  guesses: number[]
+}
+
 export const PYRALINKS_ROWS: readonly (readonly number[])[] = [[0], [1, 2], [3, 4, 5, 6], [7, 8, 9, 10, 11, 12, 13, 14]]
 
 /** All 14 [parent, child] edge pairs in the 15-node pyramid, keyed by childIdx (1..14). */
@@ -155,6 +174,161 @@ export function replayPyralinks(
     solved: isPyralinksSolved(puzzle, arrangement),
     moves,
   }
+}
+
+export type PyralinksAttemptReplay = {
+  arrangement: number[]
+  solved: boolean
+  exhausted: boolean
+  moves: number
+  guessesUsed: number
+  maxGuesses: number
+  guessHistory: PyralinksGuessSummary[]
+  greenEdges: Set<number>
+  brokenEdges: Set<number>
+}
+
+/**
+ * Replays a full Pyralinks attempt with swap sequence and guess checkpoints,
+ * enforcing locked green links and the puzzle's guess budget.
+ */
+export function replayPyralinksAttempt(
+  puzzle: PyralinksPuzzle,
+  moves: PyralinksMoves,
+  options?: { allowTrailingSwaps?: boolean },
+): PyralinksAttemptReplay | string {
+  const maxGuesses = pyralinksMaxGuesses(puzzle)
+  const allowTrailingSwaps = options?.allowTrailingSwaps ?? false
+  const { swaps, guesses } = moves
+  if (!Array.isArray(guesses) || guesses.length === 0) {
+    return 'At least 1 submitted guess is required'
+  }
+  if (guesses.length > maxGuesses) {
+    return `Exceeded guess limit (${maxGuesses})`
+  }
+
+  const arrangement = seededShuffleIndices(puzzle.day)
+  const lockedEdges = new Set<number>()
+  let brokenEdges = new Set<number>()
+  const guessHistory: PyralinksGuessSummary[] = []
+  let cursor = 0
+  let solved = false
+
+  for (let g = 0; g < guesses.length; g += 1) {
+    const checkpoint = guesses[g]!
+    if (!Number.isInteger(checkpoint) || checkpoint < cursor || checkpoint > swaps.length) {
+      return `Invalid guess swap checkpoint at guess ${g + 1}`
+    }
+    const lockedNodes = lockedNodesFromEdges(lockedEdges)
+    for (let s = cursor; s < checkpoint; s += 1) {
+      const [a, b] = swaps[s]!
+      if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || a > 14 || b < 1 || b > 14 || a === b) {
+        return `Invalid Pyralinks swap [${a}, ${b}]`
+      }
+      if (lockedNodes.has(a) || lockedNodes.has(b)) {
+        return `Swap [${a}, ${b}] touches a locked green link`
+      }
+      ;[arrangement[a], arrangement[b]] = [arrangement[b]!, arrangement[a]!]
+    }
+    cursor = checkpoint
+
+    const evalRes = evaluatePyralinksGuess(puzzle, arrangement)
+    for (const c of evalRes.greenEdges) lockedEdges.add(c)
+
+    const edges: ('green' | 'broken')[] = []
+    for (let c = 1; c < 15; c += 1) {
+      edges.push(lockedEdges.has(c) ? 'green' : 'broken')
+    }
+    const green = lockedEdges.size
+    const broken = 14 - green
+    guessHistory.push({ green, broken, solved: evalRes.solved, edges })
+
+    if (evalRes.solved) {
+      if (g !== guesses.length - 1 || (!allowTrailingSwaps && cursor !== swaps.length)) {
+        return 'Cannot continue after solving the pyramid'
+      }
+      brokenEdges = new Set()
+      solved = true
+      break
+    }
+
+    const nextBroken = new Set<number>()
+    for (let c = 1; c < 15; c += 1) {
+      if (!lockedEdges.has(c)) nextBroken.add(c)
+    }
+    brokenEdges = nextBroken
+  }
+
+  if (allowTrailingSwaps && !solved && cursor < swaps.length) {
+    const lockedNodes = lockedNodesFromEdges(lockedEdges)
+    for (let s = cursor; s < swaps.length; s += 1) {
+      const [a, b] = swaps[s]!
+      if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || a > 14 || b < 1 || b > 14 || a === b) {
+        return `Invalid Pyralinks swap [${a}, ${b}]`
+      }
+      if (lockedNodes.has(a) || lockedNodes.has(b)) {
+        return `Swap [${a}, ${b}] touches a locked green link`
+      }
+      ;[arrangement[a], arrangement[b]] = [arrangement[b]!, arrangement[a]!]
+    }
+    cursor = swaps.length
+  }
+
+  if (!allowTrailingSwaps && cursor !== swaps.length) {
+    return 'Swaps recorded after the final guess'
+  }
+
+  const guessesUsed = guessHistory.length
+  const exhausted = !solved && guessesUsed >= maxGuesses
+
+  return {
+    arrangement,
+    solved,
+    exhausted,
+    moves: swaps.length,
+    guessesUsed,
+    maxGuesses,
+    guessHistory,
+    greenEdges: lockedEdges,
+    brokenEdges,
+  }
+}
+
+function formatClock(seconds: number): string {
+  const s = Math.max(0, Math.round(seconds))
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}
+
+/** Formats a spoiler-free, color-coded Pyralinks share summary with optional swaps and solve time. */
+export function pyralinksShareText(opts: {
+  category: PyralinksCategory
+  day: string
+  guessesUsed: number
+  maxGuesses: number
+  failed: boolean
+  swapsCount: number
+  seconds: number
+  guessHistory: readonly Pick<PyralinksGuessSummary, 'green' | 'edges'>[]
+  includeDetails?: boolean
+}): string {
+  const label = opts.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'
+  const includeDetails = opts.includeDetails ?? true
+  const headerStats = includeDetails
+    ? `Guesses: ${opts.failed ? 'X' : opts.guessesUsed}/${opts.maxGuesses} · Swaps: ${opts.swapsCount} · Time: ${formatClock(opts.seconds)}`
+    : `Guesses: ${opts.failed ? 'X' : opts.guessesUsed}/${opts.maxGuesses}`
+  const historyLines = opts.guessHistory.map((g, idx) => {
+    const blocks =
+      g.edges && g.edges.length === 14
+        ? g.edges.map((e) => (e === 'green' ? '🟩' : '🟥')).join('')
+        : '🟩'.repeat(g.green) + '🟥'.repeat(Math.max(0, 14 - g.green))
+    return `G${idx + 1}: ${blocks} (${g.green}/14)`
+  })
+  return [
+    `Pyralinks (${label}) ${opts.day}`,
+    headerStats,
+    ...historyLines,
+    `https://sfjc.dev/games/pyralinks?d=${opts.day}`,
+  ].join('\n')
 }
 
 /** Checks whether a node at `slot` matches the canonical puzzle node for that slot. */

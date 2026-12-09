@@ -50,13 +50,24 @@ export async function wonderhopsForDay(day: string) {
     if (response.status === 404) throw new Error('Wonderhops edition for this date is not released yet')
     throw new Error('Could not load Wonderhops edition')
   })
-  const parsed = wonderhopsEdition.parse(edition.payload)
+  let resolvedEdition = edition
+  let parsed = wonderhopsEdition.parse(resolvedEdition.payload)
+  if (!parsed.prompts) {
+    const stored = await readSupabaseWonderhops(day).catch(() => null)
+    if (stored) {
+      const storedParsed = wonderhopsEdition.parse(stored.payload)
+      if (storedParsed.prompts) {
+        resolvedEdition = stored
+        parsed = storedParsed
+      }
+    }
+  }
   if (!parsed.prompts) {
     throw new Error('Wonderhops edition for this date is waiting on a verified publisher prompt source')
   }
   return {
-    date: edition.sourceDate,
-    editionId: edition.editionId,
+    date: resolvedEdition.sourceDate,
+    editionId: resolvedEdition.editionId,
     seed: parsed.seed,
     modes: parsed.modes,
     prompts: parsed.prompts,

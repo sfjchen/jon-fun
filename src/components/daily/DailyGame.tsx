@@ -152,7 +152,7 @@ const HOW: Record<DailyGameId, string[]> = {
   pyralinks: [
     'Drag or tap two tiles to swap them across the 15-node pyramid.',
     'Tap any link to mark it orange so connected tiles move together as a group.',
-    'Press Guess to check your pyramid (4 guesses max) — verified green links lock in place, and broken links show in red.',
+    'Press Guess to check your pyramid (3 or 4 guesses depending on the puzzle) — verified green links lock in place, and broken links show in red.',
   ],
   worldle: [
     'Name the country or territory from its outline in 6 guesses.',

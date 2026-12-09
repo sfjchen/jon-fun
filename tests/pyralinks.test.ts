@@ -5,13 +5,15 @@ import {
   computeGroupSwap,
   evalMathOp,
   evaluatePyralinksGuess,
-  isInternalLinkValid,
-  isPyralinksSolved,
   lockedNodesFromEdges,
+  pyralinksMaxGuesses,
+  pyralinksShareText,
   replayPyralinks,
+  replayPyralinksAttempt,
   seededShuffleIndices,
   type PyralinksPuzzle,
 } from '../src/lib/pyralinks'
+import { bestGameScore, compareResults, formatGameScore, isUnranked } from '../src/lib/results'
 import { pyralinksForDay } from '../src/lib/daily/pyralinks'
 
 const WORD_PUZZLE: PyralinksPuzzle = {
@@ -158,4 +160,98 @@ test('PYRALINKS_DEFAULT_MAX_GUESSES is bounded and evaluatePyralinksGuess suppor
 
 test('pyralinksForDay keeps missing dates unavailable', async () => {
   await assert.rejects(() => pyralinksForDay('1999-01-01'), /not released|could not load/i)
+})
+
+test('replayPyralinksAttempt supports 3- and 4-guess budgets, wins, exhausted losses, and locked links', () => {
+  assert.equal(pyralinksMaxGuesses(WORD_PUZZLE), 4)
+  const threeGuessPuzzle: PyralinksPuzzle = { ...MATH_PUZZLE, maxGuesses: 3 }
+  assert.equal(pyralinksMaxGuesses(threeGuessPuzzle), 3)
+
+  // Build solving swaps for WORD_PUZZLE
+  const start = seededShuffleIndices(WORD_PUZZLE.day)
+  const arr = [...start]
+  const swaps: [number, number][] = []
+  for (let i = 1; i < 15; i += 1) {
+    if (arr[i] !== i) {
+      const j = arr.indexOf(i)
+      swaps.push([i, j])
+      ;[arr[i], arr[j]] = [arr[j]!, arr[i]!]
+    }
+  }
+
+  // Win on guess 2 after 1 partial guess
+  const winAttempt = replayPyralinksAttempt(WORD_PUZZLE, { swaps, guesses: [0, swaps.length] })
+  assert.equal(typeof winAttempt, 'object')
+  if (typeof winAttempt === 'string') return
+  assert.equal(winAttempt.solved, true)
+  assert.equal(winAttempt.exhausted, false)
+  assert.equal(winAttempt.guessesUsed, 2)
+  assert.equal(winAttempt.guessHistory.length, 2)
+  assert.equal(winAttempt.guessHistory[1]!.green, 14)
+
+  // Exhausted loss on 3-guess puzzle with no swaps
+  const loss3 = replayPyralinksAttempt(threeGuessPuzzle, { swaps: [], guesses: [0, 0, 0] })
+  assert.equal(typeof loss3, 'object')
+  if (typeof loss3 === 'string') return
+  assert.equal(loss3.solved, false)
+  assert.equal(loss3.exhausted, true)
+  assert.equal(loss3.guessesUsed, 3)
+
+  // Incomplete unsolved attempt is not exhausted
+  const partial = replayPyralinksAttempt(threeGuessPuzzle, { swaps: [], guesses: [0, 0] })
+  assert.equal(typeof partial, 'object')
+  if (typeof partial === 'string') return
+  assert.equal(partial.solved, false)
+  assert.equal(partial.exhausted, false)
+
+  // Exceeding guess budget is rejected
+  const tooMany = replayPyralinksAttempt(threeGuessPuzzle, { swaps: [], guesses: [0, 0, 0, 0] })
+  assert.equal(typeof tooMany, 'string')
+})
+
+test('pyralinksShareText is spoiler-free and toggles swaps/time details', () => {
+  const edges = Array.from({ length: 14 }, (_, i) => (i < 6 ? 'green' : 'broken') as 'green' | 'broken')
+  const full = pyralinksShareText({
+    category: 'pyraphemes',
+    day: '2026-12-07',
+    guessesUsed: 2,
+    maxGuesses: 4,
+    failed: false,
+    swapsCount: 11,
+    seconds: 75,
+    guessHistory: [{ green: 6, edges }, { green: 14, edges: Array.from({ length: 14 }, () => 'green' as const) }],
+    includeDetails: true,
+  })
+  assert.match(full, /Guesses: 2\/4 · Swaps: 11 · Time: 1:15/)
+  assert.match(full, /G1: 🟩{6}🟥{8} \(6\/14\)/)
+  assert.match(full, /G2: 🟩{14} \(14\/14\)/)
+  assert.ok(!full.includes('ren') && !full.includes('rainbow'))
+
+  const compact = pyralinksShareText({
+    category: 'pyrithmeticPlus',
+    day: '2026-12-07',
+    guessesUsed: 3,
+    maxGuesses: 3,
+    failed: true,
+    swapsCount: 9,
+    seconds: 40,
+    guessHistory: [{ green: 3, edges }],
+    includeDetails: false,
+  })
+  assert.match(compact, /Guesses: X\/3/)
+  assert.ok(!compact.includes('Swaps:') && !compact.includes('Time:'))
+})
+
+test('pyralinks results rank losses below ranked swap scores without breaking score compatibility', () => {
+  const winFast = { game: 'pyralinks' as const, day: '2026-12-07', score: 5, stats: { solved: true } }
+  const winSlow = { game: 'pyralinks' as const, day: '2026-12-07', score: 12, stats: { solved: true } }
+  const loss = { game: 'pyralinks' as const, day: '2026-12-07', score: 0, stats: { solved: false } }
+
+  assert.equal(formatGameScore('pyralinks', 5), '5 moves')
+  assert.equal(formatGameScore('pyralinks', 0), 'X')
+  assert.equal(isUnranked(loss), true)
+  assert.equal(isUnranked(winFast), false)
+  assert.equal(bestGameScore('pyralinks', [0, 12, 5]), 5)
+  assert.ok(compareResults(winFast, winSlow) < 0)
+  assert.ok(compareResults(winSlow, loss) < 0)
 })

@@ -149,14 +149,29 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
     return {
       key,
       done: (v: unknown) => Boolean(v && typeof v === 'object' && (v as { over?: boolean }).over),
-      fill: ({ moves, stats }) => ({
-        [key]: {
-          moves,
-          over: true,
-          ...(typeof stats.mistakes === 'number' ? { guesses: stats.mistakes } : {}),
-          ...(typeof stats.seconds === 'number' ? { seconds: stats.seconds } : {}),
-        },
-      }),
+      fill: ({ moves, stats }) => {
+        const swaps = Array.isArray(moves)
+          ? moves
+          : moves && typeof moves === 'object' && Array.isArray((moves as { swaps?: unknown }).swaps)
+            ? (moves as { swaps: unknown[] }).swaps
+            : []
+        const guessAtSwaps =
+          moves && typeof moves === 'object' && Array.isArray((moves as { guesses?: unknown }).guesses)
+            ? (moves as { guesses: number[] }).guesses
+            : undefined
+        const guesses =
+          typeof stats.mistakes === 'number' ? stats.mistakes : guessAtSwaps ? guessAtSwaps.length : undefined
+        return {
+          [key]: {
+            moves: swaps,
+            ...(guessAtSwaps ? { guessAtSwaps } : {}),
+            over: true,
+            failed: stats.solved === false,
+            ...(guesses !== undefined ? { guesses } : {}),
+            ...(typeof stats.seconds === 'number' ? { seconds: stats.seconds } : {}),
+          },
+        }
+      },
     }
   },
   headcount: (day) => {

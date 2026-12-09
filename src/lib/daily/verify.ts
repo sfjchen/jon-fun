@@ -41,7 +41,7 @@ import { WONDERHOPS_MAX_SCORE, replayWonderhops, WONDERHOPS_MODES, WONDERHOPS_RO
 import { replayPoople } from '../poople'
 import { STATLAS_MAX_SCORE, STATLAS_ROUNDS, replayStatlas } from '../statlas'
 import { WORLD_WARP_CHOICES, WORLD_WARP_ROUNDS, replayWorldWarp } from '../world-warp'
-import { replayPyralinks } from '../pyralinks'
+import { replayPyralinks, replayPyralinksAttempt } from '../pyralinks'
 import { kabloomForDay } from './kabloom'
 import { famousForDay } from './famous'
 import { fermiForDay } from './fermi'
@@ -580,23 +580,46 @@ export const VERIFIERS: Record<GameId, Verifier> = {
           }
     },
   ),
-  // Pyralinks replays the swap sequence against the day's archived pyramid and stores its move count.
+  // Pyralinks replays the swap sequence and submitted guess checkpoints against the day's pyramid.
   pyralinks: verifier(
-    z
-      .array(z.tuple([z.number().int().min(1).max(14), z.number().int().min(1).max(14)]))
-      .min(0)
-      .max(5000),
-    async (day, swaps, sent) => {
+    z.union([
+      z.array(z.tuple([z.number().int().min(1).max(14), z.number().int().min(1).max(14)])).min(0).max(5000),
+      z.object({
+        swaps: z
+          .array(z.tuple([z.number().int().min(1).max(14), z.number().int().min(1).max(14)]))
+          .min(0)
+          .max(5000),
+        guesses: z.array(z.number().int().min(0).max(5000)).min(1).max(10),
+      }),
+    ]),
+    async (day, moves, sent) => {
       const sheet = await pyralinksForDay(day)
-      const result = replayPyralinks(sheet, swaps)
-      if (!result.solved) return 'Pyramid is not solved'
+      if (Array.isArray(moves)) {
+        const result = replayPyralinks(sheet, moves)
+        if (!result.solved) return 'Pyramid is not solved'
+        return {
+          score: result.moves,
+          stats: {
+            n: result.moves,
+            solved: true,
+            ...(sent.seconds != null ? { seconds: sent.seconds } : {}),
+            ...(sent.mistakes != null ? { mistakes: sent.mistakes } : {}),
+            category: sheet.category,
+            sourceDate: sheet.day,
+            puzzleId: String(sheet.editionId),
+          },
+        }
+      }
+      const result = replayPyralinksAttempt(sheet, moves)
+      if (typeof result === 'string') return result
+      if (!result.solved && !result.exhausted) return 'Pyramid is not solved'
       return {
-        score: result.moves,
+        score: result.solved ? result.moves : 0,
         stats: {
           n: result.moves,
-          solved: true,
+          solved: result.solved,
+          mistakes: result.guessesUsed,
           ...(sent.seconds != null ? { seconds: sent.seconds } : {}),
-          ...(sent.mistakes != null ? { mistakes: sent.mistakes } : {}),
           category: sheet.category,
           sourceDate: sheet.day,
           puzzleId: String(sheet.editionId),
