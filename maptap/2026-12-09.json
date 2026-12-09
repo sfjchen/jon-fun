@@ -1,0 +1,147 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 901,
+  "sourceDate": "2026-12-09",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December9.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-09-hopper",
+        "title": "One Clock at a Time",
+        "name": "Harvard University, Massachusetts, USA",
+        "orangeText": "Founded in 1636, the oldest university in the US.",
+        "showTriviaPicture": "./assets/December9/grace1.jpeg",
+        "credit": "The National WWII Museum",
+        "p2": "./assets/December9/grace2.jpeg",
+        "c2": "Yale University",
+        "p3": "./assets/December9/grace3.jpeg",
+        "c3": "Vassar College",
+        "p4": "./assets/December9/grace4.jpeg",
+        "c4": "Wikipedia",
+        "lat": 42.377,
+        "lng": -71.1167,
+        "focusOnMe": 1,
+        "labelLat": 40,
+        "labelLng": -160,
+        "trivia": "Grace Hopper, born December 9, 1906, in New York City. When she was 7, she took apart an alarm clock to figure out how it worked. She couldn't put it back together, so she took apart another. And another. By the time her mother discovered what was happening, Grace had dismantled 7 clocks. Her mother told her she could experiment ... but only with one clock at a time.(p)Grace loved math. She studied at Vassar College, earned a PhD from Yale, and became a professor. When America entered World War II, she wanted to join the Navy. But she was told she was too old and too small. She kept trying, and in 1943, she finally got in.(p)The Navy sent her to Harvard, where she worked on the Mark I, one of the world's earliest programmable computers.(p)After the war, Grace continued working with computers. At the time, programming was brutal ... you had to give computers instructions in numerical codes. In 1952, Grace developed one of the world's first compilers. A compiler translates instructions a programmer understands into the instructions a computer understands. (p)Grace and her team went on to develop FLOW-MATIC, the first programming language designed to feel like everyday English. It laid the foundation for COBOL, which by the 1970s was the most widely used programming language in the world.(n)(n)Grace stayed involved with the Navy for decades. She retired more than once, but they kept asking her back. In 1986, at 79, she finally retired as a rear admiral, the oldest active-duty officer in the Navy.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Grace_Hopper",
+          "https://news.yale.edu/2017/02/10/grace-murray-hopper-1906-1992-legacy-innovation-and-service"
+        ]
+      },
+      {
+        "id": "2026-12-09-cleanup",
+        "title": "Tanzania's Birthday",
+        "name": "Dar es Salaam, Tanzania",
+        "orangeText": "Its name is Arabic for 'house of peace'.",
+        "showTriviaPicture": "./assets/December9/john1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December9/john1.jpeg",
+        "c2": "Wikipedia",
+        "p3": "./assets/December9/john2.jpeg",
+        "c3": "VOA",
+        "p4": "./assets/December9/john3.jpeg",
+        "c4": "BBC",
+        "lat": -6.7924,
+        "lng": 39.2083,
+        "labelLat": 25,
+        "labelLng": 62,
+        "trivia": "In November 2015, John Magufuli became president of Tanzania. He was 56, and a former chemistry teacher. Tanzania was struggling with corruption, government waste, and a cholera outbreak that had sickened thousands of people. Poor sanitation was helping the disease spread.(p)Today is Tanzania's independence day! (Happy Independence Day, Tanzania!) Every December 9, it celebrated its independence with military parades, speeches, and a festival. John had been president for a month. He cancelled the celebrations. Why spend millions on a parade when people were dying of cholera? He declared December 9 a national cleanup day.(p)That morning, the country came out with brooms, shovels, and wheelbarrows. They swept streets, cleared drains, and collected trash. John joined them. He was wearing jeans, a t-shirt, a hat, and gloves. He began shoveling trash near a fish market. Fishermen joined him. His predecessor, former president Jakaya Kikwete, was also out cleaning in his hometown.(p)In 2018, he cancelled the event again. The money that would have been used for the celebration instead went to help build a new hospital in Dodoma. And again in 2020 ... that time, the money bought medical equipment for that hospital. In 2022, his successor, Samia Suluhu Hassan, cancelled them too. The money built housing for children with special needs.",
+        "sources": [
+          "https://www.npr.org/sections/goatsandsoda/2016/01/06/462013180/this-politicians-philosophy-no-perks-for-you",
+          "https://www.thecitizen.co.tz/tanzania/news/national/magufuli-directs-funds-for-independence-day-to-be-spent-on-hospital-construction-2662286",
+          "https://www.aljazeera.com/news/2022/12/6/tanzania-scraps-independence-celebration-diverts-funds-to-kids"
+        ]
+      },
+      {
+        "id": "2026-12-09-ayacucho",
+        "title": "The Castilla Brothers",
+        "name": "Ayacucho, Peru",
+        "orangeText": "Sits at about 2,760 m in the Peruvian Andes.",
+        "showTriviaPicture": "./assets/December9/ramon1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December9/ramon2.jpeg",
+        "c2": "Batalla de Ayacucho by Martín Tovar y Tovar",
+        "p3": "./assets/December9/ramon2.jpeg",
+        "c3": "Batalla de Ayacucho by Martín Tovar y Tovar",
+        "p4": "./assets/December9/ramon2.jpeg",
+        "c4": "Batalla de Ayacucho by Martín Tovar y Tovar",
+        "p5": "./assets/December9/ramon3.jpeg",
+        "c5": "Wikipedia",
+        "lat": -13.1631,
+        "lng": -74.2244,
+        "labelLat": 25,
+        "labelLng": -95,
+        "trivia": "Ramón Castilla, born August 31, 1797, in Tarapacá, in what is now Chile. He and his brother, Leandro, joined the Spanish royalist army, fighting against the independence movements sweeping across South America. In 1817, Ramón was captured by independence fighters in Chile. He escaped, and in 1822, he switched sides, and joined the fight for independence. (p)Today, December 9, 1824, the Battle of Ayacucho. It would be one of the most decisive battles in South American history. Ramón was fighting for independence ... and his brother was fighting for Spain. They were brothers on opposite sides of the battlefield. And they weren't the only family divided by war. (p)Before the fighting began, a Spanish general walked out and asked to talk to the general facing him. He wanted friends and relatives to have a few minutes together, before the battle. After a short conversation, they agreed to terms.(p)Men from both armies walked out, unarmed, into the space between the lines. They hugged ... some hadn't seen each other for years. For the next 30 minutes, the war stopped. Then they said their goodbyes, and walked back to their armies.(p)The battle lasted only a few hours. The independence army was outnumbered, and the Spanish army had the high ground. But the independence fighters won an unexpected victory.(p)Both brothers survived the battle. Eventually, Ramón would become president of Peru (he would abolish slavery in 1854). Leandro moved to Spain and remained loyal to the monarchy.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Ram%C3%B3n_Castilla",
+          "https://en.wikipedia.org/wiki/Battle_of_Ayacucho"
+        ]
+      },
+      {
+        "id": "2026-12-09-rokeya",
+        "title": "Ladyland",
+        "name": "Rangpur, Bangladesh",
+        "orangeText": "Probably named for indigo, which locals called 'rongo'.",
+        "showTriviaPicture": "./assets/December9/rokeya1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December9/rokeya1.jpeg",
+        "c2": "Wikipedia",
+        "p3": "./assets/December9/rokeya2.jpeg",
+        "c3": "Wikipedia",
+        "p4": "./assets/December9/rokeya2.jpeg",
+        "c4": "Wikipedia",
+        "lat": 25.75,
+        "lng": 89.2444,
+        "labelLat": 35,
+        "labelLng": 120,
+        "trivia": "Rokeya Sakhawat Hossain, born December 9, 1880, into a wealthy Muslim family in Bengal. Girls were discouraged from studying and women lived mostly in seclusion. Her brothers went to school, and they got a good education ... but Rokeya had to learn Bengali and English in private. They would teach her at night, in secret. (p)When she was 17, she married Sakhawat Hossain, a government official in his late 30s. He encouraged her to keep reading and writing. In 1905, he went away on a work tour, and to pass the time, Rokeya wrote a story in English. He loved it, and that year it ran in a women's magazine in Madras.(p)It is called 'Sultana's Dream'. A woman wanders into Ladyland, and meets more than a hundred women and not a single man. Where are the men? \"In their proper places, where they ought to be ... We shut our men indoors.\" The men were losing a war, so the Queen ordered them inside to protect them, while the women defeated the enemy.(p)The women cook with sunlight, pull rain out of the clouds, and fly around in air-cars. The workday is 2 hours ... that's all women need. Men needed 7 hours, because they'd waste 6 of them smoking.(p)Her husband died in 1909. Five months later, Rokeya opened a girls' school in his name. The first class had just 5 students. She went from house to house to persuade parents, and hired horse-carriages so their daughters could ride to school without being seen. The school is still open, in Kolkata, 117 years later. This year they have 1,319 students.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Rokeya_Sakhawat_Hossain",
+          "https://en.wikipedia.org/wiki/Sultana%27s_Dream",
+          "https://en.wikipedia.org/wiki/Sakhawat_Memorial_Govt._Girls%27_High_School"
+        ]
+      },
+      {
+        "id": "2026-12-09-alpaca",
+        "title": "The Alpaca Mummies",
+        "name": "Potosí, Bolivia",
+        "orangeText": "One of the highest cities on Earth, at about 4,070 m.",
+        "showTriviaPicture": "./assets/December9/llama1.jpeg",
+        "credit": "Acanela Expeditions",
+        "p2": "./assets/December9/llama2.jpeg",
+        "c2": "Bozedown Alpacas",
+        "p3": "./assets/December9/llama3.jpeg",
+        "c3": "Farm & Fiber Knits",
+        "p4": "./assets/December9/llama3.jpeg",
+        "c4": "Farm & Fiber Knits",
+        "lat": -19.5836,
+        "lng": -65.7531,
+        "labelLat": 20,
+        "labelLng": -30,
+        "trivia": "Happy National Llama Day! (n)(n)Jane Wheeler is an American scientist who studies ancient animals. In ~1991, she was at a dig site in the desert of southern Peru (on the map, the dig site is indicated by the orange marker). Under the floors of the houses, people had buried llamas and alpacas ~1,000 years ago.(p)They weren't preserved on purpose ... the valley is super dry, so the bodies looked more like mummies than corpses. Jane sent samples of the fleece to a lab. The ancient alpaca wool was almost as fine as cashmere.(p)It was also finer than almost anything produced today. What happened? The Spanish came for gold and silver, and didn't care about wool. They ate many of the alpacas, and sent whole herds to the silver mines of Potosí to carry ore. Later, herders bred their alpacas with bigger, heavier llamas, so they could carry more from the mines.(p)The animals Jane found were sacrifices. \"If these are the animals they sacrificed, they had better ones.\" The best wool ever made by alpacas? It was probably produced more than 500 years ago, before the Spanish arrived.",
+        "sources": [
+          "https://www.discovermagazine.com/planet-earth/secrets-of-the-alpaca-mummies"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-09-hopper",
+      "2026-12-09-cleanup",
+      "2026-12-09-ayacucho",
+      "2026-12-09-rokeya",
+      "2026-12-09-alpaca"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

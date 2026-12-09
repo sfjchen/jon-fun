@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 12,
+  "sourceDate": "2026-12-09",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "from-city-100k",
+          "name": "Distance from a city of 100,000",
+          "definition": "How far it is to the nearest city of 100,000 people or more in 2025, as the crow flies.",
+          "legend": [
+            "12 km",
+            "5,000 km"
+          ],
+          "source": "UN World Urbanization Prospects 2025",
+          "licence": "CC BY 3.0 IGO"
+        },
+        "choices": [
+          {
+            "id": "from-city-100k",
+            "name": "Distance from a city of 100,000",
+            "definition": "How far it is to the nearest city of 100,000 people or more in 2025, as the crow flies.",
+            "legend": [
+              "12 km",
+              "5,000 km"
+            ],
+            "source": "UN World Urbanization Prospects 2025",
+            "licence": "CC BY 3.0 IGO"
+          },
+          {
+            "id": "sesame",
+            "name": "Sesame fields",
+            "definition": "Share of the land harvested for sesame, 2020.",
+            "legend": [
+              "0% of the land",
+              "4% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "cucumberetc",
+            "name": "Cucumber fields",
+            "definition": "Share of the land harvested for cucumbers and gherkins, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.67% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "canaryseed",
+            "name": "Canary seed fields",
+            "definition": "Share of the land harvested for canary seed, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.34% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "cassava",
+          "name": "Cassava fields",
+          "definition": "Share of the land harvested for cassava, 2020.",
+          "legend": [
+            "0% of the land",
+            "11% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "apple",
+            "name": "Apple orchards",
+            "definition": "Share of the land harvested for apples, 2020.",
+            "legend": [
+              "0% of the land",
+              "1% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "cassava",
+            "name": "Cassava fields",
+            "definition": "Share of the land harvested for cassava, 2020.",
+            "legend": [
+              "0% of the land",
+              "11% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "from-sea",
+            "name": "Distance from the sea",
+            "definition": "How far it is to the nearest coast of an ocean or sea (the Caspian counts as a sea), as the crow flies.",
+            "legend": [
+              "7 km",
+              "1,900 km"
+            ],
+            "source": "ETOPO1, NOAA",
+            "licence": "public domain"
+          },
+          {
+            "id": "heat",
+            "name": "Hottest month's highs",
+            "definition": "Average daily high of the hottest month, 1981-2010.",
+            "legend": [
+              "10 °C",
+              "45 °C"
+            ],
+            "source": "CHELSA V2.1 (bio5)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "linseed",
+          "name": "Linseed fields",
+          "definition": "Share of the land harvested for linseed, 2020.",
+          "legend": [
+            "0% of the land",
+            "1.1% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "windiest-month",
+            "name": "Wind in the windiest month",
+            "definition": "Average wind speed near the ground in the windiest month, 1981-2010.",
+            "legend": [
+              "0.88 m/s",
+              "9.3 m/s"
+            ],
+            "source": "CHELSA V2.1 (sfcWind_max)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "linseed",
+            "name": "Linseed fields",
+            "definition": "Share of the land harvested for linseed, 2020.",
+            "legend": [
+              "0% of the land",
+              "1.1% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "voc-food-paper",
+            "name": "Fumes from food, drink and paper making",
+            "definition": "Tonnes a year of volatile organic compounds (other than methane) from making food, drink and paper (EDGAR sector FOO_PAP), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.34 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "pm-traffic",
+            "name": "Fine particles from road traffic",
+            "definition": "Tonnes a year of fine particles (PM2.5) from road traffic exhaust and wear (EDGAR sector TRO), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.1 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "elevation",
+          "name": "Height above sea level",
+          "definition": "The land's height above the sea.",
+          "legend": [
+            "0 m",
+            "5,500 m or more"
+          ],
+          "source": "ETOPO1, NOAA",
+          "licence": "public domain"
+        },
+        "choices": [
+          {
+            "id": "areca",
+            "name": "Betel nut palms",
+            "definition": "Share of the land harvested for areca (betel) nuts, 2020.",
+            "legend": [
+              "0% of the land",
+              "1.2% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "methane-landfills",
+            "name": "Methane from landfills",
+            "definition": "Tonnes a year of methane from rubbish rotting in landfills (EDGAR sector SWD_LDF), for each square kilometre, 2024.",
+            "legend": [
+              "0 tonnes per km²",
+              "6.8 tonnes per km² or more"
+            ],
+            "source": "EDGAR 2025 GHG, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "elevation",
+            "name": "Height above sea level",
+            "definition": "The land's height above the sea.",
+            "legend": [
+              "0 m",
+              "5,500 m or more"
+            ],
+            "source": "ETOPO1, NOAA",
+            "licence": "public domain"
+          },
+          {
+            "id": "winter-cold",
+            "name": "How cold the coldest month gets",
+            "definition": "Average daily low of the coldest month, 1981-2010. Colder places stand taller.",
+            "legend": [
+              "20 °C",
+              "−45 °C"
+            ],
+            "source": "CHELSA V2.1 (bio6)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "colour-green-july",
+          "name": "Land that looks green in July",
+          "definition": "Share of the land within about 10 km that looked green in NASA's cloud-free picture of the Earth for July 2004.",
+          "legend": [
+            "no",
+            "all of it"
+          ],
+          "source": "NASA Blue Marble: Next Generation (MODIS, 2004)",
+          "licence": "public domain"
+        },
+        "choices": [
+          {
+            "id": "so2-homes",
+            "name": "Sulphur dioxide from heating and cooking",
+            "definition": "Tonnes a year of sulphur dioxide from coal and other fuel burned in homes and other buildings (EDGAR sector RCO), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.57 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "colour-green-july",
+            "name": "Land that looks green in July",
+            "definition": "Share of the land within about 10 km that looked green in NASA's cloud-free picture of the Earth for July 2004.",
+            "legend": [
+              "no",
+              "all of it"
+            ],
+            "source": "NASA Blue Marble: Next Generation (MODIS, 2004)",
+            "licence": "public domain"
+          },
+          {
+            "id": "humidity-humid-month",
+            "name": "Humidity of the most humid month",
+            "definition": "Relative humidity of the month with the most humid air, 1981-2010.",
+            "legend": [
+              "43%",
+              "100%"
+            ],
+            "source": "CHELSA V2.1 (hurs_max)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "oats",
+            "name": "Oat fields",
+            "definition": "Share of the land harvested for oats, 2020.",
+            "legend": [
+              "0% of the land",
+              "2.4% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 53,
+  "sourceDate": "2026-12-09",
+  "sourceUrl": "https://playplain.app/archive/53",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "What year did the Great Depression start?",
+        "reveal": "Round 1 · Guess the Year\nWhat year did the Great Depression start?\nThe answer\n1929\nThe Federal Reserve dates its start to August 1929, two months before the Wall Street Crash."
+      },
+      {
+        "prompt": "In what year did the movie Cars come out?",
+        "reveal": "Round 2 · Guess the Year\nIn what year did the movie Cars come out?\nThe answer\n2006\nIt was first planned for November 2005, then moved to June 2006."
+      },
+      {
+        "prompt": "How tall is the Great Pyramid of Giza today?",
+        "reveal": "Round 3 · Landmarks by Numbers\nHow tall is the Great Pyramid of Giza today?\nThe answer\n139 m\nIt was about 146.6 m tall when it was built and stayed the tallest structure on Earth for about 3,800 years."
+      },
+      {
+        "prompt": "How many bones make up the human skull?",
+        "reveal": "Round 4 · Body & Mind · Golden Round\nHow many bones make up the human skull?\nThe answer\n22 bones\n8 in the cranium and 14 in the face. The tiny ear bones and the hyoid in the throat usually aren't counted."
+      },
+      {
+        "prompt": "How many players have ever won the men's football World Cup?",
+        "reveal": "Round 5 · Olympics & World Cup\nHow many players have ever won the men's football World Cup?\nThe answer\n497 players\nPelé is the only one with three titles, and 21 others won it twice. FIFA counts every squad member, even those who never played."
+      },
+      {
+        "prompt": "How many iPhones does Apple sell a day?",
+        "reveal": "Round 6 · Everyday Numbers\nHow many iPhones does Apple sell a day?\nThe answer\n679K iPhones\nThat's from IDC's count of 247.8 million iPhones shipped in 2025, a record year for Apple."
+      },
+      {
+        "prompt": "Which animal kills the most people every year?",
+        "reveal": "Round 7 · Deadliest Animals · Finale\nWhich animal kills the most people every year?\nTarget 1000000\nBest answer\nMosquito\nDialed\n1000000",
+        "answerTable": {
+          "puzzleId": "2026-12-09",
+          "roundIndex": 6,
+          "categoryId": "animal-deaths",
+          "answers": [
+            {
+              "id": "mosquito",
+              "name": "Mosquito",
+              "value": 1000000,
+              "tier": "dialed",
+              "points": 100,
+              "aka": [
+                "Mosquitoes",
+                "Mosquitos",
+                "Mozzie"
+              ]
+            },
+            {
+              "id": "human",
+              "name": "Human",
+              "value": 475000,
+              "tier": "miss",
+              "points": 23,
+              "aka": [
+                "Humans",
+                "Human beings",
+                "People",
+                "Person",
+                "Mankind",
+                "Homo sapiens"
+              ]
+            },
+            {
+              "id": "snake",
+              "name": "Snake",
+              "value": 50000,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Snakes",
+                "Cobra",
+                "Viper",
+                "Mamba",
+                "Rattlesnake"
+              ]
+            },
+            {
+              "id": "dog",
+              "name": "Dog",
+              "value": 25000,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Dogs",
+                "Rabid dog"
+              ]
+            },
+            {
+              "id": "freshwater-snail",
+              "name": "Freshwater snail",
+              "value": 10000,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Freshwater snails"
+              ]
+            },
+            {
+              "id": "tsetse-fly",
+              "name": "Tsetse fly",
+              "value": 10000,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Tsetse flies"
+              ]
+            },
+            {
+              "id": "assassin-bug",
+              "name": "Assassin bug",
+              "value": 10000,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Assassin bugs",
+                "Kissing bugs",
+                "Triatomine"
+              ]
+            },
+            {
+              "id": "scorpion",
+              "name": "Scorpion",
+              "value": 3250,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Scorpions"
+              ]
+            },
+            {
+              "id": "roundworm",
+              "name": "Roundworm",
+              "value": 2500,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Roundworms",
+                "Ascaris roundworm"
+              ]
+            },
+            {
+              "id": "tapeworm",
+              "name": "Tapeworm",
+              "value": 2000,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Tapeworms"
+              ]
+            },
+            {
+              "id": "crocodile",
+              "name": "Crocodile",
+              "value": 1000,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Crocodiles",
+                "Crocs"
+              ]
+            },
+            {
+              "id": "elephant",
+              "name": "Elephant",
+              "value": 500,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Elephants"
+              ]
+            },
+            {
+              "id": "hippopotamus",
+              "name": "Hippopotamus",
+              "value": 500,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Hippos",
+                "Hippopotamuses",
+                "Hippopotami"
+              ]
+            },
+            {
+              "id": "lion",
+              "name": "Lion",
+              "value": 250,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Lions",
+                "Lioness"
+              ]
+            },
+            {
+              "id": "african-buffalo",
+              "name": "African buffalo",
+              "value": 200,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Cape buffalo",
+                "Buffaloes"
+              ]
+            },
+            {
+              "id": "deer",
+              "name": "Deer",
+              "value": 130,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Deers"
+              ]
+            }
+          ],
+          "counts": {
+            "dialed": 1,
+            "close": 0,
+            "warm": 0,
+            "cold": 0,
+            "miss": 15
+          }
+        }
+      }
+    ]
+  }
+}

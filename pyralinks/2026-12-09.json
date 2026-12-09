@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-09",
+  "sourceDate": "2026-12-09",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "dou"
+      },
+      {
+        "text": "sing",
+        "clue": "drenching with water; putting out a fire"
+      },
+      {
+        "text": "r",
+        "clue": "stern and gloomy in manner"
+      },
+      {
+        "text": "e",
+        "clue": "burn lightly on the surface"
+      },
+      {
+        "text": "song",
+        "clue": "having a repetitive rising and falling rhythm"
+      },
+      {
+        "text": "outer",
+        "clue": "device that directs network data; woodworking cutting tool"
+      },
+      {
+        "text": "ag",
+        "clue": "piece of old or torn cloth"
+      },
+      {
+        "text": "lope",
+        "clue": "run away secretly to get married"
+      },
+      {
+        "text": "arlobe",
+        "clue": "soft lower part of the outer ear"
+      },
+      {
+        "text": "book",
+        "clue": "book of songs with lyrics and music"
+      },
+      {
+        "text": "fest",
+        "clue": "informal gathering for group singing"
+      },
+      {
+        "text": "wear",
+        "clue": "coats and jackets worn over other clothes"
+      },
+      {
+        "text": "most",
+        "clue": "farthest out from the center"
+      },
+      {
+        "text": "hast",
+        "clue": "filled with shock and horror"
+      },
+      {
+        "text": "grieved",
+        "clue": "resentful at being treated unfairly"
+      }
+    ]
+  }
+}

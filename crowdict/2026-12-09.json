@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 56,
+  "sourceDate": "2026-12-09",
+  "sourceUrl": "https://crowdict.com/archive/56",
+  "payload": {
+    "prompts": [
+      {
+        "id": "country-in-asia",
+        "text": "Name a country wholly or partly in Asia",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "China",
+            "band": 4
+          },
+          {
+            "aid": 5,
+            "canonical": "Russia",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Japan",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "India",
+            "band": 2
+          },
+          {
+            "aid": 10,
+            "canonical": "Turkey",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "South Korea",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Thailand",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Philippines",
+            "band": 1
+          },
+          {
+            "aid": 16,
+            "canonical": "Israel",
+            "band": 1
+          },
+          {
+            "aid": 27,
+            "canonical": "Mongolia",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.58
+          ],
+          [
+            5,
+            0.162
+          ],
+          [
+            1,
+            0.085
+          ],
+          [
+            2,
+            0.058
+          ],
+          [
+            10,
+            0.011
+          ]
+        ],
+        "others": 0.104
+      },
+      {
+        "id": "ww2-country",
+        "text": "Name a country that took part in World War II",
+        "category": "places",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Germany",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "United States",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Japan",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "United Kingdom",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "France",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Soviet Union",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Italy",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "China",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Canada",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Poland",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.63
+          ],
+          [
+            1,
+            0.227
+          ],
+          [
+            4,
+            0.04
+          ],
+          [
+            3,
+            0.039
+          ],
+          [
+            6,
+            0.019
+          ]
+        ],
+        "others": 0.045
+      },
+      {
+        "id": "children-animated-series",
+        "text": "Name an animated TV series made for children",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "SpongeBob SquarePants",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Bluey",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Peppa Pig",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "PAW Patrol",
+            "band": 2
+          },
+          {
+            "aid": 133,
+            "canonical": "Mickey Mouse",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Pokémon",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Tom and Jerry",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Scooby-Doo, Where Are You!",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Dora the Explorer",
+            "band": 1
+          },
+          {
+            "aid": 126,
+            "canonical": "CoComelon",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.254
+          ],
+          [
+            0,
+            0.143
+          ],
+          [
+            2,
+            0.101
+          ],
+          [
+            3,
+            0.06
+          ],
+          [
+            133,
+            0.049
+          ]
+        ],
+        "others": 0.393
+      },
+      {
+        "id": "fictional-vampire",
+        "text": "Name a fictional vampire",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Dracula",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Edward Cullen",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Damon Salvatore",
+            "band": 3
+          },
+          {
+            "aid": 10,
+            "canonical": "Count von Count",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Lestat de Lioncourt",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Count Orlok",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Blade",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Bella Swan",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Count Chocula",
+            "band": 1
+          },
+          {
+            "aid": 21,
+            "canonical": "Morbius",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.738
+          ],
+          [
+            1,
+            0.133
+          ],
+          [
+            6,
+            0.022
+          ],
+          [
+            10,
+            0.008
+          ],
+          [
+            2,
+            0.008
+          ]
+        ],
+        "others": 0.091
+      },
+      {
+        "id": "wong-kar-wai-film",
+        "text": "Name a film directed by Wong Kar-wai",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "In the Mood for Love",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Chungking Express",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "The Grandmaster",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Fallen Angels",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "2046",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Happy Together",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Days of Being Wild",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Ashes of Time",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "My Blueberry Nights",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "As Tears Go By",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.055
+          ],
+          [
+            1,
+            0.03
+          ],
+          [
+            7,
+            0.015
+          ],
+          [
+            3,
+            0.01
+          ],
+          [
+            4,
+            0.01
+          ]
+        ],
+        "others": 0.88
+      },
+      {
+        "id": "aircraft-manufacturer",
+        "text": "Name an airplane manufacturer, past or present",
+        "category": "sport",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Boeing",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Airbus",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Cessna",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Lockheed Martin",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "Lockheed",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Bombardier",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "McDonnell Douglas",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Northrop Grumman",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Gulfstream Aerospace",
+            "band": 1
+          },
+          {
+            "aid": 20,
+            "canonical": "Saab",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.787
+          ],
+          [
+            1,
+            0.103
+          ],
+          [
+            2,
+            0.019
+          ],
+          [
+            3,
+            0.017
+          ],
+          [
+            9,
+            0.008
+          ]
+        ],
+        "others": 0.066
+      },
+      {
+        "id": "history-era",
+        "text": "Name an era or period of history",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Middle Ages",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Renaissance",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Victorian era",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Stone Age",
+            "band": 2
+          },
+          {
+            "aid": 22,
+            "canonical": "World War II",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Tudor period",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Industrial Revolution",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Ancient Rome",
+            "band": 1
+          },
+          {
+            "aid": 21,
+            "canonical": "Great Depression",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "World War I",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.202
+          ],
+          [
+            2,
+            0.172
+          ],
+          [
+            5,
+            0.121
+          ],
+          [
+            0,
+            0.08
+          ],
+          [
+            22,
+            0.058
+          ]
+        ],
+        "others": 0.367
+      },
+      {
+        "id": "band-lead-singer",
+        "text": "Name the lead singer of a band",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Freddie Mercury",
+            "band": 4
+          },
+          {
+            "aid": 32,
+            "canonical": "Harry Styles",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Kurt Cobain",
+            "band": 3
+          },
+          {
+            "aid": 31,
+            "canonical": "John Lennon",
+            "band": 2
+          },
+          {
+            "aid": 13,
+            "canonical": "Adam Levine",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Mick Jagger",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Bono",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Ozzy Osbourne",
+            "band": 1
+          },
+          {
+            "aid": 30,
+            "canonical": "Paul McCartney",
+            "band": 1
+          },
+          {
+            "aid": 47,
+            "canonical": "Michael Jackson",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.225
+          ],
+          [
+            32,
+            0.163
+          ],
+          [
+            2,
+            0.097
+          ],
+          [
+            31,
+            0.057
+          ],
+          [
+            13,
+            0.047
+          ]
+        ],
+        "others": 0.411
+      },
+      {
+        "id": "european-celebration",
+        "text": "Name a holiday or festival celebrated in Europe",
+        "category": "places",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 7,
+            "canonical": "Oktoberfest",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Christmas",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Saint Patrick's Day",
+            "band": 3
+          },
+          {
+            "aid": 8,
+            "canonical": "Bastille Day",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Easter",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Halloween",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "New Year's Eve",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Guy Fawkes Night",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Carnival",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Boxing Day",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            7,
+            0.22
+          ],
+          [
+            0,
+            0.16
+          ],
+          [
+            6,
+            0.115
+          ],
+          [
+            8,
+            0.065
+          ],
+          [
+            1,
+            0.04
+          ]
+        ],
+        "others": 0.4
+      },
+      {
+        "id": "musical-with-one-word-title",
+        "text": "Name a stage musical",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Hamilton",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Wicked",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Cats",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "The Lion King",
+            "band": 2
+          },
+          {
+            "aid": 15,
+            "canonical": "Annie",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Les Misérables",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "The Phantom of the Opera",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Mamma Mia!",
+            "band": 1
+          },
+          {
+            "aid": 164,
+            "canonical": "High School Musical",
+            "band": 1
+          },
+          {
+            "aid": 166,
+            "canonical": "Roméo et Juliette",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.478
+          ],
+          [
+            1,
+            0.096
+          ],
+          [
+            4,
+            0.054
+          ],
+          [
+            5,
+            0.039
+          ],
+          [
+            15,
+            0.036
+          ]
+        ],
+        "others": 0.297
+      }
+    ],
+    "boardVersion": "7cfc09496c57"
+  }
+}

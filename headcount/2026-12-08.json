@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 49,
+  "sourceDate": "2026-12-08",
+  "sourceUrl": "https://headcountgame.com/archive/49",
+  "payload": {
+    "date": "2026-12-08",
+    "party": {
+      "date": "2026-12-08",
+      "number": 49,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Your underwear is inside out and you only notice at midday. Do you fix it?",
+          "options": [
+            "Leave it all day",
+            "Fix it at the next chance"
+          ],
+          "crowd": [
+            72,
+            28
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which room do you spend the most time in?",
+          "options": [
+            "Bedroom",
+            "Living room",
+            "Kitchen",
+            "Office"
+          ],
+          "crowd": [
+            63,
+            31,
+            3,
+            3
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many times have you watched your favorite movie?",
+          "unit": "times",
+          "median": 7
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to salad dressing?",
+          "options": [
+            "Caesar",
+            "Balsamic",
+            "Oil and lemon",
+            "Honey mustard"
+          ],
+          "crowd": [
+            61,
+            20,
+            11,
+            8
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Friday night is usually...",
+          "options": [
+            "Staying in",
+            "Going out",
+            "Working"
+          ],
+          "crowd": [
+            50,
+            45,
+            5
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 136,
+  "sourceDate": "2026-12-09",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q726",
+        "prompt": "How many Catholic priests are there in the world?",
+        "unit": "priests",
+        "answer": 407421,
+        "source": "Annuarium Statisticum Ecclesiae 2024"
+      },
+      {
+        "id": "q729",
+        "prompt": "How many ski lifts are there in the world, counting chairlifts, gondolas and drag lifts?",
+        "unit": "ski lifts",
+        "answer": 26109,
+        "source": "Vanat, Snow & Mountain Tourism report"
+      },
+      {
+        "id": "q728",
+        "prompt": "How many different currencies are in official use around the world today?",
+        "unit": "currencies",
+        "answer": 155,
+        "source": "ISO 4217 currency code list, 2026",
+        "qualifier": "Each currency counts once, however many countries share it."
+      }
+    ]
+  }
+}

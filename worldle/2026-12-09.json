@@ -1,0 +1,334 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-09",
+  "sourceDate": "2026-12-09",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-09.json",
+  "payload": {
+    "countryCode": "TJ",
+    "landmarkData": {
+      "landmarkCode": 922,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "AF",
+        "CN",
+        "KG",
+        "UZ"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 668,
+            "name": "Dushanbe",
+            "acceptedNames": [
+              "Dushanbe",
+              "Duschanbe",
+              "Dusambé",
+              "Douchanbe",
+              "デュシャンベ",
+              "Doesjanbe",
+              "Duszanbe",
+              "Duchambe"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-668"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Dushanbe",
+        "toCountryCode": "KG",
+        "toCountryName": "Kyrgyzstan",
+        "toCapitalName": "Bishkek",
+        "targetBearingDeg": 44,
+        "targetDistanceKm": 685
+      },
+      "flag": {
+        "choices": [
+          "KZ",
+          "PK",
+          "KG",
+          "TJ",
+          "TM",
+          "AF",
+          "CN",
+          "UZ"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "inCommonwealth",
+            "apec",
+            "femaleLeader",
+            "mandatoryMilitary"
+          ],
+          "answer": "mandatoryMilitary"
+        },
+        "general": {
+          "question": "One of the world’s highest road journeys runs through Tajikistan along the _______, a favorite route for adventurous overland travelers.",
+          "choices": [
+            "Pamir Highway",
+            "The Death Road",
+            "Silk Road",
+            "Trans-siberian Highway"
+          ],
+          "answer": "Pamir Highway"
+        },
+        "history": {
+          "question": "The medieval Persian-speaking _______ dynasty, centered in Bukhara, is often regarded as a cultural ancestor of modern Tajik identity.",
+          "choices": [
+            "Ottoman",
+            "Habsburg",
+            "Safavid",
+            "Samanid"
+          ],
+          "answer": "Samanid"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 922,
+        "imageCode": 1,
+        "name": "Iskanderkul",
+        "imageChoices": [
+          {
+            "landmarkCode": 442,
+            "imageCode": 1,
+            "countryCode": "HN",
+            "name": "Copán"
+          },
+          {
+            "landmarkCode": 86,
+            "imageCode": 1,
+            "countryCode": "BS",
+            "name": "Nassau Public Library"
+          },
+          {
+            "landmarkCode": 700,
+            "imageCode": 2,
+            "countryCode": "NC",
+            "name": "Amedee Lighthouse"
+          },
+          {
+            "landmarkCode": 922,
+            "imageCode": 1,
+            "countryCode": "TJ",
+            "name": "Iskanderkul"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 326,
+            "imageCode": 2,
+            "countryCode": "SZ",
+            "name": "Mlilwane Wildlife Sanctuary"
+          },
+          {
+            "landmarkCode": 381,
+            "imageCode": 1,
+            "countryCode": "DE",
+            "name": "East Side Gallery"
+          },
+          {
+            "landmarkCode": 175,
+            "imageCode": 1,
+            "countryCode": "BI",
+            "name": "Regina Mundi Cathedral"
+          },
+          {
+            "landmarkCode": 786,
+            "imageCode": 1,
+            "countryCode": "CG",
+            "name": "Basilique Sainte Anne du Congo"
+          },
+          {
+            "landmarkCode": 922,
+            "imageCode": 1,
+            "countryCode": "TJ",
+            "name": "Iskanderkul"
+          },
+          {
+            "landmarkCode": 536,
+            "imageCode": 1,
+            "countryCode": "KI",
+            "name": "Phoenix Islands Protected Area"
+          },
+          {
+            "landmarkCode": 969,
+            "imageCode": 2,
+            "countryCode": "TV",
+            "name": "Fongafale"
+          },
+          {
+            "landmarkCode": 166,
+            "imageCode": 1,
+            "countryCode": "BG",
+            "name": "Seven Rile Lakes"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "WS",
+          "SS",
+          "TM",
+          "KH",
+          "TJ",
+          "MM",
+          "IO",
+          "GP"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "tgk",
+            "name": "Tajik",
+            "percentage": 84.4,
+            "phrase": "Номи ман"
+          },
+          {
+            "code": "uzb",
+            "name": "Uzbek",
+            "percentage": 11.9,
+            "phrase": "Mening ismim"
+          }
+        ],
+        "choices": [
+          {
+            "code": "cav",
+            "name": "Cavineña"
+          },
+          {
+            "code": "rmg",
+            "name": "Scandoromani"
+          },
+          {
+            "code": "umb",
+            "name": "Umbundu"
+          },
+          {
+            "code": "uzb",
+            "name": "Uzbek"
+          },
+          {
+            "code": "pol",
+            "name": "Polish"
+          },
+          {
+            "code": "tgk",
+            "name": "Tajik"
+          },
+          {
+            "code": "mlg",
+            "name": "Malagasy"
+          },
+          {
+            "code": "khm",
+            "name": "Khmer"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 1930,
+        "bracket": "$1K - $2.5K",
+        "comparisonCountries": [
+          {
+            "code": "UZ",
+            "name": "Uzbekistan",
+            "gdpPerCapita": 4575
+          },
+          {
+            "code": "KG",
+            "name": "Kyrgyzstan",
+            "gdpPerCapita": 2930
+          },
+          {
+            "code": "CN",
+            "name": "China",
+            "gdpPerCapita": 15371
+          },
+          {
+            "code": "TJ",
+            "name": "Tajikistan",
+            "gdpPerCapita": 1930
+          }
+        ],
+        "highestCode": "CN"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 10786734,
+          "bracket": "< 15 million",
+          "choices": [
+            "< 15 million",
+            "15 - 25 million",
+            "25 - 35 million",
+            "35+ million"
+          ]
+        },
+        "currency": {
+          "name": "Somoni",
+          "choices": [
+            "Som",
+            "Somoni",
+            "Manat",
+            "Dinar"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 668,
+          "name": "Dushanbe",
+          "population": 1228400
+        },
+        {
+          "index": 1093,
+          "name": "Hisar",
+          "population": 308100
+        },
+        {
+          "index": 1522,
+          "name": "Panjakent",
+          "population": 303000
+        },
+        {
+          "index": 1523,
+          "name": "Tursunzoda",
+          "population": 298800
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "NP",
+            "name": "Nepal",
+            "size": 147181
+          },
+          {
+            "code": "TJ",
+            "name": "Tajikistan",
+            "size": 143100
+          }
+        ],
+        "largestCode": "NP"
+      }
+    }
+  }
+}
