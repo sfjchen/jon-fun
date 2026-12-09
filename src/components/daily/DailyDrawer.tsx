@@ -484,7 +484,11 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
             <div {...sheet} className="mb-3 touch-none sm:mb-4 sm:touch-auto">
               <h2 className="sr-only">{title} games</h2>
               <div className="flex items-center gap-1.5 sm:gap-2">
-                <div role="tablist" aria-label="Shelf" className="flex h-9 shrink-0 rounded-full bg-[var(--ink-paper)] p-0.5">
+                <div
+                  role="tablist"
+                  aria-label="Shelf"
+                  className="flex h-9 shrink-0 rounded-full bg-[var(--ink-paper)] p-0.5"
+                >
                   {(['daily', 'beta'] as const).map((s) => (
                     <button
                       key={s}
@@ -524,6 +528,10 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                   className="underline"
                 >
                   Leaderboard
+                </Link>
+                {' · '}
+                <Link href="/sync" prefetch={false} onClick={close} className="underline">
+                  Sync
                 </Link>
                 {(push === 'off' || push === 'on') && (
                   <button
