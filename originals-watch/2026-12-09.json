@@ -3,17 +3,17 @@
  "games": {
   "worldle": {
    "scripts": [
-    "/static/js/main.149697a5.js",
+    "/static/js/main.24dfcb6b.js",
     "https://cdn.snigelweb.com/adengine/teuteuf.fr/loader.js",
     "https://html-load.com/loader.min.js",
     "https://widgets.teuteuf.fr/notifications/notifications.js"
    ],
    "stylesheets": [
-    "/static/css/main.54a9ecac.css",
+    "/static/css/main.1d285da8.css",
     "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&amp;family=Inria+Sans:wght@300;400;700&amp;family=Nunito:wght@600;700;800&amp;display=swap"
    ],
    "cssRules": {
-    "/static/css/main.54a9ecac.css": [
+    "/static/css/main.1d285da8.css": [
      "#adngin-adhesive_desktop-0",
      "#adngin-adhesive_desktop-0 iframe",
      "#adngin-end_mobile-0,#adngin-end_mobile_Android-0,#adngin-end_mobile_iOS-0",
@@ -36,6 +36,7 @@
      ".-right-0\\.5",
      ".-right-1",
      ".-right-2",
+     ".-right-3",
      ".-rotate-12",
      ".-rotate-12,.-rotate-3",
      ".-rotate-3",
@@ -44,6 +45,7 @@
      ".-top-1",
      ".-top-2",
      ".-top-2\\.5",
+     ".-top-3",
      ".-top-4",
      ".-top-8",
      ".-translate-x-12",
@@ -937,6 +939,7 @@
      ".from-purple-600",
      ".from-purple-900\\/60",
      ".from-red-200",
+     ".from-red-50",
      ".from-rose-500\\/20",
      ".from-sky-500\\/20",
      ".from-slate-50",
@@ -1106,6 +1109,7 @@
      ".hover\\:bg-purple-700:hover",
      ".hover\\:bg-red-50:hover",
      ".hover\\:bg-red-600:hover",
+     ".hover\\:bg-red-700:hover",
      ".hover\\:bg-slate-100:hover",
      ".hover\\:bg-slate-200:hover",
      ".hover\\:bg-slate-300:hover",
@@ -1836,6 +1840,7 @@
      ".to-\\[\\#289535\\]",
      ".to-\\[\\#FF6A00\\]",
      ".to-\\[\\#FFAA00\\]",
+     ".to-amber-100",
      ".to-amber-300",
      ".to-amber-50",
      ".to-amber-800",
@@ -2183,7 +2188,7 @@
     ]
    },
    "scriptTokens": {
-    "/static/js/main.149697a5.js": [
+    "/static/js/main.24dfcb6b.js": [
      "/api/getdata",
      "/api/getuser",
      "/api/savestats",
@@ -2390,15 +2395,15 @@
   },
   "travle": {
    "scripts": [
-    "/_app/immutable/entry/app.FxfB8c4r.js",
-    "/_app/immutable/entry/start.BsPWS3Wj.js",
+    "/_app/immutable/entry/app.BnseAZ2W.js",
+    "/_app/immutable/entry/start.CXaYuAp6.js",
     "https://cdn.snigelweb.com/adengine/travle.earth/loader.js",
     "https://web-components.teuteuf.fr/teuteuf-passport-offer.js",
     "https://web-components.teuteuf.fr/teuteuf-payment-return.js",
     "https://widgets.teuteuf.fr/notifications/notifications.js"
    ],
    "stylesheets": [
-    "/_app/immutable/assets/0.C7m6e9H6.css",
+    "/_app/immutable/assets/0.DsHWkdna.css",
     "/_app/immutable/assets/2.qL5iUKah.css",
     "/_app/immutable/assets/5.CoWwCHys.css",
     "/_app/immutable/assets/PastGuesses.2vj9ZupC.css",
@@ -2410,7 +2415,7 @@
     "/_app/immutable/assets/results_modal.DLLJtyfm.css"
    ],
    "cssRules": {
-    "/_app/immutable/assets/0.C7m6e9H6.css": [
+    "/_app/immutable/assets/0.DsHWkdna.css": [
      "*",
      "*,:before,:after",
      ".-left-full",
@@ -3067,6 +3072,7 @@
      ".grid-cols-3",
      ".grid-cols-4",
      ".grid-cols-6",
+     ".grid-cols-\\[1fr_auto_1fr\\]",
      ".grid-cols-\\[2fr_1fr\\]",
      ".grid-cols-\\[auto\\]",
      ".grid-cols-\\[auto_1fr_auto\\]",
@@ -3833,8 +3839,8 @@
     ]
    },
    "scriptTokens": {
-    "/_app/immutable/entry/app.FxfB8c4r.js": [],
-    "/_app/immutable/entry/start.BsPWS3Wj.js": [],
+    "/_app/immutable/entry/app.BnseAZ2W.js": [],
+    "/_app/immutable/entry/start.CXaYuAp6.js": [],
     "https://cdn.snigelweb.com/adengine/travle.earth/loader.js": [],
     "https://web-components.teuteuf.fr/teuteuf-passport-offer.js": [],
     "https://web-components.teuteuf.fr/teuteuf-payment-return.js": [],
@@ -4613,40 +4619,40 @@
   },
   "fermi": {
    "scripts": [
+    "/_app/immutable/chunks/B-stjh7Y.js",
     "/_app/immutable/chunks/B0heyRYi.js",
     "/_app/immutable/chunks/BClJPQC2.js",
-    "/_app/immutable/chunks/BQucnYJ1.js",
-    "/_app/immutable/chunks/BVPgClOR.js",
+    "/_app/immutable/chunks/BYe5VTG0.js",
     "/_app/immutable/chunks/BYe_PuxN.js",
+    "/_app/immutable/chunks/B_a1FQdt.js",
     "/_app/immutable/chunks/Ba0b0c0V.js",
     "/_app/immutable/chunks/BcKBXFxA.js",
     "/_app/immutable/chunks/BdQD0uXh.js",
     "/_app/immutable/chunks/BlfEl9K6.js",
     "/_app/immutable/chunks/BsTfr6fp.js",
-    "/_app/immutable/chunks/Bt0DyNOY.js",
     "/_app/immutable/chunks/C6B9t2SD.js",
     "/_app/immutable/chunks/C9ZfHQRa.js",
+    "/_app/immutable/chunks/CEnzzHvw.js",
     "/_app/immutable/chunks/CLLp44Qt.js",
     "/_app/immutable/chunks/CWj6FrbW.js",
     "/_app/immutable/chunks/ChPa_kjy.js",
     "/_app/immutable/chunks/CvtPYv_c.js",
     "/_app/immutable/chunks/DJuBJC_w.js",
-    "/_app/immutable/chunks/DLCwxZ3l.js",
     "/_app/immutable/chunks/DPcrjAeG.js",
-    "/_app/immutable/chunks/Dk91WCpE.js",
+    "/_app/immutable/chunks/DYAmOKul.js",
     "/_app/immutable/chunks/DnSGHiL6.js",
     "/_app/immutable/chunks/DrDIdq0f.js",
     "/_app/immutable/chunks/DtMbBuxp.js",
+    "/_app/immutable/chunks/E-8i639u.js",
     "/_app/immutable/chunks/OA8UcISh.js",
-    "/_app/immutable/chunks/PpLE8IxM.js",
-    "/_app/immutable/chunks/Z_a5swIr.js",
-    "/_app/immutable/chunks/bHYdYSKT.js",
-    "/_app/immutable/chunks/cfqMjwZQ.js",
+    "/_app/immutable/chunks/YxHw9MK3.js",
+    "/_app/immutable/chunks/dsNEny-b.js",
+    "/_app/immutable/chunks/rZIjHP4C.js",
     "/_app/immutable/chunks/zklENCz8.js",
-    "/_app/immutable/entry/app.7jre-ySR.js",
-    "/_app/immutable/entry/start.B2Xs22oh.js",
-    "/_app/immutable/nodes/0.DrUgLp4j.js",
-    "/_app/immutable/nodes/2.DZVfSp6r.js"
+    "/_app/immutable/entry/app.fn76IEgd.js",
+    "/_app/immutable/entry/start.DPNLYuvP.js",
+    "/_app/immutable/nodes/0.DCbjc-N_.js",
+    "/_app/immutable/nodes/2.DN8IdBBi.js"
    ],
    "stylesheets": [
     "/_app/immutable/assets/0.BTOEr8BT.css",
@@ -5372,66 +5378,12 @@
     ]
    },
    "scriptTokens": {
+    "/_app/immutable/chunks/B-stjh7Y.js": [],
     "/_app/immutable/chunks/B0heyRYi.js": [],
     "/_app/immutable/chunks/BClJPQC2.js": [],
-    "/_app/immutable/chunks/BQucnYJ1.js": [
-     "ADJACENT",
-     "CHANGE",
-     "CHANGED",
-     "CHOICE",
-     "COLLISION",
-     "CONCERN",
-     "CONFIDENCE",
-     "DATE",
-     "DATETIME_LOCAL",
-     "DATETIME_LOCAL_MS",
-     "DATETIME_LOCAL_SECONDS",
-     "DDTHH",
-     "DEDUPE",
-     "DISAMBIGUATION",
-     "DRIFT",
-     "FAOSTAT",
-     "FIRST",
-     "GATE",
-     "HTML5_FMT",
-     "IDEA",
-     "IGME",
-     "ISO_8601",
-     "LLLL",
-     "MONTH",
-     "NASA",
-     "OVERLAP",
-     "PAIR",
-     "PASSES",
-     "RESEARCH",
-     "RFC_2822",
-     "RISK",
-     "ROUNDED",
-     "RSPCA",
-     "SCOPE",
-     "SIBLING",
-     "SIBLINGS",
-     "SPLIT",
-     "STALENESS",
-     "TIME",
-     "TIME_MS",
-     "TIME_SECONDS",
-     "USDA",
-     "WEEK",
-     "bonus",
-     "close",
-     "cold",
-     "dialed",
-     "golden",
-     "miss",
-     "warm"
-    ],
-    "/_app/immutable/chunks/BVPgClOR.js": [
-     "close",
-     "streak"
-    ],
+    "/_app/immutable/chunks/BYe5VTG0.js": [],
     "/_app/immutable/chunks/BYe_PuxN.js": [],
-    "/_app/immutable/chunks/Ba0b0c0V.js": []
+    "/_app/immutable/chunks/B_a1FQdt.js": []
    },
    "dataShape": [
     "editionId:number",
@@ -5517,9 +5469,10 @@
   "plain": {
    "scripts": [
     "/_next/static/chunks/0cz1d0mv5g_q7.js",
+    "/_next/static/chunks/0gou9sdca0mwp.js",
     "/_next/static/chunks/0mhybmgx_ndf1.js",
     "/_next/static/chunks/0v0r1mfgw_lmz.js",
-    "/_next/static/chunks/0xnwcem99qqs6.js",
+    "/_next/static/chunks/111opvzbc1rwr.js",
     "/_next/static/chunks/12p3d_nxu7jvn.js",
     "/_next/static/chunks/17fms_jsrb1ne.js",
     "/_next/static/chunks/1_8tfosb18zgp.js",
@@ -5528,13 +5481,13 @@
     "/_next/static/chunks/1kjkqbrsx9zx7.js",
     "/_next/static/chunks/1m6mbpbsiuo5n.js",
     "/_next/static/chunks/1oka-th3g82rb.js",
+    "/_next/static/chunks/1rz-p6av1xurv.js",
     "/_next/static/chunks/2dtb9cfaezx3q.js",
     "/_next/static/chunks/2i3mwkeaz200g.js",
     "/_next/static/chunks/2nvsf9udmytai.js",
     "/_next/static/chunks/2pbc-yeyfu3z0.js",
     "/_next/static/chunks/2tumht_skspx-.js",
     "/_next/static/chunks/2waad1mtd76z5.js",
-    "/_next/static/chunks/2wlyl99ydwmvy.js",
     "/_next/static/chunks/2x5ja-hxgx0ng.js",
     "/_next/static/chunks/31tfz-u6lg7ox.js",
     "/_next/static/chunks/3_nq-ktb6zw4x.js",
@@ -5544,16 +5497,15 @@
     "/_next/static/chunks/3lg7g-pdz8xog.js",
     "/_next/static/chunks/3ohrgxd05ywoa.js",
     "/_next/static/chunks/421c_el12128q.js",
-    "/_next/static/chunks/43tvvwwjc46ls.js",
     "/_next/static/chunks/turbopack-077hmtqrhcoji.js"
    ],
    "stylesheets": [
-    "/_next/static/chunks/20k2qun55xdw-.css",
-    "/_next/static/chunks/2m91c-hawqhbv.css",
-    "/_next/static/chunks/2nw02xf5dtxu_.css"
+    "/_next/static/chunks/15dgqdzyy02ud.css",
+    "/_next/static/chunks/18s9kypbagye4.css",
+    "/_next/static/chunks/2m91c-hawqhbv.css"
    ],
    "cssRules": {
-    "/_next/static/chunks/20k2qun55xdw-.css": [
+    "/_next/static/chunks/15dgqdzyy02ud.css": [
      ".enter-item",
      ".enter-item.motion-reduced",
      ".glass-scroll .surface-e2",
@@ -5732,15 +5684,7 @@
      "html.game-locked,html.game-locked body",
      "html[data-page-covered] [data-cover-pause]"
     ],
-    "/_next/static/chunks/2m91c-hawqhbv.css": [
-     ".NKPs4W_avatarGreen",
-     ".NKPs4W_avatarLilac",
-     ".NKPs4W_root",
-     "[data-theme=light] .NKPs4W_avatarGreen",
-     "[data-theme=light] .NKPs4W_avatarLilac",
-     "[data-theme=light] .NKPs4W_root"
-    ],
-    "/_next/static/chunks/2nw02xf5dtxu_.css": [
+    "/_next/static/chunks/18s9kypbagye4.css": [
      ".T19VSG_className",
      ".T19VSG_variable",
      ".prestige-glints",
@@ -5774,6 +5718,14 @@
      "@keyframes skin-sky-twinkle",
      "@keyframes skin-swing",
      "@media (prefers-reduced-motion:reduce)"
+    ],
+    "/_next/static/chunks/2m91c-hawqhbv.css": [
+     ".NKPs4W_avatarGreen",
+     ".NKPs4W_avatarLilac",
+     ".NKPs4W_root",
+     "[data-theme=light] .NKPs4W_avatarGreen",
+     "[data-theme=light] .NKPs4W_avatarLilac",
+     "[data-theme=light] .NKPs4W_root"
     ]
    },
    "scriptTokens": {
@@ -5795,6 +5747,15 @@
      "SUBCLASSING",
      "UNSUPPORTED_Y",
      "close"
+    ],
+    "/_next/static/chunks/0gou9sdca0mwp.js": [
+     "/api/wrapped",
+     "TURBOPACK",
+     "close",
+     "dialed",
+     "golden",
+     "miss",
+     "streak"
     ],
     "/_next/static/chunks/0mhybmgx_ndf1.js": [
      "/api/archive/round",
@@ -5846,28 +5807,17 @@
      "TURBOPACK",
      "bonus"
     ],
-    "/_next/static/chunks/0xnwcem99qqs6.js": [
-     "/api/wrapped",
+    "/_next/static/chunks/111opvzbc1rwr.js": [
+     "/api/dev/reset-today",
      "TURBOPACK",
      "close",
-     "dialed",
+     "cold",
      "golden",
      "miss",
      "streak"
     ],
     "/_next/static/chunks/12p3d_nxu7jvn.js": [
      "TURBOPACK"
-    ],
-    "/_next/static/chunks/17fms_jsrb1ne.js": [
-     "DEFAULT_SEGMENT_KEY",
-     "FORBIDDEN",
-     "HTTP_ERROR_FALLBACK_ERROR_CODE",
-     "NOT_FOUND",
-     "NOT_FOUND_SEGMENT_KEY",
-     "PAGE_SEGMENT_KEY",
-     "REDIRECT_ERROR_CODE",
-     "TURBOPACK",
-     "UNAUTHORIZED"
     ]
    },
    "dataShape": [
@@ -7402,7 +7352,7 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-DbQ8F8wm.js",
+    "/assets/index-WE4orTfV.js",
     "/assets/skins-Z8Qnm0MK.js"
    ],
    "stylesheets": [
@@ -9346,7 +9296,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-DbQ8F8wm.js": [
+    "/assets/index-WE4orTfV.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
