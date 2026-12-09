@@ -22,12 +22,16 @@ export function PencilIcon() {
     </svg>
   )
 }
-/** Small, shared name editor. A save immediately applies across the device. */
+/**
+ * Small, shared name editor: a tap on the name turns it into a field in place. Enter or tapping away saves, Escape
+ * cancels, and a save immediately applies across the device.
+ */
 export default function PlayerName() {
   const player = usePlayer()
   const [editing, setEditing] = useState(false),
     [draft, setDraft] = useState('')
-  const input = useRef<HTMLInputElement>(null)
+  const input = useRef<HTMLInputElement>(null),
+    cancel = useRef(false)
   useEffect(() => {
     void ensureSyncIdentity()
   }, [])
@@ -40,14 +44,10 @@ export default function PlayerName() {
   if (editing)
     return (
       <form
-        className="player-name-editor inline-flex max-w-full items-center gap-2 text-sm"
+        className="player-name-editor inline-flex max-w-full items-center text-sm"
         onSubmit={(e) => {
           e.preventDefault()
-          if (draft.trim()) {
-            setPlayer({ name: draft.trim(), group: player?.group ?? 'public' })
-            playSound('correct')
-            setEditing(false)
-          }
+          input.current?.blur()
         }}
       >
         <input
@@ -60,36 +60,44 @@ export default function PlayerName() {
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === 'Escape') setEditing(false)
+            if (e.key !== 'Escape') return
+            cancel.current = true
+            e.currentTarget.blur()
+          }}
+          // Saves a changed name when the field loses focus, so tapping anywhere else keeps the edit.
+          onBlur={() => {
+            const name = draft.trim()
+            if (!cancel.current && name && name !== player?.name) {
+              setPlayer({ name, group: player?.group ?? 'public' })
+              playSound('correct')
+            }
+            cancel.current = false
+            setEditing(false)
           }}
           className="w-32 min-w-0 rounded border bg-[var(--ink-bg)] px-2 py-1"
         />
-        <button type="submit" className="text-xs font-semibold">
-          Save
-        </button>
-        <button type="button" aria-label="Cancel name edit" onClick={() => setEditing(false)}>
-          ×
-        </button>
       </form>
     )
   return (
     <span className="inline-flex min-w-0 items-center text-sm" data-testid="device-player-name">
-      {/* The name itself opens the editor, so a device with no name shows a plain "Add name" to tap. */}
+      {/* The name itself opens the editor, its dotted underline the only hint, and a nameless device shows "Add name". */}
       <button
         type="button"
         aria-label={player ? 'Edit your name' : 'Add your name'}
         title={player ? 'Edit your name' : 'Add your name'}
-        className="inline-flex h-8 min-w-0 items-center gap-1 rounded-full px-1 focus-visible:outline-2"
+        className="inline-flex h-8 min-w-0 items-center rounded px-0.5 focus-visible:outline-2"
         onClick={() => {
           setDraft(player?.name ?? '')
           setEditing(true)
         }}
       >
-        <span className={`max-w-36 truncate ${player ? '' : 'underline opacity-70'}`}>
+        <span
+          className={
+            'max-w-36 truncate underline decoration-dotted underline-offset-4 hover:decoration-solid ' +
+            (player ? '' : 'opacity-70')
+          }
+        >
           {player?.name ?? 'Add name'}
-        </span>
-        <span className={`opacity-70 ${player ? '' : 'max-sm:hidden'}`}>
-          <PencilIcon />
         </span>
       </button>
     </span>

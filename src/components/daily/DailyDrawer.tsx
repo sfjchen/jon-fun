@@ -522,16 +522,16 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
             {player ? (
               <p className="mb-4 text-sm text-[var(--ink-muted)]">
                 {todayCount}/{ids.length} today · {flame} · <PlayerName /> ·{' '}
+                <Link href="/sync" prefetch={false} onClick={close} className="underline">
+                  Sync
+                </Link>
+                {' · '}
                 <Link
                   href={shelf === 'beta' ? '/leaderboards?shelf=beta' : '/leaderboards'}
                   onClick={close}
                   className="underline"
                 >
                   Leaderboard
-                </Link>
-                {' · '}
-                <Link href="/sync" prefetch={false} onClick={close} className="underline">
-                  Sync
                 </Link>
                 {(push === 'off' || push === 'on') && (
                   <button

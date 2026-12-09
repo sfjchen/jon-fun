@@ -29,7 +29,7 @@ test('one device name survives navigation, local-storage loss, and a rename; fut
         r.request().method() === 'POST' &&
         r.request().postDataJSON().player?.name === name,
     )
-    await page.getByRole('button', { name: 'Save', exact: true }).click()
+    await page.getByLabel('Your name', { exact: true }).press('Enter')
     expect((await saved).ok()).toBe(true)
     await expect(page.getByTestId('device-player-name')).toContainText(name)
     for (const route of ['/games/krillion', '/games/spelling-bee', '/games/anthropeum', '/games/daily-log']) {
@@ -49,7 +49,7 @@ test('one device name survives navigation, local-storage loss, and a rename; fut
         r.request().method() === 'POST' &&
         r.request().postDataJSON().player?.name === `${name}-new`,
     )
-    await page.getByRole('button', { name: 'Save', exact: true }).click()
+    await page.getByLabel('Your name', { exact: true }).press('Enter')
     expect((await renamed).ok()).toBe(true)
     await page.goto('/games/spelling-bee')
     await expect(page.getByRole('heading', { name: 'Spelling Bee', exact: true })).toBeVisible()
