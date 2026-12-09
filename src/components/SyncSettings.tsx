@@ -156,13 +156,16 @@ export default function SyncSettings({
           Name: <PlayerName />
         </p>
         <p style={{ color: C.muted }}>
-          {!key
-            ? 'No sync key yet. This device keeps its own copy.'
-            : linked.devices.length
-              ? `Synced with ${linked.devices.map((d) => `${d.kind ?? 'device'} (${ago(d.lastSeen, linked.now)})`).join(', ')}.`
-              : 'Synced. No other device uses this key yet, so type it on your other device.'}
+          {/* Waits for the device's link, since the server render and a key restored after load both read no key. */}
+          {!linked.now
+            ? 'Checking this device…'
+            : !key
+              ? 'No sync key yet. This device keeps its own copy.'
+              : linked.devices.length
+                ? `Synced with ${linked.devices.map((d) => `${d.kind ?? 'device'} (${ago(d.lastSeen, linked.now)})`).join(', ')}.`
+                : 'Synced. No other device uses this key yet, so type it on your other device.'}
         </p>
-        {key && other && (
+        {linked.now > 0 && key && other && (
           <p>
             Your {other.kind ?? 'other device'} plays as {other.name}.{' '}
             <button
