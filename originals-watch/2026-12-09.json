@@ -2390,16 +2390,16 @@
   },
   "travle": {
    "scripts": [
-    "/_app/immutable/entry/app.Ba-YOeT6.js",
-    "/_app/immutable/entry/start.ClpghAH_.js",
+    "/_app/immutable/entry/app.FxfB8c4r.js",
+    "/_app/immutable/entry/start.BsPWS3Wj.js",
     "https://cdn.snigelweb.com/adengine/travle.earth/loader.js",
     "https://web-components.teuteuf.fr/teuteuf-passport-offer.js",
     "https://web-components.teuteuf.fr/teuteuf-payment-return.js",
     "https://widgets.teuteuf.fr/notifications/notifications.js"
    ],
    "stylesheets": [
-    "/_app/immutable/assets/0.C4UQMkij.css",
-    "/_app/immutable/assets/2.Co_C-mQf.css",
+    "/_app/immutable/assets/0.C7m6e9H6.css",
+    "/_app/immutable/assets/2.qL5iUKah.css",
     "/_app/immutable/assets/5.CoWwCHys.css",
     "/_app/immutable/assets/PastGuesses.2vj9ZupC.css",
     "/_app/immutable/assets/PostGameButtonsGrid.BWSdzw_K.css",
@@ -2410,7 +2410,7 @@
     "/_app/immutable/assets/results_modal.DLLJtyfm.css"
    ],
    "cssRules": {
-    "/_app/immutable/assets/0.C4UQMkij.css": [
+    "/_app/immutable/assets/0.C7m6e9H6.css": [
      "*",
      "*,:before,:after",
      ".-left-full",
@@ -3083,6 +3083,7 @@
      ".h-5",
      ".h-6",
      ".h-8",
+     ".h-9",
      ".h-\\[50\\%\\]",
      ".h-\\[60px\\]",
      ".h-\\[700px\\]",
@@ -3494,6 +3495,7 @@
      ".w-56",
      ".w-5\\/6",
      ".w-6",
+     ".w-9",
      ".w-\\[120px\\]",
      ".w-\\[50\\%\\]",
      ".w-\\[55px\\]",
@@ -3667,8 +3669,10 @@
      "table",
      "textarea"
     ],
-    "/_app/immutable/assets/2.Co_C-mQf.css": [
+    "/_app/immutable/assets/2.qL5iUKah.css": [
      "#adngin-mobile_bot-0.svelte-t1cweu",
+     ".birthday-hat.svelte-fcv4i8",
+     ".birthday-hat.svelte-fcv4i8:hover",
      ".btn-icon.svelte-fcv4i8",
      ".challenge-header-button.svelte-fcv4i8:hover .challenge-update-label:where(.svelte-fcv4i8)",
      ".challenge-update-label.svelte-fcv4i8",
@@ -3708,9 +3712,11 @@
      ".txtlink.svelte-150ze18:hover",
      ".txtlink.svelte-150ze18:is(.dark:where(.svelte-150ze18) :where(.svelte-150ze18))",
      ".video-ad-gutter.svelte-6zgrzz",
+     "@keyframes svelte-fcv4i8-birthday-hat-wiggle",
      "@keyframes svelte-fcv4i8-passport-sheen",
      "@media only screen and (max-width:1415px)",
      "@media only screen and (min-width:1024px)",
+     "@media(max-width:639px)",
      "@media(min-width:1024px)",
      "@media(min-width:369px)and (max-width:380px)",
      "@media(prefers-reduced-motion:reduce)"
@@ -3827,8 +3833,8 @@
     ]
    },
    "scriptTokens": {
-    "/_app/immutable/entry/app.Ba-YOeT6.js": [],
-    "/_app/immutable/entry/start.ClpghAH_.js": [],
+    "/_app/immutable/entry/app.FxfB8c4r.js": [],
+    "/_app/immutable/entry/start.BsPWS3Wj.js": [],
     "https://cdn.snigelweb.com/adengine/travle.earth/loader.js": [],
     "https://web-components.teuteuf.fr/teuteuf-passport-offer.js": [],
     "https://web-components.teuteuf.fr/teuteuf-payment-return.js": [],
@@ -5517,72 +5523,37 @@
     "/_next/static/chunks/12p3d_nxu7jvn.js",
     "/_next/static/chunks/17fms_jsrb1ne.js",
     "/_next/static/chunks/1_8tfosb18zgp.js",
+    "/_next/static/chunks/1a38yr0g7b6bv.js",
     "/_next/static/chunks/1itlrm7lkdwlo.js",
     "/_next/static/chunks/1kjkqbrsx9zx7.js",
     "/_next/static/chunks/1m6mbpbsiuo5n.js",
     "/_next/static/chunks/1oka-th3g82rb.js",
-    "/_next/static/chunks/2bfcivcwrhp4h.js",
     "/_next/static/chunks/2dtb9cfaezx3q.js",
     "/_next/static/chunks/2i3mwkeaz200g.js",
     "/_next/static/chunks/2nvsf9udmytai.js",
     "/_next/static/chunks/2pbc-yeyfu3z0.js",
     "/_next/static/chunks/2tumht_skspx-.js",
     "/_next/static/chunks/2waad1mtd76z5.js",
+    "/_next/static/chunks/2wlyl99ydwmvy.js",
     "/_next/static/chunks/2x5ja-hxgx0ng.js",
     "/_next/static/chunks/31tfz-u6lg7ox.js",
-    "/_next/static/chunks/34i00mbyhhndx.js",
     "/_next/static/chunks/3_nq-ktb6zw4x.js",
+    "/_next/static/chunks/3itp-966t9yi-.js",
     "/_next/static/chunks/3k02h-vfs_a0l.js",
     "/_next/static/chunks/3kpf9h2kkox9d.js",
     "/_next/static/chunks/3lg7g-pdz8xog.js",
-    "/_next/static/chunks/3of_vnof385w9.js",
     "/_next/static/chunks/3ohrgxd05ywoa.js",
     "/_next/static/chunks/421c_el12128q.js",
     "/_next/static/chunks/43tvvwwjc46ls.js",
     "/_next/static/chunks/turbopack-077hmtqrhcoji.js"
    ],
    "stylesheets": [
-    "/_next/static/chunks/0j0ilma8m-l_4.css",
-    "/_next/static/chunks/20ezvs5sfwfrt.css",
-    "/_next/static/chunks/2m91c-hawqhbv.css"
+    "/_next/static/chunks/20k2qun55xdw-.css",
+    "/_next/static/chunks/2m91c-hawqhbv.css",
+    "/_next/static/chunks/2nw02xf5dtxu_.css"
    ],
    "cssRules": {
-    "/_next/static/chunks/0j0ilma8m-l_4.css": [
-     ".T19VSG_className",
-     ".T19VSG_variable",
-     ".prestige-glints",
-     ".prestige-wake",
-     ".skin-beat",
-     ".skin-sky-bubble",
-     ".skin-sky-drift",
-     ".skin-sky-ember",
-     ".skin-sky-fall",
-     ".skin-sky-glitter",
-     ".skin-sky-p",
-     ".skin-sky-petal",
-     ".skin-sky-rain",
-     ".skin-sky-rise",
-     ".skin-sky-sparkle,.skin-sky-glitter",
-     ".skin-sky-twinkle",
-     ".skin-sky-wisp",
-     ".skin-swing",
-     ".skin-swing,.skin-beat",
-     ":root[data-reduced-effects] .prestige-glints",
-     ":root[data-reduced-effects] .skin-sky-p",
-     ":root[data-reduced-effects] .skin-swing,:root[data-reduced-effects] .skin-beat",
-     "@font-face",
-     "@keyframes prestige-glints",
-     "@keyframes skin-beat",
-     "@keyframes skin-sky-drift",
-     "@keyframes skin-sky-fall",
-     "@keyframes skin-sky-glitter",
-     "@keyframes skin-sky-rain",
-     "@keyframes skin-sky-rise",
-     "@keyframes skin-sky-twinkle",
-     "@keyframes skin-swing",
-     "@media (prefers-reduced-motion:reduce)"
-    ],
-    "/_next/static/chunks/20ezvs5sfwfrt.css": [
+    "/_next/static/chunks/20k2qun55xdw-.css": [
      ".enter-item",
      ".enter-item.motion-reduced",
      ".glass-scroll .surface-e2",
@@ -5768,6 +5739,41 @@
      "[data-theme=light] .NKPs4W_avatarGreen",
      "[data-theme=light] .NKPs4W_avatarLilac",
      "[data-theme=light] .NKPs4W_root"
+    ],
+    "/_next/static/chunks/2nw02xf5dtxu_.css": [
+     ".T19VSG_className",
+     ".T19VSG_variable",
+     ".prestige-glints",
+     ".prestige-wake",
+     ".skin-beat",
+     ".skin-sky-bubble",
+     ".skin-sky-drift",
+     ".skin-sky-ember",
+     ".skin-sky-fall",
+     ".skin-sky-glitter",
+     ".skin-sky-p",
+     ".skin-sky-petal",
+     ".skin-sky-rain",
+     ".skin-sky-rise",
+     ".skin-sky-sparkle,.skin-sky-glitter",
+     ".skin-sky-twinkle",
+     ".skin-sky-wisp",
+     ".skin-swing",
+     ".skin-swing,.skin-beat",
+     ":root[data-reduced-effects] .prestige-glints",
+     ":root[data-reduced-effects] .skin-sky-p",
+     ":root[data-reduced-effects] .skin-swing,:root[data-reduced-effects] .skin-beat",
+     "@font-face",
+     "@keyframes prestige-glints",
+     "@keyframes skin-beat",
+     "@keyframes skin-sky-drift",
+     "@keyframes skin-sky-fall",
+     "@keyframes skin-sky-glitter",
+     "@keyframes skin-sky-rain",
+     "@keyframes skin-sky-rise",
+     "@keyframes skin-sky-twinkle",
+     "@keyframes skin-swing",
+     "@media (prefers-reduced-motion:reduce)"
     ]
    },
    "scriptTokens": {
@@ -7396,14 +7402,14 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-CnN2M08s.js",
+    "/assets/index-DbQ8F8wm.js",
     "/assets/skins-Z8Qnm0MK.js"
    ],
    "stylesheets": [
-    "/assets/index-nLiyRRKn.css"
+    "/assets/index-gpbBXkbb.css"
    ],
    "cssRules": {
-    "/assets/index-nLiyRRKn.css": [
+    "/assets/index-gpbBXkbb.css": [
      "#root:has(>.backdrop)>.backdrop",
      "#root:has(>.unl-flow)>.backdrop",
      "*",
@@ -9021,6 +9027,7 @@
      ".used-tab svg",
      ".used-tab:after",
      ".used-tab[aria-expanded=true] svg",
+     ".vm-mpu",
      ".vm-video",
      ".voidle",
      ".voidle-art",
@@ -9339,7 +9346,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-CnN2M08s.js": [
+    "/assets/index-DbQ8F8wm.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
