@@ -4,7 +4,8 @@
  * The home page's seasonal layer. From Dec 1 to Jan 2 00:00 PT: a greeting or countdown line above the tiles,
  * margin doodles, the New Year's ball drop, the big last-10-seconds countdown, and the canvas sky (snow, the
  * wipeable snow pile, confetti and fireworks). The rest of the year: the day's theme (a base season or a holiday)
- * with its pun line and doodles. A small button turns the moving parts off for the season or the theme's run.
+ * with its pun line and doodles, plus the melting pile and January flurries until March. A small button turns the
+ * moving parts off for the season or the theme's run.
  */
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
@@ -12,8 +13,8 @@ import {
   ballProgress,
   countdownText,
   headerCountdown,
-  pileTarget,
   seasonNow,
+  snowAt,
   useDecemberExtras,
   useSeason,
   useYearTheme,
@@ -193,58 +194,16 @@ function useDayBump(now: number): [number, () => void] {
 /** Marks the year themes' doodles off in the same saved slot December uses for its season year. */
 const DOODLES_OFF = 'doodles'
 
-/** Renders the year theme outside December: its pun line, its doodles and the button that hides doodles all year. */
-function YearLayer() {
-  const theme = useYearTheme()
-  const now = useSecond()
-  const [bump, next] = useDayBump(now)
-  const off = useSyncExternalStore(subscribeOff, readOff, () => '') === DOODLES_OFF
-  if (!theme) return null
-  return (
-    <>
-      {!off && <YearDoodles id={theme.id} />}
-      <PunLine quips={quipsOn(new Date(now))} bump={bump} onNext={next} />
-      <button
-        type="button"
-        onClick={() => setOff(off ? '' : DOODLES_OFF)}
-        aria-pressed={!off}
-        className="tap-pad fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[46] hidden items-center gap-1.5 rounded-full border bg-[var(--ink-paper)] px-3 py-1 text-sm lg:flex"
-        style={{ borderColor: 'var(--ink-text)', color: 'var(--ink-text)' }}
-      >
-        doodles {off ? 'off' : 'on'}
-      </button>
-    </>
-  )
-}
-
-export function SeasonLayer() {
-  const season = useSeason()
-  const now = useSecond()
-  const reduced = useReducedMotion()
-  const off = useSyncExternalStore(subscribeOff, readOff, () => '') === String(season?.year)
+/**
+ * Runs the canvas sky while `mode` is set and `on`, starting it once and passing later mode changes (snow to confetti,
+ * the day's pile height and snowfall) to the running sky. Returns the ref for the sky's canvas.
+ */
+function useSky(mode: SkyMode | null, on: boolean) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [bump, next] = useDayBump(now)
-  const [early, setEarly] = useState(0)
   const skyRef = useRef<SeasonSky | null>(null)
-  const extras = useDecemberExtras()
-
-  const sinceMidnight = season ? now - season.midnight : 0
-  const mode: SkyMode | null = !season
-    ? null
-    : season.phase === 'newyear'
-      ? {
-          fall: 'confetti',
-          pileTarget: 0,
-          pileGrows: false,
-          fireworks: sinceMidnight < SHOW_MIN * 60_000 ? 'show' : 'occasional',
-          reduced,
-        }
-      : { fall: 'snow', pileTarget: pileTarget(now), pileGrows: true, fireworks: 'none', reduced }
   const modeKey = mode ? JSON.stringify(mode) : ''
-  const skyOn = Boolean(mode) && !off
-
+  const skyOn = Boolean(mode) && on
   useEffect(() => {
-    /* Starts the sky once and stops it when the season ends or the visitor turns it off. */
     if (!skyOn || !canvasRef.current) return
     const ctx = canvasRef.current.getContext('2d')
     if (!ctx) return
@@ -255,11 +214,93 @@ export function SeasonLayer() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- mode changes go through setMode below
   }, [skyOn])
-
   useEffect(() => {
-    /* Passes phase and day changes (snow to confetti, pile height, fireworks pace) to the running sky. */
     if (modeKey) skyRef.current?.setMode(JSON.parse(modeKey) as SkyMode)
   }, [modeKey])
+  return canvasRef
+}
+
+/** Full-screen canvas the sky draws on, never taking clicks. */
+function SkyCanvas({ canvasRef }: { canvasRef: React.RefObject<HTMLCanvasElement | null> }) {
+  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed inset-0 z-[45] h-full w-full" />
+}
+
+/**
+ * Renders the year theme outside December: its pun line and doodles, plus the melting pile and January flurries until
+ * March, and the button that turns them off (snow until March, else doodles all year).
+ */
+function YearLayer() {
+  const theme = useYearTheme()
+  const now = useSecond()
+  const reduced = useReducedMotion()
+  const [bump, next] = useDayBump(now)
+  const offKey = useSyncExternalStore(subscribeOff, readOff, () => '')
+  const off = offKey === DOODLES_OFF
+  // After New Year's Day the pile melts until March and January keeps a few flurries.
+  const snow = snowAt(now)
+  const mode: SkyMode | null =
+    theme && snow.pile
+      ? {
+          fall: snow.fall ? 'snow' : 'none',
+          pileTarget: snow.pile,
+          pileGrows: true,
+          snow: snow.fall,
+          fireworks: 'none',
+          reduced,
+        }
+      : null
+  // Snow turned off for the December season stays off while it melts.
+  const winterKey = String(new Date(now).getFullYear() - 1)
+  const snowOff = off || offKey === winterKey
+  const canvasRef = useSky(mode, !snowOff)
+  if (!theme) return null
+  return (
+    <>
+      {!off && <YearDoodles id={theme.id} />}
+      <PunLine quips={quipsOn(new Date(now))} bump={bump} onNext={next} />
+      {mode && !snowOff && <SkyCanvas canvasRef={canvasRef} />}
+      <button
+        type="button"
+        onClick={() => setOff((mode ? snowOff : off) ? '' : mode ? winterKey : DOODLES_OFF)}
+        aria-pressed={!(mode ? snowOff : off)}
+        className={
+          'tap-pad fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[46] items-center gap-1.5 ' +
+          `rounded-full border bg-[var(--ink-paper)] px-3 py-1 text-sm ${mode ? 'flex' : 'hidden lg:flex'}`
+        }
+        style={{ borderColor: 'var(--ink-text)', color: 'var(--ink-text)' }}
+      >
+        {mode ? `snow ${snowOff ? 'off' : 'on'}` : `doodles ${off ? 'off' : 'on'}`}
+      </button>
+    </>
+  )
+}
+
+export function SeasonLayer() {
+  const season = useSeason()
+  const now = useSecond()
+  const reduced = useReducedMotion()
+  const off = useSyncExternalStore(subscribeOff, readOff, () => '') === String(season?.year)
+  const [bump, next] = useDayBump(now)
+  const [early, setEarly] = useState(0)
+  const extras = useDecemberExtras()
+
+  const sinceMidnight = season ? now - season.midnight : 0
+  const snow = snowAt(now)
+  // New Year's Day keeps the Christmas pile under the confetti, and wiped snow still grows back.
+  const mode: SkyMode | null = !season
+    ? null
+    : season.phase === 'newyear'
+      ? {
+          fall: 'confetti',
+          pileTarget: snow.pile,
+          pileGrows: true,
+          snow: 0,
+          fireworks: sinceMidnight < SHOW_MIN * 60_000 ? 'show' : 'occasional',
+          reduced,
+        }
+      : { fall: 'snow', pileTarget: snow.pile, pileGrows: true, snow: snow.fall, fireworks: 'none', reduced }
+  const skyOn = Boolean(mode) && !off
+  const canvasRef = useSky(mode, !off)
 
   if (!season) return <YearLayer />
 
@@ -326,9 +367,7 @@ export function SeasonLayer() {
           {cheer ? `happy ${season.year + 1}!` : finalCount}
         </div>
       )}
-      {skyOn && (
-        <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed inset-0 z-[45] h-full w-full" />
-      )}
+      {skyOn && <SkyCanvas canvasRef={canvasRef} />}
       <button
         type="button"
         onClick={toggle}

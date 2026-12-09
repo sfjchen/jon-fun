@@ -15,6 +15,8 @@ export type SkyMode = {
   pileTarget: number
   /** Whether the pile refills itself as snow falls. */
   pileGrows: boolean
+  /** How hard it snows, from 0 to 1, which scales the flake count before the pile's own pull. */
+  snow: number
   /** Fireworks: a midnight show, occasional bursts, or none. Taps always launch one while not 'none'. */
   fireworks: 'show' | 'occasional' | 'none'
   /**
@@ -44,8 +46,12 @@ const INK = '#1a1a1a'
 const SNOW_INK = '107, 99, 89'
 const COLORS = ['#e45a4f', '#9fd3a8', '#f7da21', '#a7c7e7', '#b39ddb']
 const STORE = 'sfjc-season-pile'
-/** Seconds the pile takes to refill from bare ground, besides what landing flakes add. */
-const REFILL_S = 420
+/**
+ * Time constant of the pile's refill in seconds: a wiped column closes 1 - e^(-t/4h) of its gap, about a fifth in an
+ * hour and nearly all of it overnight, so a reopened page shows what the visitor cleared until they've been away a
+ * while.
+ */
+const REFILL_TAU_S = 4 * 3600
 const CAP_REFILL_S = 90
 const TILES = 'main ul[data-arrows] > li'
 const ROCKET_S = 0.7
@@ -92,6 +98,10 @@ export class SeasonSky {
   private capBox = ''
   private flakes: Flake[] = []
   private wiped = 0
+  /** Whether a press or touch that began in the snow is still down, which keeps it cutting as the surface drops. */
+  private shovel = false
+  /** performance.now() of the last wipe, so a still page can draw less often. */
+  private touchedAt = 0
   private scratchAt = 0
   private font = ''
   private coarse = false
@@ -124,6 +134,8 @@ export class SeasonSky {
     }
     listen('resize', () => this.resize())
     listen('pointermove', (e) => {
+      // A button released outside the window sends no pointerup, so a move with no button held ends the shovel.
+      if (!e.buttons) this.shovel = false
       if (e.pointerType !== 'touch') this.wipe(e.clientX, e.clientY, 60)
     })
     const touch = (e: TouchEvent) => {
@@ -131,7 +143,13 @@ export class SeasonSky {
     }
     listen('touchstart', touch)
     listen('touchmove', touch)
-    listen('pointerdown', (e) => this.tap(e))
+    listen('pointerdown', (e) => {
+      const v = this.pile[Math.round(e.clientX / COL)] ?? 0
+      this.shovel = v >= 0.5 && e.clientY >= this.h - v - 28
+      this.tap(e)
+    })
+    listen('pointerup', () => (this.shovel = false))
+    listen('pointercancel', () => (this.shovel = false))
     listen('pagehide', () => this.savePile())
     const vis = () => {
       cancelAnimationFrame(this.raf)
@@ -183,11 +201,10 @@ export class SeasonSky {
   }
 
   /**
-   * Returns a column's full resting height in px: the day's layer height, at most 150 px, with soft drifts between 0.72
-   * and 1 of it.
+   * Returns a column's full resting height in px: the day's layer height with soft drifts between 0.72 and 1 of it.
    */
   private full(i: number): number {
-    const base = Math.min(150, this.mode.pileTarget * this.h)
+    const base = this.mode.pileTarget * this.h
     return base * (0.86 + 0.1 * Math.sin(i * 0.09) + 0.04 * Math.sin(i * 0.41 + 1.7))
   }
 
@@ -205,30 +222,35 @@ export class SeasonSky {
       const f = saved?.f?.length ? (saved.f[Math.floor((i * saved.f.length) / n)] ?? 1) : 1
       return f * this.full(i)
     })
-    if (saved?.t && this.mode.pileGrows) this.refill(Math.min(REFILL_S, (Date.now() - saved.t) / 1000))
+    if (saved?.t && this.mode.pileGrows) this.refill(Math.max(0, (Date.now() - saved.t) / 1000))
   }
 
-  /** Saves the pile as fractions of full height, 2 decimals per column. */
+  /** Saves the pile as fractions of full height, 4 decimals per column so a few minutes of slow refill survive. */
   private savePile() {
     if (!this.mode.pileTarget) return
-    const f = this.pile.map((v, i) => Math.round(Math.min(1, v / Math.max(1, this.full(i))) * 100) / 100)
+    const f = this.pile.map((v, i) => Math.round(Math.min(1, v / Math.max(1, this.full(i))) * 1e4) / 1e4)
     try {
       localStorage.setItem(STORE, JSON.stringify({ t: Date.now(), f }))
     } catch {}
   }
 
-  /** Grows every column toward its full height for `dt` seconds. */
+  /**
+   * Grows every column toward its full height for `dt` seconds, closing its gap by 1 - e^(-dt/τ), and settles any
+   * column above it (a melting day) down to it.
+   */
   private refill(dt: number) {
+    const k = 1 - Math.exp(-dt / REFILL_TAU_S)
     for (let i = 0; i < this.pile.length; i++) {
       const full = this.full(i)
       const v = this.pile[i]!
-      this.pile[i] = v >= full ? Math.min(v, full) : Math.min(full, v + (full / REFILL_S) * dt)
+      this.pile[i] = v >= full ? full : v + (full - v) * k
     }
   }
 
   /**
-   * Wipes snow around a pointer that touches the pile: each pass removes about a third of the snow under it plus
-   * a few px, so 2-3 sweeps clear a patch, then softens the edges into a scoop. Throws a few flakes up for feedback
+   * Wipes snow around a pointer that touches the pile, or anywhere under a press that began in the snow: each pass
+   * removes about a third of the snow under it plus a few px, so 2-3 sweeps clear a patch, then softens the edges
+   * into a scoop. Throws a few flakes up for feedback
    * and saves the pile shortly after.
    */
   private wipe(x: number, y: number, r: number) {
@@ -239,7 +261,7 @@ export class SeasonSky {
     let moved = 0
     for (let i = c0; i <= c1; i++) {
       const v = this.pile[i]!
-      if (v < 0.5 || y < this.h - v - 28) continue
+      if (v < 0.5 || (!this.shovel && y < this.h - v - 28)) continue
       const d = Math.abs(i * COL - x) / r
       if (d >= 1) continue
       const cut = (1 - d * d) * (0.34 * v + 5)
@@ -248,6 +270,7 @@ export class SeasonSky {
     }
     if (!moved) return
     const now = performance.now()
+    this.touchedAt = now
     if (now - this.scratchAt > 160) {
       this.scratchAt = now
       playSound('scratch')
@@ -274,9 +297,9 @@ export class SeasonSky {
     this.saveTimer = window.setTimeout(() => this.savePile(), 600)
   }
 
-  /** Returns the full snow cap height in px for the day: about 14 px on Dec 1 up to 26 px on Dec 31. */
+  /** Returns the full snow cap height in px for the day: about 16 px early in December, at most 26 px. */
   private capMax(): number {
-    return 10 + this.mode.pileTarget * 100
+    return 10 + Math.min(0.16, this.mode.pileTarget) * 100
   }
 
   /** Knocks most of the snow off any tile cap under (x, y) and throws a few flakes up from it. */
@@ -407,27 +430,57 @@ export class SeasonSky {
     }
   }
 
-  /** Advances and draws 1 frame, then schedules the next. */
+  /**
+   * Advances and draws 1 frame, then schedules the next. With nothing falling, flying or being wiped (a February
+   * pile), it draws 4 times a second instead of every frame, and the pile refills for the whole time between.
+   */
   private frame = (ts: number) => {
     if (this.dead) return
-    const dt = this.last ? Math.min(0.05, (ts - this.last) / 1000) : 0
-    this.last = ts
     const { ctx, w, h, mode } = this
+    const still =
+      !this.flakes.length &&
+      !this.puffs.length &&
+      !this.bursts.length &&
+      mode.fireworks === 'none' &&
+      ts - this.touchedAt > 1000
+    if (still && this.last && ts - this.last < 250) {
+      this.raf = requestAnimationFrame(this.frame)
+      return
+    }
+    const gap = this.last ? Math.min(5, (ts - this.last) / 1000) : 0
+    const dt = Math.min(0.05, gap)
+    this.last = ts
     ctx.clearRect(0, 0, w, h)
-    if (mode.pileGrows) this.refill(dt)
+    if (mode.pileGrows) this.refill(gap)
     this.drawFall(dt, ts / 1000)
     this.drawPile()
-    this.drawCaps(dt)
+    this.drawCaps(gap)
     this.drawPuffs(dt)
     this.drawFireworks(dt)
     this.raf = requestAnimationFrame(this.frame)
+  }
+
+  /** Returns how far the pile is below full, from 0 (full or no pile) to 1 (bare ground). */
+  private gap(): number {
+    let have = 0,
+      full = 0
+    for (let i = 0; i < this.pile.length; i++) {
+      have += this.pile[i]!
+      full += this.full(i)
+    }
+    return full > 0 ? Math.max(0, 1 - have / full) : 0
   }
 
   /** Moves and draws the falling snow or confetti; snow that lands adds a little to the pile. */
   private drawFall(dt: number, time: number) {
     const { ctx, mode } = this
     if (mode.fall === 'none') return
-    const want = Math.round(Math.min(70, (this.w * this.h) / 16000) * (mode.reduced ? 0.35 : 1))
+    // Snow falls harder while the pile is short of full, so a freshly wiped pile visibly snows back in.
+    const want = Math.round(
+      Math.min(70, (this.w * this.h) / 16000) *
+        (mode.reduced ? 0.35 : 1) *
+        (mode.fall === 'snow' ? mode.snow * (0.7 + 0.3 * this.gap()) : 1),
+    )
     const pace = mode.reduced ? 0.5 : 1
     const fill = this.flakes.length === 0
     while (this.flakes.length < want) this.flakes.push(this.spawn(fill))
@@ -443,7 +496,7 @@ export class SeasonSky {
       if (f.y >= ground) {
         if (mode.fall === 'snow' && mode.pileGrows && this.pile[col]! < this.full(col)) {
           for (let j = col - 1; j <= col + 1; j++)
-            if (this.pile[j] !== undefined) this.pile[j]! += j === col ? 2.4 : 1.2
+            if (this.pile[j] !== undefined) this.pile[j]! += j === col ? 0.3 : 0.15
         }
         this.flakes[k] = this.spawn(false)
         continue

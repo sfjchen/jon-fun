@@ -232,9 +232,32 @@ export function holidayOn(d: Date): HolidayId | null {
   return h && h[0] - 1 === m && h[1] === day ? 'hanukkah' : null
 }
 
-/** Returns the snow layer's full height as a fraction of the viewport for a December day: 4% on Dec 1 to 16% on Dec 31. */
-export function pileTarget(now: number): number {
-  return 0.04 + ((new Date(now).getDate() - 1) / 30) * 0.12
+/** The snow pile's peak height as a fraction of the viewport, reached on Christmas Day. */
+export const PILE_PEAK = 0.45
+
+/**
+ * Returns the day's snow for a moment: `pile`, the pile's full height as a fraction of the viewport, and `fall`, how
+ * hard it snows from 0 (none) to 1 (heaviest). The pile eases in from 6% on Dec 1 to its peak on Christmas Day,
+ * holds through New Year's Day, then melts in a straight line to nothing by Mar 1. Snowfall builds with it to
+ * Christmas, eases off for New Year's week, flurries through January and stops in February. Outside Dec 1 to the end
+ * of February both are 0.
+ */
+export function snowAt(now: number): { pile: number; fall: number } {
+  const d = new Date(now)
+  const m = d.getMonth(),
+    day = d.getDate()
+  if (m === 11 && day <= 25) {
+    const p = (day - 1) / 24
+    return { pile: 0.06 + (PILE_PEAK - 0.06) * p * p, fall: 0.4 + 0.6 * p }
+  }
+  if (m === 11 || (m === 0 && day === 1)) return { pile: PILE_PEAK, fall: 0.5 }
+  if (m > 1) return { pile: 0, fall: 0 }
+  // Jan 2 to the end of February, by whole days, so the pile steps down once a day like the rest of the theme.
+  const y = d.getFullYear()
+  const t =
+    (new Date(y, m, day).getTime() - new Date(y, 0, 2).getTime()) /
+    (new Date(y, 2, 1).getTime() - new Date(y, 0, 2).getTime())
+  return { pile: PILE_PEAK * (1 - t), fall: m === 0 ? 0.3 * (1 - (day - 2) / 30) : 0 }
 }
 
 /**

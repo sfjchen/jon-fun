@@ -8,8 +8,9 @@ import {
   decemberExtras,
   headerCountdown,
   holidayOn,
-  pileTarget,
   seasonAt,
+  snowAt,
+  PILE_PEAK,
   yearThemeAt,
 } from '../src/lib/season'
 import { QUIPS, quipsOn } from '../src/data/season-quips'
@@ -28,9 +29,18 @@ test('phases run Christmas to Dec 25, New Year’s Eve from Dec 26, New Year’s
   assert.equal(seasonAt(at('2027-01-02T00:00:00')), null)
 })
 
-test('the snow pile grows every day through Dec 31', () => {
-  const days = [1, 7, 15, 25, 31].map((d) => pileTarget(at(`2026-12-${String(d).padStart(2, '0')}T12:00:00`)))
-  for (let i = 1; i < days.length; i++) assert.ok(days[i]! > days[i - 1]!)
+test('the snow pile peaks on Christmas, holds through New Year’s Day and melts away by March', () => {
+  const pile = (iso: string) => snowAt(at(`${iso}T12:00:00`)).pile
+  const grow = ['2026-12-01', '2026-12-07', '2026-12-15', '2026-12-24', '2026-12-25'].map(pile)
+  for (let i = 1; i < grow.length; i++) assert.ok(grow[i]! > grow[i - 1]!)
+  assert.equal(pile('2026-12-25'), PILE_PEAK)
+  assert.equal(pile('2027-01-01'), PILE_PEAK)
+  const melt = ['2027-01-02', '2027-01-20', '2027-02-10', '2027-02-28'].map(pile)
+  for (let i = 1; i < melt.length; i++) assert.ok(melt[i]! < melt[i - 1]!)
+  assert.equal(pile('2027-03-01'), 0)
+  assert.equal(pile('2026-11-30'), 0)
+  assert.equal(snowAt(at('2027-02-10T12:00:00')).fall, 0)
+  assert.ok(snowAt(at('2026-12-24T12:00:00')).fall > snowAt(at('2026-12-02T12:00:00')).fall)
 })
 
 test('the ball creeps down until the last minute, then lands at midnight', () => {
