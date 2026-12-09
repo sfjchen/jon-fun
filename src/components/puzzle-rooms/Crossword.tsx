@@ -126,7 +126,7 @@ function CrosswordGrid({
   const crossing = clues.filter((clue) => clue.cells.includes(active))
   const selected = crossing.find((clue) => clue.direction === direction) ?? crossing[0]
   const highlighted = new Set(selected?.cells)
-  const { area, bar, pinned, gap } = usePinnedBar<HTMLElement>()
+  const { area, bar } = usePinnedBar<HTMLElement>()
   const filled = Object.keys(entries).length
   useEffect(() => onCell(active, selected?.direction ?? direction), [onCell, active, selected?.direction, direction])
   // Each other player's square and word, for an outline and name flag on the square and a tint along the word, in
@@ -275,15 +275,9 @@ function CrosswordGrid({
       </div>
       <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.85fr)]">
         <section ref={area} aria-label="Crossword board">
-          {/* Keeps the grid in place while the pinned clue bar is lifted out of the page flow. */}
-          {pinned && <div aria-hidden className="mb-2" style={{ height: gap }} />}
           <div
             ref={bar}
-            className={
-              'z-10 mb-2 flex min-h-12 items-center gap-2 rounded-md bg-[var(--ink-paper)] px-1 py-2 ' +
-              (pinned ? 'fixed top-0 left-0 origin-top-left shadow' : 'sticky top-0')
-            }
-            style={pinned}
+            className="sticky top-0 z-10 mb-2 flex min-h-12 items-center gap-2 rounded-md bg-[var(--ink-paper)] px-1 py-2"
           >
             {/* Phones have no Tab key, so arrows either side of the clue step through the clues. */}
             <button type="button" className={arrow} aria-label="Previous clue" onClick={() => step(true)}>
