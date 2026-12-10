@@ -184,6 +184,7 @@ function Trend({ rows: all, day }: { rows: BoardRow[]; day: string }) {
             <circle cx={d.x} cy={d.y} r="4" fill="var(--ink-accent)">
               <title>
                 {d.r.day}: {resultLabel(d.r)}
+                {statScore(d.r) !== d.r.score && ` · ${statScore(d.r)} ${GAMES[d.r.game].unit}`}
               </title>
             </circle>
           </g>

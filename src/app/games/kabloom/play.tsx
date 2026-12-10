@@ -422,7 +422,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
             data-hotkey="Enter Space"
             onClick={() => save({ moves: [], start: Date.now(), over: false })}
           >
-            WAKE THE VOLCANO
+            {metres ? 'START THE CLIMB' : 'WAKE THE VOLCANO'}
           </button>
         )}
 

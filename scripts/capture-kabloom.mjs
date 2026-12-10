@@ -29,7 +29,11 @@ try {
       themes[n] = theme.trim()
   }
   await page.goto(url, { waitUntil: 'domcontentloaded' })
-  await page.getByText('Wake the volcano', { exact: true }).first().waitFor()
+  // A metres day's start button reads "Start the climb".
+  await page
+    .getByRole('button', { name: /^(Wake the volcano|Start the climb)$/i })
+    .first()
+    .waitFor()
   const editions = await page.evaluate(
     async ({ mode, themes }) => {
       const dictionaryUrl = performance
