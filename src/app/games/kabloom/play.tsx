@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * Kabloom player: a 7-round climb up the volcano. Each round shows its prompt for the edition's reading clock, then
+ * Kabloom player: a 7 or 8 round climb up the volcano. Each round shows its prompt for the reading clock, then
  * gives the answer clock to name an accepted answer. Rejected answers can be retried while the clock runs, each
  * answer can be used once in a climb, and a close misspelling comes back as a suggestion to send again. Matches
  * kabloom.io's full-bleed plum/sea stage, parchment pixel speech bubble, Jersey display type, and island volcano art.
@@ -13,7 +13,7 @@ import { runKey } from '@/lib/daily/saved-run'
 import { useMute } from '@/lib/clone-mute'
 import { kabloomMute, kabloomSfx } from '@/lib/kabloom-sound'
 import { logResult } from '@/lib/results'
-import { judgeKabloom, kabloomClock, KABLOOM_ROUNDS, type KabloomPuzzle, type KabloomRun } from '@/lib/kabloom'
+import { judgeKabloom, kabloomClock, type KabloomPuzzle, type KabloomRun } from '@/lib/kabloom'
 import { KabloomScene } from './KabloomScene'
 import './kabloom.css'
 
@@ -41,10 +41,10 @@ function persist(key: string, run: KabloomRun, day: string, puzzle: KabloomPuzzl
   if (run.over)
     logResult('kabloom', run.moves.length, run.moves.length, day, {
       moves: run.moves,
-      solved: run.moves.length === KABLOOM_ROUNDS,
+      solved: run.moves.length === puzzle.rounds.length,
       sourceDate: puzzle.date,
       puzzleId: String(puzzle.editionId),
-      max: KABLOOM_ROUNDS,
+      max: puzzle.rounds.length,
     })
   try {
     localStorage.setItem(key, JSON.stringify(run))
@@ -58,11 +58,12 @@ function persist(key: string, run: KabloomRun, day: string, puzzle: KabloomPuzzl
 function stageMood(
   over: boolean,
   cleared: number,
+  rounds: number,
   started: boolean,
   leftMs: number,
   totalMs: number,
 ): { sky: 'night' | 'sunset' | 'angry' | 'golden' | 'lava'; quake: 0 | 1 | 2 | 3 } {
-  if (over) return cleared === KABLOOM_ROUNDS ? { sky: 'golden', quake: 0 } : { sky: 'lava', quake: 0 }
+  if (over) return cleared === rounds ? { sky: 'golden', quake: 0 } : { sky: 'lava', quake: 0 }
   if (!started) return { sky: 'night', quake: 0 }
   const ratio = leftMs / Math.max(1, totalMs)
   const timeLvl = ratio > 0.66 ? 0 : ratio > 0.33 ? 1 : leftMs > 5000 ? 2 : 3
@@ -91,6 +92,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
   const spent = useRef(0)
   const prev = useRef({ over: run.over, n: run.moves.length })
   const round = run.moves.length
+  const rounds = puzzle.rounds.length
   const clock = run.start === null ? null : kabloomClock(puzzle, run.start, now)
   const answering = !run.over && !!clock && clock.reading === 0 && clock.left > 0
   const label = (id: string) => puzzle.answers.find((a) => a.id === id)?.label ?? id
@@ -134,14 +136,14 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
   useEffect(() => {
     const p = prev.current
     prev.current = { over: run.over, n: run.moves.length }
-    if (run.over && !p.over && run.moves.length === KABLOOM_ROUNDS) return kabloomSfx('summit')
+    if (run.over && !p.over && run.moves.length === rounds) return kabloomSfx('summit')
     if (run.over && !p.over) {
       kabloomSfx('kaboom')
       const id = setTimeout(() => kabloomSfx('laugh'), 500)
       return () => clearTimeout(id)
     }
     if (run.moves.length > p.n) kabloomSfx('survive')
-  }, [run.over, run.moves.length])
+  }, [run.over, run.moves.length, rounds])
 
   // The last 5 seconds of the answer clock tick once a second.
   const tickSec = answering && clock && clock.left <= 5000 ? Math.ceil(clock.left / 1000) : 0
@@ -176,7 +178,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
     }
     const t = Date.now()
     const moves = [...run.moves, { id: v.id, ms: Math.min(puzzle.answerMs, t - run.start - puzzle.readingMs) }]
-    const summit = moves.length === KABLOOM_ROUNDS
+    const summit = moves.length === rounds
     spent.current = 0
     setDraft('')
     setNow(t)
@@ -192,13 +194,13 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
   const mood = stageMood(
     run.over,
     cleared,
+    rounds,
     run.start !== null || cleared > 0,
     clock?.left ?? puzzle.answerMs,
     puzzle.answerMs,
   )
-  const shareGrid =
-    '🟩'.repeat(cleared) + (cleared < KABLOOM_ROUNDS ? '💥' + '⬜'.repeat(KABLOOM_ROUNDS - cleared - 1) : '🌋')
-  const share = `Kabloom · ${puzzle.date}\n${shareGrid}\n${cleared}/${KABLOOM_ROUNDS} · sfjc.dev/games/kabloom`
+  const shareGrid = '🟩'.repeat(cleared) + (cleared < rounds ? '💥' + '⬜'.repeat(rounds - cleared - 1) : '🌋')
+  const share = `Kabloom · ${puzzle.date}\n${shareGrid}\n${cleared}/${rounds} · sfjc.dev/games/kabloom`
   // Between a clear and Next question the cleared question stays up, as on kabloom.io.
   const waiting = run.start === null && round > 0 && !run.over
   const prompt = puzzle.rounds[waiting ? round - 1 : round]
@@ -251,7 +253,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                       ? 'THE VOLCANO · NEW GAME'
                       : waiting
                         ? `QUESTION ${round} · RIGHT`
-                        : `QUESTION ${round + 1} OF ${KABLOOM_ROUNDS}`}
+                        : `QUESTION ${round + 1} OF ${rounds}`}
                   </p>
                   {(run.start !== null || waiting) && (
                     <span className="kb-flags" aria-hidden="true">
@@ -261,7 +263,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                         return (
                           <svg
                             key={i}
-                            className={`kb-flag${done ? ' kb-flag--done' : active ? ' kb-flag--now' : ''}`}
+                            className={`kb-flag ${done ? 'kb-flag--done' : active ? 'kb-flag--now' : ''}`}
                             viewBox="0 0 5 9"
                             shapeRendering="crispEdges"
                           >
@@ -274,7 +276,10 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                   )}
                 </div>
                 {run.start === null && !waiting ? (
-                  <p className="kb-prompt">Zzz... Seven questions. Run out of time and... KABOOM.</p>
+                  <p className="kb-prompt">
+                    {puzzle.intro ??
+                      `Zzz... ${rounds === 8 ? 'Eight' : 'Seven'} questions. Run out of time and... KABOOM.`}
+                  </p>
                 ) : (
                   !waiting && prompt && <h2 className="kb-prompt">{prompt.prompt}</h2>
                 )}
@@ -291,11 +296,11 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
               </p>
               <div className="kb-end-score">
                 <span className="kb-end-score__num">{cleared}</span>
-                <span className="kb-end-score__den">/{KABLOOM_ROUNDS}</span>
+                <span className="kb-end-score__den">/{rounds}</span>
               </div>
-              <h2 className="kb-end-title kabloom-erupt">{cleared === KABLOOM_ROUNDS ? 'Summit!' : 'Kabloom!'}</h2>
+              <h2 className="kb-end-title kabloom-erupt">{cleared === rounds ? 'Summit!' : 'Kabloom!'}</h2>
               <p className="sr-only" data-testid="kabloom-result">
-                {cleared}/{KABLOOM_ROUNDS} cleared
+                {cleared}/{rounds} cleared
               </p>
               <button
                 type="button"
@@ -309,7 +314,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                     setNote(share)
                   }
                 }}
-                className={`kb-share-box${copiedFlash ? ' kb-share-box--copied' : ''}`}
+                className={`kb-share-box ${copiedFlash ? 'kb-share-box--copied' : ''}`}
               >
                 <p className="text-xl tracking-widest">{shareGrid}</p>
                 <p className="mt-1 text-xs font-semibold text-[#ffc94d]">
@@ -345,6 +350,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
         waiting={waiting}
         over={run.over}
         cleared={cleared}
+        rounds={rounds}
         mood={mood}
         readSec={readSec}
         category={puzzle.category}
@@ -366,13 +372,15 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
         <div className="kb-dock">
           <p
             role="status"
-            className={note ? (waiting ? 'sr-only' : run.over ? 'kb-status' : 'kb-status kb-status--toast') : 'kb-status'}
+            className={
+              note ? (waiting ? 'sr-only' : run.over ? 'kb-status' : 'kb-status kb-status--toast') : 'kb-status'
+            }
           >
             {note}
           </p>
 
           {!run.over && (waiting || answering) && (cleared > 0 || canGiveUp || waiting) && (
-            <div className={`kb-stack-top${answering ? ' kb-stack-top--answering' : ''}`}>
+            <div className={`kb-stack-top ${answering ? 'kb-stack-top--answering' : ''}`}>
               <div>
                 {cleared > 0 && (
                   <button
@@ -489,11 +497,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
             </div>
             {hint && (
               <div>
-                <button
-                  type="button"
-                  className="kb-btn kb-btn-sun kb-btn-small"
-                  onClick={() => send(hint.label, true)}
-                >
+                <button type="button" className="kb-btn kb-btn-sun kb-btn-small" onClick={() => send(hint.label, true)}>
                   {hint.label}?
                 </button>
               </div>
@@ -505,7 +509,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
           <div className="kb-card">
             <p className="kb-label">THE CLIMB</p>
             <ol className="kb-list">
-              {puzzle.rounds.slice(0, run.over ? KABLOOM_ROUNDS : cleared).map((r, i) => (
+              {puzzle.rounds.slice(0, run.over ? rounds : cleared).map((r, i) => (
                 <li key={i} className="kb-list__item">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                     <span className="text-[#5a4a5e]">
@@ -553,7 +557,7 @@ export default function KabloomPlay({ puzzle, dailyDay }: { puzzle: KabloomPuzzl
                 ✕
               </button>
             </div>
-            <p className="text-sm font-semibold">Climb all 7 rounds of the volcano without reusing an answer.</p>
+            <p className="text-sm font-semibold">Climb all {rounds} rounds of the volcano without reusing an answer.</p>
             <ul className="list-disc space-y-1 pl-5 text-xs text-[#5a4a5e]">
               <li>Each round gives a short reading window followed by a 25-second answer clock.</li>
               <li>You may retry rejected guesses while the clock runs.</li>

@@ -20,7 +20,11 @@ export async function kabloomForDay(day: string): Promise<KabloomPuzzle> {
     return validatePublisherEdition('kabloom', day, await response.json())
   })
   const { category, readingMs, answerMs, answers, rounds } = edition.payload as KabloomEdition
-  const start = (edition.payload as { publisherDay?: { start?: string } }).publisherDay?.start
+  const { publisherDay } = edition.payload as {
+    publisherDay?: { start?: string; test?: { start?: string }; metres?: object }
+  }
+  // A metres day keeps climbing after a missed round and scores height, which this player does not do yet.
+  if (publisherDay?.metres) throw new Error('This Kabloom edition uses rules the player does not support yet')
   return {
     date: edition.sourceDate,
     editionId: edition.editionId,
@@ -29,6 +33,7 @@ export async function kabloomForDay(day: string): Promise<KabloomPuzzle> {
     answerMs,
     answers,
     rounds,
-    start,
+    start: publisherDay?.start,
+    intro: publisherDay?.test?.start,
   }
 }

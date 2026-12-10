@@ -3,14 +3,12 @@
 /**
  * Pixel-art world and volcano island scene for Kabloom. Renders the full-bleed sky, dithered horizon, continuous
  * full-width island and sandy beach, tall volcano with snowy ski-lift, branching lava rivers, expressive face,
- * 7-ledge zigzag trail, climber, windmill, village cottages with chimney smoke and bunting, market stall, and sea.
+ * zigzag trail, climber, windmill, village cottages with chimney smoke and bunting, market stall, and sea.
  */
-
-import { KABLOOM_ROUNDS } from '@/lib/kabloom'
 
 export type KabloomSkyMood = 'night' | 'sunset' | 'angry' | 'golden' | 'lava'
 
-const LEDGES: ReadonlyArray<{ x: number; y: number; w: number }> = [
+const TRAIL: ReadonlyArray<{ x: number; y: number; w: number }> = [
   { x: 184, y: 176, w: 26 },
   { x: 266, y: 162, w: 26 },
   { x: 200, y: 148, w: 26 },
@@ -19,6 +17,19 @@ const LEDGES: ReadonlyArray<{ x: number; y: number; w: number }> = [
   { x: 254, y: 106, w: 24 },
   { x: 218, y: 92, w: 26 },
 ]
+
+/**
+ * Returns 1 ledge per round, spread evenly along the trail as kabloom.io does when a day has more rounds than ledges.
+ */
+function ledgesFor(rounds: number) {
+  return Array.from({ length: rounds }, (_, i) => {
+    const at = (i / (rounds - 1)) * (TRAIL.length - 1)
+    const a = TRAIL[Math.floor(at)]!
+    const b = TRAIL[Math.ceil(at)]!
+    const mix = (p: number, q: number) => Math.round(p + (q - p) * (at % 1))
+    return { x: mix(a.x, b.x), y: mix(a.y, b.y), w: mix(a.w, b.w) }
+  })
+}
 
 const SKY_PALETTE: Record<KabloomSkyMood, { top: string; mid: string; low: string; horizon: string }> = {
   night: { top: '#1e1428', mid: '#2b1b3d', low: '#522b48', horizon: '#9c4a46' },
@@ -36,6 +47,7 @@ export function KabloomScene({
   waiting,
   over,
   cleared,
+  rounds,
   mood,
   readSec,
   category,
@@ -44,14 +56,16 @@ export function KabloomScene({
   waiting: boolean
   over: boolean
   cleared: number
+  rounds: number
   mood: { sky: KabloomSkyMood; quake: 0 | 1 | 2 | 3 }
   readSec: number
   category: string
 }) {
   const nightMode = !started && !waiting && !over
-  const happyFace = waiting || (over && cleared === KABLOOM_ROUNDS)
+  const happyFace = waiting || (over && cleared === rounds)
   const pal = SKY_PALETTE[mood.sky]
-  const climberPos = cleared > 0 ? LEDGES[cleared - 1]! : { x: 118, y: 198, w: 16 }
+  const ledges = ledgesFor(rounds)
+  const climberPos = cleared > 0 ? ledges[cleared - 1]! : { x: 118, y: 198, w: 16 }
 
   return (
     <div className={`kb-scene${mood.quake >= 2 ? ` kb-stage--quake-${mood.quake}` : ''}`}>
@@ -176,7 +190,7 @@ export function KabloomScene({
         className="kb-volcano-svg"
         shapeRendering="crispEdges"
         role="img"
-        aria-label={`${cleared} of ${KABLOOM_ROUNDS} rounds climbed`}
+        aria-label={`${cleared} of ${rounds} rounds climbed`}
       >
         {/* Starfield */}
         <g fill="#fff4e0">
@@ -200,12 +214,7 @@ export function KabloomScene({
           <g>
             <circle cx="352" cy="126" r="22" fill="#ffe699" opacity="0.22" />
             <circle cx="352" cy="126" r="14" fill="#fff0b3" />
-            <path
-              d="M312 102l3 2 3-2M326 96l2 2 2-2M336 104l2 2 2-2"
-              fill="none"
-              stroke="#1e1428"
-              strokeWidth="1.2"
-            />
+            <path d="M312 102l3 2 3-2M326 96l2 2 2-2M336 104l2 2 2-2" fill="none" stroke="#1e1428" strokeWidth="1.2" />
           </g>
         )}
 
@@ -222,7 +231,9 @@ export function KabloomScene({
         {/* Sleeping Zzz or smoke puffs */}
         {nightMode ? (
           <g fill="#fff4e0" fontFamily="monospace" fontSize="11" fontWeight="bold">
-            <text x="274" y="28">Z</text>
+            <text x="274" y="28">
+              Z
+            </text>
             <text x="260" y="38" fontSize="9">
               z
             </text>
@@ -238,7 +249,7 @@ export function KabloomScene({
         )}
 
         {/* Eruption on timeout/loss */}
-        {over && cleared < KABLOOM_ROUNDS && (
+        {over && cleared < rounds && (
           <g className="kabloom-erupt" fill="#ff7a2f">
             <rect x="220" y="20" width="16" height="16" />
             <rect x="234" y="10" width="16" height="16" fill="#ffc94d" />
@@ -323,14 +334,14 @@ export function KabloomScene({
 
         {/* Dotted zig-zag trail & wooden plank ledges */}
         <polyline
-          points={LEDGES.map((l) => `${l.x + l.w / 2},${l.y}`).join(' ')}
+          points={ledges.map((l) => `${l.x + l.w / 2},${l.y}`).join(' ')}
           fill="none"
           stroke="#faedc1"
           strokeWidth="1.5"
           strokeDasharray="2 3"
           opacity="0.85"
         />
-        {LEDGES.map((l, i) => (
+        {ledges.map((l, i) => (
           <rect
             key={i}
             x={l.x}
@@ -342,9 +353,7 @@ export function KabloomScene({
             strokeWidth="1.2"
           />
         ))}
-        {cleared === KABLOOM_ROUNDS && (
-          <path d="M240 42V20l16 6-16 6" fill="#ffc94d" stroke="#fff4e0" strokeWidth="1.5" />
-        )}
+        {cleared === rounds && <path d="M240 42V20l16 6-16 6" fill="#ffc94d" stroke="#fff4e0" strokeWidth="1.5" />}
 
         {/* Pixel climber */}
         <g

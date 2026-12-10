@@ -1,8 +1,10 @@
 /**
  * Captures one dated Poople edition (start word, par and 4-letter dictionary)
  * from poople.io's public bundle and saves it as a publisher-edition/v1 sheet.
- * Follows the bundle's own functions: Zt() is the day number (days since 2025-08-15 08:00 UTC, plus 1), Wl() the
- * start word FE[Zt()] (no wrap-around), jt(word) the par (the word's distance to poop in table xE).
+ * Follows the bundle's own rules: the day number is the days since 2025-08-15 08:00 UTC, plus 1, the start word is the
+ * daily table's row with that number (wrapping at its end), and the par is the word's distance to poop in the
+ * dictionary table. Each publisher build renames its variables, so both tables are found by what they hold and how the
+ * bundle reads them.
  */
 import { siteDay, validDay } from '../src/lib/daily.ts'
 import { validatePublisherEdition } from '../src/lib/publisher-editions/formats.ts'
@@ -23,22 +25,28 @@ const bundle = await fetch(base + scriptPath, { signal: AbortSignal.timeout(1500
 if (!bundle.ok) throw new Error('Poople bundle returned HTTP ' + bundle.status)
 const js = await bundle.text()
 
-const dictMatch = js.match(/xE=`([^`]+)`/)
-const dailyMatch = js.match(/FE=`([^`]+)`/)
-if (!dictMatch || !dailyMatch) throw new Error('Missing Poople word tables')
+// The dictionary is the table that starts at POOP with distance 0. The daily table is the one read by first column only.
+const tables = [...js.matchAll(/([\w$]+)=`([A-Z]{4},\d+(?:\\r|\r)?(?:\\n|\n)[^`]+)`/g)]
+const dictMatches = tables.filter(([, , table]) => /^POOP,0\D/.test(table))
+const dailyMatches = tables.filter(([, name]) =>
+  new RegExp(
+    `[^\\w$]${name.replaceAll('$', '\\$')}\\.toLowerCase\\(\\)\\.split\\([^)]*\\)\\.map\\((\\w+)=>\\1\\.split\\(","\\)\\.at\\(0\\)`,
+  ).test(js),
+)
+if (dictMatches.length !== 1 || dailyMatches.length !== 1) throw new Error('Missing Poople word tables')
 
 const rows = (table) =>
   table
     .split(/\\r?\\n|\r?\n/)
     .map((line) => line.replace(/\\r|\r/g, '').split(','))
     .filter(([w]) => w?.trim())
-const dist = new Map(rows(dictMatch[1]).map(([w, d]) => [w.trim().toLowerCase(), Number(d)]))
+const dist = new Map(rows(dictMatches[0][2]).map(([w, d]) => [w.trim().toLowerCase(), Number(d)]))
 const dictionary = [...dist.keys()].filter((w) => /^[a-z]{4}$/.test(w))
-const dailyWords = rows(dailyMatch[1]).map(([w]) => w.trim().toLowerCase())
+const dailyWords = rows(dailyMatches[0][2]).map(([w]) => w.trim().toLowerCase())
 
-// Zt(): the day number is 1 on 2025-08-15 from 08:00 UTC, so the word is the table row with that number.
+// The day number is 1 on 2025-08-15 from 08:00 UTC, so the word is the table row with that number.
 const number = Math.round((Date.parse(day) - Date.parse(epoch)) / 86400000) + 1
-const startWord = dailyWords[number]
+const startWord = dailyWords[number % dailyWords.length]
 const par = dist.get(startWord)
 if (!startWord || !Number.isInteger(par)) throw new Error('No Poople entry for ' + day)
 

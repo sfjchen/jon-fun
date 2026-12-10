@@ -8,12 +8,16 @@ import { KABLOOM_CATEGORY_WORDS, KABLOOM_CLUE_STOP, KABLOOM_CLUES, KABLOOM_FIRST
 import { editDistance } from '@/lib/krillion'
 import type { KabloomEdition } from '@/lib/publisher-editions/formats'
 
+/** Climbs have 7 rounds through 2026-12-08 (#44) and 8 from #45, so a day's count is its edition's own. */
 export const KABLOOM_ROUNDS = 7
+export const KABLOOM_MAX_ROUNDS = 8
 export type KabloomPuzzle = Pick<KabloomEdition, 'category' | 'readingMs' | 'answerMs' | 'answers' | 'rounds'> & {
   date: string
   editionId: string | number
   /** The publisher's category ID for the day, such as "t_film". */
   start?: string | undefined
+  /** The volcano's own opening line on a publisher test day. */
+  intro?: string | undefined
 }
 /** A cleared round: the canonical answer ID and the answer clock's elapsed milliseconds when it was sent. */
 export type KabloomMove = { id: string; ms: number }
@@ -352,7 +356,7 @@ export function kabloomClock(puzzle: KabloomPuzzle, start: number, now: number) 
 
 /**
  * Replays cleared rounds in order and returns the score, or why the moves are not a legal climb: each answer must be
- * accepted by its round, used once, and sent within the answer clock. Fewer than 7 moves is a climb the clock ended.
+ * accepted by its round, used once, and sent within the answer clock. Fewer moves than rounds is a climb the clock ended.
  */
 export function replayKabloom(puzzle: KabloomPuzzle, moves: KabloomMove[]): number | string {
   if (moves.length > puzzle.rounds.length) return 'Too many Kabloom rounds'

@@ -1,5 +1,6 @@
 import { siteDay } from '@/lib/daily'
 import { FAMOUS_MAX_ROUNDS, famousRounds } from '@/lib/famous'
+import { KABLOOM_MAX_ROUNDS, KABLOOM_ROUNDS } from '@/lib/kabloom'
 import { rankAutochecked, type MiniRun } from '@/lib/mini'
 import { TRAVLE_MAX_SCORE } from '@/lib/travle'
 import {
@@ -51,10 +52,10 @@ export const GAMES: Record<
   kabloom: {
     title: 'Kabloom',
     url: '/games/kabloom',
-    max: 7,
+    max: KABLOOM_MAX_ROUNDS,
     unit: 'rounds',
     rules:
-      'Climb 7 rounds, 25 seconds each, using each answer once. A point per round cleared. Your first finished climb ranks.',
+      'Climb the day’s 7 or 8 rounds, 25 seconds each, using each answer once. A point per round cleared. Your first finished climb ranks.',
   },
   famous: {
     title: 'Who’s More Famous?',
@@ -400,6 +401,7 @@ export function resultLabel(r: Result): string {
   }
   // The crossword is solved together, so each player's own number is the words they filled in.
   if (r.game === 'crossword' && r.score > 0 && r.stats.n !== undefined) return `Solved · ${r.stats.n}`
+  if (r.game === 'kabloom') return `${r.score}/${r.stats.max ?? KABLOOM_ROUNDS}`
   if (r.game === 'famous') return `${r.score}/${r.stats.max ?? famousRounds(r.day)}`
   // Hard-mode Wordle results carry the same * that Wordle puts on its own share text.
   return formatGameScore(r.game, r.score) + (r.game === 'fivefold' && r.stats.hard ? '*' : '')

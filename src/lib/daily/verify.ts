@@ -17,7 +17,7 @@ import { findMatchingGroup, guessKey, wordKey, type ConnectionsPuzzle } from '@/
 import { artifactScore, type Artifact } from '@/lib/artifact-scoring'
 import { headcountOutcome, roomPoints } from '../headcount'
 import { chainleOutcome } from '../chainle-score'
-import { replayKabloom } from '../kabloom'
+import { KABLOOM_MAX_ROUNDS, replayKabloom } from '../kabloom'
 import { FAMOUS_MAX_ROUNDS, FAMOUS_ROUNDS, replayFamous } from '../famous'
 import { FERMI_ROUNDS, fermiMove, replayFermi } from '../fermi'
 import {
@@ -208,12 +208,14 @@ export const VERIFIERS: Record<GameId, Verifier> = {
   ),
   // Kabloom replays each cleared round's answer against the edition, the 1-use rule and the answer clock.
   kabloom: verifier(
-    z.array(z.object({ id: z.string().min(1).max(120), ms: z.number().int().min(0) })).max(7),
+    z.array(z.object({ id: z.string().min(1).max(120), ms: z.number().int().min(0) })).max(KABLOOM_MAX_ROUNDS),
     async (day, moves) => {
-      const cleared = replayKabloom(await kabloomForDay(day), moves)
+      const puzzle = await kabloomForDay(day)
+      const max = puzzle.rounds.length
+      const cleared = replayKabloom(puzzle, moves)
       return typeof cleared === 'string'
         ? cleared
-        : { score: cleared, stats: { n: cleared, solved: cleared === 7, max: 7 } }
+        : { score: cleared, stats: { n: cleared, solved: cleared === max, max } }
     },
   ),
   headcount: verifier(z.array(z.array(z.number()).min(1).max(4)).length(5), async (day, moves) => {

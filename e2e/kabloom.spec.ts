@@ -3,6 +3,7 @@
 import { test, expect } from '@playwright/test'
 import synthetic from '../tests/fixtures/publisher/kabloom-synthetic.json'
 import { siteDay } from '../src/lib/daily'
+import { runKey } from '../src/lib/daily/saved-run'
 import { mockSyncIdentity } from './helpers/sync-identity-mock'
 
 test('climb resumes after a reload and reaches the summit', async ({ page }) => {
@@ -30,7 +31,7 @@ test('climb resumes after a reload and reaches the summit', async ({ page }) => 
   await expect(status).toHaveText('Coal clears round 1.')
   // As on kabloom.io, the next clock waits for Next question, and the wait survives a reload.
   await page.reload()
-  await expect(page.getByText('QUESTION 1 OF 7')).toBeVisible({ timeout: 25_000 })
+  await expect(page.getByText('QUESTION 1 · RIGHT')).toBeVisible({ timeout: 25_000 })
   const next = () => page.getByRole('button', { name: /Next question/ }).click()
   await next()
   await expect(page.getByText('QUESTION 2 OF 7')).toBeVisible()
@@ -48,4 +49,25 @@ test('climb resumes after a reload and reaches the summit', async ({ page }) => 
   }
   await expect(page.getByTestId('kabloom-result')).toHaveText('7/7 cleared')
   await expect(page.getByRole('heading', { name: 'Summit!' })).toBeVisible()
+})
+
+test('an 8-round day counts, climbs and scores out of 8', async ({ page }) => {
+  await mockSyncIdentity(page)
+  const day = siteDay()
+  const { referenceRuns, ...payload } = synthetic.payload
+  const puzzle = { ...payload, rounds: [...payload.rounds, payload.rounds[0]!], date: day, editionId: 45 }
+  const moves = referenceRuns.complete.answers.map((id) => ({ id, ms: 1000 }))
+  await page.route('**/api/results**', (r) => r.fulfill({ json: { rows: [], result: null } }))
+  await page.route('**/api/daily/kabloom**', (r) => r.fulfill({ json: { day, sourceDate: day, puzzle } }))
+  await page.addInitScript(
+    ([key, run]) => localStorage.setItem(key!, run!),
+    [runKey('kabloom', day, day), JSON.stringify({ moves, start: null, over: false })],
+  )
+  await page.goto('/games/kabloom')
+  await page.getByRole('button', { name: /Next question/ }).click({ timeout: 25_000 })
+  await expect(page.getByText('QUESTION 8 OF 8')).toBeVisible()
+  await expect(page.getByRole('img', { name: '7 of 8 rounds climbed' })).toBeVisible()
+  await page.getByRole('button', { name: 'Give up' }).click({ timeout: 15_000 })
+  await expect(page.getByTestId('kabloom-result')).toHaveText('7/8 cleared')
+  await expect(page.getByRole('heading', { name: 'Kabloom!' })).toBeVisible()
 })

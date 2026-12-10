@@ -54,7 +54,10 @@ const kabloomEdition = z.looseObject({
   readingMs: z.number().int().nonnegative(),
   answerMs: z.number().int().positive(),
   answers: z.array(z.looseObject({ id: text, label: text, aliases: z.array(text) })).min(1),
-  rounds: z.array(z.looseObject({ prompt: text, accepted: z.array(text).nonempty() })).length(7),
+  rounds: z
+    .array(z.looseObject({ prompt: text, accepted: z.array(text).nonempty() }))
+    .min(7)
+    .max(8),
 })
 export type KabloomEdition = z.infer<typeof kabloomEdition>
 
@@ -485,7 +488,7 @@ const orbsEdition = z.looseObject({
   puzzles: z.record(z.enum(['orange', 'green', 'blue', 'purple']), z.looseObject({ id: text, type: text })),
 })
 
-/** Ensures all seven rounds have declared answers, with aliases attached to a single canonical answer. */
+/** Ensures every round has declared answers, with aliases attached to a single canonical answer. */
 function validateKabloom(value: unknown) {
   const climb = kabloomEdition.parse(value)
   const ids = new Set(climb.answers.map(({ id }) => id))

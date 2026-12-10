@@ -111,7 +111,7 @@ const HOW: Record<DailyGameId, string[]> = {
     'Hard mode (optional, stays on until you turn it off, starts before a first guess): green letters stay put and yellow letters must be reused.',
   ],
   kabloom: [
-    '7 rounds up the volcano. Each prompt has a short reading clock, then 25 seconds to answer.',
+    '7 or 8 rounds up the volcano. Each prompt has a short reading clock, then 25 seconds to answer.',
     'Wrong answers can be retried while the clock runs. Each answer works once, so an early pick can leave a later round with nothing left.',
     'A close misspelling comes back as a suggestion. Send it again to confirm.',
     'The climb ends at the summit or when a clock runs out.',

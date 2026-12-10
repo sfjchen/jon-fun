@@ -89,7 +89,7 @@ try {
         if (start < 0 || end < 0) throw new Error('Publisher archive list changed')
         const list = JSON.parse(source.slice(start + 12, end).replace(/\\([\\`$])/g, '$1'))
         for (const past of list)
-          if (past.n < day.n && themes[past.n] && past.questions?.length === 7)
+          if (past.n < day.n && themes[past.n] && past.questions?.length)
             days.push({ day: past, category: themes[past.n] })
       }
       return Promise.all(days.map((entry) => build(entry.day, entry.category)))

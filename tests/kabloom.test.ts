@@ -9,7 +9,9 @@ import synthetic from './fixtures/publisher/kabloom-synthetic.json'
 import { siteDay } from '../src/lib/daily'
 import { kabloomForDay } from '../src/lib/daily/kabloom'
 import { judgeKabloom, kabloomClock, replayKabloom, type KabloomPuzzle } from '../src/lib/kabloom'
+import { validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import { savePublisherEdition } from '../src/lib/publisher-editions/local'
+import { resultLabel } from '../src/lib/results'
 
 const puzzle = { date: synthetic.sourceDate, editionId: synthetic.editionId, ...synthetic.payload } as KabloomPuzzle
 const { complete, spentAnswer } = synthetic.payload.referenceRuns
@@ -101,6 +103,34 @@ test('Kabloom loads only the exact archived date, keyed by the Pacific day at Ne
     await assert.rejects(kabloomForDay('2000-01-02'), /No Kabloom edition/)
     // 00:30 in New York on Nov 28 is still Nov 27 in the site's Pacific calendar, so Nov 27's edition opens.
     assert.equal(siteDay(new Date('2026-11-28T05:30:00Z')), '2026-11-27')
+  } finally {
+    process.chdir(cwd)
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('Kabloom takes 7 or 8 rounds, scores a day out of its own count and refuses a metres day', async () => {
+  const { payload } = synthetic
+  const day = synthetic.sourceDate
+  const withRounds = (n: number, publisherDay = {}) => ({
+    ...synthetic,
+    payload: { ...payload, publisherDay, rounds: Array.from({ length: n }, (_, i) => payload.rounds[i % 7]!) },
+  })
+  for (const n of [7, 8]) assert.doesNotThrow(() => validatePublisherEdition('kabloom', day, withRounds(n)))
+  for (const n of [6, 9]) assert.throws(() => validatePublisherEdition('kabloom', day, withRounds(n)))
+  assert.equal(resultLabel({ game: 'kabloom', day, score: 7, stats: {} }), '7/7')
+  assert.equal(resultLabel({ game: 'kabloom', day, score: 7, stats: { max: 8 } }), '7/8')
+  const cwd = process.cwd()
+  const dir = await mkdtemp(path.join(tmpdir(), 'kabloom-'))
+  try {
+    process.chdir(dir)
+    await savePublisherEdition('kabloom', day, withRounds(8, { test: { start: 'A test day.' } }))
+    const loaded = await kabloomForDay(day)
+    assert.equal(loaded.rounds.length, 8)
+    assert.equal(loaded.intro, 'A test day.')
+    await rm(path.join(dir, '.publisher-editions'), { recursive: true })
+    await savePublisherEdition('kabloom', day, withRounds(8, { metres: {} }))
+    await assert.rejects(kabloomForDay(day), /does not support/)
   } finally {
     process.chdir(cwd)
     await rm(dir, { recursive: true, force: true })
