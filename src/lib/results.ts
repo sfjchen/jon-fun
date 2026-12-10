@@ -55,7 +55,7 @@ export const GAMES: Record<
     max: KABLOOM_MAX_ROUNDS,
     unit: 'rounds',
     rules:
-      'Climb the day’s 7 or 8 rounds, 25 seconds each, using each answer once. A point per round cleared. Your first finished climb ranks.',
+      'Climb the day’s 7 or 8 rounds, 25 seconds each, using each answer once. A point per round cleared, or metres for speed on a day scored by height. Your first finished climb ranks.',
   },
   famous: {
     title: 'Who’s More Famous?',
@@ -371,11 +371,24 @@ export function formatGameScore(game: GameId, score: number): string {
         : formatScore(score)
 }
 /**
+ * Tells whether a result is a Kabloom day scored in metres, whose max is the summit's height instead of its rounds.
+ */
+function isMetres(r: Result): boolean {
+  return r.game === 'kabloom' && (r.stats.max ?? 0) > KABLOOM_MAX_ROUNDS
+}
+/**
  * Tells whether a finished game ranks below every real score: a Mini solved with Check or Reveal, stored as 0. It
  * counts as played and finished, and stays out of averages and wins.
  */
 export function isUnranked(r: { game: GameId; score: number }): boolean {
   return r.game === 'mini' && r.score === 0
+}
+/**
+ * Returns the number a result adds to averages, bests and trends across days. A Kabloom metres day counts the rounds
+ * it cleared, so it adds up with the days scored in rounds.
+ */
+export function statScore(r: Result): number {
+  return isMetres(r) ? (r.stats.n ?? 0) : r.score
 }
 export function bestGameScore(game: GameId, scores: number[]): number {
   if (!GAMES[game].lowerIsBetter) return Math.max(...scores)
@@ -404,6 +417,7 @@ export function resultLabel(r: Result): string {
   }
   // The crossword is solved together, so each player's own number is the words they filled in.
   if (r.game === 'crossword' && r.score > 0 && r.stats.n !== undefined) return `Solved · ${r.stats.n}`
+  if (isMetres(r)) return `${r.score} m`
   if (r.game === 'kabloom') return `${r.score}/${r.stats.max ?? KABLOOM_ROUNDS}`
   if (r.game === 'famous') return `${r.score}/${r.stats.max ?? famousRounds(r.day)}`
   // Hard-mode Wordle results carry the same * that Wordle puts on its own share text.

@@ -1,4 +1,7 @@
-/** Kabloom: the synthetic edition plays through a spent answer, a suggestion, a reload mid-climb and the summit. */
+/**
+ * Kabloom: the synthetic edition plays through a spent answer, a suggestion, a reload mid-climb and the summit, and a
+ * metres day climbs on after a miss.
+ */
 
 import { test, expect } from '@playwright/test'
 import synthetic from '../tests/fixtures/publisher/kabloom-synthetic.json'
@@ -70,4 +73,50 @@ test('an 8-round day counts, climbs and scores out of 8', async ({ page }) => {
   await page.getByRole('button', { name: 'Give up' }).click({ timeout: 15_000 })
   await expect(page.getByTestId('kabloom-result')).toHaveText('7/8 cleared')
   await expect(page.getByRole('heading', { name: 'Kabloom!' })).toBeVisible()
+})
+
+test('a metres day climbs on after a miss, survives a reload and ends on its height', async ({ page }) => {
+  test.setTimeout(90_000)
+  await mockSyncIdentity(page)
+  const day = siteDay()
+  const { referenceRuns, ...payload } = synthetic.payload
+  const puzzle = {
+    ...payload,
+    rounds: [...payload.rounds, payload.rounds[0]!],
+    date: day,
+    editionId: 46,
+    intro: 'A new way to climb today.',
+    metres: {},
+  }
+  // 6 rounds right in their first 2 seconds, so the 7th opens at 707 m.
+  const moves = referenceRuns.complete.answers.slice(0, 6).map((id) => ({ id, ms: 1000 }))
+  const key = runKey('kabloom', day, day)
+  await page.route('**/api/results**', (r) => r.fulfill({ json: { rows: [], result: null } }))
+  await page.route('**/api/daily/kabloom**', (r) => r.fulfill({ json: { day, sourceDate: day, puzzle } }))
+  await page.goto('/games/kabloom')
+  await expect(page.getByText('A new way to climb today.')).toBeVisible({ timeout: 25_000 })
+  await page.evaluate(
+    ([k, run]) => localStorage.setItem(k!, run!),
+    [key, JSON.stringify({ moves, start: null, over: false })],
+  )
+  await page.reload()
+  await expect(page.getByText('QUESTION 6 · RIGHT · 707 M')).toBeVisible({ timeout: 25_000 })
+  await page.getByRole('button', { name: /Next question/ }).click()
+  await expect(page.getByText('QUESTION 7 OF 8 · +143 M')).toBeVisible()
+  await page.getByRole('button', { name: 'Give up' }).click({ timeout: 15_000 })
+  await expect(page.getByText('QUESTION 7 · 0 M')).toBeVisible()
+  await page.reload()
+  await expect(page.getByText("Time's up. You climb nothing here. On to the next one.")).toBeVisible({
+    timeout: 25_000,
+  })
+  await page.getByRole('button', { name: /Next question/ }).click()
+  await expect(page.getByText(/QUESTION 8 OF 8 · \+\d+ M/)).toBeVisible()
+  await page.getByRole('button', { name: 'Give up' }).click({ timeout: 15_000 })
+  await expect(page.getByRole('heading', { name: 'You climbed 707 m.' })).toBeVisible()
+  await expect(page.getByTestId('kabloom-result')).toHaveText('6 of 8 right')
+  await expect(page.getByText('🔥🔥🔥🔥🔥🔥💀💀')).toBeVisible()
+  await expect(page.getByText("You didn't know")).toBeVisible()
+  // The finished run reopens on the same result.
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'You climbed 707 m.' })).toBeVisible({ timeout: 25_000 })
 })

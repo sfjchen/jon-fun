@@ -248,12 +248,17 @@
 }
 
 .kb-flag--done .kb-flag__pole,
+.kb-flag--bad .kb-flag__pole,
 .kb-flag--now .kb-flag__pole {
   fill: var(--plum-dark);
 }
 
 .kb-flag--done .kb-flag__cloth {
   fill: var(--survive);
+}
+
+.kb-flag--bad .kb-flag__cloth {
+  fill: #d8431f;
 }
 
 .kb-flag--now .kb-flag__cloth {
@@ -798,6 +803,30 @@
   margin: 0;
 }
 
+.kb-end-title--crown {
+  color: #ffd23f;
+}
+
+.kb-end-zone {
+  font-family: var(--pixel-q);
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 0 var(--plum-dark);
+  margin: 0;
+}
+
+.kb-end-how {
+  font-family: var(--pixel);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow: 0 2px 0 var(--plum-dark);
+  margin: 0;
+}
+
 .kb-share-box {
   margin: 2px auto;
   width: 100%;
@@ -832,6 +861,16 @@
 .kb-list__item:first-child {
   border-top: 0;
   padding-top: 0;
+}
+
+.kb-list__metres {
+  font-family: var(--pixel);
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-align: right;
+  color: var(--rust);
+  margin: 2px 0 0;
 }
 
 .kb-shake {

@@ -1,6 +1,7 @@
 /**
  * Plays and replays the Kabloom climb from a publisher edition: answer matching with spelling suggestions, the
- * per-round reading and answer clocks, the 1-use rule for answers, and the score, which is the rounds cleared.
+ * per-round reading and answer clocks, the 1-use rule for answers, and the score: the rounds cleared, or on a metres
+ * day (#46, 2026-12-10) the height climbed, where a missed round earns 0 m and the climb goes on.
  * The browser and the server's score check share it, so both judge a run the same way.
  */
 
@@ -11,6 +12,8 @@ import type { KabloomEdition } from '@/lib/publisher-editions/formats'
 /** Climbs have 7 rounds through 2026-12-08 (#44) and 8 from #45, so a day's count is its edition's own. */
 export const KABLOOM_ROUNDS = 7
 export const KABLOOM_MAX_ROUNDS = 8
+/** The height of a metres day: every round right within its first 2 seconds. */
+export const KABLOOM_SUMMIT_METRES = 1000
 export type KabloomPuzzle = Pick<KabloomEdition, 'category' | 'readingMs' | 'answerMs' | 'answers' | 'rounds'> & {
   date: string
   editionId: string | number
@@ -18,9 +21,14 @@ export type KabloomPuzzle = Pick<KabloomEdition, 'category' | 'readingMs' | 'ans
   start?: string | undefined
   /** The volcano's own opening line on a publisher test day. */
   intro?: string | undefined
+  /** Set on a day scored in metres. `speed` is the share of a round's metres that its clock decides, half by default. */
+  metres?: { speed?: number } | undefined
 }
-/** A cleared round: the canonical answer ID and the answer clock's elapsed milliseconds when it was sent. */
-export type KabloomMove = { id: string; ms: number }
+/**
+ * A played round: the canonical answer ID and the answer clock's elapsed milliseconds when it was sent. A null ID is a
+ * round missed on a metres day.
+ */
+export type KabloomMove = { id: string | null; ms: number }
 /** A stored run. `start` is when the current round's reading clock began, null before the climb starts. */
 export type KabloomRun = { moves: KabloomMove[]; start: number | null; over: boolean }
 export type KabloomVerdict =
@@ -355,15 +363,97 @@ export function kabloomClock(puzzle: KabloomPuzzle, start: number, now: number) 
 }
 
 /**
- * Replays cleared rounds in order and returns the score, or why the moves are not a legal climb: each answer must be
- * accepted by its round, used once, and sent within the answer clock. Fewer moves than rounds is a climb the clock ended.
+ * Returns the most metres a round can earn. Later rounds earn more, from 80% to 120% of an even share of the summit.
  */
-export function replayKabloom(puzzle: KabloomPuzzle, moves: KabloomMove[]): number | string {
+function kabloomWorth(puzzle: KabloomPuzzle, round: number): number {
+  const n = puzzle.rounds.length
+  const first = 0.8
+  // Keeps the original's arithmetic, since 0.4 in place of 2 - 2 * 0.8 breaks some rounding ties the other way.
+  return (KABLOOM_SUMMIT_METRES / n) * (first + (2 - 2 * first) * (round / (n - 1)))
+}
+
+/**
+ * Returns the unrounded metres a right answer earns: all of the round's worth in the first 2 seconds of the answer
+ * clock, then falling evenly to the part the clock does not decide.
+ */
+export function kabloomMetres(puzzle: KabloomPuzzle, round: number, ms: number): number {
+  const speed = Math.max(0, Math.min(1, puzzle.metres?.speed ?? 0.5))
+  const full = Math.min(2000, puzzle.answerMs)
+  const left = ms <= full ? 1 : Math.max(0, 1 - (Math.min(ms, puzzle.answerMs) - full) / (puzzle.answerMs - full || 1))
+  return kabloomWorth(puzzle, round) * (1 - speed + speed * left)
+}
+
+/**
+ * Returns a metres day's height so far, the whole metres of each played round, which add up to that height (the
+ * largest fractions round up first), and the share mark of each round by how much of its worth it earned.
+ */
+export function kabloomHeight(puzzle: KabloomPuzzle, moves: KabloomMove[]) {
+  const raw = moves.map(({ id, ms }, i) => (id === null ? 0 : kabloomMetres(puzzle, i, ms)))
+  const total = Math.round(raw.reduce((t, m) => t + m, 0))
+  const each = raw.map(Math.floor)
+  const spare = total - each.reduce((t, m) => t + m, 0)
+  const order = raw.map((m, i) => ({ i, part: m % 1 })).filter(({ i }) => moves[i]!.id !== null)
+  for (const { i } of order.sort((a, b) => b.part - a.part || a.i - b.i).slice(0, spare)) each[i]! += 1
+  const marks = each.map((m, i) => {
+    const part = m / kabloomWorth(puzzle, i)
+    return m <= 0 ? '💀' : part >= 0.97 ? '🔥' : part >= 0.75 ? '⚡' : '🐢'
+  })
+  return { total, each, marks }
+}
+
+const ZONES = [
+  { name: 'Jungle Foot', color: '#7dff6a' },
+  { name: 'Pine Ridge', color: '#3dffb4' },
+  { name: 'Frost Shelf', color: '#4de3ff' },
+  { name: 'Fire Belt', color: '#ff5252' },
+  { name: 'Dark Crown', color: '#9d7bff' },
+]
+/**
+ * Returns the mountain zone a height is in, 1 per 200 m.
+ */
+export function kabloomZone(metres: number) {
+  return ZONES[Math.min(ZONES.length - 1, Math.floor(metres / 200))]!
+}
+
+/**
+ * Ends the open round without an answer, on an expired clock or Give up. That ends the climb, except on a metres day,
+ * where the round counts as missed and only the last one ends it.
+ */
+export function missKabloom(puzzle: KabloomPuzzle, run: KabloomRun, ms: number): KabloomRun {
+  if (!puzzle.metres) return { ...run, over: true }
+  const moves = [...run.moves, { id: null, ms: Math.max(0, Math.min(puzzle.answerMs, ms)) }]
+  return { moves, start: null, over: moves.length === puzzle.rounds.length }
+}
+
+/**
+ * Returns a finished climb's score and stats. `n` is always the rounds cleared, and `max` tells a metres day's score
+ * from a normal one.
+ */
+export function kabloomResult(puzzle: KabloomPuzzle, moves: KabloomMove[]) {
+  const n = moves.filter((m) => m.id !== null).length
+  const rounds = puzzle.rounds.length
+  return {
+    score: puzzle.metres ? kabloomHeight(puzzle, moves).total : n,
+    stats: { n, solved: n === rounds, max: puzzle.metres ? KABLOOM_SUMMIT_METRES : rounds },
+  }
+}
+
+/**
+ * Replays a finished climb in order and returns its score and stats, or why the moves are not a legal climb: each
+ * answer must be accepted by its round, used once, and sent within the answer clock. Fewer moves than rounds is a climb
+ * the clock ended, while a metres day plays every round and may miss some.
+ */
+export function replayKabloom(puzzle: KabloomPuzzle, moves: KabloomMove[]): ReturnType<typeof kabloomResult> | string {
   if (moves.length > puzzle.rounds.length) return 'Too many Kabloom rounds'
+  if (puzzle.metres && moves.length < puzzle.rounds.length) return 'A Kabloom metres climb plays every round'
   for (const [i, { id, ms }] of moves.entries()) {
     if (!Number.isInteger(ms) || ms < 0 || ms > puzzle.answerMs) return 'A Kabloom answer was sent after its clock'
+    if (id === null) {
+      if (puzzle.metres) continue
+      return 'A missed Kabloom round ends the climb'
+    }
     if (moves.findIndex((m) => m.id === id) !== i) return 'A Kabloom answer was used twice'
     if (!puzzle.rounds[i]!.accepted.includes(id)) return 'A Kabloom answer does not fit its round'
   }
-  return moves.length
+  return kabloomResult(puzzle, moves)
 }

@@ -206,17 +206,13 @@ export const VERIFIERS: Record<GameId, Verifier> = {
         : { score: 1, stats: { n: words, solved: true } }
     },
   ),
-  // Kabloom replays each cleared round's answer against the edition, the 1-use rule and the answer clock.
+  // Kabloom replays each round's answer against the edition, the 1-use rule and the answer clock. A null is a round
+  // missed on a metres day.
   kabloom: verifier(
-    z.array(z.object({ id: z.string().min(1).max(120), ms: z.number().int().min(0) })).max(KABLOOM_MAX_ROUNDS),
-    async (day, moves) => {
-      const puzzle = await kabloomForDay(day)
-      const max = puzzle.rounds.length
-      const cleared = replayKabloom(puzzle, moves)
-      return typeof cleared === 'string'
-        ? cleared
-        : { score: cleared, stats: { n: cleared, solved: cleared === max, max } }
-    },
+    z
+      .array(z.object({ id: z.string().min(1).max(120).nullable(), ms: z.number().int().min(0) }))
+      .max(KABLOOM_MAX_ROUNDS),
+    async (day, moves) => replayKabloom(await kabloomForDay(day), moves),
   ),
   headcount: verifier(z.array(z.array(z.number()).min(1).max(4)).length(5), async (day, moves) => {
     const party = await headcountForDay(day)

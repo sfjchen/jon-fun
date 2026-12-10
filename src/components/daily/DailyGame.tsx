@@ -114,7 +114,7 @@ const HOW: Record<DailyGameId, string[]> = {
     '7 or 8 rounds up the volcano. Each prompt has a short reading clock, then 25 seconds to answer.',
     'Wrong answers can be retried while the clock runs. Each answer works once, so an early pick can leave a later round with nothing left.',
     'A close misspelling comes back as a suggestion. Send it again to confirm.',
-    'The climb ends at the summit or when a clock runs out.',
+    'The climb ends at the summit or when a clock runs out. On a metres day a missed round earns 0 m, the climb goes on, and faster answers climb higher.',
   ],
   famous: [
     'Pick the topic with more search interest over the last 5 years in each comparison.',

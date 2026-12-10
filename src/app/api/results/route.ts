@@ -84,7 +84,8 @@ export async function POST(req: Request) {
   }
   if (typeof game === 'string') return NextResponse.json({ error: game }, { status: 400 })
   // A stored score is a whole number from 0 up. A game whose max is 0 has no ceiling (Daily Roll).
-  const top = GAMES[b.game].max
+  // Kabloom's ceiling is the day's own: its rounds, or 1,000 on a metres day.
+  const top = b.game === 'kabloom' ? game.stats.max! : GAMES[b.game].max
   if (!Number.isInteger(game.score) || game.score < 0 || (top > 0 && game.score > top))
     return NextResponse.json({ error: 'Score out of range' }, { status: 400 })
   const version = SCORING_VERSION,

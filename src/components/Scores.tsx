@@ -34,6 +34,7 @@ import {
   formatTime,
   onLiveRefresh,
   resultLabel,
+  statScore,
   setPlayer,
   type BoardRow,
   type GameId,
@@ -156,7 +157,7 @@ function Trend({ rows: all, day }: { rows: BoardRow[]; day: string }) {
   const rows = all.filter(
     (r) => !isUnranked(r) && (r.game !== 'connections' || (r.score === 4 && r.stats.seconds !== undefined)),
   )
-  const value = (r: BoardRow) => (r.game === 'connections' ? (r.stats.seconds ?? 0) : r.score)
+  const value = (r: BoardRow) => (r.game === 'connections' ? (r.stats.seconds ?? 0) : statScore(r))
   const max = Math.max(1, ...rows.filter((r) => dates.includes(r.day)).map(value))
   const dots = dates.flatMap((d, i) => {
     const r = rows.find((x) => x.day === d)
@@ -421,7 +422,7 @@ function DeviceSplit({ rows, games }: { rows: BoardRow[]; games: GameId[] }) {
         r.game === g && !isUnranked(r) && (g !== 'connections' || (r.score === 4 && r.stats.seconds !== undefined)),
     )
     return own.length
-      ? { v: average(own.map((r) => (g === 'connections' ? r.stats.seconds! : r.score))), n: own.length }
+      ? { v: average(own.map((r) => (g === 'connections' ? r.stats.seconds! : statScore(r)))), n: own.length }
       : null
   }
   const show = (g: GameId, v: number) => (g === 'connections' ? formatTime(Math.round(v)) : formatGameScore(g, v))
@@ -541,7 +542,7 @@ export function ScoresHub() {
         const scores =
           tab === 'connections'
             ? own.filter((r) => r.score === 4 && r.stats.seconds !== undefined).map((r) => r.stats.seconds!)
-            : own.filter((r) => !isUnranked(r)).map((r) => r.score)
+            : own.filter((r) => !isUnranked(r)).map(statScore)
         return {
           name,
           played: tab === 'all' ? new Set(own.map((r) => r.day)).size : own.length,

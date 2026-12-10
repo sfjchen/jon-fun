@@ -26,7 +26,7 @@ import {
 /**
  * Returns a 1-line label short enough for a grid cell: Connections shows only its solve time (or groups found)
  * and Anthropeum rounds to thousands, so every column stays a similar width. `short` trims it further for a crowded
- * grid on a phone: a fraction keeps its top, thousands read as k and a multiplier keeps 1 decimal.
+ * grid on a phone: a fraction keeps its top, metres drop the m, thousands read as k and a multiplier keeps 1 decimal.
  */
 function cellLabel(r: BoardRow, short = false): string {
   const s =
@@ -40,7 +40,7 @@ function cellLabel(r: BoardRow, short = false): string {
   if (!short) return s
   const n = Number(s.replace(/,/g, ''))
   if (n >= 1000) return `${Math.round(n / 100) / 10}k`
-  return s.replace(/^(\d+)\/\d+$/, '$1').replace(/^(\d+\.\d)\d+×$/, '$1×')
+  return s.replace(/^(\d+)(?:\/\d+| m)$/, '$1').replace(/^(\d+\.\d)\d+×$/, '$1×')
 }
 
 /**

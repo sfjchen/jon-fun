@@ -48,6 +48,7 @@ export function KabloomScene({
   over,
   cleared,
   rounds,
+  metres,
   mood,
   readSec,
   category,
@@ -57,12 +58,14 @@ export function KabloomScene({
   over: boolean
   cleared: number
   rounds: number
+  /** A metres day never erupts: the volcano is calm at the end whatever was missed. */
+  metres: boolean
   mood: { sky: KabloomSkyMood; quake: 0 | 1 | 2 | 3 }
   readSec: number
   category: string
 }) {
   const nightMode = !started && !waiting && !over
-  const happyFace = waiting || (over && cleared === rounds)
+  const happyFace = waiting || (over && (metres || cleared === rounds))
   const pal = SKY_PALETTE[mood.sky]
   const ledges = ledgesFor(rounds)
   const climberPos = cleared > 0 ? ledges[cleared - 1]! : { x: 118, y: 198, w: 16 }
@@ -249,7 +252,7 @@ export function KabloomScene({
         )}
 
         {/* Eruption on timeout/loss */}
-        {over && cleared < rounds && (
+        {over && !metres && cleared < rounds && (
           <g className="kabloom-erupt" fill="#ff7a2f">
             <rect x="220" y="20" width="16" height="16" />
             <rect x="234" y="10" width="16" height="16" fill="#ffc94d" />
