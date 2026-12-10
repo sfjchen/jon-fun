@@ -1,7 +1,8 @@
 /**
  * Live votes for the Tahoe Christmas site at /goonies (a static site in its own Vercel project, rewritten in by
- * next.config.mjs). GET returns the card on the TV and the current round's votes. POST takes a phone's vote, or a host
- * step: a new card, or revealing the votes. Writes use the service role, since the tables only allow anon reads.
+ * next.config.mjs). GET returns the card on the TV and the current round's votes. POST takes a phone's vote (a name or
+ * 'Skip'), or a host step: a new card, or revealing the votes. Writes use the service role, since the tables only allow
+ * anon reads.
  */
 
 import { NextResponse } from 'next/server'
@@ -33,7 +34,7 @@ const NAMES = [
 
 const name = z.enum(NAMES)
 const schema = z.discriminatedUnion('op', [
-  z.object({ op: z.literal('vote'), round: z.number().int(), voter: name, choice: name }),
+  z.object({ op: z.literal('vote'), round: z.number().int(), voter: name, choice: z.enum([...NAMES, 'Skip']) }),
   z.object({ op: z.literal('card'), card: z.string().regex(/^(?:[la]\d{1,3}|c:[^<>\n]{1,160})$/) }),
   z.object({ op: z.literal('reveal'), reveal: z.boolean() }),
 ])
