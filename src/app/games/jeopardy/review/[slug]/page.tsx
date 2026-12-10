@@ -162,9 +162,9 @@ export default function JeopardyReviewPage() {
               <a
                 key={p.name}
                 href={`#p-${p.name}`}
-                className={`${btn} whitespace-nowrap ${p.off ? 'opacity-40' : ''} ${n == 5 ? 'border-ink-accent' : ''}`}
+                className={`${btn} whitespace-nowrap ${p.off ? 'opacity-40' : ''} ${n == PRICES.length ? 'border-ink-accent' : ''}`}
               >
-                {p.name} {n}/5
+                {p.name} {n}/{PRICES.length}
               </a>
             )
           })}

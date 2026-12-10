@@ -61,5 +61,5 @@ export function createDefaultBoard(title = 'Title'): JeopardyBoard {
 }
 
 export function getClueValue(board: JeopardyBoard, rowIndex: number): number {
-  return board.baseValue * (rowIndex + 1)
+  return board.baseValue + board.increment * rowIndex
 }

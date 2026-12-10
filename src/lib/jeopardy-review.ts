@@ -5,7 +5,7 @@
 
 import type { JeopardyBoard } from '@/lib/jeopardy-core'
 
-export const PRICES = [200, 400, 600, 800, 1000] as const
+export const PRICES = [300, 400, 500] as const
 
 export interface ReviewCard {
   id: string
@@ -44,7 +44,7 @@ export function boardFromDoc(doc: ReviewDoc, id: string, title: string): Jeopard
     version: 1,
     title,
     baseValue: PRICES[0],
-    increment: PRICES[0],
+    increment: PRICES[1] - PRICES[0],
     categories: doc.people
       .filter((p) => !p.off)
       .map((p) => ({
