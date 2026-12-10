@@ -22,6 +22,8 @@ const has = (p: ReviewPerson, pr: number) => p.cards.some((c) => c.price == pr &
 const stable = (d: ReviewDoc) => JSON.stringify(d.people.map((p) => [p.name, !!p.off, p.cards.map((c) => [c.id, c.q, c.a, c.price, c.st])]))
 
 const btn = 'rounded-full border px-3 py-1 text-sm border-ink-border bg-ink-bg text-ink-text'
+const field =
+  'mt-0.5 block w-full rounded-lg border border-ink-border bg-white px-2 py-1.5 text-base text-ink-text outline-none focus:border-ink-accent'
 
 /**
  * Renders the review page and keeps the draft in sync with the server.
@@ -150,7 +152,7 @@ export default function JeopardyReviewPage() {
           </Link>
         </div>
         <p className="text-ink-muted mt-1 text-sm">
-          {total - left.length}/{total} approved. Unapproved prices play the first card not cut.
+          {total - left.length}/{total} approved. Tap any question or answer to edit it. Unapproved prices play the first card not cut.
           <label className="ml-3 whitespace-nowrap">
             <input type="checkbox" checked={showCuts} onChange={(e) => setShowCuts(e.target.checked)} /> Show cuts
           </label>
@@ -244,19 +246,25 @@ function Price(props: {
           key={c.id}
           className={`mt-2 rounded-xl border p-3 ${c.st == 'ok' ? 'border-ink-accent bg-ink-paper border-2' : 'border-ink-border'} ${c.st == 'cut' ? 'opacity-40' : ''}`}
         >
-          <textarea
-            className="w-full resize-none bg-transparent text-base outline-none"
-            rows={2}
-            value={c.q}
-            placeholder="Question"
-            onChange={(e) => set(c.id, { q: e.target.value })}
-          />
-          <input
-            className="border-ink-border w-full border-t bg-transparent pt-1 font-semibold outline-none"
-            value={c.a}
-            placeholder="Answer"
-            onChange={(e) => set(c.id, { a: e.target.value })}
-          />
+          <label className="text-ink-muted block text-xs">
+            Question
+            <textarea
+              className={`${field} field-sizing-content resize-none`}
+              rows={2}
+              value={c.q}
+              placeholder="Type the question"
+              onChange={(e) => set(c.id, { q: e.target.value })}
+            />
+          </label>
+          <label className="text-ink-muted mt-2 block text-xs">
+            Answer
+            <input
+              className={`${field} font-semibold`}
+              value={c.a}
+              placeholder="Type the answer"
+              onChange={(e) => set(c.id, { a: e.target.value })}
+            />
+          </label>
           {c.src && <p className="text-ink-muted mt-1 text-xs">{c.src}</p>}
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <button className={btn} onClick={() => set(c.id, { st: c.st == 'ok' ? '' : 'ok' })}>
