@@ -1,0 +1,1404 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 45,
+  "sourceDate": "2026-12-09",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Countries",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "What's a Mediterranean country?",
+        "accepted": [
+          "country:ITA",
+          "country:ESP",
+          "country:GRC",
+          "country:FRA",
+          "country:MCO",
+          "country:MLT",
+          "country:SVN",
+          "country:HRV",
+          "country:BIH",
+          "country:MNE",
+          "country:ALB",
+          "country:TUR",
+          "country:CYP",
+          "country:SYR",
+          "country:LBN",
+          "country:ISR",
+          "country:PSE",
+          "country:EGY",
+          "country:LBY",
+          "country:TUN",
+          "country:DZA",
+          "country:MAR",
+          "country:PRT"
+        ],
+        "publisherQuestion": {
+          "text": "What's a Mediterranean country?",
+          "short": "Mediterranean",
+          "seconds": 25,
+          "accept": [
+            "country:ITA",
+            "country:ESP",
+            "country:GRC",
+            "country:FRA",
+            "country:MCO",
+            "country:MLT",
+            "country:SVN",
+            "country:HRV",
+            "country:BIH",
+            "country:MNE",
+            "country:ALB",
+            "country:TUR",
+            "country:CYP",
+            "country:SYR",
+            "country:LBN",
+            "country:ISR",
+            "country:PSE",
+            "country:EGY",
+            "country:LBY",
+            "country:TUN",
+            "country:DZA",
+            "country:MAR",
+            "country:PRT"
+          ],
+          "obvious": [
+            "country:ITA"
+          ],
+          "top": [
+            "Italy",
+            "Spain",
+            "Greece",
+            "France",
+            "Monaco",
+            "Malta",
+            "Slovenia",
+            "Croatia"
+          ],
+          "obviousName": "Italy"
+        }
+      },
+      {
+        "prompt": "Whose flag has green, white and red stripes?",
+        "accepted": [
+          "country:ITA",
+          "country:MEX",
+          "country:HUN",
+          "country:BGR",
+          "country:IRN",
+          "country:TJK",
+          "country:MDG",
+          "country:OMN",
+          "country:KWT",
+          "country:ARE",
+          "country:GNQ",
+          "country:KEN",
+          "country:GMB",
+          "country:SSD",
+          "country:CAF",
+          "country:DZA",
+          "country:PSE",
+          "country:JOR",
+          "country:LBN",
+          "country:SDN",
+          "city:Q8810",
+          "country:ARG",
+          "country:BLR",
+          "country:HRV",
+          "country:SGP",
+          "country:SMR",
+          "country:SUR",
+          "country:SVK",
+          "country:SYC",
+          "country:UZB",
+          "nature:Q769680"
+        ],
+        "publisherQuestion": {
+          "text": "Whose flag has green, white and red stripes?",
+          "short": "Green, white, red",
+          "seconds": 25,
+          "accept": [
+            "country:ITA",
+            "country:MEX",
+            "country:HUN",
+            "country:BGR",
+            "country:IRN",
+            "country:TJK",
+            "country:MDG",
+            "country:OMN",
+            "country:KWT",
+            "country:ARE",
+            "country:GNQ",
+            "country:KEN",
+            "country:GMB",
+            "country:SSD",
+            "country:CAF",
+            "country:DZA",
+            "country:PSE",
+            "country:JOR",
+            "country:LBN",
+            "country:SDN"
+          ],
+          "obvious": [
+            "country:ITA"
+          ],
+          "top": [
+            "Italy",
+            "Mexico",
+            "Hungary",
+            "Bulgaria",
+            "Iran",
+            "Tajikistan",
+            "Madagascar",
+            "Oman"
+          ],
+          "obviousName": "Italy",
+          "says": {
+            "country:ZAF": "Six colors, not three stripes.",
+            "country:IRL": "Orange, not red.",
+            "country:CIV": "Orange, not red.",
+            "country:IND": "Saffron, not red.",
+            "country:NGA": "Green and white only."
+          }
+        }
+      },
+      {
+        "prompt": "Pick a country the Alps mountains run through.",
+        "accepted": [
+          "country:CHE",
+          "country:AUT",
+          "country:ITA",
+          "country:FRA",
+          "country:DEU",
+          "country:SVN",
+          "country:LIE",
+          "country:MCO"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a country the Alps mountains run through.",
+          "short": "Alps",
+          "seconds": 25,
+          "accept": [
+            "country:CHE",
+            "country:AUT",
+            "country:ITA",
+            "country:FRA",
+            "country:DEU",
+            "country:SVN",
+            "country:LIE",
+            "country:MCO"
+          ],
+          "obvious": [
+            "country:CHE"
+          ],
+          "top": [
+            "Switzerland",
+            "Austria",
+            "Italy",
+            "France",
+            "Germany",
+            "Slovenia",
+            "Liechtenstein",
+            "Monaco"
+          ],
+          "obviousName": "Switzerland"
+        }
+      },
+      {
+        "prompt": "Which country does the Amazon river flow through?",
+        "accepted": [
+          "country:BRA",
+          "country:PER",
+          "country:COL"
+        ],
+        "publisherQuestion": {
+          "text": "Which country does the Amazon river flow through?",
+          "short": "Amazon river",
+          "seconds": 25,
+          "accept": [
+            "country:BRA",
+            "country:PER",
+            "country:COL"
+          ],
+          "obvious": [
+            "country:BRA"
+          ],
+          "top": [
+            "Brazil",
+            "Peru",
+            "Colombia"
+          ],
+          "obviousName": "Brazil",
+          "says": {
+            "country:ECU": "Only rivers that feed the Amazon.",
+            "country:BOL": "Only rivers that feed the Amazon.",
+            "country:VEN": "Only rivers that feed the Amazon."
+          }
+        }
+      },
+      {
+        "prompt": "Pick a nation whose flag is a perfect square.",
+        "accepted": [
+          "country:CHE",
+          "country:VAT"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a nation whose flag is a perfect square.",
+          "short": "Square flag",
+          "seconds": 25,
+          "accept": [
+            "country:CHE",
+            "country:VAT"
+          ],
+          "obvious": [
+            "country:CHE"
+          ],
+          "top": [
+            "Switzerland",
+            "Vatican City"
+          ],
+          "obviousName": "Switzerland",
+          "says": {
+            "country:NPL": "Its flag isn't square: two triangles."
+          }
+        }
+      },
+      {
+        "prompt": "In which country is Italian an official language nationwide?",
+        "accepted": [
+          "country:ITA",
+          "country:CHE",
+          "country:SMR",
+          "country:VAT"
+        ],
+        "publisherQuestion": {
+          "text": "In which country is Italian an official language nationwide?",
+          "short": "Italian nationwide",
+          "seconds": 25,
+          "accept": [
+            "country:ITA",
+            "country:CHE",
+            "country:SMR",
+            "country:VAT"
+          ],
+          "obvious": [
+            "country:ITA"
+          ],
+          "top": [
+            "Italy",
+            "Switzerland",
+            "San Marino",
+            "Vatican City"
+          ],
+          "obviousName": "Italy",
+          "says": {
+            "country:SVN": "Only in a few towns there, not nationwide.",
+            "country:HRV": "Only in a few towns there, not nationwide.",
+            "country:BRA": "Only in a few towns there, not nationwide.",
+            "country:MLT": "Not since 1934. Maltese and English now.",
+            "country:ARG": "Many speak it, but it isn't official.",
+            "country:MCO": "French is its official language.",
+            "country:SOM": "Not any more.",
+            "country:LBY": "Not any more.",
+            "country:ERI": "Not any more."
+          }
+        }
+      },
+      {
+        "prompt": "Think of a country that has another country fully inside it.",
+        "accepted": [
+          "country:ITA",
+          "country:ZAF",
+          "country:GBR"
+        ],
+        "publisherQuestion": {
+          "text": "Think of a country that has another country fully inside it.",
+          "short": "A country inside",
+          "seconds": 25,
+          "accept": [
+            "country:ITA",
+            "country:ZAF"
+          ],
+          "obvious": [
+            "country:ITA"
+          ],
+          "top": [
+            "Italy",
+            "South Africa"
+          ],
+          "obviousName": "Italy",
+          "says": {
+            "country:FRA": "Monaco has its own coast, so it's not fully inside.",
+            "country:SMR": "It's the one inside, not the one around it.",
+            "country:VAT": "It's the one inside, not the one around it.",
+            "country:LSO": "It's the one inside, not the one around it.",
+            "country:SEN": "The Gambia almost, but it has its own coast.",
+            "country:SWZ": "It's the one inside, between two countries.",
+            "country:NLD": "Only bits of Belgium, not a whole country."
+          }
+        }
+      },
+      {
+        "prompt": "Which South American country doesn't speak Spanish?",
+        "accepted": [
+          "country:BRA",
+          "country:GUY",
+          "country:SUR"
+        ],
+        "publisherQuestion": {
+          "text": "Which South American country doesn't speak Spanish?",
+          "short": "Not Spanish",
+          "seconds": 25,
+          "accept": [
+            "country:BRA",
+            "country:GUY",
+            "country:SUR"
+          ],
+          "obvious": [
+            "country:BRA"
+          ],
+          "top": [
+            "Brazil",
+            "Guyana",
+            "Suriname"
+          ],
+          "obviousName": "Brazil"
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "country:ITA",
+        "label": "Italy",
+        "aliases": [
+          "italy",
+          "italian republic",
+          "repubblica italiana",
+          "italia",
+          "italien",
+          "l'italia"
+        ]
+      },
+      {
+        "id": "country:ESP",
+        "label": "Spain",
+        "aliases": [
+          "spain",
+          "kingdom of spain",
+          "reino de espana",
+          "espana",
+          "Espagne",
+          "spagna",
+          "spanien",
+          "spanje"
+        ]
+      },
+      {
+        "id": "country:GRC",
+        "label": "Greece",
+        "aliases": [
+          "greece",
+          "hellenic republic",
+          "ellada",
+          "Grèce",
+          "Grecia",
+          "Griechenland",
+          "griekenland",
+          "hellas",
+          "greec"
+        ]
+      },
+      {
+        "id": "country:FRA",
+        "label": "France",
+        "aliases": [
+          "france",
+          "french republic",
+          "republique francaise",
+          "Frankreich",
+          "Francia",
+          "França",
+          "frankrijk",
+          "la france",
+          "frace",
+          "frnace"
+        ]
+      },
+      {
+        "id": "country:MCO",
+        "label": "Monaco",
+        "aliases": [
+          "monaco",
+          "principality of monaco",
+          "principaute de monaco",
+          "principado de mónaco",
+          "monacco",
+          "monoco"
+        ]
+      },
+      {
+        "id": "country:MLT",
+        "label": "Malta",
+        "aliases": [
+          "malta",
+          "republic of malta",
+          "repubblika ta malta",
+          "malte"
+        ]
+      },
+      {
+        "id": "country:SVN",
+        "label": "Slovenia",
+        "aliases": [
+          "slovenia",
+          "republic of slovenia",
+          "republika slovenija",
+          "Slowenien"
+        ]
+      },
+      {
+        "id": "country:HRV",
+        "label": "Croatia",
+        "aliases": [
+          "croatia",
+          "republic of croatia",
+          "hrvatska",
+          "republika hrvatska",
+          "Kroatien"
+        ]
+      },
+      {
+        "id": "country:BIH",
+        "label": "Bosnia and Herzegovina",
+        "aliases": [
+          "bosnia and herzegovina",
+          "bosnia herzegovina",
+          "bosnia",
+          "Bosna i Hercegovina",
+          "Bosnien",
+          "BiH",
+          "bosnien und herzegowina"
+        ]
+      },
+      {
+        "id": "country:MNE",
+        "label": "Montenegro",
+        "aliases": [
+          "montenegro",
+          "crna gora"
+        ]
+      },
+      {
+        "id": "country:ALB",
+        "label": "Albania",
+        "aliases": [
+          "albania",
+          "republic of albania",
+          "shqiperi",
+          "shqiperia",
+          "shqipnia",
+          "Albanien",
+          "Albanie"
+        ]
+      },
+      {
+        "id": "country:TUR",
+        "label": "Turkey",
+        "aliases": [
+          "turkiye",
+          "turkey",
+          "republic of turkiye",
+          "republic of turkey",
+          "turkiye cumhuriyeti",
+          "Turquie",
+          "Turquía",
+          "República de Turquía",
+          "turchia",
+          "türkei",
+          "turky"
+        ]
+      },
+      {
+        "id": "country:CYP",
+        "label": "Cyprus",
+        "aliases": [
+          "cyprus",
+          "republic of cyprus",
+          "kypros",
+          "k br s",
+          "k br s cumhuriyeti",
+          "zypern",
+          "chipre",
+          "chypre",
+          "cipro"
+        ]
+      },
+      {
+        "id": "country:SYR",
+        "label": "Syria",
+        "aliases": [
+          "syria",
+          "syrian arab republic",
+          "al jumhuriyah al arabiyah as suriyah",
+          "Syrie",
+          "siria"
+        ]
+      },
+      {
+        "id": "country:LBN",
+        "label": "Lebanon",
+        "aliases": [
+          "lebanon",
+          "lebanese republic",
+          "al jumhuriyah al libnaniyah",
+          "Liban",
+          "libanon",
+          "lebnan",
+          "republic of lebanon",
+          "lebannon",
+          "lebenon"
+        ]
+      },
+      {
+        "id": "country:ISR",
+        "label": "Israel",
+        "aliases": [
+          "israel",
+          "state of israel",
+          "medinat yisra el",
+          "estado de israel",
+          "israil"
+        ]
+      },
+      {
+        "id": "country:PSE",
+        "label": "Palestine",
+        "aliases": [
+          "palestine",
+          "state of palestine",
+          "palestine state of",
+          "dawlat filastin",
+          "palestinian territories",
+          "falastin"
+        ]
+      },
+      {
+        "id": "country:EGY",
+        "label": "Egypt",
+        "aliases": [
+          "egypt",
+          "arab republic of egypt",
+          "egpt",
+          "Egipto",
+          "Misr",
+          "ägypten",
+          "aegypten"
+        ]
+      },
+      {
+        "id": "country:LBY",
+        "label": "Libya",
+        "aliases": [
+          "libya",
+          "state of libya",
+          "dawlat libya",
+          "lybia",
+          "Libia",
+          "libyen"
+        ]
+      },
+      {
+        "id": "country:TUN",
+        "label": "Tunisia",
+        "aliases": [
+          "tunisia",
+          "tunisian republic",
+          "republic of tunisia",
+          "al jumhuriyyah at tunisiyyah",
+          "túnez",
+          "tunesien",
+          "tunisa"
+        ]
+      },
+      {
+        "id": "country:DZA",
+        "label": "Algeria",
+        "aliases": [
+          "algeria",
+          "people s democratic republic of algeria",
+          "dzayer",
+          "algerie",
+          "argelia"
+        ]
+      },
+      {
+        "id": "country:MAR",
+        "label": "Morocco",
+        "aliases": [
+          "morocco",
+          "kingdom of morocco",
+          "al mamlakah al magribiyah",
+          "morroco",
+          "maroco",
+          "marokko",
+          "marrocos",
+          "Maroc",
+          "Al Maghrib"
+        ]
+      },
+      {
+        "id": "country:PRT",
+        "label": "Portugal",
+        "aliases": [
+          "portugal",
+          "portuguese republic",
+          "portuguesa",
+          "republica portuguesa"
+        ]
+      },
+      {
+        "id": "country:MEX",
+        "label": "Mexico",
+        "aliases": [
+          "mexico",
+          "united mexican states",
+          "mexicanos",
+          "Mexique",
+          "méjico",
+          "messico",
+          "mexcio"
+        ]
+      },
+      {
+        "id": "country:HUN",
+        "label": "Hungary",
+        "aliases": [
+          "hungary",
+          "Magyarország",
+          "Hongrie",
+          "Ungarn",
+          "Hungría",
+          "ungheria"
+        ]
+      },
+      {
+        "id": "country:BGR",
+        "label": "Bulgaria",
+        "aliases": [
+          "bulgaria",
+          "republic of bulgaria",
+          "Bulgarie",
+          "Bulgarien",
+          "Bulgaria on the Black Sea"
+        ]
+      },
+      {
+        "id": "country:IRN",
+        "label": "Iran",
+        "aliases": [
+          "iran",
+          "islamic republic of iran",
+          "iran islamic republic of",
+          "jomhuri ye eslami ye iran",
+          "Persia",
+          "Iranian Republic",
+          "irão",
+          "perse",
+          "persien"
+        ]
+      },
+      {
+        "id": "country:TJK",
+        "label": "Tajikistan",
+        "aliases": [
+          "tajikistan",
+          "republic of tajikistan",
+          "tocikiston",
+          "cumhuriyi tocikiston",
+          "Tadzhikistan",
+          "tadjiquistão"
+        ]
+      },
+      {
+        "id": "country:MDG",
+        "label": "Madagascar",
+        "aliases": [
+          "madagascar",
+          "republic of madagascar",
+          "repoblikan i madagasikara",
+          "republique de madagascar",
+          "madagaskar"
+        ]
+      },
+      {
+        "id": "country:OMN",
+        "label": "Oman",
+        "aliases": [
+          "oman",
+          "sultanate of oman",
+          "saltanat uman",
+          "sultanato de omán"
+        ]
+      },
+      {
+        "id": "country:KWT",
+        "label": "Kuwait",
+        "aliases": [
+          "kuwait",
+          "state of kuwait",
+          "dawlat al kuwait",
+          "Koweït",
+          "Etat du Koweït",
+          "kwait"
+        ]
+      },
+      {
+        "id": "country:ARE",
+        "label": "United Arab Emirates",
+        "aliases": [
+          "united arab emirates",
+          "emirates",
+          "uae",
+          "Emiratos Árabes Unidos",
+          "Émirats arabes unis",
+          "u a e",
+          "emirati arabi uniti",
+          "vereinigte arabische emirate",
+          "verenigde arabische emiraten"
+        ]
+      },
+      {
+        "id": "country:GNQ",
+        "label": "Equatorial Guinea",
+        "aliases": [
+          "equatorial guinea",
+          "republic of equatorial guinea",
+          "republica de guinea ecuatorial",
+          "republique de guinee equatoriale",
+          "republica da guine equatorial",
+          "guinea equitorial",
+          "eq guinea"
+        ]
+      },
+      {
+        "id": "country:KEN",
+        "label": "Kenya",
+        "aliases": [
+          "kenya",
+          "republic of kenya",
+          "jamhuri ya kenya",
+          "quênia"
+        ]
+      },
+      {
+        "id": "country:GMB",
+        "label": "Gambia",
+        "aliases": [
+          "gambia",
+          "republic of the gambia",
+          "gambie",
+          "república de gambia"
+        ]
+      },
+      {
+        "id": "country:SSD",
+        "label": "South Sudan",
+        "aliases": [
+          "south sudan",
+          "republic of south sudan",
+          "s sudan",
+          "sudán del sur",
+          "sudão do sul",
+          "soudan du sud",
+          "südsudan",
+          "zuid-soedan"
+        ]
+      },
+      {
+        "id": "country:CAF",
+        "label": "Central African Republic",
+        "aliases": [
+          "central african republic",
+          "republique centrafricaine",
+          "Centrafrique",
+          "república centroafricana",
+          "zentralafrikanische republik",
+          "centraal-afrikaanse republiek",
+          "central african rep",
+          "car",
+          "c.a.r.",
+          "c.a.r"
+        ]
+      },
+      {
+        "id": "country:JOR",
+        "label": "Jordan",
+        "aliases": [
+          "jordan",
+          "hashemite kingdom of jordan",
+          "al mamlakah al urduniyah al hashimiyah",
+          "Jordanie",
+          "Transjordan",
+          "Jordania",
+          "al urdun",
+          "jordon"
+        ]
+      },
+      {
+        "id": "country:SDN",
+        "label": "Sudan",
+        "aliases": [
+          "sudan",
+          "republic of the sudan",
+          "jumhuriyat as sudan",
+          "Soudan",
+          "Anglo-Egyptian Sudan",
+          "sudão"
+        ]
+      },
+      {
+        "id": "city:Q8810",
+        "label": "Granada",
+        "aliases": []
+      },
+      {
+        "id": "country:ARG",
+        "label": "Argentina",
+        "aliases": [
+          "argentina",
+          "argentine republic",
+          "republica argentina",
+          "argentinien",
+          "la argentina"
+        ]
+      },
+      {
+        "id": "country:BLR",
+        "label": "Belarus",
+        "aliases": [
+          "belarus",
+          "republic of belarus",
+          "bielarus",
+          "Białoruś",
+          "Biélorussie",
+          "Weissrussland",
+          "Bielorrusia",
+          "Belorussia",
+          "Bielorussia",
+          "Byelorussian SSR",
+          "Byelorussia",
+          "wit-rusland",
+          "white russia",
+          "bielorrusia",
+          "bielorussia",
+          "weißrussland"
+        ]
+      },
+      {
+        "id": "country:SGP",
+        "label": "Singapore",
+        "aliases": [
+          "singapore",
+          "republic of singapore",
+          "singapura",
+          "republik singapura",
+          "singapor"
+        ]
+      },
+      {
+        "id": "country:SMR",
+        "label": "San Marino",
+        "aliases": [
+          "san marino",
+          "most serene republic of san marino",
+          "republic of san marino",
+          "repubblica di san marino",
+          "saint-marin"
+        ]
+      },
+      {
+        "id": "country:SUR",
+        "label": "Suriname",
+        "aliases": [
+          "suriname",
+          "republic of suriname",
+          "sarnam",
+          "sranangron",
+          "republiek suriname",
+          "Dutch Guiana",
+          "Surinam"
+        ]
+      },
+      {
+        "id": "country:SVK",
+        "label": "Slovakia",
+        "aliases": [
+          "slovakia",
+          "slovak republic",
+          "slovenska republika",
+          "Slovensko",
+          "Slowakei",
+          "Slovaquie",
+          "slovacchia",
+          "slowakije"
+        ]
+      },
+      {
+        "id": "country:SYC",
+        "label": "Seychelles",
+        "aliases": [
+          "seychelles",
+          "republic of seychelles",
+          "repiblik sesel",
+          "republique des seychelles",
+          "seszele",
+          "seychels",
+          "islas seychelles",
+          "ilhas seicheles"
+        ]
+      },
+      {
+        "id": "country:UZB",
+        "label": "Uzbekistan",
+        "aliases": [
+          "uzbekistan",
+          "republic of uzbekistan",
+          "o zbekiston respublikasi",
+          "uzbequistão"
+        ]
+      },
+      {
+        "id": "nature:Q769680",
+        "label": "Bornholm",
+        "aliases": []
+      },
+      {
+        "id": "country:CHE",
+        "label": "Switzerland",
+        "aliases": [
+          "switzerland",
+          "swiss confederation",
+          "schweiz",
+          "suisse",
+          "svizzera",
+          "svizra",
+          "Suiza",
+          "suíça",
+          "helvetia",
+          "Swiss",
+          "switz"
+        ]
+      },
+      {
+        "id": "country:AUT",
+        "label": "Austria",
+        "aliases": [
+          "austria",
+          "republic of austria",
+          "osterreich",
+          "oesterreich",
+          "Autriche",
+          "oostenrijk"
+        ]
+      },
+      {
+        "id": "country:DEU",
+        "label": "Germany",
+        "aliases": [
+          "germany",
+          "federal republic of germany",
+          "bundesrepublik deutschland",
+          "Allemagne",
+          "Niemcy",
+          "Federated Germany",
+          "West Germany",
+          "alemanha",
+          "duitsland",
+          "alemania",
+          "germania",
+          "allemagne"
+        ]
+      },
+      {
+        "id": "country:LIE",
+        "label": "Liechtenstein",
+        "aliases": [
+          "liechtenstein",
+          "principality of liechtenstein",
+          "furstentum liechtenstein",
+          "principado de liechtenstein"
+        ]
+      },
+      {
+        "id": "country:BRA",
+        "label": "Brazil",
+        "aliases": [
+          "brazil",
+          "federative republic of brazil",
+          "brasil",
+          "republica federativa do brasil",
+          "brasilien",
+          "brazilië",
+          "brazi"
+        ]
+      },
+      {
+        "id": "country:PER",
+        "label": "Peru",
+        "aliases": [
+          "peru",
+          "republic of peru",
+          "republica del peru",
+          "Pérou",
+          "peu"
+        ]
+      },
+      {
+        "id": "country:COL",
+        "label": "Colombia",
+        "aliases": [
+          "colombia",
+          "republic of colombia",
+          "republica de colombia",
+          "Columbia",
+          "kolumbien"
+        ]
+      },
+      {
+        "id": "country:VAT",
+        "label": "Vatican City",
+        "aliases": [
+          "vatican city",
+          "vatican city state",
+          "holy see vatican city state",
+          "vatican",
+          "stato della citta del vaticano",
+          "holy see",
+          "ciudad del vaticano",
+          "el vaticano",
+          "vaticanstad",
+          "vatikanstadt"
+        ]
+      },
+      {
+        "id": "country:ZAF",
+        "label": "South Africa",
+        "aliases": [
+          "south africa",
+          "republic of south africa",
+          "suid afrika",
+          "sudafrica",
+          "Afrique du Sud",
+          "RSA",
+          "s africa",
+          "africa do sul"
+        ]
+      },
+      {
+        "id": "country:GBR",
+        "label": "United Kingdom",
+        "aliases": [
+          "united kingdom",
+          "united kingdom of great britain and northern ireland",
+          "great britain",
+          "uk",
+          "britain",
+          "reino unido",
+          "royaume uni",
+          "Großbritannien",
+          "vereinigtes königreich",
+          "verenigd koninkrijk",
+          "gb",
+          "england",
+          "inglend"
+        ]
+      },
+      {
+        "id": "country:GUY",
+        "label": "Guyana",
+        "aliases": [
+          "guyana",
+          "co operative republic of guyana",
+          "British Guiana",
+          "Guayana"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 45,
+      "v": 2,
+      "start": "t_country",
+      "test": {
+        "start": "You said yesterday was too easy. Today: one theme, and every question builds on the last.",
+        "ask": "One theme today, mixed topics yesterday: which did you like more? (optional)"
+      },
+      "questions": [
+        {
+          "text": "What's a Mediterranean country?",
+          "short": "Mediterranean",
+          "seconds": 25,
+          "accept": [
+            "country:ITA",
+            "country:ESP",
+            "country:GRC",
+            "country:FRA",
+            "country:MCO",
+            "country:MLT",
+            "country:SVN",
+            "country:HRV",
+            "country:BIH",
+            "country:MNE",
+            "country:ALB",
+            "country:TUR",
+            "country:CYP",
+            "country:SYR",
+            "country:LBN",
+            "country:ISR",
+            "country:PSE",
+            "country:EGY",
+            "country:LBY",
+            "country:TUN",
+            "country:DZA",
+            "country:MAR",
+            "country:PRT"
+          ],
+          "obvious": [
+            "country:ITA"
+          ],
+          "top": [
+            "Italy",
+            "Spain",
+            "Greece",
+            "France",
+            "Monaco",
+            "Malta",
+            "Slovenia",
+            "Croatia"
+          ],
+          "obviousName": "Italy"
+        },
+        {
+          "text": "Whose flag has green, white and red stripes?",
+          "short": "Green, white, red",
+          "seconds": 25,
+          "accept": [
+            "country:ITA",
+            "country:MEX",
+            "country:HUN",
+            "country:BGR",
+            "country:IRN",
+            "country:TJK",
+            "country:MDG",
+            "country:OMN",
+            "country:KWT",
+            "country:ARE",
+            "country:GNQ",
+            "country:KEN",
+            "country:GMB",
+            "country:SSD",
+            "country:CAF",
+            "country:DZA",
+            "country:PSE",
+            "country:JOR",
+            "country:LBN",
+            "country:SDN"
+          ],
+          "obvious": [
+            "country:ITA"
+          ],
+          "top": [
+            "Italy",
+            "Mexico",
+            "Hungary",
+            "Bulgaria",
+            "Iran",
+            "Tajikistan",
+            "Madagascar",
+            "Oman"
+          ],
+          "obviousName": "Italy",
+          "says": {
+            "country:ZAF": "Six colors, not three stripes.",
+            "country:IRL": "Orange, not red.",
+            "country:CIV": "Orange, not red.",
+            "country:IND": "Saffron, not red.",
+            "country:NGA": "Green and white only."
+          }
+        },
+        {
+          "text": "Pick a country the Alps mountains run through.",
+          "short": "Alps",
+          "seconds": 25,
+          "accept": [
+            "country:CHE",
+            "country:AUT",
+            "country:ITA",
+            "country:FRA",
+            "country:DEU",
+            "country:SVN",
+            "country:LIE",
+            "country:MCO"
+          ],
+          "obvious": [
+            "country:CHE"
+          ],
+          "top": [
+            "Switzerland",
+            "Austria",
+            "Italy",
+            "France",
+            "Germany",
+            "Slovenia",
+            "Liechtenstein",
+            "Monaco"
+          ],
+          "obviousName": "Switzerland"
+        },
+        {
+          "text": "Which country does the Amazon river flow through?",
+          "short": "Amazon river",
+          "seconds": 25,
+          "accept": [
+            "country:BRA",
+            "country:PER",
+            "country:COL"
+          ],
+          "obvious": [
+            "country:BRA"
+          ],
+          "top": [
+            "Brazil",
+            "Peru",
+            "Colombia"
+          ],
+          "obviousName": "Brazil",
+          "says": {
+            "country:ECU": "Only rivers that feed the Amazon.",
+            "country:BOL": "Only rivers that feed the Amazon.",
+            "country:VEN": "Only rivers that feed the Amazon."
+          }
+        },
+        {
+          "text": "Pick a nation whose flag is a perfect square.",
+          "short": "Square flag",
+          "seconds": 25,
+          "accept": [
+            "country:CHE",
+            "country:VAT"
+          ],
+          "obvious": [
+            "country:CHE"
+          ],
+          "top": [
+            "Switzerland",
+            "Vatican City"
+          ],
+          "obviousName": "Switzerland",
+          "says": {
+            "country:NPL": "Its flag isn't square: two triangles."
+          }
+        },
+        {
+          "text": "In which country is Italian an official language nationwide?",
+          "short": "Italian nationwide",
+          "seconds": 25,
+          "accept": [
+            "country:ITA",
+            "country:CHE",
+            "country:SMR",
+            "country:VAT"
+          ],
+          "obvious": [
+            "country:ITA"
+          ],
+          "top": [
+            "Italy",
+            "Switzerland",
+            "San Marino",
+            "Vatican City"
+          ],
+          "obviousName": "Italy",
+          "says": {
+            "country:SVN": "Only in a few towns there, not nationwide.",
+            "country:HRV": "Only in a few towns there, not nationwide.",
+            "country:BRA": "Only in a few towns there, not nationwide.",
+            "country:MLT": "Not since 1934. Maltese and English now.",
+            "country:ARG": "Many speak it, but it isn't official.",
+            "country:MCO": "French is its official language.",
+            "country:SOM": "Not any more.",
+            "country:LBY": "Not any more.",
+            "country:ERI": "Not any more."
+          }
+        },
+        {
+          "text": "Think of a country that has another country fully inside it.",
+          "short": "A country inside",
+          "seconds": 25,
+          "accept": [
+            "country:ITA",
+            "country:ZAF"
+          ],
+          "obvious": [
+            "country:ITA"
+          ],
+          "top": [
+            "Italy",
+            "South Africa"
+          ],
+          "obviousName": "Italy",
+          "says": {
+            "country:FRA": "Monaco has its own coast, so it's not fully inside.",
+            "country:SMR": "It's the one inside, not the one around it.",
+            "country:VAT": "It's the one inside, not the one around it.",
+            "country:LSO": "It's the one inside, not the one around it.",
+            "country:SEN": "The Gambia almost, but it has its own coast.",
+            "country:SWZ": "It's the one inside, between two countries.",
+            "country:NLD": "Only bits of Belgium, not a whole country."
+          }
+        },
+        {
+          "text": "Which South American country doesn't speak Spanish?",
+          "short": "Not Spanish",
+          "seconds": 25,
+          "accept": [
+            "country:BRA",
+            "country:GUY",
+            "country:SUR"
+          ],
+          "obvious": [
+            "country:BRA"
+          ],
+          "top": [
+            "Brazil",
+            "Guyana",
+            "Suriname"
+          ],
+          "obviousName": "Brazil"
+        }
+      ],
+      "route": [
+        "country:ESP",
+        "country:MEX",
+        "country:AUT",
+        "country:PER",
+        "country:VAT",
+        "country:CHE",
+        "country:ITA",
+        "country:BRA"
+      ],
+      "routeNames": [
+        "Spain",
+        "Mexico",
+        "Austria",
+        "Peru",
+        "Vatican City",
+        "Switzerland",
+        "Italy",
+        "Brazil"
+      ]
+    }
+  }
+}
