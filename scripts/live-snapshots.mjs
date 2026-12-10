@@ -55,16 +55,20 @@ function endOfDay(day) {
 }
 
 /**
- * Finds the newest main commit at or before `until` whose Vercel deploy succeeded, checking up to 30 commits back.
- * Commits from before GitHub kept Vercel's statuses have none, so there the newest commit counts as deployed.
+ * Finds the newest main commit whose Vercel deploy succeeded by `until`, checking up to 30 commits back. A commit with
+ * no status was never deployed, unless none of the 30 has one: those are from before GitHub kept Vercel's statuses, and
+ * there the newest commit counts as deployed.
  */
 async function liveCommit(until) {
   const commits = (await gh(`/commits?sha=main&per_page=30&until=${until}`)) || []
+  let tracked = false
   for (const c of commits) {
-    const vercel = (await gh(`/commits/${c.sha}/status`))?.statuses.filter((s) => s.context === 'Vercel') ?? []
-    if (!vercel.length || vercel.some((s) => s.state === 'success')) return c.sha
+    const all = (await gh(`/commits/${c.sha}/statuses?per_page=100`)) || []
+    const vercel = all.filter((s) => s.context === 'Vercel')
+    tracked ||= vercel.length > 0
+    if (vercel.some((s) => s.state === 'success' && Date.parse(s.created_at) <= Date.parse(until))) return c.sha
   }
-  return null
+  return tracked ? null : (commits[0]?.sha ?? null)
 }
 
 /**

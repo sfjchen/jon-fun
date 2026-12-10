@@ -344,10 +344,13 @@ export type ResultConflict = { score: number; stats: Stats; device: DeviceKind |
 export type BoardRow = Result & { name: string; device?: DeviceKind; conflict?: ResultConflict }
 /** The version of the scoring rules that current results use. Rows stored under an older one stay off the boards. */
 export const SCORING_VERSION = 2
+/**
+ * Formats a score, average or best in the game's unit. Kabloom and Who's More Famous get the plain number, since their
+ * days differ in length and only a single result (resultLabel) knows what it is out of.
+ */
 export function formatGameScore(game: GameId, score: number): string {
   if (game === 'orbs') return `${Number.isInteger(score) ? score : score.toFixed(1)}/${GAMES.orbs.max}`
   if (game === 'crossword') return score > 0 ? 'Solved' : '–'
-  if (game === 'kabloom' || game === 'famous') return `${score}/${GAMES[game].max}`
   if (game === 'fermi') return formatFactor(score / 100)
   // Shows the publisher's Worldle guess count or Travle extra-guess count.
   if (game === 'worldle') return `${score > 0 ? 7 - score : 'X'}/6`

@@ -11,7 +11,7 @@ import { kabloomForDay } from '../src/lib/daily/kabloom'
 import { judgeKabloom, kabloomClock, replayKabloom, type KabloomPuzzle } from '../src/lib/kabloom'
 import { validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import { savePublisherEdition } from '../src/lib/publisher-editions/local'
-import { resultLabel } from '../src/lib/results'
+import { formatGameScore, resultLabel } from '../src/lib/results'
 
 const puzzle = { date: synthetic.sourceDate, editionId: synthetic.editionId, ...synthetic.payload } as KabloomPuzzle
 const { complete, spentAnswer } = synthetic.payload.referenceRuns
@@ -120,6 +120,8 @@ test('Kabloom takes 7 or 8 rounds, scores a day out of its own count and refuses
   for (const n of [6, 9]) assert.throws(() => validatePublisherEdition('kabloom', day, withRounds(n)))
   assert.equal(resultLabel({ game: 'kabloom', day, score: 7, stats: {} }), '7/7')
   assert.equal(resultLabel({ game: 'kabloom', day, score: 7, stats: { max: 8 } }), '7/8')
+  // A best or average spans days of both lengths, so it has no "out of".
+  assert.equal(formatGameScore('kabloom', 7), '7')
   const cwd = process.cwd()
   const dir = await mkdtemp(path.join(tmpdir(), 'kabloom-'))
   try {

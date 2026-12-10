@@ -37,7 +37,7 @@ if (dictMatches.length !== 1 || dailyMatches.length !== 1) throw new Error('Miss
 
 const rows = (table) =>
   table
-    .split(/\\r?\\n|\r?\n/)
+    .split(/(?:\\r)?\\n|\r?\n/)
     .map((line) => line.replace(/\\r|\r/g, '').split(','))
     .filter(([w]) => w?.trim())
 const dist = new Map(rows(dictMatches[0][2]).map(([w, d]) => [w.trim().toLowerCase(), Number(d)]))
