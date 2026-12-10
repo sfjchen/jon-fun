@@ -3,7 +3,8 @@
 /**
  * Review page for a Jeopardy board's draft: every person's candidate questions by price, with approve, cut, move
  * to another price, inline edits and added questions. Edits save by themselves and rewrite the board's clues, so
- * the board always plays the approved card per price (else the first one not cut).
+ * the board always plays the approved card per price (else the first one not cut). "Next to pick" jumps to the first
+ * price with nothing approved, and "Approve the rest" takes a person's current cards for every price still open.
  */
 
 import Link from 'next/link'
@@ -13,6 +14,9 @@ import { ensureSyncIdentity, getEffectiveUserId } from '@/lib/syncIdentity'
 import { PRICES, pickFor, type ReviewCard, type ReviewDoc, type ReviewPerson } from '@/lib/jeopardy-review'
 
 type Status = 'loading' | 'locked' | 'missing' | 'ready'
+
+/** Reports whether a person has an approved card at a price. */
+const has = (p: ReviewPerson, pr: number) => p.cards.some((c) => c.price == pr && c.st == 'ok')
 
 const btn = 'rounded-full border px-3 py-1 text-sm border-ink-border bg-ink-bg text-ink-text'
 
@@ -30,6 +34,7 @@ export default function JeopardyReviewPage() {
   const uid = useRef('')
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const docRef = useRef<ReviewDoc | null>(null)
+  const busy = useRef(false)
 
   useEffect(() => {
     let dead = false
@@ -52,28 +57,35 @@ export default function JeopardyReviewPage() {
     }
   }, [slug])
 
-  // Posts the draft, and on a version clash takes the server's copy.
-  const push = useCallback(
-    async (d: ReviewDoc) => {
+  // Posts the draft 1 save at a time, again if it changed meanwhile, and on a version clash takes the server's copy.
+  const push = useCallback(async () => {
+    if (busy.current) return
+    busy.current = true
+    let sent: ReviewDoc | null = null
+    while (sent != docRef.current) {
+      sent = docRef.current
       setSaving('Saving…')
-      const r = await fetch('/api/goonies/jeopardy', {
+      const r: Response | null = await fetch('/api/goonies/jeopardy', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ slug, userId: uid.current, version: ver.current, doc: d }),
+        body: JSON.stringify({ slug, userId: uid.current, version: ver.current, doc: sent }),
       }).catch(() => null)
-      if (r?.status == 409) {
-        const cur = await r.json()
-        ver.current = cur.version
-        docRef.current = cur.doc
-        setDoc(cur.doc)
-        return setSaving('Changed on another device, reloaded')
+      const j: { version: number; doc?: ReviewDoc } | null = r?.ok || r?.status == 409 ? await r.json().catch(() => null) : null
+      if (r?.status == 409 && j?.doc) {
+        ver.current = j.version
+        docRef.current = sent = j.doc
+        setDoc(j.doc)
+        setSaving('Changed on another device, reloaded')
+      } else if (!j || !r?.ok) {
+        setSaving('Not saved, retrying on next edit')
+        break
+      } else {
+        ver.current = j.version
+        setSaving('Saved')
       }
-      if (!r?.ok) return setSaving('Not saved, retrying on next edit')
-      ver.current = (await r.json()).version
-      setSaving('Saved')
-    },
-    [slug],
-  )
+    }
+    busy.current = false
+  }, [slug])
 
   // Applies a change to 1 person and saves shortly after the last edit.
   const edit = useCallback(
@@ -85,7 +97,7 @@ export default function JeopardyReviewPage() {
       setDoc(next)
       setSaving('Editing…')
       if (timer.current) clearTimeout(timer.current)
-      timer.current = setTimeout(() => push(next), 700)
+      timer.current = setTimeout(push, 700)
     },
     [push],
   )
@@ -104,10 +116,9 @@ export default function JeopardyReviewPage() {
   if (status == 'missing' || !doc)
     return <p className="text-ink-text p-8 text-center">This draft isn&apos;t on this device&apos;s sync account.</p>
 
-  const total = doc.people.filter((p) => !p.off).length * PRICES.length
-  const done = doc.people
-    .filter((p) => !p.off)
-    .reduce((n, p) => n + PRICES.filter((pr) => p.cards.some((c) => c.price == pr && c.st == 'ok')).length, 0)
+  const on = doc.people.filter((p) => !p.off)
+  const total = on.length * PRICES.length
+  const left = on.flatMap((p) => PRICES.filter((pr) => !has(p, pr)).map((pr) => `p-${p.name}-${pr}`))
 
   return (
     <div className="bg-ink-bg text-ink-text mx-auto max-w-3xl px-3 pb-24">
@@ -115,19 +126,27 @@ export default function JeopardyReviewPage() {
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="mr-auto text-xl font-bold">Review: {title}</h1>
           <span className="text-ink-muted text-sm">{saving}</span>
-          <Link className={btn} href={`/games/jeopardy/play/${slug}`}>
+          {left[0] && (
+            <button
+              className={`${btn} border-ink-accent font-semibold`}
+              onClick={() => document.getElementById(left[0]!)?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Next to pick
+            </button>
+          )}
+          <Link className={btn} href={`/games/jeopardy/play/${slug}`} prefetch={false}>
             Play board
           </Link>
         </div>
         <p className="text-ink-muted mt-1 text-sm">
-          {done}/{total} approved. Unapproved prices play the first card not cut.
+          {total - left.length}/{total} approved. Unapproved prices play the first card not cut.
           <label className="ml-3 whitespace-nowrap">
             <input type="checkbox" checked={showCuts} onChange={(e) => setShowCuts(e.target.checked)} /> Show cuts
           </label>
         </p>
         <nav className="mt-2 flex gap-1 overflow-x-auto pb-1">
           {doc.people.map((p) => {
-            const n = PRICES.filter((pr) => p.cards.some((c) => c.price == pr && c.st == 'ok')).length
+            const n = PRICES.filter((pr) => has(p, pr)).length
             return (
               <a
                 key={p.name}
@@ -148,6 +167,19 @@ export default function JeopardyReviewPage() {
               <input type="checkbox" checked={!p.off} onChange={() => edit(pi, (x) => ({ ...x, off: !x.off }))} /> On
               the board
             </label>
+            {!p.off && PRICES.some((pr) => !has(p, pr)) && (
+              <button
+                className={`${btn} ml-auto`}
+                onClick={() =>
+                  edit(pi, (x) => {
+                    const ids = PRICES.filter((pr) => !has(x, pr)).map((pr) => pickFor(x, pr)?.id)
+                    return { ...x, cards: x.cards.map((c) => (ids.includes(c.id) && c.q && c.a ? { ...c, st: 'ok' as const } : c)) }
+                  })
+                }
+              >
+                Approve the rest
+              </button>
+            )}
           </div>
           {PRICES.map((pr) => (
             <Price key={pr} p={p} pr={pr} showCuts={showCuts} edit={(fn) => edit(pi, fn)} />
@@ -180,7 +212,7 @@ function Price(props: {
       return { ...x, cards: x.cards.map((c) => (c.id == id ? me : clash(c) ? { ...c, st: '' as const } : c)) }
     })
   return (
-    <div className="mt-4">
+    <div id={`p-${p.name}-${pr}`} className="scroll-mt-40 pt-4">
       <div className="flex items-baseline gap-2">
         <h3 className="text-ink-accent text-lg font-bold">${pr}</h3>
         {!showCuts && cuts > 0 && <span className="text-ink-muted text-xs">{cuts} cut</span>}
