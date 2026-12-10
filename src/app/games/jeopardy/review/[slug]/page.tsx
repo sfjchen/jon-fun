@@ -18,6 +18,9 @@ type Status = 'loading' | 'locked' | 'missing' | 'ready'
 /** Reports whether a person has an approved card at a price. */
 const has = (p: ReviewPerson, pr: number) => p.cards.some((c) => c.price == pr && c.st == 'ok')
 
+/** Returns a draft as text that stays the same when the database reorders its keys. */
+const stable = (d: ReviewDoc) => JSON.stringify(d.people.map((p) => [p.name, !!p.off, p.cards.map((c) => [c.id, c.q, c.a, c.price, c.st])]))
+
 const btn = 'rounded-full border px-3 py-1 text-sm border-ink-border bg-ink-bg text-ink-text'
 
 /**
@@ -35,6 +38,7 @@ export default function JeopardyReviewPage() {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const docRef = useRef<ReviewDoc | null>(null)
   const busy = useRef(false)
+  const lost = useRef<string[]>([])
 
   useEffect(() => {
     let dead = false
@@ -73,14 +77,21 @@ export default function JeopardyReviewPage() {
       const j: { version: number; doc?: ReviewDoc } | null = r?.ok || r?.status == 409 ? await r.json().catch(() => null) : null
       if (r?.status == 409 && j?.doc) {
         ver.current = j.version
+        // an earlier save that landed without its answer arriving is still mine, so the newer edits go on top of it
+        if (lost.current.includes(stable(j.doc))) {
+          sent = null
+          continue
+        }
         docRef.current = sent = j.doc
         setDoc(j.doc)
         setSaving('Changed on another device, reloaded')
       } else if (!j || !r?.ok) {
+        if (sent) lost.current.push(stable(sent))
         setSaving('Not saved, retrying on next edit')
         break
       } else {
         ver.current = j.version
+        lost.current = []
         setSaving('Saved')
       }
     }

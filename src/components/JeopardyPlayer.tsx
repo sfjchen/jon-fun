@@ -191,7 +191,7 @@ export default function JeopardyPlayer({
               {board.categories.map((cat, colIndex) => (
                 <div
                   key={colIndex}
-                  className="rounded-t-lg border px-1 py-2 text-center text-[10px] font-semibold tracking-wide wrap-anywhere uppercase select-none sm:px-2 sm:text-sm md:text-lg"
+                  className={`rounded-t-lg border py-2 text-center text-[10px] font-semibold wrap-anywhere uppercase select-none ${board.categories.length > 10 ? 'px-0.5 sm:text-xs lg:text-sm' : 'px-1 tracking-wide sm:px-2 sm:text-sm md:text-lg'}`}
                   style={{
                     borderColor: 'var(--ink-border)',
                     backgroundColor: 'var(--ink-paper)',
