@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 50,
+  "sourceDate": "2026-12-09",
+  "sourceUrl": "https://headcountgame.com/archive/50",
+  "payload": {
+    "date": "2026-12-09",
+    "party": {
+      "date": "2026-12-09",
+      "number": 50,
+      "questions": [
+        {
+          "type": "split",
+          "text": "In the shower, do you actually wash your feet, or let the soap run down to them?",
+          "options": [
+            "Wash them",
+            "Let the soap do it"
+          ],
+          "crowd": [
+            54,
+            46
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which would you rather win?",
+          "options": [
+            "A year of rent",
+            "A trip",
+            "A car",
+            "A shopping spree"
+          ],
+          "crowd": [
+            38,
+            24,
+            22,
+            16
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many cans or bottles of soda (fizzy drink) do you drink in a week?",
+          "unit": "drinks",
+          "median": 3
+        },
+        {
+          "type": "underdog",
+          "text": "Real reason you cancel plans?",
+          "options": [
+            "Tired",
+            "No reason at all",
+            "Money",
+            "Weather"
+          ],
+          "crowd": [
+            69,
+            16,
+            12,
+            3
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Your desk right now is...",
+          "options": [
+            "Organized chaos",
+            "Clean",
+            "A disaster",
+            "No desk"
+          ],
+          "crowd": [
+            54,
+            21,
+            18,
+            7
+          ]
+        }
+      ]
+    }
+  }
+}

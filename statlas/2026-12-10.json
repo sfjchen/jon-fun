@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 13,
+  "sourceDate": "2026-12-10",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "all-oilseeds",
+          "name": "Oil crop fields",
+          "definition": "Share of the land harvested for oil crops: soybeans, groundnuts, rapeseed, sunflowers, oil palm, olives, coconuts, sesame and others, 2020 (a field harvested twice counts twice).",
+          "legend": [
+            "0% of the land",
+            "38% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "pea",
+            "name": "Pea fields",
+            "definition": "Share of the land harvested for dry peas, 2020.",
+            "legend": [
+              "0% of the land",
+              "1.4% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "cotton",
+            "name": "Cotton fields",
+            "definition": "Share of the land harvested for cotton, 2020.",
+            "legend": [
+              "0% of the land",
+              "11% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "pistachio",
+            "name": "Pistachio orchards",
+            "definition": "Share of the land harvested for pistachios, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.92% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "all-oilseeds",
+            "name": "Oil crop fields",
+            "definition": "Share of the land harvested for oil crops: soybeans, groundnuts, rapeseed, sunflowers, oil palm, olives, coconuts, sesame and others, 2020 (a field harvested twice counts twice).",
+            "legend": [
+              "0% of the land",
+              "38% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "voc-solvents",
+          "name": "Fumes from paints and solvents",
+          "definition": "Tonnes a year of volatile organic compounds (other than methane) from paints, solvents and other products (EDGAR sector PRU_SOL), for each square kilometre, 2022.",
+          "legend": [
+            "0 tonnes per km²",
+            "2.7 tonnes per km² or more"
+          ],
+          "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "voc-solvents",
+            "name": "Fumes from paints and solvents",
+            "definition": "Tonnes a year of volatile organic compounds (other than methane) from paints, solvents and other products (EDGAR sector PRU_SOL), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "2.7 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "climate-rainforest",
+            "name": "Land with a tropical rainforest climate",
+            "definition": "Share of the land with a tropical rainforest (Af): hot and wet in every month climate in the Köppen-Geiger classification, 1981-2010.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "CHELSA V2.1 (kg0), Köppen-Geiger",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "languages",
+            "name": "Number of languages",
+            "definition": "Languages for each 10,000 km², each counted where it is mainly spoken, smoothed over about 80 km. A few, such as Latin, are no longer spoken.",
+            "legend": [
+              "0 per 10,000 km²",
+              "3.7 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "names-lake",
+            "name": "Towns starting with Lake, Lago or Laguna",
+            "definition": "Share of the towns and villages within about 50 km whose names start with Lake, Lago or Laguna.",
+            "legend": [
+              "0% of towns",
+              "0.83% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "from-city",
+          "name": "Distance from a city of a million",
+          "definition": "How far it is to the nearest city of a million people or more in 2025, as the crow flies.",
+          "legend": [
+            "42 km",
+            "5,900 km"
+          ],
+          "source": "UN World Urbanization Prospects 2025",
+          "licence": "CC BY 3.0 IGO"
+        },
+        "choices": [
+          {
+            "id": "date",
+            "name": "Date palms",
+            "definition": "Share of the land harvested for dates, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.61% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "strawberry",
+            "name": "Strawberry fields",
+            "definition": "Share of the land harvested for strawberries, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.091% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-mayan-languages",
+            "name": "Mayan languages",
+            "definition": "Languages of the Mayan family of Mexico and Central America for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "1.7 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "from-city",
+            "name": "Distance from a city of a million",
+            "definition": "How far it is to the nearest city of a million people or more in 2025, as the crow flies.",
+            "legend": [
+              "42 km",
+              "5,900 km"
+            ],
+            "source": "UN World Urbanization Prospects 2025",
+            "licence": "CC BY 3.0 IGO"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "temperature-april",
+          "name": "Average temperature in April",
+          "definition": "Average temperature in April, 1981-2010.",
+          "legend": [
+            "−58 °C",
+            "32 °C"
+          ],
+          "source": "CHELSA V2.1 (tas 04)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "named-valleys",
+            "name": "Number of named valleys",
+            "definition": "Valleys in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "180 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "methane-manure",
+            "name": "Methane from manure",
+            "definition": "Tonnes a year of methane from stored manure (EDGAR sector MNM, manure management), for each square kilometre, 2024.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.56 tonnes per km² or more"
+            ],
+            "source": "EDGAR 2025 GHG, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "temperature-april",
+            "name": "Average temperature in April",
+            "definition": "Average temperature in April, 1981-2010.",
+            "legend": [
+              "−58 °C",
+              "32 °C"
+            ],
+            "source": "CHELSA V2.1 (tas 04)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-japonic-languages",
+            "name": "Japonic languages",
+            "definition": "Languages of the Japonic family (Japanese and the Ryukyuan languages) for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "0.22 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "plum",
+          "name": "Plum orchards",
+          "definition": "Share of the land harvested for plums and sloes, 2020.",
+          "legend": [
+            "0% of the land",
+            "1.2% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "evaporation",
+            "name": "How fast water evaporates",
+            "definition": "Water that would evaporate from wet ground in an average month (potential evapotranspiration), 1981-2010.",
+            "legend": [
+              "17 mm a month",
+              "220 mm a month"
+            ],
+            "source": "CHELSA V2.1 (pet)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-uralic-languages",
+            "name": "Uralic languages",
+            "definition": "Languages of the Uralic family (Finnish, Estonian, Hungarian, Sami) for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "0.32 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "major-hurricanes",
+            "name": "Number of major hurricanes and typhoons",
+            "definition": "How often a tropical cyclone with winds of 96 knots or more (category 3 and above) passed within about 100 km, 1980 to now.",
+            "legend": [
+              "0 storm readings",
+              "2.9 storm readings or more"
+            ],
+            "source": "IBTrACS, NOAA",
+            "licence": "public domain"
+          },
+          {
+            "id": "plum",
+            "name": "Plum orchards",
+            "definition": "Share of the land harvested for plums and sloes, 2020.",
+            "legend": [
+              "0% of the land",
+              "1.2% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      }
+    ]
+  }
+}

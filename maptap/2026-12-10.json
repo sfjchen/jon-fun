@@ -1,0 +1,149 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 902,
+  "sourceDate": "2026-12-10",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December10.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-10-nihill",
+        "title": "Hannah's Class",
+        "name": "San Diego, California, USA",
+        "orangeText": "California's first Spanish mission was founded here in 1769.",
+        "showTriviaPicture": "./assets/December10/hannah1.jpeg",
+        "credit": "Courtesy of Hannah Nihill",
+        "p2": "./assets/December10/hannah2.jpeg",
+        "c2": "Courtesy of Hannah Nihill",
+        "p3": "./assets/December10/hannah3.jpeg",
+        "c3": "Courtesy of Hannah Nihill",
+        "p4": "./assets/December10/hannah4.jpeg",
+        "c4": "Courtesy of Hannah Nihill",
+        "lat": 32.7157,
+        "lng": -117.1611,
+        "labelLat": 44,
+        "labelLng": -135,
+        "trivia": "Hannah Nihill, born May 15, 1999. She grew up in Drexel Hill, just outside Philadelphia. She could dribble a basketball at 4, and her mom said the only time she slowed down was when she had food in her hands ... it's why every childhood picture of her shows her eating, or about to eat.(p)Hannah grew into a 5'3\" (1.6 m) point guard. She wanted to go to Saint Joseph's, across town, but they turned her down for a scholarship. She thinks it was because she was too short. Drexel took her, and her team beat St. Joe's every time she played them. She enjoyed that very much.(p)In the summer of 2017, her little sister Sydney's leukemia came back. Sydney was 13, and needed a bone marrow transplant. The whole family got tested. They joked it would be Hannah, because Hannah was terrified of needles. Hannah says she knew before the results came back ... she was a perfect match. Sydney made a full recovery. (p)Hannah majored in communications in college. She's been a huge Taylor Swift fan since she was 9, and she wanted to be Taylor's PR director. So she studied, and played basketball. In 2021, she became the first Drexel player ever named her conference's Defensive Player of the Year.(p)Hannah went on to get a master's in education. Today, she teaches US History at High Tech High, in San Diego, and she waits tables on the side to help pay for travel (and Taylor Swift concerts ... 6 so far). This fall, she wrote to me. She wondered if her students could build their own MapTap maps. (p)I built her a Teacher mode. On MapTap, a teacher can have a larger, private group that doesn't show up on any leaderboards. In those groups, students can make maps ... like, say, US History maps, for your history class. (n)(n)And today, December 10, 2026, I'm visiting her class. (n)(n)See you soon, High Tech High.",
+        "sources": [
+          "https://drexel.edu/news/in-the-news/2018/january/jan-25-inquirer-nihil",
+          "https://www.inquirer.com/sports/hannah-nihill-drexel-caa-20210222.html",
+          "https://drexeldragons.com/sports/basketball/roster/nihill-hannah/5811"
+        ]
+      },
+      {
+        "id": "2026-12-10-kano",
+        "title": "The Gentle Way",
+        "name": "Kobe, Japan",
+        "orangeText": "Japan's first golf course opened here, on Mount Rokkō, in 1903.",
+        "showTriviaPicture": "./assets/December10/kano1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December10/kano1.jpeg",
+        "c2": "Wikipedia",
+        "p3": "./assets/December10/kano2.jpeg",
+        "c3": "Wikipedia",
+        "p4": "./assets/December10/kano3.jpeg",
+        "c4": "Wikipedia",
+        "lat": 34.6901,
+        "lng": 135.1955,
+        "labelLat": 25,
+        "labelLng": 160,
+        "trivia": "Kanō Jigorō, born December 10, 1860, in what is now Kobe, Japan. He was small when he was growing up, and other boys bullied him. He wanted to learn jujutsu ... a martial art that uses throws, holds, and leverage to defeat an opponent, even if they are much stronger. His father discouraged it. When he asked instructors to train him, they either laughed at him, or told him he was too young.(p)He went around town, walking into studios, asking if anyone knew jujutsu. At 17, he finally found an instructor. Kanō started lessons, and never stopped. He trained under several different masters, comparing their techniques and experimenting with new ones. He kept what worked from each of them.(p)In 1882, when he was 21, Kanō opened his own school in a Buddhist temple in Tokyo. He had a handful of students and a small practice area. He wanted to create a new martial art ... something similar to jujutsu, but he didn't want the moves to be as dangerous. He wanted to practice at full intensity, which meant learning how to throw someone without hurting them. He called it \"judo\", translation: \"the gentle way\". (p)There's one other innovation we credit to Kanō ... the black belt. In 1883, he awarded black belts to two of his earliest judo students, to recognize their advanced rank. ",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Kan%C5%8D_Jigor%C5%8D",
+          "https://www.ijf.org/news/show/what-really-happened-on-28th-october"
+        ]
+      },
+      {
+        "id": "2026-12-10-alkemade",
+        "title": "The Tail Gunner",
+        "name": "Norwich, England",
+        "orangeText": "England's second-largest city for most of the Middle Ages.",
+        "showTriviaPicture": "./assets/December10/chute1.jpeg",
+        "credit": "Reddit r/HistoryPorn",
+        "p2": "./assets/December10/chute1.jpeg",
+        "c2": "Reddit r/HistoryPorn",
+        "p3": "./assets/December10/chute2.jpeg",
+        "c3": "Imperial War Museum",
+        "lat": 52.6286,
+        "lng": 1.2928,
+        "labelLat": 40,
+        "labelLng": 8,
+        "trivia": "Nicholas Alkemade, born December 10, 1922, in North Walsham, England. During World War II, he joined the Royal Air Force and became a gunner on a bomber. His job was to sit in a tiny turret at the back of the plane, watch for enemy fighters, and shoot them. The turret was too cramped to wear a parachute, so he stored his just behind him, inside the plane.(p)March 24, 1944. Nicholas and his crew had just bombed Berlin. They were flying home, when a German fighter attacked their plane. The bomber caught fire, and the pilot ordered the crew to bail out. Nicholas opened his turret doors and saw his parachute burning. He had two choices ... burn to death in the plane, or jump without a parachute. He jumped.(n)(n)From 18,000 feet. (~5,500m)(p)Nicholas fell more than 3 miles through the night sky. He lost consciousness, and landed in a cluster of pine trees. He slammed into the branches which slowed his fall, then fell into deep snow. (p)He woke up lying on his back, looking up at the stars. He had burns, bruises, and a twisted knee, but not a single broken bone. He sat up, lit a cigarette, and had a smoke. Reasonable. Then he waited for someone to find him. (p)The Germans found him first. When interrogators asked where his parachute was, he explained that he hadn't used one. They laughed and accused him of being a spy. Then they searched the wreckage, and found his parachute's ripcord still in place, never pulled. ",
+        "sources": [
+          "https://www.rafmuseum.org.uk/blog/the-indestructible-alkemade/",
+          "https://www.bombercommandmuseumarchives.ca/s,alkemade.html",
+          "https://en.wikipedia.org/wiki/Nicholas_Alkemade"
+        ]
+      },
+      {
+        "id": "2026-12-10-gallaudet",
+        "title": "Alice's Teacher",
+        "name": "Hartford, Connecticut, USA",
+        "orangeText": "Mark Twain's home for 17 years, in a house he built in 1874.",
+        "showTriviaPicture": "./assets/December10/thomas1.jpeg",
+        "credit": "Wikipedia / Thomas Gallaudet",
+        "p2": "./assets/December10/thomas1.jpeg",
+        "c2": "Wikipedia / Thomas Gallaudet",
+        "p3": "./assets/December10/clerc1.jpeg",
+        "c3": "Wikipedia / Laurent Clerc",
+        "p4": "./assets/December10/clerc1.jpeg",
+        "c4": "Wikipedia / Laurent Clerc",
+        "p5": "./assets/December10/school1.jpeg",
+        "c5": "American School for the Deaf",
+        "lat": 41.7658,
+        "lng": -72.6734,
+        "labelLat": 30,
+        "labelLng": -55,
+        "trivia": "Thomas Gallaudet, born December 10, 1787, in Philadelphia. He graduated from Yale at 17, and trained to become a minister. In 1814, while staying with his family in Hartford, Connecticut, he met a 9-year-old girl named Alice Cogswell. Alice had lost her hearing when she was 2. (p)Thomas wanted to teach her. She seemed hungry to learn ... but there weren't any schools for deaf children in America. Alice's community raised money to send Thomas to Europe to learn how deaf children were being educated. In 1815, in London, Thomas met a teacher named Laurent Clerc, visiting from a school for deaf children in Paris. Clerc was deaf himself, and taught his students using French Sign Language. Thomas followed him to Paris to learn.(p)After seeing the school firsthand, Thomas convinced Clerc to return to America with him. In 1816, they sailed back across the Atlantic. The trip was nearly two months. Along the way, they taught each other. Clerc taught Thomas sign language, and Thomas taught Clerc English.(p)On April 15, 1817, they opened America's first permanent school for deaf children, in Hartford. The signs Clerc brought from Paris would mix with signs already used by deaf Americans ... the combination became American Sign Language.(p)There were 7 students on opening day, including Alice. Today, we call it the American School for the Deaf, and it has been in continuous operation for 209 years.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Thomas_Hopkins_Gallaudet",
+          "https://en.wikipedia.org/wiki/American_School_for_the_Deaf",
+          "https://en.wikipedia.org/wiki/Laurent_Clerc"
+        ]
+      },
+      {
+        "id": "2026-12-10-pillay",
+        "title": "Her Own Chambers",
+        "name": "Durban, South Africa",
+        "orangeText": "Gandhi practiced law here in the 1890s.",
+        "showTriviaPicture": "./assets/December10/navi1.jpeg",
+        "credit": "Harvard Law School",
+        "p2": "./assets/December10/navi1.jpeg",
+        "c2": "Harvard Law School",
+        "p3": "./assets/December10/navi2.jpeg",
+        "c3": "International Criminal Court",
+        "p4": "./assets/December10/navi2.jpeg",
+        "c4": "International Criminal Court",
+        "p5": "./assets/December10/navi3.jpeg",
+        "c5": "Reuters",
+        "lat": -29.8587,
+        "lng": 31.0218,
+        "labelLat": 35,
+        "labelLng": 70,
+        "trivia": "Navi Pillay, born September 23, 1941, in Durban, South Africa. Her father was a bus driver, and there was no money for college. Her neighbors, the city council, and a scholarship paid her way through law school.(p)She graduated in 1965, but no law firm would hire her. In her words, they \"could not have white employees taking instructions from a colored person.\" So in 1967, at 25, Navi opened her own practice. For the next 28 years she defended people the apartheid government had arrested.(p)Apartheid ended, and in 1995 Navi became the first non-white woman on South Africa's High Court. \"The first time I entered a judge's chambers was when I entered my own.\"(p)Soon after, she was sent to Tanzania, to a new court that the United Nations had set up to try those responsible for the 1994 genocide in Rwanda. In 1998, it became the first international court to rule that rape could be an act of genocide. (p)After serving as a judge on the International Criminal Court, Navi became the United Nations High Commissioner for Human Rights.(n)(n)Today is Nobel Prize Day, because today, December 10, 1901, was the first time Nobel Prizes were handed out. What does this have to do with Navi? This year, Navi won the Nobel Peace Prize. She'll receive the prize today, in Oslo, at ~1pm. She is 85. ",
+        "sources": [
+          "https://www.nobelprize.org/prizes/peace/2026/pillay/facts/",
+          "https://en.wikipedia.org/wiki/Navi_Pillay",
+          "https://www.aljazeera.com/news/2026/10/9/2026-nobel-peace-prize-awarded-to-navi-pillay"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-10-nihill",
+      "2026-12-10-kano",
+      "2026-12-10-alkemade",
+      "2026-12-10-gallaudet",
+      "2026-12-10-pillay"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

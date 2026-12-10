@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 57,
+  "sourceDate": "2026-12-10",
+  "sourceUrl": "https://crowdict.com/archive/57",
+  "payload": {
+    "prompts": [
+      {
+        "id": "ocean-or-sea",
+        "text": "Name an ocean or sea",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Pacific Ocean",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Atlantic Ocean",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Red Sea",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Indian Ocean",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Mediterranean Sea",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Arctic Ocean",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Southern Ocean",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Caribbean Sea",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Black Sea",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Dead Sea",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.607
+          ],
+          [
+            1,
+            0.319
+          ],
+          [
+            7,
+            0.015
+          ],
+          [
+            2,
+            0.012
+          ],
+          [
+            5,
+            0.009
+          ]
+        ],
+        "others": 0.038
+      },
+      {
+        "id": "marsupial",
+        "text": "Name a marsupial animal",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Kangaroo",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Koala",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Opossum",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Wombat",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Tasmanian Devil",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Wallaby",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Sugar Glider",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Quokka",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Bandicoot",
+            "band": 1
+          },
+          {
+            "aid": 98,
+            "canonical": "Virginia Opossum",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.673
+          ],
+          [
+            1,
+            0.221
+          ],
+          [
+            5,
+            0.047
+          ],
+          [
+            3,
+            0.024
+          ],
+          [
+            2,
+            0.006
+          ]
+        ],
+        "others": 0.029
+      },
+      {
+        "id": "percussion-instrument",
+        "text": "Name a percussion instrument",
+        "category": "music",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Drum",
+            "band": 4
+          },
+          {
+            "aid": 28,
+            "canonical": "Piano",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Snare Drum",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Triangle",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Cymbals",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Tambourine",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "Xylophone",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Maracas",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Drum Kit",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Bongos",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.785
+          ],
+          [
+            28,
+            0.06
+          ],
+          [
+            7,
+            0.028
+          ],
+          [
+            1,
+            0.027
+          ],
+          [
+            4,
+            0.016
+          ]
+        ],
+        "others": 0.084
+      },
+      {
+        "id": "strategy-video-game",
+        "text": "Name a strategy video game",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 11,
+            "canonical": "Age of Empires",
+            "band": 4
+          },
+          {
+            "aid": 5,
+            "canonical": "Clash of Clans",
+            "band": 3
+          },
+          {
+            "aid": 10,
+            "canonical": "Civilization",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "The Sims",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Plants vs. Zombies",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "StarCraft",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "SimCity",
+            "band": 1
+          },
+          {
+            "aid": 15,
+            "canonical": "Command & Conquer",
+            "band": 1
+          },
+          {
+            "aid": 141,
+            "canonical": "RollerCoaster Tycoon",
+            "band": 1
+          },
+          {
+            "aid": 172,
+            "canonical": "Clash Royale",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            11,
+            0.065
+          ],
+          [
+            5,
+            0.065
+          ],
+          [
+            10,
+            0.06
+          ],
+          [
+            7,
+            0.045
+          ],
+          [
+            6,
+            0.04
+          ]
+        ],
+        "others": 0.725
+      },
+      {
+        "id": "us-grown-crop",
+        "text": "Name a crop grown in the United States",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Corn",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Wheat",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Potato",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Cotton",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Soybean",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Tomato",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Apple",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Rice",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Orange",
+            "band": 1
+          },
+          {
+            "aid": 20,
+            "canonical": "Tobacco",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.3
+          ],
+          [
+            1,
+            0.12
+          ],
+          [
+            4,
+            0.05
+          ],
+          [
+            7,
+            0.05
+          ],
+          [
+            2,
+            0.05
+          ]
+        ],
+        "others": 0.43
+      },
+      {
+        "id": "formula-one-driver",
+        "text": "Name a Formula One driver, past or present",
+        "category": "sport",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Lewis Hamilton",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Max Verstappen",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Charles Leclerc",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Michael Schumacher",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Lando Norris",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Ayrton Senna",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Fernando Alonso",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "George Russell",
+            "band": 1
+          },
+          {
+            "aid": 18,
+            "canonical": "Andrea Kimi Antonelli",
+            "band": 1
+          },
+          {
+            "aid": 90,
+            "canonical": "Mario Andretti",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.475
+          ],
+          [
+            1,
+            0.242
+          ],
+          [
+            4,
+            0.061
+          ],
+          [
+            2,
+            0.045
+          ],
+          [
+            5,
+            0.024
+          ]
+        ],
+        "others": 0.153
+      },
+      {
+        "id": "jim-carrey-feature",
+        "text": "Name a feature film featuring Jim Carrey as an actor",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 4,
+            "canonical": "How the Grinch Stole Christmas",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "The Truman Show",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "The Mask",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Dumb and Dumber",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Ace Ventura: Pet Detective",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Liar Liar",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Bruce Almighty",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Eternal Sunshine of the Spotless Mind",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Ace Ventura: When Nature Calls",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Sonic the Hedgehog",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            4,
+            0.295
+          ],
+          [
+            1,
+            0.256
+          ],
+          [
+            0,
+            0.203
+          ],
+          [
+            2,
+            0.087
+          ],
+          [
+            3,
+            0.057
+          ]
+        ],
+        "others": 0.102
+      },
+      {
+        "id": "soccer-term",
+        "text": "Name a term used in soccer",
+        "category": "sport",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Goal",
+            "band": 4
+          },
+          {
+            "aid": 151,
+            "canonical": "Kick",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Penalty kick",
+            "band": 3
+          },
+          {
+            "aid": 17,
+            "canonical": "Pass",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Offside",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Foul",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Goalkeeper",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Red card",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Dribble",
+            "band": 1
+          },
+          {
+            "aid": 152,
+            "canonical": "Ball",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.668
+          ],
+          [
+            151,
+            0.04
+          ],
+          [
+            3,
+            0.038
+          ],
+          [
+            17,
+            0.033
+          ],
+          [
+            1,
+            0.028
+          ]
+        ],
+        "others": 0.193
+      },
+      {
+        "id": "jewish-hanukkah-thing",
+        "text": "Name a thing associated with Hanukkah",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Menorah",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Dreidel",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Candles",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Latkes",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "Lighting Candles",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Gelt",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Presents",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Eight Nights",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Festival of Lights",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Lights",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.26
+          ],
+          [
+            1,
+            0.15
+          ],
+          [
+            3,
+            0.1
+          ],
+          [
+            2,
+            0.09
+          ],
+          [
+            9,
+            0.05
+          ]
+        ],
+        "others": 0.35
+      },
+      {
+        "id": "animated-disney-princess-film",
+        "text": "Name an animated film featuring an official Disney Princess",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Cinderella",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Snow White and the Seven Dwarfs",
+            "band": 3
+          },
+          {
+            "aid": 9,
+            "canonical": "Tangled",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Beauty and the Beast",
+            "band": 2
+          },
+          {
+            "aid": 11,
+            "canonical": "Moana",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Sleeping Beauty",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "The Little Mermaid",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Aladdin",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Mulan",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "The Princess and the Frog",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.475
+          ],
+          [
+            0,
+            0.19
+          ],
+          [
+            9,
+            0.079
+          ],
+          [
+            4,
+            0.066
+          ],
+          [
+            11,
+            0.047
+          ]
+        ],
+        "others": 0.143
+      }
+    ],
+    "boardVersion": "89c07bff872f"
+  }
+}

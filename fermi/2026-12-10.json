@@ -1,0 +1,33 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 137,
+  "sourceDate": "2026-12-10",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q723",
+        "prompt": "How many Swedish Fish gummy candies would it take to weigh as much as an adult Atlantic salmon?",
+        "unit": "Swedish Fish",
+        "answer": 760,
+        "source": "NOAA Fisheries · Swedish Fish US label"
+      },
+      {
+        "id": "q721",
+        "prompt": "How much seawater would you have to boil away to make 2.2 lb (1 kg) of sea salt?",
+        "unit": "gallons",
+        "answer": 7.4,
+        "source": "NOAA, ocean salinity"
+      },
+      {
+        "id": "q725",
+        "prompt": "How many people live in the countries that have a coastline on the Mediterranean Sea?",
+        "unit": "people",
+        "answer": 553000000,
+        "source": "World Bank population estimates, 2024",
+        "qualifier": "Counting each country's whole population, not just its coast."
+      }
+    ]
+  }
+}

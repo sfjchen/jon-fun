@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-10",
+  "sourceDate": "2026-12-10",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "civi"
+      },
+      {
+        "text": "c",
+        "clue": "relating to a city or its citizens"
+      },
+      {
+        "text": "l",
+        "clue": "polite and courteous; not military or religious"
+      },
+      {
+        "text": "lip",
+        "clue": "small fastener; cut with scissors"
+      },
+      {
+        "text": "lod",
+        "clue": "lump of earth or clay; clumsy, dull person"
+      },
+      {
+        "text": "int",
+        "clue": "small loose fibers that collect on fabric"
+      },
+      {
+        "text": "iner",
+        "clue": "inner protective layer; large passenger ship"
+      },
+      {
+        "text": "id",
+        "clue": "fat or fatlike compound in living things"
+      },
+      {
+        "text": "less",
+        "clue": "lacking a raised edge or rim"
+      },
+      {
+        "text": "ger",
+        "clue": "person renting a room in someone's home"
+      },
+      {
+        "text": "e",
+        "clue": "rich vein of ore in rock"
+      },
+      {
+        "text": "roduce",
+        "clue": "present someone to another; bring something new"
+      },
+      {
+        "text": "ensive",
+        "clue": "demanding great effort or concentration"
+      },
+      {
+        "text": "tia",
+        "clue": "tendency of objects to resist changes in motion"
+      },
+      {
+        "text": "tness",
+        "clue": "lack of chemical reactivity"
+      }
+    ]
+  }
+}

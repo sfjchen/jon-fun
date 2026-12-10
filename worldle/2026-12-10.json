@@ -1,0 +1,334 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-10",
+  "sourceDate": "2026-12-10",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-10.json",
+  "payload": {
+    "countryCode": "CD",
+    "landmarkData": {
+      "landmarkCode": 274,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "AO",
+        "BI",
+        "CF",
+        "CG",
+        "RW",
+        "SS",
+        "TZ",
+        "UG",
+        "ZM"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 173,
+            "name": "Kinshasa",
+            "acceptedNames": [
+              "Kinshasa",
+              "キンシャサ",
+              "Kinszasa"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-173"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Kinshasa",
+        "toCountryCode": "ZM",
+        "toCountryName": "Zambia",
+        "toCapitalName": "Lusaka",
+        "targetBearingDeg": 132,
+        "targetDistanceKm": 1880
+      },
+      "flag": {
+        "choices": [
+          "SS",
+          "BI",
+          "RW",
+          "CG",
+          "CF",
+          "CD",
+          "AO",
+          "TZ"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "mongolEmpire",
+            "femaleLeader",
+            "top20WorldHeritageSites",
+            "arabLeague"
+          ],
+          "answer": "femaleLeader"
+        },
+        "general": {
+          "question": "A hugely influential dance music style from the Democratic Republic of the Congo, built around guitars and Cuban rumba rhythms, is called _______.",
+          "choices": [
+            "Soukous",
+            "Samba",
+            "Cumbia",
+            "Tango"
+          ],
+          "answer": "Soukous"
+        },
+        "history": {
+          "question": "From 1971 to 1997, the country now known as the Democratic Republic of the Congo was officially called the Republic of _______.",
+          "choices": [
+            "Lualaba",
+            "Zaire",
+            "Katanga",
+            "Kongo"
+          ],
+          "answer": "Zaire"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 274,
+        "imageCode": 1,
+        "name": "Virunga National Park",
+        "imageChoices": [
+          {
+            "landmarkCode": 8,
+            "imageCode": 1,
+            "countryCode": "AX",
+            "name": "Åland Maritime Museum"
+          },
+          {
+            "landmarkCode": 38,
+            "imageCode": 1,
+            "countryCode": "AI",
+            "name": "Sandy Island"
+          },
+          {
+            "landmarkCode": 274,
+            "imageCode": 1,
+            "countryCode": "CD",
+            "name": "Virunga National Park"
+          },
+          {
+            "landmarkCode": 597,
+            "imageCode": 1,
+            "countryCode": "MO",
+            "name": "Galaxy Macau"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 67,
+            "imageCode": 2,
+            "countryCode": "AU",
+            "name": "Blue Mountains"
+          },
+          {
+            "landmarkCode": 820,
+            "imageCode": 1,
+            "countryCode": "MF",
+            "name": "Fort Amsterdam"
+          },
+          {
+            "landmarkCode": 1068,
+            "imageCode": 1,
+            "countryCode": "AL",
+            "name": "Fortress of Krujë"
+          },
+          {
+            "landmarkCode": 832,
+            "imageCode": 1,
+            "countryCode": "SM",
+            "name": "Palazzo Pubblico"
+          },
+          {
+            "landmarkCode": 274,
+            "imageCode": 1,
+            "countryCode": "CD",
+            "name": "Virunga National Park"
+          },
+          {
+            "landmarkCode": 927,
+            "imageCode": 1,
+            "countryCode": "TZ",
+            "name": "Tarangire National Park"
+          },
+          {
+            "landmarkCode": 733,
+            "imageCode": 1,
+            "countryCode": "NO",
+            "name": "Trolltunga"
+          },
+          {
+            "landmarkCode": 607,
+            "imageCode": 1,
+            "countryCode": "MW",
+            "name": "Lake Malawi National Park"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "SI",
+          "GS",
+          "FR",
+          "IT",
+          "SC",
+          "CD",
+          "RW",
+          "FO"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "swa",
+            "name": "Swahili",
+            "percentage": 19.89,
+            "phrase": "Jina langu ni"
+          },
+          {
+            "code": "lin",
+            "name": "Lingala",
+            "percentage": 12.9,
+            "phrase": "Nkombo na ngai"
+          }
+        ],
+        "choices": [
+          {
+            "code": "ara",
+            "name": "Arabic"
+          },
+          {
+            "code": "wuu",
+            "name": "Wu Chinese"
+          },
+          {
+            "code": "lin",
+            "name": "Lingala"
+          },
+          {
+            "code": "uig",
+            "name": "Uyghur"
+          },
+          {
+            "code": "swa",
+            "name": "Swahili"
+          },
+          {
+            "code": "bzx",
+            "name": "Bozo"
+          },
+          {
+            "code": "mya",
+            "name": "Burmese"
+          },
+          {
+            "code": "bem",
+            "name": "Bemba"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 1111,
+        "bracket": "$1K - $2.5K",
+        "comparisonCountries": [
+          {
+            "code": "UG",
+            "name": "Uganda",
+            "gdpPerCapita": 1340
+          },
+          {
+            "code": "CF",
+            "name": "Central African Republic",
+            "gdpPerCapita": 613
+          },
+          {
+            "code": "TZ",
+            "name": "Tanzania",
+            "gdpPerCapita": 1325
+          },
+          {
+            "code": "CD",
+            "name": "Democratic Republic of the Congo",
+            "gdpPerCapita": 1111
+          }
+        ],
+        "highestCode": "UG"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 116452000,
+          "bracket": "100+ million",
+          "choices": [
+            "< 60 million",
+            "60 - 80 million",
+            "80 - 100 million",
+            "100+ million"
+          ]
+        },
+        "currency": {
+          "name": "Franc",
+          "choices": [
+            "Franc",
+            "Kina",
+            "loti",
+            "Guilder"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 173,
+          "name": "Kinshasa",
+          "population": 18552800
+        },
+        {
+          "index": 175,
+          "name": "Mbuji-Mayi",
+          "population": 2892000
+        },
+        {
+          "index": 174,
+          "name": "Lubumbashi",
+          "population": 2584000
+        },
+        {
+          "index": 939,
+          "name": "Goma",
+          "population": 2000000
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "AO",
+            "name": "Angola",
+            "size": 1246700
+          },
+          {
+            "code": "CD",
+            "name": "Democratic Republic of the Congo",
+            "size": 2344858
+          }
+        ],
+        "largestCode": "CD"
+      }
+    }
+  }
+}
