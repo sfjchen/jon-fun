@@ -46,7 +46,7 @@ export function ShelfTabs({ shelf, day }: { shelf: Shelf | 'any'; day?: string }
             })
           }}
           className={
-            'min-h-8 rounded-full px-3 py-1 text-xs font-semibold ' +
+            'press min-h-8 rounded-full px-3 py-1 text-xs font-semibold ' +
             (id === shelf ? 'bg-[var(--ink-text)] text-[var(--ink-bg)]' : muted)
           }
         >
@@ -274,7 +274,7 @@ export function GamesBoard() {
           </span>
           <button
             type="button"
-            className={`shrink-0 px-1 py-2 underline ${muted}`}
+            className={`press shrink-0 px-1 py-2 underline ${muted}`}
             aria-label={`Show ${days ? 'all time' : 'last 30 days'}`}
             onClick={() => setDays(days ? 0 : 30)}
           >

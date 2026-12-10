@@ -126,7 +126,7 @@ export default function Home() {
                   setShowComingSoon(false)
                   setShowEditor(false)
                 }}
-                className="text-xl font-bold hover:opacity-70"
+                className="-m-3 inline-flex h-11 w-11 items-center justify-center text-xl font-bold hover:opacity-70"
                 style={{ color: 'var(--ink-text)' }}
                 aria-label="Close modal"
               >

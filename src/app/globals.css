@@ -583,7 +583,8 @@ html.notebook-theme-root {
     font-weight: 700;
     font-size: 1.875rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-    transition: all 300ms ease;
+    transition-property: transform, box-shadow, background-color, border-color, color;
+    transition-duration: 300ms;
     transform: scale(1);
     cursor: pointer;
     display: flex;
@@ -682,7 +683,8 @@ html.notebook-theme-root {
     font-weight: 700;
     font-size: 1.5rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-    transition: all 300ms ease;
+    transition-property: transform, box-shadow, background-color, border-color, color;
+    transition-duration: 300ms;
     transform: scale(1);
     cursor: pointer;
     display: flex;
@@ -876,6 +878,51 @@ html.notebook-theme-root {
   ::view-transition-group(*) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
+  }
+}
+
+/* Shared motion. .press shrinks a control to 97% while held, so a tap answers at once. .pop-in grows a popover
+   out of the corner set by its origin class, which faces its trigger. .sheet-in slides the Daily drawer up from the
+   bottom on a phone and in from the right on wider screens. All of it moves only scale, opacity and translate, and
+   reduced motion keeps the end state with no movement. .press sits in the components layer, so a control's own
+   transition utilities win, and the .scores-hub line keeps that hub's color fades. */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .press {
+      transition: scale 120ms ease-out;
+    }
+    .press:active:not(:disabled) {
+      scale: 0.97;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scores-hub .press {
+    transition:
+      scale 120ms ease-out,
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .pop-in {
+    transition:
+      opacity 150ms ease-out,
+      scale 150ms ease-out;
+    @starting-style {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+  .sheet-in {
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    @starting-style {
+      translate: 0 100%;
+    }
+    @media (width >= 40rem) {
+      @starting-style {
+        translate: 100% 0;
+      }
+    }
   }
 }
 

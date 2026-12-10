@@ -421,7 +421,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
           }}
           className={
             'inline-flex items-center gap-1 rounded-full border border-[var(--ink-text)] font-semibold whitespace-nowrap sm:gap-1.5 ' +
-            'hover:opacity-90 ' +
+            'press hover:opacity-90 ' +
             (s === 'daily'
               ? 'bg-[var(--ink-text)] text-[var(--ink-bg)] '
               : 'bg-[var(--ink-bg)] text-[var(--ink-text)] ') +
@@ -439,7 +439,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
           href="/leaderboards"
           aria-label="Daily leaderboard"
           title="Daily leaderboard"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--ink-text)] text-[var(--ink-bg)] hover:opacity-90"
+          className="press inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--ink-text)] text-[var(--ink-bg)] hover:opacity-90"
         >
           <svg
             aria-hidden
@@ -472,7 +472,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
             style={drag ? { transform: `translateY(${drag}px)`, transition: 'none' } : undefined}
             className={
               'absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto overscroll-contain rounded-t-2xl bg-[var(--ink-bg)] ' +
-              'px-4 pt-2 pb-12 text-[var(--ink-text)] shadow-2xl transition-transform ' +
+              'sheet-in px-4 pt-2 pb-12 text-[var(--ink-text)] shadow-2xl transition-transform ' +
               'sm:inset-y-0 sm:right-0 sm:left-auto sm:max-h-none sm:w-[27rem] sm:rounded-l-2xl sm:rounded-tr-none sm:p-5'
             }
           >
@@ -513,7 +513,7 @@ export function DailyHeader({ compact = false, shelf: pageShelf }: { compact?: b
                   type="button"
                   onClick={dismiss}
                   aria-label="Close"
-                  className="h-9 w-9 shrink-0 rounded-full border border-[color-mix(in_srgb,var(--ink-text)_22%,transparent)] text-2xl leading-none hover:bg-[var(--ink-paper)]"
+                  className="press h-9 w-9 shrink-0 rounded-full border border-[color-mix(in_srgb,var(--ink-text)_22%,transparent)] text-2xl leading-none hover:bg-[var(--ink-paper)]"
                 >
                   ×
                 </button>

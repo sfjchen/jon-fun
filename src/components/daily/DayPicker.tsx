@@ -15,7 +15,7 @@ import { playSound } from '@/lib/sound'
 let armed = false
 
 export const action =
-  'rounded-full px-1.5 py-2 text-xs hover:bg-[var(--ink-border)]/40 disabled:opacity-30 sm:px-2.5 sm:py-1.5 sm:text-sm'
+  'press rounded-full px-1.5 py-2 text-xs hover:bg-[var(--ink-border)]/40 disabled:opacity-30 sm:px-2.5 sm:py-1.5 sm:text-sm'
 
 type DayPickerProps = {
   day: string
@@ -175,7 +175,7 @@ export default function DayPicker({
           type="button"
           data-keys={keys ? 't' : undefined}
           className={
-            'h-9 rounded-lg border border-[var(--ink-border)] font-medium hover:bg-[var(--ink-border)]/40 ' +
+            'press h-9 rounded-lg border border-[var(--ink-border)] font-medium hover:bg-[var(--ink-border)]/40 ' +
             (fill ? 'shrink-0 px-1.5 text-xs sm:px-3 sm:text-sm' : 'px-2 text-xs sm:px-2.5')
           }
           onClick={() => go(today)}

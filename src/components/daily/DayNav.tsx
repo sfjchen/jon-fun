@@ -19,7 +19,7 @@ import { useSiteDay } from '@/lib/play-day'
 import { shelfOfPath } from '@/lib/results'
 
 const icon =
-  'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ' +
+  'press inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ' +
   'border-[color-mix(in_srgb,var(--ink-text)_22%,transparent)] hover:bg-[var(--ink-border)]/40 [&>svg]:h-6 [&>svg]:w-6 ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-accent)]'
 export { action, icon }
@@ -63,7 +63,7 @@ export function Info({ children, keys }: { children: React.ReactNode; keys?: Key
         <div
           role="dialog"
           aria-label="How to play"
-          className="absolute top-11 right-0 z-40 max-h-[75vh] w-[min(22rem,calc(100vw-2rem))] space-y-2 overflow-y-auto rounded-xl border p-4 text-sm shadow-lg"
+          className="pop-in absolute top-11 right-0 z-40 max-h-[75vh] w-[min(22rem,calc(100vw-2rem))] origin-top-right space-y-2 overflow-y-auto rounded-xl border p-4 text-sm shadow-lg"
           style={{ backgroundColor: 'var(--ink-paper)', borderColor: 'var(--ink-border)' }}
         >
           {children}
