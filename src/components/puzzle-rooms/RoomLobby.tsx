@@ -123,7 +123,8 @@ export default function RoomLobby(props: Props) {
     () => false,
   )
   if (!ready) return <p>Loading room…</p>
-  return <Lobby key={props.id} {...props} />
+  // Each day and edition gets a fresh lobby, so stepping days never reuses an earlier day's join or error.
+  return <Lobby key={props.id || `${props.day}:${props.mini}`} {...props} />
 }
 
 function Lobby({ game, id, day, mini, auto, board: Board, onRoom }: Props) {
@@ -138,6 +139,13 @@ function Lobby({ game, id, day, mini, auto, board: Board, onRoom }: Props) {
   const [copied, setCopied] = useState(false)
   const [pending, setPending] = useState<RoomEdit[]>(() => (session ? [...session.batch, ...session.queued] : []))
   const attempt = useRef<{ day: string; session: Session } | null>(null)
+  const live = useRef(true)
+  useEffect(() => {
+    live.current = true
+    return () => {
+      live.current = false
+    }
+  }, [])
   const version = useRef(-1)
   const wake = useRef<(() => void) | null>(null)
   const lookup = validRoomId(id)
@@ -315,6 +323,7 @@ function Lobby({ game, id, day, mini, auto, board: Board, onRoom }: Props) {
 
   async function enter() {
     if (joining) return
+    const from = window.location.search
     setJoining(true)
     setError('')
     try {
@@ -329,6 +338,8 @@ function Lobby({ game, id, day, mini, auto, board: Board, onRoom }: Props) {
       const next = id
         ? await request(roomApi(id), { action: 'join', ...player })
         : await request(roomApi(''), { ...player, day, mini, group: getPlayer()?.group ?? PUBLIC_GROUP })
+      // A lobby left for another day mid-join drops the reply, so its URL change cannot undo the newer pick.
+      if (!live.current || window.location.search !== from) return
       saveSession(next.id, draft.session)
       accept(next)
       setSession(draft.session)

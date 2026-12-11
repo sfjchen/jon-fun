@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { peerColor } from '@/lib/presence'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import DayNav, { action } from '@/components/daily/DayNav'
 import { NYT_FIRST_DAY, validDay } from '@/lib/daily'
@@ -26,7 +26,6 @@ import RoomLobby, { type RoomBoardProps } from './RoomLobby'
  */
 export default function Crossword({ firstFullDay }: { firstFullDay: string }) {
   const params = useSearchParams()
-  const router = useRouter()
   const today = useSiteDay()
   const id = params.get('room') ?? ''
   const selected = params.get('d')
@@ -41,7 +40,8 @@ export default function Crossword({ firstFullDay }: { firstFullDay: string }) {
     setShown((s) => (s?.id === id && s.day === d && s.mini === m ? s : { id, day: d, mini: m }))
   const go = (d: string) => {
     const query = [pick && 'pick=1', d !== today && `d=${d}`, mini && 'edition=mini'].filter(Boolean).join('&')
-    router.push(query ? `/games/crossword?${query}` : '/games/crossword', { scroll: false })
+    // The native history call moves the URL at once, so a join still in flight for the last day sees it and stands down.
+    window.history.pushState(null, '', query ? `/games/crossword?${query}` : '/games/crossword')
   }
   return (
     <div className="mx-auto w-full max-w-5xl">

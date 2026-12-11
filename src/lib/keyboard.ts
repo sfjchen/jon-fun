@@ -34,9 +34,9 @@ export function dailyLearnSubmitHint(mod: 'Cmd' | 'Ctrl' = modKeyLabel()): strin
  */
 export function isTypingTarget(t: EventTarget | null): boolean {
   const el = t instanceof HTMLElement ? t.closest<HTMLElement>('input,textarea,select,[contenteditable="true"]') : null
-  return (
-    !!el && !(el instanceof HTMLInputElement && /^(range|checkbox|radio|button|submit|reset|file|color)$/.test(el.type))
-  )
+  // A read-only field (a finished grid's square) takes no typing, so page keys still work while it has focus.
+  if (!el || ((el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) && el.readOnly)) return false
+  return !(el instanceof HTMLInputElement && /^(range|checkbox|radio|button|submit|reset|file|color)$/.test(el.type))
 }
 
 /**

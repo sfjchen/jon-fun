@@ -88,10 +88,11 @@ function useDaily(sel: string, open: boolean, ids: GameId[]) {
     }
   }, [open, shared, group, sel])
   const filling: BoardRow[] = (shared && grid?.key === gridKey ? grid.players : [])
-    // A player with no name shows (as Guest1, Guest2) only once they fill a word.
+    // A named player who opened today's grid shows at 0 words. Guests (Guest1, Guest2), and anyone who only looked at
+    // another day's grid, show once they fill a word.
     .filter(
       (p) =>
-        (p.words > 0 || !/^Guest\d+$/.test(p.name)) &&
+        (p.words > 0 || (sel === day && !/^Guest\d+$/.test(p.name))) &&
         !rows.some((r) => r.name === p.name && r.game === 'crossword' && r.day === sel),
     )
     .map((p) => ({ name: p.name, game: 'crossword', day: sel, score: 0, stats: { n: p.words } }))

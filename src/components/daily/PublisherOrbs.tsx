@@ -159,7 +159,7 @@ function DailyOrbDots({
                 </svg>
               </span>
             ) : (
-              <span key={i} className={`daily-orb-slot${slot ? 'filled' : ''}`}>
+              <span key={i} className={`daily-orb-slot ${slot ? 'filled' : ''}`}>
                 <OrbSvg
                   color={slot ? ORB_HEX[slot] : 'var(--orb-unwon-color, #b0b0b0)'}
                   filled={Boolean(slot)}

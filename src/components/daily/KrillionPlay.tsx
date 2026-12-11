@@ -792,7 +792,7 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
                 </div>
               ) : (
                 <form
-                  className={`krillion-answer-form krillion-dock-in${missTick > 0 ? 'krillion-crt-zap' : ''}`}
+                  className={`krillion-answer-form krillion-dock-in ${missTick > 0 ? 'krillion-crt-zap' : ''}`}
                   onSubmit={(e) => {
                     e.preventDefault()
                     void submit(remaining <= 0)

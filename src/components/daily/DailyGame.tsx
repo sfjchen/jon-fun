@@ -296,6 +296,7 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
             'statlas',
             'pyralinks',
             'wonderhops',
+            'world-warp',
           ].includes(game)
         }
         minDay={firstDay(game)}
