@@ -1,0 +1,148 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 903,
+  "sourceDate": "2026-12-11",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December11.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-11-qian",
+        "title": "The Suicide Squad",
+        "name": "Shanghai, China",
+        "orangeText": "Sits at the mouth of the Yangtze, Asia's longest river.",
+        "showTriviaPicture": "./assets/December11/qian1.jpeg",
+        "credit": "Wikiquote",
+        "p2": "./assets/December11/qian1.jpeg",
+        "c2": "Wikiquote",
+        "p3": "./assets/December11/quan2.jpeg",
+        "c3": "BBC",
+        "p4": "./assets/December11/quan3.jpeg",
+        "c4": "CCTV",
+        "lat": 31.2304,
+        "lng": 121.4737,
+        "labelLat": 45,
+        "labelLng": 151,
+        "trivia": "Qian Xuesen, born December 11, 1911, in Shanghai, China. Qian was brilliant at math and engineering. In 1935, he won a scholarship to study at MIT. After, he moved to Caltech and, with a small team of scientists, started experimenting with rockets. The work was dangerous, and they earned the nickname the \"Suicide Squad\". (p)In 1939, he helped work out the equations for how air behaves near the speed of sound. In 1946, he wrote a paper on the physics of flight at 5 times the speed of sound. In 1954, he wrote 'Engineering Cybernetics', a founding text of control theory. He was, simply, one of America's leading experts in rockets and high-speed flight. (p)In the late 1940s, the Second Red Scare arrived. What's the Red Scare? Two periods (1917-1920, 1940s-1950s) where America had intense anti-communist hysteria and paranoia. The government accused him of communist sympathies. He was stripped of his security clearance, and then, in 1955, he was deported to China. (p)In China, he was allowed to continue his research. In 1966, China tested its first nuclear-armed missile, and in 1970, it launched its first satellite. Qian had helped build the country's missile and rocket programs, almost from scratch, in a decade.(p)There was never any evidence that Qian had spied for China while living in the US.(n)(n)Former US Navy Secretary Dan Kimball: \"It was the stupidest thing this country ever did. He was no more a Communist than I was, and we forced him to go.\"",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Qian_Xuesen",
+          "https://aerospace.caltech.edu/about/legends-of-galcit/qian-xuesen-tsien-hsue-shen"
+        ]
+      },
+      {
+        "id": "2026-12-11-flight434",
+        "title": "Seat 26K",
+        "name": "Cebu City, Philippines",
+        "orangeText": "Founded by the Spanish in 1565, the oldest city in the Philippines.",
+        "showTriviaPicture": "./assets/December11/flight1.jpeg",
+        "credit": "Instagram / aircrash_",
+        "p2": "./assets/December11/flight2.jpeg",
+        "c2": "US Federal Bureau of Investigation",
+        "p3": "./assets/December11/flight4.jpeg",
+        "c3": "The Flight Detective / eBay",
+        "lat": 10.3157,
+        "lng": 123.8854,
+        "labelLat": 20,
+        "labelLng": -150,
+        "trivia": "December 11, 1994. Philippine Air Flight 434, a Boeing 747 carrying 293 people, was flying from Manila to Tokyo, with a stop in Cebu. Ramzi Yousef, a terrorist who had helped mastermind the 1993 World Trade Center bombing, was on the flight. He was traveling under a false name. (p)During the flight to Cebu, Ramzi assembled a small bomb in the airplane's bathroom. Then he asked a stewardess if he could switch to seat 26K. The view was so much better, he said. He hid the bomb under the seat, and got off the plane at Cebu. A 24-year-old businessman named Haruki Ikegami boarded the flight, and sat in 26K.(p)At 11:43 am, at 31,000 feet (9,400 meters), the bomb exploded. Haruki was killed. The explosion tore a hole in the cabin floor, and blew through cables that controlled the airplane's steering. (p)Captain Eduardo Reyes and his crew suddenly had a crippled 747. They could no longer steer the plane with the normal controls. They experimented with using the four engines to help control its direction, increasing thrust on one side and reducing it on the other.(p)They diverted to Okinawa, Japan, and managed to bring the damaged aircraft down at Naha Airport. Of the 293 people on board, 292 survived. (p)Why seat 26K? On most 747s, it sits directly over the center fuel tank. But this plane's seats were laid out differently. The bomb missed the fuel tank by 2 rows.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Philippine_Airlines_Flight_434",
+          "https://en.wikipedia.org/wiki/Bojinka_plot"
+        ]
+      },
+      {
+        "id": "2026-12-11-mazlan",
+        "title": "Earth's Alien Ambassador",
+        "name": "Seremban, Malaysia",
+        "orangeText": "Capital of Negeri Sembilan, meaning 'nine states'.",
+        "showTriviaPicture": "./assets/December11/mazlan1.jpeg",
+        "credit": "Medium / Perdana Foundation",
+        "p2": "./assets/December11/mazlan1.jpeg",
+        "c2": "Medium / Perdana Foundation",
+        "p3": "./assets/December11/mazlan2.jpeg",
+        "c3": "Hague Institute for Global Justice",
+        "p4": "./assets/December11/mazlan2.jpeg",
+        "c4": "Hague Institute for Global Justice",
+        "lat": 2.7297,
+        "lng": 101.9381,
+        "labelLat": 25,
+        "labelLng": 70,
+        "trivia": "Mazlan Othman, born December 11, 1951, in Seremban, Malaysia. She loved math and science. She won a scholarship to study physics and astrophysics at the University of Otago in New Zealand. In 1981, she was the first woman there to earn a PhD in their physics program.(p)When she returned to Malaysia, the country had ~ no astronomy infrastructure. She helped build the National University of Malaysia's first astrophysics courses, and pushed for a national planetarium. The prime minister put her in charge of building it, and it opened in Kuala Lumpur in 1994. In 2002, she became the founding director-general of Malaysia's National Space Agency. (p)Five years later, Malaysia sent its first astronaut, Sheikh Muszaphar Shukor, to the International Space Station aboard a Russian spacecraft. (n)(n)She also served, twice, as director of the United Nations Office for Outer Space Affairs, which helps countries cooperate in the peaceful use of space.(p)In 2010, she was preparing to speak at a conference about what humanity should do if we discovered extraterrestrial life. Newspapers reported that the UN was about to appoint her Earth's official ambassador to aliens. She denied this, but that's clearly a coverup. Who is talking to all the UFOs visiting Earth? Mazlan.(p)I tried to call her so she could share the truth with me, but, uh, weirdly, she hasn't returned any of my calls.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Mazlan_Othman",
+          "https://en.wikipedia.org/wiki/Planetarium_Negara",
+          "https://web.archive.org/web/20100928031415/http://www.telegraph.co.uk/science/space/8025832/UN-to-appoint-space-ambassador-to-greet-alien-visitors.html"
+        ]
+      },
+      {
+        "id": "2026-12-11-pebbletoad",
+        "title": "The Pebble Toad",
+        "name": "Mount Roraima, Venezuela",
+        "orangeText": "Venezuela, Brazil and Guyana meet on its flat summit.",
+        "showTriviaPicture": "./assets/December11/mud1.jpeg",
+        "credit": "Live Science",
+        "p2": "./assets/December11/mud1.jpeg",
+        "c2": "Live Science",
+        "p3": "./assets/December11/toad1.jpeg",
+        "c3": "Facebook / American Museum of Natural History",
+        "p4": "./assets/December11/toad2.jpeg",
+        "c4": "Featured Creature.com",
+        "p5": "./assets/December11/toad3.jpeg",
+        "c5": "The Kid Should See This",
+        "lat": 5.219,
+        "lng": -60.7636,
+        "labelLat": 30,
+        "labelLng": -90,
+        "trivia": "Happy Mountain Day! (n)(n)~2 billion years ago, massive layers of sand accumulated into huge basins of northern South America. It piled up, year after year, then hardened into sandstone. Slowly (even in geological terms) the land rose up. And then rain gradually started carving away at the rock. (p)What's left are called 'tepuis' (translation: \"house of the gods\"). They're flat-topped blocks of rock with sheer cliffs as high as 3,300 feet (1,000 meters). They sit like islands in the sky, up above the rainforest below. They are isolated worlds ... plants and animals have evolved up here, and some species are found on just a single mountaintop.(p)Like this little guy. This is the pebble toad. He is about the size of a grape. He can't jump very well (maybe an inch), and he is a terrible swimmer. When threatened, he pulls in his legs, stiffens his body, and then throws himself down the side of a hill. He tumbles and bounces like a loose pebble.(p)This is his escape mechanism. He's evolved over generations into something so light and small that the fall doesn't hurt. He sees a predator, then throws himself off the nearest cliff. In 2009, a BBC crew caught it in action ... \"They just curl up and flop.\"",
+        "sources": [
+          "http://news.bbc.co.uk/earth/hi/earth_news/newsid_8307000/8307333.stm",
+          "https://en.wikipedia.org/wiki/Oreophrynella_nigra",
+          "https://en.wikipedia.org/wiki/Tepui"
+        ]
+      },
+      {
+        "id": "2026-12-11-uppervolta",
+        "title": "Upper Volta",
+        "name": "Ouagadougou, Burkina Faso",
+        "orangeText": "Burkina Faso means 'land of upright people'.",
+        "showTriviaPicture": "./assets/December11/map1.jpeg",
+        "credit": "Wikimedia Commons",
+        "p2": "./assets/December11/map2.jpeg",
+        "c2": "Wikipedia",
+        "p3": "./assets/December11/map2.jpeg",
+        "c3": "ResearchGate",
+        "p4": "./assets/December11/map3.jpeg",
+        "c4": "ResearchGate",
+        "p5": "./assets/December11/map3.jpeg",
+        "c5": "ResearchGate",
+        "lat": 12.3714,
+        "lng": -1.5197,
+        "labelLat": 40,
+        "labelLng": -26,
+        "trivia": "For centuries, the Mossi people have lived here, in West Africa. They shared a language and a culture, but not a king. There were 5 Mossi kingdoms, and the strongest was ruled by a king from Ouagadougou. France conquered Ouagadougou in 1896.(p)In 1919, it created a colony called Upper Volta, with Ouagadougou as the capital. ~Half its people were Mossi. The rest belonged to dozens of other groups.(p)In 1932, France changed its mind ... it dissolved Upper Volta. It wanted to move workers out of the area to plantations and railways further south. Its land was split between 3 neighbouring colonies, and the Mossi kingdoms were split along with it. Ouagadougou went to Ivory Coast, Yatenga to French Sudan, Fada N'Gourma to Niger.(p)The Mossi kings spent 15 years asking for their country back, and in 1947, France agreed. Today, December 11, 1958, Upper Volta declared itself a self-governing republic, and in 1984, it took a new name, Burkina Faso.(p)If you lay a map of ethnic groups over Burkina Faso's borders, the lines cut straight through many of them. The country is a mashup of 60+ ethnic groups ... many of whom had no say in what country they became part of.(n)(n)It is one of the most politically unstable countries in the world. There have been 9 successful military coups since 1960, including 2 in 2022.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/French_Upper_Volta",
+          "https://en.wikipedia.org/wiki/Republic_of_Upper_Volta",
+          "https://en.wikipedia.org/wiki/Mossi_Kingdoms"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-11-qian",
+      "2026-12-11-flight434",
+      "2026-12-11-mazlan",
+      "2026-12-11-pebbletoad",
+      "2026-12-11-uppervolta"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

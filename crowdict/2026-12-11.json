@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 58,
+  "sourceDate": "2026-12-11",
+  "sourceUrl": "https://crowdict.com/archive/58",
+  "payload": {
+    "prompts": [
+      {
+        "id": "amphibian",
+        "text": "Name any kind of amphibian",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Frog",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Salamander",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Toad",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Newt",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Axolotl",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Tree frog",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Bullfrog",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Poison dart frog",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Tadpole",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Red-eyed tree frog",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.856
+          ],
+          [
+            2,
+            0.045
+          ],
+          [
+            1,
+            0.04
+          ],
+          [
+            3,
+            0.016
+          ],
+          [
+            4,
+            0.012
+          ]
+        ],
+        "others": 0.031
+      },
+      {
+        "id": "toy-brand",
+        "text": "Name a toy brand",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "LEGO",
+            "band": 4
+          },
+          {
+            "aid": 6,
+            "canonical": "Mattel",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Hasbro",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Barbie",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Hot Wheels",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Fisher-Price",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Play-Doh",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Nerf",
+            "band": 1
+          },
+          {
+            "aid": 56,
+            "canonical": "Disney",
+            "band": 1
+          },
+          {
+            "aid": 93,
+            "canonical": "Jellycat",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.361
+          ],
+          [
+            6,
+            0.147
+          ],
+          [
+            7,
+            0.115
+          ],
+          [
+            1,
+            0.098
+          ],
+          [
+            2,
+            0.045
+          ]
+        ],
+        "others": 0.234
+      },
+      {
+        "id": "un-country-in-africa",
+        "text": "Name a UN member country in Africa",
+        "category": "places",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 45,
+            "canonical": "South Africa",
+            "band": 4
+          },
+          {
+            "aid": 15,
+            "canonical": "Egypt",
+            "band": 3
+          },
+          {
+            "aid": 25,
+            "canonical": "Kenya",
+            "band": 3
+          },
+          {
+            "aid": 38,
+            "canonical": "Nigeria",
+            "band": 2
+          },
+          {
+            "aid": 34,
+            "canonical": "Morocco",
+            "band": 2
+          },
+          {
+            "aid": 19,
+            "canonical": "Ethiopia",
+            "band": 1
+          },
+          {
+            "aid": 22,
+            "canonical": "Ghana",
+            "band": 1
+          },
+          {
+            "aid": 29,
+            "canonical": "Madagascar",
+            "band": 1
+          },
+          {
+            "aid": 44,
+            "canonical": "Somalia",
+            "band": 1
+          },
+          {
+            "aid": 48,
+            "canonical": "Tanzania",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            45,
+            0.225
+          ],
+          [
+            15,
+            0.13
+          ],
+          [
+            25,
+            0.085
+          ],
+          [
+            38,
+            0.085
+          ],
+          [
+            34,
+            0.04
+          ]
+        ],
+        "others": 0.435
+      },
+      {
+        "id": "nfl-mvp-quarterback",
+        "text": "Name an NFL quarterback who won the AP regular-season MVP award",
+        "category": "sport",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Tom Brady",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Patrick Mahomes",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Peyton Manning",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Josh Allen",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Aaron Rodgers",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Joe Montana",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Brett Favre",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Lamar Jackson",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Dan Marino",
+            "band": 1
+          },
+          {
+            "aid": 16,
+            "canonical": "Matthew Stafford",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.621
+          ],
+          [
+            2,
+            0.117
+          ],
+          [
+            1,
+            0.041
+          ],
+          [
+            7,
+            0.034
+          ],
+          [
+            3,
+            0.022
+          ]
+        ],
+        "others": 0.165
+      },
+      {
+        "id": "famous-square",
+        "text": "Name a famous city square or plaza",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Times Square",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Trafalgar Square",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Tiananmen Square",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Red Square",
+            "band": 2
+          },
+          {
+            "aid": 95,
+            "canonical": "Madison Square",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "St. Peter's Square",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Rockefeller Plaza",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Union Square",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "Washington Square Park",
+            "band": 1
+          },
+          {
+            "aid": 26,
+            "canonical": "Leicester Square",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.841
+          ],
+          [
+            3,
+            0.024
+          ],
+          [
+            2,
+            0.018
+          ],
+          [
+            1,
+            0.017
+          ],
+          [
+            95,
+            0.015
+          ]
+        ],
+        "others": 0.085
+      },
+      {
+        "id": "rihanna-song",
+        "text": "Name a Rihanna song",
+        "category": "music",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Umbrella",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Diamonds",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Work",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "We Found Love",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "S&M",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Only Girl (In the World)",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Don't Stop the Music",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Disturbia",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Stay",
+            "band": 1
+          },
+          {
+            "aid": 70,
+            "canonical": "Breakin' Dishes",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.475
+          ],
+          [
+            2,
+            0.233
+          ],
+          [
+            3,
+            0.043
+          ],
+          [
+            1,
+            0.029
+          ],
+          [
+            5,
+            0.024
+          ]
+        ],
+        "others": 0.196
+      },
+      {
+        "id": "fish-kind",
+        "text": "Name a kind of fish",
+        "category": "body",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Salmon",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Goldfish",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Tuna",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Shark",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Clownfish",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Cod",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Trout",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Catfish",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Bass",
+            "band": 1
+          },
+          {
+            "aid": 43,
+            "canonical": "Pufferfish",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.288
+          ],
+          [
+            2,
+            0.169
+          ],
+          [
+            1,
+            0.106
+          ],
+          [
+            3,
+            0.075
+          ],
+          [
+            7,
+            0.062
+          ]
+        ],
+        "others": 0.3
+      },
+      {
+        "id": "action-film",
+        "text": "Name an action movie",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Die Hard",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "John Wick",
+            "band": 3
+          },
+          {
+            "aid": 28,
+            "canonical": "Mission: Impossible",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "The Matrix",
+            "band": 2
+          },
+          {
+            "aid": 38,
+            "canonical": "The Fast and the Furious",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Terminator 2: Judgment Day",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "The Terminator",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "The Dark Knight",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "The Avengers",
+            "band": 1
+          },
+          {
+            "aid": 34,
+            "canonical": "Top Gun",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.085
+          ],
+          [
+            1,
+            0.08
+          ],
+          [
+            28,
+            0.06
+          ],
+          [
+            2,
+            0.05
+          ],
+          [
+            38,
+            0.04
+          ]
+        ],
+        "others": 0.685
+      },
+      {
+        "id": "elvis-song",
+        "text": "Name an Elvis Presley song",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Hound Dog",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Can't Help Falling in Love",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Jailhouse Rock",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Blue Suede Shoes",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "Burning Love",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Heartbreak Hotel",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Love Me Tender",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Suspicious Minds",
+            "band": 1
+          },
+          {
+            "aid": 139,
+            "canonical": "Blue Christmas",
+            "band": 1
+          },
+          {
+            "aid": 142,
+            "canonical": "Love Me",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.298
+          ],
+          [
+            1,
+            0.27
+          ],
+          [
+            2,
+            0.142
+          ],
+          [
+            3,
+            0.051
+          ],
+          [
+            9,
+            0.03
+          ]
+        ],
+        "others": 0.209
+      },
+      {
+        "id": "romantic-comedy",
+        "text": "Name a romantic comedy film",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 4,
+            "canonical": "10 Things I Hate About You",
+            "band": 4
+          },
+          {
+            "aid": 6,
+            "canonical": "How to Lose a Guy in 10 Days",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "When Harry Met Sally",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Love Actually",
+            "band": 2
+          },
+          {
+            "aid": 148,
+            "canonical": "La La Land",
+            "band": 2
+          },
+          {
+            "aid": 0,
+            "canonical": "Pretty Woman",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "Notting Hill",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "The Proposal",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "50 First Dates",
+            "band": 1
+          },
+          {
+            "aid": 25,
+            "canonical": "13 Going on 30",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            4,
+            0.203
+          ],
+          [
+            6,
+            0.112
+          ],
+          [
+            1,
+            0.081
+          ],
+          [
+            2,
+            0.072
+          ],
+          [
+            148,
+            0.062
+          ]
+        ],
+        "others": 0.47
+      }
+    ],
+    "boardVersion": "1b04a70638d8"
+  }
+}

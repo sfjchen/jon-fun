@@ -1,0 +1,2791 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 47,
+  "sourceDate": "2026-12-11",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Celebrities",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Think of an actor who played a vampire. Don't bite me.",
+        "accepted": [
+          "person:Q36767",
+          "person:Q126599",
+          "person:Q37079",
+          "person:Q35332",
+          "person:Q76478",
+          "person:Q41548",
+          "person:Q83492",
+          "person:Q34529",
+          "person:Q180338",
+          "person:xk14-max-schreck",
+          "person:Q862460",
+          "person:Q188772",
+          "person:Q189694",
+          "person:Q484523",
+          "person:Q37175",
+          "person:Q179414",
+          "person:Q172035",
+          "person:xk14-chris-sarandon",
+          "person:Q132952",
+          "person:Q83287",
+          "person:Q295803",
+          "person:Q200534",
+          "person:xk14-peter-facinelli",
+          "person:Q189992",
+          "person:Q234847",
+          "person:xk14-jackson-rathbone",
+          "person:Q235707",
+          "person:Q115541",
+          "person:Q298276",
+          "person:xk14-stuart-townsend",
+          "person:Q11617",
+          "person:Q3308007",
+          "person:xk14-jack-o-connell",
+          "person:Q125106",
+          "person:Q103946",
+          "person:Q450429",
+          "person:Q130447",
+          "person:Q270149",
+          "person:Q183439",
+          "person:Q310637",
+          "person:Q206364",
+          "person:xk14-jacob-anderson",
+          "person:xk14-sam-reid",
+          "person:xk14-james-callis",
+          "person:xk14-graham-mctavish",
+          "person:xk14-olivia-olson",
+          "person:xk14-crispin-freeman",
+          "person:Q42869",
+          "person:Q43874",
+          "person:Q2388576",
+          "person:Q4509",
+          "person:Q19848",
+          "person:Q5450687",
+          "person:Q229775",
+          "person:Q217004",
+          "person:Q313283",
+          "person:Q355168",
+          "new:adrian-pasdar",
+          "new:claes-bang",
+          "new:daniel-gillies",
+          "new:deborah-ann-woll",
+          "new:delphine-seyrig",
+          "new:elizabeth-reaser",
+          "new:george-hamilton",
+          "new:ian-somerhalder",
+          "new:ingrid-pitt",
+          "new:james-marsters",
+          "new:jonathan-frid",
+          "new:joseph-gilgun",
+          "new:kayla-ewell",
+          "new:kayvan-novak",
+          "new:lina-leandersson",
+          "new:mark-proksch",
+          "new:michael-malarkey",
+          "new:nathaniel-buzolic",
+          "new:robert-pattinson",
+          "new:stephen-moyer",
+          "new:vanessa-morgan",
+          "person:david-bowie",
+          "person:Q106418",
+          "person:Q110374",
+          "person:Q123174",
+          "person:Q14752155",
+          "person:Q169982",
+          "person:Q193653",
+          "person:Q199927",
+          "person:Q205278",
+          "person:Q207179",
+          "person:Q208339",
+          "person:Q213574",
+          "person:Q213736",
+          "person:Q219640",
+          "person:Q228603",
+          "person:Q230320",
+          "person:Q231726",
+          "person:Q232120",
+          "person:Q236074",
+          "person:Q272977",
+          "person:Q312385",
+          "person:Q313462",
+          "person:Q361630",
+          "person:Q38119",
+          "person:Q39574",
+          "person:Q4189",
+          "person:Q439315",
+          "person:Q44158",
+          "person:Q484615",
+          "person:Q49561909",
+          "person:Q5212563",
+          "person:Q55419",
+          "person:Q568509",
+          "person:Q722001",
+          "person:Q77035",
+          "person:Q80069",
+          "person:Q82786",
+          "person:Q8965024",
+          "person:xk12-malachi-barton"
+        ],
+        "publisherQuestion": {
+          "text": "Think of an actor who played a vampire. Don't bite me.",
+          "short": "Played a vampire",
+          "seconds": 25,
+          "accept": [
+            "person:Q36767",
+            "person:Q126599",
+            "person:Q37079",
+            "person:Q35332",
+            "person:Q76478",
+            "person:Q41548",
+            "person:Q83492",
+            "person:Q34529",
+            "person:Q180338",
+            "person:xk14-max-schreck",
+            "person:Q862460",
+            "person:Q188772",
+            "person:Q189694",
+            "person:Q484523",
+            "person:Q37175",
+            "person:Q179414",
+            "person:Q172035",
+            "person:xk14-chris-sarandon",
+            "person:Q132952",
+            "person:Q83287",
+            "person:Q295803",
+            "person:Q200534",
+            "person:xk14-peter-facinelli",
+            "person:Q189992",
+            "person:Q234847",
+            "person:xk14-jackson-rathbone",
+            "person:Q235707",
+            "person:Q115541",
+            "person:Q298276",
+            "person:xk14-stuart-townsend",
+            "person:Q11617",
+            "person:Q3308007",
+            "person:xk14-jack-o-connell",
+            "person:Q125106",
+            "person:Q103946",
+            "person:Q450429",
+            "person:Q130447",
+            "person:Q270149",
+            "person:Q183439",
+            "person:Q310637",
+            "person:Q206364",
+            "person:xk14-jacob-anderson",
+            "person:xk14-sam-reid",
+            "person:xk14-james-callis",
+            "person:xk14-graham-mctavish",
+            "person:xk14-olivia-olson",
+            "person:xk14-crispin-freeman",
+            "person:Q42869",
+            "person:Q43874",
+            "person:Q2388576",
+            "person:Q4509",
+            "person:Q19848",
+            "person:Q5450687",
+            "person:Q229775",
+            "person:Q217004",
+            "person:Q313283",
+            "person:Q355168"
+          ],
+          "obvious": [
+            "person:Q36767"
+          ],
+          "top": [
+            "Robert Pattinson",
+            "Kristen Stewart",
+            "Tom Cruise",
+            "Brad Pitt",
+            "Kirsten Dunst",
+            "Antonio Banderas",
+            "Gary Oldman",
+            "Bela Lugosi"
+          ],
+          "obviousName": "Robert Pattinson",
+          "was": [
+            "person:Q45772",
+            "person:Q483118",
+            "person:Q138005",
+            "person:Q23844",
+            "person:Q191084",
+            "person:Q351156",
+            "person:Q3237317",
+            "person:Q3078072",
+            "person:xc-kevin-conroy",
+            "person:xc-will-arnett",
+            "person:Q360477",
+            "person:Q342788",
+            "person:Q193513",
+            "person:Q127113",
+            "person:Q1147551",
+            "person:Q449947",
+            "person:Q2707980",
+            "person:Q333194",
+            "person:Q4115071",
+            "person:Q314569"
+          ],
+          "says": {
+            "person:Q23359": "He played a werewolf.",
+            "person:Q129591": "He hunted vampires, as Van Helsing.",
+            "person:Q65932": "He hunted vampires, as Van Helsing."
+          }
+        }
+      },
+      {
+        "prompt": "Ugh, fine. Who has played Batman in a movie?",
+        "accepted": [
+          "person:Q45772",
+          "person:Q36767",
+          "person:Q483118",
+          "person:Q138005",
+          "person:Q23844",
+          "person:Q191084",
+          "person:Q351156",
+          "person:Q3237317",
+          "person:Q3078072",
+          "person:xc-kevin-conroy",
+          "person:xc-will-arnett",
+          "person:Q360477",
+          "person:Q342788",
+          "person:Q193513",
+          "person:Q127113",
+          "person:Q1147551",
+          "person:Q449947",
+          "person:Q2707980",
+          "person:Q333194",
+          "person:Q4115071",
+          "person:Q314569",
+          "new:ben-affleck",
+          "new:christian-bale",
+          "new:robert-pattinson",
+          "person:Q43416"
+        ],
+        "publisherQuestion": {
+          "text": "Ugh, fine. Who has played Batman in a movie?",
+          "short": "Played Batman",
+          "seconds": 25,
+          "accept": [
+            "person:Q45772",
+            "person:Q36767",
+            "person:Q483118",
+            "person:Q138005",
+            "person:Q23844",
+            "person:Q191084",
+            "person:Q351156",
+            "person:Q3237317",
+            "person:Q3078072",
+            "person:xc-kevin-conroy",
+            "person:xc-will-arnett",
+            "person:Q360477",
+            "person:Q342788",
+            "person:Q193513",
+            "person:Q127113",
+            "person:Q1147551",
+            "person:Q449947",
+            "person:Q2707980",
+            "person:Q333194",
+            "person:Q4115071",
+            "person:Q314569"
+          ],
+          "obvious": [
+            "person:Q45772"
+          ],
+          "top": [
+            "Christian Bale",
+            "Robert Pattinson",
+            "Ben Affleck",
+            "Michael Keaton",
+            "George Clooney",
+            "Val Kilmer",
+            "Adam West",
+            "Lewis Wilson"
+          ],
+          "obviousName": "Christian Bale",
+          "was": [
+            "person:Q126599",
+            "person:Q37079",
+            "person:Q35332",
+            "person:Q76478",
+            "person:Q41548",
+            "person:Q83492",
+            "person:Q34529",
+            "person:Q180338",
+            "person:xk14-max-schreck",
+            "person:Q862460",
+            "person:Q188772",
+            "person:Q189694",
+            "person:Q484523",
+            "person:Q37175",
+            "person:Q179414",
+            "person:Q172035",
+            "person:xk14-chris-sarandon",
+            "person:Q132952",
+            "person:Q83287",
+            "person:Q295803",
+            "person:Q200534",
+            "person:xk14-peter-facinelli",
+            "person:Q189992",
+            "person:Q234847",
+            "person:xk14-jackson-rathbone",
+            "person:Q235707",
+            "person:Q115541",
+            "person:Q298276",
+            "person:xk14-stuart-townsend",
+            "person:Q11617",
+            "person:Q3308007",
+            "person:xk14-jack-o-connell",
+            "person:Q125106",
+            "person:Q103946",
+            "person:Q450429",
+            "person:Q130447",
+            "person:Q270149",
+            "person:Q183439",
+            "person:Q310637",
+            "person:Q206364",
+            "person:xk14-jacob-anderson",
+            "person:xk14-sam-reid",
+            "person:xk14-james-callis",
+            "person:xk14-graham-mctavish",
+            "person:xk14-olivia-olson",
+            "person:xk14-crispin-freeman",
+            "person:Q42869",
+            "person:Q43874",
+            "person:Q2388576",
+            "person:Q4509"
+          ],
+          "says": {
+            "person:heath-ledger": "He played the Joker.",
+            "person:Q185140": "He played the Joker.",
+            "person:Q39792": "He played the Joker.",
+            "person:Q484523": "He played the Joker.",
+            "person:Q295498": "He played Superman.",
+            "person:Q123351": "He played Alfred.",
+            "person:Q48337": "He played Lucius Fox.",
+            "person:Q227129": "She played Catwoman.",
+            "person:Q36301": "She played Catwoman."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Pick a man People named Sexiest Man Alive. Nobody asked me.",
+        "accepted": [
+          "person:Q35332",
+          "person:Q37079",
+          "person:Q37175",
+          "person:Q23844",
+          "person:Q192682",
+          "person:Q54314",
+          "person:Q129591",
+          "person:Q10738",
+          "person:Q342604",
+          "person:Q178348",
+          "person:Q276525",
+          "person:Q3308007",
+          "person:Q313039",
+          "person:xk11-jonathan-bailey",
+          "person:Q315208",
+          "person:Q212518",
+          "person:Q44857",
+          "person:xp-blake-shelton",
+          "person:Q219631",
+          "person:Q10520",
+          "person:Q212064",
+          "person:Q205707",
+          "person:Q175535",
+          "person:Q188955",
+          "person:Q160432",
+          "person:Q483118",
+          "person:Q81520",
+          "person:Q48410",
+          "person:Q81328",
+          "person:Q42101",
+          "person:Q188018",
+          "person:Q49004",
+          "person:sean-connery",
+          "person:Q316064",
+          "person:xk14-harry-hamlin",
+          "person:Q296774",
+          "person:Q42229",
+          "person:Q43416"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a man People named Sexiest Man Alive. Nobody asked me.",
+          "short": "Sexiest Man Alive",
+          "seconds": 25,
+          "accept": [
+            "person:Q35332",
+            "person:Q37079",
+            "person:Q37175",
+            "person:Q23844",
+            "person:Q192682",
+            "person:Q54314",
+            "person:Q129591",
+            "person:Q10738",
+            "person:Q342604",
+            "person:Q178348",
+            "person:Q276525",
+            "person:Q3308007",
+            "person:Q313039",
+            "person:xk11-jonathan-bailey",
+            "person:Q315208",
+            "person:Q212518",
+            "person:Q44857",
+            "person:xp-blake-shelton",
+            "person:Q219631",
+            "person:Q10520",
+            "person:Q212064",
+            "person:Q205707",
+            "person:Q175535",
+            "person:Q188955",
+            "person:Q160432",
+            "person:Q483118",
+            "person:Q81520",
+            "person:Q48410",
+            "person:Q81328",
+            "person:Q42101",
+            "person:Q188018",
+            "person:Q49004",
+            "person:sean-connery",
+            "person:Q316064",
+            "person:xk14-harry-hamlin",
+            "person:Q296774",
+            "person:Q42229"
+          ],
+          "obvious": [
+            "person:Q35332"
+          ],
+          "top": [
+            "Brad Pitt",
+            "Tom Cruise",
+            "Johnny Depp",
+            "George Clooney",
+            "Ryan Reynolds",
+            "Chris Hemsworth",
+            "Hugh Jackman",
+            "Dwayne Johnson"
+          ],
+          "obviousName": "Brad Pitt",
+          "says": {
+            "person:Q38111": "Never named it.",
+            "person:Q208026": "Never named it.",
+            "person:Q19877770": "Never named it.",
+            "person:Q2023710": "Never named it.",
+            "person:Q295498": "Never named it.",
+            "person:Q45229": "Never named it.",
+            "person:Q43416": "Never named it.",
+            "person:Q36767": "Never named it."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Tell me a Mission: Impossible actor. This message will self-destruct.",
+        "accepted": [
+          "person:Q37079",
+          "person:Q310315",
+          "person:Q238464",
+          "person:Q4947838",
+          "person:Q23365",
+          "person:Q295498",
+          "person:Q234959",
+          "person:Q167520",
+          "person:Q106458",
+          "person:Q180560",
+          "person:Q43697",
+          "person:Q229029",
+          "person:Q3395911",
+          "person:Q6159535",
+          "person:xk14-esai-morales",
+          "person:Q170572",
+          "person:Q229112",
+          "person:Q614774",
+          "person:Q233213",
+          "person:Q216793",
+          "person:Q65932",
+          "person:xp-dougray-scott",
+          "person:Q193048",
+          "person:xk14-billy-crudup",
+          "person:Q229426",
+          "person:Q213567",
+          "person:Q208590",
+          "person:Q220918",
+          "person:Q347879",
+          "person:xk14-sean-harris",
+          "person:Q232120",
+          "person:xp-shea-whigham",
+          "person:xk14-greg-tarzan-davis",
+          "person:xk14-henry-czerny",
+          "person:xk14-michael-nyqvist",
+          "person:xk14-tom-hollander",
+          "person:Q231096",
+          "new:peter-graves",
+          "new:tom-cruise",
+          "person:Q294641",
+          "person:Q313956"
+        ],
+        "publisherQuestion": {
+          "text": "Tell me a Mission: Impossible actor. This message will self-destruct.",
+          "short": "Mission: Impossible actor",
+          "seconds": 25,
+          "accept": [
+            "person:Q37079",
+            "person:Q310315",
+            "person:Q238464",
+            "person:Q4947838",
+            "person:Q23365",
+            "person:Q295498",
+            "person:Q234959",
+            "person:Q167520",
+            "person:Q106458",
+            "person:Q180560",
+            "person:Q43697",
+            "person:Q229029",
+            "person:Q3395911",
+            "person:Q6159535",
+            "person:xk14-esai-morales",
+            "person:Q170572",
+            "person:Q229112",
+            "person:Q614774",
+            "person:Q233213",
+            "person:Q216793",
+            "person:Q65932",
+            "person:xp-dougray-scott",
+            "person:Q193048",
+            "person:xk14-billy-crudup",
+            "person:Q229426",
+            "person:Q213567",
+            "person:Q208590",
+            "person:Q220918",
+            "person:Q347879",
+            "person:xk14-sean-harris",
+            "person:Q232120",
+            "person:xp-shea-whigham",
+            "person:xk14-greg-tarzan-davis",
+            "person:xk14-henry-czerny",
+            "person:xk14-michael-nyqvist",
+            "person:xk14-tom-hollander",
+            "person:Q231096"
+          ],
+          "obvious": [
+            "person:Q37079"
+          ],
+          "top": [
+            "Tom Cruise",
+            "Ving Rhames",
+            "Simon Pegg",
+            "Rebecca Ferguson",
+            "Jeremy Renner",
+            "Henry Cavill",
+            "Hayley Atwell",
+            "Jon Voight"
+          ],
+          "obviousName": "Tom Cruise",
+          "says": {
+            "person:Q4547": "Wrong spy. He's Bond.",
+            "person:Q175535": "Wrong spy. He's Jason Bourne.",
+            "person:Q81520": "Wrong spy. He's Bond.",
+            "person:sean-connery": "Wrong spy. He's Bond."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "What actor is in the Ocean's Eleven cast? Make it quick.",
+        "accepted": [
+          "person:Q23844",
+          "person:Q35332",
+          "person:Q175535",
+          "person:Q40523",
+          "person:Q189415",
+          "person:Q272019",
+          "person:Q176323",
+          "person:Q270730",
+          "person:xk14-scott-caan",
+          "person:Q314805",
+          "person:Q287793",
+          "person:xk14-eddie-jemison",
+          "person:xk14-shaobo-qin",
+          "person:frank-sinatra",
+          "person:Q215359",
+          "person:Q297816",
+          "person:Q345517",
+          "person:Q186292",
+          "person:Q235989",
+          "new:henry-silva",
+          "person:Q277978"
+        ],
+        "publisherQuestion": {
+          "text": "What actor is in the Ocean's Eleven cast? Make it quick.",
+          "short": "Ocean's Eleven",
+          "seconds": 25,
+          "accept": [
+            "person:Q23844",
+            "person:Q35332",
+            "person:Q175535",
+            "person:Q40523",
+            "person:Q189415",
+            "person:Q272019",
+            "person:Q176323",
+            "person:Q270730",
+            "person:xk14-scott-caan",
+            "person:Q314805",
+            "person:Q287793",
+            "person:xk14-eddie-jemison",
+            "person:xk14-shaobo-qin",
+            "person:frank-sinatra",
+            "person:Q215359",
+            "person:Q297816",
+            "person:Q345517",
+            "person:Q186292",
+            "person:Q235989"
+          ],
+          "obvious": [
+            "person:Q23844",
+            "person:Q35332"
+          ],
+          "top": [
+            "George Clooney",
+            "Brad Pitt",
+            "Matt Damon",
+            "Julia Roberts",
+            "Andy Garcia",
+            "Don Cheadle",
+            "Bernie Mac",
+            "Casey Affleck"
+          ],
+          "obviousName": "George Clooney",
+          "says": {
+            "person:Q40791": "She's in Ocean's 8.",
+            "person:Q36844": "She's in Ocean's 8.",
+            "person:Q36301": "She's in Ocean's 8.",
+            "person:Q80966": "She's in Ocean's 8.",
+            "person:Q47664": "She's in Ocean's Twelve."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Give me an actor who has been married to Jennifer Aniston. Gossip. Great.",
+        "accepted": [
+          "person:Q35332",
+          "person:xc-justin-theroux"
+        ],
+        "publisherQuestion": {
+          "text": "Give me an actor who has been married to Jennifer Aniston. Gossip. Great.",
+          "short": "Married Jennifer Aniston",
+          "seconds": 25,
+          "accept": [
+            "person:Q35332",
+            "person:xc-justin-theroux"
+          ],
+          "obvious": [
+            "person:Q35332"
+          ],
+          "top": [
+            "Brad Pitt",
+            "Justin Theroux"
+          ],
+          "obviousName": "Brad Pitt",
+          "says": {
+            "person:Q188792": "Only on Friends, as Ross.",
+            "person:matthew-perry": "Only friends. On Friends.",
+            "person:Q186896": "Only friends. On Friends.",
+            "person:Q276525": "Only on Friends.",
+            "person:Q215215": "Dated. Never married.",
+            "person:Q107730": "Dated. Never married.",
+            "person:Q132952": "Only in movies together."
+          }
+        }
+      },
+      {
+        "prompt": "Which Batman actor has won an acting Oscar? I've never won anything.",
+        "accepted": [
+          "person:Q45772",
+          "person:Q23844"
+        ],
+        "publisherQuestion": {
+          "text": "Which Batman actor has won an acting Oscar? I've never won anything.",
+          "short": "Batman with an acting Oscar",
+          "seconds": 25,
+          "accept": [
+            "person:Q45772",
+            "person:Q23844"
+          ],
+          "obvious": [
+            "person:Q45772"
+          ],
+          "top": [
+            "Christian Bale",
+            "George Clooney"
+          ],
+          "obviousName": "Christian Bale",
+          "says": {
+            "person:Q138005": "Nominated for Birdman. Never won.",
+            "person:Q483118": "His Oscars are for writing and producing, not acting.",
+            "person:Q36767": "No Oscar yet.",
+            "person:Q191084": "Never won one.",
+            "person:Q351156": "Never won one.",
+            "person:xc-kevin-conroy": "Never won one.",
+            "person:xc-will-arnett": "Never won one.",
+            "person:heath-ledger": "He won it for the Joker, not Batman.",
+            "person:Q185140": "He won it for the Joker, not Batman.",
+            "person:Q39792": "He won his for other films. He played the Joker."
+          }
+        }
+      },
+      {
+        "prompt": "Name an actor from Interview with the Vampire. Last one. Finally.",
+        "accepted": [
+          "person:Q37079",
+          "person:Q35332",
+          "person:Q76478",
+          "person:Q41548",
+          "person:Q204590",
+          "person:xk14-stephen-rea",
+          "person:Q229029"
+        ],
+        "publisherQuestion": {
+          "text": "Name an actor from Interview with the Vampire. Last one. Finally.",
+          "short": "Interview with the Vampire",
+          "seconds": 25,
+          "accept": [
+            "person:Q37079",
+            "person:Q35332",
+            "person:Q76478",
+            "person:Q41548",
+            "person:Q204590",
+            "person:xk14-stephen-rea",
+            "person:Q229029"
+          ],
+          "obvious": [
+            "person:Q37079",
+            "person:Q35332"
+          ],
+          "top": [
+            "Tom Cruise",
+            "Brad Pitt",
+            "Kirsten Dunst",
+            "Antonio Banderas",
+            "Christian Slater",
+            "Stephen Rea",
+            "Thandiwe Newton"
+          ],
+          "obviousName": "Tom Cruise",
+          "says": {
+            "person:xk14-jacob-anderson": "That's the TV series. Name someone from the 1994 movie.",
+            "person:xk14-sam-reid": "That's the TV series. Name someone from the 1994 movie.",
+            "person:xk14-stuart-townsend": "That's Queen of the Damned, the next one.",
+            "person:Q11617": "That's Queen of the Damned, the next one.",
+            "person:Q36767": "That's Twilight.",
+            "person:Q83492": "That's Dracula."
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "person:Q36767",
+        "label": "Robert Pattinson",
+        "aliases": [
+          "Robert Douglas Thomas Pattinson",
+          "rob pattinson",
+          "rpatz",
+          "r-patz"
+        ]
+      },
+      {
+        "id": "person:Q126599",
+        "label": "Kristen Stewart",
+        "aliases": [
+          "Kristen Jaymes Stewart"
+        ]
+      },
+      {
+        "id": "person:Q37079",
+        "label": "Tom Cruise",
+        "aliases": [
+          "Thomas Cruise Mapother IV",
+          "tom cruz"
+        ]
+      },
+      {
+        "id": "person:Q35332",
+        "label": "Brad Pitt",
+        "aliases": []
+      },
+      {
+        "id": "person:Q76478",
+        "label": "Kirsten Dunst",
+        "aliases": [
+          "Kirsten Caroline Dunst"
+        ]
+      },
+      {
+        "id": "person:Q41548",
+        "label": "Antonio Banderas",
+        "aliases": []
+      },
+      {
+        "id": "person:Q83492",
+        "label": "Gary Oldman",
+        "aliases": [
+          "Gary Leonard Oldman"
+        ]
+      },
+      {
+        "id": "person:Q34529",
+        "label": "Bela Lugosi",
+        "aliases": []
+      },
+      {
+        "id": "person:Q180338",
+        "label": "Christopher Lee",
+        "aliases": [
+          "Christopher Frank Carandini Lee",
+          "Sir Christopher Frank Carandini Lee"
+        ]
+      },
+      {
+        "id": "person:xk14-max-schreck",
+        "label": "Max Schreck",
+        "aliases": []
+      },
+      {
+        "id": "person:Q862460",
+        "label": "Bill Skarsgård",
+        "aliases": [
+          "Bill Istvan Günther Skarsgård"
+        ]
+      },
+      {
+        "id": "person:Q188772",
+        "label": "Willem Dafoe",
+        "aliases": []
+      },
+      {
+        "id": "person:Q189694",
+        "label": "Wesley Snipes",
+        "aliases": [
+          "Wesley Trent Snipes"
+        ]
+      },
+      {
+        "id": "person:Q484523",
+        "label": "Jared Leto",
+        "aliases": []
+      },
+      {
+        "id": "person:Q37175",
+        "label": "Johnny Depp",
+        "aliases": [
+          "John C. Depp II",
+          "John Christopher \"Johnny\" Depp II",
+          "John Depp"
+        ]
+      },
+      {
+        "id": "person:Q179414",
+        "label": "Kate Beckinsale",
+        "aliases": []
+      },
+      {
+        "id": "person:Q172035",
+        "label": "Colin Farrell",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-chris-sarandon",
+        "label": "Chris Sarandon",
+        "aliases": []
+      },
+      {
+        "id": "person:Q132952",
+        "label": "Adam Sandler",
+        "aliases": [
+          "Adam Richard Sandler"
+        ]
+      },
+      {
+        "id": "person:Q83287",
+        "label": "Selena Gomez",
+        "aliases": [
+          "Selena Marie Gomez",
+          "rare beauty"
+        ]
+      },
+      {
+        "id": "person:Q295803",
+        "label": "Tom Hiddleston",
+        "aliases": [
+          "Tom Hiddleston Loki"
+        ]
+      },
+      {
+        "id": "person:Q200534",
+        "label": "Tilda Swinton",
+        "aliases": [
+          "Katherine Matilda \"Tilda\" Swinton",
+          "Katherine Matilda Swinton"
+        ]
+      },
+      {
+        "id": "person:xk14-peter-facinelli",
+        "label": "Peter Facinelli",
+        "aliases": []
+      },
+      {
+        "id": "person:Q189992",
+        "label": "Ashley Greene",
+        "aliases": [
+          "Ashley Greene Khoury",
+          "Ashley Michele Greene"
+        ]
+      },
+      {
+        "id": "person:Q234847",
+        "label": "Nikki Reed",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-jackson-rathbone",
+        "label": "Jackson Rathbone",
+        "aliases": []
+      },
+      {
+        "id": "person:Q235707",
+        "label": "Kellan Lutz",
+        "aliases": []
+      },
+      {
+        "id": "person:Q115541",
+        "label": "Dakota Fanning",
+        "aliases": [
+          "Hannah Dakota Fanning"
+        ]
+      },
+      {
+        "id": "person:Q298276",
+        "label": "Michael Sheen",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-stuart-townsend",
+        "label": "Stuart Townsend",
+        "aliases": []
+      },
+      {
+        "id": "person:Q11617",
+        "label": "Aaliyah",
+        "aliases": [
+          "Baby Girl"
+        ]
+      },
+      {
+        "id": "person:Q3308007",
+        "label": "Michael B. Jordan",
+        "aliases": [
+          "mbj",
+          "michael bakari jordan"
+        ]
+      },
+      {
+        "id": "person:xk14-jack-o-connell",
+        "label": "Jack O'Connell",
+        "aliases": []
+      },
+      {
+        "id": "person:Q125106",
+        "label": "Salma Hayek",
+        "aliases": [
+          "Salma Hayek Pinault"
+        ]
+      },
+      {
+        "id": "person:Q103946",
+        "label": "Kiefer Sutherland",
+        "aliases": []
+      },
+      {
+        "id": "person:Q450429",
+        "label": "Grace Jones",
+        "aliases": []
+      },
+      {
+        "id": "person:Q130447",
+        "label": "Ian Somerhalder",
+        "aliases": []
+      },
+      {
+        "id": "person:Q270149",
+        "label": "Paul Wesley",
+        "aliases": [
+          "Paweł Tomasz Wasilewski"
+        ]
+      },
+      {
+        "id": "person:Q183439",
+        "label": "Nina Dobrev",
+        "aliases": [
+          "Nikolina Kamenova Dobreva"
+        ]
+      },
+      {
+        "id": "person:Q310637",
+        "label": "Alexander Skarsgård",
+        "aliases": [
+          "alex skarsgard"
+        ]
+      },
+      {
+        "id": "person:Q206364",
+        "label": "David Boreanaz",
+        "aliases": [
+          "David Paul Boreanaz"
+        ]
+      },
+      {
+        "id": "person:xk14-jacob-anderson",
+        "label": "Jacob Anderson",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-sam-reid",
+        "label": "Sam Reid",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-james-callis",
+        "label": "James Callis",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-graham-mctavish",
+        "label": "Graham McTavish",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-olivia-olson",
+        "label": "Olivia Olson",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-crispin-freeman",
+        "label": "Crispin Freeman",
+        "aliases": []
+      },
+      {
+        "id": "person:Q42869",
+        "label": "Nicolas Cage",
+        "aliases": [
+          "Nicolas Kim Coppola",
+          "Nic Cage",
+          "Nick Cage",
+          "Nicholas Cage",
+          "Nicolas Coppola",
+          "Nic Coppola"
+        ]
+      },
+      {
+        "id": "person:Q43874",
+        "label": "Eddie Murphy",
+        "aliases": [
+          "Edward Murphy",
+          "Edward Regan Murphy"
+        ]
+      },
+      {
+        "id": "person:Q2388576",
+        "label": "Taika Waititi",
+        "aliases": [
+          "Taika Cohen",
+          "Taika David Cohen",
+          "Taika David Waititi"
+        ]
+      },
+      {
+        "id": "person:Q4509",
+        "label": "Chloë Grace Moretz",
+        "aliases": [
+          "Chloe Moretz"
+        ]
+      },
+      {
+        "id": "person:Q19848",
+        "label": "Lady Gaga",
+        "aliases": [
+          "Stefani Germanotta",
+          "Stefani Joanne Angelina Germanotta",
+          "Mother Monster",
+          "haus labs",
+          "haus laboratories"
+        ]
+      },
+      {
+        "id": "person:Q5450687",
+        "label": "Finn Wittrock",
+        "aliases": []
+      },
+      {
+        "id": "person:Q229775",
+        "label": "Bryce Dallas Howard",
+        "aliases": []
+      },
+      {
+        "id": "person:Q217004",
+        "label": "Josh Hutcherson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q313283",
+        "label": "Jamie Campbell Bower",
+        "aliases": [
+          "Jamie",
+          "James Campbell M Bower",
+          "James Metcalfe Campbell Bower"
+        ]
+      },
+      {
+        "id": "person:Q355168",
+        "label": "Lee Pace",
+        "aliases": [
+          "Lee Grinner Pace"
+        ]
+      },
+      {
+        "id": "new:adrian-pasdar",
+        "label": "Adrian Pasdar",
+        "aliases": []
+      },
+      {
+        "id": "new:claes-bang",
+        "label": "Claes Bang",
+        "aliases": []
+      },
+      {
+        "id": "new:daniel-gillies",
+        "label": "Daniel Gillies",
+        "aliases": []
+      },
+      {
+        "id": "new:deborah-ann-woll",
+        "label": "Deborah Ann Woll",
+        "aliases": []
+      },
+      {
+        "id": "new:delphine-seyrig",
+        "label": "Delphine Seyrig",
+        "aliases": []
+      },
+      {
+        "id": "new:elizabeth-reaser",
+        "label": "Elizabeth Reaser",
+        "aliases": []
+      },
+      {
+        "id": "new:george-hamilton",
+        "label": "George Hamilton",
+        "aliases": []
+      },
+      {
+        "id": "new:ian-somerhalder",
+        "label": "Ian Somerhalder",
+        "aliases": []
+      },
+      {
+        "id": "new:ingrid-pitt",
+        "label": "Ingrid Pitt",
+        "aliases": []
+      },
+      {
+        "id": "new:james-marsters",
+        "label": "James Marsters",
+        "aliases": []
+      },
+      {
+        "id": "new:jonathan-frid",
+        "label": "Jonathan Frid",
+        "aliases": []
+      },
+      {
+        "id": "new:joseph-gilgun",
+        "label": "Joseph Gilgun",
+        "aliases": []
+      },
+      {
+        "id": "new:kayla-ewell",
+        "label": "Kayla Ewell",
+        "aliases": []
+      },
+      {
+        "id": "new:kayvan-novak",
+        "label": "Kayvan Novak",
+        "aliases": []
+      },
+      {
+        "id": "new:lina-leandersson",
+        "label": "Lina Leandersson",
+        "aliases": []
+      },
+      {
+        "id": "new:mark-proksch",
+        "label": "Mark Proksch",
+        "aliases": []
+      },
+      {
+        "id": "new:michael-malarkey",
+        "label": "Michael Malarkey",
+        "aliases": []
+      },
+      {
+        "id": "new:nathaniel-buzolic",
+        "label": "Nathaniel Buzolic",
+        "aliases": []
+      },
+      {
+        "id": "new:robert-pattinson",
+        "label": "Robert Pattinson",
+        "aliases": []
+      },
+      {
+        "id": "new:stephen-moyer",
+        "label": "Stephen Moyer",
+        "aliases": []
+      },
+      {
+        "id": "new:vanessa-morgan",
+        "label": "Vanessa Morgan",
+        "aliases": []
+      },
+      {
+        "id": "person:david-bowie",
+        "label": "David Bowie",
+        "aliases": [
+          "Bowie",
+          "David Robert Jones",
+          "Ziggy Stardust",
+          "David Bowey",
+          "Thin White Duke",
+          "Halloween Jack",
+          "David Jones",
+          "Davy Jones"
+        ]
+      },
+      {
+        "id": "person:Q106418",
+        "label": "Catherine Deneuve",
+        "aliases": [
+          "Catherine Dorléac"
+        ]
+      },
+      {
+        "id": "person:Q110374",
+        "label": "Bill Paxton",
+        "aliases": [
+          "Wild Bill",
+          "William \"Bill\" Paxton",
+          "William Archibald Paxton",
+          "William Paxton"
+        ]
+      },
+      {
+        "id": "person:Q123174",
+        "label": "Vanessa Hudgens",
+        "aliases": []
+      },
+      {
+        "id": "person:Q14752155",
+        "label": "Pedro Pascal",
+        "aliases": [
+          "José Pedro Balmaceda Pascal"
+        ]
+      },
+      {
+        "id": "person:Q169982",
+        "label": "Gerard Butler",
+        "aliases": [
+          "Gerard James Butler"
+        ]
+      },
+      {
+        "id": "person:Q193653",
+        "label": "Jack Palance",
+        "aliases": [
+          "Jack Brazzo",
+          "Volodymyr Palahniuk",
+          "Walter J. Palance",
+          "Walter Jack Palance",
+          "Walter Palance"
+        ]
+      },
+      {
+        "id": "person:Q199927",
+        "label": "Alyson Hannigan",
+        "aliases": [
+          "Allison Hannigan",
+          "Allison Lee Hannigan",
+          "Alyson Lee Hannigan",
+          "Alyson Lee Hannigan Denisof"
+        ]
+      },
+      {
+        "id": "person:Q205278",
+        "label": "Dominic Purcell",
+        "aliases": [
+          "Dominic Haakon Myrtved Purcell"
+        ]
+      },
+      {
+        "id": "person:Q207179",
+        "label": "Bill Nighy",
+        "aliases": [
+          "William Francis \"Bill\" Nighy"
+        ]
+      },
+      {
+        "id": "person:Q208339",
+        "label": "Kristanna Loken",
+        "aliases": [
+          "Kristanna Sommer Loken"
+        ]
+      },
+      {
+        "id": "person:Q213574",
+        "label": "Rutger Hauer",
+        "aliases": [
+          "Rutger Oelsen Hauer"
+        ]
+      },
+      {
+        "id": "person:Q213736",
+        "label": "Bridgit Mendler",
+        "aliases": [
+          "Bridgit Claire Mendler"
+        ]
+      },
+      {
+        "id": "person:Q219640",
+        "label": "Vincent Price",
+        "aliases": [
+          "Vincent Leonard Price, Jr."
+        ]
+      },
+      {
+        "id": "person:Q228603",
+        "label": "Saoirse Ronan",
+        "aliases": [
+          "sersha ronan"
+        ]
+      },
+      {
+        "id": "person:Q230320",
+        "label": "Julie Benz",
+        "aliases": [
+          "Julie M. Benz",
+          "Julie Marie Benz",
+          "Julie Marie Benz Orosco"
+        ]
+      },
+      {
+        "id": "person:Q231726",
+        "label": "Hailee Steinfeld",
+        "aliases": []
+      },
+      {
+        "id": "person:Q232120",
+        "label": "Angela Bassett",
+        "aliases": [
+          "Angela Evelyn Bassett"
+        ]
+      },
+      {
+        "id": "person:Q236074",
+        "label": "Cam Gigandet",
+        "aliases": [
+          "Cam Joslin Gigandet",
+          "Cameron Joslin Gigandet"
+        ]
+      },
+      {
+        "id": "person:Q272977",
+        "label": "Robert Patrick",
+        "aliases": [
+          "Robert Hammond Patrick"
+        ]
+      },
+      {
+        "id": "person:Q312385",
+        "label": "Matt Smith",
+        "aliases": []
+      },
+      {
+        "id": "person:Q313462",
+        "label": "Joseph Morgan",
+        "aliases": [
+          "Joseph Martin",
+          "Joseph Martin Morgan"
+        ]
+      },
+      {
+        "id": "person:Q361630",
+        "label": "Richard Roxburgh",
+        "aliases": []
+      },
+      {
+        "id": "person:Q38119",
+        "label": "Daniel Radcliffe",
+        "aliases": [
+          "Dan Radcliffe"
+        ]
+      },
+      {
+        "id": "person:Q39574",
+        "label": "Candice King",
+        "aliases": [
+          "Candice Accola",
+          "Candice Rene Accola",
+          "Candice Rene King"
+        ]
+      },
+      {
+        "id": "person:Q4189",
+        "label": "Claire Holt",
+        "aliases": [
+          "Claire Rhiannon Holt",
+          "Claire Rhiannon Serenity Holt",
+          "Claire Rhiannon Serenity Holt-Joblon"
+        ]
+      },
+      {
+        "id": "person:Q439315",
+        "label": "Jemaine Clement",
+        "aliases": []
+      },
+      {
+        "id": "person:Q44158",
+        "label": "Dave Bautista",
+        "aliases": [
+          "Batista",
+          "David Bautista",
+          "David Michael Baustista",
+          "david michael bautista jr"
+        ]
+      },
+      {
+        "id": "person:Q484615",
+        "label": "Ethan Hawke",
+        "aliases": [
+          "Ethan Green Hawke"
+        ]
+      },
+      {
+        "id": "person:Q49561909",
+        "label": "Sydney Sweeney",
+        "aliases": []
+      },
+      {
+        "id": "person:Q5212563",
+        "label": "Damion Poitier",
+        "aliases": []
+      },
+      {
+        "id": "person:Q55419",
+        "label": "Klaus Kinski",
+        "aliases": [
+          "Kinski, Klaus",
+          "Klaus Günter Karl Nakszynski"
+        ]
+      },
+      {
+        "id": "person:Q568509",
+        "label": "Theo James",
+        "aliases": []
+      },
+      {
+        "id": "person:Q722001",
+        "label": "Luke Evans",
+        "aliases": []
+      },
+      {
+        "id": "person:Q77035",
+        "label": "Udo Kier",
+        "aliases": [
+          "Udo Kierspe"
+        ]
+      },
+      {
+        "id": "person:Q80069",
+        "label": "Megan Fox",
+        "aliases": [
+          "Megan Denise Fox"
+        ]
+      },
+      {
+        "id": "person:Q82786",
+        "label": "Leslie Nielsen",
+        "aliases": []
+      },
+      {
+        "id": "person:Q8965024",
+        "label": "Greeicy",
+        "aliases": [
+          "Greeicy Rendón"
+        ]
+      },
+      {
+        "id": "person:xk12-malachi-barton",
+        "label": "Malachi Barton",
+        "aliases": []
+      },
+      {
+        "id": "person:Q45772",
+        "label": "Christian Bale",
+        "aliases": [
+          "Christian Charles Philip Bale",
+          "Christian Charles Phillip Bale",
+          "Christian Morgan Bale"
+        ]
+      },
+      {
+        "id": "person:Q483118",
+        "label": "Ben Affleck",
+        "aliases": [
+          "Ben Affleck-Boldt",
+          "Benjamin Affleck-Boldt",
+          "Benjamin Géza Affleck",
+          "Benjamin Géza Affleck-Boldt"
+        ]
+      },
+      {
+        "id": "person:Q138005",
+        "label": "Michael Keaton",
+        "aliases": [
+          "mike keaton",
+          "michael john douglas"
+        ]
+      },
+      {
+        "id": "person:Q23844",
+        "label": "George Clooney",
+        "aliases": [
+          "George Timothy Clooney"
+        ]
+      },
+      {
+        "id": "person:Q191084",
+        "label": "Val Kilmer",
+        "aliases": [
+          "Val Edward Kilmer"
+        ]
+      },
+      {
+        "id": "person:Q351156",
+        "label": "Adam West",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3237317",
+        "label": "Lewis Wilson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q3078072",
+        "label": "Robert Lowery",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-kevin-conroy",
+        "label": "Kevin Conroy",
+        "aliases": []
+      },
+      {
+        "id": "person:xc-will-arnett",
+        "label": "Will Arnett",
+        "aliases": []
+      },
+      {
+        "id": "person:Q360477",
+        "label": "Peter Weller",
+        "aliases": []
+      },
+      {
+        "id": "person:Q342788",
+        "label": "Bruce Greenwood",
+        "aliases": []
+      },
+      {
+        "id": "person:Q193513",
+        "label": "Jensen Ackles",
+        "aliases": [
+          "Jensen Ross Ackles"
+        ]
+      },
+      {
+        "id": "person:Q127113",
+        "label": "Jason O'Mara",
+        "aliases": []
+      },
+      {
+        "id": "person:Q1147551",
+        "label": "Troy Baker",
+        "aliases": []
+      },
+      {
+        "id": "person:Q449947",
+        "label": "Diedrich Bader",
+        "aliases": []
+      },
+      {
+        "id": "person:Q2707980",
+        "label": "Rino Romano",
+        "aliases": []
+      },
+      {
+        "id": "person:Q333194",
+        "label": "Koichi Yamadera",
+        "aliases": []
+      },
+      {
+        "id": "person:Q4115071",
+        "label": "Roger Craig Smith",
+        "aliases": []
+      },
+      {
+        "id": "person:Q314569",
+        "label": "Ben McKenzie",
+        "aliases": []
+      },
+      {
+        "id": "new:ben-affleck",
+        "label": "Ben Affleck",
+        "aliases": []
+      },
+      {
+        "id": "new:christian-bale",
+        "label": "Christian Bale",
+        "aliases": []
+      },
+      {
+        "id": "person:Q43416",
+        "label": "Keanu Reeves",
+        "aliases": [
+          "K.C. Reeves",
+          "Keanu Charles Reeves"
+        ]
+      },
+      {
+        "id": "person:Q192682",
+        "label": "Ryan Reynolds",
+        "aliases": [
+          "Golfian",
+          "Ryan Rodney Reynolds",
+          "Ryan Reynolds Deadpool"
+        ]
+      },
+      {
+        "id": "person:Q54314",
+        "label": "Chris Hemsworth",
+        "aliases": [
+          "christopher hemsworth",
+          "chris h"
+        ]
+      },
+      {
+        "id": "person:Q129591",
+        "label": "Hugh Jackman",
+        "aliases": []
+      },
+      {
+        "id": "person:Q10738",
+        "label": "Dwayne Johnson",
+        "aliases": [
+          "Dwayne The Rock Johnson",
+          "The Rock",
+          "dwayne the rock johnson",
+          "dwayne the rock",
+          "dwane the rock",
+          "Rocky Maivia",
+          "a rocha"
+        ]
+      },
+      {
+        "id": "person:Q342604",
+        "label": "Idris Elba",
+        "aliases": [
+          "Big Driis the Londoner",
+          "DJ Big Driis",
+          "Idrissa Akuna Elba Obe"
+        ]
+      },
+      {
+        "id": "person:Q178348",
+        "label": "Chris Evans",
+        "aliases": [
+          "christopher evans",
+          "chris evans captain america",
+          "christopher robert evans"
+        ]
+      },
+      {
+        "id": "person:Q276525",
+        "label": "Paul Rudd",
+        "aliases": [
+          "Paul Stephen Rudd"
+        ]
+      },
+      {
+        "id": "person:Q313039",
+        "label": "John Krasinski",
+        "aliases": [
+          "John Burke Krasinski"
+        ]
+      },
+      {
+        "id": "person:xk11-jonathan-bailey",
+        "label": "Jonathan Bailey",
+        "aliases": []
+      },
+      {
+        "id": "person:Q315208",
+        "label": "Noah Wyle",
+        "aliases": [
+          "Noah Strausser Speer Wyle"
+        ]
+      },
+      {
+        "id": "person:Q212518",
+        "label": "Patrick Dempsey",
+        "aliases": [
+          "Patrick Galen Dempsey"
+        ]
+      },
+      {
+        "id": "person:Q44857",
+        "label": "John Legend",
+        "aliases": [
+          "John Stephens"
+        ]
+      },
+      {
+        "id": "person:xp-blake-shelton",
+        "label": "Blake Shelton",
+        "aliases": []
+      },
+      {
+        "id": "person:Q219631",
+        "label": "Adam Levine",
+        "aliases": [
+          "Adam Noah Levine"
+        ]
+      },
+      {
+        "id": "person:Q10520",
+        "label": "David Beckham",
+        "aliases": [
+          "David Robert Joseph Beckham",
+          "Sir David Beckham",
+          "Sir David Robert Joseph Beckham",
+          "Becks",
+          "Beckam",
+          "david beckham footballer"
+        ]
+      },
+      {
+        "id": "person:Q212064",
+        "label": "Channing Tatum",
+        "aliases": [
+          "Channing Matthew Tatum"
+        ]
+      },
+      {
+        "id": "person:Q205707",
+        "label": "Bradley Cooper",
+        "aliases": [
+          "Bradley Charles Cooper",
+          "Brad Cooper",
+          "B Cooper"
+        ]
+      },
+      {
+        "id": "person:Q175535",
+        "label": "Matt Damon",
+        "aliases": [
+          "Matthew Paige Damon"
+        ]
+      },
+      {
+        "id": "person:Q188955",
+        "label": "Matthew McConaughey",
+        "aliases": [
+          "matt mcconaughey",
+          "mcconaughy",
+          "mcconaughay"
+        ]
+      },
+      {
+        "id": "person:Q160432",
+        "label": "Jude Law",
+        "aliases": []
+      },
+      {
+        "id": "person:Q81520",
+        "label": "Pierce Brosnan",
+        "aliases": []
+      },
+      {
+        "id": "person:Q48410",
+        "label": "Richard Gere",
+        "aliases": [
+          "Richard Tiffany Gere"
+        ]
+      },
+      {
+        "id": "person:Q81328",
+        "label": "Harrison Ford",
+        "aliases": []
+      },
+      {
+        "id": "person:Q42101",
+        "label": "Denzel Washington",
+        "aliases": []
+      },
+      {
+        "id": "person:Q188018",
+        "label": "Nick Nolte",
+        "aliases": [
+          "Nicholas King Nolte"
+        ]
+      },
+      {
+        "id": "person:Q49004",
+        "label": "Patrick Swayze",
+        "aliases": []
+      },
+      {
+        "id": "person:sean-connery",
+        "label": "Sean Connery",
+        "aliases": [
+          "sir sean connery"
+        ]
+      },
+      {
+        "id": "person:Q316064",
+        "label": "John F. Kennedy Jr.",
+        "aliases": [
+          "JFK Jr.",
+          "John Fitzgerald Kennedy Jr.",
+          "John Kennedy Jr.",
+          "John-John"
+        ]
+      },
+      {
+        "id": "person:xk14-harry-hamlin",
+        "label": "Harry Hamlin",
+        "aliases": []
+      },
+      {
+        "id": "person:Q296774",
+        "label": "Mark Harmon",
+        "aliases": [
+          "Thomas Mark Harmon"
+        ]
+      },
+      {
+        "id": "person:Q42229",
+        "label": "Mel Gibson",
+        "aliases": []
+      },
+      {
+        "id": "person:Q310315",
+        "label": "Ving Rhames",
+        "aliases": [
+          "Irving R. Rhames"
+        ]
+      },
+      {
+        "id": "person:Q238464",
+        "label": "Simon Pegg",
+        "aliases": [
+          "Simon J. Pegg",
+          "Simon J. Pegg Beckingham",
+          "Simon John Pegg Beckingham",
+          "Simon Jonathan Pegg",
+          "Simon Jonathan Pegg Beckingham"
+        ]
+      },
+      {
+        "id": "person:Q4947838",
+        "label": "Rebecca Ferguson",
+        "aliases": [
+          "Rebecca Ferguson Sundström"
+        ]
+      },
+      {
+        "id": "person:Q23365",
+        "label": "Jeremy Renner",
+        "aliases": []
+      },
+      {
+        "id": "person:Q295498",
+        "label": "Henry Cavill",
+        "aliases": []
+      },
+      {
+        "id": "person:Q234959",
+        "label": "Hayley Atwell",
+        "aliases": []
+      },
+      {
+        "id": "person:Q167520",
+        "label": "Jon Voight",
+        "aliases": [
+          "John Vincent Voight",
+          "John Voight",
+          "Jon Vincent Voight",
+          "Jonathan Voight"
+        ]
+      },
+      {
+        "id": "person:Q106458",
+        "label": "Emmanuelle Béart",
+        "aliases": []
+      },
+      {
+        "id": "person:Q180560",
+        "label": "Philip Seymour Hoffman",
+        "aliases": [
+          "Philip Hoffman",
+          "Phil Hoffman"
+        ]
+      },
+      {
+        "id": "person:Q43697",
+        "label": "Jean Reno",
+        "aliases": []
+      },
+      {
+        "id": "person:Q229029",
+        "label": "Thandiwe Newton",
+        "aliases": [
+          "Melanie Thandiwe \"Thandie\" Newton",
+          "Melanie Thandiwe Newton Parker",
+          "Thandie Newton"
+        ]
+      },
+      {
+        "id": "person:Q3395911",
+        "label": "Pom Klementieff",
+        "aliases": []
+      },
+      {
+        "id": "person:Q6159535",
+        "label": "Vanessa Kirby",
+        "aliases": [
+          "Vanessa Noola Kirby"
+        ]
+      },
+      {
+        "id": "person:xk14-esai-morales",
+        "label": "Esai Morales",
+        "aliases": []
+      },
+      {
+        "id": "person:Q170572",
+        "label": "Alec Baldwin",
+        "aliases": []
+      },
+      {
+        "id": "person:Q229112",
+        "label": "Michelle Monaghan",
+        "aliases": []
+      },
+      {
+        "id": "person:Q614774",
+        "label": "Maggie Q",
+        "aliases": [
+          "Margaret Denise Quigley"
+        ]
+      },
+      {
+        "id": "person:Q233213",
+        "label": "Paula Patton",
+        "aliases": [
+          "Paula Maxine Patton"
+        ]
+      },
+      {
+        "id": "person:Q216793",
+        "label": "Josh Holloway",
+        "aliases": [
+          "Josh Lee Holloway",
+          "Joshua Lee Holloway"
+        ]
+      },
+      {
+        "id": "person:Q65932",
+        "label": "Anthony Hopkins",
+        "aliases": [
+          "Sir Anthony Philip Hopkins"
+        ]
+      },
+      {
+        "id": "person:xp-dougray-scott",
+        "label": "Dougray Scott",
+        "aliases": []
+      },
+      {
+        "id": "person:Q193048",
+        "label": "Laurence Fishburne",
+        "aliases": [
+          "larry fishburne"
+        ]
+      },
+      {
+        "id": "person:xk14-billy-crudup",
+        "label": "Billy Crudup",
+        "aliases": []
+      },
+      {
+        "id": "person:Q229426",
+        "label": "Keri Russell",
+        "aliases": []
+      },
+      {
+        "id": "person:Q213567",
+        "label": "Jonathan Rhys Meyers",
+        "aliases": [
+          "Jonathan Michael Francis O'Keeffe"
+        ]
+      },
+      {
+        "id": "person:Q208590",
+        "label": "Kristin Scott Thomas",
+        "aliases": [
+          "Dame Kristin Ann Scott Thomas",
+          "Dame Kristin Scott Thomas"
+        ]
+      },
+      {
+        "id": "person:Q220918",
+        "label": "Emilio Estevez",
+        "aliases": []
+      },
+      {
+        "id": "person:Q347879",
+        "label": "Vanessa Redgrave",
+        "aliases": [
+          "Dame Vanessa Redgrave"
+        ]
+      },
+      {
+        "id": "person:xk14-sean-harris",
+        "label": "Sean Harris",
+        "aliases": []
+      },
+      {
+        "id": "person:xp-shea-whigham",
+        "label": "Shea Whigham",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-greg-tarzan-davis",
+        "label": "Greg Tarzan Davis",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-henry-czerny",
+        "label": "Henry Czerny",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-michael-nyqvist",
+        "label": "Michael Nyqvist",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-tom-hollander",
+        "label": "Tom Hollander",
+        "aliases": []
+      },
+      {
+        "id": "person:Q231096",
+        "label": "Léa Seydoux",
+        "aliases": []
+      },
+      {
+        "id": "new:peter-graves",
+        "label": "Peter Graves",
+        "aliases": []
+      },
+      {
+        "id": "new:tom-cruise",
+        "label": "Tom Cruise",
+        "aliases": []
+      },
+      {
+        "id": "person:Q294641",
+        "label": "Martin Landau",
+        "aliases": [
+          "Martin James Landau"
+        ]
+      },
+      {
+        "id": "person:Q313956",
+        "label": "Anil Kapoor",
+        "aliases": [
+          "anil"
+        ]
+      },
+      {
+        "id": "person:Q40523",
+        "label": "Julia Roberts",
+        "aliases": [
+          "Julia Fiona Roberts"
+        ]
+      },
+      {
+        "id": "person:Q189415",
+        "label": "Andy Garcia",
+        "aliases": []
+      },
+      {
+        "id": "person:Q272019",
+        "label": "Don Cheadle",
+        "aliases": [
+          "Donald Frank Cheadle"
+        ]
+      },
+      {
+        "id": "person:Q176323",
+        "label": "Bernie Mac",
+        "aliases": [
+          "Bernard Jeffrey McCullough",
+          "Bernard McCullough"
+        ]
+      },
+      {
+        "id": "person:Q270730",
+        "label": "Casey Affleck",
+        "aliases": [
+          "Caleb Casey Affleck",
+          "Caleb Casey McGuire Affleck-Boldt"
+        ]
+      },
+      {
+        "id": "person:xk14-scott-caan",
+        "label": "Scott Caan",
+        "aliases": []
+      },
+      {
+        "id": "person:Q314805",
+        "label": "Elliott Gould",
+        "aliases": []
+      },
+      {
+        "id": "person:Q287793",
+        "label": "Carl Reiner",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-eddie-jemison",
+        "label": "Eddie Jemison",
+        "aliases": []
+      },
+      {
+        "id": "person:xk14-shaobo-qin",
+        "label": "Shaobo Qin",
+        "aliases": []
+      },
+      {
+        "id": "person:frank-sinatra",
+        "label": "Frank Sinatra",
+        "aliases": [
+          "Sinatra",
+          "Ol' Blue Eyes",
+          "Francis Albert Sinatra",
+          "Old Blue Eyes"
+        ]
+      },
+      {
+        "id": "person:Q215359",
+        "label": "Dean Martin",
+        "aliases": [
+          "Dino Martini",
+          "Dino Paul Crocetti"
+        ]
+      },
+      {
+        "id": "person:Q297816",
+        "label": "Sammy Davis Jr.",
+        "aliases": [
+          "Samuel George Davis Jr."
+        ]
+      },
+      {
+        "id": "person:Q345517",
+        "label": "Peter Lawford",
+        "aliases": []
+      },
+      {
+        "id": "person:Q186292",
+        "label": "Joey Bishop",
+        "aliases": []
+      },
+      {
+        "id": "person:Q235989",
+        "label": "Angie Dickinson",
+        "aliases": []
+      },
+      {
+        "id": "new:henry-silva",
+        "label": "Henry Silva",
+        "aliases": []
+      },
+      {
+        "id": "person:Q277978",
+        "label": "Topher Grace",
+        "aliases": [
+          "Christopher Grace"
+        ]
+      },
+      {
+        "id": "person:xc-justin-theroux",
+        "label": "Justin Theroux",
+        "aliases": [
+          "justin thoreaux",
+          "justin thereaux",
+          "justin therou"
+        ]
+      },
+      {
+        "id": "person:Q204590",
+        "label": "Christian Slater",
+        "aliases": [
+          "Christian Michael Leonard Slater"
+        ]
+      },
+      {
+        "id": "person:xk14-stephen-rea",
+        "label": "Stephen Rea",
+        "aliases": []
+      }
+    ],
+    "publisherDay": {
+      "n": 47,
+      "v": 2,
+      "start": "t_person",
+      "questions": [
+        {
+          "text": "Think of an actor who played a vampire. Don't bite me.",
+          "short": "Played a vampire",
+          "seconds": 25,
+          "accept": [
+            "person:Q36767",
+            "person:Q126599",
+            "person:Q37079",
+            "person:Q35332",
+            "person:Q76478",
+            "person:Q41548",
+            "person:Q83492",
+            "person:Q34529",
+            "person:Q180338",
+            "person:xk14-max-schreck",
+            "person:Q862460",
+            "person:Q188772",
+            "person:Q189694",
+            "person:Q484523",
+            "person:Q37175",
+            "person:Q179414",
+            "person:Q172035",
+            "person:xk14-chris-sarandon",
+            "person:Q132952",
+            "person:Q83287",
+            "person:Q295803",
+            "person:Q200534",
+            "person:xk14-peter-facinelli",
+            "person:Q189992",
+            "person:Q234847",
+            "person:xk14-jackson-rathbone",
+            "person:Q235707",
+            "person:Q115541",
+            "person:Q298276",
+            "person:xk14-stuart-townsend",
+            "person:Q11617",
+            "person:Q3308007",
+            "person:xk14-jack-o-connell",
+            "person:Q125106",
+            "person:Q103946",
+            "person:Q450429",
+            "person:Q130447",
+            "person:Q270149",
+            "person:Q183439",
+            "person:Q310637",
+            "person:Q206364",
+            "person:xk14-jacob-anderson",
+            "person:xk14-sam-reid",
+            "person:xk14-james-callis",
+            "person:xk14-graham-mctavish",
+            "person:xk14-olivia-olson",
+            "person:xk14-crispin-freeman",
+            "person:Q42869",
+            "person:Q43874",
+            "person:Q2388576",
+            "person:Q4509",
+            "person:Q19848",
+            "person:Q5450687",
+            "person:Q229775",
+            "person:Q217004",
+            "person:Q313283",
+            "person:Q355168"
+          ],
+          "obvious": [
+            "person:Q36767"
+          ],
+          "top": [
+            "Robert Pattinson",
+            "Kristen Stewart",
+            "Tom Cruise",
+            "Brad Pitt",
+            "Kirsten Dunst",
+            "Antonio Banderas",
+            "Gary Oldman",
+            "Bela Lugosi"
+          ],
+          "obviousName": "Robert Pattinson",
+          "was": [
+            "person:Q45772",
+            "person:Q483118",
+            "person:Q138005",
+            "person:Q23844",
+            "person:Q191084",
+            "person:Q351156",
+            "person:Q3237317",
+            "person:Q3078072",
+            "person:xc-kevin-conroy",
+            "person:xc-will-arnett",
+            "person:Q360477",
+            "person:Q342788",
+            "person:Q193513",
+            "person:Q127113",
+            "person:Q1147551",
+            "person:Q449947",
+            "person:Q2707980",
+            "person:Q333194",
+            "person:Q4115071",
+            "person:Q314569"
+          ],
+          "says": {
+            "person:Q23359": "He played a werewolf.",
+            "person:Q129591": "He hunted vampires, as Van Helsing.",
+            "person:Q65932": "He hunted vampires, as Van Helsing."
+          }
+        },
+        {
+          "text": "Ugh, fine. Who has played Batman in a movie?",
+          "short": "Played Batman",
+          "seconds": 25,
+          "accept": [
+            "person:Q45772",
+            "person:Q36767",
+            "person:Q483118",
+            "person:Q138005",
+            "person:Q23844",
+            "person:Q191084",
+            "person:Q351156",
+            "person:Q3237317",
+            "person:Q3078072",
+            "person:xc-kevin-conroy",
+            "person:xc-will-arnett",
+            "person:Q360477",
+            "person:Q342788",
+            "person:Q193513",
+            "person:Q127113",
+            "person:Q1147551",
+            "person:Q449947",
+            "person:Q2707980",
+            "person:Q333194",
+            "person:Q4115071",
+            "person:Q314569"
+          ],
+          "obvious": [
+            "person:Q45772"
+          ],
+          "top": [
+            "Christian Bale",
+            "Robert Pattinson",
+            "Ben Affleck",
+            "Michael Keaton",
+            "George Clooney",
+            "Val Kilmer",
+            "Adam West",
+            "Lewis Wilson"
+          ],
+          "obviousName": "Christian Bale",
+          "was": [
+            "person:Q126599",
+            "person:Q37079",
+            "person:Q35332",
+            "person:Q76478",
+            "person:Q41548",
+            "person:Q83492",
+            "person:Q34529",
+            "person:Q180338",
+            "person:xk14-max-schreck",
+            "person:Q862460",
+            "person:Q188772",
+            "person:Q189694",
+            "person:Q484523",
+            "person:Q37175",
+            "person:Q179414",
+            "person:Q172035",
+            "person:xk14-chris-sarandon",
+            "person:Q132952",
+            "person:Q83287",
+            "person:Q295803",
+            "person:Q200534",
+            "person:xk14-peter-facinelli",
+            "person:Q189992",
+            "person:Q234847",
+            "person:xk14-jackson-rathbone",
+            "person:Q235707",
+            "person:Q115541",
+            "person:Q298276",
+            "person:xk14-stuart-townsend",
+            "person:Q11617",
+            "person:Q3308007",
+            "person:xk14-jack-o-connell",
+            "person:Q125106",
+            "person:Q103946",
+            "person:Q450429",
+            "person:Q130447",
+            "person:Q270149",
+            "person:Q183439",
+            "person:Q310637",
+            "person:Q206364",
+            "person:xk14-jacob-anderson",
+            "person:xk14-sam-reid",
+            "person:xk14-james-callis",
+            "person:xk14-graham-mctavish",
+            "person:xk14-olivia-olson",
+            "person:xk14-crispin-freeman",
+            "person:Q42869",
+            "person:Q43874",
+            "person:Q2388576",
+            "person:Q4509"
+          ],
+          "says": {
+            "person:heath-ledger": "He played the Joker.",
+            "person:Q185140": "He played the Joker.",
+            "person:Q39792": "He played the Joker.",
+            "person:Q484523": "He played the Joker.",
+            "person:Q295498": "He played Superman.",
+            "person:Q123351": "He played Alfred.",
+            "person:Q48337": "He played Lucius Fox.",
+            "person:Q227129": "She played Catwoman.",
+            "person:Q36301": "She played Catwoman."
+          },
+          "closed": true
+        },
+        {
+          "text": "Pick a man People named Sexiest Man Alive. Nobody asked me.",
+          "short": "Sexiest Man Alive",
+          "seconds": 25,
+          "accept": [
+            "person:Q35332",
+            "person:Q37079",
+            "person:Q37175",
+            "person:Q23844",
+            "person:Q192682",
+            "person:Q54314",
+            "person:Q129591",
+            "person:Q10738",
+            "person:Q342604",
+            "person:Q178348",
+            "person:Q276525",
+            "person:Q3308007",
+            "person:Q313039",
+            "person:xk11-jonathan-bailey",
+            "person:Q315208",
+            "person:Q212518",
+            "person:Q44857",
+            "person:xp-blake-shelton",
+            "person:Q219631",
+            "person:Q10520",
+            "person:Q212064",
+            "person:Q205707",
+            "person:Q175535",
+            "person:Q188955",
+            "person:Q160432",
+            "person:Q483118",
+            "person:Q81520",
+            "person:Q48410",
+            "person:Q81328",
+            "person:Q42101",
+            "person:Q188018",
+            "person:Q49004",
+            "person:sean-connery",
+            "person:Q316064",
+            "person:xk14-harry-hamlin",
+            "person:Q296774",
+            "person:Q42229"
+          ],
+          "obvious": [
+            "person:Q35332"
+          ],
+          "top": [
+            "Brad Pitt",
+            "Tom Cruise",
+            "Johnny Depp",
+            "George Clooney",
+            "Ryan Reynolds",
+            "Chris Hemsworth",
+            "Hugh Jackman",
+            "Dwayne Johnson"
+          ],
+          "obviousName": "Brad Pitt",
+          "says": {
+            "person:Q38111": "Never named it.",
+            "person:Q208026": "Never named it.",
+            "person:Q19877770": "Never named it.",
+            "person:Q2023710": "Never named it.",
+            "person:Q295498": "Never named it.",
+            "person:Q45229": "Never named it.",
+            "person:Q43416": "Never named it.",
+            "person:Q36767": "Never named it."
+          },
+          "closed": true
+        },
+        {
+          "text": "Tell me a Mission: Impossible actor. This message will self-destruct.",
+          "short": "Mission: Impossible actor",
+          "seconds": 25,
+          "accept": [
+            "person:Q37079",
+            "person:Q310315",
+            "person:Q238464",
+            "person:Q4947838",
+            "person:Q23365",
+            "person:Q295498",
+            "person:Q234959",
+            "person:Q167520",
+            "person:Q106458",
+            "person:Q180560",
+            "person:Q43697",
+            "person:Q229029",
+            "person:Q3395911",
+            "person:Q6159535",
+            "person:xk14-esai-morales",
+            "person:Q170572",
+            "person:Q229112",
+            "person:Q614774",
+            "person:Q233213",
+            "person:Q216793",
+            "person:Q65932",
+            "person:xp-dougray-scott",
+            "person:Q193048",
+            "person:xk14-billy-crudup",
+            "person:Q229426",
+            "person:Q213567",
+            "person:Q208590",
+            "person:Q220918",
+            "person:Q347879",
+            "person:xk14-sean-harris",
+            "person:Q232120",
+            "person:xp-shea-whigham",
+            "person:xk14-greg-tarzan-davis",
+            "person:xk14-henry-czerny",
+            "person:xk14-michael-nyqvist",
+            "person:xk14-tom-hollander",
+            "person:Q231096"
+          ],
+          "obvious": [
+            "person:Q37079"
+          ],
+          "top": [
+            "Tom Cruise",
+            "Ving Rhames",
+            "Simon Pegg",
+            "Rebecca Ferguson",
+            "Jeremy Renner",
+            "Henry Cavill",
+            "Hayley Atwell",
+            "Jon Voight"
+          ],
+          "obviousName": "Tom Cruise",
+          "says": {
+            "person:Q4547": "Wrong spy. He's Bond.",
+            "person:Q175535": "Wrong spy. He's Jason Bourne.",
+            "person:Q81520": "Wrong spy. He's Bond.",
+            "person:sean-connery": "Wrong spy. He's Bond."
+          },
+          "closed": true
+        },
+        {
+          "text": "What actor is in the Ocean's Eleven cast? Make it quick.",
+          "short": "Ocean's Eleven",
+          "seconds": 25,
+          "accept": [
+            "person:Q23844",
+            "person:Q35332",
+            "person:Q175535",
+            "person:Q40523",
+            "person:Q189415",
+            "person:Q272019",
+            "person:Q176323",
+            "person:Q270730",
+            "person:xk14-scott-caan",
+            "person:Q314805",
+            "person:Q287793",
+            "person:xk14-eddie-jemison",
+            "person:xk14-shaobo-qin",
+            "person:frank-sinatra",
+            "person:Q215359",
+            "person:Q297816",
+            "person:Q345517",
+            "person:Q186292",
+            "person:Q235989"
+          ],
+          "obvious": [
+            "person:Q23844",
+            "person:Q35332"
+          ],
+          "top": [
+            "George Clooney",
+            "Brad Pitt",
+            "Matt Damon",
+            "Julia Roberts",
+            "Andy Garcia",
+            "Don Cheadle",
+            "Bernie Mac",
+            "Casey Affleck"
+          ],
+          "obviousName": "George Clooney",
+          "says": {
+            "person:Q40791": "She's in Ocean's 8.",
+            "person:Q36844": "She's in Ocean's 8.",
+            "person:Q36301": "She's in Ocean's 8.",
+            "person:Q80966": "She's in Ocean's 8.",
+            "person:Q47664": "She's in Ocean's Twelve."
+          },
+          "closed": true
+        },
+        {
+          "text": "Give me an actor who has been married to Jennifer Aniston. Gossip. Great.",
+          "short": "Married Jennifer Aniston",
+          "seconds": 25,
+          "accept": [
+            "person:Q35332",
+            "person:xc-justin-theroux"
+          ],
+          "obvious": [
+            "person:Q35332"
+          ],
+          "top": [
+            "Brad Pitt",
+            "Justin Theroux"
+          ],
+          "obviousName": "Brad Pitt",
+          "says": {
+            "person:Q188792": "Only on Friends, as Ross.",
+            "person:matthew-perry": "Only friends. On Friends.",
+            "person:Q186896": "Only friends. On Friends.",
+            "person:Q276525": "Only on Friends.",
+            "person:Q215215": "Dated. Never married.",
+            "person:Q107730": "Dated. Never married.",
+            "person:Q132952": "Only in movies together."
+          }
+        },
+        {
+          "text": "Which Batman actor has won an acting Oscar? I've never won anything.",
+          "short": "Batman with an acting Oscar",
+          "seconds": 25,
+          "accept": [
+            "person:Q45772",
+            "person:Q23844"
+          ],
+          "obvious": [
+            "person:Q45772"
+          ],
+          "top": [
+            "Christian Bale",
+            "George Clooney"
+          ],
+          "obviousName": "Christian Bale",
+          "says": {
+            "person:Q138005": "Nominated for Birdman. Never won.",
+            "person:Q483118": "His Oscars are for writing and producing, not acting.",
+            "person:Q36767": "No Oscar yet.",
+            "person:Q191084": "Never won one.",
+            "person:Q351156": "Never won one.",
+            "person:xc-kevin-conroy": "Never won one.",
+            "person:xc-will-arnett": "Never won one.",
+            "person:heath-ledger": "He won it for the Joker, not Batman.",
+            "person:Q185140": "He won it for the Joker, not Batman.",
+            "person:Q39792": "He won his for other films. He played the Joker."
+          }
+        },
+        {
+          "text": "Name an actor from Interview with the Vampire. Last one. Finally.",
+          "short": "Interview with the Vampire",
+          "seconds": 25,
+          "accept": [
+            "person:Q37079",
+            "person:Q35332",
+            "person:Q76478",
+            "person:Q41548",
+            "person:Q204590",
+            "person:xk14-stephen-rea",
+            "person:Q229029"
+          ],
+          "obvious": [
+            "person:Q37079",
+            "person:Q35332"
+          ],
+          "top": [
+            "Tom Cruise",
+            "Brad Pitt",
+            "Kirsten Dunst",
+            "Antonio Banderas",
+            "Christian Slater",
+            "Stephen Rea",
+            "Thandiwe Newton"
+          ],
+          "obviousName": "Tom Cruise",
+          "says": {
+            "person:xk14-jacob-anderson": "That's the TV series. Name someone from the 1994 movie.",
+            "person:xk14-sam-reid": "That's the TV series. Name someone from the 1994 movie.",
+            "person:xk14-stuart-townsend": "That's Queen of the Damned, the next one.",
+            "person:Q11617": "That's Queen of the Damned, the next one.",
+            "person:Q36767": "That's Twilight.",
+            "person:Q83492": "That's Dracula."
+          }
+        }
+      ],
+      "route": [
+        "person:Q83492",
+        "person:Q351156",
+        "person:Q192682",
+        "person:Q238464",
+        "person:Q175535",
+        "person:xc-justin-theroux",
+        "person:Q23844",
+        "person:Q76478"
+      ],
+      "routeNames": [
+        "Gary Oldman",
+        "Adam West",
+        "Ryan Reynolds",
+        "Simon Pegg",
+        "Matt Damon",
+        "Justin Theroux",
+        "George Clooney",
+        "Kirsten Dunst"
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 51,
+  "sourceDate": "2026-12-10",
+  "sourceUrl": "https://headcountgame.com/archive/51",
+  "payload": {
+    "date": "2026-12-10",
+    "party": {
+      "date": "2026-12-10",
+      "number": 51,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Someone catches you staring at them. You...",
+          "options": [
+            "Look away fast",
+            "Smile at them"
+          ],
+          "crowd": [
+            75,
+            25
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "When you're nervous, you...",
+          "options": [
+            "Fidget",
+            "Go quiet",
+            "Talk too much",
+            "Laugh at nothing"
+          ],
+          "crowd": [
+            44,
+            30,
+            17,
+            9
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "To what age do you want to live?",
+          "unit": "years old",
+          "median": 89
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to chocolate bar?",
+          "options": [
+            "Twix",
+            "Kit Kat",
+            "Snickers",
+            "Toblerone"
+          ],
+          "crowd": [
+            36,
+            35,
+            21,
+            8
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "A stranger falls asleep on your shoulder on the bus. You...",
+          "options": [
+            "Shrug them off",
+            "Let them sleep",
+            "Wake them"
+          ],
+          "crowd": [
+            56,
+            29,
+            15
+          ]
+        }
+      ]
+    }
+  }
+}

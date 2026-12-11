@@ -1,0 +1,35 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 138,
+  "sourceDate": "2026-12-11",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q724",
+        "prompt": "How long would it take a Zamboni, driving nonstop at its top speed, to get across Canada by road from Montreal to Vancouver?",
+        "unit": "hours",
+        "answer": 308,
+        "source": "Zamboni Company; McMaster distance table",
+        "qualifier": "Flat out, no stops."
+      },
+      {
+        "id": "q720",
+        "prompt": "How many tennis balls would it take to fill a classic red London phone box?",
+        "unit": "tennis balls",
+        "answer": 5500,
+        "source": "Science Museum Group · ITF ball rules",
+        "qualifier": "The box is empty, with the door shut."
+      },
+      {
+        "id": "q734",
+        "prompt": "If every bowling lane on Earth rolled a strike at the same moment, how many pins would fall?",
+        "unit": "pins",
+        "answer": 1700000,
+        "source": "USBC and national bowling lane counts",
+        "qualifier": "One strike per lane, ten pins each."
+      }
+    ]
+  }
+}

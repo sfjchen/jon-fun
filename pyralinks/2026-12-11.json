@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-11",
+  "sourceDate": "2026-12-11",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "ti"
+      },
+      {
+        "text": "de",
+        "clue": "regular rise and fall of the sea"
+      },
+      {
+        "text": "c",
+        "clue": "sudden involuntary repetitive movement or sound"
+      },
+      {
+        "text": "mos",
+        "clue": "trial versions or sample recordings"
+      },
+      {
+        "text": "note",
+        "clue": "indicate or be a sign of something"
+      },
+      {
+        "text": "amp",
+        "clue": "site with tents or cabins; stay outdoors in tents"
+      },
+      {
+        "text": "rab",
+        "clue": "shellfish with a broad flat body and pincers"
+      },
+      {
+        "text": "que",
+        "clue": "Muslim building for prayer and worship"
+      },
+      {
+        "text": "sy",
+        "clue": "covered with soft green growth"
+      },
+      {
+        "text": "books",
+        "clue": "small books for jotting things down; portable computers"
+      },
+      {
+        "text": "paper",
+        "clue": "writing paper for letters and messages"
+      },
+      {
+        "text": "lifier",
+        "clue": "device that makes sound or signals stronger"
+      },
+      {
+        "text": "erage",
+        "clue": "strength of an electric current in amperes"
+      },
+      {
+        "text": "bi",
+        "clue": "Jewish religious leader and teacher"
+      },
+      {
+        "text": "ble",
+        "clue": "disorderly crowd of people"
+      }
+    ]
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-11",
+  "sourceDate": "2026-12-11",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-11.json",
+  "payload": {
+    "countryCode": "PK",
+    "landmarkData": {
+      "landmarkCode": 738,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 3,
+      "historyFactCode": 2
+    },
+    "bonus": {
+      "neighbours": [
+        "AF",
+        "CN",
+        "IN",
+        "IR"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 823,
+            "name": "Islamabad",
+            "acceptedNames": [
+              "Islamabad",
+              "イスラマバード",
+              "Iszlámábád",
+              "Islamabade"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-823"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Islamabad",
+        "toCountryCode": "AF",
+        "toCountryName": "Afghanistan",
+        "toCapitalName": "Kabul",
+        "targetBearingDeg": 286,
+        "targetDistanceKm": 369
+      },
+      "flag": {
+        "choices": [
+          "PK",
+          "TJ",
+          "IN",
+          "IR",
+          "CN",
+          "KG",
+          "AF",
+          "UZ"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "drivesLeft",
+            "isMonarchy",
+            "top20ChocolateConsumption",
+            "romanEmpire"
+          ],
+          "answer": "drivesLeft"
+        },
+        "general": {
+          "question": "The devotional music tradition from Pakistan, popularized internationally by Nusrat Fateh Ali Khan, is known as _______.",
+          "choices": [
+            "Qawwali",
+            "Gospel",
+            "Persian Chant",
+            "Bhajan"
+          ],
+          "answer": "Qawwali"
+        },
+        "history": {
+          "question": "A devastating earthquake struck northern Pakistan and Kashmir in ______, killing tens of thousands of people.",
+          "choices": [
+            "2005",
+            "1990",
+            "2015",
+            "2010"
+          ],
+          "answer": "2005"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 738,
+        "imageCode": 1,
+        "name": "Badshahi Mosque",
+        "imageChoices": [
+          {
+            "landmarkCode": 738,
+            "imageCode": 1,
+            "countryCode": "PK",
+            "name": "Badshahi Mosque"
+          },
+          {
+            "landmarkCode": 890,
+            "imageCode": 1,
+            "countryCode": "ES",
+            "name": "Alhambra"
+          },
+          {
+            "landmarkCode": 527,
+            "imageCode": 1,
+            "countryCode": "KE",
+            "name": "Tsavo East National Park"
+          },
+          {
+            "landmarkCode": 3,
+            "imageCode": 1,
+            "countryCode": "AF",
+            "name": "Band-e Amir National Park"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 738,
+            "imageCode": 1,
+            "countryCode": "PK",
+            "name": "Badshahi Mosque"
+          },
+          {
+            "landmarkCode": 43,
+            "imageCode": 1,
+            "countryCode": "AG",
+            "name": "English Harbour"
+          },
+          {
+            "landmarkCode": 276,
+            "imageCode": 1,
+            "countryCode": "CD",
+            "name": "Kahuzi-Biéga National Park"
+          },
+          {
+            "landmarkCode": 79,
+            "imageCode": 1,
+            "countryCode": "AZ",
+            "name": "Maralgöl"
+          },
+          {
+            "landmarkCode": 134,
+            "imageCode": 1,
+            "countryCode": "BO",
+            "name": "Illimani"
+          },
+          {
+            "landmarkCode": 978,
+            "imageCode": 1,
+            "countryCode": "UA",
+            "name": "Lychakiv Cemetery"
+          },
+          {
+            "landmarkCode": 1036,
+            "imageCode": 1,
+            "countryCode": "YE",
+            "name": "Stone House"
+          },
+          {
+            "landmarkCode": 84,
+            "imageCode": 1,
+            "countryCode": "BS",
+            "name": "Paradise Island"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "TT",
+          "PN",
+          "MG",
+          "PK",
+          "BB",
+          "KE",
+          "JO",
+          "IM"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "pan",
+            "name": "Punjabi",
+            "percentage": 38.8,
+            "phrase": "میرا ناں"
+          },
+          {
+            "code": "pus",
+            "name": "Pashto",
+            "percentage": 18.2,
+            "phrase": "زما نوم دی"
+          }
+        ],
+        "choices": [
+          {
+            "code": "hau",
+            "name": "Hausa"
+          },
+          {
+            "code": "pan",
+            "name": "Punjabi"
+          },
+          {
+            "code": "ssw",
+            "name": "Swazi"
+          },
+          {
+            "code": "hat",
+            "name": "Haitian Creole"
+          },
+          {
+            "code": "fud",
+            "name": "Futunian"
+          },
+          {
+            "code": "pus",
+            "name": "Pashto"
+          },
+          {
+            "code": "som",
+            "name": "Somali"
+          },
+          {
+            "code": "isl",
+            "name": "Icelandic"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 1840,
+        "bracket": "$1K - $2.5K",
+        "comparisonCountries": [
+          {
+            "code": "AF",
+            "name": "Afghanistan",
+            "gdpPerCapita": 411
+          },
+          {
+            "code": "IR",
+            "name": "Iran",
+            "gdpPerCapita": 3548
+          },
+          {
+            "code": "CN",
+            "name": "China",
+            "gdpPerCapita": 15371
+          },
+          {
+            "code": "PK",
+            "name": "Pakistan",
+            "gdpPerCapita": 1840
+          }
+        ],
+        "highestCode": "CN"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 241499431,
+          "bracket": "100+ million",
+          "choices": [
+            "< 60 million",
+            "60 - 80 million",
+            "80 - 100 million",
+            "100+ million"
+          ]
+        },
+        "currency": {
+          "name": "Rupee",
+          "choices": [
+            "Riyal",
+            "Rupee",
+            "Lempira",
+            "Dinar"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 516,
+          "name": "Karachi",
+          "population": 18868021
+        },
+        {
+          "index": 517,
+          "name": "Lahore",
+          "population": 13004135
+        },
+        {
+          "index": 1053,
+          "name": "Peshawar",
+          "population": 4758762
+        },
+        {
+          "index": 518,
+          "name": "Faisalabad",
+          "population": 3691999
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "PK",
+            "name": "Pakistan",
+            "size": 796095
+          },
+          {
+            "code": "AF",
+            "name": "Afghanistan",
+            "size": 652090
+          }
+        ],
+        "largestCode": "PK"
+      }
+    }
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 14,
+  "sourceDate": "2026-12-11",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "tropical-storms",
+          "name": "Number of tropical storms",
+          "definition": "How often a tropical storm or cyclone with winds of 34 knots or more passed within about 100 km, 1980 to now (stages that had become extratropical left out).",
+          "legend": [
+            "0 storm readings",
+            "16 storm readings or more"
+          ],
+          "source": "IBTrACS, NOAA",
+          "licence": "public domain"
+        },
+        "choices": [
+          {
+            "id": "rye",
+            "name": "Rye fields",
+            "definition": "Share of the land harvested for rye, 2020.",
+            "legend": [
+              "0% of the land",
+              "2.1% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "named-oases",
+            "name": "Number of oases",
+            "definition": "Oases in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "2.5 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "names-ford",
+            "name": "Towns ending in -ford",
+            "definition": "Share of the towns and villages within about 50 km whose names end in -ford.",
+            "legend": [
+              "0% of towns",
+              "1.1% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "tropical-storms",
+            "name": "Number of tropical storms",
+            "definition": "How often a tropical storm or cyclone with winds of 34 knots or more passed within about 100 km, 1980 to now (stages that had become extratropical left out).",
+            "legend": [
+              "0 storm readings",
+              "16 storm readings or more"
+            ],
+            "source": "IBTrACS, NOAA",
+            "licence": "public domain"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "nitrogen-oxides",
+          "name": "Nitrogen oxide pollution",
+          "definition": "Tonnes a year of nitrogen oxides, from engines and power plants, for each square kilometre, 2022.",
+          "legend": [
+            "0 tonnes per km²",
+            "4.4 tonnes per km² or more"
+          ],
+          "source": "EDGAR, European Commission JRC",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "nitrogen-oxides",
+            "name": "Nitrogen oxide pollution",
+            "definition": "Tonnes a year of nitrogen oxides, from engines and power plants, for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "4.4 tonnes per km² or more"
+            ],
+            "source": "EDGAR, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "tangetc",
+            "name": "Tangerine groves",
+            "definition": "Share of the land harvested for tangerines, mandarins and clementines, 2020.",
+            "legend": [
+              "0% of the land",
+              "1% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "soot-crop-burning",
+            "name": "Soot from burning crop waste",
+            "definition": "Tonnes a year of black carbon (soot) from burning crop waste in the fields (EDGAR sector AWB), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.051 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "named-palaces",
+            "name": "Number of palaces",
+            "definition": "Palaces in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "5.4 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "darkest-month-sun",
+          "name": "Sunshine in the darkest month",
+          "definition": "Solar radiation at the surface in the month with the least, 1981-2010. Polar winters fall to almost nothing.",
+          "legend": [
+            "0.001 MJ per m² a day",
+            "20 MJ per m² a day"
+          ],
+          "source": "CHELSA V2.1 (rsds_min)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "lang-turkic-languages",
+            "name": "Turkic languages",
+            "definition": "Languages of the Turkic family (Turkish, Azerbaijani, Uzbek, Kazakh, Yakut) for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "0.19 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "names-mary",
+            "name": "Towns with María or Mary in the name",
+            "definition": "Share of the towns and villages within about 50 km with María, Maria, Marie or Mary in their names.",
+            "legend": [
+              "0% of towns",
+              "0.96% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "darkest-month-sun",
+            "name": "Sunshine in the darkest month",
+            "definition": "Solar radiation at the surface in the month with the least, 1981-2010. Polar winters fall to almost nothing.",
+            "legend": [
+              "0.001 MJ per m² a day",
+              "20 MJ per m² a day"
+            ],
+            "source": "CHELSA V2.1 (rsds_min)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "tea",
+            "name": "Tea plantations",
+            "definition": "Share of the land harvested for tea, 2020.",
+            "legend": [
+              "0% of the land",
+              "9.6% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "cattle-per-person",
+          "name": "Cattle per person",
+          "definition": "Cattle for each resident within about 120 km, 2015 cattle and 2025 people.",
+          "legend": [
+            "0",
+            "3 per person or more"
+          ],
+          "source": "GLW4 (FAO) and GHSL",
+          "licence": "CC0 and CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "soybean",
+            "name": "Soybean fields",
+            "definition": "Share of the land harvested for soybeans, 2020.",
+            "legend": [
+              "0% of the land",
+              "41% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "n2o-soils",
+            "name": "Nitrous oxide from fertilised soils",
+            "definition": "Tonnes a year of nitrous oxide from fertilised and manured farm soils (EDGAR sector AGS), for each square kilometre, 2024.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.29 tonnes per km² or more"
+            ],
+            "source": "EDGAR 2025 GHG, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lightning",
+            "name": "Lightning flashes a year",
+            "definition": "Lightning flashes for each square kilometre in a year, seen from space, 1995-2014.",
+            "legend": [
+              "0 flashes per km² a year",
+              "37 flashes per km² a year or more"
+            ],
+            "source": "NASA LIS/OTD lightning climatology",
+            "licence": "public domain"
+          },
+          {
+            "id": "cattle-per-person",
+            "name": "Cattle per person",
+            "definition": "Cattle for each resident within about 120 km, 2015 cattle and 2025 people.",
+            "legend": [
+              "0",
+              "3 per person or more"
+            ],
+            "source": "GLW4 (FAO) and GHSL",
+            "licence": "CC0 and CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "all-nuts",
+          "name": "Nut orchards",
+          "definition": "Share of the land harvested for nuts: almonds, cashews, walnuts, hazelnuts, pistachios, chestnuts, Brazil nuts, areca and kola nuts, 2020 (a field harvested twice counts twice).",
+          "legend": [
+            "0% of the land",
+            "2.6% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "chickpea",
+            "name": "Chickpea fields",
+            "definition": "Share of the land harvested for chickpeas, 2020.",
+            "legend": [
+              "0% of the land",
+              "9.3% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "so2-industry",
+            "name": "Sulphur dioxide from factories",
+            "definition": "Tonnes a year of sulphur dioxide from fuel burned in factories (EDGAR sector IND), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "4.1 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "named-towns",
+            "name": "Number of towns and villages",
+            "definition": "Towns and villages in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "2,200 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "all-nuts",
+            "name": "Nut orchards",
+            "definition": "Share of the land harvested for nuts: almonds, cashews, walnuts, hazelnuts, pistachios, chestnuts, Brazil nuts, areca and kola nuts, 2020 (a field harvested twice counts twice).",
+            "legend": [
+              "0% of the land",
+              "2.6% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      }
+    ]
+  }
+}

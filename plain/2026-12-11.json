@@ -1,0 +1,91 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 55,
+  "sourceDate": "2026-12-11",
+  "sourceUrl": "https://playplain.app/archive/55",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which ocean is the smallest?",
+        "reveal": "Round 1 · Ocean Areas\nWhich ocean is the smallest?\nTarget 15558000\nBest answer\nArctic Ocean\nDialed\n15558000",
+        "answerTable": {
+          "puzzleId": "2026-12-11",
+          "roundIndex": 0,
+          "categoryId": "ocean-area",
+          "answers": [
+            {
+              "id": "arctic",
+              "name": "Arctic Ocean",
+              "value": 15558000,
+              "tier": "dialed",
+              "points": 100
+            },
+            {
+              "id": "southern",
+              "name": "Southern Ocean",
+              "value": 21960000,
+              "tier": "cold",
+              "points": 50,
+              "aka": [
+                "Antarctic Ocean"
+              ]
+            },
+            {
+              "id": "indian",
+              "name": "Indian Ocean",
+              "value": 70560000,
+              "tier": "miss",
+              "points": 5
+            },
+            {
+              "id": "atlantic",
+              "name": "Atlantic Ocean",
+              "value": 85133000,
+              "tier": "miss",
+              "points": 3
+            },
+            {
+              "id": "pacific",
+              "name": "Pacific Ocean",
+              "value": 168723000,
+              "tier": "miss",
+              "points": 1
+            }
+          ],
+          "counts": {
+            "dialed": 1,
+            "close": 0,
+            "warm": 0,
+            "cold": 1,
+            "miss": 3
+          }
+        }
+      },
+      {
+        "prompt": "How much sugar is in a standard 500 ml bottle of Coca-Cola?",
+        "reveal": "Round 2 · Everyday Numbers\nHow much sugar is in a standard 500 ml bottle of Coca-Cola?\nThe answer\n53 g\nThat's 10.6 g in every 100 ml, nearly double the NHS's daily limit of 30 g of free sugars for adults."
+      },
+      {
+        "prompt": "In what year was Nike founded?",
+        "reveal": "Round 3 · Guess the Year\nIn what year was Nike founded?\nThe answer\n1964\nPhil Knight and his running coach Bill Bowerman started it as Blue Ribbon Sports; it became Nike in 1971."
+      },
+      {
+        "prompt": "How many athletes competed at the 2024 Summer Olympics in Paris?",
+        "reveal": "Round 4 · Olympics & World Cup · Golden Round\nHow many athletes competed at the 2024 Summer Olympics in Paris?\nThe answer\n10,714 athletes\nIt was the first Olympics with exactly as many places for women as for men."
+      },
+      {
+        "prompt": "At what temperature does gold melt?",
+        "reveal": "Round 5 · Planet & Space\nAt what temperature does gold melt?\nThe answer\n1,064 °C\n1,064.18 °C to be exact. It doesn't boil until about 2,970 °C."
+      },
+      {
+        "prompt": "At their closest point, how far apart are the US and Russia?",
+        "reveal": "Round 6 · Planet & Space\nAt their closest point, how far apart are the US and Russia?\nThe answer\n4 km\nRussia's Big Diomede and America's Little Diomede lie either side of the International Date Line, so they're nicknamed Tomorrow Island and Yesterday Island."
+      },
+      {
+        "prompt": "How much does one AirPods Pro 3 earbud weigh?",
+        "reveal": "Round 7 · Everyday Numbers · Finale\nHow much does one AirPods Pro 3 earbud weigh?\nThe answer\n5.5 grams\nThe charging case weighs 43.99 g, nearly eight times as much as one earbud."
+      }
+    ]
+  }
+}
