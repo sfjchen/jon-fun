@@ -31,6 +31,7 @@ import type { PerceptlePuzzle } from '@/lib/daily/perceptle'
 import type { WonderhopsPuzzle } from '@/lib/daily/wonderhops'
 import type { PooplePuzzle } from '@/lib/daily/poople'
 import type { StatlasPuzzle } from '@/lib/daily/statlas'
+import type { WorldWarpPuzzle } from '@/lib/world-warp'
 import type { PyralinksSheet } from '@/lib/daily/pyralinks'
 import type { TravlePuzzle } from '@/lib/daily/travle'
 import type { MapTapPuzzle } from '@/lib/daily/maptap'
@@ -73,6 +74,7 @@ const WorldlePlay = dynamic(LOAD.worldle)
 const DailyRollPlay = dynamic(LOAD['daily-roll'])
 const PerceptlePlay = dynamic(LOAD.perceptle)
 const WonderhopsPlay = dynamic(LOAD.wonderhops)
+const WorldWarpPlay = dynamic(LOAD['world-warp'])
 const PooplePlay = dynamic(LOAD.poople)
 const StatlasPlay = dynamic(LOAD.statlas)
 const PyralinksPlay = dynamic(LOAD.pyralinks)
@@ -372,6 +374,7 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
       )}
       {data && game === 'poople' && <PooplePlay key={key} puzzle={data.puzzle as PooplePuzzle} dailyDay={day} />}
       {data && game === 'statlas' && <StatlasPlay key={key} puzzle={data.puzzle as StatlasPuzzle} dailyDay={day} />}
+      {data && game === 'world-warp' && <WorldWarpPlay key={key} puzzle={data.puzzle as WorldWarpPuzzle} />}
       {data && game === 'pyralinks' && (
         <PyralinksPlay key={key} puzzle={data.puzzle as PyralinksSheet} dailyDay={day} />
       )}

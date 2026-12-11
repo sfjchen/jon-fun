@@ -42,6 +42,9 @@ export function firstDay(game: string): string {
   if (game === 'perceptle' || game === 'poople') return '2026-11-29'
   if (game === 'headcount') return '2026-11-26'
   if (game === 'chainle') return '2026-08-20'
+  if (game === 'kabloom') return '2026-11-12'
+  if (game === 'statlas' || game === 'world-warp' || game === 'wonderhops') return '2026-12-07'
+  if (game === 'pyralinks') return '2026-12-08'
   if (game === 'orbs') return PUBLISHER_ORBS_FIRST_DAY
   if (game === 'crossword') return CROSSWORD_FIRST_DAY
   return isNytGame(game) ? NYT_FIRST_DAY[game] : DAILY_EPOCH

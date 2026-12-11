@@ -8,8 +8,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import Link from 'next/link'
-import ScoreSync, { SavedNote } from '@/components/daily/ScoreSync'
+import { SavedNote } from '@/components/daily/ScoreSync'
 import { runKey } from '@/lib/daily/saved-run'
 import { RESULT_QUEUED, RESULTS_CHANGED, getPlayer, isPracticeResult, logResult, pendingResults } from '@/lib/results'
 import {
@@ -84,8 +83,6 @@ function useStoredWorldWarpPicks(storageKey: string): number[] {
 
 type Props = {
   puzzle: WorldWarpPuzzle
-  backHref?: string
-  backLabel?: string
 }
 
 type TipPosition = {
@@ -136,11 +133,7 @@ function usePendingSync(): boolean {
   )
 }
 
-export default function WorldWarpPlay({
-  puzzle,
-  backHref = '/games/daily-collection',
-  backLabel = 'Back to Daily',
-}: Props) {
+export default function WorldWarpPlay({ puzzle }: Props) {
   const storageKey = runKey('world-warp', puzzle.day, puzzle.day)
   const storedPicks = useStoredWorldWarpPicks(storageKey)
   const [fallbackPicks, setFallbackPicks] = useState<number[]>(EMPTY_PICKS)
@@ -436,12 +429,6 @@ export default function WorldWarpPlay({
   return (
     <div className="ww-stage">
       <div className="ww-topbar">
-        <div className="flex items-center gap-3">
-          <Link href={backHref} className="ww-btn quiet">
-            ← {backLabel}
-          </Link>
-          <ScoreSync />
-        </div>
         <div className="ww-rounds-track" aria-label="Rounds">
           {puzzle.rounds.map((r, i) => {
             const p = picks[i]
@@ -793,7 +780,7 @@ export default function WorldWarpPlay({
               <button type="button" onClick={() => jumpToRound(0)} className="ww-btn ghost">
                 Explore the maps
               </button>
-              <button type="button" onClick={() => void handleShare()} className="ww-btn">
+              <button type="button" data-hotkey="s" onClick={() => void handleShare()} className="ww-btn">
                 {copied ? 'Copied!' : 'Share result'}
               </button>
             </div>

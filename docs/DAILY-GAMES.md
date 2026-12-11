@@ -127,7 +127,8 @@ Collaborative games are shared with everyone on a player's board, with no room t
 - Crossword - `/games/crossword` opens the board's 1 shared grid for the day (a room whose id is derived from the
   board code, game, day and edition). Every visitor lands in it, and one with no name yet sits in as a guest. The roster
   counts each player's words: a word goes to the first player to fill its last open square, right or wrong.
-  **Change puzzle** leads to the date and edition picker, and **Play together** on
+  The header's day picker opens the shared grid for any past day, **Change puzzle** leads to the edition switch, and
+  **Play together** on
   the Mini opens the board's shared Mini grid.
 
 Both show who is playing now (see `docs/GAME-PLAYBOOK.md`, Collaborative games): the crossword draws each other

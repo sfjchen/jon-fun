@@ -3,7 +3,7 @@
 import { readdir } from 'node:fs/promises'
 import path from 'node:path'
 import DayArchive from '@/components/daily/DayArchive'
-import { siteDay, validDay } from '@/lib/daily'
+import { firstDay, siteDay, validDay } from '@/lib/daily'
 
 export const metadata = { title: 'Kabloom Archive' }
 export const dynamic = 'force-dynamic'
@@ -29,7 +29,7 @@ export default async function Page() {
   ])
   const today = siteDay()
   const days = [...new Set([...files.map((f) => f.replace(/\.json$/, '')), ...(published ?? [])])]
-    .filter((d) => validDay(d) && d >= '2026-10-26' && d < today)
+    .filter((d) => validDay(d) && d >= firstDay('kabloom') && d < today)
     .sort()
     .reverse()
   if (!published && !days.length) return <p role="alert">The Kabloom archive is temporarily unavailable.</p>

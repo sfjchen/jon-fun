@@ -90,6 +90,12 @@ export async function dailyPuzzle(
     const puzzle = await chainleForDay(day)
     return { day, sourceDate: puzzle.date, puzzle }
   }
+  if (game === 'world-warp') {
+    const { worldWarpForDay } = await import('./world-warp')
+    const puzzle = await worldWarpForDay(day)
+    if (!puzzle) throw new Error('World Warp edition for this date is not released yet')
+    return { day, sourceDate: puzzle.day, puzzle }
+  }
   if (game === 'orbs') {
     const { orbsForDay } = await import('@/lib/daily/orbs')
     return { day, sourceDate: day, puzzle: await orbsForDay(day) }

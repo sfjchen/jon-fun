@@ -136,6 +136,8 @@ type DayNavProps = {
   keys?: KeyRow[]
   /** Game-specific actions shown on the day row. */
   children?: React.ReactNode
+  /** Opens a day, for a game whose URL carries more than the day. Defaults to `path?d=day`. */
+  onDay?: (day: string) => void
 }
 
 /**
@@ -149,6 +151,7 @@ export default function DayNav({
   info,
   keys,
   children,
+  onDay,
   minDay = DAILY_EPOCH,
   publishedOnly = false,
 }: DayNavProps) {
@@ -157,7 +160,7 @@ export default function DayNav({
   const today = useSiteDay()
   // A bare path can still show an unfinished puzzle from yesterday.
   const bare = !useSearchParams().get('d')
-  const go = (d: string) => router.push(d === today && !bare ? path : `${path}?d=${d}`, { scroll: false })
+  const go = onDay ?? ((d: string) => router.push(d === today && !bare ? path : `${path}?d=${d}`, { scroll: false }))
   return (
     <header className="mb-3 space-y-1 border-b pb-2" style={{ borderColor: 'var(--ink-border)' }}>
       <div className="daily-heading flex min-h-12 items-center gap-1 sm:gap-2">

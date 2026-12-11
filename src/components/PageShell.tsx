@@ -63,10 +63,12 @@ export function PageShell({ children }: PageShellProps) {
     '/games/maptap',
     '/games/daily-roll',
     '/games/perceptle',
+    '/games/perceptle/archive',
     '/games/poople',
     '/games/headcount',
     '/games/headcount/archive',
     '/games/chainle',
+    '/games/chainle/archive',
     '/games/krillion',
     '/games/anthropeum',
     '/games/wordle',
@@ -106,31 +108,31 @@ export function PageShell({ children }: PageShellProps) {
                       ? 'wonderhops'
                       : pathname === '/games/noillirk'
                         ? 'noillirk'
-              : pathname === '/games/anthropeum'
-                ? 'anthropeum'
-                : pathname === '/games/wordle'
-                  ? 'fivefold'
-                  : pathname === '/games/orbs' || pathname?.startsWith('/games/orbs/')
-                    ? 'orbs'
-                    : pathname?.startsWith('/games/kabloom')
-                      ? 'kabloom'
-                      : pathname?.startsWith('/games/famous')
-                        ? 'famous'
-                        : pathname?.startsWith('/games/fermi')
-                          ? 'fermi'
-                          : pathname?.startsWith('/games/headcount')
-                            ? 'headcount'
-                            : pathname?.startsWith('/games/chainle')
-                              ? 'chainle'
-                              : ['/games/worldle', '/games/travle', '/games/maptap'].includes(pathname ?? '')
-                                ? 'geo'
-                                : pathname === '/games/daily-roll'
-                                  ? 'daily-roll'
-                                  : pathname === '/games/perceptle'
-                                    ? 'perceptle'
-                                    : pathname === '/games/poople'
-                                      ? 'poople'
-                                      : undefined
+                        : pathname === '/games/anthropeum'
+                          ? 'anthropeum'
+                          : pathname === '/games/wordle'
+                            ? 'fivefold'
+                            : pathname === '/games/orbs' || pathname?.startsWith('/games/orbs/')
+                              ? 'orbs'
+                              : pathname?.startsWith('/games/kabloom')
+                                ? 'kabloom'
+                                : pathname?.startsWith('/games/famous')
+                                  ? 'famous'
+                                  : pathname?.startsWith('/games/fermi')
+                                    ? 'fermi'
+                                    : pathname?.startsWith('/games/headcount')
+                                      ? 'headcount'
+                                      : pathname?.startsWith('/games/chainle')
+                                        ? 'chainle'
+                                        : ['/games/worldle', '/games/travle', '/games/maptap'].includes(pathname ?? '')
+                                          ? 'geo'
+                                          : pathname === '/games/daily-roll'
+                                            ? 'daily-roll'
+                                            : pathname === '/games/perceptle'
+                                              ? 'perceptle'
+                                              : pathname === '/games/poople'
+                                                ? 'poople'
+                                                : undefined
   /** Pages that play or sync under the player's name ask a visitor with none for it. */
   const usesName =
     ownDailyHeader ||

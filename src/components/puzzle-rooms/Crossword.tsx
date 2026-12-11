@@ -2,13 +2,13 @@
 
 import Link from 'next/link'
 import { peerColor } from '@/lib/presence'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { action, Info } from '@/components/daily/DayNav'
+import DayNav, { action } from '@/components/daily/DayNav'
 import { NYT_FIRST_DAY, validDay } from '@/lib/daily'
 import { useSiteDay } from '@/lib/play-day'
 import { usePinnedBar } from '@/lib/use-pinned-bar'
-import { GAME_KEYS, JUMP_KEY } from '@/lib/game-keys'
+import { GAME_KEYS } from '@/lib/game-keys'
 import { GAMES, logResult } from '@/lib/results'
 import {
   cellEntry,
@@ -18,59 +18,74 @@ import {
   type CrosswordClue,
   type RoomEdit,
 } from '@/lib/puzzle-rooms/types'
-import RoomHeader from './RoomHeader'
 import RoomLobby, { type RoomBoardProps } from './RoomLobby'
 
+/**
+ * Renders the shared crossword page: the site header with its day picker, the edition switch while picking, and the
+ * board's shared room for the day. Picking a day opens that day's shared room, an invite link shows its room's day.
+ */
 export default function Crossword({ firstFullDay }: { firstFullDay: string }) {
   const params = useSearchParams()
+  const router = useRouter()
   const today = useSiteDay()
   const id = params.get('room') ?? ''
   const selected = params.get('d')
-  const mini = params.get('edition') === 'mini'
   const pick = params.has('pick')
+  const [shown, setShown] = useState<{ id: string; day: string; mini: boolean }>()
+  const inRoom = id && shown?.id === id ? shown : undefined
+  const mini = inRoom ? inRoom.mini : params.get('edition') === 'mini'
   const minDay = mini ? NYT_FIRST_DAY.mini : firstFullDay
-  const [draft, setDraft] = useState<{ mini: boolean; date: string }>()
-  const requested = draft?.mini === mini ? draft.date : selected
-  const day = validDay(requested) && requested >= minDay && requested <= today ? requested : today
+  const asked = validDay(selected) && selected >= minDay && selected <= today ? selected : today
+  const day = inRoom?.day ?? (id ? undefined : asked)
+  const onRoom = (d: string, m: boolean) =>
+    setShown((s) => (s?.id === id && s.day === d && s.mini === m ? s : { id, day: d, mini: m }))
+  const go = (d: string) => {
+    const query = [pick && 'pick=1', d !== today && `d=${d}`, mini && 'edition=mini'].filter(Boolean).join('&')
+    router.push(query ? `/games/crossword?${query}` : '/games/crossword', { scroll: false })
+  }
   return (
     <div className="mx-auto w-full max-w-5xl">
-      <RoomHeader title="Crossword">
-        <Info keys={[...GAME_KEYS.crossword, JUMP_KEY]}>
-          <ul className="list-disc space-y-1 pl-4">
-            <li>Everyone on your board fills the same grid, live. Type in any square.</li>
-            <li>Tap a square twice, or press Space, to switch Across and Down.</li>
-            <li>A word counts for the first player to fill it in, right or wrong.</li>
-          </ul>
-          <p className="text-[var(--ink-muted)]">Scoring: {GAMES.crossword.rules}</p>
-        </Info>
-      </RoomHeader>
+      <DayNav
+        title="Crossword"
+        path="/games/crossword"
+        day={day || undefined}
+        label={mini ? 'NYT Daily Mini' : 'Daily crossword'}
+        minDay={minDay}
+        publishedOnly
+        onDay={go}
+        keys={GAME_KEYS.crossword}
+        info={
+          <>
+            <ul className="list-disc space-y-1 pl-4">
+              <li>Everyone on your board fills the same grid, live. Type in any square.</li>
+              <li>Tap a square twice, or press Space, to switch Across and Down.</li>
+              <li>A word counts for the first player to fill it in, right or wrong.</li>
+            </ul>
+            <p className="text-[var(--ink-muted)]">Scoring: {GAMES.crossword.rules}</p>
+          </>
+        }
+      />
       {!id && (
-        <div className="mb-5 space-y-3">
-          <div className="flex flex-wrap items-center gap-3">
-            <p>{mini ? 'NYT Daily Mini' : 'Full-size daily crossword'}</p>
-            <Link
-              className={action}
-              href={mini ? '/games/crossword?pick=1' : '/games/crossword?pick=1&edition=mini'}
-              prefetch={false}
-              onClick={() => setDraft(undefined)}
-            >
-              {mini ? 'Switch to full-size' : 'Switch to Mini'}
-            </Link>
-          </div>
-          <label className="flex flex-wrap items-center gap-2 text-sm">
-            Puzzle date
-            <input
-              className="rounded-md border border-[var(--ink-border)] bg-[var(--ink-bg)] p-2"
-              type="date"
-              min={minDay}
-              max={today}
-              value={day}
-              onChange={(event) => setDraft({ mini, date: event.target.value })}
-            />
-          </label>
+        <div className="mb-5 flex flex-wrap items-center gap-3">
+          <p>{mini ? 'NYT Daily Mini' : 'Full-size daily crossword'}</p>
+          <Link
+            className={action}
+            href={`/games/crossword?pick=1${selected ? `&d=${selected}` : ''}${mini ? '' : '&edition=mini'}`}
+            prefetch={false}
+          >
+            {mini ? 'Switch to full-size' : 'Switch to Mini'}
+          </Link>
         </div>
       )}
-      <RoomLobby game="crossword" id={id} day={day} mini={mini} auto={!pick} board={SharedCrossword} />
+      <RoomLobby
+        game="crossword"
+        id={id}
+        day={asked}
+        mini={mini}
+        auto={!pick}
+        board={SharedCrossword}
+        onRoom={onRoom}
+      />
     </div>
   )
 }

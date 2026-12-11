@@ -993,7 +993,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             </button>
 
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-              <button type="button" onClick={handleCopyShare} className="nl-share-btn sm:flex-1">
+              <button type="button" data-hotkey="s" onClick={handleCopyShare} className="nl-share-btn sm:flex-1">
                 {copied ? 'Copied!' : 'Share'}
               </button>
               <div className="text-center text-xs font-semibold text-[var(--ui-mute)] sm:px-2">

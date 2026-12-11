@@ -4,6 +4,7 @@
  * Renders the end-of-game card under the finished board: a short verdict, the guess grid and share/next actions.
  */
 
+import { SavedNote } from '@/components/daily/ScoreSync'
 import Link from 'next/link'
 import { useState } from 'react'
 
@@ -49,6 +50,12 @@ export default function ConnectionsResult({
       <h2 className="font-lora text-2xl font-semibold">{won ? VERDICT[wrongGuesses] : 'Next time!'}</h2>
       <p className="text-sm" style={{ color: 'var(--ink-muted)' }}>
         {won ? `Solved with ${wrongGuesses} mistake${wrongGuesses === 1 ? '' : 's'}` : 'Out of mistakes'}
+        {daily && (
+          <>
+            {' · '}
+            <SavedNote />
+          </>
+        )}
       </p>
       <p className="font-mono text-xl leading-6 whitespace-pre" aria-label="Your guesses">
         {shareLines.join('\n')}

@@ -14,7 +14,7 @@ import { Mark, type PlayState } from '@/components/daily/ScoreTable'
 import { runKey } from '@/lib/daily/saved-run'
 import { GAMES } from '@/lib/results'
 
-type ArchiveGame = 'headcount' | 'kabloom'
+type ArchiveGame = 'headcount' | 'kabloom' | 'chainle' | 'perceptle'
 const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 const dayFormat = new Intl.DateTimeFormat('en-US', {
   weekday: 'short',
@@ -32,7 +32,8 @@ function subscribe(cb: () => void): () => void {
 }
 
 /**
- * Reads how far this device got in an edition: 5 locked Headcount rooms or a Kabloom climb that ended is done.
+ * Reads how far this device got in an edition: 5 Headcount rooms, Chainle rounds or Perceptle tests, or a Kabloom
+ * climb that ended, is done.
  */
 function stateOf(game: ArchiveGame, day: string): PlayState {
   try {

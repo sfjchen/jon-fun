@@ -16,6 +16,7 @@ import { HereDot, usePresence, type Peer } from '@/lib/presence'
 import { supabase } from '@/lib/supabase'
 import { useDeviceName } from '@/lib/use-device-name'
 import {
+  MINI_TITLE,
   roomPath,
   roomTopic,
   seatTag,
@@ -46,6 +47,8 @@ type Props = {
   /** Enters without waiting for a click. */
   auto?: boolean
   board: ComponentType<RoomBoardProps>
+  /** Reports the puzzle date and edition of the room once it loads, so the header can show the room's day. */
+  onRoom?: (day: string, mini: boolean) => void
 }
 
 const keyFor = (id: string) => `puzzle-room:v1:${id}`
@@ -123,7 +126,7 @@ export default function RoomLobby(props: Props) {
   return <Lobby key={props.id} {...props} />
 }
 
-function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
+function Lobby({ game, id, day, mini, auto, board: Board, onRoom }: Props) {
   const [name] = useDeviceName()
   const [session, setSession] = useState(() => readSession(id))
   const [room, setRoom] = useState<Room | null>(null)
@@ -158,6 +161,11 @@ function Lobby({ game, id, day, mini, auto, board: Board }: Props) {
     version.current = next.version
     setRoom(next)
   }
+  const roomDay = room?.puzzle.board.date
+  const roomMini = room?.puzzle.board.title === MINI_TITLE
+  useEffect(() => {
+    if (roomDay) onRoom?.(roomDay, roomMini)
+  }, [roomDay, roomMini, onRoom])
 
   // Broadcasts signal a committed revision. The room API is the authority for the board and score.
   useEffect(() => {

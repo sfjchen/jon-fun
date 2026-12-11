@@ -1,5 +1,6 @@
 'use client'
 
+import { SavedNote } from '@/components/daily/ScoreSync'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import {
@@ -281,6 +282,9 @@ export default function AnthropeumResults({
         <button className="anthro-button" data-hotkey="s" onClick={() => share(placement?.top)}>
           {copied ? 'Copied' : 'Share result'}
         </button>
+        <p className="w-full text-sm text-[var(--ink-muted)]">
+          {practice || isPracticeResult('anthropeum', day) ? 'Practice · not ranked' : <SavedNote />}
+        </p>
       </div>
       <p className="text-sm tabular-nums">
         Location <strong>{points('location')} / 50,000</strong> · Time <strong>{points('time')} / 50,000</strong>

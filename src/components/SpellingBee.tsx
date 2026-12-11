@@ -168,6 +168,7 @@ function Stats({ now, share }: { now: string; share: string }) {
       <button
         className="w-full rounded-full border px-5 py-2.5 text-[15px] font-medium"
         style={{ borderColor: '#dcdcdc' }}
+        data-hotkey="s"
         onClick={() =>
           navigator.clipboard.writeText(share).then(
             () => setCopied('Copied!'),
@@ -594,6 +595,7 @@ export default function SpellingBee() {
           day={selectedDay}
           publishedOnly
           minDay={NYT_FIRST_DAY.bee}
+          keys={GAME_KEYS.bee}
           info={<>Original NYT puzzles by publication date.</>}
         />
         <p role="alert">{officialError}</p>

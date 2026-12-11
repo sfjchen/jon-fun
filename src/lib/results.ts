@@ -356,8 +356,8 @@ export function formatGameScore(game: GameId, score: number): string {
   if (game === 'worldle') return `${score > 0 ? 7 - score : 'X'}/6`
   if (game === 'travle') return score > 0 ? `+${TRAVLE_MAX_SCORE - score}` : 'X'
   if (game === 'poople') return `${score} steps`
-  if (game === 'maptap' || game === 'perceptle' || game === 'statlas') return `${score}/${GAMES[game].max}`
-  if (game === 'world-warp') return `${score} / 5`
+  if (game === 'maptap' || game === 'perceptle' || game === 'statlas' || game === 'world-warp')
+    return `${score}/${GAMES[game].max}`
   if (game === 'pyralinks') return `${score} moves`
   if (game === 'wonderhops') return `${score}/${GAMES[game].max}`
   return game === 'mini'

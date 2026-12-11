@@ -53,12 +53,14 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Shift+Esc', 'Pause'],
     ['Alt+S Alt+W Alt+P', 'Check the square, word or puzzle'],
     ['Alt+Shift+S W P', 'Reveal the square, word or puzzle'],
+    ['S', 'Copy the result, once solved'],
   ],
   bee: [
     ['A-Z', 'Type a letter'],
     ['Enter', 'Submit the word'],
     ['⌫', 'Erase'],
     ['Space', 'Shuffle'],
+    ['S', 'Copy the result, in Stats'],
   ],
   crossword: GRID_KEYS,
   kabloom: [
@@ -105,10 +107,14 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['A-Z', 'Type a word'],
     ['Enter', 'Add the word'],
     ['Backspace', 'Delete a letter'],
+    ['S', 'Copy the result'],
   ],
   'world-warp': [
     ['1-4', 'Pick a statistic'],
     ['Enter', 'Next round'],
+    ['+ - 0', 'Zoom in, out or reset'],
+    ['C', 'Compare with real geography'],
+    ['S', 'Copy the result'],
   ],
   pyralinks: [
     ['Drag / Click', 'Swap two tiles (or move a marked group)'],
@@ -124,16 +130,18 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['S', 'Copy the result'],
   ],
   statlas: [
-    ['Drag', 'Rotate the 3D globe'],
+    ['Drag ← ↑ → ↓', 'Rotate the 3D globe'],
     ['Scroll + -', 'Zoom in or out'],
     ['H', 'Toggle columns flat or raised'],
     ['B', 'Toggle country borders'],
     ['N', 'Reset North up'],
+    ['S', 'Copy the result'],
   ],
   headcount: [
     ['Tab', 'Move between controls'],
     ['← → ↑ ↓', 'Adjust a slider or choose an option'],
     ['Enter Space', 'Activate the focused button'],
+    ['S', 'Copy the result'],
   ],
   chainle: [
     ['Enter', 'Submit the word'],
@@ -146,7 +154,10 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Esc', 'Back to the puzzles'],
     ['S', 'Copy the result'],
   ],
-  noillirk: [['Enter', 'Start / submit / next']],
+  noillirk: [
+    ['Enter', 'Start / submit / next'],
+    ['S', 'Copy the result'],
+  ],
   krillion: [
     ['Enter Space', 'Start the dive, next prompt'],
     ['Enter', 'Submit the answer'],

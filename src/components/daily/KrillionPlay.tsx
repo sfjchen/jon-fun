@@ -1,4 +1,5 @@
 'use client'
+import { SavedNote } from '@/components/daily/ScoreSync'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { LINK_OPENED, logResult, markPracticeIfFuture, isPracticeResult } from '@/lib/results'
@@ -77,7 +78,9 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
   }, [])
   const previewing = isKrillionPreview(run, clock),
     previewSec =
-      previewing && run.endsAt ? Math.max(1, Math.ceil((run.endsAt - puzzle.answerMs - (run.pausedAt ?? clock)) / 1000)) : 0,
+      previewing && run.endsAt
+        ? Math.max(1, Math.ceil((run.endsAt - puzzle.answerMs - (run.pausedAt ?? clock)) / 1000))
+        : 0,
     remaining = Math.min(puzzle.answerMs, Math.max(0, (run.endsAt ?? clock) - (run.pausedAt ?? clock))),
     total = run.outcomes.reduce((sum, r) => sum + r.score, 0),
     feedback = run.outcomes.at(-1)
@@ -576,9 +579,9 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
                   </p>
                 </div>
               )}
-              {isPracticeResult('krillion', dailyDay) && (
-                <p className="krillion-fathom-label">Future preview · practice only</p>
-              )}
+              <p className="krillion-fathom-label">
+                {isPracticeResult('krillion', dailyDay) ? 'Future preview · practice only' : <SavedNote />}
+              </p>
               <section>
                 <h3 className="krillion-fathom">
                   <span>dive log</span>
@@ -789,7 +792,7 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
                 </div>
               ) : (
                 <form
-                  className={`krillion-answer-form krillion-dock-in${missTick > 0 ? ' krillion-crt-zap' : ''}`}
+                  className={`krillion-answer-form krillion-dock-in${missTick > 0 ? 'krillion-crt-zap' : ''}`}
                   onSubmit={(e) => {
                     e.preventDefault()
                     void submit(remaining <= 0)

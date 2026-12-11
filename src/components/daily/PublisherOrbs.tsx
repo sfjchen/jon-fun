@@ -11,9 +11,9 @@ import { useSearchParams } from 'next/navigation'
 import { useEffect, useId, useRef, useState } from 'react'
 import DayNav, { action } from '@/components/daily/DayNav'
 import PublisherOrbsText, { orbsHintText, type HintAnswers } from '@/components/daily/PublisherOrbsText'
-import { shiftDay, validDay } from '@/lib/daily'
+import { playableDay, shiftDay } from '@/lib/daily'
 import { GAME_KEYS } from '@/lib/game-keys'
-import { useSiteDay } from '@/lib/play-day'
+import { usePlayDay } from '@/lib/play-day'
 import {
   answerText,
   ORB_COLORS,
@@ -135,16 +135,21 @@ function DailyOrbDots({
   const primarySlots = Array.from({ length: Math.max(winTarget, total) }, (_, i) => won[i] ?? null)
   return (
     <div className="daily-orb-counter">
-      <div
-        className="daily-orb-dots"
-        role="img"
-        aria-label={`${total} of 12 daily orbs${hasWin ? ', daily win' : ''}`}
-      >
+      <div className="daily-orb-dots" role="img" aria-label={`${total} of 12 daily orbs${hasWin ? ', daily win' : ''}`}>
         <span className="daily-orb-group" aria-hidden="true">
           {primarySlots.slice(0, winTarget).map((slot, i) =>
             hasWin && i === winTarget - 1 ? (
               <span key="trophy" className="daily-orb-trophy" title="Daily win">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978" />
                   <path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978" />
                   <path d="M18 9h1.5a1 1 0 0 0 0-5H18" />
@@ -154,7 +159,7 @@ function DailyOrbDots({
                 </svg>
               </span>
             ) : (
-              <span key={i} className={`daily-orb-slot${slot ? ' filled' : ''}`}>
+              <span key={i} className={`daily-orb-slot${slot ? 'filled' : ''}`}>
                 <OrbSvg
                   color={slot ? ORB_HEX[slot] : 'var(--orb-unwon-color, #b0b0b0)'}
                   filled={Boolean(slot)}
@@ -495,9 +500,7 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
           </div>
           <div
             className={
-              'bijection-strip' +
-              (wrongFlash ? ' wrong-flash' : '') +
-              (pendingPair?.ok ? ' correct-transit' : '')
+              'bijection-strip' + (wrongFlash ? ' wrong-flash' : '') + (pendingPair?.ok ? ' correct-transit' : '')
             }
           >
             <div
@@ -809,9 +812,8 @@ function Guess({
   return (
     <form
       className={
-        (slot === undefined
-          ? 'relative flex items-center'
-          : 'mx-1 inline-flex items-center gap-1 align-middle') + (rejected ? ' orbs-mask-reject' : '')
+        (slot === undefined ? 'relative flex items-center' : 'mx-1 inline-flex items-center gap-1 align-middle') +
+        (rejected ? ' orbs-mask-reject' : '')
       }
       onSubmit={(event) => {
         event.preventDefault()
@@ -1560,7 +1562,7 @@ function Round({
 
   return (
     <section
-      className={'space-y-3 theme-' + color}
+      className={'theme- space-y-3' + color}
       data-puzzle-id={puzzle.id}
       // Closes the tip on the player's next tap anywhere in the round, as the original does, but not on the tip itself.
       // It waits for the click, since closing on press would shift the cards under the finger and lose the tap.
@@ -1580,7 +1582,13 @@ function Round({
             <DailyOrbDots playable={playable} progress={allProgress} />
           </Link>
         </div>
-        <Link className="tile-nav-line tile-header-line" aria-label="Back to menu" tabIndex={-1} href={editionHref(day)} prefetch={false}>
+        <Link
+          className="tile-nav-line tile-header-line"
+          aria-label="Back to menu"
+          tabIndex={-1}
+          href={editionHref(day)}
+          prefetch={false}
+        >
           <svg className="tile-line" width="100%" height="3" overflow="visible">
             <rect className="tile-line-rect" width="100%" height="3" fill="currentColor" />
           </svg>
@@ -1608,7 +1616,16 @@ function Round({
                     setShowHelp((was) => !was)
                   }}
                 >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <circle cx="12" cy="12" r="10" />
                     <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
                     <line x1="12" y1="17" x2="12.01" y2="17" />
@@ -1617,7 +1634,12 @@ function Round({
                 {!helpTipDismissed && (
                   <span className="help-hint-inline" role="tooltip">
                     <span>Tap ? for help.</span>
-                    <button type="button" className="help-hint-close" aria-label="Dismiss help tip" onClick={dismissHelpTip}>
+                    <button
+                      type="button"
+                      className="help-hint-close"
+                      aria-label="Dismiss help tip"
+                      onClick={dismissHelpTip}
+                    >
                       ×
                     </button>
                   </span>
@@ -1649,16 +1671,9 @@ function Round({
         </div>
       )}
       {hints[0] && (
-        <aside
-          aria-label="Puzzle hint"
-          className={panel + ' flex items-center justify-between gap-3 text-sm'}
-        >
+        <aside aria-label="Puzzle hint" className={panel + ' flex items-center justify-between gap-3 text-sm'}>
           <p>{hints[0].text}</p>
-          <button
-            type="button"
-            className="btn-muted shrink-0"
-            onClick={() => setHints((queue) => queue.slice(1))}
-          >
+          <button type="button" className="btn-muted shrink-0" onClick={() => setHints((queue) => queue.slice(1))}>
             Got it
           </button>
         </aside>
@@ -1784,10 +1799,7 @@ function Round({
                       } catch {}
                     }}
                   >
-                    <OrbSvg
-                      color={n <= rating ? ORB_HEX[color] : 'var(--base-medium)'}
-                      filled={n <= rating}
-                    />
+                    <OrbSvg color={n <= rating ? ORB_HEX[color] : 'var(--base-medium)'} filled={n <= rating} />
                   </button>
                 ))}
                 <span className="puzzle-rating-count" aria-live="polite">
@@ -1847,7 +1859,13 @@ function Round({
             <PublisherOrbsText block text={puzzle.footnote} />
           </div>
         )}
-        <Link className="tile-nav-line tile-footer-line" aria-label="Back to menu" tabIndex={-1} href={editionHref(day)} prefetch={false}>
+        <Link
+          className="tile-nav-line tile-footer-line"
+          aria-label="Back to menu"
+          tabIndex={-1}
+          href={editionHref(day)}
+          prefetch={false}
+        >
           <svg className="tile-line" width="100%" height="3" overflow="visible">
             <rect className="tile-line-rect" width="100%" height="3" fill="currentColor" />
           </svg>
@@ -2183,6 +2201,7 @@ function LoadEdition({ day, color }: { day: string; color: OrbColor | undefined 
         </p>
         <Link
           href={'/games/orbs?d=' + shiftDay(day, -1)}
+          prefetch={false}
           className="inline-flex min-h-10 items-center rounded-full border border-[var(--ink-border)] bg-[var(--ink-bg)] px-4 text-sm font-medium hover:border-[var(--ink-accent)]"
         >
           Play yesterday’s Orbs
@@ -2211,9 +2230,8 @@ function LoadEdition({ day, color }: { day: string; color: OrbColor | undefined 
 
 export default function PublisherOrbs() {
   const params = useSearchParams()
-  const today = useSiteDay()
   const requested = params.get('d')
-  const day = validDay(requested) ? requested : today
+  const day = usePlayDay(playableDay('orbs', requested) ? requested : null, 'orbs')
   const color = ORB_COLORS.find((slot) => slot === params.get('puzzle'))
 
   return (

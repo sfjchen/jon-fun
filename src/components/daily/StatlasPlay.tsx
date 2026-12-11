@@ -473,6 +473,7 @@ function StatlasGlobe({
   // Keyboard shortcuts for globe navigation and view controls (N, +, -, arrows).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
       if (e.key === 'n' || e.key === 'N') northUp()
       if (e.key === '+' || e.key === '=') setZoom((z) => Math.min(MAX_ZOOM, +(z * 1.25).toFixed(2)))
@@ -900,6 +901,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
       if (e.key === 'h' || e.key === 'H') toggleFlat()
       if (e.key === 'b' || e.key === 'B') toggleBorders()
@@ -1111,7 +1113,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                     )}
                   </p>
                 </div>
-                <button type="button" onClick={handleShare} className="sg-btn">
+                <button type="button" data-hotkey="s" onClick={handleShare} className="sg-btn">
                   {copied ? 'Copied!' : 'Share'}
                 </button>
               </div>

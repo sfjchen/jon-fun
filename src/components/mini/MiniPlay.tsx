@@ -1,4 +1,5 @@
 'use client'
+import { SavedNote } from '@/components/daily/ScoreSync'
 import { undoable } from '@/components/UndoBar'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePinnedBar } from '@/lib/use-pinned-bar'
@@ -591,8 +592,14 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
           <p className="text-sm text-[var(--ink-muted)]">
             {run.assisted ? 'Assisted · not ranked' : 'Solved without help'}
           </p>
+          {dailyDay && !run.assisted && (
+            <p className="text-sm text-[var(--ink-muted)]">
+              {isPracticeResult('mini', dailyDay) ? 'Future preview · practice only' : <SavedNote />}
+            </p>
+          )}
           <button
             className="rounded-full bg-[var(--ink-text)] px-6 py-2.5 text-sm font-semibold text-[var(--ink-bg)]"
+            data-hotkey="s"
             onClick={share}
           >
             {copied ? 'Copied' : 'Share'}
