@@ -1,0 +1,18 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "perceptle",
+  "editionId": 148,
+  "sourceDate": "2026-12-12",
+  "sourceUrl": "https://perceptle.net/",
+  "payload": {
+    "variant": "normal",
+    "seed": "2026-12-12",
+    "events": [
+      "count",
+      "predict",
+      "level",
+      "tempo",
+      "split"
+    ]
+  }
+}

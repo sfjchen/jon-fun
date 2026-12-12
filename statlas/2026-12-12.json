@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 15,
+  "sourceDate": "2026-12-12",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "humidity",
+          "name": "Average humidity",
+          "definition": "Average relative humidity near the ground, 1981-2010.",
+          "legend": [
+            "36%",
+            "93%"
+          ],
+          "source": "CHELSA V2.1 (hurs)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "humidity",
+            "name": "Average humidity",
+            "definition": "Average relative humidity near the ground, 1981-2010.",
+            "legend": [
+              "36%",
+              "93%"
+            ],
+            "source": "CHELSA V2.1 (hurs)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "taro",
+            "name": "Taro fields",
+            "definition": "Share of the land harvested for taro, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.74% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "rain-seasons",
+            "name": "How seasonal the rain is",
+            "definition": "How much rainfall differs from month to month (coefficient of variation), 1981-2010. Places with a wet and a dry season stand tall.",
+            "legend": [
+              "12",
+              "150"
+            ],
+            "source": "CHELSA V2.1 (bio15)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "garlic",
+            "name": "Garlic fields",
+            "definition": "Share of the land harvested for garlic, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.34% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "names-port",
+          "name": "Towns starting with Port or Puerto",
+          "definition": "Share of the towns and villages within about 50 km whose names start with Port, Porto or Puerto.",
+          "legend": [
+            "0% of towns",
+            "2.2% of towns or more"
+          ],
+          "source": "GeoNames",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "named-islands",
+            "name": "Number of islands",
+            "definition": "Islands in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "76 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "watermelon",
+            "name": "Watermelon fields",
+            "definition": "Share of the land harvested for watermelons, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.55% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "moisture-index",
+            "name": "How wet the climate is",
+            "definition": "Climate moisture index: precipitation minus potential evaporation, monthly average, 1981-2010. Below zero the air could take up more water than falls.",
+            "legend": [
+              "−210 mm a month",
+              "210 mm a month"
+            ],
+            "source": "CHELSA V2.1 (cmi_mean)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "names-port",
+            "name": "Towns starting with Port or Puerto",
+            "definition": "Share of the towns and villages within about 50 km whose names start with Port, Porto or Puerto.",
+            "legend": [
+              "0% of towns",
+              "2.2% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "named-capes",
+          "name": "Number of capes and points",
+          "definition": "Capes and points in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+          "legend": [
+            "0 per 10,000 km²",
+            "66 per 10,000 km² or more"
+          ],
+          "source": "GeoNames",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "horses-per-person",
+            "name": "Horses per person",
+            "definition": "Horses for each resident within about 120 km, 2015 horses and 2025 people.",
+            "legend": [
+              "0 per person",
+              "0.14 per person or more"
+            ],
+            "source": "GLW4 (FAO) and GHSL",
+            "licence": "CC0 and CC BY 4.0"
+          },
+          {
+            "id": "named-capes",
+            "name": "Number of capes and points",
+            "definition": "Capes and points in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "66 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-inuit-and-aleut-languages",
+            "name": "Inuit and Aleut languages",
+            "definition": "Languages of the Eskimo-Aleut family (Inuktitut, Greenlandic, Yupik) for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "0.24 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "days-above-0",
+            "name": "Days above freezing",
+            "definition": "Days a year with a mean temperature above 0 °C, 1981-2010.",
+            "legend": [
+              "0 days",
+              "360 days"
+            ],
+            "source": "CHELSA V2.1 (ngd0)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "hop",
+          "name": "Hop gardens",
+          "definition": "Share of the land harvested for hops, 2020.",
+          "legend": [
+            "0% of the land",
+            "0.0081% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "hop",
+            "name": "Hop gardens",
+            "definition": "Share of the land harvested for hops, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.0081% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "so2-homes",
+            "name": "Sulphur dioxide from heating and cooking",
+            "definition": "Tonnes a year of sulphur dioxide from coal and other fuel burned in homes and other buildings (EDGAR sector RCO), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.57 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "named-passes",
+            "name": "Number of mountain passes",
+            "definition": "Mountain passes in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "39 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "evaporation-peak",
+            "name": "Evaporation in the hottest, driest month",
+            "definition": "Potential evapotranspiration in the month it is highest, 1981-2010.",
+            "legend": [
+              "58 mm",
+              "290 mm"
+            ],
+            "source": "CHELSA V2.1 (pet_penman_max)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "trees",
+          "name": "Land covered by trees",
+          "definition": "Share of the land covered by trees, 2021.",
+          "legend": [
+            "0%",
+            "100%"
+          ],
+          "source": "ESA WorldCover 2021",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "trees",
+            "name": "Land covered by trees",
+            "definition": "Share of the land covered by trees, 2021.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "ESA WorldCover 2021",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "grapefruitetc",
+            "name": "Grapefruit groves",
+            "definition": "Share of the land harvested for grapefruit and pomelos, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.079% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "vanilla",
+            "name": "Vanilla farms",
+            "definition": "Share of the land harvested for vanilla, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.11% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "night-lights-1992",
+            "name": "Lights at night in 1992",
+            "definition": "How bright the land was at night, seen from space, 1992, on a scale of 0 to 63.",
+            "legend": [
+              "0",
+              "38 or more"
+            ],
+            "source": "Harmonized DMSP and VIIRS night lights (Li et al. 2020, Scientific Data), 1992",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      }
+    ]
+  }
+}

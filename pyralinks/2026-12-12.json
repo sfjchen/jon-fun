@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-12",
+  "sourceDate": "2026-12-12",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "swa"
+      },
+      {
+        "text": "b",
+        "clue": "piece of absorbent material for cleaning"
+      },
+      {
+        "text": "thes",
+        "clue": "wide strips or areas; wraps in bandages or cloth"
+      },
+      {
+        "text": "atten",
+        "clue": "narrow strip of wood; fasten securely"
+      },
+      {
+        "text": "oil",
+        "clue": "heat liquid until it bubbles; infected swelling"
+      },
+      {
+        "text": "is",
+        "clue": "long academic paper presenting original research"
+      },
+      {
+        "text": "pian",
+        "clue": "actor, especially one in theater"
+      },
+      {
+        "text": "tive",
+        "clue": "paying careful notice; thoughtful and considerate"
+      },
+      {
+        "text": "dant",
+        "clue": "person who works to help or serve others"
+      },
+      {
+        "text": "ed",
+        "clue": "lubricated or coated with a slippery substance"
+      },
+      {
+        "text": "skin",
+        "clue": "waterproof cloth or a garment made from it"
+      },
+      {
+        "text": "le",
+        "clue": "small body of land surrounded by water"
+      },
+      {
+        "text": "olate",
+        "clue": "separate from others; set apart"
+      },
+      {
+        "text": "o",
+        "clue": "large keyboard instrument with strings struck by hammers"
+      },
+      {
+        "text": "ist",
+        "clue": "musician who plays keyboard instruments"
+      }
+    ]
+  }
+}

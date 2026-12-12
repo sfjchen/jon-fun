@@ -1,0 +1,7138 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 48,
+  "sourceDate": "2026-12-12",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "General knowledge",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a planet. Any planet. I'm busy erupting.",
+        "accepted": [
+          "=mars",
+          "=earth",
+          "nature:xk13-jupiter-planet",
+          "=saturn",
+          "=venus",
+          "=mercury",
+          "=neptune",
+          "nature:xk13-uranus-planet",
+          "=pluto",
+          "new:51-pegasi-b",
+          "new:epsilon-indi-ab",
+          "new:gj-1214-b",
+          "new:hat-p-7b",
+          "new:hd-189733-b",
+          "new:kepler-10b",
+          "new:kepler-12b",
+          "new:kepler-15b",
+          "new:kepler-16b",
+          "new:kepler-17b",
+          "new:kepler-186f",
+          "new:kepler-219b",
+          "new:kepler-21b",
+          "new:kepler-22b",
+          "new:kepler-23b",
+          "new:kepler-26b",
+          "new:kepler-32b",
+          "new:kepler-33b",
+          "new:kepler-37b",
+          "new:kepler-41b",
+          "new:kepler-42b",
+          "new:kepler-442b",
+          "new:kepler-44b",
+          "new:kepler-452b",
+          "new:kepler-455b",
+          "new:kepler-45b",
+          "new:kepler-47b",
+          "new:kepler-4b",
+          "new:kepler-52b",
+          "new:kepler-54b",
+          "new:kepler-5b",
+          "new:kepler-62b",
+          "new:kepler-6b",
+          "new:kepler-82b",
+          "new:kepler-8b",
+          "new:proxima-centauri-b",
+          "new:toi-1338-b",
+          "new:trappist-1c",
+          "new:trappist-1e",
+          "new:trappist-1g",
+          "new:tres-2b",
+          "new:wasp-12b",
+          "new:zemlja"
+        ],
+        "publisherQuestion": {
+          "text": "Name a planet. Any planet. I'm busy erupting.",
+          "short": "A planet",
+          "seconds": 25,
+          "accept": [
+            "nature:xk13-mars-planet",
+            "nature:xk13-earth-planet",
+            "nature:xk13-jupiter-planet",
+            "nature:xk13-saturn-planet",
+            "nature:xk13-venus-planet",
+            "nature:xk13-mercury-planet",
+            "nature:xk13-neptune-planet",
+            "nature:xk13-uranus-planet",
+            "nature:xk13-pluto-planet"
+          ],
+          "obvious": [
+            "nature:xk13-mars-planet"
+          ],
+          "top": [
+            "Mars",
+            "Earth",
+            "Jupiter",
+            "Saturn",
+            "Venus",
+            "Mercury",
+            "Neptune",
+            "Uranus"
+          ],
+          "obviousName": "Mars",
+          "says": {
+            "film:Q26751": "That's a moon, not a planet."
+          }
+        }
+      },
+      {
+        "prompt": "Think of a candy named after space stuff. Houston, I'm hungry.",
+        "accepted": [
+          "=mars",
+          "product:xk13-milky-way-bar",
+          "product:xk13-galaxy-chocolate",
+          "product:xk13-starburst",
+          "product:xk13-moon-pie",
+          "product:xk13-orbit-gum",
+          "product:xk13-eclipse-gum",
+          "product:xk13-astro-pop",
+          "product:xk13-sky-bar",
+          "product:xk13-star-crunch",
+          "product:xk13-cosmic-brownies",
+          "product:xk13-starmix",
+          "product:xk13-starbar",
+          "product:xk13-starlight-mints",
+          "product:xk13-space-dust",
+          "product:xk17-flying-saucers",
+          "product:xk17-rockets-candy",
+          "product:xk17-5-star",
+          "product:xk17-magic-stars",
+          "product:xk17-mars-planets",
+          "product:xk17-astros",
+          "product:xk17-apollo-chocolate",
+          "product:xk17-halley",
+          "product:xk17-astronaut-ice-cream",
+          "product:Q197969",
+          "new:chand-sitare",
+          "new:comets",
+          "new:earth",
+          "new:earth-gummy",
+          "new:earth-sour-gummy",
+          "new:haribo-rockets",
+          "new:mercury",
+          "new:meteorite",
+          "new:moon-pie",
+          "new:moon-rocks",
+          "new:nebula",
+          "new:saturn",
+          "new:space-bar",
+          "new:space-candy",
+          "new:space-food-sticks",
+          "new:space-rocks",
+          "new:spacerock",
+          "new:stardust"
+        ],
+        "publisherQuestion": {
+          "text": "Think of a candy named after space stuff. Houston, I'm hungry.",
+          "short": "Candy from space",
+          "seconds": 25,
+          "accept": [
+            "product:Q31305",
+            "product:xk13-milky-way-bar",
+            "product:xk13-galaxy-chocolate",
+            "product:xk13-starburst",
+            "product:xk13-moon-pie",
+            "product:xk13-orbit-gum",
+            "product:xk13-eclipse-gum",
+            "product:xk13-astro-pop",
+            "product:xk13-sky-bar",
+            "product:xk13-star-crunch",
+            "product:xk13-cosmic-brownies",
+            "product:xk13-starmix",
+            "product:xk13-starbar",
+            "product:xk13-starlight-mints",
+            "product:xk13-space-dust",
+            "product:xk17-flying-saucers",
+            "product:xk17-rockets-candy",
+            "product:xk17-5-star",
+            "product:xk17-magic-stars",
+            "product:xk17-mars-planets",
+            "product:xk17-astros",
+            "product:xk17-apollo-chocolate",
+            "product:xk17-halley",
+            "product:xk17-astronaut-ice-cream",
+            "product:Q197969"
+          ],
+          "obvious": [
+            "product:Q31305"
+          ],
+          "top": [
+            "Mars bar",
+            "Milky Way",
+            "Galaxy",
+            "Starburst",
+            "MoonPie",
+            "Orbit",
+            "Eclipse",
+            "Astro Pop"
+          ],
+          "obviousName": "Mars bar",
+          "says": {
+            "product:xk13-milkybar": "Milky, but not from space.",
+            "product:Q9929": "A drink and fruit brand, not a candy.",
+            "company:Q714179": "Its name isn't from space.",
+            "product:Q739550": "Its name isn't from space.",
+            "company:Q37158": "Coffee, not candy."
+          },
+          "face": "smirk"
+        }
+      },
+      {
+        "prompt": "Pick a royal title from a Disney movie's name, like \"King\". Hakuna whatever.",
+        "accepted": [
+          "product:xk13-king-title",
+          "product:xk13-princess-title",
+          "product:xk13-prince-title",
+          "product:xk13-emperor-title",
+          "product:xk13-queen-title",
+          "film:=lion king",
+          "film:princess protection program",
+          "film:princess diaries",
+          "new:king",
+          "new:king-of-katwe",
+          "new:prince",
+          "new:princess",
+          "person:Q7210"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a royal title from a Disney movie's name, like \"King\". Hakuna whatever.",
+          "short": "Royal title in a Disney movie",
+          "seconds": 25,
+          "accept": [
+            "product:xk13-king-title",
+            "product:xk13-princess-title",
+            "product:xk13-prince-title",
+            "product:xk13-emperor-title",
+            "product:xk13-queen-title"
+          ],
+          "obvious": [
+            "product:xk13-king-title"
+          ],
+          "top": [
+            "King",
+            "Princess",
+            "Prince",
+            "Emperor",
+            "Queen"
+          ],
+          "obviousName": "King",
+          "says": {
+            "film:lion-king": "Type the royal title in its name.",
+            "film:princess-and-the-frog": "Type the royal title in its name.",
+            "film:Q1046295": "Type the royal title in its name.",
+            "film:emperors-new-groove": "Type the royal title in its name.",
+            "film:Q245172": "Type the royal title in its name.",
+            "film:Q114242678": "Type the royal title in its name.",
+            "film:Q191803": "Type the royal title in its name.",
+            "film:Q222023": "Type the royal title in its name.",
+            "film:Q245227": "That's DreamWorks, not Disney.",
+            "film:frozen": "No royal title in that name.",
+            "film:moana": "No royal title in that name.",
+            "film:little-mermaid": "No royal title in that name.",
+            "film:snow-white": "No royal title in that name."
+          },
+          "face": "smirk"
+        }
+      },
+      {
+        "prompt": "What bird do people roast whole? I'd use lava.",
+        "accepted": [
+          "animal:xa-chicken",
+          "=turkey",
+          "animal:xa-duck",
+          "animal:xa-goose",
+          "animal:xa-quail",
+          "animal:xa-pheasant",
+          "animal:xa-pigeon",
+          "animal:xa-partridge",
+          "animal:xa-guinea-fowl",
+          "animal:xa-ostrich",
+          "animal:xa-emu",
+          "animal:xa-dove",
+          "animal:xa-swan",
+          "animal:xa-peacock",
+          "animal:Q19171",
+          "animal:xa-rooster",
+          "animal:xk13-grouse",
+          "animal:xk13-woodcock",
+          "animal:xk13-ortolan",
+          "animal:xk13-snipe",
+          "animal:xu-thrush",
+          "animal:xa-starling",
+          "animal:xa-sparrow",
+          "animal:xa-mallard",
+          "animal:xa-ptarmigan"
+        ],
+        "publisherQuestion": {
+          "text": "What bird do people roast whole? I'd use lava.",
+          "short": "A bird roasted whole",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-chicken",
+            "animal:xa-turkey",
+            "animal:xa-duck",
+            "animal:xa-goose",
+            "animal:xa-quail",
+            "animal:xa-pheasant",
+            "animal:xa-pigeon",
+            "animal:xa-partridge",
+            "animal:xa-guinea-fowl",
+            "animal:xa-ostrich",
+            "animal:xa-emu",
+            "animal:xa-dove",
+            "animal:xa-swan",
+            "animal:xa-peacock",
+            "animal:Q19171",
+            "animal:xa-rooster",
+            "animal:xk13-grouse",
+            "animal:xk13-woodcock",
+            "animal:xk13-ortolan",
+            "animal:xk13-snipe",
+            "animal:xu-thrush",
+            "animal:xa-starling",
+            "animal:xa-sparrow"
+          ],
+          "obvious": [
+            "animal:xa-chicken"
+          ],
+          "top": [
+            "Chicken",
+            "Turkey",
+            "Duck",
+            "Goose",
+            "Quail",
+            "Pheasant",
+            "Pigeon",
+            "Partridge"
+          ],
+          "obviousName": "Chicken",
+          "says": {
+            "company:Q524757": "Name the bird.",
+            "product:Q404973": "That's the dish. Name the bird.",
+            "product:Q1072203": "Name the bird."
+          },
+          "face": "smirk"
+        }
+      },
+      {
+        "prompt": "Choose an animal that lays eggs. Which came first? Don't care.",
+        "accepted": [
+          "animal:xa-eagle",
+          "animal:xa-bald-eagle",
+          "animal:xa-golden-eagle",
+          "animal:xa-owl",
+          "animal:xa-parrot",
+          "animal:xa-penguin",
+          "animal:xa-emperor-penguin",
+          "animal:xa-flamingo",
+          "animal:xa-ostrich",
+          "animal:xa-emu",
+          "animal:xa-kiwi",
+          "animal:xa-peacock",
+          "animal:xa-toucan",
+          "animal:xa-hummingbird",
+          "animal:xa-albatross",
+          "animal:xa-swan",
+          "animal:xa-pelican",
+          "animal:xa-kookaburra",
+          "animal:xa-falcon",
+          "animal:xa-vulture",
+          "animal:xa-crow",
+          "animal:xa-pigeon",
+          "animal:xa-chicken",
+          "animal:xa-duck",
+          "animal:xa-goose",
+          "=turkey",
+          "animal:xa-dodo",
+          "animal:xa-crocodile",
+          "animal:xa-alligator",
+          "animal:xa-komodo-dragon",
+          "animal:xa-chameleon",
+          "animal:xa-iguana",
+          "animal:xa-gecko",
+          "animal:xa-turtle",
+          "animal:xa-tortoise",
+          "animal:xa-snake",
+          "animal:xa-king-cobra",
+          "animal:xa-python",
+          "animal:xa-black-mamba",
+          "animal:xa-frog",
+          "animal:xa-poison-dart-frog",
+          "animal:xa-axolotl",
+          "animal:xa-salamander",
+          "animal:xa-shark",
+          "animal:xa-megalodon",
+          "animal:xa-clownfish",
+          "animal:xa-seahorse",
+          "animal:xa-salmon",
+          "animal:xa-piranha",
+          "animal:xa-pufferfish",
+          "animal:xa-octopus",
+          "animal:xa-squid",
+          "animal:xa-snail",
+          "animal:xa-jellyfish",
+          "animal:xa-crab",
+          "animal:xa-lobster",
+          "animal:xa-starfish",
+          "animal:=bee",
+          "animal:=ant",
+          "animal:xa-butterfly",
+          "animal:xa-mosquito",
+          "animal:xa-ladybird",
+          "animal:xa-dragonfly",
+          "animal:xa-grasshopper",
+          "animal:xa-spider",
+          "animal:xa-tarantula",
+          "animal:xa-black-widow",
+          "animal:xa-tyrannosaurus-rex",
+          "animal:xa-triceratops",
+          "animal:xa-velociraptor",
+          "animal:xa-stegosaurus",
+          "animal:xa-brachiosaurus",
+          "animal:xa-diplodocus",
+          "animal:xa-pterodactyl",
+          "animal:xa-plaice",
+          "animal:xa-sole",
+          "animal:xa-grouper",
+          "animal:xa-hogfish",
+          "animal:xa-wrasse",
+          "animal:xa-parrotfish",
+          "animal:xa-mimic-octopus",
+          "animal:xa-sea-snail",
+          "animal:xa-whelk",
+          "animal:xa-limpet",
+          "animal:xa-sea-slug",
+          "animal:xa-tarantula-hawk",
+          "animal:=hornet",
+          "animal:=wasp",
+          "animal:xa-mud-dauber",
+          "animal:xa-blue-tang",
+          "animal:xa-yellow-tang",
+          "animal:xa-moorish-idol",
+          "animal:xa-butterflyfish",
+          "animal:xa-royal-gramma",
+          "animal:xa-damselfish",
+          "animal:xa-moonfish",
+          "animal:xa-barramundi",
+          "animal:xa-snook",
+          "animal:xa-gilthead-seabream",
+          "animal:xa-black-porgy",
+          "animal:xa-flathead",
+          "animal:xa-goby",
+          "animal:xa-ribbon-eel",
+          "animal:xa-common-poorwill",
+          "animal:xa-bird",
+          "animal:xa-hawk",
+          "animal:xa-osprey",
+          "animal:xa-cardinal",
+          "animal:xa-oriole",
+          "animal:xa-blue-jay",
+          "animal:xa-robin",
+          "animal:xa-sparrow",
+          "animal:xa-woodpecker",
+          "animal:xa-seagull",
+          "animal:xa-raven",
+          "animal:xa-dove",
+          "animal:xa-rooster",
+          "animal:xa-stork",
+          "animal:xa-heron",
+          "animal:xa-crane",
+          "animal:xa-puffin",
+          "animal:xa-cuckoo",
+          "animal:xa-canary",
+          "animal:xa-finch",
+          "animal:xa-magpie",
+          "animal:xa-condor",
+          "animal:xa-roadrunner",
+          "animal:xa-quail",
+          "animal:xa-pheasant",
+          "animal:xa-partridge",
+          "animal:xa-kingfisher",
+          "animal:xa-mockingbird",
+          "animal:xa-swallow",
+          "animal:xa-nightingale",
+          "animal:xa-lark",
+          "animal:xa-wren",
+          "animal:xa-starling",
+          "animal:xa-blackbird",
+          "animal:xa-bluebird",
+          "animal:xa-parakeet",
+          "animal:xa-cockatiel",
+          "animal:xa-buzzard",
+          "animal:xa-kestrel",
+          "animal:xa-loon",
+          "animal:xa-cormorant",
+          "animal:xa-ibis",
+          "animal:xa-egret",
+          "animal:xa-mallard",
+          "animal:xa-cassowary",
+          "animal:xa-tern",
+          "animal:xa-ptarmigan",
+          "animal:xa-secretary-bird",
+          "animal:xa-oilbird",
+          "animal:xa-swiftlet",
+          "animal:xa-lizard",
+          "animal:xa-gila-monster",
+          "animal:xa-monitor-lizard",
+          "animal:xa-bearded-dragon",
+          "animal:xa-caiman",
+          "animal:xa-terrapin",
+          "animal:xa-snapping-turtle",
+          "animal:xa-horned-lizard",
+          "animal:xa-cobra",
+          "animal:xa-toad",
+          "animal:xa-bullfrog",
+          "animal:xa-tree-frog",
+          "animal:xa-dinosaur",
+          "animal:xa-brontosaurus",
+          "animal:xa-spinosaurus",
+          "animal:xa-ankylosaurus",
+          "animal:xa-mosasaurus",
+          "animal:xa-fish",
+          "animal:xa-goldfish",
+          "animal:xa-tuna",
+          "animal:xa-swordfish",
+          "animal:xa-marlin",
+          "animal:xa-barracuda",
+          "animal:xa-eel",
+          "animal:xa-electric-eel",
+          "animal:xa-moray-eel",
+          "animal:xa-catfish",
+          "animal:xa-trout",
+          "animal:xa-bass",
+          "animal:xa-cod",
+          "animal:xa-carp",
+          "animal:xa-koi",
+          "animal:xa-angelfish",
+          "animal:xa-anglerfish",
+          "animal:xa-sardine",
+          "animal:xa-herring",
+          "animal:xa-mackerel",
+          "animal:xa-pike",
+          "animal:xa-sturgeon",
+          "animal:xa-flounder",
+          "animal:xa-betta",
+          "animal:xa-minnow",
+          "animal:xa-halibut",
+          "animal:xa-anchovy",
+          "animal:xa-sailfish",
+          "animal:xa-mako",
+          "animal:xa-lionfish",
+          "animal:xa-sunfish",
+          "animal:xa-flying-fish",
+          "animal:xa-oyster",
+          "animal:xa-clam",
+          "animal:xa-mussel",
+          "animal:xa-scallop",
+          "animal:xa-nautilus",
+          "animal:xa-cuttlefish",
+          "animal:xa-conch",
+          "animal:xa-slug",
+          "animal:xa-shrimp",
+          "animal:xa-krill",
+          "animal:xa-crayfish",
+          "animal:xa-hermit-crab",
+          "animal:xa-horseshoe-crab",
+          "animal:xa-barnacle",
+          "animal:xa-worm",
+          "animal:xa-leech",
+          "animal:xa-insect",
+          "animal:xa-fly",
+          "animal:xa-yellowjacket",
+          "animal:xa-beetle",
+          "animal:xa-moth",
+          "animal:xa-cricket",
+          "animal:xa-cockroach",
+          "animal:xa-flea",
+          "animal:xa-tick",
+          "animal:xa-termite",
+          "animal:xa-caterpillar",
+          "animal:xa-firefly",
+          "animal:xa-praying-mantis",
+          "animal:xa-centipede",
+          "animal:xa-millipede",
+          "animal:xa-stick-insect",
+          "animal:xa-cicada",
+          "animal:xa-gnat",
+          "animal:xa-louse",
+          "animal:xa-bedbug",
+          "animal:xa-stink-bug",
+          "animal:xa-dung-beetle",
+          "animal:xa-scarab",
+          "animal:xa-silkworm",
+          "animal:xu-nightjar",
+          "animal:xu-gannet",
+          "animal:xu-moorhen",
+          "animal:xu-lamprey",
+          "animal:xu-skua",
+          "animal:xu-petrel",
+          "animal:xu-snow-petrel",
+          "animal:xu-kakapo",
+          "animal:xu-takah",
+          "animal:xu-black-marlin",
+          "animal:xu-frogmouth",
+          "animal:xu-night-heron",
+          "animal:xu-frill-necked-lizard",
+          "animal:xu-galah",
+          "animal:xu-lyrebird",
+          "animal:xu-redback-spider",
+          "animal:xu-funnel-web-spider",
+          "animal:xu-eastern-brown-snake",
+          "animal:xu-cane-toad",
+          "animal:xu-sea-krait",
+          "animal:xu-zebra-finch",
+          "animal:xu-grebe",
+          "animal:xu-coot",
+          "animal:xu-dipper",
+          "animal:xu-shearwater",
+          "animal:xu-auk",
+          "animal:xu-murre",
+          "animal:xu-anhinga",
+          "animal:xu-merganser",
+          "animal:xu-chimaera-fish",
+          "animal:xu-hagfish",
+          "animal:xu-skate-fish",
+          "animal:xu-antarctic-tern",
+          "animal:xu-sheathbill",
+          "animal:xu-potoo",
+          "animal:xu-kite-bird",
+          "animal:xu-harrier-bird",
+          "animal:xu-harpy-eagle",
+          "animal:xu-chinese-alligator",
+          "animal:xu-crested-ibis",
+          "animal:xu-chinese-giant-salamander",
+          "animal:xu-sea-bass",
+          "animal:xu-pollock-fish",
+          "animal:xu-shad",
+          "animal:xu-striped-bass",
+          "animal:xu-bird-of-paradise-bird",
+          "animal:xu-lorikeet",
+          "animal:xu-scarlet-macaw",
+          "animal:xu-african-grey-parrot",
+          "animal:xu-myna",
+          "animal:xu-crab-spider",
+          "animal:xu-caecilian-amphibian",
+          "animal:xu-fire-salamander",
+          "animal:xu-glass-frog",
+          "animal:xu-hellbender",
+          "animal:xu-mudpuppy",
+          "animal:xu-olm",
+          "animal:xu-katydid",
+          "animal:xu-leafhopper",
+          "animal:xu-orchid-mantis",
+          "animal:xu-morpho-butterfly",
+          "animal:xu-camel-spider",
+          "animal:xu-plesiosaur",
+          "animal:xu-snake-necked-turtle",
+          "animal:xu-grackle",
+          "animal:xu-jackdaw",
+          "animal:xu-nuthatch",
+          "animal:xu-rook-bird",
+          "animal:xu-thrush",
+          "animal:xu-warbler",
+          "animal:xu-roseate-spoonbill",
+          "animal:xu-scarlet-ibis",
+          "animal:xu-hoatzin",
+          "animal:xu-frigatebird",
+          "animal:xu-arowana",
+          "animal:xu-barb-fish",
+          "animal:xu-cichlid",
+          "animal:xu-danio",
+          "animal:xu-discus-fish",
+          "animal:xu-gourami",
+          "animal:xu-loach",
+          "animal:xu-neon-tetra",
+          "animal:xu-pleco",
+          "animal:xu-zebrafish",
+          "animal:xu-archerfish",
+          "animal:xu-cockle",
+          "animal:xa-stonefish",
+          "animal:xa-leopard-gecko",
+          "animal:xa4-botfly",
+          "animal:xa6-tit",
+          "animal:xa6-blue-footed-booby",
+          "animal:xa-allosaurus",
+          "animal:xa-iguanodon",
+          "animal:xa-parasaurolophus",
+          "animal:xa-pachycephalosaurus",
+          "animal:xa-giganotosaurus",
+          "animal:xa-carnotaurus",
+          "animal:xa-archaeopteryx",
+          "animal:xa-dilophosaurus",
+          "animal:xa-compsognathus",
+          "animal:xa-argentinosaurus",
+          "animal:xa-apatosaurus",
+          "animal:xa-therizinosaurus",
+          "animal:xa-baryonyx",
+          "animal:xa-gallimimus",
+          "animal:xa-oviraptor",
+          "animal:xa-deinonychus",
+          "animal:xa-maiasaura",
+          "animal:xa-utahraptor",
+          "animal:xa-microraptor",
+          "animal:xa-edmontosaurus",
+          "animal:xa-protoceratops",
+          "animal:xa-hornbill",
+          "animal:xa-african-penguin",
+          "animal:xa-guinea-fowl",
+          "animal:xa8-leafcutter-bee",
+          "animal:xa8-antlion",
+          "animal:xa8-june-bug",
+          "animal:xa8-snapper",
+          "animal:xa-crane-fly",
+          "animal:xa-nigersaurus",
+          "animal:xa12-albacore",
+          "animal:xa12-triggerfish",
+          "animal:xa12-whitefish",
+          "animal:xa12-goliath-grouper",
+          "animal:xa12-mullet",
+          "animal:xa12-ball-python",
+          "animal:xa12-green-mamba",
+          "animal:xa12-seadragon",
+          "animal:xa12-wood-duck",
+          "animal:Q19171",
+          "animal:Q5885047",
+          "animal:Q20977",
+          "animal:Q202406",
+          "animal:Q47793",
+          "animal:Q600262",
+          "animal:Q1462862",
+          "animal:Q1148148",
+          "animal:Q755105",
+          "animal:Q9948893",
+          "animal:Q59166",
+          "animal:Q465261",
+          "animal:Q14443",
+          "animal:Q751386",
+          "animal:Q230502",
+          "animal:Q183350",
+          "animal:Q383963",
+          "animal:Q208786",
+          "animal:Q282198",
+          "animal:Q13676",
+          "animal:Q26842",
+          "animal:Q174273",
+          "animal:Q203547",
+          "animal:Q184616",
+          "animal:Q156438",
+          "animal:Q130888",
+          "animal:Q205256",
+          "animal:Q270322",
+          "animal:Q17134",
+          "animal:Q163283",
+          "animal:Q272206",
+          "animal:Q501566",
+          "animal:Q311348",
+          "animal:Q754747",
+          "animal:Q651244",
+          "animal:Q893048",
+          "animal:Q852348",
+          "animal:Q752389",
+          "animal:Q120043",
+          "animal:Q199458",
+          "animal:Q320665",
+          "animal:Q256400",
+          "animal:Q187986",
+          "animal:Q917705",
+          "animal:Q536224",
+          "animal:Q15221944",
+          "animal:Q199372",
+          "animal:Q506144",
+          "animal:xa-platypus",
+          "animal:=echidna",
+          "animal:Q651361",
+          "animal:Q912404",
+          "animal:Q1417783",
+          "animal:Q2509902",
+          "animal:Q925444",
+          "animal:Q756724",
+          "animal:Q1632342",
+          "animal:Q3199464",
+          "animal:Q872853",
+          "animal:Q1936093",
+          "animal:Q844839",
+          "animal:Q916760",
+          "animal:Q37668",
+          "animal:Q27690",
+          "animal:Q1133152",
+          "animal:Q245183",
+          "animal:Q184018",
+          "animal:Q948098",
+          "animal:Q59577",
+          "animal:Q540454",
+          "animal:Q675781",
+          "animal:Q217329",
+          "animal:Q1907084",
+          "animal:Q2513729",
+          "animal:Q2536162",
+          "animal:Q2430716",
+          "animal:Q4857439",
+          "animal:Q751784",
+          "animal:xu-tardigrade",
+          "animal:Q7197420",
+          "animal:xa-coral",
+          "animal:xa-sea-urchin",
+          "animal:xa-sea-cucumber",
+          "animal:xa12-sand-dollar",
+          "new:grass-snake",
+          "new:gunnison-sage-grouse",
+          "new:kori-bustard",
+          "new:mandarin-duck",
+          "new:pink-footed-goose"
+        ],
+        "publisherQuestion": {
+          "text": "Choose an animal that lays eggs. Which came first? Don't care.",
+          "short": "Lays eggs",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-eagle",
+            "animal:xa-bald-eagle",
+            "animal:xa-golden-eagle",
+            "animal:xa-owl",
+            "animal:xa-parrot",
+            "animal:xa-penguin",
+            "animal:xa-emperor-penguin",
+            "animal:xa-flamingo",
+            "animal:xa-ostrich",
+            "animal:xa-emu",
+            "animal:xa-kiwi",
+            "animal:xa-peacock",
+            "animal:xa-toucan",
+            "animal:xa-hummingbird",
+            "animal:xa-albatross",
+            "animal:xa-swan",
+            "animal:xa-pelican",
+            "animal:xa-kookaburra",
+            "animal:xa-falcon",
+            "animal:xa-vulture",
+            "animal:xa-crow",
+            "animal:xa-pigeon",
+            "animal:xa-chicken",
+            "animal:xa-duck",
+            "animal:xa-goose",
+            "animal:xa-turkey",
+            "animal:xa-dodo",
+            "animal:xa-crocodile",
+            "animal:xa-alligator",
+            "animal:xa-komodo-dragon",
+            "animal:xa-chameleon",
+            "animal:xa-iguana",
+            "animal:xa-gecko",
+            "animal:xa-turtle",
+            "animal:xa-tortoise",
+            "animal:xa-snake",
+            "animal:xa-king-cobra",
+            "animal:xa-python",
+            "animal:xa-black-mamba",
+            "animal:xa-frog",
+            "animal:xa-poison-dart-frog",
+            "animal:xa-axolotl",
+            "animal:xa-salamander",
+            "animal:xa-shark",
+            "animal:xa-megalodon",
+            "animal:xa-clownfish",
+            "animal:xa-seahorse",
+            "animal:xa-salmon",
+            "animal:xa-piranha",
+            "animal:xa-pufferfish",
+            "animal:xa-octopus",
+            "animal:xa-squid",
+            "animal:xa-snail",
+            "animal:xa-jellyfish",
+            "animal:xa-crab",
+            "animal:xa-lobster",
+            "animal:xa-starfish",
+            "animal:xa-bee",
+            "animal:xa-ant",
+            "animal:xa-butterfly",
+            "animal:xa-mosquito",
+            "animal:xa-ladybird",
+            "animal:xa-dragonfly",
+            "animal:xa-grasshopper",
+            "animal:xa-spider",
+            "animal:xa-tarantula",
+            "animal:xa-black-widow",
+            "animal:xa-tyrannosaurus-rex",
+            "animal:xa-triceratops",
+            "animal:xa-velociraptor",
+            "animal:xa-stegosaurus",
+            "animal:xa-brachiosaurus",
+            "animal:xa-diplodocus",
+            "animal:xa-pterodactyl",
+            "animal:xa-plaice",
+            "animal:xa-sole",
+            "animal:xa-grouper",
+            "animal:xa-hogfish",
+            "animal:xa-wrasse",
+            "animal:xa-parrotfish",
+            "animal:xa-mimic-octopus",
+            "animal:xa-sea-snail",
+            "animal:xa-whelk",
+            "animal:xa-limpet",
+            "animal:xa-sea-slug",
+            "animal:xa-tarantula-hawk",
+            "animal:xa-asian-giant-hornet",
+            "animal:xa-paper-wasp",
+            "animal:xa-mud-dauber",
+            "animal:xa-blue-tang",
+            "animal:xa-yellow-tang",
+            "animal:xa-moorish-idol",
+            "animal:xa-butterflyfish",
+            "animal:xa-royal-gramma",
+            "animal:xa-damselfish",
+            "animal:xa-moonfish",
+            "animal:xa-barramundi",
+            "animal:xa-snook",
+            "animal:xa-gilthead-seabream",
+            "animal:xa-black-porgy",
+            "animal:xa-flathead",
+            "animal:xa-goby",
+            "animal:xa-ribbon-eel",
+            "animal:xa-common-poorwill",
+            "animal:xa-bird",
+            "animal:xa-hawk",
+            "animal:xa-osprey",
+            "animal:xa-cardinal",
+            "animal:xa-oriole",
+            "animal:xa-blue-jay",
+            "animal:xa-robin",
+            "animal:xa-sparrow",
+            "animal:xa-woodpecker",
+            "animal:xa-seagull",
+            "animal:xa-raven",
+            "animal:xa-dove",
+            "animal:xa-rooster",
+            "animal:xa-stork",
+            "animal:xa-heron",
+            "animal:xa-crane",
+            "animal:xa-puffin",
+            "animal:xa-cuckoo",
+            "animal:xa-canary",
+            "animal:xa-finch",
+            "animal:xa-magpie",
+            "animal:xa-condor",
+            "animal:xa-roadrunner",
+            "animal:xa-quail",
+            "animal:xa-pheasant",
+            "animal:xa-partridge",
+            "animal:xa-kingfisher",
+            "animal:xa-mockingbird",
+            "animal:xa-swallow",
+            "animal:xa-nightingale",
+            "animal:xa-lark",
+            "animal:xa-wren",
+            "animal:xa-starling",
+            "animal:xa-blackbird",
+            "animal:xa-bluebird",
+            "animal:xa-parakeet",
+            "animal:xa-cockatiel",
+            "animal:xa-buzzard",
+            "animal:xa-kestrel",
+            "animal:xa-loon",
+            "animal:xa-cormorant",
+            "animal:xa-ibis",
+            "animal:xa-egret",
+            "animal:xa-mallard",
+            "animal:xa-cassowary",
+            "animal:xa-tern",
+            "animal:xa-ptarmigan",
+            "animal:xa-secretary-bird",
+            "animal:xa-oilbird",
+            "animal:xa-swiftlet",
+            "animal:xa-lizard",
+            "animal:xa-gila-monster",
+            "animal:xa-monitor-lizard",
+            "animal:xa-bearded-dragon",
+            "animal:xa-caiman",
+            "animal:xa-terrapin",
+            "animal:xa-snapping-turtle",
+            "animal:xa-horned-lizard",
+            "animal:xa-cobra",
+            "animal:xa-toad",
+            "animal:xa-bullfrog",
+            "animal:xa-tree-frog",
+            "animal:xa-dinosaur",
+            "animal:xa-brontosaurus",
+            "animal:xa-spinosaurus",
+            "animal:xa-ankylosaurus",
+            "animal:xa-mosasaurus",
+            "animal:xa-fish",
+            "animal:xa-goldfish",
+            "animal:xa-tuna",
+            "animal:xa-swordfish",
+            "animal:xa-marlin",
+            "animal:xa-barracuda",
+            "animal:xa-eel",
+            "animal:xa-electric-eel",
+            "animal:xa-moray-eel",
+            "animal:xa-catfish",
+            "animal:xa-trout",
+            "animal:xa-bass",
+            "animal:xa-cod",
+            "animal:xa-carp",
+            "animal:xa-koi",
+            "animal:xa-angelfish",
+            "animal:xa-anglerfish",
+            "animal:xa-sardine",
+            "animal:xa-herring",
+            "animal:xa-mackerel",
+            "animal:xa-pike",
+            "animal:xa-sturgeon",
+            "animal:xa-flounder",
+            "animal:xa-betta",
+            "animal:xa-minnow",
+            "animal:xa-halibut",
+            "animal:xa-anchovy",
+            "animal:xa-sailfish",
+            "animal:xa-mako",
+            "animal:xa-lionfish",
+            "animal:xa-sunfish",
+            "animal:xa-flying-fish",
+            "animal:xa-oyster",
+            "animal:xa-clam",
+            "animal:xa-mussel",
+            "animal:xa-scallop",
+            "animal:xa-nautilus",
+            "animal:xa-cuttlefish",
+            "animal:xa-conch",
+            "animal:xa-slug",
+            "animal:xa-shrimp",
+            "animal:xa-krill",
+            "animal:xa-crayfish",
+            "animal:xa-hermit-crab",
+            "animal:xa-horseshoe-crab",
+            "animal:xa-barnacle",
+            "animal:xa-worm",
+            "animal:xa-leech",
+            "animal:xa-insect",
+            "animal:xa-fly",
+            "animal:xa-yellowjacket",
+            "animal:xa-beetle",
+            "animal:xa-moth",
+            "animal:xa-cricket",
+            "animal:xa-cockroach",
+            "animal:xa-flea",
+            "animal:xa-tick",
+            "animal:xa-termite",
+            "animal:xa-caterpillar",
+            "animal:xa-firefly",
+            "animal:xa-praying-mantis",
+            "animal:xa-centipede",
+            "animal:xa-millipede",
+            "animal:xa-stick-insect",
+            "animal:xa-cicada",
+            "animal:xa-gnat",
+            "animal:xa-louse",
+            "animal:xa-bedbug",
+            "animal:xa-stink-bug",
+            "animal:xa-dung-beetle",
+            "animal:xa-scarab",
+            "animal:xa-silkworm",
+            "animal:xu-nightjar",
+            "animal:xu-gannet",
+            "animal:xu-moorhen",
+            "animal:xu-lamprey",
+            "animal:xu-skua",
+            "animal:xu-petrel",
+            "animal:xu-snow-petrel",
+            "animal:xu-kakapo",
+            "animal:xu-takah",
+            "animal:xu-black-marlin",
+            "animal:xu-frogmouth",
+            "animal:xu-night-heron",
+            "animal:xu-frill-necked-lizard",
+            "animal:xu-galah",
+            "animal:xu-lyrebird",
+            "animal:xu-redback-spider",
+            "animal:xu-funnel-web-spider",
+            "animal:xu-eastern-brown-snake",
+            "animal:xu-cane-toad",
+            "animal:xu-sea-krait",
+            "animal:xu-zebra-finch",
+            "animal:xu-grebe",
+            "animal:xu-coot",
+            "animal:xu-dipper",
+            "animal:xu-shearwater",
+            "animal:xu-auk",
+            "animal:xu-murre",
+            "animal:xu-anhinga",
+            "animal:xu-merganser",
+            "animal:xu-chimaera-fish",
+            "animal:xu-hagfish",
+            "animal:xu-skate-fish",
+            "animal:xu-antarctic-tern",
+            "animal:xu-sheathbill",
+            "animal:xu-potoo",
+            "animal:xu-kite-bird",
+            "animal:xu-harrier-bird",
+            "animal:xu-harpy-eagle",
+            "animal:xu-chinese-alligator",
+            "animal:xu-crested-ibis",
+            "animal:xu-chinese-giant-salamander",
+            "animal:xu-sea-bass",
+            "animal:xu-pollock-fish",
+            "animal:xu-shad",
+            "animal:xu-striped-bass",
+            "animal:xu-bird-of-paradise-bird",
+            "animal:xu-lorikeet",
+            "animal:xu-scarlet-macaw",
+            "animal:xu-african-grey-parrot",
+            "animal:xu-myna",
+            "animal:xu-crab-spider",
+            "animal:xu-caecilian-amphibian",
+            "animal:xu-fire-salamander",
+            "animal:xu-glass-frog",
+            "animal:xu-hellbender",
+            "animal:xu-mudpuppy",
+            "animal:xu-olm",
+            "animal:xu-katydid",
+            "animal:xu-leafhopper",
+            "animal:xu-orchid-mantis",
+            "animal:xu-morpho-butterfly",
+            "animal:xu-camel-spider",
+            "animal:xu-plesiosaur",
+            "animal:xu-snake-necked-turtle",
+            "animal:xu-grackle",
+            "animal:xu-jackdaw",
+            "animal:xu-nuthatch",
+            "animal:xu-rook-bird",
+            "animal:xu-thrush",
+            "animal:xu-warbler",
+            "animal:xu-roseate-spoonbill",
+            "animal:xu-scarlet-ibis",
+            "animal:xu-hoatzin",
+            "animal:xu-frigatebird",
+            "animal:xu-arowana",
+            "animal:xu-barb-fish",
+            "animal:xu-cichlid",
+            "animal:xu-danio",
+            "animal:xu-discus-fish",
+            "animal:xu-gourami",
+            "animal:xu-loach",
+            "animal:xu-neon-tetra",
+            "animal:xu-pleco",
+            "animal:xu-zebrafish",
+            "animal:xu-archerfish",
+            "animal:xu-cockle",
+            "animal:xa-stonefish",
+            "animal:xa-leopard-gecko",
+            "animal:xa4-botfly",
+            "animal:xa6-tit",
+            "animal:xa6-blue-footed-booby",
+            "animal:xa-allosaurus",
+            "animal:xa-iguanodon",
+            "animal:xa-parasaurolophus",
+            "animal:xa-pachycephalosaurus",
+            "animal:xa-giganotosaurus",
+            "animal:xa-carnotaurus",
+            "animal:xa-archaeopteryx",
+            "animal:xa-dilophosaurus",
+            "animal:xa-compsognathus",
+            "animal:xa-argentinosaurus",
+            "animal:xa-apatosaurus",
+            "animal:xa-therizinosaurus",
+            "animal:xa-baryonyx",
+            "animal:xa-gallimimus",
+            "animal:xa-oviraptor",
+            "animal:xa-deinonychus",
+            "animal:xa-maiasaura",
+            "animal:xa-utahraptor",
+            "animal:xa-microraptor",
+            "animal:xa-edmontosaurus",
+            "animal:xa-protoceratops",
+            "animal:xa-hornbill",
+            "animal:xa-african-penguin",
+            "animal:xa-guinea-fowl",
+            "animal:xa8-leafcutter-bee",
+            "animal:xa8-antlion",
+            "animal:xa8-june-bug",
+            "animal:xa8-snapper",
+            "animal:xa-crane-fly",
+            "animal:xa-nigersaurus",
+            "animal:xa12-albacore",
+            "animal:xa12-triggerfish",
+            "animal:xa12-whitefish",
+            "animal:xa12-goliath-grouper",
+            "animal:xa12-mullet",
+            "animal:xa12-ball-python",
+            "animal:xa12-green-mamba",
+            "animal:xa12-seadragon",
+            "animal:xa12-wood-duck",
+            "animal:Q19171",
+            "animal:Q5885047",
+            "animal:Q20977",
+            "animal:Q202406",
+            "animal:Q47793",
+            "animal:Q600262",
+            "animal:Q1462862",
+            "animal:Q1148148",
+            "animal:Q755105",
+            "animal:Q9948893",
+            "animal:Q59166",
+            "animal:Q465261",
+            "animal:Q14443",
+            "animal:Q751386",
+            "animal:Q230502",
+            "animal:Q183350",
+            "animal:Q383963",
+            "animal:Q208786",
+            "animal:Q282198",
+            "animal:Q13676",
+            "animal:Q26842",
+            "animal:Q174273",
+            "animal:Q203547",
+            "animal:Q184616",
+            "animal:Q156438",
+            "animal:Q130888",
+            "animal:Q205256",
+            "animal:Q270322",
+            "animal:Q17134",
+            "animal:Q163283",
+            "animal:Q272206",
+            "animal:Q501566",
+            "animal:Q311348",
+            "animal:Q754747",
+            "animal:Q651244",
+            "animal:Q893048",
+            "animal:Q852348",
+            "animal:Q752389",
+            "animal:Q120043",
+            "animal:Q199458",
+            "animal:Q320665",
+            "animal:Q256400",
+            "animal:Q187986",
+            "animal:Q917705",
+            "animal:Q536224",
+            "animal:Q15221944",
+            "animal:Q199372",
+            "animal:Q506144",
+            "animal:xa-platypus",
+            "animal:Q193182",
+            "animal:Q651361",
+            "animal:Q912404",
+            "animal:Q1417783",
+            "animal:Q2509902",
+            "animal:Q925444",
+            "animal:Q756724",
+            "animal:Q1632342",
+            "animal:Q3199464",
+            "animal:Q872853",
+            "animal:Q1936093",
+            "animal:Q844839",
+            "animal:Q916760",
+            "animal:Q37668",
+            "animal:Q27690",
+            "animal:Q1133152",
+            "animal:Q245183",
+            "animal:Q184018",
+            "animal:Q948098",
+            "animal:Q59577",
+            "animal:Q540454",
+            "animal:Q675781",
+            "animal:Q217329",
+            "animal:Q1907084",
+            "animal:Q2513729",
+            "animal:Q2536162",
+            "animal:Q2430716",
+            "animal:Q4857439",
+            "animal:Q751784",
+            "animal:xu-tardigrade",
+            "animal:Q7197420",
+            "animal:xa-coral",
+            "animal:xa-sea-urchin",
+            "animal:xa-sea-cucumber",
+            "animal:xa12-sand-dollar"
+          ],
+          "obvious": [
+            "animal:xa-chicken"
+          ],
+          "top": [
+            "Eagle",
+            "Bald eagle",
+            "Golden eagle",
+            "Owl",
+            "Parrot",
+            "Penguin",
+            "Emperor penguin",
+            "Flamingo"
+          ],
+          "obviousName": "Chicken",
+          "says": {
+            "animal:xa-great-white-shark": "It gives birth to live young.",
+            "animal:xa-hammerhead-shark": "It gives birth to live young.",
+            "animal:xa-whale-shark": "Its eggs hatch inside it: live young.",
+            "animal:xa-guppy": "It gives birth to live young.",
+            "animal:xa-rattlesnake": "It gives birth to live young.",
+            "animal:xa-boa": "It gives birth to live young.",
+            "animal:xa-anaconda": "It gives birth to live young.",
+            "animal:xa-scorpion": "It gives birth to live young.",
+            "animal:xa-stingray": "It gives birth to live young.",
+            "animal:xa-cow": "It gives birth to live young.",
+            "animal:xa-dog": "It gives birth to live young.",
+            "animal:xa-bat": "It gives birth to live young.",
+            "animal:xa-dolphin": "It gives birth to live young.",
+            "game:Q2617620": "It gives birth to live young.",
+            "animal:xa-rabbit": "It gives birth to live young.",
+            "animal:xa-cat": "It gives birth to live young.",
+            "nature:xk-human": "It gives birth to live young.",
+            "animal:xa-garter-snake": "It gives birth to live young.",
+            "character:Q108636": "It only hides them.",
+            "product:Q93189": "That's the egg. Name the animal."
+          }
+        }
+      },
+      {
+        "prompt": "Which planet shares its name with a singer or band? Rock on.",
+        "accepted": [
+          "=mars",
+          "=mercury",
+          "=earth",
+          "=neptune",
+          "nature:xk13-jupiter-planet",
+          "=saturn",
+          "nature:xk13-uranus-planet",
+          "=venus",
+          "new:saturn",
+          "new:uranus"
+        ],
+        "publisherQuestion": {
+          "text": "Which planet shares its name with a singer or band? Rock on.",
+          "short": "Planet and singer",
+          "seconds": 25,
+          "accept": [
+            "nature:xk13-mars-planet",
+            "nature:xk13-mercury-planet",
+            "nature:xk13-earth-planet",
+            "nature:xk13-neptune-planet"
+          ],
+          "obvious": [
+            "nature:xk13-mars-planet"
+          ],
+          "top": [
+            "Mars",
+            "Mercury",
+            "Earth",
+            "Neptune"
+          ],
+          "obviousName": "Mars",
+          "says": {
+            "nature:xk13-saturn-planet": "SZA has a song called Saturn, but no singer is named it.",
+            "nature:xk13-venus-planet": "No famous singer or band is called that.",
+            "nature:xk13-jupiter-planet": "No famous singer or band is called that.",
+            "nature:xk13-uranus-planet": "No famous singer or band is called that.",
+            "nature:xk13-pluto-planet": "A dwarf planet since 2006."
+          },
+          "face": "smirk"
+        }
+      },
+      {
+        "prompt": "Give me a country that's also an everyday English word. Words. Great.",
+        "accepted": [
+          "=turkey",
+          "country:CHN",
+          "country:CHL",
+          "country:CAN",
+          "country:GAB",
+          "new:u-s"
+        ],
+        "publisherQuestion": {
+          "text": "Give me a country that's also an everyday English word. Words. Great.",
+          "short": "Country and word",
+          "seconds": 25,
+          "accept": [
+            "country:TUR",
+            "country:CHN",
+            "country:CHL"
+          ],
+          "obvious": [
+            "country:TUR"
+          ],
+          "top": [
+            "Turkey",
+            "China",
+            "Chile"
+          ],
+          "obviousName": "Turkey",
+          "says": {
+            "country:JOR": "That's a name, not an everyday word.",
+            "country:TCD": "That's a name, not an everyday word.",
+            "country:JPN": "Not an everyday word.",
+            "country:GIN": "Not an everyday word.",
+            "country:PAN": "Not an everyday word.",
+            "country:GEO": "That's a name, not an everyday word.",
+            "country:IND": "That's a name, not an everyday word.",
+            "country:ISR": "That's a name, not an everyday word.",
+            "country:BRA": "Only in \"Brazil nut\".",
+            "country:HUN": "Close, but hungry is spelled differently.",
+            "country:ISL": "Ice and land, but not one word.",
+            "country:CUB": "Not an English word.",
+            "country:GRC": "Close, but grease is spelled differently.",
+            "country:CIV": "Two words, not one.",
+            "country:TGO": "\"To go\" is two words.",
+            "country:IRN": "\"I ran\" is two words."
+          }
+        }
+      },
+      {
+        "prompt": "Tell me a planet that's also a brand name. Out of this world. Ugh.",
+        "accepted": [
+          "=mars",
+          "=mercury",
+          "=venus",
+          "=saturn",
+          "nature:xk13-jupiter-planet"
+        ],
+        "publisherQuestion": {
+          "text": "Tell me a planet that's also a brand name. Out of this world. Ugh.",
+          "short": "Planet and brand",
+          "seconds": 25,
+          "accept": [
+            "nature:xk13-mars-planet",
+            "nature:xk13-mercury-planet",
+            "nature:xk13-venus-planet",
+            "nature:xk13-saturn-planet"
+          ],
+          "obvious": [
+            "nature:xk13-mars-planet",
+            "nature:xk13-mercury-planet"
+          ],
+          "top": [
+            "Mars",
+            "Mercury",
+            "Venus",
+            "Saturn"
+          ],
+          "obviousName": "Mars",
+          "says": {
+            "nature:xk13-pluto-planet": "A dwarf planet since 2006.",
+            "web:xw-pluto-tv": "A dwarf planet since 2006.",
+            "product:Q493064": "A galaxy isn't a planet.",
+            "company:Q172741": "That's a star cluster, not a planet.",
+            "nature:xk13-earth-planet": "No big brand is called just that.",
+            "nature:xk13-jupiter-planet": "No big brand is called just that.",
+            "nature:xk13-neptune-planet": "No big brand is called just that.",
+            "nature:xk13-uranus-planet": "No big brand is called just that."
+          },
+          "face": "smirk"
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "=mars",
+        "label": "Mars (planet)",
+        "aliases": [
+          "mars",
+          "planet mars",
+          "the red planet",
+          "red planet",
+          "the planet mars",
+          "marz",
+          "marte",
+          "mars planet",
+          "Mars Candy",
+          "Mars Candy Bar",
+          "Mars Inc.",
+          "Mars, Incorporated",
+          "Mars Candy Co",
+          "Mars Candy, INC.",
+          "Mars Company",
+          "mars wrigley",
+          "mars incorporated",
+          "mars petcare",
+          "Bruno Mars",
+          "peter hernandez",
+          "Thirty Seconds to Mars",
+          "30 Seconds to Mars",
+          "30STM",
+          "The Mars Volta",
+          "Mars bar"
+        ]
+      },
+      {
+        "id": "=earth",
+        "label": "Earth (planet)",
+        "aliases": [
+          "earth",
+          "planet earth",
+          "the earth",
+          "our planet",
+          "world",
+          "the world",
+          "erth",
+          "aarde",
+          "terra",
+          "tierra",
+          "erde",
+          "Earth, Wind & Fire",
+          "EWF",
+          "EW&F",
+          "Earthgang",
+          "earth gang"
+        ]
+      },
+      {
+        "id": "nature:xk13-jupiter-planet",
+        "label": "Jupiter (planet)",
+        "aliases": [
+          "jupiter",
+          "planet jupiter",
+          "jupitor",
+          "juptier",
+          "giove",
+          "jupitar",
+          "júpiter"
+        ]
+      },
+      {
+        "id": "=saturn",
+        "label": "Saturn (planet)",
+        "aliases": [
+          "saturn",
+          "planet saturn",
+          "saturne",
+          "saturnus",
+          "satrun",
+          "saturnn",
+          "saturno",
+          "Saturn (car brand)",
+          "saturn cars",
+          "saturn corporation",
+          "saturn car",
+          "saturn sl",
+          "saturn ion",
+          "saturn vue",
+          "Sega Saturn",
+          "Saturn"
+        ]
+      },
+      {
+        "id": "=venus",
+        "label": "Venus (planet)",
+        "aliases": [
+          "venus",
+          "planet venus",
+          "the planet venus",
+          "venis",
+          "vemus",
+          "venere",
+          "Venus (razor)",
+          "gillette venus",
+          "venus razor",
+          "venus razors"
+        ]
+      },
+      {
+        "id": "=mercury",
+        "label": "Mercury (planet)",
+        "aliases": [
+          "mercury",
+          "planet mercury",
+          "the planet mercury",
+          "merkury",
+          "mercurio",
+          "mecury",
+          "mercery",
+          "mercruy",
+          "Mercury (element)",
+          "mercure",
+          "quecksilber",
+          "kwik",
+          "azogue",
+          "Freddie Mercury",
+          "Farrokh Bulsara",
+          "Larry Lurex",
+          "Freddie Mercury (singer)",
+          "Mercury (car brand)",
+          "mercury cars",
+          "mercury car",
+          "mercury cougar",
+          "mercury grand marquis",
+          "mercury sable",
+          "mercury marine",
+          "Mercury Records",
+          "Mercury Music Group",
+          "Mercury Rev"
+        ]
+      },
+      {
+        "id": "=neptune",
+        "label": "Neptune (planet)",
+        "aliases": [
+          "neptune",
+          "planet neptune",
+          "neptun",
+          "nepture",
+          "neptuno",
+          "nettuno",
+          "The Neptunes",
+          "neptunes",
+          "the neptunes pharrell"
+        ]
+      },
+      {
+        "id": "nature:xk13-uranus-planet",
+        "label": "Uranus (planet)",
+        "aliases": [
+          "uranus",
+          "planet uranus",
+          "urinus",
+          "uranis",
+          "urnaus",
+          "urano"
+        ]
+      },
+      {
+        "id": "=pluto",
+        "label": "Pluto (dwarf planet)",
+        "aliases": [
+          "pluto",
+          "planet pluto",
+          "dwarf planet pluto",
+          "pluton",
+          "plutón",
+          "plutone",
+          "plutão",
+          "plutao",
+          "plutoo",
+          "Pluto TV",
+          "Pluto"
+        ]
+      },
+      {
+        "id": "new:51-pegasi-b",
+        "label": "51 Pegasi b",
+        "aliases": []
+      },
+      {
+        "id": "new:epsilon-indi-ab",
+        "label": "Epsilon Indi Ab",
+        "aliases": []
+      },
+      {
+        "id": "new:gj-1214-b",
+        "label": "GJ 1214 b",
+        "aliases": []
+      },
+      {
+        "id": "new:hat-p-7b",
+        "label": "HAT-P-7b",
+        "aliases": []
+      },
+      {
+        "id": "new:hd-189733-b",
+        "label": "HD 189733 b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-10b",
+        "label": "Kepler-10b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-12b",
+        "label": "Kepler-12b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-15b",
+        "label": "Kepler-15b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-16b",
+        "label": "Kepler-16b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-17b",
+        "label": "Kepler-17b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-186f",
+        "label": "Kepler-186f",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-219b",
+        "label": "Kepler-219b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-21b",
+        "label": "Kepler-21b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-22b",
+        "label": "Kepler-22b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-23b",
+        "label": "Kepler-23b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-26b",
+        "label": "Kepler-26b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-32b",
+        "label": "Kepler-32b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-33b",
+        "label": "Kepler-33b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-37b",
+        "label": "Kepler-37b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-41b",
+        "label": "Kepler-41b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-42b",
+        "label": "Kepler-42b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-442b",
+        "label": "Kepler-442b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-44b",
+        "label": "Kepler-44b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-452b",
+        "label": "Kepler-452b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-455b",
+        "label": "Kepler-455b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-45b",
+        "label": "Kepler-45b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-47b",
+        "label": "Kepler-47b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-4b",
+        "label": "Kepler-4b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-52b",
+        "label": "Kepler-52b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-54b",
+        "label": "Kepler-54b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-5b",
+        "label": "Kepler-5b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-62b",
+        "label": "Kepler-62b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-6b",
+        "label": "Kepler-6b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-82b",
+        "label": "Kepler-82b",
+        "aliases": []
+      },
+      {
+        "id": "new:kepler-8b",
+        "label": "Kepler-8b",
+        "aliases": []
+      },
+      {
+        "id": "new:proxima-centauri-b",
+        "label": "Proxima Centauri b",
+        "aliases": []
+      },
+      {
+        "id": "new:toi-1338-b",
+        "label": "TOI-1338 b",
+        "aliases": []
+      },
+      {
+        "id": "new:trappist-1c",
+        "label": "TRAPPIST-1c",
+        "aliases": []
+      },
+      {
+        "id": "new:trappist-1e",
+        "label": "TRAPPIST-1e",
+        "aliases": []
+      },
+      {
+        "id": "new:trappist-1g",
+        "label": "TRAPPIST-1g",
+        "aliases": []
+      },
+      {
+        "id": "new:tres-2b",
+        "label": "TrES-2b",
+        "aliases": []
+      },
+      {
+        "id": "new:wasp-12b",
+        "label": "WASP-12b",
+        "aliases": []
+      },
+      {
+        "id": "new:zemlja",
+        "label": "Zemlja",
+        "aliases": []
+      },
+      {
+        "id": "product:xk13-milky-way-bar",
+        "label": "Milky Way (candy bar)",
+        "aliases": [
+          "milky way",
+          "milkyway",
+          "milky way bar",
+          "milky way candy",
+          "milky way chocolate",
+          "milky way midnight",
+          "milky way simply caramel",
+          "milky way caramel"
+        ]
+      },
+      {
+        "id": "product:xk13-galaxy-chocolate",
+        "label": "Galaxy (chocolate)",
+        "aliases": [
+          "galaxy",
+          "galaxy chocolate",
+          "galaxy bar",
+          "galaxy ripple",
+          "galaxy caramel",
+          "galaxy chocolate bar"
+        ]
+      },
+      {
+        "id": "product:xk13-starburst",
+        "label": "Starburst (candy)",
+        "aliases": [
+          "starburst",
+          "starbursts",
+          "star burst",
+          "opal fruits"
+        ]
+      },
+      {
+        "id": "product:xk13-moon-pie",
+        "label": "MoonPie",
+        "aliases": [
+          "moon pie",
+          "moonpie",
+          "moon pies",
+          "moonpies"
+        ]
+      },
+      {
+        "id": "product:xk13-orbit-gum",
+        "label": "Orbit (gum)",
+        "aliases": [
+          "orbit",
+          "orbit gum"
+        ]
+      },
+      {
+        "id": "product:xk13-eclipse-gum",
+        "label": "Eclipse (gum)",
+        "aliases": [
+          "eclipse",
+          "eclipse gum",
+          "eclipse mints"
+        ]
+      },
+      {
+        "id": "product:xk13-astro-pop",
+        "label": "Astro Pop",
+        "aliases": [
+          "astropop",
+          "astro pops"
+        ]
+      },
+      {
+        "id": "product:xk13-sky-bar",
+        "label": "Sky Bar",
+        "aliases": [
+          "skybar"
+        ]
+      },
+      {
+        "id": "product:xk13-star-crunch",
+        "label": "Star Crunch",
+        "aliases": [
+          "little debbie star crunch",
+          "star crunches",
+          "starcrunch"
+        ]
+      },
+      {
+        "id": "product:xk13-cosmic-brownies",
+        "label": "Cosmic Brownies",
+        "aliases": [
+          "cosmic brownie",
+          "little debbie cosmic brownies",
+          "cosmic brownies little debbie"
+        ]
+      },
+      {
+        "id": "product:xk13-starmix",
+        "label": "Starmix",
+        "aliases": [
+          "haribo starmix",
+          "star mix"
+        ]
+      },
+      {
+        "id": "product:xk13-starbar",
+        "label": "Starbar",
+        "aliases": [
+          "star bar",
+          "cadbury starbar"
+        ]
+      },
+      {
+        "id": "product:xk13-starlight-mints",
+        "label": "Starlight mints",
+        "aliases": [
+          "starlight mint",
+          "star light mints",
+          "starlight peppermints",
+          "peppermint starlights"
+        ]
+      },
+      {
+        "id": "product:xk13-space-dust",
+        "label": "Space Dust (candy)",
+        "aliases": [
+          "space dust"
+        ]
+      },
+      {
+        "id": "product:xk17-flying-saucers",
+        "label": "Flying Saucers (candy)",
+        "aliases": [
+          "flying saucers",
+          "flying saucer",
+          "flying saucer sweets",
+          "ufos",
+          "ufo candy",
+          "ufo sweets",
+          "satellite wafers"
+        ]
+      },
+      {
+        "id": "product:xk17-rockets-candy",
+        "label": "Rockets (candy)",
+        "aliases": [
+          "rockets",
+          "rockets candy",
+          "rocket candy"
+        ]
+      },
+      {
+        "id": "product:xk17-5-star",
+        "label": "5 Star (chocolate bar)",
+        "aliases": [
+          "5 star",
+          "five star",
+          "5star",
+          "cadbury 5 star",
+          "cadbury five star"
+        ]
+      },
+      {
+        "id": "product:xk17-magic-stars",
+        "label": "Magic Stars",
+        "aliases": [
+          "magic stars",
+          "milky way magic stars"
+        ]
+      },
+      {
+        "id": "product:xk17-mars-planets",
+        "label": "Planets (chocolate)",
+        "aliases": [
+          "planets",
+          "mars planets"
+        ]
+      },
+      {
+        "id": "product:xk17-astros",
+        "label": "Astros (candy)",
+        "aliases": [
+          "cadbury astros",
+          "astros candy"
+        ]
+      },
+      {
+        "id": "product:xk17-apollo-chocolate",
+        "label": "Apollo (chocolate)",
+        "aliases": [
+          "apollo",
+          "meiji apollo",
+          "apollo chocolate",
+          "apollo choco"
+        ]
+      },
+      {
+        "id": "product:xk17-halley",
+        "label": "Halley (snack cake)",
+        "aliases": [
+          "halley",
+          "ulker halley",
+          "ülker halley"
+        ]
+      },
+      {
+        "id": "product:xk17-astronaut-ice-cream",
+        "label": "Astronaut ice cream",
+        "aliases": [
+          "astronaut ice cream",
+          "space ice cream",
+          "astronaut icecream",
+          "freeze dried ice cream"
+        ]
+      },
+      {
+        "id": "product:Q197969",
+        "label": "Mooncake",
+        "aliases": [
+          "Moon cake"
+        ]
+      },
+      {
+        "id": "new:chand-sitare",
+        "label": "Chand Sitare",
+        "aliases": []
+      },
+      {
+        "id": "new:comets",
+        "label": "Comets",
+        "aliases": []
+      },
+      {
+        "id": "new:earth",
+        "label": "Earth",
+        "aliases": []
+      },
+      {
+        "id": "new:earth-gummy",
+        "label": "Earth Gummy",
+        "aliases": []
+      },
+      {
+        "id": "new:earth-sour-gummy",
+        "label": "Earth Sour Gummy",
+        "aliases": []
+      },
+      {
+        "id": "new:haribo-rockets",
+        "label": "Haribo Rockets",
+        "aliases": []
+      },
+      {
+        "id": "new:mercury",
+        "label": "Mercury",
+        "aliases": []
+      },
+      {
+        "id": "new:meteorite",
+        "label": "Meteorite",
+        "aliases": []
+      },
+      {
+        "id": "new:moon-pie",
+        "label": "Moon Pie",
+        "aliases": []
+      },
+      {
+        "id": "new:moon-rocks",
+        "label": "Moon Rocks",
+        "aliases": []
+      },
+      {
+        "id": "new:nebula",
+        "label": "Nebula",
+        "aliases": []
+      },
+      {
+        "id": "new:saturn",
+        "label": "Saturn",
+        "aliases": []
+      },
+      {
+        "id": "new:space-bar",
+        "label": "Space Bar",
+        "aliases": []
+      },
+      {
+        "id": "new:space-candy",
+        "label": "space candy",
+        "aliases": []
+      },
+      {
+        "id": "new:space-food-sticks",
+        "label": "Space Food Sticks",
+        "aliases": []
+      },
+      {
+        "id": "new:space-rocks",
+        "label": "space rocks",
+        "aliases": []
+      },
+      {
+        "id": "new:spacerock",
+        "label": "Spacerock",
+        "aliases": []
+      },
+      {
+        "id": "new:stardust",
+        "label": "Stardust",
+        "aliases": []
+      },
+      {
+        "id": "product:xk13-king-title",
+        "label": "King (title)",
+        "aliases": [
+          "king",
+          "a king",
+          "the king",
+          "kings"
+        ]
+      },
+      {
+        "id": "product:xk13-princess-title",
+        "label": "Princess (title)",
+        "aliases": [
+          "princess",
+          "a princess",
+          "the princess",
+          "princesses",
+          "princss",
+          "pricess",
+          "prinsess",
+          "princes"
+        ]
+      },
+      {
+        "id": "product:xk13-prince-title",
+        "label": "Prince (title)",
+        "aliases": [
+          "prince",
+          "a prince",
+          "the prince",
+          "princes"
+        ]
+      },
+      {
+        "id": "product:xk13-emperor-title",
+        "label": "Emperor (title)",
+        "aliases": [
+          "emperor",
+          "an emperor",
+          "the emperor",
+          "emperors",
+          "emporer",
+          "emperer"
+        ]
+      },
+      {
+        "id": "product:xk13-queen-title",
+        "label": "Queen (title)",
+        "aliases": [
+          "queen",
+          "a queen",
+          "the queen",
+          "queens"
+        ]
+      },
+      {
+        "id": "film:=lion king",
+        "label": "The Lion King 1½",
+        "aliases": [
+          "The Lion King",
+          "Lion King",
+          "el rey león",
+          "o rei leão",
+          "le roi lion",
+          "il re leone",
+          "der könig der löwen",
+          "de leeuwenkoning",
+          "1994 Lion King",
+          "1994 The Lion King",
+          "The Lion King II: Simba's Pride",
+          "The Lion King 2: Simba's Pride",
+          "Simba's Pride",
+          "The Lion King II",
+          "el rey león 2",
+          "o rei leão 2",
+          "le roi lion 2",
+          "The Lion King (film)",
+          "The Lion King (2019 film)",
+          "2019 Lion King",
+          "2019 The Lion King",
+          "el rey león 2019",
+          "o rei leão 2019",
+          "live action lion king",
+          "The Lion King 1 1/2",
+          "The Lion King 3: Hakuna Matata",
+          "The Lion King One and a Half",
+          "Mufasa: The Lion King",
+          "Mufasa"
+        ]
+      },
+      {
+        "id": "film:princess protection program",
+        "label": "Princess Protection Program",
+        "aliases": []
+      },
+      {
+        "id": "film:princess diaries",
+        "label": "The Princess Diaries 2: Royal Engagement",
+        "aliases": [
+          "The Princess Diaries",
+          "La princesa por sorpresa",
+          "The Princess Diaries 2"
+        ]
+      },
+      {
+        "id": "new:king",
+        "label": "King",
+        "aliases": []
+      },
+      {
+        "id": "new:king-of-katwe",
+        "label": "King of Katwe",
+        "aliases": []
+      },
+      {
+        "id": "new:prince",
+        "label": "Prince",
+        "aliases": []
+      },
+      {
+        "id": "new:princess",
+        "label": "Princess",
+        "aliases": []
+      },
+      {
+        "id": "person:Q7210",
+        "label": "Emperor Gaozu of Han",
+        "aliases": [
+          "Ji",
+          "Han Wang",
+          "Gao Zu",
+          "Emperor liu bang",
+          "King of Han",
+          "Liu Bang"
+        ]
+      },
+      {
+        "id": "animal:xa-chicken",
+        "label": "Chicken",
+        "aliases": [
+          "hen",
+          "chickens",
+          "chick",
+          "chicks",
+          "hens",
+          "chiken",
+          "chikin",
+          "pollo",
+          "kip",
+          "frango",
+          "cornish hen",
+          "cornish game hen",
+          "capon",
+          "poulet",
+          "huhn",
+          "chikcen",
+          "roast chicken",
+          "rotisserie chicken",
+          "roasted chicken",
+          "poussin",
+          "game hen"
+        ]
+      },
+      {
+        "id": "=turkey",
+        "label": "Turkey",
+        "aliases": [
+          "turkeys",
+          "turkey bird",
+          "turkye",
+          "trukey",
+          "tukey",
+          "turkie",
+          "turky",
+          "roast turkey",
+          "thanksgiving turkey",
+          "kalkoen",
+          "tacchino",
+          "dinde",
+          "truthahn",
+          "pavo",
+          "a turkey",
+          "turkiye",
+          "turkey",
+          "republic of turkiye",
+          "republic of turkey",
+          "turkiye cumhuriyeti",
+          "Turquie",
+          "Turquía",
+          "República de Turquía",
+          "turchia",
+          "türkei",
+          "Turkey (animal)"
+        ]
+      },
+      {
+        "id": "animal:xa-duck",
+        "label": "Duck",
+        "aliases": [
+          "ducks",
+          "duckling",
+          "eider",
+          "eider duck",
+          "ducklings",
+          "eiders",
+          "eider ducks",
+          "ducky",
+          "pato",
+          "canard",
+          "ente",
+          "anatra",
+          "eend",
+          "roast duck",
+          "pekin duck"
+        ]
+      },
+      {
+        "id": "animal:xa-goose",
+        "label": "Goose",
+        "aliases": [
+          "geese",
+          "Canada goose",
+          "snow goose",
+          "snow geese",
+          "ganso",
+          "oie",
+          "gans",
+          "gooses",
+          "christmas goose",
+          "roast goose"
+        ]
+      },
+      {
+        "id": "animal:xa-quail",
+        "label": "Quail",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-pheasant",
+        "label": "Pheasant",
+        "aliases": [
+          "pheasants",
+          "fesant",
+          "pheasent",
+          "phesant"
+        ]
+      },
+      {
+        "id": "animal:xa-pigeon",
+        "label": "Pigeon",
+        "aliases": [
+          "pigeons",
+          "homing pigeon",
+          "carrier pigeon",
+          "racing pigeon",
+          "homing pigeons",
+          "carrier pigeons",
+          "squab"
+        ]
+      },
+      {
+        "id": "animal:xa-partridge",
+        "label": "Partridge",
+        "aliases": [
+          "partridges"
+        ]
+      },
+      {
+        "id": "animal:xa-guinea-fowl",
+        "label": "Guinea fowl",
+        "aliases": [
+          "guineafowl",
+          "guinea hen"
+        ]
+      },
+      {
+        "id": "animal:xa-ostrich",
+        "label": "Ostrich",
+        "aliases": [
+          "ostriches",
+          "avestruz"
+        ]
+      },
+      {
+        "id": "animal:xa-emu",
+        "label": "Emu",
+        "aliases": [
+          "emus"
+        ]
+      },
+      {
+        "id": "animal:xa-dove",
+        "label": "Dove",
+        "aliases": [
+          "doves",
+          "morning dove",
+          "mourning dove"
+        ]
+      },
+      {
+        "id": "animal:xa-swan",
+        "label": "Swan",
+        "aliases": [
+          "swans",
+          "cisne",
+          "cygne",
+          "schwan",
+          "cigno",
+          "zwaan"
+        ]
+      },
+      {
+        "id": "animal:xa-peacock",
+        "label": "Peacock",
+        "aliases": [
+          "peafowl",
+          "peahen",
+          "peacocks",
+          "peafowls",
+          "peahens"
+        ]
+      },
+      {
+        "id": "animal:Q19171",
+        "label": "Rhea",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-rooster",
+        "label": "Rooster",
+        "aliases": [
+          "cockerel",
+          "gamecock",
+          "roosters",
+          "cockerels",
+          "gamecocks",
+          "Cock"
+        ]
+      },
+      {
+        "id": "animal:xk13-grouse",
+        "label": "Grouse",
+        "aliases": [
+          "grouses",
+          "red grouse"
+        ]
+      },
+      {
+        "id": "animal:xk13-woodcock",
+        "label": "Woodcock (bird)",
+        "aliases": [
+          "woodcock"
+        ]
+      },
+      {
+        "id": "animal:xk13-ortolan",
+        "label": "Ortolan",
+        "aliases": [
+          "ortolan bunting"
+        ]
+      },
+      {
+        "id": "animal:xk13-snipe",
+        "label": "Snipe (bird)",
+        "aliases": [
+          "snipe",
+          "snipes"
+        ]
+      },
+      {
+        "id": "animal:xu-thrush",
+        "label": "Thrush",
+        "aliases": [
+          "Song thrush"
+        ]
+      },
+      {
+        "id": "animal:xa-starling",
+        "label": "Starling",
+        "aliases": [
+          "starlings"
+        ]
+      },
+      {
+        "id": "animal:xa-sparrow",
+        "label": "Sparrow",
+        "aliases": [
+          "sparrows"
+        ]
+      },
+      {
+        "id": "animal:xa-mallard",
+        "label": "Mallard",
+        "aliases": [
+          "mallards"
+        ]
+      },
+      {
+        "id": "animal:xa-ptarmigan",
+        "label": "Ptarmigan",
+        "aliases": [
+          "ptarmigans"
+        ]
+      },
+      {
+        "id": "animal:xa-eagle",
+        "label": "Eagle (animal)",
+        "aliases": [
+          "Eagle",
+          "eagles",
+          "águila",
+          "adler",
+          "águia",
+          "egal"
+        ]
+      },
+      {
+        "id": "animal:xa-bald-eagle",
+        "label": "Bald eagle",
+        "aliases": [
+          "Bald eagles",
+          "american bald eagle",
+          "águila calva",
+          "pygargue à tête blanche",
+          "weißkopfseeadler"
+        ]
+      },
+      {
+        "id": "animal:xa-golden-eagle",
+        "label": "Golden eagle",
+        "aliases": [
+          "Golden eagles"
+        ]
+      },
+      {
+        "id": "animal:xa-owl",
+        "label": "Owl",
+        "aliases": [
+          "owls",
+          "barn owl",
+          "snowy owl",
+          "snow owl",
+          "night owl",
+          "barn owls",
+          "snowy owls",
+          "snow owls",
+          "night owls",
+          "an owl",
+          "búho",
+          "lechuza",
+          "coruja",
+          "hibou",
+          "chouette",
+          "gufo",
+          "eule",
+          "uil"
+        ]
+      },
+      {
+        "id": "animal:xa-parrot",
+        "label": "Parrot",
+        "aliases": [
+          "parrots",
+          "macaw",
+          "cockatoo",
+          "macaws",
+          "cockatoos",
+          "blue macaw",
+          "Spix's macaw"
+        ]
+      },
+      {
+        "id": "animal:xa-penguin",
+        "label": "Penguin (animal)",
+        "aliases": [
+          "Penguin",
+          "penguins",
+          "pinguino",
+          "penguino",
+          "pingouin",
+          "pinguim",
+          "pinguïn"
+        ]
+      },
+      {
+        "id": "animal:xa-emperor-penguin",
+        "label": "Emperor penguin",
+        "aliases": [
+          "Emperor penguins",
+          "pingüino emperador",
+          "manchot empereur",
+          "kaiserpinguin",
+          "pinguim imperador"
+        ]
+      },
+      {
+        "id": "animal:xa-flamingo",
+        "label": "Flamingo (animal)",
+        "aliases": [
+          "Flamingo",
+          "flamingos",
+          "flamingoes"
+        ]
+      },
+      {
+        "id": "animal:xa-kiwi",
+        "label": "Kiwi",
+        "aliases": [
+          "kiwi bird",
+          "kiwis",
+          "kiwi birds",
+          "oiseau kiwi",
+          "kiwivogel"
+        ]
+      },
+      {
+        "id": "animal:xa-toucan",
+        "label": "Toucan",
+        "aliases": [
+          "toucans"
+        ]
+      },
+      {
+        "id": "animal:xa-hummingbird",
+        "label": "Hummingbird",
+        "aliases": [
+          "hummingbirds",
+          "humming",
+          "colibri",
+          "colibrí"
+        ]
+      },
+      {
+        "id": "animal:xa-albatross",
+        "label": "Albatross",
+        "aliases": [
+          "albatrosses"
+        ]
+      },
+      {
+        "id": "animal:xa-pelican",
+        "label": "Pelican",
+        "aliases": [
+          "pelicans"
+        ]
+      },
+      {
+        "id": "animal:xa-kookaburra",
+        "label": "Kookaburra",
+        "aliases": [
+          "kookaburras"
+        ]
+      },
+      {
+        "id": "animal:xa-falcon",
+        "label": "Falcon",
+        "aliases": [
+          "peregrine falcon",
+          "falcons",
+          "peregrine falcons",
+          "falke"
+        ]
+      },
+      {
+        "id": "animal:xa-vulture",
+        "label": "Vulture",
+        "aliases": [
+          "vultures"
+        ]
+      },
+      {
+        "id": "animal:xa-crow",
+        "label": "Crow (animal)",
+        "aliases": [
+          "Crow",
+          "crows"
+        ]
+      },
+      {
+        "id": "animal:xa-dodo",
+        "label": "Dodo (animal)",
+        "aliases": [
+          "Dodo",
+          "dodos",
+          "dod",
+          "dodo bird"
+        ]
+      },
+      {
+        "id": "animal:xa-crocodile",
+        "label": "Crocodile",
+        "aliases": [
+          "crocodiles",
+          "croc",
+          "crocs",
+          "Nile crocodile",
+          "saltwater crocodile",
+          "saltwater crocodiles",
+          "cocodrilo",
+          "crocodilo",
+          "coccodrillo",
+          "krokodil",
+          "crocodille"
+        ]
+      },
+      {
+        "id": "animal:xa-alligator",
+        "label": "Alligator",
+        "aliases": [
+          "alligators",
+          "gator",
+          "gators",
+          "aligátor",
+          "allegator",
+          "american alligator",
+          "alligatore",
+          "aligator americano",
+          "jacare"
+        ]
+      },
+      {
+        "id": "animal:xa-komodo-dragon",
+        "label": "Komodo dragon",
+        "aliases": [
+          "Komodo dragons"
+        ]
+      },
+      {
+        "id": "animal:xa-chameleon",
+        "label": "Chameleon (animal)",
+        "aliases": [
+          "Chameleon",
+          "chameleons"
+        ]
+      },
+      {
+        "id": "animal:xa-iguana",
+        "label": "Iguana",
+        "aliases": [
+          "marine iguana",
+          "iguanas",
+          "marine iguanas",
+          "leguan",
+          "eguana"
+        ]
+      },
+      {
+        "id": "animal:xa-gecko",
+        "label": "Gecko",
+        "aliases": [
+          "geckos",
+          "crested gecko"
+        ]
+      },
+      {
+        "id": "animal:xa-turtle",
+        "label": "Turtle",
+        "aliases": [
+          "turtles",
+          "sea turtle",
+          "box turtle",
+          "sea turtles",
+          "box turtles",
+          "a turtle",
+          "tortuga",
+          "tartaruga",
+          "tortue",
+          "schildkröte",
+          "schildpad"
+        ]
+      },
+      {
+        "id": "animal:xa-tortoise",
+        "label": "Tortoise",
+        "aliases": [
+          "Galápagos tortoise",
+          "giant tortoise",
+          "tortoises",
+          "giant tortoises"
+        ]
+      },
+      {
+        "id": "animal:xa-snake",
+        "label": "Snake",
+        "aliases": [
+          "snakes",
+          "serpiente",
+          "serpente",
+          "schlange",
+          "serpentes",
+          "snek",
+          "culebra",
+          "serpent"
+        ]
+      },
+      {
+        "id": "animal:xa-king-cobra",
+        "label": "King cobra",
+        "aliases": [
+          "King cobras"
+        ]
+      },
+      {
+        "id": "animal:xa-python",
+        "label": "Python",
+        "aliases": [
+          "pythons",
+          "python snake",
+          "pitón",
+          "pitone"
+        ]
+      },
+      {
+        "id": "animal:xa-black-mamba",
+        "label": "Black mamba",
+        "aliases": [
+          "mamba",
+          "Black mambas",
+          "mambas"
+        ]
+      },
+      {
+        "id": "animal:xa-frog",
+        "label": "Frog (animal)",
+        "aliases": [
+          "Frog",
+          "frogs",
+          "wood frog",
+          "wood frogs",
+          "froggy",
+          "rana",
+          "grenouille",
+          "frosch",
+          "kikker"
+        ]
+      },
+      {
+        "id": "animal:xa-poison-dart-frog",
+        "label": "Poison dart frog",
+        "aliases": [
+          "poison frog",
+          "Poison dart frogs",
+          "poison frogs"
+        ]
+      },
+      {
+        "id": "animal:xa-axolotl",
+        "label": "Axolotl",
+        "aliases": [
+          "axolotls"
+        ]
+      },
+      {
+        "id": "animal:xa-salamander",
+        "label": "Salamander (animal)",
+        "aliases": [
+          "Salamander",
+          "newt",
+          "salamanders",
+          "newts",
+          "salamandra",
+          "salamandre",
+          "salamandar"
+        ]
+      },
+      {
+        "id": "animal:xa-shark",
+        "label": "Shark (animal)",
+        "aliases": [
+          "Shark",
+          "sharks",
+          "a shark",
+          "requin",
+          "squalo",
+          "hai",
+          "haai",
+          "tiburon",
+          "tubarao",
+          "sharck"
+        ]
+      },
+      {
+        "id": "animal:xa-megalodon",
+        "label": "Megalodon",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-clownfish",
+        "label": "Clownfish",
+        "aliases": [
+          "clown fish",
+          "anemonefish",
+          "pez payaso",
+          "pesce pagliaccio",
+          "poisson clown",
+          "clownvis",
+          "peixe palhaco",
+          "nemo",
+          "nemo's dad",
+          "nemos dad",
+          "nemo dad",
+          "nemo's mom",
+          "nemos mom"
+        ]
+      },
+      {
+        "id": "animal:xa-seahorse",
+        "label": "Seahorse",
+        "aliases": [
+          "sea horse",
+          "seahorses",
+          "sea horses",
+          "caballito de mar",
+          "caballito marino",
+          "cavalo marinho",
+          "cavalluccio marino",
+          "hippocampe",
+          "seepferdchen",
+          "zeepaardje"
+        ]
+      },
+      {
+        "id": "animal:xa-salmon",
+        "label": "Salmon",
+        "aliases": [
+          "saumon",
+          "salmão",
+          "salmone",
+          "lachs",
+          "zalm"
+        ]
+      },
+      {
+        "id": "animal:xa-piranha",
+        "label": "Piranha",
+        "aliases": [
+          "piranhas"
+        ]
+      },
+      {
+        "id": "animal:xa-pufferfish",
+        "label": "Pufferfish",
+        "aliases": [
+          "puffer fish",
+          "blowfish",
+          "fugu",
+          "fugus",
+          "pez globo",
+          "pesce palla",
+          "poisson globe",
+          "kugelfisch",
+          "kogelvis",
+          "baiacu"
+        ]
+      },
+      {
+        "id": "animal:xa-octopus",
+        "label": "Octopus",
+        "aliases": [
+          "octopuses",
+          "octopi",
+          "blue ringed octopus",
+          "blue-ringed octopus",
+          "blue ring octopus",
+          "pulpo",
+          "polpo",
+          "octopuss",
+          "polvo",
+          "pieuvre",
+          "poulpe",
+          "krake"
+        ]
+      },
+      {
+        "id": "animal:xa-squid",
+        "label": "Squid",
+        "aliases": [
+          "giant squid",
+          "squids",
+          "giant squids",
+          "calamari",
+          "calamar",
+          "calamaro",
+          "colossal squid",
+          "calmar",
+          "a squid",
+          "lula",
+          "tintenfisch",
+          "pijlinktvis"
+        ]
+      },
+      {
+        "id": "animal:xa-snail",
+        "label": "Snail",
+        "aliases": [
+          "snails",
+          "caracol",
+          "lumaca",
+          "chiocciola",
+          "escargot",
+          "schnecke",
+          "slak"
+        ]
+      },
+      {
+        "id": "animal:xa-jellyfish",
+        "label": "Jellyfish",
+        "aliases": [
+          "jelly fish"
+        ]
+      },
+      {
+        "id": "animal:xa-crab",
+        "label": "Crab",
+        "aliases": [
+          "crabs",
+          "king crab",
+          "snow crab",
+          "king crabs",
+          "snow crabs",
+          "a crab",
+          "cangrejo",
+          "caranguejo",
+          "granchio",
+          "crabe",
+          "krabbe",
+          "krab"
+        ]
+      },
+      {
+        "id": "animal:xa-lobster",
+        "label": "Lobster (animal)",
+        "aliases": [
+          "Lobster",
+          "lobsters",
+          "a lobster",
+          "bogavante",
+          "homard",
+          "astice",
+          "kreeft"
+        ]
+      },
+      {
+        "id": "animal:xa-starfish",
+        "label": "Starfish",
+        "aliases": [
+          "sea star",
+          "sea stars",
+          "star fish",
+          "estrella de mar",
+          "stella marina",
+          "zeester"
+        ]
+      },
+      {
+        "id": "animal:=bee",
+        "label": "Bee (animal)",
+        "aliases": [
+          "Bee",
+          "bees",
+          "honey bee",
+          "honeybee",
+          "bumblebee",
+          "honey bees",
+          "honeybees",
+          "bumblebees",
+          "abeja",
+          "abeille",
+          "biene",
+          "bij",
+          "abelha",
+          "killer bee",
+          "killer bees",
+          "africanized bee",
+          "africanized bees",
+          "africanized honey bee",
+          "african bee",
+          "african bees",
+          "african killer bee",
+          "Carpenter bee",
+          "Carpenter bees",
+          "abeja carpintera",
+          "abejorro carpintero",
+          "ape legnaiola",
+          "xylocope",
+          "Sweat bee",
+          "Sweat bees",
+          "abeja del sudor",
+          "Stingless bee",
+          "Stingless bees",
+          "melipona",
+          "abeja sin aguijon",
+          "abelha sem ferrao"
+        ]
+      },
+      {
+        "id": "animal:=ant",
+        "label": "Ant",
+        "aliases": [
+          "ants",
+          "hormiga",
+          "formica",
+          "fourmi",
+          "ameise",
+          "mier",
+          "formiga",
+          "black ant",
+          "black ants",
+          "Bullet ant",
+          "Bullet ants",
+          "hormiga bala",
+          "conga",
+          "tocandira",
+          "24 hour ant",
+          "Honeypot ant",
+          "honey ant",
+          "honeypot",
+          "Honeypot ants",
+          "honey ants",
+          "honeypots",
+          "hormiga mielera",
+          "hormiga de miel",
+          "Leafcutter ant",
+          "leaf cutter ant",
+          "leaf-cutter ant",
+          "Leafcutter ants",
+          "leaf cutter ants",
+          "leaf-cutter ants",
+          "hormiga cortadora",
+          "hormiga arriera",
+          "zompopo",
+          "sauva",
+          "sauba",
+          "Army ant",
+          "Army ants",
+          "hormiga legionaria",
+          "marabunta",
+          "formiga de correicao",
+          "Carpenter ant",
+          "Carpenter ants",
+          "hormiga carpintera",
+          "formica carpentiere",
+          "fourmi charpentiere",
+          "Fire ant",
+          "fire ants",
+          "red ant",
+          "hormiga de fuego",
+          "formiga de fogo",
+          "formica di fuoco",
+          "feuerameise"
+        ]
+      },
+      {
+        "id": "animal:xa-butterfly",
+        "label": "Butterfly",
+        "aliases": [
+          "butterflies",
+          "monarch butterfly",
+          "monarch butterflies",
+          "butterfy",
+          "mariposa",
+          "farfalla",
+          "papillon",
+          "schmetterling",
+          "vlinder",
+          "borboleta"
+        ]
+      },
+      {
+        "id": "animal:xa-mosquito",
+        "label": "Mosquito",
+        "aliases": [
+          "mosquitoes",
+          "mosquitos",
+          "a mosquito",
+          "zancudo",
+          "moustique",
+          "zanzara",
+          "mücke",
+          "mug",
+          "pernilongo",
+          "skeeter",
+          "mosqito"
+        ]
+      },
+      {
+        "id": "animal:xa-ladybird",
+        "label": "Ladybird",
+        "aliases": [
+          "ladybug",
+          "ladybirds",
+          "ladybugs",
+          "lady bird",
+          "lady beetle",
+          "mariquita",
+          "catarina",
+          "vaquita de san antonio",
+          "coccinella",
+          "coccinelle",
+          "marienkafer",
+          "lieveheersbeestje",
+          "joaninha"
+        ]
+      },
+      {
+        "id": "animal:xa-dragonfly",
+        "label": "Dragonfly",
+        "aliases": [
+          "dragonflies",
+          "libelula",
+          "libélula"
+        ]
+      },
+      {
+        "id": "animal:xa-grasshopper",
+        "label": "Grasshopper",
+        "aliases": [
+          "locust",
+          "grasshoppers",
+          "locusts"
+        ]
+      },
+      {
+        "id": "animal:xa-spider",
+        "label": "Spider",
+        "aliases": [
+          "spiders",
+          "araña",
+          "aranha",
+          "araignée",
+          "spinne",
+          "ragno"
+        ]
+      },
+      {
+        "id": "animal:xa-tarantula",
+        "label": "Tarantula",
+        "aliases": [
+          "tarantulas",
+          "vogelspinne"
+        ]
+      },
+      {
+        "id": "animal:xa-black-widow",
+        "label": "Black widow (animal)",
+        "aliases": [
+          "Black widow",
+          "black widow spider",
+          "Black widows",
+          "black widow spiders",
+          "veuve noire",
+          "schwarze witwe",
+          "viúva negra"
+        ]
+      },
+      {
+        "id": "animal:xa-tyrannosaurus-rex",
+        "label": "Tyrannosaurus rex",
+        "aliases": [
+          "T. rex",
+          "T-Rex",
+          "T rex",
+          "Tyrannosaurus"
+        ]
+      },
+      {
+        "id": "animal:xa-triceratops",
+        "label": "Triceratops",
+        "aliases": [
+          "triceratopses"
+        ]
+      },
+      {
+        "id": "animal:xa-velociraptor",
+        "label": "Velociraptor",
+        "aliases": [
+          "raptor",
+          "raptors",
+          "velociraptors"
+        ]
+      },
+      {
+        "id": "animal:xa-stegosaurus",
+        "label": "Stegosaurus",
+        "aliases": [
+          "stegosauruses",
+          "stego"
+        ]
+      },
+      {
+        "id": "animal:xa-brachiosaurus",
+        "label": "Brachiosaurus",
+        "aliases": [
+          "brachiosauruses"
+        ]
+      },
+      {
+        "id": "animal:xa-diplodocus",
+        "label": "Diplodocus",
+        "aliases": [
+          "diplodocuses"
+        ]
+      },
+      {
+        "id": "animal:xa-pterodactyl",
+        "label": "Pterodactyl",
+        "aliases": [
+          "pterosaur",
+          "Pteranodon",
+          "pterodactyls",
+          "pterosaurs"
+        ]
+      },
+      {
+        "id": "animal:xa-plaice",
+        "label": "Plaice",
+        "aliases": [
+          "plaices"
+        ]
+      },
+      {
+        "id": "animal:xa-sole",
+        "label": "Sole",
+        "aliases": [
+          "soles"
+        ]
+      },
+      {
+        "id": "animal:xa-grouper",
+        "label": "Grouper",
+        "aliases": [
+          "groupers"
+        ]
+      },
+      {
+        "id": "animal:xa-hogfish",
+        "label": "Hogfish",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-wrasse",
+        "label": "Wrasse",
+        "aliases": [
+          "wrasses",
+          "cleaner wrasse",
+          "bluehead wrasse",
+          "bluestreak cleaner wrasse"
+        ]
+      },
+      {
+        "id": "animal:xa-parrotfish",
+        "label": "Parrotfish",
+        "aliases": [
+          "parrot fish"
+        ]
+      },
+      {
+        "id": "animal:xa-mimic-octopus",
+        "label": "Mimic octopus",
+        "aliases": [
+          "Mimic octopuses",
+          "pulpo mimo",
+          "pulpo imitador",
+          "polvo imitador",
+          "thaumoctopus mimicus"
+        ]
+      },
+      {
+        "id": "animal:xa-sea-snail",
+        "label": "Sea snail",
+        "aliases": [
+          "Sea snails"
+        ]
+      },
+      {
+        "id": "animal:xa-whelk",
+        "label": "Whelk",
+        "aliases": [
+          "whelks"
+        ]
+      },
+      {
+        "id": "animal:xa-limpet",
+        "label": "Limpet",
+        "aliases": [
+          "limpets"
+        ]
+      },
+      {
+        "id": "animal:xa-sea-slug",
+        "label": "Sea slug",
+        "aliases": [
+          "nudibranch",
+          "Sea slugs",
+          "nudibranches"
+        ]
+      },
+      {
+        "id": "animal:xa-tarantula-hawk",
+        "label": "Tarantula hawk",
+        "aliases": [
+          "tarantula hawk wasp",
+          "Tarantula hawks",
+          "tarantula hawk wasps",
+          "avispa caza tarantulas"
+        ]
+      },
+      {
+        "id": "animal:=hornet",
+        "label": "Asian giant hornet",
+        "aliases": [
+          "murder hornet",
+          "northern giant hornet",
+          "giant hornet",
+          "Asian giant hornets",
+          "murder hornets",
+          "northern giant hornets",
+          "giant hornets",
+          "avispon gigante asiatico",
+          "avispa asiatica gigante",
+          "calabrone gigante asiatico",
+          "Bald-faced hornet",
+          "bald faced hornet",
+          "Bald-faced hornets",
+          "bald faced hornets",
+          "white faced hornet",
+          "Hornet",
+          "hornets",
+          "avispon",
+          "calabrone",
+          "frelon",
+          "hornisse",
+          "horzel",
+          "vespao",
+          "hornit",
+          "asian hornet",
+          "asian hornets"
+        ]
+      },
+      {
+        "id": "animal:=wasp",
+        "label": "Paper wasp",
+        "aliases": [
+          "Paper wasps",
+          "avispa papelera",
+          "vespa cartonaia",
+          "poliste",
+          "Wasp (animal)",
+          "Wasp",
+          "wasps",
+          "avispa",
+          "vespa",
+          "guepe",
+          "wespe",
+          "wesp",
+          "african wasp",
+          "asian wasp",
+          "giant wasp",
+          "black wasp",
+          "yellow wasp",
+          "red wasp",
+          "executioner wasp"
+        ]
+      },
+      {
+        "id": "animal:xa-mud-dauber",
+        "label": "Mud dauber",
+        "aliases": [
+          "mud dauber wasp",
+          "Mud daubers",
+          "mud dauber wasps",
+          "dirt dauber",
+          "avispa alfarera"
+        ]
+      },
+      {
+        "id": "animal:xa-blue-tang",
+        "label": "Blue tang",
+        "aliases": [
+          "regal tang",
+          "royal blue tang",
+          "palette surgeonfish",
+          "hippo tang",
+          "tang",
+          "tang fish",
+          "surgeonfish",
+          "Blue tangs",
+          "regal tangs",
+          "royal blue tangs",
+          "hippo tangs",
+          "tangs",
+          "cirujano azul",
+          "pez cirujano azul",
+          "pesce chirurgo blu",
+          "chirurgien bleu",
+          "dory"
+        ]
+      },
+      {
+        "id": "animal:xa-yellow-tang",
+        "label": "Yellow tang",
+        "aliases": [
+          "Yellow tangs",
+          "yellow tang fish",
+          "cirujano amarillo",
+          "pesce chirurgo giallo"
+        ]
+      },
+      {
+        "id": "animal:xa-moorish-idol",
+        "label": "Moorish idol",
+        "aliases": [
+          "Moorish idols",
+          "moorish idol fish",
+          "idolo moro",
+          "idolo moresco",
+          "gill",
+          "gil"
+        ]
+      },
+      {
+        "id": "animal:xa-butterflyfish",
+        "label": "Butterflyfish",
+        "aliases": [
+          "butterfly fish",
+          "pez mariposa",
+          "pesce farfalla",
+          "poisson papillon",
+          "falterfisch"
+        ]
+      },
+      {
+        "id": "animal:xa-royal-gramma",
+        "label": "Royal gramma",
+        "aliases": [
+          "Royal grammas",
+          "fairy basslet",
+          "royal gramma fish"
+        ]
+      },
+      {
+        "id": "animal:xa-damselfish",
+        "label": "Damselfish",
+        "aliases": [
+          "damsel fish",
+          "four-stripe damselfish",
+          "humbug damselfish",
+          "domino damselfish",
+          "damsel",
+          "damsels",
+          "pez damisela"
+        ]
+      },
+      {
+        "id": "animal:xa-moonfish",
+        "label": "Moonfish",
+        "aliases": [
+          "opah",
+          "opahs",
+          "pez luna"
+        ]
+      },
+      {
+        "id": "animal:xa-barramundi",
+        "label": "Barramundi",
+        "aliases": [
+          "Asian sea bass",
+          "Asian seabass",
+          "giant perch",
+          "barra",
+          "barramundis",
+          "giant perches",
+          "barras"
+        ]
+      },
+      {
+        "id": "animal:xa-snook",
+        "label": "Snook",
+        "aliases": [
+          "common snook",
+          "robalo",
+          "snooks",
+          "common snooks",
+          "robalos",
+          "robalo blanco"
+        ]
+      },
+      {
+        "id": "animal:xa-gilthead-seabream",
+        "label": "Gilthead seabream",
+        "aliases": [
+          "gilthead bream",
+          "gilthead sea bream",
+          "sea bream",
+          "seabream",
+          "dorade",
+          "orata",
+          "Gilthead seabreams",
+          "gilthead breams",
+          "gilthead sea breams",
+          "sea breams",
+          "seabreams",
+          "dorades",
+          "oratas",
+          "dorada",
+          "daurade",
+          "goldbrasse",
+          "goudbrasem",
+          "dourada"
+        ]
+      },
+      {
+        "id": "animal:xa-black-porgy",
+        "label": "Black porgy",
+        "aliases": [
+          "black seabream",
+          "black sea bream",
+          "Black porgies",
+          "black seabreams",
+          "black sea breams"
+        ]
+      },
+      {
+        "id": "animal:xa-flathead",
+        "label": "Flathead",
+        "aliases": [
+          "flathead fish",
+          "dusky flathead",
+          "flatheads",
+          "dusky flatheads"
+        ]
+      },
+      {
+        "id": "animal:xa-goby",
+        "label": "Goby",
+        "aliases": [
+          "gobies",
+          "coral goby",
+          "bluebanded goby",
+          "blue-banded goby",
+          "coral gobies",
+          "bluebanded gobies",
+          "blue-banded gobies"
+        ]
+      },
+      {
+        "id": "animal:xa-ribbon-eel",
+        "label": "Ribbon eel",
+        "aliases": [
+          "Ribbon eels",
+          "blue ribbon eel",
+          "morena cinta"
+        ]
+      },
+      {
+        "id": "animal:xa-common-poorwill",
+        "label": "Common poorwill",
+        "aliases": [
+          "poorwill",
+          "Common poorwills",
+          "poorwills"
+        ]
+      },
+      {
+        "id": "animal:xa-bird",
+        "label": "Bird",
+        "aliases": [
+          "birds",
+          "birdie",
+          "pájaro",
+          "pássaro",
+          "oiseau",
+          "vogel"
+        ]
+      },
+      {
+        "id": "animal:xa-hawk",
+        "label": "Hawk",
+        "aliases": [
+          "hawks"
+        ]
+      },
+      {
+        "id": "animal:xa-osprey",
+        "label": "Osprey",
+        "aliases": [
+          "seahawk",
+          "sea hawk",
+          "ospreys",
+          "seahawks",
+          "sea hawks"
+        ]
+      },
+      {
+        "id": "animal:xa-cardinal",
+        "label": "Cardinal (animal)",
+        "aliases": [
+          "Cardinal",
+          "cardinals",
+          "redbird",
+          "red bird",
+          "northern cardinal"
+        ]
+      },
+      {
+        "id": "animal:xa-oriole",
+        "label": "Oriole",
+        "aliases": [
+          "orioles"
+        ]
+      },
+      {
+        "id": "animal:xa-blue-jay",
+        "label": "Blue jay",
+        "aliases": [
+          "bluejay",
+          "Blue jays",
+          "bluejays"
+        ]
+      },
+      {
+        "id": "animal:xa-robin",
+        "label": "Robin (animal)",
+        "aliases": [
+          "Robin",
+          "robins",
+          "Red Robin"
+        ]
+      },
+      {
+        "id": "animal:xa-woodpecker",
+        "label": "Woodpecker",
+        "aliases": [
+          "woodpeckers"
+        ]
+      },
+      {
+        "id": "animal:xa-seagull",
+        "label": "Seagull (animal)",
+        "aliases": [
+          "Seagull",
+          "gull",
+          "seagulls",
+          "gulls",
+          "gaviota",
+          "mouette",
+          "möwe",
+          "gabbiano"
+        ]
+      },
+      {
+        "id": "animal:xa-raven",
+        "label": "Raven (animal)",
+        "aliases": [
+          "Raven",
+          "ravens",
+          "cuervo",
+          "rabe",
+          "raaf"
+        ]
+      },
+      {
+        "id": "animal:xa-stork",
+        "label": "Stork",
+        "aliases": [
+          "storks"
+        ]
+      },
+      {
+        "id": "animal:xa-heron",
+        "label": "Heron",
+        "aliases": [
+          "herons"
+        ]
+      },
+      {
+        "id": "animal:xa-crane",
+        "label": "Crane",
+        "aliases": [
+          "cranes"
+        ]
+      },
+      {
+        "id": "animal:xa-puffin",
+        "label": "Puffin",
+        "aliases": [
+          "puffins",
+          "a puffin",
+          "frailecillo",
+          "papagaio-do-mar",
+          "macareux",
+          "pulcinella di mare",
+          "papegaaiduiker",
+          "papageitaucher"
+        ]
+      },
+      {
+        "id": "animal:xa-cuckoo",
+        "label": "Cuckoo",
+        "aliases": [
+          "cuckoo bird",
+          "cuckoos",
+          "cuckoo birds"
+        ]
+      },
+      {
+        "id": "animal:xa-canary",
+        "label": "Canary",
+        "aliases": [
+          "canaries"
+        ]
+      },
+      {
+        "id": "animal:xa-finch",
+        "label": "Finch",
+        "aliases": [
+          "finches"
+        ]
+      },
+      {
+        "id": "animal:xa-magpie",
+        "label": "Magpie",
+        "aliases": [
+          "magpies"
+        ]
+      },
+      {
+        "id": "animal:xa-condor",
+        "label": "Condor",
+        "aliases": [
+          "California condor",
+          "condors"
+        ]
+      },
+      {
+        "id": "animal:xa-roadrunner",
+        "label": "Roadrunner",
+        "aliases": [
+          "roadrunners"
+        ]
+      },
+      {
+        "id": "animal:xa-kingfisher",
+        "label": "Kingfisher",
+        "aliases": [
+          "kingfishers"
+        ]
+      },
+      {
+        "id": "animal:xa-mockingbird",
+        "label": "Mockingbird",
+        "aliases": [
+          "mockingbirds"
+        ]
+      },
+      {
+        "id": "animal:xa-swallow",
+        "label": "Swallow",
+        "aliases": [
+          "swallows"
+        ]
+      },
+      {
+        "id": "animal:xa-nightingale",
+        "label": "Nightingale",
+        "aliases": [
+          "nightingales"
+        ]
+      },
+      {
+        "id": "animal:xa-lark",
+        "label": "Lark",
+        "aliases": [
+          "larks"
+        ]
+      },
+      {
+        "id": "animal:xa-wren",
+        "label": "Wren",
+        "aliases": [
+          "wrens"
+        ]
+      },
+      {
+        "id": "animal:xa-blackbird",
+        "label": "Blackbird",
+        "aliases": [
+          "blackbirds",
+          "black bird"
+        ]
+      },
+      {
+        "id": "animal:xa-bluebird",
+        "label": "Bluebird",
+        "aliases": [
+          "bluebirds",
+          "blue bird",
+          "blue birds"
+        ]
+      },
+      {
+        "id": "animal:xa-parakeet",
+        "label": "Parakeet",
+        "aliases": [
+          "budgie",
+          "budgerigar",
+          "parakeets",
+          "budgies",
+          "budgerigars"
+        ]
+      },
+      {
+        "id": "animal:xa-cockatiel",
+        "label": "Cockatiel",
+        "aliases": [
+          "cockatiels"
+        ]
+      },
+      {
+        "id": "animal:xa-buzzard",
+        "label": "Buzzard",
+        "aliases": [
+          "buzzards"
+        ]
+      },
+      {
+        "id": "animal:xa-kestrel",
+        "label": "Kestrel",
+        "aliases": [
+          "kestrels"
+        ]
+      },
+      {
+        "id": "animal:xa-loon",
+        "label": "Loon",
+        "aliases": [
+          "loons"
+        ]
+      },
+      {
+        "id": "animal:xa-cormorant",
+        "label": "Cormorant",
+        "aliases": [
+          "cormorants"
+        ]
+      },
+      {
+        "id": "animal:xa-ibis",
+        "label": "Ibis",
+        "aliases": [
+          "ibises"
+        ]
+      },
+      {
+        "id": "animal:xa-egret",
+        "label": "Egret",
+        "aliases": [
+          "egrets"
+        ]
+      },
+      {
+        "id": "animal:xa-cassowary",
+        "label": "Cassowary",
+        "aliases": [
+          "cassowaries"
+        ]
+      },
+      {
+        "id": "animal:xa-tern",
+        "label": "Tern",
+        "aliases": [
+          "Arctic tern",
+          "terns"
+        ]
+      },
+      {
+        "id": "animal:xa-secretary-bird",
+        "label": "Secretary bird",
+        "aliases": [
+          "secretarybird",
+          "Secretary birds",
+          "secretarybirds"
+        ]
+      },
+      {
+        "id": "animal:xa-oilbird",
+        "label": "Oilbird",
+        "aliases": [
+          "oilbirds"
+        ]
+      },
+      {
+        "id": "animal:xa-swiftlet",
+        "label": "Swiftlet",
+        "aliases": [
+          "cave swiftlet",
+          "swiftlets",
+          "cave swiftlets"
+        ]
+      },
+      {
+        "id": "animal:xa-lizard",
+        "label": "Lizard (animal)",
+        "aliases": [
+          "Lizard",
+          "lizards",
+          "lagarto",
+          "lagartija",
+          "lucertola",
+          "lezard",
+          "eidechse",
+          "hagedis",
+          "lizzard"
+        ]
+      },
+      {
+        "id": "animal:xa-gila-monster",
+        "label": "Gila monster",
+        "aliases": [
+          "Gila monsters"
+        ]
+      },
+      {
+        "id": "animal:xa-monitor-lizard",
+        "label": "Monitor",
+        "aliases": [
+          "Monitor lizard",
+          "Monitor lizards",
+          "monitors",
+          "computer monitor",
+          "pc monitor"
+        ]
+      },
+      {
+        "id": "animal:xa-bearded-dragon",
+        "label": "Bearded dragon",
+        "aliases": [
+          "Bearded dragons"
+        ]
+      },
+      {
+        "id": "animal:xa-caiman",
+        "label": "Caiman",
+        "aliases": [
+          "caimans"
+        ]
+      },
+      {
+        "id": "animal:xa-terrapin",
+        "label": "Terrapin",
+        "aliases": [
+          "terrapins"
+        ]
+      },
+      {
+        "id": "animal:xa-snapping-turtle",
+        "label": "Snapping turtle",
+        "aliases": [
+          "Snapping turtles"
+        ]
+      },
+      {
+        "id": "animal:xa-horned-lizard",
+        "label": "Horned lizard",
+        "aliases": [
+          "horned toad",
+          "horned frog",
+          "Horned lizards",
+          "horned toads",
+          "horned frogs"
+        ]
+      },
+      {
+        "id": "animal:xa-cobra",
+        "label": "Cobra (animal)",
+        "aliases": [
+          "Cobra",
+          "spitting cobra",
+          "Egyptian cobra",
+          "cobras",
+          "spitting cobras"
+        ]
+      },
+      {
+        "id": "animal:xa-toad",
+        "label": "Toad (animal)",
+        "aliases": [
+          "Toad",
+          "toads",
+          "sapo",
+          "rospo",
+          "crapaud",
+          "krote"
+        ]
+      },
+      {
+        "id": "animal:xa-bullfrog",
+        "label": "Bullfrog",
+        "aliases": [
+          "bullfrogs"
+        ]
+      },
+      {
+        "id": "animal:xa-tree-frog",
+        "label": "Tree frog",
+        "aliases": [
+          "Tree frogs"
+        ]
+      },
+      {
+        "id": "animal:xa-dinosaur",
+        "label": "Dinosaur (animal)",
+        "aliases": [
+          "Dinosaur",
+          "dino",
+          "dinosaurs",
+          "dinos"
+        ]
+      },
+      {
+        "id": "animal:xa-brontosaurus",
+        "label": "Brontosaurus",
+        "aliases": [
+          "brontosauruses"
+        ]
+      },
+      {
+        "id": "animal:xa-spinosaurus",
+        "label": "Spinosaurus",
+        "aliases": [
+          "spinosauruses"
+        ]
+      },
+      {
+        "id": "animal:xa-ankylosaurus",
+        "label": "Ankylosaurus",
+        "aliases": [
+          "ankylosauruses"
+        ]
+      },
+      {
+        "id": "animal:xa-mosasaurus",
+        "label": "Mosasaurus",
+        "aliases": [
+          "mosasauruses"
+        ]
+      },
+      {
+        "id": "animal:xa-fish",
+        "label": "Fish",
+        "aliases": [
+          "fishes",
+          "a fish",
+          "pez",
+          "peces",
+          "poisson",
+          "peixe",
+          "pesce",
+          "fisch",
+          "vis"
+        ]
+      },
+      {
+        "id": "animal:xa-goldfish",
+        "label": "Goldfish",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-tuna",
+        "label": "Tuna",
+        "aliases": [
+          "bluefin tuna",
+          "blue fin tuna",
+          "bluefin"
+        ]
+      },
+      {
+        "id": "animal:xa-swordfish",
+        "label": "Swordfish (animal)",
+        "aliases": [
+          "Swordfish"
+        ]
+      },
+      {
+        "id": "animal:xa-marlin",
+        "label": "Marlin",
+        "aliases": [
+          "blue marlin",
+          "marlins",
+          "blue marlins"
+        ]
+      },
+      {
+        "id": "animal:xa-barracuda",
+        "label": "Barracuda",
+        "aliases": [
+          "barracudas",
+          "barracuda fish",
+          "picuda"
+        ]
+      },
+      {
+        "id": "animal:xa-eel",
+        "label": "Eel",
+        "aliases": [
+          "eels",
+          "an eel",
+          "anguila",
+          "enguia",
+          "anguille",
+          "anguilla",
+          "paling"
+        ]
+      },
+      {
+        "id": "animal:xa-electric-eel",
+        "label": "Electric eel",
+        "aliases": [
+          "Electric eels"
+        ]
+      },
+      {
+        "id": "animal:xa-moray-eel",
+        "label": "Moray eel",
+        "aliases": [
+          "moray",
+          "Moray eels",
+          "morays"
+        ]
+      },
+      {
+        "id": "animal:xa-catfish",
+        "label": "Catfish",
+        "aliases": [
+          "pez gato",
+          "bagre",
+          "poisson-chat",
+          "pesce gatto"
+        ]
+      },
+      {
+        "id": "animal:xa-trout",
+        "label": "Trout",
+        "aliases": [
+          "forelle"
+        ]
+      },
+      {
+        "id": "animal:xa-bass",
+        "label": "Bass",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-cod",
+        "label": "Cod",
+        "aliases": [
+          "codfish",
+          "cod fish",
+          "bacalao",
+          "morue",
+          "dorsch",
+          "kabeljauw"
+        ]
+      },
+      {
+        "id": "animal:xa-carp",
+        "label": "Carp",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-koi",
+        "label": "Koi (animal)",
+        "aliases": [
+          "Koi",
+          "koi carp"
+        ]
+      },
+      {
+        "id": "animal:xa-angelfish",
+        "label": "Angelfish",
+        "aliases": [
+          "dwarf angelfish",
+          "pygmy angelfish"
+        ]
+      },
+      {
+        "id": "animal:xa-anglerfish",
+        "label": "Anglerfish",
+        "aliases": [
+          "angler fish",
+          "monkfish",
+          "pez abisal",
+          "rana pescatrice",
+          "baudroie",
+          "lotte",
+          "seeteufel",
+          "zeeduivel",
+          "peixe pescador"
+        ]
+      },
+      {
+        "id": "animal:xa-sardine",
+        "label": "Sardine",
+        "aliases": [
+          "sardines"
+        ]
+      },
+      {
+        "id": "animal:xa-herring",
+        "label": "Herring",
+        "aliases": [
+          "herrings"
+        ]
+      },
+      {
+        "id": "animal:xa-mackerel",
+        "label": "Mackerel",
+        "aliases": [
+          "mackerels"
+        ]
+      },
+      {
+        "id": "animal:xa-pike",
+        "label": "Pike",
+        "aliases": [
+          "pikes",
+          "northern pike"
+        ]
+      },
+      {
+        "id": "animal:xa-sturgeon",
+        "label": "Sturgeon",
+        "aliases": [
+          "sturgeons"
+        ]
+      },
+      {
+        "id": "animal:xa-flounder",
+        "label": "Flounder",
+        "aliases": [
+          "flounders"
+        ]
+      },
+      {
+        "id": "animal:xa-betta",
+        "label": "Betta",
+        "aliases": [
+          "betta fish",
+          "Siamese fighting fish"
+        ]
+      },
+      {
+        "id": "animal:xa-minnow",
+        "label": "Minnow",
+        "aliases": [
+          "minnows"
+        ]
+      },
+      {
+        "id": "animal:xa-halibut",
+        "label": "Halibut",
+        "aliases": [
+          "halibuts"
+        ]
+      },
+      {
+        "id": "animal:xa-anchovy",
+        "label": "Anchovy",
+        "aliases": [
+          "anchovies"
+        ]
+      },
+      {
+        "id": "animal:xa-sailfish",
+        "label": "Sailfish",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-mako",
+        "label": "Mako",
+        "aliases": [
+          "mako shark",
+          "makos",
+          "mako sharks",
+          "shortfin mako",
+          "marrajo",
+          "squalo mako",
+          "requin mako",
+          "tubarao mako"
+        ]
+      },
+      {
+        "id": "animal:xa-lionfish",
+        "label": "Lionfish",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-sunfish",
+        "label": "Sunfish",
+        "aliases": [
+          "mola mola"
+        ]
+      },
+      {
+        "id": "animal:xa-flying-fish",
+        "label": "Flying fish",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-oyster",
+        "label": "Oyster",
+        "aliases": [
+          "oysters"
+        ]
+      },
+      {
+        "id": "animal:xa-clam",
+        "label": "Clam",
+        "aliases": [
+          "clams"
+        ]
+      },
+      {
+        "id": "animal:xa-mussel",
+        "label": "Mussel",
+        "aliases": [
+          "mussels"
+        ]
+      },
+      {
+        "id": "animal:xa-scallop",
+        "label": "Scallop",
+        "aliases": [
+          "scallops"
+        ]
+      },
+      {
+        "id": "animal:xa-nautilus",
+        "label": "Nautilus (animal)",
+        "aliases": [
+          "Nautilus",
+          "nautiluses",
+          "nautili",
+          "nautilo",
+          "nautile",
+          "nautilos"
+        ]
+      },
+      {
+        "id": "animal:xa-cuttlefish",
+        "label": "Cuttlefish",
+        "aliases": [
+          "sepia",
+          "seppia",
+          "inktvis",
+          "cuttle",
+          "jibia",
+          "choco",
+          "seiche"
+        ]
+      },
+      {
+        "id": "animal:xa-conch",
+        "label": "Conch",
+        "aliases": [
+          "conches"
+        ]
+      },
+      {
+        "id": "animal:xa-slug",
+        "label": "Slug",
+        "aliases": [
+          "slugs"
+        ]
+      },
+      {
+        "id": "animal:xa-shrimp",
+        "label": "Shrimp",
+        "aliases": [
+          "prawn",
+          "shrimps",
+          "prawns",
+          "mantis shrimp",
+          "gamba",
+          "gambero",
+          "garnaal",
+          "a shrimp",
+          "camarón",
+          "camarones",
+          "crevette",
+          "camarão",
+          "gamberetto",
+          "garnele"
+        ]
+      },
+      {
+        "id": "animal:xa-krill",
+        "label": "Krill",
+        "aliases": [
+          "kril",
+          "euphausiids",
+          "euphausiacea",
+          "eufausiáceos"
+        ]
+      },
+      {
+        "id": "animal:xa-crayfish",
+        "label": "Crayfish",
+        "aliases": [
+          "crawfish",
+          "crawdad",
+          "crawdads",
+          "cangrejo de río",
+          "écrevisse",
+          "flußkrebs"
+        ]
+      },
+      {
+        "id": "animal:xa-hermit-crab",
+        "label": "Hermit crab",
+        "aliases": [
+          "Hermit crabs",
+          "cangrejo ermitaño",
+          "bernard l'ermite",
+          "einsiedlerkrebs"
+        ]
+      },
+      {
+        "id": "animal:xa-horseshoe-crab",
+        "label": "Horseshoe crab",
+        "aliases": [
+          "Horseshoe crabs",
+          "cangrejo herradura"
+        ]
+      },
+      {
+        "id": "animal:xa-barnacle",
+        "label": "Barnacle",
+        "aliases": [
+          "barnacles"
+        ]
+      },
+      {
+        "id": "animal:xa-worm",
+        "label": "Worm",
+        "aliases": [
+          "earthworm",
+          "nightcrawler",
+          "night crawler",
+          "worms",
+          "earthworms",
+          "nightcrawlers",
+          "night crawlers"
+        ]
+      },
+      {
+        "id": "animal:xa-leech",
+        "label": "Leech",
+        "aliases": [
+          "leeches"
+        ]
+      },
+      {
+        "id": "animal:xa-insect",
+        "label": "Insect",
+        "aliases": [
+          "bug",
+          "insects",
+          "bugs"
+        ]
+      },
+      {
+        "id": "animal:xa-fly",
+        "label": "Fly (animal)",
+        "aliases": [
+          "Fly",
+          "housefly",
+          "flies",
+          "houseflies",
+          "maggot"
+        ]
+      },
+      {
+        "id": "animal:xa-yellowjacket",
+        "label": "Yellowjacket",
+        "aliases": [
+          "yellow jacket",
+          "yellowjackets",
+          "yellow jackets"
+        ]
+      },
+      {
+        "id": "animal:xa-beetle",
+        "label": "Beetle",
+        "aliases": [
+          "beetles"
+        ]
+      },
+      {
+        "id": "animal:xa-moth",
+        "label": "Moth",
+        "aliases": [
+          "moths",
+          "a moth",
+          "polilla",
+          "mariposa nocturna",
+          "mariposa noturna",
+          "papillon de nuit",
+          "nachtfalter",
+          "falena",
+          "nachtvlinder"
+        ]
+      },
+      {
+        "id": "animal:xa-cricket",
+        "label": "Cricket (animal)",
+        "aliases": [
+          "Cricket",
+          "crickets",
+          "grillo",
+          "grillon",
+          "grille"
+        ]
+      },
+      {
+        "id": "animal:xa-cockroach",
+        "label": "Cockroach",
+        "aliases": [
+          "roach",
+          "cockroaches",
+          "roaches",
+          "cucaracha",
+          "barata",
+          "cafard",
+          "kakerlake",
+          "kakkerlak",
+          "scarafaggio"
+        ]
+      },
+      {
+        "id": "animal:xa-flea",
+        "label": "Flea (animal)",
+        "aliases": [
+          "Flea",
+          "fleas"
+        ]
+      },
+      {
+        "id": "animal:xa-tick",
+        "label": "Tick (animal)",
+        "aliases": [
+          "Tick",
+          "ticks"
+        ]
+      },
+      {
+        "id": "animal:xa-termite",
+        "label": "Termite",
+        "aliases": [
+          "termites",
+          "white ant",
+          "cupim"
+        ]
+      },
+      {
+        "id": "animal:xa-caterpillar",
+        "label": "Caterpillar",
+        "aliases": [
+          "inchworm",
+          "caterpillars",
+          "inchworms",
+          "catepillar",
+          "caterpiller",
+          "oruga",
+          "bruco",
+          "chenille",
+          "raupe",
+          "rups",
+          "lagarta",
+          "saddleback caterpillar",
+          "puss caterpillar"
+        ]
+      },
+      {
+        "id": "animal:xa-firefly",
+        "label": "Firefly (animal)",
+        "aliases": [
+          "Firefly",
+          "lightning bug",
+          "fireflies",
+          "lightning bugs",
+          "luciérnaga",
+          "vagalume",
+          "vaga-lume",
+          "luciole",
+          "lucciola",
+          "glühwürmchen"
+        ]
+      },
+      {
+        "id": "animal:xa-praying-mantis",
+        "label": "Praying mantis",
+        "aliases": [
+          "mantis",
+          "Praying mantises"
+        ]
+      },
+      {
+        "id": "animal:xa-centipede",
+        "label": "Centipede (animal)",
+        "aliases": [
+          "Centipede",
+          "centipedes"
+        ]
+      },
+      {
+        "id": "animal:xa-millipede",
+        "label": "Millipede",
+        "aliases": [
+          "millipedes"
+        ]
+      },
+      {
+        "id": "animal:xa-stick-insect",
+        "label": "Stick insect",
+        "aliases": [
+          "Stick insects"
+        ]
+      },
+      {
+        "id": "animal:xa-cicada",
+        "label": "Cicada",
+        "aliases": [
+          "cicadas"
+        ]
+      },
+      {
+        "id": "animal:xa-gnat",
+        "label": "Gnat",
+        "aliases": [
+          "gnats"
+        ]
+      },
+      {
+        "id": "animal:xa-louse",
+        "label": "Louse",
+        "aliases": [
+          "lice"
+        ]
+      },
+      {
+        "id": "animal:xa-bedbug",
+        "label": "Bedbug",
+        "aliases": [
+          "bed bug",
+          "bedbugs",
+          "bed bugs"
+        ]
+      },
+      {
+        "id": "animal:xa-stink-bug",
+        "label": "Stink bug",
+        "aliases": [
+          "Stink bugs"
+        ]
+      },
+      {
+        "id": "animal:xa-dung-beetle",
+        "label": "Dung beetle",
+        "aliases": [
+          "Dung beetles"
+        ]
+      },
+      {
+        "id": "animal:xa-scarab",
+        "label": "Scarab",
+        "aliases": [
+          "scarabs"
+        ]
+      },
+      {
+        "id": "animal:xa-silkworm",
+        "label": "Silkworm",
+        "aliases": [
+          "silkworms"
+        ]
+      },
+      {
+        "id": "animal:xu-nightjar",
+        "label": "Nightjar",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-gannet",
+        "label": "Gannet",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-moorhen",
+        "label": "Moorhen",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-lamprey",
+        "label": "Lamprey",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-skua",
+        "label": "Skua",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-petrel",
+        "label": "Petrel",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-snow-petrel",
+        "label": "Snow petrel",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-kakapo",
+        "label": "Kakapo",
+        "aliases": [
+          "Kākāpō"
+        ]
+      },
+      {
+        "id": "animal:xu-takah",
+        "label": "Takahē",
+        "aliases": [
+          "Takahe"
+        ]
+      },
+      {
+        "id": "animal:xu-black-marlin",
+        "label": "Black marlin",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-frogmouth",
+        "label": "Frogmouth",
+        "aliases": [
+          "Tawny frogmouth"
+        ]
+      },
+      {
+        "id": "animal:xu-night-heron",
+        "label": "Night heron",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-frill-necked-lizard",
+        "label": "Frill-necked lizard",
+        "aliases": [
+          "Frilled lizard"
+        ]
+      },
+      {
+        "id": "animal:xu-galah",
+        "label": "Galah",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-lyrebird",
+        "label": "Lyrebird",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-redback-spider",
+        "label": "Redback spider",
+        "aliases": [
+          "Red-back spider"
+        ]
+      },
+      {
+        "id": "animal:xu-funnel-web-spider",
+        "label": "Funnel-web spider",
+        "aliases": [
+          "Funnel web spider"
+        ]
+      },
+      {
+        "id": "animal:xu-eastern-brown-snake",
+        "label": "Eastern brown snake",
+        "aliases": [
+          "Brown snake"
+        ]
+      },
+      {
+        "id": "animal:xu-cane-toad",
+        "label": "Cane toad",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-sea-krait",
+        "label": "Sea krait",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-zebra-finch",
+        "label": "Zebra finch",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-grebe",
+        "label": "Grebe",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-coot",
+        "label": "Coot",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-dipper",
+        "label": "Dipper",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-shearwater",
+        "label": "Shearwater",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-auk",
+        "label": "Auk",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-murre",
+        "label": "Murre",
+        "aliases": [
+          "Guillemot"
+        ]
+      },
+      {
+        "id": "animal:xu-anhinga",
+        "label": "Anhinga",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-merganser",
+        "label": "Merganser",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-chimaera-fish",
+        "label": "Chimaera (fish)",
+        "aliases": [
+          "Chimaera",
+          "Ratfish"
+        ]
+      },
+      {
+        "id": "animal:xu-hagfish",
+        "label": "Hagfish",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-skate-fish",
+        "label": "Skate (fish)",
+        "aliases": [
+          "Skate"
+        ]
+      },
+      {
+        "id": "animal:xu-antarctic-tern",
+        "label": "Antarctic tern",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-sheathbill",
+        "label": "Sheathbill",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-potoo",
+        "label": "Potoo",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-kite-bird",
+        "label": "Kite (bird)",
+        "aliases": [
+          "Kite",
+          "red kite"
+        ]
+      },
+      {
+        "id": "animal:xu-harrier-bird",
+        "label": "Harrier (bird)",
+        "aliases": [
+          "Harrier"
+        ]
+      },
+      {
+        "id": "animal:xu-harpy-eagle",
+        "label": "Harpy eagle",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-chinese-alligator",
+        "label": "Chinese alligator",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-crested-ibis",
+        "label": "Crested ibis",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-chinese-giant-salamander",
+        "label": "Chinese giant salamander",
+        "aliases": [
+          "Giant salamander"
+        ]
+      },
+      {
+        "id": "animal:xu-sea-bass",
+        "label": "Sea bass",
+        "aliases": [
+          "Seabass"
+        ]
+      },
+      {
+        "id": "animal:xu-pollock-fish",
+        "label": "Pollock (fish)",
+        "aliases": [
+          "Pollock",
+          "Pollack",
+          "Alaska pollock"
+        ]
+      },
+      {
+        "id": "animal:xu-shad",
+        "label": "Shad",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-striped-bass",
+        "label": "Striped bass",
+        "aliases": [
+          "Striper"
+        ]
+      },
+      {
+        "id": "animal:xu-bird-of-paradise-bird",
+        "label": "Bird-of-paradise (bird)",
+        "aliases": [
+          "Bird of paradise",
+          "Bird-of-paradise"
+        ]
+      },
+      {
+        "id": "animal:xu-lorikeet",
+        "label": "Lorikeet",
+        "aliases": [
+          "Rainbow lorikeet"
+        ]
+      },
+      {
+        "id": "animal:xu-scarlet-macaw",
+        "label": "Scarlet macaw",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-african-grey-parrot",
+        "label": "African grey parrot",
+        "aliases": [
+          "African grey",
+          "Grey parrot"
+        ]
+      },
+      {
+        "id": "animal:xu-myna",
+        "label": "Myna",
+        "aliases": [
+          "Mynah",
+          "Myna bird",
+          "Mynah bird"
+        ]
+      },
+      {
+        "id": "animal:xu-crab-spider",
+        "label": "Crab spider",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-caecilian-amphibian",
+        "label": "Caecilian (amphibian)",
+        "aliases": [
+          "Caecilian"
+        ]
+      },
+      {
+        "id": "animal:xu-fire-salamander",
+        "label": "Fire salamander",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-glass-frog",
+        "label": "Glass frog",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-hellbender",
+        "label": "Hellbender",
+        "aliases": [
+          "Hellbender salamander"
+        ]
+      },
+      {
+        "id": "animal:xu-mudpuppy",
+        "label": "Mudpuppy",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-olm",
+        "label": "Olm",
+        "aliases": [
+          "Proteus"
+        ]
+      },
+      {
+        "id": "animal:xu-katydid",
+        "label": "Katydid",
+        "aliases": [
+          "Bush cricket"
+        ]
+      },
+      {
+        "id": "animal:xu-leafhopper",
+        "label": "Leafhopper",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-orchid-mantis",
+        "label": "Orchid mantis",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-morpho-butterfly",
+        "label": "Morpho butterfly",
+        "aliases": [
+          "Blue morpho",
+          "Morpho"
+        ]
+      },
+      {
+        "id": "animal:xu-camel-spider",
+        "label": "Camel spider",
+        "aliases": [
+          "Sun spider",
+          "Solifuge"
+        ]
+      },
+      {
+        "id": "animal:xu-plesiosaur",
+        "label": "Plesiosaur",
+        "aliases": [
+          "Plesiosaurus"
+        ]
+      },
+      {
+        "id": "animal:xu-snake-necked-turtle",
+        "label": "Snake-necked turtle",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-grackle",
+        "label": "Grackle",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-jackdaw",
+        "label": "Jackdaw",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-nuthatch",
+        "label": "Nuthatch",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-rook-bird",
+        "label": "Rook (bird)",
+        "aliases": [
+          "Rook"
+        ]
+      },
+      {
+        "id": "animal:xu-warbler",
+        "label": "Warbler",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-roseate-spoonbill",
+        "label": "Roseate spoonbill",
+        "aliases": [
+          "Spoonbill"
+        ]
+      },
+      {
+        "id": "animal:xu-scarlet-ibis",
+        "label": "Scarlet ibis",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-hoatzin",
+        "label": "Hoatzin",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-frigatebird",
+        "label": "Frigatebird",
+        "aliases": [
+          "Frigate bird"
+        ]
+      },
+      {
+        "id": "animal:xu-arowana",
+        "label": "Arowana",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-barb-fish",
+        "label": "Barb (fish)",
+        "aliases": [
+          "Barb",
+          "Tiger barb"
+        ]
+      },
+      {
+        "id": "animal:xu-cichlid",
+        "label": "Cichlid",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-danio",
+        "label": "Danio",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-discus-fish",
+        "label": "Discus (fish)",
+        "aliases": [
+          "Discus"
+        ]
+      },
+      {
+        "id": "animal:xu-gourami",
+        "label": "Gourami",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-loach",
+        "label": "Loach",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-neon-tetra",
+        "label": "Neon tetra",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-pleco",
+        "label": "Pleco",
+        "aliases": [
+          "Plecostomus"
+        ]
+      },
+      {
+        "id": "animal:xu-zebrafish",
+        "label": "Zebrafish",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-archerfish",
+        "label": "Archerfish",
+        "aliases": [
+          "Archer fish"
+        ]
+      },
+      {
+        "id": "animal:xu-cockle",
+        "label": "Cockle",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-stonefish",
+        "label": "Stonefish",
+        "aliases": [
+          "stone fish"
+        ]
+      },
+      {
+        "id": "animal:xa-leopard-gecko",
+        "label": "Leopard gecko",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa4-botfly",
+        "label": "Botfly",
+        "aliases": [
+          "bot fly",
+          "botflies"
+        ]
+      },
+      {
+        "id": "animal:xa6-tit",
+        "label": "Tit (bird)",
+        "aliases": [
+          "tit",
+          "tits",
+          "titmouse",
+          "blue tit",
+          "great tit",
+          "chickadee"
+        ]
+      },
+      {
+        "id": "animal:xa6-blue-footed-booby",
+        "label": "Blue-footed booby",
+        "aliases": [
+          "blue footed booby",
+          "booby",
+          "boobies"
+        ]
+      },
+      {
+        "id": "animal:xa-allosaurus",
+        "label": "Allosaurus",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-iguanodon",
+        "label": "Iguanodon",
+        "aliases": [
+          "iguanodons"
+        ]
+      },
+      {
+        "id": "animal:xa-parasaurolophus",
+        "label": "Parasaurolophus",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-pachycephalosaurus",
+        "label": "Pachycephalosaurus",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-giganotosaurus",
+        "label": "Giganotosaurus",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-carnotaurus",
+        "label": "Carnotaurus",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-archaeopteryx",
+        "label": "Archaeopteryx",
+        "aliases": [
+          "archaeopteryxs"
+        ]
+      },
+      {
+        "id": "animal:xa-dilophosaurus",
+        "label": "Dilophosaurus",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-compsognathus",
+        "label": "Compsognathus",
+        "aliases": [
+          "compy"
+        ]
+      },
+      {
+        "id": "animal:xa-argentinosaurus",
+        "label": "Argentinosaurus",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-apatosaurus",
+        "label": "Apatosaurus",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-therizinosaurus",
+        "label": "Therizinosaurus",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-baryonyx",
+        "label": "Baryonyx",
+        "aliases": [
+          "baryonyxs"
+        ]
+      },
+      {
+        "id": "animal:xa-gallimimus",
+        "label": "Gallimimus",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-oviraptor",
+        "label": "Oviraptor",
+        "aliases": [
+          "oviraptors"
+        ]
+      },
+      {
+        "id": "animal:xa-deinonychus",
+        "label": "Deinonychus",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-maiasaura",
+        "label": "Maiasaura",
+        "aliases": [
+          "maiasauras"
+        ]
+      },
+      {
+        "id": "animal:xa-utahraptor",
+        "label": "Utahraptor",
+        "aliases": [
+          "utahraptors"
+        ]
+      },
+      {
+        "id": "animal:xa-microraptor",
+        "label": "Microraptor",
+        "aliases": [
+          "microraptors"
+        ]
+      },
+      {
+        "id": "animal:xa-edmontosaurus",
+        "label": "Edmontosaurus",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-protoceratops",
+        "label": "Protoceratops",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-hornbill",
+        "label": "Hornbill",
+        "aliases": [
+          "hornbills"
+        ]
+      },
+      {
+        "id": "animal:xa-african-penguin",
+        "label": "African penguin",
+        "aliases": [
+          "jackass penguin",
+          "cape penguin",
+          "african penguins"
+        ]
+      },
+      {
+        "id": "animal:xa8-leafcutter-bee",
+        "label": "Leafcutter bee",
+        "aliases": [
+          "leafcutter bees",
+          "leaf cutter bee",
+          "leaf-cutter bee",
+          "megachile"
+        ]
+      },
+      {
+        "id": "animal:xa8-antlion",
+        "label": "Antlion",
+        "aliases": [
+          "ant lion",
+          "antlions",
+          "doodlebug"
+        ]
+      },
+      {
+        "id": "animal:xa8-june-bug",
+        "label": "June bug",
+        "aliases": [
+          "june beetle",
+          "june bugs",
+          "june beetles",
+          "may bug",
+          "maybug",
+          "cockchafer",
+          "junebug"
+        ]
+      },
+      {
+        "id": "animal:xa8-snapper",
+        "label": "Snapper (fish)",
+        "aliases": [
+          "snapper",
+          "red snapper",
+          "snappers"
+        ]
+      },
+      {
+        "id": "animal:xa-crane-fly",
+        "label": "Crane fly",
+        "aliases": [
+          "Crane flies",
+          "Daddy long legs",
+          "Daddy longlegs",
+          "Daddy-long-legs",
+          "Cranefly"
+        ]
+      },
+      {
+        "id": "animal:xa-nigersaurus",
+        "label": "Nigersaurus",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa12-albacore",
+        "label": "Albacore",
+        "aliases": [
+          "albacore tuna",
+          "longfin tuna"
+        ]
+      },
+      {
+        "id": "animal:xa12-triggerfish",
+        "label": "Triggerfish",
+        "aliases": [
+          "trigger fish"
+        ]
+      },
+      {
+        "id": "animal:xa12-whitefish",
+        "label": "Whitefish",
+        "aliases": [
+          "white fish"
+        ]
+      },
+      {
+        "id": "animal:xa12-goliath-grouper",
+        "label": "Goliath grouper",
+        "aliases": [
+          "atlantic goliath grouper"
+        ]
+      },
+      {
+        "id": "animal:xa12-mullet",
+        "label": "Mullet (fish)",
+        "aliases": [
+          "mullet",
+          "grey mullet",
+          "gray mullet"
+        ]
+      },
+      {
+        "id": "animal:xa12-ball-python",
+        "label": "Ball python",
+        "aliases": [
+          "royal python",
+          "ball pythons"
+        ]
+      },
+      {
+        "id": "animal:xa12-green-mamba",
+        "label": "Green mamba",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa12-seadragon",
+        "label": "Seadragon",
+        "aliases": [
+          "sea dragon",
+          "leafy seadragon",
+          "leafy sea dragon",
+          "weedy seadragon"
+        ]
+      },
+      {
+        "id": "animal:xa12-wood-duck",
+        "label": "Wood duck",
+        "aliases": [
+          "carolina duck"
+        ]
+      },
+      {
+        "id": "animal:Q5885047",
+        "label": "Quetzal",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q20977",
+        "label": "Hoopoe",
+        "aliases": [
+          "hoopoes"
+        ]
+      },
+      {
+        "id": "animal:Q202406",
+        "label": "Haddock",
+        "aliases": [
+          "Melanogrammus aeglefinus"
+        ]
+      },
+      {
+        "id": "animal:Q47793",
+        "label": "Tilapia",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q600262",
+        "label": "Perch",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q1462862",
+        "label": "Walleye",
+        "aliases": [
+          "Sander vitreus"
+        ]
+      },
+      {
+        "id": "animal:Q1148148",
+        "label": "Bluegill",
+        "aliases": [
+          "Lepomis macrochirus"
+        ]
+      },
+      {
+        "id": "animal:Q755105",
+        "label": "Largemouth bass",
+        "aliases": [
+          "largemouth",
+          "bigmouth bass",
+          "widemouth bass",
+          "black bass",
+          "Micropterus salmoides"
+        ]
+      },
+      {
+        "id": "animal:Q9948893",
+        "label": "Arapaima",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q59166",
+        "label": "Coelacanth",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q465261",
+        "label": "Milkfish",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q14443",
+        "label": "Mahi-mahi",
+        "aliases": [
+          "common dolphinfish",
+          "Coryphaena hippurus"
+        ]
+      },
+      {
+        "id": "animal:Q751386",
+        "label": "Pomfret",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q230502",
+        "label": "Damselfly",
+        "aliases": [
+          "damselflies"
+        ]
+      },
+      {
+        "id": "animal:Q183350",
+        "label": "Aphid",
+        "aliases": [
+          "aphids"
+        ]
+      },
+      {
+        "id": "animal:Q383963",
+        "label": "Weevil",
+        "aliases": [
+          "weevils"
+        ]
+      },
+      {
+        "id": "animal:Q208786",
+        "label": "Stag beetle",
+        "aliases": [
+          "stag beetles"
+        ]
+      },
+      {
+        "id": "animal:Q282198",
+        "label": "Phylliidae",
+        "aliases": [
+          "leaf insect",
+          "leaf insects",
+          "walking leaves",
+          "Phyllidae"
+        ]
+      },
+      {
+        "id": "animal:Q13676",
+        "label": "Earwig",
+        "aliases": [
+          "earwigs"
+        ]
+      },
+      {
+        "id": "animal:Q26842",
+        "label": "Silverfish",
+        "aliases": [
+          "Lepisma saccharinum"
+        ]
+      },
+      {
+        "id": "animal:Q174273",
+        "label": "Mayfly",
+        "aliases": [
+          "mayflies"
+        ]
+      },
+      {
+        "id": "animal:Q203547",
+        "label": "Plecoptera",
+        "aliases": [
+          "stonefly",
+          "stoneflies"
+        ]
+      },
+      {
+        "id": "animal:Q184616",
+        "label": "Caddisfly",
+        "aliases": [
+          "sedge-flies",
+          "rail-flies",
+          "caddisflies"
+        ]
+      },
+      {
+        "id": "animal:Q156438",
+        "label": "Neuroptera",
+        "aliases": [
+          "lacewing"
+        ]
+      },
+      {
+        "id": "animal:Q130888",
+        "label": "Drosophila melanogaster",
+        "aliases": [
+          "fruit fly",
+          "vinegar fly",
+          "D. melanogaster"
+        ]
+      },
+      {
+        "id": "animal:Q205256",
+        "label": "Tsetse fly",
+        "aliases": [
+          "Glossina",
+          "Tsetse Flies"
+        ]
+      },
+      {
+        "id": "animal:Q270322",
+        "label": "Gerridae",
+        "aliases": [
+          "water strider",
+          "water striders",
+          "water bugs"
+        ]
+      },
+      {
+        "id": "animal:Q17134",
+        "label": "Gharial",
+        "aliases": [
+          "gavial",
+          "fish-eating crocodile",
+          "Gavialis gangeticus"
+        ]
+      },
+      {
+        "id": "animal:Q163283",
+        "label": "Tuatara",
+        "aliases": [
+          "Sphenodon"
+        ]
+      },
+      {
+        "id": "animal:Q272206",
+        "label": "Skink",
+        "aliases": [
+          "skinks"
+        ]
+      },
+      {
+        "id": "animal:Q501566",
+        "label": "Frilled lizard",
+        "aliases": [
+          "Chlamydosaurus kingii",
+          "Frilled agama"
+        ]
+      },
+      {
+        "id": "animal:Q311348",
+        "label": "Anolis",
+        "aliases": [
+          "anole",
+          "anoles"
+        ]
+      },
+      {
+        "id": "animal:Q754747",
+        "label": "Corn snake",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q651244",
+        "label": "Coral snake",
+        "aliases": [
+          "coral snakes"
+        ]
+      },
+      {
+        "id": "animal:Q893048",
+        "label": "Boomslang",
+        "aliases": [
+          "Dispholidus typus"
+        ]
+      },
+      {
+        "id": "animal:Q852348",
+        "label": "Taipan",
+        "aliases": [
+          "taipans"
+        ]
+      },
+      {
+        "id": "animal:Q752389",
+        "label": "Bungarus",
+        "aliases": [
+          "krait",
+          "kraits"
+        ]
+      },
+      {
+        "id": "animal:Q120043",
+        "label": "Leatherback sea turtle",
+        "aliases": [
+          "leatherback turtle",
+          "Dermochelys coriacea"
+        ]
+      },
+      {
+        "id": "animal:Q199458",
+        "label": "Green sea turtle",
+        "aliases": [
+          "Green turtle"
+        ]
+      },
+      {
+        "id": "animal:Q320665",
+        "label": "Thorny devil",
+        "aliases": [
+          "Moloch horridus",
+          "mountain devil",
+          "thorny lizard",
+          "moloch",
+          "thorny dragon"
+        ]
+      },
+      {
+        "id": "animal:Q256400",
+        "label": "Basiliscus (lizard)",
+        "aliases": [
+          "basilisk"
+        ]
+      },
+      {
+        "id": "animal:Q187986",
+        "label": "Rainbow trout",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q917705",
+        "label": "Muskellunge",
+        "aliases": [
+          "muskie"
+        ]
+      },
+      {
+        "id": "animal:Q536224",
+        "label": "Smallmouth bass",
+        "aliases": [
+          "small mouth bass"
+        ]
+      },
+      {
+        "id": "animal:Q15221944",
+        "label": "Bombardier beetle",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q199372",
+        "label": "Cookiecutter shark",
+        "aliases": [
+          "cookie cutter"
+        ]
+      },
+      {
+        "id": "animal:Q506144",
+        "label": "Gar",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-platypus",
+        "label": "Platypus",
+        "aliases": [
+          "duck-billed platypus",
+          "platypuses",
+          "ornitorrinco",
+          "ornithorynque",
+          "schnabeltier",
+          "vogelbekdier",
+          "platypi"
+        ]
+      },
+      {
+        "id": "animal:=echidna",
+        "label": "Short-beaked echidna",
+        "aliases": [
+          "Echidna",
+          "spiny anteater",
+          "echidnas",
+          "spiny anteaters",
+          "equidna",
+          "ameisenigel",
+          "echnida",
+          "mierenegel",
+          "Long-beaked echidna",
+          "long beaked echidna",
+          "Long-beaked echidnas",
+          "long beaked echidnas",
+          "zaglossus",
+          "equidna de hocico largo",
+          "equidna de hocico corto"
+        ]
+      },
+      {
+        "id": "animal:Q651361",
+        "label": "Common octopus",
+        "aliases": [
+          "octopus vulgaris",
+          "pulpo común",
+          "polvo comum",
+          "poulpe commun",
+          "pieuvre commune",
+          "polpo comune",
+          "gewone octopus"
+        ]
+      },
+      {
+        "id": "animal:Q912404",
+        "label": "Giant Pacific octopus",
+        "aliases": [
+          "north pacific giant octopus",
+          "enteroctopus dofleini",
+          "pulpo gigante del pacífico",
+          "pieuvre géante du pacifique",
+          "pulpo gigante"
+        ]
+      },
+      {
+        "id": "animal:Q1417783",
+        "label": "Blanket octopus",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q2509902",
+        "label": "Vampire squid",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q925444",
+        "label": "Humboldt squid",
+        "aliases": [
+          "jumbo squid",
+          "jumbo flying squid",
+          "red devil squid",
+          "dosidicus gigas",
+          "calamar de humboldt",
+          "calamar gigante de humboldt"
+        ]
+      },
+      {
+        "id": "animal:Q756724",
+        "label": "Common cuttlefish",
+        "aliases": [
+          "European cuttlefish",
+          "sepia officinalis",
+          "sepia común",
+          "seiche commune",
+          "seppia comune",
+          "gewone zeekat"
+        ]
+      },
+      {
+        "id": "animal:Q1632342",
+        "label": "Giant cuttlefish",
+        "aliases": [
+          "australian giant cuttlefish",
+          "giant australian cuttlefish",
+          "sepia apama",
+          "ascarosepion apama"
+        ]
+      },
+      {
+        "id": "animal:Q3199464",
+        "label": "Dwarf cuttlefish",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q872853",
+        "label": "Chambered nautilus",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q1936093",
+        "label": "Dungeness crab",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q844839",
+        "label": "Callinectes sapidus",
+        "aliases": [
+          "Blue crab"
+        ]
+      },
+      {
+        "id": "animal:Q916760",
+        "label": "Spiny lobster",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q37668",
+        "label": "American lobster",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q27690",
+        "label": "Homarus gammarus",
+        "aliases": [
+          "European lobster"
+        ]
+      },
+      {
+        "id": "animal:Q1133152",
+        "label": "Atlantic horseshoe crab",
+        "aliases": [
+          "American horseshoe crab",
+          "Limulus polyphemus"
+        ]
+      },
+      {
+        "id": "animal:Q245183",
+        "label": "Indian python",
+        "aliases": [
+          "indian rock python",
+          "indian pythons"
+        ]
+      },
+      {
+        "id": "animal:Q184018",
+        "label": "Pythonidae",
+        "aliases": [
+          "kaa",
+          "rock python"
+        ]
+      },
+      {
+        "id": "animal:Q948098",
+        "label": "Filefish",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q59577",
+        "label": "Flatfish",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q540454",
+        "label": "Frogfish",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q675781",
+        "label": "Pipefish",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q217329",
+        "label": "Turbot",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q1907084",
+        "label": "Rock goby",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q2513729",
+        "label": "Trumpetfish",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q2536162",
+        "label": "Summer flounder",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q2430716",
+        "label": "Peacock flounder",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q4857439",
+        "label": "Abalone",
+        "aliases": []
+      },
+      {
+        "id": "animal:Q751784",
+        "label": "Giant clam",
+        "aliases": []
+      },
+      {
+        "id": "animal:xu-tardigrade",
+        "label": "Tardigrade",
+        "aliases": [
+          "Water bear"
+        ]
+      },
+      {
+        "id": "animal:Q7197420",
+        "label": "Piping shrike",
+        "aliases": [
+          "white-backed australian magpie",
+          "piping shrikes"
+        ]
+      },
+      {
+        "id": "animal:xa-coral",
+        "label": "Coral",
+        "aliases": []
+      },
+      {
+        "id": "animal:xa-sea-urchin",
+        "label": "Sea urchin",
+        "aliases": [
+          "urchin",
+          "Sea urchins",
+          "urchins"
+        ]
+      },
+      {
+        "id": "animal:xa-sea-cucumber",
+        "label": "Sea cucumber",
+        "aliases": [
+          "Sea cucumbers"
+        ]
+      },
+      {
+        "id": "animal:xa12-sand-dollar",
+        "label": "Sand dollar",
+        "aliases": [
+          "sand dollars"
+        ]
+      },
+      {
+        "id": "new:grass-snake",
+        "label": "Grass snake",
+        "aliases": []
+      },
+      {
+        "id": "new:gunnison-sage-grouse",
+        "label": "Gunnison sage grouse",
+        "aliases": []
+      },
+      {
+        "id": "new:kori-bustard",
+        "label": "Kori bustard",
+        "aliases": []
+      },
+      {
+        "id": "new:mandarin-duck",
+        "label": "Mandarin duck",
+        "aliases": []
+      },
+      {
+        "id": "new:pink-footed-goose",
+        "label": "Pink-footed goose",
+        "aliases": []
+      },
+      {
+        "id": "new:uranus",
+        "label": "Uranus",
+        "aliases": []
+      },
+      {
+        "id": "country:CHN",
+        "label": "China",
+        "aliases": [
+          "china",
+          "people s republic of china",
+          "zhongguo",
+          "zhonghua",
+          "zhonghua renmin gongheguo",
+          "chine",
+          "China PR",
+          "PRC",
+          "Chine populaire",
+          "Red China",
+          "republica popular china",
+          "republique populaire de chine",
+          "cina",
+          "volksrepublik china",
+          "chna"
+        ]
+      },
+      {
+        "id": "country:CHL",
+        "label": "Chile",
+        "aliases": [
+          "chile",
+          "republic of chile",
+          "republica de chile",
+          "chili",
+          "chille",
+          "chile sudamérica",
+          "cile",
+          "chilli"
+        ]
+      },
+      {
+        "id": "country:CAN",
+        "label": "Canada",
+        "aliases": [
+          "canada",
+          "kanada",
+          "le canada",
+          "canda"
+        ]
+      },
+      {
+        "id": "country:GAB",
+        "label": "Gabon",
+        "aliases": [
+          "gabon",
+          "gabonese republic",
+          "republique gabonaise",
+          "gabão"
+        ]
+      },
+      {
+        "id": "new:u-s",
+        "label": "U S",
+        "aliases": []
+      }
+    ],
+    "publisherDay": {
+      "n": 48,
+      "v": 2,
+      "start": "anything",
+      "questions": [
+        {
+          "text": "Name a planet. Any planet. I'm busy erupting.",
+          "short": "A planet",
+          "seconds": 25,
+          "accept": [
+            "nature:xk13-mars-planet",
+            "nature:xk13-earth-planet",
+            "nature:xk13-jupiter-planet",
+            "nature:xk13-saturn-planet",
+            "nature:xk13-venus-planet",
+            "nature:xk13-mercury-planet",
+            "nature:xk13-neptune-planet",
+            "nature:xk13-uranus-planet",
+            "nature:xk13-pluto-planet"
+          ],
+          "obvious": [
+            "nature:xk13-mars-planet"
+          ],
+          "top": [
+            "Mars",
+            "Earth",
+            "Jupiter",
+            "Saturn",
+            "Venus",
+            "Mercury",
+            "Neptune",
+            "Uranus"
+          ],
+          "obviousName": "Mars",
+          "says": {
+            "film:Q26751": "That's a moon, not a planet."
+          }
+        },
+        {
+          "text": "Think of a candy named after space stuff. Houston, I'm hungry.",
+          "short": "Candy from space",
+          "seconds": 25,
+          "accept": [
+            "product:Q31305",
+            "product:xk13-milky-way-bar",
+            "product:xk13-galaxy-chocolate",
+            "product:xk13-starburst",
+            "product:xk13-moon-pie",
+            "product:xk13-orbit-gum",
+            "product:xk13-eclipse-gum",
+            "product:xk13-astro-pop",
+            "product:xk13-sky-bar",
+            "product:xk13-star-crunch",
+            "product:xk13-cosmic-brownies",
+            "product:xk13-starmix",
+            "product:xk13-starbar",
+            "product:xk13-starlight-mints",
+            "product:xk13-space-dust",
+            "product:xk17-flying-saucers",
+            "product:xk17-rockets-candy",
+            "product:xk17-5-star",
+            "product:xk17-magic-stars",
+            "product:xk17-mars-planets",
+            "product:xk17-astros",
+            "product:xk17-apollo-chocolate",
+            "product:xk17-halley",
+            "product:xk17-astronaut-ice-cream",
+            "product:Q197969"
+          ],
+          "obvious": [
+            "product:Q31305"
+          ],
+          "top": [
+            "Mars bar",
+            "Milky Way",
+            "Galaxy",
+            "Starburst",
+            "MoonPie",
+            "Orbit",
+            "Eclipse",
+            "Astro Pop"
+          ],
+          "obviousName": "Mars bar",
+          "says": {
+            "product:xk13-milkybar": "Milky, but not from space.",
+            "product:Q9929": "A drink and fruit brand, not a candy.",
+            "company:Q714179": "Its name isn't from space.",
+            "product:Q739550": "Its name isn't from space.",
+            "company:Q37158": "Coffee, not candy."
+          },
+          "face": "smirk"
+        },
+        {
+          "text": "Pick a royal title from a Disney movie's name, like \"King\". Hakuna whatever.",
+          "short": "Royal title in a Disney movie",
+          "seconds": 25,
+          "accept": [
+            "product:xk13-king-title",
+            "product:xk13-princess-title",
+            "product:xk13-prince-title",
+            "product:xk13-emperor-title",
+            "product:xk13-queen-title"
+          ],
+          "obvious": [
+            "product:xk13-king-title"
+          ],
+          "top": [
+            "King",
+            "Princess",
+            "Prince",
+            "Emperor",
+            "Queen"
+          ],
+          "obviousName": "King",
+          "says": {
+            "film:lion-king": "Type the royal title in its name.",
+            "film:princess-and-the-frog": "Type the royal title in its name.",
+            "film:Q1046295": "Type the royal title in its name.",
+            "film:emperors-new-groove": "Type the royal title in its name.",
+            "film:Q245172": "Type the royal title in its name.",
+            "film:Q114242678": "Type the royal title in its name.",
+            "film:Q191803": "Type the royal title in its name.",
+            "film:Q222023": "Type the royal title in its name.",
+            "film:Q245227": "That's DreamWorks, not Disney.",
+            "film:frozen": "No royal title in that name.",
+            "film:moana": "No royal title in that name.",
+            "film:little-mermaid": "No royal title in that name.",
+            "film:snow-white": "No royal title in that name."
+          },
+          "face": "smirk"
+        },
+        {
+          "text": "What bird do people roast whole? I'd use lava.",
+          "short": "A bird roasted whole",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-chicken",
+            "animal:xa-turkey",
+            "animal:xa-duck",
+            "animal:xa-goose",
+            "animal:xa-quail",
+            "animal:xa-pheasant",
+            "animal:xa-pigeon",
+            "animal:xa-partridge",
+            "animal:xa-guinea-fowl",
+            "animal:xa-ostrich",
+            "animal:xa-emu",
+            "animal:xa-dove",
+            "animal:xa-swan",
+            "animal:xa-peacock",
+            "animal:Q19171",
+            "animal:xa-rooster",
+            "animal:xk13-grouse",
+            "animal:xk13-woodcock",
+            "animal:xk13-ortolan",
+            "animal:xk13-snipe",
+            "animal:xu-thrush",
+            "animal:xa-starling",
+            "animal:xa-sparrow"
+          ],
+          "obvious": [
+            "animal:xa-chicken"
+          ],
+          "top": [
+            "Chicken",
+            "Turkey",
+            "Duck",
+            "Goose",
+            "Quail",
+            "Pheasant",
+            "Pigeon",
+            "Partridge"
+          ],
+          "obviousName": "Chicken",
+          "says": {
+            "company:Q524757": "Name the bird.",
+            "product:Q404973": "That's the dish. Name the bird.",
+            "product:Q1072203": "Name the bird."
+          },
+          "face": "smirk"
+        },
+        {
+          "text": "Choose an animal that lays eggs. Which came first? Don't care.",
+          "short": "Lays eggs",
+          "seconds": 25,
+          "accept": [
+            "animal:xa-eagle",
+            "animal:xa-bald-eagle",
+            "animal:xa-golden-eagle",
+            "animal:xa-owl",
+            "animal:xa-parrot",
+            "animal:xa-penguin",
+            "animal:xa-emperor-penguin",
+            "animal:xa-flamingo",
+            "animal:xa-ostrich",
+            "animal:xa-emu",
+            "animal:xa-kiwi",
+            "animal:xa-peacock",
+            "animal:xa-toucan",
+            "animal:xa-hummingbird",
+            "animal:xa-albatross",
+            "animal:xa-swan",
+            "animal:xa-pelican",
+            "animal:xa-kookaburra",
+            "animal:xa-falcon",
+            "animal:xa-vulture",
+            "animal:xa-crow",
+            "animal:xa-pigeon",
+            "animal:xa-chicken",
+            "animal:xa-duck",
+            "animal:xa-goose",
+            "animal:xa-turkey",
+            "animal:xa-dodo",
+            "animal:xa-crocodile",
+            "animal:xa-alligator",
+            "animal:xa-komodo-dragon",
+            "animal:xa-chameleon",
+            "animal:xa-iguana",
+            "animal:xa-gecko",
+            "animal:xa-turtle",
+            "animal:xa-tortoise",
+            "animal:xa-snake",
+            "animal:xa-king-cobra",
+            "animal:xa-python",
+            "animal:xa-black-mamba",
+            "animal:xa-frog",
+            "animal:xa-poison-dart-frog",
+            "animal:xa-axolotl",
+            "animal:xa-salamander",
+            "animal:xa-shark",
+            "animal:xa-megalodon",
+            "animal:xa-clownfish",
+            "animal:xa-seahorse",
+            "animal:xa-salmon",
+            "animal:xa-piranha",
+            "animal:xa-pufferfish",
+            "animal:xa-octopus",
+            "animal:xa-squid",
+            "animal:xa-snail",
+            "animal:xa-jellyfish",
+            "animal:xa-crab",
+            "animal:xa-lobster",
+            "animal:xa-starfish",
+            "animal:xa-bee",
+            "animal:xa-ant",
+            "animal:xa-butterfly",
+            "animal:xa-mosquito",
+            "animal:xa-ladybird",
+            "animal:xa-dragonfly",
+            "animal:xa-grasshopper",
+            "animal:xa-spider",
+            "animal:xa-tarantula",
+            "animal:xa-black-widow",
+            "animal:xa-tyrannosaurus-rex",
+            "animal:xa-triceratops",
+            "animal:xa-velociraptor",
+            "animal:xa-stegosaurus",
+            "animal:xa-brachiosaurus",
+            "animal:xa-diplodocus",
+            "animal:xa-pterodactyl",
+            "animal:xa-plaice",
+            "animal:xa-sole",
+            "animal:xa-grouper",
+            "animal:xa-hogfish",
+            "animal:xa-wrasse",
+            "animal:xa-parrotfish",
+            "animal:xa-mimic-octopus",
+            "animal:xa-sea-snail",
+            "animal:xa-whelk",
+            "animal:xa-limpet",
+            "animal:xa-sea-slug",
+            "animal:xa-tarantula-hawk",
+            "animal:xa-asian-giant-hornet",
+            "animal:xa-paper-wasp",
+            "animal:xa-mud-dauber",
+            "animal:xa-blue-tang",
+            "animal:xa-yellow-tang",
+            "animal:xa-moorish-idol",
+            "animal:xa-butterflyfish",
+            "animal:xa-royal-gramma",
+            "animal:xa-damselfish",
+            "animal:xa-moonfish",
+            "animal:xa-barramundi",
+            "animal:xa-snook",
+            "animal:xa-gilthead-seabream",
+            "animal:xa-black-porgy",
+            "animal:xa-flathead",
+            "animal:xa-goby",
+            "animal:xa-ribbon-eel",
+            "animal:xa-common-poorwill",
+            "animal:xa-bird",
+            "animal:xa-hawk",
+            "animal:xa-osprey",
+            "animal:xa-cardinal",
+            "animal:xa-oriole",
+            "animal:xa-blue-jay",
+            "animal:xa-robin",
+            "animal:xa-sparrow",
+            "animal:xa-woodpecker",
+            "animal:xa-seagull",
+            "animal:xa-raven",
+            "animal:xa-dove",
+            "animal:xa-rooster",
+            "animal:xa-stork",
+            "animal:xa-heron",
+            "animal:xa-crane",
+            "animal:xa-puffin",
+            "animal:xa-cuckoo",
+            "animal:xa-canary",
+            "animal:xa-finch",
+            "animal:xa-magpie",
+            "animal:xa-condor",
+            "animal:xa-roadrunner",
+            "animal:xa-quail",
+            "animal:xa-pheasant",
+            "animal:xa-partridge",
+            "animal:xa-kingfisher",
+            "animal:xa-mockingbird",
+            "animal:xa-swallow",
+            "animal:xa-nightingale",
+            "animal:xa-lark",
+            "animal:xa-wren",
+            "animal:xa-starling",
+            "animal:xa-blackbird",
+            "animal:xa-bluebird",
+            "animal:xa-parakeet",
+            "animal:xa-cockatiel",
+            "animal:xa-buzzard",
+            "animal:xa-kestrel",
+            "animal:xa-loon",
+            "animal:xa-cormorant",
+            "animal:xa-ibis",
+            "animal:xa-egret",
+            "animal:xa-mallard",
+            "animal:xa-cassowary",
+            "animal:xa-tern",
+            "animal:xa-ptarmigan",
+            "animal:xa-secretary-bird",
+            "animal:xa-oilbird",
+            "animal:xa-swiftlet",
+            "animal:xa-lizard",
+            "animal:xa-gila-monster",
+            "animal:xa-monitor-lizard",
+            "animal:xa-bearded-dragon",
+            "animal:xa-caiman",
+            "animal:xa-terrapin",
+            "animal:xa-snapping-turtle",
+            "animal:xa-horned-lizard",
+            "animal:xa-cobra",
+            "animal:xa-toad",
+            "animal:xa-bullfrog",
+            "animal:xa-tree-frog",
+            "animal:xa-dinosaur",
+            "animal:xa-brontosaurus",
+            "animal:xa-spinosaurus",
+            "animal:xa-ankylosaurus",
+            "animal:xa-mosasaurus",
+            "animal:xa-fish",
+            "animal:xa-goldfish",
+            "animal:xa-tuna",
+            "animal:xa-swordfish",
+            "animal:xa-marlin",
+            "animal:xa-barracuda",
+            "animal:xa-eel",
+            "animal:xa-electric-eel",
+            "animal:xa-moray-eel",
+            "animal:xa-catfish",
+            "animal:xa-trout",
+            "animal:xa-bass",
+            "animal:xa-cod",
+            "animal:xa-carp",
+            "animal:xa-koi",
+            "animal:xa-angelfish",
+            "animal:xa-anglerfish",
+            "animal:xa-sardine",
+            "animal:xa-herring",
+            "animal:xa-mackerel",
+            "animal:xa-pike",
+            "animal:xa-sturgeon",
+            "animal:xa-flounder",
+            "animal:xa-betta",
+            "animal:xa-minnow",
+            "animal:xa-halibut",
+            "animal:xa-anchovy",
+            "animal:xa-sailfish",
+            "animal:xa-mako",
+            "animal:xa-lionfish",
+            "animal:xa-sunfish",
+            "animal:xa-flying-fish",
+            "animal:xa-oyster",
+            "animal:xa-clam",
+            "animal:xa-mussel",
+            "animal:xa-scallop",
+            "animal:xa-nautilus",
+            "animal:xa-cuttlefish",
+            "animal:xa-conch",
+            "animal:xa-slug",
+            "animal:xa-shrimp",
+            "animal:xa-krill",
+            "animal:xa-crayfish",
+            "animal:xa-hermit-crab",
+            "animal:xa-horseshoe-crab",
+            "animal:xa-barnacle",
+            "animal:xa-worm",
+            "animal:xa-leech",
+            "animal:xa-insect",
+            "animal:xa-fly",
+            "animal:xa-yellowjacket",
+            "animal:xa-beetle",
+            "animal:xa-moth",
+            "animal:xa-cricket",
+            "animal:xa-cockroach",
+            "animal:xa-flea",
+            "animal:xa-tick",
+            "animal:xa-termite",
+            "animal:xa-caterpillar",
+            "animal:xa-firefly",
+            "animal:xa-praying-mantis",
+            "animal:xa-centipede",
+            "animal:xa-millipede",
+            "animal:xa-stick-insect",
+            "animal:xa-cicada",
+            "animal:xa-gnat",
+            "animal:xa-louse",
+            "animal:xa-bedbug",
+            "animal:xa-stink-bug",
+            "animal:xa-dung-beetle",
+            "animal:xa-scarab",
+            "animal:xa-silkworm",
+            "animal:xu-nightjar",
+            "animal:xu-gannet",
+            "animal:xu-moorhen",
+            "animal:xu-lamprey",
+            "animal:xu-skua",
+            "animal:xu-petrel",
+            "animal:xu-snow-petrel",
+            "animal:xu-kakapo",
+            "animal:xu-takah",
+            "animal:xu-black-marlin",
+            "animal:xu-frogmouth",
+            "animal:xu-night-heron",
+            "animal:xu-frill-necked-lizard",
+            "animal:xu-galah",
+            "animal:xu-lyrebird",
+            "animal:xu-redback-spider",
+            "animal:xu-funnel-web-spider",
+            "animal:xu-eastern-brown-snake",
+            "animal:xu-cane-toad",
+            "animal:xu-sea-krait",
+            "animal:xu-zebra-finch",
+            "animal:xu-grebe",
+            "animal:xu-coot",
+            "animal:xu-dipper",
+            "animal:xu-shearwater",
+            "animal:xu-auk",
+            "animal:xu-murre",
+            "animal:xu-anhinga",
+            "animal:xu-merganser",
+            "animal:xu-chimaera-fish",
+            "animal:xu-hagfish",
+            "animal:xu-skate-fish",
+            "animal:xu-antarctic-tern",
+            "animal:xu-sheathbill",
+            "animal:xu-potoo",
+            "animal:xu-kite-bird",
+            "animal:xu-harrier-bird",
+            "animal:xu-harpy-eagle",
+            "animal:xu-chinese-alligator",
+            "animal:xu-crested-ibis",
+            "animal:xu-chinese-giant-salamander",
+            "animal:xu-sea-bass",
+            "animal:xu-pollock-fish",
+            "animal:xu-shad",
+            "animal:xu-striped-bass",
+            "animal:xu-bird-of-paradise-bird",
+            "animal:xu-lorikeet",
+            "animal:xu-scarlet-macaw",
+            "animal:xu-african-grey-parrot",
+            "animal:xu-myna",
+            "animal:xu-crab-spider",
+            "animal:xu-caecilian-amphibian",
+            "animal:xu-fire-salamander",
+            "animal:xu-glass-frog",
+            "animal:xu-hellbender",
+            "animal:xu-mudpuppy",
+            "animal:xu-olm",
+            "animal:xu-katydid",
+            "animal:xu-leafhopper",
+            "animal:xu-orchid-mantis",
+            "animal:xu-morpho-butterfly",
+            "animal:xu-camel-spider",
+            "animal:xu-plesiosaur",
+            "animal:xu-snake-necked-turtle",
+            "animal:xu-grackle",
+            "animal:xu-jackdaw",
+            "animal:xu-nuthatch",
+            "animal:xu-rook-bird",
+            "animal:xu-thrush",
+            "animal:xu-warbler",
+            "animal:xu-roseate-spoonbill",
+            "animal:xu-scarlet-ibis",
+            "animal:xu-hoatzin",
+            "animal:xu-frigatebird",
+            "animal:xu-arowana",
+            "animal:xu-barb-fish",
+            "animal:xu-cichlid",
+            "animal:xu-danio",
+            "animal:xu-discus-fish",
+            "animal:xu-gourami",
+            "animal:xu-loach",
+            "animal:xu-neon-tetra",
+            "animal:xu-pleco",
+            "animal:xu-zebrafish",
+            "animal:xu-archerfish",
+            "animal:xu-cockle",
+            "animal:xa-stonefish",
+            "animal:xa-leopard-gecko",
+            "animal:xa4-botfly",
+            "animal:xa6-tit",
+            "animal:xa6-blue-footed-booby",
+            "animal:xa-allosaurus",
+            "animal:xa-iguanodon",
+            "animal:xa-parasaurolophus",
+            "animal:xa-pachycephalosaurus",
+            "animal:xa-giganotosaurus",
+            "animal:xa-carnotaurus",
+            "animal:xa-archaeopteryx",
+            "animal:xa-dilophosaurus",
+            "animal:xa-compsognathus",
+            "animal:xa-argentinosaurus",
+            "animal:xa-apatosaurus",
+            "animal:xa-therizinosaurus",
+            "animal:xa-baryonyx",
+            "animal:xa-gallimimus",
+            "animal:xa-oviraptor",
+            "animal:xa-deinonychus",
+            "animal:xa-maiasaura",
+            "animal:xa-utahraptor",
+            "animal:xa-microraptor",
+            "animal:xa-edmontosaurus",
+            "animal:xa-protoceratops",
+            "animal:xa-hornbill",
+            "animal:xa-african-penguin",
+            "animal:xa-guinea-fowl",
+            "animal:xa8-leafcutter-bee",
+            "animal:xa8-antlion",
+            "animal:xa8-june-bug",
+            "animal:xa8-snapper",
+            "animal:xa-crane-fly",
+            "animal:xa-nigersaurus",
+            "animal:xa12-albacore",
+            "animal:xa12-triggerfish",
+            "animal:xa12-whitefish",
+            "animal:xa12-goliath-grouper",
+            "animal:xa12-mullet",
+            "animal:xa12-ball-python",
+            "animal:xa12-green-mamba",
+            "animal:xa12-seadragon",
+            "animal:xa12-wood-duck",
+            "animal:Q19171",
+            "animal:Q5885047",
+            "animal:Q20977",
+            "animal:Q202406",
+            "animal:Q47793",
+            "animal:Q600262",
+            "animal:Q1462862",
+            "animal:Q1148148",
+            "animal:Q755105",
+            "animal:Q9948893",
+            "animal:Q59166",
+            "animal:Q465261",
+            "animal:Q14443",
+            "animal:Q751386",
+            "animal:Q230502",
+            "animal:Q183350",
+            "animal:Q383963",
+            "animal:Q208786",
+            "animal:Q282198",
+            "animal:Q13676",
+            "animal:Q26842",
+            "animal:Q174273",
+            "animal:Q203547",
+            "animal:Q184616",
+            "animal:Q156438",
+            "animal:Q130888",
+            "animal:Q205256",
+            "animal:Q270322",
+            "animal:Q17134",
+            "animal:Q163283",
+            "animal:Q272206",
+            "animal:Q501566",
+            "animal:Q311348",
+            "animal:Q754747",
+            "animal:Q651244",
+            "animal:Q893048",
+            "animal:Q852348",
+            "animal:Q752389",
+            "animal:Q120043",
+            "animal:Q199458",
+            "animal:Q320665",
+            "animal:Q256400",
+            "animal:Q187986",
+            "animal:Q917705",
+            "animal:Q536224",
+            "animal:Q15221944",
+            "animal:Q199372",
+            "animal:Q506144",
+            "animal:xa-platypus",
+            "animal:Q193182",
+            "animal:Q651361",
+            "animal:Q912404",
+            "animal:Q1417783",
+            "animal:Q2509902",
+            "animal:Q925444",
+            "animal:Q756724",
+            "animal:Q1632342",
+            "animal:Q3199464",
+            "animal:Q872853",
+            "animal:Q1936093",
+            "animal:Q844839",
+            "animal:Q916760",
+            "animal:Q37668",
+            "animal:Q27690",
+            "animal:Q1133152",
+            "animal:Q245183",
+            "animal:Q184018",
+            "animal:Q948098",
+            "animal:Q59577",
+            "animal:Q540454",
+            "animal:Q675781",
+            "animal:Q217329",
+            "animal:Q1907084",
+            "animal:Q2513729",
+            "animal:Q2536162",
+            "animal:Q2430716",
+            "animal:Q4857439",
+            "animal:Q751784",
+            "animal:xu-tardigrade",
+            "animal:Q7197420",
+            "animal:xa-coral",
+            "animal:xa-sea-urchin",
+            "animal:xa-sea-cucumber",
+            "animal:xa12-sand-dollar"
+          ],
+          "obvious": [
+            "animal:xa-chicken"
+          ],
+          "top": [
+            "Eagle",
+            "Bald eagle",
+            "Golden eagle",
+            "Owl",
+            "Parrot",
+            "Penguin",
+            "Emperor penguin",
+            "Flamingo"
+          ],
+          "obviousName": "Chicken",
+          "says": {
+            "animal:xa-great-white-shark": "It gives birth to live young.",
+            "animal:xa-hammerhead-shark": "It gives birth to live young.",
+            "animal:xa-whale-shark": "Its eggs hatch inside it: live young.",
+            "animal:xa-guppy": "It gives birth to live young.",
+            "animal:xa-rattlesnake": "It gives birth to live young.",
+            "animal:xa-boa": "It gives birth to live young.",
+            "animal:xa-anaconda": "It gives birth to live young.",
+            "animal:xa-scorpion": "It gives birth to live young.",
+            "animal:xa-stingray": "It gives birth to live young.",
+            "animal:xa-cow": "It gives birth to live young.",
+            "animal:xa-dog": "It gives birth to live young.",
+            "animal:xa-bat": "It gives birth to live young.",
+            "animal:xa-dolphin": "It gives birth to live young.",
+            "game:Q2617620": "It gives birth to live young.",
+            "animal:xa-rabbit": "It gives birth to live young.",
+            "animal:xa-cat": "It gives birth to live young.",
+            "nature:xk-human": "It gives birth to live young.",
+            "animal:xa-garter-snake": "It gives birth to live young.",
+            "character:Q108636": "It only hides them.",
+            "product:Q93189": "That's the egg. Name the animal."
+          }
+        },
+        {
+          "text": "Which planet shares its name with a singer or band? Rock on.",
+          "short": "Planet and singer",
+          "seconds": 25,
+          "accept": [
+            "nature:xk13-mars-planet",
+            "nature:xk13-mercury-planet",
+            "nature:xk13-earth-planet",
+            "nature:xk13-neptune-planet"
+          ],
+          "obvious": [
+            "nature:xk13-mars-planet"
+          ],
+          "top": [
+            "Mars",
+            "Mercury",
+            "Earth",
+            "Neptune"
+          ],
+          "obviousName": "Mars",
+          "says": {
+            "nature:xk13-saturn-planet": "SZA has a song called Saturn, but no singer is named it.",
+            "nature:xk13-venus-planet": "No famous singer or band is called that.",
+            "nature:xk13-jupiter-planet": "No famous singer or band is called that.",
+            "nature:xk13-uranus-planet": "No famous singer or band is called that.",
+            "nature:xk13-pluto-planet": "A dwarf planet since 2006."
+          },
+          "face": "smirk"
+        },
+        {
+          "text": "Give me a country that's also an everyday English word. Words. Great.",
+          "short": "Country and word",
+          "seconds": 25,
+          "accept": [
+            "country:TUR",
+            "country:CHN",
+            "country:CHL"
+          ],
+          "obvious": [
+            "country:TUR"
+          ],
+          "top": [
+            "Turkey",
+            "China",
+            "Chile"
+          ],
+          "obviousName": "Turkey",
+          "says": {
+            "country:JOR": "That's a name, not an everyday word.",
+            "country:TCD": "That's a name, not an everyday word.",
+            "country:JPN": "Not an everyday word.",
+            "country:GIN": "Not an everyday word.",
+            "country:PAN": "Not an everyday word.",
+            "country:GEO": "That's a name, not an everyday word.",
+            "country:IND": "That's a name, not an everyday word.",
+            "country:ISR": "That's a name, not an everyday word.",
+            "country:BRA": "Only in \"Brazil nut\".",
+            "country:HUN": "Close, but hungry is spelled differently.",
+            "country:ISL": "Ice and land, but not one word.",
+            "country:CUB": "Not an English word.",
+            "country:GRC": "Close, but grease is spelled differently.",
+            "country:CIV": "Two words, not one.",
+            "country:TGO": "\"To go\" is two words.",
+            "country:IRN": "\"I ran\" is two words."
+          }
+        },
+        {
+          "text": "Tell me a planet that's also a brand name. Out of this world. Ugh.",
+          "short": "Planet and brand",
+          "seconds": 25,
+          "accept": [
+            "nature:xk13-mars-planet",
+            "nature:xk13-mercury-planet",
+            "nature:xk13-venus-planet",
+            "nature:xk13-saturn-planet"
+          ],
+          "obvious": [
+            "nature:xk13-mars-planet",
+            "nature:xk13-mercury-planet"
+          ],
+          "top": [
+            "Mars",
+            "Mercury",
+            "Venus",
+            "Saturn"
+          ],
+          "obviousName": "Mars",
+          "says": {
+            "nature:xk13-pluto-planet": "A dwarf planet since 2006.",
+            "web:xw-pluto-tv": "A dwarf planet since 2006.",
+            "product:Q493064": "A galaxy isn't a planet.",
+            "company:Q172741": "That's a star cluster, not a planet.",
+            "nature:xk13-earth-planet": "No big brand is called just that.",
+            "nature:xk13-jupiter-planet": "No big brand is called just that.",
+            "nature:xk13-neptune-planet": "No big brand is called just that.",
+            "nature:xk13-uranus-planet": "No big brand is called just that."
+          },
+          "face": "smirk"
+        }
+      ],
+      "route": [
+        "nature:xk13-earth-planet",
+        "product:xk13-milky-way-bar",
+        "product:xk13-princess-title",
+        "animal:xa-duck",
+        "animal:xa-snake",
+        "nature:xk13-mercury-planet",
+        "country:CHN",
+        "nature:xk13-mars-planet"
+      ],
+      "routeNames": [
+        "Earth",
+        "Milky Way",
+        "Princess",
+        "Duck",
+        "Snake",
+        "Mercury",
+        "China",
+        "Mars"
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 139,
+  "sourceDate": "2026-12-12",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q738",
+        "prompt": "In December 2026, Javokhir Sindarov beat Gukesh over 13 games to become world chess champion. How many moves were played across the whole match?",
+        "unit": "moves",
+        "answer": 567,
+        "source": "FIDE World Championship 2026 game scores",
+        "qualifier": "Counting each numbered move once, so a White move plus Black's reply is 1."
+      },
+      {
+        "id": "q742",
+        "prompt": "The world's tallest statue, India's Statue of Unity, depicts independence leader Sardar Patel. How many real Sardar Patels tall is it?",
+        "unit": "Sardar Patels",
+        "answer": 110,
+        "source": "Guinness World Records; Hindol Sengupta",
+        "qualifier": "Just the statue, not the base it stands on."
+      },
+      {
+        "id": "q737",
+        "prompt": "How much cheese does the average American eat in a year?",
+        "unit": "pounds",
+        "answer": 42.4,
+        "source": "USDA ERS dairy per capita data, 2025",
+        "qualifier": "Every kind counts, cottage cheese included."
+      }
+    ]
+  }
+}

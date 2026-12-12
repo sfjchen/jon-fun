@@ -1,0 +1,327 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-12",
+  "sourceDate": "2026-12-12",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-12.json",
+  "payload": {
+    "countryCode": "BB",
+    "landmarkData": {
+      "landmarkCode": 98,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "LC",
+        "VC",
+        "MQ",
+        "GD",
+        "DM"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 61,
+            "name": "Bridgetown",
+            "acceptedNames": [
+              "Bridgetown",
+              "ブリッジタウン"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-61"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Bridgetown",
+        "toCountryCode": "VC",
+        "toCountryName": "Saint Vincent and the Grenadines",
+        "toCapitalName": "Kingstown",
+        "targetBearingDeg": 272,
+        "targetDistanceKm": 175
+      },
+      "flag": {
+        "choices": [
+          "TT",
+          "GD",
+          "GP",
+          "VC",
+          "LC",
+          "MQ",
+          "BB",
+          "DM"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "noStandingArmy",
+            "mandatoryMilitary",
+            "eurovision",
+            "femaleLeader"
+          ],
+          "answer": "femaleLeader"
+        },
+        "general": {
+          "question": "Barbados’ famous Mount Gay brand is the world’s oldest commercial producer of _______.",
+          "choices": [
+            "Coffee",
+            "Rum",
+            "Chocolate",
+            "Sugar"
+          ],
+          "answer": "Rum"
+        },
+        "history": {
+          "question": "The major 1816 uprising of enslaved people against British plantation rule in Barbados is commonly known as _______ Rebellion.",
+          "choices": [
+            "Nat Turner’s",
+            "Morant Bay",
+            "Mau Mau",
+            "Bussa’s"
+          ],
+          "answer": "Bussa’s"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 98,
+        "imageCode": 1,
+        "name": "Animal Flower Cave",
+        "imageChoices": [
+          {
+            "landmarkCode": 187,
+            "imageCode": 2,
+            "countryCode": "CM",
+            "name": "Basilique Marie-Reine-des-Apôtres"
+          },
+          {
+            "landmarkCode": 9,
+            "imageCode": 2,
+            "countryCode": "AL",
+            "name": "The Blue Eye"
+          },
+          {
+            "landmarkCode": 98,
+            "imageCode": 1,
+            "countryCode": "BB",
+            "name": "Animal Flower Cave"
+          },
+          {
+            "landmarkCode": 883,
+            "imageCode": 1,
+            "countryCode": "KR",
+            "name": "Lotte World"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 93,
+            "imageCode": 1,
+            "countryCode": "BD",
+            "name": "Dhakeshwari Temple"
+          },
+          {
+            "landmarkCode": 9,
+            "imageCode": 2,
+            "countryCode": "AL",
+            "name": "The Blue Eye"
+          },
+          {
+            "landmarkCode": 638,
+            "imageCode": 1,
+            "countryCode": "MU",
+            "name": "Notre Dame Auxiliatrice"
+          },
+          {
+            "landmarkCode": 98,
+            "imageCode": 1,
+            "countryCode": "BB",
+            "name": "Animal Flower Cave"
+          },
+          {
+            "landmarkCode": 667,
+            "imageCode": 1,
+            "countryCode": "MN",
+            "name": "Equestrian statue of Genghis Khan"
+          },
+          {
+            "landmarkCode": 42,
+            "imageCode": 1,
+            "countryCode": "AQ",
+            "name": "Chapel of the Snows"
+          },
+          {
+            "landmarkCode": 943,
+            "imageCode": 1,
+            "countryCode": "TO",
+            "name": "Mapu'a Vaea Blowholes"
+          },
+          {
+            "landmarkCode": 670,
+            "imageCode": 1,
+            "countryCode": "ME",
+            "name": "St. Tryphon's Cathedral"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "TT",
+          "GM",
+          "BB",
+          "ID",
+          "AE",
+          "TG",
+          "PF",
+          "TH"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "bjs",
+            "name": "Bajan Creole",
+            "phrase": "My name is"
+          },
+          {
+            "code": "eng",
+            "name": "English",
+            "phrase": "My name is"
+          }
+        ],
+        "choices": [
+          {
+            "code": "abk",
+            "name": "Abkhaz"
+          },
+          {
+            "code": "nor",
+            "name": "Norwegian"
+          },
+          {
+            "code": "wls",
+            "name": "Wallisian"
+          },
+          {
+            "code": "eng",
+            "name": "English"
+          },
+          {
+            "code": "heb",
+            "name": "Hebrew"
+          },
+          {
+            "code": "mni",
+            "name": "Meitei"
+          },
+          {
+            "code": "cav",
+            "name": "Cavineña"
+          },
+          {
+            "code": "bjs",
+            "name": "Bajan Creole"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 21442,
+        "bracket": "$20K - $40K",
+        "comparisonCountries": [
+          {
+            "code": "DM",
+            "name": "Dominica",
+            "gdpPerCapita": 7860
+          },
+          {
+            "code": "VC",
+            "name": "Saint Vincent and the Grenadines",
+            "gdpPerCapita": 9360
+          },
+          {
+            "code": "GD",
+            "name": "Grenada",
+            "gdpPerCapita": 11437
+          },
+          {
+            "code": "BB",
+            "name": "Barbados",
+            "gdpPerCapita": 21442
+          }
+        ],
+        "highestCode": "BB"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 281998,
+          "bracket": "50 - 500 thousand",
+          "choices": [
+            "< 50 thousand",
+            "50 - 500 thousand",
+            "500k - 1 million",
+            "1+ million"
+          ]
+        },
+        "currency": {
+          "name": "Dollar",
+          "choices": [
+            "Peso",
+            "Dollar",
+            "Córdoba",
+            "Real"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 61,
+          "name": "Bridgetown",
+          "population": 110000
+        },
+        {
+          "index": 62,
+          "name": "Speightstown",
+          "population": 3634
+        },
+        {
+          "index": 63,
+          "name": "Oistins",
+          "population": 2285
+        },
+        {
+          "index": 64,
+          "name": "Holetown",
+          "population": 1595
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "AG",
+            "name": "Antigua and Barbuda",
+            "size": 442
+          },
+          {
+            "code": "BB",
+            "name": "Barbados",
+            "size": 430
+          }
+        ],
+        "largestCode": "AG"
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 904,
+  "sourceDate": "2026-12-12",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December12.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-12-firnas",
+        "title": "The Flying Poet",
+        "name": "Córdoba, Spain",
+        "orangeText": "Capital of al-Andalus, once one of Europe's largest cities.",
+        "showTriviaPicture": "./assets/December12/fly0.jpeg",
+        "credit": "Eulogia Merle / CC BY-SA 4.0",
+        "p2": "./assets/December12/fly0.jpeg",
+        "c2": "Eulogia Merle / CC BY-SA 4.0",
+        "p3": "./assets/December12/fly0.jpeg",
+        "c3": "Eulogia Merle / CC BY-SA 4.0",
+        "p4": "./assets/December12/fly0.jpeg",
+        "c4": "Eulogia Merle / CC BY-SA 4.0",
+        "p5": "./assets/December12/fly5.jpeg",
+        "c5": "Wikimedia Commons",
+        "lat": 37.8882,
+        "lng": -4.7794,
+        "labelLat": 35,
+        "labelLng": -80,
+        "trivia": "Abbas ibn Firnas, born ~810 CE in what is now Spain. At the time, this area was part of the Muslim world. Abbas became a scientist, inventor, poet, and musician in Córdoba, one of Europe's great centers of learning. He studied astronomy, built scientific instruments, and experimented with glassmaking. He created a mechanical model of the heavens, complete with clouds, thunder, and lightning.(p)Abbas's greatest fascination was with birds. How are they able to fly? He studied their wings and their motion, and eventually, he decided to try it himself. In ~875 CE. When he was ~65 years old. (p)He built a wooden frame, and covered it with fabric and feathers. Then, he strapped himself into it, and gathered a crowd to watch him fly.(p)The story has been passed down for more than a thousand years ... so, it's hard to know exactly how well this did (or didn't) go. Abbas launched himself into the air and, apparently, managed to glide for a short distance before crashing to the ground. He survived, but injured his back. Abbas thought he was close ... he realized he'd forgotten the tail. Birds use their tails to help control their flight and landing, and his flying contraption didn't have one.(p)Abbas died in 887, more than a thousand years before the Wright brothers made their first powered flight. In January 2011, Córdoba opened the Puente Abbas Ibn Firnás bridge that honored him and this moment.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Abbas_ibn_Firnas",
+          "https://muslimheritage.com/people/scholars/ibn-firnas-abbas/"
+        ]
+      },
+      {
+        "id": "2026-12-12-kahe",
+        "title": "No Canoe",
+        "name": "Whanganui, New Zealand",
+        "orangeText": "In 2017, NZ law declared this river a legal person.",
+        "showTriviaPicture": "./assets/December12/kahe1.jpeg",
+        "credit": "ELLK Photo / CC BY 2.0",
+        "p2": "./assets/December12/kahe1.jpeg",
+        "c2": "ELLK Photo / CC BY 2.0",
+        "p3": "./assets/December12/kahe1.jpeg",
+        "c3": "ELLK Photo / CC BY 2.0",
+        "p4": "./assets/December12/kahe2.jpeg",
+        "c4": "Archives New Zealand / CC BY 2.0",
+        "lat": -39.9301,
+        "lng": 175.0502,
+        "labelLat": 30,
+        "labelLng": 150,
+        "trivia": "Kahe Te Rauoterangi, born in the early 1800s, in New Zealand. She was part of the Indigenous people, the Māori. In 1821, she joined a great migration south, led by her chief, Te Rauparaha. They eventually settled on Kāpiti Island, off the western coast of New Zealand.(p)In the 1820s, a large enemy war party threatened the island. Kahe knew that her people on the mainland needed to be warned, but taking a canoe risked being spotted. If she wanted to get across the channel, she was going to have to swim. But she had her young daughter with her, and couldn't leave her behind.(p)Kahe strapped her child to her back, and plunged into the ocean. She swam across the channel, through choppy waters ... a total of ~7 miles (11 km). She reached the mainland, and raised the alarm. (p)Kahe went on to become a trader, sailing along the coast with her husband, a former whaler nicknamed \"Scotch Jock\". In 1834, the two went on a 13-month trading expedition along the Whanganui River.(p)In 1840, the Treaty of Waitangi was signed ... it was an agreement between Māori chiefs and the British Crown that became New Zealand's founding document. Of more than 500 Māori signatories, fewer than 20 were women. One of them was Kahe.(p)That stretch of ocean between Kāpiti Island and the mainland is named after her now ... it is known as Rauoterangi Channel.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Kahe_Te_Rau-o-te-rangi",
+          "https://teara.govt.nz/en/biographies/1t73/te-rau-o-te-rangi-kahe",
+          "https://nzhistory.govt.nz/politics/treaty/signatory/8-4"
+        ]
+      },
+      {
+        "id": "2026-12-12-asmau",
+        "title": "The School That Traveled",
+        "name": "Sokoto, Nigeria",
+        "orangeText": "Seat of the Sultan, spiritual leader of Nigeria's Muslims.",
+        "showTriviaPicture": "./assets/December12/asmau3.jpeg",
+        "credit": "Natasha Akpoti / CC BY-SA 4.0",
+        "p2": "./assets/December12/asmau3.jpeg",
+        "c2": "Natasha Akpoti / CC BY-SA 4.0",
+        "p3": "./assets/December12/asmau2.jpeg",
+        "c3": "Dprsdthrpist / CC BY-SA 4.0",
+        "p4": "./assets/December12/asmau1.jpeg",
+        "c4": "Nana Asma'u / Special Collections, SOAS Library",
+        "p5": "./assets/December12/asmau3.jpeg",
+        "c5": "Natasha Akpoti / CC BY-SA 4.0",
+        "lat": 13.0622,
+        "lng": 5.2339,
+        "labelLat": 25,
+        "labelLng": -20,
+        "trivia": "Nana Asma'u, born sometime in 1793, in Degel, in what is now northern Nigeria. Her father was an Islamic scholar who led a rebellion and founded the Sokoto Caliphate, one of the largest states in West Africa. Nana grew up surrounded by scholars, studying religion, history, and literature. She learned Arabic, Hausa, and Fulfulde, and she became a scholar and a poet. (p)Most women did not receive an education. They lived secluded in their homes, and traveling anywhere to get an education was basically impossible for them.(p)Nana decided that, if women couldn't come to school, then the school should come to them. She organized women into study groups called the 'Yan Taru (\"the Associates\"). She trained women known as jajis to lead them. The jajis traveled from village to village, gathering women in homes and teaching them. (p)She wrote lessons as poems, using rhythm and rhyme to make them easy to memorize. Women learned the poems by listening, then passed them along to others. Repeat the poem, and you're repeating the lesson. (p)Her lessons covered Islamic teachings, moral responsibilities, and everyday life. Her teachers became respected figures in their communities. Nana wrote dozens of works ... more than 60 of these survive to today. She kept teaching until her death ~1864 or 1865.(n)(n)Her network didn't die with her. Her younger sister, Maryam, took over its leadership. Nearly 200 years later, the 'Yan Taru movement continues to educate women in Nigeria.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Nana_Asmau",
+          "https://chnm.gmu.edu/wwh/p/214.html",
+          "https://ascleiden.nl/content/library-weekly/nana-asmau"
+        ]
+      },
+      {
+        "id": "2026-12-12-huang",
+        "title": "Three Threads at Once",
+        "name": "Sanya, Hainan, China",
+        "orangeText": "On Hainan's southern tip, well inside the tropics.",
+        "showTriviaPicture": "./assets/December12/huang1.jpeg",
+        "credit": "Michele / CC BY-SA 3.0",
+        "p2": "./assets/December12/huang2.jpeg",
+        "c2": "Zhou Guanhuai / CC BY-SA 4.0",
+        "p3": "./assets/December12/huang4.jpeg",
+        "c3": "TONY LU / CC BY-SA 4.0",
+        "p4": "./assets/December12/huang4.jpeg",
+        "c4": "TONY LU / CC BY-SA 4.0",
+        "p5": "./assets/December12/huang3.jpeg",
+        "c5": "Fayhoo / CC BY-SA 3.0",
+        "lat": 18.2533,
+        "lng": 109.5036,
+        "labelLat": 30,
+        "labelLng": 80,
+        "trivia": "Huang Daopo, born ~1245 CE, probably near present-day Shanghai, China. Her family was poor, and she was sold into marriage as a child. Her husband's family were abusive, so she ran away, boarded a ship, and eventually reached Hainan, a tropical island off China's southern coast.(p)She lived among the indigenous Li people. Over centuries, their culture had developed extraordinary skill at growing cotton and weaving intricate fabrics. Huang learned everything she could from them ... how to clean cotton, spin it into thread, dye it, and weave beautiful patterns. She stayed for decades.(p)Sometime ~1295, when she was ~50 years old, Huang returned home. Local women were still processing cotton by hand. She began teaching them what she had learned and improving the equipment. She developed a spinning wheel with 3 spindles, operated by foot pedals ... one woman could now spin 3 threads at once. She also improved machines for removing cotton seeds and preparing the fibers for spinning.(p)Huang shared her knowledge freely. Cotton production spread, families earned more money, and the Shanghai region became one of China's great textile centers. Within a few years, more than a thousand families in her village were making their living from cotton cloth.(p)She died ~1330. Within a few years, the villagers built a shrine in her honor. Today, 700 years later, a memorial hall to her stands in Shanghai, beside what we believe is her tomb.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Huang_Daopo",
+          "https://zh.wikipedia.org/wiki/黄道婆"
+        ]
+      },
+      {
+        "id": "2026-12-12-uyaquq",
+        "title": "Writing From Scratch",
+        "name": "Bethel, Alaska, USA",
+        "orangeText": "No road connects it to the rest of Alaska.",
+        "showTriviaPicture": "./assets/December12/uyaquq1.jpeg",
+        "credit": "Hartmann and Weinland / Alaska State Library",
+        "p2": "./assets/December12/uyaquq2.jpeg",
+        "c2": "Unknown / Alaska State Library",
+        "p3": "./assets/December12/uyaquq3.jpeg",
+        "c3": "Unknown / Wikimedia Commons",
+        "p4": "./assets/December12/uyaquq4.jpeg",
+        "c4": "Charley Krerruertsaun / Wikimedia Commons",
+        "p5": "./assets/December12/uyaquq4.jpeg",
+        "c5": "Charley Krerruertsaun / Wikimedia Commons",
+        "lat": 60.7943,
+        "lng": -161.7695,
+        "labelLat": 45,
+        "labelLng": -150,
+        "trivia": "Uyaquq, born ~1860 along the Kuskokwim River in Alaska. He came from a family of Yup'ik shamans and became a shaman himself. Later, he converted to Christianity and began helping missionaries teach the Bible. Uyaquq was fascinated by writing ... the missionaries could tell a story, and then tell it again days later, using exactly the same words.(p)Uyaquq couldn't read or write, but he wanted to invent his own writing system for the Yup'ik language. He never learned to read or write English ... he was worried it would make him lose his identity as a Yup'ik. Sometime ~1900, he began drawing little pictures to represent people, animals, actions, and stories. The pictures helped him remember Bible passages. They reminded him what a story was about, but not the exact words to say.(p)He kept at it. He figured out that spoken words could be broken into smaller sounds, and began replacing pictures with symbols representing syllables. Over ~5 years, his system evolved from simple drawings into a form of phonetic writing. Uyaquq taught it to other Yup'ik speakers, who used it to read and write religious texts. He filled notebooks with his experiments.(p)Uyaquq died in 1924. His writing system eventually fell out of use, but it's still fascinating to study. Historically, it took civilizations centuries, or millennia, to develop a writing system. Uyaquq had gone through those stages in just a few years, and left records of each step of the way.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Uyaquq",
+          "https://www.omniglot.com/writing/yugtun.htm"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-12-firnas",
+      "2026-12-12-kahe",
+      "2026-12-12-asmau",
+      "2026-12-12-huang",
+      "2026-12-12-uyaquq"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

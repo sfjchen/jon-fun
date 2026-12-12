@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 59,
+  "sourceDate": "2026-12-12",
+  "sourceUrl": "https://crowdict.com/archive/59",
+  "payload": {
+    "prompts": [
+      {
+        "id": "green-fictional-character",
+        "text": "Name a fictional character with green skin",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Hulk",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Shrek",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "The Grinch",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Yoda",
+            "band": 2
+          },
+          {
+            "aid": 16,
+            "canonical": "The Wicked Witch of the West",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Kermit the Frog",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Gamora",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Mike Wazowski",
+            "band": 1
+          },
+          {
+            "aid": 17,
+            "canonical": "Beast Boy",
+            "band": 1
+          },
+          {
+            "aid": 43,
+            "canonical": "Poison Ivy",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.441
+          ],
+          [
+            1,
+            0.291
+          ],
+          [
+            5,
+            0.085
+          ],
+          [
+            2,
+            0.034
+          ],
+          [
+            16,
+            0.032
+          ]
+        ],
+        "others": 0.117
+      },
+      {
+        "id": "pet",
+        "text": "Name an animal people keep as a pet",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Dog",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Cat",
+            "band": 3
+          },
+          {
+            "aid": 104,
+            "canonical": "Fish",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Hamster",
+            "band": 2
+          },
+          {
+            "aid": 105,
+            "canonical": "Bird",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Rabbit",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Guinea Pig",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Turtle",
+            "band": 1
+          },
+          {
+            "aid": 31,
+            "canonical": "Snake",
+            "band": 1
+          },
+          {
+            "aid": 114,
+            "canonical": "Fox",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.858
+          ],
+          [
+            1,
+            0.106
+          ],
+          [
+            104,
+            0.01
+          ],
+          [
+            4,
+            0.005
+          ],
+          [
+            105,
+            0.005
+          ]
+        ],
+        "others": 0.016
+      },
+      {
+        "id": "mountain",
+        "text": "Name a mountain",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Mount Everest",
+            "band": 4
+          },
+          {
+            "aid": 12,
+            "canonical": "Mount Rushmore",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Mount Fuji",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Kilimanjaro",
+            "band": 2
+          },
+          {
+            "aid": 8,
+            "canonical": "Mount St. Helens",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "K2",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Matterhorn",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Denali",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Mount Rainier",
+            "band": 1
+          },
+          {
+            "aid": 20,
+            "canonical": "Pikes Peak",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.411
+          ],
+          [
+            12,
+            0.064
+          ],
+          [
+            2,
+            0.054
+          ],
+          [
+            3,
+            0.044
+          ],
+          [
+            8,
+            0.039
+          ]
+        ],
+        "others": 0.388
+      },
+      {
+        "id": "jujutsu-kaisen-character",
+        "text": "Name a character from Jujutsu Kaisen",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Satoru Gojo",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Yuji Itadori",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Ryomen Sukuna",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Megumi Fushiguro",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Nobara Kugisaki",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Yuta Okkotsu",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Suguru Geto",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Kento Nanami",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Toji Fushiguro",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Mahito",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.601
+          ],
+          [
+            1,
+            0.167
+          ],
+          [
+            4,
+            0.03
+          ],
+          [
+            2,
+            0.009
+          ],
+          [
+            3,
+            0.005
+          ]
+        ],
+        "others": 0.188
+      },
+      {
+        "id": "famous-painting",
+        "text": "Name a well-known painting",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Mona Lisa",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "The Starry Night",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "The Scream",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "The Last Supper",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "American Gothic",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Girl with a Pearl Earring",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "The Kiss",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "The Creation of Adam",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "Water Lilies",
+            "band": 1
+          },
+          {
+            "aid": 59,
+            "canonical": "Whistler's Mother",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.843
+          ],
+          [
+            1,
+            0.063
+          ],
+          [
+            3,
+            0.017
+          ],
+          [
+            2,
+            0.014
+          ],
+          [
+            6,
+            0.007
+          ]
+        ],
+        "others": 0.056
+      },
+      {
+        "id": "wnba-player",
+        "text": "Name a WNBA player, past or present",
+        "category": "sport",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Caitlin Clark",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Angel Reese",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "A'ja Wilson",
+            "band": 3
+          },
+          {
+            "aid": 9,
+            "canonical": "Paige Bueckers",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Sue Bird",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Diana Taurasi",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Candace Parker",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Lisa Leslie",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Brittney Griner",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Sabrina Ionescu",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.606
+          ],
+          [
+            1,
+            0.119
+          ],
+          [
+            2,
+            0.047
+          ],
+          [
+            9,
+            0.04
+          ],
+          [
+            4,
+            0.037
+          ]
+        ],
+        "others": 0.151
+      },
+      {
+        "id": "dessert",
+        "text": "Name a dessert",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Ice cream",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Cake",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Cookies",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Brownies",
+            "band": 2
+          },
+          {
+            "aid": 11,
+            "canonical": "Tiramisu",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Chocolate cake",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "Cheesecake",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Pie",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Cupcakes",
+            "band": 1
+          },
+          {
+            "aid": 36,
+            "canonical": "Chocolate",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.41
+          ],
+          [
+            1,
+            0.325
+          ],
+          [
+            6,
+            0.04
+          ],
+          [
+            4,
+            0.035
+          ],
+          [
+            11,
+            0.035
+          ]
+        ],
+        "others": 0.155
+      },
+      {
+        "id": "tech-company",
+        "text": "Name a technology company, past or present",
+        "category": "sport",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Apple",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Microsoft",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Google",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Nvidia",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Samsung Electronics",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Amazon",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Tesla",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "IBM",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Sony",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Dell",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.664
+          ],
+          [
+            2,
+            0.081
+          ],
+          [
+            1,
+            0.057
+          ],
+          [
+            6,
+            0.055
+          ],
+          [
+            4,
+            0.023
+          ]
+        ],
+        "others": 0.12
+      },
+      {
+        "id": "music-genre",
+        "text": "Name a genre of music",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Pop",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Rock",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Hip hop",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Country",
+            "band": 2
+          },
+          {
+            "aid": 8,
+            "canonical": "R&B",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Jazz",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Classical",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Blues",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Metal",
+            "band": 1
+          },
+          {
+            "aid": 21,
+            "canonical": "K-pop",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.638
+          ],
+          [
+            0,
+            0.144
+          ],
+          [
+            3,
+            0.089
+          ],
+          [
+            4,
+            0.033
+          ],
+          [
+            8,
+            0.013
+          ]
+        ],
+        "others": 0.083
+      },
+      {
+        "id": "genshin-impact-character",
+        "text": "Name a playable character in Genshin Impact",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 8,
+            "canonical": "Traveler",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Raiden Shogun",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Zhongli",
+            "band": 3
+          },
+          {
+            "aid": 17,
+            "canonical": "Amber",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Hu Tao",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Venti",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Furina",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Diluc",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Xiao",
+            "band": 1
+          },
+          {
+            "aid": 19,
+            "canonical": "Kaeya",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            8,
+            0.051
+          ],
+          [
+            0,
+            0.04
+          ],
+          [
+            1,
+            0.03
+          ],
+          [
+            17,
+            0.03
+          ],
+          [
+            5,
+            0.03
+          ]
+        ],
+        "others": 0.819
+      }
+    ],
+    "boardVersion": "fe8872892887"
+  }
+}

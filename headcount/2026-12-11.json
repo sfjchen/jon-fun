@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 52,
+  "sourceDate": "2026-12-11",
+  "sourceUrl": "https://headcountgame.com/archive/52",
+  "payload": {
+    "date": "2026-12-11",
+    "party": {
+      "date": "2026-12-11",
+      "number": 52,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Potato chips (crisps) inside a sandwich: genius or wrong?",
+          "options": [
+            "Genius",
+            "Wrong"
+          ],
+          "crowd": [
+            75,
+            25
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "What do you lose most often?",
+          "options": [
+            "Hair ties",
+            "Phone",
+            "Keys",
+            "Charger"
+          ],
+          "crowd": [
+            45,
+            24,
+            22,
+            9
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many first dates have you been on? (0 if none)",
+          "unit": "first dates",
+          "median": 3
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to Olympic sport to watch?",
+          "options": [
+            "Gymnastics",
+            "Figure skating",
+            "Track (athletics)",
+            "Swimming"
+          ],
+          "crowd": [
+            31,
+            29,
+            25,
+            15
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "You step in dog poop on your way somewhere. You...",
+          "options": [
+            "Scrape it off on the grass and carry on",
+            "Go back and change your shoes",
+            "Carry on and deal with it later"
+          ],
+          "crowd": [
+            87,
+            11,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}
