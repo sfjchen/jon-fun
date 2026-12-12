@@ -7713,8 +7713,8 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-CdeSrVCC.js",
-    "/assets/skins-B6szo6Y9.js"
+    "/assets/index-B9-7CU3i.js",
+    "/assets/skins-B0azTt_P.js"
    ],
    "stylesheets": [
     "/assets/index-_L8dQYF8.css"
@@ -9794,7 +9794,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-CdeSrVCC.js": [
+    "/assets/index-B9-7CU3i.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
@@ -9828,7 +9828,7 @@
      "miss",
      "streak"
     ],
-    "/assets/skins-B6szo6Y9.js": [
+    "/assets/skins-B0azTt_P.js": [
      "/api/broadcast",
      "/api/visits",
      "BASE_URL",
@@ -10012,11 +10012,11 @@
   "orbs": {
    "scripts": [
     "/assets/RootErrorBoundary-Bhj1KMdt.js",
-    "/assets/main-BbFsgFFN.js"
+    "/assets/main-CJ2UpT_B.js"
    ],
    "stylesheets": [
     "/assets/RootErrorBoundary-D4-2LcO_.css",
-    "/assets/main-7apg8lDt.css"
+    "/assets/main-BjqcVf07.css"
    ],
    "cssRules": {
     "/assets/RootErrorBoundary-D4-2LcO_.css": [
@@ -10483,7 +10483,7 @@
      "input,button,textarea,select",
      "strong"
     ],
-    "/assets/main-7apg8lDt.css": [
+    "/assets/main-BjqcVf07.css": [
      ".about-content .about-email",
      ".about-discord-link",
      ".about-social-link",
@@ -11048,15 +11048,15 @@
      "[data-puzzle-id=symbols--v3001] .bijection-container",
      "[data-puzzle-id=symbols--v3001] .bijection-container .marker-image",
      "[data-puzzle-id=tennis-slam-champions--v1] .puzzle-reveal-row .clue-reveal table",
-     "[data-puzzle-id=tools-of-the-trade--v4001] .bijection-container",
-     "[data-puzzle-id=tools-of-the-trade--v4001] .bijection-pair-transit .bijection-pair-text,[data-puzzle-id=tools-of-the-tra",
-     "[data-puzzle-id=tools-of-the-trade--v4001] .bijection-strip",
-     "[data-puzzle-id=tools-of-the-trade--v4001] .bijection-strip .marker-image,[data-puzzle-id=tools-of-the-trade--v4001] .bi",
-     "[data-puzzle-id=tools-of-the-trade--v4001] .bijection-strip-arrow",
-     "[data-puzzle-id=tools-of-the-trade--v4001] .bijection-strip-slot",
-     "[data-puzzle-id=tools-of-the-trade--v4001] .bijection-strip-slot-a",
-     "[data-puzzle-id=tools-of-the-trade--v4001] .bijection-strip-slot-b :is(.bijection-card,.bijection-card-text)",
-     "[data-puzzle-id=tools-of-the-trade--v4001] .tile-header-explanation>p:nth-child(2)",
+     "[data-puzzle-id=tools-of-the-trade-ii] .bijection-container",
+     "[data-puzzle-id=tools-of-the-trade-ii] .bijection-pair-transit .bijection-pair-text,[data-puzzle-id=tools-of-the-trade-i",
+     "[data-puzzle-id=tools-of-the-trade-ii] .bijection-strip",
+     "[data-puzzle-id=tools-of-the-trade-ii] .bijection-strip .marker-image,[data-puzzle-id=tools-of-the-trade-ii] .bijection-",
+     "[data-puzzle-id=tools-of-the-trade-ii] .bijection-strip-arrow",
+     "[data-puzzle-id=tools-of-the-trade-ii] .bijection-strip-slot",
+     "[data-puzzle-id=tools-of-the-trade-ii] .bijection-strip-slot-a",
+     "[data-puzzle-id=tools-of-the-trade-ii] .bijection-strip-slot-b :is(.bijection-card,.bijection-card-text)",
+     "[data-puzzle-id=tools-of-the-trade-ii] .tile-header-explanation>p:nth-child(2)",
      "[data-puzzle-id=ww1-death-toll] .puzzle-reveal-row .block-para+table",
      "[data-puzzle-id=ww1-death-toll] .puzzle-reveal-row .clue-reveal",
      "a.pricing-subscribe",
@@ -11072,7 +11072,7 @@
      "STATS_RELEASE",
      "close"
     ],
-    "/assets/main-BbFsgFFN.js": [
+    "/assets/main-CJ2UpT_B.js": [
      "ACTIVE_TIME_BUCKET_MS",
      "ACTIVE_TIME_CAP_MS",
      "ACTIVE_TIME_MAX_BUCKET",
