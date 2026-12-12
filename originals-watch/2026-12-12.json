@@ -4632,48 +4632,50 @@
     "/_app/immutable/chunks/Ba0b0c0V.js",
     "/_app/immutable/chunks/BcKBXFxA.js",
     "/_app/immutable/chunks/BdQD0uXh.js",
-    "/_app/immutable/chunks/BdiMMxZG.js",
     "/_app/immutable/chunks/BlfEl9K6.js",
     "/_app/immutable/chunks/BsMkoOYP.js",
     "/_app/immutable/chunks/BsTfr6fp.js",
     "/_app/immutable/chunks/BxsEP1iX.js",
-    "/_app/immutable/chunks/By1gXZEe.js",
+    "/_app/immutable/chunks/C5-91SkO.js",
     "/_app/immutable/chunks/C6B9t2SD.js",
     "/_app/immutable/chunks/C9ZfHQRa.js",
     "/_app/immutable/chunks/CLLp44Qt.js",
+    "/_app/immutable/chunks/CTnwSf4I.js",
     "/_app/immutable/chunks/CTvKFRKt.js",
     "/_app/immutable/chunks/CWj6FrbW.js",
     "/_app/immutable/chunks/ChPa_kjy.js",
-    "/_app/immutable/chunks/CroRL_Qw.js",
     "/_app/immutable/chunks/CvtPYv_c.js",
-    "/_app/immutable/chunks/D0GdSq1D.js",
+    "/_app/immutable/chunks/Czjw8zBL.js",
+    "/_app/immutable/chunks/DJUYRJ_D.js",
     "/_app/immutable/chunks/DJuBJC_w.js",
     "/_app/immutable/chunks/DPcrjAeG.js",
-    "/_app/immutable/chunks/DbIDqJH8.js",
     "/_app/immutable/chunks/DfTKbYBO.js",
     "/_app/immutable/chunks/DnSGHiL6.js",
     "/_app/immutable/chunks/DrDIdq0f.js",
     "/_app/immutable/chunks/DtMbBuxp.js",
     "/_app/immutable/chunks/OA8UcISh.js",
+    "/_app/immutable/chunks/WjBF4-Wi.js",
     "/_app/immutable/chunks/zklENCz8.js",
-    "/_app/immutable/entry/app.Dtxvj9Tf.js",
-    "/_app/immutable/entry/start.Cje1HL3Y.js",
-    "/_app/immutable/nodes/0.DUckzT94.js",
-    "/_app/immutable/nodes/2.DMChOF_4.js"
+    "/_app/immutable/entry/app.CMLemfbf.js",
+    "/_app/immutable/entry/start.CqeNaKfF.js",
+    "/_app/immutable/nodes/0.BNrmXqQ5.js",
+    "/_app/immutable/nodes/2.DHK1Sogf.js"
    ],
    "stylesheets": [
-    "/_app/immutable/assets/0.BTOEr8BT.css",
-    "/_app/immutable/assets/2.Bbby0fGM.css",
+    "/_app/immutable/assets/0.DqB8fhjU.css",
+    "/_app/immutable/assets/2.cjJYD4Yw.css",
     "/_app/immutable/assets/RevealScreen.BOHch8pG.css",
     "/_app/immutable/assets/SettingsPanel.BZcUx5O_.css",
     "https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap"
    ],
    "cssRules": {
-    "/_app/immutable/assets/0.BTOEr8BT.css": [
+    "/_app/immutable/assets/0.DqB8fhjU.css": [
      "#ad-header.svelte-1u29728",
      "#ad-header.svelte-1u29728>div",
      ".accept.svelte-urnhv6",
      ".actions.svelte-urnhv6",
+     ".ad-scroll-room",
+     ".ad-scroll-room:after",
      ".backdrop.svelte-urnhv6",
      ".decline.svelte-urnhv6",
      ".decline.svelte-urnhv6:hover",
@@ -4682,6 +4684,7 @@
      ".note.svelte-urnhv6",
      ".prompt.svelte-urnhv6",
      ":root",
+     "@media (max-width: 767px)",
      "@media (max-width: 768px)",
      "@media (min-width: 1400px)",
      "body",
@@ -4691,7 +4694,7 @@
      "html.ads-on",
      "p.svelte-urnhv6"
     ],
-    "/_app/immutable/assets/2.Bbby0fGM.css": [
+    "/_app/immutable/assets/2.cjJYD4Yw.css": [
      ".accept.svelte-1w55p5a",
      ".accept.svelte-1w55p5a,.decline.svelte-1w55p5a",
      ".accept.svelte-1w55p5a:focus-visible,.decline.svelte-1w55p5a:focus-visible",
@@ -9967,11 +9970,11 @@
   "orbs": {
    "scripts": [
     "/assets/RootErrorBoundary-qgHgUu5z.js",
-    "/assets/main-CuaAYnP_.js"
+    "/assets/main-CFJkuAAu.js"
    ],
    "stylesheets": [
     "/assets/RootErrorBoundary-D4-2LcO_.css",
-    "/assets/main-BjqcVf07.css"
+    "/assets/main-CnqWHtSL.css"
    ],
    "cssRules": {
     "/assets/RootErrorBoundary-D4-2LcO_.css": [
@@ -10438,7 +10441,7 @@
      "input,button,textarea,select",
      "strong"
     ],
-    "/assets/main-BjqcVf07.css": [
+    "/assets/main-CnqWHtSL.css": [
      ".about-content .about-email",
      ".about-discord-link",
      ".about-social-link",
@@ -10856,6 +10859,7 @@
      "@media(max-width:380px)",
      "@media(max-width:420px)",
      "@media(max-width:480px)",
+     "@media(max-width:540px)",
      "@media(max-width:560px)",
      "@media(max-width:600px)",
      "@media(max-width:767px)and (any-pointer:coarse)",
@@ -11027,7 +11031,7 @@
      "STATS_RELEASE",
      "close"
     ],
-    "/assets/main-CuaAYnP_.js": [
+    "/assets/main-CFJkuAAu.js": [
      "ACTIVE_TIME_BUCKET_MS",
      "ACTIVE_TIME_CAP_MS",
      "ACTIVE_TIME_MAX_BUCKET",
