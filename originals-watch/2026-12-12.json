@@ -9970,11 +9970,11 @@
   "orbs": {
    "scripts": [
     "/assets/RootErrorBoundary-qgHgUu5z.js",
-    "/assets/main-CFJkuAAu.js"
+    "/assets/main-DwTKPdIQ.js"
    ],
    "stylesheets": [
     "/assets/RootErrorBoundary-D4-2LcO_.css",
-    "/assets/main-CnqWHtSL.css"
+    "/assets/main-BK4ObgI4.css"
    ],
    "cssRules": {
     "/assets/RootErrorBoundary-D4-2LcO_.css": [
@@ -10441,7 +10441,7 @@
      "input,button,textarea,select",
      "strong"
     ],
-    "/assets/main-CnqWHtSL.css": [
+    "/assets/main-BK4ObgI4.css": [
      ".about-content .about-email",
      ".about-discord-link",
      ".about-social-link",
@@ -10859,9 +10859,9 @@
      "@media(max-width:380px)",
      "@media(max-width:420px)",
      "@media(max-width:480px)",
-     "@media(max-width:540px)",
      "@media(max-width:560px)",
      "@media(max-width:600px)",
+     "@media(max-width:640px)",
      "@media(max-width:767px)and (any-pointer:coarse)",
      "@media(max-width:991px)",
      "@media(min-height:700px)",
@@ -10983,6 +10983,7 @@
      "[data-puzzle-id=job-or-jab-ii] .cat-popover-side-by-side",
      "[data-puzzle-id=landform-or-lunch] .cat-btn-with-count:nth-child(2) .cat-btn-label",
      "[data-puzzle-id=landform-or-lunch] .cat-reveal>.block-para+.block-para",
+     "[data-puzzle-id=law-and-order--v1002] .cat-btn-label",
      "[data-puzzle-id=lessons-in-meme-culture-ii] .clue-row+.clue-row",
      "[data-puzzle-id=lessons-in-meme-culture-ii] .hint-image",
      "[data-puzzle-id=lokalflaggen] img[src^=\"/local-colours/\"]",
@@ -11031,7 +11032,7 @@
      "STATS_RELEASE",
      "close"
     ],
-    "/assets/main-CFJkuAAu.js": [
+    "/assets/main-DwTKPdIQ.js": [
      "ACTIVE_TIME_BUCKET_MS",
      "ACTIVE_TIME_CAP_MS",
      "ACTIVE_TIME_MAX_BUCKET",
