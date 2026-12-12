@@ -204,7 +204,7 @@ export function PageShell({ children }: PageShellProps) {
   /** Line-paper shell on notebook routes except home (plain cream grid on `/`). Pear-navigator keeps its own full-bleed shell. */
   const outerLinePaper = isNotebook && !pearNav && !isHome
   const useCompactHeader = fullBleed && !useBigLogo
-  const headerPadding = useCompactHeader ? 'px-3 py-2' : 'px-4 py-3 md:py-4'
+  const headerPadding = useCompactHeader ? 'px-3 py-2' : 'px-4 pt-5 pb-3 md:py-4'
   const logoSize = useBigLogo
     ? 'text-[2rem] sm:text-5xl md:text-6xl lg:text-7xl'
     : useCompactHeader
@@ -232,6 +232,11 @@ export function PageShell({ children }: PageShellProps) {
         outerLinePaper ? { color: 'var(--ink-text)' } : { backgroundColor: 'var(--ink-bg)', color: 'var(--ink-text)' }
       }
     >
+      {/* iOS Safari softly blurs whatever sits under its status bar, page text included, unless a full-width fixed bar
+          is at the top, whose color it fills the status bar with instead. This strip is that bar on phones. */}
+      {!fullBleed && (
+        <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-10 h-2 bg-[var(--ink-bg)] md:hidden" />
+      )}
       {/* Full-bleed pages float the home icon over their canvas; others get it in its own row so it never covers page controls. */}
       {gameRoute &&
         !ownHome &&
@@ -239,10 +244,10 @@ export function PageShell({ children }: PageShellProps) {
         (fullBleed ? (
           <HomeLink
             variant={chwaziMobile ? 'dark' : 'default'}
-            className={`fixed top-[max(0.5rem,env(safe-area-inset-top))] left-2 z-50 ${chwaziMobile ? '' : 'rounded-full bg-[var(--ink-bg)]/85'}`}
+            className={`fixed top-[max(0.75rem,env(safe-area-inset-top))] left-2 z-50 ${chwaziMobile ? '' : 'rounded-full bg-[var(--ink-bg)]/85'}`}
           />
         ) : (
-          <div className="mx-auto flex w-full max-w-6xl flex-none justify-start px-2 pt-[max(0.25rem,env(safe-area-inset-top))] md:px-4 md:pt-3">
+          <div className="mx-auto flex w-full max-w-6xl flex-none justify-start px-2 pt-[max(0.75rem,env(safe-area-inset-top))] md:px-4 md:pt-3">
             <HomeLink />
           </div>
         ))}
@@ -272,7 +277,7 @@ export function PageShell({ children }: PageShellProps) {
           fullBleed
             ? 'flex min-h-0 w-full max-w-none flex-1 flex-col px-0'
             : gameTheme
-              ? 'game-page-main mx-auto w-full max-w-none px-4 pt-[max(0.25rem,env(safe-area-inset-top))] pb-8'
+              ? 'game-page-main mx-auto w-full max-w-none px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-8 md:pt-1'
               : `${isHome ? 'relative' : ''} mx-auto max-w-6xl ${mainPadX} ${
                   isHome && outerLinePaper
                     ? 'pt-[30px] pb-8'
@@ -280,7 +285,7 @@ export function PageShell({ children }: PageShellProps) {
                       ? 'py-8'
                       : isNotebook && outerLinePaper
                         ? gameRoute
-                          ? 'pt-0 pb-6 md:pb-8'
+                          ? 'pt-3 pb-6 md:pt-0 md:pb-8'
                           : 'pt-[30px] pb-8'
                         : 'py-6'
                 } ${isNotebook ? 'min-h-[calc(100vh-6rem)]' : ''}`

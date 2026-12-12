@@ -31,17 +31,24 @@ export function usePinnedBar<T extends HTMLElement>() {
       // The bar's own spot has left the visible screen while some of the grid below it still shows.
       const hidden = box.top < view.offsetTop - 1 && box.bottom > view.offsetTop + flow
       const pinned = zoomed || hidden
+      // On phones the pinned bar spans the screen with its content still over the grid: iOS Safari tints its status
+      // bar with a full-width bar at the top, but softly blurs a narrower one's text under it.
+      const page = document.documentElement.clientWidth
+      const wide = hidden && !zoomed && page < 768
       const s = el.style
       s.position = pinned ? 'fixed' : ''
       s.top = s.left = pinned ? '0' : ''
       s.zIndex = pinned ? '20' : ''
       s.boxShadow = pinned ? '0 1px 3px rgb(0 0 0 / 0.15)' : ''
       s.transformOrigin = pinned ? 'top left' : ''
-      s.width = zoomed ? '100vw' : hidden ? `${box.width}px` : ''
+      s.width = zoomed ? '100vw' : wide ? `${page}px` : hidden ? `${box.width}px` : ''
+      s.borderRadius = wide ? '0' : ''
+      s.paddingLeft = wide ? `${box.left + 4}px` : ''
+      s.paddingRight = wide ? `${page - box.right + 4}px` : ''
       s.transform = zoomed
         ? `translate(${view.offsetLeft}px, ${view.offsetTop}px) scale(${1 / view.scale})`
         : hidden
-          ? `translate(${box.left}px, ${view.offsetTop}px)`
+          ? `translate(${wide ? 0 : box.left}px, ${view.offsetTop}px)`
           : ''
       area.current.style.paddingTop = pinned ? `${flow + parseFloat(getComputedStyle(el).marginBottom)}px` : ''
     }
