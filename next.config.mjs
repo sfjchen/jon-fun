@@ -60,6 +60,7 @@ const nextConfig = {
       /** The wedding gift site is a folder of plain files, so its bare address opens the page file. */
       { source: '/maddie', destination: '/maddie/index.html', permanent: false },
       { source: '/goonies', destination: '/goonies/index.html', permanent: false },
+      { source: '/trip', destination: '/trip/index.html', permanent: false },
     ]
   },
   async rewrites() {
@@ -72,6 +73,8 @@ const nextConfig = {
         { source: '/maddie/:path*', destination: 'https://maddie-wedding.vercel.app/:path*' },
         /** The Goonies Christmas games, a static site in its own project. Its live votes use /api/goonies. */
         { source: '/goonies/:path*', destination: 'https://goonies-seven.vercel.app/:path*' },
+        /** The spring break 2027 trip planner, a static page plus 1 API in its own project (~/dev/spring-trip). */
+        { source: '/trip/:path*', destination: 'https://spring-trip-kappa.vercel.app/:path*' },
       ],
     }
   },
