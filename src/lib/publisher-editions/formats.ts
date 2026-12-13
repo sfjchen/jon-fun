@@ -243,6 +243,47 @@ export const statlasEdition = z.looseObject({
   rounds: z.array(statlasRound).length(5),
 })
 export type StatlasEdition = z.infer<typeof statlasEdition>
+
+const worldWarpChoice = z.looseObject({
+  id: text,
+  title: text,
+  year: z.number().nullable().optional(),
+  unit: z.string().nullable().optional(),
+  topic: z.string().nullable().optional(),
+  organization: z.string().nullable().optional(),
+  explanation: z.string().nullable().optional(),
+})
+
+const worldWarpCountry = z.looseObject({
+  d: text,
+  enlarged: z.boolean().optional(),
+  targetShare: z.number().nullable().optional(),
+})
+
+const worldWarpCountryMeta = z.looseObject({
+  name: text,
+  continent: text,
+})
+
+const worldWarpRound = z.looseObject({
+  number: z.number().int().min(1).max(5),
+  width: z.number().positive(),
+  height: z.number().positive(),
+  countries: z.record(z.string().min(1), worldWarpCountry).refine((c) => Object.keys(c).length > 0, {
+    message: 'World Warp round requires country paths',
+  }),
+  correctIndex: z.number().int().min(0).max(3),
+  choices: z.array(worldWarpChoice).length(4),
+})
+
+export const worldWarpEdition = z.looseObject({
+  countryMeta: z.record(z.string().min(1), worldWarpCountryMeta).refine((m) => Object.keys(m).length > 0, {
+    message: 'World Warp edition requires country metadata',
+  }),
+  rounds: z.array(worldWarpRound).length(5),
+})
+export type WorldWarpEdition = z.infer<typeof worldWarpEdition>
+
 export const pyralinksNode = z.looseObject({
   text: text,
   clue: z.string().optional(),
@@ -565,6 +606,15 @@ export function validatePublisherEdition(game: PublisherGame, sourceDate: string
   if (game === 'wonderhops') wonderhopsEdition.parse(payload)
   if (game === 'poople') poopleEdition.parse(payload)
   if (game === 'statlas') statlasEdition.parse(payload)
+  if (game === 'world-warp') {
+    const ww = worldWarpEdition.parse(payload)
+    if (String(result.editionId) !== sourceDate) {
+      throw new Error('The World Warp edition date does not match')
+    }
+    if (ww.rounds.some((round, index) => round.number !== index + 1)) {
+      throw new Error('World Warp rounds must be numbered 1 through 5')
+    }
+  }
   if (game === 'pyralinks') pyralinksEdition.parse(payload)
   if (game === 'worldle') worldleEdition.parse(payload)
   if (game === 'travle') travleEdition.parse(payload)

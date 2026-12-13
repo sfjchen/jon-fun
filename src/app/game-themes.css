@@ -3025,21 +3025,25 @@
   margin-top: 10px;
   overflow: hidden;
   opacity: 1;
+  visibility: visible;
   transition:
     max-height 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
     margin-top 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
-    opacity 0.2s 0.1s;
+    opacity 0.2s 0.1s,
+    visibility 0s;
 }
 
 [data-game-theme='statlas'] .sg-verdict[data-hidden='true'] {
   max-height: 0;
   margin-top: 0;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transition:
     max-height 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
     margin-top 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
-    opacity 0.15s;
+    opacity 0.15s,
+    visibility 0s 0.34s;
 }
 
 [data-game-theme='statlas'] .sg-verdict-row {
@@ -3187,11 +3191,19 @@
     min-height: 0;
     overflow: hidden;
     opacity: 0;
-    transition: opacity 0.2s;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.2s,
+      visibility 0s 0.34s;
   }
   [data-game-theme='statlas'] .sg-open .sg-fold-in {
     opacity: 1;
-    transition-delay: 0.1s;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 0.2s 0.1s,
+      visibility 0s;
   }
   [data-game-theme='statlas'] .sg-choices {
     grid-template-columns: 1fr 1fr;

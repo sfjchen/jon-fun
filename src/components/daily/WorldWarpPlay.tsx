@@ -153,6 +153,8 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const savedRef = useRef(false)
   const mapPanelRef = useRef<HTMLDivElement | null>(null)
   const svgRef = useRef<SVGSVGElement | null>(null)
+  const nextBtnRef = useRef<HTMLButtonElement | null>(null)
+  const focusNextRef = useRef(false)
   const dragRef = useRef<{
     id: number
     startX: number
@@ -272,6 +274,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     (choiceIdx: number) => {
       if (answered || allAnswered || showSummary) return
       setOpenInfoIdx(null)
+      focusNextRef.current = true
       const nextPicks = [...picks, choiceIdx]
       setManualRoundIdx(roundIdx)
       setManualSummary(false)
@@ -314,6 +317,14 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     }
   }, [answered, roundIdx])
 
+  // Moves focus to Next right after a pick, matching the publisher verdict behavior.
+  useEffect(() => {
+    if (!focusNextRef.current || !answered || showSummary) return
+    focusNextRef.current = false
+    nextBtnRef.current?.focus({ preventScroll: true })
+    nextBtnRef.current?.closest('.ww-result')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [answered, roundIdx, showSummary])
+
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey) return
@@ -334,7 +345,10 @@ export default function WorldWarpPlay({ puzzle }: Props) {
         }
         return
       }
-      if (answered && e.key === 'Enter') {
+      const isFocusedControl = !!target?.closest(
+        'button, a, [href], input, textarea, select, summary, [role="button"], [contenteditable], [tabindex]:not([tabindex="-1"])',
+      )
+      if (answered && e.key === 'Enter' && !e.repeat && !isFocusedControl) {
         e.preventDefault()
         handleNext()
         return
@@ -749,7 +763,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                   </p>
                 )}
               </div>
-              <button type="button" onClick={handleNext} className="ww-btn">
+              <button ref={nextBtnRef} type="button" onClick={handleNext} className="ww-btn">
                 {roundIdx + 1 < WORLD_WARP_ROUNDS ? 'Next map →' : 'See results →'}
               </button>
             </div>

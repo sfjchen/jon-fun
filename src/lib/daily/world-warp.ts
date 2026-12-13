@@ -6,7 +6,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { validDay } from '@/lib/daily'
-import { validatePublisherEdition } from '@/lib/publisher-editions/formats'
+import { validatePublisherEdition, worldWarpEdition } from '@/lib/publisher-editions/formats'
 import { readPublisherEdition } from '@/lib/publisher-editions/local'
 import type { WorldWarpCountryMeta, WorldWarpPuzzle, WorldWarpRound } from '@/lib/world-warp'
 
@@ -116,9 +116,12 @@ export async function worldWarpForDay(day: string): Promise<WorldWarpPuzzle | nu
     const validated = validatePublisherEdition('world-warp', day, await response.json())
     sheet = { day, ...validated }
   }
-  const payload = sheet?.payload as WorldWarpPayload | undefined
-  if (!payload?.rounds?.length) return null
-  const countryMeta = payload.countryMeta ?? {}
+  if (String(sheet.editionId) !== day || sheet.sourceDate !== day) {
+    throw new Error('World Warp edition date mismatch')
+  }
+  const parsed = worldWarpEdition.parse(sheet.payload)
+  const payload = parsed as WorldWarpPayload
+  const countryMeta = payload.countryMeta
   const referenceCountries = await referenceCountriesForMeta(countryMeta)
   return {
     day,

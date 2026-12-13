@@ -1,6 +1,65 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { replayWorldWarp } from '../src/lib/world-warp'
+import { validatePublisherEdition } from '../src/lib/publisher-editions/formats'
+import { buildWorldWarpSheet, discoverCatalogUrl, findVerifiedCorrectIndex } from '../scripts/import-world-warp.mjs'
+
+function makeFact(id: string, title: string, values: Record<string, number>) {
+  return {
+    id,
+    title,
+    year: 2024,
+    unit: 'people',
+    topic: 'Population',
+    organization: 'Test Org',
+    explanation: `Explanation for ${id}`,
+    values,
+  }
+}
+
+function makeBookAndMaps(correctPerRound = [2, 1, 3, 0, 2]) {
+  const codes = ['aa', 'bb', 'cc', 'dd', 'ee', 'ff']
+  const countryMeta = Object.fromEntries(codes.map((c) => [c, { name: c.toUpperCase(), continent: 'Europe' }]))
+  const facts: ReturnType<typeof makeFact>[] = []
+  const factIds: string[] = []
+  const todayRounds: number[][] = []
+  const mapsByRound: Array<{
+    width: number
+    height: number
+    countries: Record<string, { d: string; targetShare: number }>
+  }> = []
+
+  for (let r = 0; r < 5; r++) {
+    const roundIndices: number[] = []
+    const roundDistributions = [
+      { aa: 100, bb: 1, cc: 1, dd: 1, ee: 1, ff: 1 },
+      { aa: 1, bb: 100, cc: 1, dd: 1, ee: 1, ff: 1 },
+      { aa: 1, bb: 1, cc: 100, dd: 1, ee: 1, ff: 1 },
+      { aa: 1, bb: 1, cc: 1, dd: 100, ee: 1, ff: 1 },
+    ]
+    for (let c = 0; c < 4; c++) {
+      const id = `fact-${r}-${c}`
+      facts.push(makeFact(id, `Fact ${r}-${c}`, roundDistributions[c]!))
+      roundIndices.push(factIds.length)
+      factIds.push(id)
+    }
+    todayRounds.push(roundIndices)
+    const targetDist = roundDistributions[correctPerRound[r]!]!
+    const total = Object.values(targetDist).reduce((a, b) => a + b, 0)
+    mapsByRound.push({
+      width: 1000,
+      height: 500,
+      countries: Object.fromEntries(
+        codes.map((code) => [
+          code,
+          { d: `M0,0L10,0L10,10Z`, targetShare: targetDist[code as keyof typeof targetDist] / total },
+        ]),
+      ),
+    })
+  }
+
+  return { facts, factIds, todayRounds, mapsByRound, countryMeta }
+}
 
 test('replayWorldWarp scores 0, 3, and 5 for 0, 3, and 5 correct picks', () => {
   const rounds = [
@@ -37,4 +96,100 @@ test('replayWorldWarp rejects wrong length or out-of-range choice', () => {
   ]
   assert.equal(typeof replayWorldWarp(rounds, [0, 1]), 'string')
   assert.equal(typeof replayWorldWarp(rounds, [0, 1, 2, 3, 4]), 'string')
+})
+
+test('discoverCatalogUrl discovers /data/geo/country-facts.json?cdn=1 and legacy /assets URLs', () => {
+  assert.equal(
+    discoverCatalogUrl('<link rel="preload" href="/data/geo/country-facts.json?cdn=1" as="fetch" crossorigin>'),
+    '/data/geo/country-facts.json?cdn=1',
+  )
+  assert.equal(
+    discoverCatalogUrl('<link rel="preload" href="/assets/abc123/country-facts.json" as="fetch">'),
+    '/assets/abc123/country-facts.json',
+  )
+  assert.equal(
+    discoverCatalogUrl('<html></html>', "const url='/data/geo/country-facts.json';"),
+    '/data/geo/country-facts.json',
+  )
+  assert.throws(() => discoverCatalogUrl('<html></html>'), /Missing country-facts\.json URL/)
+})
+
+test('buildWorldWarpSheet verifies answers and rejects date mismatches or missing answer keys', () => {
+  const { facts, factIds, todayRounds, mapsByRound, countryMeta } = makeBookAndMaps()
+  const day = '2026-12-12'
+
+  const sheet = buildWorldWarpSheet({
+    day,
+    daily: { facts: factIds, today: { day, rounds: todayRounds } },
+    book: { facts },
+    countryMeta,
+    mapsByRound,
+  })
+  assert.equal(sheet.editionId, day)
+  assert.equal(sheet.sourceDate, day)
+  assert.deepEqual(
+    (sheet.payload as { rounds: Array<{ correctIndex: number }> }).rounds.map((r) => r.correctIndex),
+    [2, 1, 3, 0, 2],
+  )
+
+  assert.throws(
+    () =>
+      buildWorldWarpSheet({
+        day,
+        daily: { facts: factIds, today: { day: '2026-12-13', rounds: todayRounds } },
+        book: { facts },
+        countryMeta,
+        mapsByRound,
+      }),
+    /expected 2026-12-12/,
+  )
+
+  const missingShareMaps = mapsByRound.map((m, idx) =>
+    idx === 0
+      ? {
+          ...m,
+          countries: Object.fromEntries(Object.entries(m.countries).map(([k, v]) => [k, { d: v.d }])),
+        }
+      : m,
+  )
+  assert.throws(
+    () =>
+      buildWorldWarpSheet({
+        day,
+        daily: { facts: factIds, today: { day, rounds: todayRounds } },
+        book: { facts },
+        countryMeta,
+        mapsByRound: missingShareMaps,
+      }),
+    /Missing targetShare answer key/,
+  )
+
+  assert.throws(
+    () =>
+      findVerifiedCorrectIndex(mapsByRound[0]!.countries, [
+        facts[0]!,
+        facts[1]!,
+        { ...facts[2]!, values: undefined as unknown as Record<string, number> },
+        facts[3]!,
+      ]),
+    /Missing World Warp answer values/,
+  )
+
+  assert.throws(
+    () =>
+      validatePublisherEdition('world-warp', day, {
+        ...sheet,
+        editionId: '2026-12-13',
+      }),
+    /edition date does not match/,
+  )
+
+  const badRoundPayload = structuredClone(sheet.payload) as { rounds: Array<{ correctIndex?: number }> }
+  delete badRoundPayload.rounds[0]!.correctIndex
+  assert.throws(() =>
+    validatePublisherEdition('world-warp', day, {
+      ...sheet,
+      payload: badRoundPayload,
+    }),
+  )
 })

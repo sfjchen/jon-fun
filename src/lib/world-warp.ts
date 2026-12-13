@@ -21,7 +21,7 @@ export type WorldWarpChoice = {
 export type WorldWarpCountry = {
   d: string
   enlarged?: boolean
-  targetShare?: number
+  targetShare?: number | null
 }
 
 export type WorldWarpCountryMeta = {

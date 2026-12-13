@@ -205,6 +205,19 @@ function useLocalPref(key: string, defaultValue: boolean): [boolean, () => void]
   return [value, toggle]
 }
 
+/** Tracks whether the phone fold layout (<= 900px) collapses choices until opened. */
+function useNarrowFold(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const mql = window.matchMedia('(max-width: 900px)')
+      mql.addEventListener('change', cb)
+      return () => mql.removeEventListener('change', cb)
+    },
+    () => window.matchMedia('(max-width: 900px)').matches,
+    () => false,
+  )
+}
+
 /** Tracks whether results remain queued locally for sync status accuracy. */
 function usePendingSync(): boolean {
   return useSyncExternalStore(
@@ -896,6 +909,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   const [shareFallback, setShareFallback] = useState<string | null>(null)
   const [flat, toggleFlat] = useLocalPref(FLAT_KEY, false)
   const [showBorders, toggleBorders] = useLocalPref(BORDERS_KEY, true)
+  const isNarrowFold = useNarrowFold()
   const pendingSync = usePendingSync()
   const savedRef = useRef(initialPicks.length >= STATLAS_ROUNDS)
 
@@ -1019,12 +1033,19 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                 type="button"
                 className="sg-btn sg-toggle"
                 aria-expanded={foldOpen}
-                onClick={() => setFoldOpen((o) => !o)}
+                onClick={() => {
+                  if (foldOpen) setInfoStat(null)
+                  setFoldOpen((o) => !o)
+                }}
               >
                 {foldOpen ? 'Hide choices' : 'Show choices'}
               </button>
               <div className="sg-fold">
-                <div className="sg-fold-in">
+                <div
+                  className="sg-fold-in"
+                  inert={isNarrowFold && !foldOpen}
+                  aria-hidden={isNarrowFold && !foldOpen ? true : undefined}
+                >
                   <div className="sg-choices">
                     {currentRound!.choices.map((choice) => {
                       const isAnswer = choice.id === currentRound!.answer.id
@@ -1060,7 +1081,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                     })}
                   </div>
 
-                  <div className="sg-verdict" data-hidden={!answered}>
+                  <div className="sg-verdict" data-hidden={!answered} inert={!answered} aria-hidden={!answered}>
                     <div className="sg-verdict-row">
                       <p>
                         {answered &&
