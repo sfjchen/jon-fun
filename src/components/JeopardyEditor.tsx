@@ -388,10 +388,19 @@ export default function JeopardyEditor({
                     color: 'var(--ink-text)',
                   }}
                   draggable
-                  onDragStart={() => setDragCol(colIndex)}
+                  onDragStart={(e) => {
+                    // Carries no text, so a drop on a header's title box can't paste the dragged title into it.
+                    e.dataTransfer.clearData()
+                    e.dataTransfer.setData('application/x-jeopardy-col', String(colIndex))
+                    e.dataTransfer.effectAllowed = 'move'
+                    setDragCol(colIndex)
+                  }}
+                  onDragEnd={() => setDragCol(null)}
                   onDragOver={(e) => e.preventDefault()}
-                  onDrop={() => {
-                    reorderColumns(dragCol as number, colIndex)
+                  onDrop={(e) => {
+                    // Stops the browser's own drop, which typed the dragged text into the title box under it.
+                    e.preventDefault()
+                    if (dragCol !== null) reorderColumns(dragCol, colIndex)
                     setDragCol(null)
                   }}
                 >
