@@ -4,7 +4,7 @@ import { siteDay, validDay } from '@/lib/daily'
 import { GUEST } from '@/lib/results'
 import { supabaseAdmin } from '@/lib/supabase'
 import { crosswordFirstDay, crosswordForDay, type CrosswordPuzzle } from './crossword'
-import { cellEntry, type Room, type RoomGame } from './types'
+import { cellEntry, MINI_TITLE, type Room, type RoomGame } from './types'
 
 type StoredPuzzle = { game: 'crossword'; board: CrosswordPuzzle }
 /** A seat in a room. `words` lists the clues (`12 Across`) this seat filled in, right or wrong, that are still filled. */
@@ -90,7 +90,28 @@ function publicRoom(row: Row): Room {
     words.set(who, (words.get(who) ?? 0) + wordCount(row, player))
   }
   const players = [...words].map(([name, words]) => ({ name, words }))
-  const { date, title, credit, creditUrl, editionId, width, height, blocks, circles, clues } = puzzle.board
+  const {
+    date,
+    title,
+    themeTitle,
+    credit,
+    creditUrl,
+    editor,
+    copyright,
+    relatedUrl,
+    editionId,
+    width,
+    height,
+    blocks,
+    circles,
+    shades,
+    external,
+    notes,
+    overlays,
+    clues,
+    nytV,
+  } = puzzle.board
+  const visibleOverlays = solved ? overlays : overlays?.beforeStart ? { beforeStart: overlays.beforeStart } : undefined
   return {
     id,
     puzzle: {
@@ -98,13 +119,22 @@ function publicRoom(row: Row): Room {
       board: {
         date,
         title,
+        ...(themeTitle && { themeTitle }),
         credit,
         ...(creditUrl && { creditUrl }),
+        ...(editor && { editor }),
+        ...(copyright && { copyright }),
+        ...(relatedUrl && { relatedUrl }),
         ...(editionId && { editionId }),
         width,
         height,
         blocks,
-        ...(circles && { circles }),
+        ...(circles?.length && { circles }),
+        ...(shades?.length && { shades }),
+        ...(external?.length && { external }),
+        ...(notes?.length && { notes }),
+        ...(visibleOverlays && { overlays: visibleOverlays }),
+        ...(nytV && { nytV }),
         clues,
       },
     },
@@ -120,6 +150,28 @@ async function loadRoom(id: string): Promise<Row | null> {
   const { data, error } = await supabaseAdmin.from('puzzle_rooms').select().eq('id', id).maybeSingle()
   if (error) throw new RoomError('Room storage is unavailable.', 503)
   return data as Row | null
+}
+
+/** Upgrades rooms created before full NYT metadata (circles, shades, notes, relatives, alternatives) was stored. */
+async function maybeEnrichRoom(row: Row): Promise<Row> {
+  const board = row.puzzle.board
+  const mini = board.title === MINI_TITLE
+  if (board.nytV || (!mini && board.date <= '2026-11-28')) return row
+  try {
+    const fresh = await crosswordForDay(board.date, mini)
+    if (
+      fresh.width !== board.width ||
+      fresh.height !== board.height ||
+      fresh.solution.join() !== board.solution.join()
+    ) {
+      return row
+    }
+    const puzzle: StoredPuzzle = { game: 'crossword', board: fresh }
+    await supabaseAdmin.from('puzzle_rooms').update({ puzzle }).eq('id', row.id)
+    return { ...row, puzzle }
+  } catch {
+    return row
+  }
 }
 
 async function getPuzzle(game: RoomGame, day: string, mini: boolean): Promise<StoredPuzzle> {
@@ -157,7 +209,11 @@ export async function createRoom(input: z.infer<typeof createRoomBody>) {
   const mini = input.mini ?? false
   const id = sharedRoomId(group, game, day, mini)
   const join = () => updateRoom(id, { action: 'join', name, seat, device, game })
-  if (await loadRoom(id)) return join()
+  const existing = await loadRoom(id)
+  if (existing) {
+    await maybeEnrichRoom(existing)
+    return join()
+  }
   const puzzle = await getPuzzle(game, day, mini)
   const { data, error } = await supabaseAdmin
     .from('puzzle_rooms')
@@ -172,7 +228,21 @@ export async function createRoom(input: z.infer<typeof createRoomBody>) {
 export async function readRoom(id: string) {
   const row = await loadRoom(id)
   if (!row) throw new RoomError('Room not found.', 404)
-  return publicRoom(row)
+  return publicRoom(await maybeEnrichRoom(row))
+}
+
+/** Checks whether a player's square entry matches the primary answer or an NYT-approved alternative. */
+function cellMatches(
+  cell: number,
+  entry: string | undefined,
+  solution: readonly (string | null | undefined)[],
+  alternatives?: Record<number, string[]>,
+): boolean {
+  const answer = solution[cell]
+  if (!answer) return true
+  const value = entry ?? ''
+  if (value === answer) return true
+  return Boolean(alternatives?.[cell]?.includes(value))
 }
 
 /**
@@ -194,12 +264,13 @@ export function creditWords<
   after: Record<number, string>,
   actor: { seat: string },
   solution: readonly (string | null | undefined)[] = [],
+  alternatives?: Record<number, string[]>,
 ): P[] {
   const label = (clue: { number: number | string; direction: string }) => `${clue.number} ${clue.direction}`
   const text = (grid: Record<number, string>, clue: { cells: number[] }) =>
     clue.cells.every((cell) => grid[cell]) ? clue.cells.map((cell) => grid[cell]).join('|') : ''
   const correct = (grid: Record<number, string>, clue: { cells: number[] }) =>
-    clue.cells.every((cell) => grid[cell] && grid[cell] === solution[cell])
+    clue.cells.every((cell) => Boolean(solution[cell]) && cellMatches(cell, grid[cell], solution, alternatives))
   const open = new Set(clues.filter((clue) => !text(after, clue)).map(label))
   // Each word that is now full with letters it did not have before, and the seat that first put those letters in.
   const changed = new Map<string, string>()
@@ -284,16 +355,20 @@ function apply(row: Row, action: z.infer<typeof roomAction>): Change | null {
   if (row.solved) return null
 
   const entries = { ...row.entries }
-  const { solution, clues } = row.puzzle.board
+  const { solution, alternatives, clues } = row.puzzle.board
   for (const edit of action.edits) {
     if (!solution[edit.cell]) throw new RoomError('Choose an open square.', 422)
     if (edit.value) entries[edit.cell] = edit.value
     else delete entries[edit.cell]
   }
-  const players = creditWords(row.players, clues, row.entries, entries, player, solution).map((p) =>
+  const players = creditWords(row.players, clues, row.entries, entries, player, solution, alternatives).map((p) =>
     p.seat === player.seat ? { ...p, seq: action.seq } : p,
   )
-  return { players, entries, solved: solution.every((answer, cell) => !answer || entries[cell] === answer) }
+  return {
+    players,
+    entries,
+    solved: solution.every((_, cell) => cellMatches(cell, entries[cell], solution, alternatives)),
+  }
 }
 
 export async function updateRoom(id: string, action: z.infer<typeof roomAction>) {

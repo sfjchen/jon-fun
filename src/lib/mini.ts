@@ -1,13 +1,29 @@
 /** Mini grid, entry checks and active solve clock shared by the player and score verifier. */
 export type MiniPuzzle = {
   date: string
+  themeTitle?: string
   constructors: string[]
+  editor?: string
   copyright: string
+  relatedUrl?: string
   width: number
   height: number
   cells: (string | null)[]
   alternatives?: Record<number, string[]>
-  clues: { number: string; direction: string; text: string; cells: number[]; answer: string }[]
+  circles?: number[]
+  shades?: number[]
+  external?: number[]
+  notes?: { text: string; spoiler?: boolean }[]
+  overlays?: { beforeStart?: string; afterSolve?: string }
+  clues: {
+    number: string
+    direction: string
+    text: string
+    formatted?: string
+    relatives?: string[]
+    cells: number[]
+    answer: string
+  }[]
 }
 
 /** Matches the cell's published answer or one of its published alternatives. */

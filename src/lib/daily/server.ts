@@ -104,7 +104,15 @@ export async function dailyPuzzle(
     // The solution stays on the server: rooms check entries against it.
     const { crosswordForDay } = await import('@/lib/puzzle-rooms/crossword')
     const board = await crosswordForDay(day, false)
-    const puzzle = Object.fromEntries(Object.entries(board).filter(([key]) => key !== 'solution'))
+    const puzzle = Object.fromEntries(
+      Object.entries(board)
+        .filter(([key]) => key !== 'solution' && key !== 'alternatives')
+        .map(([key, value]) =>
+          key === 'overlays' && value && typeof value === 'object' && 'beforeStart' in value
+            ? [key, { beforeStart: value.beforeStart }]
+            : [key, value],
+        ),
+    )
     return { day, sourceDate: board.date, puzzle }
   }
   if (isNytGame(game)) return { day, sourceDate: day, puzzle: await nytPuzzle(game, day) }

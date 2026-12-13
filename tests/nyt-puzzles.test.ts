@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { normalizeNytPuzzle } from '../src/lib/daily/nyt-puzzles'
+import { normalizeNytPuzzle, sanitizeNytMarkup } from '../src/lib/daily/nyt-puzzles'
 
 const date = '2026-11-19'
 test('Wordle uses publication date and puzzle number, never answer-list rotation', () => {
@@ -49,6 +49,12 @@ test('Mini preserves grid crossings, clue directions, rebuses and exact clue tex
   const result = normalizeNytPuzzle('mini', p, date)
   assert('clues' in result && result.clues[0]?.answer === 'THE' && result.clues[0]?.text === 'First clue')
   assert.throws(() => normalizeNytPuzzle('mini', { ...p, publicationDate: '2026-11-18' }, date))
+  assert.equal(
+    sanitizeNytMarkup(
+      '<em>Hi</em> <img src="https://static01.nyt.com/a.png" onerror="x" alt="pic"><img src="https://evil.example/x.png"><script>bad()</script>',
+    ),
+    '<i>Hi</i> <img src="https://static01.nyt.com/a.png" alt="pic">',
+  )
 })
 test('Connections retains official category levels and the original 16 tile positions', () => {
   const categories = Array.from({ length: 4 }, (_, i) => ({

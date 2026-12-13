@@ -62,7 +62,7 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Space', 'Shuffle'],
     ['S', 'Copy the result, in Stats'],
   ],
-  crossword: GRID_KEYS,
+  crossword: [...GRID_KEYS, ['Shift+Esc', 'Pause'], ['S', 'Share the result, once solved']],
   kabloom: [
     ['Enter Space', 'Start the climb'],
     ['Enter', 'Send the answer, or send a suggestion again to confirm it'],

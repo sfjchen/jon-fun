@@ -2,20 +2,37 @@ export type CrosswordClue = {
   number: string
   direction: 'Across' | 'Down'
   text: string
+  formatted?: string
+  relatives?: string[]
   cells: number[]
+}
+
+export type CrosswordNote = {
+  text: string
+  spoiler?: boolean
 }
 
 export type CrosswordBoard = {
   date: string
   title: string
+  themeTitle?: string
   editionId?: string
   credit: string
   creditUrl?: string
+  editor?: string
+  copyright?: string
+  relatedUrl?: string
   width: number
   height: number
   blocks: boolean[]
   circles?: number[]
+  shades?: number[]
+  external?: number[]
+  notes?: CrosswordNote[]
+  overlays?: { beforeStart?: string; afterSolve?: string }
   clues: CrosswordClue[]
+  /** Marks NYT crosswords normalized with full metadata (circles, shades, relatives, notes, overlays, alternatives). */
+  nytV?: number
 }
 
 export type RoomPuzzle = { game: 'crossword'; board: CrosswordBoard }
@@ -53,9 +70,9 @@ export const MINI_TITLE = 'Daily Mini Crossword'
 export const roomTopic = (id: string) => `puzzle-room:${id}`
 export const validRoomId = (id: string) => /^[a-zA-Z0-9_-]{16}$/.test(id)
 
-export const cellEntry = /^[A-Z0-9&+.!?/-]{0,16}$/
+export const cellEntry = /^[A-Z0-9 &+.!?/$@#%*=:'—–-]{0,32}$/
 export const cleanCellEntry = (value: string) =>
   value
     .toUpperCase()
-    .replace(/[^A-Z0-9&+.!?/-]/g, '')
-    .slice(0, 16)
+    .replace(/[^A-Z0-9 &+.!?/$@#%*=:'—–-]/g, '')
+    .slice(0, 32)
