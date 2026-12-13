@@ -89,6 +89,16 @@ export function extractAssets(html: string, baseUrl: string): { scripts: string[
   return { scripts: [...scripts].sort(), stylesheets: [...stylesheets].sort() }
 }
 
+/**
+ * Lists the puzzle ids that dailyorbs.com's stylesheet styles and the site's Orbs stylesheet does not. Each new
+ * publisher puzzle ships its own phone layout rules, and a puzzle without its rules overflows a phone screen.
+ */
+export function missingOrbsPuzzleCss(upstream: string, ours: string): string[] {
+  const ids = (css: string) => new Set([...css.matchAll(/data-puzzle-id=['"]?([\w-]+)/g)].map((m) => m[1]!))
+  const have = ids(ours)
+  return [...ids(upstream)].filter((id) => !have.has(id)).sort()
+}
+
 /** Extracts sorted unique top-level CSS rule/at-rule headers (selectors, @keyframes, @media) from a stylesheet. */
 export function extractCssRuleNames(css: string): string[] {
   const cleaned = css.replace(/\/\*[\s\S]*?\*\//g, '')

@@ -11,6 +11,7 @@ import {
   extractAssets,
   extractCssRuleNames,
   extractScriptTokens,
+  missingOrbsPuzzleCss,
   validateCapturedDirectory,
   WATCH_GAMES,
   type WatchSnapshot,
@@ -105,4 +106,10 @@ test('validateCapturedDirectory passes on real captured edition and fails loudly
   } finally {
     rmSync(tmp, { recursive: true, force: true })
   }
+})
+
+test('missingOrbsPuzzleCss names publisher puzzles the Orbs stylesheet has no rules for', () => {
+  const upstream =
+    '[data-puzzle-id=old] .cat-btn{width:1px}@media (max-width:640px){[data-puzzle-id=new-ii] .cat-btn{width:1px}}'
+  assert.deepEqual(missingOrbsPuzzleCss(upstream, "[data-puzzle-id='old'] .cat-btn {}"), ['new-ii'])
 })

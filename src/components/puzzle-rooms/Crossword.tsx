@@ -289,7 +289,7 @@ function CrosswordGrid({
         </p>
       </div>
       <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.85fr)]">
-        <section ref={area} aria-label="Crossword board">
+        <section ref={area} aria-label="Crossword board" className="touch-manipulation">
           <div
             ref={bar}
             className="sticky top-0 z-10 mb-2 flex min-h-12 items-center gap-2 rounded-md bg-[var(--ink-paper)] px-1 py-2"

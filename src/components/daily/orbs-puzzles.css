@@ -1632,6 +1632,18 @@
     padding-inline: 0.2rem;
   }
 }
+[data-puzzle-id='flyover--v1001'] .bijection-container .bijection-pair-text {
+  display: block;
+}
+@media (max-width: 600px) {
+  [data-puzzle-id='flyover--v1001'] .bijection-container {
+    --text-base: clamp(14px, 4vw, 16px);
+  }
+  [data-puzzle-id='flyover--v1001'] .bijection-card {
+    padding-inline: 0.2rem;
+  }
+}
+
 [data-puzzle-id='forms-of-worship-ii'] .tile-header-explanation > p:nth-child(2) {
   display: none;
 }
@@ -2029,6 +2041,28 @@
 [data-puzzle-id='it-ends-with-usk--v1'] .clue-reveal .answer-slot-found {
   font-weight: 600;
 }
+[data-puzzle-id='job-or-jab-ii'] .cat-popover-side-by-side {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+[data-puzzle-id='job-or-jab-ii'] .cat-btn-with-count {
+  align-items: stretch;
+}
+[data-puzzle-id='job-or-jab-ii'] .cat-btn {
+  width: 100%;
+}
+@media (pointer: coarse) and (max-width: 480px) {
+  [data-puzzle-id='job-or-jab-ii'] .cat-row-main {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.4rem;
+  }
+  [data-puzzle-id='job-or-jab-ii'] .cat-popover,
+  [data-puzzle-id='job-or-jab-ii'] .cat-chip {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
 [data-puzzle-id='landform-or-lunch'] .cat-btn-with-count:nth-child(2) .cat-btn-label {
   padding-inline: 1ch;
 }
@@ -2039,6 +2073,42 @@
   opacity: 0.4;
   margin-top: 0.4rem;
 }
+[data-puzzle-id='law-and-order-ii'] .tile-header-description {
+  text-wrap: balance;
+}
+[data-puzzle-id='law-and-order-ii'] .cat-btn-label {
+  font-size: clamp(0.75rem, 3.5vw, 0.9375rem);
+  line-height: 1.15;
+  text-align: center;
+}
+[data-puzzle-id='law-and-order-ii'] .cat-btn-label strong {
+  font-size: 1.15em;
+}
+@media (max-width: 640px) {
+  [data-puzzle-id='law-and-order-ii'] .cat-list > li + li .cat-row-main {
+    border-top-color: var(--base-medium);
+  }
+  [data-puzzle-id='law-and-order-ii'] .cat-row-main {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.45rem;
+  }
+  [data-puzzle-id='law-and-order-ii'] .cat-chip,
+  [data-puzzle-id='law-and-order-ii'] .cat-popover {
+    grid-area: 2 / 1;
+    justify-self: start;
+  }
+  [data-puzzle-id='law-and-order-ii'] .cat-popover {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  [data-puzzle-id='law-and-order-ii'] .cat-btn {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 0.2rem;
+  }
+}
+
 [data-puzzle-id='lessons-in-meme-culture-ii'] .clue-row + .clue-row {
   margin-top: 1rem;
 }
@@ -2366,6 +2436,55 @@
     min-width: 5.5rem;
   }
 }
+[data-puzzle-id='postcards-xviii'] .tile-header-explanation {
+  display: none;
+}
+@media (max-width: 767px) and (any-pointer: coarse) {
+  [data-puzzle-id='postcards-xviii'] .tile-header-explanation {
+    display: block;
+  }
+}
+[data-puzzle-id='postcards-xviii'] .bijection-container {
+  --postcards-selected-image-width: min(clamp(296px, 44vw, 380px), calc(100vw - 76px));
+}
+[data-puzzle-id='postcards-xviii'] .bijection-strip {
+  flex-direction: column;
+  gap: 0.5rem;
+}
+[data-puzzle-id='postcards-xviii'] .bijection-strip-slot {
+  flex: none;
+  width: 100%;
+  min-height: 2rem;
+}
+[data-puzzle-id='postcards-xviii'] .bijection-strip-slot-a {
+  min-height: 2.5rem;
+}
+[data-puzzle-id='postcards-xviii'] .bijection-strip-arrow {
+  display: none;
+}
+[data-puzzle-id='postcards-xviii'] .bijection-strip-slot-b .bijection-card,
+[data-puzzle-id='postcards-xviii'] .bijection-strip-slot-b .bijection-card-text {
+  min-width: 0;
+  max-width: 100%;
+}
+[data-puzzle-id='postcards-xviii'] .bijection-strip .marker-image,
+[data-puzzle-id='postcards-xviii'] .bijection-matched .bijection-pair:not(.wrong, .neutral, .missed) .marker-image {
+  width: var(--postcards-selected-image-width) !important;
+  max-width: 100% !important;
+}
+[data-puzzle-id='postcards-xviii'] .bijection-pair-transit .bijection-pair-text,
+[data-puzzle-id='postcards-xviii']
+  .bijection-matched
+  .bijection-pair:not(.wrong, .neutral, .missed)
+  .bijection-pair-text {
+  display: block;
+  text-align: center;
+}
+[data-puzzle-id='postcards-xviii'] .bijection-pair-transit .marker-image,
+[data-puzzle-id='postcards-xviii'] .bijection-matched .bijection-pair:not(.wrong, .neutral, .missed) .marker-image {
+  margin-inline: auto !important;
+}
+
 [data-puzzle-id='road-trip-ii'] .clue-reveal {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -2406,6 +2525,54 @@
     line-height: 1.15;
   }
 }
+[data-puzzle-id='tools-of-the-trade-ii'] .tile-header-explanation > p:nth-child(2) {
+  display: none;
+}
+@media (max-width: 767px) and (any-pointer: coarse) {
+  [data-puzzle-id='tools-of-the-trade-ii'] .tile-header-explanation > p:nth-child(2) {
+    display: block;
+  }
+}
+[data-puzzle-id='tools-of-the-trade-ii'] .bijection-container {
+  --tool-selected-width: min(clamp(296px, 80vw, 480px), calc(100vw - 96px));
+}
+[data-puzzle-id='tools-of-the-trade-ii'] .bijection-strip {
+  flex-direction: column;
+  gap: 0.5rem;
+}
+[data-puzzle-id='tools-of-the-trade-ii'] .bijection-strip-slot {
+  flex: none;
+  width: 100%;
+  min-height: 2rem;
+}
+[data-puzzle-id='tools-of-the-trade-ii'] .bijection-strip-slot-a {
+  min-height: 2.5rem;
+}
+[data-puzzle-id='tools-of-the-trade-ii'] .bijection-strip-arrow {
+  display: none;
+}
+[data-puzzle-id='tools-of-the-trade-ii'] .bijection-strip-slot-b :is(.bijection-card, .bijection-card-text) {
+  min-width: 0;
+  max-width: 100%;
+}
+[data-puzzle-id='tools-of-the-trade-ii'] .bijection-strip .marker-image,
+[data-puzzle-id='tools-of-the-trade-ii']
+  .bijection-matched
+  .bijection-pair:not(.wrong, .neutral, .missed)
+  .marker-image {
+  width: var(--tool-selected-width) !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+}
+[data-puzzle-id='tools-of-the-trade-ii'] .bijection-pair-transit .bijection-pair-text,
+[data-puzzle-id='tools-of-the-trade-ii']
+  .bijection-matched
+  .bijection-pair:not(.wrong, .neutral, .missed)
+  .bijection-pair-text {
+  display: block;
+  text-align: center;
+}
+
 :is([data-puzzle-id='whats-missing--v1'], [data-puzzle-id='whats-playing--v1']) .cat-row-main {
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 0.75rem;

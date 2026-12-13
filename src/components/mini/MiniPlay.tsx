@@ -374,7 +374,9 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     <section className="space-y-3">
       {toolbar}
       {rebus && <p className="text-sm">Rebus: type several letters, then Enter. Escape exits.</p>}
-      <div ref={area} className="mx-auto w-full max-w-sm space-y-2">
+      {/* Manipulation stops iOS Safari's double-tap zoom, which ignores the page's maximum scale and fires when quick
+          taps land on a black square or cell border. Pinch zoom still works. */}
+      <div ref={area} className="mx-auto w-full max-w-sm touch-manipulation space-y-2">
         <div
           ref={bar}
           role="status"

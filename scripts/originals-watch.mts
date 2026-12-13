@@ -15,6 +15,7 @@ import {
   extractAssets,
   extractCssRuleNames,
   extractScriptTokens,
+  missingOrbsPuzzleCss,
   validateCapturedDirectory,
   WATCH_GAMES,
   type GameWatchEntry,
@@ -47,6 +48,9 @@ if (validateDir) {
   formatFailed = failures.length > 0
 }
 
+// Orbs puzzles that dailyorbs.com styles and orbs-puzzles.css lacks. Any one fails the run, so it is ported that day.
+let orbsCssMissing: string[] = []
+
 // 2. Capture today's scripts, stylesheets, rule blocks, script tokens, and data shapes (1 request at a time).
 const games: Record<string, GameWatchEntry> = {}
 for (const [game, url] of Object.entries(WATCH_GAMES)) {
@@ -63,7 +67,11 @@ for (const [game, url] of Object.entries(WATCH_GAMES)) {
     for (const cssPath of stylesheets.slice(0, 6)) {
       try {
         const cssRes = await get(new URL(cssPath, url).href)
-        if (cssRes.ok) cssRules[cssPath] = extractCssRuleNames(await cssRes.text())
+        if (!cssRes.ok) continue
+        const css = await cssRes.text()
+        cssRules[cssPath] = extractCssRuleNames(css)
+        if (game === 'orbs' && css.includes('data-puzzle-id'))
+          orbsCssMissing = missingOrbsPuzzleCss(css, readFileSync('src/components/daily/orbs-puzzles.css', 'utf8'))
       } catch {
         // Ignore transient single-asset fetch errors.
       }
@@ -131,4 +139,6 @@ for (const d of diffs) {
     )
 }
 
-process.exitCode = formatFailed ? 1 : failOnChange && diffs.length ? 2 : 0
+if (orbsCssMissing.length)
+  console.log(`ORBS PUZZLE CSS MISSING, run node scripts/port-orbs-css.mjs: ${orbsCssMissing.join(', ')}`)
+process.exitCode = formatFailed || orbsCssMissing.length ? 1 : failOnChange && diffs.length ? 2 : 0
