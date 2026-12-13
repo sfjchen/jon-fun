@@ -403,15 +403,27 @@ export default function AnthropeumPlay({ puzzle, dailyDay }: { puzzle: ArtifactD
                 {artifact.culture} · {artifact.objectDate}
               </p>
               <p>
-                <strong>{detail.total.toLocaleString()} / 10,000</strong>
+                <strong className="anthro-score-deposit">{detail.total.toLocaleString()} / 10,000</strong>
               </p>
-              <p>
-                Location: {detail.location.toLocaleString()}/5,000 ·{' '}
-                {detail.km === 0 ? 'inside the historical region' : `${detail.km.toLocaleString()} km from the region`}
-              </p>
-              <p>
-                Date: {detail.time.toLocaleString()}/5,000 · {detail.years} years outside the range
-              </p>
+              <div>
+                <p>
+                  Location: {detail.location.toLocaleString()}/5,000 ·{' '}
+                  {detail.km === 0
+                    ? 'inside the historical region'
+                    : `${detail.km.toLocaleString()} km from the region`}
+                </p>
+                <div className="anthro-score-bar-track" aria-hidden="true">
+                  <div className="anthro-score-bar-fill" style={{ width: `${(detail.location / 5000) * 100}%` }} />
+                </div>
+              </div>
+              <div>
+                <p>
+                  Date: {detail.time.toLocaleString()}/5,000 · {detail.years} years outside the range
+                </p>
+                <div className="anthro-score-bar-track" aria-hidden="true">
+                  <div className="anthro-score-bar-fill" style={{ width: `${(detail.time / 5000) * 100}%` }} />
+                </div>
+              </div>
               <details>
                 <summary className="cursor-pointer underline">About this artifact</summary>
                 <p className="mt-2">{artifact.description}</p>
@@ -601,7 +613,7 @@ export default function AnthropeumPlay({ puzzle, dailyDay }: { puzzle: ArtifactD
             role="dialog"
             aria-modal="true"
             aria-label="Artifact hints"
-            className="w-full max-w-sm border border-[#dcd2bc] bg-[#f7f3ea] p-6"
+            className="anthro-hint-sheet w-full max-w-sm border border-[#dcd2bc] bg-[#f7f3ea] p-6"
           >
             <div className="flex justify-between">
               <h3 className="anthro-eyebrow">Hints</h3>
