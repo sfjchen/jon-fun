@@ -850,7 +850,7 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
                   </label>
                   <button
                     aria-label="Dive · submit answer"
-                    className={button}
+                    className="krillion-dive-btn"
                     disabled={busy || previewing || remaining <= 0}
                   >
                     {busy ? 'Checking…' : 'DIVE'}
