@@ -46,13 +46,13 @@ export type ConnectionsCompletePayload = {
  */
 function tileText(word: string): string {
   const longest = Math.max(...word.split(/\s+/).map((w) => w.length))
-  if (longest <= 6) return 'text-[15px] sm:text-lg'
-  if (longest <= 8) return 'text-[13px] sm:text-base'
-  if (longest <= 10) return 'text-[11.5px] sm:text-[15px]'
-  return 'text-[10px] sm:text-sm'
+  if (longest <= 6) return 'text-[16px] sm:text-[20px]'
+  if (longest <= 8) return 'text-[14px] sm:text-[18px]'
+  if (longest <= 10) return 'text-[12px] sm:text-[16px]'
+  return 'text-[10.5px] sm:text-[14px]'
 }
 
-const pill = 'rounded-full border px-4 py-2.5 text-sm font-semibold transition active:scale-95 disabled:opacity-40'
+const pill = 'h-12 rounded-full border px-5 text-base font-semibold transition active:scale-95'
 
 export type ConnectionsBoardProps = {
   puzzle: ConnectionsPuzzle
@@ -84,8 +84,15 @@ export default function ConnectionsBoard({ puzzle, onComplete, initialProgress, 
   const [progress, setProgress] = useState<ConnectionsProgress>(() => initialProgress ?? { guesses: [], gaveUp: false })
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(() => new Set())
   const [shake, setShake] = useState(false)
+  const [poppingMistake, setPoppingMistake] = useState<number | null>(null)
+  const [shuffling, setShuffling] = useState(false)
+  const [bouncingGroup, setBouncingGroup] = useState<{ category: string; keys: Set<string> } | null>(null)
+  const [pulsingCategory, setPulsingCategory] = useState<string | null>(null)
   const [toast, setToast] = useState<string | null>(null)
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const bounceTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const pulseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const shuffleTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const finishedRef = useRef(false)
 
   const solved = useMemo(
@@ -99,16 +106,19 @@ export default function ConnectionsBoard({ puzzle, onComplete, initialProgress, 
   const mistakesRemaining = Math.max(0, MAX_MISTAKES - wrongGuesses)
 
   const revealed = useMemo(() => {
-    if (!done || won) return solved
+    const visibleSolved = bouncingGroup ? solved.filter((g) => g.category !== bouncingGroup.category) : solved
+    if (!done || won) return visibleSolved
     const rest = puzzle.groups.filter((g) => !solved.includes(g))
-    return [...solved, ...sortGroupsByDifficulty(rest)]
-  }, [done, won, solved, puzzle.groups])
+    return [...visibleSolved, ...sortGroupsByDifficulty(rest)]
+  }, [done, won, solved, puzzle.groups, bouncingGroup])
 
   const pool = useMemo(() => {
-    if (done) return []
-    const solvedKeys = new Set(solved.flatMap((g) => g.words.map(wordKey)))
+    if (done && !bouncingGroup) return []
+    const solvedKeys = new Set(
+      solved.filter((g) => g.category !== bouncingGroup?.category).flatMap((g) => g.words.map(wordKey)),
+    )
     return order.filter((t) => !solvedKeys.has(wordKey(t.word)))
-  }, [done, solved, order])
+  }, [done, solved, order, bouncingGroup])
 
   useEffect(() => {
     if (!done || finishedRef.current) return
@@ -123,7 +133,15 @@ export default function ConnectionsBoard({ puzzle, onComplete, initialProgress, 
     })
   }, [done, won, wrongGuesses, solved, onComplete, allTiles, progress])
 
-  useEffect(() => () => clearTimeout(toastTimer.current), [])
+  useEffect(
+    () => () => {
+      clearTimeout(toastTimer.current)
+      clearTimeout(bounceTimer.current)
+      clearTimeout(pulseTimer.current)
+      clearTimeout(shuffleTimer.current)
+    },
+    [],
+  )
 
   const flash = useCallback((msg: string) => {
     clearTimeout(toastTimer.current)
@@ -167,21 +185,38 @@ export default function ConnectionsBoard({ puzzle, onComplete, initialProgress, 
     }
 
     commit({ ...progress, guesses: [...progress.guesses, selectedWords] })
-    if (findMatchingGroup(puzzle.groups, selectedWords)) {
+    const matched = findMatchingGroup(puzzle.groups, selectedWords)
+    if (matched) {
+      clearTimeout(bounceTimer.current)
+      clearTimeout(pulseTimer.current)
       setSelectedKeys(new Set())
+      const reduced = typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (!reduced) {
+        setBouncingGroup({ category: matched.category, keys: new Set(matched.words.map(wordKey)) })
+        bounceTimer.current = setTimeout(() => {
+          setBouncingGroup(null)
+          setPulsingCategory(matched.category)
+          pulseTimer.current = setTimeout(() => setPulsingCategory(null), 350)
+        }, 600)
+      }
       return
     }
 
+    setPoppingMistake(mistakesRemaining - 1)
+    setTimeout(() => setPoppingMistake(null), 420)
     setShake(true)
-    setTimeout(() => setShake(false), 420)
+    setTimeout(() => setShake(false), 320)
     if (isOneAway(puzzle.groups, selectedWords)) flash('One away...')
-  }, [done, selectedKeys, pool, progress, puzzle.groups, commit, flash])
+  }, [done, selectedKeys, pool, progress, puzzle.groups, commit, flash, mistakesRemaining])
 
   const deselectAll = useCallback(() => setSelectedKeys(new Set()), [])
 
   const shufflePool = useCallback(() => {
     if (done) return
     setOrder((p) => shuffle(p))
+    clearTimeout(shuffleTimer.current)
+    setShuffling(true)
+    shuffleTimer.current = setTimeout(() => setShuffling(false), 1000)
   }, [done])
 
   useEffect(() => {
@@ -209,49 +244,73 @@ export default function ConnectionsBoard({ puzzle, onComplete, initialProgress, 
   })
 
   const neutral = puzzle.difficultyKnown === false
+  let bounceOrder = 0
   return (
-    <div className="relative mx-auto w-full max-w-[600px] space-y-3 select-none" data-testid="connections-board">
-      <style>{`@keyframes cx-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}
-        75%{transform:translateX(6px)}}
+    <div className="relative mx-auto w-full max-w-[624px] space-y-4 select-none" data-testid="connections-board">
+      <style>{`@keyframes cx-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+        @keyframes cx-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @keyframes cx-pulse{0%{transform:scale(1);z-index:4}40%,70%{transform:scale(1.2)}100%{transform:scale(1);z-index:4}}
+        @keyframes cx-pop{25%{transform:scale(1.2)}75%{transform:scale(.4)}100%{transform:scale(0)}}
+        @keyframes cx-textfade{0%{color:rgba(0,0,0,0)}100%{color:#121212}}
+        @keyframes cx-textfade-sel{0%{color:rgba(255,255,255,0)}100%{color:#fff}}
         @keyframes cx-reveal{0%{opacity:0;transform:scale(.92)}60%{opacity:1;transform:scale(1.025)}100%{opacity:1;transform:scale(1)}}
         .cx-reveal{animation:cx-reveal .38s cubic-bezier(.2,.8,.2,1) both}
-        @media(prefers-reduced-motion:reduce){.cx-reveal{animation:none}}`}</style>
+        .cx-pulse{animation:cx-pulse .3s linear both}
+        @media(prefers-reduced-motion:reduce){.cx-reveal,.cx-pulse{animation:none}}`}</style>
       {toast && (
         <div
           role="status"
-          className="absolute top-0 left-1/2 z-20 -translate-x-1/2 -translate-y-full rounded-md px-3 py-1.5 text-sm font-semibold"
-          style={{ background: '#121212', color: '#fff' }}
+          className="absolute top-0 left-1/2 z-20 -translate-x-1/2 -translate-y-full rounded px-3.5 py-2 text-sm leading-4 font-bold"
+          style={{
+            background: '#121212',
+            color: '#fff',
+            transition: 'opacity 300ms cubic-bezier(0.645, 0.045, 0.355, 1)',
+          }}
         >
           {toast}
         </div>
       )}
-      <div data-arrows="grab" className="grid grid-cols-4 gap-1.5 sm:gap-2">
-        {revealed.map((g) => (
-          <div
-            key={`${g.difficulty}-${g.category}`}
-            data-testid="connections-revealed-group"
-            title={neutral ? undefined : `Difficulty ${TIER_LABEL[g.difficulty]}`}
-            className="cx-reveal col-span-4 flex min-h-[72px] flex-col items-center justify-center rounded-md px-2 py-1 text-center sm:min-h-20"
-            style={{ backgroundColor: neutral ? '#d5dce4' : TIER_BG[g.difficulty], color: '#000' }}
-          >
-            <p className="text-sm font-bold uppercase sm:text-base">{g.category}</p>
-            <p className="text-xs uppercase sm:text-sm">{g.words.map(normalizeWord).join(', ')}</p>
-          </div>
-        ))}
+      <div data-arrows="grab" className="grid grid-cols-4 gap-2">
+        {revealed.map((g) => {
+          const isSolved = solved.includes(g)
+          const animClass = pulsingCategory === g.category ? 'cx-pulse' : isSolved ? '' : 'cx-reveal'
+          return (
+            <div
+              key={`${g.difficulty}-${g.category}`}
+              data-testid="connections-revealed-group"
+              title={neutral ? undefined : `Difficulty ${TIER_LABEL[g.difficulty]}`}
+              className={`${animClass} col-span-4 flex min-h-[84px] flex-col items-center justify-center rounded-[6px] px-2 py-1 text-center sm:min-h-[80px]`}
+              style={{ backgroundColor: neutral ? '#d5dce4' : TIER_BG[g.difficulty], color: '#121212' }}
+            >
+              <p className="text-base leading-6 font-bold uppercase sm:text-[20px]">{g.category}</p>
+              <p className="text-sm leading-5 uppercase sm:text-[18px]">{g.words.map(normalizeWord).join(', ')}</p>
+            </div>
+          )
+        })}
         {pool.map((t) => {
-          const sel = selectedKeys.has(wordKey(t.word))
+          const k = wordKey(t.word)
+          const isBouncing = bouncingGroup?.keys.has(k) ?? false
+          const sel = selectedKeys.has(k) || isBouncing
+          const bounceDelay = isBouncing ? `${bounceOrder++ * 0.1}s` : undefined
+          const anim = isBouncing
+            ? `cx-bounce .3s ease-in ${bounceDelay} 1`
+            : sel && shake
+              ? 'cx-shake .2s ease-in 1.5'
+              : shuffling
+                ? `${sel ? 'cx-textfade-sel' : 'cx-textfade'} 1s ease`
+                : undefined
           return (
             <button
-              key={`${wordKey(t.word)}-${t.word}`}
+              key={`${k}-${t.word}`}
               type="button"
               aria-pressed={sel}
               data-cx-tile
               onClick={() => toggleSel(t.word)}
-              className={`flex h-[72px] items-center justify-center rounded-md px-0.5 text-center leading-tight font-bold uppercase transition-colors focus:outline-none focus-visible:ring-2 sm:h-20 ${tileText(t.word)}`}
+              className={`flex h-[84px] items-center justify-center rounded-[6px] px-1 text-center leading-tight font-bold uppercase transition-colors focus:outline-none focus-visible:ring-2 sm:h-[80px] ${tileText(t.word)}`}
               style={{
                 backgroundColor: sel ? '#5a594e' : '#efefe6',
-                color: sel ? '#fff' : '#000',
-                animation: sel && shake ? 'cx-shake .2s 2' : undefined,
+                color: sel ? '#fff' : '#121212',
+                animation: anim,
               }}
             >
               {puzzle.tileImages?.[t.word] ? (
@@ -272,24 +331,32 @@ export default function ConnectionsBoard({ puzzle, onComplete, initialProgress, 
       {!done && (
         <>
           <div
-            className="flex items-center justify-center gap-2 text-sm"
+            className="flex items-center justify-center gap-2.5 text-base"
             aria-label={`${mistakesRemaining} mistakes remaining`}
           >
             Mistakes remaining:
-            {[0, 1, 2, 3].map((i) => (
-              <span
-                key={i}
-                className="h-3 w-3 rounded-full transition-opacity"
-                style={{ backgroundColor: '#5a594e', opacity: i < mistakesRemaining ? 1 : 0 }}
-              />
-            ))}
+            {[0, 1, 2, 3].map((i) => {
+              const alive = i < mistakesRemaining
+              const popping = i === poppingMistake
+              return (
+                <span
+                  key={i}
+                  className="h-4 w-4 rounded-full"
+                  style={{
+                    backgroundColor: '#5a594e',
+                    opacity: alive || popping ? 1 : 0,
+                    animation: popping ? 'cx-pop .4s ease-in forwards' : undefined,
+                  }}
+                />
+              )
+            })}
           </div>
-          <div className="flex justify-center gap-2">
+          <div className="flex justify-center gap-2.5">
             <button
               type="button"
               data-keys="Space"
               className={pill}
-              style={{ borderColor: 'currentColor' }}
+              style={{ backgroundColor: '#fff', borderColor: '#121212', color: '#121212' }}
               onClick={shufflePool}
             >
               Shuffle
@@ -297,7 +364,11 @@ export default function ConnectionsBoard({ puzzle, onComplete, initialProgress, 
             <button
               type="button"
               className={pill}
-              style={{ borderColor: 'currentColor' }}
+              style={
+                selectedKeys.size
+                  ? { backgroundColor: '#fff', borderColor: '#121212', color: '#121212' }
+                  : { backgroundColor: '#fff', borderColor: '#979797', color: '#8b8b8b' }
+              }
               data-keys="Backspace Escape"
               disabled={!selectedKeys.size}
               onClick={deselectAll}
@@ -312,8 +383,8 @@ export default function ConnectionsBoard({ puzzle, onComplete, initialProgress, 
               onClick={submit}
               style={
                 selectedKeys.size === 4
-                  ? { backgroundColor: 'var(--ink-text)', borderColor: 'var(--ink-text)', color: 'var(--ink-bg)' }
-                  : { borderColor: 'currentColor' }
+                  ? { backgroundColor: '#121212', borderColor: '#121212', color: '#fff' }
+                  : { backgroundColor: '#fff', borderColor: '#979797', color: '#8b8b8b' }
               }
             >
               Submit

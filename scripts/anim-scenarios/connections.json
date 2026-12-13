@@ -57,11 +57,11 @@
      "click": "button:has-text('Submit')"
     },
     {
-     "expect": "[data-testid=connections-revealed-group]:has-text('STINKY')"
-    },
-    {
      "capture": 1500,
      "mark": "correct-yellow"
+    },
+    {
+     "expect": "[data-testid=connections-revealed-group]:has-text('STINKY')"
     },
     {
      "click": "button[data-cx-tile]:has-text(\"CAST\")"
