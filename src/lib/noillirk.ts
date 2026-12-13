@@ -416,6 +416,26 @@ export function normalizeNoillirkAnswer(raw: string): string {
     .replace(ARTICLE_RE, '')
 }
 
+/** Extracts string entries from an optional accepted or aliases field on a prompt or entry. */
+function stringList(raw: unknown): string[] {
+  return Array.isArray(raw) ? raw.filter((item): item is string => typeof item === 'string') : []
+}
+
+/**
+ * Returns the canonical score-affecting projection of a Crowdict prompt for board hashing.
+ * Omits `accepted` when absent/empty so legacy board hashes stay identical.
+ */
+export function noillirkPromptScoreSpec(prompt: CrowdictPrompt): Record<string, unknown> {
+  const accepted = stringList((prompt as { accepted?: unknown }).accepted)
+  return {
+    id: prompt.id,
+    board: prompt.board ?? null,
+    top: prompt.top ?? null,
+    once: prompt.once ?? null,
+    ...(accepted.length > 0 ? { accepted } : {}),
+  }
+}
+
 /** Returns the known board entries for a prompt from its captured board or archived top-5 results, plus confirmed off-board answers. */
 export function noillirkPromptBoard(prompt: CrowdictPrompt): NoillirkBoardEntry[] {
   const entries: NoillirkBoardEntry[] = []
@@ -428,12 +448,12 @@ export function noillirkPromptBoard(prompt: CrowdictPrompt): NoillirkBoardEntry[
   }
   if (prompt.board && prompt.board.length > 0) {
     for (const entry of prompt.board) {
-      const aliases = (entry as { aliases?: unknown }).aliases
+      const aliases = stringList((entry as { aliases?: unknown }).aliases)
       pushEntry({
         aid: entry.aid,
         canonical: entry.canonical,
         band: entry.band,
-        ...(Array.isArray(aliases) ? { aliases: aliases.filter((a): a is string => typeof a === 'string') } : {}),
+        ...(aliases.length > 0 ? { aliases } : {}),
       })
     }
   } else if (prompt.top) {
@@ -445,11 +465,8 @@ export function noillirkPromptBoard(prompt: CrowdictPrompt): NoillirkBoardEntry[
   if (prompt.once) {
     pushEntry({ canonical: prompt.once, band: 0 })
   }
-  const accepted = (prompt as { accepted?: unknown }).accepted
-  if (Array.isArray(accepted)) {
-    for (const item of accepted) {
-      if (typeof item === 'string') pushEntry({ canonical: item, band: 0 })
-    }
+  for (const item of stringList((prompt as { accepted?: unknown }).accepted)) {
+    pushEntry({ canonical: item, band: 0 })
   }
   return entries
 }
@@ -818,9 +835,9 @@ export function noillirkTitle(rounds: readonly Pick<NoillirkRoundResult, 'band'>
   return 'Free Thinker'
 }
 
-/** Formats Crowdict's Sky Climb share summary (altitude, zone, 10 dots, title, link). */
+/** Formats Crowdict's Sky Climb share summary (altitude, zone, 10 dots, title, dated link). */
 export function noillirkShareText(
-  puzzle: { editionId: number | string },
+  puzzle: { editionId: number | string; date?: string },
   result: {
     rounds: readonly (Pick<NoillirkRoundResult, 'band' | 'people'> & { points?: number })[]
     score?: number
@@ -836,5 +853,6 @@ export function noillirkShareText(
   const zone = noillirkZone(score).name
   const title = noillirkTitle(result.rounds)
   const num = typeof puzzle.editionId === 'number' ? puzzle.editionId.toLocaleString('en-US') : puzzle.editionId
-  return `Noillirk #${num} · ${altitude}\n${zone}\n${dots}\n${title}\nsfjc.dev/games/noillirk`
+  const link = puzzle.date ? `sfjc.dev/games/noillirk?d=${puzzle.date}` : 'sfjc.dev/games/noillirk'
+  return `Noillirk #${num} · ${altitude}\n${zone}\n${dots}\n${title}\n${link}`
 }

@@ -1,6 +1,7 @@
 /** Checks exact-date Crowdict loading, normalization, input limits, band/weight scoring, percentile, share text and verifier replay. */
 
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import test from 'node:test'
 import {
   crowdictBoardVersion,
@@ -69,6 +70,13 @@ test('Noillirk scores all #1 answers to the 2500 cap on real 2026-12-01 board', 
     `Noillirk #${todayFixture.editionId} · 14.0 km\nThe Jet Stream\n🟡🟡🟡🟡🟡🟡🟡🟡🟡🟡\nMind Reader\nsfjc.dev/games/noillirk`,
   )
   assert.equal(noillirkSharedScore(share, '2026-12-01'), NOILLIRK_MAX_POINTS)
+
+  const datedShare = noillirkShareText({ editionId: 59, date: '2026-12-12' }, res)
+  assert.equal(
+    datedShare,
+    'Noillirk #59 · 14.0 km\nThe Jet Stream\n🟡🟡🟡🟡🟡🟡🟡🟡🟡🟡\nMind Reader\nsfjc.dev/games/noillirk?d=2026-12-12',
+  )
+  assert.equal(noillirkSharedScore(datedShare, '2026-12-12'), NOILLIRK_MAX_POINTS)
 })
 
 test('Noillirk applies weights [1,1,2,2,2,3,3,3,4,4], bands [10,25,50,75,100] and real 2026-12-01 board', () => {
@@ -686,4 +694,86 @@ test('Noillirk merges confirmed off-board answers onto 10-entry captures while p
     return new Response(null, { status: 404 })
   })
   await assert.rejects(noillirkForDay('2026-12-11', '123456789abc'), /Could not load Noillirk board version/)
+})
+
+test('Noillirk ties accepted off-board answers to boardVersion while preserving legacy saves and replays', async (t) => {
+  const basePrompts = todayPuzzle.prompts.map((p, idx) => ({
+    ...p,
+    id: `eu-${idx}`,
+  }))
+  const baseEdition = {
+    ...todayFixture,
+    editionId: 60,
+    sourceDate: '2026-12-13',
+    sourceUrl: 'https://crowdict.com/archive/60',
+    payload: { prompts: basePrompts },
+  }
+  const acceptedPrompts = basePrompts.map((p, idx) => (idx === 0 ? { ...p, accepted: ['Skopje'] } : p))
+  const acceptedEdition = {
+    ...baseEdition,
+    payload: { prompts: acceptedPrompts },
+  }
+
+  const baseVersion = crowdictBoardVersion(basePrompts)
+  const acceptedVersion = crowdictBoardVersion(acceptedPrompts)
+  assert.notEqual(baseVersion, acceptedVersion)
+  // Legacy boards without `accepted` retain their exact pre-existing boardVersion hash.
+  const legacyKey = todayPuzzle.prompts.map((p) => ({
+    id: p.id,
+    board: p.board ?? null,
+    top: p.top ?? null,
+    once: p.once ?? null,
+  }))
+  const legacyHash = createHash('sha256').update(JSON.stringify(legacyKey)).digest('hex').slice(0, 12)
+  assert.equal(crowdictBoardVersion(todayPuzzle.prompts), legacyHash)
+
+  const skopjeAnswers: (string | null)[] = ['Skopje', ...Array(9).fill(null)]
+
+  // Client agrees: 0 before adding `accepted`, 10 afterward.
+  const clientBefore = replayNoillirk(baseEdition.payload, skopjeAnswers)
+  const clientAfter = replayNoillirk(acceptedEdition.payload, skopjeAnswers)
+  assert.notEqual(typeof clientBefore, 'string')
+  assert.notEqual(typeof clientAfter, 'string')
+  if (typeof clientBefore === 'string' || typeof clientAfter === 'string') return
+  assert.equal(clientBefore.score, 0)
+  assert.equal(clientAfter.score, 10)
+
+  // Even if only the updated sheet (with `accepted`) is available, an old save pinned to `baseVersion` opens and replays at 0.
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-13.json')) return Response.json(acceptedEdition)
+    return new Response(null, { status: 404 })
+  })
+
+  const openedOldSave = await noillirkForDay('2026-12-13', baseVersion)
+  assert.equal(openedOldSave.boardVersion, baseVersion)
+  const replayedOldSave = replayNoillirk(openedOldSave, skopjeAnswers)
+  assert.notEqual(typeof replayedOldSave, 'string')
+  if (typeof replayedOldSave !== 'string') assert.equal(replayedOldSave.score, 0)
+
+  const verifiedBefore = await noillirkVerifier.check(
+    '2026-12-13',
+    noillirkVerifier.moves.parse({ answers: skopjeAnswers, boardVersion: baseVersion, matcherVersion: 2 }) as never,
+    {},
+  )
+  const verifiedAfter = await noillirkVerifier.check(
+    '2026-12-13',
+    noillirkVerifier.moves.parse({ answers: skopjeAnswers, boardVersion: acceptedVersion, matcherVersion: 2 }) as never,
+    {},
+  )
+  assert.equal(typeof verifiedBefore === 'object' ? verifiedBefore.score : -1, 0)
+  assert.equal(typeof verifiedAfter === 'object' ? verifiedAfter.score : -1, 10)
+
+  // Legacy verifier replay without matcherVersion also agrees on both board versions.
+  const legacyBefore = await noillirkVerifier.check(
+    '2026-12-13',
+    noillirkVerifier.moves.parse({ answers: skopjeAnswers, boardVersion: baseVersion }) as never,
+    {},
+  )
+  const legacyAfter = await noillirkVerifier.check(
+    '2026-12-13',
+    noillirkVerifier.moves.parse({ answers: skopjeAnswers, boardVersion: acceptedVersion }) as never,
+    {},
+  )
+  assert.equal(typeof legacyBefore === 'object' ? legacyBefore.score : -1, 0)
+  assert.equal(typeof legacyAfter === 'object' ? legacyAfter.score : -1, 10)
 })

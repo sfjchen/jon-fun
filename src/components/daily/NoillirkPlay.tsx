@@ -5,6 +5,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import Image from 'next/image'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import { logResult } from '@/lib/results'
 import {
@@ -43,6 +44,8 @@ import type { NoillirkPuzzle } from '@/lib/daily/noillirk'
 type Phase = 'ready' | 'playing' | 'reveal' | 'done'
 type RoundOutcomeReason = 'answer' | 'pass' | 'timeout'
 
+const NOILLIRK_RISE_MS = 900
+
 interface RevealState extends NoillirkRoundResult {
   reason: RoundOutcomeReason
   gainMeters: number
@@ -59,15 +62,28 @@ interface SavedRun {
   boardVersion?: string
 }
 
-const BAND_COLORS: Record<NoillirkBand, { bg: string; text: string }> = {
-  0: { bg: 'var(--band-0)', text: '#1c1a17' },
-  1: { bg: 'var(--band-1)', text: '#1c1a17' },
-  2: { bg: 'var(--band-2)', text: '#f6f0e1' },
-  3: { bg: 'var(--band-3)', text: '#1c1a17' },
-  4: { bg: 'var(--band-4)', text: '#f6f0e1' },
+const BAND_COLORS: Record<NoillirkBand, { bg: string; hex: string; text: string }> = {
+  0: { bg: 'var(--band-0)', hex: '#7D86A8', text: '#1c1a17' },
+  1: { bg: 'var(--band-1)', hex: '#3FB6E0', text: '#1c1a17' },
+  2: { bg: 'var(--band-2)', hex: '#9C7BFF', text: '#f6f0e1' },
+  3: { bg: 'var(--band-3)', hex: '#FF7A59', text: '#1c1a17' },
+  4: { bg: 'var(--band-4)', hex: '#FFC83D', text: '#1c1a17' },
 }
 
+const MISS_HEX = '#05081a'
 const TOTAL_DAILY_SCREENS = noillirkClimbScreen(NOILLIRK_MAX_POINTS)
+
+/** Tells whether the user enabled reduced motion via OS accessibility preferences. */
+function prefersReducedMotion(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
+}
+
+/** Formats an optional Crowdict category slug into a concise uppercase card label. */
+function formatCategoryLabel(category?: string): string | null {
+  if (!category) return null
+  const clean = category.replace(/[-_]+/g, ' ').trim()
+  return clean ? clean.toUpperCase() : null
+}
 
 /** Extracts an answer array from either a raw array or a `{ answers }` moves envelope. */
 function extractAnswers(raw: unknown): (string | null)[] | null {
@@ -168,14 +184,13 @@ function revealHeading(result: Pick<RevealState, 'band' | 'reason'>): string {
   return NOILLIRK_BANDS[result.band]!.name.toUpperCase()
 }
 
-/** Returns Crowdict's square status attribute for the 10-round top strip. */
-function squareKind(
+/** Returns the score band attribute for the 10-round top progress strip. */
+function squareBand(
   played: boolean,
   round: Pick<NoillirkRoundResult, 'band'> | undefined,
-): 'top' | 'board' | 'miss' | undefined {
+): string | undefined {
   if (!played || !round) return undefined
-  if (round.band === null) return 'miss'
-  return round.band === 4 ? 'top' : 'board'
+  return round.band === null ? 'miss' : String(round.band)
 }
 
 /** Renders original crisp pixel art of Crowdict's swimming krill suspended by three balloons. */
@@ -240,87 +255,339 @@ function PixelKrill({ climbed, refused }: { climbed?: boolean; refused?: boolean
   )
 }
 
-/** Renders the parallax vertical pixel panorama from forest pond to jet-stream stars based on points. */
+/** Renders three independent parallax pixel layers from forest pond to jet-stream stars. */
 function SkyClimbBackdrop({ points }: { points: number }) {
   const screenProgress = noillirkClimbScreen(points)
   const ratio = Math.max(0, Math.min(1, screenProgress / Math.max(TOTAL_DAILY_SCREENS, 1)))
-  const shiftPct = ratio * 58
+  const farShift = (ratio * 28).toFixed(2)
+  const midShift = (ratio * 58).toFixed(2)
+  const nearShift = (ratio * 92).toFixed(2)
 
   return (
-    <div className="nl-parallax" style={{ transform: `translateY(${shiftPct.toFixed(2)}%)` }}>
-      <svg
-        width="100%"
-        height="100%"
-        viewBox="0 0 400 960"
-        preserveAspectRatio="xMidYMax slice"
-        shapeRendering="crispEdges"
-      >
-        {/* Upper jet-stream stars and sunset haze */}
-        <rect x="34" y="42" width="3" height="3" fill="#f6f0e1" opacity="0.85" />
-        <rect x="120" y="74" width="2" height="2" fill="#ffd34d" opacity="0.9" />
-        <rect x="260" y="38" width="3" height="3" fill="#f6f0e1" opacity="0.8" />
-        <rect x="340" y="96" width="2" height="2" fill="#b6e6ee" opacity="0.9" />
-        <rect x="82" y="156" width="3" height="3" fill="#f6f0e1" opacity="0.7" />
-        <rect x="302" y="178" width="3" height="3" fill="#ffd34d" opacity="0.75" />
+    <div className="nl-backdrop-layers" aria-hidden="true">
+      {/* Far layer: stars, contrails, distant alpine peaks, and misty horizon */}
+      <div className="nl-parallax nl-layer-far" style={{ transform: `translateY(${farShift}%)` }}>
+        <svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 400 960"
+          preserveAspectRatio="xMidYMax slice"
+          shapeRendering="crispEdges"
+        >
+          <rect x="34" y="42" width="3" height="3" fill="#f6f0e1" opacity="0.85" />
+          <rect x="120" y="74" width="2" height="2" fill="#ffd34d" opacity="0.9" />
+          <rect x="260" y="38" width="3" height="3" fill="#f6f0e1" opacity="0.8" />
+          <rect x="340" y="96" width="2" height="2" fill="#b6e6ee" opacity="0.9" />
+          <rect x="82" y="156" width="3" height="3" fill="#f6f0e1" opacity="0.7" />
+          <rect x="302" y="178" width="3" height="3" fill="#ffd34d" opacity="0.75" />
+          <rect x="188" y="112" width="2" height="2" fill="#f6f0e1" opacity="0.65" />
 
-        {/* Airliner contrails and high peaks */}
-        <rect x="64" y="250" width="90" height="3" fill="#f6f0e1" opacity="0.4" />
-        <rect x="220" y="300" width="110" height="3" fill="#f6f0e1" opacity="0.35" />
-        <polygon points="0,470 75,380 155,455 245,355 335,440 400,395 400,520 0,520" fill="#2c4a86" opacity="0.55" />
-        <polygon points="245,355 215,392 275,392" fill="#f6f0e1" opacity="0.75" />
+          <rect x="64" y="250" width="90" height="3" fill="#f6f0e1" opacity="0.4" />
+          <rect x="220" y="300" width="110" height="3" fill="#f6f0e1" opacity="0.35" />
+          <polygon points="0,470 75,380 155,455 245,355 335,440 400,395 400,540 0,540" fill="#2c4a86" opacity="0.55" />
+          <polygon points="245,355 215,392 275,392" fill="#f6f0e1" opacity="0.75" />
 
-        {/* Mid-altitude clouds */}
-        <g fill="#f6f0e1" opacity="0.85">
-          <rect x="36" y="476" width="76" height="14" />
-          <rect x="50" y="464" width="44" height="12" />
-          <rect x="248" y="512" width="96" height="16" />
-          <rect x="268" y="498" width="54" height="14" />
-        </g>
+          <g fill="#1c5633" opacity="0.68">
+            <rect x="0" y="564" width="400" height="396" />
+            <rect x="66" y="544" width="64" height="26" />
+            <rect x="164" y="534" width="76" height="34" />
+            <rect x="266" y="548" width="68" height="22" />
+            <rect x="184" y="520" width="36" height="16" />
+          </g>
+        </svg>
+      </div>
 
-        {/* Treetop canopy clusters */}
-        <g fill="#164b36">
-          <rect x="0" y="612" width="112" height="348" />
-          <rect x="288" y="598" width="112" height="362" />
-          <rect x="18" y="592" width="74" height="24" />
-          <rect x="308" y="576" width="76" height="24" />
-          <rect x="44" y="576" width="36" height="18" />
-          <rect x="326" y="562" width="38" height="16" />
-        </g>
-        <g fill="#236a4a">
-          <rect x="0" y="644" width="134" height="210" />
-          <rect x="266" y="628" width="134" height="226" />
-          <rect x="134" y="676" width="28" height="44" />
-          <rect x="238" y="662" width="28" height="58" />
-          <rect x="112" y="728" width="46" height="62" />
-          <rect x="242" y="718" width="46" height="72" />
-        </g>
-        <g fill="#388b5b">
-          <rect x="12" y="662" width="48" height="28" />
-          <rect x="24" y="650" width="24" height="14" />
-          <rect x="336" y="646" width="48" height="28" />
-          <rect x="348" y="634" width="24" height="14" />
-          <rect x="58" y="732" width="42" height="26" />
-          <rect x="300" y="722" width="44" height="26" />
-        </g>
-        <g fill="#61b574">
-          <rect x="32" y="668" width="14" height="8" />
-          <rect x="352" y="652" width="14" height="8" />
-          <rect x="74" y="738" width="12" height="8" />
-          <rect x="312" y="728" width="12" height="8" />
-        </g>
+      {/* Mid layer: drifting clouds, sunbeams, and mid-ground emerald canopy */}
+      <div className="nl-parallax nl-layer-mid" style={{ transform: `translateY(${midShift}%)` }}>
+        <svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 400 960"
+          preserveAspectRatio="xMidYMax slice"
+          shapeRendering="crispEdges"
+        >
+          <g fill="#f6f0e1" opacity="0.82">
+            <rect x="36" y="456" width="76" height="14" />
+            <rect x="50" y="444" width="44" height="12" />
+            <rect x="248" y="496" width="96" height="16" />
+            <rect x="268" y="482" width="54" height="14" />
+            <rect x="130" y="352" width="64" height="12" opacity="0.65" />
+          </g>
+          <g fill="#7fd18b" opacity="0.18">
+            <polygon points="108,548 164,548 124,910 64,910" />
+            <polygon points="222,538 282,538 242,910 182,910" />
+          </g>
+          <g fill="#234d34" opacity="0.6">
+            <rect x="148" y="610" width="10" height="300" />
+            <rect x="196" y="590" width="12" height="320" />
+            <rect x="248" y="618" width="10" height="292" />
+          </g>
+          <g fill="#113820">
+            <rect x="0" y="592" width="136" height="368" />
+            <rect x="264" y="582" width="136" height="378" />
+            <rect x="18" y="570" width="96" height="28" />
+            <rect x="286" y="560" width="98" height="28" />
+            <rect x="44" y="554" width="48" height="18" />
+            <rect x="310" y="546" width="48" height="18" />
+            <rect x="128" y="620" width="42" height="62" />
+            <rect x="230" y="612" width="42" height="70" />
+          </g>
+        </svg>
+      </div>
 
-        {/* Forest trunks and dappled floor */}
-        <rect x="46" y="782" width="16" height="158" fill="#463325" />
-        <rect x="108" y="796" width="12" height="148" fill="#3a291d" />
-        <rect x="284" y="792" width="12" height="152" fill="#3a291d" />
-        <rect x="336" y="778" width="18" height="162" fill="#463325" />
-        <rect x="0" y="905" width="400" height="55" fill="#133d2e" />
-        <rect x="120" y="920" width="160" height="24" fill="#2d7a72" />
-        <rect x="148" y="926" width="54" height="4" fill="#8fd6b0" opacity="0.65" />
-        <rect x="218" y="934" width="38" height="4" fill="#8fd6b0" opacity="0.55" />
-      </svg>
+      {/* Near layer: foreground sunlit canopy clusters, tree trunks, ferns, and pond path */}
+      <div className="nl-parallax nl-layer-near" style={{ transform: `translateY(${nearShift}%)` }}>
+        <svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 400 960"
+          preserveAspectRatio="xMidYMax slice"
+          shapeRendering="crispEdges"
+        >
+          <g fill="#1d5c32">
+            <rect x="0" y="618" width="152" height="182" />
+            <rect x="248" y="608" width="152" height="192" />
+            <rect x="116" y="644" width="66" height="66" />
+            <rect x="218" y="636" width="66" height="74" />
+            <rect x="156" y="668" width="88" height="38" />
+            <rect x="8" y="594" width="84" height="28" />
+            <rect x="308" y="584" width="84" height="28" />
+          </g>
+          <g fill="#2b753e">
+            <rect x="10" y="628" width="104" height="58" />
+            <rect x="286" y="618" width="104" height="58" />
+            <rect x="104" y="660" width="64" height="44" />
+            <rect x="232" y="652" width="64" height="46" />
+            <rect x="42" y="704" width="92" height="56" />
+            <rect x="266" y="698" width="92" height="58" />
+            <rect x="164" y="684" width="72" height="26" />
+          </g>
+          <g fill="#42964c">
+            <rect x="18" y="638" width="54" height="28" />
+            <rect x="32" y="624" width="28" height="16" />
+            <rect x="326" y="628" width="56" height="28" />
+            <rect x="340" y="614" width="28" height="16" />
+            <rect x="116" y="672" width="38" height="22" />
+            <rect x="246" y="664" width="38" height="22" />
+            <rect x="58" y="716" width="52" height="28" />
+            <rect x="290" y="710" width="52" height="28" />
+          </g>
+          <g fill="#69bd61">
+            <rect x="32" y="644" width="20" height="10" />
+            <rect x="344" y="634" width="20" height="10" />
+            <rect x="126" y="678" width="16" height="8" />
+            <rect x="256" y="670" width="16" height="8" />
+            <rect x="74" y="724" width="20" height="10" />
+            <rect x="306" y="718" width="20" height="10" />
+          </g>
+          <g fill="#92da72">
+            <rect x="38" y="646" width="8" height="4" />
+            <rect x="350" y="636" width="8" height="4" />
+            <rect x="80" y="726" width="8" height="4" />
+            <rect x="312" y="720" width="8" height="4" />
+          </g>
+
+          <rect x="44" y="756" width="18" height="172" fill="#463325" />
+          <rect x="48" y="756" width="5" height="172" fill="#5e4532" />
+          <rect x="104" y="772" width="14" height="156" fill="#3a291d" />
+          <rect x="282" y="768" width="14" height="160" fill="#3a291d" />
+          <rect x="338" y="752" width="18" height="176" fill="#463325" />
+          <rect x="342" y="752" width="5" height="176" fill="#5e4532" />
+
+          <rect x="0" y="902" width="400" height="58" fill="#133d24" />
+          <g fill="#286e3b">
+            <rect x="14" y="892" width="44" height="14" />
+            <rect x="76" y="896" width="32" height="10" />
+            <rect x="292" y="894" width="36" height="12" />
+            <rect x="344" y="890" width="42" height="16" />
+          </g>
+          <rect x="116" y="918" width="168" height="26" fill="#2d7a72" />
+          <rect x="146" y="925" width="56" height="4" fill="#8fd6b0" opacity="0.65" />
+          <rect x="216" y="934" width="40" height="4" fill="#8fd6b0" opacity="0.55" />
+        </svg>
+      </div>
     </div>
   )
+}
+
+/** Draws a crisp Sky Climb PNG share card onto an offscreen canvas without revealing answers. */
+function renderNoillirkShareCardDataUrl(opts: {
+  edition: number | string
+  date: string
+  altitude: string
+  zoneName: string
+  sky: readonly [string, string]
+  score: number
+  topHits: number
+  title: string
+  rounds: readonly Pick<NoillirkRoundResult, 'band'>[]
+}): string | null {
+  if (typeof document === 'undefined') return null
+  const W = 900
+  const H = 1125
+  const canvas = document.createElement('canvas')
+  canvas.width = W
+  canvas.height = H
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return null
+
+  // Sky gradient background
+  const grad = ctx.createLinearGradient(0, 0, 0, H * 0.72)
+  grad.addColorStop(0, opts.sky[0])
+  grad.addColorStop(1, opts.sky[1])
+  ctx.fillStyle = grad
+  ctx.fillRect(0, 0, W, H)
+
+  // Pixel stars & distant mountain silhouettes
+  ctx.fillStyle = 'rgba(246, 240, 225, 0.7)'
+  const stars: readonly [number, number, number][] = [
+    [90, 96, 6],
+    [260, 148, 5],
+    [680, 108, 6],
+    [790, 184, 5],
+    [520, 82, 4],
+  ]
+  for (const [sx, sy, sz] of stars) {
+    ctx.fillRect(sx, sy, sz, sz)
+  }
+  ctx.fillStyle = 'rgba(20, 44, 34, 0.35)'
+  ctx.beginPath()
+  ctx.moveTo(0, 620)
+  ctx.lineTo(180, 510)
+  ctx.lineTo(360, 590)
+  ctx.lineTo(590, 470)
+  ctx.lineTo(790, 565)
+  ctx.lineTo(900, 515)
+  ctx.lineTo(900, 740)
+  ctx.lineTo(0, 740)
+  ctx.closePath()
+  ctx.fill()
+
+  // Pixel krill with 3 balloons on right side of hero
+  const px = 8
+  const ox = 612
+  const oy = 160
+  const drawPixel = (x: number, y: number, w: number, h: number, color: string) => {
+    ctx.fillStyle = color
+    ctx.fillRect(ox + x * px, oy + y * px, w * px, h * px)
+  }
+  drawPixel(4, 2, 4, 5, '#4dd0e1')
+  drawPixel(3, 3, 6, 3, '#4dd0e1')
+  drawPixel(11, 1, 4, 5, '#ff6f59')
+  drawPixel(10, 2, 6, 3, '#ff6f59')
+  drawPixel(18, 2, 4, 5, '#9c7bff')
+  drawPixel(17, 3, 6, 3, '#9c7bff')
+  drawPixel(6, 8, 1, 6, '#1c1a17')
+  drawPixel(12, 7, 1, 8, '#1c1a17')
+  drawPixel(18, 8, 1, 6, '#1c1a17')
+  drawPixel(11, 16, 7, 3, '#ffbe2e')
+  drawPixel(9, 17, 2, 3, '#ffa21f')
+  drawPixel(18, 17, 2, 2, '#ffd863')
+  drawPixel(17, 17, 1, 1, '#1c1a17')
+  drawPixel(8, 20, 4, 2, '#ff7a2f')
+
+  // Edition chip
+  ctx.fillStyle = '#e2a414'
+  ctx.beginPath()
+  ctx.roundRect(64, 72, 290, 46, 10)
+  ctx.fill()
+  ctx.fillStyle = '#1c1a17'
+  ctx.font = '800 22px system-ui, -apple-system, sans-serif'
+  const editionLabel = typeof opts.edition === 'number' ? opts.edition.toLocaleString('en-US') : opts.edition
+  ctx.fillText(`NOILLIRK #${editionLabel}`, 86, 103)
+
+  ctx.fillStyle = 'rgba(246, 240, 225, 0.88)'
+  ctx.font = '700 22px system-ui, -apple-system, sans-serif'
+  ctx.fillText(opts.date, 64, 158)
+
+  // Altitude + zone
+  ctx.fillStyle = '#f6f0e1'
+  ctx.font = '700 28px system-ui, -apple-system, sans-serif'
+  ctx.fillText('You climbed', 64, 250)
+
+  ctx.fillStyle = '#ffd34d'
+  ctx.font = '800 108px ui-monospace, Menlo, monospace'
+  ctx.fillText(opts.altitude, 64, 356)
+
+  ctx.fillStyle = '#f6f0e1'
+  ctx.font = '800 38px system-ui, -apple-system, sans-serif'
+  ctx.fillText(opts.zoneName, 64, 418)
+
+  ctx.fillStyle = 'rgba(246, 240, 225, 0.92)'
+  ctx.font = '600 26px system-ui, -apple-system, sans-serif'
+  ctx.fillText(
+    `${opts.score.toLocaleString('en-US')} points · ${opts.topHits} #1 ${opts.topHits === 1 ? 'answer' : 'answers'}`,
+    64,
+    466,
+  )
+
+  // Title badge
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.28)'
+  ctx.strokeStyle = 'rgba(246, 240, 225, 0.7)'
+  ctx.lineWidth = 3
+  ctx.beginPath()
+  ctx.roundRect(64, 496, 280, 50, 12)
+  ctx.fill()
+  ctx.stroke()
+  ctx.fillStyle = '#f6f0e1'
+  ctx.font = '800 22px system-ui, -apple-system, sans-serif'
+  ctx.fillText(opts.title.toUpperCase(), 86, 529)
+
+  // Warm cream bottom sheet
+  ctx.fillStyle = '#f6f0e1'
+  ctx.beginPath()
+  ctx.roundRect(0, 620, W, H - 620, [36, 36, 0, 0])
+  ctx.fill()
+
+  ctx.fillStyle = '#5e5848'
+  ctx.font = '800 22px system-ui, -apple-system, sans-serif'
+  ctx.fillText('CLASSIC CROWD · 10 ROUNDS', 64, 700)
+
+  // 10 colored band tiles (no answers)
+  const tileGap = 12
+  const tileW = (W - 128 - tileGap * 9) / 10
+  for (let i = 0; i < 10; i++) {
+    const r = opts.rounds[i]
+    ctx.fillStyle = r && r.band !== null ? BAND_COLORS[r.band].hex : MISS_HEX
+    ctx.beginPath()
+    ctx.roundRect(64 + i * (tileW + tileGap), 736, tileW, 74, 12)
+    ctx.fill()
+  }
+
+  // Band legend row
+  const legendItems = [
+    { label: '#1', color: BAND_COLORS[4].hex },
+    { label: 'Runner-up', color: BAND_COLORS[3].hex },
+    { label: 'Top 5', color: BAND_COLORS[2].hex },
+    { label: 'Top 10', color: BAND_COLORS[1].hex },
+    { label: 'Off board', color: BAND_COLORS[0].hex },
+    { label: 'Miss', color: MISS_HEX },
+  ]
+  let lx = 64
+  ctx.font = '700 20px system-ui, -apple-system, sans-serif'
+  for (const item of legendItems) {
+    ctx.fillStyle = item.color
+    ctx.beginPath()
+    ctx.roundRect(lx, 846, 18, 18, 5)
+    ctx.fill()
+    ctx.fillStyle = '#1c1a17'
+    ctx.fillText(item.label, lx + 26, 862)
+    lx += ctx.measureText(item.label).width + 48
+  }
+
+  // Footer link
+  ctx.fillStyle = '#ebe2cc'
+  ctx.beginPath()
+  ctx.roundRect(64, 938, W - 128, 108, 22)
+  ctx.fill()
+  ctx.fillStyle = '#1c1a17'
+  ctx.font = '800 28px system-ui, -apple-system, sans-serif'
+  ctx.fillText('Play this edition', 96, 984)
+  ctx.fillStyle = '#7a4f00'
+  ctx.font = '700 24px ui-monospace, Menlo, monospace'
+  ctx.fillText(`sfjc.dev/games/noillirk?d=${opts.date}`, 96, 1022)
+
+  return canvas.toDataURL('image/png')
 }
 
 /** Renders the desktop right-side altitude progress rail with upcoming landmark callout. */
@@ -346,8 +613,11 @@ function AltitudeRuler({ points }: { points: number }) {
   )
 }
 
-/** Renders Sky Climb's 30-second countdown timer bar and remaining-seconds readout. */
-function TimerBar({
+const CLOCK_RADIUS = 18
+const CLOCK_CIRCUMFERENCE = 2 * Math.PI * CLOCK_RADIUS
+
+/** Renders Sky Climb's circular 30-second countdown clock inside the answer dock. */
+function CircularTimer({
   active,
   seconds,
   fraction,
@@ -358,26 +628,30 @@ function TimerBar({
   fraction: number
   warn: boolean
 }) {
-  const pct = active ? Math.max(0, Math.min(100, fraction * 100)) : 0
-  const rowClass = ['nl-timer-row', warn && 'is-warn', !active && 'is-done'].filter(Boolean).join(' ')
+  const clamped = active ? Math.max(0, Math.min(1, fraction)) : 0
+  const dashOffset = CLOCK_CIRCUMFERENCE * (1 - clamped)
+  const clockClass = ['nl-clock', warn && 'is-warn', !active && 'is-done'].filter(Boolean).join(' ')
   return (
     <div
-      className={rowClass}
+      className={clockClass}
       role="timer"
       aria-label={active ? `${seconds} seconds remaining` : 'Round complete'}
       data-testid="climb-timer"
     >
-      <div
-        className="nl-timer-track"
-        role="progressbar"
-        aria-valuenow={active ? seconds : 0}
-        aria-valuemin={0}
-        aria-valuemax={NOILLIRK_ROUND_MS / 1000}
-        aria-label="Round countdown"
-      >
-        <div className="nl-timer-fill" style={{ width: `${pct.toFixed(1)}%` }} />
-      </div>
-      <span className="nl-timer-secs">{active ? `${seconds}s` : '0s'}</span>
+      <svg viewBox="0 0 44 44" className="nl-clock-ring" aria-hidden="true" focusable="false">
+        <circle className="nl-clock-track" cx="22" cy="22" r={CLOCK_RADIUS} fill="none" />
+        <circle
+          className="nl-clock-arc"
+          cx="22"
+          cy="22"
+          r={CLOCK_RADIUS}
+          fill="none"
+          transform="rotate(-90 22 22)"
+          strokeDasharray={CLOCK_CIRCUMFERENCE}
+          strokeDashoffset={dashOffset}
+        />
+      </svg>
+      <span className="nl-clock-secs">{active ? seconds : NOILLIRK_ROUND_MS / 1000}</span>
     </div>
   )
 }
@@ -405,12 +679,16 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const [msLeft, setMsLeft] = useState<number>(() =>
     initial?.phase === 'playing' && initial.remainingMs ? initial.remainingMs : NOILLIRK_ROUND_MS,
   )
+  const [isRising, setIsRising] = useState(false)
   const [revealMsLeft, setRevealMsLeft] = useState<number>(NOILLIRK_REVEAL_MS)
-  const [copied, setCopied] = useState(false)
+  const [copiedMode, setCopiedMode] = useState<'share' | 'challenge' | 'card' | null>(null)
+  const [shareCardUrl, setShareCardUrl] = useState<string | null>(null)
   const [showAllRounds, setShowAllRounds] = useState(false)
   const [climbedRound, setClimbedRound] = useState(false)
+  const [vvState, setVvState] = useState<{ open: boolean; maxH: number | null }>({ open: false, maxH: null })
 
   const inputRef = useRef<HTMLInputElement>(null)
+  const dockRef = useRef<HTMLFormElement>(null)
   const roundEndsAtRef = useRef<number>(0)
   const pausedRemainingRef = useRef<number | null>(null)
   const revealEndsAtRef = useRef<number>(0)
@@ -568,6 +846,9 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       revealEndsAtRef.current = 0
       pausedRevealRemainingRef.current = null
       setRevealMsLeft(NOILLIRK_REVEAL_MS)
+      const shouldRise = roundResult.points > 0 && !prefersReducedMotion()
+      setIsRising(shouldRise)
+      inputRef.current?.blur()
       setError(null)
       setInput('')
       setPhase('reveal')
@@ -585,6 +866,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
         revealEndsAtRef.current = 0
         pausedRevealRemainingRef.current = null
         setRevealMsLeft(NOILLIRK_REVEAL_MS)
+        setIsRising(false)
         setRoundIndex(idx)
         setInput('')
         setError(null)
@@ -605,6 +887,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       const clampedMs = Math.max(1000, Math.min(NOILLIRK_ROUND_MS, carryMs))
       roundDoneRef.current = false
       advancedRevealForRoundRef.current = null
+      setIsRising(false)
       setClimbedRound(false)
       setRoundIndex(idx)
       setInput('')
@@ -627,8 +910,12 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     [hasResolvedVersion, dailyDay, activePuzzle.boardVersion, matcherVersion],
   )
 
+  const skipRise = useCallback(() => {
+    setIsRising(false)
+  }, [])
+
   const advanceRound = useCallback(() => {
-    if (!hasResolvedVersion || phase !== 'reveal') return
+    if (!hasResolvedVersion || phase !== 'reveal' || isRising) return
     if (advancedRevealForRoundRef.current === roundIndex) return
     advancedRevealForRoundRef.current = roundIndex
     if (roundIndex >= NOILLIRK_ROUNDS - 1) {
@@ -646,7 +933,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     } else {
       startRound(roundIndex + 1)
     }
-  }, [hasResolvedVersion, phase, dailyDay, activePuzzle.boardVersion, matcherVersion, roundIndex, startRound])
+  }, [hasResolvedVersion, phase, isRising, dailyDay, activePuzzle.boardVersion, matcherVersion, roundIndex, startRound])
 
   const pauseToLanding = useCallback(() => {
     if (!hasResolvedVersion) return
@@ -665,6 +952,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
         boardVersion: activePuzzle.boardVersion,
       })
     } else if (phase === 'reveal') {
+      setIsRising(false)
       revealEndsAtRef.current = 0
       pausedRevealRemainingRef.current = null
     }
@@ -739,9 +1027,16 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     completeRound,
   ])
 
+  // Short ascent window before opening the reveal card; tappable to skip straight to reveal.
+  useEffect(() => {
+    if (!hasResolvedVersion || phase !== 'reveal' || !isRising) return
+    const id = setTimeout(() => setIsRising(false), NOILLIRK_RISE_MS)
+    return () => clearTimeout(id)
+  }, [hasResolvedVersion, phase, isRising])
+
   // Auto-advance countdown during reveal, paused while hidden and guarded against advancing more than once per round.
   useEffect(() => {
-    if (!hasResolvedVersion || phase !== 'reveal') return
+    if (!hasResolvedVersion || phase !== 'reveal' || isRising) return
     if (revealEndsAtRef.current <= 0) {
       revealEndsAtRef.current = Date.now() + NOILLIRK_REVEAL_MS
       pausedRevealRemainingRef.current = typeof document !== 'undefined' && document.hidden ? NOILLIRK_REVEAL_MS : null
@@ -775,23 +1070,58 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       clearInterval(id)
       document.removeEventListener('visibilitychange', syncVisibility)
     }
-  }, [hasResolvedVersion, phase, roundIndex, advanceRound])
+  }, [hasResolvedVersion, phase, isRising, roundIndex, advanceRound])
+
+  // Keeps the answer dock within the visual viewport when an on-screen mobile keyboard opens.
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.visualViewport) return
+    const vv = window.visualViewport
+    let raf = 0
+    const syncViewport = () => {
+      const keyboardOpen = window.innerHeight - vv.height > 80
+      setVvState({
+        open: keyboardOpen,
+        maxH: keyboardOpen ? Math.max(250, Math.round(vv.height - 64)) : null,
+      })
+    }
+    raf = requestAnimationFrame(syncViewport)
+    vv.addEventListener('resize', syncViewport)
+    vv.addEventListener('scroll', syncViewport)
+    return () => {
+      cancelAnimationFrame(raf)
+      vv.removeEventListener('resize', syncViewport)
+      vv.removeEventListener('scroll', syncViewport)
+    }
+  }, [])
 
   // Focuses the answer input whenever a round starts playing.
   useEffect(() => {
     if (hasResolvedVersion && phase === 'playing') {
-      inputRef.current?.focus()
+      inputRef.current?.focus({ preventScroll: true })
     }
   }, [hasResolvedVersion, phase, roundIndex])
 
-  // Supports Enter shortcut to start/resume or advance through reveals.
+  // Supports Enter shortcut to start/resume, skip the rise into reveal, or advance; Escape closes the share card.
   useEffect(() => {
     if (!hasResolvedVersion) return
     function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape' && shareCardUrl) {
+        e.preventDefault()
+        setShareCardUrl(null)
+        return
+      }
+      if (phase === 'reveal' && isRising && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          skipRise()
+        }
+        return
+      }
       if (e.key !== 'Enter' || e.repeat) return
       const target = e.target
       if (
         target instanceof HTMLElement &&
+        !target.closest('.nl-answer-dock') &&
         target.closest('button, a, input, select, textarea, [role="button"], [role="link"]')
       ) {
         return
@@ -806,7 +1136,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [hasResolvedVersion, phase, roundIndex, msLeft, startRound, advanceRound])
+  }, [hasResolvedVersion, phase, isRising, shareCardUrl, roundIndex, msLeft, startRound, skipRise, advanceRound])
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -831,27 +1161,72 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     completeRound(cleaned, 'answer')
   }
 
-  async function handleCopyShare() {
+  async function handleCopyShare(mode: 'share' | 'challenge' = 'share') {
     if (!replay) return
-    const text = noillirkShareText(activePuzzle, replay)
+    const editionDate = activePuzzle.date || dailyDay
+    const shareText = noillirkShareText({ editionId: edition, date: editionDate }, replay)
+    const text =
+      mode === 'challenge'
+        ? `Can you beat ${currentAltText} on Noillirk #${edition.toLocaleString('en-US')}?\n${shareText}`
+        : shareText
     try {
       await navigator.clipboard.writeText(text)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      setCopiedMode(mode)
+      setTimeout(() => setCopiedMode((prev) => (prev === mode ? null : prev)), 2000)
     } catch {
       // Clipboard unavailable
     }
   }
 
+  function handleOpenShareCard() {
+    if (!replay) return
+    const editionDate = activePuzzle.date || dailyDay
+    const url = renderNoillirkShareCardDataUrl({
+      edition,
+      date: editionDate,
+      altitude: currentAltText,
+      zoneName: currentZone.name,
+      sky: currentZone.sky,
+      score: replay.score,
+      topHits: replay.bands[4],
+      title: noillirkTitle(replay.rounds),
+      rounds: replay.rounds,
+    })
+    if (url) setShareCardUrl(url)
+  }
+
+  async function handleCopyCardImage() {
+    if (!shareCardUrl) return
+    try {
+      const res = await fetch(shareCardUrl)
+      const blob = await res.blob()
+      if (typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+        setCopiedMode('card')
+        setTimeout(() => setCopiedMode((prev) => (prev === 'card' ? null : prev)), 2000)
+        return
+      }
+    } catch {
+      // Fallback to text share when image clipboard write is unsupported
+    }
+    await handleCopyShare('share')
+  }
+
   const currentPrompt = activePuzzle.prompts[roundIndex]
+  const currentCategory = formatCategoryLabel(currentPrompt?.category)
   const currentWeight = NOILLIRK_WEIGHTS[roundIndex] ?? 1
   const secondsLeft = Math.ceil(msLeft / 1000)
   const revealSecondsLeft = Math.max(1, Math.ceil(revealMsLeft / 1000))
   const timerFraction = Math.max(0, Math.min(1, msLeft / NOILLIRK_ROUND_MS))
   const isTimerWarn = secondsLeft <= 10
   const roundClimbed = climbedRound || (lastRound?.points ?? 0) > 0
+  const showCorrection = Boolean(
+    lastRound?.canonical &&
+      lastRound.typed &&
+      lastRound.canonical.toLowerCase() !== lastRound.typed.trim().toLowerCase(),
+  )
   const topAnswers: NoillirkTopAnswer[] = useMemo(
-    () => (currentPrompt ? noillirkTopAnswers(currentPrompt) : []),
+    () => (currentPrompt ? noillirkTopAnswers(currentPrompt, 3) : []),
     [currentPrompt],
   )
   const hasSavedProgress = useMemo(
@@ -866,6 +1241,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const skyVars = {
     '--sky-top': currentZone.sky[0],
     '--sky-low': currentZone.sky[1],
+    ...(vvState.maxH ? { '--nl-vv-max': `${vvState.maxH}px` } : {}),
   } as React.CSSProperties
 
   const topHitsCount = replay ? replay.bands[4] : 0
@@ -876,7 +1252,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     return (
       <div className="mx-auto max-w-2xl" data-testid="noillirk-version-gate">
         <div className="nl-stage-shell">
-          <div className="nl-hero-backdrop" style={{ background: 'linear-gradient(180deg, #1d5c4a, #4aa077)' }}>
+          <div className="nl-hero-backdrop" style={{ background: 'linear-gradient(180deg, #1b4d2b, #5da863)' }}>
             <SkyClimbBackdrop points={0} />
             <div className="relative z-10 flex items-end justify-between gap-4">
               <div className="space-y-2.5">
@@ -930,7 +1306,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       {/* Ready / landing screen */}
       {phase === 'ready' && (
         <div className="nl-stage-shell">
-          <div className="nl-hero-backdrop" style={{ background: 'linear-gradient(180deg, #1d5c4a, #4aa077)' }}>
+          <div className="nl-hero-backdrop" style={{ background: 'linear-gradient(180deg, #1b4d2b, #5da863)' }}>
             <SkyClimbBackdrop points={0} />
             <div className="relative z-10 flex items-end justify-between gap-4">
               <div className="space-y-2.5">
@@ -979,7 +1355,12 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       {/* Active playing & reveal stage */}
       {(phase === 'playing' || phase === 'reveal') && currentPrompt && (
         <div className="nl-stage-shell">
-          <div className="nl-sky-canvas" style={skyVars}>
+          <div
+            className="nl-sky-canvas"
+            style={skyVars}
+            data-keyboard={vvState.open ? 'open' : undefined}
+            data-rising={phase === 'reveal' && isRising ? 'true' : undefined}
+          >
             <SkyClimbBackdrop points={displayPoints} />
 
             {/* Top HUD */}
@@ -1007,7 +1388,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                       key={i}
                       title={`Round ${i + 1} (${NOILLIRK_WEIGHTS[i]}x)`}
                       className="nl-square"
-                      data-kind={squareKind(played, r)}
+                      data-band={squareBand(played, r)}
                       aria-current={isCurrent ? 'step' : undefined}
                     />
                   )
@@ -1024,10 +1405,17 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             {/* Light question card */}
             <section className="nl-prompt-card" aria-label="Prompt">
               <div className="flex items-center justify-between gap-2">
-                <span className="nl-prompt-kicker">
-                  Question {roundIndex + 1} of {NOILLIRK_ROUNDS} · {currentWeight}×
-                </span>
-                <span className="text-xs font-bold text-[var(--ui-solo-text)] tabular-nums">
+                <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+                  {currentCategory && (
+                    <span className="nl-prompt-category" data-testid="prompt-category">
+                      {currentCategory}
+                    </span>
+                  )}
+                  <span className="nl-prompt-kicker">
+                    Question {roundIndex + 1} of {NOILLIRK_ROUNDS} · {currentWeight}×
+                  </span>
+                </div>
+                <span className="shrink-0 text-xs font-bold text-[var(--ui-solo-text)] tabular-nums">
                   {displayPoints.toLocaleString('en-US')} pts
                 </span>
               </div>
@@ -1035,8 +1423,20 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               <p className="nl-prompt-hint">The more people say it, the higher you go.</p>
             </section>
 
-            {/* Sky stage with visible krill ascent, optional desktop ruler, and reveal card */}
-            <div className={['nl-sky-stage', phase === 'reveal' && 'is-reveal'].filter(Boolean).join(' ')}>
+            {/* Sky stage with visible krill ascent, optional desktop ruler, stage-tap rise skip, and reveal card */}
+            <div
+              className={[
+                'nl-sky-stage',
+                phase === 'reveal' && !isRising && 'is-reveal',
+                phase === 'reveal' && isRising && 'is-rising',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              data-testid="sky-stage"
+              onClick={() => {
+                if (phase === 'reveal' && isRising) skipRise()
+              }}
+            >
               <AltitudeRuler points={displayPoints} />
 
               <div className="nl-krill-stage" data-climbed={phase === 'reveal' && roundClimbed ? 'true' : undefined}>
@@ -1051,9 +1451,14 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                       : `Held at ${currentAltText}`}
                   </span>
                 )}
+                {phase === 'reveal' && isRising && (
+                  <span className="nl-skip-cue" data-testid="skip-rise-cue">
+                    Tap stage to continue
+                  </span>
+                )}
               </div>
 
-              {phase === 'reveal' && lastRound && (
+              {phase === 'reveal' && !isRising && lastRound && (
                 <section
                   key={`reveal-${roundIndex}`}
                   className="nl-reveal-card"
@@ -1062,18 +1467,32 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="nl-pixel text-base font-bold tracking-wide">{revealHeading(lastRound)}</h3>
-                    <span className="nl-pixel text-xl font-bold tabular-nums">
-                      {lastRound.gainMeters > 0
-                        ? `+${noillirkFormatAltitude(lastRound.gainMeters)}`
-                        : `+${lastRound.points} pts`}
+                    <span className="nl-pixel text-xl font-bold tabular-nums" data-testid="reveal-gain">
+                      {lastRound.gainMeters > 0 ? `+${noillirkFormatAltitude(lastRound.gainMeters)}` : '+0m'}
                     </span>
                   </div>
+
+                  <ol className="nl-bandbar" aria-label="Score band">
+                    {NOILLIRK_BANDS.map((b) => (
+                      <li
+                        key={b.id}
+                        className={lastRound.band === b.id ? 'is-on' : undefined}
+                        style={{ backgroundColor: BAND_COLORS[b.id].hex }}
+                        title={`${b.name} (${b.points} pts)`}
+                      />
+                    ))}
+                  </ol>
 
                   <div className="flex items-baseline justify-between gap-3">
                     <div className="min-w-0">
                       <div className="truncate text-2xl leading-tight font-black">
                         {lastRound.canonical ?? (lastRound.reason === 'timeout' ? "Time's up" : 'Passed')}
                       </div>
+                      {showCorrection && lastRound.canonical && (
+                        <p className="nl-reveal-read" data-testid="reveal-correction">
+                          We read <strong>{lastRound.typed}</strong> as <strong>{lastRound.canonical}</strong>.
+                        </p>
+                      )}
                       <div className="mt-0.5 text-xs font-semibold opacity-85">
                         {lastRound.band !== null
                           ? `+${lastRound.points} pts (${lastRound.base} × ${lastRound.weight}×) · Now at ${currentAltText}`
@@ -1083,27 +1502,32 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                   </div>
 
                   {topAnswers.length > 0 && (
-                    <ol className="nl-bars" aria-label="Top crowd answers">
-                      {topAnswers.map((item, idx) => {
-                        const isYou = lastRound.canonical === item.canonical
-                        const widthPct =
-                          item.sharePct !== undefined
-                            ? Math.max(12, Math.round((item.sharePct / maxBarShare) * 100))
-                            : Math.max(18, 100 - idx * 18)
-                        return (
-                          <li key={item.canonical} className="nl-bar" data-you={isYou ? 'true' : undefined}>
-                            <span className="w-4 tabular-nums opacity-80">{idx + 1}</span>
-                            <div className="nl-bar-track">
-                              <span style={{ width: `${widthPct}%` }} />
-                            </div>
-                            <span className="nl-bar-name">
-                              {item.canonical}
-                              {isYou ? ' ←' : ''}
-                            </span>
-                          </li>
-                        )
-                      })}
-                    </ol>
+                    <div className="space-y-1">
+                      <div className="nl-board-est" data-testid="board-estimate">
+                        Top crowd answers · prepared estimate
+                      </div>
+                      <ol className="nl-bars" aria-label="Top crowd answers">
+                        {topAnswers.map((item, idx) => {
+                          const isYou = lastRound.canonical === item.canonical
+                          const widthPct =
+                            item.sharePct !== undefined
+                              ? Math.max(12, Math.round((item.sharePct / maxBarShare) * 100))
+                              : Math.max(18, 100 - idx * 18)
+                          return (
+                            <li key={item.canonical} className="nl-bar" data-you={isYou ? 'true' : undefined}>
+                              <span className="w-4 tabular-nums opacity-80">{idx + 1}</span>
+                              <div className="nl-bar-track">
+                                <span style={{ width: `${widthPct}%` }} />
+                              </div>
+                              <span className="nl-bar-name">
+                                {item.canonical}
+                                {isYou ? ' ←' : ''}
+                              </span>
+                            </li>
+                          )
+                        })}
+                      </ol>
+                    </div>
                   )}
 
                   <div className="flex items-center justify-between gap-3 pt-1">
@@ -1116,7 +1540,8 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                       </div>
                     </div>
                     <button type="button" onClick={advanceRound} className="nl-reveal-next">
-                      {roundIndex >= NOILLIRK_ROUNDS - 1 ? 'See results' : 'Next'}
+                      <span>{roundIndex >= NOILLIRK_ROUNDS - 1 ? 'See results' : 'Next'}</span>
+                      <span aria-hidden="true">→</span>
                     </button>
                   </div>
                 </section>
@@ -1129,18 +1554,12 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               </p>
             )}
 
-            {/* Bottom input dock with countdown timer bar */}
+            {/* Bottom input dock with inline circular countdown clock */}
             <form
+              ref={dockRef}
               onSubmit={handleSubmit}
               className={['nl-answer-dock', phase === 'reveal' && 'is-dim'].filter(Boolean).join(' ')}
             >
-              <TimerBar
-                active={phase === 'playing'}
-                seconds={secondsLeft}
-                fraction={timerFraction}
-                warn={phase === 'playing' && isTimerWarn}
-              />
-
               <div className="nl-dock-row">
                 <button
                   type="button"
@@ -1151,18 +1570,31 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                   Pass
                 </button>
 
+                <CircularTimer
+                  active={phase === 'playing'}
+                  seconds={secondsLeft}
+                  fraction={timerFraction}
+                  warn={phase === 'playing' && isTimerWarn}
+                />
+
                 <div className="nl-field">
                   <input
                     ref={inputRef}
                     type="text"
+                    name="answer"
                     value={input}
                     maxLength={NOILLIRK_MAX_ANSWER_LENGTH}
                     disabled={phase !== 'playing'}
+                    onFocus={() => {
+                      requestAnimationFrame(() => dockRef.current?.scrollIntoView({ block: 'nearest' }))
+                    }}
                     onChange={(e) => {
                       setInput(e.target.value)
                       if (error) setError(null)
                     }}
                     placeholder="What would most people say?"
+                    enterKeyHint="go"
+                    autoCapitalize="off"
                     autoComplete="off"
                     autoCorrect="off"
                     spellCheck={false}
@@ -1218,8 +1650,9 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                 {replay.rounds.map((r, idx) => (
                   <span
                     key={idx}
+                    data-band={r.band === null ? 'miss' : String(r.band)}
                     style={{
-                      backgroundColor: r.band === null ? '#1c1a17' : BAND_COLORS[r.band].bg,
+                      backgroundColor: r.band === null ? MISS_HEX : BAND_COLORS[r.band].hex,
                     }}
                   />
                 ))}
@@ -1230,22 +1663,31 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                   {missCount === 1 ? 'miss' : 'misses'}
                 </span>
                 <span className="text-xs font-extrabold text-[var(--ui-mute)]">
-                  {showAllRounds ? 'Hide rounds ▲' : 'Show rounds ▼'}
+                  {showAllRounds ? 'Hide answers ▲' : 'See all answers ›'}
                 </span>
               </div>
             </button>
 
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-              <button type="button" data-hotkey="s" onClick={handleCopyShare} className="nl-share-btn sm:flex-1">
-                {copied ? 'Copied!' : 'Share'}
+            <div className="nl-end-share-row">
+              <button type="button" data-hotkey="s" onClick={() => handleCopyShare('share')} className="nl-share-btn">
+                {copiedMode === 'share' ? 'Copied!' : 'Share'}
               </button>
-              <div className="text-center text-xs font-semibold text-[var(--ui-mute)] sm:px-2">
-                <SavedNote />
-              </div>
+              <button type="button" onClick={handleOpenShareCard} className="nl-challenge-btn">
+                Share card
+              </button>
+              <button type="button" onClick={() => handleCopyShare('challenge')} className="nl-challenge-btn">
+                {copiedMode === 'challenge' ? 'Challenge copied!' : 'Challenge a friend'}
+              </button>
+            </div>
+            <div className="text-center text-xs font-semibold text-[var(--ui-mute)]">
+              <SavedNote />
             </div>
 
             {showAllRounds && (
               <div className="space-y-2 pt-1">
+                <p className="text-[11px] font-extrabold tracking-wide text-[var(--ui-mute)] uppercase">
+                  Prepared board estimates · your run
+                </p>
                 {replay.rounds.map((r, idx) => {
                   const bandMeta = r.band !== null ? NOILLIRK_BANDS[r.band] : null
                   const bandStyle = r.band !== null ? BAND_COLORS[r.band] : null
@@ -1256,6 +1698,11 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                       key={r.promptId}
                       className="nl-recap-row flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm"
                     >
+                      <span
+                        className="nl-recap-swatch"
+                        style={{ backgroundColor: r.band === null ? MISS_HEX : BAND_COLORS[r.band].hex }}
+                        aria-hidden="true"
+                      />
                       <div className="min-w-0 flex-1">
                         <div className="truncate font-bold text-[var(--ui-text)]">
                           {idx + 1}. {activePuzzle.prompts[idx]?.text ?? r.promptId}
@@ -1272,7 +1719,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                         {bandMeta && bandStyle ? (
                           <span
                             className="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold"
-                            style={{ backgroundColor: bandStyle.bg, color: bandStyle.text }}
+                            style={{ backgroundColor: bandStyle.hex, color: bandStyle.text }}
                           >
                             {bandMeta.name}
                           </span>
@@ -1290,6 +1737,53 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                 })}
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {shareCardUrl && (
+        <div
+          className="nl-card-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Share card"
+          data-testid="share-card-dialog"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShareCardUrl(null)
+          }}
+        >
+          <div className="nl-card-dialog">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="nl-pixel text-lg font-bold text-[var(--ui-text)]">Sky Climb Share Card</h3>
+              <button
+                type="button"
+                onClick={() => setShareCardUrl(null)}
+                className="nl-card-close"
+                aria-label="Close share card"
+              >
+                ✕
+              </button>
+            </div>
+            <Image
+              src={shareCardUrl}
+              alt={`Noillirk #${edition.toLocaleString('en-US')} share card`}
+              width={900}
+              height={1125}
+              unoptimized
+              className="nl-card-img"
+            />
+            <div className="nl-card-actions">
+              <a
+                href={shareCardUrl}
+                download={`noillirk-${edition}.png`}
+                className="nl-share-btn no-underline"
+              >
+                Download card
+              </a>
+              <button type="button" onClick={handleCopyCardImage} className="nl-challenge-btn">
+                {copiedMode === 'card' ? 'Copied image!' : 'Copy image'}
+              </button>
+            </div>
           </div>
         </div>
       )}

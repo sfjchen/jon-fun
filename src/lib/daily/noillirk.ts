@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
 import { validDay } from '@/lib/daily'
+import { noillirkPromptScoreSpec } from '@/lib/noillirk'
 import {
   crowdictEdition,
   validatePublisherEdition,
@@ -35,15 +36,22 @@ export type CrowdictDailyStats = z.infer<typeof dailyStatsSchema>
 const BOARD_VERSION_RE = /^[0-9a-f]{8,64}$/
 const ARCHIVE_BASE = 'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/crowdict/'
 
-/** Computes a deterministic version hash over each prompt's board, top-5 and once answers. */
+/** Computes a deterministic version hash over each prompt's score-affecting board, top-5, once, and accepted answers. */
 export function crowdictBoardVersion(prompts: readonly CrowdictPrompt[]): string {
-  const key = prompts.map((p) => ({
-    id: p.id,
-    board: p.board ?? null,
-    top: p.top ?? null,
-    once: p.once ?? null,
-  }))
+  const key = prompts.map((p) => noillirkPromptScoreSpec(p))
   return createHash('sha256').update(JSON.stringify(key)).digest('hex').slice(0, 12)
+}
+
+/** Strips added `accepted` lists from prompts so pre-enrichment boardVersion hashes can be matched cleanly. */
+function withoutAcceptedAnswers(parsed: CrowdictEdition): CrowdictEdition {
+  return {
+    ...parsed,
+    prompts: parsed.prompts.map((p) => {
+      const copy = { ...(p as Record<string, unknown>) }
+      delete copy.accepted
+      return copy as CrowdictPrompt
+    }),
+  }
 }
 
 /** Reads a specific archived board version from local .publisher-editions or GitHub publisher-archive. */
@@ -169,6 +177,15 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
     }
   } catch (error) {
     if (!promptOnly && error instanceof Error && error.message.includes('not available')) {
+      const stripped = withoutAcceptedAnswers(parsed)
+      if (crowdictBoardVersion(stripped.prompts) === requestedVersion) {
+        return {
+          date: edition.sourceDate,
+          editionId: edition.editionId,
+          ...stripped,
+          boardVersion: requestedVersion,
+        }
+      }
       const filled = await withLiveResults(day, parsed)
       const filledVersion = crowdictBoardVersion(filled.prompts)
       if (filledVersion === requestedVersion) {
@@ -177,6 +194,15 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
           editionId: edition.editionId,
           ...filled,
           boardVersion: filledVersion,
+        }
+      }
+      const filledStripped = withoutAcceptedAnswers(filled)
+      if (crowdictBoardVersion(filledStripped.prompts) === requestedVersion) {
+        return {
+          date: edition.sourceDate,
+          editionId: edition.editionId,
+          ...filledStripped,
+          boardVersion: requestedVersion,
         }
       }
     }
