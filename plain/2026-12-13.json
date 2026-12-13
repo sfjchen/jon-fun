@@ -1,0 +1,118 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 57,
+  "sourceDate": "2026-12-13",
+  "sourceUrl": "https://playplain.app/archive/57",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which planet is the smallest?",
+        "reveal": "Round 1 · Planet Masses\nWhich planet is the smallest?\nTarget 0.0553\nBest answer\nMercury\nDialed\n0.0553",
+        "answerTable": {
+          "puzzleId": "2026-12-13",
+          "roundIndex": 0,
+          "categoryId": "planet-mass",
+          "answers": [
+            {
+              "id": "mercury",
+              "name": "Mercury",
+              "value": 0.0553,
+              "tier": "dialed",
+              "points": 100
+            },
+            {
+              "id": "mars",
+              "name": "Mars",
+              "value": 0.107,
+              "tier": "cold",
+              "points": 27
+            },
+            {
+              "id": "venus",
+              "name": "Venus",
+              "value": 0.815,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "earth",
+              "name": "Earth",
+              "value": 1,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Planet Earth"
+              ]
+            },
+            {
+              "id": "uranus",
+              "name": "Uranus",
+              "value": 14.5,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "neptune",
+              "name": "Neptune",
+              "value": 17.1,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Neptunus"
+              ]
+            },
+            {
+              "id": "saturn",
+              "name": "Saturn",
+              "value": 95.2,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Saturnus"
+              ]
+            },
+            {
+              "id": "jupiter",
+              "name": "Jupiter",
+              "value": 317.8,
+              "tier": "miss",
+              "points": 0
+            }
+          ],
+          "counts": {
+            "dialed": 1,
+            "close": 0,
+            "warm": 0,
+            "cold": 1,
+            "miss": 6
+          }
+        }
+      },
+      {
+        "prompt": "How many cards are in a classic UNO deck?",
+        "reveal": "Round 2 · Everyday Numbers\nHow many cards are in a classic UNO deck?\nThe answer\n108 cards\n25 in each of the four colours plus 8 wild cards. Decks sold since 2015 often have 112, with a Shuffle Hands card and three blank ones."
+      },
+      {
+        "prompt": "In what year was the WNBA founded?",
+        "reveal": "Round 3 · Guess the Year\nIn what year was the WNBA founded?\nThe answer\n1996\nThe NBA approved it on 24 April 1996. The first game came in June 1997: the New York Liberty beat the Los Angeles Sparks 67–57."
+      },
+      {
+        "prompt": "How much did the highest-grossing film of all time earn worldwide?",
+        "reveal": "Round 4 · Everyday Numbers · Golden Round\nHow much did the highest-grossing film of all time earn worldwide?\nThe answer\n$2.943B\nAvengers: Endgame took the top spot back from Avatar in October 2026 with a re-release, and leads it by less than $20 million."
+      },
+      {
+        "prompt": "How many organs does the human body have, by the usual count?",
+        "reveal": "Round 5 · Body & People\nHow many organs does the human body have, by the usual count?\nThe answer\n78 organs\nSome now say 79 or 80, after the mesentery (2016) and the interstitium (2018) were proposed as organs."
+      },
+      {
+        "prompt": "How many people lived in Indonesia in mid-2025?",
+        "reveal": "Round 6 · Everyday Numbers\nHow many people lived in Indonesia in mid-2025?\nThe answer\n284M people\nStatistics Indonesia expects about 287 million by mid-2026, which makes it the world’s fourth most populous country."
+      },
+      {
+        "prompt": "What is the Guinness World Record for the most pull-ups in one hour?",
+        "reveal": "Round 7 · Sport by Numbers · Finale\nWhat is the Guinness World Record for the most pull-ups in one hour?\nThe answer\n1,280 pull-ups\nMiloš Blagojević of Serbia set it in Belgrade on 5 April 2026: more than 21 pull-ups a minute for a whole hour."
+      }
+    ]
+  }
+}

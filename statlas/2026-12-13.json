@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 16,
+  "sourceDate": "2026-12-13",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "gdp-per-km2",
+          "name": "GDP per km²",
+          "definition": "Gross domestic product for each square kilometre, 2022, in international dollars (PPP).",
+          "legend": [
+            "0 $ per km²",
+            "10,000,000 $ per km² or more"
+          ],
+          "source": "Kummu et al. 2025, Scientific Data",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "cropland",
+            "name": "Land covered by farmland",
+            "definition": "Share of the land under crops, 2021.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "ESA WorldCover 2021",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "freeze-thaw",
+            "name": "Days that cross freezing",
+            "definition": "Days in an average year (1981-2010) that freeze at night and thaw by day. It reads the average daily cycle, so places with only occasional frost, such as Paris, count none.",
+            "legend": [
+              "0 days",
+              "150 days"
+            ],
+            "source": "CHELSA V2.1 (fcf)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-quechuan-languages",
+            "name": "Quechuan languages",
+            "definition": "Languages of the Quechuan family of the Andes for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "0.74 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "gdp-per-km2",
+            "name": "GDP per km²",
+            "definition": "Gross domestic product for each square kilometre, 2022, in international dollars (PPP).",
+            "legend": [
+              "0 $ per km²",
+              "10,000,000 $ per km² or more"
+            ],
+            "source": "Kummu et al. 2025, Scientific Data",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "heliports",
+          "name": "Number of heliports",
+          "definition": "Heliports for each 10,000 km² (smoothed over about 60 km).",
+          "legend": [
+            "0 per 10,000 km²",
+            "20 per 10,000 km² or more"
+          ],
+          "source": "OurAirports",
+          "licence": "public domain"
+        },
+        "choices": [
+          {
+            "id": "cocoa",
+            "name": "Cocoa farms",
+            "definition": "Share of the land harvested for cocoa, 2020.",
+            "legend": [
+              "0% of the land",
+              "26% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "heliports",
+            "name": "Number of heliports",
+            "definition": "Heliports for each 10,000 km² (smoothed over about 60 km).",
+            "legend": [
+              "0 per 10,000 km²",
+              "20 per 10,000 km² or more"
+            ],
+            "source": "OurAirports",
+            "licence": "public domain"
+          },
+          {
+            "id": "roads",
+            "name": "Length of main roads",
+            "definition": "Kilometres of main road for each 10,000 km² (smoothed over about 50 km).",
+            "legend": [
+              "0 km per 10,000 km²",
+              "640 km per 10,000 km² or more"
+            ],
+            "source": "Natural Earth",
+            "licence": "public domain"
+          },
+          {
+            "id": "winter-temperature",
+            "name": "Temperature of the coldest season",
+            "definition": "Average temperature of the coldest three months, 1981-2010.",
+            "legend": [
+              "−60 °C",
+              "26 °C"
+            ],
+            "source": "CHELSA V2.1 (bio11)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "named-beaches",
+          "name": "Number of beaches",
+          "definition": "Beaches in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+          "legend": [
+            "0 per 10,000 km²",
+            "15 per 10,000 km² or more"
+          ],
+          "source": "GeoNames",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "colour-white-january",
+            "name": "Land that looks white in January",
+            "definition": "Share of the land within about 10 km that looked white in NASA's cloud-free picture of the Earth for January 2004.",
+            "legend": [
+              "no",
+              "all of it"
+            ],
+            "source": "NASA Blue Marble: Next Generation (MODIS, 2004)",
+            "licence": "public domain"
+          },
+          {
+            "id": "named-beaches",
+            "name": "Number of beaches",
+            "definition": "Beaches in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "15 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "popcorn",
+            "name": "Popcorn fields",
+            "definition": "Share of the land harvested for popcorn, 2020.",
+            "legend": [
+              "0% of the land",
+              "2.9% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "days-above-10",
+            "name": "Days warmer than 10 °C",
+            "definition": "Days a year with a mean temperature above 10 °C, 1981-2010.",
+            "legend": [
+              "0 days",
+              "360 days"
+            ],
+            "source": "CHELSA V2.1 (ngd10)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "all-spices",
+          "name": "Spice gardens",
+          "definition": "Share of the land harvested for spices: pepper, cloves, cinnamon, nutmeg, vanilla, ginger, anise, allspice and others, 2020 (a field harvested twice counts twice).",
+          "legend": [
+            "0% of the land",
+            "1.6% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "names-villa",
+            "name": "Towns starting with Villa or Vila",
+            "definition": "Share of the towns and villages within about 50 km whose names start with Villa or Vila.",
+            "legend": [
+              "0% of towns",
+              "2.6% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "all-spices",
+            "name": "Spice gardens",
+            "definition": "Share of the land harvested for spices: pepper, cloves, cinnamon, nutmeg, vanilla, ginger, anise, allspice and others, 2020 (a field harvested twice counts twice).",
+            "legend": [
+              "0% of the land",
+              "1.6% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-atlantic-congo-languages",
+            "name": "Atlantic-Congo languages",
+            "definition": "Languages of the Atlantic-Congo family (Swahili, Yoruba, Zulu, Wolof and most of Africa's south of the Sahara) for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "5.6 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "all-fibres",
+            "name": "Fibre crop fields",
+            "definition": "Share of the land harvested for fibre crops: cotton, jute, flax, hemp, sisal, agave, abaca, ramie and kapok, 2020 (a field harvested twice counts twice).",
+            "legend": [
+              "0% of the land",
+              "8.3% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "rain-july",
+          "name": "Rain and snow in July",
+          "definition": "Average precipitation in July, rain and melted snow, 1981-2010.",
+          "legend": [
+            "0 mm",
+            "350 mm or more"
+          ],
+          "source": "CHELSA V2.1 (pr 07)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "bean",
+            "name": "Bean fields",
+            "definition": "Share of the land harvested for dry beans, 2020.",
+            "legend": [
+              "0% of the land",
+              "8.7% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "rain-july",
+            "name": "Rain and snow in July",
+            "definition": "Average precipitation in July, rain and melted snow, 1981-2010.",
+            "legend": [
+              "0 mm",
+              "350 mm or more"
+            ],
+            "source": "CHELSA V2.1 (pr 07)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "pineapple",
+            "name": "Pineapple fields",
+            "definition": "Share of the land harvested for pineapples, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.28% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "cassava",
+            "name": "Cassava fields",
+            "definition": "Share of the land harvested for cassava, 2020.",
+            "legend": [
+              "0% of the land",
+              "11% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      }
+    ]
+  }
+}

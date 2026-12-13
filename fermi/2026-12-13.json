@@ -1,0 +1,34 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 140,
+  "sourceDate": "2026-12-13",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q758",
+        "prompt": "How many baked beans are in a standard can of Heinz Beans?",
+        "unit": "beans",
+        "answer": 435,
+        "source": "Bristol Post, 2019 (scaled to 390 g)",
+        "qualifier": "A 390g (13.7 oz) can."
+      },
+      {
+        "id": "q727",
+        "prompt": "How many people live in landlocked countries, the ones with no ocean coastline?",
+        "unit": "people",
+        "answer": 650000000,
+        "source": "World Bank population data, 2024",
+        "qualifier": "Countries on the inland Caspian Sea, like Kazakhstan, count as landlocked."
+      },
+      {
+        "id": "q722",
+        "prompt": "How many almonds go into one 1 liter (34 oz) carton of supermarket almond milk?",
+        "unit": "almonds",
+        "answer": 20,
+        "source": "Which?, almond milk test, 2019"
+      }
+    ]
+  }
+}

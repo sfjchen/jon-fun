@@ -1,0 +1,66 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-13",
+  "sourceDate": "2026-12-13",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyrithmeticPlus",
+    "nodes": [
+      {
+        "text": "86"
+      },
+      {
+        "text": "39"
+      },
+      {
+        "text": "47"
+      },
+      {
+        "text": "-3"
+      },
+      {
+        "text": "-13"
+      },
+      {
+        "text": "-28"
+      },
+      {
+        "text": "75"
+      },
+      {
+        "text": "90"
+      },
+      {
+        "text": "-30"
+      },
+      {
+        "text": "-17"
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "-14"
+      },
+      {
+        "text": "72"
+      },
+      {
+        "text": "3"
+      }
+    ],
+    "operators": [
+      "+",
+      "×",
+      "+",
+      "÷",
+      "+",
+      "×",
+      "+"
+    ]
+  }
+}

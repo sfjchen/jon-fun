@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 60,
+  "sourceDate": "2026-12-13",
+  "sourceUrl": "https://crowdict.com/archive/60",
+  "payload": {
+    "prompts": [
+      {
+        "id": "mcdonalds-menu-item",
+        "text": "Name an item on the McDonald's menu, past or present",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Big Mac",
+            "band": 4
+          },
+          {
+            "aid": 5,
+            "canonical": "French Fries",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Chicken McNuggets",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Cheeseburger",
+            "band": 2
+          },
+          {
+            "aid": 16,
+            "canonical": "Happy Meal",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Hamburger",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "McChicken",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "McDouble",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "McFlurry",
+            "band": 1
+          },
+          {
+            "aid": 150,
+            "canonical": "Quarter Pounder",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.509
+          ],
+          [
+            5,
+            0.149
+          ],
+          [
+            4,
+            0.092
+          ],
+          [
+            2,
+            0.072
+          ],
+          [
+            16,
+            0.026
+          ]
+        ],
+        "others": 0.152
+      },
+      {
+        "id": "clothing-brand",
+        "text": "Name a clothing brand",
+        "category": "body",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Nike",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Gucci",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Zara",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Adidas",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Gap",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "H&M",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Levi's",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Uniqlo",
+            "band": 1
+          },
+          {
+            "aid": 16,
+            "canonical": "Lululemon",
+            "band": 1
+          },
+          {
+            "aid": 30,
+            "canonical": "Hollister",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.44
+          ],
+          [
+            2,
+            0.093
+          ],
+          [
+            3,
+            0.052
+          ],
+          [
+            1,
+            0.05
+          ],
+          [
+            6,
+            0.034
+          ]
+        ],
+        "others": 0.331
+      },
+      {
+        "id": "burger-topping",
+        "text": "Name a burger topping",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Cheese",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Lettuce",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Bacon",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Ketchup",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Pickles",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Tomato",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Onion",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Mustard",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Mayonnaise",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "American cheese",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.175
+          ],
+          [
+            1,
+            0.115
+          ],
+          [
+            6,
+            0.1
+          ],
+          [
+            3,
+            0.095
+          ],
+          [
+            5,
+            0.095
+          ]
+        ],
+        "others": 0.42
+      },
+      {
+        "id": "super-bowl-mvp",
+        "text": "Name a Super Bowl MVP",
+        "category": "sport",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Tom Brady",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Patrick Mahomes",
+            "band": 3
+          },
+          {
+            "aid": 10,
+            "canonical": "Kenneth Walker III",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Peyton Manning",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Joe Montana",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Aaron Rodgers",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Jalen Hurts",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Drew Brees",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Eli Manning",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Joe Namath",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.752
+          ],
+          [
+            1,
+            0.082
+          ],
+          [
+            10,
+            0.044
+          ],
+          [
+            2,
+            0.026
+          ],
+          [
+            3,
+            0.011
+          ]
+        ],
+        "others": 0.085
+      },
+      {
+        "id": "islamic-holiday",
+        "text": "Name an Islamic holiday or special day",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Ramadan",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Eid al-Fitr",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Eid al-Adha",
+            "band": 3
+          },
+          {
+            "aid": 10,
+            "canonical": "Hajj",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Islamic New Year",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Laylat al-Qadr",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Mawlid",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Ashura",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Isra and Mi'raj",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Mourning of Muharram",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.45
+          ],
+          [
+            0,
+            0.18
+          ],
+          [
+            2,
+            0.08
+          ],
+          [
+            10,
+            0.05
+          ],
+          [
+            5,
+            0.04
+          ]
+        ],
+        "others": 0.2
+      },
+      {
+        "id": "pokemon-anime-human",
+        "text": "Name a human character from the Pokémon anime",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Ash Ketchum",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Misty",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "James",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Brock",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Jessie",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Professor Oak",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Gary Oak",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Nurse Joy",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Officer Jenny",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Max",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.873
+          ],
+          [
+            1,
+            0.028
+          ],
+          [
+            4,
+            0.018
+          ],
+          [
+            2,
+            0.017
+          ],
+          [
+            3,
+            0.012
+          ]
+        ],
+        "others": 0.052
+      },
+      {
+        "id": "ballet",
+        "text": "Name a ballet",
+        "category": "music",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "The Nutcracker",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Swan Lake",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Romeo and Juliet",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "The Sleeping Beauty",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Cinderella",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Giselle",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "The Firebird",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "The Rite of Spring",
+            "band": 1
+          },
+          {
+            "aid": 40,
+            "canonical": "Alice's Adventures in Wonderland",
+            "band": 1
+          },
+          {
+            "aid": 100,
+            "canonical": "Tarantella",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.503
+          ],
+          [
+            0,
+            0.423
+          ],
+          [
+            3,
+            0.014
+          ],
+          [
+            2,
+            0.01
+          ],
+          [
+            5,
+            0.006
+          ]
+        ],
+        "others": 0.044
+      },
+      {
+        "id": "superpower",
+        "text": "Name a superpower",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Flight",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Invisibility",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Super Strength",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Super Speed",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Teleportation",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Telepathy",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Telekinesis",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Time Travel",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Shapeshifting",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Immortality",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.628
+          ],
+          [
+            1,
+            0.087
+          ],
+          [
+            2,
+            0.083
+          ],
+          [
+            3,
+            0.036
+          ],
+          [
+            4,
+            0.031
+          ]
+        ],
+        "others": 0.135
+      },
+      {
+        "id": "chemical-element",
+        "text": "Name a chemical element",
+        "category": "body",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Oxygen",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Hydrogen",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Gold",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Iron",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Carbon",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Helium",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Silver",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Nitrogen",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Uranium",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Sodium",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.4
+          ],
+          [
+            2,
+            0.214
+          ],
+          [
+            1,
+            0.091
+          ],
+          [
+            4,
+            0.079
+          ],
+          [
+            3,
+            0.064
+          ]
+        ],
+        "others": 0.152
+      },
+      {
+        "id": "pro-wrestler",
+        "text": "Name a professional wrestler (such as WWE, AEW or NJPW)",
+        "category": "sport",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "The Rock",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Hulk Hogan",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "John Cena",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Stone Cold Steve Austin",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "The Undertaker",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Ric Flair",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "André the Giant",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Randy Savage",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Roman Reigns",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Brock Lesnar",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.17
+          ],
+          [
+            0,
+            0.165
+          ],
+          [
+            2,
+            0.135
+          ],
+          [
+            3,
+            0.08
+          ],
+          [
+            4,
+            0.055
+          ]
+        ],
+        "others": 0.395
+      }
+    ],
+    "boardVersion": "a7f12e694baa"
+  }
+}

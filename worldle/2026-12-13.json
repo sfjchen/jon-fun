@@ -1,0 +1,304 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-13",
+  "sourceDate": "2026-12-13",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-13.json",
+  "payload": {
+    "countryCode": "US",
+    "landmarkData": {
+      "landmarkCode": 993,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 3,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "CA",
+        "MX"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 843,
+            "name": "Washington, D.C",
+            "acceptedNames": [
+              "Washington, D.C",
+              "コロンビア特別区",
+              "Waszyngton"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-843"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Washington, D.C",
+        "toCountryCode": "MX",
+        "toCountryName": "Mexico",
+        "toCapitalName": "Mexico City",
+        "targetBearingDeg": 231,
+        "targetDistanceKm": 3045
+      },
+      "flag": {
+        "choices": [
+          "MX",
+          "GT",
+          "US",
+          "KY",
+          "CA",
+          "BZ",
+          "BS",
+          "CU"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "isMonarchy",
+            "ottomanEmpire",
+            "top20WorldHeritageSites",
+            "drivesLeft"
+          ],
+          "answer": "top20WorldHeritageSites"
+        },
+        "general": {
+          "question": "As of 2025, the United States has ______ congressionally designated national parks, from Acadia to American Samoa.",
+          "choices": [
+            "430",
+            "108",
+            "63",
+            "50"
+          ],
+          "answer": "63"
+        },
+        "history": {
+          "question": "The U.S. Constitution was signed in _______ in 1787.",
+          "choices": [
+            "New York City",
+            "Boston",
+            "Washington D.c.",
+            "Philadelphia"
+          ],
+          "answer": "Philadelphia"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 993,
+        "imageCode": 1,
+        "name": "Golden Gate Bridge",
+        "imageChoices": [
+          {
+            "landmarkCode": 993,
+            "imageCode": 1,
+            "countryCode": "US",
+            "name": "Golden Gate Bridge"
+          },
+          {
+            "landmarkCode": 361,
+            "imageCode": 2,
+            "countryCode": "PF",
+            "name": "Belvedere Lookout"
+          },
+          {
+            "landmarkCode": 269,
+            "imageCode": 1,
+            "countryCode": "CZ",
+            "name": "Karlštejn Castle"
+          },
+          {
+            "landmarkCode": 393,
+            "imageCode": 2,
+            "countryCode": "GI",
+            "name": "Ibrahim-al-Ibrahim Mosque"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 947,
+            "imageCode": 1,
+            "countryCode": "TT",
+            "name": "Lighthouse At Fort King George"
+          },
+          {
+            "landmarkCode": 778,
+            "imageCode": 1,
+            "countryCode": "PR",
+            "name": "El Yunque National Forest"
+          },
+          {
+            "landmarkCode": 297,
+            "imageCode": 2,
+            "countryCode": "EC",
+            "name": "Middle of the World City"
+          },
+          {
+            "landmarkCode": 847,
+            "imageCode": 1,
+            "countryCode": "RS",
+            "name": "Golubac Fortress"
+          },
+          {
+            "landmarkCode": 348,
+            "imageCode": 1,
+            "countryCode": "FI",
+            "name": "Näsinneula"
+          },
+          {
+            "landmarkCode": 993,
+            "imageCode": 1,
+            "countryCode": "US",
+            "name": "Golden Gate Bridge"
+          },
+          {
+            "landmarkCode": 42,
+            "imageCode": 1,
+            "countryCode": "AQ",
+            "name": "Chapel of the Snows"
+          },
+          {
+            "landmarkCode": 164,
+            "imageCode": 1,
+            "countryCode": "BG",
+            "name": "Rila Monastery"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "TW",
+          "BS",
+          "KI",
+          "AD",
+          "US",
+          "FI",
+          "GT",
+          "NE"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "eng",
+            "name": "English",
+            "percentage": 78.2,
+            "phrase": "My name is"
+          },
+          {
+            "code": "spa",
+            "name": "Spanish",
+            "percentage": 13.4,
+            "phrase": "Me llamo"
+          }
+        ],
+        "choices": [
+          {
+            "code": "bwq",
+            "name": "Bobo"
+          },
+          {
+            "code": "spa",
+            "name": "Spanish"
+          },
+          {
+            "code": "naq",
+            "name": "Khoekhoe"
+          },
+          {
+            "code": "nor",
+            "name": "Norwegian"
+          },
+          {
+            "code": "chk",
+            "name": "Chuukese"
+          },
+          {
+            "code": "eng",
+            "name": "English"
+          },
+          {
+            "code": "sot",
+            "name": "Sesotho"
+          },
+          {
+            "code": "fon",
+            "name": "Fon"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 95212,
+        "bracket": "$90K+"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 341784857,
+          "bracket": "100+ million",
+          "choices": [
+            "< 60 million",
+            "60 - 80 million",
+            "80 - 100 million",
+            "100+ million"
+          ]
+        },
+        "currency": {
+          "name": "Dollar",
+          "choices": [
+            "Dollar",
+            "Pound",
+            "Peso",
+            "Euro"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 720,
+          "name": "New York City",
+          "population": 8804190
+        },
+        {
+          "index": 721,
+          "name": "Los Angeles",
+          "population": 3898747
+        },
+        {
+          "index": 722,
+          "name": "Chicago",
+          "population": 2746388
+        },
+        {
+          "index": 723,
+          "name": "Houston",
+          "population": 2304580
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "US",
+            "name": "United States of America",
+            "size": 9363520
+          },
+          {
+            "code": "CA",
+            "name": "Canada",
+            "size": 9970610
+          }
+        ],
+        "largestCode": "CA"
+      }
+    }
+  }
+}

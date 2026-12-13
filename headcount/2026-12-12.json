@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 53,
+  "sourceDate": "2026-12-12",
+  "sourceUrl": "https://headcountgame.com/archive/53",
+  "payload": {
+    "date": "2026-12-12",
+    "party": {
+      "date": "2026-12-12",
+      "number": 53,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Is it okay to re-gift a present you don't like?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            70,
+            30
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "What do you miss most from being a kid?",
+          "options": [
+            "No bills",
+            "Summer break",
+            "Recess",
+            "Birthday parties"
+          ],
+          "crowd": [
+            44,
+            39,
+            11,
+            6
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many paid jobs have you had? (0 if none)",
+          "unit": "jobs",
+          "median": 3
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to salsa?",
+          "options": [
+            "Medium",
+            "Guacamole instead",
+            "Mild",
+            "Hot"
+          ],
+          "crowd": [
+            37,
+            24,
+            23,
+            16
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "When did you last cry in public?",
+          "options": [
+            "In the last month",
+            "In the last year",
+            "Longer ago than a year",
+            "Never that I remember"
+          ],
+          "crowd": [
+            32,
+            30,
+            25,
+            13
+          ]
+        }
+      ]
+    }
+  }
+}
