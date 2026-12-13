@@ -235,6 +235,9 @@ export function useCollabBoard(slug: string | null, identity: EditorIdentity | n
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ op, editorName }),
           })
+          // A refused op (a limit, a bad request) never lands, so the board reloads to drop its optimistic copy
+          // instead of keeping it until the next accepted op silently replaces it.
+          if (res.status >= 400 && res.status < 500) void loadBoard(slug).then(setState)
           if (!res.ok) throw new Error(`status ${res.status}`)
           const data = await res.json()
           ok = true

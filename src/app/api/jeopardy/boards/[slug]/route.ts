@@ -60,7 +60,8 @@ function isOp(x: unknown): x is JeopardyOp {
 const MAX_TITLE = 120
 const MAX_CATEGORY = 80
 const MAX_CLUE = 2000
-const MAX_COLS = 12
+// Boards have 1 column per friend plus extras, and the tahoe board has 16
+const MAX_COLS = 24
 const MAX_ROWS = 12
 
 function sanitizeOp(op: JeopardyOp): JeopardyOp {
