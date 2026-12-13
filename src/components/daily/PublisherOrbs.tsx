@@ -252,12 +252,14 @@ function loadProgress(key: string, puzzle: PublisherPuzzle): Progress {
 function Tile({
   text,
   selected,
+  fading,
   disabled,
   ghost,
   onClick,
 }: {
   text: string
   selected?: boolean
+  fading?: boolean
   disabled?: boolean
   ghost?: boolean
   onClick: () => void
@@ -276,7 +278,7 @@ function Tile({
   return (
     <div className="bijection-card-slot">
       <button
-        className={'bijection-card' + (selected ? ' selected' : '')}
+        className={'bijection-card' + (selected ? ' selected' : '') + (fading ? ' fading' : '')}
         type="button"
         aria-pressed={selected}
         disabled={disabled}
@@ -422,25 +424,17 @@ function sortedColumn(pairs: Extract<PublisherPuzzle, { type: 'bijection' }>['pa
  * pairs tried, and once the round is over the pairs missed.
  */
 function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection'>) {
+  type Pair = Extract<PublisherPuzzle, { type: 'bijection' }>['pairs'][number]
   const [selection, select] = useState<{ side: 'itemA' | 'itemB'; text: string }>()
   const [pendingPair, setPendingPair] = useState<{ a: string; b: string; ok: boolean } | null>(null)
+  const [transitPair, setTransitPair] = useState<Pair | null>(null)
   const [wrongFlash, setWrongFlash] = useState(false)
-  const pendingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([])
   const separator = puzzle.separator ?? '→'
   const remaining = puzzle.pairs.filter((pair) => !run.correct.includes(pair.id))
   const left = sortedColumn(remaining, 'A')
   const right = sortedColumn(remaining, 'B')
   const wrong = puzzle.original ? (run.wrong ?? []) : []
-  const wrongCountRef = useRef(wrong.length)
-  useEffect(() => {
-    if (wrong.length > wrongCountRef.current) {
-      setWrongFlash(true)
-      const timer = setTimeout(() => setWrongFlash(false), 420)
-      wrongCountRef.current = wrong.length
-      return () => clearTimeout(timer)
-    }
-    wrongCountRef.current = wrong.length
-  }, [wrong.length])
   // A wrong or neutral pair already tried cannot be picked again.
   const tried = (side: 'itemA' | 'itemB', text: string) =>
     !!selection &&
@@ -450,24 +444,48 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
     )
 
   useEffect(() => {
+    const timers = timersRef.current
     return () => {
-      if (pendingTimerRef.current) clearTimeout(pendingTimerRef.current)
+      for (const timer of timers) clearTimeout(timer)
     }
   }, [])
 
+  function schedule(fn: () => void, ms: number) {
+    const id = setTimeout(fn, ms)
+    timersRef.current.push(id)
+  }
+
   /** Picks a tile, or with a tile of the other column picked plays the pair. */
   function tap(side: 'itemA' | 'itemB', text: string) {
+    if (pendingPair) return
     if (!selection || selection.side === side) {
       select(selection?.text === text && selection.side === side ? undefined : { side, text })
       return
     }
     const pair: [string, string] = side === 'itemA' ? [text, selection.text] : [selection.text, text]
-    const ok = remaining.some((p) => p.itemA === pair[0] && p.itemB === pair[1])
+    const matchedPair = remaining.find((p) => p.itemA === pair[0] && p.itemB === pair[1])
+    const ok = Boolean(matchedPair)
     select(undefined)
-    if (pendingTimerRef.current) clearTimeout(pendingTimerRef.current)
+    for (const timer of timersRef.current) clearTimeout(timer)
+    timersRef.current = []
     setPendingPair({ a: pair[0], b: pair[1], ok })
-    pendingTimerRef.current = setTimeout(() => setPendingPair(null), ok ? 500 : 600)
-    check(pair)
+    if (matchedPair) {
+      schedule(() => setTransitPair(matchedPair), 100)
+      schedule(() => {
+        check(pair)
+        setPendingPair(null)
+      }, 500)
+      schedule(() => setTransitPair(null), 1200)
+      return
+    }
+    schedule(() => {
+      setWrongFlash(true)
+      check(pair)
+    }, 100)
+    schedule(() => {
+      setWrongFlash(false)
+      setPendingPair(null)
+    }, 600)
   }
   // The pairs missed come in the order of the column the publisher reveals by.
   const order = puzzle.revealOrder === 'B' ? right : left
@@ -491,18 +509,31 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
                 <Tile
                   key={text}
                   text={text}
-                  ghost={selection?.side === 'itemA' && selection.text === text}
+                  ghost={(selection?.side === 'itemA' && selection.text === text) || pendingPair?.a === text}
                   disabled={tried('itemA', text)}
                   onClick={() => tap('itemA', text)}
                 />
               ))}
             </div>
           </div>
-          <div
-            className={
-              'bijection-strip' + (wrongFlash ? ' wrong-flash' : '') + (pendingPair?.ok ? ' correct-transit' : '')
-            }
-          >
+          <div className={'bijection-strip' + (wrongFlash ? ' wrong-flash' : '')}>
+            {transitPair && (
+              <div className="bijection-pair bijection-pair-transit" aria-hidden="true">
+                <div className="bijection-pair-items">
+                  <span className="bijection-pair-text">
+                    <PublisherOrbsText
+                      text={transitPair.matchedDisplay ?? transitPair.itemA + ' ' + separator + ' ' + transitPair.itemB}
+                    />{' '}
+                    ✓
+                  </span>
+                </div>
+                {transitPair.display && (
+                  <div className="bijection-pair-etymology">
+                    <PublisherOrbsText block text={transitPair.display} />
+                  </div>
+                )}
+              </div>
+            )}
             <div
               className={
                 'bijection-strip-slot bijection-strip-slot-a' +
@@ -513,7 +544,7 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
                 <Tile text={selection.text} selected onClick={() => select(undefined)} />
               ) : pendingPair ? (
                 <div aria-hidden="true" inert>
-                  <Tile text={pendingPair.a} selected onClick={() => {}} />
+                  <Tile text={pendingPair.a} selected fading={Boolean(transitPair)} onClick={() => {}} />
                 </div>
               ) : (
                 <span className="bijection-strip-placeholder">
@@ -534,7 +565,7 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
                 <Tile text={selection.text} selected onClick={() => select(undefined)} />
               ) : pendingPair ? (
                 <div aria-hidden="true" inert>
-                  <Tile text={pendingPair.b} selected onClick={() => {}} />
+                  <Tile text={pendingPair.b} selected fading={Boolean(transitPair)} onClick={() => {}} />
                 </div>
               ) : (
                 <span className="bijection-strip-placeholder">
@@ -549,7 +580,7 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
                 <Tile
                   key={text}
                   text={text}
-                  ghost={selection?.side === 'itemB' && selection.text === text}
+                  ghost={(selection?.side === 'itemB' && selection.text === text) || pendingPair?.b === text}
                   disabled={tried('itemB', text)}
                   onClick={() => tap('itemB', text)}
                 />
@@ -578,7 +609,7 @@ function Matching({ puzzle, run, over, check, flagged, onFlag }: Play<'bijection
               </li>
             )
           })}
-          {wrong.map(([a, b], index) => {
+          {[...wrong].reverse().map(([a, b], index) => {
             const key = 'pair:' + a + '::' + b
             const saved = Boolean(flagged[key])
             return (

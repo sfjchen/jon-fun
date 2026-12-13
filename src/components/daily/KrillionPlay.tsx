@@ -1,7 +1,7 @@
 'use client'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { LINK_OPENED, logResult, markPracticeIfFuture, isPracticeResult } from '@/lib/results'
 import { runKey } from '@/lib/daily/saved-run'
 import {
@@ -22,6 +22,7 @@ import {
   type KrillionAnswer,
   type KrillionRun,
   type KrillionResult,
+  type KrillionTier,
   type KrillionJudgment,
 } from '@/lib/krillion'
 import { nextSiteMidnight, shiftDay, siteDay } from '@/lib/daily'
@@ -275,6 +276,8 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
   // Like the original's sonar, the clock turns hot for its last 3 seconds.
   const hot = remaining <= 3050
   // Like the original, each landed round sinks and then lands by tier, and the last 3 seconds tick once a second.
+  // Tracks the 3.4 s sinking sequence before landing on a hit, matching krillion.io.
+  const [landedKey, setLandedKey] = useState<string | null>(null)
   const soundOn = useMute(krillionMute)
   const seen = useRef(run.outcomes.length),
     ticked = useRef(0)
@@ -297,6 +300,16 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
     )
     return () => clearTimeout(id)
   }, [rounds, tier])
+  const sinkKey =
+    run.phase === 'feedback' && run.outcomes[run.index]?.accepted
+      ? `${run.index}:${run.outcomes[run.index]?.answer ?? ''}`
+      : null
+  const landed = !sinkKey || landedKey === sinkKey
+  useEffect(() => {
+    if (!sinkKey) return
+    const id = setTimeout(() => setLandedKey(sinkKey), 3400)
+    return () => clearTimeout(id)
+  }, [sinkKey])
   useEffect(() => {
     if (tickSec && tickSec !== ticked.current) krillionSfx('tick')
     ticked.current = tickSec
@@ -746,39 +759,84 @@ export default function KrillionPlay({ puzzle, dailyDay }: { puzzle: KrillionPuz
               {done.next && <p className="krillion-fathom-label text-[#4de3ff]">next dive in {done.next}</p>}
             </div>
           ) : run.phase === 'feedback' && feedback ? (
-            <div className="krillion-landed" role="status">
-              <h2
-                style={{
-                  color: tierOf(feedback).color,
-                  textShadow: `0 0 22px ${tierOf(feedback).color}, 0 3px 0 #0009`,
-                }}
-              >
-                {tierOf(feedback).name.toUpperCase()}
-              </h2>
-              <p className="krillion-tans">
-                {feedback.accepted
-                  ? `“${feedback.matchedAnswer ?? feedback.answer}”`
-                  : feedback.answer
-                    ? `“${feedback.answer}”`
-                    : '—'}
-              </p>
-              <p className="krillion-tpts">
-                <span style={{ color: tierOf(feedback).color }}>+{feedback.score} PTS</span>
-                {feedback.score ? ` · sink ${(feedback.score * 10).toLocaleString()}m` : ''}
-              </p>
-              <p className="krillion-tsub">
-                {feedback.accepted
-                  ? (feedback.quip ?? tierOf(feedback).blurb)
-                  : feedback.reason && !/accepted answer set|before the clock/.test(feedback.reason)
-                    ? feedback.reason
+            !landed && feedback.accepted && feedback.tier ? (
+              <div className="krillion-sink-stage" role="status" aria-label="Sinking answer">
+                {(() => {
+                  const order: KrillionTier[] = ['plankton', 'tooclever', 'schooler', 'rare', 'deepcut', 'krillion']
+                  const targetIdx = Math.max(0, order.indexOf(feedback.tier))
+                  const pct = ((targetIdx + 0.5) / order.length) * 100
+                  return (
+                    <div
+                      className="krillion-sink-track"
+                      style={{ '--sink-pct': `${pct}%`, '--tc': tierOf(feedback).color } as CSSProperties}
+                    >
+                      <span className="krillion-dropline" aria-hidden="true" />
+                      <div className="krillion-sink-chip">
+                        “{feedback.matchedAnswer ?? feedback.answer}”
+                      </div>
+                      {order.map((key, i) => {
+                        const t = KRILLION_TIERS[key]
+                        const passed = i <= targetIdx
+                        return (
+                          <div
+                            key={key}
+                            className={`krillion-tierline${passed ? ' passed' : ''}${i === targetIdx ? ' target' : ''}`}
+                            style={
+                              {
+                                '--i': i,
+                                '--tc': t.color,
+                                '--flash-delay': `${650 + i * 320}ms`,
+                              } as CSSProperties
+                            }
+                          >
+                            <span className="krillion-tierline-tag">
+                              <span>{t.emoji}</span>
+                              <span>{t.name}</span>
+                            </span>
+                            <span className="krillion-tierline-pts">+{t.score}</span>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  )
+                })()}
+              </div>
+            ) : (
+              <div className="krillion-landed" role="status">
+                <h2
+                  className="krillion-banner-in"
+                  style={{
+                    color: tierOf(feedback).color,
+                    textShadow: `0 0 22px ${tierOf(feedback).color}, 0 3px 0 #0009`,
+                  }}
+                >
+                  {tierOf(feedback).name.toUpperCase()}
+                </h2>
+                <p className="krillion-tans">
+                  {feedback.accepted
+                    ? `“${feedback.matchedAnswer ?? feedback.answer}”`
                     : feedback.answer
-                      ? 'never made it onto the reef.'
-                      : 'the clock beat you to it.'}
-              </p>
-              <button className={button} data-hotkey="Enter Space ArrowDown" onClick={next}>
-                {run.outcomes.length === 7 ? 'SURFACE ▲' : 'DESCEND ▼'}
-              </button>
-            </div>
+                      ? `“${feedback.answer}”`
+                      : '—'}
+                </p>
+                <p className="krillion-tpts">
+                  <span style={{ color: tierOf(feedback).color }}>+{feedback.score} PTS</span>
+                  {feedback.score ? ` · sink ${(feedback.score * 10).toLocaleString()}m` : ''}
+                </p>
+                <p className="krillion-tsub">
+                  {feedback.accepted
+                    ? (feedback.quip ?? tierOf(feedback).blurb)
+                    : feedback.reason && !/accepted answer set|before the clock/.test(feedback.reason)
+                      ? feedback.reason
+                      : feedback.answer
+                        ? 'never made it onto the reef.'
+                        : 'the clock beat you to it.'}
+                </p>
+                <button className={`${button} krillion-rise-in`} data-hotkey="Enter Space ArrowDown" onClick={next}>
+                  {run.outcomes.length === 7 ? 'SURFACE ▲' : 'DESCEND ▼'}
+                </button>
+              </div>
+            )
           ) : (
             <>
               <div className="krillion-prompt-card">

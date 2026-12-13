@@ -1692,33 +1692,179 @@
   100% {
     transform: translateX(0);
   }
-  20%,
-  60% {
-    transform: translateX(-6px);
+  20% {
+    transform: translateX(-8px);
   }
-  40%,
-  80% {
-    transform: translateX(6px);
+  45% {
+    transform: translateX(7px);
+  }
+  70% {
+    transform: translateX(-4px);
+  }
+  88% {
+    transform: translateX(2px);
   }
 }
 .krillion-reject-jolt {
-  animation: krillion-reject-jolt 400ms ease;
+  animation: krillion-reject-jolt 400ms linear;
 }
 @keyframes krillion-crt-zap {
   0% {
-    filter: brightness(1.35) contrast(1.15);
+    opacity: 0.9;
+    transform: translateY(0);
+  }
+  33% {
+    opacity: 0.2;
+    transform: translateY(2px);
+  }
+  66% {
+    opacity: 0.7;
+    transform: translateY(-1px);
   }
   100% {
-    filter: none;
+    opacity: 1;
+    transform: none;
   }
 }
 .krillion-crt-zap {
-  animation: krillion-crt-zap 280ms ease-out;
+  animation: krillion-crt-zap 280ms steps(3, end);
+}
+.krillion-sink-stage {
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 8px 4px;
+}
+.krillion-sink-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.krillion-dropline {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: var(--sink-pct, 50%);
+  transform-origin: top;
+  background: linear-gradient(180deg, #4de3ff88, var(--tc, #4de3ff));
+  animation: krillion-dropline-grow 1.9s cubic-bezier(0.5, 0, 0.85, 0.6) 550ms both;
+  pointer-events: none;
+}
+.krillion-sink-chip {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 2;
+  padding: 4px 14px;
+  border: 1.5px solid var(--tc, #4de3ff);
+  border-radius: 999px;
+  background: #07111dee;
+  color: #e8f1ff;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--tc, #4de3ff) 55%, transparent);
+  transform: translate(-50%, 0);
+  animation: krillion-sink-chip 1.9s cubic-bezier(0.5, 0, 0.85, 0.6) 550ms both;
+  pointer-events: none;
+}
+.krillion-tierline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px dashed #7d93b838;
+  color: #7d93b8;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: krillion-tier-in 240ms ease-out calc(var(--i, 0) * 90ms) both;
+}
+.krillion-tierline-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.krillion-tierline.passed {
+  color: var(--tc);
+  border-bottom-color: color-mix(in srgb, var(--tc) 50%, transparent);
+  text-shadow: 0 0 9px var(--tc);
+  animation:
+    krillion-tier-in 240ms ease-out calc(var(--i, 0) * 90ms) both,
+    krillion-line-flash 600ms ease-out var(--flash-delay, 650ms) both;
+}
+.krillion-tierline.target {
+  box-shadow: 0 2px 16px -4px var(--tc);
+}
+@keyframes krillion-tier-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes krillion-line-flash {
+  0% {
+    filter: brightness(3);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+@keyframes krillion-dropline-grow {
+  0% {
+    transform: translateX(-50%) scaleY(0);
+  }
+  100% {
+    transform: translateX(-50%) scaleY(1);
+  }
+}
+@keyframes krillion-sink-chip {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    top: var(--sink-pct, 50%);
+    opacity: 1;
+  }
+}
+.krillion-banner-in {
+  animation: krillion-banner-in 0.8s cubic-bezier(0.2, 1.7, 0.4, 1) backwards;
+}
+@keyframes krillion-banner-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+.krillion-rise-in {
+  animation: krillion-rise-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+}
+@keyframes krillion-rise-in {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .krillion-dock-in,
   .krillion-reject-jolt,
-  .krillion-crt-zap {
+  .krillion-crt-zap,
+  .krillion-dropline,
+  .krillion-sink-chip,
+  .krillion-tierline,
+  .krillion-tierline.passed,
+  .krillion-banner-in,
+  .krillion-rise-in {
     animation: none;
   }
 }
