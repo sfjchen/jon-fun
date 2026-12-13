@@ -7633,8 +7633,8 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-BXw_tSVi.js",
-    "/assets/skins-DoXa66d3.js"
+    "/assets/index-BSIuk2Sy.js",
+    "/assets/skins-d51Cu6WC.js"
    ],
    "stylesheets": [
     "/assets/index-D_GXiz7e.css"
@@ -9722,7 +9722,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-BXw_tSVi.js": [
+    "/assets/index-BSIuk2Sy.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
@@ -9756,7 +9756,7 @@
      "miss",
      "streak"
     ],
-    "/assets/skins-DoXa66d3.js": [
+    "/assets/skins-d51Cu6WC.js": [
      "/api/broadcast",
      "/api/visits",
      "BASE_URL",
@@ -12332,8 +12332,8 @@
   },
   "crowdict": {
    "scripts": [
-    "/assets/_game-Bm0IJCjw.js",
-    "/assets/account-provider-CG8uh88b.js",
+    "/assets/_game-HeniYRP-.js",
+    "/assets/account-provider-Df2YglJ4.js",
     "/assets/analytics-Bm1UNMVU.js",
     "/assets/app-store-badge-BlsCk2-v.js",
     "/assets/app-ua-jx7Fu5ga.js",
@@ -12351,7 +12351,7 @@
     "/assets/context-RqaFCLUL.js",
     "/assets/countdown-BkarBKlg.js",
     "/assets/crowd-tier-CaEGsgQg.js",
-    "/assets/crowdict-daily-E7zX7fyu.js",
+    "/assets/crowdict-daily-BX5UOeCX.js",
     "/assets/dailies-Dg7KSzWh.js",
     "/assets/daily-BQEmo9Ml.js",
     "/assets/daily-done-w5Le5Eoa.js",
@@ -12366,9 +12366,9 @@
     "/assets/edition-footer-O4OuJvSA.js",
     "/assets/edition-guide-DtIJINOJ.js",
     "/assets/edition-head-DifgDmJN.js",
-    "/assets/edition-nav-DPtuh9lE.js",
+    "/assets/edition-nav-CXF3pd8E.js",
     "/assets/edition-sections-BEdaG94T.js",
-    "/assets/edition-site-header-DN6KJUlX.js",
+    "/assets/edition-site-header-DX-0DB8v.js",
     "/assets/edition-subpage-BMRd_PdO.js",
     "/assets/embed-COrlXK5h.js",
     "/assets/football-krillion-BqzCxeKO.js",
@@ -12376,11 +12376,11 @@
     "/assets/gd-krillion-BBT6kj09.js",
     "/assets/geo-page-PqRgnPKP.js",
     "/assets/geography-krillion-BaDBixAl.js",
-    "/assets/hero-guide-DO5OMQ6T.js",
-    "/assets/home-card-Cx7ZfQtj.js",
+    "/assets/hero-guide-Bg-3kiNo.js",
+    "/assets/home-card-2AdlzOTi.js",
     "/assets/home-faq-DWTS6cQr.js",
     "/assets/home-head-D4PBJuN5.js",
-    "/assets/home-sections-E7UBZeKr.js",
+    "/assets/home-sections-BGkWyNTF.js",
     "/assets/icons-vaWNmzXK.js",
     "/assets/identity-h1ym-i97.js",
     "/assets/intro-actions-Bf3xjFnv.js",
@@ -12395,17 +12395,18 @@
     "/assets/league-page-B2snM4W_.js",
     "/assets/link-DoVA5WCh.js",
     "/assets/links-DlvHeOEE.js",
-    "/assets/lobby-story-BXwMrM_o.js",
-    "/assets/main-BXNH8ZNb.js",
+    "/assets/lobby-story-CuyBDiTF.js",
+    "/assets/main-EAHwRui4.js",
     "/assets/marvel-krillion-BVgZ_HSr.js",
     "/assets/medical-CdG-eaga.js",
     "/assets/minecraft-krillion-BwpbJFV1.js",
     "/assets/movies-krillion-zkKUEqFW.js",
     "/assets/music-krillion-BuSPgyQ4.js",
     "/assets/nfl-krillion-BYfRWzI2.js",
-    "/assets/open-f3jWuLrg.js",
+    "/assets/open-h9JbWyS8.js",
     "/assets/party-CorP13Yi.js",
     "/assets/party-entry-CAP1epPY.js",
+    "/assets/party-standby-later-ChhP5iEq.js",
     "/assets/play-client-B-oe9YZd.js",
     "/assets/play-head-CCVht33Q.js",
     "/assets/play-row-ZwZwYeMC.js",
@@ -12417,7 +12418,7 @@
     "/assets/rollout-CzojlOWS.js",
     "/assets/rooms-Bnm5sQDg.js",
     "/assets/rooms-DV3x77MP.js",
-    "/assets/route-CUd29tyE.js",
+    "/assets/route-CIUM4Gpj.js",
     "/assets/route-fonts-BC9SHmOb.js",
     "/assets/rules-B5HTxwxx.js",
     "/assets/rules-DzKdOMGT.js",
@@ -12425,7 +12426,7 @@
     "/assets/safe-lazy-BnH4Bzbx.js",
     "/assets/scoring-mode-Bp9PIQK9.js",
     "/assets/scoring-pref-BqhbJpm3.js",
-    "/assets/seo-DAPkluFn.js",
+    "/assets/seo-CWUJKSg3.js",
     "/assets/seo-content-BkOu-GM9.js",
     "/assets/share-CEWt7Lck.js",
     "/assets/share-links-DQMgDT0F.js",
@@ -12433,17 +12434,17 @@
     "/assets/sound-gate-ClClUXFM.js",
     "/assets/sports-krillion-zMEcXJcV.js",
     "/assets/stage-choice-DRDAo81T.js",
-    "/assets/stage-game-Ej8nXnq7.js",
-    "/assets/stage-toggle-DIvvdcqs.js",
+    "/assets/stage-game-BB69vyNe.js",
+    "/assets/stage-toggle-QGSBmg5M.js",
     "/assets/storage-ChgIGMqv.js",
     "/assets/styles-BZP5aKES.js",
     "/assets/theme-toggle-D79wZBsL.js",
     "/assets/topic-bootstrap-hhO6PkAz.js",
     "/assets/topic-head-De52yW9q.js",
-    "/assets/trail-BY7pH3Zt.js",
+    "/assets/trail-Dt1d06ea.js",
     "/assets/ui-theme-CpMbNk3r.js",
     "/assets/ui-theme-boot-3DISA7qU.js",
-    "/assets/use-daily-setup-CsMtEqe6.js",
+    "/assets/use-daily-setup-BSjRkdcM.js",
     "/assets/use-phone-pA3fxmUn.js",
     "/assets/useNavigate-DdAkks8U.js",
     "/assets/useRouter-DH0Vgs21.js",
@@ -12727,10 +12728,10 @@
     ]
    },
    "scriptTokens": {
-    "/assets/_game-Bm0IJCjw.js": [
+    "/assets/_game-HeniYRP-.js": [
      "/api/site-stats"
     ],
-    "/assets/account-provider-CG8uh88b.js": [
+    "/assets/account-provider-Df2YglJ4.js": [
      "close"
     ],
     "/assets/analytics-Bm1UNMVU.js": [],
