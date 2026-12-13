@@ -7,10 +7,12 @@ import {
   latLonToVec3,
   northOfVec3,
   orbitStatlasCamera,
+  pinchStatlasGlobe,
   replayStatlas,
   rotateVec3,
   statlasEditionNumber,
   statlasNorthRoll,
+  statlasPointAt,
   unitVec3,
   vec3ToLatLon,
 } from '../src/lib/statlas'
@@ -110,4 +112,103 @@ test('Statlas north-up preserves view center and restores upright north over 650
   const finalUp = unitVec3(rotateVec3(cam.up, cam.front, roll))
   assert.ok(Math.abs(statlasNorthRoll(cam.front, finalUp)) < 1e-6)
   assert.deepEqual(vec3ToLatLon(cam.front), movedCenter)
+})
+
+test('Statlas two-finger pinch keeps held point anchored through pan/zoom and waits for deliberate twist', () => {
+  const width = 440
+  const height = 440
+  const radius = width * 0.39
+  let front = latLonToVec3(18, 15)
+  let up = northOfVec3(front)
+  let zoom = 1
+  const state = { twist: 0, twisting: false }
+
+  // 24 px diagonal two-finger pan across small pointermove increments without changing finger separation or angle.
+  const f1 = { x: 180, y: 200 }
+  const f2 = { x: 260, y: 200 }
+  const held = statlasPointAt(front, up, width / 2, height / 2, radius * zoom, (f1.x + f2.x) / 2, (f1.y + f2.y) / 2)
+  assert.ok(held)
+
+  const dx = 17
+  const dy = 17
+  const steps = 4
+  let p1 = { ...f1 }
+  let p2 = { ...f2 }
+  for (let i = 1; i <= steps; i++) {
+    const next1 = { x: f1.x + (dx * i) / steps, y: f1.y + (dy * i) / steps }
+    const s1 = pinchStatlasGlobe({
+      front,
+      up,
+      zoom,
+      width,
+      height,
+      moved: p1,
+      to: next1,
+      other: p2,
+      state,
+    })
+    p1 = next1
+    const next2 = { x: f2.x + (dx * i) / steps, y: f2.y + (dy * i) / steps }
+    const s2 = pinchStatlasGlobe({
+      front: s1.front,
+      up: s1.up,
+      zoom: s1.zoom,
+      width,
+      height,
+      moved: p2,
+      to: next2,
+      other: p1,
+      state,
+    })
+    p2 = next2
+    front = s2.front
+    up = s2.up
+    zoom = s2.zoom
+  }
+
+  const pannedCenter = vec3ToLatLon(front)
+  assert.ok(Math.hypot(pannedCenter.lat - 18, pannedCenter.lon - 15) > 3, '24px two-finger move should pan globe')
+
+  const afterPanPoint = statlasPointAt(
+    front,
+    up,
+    width / 2,
+    height / 2,
+    radius * zoom,
+    (f1.x + f2.x) / 2 + dx,
+    (f1.y + f2.y) / 2 + dy,
+  )
+  assert.ok(afterPanPoint)
+  const dot = held[0] * afterPanPoint[0] + held[1] * afterPanPoint[1] + held[2] * afterPanPoint[2]
+  assert.ok(dot > 0.999, 'surface point under midpoint should stay anchored')
+
+  // Small unintentional twist (< 0.26 rad) does not start roll rotation.
+  const smallTwist = pinchStatlasGlobe({
+    front,
+    up,
+    zoom,
+    width,
+    height,
+    moved: p1,
+    to: { x: p1.x, y: p1.y - 10 },
+    other: p2,
+    state,
+  })
+  assert.equal(state.twisting, false)
+  assert.ok(Math.abs(statlasNorthRoll(smallTwist.front, smallTwist.up)) < 0.05)
+
+  // Deliberate twist (> 0.26 rad) unlocks rotation and rolls `up`.
+  const bigTwist = pinchStatlasGlobe({
+    front: smallTwist.front,
+    up: smallTwist.up,
+    zoom: smallTwist.zoom,
+    width,
+    height,
+    moved: { x: p1.x, y: p1.y - 10 },
+    to: { x: p1.x + 30, y: p1.y - 45 },
+    other: p2,
+    state,
+  })
+  assert.equal(state.twisting, true)
+  assert.ok(Math.abs(statlasNorthRoll(bigTwist.front, bigTwist.up)) > 0.2)
 })

@@ -13,19 +13,22 @@ import type { StatlasStatMeta } from '@/lib/publisher-editions/formats'
 import { RESULT_QUEUED, RESULTS_CHANGED, getPlayer, isPracticeResult, logResult, pendingResults } from '@/lib/results'
 import {
   STATLAS_MAX_SCORE,
+  STATLAS_MAX_ZOOM,
+  STATLAS_MIN_ZOOM,
   STATLAS_NIGHT_RAMP,
   STATLAS_NORTH_DURATION_MS,
   STATLAS_POINTS_PER_ROUND,
   STATLAS_ROUNDS,
+  type StatlasPinchState,
   type StatlasVec3,
-  crossVec3,
-  dotVec3,
   latLonToVec3,
   northOfVec3,
   orbitStatlasCamera,
+  pinchStatlasGlobe,
   replayStatlas,
   rotateVec3,
   statlasNorthRoll,
+  statlasOrthoBasis,
   unitVec3,
   vec3ToLatLon,
 } from '@/lib/statlas'
@@ -35,8 +38,8 @@ const BORDERS_KEY = 'sfjc-statlas-borders'
 const STORAGE_EVENT = 'sfjc-statlas-pref'
 const DEG = Math.PI / 180
 const SEA_LEVEL = 64
-const MIN_ZOOM = 0.75
-const MAX_ZOOM = 3.5
+const MIN_ZOOM = STATLAS_MIN_ZOOM
+const MAX_ZOOM = STATLAS_MAX_ZOOM
 
 type Rgb = [number, number, number]
 
@@ -60,7 +63,7 @@ type SamplePoint = {
 }
 
 const SAMPLE_POINTS: SamplePoint[] = (() => {
-  const count = 6400
+  const count = 20000
   const golden = Math.PI * (3 - Math.sqrt(5))
   const out: SamplePoint[] = []
   for (let i = 0; i < count; i++) {
@@ -242,6 +245,19 @@ function useCompactInfo(): boolean {
   )
 }
 
+/** Tracks whether keyboard key hints should be omitted on coarse-pointer touch screens, matching PopulationGlobe.keyHint. */
+function useTouchKeyLabels(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const mql = window.matchMedia('(hover: none) and (pointer: coarse)')
+      mql.addEventListener('change', cb)
+      return () => mql.removeEventListener('change', cb)
+    },
+    () => window.matchMedia('(hover: none) and (pointer: coarse)').matches,
+    () => false,
+  )
+}
+
 /** Tracks whether results remain queued locally for sync status accuracy. */
 function usePendingSync(): boolean {
   return useSyncExternalStore(
@@ -278,12 +294,7 @@ function interpolateRamp(ramp: Rgb[], t: number): Rgb {
 
 /** Builds orthonormal camera basis vectors from `(front, up)` camera vectors. */
 function cameraBasis(front: StatlasVec3, up: StatlasVec3) {
-  const f = unitVec3(front)
-  const d = dotVec3(up, f)
-  const raw: StatlasVec3 = [up[0] - f[0] * d, up[1] - f[1] * d, up[2] - f[2] * d]
-  const u = Math.hypot(raw[0], raw[1], raw[2]) > 1e-7 ? unitVec3(raw) : northOfVec3(f)
-  const right = unitVec3(crossVec3(f, u))
-  return { front: f, right, up: u }
+  return statlasOrthoBasis(front, up)
 }
 
 const INITIAL_FRONT = latLonToVec3(18, 15)
@@ -446,9 +457,9 @@ function StatlasGlobe({
   const growRef = useRef(flat ? 0 : 1)
   const animStatRef = useRef('')
   const northAnimRef = useRef(0)
-  const dragRef = useRef<{ x: number; y: number } | null>(null)
   const pointersRef = useRef(new Map<number, { x: number; y: number }>())
-  const pinchRef = useRef<{ dist: number; zoom: number } | null>(null)
+  const twistRef = useRef<StatlasPinchState>({ twist: 0, twisting: false })
+  const isTouchLabels = useTouchKeyLabels()
 
   const loading = reliefState?.statId !== statId
   const unavailable = reliefState?.statId === statId && reliefState.status === 'error'
@@ -537,7 +548,7 @@ function StatlasGlobe({
     }
   }, [statId, retryTick])
 
-  // Native non-passive wheel listener so zoom prevents page scroll without console warnings.
+  // Native non-passive wheel and touch listeners so zoom/pinch never scroll or zoom the page.
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -545,10 +556,21 @@ function StatlasGlobe({
       e.preventDefault()
       const factor = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1
       const px = Math.max(-200, Math.min(200, e.deltaY * factor))
-      setZoom((z) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, +(z * Math.exp(-px * 0.002)).toFixed(3))))
+      setZoom((z) => {
+        const next = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, +(z * Math.exp(-px * 0.002)).toFixed(3)))
+        zoomRef.current = next
+        return next
+      })
     }
+    const holdTouch = (e: TouchEvent) => e.preventDefault()
     canvas.addEventListener('wheel', onWheel, { passive: false })
-    return () => canvas.removeEventListener('wheel', onWheel)
+    canvas.addEventListener('touchstart', holdTouch, { passive: false })
+    canvas.addEventListener('touchmove', holdTouch, { passive: false })
+    return () => {
+      canvas.removeEventListener('wheel', onWheel)
+      canvas.removeEventListener('touchstart', holdTouch)
+      canvas.removeEventListener('touchmove', holdTouch)
+    }
   }, [])
 
   // Keyboard shortcuts for globe navigation and view controls (N, +, -, arrows).
@@ -632,7 +654,7 @@ function StatlasGlobe({
     const cx = size / 2
     const cy = size / 2
     const radius = size * 0.39 * zoom
-    const columnExt = 0.24
+    const columnExt = 0.19
     const grow = growRef.current
     const basis = cameraBasis(cam.front, cam.up)
     const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
@@ -659,7 +681,7 @@ function StatlasGlobe({
     ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2)
 
     if (relief) {
-      // Renders land + statistic colors at a stable resolution so fold transitions never stutter.
+      // Renders land + statistic colors with directional lighting at a stable resolution so fold transitions never stutter.
       const bufSize = zoom > 1.2 ? 560 : 448
       const buf = (sphereBufRef.current ??= document.createElement('canvas'))
       if (buf.width !== bufSize || buf.height !== bufSize) {
@@ -680,8 +702,8 @@ function StatlasGlobe({
           const dst = out.data
           const half = bufSize / 2
           const { front, right, up } = basis
-          const oceanBase: Rgb = isDark ? [0.1, 0.13, 0.28] : [0.69, 0.73, 0.95]
-          const contrast = flat ? 1 : 0.85
+          const oceanBase: Rgb = isDark ? [0.12, 0.16, 0.35] : [0.68, 0.73, 0.96]
+          const contrast = flat ? 1 : 0.88
           for (let py = 0; py < bufSize; py++) {
             const dy = (half - py) / half
             for (let px = 0; px < bufSize; px++) {
@@ -697,18 +719,21 @@ function StatlasGlobe({
               const ny = dx * right[1] + dy * up[1] + dz * front[1]
               const nz = dx * right[2] + dy * up[2] + dz * front[2]
               const val = sampleCubeDir(relief, nx, ny, nz)
-              const shade = 0.84 + 0.16 * dz
+              const ndotl = Math.max(0, dx * -0.42 + dy * 0.56 + dz * 0.71)
+              const limb = 0.88 + 0.12 * dz
               if (val < SEA_LEVEL) {
-                dst[di] = Math.round(oceanBase[0] * shade * 255)
-                dst[di + 1] = Math.round(oceanBase[1] * shade * 255)
-                dst[di + 2] = Math.round(oceanBase[2] * shade * 255)
+                const oceanShade = (0.76 + 0.3 * ndotl) * limb
+                dst[di] = Math.min(255, Math.round(oceanBase[0] * oceanShade * 255))
+                dst[di + 1] = Math.min(255, Math.round(oceanBase[1] * oceanShade * 255))
+                dst[di + 2] = Math.min(255, Math.round(oceanBase[2] * oceanShade * 255))
                 dst[di + 3] = 255
               } else {
                 const h = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
                 const col = interpolateRamp(ramp, h * contrast)
-                dst[di] = Math.round(col[0] * shade * 255)
-                dst[di + 1] = Math.round(col[1] * shade * 255)
-                dst[di + 2] = Math.round(col[2] * shade * 255)
+                const landShade = (0.8 + 0.24 * ndotl) * limb * (flat ? 1 : 0.92)
+                dst[di] = Math.min(255, Math.round(col[0] * landShade * 255))
+                dst[di + 1] = Math.min(255, Math.round(col[1] * landShade * 255))
+                dst[di + 2] = Math.min(255, Math.round(col[2] * landShade * 255))
                 dst[di + 3] = 255
               }
             }
@@ -728,13 +753,13 @@ function StatlasGlobe({
     }
 
     if (showBorders && basemap) {
-      ctx.lineWidth = Math.max(0.85, 1.0 * Math.sqrt(zoom))
+      ctx.lineWidth = Math.max(0.95, 1.05 * Math.sqrt(zoom))
       if (basemap.coast) {
-        ctx.strokeStyle = isDark ? 'rgba(226, 222, 255, 0.36)' : 'rgba(29, 24, 56, 0.38)'
+        ctx.strokeStyle = isDark ? 'rgba(226, 222, 255, 0.44)' : 'rgba(20, 16, 50, 0.48)'
         drawSphereLines(ctx, basemap.coast.coordinates, basis, cx, cy, radius)
       }
       if (basemap.borders) {
-        ctx.strokeStyle = isDark ? 'rgba(236, 232, 255, 0.52)' : 'rgba(29, 24, 56, 0.52)'
+        ctx.strokeStyle = isDark ? 'rgba(236, 232, 255, 0.62)' : 'rgba(20, 16, 50, 0.62)'
         drawSphereLines(ctx, basemap.borders.coordinates, basis, cx, cy, radius)
       }
     }
@@ -748,18 +773,27 @@ function StatlasGlobe({
     ctx.lineWidth = 2
     ctx.stroke()
 
-    // Draws wave-animated faceted columns outside the disc clip so limb towers stand proud.
+    // Draws dense wave-animated faceted hex columns outside the disc clip so limb towers stand proud.
     if (relief && grow > 0.01) {
       const { front, right, up } = basis
+      const cellR = Math.max(2.1, radius * 0.0165)
+      const colW = cellR * 1.78
+      const capR = cellR * 1.04
+      const margin = cellR * 4 + radius * columnExt
       const cols: { vx: number; vy: number; vz: number; h: number; colH: number }[] = []
       for (const p of SAMPLE_POINTS) {
         const vz = p.x * front[0] + p.y * front[1] + p.z * front[2]
         if (vz < -0.05) continue
+        const vx = p.x * right[0] + p.y * right[1] + p.z * right[2]
+        const vy = p.x * up[0] + p.y * up[1] + p.z * up[2]
+        if (zoom > 1.05) {
+          const sx = cx + vx * radius
+          const sy = cy - vy * radius
+          if (sx < -margin || sx > size + margin || sy < -margin || sy > size + margin) continue
+        }
         const val = sampleCubeDir(relief, p.x, p.y, p.z)
         if (val <= SEA_LEVEL + 1) continue
         const h = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
-        const vx = p.x * right[0] + p.y * right[1] + p.z * right[2]
-        const vy = p.x * up[0] + p.y * up[1] + p.z * up[2]
         const waveSeed = Math.max(0, Math.min(1, 0.65 * (vx * 0.5 + 0.5) + 0.35 * p.rand))
         const f = Math.max(0, Math.min(1, grow * 2.2 - waveSeed * 1.2))
         const eased = f * f * (3 - 2 * f)
@@ -767,9 +801,8 @@ function StatlasGlobe({
         if (colH > 0.004) cols.push({ vx, vy, vz, h, colH })
       }
       cols.sort((a, b) => a.vz - b.vz)
-      const colW = Math.max(2.2, Math.min(6.8, 2.7 * Math.sqrt(zoom) * (size / 420)))
-      const capR = colW * 0.66
-      const capOutline = isDark ? 'rgba(19, 14, 38, 0.55)' : 'rgba(29, 24, 56, 0.38)'
+      const capOutline = isDark ? 'rgba(19, 14, 38, 0.56)' : 'rgba(20, 16, 50, 0.36)'
+      const outlineW = Math.max(0.55, cellR * 0.14)
       ctx.lineCap = 'butt'
       for (const c of cols) {
         const bx = cx + c.vx * radius
@@ -778,11 +811,16 @@ function StatlasGlobe({
         const tx = cx + c.vx * radius * ext
         const ty = cy - c.vy * radius * ext
         const baseRgb = interpolateRamp(ramp, c.h)
-        const shadeRgb: Rgb = [baseRgb[0] * 0.72, baseRgb[1] * 0.72, baseRgb[2] * 0.72]
+        const outLen = Math.hypot(c.vx, c.vy) || 1
+        const wallLit = (-c.vx * 0.707 + c.vy * 0.707) / outLen
+        const wallScale = 0.62 + 0.22 * (wallLit * 0.5 + 0.5)
+        const shadeRgb: Rgb = [baseRgb[0] * wallScale, baseRgb[1] * wallScale, baseRgb[2] * wallScale]
+        const ndotl = Math.max(0, c.vx * -0.42 + c.vy * 0.56 + c.vz * 0.71)
+        const topScale = 0.94 + 0.11 * ndotl
         const topRgb: Rgb = [
-          Math.min(1, baseRgb[0] * 1.07),
-          Math.min(1, baseRgb[1] * 1.07),
-          Math.min(1, baseRgb[2] * 1.07),
+          Math.min(1, baseRgb[0] * topScale),
+          Math.min(1, baseRgb[1] * topScale),
+          Math.min(1, baseRgb[2] * topScale),
         ]
         ctx.strokeStyle = rgbCss(shadeRgb)
         ctx.lineWidth = colW
@@ -804,7 +842,7 @@ function StatlasGlobe({
         ctx.fillStyle = rgbCss(topRgb)
         ctx.fill()
         ctx.strokeStyle = capOutline
-        ctx.lineWidth = 0.65
+        ctx.lineWidth = outlineW
         ctx.stroke()
       }
 
@@ -818,13 +856,13 @@ function StatlasGlobe({
         }
         ctx.lineJoin = 'round'
         ctx.lineCap = 'round'
-        ctx.lineWidth = Math.max(0.95, 1.1 * Math.sqrt(zoom))
+        ctx.lineWidth = Math.max(1.05, 1.2 * Math.sqrt(zoom))
         if (basemap.coast) {
-          ctx.strokeStyle = isDark ? 'rgba(232, 228, 255, 0.48)' : 'rgba(29, 24, 56, 0.46)'
+          ctx.strokeStyle = isDark ? 'rgba(232, 228, 255, 0.56)' : 'rgba(20, 16, 50, 0.54)'
           drawSphereLines(ctx, basemap.coast.coordinates, basis, cx, cy, radius, scaleAt)
         }
         if (basemap.borders) {
-          ctx.strokeStyle = isDark ? 'rgba(242, 238, 255, 0.68)' : 'rgba(29, 24, 56, 0.68)'
+          ctx.strokeStyle = isDark ? 'rgba(244, 240, 255, 0.82)' : 'rgba(20, 16, 50, 0.8)'
           drawSphereLines(ctx, basemap.borders.coordinates, basis, cx, cy, radius, scaleAt)
         }
       }
@@ -833,12 +871,13 @@ function StatlasGlobe({
 
   const centerCoords = vec3ToLatLon(cam.front)
   const rollDeg = (statlasNorthRoll(cam.front, cam.up) * 180) / Math.PI
+  const keyHint = (k: string) => (isTouchLabels ? '' : ` (${k})`)
 
   return (
     <div className="sg-left">
       <div className="sg-globe-tools">
         <button type="button" className="sg-tool-btn" onClick={onToggleFlat} aria-pressed={!flat} aria-keyshortcuts="H">
-          {flat ? 'Show columns (H)' : 'Hide columns (H)'}
+          {(flat ? 'Show columns' : 'Hide columns') + keyHint('H')}
         </button>
         <button
           type="button"
@@ -847,12 +886,18 @@ function StatlasGlobe({
           aria-pressed={showBorders}
           aria-keyshortcuts="B"
         >
-          {showBorders ? 'Hide borders (B)' : 'Show borders (B)'}
+          {(showBorders ? 'Hide borders' : 'Show borders') + keyHint('B')}
         </button>
         <button
           type="button"
           className="sg-tool-btn sg-tool-zoom"
-          onClick={() => setZoom((z) => Math.max(MIN_ZOOM, +(z / 1.25).toFixed(2)))}
+          onClick={() =>
+            setZoom((z) => {
+              const next = Math.max(MIN_ZOOM, +(z / 1.25).toFixed(2))
+              zoomRef.current = next
+              return next
+            })
+          }
           aria-label="Zoom globe out"
         >
           −
@@ -860,7 +905,13 @@ function StatlasGlobe({
         <button
           type="button"
           className="sg-tool-btn sg-tool-zoom"
-          onClick={() => setZoom((z) => Math.min(MAX_ZOOM, +(z * 1.25).toFixed(2)))}
+          onClick={() =>
+            setZoom((z) => {
+              const next = Math.min(MAX_ZOOM, +(z * 1.25).toFixed(2))
+              zoomRef.current = next
+              return next
+            })
+          }
           aria-label="Zoom globe in"
         >
           +
@@ -872,7 +923,7 @@ function StatlasGlobe({
           aria-keyshortcuts="N"
           title="Press N to keep this location in view and restore north up"
         >
-          North up (N)
+          {'North up' + keyHint('N')}
         </button>
       </div>
       <div ref={wrapRef} className="sg-globe">
@@ -887,46 +938,65 @@ function StatlasGlobe({
           data-roll-deg={rollDeg.toFixed(2)}
           className="cursor-grab touch-none rounded-full active:cursor-grabbing"
           onPointerDown={(e) => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return
             cancelNorthMotion()
             e.currentTarget.setPointerCapture(e.pointerId)
             pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
-            if (pointersRef.current.size === 2) {
-              const [a, b] = [...pointersRef.current.values()]
-              pinchRef.current = { dist: Math.max(1, Math.hypot(a!.x - b!.x, a!.y - b!.y)), zoom: zoomRef.current }
-              dragRef.current = null
-            } else {
-              dragRef.current = { x: e.clientX, y: e.clientY }
+            if (pointersRef.current.size > 1) {
+              twistRef.current = { twist: 0, twisting: false }
             }
           }}
           onPointerMove={(e) => {
-            if (pointersRef.current.has(e.pointerId)) {
-              pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
-            }
-            if (pinchRef.current && pointersRef.current.size === 2) {
-              const [a, b] = [...pointersRef.current.values()]
-              const d = Math.max(1, Math.hypot(a!.x - b!.x, a!.y - b!.y))
-              const nextZoom = pinchRef.current.zoom * (d / pinchRef.current.dist)
-              setZoom(Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, +nextZoom.toFixed(3))))
-              return
-            }
-            if (!dragRef.current) return
-            const dx = e.clientX - dragRef.current.x
-            const dy = e.clientY - dragRef.current.y
-            dragRef.current.x = e.clientX
-            dragRef.current.y = e.clientY
+            const old = pointersRef.current.get(e.pointerId)
+            if (!old) return
             const rect = e.currentTarget.getBoundingClientRect()
-            const radius = Math.max(40, (rect.width || size) * 0.39 * zoomRef.current)
-            setCam((c) => orbitStatlasCamera(c.front, c.up, dx / radius, dy / radius))
+            if (pointersRef.current.size === 2) {
+              const otherEntry = [...pointersRef.current.entries()].find(([id]) => id !== e.pointerId)
+              if (otherEntry) {
+                const other = otherEntry[1]
+                const res = pinchStatlasGlobe({
+                  front: camRef.current.front,
+                  up: camRef.current.up,
+                  zoom: zoomRef.current,
+                  width: rect.width || size,
+                  height: rect.height || size,
+                  moved: { x: old.x - rect.left, y: old.y - rect.top },
+                  to: { x: e.clientX - rect.left, y: e.clientY - rect.top },
+                  other: { x: other.x - rect.left, y: other.y - rect.top },
+                  state: twistRef.current,
+                })
+                const nextCam = { front: res.front, up: res.up }
+                const nextZoom = +res.zoom.toFixed(3)
+                camRef.current = nextCam
+                zoomRef.current = nextZoom
+                setCam(nextCam)
+                setZoom(nextZoom)
+              }
+            } else if (pointersRef.current.size === 1) {
+              const dx = e.clientX - old.x
+              const dy = e.clientY - old.y
+              const radius = Math.max(40, (rect.width || size) * 0.39 * zoomRef.current)
+              const nextCam = orbitStatlasCamera(camRef.current.front, camRef.current.up, dx / radius, dy / radius)
+              camRef.current = nextCam
+              setCam(nextCam)
+            }
+            old.x = e.clientX
+            old.y = e.clientY
           }}
           onPointerUp={(e) => {
             pointersRef.current.delete(e.pointerId)
-            if (pointersRef.current.size < 2) pinchRef.current = null
-            dragRef.current = null
+            if (pointersRef.current.size < 2) twistRef.current = { twist: 0, twisting: false }
+            if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+              e.currentTarget.releasePointerCapture(e.pointerId)
+            }
           }}
           onPointerCancel={(e) => {
             pointersRef.current.delete(e.pointerId)
-            pinchRef.current = null
-            dragRef.current = null
+            if (pointersRef.current.size < 2) twistRef.current = { twist: 0, twisting: false }
+          }}
+          onLostPointerCapture={(e) => {
+            pointersRef.current.delete(e.pointerId)
+            if (pointersRef.current.size < 2) twistRef.current = { twist: 0, twisting: false }
           }}
         />
         {loading && (
@@ -1129,7 +1199,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
         await navigator.share({ text: body, url: link })
         return
       } catch (err) {
-        if (err instanceof DOMException && err.name === 'AbortError') return
+        if (err && typeof err === 'object' && 'name' in err && err.name === 'AbortError') return
       }
     }
     if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {

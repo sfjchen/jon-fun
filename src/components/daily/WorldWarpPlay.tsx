@@ -303,6 +303,17 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     [allAnswered, answered, picks, puzzle.day, puzzle.rounds, roundIdx, showSummary, storageKey],
   )
 
+  const scrollToTop = useCallback(() => {
+    if (typeof window === 'undefined') return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth'
+    requestAnimationFrame(() => {
+      if (window.scrollY > 0) window.scrollTo({ top: 0, behavior })
+      const main = mapPanelRef.current?.closest('main')
+      if (main && main.scrollTop > 0) main.scrollTo({ top: 0, behavior })
+    })
+  }, [])
+
   const handleNext = useCallback(() => {
     if (!answered) return
     setOpenInfoIdx(null)
@@ -314,7 +325,8 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     } else {
       setManualSummary(true)
     }
-  }, [answered, roundIdx])
+    scrollToTop()
+  }, [answered, roundIdx, scrollToTop])
 
   // Moves focus to Next right after a pick, matching the publisher verdict behavior.
   useEffect(() => {
@@ -406,7 +418,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
         await navigator.share({ text: body, url: link })
         return
       } catch (err) {
-        if (err instanceof DOMException && err.name === 'AbortError') return
+        if (err && typeof err === 'object' && 'name' in err && err.name === 'AbortError') return
       }
     }
     if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
@@ -429,6 +441,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     setHoveredCountry(null)
     setTipPos(null)
     setOpenInfoIdx(null)
+    scrollToTop()
   }
 
   const displayedPaths = useMemo(() => {
@@ -475,7 +488,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const hoveredObsYear = hoveredCountry ? correctChoice?.observationYears?.[hoveredCountry] : undefined
 
   return (
-    <div className={`ww-stage${answered && !showSummary ? ' ww-answered' : ''}`}>
+    <div className={`ww-stage${answered && !showSummary ? 'ww-answered' : ''}`}>
       <div className="ww-topbar">
         <div className="ww-rounds-track" aria-label="Rounds">
           {puzzle.rounds.map((r, i) => {
@@ -675,7 +688,10 @@ export default function WorldWarpPlay({ puzzle }: Props) {
             >
               {displayedPaths.map((item) => {
                 const meta = puzzle.countryMeta[item.id]
-                const noData = hasTargetShares && item.targetShare == null
+                const noData =
+                  answered && correctChoice?.values
+                    ? correctChoice.values[item.id] == null
+                    : hasTargetShares && item.targetShare == null
                 const fill = noData ? 'var(--wc-none)' : (meta && CONTINENT_VAR[meta.continent]) || 'var(--wc-none)'
                 return (
                   <path
