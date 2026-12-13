@@ -438,7 +438,7 @@ export default function WorldlePlay({ puzzle, dailyDay }: { puzzle: WorldlePuzzl
                   aria-controls="worldle-suggestions"
                   aria-expanded={menuOpen && suggestions.length > 0}
                   autoComplete="off"
-                  className="min-h-11 w-full rounded-[10px] border-2 border-[#84cc16] bg-white py-2 pr-10 pl-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#65a30d] focus:outline-none dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400"
+                  className="min-h-11 w-full rounded-[10px] border-2 border-[#84cc16] bg-white py-2 pr-10 pl-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#65a30d] focus:outline-none"
                 />
                 <button
                   type="button"
