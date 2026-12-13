@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "kc run -p jon-fun -- next dev",
+    "prebuild": "node scripts/check-css-imports.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
