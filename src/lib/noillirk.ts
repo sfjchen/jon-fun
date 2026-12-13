@@ -5,8 +5,11 @@ import type { CrowdictEdition, CrowdictPrompt } from './publisher-editions/forma
 export const NOILLIRK_FIRST_DAY = '2026-10-15'
 export const NOILLIRK_ROUNDS = 10
 export const NOILLIRK_ROUND_MS = 30_000
+export const NOILLIRK_REVEAL_MS = 3_000
 export const NOILLIRK_MAX_ANSWER_LENGTH = 40
 export const NOILLIRK_RUN_PREFIX = 'noillirk:v1'
+export const NOILLIRK_MATCHER_VERSION = 2 as const
+export type NoillirkMatcherVersion = 1 | 2
 export const NOILLIRK_WEIGHTS = [1, 1, 2, 2, 2, 3, 3, 3, 4, 4] as const
 export const NOILLIRK_BAND_POINTS = [10, 25, 50, 75, 100] as const
 export const NOILLIRK_MAX_POINTS = 2500
@@ -340,6 +343,7 @@ export interface NoillirkBoardEntry {
   aid?: number
   canonical: string
   band: NoillirkBand
+  aliases?: readonly string[]
 }
 
 export interface NoillirkRoundResult {
@@ -415,20 +419,36 @@ export function normalizeNoillirkAnswer(raw: string): string {
 /** Returns the known board entries for a prompt from its captured board or archived top-5 results, plus confirmed off-board answers. */
 export function noillirkPromptBoard(prompt: CrowdictPrompt): NoillirkBoardEntry[] {
   const entries: NoillirkBoardEntry[] = []
+  const seen = new Set<string>()
+  const pushEntry = (entry: NoillirkBoardEntry) => {
+    const norm = normalizeNoillirkAnswer(entry.canonical)
+    if (!norm || seen.has(norm)) return
+    seen.add(norm)
+    entries.push(entry)
+  }
   if (prompt.board && prompt.board.length > 0) {
     for (const entry of prompt.board) {
-      entries.push({ aid: entry.aid, canonical: entry.canonical, band: entry.band })
+      const aliases = (entry as { aliases?: unknown }).aliases
+      pushEntry({
+        aid: entry.aid,
+        canonical: entry.canonical,
+        band: entry.band,
+        ...(Array.isArray(aliases) ? { aliases: aliases.filter((a): a is string => typeof a === 'string') } : {}),
+      })
     }
   } else if (prompt.top) {
     for (const [i, item] of prompt.top.entries()) {
       const band: NoillirkBand = i === 0 ? 4 : i <= 2 ? 3 : 2
-      entries.push({ canonical: item.name, band })
+      pushEntry({ canonical: item.name, band })
     }
   }
   if (prompt.once) {
-    const onceNorm = normalizeNoillirkAnswer(prompt.once)
-    if (onceNorm && !entries.some((entry) => normalizeNoillirkAnswer(entry.canonical) === onceNorm)) {
-      entries.push({ canonical: prompt.once, band: 0 })
+    pushEntry({ canonical: prompt.once, band: 0 })
+  }
+  const accepted = (prompt as { accepted?: unknown }).accepted
+  if (Array.isArray(accepted)) {
+    for (const item of accepted) {
+      if (typeof item === 'string') pushEntry({ canonical: item, band: 0 })
     }
   }
   return entries
@@ -525,7 +545,7 @@ function osaDistance(a: string, b: string, cap: number): number {
   return prev[m]!
 }
 
-/** Tells whether two strings of the same length differ by a single adjacent swap. */
+/** Tells whether two strings of the same length differ by a single adjacent swap (legacy v1 matcher). */
 function isAdjacentSwap(a: string, b: string): boolean {
   if (a.length !== b.length || a.length < 2) return false
   let i = 0
@@ -533,40 +553,11 @@ function isAdjacentSwap(a: string, b: string): boolean {
   return i < a.length - 1 && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2)
 }
 
-/**
- * Matches a raw typed guess against a prompt's confirmed board entries:
- * exact normalized match first, then unambiguous singular/plural, then unambiguous close typo.
- */
-export function matchNoillirkAnswer(prompt: CrowdictPrompt, rawGuess: string): NoillirkBoardEntry | null {
-  const valid = isValidNoillirkGuess(rawGuess)
-  if (!valid) return null
-  const normalized = normalizeNoillirkAnswer(valid)
-  if (!normalized) return null
-
-  const candidates = noillirkPromptBoard(prompt).map((entry) => ({
-    entry,
-    norm: normalizeNoillirkAnswer(entry.canonical),
-  }))
-
-  for (const item of candidates) {
-    if (item.norm === normalized) return item.entry
-  }
-
-  // Unambiguous English plural / singular resolution against confirmed answers.
-  const guessForms = new Set(pluralForms(normalized))
-  const pluralHits = new Map<string, NoillirkBoardEntry>()
-  for (const item of candidates) {
-    if (!item.norm) continue
-    if (pluralForms(item.norm).some((f) => guessForms.has(f)) && !pluralHits.has(item.norm)) {
-      pluralHits.set(item.norm, item.entry)
-    }
-  }
-  if (pluralHits.size === 1) {
-    return pluralHits.values().next().value ?? null
-  }
-  if (pluralHits.size > 1) return null
-
-  // Unambiguous close typo resolution (4 chars: adjacent swap only; 5-9: 1 edit; 10+: up to 2 edits).
+/** Resolves close typos using the legacy v1 rules (4-char adjacent swap, 5-9 char 1 edit, 10+ char 2 edits). */
+function matchLegacyTypo(
+  normalized: string,
+  candidates: readonly { entry: NoillirkBoardEntry; entryNorm: string; norm: string }[],
+): NoillirkBoardEntry | null {
   let bestDist = Infinity
   let winners = new Map<string, NoillirkBoardEntry>()
   for (const item of candidates) {
@@ -584,9 +575,107 @@ export function matchNoillirkAnswer(prompt: CrowdictPrompt, rawGuess: string): N
     }
     if (dist < bestDist) {
       bestDist = dist
-      winners = new Map([[item.norm, item.entry]])
-    } else if (dist === bestDist && dist < Infinity && !winners.has(item.norm)) {
-      winners.set(item.norm, item.entry)
+      winners = new Map([[item.entryNorm, item.entry]])
+    } else if (dist === bestDist && dist < Infinity && !winners.has(item.entryNorm)) {
+      winners.set(item.entryNorm, item.entry)
+    }
+  }
+  return winners.size === 1 ? (winners.values().next().value ?? null) : null
+}
+
+/** Tells whether `guessWords` equals `answerWords` (3+ words) with one extra word inserted anywhere. */
+function hasSingleExtraWord(guessWords: readonly string[], answerWords: readonly string[]): boolean {
+  if (answerWords.length < 3 || guessWords.length !== answerWords.length + 1) return false
+  let skipped = 0
+  let gi = 0
+  let ai = 0
+  while (ai < answerWords.length && gi < guessWords.length) {
+    if (guessWords[gi] === answerWords[ai]) {
+      gi++
+      ai++
+    } else if (skipped === 0) {
+      skipped = 1
+      gi++
+    } else {
+      return false
+    }
+  }
+  return ai === answerWords.length
+}
+
+/**
+ * Matches a raw typed guess against a prompt's confirmed board entries:
+ * exact normalized match first, then unambiguous singular/plural, then (in v2) unambiguous single extra word
+ * (3+ word answers) and unambiguous single-edit typo (5+ character answers).
+ */
+export function matchNoillirkAnswer(
+  prompt: CrowdictPrompt,
+  rawGuess: string,
+  matcherVersion: NoillirkMatcherVersion = NOILLIRK_MATCHER_VERSION,
+): NoillirkBoardEntry | null {
+  const valid = isValidNoillirkGuess(rawGuess)
+  if (!valid) return null
+  const normalized = normalizeNoillirkAnswer(valid)
+  if (!normalized) return null
+
+  const candidates: { entry: NoillirkBoardEntry; entryNorm: string; norm: string }[] = []
+  for (const entry of noillirkPromptBoard(prompt)) {
+    const entryNorm = normalizeNoillirkAnswer(entry.canonical)
+    if (!entryNorm) continue
+    candidates.push({ entry, entryNorm, norm: entryNorm })
+    if (entry.aliases) {
+      for (const alias of entry.aliases) {
+        const aliasNorm = normalizeNoillirkAnswer(alias)
+        if (aliasNorm && aliasNorm !== entryNorm) {
+          candidates.push({ entry, entryNorm, norm: aliasNorm })
+        }
+      }
+    }
+  }
+
+  for (const item of candidates) {
+    if (item.norm === normalized) return item.entry
+  }
+
+  // Unambiguous English plural / singular resolution against confirmed answers.
+  const guessForms = new Set(pluralForms(normalized))
+  const pluralHits = new Map<string, NoillirkBoardEntry>()
+  for (const item of candidates) {
+    if (pluralForms(item.norm).some((f) => guessForms.has(f)) && !pluralHits.has(item.entryNorm)) {
+      pluralHits.set(item.entryNorm, item.entry)
+    }
+  }
+  if (pluralHits.size === 1) {
+    return pluralHits.values().next().value ?? null
+  }
+  if (pluralHits.size > 1) return null
+
+  if (matcherVersion === 1) {
+    return matchLegacyTypo(normalized, candidates)
+  }
+
+  // Unambiguous single extra-word resolution for confirmed answers of 3+ words.
+  const guessWords = normalized.split(' ')
+  if (guessWords.length >= 4) {
+    const strayHits = new Map<string, NoillirkBoardEntry>()
+    for (const item of candidates) {
+      const answerWords = item.norm.split(' ')
+      if (hasSingleExtraWord(guessWords, answerWords) && !strayHits.has(item.entryNorm)) {
+        strayHits.set(item.entryNorm, item.entry)
+      }
+    }
+    if (strayHits.size === 1) {
+      return strayHits.values().next().value ?? null
+    }
+    if (strayHits.size > 1) return null
+  }
+
+  // Unambiguous single-edit typo resolution for confirmed answers of 5+ characters (shorter answers must be exact).
+  const winners = new Map<string, NoillirkBoardEntry>()
+  for (const item of candidates) {
+    if (item.norm.length < 5) continue
+    if (osaDistance(normalized, item.norm, 1) <= 1 && !winners.has(item.entryNorm)) {
+      winners.set(item.entryNorm, item.entry)
     }
   }
   return winners.size === 1 ? (winners.values().next().value ?? null) : null
@@ -628,9 +717,10 @@ export function scoreNoillirkRound(
   prompt: CrowdictPrompt,
   roundIndex: number,
   rawGuess: string | null,
+  matcherVersion: NoillirkMatcherVersion = NOILLIRK_MATCHER_VERSION,
 ): NoillirkRoundResult {
   const typed = rawGuess === null ? '' : cleanNoillirkText(rawGuess)
-  const hit = typed ? matchNoillirkAnswer(prompt, typed) : null
+  const hit = typed ? matchNoillirkAnswer(prompt, typed, matcherVersion) : null
   // Only confirmed accepted answers (on the prompt board or confirmed off-board) score points.
   const band: NoillirkBand | null = hit ? hit.band : null
   const base = band === null ? 0 : NOILLIRK_BAND_POINTS[band]
@@ -653,6 +743,7 @@ export function scoreNoillirkRound(
 export function replayNoillirk(
   edition: Pick<CrowdictEdition, 'prompts'>,
   answers: readonly (string | null)[],
+  matcherVersion: NoillirkMatcherVersion = NOILLIRK_MATCHER_VERSION,
 ): NoillirkReplayResult | string {
   if (answers.length !== NOILLIRK_ROUNDS) return 'Noillirk needs ten answers'
   if (edition.prompts.length !== NOILLIRK_ROUNDS) return 'Crowdict edition must have ten prompts'
@@ -663,7 +754,7 @@ export function replayNoillirk(
   let totalPeople = 0
 
   for (const [i, prompt] of edition.prompts.entries()) {
-    const round = scoreNoillirkRound(prompt, i, answers[i] ?? null)
+    const round = scoreNoillirkRound(prompt, i, answers[i] ?? null, matcherVersion)
     if (round.band !== null) bands[round.band] += 1
     rawScore += round.points
     totalPeople += round.people

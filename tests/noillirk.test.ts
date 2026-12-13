@@ -397,38 +397,169 @@ test('Noillirk is registered in daily firstDay, VERIFIERS, and GAME_KEYS', async
   assert.ok(Array.isArray(GAME_KEYS.noillirk) && GAME_KEYS.noillirk.length > 0)
 })
 
-test('Noillirk resolves unambiguous plurals and typos, refuses ambiguous/unrelated words, and maps Sky Climb altitudes', () => {
+test('Noillirk matches Crowdict rules: Skopie, How to Kill a Mockingbird, short exacts, 1-edit cap, and ambiguity', async (t) => {
   const prompt = {
-    id: 'test-countries',
-    text: 'Name a country or landmark',
+    id: 'test-rules',
+    text: 'Name an answer',
     board: [
       { aid: 1, canonical: 'Brazil', band: 4 as const },
       { aid: 2, canonical: 'United States', band: 3 as const },
       { aid: 3, canonical: 'Australia', band: 2 as const },
       { aid: 4, canonical: 'Ferris Wheel', band: 1 as const },
-      { aid: 5, canonical: 'Atlas', band: 0 as const },
-      { aid: 6, canonical: 'Sable', band: 0 as const },
-      { aid: 7, canonical: 'Table', band: 0 as const },
+      { aid: 5, canonical: 'Frog', band: 4 as const },
+      { aid: 6, canonical: 'Toad', band: 3 as const },
+      { aid: 7, canonical: 'Tree frog', band: 2 as const },
+      { aid: 8, canonical: 'Skopje', band: 0 as const },
+      { aid: 9, canonical: 'To Kill a Mockingbird', band: 3 as const },
+      { aid: 10, canonical: 'Salamander', band: 2 as const },
+      { aid: 11, canonical: 'Atlas', band: 0 as const },
+      { aid: 12, canonical: 'Sable', band: 0 as const },
+      { aid: 13, canonical: 'Table', band: 0 as const },
+      { aid: 14, canonical: 'New York City', band: 1 as const },
+      { aid: 15, canonical: 'Old York City', band: 0 as const },
     ],
   }
 
-  // Exact match, unambiguous plural/singular, and unambiguous typos
+  // Exact match, unambiguous plural/singular, and documented 5+ char 1-edit typos ("Skopie" -> "Skopje")
   assert.equal(matchNoillirkAnswer(prompt, 'Brazil')?.canonical, 'Brazil')
   assert.equal(matchNoillirkAnswer(prompt, 'Brazli')?.canonical, 'Brazil')
   assert.equal(matchNoillirkAnswer(prompt, 'Brasil')?.canonical, 'Brazil')
+  assert.equal(matchNoillirkAnswer(prompt, 'Skopie')?.canonical, 'Skopje')
   assert.equal(matchNoillirkAnswer(prompt, 'United State')?.canonical, 'United States')
   assert.equal(matchNoillirkAnswer(prompt, 'Ferris Wheels')?.canonical, 'Ferris Wheel')
+  assert.equal(matchNoillirkAnswer(prompt, 'Salmander')?.canonical, 'Salamander')
 
-  // Unrelated words and distinct-country traps must refuse
+  // Documented stray-word rule: 1 extra word forgiven on answers of 3+ words ("How to Kill a Mockingbird")
+  assert.equal(matchNoillirkAnswer(prompt, 'How to Kill a Mockingbird')?.canonical, 'To Kill a Mockingbird')
+  assert.equal(matchNoillirkAnswer(prompt, 'To really Kill a Mockingbird')?.canonical, 'To Kill a Mockingbird')
+  // Shorter (< 3 word) answers must not match with an extra word
+  assert.equal(matchNoillirkAnswer(prompt, 'Green tree frog'), null)
+  // Ambiguous stray-word match across "New York City" and "Old York City" must refuse
+  assert.equal(matchNoillirkAnswer(prompt, 'New Old York City'), null)
+
+  // Shorter (< 5 char) answers require exact/plural match: 4-char swaps and 1-edit variants must refuse
+  assert.equal(matchNoillirkAnswer(prompt, 'Frog')?.canonical, 'Frog')
+  assert.equal(matchNoillirkAnswer(prompt, 'Frogs')?.canonical, 'Frog')
+  assert.equal(matchNoillirkAnswer(prompt, 'Frgo'), null)
+  assert.equal(matchNoillirkAnswer(prompt, 'Taod'), null)
+  assert.equal(matchNoillirkAnswer(prompt, 'Frogg'), null)
+
+  // Longer answers allow at most 1 edit (2 edits must refuse)
+  assert.equal(matchNoillirkAnswer(prompt, 'Salmandre'), null)
   assert.equal(matchNoillirkAnswer(prompt, 'Atlantis'), null)
   assert.equal(matchNoillirkAnswer(prompt, 'Austria'), null)
   // Ambiguous distance-1 tie across "Sable" and "Table" must refuse
   assert.equal(matchNoillirkAnswer(prompt, 'Cable'), null)
 
-  // Off-board (band 0) at 2x weight earns 20 pts; null (pass/timeout) earns 0
+  // Off-board (band 0) at 2x weight earns 20 pts; null, empty, or whitespace submission earns 0
   assert.equal(scoreNoillirkRound(prompt, 0, 'Brazil').points, 100)
   assert.equal(scoreNoillirkRound(prompt, 3, 'Atlas').points, 20)
   assert.equal(scoreNoillirkRound(prompt, 3, null).points, 0)
+  assert.equal(scoreNoillirkRound(prompt, 3, '').points, 0)
+  assert.equal(scoreNoillirkRound(prompt, 3, '   ').points, 0)
+
+  // Confirmed aliases on a board entry and confirmed off-board accepted entries score when available
+  const promptWithAliases = {
+    id: 'test-aliases',
+    text: 'Name a European capital',
+    board: [{ aid: 1, canonical: 'Lisbon', band: 3 as const, aliases: ['Lisboa'] }],
+    accepted: ['Podgorica'],
+  }
+  assert.equal(matchNoillirkAnswer(promptWithAliases, 'Lisboa')?.canonical, 'Lisbon')
+  assert.equal(scoreNoillirkRound(promptWithAliases, 0, 'Lisboa').points, 75)
+  assert.equal(scoreNoillirkRound(promptWithAliases, 0, 'Podgorica').points, 10)
+
+  // Client replay and server verifier agree on Skopie, How to Kill a Mockingbird, rejected 4-char swap, 2-edit guess, and empty submit
+  const syntheticEdition = {
+    format: 'publisher-edition/v1' as const,
+    game: 'crowdict' as const,
+    editionId: 58,
+    sourceDate: '2026-12-11',
+    sourceUrl: 'https://crowdict.com/archive/58',
+    payload: {
+      prompts: [prompt, ...todayPuzzle.prompts.slice(1).map((p, idx) => ({ ...p, id: `r-${idx + 1}` }))],
+    },
+  }
+  const boardVersion = crowdictBoardVersion(syntheticEdition.payload.prompts)
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-11.json')) return Response.json(syntheticEdition)
+    return new Response(null, { status: 404 })
+  })
+  const skopieAnswers: (string | null)[] = ['Skopie', ...Array(9).fill(null)]
+  const mockingbirdAnswers: (string | null)[] = ['How to Kill a Mockingbird', ...Array(9).fill(null)]
+  const shortSwapAnswers: (string | null)[] = ['Frgo', ...Array(9).fill(null)]
+  const twoEditsAnswers: (string | null)[] = ['Salmandre', ...Array(9).fill(null)]
+  const emptyAnswers: (string | null)[] = ['', '   ', ...Array(8).fill(null)]
+
+  const clientSkopie = replayNoillirk(syntheticEdition.payload, skopieAnswers)
+  const clientMockingbird = replayNoillirk(syntheticEdition.payload, mockingbirdAnswers)
+  const clientShortSwap = replayNoillirk(syntheticEdition.payload, shortSwapAnswers)
+  const clientTwoEdits = replayNoillirk(syntheticEdition.payload, twoEditsAnswers)
+  const clientEmpty = replayNoillirk(syntheticEdition.payload, emptyAnswers)
+  assert.notEqual(typeof clientSkopie, 'string')
+  assert.notEqual(typeof clientMockingbird, 'string')
+  assert.notEqual(typeof clientShortSwap, 'string')
+  assert.notEqual(typeof clientTwoEdits, 'string')
+  assert.notEqual(typeof clientEmpty, 'string')
+  if (typeof clientEmpty !== 'string') assert.equal(clientEmpty.score, 0)
+
+  const vSkopie = await noillirkVerifier.check(
+    '2026-12-11',
+    noillirkVerifier.moves.parse({ answers: skopieAnswers, boardVersion, matcherVersion: 2 }) as never,
+    {},
+  )
+  const vMockingbird = await noillirkVerifier.check(
+    '2026-12-11',
+    noillirkVerifier.moves.parse({ answers: mockingbirdAnswers, boardVersion, matcherVersion: 2 }) as never,
+    {},
+  )
+  const vShortSwap = await noillirkVerifier.check(
+    '2026-12-11',
+    noillirkVerifier.moves.parse({ answers: shortSwapAnswers, boardVersion, matcherVersion: 2 }) as never,
+    {},
+  )
+  const vTwoEdits = await noillirkVerifier.check(
+    '2026-12-11',
+    noillirkVerifier.moves.parse({ answers: twoEditsAnswers, boardVersion, matcherVersion: 2 }) as never,
+    {},
+  )
+  assert.equal(typeof vSkopie === 'object' ? vSkopie.score : -1, 10)
+  assert.equal(typeof vMockingbird === 'object' ? vMockingbird.score : -1, 75)
+  assert.equal(typeof vShortSwap === 'object' ? vShortSwap.score : -1, 0)
+  assert.equal(typeof vTwoEdits === 'object' ? vTwoEdits.score : -1, 0)
+  if (
+    typeof clientSkopie !== 'string' &&
+    typeof clientMockingbird !== 'string' &&
+    typeof clientShortSwap !== 'string' &&
+    typeof clientTwoEdits !== 'string' &&
+    typeof vSkopie === 'object' &&
+    typeof vMockingbird === 'object' &&
+    typeof vShortSwap === 'object' &&
+    typeof vTwoEdits === 'object'
+  ) {
+    assert.equal(clientSkopie.score, vSkopie.score)
+    assert.equal(clientMockingbird.score, vMockingbird.score)
+    assert.equal(clientShortSwap.score, vShortSwap.score)
+    assert.equal(clientTwoEdits.score, vTwoEdits.score)
+  }
+
+  // Legacy saved runs (without matcherVersion: 2) preserve raw guesses accepted under the old matcher
+  const legacyClientShort = replayNoillirk(syntheticEdition.payload, shortSwapAnswers, 1)
+  const legacyClientTwoEdits = replayNoillirk(syntheticEdition.payload, twoEditsAnswers, 1)
+  const legacyVerifierShort = await noillirkVerifier.check(
+    '2026-12-11',
+    noillirkVerifier.moves.parse({ answers: shortSwapAnswers, boardVersion }) as never,
+    {},
+  )
+  const legacyVerifierTwoEdits = await noillirkVerifier.check(
+    '2026-12-11',
+    noillirkVerifier.moves.parse(twoEditsAnswers) as never,
+    {},
+  )
+  assert.equal(typeof legacyClientShort !== 'string' ? legacyClientShort.score : -1, 100)
+  assert.equal(typeof legacyClientTwoEdits !== 'string' ? legacyClientTwoEdits.score : -1, 50)
+  assert.equal(typeof legacyVerifierShort === 'object' ? legacyVerifierShort.score : -1, 100)
+  assert.equal(typeof legacyVerifierTwoEdits === 'object' ? legacyVerifierTwoEdits.score : -1, 50)
 
   // Sky Climb altitude anchors and zone thresholds
   assert.equal(noillirkFormatAltitude(noillirkAltitude(0)), '0m')
@@ -547,4 +678,12 @@ test('Noillirk merges confirmed off-board answers onto 10-entry captures while p
   assert.equal(typeof preservedOffBoard, 'object')
   if (typeof preservedOffBoard === 'string') return
   assert.equal(preservedOffBoard.score, 0)
+
+  // Version lookup returning HTTP 503 must reject instead of falling back to the newer boardVersion
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-11.123456789abc.json')) return new Response(null, { status: 503 })
+    if (url.endsWith('/crowdict/2026-12-11.json')) return Response.json(captured58)
+    return new Response(null, { status: 404 })
+  })
+  await assert.rejects(noillirkForDay('2026-12-11', '123456789abc'), /Could not load Noillirk board version/)
 })

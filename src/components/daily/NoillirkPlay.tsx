@@ -10,12 +10,15 @@ import { logResult } from '@/lib/results'
 import {
   NOILLIRK_BANDS,
   NOILLIRK_CLIMB_ZONES,
+  NOILLIRK_MATCHER_VERSION,
   NOILLIRK_MAX_ANSWER_LENGTH,
   NOILLIRK_MAX_POINTS,
   NOILLIRK_MISS_CIRCLE,
+  NOILLIRK_REVEAL_MS,
   NOILLIRK_ROUNDS,
   NOILLIRK_ROUND_MS,
   NOILLIRK_WEIGHTS,
+  cleanNoillirkText,
   isValidNoillirkGuess,
   matchNoillirkAnswer,
   noillirkAltitude,
@@ -31,6 +34,7 @@ import {
   replayNoillirk,
   scoreNoillirkRound,
   type NoillirkBand,
+  type NoillirkMatcherVersion,
   type NoillirkRoundResult,
   type NoillirkTopAnswer,
 } from '@/lib/noillirk'
@@ -47,6 +51,7 @@ interface RevealState extends NoillirkRoundResult {
 interface SavedRun {
   answers: (string | null)[]
   reasons?: (RoundOutcomeReason | null)[]
+  matcherVersion?: NoillirkMatcherVersion
   phase: Phase
   roundIndex: number
   remainingMs?: number
@@ -120,12 +125,15 @@ function loadSavedRun(day: string): SavedRun | null {
         : undefined
     const boardVersion = extractBoardVersion(parsed)
     const reasons = extractReasons(parsed.reasons)
+    const matcherVersion: NoillirkMatcherVersion | undefined =
+      parsed.matcherVersion === 1 || parsed.matcherVersion === 2 ? parsed.matcherVersion : undefined
     if (phase === 'playing' && isRoundCompleted(roundIndex, answers, reasons)) {
       phase = 'reveal'
     }
     return {
       answers,
       ...(reasons ? { reasons } : {}),
+      ...(matcherVersion ? { matcherVersion } : {}),
       phase,
       roundIndex,
       ...(remainingMs !== undefined ? { remainingMs } : {}),
@@ -382,6 +390,8 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     version: string
     puzzle: NoillirkPuzzle
   } | null>(null)
+  const [versionRetry, setVersionRetry] = useState(0)
+  const [versionLoadError, setVersionLoadError] = useState<string | null>(null)
   const [phase, setPhase] = useState<Phase>(() => initial?.phase ?? 'ready')
   const [roundIndex, setRoundIndex] = useState<number>(() => initial?.roundIndex ?? 0)
   const [answers, setAnswers] = useState<(string | null)[]>(
@@ -395,6 +405,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const [msLeft, setMsLeft] = useState<number>(() =>
     initial?.phase === 'playing' && initial.remainingMs ? initial.remainingMs : NOILLIRK_ROUND_MS,
   )
+  const [revealMsLeft, setRevealMsLeft] = useState<number>(NOILLIRK_REVEAL_MS)
   const [copied, setCopied] = useState(false)
   const [showAllRounds, setShowAllRounds] = useState(false)
   const [climbedRound, setClimbedRound] = useState(false)
@@ -402,11 +413,31 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const inputRef = useRef<HTMLInputElement>(null)
   const roundEndsAtRef = useRef<number>(0)
   const pausedRemainingRef = useRef<number | null>(null)
+  const revealEndsAtRef = useRef<number>(0)
+  const pausedRevealRemainingRef = useRef<number | null>(null)
   const roundDoneRef = useRef<boolean>(initial?.phase === 'reveal' || initial?.phase === 'done')
+  const advancedRevealForRoundRef = useRef<number | null>(null)
   const answersRef = useRef<(string | null)[]>(answers)
   const reasonsRef = useRef<(RoundOutcomeReason | null)[]>(reasons)
   const savedScoreRef = useRef<boolean>(initial?.savedScore ?? false)
+  const matcherVersion: NoillirkMatcherVersion =
+    initial &&
+    initial.matcherVersion !== 2 &&
+    (initial.matcherVersion === 1 ||
+      initial.phase === 'done' ||
+      initial.roundIndex > 0 ||
+      Boolean(initial.reasons?.some((r) => r !== null)) ||
+      initial.answers.some((a) => a !== null))
+      ? 1
+      : NOILLIRK_MATCHER_VERSION
   const savedBoardVersion = initial?.boardVersion
+  const needsVersionResolve = Boolean(savedBoardVersion && savedBoardVersion !== puzzle.boardVersion)
+  const hasResolvedVersion =
+    !needsVersionResolve ||
+    (versionedPuzzle !== null &&
+      versionedPuzzle.day === dailyDay &&
+      versionedPuzzle.version === savedBoardVersion &&
+      versionedPuzzle.puzzle.boardVersion === savedBoardVersion)
 
   const activePuzzle =
     savedBoardVersion &&
@@ -416,33 +447,47 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       ? versionedPuzzle.puzzle
       : puzzle
 
-  // Restores the exact historical boardVersion when replaying or viewing a run saved under an older board.
+  // Restores the exact historical boardVersion before enabling play, writing snapshots, or posting results.
   useEffect(() => {
     if (!savedBoardVersion || savedBoardVersion === puzzle.boardVersion) return
     let cancelled = false
     fetch(`/api/daily/noillirk?d=${encodeURIComponent(dailyDay)}&v=${encodeURIComponent(savedBoardVersion)}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((payload: { puzzle?: NoillirkPuzzle } | null) => {
-        if (!cancelled && payload?.puzzle) {
-          setVersionedPuzzle({ day: dailyDay, version: savedBoardVersion, puzzle: payload.puzzle })
+      .then(async (res) => {
+        const payload = (await res.json().catch(() => null)) as { puzzle?: NoillirkPuzzle; error?: string } | null
+        if (!res.ok || !payload?.puzzle || payload.puzzle.boardVersion !== savedBoardVersion) {
+          throw new Error(payload?.error || 'Could not load the original scoring board for this saved run.')
+        }
+        return payload.puzzle
+      })
+      .then((resolved) => {
+        if (!cancelled) {
+          setVersionedPuzzle({ day: dailyDay, version: savedBoardVersion, puzzle: resolved })
+          setVersionLoadError(null)
         }
       })
-      .catch(() => {
-        // Keep currently loaded board if archive version lookup fails
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setVersionLoadError(
+            err instanceof Error && err.message
+              ? err.message
+              : 'Could not load the original scoring board for this saved run.',
+          )
+        }
       })
     return () => {
       cancelled = true
     }
-  }, [dailyDay, savedBoardVersion, puzzle.boardVersion])
+  }, [dailyDay, savedBoardVersion, puzzle.boardVersion, versionRetry])
 
   const edition = useMemo(
     () => activePuzzle.editionId ?? noillirkEditionNumber(dailyDay),
     [activePuzzle.editionId, dailyDay],
   )
   const replay = useMemo(() => {
-    const res = replayNoillirk(activePuzzle, answers)
+    if (!hasResolvedVersion) return null
+    const res = replayNoillirk(activePuzzle, answers, matcherVersion)
     return typeof res === 'string' ? null : res
-  }, [activePuzzle, answers])
+  }, [hasResolvedVersion, activePuzzle, answers, matcherVersion])
 
   const lastRound: RevealState | null = useMemo(() => {
     if (phase !== 'reveal' || !replay) return null
@@ -470,13 +515,14 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
 
   const completeRound = useCallback(
     (rawGuess: string | null, reason: RoundOutcomeReason) => {
+      if (!hasResolvedVersion) return
       if (roundDoneRef.current || isRoundCompleted(roundIndex, answersRef.current, reasonsRef.current)) return
       const prompt = activePuzzle.prompts[roundIndex]
       if (!prompt) return
       roundDoneRef.current = true
       pausedRemainingRef.current = null
 
-      const roundResult = scoreNoillirkRound(prompt, roundIndex, rawGuess)
+      const roundResult = scoreNoillirkRound(prompt, roundIndex, rawGuess, matcherVersion)
       const nextAnswers = [...answersRef.current]
       nextAnswers[roundIndex] = roundResult.band !== null ? roundResult.typed : null
       answersRef.current = nextAnswers
@@ -491,11 +537,15 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
 
       const isLast = roundIndex >= NOILLIRK_ROUNDS - 1
       if (isLast) {
-        const finalReplay = replayNoillirk(activePuzzle, nextAnswers)
+        const finalReplay = replayNoillirk(activePuzzle, nextAnswers, matcherVersion)
         if (typeof finalReplay !== 'string' && !savedScoreRef.current) {
           savedScoreRef.current = true
           logResult('noillirk', finalReplay.score, NOILLIRK_ROUNDS, dailyDay, {
-            moves: { answers: nextAnswers, boardVersion: activePuzzle.boardVersion },
+            moves: {
+              answers: nextAnswers,
+              boardVersion: activePuzzle.boardVersion,
+              ...(matcherVersion === 2 ? { matcherVersion: 2 } : {}),
+            },
             sourceDate: activePuzzle.date,
             max: NOILLIRK_MAX_POINTS,
             solved: finalReplay.rounds.some((r) => r.band !== null),
@@ -506,6 +556,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       persistRun(dailyDay, {
         answers: nextAnswers,
         reasons: nextReasons,
+        matcherVersion,
         phase: 'reveal',
         roundIndex,
         remainingMs: 0,
@@ -513,18 +564,27 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
         boardVersion: activePuzzle.boardVersion,
       })
 
+      advancedRevealForRoundRef.current = null
+      revealEndsAtRef.current = 0
+      pausedRevealRemainingRef.current = null
+      setRevealMsLeft(NOILLIRK_REVEAL_MS)
       setError(null)
       setInput('')
       setPhase('reveal')
     },
-    [dailyDay, activePuzzle, roundIndex],
+    [hasResolvedVersion, dailyDay, activePuzzle, roundIndex, matcherVersion],
   )
 
   const startRound = useCallback(
     (idx: number, carryMs = NOILLIRK_ROUND_MS) => {
+      if (!hasResolvedVersion) return
       if (isRoundCompleted(idx, answersRef.current, reasonsRef.current)) {
         roundDoneRef.current = true
         pausedRemainingRef.current = null
+        advancedRevealForRoundRef.current = null
+        revealEndsAtRef.current = 0
+        pausedRevealRemainingRef.current = null
+        setRevealMsLeft(NOILLIRK_REVEAL_MS)
         setRoundIndex(idx)
         setInput('')
         setError(null)
@@ -532,6 +592,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
         persistRun(dailyDay, {
           answers: answersRef.current,
           reasons: reasonsRef.current,
+          matcherVersion,
           phase: 'reveal',
           roundIndex: idx,
           remainingMs: 0,
@@ -543,6 +604,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       }
       const clampedMs = Math.max(1000, Math.min(NOILLIRK_ROUND_MS, carryMs))
       roundDoneRef.current = false
+      advancedRevealForRoundRef.current = null
       setClimbedRound(false)
       setRoundIndex(idx)
       setInput('')
@@ -553,6 +615,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       persistRun(dailyDay, {
         answers: answersRef.current,
         reasons: reasonsRef.current,
+        matcherVersion,
         phase: 'playing',
         roundIndex: idx,
         remainingMs: clampedMs,
@@ -561,14 +624,18 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       })
       setPhase('playing')
     },
-    [dailyDay, activePuzzle.boardVersion],
+    [hasResolvedVersion, dailyDay, activePuzzle.boardVersion, matcherVersion],
   )
 
   const advanceRound = useCallback(() => {
+    if (!hasResolvedVersion || phase !== 'reveal') return
+    if (advancedRevealForRoundRef.current === roundIndex) return
+    advancedRevealForRoundRef.current = roundIndex
     if (roundIndex >= NOILLIRK_ROUNDS - 1) {
       persistRun(dailyDay, {
         answers: answersRef.current,
         reasons: reasonsRef.current,
+        matcherVersion,
         phase: 'done',
         roundIndex: NOILLIRK_ROUNDS - 1,
         remainingMs: 0,
@@ -579,9 +646,10 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     } else {
       startRound(roundIndex + 1)
     }
-  }, [dailyDay, activePuzzle.boardVersion, roundIndex, startRound])
+  }, [hasResolvedVersion, phase, dailyDay, activePuzzle.boardVersion, matcherVersion, roundIndex, startRound])
 
   const pauseToLanding = useCallback(() => {
+    if (!hasResolvedVersion) return
     if (phase === 'playing') {
       const remaining = Math.max(1000, roundEndsAtRef.current - Date.now())
       pausedRemainingRef.current = remaining
@@ -589,19 +657,23 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       persistRun(dailyDay, {
         answers: answersRef.current,
         reasons: reasonsRef.current,
+        matcherVersion,
         phase: 'playing',
         roundIndex,
         remainingMs: remaining,
         savedScore: savedScoreRef.current,
         boardVersion: activePuzzle.boardVersion,
       })
+    } else if (phase === 'reveal') {
+      revealEndsAtRef.current = 0
+      pausedRevealRemainingRef.current = null
     }
     setPhase('ready')
-  }, [phase, dailyDay, roundIndex, activePuzzle.boardVersion])
+  }, [hasResolvedVersion, phase, dailyDay, roundIndex, activePuzzle.boardVersion, matcherVersion])
 
   // Countdown timer during active round, paused cleanly while the browser tab is hidden.
   useEffect(() => {
-    if (phase !== 'playing') return
+    if (!hasResolvedVersion || phase !== 'playing') return
     if (isRoundCompleted(roundIndex, answersRef.current, reasonsRef.current)) return
     if (roundEndsAtRef.current <= 0) {
       const initialRemaining =
@@ -612,6 +684,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       persistRun(dailyDay, {
         answers: answersRef.current,
         reasons: reasonsRef.current,
+        matcherVersion,
         phase: 'playing',
         roundIndex,
         remainingMs: remaining,
@@ -655,17 +728,65 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       document.removeEventListener('visibilitychange', syncVisibility)
       window.removeEventListener('pagehide', onPageHide)
     }
-  }, [phase, dailyDay, roundIndex, activePuzzle.boardVersion, initial, completeRound])
+  }, [
+    hasResolvedVersion,
+    phase,
+    dailyDay,
+    roundIndex,
+    activePuzzle.boardVersion,
+    matcherVersion,
+    initial,
+    completeRound,
+  ])
+
+  // Auto-advance countdown during reveal, paused while hidden and guarded against advancing more than once per round.
+  useEffect(() => {
+    if (!hasResolvedVersion || phase !== 'reveal') return
+    if (revealEndsAtRef.current <= 0) {
+      revealEndsAtRef.current = Date.now() + NOILLIRK_REVEAL_MS
+      pausedRevealRemainingRef.current = typeof document !== 'undefined' && document.hidden ? NOILLIRK_REVEAL_MS : null
+    }
+    const syncVisibility = () => {
+      if (document.hidden) {
+        if (pausedRevealRemainingRef.current === null) {
+          const remaining = Math.max(0, revealEndsAtRef.current - Date.now())
+          pausedRevealRemainingRef.current = remaining
+          setRevealMsLeft(remaining)
+        }
+      } else if (pausedRevealRemainingRef.current !== null) {
+        const remaining = pausedRevealRemainingRef.current
+        pausedRevealRemainingRef.current = null
+        revealEndsAtRef.current = Date.now() + remaining
+        setRevealMsLeft(remaining)
+      }
+    }
+    syncVisibility()
+    document.addEventListener('visibilitychange', syncVisibility)
+    const id = setInterval(() => {
+      if (document.hidden || pausedRevealRemainingRef.current !== null) return
+      const remaining = Math.max(0, revealEndsAtRef.current - Date.now())
+      setRevealMsLeft(remaining)
+      if (remaining <= 0) {
+        clearInterval(id)
+        advanceRound()
+      }
+    }, 100)
+    return () => {
+      clearInterval(id)
+      document.removeEventListener('visibilitychange', syncVisibility)
+    }
+  }, [hasResolvedVersion, phase, roundIndex, advanceRound])
 
   // Focuses the answer input whenever a round starts playing.
   useEffect(() => {
-    if (phase === 'playing') {
+    if (hasResolvedVersion && phase === 'playing') {
       inputRef.current?.focus()
     }
-  }, [phase, roundIndex])
+  }, [hasResolvedVersion, phase, roundIndex])
 
   // Supports Enter shortcut to start/resume or advance through reveals.
   useEffect(() => {
+    if (!hasResolvedVersion) return
     function onKeyDown(e: KeyboardEvent) {
       if (e.key !== 'Enter' || e.repeat) return
       const target = e.target
@@ -685,18 +806,22 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [phase, roundIndex, msLeft, startRound, advanceRound])
+  }, [hasResolvedVersion, phase, roundIndex, msLeft, startRound, advanceRound])
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (phase !== 'playing' || !currentPrompt) return
+    if (!hasResolvedVersion || phase !== 'playing' || !currentPrompt) return
+    if (!cleanNoillirkText(input)) {
+      completeRound(null, 'pass')
+      return
+    }
     const cleaned = isValidNoillirkGuess(input)
     if (!cleaned) {
       setError(`Enter 1-${NOILLIRK_MAX_ANSWER_LENGTH} characters (no links, phone numbers, or @handles).`)
       inputRef.current?.focus()
       return
     }
-    const matched = matchNoillirkAnswer(currentPrompt, cleaned)
+    const matched = matchNoillirkAnswer(currentPrompt, cleaned, matcherVersion)
     if (!matched) {
       setError(`"${cleaned}" isn't on the confirmed list — try another answer.`)
       inputRef.current?.focus()
@@ -721,6 +846,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const currentPrompt = activePuzzle.prompts[roundIndex]
   const currentWeight = NOILLIRK_WEIGHTS[roundIndex] ?? 1
   const secondsLeft = Math.ceil(msLeft / 1000)
+  const revealSecondsLeft = Math.max(1, Math.ceil(revealMsLeft / 1000))
   const timerFraction = Math.max(0, Math.min(1, msLeft / NOILLIRK_ROUND_MS))
   const isTimerWarn = secondsLeft <= 10
   const roundClimbed = climbedRound || (lastRound?.points ?? 0) > 0
@@ -745,6 +871,54 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const topHitsCount = replay ? replay.bands[4] : 0
   const boardHitsCount = replay ? replay.bands[0] + replay.bands[1] + replay.bands[2] + replay.bands[3] : 0
   const missCount = replay ? NOILLIRK_ROUNDS - topHitsCount - boardHitsCount : 0
+
+  if (!hasResolvedVersion) {
+    return (
+      <div className="mx-auto max-w-2xl" data-testid="noillirk-version-gate">
+        <div className="nl-stage-shell">
+          <div className="nl-hero-backdrop" style={{ background: 'linear-gradient(180deg, #1d5c4a, #4aa077)' }}>
+            <SkyClimbBackdrop points={0} />
+            <div className="relative z-10 flex items-end justify-between gap-4">
+              <div className="space-y-2.5">
+                <span className="nl-hero-chip">Daily #{edition.toLocaleString('en-US')}</span>
+                <h1 className="nl-pixel text-4xl font-bold tracking-tight sm:text-5xl">Sky Climb</h1>
+                <p className="max-w-xs text-sm font-medium text-[#f6f0e1]/90">Crowdict Classic Crowd · {dailyDay}</p>
+              </div>
+              <PixelKrill />
+            </div>
+          </div>
+
+          <div className="nl-sheet space-y-4">
+            {versionLoadError ? (
+              <>
+                <p role="alert" className="text-sm font-semibold text-[var(--ui-text)]">
+                  {versionLoadError}
+                </p>
+                <p className="text-xs text-[var(--ui-mute)]">
+                  This saved climb stays locked to its original scoring board so your answers are not re-scored on a
+                  newer list.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setVersionLoadError(null)
+                    setVersionRetry((n) => n + 1)
+                  }}
+                  className="nl-solo-btn"
+                >
+                  Retry
+                </button>
+              </>
+            ) : (
+              <p role="status" className="text-sm font-semibold text-[var(--ui-text)]">
+                Restoring your original scoring board…
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div
@@ -862,7 +1036,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             </section>
 
             {/* Sky stage with visible krill ascent, optional desktop ruler, and reveal card */}
-            <div className={`nl-sky-stage${phase === 'reveal' ? 'is-reveal' : ''}`}>
+            <div className={['nl-sky-stage', phase === 'reveal' && 'is-reveal'].filter(Boolean).join(' ')}>
               <AltitudeRuler points={displayPoints} />
 
               <div className="nl-krill-stage" data-climbed={phase === 'reveal' && roundClimbed ? 'true' : undefined}>
@@ -932,9 +1106,16 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                     </ol>
                   )}
 
-                  <div className="flex items-center gap-2 pt-1">
-                    {roundClimbed && <span className="text-xs font-bold opacity-85">{currentZone.name}</span>}
-                    <button type="button" onClick={advanceRound} className="nl-reveal-next ml-auto">
+                  <div className="flex items-center justify-between gap-3 pt-1">
+                    <div className="min-w-0">
+                      {roundClimbed && <div className="truncate text-xs font-bold opacity-85">{currentZone.name}</div>}
+                      <div className="text-xs font-bold opacity-85" data-testid="reveal-countdown">
+                        {roundIndex >= NOILLIRK_ROUNDS - 1
+                          ? `See results in ${revealSecondsLeft}...`
+                          : `Next question in ${revealSecondsLeft}...`}
+                      </div>
+                    </div>
+                    <button type="button" onClick={advanceRound} className="nl-reveal-next">
                       {roundIndex >= NOILLIRK_ROUNDS - 1 ? 'See results' : 'Next'}
                     </button>
                   </div>
@@ -949,7 +1130,10 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             )}
 
             {/* Bottom input dock with countdown timer bar */}
-            <form onSubmit={handleSubmit} className={`nl-answer-dock${phase === 'reveal' ? 'is-dim' : ''}`}>
+            <form
+              onSubmit={handleSubmit}
+              className={['nl-answer-dock', phase === 'reveal' && 'is-dim'].filter(Boolean).join(' ')}
+            >
               <TimerBar
                 active={phase === 'playing'}
                 seconds={secondsLeft}

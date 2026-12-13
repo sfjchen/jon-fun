@@ -184,10 +184,11 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
       fill: ({ moves }: SavedResult) => {
         const envelope =
           !Array.isArray(moves) && moves && typeof moves === 'object'
-            ? (moves as { answers?: unknown; boardVersion?: unknown })
+            ? (moves as { answers?: unknown; boardVersion?: unknown; matcherVersion?: unknown })
             : null
         const answers = Array.isArray(moves) ? moves : (envelope?.answers ?? [])
         const boardVersion = typeof envelope?.boardVersion === 'string' ? envelope.boardVersion : undefined
+        const matcherVersion = envelope?.matcherVersion === 2 ? 2 : undefined
         return {
           [key]: {
             answers,
@@ -195,6 +196,7 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
             roundIndex: 9,
             savedScore: true,
             ...(boardVersion ? { boardVersion } : {}),
+            ...(matcherVersion ? { matcherVersion } : {}),
           },
         }
       },

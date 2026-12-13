@@ -637,13 +637,15 @@ export const noillirkVerifier = verifier(
         .string()
         .regex(/^[0-9a-f]{8,64}$/)
         .optional(),
+      matcherVersion: z.union([z.literal(1), z.literal(2)]).optional(),
     }),
   ]),
   async (day, moves) => {
     const answers = Array.isArray(moves) ? moves : moves.answers
     const boardVersion = Array.isArray(moves) ? undefined : moves.boardVersion
+    const matcherVersion = Array.isArray(moves) ? 1 : (moves.matcherVersion ?? 1)
     const sheet = await noillirkForDay(day, boardVersion)
-    const result = replayNoillirk(sheet, answers)
+    const result = replayNoillirk(sheet, answers, matcherVersion)
     return typeof result === 'string'
       ? result
       : {

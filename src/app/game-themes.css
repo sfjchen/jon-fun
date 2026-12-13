@@ -2122,6 +2122,18 @@
   justify-content: space-between;
 }
 
+@media (max-width: 719px) {
+  [data-game-theme='noillirk'] .nl-sky-stage.is-reveal {
+    padding: 8px 14px 12px;
+    gap: 8px;
+  }
+
+  [data-game-theme='noillirk'] .nl-reveal-card {
+    padding: 14px;
+    gap: 8px;
+  }
+}
+
 @media (min-width: 720px) {
   [data-game-theme='noillirk'] .nl-sky-stage {
     padding-left: 92px;
@@ -2303,8 +2315,10 @@
 }
 
 [data-game-theme='noillirk'] .nl-reveal-next {
-  width: 100%;
+  flex: none;
+  min-width: 124px;
   min-height: 44px;
+  padding: 0 22px;
   border: 0;
   border-radius: 12px;
   background: var(--ui-bg);
@@ -2340,6 +2354,7 @@
 }
 
 [data-game-theme='noillirk'] .nl-pass-btn {
+  flex: none;
   height: 46px;
   padding: 0 14px;
   border: 0;
