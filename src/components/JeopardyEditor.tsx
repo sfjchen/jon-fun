@@ -82,6 +82,9 @@ export default function JeopardyEditor({
 
   const [catDrafts, setCatDrafts] = useState<string[]>(() => board.categories.map((c) => c.title))
   const catFocusedRef = useRef<Set<number>>(new Set())
+  /** The column whose title box has focus: its header stops being draggable while it does, since Safari drops and
+   * stalls keystrokes in a text box inside a draggable, unselectable element. */
+  const [editCol, setEditCol] = useState<number | null>(null)
   useEffect(() => {
     setCatDrafts((prev) => {
       const next = board.categories.map((c, i) =>
@@ -381,13 +384,13 @@ export default function JeopardyEditor({
               {board.categories.map((cat, colIndex) => (
                 <div
                   key={colIndex}
-                  className="rounded-t-lg border px-2 py-2 text-center text-xs font-semibold tracking-wide uppercase select-none sm:text-sm md:text-lg"
+                  className="rounded-t-lg border px-2 py-2 text-center text-xs font-semibold tracking-wide uppercase sm:text-sm md:text-lg"
                   style={{
                     borderColor: 'var(--ink-border)',
                     backgroundColor: 'var(--ink-paper)',
                     color: 'var(--ink-text)',
                   }}
-                  draggable
+                  draggable={editCol !== colIndex}
                   onDragStart={(e) => {
                     // Carries no text, so a drop on a header's title box can't paste the dragged title into it.
                     e.dataTransfer.clearData()
@@ -407,9 +410,13 @@ export default function JeopardyEditor({
                   <input
                     value={catDrafts[colIndex] ?? cat.title}
                     maxLength={80}
-                    onFocus={() => catFocusedRef.current.add(colIndex)}
+                    onFocus={() => {
+                      catFocusedRef.current.add(colIndex)
+                      setEditCol(colIndex)
+                    }}
                     onBlur={() => {
                       catFocusedRef.current.delete(colIndex)
+                      setEditCol((c) => (c === colIndex ? null : c))
                       const v = catDrafts[colIndex] ?? cat.title
                       if (v !== cat.title) sendOp({ kind: 'setCategoryTitle', col: colIndex, title: v })
                     }}
