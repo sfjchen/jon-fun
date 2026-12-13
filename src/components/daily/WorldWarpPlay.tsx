@@ -488,7 +488,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const hoveredObsYear = hoveredCountry ? correctChoice?.observationYears?.[hoveredCountry] : undefined
 
   return (
-    <div className={`ww-stage${answered && !showSummary ? 'ww-answered' : ''}`}>
+    <div className={`ww-stage${answered && !showSummary ? ' ww-answered' : ''}`}>
       <div className="ww-topbar">
         <div className="ww-rounds-track" aria-label="Rounds">
           {puzzle.rounds.map((r, i) => {
