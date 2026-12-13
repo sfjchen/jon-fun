@@ -4251,6 +4251,7 @@
     "/js/game-menu.js",
     "/js/geo-utils.js",
     "/js/geography.js",
+    "/js/globe-mode.js",
     "/js/globe-utils-v2.js",
     "/js/groups-service.js",
     "/js/heart-fx.js",
@@ -7633,14 +7634,14 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-BtOHeIZf.js",
-    "/assets/skins-d51Cu6WC.js"
+    "/assets/index-CclveHfd.js",
+    "/assets/skins-Crw1ViP0.js"
    ],
    "stylesheets": [
-    "/assets/index-D8Ejq1fG.css"
+    "/assets/index-CoN6aMDH.css"
    ],
    "cssRules": {
-    "/assets/index-D8Ejq1fG.css": [
+    "/assets/index-CoN6aMDH.css": [
      "#root:has(>.backdrop)>.backdrop",
      "#root:has(>.unl-flow)>.backdrop",
      "*",
@@ -8853,6 +8854,8 @@
      ".play.stack .stack-top .stack-chip.safe-count:before",
      ".play.stack .stack-top .stack-chip.theme-chip",
      ".play.stack .stack-top .stack-chip.theme-chip,.play.stack .ribbon.ribbon-flag",
+     ".play.stack .stack-top .stack-chip.theme-chip.long",
+     ".play.stack .stack-top .stack-chip.theme-chip.long .theme-chip-name",
      ".play.stack .stack-top .stack-chip.theme-chip:before,.play.stack .ribbon.ribbon-flag:before",
      ".play.stack .stack-top .start-signs",
      ".play.stack .stack-top .start-signs .rule-stamp",
@@ -9384,6 +9387,7 @@
      ".voidle-line",
      ".voidle-new",
      ".voidle-pic",
+     ".voidle-s",
      ".voidle:active .voidle-go",
      ".voidle:focus-visible",
      ".volcano-art",
@@ -9724,7 +9728,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-BtOHeIZf.js": [
+    "/assets/index-CclveHfd.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
@@ -9758,7 +9762,7 @@
      "miss",
      "streak"
     ],
-    "/assets/skins-d51Cu6WC.js": [
+    "/assets/skins-Crw1ViP0.js": [
      "/api/broadcast",
      "/api/visits",
      "BASE_URL",
@@ -9979,7 +9983,7 @@
   "orbs": {
    "scripts": [
     "/assets/RootErrorBoundary-DYz-pkb4.js",
-    "/assets/main-1Zl63g9U.js"
+    "/assets/main-BhOCIIhE.js"
    ],
    "stylesheets": [
     "/assets/RootErrorBoundary-Cl7eP1cd.css",
@@ -11048,7 +11052,7 @@
      "STATS_RELEASE",
      "close"
     ],
-    "/assets/main-1Zl63g9U.js": [
+    "/assets/main-BhOCIIhE.js": [
      "ACTIVE_TIME_BUCKET_MS",
      "ACTIVE_TIME_CAP_MS",
      "ACTIVE_TIME_MAX_BUCKET",
