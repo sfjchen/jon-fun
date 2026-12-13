@@ -15,7 +15,7 @@ import { siteDay } from '@/lib/daily'
 import { artifactRunDone, artifactScore, restoreArtifactRun, type Artifact } from '@/lib/artifact-scoring'
 import { FIVEFOLD_TRIES } from '@/lib/daily/fivefold'
 import { famousRounds } from '@/lib/famous'
-import { WONDERHOPS_ROUNDS } from '@/lib/wonderhops'
+import { WONDERHOPS_MODES, WONDERHOPS_ROUNDS, type WonderhopsMode } from '@/lib/wonderhops'
 import {
   getPlayer,
   isPracticeResult,
@@ -63,6 +63,64 @@ export function runKey(game: DailyGameId, day: string, id: string): string {
   return `${PREFIX[game]}:${day}:${id}`
 }
 
+/** Browser storage shape for Wonderhops, preserving legacy single-run saves and all 4 daily directions. */
+export type SavedWonderhopsStorage = {
+  mode?: WonderhopsMode
+  answers?: string[]
+  seconds?: number
+  firstMode?: WonderhopsMode
+  runs?: Partial<Record<WonderhopsMode, { answers: string[]; seconds: number }>>
+}
+
+/** Checks whether a Wonderhops storage payload holds at least one completed 7-hop direction. */
+export function wonderhopsRunDone(v: SavedWonderhopsStorage | null | undefined): boolean {
+  if (!v || typeof v !== 'object') return false
+  if (Array.isArray(v.answers) && v.answers.length === WONDERHOPS_ROUNDS) return true
+  if (!v.runs || typeof v.runs !== 'object') return false
+  return WONDERHOPS_MODES.some((m) => {
+    const entry = v.runs?.[m]
+    return Array.isArray(entry?.answers) && entry.answers.length === WONDERHOPS_ROUNDS
+  })
+}
+
+/** Merges a ranked Wonderhops result into local storage without discarding other completed directions. */
+export function mergeWonderhopsSavedRun(
+  existing: SavedWonderhopsStorage | null | undefined,
+  { moves, stats }: SavedResult,
+): SavedWonderhopsStorage {
+  const m = moves && typeof moves === 'object' ? (moves as { mode?: WonderhopsMode; answers?: string[] }) : null
+  const sec = typeof stats.seconds === 'number' ? stats.seconds : 0
+  const baseRuns = existing?.runs && typeof existing.runs === 'object' ? { ...existing.runs } : {}
+  if (
+    existing?.mode &&
+    WONDERHOPS_MODES.includes(existing.mode) &&
+    Array.isArray(existing.answers) &&
+    existing.answers.length === WONDERHOPS_ROUNDS &&
+    !baseRuns[existing.mode]
+  ) {
+    baseRuns[existing.mode] = {
+      answers: existing.answers,
+      seconds: typeof existing.seconds === 'number' ? existing.seconds : 0,
+    }
+  }
+  const rankedMode = m?.mode && WONDERHOPS_MODES.includes(m.mode) ? m.mode : undefined
+  if (rankedMode && Array.isArray(m?.answers) && m.answers.length === WONDERHOPS_ROUNDS) {
+    baseRuns[rankedMode] = { answers: m.answers, seconds: sec }
+  }
+  const keepMode =
+    rankedMode ??
+    (existing?.firstMode && WONDERHOPS_MODES.includes(existing.firstMode) ? existing.firstMode : undefined)
+  const keepAnswers =
+    (Array.isArray(m?.answers) && m.answers.length === WONDERHOPS_ROUNDS ? m.answers : undefined) ??
+    (keepMode ? baseRuns[keepMode]?.answers : undefined) ??
+    existing?.answers
+  return {
+    ...(keepMode ? { firstMode: keepMode, mode: keepMode } : {}),
+    ...(keepAnswers ? { answers: keepAnswers } : {}),
+    seconds: sec,
+    runs: baseRuns,
+  }
+}
 /** A game's stored run: the entry that shows it is finished, the finished test, and the entries a saved result fills. */
 type Local = { key: string; done: (v: never) => boolean; fill: (s: SavedResult) => Record<string, unknown> }
 
@@ -119,13 +177,16 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
     const key = runKey('wonderhops', day, day)
     return {
       key,
-      done: (v: { answers?: unknown[] } | null) => Array.isArray(v?.answers) && v.answers.length === WONDERHOPS_ROUNDS,
-      fill: ({ moves, stats }) => ({
-        [key]: {
-          ...(moves && typeof moves === 'object' ? moves : {}),
-          ...(typeof stats.seconds === 'number' ? { seconds: stats.seconds } : {}),
-        },
-      }),
+      done: (v: SavedWonderhopsStorage | null) => wonderhopsRunDone(v),
+      fill: (saved) => {
+        let existing: SavedWonderhopsStorage | null = null
+        try {
+          if (typeof localStorage !== 'undefined') {
+            existing = JSON.parse(localStorage.getItem(key) ?? 'null') as SavedWonderhopsStorage | null
+          }
+        } catch {}
+        return { [key]: mergeWonderhopsSavedRun(existing, saved) }
+      },
     }
   },
   poople: (day) => {

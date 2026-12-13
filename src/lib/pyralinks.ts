@@ -6,6 +6,16 @@
 export type PyralinksCategory = 'pyraphemes' | 'pyrithmeticPlus'
 export type PyralinksOp = '+' | '-' | '×' | '÷' | '*'
 
+export type PyralinksSwap = [number, number]
+
+export type PyralinksGroupMove = {
+  from: number
+  to: number
+  marked: number[]
+}
+
+export type PyralinksMove = PyralinksSwap | PyralinksGroupMove
+
 export const PYRALINKS_DEFAULT_MAX_GUESSES = 4
 
 export type PyralinksNode = {
@@ -136,18 +146,80 @@ export function isPyralinksSolved(puzzle: PyralinksPuzzle, arrangement: readonly
   return true
 }
 
-/** Replays a sequence of [a, b] swaps from the seeded initial arrangement. */
+/** Returns the sorted orange-marked edges (1..14) in the connected component containing `startIdx`. */
+export function connectedMarkedEdges(startIdx: number, markedEdges: ReadonlySet<number>): number[] {
+  const edges = new Set<number>()
+  const visited = new Set<number>([startIdx])
+  const queue = [startIdx]
+  while (queue.length > 0) {
+    const cur = queue.shift()!
+    if (cur < 7) {
+      const [lc, rc] = childIndices(cur)
+      if (markedEdges.has(lc)) {
+        edges.add(lc)
+        if (!visited.has(lc)) {
+          visited.add(lc)
+          queue.push(lc)
+        }
+      }
+      if (markedEdges.has(rc)) {
+        edges.add(rc)
+        if (!visited.has(rc)) {
+          visited.add(rc)
+          queue.push(rc)
+        }
+      }
+    }
+    if (cur > 0 && markedEdges.has(cur)) {
+      edges.add(cur)
+      const par = parentIndex(cur)
+      if (!visited.has(par)) {
+        visited.add(par)
+        queue.push(par)
+      }
+    }
+  }
+  return [...edges].sort((a, b) => a - b)
+}
+
+/** Replays a sequence of single swaps or linked-group moves from the seeded initial arrangement. */
 export function replayPyralinks(
   puzzle: PyralinksPuzzle,
-  swaps: readonly [number, number][],
+  swaps: readonly PyralinksMove[],
 ): { arrangement: number[]; solved: boolean; moves: number } {
-  const arrangement = seededShuffleIndices(puzzle.day)
+  let arrangement = seededShuffleIndices(puzzle.day)
   let moves = 0
-  for (const [a, b] of swaps) {
-    if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || a > 14 || b < 1 || b > 14 || a === b) {
-      throw new Error(`Invalid Pyralinks swap [${a}, ${b}]`)
+  for (const move of swaps) {
+    if (Array.isArray(move)) {
+      const [a, b] = move
+      if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || a > 14 || b < 1 || b > 14 || a === b) {
+        throw new Error(`Invalid Pyralinks swap [${a}, ${b}]`)
+      }
+      ;[arrangement[a], arrangement[b]] = [arrangement[b]!, arrangement[a]!]
+      moves += 1
+      continue
     }
-    ;[arrangement[a], arrangement[b]] = [arrangement[b]!, arrangement[a]!]
+    const { from, to, marked } = move
+    if (
+      !Number.isInteger(from) ||
+      !Number.isInteger(to) ||
+      from < 1 ||
+      from > 14 ||
+      to < 1 ||
+      to > 14 ||
+      from === to ||
+      !Array.isArray(marked) ||
+      marked.length === 0 ||
+      marked.some((e) => !Number.isInteger(e) || e < 1 || e > 14) ||
+      new Set(marked).size !== marked.length
+    ) {
+      throw new Error('Invalid Pyralinks group move')
+    }
+    const res = computeGroupSwap(arrangement, from, to, new Set(marked), new Set([0]))
+    if (!res.ok) {
+      throw new Error(`Invalid Pyralinks group move: ${res.reason}`)
+    }
+    arrangement = res.arrangement
     moves += 1
   }
   return {
@@ -355,7 +427,28 @@ export function pyralinksLinkStates(
   })
 }
 
-/** Formats the spoiler-free Pyralinks clipboard share picture using canonical link states. */
+/**
+ * Classifies each of the 7 Pyrithmetic+ expressions (internal nodes 0..6, each needing both
+ * child links green together) as solved on the first guess, a later guess, or still wrong.
+ */
+export function pyralinksExpressionStates(
+  guessEdges: readonly (readonly number[])[],
+  solved: boolean,
+  guesses = guessEdges.length,
+  fallbackGreen?: ReadonlySet<number>,
+): PyralinksShareLinkState[] {
+  const edges = pyralinksLinkStates(guessEdges, solved, guesses, fallbackGreen)
+  return Array.from({ length: 7 }, (_, p) => {
+    const [lc, rc] = childIndices(p)
+    const left = edges[lc - 1] ?? 'wrong'
+    const right = edges[rc - 1] ?? 'wrong'
+    if (left === 'first' && right === 'first') return 'first'
+    if (left !== 'wrong' && right !== 'wrong') return 'later'
+    return 'wrong'
+  })
+}
+
+/** Formats the spoiler-free Pyralinks clipboard share picture (edges for word, expressions for math). */
 export function formatPyralinksShare(input: {
   category: PyralinksCategory
   day: string
@@ -367,20 +460,31 @@ export function formatPyralinksShare(input: {
   linkStates: readonly PyralinksShareLinkState[]
 }): string {
   const label = input.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'
-  const glyph = (edge: number) => SHARE_GLYPH[input.linkStates[edge - 1] ?? 'wrong']
-  const row0 = '⠀⠀⠀⠀⠀⠀⠀▪️'
-  const row1 = `⠀⠀⠀${glyph(1)}⠀⠀⠀⠀⠀⠀${glyph(2)}`
-  const row2 = `⠀${glyph(3)}⠀⠀${glyph(4)}⠀⠀${glyph(5)}⠀⠀${glyph(6)}`
-  const row3 = [7, 8, 9, 10, 11, 12, 13, 14].map(glyph).join('')
-  return [
-    `Pyralinks (${label}) ${input.day} ${input.solved ? '✓' : '✗'}`,
-    `Guesses: ${input.solved ? input.guesses : 'X'}/${input.maxGuesses} · Swaps: ${input.swaps} · Time: ${input.timeText}`,
-    '',
-    row0,
-    row1,
-    row2,
-    row3,
-    '',
-    `https://sfjc.dev/games/pyralinks?d=${input.day}`,
-  ].join('\n')
+  const header = `Pyralinks (${label}) ${input.day} ${input.solved ? '✓' : '✗'}`
+  const metrics = `Guesses: ${input.solved ? input.guesses : 'X'}/${input.maxGuesses} · Time: ${input.timeText} · Swaps: ${input.swaps}`
+  let rows: string[]
+  if (input.category === 'pyrithmeticPlus') {
+    const exprStates: PyralinksShareLinkState[] =
+      input.linkStates.length === 7
+        ? [...input.linkStates]
+        : Array.from({ length: 7 }, (_, p) => {
+            const [lc, rc] = childIndices(p)
+            const left = input.linkStates[lc - 1] ?? 'wrong'
+            const right = input.linkStates[rc - 1] ?? 'wrong'
+            if (left === 'first' && right === 'first') return 'first'
+            if (left !== 'wrong' && right !== 'wrong') return 'later'
+            return 'wrong'
+          })
+    const exprGlyph = (p: number) => SHARE_GLYPH[exprStates[p] ?? 'wrong']
+    rows = [`⠀⠀⠀${exprGlyph(0)}`, `⠀${exprGlyph(1)}⠀⠀${exprGlyph(2)}`, [3, 4, 5, 6].map(exprGlyph).join('')]
+  } else {
+    const glyph = (edge: number) => SHARE_GLYPH[input.linkStates[edge - 1] ?? 'wrong']
+    rows = [
+      '⠀⠀⠀⠀⠀⠀⠀▪️',
+      `⠀⠀⠀${glyph(1)}⠀⠀⠀⠀⠀⠀${glyph(2)}`,
+      `⠀${glyph(3)}⠀⠀${glyph(4)}⠀⠀${glyph(5)}⠀⠀${glyph(6)}`,
+      [7, 8, 9, 10, 11, 12, 13, 14].map(glyph).join(''),
+    ]
+  }
+  return [header, metrics, '', ...rows, '', `https://sfjc.dev/games/pyralinks?d=${input.day}`].join('\n')
 }

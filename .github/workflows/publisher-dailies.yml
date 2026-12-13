@@ -43,11 +43,64 @@ jobs:
             exit "$status"
           fi
           ln -s "$RUNNER_TEMP/archive" .publisher-editions
+          wonderhops_complete() {
+            local file=".publisher-editions/wonderhops/$1.json"
+            [[ -f $file ]] || return 1
+            python3 -c '
+            import json, math, sys
+            from pathlib import Path
+            try:
+                data = json.loads(Path(sys.argv[1]).read_text())
+            except Exception:
+                sys.exit(1)
+            if data.get("format") != "publisher-edition/v1" or data.get("game") != "wonderhops" or data.get("sourceDate") != sys.argv[2]:
+                sys.exit(1)
+            payload = data.get("payload")
+            if not isinstance(payload, dict):
+                sys.exit(1)
+            seed, modes, prompts = payload.get("seed"), payload.get("modes"), payload.get("prompts")
+            expected = ("sky", "abyss", "past", "future")
+            if not isinstance(seed, str) or not seed.strip():
+                sys.exit(1)
+            if not isinstance(modes, list) or len(modes) != 4 or set(modes) != set(expected):
+                sys.exit(1)
+            if not isinstance(prompts, dict):
+                sys.exit(1)
+            for mode in expected:
+                items = prompts.get(mode)
+                if not isinstance(items, list) or len(items) != 7:
+                    sys.exit(1)
+                for item in items:
+                    if not isinstance(item, dict):
+                        sys.exit(1)
+                    if not isinstance(item.get("id"), str) or not item["id"].strip():
+                        sys.exit(1)
+                    if not isinstance(item.get("prompt"), str) or not item["prompt"].strip():
+                        sys.exit(1)
+                    entries = item.get("entries")
+                    if not isinstance(entries, list) or len(entries) < 1:
+                        sys.exit(1)
+                    for entry in entries:
+                        if not isinstance(entry, dict) or not isinstance(entry.get("label"), str) or not entry["label"].strip():
+                            sys.exit(1)
+                        pop, year = entry.get("popularity"), entry.get("year")
+                        if isinstance(pop, bool) or not isinstance(pop, (int, float)) or not math.isfinite(pop) or pop < 0 or pop > 100:
+                            sys.exit(1)
+                        if isinstance(year, bool) or not isinstance(year, (int, float)) or not math.isfinite(year):
+                            sys.exit(1)
+            ' "$file" "$1"
+          }
           missing=
           for key in worldle/$day travle/$day maptap/$day plain/$yday plain/$day daily-roll/$day perceptle/$day \
             poople/$day statlas/$day world-warp/$day pyralinks/$day wonderhops/$day crowdict/$day fermi/$day \
             headcount/$yday famous/$day kabloom/$day originals-watch/$day; do
-            [[ -f .publisher-editions/$key.json || -f .publisher-editions/$key.attempted ]] || missing+=" $key"
+            if [[ -f .publisher-editions/$key.attempted ]]; then
+              continue
+            elif [[ $key == wonderhops/* ]]; then
+              wonderhops_complete "${key#wonderhops/}" || missing+=" $key"
+            else
+              [[ -f .publisher-editions/$key.json ]] || missing+=" $key"
+            fi
           done
           echo "Missing:${missing:- none}"
           [[ -n $missing || $FULL != true ]] || missing=" (full run)"
@@ -76,10 +129,18 @@ jobs:
           # Runs 1 capture unless its key edition is archived, retrying a read-only one after 30 s and 60 s, and fails
           # it when the script exits cleanly without saving the key edition. A 1-try capture spends a daily play, so
           # it leaves a <key>.attempted marker that keeps later runs from playing that day again.
+          has_archived() {
+            local key=$1
+            if [[ $key == wonderhops/* ]]; then
+              node --import tsx scripts/import-wonderhops.mjs --check "${key#wonderhops/}" >/dev/null 2>&1
+              return
+            fi
+            [[ -f .publisher-editions/$key.json ]]
+          }
           capture() {
             local name=$1 key=$2 tries=$3
             shift 3
-            if [[ -f .publisher-editions/$key.json ]]; then
+            if has_archived "$key"; then
               echo "Already archived $key"
               echo "- $name: already archived" >> "$GITHUB_STEP_SUMMARY"
               return
@@ -90,7 +151,7 @@ jobs:
               return
             fi
             for ((i = 1; ; i++)); do
-              if "$@" && [[ -f .publisher-editions/$key.json ]]; then
+              if "$@" && has_archived "$key"; then
                 echo "- $name: captured" >> "$GITHUB_STEP_SUMMARY"
                 return
               fi

@@ -4140,6 +4140,8 @@
 
 /* Pyralinks: #21071b deep plum, #cfc6cc lilac ink, #f97316 orange accent, #3a3a3a neutral */
 [data-game-theme='pyralinks'] {
+  --game-color: #f97316;
+  --ink-bg: #21071b;
   --ink-paper: #21071b;
   --ink-text: #f5eef3;
   --ink-muted: #cfc6cc;
@@ -4151,6 +4153,7 @@
   --pyra-red: #a00000;
   background-color: #21071b;
   color: #f5eef3;
+  color-scheme: dark;
 }
 
 @keyframes pyralinks-swap-pop {
@@ -4271,6 +4274,8 @@
   --pixel: 'Pixelify Sans', ui-monospace, monospace;
   --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
+  --game-color: #f4c84a;
+  --ink-bg: #090e15;
   --ink-paper: #090e15;
   --ink-text: #ece6da;
   --ink-muted: #aeb4bb;
@@ -4546,19 +4551,43 @@
     inset 0 -1px 0 var(--or-sombre);
 }
 
+[data-game-theme='wonderhops'] .wh-menu-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--bord);
+  border-radius: 2px;
+  background: linear-gradient(180deg, #090e15 0%, #101e30 58%, #163044 76%, #0f2130 100%);
+}
+
+@keyframes wh-balloon-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+[data-game-theme='wonderhops'] .wh-scene-balloon {
+  animation: 3.6s steps(4, end) infinite wh-balloon-bob;
+}
+
 [data-game-theme='wonderhops'] .wh-mode-btn {
   display: grid;
-  justify-items: start;
-  gap: 4px;
-  padding: 14px 16px 15px;
-  text-align: left;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  min-height: 118px;
+  padding: 12px 8px 13px;
+  text-align: center;
   color: var(--texte);
   background: var(--fond);
   border: 2px solid #090e15;
   border-radius: 2px;
   box-shadow:
     inset 0 -5px 0 var(--ombre),
-    0 3px 0 rgba(4, 7, 11, 0.5);
+    0 3px 0 rgba(4, 7, 11, 0.55);
   transition:
     transform 90ms ease,
     box-shadow 90ms ease;
@@ -4567,7 +4596,7 @@
 [data-game-theme='wonderhops'] .wh-mode-btn:hover {
   box-shadow:
     inset 0 -5px 0 var(--ombre),
-    0 3px 0 rgba(4, 7, 11, 0.5),
+    0 3px 0 rgba(4, 7, 11, 0.55),
     0 0 0 2px var(--accent);
 }
 
@@ -4576,48 +4605,103 @@
   box-shadow: inset 0 -2px 0 var(--ombre);
 }
 
-[data-game-theme='wonderhops'] .wh-mode-btn.mode-sky {
+[data-game-theme='wonderhops'] .wh-mode-btn.mode-sky,
+[data-game-theme='wonderhops'] .wh-mode-done.mode-sky {
   --fond: #efd9b0;
   --ombre: #b89b6c;
   --texte: #2a1d10;
   --accent: #f8e8c8;
+  --dx: 0px;
+  --dy: -2px;
 }
 
-[data-game-theme='wonderhops'] .wh-mode-btn.mode-abyss {
+[data-game-theme='wonderhops'] .wh-mode-btn.mode-abyss,
+[data-game-theme='wonderhops'] .wh-mode-done.mode-abyss {
   --fond: #24506a;
   --ombre: #12303f;
   --texte: #eef6f8;
   --accent: #5f93ad;
+  --dx: 0px;
+  --dy: 2px;
 }
 
-[data-game-theme='wonderhops'] .wh-mode-btn.mode-past {
+[data-game-theme='wonderhops'] .wh-mode-btn.mode-past,
+[data-game-theme='wonderhops'] .wh-mode-done.mode-past {
   --fond: #b4645a;
   --ombre: #7a3a33;
   --texte: #fff3e8;
   --accent: #d68c80;
+  --dx: -2px;
+  --dy: 0px;
 }
 
-[data-game-theme='wonderhops'] .wh-mode-btn.mode-future {
+[data-game-theme='wonderhops'] .wh-mode-btn.mode-future,
+[data-game-theme='wonderhops'] .wh-mode-done.mode-future {
   --fond: #2f6f6a;
   --ombre: #184541;
   --texte: #eefaf6;
   --accent: #6aaba4;
+  --dx: 2px;
+  --dy: 0px;
+}
+
+[data-game-theme='wonderhops'] .wh-mode-glyph {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  transition: transform 110ms ease;
+}
+
+[data-game-theme='wonderhops'] .wh-mode-btn:hover .wh-mode-glyph,
+[data-game-theme='wonderhops'] .wh-mode-btn:focus-visible .wh-mode-glyph {
+  transform: translate(var(--dx, 0px), var(--dy, 0px));
 }
 
 [data-game-theme='wonderhops'] .wh-mode-title {
   font-family: var(--pixel);
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  line-height: 1.05;
+  line-height: 1;
 }
 
 [data-game-theme='wonderhops'] .wh-mode-hint {
   font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.35;
-  opacity: 0.85;
+  font-size: 11px;
+  line-height: 1.25;
+  opacity: 0.86;
+}
+
+[data-game-theme='wonderhops'] .wh-mode-done {
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  min-height: 118px;
+  padding: 10px 8px;
+  text-align: center;
+  background: rgba(9, 13, 19, 0.84);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--bord);
+  border-top: 4px solid var(--accent);
+  border-radius: 2px;
+  color: var(--encre);
+}
+
+[data-game-theme='wonderhops'] .wh-btn.wh-mode-review {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+[data-game-theme='wonderhops'] .wh-btn.wh-mode-share {
+  min-height: 36px;
+  padding: 6px 9px;
+  font-size: 11px;
+  box-shadow: 0 2px 0 var(--creme-ombre);
 }
 
 [data-game-theme='wonderhops'] .wh-champ {
@@ -4904,6 +4988,7 @@
   [data-game-theme='wonderhops'] .wh-verdict-trainee,
   [data-game-theme='wonderhops'] .wh-verdict-trainee::after,
   [data-game-theme='wonderhops'] .wh-chrono.urgent,
+  [data-game-theme='wonderhops'] .wh-scene-balloon,
   [data-game-theme='wonderhops'] .wh-progression li.note-parfait,
   [data-game-theme='wonderhops'] .wh-progression li.note-excellent,
   [data-game-theme='wonderhops'] .wh-coups li.note-parfait .wh-coup-note,

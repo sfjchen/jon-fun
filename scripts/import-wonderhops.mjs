@@ -2,10 +2,13 @@
  * Captures one dated Wonderhops edition (all 4 modes, 7 prompts each) from wonderhop.io's daily endpoint
  * and saves it as a publisher-edition/v1 sheet. Past Montreal dates return HTTP 402 (Hop Pass required).
  */
+import { randomUUID } from 'node:crypto'
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { validDay } from '../src/lib/daily.ts'
-import { WONDERHOPS_MODES, wonderhopsPuzzleNumber } from '../src/lib/wonderhops.ts'
-import { validatePublisherEdition } from '../src/lib/publisher-editions/formats.ts'
-import { savePublisherEdition } from '../src/lib/publisher-editions/local.ts'
+import { WONDERHOPS_MODES, WONDERHOPS_ROUNDS, wonderhopsPuzzleNumber } from '../src/lib/wonderhops.ts'
+import { validatePublisherEdition, wonderhopsEdition } from '../src/lib/publisher-editions/formats.ts'
 
 const ENDPOINT = 'https://eacwrs3qpd6x54hggm5yaxbhbi0nuleh.lambda-url.us-east-1.on.aws/questions/jour'
 const SENS_BY_MODE = {
@@ -16,7 +19,7 @@ const SENS_BY_MODE = {
 }
 
 /** Returns today's calendar date in America/Montreal (Wonderhop's daily reset timezone). */
-function montrealDay(date = new Date()) {
+export function montrealDay(date = new Date()) {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Montreal',
     year: 'numeric',
@@ -69,10 +72,62 @@ function mapPrompt(raw) {
   }
 }
 
+/** Validates that a Wonderhops edition is complete: all 4 modes contain 7 validated prompts. */
+export function validateCompleteWonderhopsEdition(day, raw) {
+  const edition = validatePublisherEdition('wonderhops', day, raw)
+  const payload = wonderhopsEdition.parse(edition.payload)
+  if (!payload.prompts) {
+    throw new Error(`Wonderhops edition ${day} is missing prompts (seed-only)`)
+  }
+  const modes = new Set(payload.modes)
+  for (const mode of WONDERHOPS_MODES) {
+    if (!modes.has(mode)) {
+      throw new Error(`Wonderhops edition ${day} is missing mode ${mode}`)
+    }
+    const prompts = payload.prompts[mode]
+    if (!Array.isArray(prompts) || prompts.length !== WONDERHOPS_ROUNDS) {
+      throw new Error(`Wonderhops edition ${day} mode ${mode} must contain ${WONDERHOPS_ROUNDS} prompts`)
+    }
+  }
+  return edition
+}
+
+/** Returns the archive file path for one dated Wonderhops edition. */
+function wonderhopsArchivePath(day, archiveDir = path.resolve(process.cwd(), '.publisher-editions')) {
+  if (!validDay(day)) throw new Error('Expected a valid YYYY-MM-DD Wonderhops date')
+  return path.join(archiveDir, 'wonderhops', `${day}.json`)
+}
+
+/** Checks whether an archived Wonderhops file exists and contains all 4 modes with 7 validated prompts. */
+export async function isCompleteWonderhopsArchived(
+  day,
+  archiveDir = path.resolve(process.cwd(), '.publisher-editions'),
+) {
+  try {
+    const raw = JSON.parse(await readFile(wonderhopsArchivePath(day, archiveDir), 'utf8'))
+    validateCompleteWonderhopsEdition(day, raw)
+    return true
+  } catch {
+    return false
+  }
+}
+
+/** Atomically writes a validated Wonderhops edition, replacing any incomplete or seed-only entry. */
+async function writeAtomicEdition(destination, sheet) {
+  await mkdir(path.dirname(destination), { recursive: true, mode: 0o700 })
+  const temporary = path.join(path.dirname(destination), `.${randomUUID()}.tmp`)
+  try {
+    await writeFile(temporary, JSON.stringify(sheet, null, 2) + '\n', { mode: 0o600, flag: 'wx' })
+    await rename(temporary, destination)
+  } finally {
+    await rm(temporary, { force: true })
+  }
+}
+
 /** Fetches all 7 prompts for a single Wonderhop mode and edition number. */
-async function fetchModePrompts(jour, mode) {
+async function fetchModePrompts(jour, mode, day, fetchImpl = fetch) {
   const sens = SENS_BY_MODE[mode]
-  const response = await fetch(ENDPOINT, {
+  const response = await fetchImpl(ENDPOINT, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ jour, sens }),
@@ -85,30 +140,67 @@ async function fetchModePrompts(jour, mode) {
     throw new Error(`Wonderhop ${mode} (${sens}) returned HTTP ${response.status}`)
   }
   const data = await response.json()
-  if (!Array.isArray(data?.questions) || data.questions.length !== 7) {
-    throw new Error(`Unexpected Wonderhop ${mode} response: expected 7 questions`)
+  if (!Array.isArray(data?.questions) || data.questions.length !== WONDERHOPS_ROUNDS) {
+    throw new Error(`Unexpected Wonderhop ${mode} response: expected ${WONDERHOPS_ROUNDS} questions`)
   }
   return data.questions.map(mapPrompt)
 }
 
-const day = process.argv[2] ?? montrealDay()
-if (!validDay(day) || day > montrealDay()) throw new Error('Expected a released Wonderhops date')
+/** Captures a dated Wonderhops edition if it is missing or incomplete, skipping complete archived editions. */
+export async function captureWonderhopsEdition(day, options = {}) {
+  const archiveDir = options.archiveDir ?? path.resolve(process.cwd(), '.publisher-editions')
+  const fetchImpl = options.fetchImpl ?? fetch
+  const maxDay = options.maxDay ?? montrealDay()
+  if (!validDay(day) || day > maxDay) throw new Error('Expected a released Wonderhops date')
 
-const editionId = wonderhopsPuzzleNumber(day)
-const [sky, abyss, past, future] = await Promise.all(WONDERHOPS_MODES.map((m) => fetchModePrompts(editionId, m)))
+  const destination = wonderhopsArchivePath(day, archiveDir)
+  const editionId = wonderhopsPuzzleNumber(day)
+  if (await isCompleteWonderhopsArchived(day, archiveDir)) {
+    return { status: 'already-archived', editionId, day, path: destination }
+  }
 
-const sheet = validatePublisherEdition('wonderhops', day, {
-  format: 'publisher-edition/v1',
-  game: 'wonderhops',
-  editionId,
-  sourceDate: day,
-  sourceUrl: 'https://wonderhop.io/',
-  payload: {
-    seed: day,
-    modes: [...WONDERHOPS_MODES],
-    prompts: { sky, abyss, past, future },
-  },
-})
+  const [sky, abyss, past, future] = await Promise.all(
+    WONDERHOPS_MODES.map((m) => fetchModePrompts(editionId, m, day, fetchImpl)),
+  )
 
-await savePublisherEdition('wonderhops', day, sheet)
-console.log('Archived Wonderhops', editionId, day)
+  const sheet = validateCompleteWonderhopsEdition(day, {
+    format: 'publisher-edition/v1',
+    game: 'wonderhops',
+    editionId,
+    sourceDate: day,
+    sourceUrl: 'https://wonderhop.io/',
+    payload: {
+      seed: day,
+      modes: [...WONDERHOPS_MODES],
+      prompts: { sky, abyss, past, future },
+    },
+  })
+
+  await writeAtomicEdition(destination, sheet)
+  return { status: 'captured', editionId, day, path: destination }
+}
+
+/** CLI entrypoint for `--check` or capturing one dated Wonderhops edition. */
+async function main() {
+  const checkOnly = process.argv[2] === '--check'
+  const day = (checkOnly ? process.argv[3] : process.argv[2]) ?? montrealDay()
+  if (checkOnly) {
+    const raw = JSON.parse(await readFile(wonderhopsArchivePath(day), 'utf8'))
+    validateCompleteWonderhopsEdition(day, raw)
+    console.log('Complete Wonderhops edition', day)
+  } else {
+    const res = await captureWonderhopsEdition(day)
+    console.log(
+      res.status === 'already-archived' ? 'Already archived Wonderhops' : 'Archived Wonderhops',
+      res.editionId,
+      res.day,
+    )
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((err) => {
+    console.error(err instanceof Error ? err.message : String(err))
+    process.exitCode = 1
+  })
+}

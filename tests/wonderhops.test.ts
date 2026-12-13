@@ -1,16 +1,28 @@
 /** Tests Wonderhops edition numbering, typo-tolerant matching, mode-specific tier scoring, and unavailable dates. */
 import assert from 'node:assert/strict'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
 import test from 'node:test'
 import {
   WONDERHOPS_MAX_SCORE,
+  WONDERHOPS_MODES,
   WONDERHOPS_ROUNDS,
+  formatWonderhopsDayShare,
+  formatWonderhopsShare,
   replayWonderhops,
   scoreWonderhopsAnswer,
   wonderhopsPuzzleNumber,
   wonderhopsSecondsForMode,
   type WonderhopsPrompt,
 } from '../src/lib/wonderhops'
+import { mergeWonderhopsSavedRun, wonderhopsRunDone } from '../src/lib/daily/saved-run'
 import { wonderhopsForDay } from '../src/lib/daily/wonderhops'
+import {
+  captureWonderhopsEdition,
+  isCompleteWonderhopsArchived,
+  validateCompleteWonderhopsEdition,
+} from '../scripts/import-wonderhops.mjs'
 
 test('wonderhopsPuzzleNumber increments daily from Wonderhop launch 2026-10-05', () => {
   assert.equal(wonderhopsPuzzleNumber('2026-10-05'), 1)
@@ -161,4 +173,208 @@ test('replayWonderhops zeroes invalid or timed-out hops', () => {
 
 test('wonderhopsForDay keeps seed-only official editions unavailable', async () => {
   await assert.rejects(() => wonderhopsForDay('2026-12-07'), /unavailable|not released|waiting on/i)
+})
+
+function mockWonderhopApiResponse(modeIdx: number) {
+  return {
+    questions: Array.from({ length: WONDERHOPS_ROUNDS }, (_, qIdx) => ({
+      id: `q-${modeIdx}-${qIdx}`,
+      text: { en: `Prompt ${modeIdx}-${qIdx}` },
+      answers: [
+        {
+          noms: { en: `Answer ${qIdx}` },
+          names: [`Answer ${qIdx}`],
+          p: 50,
+          annee: 2000 + qIdx,
+        },
+      ],
+    })),
+  }
+}
+
+test('Wonderhop capture counts edition as captured only with 4 modes x 7 validated prompts across empty, seed-only, and complete archives', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'wh-capture-'))
+  const day = '2026-12-12'
+  try {
+    // 1. Empty archive: not captured, then captures all 4 modes x 7 prompts
+    assert.equal(await isCompleteWonderhopsArchived(day, dir), false)
+    let fetchCount = 0
+    const mockFetch: typeof fetch = async () => {
+      const idx = fetchCount++
+      return new Response(JSON.stringify(mockWonderhopApiResponse(idx)), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    }
+    const firstCapture = await captureWonderhopsEdition(day, {
+      archiveDir: dir,
+      fetchImpl: mockFetch,
+      maxDay: '2026-12-13',
+    })
+    assert.equal(firstCapture.status, 'captured')
+    assert.equal(fetchCount, 4)
+    assert.equal(await isCompleteWonderhopsArchived(day, dir), true)
+
+    // 2. Complete edition: skipped without hitting network
+    const savedRaw = JSON.parse(await readFile(firstCapture.path, 'utf8'))
+    validateCompleteWonderhopsEdition(day, savedRaw)
+    let networkCalled = false
+    const secondCapture = await captureWonderhopsEdition(day, {
+      archiveDir: dir,
+      maxDay: '2026-12-13',
+      fetchImpl: async () => {
+        networkCalled = true
+        throw new Error('Should not fetch when already complete')
+      },
+    })
+    assert.equal(secondCapture.status, 'already-archived')
+    assert.equal(networkCalled, false)
+
+    // 3. Seed-only entry (like Dec 12 in publisher-archive): NOT counted as captured, gets replaced on capture
+    await mkdir(path.join(dir, 'wonderhops'), { recursive: true })
+    const seedOnly = {
+      format: 'publisher-edition/v1',
+      game: 'wonderhops',
+      editionId: 711,
+      sourceDate: day,
+      sourceUrl: 'https://wonderhop.io/en/oldest-or-newest-game',
+      payload: { seed: day, modes: [...WONDERHOPS_MODES] },
+    }
+    await writeFile(path.join(dir, 'wonderhops', `${day}.json`), JSON.stringify(seedOnly))
+    assert.equal(await isCompleteWonderhopsArchived(day, dir), false)
+    assert.throws(() => validateCompleteWonderhopsEdition(day, seedOnly), /missing prompts/i)
+
+    // Incomplete prompts (e.g. 6 prompts in one mode) is also not counted
+    const partial = structuredClone(savedRaw)
+    partial.payload.prompts.sky.pop()
+    await writeFile(path.join(dir, 'wonderhops', `${day}.json`), JSON.stringify(partial))
+    assert.equal(await isCompleteWonderhopsArchived(day, dir), false)
+
+    // Replacing seed-only / incomplete entry succeeds
+    fetchCount = 0
+    await writeFile(path.join(dir, 'wonderhops', `${day}.json`), JSON.stringify(seedOnly))
+    const upgraded = await captureWonderhopsEdition(day, {
+      archiveDir: dir,
+      fetchImpl: mockFetch,
+      maxDay: '2026-12-13',
+    })
+    assert.equal(upgraded.status, 'captured')
+    assert.equal(fetchCount, 4)
+    assert.equal(await isCompleteWonderhopsArchived(day, dir), true)
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('wonderhopsForDay loads a complete edition from published archive without a local file', async () => {
+  const day = '2099-01-01'
+  const origFetch = globalThis.fetch
+  const fullSheet = {
+    format: 'publisher-edition/v1',
+    game: 'wonderhops',
+    editionId: wonderhopsPuzzleNumber(day),
+    sourceDate: day,
+    sourceUrl: 'https://wonderhop.io/',
+    payload: {
+      seed: day,
+      modes: [...WONDERHOPS_MODES],
+      prompts: {
+        sky: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...skyPrompt, id: `sky-${i}` })),
+        abyss: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...abyssPrompt, id: `abyss-${i}` })),
+        past: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...timePrompt, id: `past-${i}` })),
+        future: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...timePrompt, id: `future-${i}` })),
+      },
+    },
+  }
+  try {
+    let fetchedUrl = ''
+    globalThis.fetch = async (input) => {
+      fetchedUrl = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      return new Response(JSON.stringify(fullSheet), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    }
+    const puzzle = await wonderhopsForDay(day)
+    assert.equal(
+      fetchedUrl,
+      `https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/wonderhops/${day}.json`,
+    )
+    assert.equal(puzzle.date, day)
+    for (const mode of WONDERHOPS_MODES) {
+      assert.equal(puzzle.prompts[mode].length, WONDERHOPS_ROUNDS)
+    }
+  } finally {
+    globalThis.fetch = origFetch
+  }
+})
+
+test('formatWonderhopsShare and formatWonderhopsDayShare format single and multi-direction shares', () => {
+  const skyRun = replayWonderhops(
+    'sky',
+    skyPrompts.map((p) => p.entries[0]!.label),
+    skyPrompts,
+  )
+  const single = formatWonderhopsShare({
+    editionId: 70,
+    day: '2026-12-13',
+    mode: 'sky',
+    results: skyRun.hops,
+  })
+  assert.match(single, /Wonderhop #70 · ☁️ Sky 700\/700/)
+  assert.match(single, /⭐⭐⭐⭐⭐⭐⭐/)
+  assert.match(single, /https:\/\/sfjc\.dev\/games\/wonderhops\?d=2026-12-13/)
+
+  const abyssPrompts = Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({
+    ...abyssPrompt,
+    id: `${abyssPrompt.id}-${i}`,
+  }))
+  const abyssRun = replayWonderhops(
+    'abyss',
+    abyssPrompts.map((p) => p.entries[4]!.label),
+    abyssPrompts,
+  )
+  const dayShare = formatWonderhopsDayShare({
+    editionId: 70,
+    day: '2026-12-13',
+    runs: {
+      sky: skyRun.hops,
+      abyss: abyssRun.hops,
+    },
+  })
+  assert.match(dayShare, /Wonderhop #70 · 1400\/2800/)
+  assert.match(dayShare, /☁️ Sky ⭐⭐⭐⭐⭐⭐⭐ 700/)
+  assert.match(dayShare, /🌊 Abyss ⭐⭐⭐⭐⭐⭐⭐ 700/)
+  assert.match(dayShare, /⏳ Past ⬜⬜⬜⬜⬜⬜⬜ 😢/)
+  assert.match(dayShare, /🔮 Future ⬜⬜⬜⬜⬜⬜⬜ 😢/)
+})
+
+test('wonderhopsRunDone and mergeWonderhopsSavedRun preserve legacy saves and multiple directions', () => {
+  const sevenAnswers = Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => `ans-${i}`)
+  const legacy = { mode: 'sky' as const, answers: sevenAnswers, seconds: 42 }
+  assert.equal(wonderhopsRunDone(legacy), true)
+  assert.equal(wonderhopsRunDone({ answers: ['only-one'] }), false)
+
+  // Merging a second-device ranked run preserves an already-played local direction
+  const merged = mergeWonderhopsSavedRun(
+    {
+      firstMode: 'sky',
+      mode: 'sky',
+      answers: sevenAnswers,
+      seconds: 42,
+      runs: {
+        sky: { answers: sevenAnswers, seconds: 42 },
+        abyss: { answers: sevenAnswers, seconds: 55 },
+      },
+    },
+    {
+      score: 600,
+      stats: { seconds: 40 },
+      moves: { mode: 'sky', answers: sevenAnswers },
+    },
+  )
+  assert.equal(wonderhopsRunDone(merged), true)
+  assert.equal(merged.firstMode, 'sky')
+  assert.equal(merged.runs?.sky?.answers.length, WONDERHOPS_ROUNDS)
+  assert.equal(merged.runs?.abyss?.answers.length, WONDERHOPS_ROUNDS)
 })

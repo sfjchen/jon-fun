@@ -578,15 +578,29 @@ export const VERIFIERS: Record<GameId, Verifier> = {
           }
     },
   ),
-  // Pyralinks replays the swap sequence against the day's archived pyramid and stores its move count.
+  // Pyralinks replays single swaps and linked-group moves against the day's archived pyramid and stores the move count.
   pyralinks: verifier(
     z
-      .array(z.tuple([z.number().int().min(1).max(14), z.number().int().min(1).max(14)]))
+      .array(
+        z.union([
+          z.tuple([z.number().int().min(1).max(14), z.number().int().min(1).max(14)]),
+          z.object({
+            from: z.number().int().min(1).max(14),
+            to: z.number().int().min(1).max(14),
+            marked: z.array(z.number().int().min(1).max(14)).min(1).max(14),
+          }),
+        ]),
+      )
       .min(0)
       .max(5000),
     async (day, swaps, sent) => {
       const sheet = await pyralinksForDay(day)
-      const result = replayPyralinks(sheet, swaps)
+      let result
+      try {
+        result = replayPyralinks(sheet, swaps)
+      } catch (err) {
+        return err instanceof Error ? err.message : 'Invalid Pyralinks moves'
+      }
       if (!result.solved) return 'Pyramid is not solved'
       return {
         score: result.moves,

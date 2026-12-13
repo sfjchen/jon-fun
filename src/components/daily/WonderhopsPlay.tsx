@@ -8,12 +8,15 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
-import { runKey } from '@/lib/daily/saved-run'
+import { runKey, type SavedWonderhopsStorage } from '@/lib/daily/saved-run'
 import {
+  WONDERHOPS_DAY_MAX_SCORE,
   WONDERHOPS_MAX_SCORE,
   WONDERHOPS_MODES,
   WONDERHOPS_ROUNDS,
+  formatWonderhopsDayShare,
   formatWonderhopsPercent,
+  formatWonderhopsShare,
   formatWonderhopsYear,
   replayWonderhops,
   scoreWonderhopsAnswer,
@@ -41,22 +44,134 @@ type Props = {
 type HopTierMeta = {
   cls: 'note-parfait' | 'note-excellent' | 'note-bien' | 'note-bof' | 'note-rate' | 'note-temps'
   label: string
-  emoji: string
 }
 
-type SavedWonderhopsRun = {
-  mode?: WonderhopsMode
-  answers?: string[]
-  seconds?: number
+type CompletedDirectionRun = {
+  mode: WonderhopsMode
+  answers: string[]
+  results: WonderhopsHopResult[]
+  score: number
+  seconds: number
 }
 
 const TIER_META: Record<WonderhopsTier, HopTierMeta> = {
-  parfait: { cls: 'note-parfait', label: 'PERFECT', emoji: '⭐' },
-  excellent: { cls: 'note-excellent', label: 'EXCELLENT', emoji: '🟩' },
-  bien: { cls: 'note-bien', label: 'GREAT', emoji: '🟨' },
-  bof: { cls: 'note-bof', label: 'OK', emoji: '🟧' },
-  rate: { cls: 'note-rate', label: 'WEAK', emoji: '🟥' },
-  temps: { cls: 'note-temps', label: 'TIME', emoji: '⬜' },
+  parfait: { cls: 'note-parfait', label: 'PERFECT' },
+  excellent: { cls: 'note-excellent', label: 'EXCELLENT' },
+  bien: { cls: 'note-bien', label: 'GREAT' },
+  bof: { cls: 'note-bof', label: 'OK' },
+  rate: { cls: 'note-rate', label: 'WEAK' },
+  temps: { cls: 'note-temps', label: 'TIME' },
+}
+
+const ARROW_GRID: Record<WonderhopsMode, readonly string[]> = {
+  sky: ['0001000', '0011100', '0111110', '1111111', '0011100', '0011100', '0011100'],
+  abyss: ['0011100', '0011100', '0011100', '1111111', '0111110', '0011100', '0001000'],
+  past: ['0001000', '0011000', '0111000', '1111111', '0111000', '0011000', '0001000'],
+  future: ['0001000', '0001100', '0001110', '1111111', '0001110', '0001100', '0001000'],
+}
+
+/** Renders a filled 7x7 pixel-art directional arrow for Sky, Abyss, Past, or Future. */
+function DirectionArrow({ mode, size = 24 }: { mode: WonderhopsMode; size?: number }) {
+  const rows = ARROW_GRID[mode]
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 7 7"
+      shapeRendering="crispEdges"
+      fill="currentColor"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      {rows.map((row, y) =>
+        [...row].map((cell, x) => (cell === '1' ? <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} /> : null)),
+      )}
+    </svg>
+  )
+}
+
+/** Renders a crisp pixel-art share icon. */
+function PixelShareIcon({ size = 14 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 7 7"
+      shapeRendering="crispEdges"
+      fill="currentColor"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <rect x={3} y={0} width={1} height={4} />
+      <rect x={2} y={1} width={1} height={1} />
+      <rect x={4} y={1} width={1} height={1} />
+      <rect x={0} y={4} width={1} height={3} />
+      <rect x={6} y={4} width={1} height={3} />
+      <rect x={0} y={6} width={7} height={1} />
+    </svg>
+  )
+}
+
+/** Renders an original pixel-art sky-and-sea backdrop behind the Wonderhop menu. */
+function WonderhopMenuScene() {
+  return (
+    <svg
+      viewBox="0 0 160 110"
+      preserveAspectRatio="xMidYMid slice"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-90"
+    >
+      {/* Night sky gradient bands */}
+      <rect x={0} y={0} width={160} height={28} fill="#090e15" />
+      <rect x={0} y={28} width={160} height={26} fill="#0f1b2b" />
+      <rect x={0} y={54} width={160} height={24} fill="#16283c" />
+      {/* Distant horizon glow */}
+      <rect x={0} y={76} width={160} height={4} fill="#234056" />
+      {/* Pixel stars */}
+      <rect x={14} y={9} width={1} height={1} fill="#ece6da" opacity={0.75} />
+      <rect x={31} y={18} width={1} height={1} fill="#f4c84a" opacity={0.8} />
+      <rect x={54} y={7} width={1} height={1} fill="#aeb4bb" opacity={0.7} />
+      <rect x={82} y={14} width={1} height={1} fill="#ece6da" opacity={0.65} />
+      <rect x={106} y={6} width={1} height={1} fill="#f4c84a" opacity={0.85} />
+      <rect x={144} y={12} width={1} height={1} fill="#ece6da" opacity={0.7} />
+      <rect x={22} y={34} width={1} height={1} fill="#aeb4bb" opacity={0.5} />
+      <rect x={68} y={27} width={1} height={1} fill="#ece6da" opacity={0.55} />
+      <rect x={121} y={32} width={1} height={1} fill="#aeb4bb" opacity={0.5} />
+      {/* Crescent moon */}
+      <rect x={132} y={13} width={6} height={8} fill="#f1e6cc" />
+      <rect x={131} y={15} width={1} height={4} fill="#f1e6cc" />
+      <rect x={135} y={14} width={4} height={6} fill="#090e15" />
+      {/* Pixel clouds */}
+      <g fill="#233d52" opacity={0.7}>
+        <rect x={8} y={44} width={22} height={4} />
+        <rect x={12} y={41} width={12} height={3} />
+        <rect x={118} y={48} width={28} height={4} />
+        <rect x={124} y={45} width={16} height={3} />
+        <rect x={52} y={62} width={20} height={3} />
+        <rect x={56} y={59} width={10} height={3} />
+      </g>
+      {/* Floating pixel hot-air balloon */}
+      <g className="wh-scene-balloon">
+        <rect x={120} y={24} width={8} height={2} fill="#b4645a" />
+        <rect x={118} y={26} width={12} height={5} fill="#b4645a" />
+        <rect x={121} y={26} width={6} height={5} fill="#efd9b0" />
+        <rect x={123} y={26} width={2} height={5} fill="#f4c84a" />
+        <rect x={120} y={31} width={8} height={2} fill="#7a3a33" />
+        <rect x={122} y={33} width={1} height={3} fill="#aeb4bb" />
+        <rect x={125} y={33} width={1} height={3} fill="#aeb4bb" />
+        <rect x={122} y={36} width={4} height={3} fill="#9e8f74" />
+      </g>
+      {/* Ocean surface and deep water */}
+      <rect x={0} y={80} width={160} height={10} fill="#1d3d52" />
+      <rect x={0} y={90} width={160} height={20} fill="#112433" />
+      <rect x={10} y={83} width={14} height={1} fill="#5f93ad" opacity={0.45} />
+      <rect x={64} y={86} width={18} height={1} fill="#5f93ad" opacity={0.35} />
+      <rect x={122} y={82} width={16} height={1} fill="#5f93ad" opacity={0.45} />
+      <rect x={36} y={95} width={20} height={1} fill="#2e4655" opacity={0.5} />
+      <rect x={98} y={98} width={24} height={1} fill="#2e4655" opacity={0.5} />
+    </svg>
+  )
 }
 
 /** Maps a hop result to Wonderhop's 6 visual rating tiers. */
@@ -64,48 +179,95 @@ function hopTier(result: WonderhopsHopResult): HopTierMeta {
   return TIER_META[result.tier]
 }
 
-/** Restores a completed Wonderhops run from localStorage if present. */
-function restoreWonderhopsRun(puzzle: WonderhopsPuzzle, storageKey: string) {
-  if (typeof window === 'undefined') return null
+/** Restores all completed Wonderhops directions for the day from localStorage, preserving legacy saves. */
+function restoreWonderhopsState(puzzle: WonderhopsPuzzle, storageKey: string) {
+  const empty = {
+    runs: {} as Partial<Record<WonderhopsMode, CompletedDirectionRun>>,
+    firstMode: null as WonderhopsMode | null,
+  }
+  if (typeof window === 'undefined') return empty
   try {
     const raw = localStorage.getItem(storageKey)
-    if (!raw) return null
-    const parsed = JSON.parse(raw) as SavedWonderhopsRun | null
-    if (!parsed || !parsed.mode || !WONDERHOPS_MODES.includes(parsed.mode) || !Array.isArray(parsed.answers)) {
-      return null
+    if (!raw) return empty
+    const parsed = JSON.parse(raw) as SavedWonderhopsStorage | null
+    if (!parsed || typeof parsed !== 'object') return empty
+
+    const rawRuns: Partial<Record<WonderhopsMode, { answers: string[]; seconds: number }>> = {}
+    if (
+      parsed.mode &&
+      WONDERHOPS_MODES.includes(parsed.mode) &&
+      Array.isArray(parsed.answers) &&
+      parsed.answers.length === WONDERHOPS_ROUNDS
+    ) {
+      rawRuns[parsed.mode] = {
+        answers: parsed.answers,
+        seconds: typeof parsed.seconds === 'number' ? parsed.seconds : 0,
+      }
     }
-    if (parsed.answers.length !== WONDERHOPS_ROUNDS) return null
-    const replayed = replayWonderhops(parsed.mode, parsed.answers, puzzle.prompts[parsed.mode])
-    return {
-      mode: parsed.mode,
-      answers: parsed.answers,
-      results: replayed.hops,
-      seconds: typeof parsed.seconds === 'number' ? parsed.seconds : 0,
+    if (parsed.runs && typeof parsed.runs === 'object') {
+      for (const m of WONDERHOPS_MODES) {
+        const entry = parsed.runs[m]
+        if (entry && Array.isArray(entry.answers) && entry.answers.length === WONDERHOPS_ROUNDS) {
+          rawRuns[m] = {
+            answers: entry.answers,
+            seconds: typeof entry.seconds === 'number' ? entry.seconds : 0,
+          }
+        }
+      }
     }
+
+    const runs: Partial<Record<WonderhopsMode, CompletedDirectionRun>> = {}
+    for (const m of WONDERHOPS_MODES) {
+      const entry = rawRuns[m]
+      if (!entry) continue
+      const replayed = replayWonderhops(m, entry.answers, puzzle.prompts[m])
+      runs[m] = {
+        mode: m,
+        answers: entry.answers,
+        results: replayed.hops,
+        score: replayed.score,
+        seconds: entry.seconds,
+      }
+    }
+
+    const firstMode =
+      parsed.firstMode && runs[parsed.firstMode]
+        ? parsed.firstMode
+        : parsed.mode && runs[parsed.mode]
+          ? parsed.mode
+          : (WONDERHOPS_MODES.find((m) => Boolean(runs[m])) ?? null)
+
+    return { runs, firstMode }
   } catch {
-    return null
+    return empty
   }
 }
 
 export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, savedScore }: Props) {
   const playDay = dailyDay ?? puzzle.date
   const storageKey = runKey('wonderhops', playDay, playDay)
-  const restored = useMemo(() => restoreWonderhopsRun(puzzle, storageKey), [puzzle, storageKey])
+  const restored = useMemo(() => restoreWonderhopsState(puzzle, storageKey), [puzzle, storageKey])
 
-  const [mode, setMode] = useState<WonderhopsMode>(() => restored?.mode ?? 'past')
-  const [started, setStarted] = useState<boolean>(() => Boolean(restored))
-  const [hopIndex, setHopIndex] = useState<number>(() => (restored ? WONDERHOPS_ROUNDS - 1 : 0))
+  const [completedRuns, setCompletedRuns] = useState<Partial<Record<WonderhopsMode, CompletedDirectionRun>>>(
+    () => restored.runs,
+  )
+  const [firstMode, setFirstMode] = useState<WonderhopsMode | null>(() => restored.firstMode)
+
+  const [mode, setMode] = useState<WonderhopsMode>('sky')
+  const [started, setStarted] = useState<boolean>(false)
+  const [hopIndex, setHopIndex] = useState<number>(0)
   const [input, setInput] = useState('')
-  const [answers, setAnswers] = useState<string[]>(() => restored?.answers ?? [])
-  const [results, setResults] = useState<WonderhopsHopResult[]>(() => restored?.results ?? [])
-  const [secondsLeft, setSecondsLeft] = useState<number>(() => wonderhopsSecondsForMode(restored?.mode ?? 'past'))
-  const [totalSeconds, setTotalSeconds] = useState<number>(() => restored?.seconds ?? 0)
-  const [finished, setFinished] = useState<boolean>(() => Boolean(restored))
+  const [answers, setAnswers] = useState<string[]>([])
+  const [results, setResults] = useState<WonderhopsHopResult[]>([])
+  const [secondsLeft, setSecondsLeft] = useState<number>(() => wonderhopsSecondsForMode('sky'))
+  const [totalSeconds, setTotalSeconds] = useState<number>(0)
+  const [finished, setFinished] = useState<boolean>(false)
   const [rejectionMsg, setRejectionMsg] = useState<string>('')
-  const [copied, setCopied] = useState(false)
+  const [copiedTarget, setCopiedTarget] = useState<WonderhopsMode | 'day' | null>(null)
   const [expandedRow, setExpandedRow] = useState<number | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const nextBtnRef = useRef<HTMLButtonElement>(null)
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const timeoutHandledForHop = useRef<number>(-1)
 
   const modeDuration = wonderhopsSecondsForMode(mode)
@@ -115,20 +277,59 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   const totalScore = results.reduce((sum, r) => sum + r.score, 0)
   const revealingHop = !finished && results.length === hopIndex + 1 ? results[hopIndex]! : null
 
-  const shareText = useCallback(() => {
-    const blocks = results.map((r) => hopTier(r).emoji).join('')
-    return `Wonderhops #${puzzle.editionId} ${meta.symbol} ${meta.label}\n${blocks} ${totalScore}/${WONDERHOPS_MAX_SCORE}\nhttps://sfjc.dev/games/wonderhops?d=${playDay}`
-  }, [meta.label, meta.symbol, playDay, puzzle.editionId, results, totalScore])
+  const playedCount = WONDERHOPS_MODES.filter((m) => Boolean(completedRuns[m])).length
+  const dayTotalScore = WONDERHOPS_MODES.reduce((sum, m) => sum + (completedRuns[m]?.score ?? 0), 0)
 
-  const copyResult = useCallback(async () => {
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    }
+  }, [])
+
+  const markCopied = useCallback((target: WonderhopsMode | 'day') => {
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    setCopiedTarget(target)
+    copyTimerRef.current = setTimeout(() => setCopiedTarget(null), 2000)
+  }, [])
+
+  const copyModeShare = useCallback(
+    async (targetMode: WonderhopsMode, overrideResults?: readonly WonderhopsHopResult[]) => {
+      const hopResults = overrideResults ?? completedRuns[targetMode]?.results
+      if (!hopResults) return
+      const text = formatWonderhopsShare({
+        editionId: puzzle.editionId,
+        day: playDay,
+        mode: targetMode,
+        results: hopResults,
+      })
+      try {
+        await navigator.clipboard?.writeText(text)
+        markCopied(targetMode)
+      } catch {
+        // Clipboard unavailable
+      }
+    },
+    [completedRuns, markCopied, playDay, puzzle.editionId],
+  )
+
+  const copyDayShare = useCallback(async () => {
+    if (playedCount === 0) return
+    const runMap: Partial<Record<WonderhopsMode, readonly WonderhopsHopResult[]>> = {}
+    for (const m of WONDERHOPS_MODES) {
+      if (completedRuns[m]) runMap[m] = completedRuns[m]!.results
+    }
+    const text = formatWonderhopsDayShare({
+      editionId: puzzle.editionId,
+      day: playDay,
+      runs: runMap,
+    })
     try {
-      await navigator.clipboard?.writeText(shareText())
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard?.writeText(text)
+      markCopied('day')
     } catch {
       // Clipboard unavailable
     }
-  }, [shareText])
+  }, [completedRuns, markCopied, playDay, playedCount, puzzle.editionId])
 
   const recordHopResult = useCallback((cleanAnswer: string, hopResult: WonderhopsHopResult) => {
     setAnswers((prev) => [...prev, cleanAnswer])
@@ -143,23 +344,52 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       setFinished(true)
       const finalReplay = replayWonderhops(mode, answers, prompts)
       const solved = finalReplay.hops.filter((h) => h.score > 0).length
+      const completedRun: CompletedDirectionRun = {
+        mode,
+        answers,
+        results: finalReplay.hops,
+        score: finalReplay.score,
+        seconds: totalSeconds,
+      }
+      const nextRuns: Partial<Record<WonderhopsMode, CompletedDirectionRun>> = {
+        ...completedRuns,
+        [mode]: completedRun,
+      }
+      const nextFirstMode = firstMode ?? mode
+      const rankedRun = nextRuns[nextFirstMode] ?? completedRun
+      setCompletedRuns(nextRuns)
+      setFirstMode(nextFirstMode)
       try {
-        localStorage.setItem(storageKey, JSON.stringify({ mode, answers, seconds: totalSeconds }))
+        const storedRuns: Partial<Record<WonderhopsMode, { answers: string[]; seconds: number }>> = {}
+        for (const m of WONDERHOPS_MODES) {
+          const r = nextRuns[m]
+          if (r) storedRuns[m] = { answers: r.answers, seconds: r.seconds }
+        }
+        const payload: SavedWonderhopsStorage = {
+          firstMode: nextFirstMode,
+          mode: nextFirstMode,
+          answers: rankedRun.answers,
+          seconds: rankedRun.seconds,
+          runs: storedRuns,
+        }
+        localStorage.setItem(storageKey, JSON.stringify(payload))
       } catch {
         // Storage unavailable
       }
-      onFinish({
-        score: finalReplay.score,
-        stats: { solved, seconds: totalSeconds },
-        moves: { mode, answers },
-      })
+      if (!firstMode) {
+        onFinish({
+          score: finalReplay.score,
+          stats: { solved, seconds: totalSeconds },
+          moves: { mode, answers },
+        })
+      }
     } else {
       setHopIndex((i) => i + 1)
       setSecondsLeft(wonderhopsSecondsForMode(mode))
       setInput('')
       setRejectionMsg('')
     }
-  }, [answers, hopIndex, mode, onFinish, prompts, revealingHop, storageKey, totalSeconds])
+  }, [answers, completedRuns, firstMode, hopIndex, mode, onFinish, prompts, revealingHop, storageKey, totalSeconds])
 
   // Tick 1-second countdown only while actively answering (paused during reveal)
   useEffect(() => {
@@ -186,23 +416,12 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
     else inputRef.current?.focus()
   }, [started, finished, revealingHop, hopIndex])
 
-  useEffect(() => {
-    if (!finished) return
-    function onKeyDown(e: KeyboardEvent) {
-      const target = e.target as HTMLElement | null
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
-        return
-      }
-      if (e.key === 's' || e.key === 'S') {
-        e.preventDefault()
-        void copyResult()
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [copyResult, finished])
-
   function startRun(nextMode: WonderhopsMode) {
+    const existing = completedRuns[nextMode]
+    if (existing) {
+      reviewRun(nextMode)
+      return
+    }
     timeoutHandledForHop.current = -1
     setMode(nextMode)
     setStarted(true)
@@ -214,7 +433,25 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
     setTotalSeconds(0)
     setFinished(false)
     setRejectionMsg('')
-    setCopied(false)
+    setCopiedTarget(null)
+    setExpandedRow(null)
+  }
+
+  function reviewRun(targetMode: WonderhopsMode) {
+    const saved = completedRuns[targetMode]
+    if (!saved) return
+    timeoutHandledForHop.current = -1
+    setMode(targetMode)
+    setStarted(true)
+    setHopIndex(WONDERHOPS_ROUNDS - 1)
+    setInput('')
+    setAnswers(saved.answers)
+    setResults(saved.results)
+    setSecondsLeft(0)
+    setTotalSeconds(saved.seconds)
+    setFinished(true)
+    setRejectionMsg('')
+    setCopiedTarget(null)
     setExpandedRow(null)
   }
 
@@ -237,35 +474,135 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   }
 
   if (!started) {
+    const rankedRun = firstMode ? completedRuns[firstMode] : null
     return (
-      <div className="wh-panel mx-auto max-w-xl p-6 shadow-2xl">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <span className="wh-etiquette">Wonderhop · Edition #{puzzle.editionId}</span>
-          {savedScore != null && (
-            <span
-              className="wh-pixel rounded-xs border border-[#f4c84a66] bg-[#f4c84a1a] px-2.5 py-1 text-xs"
-              style={{ color: 'var(--parfait)' }}
-            >
-              Best today: {savedScore}/{WONDERHOPS_MAX_SCORE}
+      <div className="wh-menu-stage mx-auto max-w-xl p-4 shadow-2xl sm:p-6">
+        <WonderhopMenuScene />
+        <div className="relative z-10 flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="wh-etiquette" style={{ color: 'var(--encre)', textShadow: '0 1px 2px #000' }}>
+              Wonderhop · Edition #{puzzle.editionId}
             </span>
-          )}
-        </div>
-        <h2 className="wh-question-title mb-2">Choose your direction</h2>
-        <p className="mb-6 text-sm leading-relaxed" style={{ color: 'var(--encre-douce)' }}>
-          7 open-ended prompts — 30 seconds each (40s in Abyss). Score depends on how your answer fits the mode.
-        </p>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {WONDERHOPS_MODES.map((m) => {
-            const info = wonderhopsModeMeta(m)
-            return (
-              <button key={m} type="button" onClick={() => startRun(m)} className={`wh-mode-btn mode-${m}`}>
-                <span className="wh-mode-title">
-                  {info.symbol} {info.label}
+            {rankedRun ? (
+              <span
+                className="wh-pixel rounded-xs border border-[#f4c84a66] bg-[#090d13cc] px-2.5 py-1 text-xs"
+                style={{ color: 'var(--parfait)' }}
+              >
+                Ranked ({wonderhopsModeMeta(rankedRun.mode).label}): {rankedRun.score}/{WONDERHOPS_MAX_SCORE}
+              </span>
+            ) : (
+              savedScore != null && (
+                <span
+                  className="wh-pixel rounded-xs border border-[#f4c84a66] bg-[#090d13cc] px-2.5 py-1 text-xs"
+                  style={{ color: 'var(--parfait)' }}
+                >
+                  Best today: {savedScore}/{WONDERHOPS_MAX_SCORE}
                 </span>
-                <span className="wh-mode-hint">{info.hint}</span>
-              </button>
-            )
-          })}
+              )
+            )}
+          </div>
+
+          <div className="text-center">
+            <h2 className="wh-pixel text-3xl font-bold tracking-wider text-[#f1e6cc] uppercase drop-shadow-[0_2px_0_#141a22] sm:text-4xl">
+              Today&apos;s games
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed drop-shadow-[0_1px_2px_#000]" style={{ color: 'var(--creme)' }}>
+              7 prompts each · 30s (40s in Abyss)
+            </p>
+          </div>
+
+          <ul className="grid grid-cols-2 gap-2.5" data-arrows="grab" aria-label="Choose your direction">
+            {WONDERHOPS_MODES.map((m) => {
+              const info = wonderhopsModeMeta(m)
+              const done = completedRuns[m]
+              if (done) {
+                return (
+                  <li key={m} className={`wh-mode-done mode-${m}`} data-testid={`wonderhops-done-${m}`}>
+                    <span
+                      className="wh-pixel inline-flex items-center gap-1.5 text-xs tracking-wider uppercase"
+                      style={{ color: 'var(--encre-douce)' }}
+                    >
+                      <DirectionArrow mode={m} size={13} />
+                      <span>{info.label}</span>
+                    </span>
+                    <div className="wh-pixel text-xl leading-none font-bold" style={{ color: 'var(--parfait)' }}>
+                      {done.score}
+                      <small className="ml-1 text-[11px] font-normal" style={{ color: 'var(--encre-douce)' }}>
+                        /{WONDERHOPS_MAX_SCORE}
+                      </small>
+                    </div>
+                    <div className="mt-0.5 flex flex-wrap items-center justify-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => reviewRun(m)}
+                        className="wh-btn wh-btn-discret wh-mode-review tap-pad"
+                        aria-label={`Review ${info.label}`}
+                      >
+                        Review
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void copyModeShare(m)}
+                        className="wh-btn wh-btn-plein wh-mode-share tap-pad inline-flex items-center gap-1"
+                        aria-label={`Share ${info.label}`}
+                        title={`Share ${info.label}`}
+                      >
+                        <PixelShareIcon size={13} />
+                        {copiedTarget === m && <span>✓</span>}
+                      </button>
+                    </div>
+                  </li>
+                )
+              }
+              return (
+                <li key={m} className="grid min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => startRun(m)}
+                    className={`wh-mode-btn mode-${m}`}
+                    data-testid={`wonderhops-start-${m}`}
+                  >
+                    <span className="wh-mode-glyph">
+                      <DirectionArrow mode={m} size={22} />
+                    </span>
+                    <span className="wh-mode-title">{info.label}</span>
+                    <span className="wh-mode-hint">{info.shortHint}</span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+
+          <div className="flex flex-col gap-2 border-t border-[rgba(236,230,218,0.18)] bg-[#090d13b3] p-3 backdrop-blur-xs">
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span className="wh-etiquette" style={{ color: 'var(--encre-douce)' }}>
+                {playedCount}/{WONDERHOPS_MODES.length} played
+              </span>
+              <span className="wh-pixel text-sm font-semibold" style={{ color: 'var(--parfait)' }}>
+                {dayTotalScore}/{WONDERHOPS_DAY_MAX_SCORE} pts
+              </span>
+            </div>
+            <button
+              type="button"
+              data-hotkey={playedCount > 0 ? 's' : undefined}
+              disabled={playedCount === 0}
+              onClick={() => void copyDayShare()}
+              className={
+                playedCount > 0
+                  ? 'wh-btn wh-btn-or inline-flex min-h-10 w-full items-center justify-center gap-2'
+                  : 'wh-btn wh-btn-discret inline-flex min-h-10 w-full items-center justify-center gap-2'
+              }
+            >
+              <PixelShareIcon size={14} />
+              <span>
+                {copiedTarget === 'day'
+                  ? 'Copied my day!'
+                  : playedCount > 0
+                    ? 'Share my day (S)'
+                    : 'Play a direction to share your day'}
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     )
@@ -275,8 +612,11 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
     return (
       <div className="wh-panel wh-verdict mx-auto max-w-xl p-6 shadow-2xl">
         <div className="mb-4 flex items-baseline justify-between gap-3">
-          <span className="wh-etiquette">
-            {meta.symbol} {meta.label} · Edition #{puzzle.editionId}
+          <span className="wh-etiquette inline-flex items-center gap-1.5">
+            <DirectionArrow mode={mode} size={13} />
+            <span>
+              {meta.label} · Edition #{puzzle.editionId}
+            </span>
           </span>
           <span className="wh-pixel text-3xl font-bold" style={{ color: 'var(--parfait)' }}>
             {totalScore}{' '}
@@ -332,22 +672,42 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
         </ul>
 
         <p className="mb-4 text-xs" style={{ color: 'var(--encre-douce)' }}>
-          <SavedNote />
+          {firstMode === mode ? (
+            <SavedNote />
+          ) : (
+            <span>Saved locally ({wonderhopsModeMeta(firstMode ?? mode).label} ranks first on the board).</span>
+          )}
         </p>
 
-        <div className="flex flex-wrap gap-3">
-          <button type="button" data-hotkey="s" onClick={() => void copyResult()} className="wh-btn wh-btn-or">
-            {copied ? 'Copied!' : 'Share result (S)'}
+        <div className="flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            data-hotkey="s"
+            onClick={() => void copyModeShare(mode, results)}
+            className="wh-btn wh-btn-or inline-flex min-h-10 items-center gap-2"
+          >
+            <PixelShareIcon size={14} />
+            <span>{copiedTarget === mode ? 'Copied!' : 'Share result (S)'}</span>
           </button>
+          {playedCount > 1 && (
+            <button
+              type="button"
+              onClick={() => void copyDayShare()}
+              className="wh-btn wh-btn-plein inline-flex min-h-10 items-center gap-2"
+            >
+              <PixelShareIcon size={14} />
+              <span>{copiedTarget === 'day' ? 'Copied day!' : 'Share my day'}</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
               setStarted(false)
               onReplay?.()
             }}
-            className="wh-btn wh-btn-discret"
+            className="wh-btn wh-btn-discret min-h-10"
           >
-            Play another mode
+            All directions
           </button>
         </div>
       </div>
@@ -367,8 +727,11 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
     <div className="mx-auto max-w-xl space-y-3">
       <div key={hopIndex} className="wh-panel wh-question-card p-6 shadow-2xl">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <span className="wh-etiquette">
-            {meta.symbol} {meta.label} · Hop {hopIndex + 1}/{WONDERHOPS_ROUNDS}
+          <span className="wh-etiquette inline-flex items-center gap-1.5">
+            <DirectionArrow mode={mode} size={13} />
+            <span>
+              {meta.label} · Hop {hopIndex + 1}/{WONDERHOPS_ROUNDS}
+            </span>
           </span>
           <span
             className="wh-pixel text-base font-semibold tabular-nums"

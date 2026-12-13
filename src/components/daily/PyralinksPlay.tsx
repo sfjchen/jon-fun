@@ -17,13 +17,16 @@ import {
   PYRALINKS_ROWS,
   childIndices,
   computeGroupSwap,
+  connectedMarkedEdges,
   evaluatePyralinksGuess,
   formatPyralinksShare,
   lockedNodesFromEdges,
   parentIndex,
+  pyralinksExpressionStates,
   pyralinksLinkStates,
   replayPyralinks,
   seededShuffleIndices,
+  type PyralinksMove,
 } from '@/lib/pyralinks'
 
 type Props = {
@@ -43,8 +46,7 @@ type GuessSummary = {
 }
 
 type SavedPyralinksState = {
-  moves?: [number, number][]
-  groupSizes?: number[]
+  moves?: PyralinksMove[]
   guesses?: number
   guessHistory?: GuessSummary[]
   guessEdges?: number[][]
@@ -94,8 +96,7 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
   const maxGuesses = puzzle.maxGuesses ?? PYRALINKS_DEFAULT_MAX_GUESSES
   const initial = {
     arrangement: seededShuffleIndices(puzzle.day),
-    swaps: [] as [number, number][],
-    groupSizes: [] as number[],
+    swaps: [] as PyralinksMove[],
     guesses: 0,
     guessHistory: [] as GuessSummary[],
     guessEdges: [] as number[][],
@@ -135,7 +136,6 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
     )
     const marked = new Set<number>(finished ? [] : (parsed.marked ?? []).filter((n) => validEdge(n) && !green.has(n)))
     const broken = new Set<number>(finished ? [] : (parsed.broken ?? []).filter((n) => validEdge(n) && !green.has(n)))
-    const groupSizes = Array.isArray(parsed.groupSizes) ? parsed.groupSizes : parsed.moves.map(() => 1)
     const guessHistory = Array.isArray(parsed.guessHistory)
       ? parsed.guessHistory.filter(
           (g): g is GuessSummary => Boolean(g) && typeof g.green === 'number' && typeof g.broken === 'number',
@@ -146,7 +146,6 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
     return {
       arrangement: failed ? Array.from({ length: 15 }, (_, i) => i) : replayed.arrangement,
       swaps: parsed.moves,
-      groupSizes,
       guesses,
       guessHistory,
       guessEdges,
@@ -169,8 +168,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   const restored = useMemo(() => restorePyralinksState(puzzle, storageKey), [puzzle, storageKey])
 
   const [arrangement, setArrangement] = useState<number[]>(() => restored.arrangement)
-  const [swaps, setSwaps] = useState<[number, number][]>(() => restored.swaps)
-  const [groupSizes, setGroupSizes] = useState<number[]>(() => restored.groupSizes)
+  const [swaps, setSwaps] = useState<PyralinksMove[]>(() => restored.swaps)
   const [guesses, setGuesses] = useState<number>(() => restored.guesses)
   const [guessHistory, setGuessHistory] = useState<GuessSummary[]>(() => restored.guessHistory)
   const [guessEdges, setGuessEdges] = useState<number[][]>(() => restored.guessEdges)
@@ -272,7 +270,6 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     try {
       const payload: SavedPyralinksState = {
         moves: swaps,
-        groupSizes,
         guesses,
         guessHistory,
         guessEdges,
@@ -293,7 +290,6 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     brokenEdges,
     failed,
     greenEdges,
-    groupSizes,
     guessEdges,
     guessHistory,
     guesses,
@@ -326,9 +322,13 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
         setStatusMessage(res.reason)
         return
       }
+      const groupMarked = connectedMarkedEdges(fromIdx, markedEdges)
+      const isGroupMove = groupMarked.length > 0 && res.swaps.length > 1
+      const recordedMove: PyralinksMove = isGroupMove
+        ? { from: fromIdx, to: toIdx, marked: groupMarked }
+        : res.swaps[0]!
       setArrangement(res.arrangement)
-      setSwaps((prev) => [...prev, ...res.swaps])
-      setGroupSizes((prev) => [...prev, res.swaps.length])
+      setSwaps((prev) => [...prev, recordedMove])
       setMarkedEdges(res.markedEdges)
       setBrokenEdges((prev) => {
         if (prev.size === 0) return prev
@@ -340,7 +340,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
         return next
       })
       setSelected(null)
-      setStatusMessage(res.swaps.length > 1 ? `Moved linked group (${res.swaps.length} swaps).` : '')
+      setStatusMessage(isGroupMove ? `Moved linked group (${res.movedSlots.length} tiles, 1 swap).` : '')
       triggerSwapAnim(res.movedSlots)
     },
     [arrangement, failed, lockedNodes, markedEdges, solved, triggerSwapAnim],
@@ -385,7 +385,9 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       setMarkedEdges(new Set())
       setBrokenEdges(new Set())
       setSolved(true)
-      setStatusMessage(`Solved in ${nextGuesses} ${nextGuesses === 1 ? 'guess' : 'guesses'} and ${swaps.length} swaps!`)
+      setStatusMessage(
+        `Solved in ${nextGuesses} ${nextGuesses === 1 ? 'guess' : 'guesses'} · ${formatTime(seconds)} · ${swaps.length} ${swaps.length === 1 ? 'swap' : 'swaps'}!`,
+      )
       logResult('pyralinks', swaps.length, swaps.length, dailyDay, {
         moves: swaps,
         seconds,
@@ -422,31 +424,58 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
 
   const handleUndo = useCallback(() => {
     if (solved || failed || swaps.length === 0) return
-    const count = groupSizes[groupSizes.length - 1] ?? 1
-    const sliceStart = Math.max(0, swaps.length - count)
-    const undone = swaps.slice(sliceStart)
-    const next = [...arrangement]
+    const lastMove = swaps[swaps.length - 1]!
+    const nextMoves = swaps.slice(0, -1)
+    const prev = replayPyralinks(puzzle, nextMoves)
     const touched: number[] = []
-    for (let i = undone.length - 1; i >= 0; i -= 1) {
-      const [a, b] = undone[i]!
-      if (lockedNodes.has(a) || lockedNodes.has(b)) {
-        setStatusMessage('Cannot undo a tile locked by a green link.')
-        return
-      }
-      ;[next[a], next[b]] = [next[b]!, next[a]!]
-      touched.push(a, b)
+    for (let i = 1; i < 15; i += 1) {
+      if (arrangement[i] !== prev.arrangement[i]) touched.push(i)
     }
-    setArrangement(next)
-    setSwaps(swaps.slice(0, sliceStart))
-    setGroupSizes(groupSizes.slice(0, -1))
+    if (touched.some((slot) => lockedNodes.has(slot))) {
+      setStatusMessage('Cannot undo a tile locked by a green link.')
+      return
+    }
+    if (!Array.isArray(lastMove)) {
+      const forward = computeGroupSwap(
+        prev.arrangement,
+        lastMove.from,
+        lastMove.to,
+        new Set(lastMove.marked),
+        new Set([0]),
+      )
+      if (forward.ok) {
+        setMarkedEdges((cur) => {
+          const next = new Set(cur)
+          for (const e of forward.markedEdges) next.delete(e)
+          for (const e of lastMove.marked) {
+            if (!greenEdges.has(e)) next.add(e)
+          }
+          return next
+        })
+      }
+    }
+    setArrangement(prev.arrangement)
+    setSwaps(nextMoves)
+    setBrokenEdges((cur) => {
+      if (cur.size === 0) return cur
+      const touchedSet = new Set(touched)
+      const next = new Set<number>()
+      for (const c of cur) {
+        if (!touchedSet.has(c) && !touchedSet.has(parentIndex(c))) next.add(c)
+      }
+      return next
+    })
     setSelected(null)
     setStatusMessage('')
     triggerSwapAnim(touched)
-  }, [arrangement, failed, groupSizes, lockedNodes, solved, swaps, triggerSwapAnim])
+  }, [arrangement, failed, greenEdges, lockedNodes, puzzle, solved, swaps, triggerSwapAnim])
 
-  const linkStates = useMemo(
-    () => pyralinksLinkStates(guessEdges, solved, guesses, verifiedGreen),
-    [guessEdges, guesses, solved, verifiedGreen],
+  const shareStates = useMemo(
+    () =>
+      puzzle.category === 'pyrithmeticPlus'
+        ? pyralinksExpressionStates(guessEdges, solved, guesses, verifiedGreen)
+        : pyralinksLinkStates(guessEdges, solved, guesses, verifiedGreen),
+    [guessEdges, guesses, puzzle.category, solved, verifiedGreen],
   )
 
   const handleShare = useCallback(async () => {
@@ -458,7 +487,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       maxGuesses,
       swaps: swaps.length,
       timeText: formatTime(seconds),
-      linkStates,
+      linkStates: shareStates,
     })
     try {
       await navigator.clipboard.writeText(text)
@@ -467,7 +496,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     } catch {
       // Clipboard unavailable
     }
-  }, [dailyDay, guesses, linkStates, maxGuesses, puzzle.category, seconds, solved, swaps.length])
+  }, [dailyDay, guesses, maxGuesses, puzzle.category, seconds, shareStates, solved, swaps.length])
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -627,10 +656,10 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
             </strong>
           </span>
           <span className="rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2 py-1 font-mono text-[#cfc6cc]">
-            Swaps <strong className="text-[#f5eef3]">{swaps.length}</strong>
+            {formatTime(seconds)}
           </span>
           <span className="rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2 py-1 font-mono text-[#cfc6cc]">
-            {formatTime(seconds)}
+            Swaps <strong className="text-[#f5eef3]">{swaps.length}</strong>
           </span>
           <button
             type="button"
@@ -659,7 +688,8 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
         {solved ? (
           <div className="flex flex-wrap items-center justify-center gap-2 font-semibold text-[#22c55e]">
             <span>
-              Solved in {guesses} {guesses === 1 ? 'guess' : 'guesses'} · {swaps.length} swaps · {formatTime(seconds)}
+              Solved in {guesses} {guesses === 1 ? 'guess' : 'guesses'} · {formatTime(seconds)} · {swaps.length}{' '}
+              {swaps.length === 1 ? 'swap' : 'swaps'}
             </span>
             <span className="text-xs font-normal text-[#cfc6cc]">
               <SavedNote />
@@ -667,7 +697,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
           </div>
         ) : failed ? (
           <span className="font-semibold text-[#fca5a5]">
-            Out of guesses ({maxGuesses}/{maxGuesses}) · {swaps.length} swaps · {formatTime(seconds)} — solution
+            Out of guesses ({maxGuesses}/{maxGuesses}) · {formatTime(seconds)} · {swaps.length} swaps — solution
             revealed
           </span>
         ) : activeNode?.clue ? (
@@ -938,12 +968,12 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
               </div>
             </div>
             <div>
-              <div className="text-[11px] tracking-wider text-[#cfc6cc] uppercase">Swaps</div>
-              <div className="font-mono text-lg font-bold text-[#f5eef3]">{swaps.length}</div>
-            </div>
-            <div>
               <div className="text-[11px] tracking-wider text-[#cfc6cc] uppercase">Time</div>
               <div className="font-mono text-lg font-bold text-[#f5eef3]">{formatTime(seconds)}</div>
+            </div>
+            <div>
+              <div className="text-[11px] tracking-wider text-[#cfc6cc] uppercase">Swaps</div>
+              <div className="font-mono text-lg font-bold text-[#f5eef3]">{swaps.length}</div>
             </div>
           </div>
 
@@ -952,47 +982,74 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
             className="flex w-full max-w-xs flex-col items-center gap-2 rounded-xl border border-[#3a3a3a] bg-[#21071b]/85 px-4 py-3"
           >
             <div className="text-[11px] font-semibold tracking-wider text-[#cfc6cc] uppercase">Share summary</div>
-            <div className="flex flex-col items-center gap-1.5" aria-label="Canonical link accuracy pyramid">
-              <span className="h-3 w-3 rounded-xs border border-[#ffa500]/80 bg-[#f97316]" aria-label="Root link" />
-              {[
-                [1, 2],
-                [3, 4, 5, 6],
-                [7, 8, 9, 10, 11, 12, 13, 14],
-              ].map((row, rowIdx) => (
-                <div key={rowIdx} className="flex items-center justify-center gap-1.5">
-                  {row.map((edge) => {
-                    const st = linkStates[edge - 1] ?? 'wrong'
-                    const cls =
-                      st === 'first'
-                        ? 'border-[#a855f7] bg-[#7c3aed]'
-                        : st === 'later'
-                          ? 'border-[#22c55e] bg-[#16a34a]'
-                          : 'border-[#ef4444] bg-[#dc2626]'
-                    const desc = st === 'first' ? 'first guess' : st === 'later' ? 'later guess' : 'wrong'
-                    return (
-                      <span
-                        key={edge}
-                        className={`h-3.5 w-3.5 rounded-xs border ${cls}`}
-                        title={`Link ${edge}: ${desc}`}
-                        aria-label={`Link ${edge}: ${desc}`}
-                      />
-                    )
-                  })}
-                </div>
-              ))}
-            </div>
+            {puzzle.category === 'pyrithmeticPlus' ? (
+              <div className="flex flex-col items-center gap-1.5" aria-label="Canonical expression accuracy pyramid">
+                {[[0], [1, 2], [3, 4, 5, 6]].map((row, rowIdx) => (
+                  <div key={rowIdx} className="flex items-center justify-center gap-1.5">
+                    {row.map((expr) => {
+                      const st = shareStates[expr] ?? 'wrong'
+                      const cls =
+                        st === 'first'
+                          ? 'border-[#a855f7] bg-[#7c3aed]'
+                          : st === 'later'
+                            ? 'border-[#22c55e] bg-[#16a34a]'
+                            : 'border-[#ef4444] bg-[#dc2626]'
+                      const desc = st === 'first' ? 'first guess' : st === 'later' ? 'later guess' : 'wrong'
+                      return (
+                        <span
+                          key={expr}
+                          className={`h-3.5 w-3.5 rounded-xs border ${cls}`}
+                          title={`Expression ${expr + 1}: ${desc}`}
+                          aria-label={`Expression ${expr + 1}: ${desc}`}
+                        />
+                      )
+                    })}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="flex flex-col items-center gap-1.5" aria-label="Canonical link accuracy pyramid">
+                <span className="h-3 w-3 rounded-xs border border-[#ffa500]/80 bg-[#f97316]" aria-label="Root link" />
+                {[
+                  [1, 2],
+                  [3, 4, 5, 6],
+                  [7, 8, 9, 10, 11, 12, 13, 14],
+                ].map((row, rowIdx) => (
+                  <div key={rowIdx} className="flex items-center justify-center gap-1.5">
+                    {row.map((edge) => {
+                      const st = shareStates[edge - 1] ?? 'wrong'
+                      const cls =
+                        st === 'first'
+                          ? 'border-[#a855f7] bg-[#7c3aed]'
+                          : st === 'later'
+                            ? 'border-[#22c55e] bg-[#16a34a]'
+                            : 'border-[#ef4444] bg-[#dc2626]'
+                      const desc = st === 'first' ? 'first guess' : st === 'later' ? 'later guess' : 'wrong'
+                      return (
+                        <span
+                          key={edge}
+                          className={`h-3.5 w-3.5 rounded-xs border ${cls}`}
+                          title={`Link ${edge}: ${desc}`}
+                          aria-label={`Link ${edge}: ${desc}`}
+                        />
+                      )
+                    })}
+                  </div>
+                ))}
+              </div>
+            )}
             <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#cfc6cc]">
               <span className="inline-flex items-center gap-1">
                 <span className="h-2.5 w-2.5 rounded-xs bg-[#7c3aed]" /> 1st:{' '}
-                {linkStates.filter((s) => s === 'first').length}
+                {shareStates.filter((s) => s === 'first').length}
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="h-2.5 w-2.5 rounded-xs bg-[#16a34a]" /> Later:{' '}
-                {linkStates.filter((s) => s === 'later').length}
+                {shareStates.filter((s) => s === 'later').length}
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="h-2.5 w-2.5 rounded-xs bg-[#dc2626]" /> Wrong:{' '}
-                {linkStates.filter((s) => s === 'wrong').length}
+                {shareStates.filter((s) => s === 'wrong').length}
               </span>
             </div>
           </div>

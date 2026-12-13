@@ -8,6 +8,7 @@ export type WonderhopsMode = (typeof WONDERHOPS_MODES)[number]
 
 export const WONDERHOPS_ROUNDS = 7
 export const WONDERHOPS_MAX_SCORE = WONDERHOPS_ROUNDS * 100
+export const WONDERHOPS_DAY_MAX_SCORE = WONDERHOPS_MODES.length * WONDERHOPS_MAX_SCORE
 export const WONDERHOPS_SECONDS_PER_HOP = 30
 export const WONDERHOPS_ABYSS_SECONDS = 40
 
@@ -24,11 +25,47 @@ const TIER_POINTS: Record<WonderhopsTier, number> = {
 
 const TIER_ORDER: readonly WonderhopsTier[] = ['parfait', 'excellent', 'bien', 'bof', 'rate']
 
-const MODE_META: Record<WonderhopsMode, { label: string; symbol: string; hint: string }> = {
-  sky: { label: 'Sky', symbol: '△', hint: 'Give the most common answer everyone thinks of' },
-  abyss: { label: 'Abyss', symbol: '▽', hint: 'Give a rare answer nobody else will pick' },
-  past: { label: 'Past', symbol: '◁', hint: 'Give the oldest valid answer' },
-  future: { label: 'Future', symbol: '▷', hint: 'Give the most recent valid answer' },
+const MODE_META: Record<
+  WonderhopsMode,
+  { label: string; symbol: string; emoji: string; hint: string; shortHint: string }
+> = {
+  sky: {
+    label: 'Sky',
+    symbol: '▲',
+    emoji: '☁️',
+    hint: 'Give the most common answer everyone thinks of',
+    shortHint: 'Most common answer',
+  },
+  abyss: {
+    label: 'Abyss',
+    symbol: '▽',
+    emoji: '🌊',
+    hint: 'Give a rare answer nobody else will pick',
+    shortHint: 'Rarest answer',
+  },
+  past: {
+    label: 'Past',
+    symbol: '◁',
+    emoji: '⏳',
+    hint: 'Give the oldest valid answer',
+    shortHint: 'Oldest answer',
+  },
+  future: {
+    label: 'Future',
+    symbol: '▷',
+    emoji: '🔮',
+    hint: 'Give the most recent valid answer',
+    shortHint: 'Newest answer',
+  },
+}
+
+export const WONDERHOPS_TIER_EMOJI: Record<WonderhopsTier, string> = {
+  parfait: '⭐',
+  excellent: '🟩',
+  bien: '🟨',
+  bof: '🟧',
+  rate: '🟥',
+  temps: '⬜',
 }
 
 export type WonderhopsEntry = {
@@ -590,4 +627,46 @@ export function replayWonderhops(
   const hops = prompts.map((p, i) => scoreWonderhopsAnswer(p, mode, answers[i] ?? ''))
   const score = hops.reduce((sum, h) => sum + h.score, 0)
   return { score, hops }
+}
+
+/** Formats Wonderhop's single-direction share text for clipboard sharing. */
+export function formatWonderhopsShare(input: {
+  editionId: string | number
+  day: string
+  mode: WonderhopsMode
+  results: readonly WonderhopsHopResult[]
+}): string {
+  const meta = MODE_META[input.mode]
+  const total = input.results.reduce((sum, r) => sum + r.score, 0)
+  const blocks = input.results.map((r) => WONDERHOPS_TIER_EMOJI[r.tier]).join('')
+  return [
+    `Wonderhop #${input.editionId} · ${meta.emoji} ${meta.label} ${total}/${WONDERHOPS_MAX_SCORE}`,
+    blocks,
+    `https://sfjc.dev/games/wonderhops?d=${input.day}`,
+  ].join('\n')
+}
+
+/** Formats Wonderhop's day-wide share text across all 4 daily directions (Sky, Abyss, Past, Future). */
+export function formatWonderhopsDayShare(input: {
+  editionId: string | number
+  day: string
+  runs: Partial<Record<WonderhopsMode, readonly WonderhopsHopResult[]>>
+}): string {
+  const playedTotal = WONDERHOPS_MODES.reduce((sum, m) => {
+    const hops = input.runs[m]
+    return sum + (hops ? hops.reduce((s, h) => s + h.score, 0) : 0)
+  }, 0)
+  const lines = WONDERHOPS_MODES.map((m) => {
+    const meta = MODE_META[m]
+    const hops = input.runs[m]
+    if (!hops) return `${meta.emoji} ${meta.label} ${'⬜'.repeat(WONDERHOPS_ROUNDS)} 😢`
+    const score = hops.reduce((s, h) => s + h.score, 0)
+    const blocks = hops.map((r) => WONDERHOPS_TIER_EMOJI[r.tier]).join('')
+    return `${meta.emoji} ${meta.label} ${blocks} ${score}`
+  })
+  return [
+    `Wonderhop #${input.editionId} · ${playedTotal}/${WONDERHOPS_DAY_MAX_SCORE}`,
+    ...lines,
+    `https://sfjc.dev/games/wonderhops?d=${input.day}`,
+  ].join('\n')
 }
