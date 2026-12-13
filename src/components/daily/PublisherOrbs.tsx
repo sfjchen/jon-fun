@@ -1481,6 +1481,17 @@ function Round({
   const [footerNotice, setFooterNotice] = useState('')
   const over = orbsDone(puzzle, progress)
   const scored = orbsScored(puzzle, progress)
+  const totalOrbs = ORB_COLORS.reduce((sum, slot) => sum + orbsOrbCount(playable[slot], allProgress[slot]), 0)
+  const maxPossibleWithGiveUp =
+    totalOrbs +
+    ORB_COLORS.reduce(
+      (sum, slot) =>
+        slot === color || orbsScored(playable[slot], allProgress[slot])
+          ? sum
+          : sum + (3 - orbsOrbCount(playable[slot], allProgress[slot])),
+      0,
+    )
+  const giveUpBlocksWin = totalOrbs < ORBS_WIN && maxPossibleWithGiveUp < ORBS_WIN
 
   function dismissHelpTip() {
     setHelpTipDismissed(true)
@@ -1709,7 +1720,11 @@ function Round({
           )}
           {asking && !scored && (
             <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
-              <span>Reveal all remaining answers? This ends the round.</span>
+              {giveUpBlocksWin ? (
+                <span className="reveal-confirm-warning">Giving up will make winning 6 orbs impossible today.</span>
+              ) : (
+                <span>Reveal all remaining answers? This ends the round.</span>
+              )}
               <button type="button" className="btn-muted" onClick={() => check([])}>
                 Reveal
               </button>
