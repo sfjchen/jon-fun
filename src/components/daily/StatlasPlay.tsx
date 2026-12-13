@@ -5,7 +5,7 @@
  */
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import { runKey } from '@/lib/daily/saved-run'
 import type { StatlasPuzzle } from '@/lib/daily/statlas'
@@ -49,7 +49,7 @@ type SamplePoint = {
 }
 
 const SAMPLE_POINTS: SamplePoint[] = (() => {
-  const count = 2600
+  const count = 6400
   const golden = Math.PI * (3 - Math.sqrt(5))
   const out: SamplePoint[] = []
   for (let i = 0; i < count; i++) {
@@ -218,6 +218,19 @@ function useNarrowFold(): boolean {
   )
 }
 
+/** Tracks whether choice info uses a tap-to-open card instead of hover/focus tooltip. */
+function useCompactInfo(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const mql = window.matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)')
+      mql.addEventListener('change', cb)
+      return () => mql.removeEventListener('change', cb)
+    },
+    () => window.matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)').matches,
+    () => false,
+  )
+}
+
 /** Tracks whether results remain queued locally for sync status accuracy. */
 function usePendingSync(): boolean {
   return useSyncExternalStore(
@@ -266,7 +279,7 @@ function cameraBasis(lat: number, lon: number) {
   return { front, right, up }
 }
 
-/** Draws a geographic MultiLineString clipped cleanly at the sphere horizon. */
+/** Draws a geographic MultiLineString clipped cleanly at the sphere horizon, optionally lifted onto relief. */
 function drawSphereLines(
   ctx: CanvasRenderingContext2D,
   lines: readonly number[][][],
@@ -274,6 +287,7 @@ function drawSphereLines(
   cx: number,
   cy: number,
   radius: number,
+  scaleAt?: (x: number, y: number, z: number) => number,
 ) {
   const { front, right, up } = basis
   ctx.beginPath()
@@ -293,6 +307,7 @@ function drawSphereLines(
       const vy = x * up[0] + y * up[1] + z * up[2]
       const cur = { x, y, z, vx, vy, vz }
       if (vz >= 0) {
+        const s = scaleAt ? scaleAt(x, y, z) : 1
         if (!penDown && prev && prev.vz < 0) {
           const t = prev.vz / (prev.vz - vz)
           const hx = prev.vx + (vx - prev.vx) * t
@@ -301,9 +316,9 @@ function drawSphereLines(
           ctx.moveTo(cx + (hx / hLen) * radius, cy - (hy / hLen) * radius)
         }
         if (!penDown && (!prev || prev.vz >= 0)) {
-          ctx.moveTo(cx + vx * radius, cy - vy * radius)
+          ctx.moveTo(cx + vx * radius * s, cy - vy * radius * s)
         } else {
-          ctx.lineTo(cx + vx * radius, cy - vy * radius)
+          ctx.lineTo(cx + vx * radius * s, cy - vy * radius * s)
         }
         penDown = true
       } else {
@@ -396,13 +411,13 @@ function StatlasGlobe({
   onCloseInfo: () => void
 }) {
   const wrapRef = useRef<HTMLDivElement | null>(null)
-  const toolsRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const sphereBufRef = useRef<HTMLCanvasElement | null>(null)
   const sphereImgRef = useRef<ImageData | null>(null)
-  const [size, setSize] = useState(340)
+  const sphereKeyRef = useRef('')
+  const [size, setSize] = useState(440)
   const [rot, setRot] = useState({ lat: 18, lon: 15 })
-  const [zoom, setZoom] = useState(0.95)
+  const [zoom, setZoom] = useState(1.0)
   const [basemap, setBasemap] = useState<Basemap | null>(null)
   const [reliefState, setReliefState] = useState<
     { statId: string; status: 'ready'; relief: CubeRelief } | { statId: string; status: 'error' } | null
@@ -424,15 +439,14 @@ function StatlasGlobe({
     setRot({ lat: 18, lon: 15 })
   }, [])
 
-  // Measures container width/height responsively so 375px and 1280px both fit without overflow.
+  // Measures globe container dimensions directly so the globe fills available space cleanly.
   useEffect(() => {
     const el = wrapRef.current
     if (!el) return
     const update = () => {
-      const w = el.clientWidth - 16
-      const toolsH = toolsRef.current?.offsetHeight ?? 48
-      const h = el.clientHeight > toolsH + 80 ? el.clientHeight - toolsH - 22 : w
-      const next = Math.max(170, Math.min(500, Math.floor(Math.min(w, h))))
+      const w = Math.max(180, el.clientWidth - 8)
+      const h = el.clientHeight > 80 ? el.clientHeight - 8 : w
+      const next = Math.max(180, Math.min(640, Math.floor(Math.min(w, h))))
       setSize((cur) => (Math.abs(cur - next) > 1 ? next : cur))
     }
     update()
@@ -561,7 +575,8 @@ function StatlasGlobe({
 
     const cx = size / 2
     const cy = size / 2
-    const radius = size * 0.37 * zoom
+    const radius = size * 0.39 * zoom
+    const columnExt = 0.24
     const grow = growRef.current
     const basis = cameraBasis(rot.lat, rot.lon)
     const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
@@ -588,55 +603,61 @@ function StatlasGlobe({
     ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2)
 
     if (relief) {
-      // Renders pixel-accurate land + flat/base statistic colors from the cube map with zero polygon wedges.
-      const bufSize = Math.max(180, Math.min(320, Math.round(radius * 2)))
+      // Renders land + statistic colors at a stable resolution so fold transitions never stutter.
+      const bufSize = zoom > 1.2 ? 560 : 448
       const buf = (sphereBufRef.current ??= document.createElement('canvas'))
       if (buf.width !== bufSize || buf.height !== bufSize) {
         buf.width = bufSize
         buf.height = bufSize
+        sphereKeyRef.current = ''
       }
       const bctx = buf.getContext('2d')
       if (bctx) {
-        if (sphereImgRef.current?.width !== bufSize) {
-          sphereImgRef.current = bctx.createImageData(bufSize, bufSize)
-        }
-        const out = sphereImgRef.current
-        const dst = out.data
-        const half = bufSize / 2
-        const { front, right, up } = basis
-        const oceanBase: Rgb = isDark ? [0.1, 0.13, 0.28] : [0.69, 0.73, 0.95]
-        for (let py = 0; py < bufSize; py++) {
-          const dy = (half - py) / half
-          for (let px = 0; px < bufSize; px++) {
-            const dx = (px - half) / half
-            const rho2 = dx * dx + dy * dy
-            const di = (py * bufSize + px) * 4
-            if (rho2 > 1) {
-              dst[di + 3] = 0
-              continue
-            }
-            const dz = Math.sqrt(1 - rho2)
-            const nx = dx * right[0] + dy * up[0] + dz * front[0]
-            const ny = dx * right[1] + dy * up[1] + dz * front[1]
-            const nz = dx * right[2] + dy * up[2] + dz * front[2]
-            const val = sampleCubeDir(relief, nx, ny, nz)
-            const shade = 0.84 + 0.16 * dz
-            if (val < SEA_LEVEL) {
-              dst[di] = Math.round(oceanBase[0] * shade * 255)
-              dst[di + 1] = Math.round(oceanBase[1] * shade * 255)
-              dst[di + 2] = Math.round(oceanBase[2] * shade * 255)
-              dst[di + 3] = 255
-            } else {
-              const h = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
-              const col = interpolateRamp(ramp, h * (flat ? 1 : Math.max(0.35, 1 - grow * 0.45)))
-              dst[di] = Math.round(col[0] * shade * 255)
-              dst[di + 1] = Math.round(col[1] * shade * 255)
-              dst[di + 2] = Math.round(col[2] * shade * 255)
-              dst[di + 3] = 255
+        const cacheKey = `${statId}:${rot.lat.toFixed(3)}:${rot.lon.toFixed(3)}:${flat ? 1 : 0}:${bufSize}:${isDark ? 1 : 0}`
+        if (sphereKeyRef.current !== cacheKey) {
+          if (sphereImgRef.current?.width !== bufSize) {
+            sphereImgRef.current = bctx.createImageData(bufSize, bufSize)
+          }
+          const out = sphereImgRef.current
+          const dst = out.data
+          const half = bufSize / 2
+          const { front, right, up } = basis
+          const oceanBase: Rgb = isDark ? [0.1, 0.13, 0.28] : [0.69, 0.73, 0.95]
+          const contrast = flat ? 1 : 0.85
+          for (let py = 0; py < bufSize; py++) {
+            const dy = (half - py) / half
+            for (let px = 0; px < bufSize; px++) {
+              const dx = (px - half) / half
+              const rho2 = dx * dx + dy * dy
+              const di = (py * bufSize + px) * 4
+              if (rho2 > 1) {
+                dst[di + 3] = 0
+                continue
+              }
+              const dz = Math.sqrt(1 - rho2)
+              const nx = dx * right[0] + dy * up[0] + dz * front[0]
+              const ny = dx * right[1] + dy * up[1] + dz * front[1]
+              const nz = dx * right[2] + dy * up[2] + dz * front[2]
+              const val = sampleCubeDir(relief, nx, ny, nz)
+              const shade = 0.84 + 0.16 * dz
+              if (val < SEA_LEVEL) {
+                dst[di] = Math.round(oceanBase[0] * shade * 255)
+                dst[di + 1] = Math.round(oceanBase[1] * shade * 255)
+                dst[di + 2] = Math.round(oceanBase[2] * shade * 255)
+                dst[di + 3] = 255
+              } else {
+                const h = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
+                const col = interpolateRamp(ramp, h * contrast)
+                dst[di] = Math.round(col[0] * shade * 255)
+                dst[di + 1] = Math.round(col[1] * shade * 255)
+                dst[di + 2] = Math.round(col[2] * shade * 255)
+                dst[di + 3] = 255
+              }
             }
           }
+          bctx.putImageData(out, 0, 0)
+          sphereKeyRef.current = cacheKey
         }
-        bctx.putImageData(out, 0, 0)
         ctx.drawImage(buf, cx - radius, cy - radius, radius * 2, radius * 2)
       }
     } else if (basemap?.land) {
@@ -649,13 +670,13 @@ function StatlasGlobe({
     }
 
     if (showBorders && basemap) {
-      ctx.lineWidth = Math.max(0.7, 0.85 * Math.sqrt(zoom))
+      ctx.lineWidth = Math.max(0.85, 1.0 * Math.sqrt(zoom))
       if (basemap.coast) {
-        ctx.strokeStyle = isDark ? 'rgba(218, 212, 255, 0.32)' : 'rgba(29, 24, 56, 0.34)'
+        ctx.strokeStyle = isDark ? 'rgba(226, 222, 255, 0.36)' : 'rgba(29, 24, 56, 0.38)'
         drawSphereLines(ctx, basemap.coast.coordinates, basis, cx, cy, radius)
       }
       if (basemap.borders) {
-        ctx.strokeStyle = isDark ? 'rgba(226, 222, 255, 0.48)' : 'rgba(29, 24, 56, 0.48)'
+        ctx.strokeStyle = isDark ? 'rgba(236, 232, 255, 0.52)' : 'rgba(29, 24, 56, 0.52)'
         drawSphereLines(ctx, basemap.borders.coordinates, basis, cx, cy, radius)
       }
     }
@@ -669,7 +690,7 @@ function StatlasGlobe({
     ctx.lineWidth = 2
     ctx.stroke()
 
-    // Draws wave-animated extruded columns outside the disc clip so limb towers stand proud.
+    // Draws wave-animated faceted columns outside the disc clip so limb towers stand proud.
     if (relief && grow > 0.01) {
       const { front, right, up } = basis
       const cols: { vx: number; vy: number; vz: number; h: number; colH: number }[] = []
@@ -688,34 +709,111 @@ function StatlasGlobe({
         if (colH > 0.004) cols.push({ vx, vy, vz, h, colH })
       }
       cols.sort((a, b) => a.vz - b.vz)
-      const strokeW = Math.max(2.2, Math.min(7, 3.2 * Math.sqrt(zoom)))
-      const capR = strokeW * 0.55
-      ctx.lineCap = 'round'
+      const colW = Math.max(2.2, Math.min(6.8, 2.7 * Math.sqrt(zoom) * (size / 420)))
+      const capR = colW * 0.66
+      const capOutline = isDark ? 'rgba(19, 14, 38, 0.55)' : 'rgba(29, 24, 56, 0.38)'
+      ctx.lineCap = 'butt'
       for (const c of cols) {
         const bx = cx + c.vx * radius
         const by = cy - c.vy * radius
-        const ext = 1 + c.colH * 0.28
+        const ext = 1 + c.colH * columnExt
         const tx = cx + c.vx * radius * ext
         const ty = cy - c.vy * radius * ext
         const baseRgb = interpolateRamp(ramp, c.h)
-        const shadeRgb: Rgb = [baseRgb[0] * 0.82, baseRgb[1] * 0.82, baseRgb[2] * 0.82]
+        const shadeRgb: Rgb = [baseRgb[0] * 0.72, baseRgb[1] * 0.72, baseRgb[2] * 0.72]
+        const topRgb: Rgb = [
+          Math.min(1, baseRgb[0] * 1.07),
+          Math.min(1, baseRgb[1] * 1.07),
+          Math.min(1, baseRgb[2] * 1.07),
+        ]
         ctx.strokeStyle = rgbCss(shadeRgb)
-        ctx.lineWidth = strokeW
+        ctx.lineWidth = colW
         ctx.beginPath()
         ctx.moveTo(bx, by)
         ctx.lineTo(tx, ty)
         ctx.stroke()
 
-        ctx.fillStyle = rgbCss(baseRgb)
+        // Crisp hexagonal column cap so adjacent elevation levels remain distinguishable.
         ctx.beginPath()
-        ctx.arc(tx, ty, capR, 0, Math.PI * 2)
+        for (let k = 0; k < 6; k++) {
+          const a = (k * Math.PI) / 3 + Math.PI / 6
+          const hx = tx + Math.cos(a) * capR
+          const hy = ty + Math.sin(a) * capR
+          if (k === 0) ctx.moveTo(hx, hy)
+          else ctx.lineTo(hx, hy)
+        }
+        ctx.closePath()
+        ctx.fillStyle = rgbCss(topRgb)
         ctx.fill()
+        ctx.strokeStyle = capOutline
+        ctx.lineWidth = 0.65
+        ctx.stroke()
+      }
+
+      // Drapes coastlines and borders atop raised columns so countries stay readable against height.
+      if (showBorders && basemap) {
+        const scaleAt = (x: number, y: number, z: number) => {
+          const val = sampleCubeDir(relief, x, y, z)
+          if (val <= SEA_LEVEL + 1) return 1
+          const h = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
+          return 1 + h * grow * columnExt
+        }
+        ctx.lineJoin = 'round'
+        ctx.lineCap = 'round'
+        ctx.lineWidth = Math.max(0.95, 1.1 * Math.sqrt(zoom))
+        if (basemap.coast) {
+          ctx.strokeStyle = isDark ? 'rgba(232, 228, 255, 0.48)' : 'rgba(29, 24, 56, 0.46)'
+          drawSphereLines(ctx, basemap.coast.coordinates, basis, cx, cy, radius, scaleAt)
+        }
+        if (basemap.borders) {
+          ctx.strokeStyle = isDark ? 'rgba(242, 238, 255, 0.68)' : 'rgba(29, 24, 56, 0.68)'
+          drawSphereLines(ctx, basemap.borders.coordinates, basis, cx, cy, radius, scaleAt)
+        }
       }
     }
-  }, [basemap, drawTick, flat, ramp, relief, rot, showBorders, size, zoom])
+  }, [basemap, drawTick, flat, ramp, relief, rot, showBorders, size, statId, zoom])
 
   return (
     <div className="sg-left">
+      <div className="sg-globe-tools">
+        <button type="button" className="sg-tool-btn" onClick={onToggleFlat} aria-pressed={!flat} aria-keyshortcuts="H">
+          {flat ? 'Show columns (H)' : 'Hide columns (H)'}
+        </button>
+        <button
+          type="button"
+          className="sg-tool-btn"
+          onClick={onToggleBorders}
+          aria-pressed={showBorders}
+          aria-keyshortcuts="B"
+        >
+          {showBorders ? 'Hide borders (B)' : 'Show borders (B)'}
+        </button>
+        <button
+          type="button"
+          className="sg-tool-btn"
+          onClick={() => setZoom((z) => Math.max(MIN_ZOOM, +(z / 1.25).toFixed(2)))}
+          aria-label="Zoom globe out"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          className="sg-tool-btn"
+          onClick={() => setZoom((z) => Math.min(MAX_ZOOM, +(z * 1.25).toFixed(2)))}
+          aria-label="Zoom globe in"
+        >
+          +
+        </button>
+        <button
+          type="button"
+          className="sg-tool-btn"
+          onClick={northUp}
+          aria-keyshortcuts="N"
+          title="Press N to restore north up"
+        >
+          North up (N)
+        </button>
+      </div>
       <div ref={wrapRef} className="sg-globe">
         <canvas
           ref={canvasRef}
@@ -788,51 +886,6 @@ function StatlasGlobe({
             </div>
           </div>
         )}
-        <div ref={toolsRef} className="sg-globe-tools">
-          <button
-            type="button"
-            className="sg-tool-btn"
-            onClick={onToggleFlat}
-            aria-pressed={!flat}
-            aria-keyshortcuts="H"
-          >
-            {flat ? 'Show columns (H)' : 'Hide columns (H)'}
-          </button>
-          <button
-            type="button"
-            className="sg-tool-btn"
-            onClick={onToggleBorders}
-            aria-pressed={showBorders}
-            aria-keyshortcuts="B"
-          >
-            {showBorders ? 'Hide borders (B)' : 'Show borders (B)'}
-          </button>
-          <button
-            type="button"
-            className="sg-tool-btn"
-            onClick={() => setZoom((z) => Math.max(MIN_ZOOM, +(z / 1.25).toFixed(2)))}
-            aria-label="Zoom globe out"
-          >
-            −
-          </button>
-          <button
-            type="button"
-            className="sg-tool-btn"
-            onClick={() => setZoom((z) => Math.min(MAX_ZOOM, +(z * 1.25).toFixed(2)))}
-            aria-label="Zoom globe in"
-          >
-            +
-          </button>
-          <button
-            type="button"
-            className="sg-tool-btn"
-            onClick={northUp}
-            aria-keyshortcuts="N"
-            title="Press N to restore north up"
-          >
-            North up (N)
-          </button>
-        </div>
       </div>
 
       {infoStat && (
@@ -904,17 +957,51 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   const [done, setDone] = useState(() => initialPicks.length >= STATLAS_ROUNDS)
   const [reviewIdx, setReviewIdx] = useState(STATLAS_ROUNDS - 1)
   const [infoStat, setInfoStat] = useState<StatlasStatMeta | null>(null)
+  const [hoverTip, setHoverTip] = useState<{
+    stat: StatlasStatMeta
+    markRight: number
+    choicesTop: number
+  } | null>(null)
+  const tipRef = useRef<HTMLDivElement | null>(null)
   const [foldOpen, setFoldOpen] = useState(() => initialPicks.length >= STATLAS_ROUNDS)
   const [copied, setCopied] = useState(false)
   const [shareFallback, setShareFallback] = useState<string | null>(null)
   const [flat, toggleFlat] = useLocalPref(FLAT_KEY, false)
   const [showBorders, toggleBorders] = useLocalPref(BORDERS_KEY, true)
   const isNarrowFold = useNarrowFold()
+  const isCompactInfo = useCompactInfo()
   const pendingSync = usePendingSync()
   const savedRef = useRef(initialPicks.length >= STATLAS_ROUNDS)
 
+  const openHoverTip = useCallback((mark: HTMLElement, stat: StatlasStatMeta) => {
+    const rect = mark.getBoundingClientRect()
+    const side = mark.closest('.sg-choices')?.getBoundingClientRect()
+    setHoverTip({
+      stat,
+      markRight: rect.right,
+      choicesTop: side ? side.top : rect.top,
+    })
+  }, [])
+
+  const closeHoverTip = useCallback(() => setHoverTip(null), [])
+
+  useLayoutEffect(() => {
+    const box = tipRef.current
+    if (!box || !hoverTip || isCompactInfo) return
+    const rect = box.getBoundingClientRect()
+    const left = Math.max(8, Math.min(window.innerWidth - rect.width - 8, hoverTip.markRight - rect.width))
+    const top = Math.max(8, hoverTip.choicesTop - rect.height - 10)
+    box.style.left = `${left}px`
+    box.style.top = `${top}px`
+  }, [hoverTip, isCompactInfo])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setInfoStat(null)
+        setHoverTip(null)
+        return
+      }
       if (e.metaKey || e.ctrlKey || e.altKey) return
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
       if (e.key === 'h' || e.key === 'H') toggleFlat()
@@ -941,6 +1028,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
       nextPicks[roundIdx] = choiceId
       setPicks(nextPicks)
       setInfoStat(null)
+      setHoverTip(null)
       setFoldOpen(true)
 
       try {
@@ -993,7 +1081,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   const activeStat = done ? puzzle.rounds[reviewIdx]!.answer : currentRound!.answer
 
   return (
-    <div className={`sg ${foldOpen ? 'sg-open' : ''} ${done ? 'sg-done' : ''}`}>
+    <div className={`sg ${foldOpen ? 'sg-open' : ''} ${answered ? 'sg-answered' : ''} ${done ? 'sg-done' : ''}`}>
       <div className="sg-top">
         <div className="sg-progress">
           <span>
@@ -1021,7 +1109,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
           showBorders={showBorders}
           onToggleFlat={toggleFlat}
           onToggleBorders={toggleBorders}
-          infoStat={infoStat}
+          infoStat={isCompactInfo ? infoStat : null}
           onCloseInfo={() => setInfoStat(null)}
         />
 
@@ -1034,7 +1122,10 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                 className="sg-btn sg-toggle"
                 aria-expanded={foldOpen}
                 onClick={() => {
-                  if (foldOpen) setInfoStat(null)
+                  if (foldOpen) {
+                    setInfoStat(null)
+                    setHoverTip(null)
+                  }
                   setFoldOpen((o) => !o)
                 }}
               >
@@ -1067,15 +1158,30 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                           >
                             {choice.name}
                           </button>
-                          <button
-                            type="button"
-                            aria-label={`About ${choice.name}`}
-                            aria-expanded={infoStat?.id === choice.id}
-                            onClick={() => setInfoStat((cur) => (cur?.id === choice.id ? null : choice))}
-                            className="sg-mark"
-                          >
-                            i
-                          </button>
+                          {isCompactInfo ? (
+                            <button
+                              type="button"
+                              aria-label={`About ${choice.name}`}
+                              aria-expanded={infoStat?.id === choice.id}
+                              onClick={() => setInfoStat((cur) => (cur?.id === choice.id ? null : choice))}
+                              className="sg-mark"
+                            >
+                              i
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              aria-label={`About ${choice.name}`}
+                              aria-expanded={hoverTip?.stat.id === choice.id}
+                              onPointerEnter={(e) => openHoverTip(e.currentTarget, choice)}
+                              onPointerLeave={closeHoverTip}
+                              onFocus={(e) => openHoverTip(e.currentTarget, choice)}
+                              onBlur={closeHoverTip}
+                              className="sg-mark"
+                            >
+                              i
+                            </button>
+                          )}
                         </div>
                       )
                     })}
@@ -1101,9 +1207,11 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                           if (roundIdx + 1 < STATLAS_ROUNDS) {
                             setRoundIdx((i) => i + 1)
                             setInfoStat(null)
+                            setHoverTip(null)
                             setFoldOpen(false)
                           } else {
                             setDone(true)
+                            setHoverTip(null)
                             setReviewIdx(STATLAS_ROUNDS - 1)
                           }
                         }}
@@ -1171,6 +1279,21 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
             </div>
           )}
         </aside>
+      </div>
+
+      <div ref={tipRef} className="sg-tip" role="tooltip" hidden={!hoverTip || isCompactInfo}>
+        {hoverTip && (
+          <>
+            <h3>{hoverTip.stat.name}</h3>
+            <p>{hoverTip.stat.definition}</p>
+            <p>
+              Flat land is {hoverTip.stat.legend[0]}. The tallest columns are {hoverTip.stat.legend[1]}.
+            </p>
+            <p className="sg-source">
+              Source: {hoverTip.stat.source} ({hoverTip.stat.licence})
+            </p>
+          </>
+        )}
       </div>
     </div>
   )

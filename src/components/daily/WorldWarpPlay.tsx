@@ -15,8 +15,16 @@ import {
   WORLD_WARP_MAX_POINTS,
   WORLD_WARP_POINTS_PER_ROUND,
   WORLD_WARP_ROUNDS,
+  formatWorldWarpLabel,
+  formatWorldWarpPeriod,
+  formatWorldWarpValue,
+  readableWorldWarpUnit,
   replayWorldWarp,
-  type WorldWarpChoice,
+  topWorldWarpValues,
+  worldWarpCleanOrg,
+  worldWarpGist,
+  worldWarpInfoSources,
+  worldWarpSpansYears,
   type WorldWarpPuzzle,
 } from '@/lib/world-warp'
 
@@ -97,15 +105,6 @@ type ViewBox = {
   y: number
   w: number
   h: number
-}
-
-function formatChoiceMeta(choice: WorldWarpChoice): string {
-  const parts: string[] = []
-  if (choice.organization) parts.push(choice.organization)
-  if (choice.year !== null && choice.year !== undefined) parts.push(String(choice.year))
-  const base = parts.join(' · ')
-  if (choice.unit) return base ? `${base} (${choice.unit})` : choice.unit
-  return base
 }
 
 function clampView(v: ViewBox, maxW: number, maxH: number): ViewBox {
@@ -326,6 +325,16 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   }, [answered, roundIdx, showSummary])
 
   useEffect(() => {
+    if (openInfoIdx === null) return
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null
+      if (!target?.closest('.ww-choice')) setOpenInfoIdx(null)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [openInfoIdx])
+
+  useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey) return
       const target = e.target as HTMLElement | null
@@ -439,6 +448,25 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const hoveredData = hoveredCountry ? round?.countries[hoveredCountry] : null
   const hoveredDisplayed = hoveredCountry ? displayedPaths.find((p) => p.id === hoveredCountry) : null
   const correctChoice = round?.choices[round.correctIndex]
+  const correctLabel = correctChoice ? formatWorldWarpLabel(correctChoice) : ''
+  const correctUnit = correctChoice ? readableWorldWarpUnit(correctChoice.unit) : ''
+  const correctPeriod = correctChoice ? formatWorldWarpPeriod(correctChoice) : ''
+  const topValues = useMemo(() => topWorldWarpValues(correctChoice?.values, 3), [correctChoice?.values])
+  const totalCountries = Object.keys(puzzle.countryMeta).length
+  const coverageCount =
+    correctChoice?.coverage ?? (correctChoice?.values ? Object.keys(correctChoice.values).length : null)
+  const correctDefinition = correctChoice
+    ? correctChoice.about
+      ? worldWarpGist(correctChoice.about)
+      : correctChoice.explanation
+    : null
+  const correctSources = useMemo(() => (correctChoice ? worldWarpInfoSources(correctChoice) : []), [correctChoice])
+  const correctCleanOrg = correctChoice ? worldWarpCleanOrg(correctChoice.organization) : null
+  const hoveredValue =
+    hoveredCountry && correctChoice?.values && typeof correctChoice.values[hoveredCountry] === 'number'
+      ? correctChoice.values[hoveredCountry]
+      : null
+  const hoveredObsYear = hoveredCountry ? correctChoice?.observationYears?.[hoveredCountry] : undefined
 
   return (
     <div className="ww-stage">
@@ -520,6 +548,10 @@ export default function WorldWarpPlay({ puzzle }: Props) {
               const target = e.target as HTMLElement | null
               if (target?.closest('.ww-map-btns')) return
               if (e.pointerType === 'touch') {
+                if (!target?.closest('.ww-country')) {
+                  setHoveredCountry(null)
+                  setTipPos(null)
+                }
                 pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
                 if (pointersRef.current.size === 2) {
                   const [a, b] = [...pointersRef.current.values()]
@@ -682,10 +714,43 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                 }
               >
                 <strong>{hoveredMeta.name}</strong>
-                {answered && correctChoice && <span className="ww-tip-stat">{correctChoice.title}</span>}
-                <span className="ww-tip-sub">{hoveredMeta.continent}</span>
-                {hasTargetShares && hoveredData?.targetShare == null && (
-                  <span className="ww-tip-sub">No observation available</span>
+                {answered && correctChoice ? (
+                  <>
+                    <span className="ww-tip-stat">{correctLabel}</span>
+                    {correctChoice.values ? (
+                      hoveredValue !== null && Number.isFinite(hoveredValue) ? (
+                        <>
+                          <span className="ww-tip-val">
+                            {formatWorldWarpValue(hoveredValue)}
+                            {correctUnit ? ` ${correctUnit}` : ''}
+                          </span>
+                          {correctPeriod && <span className="ww-tip-sub">{correctPeriod}</span>}
+                          {hoveredObsYear != null && (
+                            <span className="ww-tip-sub">Reported period: {String(hoveredObsYear)}</span>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          <span className="ww-tip-sub">No observation available · not zero</span>
+                          {correctPeriod && <span className="ww-tip-sub">{correctPeriod}</span>}
+                        </>
+                      )
+                    ) : (
+                      <>
+                        <span className="ww-tip-sub">{hoveredMeta.continent}</span>
+                        {hasTargetShares && hoveredData?.targetShare == null && (
+                          <span className="ww-tip-sub">No observation available · not zero</span>
+                        )}
+                      </>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <span className="ww-tip-sub">{hoveredMeta.continent}</span>
+                    {hasTargetShares && hoveredData?.targetShare == null && (
+                      <span className="ww-tip-sub">No observation available</span>
+                    )}
+                  </>
                 )}
                 {!comparing && hoveredData?.enlarged && <span className="ww-tip-sub">Enlarged for visibility</span>}
               </div>
@@ -706,7 +771,11 @@ export default function WorldWarpPlay({ puzzle }: Props) {
               const isPicked = currentPick === idx
               const isCorrect = idx === round.correctIndex
               const stateCls = answered ? (isCorrect ? 'correct' : isPicked ? 'wrong' : '') : ''
-              const metaLine = formatChoiceMeta(choice)
+              const choiceTitle = formatWorldWarpLabel(choice)
+              const buttonSubline = worldWarpSpansYears(choice) ? formatWorldWarpPeriod(choice) : ''
+              const cleanOrg = worldWarpCleanOrg(choice.organization)
+              const infoSources = worldWarpInfoSources(choice)
+              const infoPeriod = [formatWorldWarpPeriod(choice), choice.topic, cleanOrg].filter(Boolean).join(' · ')
               const infoOpen = openInfoIdx === idx
 
               return (
@@ -716,30 +785,40 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                     disabled={answered}
                     onClick={() => handlePick(idx)}
                     className={`ww-option ${stateCls}`.trim()}
-                    title={metaLine ? `${choice.title} · ${metaLine}` : choice.title}
+                    title={infoPeriod ? `${choiceTitle} · ${infoPeriod}` : choiceTitle}
                   >
-                    <span>{choice.title}</span>
-                    {metaLine && <span className="ww-period">{metaLine}</span>}
+                    <span>{choiceTitle}</span>
+                    {buttonSubline && <span className="ww-period">{buttonSubline}</span>}
                   </button>
                   {!answered && <span className="ww-choice-key">{idx + 1}</span>}
-                  {(choice.explanation || choice.topic || metaLine) && (
+                  {(choice.explanation || choice.topic || infoPeriod || infoSources.length > 0) && (
                     <>
                       <button
                         type="button"
                         className="ww-info-mark"
-                        aria-label={`About ${choice.title}`}
+                        aria-label={`About ${choiceTitle}`}
                         aria-expanded={infoOpen}
                         onClick={() => setOpenInfoIdx((cur) => (cur === idx ? null : idx))}
                       >
                         i
                       </button>
                       {infoOpen && (
-                        <div className="ww-info-popover" role="dialog" aria-label={choice.title}>
-                          <h4>{choice.title}</h4>
-                          {(metaLine || choice.topic) && (
-                            <p className="ww-info-period">{[choice.topic, metaLine].filter(Boolean).join(' · ')}</p>
-                          )}
+                        <div className="ww-info-popover" role="dialog" aria-label={choiceTitle}>
+                          <h4>{choiceTitle}</h4>
+                          {infoPeriod && <p className="ww-info-period">{infoPeriod}</p>}
                           {choice.explanation && <p>{choice.explanation}</p>}
+                          {infoSources.length > 0 && (
+                            <p className="ww-info-sources">
+                              {infoSources.map((src, sIdx) => (
+                                <span key={`${src.url}-${sIdx}`}>
+                                  {sIdx > 0 ? ' · ' : ''}
+                                  <a href={src.url} target="_blank" rel="noopener noreferrer">
+                                    {src.title || `Source ${sIdx + 1}`}
+                                  </a>
+                                </span>
+                              ))}
+                            </p>
+                          )}
                         </div>
                       )}
                     </>
@@ -752,15 +831,47 @@ export default function WorldWarpPlay({ puzzle }: Props) {
           {answered && correctChoice && (
             <div className="ww-result" aria-live="polite">
               <div>
-                <h3>
-                  {currentPick === round.correctIndex ? 'Correct!' : 'The answer was'} {correctChoice.title}
-                  {correctChoice.year ? ` · ${correctChoice.year}` : ''}
+                <h3 title={correctChoice.title}>
+                  {currentPick === round.correctIndex ? 'Correct!' : 'The answer was'} {correctLabel}
+                  {correctPeriod ? ` · ${correctPeriod}` : ''}
                 </h3>
-                {correctChoice.explanation && <p>{correctChoice.explanation}</p>}
-                {(correctChoice.organization || correctChoice.topic || correctChoice.unit) && (
-                  <p className="ww-source">
-                    {[correctChoice.organization, correctChoice.topic, correctChoice.unit].filter(Boolean).join(' · ')}
+                {correctDefinition && <p className="ww-definition">{correctDefinition}</p>}
+                {topValues.length > 0 && (
+                  <p className="ww-highest">
+                    Highest values:{' '}
+                    {topValues
+                      .map(
+                        ([id, val]) =>
+                          `${puzzle.countryMeta[id]?.name ?? id.toUpperCase()} ${formatWorldWarpValue(val)}`,
+                      )
+                      .join(' · ')}
+                    {correctUnit ? ` (${correctUnit})` : ''}
                   </p>
+                )}
+                {coverageCount !== null || correctSources.length > 0 ? (
+                  <p className="ww-source">
+                    {coverageCount !== null ? `${coverageCount}/${totalCountries} countries covered` : ''}
+                    {coverageCount !== null && correctSources.length > 0 ? ' · ' : ''}
+                    {correctSources.map((src, sIdx) => (
+                      <span key={`${src.url}-${sIdx}`}>
+                        {sIdx > 0 ? ' + ' : ''}
+                        <a
+                          href={src.url}
+                          title={src.title || correctChoice.title}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {correctSources.length > 1 ? `Source ${sIdx + 1}` : 'Full definition & source'}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                ) : (
+                  (correctCleanOrg || correctChoice.topic || correctChoice.unit) && (
+                    <p className="ww-source">
+                      {[correctCleanOrg, correctChoice.topic, correctChoice.unit].filter(Boolean).join(' · ')}
+                    </p>
+                  )
                 )}
               </div>
               <button ref={nextBtnRef} type="button" onClick={handleNext} className="ww-btn">
@@ -822,10 +933,10 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                 >
                   <span>
                     <span className={ok ? 'ww-mark-right mr-2' : 'ww-mark-wrong mr-2'}>{ok ? '✓' : '✕'}</span>
-                    <span className="font-semibold">{answer?.title}</span>
-                    {answer?.year ? (
+                    <span className="font-semibold">{answer ? formatWorldWarpLabel(answer) : ''}</span>
+                    {answer && formatWorldWarpPeriod(answer) ? (
                       <span className="ml-1.5 text-xs" style={{ color: 'var(--muted)' }}>
-                        · {answer.year}
+                        · {formatWorldWarpPeriod(answer)}
                       </span>
                     ) : null}
                   </span>

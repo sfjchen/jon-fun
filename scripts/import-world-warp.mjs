@@ -171,15 +171,45 @@ export function buildWorldWarpSheet({
       height: decoded.height ?? 500,
       countries: decoded.countries,
       correctIndex,
-      choices: candidateFacts.map((f) => ({
-        id: f.id,
-        title: f.title,
-        year: f.year ?? null,
-        unit: f.unit ?? null,
-        topic: f.topic ?? null,
-        organization: f.organization ?? null,
-        explanation: f.explanation ?? null,
-      })),
+      choices: candidateFacts.map((f, idx) => {
+        const sources = Array.isArray(f.sources)
+          ? f.sources
+              .filter((s) => s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url))
+              .map((s) => ({
+                title: s.title ?? null,
+                url: s.url,
+                ...(s.license ? { license: s.license } : {}),
+              }))
+          : []
+        const verifiedValues =
+          idx === correctIndex && f.values && typeof f.values === 'object'
+            ? Object.fromEntries(
+                Object.entries(f.values).filter(([, v]) => typeof v === 'number' && Number.isFinite(v)),
+              )
+            : undefined
+        const observationYears =
+          idx === correctIndex &&
+          f.observationYears &&
+          typeof f.observationYears === 'object' &&
+          Object.keys(f.observationYears).length > 0
+            ? f.observationYears
+            : undefined
+        return {
+          id: f.id,
+          title: f.title,
+          year: f.year ?? null,
+          unit: f.unit ?? null,
+          topic: f.topic ?? null,
+          organization: f.organization ?? null,
+          explanation: f.explanation ?? null,
+          about: f.about ?? null,
+          period: f.period ?? null,
+          coverage: typeof f.coverage === 'number' ? f.coverage : null,
+          sources,
+          ...(verifiedValues ? { values: verifiedValues } : {}),
+          ...(observationYears ? { observationYears } : {}),
+        }
+      }),
     })
   }
 

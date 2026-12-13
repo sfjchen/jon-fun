@@ -1,6 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { replayWorldWarp } from '../src/lib/world-warp'
+import {
+  formatWorldWarpLabel,
+  formatWorldWarpPeriod,
+  formatWorldWarpValue,
+  replayWorldWarp,
+  topWorldWarpValues,
+  worldWarpCleanOrg,
+  worldWarpGist,
+  worldWarpInfoSources,
+} from '../src/lib/world-warp'
 import { validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import { buildWorldWarpSheet, discoverCatalogUrl, findVerifiedCorrectIndex } from '../scripts/import-world-warp.mjs'
 
@@ -13,6 +22,10 @@ function makeFact(id: string, title: string, values: Record<string, number>) {
     topic: 'Population',
     organization: 'Test Org',
     explanation: `Explanation for ${id}`,
+    about: `About ${id} (with aside). Second sentence here.`,
+    period: { kind: 'latest', end: 2024 },
+    coverage: 6,
+    sources: [{ title: 'Test Source', url: 'https://example.com/source' }],
     values,
   }
 }
@@ -191,5 +204,80 @@ test('buildWorldWarpSheet verifies answers and rejects date mismatches or missin
       ...sheet,
       payload: badRoundPayload,
     }),
+  )
+})
+
+test('buildWorldWarpSheet captures verified values and source metadata while older sheets remain valid', () => {
+  const { facts, factIds, todayRounds, mapsByRound, countryMeta } = makeBookAndMaps()
+  const day = '2026-12-13'
+  const sheet = buildWorldWarpSheet({
+    day,
+    daily: { facts: factIds, today: { day, rounds: todayRounds } },
+    book: { facts },
+    countryMeta,
+    mapsByRound,
+  })
+  const rounds = (sheet.payload as { rounds: Array<{ correctIndex: number; choices: Array<Record<string, unknown>> }> })
+    .rounds
+  const r0 = rounds[0]!
+  const answer = r0.choices[r0.correctIndex]!
+  const distractor = r0.choices.find((_, idx) => idx !== r0.correctIndex)!
+  assert.equal(answer.coverage, 6)
+  assert.ok(Array.isArray(answer.sources) && answer.sources.length === 1)
+  assert.deepEqual(answer.period, { kind: 'latest', end: 2024 })
+  assert.equal((answer.values as Record<string, number>).cc, 100)
+  assert.equal(distractor.values, undefined)
+
+  // Older sheet without about, period, coverage, sources, or values still validates.
+  const legacyPayload = structuredClone(sheet.payload) as {
+    rounds: Array<{ choices: Array<Record<string, unknown>> }>
+  }
+  for (const round of legacyPayload.rounds) {
+    for (const c of round.choices) {
+      delete c.about
+      delete c.period
+      delete c.coverage
+      delete c.sources
+      delete c.values
+    }
+  }
+  const legacy = validatePublisherEdition('world-warp', day, { ...sheet, payload: legacyPayload })
+  assert.equal(legacy.editionId, day)
+})
+
+test('World Warp formatting helpers match Geographido label, period, gist, value, and top-3 rules', () => {
+  assert.equal(
+    formatWorldWarpLabel({ title: 'Total forest area', unit: 'square kilometers' }),
+    'Total forest area (km²)',
+  )
+  assert.equal(formatWorldWarpLabel({ title: 'Number of lighthouses', unit: 'lighthouses' }), 'Number of lighthouses')
+  assert.equal(
+    formatWorldWarpPeriod({ period: { kind: 'cumulative', start: 1924, end: 2026 }, year: 2026 }),
+    'Cumulative: 1924–2026',
+  )
+  assert.equal(formatWorldWarpPeriod({ year: 2024 }), 'Latest year: 2024')
+  assert.equal(formatWorldWarpValue(0.04567), '0.0457')
+  assert.equal(formatWorldWarpValue(1250000), '1.3M')
+  assert.equal(worldWarpGist('Export value in U.S. dollars (USD). Extra note.'), 'Export value in U.S. dollars.')
+  assert.deepEqual(topWorldWarpValues({ aa: 10, bb: 500, cc: 30, dd: 200 }, 3), [
+    ['bb', 500],
+    ['dd', 200],
+    ['cc', 30],
+  ])
+  const faoOrg =
+    'FAOSTAT, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/RL, publisher: Food and Agriculture Organization of the United Nations (FAO)'
+  assert.equal(worldWarpCleanOrg(faoOrg), 'FAOSTAT, Food and Agriculture Organization of the United Nations (FAO)')
+  assert.deepEqual(
+    worldWarpInfoSources({
+      organization: faoOrg,
+      sources: [{ title: 'Forest area (sq. km)', url: 'https://data.worldbank.org/indicator/AG.LND.FRST.K2' }],
+    }),
+    [
+      { title: 'Forest area (sq. km)', url: 'https://data.worldbank.org/indicator/AG.LND.FRST.K2' },
+      {
+        title: 'FAOSTAT, Food and Agriculture Organization of the United Nations (FAO)',
+        url: 'https://www.fao.org/faostat/en/#data/RL',
+      },
+    ],
   )
 })

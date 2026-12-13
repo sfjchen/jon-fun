@@ -2759,19 +2759,29 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: clamp(340px, calc(100dvh - 340px), 520px);
-  min-height: 340px;
+  height: clamp(380px, calc(100dvh - 280px), 580px);
+  min-height: 360px;
   overflow: hidden;
-  padding: 10px 8px 14px;
+  padding: 6px 8px;
+  transition: height 0.34s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+[data-game-theme='statlas'] .sg-answered .sg-globe,
+[data-game-theme='statlas'] .sg-done .sg-globe {
+  height: clamp(290px, calc(100dvh - 410px), 460px);
 }
 
 [data-game-theme='statlas'] .sg-globe-tools {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 4;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 6px;
-  margin-top: 8px;
+  margin: 0;
 }
 
 [data-game-theme='statlas'] .sg-tool-btn {
@@ -2888,6 +2898,33 @@
 }
 
 [data-game-theme='statlas'] .sg-sheet p {
+  margin: 0 0 4px;
+}
+
+[data-game-theme='statlas'] .sg-tip {
+  position: fixed;
+  z-index: 50;
+  width: min(320px, calc(100vw - 16px));
+  padding: 10px 12px;
+  border: 2px solid var(--f-ink);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13.5px;
+  pointer-events: none;
+  box-shadow: 4px 4px 0 0 var(--f-shadow);
+}
+
+[data-game-theme='statlas'] .sg-tip[hidden] {
+  display: none;
+}
+
+[data-game-theme='statlas'] .sg-tip h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+[data-game-theme='statlas'] .sg-tip p {
   margin: 0 0 4px;
 }
 
@@ -3162,17 +3199,36 @@
   display: none;
 }
 
+@media (max-width: 640px) {
+  [data-game-theme='statlas'] .sg-globe-tools {
+    position: static;
+    justify-content: center;
+    gap: 5px;
+    margin: 0 0 4px;
+  }
+  [data-game-theme='statlas'] .sg-tool-btn {
+    padding: 5px 8px;
+    font-size: 10.5px;
+    min-height: 32px;
+  }
+  [data-game-theme='statlas'] .sg-side h2 {
+    font-size: 20px;
+    margin: 0 0 4px;
+  }
+}
+
 @media (max-width: 900px) {
   [data-game-theme='statlas'] .sg-globe {
-    height: clamp(250px, calc(100dvh - 250px), 420px);
+    height: clamp(210px, calc(100dvh - 385px), 420px);
     min-height: 0;
+    padding: 2px 4px;
     transition: height 0.34s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
   [data-game-theme='statlas'] .sg-open .sg-globe {
-    height: clamp(190px, calc(100dvh - 440px), 290px);
+    height: clamp(165px, calc(100dvh - 505px), 300px);
   }
   [data-game-theme='statlas'] .sg-done .sg-globe {
-    height: clamp(180px, calc(100dvh - 460px), 260px);
+    height: clamp(160px, calc(100dvh - 490px), 270px);
   }
   [data-game-theme='statlas'] .sg-toggle {
     display: block;
@@ -3719,6 +3775,13 @@
   color: var(--accent);
 }
 
+[data-game-theme='world-warp'] .ww-tip-val {
+  display: block;
+  margin: 1px 0 3px;
+  font: 600 13px / 1.25 var(--mono);
+  color: var(--text);
+}
+
 [data-game-theme='world-warp'] .ww-tip-sub {
   display: block;
   font-family: var(--mono);
@@ -3773,6 +3836,7 @@
   background: var(--panel);
   font: 600 13px / 1.25 var(--display);
   text-align: left;
+  overflow-wrap: break-word;
   cursor: pointer;
   box-shadow: var(--plain-face), var(--f-bevel-sm);
   transition:
@@ -3874,6 +3938,7 @@
   padding: 10px 12px;
   font-size: 12px;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 [data-game-theme='world-warp'] .ww-info-popover h4 {
@@ -3886,6 +3951,16 @@
   margin: 0 0 6px;
   color: var(--muted);
   font: 500 10.5px / 1.3 var(--mono);
+}
+
+[data-game-theme='world-warp'] .ww-info-sources {
+  margin: 6px 0 0;
+  font: 500 10.5px / 1.35 var(--mono);
+}
+
+[data-game-theme='world-warp'] .ww-info-sources a {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 @keyframes ww-verdict-in {
@@ -3928,7 +4003,17 @@
 
 [data-game-theme='world-warp'] .ww-result .ww-source {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 10.5px;
+}
+
+[data-game-theme='world-warp'] .ww-result .ww-source a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+[data-game-theme='world-warp'] .ww-result .ww-highest {
+  color: var(--text);
+  font-weight: 500;
 }
 
 [data-game-theme='world-warp'] .ww-result .ww-btn {

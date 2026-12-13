@@ -244,6 +244,22 @@ export const statlasEdition = z.looseObject({
 })
 export type StatlasEdition = z.infer<typeof statlasEdition>
 
+const worldWarpPeriod = z
+  .looseObject({
+    kind: z.string().min(1),
+    start: z.number().optional(),
+    end: z.number().optional(),
+    date: z.string().optional(),
+  })
+  .nullable()
+  .optional()
+
+const worldWarpSource = z.looseObject({
+  title: z.string().nullable().optional(),
+  url: z.url({ protocol: /^https?$/ }),
+  license: z.string().nullable().optional(),
+})
+
 const worldWarpChoice = z.looseObject({
   id: text,
   title: text,
@@ -252,6 +268,12 @@ const worldWarpChoice = z.looseObject({
   topic: z.string().nullable().optional(),
   organization: z.string().nullable().optional(),
   explanation: z.string().nullable().optional(),
+  about: z.string().nullable().optional(),
+  period: worldWarpPeriod,
+  coverage: z.number().int().nonnegative().nullable().optional(),
+  sources: z.array(worldWarpSource).optional(),
+  values: z.record(z.string().min(1), z.number().finite()).optional(),
+  observationYears: z.record(z.string().min(1), z.union([z.string(), z.number()])).optional(),
 })
 
 const worldWarpCountry = z.looseObject({
