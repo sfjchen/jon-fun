@@ -7633,14 +7633,14 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-BSIuk2Sy.js",
+    "/assets/index-Bql17WsI.js",
     "/assets/skins-d51Cu6WC.js"
    ],
    "stylesheets": [
-    "/assets/index-D_GXiz7e.css"
+    "/assets/index-CAhNqbNx.css"
    ],
    "cssRules": {
-    "/assets/index-D_GXiz7e.css": [
+    "/assets/index-CAhNqbNx.css": [
      "#root:has(>.backdrop)>.backdrop",
      "#root:has(>.unl-flow)>.backdrop",
      "*",
@@ -8096,6 +8096,7 @@
      ".free-book-row small",
      ".free-book-row.free-book-3",
      ".free-btns",
+     ".free-btns.free-btns-up",
      ".free-counted",
      ".free-counted b",
      ".free-crowd",
@@ -9722,7 +9723,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-BSIuk2Sy.js": [
+    "/assets/index-Bql17WsI.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
