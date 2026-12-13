@@ -380,7 +380,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
           role="status"
           aria-live="polite"
           className="flex min-h-12 items-center gap-1 rounded-lg px-1 text-sm font-medium"
-          style={{ background: '#dce7fa', color: '#111' }}
+          style={{ background: '#a7d8ff', color: '#111' }}
         >
           {status ? (
             <span className="flex-1 px-2 text-center font-semibold">{status}</span>
@@ -419,11 +419,11 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                 style={{
                   background: answer
                     ? i === active
-                      ? '#f9df6d'
+                      ? '#ffda00'
                       : clue?.cells.includes(i)
-                        ? '#dce7fa'
+                        ? '#a7d8ff'
                         : 'var(--ink-paper)'
-                    : '#222',
+                    : '#000',
                 }}
               >
                 {number && (
@@ -444,12 +444,12 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                     className="h-full w-full min-w-0 bg-transparent pt-2 text-center text-xl font-semibold outline-offset-[-3px]"
                     style={{
                       color: wrong.includes(i)
-                        ? '#b91c1c'
+                        ? '#e63333'
                         : run.confirmed.includes(i)
-                          ? '#1d4ed8'
+                          ? '#2860d8'
                           : run.pencil.includes(i)
-                            ? '#71717a'
-                            : '#222',
+                            ? '#6f6f6f'
+                            : '#000',
                     }}
                     onFocus={(e) => {
                       setActive(i)
@@ -570,12 +570,13 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                   />
                 )}
                 {wrong.includes(i) && (
-                  <span
+                  <svg
                     aria-hidden="true"
-                    className="pointer-events-none absolute right-1 bottom-0 text-xs text-red-700"
+                    viewBox="0 0 100 100"
+                    className="pointer-events-none absolute inset-0 h-full w-full"
                   >
-                    ×
-                  </span>
+                    <line x1="8" y1="92" x2="92" y2="8" stroke="#e63333" strokeWidth="4" />
+                  </svg>
                 )}
               </div>
             )
