@@ -1928,7 +1928,8 @@ function VictoryCelebration({ onDone }: { onDone: () => void }) {
           <span className="text-3xl" aria-hidden="true">
             🏆
           </span>
-          <span className="text-base font-bold text-[var(--color-text)]">Day complete!</span>
+          <span className="text-base font-bold text-[var(--color-text)]">Victory</span>
+          <span className="text-xs text-[var(--color-text-muted)]">6 orbs collected</span>
         </div>
       </div>
     </div>

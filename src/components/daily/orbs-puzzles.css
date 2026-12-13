@@ -1160,6 +1160,11 @@
   animation: orbs-chip-enter 0.22s ease-out;
 }
 
+.reveal-confirm-warning {
+  color: var(--color-error);
+  font-weight: 600;
+}
+
 .orbs-victory-celebration {
   position: fixed;
   inset: 0;
