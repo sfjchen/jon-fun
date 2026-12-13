@@ -5,7 +5,9 @@
  * keyboard or pinch zoom shifts the visible part of the page (the visual viewport) away from the page's own top, so a
  * plain sticky bar slides off screen while typing, and the browser's own scroll to the focused square ignores the bar.
  * The bar is moved by writing its style straight to the page on every scroll, resize and zoom event, since waiting for
- * a React render left it a frame or more behind, off screen, while the page moved.
+ * a React render left it a frame or more behind, off screen, while the page moved. iOS Safari pans the page for its
+ * keyboard after its last event has fired, so after a focus or keyboard change the bar is also placed every frame
+ * until the pan settles.
  */
 import { useEffect, useRef } from 'react'
 
@@ -20,6 +22,7 @@ export function usePinnedBar<T extends HTMLElement>() {
     const view = window.visualViewport
     if (!view) return
     let timer: ReturnType<typeof setTimeout> | undefined
+    let frame = 0
     let flow = 0
     const place = () => {
       const box = area.current?.getBoundingClientRect()
@@ -62,9 +65,19 @@ export function usePinnedBar<T extends HTMLElement>() {
       if (sq.top < top) window.scrollBy(0, sq.top - top)
       else if (sq.bottom > bottom && sq.top - (sq.bottom - bottom) >= top) window.scrollBy(0, sq.bottom - bottom)
     }
+    // Places the bar every frame for the next 800 ms, past the keyboard's open animation and the pan after it.
+    const settle = () => {
+      cancelAnimationFrame(frame)
+      const end = performance.now() + 800
+      const tick = () => {
+        place()
+        if (performance.now() < end) frame = requestAnimationFrame(tick)
+      }
+      tick()
+    }
     // Waits for the bar to move into place and the browser's own scroll to the square to land before measuring.
     const update = () => {
-      place()
+      settle()
       clearTimeout(timer)
       timer = setTimeout(reveal, 60)
     }
@@ -75,6 +88,7 @@ export function usePinnedBar<T extends HTMLElement>() {
     document.addEventListener('focusin', update)
     return () => {
       clearTimeout(timer)
+      cancelAnimationFrame(frame)
       view.removeEventListener('resize', update)
       view.removeEventListener('scroll', place)
       window.removeEventListener('scroll', place)
