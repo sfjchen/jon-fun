@@ -6,7 +6,7 @@
   --g-mini: #1d4ed8;
   --g-krillion: #0e7490;
   --g-anthropeum: #9f1239;
-  --g-fivefold: #4d7c0f;
+  --g-fivefold: #6aaa64;
   --g-orbs: #344986;
   --g-kabloom: #b91c1c;
   --g-headcount: #b45309;
@@ -244,63 +244,144 @@
   aspect-ratio: 1;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--ink-border);
-  border-radius: 10px;
-  font-size: clamp(22px, 6vw, 30px);
+  border: 2px solid #d3d6da;
+  border-radius: 0;
+  font-size: clamp(22px, 6vw, 32px);
   font-weight: 700;
+  line-height: 1;
   text-transform: uppercase;
+  user-select: none;
 }
 .fivefold-tile[data-mark='typed'] {
-  border-color: var(--ink-text);
+  border-color: #878a8c;
+  animation: fivefold-pop 100ms ease-in-out;
 }
 .fivefold-tile[data-mark='hit'] {
-  background: var(--g-fivefold);
-  border-color: var(--g-fivefold);
+  --tile-bg: #6aaa64;
+  background: var(--tile-bg);
+  border-color: var(--tile-bg);
   color: #fff;
 }
 .fivefold-tile[data-mark='near'] {
-  background: #d1a92c;
-  border-color: #d1a92c;
+  --tile-bg: #c9b458;
+  background: var(--tile-bg);
+  border-color: var(--tile-bg);
   color: #fff;
 }
 .fivefold-tile[data-mark='miss'] {
-  background: #8a8f98;
-  border-color: #8a8f98;
+  --tile-bg: #787c7e;
+  background: var(--tile-bg);
+  border-color: var(--tile-bg);
   color: #fff;
 }
 .fivefold-tile[data-mark='hit'],
 .fivefold-tile[data-mark='near'],
 .fivefold-tile[data-mark='miss'] {
-  animation: fivefold-flip 450ms ease-in-out both;
-  animation-delay: calc(var(--tile-i, 0) * 140ms);
+  animation: fivefold-flip 500ms ease-in both;
+  animation-delay: calc(var(--tile-i, 0) * 250ms);
+}
+.fivefold-tile[data-win='true'] {
+  animation:
+    fivefold-flip 500ms ease-in calc(var(--tile-i, 0) * 250ms) both,
+    fivefold-bounce 1000ms ease calc(1250ms + var(--tile-i, 0) * 100ms) both;
+}
+@keyframes fivefold-pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 @keyframes fivefold-flip {
   0% {
     transform: rotateX(0deg);
+    background: transparent;
+    border-color: #878a8c;
+    color: var(--ink-text);
+  }
+  49% {
+    transform: rotateX(-90deg);
+    background: transparent;
+    border-color: #878a8c;
+    color: var(--ink-text);
   }
   50% {
-    transform: rotateX(90deg);
+    transform: rotateX(-90deg);
+    background: var(--tile-bg);
+    border-color: var(--tile-bg);
+    color: #fff;
   }
   100% {
     transform: rotateX(0deg);
+    background: var(--tile-bg);
+    border-color: var(--tile-bg);
+    color: #fff;
+  }
+}
+@keyframes fivefold-bounce {
+  0%,
+  20% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-30px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+  60% {
+    transform: translateY(-15px);
+  }
+  80% {
+    transform: translateY(2px);
+  }
+  100% {
+    transform: translateY(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .fivefold-tile[data-mark='typed'],
   .fivefold-tile[data-mark='hit'],
   .fivefold-tile[data-mark='near'],
-  .fivefold-tile[data-mark='miss'] {
+  .fivefold-tile[data-mark='miss'],
+  .fivefold-tile[data-win='true'],
+  .fivefold-shake {
     animation: none;
   }
+}
+.fivefold-toast {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  background: #121213;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
 }
 .fivefold-key {
   min-width: 28px;
   flex: 1 1 0;
   max-width: 44px;
-  height: 50px;
-  border-radius: 8px;
-  background: var(--ink-paper);
-  border: 1px solid var(--ink-border);
-  font-weight: 600;
+  height: 58px;
+  border-radius: 4px;
+  background: #d3d6da;
+  color: #000;
+  border: 0;
+  font-weight: 700;
   text-transform: uppercase;
   font-size: 14px;
 }
@@ -311,22 +392,19 @@
   font-size: clamp(10px, 2.8vw, 12px);
 }
 .fivefold-key[data-mark='hit'] {
-  background: var(--g-fivefold);
-  border-color: var(--g-fivefold);
+  background: #6aaa64;
   color: #fff;
 }
 .fivefold-key[data-mark='near'] {
-  background: #d1a92c;
-  border-color: #d1a92c;
+  background: #c9b458;
   color: #fff;
 }
 .fivefold-key[data-mark='miss'] {
-  background: #8a8f98;
+  background: #787c7e;
   color: #fff;
-  opacity: 0.6;
 }
 .fivefold-shake {
-  animation: fivefold-shake 0.35s;
+  animation: fivefold-shake 600ms;
 }
 .fivefold-hard {
   display: flex;
@@ -399,11 +477,22 @@
   background: var(--g-fivefold);
 }
 @keyframes fivefold-shake {
-  25% {
-    transform: translateX(-6px);
+  10%,
+  90% {
+    transform: translateX(-1px);
   }
-  75% {
-    transform: translateX(6px);
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+  40%,
+  60% {
+    transform: translateX(4px);
   }
 }
 [data-game-theme='mini'] input[aria-label^='Row'] {

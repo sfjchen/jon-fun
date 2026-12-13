@@ -195,30 +195,36 @@ export default function FivefoldPlay({ puzzle, dailyDay }: { puzzle: FivefoldPuz
           {isPracticeResult('fivefold', dailyDay) ? 'Practice' : `${run.guesses.length}/${TRIES}${run.hard ? '*' : ''}`}
         </span>
       </div>
-      <p role="status" aria-live="polite" className="min-h-6 text-center text-sm font-medium">
-        {message}
-      </p>
-      <div className="fivefold-board" aria-label="Guesses">
-        {rows.map((word, r) => {
-          const scored = r < run.guesses.length ? marks(word, answer) : null
-          return (
-            <div
-              key={r}
-              className={`grid grid-cols-5 gap-1.5 ${shake && r === run.guesses.length ? 'fivefold-shake' : ''}`}
-            >
-              {Array.from({ length: 5 }, (_, i) => (
-                <span
-                  key={i}
-                  className="fivefold-tile"
-                  data-mark={scored?.[i] ?? (word[i] ? 'typed' : 'empty')}
-                  style={scored ? ({ '--tile-i': i } as React.CSSProperties) : undefined}
-                >
-                  {word[i] ?? ''}
-                </span>
-              ))}
-            </div>
-          )
-        })}
+      <div className="relative">
+        {message && (
+          <p role="status" aria-live="polite" className="fivefold-toast">
+            {message}
+          </p>
+        )}
+        <div className="fivefold-board" aria-label="Guesses">
+          {rows.map((word, r) => {
+            const scored = r < run.guesses.length ? marks(word, answer) : null
+            const winRow = won && r === run.guesses.length - 1
+            return (
+              <div
+                key={r}
+                className={`grid grid-cols-5 gap-[5px] ${shake && r === run.guesses.length ? 'fivefold-shake' : ''}`}
+              >
+                {Array.from({ length: 5 }, (_, i) => (
+                  <span
+                    key={i}
+                    className="fivefold-tile"
+                    data-mark={scored?.[i] ?? (word[i] ? 'typed' : 'empty')}
+                    data-win={winRow ? 'true' : undefined}
+                    style={scored ? ({ '--tile-i': i } as React.CSSProperties) : undefined}
+                  >
+                    {word[i] ?? ''}
+                  </span>
+                ))}
+              </div>
+            )
+          })}
+        </div>
       </div>
       {done ? (
         <div className="space-y-2 rounded-xl bg-[var(--ink-paper)] p-4 text-center" data-testid="fivefold-result">
