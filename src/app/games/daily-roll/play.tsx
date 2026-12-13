@@ -614,7 +614,11 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
 
             {!run.over && (
               <div className="flex items-center gap-3 rounded-xl border border-[#1F3954] bg-[#0A1622]/75 px-3 py-2">
-                <span className="dr-display text-2xl leading-none font-black" style={{ color: multColor }}>
+                <span
+                  key={live.mult}
+                  className={`dr-display text-2xl leading-none font-black${live.mult > 1 ? ' dr-mult-pop' : ''}`}
+                  style={{ color: multColor }}
+                >
                   x{live.mult}
                 </span>
                 <div className="flex-1 space-y-1.5">
@@ -792,7 +796,7 @@ export default function DailyRollPlay({ puzzle, dailyDay }: { puzzle: DailyRollP
               return (
                 <li
                   key={name}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs ${
+                  className={`dr-chip-in inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs ${
                     rare
                       ? 'border-amber-500/60 bg-amber-500/10 font-semibold'
                       : 'border-[var(--ink-border)] bg-[var(--ink-bg)]'

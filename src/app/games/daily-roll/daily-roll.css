@@ -27,17 +27,30 @@
 }
 
 @keyframes dr-shake {
-  0%,
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes dr-chip-in {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes dr-mult-pop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.8) rotate(-6deg);
+  }
   100% {
-    transform: translateX(0);
-  }
-  20%,
-  60% {
-    transform: translateX(-5px);
-  }
-  40%,
-  80% {
-    transform: translateX(5px);
+    transform: scale(1);
   }
 }
 
@@ -65,9 +78,20 @@
   animation: dr-toast 1.4s ease forwards;
 }
 
+.dr-chip-in {
+  animation: dr-chip-in 0.2s ease-out both;
+}
+
+.dr-mult-pop {
+  display: inline-block;
+  animation: dr-mult-pop 0.38s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dr-shake,
-  .dr-toast {
+  .dr-toast,
+  .dr-chip-in,
+  .dr-mult-pop {
     animation: none;
   }
 }
