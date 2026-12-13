@@ -7634,14 +7634,14 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/index-CclveHfd.js",
+    "/assets/index-CZikbvuP.js",
     "/assets/skins-Crw1ViP0.js"
    ],
    "stylesheets": [
-    "/assets/index-CoN6aMDH.css"
+    "/assets/index-DsRgqLb7.css"
    ],
    "cssRules": {
-    "/assets/index-CoN6aMDH.css": [
+    "/assets/index-DsRgqLb7.css": [
      "#root:has(>.backdrop)>.backdrop",
      "#root:has(>.unl-flow)>.backdrop",
      "*",
@@ -8831,6 +8831,7 @@
      ".play.stack .stack-q .vq-trail,.play.stack .stack-q .vq-trail.tight",
      ".play.stack .stack-q .vq-trail.tight",
      ".play.stack .stack-q.aside",
+     ".play.stack .stack-q.kb-down",
      ".play.stack .stack-q.play-side",
      ".play.stack .stack-q.play-side .bubble .label",
      ".play.stack .stack-q.play-side .bubble-head",
@@ -9728,7 +9729,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/index-CclveHfd.js": [
+    "/assets/index-CZikbvuP.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
