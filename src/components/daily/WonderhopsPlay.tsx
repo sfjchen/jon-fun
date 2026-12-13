@@ -3,7 +3,7 @@
 /**
  * Interactive Wonderhops daily player: 4 directional modes (Sky, Abyss, Past, Future),
  * 7 open-ended prompts per run, 40s Abyss / 30s other-mode hop timers, retry on rejected
- * answers, Wonderhop reveal animations, local run persistence, and score saving.
+ * answers, per-hop reveal with other answers before advancing, local persistence, and score saving.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -13,12 +13,15 @@ import {
   WONDERHOPS_MAX_SCORE,
   WONDERHOPS_MODES,
   WONDERHOPS_ROUNDS,
+  formatWonderhopsPercent,
+  formatWonderhopsYear,
   replayWonderhops,
   scoreWonderhopsAnswer,
   wonderhopsModeMeta,
   wonderhopsSecondsForMode,
   type WonderhopsHopResult,
   type WonderhopsMode,
+  type WonderhopsTier,
 } from '@/lib/wonderhops'
 import type { WonderhopsPuzzle } from '@/lib/daily/wonderhops'
 import '@/app/games/wonderhops/wonderhops.css'
@@ -35,9 +38,10 @@ type Props = {
   savedScore?: number | null
 }
 
-type HopTier = {
+type HopTierMeta = {
   cls: 'note-parfait' | 'note-excellent' | 'note-bien' | 'note-bof' | 'note-rate' | 'note-temps'
   label: string
+  emoji: string
 }
 
 type SavedWonderhopsRun = {
@@ -46,15 +50,18 @@ type SavedWonderhopsRun = {
   seconds?: number
 }
 
+const TIER_META: Record<WonderhopsTier, HopTierMeta> = {
+  parfait: { cls: 'note-parfait', label: 'PERFECT', emoji: '⭐' },
+  excellent: { cls: 'note-excellent', label: 'EXCELLENT', emoji: '🟩' },
+  bien: { cls: 'note-bien', label: 'GREAT', emoji: '🟨' },
+  bof: { cls: 'note-bof', label: 'OK', emoji: '🟧' },
+  rate: { cls: 'note-rate', label: 'WEAK', emoji: '🟥' },
+  temps: { cls: 'note-temps', label: 'TIME', emoji: '⬜' },
+}
+
 /** Maps a hop result to Wonderhop's 6 visual rating tiers. */
-function hopTier(result: WonderhopsHopResult): HopTier {
-  if (!result.answer.trim() && result.score === 0) return { cls: 'note-temps', label: 'TIME' }
-  if (result.score >= 95) return { cls: 'note-parfait', label: 'PERFECT' }
-  if (result.score >= 80) return { cls: 'note-excellent', label: 'EXCELLENT' }
-  if (result.score >= 60) return { cls: 'note-bien', label: 'GREAT' }
-  if (result.score >= 35) return { cls: 'note-bof', label: 'OK' }
-  if (result.score > 0) return { cls: 'note-rate', label: 'WEAK' }
-  return { cls: 'note-rate', label: 'MISS' }
+function hopTier(result: WonderhopsHopResult): HopTierMeta {
+  return TIER_META[result.tier]
 }
 
 /** Restores a completed Wonderhops run from localStorage if present. */
@@ -98,6 +105,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   const [copied, setCopied] = useState(false)
   const [expandedRow, setExpandedRow] = useState<number | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const nextBtnRef = useRef<HTMLButtonElement>(null)
   const timeoutHandledForHop = useRef<number>(-1)
 
   const modeDuration = wonderhopsSecondsForMode(mode)
@@ -105,23 +113,10 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   const currentPrompt = prompts[hopIndex]
   const meta = wonderhopsModeMeta(mode)
   const totalScore = results.reduce((sum, r) => sum + r.score, 0)
+  const revealingHop = !finished && results.length === hopIndex + 1 ? results[hopIndex]! : null
 
   const shareText = useCallback(() => {
-    const blocks = results
-      .map((r) =>
-        r.score >= 95
-          ? '🟨'
-          : r.score >= 80
-            ? '🟪'
-            : r.score >= 60
-              ? '🟦'
-              : r.score >= 35
-                ? '🟩'
-                : r.score > 0
-                  ? '🟥'
-                  : '⬛',
-      )
-      .join('')
+    const blocks = results.map((r) => hopTier(r).emoji).join('')
     return `Wonderhops #${puzzle.editionId} ${meta.symbol} ${meta.label}\n${blocks} ${totalScore}/${WONDERHOPS_MAX_SCORE}\nhttps://sfjc.dev/games/wonderhops?d=${playDay}`
   }, [meta.label, meta.symbol, playDay, puzzle.editionId, results, totalScore])
 
@@ -135,59 +130,61 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
     }
   }, [shareText])
 
-  const advanceWithResult = useCallback(
-    (cleanAnswer: string, hopResult: WonderhopsHopResult) => {
-      const nextAnswers = [...answers, cleanAnswer]
-      const nextResults = [...results, hopResult]
-      setAnswers(nextAnswers)
-      setResults(nextResults)
+  const recordHopResult = useCallback((cleanAnswer: string, hopResult: WonderhopsHopResult) => {
+    setAnswers((prev) => [...prev, cleanAnswer])
+    setResults((prev) => [...prev, hopResult])
+    setInput('')
+    setRejectionMsg('')
+  }, [])
+
+  const advanceFromReveal = useCallback(() => {
+    if (!revealingHop) return
+    if (hopIndex + 1 >= WONDERHOPS_ROUNDS) {
+      setFinished(true)
+      const finalReplay = replayWonderhops(mode, answers, prompts)
+      const solved = finalReplay.hops.filter((h) => h.score > 0).length
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ mode, answers, seconds: totalSeconds }))
+      } catch {
+        // Storage unavailable
+      }
+      onFinish({
+        score: finalReplay.score,
+        stats: { solved, seconds: totalSeconds },
+        moves: { mode, answers },
+      })
+    } else {
+      setHopIndex((i) => i + 1)
+      setSecondsLeft(wonderhopsSecondsForMode(mode))
       setInput('')
       setRejectionMsg('')
+    }
+  }, [answers, hopIndex, mode, onFinish, prompts, revealingHop, storageKey, totalSeconds])
 
-      if (hopIndex + 1 >= WONDERHOPS_ROUNDS) {
-        setFinished(true)
-        const finalReplay = replayWonderhops(mode, nextAnswers, prompts)
-        const solved = finalReplay.hops.filter((h) => h.score > 0).length
-        try {
-          localStorage.setItem(storageKey, JSON.stringify({ mode, answers: nextAnswers, seconds: totalSeconds }))
-        } catch {
-          // Storage unavailable
-        }
-        onFinish({
-          score: finalReplay.score,
-          stats: { solved, seconds: totalSeconds },
-          moves: { mode, answers: nextAnswers },
-        })
-      } else {
-        setHopIndex((i) => i + 1)
-        setSecondsLeft(wonderhopsSecondsForMode(mode))
-      }
-    },
-    [answers, hopIndex, mode, onFinish, prompts, results, storageKey, totalSeconds],
-  )
-
-  // Tick 1-second countdown without triggering state transitions inside state updater
+  // Tick 1-second countdown only while actively answering (paused during reveal)
   useEffect(() => {
-    if (!started || finished) return
+    if (!started || finished || revealingHop) return
     const timer = window.setInterval(() => {
       setTotalSeconds((s) => s + 1)
       setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0))
     }, 1000)
     return () => window.clearInterval(timer)
-  }, [started, finished, hopIndex, mode])
+  }, [started, finished, revealingHop, hopIndex, mode])
 
   // Handle hop timeout exactly once when secondsLeft reaches 0
   useEffect(() => {
-    if (!started || finished || secondsLeft > 0 || !currentPrompt) return
+    if (!started || finished || revealingHop || secondsLeft > 0 || !currentPrompt) return
     if (timeoutHandledForHop.current === hopIndex) return
     timeoutHandledForHop.current = hopIndex
     const timeoutResult = scoreWonderhopsAnswer(currentPrompt, mode, '')
-    advanceWithResult('', timeoutResult)
-  }, [advanceWithResult, currentPrompt, finished, hopIndex, mode, secondsLeft, started])
+    recordHopResult('', timeoutResult)
+  }, [currentPrompt, finished, hopIndex, mode, recordHopResult, revealingHop, secondsLeft, started])
 
   useEffect(() => {
-    if (started && !finished) inputRef.current?.focus()
-  }, [started, finished, hopIndex])
+    if (!started || finished) return
+    if (revealingHop) nextBtnRef.current?.focus()
+    else inputRef.current?.focus()
+  }, [started, finished, revealingHop, hopIndex])
 
   useEffect(() => {
     if (!finished) return
@@ -222,7 +219,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   }
 
   function submitHop() {
-    if (!currentPrompt || finished) return
+    if (!currentPrompt || finished || revealingHop) return
     const trimmed = input.trim()
     if (!trimmed) {
       setRejectionMsg('Type an answer before submitting.')
@@ -236,7 +233,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       inputRef.current?.focus()
       return
     }
-    advanceWithResult(trimmed, hopResult)
+    recordHopResult(trimmed, hopResult)
   }
 
   if (!started) {
@@ -319,7 +316,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
                     {idx + 1}. {r.prompt}
                   </div>
                   <div className="truncate font-medium" style={{ color: 'var(--encre)' }}>
-                    {r.answer || '—'}{' '}
+                    {r.matchedLabel || r.answer || '—'}{' '}
                     <span className="text-xs font-normal" style={{ color: 'var(--encre-douce)' }}>
                       ({r.detail})
                     </span>
@@ -357,10 +354,14 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
     )
   }
 
-  const lastResult = results.length > 0 ? results[results.length - 1] : null
-  const lastTier = lastResult ? hopTier(lastResult) : null
+  const revealTier = revealingHop ? hopTier(revealingHop) : null
   const chronoRatio = Math.max(0, Math.min(1, secondsLeft / modeDuration))
   const chronoCls = secondsLeft <= 3 ? 'wh-chrono urgent critique' : secondsLeft <= 7 ? 'wh-chrono urgent' : 'wh-chrono'
+  const isTimeMode = mode === 'past' || mode === 'future'
+  const maxBarP =
+    revealingHop && revealingHop.otherAnswers.length > 0
+      ? Math.max(0.01, ...revealingHop.otherAnswers.map((o) => o.popularity))
+      : 100
 
   return (
     <div className="mx-auto max-w-xl space-y-3">
@@ -403,45 +404,121 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
           {meta.hint}
         </p>
 
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            submitHop()
-          }}
-          className="flex gap-2"
-        >
-          <input
-            ref={inputRef}
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Type your answer..."
-            maxLength={80}
-            className="wh-champ min-w-0 flex-1"
-          />
-          <button type="submit" className="wh-btn wh-btn-plein">
-            Hop
-          </button>
-        </form>
+        {!revealingHop ? (
+          <>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                submitHop()
+              }}
+              className="flex gap-2"
+            >
+              <input
+                ref={inputRef}
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Type your answer..."
+                maxLength={80}
+                className="wh-champ min-w-0 flex-1"
+              />
+              <button type="submit" className="wh-btn wh-btn-plein">
+                Hop
+              </button>
+            </form>
 
-        {rejectionMsg && (
-          <p role="status" className="mt-2.5 text-xs font-medium" style={{ color: 'var(--rate)' }}>
-            {rejectionMsg}
-          </p>
+            {rejectionMsg && (
+              <p role="status" className="mt-2.5 text-xs font-medium" style={{ color: 'var(--rate)' }}>
+                {rejectionMsg}
+              </p>
+            )}
+          </>
+        ) : (
+          <div className="space-y-4">
+            {revealTier && (
+              <div className={`wh-verdict-trainee ${revealTier.cls}`} role="status">
+                <div className="min-w-0">
+                  <div className="wh-pixel text-lg leading-none font-semibold tracking-wider uppercase">
+                    {revealTier.label}
+                  </div>
+                  <div className="truncate text-xs opacity-90">
+                    {revealingHop.matchedLabel || revealingHop.answer || 'No answer'} · {revealingHop.detail}
+                  </div>
+                </div>
+                <div className="wh-pixel shrink-0 text-xl font-bold">+{revealingHop.score}</div>
+              </div>
+            )}
+
+            {revealingHop.otherAnswers.length > 0 && (
+              <div className="space-y-2 border-t border-[rgba(236,230,218,0.14)] pt-3">
+                <div className="wh-etiquette" style={{ color: 'var(--encre-douce)' }}>
+                  Other answers
+                </div>
+                <ol className="space-y-1.5 text-xs">
+                  {revealingHop.otherAnswers.map((item) => {
+                    const itemTier = item.tier ? TIER_META[item.tier] : null
+                    const barScale = Math.max(0.03, Math.min(1, item.popularity / maxBarP))
+                    return (
+                      <li
+                        key={`${item.label}-${item.popularity}-${item.year ?? ''}`}
+                        className="flex items-center gap-2 rounded-xs px-2 py-1.5"
+                        style={{
+                          background: item.isMine ? 'rgba(244, 200, 74, 0.12)' : 'rgba(16, 22, 29, 0.65)',
+                          borderLeft: item.isMine ? '3px solid var(--parfait)' : '3px solid transparent',
+                        }}
+                      >
+                        {itemTier && (
+                          <span
+                            className="wh-pixel shrink-0 text-[10px] tracking-wider uppercase"
+                            style={{ color: `var(--${item.tier})` }}
+                          >
+                            {itemTier.label}
+                          </span>
+                        )}
+                        <span className="min-w-0 flex-1 truncate font-medium" style={{ color: 'var(--encre)' }}>
+                          {item.label}
+                          {item.isMine && (
+                            <em className="ml-1 not-italic" style={{ color: 'var(--parfait)' }}>
+                              (you)
+                            </em>
+                          )}
+                        </span>
+                        {!isTimeMode && (
+                          <span className="hidden h-1.5 w-16 shrink-0 overflow-hidden bg-[rgba(236,230,218,0.12)] sm:block">
+                            <span
+                              className="block h-full"
+                              style={{
+                                width: `${Math.round(barScale * 100)}%`,
+                                background: item.isMine ? 'var(--parfait)' : 'var(--encre-douce)',
+                              }}
+                            />
+                          </span>
+                        )}
+                        <span className="wh-pixel shrink-0 tabular-nums" style={{ color: 'var(--encre-douce)' }}>
+                          {isTimeMode
+                            ? item.year !== null
+                              ? formatWonderhopsYear(item.year)
+                              : '?'
+                            : formatWonderhopsPercent(item.popularity)}
+                        </span>
+                      </li>
+                    )
+                  })}
+                </ol>
+              </div>
+            )}
+
+            <button
+              ref={nextBtnRef}
+              type="button"
+              onClick={advanceFromReveal}
+              className="wh-btn wh-btn-plein w-full justify-center"
+            >
+              {hopIndex + 1 >= WONDERHOPS_ROUNDS ? 'See score' : 'Next question'}
+            </button>
+          </div>
         )}
       </div>
-
-      {lastResult && lastTier && (
-        <div key={`reveal-${results.length}`} className={`wh-verdict-trainee ${lastTier.cls}`}>
-          <div className="min-w-0">
-            <div className="wh-pixel text-lg leading-none font-semibold tracking-wider uppercase">{lastTier.label}</div>
-            <div className="truncate text-xs opacity-90">
-              {lastResult.answer || '—'} · {lastResult.detail}
-            </div>
-          </div>
-          <div className="wh-pixel shrink-0 text-xl font-bold">+{lastResult.score}</div>
-        </div>
-      )}
     </div>
   )
 }

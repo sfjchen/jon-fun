@@ -318,3 +318,69 @@ export function computeGroupSwap(
     movedSlots: affected,
   }
 }
+
+export type PyralinksShareLinkState = 'first' | 'later' | 'wrong'
+
+const SHARE_GLYPH: Record<PyralinksShareLinkState, string> = {
+  first: '🟪',
+  later: '🟩',
+  wrong: '🟥',
+}
+
+/**
+ * Classifies each of the 14 canonical pyramid links (edges 1..14) as solved on the first guess,
+ * solved on a later guess, or still wrong when guesses ran out.
+ */
+export function pyralinksLinkStates(
+  guessEdges: readonly (readonly number[])[],
+  solved: boolean,
+  guesses = guessEdges.length,
+  fallbackGreen?: ReadonlySet<number>,
+): PyralinksShareLinkState[] {
+  const firstGreen = new Set<number>(
+    guessEdges.length > 0 ? guessEdges[0]! : solved && guesses === 1 ? Array.from({ length: 14 }, (_, i) => i + 1) : [],
+  )
+  const finalGreen = new Set<number>(
+    solved
+      ? Array.from({ length: 14 }, (_, i) => i + 1)
+      : guessEdges.length > 0
+        ? guessEdges[guessEdges.length - 1]!
+        : (fallbackGreen ?? []),
+  )
+  return Array.from({ length: 14 }, (_, i) => {
+    const edge = i + 1
+    if (firstGreen.has(edge)) return 'first'
+    if (finalGreen.has(edge)) return 'later'
+    return 'wrong'
+  })
+}
+
+/** Formats the spoiler-free Pyralinks clipboard share picture using canonical link states. */
+export function formatPyralinksShare(input: {
+  category: PyralinksCategory
+  day: string
+  solved: boolean
+  guesses: number
+  maxGuesses: number
+  swaps: number
+  timeText: string
+  linkStates: readonly PyralinksShareLinkState[]
+}): string {
+  const label = input.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'
+  const glyph = (edge: number) => SHARE_GLYPH[input.linkStates[edge - 1] ?? 'wrong']
+  const row0 = '⠀⠀⠀⠀⠀⠀⠀▪️'
+  const row1 = `⠀⠀⠀${glyph(1)}⠀⠀⠀⠀⠀⠀${glyph(2)}`
+  const row2 = `⠀${glyph(3)}⠀⠀${glyph(4)}⠀⠀${glyph(5)}⠀⠀${glyph(6)}`
+  const row3 = [7, 8, 9, 10, 11, 12, 13, 14].map(glyph).join('')
+  return [
+    `Pyralinks (${label}) ${input.day} ${input.solved ? '✓' : '✗'}`,
+    `Guesses: ${input.solved ? input.guesses : 'X'}/${input.maxGuesses} · Swaps: ${input.swaps} · Time: ${input.timeText}`,
+    '',
+    row0,
+    row1,
+    row2,
+    row3,
+    '',
+    `https://sfjc.dev/games/pyralinks?d=${input.day}`,
+  ].join('\n')
+}

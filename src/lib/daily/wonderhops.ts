@@ -29,7 +29,7 @@ async function readSupabaseWonderhops(day: string) {
     game: 'wonderhops' as const,
     editionId: wonderhopsPuzzleNumber(day),
     sourceDate: day,
-    sourceUrl: 'https://wonderhop.io/en/oldest-or-newest-game',
+    sourceUrl: 'https://wonderhop.io/',
     payload: parsed.data,
   }
 }

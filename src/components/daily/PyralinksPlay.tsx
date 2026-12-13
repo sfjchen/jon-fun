@@ -18,8 +18,10 @@ import {
   childIndices,
   computeGroupSwap,
   evaluatePyralinksGuess,
+  formatPyralinksShare,
   lockedNodesFromEdges,
   parentIndex,
+  pyralinksLinkStates,
   replayPyralinks,
   seededShuffleIndices,
 } from '@/lib/pyralinks'
@@ -45,6 +47,8 @@ type SavedPyralinksState = {
   groupSizes?: number[]
   guesses?: number
   guessHistory?: GuessSummary[]
+  guessEdges?: number[][]
+  verifiedGreen?: number[]
   seconds?: number
   over?: boolean
   failed?: boolean
@@ -94,6 +98,8 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
     groupSizes: [] as number[],
     guesses: 0,
     guessHistory: [] as GuessSummary[],
+    guessEdges: [] as number[][],
+    verifiedGreen: new Set<number>(),
     seconds: 0,
     solved: false,
     failed: false,
@@ -111,17 +117,24 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
     const solved = Boolean(parsed.over && replayed.solved)
     const failed = Boolean(parsed.over && parsed.failed && !solved)
     const finished = solved || failed
-    const green = new Set<number>(
-      finished
+    const validEdge = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 14
+    const guessEdges = Array.isArray(parsed.guessEdges)
+      ? parsed.guessEdges.filter((row): row is number[] => Array.isArray(row)).map((row) => row.filter(validEdge))
+      : []
+    const verifiedGreen = new Set<number>(
+      solved
         ? Array.from({ length: 14 }, (_, i) => i + 1)
-        : (parsed.green ?? []).filter((n) => Number.isInteger(n) && n >= 1 && n <= 14),
+        : Array.isArray(parsed.verifiedGreen)
+          ? parsed.verifiedGreen.filter(validEdge)
+          : guessEdges.length > 0
+            ? guessEdges[guessEdges.length - 1]!
+            : (parsed.green ?? []).filter(validEdge),
     )
-    const marked = new Set<number>(
-      finished ? [] : (parsed.marked ?? []).filter((n) => Number.isInteger(n) && n >= 1 && n <= 14 && !green.has(n)),
+    const green = new Set<number>(
+      finished ? Array.from({ length: 14 }, (_, i) => i + 1) : (parsed.green ?? []).filter(validEdge),
     )
-    const broken = new Set<number>(
-      finished ? [] : (parsed.broken ?? []).filter((n) => Number.isInteger(n) && n >= 1 && n <= 14 && !green.has(n)),
-    )
+    const marked = new Set<number>(finished ? [] : (parsed.marked ?? []).filter((n) => validEdge(n) && !green.has(n)))
+    const broken = new Set<number>(finished ? [] : (parsed.broken ?? []).filter((n) => validEdge(n) && !green.has(n)))
     const groupSizes = Array.isArray(parsed.groupSizes) ? parsed.groupSizes : parsed.moves.map(() => 1)
     const guessHistory = Array.isArray(parsed.guessHistory)
       ? parsed.guessHistory.filter(
@@ -136,6 +149,8 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
       groupSizes,
       guesses,
       guessHistory,
+      guessEdges,
+      verifiedGreen,
       seconds: typeof parsed.seconds === 'number' && parsed.seconds >= 0 ? parsed.seconds : 0,
       solved,
       failed,
@@ -158,6 +173,8 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   const [groupSizes, setGroupSizes] = useState<number[]>(() => restored.groupSizes)
   const [guesses, setGuesses] = useState<number>(() => restored.guesses)
   const [guessHistory, setGuessHistory] = useState<GuessSummary[]>(() => restored.guessHistory)
+  const [guessEdges, setGuessEdges] = useState<number[][]>(() => restored.guessEdges)
+  const [verifiedGreen, setVerifiedGreen] = useState<Set<number>>(() => restored.verifiedGreen)
   const [seconds, setSeconds] = useState<number>(() => restored.seconds)
   const [solved, setSolved] = useState<boolean>(() => restored.solved)
   const [failed, setFailed] = useState<boolean>(() => restored.failed)
@@ -258,6 +275,8 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
         groupSizes,
         guesses,
         guessHistory,
+        guessEdges,
+        verifiedGreen: [...verifiedGreen],
         seconds,
         over: solved || failed,
         failed,
@@ -275,6 +294,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     failed,
     greenEdges,
     groupSizes,
+    guessEdges,
     guessHistory,
     guesses,
     markedEdges,
@@ -282,6 +302,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     solved,
     storageKey,
     swaps,
+    verifiedGreen,
   ])
 
   // Elapsed timer while unsolved
@@ -356,6 +377,8 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
 
     const nextHistory = [...guessHistory, { green: nextGreen.size, broken: evaluation.brokenEdges.size }]
     setGuessHistory(nextHistory)
+    setGuessEdges((prev) => [...prev, [...nextGreen]])
+    setVerifiedGreen(nextGreen)
 
     if (evaluation.solved) {
       setGreenEdges(nextGreen)
@@ -421,15 +444,22 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     triggerSwapAnim(touched)
   }, [arrangement, failed, groupSizes, lockedNodes, solved, swaps, triggerSwapAnim])
 
+  const linkStates = useMemo(
+    () => pyralinksLinkStates(guessEdges, solved, guesses, verifiedGreen),
+    [guessEdges, guesses, solved, verifiedGreen],
+  )
+
   const handleShare = useCallback(async () => {
-    const label = puzzle.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'
-    const historyLine = guessHistory.map((g, i) => `G${i + 1}: ${g.green}/14`).join(' · ')
-    const text = [
-      `Pyralinks (${label}) ${dailyDay}`,
-      `Guesses: ${failed ? 'X' : guesses}/${maxGuesses} · Swaps: ${swaps.length} · Time: ${formatTime(seconds)}`,
-      ...(historyLine ? [historyLine] : []),
-      `https://sfjc.dev/games/pyralinks?d=${dailyDay}`,
-    ].join('\n')
+    const text = formatPyralinksShare({
+      category: puzzle.category,
+      day: dailyDay,
+      solved,
+      guesses,
+      maxGuesses,
+      swaps: swaps.length,
+      timeText: formatTime(seconds),
+      linkStates,
+    })
     try {
       await navigator.clipboard.writeText(text)
       setCopied(true)
@@ -437,7 +467,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     } catch {
       // Clipboard unavailable
     }
-  }, [dailyDay, failed, guessHistory, guesses, maxGuesses, puzzle.category, seconds, swaps.length])
+  }, [dailyDay, guesses, linkStates, maxGuesses, puzzle.category, seconds, solved, swaps.length])
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -914,6 +944,56 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
             <div>
               <div className="text-[11px] tracking-wider text-[#cfc6cc] uppercase">Time</div>
               <div className="font-mono text-lg font-bold text-[#f5eef3]">{formatTime(seconds)}</div>
+            </div>
+          </div>
+
+          <div
+            data-testid="pyralinks-share-summary"
+            className="flex w-full max-w-xs flex-col items-center gap-2 rounded-xl border border-[#3a3a3a] bg-[#21071b]/85 px-4 py-3"
+          >
+            <div className="text-[11px] font-semibold tracking-wider text-[#cfc6cc] uppercase">Share summary</div>
+            <div className="flex flex-col items-center gap-1.5" aria-label="Canonical link accuracy pyramid">
+              <span className="h-3 w-3 rounded-xs border border-[#ffa500]/80 bg-[#f97316]" aria-label="Root link" />
+              {[
+                [1, 2],
+                [3, 4, 5, 6],
+                [7, 8, 9, 10, 11, 12, 13, 14],
+              ].map((row, rowIdx) => (
+                <div key={rowIdx} className="flex items-center justify-center gap-1.5">
+                  {row.map((edge) => {
+                    const st = linkStates[edge - 1] ?? 'wrong'
+                    const cls =
+                      st === 'first'
+                        ? 'border-[#a855f7] bg-[#7c3aed]'
+                        : st === 'later'
+                          ? 'border-[#22c55e] bg-[#16a34a]'
+                          : 'border-[#ef4444] bg-[#dc2626]'
+                    const desc = st === 'first' ? 'first guess' : st === 'later' ? 'later guess' : 'wrong'
+                    return (
+                      <span
+                        key={edge}
+                        className={`h-3.5 w-3.5 rounded-xs border ${cls}`}
+                        title={`Link ${edge}: ${desc}`}
+                        aria-label={`Link ${edge}: ${desc}`}
+                      />
+                    )
+                  })}
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#cfc6cc]">
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-xs bg-[#7c3aed]" /> 1st:{' '}
+                {linkStates.filter((s) => s === 'first').length}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-xs bg-[#16a34a]" /> Later:{' '}
+                {linkStates.filter((s) => s === 'later').length}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-xs bg-[#dc2626]" /> Wrong:{' '}
+                {linkStates.filter((s) => s === 'wrong').length}
+              </span>
             </div>
           </div>
 

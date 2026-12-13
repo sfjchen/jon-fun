@@ -5,9 +5,11 @@ import {
   computeGroupSwap,
   evalMathOp,
   evaluatePyralinksGuess,
+  formatPyralinksShare,
   isInternalLinkValid,
   isPyralinksSolved,
   lockedNodesFromEdges,
+  pyralinksLinkStates,
   replayPyralinks,
   seededShuffleIndices,
   type PyralinksPuzzle,
@@ -158,4 +160,76 @@ test('PYRALINKS_DEFAULT_MAX_GUESSES is bounded and evaluatePyralinksGuess suppor
 
 test('pyralinksForDay keeps missing dates unavailable', async () => {
   await assert.rejects(() => pyralinksForDay('1999-01-01'), /not released|could not load/i)
+})
+
+test('pyralinksLinkStates and formatPyralinksShare distinguish first-guess, later-guess, and wrong links', () => {
+  const all14 = Array.from({ length: 14 }, (_, i) => i + 1)
+
+  // First-guess win: all 14 purple, no tiles or clues leaked
+  const firstWinStates = pyralinksLinkStates([all14], true, 1)
+  assert.equal(firstWinStates.length, 14)
+  assert.ok(firstWinStates.every((s) => s === 'first'))
+  const firstShare = formatPyralinksShare({
+    category: 'pyraphemes',
+    day: '2026-12-12',
+    solved: true,
+    guesses: 1,
+    maxGuesses: 4,
+    swaps: 11,
+    timeText: '0:23',
+    linkStates: firstWinStates,
+  })
+  assert.match(firstShare, /Pyralinks \(Pyraphemes\) 2026-12-12 ✓/)
+  assert.match(firstShare, /Guesses: 1\/4 · Swaps: 11 · Time: 0:23/)
+  assert.equal((firstShare.match(/🟪/g) ?? []).length, 14)
+  assert.equal((firstShare.match(/🟩/g) ?? []).length, 0)
+  assert.equal((firstShare.match(/🟥/g) ?? []).length, 0)
+  assert.ok(!/G\d+:|ren|own|widespread/.test(firstShare))
+
+  // Later win: edges 1,2,3,4 on guess 1, remainder by guess 3
+  const laterStates = pyralinksLinkStates([[1, 2, 3, 4], [1, 2, 3, 4, 5, 6], all14], true, 3)
+  assert.deepEqual(laterStates.slice(0, 4), ['first', 'first', 'first', 'first'])
+  assert.ok(laterStates.slice(4).every((s) => s === 'later'))
+  const laterShare = formatPyralinksShare({
+    category: 'pyraphemes',
+    day: '2026-12-12',
+    solved: true,
+    guesses: 3,
+    maxGuesses: 4,
+    swaps: 14,
+    timeText: '1:05',
+    linkStates: laterStates,
+  })
+  assert.equal((laterShare.match(/🟪/g) ?? []).length, 4)
+  assert.equal((laterShare.match(/🟩/g) ?? []).length, 10)
+  assert.equal((laterShare.match(/🟥/g) ?? []).length, 0)
+
+  // Loss: edges 1,2 on guess 1, edges 3,4 by guess 4, remaining 10 still wrong
+  const lossStates = pyralinksLinkStates(
+    [
+      [1, 2],
+      [1, 2, 3],
+      [1, 2, 3, 4],
+      [1, 2, 3, 4],
+    ],
+    false,
+    4,
+  )
+  assert.deepEqual(lossStates.slice(0, 4), ['first', 'first', 'later', 'later'])
+  assert.ok(lossStates.slice(4).every((s) => s === 'wrong'))
+  const lossShare = formatPyralinksShare({
+    category: 'pyrithmeticPlus',
+    day: '2026-12-12',
+    solved: false,
+    guesses: 4,
+    maxGuesses: 4,
+    swaps: 9,
+    timeText: '1:40',
+    linkStates: lossStates,
+  })
+  assert.match(lossShare, /Pyralinks \(Pyrithmetic\+\) 2026-12-12 ✗/)
+  assert.match(lossShare, /Guesses: X\/4 · Swaps: 9 · Time: 1:40/)
+  assert.equal((lossShare.match(/🟪/g) ?? []).length, 2)
+  assert.equal((lossShare.match(/🟩/g) ?? []).length, 2)
+  assert.equal((lossShare.match(/🟥/g) ?? []).length, 10)
 })
