@@ -14,9 +14,20 @@ import { RESULT_QUEUED, RESULTS_CHANGED, getPlayer, isPracticeResult, logResult,
 import {
   STATLAS_MAX_SCORE,
   STATLAS_NIGHT_RAMP,
+  STATLAS_NORTH_DURATION_MS,
   STATLAS_POINTS_PER_ROUND,
   STATLAS_ROUNDS,
+  type StatlasVec3,
+  crossVec3,
+  dotVec3,
+  latLonToVec3,
+  northOfVec3,
+  orbitStatlasCamera,
   replayStatlas,
+  rotateVec3,
+  statlasNorthRoll,
+  unitVec3,
+  vec3ToLatLon,
 } from '@/lib/statlas'
 
 const FLAT_KEY = 'sfjc-statlas-flat'
@@ -265,19 +276,18 @@ function interpolateRamp(ramp: Rgb[], t: number): Rgb {
   return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]
 }
 
-/** Builds orthonormal camera basis vectors for orthographic globe viewing at (lat, lon). */
-function cameraBasis(lat: number, lon: number) {
-  const phi0 = lat * DEG
-  const lam0 = lon * DEG
-  const cosPhi = Math.cos(phi0)
-  const sinPhi = Math.sin(phi0)
-  const cosLam = Math.cos(lam0)
-  const sinLam = Math.sin(lam0)
-  const front: [number, number, number] = [cosPhi * cosLam, sinPhi, cosPhi * sinLam]
-  const right: [number, number, number] = [-sinLam, 0, cosLam]
-  const up: [number, number, number] = [-sinPhi * cosLam, cosPhi, -sinPhi * sinLam]
-  return { front, right, up }
+/** Builds orthonormal camera basis vectors from `(front, up)` camera vectors. */
+function cameraBasis(front: StatlasVec3, up: StatlasVec3) {
+  const f = unitVec3(front)
+  const d = dotVec3(up, f)
+  const raw: StatlasVec3 = [up[0] - f[0] * d, up[1] - f[1] * d, up[2] - f[2] * d]
+  const u = Math.hypot(raw[0], raw[1], raw[2]) > 1e-7 ? unitVec3(raw) : northOfVec3(f)
+  const right = unitVec3(crossVec3(f, u))
+  return { front: f, right, up: u }
 }
+
+const INITIAL_FRONT = latLonToVec3(18, 15)
+const INITIAL_CAM = { front: INITIAL_FRONT, up: northOfVec3(INITIAL_FRONT) }
 
 /** Draws a geographic MultiLineString clipped cleanly at the sphere horizon, optionally lifted onto relief. */
 function drawSphereLines(
@@ -416,8 +426,16 @@ function StatlasGlobe({
   const sphereImgRef = useRef<ImageData | null>(null)
   const sphereKeyRef = useRef('')
   const [size, setSize] = useState(440)
-  const [rot, setRot] = useState({ lat: 18, lon: 15 })
+  const [cam, setCam] = useState<{ front: StatlasVec3; up: StatlasVec3 }>(INITIAL_CAM)
+  const camRef = useRef(cam)
   const [zoom, setZoom] = useState(1.0)
+  const zoomRef = useRef(zoom)
+  useEffect(() => {
+    camRef.current = cam
+  }, [cam])
+  useEffect(() => {
+    zoomRef.current = zoom
+  }, [zoom])
   const [basemap, setBasemap] = useState<Basemap | null>(null)
   const [reliefState, setReliefState] = useState<
     { statId: string; status: 'ready'; relief: CubeRelief } | { statId: string; status: 'error' } | null
@@ -427,7 +445,8 @@ function StatlasGlobe({
 
   const growRef = useRef(flat ? 0 : 1)
   const animStatRef = useRef('')
-  const dragRef = useRef<{ x: number; y: number; lat: number; lon: number } | null>(null)
+  const northAnimRef = useRef(0)
+  const dragRef = useRef<{ x: number; y: number } | null>(null)
   const pointersRef = useRef(new Map<number, { x: number; y: number }>())
   const pinchRef = useRef<{ dist: number; zoom: number } | null>(null)
 
@@ -435,18 +454,53 @@ function StatlasGlobe({
   const unavailable = reliefState?.statId === statId && reliefState.status === 'error'
   const relief = reliefState?.statId === statId && reliefState.status === 'ready' ? reliefState.relief : null
 
-  const northUp = useCallback(() => {
-    setRot({ lat: 18, lon: 15 })
+  const cancelNorthMotion = useCallback(() => {
+    if (northAnimRef.current) {
+      cancelAnimationFrame(northAnimRef.current)
+      northAnimRef.current = 0
+    }
   }, [])
 
-  // Measures globe container dimensions directly so the globe fills available space cleanly.
+  // Keeps the current view center and zoom fixed while restoring north up over 650 ms (immediate when reduced).
+  const northUp = useCallback(() => {
+    cancelNorthMotion()
+    const target = camRef.current.front.slice() as StatlasVec3
+    const startUp = camRef.current.up.slice() as StatlasVec3
+    const endUp = northOfVec3(target)
+    const roll = statlasNorthRoll(target, startUp)
+    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced || Math.abs(roll) < 1e-4) {
+      setCam({ front: target, up: endUp })
+      return
+    }
+    const began = performance.now()
+    const step = (now: number) => {
+      const q = Math.min(1, (now - began) / STATLAS_NORTH_DURATION_MS)
+      const s = q * q * (3 - 2 * q)
+      const nextUp = unitVec3(rotateVec3(startUp, target, roll * s))
+      setCam({ front: target, up: nextUp })
+      if (q < 1) {
+        northAnimRef.current = requestAnimationFrame(step)
+      } else {
+        northAnimRef.current = 0
+      }
+    }
+    northAnimRef.current = requestAnimationFrame(step)
+  }, [cancelNorthMotion])
+
+  useEffect(() => () => cancelNorthMotion(), [cancelNorthMotion])
+
+  // Measures globe container content box so the square canvas fits cleanly without clipping during folds.
   useEffect(() => {
     const el = wrapRef.current
     if (!el) return
     const update = () => {
-      const w = Math.max(180, el.clientWidth - 8)
-      const h = el.clientHeight > 80 ? el.clientHeight - 8 : w
-      const next = Math.max(180, Math.min(640, Math.floor(Math.min(w, h))))
+      const cs = getComputedStyle(el)
+      const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
+      const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+      const w = Math.max(120, el.clientWidth - padX)
+      const h = el.clientHeight > 60 ? el.clientHeight - padY : w
+      const next = Math.max(120, Math.min(640, Math.floor(Math.min(w, h))))
       setSize((cur) => (Math.abs(cur - next) > 1 ? next : cur))
     }
     update()
@@ -507,24 +561,28 @@ function StatlasGlobe({
       if (e.key === '-' || e.key === '_') setZoom((z) => Math.max(MIN_ZOOM, +(z / 1.25).toFixed(2)))
       if (e.key === 'ArrowLeft') {
         e.preventDefault()
-        setRot((r) => ({ ...r, lon: r.lon - 12 / zoom }))
+        cancelNorthMotion()
+        setCam((c) => orbitStatlasCamera(c.front, c.up, -0.18 / zoom, 0))
       }
       if (e.key === 'ArrowRight') {
         e.preventDefault()
-        setRot((r) => ({ ...r, lon: r.lon + 12 / zoom }))
+        cancelNorthMotion()
+        setCam((c) => orbitStatlasCamera(c.front, c.up, 0.18 / zoom, 0))
       }
       if (e.key === 'ArrowUp') {
         e.preventDefault()
-        setRot((r) => ({ ...r, lat: Math.min(80, r.lat + 10 / zoom) }))
+        cancelNorthMotion()
+        setCam((c) => orbitStatlasCamera(c.front, c.up, 0, -0.18 / zoom))
       }
       if (e.key === 'ArrowDown') {
         e.preventDefault()
-        setRot((r) => ({ ...r, lat: Math.max(-80, r.lat - 10 / zoom) }))
+        cancelNorthMotion()
+        setCam((c) => orbitStatlasCamera(c.front, c.up, 0, 0.18 / zoom))
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [northUp, zoom])
+  }, [cancelNorthMotion, northUp, zoom])
 
   // Animates the wave of rising columns over 950ms when flat toggles or new relief arrives.
   useEffect(() => {
@@ -569,8 +627,6 @@ function StatlasGlobe({
     const dpr = Math.min(2, window.devicePixelRatio || 1)
     canvas.width = Math.round(size * dpr)
     canvas.height = Math.round(size * dpr)
-    canvas.style.width = `${size}px`
-    canvas.style.height = `${size}px`
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
     const cx = size / 2
@@ -578,7 +634,7 @@ function StatlasGlobe({
     const radius = size * 0.39 * zoom
     const columnExt = 0.24
     const grow = growRef.current
-    const basis = cameraBasis(rot.lat, rot.lon)
+    const basis = cameraBasis(cam.front, cam.up)
     const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
 
     ctx.clearRect(0, 0, size, size)
@@ -613,7 +669,9 @@ function StatlasGlobe({
       }
       const bctx = buf.getContext('2d')
       if (bctx) {
-        const cacheKey = `${statId}:${rot.lat.toFixed(3)}:${rot.lon.toFixed(3)}:${flat ? 1 : 0}:${bufSize}:${isDark ? 1 : 0}`
+        const frontKey = basis.front.map((n) => n.toFixed(4)).join(',')
+        const upKey = basis.up.map((n) => n.toFixed(4)).join(',')
+        const cacheKey = `${statId}:${frontKey}:${upKey}:${flat ? 1 : 0}:${bufSize}:${isDark ? 1 : 0}`
         if (sphereKeyRef.current !== cacheKey) {
           if (sphereImgRef.current?.width !== bufSize) {
             sphereImgRef.current = bctx.createImageData(bufSize, bufSize)
@@ -771,7 +829,10 @@ function StatlasGlobe({
         }
       }
     }
-  }, [basemap, drawTick, flat, ramp, relief, rot, showBorders, size, statId, zoom])
+  }, [basemap, cam, drawTick, flat, ramp, relief, showBorders, size, statId, zoom])
+
+  const centerCoords = vec3ToLatLon(cam.front)
+  const rollDeg = (statlasNorthRoll(cam.front, cam.up) * 180) / Math.PI
 
   return (
     <div className="sg-left">
@@ -790,7 +851,7 @@ function StatlasGlobe({
         </button>
         <button
           type="button"
-          className="sg-tool-btn"
+          className="sg-tool-btn sg-tool-zoom"
           onClick={() => setZoom((z) => Math.max(MIN_ZOOM, +(z / 1.25).toFixed(2)))}
           aria-label="Zoom globe out"
         >
@@ -798,7 +859,7 @@ function StatlasGlobe({
         </button>
         <button
           type="button"
-          className="sg-tool-btn"
+          className="sg-tool-btn sg-tool-zoom"
           onClick={() => setZoom((z) => Math.min(MAX_ZOOM, +(z * 1.25).toFixed(2)))}
           aria-label="Zoom globe in"
         >
@@ -809,7 +870,7 @@ function StatlasGlobe({
           className="sg-tool-btn"
           onClick={northUp}
           aria-keyshortcuts="N"
-          title="Press N to restore north up"
+          title="Press N to keep this location in view and restore north up"
         >
           North up (N)
         </button>
@@ -820,16 +881,21 @@ function StatlasGlobe({
           tabIndex={0}
           role="img"
           aria-label="Interactive globe. Drag or use arrow keys to rotate. Scroll or use plus and minus to zoom. Press N for north up."
+          data-center-lat={centerCoords.lat.toFixed(2)}
+          data-center-lon={centerCoords.lon.toFixed(2)}
+          data-zoom={zoom.toFixed(3)}
+          data-roll-deg={rollDeg.toFixed(2)}
           className="cursor-grab touch-none rounded-full active:cursor-grabbing"
           onPointerDown={(e) => {
+            cancelNorthMotion()
             e.currentTarget.setPointerCapture(e.pointerId)
             pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
             if (pointersRef.current.size === 2) {
               const [a, b] = [...pointersRef.current.values()]
-              pinchRef.current = { dist: Math.max(1, Math.hypot(a!.x - b!.x, a!.y - b!.y)), zoom }
+              pinchRef.current = { dist: Math.max(1, Math.hypot(a!.x - b!.x, a!.y - b!.y)), zoom: zoomRef.current }
               dragRef.current = null
             } else {
-              dragRef.current = { x: e.clientX, y: e.clientY, lat: rot.lat, lon: rot.lon }
+              dragRef.current = { x: e.clientX, y: e.clientY }
             }
           }}
           onPointerMove={(e) => {
@@ -846,11 +912,11 @@ function StatlasGlobe({
             if (!dragRef.current) return
             const dx = e.clientX - dragRef.current.x
             const dy = e.clientY - dragRef.current.y
-            const sensitivity = 0.45 / zoom
-            setRot({
-              lat: Math.max(-80, Math.min(80, dragRef.current.lat + dy * sensitivity)),
-              lon: dragRef.current.lon - dx * sensitivity,
-            })
+            dragRef.current.x = e.clientX
+            dragRef.current.y = e.clientY
+            const rect = e.currentTarget.getBoundingClientRect()
+            const radius = Math.max(40, (rect.width || size) * 0.39 * zoomRef.current)
+            setCam((c) => orbitStatlasCamera(c.front, c.up, dx / radius, dy / radius))
           }}
           onPointerUp={(e) => {
             pointersRef.current.delete(e.pointerId)

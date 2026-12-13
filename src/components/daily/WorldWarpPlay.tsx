@@ -460,7 +460,13 @@ export default function WorldWarpPlay({ puzzle }: Props) {
       ? worldWarpGist(correctChoice.about)
       : correctChoice.explanation
     : null
-  const correctSources = useMemo(() => (correctChoice ? worldWarpInfoSources(correctChoice) : []), [correctChoice])
+  const correctSources = useMemo(() => {
+    if (!correctChoice) return []
+    const direct = (correctChoice.sources ?? []).filter(
+      (s) => s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url),
+    )
+    return direct.length > 0 ? direct : worldWarpInfoSources(correctChoice)
+  }, [correctChoice])
   const correctCleanOrg = correctChoice ? worldWarpCleanOrg(correctChoice.organization) : null
   const hoveredValue =
     hoveredCountry && correctChoice?.values && typeof correctChoice.values[hoveredCountry] === 'number'
@@ -469,7 +475,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const hoveredObsYear = hoveredCountry ? correctChoice?.observationYears?.[hoveredCountry] : undefined
 
   return (
-    <div className="ww-stage">
+    <div className={`ww-stage${answered && !showSummary ? ' ww-answered' : ''}`}>
       <div className="ww-topbar">
         <div className="ww-rounds-track" aria-label="Rounds">
           {puzzle.rounds.map((r, i) => {
@@ -501,6 +507,9 @@ export default function WorldWarpPlay({ puzzle }: Props) {
             </button>
           )}
         </div>
+        <div className="ww-score" aria-live="polite">
+          {displayPoints} / {WORLD_WARP_MAX_POINTS}
+        </div>
       </div>
 
       <div className="ww-header">
@@ -512,8 +521,8 @@ export default function WorldWarpPlay({ puzzle }: Props) {
           </span>
           <h1>{showSummary ? 'World Warp' : 'Which statistic made this map?'}</h1>
         </div>
-        <div className="ww-header-actions">
-          {!showSummary && hasReference && (
+        {!showSummary && hasReference && (
+          <div className="ww-header-actions">
             <button
               type="button"
               className="ww-btn ghost ww-compare-btn"
@@ -526,11 +535,8 @@ export default function WorldWarpPlay({ puzzle }: Props) {
             >
               {comparing ? 'Back to the distorted map' : 'Compare geography'}
             </button>
-          )}
-          <div className="ww-score" aria-live="polite">
-            {displayPoints} / {WORLD_WARP_MAX_POINTS}
           </div>
-        </div>
+        )}
       </div>
 
       {!showSummary && round && (

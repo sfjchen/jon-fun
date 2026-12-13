@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { STATLAS_MAX_SCORE, STATLAS_ROUNDS, replayStatlas, statlasEditionNumber } from '../src/lib/statlas'
+import {
+  STATLAS_MAX_SCORE,
+  STATLAS_NORTH_DURATION_MS,
+  STATLAS_ROUNDS,
+  latLonToVec3,
+  northOfVec3,
+  orbitStatlasCamera,
+  replayStatlas,
+  rotateVec3,
+  statlasEditionNumber,
+  statlasNorthRoll,
+  unitVec3,
+  vec3ToLatLon,
+} from '../src/lib/statlas'
 import type { StatlasRound } from '../src/lib/publisher-editions/formats.ts'
 
 function makeRounds(): StatlasRound[] {
@@ -74,4 +87,27 @@ test('replayStatlas rejects invalid choice IDs or wrong round counts', () => {
     () => replayStatlas(rounds, ['not-a-choice', 'stat-1', 'stat-2', 'stat-3', 'stat-4']),
     /Invalid Statlas choice/,
   )
+})
+
+test('Statlas north-up preserves view center and restores upright north over 650ms', () => {
+  assert.equal(STATLAS_NORTH_DURATION_MS, 650)
+  const startFront = latLonToVec3(18, 15)
+  const startUp = northOfVec3(startFront)
+  assert.ok(Math.abs(statlasNorthRoll(startFront, startUp)) < 1e-6)
+
+  // Orbit diagonally away from (18, 15) across multiple drags so both center and heading shift.
+  let cam = orbitStatlasCamera(startFront, startUp, 0.7, 0.5)
+  cam = orbitStatlasCamera(cam.front, cam.up, -0.4, 0.3)
+  const movedCenter = vec3ToLatLon(cam.front)
+  assert.ok(Math.hypot(movedCenter.lat - 18, movedCenter.lon - 15) > 5)
+
+  const roll = statlasNorthRoll(cam.front, cam.up)
+  assert.ok(Math.abs(roll) > 0.01)
+
+  // Halfway and final heading animation keep the viewed center fixed while reducing roll to zero.
+  const midUp = unitVec3(rotateVec3(cam.up, cam.front, roll * 0.5))
+  assert.ok(Math.abs(statlasNorthRoll(cam.front, midUp)) < Math.abs(roll))
+  const finalUp = unitVec3(rotateVec3(cam.up, cam.front, roll))
+  assert.ok(Math.abs(statlasNorthRoll(cam.front, finalUp)) < 1e-6)
+  assert.deepEqual(vec3ToLatLon(cam.front), movedCenter)
 })
