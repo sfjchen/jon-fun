@@ -62,28 +62,55 @@ async function readVersionedEdition(day: string, version: string) {
   return validatePublisherEdition('crowdict', day, await response.json())
 }
 
+/** Tells whether every prompt in a sheet lacks captured boards and top-5 entries. */
+function isPromptOnlyEdition(parsed: CrowdictEdition): boolean {
+  return parsed.prompts.every((p) => !p.board?.length && !p.top?.length)
+}
+
 /**
- * Fills a sheet captured with no boards from the publisher's next-day results. The board version is the hash of the
- * saved sheet, not of this fill, so an archived version replays the same way after the capture upgrades the day.
+ * Enriches a sheet from Crowdict's next-day /api/results/<date> endpoint.
+ * Fills empty prompt-only sheets in full, or attaches confirmed off-board `once` answers onto captured boards.
  */
 async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<CrowdictEdition> {
-  if (parsed.prompts.every((p) => !p.board?.length && !p.top?.length)) {
-    const res = await fetch(`https://crowdict.com/api/results/${day}`, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(8000),
-    }).catch(() => null)
-    if (res?.ok) {
-      const raw = (await res.json().catch(() => null)) as {
-        date?: unknown
-        players?: unknown
-        prompts?: unknown
-      } | null
-      const enriched =
-        raw?.date === day ? crowdictEdition.safeParse({ players: raw.players, prompts: raw.prompts }) : null
-      if (enriched?.success) return enriched.data
+  const promptOnly = isPromptOnlyEdition(parsed)
+  const needsOnce = parsed.prompts.some((p) => p.once === undefined)
+  if (!promptOnly && !needsOnce) return parsed
+
+  const res = await fetch(`https://crowdict.com/api/results/${day}`, {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(8000),
+  }).catch(() => null)
+  if (!res?.ok) return parsed
+
+  const raw = (await res.json().catch(() => null)) as {
+    date?: unknown
+    players?: unknown
+    prompts?: unknown
+  } | null
+  const enriched = raw?.date === day ? crowdictEdition.safeParse({ players: raw.players, prompts: raw.prompts }) : null
+  if (!enriched?.success) return parsed
+  if (promptOnly) return enriched.data
+
+  const byId = new Map(enriched.data.prompts.map((p) => [p.id, p]))
+  let changed = false
+  const prompts = parsed.prompts.map((p) => {
+    if (p.once !== undefined) return p
+    const match = byId.get(p.id)
+    if (!match || match.once === undefined) return p
+    changed = true
+    return {
+      ...p,
+      once: match.once,
+      ...(p.answered === undefined && match.answered !== undefined ? { answered: match.answered } : {}),
+      ...(p.distinct === undefined && match.distinct !== undefined ? { distinct: match.distinct } : {}),
     }
+  })
+  if (!changed) return parsed
+  return {
+    ...parsed,
+    ...(parsed.players === undefined && enriched.data.players !== undefined ? { players: enriched.data.players } : {}),
+    prompts,
   }
-  return parsed
 }
 
 /** Returns the requested dated Crowdict sheet (or a specific boardVersion), or throws when unavailable. */
@@ -101,26 +128,59 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
     return validatePublisherEdition('crowdict', day, await response.json())
   })
   const parsed = crowdictEdition.parse(edition.payload)
-  const boardVersion = crowdictBoardVersion(parsed.prompts)
-  if (!requestedVersion || boardVersion === requestedVersion) {
+  const rawVersion = crowdictBoardVersion(parsed.prompts)
+  const promptOnly = isPromptOnlyEdition(parsed)
+
+  if (!requestedVersion) {
+    const filled = await withLiveResults(day, parsed)
+    // Prompt-only sheets keep their saved hash so archived version replays remain consistent once upgraded.
+    const boardVersion = promptOnly ? rawVersion : crowdictBoardVersion(filled.prompts)
     return {
       date: edition.sourceDate,
       editionId: edition.editionId,
-      ...(await withLiveResults(day, parsed)),
+      ...filled,
       boardVersion,
     }
   }
-  const versioned = await readVersionedEdition(day, requestedVersion)
-  const versionedParsed = crowdictEdition.parse(versioned.payload)
-  const versionedHash = crowdictBoardVersion(versionedParsed.prompts)
-  if (versionedHash !== requestedVersion) {
-    throw new Error(`Noillirk board version mismatch for ${day}`)
+
+  if (requestedVersion === rawVersion) {
+    const result = promptOnly ? await withLiveResults(day, parsed) : parsed
+    return {
+      date: edition.sourceDate,
+      editionId: edition.editionId,
+      ...result,
+      boardVersion: rawVersion,
+    }
   }
-  return {
-    date: versioned.sourceDate,
-    editionId: versioned.editionId,
-    ...(await withLiveResults(day, versionedParsed)),
-    boardVersion: versionedHash,
+
+  try {
+    const versioned = await readVersionedEdition(day, requestedVersion)
+    const versionedParsed = crowdictEdition.parse(versioned.payload)
+    const versionedHash = crowdictBoardVersion(versionedParsed.prompts)
+    if (versionedHash !== requestedVersion) {
+      throw new Error(`Noillirk board version mismatch for ${day}`)
+    }
+    const result = isPromptOnlyEdition(versionedParsed) ? await withLiveResults(day, versionedParsed) : versionedParsed
+    return {
+      date: versioned.sourceDate,
+      editionId: versioned.editionId,
+      ...result,
+      boardVersion: versionedHash,
+    }
+  } catch (error) {
+    if (!promptOnly && error instanceof Error && error.message.includes('not available')) {
+      const filled = await withLiveResults(day, parsed)
+      const filledVersion = crowdictBoardVersion(filled.prompts)
+      if (filledVersion === requestedVersion) {
+        return {
+          date: edition.sourceDate,
+          editionId: edition.editionId,
+          ...filled,
+          boardVersion: filledVersion,
+        }
+      }
+    }
+    throw error
   }
 }
 

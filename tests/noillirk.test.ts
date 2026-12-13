@@ -438,3 +438,113 @@ test('Noillirk resolves unambiguous plurals and typos, refuses ambiguous/unrelat
   assert.equal(noillirkFormatAltitude(noillirkAltitude(2500)), '14.0 km')
   assert.equal(noillirkZone(2500).name, 'The Jet Stream')
 })
+
+test('Noillirk merges confirmed off-board answers onto 10-entry captures while preserving old boardVersion replays', async (t) => {
+  const captured58 = {
+    format: 'publisher-edition/v1' as const,
+    game: 'crowdict' as const,
+    editionId: 58,
+    sourceDate: '2026-12-11',
+    sourceUrl: 'https://crowdict.com/archive/58',
+    payload: {
+      prompts: [
+        {
+          id: 'amphibian',
+          text: 'Name any kind of amphibian',
+          board: [
+            { aid: 0, canonical: 'Frog', band: 4 as const },
+            { aid: 2, canonical: 'Salamander', band: 3 as const },
+            { aid: 1, canonical: 'Toad', band: 3 as const },
+            { aid: 3, canonical: 'Newt', band: 2 as const },
+            { aid: 4, canonical: 'Axolotl', band: 2 as const },
+            { aid: 5, canonical: 'Tree frog', band: 1 as const },
+            { aid: 6, canonical: 'Bullfrog', band: 1 as const },
+            { aid: 7, canonical: 'Poison dart frog', band: 1 as const },
+            { aid: 9, canonical: 'Tadpole', band: 1 as const },
+            { aid: 11, canonical: 'Red-eyed tree frog', band: 1 as const },
+          ],
+          crowd: [
+            [0, 0.856],
+            [2, 0.045],
+            [1, 0.04],
+            [3, 0.016],
+            [4, 0.012],
+          ] as [number, number][],
+          others: 0.031,
+        },
+        ...todayPuzzle.prompts.slice(1).map((p, idx) => ({ ...p, id: `p-${idx + 1}` })),
+      ],
+    },
+  }
+  const results58 = {
+    date: '2026-12-11',
+    number: 58,
+    players: 141207,
+    prompts: [
+      {
+        id: 'amphibian',
+        text: 'Name any kind of amphibian',
+        answered: 125787,
+        distinct: 68,
+        top: [
+          { name: 'Frog', count: 117677, share: 93.6 },
+          { name: 'Salamander', count: 3107, share: 2.5 },
+          { name: 'Axolotl', count: 1690, share: 1.3 },
+          { name: 'Toad', count: 1111, share: 0.9 },
+          { name: 'Newt', count: 916, share: 0.7 },
+        ],
+        once: 'Barking tree frog',
+      },
+      ...todayPuzzle.prompts.slice(1).map((p, idx) => ({
+        id: `p-${idx + 1}`,
+        text: p.text,
+        top: [{ name: p.board![0]!.canonical, count: 100, share: 50 }],
+        once: null,
+      })),
+    ],
+  }
+  const rawVersion = crowdictBoardVersion(captured58.payload.prompts)
+
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-11.json')) return Response.json(captured58)
+    if (url.endsWith('/api/results/2026-12-11')) return Response.json(results58)
+    return new Response(null, { status: 404 })
+  })
+
+  const updated = await noillirkForDay('2026-12-11')
+  assert.notEqual(updated.boardVersion, rawVersion)
+  assert.equal(scoreNoillirkRound(updated.prompts[0]!, 0, 'Barking tree frog').points, 10)
+  assert.equal(scoreNoillirkRound(updated.prompts[0]!, 0, 'Frog').points, 100)
+  assert.equal(noillirkTopAnswers(updated.prompts[0]!)[0]?.sharePct, 85.6)
+
+  const offBoardAnswers = ['Barking tree frog', ...Array(9).fill(null)] as (string | null)[]
+  const frogAnswers = ['Frog', ...Array(9).fill(null)] as (string | null)[]
+
+  const updatedOffBoard = await noillirkVerifier.check(
+    '2026-12-11',
+    noillirkVerifier.moves.parse({ answers: offBoardAnswers, boardVersion: updated.boardVersion }) as never,
+    {},
+  )
+  assert.equal(typeof updatedOffBoard, 'object')
+  if (typeof updatedOffBoard === 'string') return
+  assert.equal(updatedOffBoard.score, 10)
+
+  const updatedFrog = await noillirkVerifier.check(
+    '2026-12-11',
+    noillirkVerifier.moves.parse({ answers: frogAnswers, boardVersion: updated.boardVersion }) as never,
+    {},
+  )
+  assert.equal(typeof updatedFrog, 'object')
+  if (typeof updatedFrog === 'string') return
+  assert.equal(updatedFrog.score, 100)
+
+  // Replaying under the earlier 10-entry capture's boardVersion preserves its original 0-point outcome for off-board guesses.
+  const preservedOffBoard = await noillirkVerifier.check(
+    '2026-12-11',
+    noillirkVerifier.moves.parse({ answers: offBoardAnswers, boardVersion: rawVersion }) as never,
+    {},
+  )
+  assert.equal(typeof preservedOffBoard, 'object')
+  if (typeof preservedOffBoard === 'string') return
+  assert.equal(preservedOffBoard.score, 0)
+})

@@ -412,20 +412,24 @@ export function normalizeNoillirkAnswer(raw: string): string {
     .replace(ARTICLE_RE, '')
 }
 
-/** Returns the known board entries for a prompt from its captured board or archived top-5 results. */
+/** Returns the known board entries for a prompt from its captured board or archived top-5 results, plus confirmed off-board answers. */
 export function noillirkPromptBoard(prompt: CrowdictPrompt): NoillirkBoardEntry[] {
-  if (prompt.board && prompt.board.length > 0) {
-    return prompt.board.map((entry) => ({ aid: entry.aid, canonical: entry.canonical, band: entry.band }))
-  }
   const entries: NoillirkBoardEntry[] = []
-  if (prompt.top) {
+  if (prompt.board && prompt.board.length > 0) {
+    for (const entry of prompt.board) {
+      entries.push({ aid: entry.aid, canonical: entry.canonical, band: entry.band })
+    }
+  } else if (prompt.top) {
     for (const [i, item] of prompt.top.entries()) {
       const band: NoillirkBand = i === 0 ? 4 : i <= 2 ? 3 : 2
       entries.push({ canonical: item.name, band })
     }
   }
   if (prompt.once) {
-    entries.push({ canonical: prompt.once, band: 0 })
+    const onceNorm = normalizeNoillirkAnswer(prompt.once)
+    if (onceNorm && !entries.some((entry) => normalizeNoillirkAnswer(entry.canonical) === onceNorm)) {
+      entries.push({ canonical: prompt.once, band: 0 })
+    }
   }
   return entries
 }

@@ -92,6 +92,15 @@ function extractReasons(raw: unknown): (RoundOutcomeReason | null)[] | undefined
   return raw.map((r) => (r === 'answer' || r === 'pass' || r === 'timeout' ? r : null))
 }
 
+/** Tells whether a round already has a finalized answer or outcome reason and must remain locked. */
+function isRoundCompleted(
+  roundIndex: number,
+  answers: readonly (string | null)[],
+  reasons?: readonly (RoundOutcomeReason | null)[],
+): boolean {
+  return reasons?.[roundIndex] != null || answers[roundIndex] !== null
+}
+
 /** Loads a saved Noillirk run from localStorage for the given day (with legacy key fallback). */
 function loadSavedRun(day: string): SavedRun | null {
   if (typeof window === 'undefined') return null
@@ -102,7 +111,7 @@ function loadSavedRun(day: string): SavedRun | null {
     const answers = extractAnswers(parsed.answers ?? parsed.moves)
     if (!answers) return null
     const rawPhase = parsed.phase
-    const phase: Phase = rawPhase === 'done' || rawPhase === 'playing' || rawPhase === 'reveal' ? rawPhase : 'ready'
+    let phase: Phase = rawPhase === 'done' || rawPhase === 'playing' || rawPhase === 'reveal' ? rawPhase : 'ready'
     const rawIndex = typeof parsed.roundIndex === 'number' ? parsed.roundIndex : 0
     const roundIndex = Math.max(0, Math.min(NOILLIRK_ROUNDS - 1, Math.floor(rawIndex)))
     const remainingMs =
@@ -111,6 +120,9 @@ function loadSavedRun(day: string): SavedRun | null {
         : undefined
     const boardVersion = extractBoardVersion(parsed)
     const reasons = extractReasons(parsed.reasons)
+    if (phase === 'playing' && isRoundCompleted(roundIndex, answers, reasons)) {
+      phase = 'reveal'
+    }
     return {
       answers,
       ...(reasons ? { reasons } : {}),
@@ -326,28 +338,38 @@ function AltitudeRuler({ points }: { points: number }) {
   )
 }
 
-/** Renders Crowdict's circular 30-second countdown ring with accessibility label. */
-function RingClock({ seconds, fraction, warn }: { seconds: number; fraction: number; warn: boolean }) {
-  const r = 18
-  const c = 2 * Math.PI * r
-  const offset = c * (1 - Math.max(0, Math.min(1, fraction)))
+/** Renders Sky Climb's 30-second countdown timer bar and remaining-seconds readout. */
+function TimerBar({
+  active,
+  seconds,
+  fraction,
+  warn,
+}: {
+  active: boolean
+  seconds: number
+  fraction: number
+  warn: boolean
+}) {
+  const pct = active ? Math.max(0, Math.min(100, fraction * 100)) : 0
+  const rowClass = ['nl-timer-row', warn && 'is-warn', !active && 'is-done'].filter(Boolean).join(' ')
   return (
-    <div className="nl-ring-clock" aria-label={`${seconds} seconds remaining`}>
-      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
-        <circle cx="22" cy="22" r={r} fill="none" stroke="var(--ui-surface-2)" strokeWidth="4" />
-        <circle
-          cx="22"
-          cy="22"
-          r={r}
-          fill="none"
-          stroke={warn ? 'var(--ui-turns)' : 'var(--ui-solo)'}
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeDasharray={c}
-          strokeDashoffset={offset}
-        />
-      </svg>
-      <span>{seconds}</span>
+    <div
+      className={rowClass}
+      role="timer"
+      aria-label={active ? `${seconds} seconds remaining` : 'Round complete'}
+      data-testid="climb-timer"
+    >
+      <div
+        className="nl-timer-track"
+        role="progressbar"
+        aria-valuenow={active ? seconds : 0}
+        aria-valuemin={0}
+        aria-valuemax={NOILLIRK_ROUND_MS / 1000}
+        aria-label="Round countdown"
+      >
+        <div className="nl-timer-fill" style={{ width: `${pct.toFixed(1)}%` }} />
+      </div>
+      <span className="nl-timer-secs">{active ? `${seconds}s` : '0s'}</span>
     </div>
   )
 }
@@ -448,7 +470,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
 
   const completeRound = useCallback(
     (rawGuess: string | null, reason: RoundOutcomeReason) => {
-      if (roundDoneRef.current) return
+      if (roundDoneRef.current || isRoundCompleted(roundIndex, answersRef.current, reasonsRef.current)) return
       const prompt = activePuzzle.prompts[roundIndex]
       if (!prompt) return
       roundDoneRef.current = true
@@ -500,6 +522,25 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
 
   const startRound = useCallback(
     (idx: number, carryMs = NOILLIRK_ROUND_MS) => {
+      if (isRoundCompleted(idx, answersRef.current, reasonsRef.current)) {
+        roundDoneRef.current = true
+        pausedRemainingRef.current = null
+        setRoundIndex(idx)
+        setInput('')
+        setError(null)
+        setClimbedRound(false)
+        persistRun(dailyDay, {
+          answers: answersRef.current,
+          reasons: reasonsRef.current,
+          phase: 'reveal',
+          roundIndex: idx,
+          remainingMs: 0,
+          savedScore: savedScoreRef.current,
+          boardVersion: activePuzzle.boardVersion,
+        })
+        setPhase('reveal')
+        return
+      }
       const clampedMs = Math.max(1000, Math.min(NOILLIRK_ROUND_MS, carryMs))
       roundDoneRef.current = false
       setClimbedRound(false)
@@ -561,6 +602,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   // Countdown timer during active round, paused cleanly while the browser tab is hidden.
   useEffect(() => {
     if (phase !== 'playing') return
+    if (isRoundCompleted(roundIndex, answersRef.current, reasonsRef.current)) return
     if (roundEndsAtRef.current <= 0) {
       const initialRemaining =
         initial?.phase === 'playing' && initial.remainingMs ? initial.remainingMs : NOILLIRK_ROUND_MS
@@ -680,12 +722,16 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const currentWeight = NOILLIRK_WEIGHTS[roundIndex] ?? 1
   const secondsLeft = Math.ceil(msLeft / 1000)
   const timerFraction = Math.max(0, Math.min(1, msLeft / NOILLIRK_ROUND_MS))
-  const isTimerWarn = secondsLeft <= 5
+  const isTimerWarn = secondsLeft <= 10
+  const roundClimbed = climbedRound || (lastRound?.points ?? 0) > 0
   const topAnswers: NoillirkTopAnswer[] = useMemo(
     () => (currentPrompt ? noillirkTopAnswers(currentPrompt) : []),
     [currentPrompt],
   )
-  const hasSavedProgress = useMemo(() => roundIndex > 0 || reasons.some((r) => r !== null), [roundIndex, reasons])
+  const hasSavedProgress = useMemo(
+    () => roundIndex > 0 || reasons.some((r) => r !== null) || answers.some((a) => a !== null),
+    [roundIndex, reasons, answers],
+  )
   const maxBarShare = useMemo(() => {
     const shares = topAnswers.map((t) => t.sharePct ?? 0)
     return Math.max(...shares, 1)
@@ -815,11 +861,23 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               <p className="nl-prompt-hint">The more people say it, the higher you go.</p>
             </section>
 
-            {/* Sky stage with krill + optional desktop ruler or reveal card */}
-            <div className="nl-sky-stage">
+            {/* Sky stage with visible krill ascent, optional desktop ruler, and reveal card */}
+            <div className={`nl-sky-stage${phase === 'reveal' ? 'is-reveal' : ''}`}>
               <AltitudeRuler points={displayPoints} />
 
-              {phase === 'playing' && <PixelKrill refused={Boolean(error)} />}
+              <div className="nl-krill-stage" data-climbed={phase === 'reveal' && roundClimbed ? 'true' : undefined}>
+                <PixelKrill
+                  climbed={phase === 'reveal' && roundClimbed}
+                  refused={phase === 'playing' && Boolean(error)}
+                />
+                {phase === 'reveal' && lastRound && (
+                  <span className="nl-ascent-pill" data-testid="climb-ascent">
+                    {lastRound.gainMeters > 0
+                      ? `Climbed +${noillirkFormatAltitude(lastRound.gainMeters)} · ${currentAltText}`
+                      : `Held at ${currentAltText}`}
+                  </span>
+                )}
+              </div>
 
               {phase === 'reveal' && lastRound && (
                 <section
@@ -875,7 +933,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                   )}
 
                   <div className="flex items-center gap-2 pt-1">
-                    {climbedRound && <span className="text-xs font-bold opacity-85">{currentZone.name}</span>}
+                    {roundClimbed && <span className="text-xs font-bold opacity-85">{currentZone.name}</span>}
                     <button type="button" onClick={advanceRound} className="nl-reveal-next ml-auto">
                       {roundIndex >= NOILLIRK_ROUNDS - 1 ? 'See results' : 'Next'}
                     </button>
@@ -890,8 +948,15 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               </p>
             )}
 
-            {/* Bottom input dock */}
-            <form onSubmit={handleSubmit} className={`nl-answer-dock ${phase === 'reveal' ? 'is-dim' : ''}`}>
+            {/* Bottom input dock with countdown timer bar */}
+            <form onSubmit={handleSubmit} className={`nl-answer-dock${phase === 'reveal' ? 'is-dim' : ''}`}>
+              <TimerBar
+                active={phase === 'playing'}
+                seconds={secondsLeft}
+                fraction={timerFraction}
+                warn={phase === 'playing' && isTimerWarn}
+              />
+
               <div className="nl-dock-row">
                 <button
                   type="button"
@@ -901,12 +966,6 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                 >
                   Pass
                 </button>
-
-                <RingClock
-                  seconds={phase === 'playing' ? secondsLeft : 30}
-                  fraction={phase === 'playing' ? timerFraction : 1}
-                  warn={phase === 'playing' && isTimerWarn}
-                />
 
                 <div className="nl-field">
                   <input
