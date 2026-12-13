@@ -85,7 +85,20 @@
 }
 
 .worldle-shake {
-  animation: worldle-shake 0.35s ease;
+  animation: worldle-shake 0.5s ease;
+}
+
+:is(.dark, [data-theme='dark']) .worldle-board {
+  color: #f8fafc;
+}
+
+:is(.dark, [data-theme='dark']) .worldle-silhouette-img {
+  filter: invert(1);
+}
+
+:is(.dark, [data-theme='dark']) .worldle-btn:not(.worldle-btn--active) {
+  background: #334155;
+  color: #e2e8f0;
 }
 
 .worldle-row-in {
