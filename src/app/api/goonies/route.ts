@@ -18,7 +18,6 @@ export const { GET, POST } = votesRoute('goonies', [
   'Lara',
   'Miki',
   'Natalia',
-  'Sean',
   'Shizhe',
   'Simon',
   'Jon',
