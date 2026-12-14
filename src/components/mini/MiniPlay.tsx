@@ -171,8 +171,8 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
       outer = hold.current
     if (!view || !box || !el || !outer || !touch || layout === 'full' || !typing || paused || run.complete) return
     const rows = puzzle.cells.length / puzzle.width
-    // A tap on a square opens the phone keyboard, so its remembered height places the grid while it slides in. Focus
-    // the page moves itself, on load or after Continue, opens no keyboard and guesses nothing.
+    // A tap on a square opens the phone keyboard, so its remembered height places the grid while it slides in. Other
+    // focus, such as on load, waits for the keyboard's own resize instead.
     let guessUntil = performance.now() - tapped.current < 800 ? performance.now() + 1000 : 0
     let frame = 0
     const unpin = () => {
@@ -200,9 +200,13 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
       const edge = keys.current
         ? keys.current.getBoundingClientRect().top - view.offsetTop
         : view.height - (open ? 0 : saved)
+      // Leaves the top margin, the gap under the bar and 12 px above the keyboard.
+      const page = document.documentElement.clientWidth,
+        side = Math.min(page * 0.8, ((edge - (bar.current?.offsetHeight ?? 0) - 24) * puzzle.width) / rows)
+      // Too little room, as in landscape, leaves the grid in the page, where it can scroll.
+      if (side < 180) return unpin()
       if (!own.current) outer.style.minHeight = `${outer.offsetHeight}px`
       own.current = true
-      const page = document.documentElement.clientWidth
       Object.assign(box.style, {
         position: 'fixed',
         top: '0',
@@ -215,9 +219,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
         background: 'var(--ink-bg)',
         transform: `translate(${view.offsetLeft}px, ${view.offsetTop}px)`,
       })
-      // Leaves the top margin, the gap under the bar and 12 px above the keyboard.
-      const room = edge - (bar.current?.offsetHeight ?? 0) - 24
-      el.style.width = `${Math.max(180, Math.min(page * 0.8, (room * puzzle.width) / rows))}px`
+      el.style.width = `${side}px`
     }
     // iOS pans the page for its keyboard after its last event has fired, so the block is placed every frame for 800 ms.
     const settle = () => {
@@ -655,9 +657,14 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                         if (run.complete || Math.hypot(t.clientX - x, t.clientY - y) > 10) return
                         e.preventDefault()
                         tapped.current = performance.now()
-                        if (document.activeElement === e.currentTarget)
-                          setDirection((d) => (d === 'Across' ? 'Down' : 'Across'))
-                        else focus(i)
+                        const input = e.currentTarget
+                        if (document.activeElement !== input) focus(i)
+                        // The square holds focus with no keyboard up, as after load or Android's back key, so the
+                        // tap opens the keyboard instead of turning the word.
+                        else if (!own.current && !siteKeys) {
+                          input.blur()
+                          input.focus({ preventScroll: true })
+                        } else setDirection((d) => (d === 'Across' ? 'Down' : 'Across'))
                       }}
                       onPointerDown={(e) => {
                         if (e.pointerType !== 'touch' && document.activeElement === e.currentTarget)

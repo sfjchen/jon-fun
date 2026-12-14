@@ -33,7 +33,7 @@ export function usePinnedBar<T extends HTMLElement>(off?: { current: boolean }) 
       // At page width the bar is as tall pinned as in place, so it is measured whenever the page is not zoomed.
       if (!zoomed) flow = el.offsetHeight
       // The bar's own spot has left the visible screen while some of the grid below it still shows.
-      const hidden = box.top < view.offsetTop - 1 && box.bottom > view.offsetTop + flow
+      const hidden = !off?.current && box.top < view.offsetTop - 1 && box.bottom > view.offsetTop + flow
       const pinned = !off?.current && (zoomed || hidden)
       // On phones the pinned bar spans the screen with its content still over the grid: iOS Safari tints its status
       // bar with a full-width bar at the top, but softly blurs a narrower one's text under it.
