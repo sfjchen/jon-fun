@@ -6,8 +6,8 @@
  * plain sticky bar slides off screen while typing, and the browser's own scroll to the focused square ignores the bar.
  * The bar is moved by writing its style straight to the page on every scroll, resize and zoom event, since waiting for
  * a React render left it a frame or more behind, off screen, while the page moved. iOS Safari pans the page for its
- * keyboard after its last event has fired, so after a focus or keyboard change the bar is also placed every frame
- * until the pan settles.
+ * keyboard after its last event has fired, so after focus enters the grid or the keyboard changes the bar is also
+ * placed every frame until the pan settles. Focus moving between squares with the keyboard up skips that loop.
  */
 import { useEffect, useRef } from 'react'
 
@@ -81,18 +81,26 @@ export function usePinnedBar<T extends HTMLElement>() {
       clearTimeout(timer)
       timer = setTimeout(reveal, 60)
     }
+    // Focus moving between squares with the keyboard already up leaves the screen as it is, so only the square check
+    // runs, not a frame loop per key.
+    const focusIn = (e: FocusEvent) => {
+      const typing = area.current?.contains(e.relatedTarget as Node | null) && view.height < window.innerHeight * 0.85
+      if (!typing) return update()
+      clearTimeout(timer)
+      timer = setTimeout(reveal, 60)
+    }
     update()
     view.addEventListener('resize', update)
     view.addEventListener('scroll', place)
     window.addEventListener('scroll', place, { passive: true })
-    document.addEventListener('focusin', update)
+    document.addEventListener('focusin', focusIn)
     return () => {
       clearTimeout(timer)
       cancelAnimationFrame(frame)
       view.removeEventListener('resize', update)
       view.removeEventListener('scroll', place)
       window.removeEventListener('scroll', place)
-      document.removeEventListener('focusin', update)
+      document.removeEventListener('focusin', focusIn)
     }
   }, [])
   return { area, bar }

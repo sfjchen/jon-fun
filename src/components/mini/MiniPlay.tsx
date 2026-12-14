@@ -172,7 +172,8 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     if (puzzle.cells[i]) {
       setActive(i)
       setDirection(d)
-      inputs.current[i]?.focus()
+      // The grid moves focus without scrolling, so the page holds still while typing across squares.
+      inputs.current[i]?.focus({ preventScroll: true })
       inputs.current[i]?.select()
     }
   }
@@ -271,7 +272,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     focus(puzzle.cells.findIndex(Boolean))
   }
   useEffect(() => {
-    if (!paused && !run.complete) inputs.current[active]?.focus()
+    if (!paused && !run.complete) inputs.current[active]?.focus({ preventScroll: true })
   }, [paused, run.complete, active])
   const status = run.complete ? 'Puzzle solved' : ''
   /**
@@ -289,6 +290,9 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
       () => {},
     )
   }
+  // A press on a clue control keeps focus in the grid, so a phone keyboard stays up instead of closing and reopening
+  // and shifting the page each time.
+  const keep = (e: { preventDefault: () => void }) => e.preventDefault()
   const tool = 'rounded-full px-3 py-2 text-sm font-medium hover:bg-[var(--ink-border)]/40 disabled:opacity-30'
   const toolbar = (
     <div className="flex items-center gap-1 border-b pb-2" style={{ borderColor: 'var(--ink-border)' }}>
@@ -318,6 +322,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
             className={tool}
             aria-pressed={pencil}
             title="Pencil: gray, tentative letters"
+            onPointerDown={keep}
             style={pencil ? { background: 'var(--ink-text)', color: 'var(--ink-bg)' } : undefined}
             onClick={() => setPencil((v) => !v)}
           >
@@ -381,17 +386,22 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
           ref={bar}
           role="status"
           aria-live="polite"
-          className="flex min-h-12 items-center gap-1 rounded-lg px-1 text-sm font-medium"
+          className="flex h-16 items-center gap-1 rounded-lg px-1 text-sm leading-tight font-medium"
           style={{ background: '#a7d8ff', color: '#111' }}
         >
           {status ? (
             <span className="flex-1 px-2 text-center font-semibold">{status}</span>
           ) : (
             <>
-              <button className="min-w-10 px-2 py-2 text-xl" aria-label="Previous clue" onClick={() => nextClue(-1)}>
+              <button
+                className="min-w-10 px-2 py-2 text-xl"
+                aria-label="Previous clue"
+                onPointerDown={keep}
+                onClick={() => nextClue(-1)}
+              >
                 ‹
               </button>
-              <span className="flex-1">
+              <span className="line-clamp-3 flex-1">
                 {message || (
                   <>
                     <strong>
@@ -402,7 +412,12 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                   </>
                 )}
               </span>
-              <button className="min-w-10 px-2 py-2 text-xl" aria-label="Next clue" onClick={() => nextClue(1)}>
+              <button
+                className="min-w-10 px-2 py-2 text-xl"
+                aria-label="Next clue"
+                onPointerDown={keep}
+                onClick={() => nextClue(1)}
+              >
                 ›
               </button>
             </>
@@ -443,7 +458,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                     spellCheck={false}
                     readOnly={run.complete}
                     value={rebus?.index === i ? rebus.draft : run.entries[i]}
-                    className="h-full w-full min-w-0 bg-transparent pt-2 text-center text-xl font-semibold outline-offset-[-3px]"
+                    className={`h-full w-full min-w-0 bg-transparent pt-2 text-center text-xl font-semibold outline-offset-[-3px] selection:bg-transparent ${rebus?.index === i ? '' : 'caret-transparent'}`}
                     style={{
                       color: wrong.includes(i)
                         ? '#e63333'
@@ -621,8 +636,14 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                     <button
                       className="w-full rounded p-1 text-left hover:underline"
                       aria-pressed={clue === c}
+                      onPointerDown={keep}
                       style={{ background: clue === c ? 'var(--ink-bg)' : undefined }}
-                      onClick={() => focus(c.cells.find((i) => !run.entries[i]) ?? c.cells[0]!, d)}
+                      onClick={() => {
+                        const i = c.cells.find((i) => !run.entries[i]) ?? c.cells[0]!
+                        focus(i, d)
+                        // The list sits below the grid and the square may already hold focus, so it scrolls back.
+                        inputs.current[i]?.scrollIntoView({ block: 'nearest' })
+                      }}
                     >
                       <strong>{c.number}.</strong> {c.text}
                     </button>
