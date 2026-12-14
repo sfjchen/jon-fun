@@ -1,0 +1,329 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-14",
+  "sourceDate": "2026-12-14",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-14.json",
+  "payload": {
+    "countryCode": "GH",
+    "landmarkData": {
+      "landmarkCode": 387,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "BF",
+        "CI",
+        "TG"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 261,
+            "name": "Accra",
+            "acceptedNames": [
+              "Accra",
+              "Acra",
+              "アクラ",
+              "Akra"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-261"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Accra",
+        "toCountryCode": "TG",
+        "toCountryName": "Togo",
+        "toCapitalName": "Lomé",
+        "targetBearingDeg": 68,
+        "targetDistanceKm": 169
+      },
+      "flag": {
+        "choices": [
+          "BJ",
+          "GN",
+          "LR",
+          "CI",
+          "BF",
+          "NG",
+          "TG",
+          "GH"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "arabLeague",
+            "nato",
+            "isTerritory",
+            "inCommonwealth"
+          ],
+          "answer": "inCommonwealth"
+        },
+        "general": {
+          "question": "Brightly patterned _______ cloth from Ghana is worn at major celebrations and has become a global symbol of African heritage.",
+          "choices": [
+            "Tartan",
+            "Kente",
+            "Aloha",
+            "Tweed"
+          ],
+          "answer": "Kente"
+        },
+        "history": {
+          "question": "Before gaining independence from Britain, the territory of present-day Ghana was officially known as the _______ Coast.",
+          "choices": [
+            "Gold",
+            "Grain",
+            "Ivory",
+            "Pepper"
+          ],
+          "answer": "Gold"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 387,
+        "imageCode": 1,
+        "name": "Kwame Nkrumah Mausoleum",
+        "imageChoices": [
+          {
+            "landmarkCode": 250,
+            "imageCode": 1,
+            "countryCode": "HR",
+            "name": "Plitvice Lakes National Park"
+          },
+          {
+            "landmarkCode": 650,
+            "imageCode": 1,
+            "countryCode": "FM",
+            "name": "Chuuk Lagoon"
+          },
+          {
+            "landmarkCode": 387,
+            "imageCode": 1,
+            "countryCode": "GH",
+            "name": "Kwame Nkrumah Mausoleum"
+          },
+          {
+            "landmarkCode": 407,
+            "imageCode": 1,
+            "countryCode": "GP",
+            "name": "Jardin Botanique de Deshaies"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 1061,
+            "imageCode": 1,
+            "countryCode": "GG",
+            "name": "Victoria Tower"
+          },
+          {
+            "landmarkCode": 298,
+            "imageCode": 1,
+            "countryCode": "EC",
+            "name": "Basilica del Voto Nacional"
+          },
+          {
+            "landmarkCode": 523,
+            "imageCode": 1,
+            "countryCode": "KZ",
+            "name": "Palace of Peace and Reconciliation"
+          },
+          {
+            "landmarkCode": 261,
+            "imageCode": 1,
+            "countryCode": "CW",
+            "name": "Klein Curaçao"
+          },
+          {
+            "landmarkCode": 387,
+            "imageCode": 1,
+            "countryCode": "GH",
+            "name": "Kwame Nkrumah Mausoleum"
+          },
+          {
+            "landmarkCode": 438,
+            "imageCode": 1,
+            "countryCode": "HM",
+            "name": "Atlas Cove"
+          },
+          {
+            "landmarkCode": 110,
+            "imageCode": 1,
+            "countryCode": "BE",
+            "name": "Gravensteen"
+          },
+          {
+            "landmarkCode": 1081,
+            "imageCode": 1,
+            "countryCode": "PK",
+            "name": "Mazar-e-Quaid"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "IN",
+          "GH",
+          "IT",
+          "NP",
+          "PM",
+          "VC",
+          "ES",
+          "WS"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "twi",
+            "name": "Asante Twi",
+            "percentage": 16,
+            "phrase": "Me din de"
+          },
+          {
+            "code": "ewe",
+            "name": "Ewe",
+            "percentage": 14,
+            "phrase": "Nɔɔyɛ la me"
+          }
+        ],
+        "choices": [
+          {
+            "code": "ful",
+            "name": "Fulani"
+          },
+          {
+            "code": "mzn",
+            "name": "Mazanderani"
+          },
+          {
+            "code": "tts",
+            "name": "Isan"
+          },
+          {
+            "code": "ewe",
+            "name": "Ewe"
+          },
+          {
+            "code": "mdh",
+            "name": "Maguindanao"
+          },
+          {
+            "code": "hil",
+            "name": "Hiligaynon"
+          },
+          {
+            "code": "twi",
+            "name": "Asante Twi"
+          },
+          {
+            "code": "nrf",
+            "name": "Guernésiais"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 3604,
+        "bracket": "$2.5K - $7.5K",
+        "comparisonCountries": [
+          {
+            "code": "CI",
+            "name": "Côte d'Ivoire",
+            "gdpPerCapita": 3264
+          },
+          {
+            "code": "TG",
+            "name": "Togo",
+            "gdpPerCapita": 1050
+          },
+          {
+            "code": "BF",
+            "name": "Burkina Faso",
+            "gdpPerCapita": 1320
+          },
+          {
+            "code": "GH",
+            "name": "Ghana",
+            "gdpPerCapita": 3604
+          }
+        ],
+        "highestCode": "GH"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 35039451,
+          "bracket": "35+ million",
+          "choices": [
+            "< 15 million",
+            "15 - 25 million",
+            "25 - 35 million",
+            "35+ million"
+          ]
+        },
+        "currency": {
+          "name": "Cedi",
+          "choices": [
+            "Kyat",
+            "Cedi",
+            "Dinar",
+            "Franc"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 261,
+          "name": "Accra",
+          "population": 1782150
+        },
+        {
+          "index": 262,
+          "name": "Kumasi",
+          "population": 443981
+        },
+        {
+          "index": 264,
+          "name": "Tamale",
+          "population": 374744
+        },
+        {
+          "index": 957,
+          "name": "Obuasi",
+          "population": 175043
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "GN",
+            "name": "Guinea",
+            "size": 245857
+          },
+          {
+            "code": "GH",
+            "name": "Ghana",
+            "size": 238533
+          }
+        ],
+        "largestCode": "GN"
+      }
+    }
+  }
+}

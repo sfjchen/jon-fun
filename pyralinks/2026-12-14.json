@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-14",
+  "sourceDate": "2026-12-14",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "plea"
+      },
+      {
+        "text": "ser",
+        "clue": "person or thing that keeps others happy"
+      },
+      {
+        "text": "sure",
+        "clue": "feeling of happy enjoyment or delight"
+      },
+      {
+        "text": "mons",
+        "clue": "religious speeches or lectures on morality"
+      },
+      {
+        "text": "ve",
+        "clue": "provide food; perform a duty or function for others"
+      },
+      {
+        "text": "st",
+        "clue": "most certain or confident"
+      },
+      {
+        "text": "ty",
+        "clue": "formal guarantee or pledge against a loss"
+      },
+      {
+        "text": "ieur",
+        "clue": "French form of address for a man"
+      },
+      {
+        "text": "ters",
+        "clue": "frightening imaginary creatures; very cruel people"
+      },
+      {
+        "text": "hicle",
+        "clue": "machine that carries people or goods, like a car"
+      },
+      {
+        "text": "rtical",
+        "clue": "standing or pointing straight up and down"
+      },
+      {
+        "text": "iff",
+        "clue": "rigid and hard to bend or move"
+      },
+      {
+        "text": "are",
+        "clue": "look at steadily for a long time"
+      },
+      {
+        "text": "pical",
+        "clue": "usual, expected, or ordinary"
+      },
+      {
+        "text": "ranny",
+        "clue": "cruel and oppressive government or rule"
+      }
+    ]
+  }
+}

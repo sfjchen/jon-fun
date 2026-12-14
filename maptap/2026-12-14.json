@@ -1,0 +1,152 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 906,
+  "sourceDate": "2026-12-14",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December14.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-14-iyengar",
+        "title": "Six Months in Pune",
+        "name": "Pune, Maharashtra, India",
+        "orangeText": "There's an 8th-century temple here, carved out of solid rock.",
+        "showTriviaPicture": "./assets/December14/yoga1.jpeg",
+        "credit": "Iyengar Yoga London",
+        "p2": "./assets/December14/yoga2.jpeg",
+        "c2": "Instagram / Ryanleier",
+        "p3": "./assets/December14/yoga3.jpeg",
+        "c3": "Iyengar Yoga London",
+        "p4": "./assets/December14/yoga3.jpeg",
+        "c4": "Iyengar Yoga London",
+        "p5": "./assets/December14/yoga2.jpeg",
+        "c5": "Instagram / Ryanleier",
+        "lat": 18.5204,
+        "lng": 73.8567,
+        "labelLat": 25,
+        "labelLng": 100,
+        "trivia": "Bellur Krishnamachar Sundararaja Iyengar, born December 14, 1918, in Bellur, India. Iyengar was the 11th of 13 children, born into a poor family. It was the middle of an influenza pandemic, and he was a sickly child. He suffered from malaria, tuberculosis, typhoid fever, and malnutrition. His father died when he was 9.(p)At 15, he went to live with his brother-in-law, Tirumalai Krishnamacharya, a yoga teacher in Mysore. He began practicing yoga ... he wasn't very good at it. He couldn't touch his toes.(p)In 1937, a yoga club in Pune asked his brother-in-law to send a senior student to teach yoga for 6 months. No one wanted to go ... they sent Iyengar. He was 18. He barely spoke the local language, had little money, and he had only been learning for a few years. (p)His new students were stronger and older ... and they laughed at him. He practiced. Every day, sometimes all day. He experimented with new postures, and developed his own approach. He'd use everyday things (a belt, rope, block, or blankets) to help people who were too stiff or injured to perform traditional poses.(p)Iyengar began traveling internationally to teach. In 1966, he published \"Light on Yoga\", a guide to more than 200 postures. It became an international bestseller and introduced yoga to millions. In 1975, he opened a yoga institute in Pune. Students came from around the world to study with him. He continued practicing into his 90s.(n)(n)\"You do not need to seek freedom in some distant land, for it exists within your own body, heart, mind, and soul.\"",
+        "sources": [
+          "https://iyengaryogalondon.co.uk/how-yoga-transformed-me-by-bks-iyengar/",
+          "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/iyengar-b-k-s",
+          "https://en.wikipedia.org/wiki/B._K._S._Iyengar"
+        ]
+      },
+      {
+        "id": "2026-12-14-jack",
+        "title": "Signalman Jack",
+        "name": "Gqeberha, South Africa",
+        "orangeText": "Called Port Elizabeth until 2021, now named for its river.",
+        "showTriviaPicture": "./assets/December14/jack1.jpeg",
+        "credit": "South African Railways Archives",
+        "p2": "./assets/December14/jack1.jpeg",
+        "c2": "South African Railways Archives",
+        "p3": "./assets/December14/jack2.jpeg",
+        "c3": "Cape Archives",
+        "p4": "./assets/December14/jack3.jpeg",
+        "c4": "Unknown, before 1890",
+        "p5": "./assets/December14/jack4.jpeg",
+        "c5": "Cape Archives",
+        "lat": -33.9581,
+        "lng": 25.6,
+        "labelLat": 45,
+        "labelLng": 30,
+        "trivia": "Happy Monkey Day!(n)(n)James Wide, born ~1850 in Burlescombe, Devon, England. He emigrated to South Africa, and joined the Cape Government Railways. His nickname was \"Jumper\" because he liked to leap between moving railway cars. One day, that went wrong. He fell beneath a train and lost both legs.(p)He survived, and the railway gave him a new job operating signals at a railway station in Uitenhage, near Gqeberha. One day, James saw a baboon leading an ox wagon at a local market. He was amazed at how well the animal followed commands.(n)(n)He bought the baboon and named him Jack. He trained Jack to push him on a trolley along the tracks between his home and the railway station.(p)James's job was to operate levers that controlled the railway signals. Different whistle blasts from approaching trains told him which levers to pull. Jack watched carefully, and learned to recognize the whistles and operate the levers himself. Eventually, James trusted Jack to do much of the work.(p)One day, a passenger saw a baboon operating the railway signals and complained. Railway officials investigated. Apparently, they tested Jack, and he performed so well that they officially employed him. They paid him 20 cents a day and half a bottle of beer each week.(p)James and Jack worked together for 9 years, until Jack died of tuberculosis in 1890. Thirty years later, James still couldn't talk about Jack without crying. He said his days with Jack were among the happiest of his life.",
+        "sources": [
+          "https://archive.org/details/naturalhistoryof01fitziala",
+          "https://en.wikipedia.org/wiki/Jack_(baboon)"
+        ]
+      },
+      {
+        "id": "2026-12-14-gray",
+        "title": "Fred's Promise",
+        "name": "Montgomery, Alabama, USA",
+        "orangeText": "Had America's first citywide electric streetcars, in 1886.",
+        "showTriviaPicture": "./assets/December14/fred1.jpeg",
+        "credit": "Martin Luther King Jr. Research & Education Inst.",
+        "p2": "./assets/December14/fred1.jpeg",
+        "c2": "Martin Luther King Jr. Research & Education Inst.",
+        "p3": "./assets/December14/fred2.jpeg",
+        "c3": "Wikipedia",
+        "p4": "./assets/December14/fred3.jpeg",
+        "c4": "National Portrait Gallery - Smithsonian Institution",
+        "lat": 32.3792,
+        "lng": -86.3077,
+        "labelLat": 40,
+        "labelLng": -115,
+        "trivia": "Fred David Gray, born December 14, 1930, in Montgomery, Alabama. His father died when he was young, leaving his mother to raise 5 children. She wanted Fred to become a preacher, and sent him to a religious boarding school in Nashville. He went to college, and studied law.(p)In law school, he promised himself that he would return to Alabama and \"destroy everything segregated I could find\". In 1954, at 23, he moved back to Alabama and opened a law office. There were few Black lawyers in Alabama at the time.(p)The next year, a 15-year-old girl named Claudette Colvin was arrested for refusing to give up her seat on a bus to a white passenger. Fred defended her. 9 months later, Rosa Parks was arrested for doing the same thing. Fred was her lawyer, too.(p)Rosa's arrest triggered the Montgomery Bus Boycott, and Fred became the movement's chief lawyer. He filed a federal lawsuit challenging segregated buses, and won. That case would eventually go to the Supreme Court, which, without hearing arguments, upheld the ruling against segregation.(p)In 1972, Americans learned that the US government had spent 40 years studying hundreds of Black men with syphilis in Tuskegee ... syphilis can be cured by penicillin, but even after that was available, the government continued its study rather than provide a cure. Fred represented the victims and secured millions for them in a settlement.(p)Fred also fulfilled his mother's dream. Alongside his legal career, he served for decades as a Christian minister. In 2021, Montgomery renamed the street where Fred had grown up. It had been named for Jefferson Davis, president of the Confederacy. Today, it's Fred D. Gray Avenue.",
+        "sources": [
+          "https://encyclopediaofalabama.org/article/fred-gray/",
+          "https://www.wlrn.org/2021-10-26/montgomery-ala-drops-confederate-street-name-to-honor-famed-civil-rights-attorney",
+          "https://case.edu/news/how-fred-d-grays-time-case-western-reserve-helped-shape-civil-rights-legend"
+        ]
+      },
+      {
+        "id": "2026-12-14-deira",
+        "title": "Girls Don't Become Pilots",
+        "name": "Paramaribo, Suriname",
+        "orangeText": "A synagogue and a mosque stand side by side downtown.",
+        "showTriviaPicture": "./assets/December14/astrid1.jpeg",
+        "credit": "Communicatie Dienst Suriname / CC BY 3.0",
+        "p2": "./assets/December14/astrid1.jpeg",
+        "c2": "Communicatie Dienst Suriname / CC BY 3.0",
+        "p3": "./assets/December14/astrid2.jpeg",
+        "c3": "News Source Guyana",
+        "p4": "./assets/December14/astrid2.jpeg",
+        "c4": "News Source Guyana",
+        "lat": 5.852,
+        "lng": -55.2038,
+        "labelLat": 20,
+        "labelLng": -28,
+        "trivia": "Astrid Deira, born December 14, 1968, in Paramaribo, Suriname. Her father worked for Surinam Airways, and Astrid grew up fascinated by airplanes. When she was 8, she told her teacher she wanted to become a pilot. The teacher replied, \"Girls don't become pilots, girls become stewardesses.\" (p)She went home crying. Her mother told her, \"if you want to be a pilot, you will be a pilot.\" In 1987, she got a job at Surinam Airways ... doing paperwork. But she had a plan. She saved her money to pay for flying lessons. In 1991, she moved to Miami to go to flight school ... but then lost her scholarship. She sold shaved ice on Miami Beach, worked as a translator, washed airplanes, and continued her training.(p)In 1993, she began flying small aircraft into Suriname's interior and eventually she became a flight instructor. In 2003, she qualified to fly the MD-82, and later she became a co-pilot on the enormous Airbus A340.(p)On April 12, 2014, Astrid landed a Boeing 737 at Cheddi Jagan International Airport in Guyana, becoming the first Surinamese woman to command a jet airliner. She was 45 years old, and had spent 27 years working her way up to captain.",
+        "sources": [
+          "https://dwtonline.com/gezagvoerder-astrid-deira-van-meisjesdroom-tot-gezagvoerder-bij-slm/",
+          "https://kaieteurnewsonline.com/2014/04/13/surinames-first-female-pilot-in-command-makes-inaugural-flight-to-cjia/",
+          "https://nl.wikipedia.org/wiki/Astrid_Deira"
+        ]
+      },
+      {
+        "id": "2026-12-14-toyama",
+        "title": "Grapes in the Sand",
+        "name": "Ordos, Inner Mongolia, China",
+        "orangeText": "The name means \"many palaces\" in Mongolian.",
+        "showTriviaPicture": "./assets/December14/seiei1.jpeg",
+        "credit": "Global Times",
+        "p2": "./assets/December14/seiei2.jpeg",
+        "c2": "Suicasmo / CC BY-SA 4.0",
+        "p3": "./assets/December14/seiei2.jpeg",
+        "c3": "Suicasmo / CC BY-SA 4.0",
+        "p4": "./assets/December14/seiei3.jpeg",
+        "c4": "China Daily UK",
+        "p5": "./assets/December14/seiei4.jpeg",
+        "c5": "China Daily UK",
+        "lat": 39.6086,
+        "lng": 109.781,
+        "labelLat": 45,
+        "labelLng": 160,
+        "trivia": "Seiei Toyama, born December 14, 1906, in a village at the foot of Mount Fuji, in Japan. His family ran a small, poor Buddhist temple. They often went hungry when he was a boy ... that probably sparked his interest in farming. (p)In 1935, he traveled to China to study agriculture. He discovered that grapes could grow surprisingly well in desert sand, as long as they had water. But when Japan invaded China, he returned home. For decades, he taught at Tottori University, while testing and learning how to grow crops in sandy soil.(p)In 1972, at 65, Seiei retired. In 1979, he returned to China. In 1990, at 83, he began working in the deserts of Inner Mongolia. The area was fighting desertification ... the environment was decaying, and blowing sand was destroying crops. (p)His plan? Plant trees. Millions of them. He recruited Japanese volunteers who paid their own way to China. They brought shovels and wheelbarrows to work alongside local people.(p)In 1996, a flood destroyed ~a million of their poplar trees. Seiei refused to give up. By 2003, his volunteer crew had grown to thousands of people, and together, they had planted over 3 million trees. They transformed thousands of acres of barren land into fertile farmland for grapes, apples, and pears.(p)Seiei saw planting trees as a way for Japanese people to make amends for World War II. \"I am making atonement, and more importantly, paying a debt of gratitude.\"",
+        "sources": [
+          "https://rmaward.asia/rmawardees/toyama-seiei/",
+          "https://www.mfa.gov.cn/eng./zy/jj/zggcddwjw100ggs/gg/202406/t20240606_11377978.html"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-14-iyengar",
+      "2026-12-14-jack",
+      "2026-12-14-gray",
+      "2026-12-14-deira",
+      "2026-12-14-toyama"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

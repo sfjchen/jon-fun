@@ -1,0 +1,35 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 141,
+  "sourceDate": "2026-12-14",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q747",
+        "prompt": "If you straightened out the tube of a standard B-flat tuba, how long would it be?",
+        "unit": "feet",
+        "answer": 31,
+        "source": "Yamaha tuba guide",
+        "qualifier": "A four-valve B-flat tuba, the big one most bands use. Count every loop of pipe, the valve loops included."
+      },
+      {
+        "id": "q763",
+        "prompt": "Cristiano Ronaldo was the world's highest-paid athlete of 2025. How much did he earn per minute in 2025?",
+        "unit": "dollars",
+        "answer": 495,
+        "source": "Sportico highest-paid athletes, 2025",
+        "qualifier": "Salary and sponsors together."
+      },
+      {
+        "id": "q761",
+        "prompt": "In 2025, how long did it take Toyota to build as many cars as Ferrari delivered in the whole year?",
+        "unit": "hours",
+        "answer": 12,
+        "source": "Toyota and Ferrari FY2025 results",
+        "qualifier": "Averaged around the clock over the year, Toyota and Lexus brands only."
+      }
+    ]
+  }
+}

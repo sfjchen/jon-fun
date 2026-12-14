@@ -1,0 +1,359 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 58,
+  "sourceDate": "2026-12-14",
+  "sourceUrl": "https://playplain.app/archive/58",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year was Roblox released to the public?",
+        "reveal": "Round 1 · Guess the Year\nIn what year was Roblox released to the public?\nThe answer\n2006\nIt launched on 1 September 2006, a date Roblox still celebrates as its birthday. Early on it was called DynaBlocks."
+      },
+      {
+        "prompt": "How many different sports were at the 2026 Winter Olympics?",
+        "reveal": "Round 2 · Olympics & World Cup\nHow many different sports were at the 2026 Winter Olympics?\nThe answer\n8 sports\nThey were split into 16 disciplines with 116 medal events, and ski mountaineering made its Olympic debut."
+      },
+      {
+        "prompt": "What is the fastest speed ever recorded in a Formula 1 race?",
+        "reveal": "Round 3 · Sport by Numbers\nWhat is the fastest speed ever recorded in a Formula 1 race?\nThe answer\n373 km/h\nValtteri Bottas hit it in a Williams at the 2016 Mexican Grand Prix, where the thin air 2,240 m up means less drag."
+      },
+      {
+        "prompt": "How much does the cheapest new Rolex cost in the US?",
+        "reveal": "Round 4 · What It Sold For · Golden Round\nHow much does the cheapest new Rolex cost in the US?\nThe answer\n$6.2K\nIt's the 28 mm Oyster Perpetual in steel. The 34 mm version costs $6,450."
+      },
+      {
+        "prompt": "How many people live in New York City (city proper area)?",
+        "reveal": "Round 5 · Everyday Numbers\nHow many people live in New York City (city proper area)?\nThe answer\n8.58M people\nThat’s the Census Bureau’s estimate for July 2025. The 2020 census counted 8,804,190."
+      },
+      {
+        "prompt": "How many different people had reached the top of Everest by the end of 2025?",
+        "reveal": "Round 6 · Landmarks by Numbers\nHow many different people had reached the top of Everest by the end of 2025?\nThe answer\n7,563 people\nTogether they reached the top 13,737 times, because many Nepali guides climb it again and again."
+      },
+      {
+        "prompt": "Which country produces the most coffee?",
+        "reveal": "Round 7 · Coffee Production · Finale\nWhich country produces the most coffee?\nTarget 3405267\nBest answer\nBrazil\nDialed\n3405267",
+        "answerTable": {
+          "puzzleId": "2026-12-14",
+          "roundIndex": 6,
+          "categoryId": "country-coffee",
+          "answers": [
+            {
+              "id": "bra",
+              "name": "Brazil",
+              "value": 3405267,
+              "tier": "dialed",
+              "points": 100,
+              "aka": [
+                "Brasil"
+              ]
+            },
+            {
+              "id": "vnm",
+              "name": "Vietnam",
+              "value": 1956782,
+              "tier": "cold",
+              "points": 33
+            },
+            {
+              "id": "idn",
+              "name": "Indonesia",
+              "value": 760192,
+              "tier": "miss",
+              "points": 5
+            },
+            {
+              "id": "col",
+              "name": "Colombia",
+              "value": 680858,
+              "tier": "miss",
+              "points": 4
+            },
+            {
+              "id": "eth",
+              "name": "Ethiopia",
+              "value": 559400,
+              "tier": "miss",
+              "points": 3,
+              "aka": [
+                "Abyssinia"
+              ]
+            },
+            {
+              "id": "hnd",
+              "name": "Honduras",
+              "value": 384361,
+              "tier": "miss",
+              "points": 1
+            },
+            {
+              "id": "uga",
+              "name": "Uganda",
+              "value": 384000,
+              "tier": "miss",
+              "points": 1
+            },
+            {
+              "id": "per",
+              "name": "Peru",
+              "value": 369551,
+              "tier": "miss",
+              "points": 1
+            },
+            {
+              "id": "ind",
+              "name": "India",
+              "value": 332848,
+              "tier": "miss",
+              "points": 1,
+              "aka": [
+                "Bharat"
+              ]
+            },
+            {
+              "id": "caf",
+              "name": "Central African Republic",
+              "value": 316108,
+              "tier": "miss",
+              "points": 1,
+              "aka": [
+                "CAR"
+              ]
+            },
+            {
+              "id": "gtm",
+              "name": "Guatemala",
+              "value": 225327,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "gin",
+              "name": "Guinea",
+              "value": 200000,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Guinea-Conakry"
+              ]
+            },
+            {
+              "id": "mex",
+              "name": "Mexico",
+              "value": 194916,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "lao",
+              "name": "Laos",
+              "value": 177662,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Lao PDR",
+                "Lao People's Democratic Republic"
+              ]
+            },
+            {
+              "id": "nic",
+              "name": "Nicaragua",
+              "value": 143337,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "chn",
+              "name": "China",
+              "value": 108000,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "PRC",
+                "People's Republic of China",
+                "Mainland China"
+              ]
+            },
+            {
+              "id": "civ",
+              "name": "Ivory Coast",
+              "value": 91327,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Côte d'Ivoire"
+              ]
+            },
+            {
+              "id": "cri",
+              "name": "Costa Rica",
+              "value": 78822,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "tza",
+              "name": "Tanzania",
+              "value": 62917,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "United Republic of Tanzania"
+              ]
+            },
+            {
+              "id": "cod",
+              "name": "DR Congo",
+              "value": 62217,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Democratic Republic of the Congo",
+                "Democratic Republic of Congo",
+                "Congo-Kinshasa",
+                "Zaire"
+              ]
+            },
+            {
+              "id": "ven",
+              "name": "Venezuela",
+              "value": 56381,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Bolivarian Republic of Venezuela"
+              ]
+            },
+            {
+              "id": "mdg",
+              "name": "Madagascar",
+              "value": 49344,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "ken",
+              "name": "Kenya",
+              "value": 48700,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "png",
+              "name": "Papua New Guinea",
+              "value": 45371,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "PNG"
+              ]
+            },
+            {
+              "id": "slv",
+              "name": "El Salvador",
+              "value": 32326,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "yem",
+              "name": "Yemen",
+              "value": 30291,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "phl",
+              "name": "Philippines",
+              "value": 30023,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "rwa",
+              "name": "Rwanda",
+              "value": 27104,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "khm",
+              "name": "Cambodia",
+              "value": 24266,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Kampuchea"
+              ]
+            },
+            {
+              "id": "bol",
+              "name": "Bolivia",
+              "value": 23579,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Plurinational State of Bolivia"
+              ]
+            },
+            {
+              "id": "dom",
+              "name": "Dominican Republic",
+              "value": 23446,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "tgo",
+              "name": "Togo",
+              "value": 22895,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "ago",
+              "name": "Angola",
+              "value": 20071,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "tha",
+              "name": "Thailand",
+              "value": 16575,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Siam"
+              ]
+            },
+            {
+              "id": "pan",
+              "name": "Panama",
+              "value": 12760,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "mwi",
+              "name": "Malawi",
+              "value": 11000,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Nyasaland"
+              ]
+            }
+          ],
+          "counts": {
+            "dialed": 1,
+            "close": 0,
+            "warm": 0,
+            "cold": 1,
+            "miss": 34
+          }
+        }
+      }
+    ]
+  }
+}

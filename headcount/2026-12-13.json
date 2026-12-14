@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 54,
+  "sourceDate": "2026-12-13",
+  "sourceUrl": "https://headcountgame.com/archive/54",
+  "payload": {
+    "date": "2026-12-13",
+    "party": {
+      "date": "2026-12-13",
+      "number": 54,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Bedroom window at night: open or closed?",
+          "options": [
+            "Closed",
+            "Open"
+          ],
+          "crowd": [
+            75,
+            25
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which would you rather never feel again?",
+          "options": [
+            "Tiredness",
+            "Boredom",
+            "Hunger",
+            "Cold"
+          ],
+          "crowd": [
+            40,
+            24,
+            20,
+            16
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many pets live in your home? (0 if none)",
+          "unit": "pets",
+          "median": 1
+        },
+        {
+          "type": "underdog",
+          "text": "Who last walked in on you naked or changing?",
+          "options": [
+            "Family",
+            "A roommate (flatmate) or friend",
+            "Nobody, it's never happened",
+            "A stranger"
+          ],
+          "crowd": [
+            45,
+            31,
+            21,
+            3
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How do you eat a kiwi?",
+          "options": [
+            "Scoop it",
+            "Don't eat kiwi",
+            "Peel it",
+            "Skin and all"
+          ],
+          "crowd": [
+            38,
+            30,
+            21,
+            11
+          ]
+        }
+      ]
+    }
+  }
+}

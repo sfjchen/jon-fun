@@ -1,0 +1,6809 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 50,
+  "sourceDate": "2026-12-14",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Films",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a Batman movie. Gotham's calling.",
+        "accepted": [
+          "film:dark knight",
+          "film:=batman",
+          "film:lego batman movie",
+          "film:lego dc comics super heroes",
+          "film:scooby doo",
+          "new:batman-begins",
+          "new:batman-knightfall",
+          "new:batman-returns",
+          "new:batman-v-superman-dawn-of-justice",
+          "new:batman-vs-tmnt",
+          "new:doom-that-csme-to-gotham",
+          "new:son-of-batman",
+          "new:soul-of-the-dragon",
+          "new:the-dark-knight",
+          "new:the-dark-knight-rises"
+        ],
+        "publisherQuestion": {
+          "text": "Name a Batman movie. Gotham's calling.",
+          "short": "A Batman movie",
+          "seconds": 25,
+          "accept": [
+            "film:Q163872",
+            "film:Q166262",
+            "film:Q23013169"
+          ],
+          "obvious": [
+            "film:Q163872"
+          ],
+          "top": [
+            "The Dark Knight",
+            "Batman Begins",
+            "The Lego Batman Movie"
+          ],
+          "obviousName": "The Dark Knight",
+          "says": {
+            "film:Q42759035": "That one belongs to the Joker. No Batman in it.",
+            "film:Q108628759": "That one belongs to the Joker. No Batman in it.",
+            "film:Q20501835": "He's in it, but it's the whole team's movie.",
+            "film:Q94998134": "He's in it, but it's the whole team's movie.",
+            "film:Q18604504": "He drops by, but it's the villains' movie.",
+            "film:Q23562553": "He's in it, but it's the Flash's movie.",
+            "film:Q2608065": "He's in it, but it's Emmet's movie.",
+            "film:Q115760": "Her movie. He never shows up."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a movie with the Joker in it. Why so serious?",
+        "accepted": [
+          "film:joker",
+          "film:dark knight",
+          "film:suicide squad",
+          "film:=batman",
+          "film:lego batman movie",
+          "film:zack snyders justice league",
+          "film:injustice",
+          "film:lego dc comics super heroes",
+          "film:scooby doo",
+          "film:teen titans go to the movies",
+          "new:joker-folie-a-deux",
+          "new:other-tv-q1339570",
+          "new:the-dark-knight"
+        ],
+        "publisherQuestion": {
+          "text": "Name a movie with the Joker in it. Why so serious?",
+          "short": "The Joker is in it",
+          "seconds": 25,
+          "accept": [
+            "film:Q42759035",
+            "film:Q163872",
+            "film:Q18604504",
+            "film:Q116852",
+            "film:Q23013169",
+            "film:Q94998134"
+          ],
+          "obvious": [
+            "film:Q42759035"
+          ],
+          "top": [
+            "Joker",
+            "The Dark Knight",
+            "Suicide Squad",
+            "Batman",
+            "The Lego Batman Movie",
+            "Zack Snyder's Justice League"
+          ],
+          "obviousName": "Joker",
+          "says": {
+            "film:Q166262": "Only his playing card, right at the end.",
+            "film:Q189330": "He's gone by then.",
+            "film:Q189054": "The Penguin and Catwoman. He sat this one out.",
+            "film:Q221345": "The Riddler and Two-Face. He sat this one out.",
+            "film:Q276523": "Mr. Freeze and Poison Ivy. He sat this one out.",
+            "film:Q14772351": "Only his writing on a suit.",
+            "film:Q57177410": "Harley, right after he dumped her."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a movie directed by Christopher Nolan. Bring a notebook.",
+        "accepted": [
+          "film:following",
+          "film:insomnia",
+          "film:dark knight",
+          "film:interstellar",
+          "film:inception",
+          "film:=batman",
+          "film:oppenheimer",
+          "film:prestige",
+          "film:memento",
+          "film:odyssey",
+          "film:dunkirk",
+          "film:tenet",
+          "new:the-dark-knight",
+          "new:the-dark-knight-rises"
+        ],
+        "publisherQuestion": {
+          "text": "Name a movie directed by Christopher Nolan. Bring a notebook.",
+          "short": "Directed by Christopher Nolan",
+          "seconds": 25,
+          "accept": [
+            "film:Q685817",
+            "film:Q429969",
+            "film:Q163872",
+            "film:Q13417189",
+            "film:Q25188",
+            "film:Q166262",
+            "film:Q108839994",
+            "film:Q46551",
+            "film:Q190525",
+            "film:Q131547207",
+            "film:Q21935651",
+            "film:Q63985561"
+          ],
+          "obvious": [
+            "film:Q108839994",
+            "film:Q25188",
+            "film:Q13417189"
+          ],
+          "top": [
+            "Following",
+            "Insomnia",
+            "The Dark Knight",
+            "Interstellar",
+            "Inception",
+            "Batman Begins",
+            "Oppenheimer",
+            "The Prestige"
+          ],
+          "obviousName": "Oppenheimer",
+          "says": {
+            "film:Q210364": "That's Martin Scorsese's.",
+            "film:Q18002795": "That's Alejandro Iñárritu's.",
+            "film:Q622769": "He produced it. Zack Snyder directed.",
+            "film:Q20382729": "That's Denis Villeneuve's.",
+            "film:Q60834962": "That's Denis Villeneuve's.",
+            "film:Q21500755": "That's Denis Villeneuve's.",
+            "film:Q645735": "The other magician film of 2006. Not his.",
+            "film:Q10384115": "He produced it. Wally Pfister directed.",
+            "film:Q42759035": "That's Todd Phillips's.",
+            "film:Q61117344": "That's Matt Reeves's."
+          }
+        }
+      },
+      {
+        "prompt": "Name a movie about a real person's life. True story. Fine.",
+        "accepted": [
+          "film:oppenheimer",
+          "film:bohemian rhapsody",
+          "film:elvis",
+          "film:rocketman",
+          "film:social network",
+          "film:wolf of wall street",
+          "film:napoleon",
+          "film:walk the line",
+          "film:schindlers list",
+          "film:gandhi",
+          "film:lincoln",
+          "film:kings speech",
+          "film:theory of everything",
+          "film:pursuit of happyness",
+          "film:a beautiful mind",
+          "film:steve jobs",
+          "film:jobs",
+          "film:raging bull",
+          "film:lawrence of arabia",
+          "film:braveheart",
+          "film:imitation game",
+          "film:catch me if you can",
+          "film:erin brockovich",
+          "film:blind side",
+          "film:king richard",
+          "film:i tonya",
+          "film:ali",
+          "film:ray",
+          "film:selma",
+          "film:malcolm x",
+          "film:amadeus",
+          "film:queen",
+          "film:iron lady",
+          "film:darkest hour",
+          "film:hidden figures",
+          "film:12 years a slave",
+          "film:greatest showman",
+          "film:maestro",
+          "film:ferrari",
+          "film:priscilla",
+          "film:a complete unknown",
+          "film:bob marley one love",
+          "film:back to black",
+          "film:better man",
+          "film:michael",
+          "film:straight outta compton",
+          "film:goodfellas",
+          "film:aviator",
+          "film:hacksaw ridge",
+          "film:american sniper",
+          "film:sully",
+          "film:captain phillips",
+          "film:moneyball",
+          "film:rush",
+          "film:ford v ferrari",
+          "film:dangal",
+          "film:ms dhoni the untold story",
+          "film:bhaag milkha bhaag",
+          "film:frida",
+          "film:la vie en rose",
+          "film:house of gucci",
+          "film:spencer",
+          "film:jackie",
+          "film:chaplin",
+          "film:patton",
+          "film:vice",
+          "film:last emperor",
+          "film:into the wild",
+          "film:127 hours",
+          "film:revenant",
+          "film:dallas buyers club",
+          "film:milk",
+          "film:capote",
+          "film:lion",
+          "film:elephant man",
+          "film:blonde",
+          "film:elizabeth",
+          "film:air",
+          "film:founder",
+          "film:mollys game",
+          "film:ed wood",
+          "film:man on the moon",
+          "film:julie and julia",
+          "film:unbroken",
+          "film:pianist",
+          "film:sound of music",
+          "film:first man",
+          "film:cinderella man",
+          "film:fighter",
+          "film:coach carter",
+          "film:remember the titans",
+          "film:invictus",
+          "film:mandela long walk to freedom",
+          "film:diving bell and the butterfly",
+          "film:my left foot",
+          "film:shine",
+          "film:evita",
+          "film:selena",
+          "film:la bamba",
+          "film:doors",
+          "film:judy",
+          "film:tolkien",
+          "film:becoming jane",
+          "film:finding neverland",
+          "film:saving mr banks",
+          "film:disaster artist",
+          "film:rustin",
+          "film:senna",
+          "film:pocahontas",
+          "film:citizen kane",
+          "film:shakespeare in love",
+          "film:green book",
+          "film:spartacus",
+          "film:argo",
+          "film:downfall",
+          "film:spotlight",
+          "film:intouchables",
+          "film:out of africa",
+          "film:chariots of fire",
+          "film:passion of the christ",
+          "film:alexander",
+          "film:hotel rwanda",
+          "film:bridge of spies",
+          "film:casino",
+          "film:untouchables",
+          "film:bonnie and clyde",
+          "film:american gangster",
+          "film:dog day afternoon",
+          "film:valkyrie",
+          "film:public enemies",
+          "film:danish girl",
+          "film:irishman",
+          "film:dersu uzala",
+          "film:girl interrupted",
+          "film:butch cassidy and the sundance kid",
+          "film:a man for all seasons",
+          "film:wind rises",
+          "film:big short",
+          "film:jfk",
+          "film:midnight express",
+          "film:seven years in tibet",
+          "film:andrei rublev",
+          "film:great ziegfeld",
+          "film:mirror",
+          "film:favourite",
+          "film:monster",
+          "film:life of emile zola",
+          "film:cleopatra",
+          "film:born on the fourth of july",
+          "film:post",
+          "film:anna and the king",
+          "film:sea inside",
+          "film:j edgar",
+          "film:ip man",
+          "film:alexander nevsky",
+          "film:motorcycle diaries",
+          "film:papillon",
+          "film:blackkklansman",
+          "film:everest",
+          "film:persepolis",
+          "film:girl with a pearl earring",
+          "film:agora",
+          "film:king of comedy",
+          "film:good night",
+          "film:my week with marilyn",
+          "film:insider",
+          "film:boys dont cry",
+          "film:mongol",
+          "film:donnie brasco",
+          "film:joy",
+          "film:frost nixon",
+          "film:monuments men",
+          "film:big eyes",
+          "film:1492 conquest of paradise",
+          "film:eat pray love",
+          "film:in the name of the father",
+          "film:this boys life",
+          "film:two popes",
+          "film:killing fields",
+          "film:other boleyn girl",
+          "film:serpico",
+          "film:caligula",
+          "film:charlie wilsons war",
+          "film:basketball diaries",
+          "film:people vs larry flynt",
+          "film:united 93",
+          "film:reds",
+          "film:nuns story",
+          "film:marie antoinette",
+          "film:all that jazz",
+          "film:assassination of jesse james by the coward robert ford",
+          "film:song of bernadette",
+          "film:total eclipse",
+          "film:messenger",
+          "film:julia",
+          "film:philomena",
+          "film:straight story",
+          "film:funny girl",
+          "film:tombstone",
+          "film:yankee doodle dandy",
+          "film:foxcatcher",
+          "film:belfast",
+          "film:black mass",
+          "film:wild",
+          "film:loving vincent",
+          "film:hamnet",
+          "film:johnny got his gun",
+          "film:message",
+          "film:hitchcock",
+          "film:fifth estate",
+          "film:walk",
+          "film:snowden",
+          "film:silkwood",
+          "film:lust for life",
+          "film:before night falls",
+          "film:heavenly creatures",
+          "film:alpha dog",
+          "film:bloodsport",
+          "film:nixon",
+          "film:young victoria",
+          "film:confessions of a dangerous mind",
+          "film:in the heart of the sea",
+          "film:michael jacksons this is it",
+          "film:gia",
+          "film:missing",
+          "film:vow",
+          "film:men of honor",
+          "film:viva zapata",
+          "film:hurricane",
+          "film:jarhead",
+          "film:all the money in the world",
+          "film:lost city",
+          "film:society of the snow",
+          "film:new world",
+          "film:duchess",
+          "film:europa europa",
+          "film:prayers for bobby",
+          "film:bugsy",
+          "film:im not there",
+          "film:anne of the thousand days",
+          "film:gorillas in the mist",
+          "film:butler",
+          "film:trumbo",
+          "film:color of pomegranates",
+          "film:victoria and abdul",
+          "film:jodhaa akbar",
+          "film:grace of monaco",
+          "film:blow",
+          "film:kill your darlings",
+          "film:october sky",
+          "film:rob roy",
+          "film:sergeant york",
+          "film:iris",
+          "film:mughal e azam",
+          "film:lone survivor",
+          "film:battle of the sexes",
+          "film:beautiful boy",
+          "film:florence foster jenkins",
+          "film:ivan the terrible",
+          "film:im still here",
+          "film:fellinis casanova",
+          "film:sophie scholl the final days",
+          "film:big blue",
+          "film:miracle worker",
+          "film:diary of anne frank",
+          "film:salvador",
+          "film:love is a many splendored thing",
+          "film:mule",
+          "film:can you ever forgive me",
+          "film:queen of the desert",
+          "film:battle for sevastopol",
+          "film:dangerous minds",
+          "film:a river runs through it",
+          "film:nicholas and alexandra",
+          "film:black",
+          "film:ned kelly",
+          "film:fearless",
+          "film:lover",
+          "film:pride of the yankees",
+          "film:kundun",
+          "film:justin bieber never say never",
+          "film:enigma of kaspar hauser",
+          "film:moulin rouge",
+          "film:lenny",
+          "film:cry freedom",
+          "film:war dogs",
+          "film:42",
+          "film:bajirao mastani",
+          "film:hotel mumbai",
+          "film:henry v",
+          "film:domino",
+          "film:chapaev",
+          "film:michael collins",
+          "film:kinsey",
+          "film:gods and monsters",
+          "film:patch adams",
+          "film:waterloo",
+          "film:searching for sugar man",
+          "film:angelas ashes",
+          "film:not without my daughter",
+          "film:judas and the black messiah",
+          "film:legend",
+          "film:pawn sacrifice",
+          "film:popes exorcist",
+          "film:apprentice",
+          "film:15 17 to paris",
+          "film:a beautiful day in the neighborhood",
+          "film:richard jewell",
+          "film:amy",
+          "film:young mr lincoln",
+          "film:amazing grace",
+          "film:dragon the bruce lee story",
+          "film:madness of king george",
+          "film:a royal affair",
+          "film:boys town",
+          "film:la reine margot",
+          "film:baader meinhof complex",
+          "film:goyas ghosts",
+          "film:divine lady",
+          "film:w",
+          "film:wyatt earp",
+          "film:quills",
+          "film:pollock",
+          "film:becket",
+          "film:wilde",
+          "film:queen christina",
+          "film:rabbit proof fence",
+          "film:riding in cars with boys",
+          "film:kon tiki",
+          "film:reversal of fortune",
+          "film:evil angels",
+          "film:copying beethoven",
+          "film:diana",
+          "film:birth of a nation",
+          "film:mary queen of scots",
+          "film:boy erased",
+          "film:extremely wicked shockingly evil and vile",
+          "film:i love you phillip morris",
+          "film:marley and me",
+          "film:right stuff",
+          "film:krays",
+          "film:jimmy carter rock and roll president",
+          "film:norma rae",
+          "film:hawking",
+          "film:seabiscuit",
+          "film:marie curie the courage of knowledge",
+          "film:impossible",
+          "film:che",
+          "film:freedom writers",
+          "film:reagan",
+          "film:we bought a zoo",
+          "film:a call to spy",
+          "film:a million miles away",
+          "film:basquiat",
+          "film:bronson",
+          "film:flame and citron",
+          "film:harriet",
+          "film:just mercy",
+          "film:max manus man of war",
+          "film:resistance",
+          "film:rudy",
+          "film:sing sing",
+          "film:soul surfer",
+          "film:12th man",
+          "film:railway man",
+          "film:zookeepers wife",
+          "new:32-short-films-about-glenn-gould",
+          "new:american-made",
+          "new:anwar-the-untold-story",
+          "new:big-george-foreman",
+          "new:blackberry",
+          "new:boy-who-harbessed-the-wind",
+          "new:boy-who-harnessed-the-wind",
+          "new:brilliant-moon",
+          "new:cravata-galbena",
+          "new:dahmer",
+          "new:deliver-me-from-nowher",
+          "new:e-se-domani-non-torno",
+          "new:eddie-the-eagle",
+          "new:elsinore",
+          "new:free-solo",
+          "new:fuhrer-und-ferfuhrer",
+          "new:gifted-hands-the-ben-carson-story",
+          "new:girl-who-escaped",
+          "new:glass-castle",
+          "new:glen-miller-story",
+          "new:gran-turismo",
+          "new:habibie-and-ainun",
+          "new:hamilton",
+          "new:heaven-is-for-real",
+          "new:heneral-luna",
+          "new:hitler",
+          "new:i-am-zlatan",
+          "new:i-can-only-imagine",
+          "new:i-play-rocky",
+          "new:i-swear",
+          "new:iron-claw",
+          "new:kartini",
+          "new:magnus",
+          "new:malcom-x",
+          "new:man-on-wire",
+          "new:mary-kom",
+          "new:minamata",
+          "new:miracle-season",
+          "new:miracled-from-heaven",
+          "new:miricle-season",
+          "new:mosquito-bowl",
+          "new:most-hated-woman-in-america",
+          "new:my-all-american",
+          "new:my-childhood",
+          "new:my-friend-dahmer",
+          "new:neerja",
+          "new:nuremberg",
+          "new:other-person-abraham-lincoln",
+          "new:other-person-alexander-hamilton",
+          "new:other-person-jane-goodall",
+          "new:other-person-jesus",
+          "new:other-person-malcolm-x",
+          "new:other-person-pele",
+          "new:other-person-prince",
+          "new:other-person-q11571",
+          "new:other-person-q183337",
+          "new:other-person-q192218",
+          "new:other-person-q194333",
+          "new:other-person-q232810",
+          "new:other-person-q26876",
+          "new:other-person-q2808",
+          "new:other-person-q317521",
+          "new:other-person-q36159",
+          "new:other-person-q529207",
+          "new:other-person-q76",
+          "new:our-friend-martin",
+          "new:peice-by-peice",
+          "new:pele",
+          "new:radio",
+          "new:rbg",
+          "new:ruby-bridges",
+          "new:safety",
+          "new:se-domani-non-torno",
+          "new:tell-them-you-love-me",
+          "new:tick-tick-boom",
+          "new:true-spirit",
+          "new:tuesdays-with-morrie",
+          "new:tuesdays-with-morry",
+          "new:tyson",
+          "new:unabomber",
+          "new:unabomber-movie",
+          "new:vinicius",
+          "new:woman-of-the-hour",
+          "new:you-can-see-every-thing",
+          "new:you-can-see-everything",
+          "new:young-washington",
+          "new:yoy-can-see-evrything"
+        ],
+        "publisherQuestion": {
+          "text": "Name a movie about a real person's life. True story. Fine.",
+          "short": "A real person's life",
+          "seconds": 25,
+          "accept": [
+            "film:Q108839994",
+            "film:Q27894574",
+            "film:Q84362533",
+            "film:Q55934795",
+            "film:Q185888",
+            "film:Q1392744",
+            "film:Q105806948",
+            "film:Q154077",
+            "film:Q483941",
+            "film:Q202211",
+            "film:Q32433",
+            "film:Q160060",
+            "film:Q15079318",
+            "film:Q220515",
+            "film:Q164103",
+            "film:Q18754959",
+            "film:Q392825",
+            "film:Q220780",
+            "film:Q228186",
+            "film:Q162729",
+            "film:Q14918344",
+            "film:Q208108",
+            "film:Q220955",
+            "film:Q206497",
+            "film:Q84203429",
+            "film:Q28369564",
+            "film:Q913545",
+            "film:Q797242",
+            "film:Q17183770",
+            "film:Q923925",
+            "film:Q190956",
+            "film:Q223367",
+            "film:Q269810",
+            "film:Q27958298",
+            "film:Q23755544",
+            "film:Q3023357",
+            "film:Q27942936",
+            "film:Q111907282",
+            "film:xf-ferrari-film",
+            "film:Q115115152",
+            "film:Q118175825",
+            "film:Q112341432",
+            "film:xf-back-to-black-film",
+            "film:xf-better-man",
+            "film:Q116677364",
+            "film:Q18154625",
+            "film:Q42047",
+            "film:Q201924",
+            "film:Q21010856",
+            "film:Q16970789",
+            "film:Q21062112",
+            "film:Q2937646",
+            "film:Q221820",
+            "film:Q1768437",
+            "film:Q55081822",
+            "film:Q20762668",
+            "film:xf-m-s-dhoni-the-untold-story",
+            "film:xf-bhaag-milkha-bhaag",
+            "film:Q35738",
+            "film:Q236217",
+            "film:Q105549749",
+            "film:Q105100020",
+            "film:Q22350767",
+            "film:Q556967",
+            "film:Q217220",
+            "film:Q39075006",
+            "film:Q212775",
+            "film:Q269912",
+            "film:Q174371",
+            "film:Q18002795",
+            "film:Q3520498",
+            "film:Q201687",
+            "film:Q463615",
+            "film:Q23013699",
+            "film:Q272860",
+            "film:Q66823622",
+            "film:Q499656",
+            "film:Q115625646",
+            "film:Q20031748",
+            "film:Q27888445",
+            "film:Q639481",
+            "film:Q1125282",
+            "film:Q380848",
+            "film:Q15146380",
+            "film:Q150804",
+            "film:Q60072",
+            "film:Q42708010",
+            "film:Q647546",
+            "film:Q323472",
+            "film:Q1104158",
+            "film:Q117696",
+            "film:Q689842",
+            "film:xf-mandela-long-walk-to-freedom",
+            "film:Q472600",
+            "film:Q746574",
+            "film:Q826494",
+            "film:Q245271",
+            "film:Q751130",
+            "film:xf-la-bamba-film",
+            "film:Q937087",
+            "film:Q55615419",
+            "film:xf-tolkien-film",
+            "film:Q511879",
+            "film:Q208204",
+            "film:Q3474574",
+            "film:Q22078002",
+            "film:xf-rustin-film",
+            "film:xf-senna-film",
+            "film:pocahontas",
+            "film:Q24815",
+            "film:Q182944",
+            "film:Q48673898",
+            "film:Q108297",
+            "film:Q59653",
+            "film:Q152857",
+            "film:Q18154496",
+            "film:Q595",
+            "film:Q208266",
+            "film:Q207921",
+            "film:Q51668",
+            "film:Q162277",
+            "film:Q223884",
+            "film:Q18067135",
+            "film:Q220910",
+            "film:Q108525",
+            "film:Q181776",
+            "film:Q270351",
+            "film:Q458656",
+            "film:Q159054",
+            "film:Q329448",
+            "film:Q19347583",
+            "film:Q29057443",
+            "film:Q948023",
+            "film:Q463101",
+            "film:Q232000",
+            "film:Q218999",
+            "film:Q888131",
+            "film:Q19850715",
+            "film:Q741823",
+            "film:Q174699",
+            "film:Q844883",
+            "film:Q503046",
+            "film:Q470218",
+            "film:Q838149",
+            "film:Q22001133",
+            "film:Q459057",
+            "film:Q738552",
+            "film:Q4430",
+            "film:Q471159",
+            "film:Q30203425",
+            "film:Q563743",
+            "film:Q593615",
+            "film:Q1137236",
+            "film:Q573743",
+            "film:Q118976",
+            "film:Q309246",
+            "film:Q596965",
+            "film:Q43370948",
+            "film:Q15631013",
+            "film:Q477965",
+            "film:Q392441",
+            "film:Q395411",
+            "film:Q1122281",
+            "film:Q319061",
+            "film:Q581859",
+            "film:Q463832",
+            "film:Q465646",
+            "film:Q733059",
+            "film:Q738456",
+            "film:Q19320969",
+            "film:Q691672",
+            "film:Q4407383",
+            "film:Q10858674",
+            "film:Q190765",
+            "film:Q304030",
+            "film:Q304074",
+            "film:Q956250",
+            "film:Q58894738",
+            "film:Q494582",
+            "film:Q470073",
+            "film:Q657079",
+            "film:Q217685",
+            "film:Q273568",
+            "film:Q962809",
+            "film:Q750077",
+            "film:Q282804",
+            "film:Q597239",
+            "film:Q781608",
+            "film:Q829695",
+            "film:Q1353441",
+            "film:Q388950",
+            "film:Q669749",
+            "film:Q543462",
+            "film:Q1140257",
+            "film:Q1166180",
+            "film:Q3381163",
+            "film:Q1139454",
+            "film:Q1364076",
+            "film:Q1420651",
+            "film:Q1321622",
+            "film:Q5477105",
+            "film:Q100736066",
+            "film:Q16971610",
+            "film:Q17065888",
+            "film:Q23013713",
+            "film:Q122741016",
+            "film:Q84220",
+            "film:Q588464",
+            "film:Q247733",
+            "film:Q3575602",
+            "film:Q17183895",
+            "film:Q19315473",
+            "film:Q1412037",
+            "film:Q1423854",
+            "film:Q246997",
+            "film:Q322206",
+            "film:Q661061",
+            "film:Q724960",
+            "film:Q839042",
+            "film:Q755171",
+            "film:Q770965",
+            "film:Q15079316",
+            "film:Q44447",
+            "film:Q429557",
+            "film:Q400985",
+            "film:Q522389",
+            "film:Q926671",
+            "film:Q780350",
+            "film:Q832732",
+            "film:Q848785",
+            "film:Q30321629",
+            "film:Q20814623",
+            "film:Q112252419",
+            "film:Q28193",
+            "film:Q466514",
+            "film:Q176626",
+            "film:Q238681",
+            "film:Q241085",
+            "film:Q816772",
+            "film:Q910226",
+            "film:Q1012216",
+            "film:Q3520173",
+            "film:Q18692630",
+            "film:Q2235380",
+            "film:Q27701609",
+            "film:Q573112",
+            "film:Q137098",
+            "film:Q631515",
+            "film:Q565623",
+            "film:Q1141420",
+            "film:Q1141727",
+            "film:Q939424",
+            "film:Q1364697",
+            "film:Q1367294",
+            "film:Q3258993",
+            "film:Q24067722",
+            "film:Q29051576",
+            "film:Q19955874",
+            "film:Q20051329",
+            "film:Q124262351",
+            "film:Q18429",
+            "film:Q311626",
+            "film:Q517239",
+            "film:Q287536",
+            "film:Q707986",
+            "film:Q1348423",
+            "film:Q714941",
+            "film:Q54812267",
+            "film:Q28860129",
+            "film:Q15407746",
+            "film:Q16692754",
+            "film:Q579359",
+            "film:Q581906",
+            "film:Q512475",
+            "film:Q515416",
+            "film:Q391542",
+            "film:Q633571",
+            "film:Q602927",
+            "film:Q1198860",
+            "film:Q944291",
+            "film:Q949429",
+            "film:Q695888",
+            "film:Q1508611",
+            "film:Q1623002",
+            "film:Q962363",
+            "film:Q19872548",
+            "film:Q3599091",
+            "film:Q16837125",
+            "film:Q27703167",
+            "film:Q114115",
+            "film:Q32910",
+            "film:Q153593",
+            "film:Q430535",
+            "film:Q83656",
+            "film:Q686533",
+            "film:Q782822",
+            "film:Q1604818",
+            "film:Q287708",
+            "film:Q1211143",
+            "film:Q1750118",
+            "film:Q73536766",
+            "film:Q17182571",
+            "film:Q15409303",
+            "film:Q116733128",
+            "film:Q123582987",
+            "film:Q31204331",
+            "film:Q56703347",
+            "film:Q65058737",
+            "film:Q19803462",
+            "film:Q279284",
+            "film:Q456017",
+            "film:Q462406",
+            "film:Q581501",
+            "film:Q589953",
+            "film:Q727016",
+            "film:Q508766",
+            "film:Q166696",
+            "film:Q1129761",
+            "film:Q952079",
+            "film:Q959051",
+            "film:Q1355172",
+            "film:Q761302",
+            "film:Q1466736",
+            "film:Q813724",
+            "film:Q839825",
+            "film:Q1634665",
+            "film:Q1142799",
+            "film:Q1313530",
+            "film:Q1759619",
+            "film:Q1210973",
+            "film:Q1249239",
+            "film:Q1347019",
+            "film:Q1825585",
+            "film:Q20022670",
+            "film:Q37909408",
+            "film:Q39659543",
+            "film:Q48671183"
+          ],
+          "obvious": [
+            "film:Q108839994",
+            "film:Q27894574"
+          ],
+          "top": [
+            "Oppenheimer",
+            "Bohemian Rhapsody",
+            "Elvis",
+            "Rocketman",
+            "The Social Network",
+            "The Wolf of Wall Street",
+            "Napoleon",
+            "Walk the Line"
+          ],
+          "obviousName": "Oppenheimer",
+          "says": {
+            "film:Q44578": "The ship was real. Jack and Rose weren't.",
+            "film:Q134773": "He met real people, but he's made up.",
+            "film:Q128518": "Maximus is made up.",
+            "film:Q163872": "Sadly, no real Batman.",
+            "film:Q42759035": "Arthur Fleck never lived.",
+            "film:Q47075": "Tony Montana is made up.",
+            "film:Q47703": "The Corleones are made up."
+          }
+        }
+      },
+      {
+        "prompt": "Name a movie that takes place in ancient Rome. Veni, vidi, whatever.",
+        "accepted": [
+          "film:gladiator",
+          "film:ben hur",
+          "film:spartacus",
+          "film:quo vadis",
+          "film:cleopatra",
+          "film:julius caesar",
+          "film:robe",
+          "film:fall of the roman empire",
+          "film:monty pythons life of brian",
+          "film:passion of the christ",
+          "film:asterix and obelix",
+          "film:asterix and obelix vs caesar",
+          "film:asterix",
+          "film:twelve tasks of asterix",
+          "film:asterix and cleopatra",
+          "film:eagle",
+          "film:centurion",
+          "film:pompeii",
+          "film:agora",
+          "film:caligula",
+          "film:fellini satyricon",
+          "film:a funny thing happened on the way to the forum",
+          "film:last legion",
+          "film:coriolanus",
+          "film:asterix at the olympic games",
+          "film:titus",
+          "film:risen",
+          "film:demetrius and the gladiators",
+          "film:il primo re",
+          "new:gladiator",
+          "new:horrible-histories-the-movie",
+          "new:other-landmark-q10285",
+          "new:other-person-augustus",
+          "new:other-person-claudius",
+          "new:other-person-julius-caesar"
+        ],
+        "publisherQuestion": {
+          "text": "Name a movie that takes place in ancient Rome. Veni, vidi, whatever.",
+          "short": "In ancient Rome",
+          "seconds": 25,
+          "accept": [
+            "film:Q128518",
+            "film:Q180098",
+            "film:Q108297",
+            "film:Q938137",
+            "film:Q4430",
+            "film:Q3189841",
+            "film:Q1139023",
+            "film:Q367748",
+            "film:Q24953",
+            "film:Q51668",
+            "film:Q737904",
+            "film:Q314642",
+            "film:Q17154837",
+            "film:xf-the-twelve-tasks-of-asterix",
+            "film:xf-asterix-and-cleopatra",
+            "film:Q81145",
+            "film:Q1322906",
+            "film:Q3396071",
+            "film:Q395411",
+            "film:Q217685",
+            "film:Q18416",
+            "film:xf-a-funny-thing-happened-on-the-way-to-the-forum",
+            "film:Q654075",
+            "film:Q2997370",
+            "film:Q273676",
+            "film:xf-titus-film",
+            "film:xf-risen-film",
+            "film:xf-demetrius-and-the-gladiators",
+            "film:xf-il-primo-re"
+          ],
+          "obvious": [
+            "film:Q128518"
+          ],
+          "top": [
+            "Gladiator",
+            "Ben-Hur",
+            "Spartacus",
+            "Quo Vadis",
+            "Cleopatra",
+            "Julius Caesar",
+            "The Robe",
+            "The Fall of the Roman Empire"
+          ],
+          "obviousName": "Gladiator",
+          "says": {
+            "film:Q131390": "That's Greece. Sparta, to be exact.",
+            "film:Q186587": "Greece and Troy, long before Rome.",
+            "film:hercules": "Greek myth, not Rome.",
+            "film:Q162277": "Greece and Persia, before Rome's time.",
+            "film:Q192979": "Greek myth, not Rome.",
+            "film:Q245227": "Egypt, long before the Romans.",
+            "film:Q202508": "Egypt, and the 1920s.",
+            "film:Q201293": "Rome, but in the 1950s.",
+            "film:Q192934": "Rome, but in our time.",
+            "film:Q115175910": "A new Rome, in the future.",
+            "film:Q18516636": "Hollywood in the 1950s, playing Rome.",
+            "film:Q337090": "Britain, after the legions left.",
+            "film:Q162729": "Scotland, a thousand years later."
+          }
+        }
+      },
+      {
+        "prompt": "Name a movie with Joaquin Phoenix in it. He gets around.",
+        "accepted": [
+          "film:brother bear",
+          "film:immigrant",
+          "film:two lovers",
+          "film:mary magdalene",
+          "film:8mm",
+          "film:clay pigeons",
+          "film:return to paradise",
+          "film:yards",
+          "film:buffalo soldiers",
+          "film:reservation road",
+          "film:you were never really here",
+          "film:beau is afraid",
+          "film:cmon cmon",
+          "film:ladder 49",
+          "film:we own the night",
+          "film:eddington",
+          "film:parenthood",
+          "film:sisters brothers",
+          "film:dont worry he wont get far on foot",
+          "film:irrational man",
+          "film:to die for",
+          "film:quills",
+          "film:inventing the abbotts",
+          "film:its all about love",
+          "film:inherent vice",
+          "film:master",
+          "film:hotel rwanda",
+          "film:village",
+          "film:signs",
+          "film:im still here",
+          "film:spacecamp",
+          "film:russkies",
+          "film:u turn",
+          "film:gladiator",
+          "film:joker",
+          "film:her",
+          "film:walk the line",
+          "film:napoleon",
+          "film:earthlings",
+          "new:gladiator",
+          "new:joker",
+          "new:joker-folie-a-deux",
+          "new:other-person-napoleon"
+        ],
+        "publisherQuestion": {
+          "text": "Name a movie with Joaquin Phoenix in it. He gets around.",
+          "short": "With Joaquin Phoenix",
+          "seconds": 25,
+          "accept": [
+            "film:brother-bear",
+            "film:Q1070468",
+            "film:xf-two-lovers-film",
+            "film:xf-mary-magdalene",
+            "film:xf-8mm",
+            "film:xf-clay-pigeons",
+            "film:xf-return-to-paradise",
+            "film:xf-the-yards",
+            "film:xf-buffalo-soldiers-film",
+            "film:xf-reservation-road",
+            "film:xf-you-were-never-really-here",
+            "film:xf-beau-is-afraid",
+            "film:xf-c-mon-c-mon-film",
+            "film:xf-ladder-49",
+            "film:xf-we-own-the-night-film",
+            "film:xf-eddington-film",
+            "film:xf-parenthood-film",
+            "film:xf-the-sisters-brothers",
+            "film:xf-don-t-worry-he-won-t-get-far-on-foot",
+            "film:Q17417520",
+            "film:Q590701",
+            "film:Q761302",
+            "film:xf-inventing-the-abbotts",
+            "film:xf-it-s-all-about-love",
+            "film:Q13806537",
+            "film:Q283586",
+            "film:Q223884",
+            "film:Q465227",
+            "film:Q22432",
+            "film:Q124262351",
+            "film:xf3-spacecamp",
+            "film:xf-russkies",
+            "film:xf-u-turn",
+            "film:Q128518",
+            "film:Q42759035",
+            "film:Q788822",
+            "film:Q154077",
+            "film:Q105806948",
+            "film:Q1277684"
+          ],
+          "obvious": [
+            "film:Q42759035",
+            "film:Q128518"
+          ],
+          "top": [
+            "Brother Bear",
+            "The Immigrant",
+            "Two Lovers",
+            "Mary Magdalene",
+            "8mm",
+            "Clay Pigeons",
+            "Return to Paradise",
+            "The Yards"
+          ],
+          "obviousName": "Joker",
+          "says": {
+            "film:Q115789958": "He didn't make it out of the first one.",
+            "film:Q163872": "Wrong clown. That one was Heath Ledger.",
+            "film:Q494722": "That was River Phoenix.",
+            "film:Q18604504": "Wrong clown. That one was Jared Leto."
+          }
+        }
+      },
+      {
+        "prompt": "Name a movie that takes place in a high school. The bell just rang.",
+        "accepted": [
+          "film:mean girls",
+          "film:high school musical",
+          "film:grease",
+          "film:breakfast club",
+          "film:clueless",
+          "film:10 things i hate about you",
+          "film:superbad",
+          "film:easy a",
+          "film:spider man",
+          "film:heathers",
+          "film:ferris buellers day off",
+          "film:american pie",
+          "film:napoleon dynamite",
+          "film:election",
+          "film:dazed and confused",
+          "film:fast times at ridgemont high",
+          "film:sixteen candles",
+          "film:pretty in pink",
+          "film:shes all that",
+          "film:never been kissed",
+          "film:bring it on",
+          "film:not another teen movie",
+          "film:21 jump street",
+          "film:booksmart",
+          "film:lady bird",
+          "film:perks of being a wallflower",
+          "film:carrie",
+          "film:scream",
+          "film:juno",
+          "film:dead poets society",
+          "film:freedom writers",
+          "film:dangerous minds",
+          "film:coach carter",
+          "film:remember the titans",
+          "film:friday night lights",
+          "film:varsity blues",
+          "film:faculty",
+          "film:rebel without a cause",
+          "film:back to the future",
+          "film:peggy sue got married",
+          "film:17 again",
+          "film:freaky friday",
+          "film:freakier friday",
+          "film:a cinderella story",
+          "film:princess diaries",
+          "film:shes the man",
+          "film:john tucker must die",
+          "film:bottoms",
+          "film:edge of seventeen",
+          "film:to all the boys ive loved before",
+          "film:kissing booth",
+          "film:love simon",
+          "film:duff",
+          "film:project x",
+          "film:sky high",
+          "film:teen wolf",
+          "film:karate kid",
+          "film:=twilight",
+          "film:donnie darko",
+          "film:rushmore",
+          "film:cruel intentions",
+          "film:jawbreaker",
+          "film:cant hardly wait",
+          "film:craft",
+          "film:jennifers body",
+          "film:stand and deliver",
+          "film:mr hollands opus",
+          "film:holdovers",
+          "film:history boys",
+          "film:student of the year",
+          "film:notte prima degli esami",
+          "film:gregorys girl",
+          "film:battle royale",
+          "film:elephant",
+          "film:hate u give",
+          "film:wonder",
+          "film:hairspray",
+          "film:footloose",
+          "film:fame",
+          "film:step up",
+          "film:save the last dance",
+          "film:bad teacher",
+          "film:charlie bartlett",
+          "film:diary of a wimpy kid",
+          "film:amazing spider man",
+          "film:kick ass",
+          "film:chronicle",
+          "film:some kind of wonderful",
+          "film:say anything",
+          "film:weird science",
+          "film:porkys",
+          "film:blackboard jungle",
+          "film:class",
+          "film:do revenge",
+          "film:senior year",
+          "film:hes all that",
+          "film:tall girl",
+          "film:blockers",
+          "film:lemonade mouth",
+          "film:scary movie",
+          "film:it follows",
+          "film:pleasantville",
+          "film:dear evan hansen",
+          "film:prom",
+          "new:death-of-a-cheerleader",
+          "new:disney-channel-zombies",
+          "new:high-school",
+          "new:rock-and-roll-high-school",
+          "new:rock-n-roll-high-school"
+        ],
+        "publisherQuestion": {
+          "text": "Name a movie that takes place in a high school. The bell just rang.",
+          "short": "In a high school",
+          "seconds": 25,
+          "accept": [
+            "film:Q631103",
+            "film:Q53110",
+            "film:Q267721",
+            "film:Q499152",
+            "film:Q931165",
+            "film:Q169082",
+            "film:Q679611",
+            "film:Q817266",
+            "marvel:spider-man-homecoming",
+            "film:Q1551916",
+            "film:Q498906",
+            "film:Q220713",
+            "film:Q1133772",
+            "film:xf-election",
+            "film:Q39975",
+            "film:Q1302846",
+            "film:xf-sixteen-candles",
+            "film:xf-pretty-in-pink",
+            "film:Q464584",
+            "film:Q463765",
+            "film:Q1141111",
+            "film:Q1145848",
+            "film:Q214014",
+            "film:xf-booksmart",
+            "film:Q27480769",
+            "film:Q675468",
+            "film:Q162672",
+            "film:Q27411",
+            "film:Q79503",
+            "film:Q106316",
+            "film:Q288150",
+            "film:Q579359",
+            "film:Q1104158",
+            "film:Q117696",
+            "film:xf-friday-night-lights-film",
+            "film:xf-varsity-blues",
+            "film:Q373267",
+            "film:Q426346",
+            "film:Q91540",
+            "film:Q903257",
+            "film:Q200096",
+            "film:Q118713",
+            "film:xf-freakier-friday",
+            "film:Q276415",
+            "film:Q1046295",
+            "film:Q72925",
+            "film:Q771023",
+            "film:xf-bottoms-film",
+            "film:Q21925075",
+            "film:Q35783117",
+            "film:Q53318860",
+            "film:Q29169280",
+            "film:Q18389602",
+            "film:Q249215",
+            "film:Q858508",
+            "film:xf-teen-wolf-film",
+            "film:Q327685",
+            "film:Q160071",
+            "film:Q426828",
+            "film:Q1347393",
+            "film:Q64151",
+            "film:xf-jawbreaker-film",
+            "film:xf-can-t-hardly-wait",
+            "film:xf-the-craft-film",
+            "film:Q861640",
+            "film:xf-stand-and-deliver",
+            "film:xf-mr-holland-s-opus",
+            "film:Q112114745",
+            "film:xf-the-history-boys",
+            "film:xf-student-of-the-year",
+            "film:xf-notte-prima-degli-esami",
+            "film:xf-gregory-s-girl",
+            "film:Q864592",
+            "film:Q1163943",
+            "film:xf-the-hate-u-give",
+            "film:Q27958394",
+            "film:Q222041",
+            "film:Q627533",
+            "film:Q1351911",
+            "film:Q180125",
+            "film:Q71960",
+            "film:Q798797",
+            "film:xf2-charlie-bartlett",
+            "film:Q74671",
+            "film:Q229808",
+            "film:Q2201",
+            "film:Q1087883",
+            "film:xf-some-kind-of-wonderful",
+            "film:xf-say-anything-film",
+            "film:Q785031",
+            "film:xf-porky-s-film",
+            "film:Q1215931",
+            "film:Q1139259",
+            "film:xf-do-revenge",
+            "film:xf-senior-year",
+            "film:xf-hes-all-that",
+            "film:xf-tall-girl-film",
+            "film:xf-blockers",
+            "film:xf-lemonade-mouth",
+            "film:Q219424",
+            "film:Q16547881",
+            "film:Q729794",
+            "film:xf-dear-evan-hansen",
+            "film:Q80177730"
+          ],
+          "obvious": [
+            "film:Q631103",
+            "film:Q53110"
+          ],
+          "top": [
+            "Mean Girls",
+            "High School Musical",
+            "Grease",
+            "The Breakfast Club",
+            "Clueless",
+            "10 Things I Hate About You",
+            "Superbad",
+            "Easy A"
+          ],
+          "obviousName": "Mean Girls",
+          "says": {
+            "film:Q102438": "A school, sure. Not a high school.",
+            "film:monsters-university": "That's a university.",
+            "film:Q137584": "That's a college.",
+            "film:Q500093": "That's Harvard Law.",
+            "film:Q185888": "That's Harvard.",
+            "film:Q193835": "That's a university.",
+            "film:Q960125": "That's a college.",
+            "film:Q820753": "Those kids are ten.",
+            "film:Q229633": "That's an engineering college.",
+            "film:Q15648198": "That's a music college.",
+            "film:Q280400": "Those kids are too young."
+          }
+        }
+      },
+      {
+        "prompt": "Name a movie with Heath Ledger in it. You saw this coming.",
+        "accepted": [
+          "film:monsters ball",
+          "film:im not there",
+          "film:brothers grimm",
+          "film:imaginarium of doctor parnassus",
+          "film:casanova",
+          "film:candy",
+          "film:lords of dogtown",
+          "film:four feathers",
+          "film:order",
+          "film:two hands",
+          "film:blackrock",
+          "film:paws",
+          "film:dark knight",
+          "film:brokeback mountain",
+          "film:10 things i hate about you",
+          "film:patriot",
+          "film:a knights tale",
+          "film:ned kelly",
+          "new:10-things-i-hate-about-you",
+          "new:the-dark-knight"
+        ],
+        "publisherQuestion": {
+          "text": "Name a movie with Heath Ledger in it. You saw this coming.",
+          "short": "With Heath Ledger",
+          "seconds": 25,
+          "accept": [
+            "film:Q1124875",
+            "film:Q816772",
+            "film:Q707880",
+            "film:Q578344",
+            "film:xf-casanova-2005-film",
+            "film:xf-candy-2006-film",
+            "film:xf-lords-of-dogtown",
+            "film:xf-the-four-feathers",
+            "film:xf-the-order-2003-film",
+            "film:xf-two-hands",
+            "film:xf-blackrock-film",
+            "film:xf-paws",
+            "film:Q163872",
+            "film:Q160618",
+            "film:Q169082",
+            "film:Q646633",
+            "film:Q114076",
+            "film:Q391542"
+          ],
+          "obvious": [
+            "film:Q163872"
+          ],
+          "top": [
+            "Monster's Ball",
+            "I'm Not There",
+            "The Brothers Grimm",
+            "The Imaginarium of Doctor Parnassus",
+            "Casanova",
+            "Candy",
+            "Lords of Dogtown",
+            "The Four Feathers"
+          ],
+          "obviousName": "The Dark Knight",
+          "says": {
+            "film:Q42759035": "That's Joaquin Phoenix's Joker.",
+            "film:Q108628759": "That's Joaquin Phoenix's Joker.",
+            "film:Q18604504": "That's Jared Leto's Joker.",
+            "film:Q166262": "One film too early for him.",
+            "film:Q189330": "One film too late for him.",
+            "film:Q116852": "That's Jack Nicholson's Joker."
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "film:dark knight",
+        "label": "The Dark Knight",
+        "aliases": [
+          "Batman: The Dark Knight",
+          "tdk",
+          "caballero oscuro",
+          "el caballero oscuro",
+          "batman el caballero de la noche",
+          "o cavaleiro das trevas",
+          "il cavaliere oscuro",
+          "le chevalier noir",
+          "dark night",
+          "the dark night",
+          "The Dark Knight Rises",
+          "Batman 3",
+          "Anne Hathaway catwoman",
+          "tdkr",
+          "batman el caballero de la noche asciende",
+          "el caballero oscuro la leyenda renace",
+          "o cavaleiro das trevas ressurge",
+          "il cavaliere oscuro il ritorno"
+        ]
+      },
+      {
+        "id": "film:=batman",
+        "label": "Batman Begins",
+        "aliases": [
+          "Batman Inicia",
+          "Batman Begins 2005",
+          "Batman 2005",
+          "batman o início",
+          "Tim Burton's Batman",
+          "1989 Batman",
+          "bat man",
+          "batman 89",
+          "batman keaton",
+          "Batman v Superman: Dawn of Justice",
+          "Batman v Superman",
+          "Batman vs. Superman",
+          "BvS",
+          "Batman vs Superman Ultimate Edition",
+          "batman v superman el amanecer de la justicia",
+          "batman vs superman a origem da justiça",
+          "The Batman (2022 film)",
+          "Batman Returns",
+          "Batman, le défi",
+          "batman regresa",
+          "batman vuelve",
+          "batman o retorno",
+          "batman il ritorno",
+          "batmans rückkehr",
+          "Batman Returns 1992",
+          "Batman Forever",
+          "batman eternamente",
+          "batman para siempre",
+          "batman forever 1995",
+          "Batman & Robin",
+          "Batman e Robin",
+          "Batman y Robin",
+          "Batman und Robin",
+          "Batman (1966 film)",
+          "Batman: The Movie",
+          "Batman 1966",
+          "Batman the movie 1966",
+          "Batman: Mask of the Phantasm",
+          "Mask of the Phantasm",
+          "Batman Unlimited: Mechs vs. Mutants",
+          "Batman Ninja vs. Yakuza League",
+          "Batman vs. Two-Face",
+          "The Batman/Superman Movie: World's Finest",
+          "Batman: Death in the Family",
+          "Batman: The Long Halloween, Part One",
+          "Batman: The Long Halloween, Part Two",
+          "Batman: The Long Halloween",
+          "Batman: The Dark Knight Returns, Part 2",
+          "Batman Unlimited: Monster Mayhem",
+          "Batman: Return of the Caped Crusaders",
+          "Batman: The Dark Knight Returns, Part 1",
+          "Batman Fights Dracula",
+          "Batman Dracula",
+          "Batman: The Killing Joke",
+          "The Killing Joke",
+          "Batman: Under the Red Hood",
+          "Under the Red Hood",
+          "Batman Beyond: Return of the Joker",
+          "Return of the Joker",
+          "Batman Ninja",
+          "Batman: Gotham Knight",
+          "Gotham Knight",
+          "Batman: Year One",
+          "Batman: Hush",
+          "The Batman vs. Dracula",
+          "Batman vs Dracula",
+          "Batman: The Dark Knight Returns",
+          "The Dark Knight Returns",
+          "Batman: Gotham by Gaslight",
+          "Gotham by Gaslight",
+          "The Batman: Part II",
+          "The Batman 2",
+          "The Batman Part II",
+          "The Batman – Part II",
+          "Batman & Mr. Freeze: SubZero",
+          "Batman & Mr. Freeze",
+          "Batman: Mystery of the Batwoman",
+          "Mystery of the Batwoman",
+          "Batman: Bad Blood",
+          "Batman and Harley Quinn",
+          "Batman: Assault on Arkham",
+          "Assault on Arkham",
+          "Batman vs. Teenage Mutant Ninja Turtles",
+          "Batman vs. TMNT",
+          "Batman vs. Robin",
+          "Batman (1989 film)"
+        ]
+      },
+      {
+        "id": "film:lego batman movie",
+        "label": "The Lego Batman Movie",
+        "aliases": [
+          "Lego Batman",
+          "Batman Lego Movie"
+        ]
+      },
+      {
+        "id": "film:lego dc comics super heroes",
+        "label": "Lego DC Comics Super Heroes: Justice League – Gotham City Breakout",
+        "aliases": [
+          "Lego DC Comics Super Heroes: Justice League – Attack of the Legion of Doom",
+          "Lego DC Super Heroes: Justice League - Attack of the Legion of Doom!",
+          "Lego DC Comics Superheroes: Justice League - Gotham City Breakout"
+        ]
+      },
+      {
+        "id": "film:scooby doo",
+        "label": "Scooby-Doo! & Batman: The Brave and the Bold",
+        "aliases": [
+          "Scooby-Doo (film)",
+          "Scooby-Doo 2: Monsters Unleashed",
+          "Scooby-Doo 2",
+          "Scooby-Doo: Monsters Unleashed",
+          "Scooby-Doo! and Krypto, Too!",
+          "Scooby-Doo and the Cyber Chase",
+          "Scooby-Doo on Zombie Island",
+          "Scooby-Doo and the Alien Invaders",
+          "Scooby-Doo! The Mystery Begins",
+          "Scooby-Doo 3",
+          "Scooby-Doo 3: The Mystery Begins",
+          "Scooby-Doo! and the Loch Ness Monster",
+          "Scooby-Doo and the Loch Ness Monster",
+          "Scooby-Doo! and the Legend of the Vampire",
+          "Scooby-Doo! in Where's My Mummy?",
+          "Scooby-Doo in Where's My Mummy?",
+          "Scooby-Doo! and the Goblin King",
+          "Scooby-Doo and the Goblin King",
+          "Scooby-Doo! and the Witch's Ghost",
+          "Scooby-Doo & the Witches Ghost",
+          "Scooby-Doo! Pirates Ahoy!",
+          "Scooby-Doo! Curse of the Lake Monster",
+          "Scooby-Doo 4",
+          "Scooby-Doo 4: Curse of the Lake Monster",
+          "Scooby-Doo Meets the Boo Brothers",
+          "Scooby-Doo! and the Monster of Mexico",
+          "Scooby Doo and the Monster of Mexico",
+          "Scooby-Doo! and the Samurai Sword",
+          "Scooby-Doo! Camp Scare",
+          "Scooby-Doo And The Summer Camp Nightmare",
+          "Scooby-Doo! Music of the Vampire",
+          "Scooby-Doo! WrestleMania Mystery",
+          "Scooby-Doo and the Reluctant Werewolf",
+          "Scooby and the Reluctant Werewolf",
+          "Scooby-Doo and the Ghoul School",
+          "Scooby-Doo! Legend of the Phantosaur",
+          "Scooby-Doo! Mask of the Blue Falcon",
+          "Scooby-Doo: Mask of the Blue Falcon",
+          "Scooby-Doo! and Kiss: Rock and Roll Mystery",
+          "Rock and Roll Mystery",
+          "Scooby-Doo! and WWE: Curse of the Speed Demon",
+          "Scooby-Doo! & WWE: Curse of the Speed Demon",
+          "Curse of the Speed Demon",
+          "Scooby-Doo! Return to Zombie Island",
+          "Scooby-Doo! Shaggy's Showdown",
+          "Scooby-Doo! Wild West",
+          "Scooby-Doo! Abracadabra-Doo",
+          "Scooby-Doo! Adventures: The Mystery Map",
+          "The Mystery Map",
+          "Scooby-Doo! Frankencreepy",
+          "Scooby-Doo! and the Curse of the 13th Ghost"
+        ]
+      },
+      {
+        "id": "new:batman-begins",
+        "label": "Batman Begins",
+        "aliases": []
+      },
+      {
+        "id": "new:batman-knightfall",
+        "label": "Batman: Knightfall",
+        "aliases": []
+      },
+      {
+        "id": "new:batman-returns",
+        "label": "Batman Returns",
+        "aliases": []
+      },
+      {
+        "id": "new:batman-v-superman-dawn-of-justice",
+        "label": "Batman v Superman: Dawn of Justice",
+        "aliases": []
+      },
+      {
+        "id": "new:batman-vs-tmnt",
+        "label": "Batman Vs Tmnt",
+        "aliases": []
+      },
+      {
+        "id": "new:doom-that-csme-to-gotham",
+        "label": "Doom That Csme To Gotham",
+        "aliases": []
+      },
+      {
+        "id": "new:son-of-batman",
+        "label": "Son Of Batman",
+        "aliases": []
+      },
+      {
+        "id": "new:soul-of-the-dragon",
+        "label": "Soul Of The Dragon",
+        "aliases": []
+      },
+      {
+        "id": "new:the-dark-knight",
+        "label": "The Dark Knight",
+        "aliases": []
+      },
+      {
+        "id": "new:the-dark-knight-rises",
+        "label": "The Dark Knight Rises",
+        "aliases": []
+      },
+      {
+        "id": "film:joker",
+        "label": "Joker",
+        "aliases": [
+          "joker 2019",
+          "guason",
+          "joker joaquin phoenix",
+          "Coringa",
+          "Jocker",
+          "Jokr",
+          "Guasón",
+          "Joker: Folie à Deux",
+          "Joker 2"
+        ]
+      },
+      {
+        "id": "film:suicide squad",
+        "label": "Suicide Squad",
+        "aliases": [
+          "Suicide Squad 2016",
+          "esquadrão suicida",
+          "The Suicide Squad (2021 film)",
+          "Suicide Squad 2",
+          "Escuadrón suicida"
+        ]
+      },
+      {
+        "id": "film:zack snyders justice league",
+        "label": "Zack Snyder's Justice League",
+        "aliases": [
+          "Justice League: Snyder Cut",
+          "Justice League: The Snyder Cut",
+          "Snyder Cut"
+        ]
+      },
+      {
+        "id": "film:injustice",
+        "label": "Injustice (2021 film)",
+        "aliases": []
+      },
+      {
+        "id": "film:teen titans go to the movies",
+        "label": "Teen Titans Go! To the Movies",
+        "aliases": []
+      },
+      {
+        "id": "new:joker-folie-a-deux",
+        "label": "Joker: Folie à Deux",
+        "aliases": []
+      },
+      {
+        "id": "new:other-tv-q1339570",
+        "label": "Batman Beyond: Return of the Joker",
+        "aliases": []
+      },
+      {
+        "id": "film:following",
+        "label": "Following",
+        "aliases": []
+      },
+      {
+        "id": "film:insomnia",
+        "label": "Insomnia",
+        "aliases": [
+          "Insomnia (1997 film)"
+        ]
+      },
+      {
+        "id": "film:interstellar",
+        "label": "Interstellar",
+        "aliases": [
+          "interstellar 2014",
+          "nolan's interstellar"
+        ]
+      },
+      {
+        "id": "film:inception",
+        "label": "Inception",
+        "aliases": [
+          "el origen",
+          "a origem",
+          "origem",
+          "nolan's inception"
+        ]
+      },
+      {
+        "id": "film:oppenheimer",
+        "label": "Oppenheimer (film)",
+        "aliases": [
+          "Oppenehimer",
+          "oppenhiemer",
+          "openheimer",
+          "oppenheimer 2023",
+          "nolan's oppenheimer",
+          "oppenhimer",
+          "oppenheimer nolan"
+        ]
+      },
+      {
+        "id": "film:prestige",
+        "label": "The Prestige",
+        "aliases": [
+          "Le Prestige",
+          "el prestigio",
+          "el gran truco",
+          "o grande truque",
+          "the prestige 2006"
+        ]
+      },
+      {
+        "id": "film:memento",
+        "label": "Memento",
+        "aliases": [
+          "momento",
+          "memento movie",
+          "memento 2000"
+        ]
+      },
+      {
+        "id": "film:odyssey",
+        "label": "The Odyssey (film)",
+        "aliases": [
+          "2026 Odyssey",
+          "2026 The Odyssey",
+          "Christopher Nolan Odyssey",
+          "Christopher Nolan The Odyssey",
+          "the odessy",
+          "the odysey",
+          "la odisea",
+          "a odisseia",
+          "l'odyssée"
+        ]
+      },
+      {
+        "id": "film:dunkirk",
+        "label": "Dunkirk (film)",
+        "aliases": [
+          "Dunkirk 70mm",
+          "dunquerque",
+          "dunkerk",
+          "dunkirk 2017",
+          "Dunkerque"
+        ]
+      },
+      {
+        "id": "film:tenet",
+        "label": "Tenet",
+        "aliases": [
+          "tenet 2020",
+          "nolan's tenet",
+          "Tenent"
+        ]
+      },
+      {
+        "id": "film:bohemian rhapsody",
+        "label": "Bohemian Rhapsody (film)",
+        "aliases": [
+          "bohemian rhapsody movie",
+          "bohemian rhapsody 2018"
+        ]
+      },
+      {
+        "id": "film:elvis",
+        "label": "Elvis (film)",
+        "aliases": [
+          "Elvis (1979 film)"
+        ]
+      },
+      {
+        "id": "film:rocketman",
+        "label": "Rocketman",
+        "aliases": []
+      },
+      {
+        "id": "film:social network",
+        "label": "The Social Network",
+        "aliases": []
+      },
+      {
+        "id": "film:wolf of wall street",
+        "label": "The Wolf of Wall Street",
+        "aliases": [
+          "wolf of wall st",
+          "el lobo de wall street",
+          "o lobo de wall street",
+          "le loup de wall street",
+          "Il lupo di Wall Street"
+        ]
+      },
+      {
+        "id": "film:napoleon",
+        "label": "Napoleon (film)",
+        "aliases": [
+          "Napoleon (2023 film)",
+          "Napoleon 2023",
+          "Napolean"
+        ]
+      },
+      {
+        "id": "film:walk the line",
+        "label": "Walk the Line",
+        "aliases": [
+          "Quando l'amore brucia l'anima"
+        ]
+      },
+      {
+        "id": "film:schindlers list",
+        "label": "Schindler's List",
+        "aliases": [
+          "La lista de Schindler",
+          "La Liste de Schindler"
+        ]
+      },
+      {
+        "id": "film:gandhi",
+        "label": "Gandhi (film)",
+        "aliases": [
+          "gandhi 1982",
+          "gandhi movie"
+        ]
+      },
+      {
+        "id": "film:lincoln",
+        "label": "Lincoln (film)",
+        "aliases": [
+          "lincoln 2012",
+          "lincoln spielberg",
+          "lincoln movie"
+        ]
+      },
+      {
+        "id": "film:kings speech",
+        "label": "The King's Speech",
+        "aliases": [
+          "Le Discours d'un roi",
+          "el discurso del rey",
+          "o discurso do rei",
+          "il discorso del re"
+        ]
+      },
+      {
+        "id": "film:theory of everything",
+        "label": "The Theory of Everything",
+        "aliases": [
+          "La teoria del tutto",
+          "La teoría del todo"
+        ]
+      },
+      {
+        "id": "film:pursuit of happyness",
+        "label": "The Pursuit of Happyness",
+        "aliases": []
+      },
+      {
+        "id": "film:a beautiful mind",
+        "label": "A Beautiful Mind",
+        "aliases": [
+          "Beautiful Mind",
+          "Un homme d'exception",
+          "una mente maravillosa",
+          "una mente brillante",
+          "uma mente brilhante"
+        ]
+      },
+      {
+        "id": "film:steve jobs",
+        "label": "Steve Jobs (film)",
+        "aliases": [
+          "Steve Jobs: Billion Dollar Hippy"
+        ]
+      },
+      {
+        "id": "film:jobs",
+        "label": "Jobs",
+        "aliases": []
+      },
+      {
+        "id": "film:raging bull",
+        "label": "Raging Bull",
+        "aliases": []
+      },
+      {
+        "id": "film:lawrence of arabia",
+        "label": "Lawrence of Arabia (film)",
+        "aliases": [
+          "Lawrence d'Arabie",
+          "lawrence de arabia",
+          "lawrence da arábia",
+          "lawrence von arabien"
+        ]
+      },
+      {
+        "id": "film:braveheart",
+        "label": "Braveheart",
+        "aliases": [
+          "bravehaert",
+          "coração valente",
+          "braveheart cuore impavido"
+        ]
+      },
+      {
+        "id": "film:imitation game",
+        "label": "The Imitation Game",
+        "aliases": [
+          "el código enigma",
+          "descifrando enigma",
+          "o jogo da imitação"
+        ]
+      },
+      {
+        "id": "film:catch me if you can",
+        "label": "Catch Me If You Can",
+        "aliases": [
+          "Atrápame si puedes",
+          "catchmeifyoucan",
+          "prenda-me se for capaz",
+          "arrête-moi si tu peux",
+          "Prova a prendermi"
+        ]
+      },
+      {
+        "id": "film:erin brockovich",
+        "label": "Erin Brockovich",
+        "aliases": []
+      },
+      {
+        "id": "film:blind side",
+        "label": "The Blind Side",
+        "aliases": []
+      },
+      {
+        "id": "film:king richard",
+        "label": "King Richard",
+        "aliases": [
+          "King Richard and the Crusaders"
+        ]
+      },
+      {
+        "id": "film:i tonya",
+        "label": "I, Tonya",
+        "aliases": []
+      },
+      {
+        "id": "film:ali",
+        "label": "Ali (film)",
+        "aliases": [
+          "Ali: Fear Eats the Soul"
+        ]
+      },
+      {
+        "id": "film:ray",
+        "label": "Ray",
+        "aliases": [
+          "Ray (film)"
+        ]
+      },
+      {
+        "id": "film:selma",
+        "label": "Selma",
+        "aliases": []
+      },
+      {
+        "id": "film:malcolm x",
+        "label": "Malcolm X (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:amadeus",
+        "label": "Amadeus",
+        "aliases": []
+      },
+      {
+        "id": "film:queen",
+        "label": "The Queen (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:iron lady",
+        "label": "The Iron Lady (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:darkest hour",
+        "label": "Darkest Hour",
+        "aliases": [
+          "The Darkest Hour (2011 film)"
+        ]
+      },
+      {
+        "id": "film:hidden figures",
+        "label": "Hidden Figures",
+        "aliases": [
+          "Figures de l'ombre",
+          "Il diritto di contare"
+        ]
+      },
+      {
+        "id": "film:12 years a slave",
+        "label": "12 Years a Slave",
+        "aliases": [
+          "Twelve Years a Slave",
+          "Doce años de esclavitud",
+          "12 anos de escravidão",
+          "12 anni schiavo",
+          "twelve years a slave movie"
+        ]
+      },
+      {
+        "id": "film:greatest showman",
+        "label": "The Greatest Showman",
+        "aliases": [
+          "The Greatest Showman premiere in Sydney"
+        ]
+      },
+      {
+        "id": "film:maestro",
+        "label": "Maestro",
+        "aliases": []
+      },
+      {
+        "id": "film:ferrari",
+        "label": "Ferrari (film)",
+        "aliases": [
+          "Ferrari"
+        ]
+      },
+      {
+        "id": "film:priscilla",
+        "label": "Priscilla",
+        "aliases": []
+      },
+      {
+        "id": "film:a complete unknown",
+        "label": "A Complete Unknown",
+        "aliases": []
+      },
+      {
+        "id": "film:bob marley one love",
+        "label": "Bob Marley: One Love",
+        "aliases": []
+      },
+      {
+        "id": "film:back to black",
+        "label": "Back to Black (film)",
+        "aliases": [
+          "Back to Black"
+        ]
+      },
+      {
+        "id": "film:better man",
+        "label": "Better Man",
+        "aliases": []
+      },
+      {
+        "id": "film:michael",
+        "label": "Michael",
+        "aliases": []
+      },
+      {
+        "id": "film:straight outta compton",
+        "label": "Straight Outta Compton",
+        "aliases": []
+      },
+      {
+        "id": "film:goodfellas",
+        "label": "Goodfellas",
+        "aliases": [
+          "Wise Guy",
+          "Les Affranchis",
+          "Uno de los nuestros",
+          "goodfellas movie",
+          "buenos muchachos",
+          "os bons companheiros",
+          "quei bravi ragazzi",
+          "goodfellas 1990"
+        ]
+      },
+      {
+        "id": "film:aviator",
+        "label": "The Aviator",
+        "aliases": [
+          "the aviator 2004",
+          "el aviador",
+          "l'aviateur",
+          "o aviador",
+          "the aviatior"
+        ]
+      },
+      {
+        "id": "film:hacksaw ridge",
+        "label": "Hacksaw Ridge",
+        "aliases": [
+          "Tu ne tueras point",
+          "Hacksaw ridge 2016",
+          "hasta el último hombre",
+          "até o último homem",
+          "la battaglia di hacksaw ridge"
+        ]
+      },
+      {
+        "id": "film:american sniper",
+        "label": "American Sniper",
+        "aliases": []
+      },
+      {
+        "id": "film:sully",
+        "label": "Sully",
+        "aliases": [
+          "Sully: The IMAX 2D Experience"
+        ]
+      },
+      {
+        "id": "film:captain phillips",
+        "label": "Captain Phillips",
+        "aliases": [
+          "A Captain's Duty",
+          "Capitaine Phillips"
+        ]
+      },
+      {
+        "id": "film:moneyball",
+        "label": "Moneyball",
+        "aliases": []
+      },
+      {
+        "id": "film:rush",
+        "label": "Rush (film)",
+        "aliases": [
+          "Rush 2013",
+          "Rush: Time Stand Still"
+        ]
+      },
+      {
+        "id": "film:ford v ferrari",
+        "label": "Ford v Ferrari",
+        "aliases": [
+          "Ford versus Ferrari",
+          "Ford vs Ferrari",
+          "Le Mans 1966"
+        ]
+      },
+      {
+        "id": "film:dangal",
+        "label": "Dangal",
+        "aliases": [
+          "Dangal Yuddham"
+        ]
+      },
+      {
+        "id": "film:ms dhoni the untold story",
+        "label": "M.S. Dhoni: The Untold Story",
+        "aliases": [
+          "MS Dhoni",
+          "M.S. Dhoni",
+          "MS Dhoni The Untold Story"
+        ]
+      },
+      {
+        "id": "film:bhaag milkha bhaag",
+        "label": "Bhaag Milkha Bhaag",
+        "aliases": []
+      },
+      {
+        "id": "film:frida",
+        "label": "Frida (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:la vie en rose",
+        "label": "La Vie en Rose",
+        "aliases": [
+          "La môme",
+          "Vie en Rose"
+        ]
+      },
+      {
+        "id": "film:house of gucci",
+        "label": "House of Gucci",
+        "aliases": [
+          "La casa Gucci"
+        ]
+      },
+      {
+        "id": "film:spencer",
+        "label": "Spencer",
+        "aliases": []
+      },
+      {
+        "id": "film:jackie",
+        "label": "Jackie",
+        "aliases": []
+      },
+      {
+        "id": "film:chaplin",
+        "label": "Chaplin (film)",
+        "aliases": [
+          "Chaplin: Spirit of the Tramp"
+        ]
+      },
+      {
+        "id": "film:patton",
+        "label": "Patton",
+        "aliases": [
+          "patton 1970",
+          "patton film",
+          "patton george c scott",
+          "paton"
+        ]
+      },
+      {
+        "id": "film:vice",
+        "label": "Vice",
+        "aliases": [
+          "Vice (2008 film)"
+        ]
+      },
+      {
+        "id": "film:last emperor",
+        "label": "The Last Emperor",
+        "aliases": [
+          "L'ultimo imperatore",
+          "Le dernier empereur"
+        ]
+      },
+      {
+        "id": "film:into the wild",
+        "label": "Into the Wild",
+        "aliases": [
+          "Hacia rutas salvajes"
+        ]
+      },
+      {
+        "id": "film:127 hours",
+        "label": "127 Hours",
+        "aliases": []
+      },
+      {
+        "id": "film:revenant",
+        "label": "The Revenant",
+        "aliases": [
+          "el renacido",
+          "o regresso",
+          "the revenant le revenant",
+          "le revenant",
+          "revenant redivivo"
+        ]
+      },
+      {
+        "id": "film:dallas buyers club",
+        "label": "Dallas Buyers Club",
+        "aliases": []
+      },
+      {
+        "id": "film:milk",
+        "label": "Milk",
+        "aliases": []
+      },
+      {
+        "id": "film:capote",
+        "label": "Capote",
+        "aliases": []
+      },
+      {
+        "id": "film:lion",
+        "label": "Lion",
+        "aliases": []
+      },
+      {
+        "id": "film:elephant man",
+        "label": "The Elephant Man",
+        "aliases": []
+      },
+      {
+        "id": "film:blonde",
+        "label": "Blonde",
+        "aliases": []
+      },
+      {
+        "id": "film:elizabeth",
+        "label": "Elizabeth",
+        "aliases": [
+          "Elizabeth: The Golden Age"
+        ]
+      },
+      {
+        "id": "film:air",
+        "label": "Air (film)",
+        "aliases": [
+          "Air: Courting A Legend"
+        ]
+      },
+      {
+        "id": "film:founder",
+        "label": "The Founder",
+        "aliases": []
+      },
+      {
+        "id": "film:mollys game",
+        "label": "Molly's Game",
+        "aliases": []
+      },
+      {
+        "id": "film:ed wood",
+        "label": "Ed Wood",
+        "aliases": [
+          "Ed Wood 1994"
+        ]
+      },
+      {
+        "id": "film:man on the moon",
+        "label": "Man on the Moon",
+        "aliases": []
+      },
+      {
+        "id": "film:julie and julia",
+        "label": "Julie & Julia",
+        "aliases": []
+      },
+      {
+        "id": "film:unbroken",
+        "label": "Unbroken",
+        "aliases": []
+      },
+      {
+        "id": "film:pianist",
+        "label": "The Pianist",
+        "aliases": [
+          "Le Pianiste",
+          "The Pianist 2002"
+        ]
+      },
+      {
+        "id": "film:sound of music",
+        "label": "The Sound of Music",
+        "aliases": [
+          "La Mélodie du bonheur",
+          "sonrisas y lágrimas",
+          "la novicia rebelde",
+          "a noviça rebelde",
+          "tutti insieme appassionatamente"
+        ]
+      },
+      {
+        "id": "film:first man",
+        "label": "First Man",
+        "aliases": [
+          "first man 2018",
+          "el primer hombre",
+          "le premier homme sur la lune",
+          "o primeiro homem",
+          "first man il primo uomo",
+          "aufbruch zum mond"
+        ]
+      },
+      {
+        "id": "film:cinderella man",
+        "label": "Cinderella Man",
+        "aliases": []
+      },
+      {
+        "id": "film:fighter",
+        "label": "The Fighter",
+        "aliases": []
+      },
+      {
+        "id": "film:coach carter",
+        "label": "Coach Carter",
+        "aliases": []
+      },
+      {
+        "id": "film:remember the titans",
+        "label": "Remember the Titans",
+        "aliases": []
+      },
+      {
+        "id": "film:invictus",
+        "label": "Invictus",
+        "aliases": []
+      },
+      {
+        "id": "film:mandela long walk to freedom",
+        "label": "Mandela: Long Walk to Freedom",
+        "aliases": [
+          "Long Walk to Freedom"
+        ]
+      },
+      {
+        "id": "film:diving bell and the butterfly",
+        "label": "The Diving Bell and the Butterfly",
+        "aliases": [
+          "Le Scaphandre et le Papillon"
+        ]
+      },
+      {
+        "id": "film:my left foot",
+        "label": "My Left Foot",
+        "aliases": [
+          "My Left Foot: The Story of Christy Brown"
+        ]
+      },
+      {
+        "id": "film:shine",
+        "label": "Shine",
+        "aliases": []
+      },
+      {
+        "id": "film:evita",
+        "label": "Evita (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:selena",
+        "label": "Selena (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:la bamba",
+        "label": "La Bamba (film)",
+        "aliases": [
+          "La Bamba",
+          "Bamba"
+        ]
+      },
+      {
+        "id": "film:doors",
+        "label": "The Doors (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:judy",
+        "label": "Judy",
+        "aliases": []
+      },
+      {
+        "id": "film:tolkien",
+        "label": "Tolkien (film)",
+        "aliases": [
+          "Tolkien"
+        ]
+      },
+      {
+        "id": "film:becoming jane",
+        "label": "Becoming Jane",
+        "aliases": []
+      },
+      {
+        "id": "film:finding neverland",
+        "label": "Finding Neverland",
+        "aliases": []
+      },
+      {
+        "id": "film:saving mr banks",
+        "label": "Saving Mr. Banks",
+        "aliases": []
+      },
+      {
+        "id": "film:disaster artist",
+        "label": "The Disaster Artist",
+        "aliases": []
+      },
+      {
+        "id": "film:rustin",
+        "label": "Rustin (film)",
+        "aliases": [
+          "Rustin"
+        ]
+      },
+      {
+        "id": "film:senna",
+        "label": "Senna (film)",
+        "aliases": [
+          "Senna"
+        ]
+      },
+      {
+        "id": "film:pocahontas",
+        "label": "Pocahontas (film)",
+        "aliases": [
+          "Pocahontas film",
+          "Pocahontas",
+          "pocahontus",
+          "pocahontes",
+          "disney pocahontas",
+          "pocahontas 1995",
+          "pocahontas movie",
+          "pocahontaz",
+          "Pocahontas II: Journey to a New World",
+          "Pocahontas 2"
+        ]
+      },
+      {
+        "id": "film:citizen kane",
+        "label": "Citizen Kane",
+        "aliases": [
+          "citizen kain",
+          "ciudadano kane",
+          "cidadão kane",
+          "quarto potere"
+        ]
+      },
+      {
+        "id": "film:shakespeare in love",
+        "label": "Shakespeare in Love",
+        "aliases": [
+          "shakespeare enamorado",
+          "shakespeare apasionado",
+          "shakespeare apaixonado",
+          "shakespeare innamorato"
+        ]
+      },
+      {
+        "id": "film:green book",
+        "label": "Green Book",
+        "aliases": []
+      },
+      {
+        "id": "film:spartacus",
+        "label": "Spartacus (film)",
+        "aliases": [
+          "spartakus",
+          "espartaco",
+          "spartacus 1960"
+        ]
+      },
+      {
+        "id": "film:argo",
+        "label": "Argo",
+        "aliases": [
+          "argo 2012",
+          "argo ben affleck",
+          "argo pelicula"
+        ]
+      },
+      {
+        "id": "film:downfall",
+        "label": "Downfall",
+        "aliases": [
+          "Der Untergang"
+        ]
+      },
+      {
+        "id": "film:spotlight",
+        "label": "Spotlight",
+        "aliases": [
+          "spotlight 2015",
+          "en primera plana",
+          "il caso spotlight"
+        ]
+      },
+      {
+        "id": "film:intouchables",
+        "label": "The Intouchables",
+        "aliases": []
+      },
+      {
+        "id": "film:out of africa",
+        "label": "Out of Africa",
+        "aliases": [
+          "outta africa",
+          "memorias de áfrica",
+          "la mia africa",
+          "jenseits von afrika",
+          "souvenirs d'afrique"
+        ]
+      },
+      {
+        "id": "film:chariots of fire",
+        "label": "Chariots of Fire",
+        "aliases": [
+          "Les Chariots de feu",
+          "Carreras de fuego",
+          "Carros de fuego",
+          "Carrozas de fuego",
+          "carruagens de fogo",
+          "momenti di gloria"
+        ]
+      },
+      {
+        "id": "film:passion of the christ",
+        "label": "The Passion of the Christ",
+        "aliases": [
+          "La Pasión de Cristo",
+          "a paixão de cristo",
+          "la passione di cristo",
+          "la passion du christ"
+        ]
+      },
+      {
+        "id": "film:alexander",
+        "label": "Alexander",
+        "aliases": [
+          "Alexander 2004",
+          "Alexander Revisited",
+          "alexandre"
+        ]
+      },
+      {
+        "id": "film:hotel rwanda",
+        "label": "Hotel Rwanda",
+        "aliases": []
+      },
+      {
+        "id": "film:bridge of spies",
+        "label": "Bridge of Spies",
+        "aliases": [
+          "Il ponte delle spie",
+          "el puente de los espías",
+          "le pont des espions",
+          "ponte dos espiões"
+        ]
+      },
+      {
+        "id": "film:casino",
+        "label": "Casino",
+        "aliases": [
+          "casino 1995",
+          "scorsese's casino"
+        ]
+      },
+      {
+        "id": "film:untouchables",
+        "label": "The Untouchables",
+        "aliases": [
+          "The Untouchables 1987"
+        ]
+      },
+      {
+        "id": "film:bonnie and clyde",
+        "label": "Bonnie and Clyde",
+        "aliases": [
+          "Bonnie & Clyde vs. Dracula"
+        ]
+      },
+      {
+        "id": "film:american gangster",
+        "label": "American Gangster",
+        "aliases": []
+      },
+      {
+        "id": "film:dog day afternoon",
+        "label": "Dog Day Afternoon",
+        "aliases": []
+      },
+      {
+        "id": "film:valkyrie",
+        "label": "Valkyrie",
+        "aliases": [
+          "Operación Valquiria",
+          "valkyrie movie",
+          "operation walküre"
+        ]
+      },
+      {
+        "id": "film:public enemies",
+        "label": "Public Enemies",
+        "aliases": [
+          "Public Enemies (1996 film)"
+        ]
+      },
+      {
+        "id": "film:danish girl",
+        "label": "The Danish Girl",
+        "aliases": []
+      },
+      {
+        "id": "film:irishman",
+        "label": "The Irishman",
+        "aliases": [
+          "I Heard You Paint Houses",
+          "The Irishman: In Conversation"
+        ]
+      },
+      {
+        "id": "film:dersu uzala",
+        "label": "Dersu Uzala",
+        "aliases": []
+      },
+      {
+        "id": "film:girl interrupted",
+        "label": "Girl, Interrupted",
+        "aliases": []
+      },
+      {
+        "id": "film:butch cassidy and the sundance kid",
+        "label": "Butch Cassidy and the Sundance Kid",
+        "aliases": [
+          "butch cassidy et le kid",
+          "dos hombres y un destino"
+        ]
+      },
+      {
+        "id": "film:a man for all seasons",
+        "label": "A Man for All Seasons",
+        "aliases": [
+          "Man for All Seasons"
+        ]
+      },
+      {
+        "id": "film:wind rises",
+        "label": "The Wind Rises",
+        "aliases": [
+          "Kaze Tachinu"
+        ]
+      },
+      {
+        "id": "film:big short",
+        "label": "The Big Short",
+        "aliases": [
+          "La gran apuesta"
+        ]
+      },
+      {
+        "id": "film:jfk",
+        "label": "JFK (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:midnight express",
+        "label": "Midnight Express",
+        "aliases": []
+      },
+      {
+        "id": "film:seven years in tibet",
+        "label": "Seven Years in Tibet",
+        "aliases": []
+      },
+      {
+        "id": "film:andrei rublev",
+        "label": "Andrei Rublev (film)",
+        "aliases": [
+          "The Passion According to Andrei"
+        ]
+      },
+      {
+        "id": "film:great ziegfeld",
+        "label": "The Great Ziegfeld",
+        "aliases": []
+      },
+      {
+        "id": "film:mirror",
+        "label": "Mirror (1975 film)",
+        "aliases": [
+          "Mirror"
+        ]
+      },
+      {
+        "id": "film:favourite",
+        "label": "The Favourite",
+        "aliases": []
+      },
+      {
+        "id": "film:monster",
+        "label": "Monster",
+        "aliases": [
+          "Monster (2023 Japanese film)"
+        ]
+      },
+      {
+        "id": "film:life of emile zola",
+        "label": "The Life of Emile Zola",
+        "aliases": []
+      },
+      {
+        "id": "film:cleopatra",
+        "label": "Cleopatra (1963 film)",
+        "aliases": [
+          "Cleopatra (1934 film)"
+        ]
+      },
+      {
+        "id": "film:born on the fourth of july",
+        "label": "Born on the Fourth of July",
+        "aliases": [
+          "Né un 4 juillet"
+        ]
+      },
+      {
+        "id": "film:post",
+        "label": "The Post",
+        "aliases": [
+          "the post 2017",
+          "the post los oscuros secretos del pentágono",
+          "the post a guerra secreta",
+          "los archivos del pentágono"
+        ]
+      },
+      {
+        "id": "film:anna and the king",
+        "label": "Anna and the King",
+        "aliases": [
+          "Anna and the King of Siam"
+        ]
+      },
+      {
+        "id": "film:sea inside",
+        "label": "The Sea Inside",
+        "aliases": [
+          "Mar adentro"
+        ]
+      },
+      {
+        "id": "film:j edgar",
+        "label": "J. Edgar",
+        "aliases": []
+      },
+      {
+        "id": "film:ip man",
+        "label": "Ip Man (film)",
+        "aliases": [
+          "Ip Man 2",
+          "Yip Man 2",
+          "Ip Man 2: Legend of the Grandmaster",
+          "Ip Man 3",
+          "Ip Man 4: The Finale",
+          "Ip Man 4"
+        ]
+      },
+      {
+        "id": "film:alexander nevsky",
+        "label": "Alexander Nevsky (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:motorcycle diaries",
+        "label": "The Motorcycle Diaries",
+        "aliases": [
+          "Diarios de motocicleta"
+        ]
+      },
+      {
+        "id": "film:papillon",
+        "label": "Papillon",
+        "aliases": [
+          "Papillion",
+          "Papillon (2017 film)"
+        ]
+      },
+      {
+        "id": "film:blackkklansman",
+        "label": "BlacKkKlansman",
+        "aliases": []
+      },
+      {
+        "id": "film:everest",
+        "label": "Everest",
+        "aliases": [
+          "Everest: A Climb For Peace"
+        ]
+      },
+      {
+        "id": "film:persepolis",
+        "label": "Persepolis (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:girl with a pearl earring",
+        "label": "Girl with a Pearl Earring (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:agora",
+        "label": "Agora",
+        "aliases": []
+      },
+      {
+        "id": "film:king of comedy",
+        "label": "The King of Comedy",
+        "aliases": []
+      },
+      {
+        "id": "film:good night",
+        "label": "Good Night, and Good Luck",
+        "aliases": [
+          "Good Night Oppy",
+          "The Good Night",
+          "Good Night"
+        ]
+      },
+      {
+        "id": "film:my week with marilyn",
+        "label": "My Week with Marilyn",
+        "aliases": [
+          "mi semana con marilyn",
+          "sete dias com marilyn",
+          "marilyn"
+        ]
+      },
+      {
+        "id": "film:insider",
+        "label": "The Insider",
+        "aliases": []
+      },
+      {
+        "id": "film:boys dont cry",
+        "label": "Boys Don't Cry",
+        "aliases": []
+      },
+      {
+        "id": "film:mongol",
+        "label": "Mongol",
+        "aliases": []
+      },
+      {
+        "id": "film:donnie brasco",
+        "label": "Donnie Brasco",
+        "aliases": []
+      },
+      {
+        "id": "film:joy",
+        "label": "Joy",
+        "aliases": []
+      },
+      {
+        "id": "film:frost nixon",
+        "label": "Frost/Nixon",
+        "aliases": []
+      },
+      {
+        "id": "film:monuments men",
+        "label": "The Monuments Men",
+        "aliases": []
+      },
+      {
+        "id": "film:big eyes",
+        "label": "Big Eyes",
+        "aliases": []
+      },
+      {
+        "id": "film:1492 conquest of paradise",
+        "label": "1492: Conquest of Paradise",
+        "aliases": [
+          "1492",
+          "1492 Christophe Colomb"
+        ]
+      },
+      {
+        "id": "film:eat pray love",
+        "label": "Eat Pray Love",
+        "aliases": []
+      },
+      {
+        "id": "film:in the name of the father",
+        "label": "In the Name of the Father",
+        "aliases": []
+      },
+      {
+        "id": "film:this boys life",
+        "label": "This Boy's Life",
+        "aliases": []
+      },
+      {
+        "id": "film:two popes",
+        "label": "The Two Popes",
+        "aliases": []
+      },
+      {
+        "id": "film:killing fields",
+        "label": "The Killing Fields",
+        "aliases": []
+      },
+      {
+        "id": "film:other boleyn girl",
+        "label": "The Other Boleyn Girl",
+        "aliases": []
+      },
+      {
+        "id": "film:serpico",
+        "label": "Serpico",
+        "aliases": []
+      },
+      {
+        "id": "film:caligula",
+        "label": "Caligula (film)",
+        "aliases": [
+          "Caligola"
+        ]
+      },
+      {
+        "id": "film:charlie wilsons war",
+        "label": "Charlie Wilson's War",
+        "aliases": []
+      },
+      {
+        "id": "film:basketball diaries",
+        "label": "The Basketball Diaries",
+        "aliases": []
+      },
+      {
+        "id": "film:people vs larry flynt",
+        "label": "The People vs. Larry Flynt",
+        "aliases": []
+      },
+      {
+        "id": "film:united 93",
+        "label": "United 93",
+        "aliases": []
+      },
+      {
+        "id": "film:reds",
+        "label": "Reds",
+        "aliases": []
+      },
+      {
+        "id": "film:nuns story",
+        "label": "The Nun's Story",
+        "aliases": []
+      },
+      {
+        "id": "film:marie antoinette",
+        "label": "Marie Antoinette (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:all that jazz",
+        "label": "All That Jazz",
+        "aliases": []
+      },
+      {
+        "id": "film:assassination of jesse james by the coward robert ford",
+        "label": "The Assassination of Jesse James by the Coward Robert Ford",
+        "aliases": [
+          "The Killing of Jesse James by the Coward Robert Ford"
+        ]
+      },
+      {
+        "id": "film:song of bernadette",
+        "label": "The Song of Bernadette",
+        "aliases": []
+      },
+      {
+        "id": "film:total eclipse",
+        "label": "Total Eclipse",
+        "aliases": [
+          "El cochinote"
+        ]
+      },
+      {
+        "id": "film:messenger",
+        "label": "The Messenger: The Story of Joan of Arc",
+        "aliases": [
+          "The Messenger (2009 film)"
+        ]
+      },
+      {
+        "id": "film:julia",
+        "label": "Julia",
+        "aliases": []
+      },
+      {
+        "id": "film:philomena",
+        "label": "Philomena",
+        "aliases": []
+      },
+      {
+        "id": "film:straight story",
+        "label": "The Straight Story",
+        "aliases": []
+      },
+      {
+        "id": "film:funny girl",
+        "label": "Funny Girl",
+        "aliases": [
+          "funny girl 1968",
+          "funny girl streisand",
+          "funny girl barbra streisand"
+        ]
+      },
+      {
+        "id": "film:tombstone",
+        "label": "Tombstone",
+        "aliases": []
+      },
+      {
+        "id": "film:yankee doodle dandy",
+        "label": "Yankee Doodle Dandy",
+        "aliases": [
+          "yankee doodle dandy 1942",
+          "yankee doodle dandy movie",
+          "la glorieuse parade",
+          "ribalta di gloria"
+        ]
+      },
+      {
+        "id": "film:foxcatcher",
+        "label": "Foxcatcher",
+        "aliases": []
+      },
+      {
+        "id": "film:belfast",
+        "label": "Belfast (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:black mass",
+        "label": "Black Mass",
+        "aliases": []
+      },
+      {
+        "id": "film:wild",
+        "label": "Wild (2014 film)",
+        "aliases": [
+          "The Wild"
+        ]
+      },
+      {
+        "id": "film:loving vincent",
+        "label": "Loving Vincent",
+        "aliases": [
+          "Twój Vincent"
+        ]
+      },
+      {
+        "id": "film:hamnet",
+        "label": "Hamnet",
+        "aliases": []
+      },
+      {
+        "id": "film:johnny got his gun",
+        "label": "Johnny Got His Gun",
+        "aliases": []
+      },
+      {
+        "id": "film:message",
+        "label": "The Message",
+        "aliases": [
+          "Mohammad, Messenger of God"
+        ]
+      },
+      {
+        "id": "film:hitchcock",
+        "label": "Hitchcock (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:fifth estate",
+        "label": "The Fifth Estate",
+        "aliases": [
+          "Inside Wikileaks"
+        ]
+      },
+      {
+        "id": "film:walk",
+        "label": "The Walk",
+        "aliases": [
+          "To Reach the Clouds"
+        ]
+      },
+      {
+        "id": "film:snowden",
+        "label": "Snowden",
+        "aliases": []
+      },
+      {
+        "id": "film:silkwood",
+        "label": "Silkwood",
+        "aliases": []
+      },
+      {
+        "id": "film:lust for life",
+        "label": "Lust for Life",
+        "aliases": []
+      },
+      {
+        "id": "film:before night falls",
+        "label": "Before Night Falls",
+        "aliases": [
+          "Avant la nuit"
+        ]
+      },
+      {
+        "id": "film:heavenly creatures",
+        "label": "Heavenly Creatures",
+        "aliases": []
+      },
+      {
+        "id": "film:alpha dog",
+        "label": "Alpha Dog",
+        "aliases": []
+      },
+      {
+        "id": "film:bloodsport",
+        "label": "Bloodsport",
+        "aliases": [
+          "Bloodsport II: The Next Kumite",
+          "The Next Kumite"
+        ]
+      },
+      {
+        "id": "film:nixon",
+        "label": "Nixon (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:young victoria",
+        "label": "The Young Victoria",
+        "aliases": []
+      },
+      {
+        "id": "film:confessions of a dangerous mind",
+        "label": "Confessions of a Dangerous Mind",
+        "aliases": []
+      },
+      {
+        "id": "film:in the heart of the sea",
+        "label": "In the Heart of the Sea",
+        "aliases": [
+          "Au cœur de l'océan"
+        ]
+      },
+      {
+        "id": "film:michael jacksons this is it",
+        "label": "Michael Jackson's This Is It",
+        "aliases": []
+      },
+      {
+        "id": "film:gia",
+        "label": "Gia",
+        "aliases": []
+      },
+      {
+        "id": "film:missing",
+        "label": "Missing",
+        "aliases": [
+          "The Missing (2003 film)"
+        ]
+      },
+      {
+        "id": "film:vow",
+        "label": "The Vow",
+        "aliases": []
+      },
+      {
+        "id": "film:men of honor",
+        "label": "Men of Honor",
+        "aliases": []
+      },
+      {
+        "id": "film:viva zapata",
+        "label": "Viva Zapata!",
+        "aliases": []
+      },
+      {
+        "id": "film:hurricane",
+        "label": "The Hurricane",
+        "aliases": []
+      },
+      {
+        "id": "film:jarhead",
+        "label": "Jarhead",
+        "aliases": [
+          "Soldado anónimo"
+        ]
+      },
+      {
+        "id": "film:all the money in the world",
+        "label": "All the Money in the World",
+        "aliases": []
+      },
+      {
+        "id": "film:lost city",
+        "label": "The Lost City of Z",
+        "aliases": [
+          "The Lost City",
+          "Lost City Of D",
+          "The Lost City (2005 film)"
+        ]
+      },
+      {
+        "id": "film:society of the snow",
+        "label": "Society of the Snow",
+        "aliases": []
+      },
+      {
+        "id": "film:new world",
+        "label": "The New World",
+        "aliases": []
+      },
+      {
+        "id": "film:duchess",
+        "label": "The Duchess",
+        "aliases": []
+      },
+      {
+        "id": "film:europa europa",
+        "label": "Europa Europa",
+        "aliases": []
+      },
+      {
+        "id": "film:prayers for bobby",
+        "label": "Prayers for Bobby",
+        "aliases": []
+      },
+      {
+        "id": "film:bugsy",
+        "label": "Bugsy",
+        "aliases": []
+      },
+      {
+        "id": "film:im not there",
+        "label": "I'm Not There",
+        "aliases": []
+      },
+      {
+        "id": "film:anne of the thousand days",
+        "label": "Anne of the Thousand Days",
+        "aliases": []
+      },
+      {
+        "id": "film:gorillas in the mist",
+        "label": "Gorillas in the Mist",
+        "aliases": []
+      },
+      {
+        "id": "film:butler",
+        "label": "The Butler",
+        "aliases": [
+          "Lee Daniels' The Butler"
+        ]
+      },
+      {
+        "id": "film:trumbo",
+        "label": "Trumbo",
+        "aliases": []
+      },
+      {
+        "id": "film:color of pomegranates",
+        "label": "The Color of Pomegranates",
+        "aliases": [
+          "Red Pomegranate",
+          "Colour of Pomegranate",
+          "The Colour of Pomegranates"
+        ]
+      },
+      {
+        "id": "film:victoria and abdul",
+        "label": "Victoria & Abdul",
+        "aliases": []
+      },
+      {
+        "id": "film:jodhaa akbar",
+        "label": "Jodhaa Akbar",
+        "aliases": []
+      },
+      {
+        "id": "film:grace of monaco",
+        "label": "Grace of Monaco (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:blow",
+        "label": "Blow",
+        "aliases": []
+      },
+      {
+        "id": "film:kill your darlings",
+        "label": "Kill Your Darlings",
+        "aliases": []
+      },
+      {
+        "id": "film:october sky",
+        "label": "October Sky",
+        "aliases": []
+      },
+      {
+        "id": "film:rob roy",
+        "label": "Rob Roy",
+        "aliases": []
+      },
+      {
+        "id": "film:sergeant york",
+        "label": "Sergeant York",
+        "aliases": []
+      },
+      {
+        "id": "film:iris",
+        "label": "Iris",
+        "aliases": []
+      },
+      {
+        "id": "film:mughal e azam",
+        "label": "Mughal-e-Azam",
+        "aliases": [
+          "The Emperor of the Mughals"
+        ]
+      },
+      {
+        "id": "film:lone survivor",
+        "label": "Lone Survivor",
+        "aliases": []
+      },
+      {
+        "id": "film:battle of the sexes",
+        "label": "Battle of the Sexes",
+        "aliases": []
+      },
+      {
+        "id": "film:beautiful boy",
+        "label": "Beautiful Boy",
+        "aliases": []
+      },
+      {
+        "id": "film:florence foster jenkins",
+        "label": "Florence Foster Jenkins",
+        "aliases": []
+      },
+      {
+        "id": "film:ivan the terrible",
+        "label": "Ivan the Terrible (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:im still here",
+        "label": "I'm Still Here",
+        "aliases": [
+          "Ainda Estou Aqui"
+        ]
+      },
+      {
+        "id": "film:fellinis casanova",
+        "label": "Fellini's Casanova",
+        "aliases": [
+          "Il Casanova di Federico Fellini"
+        ]
+      },
+      {
+        "id": "film:sophie scholl the final days",
+        "label": "Sophie Scholl – The Final Days",
+        "aliases": []
+      },
+      {
+        "id": "film:big blue",
+        "label": "The Big Blue",
+        "aliases": [
+          "Le Grand Bleu"
+        ]
+      },
+      {
+        "id": "film:miracle worker",
+        "label": "The Miracle Worker",
+        "aliases": []
+      },
+      {
+        "id": "film:diary of anne frank",
+        "label": "The Diary of Anne Frank",
+        "aliases": []
+      },
+      {
+        "id": "film:salvador",
+        "label": "Salvador",
+        "aliases": []
+      },
+      {
+        "id": "film:love is a many splendored thing",
+        "label": "Love Is a Many-Splendored Thing",
+        "aliases": []
+      },
+      {
+        "id": "film:mule",
+        "label": "The Mule",
+        "aliases": [
+          "The Mule (2014 film)"
+        ]
+      },
+      {
+        "id": "film:can you ever forgive me",
+        "label": "Can You Ever Forgive Me?",
+        "aliases": []
+      },
+      {
+        "id": "film:queen of the desert",
+        "label": "Queen of the Desert",
+        "aliases": []
+      },
+      {
+        "id": "film:battle for sevastopol",
+        "label": "Battle for Sevastopol",
+        "aliases": [
+          "Bitva za nashu Sovetskuyu Ukrainu"
+        ]
+      },
+      {
+        "id": "film:dangerous minds",
+        "label": "Dangerous Minds",
+        "aliases": []
+      },
+      {
+        "id": "film:a river runs through it",
+        "label": "A River Runs Through It",
+        "aliases": [
+          "River Runs Through It"
+        ]
+      },
+      {
+        "id": "film:nicholas and alexandra",
+        "label": "Nicholas and Alexandra",
+        "aliases": []
+      },
+      {
+        "id": "film:black",
+        "label": "Black",
+        "aliases": []
+      },
+      {
+        "id": "film:ned kelly",
+        "label": "Ned Kelly (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:fearless",
+        "label": "Fearless (film)",
+        "aliases": [
+          "Jet Li's Fearless",
+          "Fearless"
+        ]
+      },
+      {
+        "id": "film:lover",
+        "label": "The Lover (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:pride of the yankees",
+        "label": "The Pride of the Yankees",
+        "aliases": []
+      },
+      {
+        "id": "film:kundun",
+        "label": "Kundun",
+        "aliases": []
+      },
+      {
+        "id": "film:justin bieber never say never",
+        "label": "Justin Bieber: Never Say Never",
+        "aliases": []
+      },
+      {
+        "id": "film:enigma of kaspar hauser",
+        "label": "The Enigma of Kaspar Hauser",
+        "aliases": [
+          "Every Man for Himself and God Against All"
+        ]
+      },
+      {
+        "id": "film:moulin rouge",
+        "label": "Moulin Rouge (1952 film)",
+        "aliases": [
+          "Moulin Rouge!"
+        ]
+      },
+      {
+        "id": "film:lenny",
+        "label": "Lenny",
+        "aliases": []
+      },
+      {
+        "id": "film:cry freedom",
+        "label": "Cry Freedom",
+        "aliases": []
+      },
+      {
+        "id": "film:war dogs",
+        "label": "War Dogs",
+        "aliases": [
+          "Arms and the Dudes"
+        ]
+      },
+      {
+        "id": "film:42",
+        "label": "42",
+        "aliases": [
+          "42: The True Story of an American Legend"
+        ]
+      },
+      {
+        "id": "film:bajirao mastani",
+        "label": "Bajirao Mastani",
+        "aliases": []
+      },
+      {
+        "id": "film:hotel mumbai",
+        "label": "Hotel Mumbai",
+        "aliases": [
+          "Mumbai Hotel"
+        ]
+      },
+      {
+        "id": "film:henry v",
+        "label": "Henry V (1989 film)",
+        "aliases": [
+          "Henry V (1944 film)",
+          "Henry the Fifth",
+          "Henry V (The Hollow Crown)",
+          "Henry V (2012 film)"
+        ]
+      },
+      {
+        "id": "film:domino",
+        "label": "Domino",
+        "aliases": []
+      },
+      {
+        "id": "film:chapaev",
+        "label": "Chapaev",
+        "aliases": [
+          "Chapayev"
+        ]
+      },
+      {
+        "id": "film:michael collins",
+        "label": "Michael Collins (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:kinsey",
+        "label": "Kinsey",
+        "aliases": []
+      },
+      {
+        "id": "film:gods and monsters",
+        "label": "Gods and Monsters",
+        "aliases": []
+      },
+      {
+        "id": "film:patch adams",
+        "label": "Patch Adams",
+        "aliases": []
+      },
+      {
+        "id": "film:waterloo",
+        "label": "Waterloo (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:searching for sugar man",
+        "label": "Searching for Sugar Man",
+        "aliases": []
+      },
+      {
+        "id": "film:angelas ashes",
+        "label": "Angela's Ashes",
+        "aliases": []
+      },
+      {
+        "id": "film:not without my daughter",
+        "label": "Not Without My Daughter",
+        "aliases": []
+      },
+      {
+        "id": "film:judas and the black messiah",
+        "label": "Judas and the Black Messiah",
+        "aliases": [
+          "Jesus Was My Homeboy"
+        ]
+      },
+      {
+        "id": "film:legend",
+        "label": "Legend (2015 film)",
+        "aliases": [
+          "Legend",
+          "Ridley Scott's Legend"
+        ]
+      },
+      {
+        "id": "film:pawn sacrifice",
+        "label": "Pawn Sacrifice",
+        "aliases": []
+      },
+      {
+        "id": "film:popes exorcist",
+        "label": "The Pope's Exorcist",
+        "aliases": []
+      },
+      {
+        "id": "film:apprentice",
+        "label": "The Apprentice",
+        "aliases": []
+      },
+      {
+        "id": "film:15 17 to paris",
+        "label": "The 15:17 to Paris",
+        "aliases": [
+          "The 1517 to Paris"
+        ]
+      },
+      {
+        "id": "film:a beautiful day in the neighborhood",
+        "label": "A Beautiful Day in the Neighborhood",
+        "aliases": [
+          "Beautiful Day in the Neighborhood",
+          "You Are My Friend"
+        ]
+      },
+      {
+        "id": "film:richard jewell",
+        "label": "Richard Jewell",
+        "aliases": [
+          "The Ballad of Richard Jewell"
+        ]
+      },
+      {
+        "id": "film:amy",
+        "label": "Amy",
+        "aliases": [
+          "Amy: The Girl Behind the Name"
+        ]
+      },
+      {
+        "id": "film:young mr lincoln",
+        "label": "Young Mr. Lincoln",
+        "aliases": []
+      },
+      {
+        "id": "film:amazing grace",
+        "label": "Amazing Grace (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:dragon the bruce lee story",
+        "label": "Dragon: The Bruce Lee Story",
+        "aliases": []
+      },
+      {
+        "id": "film:madness of king george",
+        "label": "The Madness of King George",
+        "aliases": []
+      },
+      {
+        "id": "film:a royal affair",
+        "label": "A Royal Affair",
+        "aliases": [
+          "Royal Affair",
+          "Un asunto real"
+        ]
+      },
+      {
+        "id": "film:boys town",
+        "label": "Boys Town",
+        "aliases": []
+      },
+      {
+        "id": "film:la reine margot",
+        "label": "La Reine Margot",
+        "aliases": [
+          "Reine Margot"
+        ]
+      },
+      {
+        "id": "film:baader meinhof complex",
+        "label": "The Baader Meinhof Complex",
+        "aliases": []
+      },
+      {
+        "id": "film:goyas ghosts",
+        "label": "Goya's Ghosts",
+        "aliases": [
+          "Los fantasmas de Goya"
+        ]
+      },
+      {
+        "id": "film:divine lady",
+        "label": "The Divine Lady",
+        "aliases": []
+      },
+      {
+        "id": "film:w",
+        "label": "W.",
+        "aliases": []
+      },
+      {
+        "id": "film:wyatt earp",
+        "label": "Wyatt Earp (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:quills",
+        "label": "Quills",
+        "aliases": []
+      },
+      {
+        "id": "film:pollock",
+        "label": "Pollock (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:becket",
+        "label": "Becket (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:wilde",
+        "label": "Wilde (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:queen christina",
+        "label": "Queen Christina",
+        "aliases": []
+      },
+      {
+        "id": "film:rabbit proof fence",
+        "label": "Rabbit-Proof Fence",
+        "aliases": [
+          "Rabit-Proof Fence"
+        ]
+      },
+      {
+        "id": "film:riding in cars with boys",
+        "label": "Riding in Cars with Boys",
+        "aliases": []
+      },
+      {
+        "id": "film:kon tiki",
+        "label": "Kon-Tiki",
+        "aliases": []
+      },
+      {
+        "id": "film:reversal of fortune",
+        "label": "Reversal of Fortune",
+        "aliases": []
+      },
+      {
+        "id": "film:evil angels",
+        "label": "Evil Angels",
+        "aliases": [
+          "A Cry in the Dark"
+        ]
+      },
+      {
+        "id": "film:copying beethoven",
+        "label": "Copying Beethoven",
+        "aliases": []
+      },
+      {
+        "id": "film:diana",
+        "label": "Diana",
+        "aliases": [
+          "Caught in Flight"
+        ]
+      },
+      {
+        "id": "film:birth of a nation",
+        "label": "The Birth of a Nation (2016 film)",
+        "aliases": [
+          "The Birth of a Nation"
+        ]
+      },
+      {
+        "id": "film:mary queen of scots",
+        "label": "Mary Queen of Scots (film)",
+        "aliases": [
+          "Mary, Queen of Scots (1971 film)"
+        ]
+      },
+      {
+        "id": "film:boy erased",
+        "label": "Boy Erased",
+        "aliases": []
+      },
+      {
+        "id": "film:extremely wicked shockingly evil and vile",
+        "label": "Extremely Wicked, Shockingly Evil and Vile",
+        "aliases": []
+      },
+      {
+        "id": "film:i love you phillip morris",
+        "label": "I Love You Phillip Morris",
+        "aliases": []
+      },
+      {
+        "id": "film:marley and me",
+        "label": "Marley & Me",
+        "aliases": []
+      },
+      {
+        "id": "film:right stuff",
+        "label": "The Right Stuff",
+        "aliases": []
+      },
+      {
+        "id": "film:krays",
+        "label": "The Krays",
+        "aliases": []
+      },
+      {
+        "id": "film:jimmy carter rock and roll president",
+        "label": "Jimmy Carter: Rock & Roll President",
+        "aliases": []
+      },
+      {
+        "id": "film:norma rae",
+        "label": "Norma Rae",
+        "aliases": []
+      },
+      {
+        "id": "film:hawking",
+        "label": "Hawking (2013 film)",
+        "aliases": [
+          "Hawking"
+        ]
+      },
+      {
+        "id": "film:seabiscuit",
+        "label": "Seabiscuit",
+        "aliases": []
+      },
+      {
+        "id": "film:marie curie the courage of knowledge",
+        "label": "Marie Curie: The Courage of Knowledge",
+        "aliases": []
+      },
+      {
+        "id": "film:impossible",
+        "label": "The Impossible",
+        "aliases": [
+          "Lo imposible"
+        ]
+      },
+      {
+        "id": "film:che",
+        "label": "Che (2008 film)",
+        "aliases": [
+          "The Argentinean",
+          "Che: The Argentine",
+          "Che: Part One",
+          "Che Part 1: The Argentine",
+          "Che Part 2: Guerrilla",
+          "Che: Part Two",
+          "Che!"
+        ]
+      },
+      {
+        "id": "film:freedom writers",
+        "label": "Freedom Writers",
+        "aliases": []
+      },
+      {
+        "id": "film:reagan",
+        "label": "Reagan (2011 film)",
+        "aliases": [
+          "Reagan"
+        ]
+      },
+      {
+        "id": "film:we bought a zoo",
+        "label": "We Bought a Zoo",
+        "aliases": []
+      },
+      {
+        "id": "film:a call to spy",
+        "label": "A Call to Spy",
+        "aliases": []
+      },
+      {
+        "id": "film:a million miles away",
+        "label": "A Million Miles Away (2023 film)",
+        "aliases": [
+          "A Million Miles Away"
+        ]
+      },
+      {
+        "id": "film:basquiat",
+        "label": "Basquiat (film)",
+        "aliases": [
+          "Basquiat"
+        ]
+      },
+      {
+        "id": "film:bronson",
+        "label": "Bronson (film)",
+        "aliases": [
+          "Bronson"
+        ]
+      },
+      {
+        "id": "film:flame and citron",
+        "label": "Flame & Citron",
+        "aliases": [
+          "Flame and Citron",
+          "Flammen & Citronen"
+        ]
+      },
+      {
+        "id": "film:harriet",
+        "label": "Harriet (film)",
+        "aliases": [
+          "Harriet"
+        ]
+      },
+      {
+        "id": "film:just mercy",
+        "label": "Just Mercy",
+        "aliases": []
+      },
+      {
+        "id": "film:max manus man of war",
+        "label": "Max Manus: Man of War",
+        "aliases": [
+          "Max Manus"
+        ]
+      },
+      {
+        "id": "film:resistance",
+        "label": "Resistance (2020 film)",
+        "aliases": [
+          "Resistance"
+        ]
+      },
+      {
+        "id": "film:rudy",
+        "label": "Rudy (film)",
+        "aliases": [
+          "Rudy"
+        ]
+      },
+      {
+        "id": "film:sing sing",
+        "label": "Sing Sing (2023 film)",
+        "aliases": [
+          "Sing Sing"
+        ]
+      },
+      {
+        "id": "film:soul surfer",
+        "label": "Soul Surfer (film)",
+        "aliases": [
+          "Soul Surfer"
+        ]
+      },
+      {
+        "id": "film:12th man",
+        "label": "The 12th Man (film)",
+        "aliases": [
+          "The 12th Man",
+          "Den 12. mann"
+        ]
+      },
+      {
+        "id": "film:railway man",
+        "label": "The Railway Man (film)",
+        "aliases": [
+          "The Railway Man",
+          "Railway Man"
+        ]
+      },
+      {
+        "id": "film:zookeepers wife",
+        "label": "The Zookeeper's Wife (film)",
+        "aliases": [
+          "The Zookeeper's Wife",
+          "The Zoo Keeper's Wife",
+          "Zoo Keeper's Wife",
+          "Zookeeper's Wife"
+        ]
+      },
+      {
+        "id": "new:32-short-films-about-glenn-gould",
+        "label": "32 Short Films About Glenn Gould",
+        "aliases": []
+      },
+      {
+        "id": "new:american-made",
+        "label": "American Made",
+        "aliases": []
+      },
+      {
+        "id": "new:anwar-the-untold-story",
+        "label": "Anwar The Untold Story",
+        "aliases": []
+      },
+      {
+        "id": "new:big-george-foreman",
+        "label": "Big George Foreman",
+        "aliases": []
+      },
+      {
+        "id": "new:blackberry",
+        "label": "Blackberry",
+        "aliases": []
+      },
+      {
+        "id": "new:boy-who-harbessed-the-wind",
+        "label": "Boy Who Harbessed The Wind",
+        "aliases": []
+      },
+      {
+        "id": "new:boy-who-harnessed-the-wind",
+        "label": "Boy Who Harnessed The Wind",
+        "aliases": []
+      },
+      {
+        "id": "new:brilliant-moon",
+        "label": "Brilliant Moon",
+        "aliases": []
+      },
+      {
+        "id": "new:cravata-galbena",
+        "label": "Cravata Galbena",
+        "aliases": []
+      },
+      {
+        "id": "new:dahmer",
+        "label": "Dahmer",
+        "aliases": []
+      },
+      {
+        "id": "new:deliver-me-from-nowher",
+        "label": "Deliver Me From Nowher",
+        "aliases": []
+      },
+      {
+        "id": "new:e-se-domani-non-torno",
+        "label": "E Se Domani Non Torno",
+        "aliases": []
+      },
+      {
+        "id": "new:eddie-the-eagle",
+        "label": "Eddie The Eagle",
+        "aliases": []
+      },
+      {
+        "id": "new:elsinore",
+        "label": "Elsinore",
+        "aliases": []
+      },
+      {
+        "id": "new:free-solo",
+        "label": "Free Solo",
+        "aliases": []
+      },
+      {
+        "id": "new:fuhrer-und-ferfuhrer",
+        "label": "Fuhrer Und Ferfuhrer",
+        "aliases": []
+      },
+      {
+        "id": "new:gifted-hands-the-ben-carson-story",
+        "label": "Gifted Hands The Ben Carson Story",
+        "aliases": []
+      },
+      {
+        "id": "new:girl-who-escaped",
+        "label": "Girl Who Escaped",
+        "aliases": []
+      },
+      {
+        "id": "new:glass-castle",
+        "label": "Glass Castle",
+        "aliases": []
+      },
+      {
+        "id": "new:glen-miller-story",
+        "label": "Glen Miller Story",
+        "aliases": []
+      },
+      {
+        "id": "new:gran-turismo",
+        "label": "Gran Turismo",
+        "aliases": []
+      },
+      {
+        "id": "new:habibie-and-ainun",
+        "label": "Habibie And Ainun",
+        "aliases": []
+      },
+      {
+        "id": "new:hamilton",
+        "label": "Hamilton",
+        "aliases": []
+      },
+      {
+        "id": "new:heaven-is-for-real",
+        "label": "Heaven Is For Real",
+        "aliases": []
+      },
+      {
+        "id": "new:heneral-luna",
+        "label": "Heneral Luna",
+        "aliases": []
+      },
+      {
+        "id": "new:hitler",
+        "label": "Hitler",
+        "aliases": []
+      },
+      {
+        "id": "new:i-am-zlatan",
+        "label": "I Am Zlatan",
+        "aliases": []
+      },
+      {
+        "id": "new:i-can-only-imagine",
+        "label": "I Can Only Imagine",
+        "aliases": []
+      },
+      {
+        "id": "new:i-play-rocky",
+        "label": "I Play Rocky",
+        "aliases": []
+      },
+      {
+        "id": "new:i-swear",
+        "label": "I Swear",
+        "aliases": []
+      },
+      {
+        "id": "new:iron-claw",
+        "label": "Iron Claw",
+        "aliases": []
+      },
+      {
+        "id": "new:kartini",
+        "label": "Kartini",
+        "aliases": []
+      },
+      {
+        "id": "new:magnus",
+        "label": "Magnus",
+        "aliases": []
+      },
+      {
+        "id": "new:malcom-x",
+        "label": "Malcom X",
+        "aliases": []
+      },
+      {
+        "id": "new:man-on-wire",
+        "label": "Man On Wire",
+        "aliases": []
+      },
+      {
+        "id": "new:mary-kom",
+        "label": "Mary Kom",
+        "aliases": []
+      },
+      {
+        "id": "new:minamata",
+        "label": "Minamata",
+        "aliases": []
+      },
+      {
+        "id": "new:miracle-season",
+        "label": "Miracle Season",
+        "aliases": []
+      },
+      {
+        "id": "new:miracled-from-heaven",
+        "label": "Miracled From Heaven",
+        "aliases": []
+      },
+      {
+        "id": "new:miricle-season",
+        "label": "Miricle Season",
+        "aliases": []
+      },
+      {
+        "id": "new:mosquito-bowl",
+        "label": "Mosquito Bowl",
+        "aliases": []
+      },
+      {
+        "id": "new:most-hated-woman-in-america",
+        "label": "Most Hated Woman In America",
+        "aliases": []
+      },
+      {
+        "id": "new:my-all-american",
+        "label": "My All American",
+        "aliases": []
+      },
+      {
+        "id": "new:my-childhood",
+        "label": "My Childhood",
+        "aliases": []
+      },
+      {
+        "id": "new:my-friend-dahmer",
+        "label": "My Friend Dahmer",
+        "aliases": []
+      },
+      {
+        "id": "new:neerja",
+        "label": "Neerja",
+        "aliases": []
+      },
+      {
+        "id": "new:nuremberg",
+        "label": "Nuremberg",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-abraham-lincoln",
+        "label": "Abraham Lincoln",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-alexander-hamilton",
+        "label": "Alexander Hamilton",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-jane-goodall",
+        "label": "Jane Goodall: Reason for Hope",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-jesus",
+        "label": "Jesus",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-malcolm-x",
+        "label": "Malcolm X",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-pele",
+        "label": "Pelé: Birth of a Legend",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-prince",
+        "label": "Prince - The Unauthorized Biography",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-q11571",
+        "label": "Cristiano Ronaldo: The World at His Feet",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-q183337",
+        "label": "David Attenborough: A Life on Our Planet",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-q192218",
+        "label": "Ted Bundy",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-q194333",
+        "label": "Billy Joel: And So It Goes",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-q232810",
+        "label": "Temple Grandin",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-q26876",
+        "label": "Taylor Swift: Miss Americana",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-q2808",
+        "label": "Elton John: Never Too Late",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-q317521",
+        "label": "Elon Musk: The Real Life Iron Man",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-q36159",
+        "label": "LeBron James: King of the Court",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-q529207",
+        "label": "Ronaldo",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-q76",
+        "label": "Barack Obama: Finding Hope",
+        "aliases": []
+      },
+      {
+        "id": "new:our-friend-martin",
+        "label": "Our Friend Martin",
+        "aliases": []
+      },
+      {
+        "id": "new:peice-by-peice",
+        "label": "Peice By Peice",
+        "aliases": []
+      },
+      {
+        "id": "new:pele",
+        "label": "Pele",
+        "aliases": []
+      },
+      {
+        "id": "new:radio",
+        "label": "Radio",
+        "aliases": []
+      },
+      {
+        "id": "new:rbg",
+        "label": "Rbg",
+        "aliases": []
+      },
+      {
+        "id": "new:ruby-bridges",
+        "label": "Ruby Bridges",
+        "aliases": []
+      },
+      {
+        "id": "new:safety",
+        "label": "Safety",
+        "aliases": []
+      },
+      {
+        "id": "new:se-domani-non-torno",
+        "label": "Se Domani Non Torno",
+        "aliases": []
+      },
+      {
+        "id": "new:tell-them-you-love-me",
+        "label": "Tell Them You Love Me",
+        "aliases": []
+      },
+      {
+        "id": "new:tick-tick-boom",
+        "label": "Tick Tick Boom",
+        "aliases": []
+      },
+      {
+        "id": "new:true-spirit",
+        "label": "True Spirit",
+        "aliases": []
+      },
+      {
+        "id": "new:tuesdays-with-morrie",
+        "label": "Tuesdays With Morrie",
+        "aliases": []
+      },
+      {
+        "id": "new:tuesdays-with-morry",
+        "label": "Tuesdays With Morry",
+        "aliases": []
+      },
+      {
+        "id": "new:tyson",
+        "label": "Tyson",
+        "aliases": []
+      },
+      {
+        "id": "new:unabomber",
+        "label": "Unabomber",
+        "aliases": []
+      },
+      {
+        "id": "new:unabomber-movie",
+        "label": "Unabomber Movie",
+        "aliases": []
+      },
+      {
+        "id": "new:vinicius",
+        "label": "Vinicius",
+        "aliases": []
+      },
+      {
+        "id": "new:woman-of-the-hour",
+        "label": "Woman Of The Hour",
+        "aliases": []
+      },
+      {
+        "id": "new:you-can-see-every-thing",
+        "label": "You Can See Every Thing",
+        "aliases": []
+      },
+      {
+        "id": "new:you-can-see-everything",
+        "label": "You Can See Everything",
+        "aliases": []
+      },
+      {
+        "id": "new:young-washington",
+        "label": "Young Washington",
+        "aliases": []
+      },
+      {
+        "id": "new:yoy-can-see-evrything",
+        "label": "Yoy Can See Evrything",
+        "aliases": []
+      },
+      {
+        "id": "film:gladiator",
+        "label": "Gladiator",
+        "aliases": [
+          "Il gladiatore",
+          "Gladiator 2000",
+          "el gladiador",
+          "o gladiador",
+          "Gladiador",
+          "Gladiater",
+          "Gladiator II",
+          "Gladiator 2"
+        ]
+      },
+      {
+        "id": "film:ben hur",
+        "label": "Ben-Hur",
+        "aliases": [
+          "ben hur 1959",
+          "ben herr",
+          "Ben-Hur (2016 film)",
+          "Ben-Hur: A Tale of the Christ (film)"
+        ]
+      },
+      {
+        "id": "film:quo vadis",
+        "label": "Quo Vadis (film)",
+        "aliases": [
+          "Quo Vadis, Aida?",
+          "11th of July"
+        ]
+      },
+      {
+        "id": "film:julius caesar",
+        "label": "Julius Caesar (1979 film)",
+        "aliases": [
+          "Julius Caesar"
+        ]
+      },
+      {
+        "id": "film:robe",
+        "label": "The Robe",
+        "aliases": [
+          "the robe 1953",
+          "la túnica sagrada",
+          "la tunique",
+          "la tunica",
+          "o manto sagrado"
+        ]
+      },
+      {
+        "id": "film:fall of the roman empire",
+        "label": "The Fall of the Roman Empire",
+        "aliases": []
+      },
+      {
+        "id": "film:monty pythons life of brian",
+        "label": "Monty Python's Life of Brian",
+        "aliases": [
+          "Life of Brian",
+          "La vida de Brian",
+          "das leben des brian",
+          "brian di nazareth"
+        ]
+      },
+      {
+        "id": "film:asterix and obelix",
+        "label": "Asterix & Obelix: Mission Cleopatra",
+        "aliases": [
+          "Asterix & Obelix: Mission Cleopatre",
+          "Astérix et Obélix : Mission Cléopâtre",
+          "Asterix and Obelix: God Save Britannia",
+          "Astérix et Obélix : Au service de Sa Majesté",
+          "Asterix & Obelix: The Middle Kingdom",
+          "The Middle Kingdom"
+        ]
+      },
+      {
+        "id": "film:asterix and obelix vs caesar",
+        "label": "Asterix and Obelix vs. Caesar",
+        "aliases": [
+          "Asterix & Obelix Take On Caesar"
+        ]
+      },
+      {
+        "id": "film:asterix",
+        "label": "Asterix: The Mansions of the Gods",
+        "aliases": [
+          "Asterix: The Land of the Gods",
+          "Asterix and Obelix: Mansion of the Gods",
+          "Astérix: Le Domaine des dieux",
+          "Asterix: The Secret of the Magic Potion"
+        ]
+      },
+      {
+        "id": "film:twelve tasks of asterix",
+        "label": "The Twelve Tasks of Asterix",
+        "aliases": [
+          "Asterix 12 Tasks"
+        ]
+      },
+      {
+        "id": "film:asterix and cleopatra",
+        "label": "Asterix and Cleopatra",
+        "aliases": []
+      },
+      {
+        "id": "film:eagle",
+        "label": "The Eagle",
+        "aliases": []
+      },
+      {
+        "id": "film:centurion",
+        "label": "Centurion (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:pompeii",
+        "label": "Pompeii (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:fellini satyricon",
+        "label": "Fellini Satyricon",
+        "aliases": []
+      },
+      {
+        "id": "film:a funny thing happened on the way to the forum",
+        "label": "A Funny Thing Happened on the Way to the Forum",
+        "aliases": []
+      },
+      {
+        "id": "film:last legion",
+        "label": "The Last Legion",
+        "aliases": []
+      },
+      {
+        "id": "film:coriolanus",
+        "label": "Coriolanus (1979 film)",
+        "aliases": [
+          "Coriolanus",
+          "Koriolanas"
+        ]
+      },
+      {
+        "id": "film:asterix at the olympic games",
+        "label": "Asterix at the Olympic Games",
+        "aliases": []
+      },
+      {
+        "id": "film:titus",
+        "label": "Titus (film)",
+        "aliases": [
+          "Titus"
+        ]
+      },
+      {
+        "id": "film:risen",
+        "label": "Risen (film)",
+        "aliases": [
+          "Risen"
+        ]
+      },
+      {
+        "id": "film:demetrius and the gladiators",
+        "label": "Demetrius and the Gladiators",
+        "aliases": []
+      },
+      {
+        "id": "film:il primo re",
+        "label": "Il primo re",
+        "aliases": [
+          "The First King",
+          "Romulus and Remus"
+        ]
+      },
+      {
+        "id": "new:gladiator",
+        "label": "Gladiator",
+        "aliases": []
+      },
+      {
+        "id": "new:horrible-histories-the-movie",
+        "label": "Horrible Histories The Movie",
+        "aliases": []
+      },
+      {
+        "id": "new:other-landmark-q10285",
+        "label": "Colosseum: Rome's Arena of Death",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-augustus",
+        "label": "Augustus: The First Emperor",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-claudius",
+        "label": "Claudius: Boy of Ancient Rome",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-julius-caesar",
+        "label": "Julius Caesar",
+        "aliases": []
+      },
+      {
+        "id": "film:brother bear",
+        "label": "Brother Bear",
+        "aliases": [
+          "Frère des ours",
+          "Tierra de osos",
+          "Koda fratello orso",
+          "brother bear disney",
+          "hermano oso",
+          "irmão urso",
+          "bärenbrüder",
+          "Brother Bear 2"
+        ]
+      },
+      {
+        "id": "film:immigrant",
+        "label": "The Immigrant",
+        "aliases": []
+      },
+      {
+        "id": "film:two lovers",
+        "label": "Two Lovers (film)",
+        "aliases": [
+          "Two Lovers"
+        ]
+      },
+      {
+        "id": "film:mary magdalene",
+        "label": "Mary Magdalene",
+        "aliases": []
+      },
+      {
+        "id": "film:8mm",
+        "label": "8mm",
+        "aliases": [
+          "8MM",
+          "Eight Millimeter"
+        ]
+      },
+      {
+        "id": "film:clay pigeons",
+        "label": "Clay Pigeons",
+        "aliases": []
+      },
+      {
+        "id": "film:return to paradise",
+        "label": "Return to Paradise",
+        "aliases": []
+      },
+      {
+        "id": "film:yards",
+        "label": "The Yards",
+        "aliases": []
+      },
+      {
+        "id": "film:buffalo soldiers",
+        "label": "Buffalo Soldiers (film)",
+        "aliases": [
+          "Buffalo Soldiers"
+        ]
+      },
+      {
+        "id": "film:reservation road",
+        "label": "Reservation Road",
+        "aliases": []
+      },
+      {
+        "id": "film:you were never really here",
+        "label": "You Were Never Really Here",
+        "aliases": []
+      },
+      {
+        "id": "film:beau is afraid",
+        "label": "Beau Is Afraid",
+        "aliases": []
+      },
+      {
+        "id": "film:cmon cmon",
+        "label": "C'mon C'mon (film)",
+        "aliases": [
+          "C'mon C'mon",
+          "Cmon Cmon",
+          "Come On Come On"
+        ]
+      },
+      {
+        "id": "film:ladder 49",
+        "label": "Ladder 49",
+        "aliases": []
+      },
+      {
+        "id": "film:we own the night",
+        "label": "We Own the Night (film)",
+        "aliases": [
+          "We Own the Night"
+        ]
+      },
+      {
+        "id": "film:eddington",
+        "label": "Eddington (film)",
+        "aliases": [
+          "Eddington"
+        ]
+      },
+      {
+        "id": "film:parenthood",
+        "label": "Parenthood (film)",
+        "aliases": [
+          "Parenthood"
+        ]
+      },
+      {
+        "id": "film:sisters brothers",
+        "label": "The Sisters Brothers",
+        "aliases": []
+      },
+      {
+        "id": "film:dont worry he wont get far on foot",
+        "label": "Don't Worry, He Won't Get Far on Foot",
+        "aliases": []
+      },
+      {
+        "id": "film:irrational man",
+        "label": "Irrational Man",
+        "aliases": []
+      },
+      {
+        "id": "film:to die for",
+        "label": "To Die For",
+        "aliases": [
+          "To Die For (1994 film)"
+        ]
+      },
+      {
+        "id": "film:inventing the abbotts",
+        "label": "Inventing the Abbotts",
+        "aliases": []
+      },
+      {
+        "id": "film:its all about love",
+        "label": "It's All About Love",
+        "aliases": []
+      },
+      {
+        "id": "film:inherent vice",
+        "label": "Inherent Vice",
+        "aliases": []
+      },
+      {
+        "id": "film:master",
+        "label": "The Master",
+        "aliases": []
+      },
+      {
+        "id": "film:village",
+        "label": "The Village",
+        "aliases": [
+          "Le Village"
+        ]
+      },
+      {
+        "id": "film:signs",
+        "label": "Signs",
+        "aliases": []
+      },
+      {
+        "id": "film:spacecamp",
+        "label": "SpaceCamp",
+        "aliases": [
+          "Space Camp"
+        ]
+      },
+      {
+        "id": "film:russkies",
+        "label": "Russkies",
+        "aliases": []
+      },
+      {
+        "id": "film:u turn",
+        "label": "U Turn",
+        "aliases": []
+      },
+      {
+        "id": "film:her",
+        "label": "Her",
+        "aliases": [
+          "her 2013",
+          "her spike jonze"
+        ]
+      },
+      {
+        "id": "film:earthlings",
+        "label": "Earthlings",
+        "aliases": []
+      },
+      {
+        "id": "new:joker",
+        "label": "Joker",
+        "aliases": []
+      },
+      {
+        "id": "new:other-person-napoleon",
+        "label": "Napoleon",
+        "aliases": []
+      },
+      {
+        "id": "film:mean girls",
+        "label": "Mean Girls",
+        "aliases": [
+          "mean girls 2004",
+          "chicas pesadas",
+          "chicas malas",
+          "meninas malvadas",
+          "lolita malgré moi",
+          "Girls Club",
+          "Mean Girls (2024 film)",
+          "Mean Girls 2024",
+          "Mean Girls 2"
+        ]
+      },
+      {
+        "id": "film:high school musical",
+        "label": "High School Musical",
+        "aliases": [
+          "HSM1",
+          "hsm",
+          "high school musical 1",
+          "high school musical 2006",
+          "High School Musical 2",
+          "HSM2",
+          "High School Musical 3: Senior Year",
+          "High School Musical 3",
+          "HSM3"
+        ]
+      },
+      {
+        "id": "film:grease",
+        "label": "Grease",
+        "aliases": [
+          "grease 1978",
+          "grease john travolta",
+          "vaselina",
+          "brillantina",
+          "grease nos tempos da brilhantina",
+          "Grease 2"
+        ]
+      },
+      {
+        "id": "film:breakfast club",
+        "label": "The Breakfast Club",
+        "aliases": []
+      },
+      {
+        "id": "film:clueless",
+        "label": "Clueless",
+        "aliases": []
+      },
+      {
+        "id": "film:10 things i hate about you",
+        "label": "10 Things I Hate About You",
+        "aliases": [
+          "Ten Things I Hate About You",
+          "Diez cosas que odio de ti",
+          "10 cose che odio di te",
+          "10 cosas que odio de ti",
+          "10 coisas que eu odeio em você",
+          "10 Dinge, die ich an dir hasse"
+        ]
+      },
+      {
+        "id": "film:superbad",
+        "label": "Superbad",
+        "aliases": []
+      },
+      {
+        "id": "film:easy a",
+        "label": "Easy A",
+        "aliases": []
+      },
+      {
+        "id": "film:spider man",
+        "label": "Spider-Man: Homecoming",
+        "aliases": [
+          "Homecoming",
+          "Spider-Man: Homecoming An IMAX 3D Experience",
+          "Spider-Man: Homecoming The IMAX 2D Experience",
+          "Spider-Man: Far From Home",
+          "Far From Home",
+          "FFH",
+          "spiderman ffh",
+          "spiderman lejos de casa",
+          "homem aranha longe de casa",
+          "Spider-Man: Brand New Day",
+          "Brand New Day",
+          "Spider-Man 4",
+          "spiderman bnd",
+          "spider-man un nuevo día",
+          "Spider-Man (film)",
+          "Spiderman",
+          "Spider-Man 2",
+          "Spider-Man: Into the Spider-Verse",
+          "Spiderverse",
+          "Into the Spiderverse",
+          "Spider-Man 3",
+          "Spider-Man: Across the Spider-Verse",
+          "Across the Spider-Verse",
+          "Across the Spiderverse",
+          "Spider-Man: Beyond the Spider-Verse",
+          "Spider-Man: Across the Spider-Verse (Part Two)",
+          "Spider-Man Strikes Back",
+          "Spider-Man (1978 film)",
+          "Supaidāman",
+          "Spider-Man (1977 film)",
+          "Spider-Man 1977",
+          "Spider-Man: The Dragon's Challenge",
+          "Spider-Man: Lotus"
+        ]
+      },
+      {
+        "id": "film:heathers",
+        "label": "Heathers",
+        "aliases": []
+      },
+      {
+        "id": "film:ferris buellers day off",
+        "label": "Ferris Bueller's Day Off",
+        "aliases": []
+      },
+      {
+        "id": "film:american pie",
+        "label": "American Pie",
+        "aliases": [
+          "american pie 1",
+          "american pie 1999",
+          "american pai",
+          "american pie a primeira vez é inesquecível",
+          "American Pie 2"
+        ]
+      },
+      {
+        "id": "film:napoleon dynamite",
+        "label": "Napoleon Dynamite",
+        "aliases": []
+      },
+      {
+        "id": "film:election",
+        "label": "Election",
+        "aliases": []
+      },
+      {
+        "id": "film:dazed and confused",
+        "label": "Dazed and Confused",
+        "aliases": []
+      },
+      {
+        "id": "film:fast times at ridgemont high",
+        "label": "Fast Times at Ridgemont High",
+        "aliases": []
+      },
+      {
+        "id": "film:sixteen candles",
+        "label": "Sixteen Candles",
+        "aliases": []
+      },
+      {
+        "id": "film:pretty in pink",
+        "label": "Pretty in Pink",
+        "aliases": []
+      },
+      {
+        "id": "film:shes all that",
+        "label": "She's All That",
+        "aliases": []
+      },
+      {
+        "id": "film:never been kissed",
+        "label": "Never Been Kissed",
+        "aliases": []
+      },
+      {
+        "id": "film:bring it on",
+        "label": "Bring It On",
+        "aliases": [
+          "Bring It On: All or Nothing",
+          "Bring It On Again",
+          "Bring It On: In It to Win It",
+          "In It to Win It",
+          "Bring It On: Fight to the Finish",
+          "Fight to the Finish"
+        ]
+      },
+      {
+        "id": "film:not another teen movie",
+        "label": "Not Another Teen Movie",
+        "aliases": []
+      },
+      {
+        "id": "film:21 jump street",
+        "label": "21 Jump Street",
+        "aliases": []
+      },
+      {
+        "id": "film:booksmart",
+        "label": "Booksmart",
+        "aliases": []
+      },
+      {
+        "id": "film:lady bird",
+        "label": "Lady Bird",
+        "aliases": [
+          "Ladybird"
+        ]
+      },
+      {
+        "id": "film:perks of being a wallflower",
+        "label": "The Perks of Being a Wallflower",
+        "aliases": [
+          "perks",
+          "las ventajas de ser invisible",
+          "noi siamo infinito",
+          "as vantagens de ser invisivel",
+          "le monde de charlie",
+          "wallflower"
+        ]
+      },
+      {
+        "id": "film:carrie",
+        "label": "Carrie",
+        "aliases": [
+          "carrie movie",
+          "carrie 1976",
+          "stephen king's carrie",
+          "carry",
+          "Carrie (2013 film)"
+        ]
+      },
+      {
+        "id": "film:scream",
+        "label": "Scream (1996 film)",
+        "aliases": [
+          "scream 1",
+          "scream vigila quién llama",
+          "pânico",
+          "Scream 2",
+          "Scream 4",
+          "Scream 3",
+          "Scr3am",
+          "Scream VI",
+          "Scream 6",
+          "Scream (2022 film)",
+          "Scream 7",
+          "Scream VII"
+        ]
+      },
+      {
+        "id": "film:juno",
+        "label": "Juno (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:dead poets society",
+        "label": "Dead Poets Society",
+        "aliases": []
+      },
+      {
+        "id": "film:friday night lights",
+        "label": "Friday Night Lights (film)",
+        "aliases": [
+          "Friday Night Lights"
+        ]
+      },
+      {
+        "id": "film:varsity blues",
+        "label": "Varsity Blues",
+        "aliases": []
+      },
+      {
+        "id": "film:faculty",
+        "label": "The Faculty",
+        "aliases": []
+      },
+      {
+        "id": "film:rebel without a cause",
+        "label": "Rebel Without a Cause",
+        "aliases": [
+          "rebel without a cause 1955",
+          "rebel w/o a cause",
+          "rebelde sin causa",
+          "la fureur de vivre",
+          "gioventù bruciata",
+          "denn sie wissen nicht was sie tun"
+        ]
+      },
+      {
+        "id": "film:back to the future",
+        "label": "Back to the Future",
+        "aliases": [
+          "Retour vers le futur",
+          "Regreso al futuro",
+          "bttf",
+          "volver al futuro",
+          "de volta para o futuro",
+          "ritorno al futuro",
+          "zurück in die zukunft",
+          "Back to the Future Part II",
+          "Back to the Future Part III",
+          "Back to the Future: The Ride"
+        ]
+      },
+      {
+        "id": "film:peggy sue got married",
+        "label": "Peggy Sue Got Married",
+        "aliases": []
+      },
+      {
+        "id": "film:17 again",
+        "label": "17 Again",
+        "aliases": []
+      },
+      {
+        "id": "film:freaky friday",
+        "label": "Freaky Friday",
+        "aliases": [
+          "freaky friday 2003",
+          "un viernes de locos",
+          "freaky friday dans la peau de ma mère",
+          "quel pazzo venerdì"
+        ]
+      },
+      {
+        "id": "film:freakier friday",
+        "label": "Freakier Friday",
+        "aliases": []
+      },
+      {
+        "id": "film:a cinderella story",
+        "label": "A Cinderella Story",
+        "aliases": [
+          "Cinderella Story",
+          "A Cinderella Story: Once Upon a Song",
+          "Cinderella Story: Once Upon a Song",
+          "Once Upon a Song",
+          "A Cinderella Story: If the Shoe Fits",
+          "Cinderella Story: If the Shoe Fits",
+          "If the Shoe Fits"
+        ]
+      },
+      {
+        "id": "film:princess diaries",
+        "label": "The Princess Diaries",
+        "aliases": [
+          "La princesa por sorpresa",
+          "The Princess Diaries 2: Royal Engagement",
+          "The Princess Diaries 2"
+        ]
+      },
+      {
+        "id": "film:shes the man",
+        "label": "She's the Man",
+        "aliases": []
+      },
+      {
+        "id": "film:john tucker must die",
+        "label": "John Tucker Must Die",
+        "aliases": []
+      },
+      {
+        "id": "film:bottoms",
+        "label": "Bottoms (film)",
+        "aliases": [
+          "Bottoms"
+        ]
+      },
+      {
+        "id": "film:edge of seventeen",
+        "label": "The Edge of Seventeen",
+        "aliases": [
+          "Besties"
+        ]
+      },
+      {
+        "id": "film:to all the boys ive loved before",
+        "label": "To All the Boys I've Loved Before",
+        "aliases": []
+      },
+      {
+        "id": "film:kissing booth",
+        "label": "The Kissing Booth",
+        "aliases": [
+          "The Kissing Booth 2",
+          "The Kissing Booth 3"
+        ]
+      },
+      {
+        "id": "film:love simon",
+        "label": "Love, Simon",
+        "aliases": []
+      },
+      {
+        "id": "film:duff",
+        "label": "The DUFF",
+        "aliases": []
+      },
+      {
+        "id": "film:project x",
+        "label": "Project X",
+        "aliases": []
+      },
+      {
+        "id": "film:sky high",
+        "label": "Sky High",
+        "aliases": []
+      },
+      {
+        "id": "film:teen wolf",
+        "label": "Teen Wolf (film)",
+        "aliases": [
+          "Teen Wolf",
+          "Teen Wolf: The Movie",
+          "Teen Wolf Too"
+        ]
+      },
+      {
+        "id": "film:karate kid",
+        "label": "The Karate Kid",
+        "aliases": [
+          "2010 Karate Kid",
+          "Karate Kid 5",
+          "Kung Fu Dream",
+          "The Karate Kid (1984 film)",
+          "1984 Karate Kid",
+          "The Karate Kid Part II",
+          "The Karate Kid Part III",
+          "Karate Kid: Legends"
+        ]
+      },
+      {
+        "id": "film:=twilight",
+        "label": "Twilight",
+        "aliases": [
+          "Crepúsculo",
+          "twilight 2008",
+          "twilight first movie",
+          "The Twilight Saga: New Moon",
+          "The Twilight Saga: Eclipse",
+          "The Twilight Saga: Breaking Dawn – Part 1",
+          "The Twilight Saga: Breaking Dawn – Part 2",
+          "Twilight Breaking Dawn Part 2",
+          "Breaking Dawn 2",
+          "Amanecer parte dos",
+          "Breaking Dawn Part 2"
+        ]
+      },
+      {
+        "id": "film:donnie darko",
+        "label": "Donnie Darko",
+        "aliases": [
+          "donnie darko 2001"
+        ]
+      },
+      {
+        "id": "film:rushmore",
+        "label": "Rushmore",
+        "aliases": []
+      },
+      {
+        "id": "film:cruel intentions",
+        "label": "Cruel Intentions",
+        "aliases": [
+          "Cruel Intentions 2",
+          "Cruel Intentions II",
+          "Cruel Intentions 3"
+        ]
+      },
+      {
+        "id": "film:jawbreaker",
+        "label": "Jawbreaker (film)",
+        "aliases": [
+          "Jawbreaker"
+        ]
+      },
+      {
+        "id": "film:cant hardly wait",
+        "label": "Can't Hardly Wait",
+        "aliases": []
+      },
+      {
+        "id": "film:craft",
+        "label": "The Craft (film)",
+        "aliases": [
+          "The Craft",
+          "The Craft: Legacy",
+          "Blumhouse's The Craft: Legacy"
+        ]
+      },
+      {
+        "id": "film:jennifers body",
+        "label": "Jennifer's Body",
+        "aliases": []
+      },
+      {
+        "id": "film:stand and deliver",
+        "label": "Stand and Deliver",
+        "aliases": []
+      },
+      {
+        "id": "film:mr hollands opus",
+        "label": "Mr. Holland's Opus",
+        "aliases": []
+      },
+      {
+        "id": "film:holdovers",
+        "label": "The Holdovers",
+        "aliases": []
+      },
+      {
+        "id": "film:history boys",
+        "label": "The History Boys",
+        "aliases": []
+      },
+      {
+        "id": "film:student of the year",
+        "label": "Student of the Year",
+        "aliases": [
+          "Student of the Year 2"
+        ]
+      },
+      {
+        "id": "film:notte prima degli esami",
+        "label": "Notte prima degli esami",
+        "aliases": []
+      },
+      {
+        "id": "film:gregorys girl",
+        "label": "Gregory's Girl",
+        "aliases": []
+      },
+      {
+        "id": "film:battle royale",
+        "label": "Battle Royale",
+        "aliases": []
+      },
+      {
+        "id": "film:elephant",
+        "label": "Elephant",
+        "aliases": []
+      },
+      {
+        "id": "film:hate u give",
+        "label": "The Hate U Give",
+        "aliases": []
+      },
+      {
+        "id": "film:wonder",
+        "label": "Wonder",
+        "aliases": []
+      },
+      {
+        "id": "film:hairspray",
+        "label": "Hairspray",
+        "aliases": []
+      },
+      {
+        "id": "film:footloose",
+        "label": "Footloose",
+        "aliases": []
+      },
+      {
+        "id": "film:fame",
+        "label": "Fame (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:step up",
+        "label": "Step Up",
+        "aliases": [
+          "Step Up 2: The Streets",
+          "Step Up 3D",
+          "Step Up 3",
+          "Step Up: All In",
+          "Step Up All In",
+          "Step Up Revolution",
+          "Step Up 4: Miami Heat"
+        ]
+      },
+      {
+        "id": "film:save the last dance",
+        "label": "Save the Last Dance",
+        "aliases": [
+          "Save the Last Dance 2"
+        ]
+      },
+      {
+        "id": "film:bad teacher",
+        "label": "Bad Teacher",
+        "aliases": []
+      },
+      {
+        "id": "film:charlie bartlett",
+        "label": "Charlie Bartlett",
+        "aliases": []
+      },
+      {
+        "id": "film:diary of a wimpy kid",
+        "label": "Diary of a Wimpy Kid (film)",
+        "aliases": [
+          "Wimp",
+          "Diary of a Wimpy Kid: Rodrick Rules",
+          "Diary of a Wimpy Kid 2",
+          "Diary of a Wimpy Kid 2: Rodrick Rules",
+          "Diary of a Wimpy Kid: Dog Days",
+          "20th Century Fox / TSG Entertainment",
+          "Diary of a Wimpy Kid 3",
+          "Diary of a Wimpy Kid 3: Dog Days",
+          "Diary of a Wimpy Kid: The Long Haul",
+          "Diary of a Wimpy Kid The Long Haul",
+          "The Long Haul"
+        ]
+      },
+      {
+        "id": "film:amazing spider man",
+        "label": "The Amazing Spider-Man",
+        "aliases": [
+          "TASM",
+          "the amazing spider-man 2012",
+          "el sorprendente hombre araña",
+          "o espetacular homem-aranha",
+          "The Amazing Spider-Man 2",
+          "The Amazing Spider-Man 2: Rise of Electro",
+          "TASM 2"
+        ]
+      },
+      {
+        "id": "film:kick ass",
+        "label": "Kick-Ass",
+        "aliases": [
+          "kick-ass 2010",
+          "Kick-Ass 2",
+          "Kick-Ass 2: Balls to the Wall"
+        ]
+      },
+      {
+        "id": "film:chronicle",
+        "label": "Chronicle",
+        "aliases": []
+      },
+      {
+        "id": "film:some kind of wonderful",
+        "label": "Some Kind of Wonderful",
+        "aliases": []
+      },
+      {
+        "id": "film:say anything",
+        "label": "Say Anything (film)",
+        "aliases": [
+          "Say Anything",
+          "Say Anything...",
+          "Say Anything…"
+        ]
+      },
+      {
+        "id": "film:weird science",
+        "label": "Weird Science",
+        "aliases": []
+      },
+      {
+        "id": "film:porkys",
+        "label": "Porky's (film)",
+        "aliases": [
+          "Porky's",
+          "Porkys",
+          "Porky's II: The Next Day"
+        ]
+      },
+      {
+        "id": "film:blackboard jungle",
+        "label": "Blackboard Jungle",
+        "aliases": []
+      },
+      {
+        "id": "film:class",
+        "label": "The Class",
+        "aliases": [
+          "Entre les murs"
+        ]
+      },
+      {
+        "id": "film:do revenge",
+        "label": "Do Revenge",
+        "aliases": []
+      },
+      {
+        "id": "film:senior year",
+        "label": "Senior Year",
+        "aliases": []
+      },
+      {
+        "id": "film:hes all that",
+        "label": "He's All That",
+        "aliases": []
+      },
+      {
+        "id": "film:tall girl",
+        "label": "Tall Girl (film)",
+        "aliases": [
+          "Tall Girl",
+          "Tall Girl 2"
+        ]
+      },
+      {
+        "id": "film:blockers",
+        "label": "Blockers",
+        "aliases": []
+      },
+      {
+        "id": "film:lemonade mouth",
+        "label": "Lemonade Mouth",
+        "aliases": []
+      },
+      {
+        "id": "film:scary movie",
+        "label": "Scary Movie",
+        "aliases": [
+          "scary movie 1",
+          "scary movie 2000",
+          "una película de miedo",
+          "todo mundo em pânico",
+          "Scary Movie 3",
+          "Scary 3",
+          "Scary Movie 2",
+          "Scary 2",
+          "Scary Movie 4",
+          "Scary 4",
+          "Scary Movie 5",
+          "Scary Movie V",
+          "Scary 5"
+        ]
+      },
+      {
+        "id": "film:it follows",
+        "label": "It Follows",
+        "aliases": []
+      },
+      {
+        "id": "film:pleasantville",
+        "label": "Pleasantville",
+        "aliases": []
+      },
+      {
+        "id": "film:dear evan hansen",
+        "label": "Dear Evan Hansen",
+        "aliases": []
+      },
+      {
+        "id": "film:prom",
+        "label": "The Prom",
+        "aliases": []
+      },
+      {
+        "id": "new:death-of-a-cheerleader",
+        "label": "Death Of A Cheerleader",
+        "aliases": []
+      },
+      {
+        "id": "new:disney-channel-zombies",
+        "label": "Disney Channel Zombies",
+        "aliases": []
+      },
+      {
+        "id": "new:high-school",
+        "label": "High School",
+        "aliases": []
+      },
+      {
+        "id": "new:rock-and-roll-high-school",
+        "label": "Rock And Roll High School",
+        "aliases": []
+      },
+      {
+        "id": "new:rock-n-roll-high-school",
+        "label": "Rock N Roll High School",
+        "aliases": []
+      },
+      {
+        "id": "film:monsters ball",
+        "label": "Monster's Ball",
+        "aliases": []
+      },
+      {
+        "id": "film:brothers grimm",
+        "label": "The Brothers Grimm",
+        "aliases": []
+      },
+      {
+        "id": "film:imaginarium of doctor parnassus",
+        "label": "The Imaginarium of Doctor Parnassus",
+        "aliases": [
+          "L'Imaginarium du docteur Parnassus",
+          "Parnassus",
+          "The Imaginarium of Dr Parnassus"
+        ]
+      },
+      {
+        "id": "film:casanova",
+        "label": "Casanova (2005 film)",
+        "aliases": [
+          "Casanova"
+        ]
+      },
+      {
+        "id": "film:candy",
+        "label": "Candy (2006 film)",
+        "aliases": [
+          "Candy"
+        ]
+      },
+      {
+        "id": "film:lords of dogtown",
+        "label": "Lords of Dogtown",
+        "aliases": []
+      },
+      {
+        "id": "film:four feathers",
+        "label": "The Four Feathers",
+        "aliases": [
+          "Four Feathers"
+        ]
+      },
+      {
+        "id": "film:order",
+        "label": "The Order (2003 film)",
+        "aliases": [
+          "The Order",
+          "The Sin Eater"
+        ]
+      },
+      {
+        "id": "film:two hands",
+        "label": "Two Hands",
+        "aliases": []
+      },
+      {
+        "id": "film:blackrock",
+        "label": "Blackrock (film)",
+        "aliases": [
+          "Blackrock"
+        ]
+      },
+      {
+        "id": "film:paws",
+        "label": "Paws",
+        "aliases": []
+      },
+      {
+        "id": "film:brokeback mountain",
+        "label": "Brokeback Mountain",
+        "aliases": [
+          "I segreti di Brokeback Mountain",
+          "Secreto en la montaña",
+          "O Segredo de Brokeback Mountain",
+          "Le Secret de Brokeback Mountain"
+        ]
+      },
+      {
+        "id": "film:patriot",
+        "label": "The Patriot",
+        "aliases": [
+          "Il patriota",
+          "El patriota",
+          "O Patriota",
+          "Der Patriot"
+        ]
+      },
+      {
+        "id": "film:a knights tale",
+        "label": "A Knight's Tale",
+        "aliases": [
+          "Knight's Tale",
+          "Il destino di un cavaliere",
+          "Ritter aus Leidenschaft",
+          "Destino de caballero",
+          "Coração de Cavaleiro",
+          "Chevalier"
+        ]
+      },
+      {
+        "id": "new:10-things-i-hate-about-you",
+        "label": "10 Things I Hate About You",
+        "aliases": []
+      }
+    ],
+    "publisherDay": {
+      "n": 50,
+      "start": "t_film",
+      "questions": [
+        {
+          "text": "Name a Batman movie. Gotham's calling.",
+          "short": "A Batman movie",
+          "seconds": 25,
+          "accept": [
+            "film:Q163872",
+            "film:Q166262",
+            "film:Q23013169"
+          ],
+          "obvious": [
+            "film:Q163872"
+          ],
+          "top": [
+            "The Dark Knight",
+            "Batman Begins",
+            "The Lego Batman Movie"
+          ],
+          "obviousName": "The Dark Knight",
+          "says": {
+            "film:Q42759035": "That one belongs to the Joker. No Batman in it.",
+            "film:Q108628759": "That one belongs to the Joker. No Batman in it.",
+            "film:Q20501835": "He's in it, but it's the whole team's movie.",
+            "film:Q94998134": "He's in it, but it's the whole team's movie.",
+            "film:Q18604504": "He drops by, but it's the villains' movie.",
+            "film:Q23562553": "He's in it, but it's the Flash's movie.",
+            "film:Q2608065": "He's in it, but it's Emmet's movie.",
+            "film:Q115760": "Her movie. He never shows up."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a movie with the Joker in it. Why so serious?",
+          "short": "The Joker is in it",
+          "seconds": 25,
+          "accept": [
+            "film:Q42759035",
+            "film:Q163872",
+            "film:Q18604504",
+            "film:Q116852",
+            "film:Q23013169",
+            "film:Q94998134"
+          ],
+          "obvious": [
+            "film:Q42759035"
+          ],
+          "top": [
+            "Joker",
+            "The Dark Knight",
+            "Suicide Squad",
+            "Batman",
+            "The Lego Batman Movie",
+            "Zack Snyder's Justice League"
+          ],
+          "obviousName": "Joker",
+          "says": {
+            "film:Q166262": "Only his playing card, right at the end.",
+            "film:Q189330": "He's gone by then.",
+            "film:Q189054": "The Penguin and Catwoman. He sat this one out.",
+            "film:Q221345": "The Riddler and Two-Face. He sat this one out.",
+            "film:Q276523": "Mr. Freeze and Poison Ivy. He sat this one out.",
+            "film:Q14772351": "Only his writing on a suit.",
+            "film:Q57177410": "Harley, right after he dumped her."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a movie directed by Christopher Nolan. Bring a notebook.",
+          "short": "Directed by Christopher Nolan",
+          "seconds": 25,
+          "accept": [
+            "film:Q685817",
+            "film:Q429969",
+            "film:Q163872",
+            "film:Q13417189",
+            "film:Q25188",
+            "film:Q166262",
+            "film:Q108839994",
+            "film:Q46551",
+            "film:Q190525",
+            "film:Q131547207",
+            "film:Q21935651",
+            "film:Q63985561"
+          ],
+          "obvious": [
+            "film:Q108839994",
+            "film:Q25188",
+            "film:Q13417189"
+          ],
+          "top": [
+            "Following",
+            "Insomnia",
+            "The Dark Knight",
+            "Interstellar",
+            "Inception",
+            "Batman Begins",
+            "Oppenheimer",
+            "The Prestige"
+          ],
+          "obviousName": "Oppenheimer",
+          "says": {
+            "film:Q210364": "That's Martin Scorsese's.",
+            "film:Q18002795": "That's Alejandro Iñárritu's.",
+            "film:Q622769": "He produced it. Zack Snyder directed.",
+            "film:Q20382729": "That's Denis Villeneuve's.",
+            "film:Q60834962": "That's Denis Villeneuve's.",
+            "film:Q21500755": "That's Denis Villeneuve's.",
+            "film:Q645735": "The other magician film of 2006. Not his.",
+            "film:Q10384115": "He produced it. Wally Pfister directed.",
+            "film:Q42759035": "That's Todd Phillips's.",
+            "film:Q61117344": "That's Matt Reeves's."
+          }
+        },
+        {
+          "text": "Name a movie about a real person's life. True story. Fine.",
+          "short": "A real person's life",
+          "seconds": 25,
+          "accept": [
+            "film:Q108839994",
+            "film:Q27894574",
+            "film:Q84362533",
+            "film:Q55934795",
+            "film:Q185888",
+            "film:Q1392744",
+            "film:Q105806948",
+            "film:Q154077",
+            "film:Q483941",
+            "film:Q202211",
+            "film:Q32433",
+            "film:Q160060",
+            "film:Q15079318",
+            "film:Q220515",
+            "film:Q164103",
+            "film:Q18754959",
+            "film:Q392825",
+            "film:Q220780",
+            "film:Q228186",
+            "film:Q162729",
+            "film:Q14918344",
+            "film:Q208108",
+            "film:Q220955",
+            "film:Q206497",
+            "film:Q84203429",
+            "film:Q28369564",
+            "film:Q913545",
+            "film:Q797242",
+            "film:Q17183770",
+            "film:Q923925",
+            "film:Q190956",
+            "film:Q223367",
+            "film:Q269810",
+            "film:Q27958298",
+            "film:Q23755544",
+            "film:Q3023357",
+            "film:Q27942936",
+            "film:Q111907282",
+            "film:xf-ferrari-film",
+            "film:Q115115152",
+            "film:Q118175825",
+            "film:Q112341432",
+            "film:xf-back-to-black-film",
+            "film:xf-better-man",
+            "film:Q116677364",
+            "film:Q18154625",
+            "film:Q42047",
+            "film:Q201924",
+            "film:Q21010856",
+            "film:Q16970789",
+            "film:Q21062112",
+            "film:Q2937646",
+            "film:Q221820",
+            "film:Q1768437",
+            "film:Q55081822",
+            "film:Q20762668",
+            "film:xf-m-s-dhoni-the-untold-story",
+            "film:xf-bhaag-milkha-bhaag",
+            "film:Q35738",
+            "film:Q236217",
+            "film:Q105549749",
+            "film:Q105100020",
+            "film:Q22350767",
+            "film:Q556967",
+            "film:Q217220",
+            "film:Q39075006",
+            "film:Q212775",
+            "film:Q269912",
+            "film:Q174371",
+            "film:Q18002795",
+            "film:Q3520498",
+            "film:Q201687",
+            "film:Q463615",
+            "film:Q23013699",
+            "film:Q272860",
+            "film:Q66823622",
+            "film:Q499656",
+            "film:Q115625646",
+            "film:Q20031748",
+            "film:Q27888445",
+            "film:Q639481",
+            "film:Q1125282",
+            "film:Q380848",
+            "film:Q15146380",
+            "film:Q150804",
+            "film:Q60072",
+            "film:Q42708010",
+            "film:Q647546",
+            "film:Q323472",
+            "film:Q1104158",
+            "film:Q117696",
+            "film:Q689842",
+            "film:xf-mandela-long-walk-to-freedom",
+            "film:Q472600",
+            "film:Q746574",
+            "film:Q826494",
+            "film:Q245271",
+            "film:Q751130",
+            "film:xf-la-bamba-film",
+            "film:Q937087",
+            "film:Q55615419",
+            "film:xf-tolkien-film",
+            "film:Q511879",
+            "film:Q208204",
+            "film:Q3474574",
+            "film:Q22078002",
+            "film:xf-rustin-film",
+            "film:xf-senna-film",
+            "film:pocahontas",
+            "film:Q24815",
+            "film:Q182944",
+            "film:Q48673898",
+            "film:Q108297",
+            "film:Q59653",
+            "film:Q152857",
+            "film:Q18154496",
+            "film:Q595",
+            "film:Q208266",
+            "film:Q207921",
+            "film:Q51668",
+            "film:Q162277",
+            "film:Q223884",
+            "film:Q18067135",
+            "film:Q220910",
+            "film:Q108525",
+            "film:Q181776",
+            "film:Q270351",
+            "film:Q458656",
+            "film:Q159054",
+            "film:Q329448",
+            "film:Q19347583",
+            "film:Q29057443",
+            "film:Q948023",
+            "film:Q463101",
+            "film:Q232000",
+            "film:Q218999",
+            "film:Q888131",
+            "film:Q19850715",
+            "film:Q741823",
+            "film:Q174699",
+            "film:Q844883",
+            "film:Q503046",
+            "film:Q470218",
+            "film:Q838149",
+            "film:Q22001133",
+            "film:Q459057",
+            "film:Q738552",
+            "film:Q4430",
+            "film:Q471159",
+            "film:Q30203425",
+            "film:Q563743",
+            "film:Q593615",
+            "film:Q1137236",
+            "film:Q573743",
+            "film:Q118976",
+            "film:Q309246",
+            "film:Q596965",
+            "film:Q43370948",
+            "film:Q15631013",
+            "film:Q477965",
+            "film:Q392441",
+            "film:Q395411",
+            "film:Q1122281",
+            "film:Q319061",
+            "film:Q581859",
+            "film:Q463832",
+            "film:Q465646",
+            "film:Q733059",
+            "film:Q738456",
+            "film:Q19320969",
+            "film:Q691672",
+            "film:Q4407383",
+            "film:Q10858674",
+            "film:Q190765",
+            "film:Q304030",
+            "film:Q304074",
+            "film:Q956250",
+            "film:Q58894738",
+            "film:Q494582",
+            "film:Q470073",
+            "film:Q657079",
+            "film:Q217685",
+            "film:Q273568",
+            "film:Q962809",
+            "film:Q750077",
+            "film:Q282804",
+            "film:Q597239",
+            "film:Q781608",
+            "film:Q829695",
+            "film:Q1353441",
+            "film:Q388950",
+            "film:Q669749",
+            "film:Q543462",
+            "film:Q1140257",
+            "film:Q1166180",
+            "film:Q3381163",
+            "film:Q1139454",
+            "film:Q1364076",
+            "film:Q1420651",
+            "film:Q1321622",
+            "film:Q5477105",
+            "film:Q100736066",
+            "film:Q16971610",
+            "film:Q17065888",
+            "film:Q23013713",
+            "film:Q122741016",
+            "film:Q84220",
+            "film:Q588464",
+            "film:Q247733",
+            "film:Q3575602",
+            "film:Q17183895",
+            "film:Q19315473",
+            "film:Q1412037",
+            "film:Q1423854",
+            "film:Q246997",
+            "film:Q322206",
+            "film:Q661061",
+            "film:Q724960",
+            "film:Q839042",
+            "film:Q755171",
+            "film:Q770965",
+            "film:Q15079316",
+            "film:Q44447",
+            "film:Q429557",
+            "film:Q400985",
+            "film:Q522389",
+            "film:Q926671",
+            "film:Q780350",
+            "film:Q832732",
+            "film:Q848785",
+            "film:Q30321629",
+            "film:Q20814623",
+            "film:Q112252419",
+            "film:Q28193",
+            "film:Q466514",
+            "film:Q176626",
+            "film:Q238681",
+            "film:Q241085",
+            "film:Q816772",
+            "film:Q910226",
+            "film:Q1012216",
+            "film:Q3520173",
+            "film:Q18692630",
+            "film:Q2235380",
+            "film:Q27701609",
+            "film:Q573112",
+            "film:Q137098",
+            "film:Q631515",
+            "film:Q565623",
+            "film:Q1141420",
+            "film:Q1141727",
+            "film:Q939424",
+            "film:Q1364697",
+            "film:Q1367294",
+            "film:Q3258993",
+            "film:Q24067722",
+            "film:Q29051576",
+            "film:Q19955874",
+            "film:Q20051329",
+            "film:Q124262351",
+            "film:Q18429",
+            "film:Q311626",
+            "film:Q517239",
+            "film:Q287536",
+            "film:Q707986",
+            "film:Q1348423",
+            "film:Q714941",
+            "film:Q54812267",
+            "film:Q28860129",
+            "film:Q15407746",
+            "film:Q16692754",
+            "film:Q579359",
+            "film:Q581906",
+            "film:Q512475",
+            "film:Q515416",
+            "film:Q391542",
+            "film:Q633571",
+            "film:Q602927",
+            "film:Q1198860",
+            "film:Q944291",
+            "film:Q949429",
+            "film:Q695888",
+            "film:Q1508611",
+            "film:Q1623002",
+            "film:Q962363",
+            "film:Q19872548",
+            "film:Q3599091",
+            "film:Q16837125",
+            "film:Q27703167",
+            "film:Q114115",
+            "film:Q32910",
+            "film:Q153593",
+            "film:Q430535",
+            "film:Q83656",
+            "film:Q686533",
+            "film:Q782822",
+            "film:Q1604818",
+            "film:Q287708",
+            "film:Q1211143",
+            "film:Q1750118",
+            "film:Q73536766",
+            "film:Q17182571",
+            "film:Q15409303",
+            "film:Q116733128",
+            "film:Q123582987",
+            "film:Q31204331",
+            "film:Q56703347",
+            "film:Q65058737",
+            "film:Q19803462",
+            "film:Q279284",
+            "film:Q456017",
+            "film:Q462406",
+            "film:Q581501",
+            "film:Q589953",
+            "film:Q727016",
+            "film:Q508766",
+            "film:Q166696",
+            "film:Q1129761",
+            "film:Q952079",
+            "film:Q959051",
+            "film:Q1355172",
+            "film:Q761302",
+            "film:Q1466736",
+            "film:Q813724",
+            "film:Q839825",
+            "film:Q1634665",
+            "film:Q1142799",
+            "film:Q1313530",
+            "film:Q1759619",
+            "film:Q1210973",
+            "film:Q1249239",
+            "film:Q1347019",
+            "film:Q1825585",
+            "film:Q20022670",
+            "film:Q37909408",
+            "film:Q39659543",
+            "film:Q48671183"
+          ],
+          "obvious": [
+            "film:Q108839994",
+            "film:Q27894574"
+          ],
+          "top": [
+            "Oppenheimer",
+            "Bohemian Rhapsody",
+            "Elvis",
+            "Rocketman",
+            "The Social Network",
+            "The Wolf of Wall Street",
+            "Napoleon",
+            "Walk the Line"
+          ],
+          "obviousName": "Oppenheimer",
+          "says": {
+            "film:Q44578": "The ship was real. Jack and Rose weren't.",
+            "film:Q134773": "He met real people, but he's made up.",
+            "film:Q128518": "Maximus is made up.",
+            "film:Q163872": "Sadly, no real Batman.",
+            "film:Q42759035": "Arthur Fleck never lived.",
+            "film:Q47075": "Tony Montana is made up.",
+            "film:Q47703": "The Corleones are made up."
+          }
+        },
+        {
+          "text": "Name a movie that takes place in ancient Rome. Veni, vidi, whatever.",
+          "short": "In ancient Rome",
+          "seconds": 25,
+          "accept": [
+            "film:Q128518",
+            "film:Q180098",
+            "film:Q108297",
+            "film:Q938137",
+            "film:Q4430",
+            "film:Q3189841",
+            "film:Q1139023",
+            "film:Q367748",
+            "film:Q24953",
+            "film:Q51668",
+            "film:Q737904",
+            "film:Q314642",
+            "film:Q17154837",
+            "film:xf-the-twelve-tasks-of-asterix",
+            "film:xf-asterix-and-cleopatra",
+            "film:Q81145",
+            "film:Q1322906",
+            "film:Q3396071",
+            "film:Q395411",
+            "film:Q217685",
+            "film:Q18416",
+            "film:xf-a-funny-thing-happened-on-the-way-to-the-forum",
+            "film:Q654075",
+            "film:Q2997370",
+            "film:Q273676",
+            "film:xf-titus-film",
+            "film:xf-risen-film",
+            "film:xf-demetrius-and-the-gladiators",
+            "film:xf-il-primo-re"
+          ],
+          "obvious": [
+            "film:Q128518"
+          ],
+          "top": [
+            "Gladiator",
+            "Ben-Hur",
+            "Spartacus",
+            "Quo Vadis",
+            "Cleopatra",
+            "Julius Caesar",
+            "The Robe",
+            "The Fall of the Roman Empire"
+          ],
+          "obviousName": "Gladiator",
+          "says": {
+            "film:Q131390": "That's Greece. Sparta, to be exact.",
+            "film:Q186587": "Greece and Troy, long before Rome.",
+            "film:hercules": "Greek myth, not Rome.",
+            "film:Q162277": "Greece and Persia, before Rome's time.",
+            "film:Q192979": "Greek myth, not Rome.",
+            "film:Q245227": "Egypt, long before the Romans.",
+            "film:Q202508": "Egypt, and the 1920s.",
+            "film:Q201293": "Rome, but in the 1950s.",
+            "film:Q192934": "Rome, but in our time.",
+            "film:Q115175910": "A new Rome, in the future.",
+            "film:Q18516636": "Hollywood in the 1950s, playing Rome.",
+            "film:Q337090": "Britain, after the legions left.",
+            "film:Q162729": "Scotland, a thousand years later."
+          }
+        },
+        {
+          "text": "Name a movie with Joaquin Phoenix in it. He gets around.",
+          "short": "With Joaquin Phoenix",
+          "seconds": 25,
+          "accept": [
+            "film:brother-bear",
+            "film:Q1070468",
+            "film:xf-two-lovers-film",
+            "film:xf-mary-magdalene",
+            "film:xf-8mm",
+            "film:xf-clay-pigeons",
+            "film:xf-return-to-paradise",
+            "film:xf-the-yards",
+            "film:xf-buffalo-soldiers-film",
+            "film:xf-reservation-road",
+            "film:xf-you-were-never-really-here",
+            "film:xf-beau-is-afraid",
+            "film:xf-c-mon-c-mon-film",
+            "film:xf-ladder-49",
+            "film:xf-we-own-the-night-film",
+            "film:xf-eddington-film",
+            "film:xf-parenthood-film",
+            "film:xf-the-sisters-brothers",
+            "film:xf-don-t-worry-he-won-t-get-far-on-foot",
+            "film:Q17417520",
+            "film:Q590701",
+            "film:Q761302",
+            "film:xf-inventing-the-abbotts",
+            "film:xf-it-s-all-about-love",
+            "film:Q13806537",
+            "film:Q283586",
+            "film:Q223884",
+            "film:Q465227",
+            "film:Q22432",
+            "film:Q124262351",
+            "film:xf3-spacecamp",
+            "film:xf-russkies",
+            "film:xf-u-turn",
+            "film:Q128518",
+            "film:Q42759035",
+            "film:Q788822",
+            "film:Q154077",
+            "film:Q105806948",
+            "film:Q1277684"
+          ],
+          "obvious": [
+            "film:Q42759035",
+            "film:Q128518"
+          ],
+          "top": [
+            "Brother Bear",
+            "The Immigrant",
+            "Two Lovers",
+            "Mary Magdalene",
+            "8mm",
+            "Clay Pigeons",
+            "Return to Paradise",
+            "The Yards"
+          ],
+          "obviousName": "Joker",
+          "says": {
+            "film:Q115789958": "He didn't make it out of the first one.",
+            "film:Q163872": "Wrong clown. That one was Heath Ledger.",
+            "film:Q494722": "That was River Phoenix.",
+            "film:Q18604504": "Wrong clown. That one was Jared Leto."
+          }
+        },
+        {
+          "text": "Name a movie that takes place in a high school. The bell just rang.",
+          "short": "In a high school",
+          "seconds": 25,
+          "accept": [
+            "film:Q631103",
+            "film:Q53110",
+            "film:Q267721",
+            "film:Q499152",
+            "film:Q931165",
+            "film:Q169082",
+            "film:Q679611",
+            "film:Q817266",
+            "marvel:spider-man-homecoming",
+            "film:Q1551916",
+            "film:Q498906",
+            "film:Q220713",
+            "film:Q1133772",
+            "film:xf-election",
+            "film:Q39975",
+            "film:Q1302846",
+            "film:xf-sixteen-candles",
+            "film:xf-pretty-in-pink",
+            "film:Q464584",
+            "film:Q463765",
+            "film:Q1141111",
+            "film:Q1145848",
+            "film:Q214014",
+            "film:xf-booksmart",
+            "film:Q27480769",
+            "film:Q675468",
+            "film:Q162672",
+            "film:Q27411",
+            "film:Q79503",
+            "film:Q106316",
+            "film:Q288150",
+            "film:Q579359",
+            "film:Q1104158",
+            "film:Q117696",
+            "film:xf-friday-night-lights-film",
+            "film:xf-varsity-blues",
+            "film:Q373267",
+            "film:Q426346",
+            "film:Q91540",
+            "film:Q903257",
+            "film:Q200096",
+            "film:Q118713",
+            "film:xf-freakier-friday",
+            "film:Q276415",
+            "film:Q1046295",
+            "film:Q72925",
+            "film:Q771023",
+            "film:xf-bottoms-film",
+            "film:Q21925075",
+            "film:Q35783117",
+            "film:Q53318860",
+            "film:Q29169280",
+            "film:Q18389602",
+            "film:Q249215",
+            "film:Q858508",
+            "film:xf-teen-wolf-film",
+            "film:Q327685",
+            "film:Q160071",
+            "film:Q426828",
+            "film:Q1347393",
+            "film:Q64151",
+            "film:xf-jawbreaker-film",
+            "film:xf-can-t-hardly-wait",
+            "film:xf-the-craft-film",
+            "film:Q861640",
+            "film:xf-stand-and-deliver",
+            "film:xf-mr-holland-s-opus",
+            "film:Q112114745",
+            "film:xf-the-history-boys",
+            "film:xf-student-of-the-year",
+            "film:xf-notte-prima-degli-esami",
+            "film:xf-gregory-s-girl",
+            "film:Q864592",
+            "film:Q1163943",
+            "film:xf-the-hate-u-give",
+            "film:Q27958394",
+            "film:Q222041",
+            "film:Q627533",
+            "film:Q1351911",
+            "film:Q180125",
+            "film:Q71960",
+            "film:Q798797",
+            "film:xf2-charlie-bartlett",
+            "film:Q74671",
+            "film:Q229808",
+            "film:Q2201",
+            "film:Q1087883",
+            "film:xf-some-kind-of-wonderful",
+            "film:xf-say-anything-film",
+            "film:Q785031",
+            "film:xf-porky-s-film",
+            "film:Q1215931",
+            "film:Q1139259",
+            "film:xf-do-revenge",
+            "film:xf-senior-year",
+            "film:xf-hes-all-that",
+            "film:xf-tall-girl-film",
+            "film:xf-blockers",
+            "film:xf-lemonade-mouth",
+            "film:Q219424",
+            "film:Q16547881",
+            "film:Q729794",
+            "film:xf-dear-evan-hansen",
+            "film:Q80177730"
+          ],
+          "obvious": [
+            "film:Q631103",
+            "film:Q53110"
+          ],
+          "top": [
+            "Mean Girls",
+            "High School Musical",
+            "Grease",
+            "The Breakfast Club",
+            "Clueless",
+            "10 Things I Hate About You",
+            "Superbad",
+            "Easy A"
+          ],
+          "obviousName": "Mean Girls",
+          "says": {
+            "film:Q102438": "A school, sure. Not a high school.",
+            "film:monsters-university": "That's a university.",
+            "film:Q137584": "That's a college.",
+            "film:Q500093": "That's Harvard Law.",
+            "film:Q185888": "That's Harvard.",
+            "film:Q193835": "That's a university.",
+            "film:Q960125": "That's a college.",
+            "film:Q820753": "Those kids are ten.",
+            "film:Q229633": "That's an engineering college.",
+            "film:Q15648198": "That's a music college.",
+            "film:Q280400": "Those kids are too young."
+          }
+        },
+        {
+          "text": "Name a movie with Heath Ledger in it. You saw this coming.",
+          "short": "With Heath Ledger",
+          "seconds": 25,
+          "accept": [
+            "film:Q1124875",
+            "film:Q816772",
+            "film:Q707880",
+            "film:Q578344",
+            "film:xf-casanova-2005-film",
+            "film:xf-candy-2006-film",
+            "film:xf-lords-of-dogtown",
+            "film:xf-the-four-feathers",
+            "film:xf-the-order-2003-film",
+            "film:xf-two-hands",
+            "film:xf-blackrock-film",
+            "film:xf-paws",
+            "film:Q163872",
+            "film:Q160618",
+            "film:Q169082",
+            "film:Q646633",
+            "film:Q114076",
+            "film:Q391542"
+          ],
+          "obvious": [
+            "film:Q163872"
+          ],
+          "top": [
+            "Monster's Ball",
+            "I'm Not There",
+            "The Brothers Grimm",
+            "The Imaginarium of Doctor Parnassus",
+            "Casanova",
+            "Candy",
+            "Lords of Dogtown",
+            "The Four Feathers"
+          ],
+          "obviousName": "The Dark Knight",
+          "says": {
+            "film:Q42759035": "That's Joaquin Phoenix's Joker.",
+            "film:Q108628759": "That's Joaquin Phoenix's Joker.",
+            "film:Q18604504": "That's Jared Leto's Joker.",
+            "film:Q166262": "One film too early for him.",
+            "film:Q189330": "One film too late for him.",
+            "film:Q116852": "That's Jack Nicholson's Joker."
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      ],
+      "route": [
+        "film:Q166262",
+        "film:Q42759035",
+        "film:Q25188",
+        "film:Q27894574",
+        "film:Q108297",
+        "film:Q128518",
+        "film:Q631103",
+        "film:Q163872"
+      ],
+      "routeNames": [
+        "Batman Begins",
+        "Joker",
+        "Inception",
+        "Bohemian Rhapsody",
+        "Spartacus",
+        "Gladiator",
+        "Mean Girls",
+        "The Dark Knight"
+      ]
+    }
+  }
+}

@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 61,
+  "sourceDate": "2026-12-14",
+  "sourceUrl": "https://crowdict.com/archive/61",
+  "payload": {
+    "prompts": [
+      {
+        "id": "city-in-mexico",
+        "text": "Name a city in Mexico",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Mexico City",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Cancún",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Tijuana",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Guadalajara",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Acapulco",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Playa del Carmen",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Monterrey",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Puerto Vallarta",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Ciudad Juárez",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Cabo San Lucas",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.3
+          ],
+          [
+            1,
+            0.22
+          ],
+          [
+            2,
+            0.145
+          ],
+          [
+            4,
+            0.05
+          ],
+          [
+            3,
+            0.05
+          ]
+        ],
+        "others": 0.235
+      },
+      {
+        "id": "egg-laying-animal",
+        "text": "Name an animal that lays eggs",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Chicken",
+            "band": 4
+          },
+          {
+            "aid": 4,
+            "canonical": "Turtle",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Bird",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Duck",
+            "band": 2
+          },
+          {
+            "aid": 8,
+            "canonical": "Snake",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Frog",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Penguin",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Lizard",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Platypus",
+            "band": 1
+          },
+          {
+            "aid": 17,
+            "canonical": "Ostrich",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.425
+          ],
+          [
+            4,
+            0.07
+          ],
+          [
+            0,
+            0.065
+          ],
+          [
+            3,
+            0.065
+          ],
+          [
+            8,
+            0.05
+          ]
+        ],
+        "others": 0.325
+      },
+      {
+        "id": "world-cup-host",
+        "text": "Name a country that has hosted the men's FIFA World Cup",
+        "category": "sport",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 12,
+            "canonical": "United States",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Brazil",
+            "band": 3
+          },
+          {
+            "aid": 17,
+            "canonical": "Qatar",
+            "band": 3
+          },
+          {
+            "aid": 8,
+            "canonical": "Mexico",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "Germany",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Italy",
+            "band": 1
+          },
+          {
+            "aid": 2,
+            "canonical": "France",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "England",
+            "band": 1
+          },
+          {
+            "aid": 15,
+            "canonical": "South Africa",
+            "band": 1
+          },
+          {
+            "aid": 18,
+            "canonical": "Canada",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            12,
+            0.179
+          ],
+          [
+            3,
+            0.161
+          ],
+          [
+            17,
+            0.094
+          ],
+          [
+            8,
+            0.086
+          ],
+          [
+            9,
+            0.057
+          ]
+        ],
+        "others": 0.423
+      },
+      {
+        "id": "irish-county",
+        "text": "Name a county of Ireland",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Dublin",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Cork",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Galway",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Kerry",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Limerick",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Donegal",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Clare",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Tipperary",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Mayo",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Waterford",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.295
+          ],
+          [
+            1,
+            0.145
+          ],
+          [
+            2,
+            0.09
+          ],
+          [
+            3,
+            0.06
+          ],
+          [
+            5,
+            0.045
+          ]
+        ],
+        "others": 0.365
+      },
+      {
+        "id": "last-of-us-character",
+        "text": "Name a character from The Last of Us",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Ellie",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Joel Miller",
+            "band": 3
+          },
+          {
+            "aid": 26,
+            "canonical": "James",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Abby Anderson",
+            "band": 2
+          },
+          {
+            "aid": 58,
+            "canonical": "Emily",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Tommy Miller",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Tess",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Bill",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Sarah Miller",
+            "band": 1
+          },
+          {
+            "aid": 24,
+            "canonical": "Jerry Anderson",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.453
+          ],
+          [
+            0,
+            0.293
+          ],
+          [
+            26,
+            0.044
+          ],
+          [
+            2,
+            0.031
+          ],
+          [
+            58,
+            0.017
+          ]
+        ],
+        "others": 0.162
+      },
+      {
+        "id": "las-vegas-casino",
+        "text": "Name a hotel or casino in Las Vegas, Nevada",
+        "category": "places",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Caesars Palace",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Bellagio",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "MGM Grand",
+            "band": 3
+          },
+          {
+            "aid": 27,
+            "canonical": "Virgin Hotels Las Vegas",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "The Venetian",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Luxor",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Wynn Las Vegas",
+            "band": 1
+          },
+          {
+            "aid": 34,
+            "canonical": "Westgate Las Vegas",
+            "band": 1
+          },
+          {
+            "aid": 96,
+            "canonical": "Trump International Hotel Las Vegas",
+            "band": 1
+          },
+          {
+            "aid": 101,
+            "canonical": "Las Vegas Marriott",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.257
+          ],
+          [
+            0,
+            0.192
+          ],
+          [
+            2,
+            0.084
+          ],
+          [
+            27,
+            0.039
+          ],
+          [
+            3,
+            0.038
+          ]
+        ],
+        "others": 0.39
+      },
+      {
+        "id": "five-nights-at-freddys-character",
+        "text": "Name a character from Five Nights at Freddy’s",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Freddy Fazbear",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Bonnie",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Foxy",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Chica",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Golden Freddy",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Springtrap",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "The Puppet",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Circus Baby",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "William Afton",
+            "band": 1
+          },
+          {
+            "aid": 16,
+            "canonical": "Glamrock Freddy",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.87
+          ],
+          [
+            1,
+            0.021
+          ],
+          [
+            3,
+            0.015
+          ],
+          [
+            2,
+            0.014
+          ],
+          [
+            4,
+            0.007
+          ]
+        ],
+        "others": 0.073
+      },
+      {
+        "id": "mixed-drink-cocktail",
+        "text": "Name a mixed drink served as a cocktail",
+        "category": "food",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Margarita",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Martini",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Mojito",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Piña Colada",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Old Fashioned",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Bloody Mary",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Cosmopolitan",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Long Island Iced Tea",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Gin and Tonic",
+            "band": 1
+          },
+          {
+            "aid": 150,
+            "canonical": "Rum and Coke",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.13
+          ],
+          [
+            1,
+            0.08
+          ],
+          [
+            2,
+            0.05
+          ],
+          [
+            3,
+            0.05
+          ],
+          [
+            4,
+            0.04
+          ]
+        ],
+        "others": 0.65
+      },
+      {
+        "id": "fictional-villain",
+        "text": "Name a famous villain from a movie, book or TV show",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Joker",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Darth Vader",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Thanos",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Lord Voldemort",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Maleficent",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Scar",
+            "band": 1
+          },
+          {
+            "aid": 17,
+            "canonical": "Dracula",
+            "band": 1
+          },
+          {
+            "aid": 33,
+            "canonical": "Doctor Doom",
+            "band": 1
+          },
+          {
+            "aid": 40,
+            "canonical": "Evil Queen",
+            "band": 1
+          },
+          {
+            "aid": 44,
+            "canonical": "Grinch",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.243
+          ],
+          [
+            0,
+            0.167
+          ],
+          [
+            3,
+            0.117
+          ],
+          [
+            2,
+            0.116
+          ],
+          [
+            5,
+            0.042
+          ]
+        ],
+        "others": 0.315
+      },
+      {
+        "id": "indian-dish",
+        "text": "Name a dish from Indian cuisine",
+        "category": "food",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 11,
+            "canonical": "Curry",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Butter chicken",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Chicken tikka masala",
+            "band": 3
+          },
+          {
+            "aid": 25,
+            "canonical": "Tikka masala",
+            "band": 2
+          },
+          {
+            "aid": 13,
+            "canonical": "Chicken curry",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Biryani",
+            "band": 1
+          },
+          {
+            "aid": 2,
+            "canonical": "Samosa",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Naan",
+            "band": 1
+          },
+          {
+            "aid": 15,
+            "canonical": "Chicken tikka",
+            "band": 1
+          },
+          {
+            "aid": 20,
+            "canonical": "Pani puri",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            11,
+            0.444
+          ],
+          [
+            0,
+            0.259
+          ],
+          [
+            3,
+            0.054
+          ],
+          [
+            25,
+            0.046
+          ],
+          [
+            13,
+            0.039
+          ]
+        ],
+        "others": 0.158
+      }
+    ],
+    "boardVersion": "d8e9df4043a8"
+  }
+}

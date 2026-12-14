@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 17,
+  "sourceDate": "2026-12-14",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "tangetc",
+          "name": "Tangerine groves",
+          "definition": "Share of the land harvested for tangerines, mandarins and clementines, 2020.",
+          "legend": [
+            "0% of the land",
+            "1% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "tangetc",
+            "name": "Tangerine groves",
+            "definition": "Share of the land harvested for tangerines, mandarins and clementines, 2020.",
+            "legend": [
+              "0% of the land",
+              "1% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "soot-traffic",
+            "name": "Soot from road traffic",
+            "definition": "Tonnes a year of black carbon (soot) from road traffic, mostly diesel (EDGAR sector TRO), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.039 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "population-growth-1975-2000",
+            "name": "Population growth from 1975 to 2000",
+            "definition": "How many times more people lived within about 40 km in 2000 than in 1975.",
+            "legend": [
+              "0.95 times",
+              "2.2 times"
+            ],
+            "source": "GHSL GHS-POP 1975 and 2000, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "railways",
+            "name": "Length of railways",
+            "definition": "Kilometres of railway for each 10,000 km² (smoothed over about 50 km).",
+            "legend": [
+              "0 km per 10,000 km²",
+              "550 km per 10,000 km² or more"
+            ],
+            "source": "Natural Earth",
+            "licence": "public domain"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "evaporation",
+          "name": "How fast water evaporates",
+          "definition": "Water that would evaporate from wet ground in an average month (potential evapotranspiration), 1981-2010.",
+          "legend": [
+            "17 mm a month",
+            "220 mm a month"
+          ],
+          "source": "CHELSA V2.1 (pet)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "sugarbeet",
+            "name": "Sugar beet fields",
+            "definition": "Share of the land harvested for sugar beet, 2020.",
+            "legend": [
+              "0% of the land",
+              "3.8% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-austronesian-languages",
+            "name": "Austronesian languages",
+            "definition": "Languages of the Austronesian family (Malay, Tagalog, Malagasy, Hawaiian, Maori) for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "3.3 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "evaporation",
+            "name": "How fast water evaporates",
+            "definition": "Water that would evaporate from wet ground in an average month (potential evapotranspiration), 1981-2010.",
+            "legend": [
+              "17 mm a month",
+              "220 mm a month"
+            ],
+            "source": "CHELSA V2.1 (pet)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-trans-new-guinea-languages",
+            "name": "Trans-New Guinea languages",
+            "definition": "Languages of the Trans-New Guinea family of New Guinea's highlands for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "14 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "population-growth",
+          "name": "Population growth since 1975",
+          "definition": "How many times more people live within about 40 km than in 1975.",
+          "legend": [
+            "0.82 times",
+            "4.4 times"
+          ],
+          "source": "GHSL GHS-POP 1975 and 2025, European Commission JRC",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "organic-smoke-stoves",
+            "name": "Organic smoke from household stoves",
+            "definition": "Tonnes a year of organic carbon particles from wood, dung and other fuel burned in homes (EDGAR sector RCO), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.51 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "population-growth",
+            "name": "Population growth since 1975",
+            "definition": "How many times more people live within about 40 km than in 1975.",
+            "legend": [
+              "0.82 times",
+              "4.4 times"
+            ],
+            "source": "GHSL GHS-POP 1975 and 2025, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "voc-traffic",
+            "name": "Fumes from road traffic",
+            "definition": "Tonnes a year of volatile organic compounds (other than methane) from road traffic (EDGAR sector TRO), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "1.1 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "banana",
+            "name": "Banana plantations",
+            "definition": "Share of the land harvested for bananas, 2020.",
+            "legend": [
+              "0% of the land",
+              "2.1% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "from-river",
+          "name": "Distance from a large river",
+          "definition": "How far it is to the nearest large river or lake shore line on Natural Earth's map, as the crow flies.",
+          "legend": [
+            "2 km",
+            "4,900 km"
+          ],
+          "source": "Natural Earth",
+          "licence": "public domain"
+        },
+        "choices": [
+          {
+            "id": "greenpea",
+            "name": "Green pea fields",
+            "definition": "Share of the land harvested for green peas, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.7% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "from-river",
+            "name": "Distance from a large river",
+            "definition": "How far it is to the nearest large river or lake shore line on Natural Earth's map, as the crow flies.",
+            "legend": [
+              "2 km",
+              "4,900 km"
+            ],
+            "source": "Natural Earth",
+            "licence": "public domain"
+          },
+          {
+            "id": "moss-lichen",
+            "name": "Land covered by moss and lichen",
+            "definition": "Share of the land covered by moss and lichen (Arctic tundra), 2021.",
+            "legend": [
+              "0%",
+              "100% or more"
+            ],
+            "source": "ESA WorldCover 2021",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "pear",
+            "name": "Pear orchards",
+            "definition": "Share of the land harvested for pears, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.3% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "avocado",
+          "name": "Avocado orchards",
+          "definition": "Share of the land harvested for avocados, 2020.",
+          "legend": [
+            "0% of the land",
+            "0.2% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "lang-arawakan-languages",
+            "name": "Arawakan languages",
+            "definition": "Languages of the Arawakan family of South America for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "0.44 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "avocado",
+            "name": "Avocado orchards",
+            "definition": "Share of the land harvested for avocados, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.2% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "carrotfor",
+            "name": "Fodder carrot fields",
+            "definition": "Share of the land harvested for carrots grown for fodder, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.028% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "kiwi",
+            "name": "Kiwi orchards",
+            "definition": "Share of the land harvested for kiwi fruit, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.16% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      }
+    ]
+  }
+}
