@@ -1,6 +1,9 @@
 name: Extend full-size crosswords
 
+# Runs monthly so the schedule never runs out: it adds 7 editions, or 105 once fewer than 45 days are left.
 on:
+  schedule:
+    - cron: '0 12 1 * *'
   workflow_dispatch:
     inputs:
       force:
