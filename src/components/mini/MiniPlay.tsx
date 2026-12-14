@@ -78,7 +78,12 @@ const LAYOUT = 'mini:layout'
 /** Remembers the phone keyboard's height, so the grid fits as the keyboard opens instead of after. */
 const KEYBOARD = 'mini:keyboard'
 type Layout = 'fit' | 'full' | 'keys'
-const KEYS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM⌫']
+const KEYS = ['QWERTYUIOP', 'ASDFGHJKL', '⌄ZXCVBNM⌫']
+/**
+ * Holds the tallest visible screen seen at each screen width. Android shrinks the whole page for its keyboard where
+ * iOS shrinks only the visible part, so the keyboard's height is measured against this instead of the page's height.
+ */
+const tallest = new Map<number, number>()
 
 export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dailyDay?: string }) {
   const storageKey = runKey('mini', dailyDay ?? 'archive', puzzle.date)
@@ -93,7 +98,8 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     return r.started ? r : resumeMini(r, Date.now())
   })
   const current = useRef(run),
-    inputs = useRef<(HTMLInputElement | null)[]>([])
+    inputs = useRef<(HTMLInputElement | null)[]>([]),
+    touchAt = useRef<[number, number]>([0, 0])
   const [active, setActive] = useState(() => puzzle.cells.findIndex(Boolean)),
     [direction, setDirection] = useState('Across'),
     [clock, setClock] = useState(() => Date.now())
@@ -136,7 +142,9 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     puzzle.clues.find((c) => c.direction === direction && c.cells.includes(active)) ??
     puzzle.clues.find((c) => c.cells.includes(active))
   const paused = run.activeSince === null && !run.complete
-  const { area, bar } = usePinnedBar<HTMLDivElement>()
+  // True while the Mini pins its own clue bar and grid, so the shared pinned bar stands aside.
+  const own = useRef(false)
+  const { area, bar } = usePinnedBar<HTMLDivElement>(own)
   // The grid mounts on the client only, after its puzzle loads, so the phone check and saved layout read at once.
   const [touch] = useState(() => matchMedia('(pointer: coarse)').matches),
     [layout, setLayout] = useState<Layout>(() => {
@@ -146,79 +154,105 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
       } catch {
         return 'fit'
       }
-    })
+    }),
+    [typing, setTyping] = useState(false)
   const grid = useRef<HTMLDivElement>(null),
+    hold = useRef<HTMLDivElement>(null),
     keys = useRef<HTMLDivElement>(null),
+    tapped = useRef(0),
     siteKeys = touch && layout === 'keys'
+  // While a square has focus on a phone with a keyboard up, the clue bar and grid sit pinned as 1 block at the top of
+  // the visible screen, sized to fit above the keyboard. Moving between squares then never scrolls anything, and the
+  // bar cannot slide off screen while iOS pans the page for its keyboard.
   useEffect(() => {
     const view = window.visualViewport,
-      el = grid.current
-    if (!view || !el || !touch || layout === 'full') return
+      box = area.current,
+      el = grid.current,
+      outer = hold.current
+    if (!view || !box || !el || !outer || !touch || layout === 'full' || !typing || paused || run.complete) return
     const rows = puzzle.cells.length / puzzle.width
-    let timer: ReturnType<typeof setTimeout> | undefined
+    // A tap on a square opens the phone keyboard, so its remembered height places the grid while it slides in. Focus
+    // the page moves itself, on load or after Continue, opens no keyboard and guesses nothing.
+    let guessUntil = performance.now() - tapped.current < 800 ? performance.now() + 1000 : 0
+    let frame = 0
+    const unpin = () => {
+      own.current = false
+      box.style.cssText = ''
+      el.style.width = ''
+      outer.style.minHeight = ''
+    }
     /**
-     * Sizes the grid so the clue bar and the whole grid fit between the screen's top and the keyboard, and scrolls the
-     * bar to the top unless `still` is set. A phone keyboard counts once it shrinks the screen, or as its remembered
-     * height when `guess` is set and it is still opening. With no keyboard up the grid goes back to full size.
+     * Pins the block at the visible screen's top and sizes the grid to fill the room down to the keyboard, at most 80%
+     * of the screen's width. With no keyboard up, or while pinch zoomed, the block goes back into the page.
      */
-    const fit = (guess = false, still = false) => {
-      const box = area.current
-      // Pinch zoom also shrinks the visible screen, so it is not taken for a keyboard.
-      if (!box || view.scale > 1.02) return
-      const shown = window.innerHeight - view.height,
-        open = shown > window.innerHeight * 0.15
+    const place = () => {
+      const full = Math.max(tallest.get(window.innerWidth) ?? 0, window.innerHeight)
+      tallest.set(window.innerWidth, full)
+      const shown = full - view.height,
+        open = view.scale <= 1.02 && shown > full * 0.15
       let saved = 0
       try {
         if (!keys.current && open) localStorage.setItem(KEYBOARD, String(Math.round(shown)))
-        if (guess) saved = Number(localStorage.getItem(KEYBOARD)) || 0
+        if (performance.now() < guessUntil) saved = Number(localStorage.getItem(KEYBOARD)) || 0
       } catch {}
-      // The keyboard's top edge, measured from the visible screen's top: the site keyboard's own top, else the visible
-      // screen's bottom less a phone keyboard that has not opened yet.
+      if (view.scale > 1.02 || !(keys.current || open || saved)) return unpin()
+      // The keyboard's top edge, measured from the visible screen's top.
       const edge = keys.current
         ? keys.current.getBoundingClientRect().top - view.offsetTop
         : view.height - (open ? 0 : saved)
-      // The site's keyboard stays up while the puzzle runs. The phone's shows only while a square has focus.
-      const up = keys.current || ((open || saved) && box.contains(document.activeElement))
-      if (!up) return void (el.style.width = '')
-      // Leaves the 4 px top margin, the gap under the bar and 12 px above the keyboard.
+      if (!own.current) outer.style.minHeight = `${outer.offsetHeight}px`
+      own.current = true
+      const page = document.documentElement.clientWidth
+      Object.assign(box.style, {
+        position: 'fixed',
+        top: '0',
+        left: '0',
+        zIndex: '20',
+        width: `${page}px`,
+        maxWidth: 'none',
+        margin: '0',
+        padding: '4px 8px 8px',
+        background: 'var(--ink-bg)',
+        transform: `translate(${view.offsetLeft}px, ${view.offsetTop}px)`,
+      })
+      // Leaves the top margin, the gap under the bar and 12 px above the keyboard.
       const room = edge - (bar.current?.offsetHeight ?? 0) - 24
-      el.style.width = `${Math.max(180, Math.min(box.clientWidth, (room * puzzle.width) / rows))}px`
-      const top = box.getBoundingClientRect().top - view.offsetTop - 4
-      if (!still && Math.abs(top) > 2) window.scrollBy(0, top)
+      el.style.width = `${Math.max(180, Math.min(page * 0.8, (room * puzzle.width) / rows))}px`
     }
-    // A phone keyboard opening scrolls the grid into place. With the site keyboard, a resize is the browser's toolbar
-    // moving while the player scrolls to the clue lists, so it only resizes the grid.
-    const resize = () => fit(false, !!keys.current)
-    // A tap on a square from outside the grid opens the phone keyboard: the grid fits to its remembered height at
-    // once, then measures again once the keyboard has opened, or goes back to full size if none did. Focus the page
-    // moves itself, on load, after Continue or on a solved grid, opens no keyboard, so it guesses nothing.
-    let tapped = 0
-    const tap = (e: PointerEvent) => {
-      if (e.target instanceof HTMLInputElement && !e.target.readOnly) tapped = performance.now()
+    // iOS pans the page for its keyboard after its last event has fired, so the block is placed every frame for 800 ms.
+    const settle = () => {
+      cancelAnimationFrame(frame)
+      const end = performance.now() + 800
+      const tick = () => {
+        place()
+        if (performance.now() < end) frame = requestAnimationFrame(tick)
+      }
+      tick()
     }
-    const focusIn = (e: FocusEvent) => {
-      if (area.current?.contains(e.relatedTarget as Node | null)) return
-      fit(performance.now() - tapped < 800)
+    // Each tap on a square may be the one that opens the phone keyboard, so it guesses again.
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const tap = () => {
+      guessUntil = performance.now() + 1000
+      settle()
       clearTimeout(timer)
-      timer = setTimeout(fit, 1000)
+      timer = setTimeout(place, 1100)
     }
-    const focusOut = (e: FocusEvent) => {
-      if (!keys.current && !area.current?.contains(e.relatedTarget as Node | null)) el.style.width = ''
-    }
-    fit()
-    el.addEventListener('pointerdown', tap)
-    view.addEventListener('resize', resize)
-    document.addEventListener('focusin', focusIn)
-    document.addEventListener('focusout', focusOut)
+    settle()
+    timer = setTimeout(place, 1100)
+    el.addEventListener('touchend', tap, { passive: true })
+    view.addEventListener('resize', settle)
+    view.addEventListener('scroll', place)
+    window.addEventListener('scroll', place, { passive: true })
     return () => {
       clearTimeout(timer)
-      el.style.width = ''
-      el.removeEventListener('pointerdown', tap)
-      view.removeEventListener('resize', resize)
-      document.removeEventListener('focusin', focusIn)
-      document.removeEventListener('focusout', focusOut)
+      cancelAnimationFrame(frame)
+      el.removeEventListener('touchend', tap)
+      view.removeEventListener('resize', settle)
+      view.removeEventListener('scroll', place)
+      window.removeEventListener('scroll', place)
+      unpin()
     }
-  }, [touch, layout, puzzle, area, bar, run.complete, paused])
+  }, [touch, layout, typing, puzzle, area, bar, run.complete, paused])
   // The running clock counts whole seconds like the original. A solved grid shows the saved time, rounded to nearest.
   const seconds = (run.complete ? Math.round : Math.floor)(miniElapsed(run, clock) / 1000)
   useEffect(() => {
@@ -509,217 +543,243 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
       {rebus && <p className="text-sm">Rebus: type several letters, then Enter. Escape exits.</p>}
       {/* Manipulation stops iOS Safari's double-tap zoom, which ignores the page's maximum scale and fires when quick
           taps land on a black square or cell border. Pinch zoom still works. */}
-      <div ref={area} className="mx-auto w-full max-w-sm touch-manipulation space-y-2">
+      <div ref={hold}>
         <div
-          ref={bar}
-          role="status"
-          aria-live="polite"
-          className="flex h-16 items-center gap-1 rounded-lg px-1 text-sm leading-tight font-medium"
-          style={{ background: '#a7d8ff', color: '#111' }}
+          ref={area}
+          className="mx-auto w-full max-w-sm touch-manipulation space-y-2"
+          onFocus={() => setTyping(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setTyping(false)
+          }}
         >
-          {status ? (
-            <span className="flex-1 px-2 text-center font-semibold">{status}</span>
-          ) : (
-            <>
-              <button
-                className="min-w-10 px-2 py-2 text-xl"
-                aria-label="Previous clue"
-                onPointerDown={keep}
-                onClick={() => nextClue(-1)}
-              >
-                ‹
-              </button>
-              <span className="line-clamp-3 flex-1">
-                {message || (
-                  <>
-                    <strong>
-                      {clue?.number}
-                      {clue?.direction[0]}
-                    </strong>{' '}
-                    {clue?.text}
-                  </>
-                )}
-              </span>
-              <button
-                className="min-w-10 px-2 py-2 text-xl"
-                aria-label="Next clue"
-                onPointerDown={keep}
-                onClick={() => nextClue(1)}
-              >
-                ›
-              </button>
-            </>
-          )}
-        </div>
-        <div
-          ref={grid}
-          className="mx-auto grid w-full border-2 border-black"
-          style={{ gridTemplateColumns: `repeat(${puzzle.width},minmax(0,1fr))` }}
-        >
-          {puzzle.cells.map((answer, i) => {
-            const number = puzzle.clues.find((c) => c.cells[0] === i)?.number
-            return (
-              <div
-                key={i}
-                className="relative aspect-square border"
-                style={{
-                  background: answer
-                    ? i === active
-                      ? '#ffda00'
-                      : clue?.cells.includes(i)
-                        ? '#a7d8ff'
-                        : 'var(--ink-paper)'
-                    : '#000',
-                }}
-              >
-                {number && (
-                  <span className="pointer-events-none absolute top-0 left-1 z-10 text-xs text-black">{number}</span>
-                )}
-                {answer && (
-                  <input
-                    ref={(e) => {
-                      inputs.current[i] = e
-                    }}
-                    aria-label={`Row ${Math.floor(i / puzzle.width) + 1}, column ${(i % puzzle.width) + 1}${number ? `, ${number}` : ''}`}
-                    aria-invalid={wrong.includes(i)}
-                    autoComplete="off"
-                    autoCapitalize="characters"
-                    inputMode={siteKeys && rebus?.index !== i ? 'none' : undefined}
-                    spellCheck={false}
-                    readOnly={run.complete}
-                    value={rebus?.index === i ? rebus.draft : run.entries[i]}
-                    className={`h-full w-full min-w-0 bg-transparent pt-2 text-center text-xl font-semibold outline-offset-[-3px] selection:bg-transparent ${rebus?.index === i ? '' : 'caret-transparent'}`}
-                    style={{
-                      color: wrong.includes(i)
-                        ? '#e63333'
-                        : run.confirmed.includes(i)
-                          ? '#2860d8'
-                          : run.pencil.includes(i)
-                            ? '#6f6f6f'
-                            : '#000',
-                    }}
-                    onFocus={(e) => {
-                      setActive(i)
-                      e.currentTarget.select()
-                    }}
-                    onPointerDown={(e) => {
-                      if (document.activeElement === e.currentTarget)
-                        setDirection((d) => (d === 'Across' ? 'Down' : 'Across'))
-                    }}
-                    onChange={(e) => {
-                      if (rebus?.index === i) setRebus({ index: i, draft: e.target.value })
-                      else enter(i, e.target.value)
-                    }}
-                    onBlur={() => {
-                      if (rebus?.index !== i) return
-                      setRebus(null)
-                      enter(i, rebus.draft, true)
-                    }}
-                    onKeyDown={(e) => {
-                      if (rebus?.index === i && !(e.key === 'Escape' && e.shiftKey)) {
-                        e.stopPropagation()
-                        if (e.key === 'Tab') e.preventDefault()
-                        if (e.key === 'Enter' || e.key === 'Escape') {
+          <div
+            ref={bar}
+            role="status"
+            aria-live="polite"
+            className="flex h-16 items-center gap-1 rounded-lg px-1 text-sm leading-tight font-medium"
+            style={{ background: '#a7d8ff', color: '#111' }}
+          >
+            {status ? (
+              <span className="flex-1 px-2 text-center font-semibold">{status}</span>
+            ) : (
+              <>
+                <button
+                  className="min-w-10 px-2 py-2 text-xl"
+                  aria-label="Previous clue"
+                  onPointerDown={keep}
+                  onClick={() => nextClue(-1)}
+                >
+                  ‹
+                </button>
+                <span className="line-clamp-3 flex-1">
+                  {message || (
+                    <>
+                      <strong>
+                        {clue?.number}
+                        {clue?.direction[0]}
+                      </strong>{' '}
+                      {clue?.text}
+                    </>
+                  )}
+                </span>
+                <button
+                  className="min-w-10 px-2 py-2 text-xl"
+                  aria-label="Next clue"
+                  onPointerDown={keep}
+                  onClick={() => nextClue(1)}
+                >
+                  ›
+                </button>
+              </>
+            )}
+          </div>
+          <div
+            ref={grid}
+            className="mx-auto grid w-full border-2 border-black"
+            style={{ gridTemplateColumns: `repeat(${puzzle.width},minmax(0,1fr))` }}
+          >
+            {puzzle.cells.map((answer, i) => {
+              const number = puzzle.clues.find((c) => c.cells[0] === i)?.number
+              return (
+                <div
+                  key={i}
+                  className="relative aspect-square border"
+                  style={{
+                    background: answer
+                      ? i === active
+                        ? '#ffda00'
+                        : clue?.cells.includes(i)
+                          ? '#a7d8ff'
+                          : 'var(--ink-paper)'
+                      : '#000',
+                  }}
+                >
+                  {number && (
+                    <span className="pointer-events-none absolute top-0 left-1 z-10 text-xs text-black">{number}</span>
+                  )}
+                  {answer && (
+                    <input
+                      ref={(e) => {
+                        inputs.current[i] = e
+                      }}
+                      aria-label={`Row ${Math.floor(i / puzzle.width) + 1}, column ${(i % puzzle.width) + 1}${number ? `, ${number}` : ''}`}
+                      aria-invalid={wrong.includes(i)}
+                      autoComplete="off"
+                      autoCapitalize="characters"
+                      inputMode={siteKeys && rebus?.index !== i ? 'none' : undefined}
+                      spellCheck={false}
+                      readOnly={run.complete}
+                      value={rebus?.index === i ? rebus.draft : run.entries[i]}
+                      className={`h-full w-full min-w-0 bg-transparent pt-2 text-center text-xl font-semibold outline-offset-[-3px] selection:bg-transparent ${rebus?.index === i ? '' : 'caret-transparent'}`}
+                      style={{
+                        color: wrong.includes(i)
+                          ? '#e63333'
+                          : run.confirmed.includes(i)
+                            ? '#2860d8'
+                            : run.pencil.includes(i)
+                              ? '#6f6f6f'
+                              : '#000',
+                      }}
+                      onFocus={(e) => {
+                        setActive(i)
+                        e.currentTarget.select()
+                      }}
+                      // A finger tap is handled on release instead, so iOS never scrolls the page to the square it focuses.
+                      onTouchStart={(e) => {
+                        const t = e.touches[0]!
+                        touchAt.current = [t.clientX, t.clientY]
+                      }}
+                      onTouchEnd={(e) => {
+                        const t = e.changedTouches[0]!,
+                          [x, y] = touchAt.current
+                        if (run.complete || Math.hypot(t.clientX - x, t.clientY - y) > 10) return
+                        e.preventDefault()
+                        tapped.current = performance.now()
+                        if (document.activeElement === e.currentTarget)
+                          setDirection((d) => (d === 'Across' ? 'Down' : 'Across'))
+                        else focus(i)
+                      }}
+                      onPointerDown={(e) => {
+                        if (e.pointerType !== 'touch' && document.activeElement === e.currentTarget)
+                          setDirection((d) => (d === 'Across' ? 'Down' : 'Across'))
+                      }}
+                      onChange={(e) => {
+                        if (rebus?.index === i) setRebus({ index: i, draft: e.target.value })
+                        else enter(i, e.target.value)
+                      }}
+                      onBlur={() => {
+                        if (rebus?.index !== i) return
+                        setRebus(null)
+                        enter(i, rebus.draft, true)
+                      }}
+                      onKeyDown={(e) => {
+                        if (rebus?.index === i && !(e.key === 'Escape' && e.shiftKey)) {
+                          e.stopPropagation()
+                          if (e.key === 'Tab') e.preventDefault()
+                          if (e.key === 'Enter' || e.key === 'Escape') {
+                            e.preventDefault()
+                            setRebus(null)
+                            if (e.key === 'Enter') enter(i, rebus.draft, true)
+                          }
+                          return
+                        }
+                        // Alt+S, W or P checks the square, word or puzzle, and with Shift reveals it.
+                        if (e.altKey && !e.metaKey && !e.ctrlKey) {
+                          const scope = ({ KeyS: 'square', KeyW: 'word', KeyP: 'puzzle' } as const)[e.code as 'KeyS']
+                          if (scope && !run.complete) {
+                            e.preventDefault()
+                            help(e.shiftKey, scope)
+                          }
+                          return
+                        }
+                        if (e.key === 'Tab') {
+                          e.preventDefault()
+                          nextClue(e.shiftKey ? -1 : 1)
+                          return
+                        }
+                        if (e.key === '[' || e.key === ']') {
+                          e.preventDefault()
+                          nextClue(e.key === '[' ? -1 : 1)
+                          return
+                        }
+                        if (e.key === 'Home' || e.key === 'End') {
+                          e.preventDefault()
+                          const cs = clue?.cells
+                          if (cs) focus(e.key === 'Home' ? cs[0]! : cs[cs.length - 1]!)
+                          return
+                        }
+                        if (e.key === 'Escape' && e.shiftKey && !run.complete) {
                           e.preventDefault()
                           setRebus(null)
-                          if (e.key === 'Enter') enter(i, rebus.draft, true)
+                          setClock(Date.now())
+                          commit(pauseMini(current.current, Date.now()))
+                          return
                         }
-                        return
-                      }
-                      // Alt+S, W or P checks the square, word or puzzle, and with Shift reveals it.
-                      if (e.altKey && !e.metaKey && !e.ctrlKey) {
-                        const scope = ({ KeyS: 'square', KeyW: 'word', KeyP: 'puzzle' } as const)[e.code as 'KeyS']
-                        if (scope && !run.complete) {
+                        if (e.key === 'Delete' && !rebus && !run.complete) {
                           e.preventDefault()
-                          help(e.shiftKey, scope)
+                          enter(i, '')
+                          return
                         }
-                        return
-                      }
-                      if (e.key === 'Tab') {
-                        e.preventDefault()
-                        nextClue(e.shiftKey ? -1 : 1)
-                        return
-                      }
-                      if (e.key === '[' || e.key === ']') {
-                        e.preventDefault()
-                        nextClue(e.key === '[' ? -1 : 1)
-                        return
-                      }
-                      if (e.key === 'Home' || e.key === 'End') {
-                        e.preventDefault()
-                        const cs = clue?.cells
-                        if (cs) focus(e.key === 'Home' ? cs[0]! : cs[cs.length - 1]!)
-                        return
-                      }
-                      if (e.key === 'Escape' && e.shiftKey && !run.complete) {
-                        e.preventDefault()
-                        setRebus(null)
-                        setClock(Date.now())
-                        commit(pauseMini(current.current, Date.now()))
-                        return
-                      }
-                      if (e.key === 'Delete' && !rebus && !run.complete) {
-                        e.preventDefault()
-                        enter(i, '')
-                        return
-                      }
-                      if (e.key === 'Escape' && !run.complete) {
-                        e.preventDefault()
-                        setRebus({ index: i, draft: current.current.entries[i] ?? '' })
-                        return
-                      }
-                      if (e.key === 'Enter') {
-                        e.preventDefault()
-                        nextClue(1)
-                        return
-                      }
-                      if (e.key === ' ') {
-                        e.preventDefault()
-                        setDirection((d) => (d === 'Across' ? 'Down' : 'Across'))
-                        return
-                      }
-                      if (e.key.startsWith('Arrow')) {
-                        e.preventDefault()
-                        const d = e.key === 'ArrowLeft' || e.key === 'ArrowRight' ? 'Across' : 'Down'
-                        // An arrow always moves 1 square and the word turns to follow it.
-                        setDirection(d)
-                        const step =
-                          (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1) * (d === 'Across' ? 1 : puzzle.width)
-                        // Skips over black squares to the next open one in line, as the full-size crossword does.
-                        for (let next = i + step; next >= 0 && next < puzzle.cells.length; next += step) {
-                          if (d === 'Across' && Math.floor(next / puzzle.width) !== Math.floor(i / puzzle.width)) break
-                          if (puzzle.cells[next]) {
-                            focus(next)
-                            break
+                        if (e.key === 'Escape' && !run.complete) {
+                          e.preventDefault()
+                          setRebus({ index: i, draft: current.current.entries[i] ?? '' })
+                          return
+                        }
+                        if (e.key === 'Enter') {
+                          e.preventDefault()
+                          nextClue(1)
+                          return
+                        }
+                        if (e.key === ' ') {
+                          e.preventDefault()
+                          setDirection((d) => (d === 'Across' ? 'Down' : 'Across'))
+                          return
+                        }
+                        if (e.key.startsWith('Arrow')) {
+                          e.preventDefault()
+                          const d = e.key === 'ArrowLeft' || e.key === 'ArrowRight' ? 'Across' : 'Down'
+                          // An arrow always moves 1 square and the word turns to follow it.
+                          setDirection(d)
+                          const step =
+                            (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1) *
+                            (d === 'Across' ? 1 : puzzle.width)
+                          // Skips over black squares to the next open one in line, as the full-size crossword does.
+                          for (let next = i + step; next >= 0 && next < puzzle.cells.length; next += step) {
+                            if (d === 'Across' && Math.floor(next / puzzle.width) !== Math.floor(i / puzzle.width))
+                              break
+                            if (puzzle.cells[next]) {
+                              focus(next)
+                              break
+                            }
                           }
+                          return
                         }
-                        return
-                      }
-                      if (run.complete) return
-                      if (!rebus && /^[a-z0-9–—-]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
-                        e.preventDefault()
-                        enter(i, e.key)
-                        return
-                      }
-                      if (e.key === 'Backspace' && !rebus) {
-                        e.preventDefault()
-                        erase(i)
-                      }
-                    }}
-                  />
-                )}
-                {wrong.includes(i) && (
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 100 100"
-                    className="pointer-events-none absolute inset-0 h-full w-full"
-                  >
-                    <line x1="8" y1="92" x2="92" y2="8" stroke="#e63333" strokeWidth="4" />
-                  </svg>
-                )}
-              </div>
-            )
-          })}
+                        if (run.complete) return
+                        if (!rebus && /^[a-z0-9–—-]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
+                          e.preventDefault()
+                          enter(i, e.key)
+                          return
+                        }
+                        if (e.key === 'Backspace' && !rebus) {
+                          e.preventDefault()
+                          erase(i)
+                        }
+                      }}
+                    />
+                  )}
+                  {wrong.includes(i) && (
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 100 100"
+                      className="pointer-events-none absolute inset-0 h-full w-full"
+                    >
+                      <line x1="8" y1="92" x2="92" y2="8" stroke="#e63333" strokeWidth="4" />
+                    </svg>
+                  )}
+                </div>
+              )
+            })}
+          </div>
         </div>
       </div>
       {run.complete && (
@@ -746,7 +806,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
           </button>
         </div>
       )}
-      {siteKeys && !run.complete && (
+      {siteKeys && typing && !run.complete && (
         <>
           {/* Holds room at the page's end, so the clue lists can scroll out from under the keyboard. */}
           <div className="h-52" aria-hidden="true" />
@@ -762,10 +822,16 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                     key={k}
                     type="button"
                     className="fivefold-key"
-                    data-wide={k === '⌫'}
-                    aria-label={k === '⌫' ? 'Delete' : k}
+                    data-wide={k === '⌫' || k === '⌄'}
+                    aria-label={k === '⌫' ? 'Delete' : k === '⌄' ? 'Hide keyboard' : k}
                     onPointerDown={keep}
-                    onClick={() => (k === '⌫' ? erase(active) : enter(active, k))}
+                    onClick={() =>
+                      k === '⌫'
+                        ? erase(active)
+                        : k === '⌄'
+                          ? (document.activeElement as HTMLElement | null)?.blur()
+                          : enter(active, k)
+                    }
                   >
                     {k}
                   </button>

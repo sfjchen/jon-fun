@@ -13,9 +13,10 @@ import { useEffect, useRef } from 'react'
 
 /**
  * Returns refs for the area holding the bar and grid and for the bar itself. While pinned, the bar sits fixed at the
- * top of the visible screen and the area's top padding holds its spot, so the grid never jumps.
+ * top of the visible screen and the area's top padding holds its spot, so the grid never jumps. While `off` is true
+ * the page pins the whole area itself, so the bar stays in place and nothing scrolls.
  */
-export function usePinnedBar<T extends HTMLElement>() {
+export function usePinnedBar<T extends HTMLElement>(off?: { current: boolean }) {
   const area = useRef<T>(null)
   const bar = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -33,7 +34,7 @@ export function usePinnedBar<T extends HTMLElement>() {
       if (!zoomed) flow = el.offsetHeight
       // The bar's own spot has left the visible screen while some of the grid below it still shows.
       const hidden = box.top < view.offsetTop - 1 && box.bottom > view.offsetTop + flow
-      const pinned = zoomed || hidden
+      const pinned = !off?.current && (zoomed || hidden)
       // On phones the pinned bar spans the screen with its content still over the grid: iOS Safari tints its status
       // bar with a full-width bar at the top, but softly blurs a narrower one's text under it.
       const page = document.documentElement.clientWidth
@@ -53,11 +54,13 @@ export function usePinnedBar<T extends HTMLElement>() {
         : hidden
           ? `translate(${wide ? 0 : box.left}px, ${view.offsetTop}px)`
           : ''
-      area.current.style.paddingTop = pinned ? `${flow + parseFloat(getComputedStyle(el).marginBottom)}px` : ''
+      if (!off?.current)
+        area.current.style.paddingTop = pinned ? `${flow + parseFloat(getComputedStyle(el).marginBottom)}px` : ''
     }
     // Scrolls the page just enough that the focused square sits below the bar and above the keyboard.
     const reveal = () => {
       const cell = document.activeElement
+      if (off?.current) return
       if (!(cell instanceof HTMLElement) || !area.current?.contains(cell) || bar.current?.contains(cell)) return
       const sq = cell.getBoundingClientRect()
       const top = Math.max(bar.current?.getBoundingClientRect().bottom ?? 0, view.offsetTop) + 4
@@ -102,6 +105,6 @@ export function usePinnedBar<T extends HTMLElement>() {
       window.removeEventListener('scroll', place)
       document.removeEventListener('focusin', focusIn)
     }
-  }, [])
+  }, [off])
   return { area, bar }
 }
