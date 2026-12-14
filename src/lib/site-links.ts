@@ -96,6 +96,14 @@ export const HOME_ITEMS: GameCardGame[] = [
     available: true,
   },
   {
+    id: 'sibbos',
+    title: 'Sibbos Christmas',
+    description: 'Our Secret Santa, Christmas games, films and photos',
+    icon: `${nb}/goonies.svg`,
+    href: 'https://sfjc.dev/sibbos/index.html',
+    available: true,
+  },
+  {
     id: 'chwazi',
     title: 'Chwazi Finger Chooser',
     description: 'Touch screen to pick a winner',

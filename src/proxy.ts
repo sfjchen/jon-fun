@@ -1,14 +1,14 @@
 /**
  * Edge gates for the rewritten sites. Veridian: caps AI calls per visitor before the /veridian rewrite forwards
  * them, with counts in Supabase (`veridian_demo_hit`) so limits hold across server instances, and allowed requests
- * carry VERIDIAN_PROXY_SECRET so the Veridian origin rejects direct calls. Goonies: /goonies and its votes API need
- * the password cookie, pages without it show the password screen, and allowed requests carry GOONIES_KEY, which the
- * static origin requires.
+ * carry VERIDIAN_PROXY_SECRET so the Veridian origin rejects direct calls. Gated sites (/goonies, /sibbos): each site
+ * and its API need that site's password cookie, pages without it show the password screen, and allowed requests carry
+ * the site's key, which its static origin requires.
  */
 
 import { NextResponse, type NextRequest } from 'next/server'
 import { paidCapHit } from '@/lib/api-guards'
-import { GOONIES_COOKIE, gooniesToken } from '@/lib/goonies'
+import { env, siteToken, type Site } from '@/lib/gated-sites'
 
 const CAPS = {
   analyze: { burst: 3, burstMin: 5, daily: 8, noun: 'analyses' },
@@ -16,27 +16,28 @@ const CAPS = {
 } as const
 
 /**
- * Lets a Goonies request through with the origin key when it has the password cookie. Without it, the login API
- * passes, a page shows the password screen in place, and anything else gets a 401.
+ * Lets a gated site's request through with the origin key when it has the site's password cookie. Without it, the
+ * login API passes, the page shows the password screen in place, and anything else gets a 401.
  */
-async function goonies(req: NextRequest) {
+async function gate(req: NextRequest, site: Site) {
   const p = req.nextUrl.pathname
-  if (p == '/api/goonies/login') return NextResponse.next()
-  if (req.cookies.get(GOONIES_COOKIE)?.value == (await gooniesToken())) {
+  if (p == `/api/${site}/login`) return NextResponse.next()
+  if (req.cookies.get(site)?.value == (await siteToken(site))) {
     const fwd = new Headers(req.headers)
-    fwd.set('x-goonies-key', process.env.GOONIES_KEY ?? '')
+    fwd.set(`x-${site}-key`, env(site, 'KEY'))
     return NextResponse.next({ request: { headers: fwd } })
   }
-  if (/^\/goonies(\/|\/index\.html)?$/.test(p)) return NextResponse.rewrite(new URL('/goonies-gate', req.url))
+  if (new RegExp(`^/${site}(/|/index\\.html)?$`).test(p)) return NextResponse.rewrite(new URL(`/${site}-gate`, req.url))
   return NextResponse.json({ error: 'Password needed' }, { status: 401 })
 }
 
 /**
- * Sends Goonies requests to their gate. For Veridian, returns a 429 when the visitor is over a cap, else passes the
+ * Sends gated-site requests to their gate. For Veridian, returns a 429 when the visitor is over a cap, else passes the
  * request on to the rewrite with the proxy secret, failing open when Supabase is unreachable.
  */
 export async function proxy(req: NextRequest) {
-  if (/^\/(api\/)?goonies/.test(req.nextUrl.pathname)) return goonies(req)
+  const g = /^\/(?:api\/)?(goonies|sibbos)(?:\/|$)/.exec(req.nextUrl.pathname)
+  if (g) return gate(req, g[1] as Site)
   const route = req.nextUrl.pathname.endsWith('/analyze') ? 'analyze' : 'chat'
   const cap = CAPS[route]
   const fwd = new Headers(req.headers)
@@ -50,5 +51,14 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/veridian/api/analyze', '/veridian/api/chat', '/goonies/:path*', '/api/goonies/:path*', '/api/goonies'],
+  matcher: [
+    '/veridian/api/analyze',
+    '/veridian/api/chat',
+    '/goonies/:path*',
+    '/api/goonies/:path*',
+    '/api/goonies',
+    '/sibbos/:path*',
+    '/api/sibbos/:path*',
+    '/api/sibbos',
+  ],
 }

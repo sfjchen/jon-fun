@@ -1,9 +1,11 @@
 /**
- * Access to the Tahoe Christmas site at /goonies: a forgiving password check and the cookie token that proves it.
- * The password (GOONIES_PASSWORD) and the key shared with the static site's origin (GOONIES_KEY) live in env vars.
+ * Access to the password-gated family and friend sites: /goonies (Tahoe Christmas) and /sibbos (Sibbos Christmas).
+ * Each has a forgiving password check and a cookie token that proves it. Each site's password (<SITE>_PASSWORD) and
+ * the key shared with its static origin (<SITE>_KEY) live in env vars.
  */
 
-export const GOONIES_COOKIE = 'goonies'
+export const SITES = ['goonies', 'sibbos'] as const
+export type Site = (typeof SITES)[number]
 
 /**
  * Lowercases a guess and drops everything but letters, so spacing, capitals and punctuation never matter.
@@ -25,17 +27,23 @@ function edits(a: string, b: string): number {
 }
 
 /**
- * Tells whether a guess matches the password, allowing 2 typos after normalizing. Fails closed when unset.
+ * Returns a site's env var, e.g. env('sibbos', 'KEY') reads SIBBOS_KEY.
  */
-export function passOk(guess: string): boolean {
-  const pw = norm(process.env.GOONIES_PASSWORD ?? '')
+export const env = (site: Site, k: 'PASSWORD' | 'KEY') => process.env[`${site.toUpperCase()}_${k}`] ?? ''
+
+/**
+ * Tells whether a guess matches the site's password, allowing 2 typos after normalizing. Fails closed when unset.
+ */
+export function passOk(site: Site, guess: string): boolean {
+  const pw = norm(env(site, 'PASSWORD'))
   return pw.length > 0 && edits(norm(guess), pw) <= 2
 }
 
 /**
- * Returns the cookie value that marks a browser as let in: a SHA-256 of the shared key, so it changes with the key.
+ * Returns the cookie value that marks a browser as let in: a SHA-256 of the site's key, so it changes with the key.
+ * The cookie is named after the site.
  */
-export async function gooniesToken(): Promise<string> {
-  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`goonies:${process.env.GOONIES_KEY ?? ''}`))
+export async function siteToken(site: Site): Promise<string> {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${site}:${env(site, 'KEY')}`))
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('')
 }

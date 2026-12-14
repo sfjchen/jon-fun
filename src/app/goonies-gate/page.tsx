@@ -1,90 +1,12 @@
-'use client'
-
 /**
- * The Tahoe Christmas password screen, shown in place of /goonies until the browser has the Goonies cookie. The proxy rewrites here,
- * so the address bar keeps the /goonies address and a reload after the right password opens the site. It wears the home
- * page's Christmas doodles: a Santa hat on the title and, on wide screens, baubles that swing when batted and margin toys.
+ * The Tahoe Christmas password screen, shown in place of /goonies until the browser has the Goonies cookie.
  */
 
-import { useState } from 'react'
-import { LogoHat, MarginDoodles } from '@/components/season/doodles'
-
-/** Traces the bumpy snow cap along the card's top edge, like the snow on the home page's tiles in winter. */
-const CAP =
-  'M0 16' +
-  Array.from(
-    { length: 6 },
-    (_, i) =>
-      ` Q${i * 64 + 16} ${i % 2 ? 3 : -2} ${i * 64 + 32} 16 Q${i * 64 + 48} ${i % 2 ? -2 : 4} ${i * 64 + 64} 16`,
-  ).join('')
+import GatePage from '@/components/GatePage'
 
 /**
- * Renders the password form and reloads the page once the password is accepted.
+ * Renders the shared password screen for /goonies.
  */
 export default function GooniesGate() {
-  const [pw, setPw] = useState('')
-  const [err, setErr] = useState('')
-  const [busy, setBusy] = useState(false)
-
-  /** Sends the guess and reloads on success. */
-  async function submit(e: React.FormEvent) {
-    e.preventDefault()
-    setBusy(true)
-    const r = await fetch('/api/goonies/login', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ password: pw }),
-    }).catch(() => null)
-    setBusy(false)
-    if (r?.ok) location.replace(location.pathname.startsWith('/goonies') ? location.href : '/goonies/index.html')
-    else setErr(r?.status == 429 ? 'Too many tries. Wait a minute.' : 'Not quite. Try again.')
-  }
-
-  return (
-    <main className="notebook-line-paper relative flex min-h-[100svh] items-center justify-center p-6 font-['Patrick_Hand',cursive] text-[#1a1a1a]">
-      <div className="pointer-events-none absolute inset-x-0 top-[120px] h-[900px] overflow-visible">
-        <MarginDoodles phase="xmas" />
-      </div>
-      <form
-        onSubmit={submit}
-        className="relative grid w-full max-w-sm gap-4 rounded-[10px] border border-[#eee9e2] bg-[#faf6f0] px-6 pt-8 pb-6 shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
-      >
-        <svg
-          viewBox="0 0 384 22"
-          preserveAspectRatio="none"
-          aria-hidden
-          className="absolute -top-[15px] right-[3px] left-[3px] h-[22px] w-[calc(100%-6px)]"
-        >
-          <path d={CAP + ' V22 H0 Z'} fill="#fff" />
-          <path d={CAP} fill="none" stroke="#1a1a1a" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
-        </svg>
-        <h1 className="text-center text-5xl leading-none">
-          <span className="relative">
-            <LogoHat phase="xmas" />
-            Tahoe
-          </span>{' '}
-          <span className="text-[#8c3838]">Christmas</span>
-        </h1>
-        <label className="grid gap-2 text-xl">
-          Password - House Members+ groupchat:
-          <input
-            value={pw}
-            onChange={(e) => setPw(e.target.value)}
-            autoFocus
-            autoComplete="off"
-            className="min-h-12 rounded-xl border-[1.5px] border-[#1a1a1a] bg-white px-3 text-xl"
-          />
-        </label>
-        <button
-          disabled={busy || !pw.trim()}
-          className="min-h-12 rounded-full bg-[#1a1a1a] text-xl text-white disabled:opacity-50"
-        >
-          Let me in
-        </button>
-        <p className="min-h-6 text-center text-lg text-[#8c3838]" aria-live="polite">
-          {err}
-        </p>
-      </form>
-    </main>
-  )
+  return <GatePage site="goonies" first="Tahoe" accent="Christmas" hint="Password - House Members+ groupchat:" />
 }
