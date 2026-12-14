@@ -1604,7 +1604,7 @@ function Round({
 
   return (
     <section
-      className={'theme- space-y-3' + color}
+      className={`space-y-3 theme-${color}`}
       data-puzzle-id={puzzle.id}
       // Closes the tip on the player's next tap anywhere in the round, as the original does, but not on the tip itself.
       // It waits for the click, since closing on press would shift the cards under the finger and lose the tap.

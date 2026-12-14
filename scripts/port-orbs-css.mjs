@@ -2,7 +2,7 @@
  * Ports the per-puzzle rules dailyorbs.com ships with each new puzzle into src/components/daily/orbs-puzzles.css.
  * Without its rules a new puzzle falls back to the generic layout, which overflows a phone screen (Law & Order II's 3
  * stacked category buttons pushed its row names off screen on 2026-12-13). Rules for puzzles the file already has are
- * left alone, so hand-tuned rules stay. originals-watch fails the daily capture run while any puzzle is missing.
+ * left alone, so hand-tuned rules stay. .github/workflows/orbs-phone.yml runs it daily and pushes what it ports.
  *
  * Usage: node scripts/port-orbs-css.mjs
  */

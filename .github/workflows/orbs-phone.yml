@@ -1,0 +1,56 @@
+name: Orbs phone layout
+# Ports the phone rules dailyorbs.com ships with each new puzzle (scripts/port-orbs-css.mjs), pushes them to main, waits
+# for sfjc.dev to serve them, then checks the day's 4 puzzles at 375 px (scripts/orbs-phone-check.mjs). A puzzle
+# without its rules overflows a phone screen (Law & Order II, 2026-12-13). The run fails, and GitHub emails, only when
+# the port, the deploy or the check fails. Runs after the 10:00 UTC release, 3 times, since GitHub skips some crons.
+on:
+  schedule:
+    - cron: '40 10,14,18 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: orbs-phone
+  cancel-in-progress: false
+jobs:
+  orbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - id: modules
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci
+      - name: Port new puzzle rules and deploy them
+        shell: bash
+        run: |
+          ids=$(node scripts/port-orbs-css.mjs | tee /dev/stderr | sed -n 's/^Ported //p' | tr -d ,)
+          [[ -z $ids ]] && exit 0
+          git add src/components/daily/orbs-puzzles.css
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Orbs: port the phone rules for new dailyorbs.com puzzles $ids"
+          # Rebases onto main once if another push landed during the run.
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+          # Waits up to 20 minutes for sfjc.dev's stylesheets to carry every ported puzzle.
+          for i in $(seq 40); do
+            css=$(curl -fsS https://sfjc.dev/games/orbs | grep -o '/_next/static/[^"]*\.css' | sort -u |
+              sed 's|^|https://sfjc.dev|' | xargs -r curl -fsS) || css=
+            left=$(for id in $ids; do grep -q "'$id'\|\"$id\"\|=$id\]" <<<"$css" || echo "$id"; done)
+            [[ -z $left ]] && echo "sfjc.dev serves the rules for $ids" && exit 0
+            sleep 30
+          done
+          echo "::error::sfjc.dev did not deploy the Orbs rules for $left within 20 minutes"
+          exit 1
+      - run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Check the day's puzzles at 375 px
+        shell: bash
+        run: node scripts/orbs-phone-check.mjs | tee -a "$GITHUB_STEP_SUMMARY"
