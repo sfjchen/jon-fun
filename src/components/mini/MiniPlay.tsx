@@ -70,6 +70,15 @@ function Menu({ label, items }: { label: string; items: [string, () => void][] }
 
 /** Keeps the player's Autocheck choice across puzzles. */
 const AUTOCHECK = 'mini:autocheck'
+/**
+ * Keeps the player's phone layout: the grid shrinks to fit above the phone keyboard, stays full size while the page
+ * scrolls, or fits above the site's own keyboard in place of the phone's.
+ */
+const LAYOUT = 'mini:layout'
+/** Remembers the phone keyboard's height, so the grid fits as the keyboard opens instead of after. */
+const KEYBOARD = 'mini:keyboard'
+type Layout = 'fit' | 'full' | 'keys'
+const KEYS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM⌫']
 
 export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dailyDay?: string }) {
   const storageKey = runKey('mini', dailyDay ?? 'archive', puzzle.date)
@@ -128,6 +137,88 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
     puzzle.clues.find((c) => c.cells.includes(active))
   const paused = run.activeSince === null && !run.complete
   const { area, bar } = usePinnedBar<HTMLDivElement>()
+  // The grid mounts on the client only, after its puzzle loads, so the phone check and saved layout read at once.
+  const [touch] = useState(() => matchMedia('(pointer: coarse)').matches),
+    [layout, setLayout] = useState<Layout>(() => {
+      try {
+        const v = localStorage.getItem(LAYOUT)
+        return v === 'full' || v === 'keys' ? v : 'fit'
+      } catch {
+        return 'fit'
+      }
+    })
+  const grid = useRef<HTMLDivElement>(null),
+    keys = useRef<HTMLDivElement>(null),
+    siteKeys = touch && layout === 'keys'
+  useEffect(() => {
+    const view = window.visualViewport,
+      el = grid.current
+    if (!view || !el || !touch || layout === 'full') return
+    const rows = puzzle.cells.length / puzzle.width
+    let timer: ReturnType<typeof setTimeout> | undefined
+    /**
+     * Sizes the grid so the clue bar and the whole grid fit between the screen's top and the keyboard, and scrolls the
+     * bar to the top unless `still` is set. A phone keyboard counts once it shrinks the screen, or as its remembered
+     * height when `guess` is set and it is still opening. With no keyboard up the grid goes back to full size.
+     */
+    const fit = (guess = false, still = false) => {
+      const box = area.current
+      // Pinch zoom also shrinks the visible screen, so it is not taken for a keyboard.
+      if (!box || view.scale > 1.02) return
+      const shown = window.innerHeight - view.height,
+        open = shown > window.innerHeight * 0.15
+      let saved = 0
+      try {
+        if (!keys.current && open) localStorage.setItem(KEYBOARD, String(Math.round(shown)))
+        if (guess) saved = Number(localStorage.getItem(KEYBOARD)) || 0
+      } catch {}
+      // The keyboard's top edge, measured from the visible screen's top: the site keyboard's own top, else the visible
+      // screen's bottom less a phone keyboard that has not opened yet.
+      const edge = keys.current
+        ? keys.current.getBoundingClientRect().top - view.offsetTop
+        : view.height - (open ? 0 : saved)
+      // The site's keyboard stays up while the puzzle runs. The phone's shows only while a square has focus.
+      const up = keys.current || ((open || saved) && box.contains(document.activeElement))
+      if (!up) return void (el.style.width = '')
+      // Leaves the 4 px top margin, the gap under the bar and 12 px above the keyboard.
+      const room = edge - (bar.current?.offsetHeight ?? 0) - 24
+      el.style.width = `${Math.max(180, Math.min(box.clientWidth, (room * puzzle.width) / rows))}px`
+      const top = box.getBoundingClientRect().top - view.offsetTop - 4
+      if (!still && Math.abs(top) > 2) window.scrollBy(0, top)
+    }
+    // A phone keyboard opening scrolls the grid into place. With the site keyboard, a resize is the browser's toolbar
+    // moving while the player scrolls to the clue lists, so it only resizes the grid.
+    const resize = () => fit(false, !!keys.current)
+    // A tap on a square from outside the grid opens the phone keyboard: the grid fits to its remembered height at
+    // once, then measures again once the keyboard has opened, or goes back to full size if none did. Focus the page
+    // moves itself, on load, after Continue or on a solved grid, opens no keyboard, so it guesses nothing.
+    let tapped = 0
+    const tap = (e: PointerEvent) => {
+      if (e.target instanceof HTMLInputElement && !e.target.readOnly) tapped = performance.now()
+    }
+    const focusIn = (e: FocusEvent) => {
+      if (area.current?.contains(e.relatedTarget as Node | null)) return
+      fit(performance.now() - tapped < 800)
+      clearTimeout(timer)
+      timer = setTimeout(fit, 1000)
+    }
+    const focusOut = (e: FocusEvent) => {
+      if (!keys.current && !area.current?.contains(e.relatedTarget as Node | null)) el.style.width = ''
+    }
+    fit()
+    el.addEventListener('pointerdown', tap)
+    view.addEventListener('resize', resize)
+    document.addEventListener('focusin', focusIn)
+    document.addEventListener('focusout', focusOut)
+    return () => {
+      clearTimeout(timer)
+      el.style.width = ''
+      el.removeEventListener('pointerdown', tap)
+      view.removeEventListener('resize', resize)
+      document.removeEventListener('focusin', focusIn)
+      document.removeEventListener('focusout', focusOut)
+    }
+  }, [touch, layout, puzzle, area, bar, run.complete, paused])
   // The running clock counts whole seconds like the original. A solved grid shows the saved time, rounded to nearest.
   const seconds = (run.complete ? Math.round : Math.floor)(miniElapsed(run, clock) / 1000)
   useEffect(() => {
@@ -214,6 +305,33 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
       autocheck && text && !correct ? [...new Set([...previous, i])] : previous.filter((j) => j !== i),
     )
     if (text && !fromRebus) advance()
+  }
+  /**
+   * Clears square `i`, or the square before it in the word when `i` is already empty, and moves back 1 square.
+   */
+  function erase(i: number) {
+    const indices = clue?.cells ?? [i],
+      previous = indices[indices.indexOf(i) - 1]
+    if (!current.current.entries[i] && previous !== undefined) {
+      enter(previous, '')
+      focus(previous)
+    } else {
+      enter(i, '')
+      if (previous !== undefined) focus(previous)
+    }
+  }
+  /**
+   * Switches the phone layout and keeps the choice. The square takes focus again, so the phone keyboard opens or
+   * closes to match.
+   */
+  function pickLayout(l: Layout) {
+    setLayout(l)
+    try {
+      localStorage.setItem(LAYOUT, l)
+    } catch {}
+    const input = inputs.current[active]
+    input?.blur()
+    setTimeout(() => input?.focus({ preventScroll: true }))
   }
   function help(reveal: boolean, scope: string) {
     const indices =
@@ -346,6 +464,16 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
               ['Clear puzzle', clearPuzzle],
             ]}
           />
+          {touch && (
+            <Menu
+              label="⌨"
+              items={[
+                ['Fit grid above keyboard' + (layout === 'fit' ? ' ✓' : ''), () => pickLayout('fit')],
+                ['Full-size grid, page scrolls' + (layout === 'full' ? ' ✓' : ''), () => pickLayout('full')],
+                ['Site keyboard' + (layout === 'keys' ? ' ✓' : ''), () => pickLayout('keys')],
+              ]}
+            />
+          )}
         </>
       )}
     </div>
@@ -424,7 +552,8 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
           )}
         </div>
         <div
-          className="grid w-full border-2 border-black"
+          ref={grid}
+          className="mx-auto grid w-full border-2 border-black"
           style={{ gridTemplateColumns: `repeat(${puzzle.width},minmax(0,1fr))` }}
         >
           {puzzle.cells.map((answer, i) => {
@@ -455,6 +584,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                     aria-invalid={wrong.includes(i)}
                     autoComplete="off"
                     autoCapitalize="characters"
+                    inputMode={siteKeys && rebus?.index !== i ? 'none' : undefined}
                     spellCheck={false}
                     readOnly={run.complete}
                     value={rebus?.index === i ? rebus.draft : run.entries[i]}
@@ -573,15 +703,7 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                       }
                       if (e.key === 'Backspace' && !rebus) {
                         e.preventDefault()
-                        const indices = clue?.cells ?? [i],
-                          previous = indices[indices.indexOf(i) - 1]
-                        if (!run.entries[i] && previous !== undefined) {
-                          enter(previous, '')
-                          focus(previous)
-                        } else {
-                          enter(i, '')
-                          if (previous !== undefined) focus(previous)
-                        }
+                        erase(i)
                       }
                     }}
                   />
@@ -623,6 +745,35 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
             {copied ? 'Copied' : 'Share'}
           </button>
         </div>
+      )}
+      {siteKeys && !run.complete && (
+        <>
+          {/* Holds room at the page's end, so the clue lists can scroll out from under the keyboard. */}
+          <div className="h-52" aria-hidden="true" />
+          <div
+            ref={keys}
+            className="fivefold-keys fixed inset-x-0 bottom-0 z-20 touch-manipulation bg-[var(--ink-paper)] px-1 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] shadow-[0_-1px_3px_rgb(0_0_0/0.15)] select-none"
+            aria-label="Keyboard"
+          >
+            {KEYS.map((row) => (
+              <div key={row}>
+                {[...row].map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    className="fivefold-key"
+                    data-wide={k === '⌫'}
+                    aria-label={k === '⌫' ? 'Delete' : k}
+                    onPointerDown={keep}
+                    onClick={() => (k === '⌫' ? erase(active) : enter(active, k))}
+                  >
+                    {k}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        </>
       )}
       <div className="grid gap-6 sm:grid-cols-2">
         {['Across', 'Down'].map((d) => (
