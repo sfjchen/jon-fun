@@ -450,6 +450,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   const [copiedTarget, setCopiedTarget] = useState<WonderhopsMode | 'day' | null>(null)
   const [expandedRow, setExpandedRow] = useState<number | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
   const nextBtnRef = useRef<HTMLButtonElement>(null)
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const timeoutHandledForHop = useRef<number>(-1)
@@ -654,6 +655,11 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       )
       setRejectionCount((c) => c + 1)
       setInput('')
+      // Restarts the shake in place, so the input keeps focus and the phone keyboard stays up.
+      formRef.current?.getAnimations().forEach((anim) => {
+        anim.cancel()
+        anim.play()
+      })
       inputRef.current?.focus()
       return
     }
@@ -962,7 +968,8 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
         {!revealingHop ? (
           <>
             <form
-              key={`form-${hopIndex}-${rejectionCount}`}
+              key={`form-${hopIndex}`}
+              ref={formRef}
               onSubmit={(e) => {
                 e.preventDefault()
                 submitHop()

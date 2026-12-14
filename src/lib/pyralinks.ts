@@ -428,7 +428,7 @@ export function recordRejectedPairings(
     if (greenEdges.has(c)) continue
     const pNode = arrangement[parentIndex(c)]!
     const cNode = arrangement[c]!
-    next.add(`${pNode}:${cNode}`)
+    next.add(`${c}:${pNode}:${cNode}`)
   }
   return { wordEdges: [...next], mathExprs: [...prev.mathExprs] }
 }
@@ -464,7 +464,7 @@ export function brokenEdgesFromRejected(
     if (greenEdges.has(c)) continue
     const pNode = arrangement[parentIndex(c)]!
     const cNode = arrangement[c]!
-    if (rejectedSet.has(`${pNode}:${cNode}`)) {
+    if (rejectedSet.has(`${c}:${pNode}:${cNode}`)) {
       broken.add(c)
     }
   }

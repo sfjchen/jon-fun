@@ -481,3 +481,12 @@ test('2026-12-13 math partial guess grades commutative sum green, leaves path to
   if (!fixSlots45.ok) return
   assert.equal(isPyralinksSolved(sheet, fixSlots45.arrangement), true)
 })
+
+test('Pyralinks word rejections stay tied to their slots, so a true pair fixed later is not marked broken', () => {
+  const wrong = [0, 1, 2, 4, 3, 5, 6, 9, 8, 7, 10, 11, 12, 13, 14]
+  const { greenEdges } = evaluatePyralinksGuess(WORD_PUZZLE, wrong)
+  const rejected = recordRejectedPairings(WORD_PUZZLE, wrong, greenEdges)
+  const solved = Array.from({ length: 15 }, (_, i) => i)
+  assert.deepEqual([...brokenEdgesFromRejected(WORD_PUZZLE, solved, new Set(), rejected)], [])
+  assert.ok(brokenEdgesFromRejected(WORD_PUZZLE, wrong, new Set(), rejected).size > 0)
+})
