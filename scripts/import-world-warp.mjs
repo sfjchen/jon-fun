@@ -187,6 +187,9 @@ export function buildWorldWarpSheet({
                 Object.entries(f.values).filter(([, v]) => typeof v === 'number' && Number.isFinite(v)),
               )
             : undefined
+        if (idx === correctIndex && (!verifiedValues || Object.keys(verifiedValues).length === 0)) {
+          throw new Error(`Missing World Warp answer values for round ${number}`)
+        }
         const observationYears =
           idx === correctIndex &&
           f.observationYears &&

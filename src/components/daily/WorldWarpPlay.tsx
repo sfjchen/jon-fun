@@ -332,8 +332,11 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   useEffect(() => {
     if (!focusNextRef.current || !answered || showSummary) return
     focusNextRef.current = false
+    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     nextBtnRef.current?.focus({ preventScroll: true })
-    nextBtnRef.current?.closest('.ww-result')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    nextBtnRef.current
+      ?.closest('.ww-result')
+      ?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
   }, [answered, roundIdx, showSummary])
 
   useEffect(() => {
@@ -850,57 +853,65 @@ export default function WorldWarpPlay({ puzzle }: Props) {
             })}
           </div>
 
-          {answered && correctChoice && (
-            <div className="ww-result" aria-live="polite">
-              <div>
-                <h3 title={correctChoice.title}>
-                  {currentPick === round.correctIndex ? 'Correct!' : 'The answer was'} {correctLabel}
-                  {correctPeriod ? ` · ${correctPeriod}` : ''}
-                </h3>
-                {correctDefinition && <p className="ww-definition">{correctDefinition}</p>}
-                {topValues.length > 0 && (
-                  <p className="ww-highest">
-                    Highest values:{' '}
-                    {topValues
-                      .map(
-                        ([id, val]) =>
-                          `${puzzle.countryMeta[id]?.name ?? id.toUpperCase()} ${formatWorldWarpValue(val)}`,
-                      )
-                      .join(' · ')}
-                    {correctUnit ? ` (${correctUnit})` : ''}
-                  </p>
-                )}
-                {coverageCount !== null || correctSources.length > 0 ? (
-                  <p className="ww-source">
-                    {coverageCount !== null ? `${coverageCount}/${totalCountries} countries covered` : ''}
-                    {coverageCount !== null && correctSources.length > 0 ? ' · ' : ''}
-                    {correctSources.map((src, sIdx) => (
-                      <span key={`${src.url}-${sIdx}`}>
-                        {sIdx > 0 ? ' + ' : ''}
-                        <a
-                          href={src.url}
-                          title={src.title || correctChoice.title}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {correctSources.length > 1 ? `Source ${sIdx + 1}` : 'Full definition & source'}
-                        </a>
-                      </span>
-                    ))}
-                  </p>
-                ) : (
-                  (correctCleanOrg || correctChoice.topic || correctChoice.unit) && (
-                    <p className="ww-source">
-                      {[correctCleanOrg, correctChoice.topic, correctChoice.unit].filter(Boolean).join(' · ')}
+          <div
+            className="ww-result"
+            data-hidden={!answered || !correctChoice}
+            inert={!answered || !correctChoice}
+            aria-hidden={!answered || !correctChoice}
+            aria-live="polite"
+          >
+            <div>
+              {answered && correctChoice && (
+                <>
+                  <h3 title={correctChoice.title}>
+                    {currentPick === round.correctIndex ? 'Correct!' : 'The answer was'} {correctLabel}
+                    {correctPeriod ? ` · ${correctPeriod}` : ''}
+                  </h3>
+                  {correctDefinition && <p className="ww-definition">{correctDefinition}</p>}
+                  {topValues.length > 0 && (
+                    <p className="ww-highest">
+                      Highest values:{' '}
+                      {topValues
+                        .map(
+                          ([id, val]) =>
+                            `${puzzle.countryMeta[id]?.name ?? id.toUpperCase()} ${formatWorldWarpValue(val)}`,
+                        )
+                        .join(' · ')}
+                      {correctUnit ? ` (${correctUnit})` : ''}
                     </p>
-                  )
-                )}
-              </div>
-              <button ref={nextBtnRef} type="button" onClick={handleNext} className="ww-btn">
-                {roundIdx + 1 < WORLD_WARP_ROUNDS ? 'Next map →' : 'See results →'}
-              </button>
+                  )}
+                  {coverageCount !== null || correctSources.length > 0 ? (
+                    <p className="ww-source">
+                      {coverageCount !== null ? `${coverageCount}/${totalCountries} countries covered` : ''}
+                      {coverageCount !== null && correctSources.length > 0 ? ' · ' : ''}
+                      {correctSources.map((src, sIdx) => (
+                        <span key={`${src.url}-${sIdx}`}>
+                          {sIdx > 0 ? ' + ' : ''}
+                          <a
+                            href={src.url}
+                            title={src.title || correctChoice.title}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {correctSources.length > 1 ? `Source ${sIdx + 1}` : 'Full definition & source'}
+                          </a>
+                        </span>
+                      ))}
+                    </p>
+                  ) : (
+                    (correctCleanOrg || correctChoice.topic || correctChoice.unit) && (
+                      <p className="ww-source">
+                        {[correctCleanOrg, correctChoice.topic, correctChoice.unit].filter(Boolean).join(' · ')}
+                      </p>
+                    )
+                  )}
+                </>
+              )}
             </div>
-          )}
+            <button ref={nextBtnRef} type="button" disabled={!answered} onClick={handleNext} className="ww-btn">
+              {roundIdx + 1 < WORLD_WARP_ROUNDS ? 'Next map →' : 'See results →'}
+            </button>
+          </div>
         </>
       )}
 

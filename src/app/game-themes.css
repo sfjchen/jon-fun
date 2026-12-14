@@ -2911,8 +2911,8 @@
   --right-soft: #d8f3e4;
   --wrong: #e5484d;
   --wrong-soft: #fde2e3;
-  --ocean: #b0bbf2;
-  --ocean-swell: #7a87dc;
+  --ocean: #788192;
+  --ocean-swell: #525a69;
   --f-ink: #1d1838;
   --f-shadow: #1d1838;
   --f-grid: rgba(91, 63, 240, 0.16);
@@ -2964,8 +2964,8 @@
   --right-soft: rgba(95, 214, 138, 0.18);
   --wrong: #ff6b7a;
   --wrong-soft: rgba(255, 107, 122, 0.18);
-  --ocean: #1a2247;
-  --ocean-swell: #34418a;
+  --ocean: #1d2333;
+  --ocean-swell: #2d3448;
   --f-ink: #5a4a99;
   --f-shadow: #05030c;
   --f-grid: rgba(176, 155, 255, 0.12);
@@ -2975,6 +2975,10 @@
   --key-ink: #1d1838;
   --key-hover: #ffe475;
   --plain-face: inset 0 2px 0 rgba(255, 255, 255, 0.08), inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+}
+
+[data-game-theme='statlas'] .daily-game {
+  max-width: 1240px;
 }
 
 [data-game-theme='statlas'] .daily-heading h1 {
@@ -2988,9 +2992,9 @@
   flex-direction: column;
   gap: 10px;
   width: 100%;
-  max-width: 1040px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 4px 12px 16px;
+  padding: 4px 0 16px;
 }
 
 [data-game-theme='statlas'] .sg-top {
@@ -3070,7 +3074,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: clamp(280px, calc(100dvh - 320px), 540px);
+  height: clamp(280px, calc(100dvh - 280px), 540px);
   min-height: 280px;
   overflow: hidden;
   padding: 6px 8px;
@@ -3087,7 +3091,7 @@
 
 [data-game-theme='statlas'] .sg-answered .sg-globe,
 [data-game-theme='statlas'] .sg-done .sg-globe {
-  height: clamp(220px, calc(100dvh - 460px), 440px);
+  height: clamp(220px, calc(100dvh - 440px), 420px);
 }
 
 [data-game-theme='statlas'] .sg-globe-tools {
@@ -3133,11 +3137,14 @@
 }
 
 [data-game-theme='statlas'] .sg-tool-btn[aria-pressed='true'] {
-  background: var(--accent);
-  color: #fff;
-  box-shadow:
-    var(--ring-sm),
-    3px 3px 0 0 var(--f-shadow);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--plain-face), var(--f-bevel-sm);
+}
+
+[data-game-theme='statlas'] .sg-tool-btn[aria-pressed='false'] {
+  background: var(--panel-2);
+  color: var(--muted);
 }
 
 [data-game-theme='statlas'] .sg-wait {
@@ -3549,19 +3556,19 @@
 
 @media (max-width: 900px) {
   [data-game-theme='statlas'] .sg-globe {
-    height: clamp(240px, calc(100dvh - 300px), 420px);
+    height: clamp(240px, calc(100dvh - 280px), 420px);
     min-height: 0;
     padding: 4px;
     transition: height 0.34s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
   [data-game-theme='statlas'] .sg-open .sg-globe {
-    height: clamp(180px, calc(100dvh - 435px), 300px);
+    height: clamp(180px, calc(100dvh - 415px), 300px);
   }
   [data-game-theme='statlas'] .sg-open.sg-answered .sg-globe {
-    height: clamp(165px, calc(100dvh - 475px), 260px);
+    height: clamp(160px, calc(100dvh - 475px), 250px);
   }
   [data-game-theme='statlas'] .sg-done .sg-globe {
-    height: clamp(160px, calc(100dvh - 465px), 270px);
+    height: clamp(150px, calc(100dvh - 465px), 260px);
   }
   [data-game-theme='statlas'] .sg-toggle {
     display: block;
@@ -3608,7 +3615,7 @@
   [data-game-theme='statlas'] .sg-verdict {
     grid-template-columns: 1fr;
     gap: 8px;
-    max-height: 360px;
+    max-height: 460px;
   }
   [data-game-theme='statlas'] .sg-verdict-row .sg-btn {
     grid-column: 1;
@@ -4327,7 +4334,43 @@
   background: var(--panel);
   border: 1px solid var(--f-ink);
   box-shadow: var(--f-bevel-sm);
-  animation: ww-verdict-in 0.2s ease-out;
+}
+
+@media (min-width: 651px) {
+  [data-game-theme='world-warp'] .ww-result {
+    max-height: 220px;
+    overflow: hidden;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      max-height 0.32s cubic-bezier(0.2, 0.7, 0.2, 1),
+      min-height 0.32s cubic-bezier(0.2, 0.7, 0.2, 1),
+      margin-top 0.32s cubic-bezier(0.2, 0.7, 0.2, 1),
+      padding-top 0.32s cubic-bezier(0.2, 0.7, 0.2, 1),
+      padding-bottom 0.32s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.2s ease 0.12s,
+      visibility 0s;
+  }
+  [data-game-theme='world-warp'] .ww-result[data-hidden='true'] {
+    max-height: 0;
+    min-height: 0;
+    margin-top: -8px;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-color: transparent;
+    box-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      max-height 0.32s cubic-bezier(0.2, 0.7, 0.2, 1),
+      min-height 0.32s cubic-bezier(0.2, 0.7, 0.2, 1),
+      margin-top 0.32s cubic-bezier(0.2, 0.7, 0.2, 1),
+      padding-top 0.32s cubic-bezier(0.2, 0.7, 0.2, 1),
+      padding-bottom 0.32s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.1s ease,
+      visibility 0s 0.32s;
+  }
 }
 
 [data-game-theme='world-warp'] .ww-result h3 {
@@ -4440,6 +4483,10 @@
     gap: 10px;
     min-height: 70px;
     padding: 12px;
+    animation: ww-verdict-in 0.2s ease-out;
+  }
+  [data-game-theme='world-warp'] .ww-result[data-hidden='true'] {
+    display: none;
   }
   [data-game-theme='world-warp'] .ww-result .ww-btn {
     width: 100%;
@@ -4479,10 +4526,11 @@
     animation: none;
   }
   [data-game-theme='world-warp'] .ww-map-panel,
+  [data-game-theme='world-warp'] .ww-result,
   [data-game-theme='world-warp'] .ww-option,
   [data-game-theme='world-warp'] .ww-btn,
   [data-game-theme='world-warp'] .ww-country {
-    transition: none;
+    transition: none !important;
   }
 }
 

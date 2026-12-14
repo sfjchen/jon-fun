@@ -4,11 +4,14 @@ import {
   formatWorldWarpLabel,
   formatWorldWarpPeriod,
   formatWorldWarpValue,
+  readableWorldWarpUnit,
   replayWorldWarp,
   topWorldWarpValues,
   worldWarpCleanOrg,
   worldWarpGist,
   worldWarpInfoSources,
+  worldWarpSpansYears,
+  type WorldWarpChoice,
 } from '../src/lib/world-warp'
 import { validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import { buildWorldWarpSheet, discoverCatalogUrl, findVerifiedCorrectIndex } from '../scripts/import-world-warp.mjs'
@@ -23,7 +26,7 @@ function makeFact(id: string, title: string, values: Record<string, number>) {
     organization: 'Test Org',
     explanation: `Explanation for ${id}`,
     about: `About ${id} (with aside). Second sentence here.`,
-    period: { kind: 'latest', end: 2024 },
+    period: { kind: 'latest', end: 2024 } as { kind: string; start?: number; end?: number },
     coverage: 6,
     sources: [{ title: 'Test Source', url: 'https://example.com/source' }],
     values,
@@ -280,4 +283,31 @@ test('World Warp formatting helpers match Geographido label, period, gist, value
       },
     ],
   )
+})
+
+test('World Warp preserves observed zero vs missing observations and cumulative period metadata', () => {
+  const { facts, factIds, todayRounds, mapsByRound, countryMeta } = makeBookAndMaps()
+  // Round 0 choice 0 is a distractor with a cumulative period; choice 2 is the answer with an observed 0 and a missing country.
+  facts[0]!.period = { kind: 'cumulative', start: 2020, end: 2026 }
+  facts[2]!.values = { aa: 1, bb: 0, cc: 173063.7, dd: 1, ee: 1 }
+  facts[2]!.coverage = 5
+  const sheet = buildWorldWarpSheet({
+    day: '2026-12-13',
+    daily: { facts: factIds, today: { day: '2026-12-13', rounds: todayRounds } },
+    book: { facts },
+    countryMeta,
+    mapsByRound,
+  })
+  const r0 = (sheet.payload as { rounds: Array<{ correctIndex: number; choices: Array<Record<string, unknown>> }> })
+    .rounds[0]!
+  const covidDistractor = r0.choices[0]! as unknown as WorldWarpChoice
+  const answer = r0.choices[r0.correctIndex]!
+  const answerValues = answer.values as Record<string, number>
+  assert.equal(worldWarpSpansYears(covidDistractor), true)
+  assert.equal(formatWorldWarpPeriod(covidDistractor), 'Cumulative: 2020–2026')
+  assert.equal(answerValues.bb, 0)
+  assert.equal(answerValues.ff, undefined)
+  assert.equal(formatWorldWarpValue(0), '0')
+  assert.equal(formatWorldWarpValue(173063.7), '173,063.7')
+  assert.equal(readableWorldWarpUnit('square kilometers'), 'km²')
 })

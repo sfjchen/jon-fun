@@ -654,28 +654,44 @@ function StatlasGlobe({
     const cx = size / 2
     const cy = size / 2
     const radius = size * 0.39 * zoom
-    const columnExt = 0.19
+    const columnExt = 0.21
     const grow = growRef.current
     const basis = cameraBasis(cam.front, cam.up)
     const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
 
     ctx.clearRect(0, 0, size, size)
 
-    // Ocean sphere with subtle lighting gradient, clipped inside disc.
+    // Soft cast shadow behind the globe for stronger separation off the page grid.
+    const shadowGrad = ctx.createRadialGradient(
+      cx + radius * 0.06,
+      cy + radius * 0.08,
+      radius * 0.72,
+      cx + radius * 0.06,
+      cy + radius * 0.08,
+      radius * 1.12,
+    )
+    shadowGrad.addColorStop(0, isDark ? 'rgba(5, 3, 12, 0.42)' : 'rgba(29, 24, 56, 0.18)')
+    shadowGrad.addColorStop(1, 'rgba(29, 24, 56, 0)')
+    ctx.fillStyle = shadowGrad
+    ctx.beginPath()
+    ctx.arc(cx + radius * 0.06, cy + radius * 0.08, radius * 1.12, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Neutral gray-blue ocean sphere with directional shading, clipped inside disc.
     ctx.save()
     ctx.beginPath()
     ctx.arc(cx, cy, radius, 0, Math.PI * 2)
     ctx.clip()
 
-    const oceanGrad = ctx.createRadialGradient(cx - radius * 0.28, cy - radius * 0.28, radius * 0.08, cx, cy, radius)
+    const oceanGrad = ctx.createRadialGradient(cx - radius * 0.3, cy - radius * 0.3, radius * 0.08, cx, cy, radius)
     if (isDark) {
-      oceanGrad.addColorStop(0, '#34418a')
-      oceanGrad.addColorStop(0.7, '#1a2247')
-      oceanGrad.addColorStop(1, '#10162f')
+      oceanGrad.addColorStop(0, '#2d3448')
+      oceanGrad.addColorStop(0.7, '#1d2333')
+      oceanGrad.addColorStop(1, '#111521')
     } else {
-      oceanGrad.addColorStop(0, '#cfd8fa')
-      oceanGrad.addColorStop(0.7, '#b0bbf2')
-      oceanGrad.addColorStop(1, '#7a87dc')
+      oceanGrad.addColorStop(0, '#99a2b1')
+      oceanGrad.addColorStop(0.7, '#788192')
+      oceanGrad.addColorStop(1, '#525a69')
     }
     ctx.fillStyle = oceanGrad
     ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2)
@@ -702,8 +718,8 @@ function StatlasGlobe({
           const dst = out.data
           const half = bufSize / 2
           const { front, right, up } = basis
-          const oceanBase: Rgb = isDark ? [0.12, 0.16, 0.35] : [0.68, 0.73, 0.96]
-          const contrast = flat ? 1 : 0.88
+          const oceanBase: Rgb = isDark ? [0.14, 0.17, 0.25] : [0.47, 0.51, 0.58]
+          const contrast = flat ? 1 : 0.92
           for (let py = 0; py < bufSize; py++) {
             const dy = (half - py) / half
             for (let px = 0; px < bufSize; px++) {
@@ -719,10 +735,10 @@ function StatlasGlobe({
               const ny = dx * right[1] + dy * up[1] + dz * front[1]
               const nz = dx * right[2] + dy * up[2] + dz * front[2]
               const val = sampleCubeDir(relief, nx, ny, nz)
-              const ndotl = Math.max(0, dx * -0.42 + dy * 0.56 + dz * 0.71)
-              const limb = 0.88 + 0.12 * dz
+              const ndotl = Math.max(0, dx * -0.48 + dy * 0.44 + dz * 0.76)
+              const limb = 0.72 + 0.28 * dz
               if (val < SEA_LEVEL) {
-                const oceanShade = (0.76 + 0.3 * ndotl) * limb
+                const oceanShade = (0.72 + 0.36 * ndotl) * limb
                 dst[di] = Math.min(255, Math.round(oceanBase[0] * oceanShade * 255))
                 dst[di + 1] = Math.min(255, Math.round(oceanBase[1] * oceanShade * 255))
                 dst[di + 2] = Math.min(255, Math.round(oceanBase[2] * oceanShade * 255))
@@ -730,7 +746,7 @@ function StatlasGlobe({
               } else {
                 const h = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
                 const col = interpolateRamp(ramp, h * contrast)
-                const landShade = (0.8 + 0.24 * ndotl) * limb * (flat ? 1 : 0.92)
+                const landShade = (0.74 + 0.32 * ndotl) * limb * (flat ? 1 : 0.85)
                 dst[di] = Math.min(255, Math.round(col[0] * landShade * 255))
                 dst[di + 1] = Math.min(255, Math.round(col[1] * landShade * 255))
                 dst[di + 2] = Math.min(255, Math.round(col[2] * landShade * 255))
@@ -747,7 +763,7 @@ function StatlasGlobe({
       ctx.fillStyle = rgbCss(ramp[0]!)
       fillSpherePolygons(ctx, basemap.land.coordinates, basis, cx, cy, radius)
       if (basemap.lakes) {
-        ctx.fillStyle = isDark ? '#1a2247' : '#b0bbf2'
+        ctx.fillStyle = isDark ? '#1d2333' : '#788192'
         fillSpherePolygons(ctx, basemap.lakes.coordinates, basis, cx, cy, radius)
       }
     }
@@ -766,11 +782,11 @@ function StatlasGlobe({
 
     ctx.restore()
 
-    // Globe rim stroke.
+    // Subtle globe rim stroke so 3D limb shading and columns define the silhouette.
     ctx.beginPath()
     ctx.arc(cx, cy, radius, 0, Math.PI * 2)
-    ctx.strokeStyle = isDark ? '#5a4a99' : '#1d1838'
-    ctx.lineWidth = 2
+    ctx.strokeStyle = isDark ? 'rgba(176, 155, 255, 0.28)' : 'rgba(29, 24, 56, 0.28)'
+    ctx.lineWidth = 1.25
     ctx.stroke()
 
     // Draws dense wave-animated faceted hex columns outside the disc clip so limb towers stand proud.
@@ -801,8 +817,8 @@ function StatlasGlobe({
         if (colH > 0.004) cols.push({ vx, vy, vz, h, colH })
       }
       cols.sort((a, b) => a.vz - b.vz)
-      const capOutline = isDark ? 'rgba(19, 14, 38, 0.56)' : 'rgba(20, 16, 50, 0.36)'
-      const outlineW = Math.max(0.55, cellR * 0.14)
+      const capOutline = isDark ? 'rgba(13, 10, 28, 0.65)' : 'rgba(20, 16, 50, 0.48)'
+      const outlineW = Math.max(0.6, cellR * 0.15)
       ctx.lineCap = 'butt'
       for (const c of cols) {
         const bx = cx + c.vx * radius
@@ -813,10 +829,10 @@ function StatlasGlobe({
         const baseRgb = interpolateRamp(ramp, c.h)
         const outLen = Math.hypot(c.vx, c.vy) || 1
         const wallLit = (-c.vx * 0.707 + c.vy * 0.707) / outLen
-        const wallScale = 0.62 + 0.22 * (wallLit * 0.5 + 0.5)
+        const wallScale = 0.42 + 0.34 * (wallLit * 0.5 + 0.5)
         const shadeRgb: Rgb = [baseRgb[0] * wallScale, baseRgb[1] * wallScale, baseRgb[2] * wallScale]
-        const ndotl = Math.max(0, c.vx * -0.42 + c.vy * 0.56 + c.vz * 0.71)
-        const topScale = 0.94 + 0.11 * ndotl
+        const ndotl = Math.max(0, c.vx * -0.48 + c.vy * 0.44 + c.vz * 0.76)
+        const topScale = 0.96 + 0.16 * ndotl
         const topRgb: Rgb = [
           Math.min(1, baseRgb[0] * topScale),
           Math.min(1, baseRgb[1] * topScale),
@@ -1345,6 +1361,11 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                             setInfoStat(null)
                             setHoverTip(null)
                             setFoldOpen(false)
+                            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                            const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth'
+                            requestAnimationFrame(() => {
+                              if (window.scrollY > 0) window.scrollTo({ top: 0, behavior })
+                            })
                           } else {
                             setDone(true)
                             setHoverTip(null)
