@@ -24,7 +24,17 @@ const CAP =
  * Renders the password form for site, titled "<first> <accent>" with hint over the box, and reloads the page once the
  * password is accepted.
  */
-export default function GatePage({ site, first, accent, hint }: { site: Site; first: string; accent: string; hint: string }) {
+export default function GatePage({
+  site,
+  first,
+  accent,
+  hint,
+}: {
+  site: Site
+  first: string
+  accent: string
+  hint: string
+}) {
   const [pw, setPw] = useState('')
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
