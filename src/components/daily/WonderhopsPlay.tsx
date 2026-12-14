@@ -112,64 +112,120 @@ function PixelShareIcon({ size = 14 }: { size?: number }) {
   )
 }
 
-/** Renders an original pixel-art sky-and-sea backdrop behind the Wonderhop menu. */
+/** Renders an original viewport-scale animated pixel-art sky-and-sea backdrop behind the Wonderhop menu. */
 function WonderhopMenuScene() {
   return (
     <svg
-      viewBox="0 0 160 110"
+      viewBox="0 0 240 160"
       preserveAspectRatio="xMidYMid slice"
       shapeRendering="crispEdges"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-90"
+      className="pointer-events-none absolute inset-0 h-full w-full"
     >
       {/* Night sky gradient bands */}
-      <rect x={0} y={0} width={160} height={28} fill="#090e15" />
-      <rect x={0} y={28} width={160} height={26} fill="#0f1b2b" />
-      <rect x={0} y={54} width={160} height={24} fill="#16283c" />
-      {/* Distant horizon glow */}
-      <rect x={0} y={76} width={160} height={4} fill="#234056" />
-      {/* Pixel stars */}
-      <rect x={14} y={9} width={1} height={1} fill="#ece6da" opacity={0.75} />
-      <rect x={31} y={18} width={1} height={1} fill="#f4c84a" opacity={0.8} />
-      <rect x={54} y={7} width={1} height={1} fill="#aeb4bb" opacity={0.7} />
-      <rect x={82} y={14} width={1} height={1} fill="#ece6da" opacity={0.65} />
-      <rect x={106} y={6} width={1} height={1} fill="#f4c84a" opacity={0.85} />
-      <rect x={144} y={12} width={1} height={1} fill="#ece6da" opacity={0.7} />
-      <rect x={22} y={34} width={1} height={1} fill="#aeb4bb" opacity={0.5} />
-      <rect x={68} y={27} width={1} height={1} fill="#ece6da" opacity={0.55} />
-      <rect x={121} y={32} width={1} height={1} fill="#aeb4bb" opacity={0.5} />
-      {/* Crescent moon */}
-      <rect x={132} y={13} width={6} height={8} fill="#f1e6cc" />
-      <rect x={131} y={15} width={1} height={4} fill="#f1e6cc" />
-      <rect x={135} y={14} width={4} height={6} fill="#090e15" />
-      {/* Pixel clouds */}
-      <g fill="#233d52" opacity={0.7}>
-        <rect x={8} y={44} width={22} height={4} />
-        <rect x={12} y={41} width={12} height={3} />
-        <rect x={118} y={48} width={28} height={4} />
-        <rect x={124} y={45} width={16} height={3} />
-        <rect x={52} y={62} width={20} height={3} />
-        <rect x={56} y={59} width={10} height={3} />
+      <rect x={0} y={0} width={240} height={26} fill="#090e15" />
+      <rect x={0} y={26} width={240} height={24} fill="#0e1a2b" />
+      <rect x={0} y={50} width={240} height={22} fill="#15293e" />
+      <rect x={0} y={72} width={240} height={14} fill="#1e3b52" />
+      {/* Horizon twilight glow */}
+      <rect x={0} y={84} width={240} height={5} fill="#2c536a" />
+      <rect x={0} y={89} width={240} height={3} fill="#3d697c" />
+
+      {/* Twinkling pixel stars */}
+      <g className="wh-scene-twinkle-a" fill="#ece6da">
+        <rect x={18} y={10} width={2} height={2} />
+        <rect x={68} y={8} width={1} height={1} />
+        <rect x={112} y={18} width={2} height={2} />
+        <rect x={164} y={9} width={1} height={1} />
+        <rect x={218} y={14} width={2} height={2} />
+        <rect x={36} y={34} width={1} height={1} />
+        <rect x={144} y={32} width={1} height={1} />
       </g>
-      {/* Floating pixel hot-air balloon */}
+      <g className="wh-scene-twinkle-b" fill="#f4c84a">
+        <rect x={44} y={16} width={2} height={2} />
+        <rect x={92} y={12} width={1} height={1} />
+        <rect x={152} y={16} width={2} height={2} />
+        <rect x={198} y={24} width={1} height={1} />
+        <rect x={82} y={36} width={1} height={1} />
+      </g>
+
+      {/* Crescent pixel moon */}
+      <rect x={186} y={14} width={12} height={14} fill="#f1e6cc" opacity={0.18} />
+      <rect x={188} y={15} width={8} height={11} fill="#f1e6cc" />
+      <rect x={187} y={17} width={2} height={7} fill="#f1e6cc" />
+      <rect x={192} y={16} width={6} height={9} fill="#090e15" />
+
+      {/* Drifting pixel clouds */}
+      <g className="wh-scene-cloud-a" fill="#234159" opacity={0.82}>
+        <rect x={12} y={40} width={30} height={4} />
+        <rect x={18} y={36} width={16} height={4} />
+        <rect x={156} y={44} width={34} height={4} />
+        <rect x={164} y={40} width={18} height={4} />
+      </g>
+      <g className="wh-scene-cloud-b" fill="#2c516b" opacity={0.7}>
+        <rect x={96} y={56} width={26} height={3} />
+        <rect x={102} y={53} width={12} height={3} />
+        <rect x={202} y={62} width={24} height={3} />
+        <rect x={208} y={59} width={12} height={3} />
+      </g>
+
+      {/* Distant archipelago silhouettes on horizon */}
+      <g fill="#122636">
+        <rect x={8} y={87} width={28} height={5} />
+        <rect x={14} y={84} width={14} height={3} />
+        <rect x={190} y={86} width={38} height={6} />
+        <rect x={200} y={83} width={18} height={3} />
+      </g>
+
+      {/* Floating pixel hot-air balloon positioned in the open upper-mid sky */}
       <g className="wh-scene-balloon">
-        <rect x={120} y={24} width={8} height={2} fill="#b4645a" />
-        <rect x={118} y={26} width={12} height={5} fill="#b4645a" />
-        <rect x={121} y={26} width={6} height={5} fill="#efd9b0" />
-        <rect x={123} y={26} width={2} height={5} fill="#f4c84a" />
-        <rect x={120} y={31} width={8} height={2} fill="#7a3a33" />
-        <rect x={122} y={33} width={1} height={3} fill="#aeb4bb" />
-        <rect x={125} y={33} width={1} height={3} fill="#aeb4bb" />
-        <rect x={122} y={36} width={4} height={3} fill="#9e8f74" />
+        <rect x={60} y={24} width={12} height={3} fill="#b4645a" />
+        <rect x={57} y={27} width={18} height={8} fill="#b4645a" />
+        <rect x={61} y={27} width={10} height={8} fill="#efd9b0" />
+        <rect x={64} y={27} width={4} height={8} fill="#f4c84a" />
+        <rect x={59} y={35} width={14} height={3} fill="#7a3a33" />
+        <rect x={62} y={38} width={1} height={4} fill="#aeb4bb" />
+        <rect x={69} y={38} width={1} height={4} fill="#aeb4bb" />
+        <rect x={63} y={42} width={6} height={4} fill="#9e8f74" />
+        <rect x={65} y={40} width={2} height={2} fill="#ece6da" />
       </g>
-      {/* Ocean surface and deep water */}
-      <rect x={0} y={80} width={160} height={10} fill="#1d3d52" />
-      <rect x={0} y={90} width={160} height={20} fill="#112433" />
-      <rect x={10} y={83} width={14} height={1} fill="#5f93ad" opacity={0.45} />
-      <rect x={64} y={86} width={18} height={1} fill="#5f93ad" opacity={0.35} />
-      <rect x={122} y={82} width={16} height={1} fill="#5f93ad" opacity={0.45} />
-      <rect x={36} y={95} width={20} height={1} fill="#2e4655" opacity={0.5} />
-      <rect x={98} y={98} width={24} height={1} fill="#2e4655" opacity={0.5} />
+
+      {/* Ocean surface and deep abyss */}
+      <rect x={0} y={92} width={240} height={14} fill="#1d4259" />
+      <rect x={0} y={106} width={240} height={24} fill="#132c3d" />
+      <rect x={0} y={130} width={240} height={30} fill="#0a1824" />
+
+      {/* Animated ocean surface ripples */}
+      <g className="wh-scene-wave-a" fill="#5f93ad" opacity={0.55}>
+        <rect x={14} y={95} width={18} height={1} />
+        <rect x={78} y={98} width={22} height={1} />
+        <rect x={148} y={94} width={20} height={1} />
+        <rect x={204} y={99} width={16} height={1} />
+      </g>
+      <g className="wh-scene-wave-b" fill="#7fa7b3" opacity={0.4}>
+        <rect x={44} y={102} width={16} height={1} />
+        <rect x={118} y={101} width={24} height={1} />
+        <rect x={182} y={104} width={18} height={1} />
+      </g>
+
+      {/* Deep sea explorer lantern glow, fish, and rising pixel bubbles */}
+      <g className="wh-scene-fish" fill="#2f6f6a">
+        <rect x={162} y={118} width={8} height={4} />
+        <rect x={170} y={117} width={2} height={6} />
+        <rect x={163} y={119} width={1} height={1} fill="#f4c84a" />
+      </g>
+      <g className="wh-scene-bubble-a" fill="#6ea8e0" opacity={0.45}>
+        <rect x={46} y={124} width={2} height={2} />
+        <rect x={132} y={116} width={2} height={2} />
+        <rect x={198} y={128} width={2} height={2} />
+      </g>
+      <g className="wh-scene-bubble-b" fill="#aeb4bb" opacity={0.35}>
+        <rect x={76} y={134} width={1} height={1} />
+        <rect x={172} y={136} width={2} height={2} />
+      </g>
+
+      {/* Soft bottom gradient so controls stay readable over deep water */}
+      <rect x={0} y={136} width={240} height={24} fill="#090e15" opacity={0.52} />
     </svg>
   )
 }
@@ -177,6 +233,133 @@ function WonderhopMenuScene() {
 /** Maps a hop result to Wonderhop's 6 visual rating tiers. */
 function hopTier(result: WonderhopsHopResult): HopTierMeta {
   return TIER_META[result.tier]
+}
+
+const MODE_STAGE_BACKDROP: Record<WonderhopsMode, { top: string; mid: string; low: string; accent: string }> = {
+  sky: { top: '#090e15', mid: '#15293e', low: '#2c536a', accent: '#efd9b0' },
+  abyss: { top: '#1d4259', mid: '#132c3d', low: '#0a1824', accent: '#6ea8e0' },
+  past: { top: '#1d1012', mid: '#3b1d1c', low: '#66342e', accent: '#d68c80' },
+  future: { top: '#0a191b', mid: '#153937', low: '#215953', accent: '#6aaba4' },
+}
+
+/** Renders the pixel-art player sprite (hot-air balloon or deep-sea capsule) for the journey stage. */
+function JourneyPlayerSprite({ mode }: { mode: WonderhopsMode }) {
+  if (mode === 'abyss') {
+    return (
+      <svg width={26} height={26} viewBox="0 0 12 12" shapeRendering="crispEdges" aria-hidden="true">
+        <rect x={4} y={1} width={4} height={2} fill="#6ea8e0" />
+        <rect x={2} y={3} width={8} height={5} fill="#24506a" />
+        <rect x={3} y={4} width={6} height={3} fill="#ece6da" />
+        <rect x={4} y={5} width={4} height={1} fill="#f4c84a" />
+        <rect x={3} y={8} width={6} height={2} fill="#142430" />
+        <rect x={4} y={10} width={4} height={1} fill="#5f93ad" />
+      </svg>
+    )
+  }
+  return (
+    <svg width={26} height={26} viewBox="0 0 12 12" shapeRendering="crispEdges" aria-hidden="true">
+      <rect x={3} y={1} width={6} height={1} fill="#b4645a" />
+      <rect x={2} y={2} width={8} height={4} fill="#b4645a" />
+      <rect x={4} y={2} width={4} height={4} fill="#efd9b0" />
+      <rect x={5} y={2} width={2} height={4} fill="#f4c84a" />
+      <rect x={3} y={6} width={6} height={1} fill="#7a3a33" />
+      <rect x={4} y={7} width={1} height={2} fill="#aeb4bb" />
+      <rect x={7} y={7} width={1} height={2} fill="#aeb4bb" />
+      <rect x={4} y={9} width={4} height={2} fill="#9e8f74" />
+    </svg>
+  )
+}
+
+/** Renders a directional progress stage that visibly moves the player sprite on every accepted answer. */
+function WonderhopJourneyStage({
+  mode,
+  totalScore,
+  revealingHop,
+}: {
+  mode: WonderhopsMode
+  totalScore: number
+  revealingHop: WonderhopsHopResult | null
+}) {
+  const palette = MODE_STAGE_BACKDROP[mode]
+  const ratio = Math.max(0, Math.min(1, totalScore / WONDERHOPS_MAX_SCORE))
+  const isVertical = mode === 'sky' || mode === 'abyss'
+  const leftPct = mode === 'past' ? 88 - ratio * 76 : mode === 'future' ? 12 + ratio * 76 : 50
+  const topPct = mode === 'sky' ? 80 - ratio * 60 : mode === 'abyss' ? 20 + ratio * 60 : 52
+  const boostLabel =
+    revealingHop && revealingHop.score > 0
+      ? `+${revealingHop.score} ${wonderhopsModeMeta(mode).symbol}`
+      : revealingHop
+        ? `${wonderhopsModeMeta(mode).symbol} 0`
+        : null
+
+  return (
+    <div
+      data-testid="wonderhops-journey-stage"
+      data-direction={mode}
+      data-progress={ratio.toFixed(3)}
+      className="wh-journey-stage relative h-20 w-full overflow-hidden rounded-xs border border-[var(--bord)] sm:h-24"
+    >
+      <svg
+        viewBox="0 0 240 60"
+        preserveAspectRatio="none"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      >
+        <rect x={0} y={0} width={240} height={20} fill={palette.top} />
+        <rect x={0} y={20} width={240} height={20} fill={palette.mid} />
+        <rect x={0} y={40} width={240} height={20} fill={palette.low} />
+        <rect x={18} y={8} width={2} height={2} fill="#ece6da" opacity={0.45} />
+        <rect x={74} y={14} width={2} height={2} fill="#f4c84a" opacity={0.5} />
+        <rect x={148} y={10} width={2} height={2} fill="#ece6da" opacity={0.4} />
+        <rect x={212} y={16} width={2} height={2} fill="#f4c84a" opacity={0.45} />
+        {isVertical ? (
+          <line x1={120} y1={8} x2={120} y2={52} stroke={palette.accent} strokeOpacity={0.35} strokeDasharray="2 2" />
+        ) : (
+          <line x1={18} y1={31} x2={222} y2={31} stroke={palette.accent} strokeOpacity={0.35} strokeDasharray="2 2" />
+        )}
+      </svg>
+
+      <div className="pointer-events-none relative z-10 flex items-center justify-between px-2.5 pt-1.5 text-[10px]">
+        <span className="wh-etiquette" style={{ color: 'var(--encre-douce)' }}>
+          {mode === 'sky'
+            ? 'Horizon ▲ Space'
+            : mode === 'abyss'
+              ? 'Surface ▼ Trench'
+              : mode === 'past'
+                ? '◀ Deep Past · Present'
+                : 'Present · Far Future ▶'}
+        </span>
+        {boostLabel && (
+          <span
+            key={`${totalScore}-${revealingHop?.promptId ?? ''}`}
+            data-testid="wonderhops-journey-boost"
+            className="wh-journey-boost wh-pixel rounded-xs border border-[#090e15] px-1.5 py-0.5 text-[11px] font-bold"
+            style={{
+              backgroundColor: revealingHop?.score ? `var(--${revealingHop.tier})` : 'var(--temps)',
+              color: '#10161d',
+            }}
+          >
+            {boostLabel}
+          </span>
+        )}
+      </div>
+
+      <div
+        data-testid="wonderhops-journey-player"
+        data-x-pct={leftPct.toFixed(1)}
+        data-y-pct={topPct.toFixed(1)}
+        style={{
+          left: `${leftPct}%`,
+          top: `${topPct}%`,
+          transform: 'translate(-50%, -50%)',
+        }}
+        className="wh-journey-player pointer-events-none absolute z-10"
+      >
+        <JourneyPlayerSprite mode={mode} />
+      </div>
+    </div>
+  )
 }
 
 /** Restores all completed Wonderhops directions for the day from localStorage, preserving legacy saves. */
@@ -263,6 +446,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   const [totalSeconds, setTotalSeconds] = useState<number>(0)
   const [finished, setFinished] = useState<boolean>(false)
   const [rejectionMsg, setRejectionMsg] = useState<string>('')
+  const [rejectionCount, setRejectionCount] = useState<number>(0)
   const [copiedTarget, setCopiedTarget] = useState<WonderhopsMode | 'day' | null>(null)
   const [expandedRow, setExpandedRow] = useState<number | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -465,7 +649,10 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
     }
     const hopResult = scoreWonderhopsAnswer(currentPrompt, mode, trimmed)
     if (!hopResult.accepted) {
-      setRejectionMsg(`"${trimmed}" was not accepted (${hopResult.detail.toLowerCase()}) — try another answer.`)
+      setRejectionMsg(
+        `Not in this prompt's dated archive: "${trimmed}" could not be verified here — try another answer while the timer runs.`,
+      )
+      setRejectionCount((c) => c + 1)
       setInput('')
       inputRef.current?.focus()
       return
@@ -476,42 +663,45 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   if (!started) {
     const rankedRun = firstMode ? completedRuns[firstMode] : null
     return (
-      <div className="wh-menu-stage mx-auto max-w-xl p-4 shadow-2xl sm:p-6">
+      <div className="wh-menu-stage -mx-4 flex min-h-[calc(100dvh-6.25rem)] flex-col justify-between px-4 pt-3 pb-4 sm:px-6 sm:pt-4 sm:pb-6">
         <WonderhopMenuScene />
-        <div className="relative z-10 flex flex-col gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="wh-etiquette" style={{ color: 'var(--encre)', textShadow: '0 1px 2px #000' }}>
-              Wonderhop · Edition #{puzzle.editionId}
+
+        <div className="relative z-10 mx-auto flex w-full max-w-[580px] flex-wrap items-center justify-between gap-2">
+          <span className="wh-etiquette" style={{ color: 'var(--encre)', textShadow: '0 1px 2px #000' }}>
+            Wonderhop · Edition #{puzzle.editionId}
+          </span>
+          {rankedRun ? (
+            <span
+              className="wh-pixel rounded-xs border border-[#f4c84a66] bg-[#090d13b3] px-2.5 py-0.5 text-xs"
+              style={{ color: 'var(--parfait)' }}
+            >
+              Ranked ({wonderhopsModeMeta(rankedRun.mode).label}): {rankedRun.score}/{WONDERHOPS_MAX_SCORE}
             </span>
-            {rankedRun ? (
+          ) : (
+            savedScore != null && (
               <span
-                className="wh-pixel rounded-xs border border-[#f4c84a66] bg-[#090d13cc] px-2.5 py-1 text-xs"
+                className="wh-pixel rounded-xs border border-[#f4c84a66] bg-[#090d13b3] px-2.5 py-0.5 text-xs"
                 style={{ color: 'var(--parfait)' }}
               >
-                Ranked ({wonderhopsModeMeta(rankedRun.mode).label}): {rankedRun.score}/{WONDERHOPS_MAX_SCORE}
+                Best today: {savedScore}/{WONDERHOPS_MAX_SCORE}
               </span>
-            ) : (
-              savedScore != null && (
-                <span
-                  className="wh-pixel rounded-xs border border-[#f4c84a66] bg-[#090d13cc] px-2.5 py-1 text-xs"
-                  style={{ color: 'var(--parfait)' }}
-                >
-                  Best today: {savedScore}/{WONDERHOPS_MAX_SCORE}
-                </span>
-              )
-            )}
-          </div>
+            )
+          )}
+        </div>
 
-          <div className="text-center">
-            <h2 className="wh-pixel text-3xl font-bold tracking-wider text-[#f1e6cc] uppercase drop-shadow-[0_2px_0_#141a22] sm:text-4xl">
+        <div aria-hidden="true" className="min-h-[112px] flex-1 sm:min-h-[168px]" />
+
+        <div className="relative z-10 mx-auto flex w-full max-w-[420px] flex-col gap-2.5 sm:max-w-[580px] sm:gap-3">
+          <div className="flex items-baseline justify-between gap-2 px-0.5">
+            <h2 className="wh-pixel wh-menu-title text-2xl font-bold tracking-wider text-[#f1e6cc] uppercase sm:text-3xl">
               Today&apos;s games
             </h2>
-            <p className="mt-1 text-xs leading-relaxed drop-shadow-[0_1px_2px_#000]" style={{ color: 'var(--creme)' }}>
-              7 prompts each · 30s (40s in Abyss)
-            </p>
+            <span className="text-[11px] drop-shadow-[0_1px_2px_#000] sm:text-xs" style={{ color: 'var(--creme)' }}>
+              7 hops · 30s (40s Abyss)
+            </span>
           </div>
 
-          <ul className="grid grid-cols-2 gap-2.5" data-arrows="grab" aria-label="Choose your direction">
+          <ul className="grid grid-cols-2 gap-2 sm:gap-2.5" data-arrows="grab" aria-label="Choose your direction">
             {WONDERHOPS_MODES.map((m) => {
               const info = wonderhopsModeMeta(m)
               const done = completedRuns[m]
@@ -531,11 +721,11 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
                         /{WONDERHOPS_MAX_SCORE}
                       </small>
                     </div>
-                    <div className="mt-0.5 flex flex-wrap items-center justify-center gap-1.5">
+                    <div className="mt-0.5 flex items-center justify-center gap-4">
                       <button
                         type="button"
                         onClick={() => reviewRun(m)}
-                        className="wh-btn wh-btn-discret wh-mode-review tap-pad"
+                        className="wh-btn wh-btn-discret wh-mode-review tap-pad relative"
                         aria-label={`Review ${info.label}`}
                       >
                         Review
@@ -543,7 +733,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
                       <button
                         type="button"
                         onClick={() => void copyModeShare(m)}
-                        className="wh-btn wh-btn-plein wh-mode-share tap-pad inline-flex items-center gap-1"
+                        className="wh-btn wh-btn-plein wh-mode-share tap-pad relative inline-flex items-center justify-center gap-1"
                         aria-label={`Share ${info.label}`}
                         title={`Share ${info.label}`}
                       >
@@ -563,7 +753,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
                     data-testid={`wonderhops-start-${m}`}
                   >
                     <span className="wh-mode-glyph">
-                      <DirectionArrow mode={m} size={22} />
+                      <DirectionArrow mode={m} size={20} />
                     </span>
                     <span className="wh-mode-title">{info.label}</span>
                     <span className="wh-mode-hint">{info.shortHint}</span>
@@ -573,8 +763,8 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
             })}
           </ul>
 
-          <div className="flex flex-col gap-2 border-t border-[rgba(236,230,218,0.18)] bg-[#090d13b3] p-3 backdrop-blur-xs">
-            <div className="flex items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xs border border-[rgba(236,230,218,0.16)] bg-[#090d139e] px-3 py-2 backdrop-blur-xs">
+            <div className="flex items-center gap-3 text-xs">
               <span className="wh-etiquette" style={{ color: 'var(--encre-douce)' }}>
                 {playedCount}/{WONDERHOPS_MODES.length} played
               </span>
@@ -589,8 +779,8 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
               onClick={() => void copyDayShare()}
               className={
                 playedCount > 0
-                  ? 'wh-btn wh-btn-or inline-flex min-h-10 w-full items-center justify-center gap-2'
-                  : 'wh-btn wh-btn-discret inline-flex min-h-10 w-full items-center justify-center gap-2'
+                  ? 'wh-btn wh-btn-or inline-flex min-h-9 flex-1 items-center justify-center gap-2 sm:flex-initial'
+                  : 'wh-btn wh-btn-discret inline-flex min-h-9 flex-1 items-center justify-center gap-2 sm:flex-initial'
               }
             >
               <PixelShareIcon size={14} />
@@ -599,7 +789,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
                   ? 'Copied my day!'
                   : playedCount > 0
                     ? 'Share my day (S)'
-                    : 'Play a direction to share your day'}
+                    : 'Play a direction to share'}
               </span>
             </button>
           </div>
@@ -725,6 +915,8 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
 
   return (
     <div className="mx-auto max-w-xl space-y-3">
+      <WonderhopJourneyStage mode={mode} totalScore={totalScore} revealingHop={revealingHop} />
+
       <div key={hopIndex} className="wh-panel wh-question-card p-6 shadow-2xl">
         <div className="mb-3 flex items-center justify-between gap-3">
           <span className="wh-etiquette inline-flex items-center gap-1.5">
@@ -770,11 +962,12 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
         {!revealingHop ? (
           <>
             <form
+              key={`form-${hopIndex}-${rejectionCount}`}
               onSubmit={(e) => {
                 e.preventDefault()
                 submitHop()
               }}
-              className="flex gap-2"
+              className={rejectionCount > 0 && rejectionMsg ? 'wh-shake flex gap-2' : 'flex gap-2'}
             >
               <input
                 ref={inputRef}

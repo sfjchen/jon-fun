@@ -34,26 +34,10 @@ async function readSupabaseWonderhops(day: string) {
   }
 }
 
-/** Returns the requested dated Wonderhops sheet, or throws when unavailable or missing verified prompts. */
-export async function wonderhopsForDay(day: string) {
-  if (!validDay(day)) throw new Error('Invalid Wonderhops date')
-  const edition = await readPublisherEdition('wonderhops', day).catch(async (error: NodeJS.ErrnoException) => {
-    if (error.code !== 'ENOENT') throw error
-    const url = 'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/wonderhops/' + day + '.json'
-    const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) }).catch(() => null)
-    if (response?.ok) {
-      return validatePublisherEdition('wonderhops', day, await response.json())
-    }
-    const stored = await readSupabaseWonderhops(day).catch(() => null)
-    if (stored) return stored
-    if (!response) throw new Error('Could not load Wonderhops edition')
-    if (response.status === 404) throw new Error('Wonderhops edition for this date is not released yet')
-    throw new Error('Could not load Wonderhops edition')
-  })
+/** Extracts the 4x7 dated puzzle from a validated Wonderhops edition, or returns null when seed-only. */
+function extractCompleteEdition(edition: ReturnType<typeof validatePublisherEdition>) {
   const parsed = wonderhopsEdition.parse(edition.payload)
-  if (!parsed.prompts) {
-    throw new Error('Wonderhops edition for this date is waiting on a verified publisher prompt source')
-  }
+  if (!parsed.prompts) return null
   return {
     date: edition.sourceDate,
     editionId: edition.editionId,
@@ -61,6 +45,45 @@ export async function wonderhopsForDay(day: string) {
     modes: parsed.modes,
     prompts: parsed.prompts,
   }
+}
+
+/** Returns the requested dated Wonderhops sheet, or throws when unavailable or missing verified prompts. */
+export async function wonderhopsForDay(day: string) {
+  if (!validDay(day)) throw new Error('Invalid Wonderhops date')
+
+  let sawSeedOnly = false
+
+  try {
+    const localEdition = await readPublisherEdition('wonderhops', day)
+    const complete = extractCompleteEdition(localEdition)
+    if (complete) return complete
+    sawSeedOnly = true
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+  }
+
+  const url = 'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/wonderhops/' + day + '.json'
+  const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) }).catch(() => null)
+  if (response?.ok) {
+    const archiveEdition = validatePublisherEdition('wonderhops', day, await response.json())
+    const complete = extractCompleteEdition(archiveEdition)
+    if (complete) return complete
+    sawSeedOnly = true
+  }
+
+  const stored = await readSupabaseWonderhops(day).catch(() => null)
+  if (stored) {
+    const complete = extractCompleteEdition(stored)
+    if (complete) return complete
+    sawSeedOnly = true
+  }
+
+  if (sawSeedOnly) {
+    throw new Error('Wonderhops edition for this date is waiting on a verified publisher prompt source')
+  }
+  if (!response) throw new Error('Could not load Wonderhops edition')
+  if (response.status === 404) throw new Error('Wonderhops edition for this date is not released yet')
+  throw new Error('Could not load Wonderhops edition')
 }
 
 export type WonderhopsPuzzle = Awaited<ReturnType<typeof wonderhopsForDay>>

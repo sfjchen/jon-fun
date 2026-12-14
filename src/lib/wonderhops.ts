@@ -598,7 +598,7 @@ export function scoreWonderhopsAnswer(
       accepted: false,
       tier: 'rate',
       score: 0,
-      detail: 'Not an accepted answer for this prompt',
+      detail: 'Not in the dated archive for this prompt',
       otherAnswers: [],
     }
   }

@@ -4969,6 +4969,162 @@
   animation: 3.6s steps(4, end) infinite wh-balloon-bob;
 }
 
+@keyframes wh-scene-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes wh-scene-drift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes wh-scene-wave {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes wh-scene-fish-swim {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-12px);
+  }
+}
+
+@keyframes wh-scene-bubble-rise {
+  0% {
+    opacity: 0.2;
+    transform: translateY(3px);
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0.2;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes wh-title-shimmer {
+  0%,
+  100% {
+    text-shadow:
+      0 2px 0 #141a22,
+      -1px 0 0 #d6708466,
+      1px 0 0 #70bad666;
+  }
+  50% {
+    text-shadow:
+      0 2px 0 #141a22,
+      -1.5px 0 0 #d6708499,
+      1.5px 0 0 #70bad699,
+      0 0 10px #f4c84a33;
+  }
+}
+
+@keyframes wh-input-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes wh-boost-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+[data-game-theme='wonderhops'] .wh-scene-twinkle-a {
+  animation: 3.2s steps(2, end) infinite wh-scene-twinkle;
+}
+
+[data-game-theme='wonderhops'] .wh-scene-twinkle-b {
+  animation: 4.4s steps(2, end) 0.9s infinite wh-scene-twinkle;
+}
+
+[data-game-theme='wonderhops'] .wh-scene-cloud-a {
+  animation: 9s steps(6, end) infinite wh-scene-drift;
+}
+
+[data-game-theme='wonderhops'] .wh-scene-cloud-b {
+  animation: 12s steps(6, end) 1.5s infinite reverse wh-scene-drift;
+}
+
+[data-game-theme='wonderhops'] .wh-scene-wave-a {
+  animation: 4.5s steps(4, end) infinite wh-scene-wave;
+}
+
+[data-game-theme='wonderhops'] .wh-scene-wave-b {
+  animation: 5.5s steps(4, end) 1.2s infinite reverse wh-scene-wave;
+}
+
+[data-game-theme='wonderhops'] .wh-scene-fish {
+  animation: 7s steps(6, end) infinite wh-scene-fish-swim;
+}
+
+[data-game-theme='wonderhops'] .wh-scene-bubble-a {
+  animation: 3.6s steps(4, end) infinite wh-scene-bubble-rise;
+}
+
+[data-game-theme='wonderhops'] .wh-scene-bubble-b {
+  animation: 4.8s steps(4, end) 1s infinite wh-scene-bubble-rise;
+}
+
+[data-game-theme='wonderhops'] .wh-menu-title {
+  animation: 3.8s ease-in-out infinite wh-title-shimmer;
+}
+
+[data-game-theme='wonderhops'] .wh-shake {
+  animation: 0.32s ease-out wh-input-shake;
+}
+
+[data-game-theme='wonderhops'] .wh-journey-player {
+  transition:
+    top 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-game-theme='wonderhops'] .wh-journey-boost {
+  animation: 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) wh-boost-pop;
+}
+
 [data-game-theme='wonderhops'] .wh-mode-btn {
   display: grid;
   align-content: center;
@@ -5385,11 +5541,27 @@
   [data-game-theme='wonderhops'] .wh-verdict-trainee::after,
   [data-game-theme='wonderhops'] .wh-chrono.urgent,
   [data-game-theme='wonderhops'] .wh-scene-balloon,
+  [data-game-theme='wonderhops'] .wh-scene-twinkle-a,
+  [data-game-theme='wonderhops'] .wh-scene-twinkle-b,
+  [data-game-theme='wonderhops'] .wh-scene-cloud-a,
+  [data-game-theme='wonderhops'] .wh-scene-cloud-b,
+  [data-game-theme='wonderhops'] .wh-scene-wave-a,
+  [data-game-theme='wonderhops'] .wh-scene-wave-b,
+  [data-game-theme='wonderhops'] .wh-scene-fish,
+  [data-game-theme='wonderhops'] .wh-scene-bubble-a,
+  [data-game-theme='wonderhops'] .wh-scene-bubble-b,
+  [data-game-theme='wonderhops'] .wh-menu-title,
+  [data-game-theme='wonderhops'] .wh-shake,
+  [data-game-theme='wonderhops'] .wh-journey-boost,
   [data-game-theme='wonderhops'] .wh-progression li.note-parfait,
   [data-game-theme='wonderhops'] .wh-progression li.note-excellent,
   [data-game-theme='wonderhops'] .wh-coups li.note-parfait .wh-coup-note,
   [data-game-theme='wonderhops'] .wh-coups li.note-excellent .wh-coup-note {
     animation: none;
+  }
+
+  [data-game-theme='wonderhops'] .wh-journey-player {
+    transition: none;
   }
 }
 

@@ -2,16 +2,22 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   PYRALINKS_DEFAULT_MAX_GUESSES,
+  attemptPyralinksSwap,
+  brokenEdgesFromRejected,
   computeGroupSwap,
   connectedMarkedEdges,
   evalMathOp,
+  evaluatePyralinksExpressions,
   evaluatePyralinksGuess,
   formatPyralinksShare,
+  greenEdgesForVerified,
   isInternalLinkValid,
   isPyralinksSolved,
   lockedNodesFromEdges,
+  pyralinksCanonicalExpressionStates,
   pyralinksExpressionStates,
   pyralinksLinkStates,
+  recordRejectedPairings,
   replayPyralinks,
   seededShuffleIndices,
   type PyralinksMove,
@@ -301,10 +307,24 @@ test('pyralinksLinkStates and formatPyralinksShare distinguish first-guess, late
     linkStates: lossStates,
   })
   assert.match(lossWordShare, /Pyralinks \(Pyraphemes\) 2026-12-12 ✗/)
-  assert.match(lossWordShare, /Guesses: X\/4 · Time: 1:40 · Swaps: 9/)
+  assert.match(lossWordShare, /Guesses: 4\/4 · Time: 1:40 · Swaps: 9/)
   assert.equal((lossWordShare.match(/🟪/g) ?? []).length, 2)
   assert.equal((lossWordShare.match(/🟩/g) ?? []).length, 2)
   assert.equal((lossWordShare.match(/🟥/g) ?? []).length, 10)
+
+  const compactLossShare = formatPyralinksShare({
+    category: 'pyraphemes',
+    day: '2026-12-12',
+    solved: false,
+    guesses: 4,
+    maxGuesses: 4,
+    swaps: 9,
+    timeText: '1:40',
+    includeTimeAndSwaps: false,
+    linkStates: lossStates,
+  })
+  assert.match(compactLossShare, /Guesses: 4\/4\n/)
+  assert.ok(!/Time:|Swaps:/.test(compactLossShare))
 })
 
 test('pyralinksExpressionStates and formatPyralinksShare summarize Pyrithmetic+ by its 7 expressions', () => {
@@ -368,8 +388,96 @@ test('pyralinksExpressionStates and formatPyralinksShare summarize Pyrithmetic+ 
     linkStates: mathLoss,
   })
   assert.match(mathLossShare, /Pyralinks \(Pyrithmetic\+\) 2026-12-13 ✗/)
-  assert.match(mathLossShare, /Guesses: X\/4 · Time: 1:40 · Swaps: 12/)
+  assert.match(mathLossShare, /Guesses: 4\/4 · Time: 1:40 · Swaps: 12/)
   assert.equal((mathLossShare.match(/🟪/g) ?? []).length, 1)
   assert.equal((mathLossShare.match(/🟩/g) ?? []).length, 1)
   assert.equal((mathLossShare.match(/🟥/g) ?? []).length, 5)
+
+  const canonicalLoss = pyralinksCanonicalExpressionStates([[0], [0, 4], [0, 4], [0, 4]], false, 4)
+  assert.deepEqual(canonicalLoss, ['first', 'wrong', 'wrong', 'wrong', 'later', 'wrong', 'wrong'])
+})
+
+test('2026-12-13 math partial guess grades commutative sum green, leaves path to solution, and remembers rejected pairings', async () => {
+  const sheet = await pyralinksForDay('2026-12-13')
+  // Swap children of 86 = 39 + 47 (slots 1 and 2) and keep wrong pairings at slots 3, 4, 5
+  const partialArr = [0, 2, 1, 3, 4, 5, 6, 8, 7, 11, 10, 9, 12, 13, 14]
+  const eval1 = evaluatePyralinksExpressions(sheet, partialArr)
+  assert.equal(eval1.solved, false)
+  // Expression 0 (86 = 47 + 39) is green -> edges 1 and 2 green
+  assert.ok(eval1.greenEdges.has(1))
+  assert.ok(eval1.greenEdges.has(2))
+  assert.equal(eval1.matchedExpressions.get(0), 0)
+  // Expression 3 (-3 = -30 ÷ 90) is wrong -> edges 7 and 8 broken
+  assert.ok(eval1.brokenEdges.has(7))
+  assert.ok(eval1.brokenEdges.has(8))
+
+  const verifiedExprs = new Set(eval1.matchedExpressions.values())
+  const rejected = recordRejectedPairings(sheet, partialArr, eval1.greenEdges)
+
+  // Cannot break 86 = 47 + 39 by swapping slot 1 (47) with slot 5 (-28)
+  const illegal = attemptPyralinksSwap(sheet, partialArr, 1, 5, new Set(), eval1.greenEdges, verifiedExprs)
+  assert.equal(illegal.ok, false)
+
+  // Can swap commutative sibling children 1 (47) and 2 (39), preserving green edges 1 & 2 and reaching solved
+  const siblingSwap = attemptPyralinksSwap(sheet, partialArr, 1, 2, new Set(), eval1.greenEdges, verifiedExprs)
+  assert.equal(siblingSwap.ok, true)
+  if (!siblingSwap.ok) return
+  const greenAfterSibling = greenEdgesForVerified(sheet, siblingSwap.arrangement, new Set(), verifiedExprs)
+  assert.ok(greenAfterSibling.has(1))
+  assert.ok(greenAfterSibling.has(2))
+
+  // Broken pairing at slot 3 (-3 = -30 ÷ 90) clears when swapped away, then reappears when restored
+  const moveAway = attemptPyralinksSwap(
+    sheet,
+    siblingSwap.arrangement,
+    7,
+    9,
+    new Set(),
+    greenAfterSibling,
+    verifiedExprs,
+  )
+  assert.equal(moveAway.ok, true)
+  if (!moveAway.ok) return
+  const brokenWhileAway = brokenEdgesFromRejected(sheet, moveAway.arrangement, greenAfterSibling, rejected)
+  assert.equal(brokenWhileAway.has(7), false)
+
+  const restoreBad = attemptPyralinksSwap(
+    sheet,
+    moveAway.arrangement,
+    7,
+    9,
+    new Set(),
+    greenAfterSibling,
+    verifiedExprs,
+  )
+  assert.equal(restoreBad.ok, true)
+  if (!restoreBad.ok) return
+  const brokenRestored = brokenEdgesFromRejected(sheet, restoreBad.arrangement, greenAfterSibling, rejected)
+  assert.equal(brokenRestored.has(7), true)
+  assert.equal(brokenRestored.has(8), true)
+
+  // And completing the remaining unlocked swaps reaches the solved pyramid
+  const fixSlot3 = attemptPyralinksSwap(
+    sheet,
+    restoreBad.arrangement,
+    7,
+    8,
+    new Set(),
+    greenAfterSibling,
+    verifiedExprs,
+  )
+  assert.equal(fixSlot3.ok, true)
+  if (!fixSlot3.ok) return
+  const fixSlots45 = attemptPyralinksSwap(
+    sheet,
+    fixSlot3.arrangement,
+    9,
+    11,
+    new Set(),
+    greenAfterSibling,
+    verifiedExprs,
+  )
+  assert.equal(fixSlots45.ok, true)
+  if (!fixSlots45.ok) return
+  assert.equal(isPyralinksSolved(sheet, fixSlots45.arrangement), true)
 })

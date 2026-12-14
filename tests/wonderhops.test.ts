@@ -18,6 +18,7 @@ import {
 } from '../src/lib/wonderhops'
 import { mergeWonderhopsSavedRun, wonderhopsRunDone } from '../src/lib/daily/saved-run'
 import { wonderhopsForDay } from '../src/lib/daily/wonderhops'
+import { supabaseAdmin } from '../src/lib/supabase'
 import {
   captureWonderhopsEdition,
   isCompleteWonderhopsArchived,
@@ -150,7 +151,7 @@ test('scoreWonderhopsAnswer rejects made-up answers with 0 points and builds tim
   assert.equal(res.accepted, false)
   assert.equal(res.score, 0)
   assert.equal(res.matchedLabel, null)
-  assert.match(res.detail, /not an accepted answer/i)
+  assert.match(res.detail, /not in the dated archive/i)
 
   const timeout = scoreWonderhopsAnswer(abyssPrompt, 'abyss', '')
   assert.equal(timeout.accepted, false)
@@ -309,6 +310,80 @@ test('wonderhopsForDay loads a complete edition from published archive without a
   }
 })
 
+test('wonderhopsForDay falls through seed-only records to complete same-date fallback and rejects all-seed-only sources', async (t) => {
+  const day = '2099-02-03'
+  const origFetch = globalThis.fetch
+  const origCwd = process.cwd()
+  const origUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const origKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const dir = await mkdtemp(path.join(tmpdir(), 'wh-fallback-'))
+
+  const seedOnly = {
+    format: 'publisher-edition/v1',
+    game: 'wonderhops',
+    editionId: wonderhopsPuzzleNumber(day),
+    sourceDate: day,
+    sourceUrl: 'https://wonderhop.io/',
+    payload: { seed: day, modes: [...WONDERHOPS_MODES] },
+  }
+  const fullSheet = {
+    ...seedOnly,
+    payload: {
+      seed: day,
+      modes: [...WONDERHOPS_MODES],
+      prompts: {
+        sky: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...skyPrompt, id: `sky-${i}` })),
+        abyss: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...abyssPrompt, id: `abyss-${i}` })),
+        past: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...timePrompt, id: `past-${i}` })),
+        future: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...timePrompt, id: `future-${i}` })),
+      },
+    },
+  }
+
+  try {
+    await mkdir(path.join(dir, '.publisher-editions', 'wonderhops'), { recursive: true })
+    await writeFile(path.join(dir, '.publisher-editions', 'wonderhops', `${day}.json`), JSON.stringify(seedOnly))
+    process.chdir(dir)
+    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role-key'
+
+    // 1. Local seed-only + archive seed-only -> falls through to complete same-date Supabase fallback
+    let supabasePayload: unknown = fullSheet
+    t.mock.method(supabaseAdmin, 'from', () => ({
+      select: () => ({
+        eq: () => ({
+          eq: () => ({
+            maybeSingle: async () => ({ data: { payload: supabasePayload }, error: null }),
+          }),
+        }),
+      }),
+    }))
+    globalThis.fetch = async () =>
+      new Response(JSON.stringify(seedOnly), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+
+    const resolved = await wonderhopsForDay(day)
+    assert.equal(resolved.date, day)
+    for (const mode of WONDERHOPS_MODES) {
+      assert.equal(resolved.prompts[mode].length, WONDERHOPS_ROUNDS)
+    }
+
+    // 2. Seed-only across local, archive, and Supabase -> stays unavailable
+    supabasePayload = seedOnly
+    await assert.rejects(() => wonderhopsForDay(day), /waiting on a verified publisher prompt source/i)
+  } finally {
+    process.chdir(origCwd)
+    globalThis.fetch = origFetch
+    if (origUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = origUrl
+    if (origKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = origKey
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
 test('formatWonderhopsShare and formatWonderhopsDayShare format single and multi-direction shares', () => {
   const skyRun = replayWonderhops(
     'sky',
@@ -377,4 +452,54 @@ test('wonderhopsRunDone and mergeWonderhopsSavedRun preserve legacy saves and mu
   assert.equal(merged.firstMode, 'sky')
   assert.equal(merged.runs?.sky?.answers.length, WONDERHOPS_ROUNDS)
   assert.equal(merged.runs?.abyss?.answers.length, WONDERHOPS_ROUNDS)
+})
+
+test('2026-12-13 Wonderhop archive rejects unlisted retry, accepts valid alias, awards 100 for petphone on Future Q2, and keeps first direction ranked', async () => {
+  const puzzle = await wonderhopsForDay('2026-12-13')
+  const futureQ2 = puzzle.prompts.future[1]!
+
+  const rejected = scoreWonderhopsAnswer(futureQ2, 'future', 'zzqa-unlisted-gadget')
+  assert.equal(rejected.accepted, false)
+  assert.equal(rejected.score, 0)
+  assert.match(rejected.detail, /dated archive/i)
+
+  const aliasHit = scoreWonderhopsAnswer(futureQ2, 'future', 'furbo')
+  assert.equal(aliasHit.accepted, true)
+  assert.equal(aliasHit.matchedLabel, 'Pet camera')
+  assert.ok(aliasHit.score > 0)
+
+  const offList = scoreWonderhopsAnswer(futureQ2, 'future', 'petphone')
+  assert.equal(offList.accepted, true)
+  assert.equal(offList.matchedLabel, 'petphone')
+  assert.equal(offList.tier, 'parfait')
+  assert.equal(offList.score, 100)
+
+  // Server sync preserves first completed direction as ranked while retaining local extra directions
+  const skySeven = puzzle.prompts.sky.map((p) => p.entries[0]!.label)
+  const futureSeven = puzzle.prompts.future.map((p) => p.entries[0]!.label)
+  const skyReplay = replayWonderhops('sky', skySeven, puzzle.prompts.sky)
+  const futureReplay = replayWonderhops('future', futureSeven, puzzle.prompts.future)
+  assert.ok(skyReplay.score > 0 && skyReplay.score <= WONDERHOPS_MAX_SCORE)
+  assert.ok(futureReplay.score > 0 && futureReplay.score <= WONDERHOPS_MAX_SCORE)
+  const synced = mergeWonderhopsSavedRun(
+    {
+      firstMode: 'sky',
+      mode: 'sky',
+      answers: skySeven,
+      seconds: 35,
+      runs: {
+        sky: { answers: skySeven, seconds: 35 },
+        future: { answers: futureSeven, seconds: 44 },
+      },
+    },
+    {
+      score: skyReplay.score,
+      stats: { seconds: 35 },
+      moves: { mode: 'sky', answers: skySeven },
+    },
+  )
+  assert.equal(synced.firstMode, 'sky')
+  assert.equal(synced.mode, 'sky')
+  assert.deepEqual(synced.answers, skySeven)
+  assert.equal(synced.runs?.future?.answers.length, WONDERHOPS_ROUNDS)
 })

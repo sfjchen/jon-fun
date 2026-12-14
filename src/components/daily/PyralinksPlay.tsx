@@ -15,18 +15,23 @@ import {
   PYRALINKS_DEFAULT_MAX_GUESSES,
   PYRALINKS_EDGES,
   PYRALINKS_ROWS,
+  attemptPyralinksSwap,
+  brokenEdgesFromRejected,
   childIndices,
   computeGroupSwap,
-  connectedMarkedEdges,
-  evaluatePyralinksGuess,
+  evaluatePyralinksExpressions,
   formatPyralinksShare,
+  greenEdgesForVerified,
+  immovableNodesForPuzzle,
   lockedNodesFromEdges,
-  parentIndex,
+  pyralinksCanonicalExpressionStates,
   pyralinksExpressionStates,
   pyralinksLinkStates,
+  recordRejectedPairings,
   replayPyralinks,
   seededShuffleIndices,
   type PyralinksMove,
+  type PyralinksRejectedPairings,
 } from '@/lib/pyralinks'
 
 type Props = {
@@ -50,7 +55,10 @@ type SavedPyralinksState = {
   guesses?: number
   guessHistory?: GuessSummary[]
   guessEdges?: number[][]
+  guessExpressions?: number[][]
   verifiedGreen?: number[]
+  verifiedExpressions?: number[]
+  rejectedPairings?: PyralinksRejectedPairings
   seconds?: number
   over?: boolean
   failed?: boolean
@@ -100,13 +108,14 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
     guesses: 0,
     guessHistory: [] as GuessSummary[],
     guessEdges: [] as number[][],
+    guessExpressions: [] as number[][],
     verifiedGreen: new Set<number>(),
+    verifiedExpressions: new Set<number>(),
+    rejectedPairings: { wordEdges: [], mathExprs: [] } as PyralinksRejectedPairings,
     seconds: 0,
     solved: false,
     failed: false,
     markedEdges: new Set<number>(),
-    greenEdges: new Set<number>(),
-    brokenEdges: new Set<number>(),
   }
   if (typeof window === 'undefined') return initial
   try {
@@ -119,8 +128,12 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
     const failed = Boolean(parsed.over && parsed.failed && !solved)
     const finished = solved || failed
     const validEdge = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 14
+    const validExpr = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= 6
     const guessEdges = Array.isArray(parsed.guessEdges)
       ? parsed.guessEdges.filter((row): row is number[] => Array.isArray(row)).map((row) => row.filter(validEdge))
+      : []
+    const guessExpressions = Array.isArray(parsed.guessExpressions)
+      ? parsed.guessExpressions.filter((row): row is number[] => Array.isArray(row)).map((row) => row.filter(validExpr))
       : []
     const verifiedGreen = new Set<number>(
       solved
@@ -131,11 +144,40 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
             ? guessEdges[guessEdges.length - 1]!
             : (parsed.green ?? []).filter(validEdge),
     )
-    const green = new Set<number>(
-      finished ? Array.from({ length: 14 }, (_, i) => i + 1) : (parsed.green ?? []).filter(validEdge),
+    const verifiedExpressions = new Set<number>(
+      solved
+        ? [0, 1, 2, 3, 4, 5, 6]
+        : Array.isArray(parsed.verifiedExpressions)
+          ? parsed.verifiedExpressions.filter(validExpr)
+          : guessExpressions.length > 0
+            ? guessExpressions[guessExpressions.length - 1]!
+            : puzzle.category === 'pyrithmeticPlus'
+              ? Array.from({ length: 7 }, (_, p) => p).filter(
+                  (p) => verifiedGreen.has(2 * p + 1) && verifiedGreen.has(2 * p + 2),
+                )
+              : [],
     )
+    const currentArrangement = failed ? Array.from({ length: 15 }, (_, i) => i) : replayed.arrangement
+    const green = finished
+      ? new Set(Array.from({ length: 14 }, (_, i) => i + 1))
+      : greenEdgesForVerified(puzzle, currentArrangement, verifiedGreen, verifiedExpressions)
     const marked = new Set<number>(finished ? [] : (parsed.marked ?? []).filter((n) => validEdge(n) && !green.has(n)))
-    const broken = new Set<number>(finished ? [] : (parsed.broken ?? []).filter((n) => validEdge(n) && !green.has(n)))
+    const rejectedPairings: PyralinksRejectedPairings = parsed.rejectedPairings
+      ? {
+          wordEdges: Array.isArray(parsed.rejectedPairings.wordEdges)
+            ? parsed.rejectedPairings.wordEdges.filter((s): s is string => typeof s === 'string')
+            : [],
+          mathExprs: Array.isArray(parsed.rejectedPairings.mathExprs)
+            ? parsed.rejectedPairings.mathExprs.filter((s): s is string => typeof s === 'string')
+            : [],
+        }
+      : !finished && Array.isArray(parsed.broken) && parsed.broken.length > 0
+        ? recordRejectedPairings(
+            puzzle,
+            currentArrangement,
+            new Set(Array.from({ length: 14 }, (_, i) => i + 1).filter((e) => !parsed.broken!.includes(e))),
+          )
+        : { wordEdges: [], mathExprs: [] }
     const guessHistory = Array.isArray(parsed.guessHistory)
       ? parsed.guessHistory.filter(
           (g): g is GuessSummary => Boolean(g) && typeof g.green === 'number' && typeof g.broken === 'number',
@@ -144,18 +186,19 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
     const guesses =
       typeof parsed.guesses === 'number' && parsed.guesses >= 0 ? parsed.guesses : solved ? 1 : failed ? maxGuesses : 0
     return {
-      arrangement: failed ? Array.from({ length: 15 }, (_, i) => i) : replayed.arrangement,
+      arrangement: currentArrangement,
       swaps: parsed.moves,
       guesses,
       guessHistory,
       guessEdges,
+      guessExpressions,
       verifiedGreen,
+      verifiedExpressions,
+      rejectedPairings,
       seconds: typeof parsed.seconds === 'number' && parsed.seconds >= 0 ? parsed.seconds : 0,
       solved,
       failed,
       markedEdges: marked,
-      greenEdges: green,
-      brokenEdges: broken,
     }
   } catch {
     return initial
@@ -172,19 +215,21 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   const [guesses, setGuesses] = useState<number>(() => restored.guesses)
   const [guessHistory, setGuessHistory] = useState<GuessSummary[]>(() => restored.guessHistory)
   const [guessEdges, setGuessEdges] = useState<number[][]>(() => restored.guessEdges)
+  const [guessExpressions, setGuessExpressions] = useState<number[][]>(() => restored.guessExpressions)
   const [verifiedGreen, setVerifiedGreen] = useState<Set<number>>(() => restored.verifiedGreen)
+  const [verifiedExpressions, setVerifiedExpressions] = useState<Set<number>>(() => restored.verifiedExpressions)
+  const [rejectedPairings, setRejectedPairings] = useState<PyralinksRejectedPairings>(() => restored.rejectedPairings)
   const [seconds, setSeconds] = useState<number>(() => restored.seconds)
   const [solved, setSolved] = useState<boolean>(() => restored.solved)
   const [failed, setFailed] = useState<boolean>(() => restored.failed)
   const [markedEdges, setMarkedEdges] = useState<Set<number>>(() => restored.markedEdges)
-  const [greenEdges, setGreenEdges] = useState<Set<number>>(() => restored.greenEdges)
-  const [brokenEdges, setBrokenEdges] = useState<Set<number>>(() => restored.brokenEdges)
 
   const [selected, setSelected] = useState<number | null>(null)
   const [hovered, setHovered] = useState<number | null>(null)
   const [justSwapped, setJustSwapped] = useState<Set<number> | null>(null)
   const [statusMessage, setStatusMessage] = useState<string>('')
   const [copied, setCopied] = useState(false)
+  const [includeTimeAndSwaps, setIncludeTimeAndSwaps] = useState(true)
 
   // Viewport fit, zoom & pan state
   const viewportRef = useRef<HTMLDivElement>(null)
@@ -209,8 +254,48 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     origPanX: number
     origPanY: number
   } | null>(null)
+  const activePointersRef = useRef<Map<number, { x: number; y: number }>>(new Map())
+  const pinchRef = useRef<{
+    startDist: number
+    startZoom: number
+    startPanX: number
+    startPanY: number
+    midX: number
+    midY: number
+  } | null>(null)
+  const touchPinchRef = useRef<{
+    startDist: number
+    startZoom: number
+    startPanX: number
+    startPanY: number
+    midX: number
+    midY: number
+  } | null>(null)
+  const pinchSuppressedRef = useRef<boolean>(false)
+  const tileDragCancelRef = useRef<(() => void) | null>(null)
+
+  const greenEdges = useMemo(
+    () =>
+      solved || failed
+        ? new Set(Array.from({ length: 14 }, (_, i) => i + 1))
+        : greenEdgesForVerified(puzzle, arrangement, verifiedGreen, verifiedExpressions),
+    [arrangement, failed, puzzle, solved, verifiedExpressions, verifiedGreen],
+  )
+
+  const brokenEdges = useMemo(
+    () =>
+      solved || failed ? new Set<number>() : brokenEdgesFromRejected(puzzle, arrangement, greenEdges, rejectedPairings),
+    [arrangement, failed, greenEdges, puzzle, rejectedPairings, solved],
+  )
 
   const lockedNodes = useMemo(() => lockedNodesFromEdges(greenEdges), [greenEdges])
+  const immovableNodes = useMemo(
+    () =>
+      solved || failed
+        ? new Set(Array.from({ length: 15 }, (_, i) => i))
+        : immovableNodesForPuzzle(puzzle, arrangement, greenEdges, verifiedExpressions),
+    [arrangement, failed, greenEdges, puzzle, solved, verifiedExpressions],
+  )
 
   useEffect(() => {
     const el = viewportRef.current
@@ -239,10 +324,10 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     (x: number, y: number, scale: number) => {
       const scaledW = BOARD_W * scale
       const scaledH = BOARD_H * scale
-      const minX = Math.min(0, viewportSize.w - scaledW - 12)
-      const maxX = Math.max(0, (viewportSize.w - scaledW) / 2)
-      const minY = Math.min(0, viewportSize.h - scaledH - 12)
-      const maxY = Math.max(0, (viewportSize.h - scaledH) / 2)
+      const minX = scaledW <= viewportSize.w ? 0 : viewportSize.w - scaledW - 8
+      const maxX = 0
+      const minY = scaledH <= viewportSize.h ? 0 : viewportSize.h - scaledH - 8
+      const maxY = 0
       return {
         x: Math.max(minX, Math.min(maxX, x)),
         y: Math.max(minY, Math.min(maxY, y)),
@@ -273,7 +358,10 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
         guesses,
         guessHistory,
         guessEdges,
+        guessExpressions,
         verifiedGreen: [...verifiedGreen],
+        verifiedExpressions: [...verifiedExpressions],
+        rejectedPairings,
         seconds,
         over: solved || failed,
         failed,
@@ -291,13 +379,16 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     failed,
     greenEdges,
     guessEdges,
+    guessExpressions,
     guessHistory,
     guesses,
     markedEdges,
+    rejectedPairings,
     seconds,
     solved,
     storageKey,
     swaps,
+    verifiedExpressions,
     verifiedGreen,
   ])
 
@@ -317,44 +408,34 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   const performSwap = useCallback(
     (fromIdx: number, toIdx: number) => {
       if (solved || failed) return
-      const res = computeGroupSwap(arrangement, fromIdx, toIdx, markedEdges, lockedNodes)
+      const res = attemptPyralinksSwap(
+        puzzle,
+        arrangement,
+        fromIdx,
+        toIdx,
+        markedEdges,
+        greenEdges,
+        verifiedExpressions,
+      )
       if (!res.ok) {
         setStatusMessage(res.reason)
         return
       }
-      const groupMarked = connectedMarkedEdges(fromIdx, markedEdges)
-      const isGroupMove = groupMarked.length > 0 && res.swaps.length > 1
-      const recordedMove: PyralinksMove = isGroupMove
-        ? { from: fromIdx, to: toIdx, marked: groupMarked }
-        : res.swaps[0]!
+      const recordedMove = res.move ?? res.swaps[0]!
+      const isGroupMove = !Array.isArray(recordedMove)
       setArrangement(res.arrangement)
       setSwaps((prev) => [...prev, recordedMove])
       setMarkedEdges(res.markedEdges)
-      setBrokenEdges((prev) => {
-        if (prev.size === 0) return prev
-        const movedSet = new Set(res.movedSlots)
-        const next = new Set<number>()
-        for (const c of prev) {
-          if (!movedSet.has(c) && !movedSet.has(parentIndex(c))) next.add(c)
-        }
-        return next
-      })
       setSelected(null)
       setStatusMessage(isGroupMove ? `Moved linked group (${res.movedSlots.length} tiles, 1 swap).` : '')
       triggerSwapAnim(res.movedSlots)
     },
-    [arrangement, failed, lockedNodes, markedEdges, solved, triggerSwapAnim],
+    [arrangement, failed, greenEdges, markedEdges, puzzle, solved, triggerSwapAnim, verifiedExpressions],
   )
 
   const handleToggleEdge = useCallback(
     (childIdx: number) => {
       if (solved || failed || greenEdges.has(childIdx)) return
-      setBrokenEdges((prev) => {
-        if (!prev.has(childIdx)) return prev
-        const next = new Set(prev)
-        next.delete(childIdx)
-        return next
-      })
       setMarkedEdges((prev) => {
         const next = new Set(prev)
         if (next.has(childIdx)) next.delete(childIdx)
@@ -368,22 +449,27 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   const handleGuess = useCallback(() => {
     if (solved || failed) return
     const nextGuesses = guesses + 1
-    const evaluation = evaluatePyralinksGuess(puzzle, arrangement)
+    const evaluation = evaluatePyralinksExpressions(puzzle, arrangement)
     setGuesses(nextGuesses)
     setSelected(null)
 
     const nextGreen = new Set(greenEdges)
     for (const c of evaluation.greenEdges) nextGreen.add(c)
+    const nextExpressions = new Set(verifiedExpressions)
+    for (const expr of evaluation.matchedExpressions.values()) nextExpressions.add(expr)
+
+    const nextRejected = recordRejectedPairings(puzzle, arrangement, nextGreen, rejectedPairings)
+    setRejectedPairings(nextRejected)
 
     const nextHistory = [...guessHistory, { green: nextGreen.size, broken: evaluation.brokenEdges.size }]
     setGuessHistory(nextHistory)
     setGuessEdges((prev) => [...prev, [...nextGreen]])
+    setGuessExpressions((prev) => [...prev, [...nextExpressions]])
     setVerifiedGreen(nextGreen)
+    setVerifiedExpressions(nextExpressions)
 
     if (evaluation.solved) {
-      setGreenEdges(nextGreen)
       setMarkedEdges(new Set())
-      setBrokenEdges(new Set())
       setSolved(true)
       setStatusMessage(
         `Solved in ${nextGuesses} ${nextGuesses === 1 ? 'guess' : 'guesses'} · ${formatTime(seconds)} · ${swaps.length} ${swaps.length === 1 ? 'swap' : 'swaps'}!`,
@@ -399,12 +485,9 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     } else if (nextGuesses >= maxGuesses) {
       setFailed(true)
       setArrangement(Array.from({ length: 15 }, (_, i) => i))
-      setGreenEdges(new Set(Array.from({ length: 14 }, (_, i) => i + 1)))
       setMarkedEdges(new Set())
-      setBrokenEdges(new Set())
       setStatusMessage(`Out of guesses (${maxGuesses}/${maxGuesses}) — showing the solution.`)
     } else {
-      setGreenEdges(nextGreen)
       setMarkedEdges((prev) => {
         const next = new Set<number>()
         for (const c of prev) {
@@ -412,7 +495,6 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
         }
         return next
       })
-      setBrokenEdges(evaluation.brokenEdges)
       const left = maxGuesses - nextGuesses
       setStatusMessage(
         `${nextGreen.size}/14 links green — ${evaluation.brokenEdges.size} broken ${
@@ -420,7 +502,21 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
         } shown in red (${left} ${left === 1 ? 'guess' : 'guesses'} left).`,
       )
     }
-  }, [arrangement, dailyDay, failed, greenEdges, guessHistory, guesses, maxGuesses, puzzle, seconds, solved, swaps])
+  }, [
+    arrangement,
+    dailyDay,
+    failed,
+    greenEdges,
+    guessHistory,
+    guesses,
+    maxGuesses,
+    puzzle,
+    rejectedPairings,
+    seconds,
+    solved,
+    swaps,
+    verifiedExpressions,
+  ])
 
   const handleUndo = useCallback(() => {
     if (solved || failed || swaps.length === 0) return
@@ -431,7 +527,13 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     for (let i = 1; i < 15; i += 1) {
       if (arrangement[i] !== prev.arrangement[i]) touched.push(i)
     }
-    if (touched.some((slot) => lockedNodes.has(slot))) {
+    if (puzzle.category === 'pyrithmeticPlus') {
+      const prevGreen = greenEdgesForVerified(puzzle, prev.arrangement, new Set(), verifiedExpressions)
+      if (prevGreen.size < verifiedExpressions.size * 2) {
+        setStatusMessage('Cannot undo a tile locked by a green link.')
+        return
+      }
+    } else if (touched.some((slot) => lockedNodes.has(slot))) {
       setStatusMessage('Cannot undo a tile locked by a green link.')
       return
     }
@@ -456,26 +558,19 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     }
     setArrangement(prev.arrangement)
     setSwaps(nextMoves)
-    setBrokenEdges((cur) => {
-      if (cur.size === 0) return cur
-      const touchedSet = new Set(touched)
-      const next = new Set<number>()
-      for (const c of cur) {
-        if (!touchedSet.has(c) && !touchedSet.has(parentIndex(c))) next.add(c)
-      }
-      return next
-    })
     setSelected(null)
     setStatusMessage('')
     triggerSwapAnim(touched)
-  }, [arrangement, failed, greenEdges, lockedNodes, puzzle, solved, swaps, triggerSwapAnim])
+  }, [arrangement, failed, greenEdges, lockedNodes, puzzle, solved, swaps, triggerSwapAnim, verifiedExpressions])
 
   const shareStates = useMemo(
     () =>
       puzzle.category === 'pyrithmeticPlus'
-        ? pyralinksExpressionStates(guessEdges, solved, guesses, verifiedGreen)
+        ? guessExpressions.length > 0 || verifiedExpressions.size > 0
+          ? pyralinksCanonicalExpressionStates(guessExpressions, solved, guesses, verifiedExpressions)
+          : pyralinksExpressionStates(guessEdges, solved, guesses, verifiedGreen)
         : pyralinksLinkStates(guessEdges, solved, guesses, verifiedGreen),
-    [guessEdges, guesses, puzzle.category, solved, verifiedGreen],
+    [guessEdges, guessExpressions, guesses, puzzle.category, solved, verifiedExpressions, verifiedGreen],
   )
 
   const handleShare = useCallback(async () => {
@@ -487,6 +582,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       maxGuesses,
       swaps: swaps.length,
       timeText: formatTime(seconds),
+      includeTimeAndSwaps,
       linkStates: shareStates,
     })
     try {
@@ -496,7 +592,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     } catch {
       // Clipboard unavailable
     }
-  }, [dailyDay, guesses, maxGuesses, puzzle.category, seconds, shareStates, solved, swaps.length])
+  }, [dailyDay, guesses, includeTimeAndSwaps, maxGuesses, puzzle.category, seconds, shareStates, solved, swaps.length])
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -516,7 +612,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   const hitTestTile = useCallback(
     (clientX: number, clientY: number, excludeIdx: number): number | null => {
       for (let i = 1; i < 15; i += 1) {
-        if (i === excludeIdx || lockedNodes.has(i)) continue
+        if (i === excludeIdx || immovableNodes.has(i)) continue
         const el = tileRefs.current[i]
         if (!el) continue
         const r = el.getBoundingClientRect()
@@ -526,21 +622,76 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       }
       return null
     },
-    [lockedNodes],
+    [immovableNodes],
+  )
+
+  const beginPinch = useCallback(
+    (x1: number, y1: number, x2: number, y2: number) => {
+      tileDragCancelRef.current?.()
+      tileDragCancelRef.current = null
+      panDragRef.current = null
+      pinchSuppressedRef.current = true
+      setDragState(null)
+      setSelected(null)
+      const rect = viewportRef.current?.getBoundingClientRect()
+      const midX = (x1 + x2) / 2 - (rect?.left ?? 0)
+      const midY = (y1 + y2) / 2 - (rect?.top ?? 0)
+      return {
+        startDist: Math.max(8, Math.hypot(x2 - x1, y2 - y1)),
+        startZoom: zoom,
+        startPanX: pan.x,
+        startPanY: pan.y,
+        midX,
+        midY,
+      }
+    },
+    [pan.x, pan.y, zoom],
+  )
+
+  const updatePinch = useCallback(
+    (
+      state: { startDist: number; startZoom: number; startPanX: number; startPanY: number; midX: number; midY: number },
+      x1: number,
+      y1: number,
+      x2: number,
+      y2: number,
+    ) => {
+      const dist = Math.max(8, Math.hypot(x2 - x1, y2 - y1))
+      const nextZoom = Math.max(0.85, Math.min(2.5, state.startZoom * (dist / state.startDist)))
+      const startScale = fitScale * state.startZoom
+      const nextScale = fitScale * nextZoom
+      const rect = viewportRef.current?.getBoundingClientRect()
+      const curMidX = (x1 + x2) / 2 - (rect?.left ?? 0)
+      const curMidY = (y1 + y2) / 2 - (rect?.top ?? 0)
+      const startBaseX = Math.max(0, (viewportSize.w - BOARD_W * startScale) / 2)
+      const startBaseY = Math.max(0, (viewportSize.h - BOARD_H * startScale) / 2)
+      const nextBaseX = Math.max(0, (viewportSize.w - BOARD_W * nextScale) / 2)
+      const nextBaseY = Math.max(0, (viewportSize.h - BOARD_H * nextScale) / 2)
+      const boardX = (state.midX - startBaseX - state.startPanX) / startScale
+      const boardY = (state.midY - startBaseY - state.startPanY) / startScale
+      const rawPanX = curMidX - nextBaseX - boardX * nextScale
+      const rawPanY = curMidY - nextBaseY - boardY * nextScale
+      setZoom(nextZoom)
+      setPan(nextZoom <= 1 ? { x: 0, y: 0 } : clampPan(rawPanX, rawPanY, nextScale))
+    },
+    [clampPan, fitScale, viewportSize.h, viewportSize.w],
   )
 
   const handleTilePointerDown = useCallback(
     (e: React.PointerEvent<HTMLButtonElement>, idx: number) => {
-      if (solved || failed || idx === 0 || lockedNodes.has(idx)) return
+      if (solved || failed || idx === 0 || immovableNodes.has(idx)) return
+      if (pinchSuppressedRef.current || activePointersRef.current.size >= 2) return
       e.stopPropagation()
       const pointerId = e.pointerId
       const startX = e.clientX
       const startY = e.clientY
       let moved = false
+      let cancelled = false
       let latestOver: number | null = null
 
       const onMove = (ev: PointerEvent) => {
-        if (ev.pointerId !== pointerId) return
+        if (ev.pointerId !== pointerId || cancelled) return
+        if (pinchSuppressedRef.current || activePointersRef.current.size >= 2) return
         const dx = ev.clientX - startX
         const dy = ev.clientY - startY
         if (!moved && Math.hypot(dx, dy) > 6) {
@@ -561,12 +712,21 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
         window.removeEventListener('pointermove', onMove)
         window.removeEventListener('pointerup', onUp)
         window.removeEventListener('pointercancel', onUp)
+        if (tileDragCancelRef.current === cancel) tileDragCancelRef.current = null
       }
+
+      const cancel = () => {
+        cancelled = true
+        cleanup()
+        setDragState(null)
+      }
+      tileDragCancelRef.current = cancel
 
       const onUp = (ev: PointerEvent) => {
         if (ev.pointerId !== pointerId) return
         cleanup()
         setDragState(null)
+        if (cancelled || pinchSuppressedRef.current) return
         if (moved) {
           const dropIdx = hitTestTile(ev.clientX, ev.clientY, idx) ?? latestOver
           if (dropIdx !== null && dropIdx !== idx) {
@@ -589,11 +749,83 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       window.addEventListener('pointerup', onUp)
       window.addEventListener('pointercancel', onUp)
     },
-    [effectiveScale, failed, hitTestTile, lockedNodes, performSwap, selected, solved],
+    [effectiveScale, failed, hitTestTile, immovableNodes, performSwap, selected, solved],
   )
+
+  const handleViewportPointerDownCapture = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (activePointersRef.current.size >= 2) {
+        const pts = [...activePointersRef.current.values()]
+        pinchRef.current = beginPinch(pts[0]!.x, pts[0]!.y, pts[1]!.x, pts[1]!.y)
+      }
+    },
+    [beginPinch],
+  )
+
+  useEffect(() => {
+    const onWindowPointerMove = (e: PointerEvent) => {
+      if (!activePointersRef.current.has(e.pointerId)) return
+      activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (pinchRef.current && activePointersRef.current.size >= 2) {
+        const pts = [...activePointersRef.current.values()]
+        updatePinch(pinchRef.current, pts[0]!.x, pts[0]!.y, pts[1]!.x, pts[1]!.y)
+      }
+    }
+    const onWindowPointerEnd = (e: PointerEvent) => {
+      if (!activePointersRef.current.has(e.pointerId)) return
+      activePointersRef.current.delete(e.pointerId)
+      if (activePointersRef.current.size < 2) {
+        pinchRef.current = null
+      }
+      if (activePointersRef.current.size === 0 && !touchPinchRef.current) {
+        pinchSuppressedRef.current = false
+      }
+    }
+    window.addEventListener('pointermove', onWindowPointerMove)
+    window.addEventListener('pointerup', onWindowPointerEnd)
+    window.addEventListener('pointercancel', onWindowPointerEnd)
+    return () => {
+      window.removeEventListener('pointermove', onWindowPointerMove)
+      window.removeEventListener('pointerup', onWindowPointerEnd)
+      window.removeEventListener('pointercancel', onWindowPointerEnd)
+    }
+  }, [updatePinch])
+
+  const handleViewportTouchStart = useCallback(
+    (e: React.TouchEvent<HTMLDivElement>) => {
+      if (e.touches.length < 2) return
+      if (activePointersRef.current.size >= 2) return
+      const t0 = e.touches[0]!
+      const t1 = e.touches[1]!
+      touchPinchRef.current = beginPinch(t0.clientX, t0.clientY, t1.clientX, t1.clientY)
+    },
+    [beginPinch],
+  )
+
+  const handleViewportTouchMove = useCallback(
+    (e: React.TouchEvent<HTMLDivElement>) => {
+      if (e.touches.length < 2 || !touchPinchRef.current || activePointersRef.current.size >= 2) return
+      if (e.cancelable) e.preventDefault()
+      const t0 = e.touches[0]!
+      const t1 = e.touches[1]!
+      updatePinch(touchPinchRef.current, t0.clientX, t0.clientY, t1.clientX, t1.clientY)
+    },
+    [updatePinch],
+  )
+
+  const handleViewportTouchEnd = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length < 2) {
+      touchPinchRef.current = null
+    }
+    if (e.touches.length === 0 && activePointersRef.current.size === 0) {
+      pinchSuppressedRef.current = false
+    }
+  }, [])
 
   const handleViewportPointerDown = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
+      if (pinchSuppressedRef.current || activePointersRef.current.size >= 2) return
       if (e.target !== e.currentTarget && (e.target as HTMLElement).closest('button')) return
       panDragRef.current = {
         pointerId: e.pointerId,
@@ -608,6 +840,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
 
   const handleViewportPointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
+      if (pinchRef.current) return
       const p = panDragRef.current
       if (!p || p.pointerId !== e.pointerId) return
       const next = clampPan(p.origPanX + (e.clientX - p.startX), p.origPanY + (e.clientY - p.startY), effectiveScale)
@@ -624,7 +857,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
 
   const adjustZoom = useCallback(
     (nextZoom: number) => {
-      const clamped = Math.max(0.85, Math.min(2, nextZoom))
+      const clamped = Math.max(0.85, Math.min(2.5, nextZoom))
       setZoom(clamped)
       if (clamped === 1) setPan({ x: 0, y: 0 })
       else setPan((prev) => clampPan(prev.x, prev.y, fitScale * clamped))
@@ -719,15 +952,22 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       <div className="relative flex flex-col gap-2">
         <div
           ref={viewportRef}
+          onPointerDownCapture={handleViewportPointerDownCapture}
           onPointerDown={handleViewportPointerDown}
           onPointerMove={handleViewportPointerMove}
           onPointerUp={handleViewportPointerUp}
           onPointerCancel={handleViewportPointerUp}
+          onTouchStart={handleViewportTouchStart}
+          onTouchMove={handleViewportTouchMove}
+          onTouchEnd={handleViewportTouchEnd}
+          onTouchCancel={handleViewportTouchEnd}
           onWheel={(e) => {
             if (Math.abs(e.deltaY) < 4) return
             e.preventDefault()
             adjustZoom(zoom + (e.deltaY < 0 ? 0.15 : -0.15))
           }}
+          data-zoom={zoom.toFixed(3)}
+          data-scale={effectiveScale.toFixed(3)}
           style={{ touchAction: 'none' }}
           className="relative h-[260px] w-full overflow-hidden rounded-xl border border-[#3a3a3a]/80 bg-[#190514] select-none sm:h-[380px]"
         >
@@ -896,6 +1136,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
               const isRoot = idx === 0
               const isSelected = selected === idx
               const isLocked = lockedNodes.has(idx)
+              const isImmovable = immovableNodes.has(idx)
               const isSwapped = justSwapped !== null && justSwapped.has(idx)
               const isDragging = dragState?.fromIdx === idx
               const isDropTarget = dragState?.overIdx === idx
@@ -937,11 +1178,11 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
                         : isSelected
                           ? 'border-[#f97316] bg-[#46133a] text-white shadow-[0_0_0_3px_rgba(249,115,22,0.35),0_4px_12px_rgba(0,0,0,0.45)]'
                           : isLocked
-                            ? 'cursor-default border-[#22c55e]/80 bg-[#12351a] text-[#dcfce7] shadow-[0_3px_0_rgba(0,0,0,0.45)]'
+                            ? `${isImmovable ? 'cursor-default' : 'cursor-grab'} border-[#22c55e]/80 bg-[#12351a] text-[#dcfce7] shadow-[0_3px_0_rgba(0,0,0,0.45)]`
                             : 'cursor-grab border-[#3a3a3a] bg-[#320b29] text-[#f5eef3] shadow-[0_3px_0_rgba(0,0,0,0.45)] hover:border-[#cfc6cc]/50 hover:bg-[#3f1035]',
                   ].join(' ')}
                 >
-                  {isLocked && !isRoot && <LockIcon className="absolute top-1 right-1 h-2.5 w-2.5 text-[#22c55e]" />}
+                  {isImmovable && !isRoot && <LockIcon className="absolute top-1 right-1 h-2.5 w-2.5 text-[#22c55e]" />}
                   <span className={puzzle.category === 'pyrithmeticPlus' ? 'font-mono leading-tight' : 'leading-tight'}>
                     {node?.text}
                   </span>
@@ -963,9 +1204,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
           <div className="flex flex-wrap items-center justify-center gap-4 text-center">
             <div>
               <div className="text-[11px] tracking-wider text-[#cfc6cc] uppercase">Guesses</div>
-              <div className="font-mono text-lg font-bold text-[#f5eef3]">
-                {failed ? `X/${maxGuesses}` : `${guesses}/${maxGuesses}`}
-              </div>
+              <div className="font-mono text-lg font-bold text-[#f5eef3]">{`${guesses}/${maxGuesses}`}</div>
             </div>
             <div>
               <div className="text-[11px] tracking-wider text-[#cfc6cc] uppercase">Time</div>
@@ -1076,6 +1315,16 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
               })}
             </div>
           )}
+
+          <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#cfc6cc] select-none">
+            <input
+              type="checkbox"
+              checked={includeTimeAndSwaps}
+              onChange={(e) => setIncludeTimeAndSwaps(e.target.checked)}
+              className="h-3.5 w-3.5 accent-[#f97316]"
+            />
+            <span>Include time &amp; swaps in share</span>
+          </label>
 
           <button
             type="button"

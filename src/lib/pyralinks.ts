@@ -229,6 +229,43 @@ export function replayPyralinks(
   }
 }
 
+/** Checks whether a math operator is commutative (+ or ×). */
+export function isCommutativeMathOp(op: PyralinksOp | undefined): boolean {
+  return op === '+' || op === '×' || op === '*'
+}
+
+/** Builds a canonical key for a math expression, normalizing operand order for commutative operators. */
+export function mathExprKey(parentText: string, op: PyralinksOp, leftText: string, rightText: string): string {
+  if (isCommutativeMathOp(op)) {
+    const [a, b] = leftText <= rightText ? [leftText, rightText] : [rightText, leftText]
+    return `${parentText}|${op}|${a}|${b}`
+  }
+  return `${parentText}|${op}|${leftText}|${rightText}`
+}
+
+/** Checks whether a slot's math expression matches a canonical puzzle expression (allowing commutative swaps). */
+function mathExpressionMatchesCanonical(
+  puzzle: PyralinksPuzzle,
+  arrangement: readonly number[],
+  slotP: number,
+  canonG: number,
+): boolean {
+  const op = puzzle.operators?.[slotP]
+  const canonOp = puzzle.operators?.[canonG]
+  if (!op || op !== canonOp) return false
+  const [lc, rc] = childIndices(slotP)
+  const [cLc, cRc] = childIndices(canonG)
+  const pText = puzzle.nodes[arrangement[slotP]!]?.text
+  const lText = puzzle.nodes[arrangement[lc]!]?.text
+  const rText = puzzle.nodes[arrangement[rc]!]?.text
+  const cpText = puzzle.nodes[canonG]?.text
+  const clText = puzzle.nodes[cLc]?.text
+  const crText = puzzle.nodes[cRc]?.text
+  if (!pText || !lText || !rText || pText !== cpText) return false
+  if (lText === clText && rText === crText) return true
+  return isCommutativeMathOp(op) && lText === crText && rText === clText
+}
+
 /** Checks whether a node at `slot` matches the canonical puzzle node for that slot. */
 function slotMatchesCanonical(puzzle: PyralinksPuzzle, arrangement: readonly number[], slot: number): boolean {
   const placed = arrangement[slot]
@@ -239,17 +276,58 @@ function slotMatchesCanonical(puzzle: PyralinksPuzzle, arrangement: readonly num
   return false
 }
 
-/** Evaluates all 14 parent-child edges (keyed by childIdx 1..14) for an explicit guess. */
-export function evaluatePyralinksGuess(
+/**
+ * Evaluates all 14 parent-child edges and (for Pyrithmetic+) matched canonical expressions 0..6
+ * for an explicit guess. Math pyramids grade by whole expressions, allowing commutative child swaps.
+ */
+export function evaluatePyralinksExpressions(
   puzzle: PyralinksPuzzle,
   arrangement: readonly number[],
-): { greenEdges: Set<number>; brokenEdges: Set<number>; solved: boolean } {
+): {
+  greenEdges: Set<number>
+  brokenEdges: Set<number>
+  matchedExpressions: Map<number, number>
+  solved: boolean
+} {
   const greenEdges = new Set<number>()
   const brokenEdges = new Set<number>()
+  const matchedExpressions = new Map<number, number>()
   const fullSolved = isPyralinksSolved(puzzle, arrangement)
   if (fullSolved) {
     for (let c = 1; c < 15; c += 1) greenEdges.add(c)
-    return { greenEdges, brokenEdges, solved: true }
+    for (let p = 0; p < 7; p += 1) matchedExpressions.set(p, p)
+    return { greenEdges, brokenEdges, matchedExpressions, solved: true }
+  }
+  if (puzzle.category === 'pyrithmeticPlus') {
+    const usedCanon = new Set<number>()
+    for (let p = 0; p < 7; p += 1) {
+      if (mathExpressionMatchesCanonical(puzzle, arrangement, p, p)) {
+        matchedExpressions.set(p, p)
+        usedCanon.add(p)
+      }
+    }
+    for (let p = 0; p < 7; p += 1) {
+      if (matchedExpressions.has(p)) continue
+      for (let g = 0; g < 7; g += 1) {
+        if (usedCanon.has(g)) continue
+        if (mathExpressionMatchesCanonical(puzzle, arrangement, p, g)) {
+          matchedExpressions.set(p, g)
+          usedCanon.add(g)
+          break
+        }
+      }
+    }
+    for (let p = 0; p < 7; p += 1) {
+      const [lc, rc] = childIndices(p)
+      if (matchedExpressions.has(p)) {
+        greenEdges.add(lc)
+        greenEdges.add(rc)
+      } else {
+        brokenEdges.add(lc)
+        brokenEdges.add(rc)
+      }
+    }
+    return { greenEdges, brokenEdges, matchedExpressions, solved: false }
   }
   for (let c = 1; c < 15; c += 1) {
     const p = parentIndex(c)
@@ -257,7 +335,16 @@ export function evaluatePyralinksGuess(
     if (isCorrect) greenEdges.add(c)
     else brokenEdges.add(c)
   }
-  return { greenEdges, brokenEdges, solved: false }
+  return { greenEdges, brokenEdges, matchedExpressions, solved: false }
+}
+
+/** Evaluates all 14 parent-child edges (keyed by childIdx 1..14) for an explicit guess. */
+export function evaluatePyralinksGuess(
+  puzzle: PyralinksPuzzle,
+  arrangement: readonly number[],
+): { greenEdges: Set<number>; brokenEdges: Set<number>; solved: boolean } {
+  const { greenEdges, brokenEdges, solved } = evaluatePyralinksExpressions(puzzle, arrangement)
+  return { greenEdges, brokenEdges, solved }
 }
 
 /** Returns the set of tile indices locked in place (root 0 plus any endpoint of a green edge). */
@@ -266,6 +353,279 @@ export function lockedNodesFromEdges(greenEdges: ReadonlySet<number>): Set<numbe
   for (const c of greenEdges) {
     locked.add(parentIndex(c))
     locked.add(c)
+  }
+  return locked
+}
+
+export type PyralinksRejectedPairings = {
+  wordEdges: string[]
+  mathExprs: string[]
+}
+
+/**
+ * Computes which edges (1..14) on `arrangement` are currently green given the verified
+ * canonical math expressions (0..6) or verified word edges (1..14).
+ */
+export function greenEdgesForVerified(
+  puzzle: PyralinksPuzzle,
+  arrangement: readonly number[],
+  verifiedEdges: ReadonlySet<number>,
+  verifiedExpressions: ReadonlySet<number>,
+): Set<number> {
+  if (puzzle.category !== 'pyrithmeticPlus') {
+    return new Set(verifiedEdges)
+  }
+  const green = new Set<number>()
+  const used = new Set<number>()
+  for (let p = 0; p < 7; p += 1) {
+    if (verifiedExpressions.has(p) && mathExpressionMatchesCanonical(puzzle, arrangement, p, p)) {
+      const [lc, rc] = childIndices(p)
+      green.add(lc)
+      green.add(rc)
+      used.add(p)
+    }
+  }
+  for (let p = 0; p < 7; p += 1) {
+    const [lc, rc] = childIndices(p)
+    if (green.has(lc)) continue
+    for (const g of verifiedExpressions) {
+      if (used.has(g)) continue
+      if (mathExpressionMatchesCanonical(puzzle, arrangement, p, g)) {
+        green.add(lc)
+        green.add(rc)
+        used.add(g)
+        break
+      }
+    }
+  }
+  return green
+}
+
+/** Records any unverified pairings/expressions from a guess so they reappear as broken if restored later. */
+export function recordRejectedPairings(
+  puzzle: PyralinksPuzzle,
+  arrangement: readonly number[],
+  greenEdges: ReadonlySet<number>,
+  prev: PyralinksRejectedPairings = { wordEdges: [], mathExprs: [] },
+): PyralinksRejectedPairings {
+  if (puzzle.category === 'pyrithmeticPlus') {
+    const next = new Set(prev.mathExprs)
+    for (let p = 0; p < 7; p += 1) {
+      const [lc, rc] = childIndices(p)
+      if (greenEdges.has(lc) && greenEdges.has(rc)) continue
+      const op = puzzle.operators?.[p]
+      const pText = puzzle.nodes[arrangement[p]!]?.text
+      const lText = puzzle.nodes[arrangement[lc]!]?.text
+      const rText = puzzle.nodes[arrangement[rc]!]?.text
+      if (op && pText && lText && rText) {
+        next.add(mathExprKey(pText, op, lText, rText))
+      }
+    }
+    return { wordEdges: [...prev.wordEdges], mathExprs: [...next] }
+  }
+  const next = new Set(prev.wordEdges)
+  for (let c = 1; c < 15; c += 1) {
+    if (greenEdges.has(c)) continue
+    const pNode = arrangement[parentIndex(c)]!
+    const cNode = arrangement[c]!
+    next.add(`${pNode}:${cNode}`)
+  }
+  return { wordEdges: [...next], mathExprs: [...prev.mathExprs] }
+}
+
+/** Derives currently broken edges on `arrangement` from previously rejected pairings/expressions. */
+export function brokenEdgesFromRejected(
+  puzzle: PyralinksPuzzle,
+  arrangement: readonly number[],
+  greenEdges: ReadonlySet<number>,
+  rejected: PyralinksRejectedPairings,
+): Set<number> {
+  const broken = new Set<number>()
+  if (puzzle.category === 'pyrithmeticPlus') {
+    if (rejected.mathExprs.length === 0) return broken
+    const rejectedSet = new Set(rejected.mathExprs)
+    for (let p = 0; p < 7; p += 1) {
+      const [lc, rc] = childIndices(p)
+      if (greenEdges.has(lc) && greenEdges.has(rc)) continue
+      const op = puzzle.operators?.[p]
+      const pText = puzzle.nodes[arrangement[p]!]?.text
+      const lText = puzzle.nodes[arrangement[lc]!]?.text
+      const rText = puzzle.nodes[arrangement[rc]!]?.text
+      if (op && pText && lText && rText && rejectedSet.has(mathExprKey(pText, op, lText, rText))) {
+        broken.add(lc)
+        broken.add(rc)
+      }
+    }
+    return broken
+  }
+  if (rejected.wordEdges.length === 0) return broken
+  const rejectedSet = new Set(rejected.wordEdges)
+  for (let c = 1; c < 15; c += 1) {
+    if (greenEdges.has(c)) continue
+    const pNode = arrangement[parentIndex(c)]!
+    const cNode = arrangement[c]!
+    if (rejectedSet.has(`${pNode}:${cNode}`)) {
+      broken.add(c)
+    }
+  }
+  return broken
+}
+
+/**
+ * Checks whether all verified green math expressions remain satisfied after `nextArrangement`,
+ * allowing commutative child swaps (e.g. 86 = 47 + 39 -> 86 = 39 + 47) and whole non-root
+ * green subtree relocations while locking green relationships.
+ */
+function preservesVerifiedMathExpressions(
+  puzzle: PyralinksPuzzle,
+  nextArrangement: readonly number[],
+  verifiedExpressions: ReadonlySet<number>,
+): boolean {
+  if (verifiedExpressions.size === 0) return true
+  const after = greenEdgesForVerified(puzzle, nextArrangement, new Set(), verifiedExpressions)
+  return after.size === verifiedExpressions.size * 2
+}
+
+/** Collects green edges in the connected subtree below `rootSlot` (excluding `rootSlot`'s parent edge). */
+function greenSubtreeEdgesBelow(rootSlot: number, greenEdges: ReadonlySet<number>): number[] {
+  const out: number[] = []
+  const queue = [rootSlot]
+  while (queue.length > 0) {
+    const cur = queue.shift()!
+    if (cur >= 7) continue
+    const [lc, rc] = childIndices(cur)
+    if (greenEdges.has(lc)) {
+      out.push(lc)
+      queue.push(lc)
+    }
+    if (greenEdges.has(rc)) {
+      out.push(rc)
+      queue.push(rc)
+    }
+  }
+  return out
+}
+
+/**
+ * Computes a swap or linked-group move while respecting Pyralinks's locking rules:
+ * word pyramids lock verified endpoints in place, while math pyramids lock verified expressions
+ * as relationships (allowing commutative child swaps and whole non-root green subtree moves).
+ */
+export function attemptPyralinksSwap(
+  puzzle: PyralinksPuzzle,
+  arrangement: readonly number[],
+  fromIdx: number,
+  toIdx: number,
+  markedEdges: ReadonlySet<number>,
+  greenEdges: ReadonlySet<number>,
+  verifiedExpressions: ReadonlySet<number>,
+): GroupSwapResult & { move?: PyralinksMove } {
+  if (fromIdx === toIdx || fromIdx < 1 || fromIdx > 14 || toIdx < 1 || toIdx > 14) {
+    return { ok: false, reason: 'Select another unlocked tile to swap.' }
+  }
+  if (puzzle.category !== 'pyrithmeticPlus') {
+    const locked = lockedNodesFromEdges(greenEdges)
+    const res = computeGroupSwap(arrangement, fromIdx, toIdx, markedEdges, locked)
+    if (!res.ok) return res
+    const groupMarked = connectedMarkedEdges(fromIdx, markedEdges)
+    const isGroupMove = groupMarked.length > 0 && res.swaps.length > 1
+    return {
+      ...res,
+      move: isGroupMove ? { from: fromIdx, to: toIdx, marked: groupMarked } : res.swaps[0]!,
+    }
+  }
+
+  const locked = lockedNodesFromEdges(greenEdges)
+  if (!locked.has(fromIdx) && !locked.has(toIdx)) {
+    const res = computeGroupSwap(arrangement, fromIdx, toIdx, markedEdges, locked)
+    if (!res.ok) return res
+    const groupMarked = connectedMarkedEdges(fromIdx, markedEdges)
+    const isGroupMove = groupMarked.length > 0 && res.swaps.length > 1
+    return {
+      ...res,
+      move: isGroupMove ? { from: fromIdx, to: toIdx, marked: groupMarked } : res.swaps[0]!,
+    }
+  }
+
+  // Case 1: Swapping two sibling children of a commutative (+ or ×) verified green expression
+  const pFrom = parentIndex(fromIdx)
+  const pTo = parentIndex(toIdx)
+  if (
+    pFrom === pTo &&
+    greenEdges.has(fromIdx) &&
+    greenEdges.has(toIdx) &&
+    isCommutativeMathOp(puzzle.operators?.[pFrom])
+  ) {
+    const combinedMarked = new Set(markedEdges)
+    for (const e of greenSubtreeEdgesBelow(fromIdx, greenEdges)) combinedMarked.add(e)
+    for (const e of greenSubtreeEdgesBelow(toIdx, greenEdges)) combinedMarked.add(e)
+    const res = computeGroupSwap(arrangement, fromIdx, toIdx, combinedMarked, new Set([0]))
+    if (res.ok && preservesVerifiedMathExpressions(puzzle, res.arrangement, verifiedExpressions)) {
+      const nextGreen = greenEdgesForVerified(puzzle, res.arrangement, new Set(), verifiedExpressions)
+      const nextMarked = new Set<number>()
+      for (const e of res.markedEdges) {
+        if (!nextGreen.has(e)) nextMarked.add(e)
+      }
+      const groupMarked = connectedMarkedEdges(fromIdx, combinedMarked)
+      const isGroupMove = groupMarked.length > 0 && res.swaps.length > 1
+      return {
+        ...res,
+        markedEdges: nextMarked,
+        move: isGroupMove ? { from: fromIdx, to: toIdx, marked: groupMarked } : res.swaps[0]!,
+      }
+    }
+  }
+
+  // Case 2: Moving an unanchored non-root green subtree as a whole unit to another compatible slot
+  if (!greenEdges.has(fromIdx) && !greenEdges.has(toIdx)) {
+    const combinedMarked = new Set(markedEdges)
+    for (const e of greenSubtreeEdgesBelow(fromIdx, greenEdges)) combinedMarked.add(e)
+    if (combinedMarked.size > markedEdges.size) {
+      const res = computeGroupSwap(arrangement, fromIdx, toIdx, combinedMarked, new Set([0]))
+      if (res.ok && preservesVerifiedMathExpressions(puzzle, res.arrangement, verifiedExpressions)) {
+        const nextGreen = greenEdgesForVerified(puzzle, res.arrangement, new Set(), verifiedExpressions)
+        const nextMarked = new Set<number>()
+        for (const e of res.markedEdges) {
+          if (!nextGreen.has(e)) nextMarked.add(e)
+        }
+        const groupMarked = connectedMarkedEdges(fromIdx, combinedMarked)
+        const isGroupMove = groupMarked.length > 0 && res.swaps.length > 1
+        return {
+          ...res,
+          markedEdges: nextMarked,
+          move: isGroupMove ? { from: fromIdx, to: toIdx, marked: groupMarked } : res.swaps[0]!,
+        }
+      }
+    }
+  }
+
+  return { ok: false, reason: 'Verified green links stay locked in place.' }
+}
+
+/** Returns slots in a pyramid that have no valid swap target given current green locks. */
+export function immovableNodesForPuzzle(
+  puzzle: PyralinksPuzzle,
+  arrangement: readonly number[],
+  greenEdges: ReadonlySet<number>,
+  verifiedExpressions: ReadonlySet<number>,
+): Set<number> {
+  if (puzzle.category !== 'pyrithmeticPlus') {
+    return lockedNodesFromEdges(greenEdges)
+  }
+  const locked = new Set<number>([0])
+  const baseLocked = lockedNodesFromEdges(greenEdges)
+  for (let idx = 1; idx < 15; idx += 1) {
+    if (!baseLocked.has(idx)) continue
+    let canMove = false
+    for (let dst = 1; dst < 15; dst += 1) {
+      if (dst === idx) continue
+      const probe = attemptPyralinksSwap(puzzle, arrangement, idx, dst, new Set(), greenEdges, verifiedExpressions)
+      if (probe.ok) {
+        canMove = true
+        break
+      }
+    }
+    if (!canMove) locked.add(idx)
   }
   return locked
 }
@@ -448,6 +808,34 @@ export function pyralinksExpressionStates(
   })
 }
 
+/**
+ * Classifies each of the 7 canonical Pyrithmetic+ expressions (0..6) directly from per-guess
+ * canonical expression indices when available.
+ */
+export function pyralinksCanonicalExpressionStates(
+  guessExpressions: readonly (readonly number[])[],
+  solved: boolean,
+  guesses = guessExpressions.length,
+  fallbackVerified?: ReadonlySet<number>,
+): PyralinksShareLinkState[] {
+  const all7 = [0, 1, 2, 3, 4, 5, 6]
+  const firstExprs = new Set<number>(
+    guessExpressions.length > 0 ? guessExpressions[0]! : solved && guesses === 1 ? all7 : [],
+  )
+  const finalExprs = new Set<number>(
+    solved
+      ? all7
+      : guessExpressions.length > 0
+        ? guessExpressions[guessExpressions.length - 1]!
+        : (fallbackVerified ?? []),
+  )
+  return all7.map((expr) => {
+    if (firstExprs.has(expr)) return 'first'
+    if (finalExprs.has(expr)) return 'later'
+    return 'wrong'
+  })
+}
+
 /** Formats the spoiler-free Pyralinks clipboard share picture (edges for word, expressions for math). */
 export function formatPyralinksShare(input: {
   category: PyralinksCategory
@@ -455,13 +843,17 @@ export function formatPyralinksShare(input: {
   solved: boolean
   guesses: number
   maxGuesses: number
-  swaps: number
-  timeText: string
+  swaps?: number | undefined
+  timeText?: string | undefined
+  includeTimeAndSwaps?: boolean | undefined
   linkStates: readonly PyralinksShareLinkState[]
 }): string {
   const label = input.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'
   const header = `Pyralinks (${label}) ${input.day} ${input.solved ? '✓' : '✗'}`
-  const metrics = `Guesses: ${input.solved ? input.guesses : 'X'}/${input.maxGuesses} · Time: ${input.timeText} · Swaps: ${input.swaps}`
+  const includeExtras = input.includeTimeAndSwaps !== false && input.timeText !== undefined && input.swaps !== undefined
+  const metrics = includeExtras
+    ? `Guesses: ${input.guesses}/${input.maxGuesses} · Time: ${input.timeText} · Swaps: ${input.swaps}`
+    : `Guesses: ${input.guesses}/${input.maxGuesses}`
   let rows: string[]
   if (input.category === 'pyrithmeticPlus') {
     const exprStates: PyralinksShareLinkState[] =
