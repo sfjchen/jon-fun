@@ -1256,6 +1256,10 @@
 
 /* Per-puzzle stylesheet rules ported whole from dailyorbs.com. */
 
+[data-puzzle-id='all-in-a-dogs-work'] .bijection-blob-b .bijection-card {
+  font-size: min(var(--text-base), 5.1vw);
+}
+
 [data-puzzle-id='big-and-small--v1'] .answer-progress-list table {
   table-layout: fixed;
 }
@@ -1312,6 +1316,54 @@
     system-ui,
     sans-serif;
 }
+[data-puzzle-id='cities-from-above--v1'] .tile-header-explanation > p:nth-child(2) {
+  display: none;
+}
+@media (max-width: 767px) and (any-pointer: coarse) {
+  [data-puzzle-id='cities-from-above--v1'] .tile-header-explanation > p:nth-child(2) {
+    display: block;
+  }
+}
+[data-puzzle-id='cities-from-above--v1'] .bijection-container {
+  --city-selected-width: min(clamp(296px, 80vw, 480px), calc(100vw - 96px));
+}
+[data-puzzle-id='cities-from-above--v1'] .bijection-strip {
+  flex-direction: column;
+  gap: 0.5rem;
+}
+[data-puzzle-id='cities-from-above--v1'] .bijection-strip-slot {
+  flex: none;
+  width: 100%;
+  min-height: 2rem;
+}
+[data-puzzle-id='cities-from-above--v1'] .bijection-strip-slot-a {
+  min-height: 2.5rem;
+}
+[data-puzzle-id='cities-from-above--v1'] .bijection-strip-arrow {
+  display: none;
+}
+[data-puzzle-id='cities-from-above--v1'] .bijection-strip-slot-b :is(.bijection-card, .bijection-card-text) {
+  min-width: 0;
+  max-width: 100%;
+}
+[data-puzzle-id='cities-from-above--v1'] .bijection-strip .marker-image,
+[data-puzzle-id='cities-from-above--v1']
+  .bijection-matched
+  .bijection-pair:not(.wrong, .neutral, .missed)
+  .marker-image {
+  width: var(--city-selected-width) !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+}
+[data-puzzle-id='cities-from-above--v1'] .bijection-pair-transit .bijection-pair-text,
+[data-puzzle-id='cities-from-above--v1']
+  .bijection-matched
+  .bijection-pair:not(.wrong, .neutral, .missed)
+  .bijection-pair-text {
+  display: block;
+  text-align: center;
+}
+
 [data-puzzle-id='climate-twins'] .bijection-card-text {
   text-align: center;
   max-width: min(170px, calc(50vw - 54px));
