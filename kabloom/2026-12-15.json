@@ -1,0 +1,1243 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 51,
+  "sourceDate": "2026-12-15",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Countries",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a European country that has a king or queen. Fancy. Whatever.",
+        "accepted": [
+          "country:GBR",
+          "country:ESP",
+          "country:SWE",
+          "country:NOR",
+          "country:DNK",
+          "country:NLD",
+          "country:BEL"
+        ],
+        "publisherQuestion": {
+          "text": "Name a European country that has a king or queen. Fancy. Whatever.",
+          "short": "A king or queen",
+          "seconds": 25,
+          "accept": [
+            "country:GBR",
+            "country:ESP",
+            "country:SWE",
+            "country:NOR",
+            "country:DNK",
+            "country:NLD",
+            "country:BEL"
+          ],
+          "obvious": [
+            "country:GBR"
+          ],
+          "top": [
+            "United Kingdom",
+            "Spain",
+            "Sweden",
+            "Norway",
+            "Denmark",
+            "Netherlands",
+            "Belgium"
+          ],
+          "obviousName": "United Kingdom",
+          "says": {
+            "country:MCO": "A prince, not a king or queen.",
+            "country:LIE": "A prince, not a king or queen.",
+            "country:LUX": "A grand duke, not a king or queen.",
+            "country:AND": "Two co-princes, not a king or queen.",
+            "country:VAT": "The pope, not a king or queen.",
+            "country:FRA": "Not since 1870.",
+            "country:ITA": "Not since 1946.",
+            "country:GRC": "Not since 1973.",
+            "country:DEU": "Not since 1918.",
+            "country:PRT": "Not since 1910.",
+            "country:RUS": "Not since 1917.",
+            "country:JPN": "An emperor, and not in Europe."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a country the Vikings came from. Horns not included.",
+        "accepted": [
+          "country:NOR",
+          "country:SWE",
+          "country:DNK",
+          "country:ISL"
+        ],
+        "publisherQuestion": {
+          "text": "Name a country the Vikings came from. Horns not included.",
+          "short": "Vikings' homeland",
+          "seconds": 25,
+          "accept": [
+            "country:NOR",
+            "country:SWE",
+            "country:DNK",
+            "country:ISL"
+          ],
+          "obvious": [
+            "country:NOR",
+            "country:SWE"
+          ],
+          "top": [
+            "Norway",
+            "Sweden",
+            "Denmark",
+            "Iceland"
+          ],
+          "obviousName": "Norway",
+          "says": {
+            "country:FIN": "Close, but they came from next door.",
+            "country:IRL": "They raided it. They didn't come from it.",
+            "country:GBR": "They raided it. They didn't come from it.",
+            "country:FRA": "They settled Normandy. They didn't come from it.",
+            "country:RUS": "They traded there. They didn't come from it.",
+            "country:DEU": "Close, but no.",
+            "country:NLD": "Close, but no."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a country where you can see the northern lights. Pretty lights. Ugh.",
+        "accepted": [
+          "country:NOR",
+          "country:SWE",
+          "country:FIN",
+          "country:ISL",
+          "country:CAN",
+          "country:USA",
+          "country:RUS",
+          "country:DNK",
+          "country:GBR",
+          "country:EST",
+          "country:LVA",
+          "country:LTU",
+          "country:IRL",
+          "country:DEU",
+          "country:NLD",
+          "country:POL",
+          "country:BLR",
+          "country:KAZ",
+          "country:MNG",
+          "country:AUT",
+          "country:BEL",
+          "country:CHE",
+          "country:CHN",
+          "country:ESP",
+          "country:FRA",
+          "country:GRC",
+          "country:ITA",
+          "country:JPN",
+          "country:LUX",
+          "country:PRT",
+          "country:ROU",
+          "country:SVK",
+          "country:SVN",
+          "country:UKR",
+          "new:freanc"
+        ],
+        "publisherQuestion": {
+          "text": "Name a country where you can see the northern lights. Pretty lights. Ugh.",
+          "short": "Northern lights",
+          "seconds": 25,
+          "accept": [
+            "country:NOR",
+            "country:SWE",
+            "country:FIN",
+            "country:ISL",
+            "country:CAN",
+            "country:USA",
+            "country:RUS",
+            "country:DNK",
+            "country:GBR",
+            "country:EST",
+            "country:LVA",
+            "country:LTU",
+            "country:IRL",
+            "country:DEU",
+            "country:NLD",
+            "country:POL",
+            "country:BLR",
+            "country:KAZ",
+            "country:MNG"
+          ],
+          "obvious": [
+            "country:NOR",
+            "country:ISL"
+          ],
+          "top": [
+            "Norway",
+            "Sweden",
+            "Finland",
+            "Iceland",
+            "Canada",
+            "United States",
+            "Russia",
+            "Denmark"
+          ],
+          "obviousName": "Norway",
+          "says": {
+            "country:NZL": "Those are the southern lights.",
+            "country:AUS": "Those are the southern lights.",
+            "country:ARG": "Those are the southern lights.",
+            "country:CHL": "Those are the southern lights."
+          }
+        }
+      },
+      {
+        "prompt": "Name a country that borders Norway. Cold up there.",
+        "accepted": [
+          "country:SWE",
+          "country:FIN",
+          "country:RUS"
+        ],
+        "publisherQuestion": {
+          "text": "Name a country that borders Norway. Cold up there.",
+          "short": "Borders Norway",
+          "seconds": 25,
+          "accept": [
+            "country:SWE",
+            "country:FIN",
+            "country:RUS"
+          ],
+          "obvious": [
+            "country:SWE"
+          ],
+          "top": [
+            "Sweden",
+            "Finland",
+            "Russia"
+          ],
+          "obviousName": "Sweden",
+          "says": {
+            "country:DNK": "Across the sea. No land border.",
+            "country:ISL": "Across the sea. No land border.",
+            "country:GBR": "Across the sea. No land border.",
+            "country:DEU": "Across the sea. No land border.",
+            "country:EST": "Close, but no shared border."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a country where polar bears live in the wild. Brr. Fine.",
+        "accepted": [
+          "country:CAN",
+          "country:USA",
+          "country:RUS",
+          "country:NOR",
+          "country:DNK"
+        ],
+        "publisherQuestion": {
+          "text": "Name a country where polar bears live in the wild. Brr. Fine.",
+          "short": "Polar bears",
+          "seconds": 25,
+          "accept": [
+            "country:CAN",
+            "country:USA",
+            "country:RUS",
+            "country:NOR",
+            "country:DNK"
+          ],
+          "obvious": [
+            "country:CAN"
+          ],
+          "top": [
+            "Canada",
+            "United States",
+            "Russia",
+            "Norway",
+            "Denmark"
+          ],
+          "obviousName": "Canada",
+          "says": {
+            "country:ISL": "Only the odd one, drifting over on the ice.",
+            "country:SWE": "Brown bears, not polar bears.",
+            "country:FIN": "Brown bears, not polar bears.",
+            "country:CHN": "Pandas, not polar bears."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a country that IKEA, LEGO or Nokia comes from. Some assembly required.",
+        "accepted": [
+          "country:SWE",
+          "country:DNK",
+          "country:FIN"
+        ],
+        "publisherQuestion": {
+          "text": "Name a country that IKEA, LEGO or Nokia comes from. Some assembly required.",
+          "short": "IKEA, LEGO or Nokia",
+          "seconds": 25,
+          "accept": [
+            "country:SWE",
+            "country:DNK",
+            "country:FIN"
+          ],
+          "obvious": [
+            "country:SWE"
+          ],
+          "top": [
+            "Sweden",
+            "Denmark",
+            "Finland"
+          ],
+          "obviousName": "Sweden",
+          "says": {
+            "country:NLD": "IKEA's owner sits there, but IKEA began elsewhere.",
+            "country:NOR": "Close, but no.",
+            "country:DEU": "Close, but no.",
+            "country:CHE": "Close, but no.",
+            "country:JPN": "Close, but no.",
+            "country:USA": "Close, but no."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a country with land inside the Arctic Circle. Cold enough yet?",
+        "accepted": [
+          "country:NOR",
+          "country:SWE",
+          "country:FIN",
+          "country:RUS",
+          "country:USA",
+          "country:CAN",
+          "country:DNK",
+          "country:ISL"
+        ],
+        "publisherQuestion": {
+          "text": "Name a country with land inside the Arctic Circle. Cold enough yet?",
+          "short": "Arctic Circle",
+          "seconds": 25,
+          "accept": [
+            "country:NOR",
+            "country:SWE",
+            "country:FIN",
+            "country:RUS",
+            "country:USA",
+            "country:CAN",
+            "country:DNK",
+            "country:ISL"
+          ],
+          "obvious": [
+            "country:RUS",
+            "country:CAN"
+          ],
+          "top": [
+            "Norway",
+            "Sweden",
+            "Finland",
+            "Russia",
+            "United States",
+            "Canada",
+            "Denmark",
+            "Iceland"
+          ],
+          "obviousName": "Russia",
+          "says": {
+            "country:EST": "Just south of it.",
+            "country:GBR": "Just south of it.",
+            "country:IRL": "Too far south."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a country whose flag has a Scandinavian cross, set off to one side. Ran out of crosses?",
+        "accepted": [
+          "country:DNK",
+          "country:NOR",
+          "country:SWE",
+          "country:FIN",
+          "country:ISL"
+        ],
+        "publisherQuestion": {
+          "text": "Name a country whose flag has a Scandinavian cross, set off to one side. Ran out of crosses?",
+          "short": "Scandinavian cross",
+          "seconds": 25,
+          "accept": [
+            "country:DNK",
+            "country:NOR",
+            "country:SWE",
+            "country:FIN",
+            "country:ISL"
+          ],
+          "obvious": [
+            "country:NOR",
+            "country:DNK"
+          ],
+          "top": [
+            "Denmark",
+            "Norway",
+            "Sweden",
+            "Finland",
+            "Iceland"
+          ],
+          "obviousName": "Norway",
+          "says": {
+            "country:CHE": "A cross in the middle, not to one side.",
+            "country:GBR": "Crosses in the middle, not to one side.",
+            "country:GRC": "A cross in the corner, not to one side.",
+            "country:GEO": "Crosses in the middle, not to one side.",
+            "country:DOM": "A cross in the middle, not to one side.",
+            "country:TON": "A cross in the corner, not to one side.",
+            "country:MLT": "A cross in the corner, not to one side.",
+            "country:AUS": "Crosses in the corner, not to one side.",
+            "country:NZL": "Crosses in the corner, not to one side.",
+            "country:EST": "Stripes, no cross.",
+            "country:JAM": "A diagonal cross, not to one side.",
+            "country:BDI": "A diagonal cross, not to one side."
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "country:GBR",
+        "label": "United Kingdom",
+        "aliases": [
+          "united kingdom",
+          "united kingdom of great britain and northern ireland",
+          "great britain",
+          "uk",
+          "britain",
+          "reino unido",
+          "royaume uni",
+          "Großbritannien",
+          "vereinigtes königreich",
+          "verenigd koninkrijk",
+          "gb",
+          "england",
+          "inglend"
+        ]
+      },
+      {
+        "id": "country:ESP",
+        "label": "Spain",
+        "aliases": [
+          "spain",
+          "kingdom of spain",
+          "reino de espana",
+          "espana",
+          "Espagne",
+          "spagna",
+          "spanien",
+          "spanje"
+        ]
+      },
+      {
+        "id": "country:SWE",
+        "label": "Sweden",
+        "aliases": [
+          "sweden",
+          "kingdom of sweden",
+          "konungariket sverige",
+          "Sverige",
+          "Szwecja",
+          "Suecia",
+          "Schweden",
+          "svezia",
+          "Suède",
+          "SWE"
+        ]
+      },
+      {
+        "id": "country:NOR",
+        "label": "Norway",
+        "aliases": [
+          "norway",
+          "kingdom of norway",
+          "norge",
+          "noreg",
+          "kongeriket norge",
+          "kongeriket noreg",
+          "Norwegen",
+          "Norvège",
+          "Noruega",
+          "norvegia",
+          "NOR",
+          "Noway",
+          "Norge",
+          "Noreg"
+        ]
+      },
+      {
+        "id": "country:DNK",
+        "label": "Denmark",
+        "aliases": [
+          "denmark",
+          "kingdom of denmark",
+          "danmark",
+          "kongeriget danmark",
+          "Dinamarca",
+          "denemarken",
+          "DK",
+          "Danish",
+          "Danmark",
+          "Dänemark",
+          "Danemark"
+        ]
+      },
+      {
+        "id": "country:NLD",
+        "label": "Netherlands",
+        "aliases": [
+          "netherlands",
+          "kingdom of the netherlands",
+          "holland",
+          "nederland",
+          "pays bas",
+          "paises bajos",
+          "Holanda",
+          "olanda",
+          "Paesi Bassi",
+          "Países Bajos",
+          "Países Baixos"
+        ]
+      },
+      {
+        "id": "country:BEL",
+        "label": "Belgium",
+        "aliases": [
+          "belgium",
+          "kingdom of belgium",
+          "belgie",
+          "belgien",
+          "belgique",
+          "koninkrijk belgie",
+          "royaume de belgique",
+          "konigreich belgien",
+          "Bélgica",
+          "belgum"
+        ]
+      },
+      {
+        "id": "country:ISL",
+        "label": "Iceland",
+        "aliases": [
+          "iceland",
+          "island",
+          "republic of iceland",
+          "ly veldi island",
+          "Islande",
+          "Islândia",
+          "icland",
+          "Islanda",
+          "Islandia",
+          "Ísland"
+        ]
+      },
+      {
+        "id": "country:FIN",
+        "label": "Finland",
+        "aliases": [
+          "finland",
+          "republic of finland",
+          "suomi",
+          "suomen tasavalta",
+          "republiken finland",
+          "finlandia",
+          "finnland",
+          "finlande",
+          "Filandia",
+          "Suomi"
+        ]
+      },
+      {
+        "id": "country:CAN",
+        "label": "Canada",
+        "aliases": [
+          "canada",
+          "kanada",
+          "le canada",
+          "canda",
+          "Canad",
+          "Kanada"
+        ]
+      },
+      {
+        "id": "country:USA",
+        "label": "United States",
+        "aliases": [
+          "united states",
+          "united states of america",
+          "america",
+          "usa",
+          "us",
+          "u s",
+          "u s a",
+          "estados unidos",
+          "estados unidos de america",
+          "eeuu",
+          "ee uu",
+          "amerika",
+          "merica",
+          "murica",
+          "etats unis",
+          "etat unis",
+          "stati uniti",
+          "Les États-Unis d'Amérique",
+          "vereinigte staaten",
+          "verenigde staten",
+          "eua",
+          "amercia"
+        ]
+      },
+      {
+        "id": "country:RUS",
+        "label": "Russia",
+        "aliases": [
+          "russia",
+          "russian federation",
+          "Rusia",
+          "Russland",
+          "Russie",
+          "Rossiya",
+          "Rosja",
+          "rusland",
+          "Russa"
+        ]
+      },
+      {
+        "id": "country:EST",
+        "label": "Estonia",
+        "aliases": [
+          "estonia",
+          "republic of estonia",
+          "eesti",
+          "eesti vabariik",
+          "Estland"
+        ]
+      },
+      {
+        "id": "country:LVA",
+        "label": "Latvia",
+        "aliases": [
+          "latvia",
+          "republic of latvia",
+          "latvijas republika",
+          "Lettonie",
+          "Łotwa",
+          "Lettland",
+          "Letonia",
+          "latva"
+        ]
+      },
+      {
+        "id": "country:LTU",
+        "label": "Lithuania",
+        "aliases": [
+          "lithuania",
+          "republic of lithuania",
+          "lietuvos respublika",
+          "Lietuva",
+          "Lituanie",
+          "Litauen",
+          "Litva",
+          "litouwen"
+        ]
+      },
+      {
+        "id": "country:IRL",
+        "label": "Ireland",
+        "aliases": [
+          "ireland",
+          "republic of ireland",
+          "eire",
+          "poblacht na heireann",
+          "irland",
+          "irlanda",
+          "irlande",
+          "République d'Irlande"
+        ]
+      },
+      {
+        "id": "country:DEU",
+        "label": "Germany",
+        "aliases": [
+          "germany",
+          "federal republic of germany",
+          "bundesrepublik deutschland",
+          "Allemagne",
+          "Niemcy",
+          "Federated Germany",
+          "West Germany",
+          "alemanha",
+          "duitsland",
+          "alemania",
+          "germania",
+          "allemagne"
+        ]
+      },
+      {
+        "id": "country:POL",
+        "label": "Poland",
+        "aliases": [
+          "poland",
+          "republic of poland",
+          "rzeczpospolita polska",
+          "Polska",
+          "Pologne",
+          "Polen",
+          "polonia",
+          "polen",
+          "pologne",
+          "polônia",
+          "polnd"
+        ]
+      },
+      {
+        "id": "country:BLR",
+        "label": "Belarus",
+        "aliases": [
+          "belarus",
+          "republic of belarus",
+          "bielarus",
+          "Białoruś",
+          "Biélorussie",
+          "Weissrussland",
+          "Bielorrusia",
+          "Belorussia",
+          "Bielorussia",
+          "Byelorussian SSR",
+          "Byelorussia",
+          "wit-rusland",
+          "white russia",
+          "bielorrusia",
+          "bielorussia",
+          "weißrussland"
+        ]
+      },
+      {
+        "id": "country:KAZ",
+        "label": "Kazakhstan",
+        "aliases": [
+          "kazakhstan",
+          "republic of kazakhstan",
+          "qazaqstan",
+          "qazaqstan respublikas",
+          "respublika kazakhstan",
+          "Kazakh Republic",
+          "cazaquistão"
+        ]
+      },
+      {
+        "id": "country:MNG",
+        "label": "Mongolia",
+        "aliases": [
+          "mongolia",
+          "Mongol Uls",
+          "Mongolei",
+          "Mongolsko",
+          "Mongolian People's Republic",
+          "Outer Mongolia",
+          "mongola"
+        ]
+      },
+      {
+        "id": "country:AUT",
+        "label": "Austria",
+        "aliases": [
+          "austria",
+          "republic of austria",
+          "osterreich",
+          "oesterreich",
+          "Autriche",
+          "oostenrijk"
+        ]
+      },
+      {
+        "id": "country:CHE",
+        "label": "Switzerland",
+        "aliases": [
+          "switzerland",
+          "swiss confederation",
+          "schweiz",
+          "suisse",
+          "svizzera",
+          "svizra",
+          "Suiza",
+          "suíça",
+          "helvetia",
+          "Swiss",
+          "switz"
+        ]
+      },
+      {
+        "id": "country:CHN",
+        "label": "China",
+        "aliases": [
+          "china",
+          "people s republic of china",
+          "zhongguo",
+          "zhonghua",
+          "zhonghua renmin gongheguo",
+          "chine",
+          "China PR",
+          "PRC",
+          "Chine populaire",
+          "Red China",
+          "republica popular china",
+          "republique populaire de chine",
+          "cina",
+          "volksrepublik china",
+          "chna"
+        ]
+      },
+      {
+        "id": "country:FRA",
+        "label": "France",
+        "aliases": [
+          "france",
+          "french republic",
+          "republique francaise",
+          "Frankreich",
+          "Francia",
+          "França",
+          "frankrijk",
+          "la france",
+          "frace",
+          "frnace"
+        ]
+      },
+      {
+        "id": "country:GRC",
+        "label": "Greece",
+        "aliases": [
+          "greece",
+          "hellenic republic",
+          "ellada",
+          "Grèce",
+          "Grecia",
+          "Griechenland",
+          "griekenland",
+          "hellas",
+          "greec"
+        ]
+      },
+      {
+        "id": "country:ITA",
+        "label": "Italy",
+        "aliases": [
+          "italy",
+          "italian republic",
+          "repubblica italiana",
+          "italia",
+          "italien",
+          "l'italia"
+        ]
+      },
+      {
+        "id": "country:JPN",
+        "label": "Japan",
+        "aliases": [
+          "japan",
+          "nippon",
+          "nihon",
+          "japn",
+          "Japon",
+          "japão",
+          "giappone",
+          "jpan"
+        ]
+      },
+      {
+        "id": "country:LUX",
+        "label": "Luxembourg",
+        "aliases": [
+          "luxembourg",
+          "grand duchy of luxembourg",
+          "grand duche de luxembourg",
+          "gro herzogtum luxemburg",
+          "groussherzogtum letzebuerg",
+          "Lëtzebuerg",
+          "Lussemburgo",
+          "Luxemborg",
+          "luxemburgo",
+          "luxemburg"
+        ]
+      },
+      {
+        "id": "country:PRT",
+        "label": "Portugal",
+        "aliases": [
+          "portugal",
+          "portuguese republic",
+          "portuguesa",
+          "republica portuguesa"
+        ]
+      },
+      {
+        "id": "country:ROU",
+        "label": "Romania",
+        "aliases": [
+          "romania",
+          "rumania",
+          "roumania",
+          "Rumänien",
+          "roemenië"
+        ]
+      },
+      {
+        "id": "country:SVK",
+        "label": "Slovakia",
+        "aliases": [
+          "slovakia",
+          "slovak republic",
+          "slovenska republika",
+          "Slovensko",
+          "Slowakei",
+          "Slovaquie",
+          "slovacchia",
+          "slowakije"
+        ]
+      },
+      {
+        "id": "country:SVN",
+        "label": "Slovenia",
+        "aliases": [
+          "slovenia",
+          "republic of slovenia",
+          "republika slovenija",
+          "Slowenien"
+        ]
+      },
+      {
+        "id": "country:UKR",
+        "label": "Ukraine",
+        "aliases": [
+          "ukraine",
+          "ukrayina",
+          "Ucrania",
+          "Ukraina Republic",
+          "oekraïne",
+          "UKR"
+        ]
+      },
+      {
+        "id": "new:freanc",
+        "label": "Freanc",
+        "aliases": []
+      }
+    ],
+    "publisherDay": {
+      "n": 51,
+      "start": "t_country",
+      "questions": [
+        {
+          "text": "Name a European country that has a king or queen. Fancy. Whatever.",
+          "short": "A king or queen",
+          "seconds": 25,
+          "accept": [
+            "country:GBR",
+            "country:ESP",
+            "country:SWE",
+            "country:NOR",
+            "country:DNK",
+            "country:NLD",
+            "country:BEL"
+          ],
+          "obvious": [
+            "country:GBR"
+          ],
+          "top": [
+            "United Kingdom",
+            "Spain",
+            "Sweden",
+            "Norway",
+            "Denmark",
+            "Netherlands",
+            "Belgium"
+          ],
+          "obviousName": "United Kingdom",
+          "says": {
+            "country:MCO": "A prince, not a king or queen.",
+            "country:LIE": "A prince, not a king or queen.",
+            "country:LUX": "A grand duke, not a king or queen.",
+            "country:AND": "Two co-princes, not a king or queen.",
+            "country:VAT": "The pope, not a king or queen.",
+            "country:FRA": "Not since 1870.",
+            "country:ITA": "Not since 1946.",
+            "country:GRC": "Not since 1973.",
+            "country:DEU": "Not since 1918.",
+            "country:PRT": "Not since 1910.",
+            "country:RUS": "Not since 1917.",
+            "country:JPN": "An emperor, and not in Europe."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a country the Vikings came from. Horns not included.",
+          "short": "Vikings' homeland",
+          "seconds": 25,
+          "accept": [
+            "country:NOR",
+            "country:SWE",
+            "country:DNK",
+            "country:ISL"
+          ],
+          "obvious": [
+            "country:NOR",
+            "country:SWE"
+          ],
+          "top": [
+            "Norway",
+            "Sweden",
+            "Denmark",
+            "Iceland"
+          ],
+          "obviousName": "Norway",
+          "says": {
+            "country:FIN": "Close, but they came from next door.",
+            "country:IRL": "They raided it. They didn't come from it.",
+            "country:GBR": "They raided it. They didn't come from it.",
+            "country:FRA": "They settled Normandy. They didn't come from it.",
+            "country:RUS": "They traded there. They didn't come from it.",
+            "country:DEU": "Close, but no.",
+            "country:NLD": "Close, but no."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a country where you can see the northern lights. Pretty lights. Ugh.",
+          "short": "Northern lights",
+          "seconds": 25,
+          "accept": [
+            "country:NOR",
+            "country:SWE",
+            "country:FIN",
+            "country:ISL",
+            "country:CAN",
+            "country:USA",
+            "country:RUS",
+            "country:DNK",
+            "country:GBR",
+            "country:EST",
+            "country:LVA",
+            "country:LTU",
+            "country:IRL",
+            "country:DEU",
+            "country:NLD",
+            "country:POL",
+            "country:BLR",
+            "country:KAZ",
+            "country:MNG"
+          ],
+          "obvious": [
+            "country:NOR",
+            "country:ISL"
+          ],
+          "top": [
+            "Norway",
+            "Sweden",
+            "Finland",
+            "Iceland",
+            "Canada",
+            "United States",
+            "Russia",
+            "Denmark"
+          ],
+          "obviousName": "Norway",
+          "says": {
+            "country:NZL": "Those are the southern lights.",
+            "country:AUS": "Those are the southern lights.",
+            "country:ARG": "Those are the southern lights.",
+            "country:CHL": "Those are the southern lights."
+          }
+        },
+        {
+          "text": "Name a country that borders Norway. Cold up there.",
+          "short": "Borders Norway",
+          "seconds": 25,
+          "accept": [
+            "country:SWE",
+            "country:FIN",
+            "country:RUS"
+          ],
+          "obvious": [
+            "country:SWE"
+          ],
+          "top": [
+            "Sweden",
+            "Finland",
+            "Russia"
+          ],
+          "obviousName": "Sweden",
+          "says": {
+            "country:DNK": "Across the sea. No land border.",
+            "country:ISL": "Across the sea. No land border.",
+            "country:GBR": "Across the sea. No land border.",
+            "country:DEU": "Across the sea. No land border.",
+            "country:EST": "Close, but no shared border."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a country where polar bears live in the wild. Brr. Fine.",
+          "short": "Polar bears",
+          "seconds": 25,
+          "accept": [
+            "country:CAN",
+            "country:USA",
+            "country:RUS",
+            "country:NOR",
+            "country:DNK"
+          ],
+          "obvious": [
+            "country:CAN"
+          ],
+          "top": [
+            "Canada",
+            "United States",
+            "Russia",
+            "Norway",
+            "Denmark"
+          ],
+          "obviousName": "Canada",
+          "says": {
+            "country:ISL": "Only the odd one, drifting over on the ice.",
+            "country:SWE": "Brown bears, not polar bears.",
+            "country:FIN": "Brown bears, not polar bears.",
+            "country:CHN": "Pandas, not polar bears."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a country that IKEA, LEGO or Nokia comes from. Some assembly required.",
+          "short": "IKEA, LEGO or Nokia",
+          "seconds": 25,
+          "accept": [
+            "country:SWE",
+            "country:DNK",
+            "country:FIN"
+          ],
+          "obvious": [
+            "country:SWE"
+          ],
+          "top": [
+            "Sweden",
+            "Denmark",
+            "Finland"
+          ],
+          "obviousName": "Sweden",
+          "says": {
+            "country:NLD": "IKEA's owner sits there, but IKEA began elsewhere.",
+            "country:NOR": "Close, but no.",
+            "country:DEU": "Close, but no.",
+            "country:CHE": "Close, but no.",
+            "country:JPN": "Close, but no.",
+            "country:USA": "Close, but no."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a country with land inside the Arctic Circle. Cold enough yet?",
+          "short": "Arctic Circle",
+          "seconds": 25,
+          "accept": [
+            "country:NOR",
+            "country:SWE",
+            "country:FIN",
+            "country:RUS",
+            "country:USA",
+            "country:CAN",
+            "country:DNK",
+            "country:ISL"
+          ],
+          "obvious": [
+            "country:RUS",
+            "country:CAN"
+          ],
+          "top": [
+            "Norway",
+            "Sweden",
+            "Finland",
+            "Russia",
+            "United States",
+            "Canada",
+            "Denmark",
+            "Iceland"
+          ],
+          "obviousName": "Russia",
+          "says": {
+            "country:EST": "Just south of it.",
+            "country:GBR": "Just south of it.",
+            "country:IRL": "Too far south."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a country whose flag has a Scandinavian cross, set off to one side. Ran out of crosses?",
+          "short": "Scandinavian cross",
+          "seconds": 25,
+          "accept": [
+            "country:DNK",
+            "country:NOR",
+            "country:SWE",
+            "country:FIN",
+            "country:ISL"
+          ],
+          "obvious": [
+            "country:NOR",
+            "country:DNK"
+          ],
+          "top": [
+            "Denmark",
+            "Norway",
+            "Sweden",
+            "Finland",
+            "Iceland"
+          ],
+          "obviousName": "Norway",
+          "says": {
+            "country:CHE": "A cross in the middle, not to one side.",
+            "country:GBR": "Crosses in the middle, not to one side.",
+            "country:GRC": "A cross in the corner, not to one side.",
+            "country:GEO": "Crosses in the middle, not to one side.",
+            "country:DOM": "A cross in the middle, not to one side.",
+            "country:TON": "A cross in the corner, not to one side.",
+            "country:MLT": "A cross in the corner, not to one side.",
+            "country:AUS": "Crosses in the corner, not to one side.",
+            "country:NZL": "Crosses in the corner, not to one side.",
+            "country:EST": "Stripes, no cross.",
+            "country:JAM": "A diagonal cross, not to one side.",
+            "country:BDI": "A diagonal cross, not to one side."
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      ],
+      "route": [
+        "country:ESP",
+        "country:ISL",
+        "country:CAN",
+        "country:RUS",
+        "country:USA",
+        "country:FIN",
+        "country:SWE",
+        "country:NOR"
+      ],
+      "routeNames": [
+        "Spain",
+        "Iceland",
+        "Canada",
+        "Russia",
+        "United States",
+        "Finland",
+        "Sweden",
+        "Norway"
+      ]
+    }
+  }
+}

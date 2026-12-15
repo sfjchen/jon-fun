@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 62,
+  "sourceDate": "2026-12-15",
+  "sourceUrl": "https://crowdict.com/archive/62",
+  "payload": {
+    "prompts": [
+      {
+        "id": "apple-product-line",
+        "text": "Name an Apple product line",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "iPhone",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "iPad",
+            "band": 3
+          },
+          {
+            "aid": 9,
+            "canonical": "AirPods",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "MacBook",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Apple Watch",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Mac",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "iPod",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "MacBook Pro",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "iMac",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Apple TV",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.849
+          ],
+          [
+            1,
+            0.032
+          ],
+          [
+            9,
+            0.025
+          ],
+          [
+            5,
+            0.023
+          ],
+          [
+            4,
+            0.014
+          ]
+        ],
+        "others": 0.057
+      },
+      {
+        "id": "british-band",
+        "text": "Name a band from the UK",
+        "category": "music",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "The Beatles",
+            "band": 4
+          },
+          {
+            "aid": 5,
+            "canonical": "One Direction",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Oasis",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Queen",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "The Rolling Stones",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Coldplay",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Led Zeppelin",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Pink Floyd",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Spice Girls",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Radiohead",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.52
+          ],
+          [
+            5,
+            0.117
+          ],
+          [
+            4,
+            0.079
+          ],
+          [
+            1,
+            0.072
+          ],
+          [
+            2,
+            0.041
+          ]
+        ],
+        "others": 0.171
+      },
+      {
+        "id": "ocean-animal",
+        "text": "Name an animal that lives in the ocean",
+        "category": "body",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 143,
+            "canonical": "Fish",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Shark",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Whale",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Dolphin",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Octopus",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Jellyfish",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Sea turtle",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Crab",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Starfish",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Seal",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            143,
+            0.483
+          ],
+          [
+            0,
+            0.233
+          ],
+          [
+            2,
+            0.128
+          ],
+          [
+            1,
+            0.048
+          ],
+          [
+            3,
+            0.012
+          ]
+        ],
+        "others": 0.096
+      },
+      {
+        "id": "battle-royale-game",
+        "text": "Name a video game with a battle royale mode",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Fortnite",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Call of Duty: Warzone",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "PUBG: Battlegrounds",
+            "band": 3
+          },
+          {
+            "aid": 52,
+            "canonical": "Brawl Stars",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Apex Legends",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Garena Free Fire",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Fall Guys",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "PUBG Mobile",
+            "band": 1
+          },
+          {
+            "aid": 50,
+            "canonical": "Call of Duty: Mobile",
+            "band": 1
+          },
+          {
+            "aid": 56,
+            "canonical": "Minecraft",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.862
+          ],
+          [
+            3,
+            0.031
+          ],
+          [
+            1,
+            0.023
+          ],
+          [
+            52,
+            0.017
+          ],
+          [
+            2,
+            0.015
+          ]
+        ],
+        "others": 0.052
+      },
+      {
+        "id": "greek-dish",
+        "text": "Name a Greek dish",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 2,
+            "canonical": "Gyros",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Greek Salad",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Moussaka",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Tzatziki",
+            "band": 2
+          },
+          {
+            "aid": 34,
+            "canonical": "Greek yogurt",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Souvlaki",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Baklava",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Spanakopita",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "Feta",
+            "band": 1
+          },
+          {
+            "aid": 24,
+            "canonical": "Pita",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            2,
+            0.474
+          ],
+          [
+            1,
+            0.148
+          ],
+          [
+            0,
+            0.06
+          ],
+          [
+            4,
+            0.058
+          ],
+          [
+            34,
+            0.055
+          ]
+        ],
+        "others": 0.205
+      },
+      {
+        "id": "drake-song",
+        "text": "Name a song by Drake",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "God's Plan",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Hotline Bling",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "One Dance",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Passionfruit",
+            "band": 2
+          },
+          {
+            "aid": 28,
+            "canonical": "Nokia",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "In My Feelings",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Started from the Bottom",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Hold On, We're Going Home",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Headlines",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "Sicko Mode",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.344
+          ],
+          [
+            1,
+            0.208
+          ],
+          [
+            2,
+            0.198
+          ],
+          [
+            6,
+            0.032
+          ],
+          [
+            28,
+            0.019
+          ]
+        ],
+        "others": 0.199
+      },
+      {
+        "id": "beer-style",
+        "text": "Name a style of beer",
+        "category": "food",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Lager",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "IPA",
+            "band": 3
+          },
+          {
+            "aid": 8,
+            "canonical": "Light Beer",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Ale",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Pilsner",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Stout",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Pale Ale",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Wheat Beer",
+            "band": 1
+          },
+          {
+            "aid": 21,
+            "canonical": "Bitter",
+            "band": 1
+          },
+          {
+            "aid": 33,
+            "canonical": "Blonde Ale",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.236
+          ],
+          [
+            0,
+            0.203
+          ],
+          [
+            8,
+            0.161
+          ],
+          [
+            7,
+            0.105
+          ],
+          [
+            3,
+            0.05
+          ]
+        ],
+        "others": 0.245
+      },
+      {
+        "id": "ice-hockey-term",
+        "text": "Name a term used in ice hockey",
+        "category": "sport",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Goal",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Puck",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Icing",
+            "band": 3
+          },
+          {
+            "aid": 12,
+            "canonical": "Check",
+            "band": 2
+          },
+          {
+            "aid": 140,
+            "canonical": "Pass",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Slap Shot",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Penalty",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Stick",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Faceoff",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "Shot",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.402
+          ],
+          [
+            1,
+            0.312
+          ],
+          [
+            7,
+            0.024
+          ],
+          [
+            12,
+            0.024
+          ],
+          [
+            140,
+            0.02
+          ]
+        ],
+        "others": 0.218
+      },
+      {
+        "id": "human-bone",
+        "text": "Name a bone in your body",
+        "category": "body",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 45,
+            "canonical": "Femur",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Skull",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Spine",
+            "band": 3
+          },
+          {
+            "aid": 28,
+            "canonical": "Rib",
+            "band": 2
+          },
+          {
+            "aid": 29,
+            "canonical": "Clavicle",
+            "band": 2
+          },
+          {
+            "aid": 31,
+            "canonical": "Humerus",
+            "band": 1
+          },
+          {
+            "aid": 44,
+            "canonical": "Hip bone",
+            "band": 1
+          },
+          {
+            "aid": 46,
+            "canonical": "Patella",
+            "band": 1
+          },
+          {
+            "aid": 47,
+            "canonical": "Tibia",
+            "band": 1
+          },
+          {
+            "aid": 48,
+            "canonical": "Fibula",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            45,
+            0.395
+          ],
+          [
+            0,
+            0.255
+          ],
+          [
+            1,
+            0.081
+          ],
+          [
+            28,
+            0.055
+          ],
+          [
+            29,
+            0.038
+          ]
+        ],
+        "others": 0.176
+      },
+      {
+        "id": "film-genre",
+        "text": "Name a film genre or subgenre",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Action",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Horror",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Comedy",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Romance",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "Romantic comedy",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Drama",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Science fiction",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Thriller",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Fantasy",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Animation",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.306
+          ],
+          [
+            2,
+            0.214
+          ],
+          [
+            0,
+            0.174
+          ],
+          [
+            5,
+            0.082
+          ],
+          [
+            9,
+            0.053
+          ]
+        ],
+        "others": 0.171
+      }
+    ],
+    "boardVersion": "07828d4c8da3"
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 59,
+  "sourceDate": "2026-12-15",
+  "sourceUrl": "https://playplain.app/archive/59",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "What age did the oldest man ever reach?",
+        "reveal": "Round 1 · Body & People\nWhat age did the oldest man ever reach?\nThe answer\n116 years\nThat was Jiroemon Kimura from Japan (1897–2013). He became the oldest man in history on 28 December 2012, when he passed the age reached by Christian Mortensen."
+      },
+      {
+        "prompt": "How many compartments does a cow’s stomach have?",
+        "reveal": "Round 2 · Everyday Numbers\nHow many compartments does a cow’s stomach have?\nThe answer\n4 compartments\nThey’re called the rumen, reticulum, omasum and abomasum; the rumen alone can hold over 100 litres."
+      },
+      {
+        "prompt": "In what year did Spotify launch to the public?",
+        "reveal": "Round 3 · Guess the Year\nIn what year did Spotify launch to the public?\nThe answer\n2008\nThe company was founded two years earlier, in April 2006, by Daniel Ek and Martin Lorentzon."
+      },
+      {
+        "prompt": "How much was the student who designed the Nike swoosh paid?",
+        "reveal": "Round 4 · What It Sold For\nHow much was the student who designed the Nike swoosh paid?\nThe answer\n$35\nPhil Knight reportedly said, “I don’t love it, but maybe it will grow on me.” Nike later gave her a gold Swoosh ring and shares."
+      },
+      {
+        "prompt": "What is the fastest a dog has ever been timed running?",
+        "reveal": "Round 5 · Everyday Numbers\nWhat is the fastest a dog has ever been timed running?\nThe answer\n67 km/h\nA greyhound called Star Title set it in Australia in 1994; racing greyhounds usually win at about 60 km/h."
+      },
+      {
+        "prompt": "How many goals did Lionel Messi score in 2012, his record year?",
+        "reveal": "Round 6 · Football Records\nHow many goals did Lionel Messi score in 2012, his record year?\nThe answer\n91 goals\nHe scored 79 for Barcelona and 12 for Argentina, beating Gerd Müller’s 85 from 1972."
+      },
+      {
+        "prompt": "Which country in the Americas is the smallest by area?",
+        "reveal": "Round 7 · Countries of the Americas · Golden Round · Finale\nWhich country in the Americas is the smallest by area?\nTarget 261\nBest answer\nSaint Kitts and Nevis\nDialed\n261",
+        "answerTable": {
+          "puzzleId": "2026-12-15",
+          "roundIndex": 6,
+          "categoryId": "americas-country-area",
+          "answers": [
+            {
+              "id": "kna",
+              "name": "Saint Kitts and Nevis",
+              "value": 261,
+              "tier": "dialed",
+              "points": 100,
+              "aka": [
+                "St Kitts"
+              ]
+            },
+            {
+              "id": "grd",
+              "name": "Grenada",
+              "value": 345,
+              "tier": "warm",
+              "points": 57
+            },
+            {
+              "id": "vct",
+              "name": "Saint Vincent and the Grenadines",
+              "value": 389,
+              "tier": "cold",
+              "points": 45,
+              "aka": [
+                "St Vincent"
+              ]
+            },
+            {
+              "id": "brb",
+              "name": "Barbados",
+              "value": 431,
+              "tier": "cold",
+              "points": 37
+            },
+            {
+              "id": "atg",
+              "name": "Antigua and Barbuda",
+              "value": 442,
+              "tier": "cold",
+              "points": 35
+            },
+            {
+              "id": "lca",
+              "name": "Saint Lucia",
+              "value": 616,
+              "tier": "miss",
+              "points": 18
+            },
+            {
+              "id": "dma",
+              "name": "Dominica",
+              "value": 750,
+              "tier": "miss",
+              "points": 12
+            },
+            {
+              "id": "tto",
+              "name": "Trinidad and Tobago",
+              "value": 5127,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "jam",
+              "name": "Jamaica",
+              "value": 10991,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "bhs",
+              "name": "Bahamas",
+              "value": 13880,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "slv",
+              "name": "El Salvador",
+              "value": 21041,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "blz",
+              "name": "Belize",
+              "value": 22965,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "British Honduras"
+              ]
+            },
+            {
+              "id": "hti",
+              "name": "Haiti",
+              "value": 27750,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "dom",
+              "name": "Dominican Republic",
+              "value": 48670,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "cri",
+              "name": "Costa Rica",
+              "value": 51180,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "pan",
+              "name": "Panama",
+              "value": 75320,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "gtm",
+              "name": "Guatemala",
+              "value": 108889,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "cub",
+              "name": "Cuba",
+              "value": 109884,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "hnd",
+              "name": "Honduras",
+              "value": 112492,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "nic",
+              "name": "Nicaragua",
+              "value": 130373,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "sur",
+              "name": "Suriname",
+              "value": 163820,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Dutch Guiana"
+              ]
+            },
+            {
+              "id": "ury",
+              "name": "Uruguay",
+              "value": 176215,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "guy",
+              "name": "Guyana",
+              "value": 214969,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "British Guiana"
+              ]
+            },
+            {
+              "id": "ecu",
+              "name": "Ecuador",
+              "value": 283561,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "pry",
+              "name": "Paraguay",
+              "value": 406752,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "chl",
+              "name": "Chile",
+              "value": 756102,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "ven",
+              "name": "Venezuela",
+              "value": 912050,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Bolivarian Republic of Venezuela"
+              ]
+            },
+            {
+              "id": "bol",
+              "name": "Bolivia",
+              "value": 1098581,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Plurinational State of Bolivia"
+              ]
+            },
+            {
+              "id": "col",
+              "name": "Colombia",
+              "value": 1138910,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "per",
+              "name": "Peru",
+              "value": 1285216,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "mex",
+              "name": "Mexico",
+              "value": 1964375,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "arg",
+              "name": "Argentina",
+              "value": 2780400,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "bra",
+              "name": "Brazil",
+              "value": 8510346,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Brasil"
+              ]
+            },
+            {
+              "id": "usa",
+              "name": "United States",
+              "value": 9525067,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "USA",
+                "United States of America",
+                "The States"
+              ]
+            },
+            {
+              "id": "can",
+              "name": "Canada",
+              "value": 9984670,
+              "tier": "miss",
+              "points": 0
+            }
+          ],
+          "counts": {
+            "dialed": 1,
+            "close": 0,
+            "warm": 1,
+            "cold": 3,
+            "miss": 30
+          }
+        }
+      }
+    ]
+  }
+}

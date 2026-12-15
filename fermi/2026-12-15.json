@@ -1,0 +1,32 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 142,
+  "sourceDate": "2026-12-15",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q760",
+        "prompt": "How long are all the white lines on a full-size football (soccer) pitch, added together?",
+        "unit": "meters",
+        "answer": 717,
+        "source": "IFAB Laws of the Game, Law 1"
+      },
+      {
+        "id": "q748",
+        "prompt": "How many baby teeth fall out around the world on an average day?",
+        "unit": "teeth",
+        "answer": 7400000,
+        "source": "UN World Population Prospects 2024"
+      },
+      {
+        "id": "q755",
+        "prompt": "How many limes would you have to squeeze to fill a 1 liter (34 fl oz) bottle with lime juice?",
+        "unit": "limes",
+        "answer": 23,
+        "source": "USDA FoodData Central"
+      }
+    ]
+  }
+}

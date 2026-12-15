@@ -1,0 +1,304 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-15",
+  "sourceDate": "2026-12-15",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-15.json",
+  "payload": {
+    "countryCode": "KR",
+    "landmarkData": {
+      "landmarkCode": 883,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "KP"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 628,
+            "name": "Seoul",
+            "acceptedNames": [
+              "Seoul",
+              "Seul",
+              "Seúl",
+              "Séoul",
+              "ソウル",
+              "Seoel"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-628"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Seoul",
+        "toCountryCode": "KP",
+        "toCountryName": "North Korea",
+        "toCapitalName": "Pyongyang",
+        "targetBearingDeg": 327,
+        "targetDistanceKm": 194
+      },
+      "flag": {
+        "choices": [
+          "JP",
+          "HK",
+          "MO",
+          "TW",
+          "MN",
+          "KP",
+          "KR",
+          "CN"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "top20RailSize",
+            "inEU",
+            "isTerritory",
+            "hasGoogleStreetView"
+          ],
+          "answer": "hasGoogleStreetView"
+        },
+        "general": {
+          "question": "The South Korean dish of thinly sliced, marinated beef grilled at the table is known as _______.",
+          "choices": [
+            "Bulgogi",
+            "Shawarma",
+            "Yakitori",
+            "Tariwaki"
+          ],
+          "answer": "Bulgogi"
+        },
+        "history": {
+          "question": "South Korea’s rapid industrial growth from the 1960s onward is often called the “Miracle on the _______ River.”",
+          "choices": [
+            "Han",
+            "Mekong",
+            "Yangtze",
+            "Danube"
+          ],
+          "answer": "Han"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 883,
+        "imageCode": 1,
+        "name": "Lotte World",
+        "imageChoices": [
+          {
+            "landmarkCode": 191,
+            "imageCode": 1,
+            "countryCode": "CA",
+            "name": "Capilano Suspension Bridge"
+          },
+          {
+            "landmarkCode": 128,
+            "imageCode": 1,
+            "countryCode": "BT",
+            "name": "Tiger's Nest"
+          },
+          {
+            "landmarkCode": 883,
+            "imageCode": 1,
+            "countryCode": "KR",
+            "name": "Lotte World"
+          },
+          {
+            "landmarkCode": 173,
+            "imageCode": 1,
+            "countryCode": "BF",
+            "name": "Pics de Sindou"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 649,
+            "imageCode": 1,
+            "countryCode": "MX",
+            "name": "Plaza de la Constitución"
+          },
+          {
+            "landmarkCode": 2,
+            "imageCode": 1,
+            "countryCode": "AF",
+            "name": "Herat Citadel"
+          },
+          {
+            "landmarkCode": 883,
+            "imageCode": 1,
+            "countryCode": "KR",
+            "name": "Lotte World"
+          },
+          {
+            "landmarkCode": 876,
+            "imageCode": 2,
+            "countryCode": "SO",
+            "name": "Cattedrale di Mogadiscio"
+          },
+          {
+            "landmarkCode": 668,
+            "imageCode": 1,
+            "countryCode": "MN",
+            "name": "Gandantegchinlen Monastery"
+          },
+          {
+            "landmarkCode": 1035,
+            "imageCode": 1,
+            "countryCode": "EH",
+            "name": "Laayoune"
+          },
+          {
+            "landmarkCode": 505,
+            "imageCode": 1,
+            "countryCode": "JM",
+            "name": "Dunn's River Falls"
+          },
+          {
+            "landmarkCode": 576,
+            "imageCode": 1,
+            "countryCode": "LR",
+            "name": "Kpatawee Waterfall"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "GI",
+          "KR",
+          "TW",
+          "KI",
+          "PF",
+          "MP",
+          "AZ",
+          "IS"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "kor",
+            "name": "Korean",
+            "phrase": "제 이름은"
+          },
+          {
+            "code": "zho",
+            "name": "Chinese (non-specified)",
+            "phrase": "我的名字是"
+          }
+        ],
+        "choices": [
+          {
+            "code": "tyz",
+            "name": "Tày"
+          },
+          {
+            "code": "acf",
+            "name": "Saint Lucian Creole"
+          },
+          {
+            "code": "khm",
+            "name": "Khmer"
+          },
+          {
+            "code": "lua",
+            "name": "Tshiluba"
+          },
+          {
+            "code": "kor",
+            "name": "Korean"
+          },
+          {
+            "code": "zho",
+            "name": "Chinese (non-specified)"
+          },
+          {
+            "code": "vmw",
+            "name": "Makhuwa"
+          },
+          {
+            "code": "tiv",
+            "name": "Tiv"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 43512,
+        "bracket": "$40K - $60K"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 51106229,
+          "bracket": "< 60 million",
+          "choices": [
+            "< 60 million",
+            "60 - 80 million",
+            "80 - 100 million",
+            "100+ million"
+          ]
+        },
+        "currency": {
+          "name": "Won",
+          "choices": [
+            "Yuan",
+            "Dollar",
+            "Yen",
+            "Won"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 628,
+          "name": "Seoul",
+          "population": 9579449
+        },
+        {
+          "index": 629,
+          "name": "Busan",
+          "population": 3285147
+        },
+        {
+          "index": 631,
+          "name": "Incheon",
+          "population": 3015482
+        },
+        {
+          "index": 630,
+          "name": "Daegu",
+          "population": 2351461
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "KR",
+            "name": "South Korea",
+            "size": 99434
+          },
+          {
+            "code": "KP",
+            "name": "North Korea",
+            "size": 120538
+          }
+        ],
+        "largestCode": "KP"
+      }
+    }
+  }
+}

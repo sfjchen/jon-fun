@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 55,
+  "sourceDate": "2026-12-14",
+  "sourceUrl": "https://headcountgame.com/archive/55",
+  "payload": {
+    "date": "2026-12-14",
+    "party": {
+      "date": "2026-12-14",
+      "number": 55,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Speak every language or play every instrument?",
+          "options": [
+            "Every language",
+            "Every instrument"
+          ],
+          "crowd": [
+            87,
+            13
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "When you're sure nobody is watching, which do you do most?",
+          "options": [
+            "Pick my nose",
+            "Talk to myself out loud",
+            "Sing at full volume",
+            "Dance"
+          ],
+          "crowd": [
+            39,
+            31,
+            23,
+            7
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many guests make the perfect house party?",
+          "unit": "guests",
+          "median": 12
+        },
+        {
+          "type": "underdog",
+          "text": "Last takeout you got, where did you eat it?",
+          "options": [
+            "On the couch",
+            "At a table",
+            "In bed",
+            "In the car"
+          ],
+          "crowd": [
+            41,
+            40,
+            11,
+            8
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How do you watch most of your TV?",
+          "options": [
+            "Streaming apps",
+            "YouTube",
+            "Barely watch",
+            "Cable (regular TV)"
+          ],
+          "crowd": [
+            74,
+            15,
+            6,
+            5
+          ]
+        }
+      ]
+    }
+  }
+}

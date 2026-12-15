@@ -1,0 +1,154 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 907,
+  "sourceDate": "2026-12-15",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December15.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-15-bentz",
+        "title": "Chewing Your Coffee",
+        "name": "Dresden, Germany",
+        "orangeText": "Capital of Saxony, on the Elbe River.",
+        "showTriviaPicture": "./assets/December15/melitta1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December15/melitta1.jpeg",
+        "c2": "Wikipedia",
+        "p3": "./assets/December15/melitta2.jpeg",
+        "c3": "Public Domain",
+        "p4": "./assets/December15/melitta3.jpeg",
+        "c4": "Melitta Group / CC BY-SA 2.5",
+        "p5": "./assets/December15/melitta4.jpeg",
+        "c5": "Elke Wetzig / CC BY-SA 3.0",
+        "lat": 51.0504,
+        "lng": 13.7373,
+        "labelLat": 38,
+        "labelLng": 37,
+        "trivia": "Melitta Bentz, born January 31, 1873, in Dresden, Germany. She married Hugo Bentz, a department store manager, and they had 3 children. Melitta loved coffee.(p)I don't think we would love coffee from the late 1800s ... you start by boiling the coffee grounds in water, then you pour the result through a metal strainer into a cup. There were gritty bits left over, and I don't know about you, but I don't love chewing my coffee. The other option was to pour it through some cloth, which was slow and a pain to clean.(p)In 1908, she was experimenting in her kitchen ... she punched holes in the bottom of a brass pot, took a piece of paper from her son's schoolbook, and put coffee grounds inside it. Then she poured hot water over it. (p)The coffee passed through the paper, but the grounds stayed behind. No grit! When she was finished, she could simply throw the paper away.(p)Melitta patented her invention in June 1908, and today, December 15, 1908, she officially registered her new company, \"M. Bentz\". She had ~$6 in starting capital. (p)Hugo demonstrated her filters in shop windows and Melitta hosted coffee parties to show them off. Their sons delivered orders with a handcart. World War I was difficult ... there were coffee and paper shortages. But the business survived. (n)(n)Today, the Melitta Group is still owned by her descendants. It employs more than 5,000 people, and generates ~$2.9b in annual sales.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Melitta_Bentz",
+          "https://www.melitta-group.com/en/unternehmen/unsere-geschichte",
+          "https://en.wikipedia.org/wiki/Melitta"
+        ]
+      },
+      {
+        "id": "2026-12-15-dyson",
+        "title": "Freeman's Sphere",
+        "name": "Reading, England",
+        "orangeText": "Applied for city status four times. Still a town.",
+        "showTriviaPicture": "./assets/December15/dyson1.jpeg",
+        "credit": "The New York Times",
+        "p2": "./assets/December15/dyson1.jpeg",
+        "c2": "The New York Times",
+        "p3": "./assets/December15/dyson2.jpeg",
+        "c3": "Atomic Heritage Foundation",
+        "p4": "./assets/December15/dyson3.jpeg",
+        "c4": "Space.com",
+        "p5": "./assets/December15/dyson3.jpeg",
+        "c5": "Space.com",
+        "lat": 51.4571,
+        "lng": -0.9699,
+        "labelLat": 38,
+        "labelLng": -30,
+        "trivia": "Freeman Dyson, born December 15, 1923, in Crowthorne, England. He was a prodigy. When he was 5, he tried to calculate the number of atoms in the Sun. He did not get it right. Freeman spent a lot of his childhood solving math problems for fun.(p)After World War II, he studied physics in America, and at 24, he made a major breakthrough. Three of the world's leading physicists had developed different explanations for how light and matter interact ... on a Greyhound bus, somewhere around Kansas, Freeman realized that all of their approaches were the same solution, from different perspectives. The three physicists later shared a Nobel Prize.(p)Freeman was constantly imagining future technology. He wondered whether humanity would someday travel to other stars, and whether aliens might already exist out there. In 1960, he asked, What would an advanced civilization do if it needed more energy than an entire planet could provide?(p)His answer: they might build an enormous sphere of solar panels orbiting its star, capturing as much of the star's energy as possible. Today, we call that concept a Dyson sphere.(p)Freeman also proposed that if such a thing were built, it would release enormous amounts of heat. We might detect that heat. Instead of listening for alien radio signals, we could look for huge structures. (p)In 2015, volunteers went through years of telescope data and found a star that kept dimming by ~22%, as if something enormous were passing in front of it ... false alarm. It was dust. The search is still on.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Freeman_Dyson",
+          "https://www.webofstories.com/play/4384",
+          "https://en.wikipedia.org/wiki/Tabby%27s_Star"
+        ]
+      },
+      {
+        "id": "2026-12-15-nekchand",
+        "title": "The Road Inspector",
+        "name": "Chandigarh, India",
+        "orangeText": "Capital of both Punjab and Haryana, but in neither.",
+        "showTriviaPicture": "./assets/December15/nek1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December15/nek1.jpeg",
+        "c2": "Wikipedia",
+        "p3": "./assets/December15/nek2.jpeg",
+        "c3": "The Heritage Lab",
+        "p4": "./assets/December15/nek3.jpeg",
+        "c4": "American Folk Art Museum",
+        "p5": "./assets/December15/nek4.jpeg",
+        "c5": "American Folk Art Museum",
+        "lat": 30.7333,
+        "lng": 76.7794,
+        "labelLat": 12,
+        "labelLng": 96,
+        "trivia": "Nek Chand, born December 15, 1924, in Barian Kalan, in what is now Pakistan. In 1947, British India was divided into India and Pakistan. His family was Hindu, and they fled to India. Nek settled in Chandigarh, a new city being built in northern India. He worked as a road inspector.(p)After work, Nek rode his bicycle around collecting ... well, trash. Broken pottery, tiles, bottles, pieces of demolished buildings, and every now and then, an interesting rock. He took it to a secluded ravine outside the city. (p)He began building. He made stone pathways, courtyards, waterfalls, and hundreds of little sculptures of people and animals. Some of it recreated the village life he'd lost. He worked nights and weekends, and mostly alone.(n)For 18 years.(p)One small snag ... he didn't own any of this land. It belonged to the government. In 1975, city officials discovered his secret garden. By then, it covered 12 acres (5 hectares). When the public learned about it, everyone went out to see what he had created. (p)And then they decided to save it. In 1976, the city opened the Rock Garden. They gave Nek a salary and a team of workers to help him expand it.(p)Nek spent the rest of his life building his world. He died in 2015. He was 90. Today, the Rock Garden of Chandigarh covers ~40 acres (16 hectares), and it is filled with thousands of sculptures. Hundreds of thousands visit every year.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Nek_Chand",
+          "https://en.wikipedia.org/wiki/Rock_Garden_of_Chandigarh",
+          "https://thewire.in/culture/the-man-who-gave-chandigarh-its-soul"
+        ]
+      },
+      {
+        "id": "2026-12-15-finsen",
+        "title": "The Light Doctor",
+        "name": "Tórshavn, Faroe Islands, Denmark",
+        "orangeText": "Capital of 18 islands between Iceland and Norway.",
+        "showTriviaPicture": "./assets/December15/niels1.jpeg",
+        "credit": "Wellcome Collection / CC BY 4.0",
+        "p2": "./assets/December15/niels1.jpeg",
+        "c2": "Wellcome Collection / CC BY 4.0",
+        "p3": "./assets/December15/niels2.jpeg",
+        "c3": "Wellcome Collection / CC BY 4.0",
+        "p4": "./assets/December15/niels2.jpeg",
+        "c4": "Wellcome Collection / CC BY 4.0",
+        "lat": 62,
+        "lng": -6.7833,
+        "labelLat": 45,
+        "labelLng": -100,
+        "specialWrap": 48,
+        "trivia": "Niels Finsen, born December 15, 1860, in Tórshavn, Faroe Islands. He went to school in Denmark and Iceland, then moved to Copenhagen to study medicine. In his 20s, he developed an illness that left him exhausted all the time. He said he felt better in the sunshine ... and that led him to experiment with light. (p)He believed red light might prevent scarring in smallpox patients (it can't). In the 1890s, he tried bringing more light to lupus vulgaris patients. Lupus vulgaris was a terrible disease ... it's a form of tuberculosis that attacks the skin, often the face. It could leave people horribly disfigured. There was no cure.(p)Niels created a device using powerful lamps and lenses to concentrate light onto diseased skin. The treatments were slow, and sometimes they required months of sessions, but they worked. The UV light killed the bacteria. In 1896, he opened a light-treatment institute in Copenhagen, and patients came from across Europe. (p)For decades, his work was the best treatment available against this disease. It wasn't until antibiotics were discovered that we found something better. (n)(n)In 1903, he won the Nobel Prize in Medicine. But his own health had deteriorated so badly that he couldn't travel to Stockholm to receive it. Niels never found a cure for his own illness. He died the following September. He was 43.",
+        "sources": [
+          "https://www.nobelprize.org/prizes/medicine/1903/finsen/biographical/",
+          "https://en.wikipedia.org/wiki/Niels_Ryberg_Finsen"
+        ]
+      },
+      {
+        "id": "2026-12-15-orkhon",
+        "title": "In Their Own Words",
+        "name": "Kharkhorin, Mongolia",
+        "orangeText": "Ögedei Khan made it the Mongol capital in 1235.",
+        "showTriviaPicture": "./assets/December15/turk1.jpeg",
+        "credit": "Wikimedia Commons",
+        "p2": "./assets/December15/turk1.jpeg",
+        "c2": "Wikimedia Commons",
+        "p3": "./assets/December15/stone1.jpeg",
+        "c3": "Wikipedia",
+        "p4": "./assets/December15/stone1.jpeg",
+        "c4": "Wikipedia",
+        "lat": 47.1925,
+        "lng": 102.824,
+        "labelLat": 45,
+        "labelLng": 160,
+        "trivia": "In the 6th century CE, Turkic tribes united under a powerful empire in Central Asia, stretching from Mongolia toward the Black Sea. They controlled major trade routes, fought wars with China, and ruled over millions of people. The empire later split in two, and in 630 the eastern Turks were conquered by China's Tang dynasty. For the next 50 years, they lived under Chinese rule. (p)In 682, a Turkic leader named Ilterish Qaghan led a rebellion and won back their independence. His sons, Bilge Khagan and Kül Tigin, helped rebuild the empire. In 716, Bilge became its ruler, while Kül commanded its armies. When Kül died in 731, Bilge was devastated. \"My seeing eyes became as if blind, my knowing mind as if senseless.\"(p)How do we know all this? They told us. The brothers' stories were carved into enormous stone monuments in the Orkhon Valley of Mongolia, written in an ancient Turkic alphabet. They described their victories, their mistakes, their struggles against China, and warned future generations never to surrender their independence.(p)Over the centuries, the language was forgotten. The stones mostly too. In 1889, a Russian explorer named Nikolai Yadrintsev found them. He shared copies of the language, and today, December 15, 1893, a Danish linguist named Vilhelm Thomsen announced that he'd cracked the code. (p)Today, ~200 million people speak Turkic languages, in Turkey, Azerbaijan, Kazakhstan, Uzbekistan, and western China. The word that gave the whole family its name, \"Türk\", is carved all over these stones. It is the earliest known time the Turks wrote their own name in their own language.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Orkhon_inscriptions",
+          "https://en.wikipedia.org/wiki/World_Turkic_Language_Family_Day",
+          "https://archive.org/details/oversigtoverdetk1891kong"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-15-bentz",
+      "2026-12-15-dyson",
+      "2026-12-15-nekchand",
+      "2026-12-15-finsen",
+      "2026-12-15-orkhon"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

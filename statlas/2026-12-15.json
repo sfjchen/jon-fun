@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 18,
+  "sourceDate": "2026-12-15",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "popes-per-km2",
+          "name": "Popes per square kilometer",
+          "definition": "Vatican City has one pope in 0.44 km². Every other country has zero.",
+          "legend": [
+            "0",
+            "2.27 per km²"
+          ],
+          "source": "Vatican City State, Geography",
+          "licence": ""
+        },
+        "choices": [
+          {
+            "id": "tobacco",
+            "name": "Tobacco fields",
+            "definition": "Share of the land harvested for tobacco, 2020.",
+            "legend": [
+              "0% of the land",
+              "1.6% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "popes-per-km2",
+            "name": "Popes per square kilometer",
+            "definition": "Vatican City has one pope in 0.44 km². Every other country has zero.",
+            "legend": [
+              "0",
+              "2.27 per km²"
+            ],
+            "source": "Vatican City State, Geography",
+            "licence": ""
+          },
+          {
+            "id": "windiest-month",
+            "name": "Wind in the windiest month",
+            "definition": "Average wind speed near the ground in the windiest month, 1981-2010.",
+            "legend": [
+              "0.88 m/s",
+              "9.3 m/s"
+            ],
+            "source": "CHELSA V2.1 (sfcWind_max)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "all-pulses",
+            "name": "Bean, pea and lentil fields",
+            "definition": "Share of the land harvested for pulses: dry beans, peas, chickpeas, lentils, cowpeas and other pulses, 2020 (a field harvested twice counts twice).",
+            "legend": [
+              "0% of the land",
+              "15% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "bare-ground",
+          "name": "Land that is bare ground",
+          "definition": "Share of the land with no plants: sand, rock and dry lake beds, 2021.",
+          "legend": [
+            "0%",
+            "100%"
+          ],
+          "source": "ESA WorldCover 2021",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "lang-central-sudanic-languages",
+            "name": "Central Sudanic languages",
+            "definition": "Languages of the Central Sudanic family of central Africa for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "0.91 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "bare-ground",
+            "name": "Land that is bare ground",
+            "definition": "Share of the land with no plants: sand, rock and dry lake beds, 2021.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "ESA WorldCover 2021",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "n2o-sewage",
+            "name": "Nitrous oxide from sewage",
+            "definition": "Tonnes a year of nitrous oxide from sewage and wastewater (EDGAR sector WWT), for each square kilometre, 2024.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.1 tonnes per km² or more"
+            ],
+            "source": "EDGAR 2025 GHG, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "evaporation-peak",
+            "name": "Evaporation in the hottest, driest month",
+            "definition": "Potential evapotranspiration in the month it is highest, 1981-2010.",
+            "legend": [
+              "58 mm",
+              "290 mm"
+            ],
+            "source": "CHELSA V2.1 (pet_penman_max)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "names-rio",
+          "name": "Towns starting with Rio",
+          "definition": "Share of the towns and villages within about 50 km whose names start with Rio.",
+          "legend": [
+            "0% of towns",
+            "1.1% of towns or more"
+          ],
+          "source": "GeoNames",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "from-sea",
+            "name": "Distance from the sea",
+            "definition": "How far it is to the nearest coast of an ocean or sea (the Caspian counts as a sea), as the crow flies.",
+            "legend": [
+              "7 km",
+              "1,900 km"
+            ],
+            "source": "ETOPO1, NOAA",
+            "licence": "public domain"
+          },
+          {
+            "id": "climate-humid-subtropical",
+            "name": "Land with a humid subtropical climate",
+            "definition": "Share of the land with a humid subtropical (Cfa and Cwa): hot, humid summers and mild winters climate in the Köppen-Geiger classification, 1981-2010.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "CHELSA V2.1 (kg0), Köppen-Geiger",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "languages",
+            "name": "Number of languages",
+            "definition": "Languages for each 10,000 km², each counted where it is mainly spoken, smoothed over about 80 km. A few, such as Latin, are no longer spoken.",
+            "legend": [
+              "0 per 10,000 km²",
+              "3.7 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "names-rio",
+            "name": "Towns starting with Rio",
+            "definition": "Share of the towns and villages within about 50 km whose names start with Rio.",
+            "legend": [
+              "0% of towns",
+              "1.1% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "maizefor",
+          "name": "Fodder maize fields",
+          "definition": "Share of the land harvested for maize grown for fodder, 2020.",
+          "legend": [
+            "0% of the land",
+            "0.99% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "poppy",
+            "name": "Poppy fields",
+            "definition": "Share of the land harvested for poppy seed, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.29% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "maizefor",
+            "name": "Fodder maize fields",
+            "definition": "Share of the land harvested for maize grown for fodder, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.99% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "onion",
+            "name": "Onion fields",
+            "definition": "Share of the land harvested for onions, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.8% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "names-hausen",
+            "name": "Towns ending in -hausen",
+            "definition": "Share of the towns and villages within about 50 km whose names end in -hausen.",
+            "legend": [
+              "0% of towns",
+              "8.4% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "grapefruitetc",
+          "name": "Grapefruit groves",
+          "definition": "Share of the land harvested for grapefruit and pomelos, 2020.",
+          "legend": [
+            "0% of the land",
+            "0.079% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "soot-stoves",
+            "name": "Soot from household stoves",
+            "definition": "Tonnes a year of black carbon (soot) from fuel burned to heat and cook in homes (EDGAR sector RCO), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.13 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "safflower",
+            "name": "Safflower fields",
+            "definition": "Share of the land harvested for safflower seed, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.48% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "named-towns",
+            "name": "Number of towns and villages",
+            "definition": "Towns and villages in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "2,200 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "grapefruitetc",
+            "name": "Grapefruit groves",
+            "definition": "Share of the land harvested for grapefruit and pomelos, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.079% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      }
+    ]
+  }
+}

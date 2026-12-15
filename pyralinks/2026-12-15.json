@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-15",
+  "sourceDate": "2026-12-15",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "politi"
+      },
+      {
+        "text": "cal",
+        "clue": "relating to government and public affairs"
+      },
+      {
+        "text": "co",
+        "clue": "person active in party politics"
+      },
+      {
+        "text": "lous",
+        "clue": "emotionally hardened and showing no sympathy"
+      },
+      {
+        "text": "ve",
+        "clue": "bear a calf; shed ice, as a glacier"
+      },
+      {
+        "text": "lic",
+        "clue": "severe abdominal pain, especially in crying babies"
+      },
+      {
+        "text": "aster",
+        "clue": "small mat that protects a table from drinks"
+      },
+      {
+        "text": "e",
+        "clue": "tiny wingless parasitic insect; despicable person"
+      },
+      {
+        "text": "y",
+        "clue": "very poor in quality; infested with lice"
+      },
+      {
+        "text": "locity",
+        "clue": "speed in a given direction"
+      },
+      {
+        "text": "nd",
+        "clue": "sell goods, especially from a machine or stall"
+      },
+      {
+        "text": "ense",
+        "clue": "official permission or the document granting it"
+      },
+      {
+        "text": "orice",
+        "clue": "chewy black candy with a strong, sweet flavor"
+      },
+      {
+        "text": "oid",
+        "clue": "small rocky body orbiting the sun"
+      },
+      {
+        "text": "isk",
+        "clue": "star-shaped symbol used to mark a note"
+      }
+    ]
+  }
+}
