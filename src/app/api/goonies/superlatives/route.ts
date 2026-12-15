@@ -33,12 +33,21 @@ const schema = z.object({
 })
 
 /**
- * Returns every vote as [voter, card, choice] rows, uncached.
+ * Returns every vote as [voter, card, choice] rows, uncached, read in pages since the API caps rows per request.
  */
 async function votes() {
-  const { data, error } = await db.from('goonies_supers').select('voter, card, choice').limit(20000)
-  if (error) throw error
-  return { votes: (data ?? []).map((r) => [r.voter, r.card, r.choice]) }
+  const out: string[][] = []
+  for (let i = 0; ; i += 1000) {
+    const { data, error } = await db
+      .from('goonies_supers')
+      .select('voter, card, choice')
+      .order('voter')
+      .order('card')
+      .range(i, i + 999)
+    if (error) throw error
+    out.push(...(data ?? []).map((r) => [r.voter, r.card, r.choice]))
+    if (!data || data.length < 1000) return { votes: out }
+  }
 }
 
 /**
