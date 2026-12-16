@@ -62,6 +62,7 @@ const nextConfig = {
       { source: '/goonies', destination: '/goonies/index.html', permanent: false },
       { source: '/sibbos', destination: '/sibbos/index.html', permanent: false },
       { source: '/trip', destination: '/trip/index.html', permanent: false },
+      { source: '/bahamas', destination: '/bahamas/index.html', permanent: false },
     ]
   },
   async rewrites() {
@@ -78,6 +79,8 @@ const nextConfig = {
         { source: '/sibbos/:path*', destination: 'https://sibbos.vercel.app/:path*' },
         /** The spring break 2027 trip planner, a static page plus 1 API in its own project (~/dev/spring-trip). */
         { source: '/trip/:path*', destination: 'https://spring-trip-kappa.vercel.app/:path*' },
+        /** Jonathan and Aditri's Nassau trip planner, a static page plus 2 APIs behind a link key (~/dev/bahamas-trip). */
+        { source: '/bahamas/:path*', destination: 'https://bahamas-trip.vercel.app/:path*' },
       ],
     }
   },
