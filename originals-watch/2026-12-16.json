@@ -4591,10 +4591,8 @@
   "fermi": {
    "scripts": [
     "/_app/immutable/chunks/B0heyRYi.js",
-    "/_app/immutable/chunks/B9sOmJw8.js",
+    "/_app/immutable/chunks/B3Czcez7.js",
     "/_app/immutable/chunks/BClJPQC2.js",
-    "/_app/immutable/chunks/BHlnWHcl.js",
-    "/_app/immutable/chunks/BT_in-1d.js",
     "/_app/immutable/chunks/BYe_PuxN.js",
     "/_app/immutable/chunks/Ba0b0c0V.js",
     "/_app/immutable/chunks/BcKBXFxA.js",
@@ -4603,27 +4601,29 @@
     "/_app/immutable/chunks/BsTfr6fp.js",
     "/_app/immutable/chunks/C6B9t2SD.js",
     "/_app/immutable/chunks/C9ZfHQRa.js",
-    "/_app/immutable/chunks/CF2QblBj.js",
     "/_app/immutable/chunks/CLLp44Qt.js",
-    "/_app/immutable/chunks/CNDp449B.js",
     "/_app/immutable/chunks/CWj6FrbW.js",
     "/_app/immutable/chunks/ChPa_kjy.js",
-    "/_app/immutable/chunks/Cn3GKMR1.js",
+    "/_app/immutable/chunks/CkpDo6Lx.js",
     "/_app/immutable/chunks/CvtPYv_c.js",
-    "/_app/immutable/chunks/D5v5NitB.js",
+    "/_app/immutable/chunks/D5Wwg-eB.js",
+    "/_app/immutable/chunks/D8NSEzrJ.js",
     "/_app/immutable/chunks/DJuBJC_w.js",
     "/_app/immutable/chunks/DPcrjAeG.js",
-    "/_app/immutable/chunks/Dd5uZvH8.js",
+    "/_app/immutable/chunks/D_fNNQg4.js",
     "/_app/immutable/chunks/DnSGHiL6.js",
+    "/_app/immutable/chunks/Dqm-wVHl.js",
     "/_app/immutable/chunks/DrDIdq0f.js",
     "/_app/immutable/chunks/DtMbBuxp.js",
+    "/_app/immutable/chunks/NeH-Lhaj.js",
     "/_app/immutable/chunks/OA8UcISh.js",
-    "/_app/immutable/chunks/mKJWyuze.js",
+    "/_app/immutable/chunks/OETo7YEN.js",
+    "/_app/immutable/chunks/hEZRuIVY.js",
     "/_app/immutable/chunks/zklENCz8.js",
-    "/_app/immutable/entry/app.DISVVtVt.js",
-    "/_app/immutable/entry/start.D67HFzE6.js",
-    "/_app/immutable/nodes/0.CKoW5sJL.js",
-    "/_app/immutable/nodes/2.yLWMa8cY.js"
+    "/_app/immutable/entry/app.DZ9EHYJX.js",
+    "/_app/immutable/entry/start.DTPsZD4D.js",
+    "/_app/immutable/nodes/0.DvICA_4M.js",
+    "/_app/immutable/nodes/2.DoVW3w6X.js"
    ],
    "stylesheets": [
     "/_app/immutable/assets/0.DqB8fhjU.css",
@@ -5353,65 +5353,11 @@
    },
    "scriptTokens": {
     "/_app/immutable/chunks/B0heyRYi.js": [],
-    "/_app/immutable/chunks/B9sOmJw8.js": [],
+    "/_app/immutable/chunks/B3Czcez7.js": [],
     "/_app/immutable/chunks/BClJPQC2.js": [],
-    "/_app/immutable/chunks/BHlnWHcl.js": [],
-    "/_app/immutable/chunks/BT_in-1d.js": [
-     "ADJACENT",
-     "CHANGE",
-     "CHANGED",
-     "CHOICE",
-     "CLASH",
-     "COLLISION",
-     "CONCERN",
-     "CONFIDENCE",
-     "DATE",
-     "DATETIME_LOCAL",
-     "DATETIME_LOCAL_MS",
-     "DATETIME_LOCAL_SECONDS",
-     "DDTHH",
-     "DEDUPE",
-     "DISAMBIGUATION",
-     "DRIFT",
-     "FAOSTAT",
-     "FIRST",
-     "GATE",
-     "HTML5_FMT",
-     "IDEA",
-     "IGME",
-     "ISO_8601",
-     "LLLL",
-     "MONTH",
-     "NASA",
-     "OICA",
-     "OVERLAP",
-     "PAIR",
-     "PASSES",
-     "RESEARCH",
-     "RFC_2822",
-     "RISK",
-     "ROUNDED",
-     "RSPCA",
-     "SCOPE",
-     "SIBLING",
-     "SIBLINGS",
-     "SPLIT",
-     "STALENESS",
-     "TEMPLATE",
-     "TIME",
-     "TIME_MS",
-     "TIME_SECONDS",
-     "USDA",
-     "WEEK",
-     "bonus",
-     "close",
-     "cold",
-     "dialed",
-     "golden",
-     "miss",
-     "warm"
-    ],
-    "/_app/immutable/chunks/BYe_PuxN.js": []
+    "/_app/immutable/chunks/BYe_PuxN.js": [],
+    "/_app/immutable/chunks/Ba0b0c0V.js": [],
+    "/_app/immutable/chunks/BcKBXFxA.js": []
    },
    "dataShape": [
     "editionId:number",
@@ -7547,18 +7493,18 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/HotRockPlay-Cxxd4Gzw.js",
-    "/assets/gamePages-BFKi0G9F.js",
-    "/assets/index-BX9cQKy0.js",
-    "/assets/peek-Crm4fycZ.js",
-    "/assets/refused-D9cFrCEs.js",
-    "/assets/skins-CB-P5Q7p.js"
+    "/assets/HotRockPlay-BCmTRbkK.js",
+    "/assets/gamePages-Bdz1nznt.js",
+    "/assets/index-Bt8f1cQw.js",
+    "/assets/peek-CADJal3g.js",
+    "/assets/refused-BHkodbzy.js",
+    "/assets/skins-BsAM6lP1.js"
    ],
    "stylesheets": [
-    "/assets/index-BBzq4PJR.css"
+    "/assets/index-Cj8gW7eO.css"
    ],
    "cssRules": {
-    "/assets/index-BBzq4PJR.css": [
+    "/assets/index-Cj8gW7eO.css": [
      "#root:has(>.backdrop)>.backdrop",
      "#root:has(>.unl-flow)>.backdrop",
      "*",
@@ -8060,6 +8006,8 @@
      ".free-end .free-main:not(:disabled):active:before",
      ".free-end .free-zone",
      ".free-end .pair-row",
+     ".free-end .share-copy>.share-main",
+     ".free-end .share-copy>.share-main:before,.free-end .share-copy>.share-main:not(:disabled):active:before",
      ".free-end .tomorrow",
      ".free-end .trophy-won",
      ".free-end .trophy-won-label",
@@ -8107,7 +8055,6 @@
      ".free-top",
      ".free-top b",
      ".free-verdict",
-     ".free-voidle",
      ".friend-name",
      ".friend-name .board-name",
      ".friend-plank",
@@ -9016,9 +8963,19 @@
      ".setting-row",
      ".setting-text",
      ".settings-list",
+     ".share-copy",
+     ".share-copy>.share-main",
+     ".share-copy>.share-main:hover:before,.share-copy>.share-side:hover:before",
+     ".share-copy>.share-side",
+     ".share-copy>.share-side:active",
+     ".share-copy>.share-side:before",
+     ".share-copy>.share-side:focus-visible",
      ".share-hint",
      ".share-overlay",
      ".share-pic",
+     ".share-pic-link",
+     ".share-pic-link:hover",
+     ".share-pic-link[aria-busy=true]",
      ".share-pole",
      ".share-row",
      ".share-row .btn",
@@ -9370,16 +9327,6 @@
      ".vm-side-sky iframe",
      ".vm-video",
      ".vm-video.vm-video-off",
-     ".voidle",
-     ".voidle-art",
-     ".voidle-bar",
-     ".voidle-go",
-     ".voidle-line",
-     ".voidle-new",
-     ".voidle-pic",
-     ".voidle-s",
-     ".voidle:active .voidle-go",
-     ".voidle:focus-visible",
      ".volcano-art",
      ".volcano-art.gold",
      ".volcano-band.band-base",
@@ -9729,7 +9676,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/HotRockPlay-Cxxd4Gzw.js": [
+    "/assets/HotRockPlay-BCmTRbkK.js": [
      "/api/hotrock/human",
      "/api/hotrock/verify",
      "/api/skin-checkout",
@@ -9739,7 +9686,7 @@
      "miss",
      "streak"
     ],
-    "/assets/gamePages-BFKi0G9F.js": [
+    "/assets/gamePages-Bdz1nznt.js": [
      "/api/feedback",
      "/api/version",
      "bonus",
@@ -9750,7 +9697,7 @@
      "streak",
      "warm"
     ],
-    "/assets/index-BX9cQKy0.js": [
+    "/assets/index-Bt8f1cQw.js": [
      "/api/delete-account",
      "/api/friends",
      "/api/oops",
@@ -9766,7 +9713,7 @@
      "miss",
      "streak"
     ],
-    "/assets/peek-Crm4fycZ.js": [
+    "/assets/peek-CADJal3g.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
@@ -9788,7 +9735,7 @@
      "close",
      "golden"
     ],
-    "/assets/refused-D9cFrCEs.js": [
+    "/assets/refused-BHkodbzy.js": [
      "/api/check",
      "/api/check-new",
      "/api/check-text",
@@ -9927,7 +9874,7 @@
      "golden",
      "miss"
     ],
-    "/assets/skins-CB-P5Q7p.js": [
+    "/assets/skins-BsAM6lP1.js": [
      "/api/broadcast",
      "/api/visits",
      "BASE_URL",
