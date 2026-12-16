@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 56,
+  "sourceDate": "2026-12-15",
+  "sourceUrl": "https://headcountgame.com/archive/56",
+  "payload": {
+    "date": "2026-12-15",
+    "party": {
+      "date": "2026-12-15",
+      "number": 56,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Is water wet?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            72,
+            28
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which would ruin your day most?",
+          "options": [
+            "Wet socks",
+            "Phone at 1%",
+            "Bad hair day",
+            "Forgot headphones"
+          ],
+          "crowd": [
+            43,
+            24,
+            18,
+            15
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many loads of laundry do you do a week?",
+          "unit": "loads",
+          "median": 2
+        },
+        {
+          "type": "underdog",
+          "text": "How do you eat corn on the cob?",
+          "options": [
+            "Round and round",
+            "Row by row",
+            "I don't",
+            "Cut it off"
+          ],
+          "crowd": [
+            47,
+            32,
+            12,
+            9
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How do you clean your ears?",
+          "options": [
+            "Cotton swabs (Q-tips)",
+            "A finger",
+            "Just water when I wash",
+            "I don't"
+          ],
+          "crowd": [
+            67,
+            14,
+            10,
+            9
+          ]
+        }
+      ]
+    }
+  }
+}

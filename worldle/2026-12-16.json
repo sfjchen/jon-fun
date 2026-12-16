@@ -1,0 +1,303 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-16",
+  "sourceDate": "2026-12-16",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-16.json",
+  "payload": {
+    "countryCode": "CR",
+    "landmarkData": {
+      "landmarkCode": 245,
+      "imageCode": 2
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "PA",
+        "NI"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 149,
+            "name": "San José",
+            "acceptedNames": [
+              "San José",
+              "São José",
+              "サンホセ",
+              "San Jose"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-149"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "San José",
+        "toCountryCode": "NI",
+        "toCountryName": "Nicaragua",
+        "toCapitalName": "Managua",
+        "targetBearingDeg": 316,
+        "targetDistanceKm": 344
+      },
+      "flag": {
+        "choices": [
+          "NI",
+          "BZ",
+          "SV",
+          "GT",
+          "HN",
+          "KY",
+          "PA",
+          "CR"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "hasGoogleStreetView",
+            "inCommonwealth",
+            "ottomanEmpire",
+            "top20TourismRate"
+          ],
+          "answer": "hasGoogleStreetView"
+        },
+        "general": {
+          "question": "In Costa Rica, a classic breakfast of rice and beans fried together and served with eggs is called _______.",
+          "choices": [
+            "Gallo Pinto",
+            "Chilaquiles",
+            "Croque Monsieur",
+            "Shakshuka"
+          ],
+          "answer": "Gallo Pinto"
+        },
+        "history": {
+          "question": "After a brief civil war in 1948, Costa Rica abolished its standing _______ and has remained without one ever since.",
+          "choices": [
+            "Parliament",
+            "National Police Force",
+            "Monarchy",
+            "Army"
+          ],
+          "answer": "Army"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 245,
+        "imageCode": 2,
+        "name": "Basilica of Our Lady of the Angels, Cartago",
+        "imageChoices": [
+          {
+            "landmarkCode": 245,
+            "imageCode": 2,
+            "countryCode": "CR",
+            "name": "Basilica of Our Lady of the Angels, Cartago"
+          },
+          {
+            "landmarkCode": 621,
+            "imageCode": 2,
+            "countryCode": "MT",
+            "name": "Mosta Rotunda"
+          },
+          {
+            "landmarkCode": 123,
+            "imageCode": 1,
+            "countryCode": "BM",
+            "name": "Spittal Pond"
+          },
+          {
+            "landmarkCode": 462,
+            "imageCode": 2,
+            "countryCode": "IN",
+            "name": "Taj Mahal"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 245,
+            "imageCode": 2,
+            "countryCode": "CR",
+            "name": "Basilica of Our Lady of the Angels, Cartago"
+          },
+          {
+            "landmarkCode": 1072,
+            "imageCode": 1,
+            "countryCode": "BO",
+            "name": "Basilica of Our Lady of Copacabana"
+          },
+          {
+            "landmarkCode": 552,
+            "imageCode": 1,
+            "countryCode": "KG",
+            "name": "Rukh Ordo"
+          },
+          {
+            "landmarkCode": 417,
+            "imageCode": 3,
+            "countryCode": "GG",
+            "name": "The Little Chapel"
+          },
+          {
+            "landmarkCode": 487,
+            "imageCode": 1,
+            "countryCode": "IM",
+            "name": "Castle Rushden"
+          },
+          {
+            "landmarkCode": 1085,
+            "imageCode": 1,
+            "countryCode": "TH",
+            "name": "Wat Phra Kaew"
+          },
+          {
+            "landmarkCode": 691,
+            "imageCode": 2,
+            "countryCode": "NR",
+            "name": "Buada Lagoon"
+          },
+          {
+            "landmarkCode": 512,
+            "imageCode": 1,
+            "countryCode": "JP",
+            "name": "Hiroshima Peace Memorial"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "CR",
+          "MK",
+          "CD",
+          "ZW",
+          "NG",
+          "SG",
+          "NU",
+          "SO"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "spa",
+            "name": "Spanish",
+            "phrase": "Me llamo"
+          },
+          {
+            "code": "bzd",
+            "name": "Bribri",
+            "phrase": "Ní’ ak"
+          }
+        ],
+        "choices": [
+          {
+            "code": "tah",
+            "name": "Tahitian"
+          },
+          {
+            "code": "rar",
+            "name": "Rarotongan"
+          },
+          {
+            "code": "mrw",
+            "name": "Maranao"
+          },
+          {
+            "code": "pis",
+            "name": "Pijin"
+          },
+          {
+            "code": "eng",
+            "name": "English"
+          },
+          {
+            "code": "spa",
+            "name": "Spanish"
+          },
+          {
+            "code": "bzd",
+            "name": "Bribri"
+          },
+          {
+            "code": "fij",
+            "name": "Fijian"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 21282,
+        "bracket": "$20K - $40K"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 5160700,
+          "bracket": "5 - 8 million",
+          "choices": [
+            "< 3 million",
+            "3 - 5 million",
+            "5 - 8 million",
+            "8+ million"
+          ]
+        },
+        "currency": {
+          "name": "Colon",
+          "choices": [
+            "Peso",
+            "Balboa",
+            "Colon",
+            "Franc"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 149,
+          "name": "San José",
+          "population": 352381
+        },
+        {
+          "index": 929,
+          "name": "Cartago",
+          "population": 156600
+        },
+        {
+          "index": 151,
+          "name": "Limón",
+          "population": 61135
+        },
+        {
+          "index": 152,
+          "name": "San Francisco",
+          "population": 55923
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "CR",
+            "name": "Costa Rica",
+            "size": 51100
+          },
+          {
+            "code": "PA",
+            "name": "Panama",
+            "size": 75517
+          }
+        ],
+        "largestCode": "PA"
+      }
+    }
+  }
+}

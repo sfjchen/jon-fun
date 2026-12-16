@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-16",
+  "sourceDate": "2026-12-16",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "com"
+      },
+      {
+        "text": "bo",
+        "clue": "combination of items, like a meal deal"
+      },
+      {
+        "text": "a",
+        "clue": "state of deep prolonged unconsciousness"
+      },
+      {
+        "text": "zo",
+        "clue": "foolish or incompetent person"
+      },
+      {
+        "text": "red",
+        "clue": "restless from lack of interest or activity"
+      },
+      {
+        "text": "bash",
+        "clue": "cause to be embarrassed"
+      },
+      {
+        "text": "piece",
+        "clue": "for each one, individually"
+      },
+      {
+        "text": "ology",
+        "clue": "study of animals"
+      },
+      {
+        "text": "diac",
+        "clue": "circle of twelve astrological signs"
+      },
+      {
+        "text": "irect",
+        "clue": "send or channel something in a new direction"
+      },
+      {
+        "text": "eem",
+        "clue": "trade in for a reward; make up for faults"
+      },
+      {
+        "text": "ful",
+        "clue": "shy or reluctant to draw attention to oneself"
+      },
+      {
+        "text": "ed",
+        "clue": "struck violently or with great force"
+      },
+      {
+        "text": "meal",
+        "clue": "done gradually in stages or pieces"
+      },
+      {
+        "text": "work",
+        "clue": "labor paid by the number of items produced"
+      }
+    ]
+  }
+}

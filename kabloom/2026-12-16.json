@@ -1,0 +1,2555 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 52,
+  "sourceDate": "2026-12-16",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "General knowledge",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name something you wear on your finger. Bling. Whatever.",
+        "accepted": [
+          "product:xk52-ring",
+          "product:xk52-nail-polish",
+          "product:xk52-glove",
+          "product:xk52-thimble",
+          "product:xk52-plaster",
+          "product:xk52-finger-puppet",
+          "product:xk52b-tattoo",
+          "product:xk52b-brass-knuckles",
+          "product:xk52b-henna",
+          "product:xk52b-finger-cot",
+          "product:xk52b-pulse-ox",
+          "product:xk52b-finger-trap",
+          "product:xk52b-cast",
+          "product:xk52b-hand-chain",
+          "product:xk52b-finger-tape",
+          "product:xk52b-finger-sleeve",
+          "product:xk52b-nail-art",
+          "product:xk52b-rubber-band",
+          "new:artificial-nail",
+          "new:candy-ring",
+          "new:championship-ring",
+          "new:claddagh-ring",
+          "new:engineering-ring",
+          "new:fake-finger",
+          "new:false-nails",
+          "new:finger-cot",
+          "new:finger-gears",
+          "new:finger-puppet",
+          "new:finger-stall",
+          "new:finger-tape",
+          "new:finger-toothbrush",
+          "new:finger-warmer",
+          "new:food-safe-finger-glove",
+          "new:health-ring",
+          "new:nail-art",
+          "new:payment-ring",
+          "new:press-on-nail",
+          "new:pulse-oximeter",
+          "new:purity-ring",
+          "new:razer-fingersleeves",
+          "new:ring",
+          "new:ring-dosimeter",
+          "new:ring-jewellery",
+          "new:ring-watch",
+          "new:sats-monitor",
+          "new:thimble"
+        ],
+        "publisherQuestion": {
+          "text": "Name something you wear on your finger. Bling. Whatever.",
+          "short": "On your finger",
+          "seconds": 25,
+          "accept": [
+            "product:xk52-ring",
+            "product:xk52-nail-polish",
+            "product:xk52-glove",
+            "product:xk52-thimble",
+            "product:xk52-plaster",
+            "product:xk52-finger-puppet",
+            "product:xk52b-tattoo",
+            "product:xk52b-brass-knuckles",
+            "product:xk52b-henna",
+            "product:xk52b-finger-cot",
+            "product:xk52b-pulse-ox",
+            "product:xk52b-finger-trap",
+            "product:xk52b-cast",
+            "product:xk52b-hand-chain",
+            "product:xk52b-finger-tape",
+            "product:xk52b-finger-sleeve",
+            "product:xk52b-nail-art",
+            "product:xk52b-rubber-band"
+          ],
+          "obvious": [
+            "product:xk52-ring"
+          ],
+          "top": [
+            "Ring",
+            "Nail polish",
+            "Glove",
+            "Thimble",
+            "Plaster",
+            "Finger puppet"
+          ],
+          "obviousName": "Ring",
+          "says": {
+            "film:Q29313": "That's on your wrist.",
+            "product:xk52-fingernail": "That grows on your finger. Nobody wears it.",
+            "product:xk52b-condom": "Not on your finger. Try again."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a sound a phone makes. Answer it. Or don't.",
+        "accepted": [
+          "product:xk52-ring",
+          "product:xk52-beep",
+          "product:xk52-buzz",
+          "product:xk52-ding",
+          "product:xk52-chime",
+          "product:xk52-ringtone",
+          "product:xk52-vibration",
+          "product:xk52-notification",
+          "product:xk52-alarm",
+          "product:Q101401",
+          "product:xk52-dial-tone",
+          "product:xk52-swoosh",
+          "product:xk52-click",
+          "product:Q220971",
+          "product:xk52b-emergency-alert",
+          "product:Q204917",
+          "new:buzz",
+          "new:camera-shutter-sound",
+          "new:drum-sound",
+          "new:honk",
+          "new:notification-sound",
+          "new:ringtone",
+          "new:snapchat-notification-sound",
+          "new:text-sound",
+          "new:tweet"
+        ],
+        "publisherQuestion": {
+          "text": "Name a sound a phone makes. Answer it. Or don't.",
+          "short": "A phone sound",
+          "seconds": 25,
+          "accept": [
+            "product:xk52-ring",
+            "product:xk52-beep",
+            "product:xk52-buzz",
+            "product:xk52-ding",
+            "product:xk52-chime",
+            "product:xk52-ringtone",
+            "product:xk52-vibration",
+            "product:xk52-notification",
+            "product:xk52-alarm",
+            "product:Q101401",
+            "product:xk52-dial-tone",
+            "product:xk52-swoosh",
+            "product:xk52-click",
+            "product:Q220971",
+            "product:xk52b-emergency-alert",
+            "product:Q204917"
+          ],
+          "obvious": [
+            "product:xk52-ring"
+          ],
+          "top": [
+            "Ring",
+            "Beep",
+            "Buzz",
+            "Ding",
+            "Chime",
+            "Ringtone",
+            "Vibration",
+            "Notification"
+          ],
+          "obviousName": "Ring",
+          "closed": true
+        }
+      },
+      {
+        "prompt": "What does a website ask you to accept? Accept all. Sure.",
+        "accepted": [
+          "=cookie",
+          "product:xk52-terms",
+          "product:xk52-privacy",
+          "product:xk52-notification",
+          "product:xk52-location",
+          "product:xk52-permissions",
+          "product:xk52b-ads",
+          "product:xk-camera",
+          "new:http-cookie"
+        ],
+        "publisherQuestion": {
+          "text": "What does a website ask you to accept? Accept all. Sure.",
+          "short": "A website asks",
+          "seconds": 25,
+          "accept": [
+            "product:xk-cookie",
+            "product:xk52-terms",
+            "product:xk52-privacy",
+            "product:xk52-notification",
+            "product:xk52-location",
+            "product:xk52-permissions",
+            "product:xk52b-ads",
+            "product:xk-camera"
+          ],
+          "obvious": [
+            "product:xk-cookie"
+          ],
+          "top": [
+            "Cookie",
+            "Terms and conditions",
+            "Privacy policy",
+            "Notification",
+            "Location",
+            "Permissions"
+          ],
+          "obviousName": "Cookie",
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a baked treat with chocolate chips in it. Crumbs everywhere.",
+        "accepted": [
+          "=cookie",
+          "product:Q207220",
+          "product:Q503129",
+          "product:xk52-blondie",
+          "product:Q44541",
+          "product:xk18-banana-bread",
+          "product:Q869660",
+          "product:xk-cake",
+          "product:Q207832",
+          "product:xk-cupcake",
+          "product:xk10-cookie-cake",
+          "product:xk15-pizookie",
+          "product:xk-waffle",
+          "product:xk-biscotti",
+          "product:Q917574",
+          "product:xk-panettone",
+          "product:xk52-shortbread",
+          "product:xk52-granola-bar",
+          "product:Q7802",
+          "product:xk-pie",
+          "product:Q30186",
+          "product:xk10-lava-cake",
+          "product:xk52b-zucchini-bread",
+          "product:xk52b-pain-au-chocolat",
+          "new:babka",
+          "new:brownie",
+          "new:chips-ahoy",
+          "new:chocolate-chip-bagel",
+          "new:chocolate-chip-cookie",
+          "new:chocolate-chip-pie",
+          "new:mint-chocolate-chip-cookies",
+          "new:pumpkin-bread",
+          "new:revel-bar",
+          "new:zucchini-bread",
+          "product:Q272502",
+          "product:xk-madeleine",
+          "product:xk-souffle"
+        ],
+        "publisherQuestion": {
+          "text": "Name a baked treat with chocolate chips in it. Crumbs everywhere.",
+          "short": "Chocolate chips",
+          "seconds": 25,
+          "accept": [
+            "product:xk-cookie",
+            "product:Q207220",
+            "product:Q503129",
+            "product:xk52-blondie",
+            "product:Q44541",
+            "product:xk18-banana-bread",
+            "product:Q869660",
+            "product:xk-cake",
+            "product:Q207832",
+            "product:xk-cupcake",
+            "product:xk10-cookie-cake",
+            "product:xk15-pizookie",
+            "product:xk-waffle",
+            "product:xk-biscotti",
+            "product:Q917574",
+            "product:xk-panettone",
+            "product:xk52-shortbread",
+            "product:xk52-granola-bar",
+            "product:Q7802",
+            "product:xk-pie",
+            "product:Q30186",
+            "product:xk10-lava-cake",
+            "product:xk52b-zucchini-bread",
+            "product:xk52b-pain-au-chocolat"
+          ],
+          "obvious": [
+            "product:xk-cookie"
+          ],
+          "top": [
+            "Cookie",
+            "Muffin",
+            "Chocolate brownie",
+            "Blondie",
+            "Pancake",
+            "Banana bread",
+            "Scone",
+            "Cake"
+          ],
+          "obviousName": "Cookie",
+          "says": {
+            "product:Q13233": "Chocolate chips, yes. Baked, no."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "What shape are Christmas cookies often cut into? Festive. Ugh.",
+        "accepted": [
+          "product:xk52-star",
+          "product:xk52-xmas-tree",
+          "product:xk52-gingerbread",
+          "product:xk-heart",
+          "product:Q101401",
+          "product:xk52-snowflake",
+          "product:xk52-snowman",
+          "product:xk52-candy-cane",
+          "product:xk52-holly",
+          "product:xk52-moon",
+          "product:xk52-stocking",
+          "animal:xa-reindeer",
+          "product:xk52-angel",
+          "product:xk52-sleigh",
+          "product:xk52-tree-shape",
+          "product:xk52-glove",
+          "product:xk52-santa",
+          "product:xk52-present",
+          "product:xk52-bauble",
+          "product:xk52b-elf",
+          "product:xk52b-house",
+          "product:xk52b-santa-hat",
+          "product:xk52b-mistletoe",
+          "animal:xa-deer",
+          "product:xk52-bow",
+          "new:cricle",
+          "new:gingerbread-man"
+        ],
+        "publisherQuestion": {
+          "text": "What shape are Christmas cookies often cut into? Festive. Ugh.",
+          "short": "Christmas cookie shape",
+          "seconds": 25,
+          "accept": [
+            "product:xk52-star",
+            "product:xk52-xmas-tree",
+            "product:xk52-gingerbread",
+            "product:xk-heart",
+            "product:Q101401",
+            "product:xk52-snowflake",
+            "product:xk52-snowman",
+            "product:xk52-candy-cane",
+            "product:xk52-holly",
+            "product:xk52-moon",
+            "product:xk52-stocking",
+            "animal:xa-reindeer",
+            "product:xk52-angel",
+            "product:xk52-sleigh",
+            "product:xk52-tree-shape",
+            "product:xk52-glove",
+            "product:xk52-santa",
+            "product:xk52-present",
+            "product:xk52-bauble",
+            "product:xk52b-elf",
+            "product:xk52b-house",
+            "product:xk52b-santa-hat",
+            "product:xk52b-mistletoe",
+            "animal:xa-deer",
+            "product:xk52-bow"
+          ],
+          "obvious": [
+            "product:xk52-star"
+          ],
+          "top": [
+            "Star",
+            "Christmas tree",
+            "Gingerbread man",
+            "Heart",
+            "Bell",
+            "Snowflake",
+            "Snowman",
+            "Candy cane"
+          ],
+          "obviousName": "Star",
+          "closed": true,
+          "says": {
+            "product:xk52-circle": "Any cookie can be a circle. A Christmas shape?",
+            "product:xk52b-square": "Any cookie can be a square. A Christmas shape?",
+            "product:xk52b-triangle": "Any cookie can be a triangle. A Christmas shape?",
+            "product:xk52b-rectangle": "Any cookie can be a rectangle. A Christmas shape?",
+            "product:xk52b-rhombus": "Any cookie can be a diamond. A Christmas shape?"
+          }
+        }
+      },
+      {
+        "prompt": "What shape is a sheriff's badge? Yeehaw. Whatever.",
+        "accepted": [
+          "product:xk52-star",
+          "product:xk52-shield",
+          "=rating-circles",
+          "product:xk52-oval"
+        ],
+        "publisherQuestion": {
+          "text": "What shape is a sheriff's badge? Yeehaw. Whatever.",
+          "short": "A sheriff's badge",
+          "seconds": 25,
+          "accept": [
+            "product:xk52-star",
+            "product:xk52-shield",
+            "product:xk52-circle",
+            "product:xk52-oval"
+          ],
+          "obvious": [
+            "product:xk52-star"
+          ],
+          "top": [
+            "Star",
+            "Shield",
+            "Circle",
+            "Oval"
+          ],
+          "obviousName": "Star",
+          "says": {
+            "landmark:Q11208": "Count the points again.",
+            "product:xk52b-pentagon": "Count the points again.",
+            "product:xk52b-dots": "Dots aren't a shape. The badge's shape?"
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "What goes on top of a Christmas tree? Sparkly. Fine.",
+        "accepted": [
+          "product:xk52-star",
+          "product:xk52-angel",
+          "product:xk52-bow",
+          "product:xk52-snowflake"
+        ],
+        "publisherQuestion": {
+          "text": "What goes on top of a Christmas tree? Sparkly. Fine.",
+          "short": "Top of a Christmas tree",
+          "seconds": 25,
+          "accept": [
+            "product:xk52-star",
+            "product:xk52-angel",
+            "product:xk52-bow",
+            "product:xk52-snowflake"
+          ],
+          "obvious": [
+            "product:xk52-star"
+          ],
+          "top": [
+            "Star",
+            "Angel",
+            "Bow",
+            "Snowflake"
+          ],
+          "obviousName": "Star",
+          "says": {
+            "product:xk52-bauble": "That goes on the branches. The very top?",
+            "product:xk52-topper": "Shaped like what?"
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "What are hotels rated with? Five, ideally. Whatever.",
+        "accepted": [
+          "product:xk52-star",
+          "product:xk-diamonds",
+          "product:xk52b-hotel-key",
+          "=rating-circles"
+        ],
+        "publisherQuestion": {
+          "text": "What are hotels rated with? Five, ideally. Whatever.",
+          "short": "Hotel ratings",
+          "seconds": 25,
+          "accept": [
+            "product:xk52-star",
+            "product:xk-diamonds",
+            "product:xk52b-hotel-key",
+            "product:xk52-circle"
+          ],
+          "obvious": [
+            "product:xk52-star"
+          ],
+          "top": [
+            "Star",
+            "Diamonds",
+            "Keys (Michelin)",
+            "Circle"
+          ],
+          "obviousName": "Star",
+          "says": {
+            "product:xk52b-review": "Five of what?"
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "product:xk52-ring",
+        "label": "Ring (jewelry)",
+        "aliases": [
+          "rings",
+          "a ring",
+          "wedding ring",
+          "engagement ring",
+          "wedding band",
+          "phone ring",
+          "ringing",
+          "anello",
+          "anelli",
+          "anillo",
+          "anillos",
+          "anel",
+          "bague",
+          "ehering",
+          "trouwring",
+          "verlovingsring",
+          "sortija",
+          "alianza",
+          "fede",
+          "promise ring",
+          "signet ring",
+          "smart ring",
+          "oura ring",
+          "diamond ring",
+          "mood ring",
+          "pinky ring",
+          "jewelry",
+          "jewellery",
+          "rign",
+          "rinf",
+          "rimg",
+          "ribg",
+          "squillo",
+          "klingeln",
+          "dring",
+          "tring",
+          "ring ring",
+          "ring-ring",
+          "trill",
+          "ringe",
+          "band",
+          "ringen",
+          "aros",
+          "concentric rings",
+          "red rings",
+          "red and white rings",
+          "rignes",
+          "rinsg",
+          "rng",
+          "ringg",
+          "an engagement ring",
+          "a band",
+          "class ring",
+          "gold ring",
+          "silver ring",
+          "thumb ring",
+          "eternity ring",
+          "cocktail ring",
+          "ring pop",
+          "fede nuziale",
+          "fedina",
+          "anello di fidanzamento",
+          "anillo de compromiso",
+          "fingerring",
+          "anneau",
+          "bague de fiançailles",
+          "anéis",
+          "aliança",
+          "alianca",
+          "anel de noivado",
+          "rrring",
+          "brrring",
+          "brring",
+          "riiing",
+          "rining",
+          "squillare",
+          "drin",
+          "trillo",
+          "overgaan",
+          "rinkelen",
+          "sonnerie",
+          "star and rings"
+        ]
+      },
+      {
+        "id": "product:xk52-nail-polish",
+        "label": "Nail polish",
+        "aliases": [
+          "nail varnish",
+          "polish",
+          "nail paint",
+          "nails",
+          "fake nails",
+          "acrylic nails",
+          "acrylics",
+          "press-on nails",
+          "press on nails",
+          "smalto",
+          "nagellack",
+          "nagellak",
+          "vernis à ongles",
+          "vernis",
+          "esmalte"
+        ]
+      },
+      {
+        "id": "product:xk52-glove",
+        "label": "Glove",
+        "aliases": [
+          "gloves",
+          "mitten",
+          "mittens",
+          "glove shape",
+          "finger glove",
+          "finger gloves"
+        ]
+      },
+      {
+        "id": "product:xk52-thimble",
+        "label": "Thimble",
+        "aliases": [
+          "thimbles",
+          "ditale",
+          "dedal",
+          "fingerhut",
+          "vingerhoed",
+          "dé à coudre",
+          "de a coudre"
+        ]
+      },
+      {
+        "id": "product:xk52-plaster",
+        "label": "Plaster (bandage)",
+        "aliases": [
+          "plaster",
+          "band-aid",
+          "band aid",
+          "bandaid",
+          "bandage",
+          "a plaster",
+          "finger splint",
+          "splint",
+          "cerotto",
+          "tirita",
+          "pflaster",
+          "pleister",
+          "pansement",
+          "curativo"
+        ]
+      },
+      {
+        "id": "product:xk52-finger-puppet",
+        "label": "Finger puppet",
+        "aliases": [
+          "finger puppet",
+          "finger puppets"
+        ]
+      },
+      {
+        "id": "product:xk52b-tattoo",
+        "label": "Tattoo (body art)",
+        "aliases": [
+          "tattoo",
+          "tattoos",
+          "finger tattoo",
+          "finger tattoos",
+          "ring tattoo"
+        ]
+      },
+      {
+        "id": "product:xk52b-brass-knuckles",
+        "label": "Brass knuckles",
+        "aliases": [
+          "brass knuckles",
+          "brass knuckle",
+          "knuckle duster",
+          "knuckle dusters",
+          "knuckles"
+        ]
+      },
+      {
+        "id": "product:xk52b-henna",
+        "label": "Henna",
+        "aliases": [
+          "henna",
+          "mehndi",
+          "henna tattoo"
+        ]
+      },
+      {
+        "id": "product:xk52b-finger-cot",
+        "label": "Finger cot",
+        "aliases": [
+          "finger cot",
+          "finger cots",
+          "finger condom",
+          "finger condoms",
+          "finger stall",
+          "fingerstall",
+          "finger guard",
+          "finger protector"
+        ]
+      },
+      {
+        "id": "product:xk52b-pulse-ox",
+        "label": "Pulse oximeter",
+        "aliases": [
+          "pulse oximeter",
+          "pulse ox",
+          "oximeter",
+          "pulse monitor",
+          "heart rate monitor",
+          "heart monitor",
+          "oxygen monitor",
+          "oxygen sensor",
+          "finger pulse oximeter",
+          "pulse oxymeter",
+          "oxymeter"
+        ]
+      },
+      {
+        "id": "product:xk52b-finger-trap",
+        "label": "Finger trap",
+        "aliases": [
+          "finger trap",
+          "chinese finger trap",
+          "chinese finger traps",
+          "finger traps",
+          "chinese handcuffs"
+        ]
+      },
+      {
+        "id": "product:xk52b-cast",
+        "label": "Cast (medical)",
+        "aliases": [
+          "cast",
+          "finger cast",
+          "a cast",
+          "plaster cast"
+        ]
+      },
+      {
+        "id": "product:xk52b-hand-chain",
+        "label": "Hand chain",
+        "aliases": [
+          "hand chain",
+          "hand chains",
+          "hand jewelry",
+          "finger chain"
+        ]
+      },
+      {
+        "id": "product:xk52b-finger-tape",
+        "label": "Finger tape",
+        "aliases": [
+          "finger tape",
+          "athletic tape",
+          "sports tape",
+          "tape on finger"
+        ]
+      },
+      {
+        "id": "product:xk52b-finger-sleeve",
+        "label": "Finger sleeve",
+        "aliases": [
+          "finger sleeve",
+          "finger sleeves",
+          "shooting sleeve"
+        ]
+      },
+      {
+        "id": "product:xk52b-nail-art",
+        "label": "Nail art",
+        "aliases": [
+          "nail art",
+          "nail gem",
+          "nail gems",
+          "nail stickers",
+          "nail decals",
+          "nail charms",
+          "nail jewelry"
+        ]
+      },
+      {
+        "id": "product:xk52b-rubber-band",
+        "label": "Rubber band",
+        "aliases": [
+          "rubber band",
+          "rubber bands",
+          "elastic band",
+          "hair elastic"
+        ]
+      },
+      {
+        "id": "new:artificial-nail",
+        "label": "Artificial nail",
+        "aliases": []
+      },
+      {
+        "id": "new:candy-ring",
+        "label": "Candy ring",
+        "aliases": []
+      },
+      {
+        "id": "new:championship-ring",
+        "label": "Championship Ring",
+        "aliases": []
+      },
+      {
+        "id": "new:claddagh-ring",
+        "label": "Claddagh ring",
+        "aliases": []
+      },
+      {
+        "id": "new:engineering-ring",
+        "label": "Engineering Ring",
+        "aliases": []
+      },
+      {
+        "id": "new:fake-finger",
+        "label": "fake finger",
+        "aliases": []
+      },
+      {
+        "id": "new:false-nails",
+        "label": "False nails",
+        "aliases": []
+      },
+      {
+        "id": "new:finger-cot",
+        "label": "Finger cot",
+        "aliases": []
+      },
+      {
+        "id": "new:finger-gears",
+        "label": "Finger Gears",
+        "aliases": []
+      },
+      {
+        "id": "new:finger-puppet",
+        "label": "Finger puppet",
+        "aliases": []
+      },
+      {
+        "id": "new:finger-stall",
+        "label": "Finger stall",
+        "aliases": []
+      },
+      {
+        "id": "new:finger-tape",
+        "label": "Finger tape",
+        "aliases": []
+      },
+      {
+        "id": "new:finger-toothbrush",
+        "label": "Finger Toothbrush",
+        "aliases": []
+      },
+      {
+        "id": "new:finger-warmer",
+        "label": "finger warmer",
+        "aliases": []
+      },
+      {
+        "id": "new:food-safe-finger-glove",
+        "label": "Food Safe Finger Glove",
+        "aliases": []
+      },
+      {
+        "id": "new:health-ring",
+        "label": "Health ring",
+        "aliases": []
+      },
+      {
+        "id": "new:nail-art",
+        "label": "Nail art",
+        "aliases": []
+      },
+      {
+        "id": "new:payment-ring",
+        "label": "Payment Ring",
+        "aliases": []
+      },
+      {
+        "id": "new:press-on-nail",
+        "label": "Press-on nail",
+        "aliases": []
+      },
+      {
+        "id": "new:pulse-oximeter",
+        "label": "Pulse oximeter",
+        "aliases": []
+      },
+      {
+        "id": "new:purity-ring",
+        "label": "Purity ring",
+        "aliases": []
+      },
+      {
+        "id": "new:razer-fingersleeves",
+        "label": "Razer Fingersleeves",
+        "aliases": []
+      },
+      {
+        "id": "new:ring",
+        "label": "ring",
+        "aliases": []
+      },
+      {
+        "id": "new:ring-dosimeter",
+        "label": "Ring Dosimeter",
+        "aliases": []
+      },
+      {
+        "id": "new:ring-jewellery",
+        "label": "Ring (jewellery)",
+        "aliases": []
+      },
+      {
+        "id": "new:ring-watch",
+        "label": "ring watch",
+        "aliases": []
+      },
+      {
+        "id": "new:sats-monitor",
+        "label": "Sats Monitor",
+        "aliases": []
+      },
+      {
+        "id": "new:thimble",
+        "label": "thimble",
+        "aliases": []
+      },
+      {
+        "id": "product:xk52-beep",
+        "label": "Beep",
+        "aliases": [
+          "beeps",
+          "beeping",
+          "bip",
+          "beep beep",
+          "piep",
+          "pieps",
+          "piepen",
+          "beeb",
+          "boop",
+          "bip bip",
+          "a beep",
+          "pitido",
+          "piepton",
+          "piepje",
+          "bipe",
+          "chirp",
+          "bips"
+        ]
+      },
+      {
+        "id": "product:xk52-buzz",
+        "label": "Buzz",
+        "aliases": [
+          "buzzing",
+          "buzzes",
+          "bzz",
+          "bzzz",
+          "zumbido",
+          "summen",
+          "zoemen",
+          "bourdonnement"
+        ]
+      },
+      {
+        "id": "product:xk52-ding",
+        "label": "Ding",
+        "aliases": [
+          "ding ding",
+          "dings",
+          "ping",
+          "pling",
+          "bing",
+          "ding dong",
+          "ting",
+          "pings",
+          "bling"
+        ]
+      },
+      {
+        "id": "product:xk52-chime",
+        "label": "Chime",
+        "aliases": [
+          "chimes",
+          "chiming",
+          "jingle"
+        ]
+      },
+      {
+        "id": "product:xk52-ringtone",
+        "label": "Ringtone",
+        "aliases": [
+          "ring tone",
+          "ringtones",
+          "suoneria",
+          "tono",
+          "text tone",
+          "klingelton",
+          "beltoon",
+          "ringing tone",
+          "tono de llamada",
+          "message tone",
+          "alert tone",
+          "tri-tone",
+          "tritone",
+          "tonalité",
+          "toque",
+          "toque de chamada",
+          "tone",
+          "tones",
+          "ringer"
+        ]
+      },
+      {
+        "id": "product:xk52-vibration",
+        "label": "Vibration",
+        "aliases": [
+          "vibrate",
+          "vibrating",
+          "vibrates",
+          "buzz vibration",
+          "vibe",
+          "brrr",
+          "brr",
+          "vibrazione",
+          "vibración",
+          "trillen",
+          "vibrar",
+          "vibreur",
+          "vibrieren",
+          "hum",
+          "humming",
+          "haptic",
+          "haptics",
+          "haptic feedback"
+        ]
+      },
+      {
+        "id": "product:xk52-notification",
+        "label": "Notification",
+        "aliases": [
+          "notifications",
+          "notification sound",
+          "alert",
+          "alerts",
+          "push notifications",
+          "push notification"
+        ]
+      },
+      {
+        "id": "product:xk52-alarm",
+        "label": "Alarm (sound)",
+        "aliases": [
+          "alarm",
+          "alarm sound",
+          "alarms"
+        ]
+      },
+      {
+        "id": "product:Q101401",
+        "label": "Bell",
+        "aliases": [
+          "campana",
+          "luidklok",
+          "cloche",
+          "Glocke",
+          "bells",
+          "bell shape",
+          "campanella"
+        ]
+      },
+      {
+        "id": "product:xk52-dial-tone",
+        "label": "Dial tone",
+        "aliases": [
+          "dial tone",
+          "dialing tone",
+          "busy tone",
+          "engaged tone",
+          "busy signal",
+          "tuut"
+        ]
+      },
+      {
+        "id": "product:xk52-swoosh",
+        "label": "Swoosh (sound)",
+        "aliases": [
+          "swoosh",
+          "whoosh",
+          "woosh",
+          "swish"
+        ]
+      },
+      {
+        "id": "product:xk52-click",
+        "label": "Click (sound)",
+        "aliases": [
+          "click",
+          "clicks",
+          "clicking",
+          "keyboard click",
+          "tap sound"
+        ]
+      },
+      {
+        "id": "product:Q220971",
+        "label": "Marimba",
+        "aliases": []
+      },
+      {
+        "id": "product:xk52b-emergency-alert",
+        "label": "Emergency alert",
+        "aliases": [
+          "emergency alert",
+          "emergency alerts",
+          "amber alert",
+          "amber alerts",
+          "emergency alert sound",
+          "presidential alert",
+          "alerta"
+        ]
+      },
+      {
+        "id": "product:Q204917",
+        "label": "Whistle",
+        "aliases": [
+          "silbato",
+          "fischietto",
+          "fluitje",
+          "sifflet",
+          "Pfeife"
+        ]
+      },
+      {
+        "id": "new:buzz",
+        "label": "buzz",
+        "aliases": []
+      },
+      {
+        "id": "new:camera-shutter-sound",
+        "label": "camera shutter sound",
+        "aliases": []
+      },
+      {
+        "id": "new:drum-sound",
+        "label": "Drum Sound",
+        "aliases": []
+      },
+      {
+        "id": "new:honk",
+        "label": "honk",
+        "aliases": []
+      },
+      {
+        "id": "new:notification-sound",
+        "label": "Notification sound",
+        "aliases": []
+      },
+      {
+        "id": "new:ringtone",
+        "label": "ringtone",
+        "aliases": []
+      },
+      {
+        "id": "new:snapchat-notification-sound",
+        "label": "Snapchat notification sound",
+        "aliases": []
+      },
+      {
+        "id": "new:text-sound",
+        "label": "Text Sound",
+        "aliases": []
+      },
+      {
+        "id": "new:tweet",
+        "label": "Tweet",
+        "aliases": []
+      },
+      {
+        "id": "=cookie",
+        "label": "Cookie (food)",
+        "aliases": [
+          "Cookies",
+          "Biscuit",
+          "Biscuits",
+          "cookie policy",
+          "accept cookies",
+          "all cookies",
+          "accept all cookies",
+          "cookis",
+          "cooky",
+          "cookiez",
+          "cooki",
+          "coookie",
+          "coookies",
+          "galletas",
+          "galleta",
+          "koekjes",
+          "koekje",
+          "kekse",
+          "keks",
+          "cookie consent",
+          "cookie banner",
+          "cookie settings",
+          "cookes",
+          "témoins",
+          "a cookie",
+          "cokie",
+          "cookei",
+          "coockie",
+          "biscoito",
+          "bolacha",
+          "bolachas",
+          "koek",
+          "plätzchen",
+          "schokokeks",
+          "schokoladenkeks",
+          "chocoladekoekje",
+          "chocolate chip koekje",
+          "choc chip biscuit",
+          "chocolate chip biscuit",
+          "skillet cookie",
+          "biscotti con gocce di cioccolato",
+          "galleta con chispas de chocolate",
+          "galletas con chispas de chocolate",
+          "galletas con pepitas de chocolate",
+          "cookies aux pépites de chocolat",
+          "Chocolate chip cookie",
+          "choc chip cookie",
+          "choc chip cookies",
+          "chocolate chip cookies",
+          "chocolate cookies",
+          "cookie bars",
+          "cookie bar",
+          "tollhouse",
+          "toll house",
+          "toll house cookies",
+          "chips ahoy",
+          "chips ahoy cookies"
+        ]
+      },
+      {
+        "id": "product:xk52-terms",
+        "label": "Terms and conditions",
+        "aliases": [
+          "terms",
+          "terms and conditions",
+          "t&c",
+          "t&cs",
+          "terms of service",
+          "terms of use",
+          "tos",
+          "terms & conditions",
+          "the terms",
+          "agreement",
+          "user agreement",
+          "eula",
+          "license agreement",
+          "licence agreement",
+          "the rules",
+          "rules",
+          "terms of agreement",
+          "termini e condizioni",
+          "términos y condiciones",
+          "end user license agreement",
+          "condizioni d'uso",
+          "condiciones de uso",
+          "agb",
+          "nutzungsbedingungen",
+          "algemene voorwaarden",
+          "voorwaarden",
+          "conditions générales",
+          "conditions d'utilisation",
+          "cgu",
+          "termos e condições",
+          "termos de uso"
+        ]
+      },
+      {
+        "id": "product:xk52-privacy",
+        "label": "Privacy policy",
+        "aliases": [
+          "privacy",
+          "privacy policy",
+          "privacy settings",
+          "data policy",
+          "gdpr",
+          "privacy terms",
+          "data collection",
+          "tracking",
+          "data processing",
+          "consent",
+          "informativa sulla privacy",
+          "política de privacidad",
+          "datenschutzerklärung",
+          "datenschutz",
+          "privacybeleid",
+          "privacyverklaring",
+          "politique de confidentialité",
+          "política de privacidade"
+        ]
+      },
+      {
+        "id": "product:xk52-location",
+        "label": "Location (sharing)",
+        "aliases": [
+          "location",
+          "location access",
+          "your location",
+          "location services",
+          "location tracking",
+          "location permission",
+          "location sharing",
+          "gps"
+        ]
+      },
+      {
+        "id": "product:xk52-permissions",
+        "label": "Permissions",
+        "aliases": [
+          "permissions",
+          "permission",
+          "app permissions",
+          "access",
+          "camera access",
+          "camera permission",
+          "camera permissions",
+          "microphone access",
+          "microphone permission",
+          "microphone use",
+          "mic access",
+          "photo access",
+          "access to photos",
+          "photos access",
+          "contacts access",
+          "storage access"
+        ]
+      },
+      {
+        "id": "product:xk52b-ads",
+        "label": "Ads (website)",
+        "aliases": [
+          "ads",
+          "adds",
+          "ad",
+          "advertisements",
+          "advertisement",
+          "advertisments",
+          "advertising",
+          "personalized ads",
+          "personalised ads",
+          "pop ups",
+          "pop-ups",
+          "popups",
+          "pop up ads"
+        ]
+      },
+      {
+        "id": "product:xk-camera",
+        "label": "Camera",
+        "aliases": [
+          "cameras",
+          "the camera",
+          "a camera",
+          "phone camera",
+          "front camera",
+          "selfie camera",
+          "webcam",
+          "selfie cam"
+        ]
+      },
+      {
+        "id": "new:http-cookie",
+        "label": "HTTP cookie",
+        "aliases": []
+      },
+      {
+        "id": "product:Q207220",
+        "label": "Muffin",
+        "aliases": [
+          "muffins",
+          "chocolate chip muffin",
+          "chocolate chip muffins",
+          "choc chip muffin",
+          "muffin top",
+          "magdalenas",
+          "magdalena",
+          "mufin",
+          "a muffin",
+          "bolinho"
+        ]
+      },
+      {
+        "id": "product:Q503129",
+        "label": "Chocolate brownie",
+        "aliases": [
+          "Brownie",
+          "Schokoladenbrownie",
+          "brownies",
+          "brownis",
+          "chocolate chip brownies"
+        ]
+      },
+      {
+        "id": "product:xk52-blondie",
+        "label": "Blondie (baked)",
+        "aliases": [
+          "blondie",
+          "blondies"
+        ]
+      },
+      {
+        "id": "product:Q44541",
+        "label": "Pancake",
+        "aliases": [
+          "panqueque",
+          "pannenkoek",
+          "Pfannkuchen",
+          "tortita",
+          "chocolate chip pancakes",
+          "chocolate chip pancake"
+        ]
+      },
+      {
+        "id": "product:xk18-banana-bread",
+        "label": "Banana bread",
+        "aliases": [
+          "banana bread",
+          "bannana bread",
+          "chocolate chip banana bread",
+          "chocolate chip bread",
+          "banana loaf",
+          "banana cake"
+        ]
+      },
+      {
+        "id": "product:Q869660",
+        "label": "Scone",
+        "aliases": [
+          "scones",
+          "chocolate chip scone",
+          "chocolate chip scones"
+        ]
+      },
+      {
+        "id": "product:xk-cake",
+        "label": "Cake (food)",
+        "aliases": [
+          "chocolate chip cake",
+          "plumcake",
+          "plum cake",
+          "bizcocho",
+          "kuchen",
+          "gâteau",
+          "gateau"
+        ]
+      },
+      {
+        "id": "product:Q207832",
+        "label": "Croissant",
+        "aliases": [
+          "cruasán"
+        ]
+      },
+      {
+        "id": "product:xk-cupcake",
+        "label": "Cupcake",
+        "aliases": []
+      },
+      {
+        "id": "product:xk10-cookie-cake",
+        "label": "Cookie cake",
+        "aliases": [
+          "cookie cakes"
+        ]
+      },
+      {
+        "id": "product:xk15-pizookie",
+        "label": "Pizookie",
+        "aliases": [
+          "pazookie"
+        ]
+      },
+      {
+        "id": "product:xk-waffle",
+        "label": "Waffle",
+        "aliases": [
+          "Waffles"
+        ]
+      },
+      {
+        "id": "product:xk-biscotti",
+        "label": "Biscotti",
+        "aliases": [
+          "Cantucci",
+          "biscotto"
+        ]
+      },
+      {
+        "id": "product:Q917574",
+        "label": "Brioche",
+        "aliases": [
+          "brioches",
+          "brioche aux pépites de chocolat"
+        ]
+      },
+      {
+        "id": "product:xk-panettone",
+        "label": "Panettone",
+        "aliases": []
+      },
+      {
+        "id": "product:xk52-shortbread",
+        "label": "Shortbread (baked)",
+        "aliases": [
+          "shortbread",
+          "shortbreads",
+          "sablé"
+        ]
+      },
+      {
+        "id": "product:xk52-granola-bar",
+        "label": "Granola bar",
+        "aliases": [
+          "granola bar",
+          "granola bars",
+          "cereal bar",
+          "flapjack"
+        ]
+      },
+      {
+        "id": "product:Q7802",
+        "label": "Bread",
+        "aliases": [
+          "pain",
+          "Brot"
+        ]
+      },
+      {
+        "id": "product:xk-pie",
+        "label": "Pie",
+        "aliases": [
+          "blueberry pie",
+          "chocolate pie",
+          "chocolate chip pie"
+        ]
+      },
+      {
+        "id": "product:Q30186",
+        "label": "Chocolate cake",
+        "aliases": [
+          "Schokoladenkuchen",
+          "Pastel de chocolate",
+          "Gâteau au chocolat",
+          "Torta al cioccolato",
+          "Chocoladetaart"
+        ]
+      },
+      {
+        "id": "product:xk10-lava-cake",
+        "label": "Lava cake",
+        "aliases": [
+          "chocolate lava cake",
+          "molten chocolate cake",
+          "molten lava cake",
+          "molten cake",
+          "lava cakes"
+        ]
+      },
+      {
+        "id": "product:xk52b-zucchini-bread",
+        "label": "Zucchini bread",
+        "aliases": [
+          "zucchini bread",
+          "courgette bread",
+          "zuchini bread"
+        ]
+      },
+      {
+        "id": "product:xk52b-pain-au-chocolat",
+        "label": "Pain au chocolat",
+        "aliases": [
+          "pain au chocolat",
+          "pain au chocolate",
+          "chocolate croissant",
+          "chocolate croissants",
+          "chocolatine",
+          "napolitana"
+        ]
+      },
+      {
+        "id": "new:babka",
+        "label": "Babka",
+        "aliases": []
+      },
+      {
+        "id": "new:brownie",
+        "label": "brownie",
+        "aliases": []
+      },
+      {
+        "id": "new:chips-ahoy",
+        "label": "Chips Ahoy!",
+        "aliases": []
+      },
+      {
+        "id": "new:chocolate-chip-bagel",
+        "label": "Chocolate Chip Bagel",
+        "aliases": []
+      },
+      {
+        "id": "new:chocolate-chip-cookie",
+        "label": "Chocolate chip cookie",
+        "aliases": []
+      },
+      {
+        "id": "new:chocolate-chip-pie",
+        "label": "Chocolate chip pie",
+        "aliases": []
+      },
+      {
+        "id": "new:mint-chocolate-chip-cookies",
+        "label": "Mint Chocolate Chip Cookies",
+        "aliases": []
+      },
+      {
+        "id": "new:pumpkin-bread",
+        "label": "Pumpkin bread",
+        "aliases": []
+      },
+      {
+        "id": "new:revel-bar",
+        "label": "Revel Bar",
+        "aliases": []
+      },
+      {
+        "id": "new:zucchini-bread",
+        "label": "Zucchini bread",
+        "aliases": []
+      },
+      {
+        "id": "product:Q272502",
+        "label": "Bagel",
+        "aliases": []
+      },
+      {
+        "id": "product:xk-madeleine",
+        "label": "Madeleine",
+        "aliases": []
+      },
+      {
+        "id": "product:xk-souffle",
+        "label": "Soufflé",
+        "aliases": [
+          "Souffle"
+        ]
+      },
+      {
+        "id": "product:xk52-star",
+        "label": "Star (shape)",
+        "aliases": [
+          "star",
+          "stars",
+          "a star",
+          "star shape",
+          "christmas star",
+          "tree star",
+          "stelle",
+          "stella",
+          "stern",
+          "sterne",
+          "estrella",
+          "estrellas",
+          "estrela",
+          "sterren",
+          "ster",
+          "strars",
+          "stras",
+          "starr",
+          "sta",
+          "strella",
+          "star of bethlehem",
+          "stellina",
+          "étoile",
+          "five-pointed star",
+          "five pointed star",
+          "5-pointed star",
+          "5 point star",
+          "six-pointed star",
+          "six pointed star",
+          "6-pointed star",
+          "6 point star",
+          "seven-pointed star",
+          "7 point star",
+          "sheriff star",
+          "star badge",
+          "tin star",
+          "pointed star",
+          "six point star",
+          "five point star",
+          "circle with a star",
+          "star in a circle",
+          "star inside a circle",
+          "satr",
+          "sstar",
+          "hexagram",
+          "star of david",
+          "50 stars",
+          "fifty stars",
+          "white stars",
+          "white star",
+          "a white star",
+          "stars and stripes",
+          "the stars",
+          "estrelas",
+          "étoiles",
+          "etoiles",
+          "stelle e strisce",
+          "star spangled",
+          "star-spangled",
+          "stra",
+          "stsr",
+          "shape of a star",
+          "ball-tipped star",
+          "stella a cinque punte",
+          "stella a sei punte",
+          "a stella",
+          "stella da sceriffo",
+          "una estrella",
+          "estrella de cinco puntas",
+          "estrella de seis puntas",
+          "estrella de sheriff",
+          "estrella de alguacil",
+          "ein stern",
+          "sheriffstern",
+          "fünfzackiger stern",
+          "sechszackiger stern",
+          "sternförmig",
+          "een ster",
+          "vijfpuntige ster",
+          "zespuntige ster",
+          "stervormig",
+          "une étoile",
+          "étoile à cinq branches",
+          "étoile à six branches",
+          "étoile de shérif",
+          "en étoile",
+          "uma estrela",
+          "estrela de cinco pontas",
+          "estrela de seis pontas",
+          "estrela de xerife",
+          "sars",
+          "starrs",
+          "stars n stripes",
+          "cinquanta stelle",
+          "barras y estrellas",
+          "estrellas y franjas",
+          "sterne und streifen",
+          "sterren en strepen",
+          "étoiles et bandes",
+          "estrelas e listras",
+          "one star",
+          "single star",
+          "star in the middle",
+          "star in the center",
+          "star in the centre",
+          "center star",
+          "centre star",
+          "stella bianca",
+          "estrella blanca",
+          "weißer stern",
+          "witte ster",
+          "étoile blanche",
+          "estrela branca",
+          "stripes and stars",
+          "pink stars",
+          "pink star",
+          "stars with names",
+          "brass stars",
+          "star with name",
+          "walk of fame stars",
+          "hollywood stars",
+          "strs",
+          "five stars",
+          "5 stars",
+          "michelin star",
+          "michelin stars",
+          "forbes stars",
+          "star rating",
+          "star ratings",
+          "5 star",
+          "five star",
+          "star on top",
+          "a star on top",
+          "pentagram",
+          "6 sided star",
+          "six sided star",
+          "6 pointed star",
+          "5 pointed star",
+          "7 pointed star",
+          "seven pointed star"
+        ]
+      },
+      {
+        "id": "product:xk52-xmas-tree",
+        "label": "Christmas tree",
+        "aliases": [
+          "christmas tree",
+          "xmas tree",
+          "tree",
+          "trees",
+          "pine tree",
+          "fir tree",
+          "christmas trees",
+          "tannenbaum",
+          "tree shape",
+          "albero",
+          "alberi",
+          "kerstboom",
+          "arbol",
+          "árbol",
+          "tannenbaume",
+          "tannenbäume",
+          "christmas tree shape",
+          "chrismas tree",
+          "albero di natale",
+          "árbol de navidad",
+          "weihnachtsbaum",
+          "sapin",
+          "sapin de noël",
+          "árvore de natal"
+        ]
+      },
+      {
+        "id": "product:xk52-gingerbread",
+        "label": "Gingerbread man (shape)",
+        "aliases": [
+          "gingerbread men",
+          "gingerbread",
+          "gingerbread person",
+          "gingerbread man",
+          "omino di pan di zenzero",
+          "hombre de jengibre",
+          "lebkuchenmann",
+          "peperkoekmannetje",
+          "bonhomme en pain d'épices",
+          "homem de gengibre"
+        ]
+      },
+      {
+        "id": "product:xk-heart",
+        "label": "Heart",
+        "aliases": [
+          "the heart",
+          "her heart",
+          "a heart",
+          "pig heart",
+          "pigs heart",
+          "boar heart",
+          "hearts",
+          "cuore",
+          "cuori",
+          "corazón",
+          "herz",
+          "cœur",
+          "coeur",
+          "coração",
+          "corazon"
+        ]
+      },
+      {
+        "id": "product:xk52-snowflake",
+        "label": "Snowflake",
+        "aliases": [
+          "snowflakes",
+          "snow flake",
+          "fiocco di neve",
+          "copo de nieve",
+          "schneeflocke",
+          "sneeuwvlok",
+          "flocon de neige",
+          "floco de neve"
+        ]
+      },
+      {
+        "id": "product:xk52-snowman",
+        "label": "Snowman (shape)",
+        "aliases": [
+          "snowmen",
+          "snow man",
+          "pupazzo di neve",
+          "muñeco de nieve",
+          "schneemann",
+          "sneeuwpop",
+          "bonhomme de neige",
+          "boneco de neve"
+        ]
+      },
+      {
+        "id": "product:xk52-candy-cane",
+        "label": "Candy cane",
+        "aliases": [
+          "candy canes",
+          "candycane"
+        ]
+      },
+      {
+        "id": "product:xk52-holly",
+        "label": "Holly",
+        "aliases": [
+          "holly leaf",
+          "holly leaves"
+        ]
+      },
+      {
+        "id": "product:xk52-moon",
+        "label": "Moon (shape)",
+        "aliases": [
+          "moon",
+          "crescent",
+          "crescent moon",
+          "half moon",
+          "moons",
+          "crescents"
+        ]
+      },
+      {
+        "id": "product:xk52-stocking",
+        "label": "Stocking",
+        "aliases": [
+          "stockings",
+          "christmas stocking",
+          "socks",
+          "sock"
+        ]
+      },
+      {
+        "id": "animal:xa-reindeer",
+        "label": "Reindeer",
+        "aliases": [
+          "caribou",
+          "caribous",
+          "renna",
+          "rentier",
+          "rendier",
+          "renne"
+        ]
+      },
+      {
+        "id": "product:xk52-angel",
+        "label": "Angel (ornament)",
+        "aliases": [
+          "angel",
+          "angels",
+          "christmas angel",
+          "tree angel",
+          "an angel",
+          "engel",
+          "angelo",
+          "angle",
+          "cherub",
+          "ángel",
+          "anjo",
+          "angelito",
+          "fairy",
+          "tree fairy",
+          "christmas fairy",
+          "fairy on top"
+        ]
+      },
+      {
+        "id": "product:xk52-sleigh",
+        "label": "Sleigh",
+        "aliases": [
+          "sleighs",
+          "sled",
+          "sledge"
+        ]
+      },
+      {
+        "id": "product:xk52-tree-shape",
+        "label": "Holly wreath",
+        "aliases": [
+          "wreath",
+          "wreaths"
+        ]
+      },
+      {
+        "id": "product:xk52-santa",
+        "label": "Santa (shape)",
+        "aliases": [
+          "santa",
+          "santas",
+          "santa claus",
+          "father christmas",
+          "babbo natale",
+          "kerstman",
+          "weihnachtsmann"
+        ]
+      },
+      {
+        "id": "product:xk52-present",
+        "label": "Present (shape)",
+        "aliases": [
+          "present",
+          "presents",
+          "gift",
+          "gifts",
+          "christmas present",
+          "christmas presents"
+        ]
+      },
+      {
+        "id": "product:xk52-bauble",
+        "label": "Bauble",
+        "aliases": [
+          "bauble",
+          "baubles",
+          "ornament",
+          "ornaments",
+          "christmas ornament",
+          "christmas ornaments",
+          "christmas ball",
+          "christmas balls"
+        ]
+      },
+      {
+        "id": "product:xk52b-elf",
+        "label": "Elf (shape)",
+        "aliases": [
+          "elf",
+          "elfs",
+          "elves",
+          "christmas elf",
+          "elf shape"
+        ]
+      },
+      {
+        "id": "product:xk52b-house",
+        "label": "House (shape)",
+        "aliases": [
+          "house",
+          "houses",
+          "gingerbread house",
+          "gingerbread houses",
+          "little house"
+        ]
+      },
+      {
+        "id": "product:xk52b-santa-hat",
+        "label": "Santa hat",
+        "aliases": [
+          "santa hat",
+          "santa hats",
+          "christmas hat",
+          "hat",
+          "hats"
+        ]
+      },
+      {
+        "id": "product:xk52b-mistletoe",
+        "label": "Mistletoe (shape)",
+        "aliases": [
+          "mistletoe"
+        ]
+      },
+      {
+        "id": "animal:xa-deer",
+        "label": "Deer",
+        "aliases": [
+          "deers",
+          "stag",
+          "red deer",
+          "buck",
+          "doe",
+          "fawn",
+          "white-tailed deer",
+          "stags",
+          "bucks",
+          "does",
+          "fawns",
+          "a deer",
+          "ciervo",
+          "venado",
+          "cervo",
+          "veado",
+          "hirsch"
+        ]
+      },
+      {
+        "id": "product:xk52-bow",
+        "label": "Bow (ribbon)",
+        "aliases": [
+          "bow",
+          "bows",
+          "ribbon",
+          "ribbon bow"
+        ]
+      },
+      {
+        "id": "new:cricle",
+        "label": "Cricle",
+        "aliases": []
+      },
+      {
+        "id": "new:gingerbread-man",
+        "label": "Gingerbread man",
+        "aliases": []
+      },
+      {
+        "id": "product:xk52-shield",
+        "label": "Shield (shape)",
+        "aliases": [
+          "shield",
+          "shields",
+          "shield shape",
+          "scudo",
+          "schild",
+          "escudo",
+          "schild vorm",
+          "crest",
+          "police shield",
+          "sheild",
+          "sheld",
+          "a shield",
+          "shield badge"
+        ]
+      },
+      {
+        "id": "=rating-circles",
+        "label": "Circle (shape)",
+        "aliases": [
+          "circle",
+          "circles",
+          "round",
+          "circular",
+          "circle shape",
+          "cerchio",
+          "kreis",
+          "círculo",
+          "cirkel",
+          "rond",
+          "rondo",
+          "disc",
+          "disk",
+          "rings of colour",
+          "concentric circles",
+          "cerchi",
+          "kreise",
+          "círculos",
+          "cirkels",
+          "circulos",
+          "circels",
+          "cirlces",
+          "rounds",
+          "circkles",
+          "a circle",
+          "red circles",
+          "blue circle",
+          "blue center",
+          "blue centre",
+          "bull's eye",
+          "bulls eye",
+          "bull's-eye",
+          "zielscheibe",
+          "cercles",
+          "cercle",
+          "bersaglio",
+          "medallion",
+          "medallions",
+          "round medallion",
+          "a medallion",
+          "bubbles",
+          "tripadvisor bubbles",
+          "bubble rating",
+          "Dots (rating)",
+          "dots",
+          "dot",
+          "dot rating",
+          "tripadvisor dots",
+          "green dots",
+          "five dots"
+        ]
+      },
+      {
+        "id": "product:xk52-oval",
+        "label": "Oval (shape)",
+        "aliases": [
+          "oval",
+          "ovals",
+          "ovale",
+          "ellipse"
+        ]
+      },
+      {
+        "id": "product:xk-diamonds",
+        "label": "Diamonds",
+        "aliases": [
+          "diamond",
+          "jewels",
+          "gems",
+          "the diamonds",
+          "diamonds",
+          "aaa diamonds",
+          "aaa diamond",
+          "five diamonds",
+          "5 diamonds",
+          "diamond rating",
+          "diamond ratings",
+          "four diamonds"
+        ]
+      },
+      {
+        "id": "product:xk52b-hotel-key",
+        "label": "Keys (Michelin)",
+        "aliases": [
+          "key",
+          "keys",
+          "michelin key",
+          "michelin keys",
+          "three keys",
+          "3 keys"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 52,
+      "v": 2,
+      "start": "anything",
+      "questions": [
+        {
+          "text": "Name something you wear on your finger. Bling. Whatever.",
+          "short": "On your finger",
+          "seconds": 25,
+          "accept": [
+            "product:xk52-ring",
+            "product:xk52-nail-polish",
+            "product:xk52-glove",
+            "product:xk52-thimble",
+            "product:xk52-plaster",
+            "product:xk52-finger-puppet",
+            "product:xk52b-tattoo",
+            "product:xk52b-brass-knuckles",
+            "product:xk52b-henna",
+            "product:xk52b-finger-cot",
+            "product:xk52b-pulse-ox",
+            "product:xk52b-finger-trap",
+            "product:xk52b-cast",
+            "product:xk52b-hand-chain",
+            "product:xk52b-finger-tape",
+            "product:xk52b-finger-sleeve",
+            "product:xk52b-nail-art",
+            "product:xk52b-rubber-band"
+          ],
+          "obvious": [
+            "product:xk52-ring"
+          ],
+          "top": [
+            "Ring",
+            "Nail polish",
+            "Glove",
+            "Thimble",
+            "Plaster",
+            "Finger puppet"
+          ],
+          "obviousName": "Ring",
+          "says": {
+            "film:Q29313": "That's on your wrist.",
+            "product:xk52-fingernail": "That grows on your finger. Nobody wears it.",
+            "product:xk52b-condom": "Not on your finger. Try again."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a sound a phone makes. Answer it. Or don't.",
+          "short": "A phone sound",
+          "seconds": 25,
+          "accept": [
+            "product:xk52-ring",
+            "product:xk52-beep",
+            "product:xk52-buzz",
+            "product:xk52-ding",
+            "product:xk52-chime",
+            "product:xk52-ringtone",
+            "product:xk52-vibration",
+            "product:xk52-notification",
+            "product:xk52-alarm",
+            "product:Q101401",
+            "product:xk52-dial-tone",
+            "product:xk52-swoosh",
+            "product:xk52-click",
+            "product:Q220971",
+            "product:xk52b-emergency-alert",
+            "product:Q204917"
+          ],
+          "obvious": [
+            "product:xk52-ring"
+          ],
+          "top": [
+            "Ring",
+            "Beep",
+            "Buzz",
+            "Ding",
+            "Chime",
+            "Ringtone",
+            "Vibration",
+            "Notification"
+          ],
+          "obviousName": "Ring",
+          "closed": true
+        },
+        {
+          "text": "What does a website ask you to accept? Accept all. Sure.",
+          "short": "A website asks",
+          "seconds": 25,
+          "accept": [
+            "product:xk-cookie",
+            "product:xk52-terms",
+            "product:xk52-privacy",
+            "product:xk52-notification",
+            "product:xk52-location",
+            "product:xk52-permissions",
+            "product:xk52b-ads",
+            "product:xk-camera"
+          ],
+          "obvious": [
+            "product:xk-cookie"
+          ],
+          "top": [
+            "Cookie",
+            "Terms and conditions",
+            "Privacy policy",
+            "Notification",
+            "Location",
+            "Permissions"
+          ],
+          "obviousName": "Cookie",
+          "closed": true
+        },
+        {
+          "text": "Name a baked treat with chocolate chips in it. Crumbs everywhere.",
+          "short": "Chocolate chips",
+          "seconds": 25,
+          "accept": [
+            "product:xk-cookie",
+            "product:Q207220",
+            "product:Q503129",
+            "product:xk52-blondie",
+            "product:Q44541",
+            "product:xk18-banana-bread",
+            "product:Q869660",
+            "product:xk-cake",
+            "product:Q207832",
+            "product:xk-cupcake",
+            "product:xk10-cookie-cake",
+            "product:xk15-pizookie",
+            "product:xk-waffle",
+            "product:xk-biscotti",
+            "product:Q917574",
+            "product:xk-panettone",
+            "product:xk52-shortbread",
+            "product:xk52-granola-bar",
+            "product:Q7802",
+            "product:xk-pie",
+            "product:Q30186",
+            "product:xk10-lava-cake",
+            "product:xk52b-zucchini-bread",
+            "product:xk52b-pain-au-chocolat"
+          ],
+          "obvious": [
+            "product:xk-cookie"
+          ],
+          "top": [
+            "Cookie",
+            "Muffin",
+            "Chocolate brownie",
+            "Blondie",
+            "Pancake",
+            "Banana bread",
+            "Scone",
+            "Cake"
+          ],
+          "obviousName": "Cookie",
+          "says": {
+            "product:Q13233": "Chocolate chips, yes. Baked, no."
+          },
+          "closed": true
+        },
+        {
+          "text": "What shape are Christmas cookies often cut into? Festive. Ugh.",
+          "short": "Christmas cookie shape",
+          "seconds": 25,
+          "accept": [
+            "product:xk52-star",
+            "product:xk52-xmas-tree",
+            "product:xk52-gingerbread",
+            "product:xk-heart",
+            "product:Q101401",
+            "product:xk52-snowflake",
+            "product:xk52-snowman",
+            "product:xk52-candy-cane",
+            "product:xk52-holly",
+            "product:xk52-moon",
+            "product:xk52-stocking",
+            "animal:xa-reindeer",
+            "product:xk52-angel",
+            "product:xk52-sleigh",
+            "product:xk52-tree-shape",
+            "product:xk52-glove",
+            "product:xk52-santa",
+            "product:xk52-present",
+            "product:xk52-bauble",
+            "product:xk52b-elf",
+            "product:xk52b-house",
+            "product:xk52b-santa-hat",
+            "product:xk52b-mistletoe",
+            "animal:xa-deer",
+            "product:xk52-bow"
+          ],
+          "obvious": [
+            "product:xk52-star"
+          ],
+          "top": [
+            "Star",
+            "Christmas tree",
+            "Gingerbread man",
+            "Heart",
+            "Bell",
+            "Snowflake",
+            "Snowman",
+            "Candy cane"
+          ],
+          "obviousName": "Star",
+          "closed": true,
+          "says": {
+            "product:xk52-circle": "Any cookie can be a circle. A Christmas shape?",
+            "product:xk52b-square": "Any cookie can be a square. A Christmas shape?",
+            "product:xk52b-triangle": "Any cookie can be a triangle. A Christmas shape?",
+            "product:xk52b-rectangle": "Any cookie can be a rectangle. A Christmas shape?",
+            "product:xk52b-rhombus": "Any cookie can be a diamond. A Christmas shape?"
+          }
+        },
+        {
+          "text": "What shape is a sheriff's badge? Yeehaw. Whatever.",
+          "short": "A sheriff's badge",
+          "seconds": 25,
+          "accept": [
+            "product:xk52-star",
+            "product:xk52-shield",
+            "product:xk52-circle",
+            "product:xk52-oval"
+          ],
+          "obvious": [
+            "product:xk52-star"
+          ],
+          "top": [
+            "Star",
+            "Shield",
+            "Circle",
+            "Oval"
+          ],
+          "obviousName": "Star",
+          "says": {
+            "landmark:Q11208": "Count the points again.",
+            "product:xk52b-pentagon": "Count the points again.",
+            "product:xk52b-dots": "Dots aren't a shape. The badge's shape?"
+          },
+          "closed": true
+        },
+        {
+          "text": "What goes on top of a Christmas tree? Sparkly. Fine.",
+          "short": "Top of a Christmas tree",
+          "seconds": 25,
+          "accept": [
+            "product:xk52-star",
+            "product:xk52-angel",
+            "product:xk52-bow",
+            "product:xk52-snowflake"
+          ],
+          "obvious": [
+            "product:xk52-star"
+          ],
+          "top": [
+            "Star",
+            "Angel",
+            "Bow",
+            "Snowflake"
+          ],
+          "obviousName": "Star",
+          "says": {
+            "product:xk52-bauble": "That goes on the branches. The very top?",
+            "product:xk52-topper": "Shaped like what?"
+          },
+          "closed": true
+        },
+        {
+          "text": "What are hotels rated with? Five, ideally. Whatever.",
+          "short": "Hotel ratings",
+          "seconds": 25,
+          "accept": [
+            "product:xk52-star",
+            "product:xk-diamonds",
+            "product:xk52b-hotel-key",
+            "product:xk52-circle"
+          ],
+          "obvious": [
+            "product:xk52-star"
+          ],
+          "top": [
+            "Star",
+            "Diamonds",
+            "Keys (Michelin)",
+            "Circle"
+          ],
+          "obviousName": "Star",
+          "says": {
+            "product:xk52b-review": "Five of what?"
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      ],
+      "route": [
+        "product:xk52-ring",
+        "product:xk52-beep",
+        "product:xk-cookie",
+        "product:Q207220",
+        "product:xk52-star",
+        "product:xk52-shield",
+        "product:xk52-angel",
+        "product:xk-diamonds"
+      ],
+      "routeNames": [
+        "Ring",
+        "Beep",
+        "Cookie",
+        "Muffin",
+        "Star",
+        "Shield",
+        "Angel",
+        "Diamonds"
+      ]
+    }
+  }
+}

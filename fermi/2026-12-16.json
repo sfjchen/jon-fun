@@ -1,0 +1,34 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 143,
+  "sourceDate": "2026-12-16",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q751",
+        "prompt": "A LEGO minifigure stands in for an average adult. Built to the same scale, how tall would a model of the Eiffel Tower be?",
+        "unit": "feet",
+        "answer": 26,
+        "source": "Tour Eiffel (SETE); Brick Architect",
+        "qualifier": "To the tip of the tower's antenna."
+      },
+      {
+        "id": "q736",
+        "prompt": "How many Catholic churches are there in Italy?",
+        "unit": "churches",
+        "answer": 68000,
+        "source": "CEI, Le chiese delle diocesi italiane",
+        "qualifier": "Church buildings on the Italian bishops' official register, not parishes."
+      },
+      {
+        "id": "q759",
+        "prompt": "Across the whole original trilogy, how many minutes is Darth Vader actually on screen?",
+        "unit": "minutes",
+        "answer": 34,
+        "source": "H8URS, via Looper"
+      }
+    ]
+  }
+}

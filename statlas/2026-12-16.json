@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 19,
+  "sourceDate": "2026-12-16",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "climate-oceanic",
+          "name": "Land with an oceanic climate",
+          "definition": "Share of the land with a oceanic (Cfb, Cfc, Cwb, Cwc): mild all year, with rain in every season climate in the Köppen-Geiger classification, 1981-2010.",
+          "legend": [
+            "0%",
+            "100%"
+          ],
+          "source": "CHELSA V2.1 (kg0), Köppen-Geiger",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "names-lake",
+            "name": "Towns starting with Lake, Lago or Laguna",
+            "definition": "Share of the towns and villages within about 50 km whose names start with Lake, Lago or Laguna.",
+            "legend": [
+              "0% of towns",
+              "0.83% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "ammonia",
+            "name": "Ammonia emissions",
+            "definition": "Tonnes a year of ammonia, mostly from livestock and fertiliser, for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "3.2 tonnes per km² or more"
+            ],
+            "source": "EDGAR, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "building-volume",
+            "name": "Volume of buildings",
+            "definition": "Cubic metres of buildings for each square kilometre, 2020: how much is built, counting height as well as footprint.",
+            "legend": [
+              "0 m³ per km²",
+              "280,000 m³ per km² or more"
+            ],
+            "source": "GHSL GHS-BUILT-V 2020, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "climate-oceanic",
+            "name": "Land with an oceanic climate",
+            "definition": "Share of the land with a oceanic (Cfb, Cfc, Cwb, Cwc): mild all year, with rain in every season climate in the Köppen-Geiger classification, 1981-2010.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "CHELSA V2.1 (kg0), Köppen-Geiger",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "wettest-month",
+          "name": "Rain in the wettest month",
+          "definition": "Average precipitation in the wettest month of the year, 1981-2010.",
+          "legend": [
+            "0 mm",
+            "440 mm or more"
+          ],
+          "source": "CHELSA V2.1 (bio13)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "wettest-month",
+            "name": "Rain in the wettest month",
+            "definition": "Average precipitation in the wettest month of the year, 1981-2010.",
+            "legend": [
+              "0 mm",
+              "440 mm or more"
+            ],
+            "source": "CHELSA V2.1 (bio13)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "climate-subarctic",
+            "name": "Land with a subarctic climate",
+            "definition": "Share of the land with a subarctic (Dfc, Dfd, Dsc, Dsd, Dwc, Dwd): short summers and very cold winters climate in the Köppen-Geiger classification, 1981-2010.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "CHELSA V2.1 (kg0), Köppen-Geiger",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "pineapple",
+            "name": "Pineapple fields",
+            "definition": "Share of the land harvested for pineapples, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.28% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "nox-power",
+            "name": "Nitrogen oxides from power stations",
+            "definition": "Tonnes a year of nitrogen oxides from power stations (EDGAR sector ENE), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "42 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "built-up-growth",
+          "name": "New buildings since 1975",
+          "definition": "Share of the land newly covered by buildings between 1975 and 2020.",
+          "legend": [
+            "0% of the land",
+            "3.2% of the land or more"
+          ],
+          "source": "GHSL GHS-BUILT-S 1975 and 2020, European Commission JRC",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "pea",
+            "name": "Pea fields",
+            "definition": "Share of the land harvested for dry peas, 2020.",
+            "legend": [
+              "0% of the land",
+              "1.4% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "moisture-index",
+            "name": "How wet the climate is",
+            "definition": "Climate moisture index: precipitation minus potential evaporation, monthly average, 1981-2010. Below zero the air could take up more water than falls.",
+            "legend": [
+              "−210 mm a month",
+              "210 mm a month"
+            ],
+            "source": "CHELSA V2.1 (cmi_mean)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "almond",
+            "name": "Almond orchards",
+            "definition": "Share of the land harvested for almonds, 2020.",
+            "legend": [
+              "0% of the land",
+              "1.7% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "built-up-growth",
+            "name": "New buildings since 1975",
+            "definition": "Share of the land newly covered by buildings between 1975 and 2020.",
+            "legend": [
+              "0% of the land",
+              "3.2% of the land or more"
+            ],
+            "source": "GHSL GHS-BUILT-S 1975 and 2020, European Commission JRC",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "ports",
+          "name": "Number of sea ports",
+          "definition": "Sea ports for each 10,000 km² (smoothed over about 80 km).",
+          "legend": [
+            "0 per 10,000 km²",
+            "0.98 per 10,000 km² or more"
+          ],
+          "source": "Natural Earth",
+          "licence": "public domain"
+        },
+        "choices": [
+          {
+            "id": "ports",
+            "name": "Number of sea ports",
+            "definition": "Sea ports for each 10,000 km² (smoothed over about 80 km).",
+            "legend": [
+              "0 per 10,000 km²",
+              "0.98 per 10,000 km² or more"
+            ],
+            "source": "Natural Earth",
+            "licence": "public domain"
+          },
+          {
+            "id": "snowfall",
+            "name": "Snowfall a year",
+            "definition": "Snow that falls in a year, as the water it holds, 1981-2010.",
+            "legend": [
+              "0 mm of water",
+              "1,200 mm of water or more"
+            ],
+            "source": "CHELSA V2.1 (swe)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "so2-industry",
+            "name": "Sulphur dioxide from factories",
+            "definition": "Tonnes a year of sulphur dioxide from fuel burned in factories (EDGAR sector IND), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "4.1 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "potato",
+            "name": "Potato fields",
+            "definition": "Share of the land harvested for potatoes, 2020.",
+            "legend": [
+              "0% of the land",
+              "4.4% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "methane-gas",
+          "name": "Methane from gas fields and gas pipes",
+          "definition": "Tonnes a year of methane that leaks or is vented from natural gas production, pipelines and city gas networks (EDGAR sector PRO_GAS), for each square kilometre, 2024.",
+          "legend": [
+            "0 tonnes per km²",
+            "2.6 tonnes per km² or more"
+          ],
+          "source": "EDGAR 2025 GHG, European Commission JRC",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "millet",
+            "name": "Millet fields",
+            "definition": "Share of the land harvested for millet, 2020.",
+            "legend": [
+              "0% of the land",
+              "13% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "persimmon",
+            "name": "Persimmon orchards",
+            "definition": "Share of the land harvested for persimmons, 2020.",
+            "legend": [
+              "0% of the land",
+              "1.2% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "wind-farms",
+            "name": "Wind farm capacity",
+            "definition": "Wind farms: megawatts of capacity for each 10,000 km² (smoothed over about 80 km), around 2018.",
+            "legend": [
+              "0 MW per 10,000 km²",
+              "560 MW per 10,000 km² or more"
+            ],
+            "source": "Global Power Plant Database, WRI",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "methane-gas",
+            "name": "Methane from gas fields and gas pipes",
+            "definition": "Tonnes a year of methane that leaks or is vented from natural gas production, pipelines and city gas networks (EDGAR sector PRO_GAS), for each square kilometre, 2024.",
+            "legend": [
+              "0 tonnes per km²",
+              "2.6 tonnes per km² or more"
+            ],
+            "source": "EDGAR 2025 GHG, European Commission JRC",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 60,
+  "sourceDate": "2026-12-16",
+  "sourceUrl": "https://playplain.app/archive/60",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which country has won the most FIFA World Cups?",
+        "reveal": "Round 1 · World Cup Titles\nWhich country has won the most FIFA World Cups?\nTarget 5\nBest answer\nBrazil\nDialed\n5",
+        "answerTable": {
+          "puzzleId": "2026-12-16",
+          "roundIndex": 0,
+          "categoryId": "world-cup-titles",
+          "answers": [
+            {
+              "id": "bra",
+              "name": "Brazil",
+              "value": 5,
+              "tier": "dialed",
+              "points": 100,
+              "aka": [
+                "Brasil"
+              ]
+            },
+            {
+              "id": "deu",
+              "name": "Germany",
+              "value": 4,
+              "tier": "warm",
+              "points": 64,
+              "aka": [
+                "Deutschland",
+                "West Germany",
+                "FRG"
+              ]
+            },
+            {
+              "id": "ita",
+              "name": "Italy",
+              "value": 4,
+              "tier": "warm",
+              "points": 64,
+              "aka": [
+                "Italia"
+              ]
+            },
+            {
+              "id": "arg",
+              "name": "Argentina",
+              "value": 3,
+              "tier": "cold",
+              "points": 36
+            },
+            {
+              "id": "esp",
+              "name": "Spain",
+              "value": 2,
+              "tier": "miss",
+              "points": 16,
+              "aka": [
+                "España"
+              ]
+            },
+            {
+              "id": "fra",
+              "name": "France",
+              "value": 2,
+              "tier": "miss",
+              "points": 16
+            },
+            {
+              "id": "ury",
+              "name": "Uruguay",
+              "value": 2,
+              "tier": "miss",
+              "points": 16
+            },
+            {
+              "id": "eng",
+              "name": "England",
+              "value": 1,
+              "tier": "miss",
+              "points": 4
+            }
+          ],
+          "counts": {
+            "dialed": 1,
+            "close": 0,
+            "warm": 2,
+            "cold": 1,
+            "miss": 4
+          }
+        }
+      },
+      {
+        "prompt": "In what year did Newton publish his laws of motion?",
+        "reveal": "Round 2 · Guess the Year\nIn what year did Newton publish his laws of motion?\nThe answer\n1687\nThe Royal Society had spent its money on a flop book about fish, so astronomer Edmond Halley paid for the printing himself."
+      },
+      {
+        "prompt": "How long is an Olympic rowing course?",
+        "reveal": "Round 3 · Sport by Numbers\nHow long is an Olympic rowing course?\nThe answer\n2,000 m\nSix lanes are used for racing, each 12 m wide and marked by buoys."
+      },
+      {
+        "prompt": "How many people lived in the Republic of Ireland in April 2026?",
+        "reveal": "Round 4 · Everyday Numbers · Golden Round\nHow many people lived in the Republic of Ireland in April 2026?\nThe answer\n5.53M people\nThat’s about 67,000 more than a year earlier, the Central Statistics Office estimates."
+      },
+      {
+        "prompt": "What is the longest anyone has held their breath, with pure oxygen first?",
+        "reveal": "Round 5 · Body & Mind\nWhat is the longest anyone has held their breath, with pure oxygen first?\nThe answer\n29 minutes\nCroatian freediver Vitomir Maričić held it for 29 minutes 3 seconds in June 2025. Without pure oxygen the record is 11 min 35 s."
+      },
+      {
+        "prompt": "How much did Google pay for YouTube?",
+        "reveal": "Round 6 · What It Sold For\nHow much did Google pay for YouTube?\nThe answer\n$1.65B\nAt the time it was the most expensive purchase in Google’s eight-year history."
+      },
+      {
+        "prompt": "How many baby teeth are in a full set?",
+        "reveal": "Round 7 · Body & Mind · Finale\nHow many baby teeth are in a full set?\nThe answer\n20 teeth\nThey’re usually all in by age 3, and are later replaced by up to 32 adult teeth, wisdom teeth included."
+      }
+    ]
+  }
+}
