@@ -6979,13 +6979,13 @@
   },
   "perceptle": {
    "scripts": [
-    "/_astro/OriginalGame.astro_astro_type_script_index_0_lang.wFs_2VEh.js",
+    "/_astro/OriginalGame.astro_astro_type_script_index_0_lang.BvuH2bpc.js",
     "/_astro/index.astro_astro_type_script_index_0_lang.D1PmvnRS.js",
     "/ga4.js"
    ],
    "stylesheets": [
     "/_astro/SiteLayout.DnPKsLfq.css",
-    "/_astro/index.DlLxvCrK.css"
+    "/_astro/index.NzA6Yg5U.css"
    ],
    "cssRules": {
     "/_astro/SiteLayout.DnPKsLfq.css": [
@@ -7161,7 +7161,7 @@
      "thead",
      "ul,ol"
     ],
-    "/_astro/index.DlLxvCrK.css": [
+    "/_astro/index.NzA6Yg5U.css": [
      ".answer-link",
      ".answer-link small",
      ".answer-link strong",
@@ -7199,6 +7199,9 @@
      ".original-game:fullscreen",
      ".original-game:fullscreen .game-frame-wrap",
      ".original-game:fullscreen iframe",
+     ".original-game[data-astro-cid-5ohsfpxx]:fullscreen .original-native-wrap[data-astro-cid-5ohsfpxx]",
+     ".original-native-wrap[data-astro-cid-5ohsfpxx]",
+     ".original-native-wrap[data-astro-cid-5ohsfpxx][hidden],.game-frame-wrap[data-astro-cid-5ohsfpxx][hidden]",
      ".play-first .daily-actions",
      ".play-first .daily-identity h2",
      ".play-first .daily-support",
@@ -7274,14 +7277,110 @@
      ".tool-callout h2",
      ".tool-callout p",
      "@media (height<=480px) and (orientation:landscape)",
+     "@media (height<=620px)",
      "@media (width<=1000px)",
      "@media (width<=380px)",
-     "@media (width<=700px)"
+     "@media (width<=640px)",
+     "@media (width<=700px)",
+     "[data-daily-native]",
+     "[data-daily-native] #cv",
+     "[data-daily-native] #hdr-no",
+     "[data-daily-native] #hud",
+     "[data-daily-native] #screen",
+     "[data-daily-native] #screen[hidden]",
+     "[data-daily-native] #stage",
+     "[data-daily-native] #stage[hidden]",
+     "[data-daily-native] #toast",
+     "[data-daily-native] #toast[hidden]",
+     "[data-daily-native] .arch-date",
+     "[data-daily-native] .arch-head",
+     "[data-daily-native] .arch-list",
+     "[data-daily-native] .arch-no",
+     "[data-daily-native] .arch-row",
+     "[data-daily-native] .arch-row:hover,[data-daily-native] .arch-row:focus-visible",
+     "[data-daily-native] .arch-score.is-done",
+     "[data-daily-native] .arch-score.is-play",
+     "[data-daily-native] .arch-sub",
+     "[data-daily-native] .arch-title",
+     "[data-daily-native] .btn",
+     "[data-daily-native] .btn.ghost",
+     "[data-daily-native] .btn.primary",
+     "[data-daily-native] .btn.primary:hover,[data-daily-native] .btn.primary:focus-visible",
+     "[data-daily-native] .btn:hover,[data-daily-native] .btn:focus-visible",
+     "[data-daily-native] .card,[data-daily-native] .results",
+     "[data-daily-native] .card.archive",
+     "[data-daily-native] .count-error",
+     "[data-daily-native] .count-form",
+     "[data-daily-native] .count-input",
+     "[data-daily-native] .count-input-row",
+     "[data-daily-native] .count-input:focus",
+     "[data-daily-native] .count-label",
+     "[data-daily-native] .count-submit",
+     "[data-daily-native] .daily-app",
+     "[data-daily-native] .daily-app:has(#screen:not([hidden]) .wordmark) .daily-hdr",
+     "[data-daily-native] .daily-date-badge",
+     "[data-daily-native] .daily-friday-pill",
+     "[data-daily-native] .daily-hdr",
+     "[data-daily-native] .daily-hdr .brand",
+     "[data-daily-native] .daily-home-card,[data-daily-native] .daily-intro-card",
+     "[data-daily-native] .daily-hud-body",
+     "[data-daily-native] .daily-hud-caption",
+     "[data-daily-native] .daily-hud-caption.is-warn",
+     "[data-daily-native] .daily-hud-foot",
+     "[data-daily-native] .daily-hud-friday",
+     "[data-daily-native] .daily-hud-prog",
+     "[data-daily-native] .daily-hud-top",
+     "[data-daily-native] .daily-intro-glyph",
+     "[data-daily-native] .daily-intro-step",
+     "[data-daily-native] .daily-intro-title",
+     "[data-daily-native] .daily-main",
+     "[data-daily-native] .daily-mute-btn",
+     "[data-daily-native] .daily-mute-btn.is-muted",
+     "[data-daily-native] .daily-pause-card",
+     "[data-daily-native] .daily-pause-card p",
+     "[data-daily-native] .daily-prog-dot",
+     "[data-daily-native] .daily-prog-dot.is-done",
+     "[data-daily-native] .daily-prog-dot.is-now",
+     "[data-daily-native] .daily-prog-dots",
+     "[data-daily-native] .daily-radar-svg",
+     "[data-daily-native] .daily-reveal-detail",
+     "[data-daily-native] .daily-reveal-grade",
+     "[data-daily-native] .daily-reveal-pill",
+     "[data-daily-native] .daily-reveal-pill.is-great",
+     "[data-daily-native] .daily-reveal-pill.is-low",
+     "[data-daily-native] .daily-reveal-score",
+     "[data-daily-native] .daily-skip-hint",
+     "[data-daily-native] .daily-sub,[data-daily-native] .daily-intro-brief",
+     "[data-daily-native] .daily-target-banner",
+     "[data-daily-native] .daily-target-banner strong",
+     "[data-daily-native] .daily-target-stack",
+     "[data-daily-native] .daily-target-tag",
+     "[data-daily-native] .daily-tempo-hud",
+     "[data-daily-native] .nav-row",
+     "[data-daily-native] .results",
+     "[data-daily-native] .results .footer",
+     "[data-daily-native] .results .radar-wrap",
+     "[data-daily-native] .results .row",
+     "[data-daily-native] .results .row .emoji",
+     "[data-daily-native] .results .row .grade",
+     "[data-daily-native] .results .row .grade-d,[data-daily-native] .results .row .grade-f",
+     "[data-daily-native] .results .row .grade-s,[data-daily-native] .results .row .grade-a",
+     "[data-daily-native] .results .row .human",
+     "[data-daily-native] .results .row .name",
+     "[data-daily-native] .results .row .pts",
+     "[data-daily-native] .results .rows",
+     "[data-daily-native] .results .stats-line",
+     "[data-daily-native] .results .step",
+     "[data-daily-native] .results .total",
+     "[data-daily-native] .results .total-grade",
+     "[data-daily-native] .results .total-num",
+     "[data-daily-native] .wordmark"
     ]
    },
    "scriptTokens": {
-    "/_astro/OriginalGame.astro_astro_type_script_index_0_lang.wFs_2VEh.js": [
-     "close"
+    "/_astro/OriginalGame.astro_astro_type_script_index_0_lang.BvuH2bpc.js": [
+     "close",
+     "streak"
     ],
     "/_astro/index.astro_astro_type_script_index_0_lang.D1PmvnRS.js": [],
     "/ga4.js": []
@@ -7493,18 +7592,18 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/HotRockPlay-BCmTRbkK.js",
-    "/assets/gamePages-Bdz1nznt.js",
-    "/assets/index-Bt8f1cQw.js",
-    "/assets/peek-CADJal3g.js",
-    "/assets/refused-BHkodbzy.js",
+    "/assets/HotRockPlay-CBeay2vK.js",
+    "/assets/gamePages-CyZE2pam.js",
+    "/assets/index-BwexyaQ5.js",
+    "/assets/peek-DZteAxCA.js",
+    "/assets/refused-u2iSKzjO.js",
     "/assets/skins-BsAM6lP1.js"
    ],
    "stylesheets": [
-    "/assets/index-Cj8gW7eO.css"
+    "/assets/index-Bqmbj0D3.css"
    ],
    "cssRules": {
-    "/assets/index-Cj8gW7eO.css": [
+    "/assets/index-Bqmbj0D3.css": [
      "#root:has(>.backdrop)>.backdrop",
      "#root:has(>.unl-flow)>.backdrop",
      "*",
@@ -8871,6 +8970,19 @@
      ".reduce-motion .world-alive[data-piece=plane],.reduce-motion .world-alive[data-piece=birds]",
      ".reduce-motion .world-countries .world-piece[data-piece=sea-left],.reduce-motion.world-countries .world-piece[data-piece",
      ".reduce-motion .world-piece[data-piece=sea-left],.reduce-motion .world-piece[data-piece=sea-right],.reduce-motion .world",
+     ".remind-bell",
+     ".remind-how",
+     ".remind-line",
+     ".remind-row",
+     ".remind-switch",
+     ".remind-switch i",
+     ".remind-switch.on",
+     ".remind-switch.on i",
+     ".remind-switch:disabled",
+     ".remind-switch:focus-visible,.remind-how:focus-visible",
+     ".remind-words",
+     ".remind-words b",
+     ".remind-words span",
      ".result-after",
      ".result-after-row",
      ".result-crowd",
@@ -9172,6 +9284,7 @@
      ".title-volcano .layer",
      ".title-volcano .sprite",
      ".told-tag",
+     ".tomorrow .remind",
      ".tomorrow-head",
      ".tomorrow-head b",
      ".tomorrow-line",
@@ -9676,7 +9789,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/HotRockPlay-BCmTRbkK.js": [
+    "/assets/HotRockPlay-CBeay2vK.js": [
      "/api/hotrock/human",
      "/api/hotrock/verify",
      "/api/skin-checkout",
@@ -9686,8 +9799,11 @@
      "miss",
      "streak"
     ],
-    "/assets/gamePages-Bdz1nznt.js": [
+    "/assets/gamePages-CyZE2pam.js": [
      "/api/feedback",
+     "/api/push/subscribe",
+     "/api/push/unsubscribe",
+     "/api/tally",
      "/api/version",
      "bonus",
      "close",
@@ -9697,7 +9813,7 @@
      "streak",
      "warm"
     ],
-    "/assets/index-Bt8f1cQw.js": [
+    "/assets/index-BwexyaQ5.js": [
      "/api/delete-account",
      "/api/friends",
      "/api/oops",
@@ -9713,7 +9829,7 @@
      "miss",
      "streak"
     ],
-    "/assets/peek-CADJal3g.js": [
+    "/assets/peek-DZteAxCA.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
@@ -9735,7 +9851,7 @@
      "close",
      "golden"
     ],
-    "/assets/refused-BHkodbzy.js": [
+    "/assets/refused-u2iSKzjO.js": [
      "/api/check",
      "/api/check-new",
      "/api/check-text",
