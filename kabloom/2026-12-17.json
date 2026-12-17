@@ -1,0 +1,6575 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 53,
+  "sourceDate": "2026-12-17",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "TV shows",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a reality TV show. Smile for the cameras.",
+        "accepted": [
+          "=show-love-island",
+          "=show-survivor",
+          "=show-bachelor",
+          "=show-kardashians",
+          "=show-big-brother",
+          "=show-jersey-shore",
+          "=show-love-is-blind",
+          "tv:too hot to handle",
+          "tv:selling sunset",
+          "tv:beast games",
+          "tv:dance moms",
+          "=show-idol",
+          "=show-the-voice",
+          "=show-shark-tank",
+          "=show-masterchef",
+          "tv:hells kitchen",
+          "=show-bake-off",
+          "=show-drag-race",
+          "tv:naked and afraid",
+          "=show-amazing-race",
+          "tv:queer eye",
+          "tv:90 day fiance",
+          "tv:below deck",
+          "tv:catfish",
+          "tv:teen mom",
+          "tv:real housewives",
+          "=show-got-talent",
+          "=show-dancing-with-the-stars",
+          "tv:floor is lava",
+          "tv:squid game",
+          "=show-kitchen-nightmares",
+          "tv:pawn stars",
+          "tv:toddlers and tiaras",
+          "tv:hills",
+          "tv:ink master",
+          "tv:secret lives of mormon wives",
+          "tv:vanderpump rules",
+          "=show-traitors",
+          "tv:love on the spectrum",
+          "tv:singles inferno",
+          "tv:bad girls club",
+          "tv:summer house",
+          "tv:baddies",
+          "tv:inside",
+          "=show-im-a-celebrity",
+          "tv:mole",
+          "tv:milf manor",
+          "tv:perfect match",
+          "tv:are you the one",
+          "tv:dubai bling",
+          "=show-mafs",
+          "tv:is it cake",
+          "tv:damelio show",
+          "tv:acapulco shore",
+          "tv:southern charm",
+          "tv:kate plus 8",
+          "tv:paradise hotel",
+          "tv:made in chelsea",
+          "tv:1000 lb sisters",
+          "tv:valley",
+          "tv:million dollar secret",
+          "tv:culinary class wars",
+          "tv:rehearsal",
+          "tv:nathan for you",
+          "tv:americas next top model",
+          "tv:man vs wild",
+          "tv:jackass",
+          "=show-x-factor",
+          "tv:running man",
+          "=show-jeopardy",
+          "=show-apprentice",
+          "tv:wwe nxt",
+          "tv:invincible youth",
+          "tv:operacija trijumf",
+          "tv:star king",
+          "tv:cupcake wars",
+          "tv:little people big world",
+          "tv:robinson",
+          "=show-temptation-island",
+          "tv:newlyweds nick and jessica",
+          "tv:canadas next top model",
+          "tv:face off",
+          "tv:say yes to the dress",
+          "tv:nitro circus",
+          "tv:power of 10",
+          "tv:made",
+          "tv:protmusis",
+          "tv:caso cerrado",
+          "tv:dancing on ice",
+          "tv:ex on the beach",
+          "tv:return of superman",
+          "tv:crime scene",
+          "tv:k pop star",
+          "tv:rising star",
+          "tv:kto khochet stat millionerom",
+          "tv:alaskan bush people",
+          "tv:whos the murderer",
+          "tv:battle trip",
+          "tv:nailed it",
+          "tv:floribama shore",
+          "tv:under nineteen",
+          "tv:village survival the eight",
+          "tv:youth with you season 1",
+          "tv:tu cara me suena",
+          "tv:bts in the soop",
+          "tv:queen of the universe",
+          "tv:drag race mexico",
+          "tv:boyfriend",
+          "tv:drag race brasil",
+          "tv:drag race germany",
+          "tv:produce 101 japan the girls",
+          "tv:chuang asia thailand",
+          "tv:star academy",
+          "tv:treasure hunt",
+          "tv:you bet your life",
+          "tv:an american family",
+          "tv:good sunday",
+          "tv:karaoke on the maidan",
+          "tv:ainori",
+          "tv:snooki and jwoww",
+          "tv:explorers of the human body",
+          "tv:whale wars",
+          "tv:singing bee",
+          "tv:robot wars",
+          "tv:pyramid",
+          "tv:room raiders",
+          "tv:dc cupcakes",
+          "tv:a shot at love with tila tequila",
+          "tv:city",
+          "tv:zvezde granda",
+          "tv:pasapalabra",
+          "tv:worlds most amazing videos",
+          "tv:disneys friends for change games",
+          "tv:hotel hell",
+          "tv:homewrecker",
+          "tv:flavor of love",
+          "tv:man v food",
+          "tv:overhaulin",
+          "tv:my super sweet 16",
+          "tv:contender",
+          "tv:my life as liz",
+          "tv:real l word",
+          "tv:crystal maze",
+          "tv:eesti otsib superstaari",
+          "tv:room 401",
+          "tv:who wants to be a superhero",
+          "tv:high stakes poker",
+          "tv:i love new york",
+          "tv:monster garage",
+          "tv:wife swap",
+          "tv:next",
+          "tv:kourtney and kim take miami",
+          "tv:kid nation",
+          "tv:de mol",
+          "tv:tic tac dough",
+          "tv:brazils next top model",
+          "tv:dr 90210",
+          "tv:19 kids and counting",
+          "tv:american restoration",
+          "tv:bar",
+          "tv:holos krainy",
+          "tv:battlebots",
+          "tv:star tanjo",
+          "tv:extreme couponing",
+          "tv:fast n loud",
+          "tv:counting cars",
+          "tv:gamecenter cx",
+          "tv:hardcore pawn",
+          "tv:legends of the hidden temple",
+          "=show-countdown",
+          "tv:only connect",
+          "tv:real housewives of atlanta",
+          "tv:valleys",
+          "tv:law of the jungle",
+          "tv:i live alone",
+          "tv:jessica and krystal",
+          "tv:roommate",
+          "tv:lock n load with r lee ermey",
+          "tv:where are we going dad",
+          "tv:botched",
+          "tv:knowing bros",
+          "tv:salvage hunters",
+          "tv:i am cait",
+          "tv:forged in fire",
+          "tv:alone",
+          "tv:hit the stage",
+          "tv:walk the prank",
+          "tv:sisters slam dunk",
+          "tv:chinese restaurant",
+          "tv:intervilles",
+          "tv:ultimate beastmaster",
+          "tv:idol producer",
+          "tv:circle",
+          "tv:rhythm flow",
+          "tv:were here",
+          "tv:100 humans",
+          "tv:group chat",
+          "tv:i am georgina",
+          "tv:i land",
+          "tv:devils plan",
+          "tv:make mate 1",
+          "tv:hogan knows best",
+          "tv:superstar k",
+          "tv:germanys next topmodel",
+          "tv:cash cab",
+          "tv:million pound drop",
+          "tv:2 days and 1 night",
+          "tv:dom 2",
+          "tv:australias next top model",
+          "tv:operacion triunfo",
+          "tv:bitva extrasensov",
+          "tv:kokhav nolad",
+          "tv:paris hiltons my new bff",
+          "tv:field of wonders",
+          "tv:life of kylie",
+          "=show-masked-singer",
+          "tv:busted",
+          "tv:queendom",
+          "tv:drag race espana",
+          "tv:terrace house",
+          "tv:americas best dance crew",
+          "tv:amici di maria de filippi",
+          "tv:we got married",
+          "tv:family outing",
+          "tv:eurolaul",
+          "tv:prankstars",
+          "tv:asias next top model",
+          "tv:cube",
+          "tv:jonas brothers living the dream",
+          "tv:wetten dass",
+          "tv:star search",
+          "tv:mtv cribs",
+          "tv:biggest loser",
+          "tv:criss angel mindfreak",
+          "tv:identity",
+          "tv:o ses turkiye",
+          "=show-iron-chef",
+          "tv:supernanny",
+          "tv:come dine with me",
+          "tv:fabrika zvyozd",
+          "tv:ghost hunters",
+          "tv:extreme makeover home edition",
+          "tv:cheaters",
+          "tv:ghost adventures",
+          "tv:impractical jokers",
+          "tv:american pickers",
+          "tv:top chef",
+          "tv:storage wars",
+          "tv:britains next top model",
+          "tv:here comes honey boo boo",
+          "=show-the-chase",
+          "tv:gold rush",
+          "tv:kenny vs spenny",
+          "tv:dog whisperer with cesar millan",
+          "tv:uuden musiikin kilpailu",
+          "=show-ninja-warrior",
+          "=show-price-is-right",
+          "tv:real housewives of beverly hills",
+          "=show-millionaire",
+          "tv:show me the money",
+          "tv:hugo",
+          "tv:exos showtime",
+          "tv:duck dynasty",
+          "tv:incredible dr pol",
+          "tv:glitch",
+          "tv:taskmaster",
+          "tv:naked attraction",
+          "tv:unit",
+          "tv:kingdom",
+          "tv:what where when",
+          "tv:wwe diva search",
+          "tv:simple life",
+          "tv:een tegen 100",
+          "=show-deal-or-no-deal",
+          "tv:kvn",
+          "tv:viva la bam",
+          "tv:so you think you can dance",
+          "tv:pimp my ride",
+          "tv:produce x 101",
+          "tv:infinite challenge",
+          "tv:wipeout",
+          "tv:fort boyard",
+          "tv:disney channel games",
+          "=show-family-feud",
+          "tv:miami ink",
+          "=show-weakest-link",
+          "tv:jeux sans frontieres",
+          "tv:american chopper",
+          "tv:dirty jobs",
+          "tv:ice road truckers",
+          "=show-fear-factor",
+          "tv:britney and kevin chaotic",
+          "tv:project runway",
+          "=show-takeshi",
+          "tv:wwe tough enough",
+          "tv:ultimate fighter",
+          "tv:cake boss",
+          "tv:eesti laul",
+          "=show-wheel",
+          "tv:total divas",
+          "tv:my 600 lb life",
+          "tv:real world",
+          "tv:das sommerhaus der stars",
+          "tv:de gouden kooi",
+          "tv:a fazenda",
+          "tv:house of villains",
+          "tv:challenge",
+          "tv:zadruga",
+          "tv:la mansion vip",
+          "tv:valo vilag",
+          "tv:vanderpump villa",
+          "tv:canada shore",
+          "tv:fishtank",
+          "tv:festival di sanremo",
+          "tv:la academia",
+          "tv:sa re ga ma pa",
+          "tv:popstars",
+          "tv:four battle for stardom",
+          "tv:sing off",
+          "tv:fame academy",
+          "tv:american song contest",
+          "tv:tawag ng tanghalan",
+          "tv:superstar singer",
+          "tv:produce 101",
+          "tv:nashville star",
+          "tv:clash of the choirs",
+          "tv:boys planet",
+          "tv:girls planet 999",
+          "tv:making the band",
+          "tv:megasztar",
+          "tv:hidden singer",
+          "tv:yo me llamo",
+          "tv:building the band",
+          "tv:next level chef",
+          "tv:gordon ramsays food stars",
+          "tv:culinary genius",
+          "tv:ramsays best restaurant",
+          "tv:next level baker",
+          "tv:chopped",
+          "tv:das perfekte dinner",
+          "tv:taste",
+          "tv:die kuchenschlacht",
+          "tv:great british menu",
+          "tv:beat bobby flay",
+          "tv:cutthroat kitchen",
+          "tv:guys grocery games",
+          "tv:worst cooks in america",
+          "tv:food network star",
+          "tv:sugar rush",
+          "tv:final table",
+          "tv:kids baking championship",
+          "tv:holiday baking championship",
+          "tv:my kitchen rules",
+          "tv:cuochi ditalia",
+          "tv:4 ristoranti",
+          "tv:ready steady cook",
+          "tv:halloween baking championship",
+          "tv:spring baking championship",
+          "tv:tournament of champions",
+          "tv:zumbos just desserts",
+          "tv:best baker in america",
+          "tv:cooks vs cons",
+          "tv:snack vs chef",
+          "tv:school of chocolate",
+          "tv:crime scene kitchen",
+          "tv:baking impossible",
+          "tv:cake wars",
+          "tv:chefi la cutite",
+          "tv:3 2 1 kuhaj",
+          "tv:halloween wars",
+          "tv:lisola dei famosi",
+          "tv:ilha record",
+          "tv:shipwrecked",
+          "tv:island with bear grylls",
+          "tv:castaway 2000",
+          "tv:siesta key",
+          "tv:ibiza weekender",
+          "tv:magaluf weekender",
+          "tv:island of bryan",
+          "tv:maui fever",
+          "tv:island hunters",
+          "tv:virgin island",
+          "tv:first dates",
+          "tv:dating game",
+          "=show-blind-date",
+          "tv:uomini e donne",
+          "=show-farmer-wants-a-wife",
+          "tv:lang leve de liefde",
+          "tv:splitsvilla",
+          "tv:enamorandonos",
+          "tv:dating naked",
+          "tv:take me out",
+          "tv:ultimatum marry or move on",
+          "tv:dating around",
+          "tv:herzblatt",
+          "tv:indian matchmaking",
+          "tv:millionaire matchmaker",
+          "tv:hotel romantiek",
+          "tv:rock of love with bret michaels",
+          "tv:dated and related",
+          "tv:joe millionaire",
+          "tv:parental control",
+          "tv:date my mom",
+          "tv:elimidate",
+          "tv:love connection",
+          "tv:celebs go dating",
+          "tv:fboy island",
+          "tv:heart signal",
+          "tv:jewish matchmaking",
+          "tv:undateables",
+          "tv:down for love",
+          "tv:12 corazones",
+          "tv:road rules",
+          "tv:driving school",
+          "=show-changing-rooms",
+          "tv:airport",
+          "tv:taxicab confessions",
+          "tv:americas funniest home videos",
+          "tv:judge judy",
+          "tv:sylvania waters",
+          "tv:animal hospital",
+          "tv:ground force",
+          "tv:cruise",
+          "tv:1900 house",
+          "tv:real stories of the highway patrol",
+          "tv:trauma",
+          "tv:a wedding story",
+          "tv:a baby story",
+          "tv:undercover boss",
+          "tv:eurovision song contest",
+          "tv:osbournes",
+          "tv:mtv roadies",
+          "tv:laguna beach the real orange county",
+          "tv:junior eurovision song contest",
+          "tv:melodifestivalen",
+          "tv:benidorm fest",
+          "tv:deadliest catch",
+          "tv:physical",
+          "tv:only way is essex",
+          "tv:16 and pregnant",
+          "tv:bar rescue",
+          "tv:hoarders",
+          "tv:love after lockup",
+          "tv:outlast",
+          "new:60-days-in",
+          "new:albanian-big-brother",
+          "new:anges-de-la-telerealite",
+          "new:beauty-and-the-geek",
+          "new:big-brother-over-the-top",
+          "new:bondgenoten",
+          "new:clarkson-s-farm",
+          "new:de-verhulstjes",
+          "new:dr-pimple-popper",
+          "new:farmen",
+          "new:gandia-shore",
+          "new:homes-under-the-hammer",
+          "new:house-hunters-international",
+          "new:hype-house",
+          "new:les-marseillais",
+          "new:love-island-all-stars",
+          "new:mireasa",
+          "new:other-character-q751417",
+          "new:the-real-housewives-of-miami",
+          "new:the-real-housewives-of-salt-lake-city",
+          "new:too-hot-to-handle-germany",
+          "new:volverias-con-tu-ex",
+          "new:you-vs-wild",
+          "tv:race across the world",
+          "tv:sas who dares wins",
+          "tv:diners drive ins and dives"
+        ],
+        "publisherQuestion": {
+          "text": "Name a reality TV show. Smile for the cameras.",
+          "short": "Reality TV",
+          "seconds": 25,
+          "accept": [
+            "tv:xt2-love-island",
+            "tv:Q28856068",
+            "tv:Q700722",
+            "tv:Q152108",
+            "tv:Q549337",
+            "tv:Q1165712",
+            "tv:Q85846472",
+            "tv:Q91015222",
+            "tv:xt4-selling-sunset",
+            "tv:xt-beast-games",
+            "tv:Q1159312",
+            "tv:Q201052",
+            "tv:Q4115772",
+            "tv:Q1440964",
+            "tv:Q5861276",
+            "tv:Q1012139",
+            "tv:xt2-the-great-british-bake-off",
+            "tv:Q169844",
+            "tv:Q17104499",
+            "tv:Q60096",
+            "tv:Q1418248",
+            "tv:Q24037129",
+            "tv:xt2-below-deck",
+            "tv:xt4-catfish-the-tv-show",
+            "tv:xt4-teen-mom",
+            "tv:xt4-real-housewives",
+            "tv:Q467561",
+            "tv:Q2674710",
+            "tv:xt2-floor-is-lava",
+            "tv:Q112587272",
+            "tv:Q2531243",
+            "tv:Q794145",
+            "tv:xt4-toddlers-and-tiaras",
+            "tv:Q1347219",
+            "tv:xt4-ink-master",
+            "tv:xt4-secret-lives-of-mormon-wives",
+            "tv:xt4-vanderpump-rules",
+            "tv:xt4-the-traitors",
+            "tv:xt4-love-on-the-spectrum",
+            "tv:xt-single-s-inferno",
+            "tv:xt4-bad-girls-club",
+            "tv:xt4-summer-house",
+            "tv:xt4-baddies",
+            "tv:xt4-inside-sidemen",
+            "tv:xt2-i-m-a-celebrity-get-me-out-of-here",
+            "tv:xt4-the-mole",
+            "tv:xt4-milf-manor",
+            "tv:xt4-perfect-match",
+            "tv:xt4-are-you-the-one",
+            "tv:xt4-dubai-bling",
+            "tv:xt4-married-at-first-sight",
+            "tv:xt2-is-it-cake",
+            "tv:xt4-the-d-amelio-show",
+            "tv:xt4-acapulco-shore",
+            "tv:xt4-southern-charm",
+            "tv:xt4-kate-plus-8",
+            "tv:xt4-paradise-hotel",
+            "tv:xt4-made-in-chelsea",
+            "tv:xt4-1000-lb-sisters",
+            "tv:xt4-the-valley-reality",
+            "tv:xt2-million-dollar-secret",
+            "tv:xt-culinary-class-wars",
+            "tv:Q112915576",
+            "tv:Q10935299",
+            "tv:Q31426",
+            "tv:Q216867",
+            "tv:Q465616",
+            "tv:Q4431988",
+            "tv:Q21149",
+            "tv:Q499767",
+            "tv:Q863122",
+            "tv:Q16324425",
+            "tv:Q488606",
+            "tv:Q262163",
+            "tv:Q485626",
+            "tv:Q3007574",
+            "tv:Q3320785",
+            "tv:Q3359114",
+            "tv:Q2327946",
+            "tv:Q2520237",
+            "tv:Q2704874",
+            "tv:Q2706864",
+            "tv:Q2855875",
+            "tv:Q1312683",
+            "tv:Q1631331",
+            "tv:Q1812330",
+            "tv:Q1957562",
+            "tv:Q5048996",
+            "tv:Q11274015",
+            "tv:Q16156071",
+            "tv:Q16183358",
+            "tv:Q16746020",
+            "tv:Q13565420",
+            "tv:Q15283528",
+            "tv:Q15518544",
+            "tv:Q18920689",
+            "tv:Q24839121",
+            "tv:Q24856517",
+            "tv:Q50573334",
+            "tv:Q44077091",
+            "tv:Q56272128",
+            "tv:Q59279595",
+            "tv:Q60585022",
+            "tv:Q60714712",
+            "tv:Q99390144",
+            "tv:Q106321344",
+            "tv:Q118288760",
+            "tv:Q126600256",
+            "tv:Q120635175",
+            "tv:Q121484232",
+            "tv:Q122199948",
+            "tv:Q123953878",
+            "tv:Q632179",
+            "tv:Q352219",
+            "tv:Q466776",
+            "tv:Q482366",
+            "tv:Q484345",
+            "tv:Q957839",
+            "tv:Q987864",
+            "tv:Q1091527",
+            "tv:Q491604",
+            "tv:Q536110",
+            "tv:Q555468",
+            "tv:Q566838",
+            "tv:Q567018",
+            "tv:Q569491",
+            "tv:Q135612",
+            "tv:Q144127",
+            "tv:Q224917",
+            "tv:Q231339",
+            "tv:Q253511",
+            "tv:Q50923",
+            "tv:Q1229101",
+            "tv:Q1252173",
+            "tv:Q1319954",
+            "tv:Q1427572",
+            "tv:Q1521006",
+            "tv:Q1535696",
+            "tv:Q787507",
+            "tv:Q2623514",
+            "tv:Q2626454",
+            "tv:Q2656586",
+            "tv:Q2658068",
+            "tv:Q2659065",
+            "tv:Q2659961",
+            "tv:Q2916274",
+            "tv:Q1617875",
+            "tv:Q1655223",
+            "tv:Q1724995",
+            "tv:Q1850352",
+            "tv:Q1882011",
+            "tv:Q2165265",
+            "tv:Q2176371",
+            "tv:Q2385373",
+            "tv:Q2431690",
+            "tv:Q2484097",
+            "tv:Q2559315",
+            "tv:Q3065120",
+            "tv:Q3080482",
+            "tv:Q3219953",
+            "tv:Q4142160",
+            "tv:Q4176031",
+            "tv:Q4184557",
+            "tv:Q5422321",
+            "tv:Q5436973",
+            "tv:Q5177132",
+            "tv:Q5519770",
+            "tv:Q5655787",
+            "tv:Q6517982",
+            "tv:Q6657456",
+            "tv:Q7094164",
+            "tv:Q7759590",
+            "tv:Q7771970",
+            "tv:Q12269923",
+            "tv:Q12589485",
+            "tv:Q16850062",
+            "tv:Q16325250",
+            "tv:Q13451815",
+            "tv:Q15268213",
+            "tv:Q18636390",
+            "tv:Q21709945",
+            "tv:Q21715203",
+            "tv:Q20639230",
+            "tv:Q20856898",
+            "tv:Q25351803",
+            "tv:Q26208760",
+            "tv:Q23952367",
+            "tv:Q24856511",
+            "tv:Q31836879",
+            "tv:Q27965168",
+            "tv:Q28443619",
+            "tv:Q47465929",
+            "tv:Q65043898",
+            "tv:Q70481824",
+            "tv:Q85848000",
+            "tv:Q87324303",
+            "tv:Q97176232",
+            "tv:Q110734341",
+            "tv:Q120495966",
+            "tv:Q122740095",
+            "tv:Q125145972",
+            "tv:Q1037376",
+            "tv:Q486232",
+            "tv:Q546099",
+            "tv:Q695193",
+            "tv:Q169568",
+            "tv:Q483963",
+            "tv:Q2589485",
+            "tv:Q2552473",
+            "tv:Q3663706",
+            "tv:Q4919182",
+            "tv:Q1298842",
+            "tv:Q1513736",
+            "tv:Q7408599",
+            "tv:Q29469795",
+            "tv:Q56276004",
+            "tv:Q48903767",
+            "tv:Q66821110",
+            "tv:Q102003275",
+            "tv:Q332909",
+            "tv:Q467506",
+            "tv:Q470830",
+            "tv:Q495641",
+            "tv:Q495698",
+            "tv:Q520388",
+            "tv:Q550267",
+            "tv:Q605957",
+            "tv:Q609711",
+            "tv:Q1145145",
+            "tv:Q666799",
+            "tv:Q687284",
+            "tv:Q687295",
+            "tv:Q694243",
+            "tv:Q702422",
+            "tv:Q746908",
+            "tv:Q1279825",
+            "tv:Q1307433",
+            "tv:Q819092",
+            "tv:Q819428",
+            "tv:Q899556",
+            "tv:Q951562",
+            "tv:Q978283",
+            "tv:Q1068710",
+            "tv:Q3243445",
+            "tv:Q2029180",
+            "tv:Q2069800",
+            "tv:Q2298323",
+            "tv:Q2502851",
+            "tv:Q2629355",
+            "tv:Q2791134",
+            "tv:Q1498075",
+            "tv:Q1535987",
+            "tv:Q1739004",
+            "tv:Q1847389",
+            "tv:Q4261412",
+            "tv:Q4744595",
+            "tv:Q5231565",
+            "tv:Q7759591",
+            "tv:Q7997397",
+            "tv:Q12603085",
+            "tv:Q12410575",
+            "tv:Q16963565",
+            "tv:Q15067038",
+            "tv:Q15995530",
+            "tv:Q18702174",
+            "tv:Q20899617",
+            "tv:Q23905882",
+            "tv:Q30947397",
+            "tv:Q97420413",
+            "tv:Q497935",
+            "tv:Q588800",
+            "tv:Q696289",
+            "tv:Q160896",
+            "tv:Q164304",
+            "tv:Q54969",
+            "tv:Q846222",
+            "tv:Q865612",
+            "tv:Q431286",
+            "tv:Q61098943",
+            "tv:Q21141",
+            "tv:Q52497",
+            "tv:Q92096",
+            "tv:Q119179",
+            "tv:Q506074",
+            "tv:Q325084",
+            "tv:Q327762",
+            "tv:Q767159",
+            "tv:Q463700",
+            "tv:Q676924",
+            "tv:Q702432",
+            "tv:Q909037",
+            "tv:Q1070304",
+            "tv:Q1122661",
+            "tv:Q1124647",
+            "tv:Q1149921",
+            "tv:Q2072393",
+            "tv:Q2421659",
+            "tv:Q2672940",
+            "tv:Q3567653",
+            "tv:Q14289530",
+            "tv:Q23136778",
+            "tv:xt6-the-real-world",
+            "tv:xt6-das-sommerhaus-der-stars",
+            "tv:xt6-de-gouden-kooi",
+            "tv:xt6-a-fazenda",
+            "tv:xt9-house-of-villains",
+            "tv:xt7-the-challenge-tv-series",
+            "tv:xt9-zadruga",
+            "tv:xt9-la-mansion-vip",
+            "tv:xt9-valo-vilag",
+            "tv:xt9-vanderpump-villa",
+            "tv:xt9-canada-shore",
+            "tv:xt9-fishtank-live",
+            "tv:xt6-festival-di-sanremo",
+            "tv:xt6-la-academia",
+            "tv:xt6-sa-re-ga-ma-pa",
+            "tv:xt6-popstars-tv-series",
+            "tv:xt6-the-four-battle-for-stardom",
+            "tv:xt6-the-sing-off",
+            "tv:xt6-fame-academy",
+            "tv:xt6-american-song-contest",
+            "tv:xt7-tawag-ng-tanghalan",
+            "tv:xt7-superstar-singer",
+            "tv:xt9-produce-101",
+            "tv:xt9-nashville-star",
+            "tv:xt9-clash-of-the-choirs",
+            "tv:xt-boys-planet",
+            "tv:xt-girls-planet-999",
+            "tv:xu-making-the-band",
+            "tv:xt9-megasztar",
+            "tv:xt9-hidden-singer",
+            "tv:xt9-yo-me-llamo",
+            "tv:xt9-building-the-band",
+            "tv:xu-next-level-chef",
+            "tv:Q118996902",
+            "tv:Q30636436",
+            "tv:Q3929951",
+            "tv:xt9-next-level-baker",
+            "tv:xu-chopped",
+            "tv:xt6-das-perfekte-dinner",
+            "tv:xt6-the-taste-tv-series",
+            "tv:xt6-die-k-chenschlacht",
+            "tv:xt6-great-british-menu",
+            "tv:xu-beat-bobby-flay",
+            "tv:xt6-cutthroat-kitchen",
+            "tv:xt6-guy-s-grocery-games",
+            "tv:xu-worst-cooks-in-america",
+            "tv:xt6-food-network-star",
+            "tv:Q2476852",
+            "tv:Q59242661",
+            "tv:xu-kids-baking-championship",
+            "tv:xt6-holiday-baking-championship",
+            "tv:xt7-my-kitchen-rules",
+            "tv:xt7-cuochi-d-italia",
+            "tv:xt7-4-ristoranti",
+            "tv:xt7-ready-steady-cook",
+            "tv:xt9-halloween-baking-championship",
+            "tv:xt9-spring-baking-championship",
+            "tv:xt9-tournament-of-champions",
+            "tv:xt9-zumbos-just-desserts",
+            "tv:xt9-best-baker-in-america",
+            "tv:xt9-cooks-vs-cons",
+            "tv:xt9-snack-vs-chef",
+            "tv:xt9-school-of-chocolate",
+            "tv:xt9-crime-scene-kitchen",
+            "tv:xt9-baking-impossible",
+            "tv:xt9-cake-wars",
+            "tv:xt9-chefi-la-cutite",
+            "tv:xt9-3-2-1-kuhaj",
+            "tv:xt9-halloween-wars",
+            "tv:xt5-l-isola-dei-famosi",
+            "tv:xt6-ilha-record",
+            "tv:xt7-shipwrecked-tv-series",
+            "tv:xt7-the-island-with-bear-grylls",
+            "tv:xt7-castaway-2000",
+            "tv:xt9-siesta-key",
+            "tv:xt9-ibiza-weekender",
+            "tv:xt9-magaluf-weekender",
+            "tv:xt9-island-of-bryan",
+            "tv:xt9-maui-fever",
+            "tv:xt9-island-hunters",
+            "tv:xt9-virgin-island",
+            "tv:xt6-first-dates-british-tv-series",
+            "tv:xt6-the-dating-game",
+            "tv:xt5-blind-date-british-tv-series",
+            "tv:xt6-uomini-e-donne",
+            "tv:xt6-farmer-wants-a-wife",
+            "tv:xt6-lang-leve-de-liefde",
+            "tv:xt6-splitsvilla",
+            "tv:xt6-enamor-ndonos",
+            "tv:xt6-dating-naked",
+            "tv:xt6-take-me-out-british-tv-series",
+            "tv:Q111511194",
+            "tv:Q61742231",
+            "tv:xt6-herzblatt",
+            "tv:Q97474347",
+            "tv:xt7-the-millionaire-matchmaker",
+            "tv:xt7-hotel-romantiek",
+            "tv:xt9-rock-of-love",
+            "tv:xt9-dated-and-related",
+            "tv:xt9-joe-millionaire",
+            "tv:xt9-parental-control",
+            "tv:xt9-date-my-mom",
+            "tv:xt9-elimidate",
+            "tv:xt9-love-connection",
+            "tv:xt9-celebs-go-dating",
+            "tv:xt9-fboy-island",
+            "tv:xt9-heart-signal",
+            "tv:xt9-jewish-matchmaking",
+            "tv:Q50487236",
+            "tv:xt9-down-for-love",
+            "tv:xt9-12-corazones",
+            "tv:xt6-road-rules",
+            "tv:xt6-driving-school-british-tv-series",
+            "tv:xt6-changing-rooms",
+            "tv:xt6-airport-british-tv-series",
+            "tv:Q7689636",
+            "tv:Q1595930",
+            "tv:xt7-judge-judy",
+            "tv:xt7-sylvania-waters",
+            "tv:xt7-animal-hospital",
+            "tv:xt9-ground-force",
+            "tv:xt9-the-cruise",
+            "tv:xt9-the-1900-house",
+            "tv:xt9-real-stories-highway-patrol",
+            "tv:xt9-trauma-life-in-the-er",
+            "tv:xt9-a-wedding-story",
+            "tv:xt9-a-baby-story",
+            "tv:xt5-undercover-boss",
+            "tv:xt6-eurovision-song-contest",
+            "tv:xt6-the-osbournes",
+            "tv:xt6-mtv-roadies",
+            "tv:xt7-laguna-beach-the-real-orange-county",
+            "tv:xt9-junior-eurovision",
+            "tv:xt9-melodifestivalen",
+            "tv:xt9-benidorm-fest",
+            "tv:Q557913",
+            "tv:xt-physical-100",
+            "tv:xt5-towie",
+            "tv:xt9-16-and-pregnant",
+            "tv:xt9-bar-rescue",
+            "tv:xt9-hoarders",
+            "tv:xt9-love-after-lockup",
+            "tv:xt9-outlast-tv"
+          ],
+          "obvious": [
+            "tv:Q549337"
+          ],
+          "top": [
+            "tv:Q549337",
+            "tv:xt2-love-island",
+            "tv:Q28856068",
+            "tv:Q152108"
+          ],
+          "obviousName": "Big Brother",
+          "says": {
+            "tv:Q79784": "A sitcom, not a reality show.",
+            "tv:Q8539": "A sitcom, not a reality show.",
+            "tv:Q147235": "A sitcom, not a reality show.",
+            "tv:Q16756": "A sitcom, not a reality show.",
+            "tv:Q23831": "A sitcom, not a reality show.",
+            "tv:Q30014613": "A sitcom, not a reality show.",
+            "tv:Q23733": "A sitcom, not a reality show.",
+            "tv:Q844059": "A sitcom, not a reality show.",
+            "tv:Q465472": "A sitcom, not a reality show.",
+            "tv:Q3013": "A sitcom, not a reality show.",
+            "tv:Q189267": "A sitcom, not a reality show.",
+            "tv:Q32488": "A sitcom, not a reality show.",
+            "tv:Q20714712": "A sitcom, not a reality show.",
+            "tv:Q623222": "A sitcom, not a reality show.",
+            "tv:Q4533": "A sitcom, not a reality show.",
+            "tv:Q659653": "A sitcom, not a reality show.",
+            "tv:Q242596": "A sitcom, not a reality show.",
+            "tv:Q13417244": "A sitcom, not a reality show.",
+            "tv:Q208072": "A sitcom, not a reality show.",
+            "tv:Q912467": "A sitcom, not a reality show.",
+            "tv:Q754334": "A cartoon, not a reality show."
+          }
+        }
+      },
+      {
+        "prompt": "Name a TV singing competition. Sing for it.",
+        "accepted": [
+          "=show-idol",
+          "=show-the-voice",
+          "=show-x-factor",
+          "=show-masked-singer",
+          "tv:eurovision song contest",
+          "tv:festival di sanremo",
+          "tv:amici di maria de filippi",
+          "tv:operacion triunfo",
+          "tv:star academy",
+          "tv:la academia",
+          "tv:sa re ga ma pa",
+          "tv:popstars",
+          "tv:rising star",
+          "tv:four battle for stardom",
+          "tv:sing off",
+          "tv:fame academy",
+          "tv:american song contest",
+          "tv:star search",
+          "=show-got-talent",
+          "tv:tu cara me suena",
+          "tv:tawag ng tanghalan",
+          "tv:superstar singer",
+          "tv:produce 101",
+          "tv:nashville star",
+          "tv:junior eurovision song contest",
+          "tv:melodifestivalen",
+          "tv:benidorm fest",
+          "tv:clash of the choirs",
+          "tv:k pop star",
+          "tv:produce x 101",
+          "tv:boys planet",
+          "tv:girls planet 999",
+          "tv:superstar k",
+          "tv:making the band",
+          "tv:megasztar",
+          "tv:hidden singer",
+          "tv:yo me llamo",
+          "tv:building the band",
+          "new:other-band-q125603",
+          "new:pinkove-zvezede",
+          "new:singing-star",
+          "new:singing-with-the-stars",
+          "new:sztarban-sztar",
+          "tv:o ses turkiye",
+          "tv:zvezde granda"
+        ],
+        "publisherQuestion": {
+          "text": "Name a TV singing competition. Sing for it.",
+          "short": "A singing competition",
+          "seconds": 25,
+          "accept": [
+            "tv:Q201052",
+            "tv:Q4115772",
+            "tv:Q4431988",
+            "tv:Q56276004",
+            "tv:xt6-eurovision-song-contest",
+            "tv:xt6-festival-di-sanremo",
+            "tv:Q470830",
+            "tv:Q3663706",
+            "tv:Q10859368",
+            "tv:xt6-la-academia",
+            "tv:xt6-sa-re-ga-ma-pa",
+            "tv:xt6-popstars-tv-series",
+            "tv:Q15283528",
+            "tv:xt6-the-four-battle-for-stardom",
+            "tv:xt6-the-sing-off",
+            "tv:xt6-fame-academy",
+            "tv:xt6-american-song-contest",
+            "tv:Q687284",
+            "tv:Q8327345",
+            "tv:Q60714712",
+            "tv:xt7-tawag-ng-tanghalan",
+            "tv:xt7-superstar-singer",
+            "tv:xt9-produce-101",
+            "tv:xt9-nashville-star",
+            "tv:xt9-junior-eurovision",
+            "tv:xt9-melodifestivalen",
+            "tv:xt9-benidorm-fest",
+            "tv:xt9-clash-of-the-choirs",
+            "tv:Q13565420",
+            "tv:Q61098943",
+            "tv:xt-boys-planet",
+            "tv:xt-girls-planet-999",
+            "tv:Q486232",
+            "tv:xu-making-the-band",
+            "tv:xt9-megasztar",
+            "tv:xt9-hidden-singer",
+            "tv:xt9-yo-me-llamo",
+            "tv:xt9-building-the-band"
+          ],
+          "obvious": [
+            "tv:Q201052",
+            "tv:Q4115772"
+          ],
+          "top": [
+            "American Idol",
+            "The Voice",
+            "The X Factor",
+            "The Masked Singer",
+            "Eurovision Song Contest",
+            "Festival di Sanremo",
+            "Amici di Maria De Filippi",
+            "Operación Triunfo"
+          ],
+          "obviousName": "American Idol",
+          "says": {
+            "tv:Q2674710": "Dancing, not singing."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Tell me a cooking competition where Gordon Ramsay is a judge. Hot kitchen.",
+        "accepted": [
+          "tv:hells kitchen",
+          "=show-masterchef",
+          "tv:next level chef",
+          "tv:gordon ramsays food stars",
+          "tv:culinary genius",
+          "tv:ramsays best restaurant",
+          "tv:next level baker",
+          "new:masterchef-junior"
+        ],
+        "publisherQuestion": {
+          "text": "Tell me a cooking competition where Gordon Ramsay is a judge. Hot kitchen.",
+          "short": "Judged by Gordon Ramsay",
+          "seconds": 25,
+          "accept": [
+            "tv:Q1012139",
+            "tv:Q5861276",
+            "tv:xu-next-level-chef",
+            "tv:Q118996902",
+            "tv:Q30636436",
+            "tv:Q3929951",
+            "tv:xt9-next-level-baker"
+          ],
+          "obvious": [
+            "tv:Q1012139",
+            "tv:Q5861276"
+          ],
+          "top": [
+            "Hell's Kitchen",
+            "MasterChef",
+            "Next Level Chef",
+            "Gordon Ramsay's Food Stars",
+            "Culinary Genius",
+            "Ramsay's Best Restaurant"
+          ],
+          "obviousName": "Hell's Kitchen",
+          "says": {
+            "tv:xu-24-hours-to-hell-and-back": "He fixes restaurants there. Nobody competes.",
+            "tv:xu-gordon-ramsay-uncharted": "He travels and cooks there. No contest.",
+            "tv:Q2531243": "He fixes restaurants there. Nobody competes.",
+            "tv:Q1252173": "He fixes hotels there. Nobody competes.",
+            "tv:xu-the-f-word-tv-series": "He presents it. No judging panel.",
+            "tv:Q1538095": "He fixes restaurants there. Nobody competes."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Give me a cooking competition on TV. Aprons on.",
+        "accepted": [
+          "=show-masterchef",
+          "tv:hells kitchen",
+          "tv:next level chef",
+          "tv:gordon ramsays food stars",
+          "tv:culinary genius",
+          "=show-bake-off",
+          "tv:top chef",
+          "tv:chopped",
+          "tv:nailed it",
+          "=show-iron-chef",
+          "tv:cupcake wars",
+          "tv:das perfekte dinner",
+          "tv:taste",
+          "tv:die kuchenschlacht",
+          "tv:great british menu",
+          "tv:come dine with me",
+          "tv:beat bobby flay",
+          "tv:cutthroat kitchen",
+          "tv:guys grocery games",
+          "tv:worst cooks in america",
+          "tv:food network star",
+          "tv:is it cake",
+          "tv:sugar rush",
+          "tv:final table",
+          "tv:kids baking championship",
+          "tv:holiday baking championship",
+          "tv:ramsays best restaurant",
+          "tv:my kitchen rules",
+          "tv:cuochi ditalia",
+          "tv:4 ristoranti",
+          "tv:ready steady cook",
+          "tv:halloween baking championship",
+          "tv:spring baking championship",
+          "tv:tournament of champions",
+          "tv:zumbos just desserts",
+          "tv:best baker in america",
+          "tv:cooks vs cons",
+          "tv:snack vs chef",
+          "tv:school of chocolate",
+          "tv:crime scene kitchen",
+          "tv:baking impossible",
+          "tv:cake wars",
+          "tv:culinary class wars",
+          "tv:next level baker",
+          "tv:chefi la cutite",
+          "tv:3 2 1 kuhaj",
+          "tv:halloween wars",
+          "new:100-knives",
+          "new:american-barbeque-showdown",
+          "new:bakemesterskapet",
+          "new:celebrity-bake-off",
+          "new:chopped-on-food-network",
+          "new:das-grosse-promibacken",
+          "new:grill-den-henssler",
+          "new:grillmasters",
+          "new:hal-a-tortan",
+          "new:iron-chef-thailand",
+          "new:joc-de-cartes",
+          "new:juego-de-cartas",
+          "new:kitchen-champion",
+          "new:kitchen-impossible",
+          "new:kockarnas-kamp",
+          "new:koko-suomi-leipoo",
+          "new:konyhafonok",
+          "new:laughter-chef",
+          "new:master-chef-canada",
+          "new:master-chef-finland",
+          "new:master-chef-kids",
+          "new:master-cheff-greece",
+          "new:master-kocken-vip",
+          "new:masterchef-canada",
+          "new:masterchef-junior",
+          "new:masterchef-telugu",
+          "new:masterchef-vip",
+          "new:pecie-cele-slovensko",
+          "new:savrsena-vecera",
+          "new:sefek-sefe",
+          "new:sefi-la-cutite",
+          "new:super-samayal",
+          "new:svergies-masterkock",
+          "new:svergies-masterkok",
+          "new:sveriges-masterkock",
+          "new:vecera-za-5",
+          "new:yemekteyiz",
+          "new:zuhal-topal-ile-yemekteyiz"
+        ],
+        "publisherQuestion": {
+          "text": "Give me a cooking competition on TV. Aprons on.",
+          "short": "A cooking competition",
+          "seconds": 25,
+          "accept": [
+            "tv:Q5861276",
+            "tv:Q1012139",
+            "tv:xu-next-level-chef",
+            "tv:Q118996902",
+            "tv:Q30636436",
+            "tv:xt2-the-great-british-bake-off",
+            "tv:Q2298323",
+            "tv:xu-chopped",
+            "tv:Q50573334",
+            "tv:Q1307433",
+            "tv:Q3007574",
+            "tv:xt6-das-perfekte-dinner",
+            "tv:xt6-the-taste-tv-series",
+            "tv:xt6-die-k-chenschlacht",
+            "tv:xt6-great-british-menu",
+            "tv:Q819428",
+            "tv:xu-beat-bobby-flay",
+            "tv:xt6-cutthroat-kitchen",
+            "tv:xt6-guy-s-grocery-games",
+            "tv:xu-worst-cooks-in-america",
+            "tv:xt6-food-network-star",
+            "tv:xt2-is-it-cake",
+            "tv:Q2476852",
+            "tv:Q59242661",
+            "tv:xu-kids-baking-championship",
+            "tv:xt6-holiday-baking-championship",
+            "tv:Q3929951",
+            "tv:xt7-my-kitchen-rules",
+            "tv:xt7-cuochi-d-italia",
+            "tv:xt7-4-ristoranti",
+            "tv:xt7-ready-steady-cook",
+            "tv:xt9-halloween-baking-championship",
+            "tv:xt9-spring-baking-championship",
+            "tv:xt9-tournament-of-champions",
+            "tv:xt9-zumbos-just-desserts",
+            "tv:xt9-best-baker-in-america",
+            "tv:xt9-cooks-vs-cons",
+            "tv:xt9-snack-vs-chef",
+            "tv:xt9-school-of-chocolate",
+            "tv:xt9-crime-scene-kitchen",
+            "tv:xt9-baking-impossible",
+            "tv:xt9-cake-wars",
+            "tv:xt-culinary-class-wars",
+            "tv:xt9-next-level-baker",
+            "tv:xt9-chefi-la-cutite",
+            "tv:xt9-3-2-1-kuhaj",
+            "tv:xt9-halloween-wars"
+          ],
+          "obvious": [
+            "tv:Q5861276"
+          ],
+          "top": [
+            "MasterChef",
+            "Hell's Kitchen",
+            "Next Level Chef",
+            "Gordon Ramsay's Food Stars",
+            "Culinary Genius",
+            "The Great British Bake Off",
+            "Top Chef",
+            "Chopped"
+          ],
+          "obviousName": "MasterChef",
+          "says": {
+            "tv:xt4-ink-master": "Tattoos, not food.",
+            "tv:xu-diners-drive-ins-and-dives": "A food trip, not a contest.",
+            "tv:Q2531243": "He fixes restaurants there. Nobody competes.",
+            "tv:Q2421659": "A bakery at work, not a contest."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a reality show set on an island. Sunscreen on.",
+        "accepted": [
+          "=show-survivor",
+          "=show-love-island",
+          "=show-temptation-island",
+          "tv:lisola dei famosi",
+          "tv:ilha record",
+          "tv:too hot to handle",
+          "tv:shipwrecked",
+          "tv:island with bear grylls",
+          "tv:castaway 2000",
+          "tv:naked and afraid",
+          "tv:siesta key",
+          "tv:ibiza weekender",
+          "tv:magaluf weekender",
+          "tv:island of bryan",
+          "tv:maui fever",
+          "tv:island hunters",
+          "tv:alone",
+          "tv:virgin island",
+          "new:celebrtiy-treasure-island",
+          "new:comedy-island-philippines",
+          "new:deal-or-no-deal-island",
+          "new:fuck-boy-island",
+          "new:love-island-sweden",
+          "new:other-game-q14838050",
+          "new:sparks-camp",
+          "new:stranded-on-honeymoon-island",
+          "new:usa-love-island",
+          "tv:robinson",
+          "tv:singles inferno",
+          "tv:dating naked",
+          "tv:fboy island"
+        ],
+        "publisherQuestion": {
+          "text": "Name a reality show set on an island. Sunscreen on.",
+          "short": "On an island",
+          "seconds": 25,
+          "accept": [
+            "tv:Q28856068",
+            "tv:xt2-love-island",
+            "tv:Q2327946",
+            "tv:xt5-l-isola-dei-famosi",
+            "tv:xt6-ilha-record",
+            "tv:Q91015222",
+            "tv:xt7-shipwrecked-tv-series",
+            "tv:xt7-the-island-with-bear-grylls",
+            "tv:xt7-castaway-2000",
+            "tv:Q17104499",
+            "tv:xt9-siesta-key",
+            "tv:xt9-ibiza-weekender",
+            "tv:xt9-magaluf-weekender",
+            "tv:xt9-island-of-bryan",
+            "tv:xt9-maui-fever",
+            "tv:xt9-island-hunters",
+            "tv:Q25351803",
+            "tv:xt9-virgin-island"
+          ],
+          "obvious": [
+            "tv:Q28856068",
+            "tv:xt2-love-island"
+          ],
+          "top": [
+            "Survivor",
+            "Love Island",
+            "Temptation Island",
+            "L'isola dei famosi",
+            "Ilha Record",
+            "Too Hot to Handle",
+            "Shipwrecked",
+            "The Island with Bear Grylls"
+          ],
+          "obviousName": "Survivor",
+          "says": {
+            "tv:Q16156071": "A beach villa, not an island.",
+            "tv:Q23567": "A drama, not reality.",
+            "tv:Q1395913": "A drama, not reality.",
+            "tv:xt2-i-m-a-celebrity-get-me-out-of-here": "A jungle, not an island.",
+            "tv:xt5-ich-bin-ein-star-holt-mich-hier-raus": "A jungle, not an island.",
+            "tv:Q1141741": "A sitcom, not a reality show.",
+            "tv:xt4-bachelor-in-paradise": "A beach in Mexico, not an island.",
+            "tv:xt4-paradise-hotel": "A resort, not an island.",
+            "tv:Q754334": "A cartoon, not a reality show."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Think of a show where Simon Cowell has been a judge. Mean, but fair.",
+        "accepted": [
+          "=show-idol",
+          "=show-x-factor",
+          "=show-got-talent"
+        ],
+        "publisherQuestion": {
+          "text": "Think of a show where Simon Cowell has been a judge. Mean, but fair.",
+          "short": "Judged by Simon Cowell",
+          "seconds": 25,
+          "accept": [
+            "tv:Q201052",
+            "tv:Q4431988",
+            "tv:Q467561"
+          ],
+          "obvious": [
+            "tv:Q201052",
+            "tv:Q4431988"
+          ],
+          "top": [
+            "American Idol",
+            "The X Factor",
+            "America's Got Talent"
+          ],
+          "obviousName": "American Idol",
+          "says": {
+            "tv:Q8070684": "Not his panel.",
+            "tv:xt6-popstars-tv-series": "Not his panel.",
+            "tv:Q4115772": "He was never a coach there.",
+            "tv:Q2674710": "Not his panel.",
+            "tv:Q56276004": "Not his panel."
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      },
+      {
+        "prompt": "What's a dating show on TV? Swipe left.",
+        "accepted": [
+          "=show-bachelor",
+          "=show-love-island",
+          "=show-love-is-blind",
+          "tv:first dates",
+          "tv:dating game",
+          "=show-blind-date",
+          "=show-mafs",
+          "tv:uomini e donne",
+          "=show-farmer-wants-a-wife",
+          "tv:lang leve de liefde",
+          "tv:splitsvilla",
+          "tv:enamorandonos",
+          "tv:are you the one",
+          "tv:dating naked",
+          "tv:naked attraction",
+          "tv:take me out",
+          "tv:ultimatum marry or move on",
+          "tv:perfect match",
+          "tv:singles inferno",
+          "tv:90 day fiance",
+          "tv:too hot to handle",
+          "=show-temptation-island",
+          "tv:paradise hotel",
+          "tv:ex on the beach",
+          "tv:dating around",
+          "tv:love on the spectrum",
+          "tv:herzblatt",
+          "tv:indian matchmaking",
+          "tv:millionaire matchmaker",
+          "tv:catfish",
+          "tv:flavor of love",
+          "tv:hotel romantiek",
+          "tv:rock of love with bret michaels",
+          "tv:dated and related",
+          "tv:joe millionaire",
+          "tv:parental control",
+          "tv:date my mom",
+          "tv:elimidate",
+          "tv:love connection",
+          "tv:celebs go dating",
+          "tv:fboy island",
+          "tv:heart signal",
+          "tv:jewish matchmaking",
+          "tv:i love new york",
+          "tv:room raiders",
+          "tv:undateables",
+          "tv:down for love",
+          "tv:12 corazones",
+          "new:age-of-attraction",
+          "new:alumni-lovers",
+          "new:blossom-with-love",
+          "new:chris-harrison-the-vow",
+          "new:courtship",
+          "new:cupido-argentina",
+          "new:jakten-pa-kjaerligheten",
+          "new:lets-marry-harry",
+          "new:ljubav-je-na-selu",
+          "new:love-at-first-sight",
+          "new:love-at-first-sight-usa",
+          "new:occupation-double",
+          "new:other-film-q190588",
+          "new:paradise-island",
+          "new:pop-the-ballon",
+          "new:puterea-dragostei",
+          "new:transit-love",
+          "tv:boyfriend",
+          "tv:milf manor"
+        ],
+        "publisherQuestion": {
+          "text": "What's a dating show on TV? Swipe left.",
+          "short": "A dating show",
+          "seconds": 25,
+          "accept": [
+            "tv:Q700722",
+            "tv:xt2-love-island",
+            "tv:Q85846472",
+            "tv:xt6-first-dates-british-tv-series",
+            "tv:xt6-the-dating-game",
+            "tv:xt5-blind-date-british-tv-series",
+            "tv:xt4-married-at-first-sight",
+            "tv:xt6-uomini-e-donne",
+            "tv:xt6-farmer-wants-a-wife",
+            "tv:xt6-lang-leve-de-liefde",
+            "tv:xt6-splitsvilla",
+            "tv:xt6-enamor-ndonos",
+            "tv:xt4-are-you-the-one",
+            "tv:xt6-dating-naked",
+            "tv:Q23905882",
+            "tv:xt6-take-me-out-british-tv-series",
+            "tv:Q111511194",
+            "tv:xt4-perfect-match",
+            "tv:xt-single-s-inferno",
+            "tv:Q24037129",
+            "tv:Q91015222",
+            "tv:Q2327946",
+            "tv:xt4-paradise-hotel",
+            "tv:Q16156071",
+            "tv:Q61742231",
+            "tv:xt4-love-on-the-spectrum",
+            "tv:xt6-herzblatt",
+            "tv:Q97474347",
+            "tv:xt7-the-millionaire-matchmaker",
+            "tv:xt8-catfish-the-tv-show",
+            "tv:Q1427572",
+            "tv:xt7-hotel-romantiek",
+            "tv:xt9-rock-of-love",
+            "tv:xt9-dated-and-related",
+            "tv:xt9-joe-millionaire",
+            "tv:xt9-parental-control",
+            "tv:xt9-date-my-mom",
+            "tv:xt9-elimidate",
+            "tv:xt9-love-connection",
+            "tv:xt9-celebs-go-dating",
+            "tv:xt9-fboy-island",
+            "tv:xt9-heart-signal",
+            "tv:xt9-jewish-matchmaking",
+            "tv:Q1655223",
+            "tv:Q569491",
+            "tv:Q50487236",
+            "tv:xt9-down-for-love",
+            "tv:xt9-12-corazones"
+          ],
+          "obvious": [
+            "tv:Q700722",
+            "tv:xt2-love-island"
+          ],
+          "top": [
+            "The Bachelor",
+            "Love Island",
+            "Love Is Blind",
+            "First Dates",
+            "The Dating Game",
+            "Blind Date",
+            "Married at First Sight",
+            "Uomini e donne"
+          ],
+          "obviousName": "The Bachelor",
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a reality show that started in the 1990s. Ancient TV.",
+        "accepted": [
+          "=show-big-brother",
+          "=show-survivor",
+          "tv:real world",
+          "tv:road rules",
+          "=show-masterchef",
+          "tv:popstars",
+          "tv:driving school",
+          "=show-changing-rooms",
+          "tv:airport",
+          "tv:uomini e donne",
+          "tv:sa re ga ma pa",
+          "=show-iron-chef",
+          "tv:taxicab confessions",
+          "=show-fear-factor",
+          "tv:americas funniest home videos",
+          "tv:judge judy",
+          "tv:sylvania waters",
+          "tv:animal hospital",
+          "tv:ready steady cook",
+          "tv:challenge",
+          "tv:ground force",
+          "tv:cruise",
+          "tv:1900 house",
+          "tv:real stories of the highway patrol",
+          "tv:trauma",
+          "tv:a wedding story",
+          "tv:a baby story",
+          "new:antakshari",
+          "tv:robinson"
+        ],
+        "publisherQuestion": {
+          "text": "Name a reality show that started in the 1990s. Ancient TV.",
+          "short": "Started in the 1990s",
+          "seconds": 25,
+          "accept": [
+            "tv:Q549337",
+            "tv:Q28856068",
+            "tv:xt6-the-real-world",
+            "tv:xt6-road-rules",
+            "tv:Q5861276",
+            "tv:xt6-popstars-tv-series",
+            "tv:xt6-driving-school-british-tv-series",
+            "tv:xt6-changing-rooms",
+            "tv:xt6-airport-british-tv-series",
+            "tv:xt6-uomini-e-donne",
+            "tv:xt6-sa-re-ga-ma-pa",
+            "tv:Q1307433",
+            "tv:Q7689636",
+            "tv:Q909037",
+            "tv:Q1595930",
+            "tv:xt7-judge-judy",
+            "tv:xt7-sylvania-waters",
+            "tv:xt7-animal-hospital",
+            "tv:xt7-ready-steady-cook",
+            "tv:xt7-the-challenge-tv-series",
+            "tv:xt9-ground-force",
+            "tv:xt9-the-cruise",
+            "tv:xt9-the-1900-house",
+            "tv:xt9-real-stories-highway-patrol",
+            "tv:xt9-trauma-life-in-the-er",
+            "tv:xt9-a-wedding-story",
+            "tv:xt9-a-baby-story"
+          ],
+          "obvious": [
+            "tv:Q549337",
+            "tv:Q28856068"
+          ],
+          "top": [
+            "Big Brother",
+            "Survivor",
+            "The Real World",
+            "Road Rules",
+            "MasterChef",
+            "Popstars",
+            "Driving School",
+            "Changing Rooms"
+          ],
+          "obviousName": "Big Brother",
+          "says": {
+            "tv:Q482366": "1973. Too early.",
+            "tv:Q687295": "2000. Just too late.",
+            "tv:Q1850352": "2003. Too late.",
+            "tv:xt7-laguna-beach-the-real-orange-county": "2004. Too late.",
+            "tv:Q92096": "A game show, not reality.",
+            "tv:Q3567653": "A game show, not reality.",
+            "tv:xt7-castaway-2000": "2000. Just too late.",
+            "tv:Q797907": "1989. Just too early.",
+            "tv:xt5-blind-date-british-tv-series": "1985. Too early.",
+            "tv:xt6-herzblatt": "1987. Too early.",
+            "tv:Q2327946": "2001. Just too late.",
+            "tv:Q201052": "2002. Too late.",
+            "tv:Q1165712": "2009. Too late.",
+            "tv:xt6-the-osbournes": "2002. Too late.",
+            "tv:Q152108": "2007. Too late.",
+            "tv:Q7997397": "A game show, not reality.",
+            "tv:Q687284": "1983. Too early.",
+            "tv:Q890908": "A talk show, not reality.",
+            "tv:Q1887148": "1987. Too early.",
+            "tv:Q696289": "2003. Too late.",
+            "tv:xu-making-the-band": "2000. Just too late.",
+            "tv:Q79784": "A sitcom, not a reality show.",
+            "tv:Q8539": "A sitcom, not a reality show.",
+            "tv:Q147235": "A sitcom, not a reality show.",
+            "tv:Q16756": "A sitcom, not a reality show.",
+            "tv:Q23831": "A sitcom, not a reality show.",
+            "tv:Q30014613": "A sitcom, not a reality show.",
+            "tv:Q23733": "A sitcom, not a reality show.",
+            "tv:Q844059": "A sitcom, not a reality show.",
+            "tv:Q465472": "A sitcom, not a reality show.",
+            "tv:Q3013": "A sitcom, not a reality show.",
+            "tv:Q189267": "A sitcom, not a reality show.",
+            "tv:Q32488": "A sitcom, not a reality show.",
+            "tv:Q20714712": "A sitcom, not a reality show.",
+            "tv:Q623222": "A sitcom, not a reality show.",
+            "tv:Q4533": "A sitcom, not a reality show.",
+            "tv:Q659653": "A sitcom, not a reality show.",
+            "tv:Q242596": "A sitcom, not a reality show.",
+            "tv:Q13417244": "A sitcom, not a reality show.",
+            "tv:Q208072": "A sitcom, not a reality show.",
+            "tv:Q912467": "A sitcom, not a reality show.",
+            "tv:Q754334": "A cartoon, not a reality show.",
+            "tv:xt4-real-housewives": "2006. Too late.",
+            "tv:Q7759590": "2008. Too late.",
+            "tv:Q7759591": "2010. Too late.",
+            "tv:Q111160190": "2022. Too late.",
+            "tv:Q700722": "2002. Too late.",
+            "tv:Q3278334": "2003. Too late.",
+            "tv:Q499767": "A game show, not reality.",
+            "tv:Q506074": "A game show, not reality.",
+            "tv:Q5231565": "A game show, not reality.",
+            "tv:Q164304": "A game show, not reality.",
+            "tv:Q60096": "2001. Too late.",
+            "tv:Q31426": "2003. Too late.",
+            "tv:xt2-i-m-a-celebrity-get-me-out-of-here": "2002. Too late.",
+            "tv:Q467561": "2006. Too late.",
+            "tv:Q556444": "2007. Too late.",
+            "tv:Q4115772": "2010. Too late.",
+            "tv:Q4431988": "2004. Too late.",
+            "tv:Q2674710": "2004. Too late.",
+            "tv:xt2-love-island": "2005. Too late.",
+            "tv:Q13979": "A sketch show, not reality."
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "=show-love-island",
+        "label": "Love Island",
+        "aliases": [
+          "Love Island UK",
+          "Love Island USA",
+          "Love Island US",
+          "Love Island Australia",
+          "love island italia",
+          "love island uk",
+          "Love Island Games"
+        ]
+      },
+      {
+        "id": "=show-survivor",
+        "label": "Survivor (TV series)",
+        "aliases": [
+          "survivors",
+          "surviver",
+          "survivor uk",
+          "survivor",
+          "survivor philippines",
+          "survivor india",
+          "survivor mexico",
+          "survivor méxico",
+          "survivor sa",
+          "survivor south africa",
+          "no limite",
+          "sobrevivientes",
+          "celebrity survivor",
+          "survivor (2000)",
+          "Survivor Türkiye",
+          "Survivor Turkey",
+          "Australian Survivor",
+          "survivor australia",
+          "Expedition Robinson",
+          "expeditie robinson",
+          "Koh-Lanta",
+          "koh lanta",
+          "kohlanta",
+          "Supervivientes"
+        ]
+      },
+      {
+        "id": "=show-bachelor",
+        "label": "The Bachelor",
+        "aliases": [
+          "Bachelor",
+          "Mio caro dottor Gräsler",
+          "The Bachelorette (TV series)",
+          "bachelorete",
+          "the bachlorette",
+          "the bachelorette",
+          "bachelorette",
+          "bachlor",
+          "batchelor",
+          "The Golden Bachelor",
+          "golden bachelor",
+          "the golden bachelor",
+          "The Golden Bachelorette",
+          "golden bachelorette",
+          "the golden bachelorette",
+          "Bachelor in Paradise"
+        ]
+      },
+      {
+        "id": "=show-kardashians",
+        "label": "Keeping Up with the Kardashians",
+        "aliases": [
+          "The Kardashians",
+          "KUWTK"
+        ]
+      },
+      {
+        "id": "=show-big-brother",
+        "label": "Big Brother (2000 TV series)",
+        "aliases": [
+          "Big Brother (franchise)",
+          "big brother nl",
+          "big brother netherlands",
+          "big brother holland",
+          "big brother us",
+          "big brother usa",
+          "big brother america",
+          "celebrity big brother us",
+          "big brother deutschland",
+          "big brother germany",
+          "promi big brother",
+          "Big Brother (2006 TV series)",
+          "Veliki brat",
+          "Grande Fratello",
+          "Big Brother (Italy)",
+          "Bigg Boss",
+          "Big Boss",
+          "bigg boss kannada",
+          "bigg boss tamil",
+          "bigg boss ott",
+          "bigboss",
+          "bigg boss telugu",
+          "bigg boss malayalam",
+          "Big Brother UK",
+          "bigbrother",
+          "big bro",
+          "cbb",
+          "big brother vip",
+          "big brother 1999",
+          "big brothr",
+          "big borther",
+          "BB",
+          "bb uk",
+          "Celebrity Big Brother",
+          "Gran Hermano",
+          "Gran Hermano Argentina",
+          "gran hermano vip",
+          "La Casa de los Famosos",
+          "Casa de los Famosos",
+          "Pinoy Big Brother",
+          "PBB",
+          "Big Brother Australia",
+          "big brother au",
+          "Big Brother Brasil",
+          "bbb",
+          "big brother brazil",
+          "Big Brother Canada",
+          "bbcan",
+          "Big Brother Naija",
+          "big brother nigeria",
+          "bbnaija",
+          "Secret Story",
+          "loft story",
+          "Grande Fratello VIP",
+          "GFVIP"
+        ]
+      },
+      {
+        "id": "=show-jersey-shore",
+        "label": "Jersey Shore",
+        "aliases": [
+          "Geordie Shore",
+          "Jersey Shore: Family Vacation",
+          "jersey shore family vacation"
+        ]
+      },
+      {
+        "id": "=show-love-is-blind",
+        "label": "Love Is Blind",
+        "aliases": [
+          "Casamento às Cegas",
+          "casamento as cegas"
+        ]
+      },
+      {
+        "id": "tv:too hot to handle",
+        "label": "Too Hot to Handle",
+        "aliases": []
+      },
+      {
+        "id": "tv:selling sunset",
+        "label": "Selling Sunset",
+        "aliases": []
+      },
+      {
+        "id": "tv:beast games",
+        "label": "Beast Games",
+        "aliases": [
+          "MrBeast Games",
+          "Mr Beast Games",
+          "Mr. Beast Games",
+          "MrBeast's Beast Games",
+          "Mr Beast's Beast Games",
+          "Beast Game",
+          "The Beast Games"
+        ]
+      },
+      {
+        "id": "tv:dance moms",
+        "label": "Dance Moms",
+        "aliases": []
+      },
+      {
+        "id": "=show-idol",
+        "label": "American Idol",
+        "aliases": [
+          "Australian Idol",
+          "Canadian Idol",
+          "Idol (2004 TV series)",
+          "American Idol: The Search for a Superstar",
+          "pinoy idol",
+          "ídolos",
+          "idolos",
+          "american idol (2002)",
+          "Indian Idol",
+          "Pop Idol",
+          "Deutschland sucht den Superstar",
+          "DSDS",
+          "Idols (Dutch TV series)",
+          "idols nl",
+          "idols netherlands",
+          "Idols South Africa",
+          "idols sa",
+          "Nouvelle Star",
+          "À la Recherche de la Nouvelle Star",
+          "La Nouvelle Star",
+          "Indonesian Idol",
+          "indonesian idol",
+          "indonesia idol",
+          "Singapore Idol",
+          "singapore idol",
+          "Arab Idol",
+          "arab idol",
+          "Idol Philippines",
+          "idol philippines",
+          "philippine idol"
+        ]
+      },
+      {
+        "id": "=show-the-voice",
+        "label": "The Voice",
+        "aliases": [
+          "the vioce",
+          "the voic",
+          "The Voice of Holland",
+          "TVOH",
+          "The Voice UK",
+          "The Voice of Italy",
+          "The Voice (2012 TV series)",
+          "Golos",
+          "The Voice (2011 TV series)",
+          "The Voice of Germany",
+          "La Voz",
+          "la voz españa",
+          "la voz mexico",
+          "la voz kids",
+          "la voz argentina",
+          "The Voice Australia",
+          "the voice au",
+          "The Voice Kids",
+          "voice kids",
+          "The Voice: la plus belle voix",
+          "the voice france",
+          "the voice la plus belle voix",
+          "The Voice Senior",
+          "Vocea României",
+          "vocea romaniei",
+          "voice of romania",
+          "the voice of romania",
+          "voice romania",
+          "The Voice of the Philippines",
+          "voice philippines",
+          "the voice philippines",
+          "voice of the philippines",
+          "the voice of the philippines",
+          "The Voice of China",
+          "voice china",
+          "voice of china",
+          "the voice of china",
+          "the voice china",
+          "The Voice Brasil",
+          "voice brasil",
+          "the voice brasil",
+          "voice brazil",
+          "the voice brazil"
+        ]
+      },
+      {
+        "id": "=show-shark-tank",
+        "label": "Shark Tank",
+        "aliases": [
+          "Dragons Den US",
+          "Die Höhle der Löwen",
+          "höhle der löwen",
+          "hoehle der loewen",
+          "Dragons' Den",
+          "dragons den",
+          "dragon's den",
+          "Money Tigers",
+          "manē no tora",
+          "Shark Tank India"
+        ]
+      },
+      {
+        "id": "=show-masterchef",
+        "label": "MasterChef",
+        "aliases": [
+          "MasterChef (2010 TV series)",
+          "MasterChef Australia",
+          "masterchef us",
+          "masterchef uk",
+          "masterchef usa",
+          "celebrity masterchef",
+          "masterchef celebrity",
+          "masterchef junior us",
+          "junior masterchef",
+          "MasterChef Brasil",
+          "MasterChef España",
+          "masterchef espana",
+          "MasterChef India",
+          "MasterChef Italia",
+          "MasterChef Junior",
+          "kids masterchef",
+          "kids master chef",
+          "master chef kids",
+          "master chef junior",
+          "Sveriges mästerkock",
+          "sveriges masterkock",
+          "sveriges mastarkock"
+        ]
+      },
+      {
+        "id": "tv:hells kitchen",
+        "label": "Hell's Kitchen",
+        "aliases": [
+          "hells kitchen usa",
+          "hell's kitchen usa",
+          "hell's kitchen uk",
+          "hells kitchen uk",
+          "hell kitchen"
+        ]
+      },
+      {
+        "id": "=show-bake-off",
+        "label": "The Great British Bake Off",
+        "aliases": [
+          "Great British Bake Off",
+          "British Bake Off",
+          "Bake Off",
+          "The Great British Baking Show",
+          "Great British Baking Show",
+          "gbbo",
+          "bakeoff",
+          "bake off",
+          "great british baking show",
+          "the great british baking show",
+          "bake off brasil",
+          "Bake Off Italia",
+          "bake off italia dolci in forno",
+          "Das große Backen",
+          "das grosse backen",
+          "Heel Holland Bakt",
+          "Le Meilleur Pâtissier",
+          "le meilleur patissier",
+          "The Great American Baking Show",
+          "great american baking show",
+          "great american bake off",
+          "the great american bake off",
+          "Hela Sverige bakar",
+          "hela sverige bakar",
+          "Den store bagedyst",
+          "den store bagedyst",
+          "bagedysten",
+          "bagedyst",
+          "The Great Canadian Baking Show",
+          "great canadian baking show",
+          "great canadian bake off",
+          "the great canadian baking show"
+        ]
+      },
+      {
+        "id": "=show-drag-race",
+        "label": "RuPaul's Drag Race",
+        "aliases": [
+          "Drag Race Italia",
+          "Drag Race Italy",
+          "Drag Race Philippines",
+          "Drag Race France",
+          "RuPaul's Drag Race: UK vs. the World",
+          "Drag Race Sverige",
+          "Drag Race Sweden",
+          "Drag Race Belgique",
+          "Drag Race Belgium",
+          "RPDR",
+          "RuPaul: Drag Race",
+          "rupaul",
+          "drag race",
+          "RuPaul's Drag Race All Stars",
+          "All Stars",
+          "Drag Race Thailand",
+          "RuPaul's Drag Race UK",
+          "Drag Race UK",
+          "Drag Race Holland"
+        ]
+      },
+      {
+        "id": "tv:naked and afraid",
+        "label": "Naked and Afraid",
+        "aliases": []
+      },
+      {
+        "id": "=show-amazing-race",
+        "label": "The Amazing Race",
+        "aliases": [
+          "Pekín Express",
+          "peking express",
+          "pekin express",
+          "pékin express"
+        ]
+      },
+      {
+        "id": "tv:queer eye",
+        "label": "Queer Eye",
+        "aliases": [
+          "Queer Eye (2018 TV series)",
+          "Queer Eye for the Straight Guy"
+        ]
+      },
+      {
+        "id": "tv:90 day fiance",
+        "label": "90 Day Fiancé",
+        "aliases": [
+          "Ninety Day Fiance"
+        ]
+      },
+      {
+        "id": "tv:below deck",
+        "label": "Below Deck",
+        "aliases": []
+      },
+      {
+        "id": "tv:catfish",
+        "label": "Catfish (TV series)",
+        "aliases": [
+          "Catfish",
+          "Catfish the TV show",
+          "Catfish MTV",
+          "Catfish: The TV Show"
+        ]
+      },
+      {
+        "id": "tv:teen mom",
+        "label": "Teen Mom",
+        "aliases": [
+          "Teen Mom OG"
+        ]
+      },
+      {
+        "id": "tv:real housewives",
+        "label": "The Real Housewives",
+        "aliases": [
+          "Real Housewives",
+          "Real Housewives of Beverly Hills",
+          "Real Housewives of Atlanta",
+          "Real Housewives of New Jersey",
+          "Real Housewives of Orange County",
+          "RHOBH"
+        ]
+      },
+      {
+        "id": "=show-got-talent",
+        "label": "America's Got Talent",
+        "aliases": [
+          "Australia's Got Talent",
+          "AGT",
+          "America got talent",
+          "got talent usa",
+          "agt extreme",
+          "americas got talent extreme",
+          "america's got talent: extreme",
+          "agt: extreme",
+          "Britain's Got Talent",
+          "BGT",
+          "Britain's Got Talent The Ultimate Magician",
+          "uks got talent",
+          "uk got talent",
+          "agt uk",
+          "agt britain",
+          "englands got talent",
+          "bgt uk",
+          "british got talent",
+          "Das Supertalent",
+          "Supertalent",
+          "Got Talent España",
+          "got talent spain",
+          "Holland's Got Talent",
+          "hollands got talent",
+          "holland got talent",
+          "India's Got Talent",
+          "indias got talent",
+          "india got talent",
+          "Italia's Got Talent",
+          "italias got talent",
+          "italia got talent",
+          "AGT: Fantasy League",
+          "agt fantasy league",
+          "agt: fantasy league",
+          "Canada's Got Talent",
+          "canadas got talent",
+          "canada got talent",
+          "Pilipinas Got Talent",
+          "pilipinas got talent",
+          "philippines got talent",
+          "philippines talent",
+          "Românii au talent",
+          "romanii au talent",
+          "China's Got Talent",
+          "chinas got talent",
+          "china got talent",
+          "Arabs Got Talent",
+          "arabs got talent",
+          "arab got talent",
+          "Got Talent"
+        ]
+      },
+      {
+        "id": "=show-dancing-with-the-stars",
+        "label": "Dancing with the Stars",
+        "aliases": [
+          "dwts",
+          "dancing w the stars",
+          "dancing with the stars nl",
+          "Strictly Come Dancing",
+          "Strictly",
+          "Strictly Come Dancing Live Tour",
+          "Strictly Come Dancing: The Results",
+          "Strictly: It Takes Two",
+          "Bosses who are attempted to catch a mole leaking results.",
+          "Bailando por un sueño",
+          "bailando por un sueno",
+          "Ballando con le stelle",
+          "Danse avec les stars",
+          "Let's Dance (German TV series)",
+          "let's dance",
+          "lets dance"
+        ]
+      },
+      {
+        "id": "tv:floor is lava",
+        "label": "Floor Is Lava",
+        "aliases": [
+          "The Floor Is Lava"
+        ]
+      },
+      {
+        "id": "tv:squid game",
+        "label": "Squid Game: The Challenge",
+        "aliases": [
+          "Squid Game",
+          "Ojing-eo geim",
+          "Ojingeo Geim",
+          "Round Six",
+          "Squid Game Season 2",
+          "Squid Game Season 3",
+          "Squid Games Season 2",
+          "el juego del calamar",
+          "le jeu du calmar",
+          "round 6",
+          "Squid Game USA",
+          "Squid Games USA",
+          "Squid Game Reality",
+          "Squid Games Reality",
+          "el juego del calamar: el desafío",
+          "squid game reality show",
+          "squid game le défi"
+        ]
+      },
+      {
+        "id": "=show-kitchen-nightmares",
+        "label": "Kitchen Nightmares",
+        "aliases": [
+          "Ramsay's Kitchen Nightmares",
+          "ramsay's kitchen nightmares",
+          "ramsays kitchen nightmares",
+          "kitchen nightmares usa",
+          "cucine da incubo",
+          "pesadilla en la cocina"
+        ]
+      },
+      {
+        "id": "tv:pawn stars",
+        "label": "Pawn Stars",
+        "aliases": []
+      },
+      {
+        "id": "tv:toddlers and tiaras",
+        "label": "Toddlers & Tiaras",
+        "aliases": [
+          "Toddlers and Tiaras"
+        ]
+      },
+      {
+        "id": "tv:hills",
+        "label": "The Hills",
+        "aliases": [
+          "the hils"
+        ]
+      },
+      {
+        "id": "tv:ink master",
+        "label": "Ink Master",
+        "aliases": []
+      },
+      {
+        "id": "tv:secret lives of mormon wives",
+        "label": "The Secret Lives of Mormon Wives",
+        "aliases": [
+          "Secret Lives of Mormon Wives",
+          "Mormon Wives",
+          "Secret Life of Mormon Wives",
+          "Secret Lives of Mormon Wives OC",
+          "Secret Lives of Mormon Wives Orange County",
+          "Real Lives of Mormon Wives",
+          "Mormon Wives Hulu",
+          "MomTok"
+        ]
+      },
+      {
+        "id": "tv:vanderpump rules",
+        "label": "Vanderpump Rules",
+        "aliases": [
+          "Vanderpump",
+          "Pump Rules"
+        ]
+      },
+      {
+        "id": "=show-traitors",
+        "label": "The Traitors (reality series)",
+        "aliases": [
+          "Traitors",
+          "The Traitors",
+          "Traitors US",
+          "The Traitors US",
+          "The Traitors UK",
+          "traitors",
+          "De Verraders",
+          "verraders",
+          "The Traitors Australia"
+        ]
+      },
+      {
+        "id": "tv:love on the spectrum",
+        "label": "Love on the Spectrum",
+        "aliases": [
+          "Love on the Spectrum US",
+          "dating on the spectrum",
+          "love on a spectrum"
+        ]
+      },
+      {
+        "id": "tv:singles inferno",
+        "label": "Single's Inferno",
+        "aliases": [
+          "Singles Inferno",
+          "Single Inferno"
+        ]
+      },
+      {
+        "id": "tv:bad girls club",
+        "label": "Bad Girls Club",
+        "aliases": [
+          "BGC"
+        ]
+      },
+      {
+        "id": "tv:summer house",
+        "label": "Summer House (TV series)",
+        "aliases": [
+          "Summer House"
+        ]
+      },
+      {
+        "id": "tv:baddies",
+        "label": "Baddies (TV series)",
+        "aliases": [
+          "Baddies",
+          "Baddies East",
+          "Baddies West",
+          "Baddies South"
+        ]
+      },
+      {
+        "id": "tv:inside",
+        "label": "Inside (Sidemen series)",
+        "aliases": [
+          "Inside",
+          "Sidemen Inside",
+          "Inside Sidemen",
+          "The Inside (TV series)"
+        ]
+      },
+      {
+        "id": "=show-im-a-celebrity",
+        "label": "Ich bin ein Star – Holt mich hier raus!",
+        "aliases": [
+          "I'm a Celebrity",
+          "I'm a Celeb",
+          "I'm a Celebrity Get Me Out of Here",
+          "I'm a Celeb Get Me Out of Here",
+          "I'm a Celebrity... Get Me Out of Here! (Australian TV series)",
+          "i'm a celebrity australia",
+          "dschungelcamp",
+          "ich bin ein star holt mich hier raus",
+          "I'm a Celebrity...Get Me Out of Here!"
+        ]
+      },
+      {
+        "id": "tv:mole",
+        "label": "The Mole (reality series)",
+        "aliases": [
+          "The Mole"
+        ]
+      },
+      {
+        "id": "tv:milf manor",
+        "label": "MILF Manor",
+        "aliases": [
+          "Milf Manor"
+        ]
+      },
+      {
+        "id": "tv:perfect match",
+        "label": "Perfect Match (TV series)",
+        "aliases": [
+          "Perfect Match"
+        ]
+      },
+      {
+        "id": "tv:are you the one",
+        "label": "Are You the One?",
+        "aliases": [
+          "Are You the One",
+          "AYTO"
+        ]
+      },
+      {
+        "id": "tv:dubai bling",
+        "label": "Dubai Bling",
+        "aliases": []
+      },
+      {
+        "id": "=show-mafs",
+        "label": "Married at First Sight",
+        "aliases": [
+          "MAFS",
+          "Married at First Sight Australia",
+          "mafs australia",
+          "casados a primera vista",
+          "matrimonio a prima vista",
+          "mafs uk",
+          "married at first site",
+          "Gift ved første blik",
+          "gift ved forste blik"
+        ]
+      },
+      {
+        "id": "tv:is it cake",
+        "label": "Is It Cake?",
+        "aliases": [
+          "Is It Cake",
+          "cake or fake",
+          "real or cake",
+          "fake or cake",
+          "cake or real",
+          "is it cake or fake"
+        ]
+      },
+      {
+        "id": "tv:damelio show",
+        "label": "The D'Amelio Show",
+        "aliases": [
+          "D'Amelio Show",
+          "Damelio Show",
+          "The Damelio Show"
+        ]
+      },
+      {
+        "id": "tv:acapulco shore",
+        "label": "Acapulco Shore",
+        "aliases": []
+      },
+      {
+        "id": "tv:southern charm",
+        "label": "Southern Charm",
+        "aliases": []
+      },
+      {
+        "id": "tv:kate plus 8",
+        "label": "Kate Plus 8",
+        "aliases": [
+          "Kate Plus Eight",
+          "Jon & Kate Plus 8",
+          "Jon and Kate Plus 8"
+        ]
+      },
+      {
+        "id": "tv:paradise hotel",
+        "label": "Paradise Hotel (TV series)",
+        "aliases": [
+          "Paradise Hotel",
+          "hotel paradise"
+        ]
+      },
+      {
+        "id": "tv:made in chelsea",
+        "label": "Made in Chelsea",
+        "aliases": []
+      },
+      {
+        "id": "tv:1000 lb sisters",
+        "label": "1000-lb Sisters",
+        "aliases": [
+          "1000 lb Sisters",
+          "1000 Pound Sisters",
+          "Thousand Pound Sisters"
+        ]
+      },
+      {
+        "id": "tv:valley",
+        "label": "The Valley (reality series)",
+        "aliases": [
+          "The Valley"
+        ]
+      },
+      {
+        "id": "tv:million dollar secret",
+        "label": "Million Dollar Secret",
+        "aliases": []
+      },
+      {
+        "id": "tv:culinary class wars",
+        "label": "Culinary Class Wars",
+        "aliases": []
+      },
+      {
+        "id": "tv:rehearsal",
+        "label": "The Rehearsal",
+        "aliases": []
+      },
+      {
+        "id": "tv:nathan for you",
+        "label": "Nathan for You",
+        "aliases": []
+      },
+      {
+        "id": "tv:americas next top model",
+        "label": "America's Next Top Model",
+        "aliases": [
+          "ANTM",
+          "Top Model"
+        ]
+      },
+      {
+        "id": "tv:man vs wild",
+        "label": "Man vs. Wild",
+        "aliases": [
+          "Born Survivor: Bear Grylls",
+          "Ultimate Survival",
+          "man versus wild",
+          "man vs wild"
+        ]
+      },
+      {
+        "id": "tv:jackass",
+        "label": "Jackass",
+        "aliases": [
+          "jack ass",
+          "jackas"
+        ]
+      },
+      {
+        "id": "=show-x-factor",
+        "label": "The X Factor",
+        "aliases": [
+          "The X Factor (franchise)",
+          "x factor",
+          "xfactor",
+          "x-factor",
+          "x factor uk",
+          "x factor australia",
+          "The X Factor UK",
+          "the xfactor",
+          "factor x",
+          "x factor usa",
+          "celebrity x factor",
+          "the x factor: celebrity",
+          "the x factor celebrity",
+          "x factor celebrity",
+          "x factor: celebrity",
+          "x factor the band",
+          "the x factor the band",
+          "x factor: the band",
+          "the x factor: battle of the stars",
+          "x factor battle of the stars",
+          "The X Factor (2011 TV series)",
+          "X Factor (Italian TV series)",
+          "x factor italia",
+          "x factor italy"
+        ]
+      },
+      {
+        "id": "tv:running man",
+        "label": "Running Man (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "=show-jeopardy",
+        "label": "Jeopardy!",
+        "aliases": [
+          "Rischiatutto"
+        ]
+      },
+      {
+        "id": "=show-apprentice",
+        "label": "The Apprentice (TV series)",
+        "aliases": [
+          "The Celebrity Apprentice",
+          "The Apprentice USA",
+          "the aprentice",
+          "apprentise",
+          "the apprentice uk",
+          "the apprentice"
+        ]
+      },
+      {
+        "id": "tv:wwe nxt",
+        "label": "WWE NXT",
+        "aliases": [
+          "NXT",
+          "NXT 2.0",
+          "WWE NXT 2.0"
+        ]
+      },
+      {
+        "id": "tv:invincible youth",
+        "label": "Invincible Youth",
+        "aliases": []
+      },
+      {
+        "id": "tv:operacija trijumf",
+        "label": "Operacija trijumf",
+        "aliases": []
+      },
+      {
+        "id": "tv:star king",
+        "label": "Star King",
+        "aliases": [
+          "New Star King"
+        ]
+      },
+      {
+        "id": "tv:cupcake wars",
+        "label": "Cupcake Wars",
+        "aliases": []
+      },
+      {
+        "id": "tv:little people big world",
+        "label": "Little People, Big World",
+        "aliases": [
+          "lpbw"
+        ]
+      },
+      {
+        "id": "tv:robinson",
+        "label": "Robinson",
+        "aliases": [
+          "Expedition Robinson",
+          "Ekspedicio Robinsono"
+        ]
+      },
+      {
+        "id": "=show-temptation-island",
+        "label": "Temptation Island",
+        "aliases": [
+          "temptation island italia",
+          "temptation island nl",
+          "temptation island vips",
+          "La isla de las tentaciones",
+          "isla de las tentaciones"
+        ]
+      },
+      {
+        "id": "tv:newlyweds nick and jessica",
+        "label": "Newlyweds: Nick and Jessica",
+        "aliases": []
+      },
+      {
+        "id": "tv:canadas next top model",
+        "label": "Canada's Next Top Model",
+        "aliases": []
+      },
+      {
+        "id": "tv:face off",
+        "label": "Face Off (TV series)",
+        "aliases": [
+          "faceoff"
+        ]
+      },
+      {
+        "id": "tv:say yes to the dress",
+        "label": "Say Yes to the Dress",
+        "aliases": [
+          "sytd"
+        ]
+      },
+      {
+        "id": "tv:nitro circus",
+        "label": "Nitro Circus",
+        "aliases": []
+      },
+      {
+        "id": "tv:power of 10",
+        "label": "Power of 10",
+        "aliases": []
+      },
+      {
+        "id": "tv:made",
+        "label": "Made (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:protmusis",
+        "label": "Protmušis",
+        "aliases": []
+      },
+      {
+        "id": "tv:caso cerrado",
+        "label": "Caso Cerrado",
+        "aliases": []
+      },
+      {
+        "id": "tv:dancing on ice",
+        "label": "Dancing on Ice",
+        "aliases": []
+      },
+      {
+        "id": "tv:ex on the beach",
+        "label": "Ex on the Beach",
+        "aliases": []
+      },
+      {
+        "id": "tv:return of superman",
+        "label": "The Return of Superman",
+        "aliases": [
+          "Superman is Back"
+        ]
+      },
+      {
+        "id": "tv:crime scene",
+        "label": "Crime Scene",
+        "aliases": [
+          "Crime Scene: The Vanishing at the Cecil Hotel"
+        ]
+      },
+      {
+        "id": "tv:k pop star",
+        "label": "K-pop Star",
+        "aliases": [
+          "Survival Audition K-pop Star"
+        ]
+      },
+      {
+        "id": "tv:rising star",
+        "label": "Rising Star",
+        "aliases": [
+          "HaKokhav HaBa",
+          "HaKokhav HaBa LaErovizion",
+          "Rising Star to the Eurovision",
+          "Rising Star: Israel"
+        ]
+      },
+      {
+        "id": "tv:kto khochet stat millionerom",
+        "label": "Kto khochet stat' millionerom?",
+        "aliases": [
+          "O, schastlivchik!"
+        ]
+      },
+      {
+        "id": "tv:alaskan bush people",
+        "label": "Alaskan Bush People",
+        "aliases": []
+      },
+      {
+        "id": "tv:whos the murderer",
+        "label": "Who's the Murderer",
+        "aliases": []
+      },
+      {
+        "id": "tv:battle trip",
+        "label": "Battle Trip",
+        "aliases": []
+      },
+      {
+        "id": "tv:nailed it",
+        "label": "Nailed It!",
+        "aliases": []
+      },
+      {
+        "id": "tv:floribama shore",
+        "label": "Floribama Shore",
+        "aliases": [
+          "MTV Floribama Shore"
+        ]
+      },
+      {
+        "id": "tv:under nineteen",
+        "label": "Under Nineteen",
+        "aliases": []
+      },
+      {
+        "id": "tv:village survival the eight",
+        "label": "Village Survival, the Eight",
+        "aliases": []
+      },
+      {
+        "id": "tv:youth with you season 1",
+        "label": "Youth With You season 1",
+        "aliases": [
+          "Idol Producer Season 2"
+        ]
+      },
+      {
+        "id": "tv:tu cara me suena",
+        "label": "Tu cara me suena",
+        "aliases": [
+          "your face sounds familiar"
+        ]
+      },
+      {
+        "id": "tv:bts in the soop",
+        "label": "BTS In the Soop",
+        "aliases": []
+      },
+      {
+        "id": "tv:queen of the universe",
+        "label": "Queen of the Universe",
+        "aliases": []
+      },
+      {
+        "id": "tv:drag race mexico",
+        "label": "Drag Race México",
+        "aliases": []
+      },
+      {
+        "id": "tv:boyfriend",
+        "label": "The Boyfriend (TV series)",
+        "aliases": [
+          "Boifurendo"
+        ]
+      },
+      {
+        "id": "tv:drag race brasil",
+        "label": "Drag Race Brasil",
+        "aliases": [
+          "Drag Race Brazil"
+        ]
+      },
+      {
+        "id": "tv:drag race germany",
+        "label": "Drag Race Germany",
+        "aliases": [
+          "Drag Race Deutschland"
+        ]
+      },
+      {
+        "id": "tv:produce 101 japan the girls",
+        "label": "Produce 101 Japan The Girls",
+        "aliases": []
+      },
+      {
+        "id": "tv:chuang asia thailand",
+        "label": "Chuang Asia: Thailand",
+        "aliases": [
+          "Chuang Asia 2024"
+        ]
+      },
+      {
+        "id": "tv:star academy",
+        "label": "Star Academy",
+        "aliases": [
+          "Star Academy  2026",
+          "Star Academy (2001 TV series)"
+        ]
+      },
+      {
+        "id": "tv:treasure hunt",
+        "label": "Treasure Hunt",
+        "aliases": []
+      },
+      {
+        "id": "tv:you bet your life",
+        "label": "You Bet Your Life",
+        "aliases": []
+      },
+      {
+        "id": "tv:an american family",
+        "label": "An American Family",
+        "aliases": []
+      },
+      {
+        "id": "tv:good sunday",
+        "label": "Good Sunday",
+        "aliases": []
+      },
+      {
+        "id": "tv:karaoke on the maidan",
+        "label": "Karaoke on the Maidan",
+        "aliases": []
+      },
+      {
+        "id": "tv:ainori",
+        "label": "Ainori",
+        "aliases": []
+      },
+      {
+        "id": "tv:snooki and jwoww",
+        "label": "Snooki & Jwoww",
+        "aliases": []
+      },
+      {
+        "id": "tv:explorers of the human body",
+        "label": "Explorers of the Human Body",
+        "aliases": []
+      },
+      {
+        "id": "tv:whale wars",
+        "label": "Whale Wars",
+        "aliases": []
+      },
+      {
+        "id": "tv:singing bee",
+        "label": "The Singing Bee",
+        "aliases": []
+      },
+      {
+        "id": "tv:robot wars",
+        "label": "Robot Wars",
+        "aliases": []
+      },
+      {
+        "id": "tv:pyramid",
+        "label": "Pyramid (TV series)",
+        "aliases": [
+          "The $100,000 Pyramid",
+          "The $10,000 Pyramid",
+          "The $20,000 Pyramid",
+          "The $50,000 Pyramid",
+          "The $25,000 Pyramid",
+          "The New $25,000 Pyramid"
+        ]
+      },
+      {
+        "id": "tv:room raiders",
+        "label": "Room Raiders",
+        "aliases": []
+      },
+      {
+        "id": "tv:dc cupcakes",
+        "label": "DC Cupcakes",
+        "aliases": []
+      },
+      {
+        "id": "tv:a shot at love with tila tequila",
+        "label": "A Shot at Love with Tila Tequila",
+        "aliases": []
+      },
+      {
+        "id": "tv:city",
+        "label": "The City (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:zvezde granda",
+        "label": "Zvezde Granda",
+        "aliases": [
+          "Grand's Stars",
+          "Stars of Grand"
+        ]
+      },
+      {
+        "id": "tv:pasapalabra",
+        "label": "Pasapalabra",
+        "aliases": []
+      },
+      {
+        "id": "tv:worlds most amazing videos",
+        "label": "World's Most Amazing Videos",
+        "aliases": []
+      },
+      {
+        "id": "tv:disneys friends for change games",
+        "label": "Disney's Friends for Change Games",
+        "aliases": []
+      },
+      {
+        "id": "tv:hotel hell",
+        "label": "Hotel Hell",
+        "aliases": []
+      },
+      {
+        "id": "tv:homewrecker",
+        "label": "Homewrecker",
+        "aliases": []
+      },
+      {
+        "id": "tv:flavor of love",
+        "label": "Flavor of Love",
+        "aliases": []
+      },
+      {
+        "id": "tv:man v food",
+        "label": "Man v. Food",
+        "aliases": []
+      },
+      {
+        "id": "tv:overhaulin",
+        "label": "Overhaulin'",
+        "aliases": []
+      },
+      {
+        "id": "tv:my super sweet 16",
+        "label": "My Super Sweet 16",
+        "aliases": []
+      },
+      {
+        "id": "tv:contender",
+        "label": "The Contender",
+        "aliases": []
+      },
+      {
+        "id": "tv:my life as liz",
+        "label": "My Life as Liz",
+        "aliases": []
+      },
+      {
+        "id": "tv:real l word",
+        "label": "The Real L Word",
+        "aliases": []
+      },
+      {
+        "id": "tv:crystal maze",
+        "label": "The Crystal Maze",
+        "aliases": []
+      },
+      {
+        "id": "tv:eesti otsib superstaari",
+        "label": "Eesti otsib superstaari",
+        "aliases": []
+      },
+      {
+        "id": "tv:room 401",
+        "label": "Room 401",
+        "aliases": []
+      },
+      {
+        "id": "tv:who wants to be a superhero",
+        "label": "Who Wants to Be a Superhero?",
+        "aliases": []
+      },
+      {
+        "id": "tv:high stakes poker",
+        "label": "High Stakes Poker",
+        "aliases": []
+      },
+      {
+        "id": "tv:i love new york",
+        "label": "I Love New York (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:monster garage",
+        "label": "Monster Garage",
+        "aliases": []
+      },
+      {
+        "id": "tv:wife swap",
+        "label": "Wife Swap",
+        "aliases": [
+          "Boss Swap"
+        ]
+      },
+      {
+        "id": "tv:next",
+        "label": "Next (2005 TV series)",
+        "aliases": [
+          "Next (2020 TV series)"
+        ]
+      },
+      {
+        "id": "tv:kourtney and kim take miami",
+        "label": "Kourtney and Kim Take Miami",
+        "aliases": [
+          "Kourtney and Khloé Take Miami"
+        ]
+      },
+      {
+        "id": "tv:kid nation",
+        "label": "Kid Nation",
+        "aliases": []
+      },
+      {
+        "id": "tv:de mol",
+        "label": "De Mol",
+        "aliases": []
+      },
+      {
+        "id": "tv:tic tac dough",
+        "label": "Tic-Tac-Dough",
+        "aliases": []
+      },
+      {
+        "id": "tv:brazils next top model",
+        "label": "Brazil's Next Top Model",
+        "aliases": [
+          "BrNTM"
+        ]
+      },
+      {
+        "id": "tv:dr 90210",
+        "label": "Dr. 90210",
+        "aliases": []
+      },
+      {
+        "id": "tv:19 kids and counting",
+        "label": "19 Kids and Counting",
+        "aliases": [
+          "17 Kids and Counting",
+          "18 Kids and Counting"
+        ]
+      },
+      {
+        "id": "tv:american restoration",
+        "label": "American Restoration",
+        "aliases": []
+      },
+      {
+        "id": "tv:bar",
+        "label": "The Bar",
+        "aliases": []
+      },
+      {
+        "id": "tv:holos krainy",
+        "label": "Holos Krainy",
+        "aliases": [
+          "Holos Krayiny",
+          "Golos Krayiny"
+        ]
+      },
+      {
+        "id": "tv:battlebots",
+        "label": "BattleBots",
+        "aliases": [
+          "BB: BattleBots"
+        ]
+      },
+      {
+        "id": "tv:star tanjo",
+        "label": "Star Tanjō!",
+        "aliases": []
+      },
+      {
+        "id": "tv:extreme couponing",
+        "label": "Extreme Couponing",
+        "aliases": [
+          "Extreme Couponing: All-Stars"
+        ]
+      },
+      {
+        "id": "tv:fast n loud",
+        "label": "Fast N' Loud",
+        "aliases": []
+      },
+      {
+        "id": "tv:counting cars",
+        "label": "Counting Cars",
+        "aliases": []
+      },
+      {
+        "id": "tv:gamecenter cx",
+        "label": "GameCenter CX",
+        "aliases": [
+          "GCCX",
+          "Retro Game Master",
+          "Game Center CX"
+        ]
+      },
+      {
+        "id": "tv:hardcore pawn",
+        "label": "Hardcore Pawn",
+        "aliases": []
+      },
+      {
+        "id": "tv:legends of the hidden temple",
+        "label": "Legends of the Hidden Temple",
+        "aliases": []
+      },
+      {
+        "id": "=show-countdown",
+        "label": "Countdown (1982 TV series)",
+        "aliases": [
+          "Des chiffres et des lettres",
+          "Countdown (English)",
+          "Le Mot le plus long (French)",
+          "Countdown (game show)",
+          "countdown",
+          "countdown uk",
+          "Cijfers en letters"
+        ]
+      },
+      {
+        "id": "tv:only connect",
+        "label": "Only Connect",
+        "aliases": []
+      },
+      {
+        "id": "tv:real housewives of atlanta",
+        "label": "The Real Housewives of Atlanta",
+        "aliases": [
+          "RHOA"
+        ]
+      },
+      {
+        "id": "tv:valleys",
+        "label": "The Valleys",
+        "aliases": []
+      },
+      {
+        "id": "tv:law of the jungle",
+        "label": "Law of the Jungle",
+        "aliases": []
+      },
+      {
+        "id": "tv:i live alone",
+        "label": "I Live Alone",
+        "aliases": []
+      },
+      {
+        "id": "tv:jessica and krystal",
+        "label": "Jessica & Krystal",
+        "aliases": []
+      },
+      {
+        "id": "tv:roommate",
+        "label": "Roommate",
+        "aliases": []
+      },
+      {
+        "id": "tv:lock n load with r lee ermey",
+        "label": "Lock n' Load with R. Lee Ermey",
+        "aliases": []
+      },
+      {
+        "id": "tv:where are we going dad",
+        "label": "Where Are We Going, Dad?",
+        "aliases": []
+      },
+      {
+        "id": "tv:botched",
+        "label": "Botched",
+        "aliases": []
+      },
+      {
+        "id": "tv:knowing bros",
+        "label": "Knowing Bros",
+        "aliases": [
+          "A Hyung I Know",
+          "Ask Us Anything",
+          "Men on a Mission",
+          "Oppa's House"
+        ]
+      },
+      {
+        "id": "tv:salvage hunters",
+        "label": "Salvage Hunters",
+        "aliases": []
+      },
+      {
+        "id": "tv:i am cait",
+        "label": "I Am Cait",
+        "aliases": [
+          "Call Me Cait"
+        ]
+      },
+      {
+        "id": "tv:forged in fire",
+        "label": "Forged in Fire",
+        "aliases": []
+      },
+      {
+        "id": "tv:alone",
+        "label": "Alone (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:hit the stage",
+        "label": "Hit the Stage",
+        "aliases": []
+      },
+      {
+        "id": "tv:walk the prank",
+        "label": "Walk the Prank",
+        "aliases": []
+      },
+      {
+        "id": "tv:sisters slam dunk",
+        "label": "Sister's Slam Dunk",
+        "aliases": [
+          "Unnies"
+        ]
+      },
+      {
+        "id": "tv:chinese restaurant",
+        "label": "Chinese Restaurant",
+        "aliases": []
+      },
+      {
+        "id": "tv:intervilles",
+        "label": "Intervilles",
+        "aliases": []
+      },
+      {
+        "id": "tv:ultimate beastmaster",
+        "label": "Ultimate Beastmaster",
+        "aliases": []
+      },
+      {
+        "id": "tv:idol producer",
+        "label": "Idol Producer",
+        "aliases": [
+          "Idol Producer Season 1"
+        ]
+      },
+      {
+        "id": "tv:circle",
+        "label": "The Circle (2020 TV series)",
+        "aliases": [
+          "Circle (2017 TV series)",
+          "Sseokeul",
+          "The Circle (2019 TV series)",
+          "Halka",
+          "The Circle US"
+        ]
+      },
+      {
+        "id": "tv:rhythm flow",
+        "label": "Rhythm + Flow",
+        "aliases": []
+      },
+      {
+        "id": "tv:were here",
+        "label": "We're Here",
+        "aliases": []
+      },
+      {
+        "id": "tv:100 humans",
+        "label": "100 Humans",
+        "aliases": []
+      },
+      {
+        "id": "tv:group chat",
+        "label": "Group Chat",
+        "aliases": [
+          "Group Chat with Young Dylan and That Girl Lay Lay",
+          "Group Chat with Annie & Jayden",
+          "Group Chat with Jayden and Brent"
+        ]
+      },
+      {
+        "id": "tv:i am georgina",
+        "label": "I Am Georgina",
+        "aliases": [
+          "Soy Georgina"
+        ]
+      },
+      {
+        "id": "tv:i land",
+        "label": "I-Land 2: N/a",
+        "aliases": [
+          "I-LAND 2: N/α",
+          "I-LAND 2",
+          "I-Land",
+          "The I-Land (2019 miniseries)"
+        ]
+      },
+      {
+        "id": "tv:devils plan",
+        "label": "The Devil's Plan",
+        "aliases": []
+      },
+      {
+        "id": "tv:make mate 1",
+        "label": "Make Mate 1",
+        "aliases": [
+          "MA1",
+          "Make Mate One"
+        ]
+      },
+      {
+        "id": "tv:hogan knows best",
+        "label": "Hogan Knows Best",
+        "aliases": []
+      },
+      {
+        "id": "tv:superstar k",
+        "label": "Superstar K",
+        "aliases": [
+          "Super Star K",
+          "Super Star K3"
+        ]
+      },
+      {
+        "id": "tv:germanys next topmodel",
+        "label": "Germany's Next Topmodel",
+        "aliases": [
+          "GNTM"
+        ]
+      },
+      {
+        "id": "tv:cash cab",
+        "label": "Cash Cab",
+        "aliases": []
+      },
+      {
+        "id": "tv:million pound drop",
+        "label": "The Million Pound Drop",
+        "aliases": [
+          "100 Milionë (The Million Dollar Drop) Albania",
+          "The £100K Drop"
+        ]
+      },
+      {
+        "id": "tv:2 days and 1 night",
+        "label": "2 Days & 1 Night",
+        "aliases": [
+          "1 Night 2 Days"
+        ]
+      },
+      {
+        "id": "tv:dom 2",
+        "label": "Dom-2",
+        "aliases": [
+          "House 2"
+        ]
+      },
+      {
+        "id": "tv:australias next top model",
+        "label": "Australia's Next Top Model",
+        "aliases": []
+      },
+      {
+        "id": "tv:operacion triunfo",
+        "label": "Operación Triunfo",
+        "aliases": [
+          "Operação Triunfo",
+          "ot",
+          "operacion triunfo"
+        ]
+      },
+      {
+        "id": "tv:bitva extrasensov",
+        "label": "Bitva extrasensov",
+        "aliases": []
+      },
+      {
+        "id": "tv:kokhav nolad",
+        "label": "Kokhav Nolad",
+        "aliases": []
+      },
+      {
+        "id": "tv:paris hiltons my new bff",
+        "label": "Paris Hilton's My New BFF",
+        "aliases": []
+      },
+      {
+        "id": "tv:field of wonders",
+        "label": "The Field of Wonders",
+        "aliases": [
+          "Pole Chudes"
+        ]
+      },
+      {
+        "id": "tv:life of kylie",
+        "label": "Life of Kylie",
+        "aliases": []
+      },
+      {
+        "id": "=show-masked-singer",
+        "label": "The Masked Singer",
+        "aliases": [
+          "King of Mask Singer",
+          "King of Masked Singer",
+          "Mystery Music Show: King of Masked Singer",
+          "TMS",
+          "the masked singer uk",
+          "masked singer uk",
+          "the masked singer germany",
+          "Il cantante mascherato"
+        ]
+      },
+      {
+        "id": "tv:busted",
+        "label": "Busted!",
+        "aliases": []
+      },
+      {
+        "id": "tv:queendom",
+        "label": "Queendom",
+        "aliases": []
+      },
+      {
+        "id": "tv:drag race espana",
+        "label": "Drag Race España",
+        "aliases": [
+          "Drag Race Spain"
+        ]
+      },
+      {
+        "id": "tv:terrace house",
+        "label": "Terrace House",
+        "aliases": []
+      },
+      {
+        "id": "tv:americas best dance crew",
+        "label": "America's Best Dance Crew",
+        "aliases": []
+      },
+      {
+        "id": "tv:amici di maria de filippi",
+        "label": "Amici di Maria De Filippi",
+        "aliases": [
+          "amici"
+        ]
+      },
+      {
+        "id": "tv:we got married",
+        "label": "We Got Married",
+        "aliases": []
+      },
+      {
+        "id": "tv:family outing",
+        "label": "Family Outing",
+        "aliases": []
+      },
+      {
+        "id": "tv:eurolaul",
+        "label": "Eurolaul",
+        "aliases": []
+      },
+      {
+        "id": "tv:prankstars",
+        "label": "PrankStars",
+        "aliases": []
+      },
+      {
+        "id": "tv:asias next top model",
+        "label": "Asia's Next Top Model",
+        "aliases": []
+      },
+      {
+        "id": "tv:cube",
+        "label": "The Cube (TV series)",
+        "aliases": [
+          "The Million Pound Cube"
+        ]
+      },
+      {
+        "id": "tv:jonas brothers living the dream",
+        "label": "Jonas Brothers: Living the Dream",
+        "aliases": []
+      },
+      {
+        "id": "tv:wetten dass",
+        "label": "Wetten, dass..?",
+        "aliases": []
+      },
+      {
+        "id": "tv:star search",
+        "label": "Star Search",
+        "aliases": []
+      },
+      {
+        "id": "tv:mtv cribs",
+        "label": "MTV Cribs",
+        "aliases": []
+      },
+      {
+        "id": "tv:biggest loser",
+        "label": "The Biggest Loser",
+        "aliases": []
+      },
+      {
+        "id": "tv:criss angel mindfreak",
+        "label": "Criss Angel Mindfreak",
+        "aliases": []
+      },
+      {
+        "id": "tv:identity",
+        "label": "Identity (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:o ses turkiye",
+        "label": "O Ses Türkiye",
+        "aliases": []
+      },
+      {
+        "id": "=show-iron-chef",
+        "label": "Iron Chef",
+        "aliases": [
+          "Ironmen of Cooking",
+          "Iron Chef America",
+          "iron chef america"
+        ]
+      },
+      {
+        "id": "tv:supernanny",
+        "label": "Supernanny",
+        "aliases": [
+          "Mystery Nanny",
+          "Secret Nanny"
+        ]
+      },
+      {
+        "id": "tv:come dine with me",
+        "label": "Come Dine with Me",
+        "aliases": []
+      },
+      {
+        "id": "tv:fabrika zvyozd",
+        "label": "Fabrika Zvyozd",
+        "aliases": [
+          "Fabrika Zvezd",
+          "Star Factory"
+        ]
+      },
+      {
+        "id": "tv:ghost hunters",
+        "label": "Ghost Hunters",
+        "aliases": []
+      },
+      {
+        "id": "tv:extreme makeover home edition",
+        "label": "Extreme Makeover: Home Edition",
+        "aliases": []
+      },
+      {
+        "id": "tv:cheaters",
+        "label": "Cheaters",
+        "aliases": []
+      },
+      {
+        "id": "tv:ghost adventures",
+        "label": "Ghost Adventures",
+        "aliases": []
+      },
+      {
+        "id": "tv:impractical jokers",
+        "label": "Impractical Jokers",
+        "aliases": [
+          "Mission: Uncomfortable"
+        ]
+      },
+      {
+        "id": "tv:american pickers",
+        "label": "American Pickers",
+        "aliases": []
+      },
+      {
+        "id": "tv:top chef",
+        "label": "Top Chef",
+        "aliases": [
+          "top chef france",
+          "top chef usa"
+        ]
+      },
+      {
+        "id": "tv:storage wars",
+        "label": "Storage Wars",
+        "aliases": []
+      },
+      {
+        "id": "tv:britains next top model",
+        "label": "Britain's Next Top Model",
+        "aliases": [
+          "Britain & Ireland's Next Top Model"
+        ]
+      },
+      {
+        "id": "tv:here comes honey boo boo",
+        "label": "Here Comes Honey Boo Boo",
+        "aliases": []
+      },
+      {
+        "id": "=show-the-chase",
+        "label": "The Chase (2009 TV series)",
+        "aliases": [
+          "the chase us",
+          "the chase",
+          "the chase uk",
+          "Beat the Chasers",
+          "The Chase Australia"
+        ]
+      },
+      {
+        "id": "tv:gold rush",
+        "label": "Gold Rush (TV series)",
+        "aliases": [
+          "Gold Rush: Alaska"
+        ]
+      },
+      {
+        "id": "tv:kenny vs spenny",
+        "label": "Kenny vs. Spenny",
+        "aliases": []
+      },
+      {
+        "id": "tv:dog whisperer with cesar millan",
+        "label": "Dog Whisperer with Cesar Millan",
+        "aliases": []
+      },
+      {
+        "id": "tv:uuden musiikin kilpailu",
+        "label": "Uuden Musiikin Kilpailu",
+        "aliases": []
+      },
+      {
+        "id": "=show-ninja-warrior",
+        "label": "American Ninja Warrior",
+        "aliases": [
+          "ANW",
+          "Sasuke",
+          "Ninja Warrior",
+          "Ninja Warrior Germany",
+          "Ninja Warrior UK"
+        ]
+      },
+      {
+        "id": "=show-price-is-right",
+        "label": "The Price Is Right",
+        "aliases": [
+          "The Nighttime Price Is Right",
+          "The New Price Is Right",
+          "Der Preis ist heiß",
+          "der preis ist heiss",
+          "El precio justo",
+          "Le Juste Prix",
+          "Ok, il prezzo è giusto!",
+          "ok il prezzo è giusto",
+          "il prezzo è giusto",
+          "il prezzo e giusto"
+        ]
+      },
+      {
+        "id": "tv:real housewives of beverly hills",
+        "label": "The Real Housewives of Beverly Hills",
+        "aliases": [
+          "RHOBH"
+        ]
+      },
+      {
+        "id": "=show-millionaire",
+        "label": "Who Wants to Be a Millionaire? (TV series)",
+        "aliases": [
+          "Who Wants to Be a Millionaire?",
+          "Millionaire",
+          "WWtBaM",
+          "who wants to be a millionaire",
+          "Wer wird Millionär?",
+          "wer wird millionar",
+          "wer wird millionär",
+          "wer wird millionaer",
+          "wwm",
+          "Chi vuol essere milionario?",
+          "chi vuol essere milionario",
+          "Kaun Banega Crorepati",
+          "kbc",
+          "Lotto Weekend Miljonairs",
+          "weekend miljonairs",
+          "miljonairs",
+          "¿Quién quiere ser millonario?",
+          "quien quiere ser millonario",
+          "Qui veut gagner des millions ?",
+          "qui veut gagner des millions",
+          "Who Wants to Be a Millionaire (American game show)",
+          "who wants to be a millionare",
+          "who wants to be a millionaire us"
+        ]
+      },
+      {
+        "id": "tv:show me the money",
+        "label": "Show Me the Money",
+        "aliases": [
+          "SMTM"
+        ]
+      },
+      {
+        "id": "tv:hugo",
+        "label": "Hugo (TV series)",
+        "aliases": [
+          "Skærmtrolden Hugo"
+        ]
+      },
+      {
+        "id": "tv:exos showtime",
+        "label": "Exo's Showtime",
+        "aliases": []
+      },
+      {
+        "id": "tv:duck dynasty",
+        "label": "Duck Dynasty",
+        "aliases": []
+      },
+      {
+        "id": "tv:incredible dr pol",
+        "label": "The Incredible Dr. Pol",
+        "aliases": []
+      },
+      {
+        "id": "tv:glitch",
+        "label": "Glitch",
+        "aliases": [
+          "Glitch (2022 TV series)",
+          "Geullichi"
+        ]
+      },
+      {
+        "id": "tv:taskmaster",
+        "label": "Taskmaster",
+        "aliases": [
+          "Taskmaster UK"
+        ]
+      },
+      {
+        "id": "tv:naked attraction",
+        "label": "Naked Attraction",
+        "aliases": []
+      },
+      {
+        "id": "tv:unit",
+        "label": "The Unit: Idol Rebooting Project",
+        "aliases": [
+          "The Unit",
+          "Tom Ryan"
+        ]
+      },
+      {
+        "id": "tv:kingdom",
+        "label": "Kingdom: Legendary War",
+        "aliases": [
+          "Kingdom (2007 TV series)",
+          "Kingdom (2014 TV series)",
+          "The Kingdom (1994 TV series)",
+          "Kingdom (2019 TV series)"
+        ]
+      },
+      {
+        "id": "tv:what where when",
+        "label": "What? Where? When?",
+        "aliases": []
+      },
+      {
+        "id": "tv:wwe diva search",
+        "label": "WWE Diva Search",
+        "aliases": []
+      },
+      {
+        "id": "tv:simple life",
+        "label": "The Simple Life",
+        "aliases": []
+      },
+      {
+        "id": "tv:een tegen 100",
+        "label": "Eén tegen 100",
+        "aliases": [
+          "1 vs. 100",
+          "1 vs 100",
+          "100 vs 1",
+          "One vs One Hundred",
+          "One vs 100"
+        ]
+      },
+      {
+        "id": "=show-deal-or-no-deal",
+        "label": "Deal or No Deal",
+        "aliases": [
+          "deal or no deal us",
+          "deal no deal",
+          "deal or not deal",
+          "Affari tuoi",
+          "Miljoenenjacht"
+        ]
+      },
+      {
+        "id": "tv:kvn",
+        "label": "KVN",
+        "aliases": [
+          "Klub vesyolykh i nakhodchivykh"
+        ]
+      },
+      {
+        "id": "tv:viva la bam",
+        "label": "Viva La Bam",
+        "aliases": []
+      },
+      {
+        "id": "tv:so you think you can dance",
+        "label": "So You Think You Can Dance",
+        "aliases": [
+          "SYTYCD"
+        ]
+      },
+      {
+        "id": "tv:pimp my ride",
+        "label": "Pimp My Ride",
+        "aliases": []
+      },
+      {
+        "id": "tv:produce x 101",
+        "label": "Produce X 101",
+        "aliases": [
+          "Produce 101 Season 4"
+        ]
+      },
+      {
+        "id": "tv:infinite challenge",
+        "label": "Infinite Challenge",
+        "aliases": [
+          "Muhan Dojeon"
+        ]
+      },
+      {
+        "id": "tv:wipeout",
+        "label": "Wipeout",
+        "aliases": [
+          "Wipeout USA"
+        ]
+      },
+      {
+        "id": "tv:fort boyard",
+        "label": "Fort Boyard",
+        "aliases": []
+      },
+      {
+        "id": "tv:disney channel games",
+        "label": "Disney Channel Games",
+        "aliases": []
+      },
+      {
+        "id": "=show-family-feud",
+        "label": "Family Feud",
+        "aliases": [
+          "Family Fortunes",
+          "Familien-Duell",
+          "familien duell",
+          "familienduell",
+          "Une famille en or"
+        ]
+      },
+      {
+        "id": "tv:miami ink",
+        "label": "Miami Ink",
+        "aliases": []
+      },
+      {
+        "id": "=show-weakest-link",
+        "label": "Weakest Link",
+        "aliases": [
+          "Der Schwächste fliegt!",
+          "der schwächste fliegt",
+          "L'anello debole",
+          "anello debole",
+          "Le Maillon faible"
+        ]
+      },
+      {
+        "id": "tv:jeux sans frontieres",
+        "label": "Jeux sans frontières",
+        "aliases": [
+          "Games Without Borders"
+        ]
+      },
+      {
+        "id": "tv:american chopper",
+        "label": "American Chopper",
+        "aliases": []
+      },
+      {
+        "id": "tv:dirty jobs",
+        "label": "Dirty Jobs",
+        "aliases": []
+      },
+      {
+        "id": "tv:ice road truckers",
+        "label": "Ice Road Truckers",
+        "aliases": []
+      },
+      {
+        "id": "=show-fear-factor",
+        "label": "Fear Factor",
+        "aliases": [
+          "Now or Neverland"
+        ]
+      },
+      {
+        "id": "tv:britney and kevin chaotic",
+        "label": "Britney and Kevin: Chaotic",
+        "aliases": []
+      },
+      {
+        "id": "tv:project runway",
+        "label": "Project Runway",
+        "aliases": []
+      },
+      {
+        "id": "=show-takeshi",
+        "label": "Takeshi's Castle",
+        "aliases": [
+          "MXC",
+          "most extreme elimination challenge"
+        ]
+      },
+      {
+        "id": "tv:wwe tough enough",
+        "label": "WWE Tough Enough",
+        "aliases": []
+      },
+      {
+        "id": "tv:ultimate fighter",
+        "label": "The Ultimate Fighter",
+        "aliases": []
+      },
+      {
+        "id": "tv:cake boss",
+        "label": "Cake Boss",
+        "aliases": []
+      },
+      {
+        "id": "tv:eesti laul",
+        "label": "Eesti Laul",
+        "aliases": []
+      },
+      {
+        "id": "=show-wheel",
+        "label": "Wheel of Fortune",
+        "aliases": [
+          "wheel of fortune uk",
+          "Glücksrad",
+          "gluecksrad",
+          "La ruleta de la suerte",
+          "ruleta de la suerte",
+          "La ruota della fortuna",
+          "ruota della fortuna",
+          "Rad van Fortuin"
+        ]
+      },
+      {
+        "id": "tv:total divas",
+        "label": "Total Divas",
+        "aliases": []
+      },
+      {
+        "id": "tv:my 600 lb life",
+        "label": "My 600-lb Life",
+        "aliases": []
+      },
+      {
+        "id": "tv:real world",
+        "label": "The Real World",
+        "aliases": [
+          "real world",
+          "mtv real world",
+          "real world mtv",
+          "real world new york"
+        ]
+      },
+      {
+        "id": "tv:das sommerhaus der stars",
+        "label": "Das Sommerhaus der Stars",
+        "aliases": [
+          "sommerhaus der stars"
+        ]
+      },
+      {
+        "id": "tv:de gouden kooi",
+        "label": "De Gouden Kooi",
+        "aliases": [
+          "gouden kooi"
+        ]
+      },
+      {
+        "id": "tv:a fazenda",
+        "label": "A Fazenda",
+        "aliases": [
+          "a fazenda"
+        ]
+      },
+      {
+        "id": "tv:house of villains",
+        "label": "House of Villains",
+        "aliases": [
+          "house of villains"
+        ]
+      },
+      {
+        "id": "tv:challenge",
+        "label": "The Challenge (TV series)",
+        "aliases": [
+          "the challenge",
+          "mtv the challenge",
+          "real world road rules challenge",
+          "the challenge mtv"
+        ]
+      },
+      {
+        "id": "tv:zadruga",
+        "label": "Zadruga",
+        "aliases": [
+          "zadruga",
+          "elita reality"
+        ]
+      },
+      {
+        "id": "tv:la mansion vip",
+        "label": "La Mansión VIP",
+        "aliases": [
+          "la mansion vip",
+          "mansion vip",
+          "la mansion 24/7"
+        ]
+      },
+      {
+        "id": "tv:valo vilag",
+        "label": "Való Világ",
+        "aliases": [
+          "valo vilag"
+        ]
+      },
+      {
+        "id": "tv:vanderpump villa",
+        "label": "Vanderpump Villa",
+        "aliases": [
+          "vanderpump villa"
+        ]
+      },
+      {
+        "id": "tv:canada shore",
+        "label": "Canada Shore",
+        "aliases": [
+          "canada shore"
+        ]
+      },
+      {
+        "id": "tv:fishtank",
+        "label": "Fishtank (reality show)",
+        "aliases": [
+          "fishtank",
+          "fishtank live",
+          "fish tank live"
+        ]
+      },
+      {
+        "id": "tv:festival di sanremo",
+        "label": "Festival di Sanremo",
+        "aliases": [
+          "sanremo",
+          "sanremo festival",
+          "festival della canzone italiana"
+        ]
+      },
+      {
+        "id": "tv:la academia",
+        "label": "La Academia",
+        "aliases": [
+          "la academia"
+        ]
+      },
+      {
+        "id": "tv:sa re ga ma pa",
+        "label": "Sa Re Ga Ma Pa",
+        "aliases": [
+          "saregamapa",
+          "sa re ga ma pa lil champs"
+        ]
+      },
+      {
+        "id": "tv:popstars",
+        "label": "Popstars (TV series)",
+        "aliases": [
+          "popstars"
+        ]
+      },
+      {
+        "id": "tv:four battle for stardom",
+        "label": "The Four: Battle for Stardom",
+        "aliases": [
+          "the four",
+          "the four battle for stardom"
+        ]
+      },
+      {
+        "id": "tv:sing off",
+        "label": "The Sing-Off",
+        "aliases": [
+          "the sing off",
+          "sing off"
+        ]
+      },
+      {
+        "id": "tv:fame academy",
+        "label": "Fame Academy",
+        "aliases": [
+          "fame academy"
+        ]
+      },
+      {
+        "id": "tv:american song contest",
+        "label": "American Song Contest",
+        "aliases": [
+          "american song contest"
+        ]
+      },
+      {
+        "id": "tv:tawag ng tanghalan",
+        "label": "Tawag ng Tanghalan",
+        "aliases": [
+          "tawag ng tanghalan"
+        ]
+      },
+      {
+        "id": "tv:superstar singer",
+        "label": "Superstar Singer",
+        "aliases": [
+          "superstar singer"
+        ]
+      },
+      {
+        "id": "tv:produce 101",
+        "label": "Produce 101",
+        "aliases": [
+          "produce 101",
+          "produce101",
+          "produce 48",
+          "produce 101 japan"
+        ]
+      },
+      {
+        "id": "tv:nashville star",
+        "label": "Nashville Star",
+        "aliases": [
+          "nashville star"
+        ]
+      },
+      {
+        "id": "tv:clash of the choirs",
+        "label": "Clash of the Choirs",
+        "aliases": [
+          "clash of the choirs"
+        ]
+      },
+      {
+        "id": "tv:boys planet",
+        "label": "Boys Planet",
+        "aliases": []
+      },
+      {
+        "id": "tv:girls planet 999",
+        "label": "Girls Planet 999",
+        "aliases": [
+          "Girls Planet"
+        ]
+      },
+      {
+        "id": "tv:making the band",
+        "label": "Making the Band",
+        "aliases": []
+      },
+      {
+        "id": "tv:megasztar",
+        "label": "Megasztár",
+        "aliases": [
+          "megasztar"
+        ]
+      },
+      {
+        "id": "tv:hidden singer",
+        "label": "Hidden Singer",
+        "aliases": [
+          "hidden singer"
+        ]
+      },
+      {
+        "id": "tv:yo me llamo",
+        "label": "Yo me llamo",
+        "aliases": [
+          "yo me llamo"
+        ]
+      },
+      {
+        "id": "tv:building the band",
+        "label": "Building the Band",
+        "aliases": [
+          "building the band",
+          "build the band"
+        ]
+      },
+      {
+        "id": "tv:next level chef",
+        "label": "Next Level Chef",
+        "aliases": [
+          "next level kitchen"
+        ]
+      },
+      {
+        "id": "tv:gordon ramsays food stars",
+        "label": "Gordon Ramsay's Food Stars",
+        "aliases": [
+          "food stars",
+          "gordon ramsay food stars"
+        ]
+      },
+      {
+        "id": "tv:culinary genius",
+        "label": "Culinary Genius",
+        "aliases": []
+      },
+      {
+        "id": "tv:ramsays best restaurant",
+        "label": "Ramsay's Best Restaurant",
+        "aliases": []
+      },
+      {
+        "id": "tv:next level baker",
+        "label": "Next Level Baker",
+        "aliases": [
+          "next level baker",
+          "gordon ramsays next level baker"
+        ]
+      },
+      {
+        "id": "tv:chopped",
+        "label": "Chopped",
+        "aliases": [
+          "chopped junior"
+        ]
+      },
+      {
+        "id": "tv:das perfekte dinner",
+        "label": "Das perfekte Dinner",
+        "aliases": [
+          "perfekte dinner"
+        ]
+      },
+      {
+        "id": "tv:taste",
+        "label": "The Taste (TV series)",
+        "aliases": [
+          "the taste"
+        ]
+      },
+      {
+        "id": "tv:die kuchenschlacht",
+        "label": "Die Küchenschlacht",
+        "aliases": [
+          "küchenschlacht",
+          "kuechenschlacht"
+        ]
+      },
+      {
+        "id": "tv:great british menu",
+        "label": "Great British Menu",
+        "aliases": [
+          "great british menu"
+        ]
+      },
+      {
+        "id": "tv:beat bobby flay",
+        "label": "Beat Bobby Flay",
+        "aliases": []
+      },
+      {
+        "id": "tv:cutthroat kitchen",
+        "label": "Cutthroat Kitchen",
+        "aliases": [
+          "cutthroat kitchen"
+        ]
+      },
+      {
+        "id": "tv:guys grocery games",
+        "label": "Guy's Grocery Games",
+        "aliases": [
+          "guys grocery games",
+          "triple g"
+        ]
+      },
+      {
+        "id": "tv:worst cooks in america",
+        "label": "Worst Cooks in America",
+        "aliases": []
+      },
+      {
+        "id": "tv:food network star",
+        "label": "Food Network Star",
+        "aliases": [
+          "food network star"
+        ]
+      },
+      {
+        "id": "tv:sugar rush",
+        "label": "Sugar Rush (TV series)",
+        "aliases": []
+      },
+      {
+        "id": "tv:final table",
+        "label": "The Final Table",
+        "aliases": []
+      },
+      {
+        "id": "tv:kids baking championship",
+        "label": "Kids Baking Championship",
+        "aliases": []
+      },
+      {
+        "id": "tv:holiday baking championship",
+        "label": "Holiday Baking Championship",
+        "aliases": [
+          "holiday baking championship"
+        ]
+      },
+      {
+        "id": "tv:my kitchen rules",
+        "label": "My Kitchen Rules",
+        "aliases": [
+          "my kitchen rules",
+          "mkr"
+        ]
+      },
+      {
+        "id": "tv:cuochi ditalia",
+        "label": "Cuochi d'Italia",
+        "aliases": [
+          "cuochi d'italia",
+          "cuochi ditalia"
+        ]
+      },
+      {
+        "id": "tv:4 ristoranti",
+        "label": "4 Ristoranti",
+        "aliases": [
+          "4 ristoranti",
+          "quattro ristoranti",
+          "alessandro borghese 4 ristoranti"
+        ]
+      },
+      {
+        "id": "tv:ready steady cook",
+        "label": "Ready Steady Cook",
+        "aliases": [
+          "ready steady cook"
+        ]
+      },
+      {
+        "id": "tv:halloween baking championship",
+        "label": "Halloween Baking Championship",
+        "aliases": [
+          "halloween baking championship"
+        ]
+      },
+      {
+        "id": "tv:spring baking championship",
+        "label": "Spring Baking Championship",
+        "aliases": [
+          "spring baking championship"
+        ]
+      },
+      {
+        "id": "tv:tournament of champions",
+        "label": "Tournament of Champions (TV series)",
+        "aliases": [
+          "tournament of champions",
+          "guys tournament of champions",
+          "guy's tournament of champions"
+        ]
+      },
+      {
+        "id": "tv:zumbos just desserts",
+        "label": "Zumbo's Just Desserts",
+        "aliases": [
+          "zumbos just desserts",
+          "zumbo's just desserts",
+          "just desserts"
+        ]
+      },
+      {
+        "id": "tv:best baker in america",
+        "label": "Best Baker in America",
+        "aliases": [
+          "best baker in america"
+        ]
+      },
+      {
+        "id": "tv:cooks vs cons",
+        "label": "Cooks vs. Cons",
+        "aliases": [
+          "cooks vs cons",
+          "cooks vs. cons"
+        ]
+      },
+      {
+        "id": "tv:snack vs chef",
+        "label": "Snack vs. Chef",
+        "aliases": [
+          "snack vs chef",
+          "snack vs. chef"
+        ]
+      },
+      {
+        "id": "tv:school of chocolate",
+        "label": "School of Chocolate",
+        "aliases": [
+          "school of chocolate"
+        ]
+      },
+      {
+        "id": "tv:crime scene kitchen",
+        "label": "Crime Scene Kitchen",
+        "aliases": [
+          "crime scene kitchen"
+        ]
+      },
+      {
+        "id": "tv:baking impossible",
+        "label": "Baking Impossible",
+        "aliases": [
+          "baking impossible"
+        ]
+      },
+      {
+        "id": "tv:cake wars",
+        "label": "Cake Wars",
+        "aliases": [
+          "cake wars"
+        ]
+      },
+      {
+        "id": "tv:chefi la cutite",
+        "label": "Chefi la cuțite",
+        "aliases": [
+          "chefi la cutite"
+        ]
+      },
+      {
+        "id": "tv:3 2 1 kuhaj",
+        "label": "3, 2, 1... Kuhaj!",
+        "aliases": [
+          "3 2 1 kuhaj",
+          "321 kuhaj",
+          "tri dva jedan kuhaj",
+          "3 2 1 kuhaj!"
+        ]
+      },
+      {
+        "id": "tv:halloween wars",
+        "label": "Halloween Wars",
+        "aliases": [
+          "halloween wars"
+        ]
+      },
+      {
+        "id": "tv:lisola dei famosi",
+        "label": "L'isola dei famosi",
+        "aliases": [
+          "isola dei famosi",
+          "isola"
+        ]
+      },
+      {
+        "id": "tv:ilha record",
+        "label": "Ilha Record",
+        "aliases": [
+          "ilha record"
+        ]
+      },
+      {
+        "id": "tv:shipwrecked",
+        "label": "Shipwrecked (TV series)",
+        "aliases": [
+          "shipwrecked"
+        ]
+      },
+      {
+        "id": "tv:island with bear grylls",
+        "label": "The Island with Bear Grylls",
+        "aliases": [
+          "the island with bear grylls",
+          "the island bear grylls",
+          "the island",
+          "island with bear grylls",
+          "celebrity island",
+          "celebrity island with bear grylls"
+        ]
+      },
+      {
+        "id": "tv:castaway 2000",
+        "label": "Castaway 2000",
+        "aliases": [
+          "castaway 2000",
+          "castaway"
+        ]
+      },
+      {
+        "id": "tv:siesta key",
+        "label": "Siesta Key (TV series)",
+        "aliases": [
+          "siesta key"
+        ]
+      },
+      {
+        "id": "tv:ibiza weekender",
+        "label": "Ibiza Weekender",
+        "aliases": [
+          "ibiza weekender"
+        ]
+      },
+      {
+        "id": "tv:magaluf weekender",
+        "label": "Magaluf Weekender",
+        "aliases": [
+          "magaluf weekender"
+        ]
+      },
+      {
+        "id": "tv:island of bryan",
+        "label": "Island of Bryan",
+        "aliases": [
+          "island of bryan"
+        ]
+      },
+      {
+        "id": "tv:maui fever",
+        "label": "Maui Fever",
+        "aliases": [
+          "maui fever"
+        ]
+      },
+      {
+        "id": "tv:island hunters",
+        "label": "Island Hunters",
+        "aliases": [
+          "island hunters"
+        ]
+      },
+      {
+        "id": "tv:virgin island",
+        "label": "Virgin Island (TV series)",
+        "aliases": [
+          "virgin island"
+        ]
+      },
+      {
+        "id": "tv:first dates",
+        "label": "First Dates (British TV series)",
+        "aliases": [
+          "first dates",
+          "first dates uk",
+          "first dates hotel",
+          "primo appuntamento"
+        ]
+      },
+      {
+        "id": "tv:dating game",
+        "label": "The Dating Game",
+        "aliases": [
+          "dating game"
+        ]
+      },
+      {
+        "id": "=show-blind-date",
+        "label": "Blind Date (British TV series)",
+        "aliases": [
+          "blind date uk",
+          "Il gioco delle coppie"
+        ]
+      },
+      {
+        "id": "tv:uomini e donne",
+        "label": "Uomini e donne",
+        "aliases": [
+          "uomini e donne"
+        ]
+      },
+      {
+        "id": "=show-farmer-wants-a-wife",
+        "label": "Farmer Wants a Wife",
+        "aliases": [
+          "farmer wants a wife",
+          "l'amour est dans le pré",
+          "lamour est dans le pre",
+          "l'amour est dans le pre",
+          "Boer zoekt vrouw",
+          "boer zoekt vrouw",
+          "Bauer sucht Frau",
+          "bauer sucht frau"
+        ]
+      },
+      {
+        "id": "tv:lang leve de liefde",
+        "label": "Lang leve de liefde",
+        "aliases": [
+          "lang leve de liefde"
+        ]
+      },
+      {
+        "id": "tv:splitsvilla",
+        "label": "Splitsvilla",
+        "aliases": [
+          "mtv splitsvilla"
+        ]
+      },
+      {
+        "id": "tv:enamorandonos",
+        "label": "Enamorándonos",
+        "aliases": [
+          "enamorandonos"
+        ]
+      },
+      {
+        "id": "tv:dating naked",
+        "label": "Dating Naked",
+        "aliases": [
+          "dating naked"
+        ]
+      },
+      {
+        "id": "tv:take me out",
+        "label": "Take Me Out (British TV series)",
+        "aliases": [
+          "take me out"
+        ]
+      },
+      {
+        "id": "tv:ultimatum marry or move on",
+        "label": "The Ultimatum: Marry or Move On",
+        "aliases": [
+          "the ultimatum",
+          "ultimatum marry or move on"
+        ]
+      },
+      {
+        "id": "tv:dating around",
+        "label": "Dating Around",
+        "aliases": []
+      },
+      {
+        "id": "tv:herzblatt",
+        "label": "Herzblatt",
+        "aliases": [
+          "herzblatt"
+        ]
+      },
+      {
+        "id": "tv:indian matchmaking",
+        "label": "Indian Matchmaking",
+        "aliases": []
+      },
+      {
+        "id": "tv:millionaire matchmaker",
+        "label": "The Millionaire Matchmaker",
+        "aliases": [
+          "the millionaire matchmaker",
+          "millionaire matchmaker"
+        ]
+      },
+      {
+        "id": "tv:hotel romantiek",
+        "label": "Hotel Romantiek",
+        "aliases": [
+          "hotel romantiek",
+          "hotel romantico"
+        ]
+      },
+      {
+        "id": "tv:rock of love with bret michaels",
+        "label": "Rock of Love with Bret Michaels",
+        "aliases": [
+          "rock of love",
+          "rock of love bus"
+        ]
+      },
+      {
+        "id": "tv:dated and related",
+        "label": "Dated and Related",
+        "aliases": [
+          "dated and related",
+          "dated & related"
+        ]
+      },
+      {
+        "id": "tv:joe millionaire",
+        "label": "Joe Millionaire",
+        "aliases": [
+          "joe millionaire"
+        ]
+      },
+      {
+        "id": "tv:parental control",
+        "label": "Parental Control (TV series)",
+        "aliases": [
+          "parental control"
+        ]
+      },
+      {
+        "id": "tv:date my mom",
+        "label": "Date My Mom",
+        "aliases": [
+          "date my mom"
+        ]
+      },
+      {
+        "id": "tv:elimidate",
+        "label": "Elimidate",
+        "aliases": [
+          "elimidate"
+        ]
+      },
+      {
+        "id": "tv:love connection",
+        "label": "Love Connection",
+        "aliases": [
+          "love connection"
+        ]
+      },
+      {
+        "id": "tv:celebs go dating",
+        "label": "Celebs Go Dating",
+        "aliases": [
+          "celebs go dating"
+        ]
+      },
+      {
+        "id": "tv:fboy island",
+        "label": "FBoy Island",
+        "aliases": [
+          "fboy island",
+          "f boy island",
+          "fuck boy island",
+          "fuckboy island",
+          "fuckboys island"
+        ]
+      },
+      {
+        "id": "tv:heart signal",
+        "label": "Heart Signal",
+        "aliases": [
+          "heart signal"
+        ]
+      },
+      {
+        "id": "tv:jewish matchmaking",
+        "label": "Jewish Matchmaking",
+        "aliases": [
+          "jewish matchmaking"
+        ]
+      },
+      {
+        "id": "tv:undateables",
+        "label": "The Undateables",
+        "aliases": [
+          "Hunnam Jeong-eum"
+        ]
+      },
+      {
+        "id": "tv:down for love",
+        "label": "Down for Love",
+        "aliases": [
+          "down for love"
+        ]
+      },
+      {
+        "id": "tv:12 corazones",
+        "label": "12 Corazones",
+        "aliases": [
+          "12 corazones",
+          "doce corazones"
+        ]
+      },
+      {
+        "id": "tv:road rules",
+        "label": "Road Rules",
+        "aliases": [
+          "road rules"
+        ]
+      },
+      {
+        "id": "tv:driving school",
+        "label": "Driving School (British TV series)",
+        "aliases": [
+          "driving school"
+        ]
+      },
+      {
+        "id": "=show-changing-rooms",
+        "label": "Changing Rooms",
+        "aliases": [
+          "changing rooms",
+          "Trading Spaces",
+          "trading spaces"
+        ]
+      },
+      {
+        "id": "tv:airport",
+        "label": "Airport (British TV series)",
+        "aliases": [
+          "airport bbc"
+        ]
+      },
+      {
+        "id": "tv:taxicab confessions",
+        "label": "Taxicab Confessions",
+        "aliases": []
+      },
+      {
+        "id": "tv:americas funniest home videos",
+        "label": "America's Funniest Home Videos",
+        "aliases": [
+          "AFV",
+          "AFHV"
+        ]
+      },
+      {
+        "id": "tv:judge judy",
+        "label": "Judge Judy",
+        "aliases": [
+          "judge judy",
+          "judge judy show"
+        ]
+      },
+      {
+        "id": "tv:sylvania waters",
+        "label": "Sylvania Waters",
+        "aliases": [
+          "sylvania waters"
+        ]
+      },
+      {
+        "id": "tv:animal hospital",
+        "label": "Animal Hospital",
+        "aliases": [
+          "animal hospital"
+        ]
+      },
+      {
+        "id": "tv:ground force",
+        "label": "Ground Force",
+        "aliases": [
+          "ground force"
+        ]
+      },
+      {
+        "id": "tv:cruise",
+        "label": "The Cruise (TV series)",
+        "aliases": [
+          "the cruise"
+        ]
+      },
+      {
+        "id": "tv:1900 house",
+        "label": "The 1900 House",
+        "aliases": [
+          "the 1900 house",
+          "1900 house"
+        ]
+      },
+      {
+        "id": "tv:real stories of the highway patrol",
+        "label": "Real Stories of the Highway Patrol",
+        "aliases": [
+          "real stories of the highway patrol"
+        ]
+      },
+      {
+        "id": "tv:trauma",
+        "label": "Trauma: Life in the ER",
+        "aliases": [
+          "trauma life in the er",
+          "trauma: life in the er",
+          "Trauma"
+        ]
+      },
+      {
+        "id": "tv:a wedding story",
+        "label": "A Wedding Story",
+        "aliases": [
+          "a wedding story"
+        ]
+      },
+      {
+        "id": "tv:a baby story",
+        "label": "A Baby Story",
+        "aliases": [
+          "a baby story"
+        ]
+      },
+      {
+        "id": "tv:undercover boss",
+        "label": "Undercover Boss",
+        "aliases": [
+          "undercover boss us"
+        ]
+      },
+      {
+        "id": "tv:eurovision song contest",
+        "label": "Eurovision Song Contest",
+        "aliases": [
+          "eurovision",
+          "esc",
+          "songfestival",
+          "eurovisie songfestival",
+          "eurovision contest"
+        ]
+      },
+      {
+        "id": "tv:osbournes",
+        "label": "The Osbournes",
+        "aliases": [
+          "osbournes"
+        ]
+      },
+      {
+        "id": "tv:mtv roadies",
+        "label": "MTV Roadies",
+        "aliases": [
+          "mtv roadies"
+        ]
+      },
+      {
+        "id": "tv:laguna beach the real orange county",
+        "label": "Laguna Beach: The Real Orange County",
+        "aliases": [
+          "laguna beach"
+        ]
+      },
+      {
+        "id": "tv:junior eurovision song contest",
+        "label": "Junior Eurovision Song Contest",
+        "aliases": [
+          "junior eurovision",
+          "junior eurovision song contest",
+          "jesc"
+        ]
+      },
+      {
+        "id": "tv:melodifestivalen",
+        "label": "Melodifestivalen",
+        "aliases": [
+          "melodifestivalen",
+          "melfest"
+        ]
+      },
+      {
+        "id": "tv:benidorm fest",
+        "label": "Benidorm Fest",
+        "aliases": [
+          "benidorm fest"
+        ]
+      },
+      {
+        "id": "tv:deadliest catch",
+        "label": "Deadliest Catch",
+        "aliases": []
+      },
+      {
+        "id": "tv:physical",
+        "label": "Physical: 100",
+        "aliases": [
+          "Physical 100",
+          "Physical One Hundred",
+          "100 Physical",
+          "Physical: Asia",
+          "Physical Asia",
+          "Physical (TV series)"
+        ]
+      },
+      {
+        "id": "tv:only way is essex",
+        "label": "The Only Way Is Essex",
+        "aliases": [
+          "TOWIE",
+          "Only Way Is Essex",
+          "The Only Way Is Essex (TOWIE)"
+        ]
+      },
+      {
+        "id": "tv:16 and pregnant",
+        "label": "16 and Pregnant",
+        "aliases": [
+          "16 and pregnant",
+          "sixteen and pregnant"
+        ]
+      },
+      {
+        "id": "tv:bar rescue",
+        "label": "Bar Rescue",
+        "aliases": [
+          "bar rescue"
+        ]
+      },
+      {
+        "id": "tv:hoarders",
+        "label": "Hoarders",
+        "aliases": [
+          "hoarders"
+        ]
+      },
+      {
+        "id": "tv:love after lockup",
+        "label": "Love After Lockup",
+        "aliases": [
+          "love after lockup"
+        ]
+      },
+      {
+        "id": "tv:outlast",
+        "label": "Outlast (TV series)",
+        "aliases": [
+          "outlast netflix"
+        ]
+      },
+      {
+        "id": "new:60-days-in",
+        "label": "60 Days In",
+        "aliases": []
+      },
+      {
+        "id": "new:albanian-big-brother",
+        "label": "Albanian Big Brother",
+        "aliases": []
+      },
+      {
+        "id": "new:anges-de-la-telerealite",
+        "label": "Anges De La Telerealite",
+        "aliases": []
+      },
+      {
+        "id": "new:beauty-and-the-geek",
+        "label": "Beauty and the Geek",
+        "aliases": []
+      },
+      {
+        "id": "new:big-brother-over-the-top",
+        "label": "Big Brother Over The Top",
+        "aliases": []
+      },
+      {
+        "id": "new:bondgenoten",
+        "label": "Bondgenoten",
+        "aliases": []
+      },
+      {
+        "id": "new:clarkson-s-farm",
+        "label": "Clarkson's Farm",
+        "aliases": []
+      },
+      {
+        "id": "new:de-verhulstjes",
+        "label": "De Verhulstjes",
+        "aliases": []
+      },
+      {
+        "id": "new:dr-pimple-popper",
+        "label": "Dr. Pimple Popper",
+        "aliases": []
+      },
+      {
+        "id": "new:farmen",
+        "label": "Farmen",
+        "aliases": []
+      },
+      {
+        "id": "new:gandia-shore",
+        "label": "Gandía Shore",
+        "aliases": []
+      },
+      {
+        "id": "new:homes-under-the-hammer",
+        "label": "Homes Under the Hammer",
+        "aliases": []
+      },
+      {
+        "id": "new:house-hunters-international",
+        "label": "House Hunters International",
+        "aliases": []
+      },
+      {
+        "id": "new:hype-house",
+        "label": "Hype House",
+        "aliases": []
+      },
+      {
+        "id": "new:les-marseillais",
+        "label": "Les Marseillais",
+        "aliases": []
+      },
+      {
+        "id": "new:love-island-all-stars",
+        "label": "Love Island All Stars",
+        "aliases": []
+      },
+      {
+        "id": "new:mireasa",
+        "label": "Mireasa",
+        "aliases": []
+      },
+      {
+        "id": "new:other-character-q751417",
+        "label": "Big Brother",
+        "aliases": []
+      },
+      {
+        "id": "new:the-real-housewives-of-miami",
+        "label": "The Real Housewives of Miami",
+        "aliases": []
+      },
+      {
+        "id": "new:the-real-housewives-of-salt-lake-city",
+        "label": "The Real Housewives of Salt Lake City",
+        "aliases": []
+      },
+      {
+        "id": "new:too-hot-to-handle-germany",
+        "label": "Too Hot to Handle: Germany",
+        "aliases": []
+      },
+      {
+        "id": "new:volverias-con-tu-ex",
+        "label": "Volverias Con Tu Ex",
+        "aliases": []
+      },
+      {
+        "id": "new:you-vs-wild",
+        "label": "You vs. Wild",
+        "aliases": []
+      },
+      {
+        "id": "tv:race across the world",
+        "label": "Race Across the World",
+        "aliases": [
+          "Race Around the World"
+        ]
+      },
+      {
+        "id": "tv:sas who dares wins",
+        "label": "SAS: Who Dares Wins",
+        "aliases": [
+          "SAS Who Dares Wins"
+        ]
+      },
+      {
+        "id": "tv:diners drive ins and dives",
+        "label": "Diners, Drive-Ins and Dives",
+        "aliases": [
+          "Diners Drive-Ins and Dives",
+          "Triple D"
+        ]
+      },
+      {
+        "id": "new:other-band-q125603",
+        "label": "The Clash",
+        "aliases": []
+      },
+      {
+        "id": "new:pinkove-zvezede",
+        "label": "Pinkove Zvezede",
+        "aliases": []
+      },
+      {
+        "id": "new:singing-star",
+        "label": "Singing Star",
+        "aliases": []
+      },
+      {
+        "id": "new:singing-with-the-stars",
+        "label": "Singing With The Stars",
+        "aliases": []
+      },
+      {
+        "id": "new:sztarban-sztar",
+        "label": "Sztarban Sztar",
+        "aliases": []
+      },
+      {
+        "id": "new:masterchef-junior",
+        "label": "MasterChef Junior",
+        "aliases": []
+      },
+      {
+        "id": "new:100-knives",
+        "label": "100 Knives",
+        "aliases": []
+      },
+      {
+        "id": "new:american-barbeque-showdown",
+        "label": "American Barbeque Showdown",
+        "aliases": []
+      },
+      {
+        "id": "new:bakemesterskapet",
+        "label": "Bakemesterskapet",
+        "aliases": []
+      },
+      {
+        "id": "new:celebrity-bake-off",
+        "label": "Celebrity Bake Off",
+        "aliases": []
+      },
+      {
+        "id": "new:chopped-on-food-network",
+        "label": "Chopped On Food Network",
+        "aliases": []
+      },
+      {
+        "id": "new:das-grosse-promibacken",
+        "label": "Das Grosse Promibacken",
+        "aliases": []
+      },
+      {
+        "id": "new:grill-den-henssler",
+        "label": "Grill Den Henssler",
+        "aliases": []
+      },
+      {
+        "id": "new:grillmasters",
+        "label": "Grillmasters",
+        "aliases": []
+      },
+      {
+        "id": "new:hal-a-tortan",
+        "label": "Hal A Tortan",
+        "aliases": []
+      },
+      {
+        "id": "new:iron-chef-thailand",
+        "label": "Iron Chef Thailand",
+        "aliases": []
+      },
+      {
+        "id": "new:joc-de-cartes",
+        "label": "Joc De Cartes",
+        "aliases": []
+      },
+      {
+        "id": "new:juego-de-cartas",
+        "label": "Juego De Cartas",
+        "aliases": []
+      },
+      {
+        "id": "new:kitchen-champion",
+        "label": "Kitchen Champion",
+        "aliases": []
+      },
+      {
+        "id": "new:kitchen-impossible",
+        "label": "Kitchen Impossible",
+        "aliases": []
+      },
+      {
+        "id": "new:kockarnas-kamp",
+        "label": "Kockarnas Kamp",
+        "aliases": []
+      },
+      {
+        "id": "new:koko-suomi-leipoo",
+        "label": "Koko Suomi Leipoo",
+        "aliases": []
+      },
+      {
+        "id": "new:konyhafonok",
+        "label": "Konyhafonok",
+        "aliases": []
+      },
+      {
+        "id": "new:laughter-chef",
+        "label": "Laughter Chef",
+        "aliases": []
+      },
+      {
+        "id": "new:master-chef-canada",
+        "label": "Master Chef Canada",
+        "aliases": []
+      },
+      {
+        "id": "new:master-chef-finland",
+        "label": "Master Chef Finland",
+        "aliases": []
+      },
+      {
+        "id": "new:master-chef-kids",
+        "label": "Master Chef Kids",
+        "aliases": []
+      },
+      {
+        "id": "new:master-cheff-greece",
+        "label": "Master Cheff Greece",
+        "aliases": []
+      },
+      {
+        "id": "new:master-kocken-vip",
+        "label": "Master Kocken Vip",
+        "aliases": []
+      },
+      {
+        "id": "new:masterchef-canada",
+        "label": "Masterchef Canada",
+        "aliases": []
+      },
+      {
+        "id": "new:masterchef-telugu",
+        "label": "Masterchef Telugu",
+        "aliases": []
+      },
+      {
+        "id": "new:masterchef-vip",
+        "label": "Masterchef Vip",
+        "aliases": []
+      },
+      {
+        "id": "new:pecie-cele-slovensko",
+        "label": "Pecie Cele Slovensko",
+        "aliases": []
+      },
+      {
+        "id": "new:savrsena-vecera",
+        "label": "Savrsena Vecera",
+        "aliases": []
+      },
+      {
+        "id": "new:sefek-sefe",
+        "label": "Sefek Sefe",
+        "aliases": []
+      },
+      {
+        "id": "new:sefi-la-cutite",
+        "label": "Sefi La Cutite",
+        "aliases": []
+      },
+      {
+        "id": "new:super-samayal",
+        "label": "Super Samayal",
+        "aliases": []
+      },
+      {
+        "id": "new:svergies-masterkock",
+        "label": "Svergies Masterkock",
+        "aliases": []
+      },
+      {
+        "id": "new:svergies-masterkok",
+        "label": "Svergies Masterkok",
+        "aliases": []
+      },
+      {
+        "id": "new:sveriges-masterkock",
+        "label": "Sveriges Masterkock",
+        "aliases": []
+      },
+      {
+        "id": "new:vecera-za-5",
+        "label": "Vecera Za 5",
+        "aliases": []
+      },
+      {
+        "id": "new:yemekteyiz",
+        "label": "Yemekteyiz",
+        "aliases": []
+      },
+      {
+        "id": "new:zuhal-topal-ile-yemekteyiz",
+        "label": "Zuhal Topal Ile Yemekteyiz",
+        "aliases": []
+      },
+      {
+        "id": "new:celebrtiy-treasure-island",
+        "label": "Celebrtiy Treasure Island",
+        "aliases": []
+      },
+      {
+        "id": "new:comedy-island-philippines",
+        "label": "Comedy Island Philippines",
+        "aliases": []
+      },
+      {
+        "id": "new:deal-or-no-deal-island",
+        "label": "Deal Or No Deal Island",
+        "aliases": []
+      },
+      {
+        "id": "new:fuck-boy-island",
+        "label": "Fuck Boy Island",
+        "aliases": []
+      },
+      {
+        "id": "new:love-island-sweden",
+        "label": "Love Island Sweden",
+        "aliases": []
+      },
+      {
+        "id": "new:other-game-q14838050",
+        "label": "Outlast: The Jungle",
+        "aliases": []
+      },
+      {
+        "id": "new:sparks-camp",
+        "label": "Sparks Camp",
+        "aliases": []
+      },
+      {
+        "id": "new:stranded-on-honeymoon-island",
+        "label": "Stranded On Honeymoon Island",
+        "aliases": []
+      },
+      {
+        "id": "new:usa-love-island",
+        "label": "Usa Love Island",
+        "aliases": []
+      },
+      {
+        "id": "new:age-of-attraction",
+        "label": "Age Of Attraction",
+        "aliases": []
+      },
+      {
+        "id": "new:alumni-lovers",
+        "label": "Alumni Lovers",
+        "aliases": []
+      },
+      {
+        "id": "new:blossom-with-love",
+        "label": "Blossom With Love",
+        "aliases": []
+      },
+      {
+        "id": "new:chris-harrison-the-vow",
+        "label": "Chris Harrison The Vow",
+        "aliases": []
+      },
+      {
+        "id": "new:courtship",
+        "label": "Courtship",
+        "aliases": []
+      },
+      {
+        "id": "new:cupido-argentina",
+        "label": "Cupido Argentina",
+        "aliases": []
+      },
+      {
+        "id": "new:jakten-pa-kjaerligheten",
+        "label": "Jakten Pa Kjaerligheten",
+        "aliases": []
+      },
+      {
+        "id": "new:lets-marry-harry",
+        "label": "Lets Marry Harry",
+        "aliases": []
+      },
+      {
+        "id": "new:ljubav-je-na-selu",
+        "label": "Ljubav Je Na Selu",
+        "aliases": []
+      },
+      {
+        "id": "new:love-at-first-sight",
+        "label": "love at first sight",
+        "aliases": []
+      },
+      {
+        "id": "new:love-at-first-sight-usa",
+        "label": "Love At First Sight Usa",
+        "aliases": []
+      },
+      {
+        "id": "new:occupation-double",
+        "label": "Occupation Double",
+        "aliases": []
+      },
+      {
+        "id": "new:other-film-q190588",
+        "label": "Love Actually",
+        "aliases": []
+      },
+      {
+        "id": "new:paradise-island",
+        "label": "Paradise Island",
+        "aliases": []
+      },
+      {
+        "id": "new:pop-the-ballon",
+        "label": "Pop The Ballon",
+        "aliases": []
+      },
+      {
+        "id": "new:puterea-dragostei",
+        "label": "Puterea Dragostei",
+        "aliases": []
+      },
+      {
+        "id": "new:transit-love",
+        "label": "Transit Love",
+        "aliases": []
+      },
+      {
+        "id": "new:antakshari",
+        "label": "Antakshari",
+        "aliases": []
+      }
+    ],
+    "publisherDay": {
+      "n": 53,
+      "start": "t_tv",
+      "questions": [
+        {
+          "text": "Name a reality TV show. Smile for the cameras.",
+          "short": "Reality TV",
+          "seconds": 25,
+          "accept": [
+            "tv:xt2-love-island",
+            "tv:Q28856068",
+            "tv:Q700722",
+            "tv:Q152108",
+            "tv:Q549337",
+            "tv:Q1165712",
+            "tv:Q85846472",
+            "tv:Q91015222",
+            "tv:xt4-selling-sunset",
+            "tv:xt-beast-games",
+            "tv:Q1159312",
+            "tv:Q201052",
+            "tv:Q4115772",
+            "tv:Q1440964",
+            "tv:Q5861276",
+            "tv:Q1012139",
+            "tv:xt2-the-great-british-bake-off",
+            "tv:Q169844",
+            "tv:Q17104499",
+            "tv:Q60096",
+            "tv:Q1418248",
+            "tv:Q24037129",
+            "tv:xt2-below-deck",
+            "tv:xt4-catfish-the-tv-show",
+            "tv:xt4-teen-mom",
+            "tv:xt4-real-housewives",
+            "tv:Q467561",
+            "tv:Q2674710",
+            "tv:xt2-floor-is-lava",
+            "tv:Q112587272",
+            "tv:Q2531243",
+            "tv:Q794145",
+            "tv:xt4-toddlers-and-tiaras",
+            "tv:Q1347219",
+            "tv:xt4-ink-master",
+            "tv:xt4-secret-lives-of-mormon-wives",
+            "tv:xt4-vanderpump-rules",
+            "tv:xt4-the-traitors",
+            "tv:xt4-love-on-the-spectrum",
+            "tv:xt-single-s-inferno",
+            "tv:xt4-bad-girls-club",
+            "tv:xt4-summer-house",
+            "tv:xt4-baddies",
+            "tv:xt4-inside-sidemen",
+            "tv:xt2-i-m-a-celebrity-get-me-out-of-here",
+            "tv:xt4-the-mole",
+            "tv:xt4-milf-manor",
+            "tv:xt4-perfect-match",
+            "tv:xt4-are-you-the-one",
+            "tv:xt4-dubai-bling",
+            "tv:xt4-married-at-first-sight",
+            "tv:xt2-is-it-cake",
+            "tv:xt4-the-d-amelio-show",
+            "tv:xt4-acapulco-shore",
+            "tv:xt4-southern-charm",
+            "tv:xt4-kate-plus-8",
+            "tv:xt4-paradise-hotel",
+            "tv:xt4-made-in-chelsea",
+            "tv:xt4-1000-lb-sisters",
+            "tv:xt4-the-valley-reality",
+            "tv:xt2-million-dollar-secret",
+            "tv:xt-culinary-class-wars",
+            "tv:Q112915576",
+            "tv:Q10935299",
+            "tv:Q31426",
+            "tv:Q216867",
+            "tv:Q465616",
+            "tv:Q4431988",
+            "tv:Q21149",
+            "tv:Q499767",
+            "tv:Q863122",
+            "tv:Q16324425",
+            "tv:Q488606",
+            "tv:Q262163",
+            "tv:Q485626",
+            "tv:Q3007574",
+            "tv:Q3320785",
+            "tv:Q3359114",
+            "tv:Q2327946",
+            "tv:Q2520237",
+            "tv:Q2704874",
+            "tv:Q2706864",
+            "tv:Q2855875",
+            "tv:Q1312683",
+            "tv:Q1631331",
+            "tv:Q1812330",
+            "tv:Q1957562",
+            "tv:Q5048996",
+            "tv:Q11274015",
+            "tv:Q16156071",
+            "tv:Q16183358",
+            "tv:Q16746020",
+            "tv:Q13565420",
+            "tv:Q15283528",
+            "tv:Q15518544",
+            "tv:Q18920689",
+            "tv:Q24839121",
+            "tv:Q24856517",
+            "tv:Q50573334",
+            "tv:Q44077091",
+            "tv:Q56272128",
+            "tv:Q59279595",
+            "tv:Q60585022",
+            "tv:Q60714712",
+            "tv:Q99390144",
+            "tv:Q106321344",
+            "tv:Q118288760",
+            "tv:Q126600256",
+            "tv:Q120635175",
+            "tv:Q121484232",
+            "tv:Q122199948",
+            "tv:Q123953878",
+            "tv:Q632179",
+            "tv:Q352219",
+            "tv:Q466776",
+            "tv:Q482366",
+            "tv:Q484345",
+            "tv:Q957839",
+            "tv:Q987864",
+            "tv:Q1091527",
+            "tv:Q491604",
+            "tv:Q536110",
+            "tv:Q555468",
+            "tv:Q566838",
+            "tv:Q567018",
+            "tv:Q569491",
+            "tv:Q135612",
+            "tv:Q144127",
+            "tv:Q224917",
+            "tv:Q231339",
+            "tv:Q253511",
+            "tv:Q50923",
+            "tv:Q1229101",
+            "tv:Q1252173",
+            "tv:Q1319954",
+            "tv:Q1427572",
+            "tv:Q1521006",
+            "tv:Q1535696",
+            "tv:Q787507",
+            "tv:Q2623514",
+            "tv:Q2626454",
+            "tv:Q2656586",
+            "tv:Q2658068",
+            "tv:Q2659065",
+            "tv:Q2659961",
+            "tv:Q2916274",
+            "tv:Q1617875",
+            "tv:Q1655223",
+            "tv:Q1724995",
+            "tv:Q1850352",
+            "tv:Q1882011",
+            "tv:Q2165265",
+            "tv:Q2176371",
+            "tv:Q2385373",
+            "tv:Q2431690",
+            "tv:Q2484097",
+            "tv:Q2559315",
+            "tv:Q3065120",
+            "tv:Q3080482",
+            "tv:Q3219953",
+            "tv:Q4142160",
+            "tv:Q4176031",
+            "tv:Q4184557",
+            "tv:Q5422321",
+            "tv:Q5436973",
+            "tv:Q5177132",
+            "tv:Q5519770",
+            "tv:Q5655787",
+            "tv:Q6517982",
+            "tv:Q6657456",
+            "tv:Q7094164",
+            "tv:Q7759590",
+            "tv:Q7771970",
+            "tv:Q12269923",
+            "tv:Q12589485",
+            "tv:Q16850062",
+            "tv:Q16325250",
+            "tv:Q13451815",
+            "tv:Q15268213",
+            "tv:Q18636390",
+            "tv:Q21709945",
+            "tv:Q21715203",
+            "tv:Q20639230",
+            "tv:Q20856898",
+            "tv:Q25351803",
+            "tv:Q26208760",
+            "tv:Q23952367",
+            "tv:Q24856511",
+            "tv:Q31836879",
+            "tv:Q27965168",
+            "tv:Q28443619",
+            "tv:Q47465929",
+            "tv:Q65043898",
+            "tv:Q70481824",
+            "tv:Q85848000",
+            "tv:Q87324303",
+            "tv:Q97176232",
+            "tv:Q110734341",
+            "tv:Q120495966",
+            "tv:Q122740095",
+            "tv:Q125145972",
+            "tv:Q1037376",
+            "tv:Q486232",
+            "tv:Q546099",
+            "tv:Q695193",
+            "tv:Q169568",
+            "tv:Q483963",
+            "tv:Q2589485",
+            "tv:Q2552473",
+            "tv:Q3663706",
+            "tv:Q4919182",
+            "tv:Q1298842",
+            "tv:Q1513736",
+            "tv:Q7408599",
+            "tv:Q29469795",
+            "tv:Q56276004",
+            "tv:Q48903767",
+            "tv:Q66821110",
+            "tv:Q102003275",
+            "tv:Q332909",
+            "tv:Q467506",
+            "tv:Q470830",
+            "tv:Q495641",
+            "tv:Q495698",
+            "tv:Q520388",
+            "tv:Q550267",
+            "tv:Q605957",
+            "tv:Q609711",
+            "tv:Q1145145",
+            "tv:Q666799",
+            "tv:Q687284",
+            "tv:Q687295",
+            "tv:Q694243",
+            "tv:Q702422",
+            "tv:Q746908",
+            "tv:Q1279825",
+            "tv:Q1307433",
+            "tv:Q819092",
+            "tv:Q819428",
+            "tv:Q899556",
+            "tv:Q951562",
+            "tv:Q978283",
+            "tv:Q1068710",
+            "tv:Q3243445",
+            "tv:Q2029180",
+            "tv:Q2069800",
+            "tv:Q2298323",
+            "tv:Q2502851",
+            "tv:Q2629355",
+            "tv:Q2791134",
+            "tv:Q1498075",
+            "tv:Q1535987",
+            "tv:Q1739004",
+            "tv:Q1847389",
+            "tv:Q4261412",
+            "tv:Q4744595",
+            "tv:Q5231565",
+            "tv:Q7759591",
+            "tv:Q7997397",
+            "tv:Q12603085",
+            "tv:Q12410575",
+            "tv:Q16963565",
+            "tv:Q15067038",
+            "tv:Q15995530",
+            "tv:Q18702174",
+            "tv:Q20899617",
+            "tv:Q23905882",
+            "tv:Q30947397",
+            "tv:Q97420413",
+            "tv:Q497935",
+            "tv:Q588800",
+            "tv:Q696289",
+            "tv:Q160896",
+            "tv:Q164304",
+            "tv:Q54969",
+            "tv:Q846222",
+            "tv:Q865612",
+            "tv:Q431286",
+            "tv:Q61098943",
+            "tv:Q21141",
+            "tv:Q52497",
+            "tv:Q92096",
+            "tv:Q119179",
+            "tv:Q506074",
+            "tv:Q325084",
+            "tv:Q327762",
+            "tv:Q767159",
+            "tv:Q463700",
+            "tv:Q676924",
+            "tv:Q702432",
+            "tv:Q909037",
+            "tv:Q1070304",
+            "tv:Q1122661",
+            "tv:Q1124647",
+            "tv:Q1149921",
+            "tv:Q2072393",
+            "tv:Q2421659",
+            "tv:Q2672940",
+            "tv:Q3567653",
+            "tv:Q14289530",
+            "tv:Q23136778",
+            "tv:xt6-the-real-world",
+            "tv:xt6-das-sommerhaus-der-stars",
+            "tv:xt6-de-gouden-kooi",
+            "tv:xt6-a-fazenda",
+            "tv:xt9-house-of-villains",
+            "tv:xt7-the-challenge-tv-series",
+            "tv:xt9-zadruga",
+            "tv:xt9-la-mansion-vip",
+            "tv:xt9-valo-vilag",
+            "tv:xt9-vanderpump-villa",
+            "tv:xt9-canada-shore",
+            "tv:xt9-fishtank-live",
+            "tv:xt6-festival-di-sanremo",
+            "tv:xt6-la-academia",
+            "tv:xt6-sa-re-ga-ma-pa",
+            "tv:xt6-popstars-tv-series",
+            "tv:xt6-the-four-battle-for-stardom",
+            "tv:xt6-the-sing-off",
+            "tv:xt6-fame-academy",
+            "tv:xt6-american-song-contest",
+            "tv:xt7-tawag-ng-tanghalan",
+            "tv:xt7-superstar-singer",
+            "tv:xt9-produce-101",
+            "tv:xt9-nashville-star",
+            "tv:xt9-clash-of-the-choirs",
+            "tv:xt-boys-planet",
+            "tv:xt-girls-planet-999",
+            "tv:xu-making-the-band",
+            "tv:xt9-megasztar",
+            "tv:xt9-hidden-singer",
+            "tv:xt9-yo-me-llamo",
+            "tv:xt9-building-the-band",
+            "tv:xu-next-level-chef",
+            "tv:Q118996902",
+            "tv:Q30636436",
+            "tv:Q3929951",
+            "tv:xt9-next-level-baker",
+            "tv:xu-chopped",
+            "tv:xt6-das-perfekte-dinner",
+            "tv:xt6-the-taste-tv-series",
+            "tv:xt6-die-k-chenschlacht",
+            "tv:xt6-great-british-menu",
+            "tv:xu-beat-bobby-flay",
+            "tv:xt6-cutthroat-kitchen",
+            "tv:xt6-guy-s-grocery-games",
+            "tv:xu-worst-cooks-in-america",
+            "tv:xt6-food-network-star",
+            "tv:Q2476852",
+            "tv:Q59242661",
+            "tv:xu-kids-baking-championship",
+            "tv:xt6-holiday-baking-championship",
+            "tv:xt7-my-kitchen-rules",
+            "tv:xt7-cuochi-d-italia",
+            "tv:xt7-4-ristoranti",
+            "tv:xt7-ready-steady-cook",
+            "tv:xt9-halloween-baking-championship",
+            "tv:xt9-spring-baking-championship",
+            "tv:xt9-tournament-of-champions",
+            "tv:xt9-zumbos-just-desserts",
+            "tv:xt9-best-baker-in-america",
+            "tv:xt9-cooks-vs-cons",
+            "tv:xt9-snack-vs-chef",
+            "tv:xt9-school-of-chocolate",
+            "tv:xt9-crime-scene-kitchen",
+            "tv:xt9-baking-impossible",
+            "tv:xt9-cake-wars",
+            "tv:xt9-chefi-la-cutite",
+            "tv:xt9-3-2-1-kuhaj",
+            "tv:xt9-halloween-wars",
+            "tv:xt5-l-isola-dei-famosi",
+            "tv:xt6-ilha-record",
+            "tv:xt7-shipwrecked-tv-series",
+            "tv:xt7-the-island-with-bear-grylls",
+            "tv:xt7-castaway-2000",
+            "tv:xt9-siesta-key",
+            "tv:xt9-ibiza-weekender",
+            "tv:xt9-magaluf-weekender",
+            "tv:xt9-island-of-bryan",
+            "tv:xt9-maui-fever",
+            "tv:xt9-island-hunters",
+            "tv:xt9-virgin-island",
+            "tv:xt6-first-dates-british-tv-series",
+            "tv:xt6-the-dating-game",
+            "tv:xt5-blind-date-british-tv-series",
+            "tv:xt6-uomini-e-donne",
+            "tv:xt6-farmer-wants-a-wife",
+            "tv:xt6-lang-leve-de-liefde",
+            "tv:xt6-splitsvilla",
+            "tv:xt6-enamor-ndonos",
+            "tv:xt6-dating-naked",
+            "tv:xt6-take-me-out-british-tv-series",
+            "tv:Q111511194",
+            "tv:Q61742231",
+            "tv:xt6-herzblatt",
+            "tv:Q97474347",
+            "tv:xt7-the-millionaire-matchmaker",
+            "tv:xt7-hotel-romantiek",
+            "tv:xt9-rock-of-love",
+            "tv:xt9-dated-and-related",
+            "tv:xt9-joe-millionaire",
+            "tv:xt9-parental-control",
+            "tv:xt9-date-my-mom",
+            "tv:xt9-elimidate",
+            "tv:xt9-love-connection",
+            "tv:xt9-celebs-go-dating",
+            "tv:xt9-fboy-island",
+            "tv:xt9-heart-signal",
+            "tv:xt9-jewish-matchmaking",
+            "tv:Q50487236",
+            "tv:xt9-down-for-love",
+            "tv:xt9-12-corazones",
+            "tv:xt6-road-rules",
+            "tv:xt6-driving-school-british-tv-series",
+            "tv:xt6-changing-rooms",
+            "tv:xt6-airport-british-tv-series",
+            "tv:Q7689636",
+            "tv:Q1595930",
+            "tv:xt7-judge-judy",
+            "tv:xt7-sylvania-waters",
+            "tv:xt7-animal-hospital",
+            "tv:xt9-ground-force",
+            "tv:xt9-the-cruise",
+            "tv:xt9-the-1900-house",
+            "tv:xt9-real-stories-highway-patrol",
+            "tv:xt9-trauma-life-in-the-er",
+            "tv:xt9-a-wedding-story",
+            "tv:xt9-a-baby-story",
+            "tv:xt5-undercover-boss",
+            "tv:xt6-eurovision-song-contest",
+            "tv:xt6-the-osbournes",
+            "tv:xt6-mtv-roadies",
+            "tv:xt7-laguna-beach-the-real-orange-county",
+            "tv:xt9-junior-eurovision",
+            "tv:xt9-melodifestivalen",
+            "tv:xt9-benidorm-fest",
+            "tv:Q557913",
+            "tv:xt-physical-100",
+            "tv:xt5-towie",
+            "tv:xt9-16-and-pregnant",
+            "tv:xt9-bar-rescue",
+            "tv:xt9-hoarders",
+            "tv:xt9-love-after-lockup",
+            "tv:xt9-outlast-tv"
+          ],
+          "obvious": [
+            "tv:Q549337"
+          ],
+          "top": [
+            "tv:Q549337",
+            "tv:xt2-love-island",
+            "tv:Q28856068",
+            "tv:Q152108"
+          ],
+          "obviousName": "Big Brother",
+          "says": {
+            "tv:Q79784": "A sitcom, not a reality show.",
+            "tv:Q8539": "A sitcom, not a reality show.",
+            "tv:Q147235": "A sitcom, not a reality show.",
+            "tv:Q16756": "A sitcom, not a reality show.",
+            "tv:Q23831": "A sitcom, not a reality show.",
+            "tv:Q30014613": "A sitcom, not a reality show.",
+            "tv:Q23733": "A sitcom, not a reality show.",
+            "tv:Q844059": "A sitcom, not a reality show.",
+            "tv:Q465472": "A sitcom, not a reality show.",
+            "tv:Q3013": "A sitcom, not a reality show.",
+            "tv:Q189267": "A sitcom, not a reality show.",
+            "tv:Q32488": "A sitcom, not a reality show.",
+            "tv:Q20714712": "A sitcom, not a reality show.",
+            "tv:Q623222": "A sitcom, not a reality show.",
+            "tv:Q4533": "A sitcom, not a reality show.",
+            "tv:Q659653": "A sitcom, not a reality show.",
+            "tv:Q242596": "A sitcom, not a reality show.",
+            "tv:Q13417244": "A sitcom, not a reality show.",
+            "tv:Q208072": "A sitcom, not a reality show.",
+            "tv:Q912467": "A sitcom, not a reality show.",
+            "tv:Q754334": "A cartoon, not a reality show."
+          }
+        },
+        {
+          "text": "Name a TV singing competition. Sing for it.",
+          "short": "A singing competition",
+          "seconds": 25,
+          "accept": [
+            "tv:Q201052",
+            "tv:Q4115772",
+            "tv:Q4431988",
+            "tv:Q56276004",
+            "tv:xt6-eurovision-song-contest",
+            "tv:xt6-festival-di-sanremo",
+            "tv:Q470830",
+            "tv:Q3663706",
+            "tv:Q10859368",
+            "tv:xt6-la-academia",
+            "tv:xt6-sa-re-ga-ma-pa",
+            "tv:xt6-popstars-tv-series",
+            "tv:Q15283528",
+            "tv:xt6-the-four-battle-for-stardom",
+            "tv:xt6-the-sing-off",
+            "tv:xt6-fame-academy",
+            "tv:xt6-american-song-contest",
+            "tv:Q687284",
+            "tv:Q8327345",
+            "tv:Q60714712",
+            "tv:xt7-tawag-ng-tanghalan",
+            "tv:xt7-superstar-singer",
+            "tv:xt9-produce-101",
+            "tv:xt9-nashville-star",
+            "tv:xt9-junior-eurovision",
+            "tv:xt9-melodifestivalen",
+            "tv:xt9-benidorm-fest",
+            "tv:xt9-clash-of-the-choirs",
+            "tv:Q13565420",
+            "tv:Q61098943",
+            "tv:xt-boys-planet",
+            "tv:xt-girls-planet-999",
+            "tv:Q486232",
+            "tv:xu-making-the-band",
+            "tv:xt9-megasztar",
+            "tv:xt9-hidden-singer",
+            "tv:xt9-yo-me-llamo",
+            "tv:xt9-building-the-band"
+          ],
+          "obvious": [
+            "tv:Q201052",
+            "tv:Q4115772"
+          ],
+          "top": [
+            "American Idol",
+            "The Voice",
+            "The X Factor",
+            "The Masked Singer",
+            "Eurovision Song Contest",
+            "Festival di Sanremo",
+            "Amici di Maria De Filippi",
+            "Operación Triunfo"
+          ],
+          "obviousName": "American Idol",
+          "says": {
+            "tv:Q2674710": "Dancing, not singing."
+          },
+          "closed": true
+        },
+        {
+          "text": "Tell me a cooking competition where Gordon Ramsay is a judge. Hot kitchen.",
+          "short": "Judged by Gordon Ramsay",
+          "seconds": 25,
+          "accept": [
+            "tv:Q1012139",
+            "tv:Q5861276",
+            "tv:xu-next-level-chef",
+            "tv:Q118996902",
+            "tv:Q30636436",
+            "tv:Q3929951",
+            "tv:xt9-next-level-baker"
+          ],
+          "obvious": [
+            "tv:Q1012139",
+            "tv:Q5861276"
+          ],
+          "top": [
+            "Hell's Kitchen",
+            "MasterChef",
+            "Next Level Chef",
+            "Gordon Ramsay's Food Stars",
+            "Culinary Genius",
+            "Ramsay's Best Restaurant"
+          ],
+          "obviousName": "Hell's Kitchen",
+          "says": {
+            "tv:xu-24-hours-to-hell-and-back": "He fixes restaurants there. Nobody competes.",
+            "tv:xu-gordon-ramsay-uncharted": "He travels and cooks there. No contest.",
+            "tv:Q2531243": "He fixes restaurants there. Nobody competes.",
+            "tv:Q1252173": "He fixes hotels there. Nobody competes.",
+            "tv:xu-the-f-word-tv-series": "He presents it. No judging panel.",
+            "tv:Q1538095": "He fixes restaurants there. Nobody competes."
+          },
+          "closed": true
+        },
+        {
+          "text": "Give me a cooking competition on TV. Aprons on.",
+          "short": "A cooking competition",
+          "seconds": 25,
+          "accept": [
+            "tv:Q5861276",
+            "tv:Q1012139",
+            "tv:xu-next-level-chef",
+            "tv:Q118996902",
+            "tv:Q30636436",
+            "tv:xt2-the-great-british-bake-off",
+            "tv:Q2298323",
+            "tv:xu-chopped",
+            "tv:Q50573334",
+            "tv:Q1307433",
+            "tv:Q3007574",
+            "tv:xt6-das-perfekte-dinner",
+            "tv:xt6-the-taste-tv-series",
+            "tv:xt6-die-k-chenschlacht",
+            "tv:xt6-great-british-menu",
+            "tv:Q819428",
+            "tv:xu-beat-bobby-flay",
+            "tv:xt6-cutthroat-kitchen",
+            "tv:xt6-guy-s-grocery-games",
+            "tv:xu-worst-cooks-in-america",
+            "tv:xt6-food-network-star",
+            "tv:xt2-is-it-cake",
+            "tv:Q2476852",
+            "tv:Q59242661",
+            "tv:xu-kids-baking-championship",
+            "tv:xt6-holiday-baking-championship",
+            "tv:Q3929951",
+            "tv:xt7-my-kitchen-rules",
+            "tv:xt7-cuochi-d-italia",
+            "tv:xt7-4-ristoranti",
+            "tv:xt7-ready-steady-cook",
+            "tv:xt9-halloween-baking-championship",
+            "tv:xt9-spring-baking-championship",
+            "tv:xt9-tournament-of-champions",
+            "tv:xt9-zumbos-just-desserts",
+            "tv:xt9-best-baker-in-america",
+            "tv:xt9-cooks-vs-cons",
+            "tv:xt9-snack-vs-chef",
+            "tv:xt9-school-of-chocolate",
+            "tv:xt9-crime-scene-kitchen",
+            "tv:xt9-baking-impossible",
+            "tv:xt9-cake-wars",
+            "tv:xt-culinary-class-wars",
+            "tv:xt9-next-level-baker",
+            "tv:xt9-chefi-la-cutite",
+            "tv:xt9-3-2-1-kuhaj",
+            "tv:xt9-halloween-wars"
+          ],
+          "obvious": [
+            "tv:Q5861276"
+          ],
+          "top": [
+            "MasterChef",
+            "Hell's Kitchen",
+            "Next Level Chef",
+            "Gordon Ramsay's Food Stars",
+            "Culinary Genius",
+            "The Great British Bake Off",
+            "Top Chef",
+            "Chopped"
+          ],
+          "obviousName": "MasterChef",
+          "says": {
+            "tv:xt4-ink-master": "Tattoos, not food.",
+            "tv:xu-diners-drive-ins-and-dives": "A food trip, not a contest.",
+            "tv:Q2531243": "He fixes restaurants there. Nobody competes.",
+            "tv:Q2421659": "A bakery at work, not a contest."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a reality show set on an island. Sunscreen on.",
+          "short": "On an island",
+          "seconds": 25,
+          "accept": [
+            "tv:Q28856068",
+            "tv:xt2-love-island",
+            "tv:Q2327946",
+            "tv:xt5-l-isola-dei-famosi",
+            "tv:xt6-ilha-record",
+            "tv:Q91015222",
+            "tv:xt7-shipwrecked-tv-series",
+            "tv:xt7-the-island-with-bear-grylls",
+            "tv:xt7-castaway-2000",
+            "tv:Q17104499",
+            "tv:xt9-siesta-key",
+            "tv:xt9-ibiza-weekender",
+            "tv:xt9-magaluf-weekender",
+            "tv:xt9-island-of-bryan",
+            "tv:xt9-maui-fever",
+            "tv:xt9-island-hunters",
+            "tv:Q25351803",
+            "tv:xt9-virgin-island"
+          ],
+          "obvious": [
+            "tv:Q28856068",
+            "tv:xt2-love-island"
+          ],
+          "top": [
+            "Survivor",
+            "Love Island",
+            "Temptation Island",
+            "L'isola dei famosi",
+            "Ilha Record",
+            "Too Hot to Handle",
+            "Shipwrecked",
+            "The Island with Bear Grylls"
+          ],
+          "obviousName": "Survivor",
+          "says": {
+            "tv:Q16156071": "A beach villa, not an island.",
+            "tv:Q23567": "A drama, not reality.",
+            "tv:Q1395913": "A drama, not reality.",
+            "tv:xt2-i-m-a-celebrity-get-me-out-of-here": "A jungle, not an island.",
+            "tv:xt5-ich-bin-ein-star-holt-mich-hier-raus": "A jungle, not an island.",
+            "tv:Q1141741": "A sitcom, not a reality show.",
+            "tv:xt4-bachelor-in-paradise": "A beach in Mexico, not an island.",
+            "tv:xt4-paradise-hotel": "A resort, not an island.",
+            "tv:Q754334": "A cartoon, not a reality show."
+          },
+          "closed": true
+        },
+        {
+          "text": "Think of a show where Simon Cowell has been a judge. Mean, but fair.",
+          "short": "Judged by Simon Cowell",
+          "seconds": 25,
+          "accept": [
+            "tv:Q201052",
+            "tv:Q4431988",
+            "tv:Q467561"
+          ],
+          "obvious": [
+            "tv:Q201052",
+            "tv:Q4431988"
+          ],
+          "top": [
+            "American Idol",
+            "The X Factor",
+            "America's Got Talent"
+          ],
+          "obviousName": "American Idol",
+          "says": {
+            "tv:Q8070684": "Not his panel.",
+            "tv:xt6-popstars-tv-series": "Not his panel.",
+            "tv:Q4115772": "He was never a coach there.",
+            "tv:Q2674710": "Not his panel.",
+            "tv:Q56276004": "Not his panel."
+          },
+          "closed": true,
+          "face": "smirk"
+        },
+        {
+          "text": "What's a dating show on TV? Swipe left.",
+          "short": "A dating show",
+          "seconds": 25,
+          "accept": [
+            "tv:Q700722",
+            "tv:xt2-love-island",
+            "tv:Q85846472",
+            "tv:xt6-first-dates-british-tv-series",
+            "tv:xt6-the-dating-game",
+            "tv:xt5-blind-date-british-tv-series",
+            "tv:xt4-married-at-first-sight",
+            "tv:xt6-uomini-e-donne",
+            "tv:xt6-farmer-wants-a-wife",
+            "tv:xt6-lang-leve-de-liefde",
+            "tv:xt6-splitsvilla",
+            "tv:xt6-enamor-ndonos",
+            "tv:xt4-are-you-the-one",
+            "tv:xt6-dating-naked",
+            "tv:Q23905882",
+            "tv:xt6-take-me-out-british-tv-series",
+            "tv:Q111511194",
+            "tv:xt4-perfect-match",
+            "tv:xt-single-s-inferno",
+            "tv:Q24037129",
+            "tv:Q91015222",
+            "tv:Q2327946",
+            "tv:xt4-paradise-hotel",
+            "tv:Q16156071",
+            "tv:Q61742231",
+            "tv:xt4-love-on-the-spectrum",
+            "tv:xt6-herzblatt",
+            "tv:Q97474347",
+            "tv:xt7-the-millionaire-matchmaker",
+            "tv:xt8-catfish-the-tv-show",
+            "tv:Q1427572",
+            "tv:xt7-hotel-romantiek",
+            "tv:xt9-rock-of-love",
+            "tv:xt9-dated-and-related",
+            "tv:xt9-joe-millionaire",
+            "tv:xt9-parental-control",
+            "tv:xt9-date-my-mom",
+            "tv:xt9-elimidate",
+            "tv:xt9-love-connection",
+            "tv:xt9-celebs-go-dating",
+            "tv:xt9-fboy-island",
+            "tv:xt9-heart-signal",
+            "tv:xt9-jewish-matchmaking",
+            "tv:Q1655223",
+            "tv:Q569491",
+            "tv:Q50487236",
+            "tv:xt9-down-for-love",
+            "tv:xt9-12-corazones"
+          ],
+          "obvious": [
+            "tv:Q700722",
+            "tv:xt2-love-island"
+          ],
+          "top": [
+            "The Bachelor",
+            "Love Island",
+            "Love Is Blind",
+            "First Dates",
+            "The Dating Game",
+            "Blind Date",
+            "Married at First Sight",
+            "Uomini e donne"
+          ],
+          "obviousName": "The Bachelor",
+          "closed": true
+        },
+        {
+          "text": "Name a reality show that started in the 1990s. Ancient TV.",
+          "short": "Started in the 1990s",
+          "seconds": 25,
+          "accept": [
+            "tv:Q549337",
+            "tv:Q28856068",
+            "tv:xt6-the-real-world",
+            "tv:xt6-road-rules",
+            "tv:Q5861276",
+            "tv:xt6-popstars-tv-series",
+            "tv:xt6-driving-school-british-tv-series",
+            "tv:xt6-changing-rooms",
+            "tv:xt6-airport-british-tv-series",
+            "tv:xt6-uomini-e-donne",
+            "tv:xt6-sa-re-ga-ma-pa",
+            "tv:Q1307433",
+            "tv:Q7689636",
+            "tv:Q909037",
+            "tv:Q1595930",
+            "tv:xt7-judge-judy",
+            "tv:xt7-sylvania-waters",
+            "tv:xt7-animal-hospital",
+            "tv:xt7-ready-steady-cook",
+            "tv:xt7-the-challenge-tv-series",
+            "tv:xt9-ground-force",
+            "tv:xt9-the-cruise",
+            "tv:xt9-the-1900-house",
+            "tv:xt9-real-stories-highway-patrol",
+            "tv:xt9-trauma-life-in-the-er",
+            "tv:xt9-a-wedding-story",
+            "tv:xt9-a-baby-story"
+          ],
+          "obvious": [
+            "tv:Q549337",
+            "tv:Q28856068"
+          ],
+          "top": [
+            "Big Brother",
+            "Survivor",
+            "The Real World",
+            "Road Rules",
+            "MasterChef",
+            "Popstars",
+            "Driving School",
+            "Changing Rooms"
+          ],
+          "obviousName": "Big Brother",
+          "says": {
+            "tv:Q482366": "1973. Too early.",
+            "tv:Q687295": "2000. Just too late.",
+            "tv:Q1850352": "2003. Too late.",
+            "tv:xt7-laguna-beach-the-real-orange-county": "2004. Too late.",
+            "tv:Q92096": "A game show, not reality.",
+            "tv:Q3567653": "A game show, not reality.",
+            "tv:xt7-castaway-2000": "2000. Just too late.",
+            "tv:Q797907": "1989. Just too early.",
+            "tv:xt5-blind-date-british-tv-series": "1985. Too early.",
+            "tv:xt6-herzblatt": "1987. Too early.",
+            "tv:Q2327946": "2001. Just too late.",
+            "tv:Q201052": "2002. Too late.",
+            "tv:Q1165712": "2009. Too late.",
+            "tv:xt6-the-osbournes": "2002. Too late.",
+            "tv:Q152108": "2007. Too late.",
+            "tv:Q7997397": "A game show, not reality.",
+            "tv:Q687284": "1983. Too early.",
+            "tv:Q890908": "A talk show, not reality.",
+            "tv:Q1887148": "1987. Too early.",
+            "tv:Q696289": "2003. Too late.",
+            "tv:xu-making-the-band": "2000. Just too late.",
+            "tv:Q79784": "A sitcom, not a reality show.",
+            "tv:Q8539": "A sitcom, not a reality show.",
+            "tv:Q147235": "A sitcom, not a reality show.",
+            "tv:Q16756": "A sitcom, not a reality show.",
+            "tv:Q23831": "A sitcom, not a reality show.",
+            "tv:Q30014613": "A sitcom, not a reality show.",
+            "tv:Q23733": "A sitcom, not a reality show.",
+            "tv:Q844059": "A sitcom, not a reality show.",
+            "tv:Q465472": "A sitcom, not a reality show.",
+            "tv:Q3013": "A sitcom, not a reality show.",
+            "tv:Q189267": "A sitcom, not a reality show.",
+            "tv:Q32488": "A sitcom, not a reality show.",
+            "tv:Q20714712": "A sitcom, not a reality show.",
+            "tv:Q623222": "A sitcom, not a reality show.",
+            "tv:Q4533": "A sitcom, not a reality show.",
+            "tv:Q659653": "A sitcom, not a reality show.",
+            "tv:Q242596": "A sitcom, not a reality show.",
+            "tv:Q13417244": "A sitcom, not a reality show.",
+            "tv:Q208072": "A sitcom, not a reality show.",
+            "tv:Q912467": "A sitcom, not a reality show.",
+            "tv:Q754334": "A cartoon, not a reality show.",
+            "tv:xt4-real-housewives": "2006. Too late.",
+            "tv:Q7759590": "2008. Too late.",
+            "tv:Q7759591": "2010. Too late.",
+            "tv:Q111160190": "2022. Too late.",
+            "tv:Q700722": "2002. Too late.",
+            "tv:Q3278334": "2003. Too late.",
+            "tv:Q499767": "A game show, not reality.",
+            "tv:Q506074": "A game show, not reality.",
+            "tv:Q5231565": "A game show, not reality.",
+            "tv:Q164304": "A game show, not reality.",
+            "tv:Q60096": "2001. Too late.",
+            "tv:Q31426": "2003. Too late.",
+            "tv:xt2-i-m-a-celebrity-get-me-out-of-here": "2002. Too late.",
+            "tv:Q467561": "2006. Too late.",
+            "tv:Q556444": "2007. Too late.",
+            "tv:Q4115772": "2010. Too late.",
+            "tv:Q4431988": "2004. Too late.",
+            "tv:Q2674710": "2004. Too late.",
+            "tv:xt2-love-island": "2005. Too late.",
+            "tv:Q13979": "A sketch show, not reality."
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      ],
+      "route": [
+        "tv:Q1165712",
+        "tv:Q56276004",
+        "tv:xu-next-level-chef",
+        "tv:Q2298323",
+        "tv:xt2-love-island",
+        "tv:Q467561",
+        "tv:Q700722",
+        "tv:Q549337"
+      ],
+      "routeNames": [
+        "Jersey Shore",
+        "The Masked Singer",
+        "Next Level Chef",
+        "Top Chef",
+        "Love Island",
+        "America's Got Talent",
+        "The Bachelor",
+        "Big Brother"
+      ],
+      "v": 2
+    }
+  }
+}

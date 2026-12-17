@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 57,
+  "sourceDate": "2026-12-16",
+  "sourceUrl": "https://headcountgame.com/archive/57",
+  "payload": {
+    "date": "2026-12-16",
+    "party": {
+      "date": "2026-12-16",
+      "number": 57,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Do you turn on a light to go to the bathroom at night?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            57,
+            43
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which everyday noise annoys you most?",
+          "options": [
+            "Loud chewing",
+            "Someone else’s alarm",
+            "Snoring",
+            "Leaf blowers"
+          ],
+          "crowd": [
+            53,
+            22,
+            18,
+            7
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How old were you the last time you wet the bed? (your best guess)",
+          "unit": "years old",
+          "median": 7
+        },
+        {
+          "type": "underdog",
+          "text": "Best time for a meeting?",
+          "options": [
+            "Late morning",
+            "After lunch",
+            "Early morning",
+            "End of day"
+          ],
+          "crowd": [
+            64,
+            21,
+            12,
+            3
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "On the highway you drive...",
+          "options": [
+            "A bit over",
+            "Way over",
+            "At the limit",
+            "Under the limit"
+          ],
+          "crowd": [
+            70,
+            17,
+            11,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}

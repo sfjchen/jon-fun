@@ -1,0 +1,149 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 909,
+  "sourceDate": "2026-12-17",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December17.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-17-scanagatta",
+        "title": "Her Brother's Place",
+        "name": "Genoa, Italy",
+        "showTriviaPicture": "./assets/December17/francesca1.jpeg",
+        "credit": "G. Lombroso / Public domain",
+        "p2": "./assets/December17/francesca1.jpeg",
+        "c2": "G. Lombroso / Public domain",
+        "p3": "./assets/December17/francesca1.jpeg",
+        "c3": "G. Lombroso / Public domain",
+        "p4": "./assets/December17/francesca2.jpeg",
+        "c4": "Bbruno / Public domain",
+        "p5": "./assets/December17/francesca2.jpeg",
+        "c5": "Bbruno / Public domain",
+        "lat": 44.4056,
+        "lng": 8.9463,
+        "labelLat": 52,
+        "labelLng": 70,
+        "trivia": "Francesca Scanagatta, born August 1, 1776, in Milan, Italy (then part of the Habsburg Empire). Her father wanted his son (her brother), Giacomo, to become a military officer. Francesca was supposed to go to a convent. But Giacomo had no interest in the military, and Francesca definitely didn't want to go to a convent.(p)In 1794, her father arranged for Giacomo to enroll in the prestigious Theresian Military Academy in Austria, and for Francesca to live with a wealthy widow in Vienna. For safety on the journey, Francesca was dressed as a boy.(p)But Giacomo became ill, and Francesca saw her opportunity. She took her brother's place at the academy, calling herself Francesco Scanagatta. She was 17.(p)For the next 2½ years, Francesca studied math, fortifications, artillery, military tactics, and weapons. When her father discovered what she'd done, he traveled to the academy to persuade her to leave. But her instructors spoke so highly of 'Francesco' that her father eventually relented.(p)In January 1797, Francesca graduated and became an officer in the Austrian army. She spent almost three years moving from garrison to garrison, then asked to be sent to the front. In December 1799, she led an attack on the village of Barbagelata, near Genoa, and held it while the rest of the army retreated. Three months later she was promoted to lieutenant.(p)Then her father reported her to the army. She was sent home in June 1800, and honorably discharged. The emperor granted her a lieutenant's pension.(p)The Theresian Military Academy was founded in 1751. Francesca was the only woman to graduate between 1751 and 2003.",
+        "sources": [
+          "https://centrostudisea.it/ammentu/article/download/489/506/747",
+          "https://orf.at/stories/3103267/",
+          "https://en.wikipedia.org/wiki/Franziska_Scanagatta"
+        ]
+      },
+      {
+        "id": "2026-12-17-sampson",
+        "title": "Private Shurtleff",
+        "name": "Plymouth Rock, Massachusetts, USA",
+        "showTriviaPicture": "./assets/December17/deborah1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December17/deborah1.jpeg",
+        "c2": "Wikipedia",
+        "p3": "./assets/December17/deborah2.jpeg",
+        "c3": "Mount Vernon",
+        "p4": "./assets/December17/deborah2.jpeg",
+        "c4": "Mount Vernon",
+        "lat": 41.9584,
+        "lng": -70.662,
+        "labelLat": 40,
+        "labelLng": -115,
+        "focusOnMe": 1,
+        "trivia": "Deborah Sampson, born December 17, 1760, in Plympton, Massachusetts. Her family was extremely poor and her father abandoned the family. When she was 10, she was indentured out to be a servant on a farm. She taught herself to read and write, and when her service ended, she became a school teacher and a weaver. (p)In 1782, America was still fighting for independence. Deborah wanted to join the army ... but women weren't allowed. She cut her hair, dressed as a man, and called herself Robert Shurtleff. She tried to enlist, but someone in her town recognized her ... so, she went to a town 40 miles (64 km) away, and enlisted there. (p)She joined the 4th Massachusetts Regiment ... which was no walk in the park. This was a frontline infantry unit that spent years marching, freezing, and fighting. Light infantry fought in front of the main line of troops, and those selected had to be strong, fast, and reliable under pressure.(p)In a skirmish near Tarrytown, she took a sword cut to the head and a musket ball to the thigh. Terrified a doctor would discover her, she hid the leg wound and returned to duty. The musket ball stayed in her leg for the rest of her life. Her secret finally came out in 1783 after she fell seriously ill and a doctor noticed.(p)She received an honorable discharge that October. Years later, with Paul Revere's help, she would receive a military pension.",
+        "sources": [
+          "https://archive.org/details/femalereviewlife00mann_0",
+          "https://www.masshist.org/database/326",
+          "https://en.wikipedia.org/wiki/Deborah_Sampson"
+        ]
+      },
+      {
+        "id": "2026-12-17-birka",
+        "title": "The Birka Warrior",
+        "name": "Västerås, Sweden",
+        "showTriviaPicture": "./assets/December17/birka1.jpeg",
+        "credit": "Evald Hansen / Public domain",
+        "p2": "./assets/December17/birka1.jpeg",
+        "c2": "Evald Hansen / Public domain",
+        "p3": "./assets/December17/birka1.jpeg",
+        "c3": "Evald Hansen / Public domain",
+        "p4": "./assets/December17/birka2.jpeg",
+        "c4": "The Swedish History Museum / CC BY 2.0",
+        "p5": "./assets/December17/birka2.jpeg",
+        "c5": "The Swedish History Museum / CC BY 2.0",
+        "lat": 59.6173,
+        "lng": 16.5422,
+        "labelLat": 45,
+        "labelLng": -40,
+        "trivia": "Deborah's story made me wonder about the history of women in combat. There are dozens of epic stories ... but there's only room for 5!(p)In 1878, a Swedish archaeologist named Hjalmar Stolpe was excavating Viking graves at Birka, an ancient trading settlement on an island ~20 miles (30 km) west of Stockholm, Sweden. In one grave, dating to ~950 CE, he found a person buried with a sword, an axe, a spear, arrows, two shields, and two horses (one of them was a stallion). There were also board game pieces ... for military strategy?(p)There were ~1,100 excavated graves here. 7% of them had weapons. 2% had horses. 1.5% had the board game pieces. And just 2 graves, out of all 1,100, had this full collection of weapons. This was clearly someone important ... perhaps a military commander.(p)For the next 139 years, archaeologists described this grave, Bj 581, as belonging to a high-ranking male Viking warrior. It is a textbook example of a Viking warrior burial. (p)In 2017, a team of Swedish researchers did a DNA test on the skeleton ... this person had 2 X chromosomes, and no Y chromosome. In other words, he ... was a she.(p)We still don't know much about her. Did she fight in battle? Did she command other warriors? Whoever she was, she was buried with one of the most impressive collections of weapons ever found for a Viking warrior. ",
+        "sources": [
+          "https://www.cambridge.org/core/product/7CC691F69FAE51DDE905D27E049FADCD/core-reader",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5724682/",
+          "https://en.wikipedia.org/wiki/Birka_grave_Bj_581"
+        ]
+      },
+      {
+        "id": "2026-12-17-amanirenas",
+        "title": "Kush vs. Rome",
+        "name": "Pyramids of Meroë, Sudan",
+        "orangeText": "Sudan has more pyramids than Egypt.",
+        "showTriviaPicture": "./assets/December17/amanirenas1.jpeg",
+        "credit": "Laurent de Walick / CC BY 2.0",
+        "p2": "./assets/December17/amanirenas1.jpeg",
+        "c2": "Laurent de Walick / CC BY 2.0",
+        "p3": "./assets/December17/amanirenas1.jpeg",
+        "c3": "Laurent de Walick / CC BY 2.0",
+        "p4": "./assets/December17/amanirenas2.jpeg",
+        "c4": "Chapman & Dunham, 1952 / Public domain",
+        "p5": "./assets/December17/amanirenas3.jpeg",
+        "c5": "Paul Hudson / CC BY 2.0",
+        "lat": 16.9362,
+        "lng": 33.7511,
+        "labelLat": 10,
+        "labelLng": 15,
+        "trivia": "Amanirenas, the warrior queen. She ruled the Kingdom of Kush, in what is now Sudan, more than 2,000 years ago. The Kushites were an ancient African civilization with its own pyramids, temples, and powerful queens. In ~30 BCE, Rome conquered Egypt, and now the Roman Empire was right up against Kush's northern border.(p)In 25 BCE, while Roman troops were fighting elsewhere, Amanirenas led her forces north into Roman-controlled Egypt. They attacked several towns, captured prisoners, and carried off statues of the Roman emperor Augustus. One of those statues was made of bronze, and the Kushites cut off its head.(p)Rome struck back. The Roman governor of Egypt, Gaius Petronius, marched south, defeated Kushite forces, and razed Napata, one of Kush's most important cities. Amanirenas refused to surrender, and the fighting continued.(p)Eventually, Kushite ambassadors traveled to meet Augustus on the Greek island of Samos. In ~21 BCE, they negotiated a peace treaty. Rome withdrew from much of the territory it had captured, and Kush stayed independent. For the next several hundred years, the border was relatively peaceful.(p)That bronze statue of Augustus? The Kushites had carried its severed head all the way back to their capital, Meroë, and buried it beneath the steps of a temple. Everyone entering the temple was walking on the Roman emperor's face. It wasn't discovered until 1910, when archaeologists dug up the head, nearly 2,000 years later.",
+        "sources": [
+          "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17A3*.html",
+          "https://en.wikipedia.org/wiki/Mero%C3%AB_Head",
+          "https://en.wikipedia.org/wiki/Amanirenas"
+        ]
+      },
+      {
+        "id": "2026-12-17-malahayati",
+        "title": "The Widows' Army",
+        "name": "Banda Aceh, Sumatra, Indonesia",
+        "showTriviaPicture": "./assets/December17/aceh1.jpeg",
+        "credit": "Wildlife Conservation Society Indonesia",
+        "p2": "./assets/December17/aceh2.jpeg",
+        "c2": "Unknown Author / Perpusnas / CC BY 4.0",
+        "p3": "./assets/December17/aceh2.jpeg",
+        "c3": "Unknown Author / Perpusnas / CC BY 4.0",
+        "lat": 5.55,
+        "lng": 95.3175,
+        "labelLat": 30,
+        "labelLng": 135,
+        "trivia": "In the 1500s, Aceh, on the northern tip of Sumatra (now Indonesia), was a rich spice kingdom, and it was constantly at war with the Portuguese. Everyone wanted the black pepper that grew here. Aceh had a powerful navy ... and it was commanded by a woman.(p)How much of her story is true? We know for sure that in 1599, Aceh's admiral was a woman. We think her name was Malahayati, and that she was born ~1550 into a family of naval officers. She married a naval officer, and in ~1586, he was killed at the Battle of Haru Bay, against the Portuguese.(p)Malahayati was not the only widow. There were many women in Aceh whose husbands had also been killed in battle. She organized an all-female fighting force called the Inong Balee ... \"the Widows' Army\". (p)Thousands of women joined. They learned to fight aboard warships and how to defend Aceh's coastline. Malahayati became their commander, and eventually, she rose to the rank of admiral.(p)We know about her because of John Davis, an English navigator piloting two Dutch ships into Aceh in 1599. The Acehnese attacked and killed the Dutch commander. Davis escaped and wrote it all down, \"A woman is his Admiral, for he will trust no men.\"(n)(n)In 2017, Indonesia declared Malahayati a National Hero.",
+        "sources": [
+          "https://franpritchett.com/00generallinks/kerr/vol07chap09sect09to10.html",
+          "https://www.thejakartapost.com/life/2017/11/11/getting-to-know-the-newly-named-national-heroes.html",
+          "https://en.wikipedia.org/wiki/Keumalahayati"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-17-sampson",
+      "2026-12-17-birka",
+      "2026-12-17-amanirenas",
+      "2026-12-17-malahayati",
+      "2026-12-17-scanagatta"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 20,
+  "sourceDate": "2026-12-17",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "lang-atlantic-congo-languages",
+          "name": "Atlantic-Congo languages",
+          "definition": "Languages of the Atlantic-Congo family (Swahili, Yoruba, Zulu, Wolof and most of Africa's south of the Sahara) for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+          "legend": [
+            "0 per 10,000 km²",
+            "5.6 per 10,000 km² or more"
+          ],
+          "source": "Glottolog",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "population-growth-1975-2000",
+            "name": "Population growth from 1975 to 2000",
+            "definition": "How many times more people lived within about 40 km in 2000 than in 1975.",
+            "legend": [
+              "0.95 times",
+              "2.2 times"
+            ],
+            "source": "GHSL GHS-POP 1975 and 2000, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-atlantic-congo-languages",
+            "name": "Atlantic-Congo languages",
+            "definition": "Languages of the Atlantic-Congo family (Swahili, Yoruba, Zulu, Wolof and most of Africa's south of the Sahara) for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "5.6 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "bean",
+            "name": "Bean fields",
+            "definition": "Share of the land harvested for dry beans, 2020.",
+            "legend": [
+              "0% of the land",
+              "8.7% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "all-oilseeds",
+            "name": "Oil crop fields",
+            "definition": "Share of the land harvested for oil crops: soybeans, groundnuts, rapeseed, sunflowers, oil palm, olives, coconuts, sesame and others, 2020 (a field harvested twice counts twice).",
+            "legend": [
+              "0% of the land",
+              "38% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "lang-indo-european-languages",
+          "name": "Indo-European languages",
+          "definition": "Languages of the Indo-European family (English, Spanish, Russian, Hindi, Persian) for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+          "legend": [
+            "0 per 10,000 km²",
+            "0.88 per 10,000 km² or more"
+          ],
+          "source": "Glottolog",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "currant",
+            "name": "Currant bushes",
+            "definition": "Share of the land harvested for currants, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.19% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-indo-european-languages",
+            "name": "Indo-European languages",
+            "definition": "Languages of the Indo-European family (English, Spanish, Russian, Hindi, Persian) for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "0.88 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "stringbean",
+            "name": "String bean fields",
+            "definition": "Share of the land harvested for string beans, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.12% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "carrotfor",
+            "name": "Fodder carrot fields",
+            "definition": "Share of the land harvested for carrots grown for fodder, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.028% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "named-forests",
+          "name": "Number of named forests",
+          "definition": "Forests with a name on the map in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+          "legend": [
+            "0 per 10,000 km²",
+            "140 per 10,000 km² or more"
+          ],
+          "source": "GeoNames",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "named-forests",
+            "name": "Number of named forests",
+            "definition": "Forests with a name on the map in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "140 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-oto-manguean-languages",
+            "name": "Oto-Manguean languages",
+            "definition": "Languages of the Oto-Manguean family of Mexico (Zapotec, Mixtec, Otomi) for each 10,000 km², each counted where it is mainly spoken (smoothed over about 120 km; a few are no longer spoken).",
+            "legend": [
+              "0 per 10,000 km²",
+              "9.9 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "triticale",
+            "name": "Triticale fields",
+            "definition": "Share of the land harvested for triticale, 2020.",
+            "legend": [
+              "0% of the land",
+              "4.5% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "cattle-per-person",
+            "name": "Cattle per person",
+            "definition": "Cattle for each resident within about 120 km, 2015 cattle and 2025 people.",
+            "legend": [
+              "0",
+              "3 per person or more"
+            ],
+            "source": "GLW4 (FAO) and GHSL",
+            "licence": "CC0 and CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "temperature-range",
+          "name": "Gap between summer highs and winter lows",
+          "definition": "The hottest month's average high minus the coldest month's average low, 1981-2010.",
+          "legend": [
+            "7.8 °C",
+            "57 °C"
+          ],
+          "source": "CHELSA V2.1 (bio7)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "temperature-range",
+            "name": "Gap between summer highs and winter lows",
+            "definition": "The hottest month's average high minus the coldest month's average low, 1981-2010.",
+            "legend": [
+              "7.8 °C",
+              "57 °C"
+            ],
+            "source": "CHELSA V2.1 (bio7)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "names-ingen",
+            "name": "Towns ending in -ingen",
+            "definition": "Share of the towns and villages within about 50 km whose names end in -ingen.",
+            "legend": [
+              "0% of towns",
+              "2.8% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "humidity-dry-month",
+            "name": "Humidity of the driest month",
+            "definition": "Relative humidity of the month with the driest air, 1981-2010.",
+            "legend": [
+              "29%",
+              "78%"
+            ],
+            "source": "CHELSA V2.1 (hurs_min)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "chilleetc",
+            "name": "Chilli and pepper fields",
+            "definition": "Share of the land harvested for green chillies and peppers, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.46% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "growing-season",
+          "name": "Length of the growing season",
+          "definition": "Days a year warm and wet enough for plants to grow, 1981-2010.",
+          "legend": [
+            "0 days",
+            "365 days"
+          ],
+          "source": "CHELSA V2.1 (gsl)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "names-cun",
+            "name": "Towns ending in -cun or -zhuang",
+            "definition": "Share of the towns and villages within about 50 km whose names end in -cun or -zhuang.",
+            "legend": [
+              "0% of towns",
+              "74% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "growing-season",
+            "name": "Length of the growing season",
+            "definition": "Days a year warm and wet enough for plants to grow, 1981-2010.",
+            "legend": [
+              "0 days",
+              "365 days"
+            ],
+            "source": "CHELSA V2.1 (gsl)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "voc-food-paper",
+            "name": "Fumes from food, drink and paper making",
+            "definition": "Tonnes a year of volatile organic compounds (other than methane) from making food, drink and paper (EDGAR sector FOO_PAP), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.34 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "mixedgrain",
+            "name": "Mixed grain fields",
+            "definition": "Share of the land harvested for mixed grains, 2020.",
+            "legend": [
+              "0% of the land",
+              "2.1% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      }
+    ]
+  }
+}

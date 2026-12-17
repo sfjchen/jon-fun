@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 64,
+  "sourceDate": "2026-12-17",
+  "sourceUrl": "https://crowdict.com/archive/64",
+  "payload": {
+    "prompts": [
+      {
+        "id": "fantasy-book-series",
+        "text": "Name a fantasy book series",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Harry Potter",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "The Lord of the Rings",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "A Court of Thorns and Roses",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Percy Jackson & the Olympians",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Twilight",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "The Chronicles of Narnia",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "A Song of Ice and Fire",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "The Wheel of Time",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "The Empyrean",
+            "band": 1
+          },
+          {
+            "aid": 57,
+            "canonical": "Warriors",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.664
+          ],
+          [
+            1,
+            0.118
+          ],
+          [
+            6,
+            0.043
+          ],
+          [
+            2,
+            0.034
+          ],
+          [
+            5,
+            0.024
+          ]
+        ],
+        "others": 0.117
+      },
+      {
+        "id": "baking-ingredient",
+        "text": "Name an ingredient used in baking",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Flour",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Sugar",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Eggs",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Baking Soda",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Butter",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Baking Powder",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Vanilla Extract",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Milk",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Salt",
+            "band": 1
+          },
+          {
+            "aid": 16,
+            "canonical": "Oil",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.722
+          ],
+          [
+            1,
+            0.103
+          ],
+          [
+            2,
+            0.045
+          ],
+          [
+            5,
+            0.025
+          ],
+          [
+            3,
+            0.018
+          ]
+        ],
+        "others": 0.087
+      },
+      {
+        "id": "historical-empire",
+        "text": "Name an empire from history",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Roman Empire",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "British Empire",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Ottoman Empire",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Mongol Empire",
+            "band": 2
+          },
+          {
+            "aid": 21,
+            "canonical": "Egyptian Empire",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Aztec Empire",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Persian Empire",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Byzantine Empire",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Russian Empire",
+            "band": 1
+          },
+          {
+            "aid": 20,
+            "canonical": "French Empire",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.692
+          ],
+          [
+            1,
+            0.089
+          ],
+          [
+            2,
+            0.049
+          ],
+          [
+            3,
+            0.031
+          ],
+          [
+            21,
+            0.015
+          ]
+        ],
+        "others": 0.124
+      },
+      {
+        "id": "mediterranean-island",
+        "text": "Name an island in the Mediterranean Sea",
+        "category": "places",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Sicily",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Cyprus",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Malta",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Crete",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Ibiza",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Sardinia",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Corsica",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Mallorca",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Santorini",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Mykonos",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.312
+          ],
+          [
+            2,
+            0.196
+          ],
+          [
+            7,
+            0.133
+          ],
+          [
+            3,
+            0.105
+          ],
+          [
+            6,
+            0.045
+          ]
+        ],
+        "others": 0.209
+      },
+      {
+        "id": "julia-roberts-film",
+        "text": "Name a movie starring Julia Roberts",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Pretty Woman",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Notting Hill",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Ocean's Eleven",
+            "band": 3
+          },
+          {
+            "aid": 15,
+            "canonical": "Wonder",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Erin Brockovich",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "My Best Friend's Wedding",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Runaway Bride",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Steel Magnolias",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Mystic Pizza",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Eat Pray Love",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.586
+          ],
+          [
+            1,
+            0.148
+          ],
+          [
+            7,
+            0.055
+          ],
+          [
+            15,
+            0.037
+          ],
+          [
+            2,
+            0.034
+          ]
+        ],
+        "others": 0.14
+      },
+      {
+        "id": "raye-song",
+        "text": "Name a song by RAYE",
+        "category": "music",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 2,
+            "canonical": "Where Is My Husband!",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Escapism.",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Prada",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Oscar Winning Tears.",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Bed",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "You Don't Know Me",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Secrets",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Genesis.",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Born Again",
+            "band": 1
+          },
+          {
+            "aid": 41,
+            "canonical": "Joy",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            2,
+            0.486
+          ],
+          [
+            0,
+            0.298
+          ],
+          [
+            6,
+            0.04
+          ],
+          [
+            7,
+            0.023
+          ],
+          [
+            3,
+            0.012
+          ]
+        ],
+        "others": 0.141
+      },
+      {
+        "id": "department-store",
+        "text": "Name a department store, past or present",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 72,
+            "canonical": "Walmart",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Macy's",
+            "band": 3
+          },
+          {
+            "aid": 71,
+            "canonical": "Target",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Sears",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "JCPenney",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Nordstrom",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Kohl's",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Dillard's",
+            "band": 1
+          },
+          {
+            "aid": 70,
+            "canonical": "Kmart",
+            "band": 1
+          },
+          {
+            "aid": 133,
+            "canonical": "Ross",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            72,
+            0.363
+          ],
+          [
+            0,
+            0.207
+          ],
+          [
+            71,
+            0.169
+          ],
+          [
+            4,
+            0.04
+          ],
+          [
+            5,
+            0.028
+          ]
+        ],
+        "others": 0.193
+      },
+      {
+        "id": "tv-series",
+        "text": "Name a television series",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Friends",
+            "band": 4
+          },
+          {
+            "aid": 4,
+            "canonical": "The Office",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Breaking Bad",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Stranger Things",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "The Simpsons",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Game of Thrones",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Seinfeld",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "The Big Bang Theory",
+            "band": 1
+          },
+          {
+            "aid": 17,
+            "canonical": "Family Guy",
+            "band": 1
+          },
+          {
+            "aid": 89,
+            "canonical": "SpongeBob SquarePants",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.366
+          ],
+          [
+            4,
+            0.095
+          ],
+          [
+            3,
+            0.076
+          ],
+          [
+            5,
+            0.047
+          ],
+          [
+            2,
+            0.043
+          ]
+        ],
+        "others": 0.373
+      },
+      {
+        "id": "tv-host",
+        "text": "Name a television presenter or host",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 3,
+            "canonical": "Jimmy Fallon",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Steve Harvey",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Jimmy Kimmel",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Oprah Winfrey",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Ellen DeGeneres",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Conan O'Brien",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Alex Trebek",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Ryan Seacrest",
+            "band": 1
+          },
+          {
+            "aid": 49,
+            "canonical": "Stephen Colbert",
+            "band": 1
+          },
+          {
+            "aid": 150,
+            "canonical": "Ant & Dec",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            3,
+            0.343
+          ],
+          [
+            1,
+            0.187
+          ],
+          [
+            4,
+            0.069
+          ],
+          [
+            0,
+            0.067
+          ],
+          [
+            2,
+            0.039
+          ]
+        ],
+        "others": 0.295
+      },
+      {
+        "id": "musical-term",
+        "text": "Name a musical term used in sheet music",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 20,
+            "canonical": "Note",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Treble clef",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Forte",
+            "band": 3
+          },
+          {
+            "aid": 26,
+            "canonical": "Quarter note",
+            "band": 2
+          },
+          {
+            "aid": 21,
+            "canonical": "Rest",
+            "band": 2
+          },
+          {
+            "aid": 0,
+            "canonical": "Crescendo",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Flat",
+            "band": 1
+          },
+          {
+            "aid": 19,
+            "canonical": "Clef",
+            "band": 1
+          },
+          {
+            "aid": 50,
+            "canonical": "Chord",
+            "band": 1
+          },
+          {
+            "aid": 80,
+            "canonical": "Key",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            20,
+            0.44
+          ],
+          [
+            3,
+            0.058
+          ],
+          [
+            1,
+            0.033
+          ],
+          [
+            26,
+            0.032
+          ],
+          [
+            21,
+            0.028
+          ]
+        ],
+        "others": 0.409
+      }
+    ],
+    "boardVersion": "e510c5a91566"
+  }
+}

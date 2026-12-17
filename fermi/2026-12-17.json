@@ -1,0 +1,33 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 144,
+  "sourceDate": "2026-12-17",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q749",
+        "prompt": "How many new cars, trucks and buses roll off the world's assembly lines every minute?",
+        "unit": "vehicles",
+        "answer": 183,
+        "source": "OICA world production statistics, 2025",
+        "qualifier": "Averaged over 2025, the latest full year."
+      },
+      {
+        "id": "q756",
+        "prompt": "Walmart is the world's biggest private employer. How many people work there worldwide?",
+        "unit": "people",
+        "answer": 2100000,
+        "source": "Walmart annual report, fiscal 2026"
+      },
+      {
+        "id": "q757",
+        "prompt": "Taylor Swift's Eras Tour is the highest-grossing concert tour ever. How much did it make in ticket sales for every minute she was on stage?",
+        "unit": "dollars",
+        "answer": 71500,
+        "source": "The New York Times; Swift's touring company"
+      }
+    ]
+  }
+}

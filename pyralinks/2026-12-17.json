@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-17",
+  "sourceDate": "2026-12-17",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "hear"
+      },
+      {
+        "text": "th",
+        "clue": "floor area in front of a fireplace"
+      },
+      {
+        "text": "ten",
+        "clue": "make someone feel more cheerful and confident"
+      },
+      {
+        "text": "eme",
+        "clue": "main subject or idea of a work"
+      },
+      {
+        "text": "ump",
+        "clue": "heavy dull blow or the sound it makes"
+      },
+      {
+        "text": "se",
+        "clue": "stretched tight; nervous and anxious"
+      },
+      {
+        "text": "fold",
+        "clue": "ten times as much or as many"
+      },
+      {
+        "text": "rald",
+        "clue": "bright green precious gemstone"
+      },
+      {
+        "text": "rgency",
+        "clue": "sudden dangerous situation needing immediate action"
+      },
+      {
+        "text": "teen",
+        "clue": "very many or an indefinitely large number"
+      },
+      {
+        "text": "ire",
+        "clue": "official who rules on plays, as in baseball"
+      },
+      {
+        "text": "cede",
+        "clue": "formally withdraw from a nation or group"
+      },
+      {
+        "text": "amless",
+        "clue": "smooth and without visible gaps or transitions"
+      },
+      {
+        "text": "er",
+        "clue": "container for organizing paper documents or computer files"
+      },
+      {
+        "text": "out",
+        "clue": "oversize page that opens outward"
+      }
+    ]
+  }
+}

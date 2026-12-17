@@ -1,0 +1,329 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-17",
+  "sourceDate": "2026-12-17",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-17.json",
+  "payload": {
+    "countryCode": "NC",
+    "landmarkData": {
+      "landmarkCode": 701,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "VU",
+        "NF",
+        "SB",
+        "FJ",
+        "AU",
+        "PG"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 480,
+            "name": "Nouméa",
+            "acceptedNames": [
+              "Nouméa",
+              "Numea",
+              "ヌメア"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-480"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Nouméa",
+        "toCountryCode": "FJ",
+        "toCountryName": "Fiji",
+        "toCapitalName": "Suva",
+        "targetBearingDeg": 72,
+        "targetDistanceKm": 1335
+      },
+      "flag": {
+        "choices": [
+          "TO",
+          "SB",
+          "NC",
+          "NF",
+          "FJ",
+          "VU",
+          "PG",
+          "AU"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "top20ChocolateConsumption",
+            "apec",
+            "femaleLeader",
+            "mandatoryMilitary"
+          ],
+          "answer": "femaleLeader"
+        },
+        "general": {
+          "question": "New Caledonia’s economy relies heavily on _______ mining, making it a major global producer of this metal.",
+          "choices": [
+            "Uranium",
+            "Copper",
+            "Tin",
+            "Nickel"
+          ],
+          "answer": "Nickel"
+        },
+        "history": {
+          "question": "The 1998 agreement that granted New Caledonia greater autonomy and outlined future self-determination votes is known as the _______ Accord.",
+          "choices": [
+            "Dayton",
+            "ÉVian",
+            "Nouméa",
+            "Good Friday"
+          ],
+          "answer": "Nouméa"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 701,
+        "imageCode": 1,
+        "name": "Tjibaou Cultural Center",
+        "imageChoices": [
+          {
+            "landmarkCode": 1062,
+            "imageCode": 1,
+            "countryCode": "BM",
+            "name": "Cathedral of the Most Holy Trinity"
+          },
+          {
+            "landmarkCode": 701,
+            "imageCode": 1,
+            "countryCode": "NC",
+            "name": "Tjibaou Cultural Center"
+          },
+          {
+            "landmarkCode": 342,
+            "imageCode": 1,
+            "countryCode": "FJ",
+            "name": "Qalito Island"
+          },
+          {
+            "landmarkCode": 261,
+            "imageCode": 1,
+            "countryCode": "CW",
+            "name": "Klein Curaçao"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 461,
+            "imageCode": 1,
+            "countryCode": "IN",
+            "name": "Amber Palace"
+          },
+          {
+            "landmarkCode": 701,
+            "imageCode": 1,
+            "countryCode": "NC",
+            "name": "Tjibaou Cultural Center"
+          },
+          {
+            "landmarkCode": 866,
+            "imageCode": 1,
+            "countryCode": "SI",
+            "name": "Lake Bled"
+          },
+          {
+            "landmarkCode": 729,
+            "imageCode": 1,
+            "countryCode": "MP",
+            "name": "Suicide Cliff"
+          },
+          {
+            "landmarkCode": 795,
+            "imageCode": 1,
+            "countryCode": "RO",
+            "name": "Merry Cemetery"
+          },
+          {
+            "landmarkCode": 967,
+            "imageCode": 1,
+            "countryCode": "TC",
+            "name": "Chalk Sound National Park"
+          },
+          {
+            "landmarkCode": 543,
+            "imageCode": 1,
+            "countryCode": "KW",
+            "name": "Kuwait Towers"
+          },
+          {
+            "landmarkCode": 638,
+            "imageCode": 1,
+            "countryCode": "MU",
+            "name": "Notre Dame Auxiliatrice"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "BY",
+          "IM",
+          "TN",
+          "SE",
+          "NC",
+          "LY",
+          "VI",
+          "PR"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "fra",
+            "name": "French",
+            "phrase": "Je m'appelle"
+          },
+          {
+            "code": "pri",
+            "name": "Paicî",
+            "phrase": "Tô ârö"
+          }
+        ],
+        "choices": [
+          {
+            "code": "pis",
+            "name": "Pijin"
+          },
+          {
+            "code": "ell",
+            "name": "Greek"
+          },
+          {
+            "code": "fra",
+            "name": "French"
+          },
+          {
+            "code": "swb",
+            "name": "Comorian"
+          },
+          {
+            "code": "ton",
+            "name": "Tongan"
+          },
+          {
+            "code": "khm",
+            "name": "Khmer"
+          },
+          {
+            "code": "pri",
+            "name": "Paicî"
+          },
+          {
+            "code": "ful",
+            "name": "Fulani"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 34939,
+        "bracket": "$20K - $40K",
+        "comparisonCountries": [
+          {
+            "code": "PG",
+            "name": "Papua New Guinea",
+            "gdpPerCapita": 2560
+          },
+          {
+            "code": "AU",
+            "name": "Australia",
+            "gdpPerCapita": 75172
+          },
+          {
+            "code": "VU",
+            "name": "Vanuatu",
+            "gdpPerCapita": 3188
+          },
+          {
+            "code": "NC",
+            "name": "New Caledonia",
+            "gdpPerCapita": 34939
+          }
+        ],
+        "highestCode": "AU"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 264596,
+          "bracket": "50 - 500 thousand",
+          "choices": [
+            "< 50 thousand",
+            "50 - 500 thousand",
+            "500k - 1 million",
+            "1+ million"
+          ]
+        },
+        "currency": {
+          "name": "Franc",
+          "choices": [
+            "Franc",
+            "Tala",
+            "Vatu",
+            "Dollar"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 480,
+          "name": "Nouméa",
+          "population": 94285
+        },
+        {
+          "index": 482,
+          "name": "Dumbéa",
+          "population": 35873
+        },
+        {
+          "index": 481,
+          "name": "Le Mont-Dore",
+          "population": 27620
+        },
+        {
+          "index": 483,
+          "name": "Païta",
+          "population": 24563
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "FJ",
+            "name": "Fiji",
+            "size": 18274
+          },
+          {
+            "code": "NC",
+            "name": "New Caledonia",
+            "size": 18575
+          }
+        ],
+        "largestCode": "NC"
+      }
+    }
+  }
+}

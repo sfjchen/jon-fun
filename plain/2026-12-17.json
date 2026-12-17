@@ -1,0 +1,136 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 61,
+  "sourceDate": "2026-12-17",
+  "sourceUrl": "https://playplain.app/archive/61",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which gas makes up most of the air?",
+        "reveal": "Round 1 · Gases in the Air\nWhich gas makes up most of the air?\nTarget 78.084\nBest answer\nNitrogen\nDialed\n78.084",
+        "answerTable": {
+          "puzzleId": "2026-12-17",
+          "roundIndex": 0,
+          "categoryId": "air-gases",
+          "answers": [
+            {
+              "id": "nitrogen",
+              "name": "Nitrogen",
+              "value": 78.084,
+              "tier": "dialed",
+              "points": 100,
+              "aka": [
+                "N2",
+                "nitrogen gas"
+              ]
+            },
+            {
+              "id": "oxygen",
+              "name": "Oxygen",
+              "value": 20.946,
+              "tier": "miss",
+              "points": 7,
+              "aka": [
+                "O2",
+                "oxygen gas"
+              ]
+            },
+            {
+              "id": "argon",
+              "name": "Argon",
+              "value": 0.934,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "water-vapour",
+              "name": "Water vapour",
+              "value": 0.4,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Water vapor",
+                "Steam",
+                "H2O"
+              ]
+            },
+            {
+              "id": "carbon-dioxide",
+              "name": "Carbon dioxide",
+              "value": 0.0412,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "CO2",
+                "carbon dioxide gas"
+              ]
+            },
+            {
+              "id": "neon",
+              "name": "Neon",
+              "value": 0.00182,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "helium",
+              "name": "Helium",
+              "value": 0.000524,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "methane",
+              "name": "Methane",
+              "value": 0.000179,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "CH4"
+              ]
+            },
+            {
+              "id": "krypton",
+              "name": "Krypton",
+              "value": 0.000114,
+              "tier": "miss",
+              "points": 0
+            }
+          ],
+          "counts": {
+            "dialed": 1,
+            "close": 0,
+            "warm": 0,
+            "cold": 0,
+            "miss": 8
+          }
+        }
+      },
+      {
+        "prompt": "In what year was Google Maps launched?",
+        "reveal": "Round 2 · Guess the Year\nIn what year was Google Maps launched?\nThe answer\n2005\nGoogle first announced it on its blog on 8 February 2005, after buying the start-up Where 2 Technologies in 2004."
+      },
+      {
+        "prompt": "How long is it from one full moon to the next?",
+        "reveal": "Round 3 · Planet & Space\nHow long is it from one full moon to the next?\nThe answer\n30 days\nIt’s 29.5 days on average, though the Moon circles Earth in just 27.3: Earth moving around the Sun adds the extra two."
+      },
+      {
+        "prompt": "How many people live in Africa in 2026?",
+        "reveal": "Round 4 · Everyday Numbers · Golden Round\nHow many people live in Africa in 2026?\nThe answer\n1.58B people\nAbout one person in five on Earth lives in Africa, and it’s the fastest-growing continent."
+      },
+      {
+        "prompt": "How many steps did Usain Bolt take in his 100 m world record?",
+        "reveal": "Round 5 · Sport by Numbers\nHow many steps did Usain Bolt take in his 100 m world record?\nThe answer\n41 steps\nHe ran 9.58 s in Berlin in 2009; the other finalists needed about 45 steps."
+      },
+      {
+        "prompt": "How long is the Golden Gate Bridge’s main span?",
+        "reveal": "Round 6 · Landmarks by Numbers\nHow long is the Golden Gate Bridge’s main span?\nThe answer\n1,280 m\nEach of its two main cables is made of 27,572 separate steel wires."
+      },
+      {
+        "prompt": "What percentage of adults worldwide are lactose intolerant?",
+        "reveal": "Round 7 · Body & Mind · Finale\nWhat percentage of adults worldwide are lactose intolerant?\nThe answer\n65%\nBabies can all digest milk sugar; most people lose much of that ability after childhood. Not everyone who does gets symptoms."
+      }
+    ]
+  }
+}
