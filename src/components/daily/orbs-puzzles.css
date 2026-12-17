@@ -2662,6 +2662,26 @@
     line-height: 1.15;
   }
 }
+@media (min-width: 601px) {
+  [data-puzzle-id='the-da-vinci-sort'] .cat-popover {
+    --da-vinci-portrait-width: 3.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: stretch;
+  }
+  [data-puzzle-id='the-da-vinci-sort'] .cat-btn-with-count {
+    align-items: stretch;
+  }
+  [data-puzzle-id='the-da-vinci-sort'] .cat-btn {
+    flex: 1;
+  }
+}
+@media (max-width: 600px) {
+  [data-puzzle-id='the-da-vinci-sort'] .cat-name img {
+    margin-inline: auto;
+  }
+}
+
 [data-puzzle-id='tools-of-the-trade-ii'] .tile-header-explanation > p:nth-child(2) {
   display: none;
 }
