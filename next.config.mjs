@@ -63,6 +63,7 @@ const nextConfig = {
       { source: '/sibbos', destination: '/sibbos/index.html', permanent: false },
       { source: '/trip', destination: '/trip/index.html', permanent: false },
       { source: '/bahamas', destination: '/bahamas/index.html', permanent: false },
+      { source: '/jobs', destination: '/jobs/index.html', permanent: false },
     ]
   },
   async rewrites() {
@@ -81,6 +82,8 @@ const nextConfig = {
         { source: '/trip/:path*', destination: 'https://spring-trip-kappa.vercel.app/:path*' },
         /** Jonathan and Aditri's Nassau trip planner, a static page plus 2 APIs behind a link key (~/dev/bahamas-trip). */
         { source: '/bahamas/:path*', destination: 'https://bahamas-trip.vercel.app/:path*' },
+        /** Jon's private job-search tracker, a static page plus 1 API behind a link key (~/dev/job-tracker). */
+        { source: '/jobs/:path*', destination: 'https://job-tracker-opal-delta.vercel.app/:path*' },
       ],
     }
   },
