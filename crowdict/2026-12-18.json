@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 65,
+  "sourceDate": "2026-12-18",
+  "sourceUrl": "https://crowdict.com/archive/65",
+  "payload": {
+    "prompts": [
+      {
+        "id": "four-legged-animal",
+        "text": "Name an animal that walks on four legs",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Dog",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Cat",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Horse",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Cow",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Elephant",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Lion",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Tiger",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Bear",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Giraffe",
+            "band": 1
+          },
+          {
+            "aid": 16,
+            "canonical": "Rabbit",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.771
+          ],
+          [
+            1,
+            0.096
+          ],
+          [
+            2,
+            0.039
+          ],
+          [
+            3,
+            0.021
+          ],
+          [
+            5,
+            0.008
+          ]
+        ],
+        "others": 0.065
+      },
+      {
+        "id": "fish-to-eat",
+        "text": "Name a fish that people commonly eat",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Salmon",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Tuna",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Cod",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Catfish",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Tilapia",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Trout",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Haddock",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Bass",
+            "band": 1
+          },
+          {
+            "aid": 22,
+            "canonical": "Carp",
+            "band": 1
+          },
+          {
+            "aid": 49,
+            "canonical": "Shark",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.665
+          ],
+          [
+            1,
+            0.146
+          ],
+          [
+            2,
+            0.067
+          ],
+          [
+            4,
+            0.018
+          ],
+          [
+            3,
+            0.014
+          ]
+        ],
+        "others": 0.09
+      },
+      {
+        "id": "reef-fish",
+        "text": "Name a fish that lives on coral reefs",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Clownfish",
+            "band": 4
+          },
+          {
+            "aid": 122,
+            "canonical": "Shark",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Pufferfish",
+            "band": 3
+          },
+          {
+            "aid": 13,
+            "canonical": "Seahorse",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Lionfish",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Blue Tang",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Parrotfish",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Angelfish",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Butterflyfish",
+            "band": 1
+          },
+          {
+            "aid": 21,
+            "canonical": "Stingray",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.75
+          ],
+          [
+            122,
+            0.042
+          ],
+          [
+            3,
+            0.034
+          ],
+          [
+            13,
+            0.02
+          ],
+          [
+            5,
+            0.018
+          ]
+        ],
+        "others": 0.136
+      },
+      {
+        "id": "minecraft-nonblock-item",
+        "text": "Name a Minecraft item that is not a block",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Sword",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Pickaxe",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Diamond",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Diamond Sword",
+            "band": 2
+          },
+          {
+            "aid": 24,
+            "canonical": "Axe",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Stick",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Apple",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Diamond Pickaxe",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Bucket",
+            "band": 1
+          },
+          {
+            "aid": 157,
+            "canonical": "Water Bucket",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.341
+          ],
+          [
+            2,
+            0.216
+          ],
+          [
+            0,
+            0.074
+          ],
+          [
+            7,
+            0.049
+          ],
+          [
+            24,
+            0.044
+          ]
+        ],
+        "others": 0.276
+      },
+      {
+        "id": "volcano",
+        "text": "Name a volcano, such as a mountain that erupts",
+        "category": "body",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Mount Vesuvius",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Mount Fuji",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Mount St. Helens",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Mount Etna",
+            "band": 2
+          },
+          {
+            "aid": 12,
+            "canonical": "Yellowstone Caldera",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Krakatoa",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Kilauea",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Mount Kilimanjaro",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Mauna Loa",
+            "band": 1
+          },
+          {
+            "aid": 62,
+            "canonical": "Vulcano",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.249
+          ],
+          [
+            1,
+            0.19
+          ],
+          [
+            2,
+            0.165
+          ],
+          [
+            3,
+            0.089
+          ],
+          [
+            12,
+            0.066
+          ]
+        ],
+        "others": 0.241
+      },
+      {
+        "id": "greek-hero",
+        "text": "Name a hero or heroine from Greek mythology",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Heracles",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Achilles",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Perseus",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Odysseus",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Jason",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Theseus",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Hector",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Orpheus",
+            "band": 1
+          },
+          {
+            "aid": 30,
+            "canonical": "Helen of Troy",
+            "band": 1
+          },
+          {
+            "aid": 110,
+            "canonical": "Icarus",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.269
+          ],
+          [
+            1,
+            0.169
+          ],
+          [
+            3,
+            0.08
+          ],
+          [
+            2,
+            0.075
+          ],
+          [
+            5,
+            0.04
+          ]
+        ],
+        "others": 0.367
+      },
+      {
+        "id": "island-country",
+        "text": "Name a country located on an island or islands",
+        "category": "places",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Japan",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Australia",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "United Kingdom",
+            "band": 3
+          },
+          {
+            "aid": 9,
+            "canonical": "Philippines",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Iceland",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "New Zealand",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Cuba",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Jamaica",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Madagascar",
+            "band": 1
+          },
+          {
+            "aid": 19,
+            "canonical": "Bahamas",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.184
+          ],
+          [
+            2,
+            0.168
+          ],
+          [
+            1,
+            0.097
+          ],
+          [
+            9,
+            0.072
+          ],
+          [
+            4,
+            0.058
+          ]
+        ],
+        "others": 0.421
+      },
+      {
+        "id": "frozen-character",
+        "text": "Name a character from Disney's Frozen films",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Elsa",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Olaf",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Anna",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Kristoff",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Sven",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Hans",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Marshmallow",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Oaken",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Duke of Weselton",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Trolls",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.84
+          ],
+          [
+            2,
+            0.077
+          ],
+          [
+            1,
+            0.06
+          ],
+          [
+            3,
+            0.007
+          ],
+          [
+            4,
+            0.007
+          ]
+        ],
+        "others": 0.009
+      },
+      {
+        "id": "jewellery-kind",
+        "text": "Name a type of jewellery",
+        "category": "body",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Necklace",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Ring",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Earrings",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Bracelet",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "Chain",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Pendant",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Wedding ring",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Engagement ring",
+            "band": 1
+          },
+          {
+            "aid": 150,
+            "canonical": "Watch",
+            "band": 1
+          },
+          {
+            "aid": 151,
+            "canonical": "Diamond ring",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.45
+          ],
+          [
+            0,
+            0.329
+          ],
+          [
+            3,
+            0.085
+          ],
+          [
+            2,
+            0.066
+          ],
+          [
+            9,
+            0.018
+          ]
+        ],
+        "others": 0.052
+      },
+      {
+        "id": "olivia-rodrigo-song",
+        "text": "Name a song recorded by Olivia Rodrigo",
+        "category": "music",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Drivers License",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Good 4 U",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Vampire",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Deja Vu",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Traitor",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Stupid Song",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "The Cure",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Brutal",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Drop Dead",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Jealousy, Jealousy",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.491
+          ],
+          [
+            1,
+            0.145
+          ],
+          [
+            3,
+            0.079
+          ],
+          [
+            2,
+            0.068
+          ],
+          [
+            6,
+            0.035
+          ]
+        ],
+        "others": 0.182
+      }
+    ],
+    "boardVersion": "86ad471e4f11"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 910,
+  "sourceDate": "2026-12-18",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December18.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-18-chauvet",
+        "title": "A Faint Breeze",
+        "name": "Marseille, France",
+        "orangeText": "Founded by Greek settlers, around 600 BCE.",
+        "showTriviaPicture": "./assets/December18/caves1.jpeg",
+        "credit": "Learnodo Newtonic",
+        "p2": "./assets/December18/caves1.jpeg",
+        "c2": "Learnodo Newtonic",
+        "p3": "./assets/December18/caves2.jpeg",
+        "c3": "World History Encyclopedia",
+        "p4": "./assets/December18/caves3.jpeg",
+        "c4": "Ancient Art Archive",
+        "p5": "./assets/December18/caves4.jpeg",
+        "c5": "London Review of Books",
+        "lat": 43.2965,
+        "lng": 5.3698,
+        "labelLat": 40,
+        "labelLng": -20,
+        "trivia": "Today, December 18, 1994, Jean-Marie Chauvet, Éliette Brunel, and Christian Hillaire were exploring limestone cliffs in southern France. Jean-Marie noticed a faint breeze coming from a small opening in the rock. They cleared away some stones, and then they squeezed inside. (p)You know, reading this, that sounds rather casual ... if someone said \"Look! A dark, scary hole! Want to go first? This is (-)maybe(-) (-)probably(-) completely safe.\" Well, I don't think I'd sign up for that. Éliette did. She went first. The cave dropped into darkness, so they went back to their van for a rope ladder, and climbed down.(p)They found a vast cave, filled with stalactites and stalagmites. Animal bones were scattered across the floor. As they explored, their flashlights flashed up onto the walls ... which were covered with paintings. Horses, lions, bears, bison, woolly rhinoceroses. Hundreds of animals. Some were shaded to give them depth. Others had overlapping outlines that made them appear to be moving.(p)Radiocarbon dating puts the oldest drawings at ~36,000 years old. They were the first humans to enter this cave in more than 20,000 years ... a rockfall had sealed it off, preserving everything inside. (p)There are more than 1,000 images, including handprints left by the artists themselves. A replica was built nearby for visitors, to protect the originals.",
+        "sources": [
+          "https://artsandculture.google.com/story/uAUh3dHUU30TLw",
+          "https://en.wikipedia.org/wiki/Chauvet_Cave"
+        ]
+      },
+      {
+        "id": "2026-12-18-siple",
+        "title": "Byrd's Boy Scout",
+        "name": "Geographic South Pole, Antarctica",
+        "orangeText": "Sits on moving ice, so the marker is moved every year.",
+        "showTriviaPicture": "./assets/December18/paul1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December18/paul2.jpeg",
+        "c2": "Hagen History Center",
+        "p3": "./assets/December18/paul3.jpeg",
+        "c3": "Clark University",
+        "p4": "./assets/December18/paul3.jpeg",
+        "c4": "Clark University",
+        "p5": "./assets/December18/paul4.jpeg",
+        "c5": "Amundsen-Scott South Pole Station",
+        "lat": -90,
+        "lng": 0,
+        "labelLat": 25,
+        "labelLng": -150,
+        "trivia": "Paul Siple, born December 18, 1908, in Montpelier, Ohio. As a teenager, he became an Eagle Scout. In 1928, Admiral Richard Byrd was preparing an expedition to Antarctica and announced that he wanted a Boy Scout to join him. 88 Scouts made the short list. The finalists were asked, if they were picked, who else among the group they would select to join them. All the other finalists picked Paul. (p)Paul won the spot. He sailed for Antarctica in August 1928, and spent more than a year exploring as part of Byrd's expedition. (n)(n)He was hooked. He returned to Antarctica with Byrd in 1933, and then again in 1939. In 1940, at the expedition's base, Paul and Charles Passel were trying to learn more about frostbite. They filled small plastic cylinders with water and measured how quickly they froze at different temperatures. Then they tried it at different wind speeds.(p)Wind was a huge factor. A windy day was much more dangerous, even if it wasn't that cold. In 1945, they published their findings, introducing a new \"wind chill index\". The math was improved in 2001, but the idea is the same ... high winds make cold days much more dangerous.(p)In 1956, Paul returned to Antarctica, leading a team of 18 who would spend an entire winter at the geographic South Pole. For months, the sun never rose. Temperatures dropped below -100°F (-73°C). Paul's beard would freeze to the zipper of his parka, forcing him to thaw it over a heater before he could take off his coat.(n)(n)They proved it could be done ... and there have been people living at the South Pole every day since.",
+        "sources": [
+          "https://library.osu.edu/site/archives/2017/03/24/frozen-fridays-s-is-for-siple/",
+          "https://scoutmastercg.com/posts/paul-siple-eagle-scout/",
+          "https://adn.com/alaska-life/2024/01/21/where-did-wind-chill-factors-come-from"
+        ]
+      },
+      {
+        "id": "2026-12-18-camels",
+        "title": "The Lightest Jockey",
+        "name": "Doha, Qatar",
+        "orangeText": "Became the capital in 1971, when Qatar gained independence.",
+        "showTriviaPicture": "./assets/December18/camel1.jpeg",
+        "credit": "CNN",
+        "p2": "./assets/December18/camel1.jpeg",
+        "c2": "CNN",
+        "p3": "./assets/December18/camel2.jpeg",
+        "c3": "Rest of World",
+        "p4": "./assets/December18/camel2.jpeg",
+        "c4": "Rest of World",
+        "lat": 25.277,
+        "lng": 51.52,
+        "labelLat": 35,
+        "labelLng": 75,
+        "trivia": "Happy National Day, Qatar!(n)(n)Perhaps the most loved traditional sport in Qatar is camel racing. It's been a tradition for hundreds of years. In the past few decades, it has become a big money sport, with huge prizes and valuable camels. (p)Want to increase the odds of winning? The lighter the jockey, the faster the camel. Unfortunately, that meant owners started using children as jockeys ... then younger children. Eventually, some were as young as just 4 or 5. Kids were getting seriously hurt. \"We can't stop these races. They are part of our history and tradition, so we have tried to find an alternative.\" (p)In 2004, Qatar began work with a Swiss robotics company called K-Team to build a robot that could ride a racing camel. The (adorable?) little robot jockey had arms to hold the reins and operate a whip, a radio receiver, and a speaker so the trainer could shout instructions. The camels didn't love it. They were frightened of the robots. So engineers dressed them to resemble human jockeys, and handlers sprayed the little robots with human-scented perfume.(p)In May 2005, Qatar passed a law banning child jockeys. And in July, the first robot jockeys competed in an official test race at the Al Shahaniya racetrack, near Doha. It's more than 20 years later ... and camel racing remains hugely popular in Qatar. And the lightest jockeys are still the best ones ... they're just all robots now.",
+        "sources": [
+          "https://www.spokesman.com/stories/2005/apr/20/robots-take-reins",
+          "https://spectrum.ieee.org/sand-biscuit",
+          "https://archive.crin.org/en/library/publications/qatar-childrens-rights-international-labour-organisation-reports"
+        ]
+      },
+      {
+        "id": "2026-12-18-suffrage",
+        "title": "Ward's Brilliant Idea",
+        "name": "Adelaide, South Australia, Australia",
+        "orangeText": "Founded in 1836, and was never a convict colony.",
+        "showTriviaPicture": "./assets/December18/mary1.jpeg",
+        "credit": "State Library of South Australia / CC BY 2.0",
+        "p2": "./assets/December18/ward2.jpeg",
+        "c2": "State Library of South Australia",
+        "p3": "./assets/December18/mary1.jpeg",
+        "c3": "State Library of South Australia / CC BY 2.0",
+        "lat": -34.9285,
+        "lng": 138.6008,
+        "labelLat": 35,
+        "labelLng": 145,
+        "trivia": "Mary Lee, born February 14, 1821, in Ireland. When she was 58, she moved to Australia to take care of her sick son. He died the next year, and Mary couldn't afford to go home ... but that was ok. She liked Adelaide.(n)(n)In 1888, she helped found the Women's Suffrage League, to win women the right to vote. She gave speeches and wrote endless letters to the newspapers. One critic called her \"a turbulent anarchist\". By 1894, they had gathered ~10,600 signatures on a petition that stretched more than 330 feet (100 m) when unrolled. (p)A women's suffrage bill was finally making progress, but opponents were determined to stop it. The proposed bill prohibited women from serving in parliament. A politician named Ebenezer Ward, who wanted the bill to fail, had a brilliant idea. He suggested removing that restriction ... his amendment passed, and now the bill granted women the right to vote, and also granted them the right to run for parliament itself. He hoped that would kill the new law.(p)The bill went to the lower house for a vote. On December 18, 1894, more than 200 women crowded into the galleries of South Australia's parliament to watch. The bill passed, 31 to 14. Ward's attempt to sabotage women's suffrage had helped make South Australia the first place in the world to grant women both the right to vote and the right to stand for parliament.(n)(n)\"Let husbands, brothers, and fathers, be kept in mind that it is the duty of every free man to leave his daughters as free as his sons.\"",
+        "sources": [
+          "https://suffrage.parliament.sa.gov.au/",
+          "https://en.wikipedia.org/wiki/Constitutional_Amendment_(Adult_Suffrage)_Act_1894",
+          "https://www.irishtimes.com/life-and-style/abroad/mary-lee-the-irishwoman-who-campaigned-for-women-s-rights-in-australia-1.3736753",
+          "https://en.wikipedia.org/wiki/Mary_Lee_(suffragist)"
+        ]
+      },
+      {
+        "id": "2026-12-18-scott",
+        "title": "Scraps of Wood",
+        "name": "Sekondi-Takoradi, Ghana",
+        "orangeText": "Two cities, merged into one in 1946.",
+        "showTriviaPicture": "./assets/December18/jenga1.jpeg",
+        "credit": "Play in Education",
+        "p2": "./assets/December18/jenga1.jpeg",
+        "c2": "Play in Education",
+        "p3": "./assets/December18/jenga2.jpeg",
+        "c3": "Global Toy News",
+        "p4": "./assets/December18/jenga2.jpeg",
+        "c4": "Global Toy News",
+        "lat": 4.9167,
+        "lng": -1.7667,
+        "labelLat": 35,
+        "labelLng": -80,
+        "trivia": "Leslie Scott, born December 18, 1955, in Tanganyika (now Tanzania). In the early 1970s, her family moved to Ghana. Leslie's younger brother began bringing home scraps of wood from a local sawmill, and they invented a little game. They'd stack the little wooden blocks into towers, and each player had to remove a block and place it on top, without knocking the tower over.(p)In 1974, Leslie moved to Oxford, England. Her friends loved the game. She joked that she suspected people were only inviting her to parties because they wanted to play it. At some point, she realized that maybe this was something other people might want to play too.(p)She borrowed £15,000 from a bank, and her mom put up her house as collateral. \"I think back with horror that I allowed her to do this ... she could have lost her home. And she nearly did\". She called the game 'Jenga', from the Swahili word 'kujenga', meaning 'to build'.(p)In January 1983, Leslie took Jenga to the London Toy Fair. It was a bust. Retailers weren't impressed. Electronic games were the new thing, and a box of plain wooden blocks was hopelessly old-fashioned.(p)Leslie kept at it. She found distributors willing to take a chance, and slowly, she built an audience for Jenga. In 1986, Jenga reached North America ... and after 12 years of hard work, it was an overnight success. (p)Jenga has sold more than 100 million sets worldwide, and in 2020, it was inducted into the National Toy Hall of Fame.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Leslie_Scott_(game_designer)",
+          "https://kotaku.com/where-jenga-came-from-1742802047",
+          "https://www.museumofplay.org/blog/block-by-block-leslie-scotts-jenga-game-or-in-swahili-zuia-kwa-kuzuia-mchezo-wa-jenga-wa-leslie-scott/"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-18-chauvet",
+      "2026-12-18-siple",
+      "2026-12-18-camels",
+      "2026-12-18-suffrage",
+      "2026-12-18-scott"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

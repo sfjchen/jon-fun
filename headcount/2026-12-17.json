@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 58,
+  "sourceDate": "2026-12-17",
+  "sourceUrl": "https://headcountgame.com/archive/58",
+  "payload": {
+    "date": "2026-12-17",
+    "party": {
+      "date": "2026-12-17",
+      "number": 58,
+      "questions": [
+        {
+          "type": "split",
+          "text": "A button makes you rich for life, but a random stranger dies. Do you press it?",
+          "options": [
+            "Press it",
+            "Don't press it"
+          ],
+          "crowd": [
+            56,
+            44
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which do you say most in a day?",
+          "options": [
+            "Thanks",
+            "Sorry",
+            "No worries",
+            "Honestly"
+          ],
+          "crowd": [
+            53,
+            27,
+            10,
+            10
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many of your neighbors could you greet by their first name?",
+          "unit": "neighbors",
+          "median": 3
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to cold-day fix?",
+          "options": [
+            "Blanket",
+            "Hot shower",
+            "Hot drink",
+            "Turn up the heat"
+          ],
+          "crowd": [
+            52,
+            22,
+            14,
+            12
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Chewing gum and no trash can (bin) in sight. Where does it usually end up?",
+          "options": [
+            "In the wrapper, in my pocket",
+            "On the ground",
+            "I swallow it",
+            "Stuck somewhere"
+          ],
+          "crowd": [
+            57,
+            21,
+            17,
+            5
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-18",
+  "sourceDate": "2026-12-18",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "where"
+      },
+      {
+        "text": "as",
+        "clue": "while on the other hand"
+      },
+      {
+        "text": "in",
+        "clue": "in which place, situation, or respect"
+      },
+      {
+        "text": "sent",
+        "clue": "agreement or approval, especially after consideration"
+      },
+      {
+        "text": "sure",
+        "clue": "tell confidently to remove someone's doubt"
+      },
+      {
+        "text": "field",
+        "clue": "area of a baseball diamond inside the bases"
+      },
+      {
+        "text": "sult",
+        "clue": "remark showing disrespect"
+      },
+      {
+        "text": "inel",
+        "clue": "guard or soldier posted to keep watch"
+      },
+      {
+        "text": "ences",
+        "clue": "groups of words expressing complete thoughts; court-imposed punishments"
+      },
+      {
+        "text": "footed",
+        "clue": "steady and unlikely to stumble"
+      },
+      {
+        "text": "ly",
+        "clue": "definitely or positively"
+      },
+      {
+        "text": "ers",
+        "clue": "players who catch or retrieve balls in sports"
+      },
+      {
+        "text": "work",
+        "clue": "research conducted in a real-world setting"
+      },
+      {
+        "text": "ry",
+        "clue": "hot and humid; attractive in a provocative way"
+      },
+      {
+        "text": "an",
+        "clue": "title of a monarch, as in the Ottoman Empire"
+      }
+    ]
+  }
+}

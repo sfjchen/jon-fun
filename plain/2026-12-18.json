@@ -1,0 +1,280 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 62,
+  "sourceDate": "2026-12-18",
+  "sourceUrl": "https://playplain.app/archive/62",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "Which EU country has the fewest people?",
+        "reveal": "Round 1 · EU Populations\nWhich EU country has the fewest people?\nTarget 532956\nBest answer\nMalta\nDialed\n532956",
+        "answerTable": {
+          "puzzleId": "2026-12-18",
+          "roundIndex": 0,
+          "categoryId": "eu-country-population",
+          "answers": [
+            {
+              "id": "mlt",
+              "name": "Malta",
+              "value": 532956,
+              "tier": "dialed",
+              "points": 100
+            },
+            {
+              "id": "lux",
+              "name": "Luxembourg",
+              "value": 665098,
+              "tier": "warm",
+              "points": 64
+            },
+            {
+              "id": "cyp",
+              "name": "Cyprus",
+              "value": 1344976,
+              "tier": "miss",
+              "points": 16
+            },
+            {
+              "id": "est",
+              "name": "Estonia",
+              "value": 1367196,
+              "tier": "miss",
+              "points": 15
+            },
+            {
+              "id": "lva",
+              "name": "Latvia",
+              "value": 1882396,
+              "tier": "miss",
+              "points": 8
+            },
+            {
+              "id": "svn",
+              "name": "Slovenia",
+              "value": 2118396,
+              "tier": "miss",
+              "points": 6
+            },
+            {
+              "id": "ltu",
+              "name": "Lithuania",
+              "value": 2854099,
+              "tier": "miss",
+              "points": 3
+            },
+            {
+              "id": "hrv",
+              "name": "Croatia",
+              "value": 3896023,
+              "tier": "miss",
+              "points": 2,
+              "aka": [
+                "Hrvatska"
+              ]
+            },
+            {
+              "id": "irl",
+              "name": "Ireland",
+              "value": 5196630,
+              "tier": "miss",
+              "points": 1,
+              "aka": [
+                "Republic of Ireland",
+                "Éire"
+              ]
+            },
+            {
+              "id": "svk",
+              "name": "Slovakia",
+              "value": 5518055,
+              "tier": "miss",
+              "points": 1,
+              "aka": [
+                "Slovak Republic"
+              ]
+            },
+            {
+              "id": "fin",
+              "name": "Finland",
+              "value": 5601185,
+              "tier": "miss",
+              "points": 1,
+              "aka": [
+                "Suomi"
+              ]
+            },
+            {
+              "id": "dnk",
+              "name": "Denmark",
+              "value": 5948136,
+              "tier": "miss",
+              "points": 1
+            },
+            {
+              "id": "bgr",
+              "name": "Bulgaria",
+              "value": 6795803,
+              "tier": "miss",
+              "points": 1
+            },
+            {
+              "id": "aut",
+              "name": "Austria",
+              "value": 9130429,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "hun",
+              "name": "Hungary",
+              "value": 9686463,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "grc",
+              "name": "Greece",
+              "value": 10242908,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Hellas"
+              ]
+            },
+            {
+              "id": "prt",
+              "name": "Portugal",
+              "value": 10430738,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "swe",
+              "name": "Sweden",
+              "value": 10551494,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Sverige"
+              ]
+            },
+            {
+              "id": "cze",
+              "name": "Czechia",
+              "value": 10809716,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Czech Republic"
+              ]
+            },
+            {
+              "id": "bel",
+              "name": "Belgium",
+              "value": 11712893,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "nld",
+              "name": "Netherlands",
+              "value": 18092524,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Holland",
+                "Nederland"
+              ]
+            },
+            {
+              "id": "rou",
+              "name": "Romania",
+              "value": 19118479,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "pol",
+              "name": "Poland",
+              "value": 38762844,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Polska"
+              ]
+            },
+            {
+              "id": "esp",
+              "name": "Spain",
+              "value": 47911579,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "España"
+              ]
+            },
+            {
+              "id": "ita",
+              "name": "Italy",
+              "value": 59499453,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Italia"
+              ]
+            },
+            {
+              "id": "fra",
+              "name": "France",
+              "value": 66438822,
+              "tier": "miss",
+              "points": 0
+            },
+            {
+              "id": "deu",
+              "name": "Germany",
+              "value": 84548231,
+              "tier": "miss",
+              "points": 0,
+              "aka": [
+                "Deutschland"
+              ]
+            }
+          ],
+          "counts": {
+            "dialed": 1,
+            "close": 0,
+            "warm": 1,
+            "cold": 0,
+            "miss": 25
+          }
+        }
+      },
+      {
+        "prompt": "How many vertebrae are in the human neck?",
+        "reveal": "Round 2 · Body & Mind\nHow many vertebrae are in the human neck?\nThe answer\n7 vertebrae\nA giraffe’s neck has exactly the same number; each of its vertebrae is just far longer."
+      },
+      {
+        "prompt": "How long was the longest tennis match ever?",
+        "reveal": "Round 3 · Sport by Numbers\nHow long was the longest tennis match ever?\nThe answer\n665 minutes\nIt took 11 hours 5 minutes over three days, and Isner won the fifth set 70–68."
+      },
+      {
+        "prompt": "How many copies of Minecraft had been sold by September 2026?",
+        "reveal": "Round 4 · Everyday Numbers · Golden Round\nHow many copies of Minecraft had been sold by September 2026?\nThe answer\n425M copies\nMicrosoft announced it at Minecraft Live on 26 September 2026; it’s the best-selling video game ever."
+      },
+      {
+        "prompt": "About how long is an adult’s tongue?",
+        "reveal": "Round 5 · Body & Mind\nAbout how long is an adult’s tongue?\nThe answer\n9 cm\nMeasured tongues ranged from 7.5 to 10.5 cm; men’s are a little longer than women’s on average."
+      },
+      {
+        "prompt": "How far is it from New York to Los Angeles as the crow flies?",
+        "reveal": "Round 6 · Landmarks by Numbers\nHow far is it from New York to Los Angeles as the crow flies?\nThe answer\n3,936 km\nThat’s the straight line between the two city centres; by road it’s about 4,500 km."
+      },
+      {
+        "prompt": "In what year was the Eiffel Tower completed?",
+        "reveal": "Round 7 · Guess the Year · Finale\nIn what year was the Eiffel Tower completed?\nThe answer\n1889\nIt only had a 20-year permit and was saved from demolition largely because it proved so useful as a radio antenna."
+      }
+    ]
+  }
+}

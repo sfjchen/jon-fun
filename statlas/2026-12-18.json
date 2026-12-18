@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 21,
+  "sourceDate": "2026-12-18",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "wind",
+          "name": "Average wind speed",
+          "definition": "Average wind speed near the ground, 1981-2010.",
+          "legend": [
+            "1 m/s",
+            "8 m/s"
+          ],
+          "source": "CHELSA V2.1 (sfcWind)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "nh3-sewage",
+            "name": "Ammonia from sewage",
+            "definition": "Tonnes a year of ammonia from sewage and wastewater (EDGAR sector WWT), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.0085 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "colour-white",
+            "name": "Months a year the land looks white",
+            "definition": "How many months of 2004 the land looked white (snow, ice and salt) in NASA's cloud-free monthly pictures of the Earth from space.",
+            "legend": [
+              "0 months",
+              "12 months"
+            ],
+            "source": "NASA Blue Marble: Next Generation (MODIS, 2004)",
+            "licence": "public domain"
+          },
+          {
+            "id": "evaporation-peak",
+            "name": "Evaporation in the hottest, driest month",
+            "definition": "Potential evapotranspiration in the month it is highest, 1981-2010.",
+            "legend": [
+              "58 mm",
+              "290 mm"
+            ],
+            "source": "CHELSA V2.1 (pet_penman_max)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "wind",
+            "name": "Average wind speed",
+            "definition": "Average wind speed near the ground, 1981-2010.",
+            "legend": [
+              "1 m/s",
+              "8 m/s"
+            ],
+            "source": "CHELSA V2.1 (sfcWind)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "colour-white-january",
+          "name": "Land that looks white in January",
+          "definition": "Share of the land within about 10 km that looked white in NASA's cloud-free picture of the Earth for January 2004.",
+          "legend": [
+            "no",
+            "all of it"
+          ],
+          "source": "NASA Blue Marble: Next Generation (MODIS, 2004)",
+          "licence": "public domain"
+        },
+        "choices": [
+          {
+            "id": "colour-white-january",
+            "name": "Land that looks white in January",
+            "definition": "Share of the land within about 10 km that looked white in NASA's cloud-free picture of the Earth for January 2004.",
+            "legend": [
+              "no",
+              "all of it"
+            ],
+            "source": "NASA Blue Marble: Next Generation (MODIS, 2004)",
+            "licence": "public domain"
+          },
+          {
+            "id": "named-glaciers",
+            "name": "Number of glaciers",
+            "definition": "Glaciers in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "22 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "methane-homes",
+            "name": "Methane from heating and cooking",
+            "definition": "Tonnes a year of methane from fuel burned to heat and cook in homes and other buildings (EDGAR sector RCO), for each square kilometre, 2024.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.75 tonnes per km² or more"
+            ],
+            "source": "EDGAR 2025 GHG, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "so2-cement",
+            "name": "Sulphur dioxide from cement and brick works",
+            "definition": "Tonnes a year of sulphur dioxide from making cement, lime, bricks and glass (EDGAR sector NMM, non-metallic minerals), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.026 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "gas-plants",
+          "name": "Gas power plant capacity",
+          "definition": "Gas power plants: megawatts of capacity for each 10,000 km² (smoothed over about 80 km), around 2018.",
+          "legend": [
+            "0 MW per 10,000 km²",
+            "1,500 MW per 10,000 km² or more"
+          ],
+          "source": "Global Power Plant Database, WRI",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "horses",
+            "name": "Horses per km²",
+            "definition": "Horses per square kilometre, 2015.",
+            "legend": [
+              "0 per km²",
+              "3.5 per km² or more"
+            ],
+            "source": "Gridded Livestock of the World 4, FAO",
+            "licence": "CC0"
+          },
+          {
+            "id": "named-mosques",
+            "name": "Number of mosques",
+            "definition": "Mosques in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "25 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "gas-plants",
+            "name": "Gas power plant capacity",
+            "definition": "Gas power plants: megawatts of capacity for each 10,000 km² (smoothed over about 80 km), around 2018.",
+            "legend": [
+              "0 MW per 10,000 km²",
+              "1,500 MW per 10,000 km² or more"
+            ],
+            "source": "Global Power Plant Database, WRI",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-sino-tibetan-languages",
+            "name": "Sino-Tibetan languages (one location each)",
+            "definition": "Glottolog marks each language at one location, however widely people use it. This map covers the Sino-Tibetan family (Chinese, Tibetan, Burmese). Taller columns mean more distinct languages per 10,000 km², smoothed over about 120 km.",
+            "legend": [
+              "0 per 10,000 km²",
+              "3.4 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "day-night-gap",
+          "name": "Gap between day and night temperature",
+          "definition": "Average difference between a day's high and its low, 1981-2010.",
+          "legend": [
+            "3 °C",
+            "15 °C"
+          ],
+          "source": "CHELSA V2.1 (bio2)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "jute",
+            "name": "Jute fields",
+            "definition": "Share of the land harvested for jute, 2020.",
+            "legend": [
+              "0% of the land",
+              "2.5% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "named-mines",
+            "name": "Number of mines",
+            "definition": "Mines and quarries in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "60 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "hurricanes",
+            "name": "Number of hurricanes and typhoons",
+            "definition": "How often a tropical cyclone at hurricane strength passed within about 100 km, 1980 to now.",
+            "legend": [
+              "0 storm readings",
+              "7.1 storm readings or more"
+            ],
+            "source": "IBTrACS, NOAA",
+            "licence": "public domain"
+          },
+          {
+            "id": "day-night-gap",
+            "name": "Gap between day and night temperature",
+            "definition": "Average difference between a day's high and its low, 1981-2010.",
+            "legend": [
+              "3 °C",
+              "15 °C"
+            ],
+            "source": "CHELSA V2.1 (bio2)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "rain-april",
+          "name": "Rain and snow in April",
+          "definition": "Average precipitation in April, rain and melted snow, 1981-2010.",
+          "legend": [
+            "0 mm",
+            "290 mm or more"
+          ],
+          "source": "CHELSA V2.1 (pr 04)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "windiest-month",
+            "name": "Wind in the windiest month",
+            "definition": "Average wind speed near the ground in the windiest month, 1981-2010.",
+            "legend": [
+              "0.88 m/s",
+              "9.3 m/s"
+            ],
+            "source": "CHELSA V2.1 (sfcWind_max)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "buffaloes-per-person",
+            "name": "Buffaloes per person",
+            "definition": "Buffaloes for each resident within about 120 km, 2015 buffaloes and 2025 people.",
+            "legend": [
+              "0 per person",
+              "0.11 per person or more"
+            ],
+            "source": "GLW4 (FAO) and GHSL",
+            "licence": "CC0 and CC BY 4.0"
+          },
+          {
+            "id": "names-stadt",
+            "name": "Towns ending in -stadt or -stad",
+            "definition": "Share of the towns and villages within about 50 km whose names end in -stadt or -stad.",
+            "legend": [
+              "0% of towns",
+              "3.4% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "rain-april",
+            "name": "Rain and snow in April",
+            "definition": "Average precipitation in April, rain and melted snow, 1981-2010.",
+            "legend": [
+              "0 mm",
+              "290 mm or more"
+            ],
+            "source": "CHELSA V2.1 (pr 04)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      }
+    ]
+  }
+}

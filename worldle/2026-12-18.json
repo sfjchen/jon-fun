@@ -1,0 +1,333 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-18",
+  "sourceDate": "2026-12-18",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-18.json",
+  "payload": {
+    "countryCode": "AZ",
+    "landmarkData": {
+      "landmarkCode": 76,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "AM",
+        "GE",
+        "IR",
+        "RU",
+        "TR"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 45,
+            "name": "Baku",
+            "acceptedNames": [
+              "Baku",
+              "Bakú",
+              "Bakou",
+              "バクー",
+              "Bakoe",
+              "Bacu"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-45"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Baku",
+        "toCountryCode": "GE",
+        "toCountryName": "Georgia",
+        "toCapitalName": "Tbilisi",
+        "targetBearingDeg": 291,
+        "targetDistanceKm": 447
+      },
+      "flag": {
+        "choices": [
+          "GE",
+          "TR",
+          "AM",
+          "AZ",
+          "TM",
+          "IR",
+          "IQ",
+          "SY"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "top20WorldHeritageSites",
+            "inEU",
+            "wasUSSR",
+            "top20PopulationDensity"
+          ],
+          "answer": "wasUSSR"
+        },
+        "general": {
+          "question": "Azerbaijan is often called the “Land of _______” for its natural gas flames that burn from the ground.",
+          "choices": [
+            "Light",
+            "Wind",
+            "Fire",
+            "Oil"
+          ],
+          "answer": "Fire"
+        },
+        "history": {
+          "question": "In January 1990, Soviet troops violently suppressed demonstrations in Baku in an event remembered in Azerbaijan as “Black _______.”",
+          "choices": [
+            "Sunday",
+            "January",
+            "Winter",
+            "Fire"
+          ],
+          "answer": "January"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 76,
+        "imageCode": 1,
+        "name": "Maiden Tower",
+        "imageChoices": [
+          {
+            "landmarkCode": 389,
+            "imageCode": 1,
+            "countryCode": "GI",
+            "name": "Rock of Gibraltar"
+          },
+          {
+            "landmarkCode": 96,
+            "imageCode": 1,
+            "countryCode": "BD",
+            "name": "National Martyrs' Memorial"
+          },
+          {
+            "landmarkCode": 76,
+            "imageCode": 1,
+            "countryCode": "AZ",
+            "name": "Maiden Tower"
+          },
+          {
+            "landmarkCode": 745,
+            "imageCode": 1,
+            "countryCode": "PW",
+            "name": "Ngardmau Waterfalls"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 455,
+            "imageCode": 1,
+            "countryCode": "IS",
+            "name": "Blue Lagoon"
+          },
+          {
+            "landmarkCode": 760,
+            "imageCode": 1,
+            "countryCode": "PE",
+            "name": "Lake Titicaca"
+          },
+          {
+            "landmarkCode": 667,
+            "imageCode": 1,
+            "countryCode": "MN",
+            "name": "Equestrian statue of Genghis Khan"
+          },
+          {
+            "landmarkCode": 419,
+            "imageCode": 1,
+            "countryCode": "GN",
+            "name": "Fouta Djallon"
+          },
+          {
+            "landmarkCode": 988,
+            "imageCode": 1,
+            "countryCode": "GB",
+            "name": "Palace of Westminster"
+          },
+          {
+            "landmarkCode": 76,
+            "imageCode": 1,
+            "countryCode": "AZ",
+            "name": "Maiden Tower"
+          },
+          {
+            "landmarkCode": 719,
+            "imageCode": 1,
+            "countryCode": "NU",
+            "name": "Hio Beach"
+          },
+          {
+            "landmarkCode": 234,
+            "imageCode": 1,
+            "countryCode": "KM",
+            "name": "Lake Niamawi"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "TV",
+          "CC",
+          "IN",
+          "AO",
+          "BB",
+          "GN",
+          "LU",
+          "AZ"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "aze",
+            "name": "Azerbaijani",
+            "percentage": 92.5,
+            "phrase": "Mənim adım"
+          },
+          {
+            "code": "xcl",
+            "name": "Armenian",
+            "percentage": 1.4,
+            "phrase": "Անունս է"
+          }
+        ],
+        "choices": [
+          {
+            "code": "aze",
+            "name": "Azerbaijani"
+          },
+          {
+            "code": "kin",
+            "name": "Kinyarwanda"
+          },
+          {
+            "code": "xcl",
+            "name": "Armenian"
+          },
+          {
+            "code": "ven",
+            "name": "Venda"
+          },
+          {
+            "code": "hau",
+            "name": "Hausa"
+          },
+          {
+            "code": "ukr",
+            "name": "Ukrainian"
+          },
+          {
+            "code": "srr",
+            "name": "Serer"
+          },
+          {
+            "code": "tpi",
+            "name": "Tok Pisin"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 8497,
+        "bracket": "$7.5K - $20K",
+        "comparisonCountries": [
+          {
+            "code": "GE",
+            "name": "Georgia",
+            "gdpPerCapita": 11234
+          },
+          {
+            "code": "RU",
+            "name": "Russia",
+            "gdpPerCapita": 19953
+          },
+          {
+            "code": "AM",
+            "name": "Armenia",
+            "gdpPerCapita": 10662
+          },
+          {
+            "code": "AZ",
+            "name": "Azerbaijan",
+            "gdpPerCapita": 8497
+          }
+        ],
+        "highestCode": "RU"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 10353296,
+          "bracket": "< 15 million",
+          "choices": [
+            "< 15 million",
+            "15 - 25 million",
+            "25 - 35 million",
+            "35+ million"
+          ]
+        },
+        "currency": {
+          "name": "Manat",
+          "choices": [
+            "Ruble",
+            "Soum",
+            "Dinar",
+            "Manat"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 45,
+          "name": "Baku",
+          "population": 2344900
+        },
+        {
+          "index": 47,
+          "name": "Sumqayit",
+          "population": 427000
+        },
+        {
+          "index": 46,
+          "name": "Ganja",
+          "population": 330663
+        },
+        {
+          "index": 48,
+          "name": "Mingachevir",
+          "population": 106048
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "AZ",
+            "name": "Azerbaijan",
+            "size": 86600
+          },
+          {
+            "code": "GE",
+            "name": "Georgia",
+            "size": 69700
+          }
+        ],
+        "largestCode": "AZ"
+      }
+    }
+  }
+}

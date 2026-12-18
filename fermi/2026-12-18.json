@@ -1,0 +1,32 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 145,
+  "sourceDate": "2026-12-18",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q777",
+        "prompt": "Dune's Arrakis is a whole planet of desert. How many Sahara Deserts would it take to cover the Moon?",
+        "unit": "Saharas",
+        "answer": 4,
+        "source": "NASA Moon Fact Sheet; WorldAtlas"
+      },
+      {
+        "id": "q689",
+        "prompt": "What is the combined worldwide box office gross of every Marvel Cinematic Universe film, from Iron Man (2008) through Spider-Man: Brand New Day (2026)?",
+        "unit": "dollars",
+        "answer": 35200000000,
+        "source": "Wikipedia box office table, 38 films summed"
+      },
+      {
+        "id": "q776",
+        "prompt": "Timothée Chalamet played a table tennis hustler in Marty Supreme. How many ping pong balls would it take to weigh as much as he does?",
+        "unit": "ping pong balls",
+        "answer": 25000,
+        "source": "ITTF Laws; weight estimated from stat sites"
+      }
+    ]
+  }
+}
