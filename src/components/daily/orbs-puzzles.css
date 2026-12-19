@@ -1594,6 +1594,66 @@
     margin-left: 0.08em;
   }
 }
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments']) .bijection-blob {
+  container-type: inline-size;
+}
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments']) .bijection-blob-cards {
+  gap: 6px;
+}
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments']) .bijection-card {
+  border-width: 1px;
+  padding: 3px;
+}
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments'])
+  .bijection-card-text:has(img[src*='/flagments/piece-']) {
+  overflow: hidden;
+}
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments']) img[src*='/flagments/field-'] {
+  box-shadow: 0 0 0 1px #0000001a;
+}
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments'])
+  .bijection-card
+  :is(img[src$='piece-01.svg'], img[src$='piece-18.svg']) {
+  filter: drop-shadow(0 0 1px #233449) drop-shadow(0 1px 1px #23344966);
+}
+[data-theme='dark']
+  :is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments'])
+  .bijection-card-text:has(img[src*='/flagments/piece-']) {
+  background: #c6cdd6;
+  border-radius: 3px;
+}
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments']) .bijection-strip,
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments']) .bijection-pair-text {
+  --flag-width: min(32vw, 144px);
+}
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments']) .bijection-strip-slot {
+  min-height: calc(var(--flag-width) * 0.75 + 8px);
+}
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments']) .bijection-strip-placeholder {
+  display: grid;
+  place-items: center;
+  width: calc(var(--flag-width) + 8px);
+  height: 100%;
+  border: 2px dashed var(--base-subtle);
+  border-radius: 8px;
+  text-align: center;
+}
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments']) .bijection-strip-arrow {
+  opacity: 0.8;
+  font-size: 1.5rem;
+}
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments']) .bijection-strip-arrow:before {
+  content: '+';
+}
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments']) .bijection-pair-text {
+  --flag-pose: none;
+  display: grid;
+  justify-items: start;
+}
+:is([data-puzzle-id='flagments--v1001'], [data-puzzle-id='flagments']) .bijection-pair-text > img {
+  grid-area: 1 / 1;
+}
+
 [data-puzzle-id='floaters'] .clue-reveal .clue-reveal table {
   margin-top: 1rem;
 }
@@ -1794,6 +1854,13 @@
 [data-puzzle-id='heavy-metal'] .clue-reveal .clue-reveal table {
   margin-top: 1rem;
 }
+[data-puzzle-id='hit-the-slopes--v1'] :is(.bijection-blob-b, .bijection-strip-slot-b) .bijection-card {
+  font-size: min(var(--text-base), 4.1vw);
+}
+[data-puzzle-id='hit-the-slopes--v1'] :is(.bijection-blob-b, .bijection-strip-slot-b) .bijection-card-text {
+  text-align: center;
+}
+
 [data-puzzle-id='imdb-top-10'] .answer-progress-list {
   --imdb-gold: color-mix(in srgb, #f5c518 82%, var(--color-text));
   margin-top: 0.8rem;
@@ -2682,6 +2749,115 @@
   }
 }
 
+[data-puzzle-id='solstice-to-solstice--v1'] .tile-header-explanation {
+  display: none;
+}
+@media (max-width: 767px) and (any-pointer: coarse) {
+  [data-puzzle-id='solstice-to-solstice--v1'] .tile-header-explanation {
+    display: block;
+  }
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-container {
+  --art-height: auto;
+  --columns: 2;
+  --art-gap: 4px;
+  --gallery-width: calc(100% + 16px);
+  --selection-height: min(48vw, 248px);
+}
+@media (min-width: 600px) {
+  [data-puzzle-id='solstice-to-solstice--v1'] .bijection-container {
+    --columns: 3;
+    --art-gap: 6px;
+    --gallery-width: calc(100vw - 48px);
+  }
+}
+@media (min-width: 768px) {
+  [data-puzzle-id='solstice-to-solstice--v1'] .bijection-container {
+    --gallery-width: 100%;
+  }
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-blob,
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-strip,
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-matched {
+  align-self: center;
+  width: var(--gallery-width);
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-blob {
+  container-type: inline-size;
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-blob-cards {
+  --slot-width: calc((100cqw + var(--art-gap)) / var(--columns) - var(--art-gap));
+  justify-content: center;
+  align-items: center;
+  gap: var(--art-gap);
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-blob-a .bijection-blob-cards {
+  flex-wrap: wrap-reverse;
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-card-slot {
+  flex: 0 0 var(--slot-width);
+  min-width: 0;
+  justify-content: center;
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-card {
+  padding: 2px;
+  border-width: 1px;
+}
+[data-puzzle-id='solstice-to-solstice--v1'] :is(.bijection-card, .bijection-card-text, .bijection-card-text img) {
+  min-width: 0;
+  max-width: 100%;
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-card-slot img {
+  max-height: calc(0.76 * var(--slot-width));
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-strip {
+  height: 34px;
+  min-height: 0;
+  padding: 0;
+  transition: height 0.35s ease-out 0.1s;
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-strip:has(.filled) {
+  height: calc(var(--selection-height) + 6px);
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-puzzle-id='solstice-to-solstice--v1'] .bijection-strip {
+    transition: none;
+  }
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-strip-slot {
+  min-width: 0;
+  height: 100%;
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-strip-slot img {
+  max-height: var(--selection-height);
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-strip-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 2px dashed var(--base-subtle);
+  border-radius: 8px;
+}
+@media (max-width: 767px) {
+  [data-puzzle-id='solstice-to-solstice--v1'] .bijection-strip:has(.filled) .bijection-strip-slot:not(.filled) {
+    flex: 0 0 5rem;
+    height: 34px;
+  }
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-pair-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+[data-puzzle-id='solstice-to-solstice--v1'] .bijection-pair-text img {
+  min-width: 0;
+  max-width: calc(50% - 1em);
+  max-height: var(--selection-height);
+}
+
 [data-puzzle-id='tools-of-the-trade-ii'] .tile-header-explanation > p:nth-child(2) {
   display: none;
 }
@@ -2728,6 +2904,124 @@
   .bijection-pair-text {
   display: block;
   text-align: center;
+}
+
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-row-main {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem 0.75rem;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-name {
+  font-weight: 600;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-text {
+  display: block;
+  align-self: center;
+  min-width: 0;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-description {
+  display: flex;
+  gap: 4px;
+  margin-top: 0.3rem;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-description img {
+  min-width: 0;
+  width: 195px;
+  aspect-ratio: 4 / 3;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-description img:only-child {
+  width: min(100%, 210px);
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-popover {
+  grid-area: 1 / 2;
+  align-self: center;
+  gap: 0.35rem;
+  --photo-width: clamp(44px, 14vw, 64px);
+  --label-width: 4.5rem;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-btn-with-count {
+  position: relative;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-btn {
+  padding: 4px;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-btn-content {
+  gap: 4px;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-btn-icon {
+  display: flex;
+  gap: 2px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-btn-icon img {
+  width: var(--photo-width);
+  aspect-ratio: 9 / 8;
+  border-radius: 0;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-btn-label {
+  width: var(--label-width);
+  font-weight: 600;
+  padding-bottom: 1.1rem;
+  line-height: 1.15;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-btn-remaining {
+  pointer-events: none;
+  position: absolute;
+  right: 5px;
+  top: calc(50% + 0.15rem);
+  width: var(--label-width);
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-btn:disabled + .cat-btn-remaining {
+  opacity: 0.45;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-chip-label {
+  font-size: 0.875rem;
+  line-height: 1.2;
+  gap: 0.35rem;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-chip-label strong {
+  font-size: 1rem;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-chip-art img {
+  width: 2rem;
+  max-width: none;
+  max-height: none;
+  border-radius: 4px;
+}
+[data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-chip-art img + img {
+  display: none;
+}
+@media (min-width: 641px) {
+  [data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-chip:has(.cat-wrong-category) {
+    max-width: 22rem;
+  }
+}
+@media (max-width: 359px) {
+  [data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-chip:has(.cat-wrong-category) .cat-chip-art img {
+    width: 1.2rem;
+  }
+}
+@media (pointer: coarse) {
+  [data-puzzle-id='vegetable-families--v2001'] .cat-list-photo > div + div .cat-row-main:not(.cat-active) {
+    border-top-color: var(--base-subtle);
+  }
+}
+@media (max-width: 600px) {
+  [data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-row-main {
+    grid-template-areas: none;
+    column-gap: 0.5rem;
+  }
+  [data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-popover {
+    --label-width: 3.9rem;
+  }
+}
+@media (max-width: 490px) {
+  [data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-tappable .cat-description {
+    flex-direction: column;
+  }
+  [data-puzzle-id='vegetable-families--v2001'] .cat-list-photo .cat-tappable .cat-description img:not(:only-child) {
+    width: min(100%, 148px);
+  }
 }
 
 :is([data-puzzle-id='whats-missing--v1'], [data-puzzle-id='whats-playing--v1']) .cat-row-main {
