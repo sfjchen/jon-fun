@@ -9,6 +9,11 @@ import GatePage from '@/components/GatePage'
  */
 export default function SibbosGate() {
   return (
-    <GatePage site="sibbos" first="Sibbos" accent="Christmas" hint="Password - our groupchat's name, first 3 words:" />
+    <GatePage
+      site="sibbos"
+      first="Sibbos"
+      accent="Christmas"
+      hint="Password - siblings groupchat name, first 3 words:"
+    />
   )
 }
