@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 59,
+  "sourceDate": "2026-12-18",
+  "sourceUrl": "https://headcountgame.com/archive/59",
+  "payload": {
+    "date": "2026-12-18",
+    "party": {
+      "date": "2026-12-18",
+      "number": 59,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Phone on the table: face up or face down?",
+          "options": [
+            "Face down",
+            "Face up"
+          ],
+          "crowd": [
+            64,
+            36
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Of these gross habits, which do you do most?",
+          "options": [
+            "Popping pimples",
+            "Biting my nails",
+            "Picking scabs",
+            "None of these"
+          ],
+          "crowd": [
+            38,
+            36,
+            17,
+            9
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many times a year do you go to the dentist?",
+          "unit": "visits",
+          "median": 2
+        },
+        {
+          "type": "underdog",
+          "text": "Your ideal weekend?",
+          "options": [
+            "Beach",
+            "Couch",
+            "Mountains",
+            "Big city"
+          ],
+          "crowd": [
+            37,
+            30,
+            18,
+            15
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How do you like your steak?",
+          "options": [
+            "Medium rare",
+            "Medium",
+            "Well done",
+            "Rare"
+          ],
+          "crowd": [
+            55,
+            30,
+            9,
+            6
+          ]
+        }
+      ]
+    }
+  }
+}

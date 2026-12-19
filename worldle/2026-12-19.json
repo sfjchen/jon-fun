@@ -1,0 +1,325 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-19",
+  "sourceDate": "2026-12-19",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-19.json",
+  "payload": {
+    "countryCode": "GY",
+    "landmarkData": {
+      "landmarkCode": 431,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "BR",
+        "SR",
+        "VE"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 289,
+            "name": "Georgetown",
+            "acceptedNames": [
+              "Georgetown",
+              "ジョージタウン"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-289"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Georgetown",
+        "toCountryCode": "SR",
+        "toCountryName": "Suriname",
+        "toCapitalName": "Paramaribo",
+        "targetBearingDeg": 108,
+        "targetDistanceKm": 347
+      },
+      "flag": {
+        "choices": [
+          "TT",
+          "BB",
+          "GD",
+          "GF",
+          "SR",
+          "VE",
+          "BR",
+          "GY"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "spaceAgency",
+            "mandatoryMilitary",
+            "mongolEmpire",
+            "inCommonwealth"
+          ],
+          "answer": "inCommonwealth"
+        },
+        "general": {
+          "question": "Many visitors to Guyana trek into the rainforest to see _______ Falls, a towering single-drop waterfall on the Potaro River.",
+          "choices": [
+            "Angel",
+            "Iguazu",
+            "Kaieteur",
+            "Victoria"
+          ],
+          "answer": "Kaieteur"
+        },
+        "history": {
+          "question": "In 1978, a tragic mass murder–suicide took place at a remote Guyanese settlement established by the Peoples Temple, known as _______.",
+          "choices": [
+            "Eden Vale",
+            "New Harmony",
+            "Heaven’s Gate",
+            "Jonestown"
+          ],
+          "answer": "Jonestown"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 431,
+        "imageCode": 1,
+        "name": "Umana Yana",
+        "imageChoices": [
+          {
+            "landmarkCode": 82,
+            "imageCode": 2,
+            "countryCode": "BS",
+            "name": "Queen's Staircase"
+          },
+          {
+            "landmarkCode": 431,
+            "imageCode": 1,
+            "countryCode": "GY",
+            "name": "Umana Yana"
+          },
+          {
+            "landmarkCode": 359,
+            "imageCode": 1,
+            "countryCode": "GF",
+            "name": "Bagne des Annamites"
+          },
+          {
+            "landmarkCode": 464,
+            "imageCode": 1,
+            "countryCode": "IN",
+            "name": "Jal Mahal"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 611,
+            "imageCode": 1,
+            "countryCode": "MY",
+            "name": "Batu Caves"
+          },
+          {
+            "landmarkCode": 431,
+            "imageCode": 1,
+            "countryCode": "GY",
+            "name": "Umana Yana"
+          },
+          {
+            "landmarkCode": 10,
+            "imageCode": 2,
+            "countryCode": "AL",
+            "name": "Berat Castle"
+          },
+          {
+            "landmarkCode": 51,
+            "imageCode": 1,
+            "countryCode": "AR",
+            "name": "Les Eclaireurs Lighthouse"
+          },
+          {
+            "landmarkCode": 100,
+            "imageCode": 1,
+            "countryCode": "BB",
+            "name": "Codrington College"
+          },
+          {
+            "landmarkCode": 824,
+            "imageCode": 1,
+            "countryCode": "PM",
+            "name": "Pointe aux Cannon Battery"
+          },
+          {
+            "landmarkCode": 35,
+            "imageCode": 1,
+            "countryCode": "AI",
+            "name": "Wallblake House"
+          },
+          {
+            "landmarkCode": 844,
+            "imageCode": 1,
+            "countryCode": "SN",
+            "name": "Great Mosque of Touba"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "GY",
+          "WF",
+          "TO",
+          "ML",
+          "ES",
+          "TW",
+          "KN",
+          "MF"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "gyn",
+            "name": "Guyanese Creole",
+            "phrase": "Meh name ah"
+          },
+          {
+            "code": "ake",
+            "name": "Kapóng",
+            "phrase": "Isem-ĩ"
+          }
+        ],
+        "choices": [
+          {
+            "code": "kun",
+            "name": "Kunama"
+          },
+          {
+            "code": "slk",
+            "name": "Slovak"
+          },
+          {
+            "code": "pon",
+            "name": "Pohnpeian"
+          },
+          {
+            "code": "gyn",
+            "name": "Guyanese Creole"
+          },
+          {
+            "code": "ben",
+            "name": "Bengali"
+          },
+          {
+            "code": "ake",
+            "name": "Kapóng"
+          },
+          {
+            "code": "cha",
+            "name": "Chamorro"
+          },
+          {
+            "code": "kir",
+            "name": "Kyrgyz"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 33176,
+        "bracket": "$20K - $40K",
+        "comparisonCountries": [
+          {
+            "code": "VE",
+            "name": "Venezuela",
+            "gdpPerCapita": 4355
+          },
+          {
+            "code": "SR",
+            "name": "Suriname",
+            "gdpPerCapita": 6858
+          },
+          {
+            "code": "BR",
+            "name": "Brazil",
+            "gdpPerCapita": 12397
+          },
+          {
+            "code": "GY",
+            "name": "Guyana",
+            "gdpPerCapita": 33176
+          }
+        ],
+        "highestCode": "GY"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 878674,
+          "bracket": "500k - 1 million",
+          "choices": [
+            "< 50 thousand",
+            "50 - 500 thousand",
+            "500k - 1 million",
+            "1+ million"
+          ]
+        },
+        "currency": {
+          "name": "Dollar",
+          "choices": [
+            "Dollar",
+            "Peso",
+            "Real",
+            "Shilling"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 289,
+          "name": "Georgetown",
+          "population": 125683
+        },
+        {
+          "index": 290,
+          "name": "Linden",
+          "population": 33183
+        },
+        {
+          "index": 291,
+          "name": "New Amsterdam",
+          "population": 14762
+        },
+        {
+          "index": 1318,
+          "name": "Anna Regina",
+          "population": 11846
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "SR",
+            "name": "Suriname",
+            "size": 163265
+          },
+          {
+            "code": "GY",
+            "name": "Guyana",
+            "size": 214969
+          }
+        ],
+        "largestCode": "GY"
+      }
+    }
+  }
+}

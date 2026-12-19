@@ -1,0 +1,34 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 146,
+  "sourceDate": "2026-12-19",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q752",
+        "prompt": "How many Oscar Mayer hot dogs would it take to weigh as much as one Oscar statuette?",
+        "unit": "hot dogs",
+        "answer": 85,
+        "source": "The Academy; Oscar Mayer pack label",
+        "qualifier": "Classic wieners, not the jumbo or bun-length kind."
+      },
+      {
+        "id": "q744",
+        "prompt": "How many 12-inch (30 cm) pizzas, laid side by side, would it take to cover the Piazza San Marco in Venice?",
+        "unit": "pizzas",
+        "answer": 140000,
+        "source": "Italia.it, Italian national tourism board",
+        "qualifier": "Lay them in straight rows and columns, edges touching."
+      },
+      {
+        "id": "q750",
+        "prompt": "How many times does the word \"the\" appear in the King James Bible?",
+        "unit": "times",
+        "answer": 64000,
+        "source": "KJV text (Project Gutenberg), counted by us"
+      }
+    ]
+  }
+}

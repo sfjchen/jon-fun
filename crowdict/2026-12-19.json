@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 66,
+  "sourceDate": "2026-12-19",
+  "sourceUrl": "https://crowdict.com/archive/66",
+  "payload": {
+    "prompts": [
+      {
+        "id": "frozen-dessert",
+        "text": "Name a frozen dessert",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Ice cream",
+            "band": 4
+          },
+          {
+            "aid": 4,
+            "canonical": "Frozen yogurt",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Popsicle",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Gelato",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Ice cream sandwich",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Sorbet",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Sundae",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Sherbet",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Ice cream cake",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Soft serve",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.891
+          ],
+          [
+            4,
+            0.019
+          ],
+          [
+            2,
+            0.018
+          ],
+          [
+            1,
+            0.007
+          ],
+          [
+            6,
+            0.006
+          ]
+        ],
+        "others": 0.059
+      },
+      {
+        "id": "indoor-sport",
+        "text": "Name a sport usually played indoors",
+        "category": "sport",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Basketball",
+            "band": 4
+          },
+          {
+            "aid": 6,
+            "canonical": "Table tennis",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Volleyball",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Badminton",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Bowling",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Swimming",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "Gymnastics",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Ice hockey",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Squash",
+            "band": 1
+          },
+          {
+            "aid": 15,
+            "canonical": "Pool",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.581
+          ],
+          [
+            6,
+            0.086
+          ],
+          [
+            1,
+            0.075
+          ],
+          [
+            7,
+            0.046
+          ],
+          [
+            5,
+            0.031
+          ]
+        ],
+        "others": 0.181
+      },
+      {
+        "id": "city-in-europe",
+        "text": "Name a city in Europe",
+        "category": "places",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 2,
+            "canonical": "Paris",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "London",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Rome",
+            "band": 3
+          },
+          {
+            "aid": 9,
+            "canonical": "Berlin",
+            "band": 2
+          },
+          {
+            "aid": 30,
+            "canonical": "Barcelona",
+            "band": 2
+          },
+          {
+            "aid": 0,
+            "canonical": "Amsterdam",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Moscow",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Athens",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Madrid",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "Venice",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            2,
+            0.255
+          ],
+          [
+            1,
+            0.215
+          ],
+          [
+            3,
+            0.11
+          ],
+          [
+            9,
+            0.05
+          ],
+          [
+            30,
+            0.03
+          ]
+        ],
+        "others": 0.34
+      },
+      {
+        "id": "carnivorous-plant",
+        "text": "Name a carnivorous plant",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Venus flytrap",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Pitcher plant",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Sundew",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Cobra lily",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Butterwort",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Bladderwort",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Tropical pitcher plant",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Purple pitcher plant",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Monkey cup",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Sarracenia",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.84
+          ],
+          [
+            1,
+            0.06
+          ],
+          [
+            2,
+            0.018
+          ],
+          [
+            5,
+            0.007
+          ],
+          [
+            3,
+            0.006
+          ]
+        ],
+        "others": 0.069
+      },
+      {
+        "id": "lady-gaga-song",
+        "text": "Name a Lady Gaga song",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Poker Face",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Bad Romance",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Shallow",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Just Dance",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Born This Way",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Die with a Smile",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Paparazzi",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Telephone",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Rain on Me",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "The Edge of Glory",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.175
+          ],
+          [
+            1,
+            0.17
+          ],
+          [
+            3,
+            0.105
+          ],
+          [
+            2,
+            0.09
+          ],
+          [
+            4,
+            0.085
+          ]
+        ],
+        "others": 0.375
+      },
+      {
+        "id": "tom-hanks-film",
+        "text": "Name a film featuring Tom Hanks as an actor",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Forrest Gump",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Cast Away",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Toy Story",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Saving Private Ryan",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Big",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "The Green Mile",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Apollo 13",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "You've Got Mail",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Sleepless in Seattle",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Philadelphia",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.225
+          ],
+          [
+            2,
+            0.11
+          ],
+          [
+            1,
+            0.095
+          ],
+          [
+            3,
+            0.09
+          ],
+          [
+            4,
+            0.06
+          ]
+        ],
+        "others": 0.42
+      },
+      {
+        "id": "dan-penguin-species",
+        "text": "Name a kind of penguin",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Emperor penguin",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "King penguin",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Rockhopper penguin",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Macaroni penguin",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Adélie penguin",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Little penguin",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Chinstrap penguin",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Gentoo penguin",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "African penguin",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Galápagos penguin",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.58
+          ],
+          [
+            1,
+            0.12
+          ],
+          [
+            2,
+            0.07
+          ],
+          [
+            3,
+            0.04
+          ],
+          [
+            4,
+            0.03
+          ]
+        ],
+        "others": 0.16
+      },
+      {
+        "id": "holiday",
+        "text": "Name a holiday or festival",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Christmas",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Thanksgiving",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Halloween",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "New Year's Day",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Easter",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Valentine's Day",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "St. Patrick's Day",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Independence Day",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "Oktoberfest",
+            "band": 1
+          },
+          {
+            "aid": 146,
+            "canonical": "Coachella",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.856
+          ],
+          [
+            3,
+            0.021
+          ],
+          [
+            1,
+            0.018
+          ],
+          [
+            4,
+            0.015
+          ],
+          [
+            2,
+            0.014
+          ]
+        ],
+        "others": 0.076
+      },
+      {
+        "id": "milk-kind",
+        "text": "Name a type of milk or plant-based milk",
+        "category": "food",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 4,
+            "canonical": "Whole milk",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Almond milk",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Cow milk",
+            "band": 3
+          },
+          {
+            "aid": 64,
+            "canonical": "2 percent milk",
+            "band": 2
+          },
+          {
+            "aid": 10,
+            "canonical": "Chocolate milk",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Oat milk",
+            "band": 1
+          },
+          {
+            "aid": 3,
+            "canonical": "Soy milk",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Skim milk",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Coconut milk",
+            "band": 1
+          },
+          {
+            "aid": 60,
+            "canonical": "Low-fat milk",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            4,
+            0.14
+          ],
+          [
+            1,
+            0.13
+          ],
+          [
+            0,
+            0.12
+          ],
+          [
+            64,
+            0.11
+          ],
+          [
+            10,
+            0.09
+          ]
+        ],
+        "others": 0.41
+      },
+      {
+        "id": "disney-animated-film",
+        "text": "Name an animated Disney film",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Frozen",
+            "band": 4
+          },
+          {
+            "aid": 8,
+            "canonical": "Cinderella",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "The Lion King",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Toy Story",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "Snow White and the Seven Dwarfs",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Moana",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Finding Nemo",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Tangled",
+            "band": 1
+          },
+          {
+            "aid": 19,
+            "canonical": "Up",
+            "band": 1
+          },
+          {
+            "aid": 32,
+            "canonical": "Cars",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.25
+          ],
+          [
+            8,
+            0.209
+          ],
+          [
+            0,
+            0.096
+          ],
+          [
+            6,
+            0.086
+          ],
+          [
+            9,
+            0.081
+          ]
+        ],
+        "others": 0.278
+      }
+    ],
+    "boardVersion": "3bf4e837514c"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 911,
+  "sourceDate": "2026-12-19",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December19.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-19-may",
+        "title": "The Giveaway Book",
+        "name": "Chicago, Illinois, USA",
+        "orangeText": "The first skyscraper went up here, all ten stories of it.",
+        "showTriviaPicture": "./assets/December19/bob1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December19/bob1.jpeg",
+        "c2": "Wikipedia",
+        "p3": "./assets/December19/bob2.jpeg",
+        "c3": "Door County Pulse",
+        "p4": "./assets/December19/bob2.jpeg",
+        "c4": "Door County Pulse",
+        "lat": 41.8781,
+        "lng": -87.6298,
+        "labelLat": 40,
+        "labelLng": -120,
+        "trivia": "Robert (Bob) May, born July 27, 1905. He was small and shy, and bullied by other children. He went to college at Dartmouth and dreamed of becoming a novelist ... but he ended up writing advertising copy for Montgomery Ward, a department store in Chicago. By 1939, he was married to a woman named Evelyn, and they had a 4-year-old daughter, named Barbara. (p)In January, he was assigned to work on a holiday story book for the store ... something to give away at the end of the year. He wanted to do a story about an outcast, who became a hero. His daughter loved the deer at the Lincoln Park Zoo, so he decided it would be a story about a reindeer.(p)In July, Evelyn died. She had been struggling with cancer for years, and the medical bills had been piling up. Bob's boss offered to take him off the project. Bob refused.(p)By Christmas, the project was done, and the story book was released. Montgomery Ward gave away 2.4 million copies of 'Rudolph, the Red-Nosed Reindeer'. Children loved it. Bob had done a terrific job. (p)Montgomery Ward, who had paid for the project, owned the IP. And in 1946, they brought Rudolph back. They gave away another 3.6 million copies. That year, RCA Victor approached Bob about making a recording of the story. Montgomery Ward wasn't in the business of licensing IP for stories, and for the company, it wasn't a lot of money. For Bob, however ... he was still struggling to pay off medical bills.(p)Sewell Avery, president of the company, told a meeting of company officers, \"Let Bob May have it.\" On January 1, 1947, the IP ownership for Rudolph transferred from Montgomery Ward to Bob. (p)That year, Bob found a publisher, and they made a hardcover edition that sold about 100,000 copies. Bob's brother-in-law, Johnny Marks, turned the story into a song, which Gene Autry recorded in 1949. It sold 2 million copies in its first year. And in 1964, NBC aired a stop-motion animated Christmas special.(p)Bob paid off his medical debts, bought a house, and put all six of his children through college.(n)(n)Happy Birthday, Rudolph, born December, 1939.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Robert_L._May",
+          "https://home.dartmouth.edu/news/2011/12/rudolph-red-nosed-reindeer-shines-dartmouth"
+        ]
+      },
+      {
+        "id": "2026-12-19-irby",
+        "title": "Pan-Slavistic Tendencies",
+        "name": "Sarajevo, Bosnia and Herzegovina",
+        "orangeText": "Hosted the Winter Olympics in 1984.",
+        "showTriviaPicture": "./assets/December19/adeline1.jpeg",
+        "credit": "Wikipedia / Adeline Irby",
+        "p2": "./assets/December19/adeline2.jpeg",
+        "c2": "Wikipedia / Georgina Mackenzie",
+        "p3": "./assets/December19/adeline3.jpeg",
+        "c3": "Nacionalna i univerzitetska bibliteka Bosne i Hercegovine",
+        "p4": "./assets/December19/adeline3.jpeg",
+        "c4": "Nacionalna i univerzitetska bibliteka Bosne i Hercegovine",
+        "lat": 43.8563,
+        "lng": 18.4131,
+        "labelLat": 30,
+        "labelLng": 30,
+        "trivia": "Adeline Paulina Irby, born December 19, 1831, into a wealthy English family. In 1859, she and her Scottish friend Georgina Mackenzie were traveling through the Carpathian Mountains, visiting spas and enjoying the scenery, when Austrian authorities arrested them on suspicion of spying and having \"pan-Slavistic tendencies\".(p)What's that? Funny you should ask, because they wondered too. Pan-Slavism was a movement advocating for solidarity among the Slavic peoples, many of whom lived under Austrian or Ottoman rule. The authorities considered it a revolutionary threat. (p)Paulina and Georgina had no idea what the authorities were talking about, and they were soon released. They were, however, now curious. They spent years traveling through the Balkans, meeting local people. They were disturbed by the lack of education for Christian girls. In 1867, they published a book about their travels, and in 1869, they helped raise money for a girls' school in Sarajevo.(p)In 1875, an uprising broke out in Bosnia and Herzegovina, sending thousands of families fleeing their homes. Paulina organized relief efforts, providing food, shelter, and education to refugee children. She helped establish 21 temporary schools and continued her work long after the fighting ended.(p)Paulina eventually made Sarajevo her permanent home, spending the rest of her life supporting education and advocating for the region's Orthodox Christian communities. When she died in 1911, she was remembered throughout the Balkans as \"Miss Irby\". Streets in Sarajevo and Belgrade still bear her name.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Paulina_Irby",
+          "https://blogs.fcdo.gov.uk/mattfield/2022/03/24/the-marvellous-miss-irby/",
+          "https://www.spiritofbosnia.org/v7n2/two-victorian-ladies-in-bosnia-1862-1875-g-m-mackenzie-and-a-p-irby/"
+        ]
+      },
+      {
+        "id": "2026-12-19-goa",
+        "title": "Overseas Province",
+        "name": "Panaji, Goa, India",
+        "orangeText": "Capital of India's smallest state.",
+        "showTriviaPicture": "./assets/December19/goa1.jpeg",
+        "credit": "5 Reasons to Visit Travel Magazine",
+        "p2": "./assets/December19/map1.jpeg",
+        "c2": "MapTap Map",
+        "p3": "./assets/December19/map1.jpeg",
+        "c3": "MapTap Map",
+        "p4": "./assets/December19/war2.jpeg",
+        "c4": "Visão História / Museu do Aljube",
+        "lat": 15.5007,
+        "lng": 73.83,
+        "labelLat": 7,
+        "labelLng": 100,
+        "trivia": "India won its independence from Britain in 1947 ... but Portugal didn't want to give up its territories, including the one it had in India. In 1951, it edited its constitution, and its colonies stopped being called \"colonies\". They were now \"overseas provinces\". (p)One of their \"overseas provinces\" was Goa. What do Goa and Portugal have in common? Nothing. Goa is on India's west coast, full of people from India, speaking the local language (Konkani), and mostly Hindu. Portugal, 5,200 miles (8,300 km) away, was mostly Catholic, speaking Portuguese.(p)For 14 years, India tried to negotiate with Portugal, who basically said 'no thanks, we're keeping this land'. When Indian troops finally massed on the border in December 1961, Portugal called on its 600-year-old alliance with Britain, which promised \"archers, slingers, and galleys\". Britain replied (I'm paraphrasing) \"Uhhhh\". Portugal's dictator, António Salazar, told his soldiers in Goa they would be \"victorious or dead\".(p)Turns out there was a third option. India launched Operation Vijay, a coordinated assault by land, sea, and air. Today, December 19, 1961, Portugal surrendered. This ended 451 years of Portuguese rule in Goa.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Annexation_of_Goa",
+          "https://www.historytoday.com/archive/goa-falls-indian-troops"
+        ]
+      },
+      {
+        "id": "2026-12-19-brahmachari",
+        "title": "The Black Fever",
+        "name": "Dhaka, Bangladesh",
+        "orangeText": "Its parliament has a lake on three sides.",
+        "showTriviaPicture": "./assets/December19/upendra1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December19/upendra1.jpeg",
+        "c2": "Wikipedia",
+        "p3": "./assets/December19/upendra1.jpeg",
+        "c3": "Wikipedia",
+        "p4": "./assets/December19/upendra2.jpeg",
+        "c4": "Wikimedia Commons",
+        "lat": 23.8103,
+        "lng": 90.4125,
+        "labelLat": 45,
+        "labelLng": 165,
+        "trivia": "Upendranath (Upendra) Brahmachari, born December 19, 1873, in Bengal, British India. He grew up in Jamalpur (now Bihar, India), and studied medicine and chemistry. He taught at Dacca Medical School (now Dhaka, Bangladesh) for 4 years, then in Calcutta (now Kolkata). He was working on kala-azar, or \"black fever\", one of the deadliest diseases in India at the time.(p)Kala-azar was spread by tiny sand flies carrying a parasite. Without treatment, more than 90% of patients died. Epidemics devastated entire villages across northeastern India. Doctors had discovered compounds that could kill the parasite, but the treatments were toxic, dangerous, and could take months.(p)Upendra was working in a small, poorly equipped laboratory. He experimented with different compounds, searching for something that would kill the parasite without killing the patient. And in the early 1920s, he developed a compound called urea stibamine.(p)The results were exceptional. Patients who had faced months of dangerous treatment could now recover in weeks. The new medicine was dramatically safer, and cure rates exceeded 90%. Doctors began using it across India's worst-affected regions.(p)By 1933, hundreds of thousands of people had been treated, and cured. He could have made a fortune from it ... but he purposefully never patented the drug, keeping the cost per dose at a few pennies.(p)He was nominated for the Nobel Prize ... 7 times. He never won. That's ok! MapTap has a special award for this! It's called the \"You should have won the Nobel Prize!\" Prize, and MapTap awards it to you today, on your 153rd birthday, December 19, 2026.",
+        "sources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8579769/",
+          "https://vvmwb.org/scientist/upendranath-brahmachari/",
+          "https://en.wikipedia.org/wiki/Upendranath_Brahmachari"
+        ]
+      },
+      {
+        "id": "2026-12-19-zywiec",
+        "title": "No Brakes",
+        "name": "Bielsko-Biała, Poland",
+        "orangeText": "Two towns until 1951, on opposite sides of a river.",
+        "showTriviaPicture": "./assets/December19/train1.jpeg",
+        "credit": "SQ9NIT / CC BY-SA 3.0",
+        "p2": "./assets/December19/train1.jpeg",
+        "c2": "SQ9NIT / CC BY-SA 3.0",
+        "p3": "./assets/December19/train1.jpeg",
+        "c3": "SQ9NIT / CC BY-SA 3.0",
+        "lat": 49.8225,
+        "lng": 19.0444,
+        "labelLat": 35,
+        "labelLng": -40,
+        "trivia": "Today, December 19, 2005, a passenger train left Sucha Beskidzka, Poland, heading west through the snowy mountains. As it began descending toward Żywiec, the driver, Czesław Gołuszka, tried to slow down. Nothing happened. He tried the emergency brakes, then the hand brakes. Nothing. His brakes had frozen over.(p)The train was picking up speed. It reached speeds over 55 mph (90 km/h). He had ~30 people on board, hurtling downhill toward the city, in a runaway train.(p)Czesław radioed the dispatcher, Danuta Gancarz, for help. It was worse than it sounded ... another passenger train was coming in the opposite direction. On the same track.(p)Danuta had only minutes to act. Normally, a runaway train would be sent into a dead-end, called a 'siding'. But at her station, the sidings ended at a road crossing full of waiting cars, and then a river. She radioed the driver of the approaching train, Ryszard Budziak, \"Stop the train immediately! Go to the other cab and run toward Żywiec ... Did you understand me?\" Ryszard's train began moving backward, picking up speed as the runaway approached from behind.(p)A conductor watched from the rear cab, calling out the shrinking distance between them: 200 meters ... 150 ... 100 ... Ryszard's train picked up speed ... 50 meters ... 25 ...(p)The runaway struck the back of Ryszard's train. Ryszard applied the emergency brakes, bringing both trains to a stop. The radio went quiet. For about 15 minutes, Danuta heard nothing from either crew. Finally, the conductor on the runaway train called in.(n)(n)No one was killed, and no one was seriously hurt.",
+        "sources": [
+          "http://web.archive.org/web/20171203220556/http://www.wolnadroga.pl/index.php?s=7&n=311663",
+          "https://pl.wikipedia.org/wiki/Wypadek_kolejowy_pod_%C5%BBywcem"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-19-may",
+      "2026-12-19-irby",
+      "2026-12-19-goa",
+      "2026-12-19-brahmachari",
+      "2026-12-19-zywiec"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

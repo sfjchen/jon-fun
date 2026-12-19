@@ -1,0 +1,427 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 63,
+  "sourceDate": "2026-12-19",
+  "sourceUrl": "https://playplain.app/archive/63",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How many states does the United States have?",
+        "reveal": "Round 1 · Everyday Numbers\nHow many states does the United States have?\nThe answer\n50 states\nAlaska and Hawaii, both admitted in 1959, were the last two to join."
+      },
+      {
+        "prompt": "What percentage of the world's people lived in China or India in 2023?",
+        "reveal": "Round 2 · Body & People\nWhat percentage of the world's people lived in China or India in 2023?\nThe answer\n35%\nAbout one in three people on Earth lives in China or India."
+      },
+      {
+        "prompt": "How many chambers does a human heart have?",
+        "reveal": "Round 3 · Body & People\nHow many chambers does a human heart have?\nThe answer\n4 chambers\nTwo of the chambers sit on top and receive blood, and the two lower ones pump it out."
+      },
+      {
+        "prompt": "Which European country has recorded the hottest temperature?",
+        "reveal": "Round 4 · Hottest Day in Europe · Golden Round\nWhich European country has recorded the hottest temperature?\nTarget 48.8\nBest answer\nItaly\nDialed\n48.8",
+        "answerTable": {
+          "puzzleId": "2026-12-19",
+          "roundIndex": 3,
+          "categoryId": "europe-hottest-day",
+          "answers": [
+            {
+              "id": "ita",
+              "name": "Italy",
+              "value": 48.8,
+              "tier": "dialed",
+              "points": 100,
+              "aka": [
+                "Italia"
+              ]
+            },
+            {
+              "id": "grc",
+              "name": "Greece",
+              "value": 48,
+              "tier": "close",
+              "points": 97,
+              "aka": [
+                "Hellas"
+              ]
+            },
+            {
+              "id": "esp",
+              "name": "Spain",
+              "value": 47.6,
+              "tier": "close",
+              "points": 95,
+              "aka": [
+                "España"
+              ]
+            },
+            {
+              "id": "prt",
+              "name": "Portugal",
+              "value": 47.4,
+              "tier": "close",
+              "points": 94
+            },
+            {
+              "id": "fra",
+              "name": "France",
+              "value": 46,
+              "tier": "close",
+              "points": 89
+            },
+            {
+              "id": "mkd",
+              "name": "North Macedonia",
+              "value": 45.7,
+              "tier": "close",
+              "points": 88
+            },
+            {
+              "id": "rus",
+              "name": "Russia",
+              "value": 45.4,
+              "tier": "close",
+              "points": 87,
+              "aka": [
+                "Russian Federation"
+              ]
+            },
+            {
+              "id": "bgr",
+              "name": "Bulgaria",
+              "value": 45.2,
+              "tier": "close",
+              "points": 86
+            },
+            {
+              "id": "srb",
+              "name": "Serbia",
+              "value": 44.9,
+              "tier": "close",
+              "points": 85
+            },
+            {
+              "id": "mne",
+              "name": "Montenegro",
+              "value": 44.8,
+              "tier": "close",
+              "points": 84
+            },
+            {
+              "id": "rou",
+              "name": "Romania",
+              "value": 44.5,
+              "tier": "close",
+              "points": 83
+            },
+            {
+              "id": "alb",
+              "name": "Albania",
+              "value": 44,
+              "tier": "warm",
+              "points": 81
+            },
+            {
+              "id": "mlt",
+              "name": "Malta",
+              "value": 43.8,
+              "tier": "warm",
+              "points": 81
+            },
+            {
+              "id": "bih",
+              "name": "Bosnia and Herzegovina",
+              "value": 43.1,
+              "tier": "warm",
+              "points": 78,
+              "aka": [
+                "Bosnia-Herzegovina",
+                "BiH"
+              ]
+            },
+            {
+              "id": "hrv",
+              "name": "Croatia",
+              "value": 42.8,
+              "tier": "warm",
+              "points": 77,
+              "aka": [
+                "Hrvatska"
+              ]
+            },
+            {
+              "id": "mda",
+              "name": "Moldova",
+              "value": 42.4,
+              "tier": "warm",
+              "points": 75,
+              "aka": [
+                "Republic of Moldova"
+              ]
+            },
+            {
+              "id": "svk",
+              "name": "Slovakia",
+              "value": 42.2,
+              "tier": "warm",
+              "points": 75,
+              "aka": [
+                "Slovak Republic"
+              ]
+            },
+            {
+              "id": "ukr",
+              "name": "Ukraine",
+              "value": 42,
+              "tier": "warm",
+              "points": 74
+            },
+            {
+              "id": "hun",
+              "name": "Hungary",
+              "value": 42,
+              "tier": "warm",
+              "points": 74
+            },
+            {
+              "id": "cze",
+              "name": "Czechia",
+              "value": 41.9,
+              "tier": "warm",
+              "points": 74,
+              "aka": [
+                "Czech Republic"
+              ]
+            },
+            {
+              "id": "bel",
+              "name": "Belgium",
+              "value": 41.8,
+              "tier": "warm",
+              "points": 73
+            },
+            {
+              "id": "deu",
+              "name": "Germany",
+              "value": 41.8,
+              "tier": "warm",
+              "points": 73,
+              "aka": [
+                "Deutschland"
+              ]
+            },
+            {
+              "id": "che",
+              "name": "Switzerland",
+              "value": 41.5,
+              "tier": "warm",
+              "points": 72,
+              "aka": [
+                "Swiss Confederation"
+              ]
+            },
+            {
+              "id": "lux",
+              "name": "Luxembourg",
+              "value": 41.4,
+              "tier": "warm",
+              "points": 72
+            },
+            {
+              "id": "aut",
+              "name": "Austria",
+              "value": 41.2,
+              "tier": "warm",
+              "points": 71
+            },
+            {
+              "id": "vat",
+              "name": "Vatican City",
+              "value": 40.8,
+              "tier": "warm",
+              "points": 70,
+              "aka": [
+                "Holy See",
+                "Vatican City State"
+              ]
+            },
+            {
+              "id": "svn",
+              "name": "Slovenia",
+              "value": 40.8,
+              "tier": "warm",
+              "points": 70
+            },
+            {
+              "id": "nld",
+              "name": "Netherlands",
+              "value": 40.7,
+              "tier": "warm",
+              "points": 70,
+              "aka": [
+                "Holland",
+                "Nederland"
+              ]
+            },
+            {
+              "id": "pol",
+              "name": "Poland",
+              "value": 40.5,
+              "tier": "warm",
+              "points": 69,
+              "aka": [
+                "Polska"
+              ]
+            },
+            {
+              "id": "blr",
+              "name": "Belarus",
+              "value": 40.4,
+              "tier": "warm",
+              "points": 69,
+              "aka": [
+                "Belorussia",
+                "Byelorussia"
+              ]
+            },
+            {
+              "id": "gbr",
+              "name": "United Kingdom",
+              "value": 40.3,
+              "tier": "warm",
+              "points": 68,
+              "aka": [
+                "UK",
+                "United Kingdom of Great Britain and Northern Ireland"
+              ]
+            },
+            {
+              "id": "smr",
+              "name": "San Marino",
+              "value": 40.3,
+              "tier": "warm",
+              "points": 68
+            },
+            {
+              "id": "and",
+              "name": "Andorra",
+              "value": 39.4,
+              "tier": "warm",
+              "points": 65
+            },
+            {
+              "id": "swe",
+              "name": "Sweden",
+              "value": 38,
+              "tier": "warm",
+              "points": 61,
+              "aka": [
+                "Sverige"
+              ]
+            },
+            {
+              "id": "lva",
+              "name": "Latvia",
+              "value": 37.8,
+              "tier": "warm",
+              "points": 60
+            },
+            {
+              "id": "ltu",
+              "name": "Lithuania",
+              "value": 37.5,
+              "tier": "warm",
+              "points": 59
+            },
+            {
+              "id": "lie",
+              "name": "Liechtenstein",
+              "value": 37.4,
+              "tier": "warm",
+              "points": 59
+            },
+            {
+              "id": "fin",
+              "name": "Finland",
+              "value": 37.2,
+              "tier": "warm",
+              "points": 58,
+              "aka": [
+                "Suomi"
+              ]
+            },
+            {
+              "id": "dnk",
+              "name": "Denmark",
+              "value": 37,
+              "tier": "warm",
+              "points": 57
+            },
+            {
+              "id": "nor",
+              "name": "Norway",
+              "value": 35.6,
+              "tier": "cold",
+              "points": 53,
+              "aka": [
+                "Norge"
+              ]
+            },
+            {
+              "id": "est",
+              "name": "Estonia",
+              "value": 35.6,
+              "tier": "cold",
+              "points": 53
+            },
+            {
+              "id": "mco",
+              "name": "Monaco",
+              "value": 35.1,
+              "tier": "cold",
+              "points": 52
+            },
+            {
+              "id": "irl",
+              "name": "Ireland",
+              "value": 33.3,
+              "tier": "cold",
+              "points": 47,
+              "aka": [
+                "Republic of Ireland",
+                "Éire"
+              ]
+            },
+            {
+              "id": "isl",
+              "name": "Iceland",
+              "value": 30.5,
+              "tier": "cold",
+              "points": 39
+            }
+          ],
+          "counts": {
+            "dialed": 1,
+            "close": 10,
+            "warm": 28,
+            "cold": 5,
+            "miss": 0
+          }
+        }
+      },
+      {
+        "prompt": "In what year did the first person walk on the Moon?",
+        "reveal": "Round 5 · Famous Moments\nIn what year did the first person walk on the Moon?\nThe answer\n1969\nApollo 11 touched down on 20 July 1969."
+      },
+      {
+        "prompt": "How many apps were on Apple's App Store in 2025, by Apple's own count?",
+        "reveal": "Round 6 · Everyday Numbers\nHow many apps were on Apple's App Store in 2025, by Apple's own count?\nThe answer\n2.17M apps\nApple reviews millions of app submissions every year and turns many of them away."
+      },
+      {
+        "prompt": "How many years does a horse usually live?",
+        "reveal": "Round 7 · Body & Mind · Finale\nHow many years does a horse usually live?\nThe answer\n28 years\nThe oldest verified horse, Old Billy, lived to 62."
+      }
+    ]
+  }
+}

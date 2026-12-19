@@ -1,0 +1,1557 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 55,
+  "sourceDate": "2026-12-19",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Countries",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a country where Arabic is an official language. Off we go.",
+        "accepted": [
+          "country:SAU",
+          "country:EGY",
+          "country:ARE",
+          "country:QAT",
+          "country:KWT",
+          "country:BHR",
+          "country:OMN",
+          "country:YEM",
+          "country:IRQ",
+          "country:JOR",
+          "country:SYR",
+          "country:LBN",
+          "country:PSE",
+          "country:MAR",
+          "country:DZA",
+          "country:TUN",
+          "country:LBY",
+          "country:SDN",
+          "country:MRT",
+          "country:SOM",
+          "country:DJI",
+          "country:COM",
+          "country:TCD",
+          "country:ERI",
+          "country:ISR"
+        ],
+        "publisherQuestion": {
+          "text": "Name a country where Arabic is an official language. Off we go.",
+          "short": "Arabic is official",
+          "seconds": 25,
+          "accept": [
+            "country:SAU",
+            "country:EGY",
+            "country:ARE",
+            "country:QAT",
+            "country:KWT",
+            "country:BHR",
+            "country:OMN",
+            "country:YEM",
+            "country:IRQ",
+            "country:JOR",
+            "country:SYR",
+            "country:LBN",
+            "country:PSE",
+            "country:MAR",
+            "country:DZA",
+            "country:TUN",
+            "country:LBY",
+            "country:SDN",
+            "country:MRT",
+            "country:SOM",
+            "country:DJI",
+            "country:COM",
+            "country:TCD",
+            "country:ERI",
+            "country:ISR"
+          ],
+          "obvious": [
+            "country:SAU"
+          ],
+          "top": [
+            "Saudi Arabia",
+            "Egypt",
+            "United Arab Emirates",
+            "Qatar",
+            "Kuwait",
+            "Bahrain",
+            "Oman",
+            "Yemen"
+          ],
+          "obviousName": "Saudi Arabia",
+          "says": {
+            "country:IRN": "Persian, actually.",
+            "country:TUR": "Turkish, actually.",
+            "country:PAK": "Urdu and English.",
+            "country:AFG": "Pashto and Dari."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Give me a country with a Universal Studios theme park. Mind the queue.",
+        "accepted": [
+          "country:USA",
+          "country:JPN",
+          "country:SGP",
+          "country:CHN"
+        ],
+        "publisherQuestion": {
+          "text": "Give me a country with a Universal Studios theme park. Mind the queue.",
+          "short": "A Universal Studios park",
+          "seconds": 25,
+          "accept": [
+            "country:USA",
+            "country:JPN",
+            "country:SGP",
+            "country:CHN"
+          ],
+          "obvious": [
+            "country:USA",
+            "country:JPN",
+            "country:SGP"
+          ],
+          "top": [
+            "United States",
+            "Japan",
+            "Singapore",
+            "China"
+          ],
+          "obviousName": "United States",
+          "says": {
+            "country:GBR": "Bedford's opens around 2031. Not yet.",
+            "country:FRA": "That's Disneyland.",
+            "country:ESP": "PortAventura dropped Universal in 2004.",
+            "country:KOR": "Planned once, never built.",
+            "country:ARE": "Not a Universal one."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a country where Maradona, Ronaldinho or Alex Morgan was born. Spare me the replays.",
+        "accepted": [
+          "country:ARG",
+          "country:BRA",
+          "country:USA"
+        ],
+        "publisherQuestion": {
+          "text": "Name a country where Maradona, Ronaldinho or Alex Morgan was born. Spare me the replays.",
+          "short": "Maradona, Ronaldinho, Morgan",
+          "seconds": 25,
+          "accept": [
+            "country:ARG",
+            "country:BRA",
+            "country:USA"
+          ],
+          "obvious": [
+            "country:ARG",
+            "country:BRA",
+            "country:USA"
+          ],
+          "top": [
+            "Argentina",
+            "Brazil",
+            "United States"
+          ],
+          "obviousName": "Argentina",
+          "says": {
+            "country:ESP": "They played there. Born elsewhere.",
+            "country:ITA": "Maradona played there. Born elsewhere.",
+            "country:PRT": "That's Ronaldo. Wrong one."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "What's a country on the Great Lakes of North America? I packed a towel.",
+        "accepted": [
+          "country:USA",
+          "country:CAN"
+        ],
+        "publisherQuestion": {
+          "text": "What's a country on the Great Lakes of North America? I packed a towel.",
+          "short": "On the Great Lakes",
+          "seconds": 25,
+          "accept": [
+            "country:USA",
+            "country:CAN"
+          ],
+          "obvious": [
+            "country:USA",
+            "country:CAN"
+          ],
+          "top": [
+            "United States",
+            "Canada"
+          ],
+          "obviousName": "United States",
+          "says": {
+            "country:MEX": "Far south of them."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Think of a country that is or was in OPEC, the oil producers' group. I lost the minutes.",
+        "accepted": [
+          "country:SAU",
+          "country:IRN",
+          "country:IRQ",
+          "country:KWT",
+          "country:VEN",
+          "country:ARE",
+          "country:LBY",
+          "country:DZA",
+          "country:NGA",
+          "country:GAB",
+          "country:AGO",
+          "country:COG",
+          "country:GNQ",
+          "country:QAT",
+          "country:ECU",
+          "country:IDN"
+        ],
+        "publisherQuestion": {
+          "text": "Think of a country that is or was in OPEC, the oil producers' group. I lost the minutes.",
+          "short": "In OPEC, now or before",
+          "seconds": 25,
+          "accept": [
+            "country:SAU",
+            "country:IRN",
+            "country:IRQ",
+            "country:KWT",
+            "country:VEN",
+            "country:ARE",
+            "country:LBY",
+            "country:DZA",
+            "country:NGA",
+            "country:GAB",
+            "country:AGO",
+            "country:COG",
+            "country:GNQ",
+            "country:QAT",
+            "country:ECU",
+            "country:IDN"
+          ],
+          "obvious": [
+            "country:SAU",
+            "country:IRN",
+            "country:IRQ"
+          ],
+          "top": [
+            "Saudi Arabia",
+            "Iran",
+            "Iraq",
+            "Kuwait",
+            "Venezuela",
+            "United Arab Emirates",
+            "Libya",
+            "Algeria"
+          ],
+          "obviousName": "Saudi Arabia",
+          "says": {
+            "country:RUS": "OPEC+, not OPEC.",
+            "country:MEX": "OPEC+, not OPEC.",
+            "country:KAZ": "OPEC+, not OPEC.",
+            "country:OMN": "OPEC+, not OPEC.",
+            "country:BRA": "OPEC+, not OPEC.",
+            "country:NOR": "Never joined.",
+            "country:USA": "Never joined.",
+            "country:CAN": "Never joined."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Give me a Latin American country whose name ends in A. I'll check the spelling.",
+        "accepted": [
+          "country:ARG",
+          "country:BOL",
+          "country:COL",
+          "country:VEN",
+          "country:GTM",
+          "country:PAN",
+          "country:NIC",
+          "country:CRI",
+          "country:CUB",
+          "country:JAM",
+          "country:GUY",
+          "country:DMA",
+          "country:GRD",
+          "country:ATG",
+          "country:LCA"
+        ],
+        "publisherQuestion": {
+          "text": "Give me a Latin American country whose name ends in A. I'll check the spelling.",
+          "short": "Latin America, ends in A",
+          "seconds": 25,
+          "accept": [
+            "country:ARG",
+            "country:BOL",
+            "country:COL",
+            "country:VEN",
+            "country:GTM",
+            "country:PAN",
+            "country:NIC",
+            "country:CRI",
+            "country:CUB",
+            "country:JAM",
+            "country:GUY",
+            "country:DMA",
+            "country:GRD",
+            "country:ATG",
+            "country:LCA"
+          ],
+          "obvious": [
+            "country:ARG",
+            "country:COL",
+            "country:VEN"
+          ],
+          "top": [
+            "Argentina",
+            "Bolivia",
+            "Colombia",
+            "Venezuela",
+            "Guatemala",
+            "Panama",
+            "Nicaragua",
+            "Costa Rica"
+          ],
+          "obviousName": "Argentina",
+          "says": {
+            "country:MEX": "Ends in O.",
+            "country:BRA": "Ends in L.",
+            "country:PER": "Ends in U.",
+            "country:CHL": "Ends in E.",
+            "country:HND": "Ends in S.",
+            "country:ECU": "Ends in R.",
+            "country:PRY": "Ends in Y.",
+            "country:URY": "Ends in Y.",
+            "country:SLV": "Ends in R.",
+            "country:ESP": "Europe, not Latin America."
+          }
+        }
+      },
+      {
+        "prompt": "Name an Arab country ruled by a king, a sultan or an emir. Pass the crown.",
+        "accepted": [
+          "country:SAU",
+          "country:JOR",
+          "country:MAR",
+          "country:OMN",
+          "country:QAT",
+          "country:KWT",
+          "country:BHR",
+          "country:ARE"
+        ],
+        "publisherQuestion": {
+          "text": "Name an Arab country ruled by a king, a sultan or an emir. Pass the crown.",
+          "short": "Arab, a king, sultan or emir",
+          "seconds": 25,
+          "accept": [
+            "country:SAU",
+            "country:JOR",
+            "country:MAR",
+            "country:OMN",
+            "country:QAT",
+            "country:KWT",
+            "country:BHR",
+            "country:ARE"
+          ],
+          "obvious": [
+            "country:SAU",
+            "country:JOR",
+            "country:MAR"
+          ],
+          "top": [
+            "Saudi Arabia",
+            "Jordan",
+            "Morocco",
+            "Oman",
+            "Qatar",
+            "Kuwait",
+            "Bahrain",
+            "United Arab Emirates"
+          ],
+          "obviousName": "Saudi Arabia",
+          "says": {
+            "country:EGY": "A president.",
+            "country:SYR": "A president.",
+            "country:IRQ": "A president.",
+            "country:LBN": "A president.",
+            "country:TUN": "A president.",
+            "country:DZA": "A president.",
+            "country:YEM": "A president.",
+            "country:LBY": "No king since 1969.",
+            "country:BRN": "A sultan, but not Arab.",
+            "country:IRN": "Not Arab, and no shah now."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a country whose flag has 11 or more stripes. Greece only has nine.",
+        "accepted": [
+          "country:USA",
+          "country:MYS",
+          "country:LBR"
+        ],
+        "publisherQuestion": {
+          "text": "Name a country whose flag has 11 or more stripes. Greece only has nine.",
+          "short": "11 stripes or more",
+          "seconds": 25,
+          "accept": [
+            "country:USA",
+            "country:MYS",
+            "country:LBR"
+          ],
+          "obvious": [
+            "country:USA",
+            "country:MYS",
+            "country:LBR"
+          ],
+          "top": [
+            "United States",
+            "Malaysia",
+            "Liberia"
+          ],
+          "obviousName": "United States",
+          "says": {
+            "country:GRC": "Nine. Close.",
+            "country:URY": "Nine. Close.",
+            "country:CUB": "Five.",
+            "country:THA": "Five.",
+            "country:TGO": "Five.",
+            "country:ISR": "Two."
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "country:SAU",
+        "label": "Saudi Arabia",
+        "aliases": [
+          "saudi arabia",
+          "kingdom of saudi arabia",
+          "saudi",
+          "al mamlakah al arabiyyah as suudiyyah",
+          "arabia saudi",
+          "السعودية",
+          "المملكة العربية السعودية",
+          "KSA",
+          "Arabie saoudite",
+          "saoedi-arabië",
+          "arabia",
+          "arabia saudita",
+          "saudi-arabien"
+        ]
+      },
+      {
+        "id": "country:EGY",
+        "label": "Egypt",
+        "aliases": [
+          "egypt",
+          "arab republic of egypt",
+          "egpt",
+          "مصر",
+          "جمهورية مصر العربية",
+          "Egipto",
+          "Misr",
+          "ägypten",
+          "aegypten"
+        ]
+      },
+      {
+        "id": "country:ARE",
+        "label": "United Arab Emirates",
+        "aliases": [
+          "united arab emirates",
+          "emirates",
+          "uae",
+          "الإمارات",
+          "الإمارات العربية المتحدة",
+          "Emiratos Árabes Unidos",
+          "Émirats arabes unis",
+          "u a e",
+          "emirati arabi uniti",
+          "vereinigte arabische emirate",
+          "verenigde arabische emiraten",
+          "vae"
+        ]
+      },
+      {
+        "id": "country:QAT",
+        "label": "Qatar",
+        "aliases": [
+          "qatar",
+          "state of qatar",
+          "dawlat qatar",
+          "قطر",
+          "دولة قطر",
+          "Qatr",
+          "Qatar peninsula",
+          "catar",
+          "estado de catar",
+          "katar",
+          "quatar",
+          "qater"
+        ]
+      },
+      {
+        "id": "country:KWT",
+        "label": "Kuwait",
+        "aliases": [
+          "kuwait",
+          "state of kuwait",
+          "dawlat al kuwait",
+          "الكويت",
+          "دولة الكويت",
+          "Koweït",
+          "Etat du Koweït",
+          "kwait"
+        ]
+      },
+      {
+        "id": "country:BHR",
+        "label": "Bahrain",
+        "aliases": [
+          "bahrain",
+          "kingdom of bahrain",
+          "mamlakat al bahrayn",
+          "البحرين",
+          "مملكة البحرين",
+          "barhain",
+          "barein"
+        ]
+      },
+      {
+        "id": "country:OMN",
+        "label": "Oman",
+        "aliases": [
+          "oman",
+          "sultanate of oman",
+          "saltanat uman",
+          "عمان",
+          "سلطنة عمان",
+          "sultanato de omán"
+        ]
+      },
+      {
+        "id": "country:YEM",
+        "label": "Yemen",
+        "aliases": [
+          "yemen",
+          "republic of yemen",
+          "yemeni republic",
+          "al jumhuriyyah al yamaniyyah",
+          "اليمن",
+          "الجمهورية اليمنية",
+          "Al Yaman",
+          "yem",
+          "iémen",
+          "república de yemen",
+          "yeman"
+        ]
+      },
+      {
+        "id": "country:IRQ",
+        "label": "Iraq",
+        "aliases": [
+          "iraq",
+          "republic of iraq",
+          "jumhuriyyat al iraq",
+          "irak",
+          "العراق",
+          "جمهورية العراق",
+          "ܩܘ ܛܢ ܐ",
+          "ܩܘ ܛܢ ܐ ܐܝ ܪ ܩ",
+          "کۆماری",
+          "کۆماری عێراق",
+          "iraque",
+          "irag"
+        ]
+      },
+      {
+        "id": "country:JOR",
+        "label": "Jordan",
+        "aliases": [
+          "jordan",
+          "hashemite kingdom of jordan",
+          "al mamlakah al urduniyah al hashimiyah",
+          "الأردن",
+          "المملكة الأردنية الهاشمية",
+          "Jordanie",
+          "Transjordan",
+          "Jordania",
+          "al urdun",
+          "jordon",
+          "jorden",
+          "giordania",
+          "jordanien"
+        ]
+      },
+      {
+        "id": "country:SYR",
+        "label": "Syria",
+        "aliases": [
+          "syria",
+          "syrian arab republic",
+          "al jumhuriyah al arabiyah as suriyah",
+          "سوريا",
+          "الجمهورية العربية السورية",
+          "Syrie",
+          "siria"
+        ]
+      },
+      {
+        "id": "country:LBN",
+        "label": "Lebanon",
+        "aliases": [
+          "lebanon",
+          "lebanese republic",
+          "al jumhuriyah al libnaniyah",
+          "لبنان",
+          "الجمهورية اللبنانية",
+          "Liban",
+          "libanon",
+          "lebnan",
+          "republic of lebanon",
+          "lebannon",
+          "lebenon"
+        ]
+      },
+      {
+        "id": "country:PSE",
+        "label": "Palestine",
+        "aliases": [
+          "palestine",
+          "state of palestine",
+          "palestine state of",
+          "dawlat filastin",
+          "palestinian territories",
+          "falastin",
+          "فلسطين",
+          "دولة فلسطين"
+        ]
+      },
+      {
+        "id": "country:MAR",
+        "label": "Morocco",
+        "aliases": [
+          "morocco",
+          "kingdom of morocco",
+          "al mamlakah al magribiyah",
+          "morroco",
+          "maroco",
+          "marokko",
+          "marrocos",
+          "المغرب",
+          "المملكة المغربية",
+          "ⵍⵎⴰⵖⵔⵉⴱ",
+          "ⵜⴰⴳⵍⴷⵉⵜ ⵏ ⵍⵎⵖⵔⵉⴱ",
+          "Maroc",
+          "Al Maghrib"
+        ]
+      },
+      {
+        "id": "country:DZA",
+        "label": "Algeria",
+        "aliases": [
+          "algeria",
+          "peoples democratic republic of algeria",
+          "dzayer",
+          "algerie",
+          "الجزائر",
+          "الجمهورية الديمقراطية الشعبية الجزائرية",
+          "argelia"
+        ]
+      },
+      {
+        "id": "country:TUN",
+        "label": "Tunisia",
+        "aliases": [
+          "tunisia",
+          "tunisian republic",
+          "republic of tunisia",
+          "al jumhuriyyah at tunisiyyah",
+          "تونس",
+          "الجمهورية التونسية",
+          "túnez",
+          "tunesien",
+          "tunisa"
+        ]
+      },
+      {
+        "id": "country:LBY",
+        "label": "Libya",
+        "aliases": [
+          "libya",
+          "state of libya",
+          "dawlat libya",
+          "lybia",
+          "ليبيا",
+          "دولة ليبيا",
+          "Libia",
+          "libyen"
+        ]
+      },
+      {
+        "id": "country:SDN",
+        "label": "Sudan",
+        "aliases": [
+          "sudan",
+          "republic of the sudan",
+          "jumhuriyat as sudan",
+          "السودان",
+          "جمهورية السودان",
+          "Soudan",
+          "Anglo-Egyptian Sudan",
+          "sudão"
+        ]
+      },
+      {
+        "id": "country:MRT",
+        "label": "Mauritania",
+        "aliases": [
+          "mauritania",
+          "islamic republic of mauritania",
+          "al jumhuriyyah al ʾislamiyyah al muritaniyyah",
+          "موريتانيا",
+          "الجمهورية الإسلامية الموريتانية",
+          "mauretanien"
+        ]
+      },
+      {
+        "id": "country:SOM",
+        "label": "Somalia",
+        "aliases": [
+          "somalia",
+          "federal republic of somalia",
+          "as sumal",
+          "jamhuuriyadda federaalka soomaaliya",
+          "jumhuriyyat as sumal al fideraliyya",
+          "الصومال",
+          "جمهورية الصومال الفيدرالية",
+          "Italian Somaliland"
+        ]
+      },
+      {
+        "id": "country:DJI",
+        "label": "Djibouti",
+        "aliases": [
+          "djibouti",
+          "republic of djibouti",
+          "jabuuti",
+          "gabuuti",
+          "republique de djibouti",
+          "gabuutih ummuuno",
+          "jamhuuriyadda jabuuti",
+          "جيبوتي",
+          "جمهورية جيبوتي",
+          "French Somaliland",
+          "yibuti",
+          "dschibuti",
+          "jibuti"
+        ]
+      },
+      {
+        "id": "country:COM",
+        "label": "Comoros",
+        "aliases": [
+          "comoros",
+          "union of the comoros",
+          "union des comores",
+          "udzima wa komori",
+          "al ittihad al qumuri",
+          "جزر القمر",
+          "الاتحاد القمري",
+          "comore",
+          "komoren",
+          "comoro",
+          "comoro islands"
+        ]
+      },
+      {
+        "id": "country:TCD",
+        "label": "Chad",
+        "aliases": [
+          "chad",
+          "republic of chad",
+          "tchad",
+          "republique du tchad",
+          "تشاد",
+          "جمهورية تشاد",
+          "ciad",
+          "tsjaad",
+          "república del chad"
+        ]
+      },
+      {
+        "id": "country:ERI",
+        "label": "Eritrea",
+        "aliases": [
+          "eritrea",
+          "state of eritrea",
+          "ሃገረ ኤርትራ",
+          "dawlat iritriya",
+          "ʾertra",
+          "iritriya",
+          "إريتريا",
+          "دولة إريتريا",
+          "ኤርትራ",
+          "Eritrea East Africa",
+          "Erythrée",
+          "Eritrea Italiana",
+          "Italian Eritrea",
+          "Érythrée italienne",
+          "eretria"
+        ]
+      },
+      {
+        "id": "country:ISR",
+        "label": "Israel",
+        "aliases": [
+          "israel",
+          "state of israel",
+          "medinat yisrael",
+          "إسرائيل",
+          "دولة إسرائيل",
+          "ישראל",
+          "מדינת ישראל",
+          "estado de israel",
+          "israil"
+        ]
+      },
+      {
+        "id": "country:USA",
+        "label": "United States",
+        "aliases": [
+          "united states",
+          "united states of america",
+          "etats unis",
+          "etat unis",
+          "stati uniti",
+          "america",
+          "usa",
+          "us",
+          "u s",
+          "u s a",
+          "estados unidos",
+          "estados unidos de america",
+          "eeuu",
+          "ee uu",
+          "amerika",
+          "merica",
+          "murica",
+          "Les États-Unis d'Amérique",
+          "vereinigte staaten",
+          "verenigde staten",
+          "eua",
+          "amercia"
+        ]
+      },
+      {
+        "id": "country:JPN",
+        "label": "Japan",
+        "aliases": [
+          "japan",
+          "nippon",
+          "nihon",
+          "japn",
+          "日本",
+          "Japon",
+          "japão",
+          "giappone",
+          "jpan"
+        ]
+      },
+      {
+        "id": "country:SGP",
+        "label": "Singapore",
+        "aliases": [
+          "singapore",
+          "republic of singapore",
+          "singapura",
+          "republik singapura",
+          "新加坡共和国",
+          "ச ங கப ப ர",
+          "ச ங கப ப ர க ட யரச",
+          "新加坡",
+          "singapor",
+          "singapure"
+        ]
+      },
+      {
+        "id": "country:CHN",
+        "label": "China",
+        "aliases": [
+          "china",
+          "peoples republic of china",
+          "zhongguo",
+          "zhonghua",
+          "中华人民共和国",
+          "zhonghua renmin gongheguo",
+          "chine",
+          "中国",
+          "China PR",
+          "PRC",
+          "Chine populaire",
+          "Red China",
+          "republica popular china",
+          "republique populaire de chine",
+          "cina",
+          "volksrepublik china",
+          "chna",
+          "Mainland china"
+        ]
+      },
+      {
+        "id": "country:ARG",
+        "label": "Argentina",
+        "aliases": [
+          "argentina",
+          "argentine republic",
+          "republica argentina",
+          "argentinien",
+          "la argentina"
+        ]
+      },
+      {
+        "id": "country:BRA",
+        "label": "Brazil",
+        "aliases": [
+          "brazil",
+          "federative republic of brazil",
+          "brasil",
+          "republica federativa do brasil",
+          "brasilien",
+          "brazilië",
+          "brazi",
+          "brasiel",
+          "brazilia"
+        ]
+      },
+      {
+        "id": "country:CAN",
+        "label": "Canada",
+        "aliases": [
+          "canada",
+          "kanada",
+          "le canada",
+          "canda",
+          "Canad",
+          "Kanada",
+          "cananda"
+        ]
+      },
+      {
+        "id": "country:IRN",
+        "label": "Iran",
+        "aliases": [
+          "iran",
+          "islamic republic of iran",
+          "iran islamic republic of",
+          "jomhuri ye eslami ye iran",
+          "ایران",
+          "جمهوری اسلامی ایران",
+          "Persia",
+          "Iranian Republic",
+          "irão",
+          "perse",
+          "persien"
+        ]
+      },
+      {
+        "id": "country:VEN",
+        "label": "Venezuela",
+        "aliases": [
+          "venezuela",
+          "bolivarian republic of venezuela",
+          "venezuela bolivarian republic of",
+          "republica bolivariana de venezuela"
+        ]
+      },
+      {
+        "id": "country:NGA",
+        "label": "Nigeria",
+        "aliases": [
+          "nigeria",
+          "federal republic of nigeria",
+          "nijeriya",
+          "naijiria",
+          "Naija"
+        ]
+      },
+      {
+        "id": "country:GAB",
+        "label": "Gabon",
+        "aliases": [
+          "gabon",
+          "gabonese republic",
+          "republique gabonaise",
+          "gabão"
+        ]
+      },
+      {
+        "id": "country:AGO",
+        "label": "Angola",
+        "aliases": [
+          "angola",
+          "republic of angola",
+          "republica de angola",
+          "ʁɛpublika de anɡɔla",
+          "Angolie"
+        ]
+      },
+      {
+        "id": "country:COG",
+        "label": "Republic of the Congo",
+        "aliases": [
+          "republic of the congo",
+          "congo",
+          "congo brazzaville",
+          "republic of congo",
+          "congo republic",
+          "República del Congo",
+          "République du Congo"
+        ]
+      },
+      {
+        "id": "country:GNQ",
+        "label": "Equatorial Guinea",
+        "aliases": [
+          "equatorial guinea",
+          "republic of equatorial guinea",
+          "republica de guinea ecuatorial",
+          "republique de guinee equatoriale",
+          "republica da guine equatorial",
+          "guinea equitorial",
+          "eq guinea"
+        ]
+      },
+      {
+        "id": "country:ECU",
+        "label": "Ecuador",
+        "aliases": [
+          "ecuador",
+          "republic of ecuador",
+          "republica del ecuador",
+          "equateur",
+          "Equador",
+          "Colombia's neighbour Ecuador"
+        ]
+      },
+      {
+        "id": "country:IDN",
+        "label": "Indonesia",
+        "aliases": [
+          "indonesia",
+          "republic of indonesia",
+          "republik indonesia",
+          "Dutch East Indies",
+          "west papua"
+        ]
+      },
+      {
+        "id": "country:BOL",
+        "label": "Bolivia",
+        "aliases": [
+          "bolivia",
+          "plurinational state of bolivia",
+          "buliwya",
+          "wuliwya",
+          "bolivia plurinational state of",
+          "estado plurinacional de bolivia",
+          "buliwya mamallaqta",
+          "wuliwya suyu",
+          "teta volivia",
+          "bolivien",
+          "boliva"
+        ]
+      },
+      {
+        "id": "country:COL",
+        "label": "Colombia",
+        "aliases": [
+          "colombia",
+          "republic of colombia",
+          "republica de colombia",
+          "Columbia",
+          "kolumbien"
+        ]
+      },
+      {
+        "id": "country:GTM",
+        "label": "Guatemala",
+        "aliases": [
+          "guatemala",
+          "republic of guatemala",
+          "Guatamala",
+          "guat",
+          "república de guatemala",
+          "guate"
+        ]
+      },
+      {
+        "id": "country:PAN",
+        "label": "Panama",
+        "aliases": [
+          "panama",
+          "republic of panama",
+          "republica de panama"
+        ]
+      },
+      {
+        "id": "country:NIC",
+        "label": "Nicaragua",
+        "aliases": [
+          "nicaragua",
+          "republic of nicaragua",
+          "republica de nicaragua"
+        ]
+      },
+      {
+        "id": "country:CRI",
+        "label": "Costa Rica",
+        "aliases": [
+          "costa rica",
+          "republic of costa rica",
+          "republica de costa rica",
+          "Costa Rica pura vida"
+        ]
+      },
+      {
+        "id": "country:CUB",
+        "label": "Cuba",
+        "aliases": [
+          "cuba",
+          "republic of cuba",
+          "republica de cuba",
+          "kuba"
+        ]
+      },
+      {
+        "id": "country:JAM",
+        "label": "Jamaica",
+        "aliases": [
+          "jamaica",
+          "jaimaca",
+          "Jamaïque",
+          "giamaica"
+        ]
+      },
+      {
+        "id": "country:GUY",
+        "label": "Guyana",
+        "aliases": [
+          "guyana",
+          "co operative republic of guyana",
+          "British Guiana",
+          "Guayana"
+        ]
+      },
+      {
+        "id": "country:DMA",
+        "label": "Dominica",
+        "aliases": [
+          "dominica",
+          "commonwealth of dominica",
+          "dominique",
+          "waitu kubuli"
+        ]
+      },
+      {
+        "id": "country:GRD",
+        "label": "Grenada",
+        "aliases": [
+          "grenada",
+          "granada caribe"
+        ]
+      },
+      {
+        "id": "country:ATG",
+        "label": "Antigua and Barbuda",
+        "aliases": [
+          "antigua and barbuda",
+          "antigua",
+          "antigua y barbuda",
+          "antígua e barbuda",
+          "antigua et barbuda"
+        ]
+      },
+      {
+        "id": "country:LCA",
+        "label": "Saint Lucia",
+        "aliases": [
+          "saint lucia",
+          "st lucia",
+          "santa lucia"
+        ]
+      },
+      {
+        "id": "country:MYS",
+        "label": "Malaysia",
+        "aliases": [
+          "malaysia",
+          "مليسيا",
+          "Malaisie",
+          "malesia",
+          "malasya",
+          "malasia"
+        ]
+      },
+      {
+        "id": "country:LBR",
+        "label": "Liberia",
+        "aliases": [
+          "liberia",
+          "republic of liberia",
+          "Liberia West Africa",
+          "libiera"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 55,
+      "start": "t_country",
+      "questions": [
+        {
+          "text": "Name a country where Arabic is an official language. Off we go.",
+          "short": "Arabic is official",
+          "seconds": 25,
+          "accept": [
+            "country:SAU",
+            "country:EGY",
+            "country:ARE",
+            "country:QAT",
+            "country:KWT",
+            "country:BHR",
+            "country:OMN",
+            "country:YEM",
+            "country:IRQ",
+            "country:JOR",
+            "country:SYR",
+            "country:LBN",
+            "country:PSE",
+            "country:MAR",
+            "country:DZA",
+            "country:TUN",
+            "country:LBY",
+            "country:SDN",
+            "country:MRT",
+            "country:SOM",
+            "country:DJI",
+            "country:COM",
+            "country:TCD",
+            "country:ERI",
+            "country:ISR"
+          ],
+          "obvious": [
+            "country:SAU"
+          ],
+          "top": [
+            "Saudi Arabia",
+            "Egypt",
+            "United Arab Emirates",
+            "Qatar",
+            "Kuwait",
+            "Bahrain",
+            "Oman",
+            "Yemen"
+          ],
+          "obviousName": "Saudi Arabia",
+          "says": {
+            "country:IRN": "Persian, actually.",
+            "country:TUR": "Turkish, actually.",
+            "country:PAK": "Urdu and English.",
+            "country:AFG": "Pashto and Dari."
+          },
+          "closed": true
+        },
+        {
+          "text": "Give me a country with a Universal Studios theme park. Mind the queue.",
+          "short": "A Universal Studios park",
+          "seconds": 25,
+          "accept": [
+            "country:USA",
+            "country:JPN",
+            "country:SGP",
+            "country:CHN"
+          ],
+          "obvious": [
+            "country:USA",
+            "country:JPN",
+            "country:SGP"
+          ],
+          "top": [
+            "United States",
+            "Japan",
+            "Singapore",
+            "China"
+          ],
+          "obviousName": "United States",
+          "says": {
+            "country:GBR": "Bedford's opens around 2031. Not yet.",
+            "country:FRA": "That's Disneyland.",
+            "country:ESP": "PortAventura dropped Universal in 2004.",
+            "country:KOR": "Planned once, never built.",
+            "country:ARE": "Not a Universal one."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a country where Maradona, Ronaldinho or Alex Morgan was born. Spare me the replays.",
+          "short": "Maradona, Ronaldinho, Morgan",
+          "seconds": 25,
+          "accept": [
+            "country:ARG",
+            "country:BRA",
+            "country:USA"
+          ],
+          "obvious": [
+            "country:ARG",
+            "country:BRA",
+            "country:USA"
+          ],
+          "top": [
+            "Argentina",
+            "Brazil",
+            "United States"
+          ],
+          "obviousName": "Argentina",
+          "says": {
+            "country:ESP": "They played there. Born elsewhere.",
+            "country:ITA": "Maradona played there. Born elsewhere.",
+            "country:PRT": "That's Ronaldo. Wrong one."
+          },
+          "closed": true
+        },
+        {
+          "text": "What's a country on the Great Lakes of North America? I packed a towel.",
+          "short": "On the Great Lakes",
+          "seconds": 25,
+          "accept": [
+            "country:USA",
+            "country:CAN"
+          ],
+          "obvious": [
+            "country:USA",
+            "country:CAN"
+          ],
+          "top": [
+            "United States",
+            "Canada"
+          ],
+          "obviousName": "United States",
+          "says": {
+            "country:MEX": "Far south of them."
+          },
+          "closed": true
+        },
+        {
+          "text": "Think of a country that is or was in OPEC, the oil producers' group. I lost the minutes.",
+          "short": "In OPEC, now or before",
+          "seconds": 25,
+          "accept": [
+            "country:SAU",
+            "country:IRN",
+            "country:IRQ",
+            "country:KWT",
+            "country:VEN",
+            "country:ARE",
+            "country:LBY",
+            "country:DZA",
+            "country:NGA",
+            "country:GAB",
+            "country:AGO",
+            "country:COG",
+            "country:GNQ",
+            "country:QAT",
+            "country:ECU",
+            "country:IDN"
+          ],
+          "obvious": [
+            "country:SAU",
+            "country:IRN",
+            "country:IRQ"
+          ],
+          "top": [
+            "Saudi Arabia",
+            "Iran",
+            "Iraq",
+            "Kuwait",
+            "Venezuela",
+            "United Arab Emirates",
+            "Libya",
+            "Algeria"
+          ],
+          "obviousName": "Saudi Arabia",
+          "says": {
+            "country:RUS": "OPEC+, not OPEC.",
+            "country:MEX": "OPEC+, not OPEC.",
+            "country:KAZ": "OPEC+, not OPEC.",
+            "country:OMN": "OPEC+, not OPEC.",
+            "country:BRA": "OPEC+, not OPEC.",
+            "country:NOR": "Never joined.",
+            "country:USA": "Never joined.",
+            "country:CAN": "Never joined."
+          },
+          "closed": true
+        },
+        {
+          "text": "Give me a Latin American country whose name ends in A. I'll check the spelling.",
+          "short": "Latin America, ends in A",
+          "seconds": 25,
+          "accept": [
+            "country:ARG",
+            "country:BOL",
+            "country:COL",
+            "country:VEN",
+            "country:GTM",
+            "country:PAN",
+            "country:NIC",
+            "country:CRI",
+            "country:CUB",
+            "country:JAM",
+            "country:GUY",
+            "country:DMA",
+            "country:GRD",
+            "country:ATG",
+            "country:LCA"
+          ],
+          "obvious": [
+            "country:ARG",
+            "country:COL",
+            "country:VEN"
+          ],
+          "top": [
+            "Argentina",
+            "Bolivia",
+            "Colombia",
+            "Venezuela",
+            "Guatemala",
+            "Panama",
+            "Nicaragua",
+            "Costa Rica"
+          ],
+          "obviousName": "Argentina",
+          "says": {
+            "country:MEX": "Ends in O.",
+            "country:BRA": "Ends in L.",
+            "country:PER": "Ends in U.",
+            "country:CHL": "Ends in E.",
+            "country:HND": "Ends in S.",
+            "country:ECU": "Ends in R.",
+            "country:PRY": "Ends in Y.",
+            "country:URY": "Ends in Y.",
+            "country:SLV": "Ends in R.",
+            "country:ESP": "Europe, not Latin America."
+          }
+        },
+        {
+          "text": "Name an Arab country ruled by a king, a sultan or an emir. Pass the crown.",
+          "short": "Arab, a king, sultan or emir",
+          "seconds": 25,
+          "accept": [
+            "country:SAU",
+            "country:JOR",
+            "country:MAR",
+            "country:OMN",
+            "country:QAT",
+            "country:KWT",
+            "country:BHR",
+            "country:ARE"
+          ],
+          "obvious": [
+            "country:SAU",
+            "country:JOR",
+            "country:MAR"
+          ],
+          "top": [
+            "Saudi Arabia",
+            "Jordan",
+            "Morocco",
+            "Oman",
+            "Qatar",
+            "Kuwait",
+            "Bahrain",
+            "United Arab Emirates"
+          ],
+          "obviousName": "Saudi Arabia",
+          "says": {
+            "country:EGY": "A president.",
+            "country:SYR": "A president.",
+            "country:IRQ": "A president.",
+            "country:LBN": "A president.",
+            "country:TUN": "A president.",
+            "country:DZA": "A president.",
+            "country:YEM": "A president.",
+            "country:LBY": "No king since 1969.",
+            "country:BRN": "A sultan, but not Arab.",
+            "country:IRN": "Not Arab, and no shah now."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a country whose flag has 11 or more stripes. Greece only has nine.",
+          "short": "11 stripes or more",
+          "seconds": 25,
+          "accept": [
+            "country:USA",
+            "country:MYS",
+            "country:LBR"
+          ],
+          "obvious": [
+            "country:USA",
+            "country:MYS",
+            "country:LBR"
+          ],
+          "top": [
+            "United States",
+            "Malaysia",
+            "Liberia"
+          ],
+          "obviousName": "United States",
+          "says": {
+            "country:GRC": "Nine. Close.",
+            "country:URY": "Nine. Close.",
+            "country:CUB": "Five.",
+            "country:THA": "Five.",
+            "country:TGO": "Five.",
+            "country:ISR": "Two."
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      ],
+      "route": [
+        "country:OMN",
+        "country:JPN",
+        "country:BRA",
+        "country:CAN",
+        "country:IRN",
+        "country:COL",
+        "country:JOR",
+        "country:USA"
+      ],
+      "routeNames": [
+        "Oman",
+        "Japan",
+        "Brazil",
+        "Canada",
+        "Iran",
+        "Colombia",
+        "Jordan",
+        "United States"
+      ]
+    }
+  }
+}

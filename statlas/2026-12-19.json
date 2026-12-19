@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 22,
+  "sourceDate": "2026-12-19",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "moisture-index",
+          "name": "How wet the climate is",
+          "definition": "Climate moisture index: precipitation minus potential evaporation, monthly average, 1981-2010. Below zero the air could take up more water than falls.",
+          "legend": [
+            "−210 mm a month",
+            "210 mm a month"
+          ],
+          "source": "CHELSA V2.1 (cmi_mean)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "named-towns",
+            "name": "Number of towns and villages",
+            "definition": "Towns and villages in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "2,200 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "sorghum",
+            "name": "Sorghum fields",
+            "definition": "Share of the land harvested for sorghum, 2020.",
+            "legend": [
+              "0% of the land",
+              "12% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "nox-crop-burning",
+            "name": "Nitrogen oxides from burning crop waste",
+            "definition": "Tonnes a year of nitrogen oxides from burning straw and other crop waste in the fields (EDGAR sector AWB), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.25 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "moisture-index",
+            "name": "How wet the climate is",
+            "definition": "Climate moisture index: precipitation minus potential evaporation, monthly average, 1981-2010. Below zero the air could take up more water than falls.",
+            "legend": [
+              "−210 mm a month",
+              "210 mm a month"
+            ],
+            "source": "CHELSA V2.1 (cmi_mean)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "earthquakes",
+          "name": "Number of earthquakes",
+          "definition": "Earthquakes of magnitude 4.5 or more, 1973-2025, per 1,000 km² (smoothed over about 50 km).",
+          "legend": [
+            "0",
+            "2.5 per 1,000 km² or more"
+          ],
+          "source": "USGS earthquake catalogue",
+          "licence": "public domain"
+        },
+        "choices": [
+          {
+            "id": "earthquakes",
+            "name": "Number of earthquakes",
+            "definition": "Earthquakes of magnitude 4.5 or more, 1973-2025, per 1,000 km² (smoothed over about 50 km).",
+            "legend": [
+              "0",
+              "2.5 per 1,000 km² or more"
+            ],
+            "source": "USGS earthquake catalogue",
+            "licence": "public domain"
+          },
+          {
+            "id": "dry-air",
+            "name": "How dry the air is",
+            "definition": "How much more water the air could hold than it does (vapour pressure deficit), 1981-2010.",
+            "legend": [
+              "1.7 Pa",
+              "2,500 Pa"
+            ],
+            "source": "CHELSA V2.1 (vpd)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "wet-season-temperature",
+            "name": "Temperature of the wettest season",
+            "definition": "Average temperature of the wettest three months, 1981-2010.",
+            "legend": [
+              "−58 °C",
+              "32 °C"
+            ],
+            "source": "CHELSA V2.1 (bio8)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "named-palaces",
+            "name": "Number of palaces",
+            "definition": "Palaces in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "5.4 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "nh3-traffic",
+          "name": "Ammonia from road traffic",
+          "definition": "Tonnes a year of ammonia from road traffic, mostly from catalytic converters (EDGAR sector TRO), for each square kilometre, 2022.",
+          "legend": [
+            "0 tonnes per km²",
+            "0.1 tonnes per km² or more"
+          ],
+          "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "nh3-traffic",
+            "name": "Ammonia from road traffic",
+            "definition": "Tonnes a year of ammonia from road traffic, mostly from catalytic converters (EDGAR sector TRO), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.1 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "pm-stoves",
+            "name": "Smoke from household stoves",
+            "definition": "Tonnes a year of fine particles (PM2.5) from wood, coal and dung burned to heat and cook in homes (EDGAR sector RCO), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "1.1 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "clove",
+            "name": "Clove trees",
+            "definition": "Share of the land harvested for cloves, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.59% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-sign-languages",
+            "name": "Sign languages (one location each)",
+            "definition": "Glottolog marks each language at one location, however widely people use it. This map covers sign languages. Taller columns mean more distinct languages per 10,000 km², smoothed over about 120 km.",
+            "legend": [
+              "0 per 10,000 km²",
+              "0.19 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "nh3-fertiliser",
+          "name": "Ammonia from fertiliser",
+          "definition": "Tonnes a year of ammonia from fertilised farm soils (EDGAR sector AGS), for each square kilometre, 2022.",
+          "legend": [
+            "0 tonnes per km²",
+            "2.7 tonnes per km² or more"
+          ],
+          "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "n2o-sewage",
+            "name": "Nitrous oxide from sewage",
+            "definition": "Tonnes a year of nitrous oxide from sewage and wastewater (EDGAR sector WWT), for each square kilometre, 2024.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.1 tonnes per km² or more"
+            ],
+            "source": "EDGAR 2025 GHG, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "names-ovka",
+            "name": "Towns ending in -ovka or -ovo",
+            "definition": "Share of the towns and villages within about 50 km whose names end in -ovo, -evo, -ovka, -evka or -ivka.",
+            "legend": [
+              "0% of towns",
+              "31% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-caucasian-languages-of-daghestan-and-chechnya",
+            "name": "Caucasian languages of Daghestan and Chechnya (one location each)",
+            "definition": "Glottolog marks each language at one location, however widely people use it. This map covers the Nakh-Daghestanian family (Chechen, Avar, Lezgian). Taller columns mean more distinct languages per 10,000 km², smoothed over about 120 km.",
+            "legend": [
+              "0 per 10,000 km²",
+              "3.1 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "nh3-fertiliser",
+            "name": "Ammonia from fertiliser",
+            "definition": "Tonnes a year of ammonia from fertilised farm soils (EDGAR sector AGS), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "2.7 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "n2o-manure",
+          "name": "Nitrous oxide from manure",
+          "definition": "Tonnes a year of nitrous oxide from stored manure (EDGAR sector MNM), for each square kilometre, 2024.",
+          "legend": [
+            "0 tonnes per km²",
+            "0.016 tonnes per km² or more"
+          ],
+          "source": "EDGAR 2025 GHG, European Commission JRC",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "names-polis",
+            "name": "Towns ending in -polis or -opol",
+            "definition": "Share of the towns and villages within about 50 km whose names end in -polis or -opol.",
+            "legend": [
+              "0% of towns",
+              "0.93% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "coconut",
+            "name": "Coconut palms",
+            "definition": "Share of the land harvested for coconuts, 2020.",
+            "legend": [
+              "0% of the land",
+              "14% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "n2o-manure",
+            "name": "Nitrous oxide from manure",
+            "definition": "Tonnes a year of nitrous oxide from stored manure (EDGAR sector MNM), for each square kilometre, 2024.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.016 tonnes per km² or more"
+            ],
+            "source": "EDGAR 2025 GHG, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "spinach",
+            "name": "Spinach fields",
+            "definition": "Share of the land harvested for spinach, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.45% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      }
+    ]
+  }
+}
