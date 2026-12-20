@@ -681,7 +681,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   )
   const [isRising, setIsRising] = useState(false)
   const [revealMsLeft, setRevealMsLeft] = useState<number>(NOILLIRK_REVEAL_MS)
-  const [copiedMode, setCopiedMode] = useState<'share' | 'challenge' | 'card' | null>(null)
+  const [copiedMode, setCopiedMode] = useState<'share' | 'edition' | 'card' | null>(null)
   const [shareCardUrl, setShareCardUrl] = useState<string | null>(null)
   const [showAllRounds, setShowAllRounds] = useState(false)
   const [climbedRound, setClimbedRound] = useState(false)
@@ -959,13 +959,14 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
         completeRound(null, 'timeout')
         return
       }
+      roundEndsAtRef.current = 0
       pausedRemainingRef.current = remaining
       setMsLeft(remaining)
       persistRun(dailyDay, {
         answers: answersRef.current,
         reasons: reasonsRef.current,
         matcherVersion,
-        phase: 'playing',
+        phase: 'ready',
         roundIndex,
         remainingMs: remaining,
         savedScore: savedScoreRef.current,
@@ -975,6 +976,16 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       setIsRising(false)
       revealEndsAtRef.current = 0
       pausedRevealRemainingRef.current = null
+      persistRun(dailyDay, {
+        answers: answersRef.current,
+        reasons: reasonsRef.current,
+        matcherVersion,
+        phase: 'ready',
+        roundIndex,
+        remainingMs: 0,
+        savedScore: savedScoreRef.current,
+        boardVersion: activePuzzle.boardVersion,
+      })
     }
     setPhase('ready')
   }, [
@@ -1245,9 +1256,9 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       return
     }
     setError(
-      promptCoverage && !promptCoverage.complete
-        ? `"${outcome.guess}" isn't in the local ${promptCoverage.totalEntries}-answer list (Crowdict doesn't publish its full off-board list) — try another.`
-        : `"${outcome.guess}" isn't on the confirmed list — try another answer.`,
+      !outcome.verified
+        ? `Can't verify "${outcome.guess}" locally — this archive checks ${outcome.knownCount} confirmed ${outcome.knownCount === 1 ? 'answer' : 'answers'} (Crowdict's full off-board list isn't published here). Try another or Pass.`
+        : `"${outcome.guess}" isn't on the confirmed accepted list — try another answer.`,
     )
     inputRef.current?.focus()
     inputRef.current?.select()
@@ -1268,13 +1279,13 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     }
   }
 
-  async function handleCopyShare(mode: 'share' | 'challenge' = 'share') {
+  async function handleCopyShare(mode: 'share' | 'edition' = 'share') {
     if (!replay) return
     const editionDate = activePuzzle.date || dailyDay
     const shareText = noillirkShareText({ editionId: edition, date: editionDate }, replay)
     const text =
-      mode === 'challenge'
-        ? `Can you beat ${currentAltText} on Crowdict #${edition.toLocaleString('en-US')}?\n${shareText}`
+      mode === 'edition'
+        ? `Play Crowdict #${edition.toLocaleString('en-US')} (${editionDate}):\n${shareText}`
         : shareText
     try {
       await navigator.clipboard.writeText(text)
@@ -1335,9 +1346,14 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     () => (currentPrompt ? noillirkTopAnswers(currentPrompt, 3) : []),
     [currentPrompt],
   )
+  const roundCompleted = isRoundCompleted(roundIndex, answers, reasons)
   const hasSavedProgress = useMemo(
-    () => roundIndex > 0 || reasons.some((r) => r !== null) || answers.some((a) => a !== null),
-    [roundIndex, reasons, answers],
+    () =>
+      roundIndex > 0 ||
+      msLeft < NOILLIRK_ROUND_MS ||
+      reasons.some((r) => r !== null) ||
+      answers.some((a) => a !== null),
+    [roundIndex, msLeft, reasons, answers],
   )
   const maxBarShare = useMemo(() => {
     const shares = topAnswers.map((t) => t.sharePct ?? 0)
@@ -1445,7 +1461,9 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             <button type="button" onClick={() => startRound(roundIndex, msLeft)} className="nl-solo-btn">
               <span>
                 {hasSavedProgress
-                  ? `Resume Climb · Round ${roundIndex + 1}/${NOILLIRK_ROUNDS}`
+                  ? !roundCompleted && msLeft < NOILLIRK_ROUND_MS
+                    ? `Resume Climb · Round ${roundIndex + 1}/${NOILLIRK_ROUNDS} · ${Math.ceil(msLeft / 1000)}s left`
+                    : `Resume Climb · Round ${roundIndex + 1}/${NOILLIRK_ROUNDS}`
                   : 'Play Solo · Start Climb'}
               </span>
               <span aria-hidden="true">→</span>
@@ -1649,7 +1667,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             </div>
 
             {phase === 'playing' && error && (
-              <p role="alert" className="nl-refused">
+              <p role="alert" className="nl-refused" data-coverage={promptCoverage?.complete ? 'confirmed' : 'partial'}>
                 {error}
               </p>
             )}
@@ -1791,8 +1809,8 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               <button type="button" onClick={handleOpenShareCard} className="nl-card-btn">
                 Share card
               </button>
-              <button type="button" onClick={() => handleCopyShare('challenge')} className="nl-challenge-btn">
-                {copiedMode === 'challenge' ? 'Challenge copied!' : 'Copy challenge'}
+              <button type="button" onClick={() => handleCopyShare('edition')} className="nl-challenge-btn">
+                {copiedMode === 'edition' ? 'Edition copied!' : 'Share dated edition'}
               </button>
             </div>
             <div className="text-center text-xs font-semibold text-[var(--ui-mute)]">

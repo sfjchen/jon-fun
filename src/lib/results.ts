@@ -170,7 +170,7 @@ export const GAMES: Record<
       'Seven 25-second rounds. Original rarity scores: 10, 15, 30, 60, 85 or 100 points per answer. Maximum 700. Your first finished dive counts.',
   },
   noillirk: {
-    title: 'Noillirk',
+    title: 'Crowdict',
     url: '/games/noillirk',
     max: 2500,
     unit: 'points',

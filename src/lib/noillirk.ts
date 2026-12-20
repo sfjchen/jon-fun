@@ -918,7 +918,7 @@ export function noillirkShareText(
 export type NoillirkRoundActionOutcome =
   | { kind: 'complete'; reason: 'answer' | 'pass' | 'timeout'; guess: string | null }
   | { kind: 'invalid' }
-  | { kind: 'rejected'; guess: string }
+  | { kind: 'rejected'; guess: string; verified: boolean; knownCount: number }
 
 /** Computes remaining milliseconds for an active round, honoring any paused hidden-tab budget. */
 export function computeNoillirkRemainingMs(opts: {
@@ -958,7 +958,13 @@ export function resolveNoillirkRoundAction(opts: {
   }
   const matched = matchNoillirkAnswer(opts.prompt, cleaned, opts.matcherVersion ?? NOILLIRK_MATCHER_VERSION)
   if (!matched) {
-    return { kind: 'rejected', guess: cleaned }
+    const coverage = noillirkPromptCoverage(opts.prompt)
+    return {
+      kind: 'rejected',
+      guess: cleaned,
+      verified: coverage.complete,
+      knownCount: coverage.totalEntries,
+    }
   }
   return { kind: 'complete', reason: 'answer', guess: cleaned }
 }
