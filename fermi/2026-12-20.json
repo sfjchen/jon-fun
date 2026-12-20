@@ -1,0 +1,34 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 147,
+  "sourceDate": "2026-12-20",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q746",
+        "prompt": "Avatar: The Way of Water is one of the most expensive films ever made. How much did it cost to make per minute of finished film?",
+        "unit": "dollars",
+        "answer": 2100000,
+        "source": "Deadline; The Hollywood Reporter",
+        "qualifier": "The production budget only, not marketing."
+      },
+      {
+        "id": "q780",
+        "prompt": "If you filled a standard bathtub with Coca-Cola, how much sugar would be in it?",
+        "unit": "pounds",
+        "answer": 40,
+        "source": "Coca-Cola labels; bathtub spec sheets"
+      },
+      {
+        "id": "q617",
+        "prompt": "If you drove a Toyota Corolla to Mars going 60 mph (97 km/h), how many times would you have to fill up the tank?",
+        "unit": "fill-ups",
+        "answer": 260000,
+        "source": "Space.com (distance); EPA and Toyota (car)",
+        "qualifier": "Going the average distance between Earth and Mars."
+      }
+    ]
+  }
+}

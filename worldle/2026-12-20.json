@@ -1,0 +1,315 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-20",
+  "sourceDate": "2026-12-20",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-20.json",
+  "payload": {
+    "countryCode": "TV",
+    "landmarkData": {
+      "landmarkCode": 969,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "WF",
+        "FJ",
+        "KI"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 842,
+            "name": "Funafuti",
+            "acceptedNames": [
+              "Funafuti",
+              "フナフティ島"
+            ]
+          }
+        ]
+      },
+      "orientation": {
+        "fromCapitalName": "Funafuti",
+        "toCountryCode": "FJ",
+        "toCountryName": "Fiji",
+        "toCapitalName": "Suva",
+        "targetBearingDeg": 184,
+        "targetDistanceKm": 1074
+      },
+      "flag": {
+        "choices": [
+          "TK",
+          "KI",
+          "WS",
+          "NR",
+          "VU",
+          "FJ",
+          "TV",
+          "WF"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "hasUnescoSite",
+            "inCommonwealth",
+            "ottomanEmpire",
+            "isTerritory"
+          ],
+          "answer": "inCommonwealth"
+        },
+        "general": {
+          "question": "Tiny Tuvalu earns an important share of its income by leasing its _______ to media and streaming companies.",
+          "choices": [
+            "Fishing Rights",
+            "Country-code Internet Domain",
+            "Offshore Banking Licenses",
+            "Satellite Slots"
+          ],
+          "answer": "Country-code Internet Domain"
+        },
+        "history": {
+          "question": "Before adopting its current name in the late 20th century, Tuvalu was known under British rule as the _______ Islands.",
+          "choices": [
+            "Tool",
+            "Brandon",
+            "Gilbert",
+            "Ellice"
+          ],
+          "answer": "Ellice"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 969,
+        "imageCode": 1,
+        "name": "Fongafale",
+        "imageChoices": [
+          {
+            "landmarkCode": 591,
+            "imageCode": 1,
+            "countryCode": "LU",
+            "name": "Cathédrale Notre-Dame"
+          },
+          {
+            "landmarkCode": 935,
+            "imageCode": 1,
+            "countryCode": "TG",
+            "name": "Independence Monument"
+          },
+          {
+            "landmarkCode": 109,
+            "imageCode": 1,
+            "countryCode": "BE",
+            "name": "Atomium"
+          },
+          {
+            "landmarkCode": 969,
+            "imageCode": 1,
+            "countryCode": "TV",
+            "name": "Fongafale"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 791,
+            "imageCode": 1,
+            "countryCode": "RE",
+            "name": "Villa Folio"
+          },
+          {
+            "landmarkCode": 389,
+            "imageCode": 1,
+            "countryCode": "GI",
+            "name": "Rock of Gibraltar"
+          },
+          {
+            "landmarkCode": 614,
+            "imageCode": 1,
+            "countryCode": "MV",
+            "name": "Muliaage"
+          },
+          {
+            "landmarkCode": 30,
+            "imageCode": 1,
+            "countryCode": "AO",
+            "name": "Kalandula Falls"
+          },
+          {
+            "landmarkCode": 969,
+            "imageCode": 1,
+            "countryCode": "TV",
+            "name": "Fongafale"
+          },
+          {
+            "landmarkCode": 551,
+            "imageCode": 1,
+            "countryCode": "KG",
+            "name": "Burana Tower"
+          },
+          {
+            "landmarkCode": 114,
+            "imageCode": 1,
+            "countryCode": "BE",
+            "name": "Walzin Castle"
+          },
+          {
+            "landmarkCode": 113,
+            "imageCode": 1,
+            "countryCode": "BE",
+            "name": "St Bavo's Cathedral, Ghent"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "TV",
+          "NA",
+          "PW",
+          "KG",
+          "MF",
+          "FO",
+          "MP",
+          "EG"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "tvl",
+            "name": "Tuvaluan",
+            "phrase": "Igoa oku ko"
+          },
+          {
+            "code": "gil",
+            "name": "Gilbertese",
+            "phrase": "Te'uoku"
+          }
+        ],
+        "choices": [
+          {
+            "code": "mya",
+            "name": "Burmese"
+          },
+          {
+            "code": "crs",
+            "name": "Seychellois Creole"
+          },
+          {
+            "code": "tvl",
+            "name": "Tuvaluan"
+          },
+          {
+            "code": "mtq",
+            "name": "Muong"
+          },
+          {
+            "code": "mai",
+            "name": "Maithili"
+          },
+          {
+            "code": "kal",
+            "name": "Greenlandic"
+          },
+          {
+            "code": "gil",
+            "name": "Gilbertese"
+          },
+          {
+            "code": "gux",
+            "name": "Gourmanché"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 6113,
+        "bracket": "$2.5K - $7.5K",
+        "comparisonCountries": [
+          {
+            "code": "FJ",
+            "name": "Fiji",
+            "gdpPerCapita": 6024
+          },
+          {
+            "code": "WF",
+            "name": "Wallis and Futuna",
+            "gdpPerCapita": 18360
+          },
+          {
+            "code": "KI",
+            "name": "Kiribati",
+            "gdpPerCapita": 2520
+          },
+          {
+            "code": "TV",
+            "name": "Tuvalu",
+            "gdpPerCapita": 6113
+          }
+        ],
+        "highestCode": "WF"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 10643,
+          "bracket": "< 50 thousand",
+          "choices": [
+            "< 50 thousand",
+            "50 - 500 thousand",
+            "500k - 1 million",
+            "1+ million"
+          ]
+        },
+        "currency": {
+          "name": "Dollar",
+          "choices": [
+            "Vatu",
+            "Pound",
+            "Dollar",
+            "Rupee"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 842,
+          "name": "Funafuti",
+          "population": 6602
+        },
+        {
+          "index": 1107,
+          "name": "Vaiaku Village",
+          "population": 462
+        },
+        {
+          "index": 1540,
+          "name": "Fangaua",
+          "population": 300
+        },
+        {
+          "index": 1542,
+          "name": "Tanrake",
+          "population": 221
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "NR",
+            "name": "Naoero",
+            "size": 21
+          },
+          {
+            "code": "TV",
+            "name": "Tuvalu",
+            "size": 26
+          }
+        ],
+        "largestCode": "TV"
+      }
+    }
+  }
+}

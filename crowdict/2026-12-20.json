@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 67,
+  "sourceDate": "2026-12-20",
+  "sourceUrl": "https://crowdict.com/archive/67",
+  "payload": {
+    "prompts": [
+      {
+        "id": "laboratory-equipment",
+        "text": "Name a piece of laboratory equipment",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Microscope",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Beaker",
+            "band": 3
+          },
+          {
+            "aid": 8,
+            "canonical": "Safety goggles",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Test tube",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Flask",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Bunsen burner",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Pipette",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Thermometer",
+            "band": 1
+          },
+          {
+            "aid": 43,
+            "canonical": "Laboratory coat",
+            "band": 1
+          },
+          {
+            "aid": 110,
+            "canonical": "Safety glasses",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.31
+          ],
+          [
+            2,
+            0.189
+          ],
+          [
+            8,
+            0.096
+          ],
+          [
+            1,
+            0.094
+          ],
+          [
+            5,
+            0.082
+          ]
+        ],
+        "others": 0.229
+      },
+      {
+        "id": "pie-kind",
+        "text": "Name a kind of pie, sweet or savory",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Apple pie",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Pumpkin pie",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Cherry pie",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Pecan pie",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Blueberry pie",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Chicken pot pie",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Lemon meringue pie",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Key lime pie",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Mince pie",
+            "band": 1
+          },
+          {
+            "aid": 16,
+            "canonical": "Meat pie",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.699
+          ],
+          [
+            1,
+            0.145
+          ],
+          [
+            3,
+            0.032
+          ],
+          [
+            2,
+            0.018
+          ],
+          [
+            7,
+            0.013
+          ]
+        ],
+        "others": 0.093
+      },
+      {
+        "id": "nintendo-console",
+        "text": "Name a Nintendo video game console",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Nintendo Switch",
+            "band": 4
+          },
+          {
+            "aid": 5,
+            "canonical": "Wii",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Nintendo DS",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Nintendo 64",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Game Boy",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Nintendo Entertainment System",
+            "band": 1
+          },
+          {
+            "aid": 2,
+            "canonical": "Super Nintendo Entertainment System",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Nintendo GameCube",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Nintendo Switch 2",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Nintendo 3DS",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.623
+          ],
+          [
+            5,
+            0.151
+          ],
+          [
+            7,
+            0.043
+          ],
+          [
+            3,
+            0.034
+          ],
+          [
+            6,
+            0.028
+          ]
+        ],
+        "others": 0.121
+      },
+      {
+        "id": "jewish-not-kosher",
+        "text": "Name a food that isn't kosher",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Pork",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Bacon",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Shellfish",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Ham",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Shrimp",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Lobster",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Crab",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Cheeseburger",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Meat with dairy",
+            "band": 1
+          },
+          {
+            "aid": 18,
+            "canonical": "Pork chops",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.28
+          ],
+          [
+            1,
+            0.18
+          ],
+          [
+            6,
+            0.12
+          ],
+          [
+            2,
+            0.08
+          ],
+          [
+            3,
+            0.07
+          ]
+        ],
+        "others": 0.27
+      },
+      {
+        "id": "french-fashion-house",
+        "text": "Name a French fashion brand or fashion house",
+        "category": "sport",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 2,
+            "canonical": "Louis Vuitton",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Chanel",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Dior",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Saint Laurent",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Hermès",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Givenchy",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Lacoste",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Balenciaga",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Maison Margiela",
+            "band": 1
+          },
+          {
+            "aid": 29,
+            "canonical": "AMI Paris",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            2,
+            0.379
+          ],
+          [
+            0,
+            0.271
+          ],
+          [
+            1,
+            0.146
+          ],
+          [
+            4,
+            0.059
+          ],
+          [
+            3,
+            0.027
+          ]
+        ],
+        "others": 0.118
+      },
+      {
+        "id": "harry-styles-song",
+        "text": "Name a song by Harry Styles",
+        "category": "music",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "As It Was",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Watermelon Sugar",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Sign of the Times",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Adore You",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Late Night Talking",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Golden",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Falling",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Lights Up",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Kiwi",
+            "band": 1
+          },
+          {
+            "aid": 17,
+            "canonical": "Sweet Creature",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.295
+          ],
+          [
+            0,
+            0.25
+          ],
+          [
+            2,
+            0.085
+          ],
+          [
+            3,
+            0.075
+          ],
+          [
+            5,
+            0.035
+          ]
+        ],
+        "others": 0.26
+      },
+      {
+        "id": "best-animated-feature-winner",
+        "text": "Name a film that has won the Oscar for Best Animated Feature",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Frozen",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Shrek",
+            "band": 3
+          },
+          {
+            "aid": 17,
+            "canonical": "Spider-Man: Into the Spider-Verse",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Up",
+            "band": 2
+          },
+          {
+            "aid": 12,
+            "canonical": "KPop Demon Hunters",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Finding Nemo",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Coco",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Inside Out",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Spirited Away",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Encanto",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.174
+          ],
+          [
+            0,
+            0.122
+          ],
+          [
+            17,
+            0.116
+          ],
+          [
+            4,
+            0.092
+          ],
+          [
+            12,
+            0.09
+          ]
+        ],
+        "others": 0.406
+      },
+      {
+        "id": "soccer-player",
+        "text": "Name a famous soccer player, past or present",
+        "category": "sport",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Lionel Messi",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Cristiano Ronaldo",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Pelé",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "David Beckham",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Neymar",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Diego Maradona",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Kylian Mbappé",
+            "band": 1
+          },
+          {
+            "aid": 26,
+            "canonical": "Jude Bellingham",
+            "band": 1
+          },
+          {
+            "aid": 49,
+            "canonical": "Mia Hamm",
+            "band": 1
+          },
+          {
+            "aid": 59,
+            "canonical": "Megan Rapinoe",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.499
+          ],
+          [
+            1,
+            0.335
+          ],
+          [
+            2,
+            0.033
+          ],
+          [
+            4,
+            0.025
+          ],
+          [
+            5,
+            0.012
+          ]
+        ],
+        "others": 0.096
+      },
+      {
+        "id": "mammal-kind",
+        "text": "Name a mammal",
+        "category": "body",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Dog",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Cat",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Elephant",
+            "band": 3
+          },
+          {
+            "aid": 22,
+            "canonical": "Human",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Lion",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Bear",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Horse",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Cow",
+            "band": 1
+          },
+          {
+            "aid": 19,
+            "canonical": "Dolphin",
+            "band": 1
+          },
+          {
+            "aid": 20,
+            "canonical": "Whale",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.2
+          ],
+          [
+            1,
+            0.145
+          ],
+          [
+            2,
+            0.075
+          ],
+          [
+            22,
+            0.065
+          ],
+          [
+            3,
+            0.05
+          ]
+        ],
+        "others": 0.465
+      },
+      {
+        "id": "cleaning-product",
+        "text": "Name a household cleaning product",
+        "category": "food",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Bleach",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Windex",
+            "band": 3
+          },
+          {
+            "aid": 130,
+            "canonical": "Soap",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Clorox",
+            "band": 2
+          },
+          {
+            "aid": 132,
+            "canonical": "Mop",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Lysol",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Dish soap",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Laundry detergent",
+            "band": 1
+          },
+          {
+            "aid": 131,
+            "canonical": "Broom",
+            "band": 1
+          },
+          {
+            "aid": 133,
+            "canonical": "Vacuum cleaner",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.22
+          ],
+          [
+            3,
+            0.101
+          ],
+          [
+            130,
+            0.087
+          ],
+          [
+            0,
+            0.079
+          ],
+          [
+            132,
+            0.06
+          ]
+        ],
+        "others": 0.453
+      }
+    ],
+    "boardVersion": "79ba6b8ffc11"
+  }
+}

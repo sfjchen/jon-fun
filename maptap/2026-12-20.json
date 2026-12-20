@@ -1,0 +1,153 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 912,
+  "sourceDate": "2026-12-20",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December20.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-20-cape",
+        "title": "One Map Wasn't Enough",
+        "name": "Cape Town, South Africa",
+        "orangeText": "Founded by the Dutch in 1652, to resupply passing ships.",
+        "showTriviaPicture": "./assets/December20/ida1.jpeg",
+        "credit": "Ida Pfeiffer in 1855 / Adolf Dauthage",
+        "p2": "./assets/December20/ida2.jpeg",
+        "c2": "Jerusalem in 1846 / Library of Congress",
+        "p3": "./assets/December20/ida3.jpeg",
+        "c3": "Canton, 1838 / Allom after Borget",
+        "p4": "./assets/December20/ida3.jpeg",
+        "c4": "Canton, 1838 / Allom after Borget",
+        "p5": "./assets/December20/ida4.jpeg",
+        "c5": "Cape Town, 1850s / Thomas Bowler",
+        "lat": -33.9249,
+        "lng": 18.4241,
+        "labelLat": 30,
+        "labelLng": -15,
+        "trivia": "Ida Pfeiffer, born October 14, 1797, in Vienna, Austria. If you played MapTap on October 14, you know her ... her mother pushed her into marriage. Ida said she would marry the next man who proposed, as long as he was old. That man ended up being 24 years older than her. She raised 2 sons, and once they were grown, she left. She was 44.(p)She told everyone she was visiting a friend in Constantinople. She went to Jerusalem, Cairo and Rome instead, and then she wrote a book about it. She used the money from that for her next trip ... and her next.(p)And then she went around the world. She traveled through India, Baghdad, Persia, and China ... mostly alone. In the mid 1800s. (p)October 14th's MapTap told the story of her trip around the world ... but one map wasn't enough. Because she did it again. In 1851, she left home a 4th time. This time, she had no destination in mind. She just wanted to wander. She was 53.(p)She took a boat to Cape Town, but then discovered exploring the interior of Southern Africa was going to be too expensive. So she boarded another ship and headed across the Indian Ocean, toward Southeast Asia ...(n)(n) --> ",
+        "sources": [
+          "https://archive.org/details/aladyssecondjou03pfeigoog",
+          "https://archive.org/details/lasttravelsofida00pfeiuoft",
+          "https://en.wikipedia.org/wiki/Ida_Pfeiffer"
+        ]
+      },
+      {
+        "id": "2026-12-20-sarawak",
+        "title": "Up the Sarawak River",
+        "name": "Singapore",
+        "orangeText": "Its highest natural hill is just 164 meters (538 feet).",
+        "showTriviaPicture": "./assets/December20/singapore1.jpeg",
+        "credit": "Singapore, 1846 / Charles Dyce",
+        "p2": "./assets/December20/sarawak1.jpeg",
+        "c2": "James Brooke, 1847 / Francis Grant",
+        "p3": "./assets/December20/sarawak2.jpeg",
+        "c3": "Kuching and the Sarawak River, 1844 / Frank Marryat",
+        "p4": "./assets/December20/sarawak3.jpeg",
+        "c4": "Dayak houses / Ludvig Helms",
+        "p5": "./assets/December20/sarawak3.jpeg",
+        "c5": "Dayak houses / Ludvig Helms",
+        "lat": 1.3521,
+        "lng": 103.8198,
+        "labelLat": 25,
+        "labelLng": 60,
+        "trivia": "In November 1851, Ida landed in Singapore, and moved into a cottage in the jungle. Tigers were swimming over from the mainland, and they were dangerous. She had 5 guards with muskets. She loved it there. (p)She sailed from there to Sarawak, Borneo. It was ruled by James Brooke, an English adventurer. James had helped the Sultan of Brunei put down a rebellion, and as a reward, the Sultan had made him ruler of Sarawak, a territory on the northwest coast of Borneo. James called himself the Rajah (\"ruler\"), and since he was European, people called him the \"White Rajah\".(p)Ida wanted to explore the interior of Borneo ... but it wasn't a particularly safe place to go. Many Dayak communities lived here ... some practiced headhunting. Like, not in the \"I'm trying to recruit you\" sort of headhunting ... more like the \"I'm going to kill you and take your head as a trophy\" kind. She was warned not to go.(p)Today, December 20, 1851, at 11 o'clock at night, she set off by boat up the Sarawak River. She stayed in Dayak villages, sleeping in their communal longhouses. She learned about their customs, and saw the human skulls they kept as trophies. She said they were hung up \"like a garland of flowers\". (p)But most of the time, she encountered nothing but hospitality and curiosity. None of them had ever seen a European woman before, and they were just as interested in her as she was in them. She continued deeper into Borneo, relying on local guides and the hospitality of strangers. ",
+        "sources": [
+          "https://archive.org/details/aladyssecondjou03pfeigoog",
+          "https://en.wikipedia.org/wiki/James_Brooke"
+        ]
+      },
+      {
+        "id": "2026-12-20-batak",
+        "title": "Ida's Little Speech",
+        "name": "Kuching, Malaysia",
+        "orangeText": "Maybe named after cats, maybe not. It has a cat museum anyway.",
+        "showTriviaPicture": "./assets/December20/sarawak4.jpeg",
+        "credit": "Dayak boats greeting a ship, 1846 / Rodney Mundy",
+        "p2": "./assets/December20/batak1.jpeg",
+        "c2": "Padang, 1840s / C.W.M. van de Velde",
+        "p3": "./assets/December20/batak1.jpeg",
+        "c3": "Padang, 1840s / C.W.M. van de Velde",
+        "p4": "./assets/December20/batak2.jpeg",
+        "c4": "Lake Toba / Rinaldi Sinaga / CC BY-SA 4.0",
+        "p5": "./assets/December20/batak2.jpeg",
+        "c5": "Lake Toba / Rinaldi Sinaga / CC BY-SA 4.0",
+        "lat": 1.5497,
+        "lng": 110.3444,
+        "labelLat": 35,
+        "labelLng": 137,
+        "trivia": "Ida's trip into Borneo had started in Kuching, the capital of Sarawak. From Borneo, she went to Batavia (now Jakarta), then Sumatra. She had heard stories about the Batak people who lived in the mountainous interior. Some Batak communities practiced ritual cannibalism ... they would eat their enemies, and people condemned for some crimes.(p)I think Ida was probably going wherever it sounded the most dangerous. She would then walk into that environment as a friendly, naive stranger.(p)The Dutch controlled much of Sumatra, mostly on the coast, and they warned her that she didn't want to travel inland. Two missionaries had been killed and eaten there 18 years earlier.(p)She hired local guides and set off in exactly the direction that they had pointed for her to avoid. She also practiced a little speech. Her theory was that if she could make the Batak laugh, she'd have the advantage.(p)On August 13, 1852, more than 80 armed men surrounded her. They pointed their knives at her throat, and gnashed their teeth at her arm. Ida patted the angriest one on the shoulder and gave her speech, in half Malay, half Batak ... \"Why, you don't mean to say you would kill and eat a woman, especially such an old one as I am! I must be very hard and tough!\"(n)(n)The men laughed, and shook her hand.(p)The next day, the local chiefs refused to let her go any farther. She offered to leave her guide behind ... she was just 10 miles from Lake Toba, and she hoped to see it. They said no.",
+        "sources": [
+          "https://archive.org/details/aladyssecondjou03pfeigoog",
+          "https://en.wikipedia.org/wiki/Samuel_Munson"
+        ]
+      },
+      {
+        "id": "2026-12-20-gold",
+        "title": "Too Expensive for Napkins",
+        "name": "Yuba City, California, USA",
+        "orangeText": "A gold rush town, founded in 1849.",
+        "showTriviaPicture": "./assets/December20/gold1.jpeg",
+        "credit": "San Francisco, 1851",
+        "p2": "./assets/December20/gold1.jpeg",
+        "c2": "San Francisco, 1851",
+        "p3": "./assets/December20/gold3.jpeg",
+        "c3": "Gold miners, 1850s / California Historical Society",
+        "p4": "./assets/December20/gold3.jpeg",
+        "c4": "Gold miners, 1850s / California Historical Society",
+        "p5": "./assets/December20/gold3.jpeg",
+        "c5": "Gold miners, 1850s / California Historical Society",
+        "lat": 39.1347,
+        "lng": -121.6261,
+        "labelLat": 34,
+        "labelLng": -160,
+        "trivia": "After narrowly avoiding getting eaten (twice), Ida spent the first half of 1853 island-hopping through the Spice Islands. On July 7, she sailed from Batavia for California. \"For two long, long months, we saw nothing but sky and water.\"(p)On September 27, 1853, she sailed through the Golden Gate into San Francisco. Gold had been discovered 5 years earlier, and the town had exploded to ~60,000 people. Everything cost a fortune. Laundry was $3 for a dozen pieces ($120 in today's dollars). People did without napkins because they were too expensive to clean.(p)Ida wasn't interested in getting rich ... but she wanted to see the gold. She went up to the Yuba River. 5,000 men were working a ~5 mile stretch of the river, standing in the water all day, 8 months a year, panning for gold.(p)Very few of them got rich. When the rainy season arrived, \"they go into a town to pass the four months of leisure. They are like sailors ashore with prize-money after a long voyage ... the hardly-won treasures melt away, and they soon find themselves as poor as when they began their labors.\"",
+        "sources": [
+          "https://archive.org/details/aladyssecondjou03pfeigoog",
+          "https://en.wikipedia.org/wiki/California_gold_rush"
+        ]
+      },
+      {
+        "id": "2026-12-20-cotopaxi",
+        "title": "Goodbye, Cotopaxi",
+        "name": "Cotopaxi, Ecuador",
+        "orangeText": "Less than 1 degree from the equator, and it has a glacier.",
+        "showTriviaPicture": "./assets/December20/ecuador1.jpeg",
+        "credit": "Lima, 1850 / Godfrey Vigne",
+        "p2": "./assets/December20/ecuador2.jpeg",
+        "c2": "Cotopaxi erupting, 1862 / Frederic Church",
+        "p3": "./assets/December20/ecuador3.jpeg",
+        "c3": "Quito, 1860 / Rafael Salas",
+        "p4": "./assets/December20/ecuador4.jpeg",
+        "c4": "Cotopaxi, 1855 / Frederic Church",
+        "lat": -0.6838,
+        "lng": -78.4378,
+        "labelLat": 15,
+        "labelLng": -100,
+        "trivia": "In late 1853, Ida sailed south from California to Peru. She had a new plan ... cross the Andes, reach the Amazon River, and follow it all the way to the Atlantic Ocean, crossing South America from west to east. But Peru was in the middle of a revolution, and both sides were seizing every mule and driver they could find. So she sailed on to Ecuador, to try from there.(p)She traveled inland from Guayaquil, climbing into the Andes, where the roads were steep and the weather was unpredictable. On April 3, 1854, as she was about to climb onto her mule for the last stretch to Quito, she turned to say goodbye to Cotopaxi, one of the world's highest active volcanoes ... and it erupted. \"Thick, heavy clouds of smoke burst up, through which flames darted like forked lightning.\"(p)In Quito, her plan to cross the continent fell apart. She had a dozen letters of introduction to help her try and secure the support of the President ... but he never answered. Without government support and guides, the trip down into the Amazon was impossible. She returned to the coast, and went north through Panama. In 1855, Ida finally returned to Vienna, 4 years after she'd left.(p)She was 57. I'd tell you that was about the end of her story ... but it isn't. The next year, at 58, she set off again. Somehow, in 4 trips, over 13 years, a total of ~170,000 miles (274,000 km), including 2 trips around the world ... she'd missed Madagascar.",
+        "sources": [
+          "https://archive.org/details/aladyssecondjou03pfeigoog",
+          "https://archive.org/details/lasttravelsofida00pfeiuoft",
+          "https://en.wikipedia.org/wiki/Ida_Pfeiffer"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-20-cape",
+      "2026-12-20-sarawak",
+      "2026-12-20-batak",
+      "2026-12-20-gold",
+      "2026-12-20-cotopaxi"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

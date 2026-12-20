@@ -1,0 +1,39 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 64,
+  "sourceDate": "2026-12-20",
+  "sourceUrl": "https://playplain.app/archive/64",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year did World War II begin?",
+        "reveal": "Round 1 · Guess the Year\nIn what year did World War II begin?\nThe answer\n1939\nIt began when Germany invaded Poland on 1 September; Britain and France declared war two days later."
+      },
+      {
+        "prompt": "At rest, how many breaths does an adult take in a minute?",
+        "reveal": "Round 2 · Body & Mind\nAt rest, how many breaths does an adult take in a minute?\nThe answer\n15 breaths\nNormal resting breathing for an adult is roughly 12 to 18 breaths a minute."
+      },
+      {
+        "prompt": "How many pieces does each player start with in chess?",
+        "reveal": "Round 3 · Everyday Numbers\nHow many pieces does each player start with in chess?\nThe answer\n16 pieces\nEight of each player's sixteen pieces are pawns."
+      },
+      {
+        "prompt": "How long is a nonstop flight from Paris to New York?",
+        "reveal": "Round 4 · Everyday Numbers · Golden Round\nHow long is a nonstop flight from Paris to New York?\nThe answer\n8.3 hours\nThe flight back from New York is usually more than an hour shorter, thanks to the jet stream."
+      },
+      {
+        "prompt": "What percentage of the world's people used the internet in 2025?",
+        "reveal": "Round 5 · Body & People\nWhat percentage of the world's people used the internet in 2025?\nThe answer\n74%\nAbout 6 billion people are now online."
+      },
+      {
+        "prompt": "How many times was Wordle played in 2024?",
+        "reveal": "Round 6 · Books & Words\nHow many times was Wordle played in 2024?\nThe answer\n5.3B plays\nThat's about 14.5 million games a day."
+      },
+      {
+        "prompt": "At about what age do babies usually take their first steps?",
+        "reveal": "Round 7 · Body & Mind · Finale\nAt about what age do babies usually take their first steps?\nThe answer\n12 months\nHealthy babies learn to walk alone anywhere from about 8 to 18 months."
+      }
+    ]
+  }
+}

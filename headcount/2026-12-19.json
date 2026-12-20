@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 60,
+  "sourceDate": "2026-12-19",
+  "sourceUrl": "https://headcountgame.com/archive/60",
+  "payload": {
+    "date": "2026-12-19",
+    "party": {
+      "date": "2026-12-19",
+      "number": 60,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Have you thrown up in public in the last 5 years?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "crowd": [
+            53,
+            47
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which of these do you dread most?",
+          "options": [
+            "Public speaking",
+            "A job interview",
+            "Moving house",
+            "The dentist"
+          ],
+          "crowd": [
+            42,
+            24,
+            21,
+            13
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many minutes do you spend on your hair in the morning?",
+          "unit": "minutes",
+          "median": 5
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to rice?",
+          "options": [
+            "White",
+            "Fried",
+            "Sticky",
+            "Brown"
+          ],
+          "crowd": [
+            61,
+            25,
+            8,
+            6
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "A snow day. You...",
+          "options": [
+            "Go play in it",
+            "Stay in",
+            "Still go to work"
+          ],
+          "crowd": [
+            43,
+            39,
+            18
+          ]
+        }
+      ]
+    }
+  }
+}

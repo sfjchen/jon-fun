@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 23,
+  "sourceDate": "2026-12-20",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "lemonlime",
+          "name": "Lemon and lime groves",
+          "definition": "Share of the land harvested for lemons and limes, 2020.",
+          "legend": [
+            "0% of the land",
+            "0.22% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "pimento",
+            "name": "Allspice trees",
+            "definition": "Share of the land harvested for allspice (pimento), 2020.",
+            "legend": [
+              "0% of the land",
+              "0.46% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "snowfall",
+            "name": "Snowfall a year",
+            "definition": "Snow that falls in a year, as the water it holds, 1981-2010.",
+            "legend": [
+              "0 mm of water",
+              "1,200 mm of water or more"
+            ],
+            "source": "CHELSA V2.1 (swe)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "alfalfa",
+            "name": "Alfalfa fields",
+            "definition": "Share of the land harvested for alfalfa, 2020.",
+            "legend": [
+              "0% of the land",
+              "6.9% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lemonlime",
+            "name": "Lemon and lime groves",
+            "definition": "Share of the land harvested for lemons and limes, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.22% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "named-lighthouses",
+          "name": "Number of lighthouses",
+          "definition": "Lighthouses in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+          "legend": [
+            "0 per 10,000 km²",
+            "4.4 per 10,000 km² or more"
+          ],
+          "source": "GeoNames",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "hazelnut",
+            "name": "Hazelnut orchards",
+            "definition": "Share of the land harvested for hazelnuts, 2020.",
+            "legend": [
+              "0% of the land",
+              "1.2% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "named-lighthouses",
+            "name": "Number of lighthouses",
+            "definition": "Lighthouses in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "4.4 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "major-hurricanes",
+            "name": "Number of major hurricanes and typhoons",
+            "definition": "How often a tropical cyclone with winds of 96 knots or more (category 3 and above) passed within about 100 km, 1980 to now.",
+            "legend": [
+              "0 storm readings",
+              "2.9 storm readings or more"
+            ],
+            "source": "IBTrACS, NOAA",
+            "licence": "public domain"
+          },
+          {
+            "id": "temperature-april",
+            "name": "Average temperature in April",
+            "definition": "Average temperature in April, 1981-2010.",
+            "legend": [
+              "−58 °C",
+              "32 °C"
+            ],
+            "source": "CHELSA V2.1 (tas 04)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "climate-hot-desert",
+          "name": "Land with a hot desert climate",
+          "definition": "Share of the land with a hot desert (BWh) climate in the Köppen-Geiger classification, 1981-2010.",
+          "legend": [
+            "0%",
+            "100%"
+          ],
+          "source": "CHELSA V2.1 (kg0), Köppen-Geiger",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "n2o-power",
+            "name": "Nitrous oxide from power stations",
+            "definition": "Tonnes a year of nitrous oxide from power stations (EDGAR sector ENE), for each square kilometre, 2024.",
+            "legend": [
+              "0 tonnes per km²",
+              "1.3 tonnes per km² or more"
+            ],
+            "source": "EDGAR 2025 GHG, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "summer-rain",
+            "name": "Rain in the warmest season",
+            "definition": "Precipitation in the warmest three months, 1981-2010.",
+            "legend": [
+              "0.2 mm",
+              "990 mm"
+            ],
+            "source": "CHELSA V2.1 (bio18)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-austroasiatic-languages",
+            "name": "Austroasiatic languages (one location each)",
+            "definition": "Glottolog marks each language at one location, however widely people use it. This map covers the Austroasiatic family (Vietnamese, Khmer, Santali). Taller columns mean more distinct languages per 10,000 km², smoothed over about 120 km.",
+            "legend": [
+              "0 per 10,000 km²",
+              "1.4 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "climate-hot-desert",
+            "name": "Land with a hot desert climate",
+            "definition": "Share of the land with a hot desert (BWh) climate in the Köppen-Geiger classification, 1981-2010.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "CHELSA V2.1 (kg0), Köppen-Geiger",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "lang-afro-asiatic-languages",
+          "name": "Afro-Asiatic languages (one location each)",
+          "definition": "Glottolog marks each language at one location, however widely people use it. This map covers the Afro-Asiatic family (Arabic, Hebrew, Amharic, Hausa, Somali, Berber). Taller columns mean more distinct languages per 10,000 km², smoothed over about 120 km.",
+          "legend": [
+            "0 per 10,000 km²",
+            "1.4 per 10,000 km² or more"
+          ],
+          "source": "Glottolog",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "colour-yellow",
+            "name": "Months a year the land looks yellow",
+            "definition": "How many months of 2004 the land looked yellow (sand, dry grass and ripe fields) in NASA's cloud-free monthly pictures of the Earth from space.",
+            "legend": [
+              "0 months",
+              "12 months"
+            ],
+            "source": "NASA Blue Marble: Next Generation (MODIS, 2004)",
+            "licence": "public domain"
+          },
+          {
+            "id": "lang-afro-asiatic-languages",
+            "name": "Afro-Asiatic languages (one location each)",
+            "definition": "Glottolog marks each language at one location, however widely people use it. This map covers the Afro-Asiatic family (Arabic, Hebrew, Amharic, Hausa, Somali, Berber). Taller columns mean more distinct languages per 10,000 km², smoothed over about 120 km.",
+            "legend": [
+              "0 per 10,000 km²",
+              "1.4 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "voc-traffic",
+            "name": "Fumes from road traffic",
+            "definition": "Tonnes a year of volatile organic compounds (other than methane) from road traffic (EDGAR sector TRO), for each square kilometre, 2022.",
+            "legend": [
+              "0 tonnes per km²",
+              "1.1 tonnes per km² or more"
+            ],
+            "source": "EDGAR v8.1 air pollutants, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "tropical-storms",
+            "name": "Number of tropical storms",
+            "definition": "How often a tropical storm or cyclone with winds of 34 knots or more passed within about 100 km, 1980 to now (stages that had become extratropical left out).",
+            "legend": [
+              "0 storm readings",
+              "16 storm readings or more"
+            ],
+            "source": "IBTrACS, NOAA",
+            "licence": "public domain"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "winter-rain",
+          "name": "Rain in the coldest season",
+          "definition": "Precipitation in the coldest three months, 1981-2010.",
+          "legend": [
+            "0.2 mm",
+            "1,100 mm"
+          ],
+          "source": "CHELSA V2.1 (bio19)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "names-villa",
+            "name": "Towns starting with Villa or Vila",
+            "definition": "Share of the towns and villages within about 50 km whose names start with Villa or Vila.",
+            "legend": [
+              "0% of towns",
+              "2.6% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "mustard",
+            "name": "Mustard seed fields",
+            "definition": "Share of the land harvested for mustard seed, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.19% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "goats-per-person",
+            "name": "Goats per person",
+            "definition": "Goats for each resident within about 120 km, 2015 goats and 2025 people.",
+            "legend": [
+              "0 per person",
+              "1.6 per person or more"
+            ],
+            "source": "GLW4 (FAO) and GHSL",
+            "licence": "CC0 and CC BY 4.0"
+          },
+          {
+            "id": "winter-rain",
+            "name": "Rain in the coldest season",
+            "definition": "Precipitation in the coldest three months, 1981-2010.",
+            "legend": [
+              "0.2 mm",
+              "1,100 mm"
+            ],
+            "source": "CHELSA V2.1 (bio19)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      }
+    ]
+  }
+}
