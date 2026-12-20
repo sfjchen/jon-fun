@@ -15,6 +15,7 @@ import {
   WORLD_WARP_MAX_POINTS,
   WORLD_WARP_POINTS_PER_ROUND,
   WORLD_WARP_ROUNDS,
+  fillWorldWarpLandlockedGaps,
   formatWorldWarpLabel,
   formatWorldWarpPeriod,
   formatWorldWarpValue,
@@ -177,11 +178,11 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const answered = currentPick !== undefined
   const hasReference = !!puzzle.referenceCountries && Object.keys(puzzle.referenceCountries).length > 0
 
-  const roundW = round?.width ?? 1000
-  const roundH = round?.height ?? 500
+  const roundW = comparing ? 1000 : (round?.width ?? 1000)
+  const roundH = comparing ? 500 : (round?.height ?? 500)
   const view = useMemo<ViewBox>(() => {
     if (round && viewState && viewState.roundNum === round.number) {
-      return viewState.box
+      return clampView(viewState.box, roundW, roundH)
     }
     return { x: 0, y: 0, w: roundW, h: roundH }
   }, [round, roundH, roundW, viewState])
@@ -202,17 +203,17 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     (updater: (cur: ViewBox) => ViewBox) => {
       if (!round) return
       setViewState((prev) => {
-        const cur = prev && prev.roundNum === round.number ? prev.box : { x: 0, y: 0, w: round.width, h: round.height }
-        return { roundNum: round.number, box: clampView(updater(cur), round.width, round.height) }
+        const cur = prev && prev.roundNum === round.number ? prev.box : { x: 0, y: 0, w: roundW, h: roundH }
+        return { roundNum: round.number, box: clampView(updater(cur), roundW, roundH) }
       })
     },
-    [round],
+    [round, roundH, roundW],
   )
 
   const resetZoom = useCallback(() => {
     if (!round) return
-    setViewState({ roundNum: round.number, box: { x: 0, y: 0, w: round.width, h: round.height } })
-  }, [round])
+    setViewState({ roundNum: round.number, box: { x: 0, y: 0, w: roundW, h: roundH } })
+  }, [round, roundH, roundW])
 
   const zoomAt = useCallback(
     (factor: number, cx: number, cy: number) => {
@@ -449,15 +450,20 @@ export default function WorldWarpPlay({ puzzle }: Props) {
 
   const displayedPaths = useMemo(() => {
     if (!round) return []
-    return Object.entries(round.countries).map(([id, c]) => {
+    const raw: Record<
+      string,
+      { id: string; d: string; enlarged?: boolean | undefined; targetShare?: number | null | undefined }
+    > = {}
+    for (const [id, c] of Object.entries(round.countries)) {
       const refD = comparing ? puzzle.referenceCountries?.[id] : undefined
-      return {
+      raw[id] = {
         id,
         d: refD ?? c.d,
         enlarged: comparing ? false : c.enlarged,
         targetShare: c.targetShare,
       }
-    })
+    }
+    return Object.values(fillWorldWarpLandlockedGaps(raw))
   }, [comparing, puzzle.referenceCountries, round])
 
   const hoveredMeta = hoveredCountry ? puzzle.countryMeta[hoveredCountry] : null

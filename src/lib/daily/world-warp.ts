@@ -99,22 +99,67 @@ async function referenceCountriesForMeta(
   return Object.keys(out).length > 0 ? out : undefined
 }
 
+const ARCHIVE_TIMEOUT_MS = 10000
+const ARCHIVE_RETRY_DELAY_MS = 250
+
+export type WorldWarpLoadOptions = {
+  fetchImpl?: typeof fetch
+  readLocal?: typeof readPublisherEdition
+  retryDelayMs?: number
+  timeoutMs?: number
+}
+
+/** Reports whether an HTTP failure from the archive endpoint is transient and worth one retry. */
+function isTransientArchiveStatus(status: number): boolean {
+  return status === 408 || status === 429 || status >= 500
+}
+
+/** Sentinel error for non-transient HTTP failures that should not be retried. */
+class PermanentArchiveError extends Error {}
+
+/** Fetches the archived World Warp sheet once, retrying at most once after a transient timeout or 5xx/429 failure. */
+async function fetchWorldWarpArchive(
+  day: string,
+  {
+    fetchImpl = fetch,
+    retryDelayMs = ARCHIVE_RETRY_DELAY_MS,
+    timeoutMs = ARCHIVE_TIMEOUT_MS,
+  }: Pick<WorldWarpLoadOptions, 'fetchImpl' | 'retryDelayMs' | 'timeoutMs'> = {},
+) {
+  const url = 'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/world-warp/' + day + '.json'
+  let raw: unknown
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetchImpl(url, { cache: 'no-store', signal: AbortSignal.timeout(timeoutMs) })
+      if (response.status === 404) return null
+      if (!response.ok) {
+        const message = 'Could not load World Warp edition'
+        if (attempt === 0 && isTransientArchiveStatus(response.status)) throw new Error(message)
+        throw new PermanentArchiveError(message)
+      }
+      raw = await response.json()
+      break
+    } catch (error) {
+      if (error instanceof PermanentArchiveError || attempt > 0) throw error
+      if (retryDelayMs > 0) await new Promise((resolve) => setTimeout(resolve, retryDelayMs))
+    }
+  }
+  return { day, ...validatePublisherEdition('world-warp', day, raw) }
+}
+
 /**
  * Returns the World Warp puzzle for `day`, or null if no edition is archived.
  */
-export async function worldWarpForDay(day: string): Promise<WorldWarpPuzzle | null> {
+export async function worldWarpForDay(day: string, options?: WorldWarpLoadOptions): Promise<WorldWarpPuzzle | null> {
   if (!validDay(day)) return null
+  const readLocal = options?.readLocal ?? readPublisherEdition
   let sheet: Awaited<ReturnType<typeof readPublisherEdition>> | null = null
   try {
-    sheet = await readPublisherEdition('world-warp', day)
+    sheet = await readLocal('world-warp', day)
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
-    const url = 'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/world-warp/' + day + '.json'
-    const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) })
-    if (response.status === 404) return null
-    if (!response.ok) throw new Error('Could not load World Warp edition')
-    const validated = validatePublisherEdition('world-warp', day, await response.json())
-    sheet = { day, ...validated }
+    sheet = await fetchWorldWarpArchive(day, options)
+    if (!sheet) return null
   }
   if (String(sheet.editionId) !== day || sheet.sourceDate !== day) {
     throw new Error('World Warp edition date mismatch')

@@ -198,6 +198,149 @@ export type WorldWarpCountry = {
   targetShare?: number | null
 }
 
+type LandfillExclusion = {
+  id: string
+  neighbors: readonly string[]
+  also?: readonly string[]
+  owner: string
+}
+
+const LANDLOCKED_EXCLUSIONS: readonly LandfillExclusion[] = [
+  { id: 'ad', neighbors: ['es', 'fr'], owner: 'es' },
+  { id: 'lu', neighbors: ['be', 'de', 'fr'], also: ['nl'], owner: 'be' },
+  { id: 'li', neighbors: ['at', 'ch'], owner: 'ch' },
+]
+
+const LANDFILL_MAX_GROWTH = 0.15
+
+type Point2D = [number, number]
+
+/** Computes the unsigned shoelace area of a closed polygon ring. */
+function ringArea(ring: Point2D[]): number {
+  let sum = 0
+  for (let i = 0; i < ring.length; i++) {
+    const p = ring[i]!
+    const q = ring[(i + 1) % ring.length]!
+    sum += p[0] * q[1] - q[0] * p[1]
+  }
+  return Math.abs(sum / 2)
+}
+
+/** Parses an SVG path's `M...Z` subpaths into coordinate rings. */
+function parsePolygonRings(d: string): Point2D[][] {
+  const rings: Point2D[][] = []
+  for (const match of d.matchAll(/M([^MZ]+)Z/g)) {
+    const nums = match[1]?.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? []
+    const pts: Point2D[] = []
+    for (let i = 0; i + 1 < nums.length; i += 2) {
+      pts.push([nums[i]!, nums[i + 1]!])
+    }
+    if (pts.length >= 3) rings.push(pts)
+  }
+  return rings
+}
+
+function pointKey(p: Point2D): string {
+  return `${Math.round(p[0] * 1e6)},${Math.round(p[1] * 1e6)}`
+}
+
+function ringsToSvgPath(rings: Point2D[][]): string {
+  return rings.map((r) => 'M' + r.map((p) => `${p[0]},${p[1]}`).join('L') + 'Z').join('')
+}
+
+/** Traces shared outer/inner boundary loops by cancelling shared edges between adjacent polygons. */
+function traceBoundaryLoops(items: Array<{ id: string; rings: Point2D[][] }>) {
+  const edges = new Map<string, { a: { p: Point2D; k: string }; b: { p: Point2D; k: string }; id: string }>()
+  for (const { id, rings } of items) {
+    for (const ring of rings) {
+      const pts = ring.map((p) => ({ p, k: pointKey(p) }))
+      if (pts.length > 1 && pts[0]!.k === pts[pts.length - 1]!.k) pts.pop()
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i]!
+        const b = pts[(i + 1) % pts.length]!
+        if (a.k === b.k) continue
+        const edgeKey = a.k < b.k ? `${a.k}|${b.k}` : `${b.k}|${a.k}`
+        if (edges.has(edgeKey)) edges.delete(edgeKey)
+        else edges.set(edgeKey, { a, b, id })
+      }
+    }
+  }
+  const nodes = new Map<string, string[]>()
+  for (const [k, edge] of edges) {
+    for (const end of [edge.a, edge.b]) {
+      const list = nodes.get(end.k)
+      if (list) list.push(k)
+      else nodes.set(end.k, [k])
+    }
+  }
+  const seen = new Set<string>()
+  const loops: Array<{ points: Point2D[]; owners: string[] }> = []
+  for (const [start, startEdge] of edges) {
+    if (seen.has(start)) continue
+    const points: Point2D[] = []
+    const owners = new Set<string>()
+    let cur = startEdge.a
+    let k = start
+    let valid = true
+    while (!seen.has(k)) {
+      seen.add(k)
+      const edge = edges.get(k)!
+      points.push(cur.p)
+      owners.add(edge.id)
+      cur = edge.a.k === cur.k ? edge.b : edge.a
+      const next = nodes.get(cur.k)
+      if (!next || next.length !== 2) {
+        valid = false
+        break
+      }
+      k = next[0] === k ? next[1]! : next[0]!
+    }
+    if (valid && k === start && points.length >= 3) {
+      loops.push({ points, owners: [...owners].sort() })
+    }
+  }
+  return {
+    loops,
+    complete: loops.reduce((sum, loop) => sum + loop.points.length, 0) === edges.size,
+  }
+}
+
+/**
+ * Display-only fill for landlocked microstates excluded from World Warp cartograms (ad, lu, li),
+ * matching Geographido's WorldWarpLandfill.fill so seams close without altering values or shares.
+ */
+export function fillWorldWarpLandlockedGaps<T extends { d: string }>(countries: Record<string, T>): Record<string, T> {
+  const required = [...new Set(LANDLOCKED_EXCLUSIONS.flatMap((e) => e.neighbors))]
+  if (required.some((id) => !countries[id])) return countries
+  const extra = LANDLOCKED_EXCLUSIONS.flatMap((e) => e.also ?? []).filter((id) => countries[id])
+  const ringsById: Record<string, Point2D[][]> = {}
+  for (const id of [...required, ...extra]) {
+    ringsById[id] = parsePolygonRings(countries[id]!.d)
+  }
+  const { loops } = traceBoundaryLoops([...required, ...extra].map((id) => ({ id, rings: ringsById[id]! })))
+  const next = { ...countries }
+  for (const excl of LANDLOCKED_EXCLUSIONS) {
+    if (countries[excl.id]) continue
+    const candidates = loops.filter(
+      (loop) =>
+        excl.neighbors.every((id) => loop.owners.includes(id)) &&
+        loop.owners.every((id) => excl.neighbors.includes(id) || (excl.also ?? []).includes(id)),
+    )
+    if (candidates.length !== 1) continue
+    const patch = candidates[0]!.points
+    const ownerRings = ringsById[excl.owner]!
+    const ownerArea = ownerRings.reduce((sum, r) => sum + ringArea(r), 0)
+    if (ownerArea <= 0 || ringArea(patch) > LANDFILL_MAX_GROWTH * ownerArea) continue
+    const merged = traceBoundaryLoops([
+      { id: excl.owner, rings: ownerRings },
+      { id: excl.id, rings: [patch] },
+    ])
+    if (!merged.complete) continue
+    next[excl.owner] = { ...next[excl.owner]!, d: ringsToSvgPath(merged.loops.map((l) => l.points)) }
+  }
+  return next
+}
+
 export type WorldWarpCountryMeta = {
   name: string
   continent: string

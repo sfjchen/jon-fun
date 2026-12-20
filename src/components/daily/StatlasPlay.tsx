@@ -1107,6 +1107,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   )
   const [picks, setPicks] = useState<string[]>(initialPicks)
   const [done, setDone] = useState(() => initialPicks.length >= STATLAS_ROUNDS)
+  const [scoreModalOpen, setScoreModalOpen] = useState(false)
   const [reviewIdx, setReviewIdx] = useState(STATLAS_ROUNDS - 1)
   const [infoStat, setInfoStat] = useState<StatlasStatMeta | null>(null)
   const [hoverTip, setHoverTip] = useState<{
@@ -1115,6 +1116,9 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
     choicesTop: number
   } | null>(null)
   const tipRef = useRef<HTMLDivElement | null>(null)
+  const verdictRef = useRef<HTMLDivElement | null>(null)
+  const nextBtnRef = useRef<HTMLButtonElement | null>(null)
+  const focusNextRef = useRef(false)
   const [foldOpen, setFoldOpen] = useState(() => initialPicks.length >= STATLAS_ROUNDS)
   const [copied, setCopied] = useState(false)
   const [shareFallback, setShareFallback] = useState<string | null>(null)
@@ -1152,6 +1156,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
       if (e.key === 'Escape') {
         setInfoStat(null)
         setHoverTip(null)
+        setScoreModalOpen(false)
         return
       }
       if (e.metaKey || e.ctrlKey || e.altKey) return
@@ -1171,11 +1176,21 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   const currentRound = puzzle.rounds[roundIdx]
   const currentPick = picks[roundIdx]
   const answered = currentPick !== undefined
-  const score = picks.filter((id, i) => id === puzzle.rounds[i]?.answer.id).length * STATLAS_POINTS_PER_ROUND
+  const correctCount = picks.filter((id, i) => id === puzzle.rounds[i]?.answer.id).length
+  const score = correctCount * STATLAS_POINTS_PER_ROUND
+
+  useEffect(() => {
+    if (!focusNextRef.current || !answered || done) return
+    focusNextRef.current = false
+    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    nextBtnRef.current?.focus({ preventScroll: true })
+    verdictRef.current?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
+  }, [answered, done, roundIdx])
 
   const choose = useCallback(
     (choiceId: string) => {
       if (picks[roundIdx] !== undefined) return
+      focusNextRef.current = true
       const nextPicks = [...picks]
       nextPicks[roundIdx] = choiceId
       setPicks(nextPicks)
@@ -1338,56 +1353,64 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                       )
                     })}
                   </div>
-
-                  <div className="sg-verdict" data-hidden={!answered} inert={!answered} aria-hidden={!answered}>
-                    <div className="sg-verdict-row">
-                      <p>
-                        {answered &&
-                          (currentPick === currentRound!.answer.id ? (
-                            <>
-                              <b className="sg-ok">Right.</b> {currentRound!.answer.name}.
-                            </>
-                          ) : (
-                            <>
-                              <b className="sg-no">Wrong.</b> It was {currentRound!.answer.name}.
-                            </>
-                          ))}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (roundIdx + 1 < STATLAS_ROUNDS) {
-                            setRoundIdx((i) => i + 1)
-                            setInfoStat(null)
-                            setHoverTip(null)
-                            setFoldOpen(false)
-                            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                            const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth'
-                            requestAnimationFrame(() => {
-                              if (window.scrollY > 0) window.scrollTo({ top: 0, behavior })
-                            })
-                          } else {
-                            setDone(true)
-                            setHoverTip(null)
-                            setReviewIdx(STATLAS_ROUNDS - 1)
-                          }
-                        }}
-                        className="sg-btn"
-                      >
-                        {roundIdx + 1 < STATLAS_ROUNDS ? 'Next globe →' : 'See your result →'}
-                      </button>
-                    </div>
-                    {answered && <StatDetails stat={currentRound!.answer} ramp={ramp} />}
-                  </div>
                 </div>
+              </div>
+
+              <div
+                ref={verdictRef}
+                className="sg-verdict"
+                data-hidden={!answered}
+                inert={!answered}
+                aria-hidden={!answered}
+              >
+                <div className="sg-verdict-row">
+                  <p>
+                    {answered &&
+                      (currentPick === currentRound!.answer.id ? (
+                        <>
+                          <b className="sg-ok">Right.</b> {currentRound!.answer.name}.
+                        </>
+                      ) : (
+                        <>
+                          <b className="sg-no">Wrong.</b> It was {currentRound!.answer.name}.
+                        </>
+                      ))}
+                  </p>
+                  <button
+                    ref={nextBtnRef}
+                    type="button"
+                    onClick={() => {
+                      if (roundIdx + 1 < STATLAS_ROUNDS) {
+                        setRoundIdx((i) => i + 1)
+                        setInfoStat(null)
+                        setHoverTip(null)
+                        setFoldOpen(false)
+                        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                        const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth'
+                        requestAnimationFrame(() => {
+                          if (window.scrollY > 0) window.scrollTo({ top: 0, behavior })
+                        })
+                      } else {
+                        setDone(true)
+                        setScoreModalOpen(true)
+                        setHoverTip(null)
+                        setReviewIdx(STATLAS_ROUNDS - 1)
+                      }
+                    }}
+                    className="sg-btn"
+                  >
+                    {roundIdx + 1 < STATLAS_ROUNDS ? 'Next globe →' : 'See your result →'}
+                  </button>
+                </div>
+                {answered && <StatDetails stat={currentRound!.answer} ramp={ramp} />}
               </div>
             </div>
           ) : (
-            <div>
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="sg-finish">
+              <div className="sg-finish-bar">
                 <div>
                   <h2>
-                    You got {score / STATLAS_POINTS_PER_ROUND} of {STATLAS_ROUNDS}
+                    You got {correctCount} of {STATLAS_ROUNDS} · {score} / {STATLAS_MAX_SCORE} pts
                   </h2>
                   <p className="text-xs" style={{ color: 'var(--muted)' }}>
                     {isPracticeResult('statlas', dailyDay) ? (
@@ -1399,11 +1422,21 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                     )}
                   </p>
                 </div>
-                <button type="button" data-hotkey="s" onClick={handleShare} className="sg-btn">
-                  {copied ? 'Copied!' : 'Share'}
-                </button>
+                <div className="sg-finish-actions">
+                  <button type="button" onClick={() => setScoreModalOpen(true)} className="sg-btn sg-btn-ghost">
+                    Score
+                  </button>
+                  <button
+                    type="button"
+                    data-hotkey={scoreModalOpen ? undefined : 's'}
+                    onClick={handleShare}
+                    className="sg-btn"
+                  >
+                    {copied ? 'Copied!' : 'Share'}
+                  </button>
+                </div>
               </div>
-              {shareFallback && (
+              {shareFallback && !scoreModalOpen && (
                 <pre
                   className="mb-3 overflow-x-auto border p-2 text-xs"
                   style={{ borderColor: 'var(--border)', background: 'var(--panel)' }}
@@ -1411,6 +1444,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                   {shareFallback}
                 </pre>
               )}
+              <p className="sg-review-label">Review globes — select a round to inspect</p>
               <ol className="sg-rounds">
                 {puzzle.rounds.map((r, i) => {
                   const ok = picks[i] === r.answer.id
@@ -1433,10 +1467,85 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                   )
                 })}
               </ol>
+              <div className="sg-review-detail">
+                <h3>{activeStat.name}</h3>
+                <StatDetails stat={activeStat} ramp={ramp} />
+              </div>
             </div>
           )}
         </aside>
       </div>
+
+      {scoreModalOpen && (
+        <div
+          className="sg-backdrop"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setScoreModalOpen(false)
+          }}
+        >
+          <div className="sg-modal" role="dialog" aria-modal="true" aria-labelledby="sg-modal-title">
+            <div className="sg-modal-head">
+              <span className="sg-kicker">
+                Edition #{puzzle.editionId} · {dailyDay}
+              </span>
+              <button
+                type="button"
+                className="sg-modal-close"
+                aria-label="Close score dialog"
+                onClick={() => setScoreModalOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+            <h2 id="sg-modal-title">{correctCount === STATLAS_ROUNDS ? 'All correct' : 'Statlas'}</h2>
+            <p className="sg-modal-headline">
+              {correctCount} / {STATLAS_ROUNDS}
+            </p>
+            <p className="sg-modal-sub">
+              Globes named · {score} / {STATLAS_MAX_SCORE} points
+            </p>
+            <div className="sg-modal-marks" aria-label="Round results">
+              {puzzle.rounds.map((r, i) => {
+                const ok = picks[i] === r.answer.id
+                return (
+                  <span
+                    key={r.answer.id}
+                    className={`sg-modal-mark ${ok ? 'won' : 'lost'}`}
+                    title={`Globe ${i + 1}: ${r.answer.name}`}
+                  >
+                    {ok ? '✅' : '❌'}
+                  </span>
+                )
+              })}
+            </div>
+            <p className="sg-modal-status">
+              {isPracticeResult('statlas', dailyDay) ? (
+                'Future preview · not ranked'
+              ) : pendingSync ? (
+                'Saved on this device · sync pending'
+              ) : (
+                <SavedNote />
+              )}
+            </p>
+            {shareFallback && (
+              <pre
+                className="mb-3 overflow-x-auto border p-2 text-xs"
+                style={{ borderColor: 'var(--border)', background: 'var(--bg)' }}
+              >
+                {shareFallback}
+              </pre>
+            )}
+            <div className="sg-modal-actions">
+              <button type="button" onClick={() => setScoreModalOpen(false)} className="sg-btn sg-btn-ghost">
+                Review globes
+              </button>
+              <button type="button" data-hotkey="s" onClick={handleShare} className="sg-btn">
+                {copied ? 'Copied!' : 'Share'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div ref={tipRef} className="sg-tip" role="tooltip" hidden={!hoverTip || isCompactInfo}>
         {hoverTip && (

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  fillWorldWarpLandlockedGaps,
   formatWorldWarpLabel,
   formatWorldWarpPeriod,
   formatWorldWarpValue,
@@ -13,6 +14,7 @@ import {
   worldWarpSpansYears,
   type WorldWarpChoice,
 } from '../src/lib/world-warp'
+import { worldWarpForDay } from '../src/lib/daily/world-warp'
 import { validatePublisherEdition } from '../src/lib/publisher-editions/formats'
 import { buildWorldWarpSheet, discoverCatalogUrl, findVerifiedCorrectIndex } from '../scripts/import-world-warp.mjs'
 
@@ -310,4 +312,101 @@ test('World Warp preserves observed zero vs missing observations and cumulative 
   assert.equal(formatWorldWarpValue(0), '0')
   assert.equal(formatWorldWarpValue(173063.7), '173,063.7')
   assert.equal(readableWorldWarpUnit('square kilometers'), 'km²')
+})
+
+test('worldWarpForDay retries once on transient timeout or 503 and returns null immediately on 404', async () => {
+  const { facts, factIds, todayRounds, mapsByRound, countryMeta } = makeBookAndMaps()
+  const day = '2026-12-19'
+  const sheet = buildWorldWarpSheet({
+    day,
+    daily: { facts: factIds, today: { day, rounds: todayRounds } },
+    book: { facts },
+    countryMeta,
+    mapsByRound,
+  })
+  const missingLocal = async () => {
+    const err = new Error('ENOENT') as NodeJS.ErrnoException
+    err.code = 'ENOENT'
+    throw err
+  }
+
+  let timeoutCalls = 0
+  const afterTimeout = await worldWarpForDay(day, {
+    readLocal: missingLocal,
+    retryDelayMs: 0,
+    fetchImpl: async () => {
+      timeoutCalls++
+      if (timeoutCalls === 1) throw new DOMException('The operation timed out', 'TimeoutError')
+      return new Response(JSON.stringify(sheet), { status: 200, headers: { 'content-type': 'application/json' } })
+    },
+  })
+  assert.equal(timeoutCalls, 2)
+  assert.equal(afterTimeout?.day, day)
+  assert.equal(afterTimeout?.rounds.length, 5)
+
+  let transient503Calls = 0
+  const after503 = await worldWarpForDay(day, {
+    readLocal: missingLocal,
+    retryDelayMs: 0,
+    fetchImpl: async () => {
+      transient503Calls++
+      if (transient503Calls === 1) return new Response('Service Unavailable', { status: 503 })
+      return new Response(JSON.stringify(sheet), { status: 200, headers: { 'content-type': 'application/json' } })
+    },
+  })
+  assert.equal(transient503Calls, 2)
+  assert.equal(after503?.day, day)
+
+  let notFoundCalls = 0
+  const missing = await worldWarpForDay(day, {
+    readLocal: missingLocal,
+    retryDelayMs: 0,
+    fetchImpl: async () => {
+      notFoundCalls++
+      return new Response('Not Found', { status: 404 })
+    },
+  })
+  assert.equal(notFoundCalls, 1)
+  assert.equal(missing, null)
+
+  let repeated503Calls = 0
+  await assert.rejects(
+    () =>
+      worldWarpForDay(day, {
+        readLocal: missingLocal,
+        retryDelayMs: 0,
+        fetchImpl: async () => {
+          repeated503Calls++
+          return new Response('Service Unavailable', { status: 503 })
+        },
+      }),
+    /Could not load World Warp edition/,
+  )
+  assert.equal(repeated503Calls, 2)
+})
+
+test('fillWorldWarpLandlockedGaps merges small excluded microstate gaps into owner without growing large holes', () => {
+  // Spain (es) and France (fr) enclose a small 2x2 gap (ad) between x=9..11, y=4..6,
+  // while France shares its outer border with Belgium (be) so the outer loop has >2 owners.
+  const baseCountries: Record<string, { d: string; targetShare?: number }> = {
+    es: { d: 'M0,0L10,0L10,4L9,4L9,6L10,6L10,10L0,10Z', targetShare: 0.4 },
+    fr: { d: 'M10,0L20,0L20,10L10,10L10,6L11,6L11,4L10,4Z', targetShare: 0.4 },
+    be: { d: 'M20,0L30,0L30,10L20,10Z' },
+    de: { d: 'M30,0L40,0L40,10L30,10Z' },
+    at: { d: 'M60,0L70,0L70,10L60,10Z' },
+    ch: { d: 'M70,0L80,0L80,10L70,10Z' },
+  }
+  const filled = fillWorldWarpLandlockedGaps(baseCountries)
+  assert.notEqual(filled.es!.d, baseCountries.es!.d)
+  assert.equal(filled.es!.targetShare, 0.4)
+  assert.equal(filled.fr!.d, baseCountries.fr!.d)
+
+  // Gap larger than 15% of owner area is left unfilled (fail closed).
+  const oversizedGap: Record<string, { d: string; targetShare?: number }> = {
+    ...baseCountries,
+    es: { d: 'M0,0L10,0L10,2L6,2L6,8L10,8L10,10L0,10Z' },
+    fr: { d: 'M10,0L24,0L24,10L10,10L10,8L14,8L14,2L10,2Z' },
+  }
+  const unmerged = fillWorldWarpLandlockedGaps(oversizedGap)
+  assert.equal(unmerged.es!.d, oversizedGap.es!.d)
 })
