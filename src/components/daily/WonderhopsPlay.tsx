@@ -54,6 +54,29 @@ type CompletedDirectionRun = {
   seconds: number
 }
 
+type ActiveWonderhopsRun = {
+  mode: WonderhopsMode
+  answers: string[]
+  revealing: boolean
+  secondsLeft: number
+  totalSeconds: number
+  hopEndsAt?: number
+}
+
+type WonderhopsStoragePayload = SavedWonderhopsStorage & {
+  active?: ActiveWonderhopsRun
+}
+
+type RestoredActiveRun = {
+  mode: WonderhopsMode
+  hopIndex: number
+  answers: string[]
+  results: WonderhopsHopResult[]
+  secondsLeft: number
+  totalSeconds: number
+  hopEndsAt: number
+}
+
 const TIER_META: Record<WonderhopsTier, HopTierMeta> = {
   parfait: { cls: 'note-parfait', label: 'PERFECT' },
   excellent: { cls: 'note-excellent', label: 'EXCELLENT' },
@@ -362,17 +385,47 @@ function WonderhopJourneyStage({
   )
 }
 
-/** Restores all completed Wonderhops directions for the day from localStorage, preserving legacy saves. */
-function restoreWonderhopsState(puzzle: WonderhopsPuzzle, storageKey: string) {
+/** Persists completed Wonderhops runs and any active in-progress direction to localStorage. */
+function writeWonderhopsStorage(
+  storageKey: string,
+  data: {
+    firstMode: WonderhopsMode | null
+    completedRuns: Partial<Record<WonderhopsMode, CompletedDirectionRun>>
+    active?: ActiveWonderhopsRun
+  },
+) {
+  try {
+    const storedRuns: Partial<Record<WonderhopsMode, { answers: string[]; seconds: number }>> = {}
+    for (const m of WONDERHOPS_MODES) {
+      const r = data.completedRuns[m]
+      if (r) storedRuns[m] = { answers: r.answers, seconds: r.seconds }
+    }
+    const rankedMode = data.firstMode && data.completedRuns[data.firstMode] ? data.firstMode : null
+    const rankedRun = rankedMode ? data.completedRuns[rankedMode] : undefined
+    const payload: WonderhopsStoragePayload = {
+      ...(rankedMode ? { firstMode: rankedMode, mode: rankedMode } : {}),
+      ...(rankedRun ? { answers: rankedRun.answers, seconds: rankedRun.seconds } : {}),
+      runs: storedRuns,
+      ...(data.active ? { active: data.active } : {}),
+    }
+    localStorage.setItem(storageKey, JSON.stringify(payload))
+  } catch {
+    // Storage unavailable
+  }
+}
+
+/** Restores completed directions and any active in-progress hop/timer for the day from localStorage. */
+function restoreWonderhopsState(puzzle: WonderhopsPuzzle, storageKey: string, now = Date.now()) {
   const empty = {
     runs: {} as Partial<Record<WonderhopsMode, CompletedDirectionRun>>,
     firstMode: null as WonderhopsMode | null,
+    active: null as RestoredActiveRun | null,
   }
   if (typeof window === 'undefined') return empty
   try {
     const raw = localStorage.getItem(storageKey)
     if (!raw) return empty
-    const parsed = JSON.parse(raw) as SavedWonderhopsStorage | null
+    const parsed = JSON.parse(raw) as WonderhopsStoragePayload | null
     if (!parsed || typeof parsed !== 'object') return empty
 
     const rawRuns: Partial<Record<WonderhopsMode, { answers: string[]; seconds: number }>> = {}
@@ -420,7 +473,51 @@ function restoreWonderhopsState(puzzle: WonderhopsPuzzle, storageKey: string) {
           ? parsed.mode
           : (WONDERHOPS_MODES.find((m) => Boolean(runs[m])) ?? null)
 
-    return { runs, firstMode }
+    let active: RestoredActiveRun | null = null
+    const rawActive = parsed.active
+    if (
+      rawActive &&
+      typeof rawActive === 'object' &&
+      WONDERHOPS_MODES.includes(rawActive.mode) &&
+      !runs[rawActive.mode] &&
+      Array.isArray(rawActive.answers) &&
+      rawActive.answers.length <= WONDERHOPS_ROUNDS &&
+      rawActive.answers.every((a) => typeof a === 'string')
+    ) {
+      const revealing = Boolean(rawActive.revealing) && rawActive.answers.length > 0
+      if (revealing || rawActive.answers.length < WONDERHOPS_ROUNDS) {
+        const duration = wonderhopsSecondsForMode(rawActive.mode)
+        const savedSecondsLeft =
+          typeof rawActive.secondsLeft === 'number' && Number.isFinite(rawActive.secondsLeft)
+            ? Math.max(0, Math.min(duration, Math.round(rawActive.secondsLeft)))
+            : duration
+        const savedTotalSeconds =
+          typeof rawActive.totalSeconds === 'number' && Number.isFinite(rawActive.totalSeconds)
+            ? Math.max(0, Math.round(rawActive.totalSeconds))
+            : 0
+        let secondsLeft = savedSecondsLeft
+        let totalSeconds = savedTotalSeconds
+        let hopEndsAt = now + savedSecondsLeft * 1000
+        if (!revealing && typeof rawActive.hopEndsAt === 'number' && Number.isFinite(rawActive.hopEndsAt)) {
+          const wallLeft = Math.max(0, Math.ceil((rawActive.hopEndsAt - now) / 1000))
+          secondsLeft = Math.min(savedSecondsLeft, wallLeft)
+          totalSeconds = savedTotalSeconds + Math.max(0, savedSecondsLeft - secondsLeft)
+          hopEndsAt = Math.min(rawActive.hopEndsAt, now + secondsLeft * 1000)
+        }
+        const prompts = puzzle.prompts[rawActive.mode]
+        active = {
+          mode: rawActive.mode,
+          hopIndex: revealing ? rawActive.answers.length - 1 : rawActive.answers.length,
+          answers: rawActive.answers,
+          results: rawActive.answers.map((ans, idx) => scoreWonderhopsAnswer(prompts[idx]!, rawActive.mode, ans)),
+          secondsLeft,
+          totalSeconds,
+          hopEndsAt,
+        }
+      }
+    }
+
+    return { runs, firstMode, active }
   } catch {
     return empty
   }
@@ -436,14 +533,16 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   )
   const [firstMode, setFirstMode] = useState<WonderhopsMode | null>(() => restored.firstMode)
 
-  const [mode, setMode] = useState<WonderhopsMode>('sky')
-  const [started, setStarted] = useState<boolean>(false)
-  const [hopIndex, setHopIndex] = useState<number>(0)
+  const [mode, setMode] = useState<WonderhopsMode>(() => restored.active?.mode ?? 'sky')
+  const [started, setStarted] = useState<boolean>(() => Boolean(restored.active))
+  const [hopIndex, setHopIndex] = useState<number>(() => restored.active?.hopIndex ?? 0)
   const [input, setInput] = useState('')
-  const [answers, setAnswers] = useState<string[]>([])
-  const [results, setResults] = useState<WonderhopsHopResult[]>([])
-  const [secondsLeft, setSecondsLeft] = useState<number>(() => wonderhopsSecondsForMode('sky'))
-  const [totalSeconds, setTotalSeconds] = useState<number>(0)
+  const [answers, setAnswers] = useState<string[]>(() => restored.active?.answers ?? [])
+  const [results, setResults] = useState<WonderhopsHopResult[]>(() => restored.active?.results ?? [])
+  const [secondsLeft, setSecondsLeft] = useState<number>(
+    () => restored.active?.secondsLeft ?? wonderhopsSecondsForMode('sky'),
+  )
+  const [totalSeconds, setTotalSeconds] = useState<number>(() => restored.active?.totalSeconds ?? 0)
   const [finished, setFinished] = useState<boolean>(false)
   const [rejectionMsg, setRejectionMsg] = useState<string>('')
   const [rejectionCount, setRejectionCount] = useState<number>(0)
@@ -454,6 +553,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   const nextBtnRef = useRef<HTMLButtonElement>(null)
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const timeoutHandledForHop = useRef<number>(-1)
+  const hopEndsAtRef = useRef<number | null>(restored.active?.hopEndsAt ?? null)
 
   const modeDuration = wonderhopsSecondsForMode(mode)
   const prompts = puzzle.prompts[mode]
@@ -516,15 +616,30 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
     }
   }, [completedRuns, markCopied, playDay, playedCount, puzzle.editionId])
 
-  const recordHopResult = useCallback((cleanAnswer: string, hopResult: WonderhopsHopResult) => {
-    setAnswers((prev) => [...prev, cleanAnswer])
-    setResults((prev) => [...prev, hopResult])
-    setInput('')
-    setRejectionMsg('')
-  }, [])
+  const recordHopResult = useCallback(
+    (cleanAnswer: string, hopResult: WonderhopsHopResult) => {
+      const nextAnswers = [...answers, cleanAnswer]
+      setAnswers(nextAnswers)
+      setResults((prev) => [...prev, hopResult])
+      setInput('')
+      setRejectionMsg('')
+      writeWonderhopsStorage(storageKey, {
+        firstMode,
+        completedRuns,
+        active: {
+          mode,
+          answers: nextAnswers,
+          revealing: true,
+          secondsLeft,
+          totalSeconds,
+        },
+      })
+    },
+    [answers, completedRuns, firstMode, mode, secondsLeft, storageKey, totalSeconds],
+  )
 
   const advanceFromReveal = useCallback(() => {
-    if (!revealingHop) return
+    if (!revealingHop || finished) return
     if (hopIndex + 1 >= WONDERHOPS_ROUNDS) {
       setFinished(true)
       const finalReplay = replayWonderhops(mode, answers, prompts)
@@ -541,26 +656,12 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
         [mode]: completedRun,
       }
       const nextFirstMode = firstMode ?? mode
-      const rankedRun = nextRuns[nextFirstMode] ?? completedRun
       setCompletedRuns(nextRuns)
       setFirstMode(nextFirstMode)
-      try {
-        const storedRuns: Partial<Record<WonderhopsMode, { answers: string[]; seconds: number }>> = {}
-        for (const m of WONDERHOPS_MODES) {
-          const r = nextRuns[m]
-          if (r) storedRuns[m] = { answers: r.answers, seconds: r.seconds }
-        }
-        const payload: SavedWonderhopsStorage = {
-          firstMode: nextFirstMode,
-          mode: nextFirstMode,
-          answers: rankedRun.answers,
-          seconds: rankedRun.seconds,
-          runs: storedRuns,
-        }
-        localStorage.setItem(storageKey, JSON.stringify(payload))
-      } catch {
-        // Storage unavailable
-      }
+      writeWonderhopsStorage(storageKey, {
+        firstMode: nextFirstMode,
+        completedRuns: nextRuns,
+      })
       if (!firstMode) {
         onFinish({
           score: finalReplay.score,
@@ -569,12 +670,59 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
         })
       }
     } else {
+      const duration = wonderhopsSecondsForMode(mode)
+      const nextEndsAt = Date.now() + duration * 1000
+      hopEndsAtRef.current = nextEndsAt
       setHopIndex((i) => i + 1)
-      setSecondsLeft(wonderhopsSecondsForMode(mode))
+      setSecondsLeft(duration)
       setInput('')
       setRejectionMsg('')
+      writeWonderhopsStorage(storageKey, {
+        firstMode,
+        completedRuns,
+        active: {
+          mode,
+          answers,
+          revealing: false,
+          secondsLeft: duration,
+          totalSeconds,
+          hopEndsAt: nextEndsAt,
+        },
+      })
     }
-  }, [answers, completedRuns, firstMode, hopIndex, mode, onFinish, prompts, revealingHop, storageKey, totalSeconds])
+  }, [
+    answers,
+    completedRuns,
+    finished,
+    firstMode,
+    hopIndex,
+    mode,
+    onFinish,
+    prompts,
+    revealingHop,
+    storageKey,
+    totalSeconds,
+  ])
+
+  // Persist active hop, reveal state, and countdown timer across reloads
+  useEffect(() => {
+    if (!started || finished) return
+    if (!revealingHop && hopEndsAtRef.current === null) {
+      hopEndsAtRef.current = Date.now() + secondsLeft * 1000
+    }
+    writeWonderhopsStorage(storageKey, {
+      firstMode,
+      completedRuns,
+      active: {
+        mode,
+        answers,
+        revealing: Boolean(revealingHop),
+        secondsLeft,
+        totalSeconds,
+        ...(revealingHop || hopEndsAtRef.current === null ? {} : { hopEndsAt: hopEndsAtRef.current }),
+      },
+    })
+  }, [answers, completedRuns, finished, firstMode, mode, revealingHop, secondsLeft, started, storageKey, totalSeconds])
 
   // Tick 1-second countdown only while actively answering (paused during reveal)
   useEffect(() => {
@@ -601,44 +749,66 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
     else inputRef.current?.focus()
   }, [started, finished, revealingHop, hopIndex])
 
-  function startRun(nextMode: WonderhopsMode) {
-    const existing = completedRuns[nextMode]
-    if (existing) {
-      reviewRun(nextMode)
-      return
-    }
-    timeoutHandledForHop.current = -1
-    setMode(nextMode)
-    setStarted(true)
-    setHopIndex(0)
-    setInput('')
-    setAnswers([])
-    setResults([])
-    setSecondsLeft(wonderhopsSecondsForMode(nextMode))
-    setTotalSeconds(0)
-    setFinished(false)
-    setRejectionMsg('')
-    setCopiedTarget(null)
-    setExpandedRow(null)
-  }
+  const reviewRun = useCallback(
+    (targetMode: WonderhopsMode) => {
+      const saved = completedRuns[targetMode]
+      if (!saved) return
+      hopEndsAtRef.current = null
+      timeoutHandledForHop.current = -1
+      setMode(targetMode)
+      setStarted(true)
+      setHopIndex(WONDERHOPS_ROUNDS - 1)
+      setInput('')
+      setAnswers(saved.answers)
+      setResults(saved.results)
+      setSecondsLeft(0)
+      setTotalSeconds(saved.seconds)
+      setFinished(true)
+      setRejectionMsg('')
+      setCopiedTarget(null)
+      setExpandedRow(null)
+    },
+    [completedRuns],
+  )
 
-  function reviewRun(targetMode: WonderhopsMode) {
-    const saved = completedRuns[targetMode]
-    if (!saved) return
-    timeoutHandledForHop.current = -1
-    setMode(targetMode)
-    setStarted(true)
-    setHopIndex(WONDERHOPS_ROUNDS - 1)
-    setInput('')
-    setAnswers(saved.answers)
-    setResults(saved.results)
-    setSecondsLeft(0)
-    setTotalSeconds(saved.seconds)
-    setFinished(true)
-    setRejectionMsg('')
-    setCopiedTarget(null)
-    setExpandedRow(null)
-  }
+  const startRun = useCallback(
+    (nextMode: WonderhopsMode) => {
+      const existing = completedRuns[nextMode]
+      if (existing) {
+        reviewRun(nextMode)
+        return
+      }
+      const duration = wonderhopsSecondsForMode(nextMode)
+      const nextEndsAt = Date.now() + duration * 1000
+      hopEndsAtRef.current = nextEndsAt
+      timeoutHandledForHop.current = -1
+      setMode(nextMode)
+      setStarted(true)
+      setHopIndex(0)
+      setInput('')
+      setAnswers([])
+      setResults([])
+      setSecondsLeft(duration)
+      setTotalSeconds(0)
+      setFinished(false)
+      setRejectionMsg('')
+      setCopiedTarget(null)
+      setExpandedRow(null)
+      writeWonderhopsStorage(storageKey, {
+        firstMode,
+        completedRuns,
+        active: {
+          mode: nextMode,
+          answers: [],
+          revealing: false,
+          secondsLeft: duration,
+          totalSeconds: 0,
+          hopEndsAt: nextEndsAt,
+        },
+      })
+    },
+    [completedRuns, firstMode, reviewRun, storageKey],
+  )
 
   function submitHop() {
     if (!currentPrompt || finished || revealingHop) return

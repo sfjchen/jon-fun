@@ -503,3 +503,75 @@ test('2026-12-13 Wonderhop archive rejects unlisted retry, accepts valid alias, 
   assert.deepEqual(synced.answers, skySeven)
   assert.equal(synced.runs?.future?.answers.length, WONDERHOPS_ROUNDS)
 })
+
+test('wonderhopsForDay recovers from transient timeout and 503 archive failures on the same request and keeps missing dates unavailable', async () => {
+  const day = '2099-03-04'
+  const origFetch = globalThis.fetch
+  const fullSheet = {
+    format: 'publisher-edition/v1',
+    game: 'wonderhops',
+    editionId: wonderhopsPuzzleNumber(day),
+    sourceDate: day,
+    sourceUrl: 'https://wonderhop.io/',
+    payload: {
+      seed: day,
+      modes: [...WONDERHOPS_MODES],
+      prompts: {
+        sky: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...skyPrompt, id: `sky-${i}` })),
+        abyss: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...abyssPrompt, id: `abyss-${i}` })),
+        past: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...timePrompt, id: `past-${i}` })),
+        future: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...timePrompt, id: `future-${i}` })),
+      },
+    },
+  }
+  try {
+    // 1. Timeout on attempt 1, then same-date recovery on attempt 2
+    let calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      if (calls === 1) throw new DOMException('The operation was aborted due to timeout', 'TimeoutError')
+      return new Response(JSON.stringify(fullSheet), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    }
+    const recoveredTimeout = await wonderhopsForDay(day)
+    assert.equal(calls, 2)
+    assert.equal(recoveredTimeout.date, day)
+    for (const mode of WONDERHOPS_MODES) assert.equal(recoveredTimeout.prompts[mode].length, WONDERHOPS_ROUNDS)
+
+    // 2. 503 on attempt 1, then same-date recovery on attempt 2
+    calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      if (calls === 1) return new Response('Service Unavailable', { status: 503 })
+      return new Response(JSON.stringify(fullSheet), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    }
+    const recovered503 = await wonderhopsForDay(day)
+    assert.equal(calls, 2)
+    assert.equal(recovered503.date, day)
+
+    // 3. Missing date (404) stays unavailable without pointless retries
+    calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      return new Response('Not Found', { status: 404 })
+    }
+    await assert.rejects(() => wonderhopsForDay('2099-03-05'), /not released yet/i)
+    assert.equal(calls, 1)
+
+    // 4. Repeated timeouts fail cleanly as unavailable
+    calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      throw new DOMException('The operation was aborted due to timeout', 'TimeoutError')
+    }
+    await assert.rejects(() => wonderhopsForDay('2099-03-06'), /could not load wonderhops edition/i)
+    assert.equal(calls, 3)
+  } finally {
+    globalThis.fetch = origFetch
+  }
+})

@@ -20,6 +20,7 @@ import {
   recordRejectedPairings,
   replayPyralinks,
   seededShuffleIndices,
+  upgradeLegacyRejectedPairings,
   type PyralinksMove,
   type PyralinksPuzzle,
 } from '../src/lib/pyralinks'
@@ -516,4 +517,26 @@ test('Pyralinks word leaf swap clears broken markers, restores them on second sw
     [...brokenEdgesFromRejected(WORD_PUZZLE, swap2.arrangement, eval1.greenEdges, rejected)],
     [7, 8, 9, 10],
   )
+})
+
+test('Pyralinks preserves broken-link markers from pre-4649ab1a saves without re-breaking fixed pairs later', () => {
+  // Arrangement has slots 3 and 4 swapped, and leaves 7..10 swapped.
+  const wrong = [0, 1, 2, 4, 3, 5, 6, 8, 7, 10, 9, 11, 12, 13, 14]
+  const greenEdges = new Set([1, 2, 5, 6, 11, 12, 13, 14])
+  // Legacy save from before 4649ab1a stored 2-part keys `${pNode}:${cNode}` (without leading `${c}:`).
+  const legacyRejected = {
+    wordEdges: ['1:4', '1:3', '4:8', '3:7', '3:10', '4:9'],
+    mathExprs: [],
+  }
+
+  // Direct check still matches legacy 2-part keys on the saved arrangement.
+  assert.deepEqual([...brokenEdgesFromRejected(WORD_PUZZLE, wrong, greenEdges, legacyRejected)], [3, 4, 7, 9])
+
+  // Upgrading on restore anchors current broken edges to their slots (`c:pNode:cNode`).
+  const upgraded = upgradeLegacyRejectedPairings(WORD_PUZZLE, wrong, greenEdges, legacyRejected, [3, 4, 7, 8, 9, 10])
+  assert.deepEqual([...brokenEdgesFromRejected(WORD_PUZZLE, wrong, greenEdges, upgraded)], [3, 4, 7, 8, 9, 10])
+
+  // After fixing slots 3 and 4 to the true pyramid, the upgraded keys do not falsely mark slots 3 or 4 broken.
+  const solved = Array.from({ length: 15 }, (_, i) => i)
+  assert.deepEqual([...brokenEdgesFromRejected(WORD_PUZZLE, solved, new Set(), upgraded)], [])
 })

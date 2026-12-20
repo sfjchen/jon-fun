@@ -8,6 +8,49 @@ import { readPublisherEdition } from '@/lib/publisher-editions/local'
 import { supabaseAdmin } from '@/lib/supabase'
 import { wonderhopsPuzzleNumber } from '@/lib/wonderhops'
 
+const ARCHIVE_BASE = 'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/wonderhops/'
+const ARCHIVE_ATTEMPTS = 3
+const ARCHIVE_RETRY_DELAYS_MS = [150, 350]
+
+/** Returns whether an archive HTTP status is transient and worth retrying on the same request. */
+function isTransientArchiveStatus(status: number): boolean {
+  return status === 408 || status === 429 || status >= 500
+}
+
+/** Fetches and validates the archived Wonderhops edition, retrying transient network, timeout, and 5xx failures. */
+async function fetchArchiveWonderhops(day: string): Promise<{
+  status: number | null
+  edition: ReturnType<typeof validatePublisherEdition> | null
+}> {
+  const url = `${ARCHIVE_BASE}${day}.json`
+  let lastStatus: number | null = null
+
+  for (let attempt = 0; attempt < ARCHIVE_ATTEMPTS; attempt += 1) {
+    if (attempt > 0) {
+      await new Promise((resolve) => setTimeout(resolve, ARCHIVE_RETRY_DELAYS_MS[attempt - 1] ?? 350))
+    }
+    let response: Response
+    let raw: unknown
+    try {
+      response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+      lastStatus = response.status
+      if (!response.ok) {
+        if (!isTransientArchiveStatus(response.status)) {
+          return { status: response.status, edition: null }
+        }
+        continue
+      }
+      raw = await response.json()
+    } catch {
+      lastStatus = null
+      continue
+    }
+    return { status: response.status, edition: validatePublisherEdition('wonderhops', day, raw) }
+  }
+
+  return { status: lastStatus, edition: null }
+}
+
 /** Reads a validated Wonderhops snapshot from Supabase `daily_game_content` when configured. */
 async function readSupabaseWonderhops(day: string) {
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.NEXT_PUBLIC_SUPABASE_URL) return null
@@ -62,11 +105,9 @@ export async function wonderhopsForDay(day: string) {
     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
   }
 
-  const url = 'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/wonderhops/' + day + '.json'
-  const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) }).catch(() => null)
-  if (response?.ok) {
-    const archiveEdition = validatePublisherEdition('wonderhops', day, await response.json())
-    const complete = extractCompleteEdition(archiveEdition)
+  const archive = await fetchArchiveWonderhops(day)
+  if (archive.edition) {
+    const complete = extractCompleteEdition(archive.edition)
     if (complete) return complete
     sawSeedOnly = true
   }
@@ -81,8 +122,7 @@ export async function wonderhopsForDay(day: string) {
   if (sawSeedOnly) {
     throw new Error('Wonderhops edition for this date is waiting on a verified publisher prompt source')
   }
-  if (!response) throw new Error('Could not load Wonderhops edition')
-  if (response.status === 404) throw new Error('Wonderhops edition for this date is not released yet')
+  if (archive.status === 404) throw new Error('Wonderhops edition for this date is not released yet')
   throw new Error('Could not load Wonderhops edition')
 }
 

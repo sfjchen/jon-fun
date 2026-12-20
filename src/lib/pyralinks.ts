@@ -464,11 +464,49 @@ export function brokenEdgesFromRejected(
     if (greenEdges.has(c)) continue
     const pNode = arrangement[parentIndex(c)]!
     const cNode = arrangement[c]!
-    if (rejectedSet.has(`${c}:${pNode}:${cNode}`)) {
+    if (rejectedSet.has(`${c}:${pNode}:${cNode}`) || rejectedSet.has(`${pNode}:${cNode}`)) {
       broken.add(c)
     }
   }
   return broken
+}
+
+/**
+ * Upgrades legacy pre-4649ab1a word rejection keys (`pNode:cNode`) and saved broken-edge indices
+ * to slot-scoped keys (`c:pNode:cNode`) on the restored arrangement so current broken-link markers
+ * survive reload without falsely marking fixed pairs later.
+ */
+export function upgradeLegacyRejectedPairings(
+  puzzle: PyralinksPuzzle,
+  arrangement: readonly number[],
+  greenEdges: ReadonlySet<number>,
+  rejected: PyralinksRejectedPairings,
+  legacyBroken: readonly number[] = [],
+): PyralinksRejectedPairings {
+  if (puzzle.category === 'pyrithmeticPlus') {
+    return { wordEdges: [...rejected.wordEdges], mathExprs: [...rejected.mathExprs] }
+  }
+  const next = new Set<string>()
+  const legacyTwoPart = new Set<string>()
+  for (const key of rejected.wordEdges) {
+    if (/^\d+:\d+:\d+$/.test(key)) {
+      next.add(key)
+    } else if (/^\d+:\d+$/.test(key)) {
+      legacyTwoPart.add(key)
+    }
+  }
+  const brokenSet = new Set(legacyBroken)
+  if (legacyTwoPart.size > 0 || brokenSet.size > 0) {
+    for (let c = 1; c < 15; c += 1) {
+      if (greenEdges.has(c)) continue
+      const pNode = arrangement[parentIndex(c)]!
+      const cNode = arrangement[c]!
+      if (legacyTwoPart.has(`${pNode}:${cNode}`) || brokenSet.has(c)) {
+        next.add(`${c}:${pNode}:${cNode}`)
+      }
+    }
+  }
+  return { wordEdges: [...next], mathExprs: [...rejected.mathExprs] }
 }
 
 /**

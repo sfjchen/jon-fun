@@ -30,6 +30,7 @@ import {
   recordRejectedPairings,
   replayPyralinks,
   seededShuffleIndices,
+  upgradeLegacyRejectedPairings,
   type PyralinksMove,
   type PyralinksRejectedPairings,
 } from '@/lib/pyralinks'
@@ -79,6 +80,9 @@ const PYRAMID_COORDS: readonly NodeCoord[] = PYRALINKS_ROWS.flatMap((row, rowIdx
     row: rowIdx,
   }))
 })
+
+const INTERACTIVE_CONTROL_SELECTOR =
+  'button, a, input, select, textarea, summary, [role="button"], [role="link"], [role="menuitem"], [role="tab"], [role="checkbox"], [role="switch"], [contenteditable="true"]'
 
 const CONFETTI_PIECES = [
   { left: '12%', color: '#f97316', delay: '0ms' },
@@ -162,7 +166,8 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
       ? new Set(Array.from({ length: 14 }, (_, i) => i + 1))
       : greenEdgesForVerified(puzzle, currentArrangement, verifiedGreen, verifiedExpressions)
     const marked = new Set<number>(finished ? [] : (parsed.marked ?? []).filter((n) => validEdge(n) && !green.has(n)))
-    const rejectedPairings: PyralinksRejectedPairings = parsed.rejectedPairings
+    const validBroken = Array.isArray(parsed.broken) ? parsed.broken.filter(validEdge) : []
+    const rawRejected: PyralinksRejectedPairings = parsed.rejectedPairings
       ? {
           wordEdges: Array.isArray(parsed.rejectedPairings.wordEdges)
             ? parsed.rejectedPairings.wordEdges.filter((s): s is string => typeof s === 'string')
@@ -171,13 +176,16 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
             ? parsed.rejectedPairings.mathExprs.filter((s): s is string => typeof s === 'string')
             : [],
         }
-      : !finished && Array.isArray(parsed.broken) && parsed.broken.length > 0
+      : !finished && validBroken.length > 0
         ? recordRejectedPairings(
             puzzle,
             currentArrangement,
-            new Set(Array.from({ length: 14 }, (_, i) => i + 1).filter((e) => !parsed.broken!.includes(e))),
+            new Set(Array.from({ length: 14 }, (_, i) => i + 1).filter((e) => !validBroken.includes(e))),
           )
         : { wordEdges: [], mathExprs: [] }
+    const rejectedPairings = finished
+      ? { wordEdges: [], mathExprs: [] }
+      : upgradeLegacyRejectedPairings(puzzle, currentArrangement, green, rawRejected, validBroken)
     const guessHistory = Array.isArray(parsed.guessHistory)
       ? parsed.guessHistory.filter(
           (g): g is GuessSummary => Boolean(g) && typeof g.green === 'number' && typeof g.broken === 'number',
@@ -596,14 +604,19 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return
       const target = e.target as HTMLElement | null
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return
       if (e.key === 'z' || e.key === 'Z') handleUndo()
       if (e.key === 'Enter' && !solved && !failed) {
+        if (target?.closest(INTERACTIVE_CONTROL_SELECTOR)) return
         e.preventDefault()
         handleGuess()
       }
-      if ((e.key === 's' || e.key === 'S') && (solved || failed)) void handleShare()
+      if ((e.key === 's' || e.key === 'S') && (solved || failed)) {
+        if (target?.closest(INTERACTIVE_CONTROL_SELECTOR)) return
+        void handleShare()
+      }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
