@@ -575,3 +575,58 @@ test('wonderhopsForDay recovers from transient timeout and 503 archive failures 
     globalThis.fetch = origFetch
   }
 })
+
+test('wonderhopsForDay serves valid Supabase fallback within request budget when archive is slow', async (t) => {
+  const day = '2099-03-07'
+  const origFetch = globalThis.fetch
+  const origUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const origKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const fullSheet = {
+    format: 'publisher-edition/v1',
+    game: 'wonderhops',
+    editionId: wonderhopsPuzzleNumber(day),
+    sourceDate: day,
+    sourceUrl: 'https://wonderhop.io/',
+    payload: {
+      seed: day,
+      modes: [...WONDERHOPS_MODES],
+      prompts: {
+        sky: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...skyPrompt, id: `sky-${i}` })),
+        abyss: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...abyssPrompt, id: `abyss-${i}` })),
+        past: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...timePrompt, id: `past-${i}` })),
+        future: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...timePrompt, id: `future-${i}` })),
+      },
+    },
+  }
+  try {
+    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role'
+    t.mock.method(supabaseAdmin, 'from', () => ({
+      select: () => ({
+        eq: () => ({
+          eq: () => ({
+            maybeSingle: async () => ({ data: { payload: fullSheet }, error: null }),
+          }),
+        }),
+      }),
+    }))
+    let calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      return new Promise<Response>(() => {})
+    }
+    const startedAt = Date.now()
+    const resolved = await wonderhopsForDay(day)
+    const elapsedMs = Date.now() - startedAt
+    assert.equal(calls, 1)
+    assert.equal(resolved.date, day)
+    for (const mode of WONDERHOPS_MODES) assert.equal(resolved.prompts[mode].length, WONDERHOPS_ROUNDS)
+    assert.ok(elapsedMs < 5000, `expected fallback within 5000ms budget, got ${elapsedMs}ms`)
+  } finally {
+    globalThis.fetch = origFetch
+    if (origUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = origUrl
+    if (origKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = origKey
+  }
+})

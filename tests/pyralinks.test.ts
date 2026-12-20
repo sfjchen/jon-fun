@@ -28,6 +28,7 @@ import {
 } from '../src/lib/pyralinks'
 import { pyralinksForDay } from '../src/lib/daily/pyralinks'
 import { VERIFIERS } from '../src/lib/daily/verify'
+import { supabaseAdmin } from '../src/lib/supabase'
 
 const WORD_PUZZLE: PyralinksPuzzle = {
   day: '2026-02-16',
@@ -307,6 +308,55 @@ test('pyralinksForDay recovers from transient timeout and 503 archive failures o
     assert.equal(calls, 3)
   } finally {
     globalThis.fetch = origFetch
+  }
+})
+
+test('pyralinksForDay serves valid Supabase fallback within request budget when archive is slow', async (t) => {
+  const day = '2099-03-07'
+  const origFetch = globalThis.fetch
+  const origUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const origKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const fullSheet = {
+    format: 'publisher-edition/v1',
+    game: 'pyralinks',
+    editionId: day,
+    sourceDate: day,
+    sourceUrl: 'https://www.pyralinks.com/',
+    payload: {
+      category: WORD_PUZZLE.category,
+      nodes: WORD_PUZZLE.nodes,
+    },
+  }
+  try {
+    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role'
+    t.mock.method(supabaseAdmin, 'from', () => ({
+      select: () => ({
+        eq: () => ({
+          eq: () => ({
+            maybeSingle: async () => ({ data: { payload: fullSheet }, error: null }),
+          }),
+        }),
+      }),
+    }))
+    let calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      return new Promise<Response>(() => {})
+    }
+    const startedAt = Date.now()
+    const resolved = await pyralinksForDay(day)
+    const elapsedMs = Date.now() - startedAt
+    assert.equal(calls, 1)
+    assert.equal(resolved.day, day)
+    assert.equal(resolved.nodes.length, 15)
+    assert.ok(elapsedMs < 5000, `expected fallback within 5000ms budget, got ${elapsedMs}ms`)
+  } finally {
+    globalThis.fetch = origFetch
+    if (origUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = origUrl
+    if (origKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = origKey
   }
 })
 

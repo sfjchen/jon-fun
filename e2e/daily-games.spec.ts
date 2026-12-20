@@ -791,11 +791,19 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
       const puzzlePayload = (await puzzleRes.json()) as {
         day: string
         sourceDate: string
-        puzzle: { prompts: { sky: Array<{ entries: Array<{ label: string; popularity: number }> }> } }
+        puzzle: {
+          prompts: {
+            sky: Array<{ entries: Array<{ label: string; popularity: number }> }>
+            abyss: Array<{ entries: Array<{ label: string; popularity: number }> }>
+          }
+        }
       }
       await page.route('**/api/daily/wonderhops?d=2026-12-13', (route) => route.fulfill({ json: puzzlePayload }))
       const skyAnswers = puzzlePayload.puzzle.prompts.sky.map(
         (p) => p.entries.reduce((best, entry) => (entry.popularity > best.popularity ? entry : best)).label,
+      )
+      const abyssAnswers = puzzlePayload.puzzle.prompts.abyss.map(
+        (p) => p.entries.reduce((best, entry) => (entry.popularity < best.popularity ? entry : best)).label,
       )
 
       await page.clock.install()
@@ -844,20 +852,8 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
       await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
       await expect(page.getByText('100 pts')).toBeVisible()
 
-      // 3. Late submission after deadline passed (before timer tick) produces timeout reveal, not points
-      await page.getByRole('button', { name: 'Next question', exact: true }).click()
-      await expect(page.getByText('Sky · Hop 3/7')).toBeVisible()
-      const nowMs = await page.evaluate(() => Date.now())
-      await page.clock.pauseAt(nowMs + 50)
-      await page.clock.setSystemTime(nowMs + 35_000)
-      await page.locator('input.wh-champ').fill(skyAnswers[2]!)
-      await page.getByRole('button', { name: 'Hop', exact: true }).click()
-      await expect(page.getByText("Time's up.")).toBeVisible()
-      await expect(page.getByText('100 pts')).toBeVisible()
-      await page.clock.resume()
-
-      // 4. Finish Hops 4..7 and rapidly activate "See score" twice before re-render
-      for (let idx = 3; idx < 7; idx += 1) {
+      // 3. Finish Sky Hops 3..7 with best answers (600/700) and rapidly activate "See score" twice before re-render
+      for (let idx = 2; idx < 7; idx += 1) {
         await page.getByRole('button', { name: 'Next question', exact: true }).click()
         await expect(page.getByText(`Sky · Hop ${idx + 1}/7`)).toBeVisible()
         await page.locator('input.wh-champ').fill(skyAnswers[idx]!)
@@ -872,16 +868,16 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
         }
       }
 
-      await expect(page.getByText(/500\s*\/\s*700/)).toBeVisible()
+      await expect(page.getByText(/600\s*\/\s*700/)).toBeVisible()
       await expect.poll(() => rawResultPosts.filter((r) => r.game === 'wonderhops').length).toBe(1)
-      expect(rawResultPosts.find((r) => r.game === 'wonderhops')?.score).toBe(500)
+      expect(rawResultPosts.find((r) => r.game === 'wonderhops')?.score).toBe(600)
 
-      // 5. Share action copies the expected result text, and shows manual fallback without false Copied! when unavailable
+      // 4. Share action copies the expected result text, and shows manual fallback without false Copied! when unavailable
       await page.getByRole('button', { name: /Share result/i }).click()
       await expect(page.getByRole('button', { name: 'Copied!' })).toBeVisible()
       const shared = await page.evaluate(() => navigator.clipboard.readText())
-      expect(shared).toContain('Wonderhop #70 · ☁️ Sky 500/700')
-      expect(shared).toContain('⬜⭐⬜⭐⭐⭐⭐')
+      expect(shared).toContain('Wonderhop #70 · ☁️ Sky 600/700')
+      expect(shared).toContain('⬜⭐⭐⭐⭐⭐⭐')
       expect(shared).toContain('https://sfjc.dev/games/wonderhops?d=2026-12-13')
 
       await page.evaluate(() => {
@@ -893,7 +889,7 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
       await expect(page.getByRole('button', { name: 'Copied!' })).toHaveCount(0)
       const finishedFallback = page.getByTestId('wonderhops-share-fallback')
       await expect(finishedFallback).toBeVisible()
-      await expect(finishedFallback).toContainText('Wonderhop #70 · ☁️ Sky 500/700')
+      await expect(finishedFallback).toContainText('Wonderhop #70 · ☁️ Sky 600/700')
 
       // Reloading after completion stays completed with still one raw result POST and tests menu Share my day fallback
       await page.reload()
@@ -909,12 +905,32 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
       await expect(page.getByRole('button', { name: /Copied my day!/i })).toHaveCount(0)
       const menuFallback = page.getByTestId('wonderhops-share-fallback')
       await expect(menuFallback).toBeVisible()
-      await expect(menuFallback).toContainText('Wonderhop #70 · 500/2800')
+      await expect(menuFallback).toContainText('Wonderhop #70 · 600/2800')
 
-      // 6. Abyss gives 40s per hop; jumping 45s across suspension expires immediately
+      // 5. Abyss gives 40s per hop, resumes across reload instead of returning to menu, and enforces deadline on late submit and suspension
       await page.getByTestId('wonderhops-start-abyss').click()
       await expect(page.getByText('Abyss · Hop 1/7')).toBeVisible()
       await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '40 seconds left')
+      await page.clock.fastForward(2_500)
+      await page.reload()
+      await expect(page.getByText('Abyss · Hop 1/7')).toBeVisible()
+      await expect(page.locator('input.wh-champ')).toBeVisible()
+      const abyssLeft = Number((await page.getByRole('timer').getAttribute('aria-label'))?.match(/\d+/)?.[0] ?? 40)
+      expect(abyssLeft).toBeLessThanOrEqual(38)
+      expect(abyssLeft).toBeGreaterThan(0)
+
+      // Late submission after deadline passed (before timer tick) produces timeout reveal, not points
+      const nowMs = await page.evaluate(() => Date.now())
+      await page.clock.pauseAt(nowMs + 50)
+      await page.clock.setSystemTime(nowMs + 45_000)
+      await page.locator('input.wh-champ').fill(abyssAnswers[0]!)
+      await page.getByRole('button', { name: 'Hop', exact: true }).click()
+      await expect(page.getByText("Time's up.")).toBeVisible()
+      await expect(page.getByText('0 pts')).toBeVisible()
+      await page.clock.resume()
+
+      await page.getByRole('button', { name: 'Next question', exact: true }).click()
+      await expect(page.getByText('Abyss · Hop 2/7')).toBeVisible()
       await page.clock.fastForward(45_000)
       await expect(page.getByText("Time's up.")).toBeVisible()
       await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
@@ -1145,18 +1161,18 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
         const fallbackText = await page.evaluate(() => navigator.clipboard.readText())
         expect(fallbackText).toContain('Guesses: 1/4\n')
         expect(fallbackText).not.toMatch(/Time:|Swaps:/)
-
-        // When all clipboard writes fail, show explicit failure feedback and manual fallback box
-        await page.evaluate(() => {
-          navigator.clipboard.writeText = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))
-        })
-        await copyTextBtn.click()
-        await expect(copyTextBtn).toHaveText('Copy failed — see below')
-        const fallbackBox = page.getByTestId('pyralinks-share-fallback')
-        await expect(fallbackBox).toBeVisible()
-        await expect(fallbackBox).toContainText('Pyralinks (Pyraphemes) 2026-12-12 ✓')
-        await expect(fallbackBox).toContainText('Guesses: 1/4')
       }
+
+      // When clipboard writes fail at either width, show explicit failure feedback and manual fallback box
+      await page.evaluate(() => {
+        navigator.clipboard.writeText = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))
+      })
+      await copyTextBtn.click()
+      await expect(copyTextBtn).toHaveText('Copy failed — see below')
+      const fallbackBox = page.getByTestId('pyralinks-share-fallback')
+      await expect(fallbackBox).toBeVisible()
+      await expect(fallbackBox).toContainText('Pyralinks (Pyraphemes) 2026-12-12 ✓')
+      await expect(fallbackBox).toContainText('Guesses: 1/4')
 
       // 2. Failed run at same viewport: verify canonical wrong color (#dc2626), no answer text, and toggle
       await page.evaluate(() => localStorage.clear())
