@@ -914,3 +914,51 @@ export function noillirkShareText(
   const link = puzzle.date ? `sfjc.dev/games/noillirk?d=${puzzle.date}` : 'sfjc.dev/games/noillirk'
   return `Noillirk #${num} · ${altitude}\n${zone}\n${dots}\n${title}\n${link}`
 }
+
+export type NoillirkRoundActionOutcome =
+  | { kind: 'complete'; reason: 'answer' | 'pass' | 'timeout'; guess: string | null }
+  | { kind: 'invalid' }
+  | { kind: 'rejected'; guess: string }
+
+/** Computes remaining milliseconds for an active round, honoring any paused hidden-tab budget. */
+export function computeNoillirkRemainingMs(opts: {
+  endsAtMs: number
+  pausedRemainingMs: number | null
+  initialRemainingMs?: number | undefined
+  nowMs: number
+}): number {
+  if (opts.pausedRemainingMs !== null) {
+    return Math.max(0, Math.min(NOILLIRK_ROUND_MS, opts.pausedRemainingMs))
+  }
+  if (opts.endsAtMs <= 0) {
+    return typeof opts.initialRemainingMs === 'number'
+      ? Math.max(0, Math.min(NOILLIRK_ROUND_MS, opts.initialRemainingMs))
+      : NOILLIRK_ROUND_MS
+  }
+  return Math.max(0, opts.endsAtMs - opts.nowMs)
+}
+
+/** Resolves a Submit or Pass action against the round deadline before checking answer matching. */
+export function resolveNoillirkRoundAction(opts: {
+  action: 'submit' | 'pass'
+  remainingMs: number
+  prompt: CrowdictPrompt
+  rawGuess: string
+  matcherVersion?: NoillirkMatcherVersion
+}): NoillirkRoundActionOutcome {
+  if (opts.remainingMs <= 0) {
+    return { kind: 'complete', reason: 'timeout', guess: null }
+  }
+  if (opts.action === 'pass' || !cleanNoillirkText(opts.rawGuess)) {
+    return { kind: 'complete', reason: 'pass', guess: null }
+  }
+  const cleaned = isValidNoillirkGuess(opts.rawGuess)
+  if (!cleaned) {
+    return { kind: 'invalid' }
+  }
+  const matched = matchNoillirkAnswer(opts.prompt, cleaned, opts.matcherVersion ?? NOILLIRK_MATCHER_VERSION)
+  if (!matched) {
+    return { kind: 'rejected', guess: cleaned }
+  }
+  return { kind: 'complete', reason: 'answer', guess: cleaned }
+}

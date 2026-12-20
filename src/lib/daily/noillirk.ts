@@ -13,6 +13,7 @@ import {
   type CrowdictPrompt,
 } from '@/lib/publisher-editions/formats'
 import { readPublisherEdition } from '@/lib/publisher-editions/local'
+import { supabaseAdmin } from '@/lib/supabase'
 
 const leaderboardSchema = z.object({
   date: z.string(),
@@ -153,12 +154,102 @@ async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<Cr
   }
 }
 
+const MAX_ISSUED_VERSIONS = 128
+
+interface NoillirkVersionRecord {
+  date: string
+  editionId: string | number
+  boardVersion: string
+  players?: number | undefined
+  prompts: CrowdictPrompt[]
+}
+
+const issuedVersions = new Map<string, NoillirkVersionRecord>()
+
+/** Checks whether the Supabase service-role client is configured for server-side version snapshots. */
+function hasSupabaseAdmin(): boolean {
+  return Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.NEXT_PUBLIC_SUPABASE_URL)
+}
+
+/** Caches an issued boardVersion snapshot in memory so subsequent versioned lookups stay invariant. */
+function rememberIssuedVersion(snapshot: NoillirkVersionRecord): void {
+  if (crowdictBoardVersion(snapshot.prompts) !== snapshot.boardVersion) return
+  const key = `${snapshot.date}:${snapshot.boardVersion}`
+  issuedVersions.delete(key)
+  issuedVersions.set(key, snapshot)
+  if (issuedVersions.size > MAX_ISSUED_VERSIONS) {
+    const oldest = issuedVersions.keys().next().value
+    if (oldest) issuedVersions.delete(oldest)
+  }
+}
+
+/** Persists the first issued snapshot for a (day, boardVersion) pair in Supabase when configured. */
+async function persistIssuedVersion(snapshot: NoillirkVersionRecord): Promise<void> {
+  if (!hasSupabaseAdmin()) return
+  try {
+    await supabaseAdmin.from('daily_game_content').upsert(
+      {
+        game: `noillirk-v:${snapshot.boardVersion}`,
+        source_day: snapshot.date,
+        payload: snapshot,
+      },
+      { onConflict: 'game,source_day', ignoreDuplicates: true },
+    )
+  } catch {
+    // Ignore transient persistence failures; in-memory and archive fallbacks remain active.
+  }
+}
+
+/** Reads an issued boardVersion snapshot from Supabase `daily_game_content` when configured. */
+async function readSupabaseVersion(day: string, version: string): Promise<NoillirkVersionRecord | null> {
+  if (!hasSupabaseAdmin()) return null
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('daily_game_content')
+      .select('payload')
+      .eq('game', `noillirk-v:${version}`)
+      .eq('source_day', day)
+      .maybeSingle()
+    if (error || !data?.payload || typeof data.payload !== 'object') return null
+    const raw = data.payload as { date?: unknown; editionId?: unknown; boardVersion?: unknown }
+    if (
+      raw.date !== day ||
+      (typeof raw.editionId !== 'number' && typeof raw.editionId !== 'string') ||
+      raw.boardVersion !== version
+    )
+      return null
+    const parsed = crowdictEdition.safeParse(raw)
+    if (!parsed.success || crowdictBoardVersion(parsed.data.prompts) !== version) return null
+    return {
+      date: day,
+      editionId: raw.editionId,
+      ...parsed.data,
+      boardVersion: version,
+    }
+  } catch {
+    return null
+  }
+}
+
 /** Returns the requested dated Crowdict sheet (or a specific boardVersion), or throws when unavailable. */
 export async function noillirkForDay(day: string, requestedVersion?: string) {
   if (!validDay(day)) throw new Error('Invalid Noillirk date')
   if (requestedVersion !== undefined && !BOARD_VERSION_RE.test(requestedVersion)) {
     throw new Error('Invalid Noillirk board version')
   }
+
+  if (requestedVersion !== undefined) {
+    const cached = issuedVersions.get(`${day}:${requestedVersion}`)
+    if (cached && crowdictBoardVersion(cached.prompts) === requestedVersion) {
+      return cached
+    }
+    const stored = await readSupabaseVersion(day, requestedVersion)
+    if (stored) {
+      rememberIssuedVersion(stored)
+      return stored
+    }
+  }
+
   const edition = await readPublisherEdition('crowdict', day).catch(async (error: NodeJS.ErrnoException) => {
     if (error.code !== 'ENOENT') throw error
     const url = `${ARCHIVE_BASE}${day}.json`
@@ -173,24 +264,27 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
 
   if (!requestedVersion) {
     const filled = await withLiveResults(day, parsed)
-    // Prompt-only sheets keep their saved hash so archived version replays remain consistent once upgraded.
-    const boardVersion = promptOnly ? rawVersion : crowdictBoardVersion(filled.prompts)
-    return {
+    const boardVersion = crowdictBoardVersion(filled.prompts)
+    const snapshot: NoillirkVersionRecord = {
       date: edition.sourceDate,
       editionId: edition.editionId,
       ...filled,
       boardVersion,
     }
+    rememberIssuedVersion(snapshot)
+    await persistIssuedVersion(snapshot)
+    return snapshot
   }
 
   if (requestedVersion === rawVersion) {
-    const result = promptOnly ? await withLiveResults(day, parsed) : parsed
-    return {
+    const snapshot: NoillirkVersionRecord = {
       date: edition.sourceDate,
       editionId: edition.editionId,
-      ...result,
+      ...parsed,
       boardVersion: rawVersion,
     }
+    rememberIssuedVersion(snapshot)
+    return snapshot
   }
 
   try {
@@ -200,41 +294,48 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
     if (versionedHash !== requestedVersion) {
       throw new Error(`Noillirk board version mismatch for ${day}`)
     }
-    const result = isPromptOnlyEdition(versionedParsed) ? await withLiveResults(day, versionedParsed) : versionedParsed
-    return {
+    const snapshot: NoillirkVersionRecord = {
       date: versioned.sourceDate,
       editionId: versioned.editionId,
-      ...result,
+      ...versionedParsed,
       boardVersion: versionedHash,
     }
+    rememberIssuedVersion(snapshot)
+    return snapshot
   } catch (error) {
-    if (!promptOnly && error instanceof Error && error.message.includes('not available')) {
-      const stripped = withoutAcceptedAnswers(parsed)
-      if (crowdictBoardVersion(stripped.prompts) === requestedVersion) {
-        return {
-          date: edition.sourceDate,
-          editionId: edition.editionId,
-          ...stripped,
-          boardVersion: requestedVersion,
+    if (error instanceof Error && error.message.includes('not available')) {
+      if (!promptOnly) {
+        const stripped = withoutAcceptedAnswers(parsed)
+        if (crowdictBoardVersion(stripped.prompts) === requestedVersion) {
+          return {
+            date: edition.sourceDate,
+            editionId: edition.editionId,
+            ...stripped,
+            boardVersion: requestedVersion,
+          }
         }
       }
       const filled = await withLiveResults(day, parsed)
       const filledVersion = crowdictBoardVersion(filled.prompts)
       if (filledVersion === requestedVersion) {
-        return {
+        const snapshot: NoillirkVersionRecord = {
           date: edition.sourceDate,
           editionId: edition.editionId,
           ...filled,
           boardVersion: filledVersion,
         }
+        rememberIssuedVersion(snapshot)
+        return snapshot
       }
-      const filledStripped = withoutAcceptedAnswers(filled)
-      if (crowdictBoardVersion(filledStripped.prompts) === requestedVersion) {
-        return {
-          date: edition.sourceDate,
-          editionId: edition.editionId,
-          ...filledStripped,
-          boardVersion: requestedVersion,
+      if (!promptOnly) {
+        const filledStripped = withoutAcceptedAnswers(filled)
+        if (crowdictBoardVersion(filledStripped.prompts) === requestedVersion) {
+          return {
+            date: edition.sourceDate,
+            editionId: edition.editionId,
+            ...filledStripped,
+            boardVersion: requestedVersion,
+          }
         }
       }
     }

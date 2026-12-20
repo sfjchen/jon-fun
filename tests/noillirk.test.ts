@@ -13,6 +13,7 @@ import {
 import { noillirkVerifier } from '../src/lib/daily/verify'
 import {
   cleanNoillirkText,
+  computeNoillirkRemainingMs,
   isValidNoillirkGuess,
   matchNoillirkAnswer,
   NOILLIRK_MAX_ANSWER_LENGTH,
@@ -33,6 +34,7 @@ import {
   noillirkZone,
   normalizeNoillirkAnswer,
   replayNoillirk,
+  resolveNoillirkRoundAction,
   scoreNoillirkRound,
 } from '../src/lib/noillirk'
 import { crowdictEdition, validatePublisherEdition } from '../src/lib/publisher-editions/formats'
@@ -1067,4 +1069,301 @@ test('Noillirk route rolls over on Pacific midnight, reports delayed editions wi
   assert.equal(retryExplicitBody.day, '2026-12-20')
   assert.equal(retryExplicitBody.sourceDate, '2026-12-20')
   assert.equal(retryExplicitBody.puzzle.editionId, 67)
+})
+
+test('Noillirk enforces round deadline on Submit and Pass, pauses in hidden tab, and times out on refresh at zero', () => {
+  const prompt = {
+    id: 'dessert-deadline',
+    text: 'Name a popular frozen dessert',
+    board: [{ aid: 1, canonical: 'Ice cream', band: 4 as const }],
+  }
+
+  // Before expiry: valid top answer scores 100, Pass resolves as pass.
+  const remainingBefore = computeNoillirkRemainingMs({
+    endsAtMs: 40_000,
+    pausedRemainingMs: null,
+    nowMs: 39_500,
+  })
+  assert.equal(remainingBefore, 500)
+  assert.deepEqual(
+    resolveNoillirkRoundAction({ action: 'submit', remainingMs: remainingBefore, prompt, rawGuess: 'Ice cream' }),
+    { kind: 'complete', reason: 'answer', guess: 'Ice cream' },
+  )
+  assert.deepEqual(resolveNoillirkRoundAction({ action: 'pass', remainingMs: remainingBefore, prompt, rawGuess: '' }), {
+    kind: 'complete',
+    reason: 'pass',
+    guess: null,
+  })
+
+  // Past 30 seconds before next tick: both Submit ('Ice cream') and Pass resolve as timeout with 0 points.
+  const remainingAfter = computeNoillirkRemainingMs({
+    endsAtMs: 40_000,
+    pausedRemainingMs: null,
+    nowMs: 40_001,
+  })
+  assert.equal(remainingAfter, 0)
+  const submitAfter = resolveNoillirkRoundAction({
+    action: 'submit',
+    remainingMs: remainingAfter,
+    prompt,
+    rawGuess: 'Ice cream',
+  })
+  assert.deepEqual(submitAfter, { kind: 'complete', reason: 'timeout', guess: null })
+  assert.equal(scoreNoillirkRound(prompt, 0, submitAfter.kind === 'complete' ? submitAfter.guess : null).points, 0)
+  assert.deepEqual(resolveNoillirkRoundAction({ action: 'pass', remainingMs: remainingAfter, prompt, rawGuess: '' }), {
+    kind: 'complete',
+    reason: 'timeout',
+    guess: null,
+  })
+
+  // Hidden-tab pause freezes remaining ms even after wall-clock passes the unpaused deadline.
+  const remainingPaused = computeNoillirkRemainingMs({
+    endsAtMs: 40_000,
+    pausedRemainingMs: 12_345,
+    nowMs: 90_000,
+  })
+  assert.equal(remainingPaused, 12_345)
+  assert.deepEqual(
+    resolveNoillirkRoundAction({ action: 'submit', remainingMs: remainingPaused, prompt, rawGuess: 'Ice cream' }),
+    { kind: 'complete', reason: 'answer', guess: 'Ice cream' },
+  )
+
+  // Refresh at zero (endsAtMs not armed yet, initialRemainingMs === 0) reports 0 and times out.
+  const remainingRefreshZero = computeNoillirkRemainingMs({
+    endsAtMs: 0,
+    pausedRemainingMs: null,
+    initialRemainingMs: 0,
+    nowMs: 50_000,
+  })
+  assert.equal(remainingRefreshZero, 0)
+  assert.deepEqual(
+    resolveNoillirkRoundAction({ action: 'submit', remainingMs: remainingRefreshZero, prompt, rawGuess: 'Ice cream' }),
+    { kind: 'complete', reason: 'timeout', guess: null },
+  )
+})
+
+test('Noillirk replays prior nonempty accepted lists and prompt-only versions identically after upstream updates', async (t) => {
+  // Case 1: Captured sheet already has a nonempty accepted list on prompt 0, gets enriched twice on prompt 0.
+  const baseCaptured = {
+    format: 'publisher-edition/v1' as const,
+    game: 'crowdict' as const,
+    editionId: 65,
+    sourceDate: '2026-12-18',
+    sourceUrl: 'https://crowdict.com/archive/65',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({
+        ...p,
+        id: `nonempty-${idx}`,
+        ...(idx === 0 ? { accepted: ['Alpha'] } : {}),
+      })),
+    },
+  }
+  const baseVer = crowdictBoardVersion(baseCaptured.payload.prompts)
+  let upstreamStage: 'first' | 'second' = 'first'
+
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-18.json')) return Response.json(baseCaptured)
+    if (url.endsWith('/api/results/2026-12-18')) {
+      return Response.json({
+        date: '2026-12-18',
+        number: 65,
+        players: 1500,
+        prompts: baseCaptured.payload.prompts.map((p, idx) => ({
+          id: p.id,
+          text: p.text,
+          top: [{ name: p.board![0]!.canonical, count: 500, share: 50 }],
+          once: null,
+          ...(idx === 0
+            ? { accepted: upstreamStage === 'first' ? ['Alpha', 'Beta'] : ['Alpha', 'Beta', 'Gamma'] }
+            : {}),
+        })),
+      })
+    }
+    return new Response(null, { status: 404 })
+  })
+
+  const load1 = await noillirkForDay('2026-12-18')
+  assert.notEqual(load1.boardVersion, baseVer)
+
+  upstreamStage = 'second'
+  const load2 = await noillirkForDay('2026-12-18')
+  assert.notEqual(load2.boardVersion, load1.boardVersion)
+
+  const betaAndGamma: (string | null)[] = ['Beta', ...Array(9).fill(null)]
+  const gammaOnly: (string | null)[] = ['Gamma', ...Array(9).fill(null)]
+  const alphaOnly: (string | null)[] = ['Alpha', ...Array(9).fill(null)]
+
+  // V0 (base): Alpha=10, Beta=0, Gamma=0. V1 (first): Beta=10, Gamma=0. V2 (second): Gamma=10.
+  assert.equal(
+    (
+      (await noillirkVerifier.check(
+        '2026-12-18',
+        noillirkVerifier.moves.parse({ answers: alphaOnly, boardVersion: baseVer, matcherVersion: 2 }) as never,
+        {},
+      )) as { score: number }
+    ).score,
+    10,
+  )
+  assert.equal(
+    (
+      (await noillirkVerifier.check(
+        '2026-12-18',
+        noillirkVerifier.moves.parse({ answers: betaAndGamma, boardVersion: baseVer, matcherVersion: 2 }) as never,
+        {},
+      )) as { score: number }
+    ).score,
+    0,
+  )
+  assert.equal(
+    (
+      (await noillirkVerifier.check(
+        '2026-12-18',
+        noillirkVerifier.moves.parse({
+          answers: betaAndGamma,
+          boardVersion: load1.boardVersion,
+          matcherVersion: 2,
+        }) as never,
+        {},
+      )) as { score: number }
+    ).score,
+    10,
+  )
+  assert.equal(
+    (
+      (await noillirkVerifier.check(
+        '2026-12-18',
+        noillirkVerifier.moves.parse({
+          answers: gammaOnly,
+          boardVersion: load1.boardVersion,
+          matcherVersion: 2,
+        }) as never,
+        {},
+      )) as { score: number }
+    ).score,
+    0,
+  )
+  assert.equal(
+    (
+      (await noillirkVerifier.check(
+        '2026-12-18',
+        noillirkVerifier.moves.parse({
+          answers: gammaOnly,
+          boardVersion: load2.boardVersion,
+          matcherVersion: 2,
+        }) as never,
+        {},
+      )) as { score: number }
+    ).score,
+    10,
+  )
+
+  // Case 2: Prompt-only archive progresses from unenriched -> results v1 -> results v2 -> full board upgrade.
+  const promptOnly64 = {
+    format: 'publisher-edition/v1' as const,
+    game: 'crowdict' as const,
+    editionId: 64,
+    sourceDate: '2026-12-17',
+    sourceUrl: 'https://crowdict.com/archive/64',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({ id: `po-${idx}`, text: p.text })),
+    },
+  }
+  const upgraded64 = {
+    ...promptOnly64,
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({ ...p, id: `po-${idx}` })),
+    },
+  }
+  let poStage: 'none' | 'res1' | 'res2' | 'upgraded' = 'none'
+
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-17.json')) {
+      return Response.json(poStage === 'upgraded' ? upgraded64 : promptOnly64)
+    }
+    if (url.endsWith('/api/results/2026-12-17')) {
+      if (poStage === 'none') return new Response(null, { status: 404 })
+      return Response.json({
+        date: '2026-12-17',
+        number: 64,
+        players: 900,
+        prompts: todayPuzzle.prompts.map((p, idx) => ({
+          id: `po-${idx}`,
+          text: p.text,
+          top: [{ name: p.board![0]!.canonical, count: 500, share: 50 }],
+          once: idx === 0 ? 'Blenny' : null,
+          ...(idx === 0 ? { accepted: poStage === 'res1' ? ['Sable'] : ['Sable', 'Mink'] } : {}),
+        })),
+      })
+    }
+    return new Response(null, { status: 404 })
+  })
+
+  const po0 = await noillirkForDay('2026-12-17')
+  poStage = 'res1'
+  const po1 = await noillirkForDay('2026-12-17')
+  poStage = 'res2'
+  const po2 = await noillirkForDay('2026-12-17')
+  poStage = 'upgraded'
+  const po3 = await noillirkForDay('2026-12-17')
+
+  assert.equal(new Set([po0.boardVersion, po1.boardVersion, po2.boardVersion, po3.boardVersion]).size, 4)
+
+  const sableAnswers: (string | null)[] = ['Sable', ...Array(9).fill(null)]
+  const minkAnswers: (string | null)[] = ['Mink', ...Array(9).fill(null)]
+  assert.equal(
+    (
+      (await noillirkVerifier.check(
+        '2026-12-17',
+        noillirkVerifier.moves.parse({
+          answers: sableAnswers,
+          boardVersion: po0.boardVersion,
+          matcherVersion: 2,
+        }) as never,
+        {},
+      )) as { score: number }
+    ).score,
+    0,
+  )
+  assert.equal(
+    (
+      (await noillirkVerifier.check(
+        '2026-12-17',
+        noillirkVerifier.moves.parse({
+          answers: sableAnswers,
+          boardVersion: po1.boardVersion,
+          matcherVersion: 2,
+        }) as never,
+        {},
+      )) as { score: number }
+    ).score,
+    10,
+  )
+  assert.equal(
+    (
+      (await noillirkVerifier.check(
+        '2026-12-17',
+        noillirkVerifier.moves.parse({
+          answers: minkAnswers,
+          boardVersion: po1.boardVersion,
+          matcherVersion: 2,
+        }) as never,
+        {},
+      )) as { score: number }
+    ).score,
+    0,
+  )
+  assert.equal(
+    (
+      (await noillirkVerifier.check(
+        '2026-12-17',
+        noillirkVerifier.moves.parse({
+          answers: minkAnswers,
+          boardVersion: po2.boardVersion,
+          matcherVersion: 2,
+        }) as never,
+        {},
+      )) as { score: number }
+    ).score,
+    10,
+  )
 })

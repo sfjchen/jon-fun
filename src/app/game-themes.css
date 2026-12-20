@@ -2214,24 +2214,42 @@
     padding: 10px 12px;
   }
 
+  [data-game-theme='noillirk'] .nl-sky-canvas[data-phase='reveal'] .nl-prompt-hint {
+    display: none;
+  }
+
   [data-game-theme='noillirk'] .nl-sky-stage {
     min-height: 104px;
     padding: 4px 12px;
   }
 
   [data-game-theme='noillirk'] .nl-sky-stage.is-reveal {
-    padding: 4px 12px 6px;
+    padding: 2px 12px 4px;
     gap: 4px;
   }
 
+  [data-game-theme='noillirk'] .nl-sky-stage.is-reveal .nl-krill-stage {
+    flex-direction: row;
+    gap: 8px;
+  }
+
   [data-game-theme='noillirk'] .nl-sky-stage.is-reveal .nl-krill-wrap svg {
-    width: 44px;
-    height: 52px;
+    width: 32px;
+    height: 38px;
   }
 
   [data-game-theme='noillirk'] .nl-reveal-card {
-    padding: 10px 12px;
-    gap: 6px;
+    padding: 8px 12px;
+    gap: 4px;
+  }
+
+  [data-game-theme='noillirk'] .nl-bars {
+    gap: 3px;
+  }
+
+  [data-game-theme='noillirk'] .nl-bar {
+    font-size: 12px;
+    line-height: 1.2;
   }
 }
 
@@ -2457,27 +2475,21 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-width: 108px;
-  min-height: 44px;
+  min-width: 112px;
+  height: 48px;
   padding: 0 18px;
   border: 0;
   border-radius: 14px;
-  background: var(--ui-bg);
-  color: var(--ui-text);
-  font: 800 15px / 1 var(--font);
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
-  cursor: pointer;
-}
-
-[data-game-theme='noillirk'] .nl-reveal-card[data-tier='miss'] .nl-reveal-next {
   background: var(--ui-solo);
   color: var(--ui-solo-ink);
+  font: 800 15px / 1 var(--font);
   box-shadow: 0 3px 0 var(--ui-solo-edge);
+  cursor: pointer;
 }
 
 [data-game-theme='noillirk'] .nl-reveal-next:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+  box-shadow: 0 1px 0 var(--ui-solo-edge);
 }
 
 [data-game-theme='noillirk'] .nl-answer-dock {
@@ -2489,15 +2501,18 @@
   padding: 12px 12px 14px;
 }
 
-[data-game-theme='noillirk'] .nl-answer-dock.is-dim .nl-dock-row {
-  opacity: 0.48;
-  pointer-events: none;
-}
-
 [data-game-theme='noillirk'] .nl-dock-row {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+[data-game-theme='noillirk'] .nl-reveal-dock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
 }
 
 [data-game-theme='noillirk'] .nl-pass-btn {
@@ -2654,6 +2669,15 @@
   [data-game-theme='noillirk'] .nl-go-btn {
     width: 46px;
     height: 46px;
+  }
+
+  [data-game-theme='noillirk'] .nl-reveal-dock-row {
+    min-height: 46px;
+  }
+
+  [data-game-theme='noillirk'] .nl-reveal-next {
+    height: 46px;
+    padding: 0 16px;
   }
 }
 
