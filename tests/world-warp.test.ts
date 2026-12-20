@@ -416,12 +416,52 @@ test('worldWarpForDay retries once on transient timeout or 503 and returns null 
   assert.equal(forbiddenCalls, 1)
 
   const ref = after503?.referenceCountries
-  assert.ok(ref)
-  assert.ok(ref.xs && ref.so, 'referenceCountries includes distinct Somaliland (xs) and Somalia (so)')
-  const filledRef = fillWorldWarpLandlockedGaps(Object.fromEntries(Object.entries(ref).map(([id, d]) => [id, { d }])))
-  assert.notEqual(filledRef.es?.d, ref.es)
-  assert.notEqual(filledRef.be?.d, ref.be)
-  assert.notEqual(filledRef.ch?.d, ref.ch)
+  assert.equal(ref, undefined, 'synthetic aa..ff codes do not match Natural Earth country names')
+
+  const realMeta = {
+    ...countryMeta,
+    so: { name: 'Somalia', continent: 'Africa' },
+    xs: { name: 'Somaliland', continent: 'Africa' },
+    es: { name: 'Spain', continent: 'Europe' },
+    be: { name: 'Belgium', continent: 'Europe' },
+    de: { name: 'Germany', continent: 'Europe' },
+    fr: { name: 'France', continent: 'Europe' },
+    nl: { name: 'Netherlands', continent: 'Europe' },
+    at: { name: 'Austria', continent: 'Europe' },
+    ch: { name: 'Switzerland', continent: 'Europe' },
+  }
+  const realSheet = buildWorldWarpSheet({
+    day,
+    daily: { facts: factIds, today: { day, rounds: todayRounds } },
+    book: { facts },
+    countryMeta: realMeta,
+    mapsByRound,
+  })
+  const realLoaded = await worldWarpForDay(day, {
+    readLocal: missingLocal,
+    retryDelayMs: 0,
+    fetchImpl: async () =>
+      new Response(JSON.stringify(realSheet), { status: 200, headers: { 'content-type': 'application/json' } }),
+  })
+  const realRef = realLoaded?.referenceCountries
+  assert.ok(realRef)
+  assert.ok(realRef.so && !realRef.xs, 'Natural Earth reference includes Somalia (so) without separate Somaliland (xs)')
+  const filledRef = fillWorldWarpLandlockedGaps(
+    Object.fromEntries(Object.entries(realRef).map(([id, d]) => [id, { d }])),
+  )
+  assert.notEqual(filledRef.be?.d, realRef.be)
+
+  const roundWithXs = {
+    so: { d: 'M0,0L20,0L20,20Z', enlarged: false, targetShare: 0.2 },
+    xs: { d: 'M100,100L150,100L150,150Z', enlarged: true, targetShare: 0.1 },
+  }
+  const compareFromNaturalEarth = buildWorldWarpDisplayCountries(roundWithXs, realRef, true)
+  assert.equal(
+    compareFromNaturalEarth.find((c) => c.id === 'xs'),
+    undefined,
+  )
+  assert.equal(compareFromNaturalEarth.find((c) => c.id === 'so')?.d, realRef.so)
+  assert.equal(compareFromNaturalEarth.find((c) => c.id === 'so')?.targetShare, 0.2)
 })
 
 test('buildWorldWarpDisplayCountries swaps to reference geometry without warped fallbacks', () => {

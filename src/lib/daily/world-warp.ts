@@ -5,7 +5,6 @@
  */
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { gunzipSync } from 'node:zlib'
 import { validDay } from '@/lib/daily'
 import { validatePublisherEdition, worldWarpEdition } from '@/lib/publisher-editions/formats'
 import { readPublisherEdition } from '@/lib/publisher-editions/local'
@@ -35,7 +34,6 @@ const REGION_ALIASES: Record<string, string> = {
   bs: 'The Bahamas',
 }
 
-let cachedRefById: Promise<Record<string, string> | null> | null = null
 let cachedRefByName: Promise<Map<string, string>> | null = null
 
 /** Projects a [lon, lat] point onto a 1000x500 Equal Earth SVG canvas. */
@@ -54,14 +52,6 @@ function projectEqualEarth(lonDeg: number, latDeg: number): [number, number] {
   const ey = theta * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))
   const scale = 960 / (2 * 2.71203)
   return [+(500 + ex * scale).toFixed(2), +(250 - ey * scale).toFixed(2)]
-}
-
-/** Loads the bundled Equal Earth reference geography (including xs Somaliland and Crimea in Ukraine). */
-async function loadBundledGeography(): Promise<Record<string, string> | null> {
-  cachedRefById ??= readFile(path.join(process.cwd(), 'data/world-warp/geography.json.gz'))
-    .then((gz) => JSON.parse(gunzipSync(gz).toString('utf8')) as Record<string, string>)
-    .catch(() => null)
-  return cachedRefById
 }
 
 /** Builds and caches Equal Earth SVG paths keyed by lowercased country name from data/maptap/regions.json. */
@@ -98,8 +88,6 @@ async function loadReferenceByName(): Promise<Map<string, string>> {
 async function referenceCountriesForMeta(
   countryMeta: Record<string, WorldWarpCountryMeta>,
 ): Promise<Record<string, string> | undefined> {
-  const bundled = await loadBundledGeography()
-  if (bundled && Object.keys(bundled).length > 0) return bundled
   const byName = await loadReferenceByName()
   if (byName.size === 0) return undefined
   const out: Record<string, string> = {}
