@@ -15,7 +15,7 @@ import {
   WORLD_WARP_MAX_POINTS,
   WORLD_WARP_POINTS_PER_ROUND,
   WORLD_WARP_ROUNDS,
-  fillWorldWarpLandlockedGaps,
+  buildWorldWarpDisplayCountries,
   formatWorldWarpLabel,
   formatWorldWarpPeriod,
   formatWorldWarpValue,
@@ -450,20 +450,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
 
   const displayedPaths = useMemo(() => {
     if (!round) return []
-    const raw: Record<
-      string,
-      { id: string; d: string; enlarged?: boolean | undefined; targetShare?: number | null | undefined }
-    > = {}
-    for (const [id, c] of Object.entries(round.countries)) {
-      const refD = comparing ? puzzle.referenceCountries?.[id] : undefined
-      raw[id] = {
-        id,
-        d: refD ?? c.d,
-        enlarged: comparing ? false : c.enlarged,
-        targetShare: c.targetShare,
-      }
-    }
-    return Object.values(fillWorldWarpLandlockedGaps(raw))
+    return buildWorldWarpDisplayCountries(round.countries, puzzle.referenceCountries, comparing)
   }, [comparing, puzzle.referenceCountries, round])
 
   const hoveredMeta = hoveredCountry ? puzzle.countryMeta[hoveredCountry] : null

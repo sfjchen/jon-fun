@@ -578,6 +578,7 @@ function StatlasGlobe({
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      if (document.querySelector('[aria-modal="true"]')) return
       if (e.key === 'n' || e.key === 'N') northUp()
       if (e.key === '+' || e.key === '=') setZoom((z) => Math.min(MAX_ZOOM, +(z * 1.25).toFixed(2)))
       if (e.key === '-' || e.key === '_') setZoom((z) => Math.max(MIN_ZOOM, +(z / 1.25).toFixed(2)))
@@ -1118,6 +1119,9 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   const tipRef = useRef<HTMLDivElement | null>(null)
   const verdictRef = useRef<HTMLDivElement | null>(null)
   const nextBtnRef = useRef<HTMLButtonElement | null>(null)
+  const modalRef = useRef<HTMLDivElement | null>(null)
+  const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null)
+  const scoreBtnRef = useRef<HTMLButtonElement | null>(null)
   const focusNextRef = useRef(false)
   const [foldOpen, setFoldOpen] = useState(() => initialPicks.length >= STATLAS_ROUNDS)
   const [copied, setCopied] = useState(false)
@@ -1161,12 +1165,53 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
       }
       if (e.metaKey || e.ctrlKey || e.altKey) return
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      if (scoreModalOpen || document.querySelector('[aria-modal="true"]')) return
       if (e.key === 'h' || e.key === 'H') toggleFlat()
       if (e.key === 'b' || e.key === 'B') toggleBorders()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [toggleFlat, toggleBorders])
+  }, [scoreModalOpen, toggleFlat, toggleBorders])
+
+  // Moves focus into the score dialog when opened, traps Tab/Shift+Tab inside it, and restores focus on close.
+  useEffect(() => {
+    if (!scoreModalOpen) return
+    const prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const scoreBtn = scoreBtnRef.current
+    const raf = requestAnimationFrame(() => {
+      modalCloseBtnRef.current?.focus({ preventScroll: true })
+    })
+    const onTrap = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return
+      const modal = modalRef.current
+      if (!modal) return
+      const focusables = [
+        ...modal.querySelectorAll<HTMLElement>(
+          'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+        ),
+      ].filter((el) => el.getClientRects().length > 0)
+      if (focusables.length === 0) return
+      const first = focusables[0]!
+      const last = focusables[focusables.length - 1]!
+      if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', onTrap)
+    return () => {
+      cancelAnimationFrame(raf)
+      document.removeEventListener('keydown', onTrap)
+      if (scoreBtn?.isConnected) {
+        scoreBtn.focus({ preventScroll: true })
+      } else if (prevFocus?.isConnected) {
+        prevFocus.focus({ preventScroll: true })
+      }
+    }
+  }, [scoreModalOpen])
 
   const ramp = useMemo<Rgb[]>(() => {
     const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
@@ -1363,46 +1408,48 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                 inert={!answered}
                 aria-hidden={!answered}
               >
-                <div className="sg-verdict-row">
-                  <p>
-                    {answered &&
-                      (currentPick === currentRound!.answer.id ? (
-                        <>
-                          <b className="sg-ok">Right.</b> {currentRound!.answer.name}.
-                        </>
-                      ) : (
-                        <>
-                          <b className="sg-no">Wrong.</b> It was {currentRound!.answer.name}.
-                        </>
-                      ))}
-                  </p>
-                  <button
-                    ref={nextBtnRef}
-                    type="button"
-                    onClick={() => {
-                      if (roundIdx + 1 < STATLAS_ROUNDS) {
-                        setRoundIdx((i) => i + 1)
-                        setInfoStat(null)
-                        setHoverTip(null)
-                        setFoldOpen(false)
-                        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                        const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth'
-                        requestAnimationFrame(() => {
-                          if (window.scrollY > 0) window.scrollTo({ top: 0, behavior })
-                        })
-                      } else {
-                        setDone(true)
-                        setScoreModalOpen(true)
-                        setHoverTip(null)
-                        setReviewIdx(STATLAS_ROUNDS - 1)
-                      }
-                    }}
-                    className="sg-btn"
-                  >
-                    {roundIdx + 1 < STATLAS_ROUNDS ? 'Next globe →' : 'See your result →'}
-                  </button>
+                <div className="sg-verdict-in">
+                  <div className="sg-verdict-row">
+                    <p>
+                      {answered &&
+                        (currentPick === currentRound!.answer.id ? (
+                          <>
+                            <b className="sg-ok">Right.</b> {currentRound!.answer.name}.
+                          </>
+                        ) : (
+                          <>
+                            <b className="sg-no">Wrong.</b> It was {currentRound!.answer.name}.
+                          </>
+                        ))}
+                    </p>
+                    <button
+                      ref={nextBtnRef}
+                      type="button"
+                      onClick={() => {
+                        if (roundIdx + 1 < STATLAS_ROUNDS) {
+                          setRoundIdx((i) => i + 1)
+                          setInfoStat(null)
+                          setHoverTip(null)
+                          setFoldOpen(false)
+                          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                          const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth'
+                          requestAnimationFrame(() => {
+                            if (window.scrollY > 0) window.scrollTo({ top: 0, behavior })
+                          })
+                        } else {
+                          setDone(true)
+                          setScoreModalOpen(true)
+                          setHoverTip(null)
+                          setReviewIdx(STATLAS_ROUNDS - 1)
+                        }
+                      }}
+                      className="sg-btn"
+                    >
+                      {roundIdx + 1 < STATLAS_ROUNDS ? 'Next globe →' : 'See your result →'}
+                    </button>
+                  </div>
+                  {answered && <StatDetails stat={currentRound!.answer} ramp={ramp} />}
                 </div>
-                {answered && <StatDetails stat={currentRound!.answer} ramp={ramp} />}
               </div>
             </div>
           ) : (
@@ -1423,7 +1470,12 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                   </p>
                 </div>
                 <div className="sg-finish-actions">
-                  <button type="button" onClick={() => setScoreModalOpen(true)} className="sg-btn sg-btn-ghost">
+                  <button
+                    ref={scoreBtnRef}
+                    type="button"
+                    onClick={() => setScoreModalOpen(true)}
+                    className="sg-btn sg-btn-ghost"
+                  >
                     Score
                   </button>
                   <button
@@ -1483,12 +1535,13 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
             if (e.target === e.currentTarget) setScoreModalOpen(false)
           }}
         >
-          <div className="sg-modal" role="dialog" aria-modal="true" aria-labelledby="sg-modal-title">
+          <div ref={modalRef} className="sg-modal" role="dialog" aria-modal="true" aria-labelledby="sg-modal-title">
             <div className="sg-modal-head">
               <span className="sg-kicker">
                 Edition #{puzzle.editionId} · {dailyDay}
               </span>
               <button
+                ref={modalCloseBtnRef}
                 type="button"
                 className="sg-modal-close"
                 aria-label="Close score dialog"

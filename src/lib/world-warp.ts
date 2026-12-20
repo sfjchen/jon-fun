@@ -384,5 +384,49 @@ export function replayWorldWarp(
     if (ok) correctCount++
     results.push(ok)
   }
-  return { score: correctCount, correctCount, results }
+  return {
+    score: correctCount,
+    correctCount,
+    results,
+  }
+}
+
+export type WorldWarpDisplayCountry = {
+  id: string
+  d: string
+  enlarged?: boolean | undefined
+  targetShare?: number | null | undefined
+}
+
+/**
+ * Selects the active country paths for a World Warp map (warped round geometry or full
+ * reference outlines during Compare) and fills landlocked microstate seams. Never falls back
+ * to warped paths when Compare geography is active.
+ */
+export function buildWorldWarpDisplayCountries(
+  roundCountries: Record<string, WorldWarpCountry>,
+  referenceCountries: Record<string, string> | undefined,
+  comparing: boolean,
+): WorldWarpDisplayCountry[] {
+  const raw: Record<string, WorldWarpDisplayCountry> = {}
+  if (comparing && referenceCountries && Object.keys(referenceCountries).length > 0) {
+    for (const [id, refD] of Object.entries(referenceCountries)) {
+      raw[id] = {
+        id,
+        d: refD,
+        enlarged: false,
+        targetShare: roundCountries[id]?.targetShare ?? null,
+      }
+    }
+  } else {
+    for (const [id, c] of Object.entries(roundCountries)) {
+      raw[id] = {
+        id,
+        d: c.d,
+        enlarged: c.enlarged,
+        targetShare: c.targetShare,
+      }
+    }
+  }
+  return Object.values(fillWorldWarpLandlockedGaps(raw))
 }

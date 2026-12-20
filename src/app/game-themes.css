@@ -3442,37 +3442,47 @@
 
 [data-game-theme='statlas'] .sg-verdict {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 16px;
-  align-items: start;
-  max-height: 260px;
+  grid-template-rows: 1fr;
   margin-top: 10px;
-  overflow-y: clip;
-  overflow-x: visible;
   opacity: 1;
   visibility: visible;
   transition:
-    max-height 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
+    grid-template-rows 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
     margin-top 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
     opacity 0.2s 0.1s,
     visibility 0s;
 }
 
 [data-game-theme='statlas'] .sg-verdict[data-hidden='true'] {
-  max-height: 0;
+  grid-template-rows: 0fr;
   margin-top: 0;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition:
-    max-height 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
+    grid-template-rows 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
     margin-top 0.34s cubic-bezier(0.3, 0.7, 0.2, 1),
     opacity 0.15s,
     visibility 0s 0.34s;
 }
 
+[data-game-theme='statlas'] .sg-verdict-in {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: start;
+  padding: 0 4px 4px 0;
+}
+
 [data-game-theme='statlas'] .sg-verdict-row {
   display: contents;
+}
+
+[data-game-theme='statlas'] .sg-verdict-row p {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 [data-game-theme='statlas'] .sg-verdict-row .sg-btn {
@@ -3491,8 +3501,10 @@
 
 [data-game-theme='statlas'] .sg-about {
   grid-column: 1;
+  min-width: 0;
   margin-top: 4px;
   font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 [data-game-theme='statlas'] .sg-about p {
@@ -3796,7 +3808,7 @@
 
 @media (max-width: 900px) {
   [data-game-theme='statlas'] .sg-globe {
-    height: clamp(260px, calc(100dvh - 250px), 490px);
+    height: clamp(260px, calc(100dvh - 244px), 680px);
     min-height: 0;
     padding: 4px;
     transition: height 0.34s cubic-bezier(0.3, 0.7, 0.2, 1);
@@ -3856,10 +3868,9 @@
     line-height: 1.15;
     overflow-wrap: anywhere;
   }
-  [data-game-theme='statlas'] .sg-verdict {
+  [data-game-theme='statlas'] .sg-verdict-in {
     grid-template-columns: 1fr;
     gap: 8px;
-    max-height: 480px;
   }
   [data-game-theme='statlas'] .sg-verdict-row .sg-btn {
     grid-column: 1;
@@ -4797,8 +4808,8 @@
   [data-game-theme='world-warp'] .ww-option {
     min-height: 44px;
     padding: 8px 30px 8px 10px;
-    font-size: 11.5px;
-    line-height: 1.2;
+    font-size: 13px;
+    line-height: 1.25;
     overflow-wrap: break-word;
   }
   [data-game-theme='world-warp'] .ww-result {
