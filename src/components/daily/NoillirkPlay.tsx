@@ -24,8 +24,10 @@ import {
   matchNoillirkAnswer,
   noillirkAltitude,
   noillirkClimbScreen,
+  noillirkEditionCoverage,
   noillirkEditionNumber,
   noillirkFormatAltitude,
+  noillirkPromptCoverage,
   noillirkRunKey,
   noillirkShareText,
   noillirkTitle,
@@ -136,7 +138,7 @@ function loadSavedRun(day: string): SavedRun | null {
     const rawIndex = typeof parsed.roundIndex === 'number' ? parsed.roundIndex : 0
     const roundIndex = Math.max(0, Math.min(NOILLIRK_ROUNDS - 1, Math.floor(rawIndex)))
     const remainingMs =
-      typeof parsed.remainingMs === 'number' && parsed.remainingMs > 0
+      typeof parsed.remainingMs === 'number' && parsed.remainingMs >= 0
         ? Math.min(NOILLIRK_ROUND_MS, parsed.remainingMs)
         : undefined
     const boardVersion = extractBoardVersion(parsed)
@@ -185,10 +187,7 @@ function revealHeading(result: Pick<RevealState, 'band' | 'reason'>): string {
 }
 
 /** Returns the score band attribute for the 10-round top progress strip. */
-function squareBand(
-  played: boolean,
-  round: Pick<NoillirkRoundResult, 'band'> | undefined,
-): string | undefined {
+function squareBand(played: boolean, round: Pick<NoillirkRoundResult, 'band'> | undefined): string | undefined {
   if (!played || !round) return undefined
   return round.band === null ? 'miss' : String(round.band)
 }
@@ -677,7 +676,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const [input, setInput] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [msLeft, setMsLeft] = useState<number>(() =>
-    initial?.phase === 'playing' && initial.remainingMs ? initial.remainingMs : NOILLIRK_ROUND_MS,
+    initial?.phase === 'playing' && typeof initial.remainingMs === 'number' ? initial.remainingMs : NOILLIRK_ROUND_MS,
   )
   const [isRising, setIsRising] = useState(false)
   const [revealMsLeft, setRevealMsLeft] = useState<number>(NOILLIRK_REVEAL_MS)
@@ -791,6 +790,12 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const currentAltMeters = useMemo(() => noillirkAltitude(displayPoints), [displayPoints])
   const currentAltText = useMemo(() => noillirkFormatAltitude(currentAltMeters), [currentAltMeters])
 
+  const getRemainingRoundMs = useCallback(() => {
+    if (pausedRemainingRef.current !== null) return Math.max(0, pausedRemainingRef.current)
+    if (roundEndsAtRef.current <= 0) return NOILLIRK_ROUND_MS
+    return Math.max(0, roundEndsAtRef.current - Date.now())
+  }, [])
+
   const completeRound = useCallback(
     (rawGuess: string | null, reason: RoundOutcomeReason) => {
       if (!hasResolvedVersion) return
@@ -798,6 +803,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       const prompt = activePuzzle.prompts[roundIndex]
       if (!prompt) return
       roundDoneRef.current = true
+      roundEndsAtRef.current = 0
       pausedRemainingRef.current = null
 
       const roundResult = scoreNoillirkRound(prompt, roundIndex, rawGuess, matcherVersion)
@@ -884,6 +890,11 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
         setPhase('reveal')
         return
       }
+      if (carryMs <= 0 && idx === roundIndex) {
+        setMsLeft(0)
+        completeRound(null, 'timeout')
+        return
+      }
       const clampedMs = Math.max(1000, Math.min(NOILLIRK_ROUND_MS, carryMs))
       roundDoneRef.current = false
       advancedRevealForRoundRef.current = null
@@ -907,7 +918,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       })
       setPhase('playing')
     },
-    [hasResolvedVersion, dailyDay, activePuzzle.boardVersion, matcherVersion],
+    [hasResolvedVersion, dailyDay, activePuzzle.boardVersion, matcherVersion, roundIndex, completeRound],
   )
 
   const skipRise = useCallback(() => {
@@ -938,7 +949,12 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const pauseToLanding = useCallback(() => {
     if (!hasResolvedVersion) return
     if (phase === 'playing') {
-      const remaining = Math.max(1000, roundEndsAtRef.current - Date.now())
+      const remaining = getRemainingRoundMs()
+      if (remaining <= 0) {
+        setMsLeft(0)
+        completeRound(null, 'timeout')
+        return
+      }
       pausedRemainingRef.current = remaining
       setMsLeft(remaining)
       persistRun(dailyDay, {
@@ -957,7 +973,16 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       pausedRevealRemainingRef.current = null
     }
     setPhase('ready')
-  }, [hasResolvedVersion, phase, dailyDay, roundIndex, activePuzzle.boardVersion, matcherVersion])
+  }, [
+    hasResolvedVersion,
+    phase,
+    dailyDay,
+    roundIndex,
+    activePuzzle.boardVersion,
+    matcherVersion,
+    getRemainingRoundMs,
+    completeRound,
+  ])
 
   // Countdown timer during active round, paused cleanly while the browser tab is hidden.
   useEffect(() => {
@@ -965,7 +990,9 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     if (isRoundCompleted(roundIndex, answersRef.current, reasonsRef.current)) return
     if (roundEndsAtRef.current <= 0) {
       const initialRemaining =
-        initial?.phase === 'playing' && initial.remainingMs ? initial.remainingMs : NOILLIRK_ROUND_MS
+        initial?.phase === 'playing' && typeof initial.remainingMs === 'number'
+          ? initial.remainingMs
+          : NOILLIRK_ROUND_MS
       roundEndsAtRef.current = Date.now() + initialRemaining
     }
     const saveSnapshot = (remaining: number) => {
@@ -980,8 +1007,29 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
         boardVersion: activePuzzle.boardVersion,
       })
     }
+    let timeoutId: ReturnType<typeof setTimeout> | null = null
+    const clearExpiry = () => {
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId)
+        timeoutId = null
+      }
+    }
+    const armExpiry = (remaining: number) => {
+      clearExpiry()
+      if (remaining <= 0) {
+        setMsLeft(0)
+        completeRound(null, 'timeout')
+        return
+      }
+      timeoutId = setTimeout(() => {
+        if (document.hidden || pausedRemainingRef.current !== null) return
+        setMsLeft(0)
+        completeRound(null, 'timeout')
+      }, remaining)
+    }
     const syncVisibility = () => {
       if (document.hidden) {
+        clearExpiry()
         if (pausedRemainingRef.current === null) {
           const remaining = Math.max(0, roundEndsAtRef.current - Date.now())
           pausedRemainingRef.current = remaining
@@ -991,12 +1039,20 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       } else if (pausedRemainingRef.current !== null) {
         const remaining = pausedRemainingRef.current
         pausedRemainingRef.current = null
+        if (remaining <= 0) {
+          setMsLeft(0)
+          completeRound(null, 'timeout')
+          return
+        }
         roundEndsAtRef.current = Date.now() + remaining
         setMsLeft(remaining)
+        armExpiry(remaining)
+      } else {
+        armExpiry(Math.max(0, roundEndsAtRef.current - Date.now()))
       }
     }
     const onPageHide = () => {
-      const remaining = pausedRemainingRef.current ?? Math.max(1000, roundEndsAtRef.current - Date.now())
+      const remaining = pausedRemainingRef.current ?? Math.max(0, roundEndsAtRef.current - Date.now())
       saveSnapshot(remaining)
     }
     syncVisibility()
@@ -1008,11 +1064,13 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       setMsLeft(remaining)
       if (remaining <= 0) {
         clearInterval(id)
+        clearExpiry()
         completeRound(null, 'timeout')
       }
     }, 100)
     return () => {
       clearInterval(id)
+      clearExpiry()
       document.removeEventListener('visibilitychange', syncVisibility)
       window.removeEventListener('pagehide', onPageHide)
     }
@@ -1138,9 +1196,18 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [hasResolvedVersion, phase, isRising, shareCardUrl, roundIndex, msLeft, startRound, skipRise, advanceRound])
 
+  const currentPrompt = activePuzzle.prompts[roundIndex]
+  const editionCoverage = useMemo(() => noillirkEditionCoverage(activePuzzle.prompts), [activePuzzle.prompts])
+  const promptCoverage = currentPrompt ? noillirkPromptCoverage(currentPrompt) : null
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!hasResolvedVersion || phase !== 'playing' || !currentPrompt) return
+    if (!hasResolvedVersion || phase !== 'playing' || !currentPrompt || roundDoneRef.current) return
+    if (getRemainingRoundMs() <= 0) {
+      setMsLeft(0)
+      completeRound(null, 'timeout')
+      return
+    }
     if (!cleanNoillirkText(input)) {
       completeRound(null, 'pass')
       return
@@ -1153,12 +1220,26 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     }
     const matched = matchNoillirkAnswer(currentPrompt, cleaned, matcherVersion)
     if (!matched) {
-      setError(`"${cleaned}" isn't on the confirmed list — try another answer.`)
+      setError(
+        promptCoverage && !promptCoverage.complete
+          ? `"${cleaned}" isn't in the local ${promptCoverage.totalEntries}-answer list (Crowdict doesn't publish its full off-board list) — try another.`
+          : `"${cleaned}" isn't on the confirmed list — try another answer.`,
+      )
       inputRef.current?.focus()
       inputRef.current?.select()
       return
     }
     completeRound(cleaned, 'answer')
+  }
+
+  function handlePass() {
+    if (!hasResolvedVersion || phase !== 'playing' || roundDoneRef.current) return
+    if (getRemainingRoundMs() <= 0) {
+      setMsLeft(0)
+      completeRound(null, 'timeout')
+      return
+    }
+    completeRound(null, 'pass')
   }
 
   async function handleCopyShare(mode: 'share' | 'challenge' = 'share') {
@@ -1212,7 +1293,6 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     await handleCopyShare('share')
   }
 
-  const currentPrompt = activePuzzle.prompts[roundIndex]
   const currentCategory = formatCategoryLabel(currentPrompt?.category)
   const currentWeight = NOILLIRK_WEIGHTS[roundIndex] ?? 1
   const secondsLeft = Math.ceil(msLeft / 1000)
@@ -1222,8 +1302,8 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const roundClimbed = climbedRound || (lastRound?.points ?? 0) > 0
   const showCorrection = Boolean(
     lastRound?.canonical &&
-      lastRound.typed &&
-      lastRound.canonical.toLowerCase() !== lastRound.typed.trim().toLowerCase(),
+    lastRound.typed &&
+    lastRound.canonical.toLowerCase() !== lastRound.typed.trim().toLowerCase(),
   )
   const topAnswers: NoillirkTopAnswer[] = useMemo(
     () => (currentPrompt ? noillirkTopAnswers(currentPrompt, 3) : []),
@@ -1328,6 +1408,14 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               Guess what most people would say. Better answers lift you higher up the sky; passes and misses stay level.
             </p>
 
+            {!editionCoverage.complete && (
+              <p className="text-xs leading-relaxed text-[var(--ui-mute)]" data-testid="coverage-notice">
+                {editionCoverage.offBoardEntries > 0
+                  ? `Local list covers each prompt's board plus ${editionCoverage.offBoardEntries} confirmed off-board ${editionCoverage.offBoardEntries === 1 ? 'answer' : 'answers'} — Crowdict's full off-board list (10 pts) isn't published.`
+                  : "Local list covers only the top 10 board answers per prompt — Crowdict doesn't publish its full off-board list (10 pts)."}
+              </p>
+            )}
+
             <button type="button" onClick={() => startRound(roundIndex, msLeft)} className="nl-solo-btn">
               <span>
                 {hasSavedProgress
@@ -1421,6 +1509,13 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               </div>
               <h2 className="nl-prompt-text">{currentPrompt.text}</h2>
               <p className="nl-prompt-hint">The more people say it, the higher you go.</p>
+              {promptCoverage && !promptCoverage.complete && (
+                <p className="nl-prompt-coverage" data-testid="prompt-coverage-note">
+                  {promptCoverage.offBoardEntries > 0
+                    ? `Local list: ${promptCoverage.boardEntries} board + ${promptCoverage.offBoardEntries} off-board (full off-board list unavailable).`
+                    : `Local list: top ${promptCoverage.boardEntries} board only (off-board answers unavailable).`}
+                </p>
+              )}
             </section>
 
             {/* Sky stage with visible krill ascent, optional desktop ruler, stage-tap rise skip, and reveal card */}
@@ -1561,12 +1656,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               className={['nl-answer-dock', phase === 'reveal' && 'is-dim'].filter(Boolean).join(' ')}
             >
               <div className="nl-dock-row">
-                <button
-                  type="button"
-                  onClick={() => completeRound(null, 'pass')}
-                  disabled={phase !== 'playing'}
-                  className="nl-pass-btn"
-                >
+                <button type="button" onClick={handlePass} disabled={phase !== 'playing'} className="nl-pass-btn">
                   Pass
                 </button>
 
@@ -1672,11 +1762,11 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               <button type="button" data-hotkey="s" onClick={() => handleCopyShare('share')} className="nl-share-btn">
                 {copiedMode === 'share' ? 'Copied!' : 'Share'}
               </button>
-              <button type="button" onClick={handleOpenShareCard} className="nl-challenge-btn">
+              <button type="button" onClick={handleOpenShareCard} className="nl-card-btn">
                 Share card
               </button>
               <button type="button" onClick={() => handleCopyShare('challenge')} className="nl-challenge-btn">
-                {copiedMode === 'challenge' ? 'Challenge copied!' : 'Challenge a friend'}
+                {copiedMode === 'challenge' ? 'Challenge copied!' : 'Copy challenge'}
               </button>
             </div>
             <div className="text-center text-xs font-semibold text-[var(--ui-mute)]">
@@ -1773,11 +1863,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               className="nl-card-img"
             />
             <div className="nl-card-actions">
-              <a
-                href={shareCardUrl}
-                download={`noillirk-${edition}.png`}
-                className="nl-share-btn no-underline"
-              >
+              <a href={shareCardUrl} download={`noillirk-${edition}.png`} className="nl-share-btn no-underline">
                 Download card
               </a>
               <button type="button" onClick={handleCopyCardImage} className="nl-challenge-btn">
