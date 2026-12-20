@@ -403,10 +403,13 @@ test('Noillirk board versioning replays 2026-12-01 under its first and its upgra
   )
 })
 
-test('Noillirk is registered in daily firstDay, VERIFIERS, and GAME_KEYS', async () => {
+test('Noillirk is registered in GAMES, daily firstDay, VERIFIERS, and GAME_KEYS', async () => {
+  const { GAMES } = await import('../src/lib/results')
   const { firstDay } = await import('../src/lib/daily')
   const { VERIFIERS } = await import('../src/lib/daily/verify')
   const { GAME_KEYS } = await import('../src/lib/game-keys')
+  assert.equal(GAMES.noillirk.title, 'Crowdict')
+  assert.equal(GAMES.noillirk.url, '/games/noillirk')
   assert.equal(firstDay('noillirk'), '2026-10-15')
   assert.equal(typeof VERIFIERS.noillirk, 'object')
   assert.ok(Array.isArray(GAME_KEYS.noillirk) && GAME_KEYS.noillirk.length > 0)
@@ -1637,7 +1640,7 @@ test('Noillirk rejects failed Supabase snapshot writes, replays cold reads after
   )
 })
 
-test('Noillirk upgrades pre-branch prompt-only saves, handles concurrent loads, and keeps archived boards loading when writes fail', async (t) => {
+test('Noillirk keeps legacy prompt-only saves deterministic across cold restarts, handles concurrent loads, and loads archived boards when writes fail', async (t) => {
   const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const prevRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
   process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
@@ -1667,7 +1670,17 @@ test('Noillirk upgrades pre-branch prompt-only saves, handles concurrent loads, 
       prompts: todayPuzzle.prompts.map((p, idx) => ({ ...p, id: `legacy-${idx}` })),
     },
   }
+  const fullBoard66 = {
+    ...todayFixture,
+    editionId: 66,
+    sourceDate: '2026-12-19',
+    sourceUrl: 'https://crowdict.com/archive/66',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({ ...p, id: `d66f-${idx}` })),
+    },
+  }
   const archivedFullVersion = crowdictBoardVersion(todayPuzzle.prompts)
+  const archived66Version = crowdictBoardVersion(fullBoard66.payload.prompts)
 
   const rows = new Map<string, unknown>()
   let writeMode: 'ok' | 'upsert-error' = 'ok'
@@ -1707,6 +1720,7 @@ test('Noillirk upgrades pre-branch prompt-only saves, handles concurrent loads, 
       return Response.json(archiveUpgraded ? fullBoard65 : promptOnly65)
     }
     if (url.endsWith('/crowdict/2026-12-01.json')) return Response.json(todayFixture)
+    if (url.endsWith('/crowdict/2026-12-19.json')) return Response.json(fullBoard66)
     if (url.endsWith('/api/results/2026-12-18')) {
       return Response.json({
         date: '2026-12-18',
@@ -1721,38 +1735,61 @@ test('Noillirk upgrades pre-branch prompt-only saves, handles concurrent loads, 
         })),
       })
     }
+    if (url.endsWith('/api/results/2026-12-19')) {
+      return Response.json({
+        date: '2026-12-19',
+        number: 66,
+        players: 122208,
+        prompts: fullBoard66.payload.prompts.map((p, idx) => ({
+          id: p.id,
+          text: p.text,
+          top: [{ name: p.board![0]!.canonical, count: 500, share: 50 }],
+          once: idx === 0 ? 'Cookie dough ice cream' : null,
+        })),
+      })
+    }
     return new Response(null, { status: 404 })
   })
 
-  // 1. Pre-branch prompt-only save pinned to `legacyRawVersion` (not in Supabase) loads enriched `top` + `once` on cold load and server replay.
+  // 1. Legacy prompt-only version never returns live-enriched scoring data under its old version ID,
+  // staying invariant across cold restarts, upgraded archives, and changed publisher results.
   clearNoillirkVersionCache()
   const legacyCold = await noillirkForDay('2026-12-18', legacyRawVersion)
   assert.equal(legacyCold.boardVersion, legacyRawVersion)
-  assert.ok(legacyCold.prompts[0]!.top?.length)
-  const legacyAnswers: (string | null)[] = ['Blenny', ...Array(9).fill(null)]
-  const legacyReplay = await noillirkVerifier.check(
+  assert.equal(crowdictBoardVersion(legacyCold.prompts), legacyRawVersion)
+  assert.equal(legacyCold.prompts[0]!.top, undefined)
+  const legacyAnswers: (string | null)[] = ['Blenny', 'Late Answer', ...Array(8).fill(null)]
+  const legacyReplayBefore = await noillirkVerifier.check(
     '2026-12-18',
     noillirkVerifier.moves.parse({ answers: legacyAnswers, boardVersion: legacyRawVersion }) as never,
     {},
   )
-  assert.equal(typeof legacyReplay === 'object' ? legacyReplay.score : -1, 10)
+  assert.equal(typeof legacyReplayBefore === 'object' ? legacyReplayBefore.score : -1, 0)
 
-  // Even after the archive upgrades 2026-12-18.json to a full board and /api/results updates, 2026-12-18.<legacyRawVersion>.json replays.
   archiveUpgraded = true
   resultsVersion = 'r2'
   clearNoillirkVersionCache()
   const legacyAfterUpgrade = await noillirkForDay('2026-12-18', legacyRawVersion)
   assert.equal(legacyAfterUpgrade.boardVersion, legacyRawVersion)
-  assert.ok(legacyAfterUpgrade.prompts[0]!.top?.length)
+  assert.equal(crowdictBoardVersion(legacyAfterUpgrade.prompts), legacyRawVersion)
+  assert.equal(legacyAfterUpgrade.prompts[0]!.top, undefined)
+  const legacyReplayAfter = await noillirkVerifier.check(
+    '2026-12-18',
+    noillirkVerifier.moves.parse({ answers: legacyAnswers, boardVersion: legacyRawVersion }) as never,
+    {},
+  )
+  assert.equal(typeof legacyReplayAfter === 'object' ? legacyReplayAfter.score : -1, 0)
 
   // 2. Concurrent loads for the same edition persist one canonical snapshot and return identical boardVersions.
   archiveUpgraded = false
+  resultsVersion = 'r1'
   clearNoillirkVersionCache()
   const [concurrentA, concurrentB] = await Promise.all([noillirkForDay('2026-12-18'), noillirkForDay('2026-12-18')])
   assert.equal(concurrentA.boardVersion, concurrentB.boardVersion)
   assert.equal(concurrentA.players, concurrentB.players)
 
-  // 3. An edition with an independently replayable archived board (2026-12-01) keeps loading even when Supabase writes fail.
+  // 3. An edition with an archived full board (both unenriched 2026-12-01 and live-enrichable 2026-12-19)
+  // keeps loading and replaying deterministically even when Supabase snapshot writes fail.
   writeMode = 'upsert-error'
   clearNoillirkVersionCache()
   const archivedLoaded = await noillirkForDay('2026-12-01')
@@ -1769,4 +1806,66 @@ test('Noillirk upgrades pre-branch prompt-only saves, handles concurrent loads, 
     {},
   )
   assert.equal(typeof archivedVerified === 'object' ? archivedVerified.score : -1, 2500)
+
+  clearNoillirkVersionCache()
+  const archived66Fallback = await noillirkForDay('2026-12-19')
+  assert.equal(archived66Fallback.boardVersion, archived66Version)
+  clearNoillirkVersionCache()
+  const archived66Verified = await noillirkVerifier.check(
+    '2026-12-19',
+    noillirkVerifier.moves.parse({
+      answers: top10,
+      boardVersion: archived66Fallback.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof archived66Verified === 'object' ? archived66Verified.score : -1, 2500)
+})
+
+test('Noillirk distinguishes unverified rejections from confirmed refusals and allows retry before scoring', () => {
+  const partialPrompt = todayPuzzle.prompts[0]!
+  const completePrompt = {
+    ...partialPrompt,
+    accepted: ['Inspecteur Clouseau'],
+    acceptedComplete: true,
+  }
+
+  const unverifiedReject = resolveNoillirkRoundAction({
+    action: 'submit',
+    remainingMs: 15_000,
+    prompt: partialPrompt,
+    rawGuess: 'Inspecteur Clouseau',
+  })
+  assert.deepEqual(unverifiedReject, {
+    kind: 'rejected',
+    guess: 'Inspecteur Clouseau',
+    verified: false,
+    knownCount: 10,
+  })
+
+  const confirmedReject = resolveNoillirkRoundAction({
+    action: 'submit',
+    remainingMs: 15_000,
+    prompt: completePrompt,
+    rawGuess: 'Unlisted Detective',
+  })
+  assert.deepEqual(confirmedReject, {
+    kind: 'rejected',
+    guess: 'Unlisted Detective',
+    verified: true,
+    knownCount: 11,
+  })
+
+  const retryAccept = resolveNoillirkRoundAction({
+    action: 'submit',
+    remainingMs: 12_000,
+    prompt: completePrompt,
+    rawGuess: 'Inspecteur Clouseau',
+  })
+  assert.deepEqual(retryAccept, {
+    kind: 'complete',
+    reason: 'answer',
+    guess: 'Inspecteur Clouseau',
+  })
 })

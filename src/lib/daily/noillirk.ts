@@ -122,7 +122,7 @@ async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<Cr
     const existingAccepted = acceptedStrings(p)
     const matchComplete = isAcceptedComplete(match)
     const existingComplete = isAcceptedComplete(p)
-    const attachOnce = p.once === undefined && match.once !== undefined
+    const attachOnce = (p.once === undefined || p.once === null) && typeof match.once === 'string'
     const hasNewAccepted = matchAccepted.some((item) => !existingAccepted.includes(item))
     const attachEmptyAccepted =
       !existingComplete &&
@@ -306,16 +306,25 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
         rememberIssuedVersion(snapshot)
         return snapshot
       }
+      if (!promptOnly) {
+        const archivedFallback: NoillirkVersionRecord = {
+          date: edition.sourceDate,
+          editionId: edition.editionId,
+          ...parsed,
+          boardVersion: rawVersion,
+        }
+        rememberIssuedVersion(archivedFallback)
+        return archivedFallback
+      }
       throw error
     }
   }
 
   if (requestedVersion === rawVersion) {
-    const result = promptOnly ? await withLiveResults(day, parsed) : parsed
     const snapshot: NoillirkVersionRecord = {
       date: edition.sourceDate,
       editionId: edition.editionId,
-      ...result,
+      ...parsed,
       boardVersion: rawVersion,
     }
     rememberIssuedVersion(snapshot)
@@ -329,11 +338,10 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
     if (versionedHash !== requestedVersion) {
       throw new Error(`Noillirk board version mismatch for ${day}`)
     }
-    const result = isPromptOnlyEdition(versionedParsed) ? await withLiveResults(day, versionedParsed) : versionedParsed
     const snapshot: NoillirkVersionRecord = {
       date: versioned.sourceDate,
       editionId: versioned.editionId,
-      ...result,
+      ...versionedParsed,
       boardVersion: versionedHash,
     }
     rememberIssuedVersion(snapshot)
@@ -343,12 +351,14 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
       if (!promptOnly) {
         const stripped = withoutAcceptedAnswers(parsed)
         if (crowdictBoardVersion(stripped.prompts) === requestedVersion) {
-          return {
+          const snapshot: NoillirkVersionRecord = {
             date: edition.sourceDate,
             editionId: edition.editionId,
             ...stripped,
             boardVersion: requestedVersion,
           }
+          rememberIssuedVersion(snapshot)
+          return snapshot
         }
       }
       const filled = await withLiveResults(day, parsed)
@@ -366,12 +376,14 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
       if (!promptOnly) {
         const filledStripped = withoutAcceptedAnswers(filled)
         if (crowdictBoardVersion(filledStripped.prompts) === requestedVersion) {
-          return {
+          const snapshot: NoillirkVersionRecord = {
             date: edition.sourceDate,
             editionId: edition.editionId,
             ...filledStripped,
             boardVersion: requestedVersion,
           }
+          rememberIssuedVersion(snapshot)
+          return snapshot
         }
       }
     }
