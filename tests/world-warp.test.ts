@@ -415,11 +415,30 @@ test('worldWarpForDay retries once on transient timeout or 503 and returns null 
   )
   assert.equal(forbiddenCalls, 1)
 
+  let wrongDateCalls = 0
+  await assert.rejects(
+    () =>
+      worldWarpForDay(day, {
+        readLocal: missingLocal,
+        retryDelayMs: 0,
+        fetchImpl: async () => {
+          wrongDateCalls++
+          return new Response(JSON.stringify({ ...sheet, sourceDate: '2026-12-18' }), {
+            status: 200,
+            headers: { 'content-type': 'application/json' },
+          })
+        },
+      }),
+    /Publisher returned a different edition/,
+  )
+  assert.equal(wrongDateCalls, 1)
+
   const ref = after503?.referenceCountries
   assert.equal(ref, undefined, 'synthetic aa..ff codes do not match Natural Earth country names')
 
   const realMeta = {
     ...countryMeta,
+    cn: { name: 'China', continent: 'Asia' },
     so: { name: 'Somalia', continent: 'Africa' },
     xs: { name: 'Somaliland', continent: 'Africa' },
     es: { name: 'Spain', continent: 'Europe' },
@@ -447,6 +466,18 @@ test('worldWarpForDay retries once on transient timeout or 503 and returns null 
   assert.ok(realRef)
   assert.ok(realRef.so && realRef.xs, 'Natural Earth reference includes separate Somalia (so) and Somaliland (xs)')
   assert.notEqual(realRef.so, realRef.xs)
+  const cnNums = realRef.cn!.match(/-?\d+(?:\.\d+)?/g)!.map(Number)
+  let cnMinX = Infinity
+  let cnMaxX = -Infinity
+  let cnMinY = Infinity
+  let cnMaxY = -Infinity
+  for (let i = 0; i + 1 < cnNums.length; i += 2) {
+    cnMinX = Math.min(cnMinX, cnNums[i]!)
+    cnMaxX = Math.max(cnMaxX, cnNums[i]!)
+    cnMinY = Math.min(cnMinY, cnNums[i + 1]!)
+    cnMaxY = Math.max(cnMaxY, cnNums[i + 1]!)
+  }
+  assert.ok(cnMaxX - cnMinX > cnMaxY - cnMinY, 'China Equal Earth reference outline should be wider than tall')
   const filledRef = fillWorldWarpLandlockedGaps(
     Object.fromEntries(Object.entries(realRef).map(([id, d]) => [id, { d }])),
   )

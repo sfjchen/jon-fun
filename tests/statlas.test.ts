@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { statlasForDay } from '../src/lib/daily/statlas'
 import {
   STATLAS_MAX_SCORE,
   STATLAS_NORTH_DURATION_MS,
@@ -211,4 +212,136 @@ test('Statlas two-finger pinch keeps held point anchored through pan/zoom and wa
   })
   assert.equal(state.twisting, true)
   assert.ok(Math.abs(statlasNorthRoll(bigTwist.front, bigTwist.up)) > 0.2)
+})
+
+test('statlasForDay retries once on timeout or 503 and rejects immediately on 404 or wrong-date payload', async () => {
+  const day = '2026-12-20'
+  const rounds = makeRounds()
+  const sheet = {
+    format: 'publisher-edition/v1' as const,
+    game: 'statlas' as const,
+    editionId: statlasEditionNumber(day),
+    sourceDate: day,
+    sourceUrl: 'https://geographido.com/statlas',
+    payload: {
+      quizRamp: [
+        [0.9, 0.91, 0.98],
+        [0.73, 0.77, 0.98],
+        [0.52, 0.58, 0.94],
+        [0.27, 0.28, 0.7],
+      ],
+      rounds,
+    },
+  }
+  const missingLocal = async () => {
+    const err = new Error('ENOENT') as NodeJS.ErrnoException
+    err.code = 'ENOENT'
+    throw err
+  }
+
+  let timeoutCalls = 0
+  const afterTimeout = await statlasForDay(day, {
+    readLocal: missingLocal,
+    retryDelayMs: 0,
+    fetchImpl: async () => {
+      timeoutCalls++
+      if (timeoutCalls === 1) throw new DOMException('The operation timed out', 'TimeoutError')
+      return new Response(JSON.stringify(sheet), { status: 200, headers: { 'content-type': 'application/json' } })
+    },
+  })
+  assert.equal(timeoutCalls, 2)
+  assert.equal(afterTimeout.date, day)
+  assert.equal(afterTimeout.editionId, 23)
+  assert.equal(afterTimeout.rounds.length, 5)
+
+  let transient503Calls = 0
+  const after503 = await statlasForDay(day, {
+    readLocal: missingLocal,
+    retryDelayMs: 0,
+    fetchImpl: async () => {
+      transient503Calls++
+      if (transient503Calls === 1) return new Response('Service Unavailable', { status: 503 })
+      return new Response(JSON.stringify(sheet), { status: 200, headers: { 'content-type': 'application/json' } })
+    },
+  })
+  assert.equal(transient503Calls, 2)
+  assert.equal(after503.date, day)
+
+  let notFoundCalls = 0
+  await assert.rejects(
+    () =>
+      statlasForDay(day, {
+        readLocal: missingLocal,
+        retryDelayMs: 0,
+        fetchImpl: async () => {
+          notFoundCalls++
+          return new Response('Not Found', { status: 404 })
+        },
+      }),
+    /Statlas edition for this date is not released yet/,
+  )
+  assert.equal(notFoundCalls, 1)
+
+  let wrongDateCalls = 0
+  await assert.rejects(
+    () =>
+      statlasForDay(day, {
+        readLocal: missingLocal,
+        retryDelayMs: 0,
+        fetchImpl: async () => {
+          wrongDateCalls++
+          return new Response(JSON.stringify({ ...sheet, sourceDate: '2026-12-19' }), {
+            status: 200,
+            headers: { 'content-type': 'application/json' },
+          })
+        },
+      }),
+    /Publisher returned a different edition/,
+  )
+  assert.equal(wrongDateCalls, 1)
+
+  let repeatedTimeoutCalls = 0
+  await assert.rejects(
+    () =>
+      statlasForDay(day, {
+        readLocal: missingLocal,
+        retryDelayMs: 0,
+        fetchImpl: async () => {
+          repeatedTimeoutCalls++
+          throw new DOMException('The operation timed out', 'TimeoutError')
+        },
+      }),
+    /Could not load Statlas edition \(request timed out\)/,
+  )
+  assert.equal(repeatedTimeoutCalls, 2)
+
+  let repeated503Calls = 0
+  await assert.rejects(
+    () =>
+      statlasForDay(day, {
+        readLocal: missingLocal,
+        retryDelayMs: 0,
+        fetchImpl: async () => {
+          repeated503Calls++
+          return new Response('Service Unavailable', { status: 503 })
+        },
+      }),
+    /Could not load Statlas edition/,
+  )
+  assert.equal(repeated503Calls, 2)
+
+  let forbiddenCalls = 0
+  await assert.rejects(
+    () =>
+      statlasForDay(day, {
+        readLocal: missingLocal,
+        retryDelayMs: 0,
+        fetchImpl: async () => {
+          forbiddenCalls++
+          return new Response('Forbidden', { status: 403 })
+        },
+      }),
+    /Could not load Statlas edition/,
+  )
+  assert.equal(forbiddenCalls, 1)
 })

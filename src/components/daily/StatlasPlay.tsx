@@ -1119,10 +1119,13 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   const tipRef = useRef<HTMLDivElement | null>(null)
   const verdictRef = useRef<HTMLDivElement | null>(null)
   const nextBtnRef = useRef<HTMLButtonElement | null>(null)
+  const toggleBtnRef = useRef<HTMLButtonElement | null>(null)
+  const firstChoiceBtnRef = useRef<HTMLButtonElement | null>(null)
   const modalRef = useRef<HTMLDivElement | null>(null)
   const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null)
   const scoreBtnRef = useRef<HTMLButtonElement | null>(null)
   const focusNextRef = useRef(false)
+  const focusRoundRef = useRef(false)
   const [foldOpen, setFoldOpen] = useState(() => initialPicks.length >= STATLAS_ROUNDS)
   const [copied, setCopied] = useState(false)
   const [shareFallback, setShareFallback] = useState<string | null>(null)
@@ -1225,12 +1228,22 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   const score = correctCount * STATLAS_POINTS_PER_ROUND
 
   useEffect(() => {
-    if (!focusNextRef.current || !answered || done) return
-    focusNextRef.current = false
-    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    nextBtnRef.current?.focus({ preventScroll: true })
-    verdictRef.current?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
-  }, [answered, done, roundIdx])
+    if (focusNextRef.current && answered && !done) {
+      focusNextRef.current = false
+      const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      nextBtnRef.current?.focus({ preventScroll: true })
+      verdictRef.current?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
+      return
+    }
+    if (focusRoundRef.current && !answered && !done) {
+      focusRoundRef.current = false
+      const raf = requestAnimationFrame(() => {
+        const target = isNarrowFold ? toggleBtnRef.current : firstChoiceBtnRef.current
+        target?.focus({ preventScroll: true })
+      })
+      return () => cancelAnimationFrame(raf)
+    }
+  }, [answered, done, isNarrowFold, roundIdx])
 
   const choose = useCallback(
     (choiceId: string) => {
@@ -1330,9 +1343,11 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
             <div>
               <h2>Which statistic raised this globe?</h2>
               <button
+                ref={toggleBtnRef}
                 type="button"
                 className="sg-btn sg-toggle"
                 aria-expanded={foldOpen}
+                aria-controls="sg-fold"
                 onClick={() => {
                   if (foldOpen) {
                     setInfoStat(null)
@@ -1343,14 +1358,14 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
               >
                 {foldOpen ? 'Hide choices' : 'Show choices'}
               </button>
-              <div className="sg-fold">
+              <div id="sg-fold" className="sg-fold">
                 <div
                   className="sg-fold-in"
                   inert={isNarrowFold && !foldOpen}
                   aria-hidden={isNarrowFold && !foldOpen ? true : undefined}
                 >
                   <div className="sg-choices">
-                    {currentRound!.choices.map((choice) => {
+                    {currentRound!.choices.map((choice, choiceIdx) => {
                       const isAnswer = choice.id === currentRound!.answer.id
                       const isPicked = choice.id === currentPick
                       const stateClass = !answered
@@ -1363,6 +1378,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                       return (
                         <div key={choice.id} className={`sg-choice ${stateClass}`}>
                           <button
+                            ref={choiceIdx === 0 ? firstChoiceBtnRef : undefined}
                             type="button"
                             disabled={answered}
                             onClick={() => choose(choice.id)}
@@ -1427,6 +1443,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                       type="button"
                       onClick={() => {
                         if (roundIdx + 1 < STATLAS_ROUNDS) {
+                          focusRoundRef.current = true
                           setRoundIdx((i) => i + 1)
                           setInfoStat(null)
                           setHoverTip(null)

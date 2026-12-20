@@ -48,7 +48,7 @@ const CONTINENT_VAR: Record<string, string> = {
   Oceania: 'var(--wc-oceania)',
 }
 
-const MAX_ZOOM = 20
+const MAX_ZOOM = 50
 const DRAG_SLOP = 4
 const RUN_EVENT = 'sfjc-ww-run'
 const EMPTY_PICKS: number[] = []
@@ -241,19 +241,24 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     setViewState(null)
   }, [])
 
-  const zoomAt = useCallback(
-    (factor: number, cx: number, cy: number) => {
+  const zoomAtFraction = useCallback(
+    (factor: number, fx: number, fy: number) => {
       if (!round) return
       setViewState((prev) => {
         const curZoom = prev && prev.roundNum === round.number ? prev.zoom : 1
         const cur = prev && prev.roundNum === round.number ? viewBoxForCamera(home, prev.cx, prev.cy, curZoom) : home
         const nextZoom = Math.min(MAX_ZOOM, Math.max(1, curZoom / factor))
         if (nextZoom <= 1.001) return null
+        const anchorX = cur.x + fx * cur.w
+        const anchorY = cur.y + fy * cur.h
         const nextW = home.w / nextZoom
         const nextH = home.h / nextZoom
-        const fx = (cx - cur.x) / cur.w
-        const fy = (cy - cur.y) / cur.h
-        const nextBox = viewBoxForCamera(home, cx - fx * nextW + nextW / 2, cy - fy * nextH + nextH / 2, nextZoom)
+        const nextBox = viewBoxForCamera(
+          home,
+          anchorX - fx * nextW + nextW / 2,
+          anchorY - fy * nextH + nextH / 2,
+          nextZoom,
+        )
         return {
           roundNum: round.number,
           cx: nextBox.x + nextBox.w / 2,
@@ -263,6 +268,13 @@ export default function WorldWarpPlay({ puzzle }: Props) {
       })
     },
     [home, round],
+  )
+
+  const zoomAt = useCallback(
+    (factor: number) => {
+      zoomAtFraction(factor, 0.5, 0.5)
+    },
+    [zoomAtFraction],
   )
 
   const clientToSvg = useCallback(
@@ -295,12 +307,14 @@ export default function WorldWarpPlay({ puzzle }: Props) {
       e.preventDefault()
       const px = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1)
       const step = Math.max(-100, Math.min(100, px)) / 400
-      const [mx, my] = clientToSvg(e.clientX, e.clientY)
-      zoomAt(Math.exp(step), mx, my)
+      const rect = svgRef.current?.getBoundingClientRect()
+      const fx = rect && rect.width > 0 ? Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) : 0.5
+      const fy = rect && rect.height > 0 ? Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)) : 0.5
+      zoomAtFraction(Math.exp(step), fx, fy)
     }
     panel.addEventListener('wheel', onWheel, { passive: false })
     return () => panel.removeEventListener('wheel', onWheel)
-  }, [clientToSvg, showSummary, zoomAt])
+  }, [showSummary, zoomAtFraction])
 
   const handlePick = useCallback(
     (choiceIdx: number) => {
@@ -410,10 +424,10 @@ export default function WorldWarpPlay({ puzzle }: Props) {
       }
       if (e.key === '+' || e.key === '=') {
         e.preventDefault()
-        zoomAt(1 / 1.5, view.x + view.w / 2, view.y + view.h / 2)
+        zoomAt(1 / 1.5)
       } else if (e.key === '-' || e.key === '_') {
         e.preventDefault()
-        zoomAt(1.5, view.x + view.w / 2, view.y + view.h / 2)
+        zoomAt(1.5)
       } else if (e.key === '0') {
         e.preventDefault()
         resetZoom()
@@ -424,7 +438,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [answered, handleNext, handlePick, hasReference, resetZoom, round, showSummary, view, zoomAt])
+  }, [answered, handleNext, handlePick, hasReference, resetZoom, round, showSummary, zoomAt])
 
   function updateTipPosition(clientX: number, clientY: number) {
     const panel = mapPanelRef.current
@@ -591,9 +605,10 @@ export default function WorldWarpPlay({ puzzle }: Props) {
             }}
             onPointerDown={(e) => {
               const target = e.target as HTMLElement | null
-              if (target?.closest('.ww-map-btns')) return
+              const onButtons = !!target?.closest('.ww-map-btns')
+              if (onButtons && e.pointerType !== 'touch') return
               if (e.pointerType === 'touch') {
-                if (!target?.closest('.ww-country')) {
+                if (!onButtons && !target?.closest('.ww-country')) {
                   setHoveredCountry(null)
                   setTipPos(null)
                 }
@@ -612,7 +627,9 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                   dragRef.current = null
                   return
                 }
+                if (pointersRef.current.size > 2 || onButtons) return
               }
+              if (pinchRef.current) return
               if (e.button !== 0 || !e.isPrimary) return
               dragRef.current = {
                 id: e.pointerId,
@@ -633,14 +650,15 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                 const d = Math.max(1, Math.hypot(a!.x - b!.x, a!.y - b!.y))
                 const nextZoom = Math.min(MAX_ZOOM, Math.max(1, (pinchRef.current.zoom * d) / pinchRef.current.d))
                 const { mx, my } = pinchRef.current
-                setViewState((prev) => {
+                const rect = svgRef.current?.getBoundingClientRect()
+                const mxClient = (a!.x + b!.x) / 2
+                const myClient = (a!.y + b!.y) / 2
+                const fx = rect && rect.width > 0 ? (mxClient - rect.left) / rect.width : 0.5
+                const fy = rect && rect.height > 0 ? (myClient - rect.top) / rect.height : 0.5
+                setViewState(() => {
                   if (nextZoom <= 1.001) return null
-                  const cur =
-                    prev && prev.roundNum === round.number ? viewBoxForCamera(home, prev.cx, prev.cy, prev.zoom) : home
                   const nextW = home.w / nextZoom
                   const nextH = home.h / nextZoom
-                  const fx = (mx - cur.x) / cur.w
-                  const fy = (my - cur.y) / cur.h
                   const nextBox = viewBoxForCamera(
                     home,
                     mx - fx * nextW + nextW / 2,
@@ -692,19 +710,10 @@ export default function WorldWarpPlay({ puzzle }: Props) {
             }}
           >
             <div className="ww-map-btns" aria-label="Map zoom controls">
-              <button
-                type="button"
-                aria-label="Zoom in"
-                onClick={() => zoomAt(1 / 1.5, view.x + view.w / 2, view.y + view.h / 2)}
-              >
+              <button type="button" aria-label="Zoom in" onClick={() => zoomAt(1 / 1.5)}>
                 +
               </button>
-              <button
-                type="button"
-                aria-label="Zoom out"
-                disabled={!isZoomed}
-                onClick={() => zoomAt(1.5, view.x + view.w / 2, view.y + view.h / 2)}
-              >
+              <button type="button" aria-label="Zoom out" disabled={!isZoomed} onClick={() => zoomAt(1.5)}>
                 −
               </button>
               <button type="button" aria-label="Reset map zoom" disabled={!isZoomed} onClick={resetZoom}>
