@@ -552,8 +552,26 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   const formRef = useRef<HTMLFormElement>(null)
   const nextBtnRef = useRef<HTMLButtonElement>(null)
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const timeoutHandledForHop = useRef<number>(-1)
+  const timeoutHandledForHop = useRef<number>(
+    restored.active && restored.active.answers.length > restored.active.hopIndex ? restored.active.hopIndex : -1,
+  )
+  const recordedHopRef = useRef<number>(
+    restored.active && restored.active.answers.length > restored.active.hopIndex ? restored.active.hopIndex : -1,
+  )
+  const advancedHopRef = useRef<number>(-1)
+  const finishSentRef = useRef<boolean>(false)
   const hopEndsAtRef = useRef<number | null>(restored.active?.hopEndsAt ?? null)
+  const hopBaseSecondsRef = useRef<number>(
+    restored.active
+      ? restored.active.answers.length > restored.active.hopIndex
+        ? restored.active.totalSeconds
+        : Math.max(
+            0,
+            restored.active.totalSeconds -
+              (wonderhopsSecondsForMode(restored.active.mode) - restored.active.secondsLeft),
+          )
+      : 0,
+  )
 
   const modeDuration = wonderhopsSecondsForMode(mode)
   const prompts = puzzle.prompts[mode]
@@ -617,7 +635,14 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   }, [completedRuns, markCopied, playDay, playedCount, puzzle.editionId])
 
   const recordHopResult = useCallback(
-    (cleanAnswer: string, hopResult: WonderhopsHopResult) => {
+    (cleanAnswer: string, hopResult: WonderhopsHopResult, overrideLeft?: number, overrideTotal?: number) => {
+      if (recordedHopRef.current === hopIndex) return
+      recordedHopRef.current = hopIndex
+      hopEndsAtRef.current = null
+      const nextLeft = overrideLeft ?? secondsLeft
+      const nextTotal = overrideTotal ?? totalSeconds
+      if (overrideLeft !== undefined) setSecondsLeft(overrideLeft)
+      if (overrideTotal !== undefined) setTotalSeconds(overrideTotal)
       const nextAnswers = [...answers, cleanAnswer]
       setAnswers(nextAnswers)
       setResults((prev) => [...prev, hopResult])
@@ -630,17 +655,32 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
           mode,
           answers: nextAnswers,
           revealing: true,
-          secondsLeft,
-          totalSeconds,
+          secondsLeft: nextLeft,
+          totalSeconds: nextTotal,
         },
       })
     },
-    [answers, completedRuns, firstMode, mode, secondsLeft, storageKey, totalSeconds],
+    [answers, completedRuns, firstMode, hopIndex, mode, secondsLeft, storageKey, totalSeconds],
+  )
+
+  const triggerHopTimeout = useCallback(
+    (overrideTotal?: number) => {
+      if (!currentPrompt || finished || revealingHop) return
+      if (timeoutHandledForHop.current === hopIndex || recordedHopRef.current === hopIndex) return
+      timeoutHandledForHop.current = hopIndex
+      const timeoutResult = scoreWonderhopsAnswer(currentPrompt, mode, '')
+      recordHopResult('', timeoutResult, 0, overrideTotal ?? hopBaseSecondsRef.current + modeDuration)
+    },
+    [currentPrompt, finished, hopIndex, mode, modeDuration, recordHopResult, revealingHop],
   )
 
   const advanceFromReveal = useCallback(() => {
-    if (!revealingHop || finished) return
+    if (!revealingHop || finished || advancedHopRef.current === hopIndex) return
     if (hopIndex + 1 >= WONDERHOPS_ROUNDS) {
+      if (finishSentRef.current) return
+      advancedHopRef.current = hopIndex
+      finishSentRef.current = true
+      hopEndsAtRef.current = null
       setFinished(true)
       const finalReplay = replayWonderhops(mode, answers, prompts)
       const solved = finalReplay.hops.filter((h) => h.score > 0).length
@@ -670,9 +710,11 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
         })
       }
     } else {
+      advancedHopRef.current = hopIndex
       const duration = wonderhopsSecondsForMode(mode)
       const nextEndsAt = Date.now() + duration * 1000
       hopEndsAtRef.current = nextEndsAt
+      hopBaseSecondsRef.current = totalSeconds
       setHopIndex((i) => i + 1)
       setSecondsLeft(duration)
       setInput('')
@@ -724,24 +766,43 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
     })
   }, [answers, completedRuns, finished, firstMode, mode, revealingHop, secondsLeft, started, storageKey, totalSeconds])
 
-  // Tick 1-second countdown only while actively answering (paused during reveal)
+  // Drive live countdown from the stored deadline so tab suspension cannot extend the hop clock
   useEffect(() => {
     if (!started || finished || revealingHop) return
-    const timer = window.setInterval(() => {
-      setTotalSeconds((s) => s + 1)
-      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0))
-    }, 1000)
-    return () => window.clearInterval(timer)
-  }, [started, finished, revealingHop, hopIndex, mode])
+    if (hopEndsAtRef.current === null) {
+      hopEndsAtRef.current = Date.now() + modeDuration * 1000
+    }
+    const syncClock = () => {
+      const endsAt = hopEndsAtRef.current
+      if (endsAt === null) return
+      const remainingMs = Math.max(0, endsAt - Date.now())
+      const nextLeft = Math.ceil(remainingMs / 1000)
+      const nextTotal = hopBaseSecondsRef.current + (modeDuration - nextLeft)
+      setSecondsLeft((prev) => (prev === nextLeft ? prev : nextLeft))
+      setTotalSeconds((prev) => (prev === nextTotal ? prev : nextTotal))
+    }
+    syncClock()
+    const timer = window.setInterval(syncClock, 250)
+    const remainingMs = Math.max(0, hopEndsAtRef.current - Date.now())
+    const expiryTimer = window.setTimeout(syncClock, remainingMs)
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') syncClock()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('focus', syncClock)
+    return () => {
+      window.clearInterval(timer)
+      window.clearTimeout(expiryTimer)
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('focus', syncClock)
+    }
+  }, [started, finished, revealingHop, hopIndex, mode, modeDuration])
 
   // Handle hop timeout exactly once when secondsLeft reaches 0
   useEffect(() => {
-    if (!started || finished || revealingHop || secondsLeft > 0 || !currentPrompt) return
-    if (timeoutHandledForHop.current === hopIndex) return
-    timeoutHandledForHop.current = hopIndex
-    const timeoutResult = scoreWonderhopsAnswer(currentPrompt, mode, '')
-    recordHopResult('', timeoutResult)
-  }, [currentPrompt, finished, hopIndex, mode, recordHopResult, revealingHop, secondsLeft, started])
+    if (!started || finished || revealingHop || secondsLeft > 0) return
+    triggerHopTimeout()
+  }, [finished, revealingHop, secondsLeft, started, triggerHopTimeout])
 
   useEffect(() => {
     if (!started || finished) return
@@ -754,7 +815,11 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       const saved = completedRuns[targetMode]
       if (!saved) return
       hopEndsAtRef.current = null
+      hopBaseSecondsRef.current = saved.seconds
       timeoutHandledForHop.current = -1
+      recordedHopRef.current = -1
+      advancedHopRef.current = -1
+      finishSentRef.current = true
       setMode(targetMode)
       setStarted(true)
       setHopIndex(WONDERHOPS_ROUNDS - 1)
@@ -781,7 +846,11 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       const duration = wonderhopsSecondsForMode(nextMode)
       const nextEndsAt = Date.now() + duration * 1000
       hopEndsAtRef.current = nextEndsAt
+      hopBaseSecondsRef.current = 0
       timeoutHandledForHop.current = -1
+      recordedHopRef.current = -1
+      advancedHopRef.current = -1
+      finishSentRef.current = false
       setMode(nextMode)
       setStarted(true)
       setHopIndex(0)
@@ -811,7 +880,16 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   )
 
   function submitHop() {
-    if (!currentPrompt || finished || revealingHop) return
+    if (!currentPrompt || finished || revealingHop || recordedHopRef.current === hopIndex) return
+    const now = Date.now()
+    const endsAt = hopEndsAtRef.current
+    if (secondsLeft <= 0 || (endsAt !== null && now >= endsAt)) {
+      const expiredTotal = hopBaseSecondsRef.current + modeDuration
+      setSecondsLeft(0)
+      setTotalSeconds(expiredTotal)
+      triggerHopTimeout(expiredTotal)
+      return
+    }
     const trimmed = input.trim()
     if (!trimmed) {
       setRejectionMsg('Type an answer before submitting.')
@@ -835,7 +913,10 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       inputRef.current?.focus()
       return
     }
-    recordHopResult(trimmed, hopResult)
+    const remainingMs = endsAt !== null ? Math.max(0, endsAt - now) : secondsLeft * 1000
+    const exactLeft = Math.ceil(remainingMs / 1000)
+    const exactTotal = endsAt !== null ? hopBaseSecondsRef.current + (modeDuration - exactLeft) : totalSeconds
+    recordHopResult(trimmed, hopResult, exactLeft, exactTotal)
   }
 
   if (!started) {

@@ -242,6 +242,72 @@ test('pyralinksForDay keeps missing dates unavailable', async () => {
   await assert.rejects(() => pyralinksForDay('1999-01-01'), /not released|could not load/i)
 })
 
+test('pyralinksForDay recovers from transient timeout and 503 archive failures on the same request and keeps missing dates unavailable', async () => {
+  const day = '2099-03-04'
+  const origFetch = globalThis.fetch
+  const fullSheet = {
+    format: 'publisher-edition/v1',
+    game: 'pyralinks',
+    editionId: day,
+    sourceDate: day,
+    sourceUrl: 'https://www.pyralinks.com/',
+    payload: {
+      category: WORD_PUZZLE.category,
+      nodes: WORD_PUZZLE.nodes,
+    },
+  }
+  try {
+    // 1. Timeout on attempt 1, then same-date recovery on attempt 2
+    let calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      if (calls === 1) throw new DOMException('The operation was aborted due to timeout', 'TimeoutError')
+      return new Response(JSON.stringify(fullSheet), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    }
+    const recoveredTimeout = await pyralinksForDay(day)
+    assert.equal(calls, 2)
+    assert.equal(recoveredTimeout.day, day)
+    assert.equal(recoveredTimeout.nodes.length, 15)
+
+    // 2. 503 on attempt 1, then same-date recovery on attempt 2
+    calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      if (calls === 1) return new Response('Service Unavailable', { status: 503 })
+      return new Response(JSON.stringify(fullSheet), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    }
+    const recovered503 = await pyralinksForDay(day)
+    assert.equal(calls, 2)
+    assert.equal(recovered503.day, day)
+
+    // 3. Missing date (404) stays unavailable without pointless retries
+    calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      return new Response('Not Found', { status: 404 })
+    }
+    await assert.rejects(() => pyralinksForDay('2099-03-05'), /not released yet/i)
+    assert.equal(calls, 1)
+
+    // 4. Repeated timeouts fail cleanly as unavailable
+    calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      throw new DOMException('The operation was aborted due to timeout', 'TimeoutError')
+    }
+    await assert.rejects(() => pyralinksForDay('2099-03-06'), /could not load pyralinks edition/i)
+    assert.equal(calls, 3)
+  } finally {
+    globalThis.fetch = origFetch
+  }
+})
+
 test('pyralinksLinkStates and formatPyralinksShare distinguish first-guess, later-guess, and wrong links', () => {
   const all14 = Array.from({ length: 14 }, (_, i) => i + 1)
 

@@ -5,6 +5,49 @@ import { pyralinksEdition, validatePublisherEdition } from '@/lib/publisher-edit
 import { readPublisherEdition } from '@/lib/publisher-editions/local'
 import { supabaseAdmin } from '@/lib/supabase'
 
+const ARCHIVE_BASE = 'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/pyralinks/'
+const ARCHIVE_ATTEMPTS = 3
+const ARCHIVE_RETRY_DELAYS_MS = [150, 350]
+
+/** Returns whether an archive HTTP status is transient and worth retrying on the same request. */
+function isTransientArchiveStatus(status: number): boolean {
+  return status === 408 || status === 429 || status >= 500
+}
+
+/** Fetches and validates the archived Pyralinks edition, retrying transient network, timeout, and 5xx failures. */
+async function fetchArchivePyralinks(day: string): Promise<{
+  status: number | null
+  edition: ReturnType<typeof validatePublisherEdition> | null
+}> {
+  const url = `${ARCHIVE_BASE}${day}.json`
+  let lastStatus: number | null = null
+
+  for (let attempt = 0; attempt < ARCHIVE_ATTEMPTS; attempt += 1) {
+    if (attempt > 0) {
+      await new Promise((resolve) => setTimeout(resolve, ARCHIVE_RETRY_DELAYS_MS[attempt - 1] ?? 350))
+    }
+    let response: Response
+    let raw: unknown
+    try {
+      response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+      lastStatus = response.status
+      if (!response.ok) {
+        if (!isTransientArchiveStatus(response.status)) {
+          return { status: response.status, edition: null }
+        }
+        continue
+      }
+      raw = await response.json()
+    } catch {
+      lastStatus = null
+      continue
+    }
+    return { status: response.status, edition: validatePublisherEdition('pyralinks', day, raw) }
+  }
+
+  return { status: lastStatus, edition: null }
+}
+
 /** Reads a validated Pyralinks snapshot from Supabase `daily_game_content` when configured. */
 async function readSupabasePyralinks(day: string) {
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.NEXT_PUBLIC_SUPABASE_URL) return null
@@ -36,26 +79,34 @@ async function readSupabasePyralinks(day: string) {
 /** Returns the requested dated Pyralinks sheet, or throws when unavailable. */
 export async function pyralinksForDay(day: string) {
   if (!validDay(day)) throw new Error('Invalid Pyralinks date')
-  const edition = await readPublisherEdition('pyralinks', day).catch(async (error: NodeJS.ErrnoException) => {
-    if (error.code !== 'ENOENT') throw error
-    const url = 'https://raw.githubusercontent.com/sfjchen/jon-fun/publisher-archive/pyralinks/' + day + '.json'
-    const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) }).catch(() => null)
-    if (response?.ok) {
-      return validatePublisherEdition('pyralinks', day, await response.json())
+
+  try {
+    const localEdition = await readPublisherEdition('pyralinks', day)
+    const parsed = pyralinksEdition.parse(localEdition.payload)
+    return {
+      day: localEdition.sourceDate,
+      editionId: localEdition.editionId,
+      ...parsed,
     }
-    const stored = await readSupabasePyralinks(day).catch(() => null)
-    if (stored) return stored
-    if (!response) throw new Error('Could not load Pyralinks edition')
-    if (response.status === 404) throw new Error('Pyralinks edition for this date is not released yet')
-    throw new Error('Could not load Pyralinks edition')
-  })
-  if ('nodes' in edition) return edition
-  const parsed = pyralinksEdition.parse(edition.payload)
-  return {
-    day: edition.sourceDate,
-    editionId: edition.editionId,
-    ...parsed,
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
   }
+
+  const archive = await fetchArchivePyralinks(day)
+  if (archive.edition) {
+    const parsed = pyralinksEdition.parse(archive.edition.payload)
+    return {
+      day: archive.edition.sourceDate,
+      editionId: archive.edition.editionId,
+      ...parsed,
+    }
+  }
+
+  const stored = await readSupabasePyralinks(day).catch(() => null)
+  if (stored) return stored
+
+  if (archive.status === 404) throw new Error('Pyralinks edition for this date is not released yet')
+  throw new Error('Could not load Pyralinks edition')
 }
 
 export type PyralinksSheet = Awaited<ReturnType<typeof pyralinksForDay>>
