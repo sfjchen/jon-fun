@@ -957,6 +957,8 @@ test('Wonderhops opens recovered Dec 19 edition with 4 directions and keeps miss
     await page.goto('/games/wonderhops?d=2099-03-05')
     await expect(page.getByText(/not released yet/i)).toBeVisible()
     await expect(page.getByRole('button', { name: 'Try again', exact: true })).toBeVisible()
+    await expect(page.locator('h1')).toHaveText('Wonderhop')
+    await expect(page).toHaveTitle(/Wonderhop\b/)
 
     // Simulate one transient 503 on the API, then recover on retry and show all 4 daily directions
     let failedOnce = false
@@ -971,10 +973,32 @@ test('Wonderhops opens recovered Dec 19 edition with 4 directions and keeps miss
     await page.goto('/games/wonderhops?d=2026-12-19')
     await expect(page.getByText('Temporary 503')).toBeVisible()
     await page.getByRole('button', { name: 'Try again', exact: true }).click()
-    await expect(page.getByTestId('wonderhops-start-sky')).toBeVisible()
-    await expect(page.getByTestId('wonderhops-start-abyss')).toBeVisible()
-    await expect(page.getByTestId('wonderhops-start-past')).toBeVisible()
-    await expect(page.getByTestId('wonderhops-start-future')).toBeVisible()
+    await expect(page.locator('h1')).toHaveText('Wonderhop')
+    const titleFont = await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)
+    expect(titleFont).toContain('Pixelify Sans')
+    const bodyFont = await page
+      .locator('[data-game-theme="wonderhops"]')
+      .evaluate((el) => getComputedStyle(el).fontFamily)
+    expect(bodyFont).toContain('IBM Plex Mono')
+    for (const mode of ['sky', 'abyss', 'past', 'future'] as const) {
+      const btn = page.getByTestId(`wonderhops-start-${mode}`)
+      await expect(btn).toBeVisible()
+      const box = await btn.boundingBox()
+      expect(box).not.toBeNull()
+      expect(box!.width).toBeGreaterThan(80)
+      expect(box!.height).toBeGreaterThan(80)
+      expect(box!.x).toBeGreaterThanOrEqual(0)
+      expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width)
+      expect(box!.y).toBeGreaterThanOrEqual(0)
+      expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height)
+    }
+    await page.getByTestId('wonderhops-start-sky').click()
+    await expect(page.getByText('Sky · Hop 1/7')).toBeVisible()
+    await page.evaluate(() => {
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith('wonderhops:')) localStorage.removeItem(key)
+      }
+    })
     await page.unroute(routePattern)
   }
 })

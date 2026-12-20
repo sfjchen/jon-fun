@@ -13,18 +13,36 @@ const ARCHIVE_ATTEMPTS = 3
 const ARCHIVE_RETRY_DELAYS_MS = [150, 350]
 const ARCHIVE_ATTEMPT_TIMEOUT_MS = 3500
 const ARCHIVE_BUDGET_MS = 6000
+const ARCHIVE_BODY_TOTAL_TIMEOUT_MS = 20000
+const SUPABASE_FALLBACK_TIMEOUT_MS = 2500
 
 /** Returns whether an archive HTTP status is transient and worth retrying on the same request. */
 function isTransientArchiveStatus(status: number): boolean {
   return status === 408 || status === 429 || status >= 500
 }
 
-/** Fetches an archive URL with a strict wall-clock timeout even if the underlying fetch ignores AbortSignal. */
-async function fetchArchiveResponse(url: string, timeoutMs: number): Promise<Response> {
-  const controller = new AbortController()
+/** Races a promise against a wall-clock timeout and always clears the timer. */
+function withTimeout<T>(promise: Promise<T>, timeoutMs: number, fallback: T): Promise<T> {
+  promise.catch(() => {})
+  if (timeoutMs <= 0) return Promise.resolve(fallback)
   let timer: ReturnType<typeof setTimeout> | null = null
-  const fetchPromise = fetch(url, { cache: 'no-store', signal: controller.signal })
-  fetchPromise.catch(() => {})
+  const timeoutPromise = new Promise<T>((resolve) => {
+    timer = setTimeout(() => resolve(fallback), timeoutMs)
+  })
+  return Promise.race([promise, timeoutPromise]).finally(() => {
+    if (timer !== null) clearTimeout(timer)
+  })
+}
+
+/** Races an async step against a timeout and aborts the shared fetch controller if it expires. */
+function raceAbortTimeout<T>(promise: Promise<T>, timeoutMs: number, controller: AbortController): Promise<T> {
+  promise.catch(() => {})
+  if (timeoutMs <= 0) {
+    const err = new DOMException('The operation was aborted due to timeout', 'TimeoutError')
+    controller.abort(err)
+    return Promise.reject(err)
+  }
+  let timer: ReturnType<typeof setTimeout> | null = null
   const timeoutPromise = new Promise<never>((_, reject) => {
     timer = setTimeout(() => {
       const err = new DOMException('The operation was aborted due to timeout', 'TimeoutError')
@@ -32,11 +50,67 @@ async function fetchArchiveResponse(url: string, timeoutMs: number): Promise<Res
       reject(err)
     }, timeoutMs)
   })
-  try {
-    return await Promise.race([fetchPromise, timeoutPromise])
-  } finally {
+  return Promise.race([promise, timeoutPromise]).finally(() => {
     if (timer !== null) clearTimeout(timer)
+  })
+}
+
+/** Reads and parses a JSON response body with an idle-chunk timeout and a total transfer ceiling. */
+async function readResponseJson(
+  response: Response,
+  controller: AbortController,
+  idleTimeoutMs: number,
+  bodyDeadline: number,
+): Promise<unknown> {
+  if (!response.body) {
+    return raceAbortTimeout(response.json(), Math.min(idleTimeoutMs, bodyDeadline - Date.now()), controller)
   }
+  const reader = response.body.getReader()
+  const chunks: Uint8Array[] = []
+  let totalBytes = 0
+  try {
+    while (true) {
+      const stepTimeout = Math.min(idleTimeoutMs, bodyDeadline - Date.now())
+      const result = await raceAbortTimeout(reader.read(), stepTimeout, controller)
+      if (result.done) break
+      if (result.value) {
+        chunks.push(result.value)
+        totalBytes += result.value.byteLength
+      }
+    }
+  } catch (err) {
+    await reader.cancel(err).catch(() => {})
+    throw err
+  } finally {
+    reader.releaseLock()
+  }
+  const merged = new Uint8Array(totalBytes)
+  let offset = 0
+  for (const chunk of chunks) {
+    merged.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  return JSON.parse(new TextDecoder().decode(merged))
+}
+
+/** Fetches an archive URL and reads its JSON body with bounded header, idle-stream, and total timeouts. */
+async function fetchArchiveJson(
+  url: string,
+  headerTimeoutMs: number,
+  idleTimeoutMs: number,
+): Promise<{ status: number; ok: boolean; raw?: unknown }> {
+  const controller = new AbortController()
+  const response = await raceAbortTimeout(
+    fetch(url, { cache: 'no-store', signal: controller.signal }),
+    headerTimeoutMs,
+    controller,
+  )
+  if (!response.ok) {
+    await response.body?.cancel().catch(() => {})
+    return { status: response.status, ok: false }
+  }
+  const raw = await readResponseJson(response, controller, idleTimeoutMs, Date.now() + ARCHIVE_BODY_TOTAL_TIMEOUT_MS)
+  return { status: response.status, ok: true, raw }
 }
 
 /** Fetches and validates the archived Wonderhops edition within a bounded retry budget. */
@@ -46,6 +120,7 @@ async function fetchArchiveWonderhops(
 ): Promise<{
   status: number | null
   edition: ReturnType<typeof validatePublisherEdition> | null
+  validationError?: Error
 }> {
   const url = `${ARCHIVE_BASE}${day}.json`
   const deadline = Date.now() + ARCHIVE_BUDGET_MS
@@ -63,22 +138,29 @@ async function fetchArchiveWonderhops(
     if (remaining <= 0) break
     const attemptTimeout = Math.min(ARCHIVE_ATTEMPT_TIMEOUT_MS, remaining)
     const startedAt = Date.now()
-    let response: Response
+    let fetched: { status: number; ok: boolean; raw?: unknown }
     try {
-      response = await fetchArchiveResponse(url, attemptTimeout)
-      lastStatus = response.status
-      if (!response.ok) {
-        if (!isTransientArchiveStatus(response.status)) {
-          return { status: response.status, edition: null }
-        }
-        continue
-      }
-      const raw: unknown = await response.json()
-      return { status: response.status, edition: validatePublisherEdition('wonderhops', day, raw) }
+      fetched = await fetchArchiveJson(url, attemptTimeout, attemptTimeout)
     } catch {
       lastStatus = null
       if (Date.now() - startedAt >= attemptTimeout && hasFallbackReady?.()) break
       continue
+    }
+    lastStatus = fetched.status
+    if (!fetched.ok) {
+      if (!isTransientArchiveStatus(fetched.status)) {
+        return { status: fetched.status, edition: null }
+      }
+      continue
+    }
+    try {
+      return { status: fetched.status, edition: validatePublisherEdition('wonderhops', day, fetched.raw) }
+    } catch (error) {
+      return {
+        status: fetched.status,
+        edition: null,
+        validationError: error instanceof Error ? error : new Error('Invalid Wonderhop archive edition'),
+      }
     }
   }
 
@@ -95,10 +177,11 @@ async function readSupabaseWonderhops(day: string) {
     .eq('source_day', day)
     .maybeSingle()
   if (error || !data?.payload) return null
-  const raw = data.payload as { format?: string }
+  const raw = data.payload as { format?: string; sourceDate?: unknown }
   if (raw.format === 'publisher-edition/v1') {
     return validatePublisherEdition('wonderhops', day, raw)
   }
+  if (typeof raw.sourceDate === 'string' && raw.sourceDate !== day) return null
   const parsed = wonderhopsEdition.safeParse(raw)
   if (!parsed.success) return null
   return {
@@ -141,15 +224,17 @@ export async function wonderhopsForDay(day: string) {
 
   let fallbackComplete: ReturnType<typeof extractCompleteEdition> | null = null
   let fallbackSeedOnly = false
-  const supabasePromise = readSupabaseWonderhops(day)
-    .catch(() => null)
-    .then((stored) => {
-      if (!stored) return null
-      const complete = extractCompleteEdition(stored)
-      if (complete) fallbackComplete = complete
-      else fallbackSeedOnly = true
-      return stored
-    })
+  const supabasePromise = withTimeout(
+    readSupabaseWonderhops(day).catch(() => null),
+    SUPABASE_FALLBACK_TIMEOUT_MS,
+    null,
+  ).then((stored) => {
+    if (!stored) return null
+    const complete = extractCompleteEdition(stored)
+    if (complete) fallbackComplete = complete
+    else fallbackSeedOnly = true
+    return stored
+  })
 
   const archive = await fetchArchiveWonderhops(day, () => fallbackComplete !== null)
   if (archive.edition) {
@@ -165,6 +250,7 @@ export async function wonderhopsForDay(day: string) {
   if (sawSeedOnly) {
     throw new Error('Wonderhops edition for this date is waiting on a verified publisher prompt source')
   }
+  if (archive.validationError) throw archive.validationError
   if (archive.status === 404) throw new Error('Wonderhops edition for this date is not released yet')
   throw new Error('Could not load Wonderhops edition')
 }

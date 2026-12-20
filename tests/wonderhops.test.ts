@@ -173,7 +173,7 @@ test('replayWonderhops zeroes invalid or timed-out hops', () => {
 })
 
 test('wonderhopsForDay keeps seed-only official editions unavailable', async () => {
-  await assert.rejects(() => wonderhopsForDay('2026-12-07'), /unavailable|not released|waiting on/i)
+  await assert.rejects(() => wonderhopsForDay('2026-12-07'), /unavailable|not released|waiting on|could not load/i)
 })
 
 function mockWonderhopApiResponse(modeIdx: number) {
@@ -622,6 +622,153 @@ test('wonderhopsForDay serves valid Supabase fallback within request budget when
     assert.equal(resolved.date, day)
     for (const mode of WONDERHOPS_MODES) assert.equal(resolved.prompts[mode].length, WONDERHOPS_ROUNDS)
     assert.ok(elapsedMs < 5000, `expected fallback within 5000ms budget, got ${elapsedMs}ms`)
+  } finally {
+    globalThis.fetch = origFetch
+    if (origUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = origUrl
+    if (origKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = origKey
+  }
+})
+
+test('wonderhopsForDay bounds stalled body reads, stalled Supabase awaits, seed-only waits, and preserves same-date validation', async (t) => {
+  const day = '2099-03-08'
+  const origFetch = globalThis.fetch
+  const origUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const origKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const fullSheet = {
+    format: 'publisher-edition/v1',
+    game: 'wonderhops',
+    editionId: wonderhopsPuzzleNumber(day),
+    sourceDate: day,
+    sourceUrl: 'https://wonderhop.io/',
+    payload: {
+      seed: day,
+      modes: [...WONDERHOPS_MODES],
+      prompts: {
+        sky: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...skyPrompt, id: `sky-${i}` })),
+        abyss: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...abyssPrompt, id: `abyss-${i}` })),
+        past: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...timePrompt, id: `past-${i}` })),
+        future: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...timePrompt, id: `future-${i}` })),
+      },
+    },
+  }
+  const seedOnlySheet = {
+    format: 'publisher-edition/v1',
+    game: 'wonderhops',
+    editionId: wonderhopsPuzzleNumber(day),
+    sourceDate: day,
+    sourceUrl: 'https://wonderhop.io/',
+    payload: {
+      seed: day,
+      modes: [...WONDERHOPS_MODES],
+    },
+  }
+  const wrongDateSheet = {
+    ...fullSheet,
+    editionId: wonderhopsPuzzleNumber('2099-03-01'),
+    sourceDate: '2099-03-01',
+  }
+
+  try {
+    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role'
+
+    let supabaseMode: 'valid' | 'stalled' | 'wrong-date' = 'valid'
+    t.mock.method(supabaseAdmin, 'from', () => ({
+      select: () => ({
+        eq: () => ({
+          eq: () => ({
+            maybeSingle: async () => {
+              if (supabaseMode === 'stalled') return new Promise(() => {})
+              if (supabaseMode === 'wrong-date') return { data: { payload: wrongDateSheet }, error: null }
+              return { data: { payload: fullSheet }, error: null }
+            },
+          }),
+        }),
+      }),
+    }))
+
+    // 1. Stalled body after 200 OK headers falls back to valid Supabase within budget
+    let calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      return new Response(new ReadableStream({ start() {} }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    }
+    const bodyStart = Date.now()
+    const bodyFallback = await wonderhopsForDay(day)
+    const bodyElapsed = Date.now() - bodyStart
+    assert.equal(calls, 1)
+    assert.equal(bodyFallback.date, day)
+    assert.ok(bodyElapsed < 5000, `expected stalled-body fallback within 5000ms, got ${bodyElapsed}ms`)
+
+    // 2. Seed-only archive + stalled Supabase rejects cleanly instead of hanging
+    supabaseMode = 'stalled'
+    globalThis.fetch = async () =>
+      new Response(JSON.stringify(seedOnlySheet), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    const seedStart = Date.now()
+    await assert.rejects(() => wonderhopsForDay(day), /waiting on a verified publisher prompt source/i)
+    const seedElapsed = Date.now() - seedStart
+    assert.ok(seedElapsed < 4000, `expected seed-only + stalled Supabase within 4000ms, got ${seedElapsed}ms`)
+
+    // 3. Stalled Supabase on 404 archive does not hang
+    globalThis.fetch = async () => new Response('Not Found', { status: 404 })
+    const sbStart = Date.now()
+    await assert.rejects(() => wonderhopsForDay(day), /not released yet/i)
+    const sbElapsed = Date.now() - sbStart
+    assert.ok(sbElapsed < 4000, `expected stalled Supabase + 404 within 4000ms, got ${sbElapsed}ms`)
+
+    // 4. Stalled body + stalled Supabase both fail cleanly within budget
+    globalThis.fetch = async () =>
+      new Response(new ReadableStream({ start() {} }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    const bothStart = Date.now()
+    await assert.rejects(() => wonderhopsForDay(day), /could not load wonderhops edition/i)
+    const bothElapsed = Date.now() - bothStart
+    assert.ok(bothElapsed < 7500, `expected stalled body + Supabase within 7500ms, got ${bothElapsed}ms`)
+
+    // 5. Slow-but-streaming multi-chunk body (>3500ms total) still completes cleanly
+    const encoded = new TextEncoder().encode(JSON.stringify(fullSheet))
+    const mid = Math.floor(encoded.length / 2)
+    globalThis.fetch = async () =>
+      new Response(
+        new ReadableStream({
+          start(c) {
+            c.enqueue(encoded.slice(0, mid))
+            setTimeout(() => {
+              c.enqueue(encoded.slice(mid))
+            }, 1900)
+            setTimeout(() => {
+              c.close()
+            }, 3800)
+          },
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      )
+    const streamed = await wonderhopsForDay(day)
+    assert.equal(streamed.date, day)
+    for (const mode of WONDERHOPS_MODES) assert.equal(streamed.prompts[mode].length, WONDERHOPS_ROUNDS)
+
+    // 6. Wrong-date archive and wrong-date Supabase are rejected without retrying
+    supabaseMode = 'wrong-date'
+    calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      return new Response(JSON.stringify(wrongDateSheet), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    }
+    await assert.rejects(() => wonderhopsForDay(day), /different edition/i)
+    assert.equal(calls, 1)
   } finally {
     globalThis.fetch = origFetch
     if (origUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL

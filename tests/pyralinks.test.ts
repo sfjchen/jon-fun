@@ -360,6 +360,126 @@ test('pyralinksForDay serves valid Supabase fallback within request budget when 
   }
 })
 
+test('pyralinksForDay bounds stalled body reads, stalled Supabase awaits, and preserves same-date validation', async (t) => {
+  const day = '2099-03-08'
+  const origFetch = globalThis.fetch
+  const origUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const origKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const fullSheet = {
+    format: 'publisher-edition/v1',
+    game: 'pyralinks',
+    editionId: day,
+    sourceDate: day,
+    sourceUrl: 'https://www.pyralinks.com/',
+    payload: {
+      category: WORD_PUZZLE.category,
+      nodes: WORD_PUZZLE.nodes,
+    },
+  }
+  const wrongDateSheet = {
+    ...fullSheet,
+    editionId: '2099-03-01',
+    sourceDate: '2099-03-01',
+  }
+
+  try {
+    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role'
+
+    // 1. Stalled body after immediate 200 headers falls back to valid Supabase within budget
+    let supabaseMode: 'valid' | 'stalled' | 'wrong-date' = 'valid'
+    t.mock.method(supabaseAdmin, 'from', () => ({
+      select: () => ({
+        eq: () => ({
+          eq: () => ({
+            maybeSingle: async () => {
+              if (supabaseMode === 'stalled') return new Promise(() => {})
+              if (supabaseMode === 'wrong-date') return { data: { payload: wrongDateSheet }, error: null }
+              return { data: { payload: fullSheet }, error: null }
+            },
+          }),
+        }),
+      }),
+    }))
+
+    let calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      return new Response(new ReadableStream({ start() {} }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    }
+    const bodyStart = Date.now()
+    const bodyFallback = await pyralinksForDay(day)
+    const bodyElapsed = Date.now() - bodyStart
+    assert.equal(calls, 1)
+    assert.equal(bodyFallback.day, day)
+    assert.ok(bodyElapsed < 5000, `expected stalled-body fallback within 5000ms, got ${bodyElapsed}ms`)
+
+    // 2. Stalled Supabase on 404 archive does not hang
+    supabaseMode = 'stalled'
+    globalThis.fetch = async () => new Response('Not Found', { status: 404 })
+    const sbStart = Date.now()
+    await assert.rejects(() => pyralinksForDay(day), /not released yet/i)
+    const sbElapsed = Date.now() - sbStart
+    assert.ok(sbElapsed < 4000, `expected stalled Supabase + 404 to finish within 4000ms, got ${sbElapsed}ms`)
+
+    // 3. Stalled body + stalled Supabase both fail cleanly within budget
+    supabaseMode = 'stalled'
+    globalThis.fetch = async () =>
+      new Response(new ReadableStream({ start() {} }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    const bothStart = Date.now()
+    await assert.rejects(() => pyralinksForDay(day), /could not load pyralinks edition/i)
+    const bothElapsed = Date.now() - bothStart
+    assert.ok(bothElapsed < 7500, `expected stalled body + Supabase to abort within 7500ms, got ${bothElapsed}ms`)
+
+    // 4. Slow-but-streaming multi-chunk body (>3500ms total) still completes cleanly
+    const encoded = new TextEncoder().encode(JSON.stringify(fullSheet))
+    const mid = Math.floor(encoded.length / 2)
+    globalThis.fetch = async () =>
+      new Response(
+        new ReadableStream({
+          start(c) {
+            c.enqueue(encoded.slice(0, mid))
+            setTimeout(() => {
+              c.enqueue(encoded.slice(mid))
+            }, 1900)
+            setTimeout(() => {
+              c.close()
+            }, 3800)
+          },
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      )
+    const streamed = await pyralinksForDay(day)
+    assert.equal(streamed.day, day)
+    assert.equal(streamed.nodes.length, 15)
+
+    // 5. Wrong-date archive and wrong-date Supabase are rejected (no retries on 200 mismatch)
+    supabaseMode = 'wrong-date'
+    calls = 0
+    globalThis.fetch = async () => {
+      calls += 1
+      return new Response(JSON.stringify(wrongDateSheet), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    }
+    await assert.rejects(() => pyralinksForDay(day), /different edition/i)
+    assert.equal(calls, 1)
+  } finally {
+    globalThis.fetch = origFetch
+    if (origUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = origUrl
+    if (origKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = origKey
+  }
+})
+
 test('pyralinksLinkStates and formatPyralinksShare distinguish first-guess, later-guess, and wrong links', () => {
   const all14 = Array.from({ length: 14 }, (_, i) => i + 1)
 

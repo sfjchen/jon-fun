@@ -43,7 +43,7 @@ export const GAMES: Record<
   { title: string; url: string; max: number; unit: string; rules: string; lowerIsBetter?: boolean }
 > = {
   wonderhops: {
-    title: 'Wonderhops',
+    title: 'Wonderhop',
     url: '/games/wonderhops',
     max: 700,
     unit: 'pts',
