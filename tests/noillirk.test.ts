@@ -795,13 +795,19 @@ test('Noillirk reports incomplete local answer coverage and imports confirmed ac
   assert.equal(withOnceCov.offBoardEntries, 1)
   assert.equal(withOnceCov.hasAcceptedList, false)
 
-  // A prompt with an explicit `accepted` list (and no higher `distinct` count) reports complete coverage.
-  const fullPrompt = { ...todayPuzzle.prompts[0]!, accepted: ['Inspecteur Clouseau'] }
+  // A partial `accepted` list without explicit `acceptedComplete: true` evidence remains incomplete.
+  const partialAcceptedPrompt = { ...todayPuzzle.prompts[0]!, accepted: ['Inspecteur Clouseau'] }
+  assert.equal(noillirkPromptCoverage(partialAcceptedPrompt).hasAcceptedList, true)
+  assert.equal(noillirkPromptCoverage(partialAcceptedPrompt).offBoardEntries, 1)
+  assert.equal(noillirkPromptCoverage(partialAcceptedPrompt).complete, false)
+
+  // Only explicit `acceptedComplete: true` (and covering `distinct` when known) marks coverage complete.
+  const fullPrompt = { ...partialAcceptedPrompt, acceptedComplete: true }
   assert.equal(noillirkPromptCoverage(fullPrompt).complete, true)
-  assert.equal(noillirkPromptCoverage(fullPrompt).offBoardEntries, 1)
   assert.equal(noillirkPromptCoverage({ ...fullPrompt, distinct: 25 }).complete, false)
 
-  // Live results enrichment attaches confirmed off-board entries and client/server agree on boardVersion.
+  // Live results enrichment attaches confirmed off-board entries even when every prompt already has `once`,
+  // and client/server agree on boardVersion while preserving earlier saved boardVersion scores.
   const day66Edition = {
     format: 'publisher-edition/v1' as const,
     game: 'crowdict' as const,
@@ -812,9 +818,11 @@ test('Noillirk reports incomplete local answer coverage and imports confirmed ac
       prompts: todayPuzzle.prompts.map((p, idx) => ({
         ...p,
         id: `d66-${idx}`,
+        once: idx === 0 ? 'Basiliscus' : null,
       })),
     },
   }
+  const priorVersion = crowdictBoardVersion(day66Edition.payload.prompts)
   const results66 = {
     date: '2026-12-19',
     number: 66,
@@ -824,7 +832,8 @@ test('Noillirk reports incomplete local answer coverage and imports confirmed ac
       text: p.text,
       top: [{ name: p.board![0]!.canonical, count: 500, share: 50 }],
       once: idx === 0 ? 'Basiliscus' : null,
-      ...(idx === 0 ? { accepted: ['Basiliscus', 'Father Brown'] } : {}),
+      ...(idx === 0 ? { accepted: ['Basiliscus', 'Father Brown'], acceptedComplete: true } : {}),
+      ...(idx === 2 ? { accepted: ['Skopje'] } : {}),
     })),
   }
 
@@ -835,20 +844,46 @@ test('Noillirk reports incomplete local answer coverage and imports confirmed ac
   })
 
   const loaded = await noillirkForDay('2026-12-19')
+  assert.notEqual(loaded.boardVersion, priorVersion)
   assert.equal(noillirkPromptCoverage(loaded.prompts[0]!).complete, true)
+  assert.equal(noillirkPromptCoverage(loaded.prompts[2]!).hasAcceptedList, true)
+  assert.equal(noillirkPromptCoverage(loaded.prompts[2]!).complete, false)
   assert.equal(noillirkEditionCoverage(loaded.prompts).complete, false)
-  const clientRes = replayNoillirk(loaded, ['Father Brown', ...Array(9).fill(null)])
+
+  const answers: (string | null)[] = ['Father Brown', null, 'Skopje', ...Array(7).fill(null)]
+  const clientRes = replayNoillirk(loaded, answers)
   assert.notEqual(typeof clientRes, 'string')
   if (typeof clientRes === 'string') return
-  assert.equal(clientRes.score, 10)
+  assert.equal(clientRes.rounds[0]!.points, 10)
+  assert.equal(clientRes.rounds[2]!.base, 10)
+  assert.equal(clientRes.rounds[2]!.weight, 2)
+  assert.equal(clientRes.rounds[2]!.points, 20)
+  assert.equal(clientRes.score, 30)
   const serverRes = await noillirkVerifier.check(
     '2026-12-19',
     noillirkVerifier.moves.parse({
-      answers: ['Father Brown', ...Array(9).fill(null)],
+      answers,
       boardVersion: loaded.boardVersion,
       matcherVersion: 2,
     }) as never,
     {},
   )
   assert.equal(typeof serverRes === 'object' ? serverRes.score : -1, clientRes.score)
+
+  const priorLoaded = await noillirkForDay('2026-12-19', priorVersion)
+  assert.equal(priorLoaded.boardVersion, priorVersion)
+  const priorClientRes = replayNoillirk(priorLoaded, answers)
+  assert.notEqual(typeof priorClientRes, 'string')
+  if (typeof priorClientRes !== 'string') assert.equal(priorClientRes.score, 0)
+
+  const priorServerRes = await noillirkVerifier.check(
+    '2026-12-19',
+    noillirkVerifier.moves.parse({
+      answers,
+      boardVersion: priorVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof priorServerRes === 'object' ? priorServerRes.score : -1, 0)
 })

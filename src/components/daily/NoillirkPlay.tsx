@@ -792,9 +792,13 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
 
   const getRemainingRoundMs = useCallback(() => {
     if (pausedRemainingRef.current !== null) return Math.max(0, pausedRemainingRef.current)
-    if (roundEndsAtRef.current <= 0) return NOILLIRK_ROUND_MS
+    if (roundEndsAtRef.current <= 0) {
+      return initial?.phase === 'playing' && typeof initial.remainingMs === 'number'
+        ? Math.max(0, initial.remainingMs)
+        : NOILLIRK_ROUND_MS
+    }
     return Math.max(0, roundEndsAtRef.current - Date.now())
-  }, [])
+  }, [initial])
 
   const completeRound = useCallback(
     (rawGuess: string | null, reason: RoundOutcomeReason) => {
@@ -895,7 +899,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
         completeRound(null, 'timeout')
         return
       }
-      const clampedMs = Math.max(1000, Math.min(NOILLIRK_ROUND_MS, carryMs))
+      const clampedMs = Math.max(0, Math.min(NOILLIRK_ROUND_MS, carryMs))
       roundDoneRef.current = false
       advancedRevealForRoundRef.current = null
       setIsRising(false)
@@ -1028,6 +1032,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       }, remaining)
     }
     const syncVisibility = () => {
+      if (roundDoneRef.current || isRoundCompleted(roundIndex, answersRef.current, reasonsRef.current)) return
       if (document.hidden) {
         clearExpiry()
         if (pausedRemainingRef.current === null) {
@@ -1052,13 +1057,20 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       }
     }
     const onPageHide = () => {
+      if (roundDoneRef.current || isRoundCompleted(roundIndex, answersRef.current, reasonsRef.current)) return
       const remaining = pausedRemainingRef.current ?? Math.max(0, roundEndsAtRef.current - Date.now())
       saveSnapshot(remaining)
     }
     syncVisibility()
     document.addEventListener('visibilitychange', syncVisibility)
     window.addEventListener('pagehide', onPageHide)
+    window.addEventListener('beforeunload', onPageHide)
     const id = setInterval(() => {
+      if (roundDoneRef.current) {
+        clearInterval(id)
+        clearExpiry()
+        return
+      }
       if (document.hidden || pausedRemainingRef.current !== null) return
       const remaining = Math.max(0, roundEndsAtRef.current - Date.now())
       setMsLeft(remaining)
@@ -1073,6 +1085,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       clearExpiry()
       document.removeEventListener('visibilitychange', syncVisibility)
       window.removeEventListener('pagehide', onPageHide)
+      window.removeEventListener('beforeunload', onPageHide)
     }
   }, [
     hasResolvedVersion,
@@ -1412,7 +1425,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               <p className="text-xs leading-relaxed text-[var(--ui-mute)]" data-testid="coverage-notice">
                 {editionCoverage.offBoardEntries > 0
                   ? `Local list covers each prompt's board plus ${editionCoverage.offBoardEntries} confirmed off-board ${editionCoverage.offBoardEntries === 1 ? 'answer' : 'answers'} — Crowdict's full off-board list (10 pts) isn't published.`
-                  : "Local list covers only the top 10 board answers per prompt — Crowdict doesn't publish its full off-board list (10 pts)."}
+                  : "Local list covers only each prompt's board answers — Crowdict doesn't publish its full off-board list (10 pts)."}
               </p>
             )}
 
@@ -1509,13 +1522,6 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               </div>
               <h2 className="nl-prompt-text">{currentPrompt.text}</h2>
               <p className="nl-prompt-hint">The more people say it, the higher you go.</p>
-              {promptCoverage && !promptCoverage.complete && (
-                <p className="nl-prompt-coverage" data-testid="prompt-coverage-note">
-                  {promptCoverage.offBoardEntries > 0
-                    ? `Local list: ${promptCoverage.boardEntries} board + ${promptCoverage.offBoardEntries} off-board (full off-board list unavailable).`
-                    : `Local list: top ${promptCoverage.boardEntries} board only (off-board answers unavailable).`}
-                </p>
-              )}
             </section>
 
             {/* Sky stage with visible krill ascent, optional desktop ruler, stage-tap rise skip, and reveal card */}
