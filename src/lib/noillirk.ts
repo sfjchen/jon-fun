@@ -912,7 +912,7 @@ export function noillirkShareText(
   const title = noillirkTitle(result.rounds)
   const num = typeof puzzle.editionId === 'number' ? puzzle.editionId.toLocaleString('en-US') : puzzle.editionId
   const link = puzzle.date ? `sfjc.dev/games/noillirk?d=${puzzle.date}` : 'sfjc.dev/games/noillirk'
-  return `Noillirk #${num} · ${altitude}\n${zone}\n${dots}\n${title}\n${link}`
+  return `Crowdict #${num} · ${altitude}\n${zone}\n${dots}\n${title}\n${link}`
 }
 
 export type NoillirkRoundActionOutcome =

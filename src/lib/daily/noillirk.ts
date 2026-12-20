@@ -289,16 +289,33 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
       ...filled,
       boardVersion,
     }
-    const persisted = await persistIssuedVersion(snapshot)
-    rememberIssuedVersion(persisted)
-    return persisted
+    try {
+      const persisted = await persistIssuedVersion(snapshot)
+      rememberIssuedVersion(persisted)
+      return persisted
+    } catch (error) {
+      // Editions whose exact scoring board is already archived remain replayable without Supabase persistence.
+      const hasArchivedBoard =
+        (!promptOnly && boardVersion === rawVersion) ||
+        Boolean(
+          await readVersionedEdition(day, boardVersion)
+            .then((v) => crowdictBoardVersion(crowdictEdition.parse(v.payload).prompts) === boardVersion)
+            .catch(() => false),
+        )
+      if (hasArchivedBoard) {
+        rememberIssuedVersion(snapshot)
+        return snapshot
+      }
+      throw error
+    }
   }
 
   if (requestedVersion === rawVersion) {
+    const result = promptOnly ? await withLiveResults(day, parsed) : parsed
     const snapshot: NoillirkVersionRecord = {
       date: edition.sourceDate,
       editionId: edition.editionId,
-      ...parsed,
+      ...result,
       boardVersion: rawVersion,
     }
     rememberIssuedVersion(snapshot)
@@ -312,10 +329,11 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
     if (versionedHash !== requestedVersion) {
       throw new Error(`Noillirk board version mismatch for ${day}`)
     }
+    const result = isPromptOnlyEdition(versionedParsed) ? await withLiveResults(day, versionedParsed) : versionedParsed
     const snapshot: NoillirkVersionRecord = {
       date: versioned.sourceDate,
       editionId: versioned.editionId,
-      ...versionedParsed,
+      ...result,
       boardVersion: versionedHash,
     }
     rememberIssuedVersion(snapshot)
