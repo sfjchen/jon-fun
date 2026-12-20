@@ -5,11 +5,13 @@ import { createHash } from 'node:crypto'
 import test from 'node:test'
 import { GET as noillirkRouteGet } from '../src/app/api/daily/noillirk/route'
 import {
+  clearNoillirkVersionCache,
   crowdictBoardVersion,
   noillirkDailyStats,
   noillirkForDay,
   noillirkLeaderboard,
 } from '../src/lib/daily/noillirk'
+import { supabaseAdmin } from '../src/lib/supabase'
 import { noillirkVerifier } from '../src/lib/daily/verify'
 import {
   cleanNoillirkText,
@@ -1365,5 +1367,272 @@ test('Noillirk replays prior nonempty accepted lists and prompt-only versions id
       )) as { score: number }
     ).score,
     10,
+  )
+})
+
+test('Noillirk rejects failed Supabase snapshot writes, replays cold reads after 2 upstream updates, and keeps existing saved versions and Dec 18 off-board coverage', async (t) => {
+  const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const prevRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test-key'
+  t.after(() => {
+    clearNoillirkVersionCache()
+    if (prevUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = prevUrl
+    if (prevRoleKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevRoleKey
+  })
+
+  // Realistic Dec 18 public feed: top 5 for all 10 prompts, `once` for 9 (prompt 7 null), no full accepted lists.
+  const dec18Results = {
+    date: '2026-12-18',
+    number: 65,
+    players: 144390,
+    prompts: [
+      {
+        id: 'four-legged-animal',
+        text: 'Name an animal that walks on four legs',
+        answered: 143620,
+        distinct: 149,
+        top: [
+          { name: 'Dog', count: 126813, share: 88.3 },
+          { name: 'Cat', count: 6808, share: 4.7 },
+          { name: 'Cow', count: 2239, share: 1.6 },
+          { name: 'Horse', count: 1208, share: 0.8 },
+          { name: 'Lion', count: 999, share: 0.7 },
+        ],
+        once: 'Grizzly Bear',
+      },
+      {
+        id: 'fish-to-eat',
+        text: 'Name a fish that people commonly eat',
+        top: [{ name: 'Salmon', count: 97221, share: 67.7 }],
+        once: 'Arctic char',
+      },
+      {
+        id: 'reef-fish',
+        text: 'Name a fish that lives on coral reefs',
+        top: [{ name: 'Clownfish', count: 111046, share: 82.8 }],
+        once: 'Blenny',
+      },
+      {
+        id: 'minecraft-nonblock-item',
+        text: 'Name a Minecraft item that is not a block',
+        top: [{ name: 'Sword', count: 44968, share: 33.8 }],
+        once: 'Angler Pottery Sherd',
+      },
+      {
+        id: 'volcano',
+        text: 'Name a volcano, such as a mountain that erupts',
+        top: [{ name: 'Mount Vesuvius', count: 40816, share: 35 }],
+        once: 'Bezymianny',
+      },
+      {
+        id: 'greek-hero',
+        text: 'Name a hero or heroine from Greek mythology',
+        top: [{ name: 'Heracles', count: 71039, share: 67.4 }],
+        once: 'Briseis',
+      },
+      {
+        id: 'island-country',
+        text: 'Name a country located on an island or islands',
+        top: [{ name: 'Japan', count: 26212, share: 19.1 }],
+        once: null,
+      },
+      {
+        id: 'frozen-character',
+        text: "Name a character from Disney's Frozen films",
+        top: [{ name: 'Elsa', count: 129646, share: 90.8 }],
+        once: 'Gerda',
+      },
+      {
+        id: 'jewellery-kind',
+        text: 'Name a type of jewellery',
+        top: [{ name: 'Necklace', count: 77411, share: 53.8 }],
+        once: 'Armlet',
+      },
+      {
+        id: 'olivia-rodrigo-song',
+        text: 'Name a song recorded by Olivia Rodrigo',
+        top: [{ name: 'Drivers License', count: 71175, share: 56.4 }],
+        once: 'Bizaardvark Theme Song',
+      },
+    ],
+  }
+
+  const promptOnly65 = {
+    format: 'publisher-edition/v1' as const,
+    game: 'crowdict' as const,
+    editionId: 65,
+    sourceDate: '2026-12-18',
+    sourceUrl: 'https://crowdict.com/archive/65',
+    payload: {
+      prompts: dec18Results.prompts.map(({ id, text }) => ({ id, text })),
+    },
+  }
+
+  const rows = new Map<string, unknown>()
+  let writeMode: 'ok' | 'upsert-error' | 'drop-write' = 'ok'
+
+  t.mock.method(supabaseAdmin, 'from', (table: string) => {
+    assert.equal(table, 'daily_game_content')
+    let gameKey = ''
+    let sourceDay = ''
+    const query = {
+      select() {
+        return query
+      },
+      eq(field: string, value: string) {
+        if (field === 'game') gameKey = value
+        if (field === 'source_day') sourceDay = value
+        return query
+      },
+      async maybeSingle() {
+        const payload = rows.get(`${gameKey}:${sourceDay}`)
+        return { data: payload ? { payload } : null, error: null }
+      },
+      async upsert(row: { game: string; source_day: string; payload: unknown }, policy: unknown) {
+        assert.deepEqual(policy, { onConflict: 'game,source_day', ignoreDuplicates: true })
+        if (writeMode === 'upsert-error') {
+          return { error: { message: 'simulated supabase write error' } }
+        }
+        if (writeMode === 'ok') {
+          const key = `${row.game}:${row.source_day}`
+          if (!rows.has(key)) rows.set(key, row.payload)
+        }
+        return { error: null }
+      },
+    }
+    return query
+  })
+
+  let upstreamStage: 'v1' | 'v2' | 'v3' = 'v1'
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-18.json')) return Response.json(promptOnly65)
+    if (url.endsWith('/api/results/2026-12-18')) {
+      const prompts = dec18Results.prompts.map((p, idx) => {
+        if (upstreamStage === 'v2' && idx === 0) return { ...p, accepted: ['Grizzly Bear', 'Capybara'] }
+        if (upstreamStage === 'v3' && idx === 0) return { ...p, accepted: ['Grizzly Bear', 'Capybara', 'Wombat'] }
+        return p
+      })
+      return Response.json({
+        ...dec18Results,
+        players: upstreamStage === 'v1' ? 144390 : 145000,
+        prompts,
+      })
+    }
+    return new Response(null, { status: 404 })
+  })
+
+  // 1. Failed Supabase write (returned error or unconfirmed row) must reject and must not cache an unreplayable version.
+  clearNoillirkVersionCache()
+  writeMode = 'upsert-error'
+  await assert.rejects(noillirkForDay('2026-12-18'), /Could not save Noillirk board version/)
+  const candidateV1 = crowdictBoardVersion(dec18Results.prompts)
+  upstreamStage = 'v2'
+  await assert.rejects(noillirkForDay('2026-12-18', candidateV1), /not available/)
+
+  upstreamStage = 'v1'
+  writeMode = 'drop-write'
+  await assert.rejects(noillirkForDay('2026-12-18'), /Could not confirm Noillirk board version/)
+  upstreamStage = 'v2'
+  await assert.rejects(noillirkForDay('2026-12-18', candidateV1), /not available/)
+
+  // 2. Successful write preserves Dec 18 confirmed off-board answers (10 base pts * weight) and discloses partial coverage.
+  upstreamStage = 'v1'
+  writeMode = 'ok'
+  const v1 = await noillirkForDay('2026-12-18')
+  assert.equal(v1.boardVersion, candidateV1)
+  const dec18Cov = noillirkEditionCoverage(v1.prompts)
+  assert.equal(dec18Cov.complete, false)
+  assert.equal(dec18Cov.incompletePrompts, 10)
+  assert.equal(dec18Cov.offBoardEntries, 9)
+  assert.equal(scoreNoillirkRound(v1.prompts[0]!, 0, 'Grizzly Bear').points, 10)
+  assert.equal(scoreNoillirkRound(v1.prompts[8]!, 8, 'Armlet').points, 40)
+
+  // 3. Existing saved version is preserved via ignoreDuplicates: true even if a second load sees changed non-score metadata.
+  const existingSnapshot = { ...v1, players: 99999 }
+  rows.set(`noillirk-v:${v1.boardVersion}:2026-12-18`, existingSnapshot)
+  clearNoillirkVersionCache()
+  const reloadedExisting = await noillirkForDay('2026-12-18')
+  assert.equal(reloadedExisting.players, 99999)
+
+  // 4. Two upstream updates produce v2 and v3; a cold read (cleared in-memory cache) still replays v1 and v2 identically.
+  upstreamStage = 'v2'
+  const v2 = await noillirkForDay('2026-12-18')
+  assert.notEqual(v2.boardVersion, v1.boardVersion)
+
+  upstreamStage = 'v3'
+  const v3 = await noillirkForDay('2026-12-18')
+  assert.notEqual(v3.boardVersion, v2.boardVersion)
+
+  clearNoillirkVersionCache()
+  const coldV1 = await noillirkForDay('2026-12-18', v1.boardVersion)
+  assert.equal(coldV1.boardVersion, v1.boardVersion)
+  assert.equal(coldV1.players, 99999)
+
+  const capybaraAnswers: (string | null)[] = ['Capybara', ...Array(9).fill(null)]
+  const wombatAnswers: (string | null)[] = ['Wombat', ...Array(9).fill(null)]
+  const grizzlyAndArmlet: (string | null)[] = ['Grizzly Bear', ...Array(7).fill(null), 'Armlet', null]
+
+  clearNoillirkVersionCache()
+  assert.equal(
+    (
+      (await noillirkVerifier.check(
+        '2026-12-18',
+        noillirkVerifier.moves.parse({
+          answers: capybaraAnswers,
+          boardVersion: v1.boardVersion,
+          matcherVersion: 2,
+        }) as never,
+        {},
+      )) as { score: number }
+    ).score,
+    0,
+  )
+  clearNoillirkVersionCache()
+  assert.equal(
+    (
+      (await noillirkVerifier.check(
+        '2026-12-18',
+        noillirkVerifier.moves.parse({
+          answers: grizzlyAndArmlet,
+          boardVersion: v1.boardVersion,
+          matcherVersion: 2,
+        }) as never,
+        {},
+      )) as { score: number }
+    ).score,
+    50,
+  )
+  clearNoillirkVersionCache()
+  assert.equal(
+    (
+      (await noillirkVerifier.check(
+        '2026-12-18',
+        noillirkVerifier.moves.parse({
+          answers: capybaraAnswers,
+          boardVersion: v2.boardVersion,
+          matcherVersion: 2,
+        }) as never,
+        {},
+      )) as { score: number }
+    ).score,
+    10,
+  )
+  clearNoillirkVersionCache()
+  assert.equal(
+    (
+      (await noillirkVerifier.check(
+        '2026-12-18',
+        noillirkVerifier.moves.parse({
+          answers: wombatAnswers,
+          boardVersion: v2.boardVersion,
+          matcherVersion: 2,
+        }) as never,
+        {},
+      )) as { score: number }
+    ).score,
+    0,
   )
 })
