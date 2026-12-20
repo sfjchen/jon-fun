@@ -656,10 +656,12 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       setRejectionCount((c) => c + 1)
       setInput('')
       // Restarts the shake in place, so the input keeps focus and the phone keyboard stays up.
-      formRef.current?.getAnimations().forEach((anim) => {
-        anim.cancel()
-        anim.play()
-      })
+      const form = formRef.current
+      if (form?.classList.contains('wh-shake')) {
+        form.classList.remove('wh-shake')
+        void form.offsetWidth
+        form.classList.add('wh-shake')
+      }
       inputRef.current?.focus()
       return
     }

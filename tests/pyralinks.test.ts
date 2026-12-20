@@ -490,3 +490,30 @@ test('Pyralinks word rejections stay tied to their slots, so a true pair fixed l
   assert.deepEqual([...brokenEdgesFromRejected(WORD_PUZZLE, solved, new Set(), rejected)], [])
   assert.ok(brokenEdgesFromRejected(WORD_PUZZLE, wrong, new Set(), rejected).size > 0)
 })
+
+test('Pyralinks word leaf swap clears broken markers, restores them on second swap, keeps unrelated clear and green locked', () => {
+  // Wrong leaves at 7 and 8 (and 9, 10 swapped too so unrelated edges stay clear when 7 & 8 move)
+  const start = [0, 1, 2, 3, 4, 5, 6, 8, 7, 10, 9, 11, 12, 13, 14]
+  const eval1 = evaluatePyralinksGuess(WORD_PUZZLE, start)
+  assert.deepEqual([...eval1.brokenEdges], [7, 8, 9, 10])
+  const rejected = recordRejectedPairings(WORD_PUZZLE, start, eval1.greenEdges)
+
+  // Green links stay locked (cannot swap slot 3 or slot 11)
+  const lockedSwap = attemptPyralinksSwap(WORD_PUZZLE, start, 3, 7, new Set(), eval1.greenEdges, new Set())
+  assert.equal(lockedSwap.ok, false)
+
+  // Swap leaf slots 7 and 8 once -> 7 & 8 clear, unrelated 9 & 10 still broken
+  const swap1 = attemptPyralinksSwap(WORD_PUZZLE, start, 7, 8, new Set(), eval1.greenEdges, new Set())
+  assert.equal(swap1.ok, true)
+  if (!swap1.ok) return
+  assert.deepEqual([...brokenEdgesFromRejected(WORD_PUZZLE, swap1.arrangement, eval1.greenEdges, rejected)], [9, 10])
+
+  // Swap leaf slots 7 and 8 again -> broken markers on {7, 8} are restored, unrelated non-rejected edges stay clear
+  const swap2 = attemptPyralinksSwap(WORD_PUZZLE, swap1.arrangement, 7, 8, new Set(), eval1.greenEdges, new Set())
+  assert.equal(swap2.ok, true)
+  if (!swap2.ok) return
+  assert.deepEqual(
+    [...brokenEdgesFromRejected(WORD_PUZZLE, swap2.arrangement, eval1.greenEdges, rejected)],
+    [7, 8, 9, 10],
+  )
+})

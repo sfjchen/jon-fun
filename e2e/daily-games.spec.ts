@@ -592,3 +592,44 @@ test('Poople rejects a word off the list, keeps the ladder on reload and posts i
     .poll(() => rows.find((r) => r.game === 'poople'))
     .toMatchObject({ score: 5, stats: { moves: ['furl', 'purl', 'pull', 'poll', 'pool', 'poop'], solved: true } })
 })
+
+test('Wonderhops keeps input focus and replays shake on repeated rejections at 375px', async ({ page }) => {
+  await scoreMock(page)
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/games/wonderhops?d=2026-12-13')
+  await page.getByTestId('wonderhops-start-sky').click()
+
+  const input = page.locator('input.wh-champ')
+  await expect(input).toBeVisible()
+  await input.focus()
+  await page.evaluate(() => {
+    const el = document.querySelector('input.wh-champ')
+    const form = el?.closest('form')
+    const win = window as unknown as { __origWhInput?: Element | null; __shakeStarts: number }
+    win.__origWhInput = el
+    win.__shakeStarts = 0
+    form?.addEventListener('animationstart', (e) => {
+      if (e.animationName === 'wh-input-shake') win.__shakeStarts += 1
+    })
+  })
+
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    if (attempt > 1) await page.waitForTimeout(420)
+    await input.fill(`zzqa-nope-${attempt}`)
+    await input.press('Enter')
+
+    await expect(page.getByRole('status')).toContainText(`zzqa-nope-${attempt}`)
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { __shakeStarts: number }).__shakeStarts))
+      .toBe(attempt)
+    const check = await page.evaluate(() => {
+      const el = document.querySelector('input.wh-champ')
+      return {
+        sameNode: el === (window as unknown as { __origWhInput?: Element | null }).__origWhInput,
+        focused: document.activeElement === el,
+      }
+    })
+    expect(check.sameNode).toBe(true)
+    expect(check.focused).toBe(true)
+  }
+})
