@@ -803,11 +803,13 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       }
       await navigator.clipboard.writeText(text)
       setShowShareFallback(false)
+      setShareStatus((prev) => (prev === 'failed' ? null : prev))
       if (textFeedbackTimerRef.current) clearTimeout(textFeedbackTimerRef.current)
       setTextCopyState('copied')
       textFeedbackTimerRef.current = setTimeout(() => setTextCopyState(null), 2000)
     } catch {
       setShowShareFallback(true)
+      setShareStatus(null)
       if (textFeedbackTimerRef.current) clearTimeout(textFeedbackTimerRef.current)
       setTextCopyState('failed')
       textFeedbackTimerRef.current = setTimeout(() => setTextCopyState(null), 3000)
@@ -831,6 +833,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
           await navigator.share({ title: shareSpec.headerText, text })
         }
         setShowShareFallback(false)
+        setTextCopyState((prev) => (prev === 'failed' ? null : prev))
         showShareFeedback('native')
         return
       } catch (err) {
@@ -842,6 +845,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       if (blob && typeof ClipboardItem !== 'undefined' && typeof navigator.clipboard?.write === 'function') {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
         setShowShareFallback(false)
+        setTextCopyState((prev) => (prev === 'failed' ? null : prev))
         showShareFeedback('image')
         return
       }
@@ -855,9 +859,11 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       }
       await navigator.clipboard.writeText(text)
       setShowShareFallback(false)
+      setTextCopyState((prev) => (prev === 'failed' ? null : prev))
       showShareFeedback('text')
     } catch {
       setShowShareFallback(true)
+      setTextCopyState(null)
       showShareFeedback('failed')
     }
   }, [dailyDay, shareInput, shareSpec, showShareFeedback])
@@ -970,7 +976,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     suppressTileClickTimerRef.current = setTimeout(() => {
       suppressTileClickRef.current = false
       suppressTileClickTimerRef.current = null
-    }, 0)
+    }, 400)
   }, [])
 
   const handleTileSelect = useCallback(
@@ -1465,9 +1471,23 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
                   type="button"
                   aria-pressed={isRoot || isImmovable ? undefined : isSelected}
                   onPointerDown={(e) => handleTilePointerDown(e, idx)}
-                  onClick={() => {
-                    if (suppressTileClickRef.current) {
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
                       suppressTileClickRef.current = false
+                      if (suppressTileClickTimerRef.current) {
+                        clearTimeout(suppressTileClickTimerRef.current)
+                        suppressTileClickTimerRef.current = null
+                      }
+                    }
+                  }}
+                  onClick={(e) => {
+                    const wasSuppressed = suppressTileClickRef.current
+                    suppressTileClickRef.current = false
+                    if (suppressTileClickTimerRef.current) {
+                      clearTimeout(suppressTileClickTimerRef.current)
+                      suppressTileClickTimerRef.current = null
+                    }
+                    if (e.detail !== 0 && wasSuppressed) {
                       return
                     }
                     handleTileSelect(idx)

@@ -1054,13 +1054,13 @@ test('Wonderhops opens recovered Dec 19 and Dec 20 editions with 4 directions an
     await expect(page.getByRole('button', { name: 'Try again', exact: true })).toBeVisible()
     await expect(page.locator('h1')).toHaveText('Wonderhop')
     await expect(page).toHaveTitle(/Wonderhop\b/)
-    if (viewport.width === 1280) {
-      await page.getByRole('button', { name: /^Beta\b/ }).click()
-      const betaDialog = page.getByRole('dialog', { name: /Beta games/i })
-      await expect(betaDialog).toBeVisible()
-      await expect(betaDialog.locator('a[href="/games/wonderhops"]')).toContainText(/^Wonderhop$/)
-      await betaDialog.getByRole('button', { name: 'Close', exact: true }).click()
-    }
+    const missingTitleFont = await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)
+    expect(missingTitleFont).toContain('Pixelify Sans')
+    await page.getByRole('button', { name: /^Beta\b/ }).click()
+    const betaDialog = page.getByRole('dialog', { name: /Beta games/i })
+    await expect(betaDialog).toBeVisible()
+    await expect(betaDialog.locator('a[href="/games/wonderhops"]')).toContainText(/^Wonderhop$/)
+    await betaDialog.getByRole('button', { name: 'Close', exact: true }).click()
 
     for (const day of ['2026-12-19', '2026-12-20'] as const) {
       // Simulate one transient 503 on the API, then recover on retry and show all 4 daily directions
@@ -1106,9 +1106,9 @@ test('Wonderhops opens recovered Dec 19 and Dec 20 editions with 4 directions an
         await input.press('Enter')
         await expect(page.getByRole('status')).toContainText('zzqa-invented-sky')
         expect(await input.evaluate((el) => document.activeElement === el)).toBe(true)
-        await page.waitForTimeout(1100)
-        const timerAfter = Number((await page.getByRole('timer').getAttribute('aria-label'))?.match(/\d+/)?.[0] ?? 30)
-        expect(timerAfter).toBeLessThan(timerBefore)
+        await expect
+          .poll(async () => Number((await page.getByRole('timer').getAttribute('aria-label'))?.match(/\d+/)?.[0] ?? 30))
+          .toBeLessThan(timerBefore)
 
         // Known sourced off-list entry for Dec 20 Sky Q1 scores 10 pts
         await input.fill('STEVE')
@@ -1397,7 +1397,23 @@ test('Pyralinks zooms with Enter and shares Dec 20 math 7-expression card, image
     })
     const page = await context.newPage()
     try {
-      await scoreMock(page)
+      const resultPosts: Array<{ game?: string; score?: number }> = []
+      await mockSyncIdentity(page)
+      await page.addInitScript(() =>
+        localStorage.setItem('sfjc_player', JSON.stringify({ name: 'zzqa-test', group: 'daily-e2e' })),
+      )
+      await page.route('**/api/results**', async (route) => {
+        const req = route.request()
+        if (new URL(req.url()).pathname.endsWith('/run')) return route.fulfill({ json: { result: null } })
+        if (new URL(req.url()).pathname.endsWith('/start')) return route.fulfill({ json: { ok: true } })
+        if (req.method() === 'POST') {
+          try {
+            resultPosts.push(req.postDataJSON() as { game?: string; score?: number })
+          } catch {}
+          return route.fulfill({ json: { ok: true } })
+        }
+        return route.fulfill({ json: { rows: [] } })
+      })
       if (viewport.mobile) {
         await page.addInitScript(() => {
           const win = window as unknown as {
@@ -1433,6 +1449,7 @@ test('Pyralinks zooms with Enter and shares Dec 20 math 7-expression card, image
       const boardViewport = page.locator('[data-zoom]')
       await expect(boardViewport).toHaveAttribute('data-zoom', '1.000')
       await expect(page.getByText('Guesses 0/4')).toBeVisible()
+      await expect(page.getByText('Swaps 0')).toBeVisible()
 
       // Enter on Zoom in adjusts zoom without spending a guess
       const zoomIn = page.getByRole('button', { name: 'Zoom in', exact: true })
@@ -1443,17 +1460,50 @@ test('Pyralinks zooms with Enter and shares Dec 20 math 7-expression card, image
       await page.getByRole('button', { name: 'Reset zoom', exact: true }).click()
       await expect(boardViewport).toHaveAttribute('data-zoom', '1.000')
 
-      // Solve the Dec 20 Pyrithmetic+ edition
+      // Enter and Space on focused tiles select and swap once without spending a guess; touch/mouse tap triggers once
       const tileButtons = boardViewport.locator('div.relative > button:not([aria-label^="Link between"])')
+      await tileButtons.nth(1).focus()
+      await tileButtons.nth(1).press('Enter')
+      await expect(tileButtons.nth(1)).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
+      await expect(page.getByText('Swaps 0')).toBeVisible()
+      await tileButtons.nth(2).focus()
+      await tileButtons.nth(2).press('Space')
+      await expect(page.getByText('Swaps 1')).toBeVisible()
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
+      await page.getByRole('button', { name: 'Undo', exact: true }).click()
+      await expect(page.getByText('Swaps 0')).toBeVisible()
+
+      if (viewport.mobile) {
+        await tileButtons.nth(1).tap()
+      } else {
+        await tileButtons.nth(1).click()
+      }
+      await page.waitForTimeout(80)
+      await expect(tileButtons.nth(1)).toHaveAttribute('aria-pressed', 'true')
+      if (viewport.mobile) {
+        await tileButtons.nth(1).tap()
+      } else {
+        await tileButtons.nth(1).click()
+      }
+      await expect(tileButtons.nth(1)).toHaveAttribute('aria-pressed', 'false')
+      await expect(page.getByText('Swaps 0')).toBeVisible()
+
+      // Solve the Dec 20 Pyrithmetic+ edition in 12 swaps
+      expect(solveSwaps).toHaveLength(12)
       for (const [a, b] of solveSwaps) {
         await tileButtons.nth(a).click()
         await tileButtons.nth(b).click()
       }
+      await expect(page.getByText('Swaps 12')).toBeVisible()
       await page.getByRole('button', { name: 'Guess', exact: true }).click()
 
       const summary = page.getByTestId('pyralinks-share-summary')
       await expect(summary).toBeVisible()
       await expect(summary).toContainText('Pyralinks (Pyrithmetic+) 2026-12-20 ✓')
+      await expect(page.getByTestId('pyralinks-share-metrics')).toContainText('Swaps: 12')
+      await expect.poll(() => resultPosts.filter((r) => r.game === 'pyralinks').length).toBe(1)
+      expect(resultPosts.find((r) => r.game === 'pyralinks')?.score).toBe(12)
       await expect(summary.locator('[data-share-state="first"]')).toHaveCount(7)
       await expect(summary.locator('[data-share-state="root"]')).toHaveCount(0)
       const firstSquareColor = await summary
@@ -1526,16 +1576,108 @@ test('Pyralinks zooms with Enter and shares Dec 20 math 7-expression card, image
         expect((fallbackText.match(/🟪/g) ?? []).length).toBe(7)
       }
 
-      // When clipboard writeText fails, manual fallback displays the 7-expression share text
+      // When clipboard writeText fails, manual fallback displays selectable 7-expression share text and never Copied!
       await page.evaluate(() => {
         navigator.clipboard.writeText = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))
       })
       await copyTextBtn.click()
       await expect(copyTextBtn).toHaveText('Copy failed — see below')
+      await expect(page.getByText(/^(Copied!|Text copied!|Image copied!)$/)).toHaveCount(0)
       const fallbackBox = page.getByTestId('pyralinks-share-fallback')
       await expect(fallbackBox).toBeVisible()
       await expect(fallbackBox).toContainText('Pyralinks (Pyrithmetic+) 2026-12-20 ✓')
+      await expect(fallbackBox).toContainText('Swaps: 12')
       await expect(fallbackBox).toContainText('🟪🟪🟪🟪')
+      const userSelect = await fallbackBox.evaluate((el) => getComputedStyle(el).userSelect)
+      expect(userSelect).toBe('all')
+    } finally {
+      await context.close()
+    }
+  }
+})
+
+test('Pyralinks and Wonderhop share fallbacks work when clipboard is absent from page load at 375px and 1280px', async ({
+  browser,
+}) => {
+  const dec20Swaps: [number, number][] = []
+  const arr = seededShuffleIndices('2026-12-20')
+  for (let i = 1; i < 15; i += 1) {
+    if (arr[i] !== i) {
+      const j = arr.indexOf(i)
+      dec20Swaps.push([i, j])
+      ;[arr[i], arr[j]] = [arr[j]!, arr[i]!]
+    }
+  }
+
+  for (const viewport of [
+    { width: 1280, height: 800, mobile: false },
+    { width: 375, height: 812, mobile: true },
+  ]) {
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      hasTouch: viewport.mobile,
+      isMobile: viewport.mobile,
+    })
+    const page = await context.newPage()
+    try {
+      await scoreMock(page, false)
+      await page.addInitScript(() => {
+        localStorage.setItem('sfjc_player', JSON.stringify({ name: 'zzqa-test', group: 'daily-e2e' }))
+        Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true })
+        Object.defineProperty(navigator, 'share', { value: undefined, configurable: true })
+      })
+
+      // 1. Pyralinks absent clipboard from page load
+      await page.goto('/games/pyralinks?d=2026-12-20')
+      const boardViewport = page.locator('[data-zoom]')
+      const tileButtons = boardViewport.locator('div.relative > button:not([aria-label^="Link between"])')
+      for (const [a, b] of dec20Swaps) {
+        await tileButtons.nth(a).click()
+        await tileButtons.nth(b).click()
+      }
+      await page.getByRole('button', { name: 'Guess', exact: true }).click()
+      const pyraShare = page.getByTestId('pyralinks-share-btn')
+      await pyraShare.click()
+      await expect(pyraShare).toHaveText('Copy failed — see below')
+      await expect(page.getByText(/^(Copied!|Text copied!|Image copied!|Shared!)$/)).toHaveCount(0)
+      const pyraFallback = page.getByTestId('pyralinks-share-fallback')
+      await expect(pyraFallback).toBeVisible()
+      await expect(pyraFallback).toContainText('Pyralinks (Pyrithmetic+) 2026-12-20 ✓')
+      expect(await pyraFallback.evaluate((el) => getComputedStyle(el).userSelect)).toBe('all')
+
+      // 2. Wonderhop absent clipboard from page load (round share + menu day share)
+      const puzzleRes = await page.request.get('/api/daily/wonderhops?d=2026-12-13')
+      expect(puzzleRes.ok()).toBe(true)
+      const puzzlePayload = (await puzzleRes.json()) as {
+        puzzle: { prompts: { sky: Array<{ entries: Array<{ label: string; popularity: number }> }> } }
+      }
+      const skyAnswers = puzzlePayload.puzzle.prompts.sky.map(
+        (p) => p.entries.reduce((best, entry) => (entry.popularity > best.popularity ? entry : best)).label,
+      )
+      await page.goto('/games/wonderhops?d=2026-12-13')
+      await page.getByTestId('wonderhops-start-sky').click()
+      for (let idx = 0; idx < 7; idx += 1) {
+        await page.locator('input.wh-champ').fill(skyAnswers[idx]!)
+        await page.getByRole('button', { name: 'Hop', exact: true }).click()
+        await page.getByRole('button', { name: idx === 6 ? 'See score' : 'Next question', exact: true }).click()
+      }
+      const whResultBtn = page.getByTestId('wonderhops-share-result-btn')
+      await whResultBtn.click()
+      await expect(whResultBtn).toHaveText(/Copy failed/)
+      await expect(page.getByRole('button', { name: /Copied/i })).toHaveCount(0)
+      const whFallback = page.getByTestId('wonderhops-share-fallback')
+      await expect(whFallback).toBeVisible()
+      await expect(whFallback).toContainText('Wonderhop #70 · ☁️ Sky 700/700')
+      expect(await whFallback.evaluate((el) => getComputedStyle(el).userSelect)).toBe('all')
+
+      await page.getByRole('button', { name: 'All directions', exact: true }).click()
+      const whDayBtn = page.getByTestId('wonderhops-share-day-btn')
+      await whDayBtn.click()
+      await expect(whDayBtn).toHaveText(/Copy failed/)
+      await expect(page.getByRole('button', { name: /Copied/i })).toHaveCount(0)
+      await expect(whFallback).toBeVisible()
+      await expect(whFallback).toContainText('Wonderhop #70 · 700/2800')
+      expect(await whFallback.evaluate((el) => getComputedStyle(el).userSelect)).toBe('all')
     } finally {
       await context.close()
     }
