@@ -1267,7 +1267,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
     const marks = puzzle.rounds.map((r, i) => (picks[i] === r.answer.id ? '✅' : '❌')).join('')
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://sfjc.dev'
     const link = `${origin}/games/statlas?d=${dailyDay}`
-    const body = `I got ${count} / ${STATLAS_ROUNDS} globes (${score} / ${STATLAS_MAX_SCORE}) in Statlas #${puzzle.editionId} (${dailyDay})!\n${marks}`
+    const body = `I got ${count} / ${STATLAS_ROUNDS} globes in Statlas (${dailyDay})!\n${marks}`
     const text = `${body}\n${link}`
     const coarse = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
     if (coarse && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
@@ -1288,7 +1288,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
       } catch {}
     }
     setShareFallback(text)
-  }, [dailyDay, picks, puzzle.editionId, puzzle.rounds, score])
+  }, [dailyDay, picks, puzzle.rounds, score])
 
   const activeStat = done ? puzzle.rounds[reviewIdx]!.answer : currentRound!.answer
 

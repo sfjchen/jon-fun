@@ -108,11 +108,24 @@ type ViewBox = {
   h: number
 }
 
-function clampView(v: ViewBox, maxW: number, maxH: number): ViewBox {
-  const w = Math.min(maxW, Math.max(maxW / MAX_ZOOM, v.w))
-  const h = (w * maxH) / maxW
-  const x = Math.min(maxW - w, Math.max(0, v.x))
-  const y = Math.min(maxH - h, Math.max(0, v.y))
+/** Grows the base world extent along its short axis to match the SVG container aspect ratio. */
+function fittedExtent(baseW: number, baseH: number, boxW: number, boxH: number): ViewBox {
+  if (boxW <= 0 || boxH <= 0) return { x: 0, y: 0, w: baseW, h: baseH }
+  const aspect = boxW / boxH
+  let w = baseW
+  let h = baseH
+  if (baseW / baseH < aspect) w = baseH * aspect
+  else h = baseW / aspect
+  return { x: baseW / 2 - w / 2, y: baseH / 2 - h / 2, w, h }
+}
+
+/** Computes a clamped viewBox centered at `(cx, cy)` with `zoom` inside the fitted `home` extent. */
+function viewBoxForCamera(home: ViewBox, cx: number, cy: number, zoom: number): ViewBox {
+  const z = Math.min(MAX_ZOOM, Math.max(1, zoom))
+  const w = home.w / z
+  const h = home.h / z
+  const x = Math.min(home.x + home.w - w, Math.max(home.x, cx - w / 2))
+  const y = Math.min(home.y + home.h - h, Math.max(home.y, cy - h / 2))
   return { x, y, w, h }
 }
 
@@ -141,7 +154,8 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const [manualRoundIdx, setManualRoundIdx] = useState<number | null>(null)
   const [manualSummary, setManualSummary] = useState<boolean | null>(null)
   const [comparing, setComparing] = useState(false)
-  const [viewState, setViewState] = useState<{ roundNum: number; box: ViewBox } | null>(null)
+  const [panelBox, setPanelBox] = useState<{ w: number; h: number }>({ w: 0, h: 0 })
+  const [viewState, setViewState] = useState<{ roundNum: number; cx: number; cy: number; zoom: number } | null>(null)
   const [hoveredCountry, setHoveredCountry] = useState<string | null>(null)
   const [tipPos, setTipPos] = useState<TipPosition | null>(null)
   const [openInfoIdx, setOpenInfoIdx] = useState<number | null>(null)
@@ -159,12 +173,13 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     id: number
     startX: number
     startY: number
-    vx: number
-    vy: number
+    cx: number
+    cy: number
+    zoom: number
     moved: boolean
   } | null>(null)
   const pointersRef = useRef(new Map<number, { x: number; y: number }>())
-  const pinchRef = useRef<{ d: number; w: number; mx: number; my: number } | null>(null)
+  const pinchRef = useRef<{ d: number; zoom: number; mx: number; my: number } | null>(null)
 
   useEffect(() => {
     if (startRef.current === null) startRef.current = Date.now()
@@ -178,15 +193,38 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const answered = currentPick !== undefined
   const hasReference = !!puzzle.referenceCountries && Object.keys(puzzle.referenceCountries).length > 0
 
+  // Measures the map panel content box so the SVG viewBox adapts its framing to the viewport aspect ratio.
+  useEffect(() => {
+    const el = mapPanelRef.current
+    if (!el || showSummary) return
+    const measure = () => {
+      const cs = getComputedStyle(el)
+      const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
+      const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+      const w = Math.max(0, Math.round(el.clientWidth - padX))
+      const h = Math.max(0, Math.round(el.clientHeight - padY))
+      setPanelBox((cur) => (Math.abs(cur.w - w) > 1 || Math.abs(cur.h - h) > 1 ? { w, h } : cur))
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [showSummary])
+
   const roundW = comparing ? 1000 : (round?.width ?? 1000)
   const roundH = comparing ? 500 : (round?.height ?? 500)
+  const home = useMemo(
+    () => fittedExtent(roundW, roundH, panelBox.w, panelBox.h),
+    [panelBox.h, panelBox.w, roundH, roundW],
+  )
+  const currentZoom = round && viewState && viewState.roundNum === round.number ? viewState.zoom : 1
   const view = useMemo<ViewBox>(() => {
-    if (round && viewState && viewState.roundNum === round.number) {
-      return clampView(viewState.box, roundW, roundH)
+    if (round && viewState && viewState.roundNum === round.number && viewState.zoom > 1.001) {
+      return viewBoxForCamera(home, viewState.cx, viewState.cy, viewState.zoom)
     }
-    return { x: 0, y: 0, w: roundW, h: roundH }
-  }, [round, roundH, roundW, viewState])
-  const isZoomed = view.w < roundW - 0.5
+    return home
+  }, [home, round, viewState])
+  const isZoomed = currentZoom > 1.001
 
   const correctCount = useMemo(
     () => picks.reduce((acc, p, i) => acc + (p === puzzle.rounds[i]?.correctIndex ? 1 : 0), 0),
@@ -199,38 +237,32 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     [round],
   )
 
-  const setRoundView = useCallback(
-    (updater: (cur: ViewBox) => ViewBox) => {
-      if (!round) return
-      setViewState((prev) => {
-        const cur = prev && prev.roundNum === round.number ? prev.box : { x: 0, y: 0, w: roundW, h: roundH }
-        return { roundNum: round.number, box: clampView(updater(cur), roundW, roundH) }
-      })
-    },
-    [round, roundH, roundW],
-  )
-
   const resetZoom = useCallback(() => {
-    if (!round) return
-    setViewState({ roundNum: round.number, box: { x: 0, y: 0, w: roundW, h: roundH } })
-  }, [round, roundH, roundW])
+    setViewState(null)
+  }, [])
 
   const zoomAt = useCallback(
     (factor: number, cx: number, cy: number) => {
-      setRoundView((cur) => {
-        const nextW = Math.min(roundW, Math.max(roundW / MAX_ZOOM, cur.w * factor))
-        const nextH = (nextW * roundH) / roundW
+      if (!round) return
+      setViewState((prev) => {
+        const curZoom = prev && prev.roundNum === round.number ? prev.zoom : 1
+        const cur = prev && prev.roundNum === round.number ? viewBoxForCamera(home, prev.cx, prev.cy, curZoom) : home
+        const nextZoom = Math.min(MAX_ZOOM, Math.max(1, curZoom / factor))
+        if (nextZoom <= 1.001) return null
+        const nextW = home.w / nextZoom
+        const nextH = home.h / nextZoom
         const fx = (cx - cur.x) / cur.w
         const fy = (cy - cur.y) / cur.h
+        const nextBox = viewBoxForCamera(home, cx - fx * nextW + nextW / 2, cy - fy * nextH + nextH / 2, nextZoom)
         return {
-          w: nextW,
-          h: nextH,
-          x: cx - fx * nextW,
-          y: cy - fy * nextH,
+          roundNum: round.number,
+          cx: nextBox.x + nextBox.w / 2,
+          cy: nextBox.y + nextBox.h / 2,
+          zoom: nextZoom,
         }
       })
     },
-    [roundH, roundW, setRoundView],
+    [home, round],
   )
 
   const clientToSvg = useCallback(
@@ -335,9 +367,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     focusNextRef.current = false
     const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     nextBtnRef.current?.focus({ preventScroll: true })
-    nextBtnRef.current
-      ?.closest('.ww-result')
-      ?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
+    nextBtnRef.current?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
   }, [answered, roundIdx, showSummary])
 
   useEffect(() => {
@@ -575,7 +605,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                   const [mx, my] = clientToSvg(mxClient, myClient)
                   pinchRef.current = {
                     d: Math.max(1, Math.hypot(a!.x - b!.x, a!.y - b!.y)),
-                    w: view.w,
+                    zoom: currentZoom,
                     mx,
                     my,
                   }
@@ -588,8 +618,9 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                 id: e.pointerId,
                 startX: e.clientX,
                 startY: e.clientY,
-                vx: view.x,
-                vy: view.y,
+                cx: view.x + view.w / 2,
+                cy: view.y + view.h / 2,
+                zoom: currentZoom,
                 moved: false,
               }
             }}
@@ -600,18 +631,27 @@ export default function WorldWarpPlay({ puzzle }: Props) {
               if (pinchRef.current && pointersRef.current.size === 2) {
                 const [a, b] = [...pointersRef.current.values()]
                 const d = Math.max(1, Math.hypot(a!.x - b!.x, a!.y - b!.y))
-                const nextW = (pinchRef.current.w * pinchRef.current.d) / d
+                const nextZoom = Math.min(MAX_ZOOM, Math.max(1, (pinchRef.current.zoom * d) / pinchRef.current.d))
                 const { mx, my } = pinchRef.current
-                setRoundView((cur) => {
-                  const clampedW = Math.min(roundW, Math.max(roundW / MAX_ZOOM, nextW))
-                  const clampedH = (clampedW * roundH) / roundW
+                setViewState((prev) => {
+                  if (nextZoom <= 1.001) return null
+                  const cur =
+                    prev && prev.roundNum === round.number ? viewBoxForCamera(home, prev.cx, prev.cy, prev.zoom) : home
+                  const nextW = home.w / nextZoom
+                  const nextH = home.h / nextZoom
                   const fx = (mx - cur.x) / cur.w
                   const fy = (my - cur.y) / cur.h
+                  const nextBox = viewBoxForCamera(
+                    home,
+                    mx - fx * nextW + nextW / 2,
+                    my - fy * nextH + nextH / 2,
+                    nextZoom,
+                  )
                   return {
-                    w: clampedW,
-                    h: clampedH,
-                    x: mx - fx * clampedW,
-                    y: my - fy * clampedH,
+                    roundNum: round.number,
+                    cx: nextBox.x + nextBox.w / 2,
+                    cy: nextBox.y + nextBox.h / 2,
+                    zoom: nextZoom,
                   }
                 })
                 return
@@ -631,11 +671,13 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                 const rect = svgRef.current.getBoundingClientRect()
                 const uniform = ctm?.a || Math.min(rect.width / Math.max(1, view.w), rect.height / Math.max(1, view.h))
                 const inv = 1 / Math.max(0.001, uniform)
-                setRoundView((cur) => ({
-                  ...cur,
-                  x: drag.vx - dx * inv,
-                  y: drag.vy - dy * inv,
-                }))
+                const nextBox = viewBoxForCamera(home, drag.cx - dx * inv, drag.cy - dy * inv, drag.zoom)
+                setViewState({
+                  roundNum: round.number,
+                  cx: nextBox.x + nextBox.w / 2,
+                  cy: nextBox.y + nextBox.h / 2,
+                  zoom: drag.zoom,
+                })
               }
             }}
             onPointerUp={(e) => {
