@@ -166,6 +166,11 @@ interface NoillirkVersionRecord {
 
 const issuedVersions = new Map<string, NoillirkVersionRecord>()
 
+/** Clears the in-memory issued boardVersion cache (used by tests to simulate a cold process). */
+export function clearNoillirkVersionCache(): void {
+  issuedVersions.clear()
+}
+
 /** Checks whether the Supabase service-role client is configured for server-side version snapshots. */
 function hasSupabaseAdmin(): boolean {
   return Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.NEXT_PUBLIC_SUPABASE_URL)
@@ -183,25 +188,12 @@ function rememberIssuedVersion(snapshot: NoillirkVersionRecord): void {
   }
 }
 
-/** Persists the first issued snapshot for a (day, boardVersion) pair in Supabase when configured. */
-async function persistIssuedVersion(snapshot: NoillirkVersionRecord): Promise<void> {
-  if (!hasSupabaseAdmin()) return
-  try {
-    await supabaseAdmin.from('daily_game_content').upsert(
-      {
-        game: `noillirk-v:${snapshot.boardVersion}`,
-        source_day: snapshot.date,
-        payload: snapshot,
-      },
-      { onConflict: 'game,source_day', ignoreDuplicates: true },
-    )
-  } catch {
-    // Ignore transient persistence failures; in-memory and archive fallbacks remain active.
-  }
-}
-
 /** Reads an issued boardVersion snapshot from Supabase `daily_game_content` when configured. */
-async function readSupabaseVersion(day: string, version: string): Promise<NoillirkVersionRecord | null> {
+async function readSupabaseVersion(
+  day: string,
+  version: string,
+  throwOnError = false,
+): Promise<NoillirkVersionRecord | null> {
   if (!hasSupabaseAdmin()) return null
   try {
     const { data, error } = await supabaseAdmin
@@ -210,7 +202,11 @@ async function readSupabaseVersion(day: string, version: string): Promise<Noilli
       .eq('game', `noillirk-v:${version}`)
       .eq('source_day', day)
       .maybeSingle()
-    if (error || !data?.payload || typeof data.payload !== 'object') return null
+    if (error) {
+      if (throwOnError) throw new Error(`Could not read Noillirk board version ${version} for ${day}`)
+      return null
+    }
+    if (!data?.payload || typeof data.payload !== 'object') return null
     const raw = data.payload as { date?: unknown; editionId?: unknown; boardVersion?: unknown }
     if (
       raw.date !== day ||
@@ -226,9 +222,31 @@ async function readSupabaseVersion(day: string, version: string): Promise<Noilli
       ...parsed.data,
       boardVersion: version,
     }
-  } catch {
+  } catch (error) {
+    if (throwOnError) throw error
     return null
   }
+}
+
+/** Persists the first issued snapshot for a (day, boardVersion) pair in Supabase when configured and confirms it. */
+async function persistIssuedVersion(snapshot: NoillirkVersionRecord): Promise<NoillirkVersionRecord> {
+  if (!hasSupabaseAdmin()) return snapshot
+  const { error } = await supabaseAdmin.from('daily_game_content').upsert(
+    {
+      game: `noillirk-v:${snapshot.boardVersion}`,
+      source_day: snapshot.date,
+      payload: snapshot,
+    },
+    { onConflict: 'game,source_day', ignoreDuplicates: true },
+  )
+  if (error) {
+    throw new Error(`Could not save Noillirk board version ${snapshot.boardVersion} for ${snapshot.date}`)
+  }
+  const retained = await readSupabaseVersion(snapshot.date, snapshot.boardVersion, true)
+  if (!retained) {
+    throw new Error(`Could not confirm Noillirk board version ${snapshot.boardVersion} for ${snapshot.date}`)
+  }
+  return retained
 }
 
 /** Returns the requested dated Crowdict sheet (or a specific boardVersion), or throws when unavailable. */
@@ -271,9 +289,9 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
       ...filled,
       boardVersion,
     }
-    rememberIssuedVersion(snapshot)
-    await persistIssuedVersion(snapshot)
-    return snapshot
+    const persisted = await persistIssuedVersion(snapshot)
+    rememberIssuedVersion(persisted)
+    return persisted
   }
 
   if (requestedVersion === rawVersion) {
