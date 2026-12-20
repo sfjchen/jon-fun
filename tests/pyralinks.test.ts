@@ -437,6 +437,35 @@ test('pyralinksForDay bounds stalled body reads, stalled Supabase awaits, and pr
     const bothElapsed = Date.now() - bothStart
     assert.ok(bothElapsed < 7500, `expected stalled body + Supabase to abort within 7500ms, got ${bothElapsed}ms`)
 
+    // 3b. Stalled body whose stream cancel() promise never settles does not hang
+    globalThis.fetch = async () =>
+      new Response(
+        new ReadableStream({
+          start() {},
+          cancel() {
+            return new Promise<void>(() => {})
+          },
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      )
+    const neverCancelStart = Date.now()
+    await assert.rejects(() => pyralinksForDay(day), /could not load pyralinks edition/i)
+    const neverCancelElapsed = Date.now() - neverCancelStart
+    assert.ok(
+      neverCancelElapsed < 7500,
+      `expected never-settling stream cancel to abort within 7500ms, got ${neverCancelElapsed}ms`,
+    )
+
+    // 3c. Stalled headers + stalled Supabase both fail cleanly within budget
+    globalThis.fetch = async () => new Promise<Response>(() => {})
+    const stalledHdrStart = Date.now()
+    await assert.rejects(() => pyralinksForDay(day), /could not load pyralinks edition/i)
+    const stalledHdrElapsed = Date.now() - stalledHdrStart
+    assert.ok(
+      stalledHdrElapsed < 7500,
+      `expected stalled headers + Supabase to abort within 7500ms, got ${stalledHdrElapsed}ms`,
+    )
+
     // 4. Slow-but-streaming multi-chunk body (>3500ms total) still completes cleanly
     const encoded = new TextEncoder().encode(JSON.stringify(fullSheet))
     const mid = Math.floor(encoded.length / 2)

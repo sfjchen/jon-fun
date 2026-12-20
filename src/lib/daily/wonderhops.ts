@@ -14,6 +14,7 @@ const ARCHIVE_RETRY_DELAYS_MS = [150, 350]
 const ARCHIVE_ATTEMPT_TIMEOUT_MS = 3500
 const ARCHIVE_BUDGET_MS = 6000
 const ARCHIVE_BODY_TOTAL_TIMEOUT_MS = 20000
+const ARCHIVE_CANCEL_TIMEOUT_MS = 100
 const SUPABASE_FALLBACK_TIMEOUT_MS = 2500
 
 /** Returns whether an archive HTTP status is transient and worth retrying on the same request. */
@@ -79,7 +80,12 @@ async function readResponseJson(
       }
     }
   } catch (err) {
-    await reader.cancel(err).catch(() => {})
+    controller.abort(err)
+    await withTimeout(
+      reader.cancel(err).catch(() => {}),
+      ARCHIVE_CANCEL_TIMEOUT_MS,
+      undefined,
+    )
     throw err
   } finally {
     reader.releaseLock()
@@ -106,7 +112,13 @@ async function fetchArchiveJson(
     controller,
   )
   if (!response.ok) {
-    await response.body?.cancel().catch(() => {})
+    if (response.body) {
+      await withTimeout(
+        response.body.cancel().catch(() => {}),
+        ARCHIVE_CANCEL_TIMEOUT_MS,
+        undefined,
+      )
+    }
     return { status: response.status, ok: false }
   }
   const raw = await readResponseJson(response, controller, idleTimeoutMs, Date.now() + ARCHIVE_BODY_TOTAL_TIMEOUT_MS)

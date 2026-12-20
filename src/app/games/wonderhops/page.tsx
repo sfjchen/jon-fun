@@ -1,6 +1,7 @@
 /** Wonderhop page: the publisher's dated 4-direction trivia game in the shared daily shell. */
 
 import DailyGame from '@/components/daily/DailyGame'
+import './wonderhops.css'
 
 export const metadata = { title: 'Wonderhop' }
 

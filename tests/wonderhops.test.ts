@@ -17,6 +17,7 @@ import {
   type WonderhopsPrompt,
 } from '../src/lib/wonderhops'
 import { mergeWonderhopsSavedRun, wonderhopsRunDone } from '../src/lib/daily/saved-run'
+import { VERIFIERS } from '../src/lib/daily/verify'
 import { wonderhopsForDay } from '../src/lib/daily/wonderhops'
 import { supabaseAdmin } from '../src/lib/supabase'
 import {
@@ -735,6 +736,32 @@ test('wonderhopsForDay bounds stalled body reads, stalled Supabase awaits, seed-
     const bothElapsed = Date.now() - bothStart
     assert.ok(bothElapsed < 7500, `expected stalled body + Supabase within 7500ms, got ${bothElapsed}ms`)
 
+    // 4b. Stalled body whose stream cancel() promise never settles does not hang
+    globalThis.fetch = async () =>
+      new Response(
+        new ReadableStream({
+          start() {},
+          cancel() {
+            return new Promise<void>(() => {})
+          },
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      )
+    const neverCancelStart = Date.now()
+    await assert.rejects(() => wonderhopsForDay(day), /could not load wonderhops edition/i)
+    const neverCancelElapsed = Date.now() - neverCancelStart
+    assert.ok(
+      neverCancelElapsed < 7500,
+      `expected never-settling stream cancel to abort within 7500ms, got ${neverCancelElapsed}ms`,
+    )
+
+    // 4c. Stalled headers + stalled Supabase both fail cleanly within budget
+    globalThis.fetch = async () => new Promise<Response>(() => {})
+    const stalledHdrStart = Date.now()
+    await assert.rejects(() => wonderhopsForDay(day), /could not load wonderhops edition/i)
+    const stalledHdrElapsed = Date.now() - stalledHdrStart
+    assert.ok(stalledHdrElapsed < 7500, `expected stalled headers + Supabase within 7500ms, got ${stalledHdrElapsed}ms`)
+
     // 5. Slow-but-streaming multi-chunk body (>3500ms total) still completes cleanly
     const encoded = new TextEncoder().encode(JSON.stringify(fullSheet))
     const mid = Math.floor(encoded.length / 2)
@@ -775,5 +802,34 @@ test('wonderhopsForDay bounds stalled body reads, stalled Supabase awaits, seed-
     else process.env.NEXT_PUBLIC_SUPABASE_URL = origUrl
     if (origKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
     else process.env.SUPABASE_SERVICE_ROLE_KEY = origKey
+  }
+})
+
+test('2026-12-20 Wonderhop Sky scores sourced off-list entries in both player logic and server verifier while rejecting unlisted answers', async () => {
+  const puzzle = await wonderhopsForDay('2026-12-20')
+  const skyQ1 = puzzle.prompts.sky[0]!
+
+  const steve = scoreWonderhopsAnswer(skyQ1, 'sky', 'STEVE')
+  assert.equal(steve.accepted, true)
+  assert.equal(steve.matchedLabel, 'STEVE')
+  assert.equal(steve.tier, 'rate')
+  assert.equal(steve.score, 10)
+
+  const balloon = scoreWonderhopsAnswer(skyQ1, 'sky', 'weather balloon')
+  assert.equal(balloon.accepted, true)
+  assert.equal(balloon.matchedLabel, 'weather balloon')
+  assert.equal(balloon.score, 10)
+
+  const invented = scoreWonderhopsAnswer(skyQ1, 'sky', 'zzqa-invented-sky')
+  assert.equal(invented.accepted, false)
+  assert.equal(invented.score, 0)
+
+  const answers = ['STEVE', ...puzzle.prompts.sky.slice(1).map((p) => p.entries[0]!.label)]
+  const expected = replayWonderhops('sky', answers, puzzle.prompts.sky)
+  const parsed = VERIFIERS.wonderhops.moves.parse({ mode: 'sky', answers })
+  const verified = await VERIFIERS.wonderhops.check('2026-12-20', parsed as never, { seconds: 25 })
+  assert.equal(typeof verified, 'object')
+  if (typeof verified === 'object') {
+    assert.equal(verified.score, expected.score)
   }
 })

@@ -668,22 +668,75 @@ test('Pyralinks opens recovered Dec 12 edition and shows 404 unavailable at 375p
   }
 })
 
-test('Pyralinks keeps Enter on focused controls from guessing and preserves pre-4649ab1a broken links through reload and repair', async ({
+test('Pyralinks keeps Enter on focused controls from guessing, supports keyboard/drag/touch swaps, and preserves pre-4649ab1a broken links through reload and repair', async ({
   browser,
 }) => {
   for (const viewport of [
-    { width: 375, height: 812 },
-    { width: 1280, height: 800 },
+    { width: 375, height: 812, mobile: true },
+    { width: 1280, height: 800, mobile: false },
   ]) {
-    const context = await browser.newContext({ viewport })
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      hasTouch: viewport.mobile,
+      isMobile: viewport.mobile,
+    })
     const page = await context.newPage()
     try {
       await scoreMock(page)
       await page.goto('/games/pyralinks?d=2026-12-12')
 
       const board = page.locator('[data-zoom]')
+      const tileButtons = board.locator('div.relative > button:not([aria-label^="Link between"])')
       await expect(board).toHaveAttribute('data-zoom', '1.000')
       await expect(page.getByText('Guesses 0/4')).toBeVisible()
+      await expect(page.getByText('Swaps 0')).toBeVisible()
+
+      // Space on 2 focused tiles selects and swaps them without spending a guess
+      const beforeSpace1 = await tileButtons.nth(1).innerText()
+      const beforeSpace2 = await tileButtons.nth(2).innerText()
+      await tileButtons.nth(1).focus()
+      await page.keyboard.press('Space')
+      await expect(tileButtons.nth(1)).toHaveAttribute('aria-pressed', 'true')
+      await tileButtons.nth(2).focus()
+      await page.keyboard.press('Space')
+      await expect(page.getByText('Swaps 1')).toBeVisible()
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
+      expect(await tileButtons.nth(1).innerText()).toBe(beforeSpace2)
+      expect(await tileButtons.nth(2).innerText()).toBe(beforeSpace1)
+
+      // Enter on 2 focused tiles selects and swaps them without spending a guess
+      await tileButtons.nth(3).focus()
+      await page.keyboard.press('Enter')
+      await expect(tileButtons.nth(3)).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
+      await tileButtons.nth(4).focus()
+      await page.keyboard.press('Enter')
+      await expect(page.getByText('Swaps 2')).toBeVisible()
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
+
+      // Mouse drag at 1280px or touch drag + tap at 375px swaps tiles cleanly
+      const box5 = (await tileButtons.nth(5).boundingBox())!
+      const box6 = (await tileButtons.nth(6).boundingBox())!
+      const beforeDrag5 = await tileButtons.nth(5).innerText()
+      const beforeDrag6 = await tileButtons.nth(6).innerText()
+      await page.mouse.move(box5.x + box5.width / 2, box5.y + box5.height / 2)
+      await page.mouse.down()
+      await page.mouse.move(box6.x + box6.width / 2, box6.y + box6.height / 2, { steps: 8 })
+      await page.mouse.up()
+      await expect(page.getByText('Swaps 3')).toBeVisible()
+      expect(await tileButtons.nth(5).innerText()).toBe(beforeDrag6)
+      expect(await tileButtons.nth(6).innerText()).toBe(beforeDrag5)
+
+      if (viewport.mobile) {
+        const beforeTap7 = await tileButtons.nth(7).innerText()
+        const beforeTap8 = await tileButtons.nth(8).innerText()
+        await tileButtons.nth(7).tap()
+        await expect(tileButtons.nth(7)).toHaveAttribute('aria-pressed', 'true')
+        await tileButtons.nth(8).tap()
+        await expect(page.getByText('Swaps 4')).toBeVisible()
+        expect(await tileButtons.nth(7).innerText()).toBe(beforeTap8)
+        expect(await tileButtons.nth(8).innerText()).toBe(beforeTap7)
+      }
 
       // Enter on Zoom in and Zoom out adjusts zoom without spending a guess
       const zoomIn = page.getByRole('button', { name: 'Zoom in', exact: true })
@@ -721,6 +774,11 @@ test('Pyralinks keeps Enter on focused controls from guessing and preserves pre-
       await guessBtn.press('Enter')
       await expect(page.getByText('Guesses 1/4')).toBeVisible()
 
+      // Unfocused Enter also submits exactly one guess
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+      await page.keyboard.press('Enter')
+      await expect(page.getByText('Guesses 2/4')).toBeVisible()
+
       if (viewport.width === 1280) {
         // Pre-4649ab1a save with 2-part wordEdges keys still restores its current broken-link markers after reload
         const pre4649ab1aRaw = await page.evaluate(() => {
@@ -740,7 +798,7 @@ test('Pyralinks keeps Enter on focused controls from guessing and preserves pre-
         expect(pre4649ab1aRaw.length).toBeGreaterThan(1)
 
         await page.reload()
-        await expect(page.getByText('Guesses 1/4')).toBeVisible()
+        await expect(page.getByText('Guesses 2/4')).toBeVisible()
         for (const edge of pre4649ab1aRaw.slice(0, 3)) {
           const p = Math.floor((edge - 1) / 2)
           await expect(page.getByRole('button', { name: `Link between node ${p} and ${edge}: broken` })).toBeVisible()
@@ -750,7 +808,6 @@ test('Pyralinks keeps Enter on focused controls from guessing and preserves pre-
         const firstBroken = pre4649ab1aRaw.find((e) => e >= 7) ?? pre4649ab1aRaw[0]!
         const secondBroken = pre4649ab1aRaw.find((e) => e !== firstBroken && e >= 7) ?? pre4649ab1aRaw[1]!
         const firstParent = Math.floor((firstBroken - 1) / 2)
-        const tileButtons = board.locator('div.relative > button:not([aria-label^="Link between"])')
         await tileButtons.nth(firstBroken).click()
         await tileButtons.nth(secondBroken).click()
         await expect(
@@ -811,20 +868,33 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
       await page.getByTestId('wonderhops-start-sky').click()
       await expect(page.getByText('Sky · Hop 1/7')).toBeVisible()
 
-      // 1. Tab suspension past the 30s deadline triggers exactly one timeout reveal
+      // 1. Tab suspension past the 30s deadline triggers exactly one timeout reveal and survives reload
       await page.clock.fastForward(35_000)
       await expect(page.getByText("Time's up.")).toBeVisible()
       await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
       await expect(page.getByText('0 pts')).toBeVisible()
 
-      // Reloading during timeout reveal preserves the reveal
       await page.reload()
       await expect(page.getByText('Sky · Hop 1/7')).toBeVisible()
       await expect(page.getByText("Time's up.")).toBeVisible()
       await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
 
-      // 2. Advance to Hop 2, tick down, reload on active question, then submit and reload on answer reveal
+      // Reset local Sky progress so we can verify a complete 700/700 Sky run with 1 intercepted result
+      await page.evaluate(() => {
+        for (const key of Object.keys(localStorage)) {
+          if (key.startsWith('wonderhops:')) localStorage.removeItem(key)
+        }
+      })
+      await page.reload()
+      await page.getByTestId('wonderhops-start-sky').click()
+      await expect(page.getByText('Sky · Hop 1/7')).toBeVisible()
+
+      // 2. Hop 1 answered with #1 answer (100 pts), then Hop 2 ticks down, reloads mid-hop and on reveal
+      await page.locator('input.wh-champ').fill(skyAnswers[0]!)
+      await page.getByRole('button', { name: 'Hop', exact: true }).click()
+      await expect(page.getByText('100 pts')).toBeVisible()
       await page.getByRole('button', { name: 'Next question', exact: true }).click()
+
       await expect(page.getByText('Sky · Hop 2/7')).toBeVisible()
       await page.clock.fastForward(2_500)
       const timerEl = page.getByRole('timer')
@@ -845,14 +915,14 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
       await page.locator('input.wh-champ').fill(skyAnswers[1]!)
       await page.getByRole('button', { name: 'Hop', exact: true }).click()
       await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
-      await expect(page.getByText('100 pts')).toBeVisible()
+      await expect(page.getByText('200 pts')).toBeVisible()
 
       await page.reload()
       await expect(page.getByText('Sky · Hop 2/7')).toBeVisible()
       await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
-      await expect(page.getByText('100 pts')).toBeVisible()
+      await expect(page.getByText('200 pts')).toBeVisible()
 
-      // 3. Finish Sky Hops 3..7 with best answers (600/700) and rapidly activate "See score" twice before re-render
+      // 3. Finish Sky Hops 3..7 with best answers (700/700) and rapidly activate "See score" twice before re-render
       for (let idx = 2; idx < 7; idx += 1) {
         await page.getByRole('button', { name: 'Next question', exact: true }).click()
         await expect(page.getByText(`Sky · Hop ${idx + 1}/7`)).toBeVisible()
@@ -868,20 +938,20 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
         }
       }
 
-      await expect(page.getByText(/600\s*\/\s*700/)).toBeVisible()
+      await expect(page.getByText(/700\s*\/\s*700/)).toBeVisible()
       await expect.poll(() => rawResultPosts.filter((r) => r.game === 'wonderhops').length).toBe(1)
-      expect(rawResultPosts.find((r) => r.game === 'wonderhops')?.score).toBe(600)
+      expect(rawResultPosts.find((r) => r.game === 'wonderhops')?.score).toBe(700)
 
-      // 4. Share action copies the expected result text, and shows manual fallback without false Copied! when unavailable
+      // 4. Share action copies the expected 700/700 result text, and shows manual fallback without false Copied! when denied or absent
       await page.getByRole('button', { name: /Share result/i }).click()
       await expect(page.getByRole('button', { name: 'Copied!' })).toBeVisible()
       const shared = await page.evaluate(() => navigator.clipboard.readText())
-      expect(shared).toContain('Wonderhop #70 · ☁️ Sky 600/700')
-      expect(shared).toContain('⬜⭐⭐⭐⭐⭐⭐')
+      expect(shared).toContain('Wonderhop #70 · ☁️ Sky 700/700')
+      expect(shared).toContain('⭐⭐⭐⭐⭐⭐⭐')
       expect(shared).toContain('https://sfjc.dev/games/wonderhops?d=2026-12-13')
 
       await page.evaluate(() => {
-        Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true })
+        navigator.clipboard.writeText = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))
       })
       const shareResultBtn = page.getByRole('button', { name: /Share result|Copied!|Copy failed/i })
       await shareResultBtn.click()
@@ -889,23 +959,48 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
       await expect(page.getByRole('button', { name: 'Copied!' })).toHaveCount(0)
       const finishedFallback = page.getByTestId('wonderhops-share-fallback')
       await expect(finishedFallback).toBeVisible()
-      await expect(finishedFallback).toContainText('Wonderhop #70 · ☁️ Sky 600/700')
-
-      // Reloading after completion stays completed with still one raw result POST and tests menu Share my day fallback
-      await page.reload()
-      await expect(page.getByTestId('wonderhops-done-sky')).toBeVisible()
-      expect(rawResultPosts.filter((r) => r.game === 'wonderhops').length).toBe(1)
+      await expect(finishedFallback).toContainText('Wonderhop #70 · ☁️ Sky 700/700')
 
       await page.evaluate(() => {
         Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true })
       })
+      await shareResultBtn.click()
+      await expect(shareResultBtn).toHaveText(/Copy failed/)
+      await expect(page.getByRole('button', { name: 'Copied!' })).toHaveCount(0)
+      await expect(finishedFallback).toBeVisible()
+
+      // Reloading after completion stays completed with still one raw result POST and tests menu mode & day shares
+      await page.reload()
+      await expect(page.getByTestId('wonderhops-done-sky')).toBeVisible()
+      expect(rawResultPosts.filter((r) => r.game === 'wonderhops').length).toBe(1)
+
+      const shareSkyMenuBtn = page.getByRole('button', { name: 'Share Sky', exact: true })
+      await shareSkyMenuBtn.click()
+      await expect(shareSkyMenuBtn).toHaveAttribute('data-copy-status', 'copied')
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('Wonderhop #70 · ☁️ Sky 700/700')
+
       const shareDayBtn = page.getByTestId('wonderhops-share-day-btn')
+      await shareDayBtn.click()
+      await expect(shareDayBtn).toHaveText(/Copied my day!/)
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('Wonderhop #70 · 700/2800')
+
+      await page.evaluate(() => {
+        navigator.clipboard.writeText = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))
+      })
+      await shareSkyMenuBtn.click()
+      await expect(shareSkyMenuBtn).toHaveAttribute('data-copy-status', 'failed')
+      const menuFallback = page.getByTestId('wonderhops-share-fallback')
+      await expect(menuFallback).toBeVisible()
+      await expect(menuFallback).toContainText('Wonderhop #70 · ☁️ Sky 700/700')
+
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true })
+      })
       await shareDayBtn.click()
       await expect(shareDayBtn).toHaveText(/Copy failed/)
       await expect(page.getByRole('button', { name: /Copied my day!/i })).toHaveCount(0)
-      const menuFallback = page.getByTestId('wonderhops-share-fallback')
       await expect(menuFallback).toBeVisible()
-      await expect(menuFallback).toContainText('Wonderhop #70 · 600/2800')
+      await expect(menuFallback).toContainText('Wonderhop #70 · 700/2800')
 
       // 5. Abyss gives 40s per hop, resumes across reload instead of returning to menu, and enforces deadline on late submit and suspension
       await page.getByTestId('wonderhops-start-abyss').click()
@@ -940,7 +1035,7 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
   }
 })
 
-test('Wonderhops opens recovered Dec 19 edition with 4 directions and keeps missing dates unavailable at 375px and 1280px', async ({
+test('Wonderhops opens recovered Dec 19 and Dec 20 editions with 4 directions and keeps missing dates unavailable at 375px and 1280px', async ({
   page,
 }) => {
   await scoreMock(page, false)
@@ -953,53 +1048,82 @@ test('Wonderhops opens recovered Dec 19 edition with 4 directions and keeps miss
   ]) {
     await page.setViewportSize(viewport)
 
-    // Missing date stays unavailable
+    // Missing date stays unavailable and shelf lists Wonderhop linking to /games/wonderhops
     await page.goto('/games/wonderhops?d=2099-03-05')
     await expect(page.getByText(/not released yet/i)).toBeVisible()
     await expect(page.getByRole('button', { name: 'Try again', exact: true })).toBeVisible()
     await expect(page.locator('h1')).toHaveText('Wonderhop')
     await expect(page).toHaveTitle(/Wonderhop\b/)
-
-    // Simulate one transient 503 on the API, then recover on retry and show all 4 daily directions
-    let failedOnce = false
-    const routePattern = '**/api/daily/wonderhops?d=2026-12-19'
-    await page.route(routePattern, async (route) => {
-      if (!failedOnce) {
-        failedOnce = true
-        return route.fulfill({ status: 503, json: { error: 'Temporary 503' } })
-      }
-      return route.continue()
-    })
-    await page.goto('/games/wonderhops?d=2026-12-19')
-    await expect(page.getByText('Temporary 503')).toBeVisible()
-    await page.getByRole('button', { name: 'Try again', exact: true }).click()
-    await expect(page.locator('h1')).toHaveText('Wonderhop')
-    const titleFont = await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)
-    expect(titleFont).toContain('Pixelify Sans')
-    const bodyFont = await page
-      .locator('[data-game-theme="wonderhops"]')
-      .evaluate((el) => getComputedStyle(el).fontFamily)
-    expect(bodyFont).toContain('IBM Plex Mono')
-    for (const mode of ['sky', 'abyss', 'past', 'future'] as const) {
-      const btn = page.getByTestId(`wonderhops-start-${mode}`)
-      await expect(btn).toBeVisible()
-      const box = await btn.boundingBox()
-      expect(box).not.toBeNull()
-      expect(box!.width).toBeGreaterThan(80)
-      expect(box!.height).toBeGreaterThan(80)
-      expect(box!.x).toBeGreaterThanOrEqual(0)
-      expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width)
-      expect(box!.y).toBeGreaterThanOrEqual(0)
-      expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height)
+    if (viewport.width === 1280) {
+      await page.getByRole('button', { name: /^Beta\b/ }).click()
+      const betaDialog = page.getByRole('dialog', { name: /Beta games/i })
+      await expect(betaDialog).toBeVisible()
+      await expect(betaDialog.locator('a[href="/games/wonderhops"]')).toContainText(/^Wonderhop$/)
+      await betaDialog.getByRole('button', { name: 'Close', exact: true }).click()
     }
-    await page.getByTestId('wonderhops-start-sky').click()
-    await expect(page.getByText('Sky · Hop 1/7')).toBeVisible()
-    await page.evaluate(() => {
-      for (const key of Object.keys(localStorage)) {
-        if (key.startsWith('wonderhops:')) localStorage.removeItem(key)
+
+    for (const day of ['2026-12-19', '2026-12-20'] as const) {
+      // Simulate one transient 503 on the API, then recover on retry and show all 4 daily directions
+      let failedOnce = false
+      const routePattern = `**/api/daily/wonderhops?d=${day}`
+      await page.route(routePattern, async (route) => {
+        if (!failedOnce) {
+          failedOnce = true
+          return route.fulfill({ status: 503, json: { error: 'Temporary 503' } })
+        }
+        return route.continue()
+      })
+      await page.goto(`/games/wonderhops?d=${day}`)
+      await expect(page.getByText('Temporary 503')).toBeVisible()
+      await page.getByRole('button', { name: 'Try again', exact: true }).click()
+      await expect(page.getByTestId('wonderhops-start-sky')).toBeVisible()
+      await expect(page.locator('h1')).toHaveText('Wonderhop')
+      await expect(page).toHaveTitle(/Wonderhop\b/)
+      const titleFont = await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)
+      expect(titleFont).toContain('Pixelify Sans')
+      const bodyFont = await page
+        .locator('[data-game-theme="wonderhops"]')
+        .evaluate((el) => getComputedStyle(el).fontFamily)
+      expect(bodyFont).toContain('IBM Plex Mono')
+      for (const mode of ['sky', 'abyss', 'past', 'future'] as const) {
+        const btn = page.getByTestId(`wonderhops-start-${mode}`)
+        await expect(btn).toBeVisible()
+        const box = await btn.boundingBox()
+        expect(box).not.toBeNull()
+        expect(box!.width).toBeGreaterThan(80)
+        expect(box!.height).toBeGreaterThan(80)
+        expect(box!.x).toBeGreaterThanOrEqual(0)
+        expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width)
+        expect(box!.y).toBeGreaterThanOrEqual(0)
+        expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height)
       }
-    })
-    await page.unroute(routePattern)
+      await page.getByTestId('wonderhops-start-sky').click()
+      await expect(page.getByText('Sky · Hop 1/7')).toBeVisible()
+      if (day === '2026-12-20') {
+        const input = page.locator('input.wh-champ')
+        const timerBefore = Number((await page.getByRole('timer').getAttribute('aria-label'))?.match(/\d+/)?.[0] ?? 30)
+        await input.fill('zzqa-invented-sky')
+        await input.press('Enter')
+        await expect(page.getByRole('status')).toContainText('zzqa-invented-sky')
+        expect(await input.evaluate((el) => document.activeElement === el)).toBe(true)
+        await page.waitForTimeout(1100)
+        const timerAfter = Number((await page.getByRole('timer').getAttribute('aria-label'))?.match(/\d+/)?.[0] ?? 30)
+        expect(timerAfter).toBeLessThan(timerBefore)
+
+        // Known sourced off-list entry for Dec 20 Sky Q1 scores 10 pts
+        await input.fill('STEVE')
+        await input.press('Enter')
+        await expect(page.getByTestId('wonderhops-journey-boost')).toContainText('+10')
+        await expect(page.getByText('+10', { exact: true })).toBeVisible()
+        await expect(page.getByText('10 pts')).toBeVisible()
+      }
+      await page.evaluate(() => {
+        for (const key of Object.keys(localStorage)) {
+          if (key.startsWith('wonderhops:')) localStorage.removeItem(key)
+        }
+      })
+      await page.unroute(routePattern)
+    }
   }
 })
 
@@ -1223,6 +1347,195 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
       for (const re of forbiddenPatterns) {
         expect(failedText).not.toMatch(re)
       }
+
+      // Denied or absent clipboard on Share Result (S) also shows manual fallback
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'share', { value: undefined, configurable: true })
+        navigator.clipboard.write = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))
+        navigator.clipboard.writeText = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))
+      })
+      await shareBtn.click()
+      await expect(shareBtn).toHaveText('Copy failed — see below')
+      await expect(fallbackBox).toBeVisible()
+      await expect(fallbackBox).toContainText('Pyralinks (Pyraphemes) 2026-12-12 ✗')
+
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true })
+      })
+      await copyTextBtn.click()
+      await expect(copyTextBtn).toHaveText('Copy failed — see below')
+      await expect(fallbackBox).toBeVisible()
+      await expect(fallbackBox).toContainText('Guesses: 4/4')
+    } finally {
+      await context.close()
+    }
+  }
+})
+
+test('Pyralinks zooms with Enter and shares Dec 20 math 7-expression card, image export, and text fallback at 375px and 1280px', async ({
+  browser,
+}) => {
+  const solveSwaps: [number, number][] = []
+  const arr = seededShuffleIndices('2026-12-20')
+  for (let i = 1; i < 15; i += 1) {
+    if (arr[i] !== i) {
+      const j = arr.indexOf(i)
+      solveSwaps.push([i, j])
+      ;[arr[i], arr[j]] = [arr[j]!, arr[i]!]
+    }
+  }
+
+  for (const viewport of [
+    { width: 1280, height: 800, mobile: false },
+    { width: 375, height: 812, mobile: true },
+  ]) {
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      hasTouch: viewport.mobile,
+      isMobile: viewport.mobile,
+      permissions: ['clipboard-read', 'clipboard-write'],
+    })
+    const page = await context.newPage()
+    try {
+      await scoreMock(page)
+      if (viewport.mobile) {
+        await page.addInitScript(() => {
+          const win = window as unknown as {
+            __nativeShares?: Array<{
+              title?: string
+              text?: string
+              fileNames: string[]
+              fileTypes: string[]
+              userActivationActive: boolean
+            }>
+          }
+          win.__nativeShares = []
+          Object.defineProperty(navigator, 'canShare', {
+            configurable: true,
+            value: (data?: ShareData) => Boolean(data?.files?.length),
+          })
+          Object.defineProperty(navigator, 'share', {
+            configurable: true,
+            value: async (data: ShareData) => {
+              win.__nativeShares!.push({
+                ...(data.title !== undefined ? { title: data.title } : {}),
+                ...(data.text !== undefined ? { text: data.text } : {}),
+                fileNames: (data.files ?? []).map((f) => f.name),
+                fileTypes: (data.files ?? []).map((f) => f.type),
+                userActivationActive: Boolean(navigator.userActivation?.isActive),
+              })
+            },
+          })
+        })
+      }
+
+      await page.goto('/games/pyralinks?d=2026-12-20')
+      const boardViewport = page.locator('[data-zoom]')
+      await expect(boardViewport).toHaveAttribute('data-zoom', '1.000')
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
+
+      // Enter on Zoom in adjusts zoom without spending a guess
+      const zoomIn = page.getByRole('button', { name: 'Zoom in', exact: true })
+      await zoomIn.focus()
+      await zoomIn.press('Enter')
+      await expect(boardViewport).toHaveAttribute('data-zoom', '1.200')
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
+      await page.getByRole('button', { name: 'Reset zoom', exact: true }).click()
+      await expect(boardViewport).toHaveAttribute('data-zoom', '1.000')
+
+      // Solve the Dec 20 Pyrithmetic+ edition
+      const tileButtons = boardViewport.locator('div.relative > button:not([aria-label^="Link between"])')
+      for (const [a, b] of solveSwaps) {
+        await tileButtons.nth(a).click()
+        await tileButtons.nth(b).click()
+      }
+      await page.getByRole('button', { name: 'Guess', exact: true }).click()
+
+      const summary = page.getByTestId('pyralinks-share-summary')
+      await expect(summary).toBeVisible()
+      await expect(summary).toContainText('Pyralinks (Pyrithmetic+) 2026-12-20 ✓')
+      await expect(summary.locator('[data-share-state="first"]')).toHaveCount(7)
+      await expect(summary.locator('[data-share-state="root"]')).toHaveCount(0)
+      const firstSquareColor = await summary
+        .locator('[data-share-state="first"]')
+        .first()
+        .evaluate((el) => getComputedStyle(el).backgroundColor)
+      expect(firstSquareColor).toBe('rgb(124, 58, 237)')
+
+      const shareBtn = page.getByTestId('pyralinks-share-btn')
+      const copyTextBtn = page.getByTestId('pyralinks-copy-text-btn')
+      await shareBtn.click()
+      if (viewport.mobile) {
+        await expect(shareBtn).toHaveText('Shared!')
+        const shared = await page.evaluate(
+          () =>
+            (
+              window as unknown as {
+                __nativeShares: Array<{
+                  text?: string
+                  fileNames: string[]
+                  fileTypes: string[]
+                  userActivationActive: boolean
+                }>
+              }
+            ).__nativeShares,
+        )
+        expect(shared).toHaveLength(1)
+        expect(shared[0]!.userActivationActive).toBe(true)
+        expect(shared[0]!.fileTypes).toEqual(['image/png'])
+        expect(shared[0]!.fileNames).toEqual(['pyralinks-2026-12-20.png'])
+        expect(shared[0]!.text).toContain('Pyralinks (Pyrithmetic+) 2026-12-20 ✓')
+        expect((shared[0]!.text?.match(/🟪/g) ?? []).length).toBe(7)
+      } else {
+        await expect(shareBtn).toHaveText('Image copied!')
+        const clipImage = await page.evaluate(async () => {
+          const items = await navigator.clipboard.read()
+          for (const item of items) {
+            if (!item.types.includes('image/png')) continue
+            const blob = await item.getType('image/png')
+            const header = Array.from(new Uint8Array(await blob.slice(0, 8).arrayBuffer()))
+            const bmp = await createImageBitmap(blob)
+            const c = document.createElement('canvas')
+            c.width = bmp.width
+            c.height = bmp.height
+            const ctx = c.getContext('2d')!
+            ctx.drawImage(bmp, 0, 0)
+            const data = ctx.getImageData(0, 0, bmp.width, bmp.height).data
+            let purplePixels = 0
+            for (let i = 0; i < data.length; i += 4) {
+              if (data[i] === 124 && data[i + 1] === 58 && data[i + 2] === 237) purplePixels += 1
+            }
+            return { header, width: bmp.width, height: bmp.height, purplePixels }
+          }
+          return null
+        })
+        expect(clipImage).not.toBeNull()
+        expect(clipImage!.header.slice(0, 4)).toEqual([137, 80, 78, 71])
+        expect(clipImage!.width).toBe(720)
+        expect(clipImage!.height).toBe(520)
+        expect(clipImage!.purplePixels).toBeGreaterThan(100)
+
+        // When image clipboard write fails, desktop Share falls back to 7-expression text
+        await page.evaluate(() => {
+          navigator.clipboard.write = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))
+        })
+        await shareBtn.click()
+        await expect(shareBtn).toHaveText('Text copied!')
+        const fallbackText = await page.evaluate(() => navigator.clipboard.readText())
+        expect(fallbackText).toContain('Pyralinks (Pyrithmetic+) 2026-12-20 ✓')
+        expect((fallbackText.match(/🟪/g) ?? []).length).toBe(7)
+      }
+
+      // When clipboard writeText fails, manual fallback displays the 7-expression share text
+      await page.evaluate(() => {
+        navigator.clipboard.writeText = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))
+      })
+      await copyTextBtn.click()
+      await expect(copyTextBtn).toHaveText('Copy failed — see below')
+      const fallbackBox = page.getByTestId('pyralinks-share-fallback')
+      await expect(fallbackBox).toBeVisible()
+      await expect(fallbackBox).toContainText('Pyralinks (Pyrithmetic+) 2026-12-20 ✓')
+      await expect(fallbackBox).toContainText('🟪🟪🟪🟪')
     } finally {
       await context.close()
     }

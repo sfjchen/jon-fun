@@ -460,6 +460,8 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   } | null>(null)
   const pinchSuppressedRef = useRef<boolean>(false)
   const tileDragCancelRef = useRef<(() => void) | null>(null)
+  const suppressTileClickRef = useRef<boolean>(false)
+  const suppressTileClickTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const greenEdges = useMemo(
     () =>
@@ -534,6 +536,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   useEffect(() => {
     return () => {
       if (swapTimerRef.current) clearTimeout(swapTimerRef.current)
+      if (suppressTileClickTimerRef.current) clearTimeout(suppressTileClickTimerRef.current)
     }
   }, [])
 
@@ -873,6 +876,10 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       ) {
         return
       }
+      if (e.key === 'Escape' && selected !== null) {
+        setSelected(null)
+        return
+      }
       if (e.key === 'z' || e.key === 'Z') handleUndo()
       if (e.key === 'Enter' && !solved && !failed) {
         if (target?.closest(INTERACTIVE_CONTROL_SELECTOR)) return
@@ -887,7 +894,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [failed, handleGuess, handleShare, handleUndo, solved])
+  }, [failed, handleGuess, handleShare, handleUndo, selected, solved])
 
   const hitTestTile = useCallback(
     (clientX: number, clientY: number, excludeIdx: number): number | null => {
@@ -957,11 +964,43 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     [clampPan, fitScale, viewportSize.h, viewportSize.w],
   )
 
+  const armSuppressTileClick = useCallback(() => {
+    suppressTileClickRef.current = true
+    if (suppressTileClickTimerRef.current) clearTimeout(suppressTileClickTimerRef.current)
+    suppressTileClickTimerRef.current = setTimeout(() => {
+      suppressTileClickRef.current = false
+      suppressTileClickTimerRef.current = null
+    }, 0)
+  }, [])
+
+  const handleTileSelect = useCallback(
+    (idx: number) => {
+      if (solved || failed || idx === 0 || immovableNodes.has(idx)) return
+      if (selected === null) {
+        setSelected(idx)
+        setStatusMessage('')
+      } else if (selected === idx) {
+        setSelected(null)
+      } else {
+        performSwap(selected, idx)
+      }
+    },
+    [failed, immovableNodes, performSwap, selected, solved],
+  )
+
   const handleTilePointerDown = useCallback(
     (e: React.PointerEvent<HTMLButtonElement>, idx: number) => {
       if (solved || failed || idx === 0 || immovableNodes.has(idx)) return
-      if (pinchSuppressedRef.current || activePointersRef.current.size >= 2) return
+      if (pinchSuppressedRef.current || activePointersRef.current.size >= 2) {
+        armSuppressTileClick()
+        return
+      }
       e.stopPropagation()
+      if (suppressTileClickTimerRef.current) {
+        clearTimeout(suppressTileClickTimerRef.current)
+        suppressTileClickTimerRef.current = null
+      }
+      suppressTileClickRef.current = true
       const pointerId = e.pointerId
       const startX = e.clientX
       const startY = e.clientY
@@ -998,6 +1037,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       const cancel = () => {
         cancelled = true
         cleanup()
+        armSuppressTileClick()
         setDragState(null)
       }
       tileDragCancelRef.current = cancel
@@ -1005,6 +1045,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       const onUp = (ev: PointerEvent) => {
         if (ev.pointerId !== pointerId) return
         cleanup()
+        armSuppressTileClick()
         setDragState(null)
         if (cancelled || pinchSuppressedRef.current) return
         if (moved) {
@@ -1014,22 +1055,14 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
           }
           return
         }
-        // Tap / click fallback
-        if (selected === null) {
-          setSelected(idx)
-          setStatusMessage('')
-        } else if (selected === idx) {
-          setSelected(null)
-        } else {
-          performSwap(selected, idx)
-        }
+        handleTileSelect(idx)
       }
 
       window.addEventListener('pointermove', onMove)
       window.addEventListener('pointerup', onUp)
       window.addEventListener('pointercancel', onUp)
     },
-    [effectiveScale, failed, hitTestTile, immovableNodes, performSwap, selected, solved],
+    [armSuppressTileClick, effectiveScale, failed, handleTileSelect, hitTestTile, immovableNodes, performSwap, solved],
   )
 
   const handleViewportPointerDownCapture = useCallback(
@@ -1430,7 +1463,15 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
                     tileRefs.current[idx] = el
                   }}
                   type="button"
+                  aria-pressed={isRoot || isImmovable ? undefined : isSelected}
                   onPointerDown={(e) => handleTilePointerDown(e, idx)}
+                  onClick={() => {
+                    if (suppressTileClickRef.current) {
+                      suppressTileClickRef.current = false
+                      return
+                    }
+                    handleTileSelect(idx)
+                  }}
                   onMouseEnter={() => setHovered(idx)}
                   onMouseLeave={() => setHovered(null)}
                   style={{
@@ -1447,7 +1488,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
                       : (node?.clue ?? (op ? `Operator: ${op} (children ${lChild}, ${rChild})` : 'Drag or tap to swap'))
                   }
                   className={[
-                    'absolute flex min-h-9 min-w-[3.7rem] flex-col items-center justify-center rounded-xl border px-2 py-1.5 text-xs font-bold select-none',
+                    'absolute flex min-h-9 min-w-[3.7rem] flex-col items-center justify-center rounded-xl border px-2 py-1.5 text-xs font-bold select-none focus-visible:ring-2 focus-visible:ring-[#ffa500] focus-visible:ring-offset-2 focus-visible:ring-offset-[#190514] focus-visible:outline-none',
                     isDragging ? 'z-30 shadow-[0_10px_24px_rgba(0,0,0,0.65)]' : 'z-20 transition-colors duration-150',
                     isSwapped ? 'pyra-swap-pop' : '',
                     solved ? 'pyra-win-tile' : '',
