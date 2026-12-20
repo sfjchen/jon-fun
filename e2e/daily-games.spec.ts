@@ -876,7 +876,7 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
       await expect.poll(() => rawResultPosts.filter((r) => r.game === 'wonderhops').length).toBe(1)
       expect(rawResultPosts.find((r) => r.game === 'wonderhops')?.score).toBe(500)
 
-      // 5. Share action copies the expected result text
+      // 5. Share action copies the expected result text, and shows manual fallback without false Copied! when unavailable
       await page.getByRole('button', { name: /Share result/i }).click()
       await expect(page.getByRole('button', { name: 'Copied!' })).toBeVisible()
       const shared = await page.evaluate(() => navigator.clipboard.readText())
@@ -884,10 +884,32 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
       expect(shared).toContain('⬜⭐⬜⭐⭐⭐⭐')
       expect(shared).toContain('https://sfjc.dev/games/wonderhops?d=2026-12-13')
 
-      // Reloading after completion stays completed with still one raw result POST
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true })
+      })
+      const shareResultBtn = page.getByRole('button', { name: /Share result|Copied!|Copy failed/i })
+      await shareResultBtn.click()
+      await expect(shareResultBtn).toHaveText(/Copy failed/)
+      await expect(page.getByRole('button', { name: 'Copied!' })).toHaveCount(0)
+      const finishedFallback = page.getByTestId('wonderhops-share-fallback')
+      await expect(finishedFallback).toBeVisible()
+      await expect(finishedFallback).toContainText('Wonderhop #70 · ☁️ Sky 500/700')
+
+      // Reloading after completion stays completed with still one raw result POST and tests menu Share my day fallback
       await page.reload()
       await expect(page.getByTestId('wonderhops-done-sky')).toBeVisible()
       expect(rawResultPosts.filter((r) => r.game === 'wonderhops').length).toBe(1)
+
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true })
+      })
+      const shareDayBtn = page.getByTestId('wonderhops-share-day-btn')
+      await shareDayBtn.click()
+      await expect(shareDayBtn).toHaveText(/Copy failed/)
+      await expect(page.getByRole('button', { name: /Copied my day!/i })).toHaveCount(0)
+      const menuFallback = page.getByTestId('wonderhops-share-fallback')
+      await expect(menuFallback).toBeVisible()
+      await expect(menuFallback).toContainText('Wonderhop #70 · 500/2800')
 
       // 6. Abyss gives 40s per hop; jumping 45s across suspension expires immediately
       await page.getByTestId('wonderhops-start-abyss').click()
@@ -899,6 +921,45 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
     } finally {
       await context.close()
     }
+  }
+})
+
+test('Wonderhops opens recovered Dec 19 edition with 4 directions and keeps missing dates unavailable at 375px and 1280px', async ({
+  page,
+}) => {
+  await scoreMock(page, false)
+  await page.addInitScript(() =>
+    localStorage.setItem('sfjc_player', JSON.stringify({ name: 'zzqa-test', group: 'daily-e2e' })),
+  )
+  for (const viewport of [
+    { width: 375, height: 812 },
+    { width: 1280, height: 800 },
+  ]) {
+    await page.setViewportSize(viewport)
+
+    // Missing date stays unavailable
+    await page.goto('/games/wonderhops?d=2099-03-05')
+    await expect(page.getByText(/not released yet/i)).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Try again', exact: true })).toBeVisible()
+
+    // Simulate one transient 503 on the API, then recover on retry and show all 4 daily directions
+    let failedOnce = false
+    const routePattern = '**/api/daily/wonderhops?d=2026-12-19'
+    await page.route(routePattern, async (route) => {
+      if (!failedOnce) {
+        failedOnce = true
+        return route.fulfill({ status: 503, json: { error: 'Temporary 503' } })
+      }
+      return route.continue()
+    })
+    await page.goto('/games/wonderhops?d=2026-12-19')
+    await expect(page.getByText('Temporary 503')).toBeVisible()
+    await page.getByRole('button', { name: 'Try again', exact: true }).click()
+    await expect(page.getByTestId('wonderhops-start-sky')).toBeVisible()
+    await expect(page.getByTestId('wonderhops-start-abyss')).toBeVisible()
+    await expect(page.getByTestId('wonderhops-start-past')).toBeVisible()
+    await expect(page.getByTestId('wonderhops-start-future')).toBeVisible()
+    await page.unroute(routePattern)
   }
 })
 

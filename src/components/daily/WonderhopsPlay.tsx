@@ -547,11 +547,14 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   const [rejectionMsg, setRejectionMsg] = useState<string>('')
   const [rejectionCount, setRejectionCount] = useState<number>(0)
   const [copiedTarget, setCopiedTarget] = useState<WonderhopsMode | 'day' | null>(null)
+  const [copyFailedTarget, setCopyFailedTarget] = useState<WonderhopsMode | 'day' | null>(null)
+  const [shareFallbackText, setShareFallbackText] = useState<string | null>(null)
   const [expandedRow, setExpandedRow] = useState<number | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const formRef = useRef<HTMLFormElement>(null)
   const nextBtnRef = useRef<HTMLButtonElement>(null)
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const copyFailTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const timeoutHandledForHop = useRef<number>(
     restored.active && restored.active.answers.length > restored.active.hopIndex ? restored.active.hopIndex : -1,
   )
@@ -586,14 +589,43 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   useEffect(() => {
     return () => {
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+      if (copyFailTimerRef.current) clearTimeout(copyFailTimerRef.current)
     }
   }, [])
 
   const markCopied = useCallback((target: WonderhopsMode | 'day') => {
     if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    if (copyFailTimerRef.current) clearTimeout(copyFailTimerRef.current)
+    setCopyFailedTarget(null)
+    setShareFallbackText(null)
     setCopiedTarget(target)
     copyTimerRef.current = setTimeout(() => setCopiedTarget(null), 2000)
   }, [])
+
+  const markCopyFailed = useCallback((target: WonderhopsMode | 'day', text: string) => {
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    if (copyFailTimerRef.current) clearTimeout(copyFailTimerRef.current)
+    setCopiedTarget(null)
+    setCopyFailedTarget(target)
+    setShareFallbackText(text)
+    copyFailTimerRef.current = setTimeout(() => setCopyFailedTarget(null), 3000)
+  }, [])
+
+  /** Writes share text to the system clipboard or reveals a manual-copy fallback when unavailable. */
+  const copyShareText = useCallback(
+    async (target: WonderhopsMode | 'day', text: string) => {
+      try {
+        if (typeof navigator === 'undefined' || typeof navigator.clipboard?.writeText !== 'function') {
+          throw new Error('Clipboard unavailable')
+        }
+        await navigator.clipboard.writeText(text)
+        markCopied(target)
+      } catch {
+        markCopyFailed(target, text)
+      }
+    },
+    [markCopied, markCopyFailed],
+  )
 
   const copyModeShare = useCallback(
     async (targetMode: WonderhopsMode, overrideResults?: readonly WonderhopsHopResult[]) => {
@@ -605,14 +637,9 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
         mode: targetMode,
         results: hopResults,
       })
-      try {
-        await navigator.clipboard?.writeText(text)
-        markCopied(targetMode)
-      } catch {
-        // Clipboard unavailable
-      }
+      await copyShareText(targetMode, text)
     },
-    [completedRuns, markCopied, playDay, puzzle.editionId],
+    [completedRuns, copyShareText, playDay, puzzle.editionId],
   )
 
   const copyDayShare = useCallback(async () => {
@@ -626,13 +653,8 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       day: playDay,
       runs: runMap,
     })
-    try {
-      await navigator.clipboard?.writeText(text)
-      markCopied('day')
-    } catch {
-      // Clipboard unavailable
-    }
-  }, [completedRuns, markCopied, playDay, playedCount, puzzle.editionId])
+    await copyShareText('day', text)
+  }, [completedRuns, copyShareText, playDay, playedCount, puzzle.editionId])
 
   const recordHopResult = useCallback(
     (cleanAnswer: string, hopResult: WonderhopsHopResult, overrideLeft?: number, overrideTotal?: number) => {
@@ -831,6 +853,8 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       setFinished(true)
       setRejectionMsg('')
       setCopiedTarget(null)
+      setCopyFailedTarget(null)
+      setShareFallbackText(null)
       setExpandedRow(null)
     },
     [completedRuns],
@@ -862,6 +886,8 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       setFinished(false)
       setRejectionMsg('')
       setCopiedTarget(null)
+      setCopyFailedTarget(null)
+      setShareFallbackText(null)
       setExpandedRow(null)
       writeWonderhopsStorage(storageKey, {
         firstMode,
@@ -992,12 +1018,14 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
                       <button
                         type="button"
                         onClick={() => void copyModeShare(m)}
+                        data-copy-status={copiedTarget === m ? 'copied' : copyFailedTarget === m ? 'failed' : ''}
                         className="wh-btn wh-btn-plein wh-mode-share tap-pad relative inline-flex items-center justify-center gap-1"
                         aria-label={`Share ${info.label}`}
                         title={`Share ${info.label}`}
                       >
                         <PixelShareIcon size={13} />
                         {copiedTarget === m && <span>✓</span>}
+                        {copyFailedTarget === m && <span>!</span>}
                       </button>
                     </div>
                   </li>
@@ -1033,7 +1061,9 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
             </div>
             <button
               type="button"
+              data-testid="wonderhops-share-day-btn"
               data-hotkey={playedCount > 0 ? 's' : undefined}
+              data-copy-status={copiedTarget === 'day' ? 'copied' : copyFailedTarget === 'day' ? 'failed' : ''}
               disabled={playedCount === 0}
               onClick={() => void copyDayShare()}
               className={
@@ -1046,12 +1076,29 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
               <span>
                 {copiedTarget === 'day'
                   ? 'Copied my day!'
-                  : playedCount > 0
-                    ? 'Share my day (S)'
-                    : 'Play a direction to share'}
+                  : copyFailedTarget === 'day'
+                    ? 'Copy failed — see below'
+                    : playedCount > 0
+                      ? 'Share my day (S)'
+                      : 'Play a direction to share'}
               </span>
             </button>
           </div>
+
+          {shareFallbackText && (
+            <div className="space-y-1.5 rounded-xs border border-[rgba(236,230,218,0.2)] bg-[#090d13d9] p-3 text-left">
+              <p role="status" className="text-xs font-medium" style={{ color: 'var(--rate)' }}>
+                Clipboard access was blocked — copy your share text below.
+              </p>
+              <pre
+                data-testid="wonderhops-share-fallback"
+                className="overflow-x-auto rounded-xs border border-[rgba(236,230,218,0.16)] bg-[#10161d] p-2.5 font-mono text-xs whitespace-pre select-all"
+                style={{ color: 'var(--encre)' }}
+              >
+                {shareFallbackText}
+              </pre>
+            </div>
+          )}
         </div>
       </div>
     )
@@ -1131,26 +1178,44 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
         <div className="flex flex-wrap gap-2.5">
           <button
             type="button"
+            data-testid="wonderhops-share-result-btn"
             data-hotkey="s"
+            data-copy-status={copiedTarget === mode ? 'copied' : copyFailedTarget === mode ? 'failed' : ''}
             onClick={() => void copyModeShare(mode, results)}
             className="wh-btn wh-btn-or inline-flex min-h-10 items-center gap-2"
           >
             <PixelShareIcon size={14} />
-            <span>{copiedTarget === mode ? 'Copied!' : 'Share result (S)'}</span>
+            <span>
+              {copiedTarget === mode
+                ? 'Copied!'
+                : copyFailedTarget === mode
+                  ? 'Copy failed — see below'
+                  : 'Share result (S)'}
+            </span>
           </button>
           {playedCount > 1 && (
             <button
               type="button"
+              data-copy-status={copiedTarget === 'day' ? 'copied' : copyFailedTarget === 'day' ? 'failed' : ''}
               onClick={() => void copyDayShare()}
               className="wh-btn wh-btn-plein inline-flex min-h-10 items-center gap-2"
             >
               <PixelShareIcon size={14} />
-              <span>{copiedTarget === 'day' ? 'Copied day!' : 'Share my day'}</span>
+              <span>
+                {copiedTarget === 'day'
+                  ? 'Copied day!'
+                  : copyFailedTarget === 'day'
+                    ? 'Copy failed — see below'
+                    : 'Share my day'}
+              </span>
             </button>
           )}
           <button
             type="button"
             onClick={() => {
+              setCopiedTarget(null)
+              setCopyFailedTarget(null)
+              setShareFallbackText(null)
               setStarted(false)
               onReplay?.()
             }}
@@ -1159,6 +1224,21 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
             All directions
           </button>
         </div>
+
+        {shareFallbackText && (
+          <div className="mt-3 space-y-1.5">
+            <p role="status" className="text-xs font-medium" style={{ color: 'var(--rate)' }}>
+              Clipboard access was blocked — copy your share text below.
+            </p>
+            <pre
+              data-testid="wonderhops-share-fallback"
+              className="overflow-x-auto rounded-xs border border-[rgba(236,230,218,0.16)] bg-[#10161d] p-3 font-mono text-xs whitespace-pre select-all"
+              style={{ color: 'var(--encre)' }}
+            >
+              {shareFallbackText}
+            </pre>
+          </div>
+        )}
       </div>
     )
   }

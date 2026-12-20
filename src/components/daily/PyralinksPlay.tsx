@@ -881,6 +881,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       }
       if ((e.key === 's' || e.key === 'S') && (solved || failed)) {
         if (target?.closest(INTERACTIVE_CONTROL_SELECTOR)) return
+        e.preventDefault()
         void handleShare()
       }
     }
