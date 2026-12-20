@@ -445,21 +445,23 @@ test('worldWarpForDay retries once on transient timeout or 503 and returns null 
   })
   const realRef = realLoaded?.referenceCountries
   assert.ok(realRef)
-  assert.ok(realRef.so && !realRef.xs, 'Natural Earth reference includes Somalia (so) without separate Somaliland (xs)')
+  assert.ok(realRef.so && realRef.xs, 'Natural Earth reference includes separate Somalia (so) and Somaliland (xs)')
+  assert.notEqual(realRef.so, realRef.xs)
   const filledRef = fillWorldWarpLandlockedGaps(
     Object.fromEntries(Object.entries(realRef).map(([id, d]) => [id, { d }])),
   )
+  assert.notEqual(filledRef.es?.d, realRef.es)
   assert.notEqual(filledRef.be?.d, realRef.be)
+  assert.notEqual(filledRef.ch?.d, realRef.ch)
 
   const roundWithXs = {
     so: { d: 'M0,0L20,0L20,20Z', enlarged: false, targetShare: 0.2 },
     xs: { d: 'M100,100L150,100L150,150Z', enlarged: true, targetShare: 0.1 },
   }
   const compareFromNaturalEarth = buildWorldWarpDisplayCountries(roundWithXs, realRef, true)
-  assert.equal(
-    compareFromNaturalEarth.find((c) => c.id === 'xs'),
-    undefined,
-  )
+  assert.equal(compareFromNaturalEarth.find((c) => c.id === 'xs')?.d, realRef.xs)
+  assert.equal(compareFromNaturalEarth.find((c) => c.id === 'xs')?.enlarged, false)
+  assert.equal(compareFromNaturalEarth.find((c) => c.id === 'xs')?.targetShare, 0.1)
   assert.equal(compareFromNaturalEarth.find((c) => c.id === 'so')?.d, realRef.so)
   assert.equal(compareFromNaturalEarth.find((c) => c.id === 'so')?.targetShare, 0.2)
 })
@@ -468,26 +470,31 @@ test('buildWorldWarpDisplayCountries swaps to reference geometry without warped 
   const roundCountries = {
     so: { d: 'M0,0L20,0L20,20Z', enlarged: true, targetShare: 0.2 },
     xs: { d: 'M100,100L150,100L150,150Z', enlarged: false, targetShare: 0.1 },
+    zz: { d: 'M200,200L220,200L220,220Z', enlarged: true, targetShare: 0.05 },
   }
   const referenceCountries = {
     so: 'M1,1L2,1L2,2Z',
+    xs: 'M5,5L6,5L6,6Z',
     et: 'M3,3L4,3L4,4Z',
   }
   const compare = buildWorldWarpDisplayCountries(roundCountries, referenceCountries, true)
   assert.deepEqual(
     compare.map((c) => c.id),
-    ['so', 'et'],
+    ['so', 'xs', 'et'],
   )
   assert.equal(
-    compare.find((c) => c.id === 'xs'),
+    compare.find((c) => c.id === 'zz'),
     undefined,
   )
   assert.equal(compare.find((c) => c.id === 'so')?.enlarged, false)
   assert.equal(compare.find((c) => c.id === 'so')?.targetShare, 0.2)
+  assert.equal(compare.find((c) => c.id === 'xs')?.d, referenceCountries.xs)
+  assert.equal(compare.find((c) => c.id === 'xs')?.targetShare, 0.1)
   assert.equal(compare.find((c) => c.id === 'et')?.targetShare, null)
 
   const warped = buildWorldWarpDisplayCountries(roundCountries, referenceCountries, false)
   assert.equal(warped.find((c) => c.id === 'xs')?.d, roundCountries.xs.d)
+  assert.equal(warped.find((c) => c.id === 'zz')?.d, roundCountries.zz.d)
 })
 
 test('fillWorldWarpLandlockedGaps merges small excluded microstate gaps into owner without growing large holes', () => {

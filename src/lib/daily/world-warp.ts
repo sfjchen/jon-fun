@@ -1,10 +1,11 @@
 /**
  * Loads the archived World Warp daily edition for a given Pacific date, falling back
  * to the published archive branch when no local snapshot is staged, and attaches
- * Equal Earth reference country outlines built from the repo's Natural Earth dataset.
+ * Equal Earth reference country outlines built from Natural Earth 1:50m (public domain).
  */
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { gunzipSync } from 'node:zlib'
 import { validDay } from '@/lib/daily'
 import { validatePublisherEdition, worldWarpEdition } from '@/lib/publisher-editions/formats'
 import { readPublisherEdition } from '@/lib/publisher-editions/local'
@@ -16,69 +17,36 @@ type WorldWarpPayload = {
 }
 
 const REGION_ALIASES: Record<string, string> = {
-  us: 'USA',
-  gb: 'the UK',
-  tl: 'East Timor',
-  ss: 'South Sudan',
-  sb: 'Solomon Islands',
-  eh: 'Western Sahara',
-  gw: 'Guinea Bissau',
-  ge: 'Georgia (Country)',
-  gq: 'Equatorial Guinea',
-  do: 'Dominican Republic',
-  cz: 'Czech Republic',
-  ci: 'Ivory Coast',
+  mk: 'North Macedonia',
+  gm: 'Gambia',
+  us: 'United States of America',
+  gb: 'United Kingdom',
+  tl: 'Timor-Leste',
+  ss: 'S. Sudan',
+  sb: 'Solomon Is.',
+  eh: 'W. Sahara',
+  gw: 'Guinea-Bissau',
+  gq: 'Eq. Guinea',
+  do: 'Dominican Rep.',
+  cz: 'Czechia',
+  ci: "Côte d'Ivoire",
   cd: 'Democratic Republic of the Congo',
-  cf: 'Central African Republic',
-  ba: 'Bosnia and Herzegovina',
-  bs: 'The Bahamas',
+  cg: 'Republic of the Congo',
+  cf: 'Central African Rep.',
+  ba: 'Bosnia and Herz.',
+  bs: 'Bahamas',
+  sz: 'eSwatini',
+  ps: 'Palestine',
 }
 
 let cachedRefByName: Promise<Map<string, string>> | null = null
 
-/** Projects a [lon, lat] point onto a 1000x500 Equal Earth SVG canvas. */
-function projectEqualEarth(lonDeg: number, latDeg: number): [number, number] {
-  const A1 = 1.340264
-  const A2 = -0.081106
-  const A3 = 0.000893
-  const A4 = 0.003796
-  const M = Math.sqrt(3) / 2
-  const lam = (lonDeg * Math.PI) / 180
-  const phi = (latDeg * Math.PI) / 180
-  const theta = Math.asin(M * Math.sin(phi))
-  const t2 = theta * theta
-  const t6 = t2 * t2 * t2
-  const ex = (2 * M * lam * Math.cos(theta)) / (3 * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)))
-  const ey = theta * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))
-  const scale = 960 / (2 * 2.71203)
-  return [+(500 + ex * scale).toFixed(2), +(250 - ey * scale).toFixed(2)]
-}
-
-/** Builds and caches Equal Earth SVG paths keyed by lowercased country name from data/maptap/regions.json. */
+/** Loads and caches pre-projected Equal Earth SVG paths keyed by lowercased country name from Natural Earth 1:50m. */
 async function loadReferenceByName(): Promise<Map<string, string>> {
-  cachedRefByName ??= readFile(path.join(process.cwd(), 'data/maptap/regions.json'), 'utf8')
-    .then((raw) => {
-      const parsed = JSON.parse(raw) as { countries?: Array<{ name: string; polys: number[][][][] }> }
-      const map = new Map<string, string>()
-      for (const country of parsed.countries ?? []) {
-        if (country.name === 'Antarctica') continue
-        const d = country.polys
-          .map((poly) =>
-            poly
-              .map((ring) => {
-                if (ring.length < 3) return ''
-                const parts = ring.map(([lon, lat], i) => {
-                  const [x, y] = projectEqualEarth(lon!, lat!)
-                  return `${i === 0 ? 'M' : 'L'}${x},${y}`
-                })
-                return parts.join('') + 'Z'
-              })
-              .join(''),
-          )
-          .join('')
-        if (d) map.set(country.name.toLowerCase(), d)
-      }
-      return map
+  cachedRefByName ??= readFile(path.join(process.cwd(), 'data/world-warp/reference.json.gz'))
+    .then((gz) => {
+      const parsed = JSON.parse(gunzipSync(gz).toString('utf8')) as { paths?: Record<string, string> }
+      return new Map(Object.entries(parsed.paths ?? {}))
     })
     .catch(() => new Map<string, string>())
   return cachedRefByName
