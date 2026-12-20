@@ -4778,6 +4778,121 @@
   font-weight: 700;
 }
 
+[data-game-theme='world-warp'] .ww-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(29, 24, 56, 0.36);
+}
+
+[data-game-theme='world-warp'] .ww-modal {
+  width: min(440px, 100%);
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: 22px 24px;
+  border: 1px solid var(--f-ink);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow:
+    var(--ring-sm),
+    5px 5px 0 0 var(--f-shadow);
+  animation: ww-verdict-in 0.2s ease-out;
+}
+
+[data-game-theme='world-warp'] .ww-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+[data-game-theme='world-warp'] .ww-modal-close {
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--f-ink);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+[data-game-theme='world-warp'] .ww-modal-close:hover {
+  background: var(--wash);
+}
+
+[data-game-theme='world-warp'] .ww-modal h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+[data-game-theme='world-warp'] .ww-modal-headline {
+  margin: 8px 0 4px;
+  font-family: var(--pixel);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-shadow: 3px 3px 0 var(--gold);
+}
+
+[data-game-theme='world-warp'] .ww-modal-sub {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+[data-game-theme='world-warp'] .ww-modal-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+[data-game-theme='world-warp'] .ww-modal-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--f-ink);
+  background: var(--panel-2);
+  font-size: 15px;
+}
+
+[data-game-theme='world-warp'] .ww-modal-mark.won {
+  background: var(--right-soft);
+}
+
+[data-game-theme='world-warp'] .ww-modal-mark.lost {
+  background: var(--wrong-soft);
+}
+
+[data-game-theme='world-warp'] .ww-modal-status {
+  margin: 0 0 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+[data-game-theme='world-warp'] .ww-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+[data-game-theme='world-warp'] .ww-modal-actions .ww-btn {
+  flex: 1 1 140px;
+  text-align: center;
+}
+
 @media (max-width: 650px) {
   [data-game-theme='world-warp'] .ww-stage {
     gap: 5px;
@@ -4861,6 +4976,9 @@
     line-height: 1.25;
     gap: 2px 7px;
   }
+  [data-game-theme='world-warp'] .ww-modal {
+    padding: 18px;
+  }
 }
 
 @media (max-width: 650px) and (max-height: 740px) {
@@ -4872,7 +4990,8 @@
 @media (prefers-reduced-motion: reduce) {
   [data-game-theme='world-warp'] .ww-warp-layer,
   [data-game-theme='world-warp'] .ww-result,
-  [data-game-theme='world-warp'] .ww-summary-card {
+  [data-game-theme='world-warp'] .ww-summary-card,
+  [data-game-theme='world-warp'] .ww-modal {
     animation: none;
   }
   [data-game-theme='world-warp'] .ww-map-panel,

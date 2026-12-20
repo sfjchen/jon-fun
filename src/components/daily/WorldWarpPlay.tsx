@@ -159,6 +159,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const [hoveredCountry, setHoveredCountry] = useState<string | null>(null)
   const [tipPos, setTipPos] = useState<TipPosition | null>(null)
   const [openInfoIdx, setOpenInfoIdx] = useState<number | null>(null)
+  const [scoreModalOpen, setScoreModalOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [shareFallback, setShareFallback] = useState<string | null>(null)
 
@@ -168,6 +169,9 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const mapPanelRef = useRef<HTMLDivElement | null>(null)
   const svgRef = useRef<SVGSVGElement | null>(null)
   const nextBtnRef = useRef<HTMLButtonElement | null>(null)
+  const modalRef = useRef<HTMLDivElement | null>(null)
+  const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null)
+  const scoreBtnRef = useRef<HTMLButtonElement | null>(null)
   const focusNextRef = useRef(false)
   const dragRef = useRef<{
     id: number
@@ -371,9 +375,50 @@ export default function WorldWarpPlay({ puzzle }: Props) {
       setTipPos(null)
     } else {
       setManualSummary(true)
+      setScoreModalOpen(true)
     }
     scrollToTop()
   }, [answered, roundIdx, scrollToTop])
+
+  // Moves focus into the score dialog when opened, traps Tab/Shift+Tab inside it, and restores focus on close.
+  useEffect(() => {
+    if (!scoreModalOpen) return
+    const prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const scoreBtn = scoreBtnRef.current
+    const raf = requestAnimationFrame(() => {
+      modalCloseBtnRef.current?.focus({ preventScroll: true })
+    })
+    const onTrap = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return
+      const modal = modalRef.current
+      if (!modal) return
+      const focusables = [
+        ...modal.querySelectorAll<HTMLElement>(
+          'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+        ),
+      ].filter((el) => el.getClientRects().length > 0)
+      if (focusables.length === 0) return
+      const first = focusables[0]!
+      const last = focusables[focusables.length - 1]!
+      if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', onTrap)
+    return () => {
+      cancelAnimationFrame(raf)
+      document.removeEventListener('keydown', onTrap)
+      if (scoreBtn?.isConnected) {
+        scoreBtn.focus({ preventScroll: true })
+      } else if (prevFocus?.isConnected) {
+        prevFocus.focus({ preventScroll: true })
+      }
+    }
+  }, [scoreModalOpen])
 
   // Moves focus to Next right after a pick, matching the publisher verdict behavior.
   useEffect(() => {
@@ -403,8 +448,10 @@ export default function WorldWarpPlay({ puzzle }: Props) {
       }
       if (e.key === 'Escape') {
         setOpenInfoIdx(null)
+        setScoreModalOpen(false)
         return
       }
+      if (scoreModalOpen || document.querySelector('[aria-modal="true"]')) return
       if (showSummary) return
       if (!answered && ['1', '2', '3', '4'].includes(e.key)) {
         const idx = Number(e.key) - 1
@@ -438,7 +485,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [answered, handleNext, handlePick, hasReference, resetZoom, round, showSummary, zoomAt])
+  }, [answered, handleNext, handlePick, hasReference, resetZoom, round, scoreModalOpen, showSummary, zoomAt])
 
   function updateTipPosition(clientX: number, clientY: number) {
     const panel = mapPanelRef.current
@@ -707,11 +754,17 @@ export default function WorldWarpPlay({ puzzle }: Props) {
               pointersRef.current.delete(e.pointerId)
               if (pointersRef.current.size < 2) pinchRef.current = null
               if (dragRef.current?.id === e.pointerId) dragRef.current = null
+              if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId)
+              }
             }}
             onPointerCancel={(e) => {
               pointersRef.current.delete(e.pointerId)
               pinchRef.current = null
               if (dragRef.current?.id === e.pointerId) dragRef.current = null
+              if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId)
+              }
             }}
             onLostPointerCapture={(e) => {
               if (e.target !== e.currentTarget) return
@@ -963,7 +1016,16 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                 </>
               )}
             </div>
-            <button ref={nextBtnRef} type="button" disabled={!answered} onClick={handleNext} className="ww-btn">
+            <button
+              ref={nextBtnRef}
+              type="button"
+              disabled={!answered}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && e.repeat) e.preventDefault()
+              }}
+              onClick={handleNext}
+              className="ww-btn"
+            >
               {roundIdx + 1 < WORLD_WARP_ROUNDS ? 'Next map →' : 'See results →'}
             </button>
           </div>
@@ -993,13 +1055,21 @@ export default function WorldWarpPlay({ puzzle }: Props) {
               <button type="button" onClick={() => jumpToRound(0)} className="ww-btn ghost">
                 Explore the maps
               </button>
-              <button type="button" data-hotkey="s" onClick={() => void handleShare()} className="ww-btn">
+              <button ref={scoreBtnRef} type="button" onClick={() => setScoreModalOpen(true)} className="ww-btn ghost">
+                Score
+              </button>
+              <button
+                type="button"
+                data-hotkey={scoreModalOpen ? undefined : 's'}
+                onClick={() => void handleShare()}
+                className="ww-btn"
+              >
                 {copied ? 'Copied!' : 'Share result'}
               </button>
             </div>
           </div>
 
-          {shareFallback && (
+          {shareFallback && !scoreModalOpen && (
             <pre
               className="mt-4 overflow-x-auto border p-2 text-xs"
               style={{ borderColor: 'var(--border)', background: 'var(--bg)' }}
@@ -1034,6 +1104,79 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                 </button>
               )
             })}
+          </div>
+        </div>
+      )}
+
+      {scoreModalOpen && (
+        <div
+          className="ww-backdrop"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setScoreModalOpen(false)
+          }}
+        >
+          <div ref={modalRef} className="ww-modal" role="dialog" aria-modal="true" aria-labelledby="ww-modal-title">
+            <div className="ww-modal-head">
+              <span className="ww-kicker">
+                Edition {puzzle.day} · {WORLD_WARP_ROUNDS} maps
+              </span>
+              <button
+                ref={modalCloseBtnRef}
+                type="button"
+                className="ww-modal-close"
+                aria-label="Close score dialog"
+                onClick={() => setScoreModalOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+            <h2 id="ww-modal-title">{correctCount === WORLD_WARP_ROUNDS ? 'All correct' : 'World Warp'}</h2>
+            <p className="ww-modal-headline">
+              {correctCount} / {WORLD_WARP_ROUNDS}
+            </p>
+            <p className="ww-modal-sub">
+              Maps identified · {displayPoints} / {WORLD_WARP_MAX_POINTS} points
+            </p>
+            <div className="ww-modal-marks" aria-label="Round results">
+              {puzzle.rounds.map((r, i) => {
+                const ok = picks[i] === r.correctIndex
+                const answer = r.choices[r.correctIndex]
+                return (
+                  <span
+                    key={r.number}
+                    className={`ww-modal-mark ${ok ? 'won' : 'lost'}`}
+                    title={`Map ${i + 1}: ${answer ? formatWorldWarpLabel(answer) : ''}`}
+                  >
+                    {ok ? '✅' : '❌'}
+                  </span>
+                )
+              })}
+            </div>
+            <p className="ww-modal-status">
+              {isPracticeResult('world-warp', puzzle.day) ? (
+                'Future preview · not ranked'
+              ) : pendingSync ? (
+                'Saved on this device · sync pending'
+              ) : (
+                <SavedNote />
+              )}
+            </p>
+            {shareFallback && (
+              <pre
+                className="mb-3 overflow-x-auto border p-2 text-xs"
+                style={{ borderColor: 'var(--border)', background: 'var(--bg)' }}
+              >
+                {shareFallback}
+              </pre>
+            )}
+            <div className="ww-modal-actions">
+              <button type="button" onClick={() => setScoreModalOpen(false)} className="ww-btn ghost">
+                Review maps
+              </button>
+              <button type="button" data-hotkey="s" onClick={() => void handleShare()} className="ww-btn">
+                {copied ? 'Copied!' : 'Share'}
+              </button>
+            </div>
           </div>
         </div>
       )}

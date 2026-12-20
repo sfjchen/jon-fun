@@ -1158,6 +1158,32 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
     box.style.top = `${top}px`
   }, [hoverTip, isCompactInfo])
 
+  const advanceRound = useCallback(() => {
+    if (roundIdx + 1 < STATLAS_ROUNDS) {
+      focusRoundRef.current = true
+      setRoundIdx((i) => i + 1)
+      setInfoStat(null)
+      setHoverTip(null)
+      setFoldOpen(false)
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth'
+      requestAnimationFrame(() => {
+        if (window.scrollY > 0) window.scrollTo({ top: 0, behavior })
+      })
+    } else {
+      setDone(true)
+      setScoreModalOpen(true)
+      setHoverTip(null)
+      setReviewIdx(STATLAS_ROUNDS - 1)
+    }
+  }, [roundIdx])
+
+  const currentRound = puzzle.rounds[roundIdx]
+  const currentPick = picks[roundIdx]
+  const answered = currentPick !== undefined
+  const correctCount = picks.filter((id, i) => id === puzzle.rounds[i]?.answer.id).length
+  const score = correctCount * STATLAS_POINTS_PER_ROUND
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -1167,14 +1193,25 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
         return
       }
       if (e.metaKey || e.ctrlKey || e.altKey) return
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      const target = e.target as HTMLElement | null
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
+        return
+      }
       if (scoreModalOpen || document.querySelector('[aria-modal="true"]')) return
+      const isFocusedControl = !!target?.closest(
+        'button, a, [href], input, textarea, select, summary, [role="button"], [contenteditable], [tabindex]:not([tabindex="-1"])',
+      )
+      if (answered && !done && e.key === 'Enter' && !e.repeat && !isFocusedControl) {
+        e.preventDefault()
+        advanceRound()
+        return
+      }
       if (e.key === 'h' || e.key === 'H') toggleFlat()
       if (e.key === 'b' || e.key === 'B') toggleBorders()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [scoreModalOpen, toggleFlat, toggleBorders])
+  }, [advanceRound, answered, done, scoreModalOpen, toggleFlat, toggleBorders])
 
   // Moves focus into the score dialog when opened, traps Tab/Shift+Tab inside it, and restores focus on close.
   useEffect(() => {
@@ -1220,12 +1257,6 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
     const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
     return isDark ? STATLAS_NIGHT_RAMP : (puzzle.quizRamp as Rgb[])
   }, [puzzle.quizRamp])
-
-  const currentRound = puzzle.rounds[roundIdx]
-  const currentPick = picks[roundIdx]
-  const answered = currentPick !== undefined
-  const correctCount = picks.filter((id, i) => id === puzzle.rounds[i]?.answer.id).length
-  const score = correctCount * STATLAS_POINTS_PER_ROUND
 
   useEffect(() => {
     if (focusNextRef.current && answered && !done) {
@@ -1447,25 +1478,10 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                     <button
                       ref={nextBtnRef}
                       type="button"
-                      onClick={() => {
-                        if (roundIdx + 1 < STATLAS_ROUNDS) {
-                          focusRoundRef.current = true
-                          setRoundIdx((i) => i + 1)
-                          setInfoStat(null)
-                          setHoverTip(null)
-                          setFoldOpen(false)
-                          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                          const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth'
-                          requestAnimationFrame(() => {
-                            if (window.scrollY > 0) window.scrollTo({ top: 0, behavior })
-                          })
-                        } else {
-                          setDone(true)
-                          setScoreModalOpen(true)
-                          setHoverTip(null)
-                          setReviewIdx(STATLAS_ROUNDS - 1)
-                        }
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && e.repeat) e.preventDefault()
                       }}
+                      onClick={advanceRound}
                       className="sg-btn"
                     >
                       {roundIdx + 1 < STATLAS_ROUNDS ? 'Next globe →' : 'See your result →'}
