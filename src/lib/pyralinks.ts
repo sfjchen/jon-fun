@@ -790,11 +790,52 @@ export function computeGroupSwap(
 }
 
 export type PyralinksShareLinkState = 'first' | 'later' | 'wrong'
+export type PyralinksShareCellKind = PyralinksShareLinkState | 'root'
 
-const SHARE_GLYPH: Record<PyralinksShareLinkState, string> = {
+export const PYRALINKS_SHARE_COLORS: Record<PyralinksShareCellKind, { fill: string; border: string }> = {
+  first: { fill: '#7c3aed', border: '#a855f7' },
+  later: { fill: '#16a34a', border: '#22c55e' },
+  wrong: { fill: '#dc2626', border: '#ef4444' },
+  root: { fill: '#f97316', border: '#ffa500' },
+}
+
+export type PyralinksShareInput = {
+  category: PyralinksCategory
+  day: string
+  solved: boolean
+  guesses: number
+  maxGuesses: number
+  swaps?: number | undefined
+  timeText?: string | undefined
+  includeTimeAndSwaps?: boolean | undefined
+  linkStates: readonly PyralinksShareLinkState[]
+}
+
+export type PyralinksShareCell = {
+  kind: PyralinksShareCellKind
+  label: string
+  fill: string
+  border: string
+}
+
+export type PyralinksShareSpec = {
+  category: PyralinksCategory
+  categoryLabel: string
+  day: string
+  solved: boolean
+  headerText: string
+  metricsText: string
+  includeTimeAndSwaps: boolean
+  rows: PyralinksShareCell[][]
+  counts: Record<PyralinksShareLinkState, number>
+  url: string
+}
+
+const SHARE_GLYPH: Record<PyralinksShareCellKind, string> = {
   first: '🟪',
   later: '🟩',
   wrong: '🟥',
+  root: '▪️',
 }
 
 /**
@@ -874,25 +915,23 @@ export function pyralinksCanonicalExpressionStates(
   })
 }
 
-/** Formats the spoiler-free Pyralinks clipboard share picture (edges for word, expressions for math). */
-export function formatPyralinksShare(input: {
-  category: PyralinksCategory
-  day: string
-  solved: boolean
-  guesses: number
-  maxGuesses: number
-  swaps?: number | undefined
-  timeText?: string | undefined
-  includeTimeAndSwaps?: boolean | undefined
-  linkStates: readonly PyralinksShareLinkState[]
-}): string {
-  const label = input.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'
-  const header = `Pyralinks (${label}) ${input.day} ${input.solved ? '✓' : '✗'}`
-  const includeExtras = input.includeTimeAndSwaps !== false && input.timeText !== undefined && input.swaps !== undefined
-  const metrics = includeExtras
+function describeShareState(kind: PyralinksShareLinkState): string {
+  return kind === 'first' ? 'first guess' : kind === 'later' ? 'later guess' : 'wrong'
+}
+
+/** Builds the spoiler-free canonical share specification shared by the end card, PNG image, and text export. */
+export function buildPyralinksShareSpec(input: PyralinksShareInput): PyralinksShareSpec {
+  const categoryLabel = input.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'
+  const headerText = `Pyralinks (${categoryLabel}) ${input.day} ${input.solved ? '✓' : '✗'}`
+  const includeTimeAndSwaps =
+    input.includeTimeAndSwaps !== false && input.timeText !== undefined && input.swaps !== undefined
+  const metricsText = includeTimeAndSwaps
     ? `Guesses: ${input.guesses}/${input.maxGuesses} · Time: ${input.timeText} · Swaps: ${input.swaps}`
     : `Guesses: ${input.guesses}/${input.maxGuesses}`
-  let rows: string[]
+
+  const counts: Record<PyralinksShareLinkState, number> = { first: 0, later: 0, wrong: 0 }
+  let rows: PyralinksShareCell[][]
+
   if (input.category === 'pyrithmeticPlus') {
     const exprStates: PyralinksShareLinkState[] =
       input.linkStates.length === 7
@@ -905,16 +944,72 @@ export function formatPyralinksShare(input: {
             if (left !== 'wrong' && right !== 'wrong') return 'later'
             return 'wrong'
           })
-    const exprGlyph = (p: number) => SHARE_GLYPH[exprStates[p] ?? 'wrong']
-    rows = [`⠀⠀⠀${exprGlyph(0)}`, `⠀${exprGlyph(1)}⠀⠀${exprGlyph(2)}`, [3, 4, 5, 6].map(exprGlyph).join('')]
+    for (const st of exprStates) counts[st] += 1
+    rows = [[0], [1, 2], [3, 4, 5, 6]].map((group) =>
+      group.map((expr) => {
+        const kind = exprStates[expr] ?? 'wrong'
+        const colors = PYRALINKS_SHARE_COLORS[kind]
+        return {
+          kind,
+          label: `Expression ${expr + 1}: ${describeShareState(kind)}`,
+          fill: colors.fill,
+          border: colors.border,
+        }
+      }),
+    )
   } else {
-    const glyph = (edge: number) => SHARE_GLYPH[input.linkStates[edge - 1] ?? 'wrong']
+    const linkStates = Array.from({ length: 14 }, (_, i) => input.linkStates[i] ?? 'wrong')
+    for (const st of linkStates) counts[st] += 1
     rows = [
-      '⠀⠀⠀⠀⠀⠀⠀▪️',
-      `⠀⠀⠀${glyph(1)}⠀⠀⠀⠀⠀⠀${glyph(2)}`,
-      `⠀${glyph(3)}⠀⠀${glyph(4)}⠀⠀${glyph(5)}⠀⠀${glyph(6)}`,
-      [7, 8, 9, 10, 11, 12, 13, 14].map(glyph).join(''),
+      [{ kind: 'root', label: 'Root link', ...PYRALINKS_SHARE_COLORS.root }],
+      ...[
+        [1, 2],
+        [3, 4, 5, 6],
+        [7, 8, 9, 10, 11, 12, 13, 14],
+      ].map((group) =>
+        group.map((edge) => {
+          const kind = linkStates[edge - 1] ?? 'wrong'
+          const colors = PYRALINKS_SHARE_COLORS[kind]
+          return {
+            kind,
+            label: `Link ${edge}: ${describeShareState(kind)}`,
+            fill: colors.fill,
+            border: colors.border,
+          }
+        }),
+      ),
     ]
   }
-  return [header, metrics, '', ...rows, '', `https://sfjc.dev/games/pyralinks?d=${input.day}`].join('\n')
+
+  return {
+    category: input.category,
+    categoryLabel,
+    day: input.day,
+    solved: input.solved,
+    headerText,
+    metricsText,
+    includeTimeAndSwaps,
+    rows,
+    counts,
+    url: `https://sfjc.dev/games/pyralinks?d=${input.day}`,
+  }
+}
+
+/** Formats the spoiler-free Pyralinks clipboard share picture (edges for word, expressions for math). */
+export function formatPyralinksShare(input: PyralinksShareInput): string {
+  const spec = buildPyralinksShareSpec(input)
+  const rows =
+    spec.category === 'pyrithmeticPlus'
+      ? [
+          `⠀⠀⠀${SHARE_GLYPH[spec.rows[0]![0]!.kind]}`,
+          `⠀${SHARE_GLYPH[spec.rows[1]![0]!.kind]}⠀⠀${SHARE_GLYPH[spec.rows[1]![1]!.kind]}`,
+          spec.rows[2]!.map((cell) => SHARE_GLYPH[cell.kind]).join(''),
+        ]
+      : [
+          `⠀⠀⠀⠀⠀⠀⠀${SHARE_GLYPH.root}`,
+          `⠀⠀⠀${SHARE_GLYPH[spec.rows[1]![0]!.kind]}⠀⠀⠀⠀⠀⠀${SHARE_GLYPH[spec.rows[1]![1]!.kind]}`,
+          `⠀${spec.rows[2]!.map((cell) => SHARE_GLYPH[cell.kind]).join('⠀⠀')}`,
+          spec.rows[3]!.map((cell) => SHARE_GLYPH[cell.kind]).join(''),
+        ]
+  return [spec.headerText, spec.metricsText, '', ...rows, '', spec.url].join('\n')
 }

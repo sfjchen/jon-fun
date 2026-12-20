@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { siteDay, shiftDay } from '../src/lib/daily'
+import { seededShuffleIndices } from '../src/lib/pyralinks'
 import type { BoardRow } from '../src/lib/results'
 import { mockSyncIdentity } from './helpers/sync-identity-mock'
 import worldle20261129 from '../tests/fixtures/publisher/worldle-2026-11-29.json'
@@ -862,4 +863,224 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
   await page.reload()
   await expect(page.getByTestId('wonderhops-done-sky')).toBeVisible()
   expect(rawResultPosts.filter((r) => r.game === 'wonderhops').length).toBe(1)
+
+  // 6. Abyss gives 40s per hop; jumping 45s across suspension expires immediately
+  await page.getByTestId('wonderhops-start-abyss').click()
+  await expect(page.getByText('Abyss · Hop 1/7')).toBeVisible()
+  await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '40 seconds left')
+  await page.clock.fastForward(45_000)
+  await expect(page.getByText("Time's up.")).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
+})
+
+test('Pyralinks shares canonical solved and failed images with text fallback and time-and-swaps toggle at 375px and 1280px', async ({
+  browser,
+}) => {
+  const solveSwaps: [number, number][] = []
+  const arr = seededShuffleIndices('2026-12-12')
+  for (let i = 1; i < 15; i += 1) {
+    if (arr[i] !== i) {
+      const j = arr.indexOf(i)
+      solveSwaps.push([i, j])
+      ;[arr[i], arr[j]] = [arr[j]!, arr[i]!]
+    }
+  }
+
+  let forbiddenPatterns: RegExp[] = []
+
+  for (const viewport of [
+    { width: 1280, height: 800, mobile: false },
+    { width: 375, height: 812, mobile: true },
+  ]) {
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      permissions: ['clipboard-read', 'clipboard-write'],
+    })
+    const page = await context.newPage()
+    try {
+      await scoreMock(page)
+      if (forbiddenPatterns.length === 0) {
+        const puzzleRes = await page.request.get('/api/daily/pyralinks?d=2026-12-12')
+        expect(puzzleRes.ok()).toBe(true)
+        const puzzlePayload = (await puzzleRes.json()) as {
+          puzzle: { nodes: Array<{ text: string; clue?: string }> }
+        }
+        forbiddenPatterns = puzzlePayload.puzzle.nodes
+          .flatMap((n) => [n.text, n.clue ?? ''])
+          .map((t) => t.trim())
+          .filter((t) => t.length >= 3)
+          .map((t) => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'))
+      }
+
+      if (viewport.mobile) {
+        await page.addInitScript(() => {
+          const win = window as unknown as {
+            __nativeShares?: Array<{ title?: string; text?: string; fileNames: string[]; fileTypes: string[] }>
+          }
+          win.__nativeShares = []
+          const origMM = window.matchMedia.bind(window)
+          window.matchMedia = ((query: string) => {
+            if (query === '(pointer: coarse)') {
+              return {
+                matches: true,
+                media: query,
+                onchange: null,
+                addListener: () => {},
+                removeListener: () => {},
+                addEventListener: () => {},
+                removeEventListener: () => {},
+                dispatchEvent: () => false,
+              } as MediaQueryList
+            }
+            return origMM(query)
+          }) as typeof window.matchMedia
+          Object.defineProperty(navigator, 'canShare', {
+            configurable: true,
+            value: (data?: ShareData) => Boolean(data?.files?.length),
+          })
+          Object.defineProperty(navigator, 'share', {
+            configurable: true,
+            value: async (data: ShareData) => {
+              win.__nativeShares!.push({
+                title: data.title,
+                text: data.text,
+                fileNames: (data.files ?? []).map((f) => f.name),
+                fileTypes: (data.files ?? []).map((f) => f.type),
+              })
+            },
+          })
+        })
+      }
+
+      // 1. Solved run
+      await page.goto('/games/pyralinks?d=2026-12-12')
+      const boardViewport = page.locator('[data-zoom]')
+      const tileButtons = boardViewport.locator('div.relative > button:not([aria-label^="Link between"])')
+      for (const [a, b] of solveSwaps) {
+        await tileButtons.nth(a).click()
+        await tileButtons.nth(b).click()
+      }
+      await page.getByRole('button', { name: 'Guess', exact: true }).click()
+
+      const summary = page.getByTestId('pyralinks-share-summary')
+      await expect(summary).toBeVisible()
+      await expect(summary).toContainText('Pyralinks (Pyraphemes) 2026-12-12 ✓')
+      await expect(page.getByTestId('pyralinks-share-metrics')).toContainText('Time:')
+      await expect(page.getByTestId('pyralinks-share-metrics')).toContainText('Swaps:')
+      await expect(summary.locator('[data-share-state="first"]')).toHaveCount(14)
+      await expect(summary.locator('[data-share-state="root"]')).toHaveCount(1)
+
+      const firstSquareColor = await summary
+        .locator('[data-share-state="first"]')
+        .first()
+        .evaluate((el) => getComputedStyle(el).backgroundColor)
+      expect(firstSquareColor).toBe('rgb(124, 58, 237)')
+      const summaryText = await summary.innerText()
+      for (const re of forbiddenPatterns) {
+        expect(summaryText).not.toMatch(re)
+      }
+
+      const shareBtn = page.getByTestId('pyralinks-share-btn')
+      const copyTextBtn = page.getByTestId('pyralinks-copy-text-btn')
+      await shareBtn.click()
+      if (viewport.mobile) {
+        await expect(shareBtn).toHaveText('Shared!')
+        const shared = await page.evaluate(
+          () =>
+            (
+              window as unknown as {
+                __nativeShares: Array<{ text?: string; fileNames: string[]; fileTypes: string[] }>
+              }
+            ).__nativeShares,
+        )
+        expect(shared).toHaveLength(1)
+        expect(shared[0]!.fileTypes).toEqual(['image/png'])
+        expect(shared[0]!.fileNames).toEqual(['pyralinks-2026-12-12.png'])
+        expect(shared[0]!.text).toContain('Time:')
+        expect(shared[0]!.text).toContain('Swaps:')
+      } else {
+        await expect(shareBtn).toHaveText('Image copied!')
+        const clipImage = await page.evaluate(async () => {
+          const items = await navigator.clipboard.read()
+          for (const item of items) {
+            if (!item.types.includes('image/png')) continue
+            const blob = await item.getType('image/png')
+            const header = Array.from(new Uint8Array(await blob.slice(0, 8).arrayBuffer()))
+            const bmp = await createImageBitmap(blob)
+            const c = document.createElement('canvas')
+            c.width = bmp.width
+            c.height = bmp.height
+            const ctx = c.getContext('2d')!
+            ctx.drawImage(bmp, 0, 0)
+            const data = ctx.getImageData(0, 0, bmp.width, bmp.height).data
+            let purplePixels = 0
+            for (let i = 0; i < data.length; i += 4) {
+              if (data[i] === 124 && data[i + 1] === 58 && data[i + 2] === 237) purplePixels += 1
+            }
+            return { header, width: bmp.width, height: bmp.height, purplePixels }
+          }
+          return null
+        })
+        expect(clipImage).not.toBeNull()
+        expect(clipImage!.header.slice(0, 4)).toEqual([137, 80, 78, 71])
+        expect(clipImage!.width).toBe(720)
+        expect(clipImage!.height).toBe(520)
+        expect(clipImage!.purplePixels).toBeGreaterThan(100)
+      }
+
+      // Toggle off time & swaps and verify summary, Copy Text, and fallback honor it
+      const toggle = page.getByLabel('Include time & swaps in share')
+      await toggle.uncheck()
+      await expect(page.getByTestId('pyralinks-share-metrics')).toHaveText('Guesses: 1/4')
+
+      await copyTextBtn.click()
+      await expect(copyTextBtn).toHaveText('Copied!')
+      const copiedCompactText = await page.evaluate(() => navigator.clipboard.readText())
+      expect(copiedCompactText).toContain('Pyralinks (Pyraphemes) 2026-12-12 ✓')
+      expect(copiedCompactText).toContain('Guesses: 1/4\n')
+      expect(copiedCompactText).not.toMatch(/Time:|Swaps:/)
+      for (const re of forbiddenPatterns) {
+        expect(copiedCompactText).not.toMatch(re)
+      }
+
+      if (!viewport.mobile) {
+        await page.evaluate(() => {
+          navigator.clipboard.write = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))
+        })
+        await shareBtn.click()
+        await expect(shareBtn).toHaveText('Text copied!')
+        const fallbackText = await page.evaluate(() => navigator.clipboard.readText())
+        expect(fallbackText).toContain('Guesses: 1/4\n')
+        expect(fallbackText).not.toMatch(/Time:|Swaps:/)
+      }
+
+      // 2. Failed run at same viewport: verify canonical wrong color (#dc2626), no answer text, and toggle
+      await page.evaluate(() => localStorage.clear())
+      await page.reload()
+      const guessBtn = page.getByRole('button', { name: 'Guess', exact: true })
+      for (let g = 0; g < 4; g += 1) {
+        await guessBtn.click()
+      }
+      await expect(summary).toContainText('Pyralinks (Pyraphemes) 2026-12-12 ✗')
+      await expect(summary.locator('[data-share-state="wrong"]').first()).toBeVisible()
+      const wrongColor = await summary
+        .locator('[data-share-state="wrong"]')
+        .first()
+        .evaluate((el) => getComputedStyle(el).backgroundColor)
+      expect(wrongColor).toBe('rgb(220, 38, 38)')
+
+      await page.getByLabel('Include time & swaps in share').uncheck()
+      await expect(page.getByTestId('pyralinks-share-metrics')).toHaveText('Guesses: 4/4')
+      await copyTextBtn.click()
+      const failedText = await page.evaluate(() => navigator.clipboard.readText())
+      expect(failedText).toContain('Pyralinks (Pyraphemes) 2026-12-12 ✗')
+      expect(failedText).toContain('🟥')
+      expect(failedText).not.toMatch(/Time:|Swaps:/)
+      for (const re of forbiddenPatterns) {
+        expect(failedText).not.toMatch(re)
+      }
+    } finally {
+      await context.close()
+    }
+  }
 })

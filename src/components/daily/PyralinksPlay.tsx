@@ -15,8 +15,10 @@ import {
   PYRALINKS_DEFAULT_MAX_GUESSES,
   PYRALINKS_EDGES,
   PYRALINKS_ROWS,
+  PYRALINKS_SHARE_COLORS,
   attemptPyralinksSwap,
   brokenEdgesFromRejected,
+  buildPyralinksShareSpec,
   childIndices,
   computeGroupSwap,
   evaluatePyralinksExpressions,
@@ -33,6 +35,7 @@ import {
   upgradeLegacyRejectedPairings,
   type PyralinksMove,
   type PyralinksRejectedPairings,
+  type PyralinksShareSpec,
 } from '@/lib/pyralinks'
 
 type Props = {
@@ -101,6 +104,170 @@ function LockIcon({ className }: { className?: string }) {
       <path d="M5 6V4.5a3 3 0 1 1 6 0V6h1a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 12 14H4a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 4 6h1Zm1.5 0h3V4.5a1.5 1.5 0 1 0-3 0V6Z" />
     </svg>
   )
+}
+
+/** Draws a spoiler-free Pyralinks share card PNG onto an offscreen canvas using canonical colors. */
+async function renderPyralinksSharePngBlob(spec: PyralinksShareSpec): Promise<Blob | null> {
+  if (typeof document === 'undefined') return null
+  const W = 720
+  const H = 520
+  const canvas = document.createElement('canvas')
+  canvas.width = W
+  canvas.height = H
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return null
+
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, H)
+  bgGrad.addColorStop(0, '#2a0b35')
+  bgGrad.addColorStop(0.75, '#320b29')
+  bgGrad.addColorStop(1, '#190514')
+  ctx.fillStyle = bgGrad
+  ctx.fillRect(0, 0, W, H)
+
+  ctx.fillStyle = '#21071b'
+  ctx.strokeStyle = 'rgba(249, 115, 22, 0.35)'
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.roundRect(28, 24, W - 56, H - 48, 22)
+  ctx.fill()
+  ctx.stroke()
+
+  const glow = ctx.createRadialGradient(W / 2, 24, 10, W / 2, 24, 280)
+  glow.addColorStop(0, 'rgba(249, 115, 22, 0.16)')
+  glow.addColorStop(1, 'rgba(249, 115, 22, 0)')
+  ctx.fillStyle = glow
+  ctx.fillRect(28, 24, W - 56, 220)
+
+  // Category badge + date + solved/failed pill
+  ctx.font = '700 15px system-ui, -apple-system, sans-serif'
+  const catLabel = spec.categoryLabel.toUpperCase()
+  const catW = Math.ceil(ctx.measureText(catLabel).width) + 28
+  ctx.fillStyle = 'rgba(249, 115, 22, 0.18)'
+  ctx.strokeStyle = 'rgba(249, 115, 22, 0.55)'
+  ctx.lineWidth = 1.5
+  ctx.beginPath()
+  ctx.roundRect(56, 48, catW, 30, 15)
+  ctx.fill()
+  ctx.stroke()
+  ctx.fillStyle = '#f97316'
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(catLabel, 70, 63)
+
+  ctx.fillStyle = '#cfc6cc'
+  ctx.font = '600 16px system-ui, -apple-system, sans-serif'
+  ctx.fillText(spec.day, 56 + catW + 12, 63)
+
+  const badgeText = spec.solved ? '✓ Solved' : '✗ Out of guesses'
+  ctx.font = '700 15px system-ui, -apple-system, sans-serif'
+  const badgeW = Math.ceil(ctx.measureText(badgeText).width) + 26
+  ctx.fillStyle = spec.solved ? 'rgba(34, 197, 94, 0.16)' : 'rgba(239, 68, 68, 0.16)'
+  ctx.strokeStyle = spec.solved ? 'rgba(34, 197, 94, 0.55)' : 'rgba(239, 68, 68, 0.55)'
+  ctx.beginPath()
+  ctx.roundRect(W - 56 - badgeW, 48, badgeW, 30, 15)
+  ctx.fill()
+  ctx.stroke()
+  ctx.fillStyle = spec.solved ? '#4ade80' : '#fca5a5'
+  ctx.textAlign = 'center'
+  ctx.fillText(badgeText, W - 56 - badgeW / 2, 63)
+
+  // Title + metrics line (honors includeTimeAndSwaps)
+  ctx.fillStyle = '#f5eef3'
+  ctx.font = '800 28px system-ui, -apple-system, sans-serif'
+  ctx.fillText('Pyralinks', W / 2, 114)
+
+  ctx.fillStyle = '#cfc6cc'
+  ctx.font = '600 18px ui-monospace, SFMono-Regular, Menlo, monospace'
+  ctx.fillText(spec.metricsText, W / 2, 148)
+
+  // Canonical pyramid squares
+  const rowCount = spec.rows.length
+  const topY = rowCount === 4 ? 194 : 210
+  const rowGap = rowCount === 4 ? 62 : 76
+  const maxCols = spec.rows[rowCount - 1]!.length
+  const spanW = maxCols === 8 ? 500 : 340
+  const positions = spec.rows.map((row, rowIdx) => {
+    const y = topY + rowIdx * rowGap
+    const count = row.length
+    return row.map((cell, colIdx) => ({
+      cell,
+      x: count === 1 ? W / 2 : W / 2 - spanW / 2 + ((colIdx + 0.5) / count) * spanW,
+      y,
+    }))
+  })
+
+  ctx.strokeStyle = 'rgba(207, 198, 204, 0.28)'
+  ctx.lineWidth = 2
+  for (let r = 0; r < positions.length - 1; r += 1) {
+    const parents = positions[r]!
+    const children = positions[r + 1]!
+    for (let i = 0; i < parents.length; i += 1) {
+      const p = parents[i]!
+      const leftChild = children[2 * i]
+      const rightChild = children[2 * i + 1]
+      if (leftChild) {
+        ctx.beginPath()
+        ctx.moveTo(p.x, p.y)
+        ctx.lineTo(leftChild.x, leftChild.y)
+        ctx.stroke()
+      }
+      if (rightChild) {
+        ctx.beginPath()
+        ctx.moveTo(p.x, p.y)
+        ctx.lineTo(rightChild.x, rightChild.y)
+        ctx.stroke()
+      }
+    }
+  }
+
+  for (const row of positions) {
+    for (const { cell, x, y } of row) {
+      const size = cell.kind === 'root' ? 20 : rowCount === 4 ? 32 : 42
+      const radius = cell.kind === 'root' ? 5 : 7
+      ctx.fillStyle = cell.fill
+      ctx.strokeStyle = cell.border
+      ctx.lineWidth = 2.5
+      ctx.beginPath()
+      ctx.roundRect(x - size / 2, y - size / 2, size, size, radius)
+      ctx.fill()
+      ctx.stroke()
+    }
+  }
+
+  // Canonical color legend counts
+  const legendItems = [
+    { label: `1st: ${spec.counts.first}`, color: PYRALINKS_SHARE_COLORS.first.fill },
+    { label: `Later: ${spec.counts.later}`, color: PYRALINKS_SHARE_COLORS.later.fill },
+    { label: `Wrong: ${spec.counts.wrong}`, color: PYRALINKS_SHARE_COLORS.wrong.fill },
+  ]
+  ctx.font = '600 16px system-ui, -apple-system, sans-serif'
+  ctx.textAlign = 'left'
+  const totalLegendW =
+    legendItems.reduce((acc, item) => acc + 22 + ctx.measureText(item.label).width, 0) + (legendItems.length - 1) * 28
+  let lx = (W - totalLegendW) / 2
+  const ly = 426
+  for (const item of legendItems) {
+    ctx.fillStyle = item.color
+    ctx.beginPath()
+    ctx.roundRect(lx, ly - 8, 16, 16, 4)
+    ctx.fill()
+    ctx.fillStyle = '#cfc6cc'
+    ctx.fillText(item.label, lx + 22, ly)
+    lx += 22 + ctx.measureText(item.label).width + 28
+  }
+
+  ctx.fillStyle = 'rgba(207, 198, 204, 0.78)'
+  ctx.font = '600 15px ui-monospace, SFMono-Regular, Menlo, monospace'
+  ctx.textAlign = 'center'
+  ctx.fillText(`sfjc.dev/games/pyralinks?d=${spec.day}`, W / 2, 468)
+
+  return new Promise((resolve) => {
+    if (typeof canvas.toBlob !== 'function') {
+      resolve(null)
+      return
+    }
+    canvas.toBlob((blob) => resolve(blob), 'image/png')
+  })
 }
 
 /** Parses and replays saved local state for a Pyralinks day. */
@@ -236,7 +403,8 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   const [hovered, setHovered] = useState<number | null>(null)
   const [justSwapped, setJustSwapped] = useState<Set<number> | null>(null)
   const [statusMessage, setStatusMessage] = useState<string>('')
-  const [copied, setCopied] = useState(false)
+  const [shareStatus, setShareStatus] = useState<'image' | 'native' | 'text' | null>(null)
+  const [textCopied, setTextCopied] = useState(false)
   const [includeTimeAndSwaps, setIncludeTimeAndSwaps] = useState(true)
 
   // Viewport fit, zoom & pan state
@@ -581,8 +749,8 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     [guessEdges, guessExpressions, guesses, puzzle.category, solved, verifiedExpressions, verifiedGreen],
   )
 
-  const handleShare = useCallback(async () => {
-    const text = formatPyralinksShare({
+  const shareInput = useMemo(
+    () => ({
       category: puzzle.category,
       day: dailyDay,
       solved,
@@ -592,15 +760,79 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       timeText: formatTime(seconds),
       includeTimeAndSwaps,
       linkStates: shareStates,
-    })
+    }),
+    [dailyDay, guesses, includeTimeAndSwaps, maxGuesses, puzzle.category, seconds, shareStates, solved, swaps.length],
+  )
+
+  const shareSpec = useMemo(() => buildPyralinksShareSpec(shareInput), [shareInput])
+  const shareFeedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const textFeedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (shareFeedbackTimerRef.current) clearTimeout(shareFeedbackTimerRef.current)
+      if (textFeedbackTimerRef.current) clearTimeout(textFeedbackTimerRef.current)
+    }
+  }, [])
+
+  const showShareFeedback = useCallback((mode: 'image' | 'native' | 'text') => {
+    if (shareFeedbackTimerRef.current) clearTimeout(shareFeedbackTimerRef.current)
+    setShareStatus(mode)
+    shareFeedbackTimerRef.current = setTimeout(() => setShareStatus(null), 2000)
+  }, [])
+
+  const handleCopyText = useCallback(async () => {
+    const text = formatPyralinksShare(shareInput)
     try {
       await navigator.clipboard.writeText(text)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      if (textFeedbackTimerRef.current) clearTimeout(textFeedbackTimerRef.current)
+      setTextCopied(true)
+      textFeedbackTimerRef.current = setTimeout(() => setTextCopied(false), 2000)
     } catch {
       // Clipboard unavailable
     }
-  }, [dailyDay, guesses, includeTimeAndSwaps, maxGuesses, puzzle.category, seconds, shareStates, solved, swaps.length])
+  }, [shareInput])
+
+  const handleShare = useCallback(async () => {
+    const text = formatPyralinksShare(shareInput)
+    const blob = await renderPyralinksSharePngBlob(shareSpec).catch(() => null)
+    const isCoarse = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(pointer: coarse)').matches)
+
+    if (isCoarse && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        const file =
+          blob && typeof File !== 'undefined'
+            ? new File([blob], `pyralinks-${dailyDay}.png`, { type: 'image/png' })
+            : null
+        if (file && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: shareSpec.headerText, text })
+        } else {
+          await navigator.share({ title: shareSpec.headerText, text })
+        }
+        showShareFeedback('native')
+        return
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return
+      }
+    }
+
+    try {
+      if (blob && typeof ClipboardItem !== 'undefined' && typeof navigator.clipboard?.write === 'function') {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+        showShareFeedback('image')
+        return
+      }
+    } catch {
+      // Fall back to plain text share when image clipboard writes are unavailable
+    }
+
+    try {
+      await navigator.clipboard.writeText(text)
+      showShareFeedback('text')
+    } catch {
+      // Clipboard unavailable
+    }
+  }, [dailyDay, shareInput, shareSpec, showShareFeedback])
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -1233,75 +1465,56 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
             data-testid="pyralinks-share-summary"
             className="flex w-full max-w-xs flex-col items-center gap-2 rounded-xl border border-[#3a3a3a] bg-[#21071b]/85 px-4 py-3"
           >
-            <div className="text-[11px] font-semibold tracking-wider text-[#cfc6cc] uppercase">Share summary</div>
-            {puzzle.category === 'pyrithmeticPlus' ? (
-              <div className="flex flex-col items-center gap-1.5" aria-label="Canonical expression accuracy pyramid">
-                {[[0], [1, 2], [3, 4, 5, 6]].map((row, rowIdx) => (
-                  <div key={rowIdx} className="flex items-center justify-center gap-1.5">
-                    {row.map((expr) => {
-                      const st = shareStates[expr] ?? 'wrong'
-                      const cls =
-                        st === 'first'
-                          ? 'border-[#a855f7] bg-[#7c3aed]'
-                          : st === 'later'
-                            ? 'border-[#22c55e] bg-[#16a34a]'
-                            : 'border-[#ef4444] bg-[#dc2626]'
-                      const desc = st === 'first' ? 'first guess' : st === 'later' ? 'later guess' : 'wrong'
-                      return (
-                        <span
-                          key={expr}
-                          className={`h-3.5 w-3.5 rounded-xs border ${cls}`}
-                          title={`Expression ${expr + 1}: ${desc}`}
-                          aria-label={`Expression ${expr + 1}: ${desc}`}
-                        />
-                      )
-                    })}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="flex flex-col items-center gap-1.5" aria-label="Canonical link accuracy pyramid">
-                <span className="h-3 w-3 rounded-xs border border-[#ffa500]/80 bg-[#f97316]" aria-label="Root link" />
-                {[
-                  [1, 2],
-                  [3, 4, 5, 6],
-                  [7, 8, 9, 10, 11, 12, 13, 14],
-                ].map((row, rowIdx) => (
-                  <div key={rowIdx} className="flex items-center justify-center gap-1.5">
-                    {row.map((edge) => {
-                      const st = shareStates[edge - 1] ?? 'wrong'
-                      const cls =
-                        st === 'first'
-                          ? 'border-[#a855f7] bg-[#7c3aed]'
-                          : st === 'later'
-                            ? 'border-[#22c55e] bg-[#16a34a]'
-                            : 'border-[#ef4444] bg-[#dc2626]'
-                      const desc = st === 'first' ? 'first guess' : st === 'later' ? 'later guess' : 'wrong'
-                      return (
-                        <span
-                          key={edge}
-                          className={`h-3.5 w-3.5 rounded-xs border ${cls}`}
-                          title={`Link ${edge}: ${desc}`}
-                          aria-label={`Link ${edge}: ${desc}`}
-                        />
-                      )
-                    })}
-                  </div>
-                ))}
-              </div>
-            )}
+            <div className="text-[11px] font-semibold tracking-wider text-[#cfc6cc] uppercase">
+              {shareSpec.headerText}
+            </div>
+            <div data-testid="pyralinks-share-metrics" className="font-mono text-[11px] text-[#cfc6cc]">
+              {shareSpec.metricsText}
+            </div>
+            <div
+              className="flex flex-col items-center gap-1.5"
+              aria-label={
+                puzzle.category === 'pyrithmeticPlus'
+                  ? 'Canonical expression accuracy pyramid'
+                  : 'Canonical link accuracy pyramid'
+              }
+            >
+              {shareSpec.rows.map((row, rowIdx) => (
+                <div key={rowIdx} className="flex items-center justify-center gap-1.5">
+                  {row.map((cell, cellIdx) => (
+                    <span
+                      key={cellIdx}
+                      data-share-state={cell.kind}
+                      style={{ backgroundColor: cell.fill, borderColor: cell.border }}
+                      className={cell.kind === 'root' ? 'h-3 w-3 rounded-xs border' : 'h-3.5 w-3.5 rounded-xs border'}
+                      title={cell.label}
+                      aria-label={cell.label}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#cfc6cc]">
               <span className="inline-flex items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-xs bg-[#7c3aed]" /> 1st:{' '}
-                {shareStates.filter((s) => s === 'first').length}
+                <span
+                  className="h-2.5 w-2.5 rounded-xs"
+                  style={{ backgroundColor: PYRALINKS_SHARE_COLORS.first.fill }}
+                />{' '}
+                1st: {shareSpec.counts.first}
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-xs bg-[#16a34a]" /> Later:{' '}
-                {shareStates.filter((s) => s === 'later').length}
+                <span
+                  className="h-2.5 w-2.5 rounded-xs"
+                  style={{ backgroundColor: PYRALINKS_SHARE_COLORS.later.fill }}
+                />{' '}
+                Later: {shareSpec.counts.later}
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-xs bg-[#dc2626]" /> Wrong:{' '}
-                {shareStates.filter((s) => s === 'wrong').length}
+                <span
+                  className="h-2.5 w-2.5 rounded-xs"
+                  style={{ backgroundColor: PYRALINKS_SHARE_COLORS.wrong.fill }}
+                />{' '}
+                Wrong: {shareSpec.counts.wrong}
               </span>
             </div>
           </div>
@@ -1339,14 +1552,32 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
             <span>Include time &amp; swaps in share</span>
           </label>
 
-          <button
-            type="button"
-            data-hotkey="s"
-            onClick={() => void handleShare()}
-            className="rounded-xl bg-[#f97316] px-5 py-2 text-sm font-bold text-white shadow-[0_3px_0_rgba(0,0,0,0.45)] transition hover:brightness-110 active:translate-y-0.5"
-          >
-            {copied ? 'Copied!' : 'Share Result (S)'}
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              data-testid="pyralinks-share-btn"
+              data-hotkey="s"
+              data-share-status={shareStatus ?? ''}
+              onClick={() => void handleShare()}
+              className="rounded-xl bg-[#f97316] px-5 py-2 text-sm font-bold text-white shadow-[0_3px_0_rgba(0,0,0,0.45)] transition hover:brightness-110 active:translate-y-0.5"
+            >
+              {shareStatus === 'image'
+                ? 'Image copied!'
+                : shareStatus === 'native'
+                  ? 'Shared!'
+                  : shareStatus === 'text'
+                    ? 'Text copied!'
+                    : 'Share Result (S)'}
+            </button>
+            <button
+              type="button"
+              data-testid="pyralinks-copy-text-btn"
+              onClick={() => void handleCopyText()}
+              className="rounded-xl border border-[#3a3a3a] bg-[#320b29] px-4 py-2 text-sm font-semibold text-[#f5eef3] transition hover:border-[#f97316]/60 hover:bg-[#3e1034]"
+            >
+              {textCopied ? 'Copied!' : 'Copy Text'}
+            </button>
+          </div>
         </div>
       )}
     </div>

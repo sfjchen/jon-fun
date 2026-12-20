@@ -2,8 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   PYRALINKS_DEFAULT_MAX_GUESSES,
+  PYRALINKS_SHARE_COLORS,
   attemptPyralinksSwap,
   brokenEdgesFromRejected,
+  buildPyralinksShareSpec,
   computeGroupSwap,
   connectedMarkedEdges,
   evalMathOp,
@@ -605,4 +607,48 @@ test('Pyralinks preserves broken-link markers from pre-4649ab1a saves without re
   // After fixing slots 3 and 4 to the true pyramid, the upgraded keys do not falsely mark slots 3 or 4 broken.
   const solved = Array.from({ length: 15 }, (_, i) => i)
   assert.deepEqual([...brokenEdgesFromRejected(WORD_PUZZLE, solved, new Set(), upgraded)], [])
+})
+
+test('buildPyralinksShareSpec preserves canonical colors, omits answers, and honors time-and-swaps toggle', () => {
+  const solvedWord = buildPyralinksShareSpec({
+    category: 'pyraphemes',
+    day: '2026-12-12',
+    solved: true,
+    guesses: 2,
+    maxGuesses: 4,
+    swaps: 13,
+    timeText: '0:42',
+    includeTimeAndSwaps: true,
+    linkStates: pyralinksLinkStates([[1, 2, 3, 4], Array.from({ length: 14 }, (_, i) => i + 1)], true, 2),
+  })
+  assert.equal(solvedWord.headerText, 'Pyralinks (Pyraphemes) 2026-12-12 ✓')
+  assert.equal(solvedWord.metricsText, 'Guesses: 2/4 · Time: 0:42 · Swaps: 13')
+  assert.deepEqual(solvedWord.counts, { first: 4, later: 10, wrong: 0 })
+  assert.equal(solvedWord.rows[0]![0]!.fill, PYRALINKS_SHARE_COLORS.root.fill)
+  assert.equal(solvedWord.rows[1]![0]!.fill, PYRALINKS_SHARE_COLORS.first.fill)
+  assert.equal(solvedWord.rows[2]![2]!.fill, PYRALINKS_SHARE_COLORS.later.fill)
+
+  const failedMathCompact = buildPyralinksShareSpec({
+    category: 'pyrithmeticPlus',
+    day: '2026-12-13',
+    solved: false,
+    guesses: 4,
+    maxGuesses: 4,
+    swaps: 15,
+    timeText: '1:55',
+    includeTimeAndSwaps: false,
+    linkStates: ['first', 'later', 'wrong', 'wrong', 'wrong', 'wrong', 'wrong'],
+  })
+  assert.equal(failedMathCompact.headerText, 'Pyralinks (Pyrithmetic+) 2026-12-13 ✗')
+  assert.equal(failedMathCompact.metricsText, 'Guesses: 4/4')
+  assert.deepEqual(failedMathCompact.counts, { first: 1, later: 1, wrong: 5 })
+  assert.equal(failedMathCompact.rows[0]![0]!.fill, PYRALINKS_SHARE_COLORS.first.fill)
+  assert.equal(failedMathCompact.rows[1]![0]!.fill, PYRALINKS_SHARE_COLORS.later.fill)
+  assert.equal(failedMathCompact.rows[1]![1]!.fill, PYRALINKS_SHARE_COLORS.wrong.fill)
+
+  const serialized = JSON.stringify({ solvedWord, failedMathCompact }).toLowerCase()
+  for (const node of WORD_PUZZLE.nodes) {
+    if (node.text.length >= 4) assert.equal(serialized.includes(node.text.toLowerCase()), false)
+    if (node.clue) assert.equal(serialized.includes(node.clue.toLowerCase()), false)
+  }
 })
