@@ -116,13 +116,19 @@ async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<Cr
   const prompts = parsed.prompts.map((p) => {
     const match = byId.get(p.id)
     if (!match) return p
+    const rawMatchAccepted = (match as { accepted?: unknown }).accepted
     const matchAccepted = acceptedStrings(match)
     const existingAccepted = acceptedStrings(p)
     const matchComplete = isAcceptedComplete(match)
     const existingComplete = isAcceptedComplete(p)
     const attachOnce = p.once === undefined && match.once !== undefined
     const hasNewAccepted = matchAccepted.some((item) => !existingAccepted.includes(item))
-    const attachAccepted = hasNewAccepted && !existingComplete
+    const attachEmptyAccepted =
+      !existingComplete &&
+      matchComplete &&
+      Array.isArray(rawMatchAccepted) &&
+      !Array.isArray((p as { accepted?: unknown }).accepted)
+    const attachAccepted = (hasNewAccepted && !existingComplete) || attachEmptyAccepted
     const attachComplete = !existingComplete && matchComplete
     if (!attachOnce && !attachAccepted && !attachComplete) return p
     const mergedAccepted =

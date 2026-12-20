@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import test from 'node:test'
+import { GET as noillirkRouteGet } from '../src/app/api/daily/noillirk/route'
 import {
   crowdictBoardVersion,
   noillirkDailyStats,
@@ -886,4 +887,184 @@ test('Noillirk reports incomplete local answer coverage and imports confirmed ac
     {},
   )
   assert.equal(typeof priorServerRes === 'object' ? priorServerRes.score : -1, 0)
+})
+
+test('Noillirk handles explicitly complete empty accepted lists consistently across coverage, enrichment, and boardVersion replay', async (t) => {
+  const emptyCompletePrompt = { ...todayPuzzle.prompts[0]!, accepted: [] as string[], acceptedComplete: true }
+  const cov = noillirkPromptCoverage(emptyCompletePrompt)
+  assert.equal(cov.hasAcceptedList, true)
+  assert.equal(cov.offBoardEntries, 0)
+  assert.equal(cov.complete, true)
+  assert.equal(
+    crowdictBoardVersion([emptyCompletePrompt, ...todayPuzzle.prompts.slice(1)]),
+    crowdictBoardVersion(todayPuzzle.prompts),
+  )
+
+  const baseEdition = {
+    format: 'publisher-edition/v1' as const,
+    game: 'crowdict' as const,
+    editionId: 66,
+    sourceDate: '2026-12-19',
+    sourceUrl: 'https://crowdict.com/archive/66',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({
+        ...p,
+        id: `d66e-${idx}`,
+      })),
+    },
+  }
+  const initialVersion = crowdictBoardVersion(baseEdition.payload.prompts)
+  let stage: 'empty-complete' | 'later-enriched' = 'empty-complete'
+
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-19.json')) return Response.json(baseEdition)
+    if (url.endsWith('/api/results/2026-12-19')) {
+      return Response.json({
+        date: '2026-12-19',
+        number: 66,
+        players: 1200,
+        prompts: baseEdition.payload.prompts.map((p, idx) => ({
+          id: p.id,
+          text: p.text,
+          top: [{ name: p.board![0]!.canonical, count: 500, share: 50 }],
+          once: idx === 2 ? 'Blenny' : null,
+          ...(idx === 0 ? { accepted: [], acceptedComplete: true } : {}),
+          ...(stage === 'later-enriched' && idx === 1 ? { accepted: ['Late Entry'] } : {}),
+        })),
+      })
+    }
+    return new Response(null, { status: 404 })
+  })
+
+  const firstLoad = await noillirkForDay('2026-12-19')
+  const firstCov0 = noillirkPromptCoverage(firstLoad.prompts[0]!)
+  assert.equal(firstCov0.hasAcceptedList, true)
+  assert.equal(firstCov0.complete, true)
+  assert.equal(firstCov0.offBoardEntries, 0)
+  assert.notEqual(firstLoad.boardVersion, initialVersion)
+
+  // Question 3 (index 2, 2x weight) verified off-board answer `once` scores 20 points.
+  const q3Answers: (string | null)[] = [null, 'Late Entry', 'Blenny', ...Array(7).fill(null)]
+  const firstReplay = replayNoillirk(firstLoad, q3Answers)
+  assert.notEqual(typeof firstReplay, 'string')
+  if (typeof firstReplay === 'string') return
+  assert.equal(firstReplay.score, 20)
+
+  // Later enrichment adds `accepted` on prompt 2 without altering earlier saved boardVersion scores.
+  stage = 'later-enriched'
+  const secondLoad = await noillirkForDay('2026-12-19')
+  assert.notEqual(secondLoad.boardVersion, firstLoad.boardVersion)
+  const secondReplay = replayNoillirk(secondLoad, q3Answers)
+  assert.notEqual(typeof secondReplay, 'string')
+  if (typeof secondReplay === 'string') return
+  assert.equal(secondReplay.score, 30)
+
+  // Replaying both the raw pre-enrichment version (0) and the first-enriched version (20) stays exact after later enrichment.
+  const rawReplayed = await noillirkVerifier.check(
+    '2026-12-19',
+    noillirkVerifier.moves.parse({ answers: q3Answers, boardVersion: initialVersion, matcherVersion: 2 }) as never,
+    {},
+  )
+  const firstVersionReplayed = await noillirkVerifier.check(
+    '2026-12-19',
+    noillirkVerifier.moves.parse({
+      answers: q3Answers,
+      boardVersion: firstLoad.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  const secondVersionReplayed = await noillirkVerifier.check(
+    '2026-12-19',
+    noillirkVerifier.moves.parse({
+      answers: q3Answers,
+      boardVersion: secondLoad.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof rawReplayed === 'object' ? rawReplayed.score : -1, 0)
+  assert.equal(typeof firstVersionReplayed === 'object' ? firstVersionReplayed.score : -1, 20)
+  assert.equal(typeof secondVersionReplayed === 'object' ? secondVersionReplayed.score : -1, 30)
+})
+
+test('Noillirk route rolls over on Pacific midnight, reports delayed editions with 503 no-store, and loads on retry', async (t) => {
+  const edition66 = {
+    format: 'publisher-edition/v1' as const,
+    game: 'crowdict' as const,
+    editionId: 66,
+    sourceDate: '2026-12-19',
+    sourceUrl: 'https://crowdict.com/archive/66',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({ ...p, id: `p66-${idx}` })),
+    },
+  }
+  const edition67 = {
+    format: 'publisher-edition/v1' as const,
+    game: 'crowdict' as const,
+    editionId: 67,
+    sourceDate: '2026-12-20',
+    sourceUrl: 'https://crowdict.com/archive/67',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({ ...p, id: `p67-${idx}` })),
+    },
+  }
+
+  let day67Released = false
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-20T07:59:59Z') })
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-19.json')) return Response.json(edition66)
+    if (url.endsWith('/crowdict/2026-12-20.json')) {
+      return day67Released ? Response.json(edition67) : new Response(null, { status: 404 })
+    }
+    return new Response(null, { status: 404 })
+  })
+
+  // At 23:59:59 PST on Dec 19 (07:59:59Z on Dec 20), default route serves Dec 19 (#66), while explicit Dec 20 returns 503.
+  const preRolloverDefault = await noillirkRouteGet(new Request('http://localhost/api/daily/noillirk'))
+  assert.equal(preRolloverDefault.status, 200)
+  const preRolloverBody = (await preRolloverDefault.json()) as {
+    day: string
+    sourceDate: string
+    puzzle: { editionId: number }
+  }
+  assert.equal(preRolloverBody.day, '2026-12-19')
+  assert.equal(preRolloverBody.sourceDate, '2026-12-19')
+  assert.equal(preRolloverBody.puzzle.editionId, 66)
+
+  const preRolloverExplicit = await noillirkRouteGet(new Request('http://localhost/api/daily/noillirk?d=2026-12-20'))
+  assert.equal(preRolloverExplicit.status, 503)
+  assert.equal(preRolloverExplicit.headers.get('cache-control'), 'no-store')
+
+  // Cross Pacific midnight to 00:00:00 PST on Dec 20 (08:00:00Z): archive is still delayed (404 -> 503, no fallback).
+  t.mock.timers.tick(1000)
+  const postRolloverDelayed = await noillirkRouteGet(new Request('http://localhost/api/daily/noillirk'))
+  assert.equal(postRolloverDelayed.status, 503)
+  assert.equal(postRolloverDelayed.headers.get('cache-control'), 'no-store')
+  assert.deepEqual(await postRolloverDelayed.json(), { error: 'Noillirk edition for this date is not released yet' })
+
+  // Once the authorized archive for Dec 20 arrives, retrying both default and explicit routes serves #67 for 2026-12-20.
+  day67Released = true
+  const retryDefault = await noillirkRouteGet(new Request('http://localhost/api/daily/noillirk'))
+  assert.equal(retryDefault.status, 200)
+  assert.equal(retryDefault.headers.get('cache-control'), 'no-store')
+  const retryDefaultBody = (await retryDefault.json()) as {
+    day: string
+    sourceDate: string
+    puzzle: { editionId: number }
+  }
+  assert.equal(retryDefaultBody.day, '2026-12-20')
+  assert.equal(retryDefaultBody.sourceDate, '2026-12-20')
+  assert.equal(retryDefaultBody.puzzle.editionId, 67)
+
+  const retryExplicit = await noillirkRouteGet(new Request('http://localhost/api/daily/noillirk?d=2026-12-20'))
+  assert.equal(retryExplicit.status, 200)
+  const retryExplicitBody = (await retryExplicit.json()) as {
+    day: string
+    sourceDate: string
+    puzzle: { editionId: number }
+  }
+  assert.equal(retryExplicitBody.day, '2026-12-20')
+  assert.equal(retryExplicitBody.sourceDate, '2026-12-20')
+  assert.equal(retryExplicitBody.puzzle.editionId, 67)
 })

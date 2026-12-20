@@ -1026,7 +1026,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
         return
       }
       timeoutId = setTimeout(() => {
-        if (document.hidden || pausedRemainingRef.current !== null) return
+        if (roundDoneRef.current || document.hidden || pausedRemainingRef.current !== null) return
         setMsLeft(0)
         completeRound(null, 'timeout')
       }, remaining)

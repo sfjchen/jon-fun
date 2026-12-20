@@ -15,7 +15,10 @@ export async function GET(req: Request) {
   const version = params.get('v') ?? undefined
   const day = requested ?? siteDay()
   if (!playableDay('noillirk', day)) {
-    return NextResponse.json({ error: 'Invalid game or date' }, { status: 400 })
+    return NextResponse.json(
+      { error: 'Invalid game or date' },
+      { status: 400, headers: { 'Cache-Control': 'no-store' } },
+    )
   }
   try {
     const puzzle = await noillirkForDay(day, version)
@@ -28,6 +31,9 @@ export async function GET(req: Request) {
       },
     )
   } catch (e) {
-    return NextResponse.json({ error: e instanceof Error ? e.message : 'Puzzle unavailable' }, { status: 503 })
+    return NextResponse.json(
+      { error: e instanceof Error ? e.message : 'Puzzle unavailable' },
+      { status: 503, headers: { 'Cache-Control': 'no-store' } },
+    )
   }
 }
