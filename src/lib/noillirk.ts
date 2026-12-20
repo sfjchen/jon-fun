@@ -497,11 +497,11 @@ export function noillirkPromptCoverage(prompt: CrowdictPrompt): NoillirkPromptCo
   const offBoardEntries = entries.filter((entry) => entry.band === 0).length
   const boardEntries = entries.length - offBoardEntries
   const rawAccepted = (prompt as { accepted?: unknown }).accepted
-  const hasAcceptedList = stringList(rawAccepted).length > 0
+  const hasAcceptedList = Array.isArray(rawAccepted)
   const explicitComplete = (prompt as { acceptedComplete?: unknown }).acceptedComplete === true
   const distinctCovered = typeof prompt.distinct !== 'number' || entries.length >= prompt.distinct
   return {
-    complete: explicitComplete && Array.isArray(rawAccepted) && entries.length > 0 && distinctCovered,
+    complete: explicitComplete && hasAcceptedList && entries.length > 0 && distinctCovered,
     totalEntries: entries.length,
     boardEntries,
     offBoardEntries,
