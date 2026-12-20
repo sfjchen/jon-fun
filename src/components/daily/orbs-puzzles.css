@@ -1364,6 +1364,24 @@
   text-align: center;
 }
 
+[data-puzzle-id='city-namesakes-ii'] .bijection-strip {
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-puzzle-id='city-namesakes-ii'] .bijection-strip-slot {
+  flex: none;
+  width: 100%;
+  min-height: 2.25rem;
+}
+[data-puzzle-id='city-namesakes-ii'] .bijection-card-ghost .marker-blank {
+  width: calc(4em / 3) !important;
+  vertical-align: -0.1em;
+}
+[data-puzzle-id='city-namesakes-ii'] .bijection-strip-arrow {
+  opacity: 1;
+  text-align: center;
+}
+
 [data-puzzle-id='climate-twins'] .bijection-card-text {
   text-align: center;
   max-width: min(170px, calc(50vw - 54px));
