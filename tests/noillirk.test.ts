@@ -18,9 +18,11 @@ import {
   NOILLIRK_MAX_POINTS,
   NOILLIRK_ROUND_MS,
   noillirkAltitude,
+  noillirkEditionCoverage,
   noillirkFormatAltitude,
   noillirkPeople,
   noillirkPercentile,
+  noillirkPromptCoverage,
   noillirkRunKey,
   noillirkSharedScore,
   noillirkShareText,
@@ -776,4 +778,77 @@ test('Noillirk ties accepted off-board answers to boardVersion while preserving 
   )
   assert.equal(typeof legacyBefore === 'object' ? legacyBefore.score : -1, 0)
   assert.equal(typeof legacyAfter === 'object' ? legacyAfter.score : -1, 10)
+})
+
+test('Noillirk reports incomplete local answer coverage and imports confirmed accepted entries with matching boardVersion', async (t) => {
+  // 10-entry board without off-board accepted answers (like Daily #66) reports incomplete coverage.
+  const tenEntryOnly = noillirkEditionCoverage(todayPuzzle.prompts)
+  assert.equal(tenEntryOnly.complete, false)
+  assert.equal(tenEntryOnly.incompletePrompts, 10)
+  assert.equal(tenEntryOnly.offBoardEntries, 0)
+  assert.equal(noillirkPromptCoverage(todayPuzzle.prompts[0]!).complete, false)
+  assert.equal(noillirkPromptCoverage(todayPuzzle.prompts[0]!).boardEntries, 10)
+
+  // Archived top-5 + 1 `once` sample still reports incomplete coverage when full accepted list is absent.
+  const withOnceCov = noillirkPromptCoverage(pastPuzzle.prompts[0]!)
+  assert.equal(withOnceCov.complete, false)
+  assert.equal(withOnceCov.offBoardEntries, 1)
+  assert.equal(withOnceCov.hasAcceptedList, false)
+
+  // A prompt with an explicit `accepted` list (and no higher `distinct` count) reports complete coverage.
+  const fullPrompt = { ...todayPuzzle.prompts[0]!, accepted: ['Inspecteur Clouseau'] }
+  assert.equal(noillirkPromptCoverage(fullPrompt).complete, true)
+  assert.equal(noillirkPromptCoverage(fullPrompt).offBoardEntries, 1)
+  assert.equal(noillirkPromptCoverage({ ...fullPrompt, distinct: 25 }).complete, false)
+
+  // Live results enrichment attaches confirmed off-board entries and client/server agree on boardVersion.
+  const day66Edition = {
+    format: 'publisher-edition/v1' as const,
+    game: 'crowdict' as const,
+    editionId: 66,
+    sourceDate: '2026-12-19',
+    sourceUrl: 'https://crowdict.com/archive/66',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({
+        ...p,
+        id: `d66-${idx}`,
+      })),
+    },
+  }
+  const results66 = {
+    date: '2026-12-19',
+    number: 66,
+    players: 1000,
+    prompts: day66Edition.payload.prompts.map((p, idx) => ({
+      id: p.id,
+      text: p.text,
+      top: [{ name: p.board![0]!.canonical, count: 500, share: 50 }],
+      once: idx === 0 ? 'Basiliscus' : null,
+      ...(idx === 0 ? { accepted: ['Basiliscus', 'Father Brown'] } : {}),
+    })),
+  }
+
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-19.json')) return Response.json(day66Edition)
+    if (url.endsWith('/api/results/2026-12-19')) return Response.json(results66)
+    return new Response(null, { status: 404 })
+  })
+
+  const loaded = await noillirkForDay('2026-12-19')
+  assert.equal(noillirkPromptCoverage(loaded.prompts[0]!).complete, true)
+  assert.equal(noillirkEditionCoverage(loaded.prompts).complete, false)
+  const clientRes = replayNoillirk(loaded, ['Father Brown', ...Array(9).fill(null)])
+  assert.notEqual(typeof clientRes, 'string')
+  if (typeof clientRes === 'string') return
+  assert.equal(clientRes.score, 10)
+  const serverRes = await noillirkVerifier.check(
+    '2026-12-19',
+    noillirkVerifier.moves.parse({
+      answers: ['Father Brown', ...Array(9).fill(null)],
+      boardVersion: loaded.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof serverRes === 'object' ? serverRes.score : -1, clientRes.score)
 })

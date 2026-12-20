@@ -471,6 +471,61 @@ export function noillirkPromptBoard(prompt: CrowdictPrompt): NoillirkBoardEntry[
   return entries
 }
 
+export interface NoillirkPromptCoverage {
+  complete: boolean
+  totalEntries: number
+  boardEntries: number
+  offBoardEntries: number
+  hasAcceptedList: boolean
+}
+
+export interface NoillirkEditionCoverage {
+  complete: boolean
+  incompletePrompts: number
+  totalPrompts: number
+  totalEntries: number
+  offBoardEntries: number
+}
+
+/**
+ * Summarizes how complete the local accepted-answer list is for one prompt.
+ * Returns `complete: true` only when an explicit off-board `accepted` list is present and covers `distinct` when known.
+ */
+export function noillirkPromptCoverage(prompt: CrowdictPrompt): NoillirkPromptCoverage {
+  const entries = noillirkPromptBoard(prompt)
+  const offBoardEntries = entries.filter((entry) => entry.band === 0).length
+  const boardEntries = entries.length - offBoardEntries
+  const hasAcceptedList = stringList((prompt as { accepted?: unknown }).accepted).length > 0
+  const distinctCovered = typeof prompt.distinct !== 'number' || entries.length >= prompt.distinct
+  return {
+    complete: hasAcceptedList && entries.length > 0 && distinctCovered,
+    totalEntries: entries.length,
+    boardEntries,
+    offBoardEntries,
+    hasAcceptedList,
+  }
+}
+
+/** Summarizes local accepted-answer coverage across an entire Crowdict sheet. */
+export function noillirkEditionCoverage(prompts: readonly CrowdictPrompt[]): NoillirkEditionCoverage {
+  let incompletePrompts = 0
+  let totalEntries = 0
+  let offBoardEntries = 0
+  for (const prompt of prompts) {
+    const cov = noillirkPromptCoverage(prompt)
+    if (!cov.complete) incompletePrompts += 1
+    totalEntries += cov.totalEntries
+    offBoardEntries += cov.offBoardEntries
+  }
+  return {
+    complete: prompts.length > 0 && incompletePrompts === 0,
+    incompletePrompts,
+    totalPrompts: prompts.length,
+    totalEntries,
+    offBoardEntries,
+  }
+}
+
 /** Returns the top board answers (up to `limit`) in display order for the round reveal. */
 export function noillirkTopAnswers(prompt: CrowdictPrompt, limit = 5): NoillirkTopAnswer[] {
   if (prompt.top && prompt.top.length > 0) {

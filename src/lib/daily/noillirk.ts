@@ -75,9 +75,14 @@ function isPromptOnlyEdition(parsed: CrowdictEdition): boolean {
   return parsed.prompts.every((p) => !p.board?.length && !p.top?.length)
 }
 
+function acceptedStrings(prompt: CrowdictPrompt): string[] {
+  const raw = (prompt as { accepted?: unknown }).accepted
+  return Array.isArray(raw) ? raw.filter((item): item is string => typeof item === 'string') : []
+}
+
 /**
  * Enriches a sheet from Crowdict's next-day /api/results/<date> endpoint.
- * Fills empty prompt-only sheets in full, or attaches confirmed off-board `once` answers onto captured boards.
+ * Fills empty prompt-only sheets in full, or attaches confirmed off-board `once` (and any `accepted`) entries onto captured boards.
  */
 async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<CrowdictEdition> {
   const promptOnly = isPromptOnlyEdition(parsed)
@@ -102,13 +107,18 @@ async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<Cr
   const byId = new Map(enriched.data.prompts.map((p) => [p.id, p]))
   let changed = false
   const prompts = parsed.prompts.map((p) => {
-    if (p.once !== undefined) return p
     const match = byId.get(p.id)
-    if (!match || match.once === undefined) return p
+    if (!match) return p
+    const matchAccepted = acceptedStrings(match)
+    const existingAccepted = acceptedStrings(p)
+    const attachOnce = p.once === undefined && match.once !== undefined
+    const attachAccepted = existingAccepted.length === 0 && matchAccepted.length > 0
+    if (!attachOnce && !attachAccepted) return p
     changed = true
     return {
       ...p,
-      once: match.once,
+      ...(attachOnce ? { once: match.once } : {}),
+      ...(attachAccepted ? { accepted: matchAccepted } : {}),
       ...(p.answered === undefined && match.answered !== undefined ? { answered: match.answered } : {}),
       ...(p.distinct === undefined && match.distinct !== undefined ? { distinct: match.distinct } : {}),
     }
