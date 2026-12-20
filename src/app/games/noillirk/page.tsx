@@ -1,8 +1,8 @@
 import DailyGame from '@/components/daily/DailyGame'
 
-export const metadata = { title: 'Noillirk' }
+export const metadata = { title: 'Crowdict' }
 
-/** Renders the native Noillirk (Classic Daily) game inside the sfjc.dev daily shell. */
+/** Renders the native Crowdict Classic Crowd game inside the sfjc.dev daily shell. */
 export default function Page() {
   return <DailyGame game="noillirk" />
 }

@@ -492,7 +492,7 @@ function renderNoillirkShareCardDataUrl(opts: {
   ctx.fillStyle = '#1c1a17'
   ctx.font = '800 22px system-ui, -apple-system, sans-serif'
   const editionLabel = typeof opts.edition === 'number' ? opts.edition.toLocaleString('en-US') : opts.edition
-  ctx.fillText(`NOILLIRK #${editionLabel}`, 86, 103)
+  ctx.fillText(`CROWDICT #${editionLabel}`, 86, 103)
 
   ctx.fillStyle = 'rgba(246, 240, 225, 0.88)'
   ctx.font = '700 22px system-ui, -apple-system, sans-serif'
@@ -675,7 +675,9 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const [input, setInput] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [msLeft, setMsLeft] = useState<number>(() =>
-    initial?.phase === 'playing' && typeof initial.remainingMs === 'number' ? initial.remainingMs : NOILLIRK_ROUND_MS,
+    (initial?.phase === 'playing' || initial?.phase === 'ready') && typeof initial.remainingMs === 'number'
+      ? initial.remainingMs
+      : NOILLIRK_ROUND_MS,
   )
   const [isRising, setIsRising] = useState(false)
   const [revealMsLeft, setRevealMsLeft] = useState<number>(NOILLIRK_REVEAL_MS)
@@ -1272,7 +1274,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     const shareText = noillirkShareText({ editionId: edition, date: editionDate }, replay)
     const text =
       mode === 'challenge'
-        ? `Can you beat ${currentAltText} on Noillirk #${edition.toLocaleString('en-US')}?\n${shareText}`
+        ? `Can you beat ${currentAltText} on Crowdict #${edition.toLocaleString('en-US')}?\n${shareText}`
         : shareText
     try {
       await navigator.clipboard.writeText(text)
@@ -1361,8 +1363,8 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             <div className="relative z-10 flex items-end justify-between gap-4">
               <div className="space-y-2.5">
                 <span className="nl-hero-chip">Daily #{edition.toLocaleString('en-US')}</span>
-                <h1 className="nl-pixel text-4xl font-bold tracking-tight sm:text-5xl">Sky Climb</h1>
-                <p className="max-w-xs text-sm font-medium text-[#f6f0e1]/90">Crowdict Classic Crowd · {dailyDay}</p>
+                <h1 className="nl-pixel text-4xl font-bold tracking-tight sm:text-5xl">Crowdict</h1>
+                <p className="max-w-xs text-sm font-medium text-[#f6f0e1]/90">Classic Crowd · {dailyDay}</p>
               </div>
               <PixelKrill />
             </div>
@@ -1415,8 +1417,8 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             <div className="relative z-10 flex items-end justify-between gap-4">
               <div className="space-y-2.5">
                 <span className="nl-hero-chip">Daily #{edition.toLocaleString('en-US')}</span>
-                <h1 className="nl-pixel text-4xl font-bold tracking-tight sm:text-5xl">Sky Climb</h1>
-                <p className="max-w-xs text-sm font-medium text-[#f6f0e1]/90">Crowdict Classic Crowd · {dailyDay}</p>
+                <h1 className="nl-pixel text-4xl font-bold tracking-tight sm:text-5xl">Crowdict</h1>
+                <p className="max-w-xs text-sm font-medium text-[#f6f0e1]/90">Classic Crowd · {dailyDay}</p>
               </div>
               <PixelKrill />
             </div>
@@ -1868,7 +1870,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
         >
           <div className="nl-card-dialog">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="nl-pixel text-lg font-bold text-[var(--ui-text)]">Sky Climb Share Card</h3>
+              <h3 className="nl-pixel text-lg font-bold text-[var(--ui-text)]">Crowdict Share Card</h3>
               <button
                 type="button"
                 onClick={() => setShareCardUrl(null)}
@@ -1880,14 +1882,14 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             </div>
             <Image
               src={shareCardUrl}
-              alt={`Noillirk #${edition.toLocaleString('en-US')} share card`}
+              alt={`Crowdict #${edition.toLocaleString('en-US')} share card`}
               width={900}
               height={1125}
               unoptimized
               className="nl-card-img"
             />
             <div className="nl-card-actions">
-              <a href={shareCardUrl} download={`noillirk-${edition}.png`} className="nl-share-btn no-underline">
+              <a href={shareCardUrl} download={`crowdict-${edition}.png`} className="nl-share-btn no-underline">
                 Download card
               </a>
               <button type="button" onClick={handleCopyCardImage} className="nl-challenge-btn">

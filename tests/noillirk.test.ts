@@ -74,14 +74,14 @@ test('Noillirk scores all #1 answers to the 2500 cap on real 2026-12-01 board', 
   const share = noillirkShareText({ editionId: todayFixture.editionId }, res)
   assert.equal(
     share,
-    `Noillirk #${todayFixture.editionId} · 14.0 km\nThe Jet Stream\n🟡🟡🟡🟡🟡🟡🟡🟡🟡🟡\nMind Reader\nsfjc.dev/games/noillirk`,
+    `Crowdict #${todayFixture.editionId} · 14.0 km\nThe Jet Stream\n🟡🟡🟡🟡🟡🟡🟡🟡🟡🟡\nMind Reader\nsfjc.dev/games/noillirk`,
   )
   assert.equal(noillirkSharedScore(share, '2026-12-01'), NOILLIRK_MAX_POINTS)
 
   const datedShare = noillirkShareText({ editionId: 59, date: '2026-12-12' }, res)
   assert.equal(
     datedShare,
-    'Noillirk #59 · 14.0 km\nThe Jet Stream\n🟡🟡🟡🟡🟡🟡🟡🟡🟡🟡\nMind Reader\nsfjc.dev/games/noillirk?d=2026-12-12',
+    'Crowdict #59 · 14.0 km\nThe Jet Stream\n🟡🟡🟡🟡🟡🟡🟡🟡🟡🟡\nMind Reader\nsfjc.dev/games/noillirk?d=2026-12-12',
   )
   assert.equal(noillirkSharedScore(datedShare, '2026-12-12'), NOILLIRK_MAX_POINTS)
 })
@@ -252,7 +252,7 @@ test('Noillirk sums per-round people rather than flooring total score (matches l
   const lowShare = noillirkShareText({ editionId: 48 }, lowPeople)
   assert.equal(
     lowShare,
-    'Noillirk #48 · 2m\nThe Pond Path\n⚪⚫⚪⚫⚫⚫⚫⚫⚫⚫\nFree Thinker\nsfjc.dev/games/noillirk',
+    'Crowdict #48 · 2m\nThe Pond Path\n⚪⚫⚪⚫⚫⚫⚫⚫⚫⚫\nFree Thinker\nsfjc.dev/games/noillirk',
   )
   assert.equal(noillirkSharedScore(lowShare, '2026-12-01'), 30)
 })
@@ -1635,4 +1635,138 @@ test('Noillirk rejects failed Supabase snapshot writes, replays cold reads after
     ).score,
     0,
   )
+})
+
+test('Noillirk upgrades pre-branch prompt-only saves, handles concurrent loads, and keeps archived boards loading when writes fail', async (t) => {
+  const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const prevRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test-key'
+  t.after(() => {
+    clearNoillirkVersionCache()
+    if (prevUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = prevUrl
+    if (prevRoleKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevRoleKey
+  })
+
+  const promptOnly65 = {
+    format: 'publisher-edition/v1' as const,
+    game: 'crowdict' as const,
+    editionId: 65,
+    sourceDate: '2026-12-18',
+    sourceUrl: 'https://crowdict.com/archive/65',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({ id: `legacy-${idx}`, text: p.text })),
+    },
+  }
+  const legacyRawVersion = crowdictBoardVersion(promptOnly65.payload.prompts)
+  const fullBoard65 = {
+    ...promptOnly65,
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({ ...p, id: `legacy-${idx}` })),
+    },
+  }
+  const archivedFullVersion = crowdictBoardVersion(todayPuzzle.prompts)
+
+  const rows = new Map<string, unknown>()
+  let writeMode: 'ok' | 'upsert-error' = 'ok'
+  let archiveUpgraded = false
+
+  t.mock.method(supabaseAdmin, 'from', (table: string) => {
+    assert.equal(table, 'daily_game_content')
+    let gameKey = ''
+    let sourceDay = ''
+    const query = {
+      select() {
+        return query
+      },
+      eq(field: string, value: string) {
+        if (field === 'game') gameKey = value
+        if (field === 'source_day') sourceDay = value
+        return query
+      },
+      async maybeSingle() {
+        const payload = rows.get(`${gameKey}:${sourceDay}`)
+        return { data: payload ? { payload } : null, error: null }
+      },
+      async upsert(row: { game: string; source_day: string; payload: unknown }) {
+        if (writeMode === 'upsert-error') return { error: { message: 'write failed' } }
+        const key = `${row.game}:${row.source_day}`
+        if (!rows.has(key)) rows.set(key, row.payload)
+        return { error: null }
+      },
+    }
+    return query
+  })
+
+  let resultsVersion: 'r1' | 'r2' = 'r1'
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith(`/crowdict/2026-12-18.${legacyRawVersion}.json`)) return Response.json(promptOnly65)
+    if (url.endsWith('/crowdict/2026-12-18.json')) {
+      return Response.json(archiveUpgraded ? fullBoard65 : promptOnly65)
+    }
+    if (url.endsWith('/crowdict/2026-12-01.json')) return Response.json(todayFixture)
+    if (url.endsWith('/api/results/2026-12-18')) {
+      return Response.json({
+        date: '2026-12-18',
+        number: 65,
+        players: resultsVersion === 'r1' ? 1000 : 1200,
+        prompts: todayPuzzle.prompts.map((p, idx) => ({
+          id: `legacy-${idx}`,
+          text: p.text,
+          top: [{ name: p.board![0]!.canonical, count: 500, share: 50 }],
+          once: idx === 0 ? 'Blenny' : null,
+          ...(resultsVersion === 'r2' && idx === 1 ? { accepted: ['Late Answer'] } : {}),
+        })),
+      })
+    }
+    return new Response(null, { status: 404 })
+  })
+
+  // 1. Pre-branch prompt-only save pinned to `legacyRawVersion` (not in Supabase) loads enriched `top` + `once` on cold load and server replay.
+  clearNoillirkVersionCache()
+  const legacyCold = await noillirkForDay('2026-12-18', legacyRawVersion)
+  assert.equal(legacyCold.boardVersion, legacyRawVersion)
+  assert.ok(legacyCold.prompts[0]!.top?.length)
+  const legacyAnswers: (string | null)[] = ['Blenny', ...Array(9).fill(null)]
+  const legacyReplay = await noillirkVerifier.check(
+    '2026-12-18',
+    noillirkVerifier.moves.parse({ answers: legacyAnswers, boardVersion: legacyRawVersion }) as never,
+    {},
+  )
+  assert.equal(typeof legacyReplay === 'object' ? legacyReplay.score : -1, 10)
+
+  // Even after the archive upgrades 2026-12-18.json to a full board and /api/results updates, 2026-12-18.<legacyRawVersion>.json replays.
+  archiveUpgraded = true
+  resultsVersion = 'r2'
+  clearNoillirkVersionCache()
+  const legacyAfterUpgrade = await noillirkForDay('2026-12-18', legacyRawVersion)
+  assert.equal(legacyAfterUpgrade.boardVersion, legacyRawVersion)
+  assert.ok(legacyAfterUpgrade.prompts[0]!.top?.length)
+
+  // 2. Concurrent loads for the same edition persist one canonical snapshot and return identical boardVersions.
+  archiveUpgraded = false
+  clearNoillirkVersionCache()
+  const [concurrentA, concurrentB] = await Promise.all([noillirkForDay('2026-12-18'), noillirkForDay('2026-12-18')])
+  assert.equal(concurrentA.boardVersion, concurrentB.boardVersion)
+  assert.equal(concurrentA.players, concurrentB.players)
+
+  // 3. An edition with an independently replayable archived board (2026-12-01) keeps loading even when Supabase writes fail.
+  writeMode = 'upsert-error'
+  clearNoillirkVersionCache()
+  const archivedLoaded = await noillirkForDay('2026-12-01')
+  assert.equal(archivedLoaded.boardVersion, archivedFullVersion)
+  clearNoillirkVersionCache()
+  const top10 = todayPuzzle.prompts.map((p) => p.board!.find((b) => b.band === 4)!.canonical)
+  const archivedVerified = await noillirkVerifier.check(
+    '2026-12-01',
+    noillirkVerifier.moves.parse({
+      answers: top10,
+      boardVersion: archivedLoaded.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof archivedVerified === 'object' ? archivedVerified.score : -1, 2500)
 })

@@ -1926,7 +1926,7 @@
 
 [data-game-theme='noillirk'] .nl-sky-canvas {
   position: relative;
-  min-height: clamp(340px, calc(100dvh - 220px), 500px);
+  min-height: clamp(460px, calc(100dvh - 128px), 700px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2206,12 +2206,12 @@
 
 @media (max-width: 719px) {
   [data-game-theme='noillirk'] .nl-hud {
-    padding: 8px 12px 0;
+    padding: 10px 12px 0;
   }
 
   [data-game-theme='noillirk'] .nl-prompt-card {
-    margin: 6px 12px 0;
-    padding: 10px 12px;
+    margin: 8px 12px 0;
+    padding: 12px 14px;
   }
 
   [data-game-theme='noillirk'] .nl-sky-canvas[data-phase='reveal'] .nl-prompt-hint {
@@ -2219,13 +2219,13 @@
   }
 
   [data-game-theme='noillirk'] .nl-sky-stage {
-    min-height: 104px;
-    padding: 4px 12px;
+    min-height: 140px;
+    padding: 8px 12px;
   }
 
   [data-game-theme='noillirk'] .nl-sky-stage.is-reveal {
-    padding: 2px 12px 4px;
-    gap: 4px;
+    padding: 6px 12px 8px;
+    gap: 8px;
   }
 
   [data-game-theme='noillirk'] .nl-sky-stage.is-reveal .nl-krill-stage {
@@ -2234,22 +2234,22 @@
   }
 
   [data-game-theme='noillirk'] .nl-sky-stage.is-reveal .nl-krill-wrap svg {
-    width: 32px;
-    height: 38px;
+    width: 44px;
+    height: 52px;
   }
 
   [data-game-theme='noillirk'] .nl-reveal-card {
-    padding: 8px 12px;
-    gap: 4px;
+    padding: 12px 14px;
+    gap: 8px;
   }
 
   [data-game-theme='noillirk'] .nl-bars {
-    gap: 3px;
+    gap: 5px;
   }
 
   [data-game-theme='noillirk'] .nl-bar {
-    font-size: 12px;
-    line-height: 1.2;
+    font-size: 13px;
+    line-height: 1.25;
   }
 }
 
