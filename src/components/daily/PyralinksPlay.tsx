@@ -106,8 +106,24 @@ function LockIcon({ className }: { className?: string }) {
   )
 }
 
+/** Encodes an HTMLCanvasElement as a PNG Blob synchronously via data URL so user activation is preserved. */
+function canvasToPngBlobSync(canvas: HTMLCanvasElement): Blob | null {
+  try {
+    if (typeof canvas.toDataURL !== 'function' || typeof atob !== 'function') return null
+    const dataUrl = canvas.toDataURL('image/png')
+    const prefix = 'data:image/png;base64,'
+    if (!dataUrl.startsWith(prefix)) return null
+    const bin = atob(dataUrl.slice(prefix.length))
+    const bytes = new Uint8Array(bin.length)
+    for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i)
+    return new Blob([bytes], { type: 'image/png' })
+  } catch {
+    return null
+  }
+}
+
 /** Draws a spoiler-free Pyralinks share card PNG onto an offscreen canvas using canonical colors. */
-async function renderPyralinksSharePngBlob(spec: PyralinksShareSpec): Promise<Blob | null> {
+function renderPyralinksSharePngBlobSync(spec: PyralinksShareSpec): Blob | null {
   if (typeof document === 'undefined') return null
   const W = 720
   const H = 520
@@ -261,13 +277,7 @@ async function renderPyralinksSharePngBlob(spec: PyralinksShareSpec): Promise<Bl
   ctx.textAlign = 'center'
   ctx.fillText(`sfjc.dev/games/pyralinks?d=${spec.day}`, W / 2, 468)
 
-  return new Promise((resolve) => {
-    if (typeof canvas.toBlob !== 'function') {
-      resolve(null)
-      return
-    }
-    canvas.toBlob((blob) => resolve(blob), 'image/png')
-  })
+  return canvasToPngBlobSync(canvas)
 }
 
 /** Parses and replays saved local state for a Pyralinks day. */
@@ -403,8 +413,9 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   const [hovered, setHovered] = useState<number | null>(null)
   const [justSwapped, setJustSwapped] = useState<Set<number> | null>(null)
   const [statusMessage, setStatusMessage] = useState<string>('')
-  const [shareStatus, setShareStatus] = useState<'image' | 'native' | 'text' | null>(null)
-  const [textCopied, setTextCopied] = useState(false)
+  const [shareStatus, setShareStatus] = useState<'image' | 'native' | 'text' | 'failed' | null>(null)
+  const [textCopyState, setTextCopyState] = useState<'copied' | 'failed' | null>(null)
+  const [showShareFallback, setShowShareFallback] = useState(false)
   const [includeTimeAndSwaps, setIncludeTimeAndSwaps] = useState(true)
 
   // Viewport fit, zoom & pan state
@@ -775,27 +786,34 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     }
   }, [])
 
-  const showShareFeedback = useCallback((mode: 'image' | 'native' | 'text') => {
+  const showShareFeedback = useCallback((mode: 'image' | 'native' | 'text' | 'failed') => {
     if (shareFeedbackTimerRef.current) clearTimeout(shareFeedbackTimerRef.current)
     setShareStatus(mode)
-    shareFeedbackTimerRef.current = setTimeout(() => setShareStatus(null), 2000)
+    shareFeedbackTimerRef.current = setTimeout(() => setShareStatus(null), mode === 'failed' ? 3000 : 2000)
   }, [])
 
   const handleCopyText = useCallback(async () => {
     const text = formatPyralinksShare(shareInput)
     try {
+      if (typeof navigator === 'undefined' || typeof navigator.clipboard?.writeText !== 'function') {
+        throw new Error('Clipboard unavailable')
+      }
       await navigator.clipboard.writeText(text)
+      setShowShareFallback(false)
       if (textFeedbackTimerRef.current) clearTimeout(textFeedbackTimerRef.current)
-      setTextCopied(true)
-      textFeedbackTimerRef.current = setTimeout(() => setTextCopied(false), 2000)
+      setTextCopyState('copied')
+      textFeedbackTimerRef.current = setTimeout(() => setTextCopyState(null), 2000)
     } catch {
-      // Clipboard unavailable
+      setShowShareFallback(true)
+      if (textFeedbackTimerRef.current) clearTimeout(textFeedbackTimerRef.current)
+      setTextCopyState('failed')
+      textFeedbackTimerRef.current = setTimeout(() => setTextCopyState(null), 3000)
     }
   }, [shareInput])
 
   const handleShare = useCallback(async () => {
     const text = formatPyralinksShare(shareInput)
-    const blob = await renderPyralinksSharePngBlob(shareSpec).catch(() => null)
+    const blob = renderPyralinksSharePngBlobSync(shareSpec)
     const isCoarse = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(pointer: coarse)').matches)
 
     if (isCoarse && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
@@ -809,6 +827,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
         } else {
           await navigator.share({ title: shareSpec.headerText, text })
         }
+        setShowShareFallback(false)
         showShareFeedback('native')
         return
       } catch (err) {
@@ -819,6 +838,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     try {
       if (blob && typeof ClipboardItem !== 'undefined' && typeof navigator.clipboard?.write === 'function') {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+        setShowShareFallback(false)
         showShareFeedback('image')
         return
       }
@@ -827,18 +847,32 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     }
 
     try {
+      if (typeof navigator === 'undefined' || typeof navigator.clipboard?.writeText !== 'function') {
+        throw new Error('Clipboard unavailable')
+      }
       await navigator.clipboard.writeText(text)
+      setShowShareFallback(false)
       showShareFeedback('text')
     } catch {
-      // Clipboard unavailable
+      setShowShareFallback(true)
+      showShareFeedback('failed')
     }
   }, [dailyDay, shareInput, shareSpec, showShareFeedback])
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return
+      if (document.querySelector('[aria-modal="true"]')) return
       const target = e.target as HTMLElement | null
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return
+      }
       if (e.key === 'z' || e.key === 'Z') handleUndo()
       if (e.key === 'Enter' && !solved && !failed) {
         if (target?.closest(INTERACTIVE_CONTROL_SELECTOR)) return
@@ -1567,17 +1601,38 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
                   ? 'Shared!'
                   : shareStatus === 'text'
                     ? 'Text copied!'
-                    : 'Share Result (S)'}
+                    : shareStatus === 'failed'
+                      ? 'Copy failed — see below'
+                      : 'Share Result (S)'}
             </button>
             <button
               type="button"
               data-testid="pyralinks-copy-text-btn"
+              data-copy-status={textCopyState ?? ''}
               onClick={() => void handleCopyText()}
               className="rounded-xl border border-[#3a3a3a] bg-[#320b29] px-4 py-2 text-sm font-semibold text-[#f5eef3] transition hover:border-[#f97316]/60 hover:bg-[#3e1034]"
             >
-              {textCopied ? 'Copied!' : 'Copy Text'}
+              {textCopyState === 'copied'
+                ? 'Copied!'
+                : textCopyState === 'failed'
+                  ? 'Copy failed — see below'
+                  : 'Copy Text'}
             </button>
           </div>
+
+          {showShareFallback && (
+            <div className="w-full max-w-sm space-y-1.5 text-center">
+              <p role="status" className="text-xs font-medium text-[#fca5a5]">
+                Clipboard access was blocked — copy your spoiler-free share below.
+              </p>
+              <pre
+                data-testid="pyralinks-share-fallback"
+                className="overflow-x-auto rounded-lg border border-[#3a3a3a] bg-[#21071b] p-3 text-left font-mono text-xs whitespace-pre text-[#f5eef3] select-all"
+              >
+                {formatPyralinksShare(shareInput)}
+              </pre>
+            </div>
+          )}
         </div>
       )}
     </div>

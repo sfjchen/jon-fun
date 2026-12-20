@@ -669,208 +669,237 @@ test('Pyralinks opens recovered Dec 12 edition and shows 404 unavailable at 375p
 })
 
 test('Pyralinks keeps Enter on focused controls from guessing and preserves pre-4649ab1a broken links through reload and repair', async ({
-  page,
+  browser,
 }) => {
-  await scoreMock(page)
-  await page.goto('/games/pyralinks?d=2026-12-12')
+  for (const viewport of [
+    { width: 375, height: 812 },
+    { width: 1280, height: 800 },
+  ]) {
+    const context = await browser.newContext({ viewport })
+    const page = await context.newPage()
+    try {
+      await scoreMock(page)
+      await page.goto('/games/pyralinks?d=2026-12-12')
 
-  const viewport = page.locator('[data-zoom]')
-  await expect(viewport).toHaveAttribute('data-zoom', '1.000')
-  await expect(page.getByText('Guesses 0/4')).toBeVisible()
+      const board = page.locator('[data-zoom]')
+      await expect(board).toHaveAttribute('data-zoom', '1.000')
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
 
-  // Enter on Zoom in and Zoom out adjusts zoom without spending a guess
-  const zoomIn = page.getByRole('button', { name: 'Zoom in', exact: true })
-  await zoomIn.focus()
-  await zoomIn.press('Enter')
-  await expect(viewport).toHaveAttribute('data-zoom', '1.200')
-  await expect(page.getByText('Guesses 0/4')).toBeVisible()
+      // Enter on Zoom in and Zoom out adjusts zoom without spending a guess
+      const zoomIn = page.getByRole('button', { name: 'Zoom in', exact: true })
+      await zoomIn.focus()
+      await zoomIn.press('Enter')
+      await expect(board).toHaveAttribute('data-zoom', '1.200')
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
 
-  const zoomOut = page.getByRole('button', { name: 'Zoom out', exact: true })
-  await zoomOut.focus()
-  await zoomOut.press('Enter')
-  await expect(viewport).toHaveAttribute('data-zoom', '1.000')
-  await expect(page.getByText('Guesses 0/4')).toBeVisible()
+      const zoomOut = page.getByRole('button', { name: 'Zoom out', exact: true })
+      await zoomOut.focus()
+      await zoomOut.press('Enter')
+      await expect(board).toHaveAttribute('data-zoom', '1.000')
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
 
-  await zoomIn.focus()
-  await zoomIn.press('Enter')
-  await expect(viewport).toHaveAttribute('data-zoom', '1.200')
+      await zoomIn.focus()
+      await zoomIn.press('Enter')
+      await expect(board).toHaveAttribute('data-zoom', '1.200')
 
-  const resetZoom = page.getByRole('button', { name: 'Reset zoom', exact: true })
-  await resetZoom.focus()
-  await resetZoom.press('Enter')
-  await expect(viewport).toHaveAttribute('data-zoom', '1.000')
-  await expect(page.getByText('Guesses 0/4')).toBeVisible()
+      const resetZoom = page.getByRole('button', { name: 'Reset zoom', exact: true })
+      await resetZoom.focus()
+      await resetZoom.press('Enter')
+      await expect(board).toHaveAttribute('data-zoom', '1.000')
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
 
-  // Enter on a link button marks/unmarks it orange without spending a guess
-  const linkBtn = page.getByRole('button', { name: /^Link between node 0 and 1:/ })
-  await linkBtn.focus()
-  await linkBtn.press('Enter')
-  await expect(linkBtn).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByText('Guesses 0/4')).toBeVisible()
+      // Enter on a link button marks/unmarks it orange without spending a guess
+      const linkBtn = page.getByRole('button', { name: /^Link between node 0 and 1:/ })
+      await linkBtn.focus()
+      await linkBtn.press('Enter')
+      await expect(linkBtn).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
 
-  // Enter on Guess spends exactly one deliberate guess
-  const guessBtn = page.getByRole('button', { name: 'Guess', exact: true })
-  await guessBtn.focus()
-  await guessBtn.press('Enter')
-  await expect(page.getByText('Guesses 1/4')).toBeVisible()
+      // Enter on Guess spends exactly one deliberate guess
+      const guessBtn = page.getByRole('button', { name: 'Guess', exact: true })
+      await guessBtn.focus()
+      await guessBtn.press('Enter')
+      await expect(page.getByText('Guesses 1/4')).toBeVisible()
 
-  // Pre-4649ab1a save with 2-part wordEdges keys still restores its current broken-link markers after reload
-  const pre4649ab1aRaw = await page.evaluate(() => {
-    const raw = localStorage.getItem('pyralinks:v1:2026-12-12:2026-12-12')
-    const saved = JSON.parse(raw!) as {
-      rejectedPairings?: { wordEdges: string[]; mathExprs: string[] }
-      broken?: number[]
+      if (viewport.width === 1280) {
+        // Pre-4649ab1a save with 2-part wordEdges keys still restores its current broken-link markers after reload
+        const pre4649ab1aRaw = await page.evaluate(() => {
+          const raw = localStorage.getItem('pyralinks:v1:2026-12-12:2026-12-12')
+          const saved = JSON.parse(raw!) as {
+            rejectedPairings?: { wordEdges: string[]; mathExprs: string[] }
+            broken?: number[]
+          }
+          if (saved.rejectedPairings) {
+            saved.rejectedPairings.wordEdges = saved.rejectedPairings.wordEdges.map((k) =>
+              k.split(':').slice(1).join(':'),
+            )
+          }
+          localStorage.setItem('pyralinks:v1:2026-12-12:2026-12-12', JSON.stringify(saved))
+          return saved.broken ?? []
+        })
+        expect(pre4649ab1aRaw.length).toBeGreaterThan(1)
+
+        await page.reload()
+        await expect(page.getByText('Guesses 1/4')).toBeVisible()
+        for (const edge of pre4649ab1aRaw.slice(0, 3)) {
+          const p = Math.floor((edge - 1) / 2)
+          await expect(page.getByRole('button', { name: `Link between node ${p} and ${edge}: broken` })).toBeVisible()
+        }
+
+        // Repairing a broken edge by swapping two broken leaf/tile slots clears its broken marker
+        const firstBroken = pre4649ab1aRaw.find((e) => e >= 7) ?? pre4649ab1aRaw[0]!
+        const secondBroken = pre4649ab1aRaw.find((e) => e !== firstBroken && e >= 7) ?? pre4649ab1aRaw[1]!
+        const firstParent = Math.floor((firstBroken - 1) / 2)
+        const tileButtons = board.locator('div.relative > button:not([aria-label^="Link between"])')
+        await tileButtons.nth(firstBroken).click()
+        await tileButtons.nth(secondBroken).click()
+        await expect(
+          page.getByRole('button', { name: `Link between node ${firstParent} and ${firstBroken}: unmarked` }),
+        ).toBeVisible()
+      }
+    } finally {
+      await context.close()
     }
-    if (saved.rejectedPairings) {
-      saved.rejectedPairings.wordEdges = saved.rejectedPairings.wordEdges.map((k) => k.split(':').slice(1).join(':'))
-    }
-    localStorage.setItem('pyralinks:v1:2026-12-12:2026-12-12', JSON.stringify(saved))
-    return saved.broken ?? []
-  })
-  expect(pre4649ab1aRaw.length).toBeGreaterThan(1)
-
-  await page.reload()
-  await expect(page.getByText('Guesses 1/4')).toBeVisible()
-  for (const edge of pre4649ab1aRaw.slice(0, 3)) {
-    const p = Math.floor((edge - 1) / 2)
-    await expect(page.getByRole('button', { name: `Link between node ${p} and ${edge}: broken` })).toBeVisible()
   }
-
-  // Repairing a broken edge by swapping two broken leaf/tile slots clears its broken marker
-  const firstBroken = pre4649ab1aRaw.find((e) => e >= 7) ?? pre4649ab1aRaw[0]!
-  const secondBroken = pre4649ab1aRaw.find((e) => e !== firstBroken && e >= 7) ?? pre4649ab1aRaw[1]!
-  const firstParent = Math.floor((firstBroken - 1) / 2)
-  const tileButtons = viewport.locator('div.relative > button:not([aria-label^="Link between"])')
-  await tileButtons.nth(firstBroken).click()
-  await tileButtons.nth(secondBroken).click()
-  await expect(
-    page.getByRole('button', { name: `Link between node ${firstParent} and ${firstBroken}: unmarked` }),
-  ).toBeVisible()
 })
 
 test('Wonderhops enforces deadline across suspension and late submit, resumes on reload, posts once on rapid finish, and copies share', async ({
-  page,
-  context,
+  browser,
 }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  await scoreMock(page)
-  const rawResultPosts: Array<{ game?: string; score?: number }> = []
-  page.on('request', (req) => {
-    if (req.method() === 'POST' && new URL(req.url()).pathname === '/api/results') {
-      try {
-        rawResultPosts.push(req.postDataJSON() as { game?: string; score?: number })
-      } catch {}
-    }
-  })
-
-  const puzzleRes = await page.request.get('/api/daily/wonderhops?d=2026-12-13')
-  expect(puzzleRes.ok()).toBe(true)
-  const puzzlePayload = (await puzzleRes.json()) as {
-    day: string
-    sourceDate: string
-    puzzle: { prompts: { sky: Array<{ entries: Array<{ label: string; popularity: number }> }> } }
-  }
-  await page.route('**/api/daily/wonderhops?d=2026-12-13', (route) => route.fulfill({ json: puzzlePayload }))
-  const skyAnswers = puzzlePayload.puzzle.prompts.sky.map(
-    (p) => p.entries.reduce((best, entry) => (entry.popularity > best.popularity ? entry : best)).label,
-  )
-
-  await page.clock.install()
-  await page.goto('/games/wonderhops?d=2026-12-13')
-  await page.getByTestId('wonderhops-start-sky').click()
-  await expect(page.getByText('Sky · Hop 1/7')).toBeVisible()
-
-  // 1. Tab suspension past the 30s deadline triggers exactly one timeout reveal
-  await page.clock.fastForward(35_000)
-  await expect(page.getByText("Time's up.")).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
-  await expect(page.getByText('0 pts')).toBeVisible()
-
-  // Reloading during timeout reveal preserves the reveal
-  await page.reload()
-  await expect(page.getByText('Sky · Hop 1/7')).toBeVisible()
-  await expect(page.getByText("Time's up.")).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
-
-  // 2. Advance to Hop 2, tick down, reload on active question, then submit and reload on answer reveal
-  await page.getByRole('button', { name: 'Next question', exact: true }).click()
-  await expect(page.getByText('Sky · Hop 2/7')).toBeVisible()
-  await page.clock.fastForward(2_500)
-  const timerEl = page.getByRole('timer')
-  await expect
-    .poll(async () => Number((await timerEl.getAttribute('aria-label'))?.match(/\d+/)?.[0] ?? 30))
-    .toBeLessThanOrEqual(28)
-  const leftBeforeReload = Number((await timerEl.getAttribute('aria-label'))?.match(/\d+/)?.[0] ?? 30)
-
-  await page.reload()
-  await expect(page.getByText('Sky · Hop 2/7')).toBeVisible()
-  await expect(page.locator('input.wh-champ')).toBeVisible()
-  const leftAfterReload = Number((await page.getByRole('timer').getAttribute('aria-label'))?.match(/\d+/)?.[0] ?? 30)
-  expect(leftAfterReload).toBeLessThanOrEqual(leftBeforeReload)
-  expect(leftAfterReload).toBeGreaterThan(0)
-
-  await page.locator('input.wh-champ').fill(skyAnswers[1]!)
-  await page.getByRole('button', { name: 'Hop', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
-  await expect(page.getByText('100 pts')).toBeVisible()
-
-  await page.reload()
-  await expect(page.getByText('Sky · Hop 2/7')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
-  await expect(page.getByText('100 pts')).toBeVisible()
-
-  // 3. Late submission after deadline passed (before timer tick) produces timeout reveal, not points
-  await page.getByRole('button', { name: 'Next question', exact: true }).click()
-  await expect(page.getByText('Sky · Hop 3/7')).toBeVisible()
-  const nowMs = await page.evaluate(() => Date.now())
-  await page.clock.pauseAt(nowMs + 50)
-  await page.clock.setSystemTime(nowMs + 35_000)
-  await page.locator('input.wh-champ').fill(skyAnswers[2]!)
-  await page.getByRole('button', { name: 'Hop', exact: true }).click()
-  await expect(page.getByText("Time's up.")).toBeVisible()
-  await expect(page.getByText('100 pts')).toBeVisible()
-  await page.clock.resume()
-
-  // 4. Finish Hops 4..7 and rapidly activate "See score" twice before re-render
-  for (let idx = 3; idx < 7; idx += 1) {
-    await page.getByRole('button', { name: idx === 3 ? 'Next question' : 'Next question', exact: true }).click()
-    await expect(page.getByText(`Sky · Hop ${idx + 1}/7`)).toBeVisible()
-    await page.locator('input.wh-champ').fill(skyAnswers[idx]!)
-    await page.getByRole('button', { name: 'Hop', exact: true }).click()
-    if (idx === 6) {
-      const seeScore = page.getByRole('button', { name: 'See score', exact: true })
-      await expect(seeScore).toBeVisible()
-      await seeScore.evaluate((el) => {
-        ;(el as HTMLButtonElement).click()
-        ;(el as HTMLButtonElement).click()
+  for (const viewport of [
+    { width: 375, height: 812 },
+    { width: 1280, height: 800 },
+  ]) {
+    const context = await browser.newContext({
+      viewport,
+      permissions: ['clipboard-read', 'clipboard-write'],
+    })
+    const page = await context.newPage()
+    try {
+      await scoreMock(page)
+      const rawResultPosts: Array<{ game?: string; score?: number }> = []
+      page.on('request', (req) => {
+        if (req.method() === 'POST' && new URL(req.url()).pathname === '/api/results') {
+          try {
+            rawResultPosts.push(req.postDataJSON() as { game?: string; score?: number })
+          } catch {}
+        }
       })
+
+      const puzzleRes = await page.request.get('/api/daily/wonderhops?d=2026-12-13')
+      expect(puzzleRes.ok()).toBe(true)
+      const puzzlePayload = (await puzzleRes.json()) as {
+        day: string
+        sourceDate: string
+        puzzle: { prompts: { sky: Array<{ entries: Array<{ label: string; popularity: number }> }> } }
+      }
+      await page.route('**/api/daily/wonderhops?d=2026-12-13', (route) => route.fulfill({ json: puzzlePayload }))
+      const skyAnswers = puzzlePayload.puzzle.prompts.sky.map(
+        (p) => p.entries.reduce((best, entry) => (entry.popularity > best.popularity ? entry : best)).label,
+      )
+
+      await page.clock.install()
+      await page.goto('/games/wonderhops?d=2026-12-13')
+      await page.getByTestId('wonderhops-start-sky').click()
+      await expect(page.getByText('Sky · Hop 1/7')).toBeVisible()
+
+      // 1. Tab suspension past the 30s deadline triggers exactly one timeout reveal
+      await page.clock.fastForward(35_000)
+      await expect(page.getByText("Time's up.")).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
+      await expect(page.getByText('0 pts')).toBeVisible()
+
+      // Reloading during timeout reveal preserves the reveal
+      await page.reload()
+      await expect(page.getByText('Sky · Hop 1/7')).toBeVisible()
+      await expect(page.getByText("Time's up.")).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
+
+      // 2. Advance to Hop 2, tick down, reload on active question, then submit and reload on answer reveal
+      await page.getByRole('button', { name: 'Next question', exact: true }).click()
+      await expect(page.getByText('Sky · Hop 2/7')).toBeVisible()
+      await page.clock.fastForward(2_500)
+      const timerEl = page.getByRole('timer')
+      await expect
+        .poll(async () => Number((await timerEl.getAttribute('aria-label'))?.match(/\d+/)?.[0] ?? 30))
+        .toBeLessThanOrEqual(28)
+      const leftBeforeReload = Number((await timerEl.getAttribute('aria-label'))?.match(/\d+/)?.[0] ?? 30)
+
+      await page.reload()
+      await expect(page.getByText('Sky · Hop 2/7')).toBeVisible()
+      await expect(page.locator('input.wh-champ')).toBeVisible()
+      const leftAfterReload = Number(
+        (await page.getByRole('timer').getAttribute('aria-label'))?.match(/\d+/)?.[0] ?? 30,
+      )
+      expect(leftAfterReload).toBeLessThanOrEqual(leftBeforeReload)
+      expect(leftAfterReload).toBeGreaterThan(0)
+
+      await page.locator('input.wh-champ').fill(skyAnswers[1]!)
+      await page.getByRole('button', { name: 'Hop', exact: true }).click()
+      await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
+      await expect(page.getByText('100 pts')).toBeVisible()
+
+      await page.reload()
+      await expect(page.getByText('Sky · Hop 2/7')).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
+      await expect(page.getByText('100 pts')).toBeVisible()
+
+      // 3. Late submission after deadline passed (before timer tick) produces timeout reveal, not points
+      await page.getByRole('button', { name: 'Next question', exact: true }).click()
+      await expect(page.getByText('Sky · Hop 3/7')).toBeVisible()
+      const nowMs = await page.evaluate(() => Date.now())
+      await page.clock.pauseAt(nowMs + 50)
+      await page.clock.setSystemTime(nowMs + 35_000)
+      await page.locator('input.wh-champ').fill(skyAnswers[2]!)
+      await page.getByRole('button', { name: 'Hop', exact: true }).click()
+      await expect(page.getByText("Time's up.")).toBeVisible()
+      await expect(page.getByText('100 pts')).toBeVisible()
+      await page.clock.resume()
+
+      // 4. Finish Hops 4..7 and rapidly activate "See score" twice before re-render
+      for (let idx = 3; idx < 7; idx += 1) {
+        await page.getByRole('button', { name: 'Next question', exact: true }).click()
+        await expect(page.getByText(`Sky · Hop ${idx + 1}/7`)).toBeVisible()
+        await page.locator('input.wh-champ').fill(skyAnswers[idx]!)
+        await page.getByRole('button', { name: 'Hop', exact: true }).click()
+        if (idx === 6) {
+          const seeScore = page.getByRole('button', { name: 'See score', exact: true })
+          await expect(seeScore).toBeVisible()
+          await seeScore.evaluate((el) => {
+            ;(el as HTMLButtonElement).click()
+            ;(el as HTMLButtonElement).click()
+          })
+        }
+      }
+
+      await expect(page.getByText(/500\s*\/\s*700/)).toBeVisible()
+      await expect.poll(() => rawResultPosts.filter((r) => r.game === 'wonderhops').length).toBe(1)
+      expect(rawResultPosts.find((r) => r.game === 'wonderhops')?.score).toBe(500)
+
+      // 5. Share action copies the expected result text
+      await page.getByRole('button', { name: /Share result/i }).click()
+      await expect(page.getByRole('button', { name: 'Copied!' })).toBeVisible()
+      const shared = await page.evaluate(() => navigator.clipboard.readText())
+      expect(shared).toContain('Wonderhop #70 · ☁️ Sky 500/700')
+      expect(shared).toContain('⬜⭐⬜⭐⭐⭐⭐')
+      expect(shared).toContain('https://sfjc.dev/games/wonderhops?d=2026-12-13')
+
+      // Reloading after completion stays completed with still one raw result POST
+      await page.reload()
+      await expect(page.getByTestId('wonderhops-done-sky')).toBeVisible()
+      expect(rawResultPosts.filter((r) => r.game === 'wonderhops').length).toBe(1)
+
+      // 6. Abyss gives 40s per hop; jumping 45s across suspension expires immediately
+      await page.getByTestId('wonderhops-start-abyss').click()
+      await expect(page.getByText('Abyss · Hop 1/7')).toBeVisible()
+      await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '40 seconds left')
+      await page.clock.fastForward(45_000)
+      await expect(page.getByText("Time's up.")).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
+    } finally {
+      await context.close()
     }
   }
-
-  await expect(page.getByText(/500\s*\/\s*700/)).toBeVisible()
-  await expect.poll(() => rawResultPosts.filter((r) => r.game === 'wonderhops').length).toBe(1)
-  expect(rawResultPosts.find((r) => r.game === 'wonderhops')?.score).toBe(500)
-
-  // 5. Share action copies the expected result text
-  await page.getByRole('button', { name: /Share result/i }).click()
-  await expect(page.getByRole('button', { name: 'Copied!' })).toBeVisible()
-  const shared = await page.evaluate(() => navigator.clipboard.readText())
-  expect(shared).toContain('Wonderhop #70 · ☁️ Sky 500/700')
-  expect(shared).toContain('⬜⭐⬜⭐⭐⭐⭐')
-  expect(shared).toContain('https://sfjc.dev/games/wonderhops?d=2026-12-13')
-
-  // Reloading after completion stays completed with still one raw result POST
-  await page.reload()
-  await expect(page.getByTestId('wonderhops-done-sky')).toBeVisible()
-  expect(rawResultPosts.filter((r) => r.game === 'wonderhops').length).toBe(1)
-
-  // 6. Abyss gives 40s per hop; jumping 45s across suspension expires immediately
-  await page.getByTestId('wonderhops-start-abyss').click()
-  await expect(page.getByText('Abyss · Hop 1/7')).toBeVisible()
-  await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '40 seconds left')
-  await page.clock.fastForward(45_000)
-  await expect(page.getByText("Time's up.")).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Next question', exact: true })).toBeVisible()
 })
 
 test('Pyralinks shares canonical solved and failed images with text fallback and time-and-swaps toggle at 375px and 1280px', async ({
@@ -894,6 +923,8 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
   ]) {
     const context = await browser.newContext({
       viewport: { width: viewport.width, height: viewport.height },
+      hasTouch: viewport.mobile,
+      isMobile: viewport.mobile,
       permissions: ['clipboard-read', 'clipboard-write'],
     })
     const page = await context.newPage()
@@ -915,25 +946,15 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
       if (viewport.mobile) {
         await page.addInitScript(() => {
           const win = window as unknown as {
-            __nativeShares?: Array<{ title?: string; text?: string; fileNames: string[]; fileTypes: string[] }>
+            __nativeShares?: Array<{
+              title?: string
+              text?: string
+              fileNames: string[]
+              fileTypes: string[]
+              userActivationActive: boolean
+            }>
           }
           win.__nativeShares = []
-          const origMM = window.matchMedia.bind(window)
-          window.matchMedia = ((query: string) => {
-            if (query === '(pointer: coarse)') {
-              return {
-                matches: true,
-                media: query,
-                onchange: null,
-                addListener: () => {},
-                removeListener: () => {},
-                addEventListener: () => {},
-                removeEventListener: () => {},
-                dispatchEvent: () => false,
-              } as MediaQueryList
-            }
-            return origMM(query)
-          }) as typeof window.matchMedia
           Object.defineProperty(navigator, 'canShare', {
             configurable: true,
             value: (data?: ShareData) => Boolean(data?.files?.length),
@@ -942,10 +963,11 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
             configurable: true,
             value: async (data: ShareData) => {
               win.__nativeShares!.push({
-                title: data.title,
-                text: data.text,
+                ...(data.title !== undefined ? { title: data.title } : {}),
+                ...(data.text !== undefined ? { text: data.text } : {}),
                 fileNames: (data.files ?? []).map((f) => f.name),
                 fileTypes: (data.files ?? []).map((f) => f.type),
+                userActivationActive: Boolean(navigator.userActivation?.isActive),
               })
             },
           })
@@ -954,6 +976,10 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
 
       // 1. Solved run
       await page.goto('/games/pyralinks?d=2026-12-12')
+      if (viewport.mobile) {
+        expect(await page.evaluate(() => window.matchMedia('(pointer: coarse)').matches)).toBe(true)
+      }
+      await expect(page.getByRole('button', { name: 'Guess', exact: true })).toBeVisible()
       const boardViewport = page.locator('[data-zoom]')
       const tileButtons = boardViewport.locator('div.relative > button:not([aria-label^="Link between"])')
       for (const [a, b] of solveSwaps) {
@@ -989,11 +1015,17 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
           () =>
             (
               window as unknown as {
-                __nativeShares: Array<{ text?: string; fileNames: string[]; fileTypes: string[] }>
+                __nativeShares: Array<{
+                  text?: string
+                  fileNames: string[]
+                  fileTypes: string[]
+                  userActivationActive: boolean
+                }>
               }
             ).__nativeShares,
         )
         expect(shared).toHaveLength(1)
+        expect(shared[0]!.userActivationActive).toBe(true)
         expect(shared[0]!.fileTypes).toEqual(['image/png'])
         expect(shared[0]!.fileNames).toEqual(['pyralinks-2026-12-12.png'])
         expect(shared[0]!.text).toContain('Time:')
@@ -1052,6 +1084,17 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
         const fallbackText = await page.evaluate(() => navigator.clipboard.readText())
         expect(fallbackText).toContain('Guesses: 1/4\n')
         expect(fallbackText).not.toMatch(/Time:|Swaps:/)
+
+        // When all clipboard writes fail, show explicit failure feedback and manual fallback box
+        await page.evaluate(() => {
+          navigator.clipboard.writeText = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))
+        })
+        await copyTextBtn.click()
+        await expect(copyTextBtn).toHaveText('Copy failed — see below')
+        const fallbackBox = page.getByTestId('pyralinks-share-fallback')
+        await expect(fallbackBox).toBeVisible()
+        await expect(fallbackBox).toContainText('Pyralinks (Pyraphemes) 2026-12-12 ✓')
+        await expect(fallbackBox).toContainText('Guesses: 1/4')
       }
 
       // 2. Failed run at same viewport: verify canonical wrong color (#dc2626), no answer text, and toggle
