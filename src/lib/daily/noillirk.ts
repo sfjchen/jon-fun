@@ -49,6 +49,7 @@ function withoutAcceptedAnswers(parsed: CrowdictEdition): CrowdictEdition {
     prompts: parsed.prompts.map((p) => {
       const copy = { ...(p as Record<string, unknown>) }
       delete copy.accepted
+      delete copy.acceptedComplete
       return copy as CrowdictPrompt
     }),
   }
@@ -75,19 +76,25 @@ function isPromptOnlyEdition(parsed: CrowdictEdition): boolean {
   return parsed.prompts.every((p) => !p.board?.length && !p.top?.length)
 }
 
+/** Extracts string entries from an optional `accepted` list on a Crowdict prompt. */
 function acceptedStrings(prompt: CrowdictPrompt): string[] {
   const raw = (prompt as { accepted?: unknown }).accepted
   return Array.isArray(raw) ? raw.filter((item): item is string => typeof item === 'string') : []
 }
 
+/** Tells whether a prompt explicitly declares complete off-board accepted-answer coverage. */
+function isAcceptedComplete(prompt: CrowdictPrompt): boolean {
+  return (prompt as { acceptedComplete?: unknown }).acceptedComplete === true
+}
+
 /**
  * Enriches a sheet from Crowdict's next-day /api/results/<date> endpoint.
- * Fills empty prompt-only sheets in full, or attaches confirmed off-board `once` (and any `accepted`) entries onto captured boards.
+ * Fills empty prompt-only sheets in full, or attaches confirmed off-board `once` and `accepted` entries onto captured boards.
  */
 async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<CrowdictEdition> {
   const promptOnly = isPromptOnlyEdition(parsed)
-  const needsOnce = parsed.prompts.some((p) => p.once === undefined)
-  if (!promptOnly && !needsOnce) return parsed
+  const needsEnrichment = parsed.prompts.some((p) => p.once === undefined || !isAcceptedComplete(p))
+  if (!promptOnly && !needsEnrichment) return parsed
 
   const res = await fetch(`https://crowdict.com/api/results/${day}`, {
     cache: 'no-store',
@@ -111,14 +118,23 @@ async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<Cr
     if (!match) return p
     const matchAccepted = acceptedStrings(match)
     const existingAccepted = acceptedStrings(p)
+    const matchComplete = isAcceptedComplete(match)
+    const existingComplete = isAcceptedComplete(p)
     const attachOnce = p.once === undefined && match.once !== undefined
-    const attachAccepted = existingAccepted.length === 0 && matchAccepted.length > 0
-    if (!attachOnce && !attachAccepted) return p
+    const hasNewAccepted = matchAccepted.some((item) => !existingAccepted.includes(item))
+    const attachAccepted = hasNewAccepted && !existingComplete
+    const attachComplete = !existingComplete && matchComplete
+    if (!attachOnce && !attachAccepted && !attachComplete) return p
+    const mergedAccepted =
+      existingAccepted.length === 0
+        ? matchAccepted
+        : [...existingAccepted, ...matchAccepted.filter((item) => !existingAccepted.includes(item))]
     changed = true
     return {
       ...p,
       ...(attachOnce ? { once: match.once } : {}),
-      ...(attachAccepted ? { accepted: matchAccepted } : {}),
+      ...(attachAccepted ? { accepted: mergedAccepted } : {}),
+      ...(attachComplete ? { acceptedComplete: true } : {}),
       ...(p.answered === undefined && match.answered !== undefined ? { answered: match.answered } : {}),
       ...(p.distinct === undefined && match.distinct !== undefined ? { distinct: match.distinct } : {}),
     }

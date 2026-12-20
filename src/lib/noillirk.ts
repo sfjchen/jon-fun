@@ -489,16 +489,19 @@ export interface NoillirkEditionCoverage {
 
 /**
  * Summarizes how complete the local accepted-answer list is for one prompt.
- * Returns `complete: true` only when an explicit off-board `accepted` list is present and covers `distinct` when known.
+ * Returns `complete: true` only when explicit `acceptedComplete: true` evidence is present
+ * alongside an `accepted` list (and `distinct` is covered when known).
  */
 export function noillirkPromptCoverage(prompt: CrowdictPrompt): NoillirkPromptCoverage {
   const entries = noillirkPromptBoard(prompt)
   const offBoardEntries = entries.filter((entry) => entry.band === 0).length
   const boardEntries = entries.length - offBoardEntries
-  const hasAcceptedList = stringList((prompt as { accepted?: unknown }).accepted).length > 0
+  const rawAccepted = (prompt as { accepted?: unknown }).accepted
+  const hasAcceptedList = stringList(rawAccepted).length > 0
+  const explicitComplete = (prompt as { acceptedComplete?: unknown }).acceptedComplete === true
   const distinctCovered = typeof prompt.distinct !== 'number' || entries.length >= prompt.distinct
   return {
-    complete: hasAcceptedList && entries.length > 0 && distinctCovered,
+    complete: explicitComplete && Array.isArray(rawAccepted) && entries.length > 0 && distinctCovered,
     totalEntries: entries.length,
     boardEntries,
     offBoardEntries,
