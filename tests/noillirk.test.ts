@@ -1869,3 +1869,87 @@ test('Noillirk distinguishes unverified rejections from confirmed refusals and a
     guess: 'Inspecteur Clouseau',
   })
 })
+
+test('Noillirk #66 scores Cookie dough ice cream for 10 points after a retryable unverified partial-list miss and replays across cold restarts', async (t) => {
+  const fullBoard66 = {
+    ...todayFixture,
+    editionId: 66,
+    sourceDate: '2026-12-19',
+    sourceUrl: 'https://crowdict.com/archive/66',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({
+        ...p,
+        id: idx === 0 ? 'frozen-dessert' : `d66-${idx}`,
+        text: idx === 0 ? 'Name a frozen dessert' : p.text,
+      })),
+    },
+  }
+
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-19.json')) return Response.json(fullBoard66)
+    if (url.endsWith('/api/results/2026-12-19')) {
+      return Response.json({
+        date: '2026-12-19',
+        number: 66,
+        players: 122208,
+        prompts: fullBoard66.payload.prompts.map((p, idx) => ({
+          id: p.id,
+          text: p.text,
+          top: [{ name: p.board![0]!.canonical, count: 500, share: 50 }],
+          once: idx === 0 ? 'Cookie dough ice cream' : null,
+        })),
+      })
+    }
+    return new Response(null, { status: 404 })
+  })
+
+  clearNoillirkVersionCache()
+  const loaded = await noillirkForDay('2026-12-19')
+  const prompt0 = loaded.prompts[0]!
+
+  const partialMiss = resolveNoillirkRoundAction({
+    action: 'submit',
+    remainingMs: 24_000,
+    prompt: prompt0,
+    rawGuess: 'Strawberry sorbet',
+  })
+  assert.deepEqual(partialMiss, {
+    kind: 'rejected',
+    guess: 'Strawberry sorbet',
+    verified: false,
+    knownCount: 11,
+  })
+
+  const retryHit = resolveNoillirkRoundAction({
+    action: 'submit',
+    remainingMs: 21_500,
+    prompt: prompt0,
+    rawGuess: 'Cookie dough ice cream',
+  })
+  assert.deepEqual(retryHit, {
+    kind: 'complete',
+    reason: 'answer',
+    guess: 'Cookie dough ice cream',
+  })
+
+  const answers: (string | null)[] = ['Cookie dough ice cream', ...Array(9).fill(null)]
+  const clientReplay = replayNoillirk(loaded, answers)
+  assert.equal(typeof clientReplay, 'object')
+  if (typeof clientReplay !== 'string') {
+    assert.equal(clientReplay.score, 10)
+    assert.equal(clientReplay.rounds[0]!.band, 0)
+    assert.equal(clientReplay.rounds[0]!.points, 10)
+  }
+
+  clearNoillirkVersionCache()
+  const serverChecked = await noillirkVerifier.check(
+    '2026-12-19',
+    noillirkVerifier.moves.parse({
+      answers,
+      boardVersion: loaded.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof serverChecked === 'object' ? serverChecked.score : -1, 10)
+})
