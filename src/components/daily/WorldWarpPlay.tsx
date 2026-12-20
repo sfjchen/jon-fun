@@ -625,6 +625,11 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                     my,
                   }
                   dragRef.current = null
+                  for (const id of pointersRef.current.keys()) {
+                    try {
+                      e.currentTarget.setPointerCapture(id)
+                    } catch {}
+                  }
                   return
                 }
                 if (pointersRef.current.size > 2 || onButtons) return
@@ -706,6 +711,12 @@ export default function WorldWarpPlay({ puzzle }: Props) {
             onPointerCancel={(e) => {
               pointersRef.current.delete(e.pointerId)
               pinchRef.current = null
+              if (dragRef.current?.id === e.pointerId) dragRef.current = null
+            }}
+            onLostPointerCapture={(e) => {
+              if (e.target !== e.currentTarget) return
+              pointersRef.current.delete(e.pointerId)
+              if (pointersRef.current.size < 2) pinchRef.current = null
               if (dragRef.current?.id === e.pointerId) dragRef.current = null
             }}
           >

@@ -1231,9 +1231,15 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
     if (focusNextRef.current && answered && !done) {
       focusNextRef.current = false
       const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth'
       nextBtnRef.current?.focus({ preventScroll: true })
-      verdictRef.current?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
-      return
+      verdictRef.current?.scrollIntoView({ block: 'nearest', behavior })
+      if (reduced) return
+      // Re-align after the 340ms fold/globe/verdict height transitions finish so the expanded verdict stays in view.
+      const timer = setTimeout(() => {
+        verdictRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+      }, 360)
+      return () => clearTimeout(timer)
     }
     if (focusRoundRef.current && !answered && !done) {
       focusRoundRef.current = false
