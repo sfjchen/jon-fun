@@ -1,0 +1,158 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 913,
+  "sourceDate": "2026-12-21",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December21.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-21-fatma",
+        "title": "Fatma's Jewels",
+        "name": "Cairo, Egypt",
+        "orangeText": "Its Arabic name means \"the Conqueror\".",
+        "showTriviaPicture": "./assets/December21/fatma1.jpeg",
+        "credit": "faroukmisr.net / Public domain",
+        "p2": "./assets/December21/fatma1.jpeg",
+        "c2": "faroukmisr.net / Public domain",
+        "p3": "./assets/December21/college1.jpeg",
+        "c3": "Egypt Today",
+        "p4": "./assets/December21/college1.jpeg",
+        "c4": "Egypt Today",
+        "lat": 30.0444,
+        "lng": 31.2357,
+        "labelLat": 35,
+        "labelLng": 80,
+        "trivia": "Princess Fatma Ismail, born June 1853, in Cairo. She was the daughter of Khedive Ismail, who became Egypt's leader when she was 9. She grew up surrounded by extraordinary wealth. Her father built palaces and an opera house, and opened the Suez Canal. But he borrowed so much money from European banks that, eventually, Britain and France took control of Egypt's finances. When Egypt rebelled in 1882, the British army occupied the country.(p)In the early 1900s, a group of Egyptians wanted a university of their own, where they could study their own history, language, and culture. The British wouldn't help, so Egyptians had to raise the money themselves. Today, December 21, 1908, the Egyptian University (now Cairo University) opened in rented rooms in Cairo.(p)Within a few years, it was running out of money. Fatma's doctor sat on the university's board, and he told her about it. In 1913, she donated 6 acres of land for a campus, and nearly 700 acres of farmland, so the university would have a steady income.(p)That saved the university from bankruptcy ... but it still had nowhere near the money it needed for a campus. Fatma picked out the most valuable pieces of jewelry she owned, and gave them to the university.(p)There was no one in Egypt that could afford to purchase them. The pieces were sold abroad (for about 70,000 Egyptian pounds, or ~$11 million in today's dollars). On March 31, 1914, the foundation stone was laid, with her name on it.(n)(n)Today, Cairo University has more than 200,000 students. It is one of the largest universities in the world.",
+        "sources": [
+          "https://cu.edu.eg/page.php?SubSectionId=227&pg=contentFront%2FSubSectionData.php",
+          "https://www.bibalex.org/SCIplanet/en/Article/Details?id=18083",
+          "https://egyptianstreets.com/2022/10/10/exploring-the-legacy-and-longevity-of-cairo-university/"
+        ]
+      },
+      {
+        "id": "2026-12-21-lambert",
+        "title": "No Bug-Eyed Monsters",
+        "name": "Cardiff, Wales",
+        "orangeText": "Became the capital of Wales in 1955.",
+        "showTriviaPicture": "./assets/December21/verity1.jpeg",
+        "credit": "BBC",
+        "p2": "./assets/December21/verity2.jpeg",
+        "c2": "National Portrait Gallery",
+        "p3": "./assets/December21/verity2.jpeg",
+        "c3": "National Portrait Gallery",
+        "p4": "./assets/December21/verity3.jpeg",
+        "c4": "The Oldie",
+        "p5": "./assets/December21/verity3.jpeg",
+        "c5": "The Oldie",
+        "specialWrap": 45,
+        "lat": 51.4816,
+        "lng": -3.1791,
+        "labelLat": 25,
+        "labelLng": 18,
+        "trivia": "Verity Lambert, born November 27, 1935, in London, England. In 1963, the BBC hired her to produce a new science-fiction TV show. Her boss, Sydney Newman, wanted a show that was educational. He had one rule: NO BUG-EYED MONSTERS. Verity was 27.(p)She got to work ... but it wasn't going well. Scripts were falling through, deadlines were approaching, and she needed stories. One script, by Terry Nation, a writer from Cardiff, was about an alien civilization devastated by nuclear war. The survivors had mutated into hideous creatures and now lived inside armored machines. Her department head hated it. She loved it.(p)The creatures were designed by Raymond Cusick. They had no legs, glided along the floor, and looked like salt shakers with an eyestalk, a mechanical arm, and a weapon. They were called Daleks.(p)The first episode of the new show, \"Doctor Who\", premiered on November 23, 1963. Sadly, the BBC told Verity the show was too expensive for a children's program. It was going to be cancelled.(p)Today, December 21, 1963, its second adventure began, with the characters arriving on a mysterious planet ... and a metal arm reaching out of the dark. When Sydney saw the Daleks, he was livid. Verity told him they weren't monsters at all ... they were intelligent beings surviving inside machines.(p)Either way, kids went wild. They imitated Daleks, demanded toys ... Britain called it \"Dalekmania\". \"Doctor Who\" ran for 26 years.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Verity_Lambert",
+          "https://en.wikipedia.org/wiki/The_Daleks",
+          "https://televisionheaven.co.uk/articles/doctor-who-the-daleks"
+        ]
+      },
+      {
+        "id": "2026-12-21-bridgman",
+        "title": "A Key, a Spoon, a Fork",
+        "name": "Concord, New Hampshire, USA",
+        "orangeText": "The oldest US statehouse still using its original chambers.",
+        "showTriviaPicture": "./assets/December21/laura1.jpeg",
+        "credit": "Southworth & Hawes / Museum of Fine Arts, Boston",
+        "p2": "./assets/December21/laura2.jpeg",
+        "c2": "John Elliot / Public domain",
+        "p3": "./assets/December21/laura3.jpeg",
+        "c3": "Unknown / Digital Commonwealth",
+        "p4": "./assets/December21/laura4.jpeg",
+        "c4": "Library of Congress",
+        "p5": "./assets/December21/laura5.jpeg",
+        "c5": "Unknown / New England Historic Genealogical Society",
+        "focusOnMe": 1,
+        "lat": 43.2081,
+        "lng": -71.5376,
+        "labelLat": 45,
+        "labelLng": -110,
+        "trivia": "Laura Bridgman, born December 21, 1829, in Hanover, New Hampshire. When she was 2, she caught scarlet fever and nearly died. She lost her hearing, her sight, and most of her senses of smell and taste. Her family communicated to her through touch.(p)In 1837, Samuel Howe, the director of a school for the blind in Boston, brought Laura, 7, to his school. He experimented ... he was trying to figure out a way to teach someone who couldn't see, and couldn't hear, how to read and write. He gave her familiar things ... like a key, a spoon, or a fork, each with a label in raised letters. He wanted her to match the label to the thing.(p)After weeks of practice, Laura realized that the letters were names for things. \"I could almost fix upon the moment when this truth dawned upon her mind.\" Suddenly, she wanted to know the name for everything.(p)In 1842, Charles Dickens visited the school and met Laura. He was so amazed that he wrote about her in his book \"American Notes\". Laura became one of the most famous women in America.(p)In 1886, the parents of a 6-year-old girl contacted her school. Their daughter was deaf and blind, and they wondered if anyone could possibly teach her. The school recommended a recent graduate ... a woman who worked with Laura, and lived in the same house as her for more than 6 years.(n)(n)Her name was Anne Sullivan, and in 1887, she traveled to Alabama to meet her new pupil, Helen Keller.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Laura_Bridgman",
+          "https://www.gutenberg.org/files/675/675-h/675-h.htm",
+          "https://newengland.com/today/the-education-of-laura-bridgman-yankee-classic/"
+        ]
+      },
+      {
+        "id": "2026-12-21-newgrange",
+        "title": "The Slot Above the Door",
+        "name": "Newgrange, Ireland",
+        "orangeText": "On a rise above the River Boyne, 5 miles west of Drogheda.",
+        "showTriviaPicture": "./assets/December21/newgrange1.jpeg",
+        "credit": "Allie_Caulfield / CC BY 2.0",
+        "p2": "./assets/December21/mound1.jpeg",
+        "c2": "Enjoy Travel",
+        "p3": "./assets/December21/mound1.jpeg",
+        "c3": "Enjoy Travel",
+        "p4": "./assets/December21/newgrange2.jpeg",
+        "c4": "Dentp / CC BY-SA 4.0",
+        "p5": "./assets/December21/newgrange2.jpeg",
+        "c5": "Dentp / CC BY-SA 4.0",
+        "lat": 53.6947,
+        "lng": -6.4755,
+        "labelLat": 45,
+        "labelLng": -40,
+        "trivia": "About 9,000 years ago, the first people arrived in Ireland. They came from Britain after the last ice age, and they mostly lived off the land ... fishing in rivers, hunting wild animals, and gathering nuts and berries. Around 6,000 years ago, a new wave of settlers arrived. They brought farming, and domesticated animals.(p)We don't know what these people spoke, what they called themselves, or the names of any of their leaders. We know they lived in wooden houses, made tools from stone and bone, had no metal, no writing, and no wheels. And, we know they were extraordinary builders.(p)They could move massive stones. They knew how to construct sturdy structures. They also worked together ... sometimes, hundreds or perhaps thousands working on a single task. Sometime, ~3200 BCE, they built Newgrange.(p)Newgrange is a huge round mound near the east coast of Ireland. It is older than Stonehenge, older than the pyramids of Giza. It has a ~60 foot (19 meter) stone passage that runs into it, ending in the middle of a chamber. In 1963, archaeologist Michael O'Kelly was excavating the passage when he found a narrow stone slot above the entrance ... like a window, just above the main door. It faced southeast.(p)Today, December 21 (the winter solstice), 1967, Michael stood in the dark chamber just before dawn. \"I was literally astounded ... The light began as a thin pencil and widened to a band of about six inches.\" It lit the floor, the side, and the roof, 20 feet above him. He was scared ... he feared the Dagda, the god said to have built the tomb. He half expected to feel a cold hand on his shoulder.(p)The beam reaches the chamber for ~17 minutes each morning from December 19 to 23. Want to go see it? Each year, they hold a lottery to give out tickets. In 2026, 34,263 people applied. 38 won.",
+        "sources": [
+          "https://www.newgrange.com/michael-j-okelly.htm",
+          "https://en.wikipedia.org/wiki/Newgrange",
+          "https://www.gov.ie/en/office-of-public-works/press-releases/opw-announces-winners-of-the-2026-winter-solstice-lottery-draw-at-br%C3%BA-na-b%C3%B3inne-visitor-centre-co-meath/"
+        ]
+      },
+      {
+        "id": "2026-12-21-marib",
+        "title": "The Flood of Arim",
+        "name": "Marib, Yemen",
+        "orangeText": "Near the edge of the Empty Quarter desert.",
+        "showTriviaPicture": "./assets/December21/marib1.jpeg",
+        "credit": "Bernard Gagnon / CC BY-SA 3.0",
+        "p2": "./assets/December21/marib2.jpeg",
+        "c2": "H. Grobe / CC BY-SA 3.0",
+        "p3": "./assets/December21/marib3.jpeg",
+        "c3": "Valerian Guillot / CC BY 2.0",
+        "p4": "./assets/December21/marib4.jpeg",
+        "c4": "R. D. Ward / US Department of Defense",
+        "p5": "./assets/December21/marib5.jpeg",
+        "c5": "Bernard Gagnon / CC BY-SA 3.0",
+        "lat": 15.4625,
+        "lng": 45.3258,
+        "labelLat": 35,
+        "labelLng": 150,
+        "trivia": "More than 2,700 years ago, in what is now Yemen, the people of the Kingdom of Sheba built an enormous dam across a desert valley near the city of Marib. It was eventually 1,900 feet (580 meters) long and 46 feet high (14 meters). They built an elaborate system of canals that diverted the water into irrigation ... for what appears to be ~40 square miles of farmland (~10,000 hectares). The desert bloomed, and Marib became one of Arabia's wealthiest cities. It was famous for frankincense and myrrh.(p)The dam lasted for more than a thousand years, but it needed constant repairs. In the 6th century, it finally failed. The disaster became known as the Flood of Arim, and was remembered in the Quran as the flood that destroyed the gardens of Sheba. Entire tribes abandoned the region, scattering across the Arabian Peninsula. Some settled in Oman, and their descendants eventually spread into what is now the United Arab Emirates.(p)One of those families was the Al Nahyan family. In 1971, Sheikh Zayed bin Sultan Al Nahyan, the ruler of Abu Dhabi, became the founding president of the United Arab Emirates.(p)In 1982, devastating floods struck Marib, and Sheikh Zayed decided it was time to rebuild the ancient dam. In 1984, he traveled to Yemen to lay the foundation stone, and today, December 21, 1986, Sheikh Zayed inaugurated the new dam. The new dam was also built to irrigate ~10,000 hectares of farmland ... if it can last a thousand years, then it will be at least as good as the old one.",
+        "sources": [
+          "https://archive.assafir.com/ssr/366910.html",
+          "https://www.thenationalnews.com/world/the-dam-that-sheikh-zayed-built-1.128295",
+          "https://archives.mees.com/issues/1263/articles/44094"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-21-fatma",
+      "2026-12-21-lambert",
+      "2026-12-21-bridgman",
+      "2026-12-21-newgrange",
+      "2026-12-21-marib"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

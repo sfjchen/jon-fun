@@ -1,0 +1,332 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-21",
+  "sourceDate": "2026-12-21",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-21.json",
+  "payload": {
+    "countryCode": "NE",
+    "landmarkData": {
+      "landmarkCode": 709,
+      "imageCode": 2
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "DZ",
+        "BJ",
+        "BF",
+        "TD",
+        "LY",
+        "ML",
+        "NG"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 492,
+            "name": "Niamey",
+            "acceptedNames": [
+              "Niamey",
+              "ニアメ",
+              "Niamei"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-492"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Niamey",
+        "toCountryCode": "LY",
+        "toCountryName": "Libya",
+        "toCapitalName": "Tripoli",
+        "targetBearingDeg": 26,
+        "targetDistanceKm": 2432
+      },
+      "flag": {
+        "choices": [
+          "TD",
+          "BJ",
+          "DZ",
+          "NE",
+          "NG",
+          "LY",
+          "BF",
+          "ML"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "eurovision",
+            "inCommonwealth",
+            "mandatoryMilitary",
+            "top20TourismRate"
+          ],
+          "answer": "mandatoryMilitary"
+        },
+        "general": {
+          "question": "Niger is one of the world’s major exporters of _______ used as fuel in many nuclear power plants.",
+          "choices": [
+            "Enriched Fuel Rods",
+            "Uranium",
+            "Thorium",
+            "Plutonium"
+          ],
+          "answer": "Uranium"
+        },
+        "history": {
+          "question": "In the late 20th century, Niger became strategically important to France because of its large deposits of _______ near the town of Arlit.",
+          "choices": [
+            "Bauxite",
+            "Uranium",
+            "Oil",
+            "Copper"
+          ],
+          "answer": "Uranium"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 709,
+        "imageCode": 2,
+        "name": "Great Mosque of Niamey",
+        "imageChoices": [
+          {
+            "landmarkCode": 1017,
+            "imageCode": 1,
+            "countryCode": "VA",
+            "name": "Vatican Necropolis"
+          },
+          {
+            "landmarkCode": 709,
+            "imageCode": 2,
+            "countryCode": "NE",
+            "name": "Great Mosque of Niamey"
+          },
+          {
+            "landmarkCode": 872,
+            "imageCode": 1,
+            "countryCode": "SB",
+            "name": "Honiara Central Market"
+          },
+          {
+            "landmarkCode": 490,
+            "imageCode": 1,
+            "countryCode": "IM",
+            "name": "Bradda Head"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 19,
+            "imageCode": 2,
+            "countryCode": "DZ",
+            "name": "Maqam Echahid"
+          },
+          {
+            "landmarkCode": 595,
+            "imageCode": 1,
+            "countryCode": "MO",
+            "name": "A-Ma Temple"
+          },
+          {
+            "landmarkCode": 299,
+            "imageCode": 1,
+            "countryCode": "EC",
+            "name": "Virgin of El Panecillo"
+          },
+          {
+            "landmarkCode": 921,
+            "imageCode": 1,
+            "countryCode": "TW",
+            "name": "Chiang Kai-Shek Memorial Hall"
+          },
+          {
+            "landmarkCode": 525,
+            "imageCode": 1,
+            "countryCode": "KZ",
+            "name": "Mausoleum of Khoja Ahmed Yasawi"
+          },
+          {
+            "landmarkCode": 44,
+            "imageCode": 2,
+            "countryCode": "AG",
+            "name": "Devil's Bridge"
+          },
+          {
+            "landmarkCode": 334,
+            "imageCode": 1,
+            "countryCode": "FK",
+            "name": "Christ Church Cathedral"
+          },
+          {
+            "landmarkCode": 709,
+            "imageCode": 2,
+            "countryCode": "NE",
+            "name": "Great Mosque of Niamey"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "CI",
+          "NE",
+          "SV",
+          "MD",
+          "ID",
+          "TD",
+          "SA",
+          "NA"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "hau",
+            "name": "Hausa",
+            "percentage": 55.4,
+            "phrase": "Sunana"
+          },
+          {
+            "code": "son",
+            "name": "Songhai",
+            "percentage": 21,
+            "phrase": "Suno mi di"
+          }
+        ],
+        "choices": [
+          {
+            "code": "ceb",
+            "name": "Cebuano"
+          },
+          {
+            "code": "son",
+            "name": "Songhai"
+          },
+          {
+            "code": "hil",
+            "name": "Hiligaynon"
+          },
+          {
+            "code": "dje",
+            "name": "Zarma"
+          },
+          {
+            "code": "mar",
+            "name": "Marathi"
+          },
+          {
+            "code": "bho",
+            "name": "Bhojpuri"
+          },
+          {
+            "code": "mal",
+            "name": "Malayalam"
+          },
+          {
+            "code": "hau",
+            "name": "Hausa"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 751,
+        "bracket": "< $1K",
+        "comparisonCountries": [
+          {
+            "code": "TD",
+            "name": "Chad",
+            "gdpPerCapita": 1210
+          },
+          {
+            "code": "BF",
+            "name": "Burkina Faso",
+            "gdpPerCapita": 1320
+          },
+          {
+            "code": "BJ",
+            "name": "Benin",
+            "gdpPerCapita": 1790
+          },
+          {
+            "code": "NE",
+            "name": "Niger",
+            "gdpPerCapita": 751
+          }
+        ],
+        "highestCode": "BJ"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 28814878,
+          "bracket": "25 - 35 million",
+          "choices": [
+            "< 15 million",
+            "15 - 25 million",
+            "25 - 35 million",
+            "35+ million"
+          ]
+        },
+        "currency": {
+          "name": "Franc",
+          "choices": [
+            "Dalasi",
+            "Niara",
+            "Franc",
+            "Dollar"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 492,
+          "name": "Niamey",
+          "population": 1026848
+        },
+        {
+          "index": 493,
+          "name": "Maradi",
+          "population": 267249
+        },
+        {
+          "index": 494,
+          "name": "Zinder",
+          "population": 235605
+        },
+        {
+          "index": 495,
+          "name": "Tahoua",
+          "population": 117826
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "TD",
+            "name": "Chad",
+            "size": 1284000
+          },
+          {
+            "code": "NE",
+            "name": "Niger",
+            "size": 1267000
+          }
+        ],
+        "largestCode": "TD"
+      }
+    }
+  }
+}

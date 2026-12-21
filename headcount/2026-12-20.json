@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 61,
+  "sourceDate": "2026-12-20",
+  "sourceUrl": "https://headcountgame.com/archive/61",
+  "payload": {
+    "date": "2026-12-20",
+    "party": {
+      "date": "2026-12-20",
+      "number": 61,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Do you ever eat leftovers cold?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "crowd": [
+            63,
+            37
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Who do you trust most on a big decision?",
+          "options": [
+            "My gut",
+            "A close friend or family",
+            "An expert",
+            "Online reviews"
+          ],
+          "crowd": [
+            42,
+            41,
+            11,
+            6
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many birthdays do you know by heart, with no reminder?",
+          "unit": "birthdays",
+          "median": 9
+        },
+        {
+          "type": "underdog",
+          "text": "The last time you broke something at someone else's home, what happened?",
+          "options": [
+            "I told them",
+            "I've never broken anything at someone else's home",
+            "I said nothing and did nothing",
+            "I fixed or replaced it without telling them"
+          ],
+          "crowd": [
+            40,
+            32,
+            20,
+            8
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How do you listen to music most?",
+          "options": [
+            "Headphones",
+            "In the car",
+            "Phone speaker",
+            "Speaker at home"
+          ],
+          "crowd": [
+            51,
+            39,
+            5,
+            5
+          ]
+        }
+      ]
+    }
+  }
+}

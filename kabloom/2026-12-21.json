@@ -1,0 +1,5328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 57,
+  "sourceDate": "2026-12-21",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Movies",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a gangster movie. Fuggedaboutit.",
+        "accepted": [
+          "film:snatch",
+          "film:le samourai",
+          "film:angels with dirty faces",
+          "film:john wick",
+          "film:a bittersweet life",
+          "film:the godfather",
+          "film:the godfather part ii",
+          "film:the godfather part iii",
+          "film:scarface",
+          "film:goodfellas",
+          "film:casino",
+          "film:the irishman",
+          "film:once upon a time in america",
+          "film:donnie brasco",
+          "film:american gangster",
+          "film:the untouchables",
+          "film:carlito s way",
+          "film:mean streets",
+          "film:get carter",
+          "film:the long good friday",
+          "film:gangs of wasseypur",
+          "film:pulp fiction",
+          "film:the switch",
+          "film:lock stock and two smoking barrels",
+          "film:gangs of new york",
+          "film:the departed",
+          "film:public enemies",
+          "film:road to perdition",
+          "film:black mass",
+          "film:legend",
+          "film:the gentlemen",
+          "film:miller s crossing",
+          "film:eastern promises",
+          "film:layer cake",
+          "film:city of god",
+          "film:borsalino",
+          "film:the public enemy",
+          "film:little caesar",
+          "film:white heat",
+          "film:bugsy",
+          "film:a bronx tale",
+          "film:reservoir dogs",
+          "film:sexy beast",
+          "film:capone",
+          "film:lawless",
+          "film:gangster squad",
+          "film:bonnie and clyde",
+          "film:infernal affairs",
+          "film:a better tomorrow",
+          "film:analyze this",
+          "film:married to the mob",
+          "film:the sicilian",
+          "film:new jack city",
+          "film:king of new york",
+          "film:the krays",
+          "film:kill the irishman",
+          "film:mobsters",
+          "film:dick tracy",
+          "film:the gangster the cop the devil",
+          "film:sonatine",
+          "film:deewaar",
+          "film:satya",
+          "film:romanzo criminale",
+          "film:hoodlum",
+          "film:billy bathgate",
+          "film:the cotton club",
+          "film:ghost dog the way of the samurai",
+          "film:smokin aces",
+          "film:lucky number slevin",
+          "film:mickey blue eyes",
+          "film:last man standing",
+          "film:gotti",
+          "film:the many saints of newark",
+          "film:prizzi s honor",
+          "film:payback",
+          "film:gomorrah",
+          "film:heat",
+          "film:boyz n the hood",
+          "film:rocknrolla",
+          "film:get shorty",
+          "film:in bruges",
+          "film:menace ii society",
+          "film:we own the night",
+          "film:the warriors",
+          "film:high sierra",
+          "film:brother",
+          "film:don 2",
+          "film:emilia perez",
+          "film:deep cover",
+          "film:the usual suspects",
+          "film:analyze that",
+          "film:run all night",
+          "film:the valachi papers",
+          "film:the mafia kills only in summer",
+          "film:one hundred steps",
+          "film:johnny stecchino",
+          "film:the killers",
+          "film:on the waterfront",
+          "film:suburra",
+          "film:battles without honor and humanity",
+          "film:oscar",
+          "film:the family",
+          "film:nayakan",
+          "film:mafioso",
+          "film:jackie brown",
+          "film:leon the professional",
+          "film:revolver",
+          "film:dinner rush",
+          "film:tsotsi",
+          "film:alpha dog",
+          "film:don",
+          "film:the town",
+          "film:the asphalt jungle",
+          "film:drive",
+          "film:romeo must die",
+          "film:the whole nine yards",
+          "film:pushpa the rise",
+          "film:young and dangerous",
+          "film:a prophet",
+          "film:american me",
+          "film:blood in blood out",
+          "film:hoffa",
+          "film:shot caller",
+          "film:tokyo revengers",
+          "film:two hands",
+          "film:chopper",
+          "film:escobar paradise lost",
+          "film:the iceman",
+          "film:the traitor"
+        ],
+        "publisherQuestion": {
+          "text": "Name a gangster movie. Fuggedaboutit.",
+          "short": "A gangster movie",
+          "seconds": 25,
+          "accept": [
+            "film:Q335160",
+            "film:Q618499",
+            "film:Q524997",
+            "film:Q15732802",
+            "film:xk57-a-bittersweet-life",
+            "film:Q47703",
+            "film:Q184768",
+            "film:Q202326",
+            "film:Q47075",
+            "film:Q42047",
+            "film:Q220910",
+            "film:Q29057443",
+            "film:Q206388",
+            "film:Q738456",
+            "film:Q270351",
+            "film:Q108525",
+            "film:Q939176",
+            "film:Q841335",
+            "film:Q1010099",
+            "film:xk57-the-long-good-friday",
+            "film:xk57-gangs-of-wasseypur",
+            "film:Q104123",
+            "film:Q911520",
+            "film:Q851095",
+            "film:Q154581",
+            "film:Q172975",
+            "film:Q329448",
+            "film:Q468033",
+            "film:Q16971610",
+            "film:Q17182571",
+            "film:Q60614686",
+            "film:Q130142",
+            "film:Q752017",
+            "film:xk57-layer-cake",
+            "film:Q220741",
+            "film:Q894172",
+            "film:Q1199902",
+            "film:Q1199222",
+            "film:Q607337",
+            "film:Q241085",
+            "film:Q1130705",
+            "film:Q72962",
+            "film:xk57-sexy-beast",
+            "film:xk57-capone",
+            "film:Q253901",
+            "film:Q27751",
+            "film:Q181776",
+            "film:Q714057",
+            "film:xk57-a-better-tomorrow",
+            "film:Q1141746",
+            "film:xk57-married-to-the-mob",
+            "film:xk57-the-sicilian",
+            "film:xk57-new-jack-city",
+            "film:Q775586",
+            "film:Q12125426",
+            "film:xk57-kill-the-irishman",
+            "film:xk57-mobsters",
+            "film:Q1209853",
+            "film:Q63198576",
+            "film:Q1339178",
+            "film:xk57-deewaar",
+            "film:Q7426859",
+            "film:xk57-romanzo-criminale",
+            "film:xk57-hoodlum",
+            "film:xk57-billy-bathgate",
+            "film:xk57-the-cotton-club",
+            "film:Q327332",
+            "film:Q605453",
+            "film:Q684470",
+            "film:xk57-mickey-blue-eyes",
+            "film:Q1425639",
+            "film:xk57-gotti",
+            "film:xk57-the-many-saints-of-newark",
+            "film:Q460664",
+            "film:Q279057",
+            "film:xk57-gomorrah-film",
+            "film:Q42198",
+            "film:Q896103",
+            "film:Q898461",
+            "film:Q261923",
+            "film:Q244931",
+            "film:Q1542944",
+            "film:Q786038"
+          ],
+          "obvious": [
+            "film:Q47703",
+            "film:Q47075"
+          ],
+          "top": [
+            "Snatch",
+            "Le Samouraï",
+            "Angels with Dirty Faces",
+            "John Wick",
+            "A Bittersweet Life",
+            "The Godfather",
+            "The Godfather Part II",
+            "The Godfather Part III"
+          ],
+          "obviousName": "The Godfather",
+          "hint": "Guy Ritchie made plenty."
+        }
+      },
+      {
+        "prompt": "Tell me a movie about a real-life criminal. Based on a true story.",
+        "accepted": [
+          "film:badlands",
+          "film:bernie",
+          "film:the sugarland express",
+          "film:10 rillington place",
+          "film:carlos",
+          "film:vallanzasca angels of evil",
+          "film:goodfellas",
+          "film:the wolf of wall street",
+          "film:catch me if you can",
+          "film:blow",
+          "film:american gangster",
+          "film:bonnie and clyde",
+          "film:public enemies",
+          "film:black mass",
+          "film:the irishman",
+          "film:capone",
+          "film:escobar paradise lost",
+          "film:loving pablo",
+          "film:legend",
+          "film:donnie brasco",
+          "film:monster",
+          "film:dog day afternoon",
+          "film:bronson",
+          "film:american made",
+          "film:bugsy",
+          "film:extremely wicked shockingly evil and vile",
+          "film:i tonya",
+          "film:hustlers",
+          "film:the bling ring",
+          "film:kill the irishman",
+          "film:gotti",
+          "film:the iceman",
+          "film:the traitor",
+          "film:kidnapping mr heineken",
+          "film:mesrine",
+          "film:chopper",
+          "film:in cold blood",
+          "film:capote",
+          "film:american hustle",
+          "film:pain and gain",
+          "film:war dogs",
+          "film:the mule",
+          "film:boston strangler",
+          "film:zodiac",
+          "film:escape from alcatraz",
+          "film:casino",
+          "film:killers of the flower moon",
+          "film:lawless",
+          "film:papillon",
+          "film:midnight express",
+          "film:the krays",
+          "film:gangster squad",
+          "film:heat",
+          "film:you can see everything",
+          "film:my friend dahmer",
+          "film:dahmer",
+          "film:the good nurse",
+          "film:molly s game",
+          "film:american animals",
+          "film:the onion field",
+          "film:heavenly creatures",
+          "film:house of gucci",
+          "film:the untouchables",
+          "film:the hole",
+          "film:i love you phillip morris",
+          "film:the letter",
+          "film:killing lincoln",
+          "film:the apprentice",
+          "film:nuremberg",
+          "film:roofman",
+          "film:z",
+          "film:downfall",
+          "film:the valachi papers",
+          "film:ted bundy",
+          "film:city of god",
+          "film:butch cassidy and the sundance kid",
+          "film:patriots day",
+          "film:sanju",
+          "film:can you ever forgive me",
+          "film:captain phillips",
+          "film:the fifth estate",
+          "film:ned kelly",
+          "film:blackkklansman",
+          "film:al capone",
+          "film:memories of murder",
+          "film:dead man walking",
+          "film:the heist of the century",
+          "film:special 26",
+          "film:the bank job",
+          "film:breathless",
+          "film:malcolm x",
+          "film:american me",
+          "film:birdman of alcatraz",
+          "film:escape from pretoria",
+          "film:hoffa",
+          "film:sing sing",
+          "film:the captain",
+          "film:gomorrah",
+          "film:hoodlum",
+          "film:mobsters"
+        ],
+        "publisherQuestion": {
+          "text": "Tell me a movie about a real-life criminal. Based on a true story.",
+          "short": "A real-life criminal",
+          "seconds": 25,
+          "accept": [
+            "film:Q799202",
+            "film:xf-bernie-film",
+            "film:Q432526",
+            "film:xk57-10-rillington-place",
+            "film:xk57-carlos-2010-film",
+            "film:xk57-vallanzasca-angels-of-evil",
+            "film:Q42047",
+            "film:Q1392744",
+            "film:Q208108",
+            "film:Q631515",
+            "film:Q270351",
+            "film:Q181776",
+            "film:Q329448",
+            "film:Q16971610",
+            "film:Q29057443",
+            "film:xk57-capone",
+            "film:xk57-escobar-paradise-lost",
+            "film:xk57-loving-pablo",
+            "film:Q509913",
+            "film:Q738456",
+            "film:Q459057",
+            "film:Q458656",
+            "film:xf-bronson-film",
+            "film:Q18811617",
+            "film:Q241085",
+            "film:Q48671183",
+            "film:Q28369564",
+            "film:xk57-hustlers",
+            "film:Q3077738",
+            "film:xk57-kill-the-irishman",
+            "film:xk57-gotti",
+            "film:xk57-the-iceman-2012-film",
+            "film:xk57-the-traitor-2019-film",
+            "film:xk57-kidnapping-mr-heineken",
+            "film:xk57-mesrine",
+            "film:xk57-chopper-film",
+            "film:xk57-in-cold-blood",
+            "film:Q463615",
+            "film:Q9013673",
+            "film:Q766427",
+            "film:Q19872548",
+            "film:Q54812267",
+            "film:xk57-boston-strangler-2023-film",
+            "film:Q218172",
+            "film:Q496316",
+            "film:Q220910",
+            "film:Q66316924",
+            "film:Q253901",
+            "film:Q596965",
+            "film:Q174699",
+            "film:Q12125426",
+            "film:Q27751",
+            "film:Q42198",
+            "film:Q141336617",
+            "film:Q27958188",
+            "film:Q1157491",
+            "film:Q106590131",
+            "film:Q27888445",
+            "film:Q33256085",
+            "film:Q3138900",
+            "film:Q322206"
+          ],
+          "obvious": [
+            "film:Q208108",
+            "film:Q42047"
+          ],
+          "top": [
+            "Badlands",
+            "Bernie",
+            "The Sugarland Express",
+            "10 Rillington Place",
+            "Carlos",
+            "Vallanzasca – Angels of Evil",
+            "Goodfellas",
+            "The Wolf of Wall Street"
+          ],
+          "obviousName": "Catch Me If You Can",
+          "says": {
+            "film:Q47075": "Made up. Tony Montana never existed.",
+            "film:Q47703": "Made up. The Corleones never existed.",
+            "film:Q104123": "Made up. Nobody real in it."
+          },
+          "hint": "DiCaprio played a few."
+        }
+      },
+      {
+        "prompt": "Give me a movie that's mostly in black and white. No colour. Fine.",
+        "accepted": [
+          "film:casablanca",
+          "film:psycho",
+          "film:raging bull",
+          "film:schindler s list",
+          "film:citizen kane",
+          "film:12 angry men",
+          "film:roman holiday",
+          "film:some like it hot",
+          "film:young frankenstein",
+          "film:belfast",
+          "film:mank",
+          "film:roma",
+          "film:the artist",
+          "film:nebraska",
+          "film:the lighthouse",
+          "film:frankenweenie",
+          "film:it s a wonderful life",
+          "film:dr strangelove",
+          "film:the elephant man",
+          "film:manhattan",
+          "film:paper moon",
+          "film:the last picture show",
+          "film:sin city",
+          "film:ed wood",
+          "film:good night and good luck",
+          "film:the apartment",
+          "film:sunset boulevard",
+          "film:on the waterfront",
+          "film:to kill a mockingbird",
+          "film:king kong",
+          "film:frankenstein",
+          "film:nosferatu",
+          "film:metropolis",
+          "film:modern times",
+          "film:the great dictator",
+          "film:city lights",
+          "film:the kid",
+          "film:seven samurai",
+          "film:rashomon",
+          "film:la dolce vita",
+          "film:bicycle thieves",
+          "film:8",
+          "film:the seventh seal",
+          "film:persona",
+          "film:la haine",
+          "film:p s",
+          "film:eraserhead",
+          "film:clerks",
+          "film:the white ribbon",
+          "film:ida",
+          "film:cold war",
+          "film:the man who wasn t there",
+          "film:night of the living dead",
+          "film:a hard day s night",
+          "film:duck soup",
+          "film:the gold rush",
+          "film:the general",
+          "film:the third man",
+          "film:double indemnity",
+          "film:the maltese falcon",
+          "film:rebecca",
+          "film:all about eve",
+          "film:the grapes of wrath",
+          "film:the night of the hunter",
+          "film:lawrence of arabia",
+          "film:rome open city",
+          "film:the bad and the beautiful",
+          "film:the hustler",
+          "film:in cold blood",
+          "film:the wolf man",
+          "film:bride of frankenstein",
+          "film:mr smith goes to washington",
+          "film:it happened one night",
+          "film:ben hur",
+          "film:steamboat willie",
+          "film:the french dispatch",
+          "film:celebrity",
+          "film:his girl friday",
+          "film:the big heat",
+          "film:coffee and cigarettes",
+          "film:red river",
+          "film:freaks",
+          "film:the big sleep",
+          "film:wuthering heights",
+          "film:vivre sa vie",
+          "film:darling",
+          "film:alexander nevsky",
+          "film:twelve o clock high",
+          "film:hud",
+          "film:the thin man",
+          "film:little caesar",
+          "film:cleo from 5 to 7",
+          "film:the public enemy",
+          "film:la notte",
+          "film:america america",
+          "film:one two three",
+          "film:dark passage",
+          "film:the invisible man",
+          "film:divorce italian style",
+          "film:mughal e azam",
+          "film:harvey",
+          "film:the ox bow incident",
+          "film:the bishop s wife",
+          "film:miracle on 34th street",
+          "film:ivan s childhood",
+          "film:only angels have wings",
+          "film:suspicion",
+          "film:strike",
+          "film:ikiru",
+          "film:battleship potemkin",
+          "film:triumph of the will",
+          "film:wings of desire",
+          "film:the blue angel",
+          "film:harakiri",
+          "film:the 400 blows",
+          "film:la strada",
+          "film:nights of cabiria",
+          "film:un chien andalou",
+          "film:down by law",
+          "film:witness for the prosecution",
+          "film:yojimbo",
+          "film:sweeney todd the demon barber of fleet street",
+          "film:a streetcar named desire",
+          "film:the servant",
+          "film:au hasard balthazar",
+          "film:marty",
+          "film:the lost weekend",
+          "film:wild strawberries",
+          "film:high and low",
+          "film:a trip to the moon",
+          "film:high noon",
+          "film:throne of blood",
+          "film:tokyo story",
+          "film:what ever happened to baby jane",
+          "film:roundhay garden scene",
+          "film:all quiet on the western front",
+          "film:dracula",
+          "film:hiroshima mon amour",
+          "film:raja harishchandra",
+          "film:mr and mrs smith",
+          "film:black girl",
+          "film:gilda",
+          "film:the hidden fortress",
+          "film:sunrise a song of two humans",
+          "film:la jetee",
+          "film:invasion of the body snatchers",
+          "film:the kiss",
+          "film:the jazz singer",
+          "film:the children s hour",
+          "film:the longest day",
+          "film:the great train robbery",
+          "film:la grande illusion",
+          "film:scarface",
+          "film:persepolis",
+          "film:mrs miniver",
+          "film:drakula istanbul da",
+          "film:anatomy of a murder",
+          "film:the philadelphia story",
+          "film:strangers on a train",
+          "film:the lady vanishes",
+          "film:the 39 steps",
+          "film:andrei rublev",
+          "film:stagecoach",
+          "film:jules and jim",
+          "film:the passion of joan of arc",
+          "film:angels with dirty faces",
+          "film:dead man",
+          "film:earth",
+          "film:the man who shot liberty valance",
+          "film:sanjuro",
+          "film:notorious",
+          "film:the killing",
+          "film:arsenic and old lace",
+          "film:the shop on main street",
+          "film:white heat",
+          "film:the world of apu",
+          "film:pather panchali",
+          "film:you can t take it with you",
+          "film:the tramp",
+          "film:the best years of our lives",
+          "film:oliver twist",
+          "film:umberto d",
+          "film:the snake pit",
+          "film:knife in the water",
+          "film:the circus",
+          "film:faust",
+          "film:following",
+          "film:the diary of anne frank",
+          "film:the cranes are flying",
+          "film:the asphalt jungle",
+          "film:paths of glory",
+          "film:eyes without a face",
+          "film:l arrivee d un train en gare de la ciotat",
+          "film:the shop around the corner",
+          "film:the battle of algiers",
+          "film:the human condition",
+          "film:brief encounter",
+          "film:man with a movie camera",
+          "film:gaslight",
+          "film:winter light",
+          "film:awaara",
+          "film:godzilla",
+          "film:breathless",
+          "film:hour of the wolf",
+          "film:nanook of the north",
+          "film:beauty and the beast",
+          "film:fear and desire",
+          "film:sergeant york",
+          "film:pride and prejudice",
+          "film:zack snyder s justice league",
+          "film:laura",
+          "film:mildred pierce",
+          "film:birdman of alcatraz",
+          "film:c mon c mon",
+          "film:holiday inn",
+          "film:lord of the flies",
+          "film:run silent run deep",
+          "film:the dam busters",
+          "film:the train",
+          "film:a man escaped",
+          "tv:werewolf by night"
+        ],
+        "publisherQuestion": {
+          "text": "Give me a movie that's mostly in black and white. No colour. Fine.",
+          "short": "Mostly black and white",
+          "seconds": 25,
+          "accept": [
+            "film:Q132689",
+            "film:Q163038",
+            "film:Q220780",
+            "film:Q483941",
+            "film:Q24815",
+            "film:Q2345",
+            "film:Q201293",
+            "film:Q190086",
+            "film:Q651923",
+            "film:Q100736066",
+            "film:Q73093591",
+            "film:Q27959455",
+            "film:Q171861",
+            "film:Q3337646",
+            "film:Q55402791",
+            "film:Q1051023",
+            "film:Q204191",
+            "film:Q105702",
+            "film:Q272860",
+            "film:Q731310",
+            "film:Q603162",
+            "film:Q1218959",
+            "film:Q192115",
+            "film:Q639481",
+            "film:Q319061",
+            "film:Q270510",
+            "film:Q193570",
+            "film:Q211372",
+            "film:Q177922",
+            "film:Q309048",
+            "film:Q546829",
+            "film:Q151895",
+            "film:Q151599",
+            "film:Q45602",
+            "film:Q109116",
+            "film:Q238211",
+            "film:Q374172",
+            "film:Q189540",
+            "film:Q135465",
+            "film:Q18407",
+            "film:Q172837",
+            "film:Q12018",
+            "film:Q217189",
+            "film:Q695255",
+            "film:Q466101",
+            "film:Q1550266",
+            "film:Q11618",
+            "film:Q747877",
+            "film:Q158023",
+            "film:Q15087230",
+            "film:Q51834363",
+            "film:Q913440",
+            "film:Q623051",
+            "film:Q913311",
+            "film:Q1125566",
+            "film:Q214723",
+            "film:Q850159",
+            "film:Q271830",
+            "film:Q478209",
+            "film:Q221462",
+            "film:Q204212",
+            "film:Q200299",
+            "film:Q676039",
+            "film:Q1132629",
+            "film:Q228186",
+            "film:Q721146",
+            "film:Q1345583",
+            "film:Q1130084",
+            "film:xk57-in-cold-blood",
+            "film:Q431873",
+            "film:Q875904",
+            "film:Q866120",
+            "film:Q208632",
+            "film:Q180098",
+            "film:Q816038",
+            "film:Q59551547"
+          ],
+          "obvious": [
+            "film:Q483941",
+            "film:Q132689"
+          ],
+          "top": [
+            "Casablanca",
+            "Psycho",
+            "Raging Bull",
+            "Schindler's List",
+            "Citizen Kane",
+            "12 Angry Men",
+            "Roman Holiday",
+            "Some Like It Hot"
+          ],
+          "obviousName": "Schindler's List",
+          "says": {
+            "film:Q193695": "Only Kansas is. Oz is in full colour.",
+            "film:Q108839994": "Only some scenes. Most of it is colour.",
+            "film:Q190525": "Only some scenes. Most of it is colour.",
+            "film:Q729794": "It starts that way. Then the colour comes in.",
+            "film:Q979196": "The 1998 remake is in colour."
+          }
+        }
+      },
+      {
+        "prompt": "Give me a movie about a prison escape. Dig faster.",
+        "accepted": [
+          "film:face off",
+          "film:lock up",
+          "film:stalag 17",
+          "film:escape from new york",
+          "film:harry potter and the prisoner of azkaban",
+          "film:the dark knight rises",
+          "film:the escapist",
+          "film:escape from pretoria",
+          "film:fortress",
+          "film:the next three days",
+          "film:la grande illusion",
+          "film:the way back",
+          "film:down by law",
+          "film:runaway train",
+          "film:i am a fugitive from a chain gang",
+          "film:rescue dawn",
+          "film:escape to victory",
+          "film:the defiant ones",
+          "film:the count of monte cristo",
+          "film:the shawshank redemption",
+          "film:escape from alcatraz",
+          "film:papillon",
+          "film:the great escape",
+          "film:chicken run",
+          "film:escape plan",
+          "film:a man escaped",
+          "film:midnight express",
+          "film:the rock",
+          "film:con air",
+          "film:cool hand luke",
+          "film:the hole",
+          "film:o brother where art thou",
+          "film:starred up",
+          "film:paddington 2"
+        ],
+        "publisherQuestion": {
+          "text": "Give me a movie about a prison escape. Dig faster.",
+          "short": "A prison escape",
+          "seconds": 25,
+          "accept": [
+            "film:Q223887",
+            "film:Q281480",
+            "film:Q1356753",
+            "film:Q403033",
+            "film:Q102448",
+            "film:Q189330",
+            "film:xk57-the-escapist-2008-film",
+            "film:xf-escape-from-pretoria",
+            "film:xk57-fortress-1992-film",
+            "film:Q263930",
+            "film:Q470336",
+            "film:Q575778",
+            "film:Q192409",
+            "film:Q1137213",
+            "film:Q944624",
+            "film:xf-rescue-dawn",
+            "film:Q696122",
+            "film:Q1063525",
+            "film:Q839596",
+            "film:Q172241",
+            "film:Q496316",
+            "film:Q596965",
+            "film:Q110354",
+            "film:Q156401",
+            "film:Q196685",
+            "film:xk57-a-man-escaped",
+            "film:Q174699",
+            "film:Q216720",
+            "film:Q607910",
+            "film:Q684150",
+            "film:Q1113049",
+            "film:Q501874",
+            "film:xf-starred-up",
+            "film:Q27590871"
+          ],
+          "obvious": [
+            "film:Q172241"
+          ],
+          "top": [
+            "Face/Off",
+            "Lock Up",
+            "Stalag 17",
+            "Escape from New York",
+            "Harry Potter and the Prisoner of Azkaban",
+            "The Dark Knight Rises",
+            "The Escapist",
+            "Escape from Pretoria"
+          ],
+          "obviousName": "The Shawshank Redemption",
+          "says": {
+            "film:toy-story-3": "A daycare, not a prison.",
+            "film:Q208263": "Nobody escapes in that one."
+          }
+        }
+      },
+      {
+        "prompt": "What's a movie set in Sicily? Hot. Dusty. Fine.",
+        "accepted": [
+          "film:johnny stecchino",
+          "film:the traitor",
+          "film:respiro",
+          "film:seduced and abandoned",
+          "film:la terra trema",
+          "film:mafioso",
+          "film:one hundred steps",
+          "film:terraferma",
+          "film:nuovomondo",
+          "film:the star maker",
+          "film:il bell antonio",
+          "film:the godfather",
+          "film:the godfather part ii",
+          "film:the godfather part iii",
+          "film:cinema paradiso",
+          "film:malena",
+          "film:il postino the postman",
+          "film:the sicilian",
+          "film:divorce italian style",
+          "film:the leopard",
+          "film:l avventura",
+          "film:stromboli",
+          "film:indiana jones and the dial of destiny",
+          "film:the big blue",
+          "film:kaos",
+          "film:salvatore giuliano",
+          "film:everybody s fine",
+          "film:baaria",
+          "film:the mafia kills only in summer",
+          "film:fire at sea",
+          "film:sicilian ghost story"
+        ],
+        "publisherQuestion": {
+          "text": "What's a movie set in Sicily? Hot. Dusty. Fine.",
+          "short": "Set in Sicily",
+          "seconds": 25,
+          "accept": [
+            "film:Q19322",
+            "film:xk57-the-traitor-2019-film",
+            "film:Q949186",
+            "film:xk57-seduced-and-abandoned",
+            "film:xk57-la-terra-trema",
+            "film:Q3843065",
+            "film:Q165183",
+            "film:Q594490",
+            "film:xk57-nuovomondo",
+            "film:xk57-the-star-maker-1995-film",
+            "film:xk57-il-bell-antonio",
+            "film:Q47703",
+            "film:Q184768",
+            "film:Q202326",
+            "film:Q464032",
+            "film:Q745973",
+            "film:Q258647",
+            "film:xk57-the-sicilian",
+            "film:Q1365174",
+            "film:Q596623",
+            "film:Q514531",
+            "film:xk57-stromboli-film",
+            "film:Q24278982",
+            "film:Q517239",
+            "film:Q1024937",
+            "film:xk57-salvatore-giuliano-film",
+            "film:xk57-everybody-s-fine-1990-film",
+            "film:xk57-baar-a-film",
+            "film:Q15839083",
+            "film:xk57-fire-at-sea",
+            "film:xk57-sicilian-ghost-story"
+          ],
+          "obvious": [
+            "film:Q47703"
+          ],
+          "top": [
+            "Johnny Stecchino",
+            "The Traitor",
+            "Respiro",
+            "Seduced and Abandoned",
+            "La Terra Trema",
+            "Mafioso",
+            "One Hundred Steps",
+            "Terraferma"
+          ],
+          "obviousName": "The Godfather",
+          "says": {
+            "film:Q25136757": "Northern Italy. Sicily's the island at the bottom.",
+            "film:Q128518": "Rome, not Sicily.",
+            "film:Q188850": "That's Greece.",
+            "film:Q390052": "Further north. No Sicily."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a movie directed by Martin Scorsese. Long movies ahead.",
+        "accepted": [
+          "film:who s that knocking at my door",
+          "film:boxcar bertha",
+          "film:the last waltz",
+          "film:italianamerican",
+          "film:no direction home",
+          "film:rolling thunder revue a bob dylan story by martin scorsese",
+          "film:shine a light",
+          "film:george harrison living in the material world",
+          "film:life lessons",
+          "film:the big shave",
+          "film:the departed",
+          "film:taxi driver",
+          "film:the wolf of wall street",
+          "film:goodfellas",
+          "film:shutter island",
+          "film:gangs of new york",
+          "film:the aviator",
+          "film:hugo",
+          "film:raging bull",
+          "film:casino",
+          "film:cape fear",
+          "film:the irishman",
+          "film:killers of the flower moon",
+          "film:the age of innocence",
+          "film:mean streets",
+          "film:the last temptation of christ",
+          "film:silence",
+          "film:the king of comedy",
+          "film:alice doesn t live here anymore",
+          "film:the color of money",
+          "film:new york new york",
+          "film:after hours",
+          "film:kundun",
+          "film:bringing out the dead"
+        ],
+        "publisherQuestion": {
+          "text": "Name a movie directed by Martin Scorsese. Long movies ahead.",
+          "short": "Directed by Martin Scorsese",
+          "seconds": 25,
+          "accept": [
+            "film:xk57-who-s-that-knocking-at-my-door",
+            "film:xk57-boxcar-bertha",
+            "film:xk57-the-last-waltz",
+            "film:Q738533",
+            "film:Q1760695",
+            "film:Q63565898",
+            "film:xk57-shine-a-light-film",
+            "film:xk57-george-harrison-living-in-the-material-world",
+            "film:Q17144771",
+            "film:Q2005061",
+            "film:Q172975",
+            "film:Q47221",
+            "film:Q1392744",
+            "film:Q42047",
+            "film:Q210364",
+            "film:Q154581",
+            "film:Q201924",
+            "film:Q206576",
+            "film:Q220780",
+            "film:Q220910",
+            "film:Q501995",
+            "film:Q29057443",
+            "film:Q66316924",
+            "film:Q1125442",
+            "film:Q841335",
+            "film:Q646031",
+            "film:Q18811634",
+            "film:Q1122281",
+            "film:Q916431",
+            "film:Q470916",
+            "film:Q743367",
+            "film:Q846209",
+            "film:Q944291",
+            "film:Q599013"
+          ],
+          "obvious": [
+            "film:Q42047"
+          ],
+          "top": [
+            "Who's That Knocking at My Door",
+            "Boxcar Bertha",
+            "The Last Waltz",
+            "Italianamerican",
+            "No Direction Home",
+            "Rolling Thunder Revue: A Bob Dylan Story by Martin Scorsese",
+            "Shine a Light",
+            "George Harrison: Living in the Material World"
+          ],
+          "obviousName": "Goodfellas",
+          "says": {
+            "film:Q104123": "That one's Tarantino.",
+            "film:Q47703": "That's Coppola.",
+            "film:Q206388": "That's Sergio Leone."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "What's a movie whose main character is named Tony? Say his name.",
+        "accepted": [
+          "film:lady in cement",
+          "film:tony arzenta",
+          "film:tony",
+          "film:toni erdmann",
+          "film:scarface",
+          "film:iron man",
+          "film:iron man 2",
+          "film:iron man 3",
+          "film:saturday night fever",
+          "film:staying alive",
+          "film:west side story",
+          "film:green book",
+          "film:tony takitani",
+          "film:tony rome",
+          "film:the avengers",
+          "film:avengers age of ultron",
+          "film:avengers infinity war",
+          "film:avengers endgame"
+        ],
+        "publisherQuestion": {
+          "text": "What's a movie whose main character is named Tony? Say his name.",
+          "short": "The main character is Tony",
+          "seconds": 25,
+          "accept": [
+            "film:xk57-lady-in-cement",
+            "film:xk57-tony-arzenta",
+            "film:xk57-tony-2009-film",
+            "film:Q23838395",
+            "film:Q47075",
+            "marvel:iron-man",
+            "marvel:iron-man-2",
+            "marvel:iron-man-3",
+            "film:Q47654",
+            "film:xk57-staying-alive",
+            "film:Q273704",
+            "film:Q48673898",
+            "film:xk57-tony-takitani",
+            "film:xk57-tony-rome",
+            "marvel:the-avengers",
+            "marvel:avengers-age-of-ultron",
+            "marvel:avengers-infinity-war",
+            "marvel:avengers-endgame"
+          ],
+          "obvious": [
+            "film:Q47075"
+          ],
+          "top": [
+            "Lady in Cement",
+            "Tony Arzenta",
+            "Tony",
+            "Toni Erdmann",
+            "Scarface",
+            "Iron Man",
+            "Iron Man 2",
+            "Iron Man 3"
+          ],
+          "obviousName": "Scarface",
+          "says": {
+            "marvel:spider-man-homecoming": "He's in it, but it's Peter Parker's movie.",
+            "marvel:captain-america-civil-war": "He's big in it, but it's Captain America's movie."
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Name a movie where Al Pacino plays a gangster. Roll the credits.",
+        "accepted": [
+          "film:gigli",
+          "film:knox goes away",
+          "film:the godfather",
+          "film:the godfather part ii",
+          "film:the godfather part iii",
+          "film:scarface",
+          "film:carlito s way",
+          "film:donnie brasco",
+          "film:the irishman",
+          "film:dick tracy",
+          "film:stand up guys"
+        ],
+        "publisherQuestion": {
+          "text": "Name a movie where Al Pacino plays a gangster. Roll the credits.",
+          "short": "Pacino plays a gangster",
+          "seconds": 25,
+          "accept": [
+            "film:xk57-gigli",
+            "film:xk57-knox-goes-away",
+            "film:Q47703",
+            "film:Q184768",
+            "film:Q202326",
+            "film:Q47075",
+            "film:Q939176",
+            "film:Q738456",
+            "film:Q29057443",
+            "film:Q1209853",
+            "film:xk57-stand-up-guys"
+          ],
+          "obvious": [
+            "film:Q47703",
+            "film:Q47075"
+          ],
+          "top": [
+            "Gigli",
+            "Knox Goes Away",
+            "The Godfather",
+            "The Godfather Part II",
+            "The Godfather Part III",
+            "Scarface",
+            "Carlito's Way",
+            "Donnie Brasco"
+          ],
+          "obviousName": "The Godfather",
+          "says": {
+            "film:Q42198": "He's the cop in that one.",
+            "film:Q657079": "He's the cop in that one.",
+            "film:Q321561": "A retired colonel. No gangster.",
+            "film:Q42047": "No Pacino in that one.",
+            "film:Q220910": "No Pacino in that one.",
+            "film:Q47221": "No Pacino in that one.",
+            "film:Q224647": "He plays the Devil. Close, but no.",
+            "film:Q635632": "A casino owner. Not a gangster.",
+            "film:Q458656": "A bank robber. Not a gangster.",
+            "film:xk57-city-hall": "He plays the mayor. Not a gangster."
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "film:snatch",
+        "label": "Snatch",
+        "aliases": [
+          "Pigs and Diamonds",
+          "Snatch - Pigs and Diamonds"
+        ]
+      },
+      {
+        "id": "film:le samourai",
+        "label": "Le Samouraï",
+        "aliases": [
+          "The Samurai",
+          "Samouraï"
+        ]
+      },
+      {
+        "id": "film:angels with dirty faces",
+        "label": "Angels with Dirty Faces",
+        "aliases": []
+      },
+      {
+        "id": "film:john wick",
+        "label": "John Wick",
+        "aliases": [
+          "John Wick: Chapter 1"
+        ]
+      },
+      {
+        "id": "film:a bittersweet life",
+        "label": "A Bittersweet Life",
+        "aliases": [
+          "a bittersweet life"
+        ]
+      },
+      {
+        "id": "film:the godfather",
+        "label": "The Godfather",
+        "aliases": [
+          "Godfather Part 1",
+          "Le Parrain",
+          "godfather 1",
+          "el padrino",
+          "o poderoso chefão",
+          "il padrino",
+          "der pate",
+          "de peetvader",
+          "God Father",
+          "The God Father"
+        ]
+      },
+      {
+        "id": "film:the godfather part ii",
+        "label": "The Godfather Part II",
+        "aliases": [
+          "Godfather 2",
+          "el padrino 2",
+          "el padrino parte ii",
+          "o poderoso chefão 2",
+          "il padrino parte ii",
+          "der pate 2"
+        ]
+      },
+      {
+        "id": "film:the godfather part iii",
+        "label": "The Godfather Part III",
+        "aliases": [
+          "godfather 3",
+          "el padrino 3",
+          "el padrino parte iii",
+          "il padrino parte iii",
+          "the godfather coda: the death of michael corleone",
+          "the godfather coda"
+        ]
+      },
+      {
+        "id": "film:scarface",
+        "label": "Scarface (1983 film)",
+        "aliases": [
+          "scar face",
+          "scarface al pacino",
+          "scarface the movie",
+          "el precio del poder",
+          "cara cortada",
+          "scarfase",
+          "scarfce",
+          "scarfece",
+          "tony montana",
+          "scarface: the shame of the nation",
+          "scarface the shame of the nation",
+          "Scarface (1932 film)"
+        ]
+      },
+      {
+        "id": "film:goodfellas",
+        "label": "Goodfellas",
+        "aliases": [
+          "Wise Guy",
+          "Les Affranchis",
+          "Uno de los nuestros",
+          "goodfellas movie",
+          "buenos muchachos",
+          "os bons companheiros",
+          "quei bravi ragazzi",
+          "goodfellas 1990"
+        ]
+      },
+      {
+        "id": "film:casino",
+        "label": "Casino",
+        "aliases": [
+          "casino 1995",
+          "scorsese's casino"
+        ]
+      },
+      {
+        "id": "film:the irishman",
+        "label": "The Irishman",
+        "aliases": [
+          "I Heard You Paint Houses"
+        ]
+      },
+      {
+        "id": "film:once upon a time in america",
+        "label": "Once Upon a Time in America",
+        "aliases": [
+          "once upon a time in america 1984",
+          "érase una vez en américa",
+          "era uma vez na américa",
+          "il était une fois en amérique",
+          "c'era una volta in america"
+        ]
+      },
+      {
+        "id": "film:donnie brasco",
+        "label": "Donnie Brasco",
+        "aliases": []
+      },
+      {
+        "id": "film:american gangster",
+        "label": "American Gangster",
+        "aliases": []
+      },
+      {
+        "id": "film:the untouchables",
+        "label": "The Untouchables",
+        "aliases": [
+          "The Untouchables 1987"
+        ]
+      },
+      {
+        "id": "film:carlito s way",
+        "label": "Carlito's Way",
+        "aliases": [
+          "carlito",
+          "carlitos way"
+        ]
+      },
+      {
+        "id": "film:mean streets",
+        "label": "Mean Streets",
+        "aliases": [
+          "mean streets 1973",
+          "malas calles",
+          "les rues chaudes",
+          "mean streets domenica in chiesa lunedì all'inferno"
+        ]
+      },
+      {
+        "id": "film:get carter",
+        "label": "Get Carter (2000 film)",
+        "aliases": [
+          "Get Carter"
+        ]
+      },
+      {
+        "id": "film:the long good friday",
+        "label": "The Long Good Friday",
+        "aliases": [
+          "the long good friday"
+        ]
+      },
+      {
+        "id": "film:gangs of wasseypur",
+        "label": "Gangs of Wasseypur",
+        "aliases": [
+          "gangs of wasseypur"
+        ]
+      },
+      {
+        "id": "film:pulp fiction",
+        "label": "Pulp Fiction",
+        "aliases": [
+          "Tiempos violentos",
+          "pulp fiction tempo de violência",
+          "pulp fiction 1994"
+        ]
+      },
+      {
+        "id": "film:the switch",
+        "label": "The Switch (film)",
+        "aliases": [
+          "Baster"
+        ]
+      },
+      {
+        "id": "film:lock stock and two smoking barrels",
+        "label": "Lock, Stock and Two Smoking Barrels",
+        "aliases": []
+      },
+      {
+        "id": "film:gangs of new york",
+        "label": "Gangs of New York",
+        "aliases": [
+          "gangs of ny",
+          "pandillas de nueva york",
+          "gangues de nova york",
+          "gangs of new york scorsese"
+        ]
+      },
+      {
+        "id": "film:the departed",
+        "label": "The Departed",
+        "aliases": [
+          "Les Infiltrés",
+          "Infiltrados",
+          "the departed 2006",
+          "los infiltrados",
+          "os infiltrados",
+          "il bene e il male",
+          "departed - il bene e il male",
+          "departed il bene e il male"
+        ]
+      },
+      {
+        "id": "film:public enemies",
+        "label": "Public Enemies",
+        "aliases": [
+          "Public Enemies (1996 film)"
+        ]
+      },
+      {
+        "id": "film:road to perdition",
+        "label": "Road to Perdition",
+        "aliases": [
+          "Camino a la perdición",
+          "Les Sentiers de la perdition",
+          "road to perdition 2002",
+          "era mio padre",
+          "estrada para perdição"
+        ]
+      },
+      {
+        "id": "film:black mass",
+        "label": "Black Mass",
+        "aliases": []
+      },
+      {
+        "id": "film:legend",
+        "label": "Legend",
+        "aliases": [
+          "Ridley Scott's Legend",
+          "Legend (2015 film)"
+        ]
+      },
+      {
+        "id": "film:the gentlemen",
+        "label": "The Gentlemen",
+        "aliases": [
+          "Toff Guys"
+        ]
+      },
+      {
+        "id": "film:miller s crossing",
+        "label": "Miller's Crossing",
+        "aliases": []
+      },
+      {
+        "id": "film:eastern promises",
+        "label": "Eastern Promises",
+        "aliases": []
+      },
+      {
+        "id": "film:layer cake",
+        "label": "Layer Cake",
+        "aliases": [
+          "layer cake"
+        ]
+      },
+      {
+        "id": "film:city of god",
+        "label": "City of God",
+        "aliases": [
+          "Cidade de Deus"
+        ]
+      },
+      {
+        "id": "film:borsalino",
+        "label": "Borsalino",
+        "aliases": [
+          "borsalino 1970",
+          "borsalino movie",
+          "borsalino delon"
+        ]
+      },
+      {
+        "id": "film:the public enemy",
+        "label": "The Public Enemy (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:little caesar",
+        "label": "Little Caesar",
+        "aliases": []
+      },
+      {
+        "id": "film:white heat",
+        "label": "White Heat",
+        "aliases": []
+      },
+      {
+        "id": "film:bugsy",
+        "label": "Bugsy",
+        "aliases": []
+      },
+      {
+        "id": "film:a bronx tale",
+        "label": "A Bronx Tale",
+        "aliases": []
+      },
+      {
+        "id": "film:reservoir dogs",
+        "label": "Reservoir Dogs",
+        "aliases": [
+          "Perros de reserva",
+          "Cães de Aluguel",
+          "perros de la calle",
+          "le iene",
+          "reservoir dogs tarantino"
+        ]
+      },
+      {
+        "id": "film:sexy beast",
+        "label": "Sexy Beast",
+        "aliases": [
+          "sexy beast"
+        ]
+      },
+      {
+        "id": "film:capone",
+        "label": "Capone",
+        "aliases": [
+          "capone"
+        ]
+      },
+      {
+        "id": "film:lawless",
+        "label": "Lawless",
+        "aliases": [
+          "Des hommes sans loi"
+        ]
+      },
+      {
+        "id": "film:gangster squad",
+        "label": "Gangster Squad",
+        "aliases": []
+      },
+      {
+        "id": "film:bonnie and clyde",
+        "label": "Bonnie and Clyde",
+        "aliases": []
+      },
+      {
+        "id": "film:infernal affairs",
+        "label": "Infernal Affairs",
+        "aliases": []
+      },
+      {
+        "id": "film:a better tomorrow",
+        "label": "A Better Tomorrow",
+        "aliases": [
+          "a better tomorrow"
+        ]
+      },
+      {
+        "id": "film:analyze this",
+        "label": "Analyze This",
+        "aliases": [
+          "analyze this 1999",
+          "analízame",
+          "mafia blues",
+          "terapia e pallottole",
+          "máfia no divã"
+        ]
+      },
+      {
+        "id": "film:married to the mob",
+        "label": "Married to the Mob",
+        "aliases": [
+          "married to the mob"
+        ]
+      },
+      {
+        "id": "film:the sicilian",
+        "label": "The Sicilian",
+        "aliases": [
+          "the sicilian",
+          "il siciliano"
+        ]
+      },
+      {
+        "id": "film:new jack city",
+        "label": "New Jack City",
+        "aliases": [
+          "new jack city"
+        ]
+      },
+      {
+        "id": "film:king of new york",
+        "label": "King of New York",
+        "aliases": []
+      },
+      {
+        "id": "film:the krays",
+        "label": "The Krays",
+        "aliases": []
+      },
+      {
+        "id": "film:kill the irishman",
+        "label": "Kill the Irishman",
+        "aliases": [
+          "kill the irishman"
+        ]
+      },
+      {
+        "id": "film:mobsters",
+        "label": "Mobsters",
+        "aliases": [
+          "mobsters"
+        ]
+      },
+      {
+        "id": "film:dick tracy",
+        "label": "Dick Tracy",
+        "aliases": []
+      },
+      {
+        "id": "film:the gangster the cop the devil",
+        "label": "The Gangster, the Cop, the Devil",
+        "aliases": []
+      },
+      {
+        "id": "film:sonatine",
+        "label": "Sonatine",
+        "aliases": [
+          "Sonachine"
+        ]
+      },
+      {
+        "id": "film:deewaar",
+        "label": "Deewaar",
+        "aliases": [
+          "deewaar"
+        ]
+      },
+      {
+        "id": "film:satya",
+        "label": "Satya",
+        "aliases": []
+      },
+      {
+        "id": "film:romanzo criminale",
+        "label": "Romanzo Criminale",
+        "aliases": [
+          "romanzo criminale"
+        ]
+      },
+      {
+        "id": "film:hoodlum",
+        "label": "Hoodlum",
+        "aliases": [
+          "hoodlum"
+        ]
+      },
+      {
+        "id": "film:billy bathgate",
+        "label": "Billy Bathgate",
+        "aliases": [
+          "billy bathgate"
+        ]
+      },
+      {
+        "id": "film:the cotton club",
+        "label": "The Cotton Club",
+        "aliases": [
+          "the cotton club"
+        ]
+      },
+      {
+        "id": "film:ghost dog the way of the samurai",
+        "label": "Ghost Dog: The Way of the Samurai",
+        "aliases": []
+      },
+      {
+        "id": "film:smokin aces",
+        "label": "Smokin' Aces",
+        "aliases": []
+      },
+      {
+        "id": "film:lucky number slevin",
+        "label": "Lucky Number Slevin",
+        "aliases": []
+      },
+      {
+        "id": "film:mickey blue eyes",
+        "label": "Mickey Blue Eyes",
+        "aliases": [
+          "mickey blue eyes"
+        ]
+      },
+      {
+        "id": "film:last man standing",
+        "label": "Last Man Standing",
+        "aliases": []
+      },
+      {
+        "id": "film:gotti",
+        "label": "Gotti",
+        "aliases": [
+          "gotti"
+        ]
+      },
+      {
+        "id": "film:the many saints of newark",
+        "label": "The Many Saints of Newark",
+        "aliases": [
+          "the many saints of newark"
+        ]
+      },
+      {
+        "id": "film:prizzi s honor",
+        "label": "Prizzi's Honor",
+        "aliases": []
+      },
+      {
+        "id": "film:payback",
+        "label": "Payback",
+        "aliases": []
+      },
+      {
+        "id": "film:gomorrah",
+        "label": "Gomorrah (2008 film)",
+        "aliases": [
+          "gomorrah",
+          "gomorra",
+          "Gomorrah",
+          "Gomorra"
+        ]
+      },
+      {
+        "id": "film:heat",
+        "label": "Heat",
+        "aliases": []
+      },
+      {
+        "id": "film:boyz n the hood",
+        "label": "Boyz n the Hood",
+        "aliases": []
+      },
+      {
+        "id": "film:rocknrolla",
+        "label": "RocknRolla",
+        "aliases": []
+      },
+      {
+        "id": "film:get shorty",
+        "label": "Get Shorty",
+        "aliases": []
+      },
+      {
+        "id": "film:in bruges",
+        "label": "In Bruges",
+        "aliases": []
+      },
+      {
+        "id": "film:menace ii society",
+        "label": "Menace II Society",
+        "aliases": []
+      },
+      {
+        "id": "film:we own the night",
+        "label": "We Own the Night (film)",
+        "aliases": [
+          "We Own the Night"
+        ]
+      },
+      {
+        "id": "film:the warriors",
+        "label": "The Warriors",
+        "aliases": []
+      },
+      {
+        "id": "film:high sierra",
+        "label": "High Sierra",
+        "aliases": []
+      },
+      {
+        "id": "film:brother",
+        "label": "Brother",
+        "aliases": []
+      },
+      {
+        "id": "film:don 2",
+        "label": "Don 2",
+        "aliases": []
+      },
+      {
+        "id": "film:emilia perez",
+        "label": "Emilia Pérez",
+        "aliases": []
+      },
+      {
+        "id": "film:deep cover",
+        "label": "Deep Cover (2025 film)",
+        "aliases": [
+          "Deep Cover",
+          "Nicolasdpb05"
+        ]
+      },
+      {
+        "id": "film:the usual suspects",
+        "label": "The Usual Suspects",
+        "aliases": [
+          "Sospechosos habituales"
+        ]
+      },
+      {
+        "id": "film:analyze that",
+        "label": "Analyze That",
+        "aliases": []
+      },
+      {
+        "id": "film:run all night",
+        "label": "Run All Night",
+        "aliases": []
+      },
+      {
+        "id": "film:the valachi papers",
+        "label": "The Valachi Papers",
+        "aliases": []
+      },
+      {
+        "id": "film:the mafia kills only in summer",
+        "label": "The Mafia Kills Only in Summer",
+        "aliases": [
+          "la mafia uccide solo d'estate",
+          "la mafia solo mata en verano",
+          "la mafia tue seulement en été"
+        ]
+      },
+      {
+        "id": "film:one hundred steps",
+        "label": "One Hundred Steps",
+        "aliases": [
+          "The Hundred Steps",
+          "I cento passi"
+        ]
+      },
+      {
+        "id": "film:johnny stecchino",
+        "label": "Johnny Stecchino",
+        "aliases": [
+          "johnny toothpick"
+        ]
+      },
+      {
+        "id": "film:the killers",
+        "label": "The Killers (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:on the waterfront",
+        "label": "On the Waterfront",
+        "aliases": []
+      },
+      {
+        "id": "film:suburra",
+        "label": "Suburra",
+        "aliases": []
+      },
+      {
+        "id": "film:battles without honor and humanity",
+        "label": "Battles Without Honor and Humanity",
+        "aliases": []
+      },
+      {
+        "id": "film:oscar",
+        "label": "Oscar",
+        "aliases": []
+      },
+      {
+        "id": "film:the family",
+        "label": "The Family",
+        "aliases": [
+          "We're A Nice Normal Family"
+        ]
+      },
+      {
+        "id": "film:nayakan",
+        "label": "Nayakan",
+        "aliases": []
+      },
+      {
+        "id": "film:mafioso",
+        "label": "Mafioso",
+        "aliases": [
+          "il mafioso",
+          "mafioso 1962",
+          "mafioso alberto sordi"
+        ]
+      },
+      {
+        "id": "film:jackie brown",
+        "label": "Jackie Brown",
+        "aliases": []
+      },
+      {
+        "id": "film:leon the professional",
+        "label": "Léon: The Professional",
+        "aliases": [
+          "Léon"
+        ]
+      },
+      {
+        "id": "film:revolver",
+        "label": "Revolver (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:dinner rush",
+        "label": "Dinner Rush",
+        "aliases": []
+      },
+      {
+        "id": "film:tsotsi",
+        "label": "Tsotsi",
+        "aliases": []
+      },
+      {
+        "id": "film:alpha dog",
+        "label": "Alpha Dog",
+        "aliases": []
+      },
+      {
+        "id": "film:don",
+        "label": "Don (film)",
+        "aliases": [
+          "Don - The Chase Begins Again"
+        ]
+      },
+      {
+        "id": "film:the town",
+        "label": "The Town",
+        "aliases": []
+      },
+      {
+        "id": "film:the asphalt jungle",
+        "label": "The Asphalt Jungle",
+        "aliases": []
+      },
+      {
+        "id": "film:drive",
+        "label": "Drive",
+        "aliases": []
+      },
+      {
+        "id": "film:romeo must die",
+        "label": "Romeo Must Die",
+        "aliases": []
+      },
+      {
+        "id": "film:the whole nine yards",
+        "label": "The Whole Nine Yards",
+        "aliases": []
+      },
+      {
+        "id": "film:pushpa the rise",
+        "label": "Pushpa: The Rise",
+        "aliases": [
+          "Pushpa: The Rise – Part 1"
+        ]
+      },
+      {
+        "id": "film:young and dangerous",
+        "label": "Young and Dangerous",
+        "aliases": []
+      },
+      {
+        "id": "film:a prophet",
+        "label": "A Prophet",
+        "aliases": [
+          "Un prophète"
+        ]
+      },
+      {
+        "id": "film:american me",
+        "label": "American Me",
+        "aliases": []
+      },
+      {
+        "id": "film:blood in blood out",
+        "label": "Blood In Blood Out",
+        "aliases": [
+          "Blood In, Blood Out",
+          "Bound by Honor"
+        ]
+      },
+      {
+        "id": "film:hoffa",
+        "label": "Hoffa",
+        "aliases": []
+      },
+      {
+        "id": "film:shot caller",
+        "label": "Shot Caller (film)",
+        "aliases": [
+          "Shot Caller"
+        ]
+      },
+      {
+        "id": "film:tokyo revengers",
+        "label": "Tokyo Revengers (film)",
+        "aliases": [
+          "Tokyo Revengers"
+        ]
+      },
+      {
+        "id": "film:two hands",
+        "label": "Two Hands",
+        "aliases": [
+          "2 Hands"
+        ]
+      },
+      {
+        "id": "film:chopper",
+        "label": "Chopper (film)",
+        "aliases": [
+          "chopper",
+          "Chopper"
+        ]
+      },
+      {
+        "id": "film:escobar paradise lost",
+        "label": "Escobar: Paradise Lost",
+        "aliases": [
+          "escobar paradise lost"
+        ]
+      },
+      {
+        "id": "film:the iceman",
+        "label": "The Iceman (2012 film)",
+        "aliases": [
+          "the iceman",
+          "iceman",
+          "The Iceman",
+          "Iceman"
+        ]
+      },
+      {
+        "id": "film:the traitor",
+        "label": "The Traitor (2019 film)",
+        "aliases": [
+          "the traitor",
+          "il traditore"
+        ]
+      },
+      {
+        "id": "film:badlands",
+        "label": "Badlands",
+        "aliases": []
+      },
+      {
+        "id": "film:bernie",
+        "label": "Bernie (film)",
+        "aliases": [
+          "Bernie"
+        ]
+      },
+      {
+        "id": "film:the sugarland express",
+        "label": "The Sugarland Express",
+        "aliases": []
+      },
+      {
+        "id": "film:10 rillington place",
+        "label": "10 Rillington Place",
+        "aliases": [
+          "10 rillington place"
+        ]
+      },
+      {
+        "id": "film:carlos",
+        "label": "Carlos (2010 film)",
+        "aliases": [
+          "carlos"
+        ]
+      },
+      {
+        "id": "film:vallanzasca angels of evil",
+        "label": "Vallanzasca – Angels of Evil",
+        "aliases": [
+          "vallanzasca",
+          "vallanzasca gli angeli del male",
+          "vallanzasca – gli angeli del male"
+        ]
+      },
+      {
+        "id": "film:the wolf of wall street",
+        "label": "The Wolf of Wall Street",
+        "aliases": [
+          "wolf of wall st",
+          "el lobo de wall street",
+          "o lobo de wall street",
+          "le loup de wall street",
+          "Il lupo di Wall Street"
+        ]
+      },
+      {
+        "id": "film:catch me if you can",
+        "label": "Catch Me If You Can",
+        "aliases": [
+          "Atrápame si puedes",
+          "catchmeifyoucan",
+          "prenda-me se for capaz",
+          "arrête-moi si tu peux",
+          "Prova a prendermi"
+        ]
+      },
+      {
+        "id": "film:blow",
+        "label": "Blow",
+        "aliases": []
+      },
+      {
+        "id": "film:loving pablo",
+        "label": "Loving Pablo",
+        "aliases": [
+          "loving pablo"
+        ]
+      },
+      {
+        "id": "film:monster",
+        "label": "Monster",
+        "aliases": [
+          "Monster (2023 Japanese film)"
+        ]
+      },
+      {
+        "id": "film:dog day afternoon",
+        "label": "Dog Day Afternoon",
+        "aliases": []
+      },
+      {
+        "id": "film:bronson",
+        "label": "Bronson (film)",
+        "aliases": [
+          "Bronson"
+        ]
+      },
+      {
+        "id": "film:american made",
+        "label": "American Made",
+        "aliases": [
+          "American Made: An IMAX 3D Experience",
+          "American Made: The IMAX 2D Experience"
+        ]
+      },
+      {
+        "id": "film:extremely wicked shockingly evil and vile",
+        "label": "Extremely Wicked, Shockingly Evil and Vile",
+        "aliases": []
+      },
+      {
+        "id": "film:i tonya",
+        "label": "I, Tonya",
+        "aliases": []
+      },
+      {
+        "id": "film:hustlers",
+        "label": "Hustlers",
+        "aliases": [
+          "hustlers"
+        ]
+      },
+      {
+        "id": "film:the bling ring",
+        "label": "The Bling Ring",
+        "aliases": []
+      },
+      {
+        "id": "film:kidnapping mr heineken",
+        "label": "Kidnapping Mr. Heineken",
+        "aliases": [
+          "kidnapping mr heineken",
+          "kidnapping freddy heineken"
+        ]
+      },
+      {
+        "id": "film:mesrine",
+        "label": "Mesrine",
+        "aliases": [
+          "mesrine",
+          "mesrine killer instinct",
+          "l'instinct de mort"
+        ]
+      },
+      {
+        "id": "film:in cold blood",
+        "label": "In Cold Blood",
+        "aliases": [
+          "in cold blood"
+        ]
+      },
+      {
+        "id": "film:capote",
+        "label": "Capote",
+        "aliases": []
+      },
+      {
+        "id": "film:american hustle",
+        "label": "American Hustle",
+        "aliases": []
+      },
+      {
+        "id": "film:pain and gain",
+        "label": "Pain & Gain",
+        "aliases": []
+      },
+      {
+        "id": "film:war dogs",
+        "label": "War Dogs",
+        "aliases": [
+          "Arms and the Dudes"
+        ]
+      },
+      {
+        "id": "film:the mule",
+        "label": "The Mule",
+        "aliases": [
+          "The Mule (2014 film)"
+        ]
+      },
+      {
+        "id": "film:boston strangler",
+        "label": "Boston Strangler (2023 film)",
+        "aliases": [
+          "boston strangler",
+          "Boston Strangler"
+        ]
+      },
+      {
+        "id": "film:zodiac",
+        "label": "Zodiac",
+        "aliases": []
+      },
+      {
+        "id": "film:escape from alcatraz",
+        "label": "Escape from Alcatraz",
+        "aliases": [
+          "fuga da alcatraz"
+        ]
+      },
+      {
+        "id": "film:killers of the flower moon",
+        "label": "Killers of the Flower Moon",
+        "aliases": [
+          "los asesinos de la luna",
+          "assassinos da lua das flores",
+          "kotfm"
+        ]
+      },
+      {
+        "id": "film:papillon",
+        "label": "Papillon",
+        "aliases": [
+          "Papillion",
+          "Papillon (2017 film)"
+        ]
+      },
+      {
+        "id": "film:midnight express",
+        "label": "Midnight Express",
+        "aliases": [
+          "fuga di mezzanotte"
+        ]
+      },
+      {
+        "id": "film:you can see everything",
+        "label": "You Can See Everything",
+        "aliases": [
+          "I Can See Everything",
+          "Now You Can See Everything",
+          "You See Everything",
+          "Everything You Can See"
+        ]
+      },
+      {
+        "id": "film:my friend dahmer",
+        "label": "My Friend Dahmer",
+        "aliases": []
+      },
+      {
+        "id": "film:dahmer",
+        "label": "Dahmer",
+        "aliases": []
+      },
+      {
+        "id": "film:the good nurse",
+        "label": "The Good Nurse",
+        "aliases": []
+      },
+      {
+        "id": "film:molly s game",
+        "label": "Molly's Game",
+        "aliases": []
+      },
+      {
+        "id": "film:american animals",
+        "label": "American Animals",
+        "aliases": []
+      },
+      {
+        "id": "film:the onion field",
+        "label": "The Onion Field",
+        "aliases": []
+      },
+      {
+        "id": "film:heavenly creatures",
+        "label": "Heavenly Creatures",
+        "aliases": []
+      },
+      {
+        "id": "film:house of gucci",
+        "label": "House of Gucci",
+        "aliases": [
+          "La casa Gucci"
+        ]
+      },
+      {
+        "id": "film:the hole",
+        "label": "The Hole (1960 film)",
+        "aliases": [
+          "Le Trou",
+          "The Hole",
+          "Hole"
+        ]
+      },
+      {
+        "id": "film:i love you phillip morris",
+        "label": "I Love You Phillip Morris",
+        "aliases": []
+      },
+      {
+        "id": "film:the letter",
+        "label": "The Letter",
+        "aliases": [
+          "The Letter (2012 film)"
+        ]
+      },
+      {
+        "id": "film:killing lincoln",
+        "label": "Killing Lincoln",
+        "aliases": []
+      },
+      {
+        "id": "film:the apprentice",
+        "label": "The Apprentice",
+        "aliases": []
+      },
+      {
+        "id": "film:nuremberg",
+        "label": "Nuremberg (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:roofman",
+        "label": "Roofman",
+        "aliases": []
+      },
+      {
+        "id": "film:z",
+        "label": "Z",
+        "aliases": []
+      },
+      {
+        "id": "film:downfall",
+        "label": "Downfall",
+        "aliases": [
+          "Der Untergang"
+        ]
+      },
+      {
+        "id": "film:ted bundy",
+        "label": "Ted Bundy",
+        "aliases": []
+      },
+      {
+        "id": "film:butch cassidy and the sundance kid",
+        "label": "Butch Cassidy and the Sundance Kid",
+        "aliases": [
+          "butch cassidy et le kid",
+          "dos hombres y un destino"
+        ]
+      },
+      {
+        "id": "film:patriots day",
+        "label": "Patriots Day",
+        "aliases": []
+      },
+      {
+        "id": "film:sanju",
+        "label": "Sanju",
+        "aliases": [
+          "Dutt"
+        ]
+      },
+      {
+        "id": "film:can you ever forgive me",
+        "label": "Can You Ever Forgive Me?",
+        "aliases": []
+      },
+      {
+        "id": "film:captain phillips",
+        "label": "Captain Phillips",
+        "aliases": [
+          "A Captain's Duty",
+          "Capitaine Phillips"
+        ]
+      },
+      {
+        "id": "film:the fifth estate",
+        "label": "The Fifth Estate",
+        "aliases": [
+          "Inside Wikileaks"
+        ]
+      },
+      {
+        "id": "film:ned kelly",
+        "label": "Ned Kelly (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:blackkklansman",
+        "label": "BlacKkKlansman",
+        "aliases": []
+      },
+      {
+        "id": "film:al capone",
+        "label": "Al Capone",
+        "aliases": []
+      },
+      {
+        "id": "film:memories of murder",
+        "label": "Memories of Murder",
+        "aliases": [
+          "Sarinui chueok"
+        ]
+      },
+      {
+        "id": "film:dead man walking",
+        "label": "Dead Man Walking",
+        "aliases": []
+      },
+      {
+        "id": "film:the heist of the century",
+        "label": "The Heist of the Century",
+        "aliases": [
+          "El robo del siglo"
+        ]
+      },
+      {
+        "id": "film:special 26",
+        "label": "Special 26",
+        "aliases": []
+      },
+      {
+        "id": "film:the bank job",
+        "label": "The Bank Job",
+        "aliases": []
+      },
+      {
+        "id": "film:breathless",
+        "label": "Breathless",
+        "aliases": [
+          "A bout le soufle"
+        ]
+      },
+      {
+        "id": "film:malcolm x",
+        "label": "Malcolm X (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:birdman of alcatraz",
+        "label": "Birdman of Alcatraz (film)",
+        "aliases": [
+          "Birdman of Alcatraz"
+        ]
+      },
+      {
+        "id": "film:escape from pretoria",
+        "label": "Escape from Pretoria",
+        "aliases": []
+      },
+      {
+        "id": "film:sing sing",
+        "label": "Sing Sing (2023 film)",
+        "aliases": [
+          "Sing Sing"
+        ]
+      },
+      {
+        "id": "film:the captain",
+        "label": "The Captain (2017 film)",
+        "aliases": [
+          "The Captain",
+          "Der Hauptmann",
+          "Captain"
+        ]
+      },
+      {
+        "id": "film:casablanca",
+        "label": "Casablanca (film)",
+        "aliases": [
+          "casa blanca",
+          "casblanca",
+          "casablanca 1942",
+          "casablanca bogart"
+        ]
+      },
+      {
+        "id": "film:psycho",
+        "label": "Psycho",
+        "aliases": [
+          "Alfred Hitchcock's Psycho",
+          "Psycho 1960",
+          "psychose",
+          "psicosis",
+          "psicose",
+          "psico",
+          "psyco",
+          "Psycho (1998 film)"
+        ]
+      },
+      {
+        "id": "film:raging bull",
+        "label": "Raging Bull",
+        "aliases": [
+          "toro scatenato"
+        ]
+      },
+      {
+        "id": "film:schindler s list",
+        "label": "Schindler's List",
+        "aliases": [
+          "La lista de Schindler",
+          "La Liste de Schindler"
+        ]
+      },
+      {
+        "id": "film:citizen kane",
+        "label": "Citizen Kane",
+        "aliases": [
+          "citizen kain",
+          "ciudadano kane",
+          "cidadão kane",
+          "quarto potere"
+        ]
+      },
+      {
+        "id": "film:12 angry men",
+        "label": "12 Angry Men",
+        "aliases": [
+          "Twelve Angry Men",
+          "12 hombres sin piedad",
+          "doce hombres en pugna",
+          "12 hommes en colère",
+          "la parola ai giurati",
+          "die zwölf geschworenen",
+          "12 homens e uma sentença"
+        ]
+      },
+      {
+        "id": "film:roman holiday",
+        "label": "Roman Holiday",
+        "aliases": [
+          "vacaciones en roma",
+          "vacanze romane",
+          "vacances romaines",
+          "a princesa e o plebeu"
+        ]
+      },
+      {
+        "id": "film:some like it hot",
+        "label": "Some Like It Hot",
+        "aliases": [
+          "somelikeithot",
+          "una eva y dos adanes",
+          "con faldas y a lo loco",
+          "a qualcuno piace caldo",
+          "certains l'aiment chaud",
+          "quanto mais quente melhor",
+          "manche mögen's heiß"
+        ]
+      },
+      {
+        "id": "film:young frankenstein",
+        "label": "Young Frankenstein",
+        "aliases": []
+      },
+      {
+        "id": "film:belfast",
+        "label": "Belfast (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:mank",
+        "label": "Mank",
+        "aliases": []
+      },
+      {
+        "id": "film:roma",
+        "label": "Roma",
+        "aliases": []
+      },
+      {
+        "id": "film:the artist",
+        "label": "The Artist",
+        "aliases": []
+      },
+      {
+        "id": "film:nebraska",
+        "label": "Nebraska",
+        "aliases": []
+      },
+      {
+        "id": "film:the lighthouse",
+        "label": "The Lighthouse",
+        "aliases": [
+          "Le Phare"
+        ]
+      },
+      {
+        "id": "film:frankenweenie",
+        "label": "Frankenweenie",
+        "aliases": [
+          "Frankenweenie (1984 film)",
+          "Frankenweenie 1984"
+        ]
+      },
+      {
+        "id": "film:it s a wonderful life",
+        "label": "It's a Wonderful Life",
+        "aliases": [
+          "qué bello es vivir",
+          "a felicidade não se compra",
+          "la vie est belle",
+          "la vita è meravigliosa"
+        ]
+      },
+      {
+        "id": "film:dr strangelove",
+        "label": "Dr. Strangelove",
+        "aliases": [
+          "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+          "How I Learned to Stop Worrying and Love the Bomb",
+          "Doctor Strangelove",
+          "Doctor Strange Love",
+          "Dr Strange Love",
+          "Docteur Folamour",
+          "il dottor stranamore",
+          "teléfono rojo, ¿volamos hacia moscú?"
+        ]
+      },
+      {
+        "id": "film:the elephant man",
+        "label": "The Elephant Man",
+        "aliases": []
+      },
+      {
+        "id": "film:manhattan",
+        "label": "Manhattan (film)",
+        "aliases": [
+          "manhatan",
+          "woody allen manhattan",
+          "manhattan 1979"
+        ]
+      },
+      {
+        "id": "film:paper moon",
+        "label": "Paper Moon",
+        "aliases": []
+      },
+      {
+        "id": "film:the last picture show",
+        "label": "The Last Picture Show",
+        "aliases": [
+          "last picture show 1971",
+          "la última película",
+          "la dernière séance",
+          "l'ultimo spettacolo",
+          "a última sessão de cinema"
+        ]
+      },
+      {
+        "id": "film:sin city",
+        "label": "Sin City",
+        "aliases": [
+          "Frank Miller's Sin City",
+          "sincity",
+          "sin city 2005",
+          "sin city ciudad del pecado",
+          "sin city a cidade do pecado"
+        ]
+      },
+      {
+        "id": "film:ed wood",
+        "label": "Ed Wood",
+        "aliases": [
+          "Ed Wood 1994"
+        ]
+      },
+      {
+        "id": "film:good night and good luck",
+        "label": "Good Night, and Good Luck",
+        "aliases": []
+      },
+      {
+        "id": "film:the apartment",
+        "label": "The Apartment",
+        "aliases": [
+          "the apartment 1960",
+          "el apartamento",
+          "se meu apartamento falasse",
+          "la garçonnière",
+          "l'appartamento",
+          "das appartement"
+        ]
+      },
+      {
+        "id": "film:sunset boulevard",
+        "label": "Sunset Boulevard",
+        "aliases": []
+      },
+      {
+        "id": "film:to kill a mockingbird",
+        "label": "To Kill a Mockingbird (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:king kong",
+        "label": "King Kong (1933 film)",
+        "aliases": [
+          "King Kong",
+          "king kong movie",
+          "1933 King Kong",
+          "king kong the movie",
+          "King Kong (1976 film)",
+          "1976 King Kong",
+          "king kong film"
+        ]
+      },
+      {
+        "id": "film:frankenstein",
+        "label": "Frankenstein (1931 film)",
+        "aliases": [
+          "frankenstien",
+          "frankestein",
+          "frankenstein movie",
+          "Frankenstein (2025 film)",
+          "Frankenstein (1910 film)"
+        ]
+      },
+      {
+        "id": "film:nosferatu",
+        "label": "Nosferatu",
+        "aliases": [
+          "nosferatu 1922",
+          "nosferatu a symphony of horror",
+          "nosferatu eine symphonie des grauens",
+          "nosferatu le vampire",
+          "Nosferatu (2024 film)"
+        ]
+      },
+      {
+        "id": "film:metropolis",
+        "label": "Metropolis",
+        "aliases": []
+      },
+      {
+        "id": "film:modern times",
+        "label": "Modern Times",
+        "aliases": [
+          "Les Temps modernes",
+          "modern times chaplin",
+          "tiempos modernos",
+          "moderne zeiten"
+        ]
+      },
+      {
+        "id": "film:the great dictator",
+        "label": "The Great Dictator",
+        "aliases": [
+          "Le Dictateur",
+          "el gran dictador",
+          "o grande ditador",
+          "il grande dittatore",
+          "der große diktator"
+        ]
+      },
+      {
+        "id": "film:city lights",
+        "label": "City Lights",
+        "aliases": [
+          "Luces de la ciudad",
+          "city lights chaplin",
+          "city lites",
+          "les lumières de la ville",
+          "luzes da cidade",
+          "luci della città",
+          "lichter der großstadt"
+        ]
+      },
+      {
+        "id": "film:the kid",
+        "label": "The Kid",
+        "aliases": [
+          "the kid 1921",
+          "chaplin's the kid",
+          "el chico",
+          "il monello",
+          "o garoto",
+          "The Kid (2019 film)"
+        ]
+      },
+      {
+        "id": "film:seven samurai",
+        "label": "Seven Samurai",
+        "aliases": [
+          "Los siete samuráis",
+          "7 samurai",
+          "shichinin no samurai",
+          "les sept samouraïs",
+          "i sette samurai"
+        ]
+      },
+      {
+        "id": "film:rashomon",
+        "label": "Rashomon",
+        "aliases": []
+      },
+      {
+        "id": "film:la dolce vita",
+        "label": "La Dolce Vita",
+        "aliases": []
+      },
+      {
+        "id": "film:bicycle thieves",
+        "label": "Bicycle Thieves",
+        "aliases": [
+          "The Bicycle Thief",
+          "Ladri di biciclette",
+          "ladrón de bicicletas",
+          "le voleur de bicyclette",
+          "ladrões de bicicletas",
+          "fahrraddiebe"
+        ]
+      },
+      {
+        "id": "film:8",
+        "label": "8½",
+        "aliases": [
+          "Otto e mezzo",
+          "8 (2012 film)"
+        ]
+      },
+      {
+        "id": "film:the seventh seal",
+        "label": "The Seventh Seal",
+        "aliases": [
+          "det sjunde inseglet",
+          "el séptimo sello",
+          "o sétimo selo",
+          "le septième sceau",
+          "il settimo sigillo",
+          "das siebente siegel"
+        ]
+      },
+      {
+        "id": "film:persona",
+        "label": "Persona",
+        "aliases": []
+      },
+      {
+        "id": "film:la haine",
+        "label": "La Haine",
+        "aliases": [
+          "Hate",
+          "Haine"
+        ]
+      },
+      {
+        "id": "film:p s",
+        "label": "P.S. (film)",
+        "aliases": [
+          "P.S."
+        ]
+      },
+      {
+        "id": "film:eraserhead",
+        "label": "Eraserhead",
+        "aliases": [
+          "cabeza borradora",
+          "eraserhead david lynch"
+        ]
+      },
+      {
+        "id": "film:clerks",
+        "label": "Clerks",
+        "aliases": []
+      },
+      {
+        "id": "film:the white ribbon",
+        "label": "The White Ribbon",
+        "aliases": []
+      },
+      {
+        "id": "film:ida",
+        "label": "Ida",
+        "aliases": []
+      },
+      {
+        "id": "film:cold war",
+        "label": "Cold War",
+        "aliases": []
+      },
+      {
+        "id": "film:the man who wasn t there",
+        "label": "The Man Who Wasn't There",
+        "aliases": []
+      },
+      {
+        "id": "film:night of the living dead",
+        "label": "Night of the Living Dead",
+        "aliases": [
+          "notld",
+          "la noche de los muertos vivientes",
+          "la nuit des morts-vivants",
+          "a noite dos mortos vivos",
+          "la notte dei morti viventi",
+          "die nacht der lebenden toten"
+        ]
+      },
+      {
+        "id": "film:a hard day s night",
+        "label": "A Hard Day's Night (film)",
+        "aliases": [
+          "Hard Day's Night"
+        ]
+      },
+      {
+        "id": "film:duck soup",
+        "label": "Duck Soup",
+        "aliases": []
+      },
+      {
+        "id": "film:the gold rush",
+        "label": "The Gold Rush",
+        "aliases": [
+          "La quimera del oro",
+          "the gold rush chaplin",
+          "la ruée vers l'or",
+          "em busca do ouro",
+          "la febbre dell'oro"
+        ]
+      },
+      {
+        "id": "film:the general",
+        "label": "The General",
+        "aliases": [
+          "the general 1926",
+          "the general buster keaton",
+          "el maquinista de la general",
+          "le mécano de la générale",
+          "come vinsi la guerra"
+        ]
+      },
+      {
+        "id": "film:the third man",
+        "label": "The Third Man",
+        "aliases": []
+      },
+      {
+        "id": "film:double indemnity",
+        "label": "Double Indemnity",
+        "aliases": []
+      },
+      {
+        "id": "film:the maltese falcon",
+        "label": "The Maltese Falcon",
+        "aliases": []
+      },
+      {
+        "id": "film:rebecca",
+        "label": "Rebecca",
+        "aliases": []
+      },
+      {
+        "id": "film:all about eve",
+        "label": "All About Eve",
+        "aliases": []
+      },
+      {
+        "id": "film:the grapes of wrath",
+        "label": "The Grapes of Wrath (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:the night of the hunter",
+        "label": "The Night of the Hunter",
+        "aliases": []
+      },
+      {
+        "id": "film:lawrence of arabia",
+        "label": "Lawrence of Arabia (film)",
+        "aliases": [
+          "Lawrence d'Arabie",
+          "lawrence de arabia",
+          "lawrence da arábia",
+          "lawrence von arabien"
+        ]
+      },
+      {
+        "id": "film:rome open city",
+        "label": "Rome, Open City",
+        "aliases": [
+          "Open City",
+          "Roma città aperta",
+          "Roma citta aperta"
+        ]
+      },
+      {
+        "id": "film:the bad and the beautiful",
+        "label": "The Bad and the Beautiful",
+        "aliases": []
+      },
+      {
+        "id": "film:the hustler",
+        "label": "The Hustler",
+        "aliases": [
+          "the hustler 1961",
+          "el buscavidas",
+          "l'arnaqueur",
+          "lo spaccone",
+          "haie der großstadt"
+        ]
+      },
+      {
+        "id": "film:the wolf man",
+        "label": "The Wolf Man",
+        "aliases": []
+      },
+      {
+        "id": "film:bride of frankenstein",
+        "label": "Bride of Frankenstein",
+        "aliases": []
+      },
+      {
+        "id": "film:mr smith goes to washington",
+        "label": "Mr. Smith Goes to Washington",
+        "aliases": [
+          "Frank Capra's Mr. Smith Goes to Washington"
+        ]
+      },
+      {
+        "id": "film:it happened one night",
+        "label": "It Happened One Night",
+        "aliases": [
+          "Night Bus",
+          "it happened one nite",
+          "sucedió una noche",
+          "accadde una notte",
+          "new york-miami",
+          "es geschah in einer nacht"
+        ]
+      },
+      {
+        "id": "film:ben hur",
+        "label": "Ben-Hur",
+        "aliases": [
+          "ben hur 1959",
+          "ben herr",
+          "Ben-Hur (2016 film)"
+        ]
+      },
+      {
+        "id": "film:steamboat willie",
+        "label": "Steamboat Willie",
+        "aliases": [
+          "el botero willie"
+        ]
+      },
+      {
+        "id": "film:the french dispatch",
+        "label": "The French Dispatch",
+        "aliases": [
+          "The French Dispatch of the Liberty, Kansas Evening Sun",
+          "La Crónica Francesa"
+        ]
+      },
+      {
+        "id": "film:celebrity",
+        "label": "Celebrity",
+        "aliases": [
+          "Celebrity 1998"
+        ]
+      },
+      {
+        "id": "film:his girl friday",
+        "label": "His Girl Friday",
+        "aliases": []
+      },
+      {
+        "id": "film:the big heat",
+        "label": "The Big Heat",
+        "aliases": []
+      },
+      {
+        "id": "film:coffee and cigarettes",
+        "label": "Coffee and Cigarettes",
+        "aliases": []
+      },
+      {
+        "id": "film:red river",
+        "label": "Red River",
+        "aliases": []
+      },
+      {
+        "id": "film:freaks",
+        "label": "Freaks",
+        "aliases": []
+      },
+      {
+        "id": "film:the big sleep",
+        "label": "The Big Sleep",
+        "aliases": []
+      },
+      {
+        "id": "film:wuthering heights",
+        "label": "Wuthering Heights (1939 film)",
+        "aliases": [
+          "Wuthering Heights (2026 film)"
+        ]
+      },
+      {
+        "id": "film:vivre sa vie",
+        "label": "Vivre sa vie",
+        "aliases": [
+          "My Life to Live"
+        ]
+      },
+      {
+        "id": "film:darling",
+        "label": "Darling",
+        "aliases": []
+      },
+      {
+        "id": "film:alexander nevsky",
+        "label": "Alexander Nevsky (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:twelve o clock high",
+        "label": "Twelve O'Clock High",
+        "aliases": []
+      },
+      {
+        "id": "film:hud",
+        "label": "Hud",
+        "aliases": []
+      },
+      {
+        "id": "film:the thin man",
+        "label": "The Thin Man",
+        "aliases": [
+          "the thin man 1934",
+          "la cena de los acusados",
+          "l'introuvable",
+          "l'uomo ombra",
+          "a ceia dos acusados"
+        ]
+      },
+      {
+        "id": "film:cleo from 5 to 7",
+        "label": "Cléo from 5 to 7",
+        "aliases": [
+          "Cléo de 5 à 7"
+        ]
+      },
+      {
+        "id": "film:la notte",
+        "label": "La Notte",
+        "aliases": [
+          "Notte"
+        ]
+      },
+      {
+        "id": "film:america america",
+        "label": "America America",
+        "aliases": []
+      },
+      {
+        "id": "film:one two three",
+        "label": "One, Two, Three",
+        "aliases": []
+      },
+      {
+        "id": "film:dark passage",
+        "label": "Dark Passage",
+        "aliases": []
+      },
+      {
+        "id": "film:the invisible man",
+        "label": "The Invisible Man (1933 film)",
+        "aliases": [
+          "el hombre invisible",
+          "l'homme invisible",
+          "l'uomo invisibile",
+          "o homem invisível",
+          "der unsichtbare",
+          "The Invisible Man (2020 film)"
+        ]
+      },
+      {
+        "id": "film:divorce italian style",
+        "label": "Divorce Italian Style",
+        "aliases": [
+          "Divorzio all'italiana",
+          "divorcio a la italiana",
+          "divorce à l'italienne",
+          "divórcio à italiana"
+        ]
+      },
+      {
+        "id": "film:mughal e azam",
+        "label": "Mughal-e-Azam",
+        "aliases": [
+          "The Emperor of the Mughals"
+        ]
+      },
+      {
+        "id": "film:harvey",
+        "label": "Harvey",
+        "aliases": []
+      },
+      {
+        "id": "film:the ox bow incident",
+        "label": "The Ox-Bow Incident",
+        "aliases": []
+      },
+      {
+        "id": "film:the bishop s wife",
+        "label": "The Bishop's Wife",
+        "aliases": [
+          "la mujer del obispo",
+          "honni soit qui mal y pense",
+          "la moglie del vescovo",
+          "um anjo caiu do céu"
+        ]
+      },
+      {
+        "id": "film:miracle on 34th street",
+        "label": "Miracle on 34th Street",
+        "aliases": [
+          "Miracle on 34",
+          "Miracle on 34th",
+          "Miracle on 34th St",
+          "miracle on thirty fourth street",
+          "milagro en la calle 34",
+          "de ilusión también se vive",
+          "miracle sur la 34e rue"
+        ]
+      },
+      {
+        "id": "film:ivan s childhood",
+        "label": "Ivan's Childhood",
+        "aliases": [
+          "My Name Is Ivan",
+          "ivanovo detstvo",
+          "la infancia de iván",
+          "l'enfance d'ivan"
+        ]
+      },
+      {
+        "id": "film:only angels have wings",
+        "label": "Only Angels Have Wings",
+        "aliases": []
+      },
+      {
+        "id": "film:suspicion",
+        "label": "Suspicion",
+        "aliases": []
+      },
+      {
+        "id": "film:strike",
+        "label": "Strike",
+        "aliases": []
+      },
+      {
+        "id": "film:ikiru",
+        "label": "Ikiru",
+        "aliases": []
+      },
+      {
+        "id": "film:battleship potemkin",
+        "label": "Battleship Potemkin",
+        "aliases": []
+      },
+      {
+        "id": "film:triumph of the will",
+        "label": "Triumph of the Will",
+        "aliases": [
+          "Triumph des Willens"
+        ]
+      },
+      {
+        "id": "film:wings of desire",
+        "label": "Wings of Desire",
+        "aliases": []
+      },
+      {
+        "id": "film:the blue angel",
+        "label": "The Blue Angel",
+        "aliases": []
+      },
+      {
+        "id": "film:harakiri",
+        "label": "Harakiri",
+        "aliases": [
+          "Seppuku"
+        ]
+      },
+      {
+        "id": "film:the 400 blows",
+        "label": "The 400 Blows",
+        "aliases": [
+          "Les Quatre Cents Coups"
+        ]
+      },
+      {
+        "id": "film:la strada",
+        "label": "La Strada",
+        "aliases": [
+          "Strada"
+        ]
+      },
+      {
+        "id": "film:nights of cabiria",
+        "label": "Nights of Cabiria",
+        "aliases": [
+          "Le notti di Cabiria"
+        ]
+      },
+      {
+        "id": "film:un chien andalou",
+        "label": "Un Chien Andalou",
+        "aliases": [
+          "An Andalusian Dog",
+          "Chien Andalou",
+          "un perro andaluz",
+          "un cane andaluso"
+        ]
+      },
+      {
+        "id": "film:down by law",
+        "label": "Down by Law",
+        "aliases": []
+      },
+      {
+        "id": "film:witness for the prosecution",
+        "label": "Witness for the Prosecution",
+        "aliases": []
+      },
+      {
+        "id": "film:yojimbo",
+        "label": "Yojimbo",
+        "aliases": [
+          "yojimbo the bodyguard",
+          "el mercenario",
+          "le garde du corps",
+          "la sfida del samurai"
+        ]
+      },
+      {
+        "id": "film:sweeney todd the demon barber of fleet street",
+        "label": "Sweeney Todd: The Demon Barber of Fleet Street",
+        "aliases": [
+          "Sweeney Todd",
+          "sweeney todd el barbero demoníaco de la calle fleet",
+          "sweeney todd le diabolique barbier de fleet street"
+        ]
+      },
+      {
+        "id": "film:a streetcar named desire",
+        "label": "A Streetcar Named Desire",
+        "aliases": [
+          "Streetcar Named Desire"
+        ]
+      },
+      {
+        "id": "film:the servant",
+        "label": "The Servant",
+        "aliases": []
+      },
+      {
+        "id": "film:au hasard balthazar",
+        "label": "Au hasard Balthazar",
+        "aliases": [
+          "Balthazar"
+        ]
+      },
+      {
+        "id": "film:marty",
+        "label": "Marty",
+        "aliases": []
+      },
+      {
+        "id": "film:the lost weekend",
+        "label": "The Lost Weekend",
+        "aliases": []
+      },
+      {
+        "id": "film:wild strawberries",
+        "label": "Wild Strawberries",
+        "aliases": [
+          "Smultronstället",
+          "fresas salvajes",
+          "fraises sauvages",
+          "il posto delle fragole"
+        ]
+      },
+      {
+        "id": "film:high and low",
+        "label": "High and Low",
+        "aliases": []
+      },
+      {
+        "id": "film:a trip to the moon",
+        "label": "A Trip to the Moon",
+        "aliases": [
+          "Trip to the Moon",
+          "Voyage to the Moon",
+          "The Journey to the Moon",
+          "voyage dans la lune",
+          "viaje a la luna",
+          "viagem à lua",
+          "viaggio nella luna",
+          "die reise zum mond"
+        ]
+      },
+      {
+        "id": "film:high noon",
+        "label": "High Noon",
+        "aliases": []
+      },
+      {
+        "id": "film:throne of blood",
+        "label": "Throne of Blood",
+        "aliases": [
+          "The Spider Web Castle"
+        ]
+      },
+      {
+        "id": "film:tokyo story",
+        "label": "Tokyo Story",
+        "aliases": [
+          "Tokyo monogatari"
+        ]
+      },
+      {
+        "id": "film:what ever happened to baby jane",
+        "label": "What Ever Happened to Baby Jane?",
+        "aliases": []
+      },
+      {
+        "id": "film:roundhay garden scene",
+        "label": "Roundhay Garden Scene",
+        "aliases": []
+      },
+      {
+        "id": "film:all quiet on the western front",
+        "label": "All Quiet on the Western Front (1930 film)",
+        "aliases": [
+          "À l'Ouest, rien de nouveau",
+          "sin novedad en el frente",
+          "niente di nuovo sul fronte occidentale",
+          "All Quiet on the Western Front (2022 film)",
+          "Im Westen nichts Neues"
+        ]
+      },
+      {
+        "id": "film:dracula",
+        "label": "Dracula (1931 film)",
+        "aliases": [
+          "Dracula (1958 film)",
+          "Horror of Dracula",
+          "Dracula (2025 French film)",
+          "Dracula (2006 film)",
+          "Dracula (1979 film)",
+          "Dracula (The Dirty Old Man)",
+          "Dracula (1980 film)",
+          "Dracula (2025 Romanian film)"
+        ]
+      },
+      {
+        "id": "film:hiroshima mon amour",
+        "label": "Hiroshima mon amour",
+        "aliases": []
+      },
+      {
+        "id": "film:raja harishchandra",
+        "label": "Raja Harishchandra",
+        "aliases": []
+      },
+      {
+        "id": "film:mr and mrs smith",
+        "label": "Mr. & Mrs. Smith (1941 film)",
+        "aliases": [
+          "Mr. & Mrs. Smith",
+          "mister and missus smith",
+          "sr y sra smith",
+          "señor y señora smith",
+          "mr ms smith",
+          "mr and mrs smith"
+        ]
+      },
+      {
+        "id": "film:black girl",
+        "label": "Black Girl (1966 film)",
+        "aliases": [
+          "La Noire de…"
+        ]
+      },
+      {
+        "id": "film:gilda",
+        "label": "Gilda",
+        "aliases": []
+      },
+      {
+        "id": "film:the hidden fortress",
+        "label": "The Hidden Fortress",
+        "aliases": [
+          "The Three Villains of the Hidden Fortress"
+        ]
+      },
+      {
+        "id": "film:sunrise a song of two humans",
+        "label": "Sunrise: A Song of Two Humans",
+        "aliases": []
+      },
+      {
+        "id": "film:la jetee",
+        "label": "La Jetée",
+        "aliases": []
+      },
+      {
+        "id": "film:invasion of the body snatchers",
+        "label": "Invasion of the Body Snatchers",
+        "aliases": []
+      },
+      {
+        "id": "film:the kiss",
+        "label": "The Kiss (film)",
+        "aliases": [
+          "May Irwin Kiss",
+          "Picture of a Kiss"
+        ]
+      },
+      {
+        "id": "film:the jazz singer",
+        "label": "The Jazz Singer",
+        "aliases": [
+          "el cantante de jazz",
+          "le chanteur de jazz",
+          "il cantante di jazz"
+        ]
+      },
+      {
+        "id": "film:the children s hour",
+        "label": "The Children's Hour",
+        "aliases": []
+      },
+      {
+        "id": "film:the longest day",
+        "label": "The Longest Day",
+        "aliases": [
+          "Le Jour le plus long",
+          "el día más largo",
+          "il giorno più lungo"
+        ]
+      },
+      {
+        "id": "film:the great train robbery",
+        "label": "The Great Train Robbery",
+        "aliases": []
+      },
+      {
+        "id": "film:la grande illusion",
+        "label": "La Grande Illusion",
+        "aliases": [
+          "Grand Illusion",
+          "Grande Illusion"
+        ]
+      },
+      {
+        "id": "film:persepolis",
+        "label": "Persepolis (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:mrs miniver",
+        "label": "Mrs. Miniver",
+        "aliases": [
+          "la señora miniver",
+          "madame miniver"
+        ]
+      },
+      {
+        "id": "film:drakula istanbul da",
+        "label": "Drakula İstanbul'da",
+        "aliases": [
+          "Dracula in Istanbul"
+        ]
+      },
+      {
+        "id": "film:anatomy of a murder",
+        "label": "Anatomy of a Murder",
+        "aliases": []
+      },
+      {
+        "id": "film:the philadelphia story",
+        "label": "The Philadelphia Story",
+        "aliases": []
+      },
+      {
+        "id": "film:strangers on a train",
+        "label": "Strangers on a Train",
+        "aliases": []
+      },
+      {
+        "id": "film:the lady vanishes",
+        "label": "The Lady Vanishes",
+        "aliases": []
+      },
+      {
+        "id": "film:the 39 steps",
+        "label": "The 39 Steps",
+        "aliases": []
+      },
+      {
+        "id": "film:andrei rublev",
+        "label": "Andrei Rublev (film)",
+        "aliases": [
+          "The Passion According to Andrei"
+        ]
+      },
+      {
+        "id": "film:stagecoach",
+        "label": "Stagecoach",
+        "aliases": []
+      },
+      {
+        "id": "film:jules and jim",
+        "label": "Jules and Jim",
+        "aliases": [
+          "Jules et Jim"
+        ]
+      },
+      {
+        "id": "film:the passion of joan of arc",
+        "label": "The Passion of Joan of Arc",
+        "aliases": [
+          "La Passion de Jeanne d'Arc"
+        ]
+      },
+      {
+        "id": "film:dead man",
+        "label": "Dead Man",
+        "aliases": []
+      },
+      {
+        "id": "film:earth",
+        "label": "Earth",
+        "aliases": []
+      },
+      {
+        "id": "film:the man who shot liberty valance",
+        "label": "The Man Who Shot Liberty Valance",
+        "aliases": []
+      },
+      {
+        "id": "film:sanjuro",
+        "label": "Sanjuro",
+        "aliases": []
+      },
+      {
+        "id": "film:notorious",
+        "label": "Notorious",
+        "aliases": [
+          "Notorious (2009 film)"
+        ]
+      },
+      {
+        "id": "film:the killing",
+        "label": "The Killing",
+        "aliases": [
+          "Atraco perfecto",
+          "L'Ultime Razzia"
+        ]
+      },
+      {
+        "id": "film:arsenic and old lace",
+        "label": "Arsenic and Old Lace",
+        "aliases": []
+      },
+      {
+        "id": "film:the shop on main street",
+        "label": "The Shop on Main Street",
+        "aliases": []
+      },
+      {
+        "id": "film:the world of apu",
+        "label": "The World of Apu",
+        "aliases": [
+          "Apur Sansar",
+          "Apur Samsar"
+        ]
+      },
+      {
+        "id": "film:pather panchali",
+        "label": "Pather Panchali",
+        "aliases": []
+      },
+      {
+        "id": "film:you can t take it with you",
+        "label": "You Can't Take It with You",
+        "aliases": []
+      },
+      {
+        "id": "film:the tramp",
+        "label": "The Tramp (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:the best years of our lives",
+        "label": "The Best Years of Our Lives",
+        "aliases": [
+          "los mejores años de nuestra vida",
+          "les plus belles années de notre vie",
+          "i migliori anni della nostra vita"
+        ]
+      },
+      {
+        "id": "film:oliver twist",
+        "label": "Oliver Twist (1948 film)",
+        "aliases": [
+          "Oliver Twist"
+        ]
+      },
+      {
+        "id": "film:umberto d",
+        "label": "Umberto D.",
+        "aliases": []
+      },
+      {
+        "id": "film:the snake pit",
+        "label": "The Snake Pit",
+        "aliases": []
+      },
+      {
+        "id": "film:knife in the water",
+        "label": "Knife in the Water",
+        "aliases": []
+      },
+      {
+        "id": "film:the circus",
+        "label": "The Circus",
+        "aliases": []
+      },
+      {
+        "id": "film:faust",
+        "label": "Faust (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:following",
+        "label": "Following",
+        "aliases": []
+      },
+      {
+        "id": "film:the diary of anne frank",
+        "label": "The Diary of Anne Frank",
+        "aliases": []
+      },
+      {
+        "id": "film:the cranes are flying",
+        "label": "The Cranes Are Flying",
+        "aliases": []
+      },
+      {
+        "id": "film:paths of glory",
+        "label": "Paths of Glory",
+        "aliases": [
+          "Les Sentiers de la gloire",
+          "senderos de gloria",
+          "orizzonti di gloria"
+        ]
+      },
+      {
+        "id": "film:eyes without a face",
+        "label": "Eyes Without a Face",
+        "aliases": [
+          "Les Yeux sans visage"
+        ]
+      },
+      {
+        "id": "film:l arrivee d un train en gare de la ciotat",
+        "label": "L'Arrivée d'un train en gare de La Ciotat",
+        "aliases": [
+          "Arrival of a Train at La Ciotat",
+          "Arrivée d'un train en gare de La Ciotat"
+        ]
+      },
+      {
+        "id": "film:the shop around the corner",
+        "label": "The Shop Around the Corner",
+        "aliases": [
+          "the shop around the corner 1940",
+          "el bazar de las sorpresas",
+          "scrivimi fermo posta",
+          "a loja da esquina"
+        ]
+      },
+      {
+        "id": "film:the battle of algiers",
+        "label": "The Battle of Algiers",
+        "aliases": [
+          "La Bataille d'Alger"
+        ]
+      },
+      {
+        "id": "film:the human condition",
+        "label": "The Human Condition",
+        "aliases": []
+      },
+      {
+        "id": "film:brief encounter",
+        "label": "Brief Encounter",
+        "aliases": []
+      },
+      {
+        "id": "film:man with a movie camera",
+        "label": "Man with a Movie Camera",
+        "aliases": [
+          "Man with the Movie Camera",
+          "The Man With A Movie Camera: Fragments From A Cameraman's Diary"
+        ]
+      },
+      {
+        "id": "film:gaslight",
+        "label": "Gaslight",
+        "aliases": []
+      },
+      {
+        "id": "film:winter light",
+        "label": "Winter Light",
+        "aliases": []
+      },
+      {
+        "id": "film:awaara",
+        "label": "Awaara",
+        "aliases": [
+          "Awara",
+          "Awara Film"
+        ]
+      },
+      {
+        "id": "film:godzilla",
+        "label": "Godzilla (1954 film)",
+        "aliases": [
+          "Godzilla (2014 film)",
+          "Godzilla (1998 film)",
+          "god zilla"
+        ]
+      },
+      {
+        "id": "film:hour of the wolf",
+        "label": "Hour of the Wolf",
+        "aliases": [
+          "Vargtimmen"
+        ]
+      },
+      {
+        "id": "film:nanook of the north",
+        "label": "Nanook of the North",
+        "aliases": []
+      },
+      {
+        "id": "film:beauty and the beast",
+        "label": "Beauty and the Beast (1946 film)",
+        "aliases": [
+          "Beauty and the Beast",
+          "La Bella y la Bestia",
+          "a bela e a fera",
+          "la bella e la bestia",
+          "die schöne und das biest",
+          "belle en het beest",
+          "Beauty and the Beast (1991 film)",
+          "Beauty and the Beast (2017 film)"
+        ]
+      },
+      {
+        "id": "film:fear and desire",
+        "label": "Fear and Desire",
+        "aliases": [
+          "Shape of Fear"
+        ]
+      },
+      {
+        "id": "film:sergeant york",
+        "label": "Sergeant York",
+        "aliases": []
+      },
+      {
+        "id": "film:pride and prejudice",
+        "label": "Pride and Prejudice (1940 film)",
+        "aliases": [
+          "Pride & Prejudice (2005 film)"
+        ]
+      },
+      {
+        "id": "film:zack snyder s justice league",
+        "label": "Zack Snyder's Justice League",
+        "aliases": [
+          "Justice League: Snyder Cut",
+          "Justice League: The Snyder Cut",
+          "Snyder Cut"
+        ]
+      },
+      {
+        "id": "film:laura",
+        "label": "Laura",
+        "aliases": []
+      },
+      {
+        "id": "film:mildred pierce",
+        "label": "Mildred Pierce",
+        "aliases": []
+      },
+      {
+        "id": "film:c mon c mon",
+        "label": "C'mon C'mon (film)",
+        "aliases": [
+          "C'mon C'mon",
+          "Cmon Cmon",
+          "Come On Come On"
+        ]
+      },
+      {
+        "id": "film:holiday inn",
+        "label": "Holiday Inn (film)",
+        "aliases": [
+          "Holiday Inn"
+        ]
+      },
+      {
+        "id": "film:lord of the flies",
+        "label": "Lord of the Flies (1963 film)",
+        "aliases": [
+          "Lord of the Flies",
+          "Il signore delle mosche",
+          "Lord of the Flies (1990 film)"
+        ]
+      },
+      {
+        "id": "film:run silent run deep",
+        "label": "Run Silent, Run Deep",
+        "aliases": []
+      },
+      {
+        "id": "film:the dam busters",
+        "label": "The Dam Busters (film)",
+        "aliases": [
+          "The Dam Busters",
+          "Dambusters",
+          "Dam Busters"
+        ]
+      },
+      {
+        "id": "film:the train",
+        "label": "The Train (1964 film)",
+        "aliases": [
+          "The Train",
+          "Train"
+        ]
+      },
+      {
+        "id": "film:a man escaped",
+        "label": "A Man Escaped",
+        "aliases": [
+          "a man escaped",
+          "un condamne a mort s'est echappe"
+        ]
+      },
+      {
+        "id": "tv:werewolf by night",
+        "label": "Werewolf by Night",
+        "aliases": []
+      },
+      {
+        "id": "film:face off",
+        "label": "Face/Off",
+        "aliases": [
+          "Faceoff"
+        ]
+      },
+      {
+        "id": "film:lock up",
+        "label": "Lock Up",
+        "aliases": []
+      },
+      {
+        "id": "film:stalag 17",
+        "label": "Stalag 17",
+        "aliases": [
+          "stalag xvii",
+          "stalag 17 1953",
+          "infierno en la tierra",
+          "traidor en el infierno",
+          "stalag 17 wilder"
+        ]
+      },
+      {
+        "id": "film:escape from new york",
+        "label": "Escape from New York",
+        "aliases": []
+      },
+      {
+        "id": "film:harry potter and the prisoner of azkaban",
+        "label": "Harry Potter and the Prisoner of Azkaban (film)",
+        "aliases": [
+          "Harry Potter 3",
+          "azkaban",
+          "harry potter y el prisionero de azkaban",
+          "harry potter e il prigioniero di azkaban",
+          "harry potter e o prisioneiro de azkaban"
+        ]
+      },
+      {
+        "id": "film:the dark knight rises",
+        "label": "The Dark Knight Rises",
+        "aliases": [
+          "Batman 3",
+          "Anne Hathaway catwoman",
+          "tdkr",
+          "batman el caballero de la noche asciende",
+          "el caballero oscuro la leyenda renace",
+          "o cavaleiro das trevas ressurge",
+          "il cavaliere oscuro il ritorno",
+          "Dark Knight Rising",
+          "Batman Rises"
+        ]
+      },
+      {
+        "id": "film:the escapist",
+        "label": "The Escapist (2008 film)",
+        "aliases": [
+          "the escapist",
+          "The Escapist",
+          "Escapist"
+        ]
+      },
+      {
+        "id": "film:fortress",
+        "label": "Fortress (1992 film)",
+        "aliases": [
+          "fortress",
+          "Fortress"
+        ]
+      },
+      {
+        "id": "film:the next three days",
+        "label": "The Next Three Days",
+        "aliases": [
+          "Los próximos tres días"
+        ]
+      },
+      {
+        "id": "film:the way back",
+        "label": "The Way Back",
+        "aliases": []
+      },
+      {
+        "id": "film:runaway train",
+        "label": "Runaway Train",
+        "aliases": []
+      },
+      {
+        "id": "film:i am a fugitive from a chain gang",
+        "label": "I Am a Fugitive from a Chain Gang",
+        "aliases": []
+      },
+      {
+        "id": "film:rescue dawn",
+        "label": "Rescue Dawn",
+        "aliases": []
+      },
+      {
+        "id": "film:escape to victory",
+        "label": "Escape to Victory",
+        "aliases": [
+          "Victory"
+        ]
+      },
+      {
+        "id": "film:the defiant ones",
+        "label": "The Defiant Ones",
+        "aliases": []
+      },
+      {
+        "id": "film:the count of monte cristo",
+        "label": "The Count of Monte Cristo (film)",
+        "aliases": [
+          "El conde de Montecristo",
+          "Le Comte de Monte-Cristo",
+          "il conte di montecristo",
+          "il conte di monte cristo"
+        ]
+      },
+      {
+        "id": "film:the shawshank redemption",
+        "label": "The Shawshank Redemption",
+        "aliases": [
+          "Shawshank",
+          "Les Évadés",
+          "Cadena perpetua",
+          "sueños de libertad",
+          "um sonho de liberdade",
+          "le ali della libertà",
+          "die verurteilten"
+        ]
+      },
+      {
+        "id": "film:the great escape",
+        "label": "The Great Escape",
+        "aliases": [
+          "la grande fuga"
+        ]
+      },
+      {
+        "id": "film:chicken run",
+        "label": "Chicken Run",
+        "aliases": []
+      },
+      {
+        "id": "film:escape plan",
+        "label": "Escape Plan",
+        "aliases": [
+          "Exit Plan"
+        ]
+      },
+      {
+        "id": "film:the rock",
+        "label": "The Rock",
+        "aliases": [
+          "La Roca"
+        ]
+      },
+      {
+        "id": "film:con air",
+        "label": "Con Air",
+        "aliases": []
+      },
+      {
+        "id": "film:cool hand luke",
+        "label": "Cool Hand Luke",
+        "aliases": []
+      },
+      {
+        "id": "film:o brother where art thou",
+        "label": "O Brother, Where Art Thou?",
+        "aliases": [
+          "O Brother, Where Are Thou?",
+          "O Brother, Where Are You?"
+        ]
+      },
+      {
+        "id": "film:starred up",
+        "label": "Starred Up",
+        "aliases": []
+      },
+      {
+        "id": "film:paddington 2",
+        "label": "Paddington 2",
+        "aliases": [
+          "P:2",
+          "Paddington:2 (India Only)"
+        ]
+      },
+      {
+        "id": "film:respiro",
+        "label": "Respiro",
+        "aliases": []
+      },
+      {
+        "id": "film:seduced and abandoned",
+        "label": "Seduced and Abandoned",
+        "aliases": [
+          "seduced and abandoned",
+          "sedotta e abbandonata"
+        ]
+      },
+      {
+        "id": "film:la terra trema",
+        "label": "La Terra Trema",
+        "aliases": [
+          "la terra trema"
+        ]
+      },
+      {
+        "id": "film:terraferma",
+        "label": "Terraferma",
+        "aliases": []
+      },
+      {
+        "id": "film:nuovomondo",
+        "label": "Nuovomondo",
+        "aliases": [
+          "nuovomondo",
+          "golden door"
+        ]
+      },
+      {
+        "id": "film:the star maker",
+        "label": "The Star Maker (1995 film)",
+        "aliases": [
+          "l'uomo delle stelle",
+          "the star maker",
+          "The Star Maker"
+        ]
+      },
+      {
+        "id": "film:il bell antonio",
+        "label": "Il bell'Antonio",
+        "aliases": [
+          "il bell'antonio",
+          "bell'antonio"
+        ]
+      },
+      {
+        "id": "film:cinema paradiso",
+        "label": "Cinema Paradiso",
+        "aliases": [
+          "Nuovo cinema Paradiso"
+        ]
+      },
+      {
+        "id": "film:malena",
+        "label": "Malèna",
+        "aliases": []
+      },
+      {
+        "id": "film:il postino the postman",
+        "label": "Il Postino: The Postman",
+        "aliases": [
+          "Il Postino",
+          "Postino: The Postman",
+          "the postman"
+        ]
+      },
+      {
+        "id": "film:the leopard",
+        "label": "The Leopard",
+        "aliases": [
+          "gattopardo",
+          "el gatopardo",
+          "le guépard",
+          "o leopardo",
+          "der leopard",
+          "il gattopardo"
+        ]
+      },
+      {
+        "id": "film:l avventura",
+        "label": "L'Avventura",
+        "aliases": [
+          "Avventura",
+          "a aventura"
+        ]
+      },
+      {
+        "id": "film:stromboli",
+        "label": "Stromboli (film)",
+        "aliases": [
+          "stromboli",
+          "Stromboli"
+        ]
+      },
+      {
+        "id": "film:indiana jones and the dial of destiny",
+        "label": "Indiana Jones and the Dial of Destiny",
+        "aliases": [
+          "Dial of Destiny",
+          "Indiana Jones 5",
+          "Indiana Jones V"
+        ]
+      },
+      {
+        "id": "film:the big blue",
+        "label": "The Big Blue",
+        "aliases": [
+          "Le Grand Bleu"
+        ]
+      },
+      {
+        "id": "film:kaos",
+        "label": "Kaos (film)",
+        "aliases": []
+      },
+      {
+        "id": "film:salvatore giuliano",
+        "label": "Salvatore Giuliano (film)",
+        "aliases": [
+          "salvatore giuliano",
+          "Salvatore Giuliano"
+        ]
+      },
+      {
+        "id": "film:everybody s fine",
+        "label": "Everybody's Fine (1990 film)",
+        "aliases": [
+          "stanno tutti bene",
+          "everybody's fine",
+          "Everybody's Fine",
+          "Everybody's Fine 2009"
+        ]
+      },
+      {
+        "id": "film:baaria",
+        "label": "Baarìa (film)",
+        "aliases": [
+          "baaria",
+          "baarìa",
+          "Baarìa",
+          "Baaria"
+        ]
+      },
+      {
+        "id": "film:fire at sea",
+        "label": "Fire at Sea",
+        "aliases": [
+          "fire at sea",
+          "fuocoammare"
+        ]
+      },
+      {
+        "id": "film:sicilian ghost story",
+        "label": "Sicilian Ghost Story",
+        "aliases": [
+          "sicilian ghost story"
+        ]
+      },
+      {
+        "id": "film:who s that knocking at my door",
+        "label": "Who's That Knocking at My Door",
+        "aliases": [
+          "who's that knocking at my door"
+        ]
+      },
+      {
+        "id": "film:boxcar bertha",
+        "label": "Boxcar Bertha",
+        "aliases": [
+          "boxcar bertha"
+        ]
+      },
+      {
+        "id": "film:the last waltz",
+        "label": "The Last Waltz",
+        "aliases": [
+          "the last waltz"
+        ]
+      },
+      {
+        "id": "film:italianamerican",
+        "label": "Italianamerican",
+        "aliases": []
+      },
+      {
+        "id": "film:no direction home",
+        "label": "No Direction Home",
+        "aliases": []
+      },
+      {
+        "id": "film:rolling thunder revue a bob dylan story by martin scorsese",
+        "label": "Rolling Thunder Revue: A Bob Dylan Story by Martin Scorsese",
+        "aliases": [
+          "Rolling Thunder Revue"
+        ]
+      },
+      {
+        "id": "film:shine a light",
+        "label": "Shine a Light (film)",
+        "aliases": [
+          "shine a light",
+          "Shine a Light"
+        ]
+      },
+      {
+        "id": "film:george harrison living in the material world",
+        "label": "George Harrison: Living in the Material World",
+        "aliases": [
+          "george harrison living in the material world"
+        ]
+      },
+      {
+        "id": "film:life lessons",
+        "label": "Life Lessons",
+        "aliases": []
+      },
+      {
+        "id": "film:the big shave",
+        "label": "The Big Shave",
+        "aliases": []
+      },
+      {
+        "id": "film:taxi driver",
+        "label": "Taxi Driver",
+        "aliases": [
+          "taxi driver 1976",
+          "taxi driver movie",
+          "taxi driver scorsese"
+        ]
+      },
+      {
+        "id": "film:shutter island",
+        "label": "Shutter Island",
+        "aliases": [
+          "shutter island 2010",
+          "la isla siniestra",
+          "ilha do medo",
+          "isla siniestra"
+        ]
+      },
+      {
+        "id": "film:the aviator",
+        "label": "The Aviator",
+        "aliases": [
+          "the aviator 2004",
+          "el aviador",
+          "l'aviateur",
+          "o aviador",
+          "the aviatior"
+        ]
+      },
+      {
+        "id": "film:hugo",
+        "label": "Hugo",
+        "aliases": [
+          "Hugo Cabret",
+          "la invención de hugo cabret",
+          "a invenção de hugo cabret",
+          "hugo 2011"
+        ]
+      },
+      {
+        "id": "film:cape fear",
+        "label": "Cape Fear",
+        "aliases": [
+          "Cape Fear (1962 film)"
+        ]
+      },
+      {
+        "id": "film:the age of innocence",
+        "label": "The Age of Innocence",
+        "aliases": []
+      },
+      {
+        "id": "film:the last temptation of christ",
+        "label": "The Last Temptation of Christ",
+        "aliases": []
+      },
+      {
+        "id": "film:silence",
+        "label": "Silence",
+        "aliases": [
+          "Silencio",
+          "Silence 2016"
+        ]
+      },
+      {
+        "id": "film:the king of comedy",
+        "label": "The King of Comedy",
+        "aliases": []
+      },
+      {
+        "id": "film:alice doesn t live here anymore",
+        "label": "Alice Doesn't Live Here Anymore",
+        "aliases": []
+      },
+      {
+        "id": "film:the color of money",
+        "label": "The Color of Money",
+        "aliases": []
+      },
+      {
+        "id": "film:new york new york",
+        "label": "New York, New York",
+        "aliases": []
+      },
+      {
+        "id": "film:after hours",
+        "label": "After Hours",
+        "aliases": []
+      },
+      {
+        "id": "film:kundun",
+        "label": "Kundun",
+        "aliases": []
+      },
+      {
+        "id": "film:bringing out the dead",
+        "label": "Bringing Out the Dead",
+        "aliases": []
+      },
+      {
+        "id": "film:lady in cement",
+        "label": "Lady in Cement",
+        "aliases": [
+          "lady in cement"
+        ]
+      },
+      {
+        "id": "film:tony arzenta",
+        "label": "Tony Arzenta",
+        "aliases": [
+          "tony arzenta",
+          "big guns"
+        ]
+      },
+      {
+        "id": "film:tony",
+        "label": "Tony (2009 film)",
+        "aliases": [
+          "tony (2009)",
+          "Tony"
+        ]
+      },
+      {
+        "id": "film:toni erdmann",
+        "label": "Toni Erdmann",
+        "aliases": []
+      },
+      {
+        "id": "film:iron man",
+        "label": "Iron Man",
+        "aliases": [
+          "Iron Man 1",
+          "ironman"
+        ]
+      },
+      {
+        "id": "film:iron man 2",
+        "label": "Iron Man 2",
+        "aliases": []
+      },
+      {
+        "id": "film:iron man 3",
+        "label": "Iron Man 3",
+        "aliases": [
+          "Iron Man Three",
+          "ironman3",
+          "hombre de hierro 3",
+          "homem de ferro 3"
+        ]
+      },
+      {
+        "id": "film:saturday night fever",
+        "label": "Saturday Night Fever",
+        "aliases": [
+          "saturday nite fever",
+          "snf",
+          "fiebre del sábado noche",
+          "fiebre de sábado por la noche",
+          "la fièvre du samedi soir",
+          "la febbre del sabato sera",
+          "os embalos de sábado à noite",
+          "nur samstag nacht"
+        ]
+      },
+      {
+        "id": "film:staying alive",
+        "label": "Staying Alive",
+        "aliases": [
+          "staying alive"
+        ]
+      },
+      {
+        "id": "film:west side story",
+        "label": "West Side Story",
+        "aliases": [
+          "West Side Story 1961",
+          "amor sin barreras 1961",
+          "amor sublime amor 1961",
+          "west side story original",
+          "West Side Story (2021 film)"
+        ]
+      },
+      {
+        "id": "film:green book",
+        "label": "Green Book",
+        "aliases": []
+      },
+      {
+        "id": "film:tony takitani",
+        "label": "Tony Takitani",
+        "aliases": [
+          "tony takitani"
+        ]
+      },
+      {
+        "id": "film:tony rome",
+        "label": "Tony Rome",
+        "aliases": [
+          "tony rome"
+        ]
+      },
+      {
+        "id": "film:the avengers",
+        "label": "The Avengers",
+        "aliases": [
+          "Avengers",
+          "Marvel's The Avengers",
+          "Avengers Assemble",
+          "Marvel Avengers Assemble",
+          "Avengers 1",
+          "Los Vengadores",
+          "the avengers 2012",
+          "the avengers os vingadores",
+          "les avengers"
+        ]
+      },
+      {
+        "id": "film:avengers age of ultron",
+        "label": "Avengers: Age of Ultron",
+        "aliases": [
+          "Age of Ultron",
+          "Avengers 2",
+          "AOU",
+          "L'Ère d'Ultron",
+          "los vengadores la era de ultrón",
+          "vengadores era de ultron",
+          "vingadores era de ultron",
+          "era de ultron",
+          "avengers ultron",
+          "The Avengers 2",
+          "The Avengers2"
+        ]
+      },
+      {
+        "id": "film:avengers infinity war",
+        "label": "Avengers: Infinity War",
+        "aliases": [
+          "Infinity War",
+          "Avengers 3",
+          "Vengadores: Infinity War",
+          "Avengers La guerre de l'infini",
+          "avengers three",
+          "avengers iw",
+          "los vengadores infinity war",
+          "infinity wars",
+          "avengers infinity wars"
+        ]
+      },
+      {
+        "id": "film:avengers endgame",
+        "label": "Avengers: Endgame",
+        "aliases": [
+          "Endgame",
+          "Avengers 4",
+          "Vengadores: Endgame",
+          "Vingadores Ultimato",
+          "los vengadores endgame",
+          "End Game"
+        ]
+      },
+      {
+        "id": "film:gigli",
+        "label": "Gigli",
+        "aliases": [
+          "gigli"
+        ]
+      },
+      {
+        "id": "film:knox goes away",
+        "label": "Knox Goes Away",
+        "aliases": [
+          "knox goes away"
+        ]
+      },
+      {
+        "id": "film:stand up guys",
+        "label": "Stand Up Guys",
+        "aliases": [
+          "stand up guys"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 57,
+      "v": 1,
+      "start": "t_film",
+      "questions": [
+        {
+          "text": "Name a gangster movie. Fuggedaboutit.",
+          "short": "A gangster movie",
+          "seconds": 25,
+          "accept": [
+            "film:Q335160",
+            "film:Q618499",
+            "film:Q524997",
+            "film:Q15732802",
+            "film:xk57-a-bittersweet-life",
+            "film:Q47703",
+            "film:Q184768",
+            "film:Q202326",
+            "film:Q47075",
+            "film:Q42047",
+            "film:Q220910",
+            "film:Q29057443",
+            "film:Q206388",
+            "film:Q738456",
+            "film:Q270351",
+            "film:Q108525",
+            "film:Q939176",
+            "film:Q841335",
+            "film:Q1010099",
+            "film:xk57-the-long-good-friday",
+            "film:xk57-gangs-of-wasseypur",
+            "film:Q104123",
+            "film:Q911520",
+            "film:Q851095",
+            "film:Q154581",
+            "film:Q172975",
+            "film:Q329448",
+            "film:Q468033",
+            "film:Q16971610",
+            "film:Q17182571",
+            "film:Q60614686",
+            "film:Q130142",
+            "film:Q752017",
+            "film:xk57-layer-cake",
+            "film:Q220741",
+            "film:Q894172",
+            "film:Q1199902",
+            "film:Q1199222",
+            "film:Q607337",
+            "film:Q241085",
+            "film:Q1130705",
+            "film:Q72962",
+            "film:xk57-sexy-beast",
+            "film:xk57-capone",
+            "film:Q253901",
+            "film:Q27751",
+            "film:Q181776",
+            "film:Q714057",
+            "film:xk57-a-better-tomorrow",
+            "film:Q1141746",
+            "film:xk57-married-to-the-mob",
+            "film:xk57-the-sicilian",
+            "film:xk57-new-jack-city",
+            "film:Q775586",
+            "film:Q12125426",
+            "film:xk57-kill-the-irishman",
+            "film:xk57-mobsters",
+            "film:Q1209853",
+            "film:Q63198576",
+            "film:Q1339178",
+            "film:xk57-deewaar",
+            "film:Q7426859",
+            "film:xk57-romanzo-criminale",
+            "film:xk57-hoodlum",
+            "film:xk57-billy-bathgate",
+            "film:xk57-the-cotton-club",
+            "film:Q327332",
+            "film:Q605453",
+            "film:Q684470",
+            "film:xk57-mickey-blue-eyes",
+            "film:Q1425639",
+            "film:xk57-gotti",
+            "film:xk57-the-many-saints-of-newark",
+            "film:Q460664",
+            "film:Q279057",
+            "film:xk57-gomorrah-film",
+            "film:Q42198",
+            "film:Q896103",
+            "film:Q898461",
+            "film:Q261923",
+            "film:Q244931",
+            "film:Q1542944",
+            "film:Q786038"
+          ],
+          "obvious": [
+            "film:Q47703",
+            "film:Q47075"
+          ],
+          "top": [
+            "Snatch",
+            "Le Samouraï",
+            "Angels with Dirty Faces",
+            "John Wick",
+            "A Bittersweet Life",
+            "The Godfather",
+            "The Godfather Part II",
+            "The Godfather Part III"
+          ],
+          "obviousName": "The Godfather",
+          "hint": "Guy Ritchie made plenty."
+        },
+        {
+          "text": "Tell me a movie about a real-life criminal. Based on a true story.",
+          "short": "A real-life criminal",
+          "seconds": 25,
+          "accept": [
+            "film:Q799202",
+            "film:xf-bernie-film",
+            "film:Q432526",
+            "film:xk57-10-rillington-place",
+            "film:xk57-carlos-2010-film",
+            "film:xk57-vallanzasca-angels-of-evil",
+            "film:Q42047",
+            "film:Q1392744",
+            "film:Q208108",
+            "film:Q631515",
+            "film:Q270351",
+            "film:Q181776",
+            "film:Q329448",
+            "film:Q16971610",
+            "film:Q29057443",
+            "film:xk57-capone",
+            "film:xk57-escobar-paradise-lost",
+            "film:xk57-loving-pablo",
+            "film:Q509913",
+            "film:Q738456",
+            "film:Q459057",
+            "film:Q458656",
+            "film:xf-bronson-film",
+            "film:Q18811617",
+            "film:Q241085",
+            "film:Q48671183",
+            "film:Q28369564",
+            "film:xk57-hustlers",
+            "film:Q3077738",
+            "film:xk57-kill-the-irishman",
+            "film:xk57-gotti",
+            "film:xk57-the-iceman-2012-film",
+            "film:xk57-the-traitor-2019-film",
+            "film:xk57-kidnapping-mr-heineken",
+            "film:xk57-mesrine",
+            "film:xk57-chopper-film",
+            "film:xk57-in-cold-blood",
+            "film:Q463615",
+            "film:Q9013673",
+            "film:Q766427",
+            "film:Q19872548",
+            "film:Q54812267",
+            "film:xk57-boston-strangler-2023-film",
+            "film:Q218172",
+            "film:Q496316",
+            "film:Q220910",
+            "film:Q66316924",
+            "film:Q253901",
+            "film:Q596965",
+            "film:Q174699",
+            "film:Q12125426",
+            "film:Q27751",
+            "film:Q42198",
+            "film:Q141336617",
+            "film:Q27958188",
+            "film:Q1157491",
+            "film:Q106590131",
+            "film:Q27888445",
+            "film:Q33256085",
+            "film:Q3138900",
+            "film:Q322206"
+          ],
+          "obvious": [
+            "film:Q208108",
+            "film:Q42047"
+          ],
+          "top": [
+            "Badlands",
+            "Bernie",
+            "The Sugarland Express",
+            "10 Rillington Place",
+            "Carlos",
+            "Vallanzasca – Angels of Evil",
+            "Goodfellas",
+            "The Wolf of Wall Street"
+          ],
+          "obviousName": "Catch Me If You Can",
+          "says": {
+            "film:Q47075": "Made up. Tony Montana never existed.",
+            "film:Q47703": "Made up. The Corleones never existed.",
+            "film:Q104123": "Made up. Nobody real in it."
+          },
+          "hint": "DiCaprio played a few."
+        },
+        {
+          "text": "Give me a movie that's mostly in black and white. No colour. Fine.",
+          "short": "Mostly black and white",
+          "seconds": 25,
+          "accept": [
+            "film:Q132689",
+            "film:Q163038",
+            "film:Q220780",
+            "film:Q483941",
+            "film:Q24815",
+            "film:Q2345",
+            "film:Q201293",
+            "film:Q190086",
+            "film:Q651923",
+            "film:Q100736066",
+            "film:Q73093591",
+            "film:Q27959455",
+            "film:Q171861",
+            "film:Q3337646",
+            "film:Q55402791",
+            "film:Q1051023",
+            "film:Q204191",
+            "film:Q105702",
+            "film:Q272860",
+            "film:Q731310",
+            "film:Q603162",
+            "film:Q1218959",
+            "film:Q192115",
+            "film:Q639481",
+            "film:Q319061",
+            "film:Q270510",
+            "film:Q193570",
+            "film:Q211372",
+            "film:Q177922",
+            "film:Q309048",
+            "film:Q546829",
+            "film:Q151895",
+            "film:Q151599",
+            "film:Q45602",
+            "film:Q109116",
+            "film:Q238211",
+            "film:Q374172",
+            "film:Q189540",
+            "film:Q135465",
+            "film:Q18407",
+            "film:Q172837",
+            "film:Q12018",
+            "film:Q217189",
+            "film:Q695255",
+            "film:Q466101",
+            "film:Q1550266",
+            "film:Q11618",
+            "film:Q747877",
+            "film:Q158023",
+            "film:Q15087230",
+            "film:Q51834363",
+            "film:Q913440",
+            "film:Q623051",
+            "film:Q913311",
+            "film:Q1125566",
+            "film:Q214723",
+            "film:Q850159",
+            "film:Q271830",
+            "film:Q478209",
+            "film:Q221462",
+            "film:Q204212",
+            "film:Q200299",
+            "film:Q676039",
+            "film:Q1132629",
+            "film:Q228186",
+            "film:Q721146",
+            "film:Q1345583",
+            "film:Q1130084",
+            "film:xk57-in-cold-blood",
+            "film:Q431873",
+            "film:Q875904",
+            "film:Q866120",
+            "film:Q208632",
+            "film:Q180098",
+            "film:Q816038",
+            "film:Q59551547"
+          ],
+          "obvious": [
+            "film:Q483941",
+            "film:Q132689"
+          ],
+          "top": [
+            "Casablanca",
+            "Psycho",
+            "Raging Bull",
+            "Schindler's List",
+            "Citizen Kane",
+            "12 Angry Men",
+            "Roman Holiday",
+            "Some Like It Hot"
+          ],
+          "obviousName": "Schindler's List",
+          "says": {
+            "film:Q193695": "Only Kansas is. Oz is in full colour.",
+            "film:Q108839994": "Only some scenes. Most of it is colour.",
+            "film:Q190525": "Only some scenes. Most of it is colour.",
+            "film:Q729794": "It starts that way. Then the colour comes in.",
+            "film:Q979196": "The 1998 remake is in colour."
+          }
+        },
+        {
+          "text": "Give me a movie about a prison escape. Dig faster.",
+          "short": "A prison escape",
+          "seconds": 25,
+          "accept": [
+            "film:Q223887",
+            "film:Q281480",
+            "film:Q1356753",
+            "film:Q403033",
+            "film:Q102448",
+            "film:Q189330",
+            "film:xk57-the-escapist-2008-film",
+            "film:xf-escape-from-pretoria",
+            "film:xk57-fortress-1992-film",
+            "film:Q263930",
+            "film:Q470336",
+            "film:Q575778",
+            "film:Q192409",
+            "film:Q1137213",
+            "film:Q944624",
+            "film:xf-rescue-dawn",
+            "film:Q696122",
+            "film:Q1063525",
+            "film:Q839596",
+            "film:Q172241",
+            "film:Q496316",
+            "film:Q596965",
+            "film:Q110354",
+            "film:Q156401",
+            "film:Q196685",
+            "film:xk57-a-man-escaped",
+            "film:Q174699",
+            "film:Q216720",
+            "film:Q607910",
+            "film:Q684150",
+            "film:Q1113049",
+            "film:Q501874",
+            "film:xf-starred-up",
+            "film:Q27590871"
+          ],
+          "obvious": [
+            "film:Q172241"
+          ],
+          "top": [
+            "Face/Off",
+            "Lock Up",
+            "Stalag 17",
+            "Escape from New York",
+            "Harry Potter and the Prisoner of Azkaban",
+            "The Dark Knight Rises",
+            "The Escapist",
+            "Escape from Pretoria"
+          ],
+          "obviousName": "The Shawshank Redemption",
+          "says": {
+            "film:toy-story-3": "A daycare, not a prison.",
+            "film:Q208263": "Nobody escapes in that one."
+          }
+        },
+        {
+          "text": "What's a movie set in Sicily? Hot. Dusty. Fine.",
+          "short": "Set in Sicily",
+          "seconds": 25,
+          "accept": [
+            "film:Q19322",
+            "film:xk57-the-traitor-2019-film",
+            "film:Q949186",
+            "film:xk57-seduced-and-abandoned",
+            "film:xk57-la-terra-trema",
+            "film:Q3843065",
+            "film:Q165183",
+            "film:Q594490",
+            "film:xk57-nuovomondo",
+            "film:xk57-the-star-maker-1995-film",
+            "film:xk57-il-bell-antonio",
+            "film:Q47703",
+            "film:Q184768",
+            "film:Q202326",
+            "film:Q464032",
+            "film:Q745973",
+            "film:Q258647",
+            "film:xk57-the-sicilian",
+            "film:Q1365174",
+            "film:Q596623",
+            "film:Q514531",
+            "film:xk57-stromboli-film",
+            "film:Q24278982",
+            "film:Q517239",
+            "film:Q1024937",
+            "film:xk57-salvatore-giuliano-film",
+            "film:xk57-everybody-s-fine-1990-film",
+            "film:xk57-baar-a-film",
+            "film:Q15839083",
+            "film:xk57-fire-at-sea",
+            "film:xk57-sicilian-ghost-story"
+          ],
+          "obvious": [
+            "film:Q47703"
+          ],
+          "top": [
+            "Johnny Stecchino",
+            "The Traitor",
+            "Respiro",
+            "Seduced and Abandoned",
+            "La Terra Trema",
+            "Mafioso",
+            "One Hundred Steps",
+            "Terraferma"
+          ],
+          "obviousName": "The Godfather",
+          "says": {
+            "film:Q25136757": "Northern Italy. Sicily's the island at the bottom.",
+            "film:Q128518": "Rome, not Sicily.",
+            "film:Q188850": "That's Greece.",
+            "film:Q390052": "Further north. No Sicily."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a movie directed by Martin Scorsese. Long movies ahead.",
+          "short": "Directed by Martin Scorsese",
+          "seconds": 25,
+          "accept": [
+            "film:xk57-who-s-that-knocking-at-my-door",
+            "film:xk57-boxcar-bertha",
+            "film:xk57-the-last-waltz",
+            "film:Q738533",
+            "film:Q1760695",
+            "film:Q63565898",
+            "film:xk57-shine-a-light-film",
+            "film:xk57-george-harrison-living-in-the-material-world",
+            "film:Q17144771",
+            "film:Q2005061",
+            "film:Q172975",
+            "film:Q47221",
+            "film:Q1392744",
+            "film:Q42047",
+            "film:Q210364",
+            "film:Q154581",
+            "film:Q201924",
+            "film:Q206576",
+            "film:Q220780",
+            "film:Q220910",
+            "film:Q501995",
+            "film:Q29057443",
+            "film:Q66316924",
+            "film:Q1125442",
+            "film:Q841335",
+            "film:Q646031",
+            "film:Q18811634",
+            "film:Q1122281",
+            "film:Q916431",
+            "film:Q470916",
+            "film:Q743367",
+            "film:Q846209",
+            "film:Q944291",
+            "film:Q599013"
+          ],
+          "obvious": [
+            "film:Q42047"
+          ],
+          "top": [
+            "Who's That Knocking at My Door",
+            "Boxcar Bertha",
+            "The Last Waltz",
+            "Italianamerican",
+            "No Direction Home",
+            "Rolling Thunder Revue: A Bob Dylan Story by Martin Scorsese",
+            "Shine a Light",
+            "George Harrison: Living in the Material World"
+          ],
+          "obviousName": "Goodfellas",
+          "says": {
+            "film:Q104123": "That one's Tarantino.",
+            "film:Q47703": "That's Coppola.",
+            "film:Q206388": "That's Sergio Leone."
+          },
+          "closed": true
+        },
+        {
+          "text": "What's a movie whose main character is named Tony? Say his name.",
+          "short": "The main character is Tony",
+          "seconds": 25,
+          "accept": [
+            "film:xk57-lady-in-cement",
+            "film:xk57-tony-arzenta",
+            "film:xk57-tony-2009-film",
+            "film:Q23838395",
+            "film:Q47075",
+            "marvel:iron-man",
+            "marvel:iron-man-2",
+            "marvel:iron-man-3",
+            "film:Q47654",
+            "film:xk57-staying-alive",
+            "film:Q273704",
+            "film:Q48673898",
+            "film:xk57-tony-takitani",
+            "film:xk57-tony-rome",
+            "marvel:the-avengers",
+            "marvel:avengers-age-of-ultron",
+            "marvel:avengers-infinity-war",
+            "marvel:avengers-endgame"
+          ],
+          "obvious": [
+            "film:Q47075"
+          ],
+          "top": [
+            "Lady in Cement",
+            "Tony Arzenta",
+            "Tony",
+            "Toni Erdmann",
+            "Scarface",
+            "Iron Man",
+            "Iron Man 2",
+            "Iron Man 3"
+          ],
+          "obviousName": "Scarface",
+          "says": {
+            "marvel:spider-man-homecoming": "He's in it, but it's Peter Parker's movie.",
+            "marvel:captain-america-civil-war": "He's big in it, but it's Captain America's movie."
+          },
+          "closed": true
+        },
+        {
+          "text": "Name a movie where Al Pacino plays a gangster. Roll the credits.",
+          "short": "Pacino plays a gangster",
+          "seconds": 25,
+          "accept": [
+            "film:xk57-gigli",
+            "film:xk57-knox-goes-away",
+            "film:Q47703",
+            "film:Q184768",
+            "film:Q202326",
+            "film:Q47075",
+            "film:Q939176",
+            "film:Q738456",
+            "film:Q29057443",
+            "film:Q1209853",
+            "film:xk57-stand-up-guys"
+          ],
+          "obvious": [
+            "film:Q47703",
+            "film:Q47075"
+          ],
+          "top": [
+            "Gigli",
+            "Knox Goes Away",
+            "The Godfather",
+            "The Godfather Part II",
+            "The Godfather Part III",
+            "Scarface",
+            "Carlito's Way",
+            "Donnie Brasco"
+          ],
+          "obviousName": "The Godfather",
+          "says": {
+            "film:Q42198": "He's the cop in that one.",
+            "film:Q657079": "He's the cop in that one.",
+            "film:Q321561": "A retired colonel. No gangster.",
+            "film:Q42047": "No Pacino in that one.",
+            "film:Q220910": "No Pacino in that one.",
+            "film:Q47221": "No Pacino in that one.",
+            "film:Q224647": "He plays the Devil. Close, but no.",
+            "film:Q635632": "A casino owner. Not a gangster.",
+            "film:Q458656": "A bank robber. Not a gangster.",
+            "film:xk57-city-hall": "He plays the mayor. Not a gangster."
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      ],
+      "route": [
+        "film:Q220910",
+        "film:Q631515",
+        "film:Q163038",
+        "film:Q156401",
+        "film:Q464032",
+        "film:Q1392744",
+        "marvel:iron-man",
+        "film:Q47703"
+      ],
+      "routeNames": [
+        "Casino",
+        "Blow",
+        "Psycho",
+        "Chicken Run",
+        "Cinema Paradiso",
+        "The Wolf of Wall Street",
+        "Iron Man",
+        "The Godfather"
+      ]
+    }
+  }
+}

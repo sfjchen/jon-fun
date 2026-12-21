@@ -1,0 +1,34 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 148,
+  "sourceDate": "2026-12-21",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q762",
+        "prompt": "In Disney's Tangled, Rapunzel's hair is 70 feet (21 m) long. At the speed real human hair grows, how long would it take to get that long?",
+        "unit": "years",
+        "answer": 140,
+        "source": "Disney Animation; Amer. Acad. of Dermatology"
+      },
+      {
+        "id": "q779",
+        "prompt": "How much would the standard iPhone 17 weigh if it were made of solid gold?",
+        "unit": "pounds",
+        "answer": 3.5,
+        "source": "Apple tech specs; CRC Handbook",
+        "qualifier": "Pure gold, solid all the way through, in the exact shape of the phone."
+      },
+      {
+        "id": "q764",
+        "prompt": "Kids can write to Santa at postcode H0H 0H0, and Canada Post's elves write back. How many letters does Santa get in a year?",
+        "unit": "letters",
+        "answer": 1000000,
+        "source": "Canada Post, Santa Letter-writing Program",
+        "qualifier": "Kids from all around the world write in, not just Canadians."
+      }
+    ]
+  }
+}

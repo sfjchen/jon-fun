@@ -1,0 +1,328 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 24,
+  "sourceDate": "2026-12-21",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "airports-per-person",
+          "name": "Airports per person",
+          "definition": "Airports and airfields for each million residents within about 120 km.",
+          "legend": [
+            "0 per million people",
+            "130 per million people or more"
+          ],
+          "source": "OurAirports and GHSL",
+          "licence": "public domain and CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "poppy",
+            "name": "Poppy fields",
+            "definition": "Share of the land harvested for poppy seed, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.29% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "names-mary",
+            "name": "Towns with María or Mary in the name",
+            "definition": "Share of the towns and villages within about 50 km with María, Maria, Marie or Mary in their names.",
+            "legend": [
+              "0% of towns",
+              "0.96% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "airports-per-person",
+            "name": "Airports per person",
+            "definition": "Airports and airfields for each million residents within about 120 km.",
+            "legend": [
+              "0 per million people",
+              "130 per million people or more"
+            ],
+            "source": "OurAirports and GHSL",
+            "licence": "public domain and CC BY 4.0"
+          },
+          {
+            "id": "night-lights",
+            "name": "Lights at night",
+            "definition": "How bright the land is at night, seen from space, 2024, on a scale of 0 to 63.",
+            "legend": [
+              "0",
+              "46 or more"
+            ],
+            "source": "Harmonized DMSP and VIIRS night lights (Li et al. 2020, Scientific Data), 2024",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "rapeseed",
+          "name": "Rapeseed fields",
+          "definition": "Share of the land harvested for rapeseed (canola), 2020.",
+          "legend": [
+            "0% of the land",
+            "15% of the land or more"
+          ],
+          "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "rapeseed",
+            "name": "Rapeseed fields",
+            "definition": "Share of the land harvested for rapeseed (canola), 2020.",
+            "legend": [
+              "0% of the land",
+              "15% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "peppermint",
+            "name": "Peppermint fields",
+            "definition": "Share of the land harvested for peppermint, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.96% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "n2o-chemicals",
+            "name": "Nitrous oxide from chemical plants",
+            "definition": "Tonnes a year of nitrous oxide from chemical plants making nitric and adipic acid (EDGAR sector CHE), for each square kilometre, 2024.",
+            "legend": [
+              "0 tonnes per km²",
+              "0.0024 tonnes per km² or more"
+            ],
+            "source": "EDGAR 2025 GHG, European Commission JRC",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-uralic-languages",
+            "name": "Uralic languages (one location each)",
+            "definition": "Glottolog marks each language at one location, however widely people use it. This map covers the Uralic family (Finnish, Estonian, Hungarian, Sami). Taller columns mean more distinct languages per 10,000 km², smoothed over about 120 km.",
+            "legend": [
+              "0 per 10,000 km²",
+              "0.32 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "shrubland",
+          "name": "Land covered by shrubland",
+          "definition": "Share of the land under shrubs, 2021.",
+          "legend": [
+            "0%",
+            "100%"
+          ],
+          "source": "ESA WorldCover 2021",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "shrubland",
+            "name": "Land covered by shrubland",
+            "definition": "Share of the land under shrubs, 2021.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "ESA WorldCover 2021",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "growing-season-temperature",
+            "name": "Temperature in the growing season",
+            "definition": "Average temperature during the growing season, 1981-2010.",
+            "legend": [
+              "2.8 °C",
+              "32 °C"
+            ],
+            "source": "CHELSA V2.1 (gst)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "barley",
+            "name": "Barley fields",
+            "definition": "Share of the land harvested for barley, 2020.",
+            "legend": [
+              "0% of the land",
+              "14% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "melonseed",
+            "name": "Melonseed fields",
+            "definition": "Share of the land harvested for melonseed, 2020.",
+            "legend": [
+              "0% of the land",
+              "1.4% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "rivers",
+          "name": "Length of large rivers",
+          "definition": "Kilometres of large river for each 10,000 km² (smoothed over about 50 km).",
+          "legend": [
+            "0 km per 10,000 km²",
+            "200 km per 10,000 km² or more"
+          ],
+          "source": "Natural Earth",
+          "licence": "public domain"
+        },
+        "choices": [
+          {
+            "id": "all-spices",
+            "name": "Spice gardens",
+            "definition": "Share of the land harvested for spices: pepper, cloves, cinnamon, nutmeg, vanilla, ginger, anise, allspice and others, 2020 (a field harvested twice counts twice).",
+            "legend": [
+              "0% of the land",
+              "1.6% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "temperature-range",
+            "name": "Gap between summer highs and winter lows",
+            "definition": "The hottest month's average high minus the coldest month's average low, 1981-2010.",
+            "legend": [
+              "7.8 °C",
+              "57 °C"
+            ],
+            "source": "CHELSA V2.1 (bio7)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "rivers",
+            "name": "Length of large rivers",
+            "definition": "Kilometres of large river for each 10,000 km² (smoothed over about 50 km).",
+            "legend": [
+              "0 km per 10,000 km²",
+              "200 km per 10,000 km² or more"
+            ],
+            "source": "Natural Earth",
+            "licence": "public domain"
+          },
+          {
+            "id": "melonetc",
+            "name": "Melon fields",
+            "definition": "Share of the land harvested for melons (other than watermelons), 2020.",
+            "legend": [
+              "0% of the land",
+              "0.28% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "named-caves",
+          "name": "Number of caves",
+          "definition": "Caves in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+          "legend": [
+            "0 per 10,000 km²",
+            "5.2 per 10,000 km² or more"
+          ],
+          "source": "GeoNames",
+          "licence": "CC BY 4.0"
+        },
+        "choices": [
+          {
+            "id": "named-caves",
+            "name": "Number of caves",
+            "definition": "Caves in the GeoNames gazetteer, for each 10,000 km² (smoothed over about 80 km). Some countries are mapped in more detail than others.",
+            "legend": [
+              "0 per 10,000 km²",
+              "5.2 per 10,000 km² or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-siouan-languages",
+            "name": "Siouan languages (one location each)",
+            "definition": "Glottolog marks each language at one location, however widely people use it. This map covers the Siouan family (Lakota, Dakota, Crow). Taller columns mean more distinct languages per 10,000 km², smoothed over about 120 km.",
+            "legend": [
+              "0 per 10,000 km²",
+              "0.18 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "lang-trans-new-guinea-languages",
+            "name": "Trans-New Guinea languages (one location each)",
+            "definition": "Glottolog marks each language at one location, however widely people use it. This map covers the Trans-New Guinea family of New Guinea's highlands. Taller columns mean more distinct languages per 10,000 km², smoothed over about 120 km.",
+            "legend": [
+              "0 per 10,000 km²",
+              "14 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "bean",
+            "name": "Bean fields",
+            "definition": "Share of the land harvested for dry beans, 2020.",
+            "legend": [
+              "0% of the land",
+              "8.7% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      }
+    ]
+  }
+}

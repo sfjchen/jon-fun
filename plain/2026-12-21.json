@@ -1,0 +1,473 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 65,
+  "sourceDate": "2026-12-21",
+  "sourceUrl": "https://playplain.app/archive/65",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How many senses are humans traditionally said to have?",
+        "reveal": "Round 1 · Body & Mind\nHow many senses are humans traditionally said to have?\nThe answer\n5 senses\nScientists now count many more, such as balance, body position, temperature and pain."
+      },
+      {
+        "prompt": "In what year did the Chernobyl nuclear disaster happen?",
+        "reveal": "Round 2 · Famous Moments\nIn what year did the Chernobyl nuclear disaster happen?\nThe answer\n1986\nThe explosion happened early on 26 April 1986 during a safety test."
+      },
+      {
+        "prompt": "How many stripes are on the flag of the United States?",
+        "reveal": "Round 3 · Everyday Numbers\nHow many stripes are on the flag of the United States?\nThe answer\n13 stripes\nThe 13 stripes stand for the 13 original colonies."
+      },
+      {
+        "prompt": "Which Asian country has the oldest population?",
+        "reveal": "Round 4 · Median Age in Asia · Golden Round\nWhich Asian country has the oldest population?\nTarget 49\nBest answer\nJapan\nDialed\n49",
+        "answerTable": {
+          "puzzleId": "2026-12-21",
+          "roundIndex": 3,
+          "categoryId": "asia-median-age",
+          "answers": [
+            {
+              "id": "jpn",
+              "name": "Japan",
+              "value": 49,
+              "tier": "dialed",
+              "points": 100,
+              "aka": [
+                "Nippon",
+                "Nihon"
+              ]
+            },
+            {
+              "id": "kor",
+              "name": "South Korea",
+              "value": 44.5,
+              "tier": "warm",
+              "points": 82,
+              "aka": [
+                "Republic of Korea",
+                "ROK",
+                "S Korea"
+              ]
+            },
+            {
+              "id": "twn",
+              "name": "Taiwan",
+              "value": 43.5,
+              "tier": "warm",
+              "points": 79,
+              "aka": [
+                "Republic of China",
+                "Chinese Taipei",
+                "ROC",
+                "Formosa"
+              ]
+            },
+            {
+              "id": "tha",
+              "name": "Thailand",
+              "value": 39.7,
+              "tier": "warm",
+              "points": 66,
+              "aka": [
+                "Siam"
+              ]
+            },
+            {
+              "id": "chn",
+              "name": "China",
+              "value": 39.1,
+              "tier": "warm",
+              "points": 64,
+              "aka": [
+                "PRC",
+                "People's Republic of China",
+                "Mainland China"
+              ]
+            },
+            {
+              "id": "cyp",
+              "name": "Cyprus",
+              "value": 37.8,
+              "tier": "warm",
+              "points": 60
+            },
+            {
+              "id": "geo",
+              "name": "Georgia",
+              "value": 36.8,
+              "tier": "warm",
+              "points": 56
+            },
+            {
+              "id": "prk",
+              "name": "North Korea",
+              "value": 36,
+              "tier": "cold",
+              "points": 54,
+              "aka": [
+                "DPRK",
+                "Democratic People's Republic of Korea",
+                "N Korea"
+              ]
+            },
+            {
+              "id": "arm",
+              "name": "Armenia",
+              "value": 35.8,
+              "tier": "cold",
+              "points": 53
+            },
+            {
+              "id": "sgp",
+              "name": "Singapore",
+              "value": 35.1,
+              "tier": "cold",
+              "points": 51
+            },
+            {
+              "id": "kwt",
+              "name": "Kuwait",
+              "value": 34.5,
+              "tier": "cold",
+              "points": 50
+            },
+            {
+              "id": "qat",
+              "name": "Qatar",
+              "value": 33.2,
+              "tier": "cold",
+              "points": 46
+            },
+            {
+              "id": "irn",
+              "name": "Iran",
+              "value": 32.9,
+              "tier": "cold",
+              "points": 45,
+              "aka": [
+                "Persia",
+                "Islamic Republic of Iran"
+              ]
+            },
+            {
+              "id": "bhr",
+              "name": "Bahrain",
+              "value": 32.9,
+              "tier": "cold",
+              "points": 45
+            },
+            {
+              "id": "lka",
+              "name": "Sri Lanka",
+              "value": 32.8,
+              "tier": "cold",
+              "points": 45,
+              "aka": [
+                "Ceylon"
+              ]
+            },
+            {
+              "id": "aze",
+              "name": "Azerbaijan",
+              "value": 32.6,
+              "tier": "cold",
+              "points": 44
+            },
+            {
+              "id": "tur",
+              "name": "Turkey",
+              "value": 32.5,
+              "tier": "cold",
+              "points": 44,
+              "aka": [
+                "Türkiye"
+              ]
+            },
+            {
+              "id": "vnm",
+              "name": "Vietnam",
+              "value": 32.4,
+              "tier": "cold",
+              "points": 44
+            },
+            {
+              "id": "brn",
+              "name": "Brunei",
+              "value": 31.8,
+              "tier": "cold",
+              "points": 42,
+              "aka": [
+                "Brunei Darussalam"
+              ]
+            },
+            {
+              "id": "are",
+              "name": "United Arab Emirates",
+              "value": 31.2,
+              "tier": "cold",
+              "points": 41,
+              "aka": [
+                "UAE"
+              ]
+            },
+            {
+              "id": "mdv",
+              "name": "Maldives",
+              "value": 31.1,
+              "tier": "cold",
+              "points": 40
+            },
+            {
+              "id": "mys",
+              "name": "Malaysia",
+              "value": 30.1,
+              "tier": "cold",
+              "points": 38
+            },
+            {
+              "id": "idn",
+              "name": "Indonesia",
+              "value": 29.8,
+              "tier": "cold",
+              "points": 37
+            },
+            {
+              "id": "kaz",
+              "name": "Kazakhstan",
+              "value": 29.5,
+              "tier": "cold",
+              "points": 36
+            },
+            {
+              "id": "mmr",
+              "name": "Myanmar",
+              "value": 29.5,
+              "tier": "cold",
+              "points": 36,
+              "aka": [
+                "Burma"
+              ]
+            },
+            {
+              "id": "btn",
+              "name": "Bhutan",
+              "value": 29.4,
+              "tier": "cold",
+              "points": 36
+            },
+            {
+              "id": "omn",
+              "name": "Oman",
+              "value": 29.3,
+              "tier": "cold",
+              "points": 36
+            },
+            {
+              "id": "sau",
+              "name": "Saudi Arabia",
+              "value": 29.2,
+              "tier": "cold",
+              "points": 36,
+              "aka": [
+                "KSA"
+              ]
+            },
+            {
+              "id": "isr",
+              "name": "Israel",
+              "value": 29.1,
+              "tier": "cold",
+              "points": 35
+            },
+            {
+              "id": "lbn",
+              "name": "Lebanon",
+              "value": 28.3,
+              "tier": "cold",
+              "points": 33
+            },
+            {
+              "id": "ind",
+              "name": "India",
+              "value": 28.1,
+              "tier": "cold",
+              "points": 33,
+              "aka": [
+                "Bharat"
+              ]
+            },
+            {
+              "id": "uzb",
+              "name": "Uzbekistan",
+              "value": 26.9,
+              "tier": "cold",
+              "points": 30
+            },
+            {
+              "id": "mng",
+              "name": "Mongolia",
+              "value": 26.8,
+              "tier": "cold",
+              "points": 30
+            },
+            {
+              "id": "tkm",
+              "name": "Turkmenistan",
+              "value": 26.2,
+              "tier": "cold",
+              "points": 29
+            },
+            {
+              "id": "khm",
+              "name": "Cambodia",
+              "value": 25.8,
+              "tier": "cold",
+              "points": 28,
+              "aka": [
+                "Kampuchea"
+              ]
+            },
+            {
+              "id": "bgd",
+              "name": "Bangladesh",
+              "value": 25.3,
+              "tier": "cold",
+              "points": 27,
+              "aka": [
+                "East Pakistan"
+              ]
+            },
+            {
+              "id": "phl",
+              "name": "Philippines",
+              "value": 25.3,
+              "tier": "cold",
+              "points": 27
+            },
+            {
+              "id": "kgz",
+              "name": "Kyrgyzstan",
+              "value": 25.1,
+              "tier": "cold",
+              "points": 26,
+              "aka": [
+                "Kyrgyz Republic",
+                "Kirghizia"
+              ]
+            },
+            {
+              "id": "npl",
+              "name": "Nepal",
+              "value": 24.7,
+              "tier": "cold",
+              "points": 25
+            },
+            {
+              "id": "jor",
+              "name": "Jordan",
+              "value": 24.3,
+              "tier": "miss",
+              "points": 25
+            },
+            {
+              "id": "lao",
+              "name": "Laos",
+              "value": 24.3,
+              "tier": "miss",
+              "points": 25,
+              "aka": [
+                "Lao PDR",
+                "Lao People's Democratic Republic"
+              ]
+            },
+            {
+              "id": "syr",
+              "name": "Syria",
+              "value": 22.2,
+              "tier": "miss",
+              "points": 21,
+              "aka": [
+                "Syrian Arab Republic"
+              ]
+            },
+            {
+              "id": "tjk",
+              "name": "Tajikistan",
+              "value": 21.9,
+              "tier": "miss",
+              "points": 20
+            },
+            {
+              "id": "tls",
+              "name": "East Timor",
+              "value": 21,
+              "tier": "miss",
+              "points": 18,
+              "aka": [
+                "Timor-Leste"
+              ]
+            },
+            {
+              "id": "irq",
+              "name": "Iraq",
+              "value": 20.3,
+              "tier": "miss",
+              "points": 17
+            },
+            {
+              "id": "pak",
+              "name": "Pakistan",
+              "value": 20.3,
+              "tier": "miss",
+              "points": 17
+            },
+            {
+              "id": "pse",
+              "name": "Palestine",
+              "value": 19.8,
+              "tier": "miss",
+              "points": 16,
+              "aka": [
+                "State of Palestine",
+                "Palestinian territories"
+              ]
+            },
+            {
+              "id": "yem",
+              "name": "Yemen",
+              "value": 18.2,
+              "tier": "miss",
+              "points": 14
+            },
+            {
+              "id": "afg",
+              "name": "Afghanistan",
+              "value": 16.9,
+              "tier": "miss",
+              "points": 12
+            }
+          ],
+          "counts": {
+            "dialed": 1,
+            "close": 0,
+            "warm": 6,
+            "cold": 32,
+            "miss": 10
+          }
+        }
+      },
+      {
+        "prompt": "How much does an adult male African elephant weigh?",
+        "reveal": "Round 5 · Body & Mind\nHow much does an adult male African elephant weigh?\nThe answer\n6 t\nAn adult male African elephant weighs about as much as five or six cars."
+      },
+      {
+        "prompt": "What is the fastest speed ever recorded standing on a skateboard?",
+        "reveal": "Round 6 · Sport by Numbers\nWhat is the fastest speed ever recorded standing on a skateboard?\nThe answer\n152 km/h\nSpain's Diego Poncelet set the record in September 2026 on a mountain road in Quebec, Canada, beating a mark that had stood since 2017."
+      },
+      {
+        "prompt": "How many official languages does South Africa have?",
+        "reveal": "Round 7 · Everyday Numbers · Finale\nHow many official languages does South Africa have?\nThe answer\n12 languages\nSouth African Sign Language became the newest one in 2023."
+      }
+    ]
+  }
+}

@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 68,
+  "sourceDate": "2026-12-21",
+  "sourceUrl": "https://crowdict.com/archive/68",
+  "payload": {
+    "prompts": [
+      {
+        "id": "cake-kind",
+        "text": "Name a kind of cake",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Chocolate",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Cheesecake",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Carrot",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Vanilla",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Red velvet",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Pound",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Angel food",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Birthday",
+            "band": 1
+          },
+          {
+            "aid": 17,
+            "canonical": "Ice cream",
+            "band": 1
+          },
+          {
+            "aid": 51,
+            "canonical": "Strawberry shortcake",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.275
+          ],
+          [
+            1,
+            0.08
+          ],
+          [
+            2,
+            0.08
+          ],
+          [
+            4,
+            0.08
+          ],
+          [
+            3,
+            0.075
+          ]
+        ],
+        "others": 0.41
+      },
+      {
+        "id": "city-in-england",
+        "text": "Name a city or large town in England",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "London",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Manchester",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Liverpool",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Birmingham",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Oxford",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Bristol",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Newcastle upon Tyne",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Cambridge",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "York",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Bath",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.517
+          ],
+          [
+            2,
+            0.11
+          ],
+          [
+            3,
+            0.095
+          ],
+          [
+            1,
+            0.045
+          ],
+          [
+            7,
+            0.035
+          ]
+        ],
+        "others": 0.198
+      },
+      {
+        "id": "school-subject",
+        "text": "Name a school subject",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Math",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "English",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Science",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "History",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Art",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Physical Education",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Music",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Geography",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Social Studies",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Reading",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.245
+          ],
+          [
+            1,
+            0.14
+          ],
+          [
+            2,
+            0.125
+          ],
+          [
+            3,
+            0.08
+          ],
+          [
+            5,
+            0.04
+          ]
+        ],
+        "others": 0.37
+      },
+      {
+        "id": "bowie-song",
+        "text": "Name a song by singer David Bowie",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Space Oddity",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Heroes",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Let's Dance",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Changes",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Under Pressure",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Life on Mars?",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Starman",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Ziggy Stardust",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Rebel Rebel",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Fame",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.15
+          ],
+          [
+            2,
+            0.12
+          ],
+          [
+            1,
+            0.115
+          ],
+          [
+            4,
+            0.07
+          ],
+          [
+            3,
+            0.06
+          ]
+        ],
+        "others": 0.485
+      },
+      {
+        "id": "chemical-element-symbol-one-letter",
+        "text": "Name a chemical element whose symbol is a single letter",
+        "category": "body",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Oxygen",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Hydrogen",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Carbon",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Nitrogen",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Sulfur",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Potassium",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Iodine",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Phosphorus",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Fluorine",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Uranium",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.24
+          ],
+          [
+            0,
+            0.235
+          ],
+          [
+            2,
+            0.22
+          ],
+          [
+            3,
+            0.065
+          ],
+          [
+            6,
+            0.045
+          ]
+        ],
+        "others": 0.195
+      },
+      {
+        "id": "will-ferrell-film",
+        "text": "Name a movie starring Will Ferrell",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Elf",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Anchorman: The Legend of Ron Burgundy",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Step Brothers",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Talladega Nights: The Ballad of Ricky Bobby",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Old School",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "The Other Guys",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Blades of Glory",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Daddy's Home",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Megamind",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "A Night at the Roxbury",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.3
+          ],
+          [
+            1,
+            0.18
+          ],
+          [
+            2,
+            0.15
+          ],
+          [
+            3,
+            0.08
+          ],
+          [
+            4,
+            0.04
+          ]
+        ],
+        "others": 0.25
+      },
+      {
+        "id": "beyonce-song",
+        "text": "Name a Beyoncé song",
+        "category": "music",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Single Ladies",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Crazy in Love",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Halo",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Irreplaceable",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Texas Hold 'Em",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Formation",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Drunk in Love",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Run the World (Girls)",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Cuff It",
+            "band": 1
+          },
+          {
+            "aid": 35,
+            "canonical": "7/11",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.187
+          ],
+          [
+            2,
+            0.123
+          ],
+          [
+            0,
+            0.104
+          ],
+          [
+            3,
+            0.049
+          ],
+          [
+            5,
+            0.049
+          ]
+        ],
+        "others": 0.488
+      },
+      {
+        "id": "tree-kind",
+        "text": "Name a kind of tree",
+        "category": "body",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Oak",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Pine",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Maple",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Palm",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "Apple",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Willow",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Birch",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Cedar",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Cherry",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Redwood",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.215
+          ],
+          [
+            1,
+            0.17
+          ],
+          [
+            2,
+            0.115
+          ],
+          [
+            5,
+            0.065
+          ],
+          [
+            9,
+            0.045
+          ]
+        ],
+        "others": 0.39
+      },
+      {
+        "id": "famous-athlete",
+        "text": "Name a well-known athlete",
+        "category": "sport",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Michael Jordan",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "LeBron James",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "Tom Brady",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Serena Williams",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Lionel Messi",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Cristiano Ronaldo",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Tiger Woods",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Kobe Bryant",
+            "band": 1
+          },
+          {
+            "aid": 17,
+            "canonical": "Stephen Curry",
+            "band": 1
+          },
+          {
+            "aid": 65,
+            "canonical": "Patrick Mahomes",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.12
+          ],
+          [
+            3,
+            0.09
+          ],
+          [
+            6,
+            0.065
+          ],
+          [
+            4,
+            0.045
+          ],
+          [
+            1,
+            0.04
+          ]
+        ],
+        "others": 0.64
+      },
+      {
+        "id": "famous-bear",
+        "text": "Name a famous bear from books, films or TV",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Winnie-the-Pooh",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Yogi Bear",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Smokey Bear",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Paddington",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Baloo",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Fozzie Bear",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Ted",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Po",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Care Bears",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Berenstain Bears",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.41
+          ],
+          [
+            3,
+            0.18
+          ],
+          [
+            5,
+            0.08
+          ],
+          [
+            1,
+            0.06
+          ],
+          [
+            2,
+            0.03
+          ]
+        ],
+        "others": 0.24
+      }
+    ],
+    "boardVersion": "0e782ce145ec"
+  }
+}
