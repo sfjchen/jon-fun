@@ -3137,6 +3137,13 @@
   }
 }
 
+[data-puzzle-id='ski-country'] :is(.bijection-blob-b, .bijection-strip-slot-b) .bijection-card {
+  font-size: min(var(--text-base), 4.1vw);
+}
+[data-puzzle-id='ski-country'] :is(.bijection-blob-b, .bijection-strip-slot-b) .bijection-card-text {
+  text-align: center;
+}
+
 [data-puzzle-id='solstice-to-solstice'] .tile-header-explanation {
   display: none;
 }
