@@ -1,0 +1,39 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 66,
+  "sourceDate": "2026-12-22",
+  "sourceUrl": "https://playplain.app/archive/66",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year was Google founded?",
+        "reveal": "Round 1 · Guess the Year\nIn what year was Google founded?\nThe answer\n1998\nGoogle's story began in 1995 at Stanford University."
+      },
+      {
+        "prompt": "How many hours are in a normal year?",
+        "reveal": "Round 2 · Everyday Numbers\nHow many hours are in a normal year?\nThe answer\n8,760 hours\nThat’s 365 × 24. A leap year has 24 more (8,784), and a normal year is 525,600 minutes, the number in the musical Rent’s song “Seasons of Love”."
+      },
+      {
+        "prompt": "How many people live in Russia, according to the UN?",
+        "reveal": "Round 3 · Body & People\nHow many people live in Russia, according to the UN?\nThe answer\n143M people\nThe UN expects Russia's population to shrink by about a sixth over the next 50 years."
+      },
+      {
+        "prompt": "How long is an Olympic swimming pool?",
+        "reveal": "Round 4 · Sport by Numbers · Golden Round\nHow long is an Olympic swimming pool?\nThe answer\n50 m\nShort-course pools are 25 metres long, exactly half."
+      },
+      {
+        "prompt": "How much does hair on your head grow in a month?",
+        "reveal": "Round 5 · Body & Mind\nHow much does hair on your head grow in a month?\nThe answer\n1 cm\nScalp hair can grow anywhere from about 0.6 to 3.4 cm in a month."
+      },
+      {
+        "prompt": "How much does an ordinary wooden pencil weigh?",
+        "reveal": "Round 6 · Everyday Numbers\nHow much does an ordinary wooden pencil weigh?\nThe answer\n7.5 g\nA mechanical pencil, with its plastic or metal body, usually weighs several times as much."
+      },
+      {
+        "prompt": "What was the average life expectancy at birth in the world in 2023?",
+        "reveal": "Round 7 · Body & People · Finale\nWhat was the average life expectancy at birth in the world in 2023?\nThe answer\n73 years\nGlobal life expectancy has more than doubled since 1900, when it was about 32 years."
+      }
+    ]
+  }
+}

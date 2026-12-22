@@ -1,0 +1,156 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 914,
+  "sourceDate": "2026-12-22",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December22.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-22-perzy",
+        "title": "A Globe of Goop",
+        "name": "Vienna, Austria",
+        "orangeText": "Home of the Habsburg court until 1918.",
+        "showTriviaPicture": "./assets/December22/globe1.jpeg",
+        "credit": "schneekugel.at",
+        "p2": "./assets/December22/globe1.jpeg",
+        "c2": "schneekugel.at",
+        "p3": "./assets/December22/globe2.jpeg",
+        "c3": "Original Wiener Schneekugel Museum",
+        "p4": "./assets/December22/globe3.jpeg",
+        "c4": "Original Wiener Schneekugel Museum",
+        "lat": 48.2082,
+        "lng": 16.3738,
+        "labelLat": 50,
+        "labelLng": 140,
+        "trivia": "Erwin Perzy, born ~1876 in Vienna, Austria. He made a living building and repairing surgical tools for doctors. In ~1900, Erwin was trying to figure out how to brighten an operating room. Surgeons used gas lamps, which were bright, but gave off fumes. Electric bulbs were relatively new, but they were too dim. At the time, shoemakers sometimes used a glass globe, filled with water, and then shined a light through it to focus the light on their work.(p)Erwin took one of these globes, and he added tiny particles to the water, hoping they would reflect light. First he tried glass shavings. They sank straight to the bottom. So then he tried semolina (a coarse flour), from his mother's kitchen. The flour was not reflective. Not even a little.(p)But, he was entranced. He watched the little white particles slowly drift down to the bottom of the globe. It looked like snow.(p)On his workbench he had a tiny model of the Basilica of Mariazell (a famous Austrian church), which he had made for a friend. He dropped it into the globe, shook it up, and watched it again. Erwin had made a snow globe.(p)He and his brother Ludwig went into business together. For decades, they only made churches. After World War II, Erwin's son turned them into a Christmas thing, and started shipping them to America. The Perzy family is still making snow globes in Vienna today. This year, they'll sell ~200,000 of them.",
+        "sources": [
+          "https://schneekugel.at/geschichte/",
+          "https://www.schirn.de/en/schirnmag/interview-snowglobe-vienna-erwin-perzy-interviews-en/",
+          "https://www.post.at/en/p/z/commemorative-stamp-october-snow-globe",
+          "https://www.wko.at/gruendung/sabine-perzy"
+        ]
+      },
+      {
+        "id": "2026-12-22-literacy",
+        "title": "The Lantern Teachers",
+        "name": "Havana, Cuba",
+        "orangeText": "Founded by the Spanish in 1519.",
+        "showTriviaPicture": "./assets/December22/cuba1.jpeg",
+        "credit": "Warren K. Leffler / Library of Congress",
+        "p2": "./assets/December22/cuba1.jpeg",
+        "c2": "Warren K. Leffler / Library of Congress",
+        "p3": "./assets/December22/cuba2.jpeg",
+        "c3": "Maxence / CC BY-SA 2.0",
+        "p4": "./assets/December22/cuba2.jpeg",
+        "c4": "Maxence / CC BY-SA 2.0",
+        "p5": "./assets/December22/cuba2.jpeg",
+        "c5": "Maxence / CC BY-SA 2.0",
+        "lat": 23.1136,
+        "lng": -82.3666,
+        "labelLat": 36,
+        "labelLng": -120,
+        "trivia": "In the 1950s, ~25% of Cuba's population was illiterate. In the countryside, many farming families lived miles from the nearest school, and their illiteracy rate was much higher. In 1960, Fidel Castro announced that Cuba was going to teach everyone to read ... in one year. 1961. (p)Cuba didn't have anywhere near enough teachers for this task. They recruited teenagers to help. ~100,000 young people volunteered. Some of them were as young as 10. They were given some training, a uniform, teaching supplies, and a lantern. Then they left their homes and went to live with families in the countryside.(p)During the day, the children helped their host families work on the farms. In the evenings, by the light of their lanterns, the children became the teachers. For many of these adults, it was the first time in their lives that anyone had tried to teach them how to read or write.(p)More volunteers signed up ... factory workers, professionals, and ordinary citizens teaching their neighbors. In all, more than a quarter of a million people became teachers in 1961. And they taught ~707,000 Cubans how to read and write.(p)Today, December 22, 1961, a huge crowd of these volunteers gathered in Havana to celebrate. The official count showed the illiteracy rate had dropped from 25% to 3.9%.(n)(n)One of the final assignments for the adult students was to write a letter to Castro. For many of the people who wrote them, it was the first letter they'd ever written.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Cuban_literacy_campaign",
+          "https://havanatimes.org/features/a-unique-chapter-from-cubas-history/",
+          "https://daily.jstor.org/rosa-hernandez-acosta-on-the-cuban-literacy-campaign/"
+        ]
+      },
+      {
+        "id": "2026-12-22-woolworth",
+        "title": "Useless Little Pieces of Glass",
+        "name": "Lancaster, Pennsylvania, USA",
+        "orangeText": "In the heart of Pennsylvania's Amish country.",
+        "showTriviaPicture": "./assets/December22/frank1.jpeg",
+        "credit": "J. J. Oade / National Magazine",
+        "p2": "./assets/December22/frank2.jpeg",
+        "c2": "Woolworths Museum",
+        "p3": "./assets/December22/frank2.jpeg",
+        "c3": "Woolworths Museum",
+        "p4": "./assets/December22/frank3.jpeg",
+        "c4": "Woolworths Museum",
+        "p5": "./assets/December22/frank3.jpeg",
+        "c5": "Woolworths Museum",
+        "lat": 40.0397,
+        "lng": -76.3044,
+        "labelLat": 28,
+        "labelLng": -55,
+        "trivia": "Frank Woolworth, born April 13, 1852, in Rodman, New York. He grew up on a farm, but Frank did not love farming. He wanted to become a merchant. At 20, he volunteered to work, for free, at a dry goods store so he could learn the business. (p)One day, the store experimented with putting a bunch of unsold stuff on a counter and selling everything for 5 cents. It was a huge success. Frank wondered if an entire store could operate this way. In 1879, Frank borrowed $300 and opened his own 5-cent store in Utica, New York. It failed. A few months later, he tried again in Lancaster, Pennsylvania. This time, it worked.(p)In 1880, a salesman offered Frank some hand-blown glass Christmas ornaments from Germany. People mostly decorated their Christmas trees with apples, nuts, and live candles (what could go wrong?). Frank didn't think Americans would spend money on little pieces of glass that served no practical purpose. But the salesman offered to take back whatever didn't sell, so Frank bought $25 worth. 2 days later, they were all sold.(p)The next year, Frank ordered more. He sold out again. The useless little pieces of glass became the most profitable thing Woolworth's sold, ever. In 1890, Frank ordered hundreds of thousands. By 1901, Frank was importing more than half of all the toys and Christmas ornaments made in the world.(n)(n)Christmas had become so important to Woolworth's business that, in 1899, Frank introduced Christmas bonuses to keep his employees happy. He gave them $5 for every year they had worked for him.",
+        "sources": [
+          "https://woolworthsmuseum.co.uk/xmasdecs.htm",
+          "https://woolworthsmuseum.co.uk/1890sBuyingTrip.html",
+          "https://blogs.loc.gov/inside_adams/2022/05/nickels-dimes-fw-woolworth/"
+        ]
+      },
+      {
+        "id": "2026-12-22-paulus",
+        "title": "Falling for a Living",
+        "name": "Hanau, Germany",
+        "orangeText": "Birthplace of the Brothers Grimm.",
+        "showTriviaPicture": "./assets/December22/kathe1.jpeg",
+        "credit": "Stadtarchiv Nürnberg",
+        "p2": "./assets/December22/kathe1.jpeg",
+        "c2": "Stadtarchiv Nürnberg",
+        "p3": "./assets/December22/kathe1.jpeg",
+        "c3": "Stadtarchiv Nürnberg",
+        "p4": "./assets/December22/kathe2.jpeg",
+        "c4": "Unknown / Public domain",
+        "p5": "./assets/December22/kathe2.jpeg",
+        "c5": "Unknown / Public domain",
+        "lat": 50.1328,
+        "lng": 8.9169,
+        "labelLat": 30,
+        "labelLng": 25,
+        "trivia": "Käthe Paulus, born December 22, 1868, in Zellhausen, Germany. She grew up in a poor family and learned to make a living as a seamstress. When she was 20, she met a professional balloonist named Hermann Lattemann. They fell in love, and Käthe started making and repairing his balloons and parachutes. Hermann taught her how to fly, and in 1891, they had a little boy.(p)In 1893, Käthe became Germany's first female parachutist. She and Hermann traveled across Europe, performing stunts in front of thousands of spectators. In 1894, Hermann attempted a stunt in which his balloon was supposed to collapse into a parachute ... it didn't work. Käthe was in the air when she watched him fall to his death. The following year, their son died of an illness.(p)Käthe grieved. Eventually, she went back to performing. One of her signature stunts was to jump from a balloon, open her parachute, detach it, free fall, then open a reserve chute and float to the ground. Over her career, she made more than 500 balloon ascents and ~150 parachute jumps. Thousands of people would come to see her stunts.(p)Käthe made major improvements to parachute design. At the time, they were cumbersome, and exposed lines could become tangled. Käthe figured out how to carefully fold the parachute and its lines into a compact package that could be opened when needed ... in other words, she invented the packed parachute, an early version of what we use today.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/K%C3%A4the_Paulus",
+          "https://de.wikipedia.org/wiki/K%C3%A4the_Paulus"
+        ]
+      },
+      {
+        "id": "2026-12-22-creppy",
+        "title": "The Nana Benz",
+        "name": "Lomé, Togo",
+        "orangeText": "Togo's capital sits right on the border with Ghana.",
+        "showTriviaPicture": "./assets/December22/rose1.jpeg",
+        "credit": "AndeyWiki / CC0",
+        "p2": "./assets/December22/rose1.jpeg",
+        "c2": "AndeyWiki / CC0",
+        "p3": "./assets/December22/rose2.jpeg",
+        "c3": "Alexander Sarlay / CC BY-SA 3.0",
+        "p4": "./assets/December22/rose2.jpeg",
+        "c4": "Alexander Sarlay / CC BY-SA 3.0",
+        "p5": "./assets/December22/rose3.jpeg",
+        "c5": "Francisco Anzola / CC BY 2.0",
+        "lat": 6.1319,
+        "lng": 1.2228,
+        "labelLat": 18,
+        "labelLng": 85,
+        "trivia": "Dede Rose Creppy, born December 22, 1934, in Aneho, Togo. As a young woman, Rose began selling fabrics. At the time, much of the beautiful, colorful fabric worn by West African women was manufactured in Europe. Rose was part of a group of Togolese women who realized that the designs they were buying were what a European thought African women wanted ...(p)Rose and her group negotiated exclusive rights to sell particular designs. They advised the manufacturers on colors and patterns, and gave the fabrics names that often conveyed messages about love, marriage, money, and independence.(p)One design, featuring birds flying out of a cage, was called \"You go, I go.\" If a husband was going to go out for fun, well, his wife could too. By the 1970s, merchants were coming to Lomé from across West and Central Africa to buy fabrics from these women. They became known as the Nana Benz ... \"Nana\" (respectful term for an older woman) and \"Benz\" because they drove Mercedes-Benz cars.(p)The Nana Benz began to bring their own designs for the factories to produce. A single woman could have the exclusive rights to sell her designs across a huge market. Between 1976 and 1984, the Nana Benz controlled ~40% of Togo's informal commercial sector.(p)Just how wealthy were these women? When Togo hosted international events and needed luxury cars to transport visiting dignitaries, the government would borrow them from the Nana Benz.",
+        "sources": [
+          "https://theconversation.com/la-reine-du-textile-maman-creppy-est-decedee-la-derniere-des-legendaires-commercantes-de-tissus-wax-dafrique-de-louest-a-laisse-sa-marque-208140",
+          "https://kolaking.substack.com/p/textile-queen-maman-creppy-has-died",
+          "https://en.wikipedia.org/wiki/Nana_Benz"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-22-perzy",
+      "2026-12-22-literacy",
+      "2026-12-22-woolworth",
+      "2026-12-22-paulus",
+      "2026-12-22-creppy"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

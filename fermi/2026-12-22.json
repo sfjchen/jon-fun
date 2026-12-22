@@ -1,0 +1,33 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 149,
+  "sourceDate": "2026-12-22",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q56",
+        "prompt": "In 2023, how many real Christmas trees did Americans buy?",
+        "unit": "trees",
+        "answer": 21500000,
+        "source": "National Christmas Tree Association, 2023"
+      },
+      {
+        "id": "q774",
+        "prompt": "How many times is the name \"Kevin\" said in Home Alone (1990)?",
+        "unit": "times",
+        "answer": 33,
+        "source": "Home Alone transcript, Scraps from the Loft",
+        "qualifier": "Counting every character who says it, shouts included."
+      },
+      {
+        "id": "q716",
+        "prompt": "How many Ferrero Rocher chocolates would it take to weigh as much as a Ferrari 296 GTB?",
+        "unit": "chocolates",
+        "answer": 118000,
+        "source": "Ferrari 296 GTB specs and Ferrero label"
+      }
+    ]
+  }
+}

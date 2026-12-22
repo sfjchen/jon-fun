@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 69,
+  "sourceDate": "2026-12-22",
+  "sourceUrl": "https://crowdict.com/archive/69",
+  "payload": {
+    "prompts": [
+      {
+        "id": "shark-species",
+        "text": "Name a species of shark",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Great white",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Hammerhead",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Tiger",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Bull",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Whale shark",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Mako",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Nurse",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Megalodon",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Reef",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Blue",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.42
+          ],
+          [
+            1,
+            0.165
+          ],
+          [
+            2,
+            0.09
+          ],
+          [
+            3,
+            0.065
+          ],
+          [
+            4,
+            0.055
+          ]
+        ],
+        "others": 0.205
+      },
+      {
+        "id": "dmu-frozen-song",
+        "text": "Name a song from the Frozen films",
+        "category": "music",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Let It Go",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Do You Want to Build a Snowman?",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Into the Unknown",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "For the First Time in Forever",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Love Is an Open Door",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Show Yourself",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "In Summer",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Lost in the Woods",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "All Is Found",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Reindeer(s) Are Better Than People",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.75
+          ],
+          [
+            1,
+            0.105
+          ],
+          [
+            3,
+            0.042
+          ],
+          [
+            2,
+            0.021
+          ],
+          [
+            4,
+            0.014
+          ]
+        ],
+        "others": 0.068
+      },
+      {
+        "id": "city-in-china",
+        "text": "Name a city in China",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Beijing",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Shanghai",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Hong Kong",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Wuhan",
+            "band": 2
+          },
+          {
+            "aid": 8,
+            "canonical": "Xi'an",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Shenzhen",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Macau",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Guangzhou",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Chengdu",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Nanjing",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.355
+          ],
+          [
+            1,
+            0.275
+          ],
+          [
+            2,
+            0.14
+          ],
+          [
+            4,
+            0.025
+          ],
+          [
+            8,
+            0.02
+          ]
+        ],
+        "others": 0.185
+      },
+      {
+        "id": "unit-named-after-person",
+        "text": "Name a unit of measurement named after a person",
+        "category": "body",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 4,
+            "canonical": "Fahrenheit",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Celsius",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Newton",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Watt",
+            "band": 2
+          },
+          {
+            "aid": 31,
+            "canonical": "Richter",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Volt",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Kelvin",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Hertz",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Ohm",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Tesla",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            4,
+            0.18
+          ],
+          [
+            2,
+            0.145
+          ],
+          [
+            0,
+            0.1
+          ],
+          [
+            1,
+            0.1
+          ],
+          [
+            31,
+            0.07
+          ]
+        ],
+        "others": 0.405
+      },
+      {
+        "id": "keyboard-instrument",
+        "text": "Name a keyboard instrument",
+        "category": "music",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Piano",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Keyboard",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Organ",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Synthesizer",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Harpsichord",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Grand piano",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Accordion",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Electric piano",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Upright piano",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Digital piano",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.665
+          ],
+          [
+            2,
+            0.135
+          ],
+          [
+            1,
+            0.065
+          ],
+          [
+            3,
+            0.03
+          ],
+          [
+            5,
+            0.02
+          ]
+        ],
+        "others": 0.085
+      },
+      {
+        "id": "hibernating-animal",
+        "text": "Name an animal that hibernates in winter",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Bear",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Groundhog",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Brown bear",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Black bear",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Hedgehog",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Bat",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Chipmunk",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Grizzly bear",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Snake",
+            "band": 1
+          },
+          {
+            "aid": 16,
+            "canonical": "Turtle",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.65
+          ],
+          [
+            1,
+            0.06
+          ],
+          [
+            3,
+            0.05
+          ],
+          [
+            4,
+            0.04
+          ],
+          [
+            5,
+            0.03
+          ]
+        ],
+        "others": 0.17
+      },
+      {
+        "id": "canadian-province",
+        "text": "Name a Canadian province or territory",
+        "category": "places",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Ontario",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Quebec",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "British Columbia",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Alberta",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Nova Scotia",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Manitoba",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Saskatchewan",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Prince Edward Island",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "New Brunswick",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Yukon",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.26
+          ],
+          [
+            1,
+            0.225
+          ],
+          [
+            2,
+            0.16
+          ],
+          [
+            3,
+            0.11
+          ],
+          [
+            4,
+            0.05
+          ]
+        ],
+        "others": 0.195
+      },
+      {
+        "id": "coffee-drink",
+        "text": "Name a coffee drink you could order at a café",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Latte",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Cappuccino",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Espresso",
+            "band": 3
+          },
+          {
+            "aid": 8,
+            "canonical": "Iced coffee",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Mocha",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Americano",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Macchiato",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Cold brew",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Frappuccino",
+            "band": 1
+          },
+          {
+            "aid": 24,
+            "canonical": "Pumpkin spice latte",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.178
+          ],
+          [
+            1,
+            0.099
+          ],
+          [
+            2,
+            0.094
+          ],
+          [
+            8,
+            0.084
+          ],
+          [
+            4,
+            0.064
+          ]
+        ],
+        "others": 0.481
+      },
+      {
+        "id": "zoo-animal",
+        "text": "Name an animal you might see at a zoo",
+        "category": "body",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Lion",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Elephant",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Giraffe",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Tiger",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Monkey",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Gorilla",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Zebra",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Panda",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Bear",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Penguin",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.144
+          ],
+          [
+            2,
+            0.124
+          ],
+          [
+            3,
+            0.1
+          ],
+          [
+            1,
+            0.085
+          ],
+          [
+            4,
+            0.075
+          ]
+        ],
+        "others": 0.472
+      },
+      {
+        "id": "pc-game",
+        "text": "Name a video game released for PC",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Minecraft",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Fortnite",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "The Sims",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "World of Warcraft",
+            "band": 2
+          },
+          {
+            "aid": 18,
+            "canonical": "Call of Duty",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Grand Theft Auto V",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Roblox",
+            "band": 1
+          },
+          {
+            "aid": 36,
+            "canonical": "Doom",
+            "band": 1
+          },
+          {
+            "aid": 61,
+            "canonical": "Minesweeper",
+            "band": 1
+          },
+          {
+            "aid": 153,
+            "canonical": "Grand Theft Auto",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.125
+          ],
+          [
+            1,
+            0.065
+          ],
+          [
+            2,
+            0.06
+          ],
+          [
+            3,
+            0.06
+          ],
+          [
+            18,
+            0.05
+          ]
+        ],
+        "others": 0.64
+      }
+    ],
+    "boardVersion": "98a50c96c862"
+  }
+}

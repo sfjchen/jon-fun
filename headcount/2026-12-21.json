@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 62,
+  "sourceDate": "2026-12-21",
+  "sourceUrl": "https://headcountgame.com/archive/62",
+  "payload": {
+    "date": "2026-12-21",
+    "party": {
+      "date": "2026-12-21",
+      "number": 62,
+      "questions": [
+        {
+          "type": "split",
+          "text": "For one day: hear everyone's thoughts, or see one day into your future?",
+          "options": [
+            "Hear thoughts",
+            "See the future"
+          ],
+          "crowd": [
+            61,
+            39
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which sport would you watch in person?",
+          "options": [
+            "American football",
+            "Soccer (football)",
+            "Basketball",
+            "Tennis"
+          ],
+          "crowd": [
+            35,
+            29,
+            26,
+            10
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "A party starts at 8. How many minutes after 8 do you actually arrive? (0 if you're there at 8)",
+          "unit": "minutes",
+          "median": 15
+        },
+        {
+          "type": "underdog",
+          "text": "How spicy do you order?",
+          "options": [
+            "Medium",
+            "Mild",
+            "Hot",
+            "Not at all"
+          ],
+          "crowd": [
+            42,
+            31,
+            15,
+            12
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "How often do you clean your belly button?",
+          "options": [
+            "Now and then",
+            "Every wash",
+            "Never, didn't know you had to"
+          ],
+          "crowd": [
+            48,
+            35,
+            17
+          ]
+        }
+      ]
+    }
+  }
+}

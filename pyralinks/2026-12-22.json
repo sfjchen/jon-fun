@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-22",
+  "sourceDate": "2026-12-22",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "spri"
+      },
+      {
+        "text": "te",
+        "clue": "small playful fairy or elf"
+      },
+      {
+        "text": "g",
+        "clue": "small shoot or twig of a plant"
+      },
+      {
+        "text": "a",
+        "clue": "drink made by infusing dried leaves in boiling water"
+      },
+      {
+        "text": "pee",
+        "clue": "conical tent traditionally used by Native Americans (also teepee)"
+      },
+      {
+        "text": "loat",
+        "clue": "show smug delight in success or another's misfortune"
+      },
+      {
+        "text": "aff",
+        "clue": "hooked pole for landing large fish"
+      },
+      {
+        "text": "tonal",
+        "clue": "lacking a musical key"
+      },
+      {
+        "text": "buzz",
+        "clue": "filled with excited activity or conversation"
+      },
+      {
+        "text": "p",
+        "clue": "look quickly and secretly; soft high sound"
+      },
+      {
+        "text": "wee",
+        "clue": "very small; youngest level of youth sports"
+      },
+      {
+        "text": "hing",
+        "clue": "strong feeling of disgust and hatred"
+      },
+      {
+        "text": "hsome",
+        "clue": "vile enough to provoke revulsion"
+      },
+      {
+        "text": "ection",
+        "clue": "gentle feeling of fondness or liking"
+      },
+      {
+        "text": "ably",
+        "clue": "in a friendly, good-natured way"
+      }
+    ]
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-22",
+  "sourceDate": "2026-12-22",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-22.json",
+  "payload": {
+    "countryCode": "ID",
+    "landmarkData": {
+      "landmarkCode": 471,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "MY",
+        "PG",
+        "TL",
+        "AU",
+        "SG",
+        "PH"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 312,
+            "name": "Jakarta",
+            "acceptedNames": [
+              "Jakarta",
+              "Yakarta",
+              "ジャカルタ",
+              "Dzakarta",
+              "Jacarta"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-312"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Jakarta",
+        "toCountryCode": "PG",
+        "toCountryName": "Papua New Guinea",
+        "toCapitalName": "Port Moresby",
+        "targetBearingDeg": 97,
+        "targetDistanceKm": 4461
+      },
+      "flag": {
+        "choices": [
+          "PG",
+          "MY",
+          "PH",
+          "TL",
+          "AU",
+          "BN",
+          "ID",
+          "SG"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "inEU",
+            "isMonarchy",
+            "hasMetro",
+            "inCommonwealth"
+          ],
+          "answer": "hasMetro"
+        },
+        "general": {
+          "question": "The traditional Indonesian wax-resist dyeing technique used to decorate cloth with intricate patterns is called ______.",
+          "choices": [
+            "Tie-dye",
+            "Tartan",
+            "Shibori",
+            "Batik"
+          ],
+          "answer": "Batik"
+        },
+        "history": {
+          "question": "The nationalist leader who proclaimed Indonesia’s independence in 1945 and became its first president was _______.",
+          "choices": [
+            "Nkrumah",
+            "Sukarno",
+            "Suharto",
+            "Nehru"
+          ],
+          "answer": "Sukarno"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 471,
+        "imageCode": 1,
+        "name": "Mount Bromo",
+        "imageChoices": [
+          {
+            "landmarkCode": 66,
+            "imageCode": 1,
+            "countryCode": "AU",
+            "name": "Twelve Apostles"
+          },
+          {
+            "landmarkCode": 807,
+            "imageCode": 1,
+            "countryCode": "BL",
+            "name": "Colombier"
+          },
+          {
+            "landmarkCode": 527,
+            "imageCode": 1,
+            "countryCode": "KE",
+            "name": "Tsavo East National Park"
+          },
+          {
+            "landmarkCode": 471,
+            "imageCode": 1,
+            "countryCode": "ID",
+            "name": "Mount Bromo"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 107,
+            "imageCode": 1,
+            "countryCode": "BY",
+            "name": "Nesvizh Castle"
+          },
+          {
+            "landmarkCode": 1058,
+            "imageCode": 1,
+            "countryCode": "AG",
+            "name": "Nelson's Dockyard"
+          },
+          {
+            "landmarkCode": 491,
+            "imageCode": 1,
+            "countryCode": "IM",
+            "name": "Point of Ayre Lighthouse"
+          },
+          {
+            "landmarkCode": 205,
+            "imageCode": 1,
+            "countryCode": "CF",
+            "name": "Dzanga-Sangha Special Reserve"
+          },
+          {
+            "landmarkCode": 633,
+            "imageCode": 1,
+            "countryCode": "MR",
+            "name": "Ben Amera"
+          },
+          {
+            "landmarkCode": 767,
+            "imageCode": 1,
+            "countryCode": "PN",
+            "name": "Henderson Island"
+          },
+          {
+            "landmarkCode": 471,
+            "imageCode": 1,
+            "countryCode": "ID",
+            "name": "Mount Bromo"
+          },
+          {
+            "landmarkCode": 741,
+            "imageCode": 1,
+            "countryCode": "PK",
+            "name": "Tomb of Shah Rukn-e-Alam"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "LB",
+          "NI",
+          "IM",
+          "IN",
+          "DO",
+          "IR",
+          "ID",
+          "TC"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "ind",
+            "name": "Indonesian",
+            "percentage": 80.42,
+            "phrase": "Nama saya adalah"
+          },
+          {
+            "code": "jav",
+            "name": "Javanese",
+            "percentage": 32.28,
+            "phrase": "Jenengku"
+          }
+        ],
+        "choices": [
+          {
+            "code": "srn",
+            "name": "Sranan Tongo"
+          },
+          {
+            "code": "ind",
+            "name": "Indonesian"
+          },
+          {
+            "code": "aro",
+            "name": "Araona"
+          },
+          {
+            "code": "tat",
+            "name": "Tatar"
+          },
+          {
+            "code": "kck",
+            "name": "Kalanga"
+          },
+          {
+            "code": "fij",
+            "name": "Fijian"
+          },
+          {
+            "code": "jav",
+            "name": "Javanese"
+          },
+          {
+            "code": "pib",
+            "name": "Yine"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 5153,
+        "bracket": "$2.5K - $7.5K",
+        "comparisonCountries": [
+          {
+            "code": "TL",
+            "name": "Timor-Leste",
+            "gdpPerCapita": 1490
+          },
+          {
+            "code": "AU",
+            "name": "Australia",
+            "gdpPerCapita": 75172
+          },
+          {
+            "code": "PG",
+            "name": "Papua New Guinea",
+            "gdpPerCapita": 2560
+          },
+          {
+            "code": "ID",
+            "name": "Indonesia",
+            "gdpPerCapita": 5153
+          }
+        ],
+        "highestCode": "AU"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 290125073,
+          "bracket": "100+ million",
+          "choices": [
+            "< 60 million",
+            "60 - 80 million",
+            "80 - 100 million",
+            "100+ million"
+          ]
+        },
+        "currency": {
+          "name": "Rupiah",
+          "choices": [
+            "Rupiah",
+            "Riel",
+            "Rupee",
+            "Ringgit"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 312,
+          "name": "Jakarta",
+          "population": 11350328
+        },
+        {
+          "index": 313,
+          "name": "Surabaya",
+          "population": 3003860
+        },
+        {
+          "index": 315,
+          "name": "Bekasi",
+          "population": 2648272
+        },
+        {
+          "index": 314,
+          "name": "Bandung",
+          "population": 2528163
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "ID",
+            "name": "Indonesia",
+            "size": 1904569
+          },
+          {
+            "code": "TH",
+            "name": "Thailand",
+            "size": 513115
+          }
+        ],
+        "largestCode": "ID"
+      }
+    }
+  }
+}
