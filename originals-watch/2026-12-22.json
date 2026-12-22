@@ -10281,7 +10281,7 @@
   "orbs": {
    "scripts": [
     "/assets/RootErrorBoundary-DPoaHAbD.js",
-    "/assets/main-CoWLO7DD.js"
+    "/assets/main-NRWqp0zF.js"
    ],
    "stylesheets": [
     "/assets/RootErrorBoundary-DrvIiT43.css",
@@ -11467,7 +11467,7 @@
      "STATS_RELEASE",
      "close"
     ],
-    "/assets/main-CoWLO7DD.js": [
+    "/assets/main-NRWqp0zF.js": [
      "ACTIVE_TIME_BUCKET_MS",
      "ACTIVE_TIME_CAP_MS",
      "ACTIVE_TIME_MAX_BUCKET",
@@ -12801,56 +12801,56 @@
   },
   "crowdict": {
    "scripts": [
-    "/assets/_game-B46YlKs_.js",
+    "/assets/_game-DI5vNHpy.js",
     "/assets/app-store-badge-C9YfllV2.js",
     "/assets/art-BuioInvs.js",
-    "/assets/card-menu-button-C_zW4PPo.js",
+    "/assets/card-menu-button-BY2m_KeM.js",
     "/assets/chunk-failed-DUjhpY7N.js",
-    "/assets/client-lNwISRi-.js",
+    "/assets/client-DAIfh0Vw.js",
     "/assets/countdown-B8WAXOSx.js",
     "/assets/crowd-tier-LL_7mjia.js",
-    "/assets/crowdict-daily-BwBymvDv.js",
+    "/assets/crowdict-daily-jF3dZN9z.js",
     "/assets/dailies-Bt1SMtOq.js",
     "/assets/daily-stats-DJs5ROMK.js",
     "/assets/draft-entry-CBlfFc30.js",
     "/assets/edition-footer-B2ICfrSI.js",
-    "/assets/edition-nav--mqeTfRw.js",
-    "/assets/edition-site-header-bPTTY63V.js",
-    "/assets/entry-app-CdrFT4Tr.js",
+    "/assets/edition-nav-DaorMumK.js",
+    "/assets/edition-site-header-X6UhLJA3.js",
+    "/assets/entry-app-Bb4EHnVk.js",
     "/assets/entry-shared-AAPVXwgR.js",
     "/assets/hero-guide-_MPCtUIS.js",
     "/assets/home-card-BHBchkP_.js",
     "/assets/home-faq-CynfP3xb.js",
-    "/assets/home-sections-DVLkv2de.js",
+    "/assets/home-sections-BoE7Wgwv.js",
     "/assets/icons-CzDDpQhW.js",
     "/assets/identity-BYs1y-7j.js",
     "/assets/intro-actions-Bln3uKDW.js",
-    "/assets/main-BnHll483.js",
+    "/assets/main-D3tL8Gui.js",
     "/assets/mascot-Crq6kPxG.js",
-    "/assets/open-BOPAAYPN.js",
-    "/assets/party-link-Zs38eM-g.js",
-    "/assets/party-standby-later-D6cqFHqB.js",
-    "/assets/play-client-evv8SpsU.js",
+    "/assets/open-w4JTDvK8.js",
+    "/assets/party-link-gAlLE6as.js",
+    "/assets/party-standby-later-DTPNMxpC.js",
+    "/assets/play-client-rOM3jvMk.js",
     "/assets/play-row-Duuw-YHu.js",
-    "/assets/play-setup-KYusltpx.js",
+    "/assets/play-setup-D7Ch0xyF.js",
     "/assets/player-avatar-UCovFqya.js",
-    "/assets/profile-entry-BB8lj2o8.js",
+    "/assets/profile-entry-Db5qXENI.js",
     "/assets/result-schema-CA6nFj8t.js",
     "/assets/rolldown-runtime-Dw2cE7zH.js",
-    "/assets/route-xGIafmcF.js",
+    "/assets/route-BZqEwtgk.js",
     "/assets/scoring-pref-CijoIg5e.js",
     "/assets/slot-nR1cVt2b.js",
     "/assets/sound-gate-BLFB0UjG.js",
-    "/assets/stage-game-QDxEdCbn.js",
-    "/assets/stage-toggle-Duz0NMyw.js",
+    "/assets/stage-game-0YGI58A_.js",
+    "/assets/stage-toggle-BEZzPPdK.js",
     "/assets/start-card-frame-5azAUW6M.js",
     "/assets/theme-toggle-VXNxeOhV.js",
     "/assets/ui-theme-CuS2MGJL.js",
-    "/assets/updates-DWBGltR_.js",
-    "/assets/use-daily-setup-DyBqWo6b.js",
+    "/assets/updates-Cdfo8SqK.js",
+    "/assets/use-daily-setup-DXebkaXC.js",
     "/assets/use-phone-BSGEsuMB.js",
-    "/assets/waitlist-banner-r_oKPo1L.js",
-    "/assets/waitlist-link-e1B3V_u3.js"
+    "/assets/waitlist-banner-CC3QjZ3o.js",
+    "/assets/waitlist-link-DJsTSiGq.js"
    ],
    "stylesheets": [
     "/assets/account-DrBUvI2c.css",
@@ -13128,14 +13128,14 @@
     ]
    },
    "scriptTokens": {
-    "/assets/_game-B46YlKs_.js": [
+    "/assets/_game-DI5vNHpy.js": [
      "/api/site-stats"
     ],
     "/assets/app-store-badge-C9YfllV2.js": [],
     "/assets/art-BuioInvs.js": [],
-    "/assets/card-menu-button-C_zW4PPo.js": [],
+    "/assets/card-menu-button-BY2m_KeM.js": [],
     "/assets/chunk-failed-DUjhpY7N.js": [],
-    "/assets/client-lNwISRi-.js": [
+    "/assets/client-DAIfh0Vw.js": [
      "/api/party",
      "/api/party/event"
     ]
