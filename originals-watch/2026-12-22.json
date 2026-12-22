@@ -7019,13 +7019,13 @@
   },
   "perceptle": {
    "scripts": [
-    "/_astro/OriginalGame.astro_astro_type_script_index_0_lang.Cq9zxHPR.js",
+    "/_astro/OriginalGame.astro_astro_type_script_index_0_lang.DV7aIW0L.js",
     "/_astro/index.astro_astro_type_script_index_0_lang.D1PmvnRS.js",
     "/ga4.js"
    ],
    "stylesheets": [
     "/_astro/SiteLayout.DnPKsLfq.css",
-    "/_astro/index.CUY-8e6g.css"
+    "/_astro/index.CoF8_N_O.css"
    ],
    "cssRules": {
     "/_astro/SiteLayout.DnPKsLfq.css": [
@@ -7201,7 +7201,7 @@
      "thead",
      "ul,ol"
     ],
-    "/_astro/index.CUY-8e6g.css": [
+    "/_astro/index.CoF8_N_O.css": [
      ".answer-link",
      ".answer-link small",
      ".answer-link strong",
@@ -7382,6 +7382,11 @@
      "[data-daily-native] .daily-app:has(#screen:not([hidden]) .wordmark) .daily-hdr",
      "[data-daily-native] .daily-date-line",
      "[data-daily-native] .daily-hdr",
+     "[data-daily-native] .daily-hdr-action",
+     "[data-daily-native] .daily-hdr-action:hover,[data-daily-native] .daily-hdr-action:focus-visible",
+     "[data-daily-native] .daily-hdr-action[hidden]",
+     "[data-daily-native] .daily-hdr.has-practice-action",
+     "[data-daily-native] .daily-hdr.has-practice-action #hdr-no",
      "[data-daily-native] .daily-home-card,[data-daily-native] .daily-intro-card",
      "[data-daily-native] .daily-hud-body",
      "[data-daily-native] .daily-hud-caption",
@@ -7450,7 +7455,7 @@
     ]
    },
    "scriptTokens": {
-    "/_astro/OriginalGame.astro_astro_type_script_index_0_lang.Cq9zxHPR.js": [
+    "/_astro/OriginalGame.astro_astro_type_script_index_0_lang.DV7aIW0L.js": [
      "DOTS",
      "GREEN",
      "close",
@@ -7666,12 +7671,12 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/HotRockPlay-BwpE9nv3.js",
-    "/assets/gamePages-B5x2hl_2.js",
-    "/assets/index-Yqeaqk0D.js",
-    "/assets/peek-BeNZR4mW.js",
-    "/assets/refused-DpR4cfoz.js",
-    "/assets/skins-C2L83DZN.js",
+    "/assets/HotRockPlay-CLqclX61.js",
+    "/assets/gamePages-5UO7wvuZ.js",
+    "/assets/index-DF2ki2jW.js",
+    "/assets/peek-q-JJhdj0.js",
+    "/assets/refused-COnVTBbQ.js",
+    "/assets/skins-C9sRex-k.js",
     "/assets/slices-C6jdjqF_.js"
    ],
    "stylesheets": [
@@ -9966,7 +9971,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/HotRockPlay-BwpE9nv3.js": [
+    "/assets/HotRockPlay-CLqclX61.js": [
      "/api/hotrock-feedback",
      "/api/hotrock/human",
      "/api/hotrock/verify",
@@ -9977,7 +9982,7 @@
      "miss",
      "streak"
     ],
-    "/assets/gamePages-B5x2hl_2.js": [
+    "/assets/gamePages-5UO7wvuZ.js": [
      "/api/feedback",
      "/api/themes",
      "/api/version",
@@ -9989,7 +9994,7 @@
      "streak",
      "warm"
     ],
-    "/assets/index-Yqeaqk0D.js": [
+    "/assets/index-DF2ki2jW.js": [
      "/api/delete-account",
      "/api/friends",
      "/api/oops",
@@ -10008,7 +10013,7 @@
      "miss",
      "streak"
     ],
-    "/assets/peek-BeNZR4mW.js": [
+    "/assets/peek-q-JJhdj0.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
@@ -10030,7 +10035,7 @@
      "close",
      "golden"
     ],
-    "/assets/refused-DpR4cfoz.js": [
+    "/assets/refused-COnVTBbQ.js": [
      "/api/check",
      "/api/check-new",
      "/api/check-text",
@@ -10169,7 +10174,7 @@
      "golden",
      "miss"
     ],
-    "/assets/skins-C2L83DZN.js": [
+    "/assets/skins-C9sRex-k.js": [
      "/api/broadcast",
      "/api/visits",
      "BASE_URL",
@@ -10276,11 +10281,11 @@
   "orbs": {
    "scripts": [
     "/assets/RootErrorBoundary-DPoaHAbD.js",
-    "/assets/main-D6FTo1Pu.js"
+    "/assets/main-CoWLO7DD.js"
    ],
    "stylesheets": [
     "/assets/RootErrorBoundary-DrvIiT43.css",
-    "/assets/main-C25FxOJT.css"
+    "/assets/main-DsHGq4Cq.css"
    ],
    "cssRules": {
     "/assets/RootErrorBoundary-DrvIiT43.css": [
@@ -10715,7 +10720,7 @@
      "input,button,textarea,select",
      "strong"
     ],
-    "/assets/main-C25FxOJT.css": [
+    "/assets/main-DsHGq4Cq.css": [
      ".about-content .about-email",
      ".about-discord-link",
      ".about-social-link",
@@ -11297,8 +11302,6 @@
      "[data-puzzle-id=goal-or-no-goal] .cat-row-main",
      "[data-puzzle-id=goal-or-no-goal] .cat-text",
      "[data-puzzle-id=heavy-metal] .puzzle-reveal-row .clue-reveal table",
-     "[data-puzzle-id=hit-the-slopes--v1] :is(.bijection-blob-b,.bijection-strip-slot-b) .bijection-card",
-     "[data-puzzle-id=hit-the-slopes--v1] :is(.bijection-blob-b,.bijection-strip-slot-b) .bijection-card-text",
      "[data-puzzle-id=imdb-top-10] .answer-progress-list",
      "[data-puzzle-id=imdb-top-10] .answer-progress-list table,[data-puzzle-id=imdb-top-10] .answer-progress-list tbody",
      "[data-puzzle-id=imdb-top-10] .answer-progress-list tbody",
@@ -11393,6 +11396,8 @@
      "[data-puzzle-id=postcards-xviii] .tile-header-explanation",
      "[data-puzzle-id=road-trip-ii] .puzzle-reveal-row",
      "[data-puzzle-id=road-trip-ii] .puzzle-reveal-row .answer-area",
+     "[data-puzzle-id=ski-country] :is(.bijection-blob-b,.bijection-strip-slot-b) .bijection-card",
+     "[data-puzzle-id=ski-country] :is(.bijection-blob-b,.bijection-strip-slot-b) .bijection-card-text",
      "[data-puzzle-id=solstice-to-solstice] .bijection-blob",
      "[data-puzzle-id=solstice-to-solstice] .bijection-blob,[data-puzzle-id=solstice-to-solstice] .bijection-strip,[data-puzzl",
      "[data-puzzle-id=solstice-to-solstice] .bijection-blob-a .bijection-blob-cards",
@@ -11462,7 +11467,7 @@
      "STATS_RELEASE",
      "close"
     ],
-    "/assets/main-D6FTo1Pu.js": [
+    "/assets/main-CoWLO7DD.js": [
      "ACTIVE_TIME_BUCKET_MS",
      "ACTIVE_TIME_CAP_MS",
      "ACTIVE_TIME_MAX_BUCKET",
@@ -12796,56 +12801,56 @@
   },
   "crowdict": {
    "scripts": [
-    "/assets/_game--Boeedyw.js",
-    "/assets/app-store-badge-AO58Udvb.js",
-    "/assets/art-CGJKdAGa.js",
-    "/assets/card-menu-button-CFOv01gm.js",
-    "/assets/chunk-failed-BVtj_nQr.js",
-    "/assets/client-3dR9Bykb.js",
-    "/assets/countdown-DAS4wqS_.js",
-    "/assets/crowd-tier-C7Qq5Xh4.js",
-    "/assets/crowdict-daily-CaTzX-oB.js",
-    "/assets/dailies-CiTBcMz0.js",
-    "/assets/daily-stats-BSYu2qHv.js",
-    "/assets/draft-entry-DMtw38yn.js",
-    "/assets/edition-footer-DgUj3fo9.js",
-    "/assets/edition-nav-CRCf5IUz.js",
-    "/assets/edition-site-header-C9jVsEIT.js",
-    "/assets/entry-app-BaKy3w9O.js",
-    "/assets/entry-shared-BtgOUdEp.js",
-    "/assets/hero-guide-CJGQ37LC.js",
-    "/assets/home-card-D38cumqx.js",
-    "/assets/home-faq-49M-0v4J.js",
-    "/assets/home-sections-C-FwwA1L.js",
-    "/assets/icons-D7TzwEOQ.js",
-    "/assets/identity-CLrWzfwi.js",
-    "/assets/intro-actions-BPGAXdzo.js",
-    "/assets/main-D7xMPuLE.js",
-    "/assets/mascot-DLIj1VpI.js",
-    "/assets/open-CSUQ52Gk.js",
-    "/assets/party-link-KaMIHD8L.js",
-    "/assets/party-standby-later-aozeed53.js",
-    "/assets/play-client-DHwD3l6G.js",
-    "/assets/play-row-DdzVFB6Q.js",
-    "/assets/play-setup-DXpKuf-J.js",
-    "/assets/player-avatar-CWuJV-ax.js",
-    "/assets/profile-entry-BXuxQYrO.js",
-    "/assets/result-schema-BPwGMRXX.js",
+    "/assets/_game-B46YlKs_.js",
+    "/assets/app-store-badge-C9YfllV2.js",
+    "/assets/art-BuioInvs.js",
+    "/assets/card-menu-button-C_zW4PPo.js",
+    "/assets/chunk-failed-DUjhpY7N.js",
+    "/assets/client-lNwISRi-.js",
+    "/assets/countdown-B8WAXOSx.js",
+    "/assets/crowd-tier-LL_7mjia.js",
+    "/assets/crowdict-daily-BwBymvDv.js",
+    "/assets/dailies-Bt1SMtOq.js",
+    "/assets/daily-stats-DJs5ROMK.js",
+    "/assets/draft-entry-CBlfFc30.js",
+    "/assets/edition-footer-B2ICfrSI.js",
+    "/assets/edition-nav--mqeTfRw.js",
+    "/assets/edition-site-header-bPTTY63V.js",
+    "/assets/entry-app-CdrFT4Tr.js",
+    "/assets/entry-shared-AAPVXwgR.js",
+    "/assets/hero-guide-_MPCtUIS.js",
+    "/assets/home-card-BHBchkP_.js",
+    "/assets/home-faq-CynfP3xb.js",
+    "/assets/home-sections-DVLkv2de.js",
+    "/assets/icons-CzDDpQhW.js",
+    "/assets/identity-BYs1y-7j.js",
+    "/assets/intro-actions-Bln3uKDW.js",
+    "/assets/main-BnHll483.js",
+    "/assets/mascot-Crq6kPxG.js",
+    "/assets/open-BOPAAYPN.js",
+    "/assets/party-link-Zs38eM-g.js",
+    "/assets/party-standby-later-D6cqFHqB.js",
+    "/assets/play-client-evv8SpsU.js",
+    "/assets/play-row-Duuw-YHu.js",
+    "/assets/play-setup-KYusltpx.js",
+    "/assets/player-avatar-UCovFqya.js",
+    "/assets/profile-entry-BB8lj2o8.js",
+    "/assets/result-schema-CA6nFj8t.js",
     "/assets/rolldown-runtime-Dw2cE7zH.js",
-    "/assets/route-mkKakVec.js",
-    "/assets/scoring-pref-BBU81vPH.js",
-    "/assets/slot-Bld98DLA.js",
-    "/assets/sound-gate-C16iWPz6.js",
-    "/assets/stage-game-DpuAEQUn.js",
-    "/assets/stage-toggle-B15HXUjO.js",
-    "/assets/start-card-frame-s6zeIMaL.js",
-    "/assets/theme-toggle-Dmb_anDI.js",
-    "/assets/ui-theme-BoznDpH0.js",
-    "/assets/updates-B9YObxB2.js",
-    "/assets/use-daily-setup-DX8UEE2M.js",
-    "/assets/use-phone-Ch0HvsWH.js",
-    "/assets/waitlist-banner-CvvY6MMg.js",
-    "/assets/waitlist-link-5nFTKSWH.js"
+    "/assets/route-xGIafmcF.js",
+    "/assets/scoring-pref-CijoIg5e.js",
+    "/assets/slot-nR1cVt2b.js",
+    "/assets/sound-gate-BLFB0UjG.js",
+    "/assets/stage-game-QDxEdCbn.js",
+    "/assets/stage-toggle-Duz0NMyw.js",
+    "/assets/start-card-frame-5azAUW6M.js",
+    "/assets/theme-toggle-VXNxeOhV.js",
+    "/assets/ui-theme-CuS2MGJL.js",
+    "/assets/updates-DWBGltR_.js",
+    "/assets/use-daily-setup-DyBqWo6b.js",
+    "/assets/use-phone-BSGEsuMB.js",
+    "/assets/waitlist-banner-r_oKPo1L.js",
+    "/assets/waitlist-link-e1B3V_u3.js"
    ],
    "stylesheets": [
     "/assets/account-DrBUvI2c.css",
@@ -13123,14 +13128,14 @@
     ]
    },
    "scriptTokens": {
-    "/assets/_game--Boeedyw.js": [
+    "/assets/_game-B46YlKs_.js": [
      "/api/site-stats"
     ],
-    "/assets/app-store-badge-AO58Udvb.js": [],
-    "/assets/art-CGJKdAGa.js": [],
-    "/assets/card-menu-button-CFOv01gm.js": [],
-    "/assets/chunk-failed-BVtj_nQr.js": [],
-    "/assets/client-3dR9Bykb.js": [
+    "/assets/app-store-badge-C9YfllV2.js": [],
+    "/assets/art-BuioInvs.js": [],
+    "/assets/card-menu-button-C_zW4PPo.js": [],
+    "/assets/chunk-failed-DUjhpY7N.js": [],
+    "/assets/client-lNwISRi-.js": [
      "/api/party",
      "/api/party/event"
     ]
