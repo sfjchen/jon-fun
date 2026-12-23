@@ -1576,6 +1576,64 @@
     white-space: normal;
   }
 }
+@media (max-width: 600px) {
+  [data-puzzle-id='compound-interest'] .game-header {
+    column-gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  [data-puzzle-id='compound-interest'] .tile-header-title,
+  [data-puzzle-id='compound-interest'] .tile-header-description {
+    font-size: min(5.25vw, var(--text-base));
+  }
+  [data-puzzle-id='compound-interest'] .bijection-container {
+    padding-top: 0;
+  }
+  [data-puzzle-id='compound-interest'] .bijection-blob-cards {
+    gap: 6px;
+  }
+  [data-puzzle-id='compound-interest'] .bijection-card {
+    min-height: 36px;
+    padding: 4px 5px;
+    font-size: clamp(1rem, 4.8vw, var(--text-base));
+  }
+  [data-puzzle-id='compound-interest'] .bijection-blob-b .bijection-blob-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-puzzle-id='compound-interest'] :is(.bijection-blob-b, .bijection-strip-slot-b) .bijection-card {
+    width: 100%;
+    font-size: clamp(0.9rem, 4.45vw, var(--text-base));
+  }
+  [data-puzzle-id='compound-interest'] .bijection-card-text {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+  [data-puzzle-id='compound-interest'] .bijection-card-text > img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: min(19vw, 96px);
+    padding: 2px !important;
+    margin-top: 4px !important;
+  }
+  [data-puzzle-id='compound-interest'] .bijection-strip {
+    min-height: 40px;
+    padding: 0;
+    gap: 4px;
+  }
+  [data-puzzle-id='compound-interest'] .bijection-strip-slot-b.filled {
+    flex: 1.2;
+    min-width: 0;
+  }
+  [data-puzzle-id='compound-interest'] .bijection-strip:has(.bijection-strip-slot-a.filled) {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--color-bg);
+    border-radius: 0;
+  }
+}
+
 [data-puzzle-id='different-strokes'] .tile-header-explanation > p:nth-child(2) {
   display: none;
 }
@@ -3135,6 +3193,10 @@
   [data-puzzle-id='the-da-vinci-sort'] .cat-name img {
     margin-inline: auto;
   }
+}
+
+[data-puzzle-id='santa-vs-jesus--v2'] .cat-name {
+  text-wrap: balance;
 }
 
 [data-puzzle-id='ski-country'] :is(.bijection-blob-b, .bijection-strip-slot-b) .bijection-card {
