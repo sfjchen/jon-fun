@@ -1,0 +1,80 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 63,
+  "sourceDate": "2026-12-22",
+  "sourceUrl": "https://headcountgame.com/archive/63",
+  "payload": {
+    "date": "2026-12-22",
+    "party": {
+      "date": "2026-12-22",
+      "number": 63,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Books: bookmark or fold the page?",
+          "options": [
+            "Bookmark",
+            "Fold the page"
+          ],
+          "crowd": [
+            68,
+            32
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which of these from when you were a kid do you still have?",
+          "options": [
+            "A stuffed animal (soft toy)",
+            "A blanket",
+            "A book",
+            "None of these"
+          ],
+          "crowd": [
+            57,
+            17,
+            14,
+            12
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many hours a week do you work for pay? (0 if none)",
+          "unit": "hours",
+          "median": 25
+        },
+        {
+          "type": "underdog",
+          "text": "Your pants (trousers) rip at the seam while you're out. You...",
+          "options": [
+            "Tie a jacket round your waist",
+            "Go home and change",
+            "Carry on like normal",
+            "Hold it closed with your hand"
+          ],
+          "crowd": [
+            58,
+            32,
+            7,
+            3
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Water bottle with you...",
+          "options": [
+            "All day",
+            "Sometimes",
+            "Rarely"
+          ],
+          "crowd": [
+            48,
+            39,
+            13
+          ]
+        }
+      ]
+    }
+  }
+}

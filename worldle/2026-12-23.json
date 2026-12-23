@@ -1,0 +1,326 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-23",
+  "sourceDate": "2026-12-23",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-23.json",
+  "payload": {
+    "countryCode": "CL",
+    "landmarkData": {
+      "landmarkCode": 215,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "AR",
+        "BO",
+        "PE"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 133,
+            "name": "Santiago",
+            "acceptedNames": [
+              "Santiago",
+              "サンティアゴ"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-133"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Santiago",
+        "toCountryCode": "AR",
+        "toCountryName": "Argentina",
+        "toCapitalName": "Buenos Aires",
+        "targetBearingDeg": 100,
+        "targetDistanceKm": 1138
+      },
+      "flag": {
+        "choices": [
+          "PE",
+          "AR",
+          "UY",
+          "BR",
+          "CL",
+          "FK",
+          "BO",
+          "PY"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "isMonarchy",
+            "observesDST",
+            "top20TourismRate",
+            "hasUnescoSite"
+          ],
+          "answer": "observesDST"
+        },
+        "general": {
+          "question": "Chile’s vineyards are known for producing an internationally celebrated grape variety that was once thought extinct until rediscovered in Chile — the _______.",
+          "choices": [
+            "Nebbiolo",
+            "Malbec",
+            "Tempranillo",
+            "Carménère"
+          ],
+          "answer": "Carménère"
+        },
+        "history": {
+          "question": "The 1973 military coup in Chile that overthrew President Salvador Allende brought General _______ to power.",
+          "choices": [
+            "Augusto Pinochet",
+            "Alfredo Stroessner",
+            "Francisco Franco",
+            "Che Guevara"
+          ],
+          "answer": "Augusto Pinochet"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 215,
+        "imageCode": 1,
+        "name": "Atacama Large Millimeter Array",
+        "imageChoices": [
+          {
+            "landmarkCode": 215,
+            "imageCode": 1,
+            "countryCode": "CL",
+            "name": "Atacama Large Millimeter Array"
+          },
+          {
+            "landmarkCode": 633,
+            "imageCode": 1,
+            "countryCode": "MR",
+            "name": "Ben Amera"
+          },
+          {
+            "landmarkCode": 163,
+            "imageCode": 1,
+            "countryCode": "BN",
+            "name": "Billionth Barrel Monument"
+          },
+          {
+            "landmarkCode": 805,
+            "imageCode": 1,
+            "countryCode": "RW",
+            "name": "Nyungwe park"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 215,
+            "imageCode": 1,
+            "countryCode": "CL",
+            "name": "Atacama Large Millimeter Array"
+          },
+          {
+            "landmarkCode": 176,
+            "imageCode": 1,
+            "countryCode": "BI",
+            "name": "Kagera waterfalls"
+          },
+          {
+            "landmarkCode": 994,
+            "imageCode": 1,
+            "countryCode": "US",
+            "name": "Gateway Arch"
+          },
+          {
+            "landmarkCode": 670,
+            "imageCode": 1,
+            "countryCode": "ME",
+            "name": "St. Tryphon's Cathedral"
+          },
+          {
+            "landmarkCode": 1007,
+            "imageCode": 1,
+            "countryCode": "UZ",
+            "name": "Chorsu Bazaar"
+          },
+          {
+            "landmarkCode": 141,
+            "imageCode": 1,
+            "countryCode": "BW",
+            "name": "Okavango Delta"
+          },
+          {
+            "landmarkCode": 567,
+            "imageCode": 1,
+            "countryCode": "LB",
+            "name": "Temple of Bacchus"
+          },
+          {
+            "landmarkCode": 649,
+            "imageCode": 1,
+            "countryCode": "MX",
+            "name": "Plaza de la Constitución"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "AI",
+          "BL",
+          "UZ",
+          "CL",
+          "SV",
+          "KW",
+          "GD",
+          "GU"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "spa",
+            "name": "Spanish",
+            "percentage": 99.5,
+            "phrase": "Me llamo"
+          },
+          {
+            "code": "arn",
+            "name": "Mapudungun",
+            "phrase": "Ñimi ta"
+          }
+        ],
+        "choices": [
+          {
+            "code": "cmn",
+            "name": "Mandarin Chinese"
+          },
+          {
+            "code": "spa",
+            "name": "Spanish"
+          },
+          {
+            "code": "yuk",
+            "name": "Yuki"
+          },
+          {
+            "code": "ita",
+            "name": "Italian"
+          },
+          {
+            "code": "tem",
+            "name": "Temne"
+          },
+          {
+            "code": "cri",
+            "name": "Forro"
+          },
+          {
+            "code": "fao",
+            "name": "Faroese"
+          },
+          {
+            "code": "arn",
+            "name": "Mapudungun"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 19961,
+        "bracket": "$7.5K - $20K",
+        "comparisonCountries": [
+          {
+            "code": "BO",
+            "name": "Bolivia",
+            "gdpPerCapita": 4223
+          },
+          {
+            "code": "AR",
+            "name": "Argentina",
+            "gdpPerCapita": 16021
+          },
+          {
+            "code": "PE",
+            "name": "Peru",
+            "gdpPerCapita": 11498
+          },
+          {
+            "code": "CL",
+            "name": "Chile",
+            "gdpPerCapita": 19961
+          }
+        ],
+        "highestCode": "CL"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 19629588,
+          "bracket": "15 - 25 million",
+          "choices": [
+            "< 15 million",
+            "15 - 25 million",
+            "25 - 35 million",
+            "35+ million"
+          ]
+        },
+        "currency": {
+          "name": "Peso",
+          "choices": [
+            "Sol",
+            "Dollar",
+            "Real",
+            "Peso"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 133,
+          "name": "Santiago",
+          "population": 6269384
+        },
+        {
+          "index": 134,
+          "name": "Puente Alto",
+          "population": 568086
+        },
+        {
+          "index": 135,
+          "name": "Maipú",
+          "population": 503635
+        },
+        {
+          "index": 136,
+          "name": "La Florida",
+          "population": 374836
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "CL",
+            "name": "Chile",
+            "size": 756626
+          },
+          {
+            "code": "BO",
+            "name": "Bolivia",
+            "size": 1098581
+          }
+        ],
+        "largestCode": "BO"
+      }
+    }
+  }
+}

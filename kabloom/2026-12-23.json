@@ -1,0 +1,6594 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "kabloom",
+  "editionId": 59,
+  "sourceDate": "2026-12-23",
+  "sourceUrl": "https://kabloom.io/play/daily",
+  "payload": {
+    "category": "Games",
+    "readingMs": 2000,
+    "answerMs": 25000,
+    "rounds": [
+      {
+        "prompt": "Name a game where you guess the right word. Use your words.",
+        "accepted": [
+          "game:wordle",
+          "game:gartic phone",
+          "game:hangman",
+          "game:crossword",
+          "game:hurdle",
+          "game:quordle",
+          "game:dordle",
+          "game:octordle",
+          "game:sedecordle",
+          "game:absurdle",
+          "game:semantle",
+          "game:duotrigordle",
+          "game:betweenle",
+          "game:phrazle",
+          "game:lewdle",
+          "game:taylordle",
+          "game:byrdle",
+          "game:crosswordle",
+          "game:phoodle",
+          "game:fibble",
+          "game:lirdle",
+          "game:squardle",
+          "game:kilordle",
+          "game:xordle",
+          "game:pimantle",
+          "game:reversle",
+          "game:searchle",
+          "game:survivle",
+          "game:thirdle",
+          "game:stepdle",
+          "game:lexicle",
+          "game:phrasle",
+          "game:polygonle",
+          "game:toddle",
+          "game:fusele",
+          "game:symble",
+          "game:foodle",
+          "game:codenames",
+          "game:taboo",
+          "game:pictionary",
+          "game:charades",
+          "game:heads up",
+          "game:wheel of fortune",
+          "game:password",
+          "game:articulate",
+          "game:just one",
+          "game:catch phrase",
+          "game:lingo",
+          "game:skribbl io",
+          "game:draw something",
+          "game:decrypto",
+          "game:alias",
+          "game:time s up",
+          "game:jotto",
+          "game:contexto",
+          "game:mad gab",
+          "game:the 25 000 pyramid",
+          "game:undercover",
+          "game:imposter",
+          "game:20 questions",
+          "game:word500",
+          "game:letroso",
+          "game:guess my word",
+          "game:squareword",
+          "game:hello wordl",
+          "game:word peaks",
+          "game:bracket city",
+          "game:hedbanz",
+          "game:telestrations",
+          "game:dartwords",
+          "game:middle word",
+          "game:wordle unlimited",
+          "game:the mini crossword",
+          "game:the midi crossword",
+          "game:motus",
+          "game:sutom",
+          "game:cemantix",
+          "game:4 pics 1 word",
+          "game:la palabra del dia",
+          "game:lingle",
+          "game:termo",
+          "game:parole",
+          "game:i spy",
+          "game:danganronpa v3 killing harmony",
+          "game:anagrams",
+          "game:chainle",
+          "game:countryle",
+          "game:crossclimb",
+          "game:crowdle",
+          "game:dbdle",
+          "game:disordle",
+          "game:episodle",
+          "game:finish the lyrics",
+          "game:geodle",
+          "game:geographle",
+          "game:harry potterdle",
+          "game:horsle",
+          "game:jeffgoldblumle",
+          "game:kpopdle",
+          "game:layers",
+          "game:loldle",
+          "game:marveldle",
+          "game:mcdle",
+          "game:metazooa",
+          "game:minute cryptic",
+          "game:narutodle",
+          "game:acrostic",
+          "game:onepiecedle",
+          "game:pedantle",
+          "game:pokedle",
+          "game:poople",
+          "game:raddle",
+          "game:redactle",
+          "game:sexaginta quattuordle",
+          "game:squaredle",
+          "game:stardewdle",
+          "game:statele",
+          "game:swapple",
+          "game:sweardle",
+          "game:travle",
+          "game:valodle",
+          "game:verticle",
+          "game:wardle",
+          "game:word ladder",
+          "new:25-words-or-less",
+          "new:30-seconds",
+          "new:a-little-wordy",
+          "new:activity",
+          "new:antiwordle",
+          "new:barkoba",
+          "new:blankety-blank",
+          "new:call-my-bluff",
+          "new:canuckle",
+          "new:chain-reaction",
+          "new:clueless",
+          "new:codycross",
+          "new:contact",
+          "new:copycat",
+          "new:cryptic-crossword",
+          "new:diffle",
+          "new:draw-it",
+          "new:drawasaurus",
+          "new:dum-sharats",
+          "new:eye-spy",
+          "new:fiction",
+          "new:fishbowl",
+          "new:funglish",
+          "new:google-feud",
+          "new:green-glass-door",
+          "new:guess-it",
+          "new:guess-word",
+          "new:guesstures",
+          "new:ispy",
+          "new:krazy-wordz",
+          "new:l-eredita",
+          "new:med-andra-ord",
+          "new:mega-senha",
+          "new:monikers",
+          "new:mystery-word",
+          "new:ona-in-a-krilian",
+          "new:one-in-a-krillion",
+          "new:oru-varthai-oru-latcham",
+          "new:other-film-q48672477",
+          "new:other-film-q55388281",
+          "new:other-product-xk52-moon",
+          "new:party-and-co",
+          "new:pasapalabra",
+          "new:pedantix",
+          "new:pinoy-henyo",
+          "new:pinturillo",
+          "new:poetry-for-neanderthals",
+          "new:reverse-charades",
+          "new:salad-bowl",
+          "new:secret-word",
+          "new:show-and-tell",
+          "new:snaps",
+          "new:super-password",
+          "new:teekesselchen",
+          "new:telestrations-after-dark",
+          "new:the-10-000-pyramid",
+          "new:the-64-000-pyramid",
+          "new:tip-of-my-tounge",
+          "new:trapwords",
+          "new:typeshift",
+          "new:werewords",
+          "new:with-other-words",
+          "new:word-academy",
+          "new:word-scramble",
+          "new:word-snack",
+          "new:wordbrain",
+          "new:words-of-wonder",
+          "new:wordscapes",
+          "product:xk-cranium",
+          "product:xk-taboo",
+          "product:xk-waffle",
+          "product:xk19-hedbanz",
+          "tv:la ruota della fortuna"
+        ],
+        "publisherQuestion": {
+          "text": "Name a game where you guess the right word. Use your words.",
+          "short": "Guess the right word",
+          "seconds": 25,
+          "accept": [
+            "game:Q110367996",
+            "game:xk12-gartic-phone",
+            "game:xk59-hangman",
+            "game:xk59-crossword",
+            "game:xk59-hurdle",
+            "game:xk59-quordle",
+            "game:xk59-dordle",
+            "game:xk59-octordle",
+            "game:xk59-sedecordle",
+            "game:xk59-absurdle",
+            "game:xk59-semantle",
+            "game:xk59-duotrigordle",
+            "game:xk59-betweenle",
+            "game:xk59-phrazle",
+            "game:xk59-lewdle",
+            "game:xk59-taylordle",
+            "game:xk59-byrdle",
+            "game:xk59-crosswordle",
+            "game:xk59-phoodle",
+            "game:xk59-fibble",
+            "game:xk59-lirdle",
+            "game:xk59-squardle",
+            "game:xk59-kilordle",
+            "game:xk59-xordle",
+            "game:xk59-pimantle",
+            "game:xk59-reversle",
+            "game:xk59-searchle",
+            "game:xk59-survivle",
+            "game:xk59-thirdle",
+            "game:xk59-stepdle",
+            "game:xk59-lexicle",
+            "game:xk59-phrasle",
+            "game:xk59-polygonle",
+            "game:xk59-toddle",
+            "game:xk59-fusele",
+            "game:xk59-symble",
+            "game:xk59-foodle",
+            "game:xk59-codenames-game",
+            "game:xk59-taboo-game",
+            "game:xk59-pictionary",
+            "game:xk59-charades",
+            "game:xk59-heads-up",
+            "game:xk59-wheel-of-fortune",
+            "game:xk59-password",
+            "game:xk59-articulate",
+            "game:xk59-just-one",
+            "game:xk59-catch-phrase",
+            "game:xk59-lingo",
+            "game:xk59-skribbl-io",
+            "game:xk59-draw-something",
+            "game:xk59-decrypto",
+            "game:xk59-alias",
+            "game:xk59-time-s-up",
+            "game:xk59-jotto",
+            "game:xk59-contexto",
+            "game:xk59-mad-gab",
+            "game:xk59-the-25-000-pyramid",
+            "game:xk59-undercover",
+            "game:xk59-imposter",
+            "game:xk59-20-questions",
+            "game:xk59-word500",
+            "game:xk59-letroso",
+            "game:xk59-guess-my-word",
+            "game:xk59-squareword",
+            "game:xk59-hello-wordl",
+            "game:xk59-word-peaks",
+            "game:xk59-bracket-city",
+            "game:xk59-hedbanz",
+            "game:xk59-telestrations",
+            "game:xk59-dartwords",
+            "game:xk59-middle-word",
+            "game:xk59-wordle-unlimited",
+            "game:xk59-nyt-mini",
+            "game:xk59-nyt-midi",
+            "game:xk59-motus",
+            "game:xk59-sutom",
+            "game:xk59-cemantix",
+            "game:xk59-4-pics-1-word",
+            "game:xk59-la-palabra-del-dia",
+            "game:xk59-lingle",
+            "game:xk59-termo",
+            "game:xk59-parole",
+            "game:xk59-i-spy"
+          ],
+          "obvious": [
+            "game:Q110367996"
+          ],
+          "top": [
+            "Wordle",
+            "Gartic Phone",
+            "Hangman",
+            "Crossword",
+            "Hurdle",
+            "Quordle",
+            "Dordle",
+            "Octordle"
+          ],
+          "obviousName": "Wordle",
+          "says": {
+            "game:xk59-scrabble": "You make words there. No guessing.",
+            "game:xk59-boggle": "You find words there. No guessing.",
+            "game:xk59-nyt-connections": "You sort words there. No guessing.",
+            "game:xk59-nyt-strands": "You find words there. No guessing.",
+            "game:xk59-nyt-spelling-bee": "You make words there. No guessing.",
+            "game:xk59-worldle": "You guess countries there.",
+            "game:xk59-heardle": "You guess songs there.",
+            "game:xk59-guess-who": "You guess a person there, not a word.",
+            "game:xk59-krillion": "You name things there. There's no right word.",
+            "game:xk59-kabloom": "You name things here. There's no right word."
+          },
+          "via": {
+            "product:Q25203543": "game:xk59-codenames-game",
+            "product:xk-taboo": "game:xk59-taboo-game",
+            "tv:Q17021920": "game:xk59-taboo-game",
+            "product:Q565449": "game:xk59-pictionary",
+            "film:Q496266": "game:xk59-charades",
+            "tv:Q3567653": "game:xk59-wheel-of-fortune",
+            "tv:xt2-catchphrase": "game:xk59-catch-phrase",
+            "tv:Q212807": "game:xk59-alias",
+            "tv:Q567018": "game:xk59-the-25-000-pyramid",
+            "product:xk19-hedbanz": "game:xk59-hedbanz",
+            "music:xs-hangman-queen": "game:xk59-hangman",
+            "product:Q36024": "game:xk59-nyt-mini",
+            "film:Q772451": "game:xk59-i-spy"
+          },
+          "ready": "Think green and yellow squares."
+        }
+      },
+      {
+        "prompt": "What's a game you can play with just pen and paper? How modern.",
+        "accepted": [
+          "game:sudoku",
+          "game:hangman",
+          "game:crossword",
+          "game:tic tac toe",
+          "game:pictionary",
+          "game:telestrations",
+          "game:dots and boxes",
+          "game:battleship",
+          "game:word search",
+          "game:mash",
+          "game:sprouts",
+          "game:connect four",
+          "game:scattergories",
+          "game:consequences",
+          "game:bingo",
+          "game:maze",
+          "game:connect the dots",
+          "game:dungeons and dragons",
+          "game:gomoku",
+          "game:paper football",
+          "game:racetrack",
+          "game:bulls and cows",
+          "game:nonogram",
+          "game:sos",
+          "game:word ladder",
+          "game:mad libs",
+          "game:kenken",
+          "game:kakuro",
+          "game:ultimate tic tac toe",
+          "game:fortune teller",
+          "game:anagrams",
+          "game:yahtzee",
+          "game:mastermind",
+          "game:the mini crossword",
+          "game:the midi crossword",
+          "game:charlie charlie",
+          "game:mafia",
+          "game:20 questions",
+          "game:24 game",
+          "game:alias",
+          "game:atlas",
+          "game:binary puzzle",
+          "game:countdown",
+          "game:finish the lyrics",
+          "game:flag quiz",
+          "game:futoshiki",
+          "game:guess my word",
+          "game:guess the country",
+          "game:hitori",
+          "game:imposter",
+          "game:jotto",
+          "game:just one",
+          "game:killer sudoku",
+          "game:lingo",
+          "game:magic square",
+          "game:mini sudoku",
+          "game:minute cryptic",
+          "game:motus",
+          "game:murdle",
+          "game:number search",
+          "game:acrostic",
+          "game:connections",
+          "game:letter boxed",
+          "game:pips",
+          "game:strands",
+          "game:quordle",
+          "game:skyscrapers",
+          "game:slitherlink",
+          "game:suguru",
+          "game:taboo",
+          "game:waffle",
+          "game:wheel of fortune",
+          "game:zip",
+          "new:3d-tic-tac-toe",
+          "new:airplanes",
+          "new:arrowword",
+          "new:avioane",
+          "new:black-box",
+          "new:boy-girl",
+          "new:categories",
+          "new:celebrity-heads",
+          "new:country-city-river",
+          "new:dingbats",
+          "new:facts-in-five",
+          "new:fuck-marry-kill",
+          "new:guess-the-person",
+          "new:hackenbush",
+          "new:hex",
+          "new:kaladont",
+          "new:land-og-by",
+          "new:nim",
+          "new:other-book-q1735826",
+          "new:other-book-q26833",
+          "new:pants",
+          "new:paper-airplane",
+          "new:pinoy-henyo",
+          "new:raja-mantri-chor-sipahi",
+          "new:scrawl",
+          "new:six-second-scribbles",
+          "new:sketch-off",
+          "new:tomapan",
+          "new:trivia-game",
+          "new:two-truths-and-a-lie",
+          "new:was-bin-ich",
+          "new:win-lose-or-draw",
+          "new:zanimljiva-geografija",
+          "product:Q1293",
+          "product:Q209669",
+          "product:Q25203543",
+          "product:Q565449",
+          "product:Q953491",
+          "product:xk12-wavelength",
+          "sport:chess"
+        ],
+        "publisherQuestion": {
+          "text": "What's a game you can play with just pen and paper? How modern.",
+          "short": "Just pen and paper",
+          "seconds": 25,
+          "accept": [
+            "game:xk12-sudoku",
+            "game:xk59-hangman",
+            "game:xk59-crossword",
+            "game:xk59-tic-tac-toe",
+            "game:xk59-pictionary",
+            "game:xk59-telestrations",
+            "game:xk59-dots-and-boxes",
+            "game:xk59-battleship",
+            "game:xk59-word-search",
+            "game:xk59-mash",
+            "game:xk59-sprouts",
+            "game:xk59-connect-four",
+            "game:xk59-scattergories-game",
+            "game:xk59-consequences",
+            "game:xk59-bingo",
+            "game:xk59-maze",
+            "game:xk59-connect-the-dots",
+            "game:xk59-dungeons-dragons",
+            "game:xk59-gomoku",
+            "game:xk59-paper-football",
+            "game:xk59-racetrack",
+            "game:xk59-bulls-and-cows",
+            "game:xk59-nonogram",
+            "game:xk59-sos",
+            "game:xk59-word-ladder",
+            "game:xk59-mad-libs",
+            "game:xk59-kenken",
+            "game:xk59-kakuro",
+            "game:xk59-ultimate-tic-tac-toe",
+            "game:xk59-fortune-teller",
+            "game:xk59-anagrams",
+            "game:xk59-yahtzee",
+            "game:xk59-mastermind-code-game",
+            "game:xk59-nyt-mini",
+            "game:xk59-nyt-midi",
+            "game:xk59-charlie-charlie"
+          ],
+          "obvious": [
+            "game:xk59-tic-tac-toe",
+            "game:xk59-hangman"
+          ],
+          "top": [
+            "Sudoku",
+            "Hangman",
+            "Crossword",
+            "Tic-tac-toe",
+            "Pictionary",
+            "Telestrations",
+            "Dots and Boxes",
+            "Battleship"
+          ],
+          "obviousName": "Tic-tac-toe",
+          "says": {
+            "game:Q15967616": "That one needs a screen.",
+            "game:Q110367996": "That one needs a screen.",
+            "game:xk59-scrabble": "That one needs its tiles.",
+            "game:xk59-boggle": "That one needs its dice.",
+            "game:Q126194": "That one needs a screen.",
+            "game:xg54-snake": "That one needs a screen."
+          },
+          "via": {
+            "product:Q565449": "game:xk59-pictionary",
+            "music:xs-hangman-queen": "game:xk59-hangman",
+            "product:xk-tic-tac-toe": "game:xk59-tic-tac-toe",
+            "game:Q731466": "game:xk59-tic-tac-toe",
+            "music:Q19961280": "game:xk59-tic-tac-toe",
+            "product:Q953491": "game:xk59-battleship",
+            "film:Q474033": "game:xk59-battleship",
+            "product:Q17254": "game:xk59-connect-four",
+            "product:xk-scattergories": "game:xk59-scattergories-game",
+            "book:Q1735826": "game:xk59-scattergories-game",
+            "product:xk52b-dots": "game:xk59-dots-and-boxes",
+            "tv:Q494244": "game:xk59-mash",
+            "film:Q494085": "game:xk59-mash",
+            "music:Q25936": "game:xk59-bingo",
+            "game:Q1387759": "game:xk59-maze",
+            "product:Q1375": "game:xk59-dungeons-dragons",
+            "tv:xt4-dungeons-and-dragons-1983": "game:xk59-dungeons-dragons",
+            "game:Q287985": "game:xk59-dungeons-dragons",
+            "product:Q908381": "game:xk59-gomoku",
+            "product:Q696920": "game:xk59-yahtzee",
+            "product:xk-mastermind": "game:xk59-mastermind-code-game",
+            "product:Q36024": "game:xk59-nyt-mini",
+            "person:xk61-basta": "game:xk59-scattergories-game",
+            "music:xs-tutti-frutti-queen": "game:xk59-scattergories-game",
+            "music:Q2001828": "game:xk59-scattergories-game"
+          },
+          "ready": "Bored kids play it at the back of the class."
+        }
+      },
+      {
+        "prompt": "Pick a geography game. Get lost.",
+        "accepted": [
+          "game:geoguessr",
+          "game:worldle",
+          "game:globle",
+          "game:farflung",
+          "game:maptap",
+          "game:draw the border",
+          "game:travle",
+          "game:tradle",
+          "game:flagle",
+          "game:countryle",
+          "game:geodle",
+          "game:satle",
+          "game:cloudle",
+          "game:statle",
+          "game:statele",
+          "game:chartle",
+          "game:flagdle",
+          "game:locatle",
+          "game:neighborle",
+          "game:geographle",
+          "game:citydle",
+          "game:seterra",
+          "game:wheretaken",
+          "game:whentaken",
+          "game:timeguessr",
+          "game:travelguessr",
+          "game:openguessr",
+          "game:worldguessr",
+          "game:city guesser",
+          "game:geotastic",
+          "game:geogrid",
+          "game:flagdoku",
+          "game:mapster",
+          "game:geoconnections",
+          "game:geonections",
+          "game:juxtastat",
+          "game:carmen sandiego",
+          "game:ticket to ride",
+          "game:sporcle",
+          "game:jetpunk",
+          "game:risk",
+          "game:flag quiz",
+          "game:guess the country",
+          "game:capitals quiz",
+          "game:geobee",
+          "game:stateguessr",
+          "game:mapgame",
+          "game:whichway",
+          "game:scrambled states of america",
+          "game:trekking the world",
+          "game:world geography games",
+          "game:unzoomed",
+          "game:atlas",
+          "game:topo",
+          "game:afrikan tahti",
+          "game:far fetched",
+          "game:lingle",
+          "game:moolbak",
+          "game:vexle",
+          "new:10-days-in-africa",
+          "new:10-days-in-asia",
+          "new:10-days-in-europe",
+          "new:10-days-in-the-usa",
+          "new:10-voor-topo",
+          "new:afrikan-tahti",
+          "new:ausgerechnet-buxtehude",
+          "new:brain-box-world",
+          "new:cities-and-countries",
+          "new:countries-of-the-world",
+          "new:country-bingo",
+          "new:daily-geo",
+          "new:deutschlandreise",
+          "new:di-je-to",
+          "new:discovering-europe",
+          "new:discovering-ireland",
+          "new:explordle",
+          "new:fact-map",
+          "new:find-the-country",
+          "new:game-of-the-states",
+          "new:geo-pop",
+          "new:geo-safari",
+          "new:geography-krillion",
+          "new:geotag",
+          "new:grad-drzava",
+          "new:guess-the-town",
+          "new:journey-through-europe",
+          "new:license-plate",
+          "new:mapominoes",
+          "new:name-50-states",
+          "new:other-band-q185144",
+          "new:other-country-qat",
+          "new:other-film-q696057",
+          "new:pin-it",
+          "new:rare-answer-geography",
+          "new:rarefind-io",
+          "new:roadle",
+          "new:rolling-america",
+          "new:shrimply",
+          "new:stack-the-countries",
+          "new:stack-the-states",
+          "new:studyge",
+          "new:tectonic-plate",
+          "new:toporopa",
+          "new:wormillion"
+        ],
+        "publisherQuestion": {
+          "text": "Pick a geography game. Get lost.",
+          "short": "A geography game",
+          "seconds": 25,
+          "accept": [
+            "game:Q13576160",
+            "game:xk59-worldle",
+            "game:xk59-globle",
+            "game:xk59-farflung",
+            "game:xk59-maptap",
+            "game:xk59-draw-the-border",
+            "game:xk59-travle",
+            "game:xk59-tradle",
+            "game:xk59-flagle",
+            "game:xk59-countryle",
+            "game:xk59-geodle",
+            "game:xk59-satle",
+            "game:xk59-cloudle",
+            "game:xk59-statle",
+            "game:xk59-statele",
+            "game:xk59-chartle",
+            "game:xk59-flagdle",
+            "game:xk59-locatle",
+            "game:xk59-neighborle",
+            "game:xk59-geographle",
+            "game:xk59-citydle",
+            "game:xk59-seterra",
+            "game:xk59-wheretaken",
+            "game:xk59-whentaken",
+            "game:xk59-timeguessr",
+            "game:xk59-travelguessr",
+            "game:xk59-openguessr",
+            "game:xk59-worldguessr",
+            "game:xk59-city-guesser",
+            "game:xk59-geotastic",
+            "game:xk59-geogrid",
+            "game:xk59-flagdoku",
+            "game:xk59-mapster",
+            "game:xk59-geoconnections",
+            "game:xk59-geonections",
+            "game:xk59-juxtastat",
+            "game:xk59-carmen-sandiego",
+            "game:xk59-ticket-to-ride-geography-game",
+            "game:xk59-sporcle",
+            "game:xk59-jetpunk",
+            "game:xk59-risk-board-game",
+            "game:xk59-flag-quiz",
+            "game:xk59-guess-the-country",
+            "game:xk59-capitals-quiz",
+            "game:xk59-geobee",
+            "game:xk59-stateguessr",
+            "game:xk59-mapgame",
+            "game:xk59-whichway",
+            "game:xk59-scrambled-states-of-america",
+            "game:xk59-trekking-the-world",
+            "game:xk59-world-geography-games",
+            "game:xk59-unzoomed",
+            "game:xk59-atlas-geography-game",
+            "game:xk59-topo-geography-game",
+            "game:xk59-star-of-africa"
+          ],
+          "obvious": [
+            "game:Q13576160",
+            "game:xk59-worldle"
+          ],
+          "top": [
+            "GeoGuessr",
+            "Worldle",
+            "Globle",
+            "Farflung",
+            "MapTap",
+            "Draw the Border",
+            "Travle",
+            "Tradle"
+          ],
+          "obviousName": "GeoGuessr",
+          "says": {
+            "game:Q110367996": "Words, not places.",
+            "game:xk59-krillion": "Only now and then."
+          },
+          "via": {
+            "tv:xt-carmen-sandiego-tv-series": "game:xk59-carmen-sandiego",
+            "product:Q228308": "game:xk59-ticket-to-ride-geography-game",
+            "game:Q7800668": "game:xk59-ticket-to-ride-geography-game",
+            "product:Q12541": "game:xk59-risk-board-game"
+          },
+          "ready": "One drops you on a random street."
+        }
+      },
+      {
+        "prompt": "Look around: which daily web game is in this week's Playlin 40 chart? Ranked. Fancy.",
+        "accepted": [
+          "game:wordle",
+          "game:connections",
+          "game:globle",
+          "game:number waffle",
+          "game:songless",
+          "game:farflung",
+          "game:maptap",
+          "game:draw the border",
+          "game:poople",
+          "game:bracket city",
+          "game:dartwords",
+          "game:middle word",
+          "game:krillion",
+          "game:variant",
+          "game:perceptle",
+          "game:crowdle",
+          "game:wonderhop",
+          "game:size it up",
+          "game:medrare",
+          "game:extraplot",
+          "game:layers",
+          "game:eurillion",
+          "game:jinxed",
+          "game:cliffle",
+          "game:moonshot",
+          "game:marveldle",
+          "game:boreen",
+          "game:eraly",
+          "game:crease",
+          "game:hooked",
+          "game:babushka",
+          "game:seldom",
+          "game:4 3",
+          "game:hundo",
+          "game:minellion",
+          "game:kabloom",
+          "game:majority",
+          "game:scrandle 2",
+          "game:spotle",
+          "game:far fetched",
+          "game:waffle"
+        ],
+        "publisherQuestion": {
+          "text": "Look around: which daily web game is in this week's Playlin 40 chart? Ranked. Fancy.",
+          "short": "In this week's Playlin 40",
+          "seconds": 25,
+          "accept": [
+            "game:Q110367996",
+            "game:xk59-nyt-connections",
+            "game:xk59-globle",
+            "game:xk59-number-waffle",
+            "game:xk59-songless",
+            "game:xk59-farflung",
+            "game:xk59-maptap",
+            "game:xk59-draw-the-border",
+            "game:xk59-poople",
+            "game:xk59-bracket-city",
+            "game:xk59-dartwords",
+            "game:xk59-middle-word",
+            "game:xk59-krillion",
+            "game:xk59-variant",
+            "game:xk59-perceptle",
+            "game:xk59-crowdle",
+            "game:xk59-wonderhop",
+            "game:xk59-size-it-up",
+            "game:xk59-medrare",
+            "game:xk59-extraplot",
+            "game:xk59-layers",
+            "game:xk59-eurillion",
+            "game:xk59-jinxed",
+            "game:xk59-cliffle",
+            "game:xk59-moonshot",
+            "game:xk59-marveldle",
+            "game:xk59-boreen",
+            "game:xk59-eraly",
+            "game:xk59-crease",
+            "game:xk59-hooked",
+            "game:xk59-babushka",
+            "game:xk59-seldom",
+            "game:xk59-4-3",
+            "game:xk59-hundo",
+            "game:xk59-minellion",
+            "game:xk59-kabloom",
+            "game:xk59-majority",
+            "game:xk59-scrandle-2",
+            "game:xk59-spotle",
+            "game:xk59-far-fetched",
+            "game:xk59-waffle-game"
+          ],
+          "obvious": [
+            "game:xk59-krillion",
+            "game:Q110367996"
+          ],
+          "top": [
+            "Wordle",
+            "Connections",
+            "Globle",
+            "Number Waffle",
+            "Songless",
+            "Farflung",
+            "MapTap",
+            "Draw the Border"
+          ],
+          "obviousName": "Krillion",
+          "says": {
+            "game:xk59-worldle": "Not in this week's forty.",
+            "game:xk59-heardle": "Not in this week's forty.",
+            "game:xk59-quordle": "Not in this week's forty.",
+            "game:xk59-bandle": "Not in this week's forty.",
+            "game:xk59-voidle": "Not in this week's forty.",
+            "game:xk59-nyt-strands": "Not in this week's forty.",
+            "game:xk59-nyt-spelling-bee": "Not in this week's forty.",
+            "game:Q13576160": "Not in this week's forty.",
+            "game:xk59-murdle": "Not in this week's forty.",
+            "game:xk59-nerdle": "Not in this week's forty.",
+            "game:xk59-contexto": "Not in this week's forty.",
+            "game:xk59-travle": "Not in this week's forty.",
+            "game:xk59-tradle": "Not in this week's forty.",
+            "game:xk59-flagle": "Not in this week's forty.",
+            "game:xk12-sudoku": "Not in this week's forty.",
+            "game:xk59-nyt-mini": "Not in this week's forty.",
+            "game:xk59-timeguessr": "Not in this week's forty.",
+            "game:xk59-nyt-pips": "Not in this week's forty.",
+            "game:xk59-nyt-letter-boxed": "Not in this week's forty.",
+            "game:xk59-semantle": "Not in this week's forty.",
+            "game:xk59-horsle": "Not in this week's forty.",
+            "game:xk59-chessle": "Not in this week's forty.",
+            "game:xk59-redactle": "Not in this week's forty.",
+            "game:xk59-loldle": "Not in this week's forty.",
+            "game:xk59-pokedle": "Not in this week's forty.",
+            "game:xk59-costcodle": "Not in this week's forty.",
+            "game:xk59-squaredle": "Not in this week's forty.",
+            "game:xk59-octordle": "Not in this week's forty.",
+            "game:xk59-dordle": "Not in this week's forty.",
+            "game:xk59-wheretaken": "Not in this week's forty.",
+            "game:xk59-hurdle": "Not in this week's forty.",
+            "game:xk59-crossword": "Not in this week's forty.",
+            "game:xk59-moviedle": "Not in this week's forty.",
+            "game:xk59-eruptle": "Not in this week's forty.",
+            "game:xk59-magnitudle": "Not in this week's forty.",
+            "game:xk59-gamedle": "Not in this week's forty.",
+            "game:xk59-raddle": "Not in this week's forty.",
+            "game:xk59-betweenle": "Not in this week's forty.",
+            "game:xk59-nyt-tiles": "Not in this week's forty.",
+            "game:xk59-zip-linkedin-game": "Not in this week's forty.",
+            "game:xk59-framed": "Not in this week's forty.",
+            "game:xk59-cinematrix": "Not in this week's forty.",
+            "game:xk59-immaculate-grid": "Not in this week's forty.",
+            "game:xk59-queens-linkedin-game": "Not in this week's forty.",
+            "game:xk59-tango-linkedin-game": "Not in this week's forty.",
+            "game:xk59-pinpoint-linkedin-game": "Not in this week's forty.",
+            "game:xk59-crossclimb": "Not in this week's forty.",
+            "game:xk59-metazooa": "Not in this week's forty.",
+            "game:xk59-catfishing": "Not in this week's forty.",
+            "game:xk59-moolbak": "Not in this week's forty.",
+            "game:xk59-minute-cryptic": "Not in this week's forty."
+          },
+          "via": {
+            "tv:Q5161691": "game:xk59-nyt-connections",
+            "tv:Q19602027": "game:xk59-jinxed"
+          },
+          "closed": true
+        }
+      },
+      {
+        "prompt": "Think of a number puzzle. It adds up.",
+        "accepted": [
+          "game:sudoku",
+          "game:2048",
+          "game:threes",
+          "game:minesweeper",
+          "game:nerdle",
+          "game:number waffle",
+          "game:pips",
+          "game:kenken",
+          "game:kakuro",
+          "game:nonogram",
+          "game:bulls and cows",
+          "game:killer sudoku",
+          "game:mini sudoku",
+          "game:futoshiki",
+          "game:mathler",
+          "game:digits",
+          "game:15 puzzle",
+          "game:magic square",
+          "game:hashi",
+          "game:numberlink",
+          "game:suguru",
+          "game:str8ts",
+          "game:number match",
+          "game:drop the number",
+          "game:cross math",
+          "game:binary puzzle",
+          "game:slitherlink",
+          "game:skyscrapers",
+          "game:sumplete",
+          "game:hitori",
+          "game:shikaku",
+          "game:number search",
+          "game:color by number",
+          "game:zip",
+          "game:countdown",
+          "game:24 game",
+          "game:numberle",
+          "game:countle",
+          "game:summle",
+          "game:mathdle",
+          "game:numble",
+          "game:calcle",
+          "game:magnitudle",
+          "game:estimatle",
+          "game:ooodle",
+          "game:xdle",
+          "game:primel",
+          "game:nurikabe",
+          "game:hidato",
+          "game:ten pair",
+          "game:make 10",
+          "game:picross 3d",
+          "game:costcodle",
+          "game:hundo",
+          "new:2048-video-game",
+          "new:code-777",
+          "new:elevens",
+          "new:fillomino",
+          "new:four-fours",
+          "new:german-whispers-sudoku",
+          "new:jigsaw-sudoku",
+          "new:le-compte-est-bon",
+          "new:lock",
+          "new:moj-broj",
+          "new:nmbr-9",
+          "new:number-pyramid",
+          "new:numonaut",
+          "new:other-character-q836789",
+          "new:pyramath",
+          "new:pyramid",
+          "new:ramanujan-s-magic-square",
+          "new:samurai-sudoku",
+          "new:sequence-numbers",
+          "new:shut-the-box",
+          "new:thermo-sudoku",
+          "new:zendoku",
+          "new:zetamac",
+          "product:xk7-dos"
+        ],
+        "publisherQuestion": {
+          "text": "Think of a number puzzle. It adds up.",
+          "short": "A number puzzle",
+          "seconds": 25,
+          "accept": [
+            "game:xk12-sudoku",
+            "game:Q15967616",
+            "game:Q16648939",
+            "game:Q126194",
+            "game:xk59-nerdle",
+            "game:xk59-number-waffle",
+            "game:xk59-nyt-pips",
+            "game:xk59-kenken",
+            "game:xk59-kakuro",
+            "game:xk59-nonogram",
+            "game:xk59-bulls-and-cows",
+            "game:xk59-killer-sudoku",
+            "game:xk59-mini-sudoku",
+            "game:xk59-futoshiki",
+            "game:xk59-mathler",
+            "game:xk59-digits",
+            "game:xk59-15-puzzle",
+            "game:xk59-magic-square",
+            "game:xk59-hashi",
+            "game:xk59-numberlink",
+            "game:xk59-suguru",
+            "game:xk59-str8ts",
+            "game:xk59-number-match",
+            "game:xk59-drop-the-number",
+            "game:xk59-cross-math",
+            "game:xk59-binary-puzzle",
+            "game:xk59-slitherlink",
+            "game:xk59-skyscrapers",
+            "game:xk59-sumplete",
+            "game:xk59-hitori",
+            "game:xk59-shikaku",
+            "game:xk59-number-search",
+            "game:xk59-color-by-number",
+            "game:xk59-zip-linkedin-game",
+            "game:xk59-countdown",
+            "game:xk59-24-game",
+            "game:xk59-numberle",
+            "game:xk59-countle",
+            "game:xk59-summle",
+            "game:xk59-mathdle",
+            "game:xk59-numble",
+            "game:xk59-calcle",
+            "game:xk59-magnitudle",
+            "game:xk59-estimatle",
+            "game:xk59-ooodle",
+            "game:xk59-xdle",
+            "game:xk59-primel",
+            "game:xk59-nurikabe",
+            "game:xk59-hidato",
+            "game:xk59-ten-pair",
+            "game:xk59-make-10"
+          ],
+          "obvious": [
+            "game:xk12-sudoku"
+          ],
+          "top": [
+            "Sudoku",
+            "2048",
+            "Threes",
+            "Minesweeper",
+            "Nerdle",
+            "Number Waffle",
+            "Pips",
+            "KenKen"
+          ],
+          "obviousName": "Sudoku",
+          "says": {
+            "game:Q110367996": "Letters, not numbers.",
+            "game:Q71910": "Blocks, not numbers.",
+            "game:xk59-nyt-connections": "Words, not numbers.",
+            "game:xk59-crossword": "Words, not numbers."
+          },
+          "via": {
+            "tv:Q56194": "game:xk59-24-game",
+            "tv:Q6657456": "game:xk59-countdown",
+            "music:Q287982": "game:xk59-color-by-number",
+            "film:Q37447062": "game:xk59-skyscrapers"
+          }
+        }
+      },
+      {
+        "prompt": "Tell me a game where you guess a song. Hum quietly.",
+        "accepted": [
+          "game:heardle",
+          "game:bandle",
+          "game:hurdle",
+          "game:songless",
+          "game:songpop",
+          "game:hitster",
+          "game:name that tune",
+          "game:beat shazam",
+          "game:don t forget the lyrics",
+          "game:guess the song",
+          "game:guess the audio",
+          "game:daily jingle",
+          "game:music bingo",
+          "game:crosstune",
+          "game:encore",
+          "game:finish the lyrics",
+          "game:harmonies music connections",
+          "game:blind test",
+          "game:sarabanda",
+          "game:lyricle",
+          "game:musicle",
+          "game:songle",
+          "game:musicvidle",
+          "game:reheardle",
+          "game:disney heardle",
+          "game:swiftle",
+          "game:kpop heardle",
+          "game:taylor swift heardle",
+          "game:video game bandle",
+          "game:popmaster",
+          "game:the hit list",
+          "game:binb",
+          "game:furore",
+          "game:never mind the buzzcocks",
+          "game:melodle",
+          "game:anidle",
+          "game:chartle",
+          "game:heads up",
+          "game:kpopdle",
+          "new:beat-the-intro",
+          "new:bits-and-pieces",
+          "new:blind-kareoke",
+          "new:buzz-the-music-quiz",
+          "new:catena-musicale",
+          "new:chart-toppers",
+          "new:humdinger",
+          "new:humming-game",
+          "new:jaka-to-melodia",
+          "new:misheard-lyrics",
+          "new:musical-trivia",
+          "new:my-shot",
+          "new:other-tv-q4431988",
+          "new:pop-quiz",
+          "new:qual-e-a-musica",
+          "new:riff-off",
+          "new:sing-it-back",
+          "new:songtrivia",
+          "new:tartu-mikkiin",
+          "new:top-of-tge-pops",
+          "new:trackly",
+          "product:xk-cranium"
+        ],
+        "publisherQuestion": {
+          "text": "Tell me a game where you guess a song. Hum quietly.",
+          "short": "Guess the song",
+          "seconds": 25,
+          "accept": [
+            "game:xk59-heardle",
+            "game:xk59-bandle",
+            "game:xk59-hurdle",
+            "game:xk59-songless",
+            "game:xk59-songpop",
+            "game:xk59-hitster",
+            "game:xk59-name-that-tune",
+            "game:xk59-beat-shazam",
+            "game:xk59-don-t-forget-the-lyrics",
+            "game:xk59-guess-the-song",
+            "game:xk59-guess-the-audio",
+            "game:xk59-daily-jingle",
+            "game:xk59-music-bingo",
+            "game:xk59-crosstune",
+            "game:xk59-encore",
+            "game:xk59-finish-the-lyrics",
+            "game:xk59-harmonies-music-connections",
+            "game:xk59-blind-test",
+            "game:xk59-sarabanda",
+            "game:xk59-lyricle",
+            "game:xk59-musicle",
+            "game:xk59-songle",
+            "game:xk59-musicvidle",
+            "game:xk59-reheardle",
+            "game:xk59-disney-heardle",
+            "game:xk59-swiftle",
+            "game:xk59-kpop-heardle",
+            "game:xk59-taylor-swift-heardle",
+            "game:xk59-video-game-bandle",
+            "game:xk59-popmaster",
+            "game:xk59-the-hit-list",
+            "game:xk59-binb",
+            "game:xk59-furore",
+            "game:xk59-never-mind-the-buzzcocks",
+            "game:xk59-melodle"
+          ],
+          "obvious": [
+            "game:xk59-heardle"
+          ],
+          "top": [
+            "Heardle",
+            "Bandle",
+            "Hurdle",
+            "Songless",
+            "SongPop",
+            "Hitster",
+            "Name That Tune",
+            "Beat Shazam"
+          ],
+          "obviousName": "Heardle",
+          "says": {
+            "game:xk59-spotle": "You guess the artist there, not the song.",
+            "game:Q116578": "You play the song there.",
+            "game:Q1714101": "You dance to the song there."
+          },
+          "via": {
+            "tv:xt2-name-that-tune": "game:xk59-name-that-tune",
+            "tv:xt2-beat-shazam": "game:xk59-beat-shazam",
+            "music:Q638412": "game:xk59-encore"
+          }
+        }
+      },
+      {
+        "prompt": "Name a daily game whose name ends in \"-le\". Le sigh.",
+        "accepted": [
+          "game:wordle",
+          "game:worldle",
+          "game:globle",
+          "game:nerdle",
+          "game:number waffle",
+          "game:heardle",
+          "game:bandle",
+          "game:hurdle",
+          "game:quordle",
+          "game:poople",
+          "game:waffle",
+          "game:dordle",
+          "game:octordle",
+          "game:sedecordle",
+          "game:absurdle",
+          "game:semantle",
+          "game:duotrigordle",
+          "game:betweenle",
+          "game:phrazle",
+          "game:lewdle",
+          "game:taylordle",
+          "game:byrdle",
+          "game:crosswordle",
+          "game:phoodle",
+          "game:fibble",
+          "game:lirdle",
+          "game:squardle",
+          "game:kilordle",
+          "game:xordle",
+          "game:pimantle",
+          "game:reversle",
+          "game:searchle",
+          "game:survivle",
+          "game:thirdle",
+          "game:stepdle",
+          "game:lexicle",
+          "game:phrasle",
+          "game:polygonle",
+          "game:toddle",
+          "game:fusele",
+          "game:symble",
+          "game:foodle",
+          "game:travle",
+          "game:tradle",
+          "game:flagle",
+          "game:countryle",
+          "game:geodle",
+          "game:satle",
+          "game:cloudle",
+          "game:statle",
+          "game:statele",
+          "game:chartle",
+          "game:flagdle",
+          "game:locatle",
+          "game:neighborle",
+          "game:geographle",
+          "game:citydle",
+          "game:perceptle",
+          "game:crowdle",
+          "game:cliffle",
+          "game:marveldle",
+          "game:scrandle 2",
+          "game:spotle",
+          "game:numberle",
+          "game:countle",
+          "game:summle",
+          "game:mathdle",
+          "game:numble",
+          "game:calcle",
+          "game:magnitudle",
+          "game:estimatle",
+          "game:ooodle",
+          "game:xdle",
+          "game:lyricle",
+          "game:musicle",
+          "game:songle",
+          "game:musicvidle",
+          "game:reheardle",
+          "game:disney heardle",
+          "game:swiftle",
+          "game:kpop heardle",
+          "game:taylor swift heardle",
+          "game:video game bandle",
+          "game:actorle",
+          "game:adoptle",
+          "game:anidle",
+          "game:artle",
+          "game:avatardle",
+          "game:balatrodle",
+          "game:birdle",
+          "game:boggdle",
+          "game:bonedle",
+          "game:breadle",
+          "game:brickdle",
+          "game:cardle",
+          "game:chemdle",
+          "game:chessle",
+          "game:chronle",
+          "game:cine2nerdle",
+          "game:clasherdle",
+          "game:coindle",
+          "game:colorfle",
+          "game:concludle",
+          "game:costcodle",
+          "game:cropple",
+          "game:daydle",
+          "game:dbdle",
+          "game:disordle",
+          "game:doople",
+          "game:dotadle",
+          "game:eightile",
+          "game:elemingle",
+          "game:eruptle",
+          "game:estimadle",
+          "game:facedle",
+          "game:factle",
+          "game:fishdle",
+          "game:flickle",
+          "game:flipple",
+          "game:fortnitedle",
+          "game:framedle",
+          "game:gamedle",
+          "game:hexcodle",
+          "game:hexle",
+          "game:horsle",
+          "game:hotsdle",
+          "game:housle",
+          "game:isaacle",
+          "game:jeffgoldblumle",
+          "game:langle",
+          "game:lingule",
+          "game:loldle",
+          "game:matle",
+          "game:mazele",
+          "game:mcdle",
+          "game:meleedle",
+          "game:minecraftle",
+          "game:minigolfle",
+          "game:morsle",
+          "game:moviedle",
+          "game:murdle",
+          "game:narutodle",
+          "game:onepiecedle",
+          "game:owdle",
+          "game:palwordle",
+          "game:pedantle",
+          "game:petdle",
+          "game:phrasicle",
+          "game:planespottle",
+          "game:pokedle",
+          "game:pokle",
+          "game:posterdle",
+          "game:pufferdle",
+          "game:r6dle",
+          "game:raddle",
+          "game:raindle",
+          "game:rankle",
+          "game:redactle",
+          "game:relatle",
+          "game:rogule",
+          "game:runedle",
+          "game:sexaginta quattuordle",
+          "game:shaple",
+          "game:silksongdle",
+          "game:smashdle",
+          "game:snapdle",
+          "game:sortdle",
+          "game:soulsborndle",
+          "game:spiredle",
+          "game:squaredle",
+          "game:stardewdle",
+          "game:streetfighterdle",
+          "game:supervivedle",
+          "game:swapple",
+          "game:swervle",
+          "game:tarkovdle",
+          "game:terradle",
+          "game:tftdle",
+          "game:timdle",
+          "game:timingle",
+          "game:traindle",
+          "game:tungle",
+          "game:valodle",
+          "game:verticle",
+          "game:vexle",
+          "game:voidle",
+          "game:wantedle",
+          "game:wardle",
+          "game:weakdle",
+          "game:weddle",
+          "game:worchle",
+          "game:wowdle",
+          "game:yeardle",
+          "game:zeldadle",
+          "game:zeldle",
+          "game:reciple",
+          "game:colordle",
+          "game:dicele",
+          "game:chainle",
+          "game:emovle",
+          "game:sweardle",
+          "game:harry potterdle",
+          "game:kpopdle",
+          "game:disneydle",
+          "game:melodle",
+          "game:episodle",
+          "game:genshindle",
+          "game:parole",
+          "new:duetle",
+          "new:other-animal-xa-beetle",
+          "new:other-product-xk-sewing-needle",
+          "new:quizzle"
+        ],
+        "publisherQuestion": {
+          "text": "Name a daily game whose name ends in \"-le\". Le sigh.",
+          "short": "A daily \"-le\" game",
+          "seconds": 25,
+          "accept": [
+            "game:Q110367996",
+            "game:xk59-worldle",
+            "game:xk59-globle",
+            "game:xk59-nerdle",
+            "game:xk59-number-waffle",
+            "game:xk59-heardle",
+            "game:xk59-bandle",
+            "game:xk59-hurdle",
+            "game:xk59-quordle",
+            "game:xk59-poople",
+            "game:xk59-waffle-game",
+            "game:xk59-dordle",
+            "game:xk59-octordle",
+            "game:xk59-sedecordle",
+            "game:xk59-absurdle",
+            "game:xk59-semantle",
+            "game:xk59-duotrigordle",
+            "game:xk59-betweenle",
+            "game:xk59-phrazle",
+            "game:xk59-lewdle",
+            "game:xk59-taylordle",
+            "game:xk59-byrdle",
+            "game:xk59-crosswordle",
+            "game:xk59-phoodle",
+            "game:xk59-fibble",
+            "game:xk59-lirdle",
+            "game:xk59-squardle",
+            "game:xk59-kilordle",
+            "game:xk59-xordle",
+            "game:xk59-pimantle",
+            "game:xk59-reversle",
+            "game:xk59-searchle",
+            "game:xk59-survivle",
+            "game:xk59-thirdle",
+            "game:xk59-stepdle",
+            "game:xk59-lexicle",
+            "game:xk59-phrasle",
+            "game:xk59-polygonle",
+            "game:xk59-toddle",
+            "game:xk59-fusele",
+            "game:xk59-symble",
+            "game:xk59-foodle",
+            "game:xk59-travle",
+            "game:xk59-tradle",
+            "game:xk59-flagle",
+            "game:xk59-countryle",
+            "game:xk59-geodle",
+            "game:xk59-satle",
+            "game:xk59-cloudle",
+            "game:xk59-statle",
+            "game:xk59-statele",
+            "game:xk59-chartle",
+            "game:xk59-flagdle",
+            "game:xk59-locatle",
+            "game:xk59-neighborle",
+            "game:xk59-geographle",
+            "game:xk59-citydle",
+            "game:xk59-perceptle",
+            "game:xk59-crowdle",
+            "game:xk59-cliffle",
+            "game:xk59-marveldle",
+            "game:xk59-scrandle-2",
+            "game:xk59-spotle",
+            "game:xk59-numberle",
+            "game:xk59-countle",
+            "game:xk59-summle",
+            "game:xk59-mathdle",
+            "game:xk59-numble",
+            "game:xk59-calcle",
+            "game:xk59-magnitudle",
+            "game:xk59-estimatle",
+            "game:xk59-ooodle",
+            "game:xk59-xdle",
+            "game:xk59-lyricle",
+            "game:xk59-musicle",
+            "game:xk59-songle",
+            "game:xk59-musicvidle",
+            "game:xk59-reheardle",
+            "game:xk59-disney-heardle",
+            "game:xk59-swiftle",
+            "game:xk59-kpop-heardle",
+            "game:xk59-taylor-swift-heardle",
+            "game:xk59-video-game-bandle",
+            "game:xk59-actorle",
+            "game:xk59-adoptle",
+            "game:xk59-anidle",
+            "game:xk59-artle",
+            "game:xk59-avatardle",
+            "game:xk59-balatrodle",
+            "game:xk59-birdle",
+            "game:xk59-boggdle",
+            "game:xk59-bonedle",
+            "game:xk59-breadle",
+            "game:xk59-brickdle",
+            "game:xk59-cardle",
+            "game:xk59-chemdle",
+            "game:xk59-chessle",
+            "game:xk59-chronle",
+            "game:xk59-cine2nerdle",
+            "game:xk59-clasherdle",
+            "game:xk59-coindle",
+            "game:xk59-colorfle",
+            "game:xk59-concludle",
+            "game:xk59-costcodle",
+            "game:xk59-cropple",
+            "game:xk59-daydle",
+            "game:xk59-dbdle",
+            "game:xk59-disordle",
+            "game:xk59-doople",
+            "game:xk59-dotadle",
+            "game:xk59-eightile",
+            "game:xk59-elemingle",
+            "game:xk59-eruptle",
+            "game:xk59-estimadle",
+            "game:xk59-facedle",
+            "game:xk59-factle",
+            "game:xk59-fishdle",
+            "game:xk59-flickle",
+            "game:xk59-flipple",
+            "game:xk59-fortnitedle",
+            "game:xk59-framedle",
+            "game:xk59-gamedle",
+            "game:xk59-hexcodle",
+            "game:xk59-hexle",
+            "game:xk59-horsle",
+            "game:xk59-hotsdle",
+            "game:xk59-housle",
+            "game:xk59-isaacle",
+            "game:xk59-jeffgoldblumle",
+            "game:xk59-langle",
+            "game:xk59-lingule",
+            "game:xk59-loldle",
+            "game:xk59-matle",
+            "game:xk59-mazele",
+            "game:xk59-mcdle",
+            "game:xk59-meleedle",
+            "game:xk59-minecraftle",
+            "game:xk59-minigolfle",
+            "game:xk59-morsle",
+            "game:xk59-moviedle",
+            "game:xk59-murdle",
+            "game:xk59-narutodle",
+            "game:xk59-onepiecedle",
+            "game:xk59-owdle",
+            "game:xk59-palwordle",
+            "game:xk59-pedantle",
+            "game:xk59-petdle",
+            "game:xk59-phrasicle",
+            "game:xk59-planespottle",
+            "game:xk59-pokedle",
+            "game:xk59-pokle",
+            "game:xk59-posterdle",
+            "game:xk59-pufferdle",
+            "game:xk59-r6dle",
+            "game:xk59-raddle",
+            "game:xk59-raindle",
+            "game:xk59-rankle",
+            "game:xk59-redactle",
+            "game:xk59-relatle",
+            "game:xk59-rogule",
+            "game:xk59-runedle",
+            "game:xk59-sexaginta-quattuordle",
+            "game:xk59-shaple",
+            "game:xk59-silksongdle",
+            "game:xk59-smashdle",
+            "game:xk59-snapdle",
+            "game:xk59-sortdle",
+            "game:xk59-soulsborndle",
+            "game:xk59-spiredle",
+            "game:xk59-squaredle",
+            "game:xk59-stardewdle",
+            "game:xk59-streetfighterdle",
+            "game:xk59-supervivedle",
+            "game:xk59-swapple",
+            "game:xk59-swervle",
+            "game:xk59-tarkovdle",
+            "game:xk59-terradle",
+            "game:xk59-tftdle",
+            "game:xk59-timdle",
+            "game:xk59-timingle",
+            "game:xk59-traindle",
+            "game:xk59-tungle",
+            "game:xk59-valodle",
+            "game:xk59-verticle",
+            "game:xk59-vexle",
+            "game:xk59-voidle",
+            "game:xk59-wantedle",
+            "game:xk59-wardle",
+            "game:xk59-weakdle",
+            "game:xk59-weddle",
+            "game:xk59-worchle",
+            "game:xk59-wowdle",
+            "game:xk59-yeardle",
+            "game:xk59-zeldadle",
+            "game:xk59-zeldle",
+            "game:xk59-reciple",
+            "game:xk59-colordle",
+            "game:xk59-dicele",
+            "game:xk59-chainle",
+            "game:xk59-emovle",
+            "game:xk59-sweardle",
+            "game:xk59-harry-potterdle",
+            "game:xk59-kpopdle",
+            "game:xk59-disneydle",
+            "game:xk59-melodle",
+            "game:xk59-episodle",
+            "game:xk59-genshindle"
+          ],
+          "obvious": [
+            "game:Q110367996",
+            "game:xk59-worldle"
+          ],
+          "top": [
+            "Wordle",
+            "Worldle",
+            "Globle",
+            "Nerdle",
+            "Number Waffle",
+            "Heardle",
+            "Bandle",
+            "Hurdle"
+          ],
+          "obviousName": "Wordle",
+          "says": {
+            "game:xk59-nyt-connections": "Ends in -ns.",
+            "game:xk59-nyt-strands": "Ends in -ds.",
+            "game:xk59-krillion": "Ends in -on.",
+            "game:xk59-contexto": "Ends in -to.",
+            "game:xk59-kabloom": "Ends in -om. Nice try.",
+            "game:Q13576160": "Ends in -sr.",
+            "game:xk59-mathler": "Ends in -er.",
+            "game:xk59-scrabble": "Not a daily game.",
+            "game:xk59-boggle": "Not a daily game."
+          },
+          "via": {
+            "product:xk-waffle": "game:xk59-waffle-game"
+          }
+        }
+      },
+      {
+        "prompt": "Give me a game from the New York Times. Stop the presses.",
+        "accepted": [
+          "game:wordle",
+          "game:sudoku",
+          "game:crossword",
+          "game:connections",
+          "game:pips",
+          "game:strands",
+          "game:spelling bee",
+          "game:the mini crossword",
+          "game:letter boxed",
+          "game:tiles",
+          "game:the midi crossword",
+          "game:crossplay",
+          "game:connections sports edition",
+          "game:strands sports edition",
+          "game:vertex",
+          "game:acrostic",
+          "game:digits",
+          "game:kenken",
+          "game:flashback"
+        ],
+        "publisherQuestion": {
+          "text": "Give me a game from the New York Times. Stop the presses.",
+          "short": "A New York Times game",
+          "seconds": 25,
+          "accept": [
+            "game:Q110367996",
+            "game:xk12-sudoku",
+            "game:xk59-crossword",
+            "game:xk59-nyt-connections",
+            "game:xk59-nyt-pips",
+            "game:xk59-nyt-strands",
+            "game:xk59-nyt-spelling-bee",
+            "game:xk59-nyt-mini",
+            "game:xk59-nyt-letter-boxed",
+            "game:xk59-nyt-tiles",
+            "game:xk59-nyt-midi",
+            "game:xk59-nyt-crossplay",
+            "game:xk59-nyt-connections-sports",
+            "game:xk59-strands-sports-edition",
+            "game:xk59-nyt-vertex",
+            "game:xk59-nyt-acrostic",
+            "game:xk59-digits",
+            "game:xk59-kenken",
+            "game:xk59-flashback"
+          ],
+          "obvious": [
+            "game:Q110367996"
+          ],
+          "top": [
+            "Wordle",
+            "Sudoku",
+            "Crossword",
+            "Connections",
+            "Pips",
+            "Strands",
+            "Spelling Bee",
+            "The Mini Crossword"
+          ],
+          "obviousName": "Wordle",
+          "says": {
+            "game:xk59-quordle": "Merriam-Webster's. Not the Times.",
+            "game:xk59-bracket-city": "The Atlantic's. Not the Times.",
+            "game:xk59-krillion": "Not the Times.",
+            "game:xk59-worldle": "One letter too many."
+          },
+          "via": {
+            "tv:Q5161691": "game:xk59-nyt-connections",
+            "product:Q36024": "game:xk59-nyt-mini",
+            "web:Q18709181": "game:xk59-nyt-letter-boxed",
+            "product:xk-mailbox": "game:xk59-nyt-letter-boxed",
+            "animal:xa-bee": "game:xk59-nyt-spelling-bee",
+            "music:Q813976": "game:xk59-nyt-spelling-bee"
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      }
+    ],
+    "answers": [
+      {
+        "id": "game:wordle",
+        "label": "Wordle",
+        "aliases": [
+          "worlde",
+          "wordel",
+          "wordlle",
+          "nyt wordle",
+          "wordl",
+          "the wordle",
+          "wordle nyt"
+        ]
+      },
+      {
+        "id": "game:gartic phone",
+        "label": "Gartic Phone",
+        "aliases": [
+          "gartic"
+        ]
+      },
+      {
+        "id": "game:hangman",
+        "label": "Hangman (word game)",
+        "aliases": [
+          "Hangman game",
+          "hang man",
+          "galgje",
+          "impiccato",
+          "ahorcado",
+          "galgenmännchen",
+          "jogo da forca",
+          "forca",
+          "le pendu",
+          "pendu",
+          "el ahorcado",
+          "hang-man"
+        ]
+      },
+      {
+        "id": "game:crossword",
+        "label": "Crossword",
+        "aliases": [
+          "crosswords",
+          "crossword puzzle",
+          "the crossword",
+          "nyt crossword",
+          "new york times crossword",
+          "the new york times crossword",
+          "daily crossword",
+          "cross word",
+          "crossword puzzles",
+          "cruciverba",
+          "crucigrama",
+          "kreuzworträtsel",
+          "kruiswoordpuzzel",
+          "nyt crossword puzzle",
+          "mots croisés",
+          "mots croises"
+        ]
+      },
+      {
+        "id": "game:hurdle",
+        "label": "Hurdle (word game)",
+        "aliases": []
+      },
+      {
+        "id": "game:quordle",
+        "label": "Quordle",
+        "aliases": [
+          "quordl"
+        ]
+      },
+      {
+        "id": "game:dordle",
+        "label": "Dordle",
+        "aliases": []
+      },
+      {
+        "id": "game:octordle",
+        "label": "Octordle",
+        "aliases": []
+      },
+      {
+        "id": "game:sedecordle",
+        "label": "Sedecordle",
+        "aliases": []
+      },
+      {
+        "id": "game:absurdle",
+        "label": "Absurdle",
+        "aliases": []
+      },
+      {
+        "id": "game:semantle",
+        "label": "Semantle",
+        "aliases": []
+      },
+      {
+        "id": "game:duotrigordle",
+        "label": "Duotrigordle",
+        "aliases": []
+      },
+      {
+        "id": "game:betweenle",
+        "label": "Betweenle",
+        "aliases": []
+      },
+      {
+        "id": "game:phrazle",
+        "label": "Phrazle",
+        "aliases": []
+      },
+      {
+        "id": "game:lewdle",
+        "label": "Lewdle",
+        "aliases": []
+      },
+      {
+        "id": "game:taylordle",
+        "label": "Taylordle",
+        "aliases": [
+          "taylor swift wordle"
+        ]
+      },
+      {
+        "id": "game:byrdle",
+        "label": "Byrdle",
+        "aliases": []
+      },
+      {
+        "id": "game:crosswordle",
+        "label": "Crosswordle",
+        "aliases": []
+      },
+      {
+        "id": "game:phoodle",
+        "label": "Phoodle",
+        "aliases": []
+      },
+      {
+        "id": "game:fibble",
+        "label": "Fibble",
+        "aliases": []
+      },
+      {
+        "id": "game:lirdle",
+        "label": "Lirdle",
+        "aliases": []
+      },
+      {
+        "id": "game:squardle",
+        "label": "Squardle",
+        "aliases": []
+      },
+      {
+        "id": "game:kilordle",
+        "label": "Kilordle",
+        "aliases": []
+      },
+      {
+        "id": "game:xordle",
+        "label": "Xordle",
+        "aliases": []
+      },
+      {
+        "id": "game:pimantle",
+        "label": "Pimantle",
+        "aliases": []
+      },
+      {
+        "id": "game:reversle",
+        "label": "Reversle",
+        "aliases": []
+      },
+      {
+        "id": "game:searchle",
+        "label": "Searchle",
+        "aliases": []
+      },
+      {
+        "id": "game:survivle",
+        "label": "Survivle",
+        "aliases": []
+      },
+      {
+        "id": "game:thirdle",
+        "label": "Thirdle",
+        "aliases": []
+      },
+      {
+        "id": "game:stepdle",
+        "label": "Stepdle",
+        "aliases": []
+      },
+      {
+        "id": "game:lexicle",
+        "label": "Lexicle",
+        "aliases": []
+      },
+      {
+        "id": "game:phrasle",
+        "label": "Phrasle",
+        "aliases": []
+      },
+      {
+        "id": "game:polygonle",
+        "label": "Polygonle",
+        "aliases": []
+      },
+      {
+        "id": "game:toddle",
+        "label": "Toddle (word game)",
+        "aliases": []
+      },
+      {
+        "id": "game:fusele",
+        "label": "Fusele",
+        "aliases": []
+      },
+      {
+        "id": "game:symble",
+        "label": "Symble",
+        "aliases": []
+      },
+      {
+        "id": "game:foodle",
+        "label": "Foodle",
+        "aliases": []
+      },
+      {
+        "id": "game:codenames",
+        "label": "Codenames (word game)",
+        "aliases": []
+      },
+      {
+        "id": "game:taboo",
+        "label": "Taboo (word game)",
+        "aliases": [
+          "taboo board game"
+        ]
+      },
+      {
+        "id": "game:pictionary",
+        "label": "Pictionary (party game)",
+        "aliases": [
+          "pictionnary",
+          "pictonary"
+        ]
+      },
+      {
+        "id": "game:charades",
+        "label": "Charades (party game)",
+        "aliases": [
+          "sharades"
+        ]
+      },
+      {
+        "id": "game:heads up",
+        "label": "Heads Up! (party game)",
+        "aliases": [
+          "heads up",
+          "headsup",
+          "heads up 7 up"
+        ]
+      },
+      {
+        "id": "game:wheel of fortune",
+        "label": "Wheel of Fortune (word game)",
+        "aliases": [
+          "wheel of fortune game"
+        ]
+      },
+      {
+        "id": "game:password",
+        "label": "Password (word game)",
+        "aliases": [
+          "password game"
+        ]
+      },
+      {
+        "id": "game:articulate",
+        "label": "Articulate!",
+        "aliases": [
+          "articulate"
+        ]
+      },
+      {
+        "id": "game:just one",
+        "label": "Just One (party game)",
+        "aliases": [
+          "just one"
+        ]
+      },
+      {
+        "id": "game:catch phrase",
+        "label": "Catch Phrase (party game)",
+        "aliases": [
+          "catchphrase game"
+        ]
+      },
+      {
+        "id": "game:lingo",
+        "label": "Lingo (word game)",
+        "aliases": [
+          "lingo"
+        ]
+      },
+      {
+        "id": "game:skribbl io",
+        "label": "Skribbl.io",
+        "aliases": [
+          "skribblio",
+          "skribbl",
+          "scribblio",
+          "scribbl.io",
+          "skribble",
+          "skribble.io",
+          "scribble.io",
+          "scribble io"
+        ]
+      },
+      {
+        "id": "game:draw something",
+        "label": "Draw Something",
+        "aliases": [
+          "draw something game"
+        ]
+      },
+      {
+        "id": "game:decrypto",
+        "label": "Decrypto",
+        "aliases": []
+      },
+      {
+        "id": "game:alias",
+        "label": "Alias (word game)",
+        "aliases": [
+          "alias game"
+        ]
+      },
+      {
+        "id": "game:time s up",
+        "label": "Time's Up! (party game)",
+        "aliases": [
+          "times up"
+        ]
+      },
+      {
+        "id": "game:jotto",
+        "label": "Jotto",
+        "aliases": []
+      },
+      {
+        "id": "game:contexto",
+        "label": "Contexto",
+        "aliases": [
+          "contexto game",
+          "contexto.me"
+        ]
+      },
+      {
+        "id": "game:mad gab",
+        "label": "Mad Gab",
+        "aliases": [
+          "mad gabs"
+        ]
+      },
+      {
+        "id": "game:the 25 000 pyramid",
+        "label": "The $25,000 Pyramid (word game)",
+        "aliases": []
+      },
+      {
+        "id": "game:undercover",
+        "label": "Undercover (word game)",
+        "aliases": [
+          "undercover"
+        ]
+      },
+      {
+        "id": "game:imposter",
+        "label": "Imposter (word game)",
+        "aliases": [
+          "impostor",
+          "imposter",
+          "imposter game",
+          "the imposter game",
+          "impostor game"
+        ]
+      },
+      {
+        "id": "game:20 questions",
+        "label": "20 Questions (party game)",
+        "aliases": [
+          "twenty questions",
+          "20 questions",
+          "20 question"
+        ]
+      },
+      {
+        "id": "game:word500",
+        "label": "Word500",
+        "aliases": []
+      },
+      {
+        "id": "game:letroso",
+        "label": "Letroso",
+        "aliases": []
+      },
+      {
+        "id": "game:guess my word",
+        "label": "Guess My Word",
+        "aliases": [
+          "guess the word",
+          "word guess"
+        ]
+      },
+      {
+        "id": "game:squareword",
+        "label": "Squareword",
+        "aliases": []
+      },
+      {
+        "id": "game:hello wordl",
+        "label": "hello wordl",
+        "aliases": [
+          "hello wordle"
+        ]
+      },
+      {
+        "id": "game:word peaks",
+        "label": "Word Peaks",
+        "aliases": []
+      },
+      {
+        "id": "game:bracket city",
+        "label": "Bracket City",
+        "aliases": [
+          "bracket city game"
+        ]
+      },
+      {
+        "id": "game:hedbanz",
+        "label": "Hedbanz (party game)",
+        "aliases": []
+      },
+      {
+        "id": "game:telestrations",
+        "label": "Telestrations",
+        "aliases": [
+          "telephone pictionary",
+          "pictionary telephone"
+        ]
+      },
+      {
+        "id": "game:dartwords",
+        "label": "Dartwords",
+        "aliases": [
+          "dart words"
+        ]
+      },
+      {
+        "id": "game:middle word",
+        "label": "Middle Word (daily game)",
+        "aliases": [
+          "middle word",
+          "middle word game"
+        ]
+      },
+      {
+        "id": "game:wordle unlimited",
+        "label": "Wordle Unlimited",
+        "aliases": [
+          "unlimited wordle"
+        ]
+      },
+      {
+        "id": "game:the mini crossword",
+        "label": "The Mini Crossword",
+        "aliases": [
+          "The Mini",
+          "Mini Crossword",
+          "NYT Mini",
+          "Mini",
+          "nyt mini crossword",
+          "crossword mini"
+        ]
+      },
+      {
+        "id": "game:the midi crossword",
+        "label": "The Midi Crossword",
+        "aliases": [
+          "Midi Crossword",
+          "NYT Midi",
+          "The Midi",
+          "midi"
+        ]
+      },
+      {
+        "id": "game:motus",
+        "label": "Motus",
+        "aliases": []
+      },
+      {
+        "id": "game:sutom",
+        "label": "Sutom",
+        "aliases": []
+      },
+      {
+        "id": "game:cemantix",
+        "label": "Cemantix",
+        "aliases": [
+          "cémantix"
+        ]
+      },
+      {
+        "id": "game:4 pics 1 word",
+        "label": "4 Pics 1 Word",
+        "aliases": [
+          "four pics one word",
+          "4 pictures 1 word",
+          "4 pics one word"
+        ]
+      },
+      {
+        "id": "game:la palabra del dia",
+        "label": "La palabra del día",
+        "aliases": [
+          "palabra del dia"
+        ]
+      },
+      {
+        "id": "game:lingle",
+        "label": "Lingle",
+        "aliases": []
+      },
+      {
+        "id": "game:termo",
+        "label": "Termo",
+        "aliases": []
+      },
+      {
+        "id": "game:parole",
+        "label": "Parole (word game)",
+        "aliases": [
+          "parole"
+        ]
+      },
+      {
+        "id": "game:i spy",
+        "label": "I Spy (guessing game)",
+        "aliases": [
+          "ispywithmylittleeye",
+          "ispy",
+          "eyespywithmylittleeye",
+          "eyespy"
+        ]
+      },
+      {
+        "id": "game:danganronpa v3 killing harmony",
+        "label": "Danganronpa V3: Killing Harmony",
+        "aliases": [
+          "danganronpa v3",
+          "drv3",
+          "danganronpa 3"
+        ]
+      },
+      {
+        "id": "game:anagrams",
+        "label": "Anagrams (word game)",
+        "aliases": [
+          "anagrams",
+          "anagram"
+        ]
+      },
+      {
+        "id": "game:chainle",
+        "label": "Chainle",
+        "aliases": []
+      },
+      {
+        "id": "game:countryle",
+        "label": "Countryle",
+        "aliases": [
+          "countryle game"
+        ]
+      },
+      {
+        "id": "game:crossclimb",
+        "label": "Crossclimb",
+        "aliases": []
+      },
+      {
+        "id": "game:crowdle",
+        "label": "Crowdle",
+        "aliases": []
+      },
+      {
+        "id": "game:dbdle",
+        "label": "DBDle",
+        "aliases": []
+      },
+      {
+        "id": "game:disordle",
+        "label": "Disordle",
+        "aliases": []
+      },
+      {
+        "id": "game:episodle",
+        "label": "Episodle",
+        "aliases": []
+      },
+      {
+        "id": "game:finish the lyrics",
+        "label": "Finish the Lyrics (music game)",
+        "aliases": [
+          "finish the lyric",
+          "finish the lyrics",
+          "complete the lyrics",
+          "finish that lyric",
+          "guess the lyrics"
+        ]
+      },
+      {
+        "id": "game:geodle",
+        "label": "Geodle",
+        "aliases": []
+      },
+      {
+        "id": "game:geographle",
+        "label": "Geographle",
+        "aliases": []
+      },
+      {
+        "id": "game:harry potterdle",
+        "label": "Harry Potterdle",
+        "aliases": [
+          "potterdle",
+          "harry potter dle"
+        ]
+      },
+      {
+        "id": "game:horsle",
+        "label": "Horsle",
+        "aliases": []
+      },
+      {
+        "id": "game:jeffgoldblumle",
+        "label": "Jeffgoldblumle",
+        "aliases": []
+      },
+      {
+        "id": "game:kpopdle",
+        "label": "Kpopdle",
+        "aliases": []
+      },
+      {
+        "id": "game:layers",
+        "label": "Layers (daily game)",
+        "aliases": [
+          "layers"
+        ]
+      },
+      {
+        "id": "game:loldle",
+        "label": "Loldle",
+        "aliases": [
+          "lol dle",
+          "league of legends wordle"
+        ]
+      },
+      {
+        "id": "game:marveldle",
+        "label": "Marveldle",
+        "aliases": [
+          "marvel dle",
+          "marvel wordle"
+        ]
+      },
+      {
+        "id": "game:mcdle",
+        "label": "Mcdle",
+        "aliases": []
+      },
+      {
+        "id": "game:metazooa",
+        "label": "Metazooa",
+        "aliases": []
+      },
+      {
+        "id": "game:minute cryptic",
+        "label": "Minute Cryptic",
+        "aliases": []
+      },
+      {
+        "id": "game:narutodle",
+        "label": "Narutodle",
+        "aliases": []
+      },
+      {
+        "id": "game:acrostic",
+        "label": "Acrostic (NYT game)",
+        "aliases": [
+          "NYT Acrostic",
+          "acrostic"
+        ]
+      },
+      {
+        "id": "game:onepiecedle",
+        "label": "Onepiecedle",
+        "aliases": [
+          "one piece dle",
+          "one piecedle"
+        ]
+      },
+      {
+        "id": "game:pedantle",
+        "label": "Pedantle",
+        "aliases": []
+      },
+      {
+        "id": "game:pokedle",
+        "label": "Pokedle",
+        "aliases": [
+          "pokemon wordle",
+          "pokédle"
+        ]
+      },
+      {
+        "id": "game:poople",
+        "label": "Poople",
+        "aliases": []
+      },
+      {
+        "id": "game:raddle",
+        "label": "Raddle",
+        "aliases": []
+      },
+      {
+        "id": "game:redactle",
+        "label": "Redactle",
+        "aliases": []
+      },
+      {
+        "id": "game:sexaginta quattuordle",
+        "label": "Sexaginta-quattuordle",
+        "aliases": []
+      },
+      {
+        "id": "game:squaredle",
+        "label": "Squaredle",
+        "aliases": []
+      },
+      {
+        "id": "game:stardewdle",
+        "label": "Stardewdle",
+        "aliases": []
+      },
+      {
+        "id": "game:statele",
+        "label": "Statele",
+        "aliases": [
+          "states wordle"
+        ]
+      },
+      {
+        "id": "game:swapple",
+        "label": "Swapple",
+        "aliases": []
+      },
+      {
+        "id": "game:sweardle",
+        "label": "Sweardle",
+        "aliases": []
+      },
+      {
+        "id": "game:travle",
+        "label": "Travle",
+        "aliases": [
+          "travel game",
+          "travle game"
+        ]
+      },
+      {
+        "id": "game:valodle",
+        "label": "Valodle",
+        "aliases": []
+      },
+      {
+        "id": "game:verticle",
+        "label": "Verticle",
+        "aliases": []
+      },
+      {
+        "id": "game:wardle",
+        "label": "Wardle",
+        "aliases": []
+      },
+      {
+        "id": "game:word ladder",
+        "label": "Word ladder (game)",
+        "aliases": [
+          "word ladder",
+          "word ladders"
+        ]
+      },
+      {
+        "id": "new:25-words-or-less",
+        "label": "25 Words or Less",
+        "aliases": []
+      },
+      {
+        "id": "new:30-seconds",
+        "label": "30 Seconds",
+        "aliases": []
+      },
+      {
+        "id": "new:a-little-wordy",
+        "label": "A Little Wordy",
+        "aliases": []
+      },
+      {
+        "id": "new:activity",
+        "label": "Activity",
+        "aliases": []
+      },
+      {
+        "id": "new:antiwordle",
+        "label": "Antiwordle",
+        "aliases": []
+      },
+      {
+        "id": "new:barkoba",
+        "label": "Barkoba",
+        "aliases": []
+      },
+      {
+        "id": "new:blankety-blank",
+        "label": "Blankety Blank",
+        "aliases": []
+      },
+      {
+        "id": "new:call-my-bluff",
+        "label": "Call My Bluff",
+        "aliases": []
+      },
+      {
+        "id": "new:canuckle",
+        "label": "Canuckle",
+        "aliases": []
+      },
+      {
+        "id": "new:chain-reaction",
+        "label": "Chain Reaction",
+        "aliases": []
+      },
+      {
+        "id": "new:clueless",
+        "label": "Clueless",
+        "aliases": []
+      },
+      {
+        "id": "new:codycross",
+        "label": "Codycross",
+        "aliases": []
+      },
+      {
+        "id": "new:contact",
+        "label": "Contact",
+        "aliases": []
+      },
+      {
+        "id": "new:copycat",
+        "label": "Copycat",
+        "aliases": []
+      },
+      {
+        "id": "new:cryptic-crossword",
+        "label": "Cryptic crossword",
+        "aliases": []
+      },
+      {
+        "id": "new:diffle",
+        "label": "Diffle",
+        "aliases": []
+      },
+      {
+        "id": "new:draw-it",
+        "label": "Draw It!",
+        "aliases": []
+      },
+      {
+        "id": "new:drawasaurus",
+        "label": "Drawasaurus",
+        "aliases": []
+      },
+      {
+        "id": "new:dum-sharats",
+        "label": "Dum Sharats",
+        "aliases": []
+      },
+      {
+        "id": "new:eye-spy",
+        "label": "Eye Spy",
+        "aliases": []
+      },
+      {
+        "id": "new:fiction",
+        "label": "Fiction",
+        "aliases": []
+      },
+      {
+        "id": "new:fishbowl",
+        "label": "Fishbowl",
+        "aliases": []
+      },
+      {
+        "id": "new:funglish",
+        "label": "Funglish",
+        "aliases": []
+      },
+      {
+        "id": "new:google-feud",
+        "label": "Google Feud",
+        "aliases": []
+      },
+      {
+        "id": "new:green-glass-door",
+        "label": "Green Glass Door",
+        "aliases": []
+      },
+      {
+        "id": "new:guess-it",
+        "label": "Guess It",
+        "aliases": []
+      },
+      {
+        "id": "new:guess-word",
+        "label": "Guess Word",
+        "aliases": []
+      },
+      {
+        "id": "new:guesstures",
+        "label": "Guesstures",
+        "aliases": []
+      },
+      {
+        "id": "new:ispy",
+        "label": "Ispy",
+        "aliases": []
+      },
+      {
+        "id": "new:krazy-wordz",
+        "label": "Krazy Wordz",
+        "aliases": []
+      },
+      {
+        "id": "new:l-eredita",
+        "label": "L'Eredità",
+        "aliases": []
+      },
+      {
+        "id": "new:med-andra-ord",
+        "label": "Med andra ord",
+        "aliases": []
+      },
+      {
+        "id": "new:mega-senha",
+        "label": "Mega Senha",
+        "aliases": []
+      },
+      {
+        "id": "new:monikers",
+        "label": "Monikers",
+        "aliases": []
+      },
+      {
+        "id": "new:mystery-word",
+        "label": "Mystery Word",
+        "aliases": []
+      },
+      {
+        "id": "new:ona-in-a-krilian",
+        "label": "Ona In A Krilian",
+        "aliases": []
+      },
+      {
+        "id": "new:one-in-a-krillion",
+        "label": "One In A Krillion",
+        "aliases": []
+      },
+      {
+        "id": "new:oru-varthai-oru-latcham",
+        "label": "Oru Varthai Oru Latcham",
+        "aliases": []
+      },
+      {
+        "id": "new:other-film-q48672477",
+        "label": "Escape Room: Mystery Word",
+        "aliases": []
+      },
+      {
+        "id": "new:other-film-q55388281",
+        "label": "Missing Link",
+        "aliases": []
+      },
+      {
+        "id": "new:other-product-xk52-moon",
+        "label": "Moon - guess the word",
+        "aliases": []
+      },
+      {
+        "id": "new:party-and-co",
+        "label": "Party & Co",
+        "aliases": []
+      },
+      {
+        "id": "new:pasapalabra",
+        "label": "Pasapalabra",
+        "aliases": []
+      },
+      {
+        "id": "new:pedantix",
+        "label": "Pedantix",
+        "aliases": []
+      },
+      {
+        "id": "new:pinoy-henyo",
+        "label": "Pinoy Henyo",
+        "aliases": []
+      },
+      {
+        "id": "new:pinturillo",
+        "label": "Pinturillo",
+        "aliases": []
+      },
+      {
+        "id": "new:poetry-for-neanderthals",
+        "label": "Poetry for Neanderthals",
+        "aliases": []
+      },
+      {
+        "id": "new:reverse-charades",
+        "label": "Reverse Charades",
+        "aliases": []
+      },
+      {
+        "id": "new:salad-bowl",
+        "label": "Salad Bowl",
+        "aliases": []
+      },
+      {
+        "id": "new:secret-word",
+        "label": "secret word",
+        "aliases": []
+      },
+      {
+        "id": "new:show-and-tell",
+        "label": "Show And Tell",
+        "aliases": []
+      },
+      {
+        "id": "new:snaps",
+        "label": "Snaps",
+        "aliases": []
+      },
+      {
+        "id": "new:super-password",
+        "label": "Super Password",
+        "aliases": []
+      },
+      {
+        "id": "new:teekesselchen",
+        "label": "Teekesselchen",
+        "aliases": []
+      },
+      {
+        "id": "new:telestrations-after-dark",
+        "label": "Telestrations After Dark",
+        "aliases": []
+      },
+      {
+        "id": "new:the-10-000-pyramid",
+        "label": "The $10,000 Pyramid",
+        "aliases": []
+      },
+      {
+        "id": "new:the-64-000-pyramid",
+        "label": "The $64,000 Pyramid",
+        "aliases": []
+      },
+      {
+        "id": "new:tip-of-my-tounge",
+        "label": "Tip Of My Tounge",
+        "aliases": []
+      },
+      {
+        "id": "new:trapwords",
+        "label": "Trapwords",
+        "aliases": []
+      },
+      {
+        "id": "new:typeshift",
+        "label": "Typeshift",
+        "aliases": []
+      },
+      {
+        "id": "new:werewords",
+        "label": "Werewords",
+        "aliases": []
+      },
+      {
+        "id": "new:with-other-words",
+        "label": "With Other Words",
+        "aliases": []
+      },
+      {
+        "id": "new:word-academy",
+        "label": "Word Academy",
+        "aliases": []
+      },
+      {
+        "id": "new:word-scramble",
+        "label": "Word Scramble",
+        "aliases": []
+      },
+      {
+        "id": "new:word-snack",
+        "label": "Word Snack",
+        "aliases": []
+      },
+      {
+        "id": "new:wordbrain",
+        "label": "WordBrain",
+        "aliases": []
+      },
+      {
+        "id": "new:words-of-wonder",
+        "label": "Words of Wonder",
+        "aliases": []
+      },
+      {
+        "id": "new:wordscapes",
+        "label": "Wordscapes",
+        "aliases": []
+      },
+      {
+        "id": "product:xk-cranium",
+        "label": "Cranium",
+        "aliases": []
+      },
+      {
+        "id": "product:xk-taboo",
+        "label": "Taboo (game)",
+        "aliases": []
+      },
+      {
+        "id": "product:xk-waffle",
+        "label": "Waffle",
+        "aliases": [
+          "Waffles"
+        ]
+      },
+      {
+        "id": "product:xk19-hedbanz",
+        "label": "Hedbanz",
+        "aliases": [
+          "headbandz",
+          "hedbandz",
+          "headbanz"
+        ]
+      },
+      {
+        "id": "tv:la ruota della fortuna",
+        "label": "La ruota della fortuna",
+        "aliases": [
+          "ruota della fortuna"
+        ]
+      },
+      {
+        "id": "game:sudoku",
+        "label": "Sudoku",
+        "aliases": [
+          "soduku",
+          "sodoku",
+          "nyt sudoku",
+          "sudoku nyt",
+          "sudoku puzzle",
+          "suduko",
+          "sudokus"
+        ]
+      },
+      {
+        "id": "game:tic tac toe",
+        "label": "Tic-tac-toe (paper game)",
+        "aliases": [
+          "noughts and crosses",
+          "naughts and crosses",
+          "tic tac toe game",
+          "tictactoe",
+          "boter kaas en eieren",
+          "tres en raya",
+          "x and o",
+          "xo game",
+          "knots and crosses",
+          "tris",
+          "morpion",
+          "xoxo",
+          "jogo da velha",
+          "jogo do galo",
+          "drei gewinnt",
+          "ox",
+          "tick tack toe",
+          "tic tac to",
+          "tic tack toe"
+        ]
+      },
+      {
+        "id": "game:dots and boxes",
+        "label": "Dots and Boxes",
+        "aliases": [
+          "dots and boxes game",
+          "dot and boxes",
+          "the dot game",
+          "dots and squares",
+          "dot game",
+          "kamertje verhuren",
+          "dots & boxes",
+          "boxes and dots",
+          "connect the boxes",
+          "squares game",
+          "käsekästchen",
+          "timbiriche",
+          "la pipopipette"
+        ]
+      },
+      {
+        "id": "game:battleship",
+        "label": "Battleship (paper game)",
+        "aliases": [
+          "sea battle",
+          "hundir la flota",
+          "zeeslag",
+          "battaglia navale",
+          "schiffe versenken",
+          "touché coulé",
+          "bataille navale",
+          "batalla naval"
+        ]
+      },
+      {
+        "id": "game:word search",
+        "label": "Word search (game)",
+        "aliases": [
+          "wordsearch",
+          "word searches",
+          "word find",
+          "word hunt",
+          "woordzoeker"
+        ]
+      },
+      {
+        "id": "game:mash",
+        "label": "MASH (paper game)",
+        "aliases": [
+          "mash game",
+          "m a s h"
+        ]
+      },
+      {
+        "id": "game:sprouts",
+        "label": "Sprouts (paper game)",
+        "aliases": [
+          "sprouts"
+        ]
+      },
+      {
+        "id": "game:connect four",
+        "label": "Connect Four (paper game)",
+        "aliases": [
+          "connect 4",
+          "connect4",
+          "4 in a row"
+        ]
+      },
+      {
+        "id": "game:scattergories",
+        "label": "Scattergories (word game)",
+        "aliases": [
+          "scatergories",
+          "scattergory",
+          "categories game",
+          "stop the bus",
+          "stadt land fluss",
+          "name place animal thing",
+          "city country river",
+          "nomi cose citta",
+          "nomi cose città",
+          "name place animal",
+          "petit bac",
+          "le petit bac",
+          "le baccalaureat",
+          "orszagvaros",
+          "orszagvarosfiulany",
+          "gradoviidrzave",
+          "gradoviisela",
+          "graddrzava",
+          "drzavagrad",
+          "drzavagradselo",
+          "panstwamiasta",
+          "isimsehir",
+          "isimsehirhayvan",
+          "isimsehirhayvanbitki",
+          "menomesto",
+          "menomestozvieravec",
+          "jmenomesto",
+          "jmenomestozvirevec",
+          "adedonha",
+          "boygirlanimalplacething"
+        ]
+      },
+      {
+        "id": "game:consequences",
+        "label": "Consequences (paper game)",
+        "aliases": [
+          "consequences",
+          "exquisite corpse"
+        ]
+      },
+      {
+        "id": "game:bingo",
+        "label": "Bingo (game)",
+        "aliases": [
+          "bingo",
+          "bingo game"
+        ]
+      },
+      {
+        "id": "game:maze",
+        "label": "Maze (paper game)",
+        "aliases": [
+          "mazes",
+          "maze puzzle",
+          "Maze",
+          "Maze War"
+        ]
+      },
+      {
+        "id": "game:connect the dots",
+        "label": "Connect the Dots (paper game)",
+        "aliases": [
+          "connect the dots",
+          "dot to dot",
+          "connect the dot",
+          "join the dots"
+        ]
+      },
+      {
+        "id": "game:dungeons and dragons",
+        "label": "Dungeons & Dragons (paper game)",
+        "aliases": []
+      },
+      {
+        "id": "game:gomoku",
+        "label": "Gomoku (paper game)",
+        "aliases": [
+          "five in a row"
+        ]
+      },
+      {
+        "id": "game:paper football",
+        "label": "Paper football (game)",
+        "aliases": [
+          "paper football",
+          "pencil football",
+          "paper soccer"
+        ]
+      },
+      {
+        "id": "game:racetrack",
+        "label": "Racetrack (paper game)",
+        "aliases": [
+          "racetrack"
+        ]
+      },
+      {
+        "id": "game:bulls and cows",
+        "label": "Bulls and Cows",
+        "aliases": [
+          "cows and bulls",
+          "bulls & cows"
+        ]
+      },
+      {
+        "id": "game:nonogram",
+        "label": "Nonogram",
+        "aliases": [
+          "nonograms",
+          "picross",
+          "griddlers",
+          "nonogram puzzle"
+        ]
+      },
+      {
+        "id": "game:sos",
+        "label": "SOS (paper game)",
+        "aliases": [
+          "sos",
+          "sos game"
+        ]
+      },
+      {
+        "id": "game:mad libs",
+        "label": "Mad Libs",
+        "aliases": [
+          "madlibs",
+          "mad lib"
+        ]
+      },
+      {
+        "id": "game:kenken",
+        "label": "KenKen",
+        "aliases": [
+          "ken ken",
+          "calcudoku"
+        ]
+      },
+      {
+        "id": "game:kakuro",
+        "label": "Kakuro",
+        "aliases": [
+          "kakuro puzzle"
+        ]
+      },
+      {
+        "id": "game:ultimate tic tac toe",
+        "label": "Ultimate Tic-Tac-Toe",
+        "aliases": [
+          "ultimate tic tac toe"
+        ]
+      },
+      {
+        "id": "game:fortune teller",
+        "label": "Fortune teller (paper game)",
+        "aliases": [
+          "fortune teller",
+          "cootie catcher",
+          "paper fortune teller"
+        ]
+      },
+      {
+        "id": "game:yahtzee",
+        "label": "Yahtzee (paper game)",
+        "aliases": []
+      },
+      {
+        "id": "game:mastermind",
+        "label": "Mastermind (code game)",
+        "aliases": [
+          "mastermind game"
+        ]
+      },
+      {
+        "id": "game:charlie charlie",
+        "label": "Charlie Charlie (paper game)",
+        "aliases": [
+          "charlie charlie",
+          "charlie charlie challenge",
+          "charlie charlie game",
+          "charlie charlie are you there",
+          "charlie charlie are you here"
+        ]
+      },
+      {
+        "id": "game:mafia",
+        "label": "Mafia (party game)",
+        "aliases": [
+          "Mafia",
+          "Werewolf"
+        ]
+      },
+      {
+        "id": "game:24 game",
+        "label": "24 Game",
+        "aliases": [
+          "the 24 game",
+          "twenty four",
+          "24 card game",
+          "make 24"
+        ]
+      },
+      {
+        "id": "game:atlas",
+        "label": "Atlas (geography game)",
+        "aliases": [
+          "atlas game"
+        ]
+      },
+      {
+        "id": "game:binary puzzle",
+        "label": "Binary puzzle",
+        "aliases": [
+          "takuzu",
+          "binairo",
+          "binary sudoku"
+        ]
+      },
+      {
+        "id": "game:countdown",
+        "label": "Countdown (number puzzle)",
+        "aliases": [
+          "countdown numbers",
+          "countdown numbers game",
+          "numbers game",
+          "numbers round"
+        ]
+      },
+      {
+        "id": "game:flag quiz",
+        "label": "Flag quiz (game)",
+        "aliases": [
+          "guess the flag",
+          "flag game",
+          "flags game",
+          "flag quiz",
+          "flags of the world",
+          "flag guessing game",
+          "guess the flags"
+        ]
+      },
+      {
+        "id": "game:futoshiki",
+        "label": "Futoshiki",
+        "aliases": []
+      },
+      {
+        "id": "game:guess the country",
+        "label": "Guess the Country (game)",
+        "aliases": [
+          "guess the country",
+          "country guesser",
+          "country guessing game",
+          "name the country",
+          "country guess"
+        ]
+      },
+      {
+        "id": "game:hitori",
+        "label": "Hitori",
+        "aliases": []
+      },
+      {
+        "id": "game:killer sudoku",
+        "label": "Killer Sudoku",
+        "aliases": []
+      },
+      {
+        "id": "game:magic square",
+        "label": "Magic square (number puzzle)",
+        "aliases": [
+          "magic square",
+          "magic squares"
+        ]
+      },
+      {
+        "id": "game:mini sudoku",
+        "label": "Mini Sudoku",
+        "aliases": [
+          "linkedin sudoku"
+        ]
+      },
+      {
+        "id": "game:murdle",
+        "label": "Murdle",
+        "aliases": [
+          "mini murdle"
+        ]
+      },
+      {
+        "id": "game:number search",
+        "label": "Number search (number puzzle)",
+        "aliases": [
+          "number search",
+          "number find"
+        ]
+      },
+      {
+        "id": "game:connections",
+        "label": "Connections (NYT game)",
+        "aliases": [
+          "NYT Connections",
+          "Connections",
+          "connections game",
+          "connections nyt"
+        ]
+      },
+      {
+        "id": "game:letter boxed",
+        "label": "Letter Boxed",
+        "aliases": [
+          "Letterboxed",
+          "NYT Letter Boxed",
+          "letter boxes"
+        ]
+      },
+      {
+        "id": "game:pips",
+        "label": "Pips (NYT game)",
+        "aliases": [
+          "NYT Pips",
+          "Pips"
+        ]
+      },
+      {
+        "id": "game:strands",
+        "label": "Strands",
+        "aliases": [
+          "NYT Strands"
+        ]
+      },
+      {
+        "id": "game:skyscrapers",
+        "label": "Skyscrapers (number puzzle)",
+        "aliases": [
+          "skyscrapers puzzle"
+        ]
+      },
+      {
+        "id": "game:slitherlink",
+        "label": "Slitherlink",
+        "aliases": []
+      },
+      {
+        "id": "game:suguru",
+        "label": "Suguru",
+        "aliases": [
+          "tectonic"
+        ]
+      },
+      {
+        "id": "game:waffle",
+        "label": "Waffle (word game)",
+        "aliases": [
+          "wafflegame",
+          "waffle game",
+          "daily waffle",
+          "word waffle"
+        ]
+      },
+      {
+        "id": "game:zip",
+        "label": "Zip (LinkedIn game)",
+        "aliases": [
+          "zip",
+          "linkedin zip"
+        ]
+      },
+      {
+        "id": "new:3d-tic-tac-toe",
+        "label": "3D tic-tac-toe",
+        "aliases": []
+      },
+      {
+        "id": "new:airplanes",
+        "label": "Airplanes",
+        "aliases": []
+      },
+      {
+        "id": "new:arrowword",
+        "label": "Arrowword",
+        "aliases": []
+      },
+      {
+        "id": "new:avioane",
+        "label": "Avioane",
+        "aliases": []
+      },
+      {
+        "id": "new:black-box",
+        "label": "Black Box",
+        "aliases": []
+      },
+      {
+        "id": "new:boy-girl",
+        "label": "boy girl",
+        "aliases": []
+      },
+      {
+        "id": "new:categories",
+        "label": "Categories",
+        "aliases": []
+      },
+      {
+        "id": "new:celebrity-heads",
+        "label": "Celebrity Heads",
+        "aliases": []
+      },
+      {
+        "id": "new:country-city-river",
+        "label": "Country, City, River",
+        "aliases": []
+      },
+      {
+        "id": "new:dingbats",
+        "label": "Dingbats",
+        "aliases": []
+      },
+      {
+        "id": "new:facts-in-five",
+        "label": "Facts in Five",
+        "aliases": []
+      },
+      {
+        "id": "new:fuck-marry-kill",
+        "label": "Fuck, marry, kill",
+        "aliases": []
+      },
+      {
+        "id": "new:guess-the-person",
+        "label": "Guess The Person",
+        "aliases": []
+      },
+      {
+        "id": "new:hackenbush",
+        "label": "Hackenbush",
+        "aliases": []
+      },
+      {
+        "id": "new:hex",
+        "label": "Hex",
+        "aliases": []
+      },
+      {
+        "id": "new:kaladont",
+        "label": "Kaladont",
+        "aliases": []
+      },
+      {
+        "id": "new:land-og-by",
+        "label": "Land Og By",
+        "aliases": []
+      },
+      {
+        "id": "new:nim",
+        "label": "Nim",
+        "aliases": []
+      },
+      {
+        "id": "new:other-book-q1735826",
+        "label": "Categories",
+        "aliases": []
+      },
+      {
+        "id": "new:other-book-q26833",
+        "label": "Othello",
+        "aliases": []
+      },
+      {
+        "id": "new:pants",
+        "label": "Pants",
+        "aliases": []
+      },
+      {
+        "id": "new:paper-airplane",
+        "label": "Paper Airplane",
+        "aliases": []
+      },
+      {
+        "id": "new:raja-mantri-chor-sipahi",
+        "label": "Raja Mantri Chor Sipahi",
+        "aliases": []
+      },
+      {
+        "id": "new:scrawl",
+        "label": "Scrawl",
+        "aliases": []
+      },
+      {
+        "id": "new:six-second-scribbles",
+        "label": "Six Second Scribbles",
+        "aliases": []
+      },
+      {
+        "id": "new:sketch-off",
+        "label": "Sketch Off",
+        "aliases": []
+      },
+      {
+        "id": "new:tomapan",
+        "label": "Tomapan",
+        "aliases": []
+      },
+      {
+        "id": "new:trivia-game",
+        "label": "Trivia game",
+        "aliases": []
+      },
+      {
+        "id": "new:two-truths-and-a-lie",
+        "label": "Two truths and a lie",
+        "aliases": []
+      },
+      {
+        "id": "new:was-bin-ich",
+        "label": "Was Bin Ich",
+        "aliases": []
+      },
+      {
+        "id": "new:win-lose-or-draw",
+        "label": "Win, Lose or Draw",
+        "aliases": []
+      },
+      {
+        "id": "new:zanimljiva-geografija",
+        "label": "Zanimljiva geografija",
+        "aliases": []
+      },
+      {
+        "id": "product:Q1293",
+        "label": "Checkers",
+        "aliases": [
+          "Dame",
+          "Damas",
+          "Dames",
+          "Dama",
+          "Dammen",
+          "Damespiel",
+          "damspel",
+          "jeu de dames",
+          "Draughts",
+          "Tabuleiro de damas"
+        ]
+      },
+      {
+        "id": "product:Q209669",
+        "label": "Nine men's morris",
+        "aliases": [
+          "Juego del molino",
+          "Mulino",
+          "molenspel",
+          "jeu du moulin",
+          "Mühle"
+        ]
+      },
+      {
+        "id": "product:Q25203543",
+        "label": "Codenames",
+        "aliases": [
+          "Código secreto",
+          "Nome in codice"
+        ]
+      },
+      {
+        "id": "product:Q565449",
+        "label": "Pictionary",
+        "aliases": []
+      },
+      {
+        "id": "product:Q953491",
+        "label": "Battleship (game)",
+        "aliases": [
+          "Schiffe versenken",
+          "Batalla naval",
+          "Bataille navale",
+          "Battaglia navale",
+          "Zeeslag",
+          "Affonda la flotta"
+        ]
+      },
+      {
+        "id": "product:xk12-wavelength",
+        "label": "Wavelength (game)",
+        "aliases": [
+          "wavelength"
+        ]
+      },
+      {
+        "id": "sport:chess",
+        "label": "Chess",
+        "aliases": []
+      },
+      {
+        "id": "game:geoguessr",
+        "label": "GeoGuessr",
+        "aliases": [
+          "geo guessr",
+          "geoguesser",
+          "geo guesser",
+          "geogeuser",
+          "geoguessr daily",
+          "geogussr",
+          "geogusser",
+          "geoguesr"
+        ]
+      },
+      {
+        "id": "game:worldle",
+        "label": "Worldle",
+        "aliases": [
+          "worlde",
+          "worldle game",
+          "worldl"
+        ]
+      },
+      {
+        "id": "game:globle",
+        "label": "Globle",
+        "aliases": [
+          "globle game",
+          "globel",
+          "globle capitals",
+          "globle: capitals"
+        ]
+      },
+      {
+        "id": "game:farflung",
+        "label": "Farflung",
+        "aliases": [
+          "far flung"
+        ]
+      },
+      {
+        "id": "game:maptap",
+        "label": "MapTap",
+        "aliases": [
+          "map tap"
+        ]
+      },
+      {
+        "id": "game:draw the border",
+        "label": "Draw the Border",
+        "aliases": [
+          "draw the borders"
+        ]
+      },
+      {
+        "id": "game:tradle",
+        "label": "Tradle",
+        "aliases": [
+          "tradle game"
+        ]
+      },
+      {
+        "id": "game:flagle",
+        "label": "Flagle",
+        "aliases": [
+          "flagle game"
+        ]
+      },
+      {
+        "id": "game:satle",
+        "label": "Satle",
+        "aliases": []
+      },
+      {
+        "id": "game:cloudle",
+        "label": "Cloudle",
+        "aliases": []
+      },
+      {
+        "id": "game:statle",
+        "label": "Statle",
+        "aliases": []
+      },
+      {
+        "id": "game:chartle",
+        "label": "Chartle",
+        "aliases": []
+      },
+      {
+        "id": "game:flagdle",
+        "label": "Flagdle",
+        "aliases": []
+      },
+      {
+        "id": "game:locatle",
+        "label": "Locatle",
+        "aliases": []
+      },
+      {
+        "id": "game:neighborle",
+        "label": "Neighborle",
+        "aliases": [
+          "neighbourle"
+        ]
+      },
+      {
+        "id": "game:citydle",
+        "label": "Citydle",
+        "aliases": [
+          "cityle"
+        ]
+      },
+      {
+        "id": "game:seterra",
+        "label": "Seterra",
+        "aliases": [
+          "seterra online"
+        ]
+      },
+      {
+        "id": "game:wheretaken",
+        "label": "WhereTaken",
+        "aliases": [
+          "where taken"
+        ]
+      },
+      {
+        "id": "game:whentaken",
+        "label": "WhenTaken",
+        "aliases": [
+          "when taken"
+        ]
+      },
+      {
+        "id": "game:timeguessr",
+        "label": "TimeGuessr",
+        "aliases": [
+          "time guessr",
+          "time guesser",
+          "timeguesser"
+        ]
+      },
+      {
+        "id": "game:travelguessr",
+        "label": "TravelGuessr",
+        "aliases": [
+          "travel guessr",
+          "travel guesser"
+        ]
+      },
+      {
+        "id": "game:openguessr",
+        "label": "OpenGuessr",
+        "aliases": [
+          "open guessr",
+          "open guesser"
+        ]
+      },
+      {
+        "id": "game:worldguessr",
+        "label": "WorldGuessr",
+        "aliases": [
+          "world guessr",
+          "world guesser",
+          "worldguesser"
+        ]
+      },
+      {
+        "id": "game:city guesser",
+        "label": "City Guesser",
+        "aliases": [
+          "city guessr",
+          "cityguessr",
+          "virtual vacation"
+        ]
+      },
+      {
+        "id": "game:geotastic",
+        "label": "Geotastic",
+        "aliases": []
+      },
+      {
+        "id": "game:geogrid",
+        "label": "GeoGrid",
+        "aliases": [
+          "geo grid"
+        ]
+      },
+      {
+        "id": "game:flagdoku",
+        "label": "Flagdoku",
+        "aliases": []
+      },
+      {
+        "id": "game:mapster",
+        "label": "Mapster (daily game)",
+        "aliases": [
+          "mapster"
+        ]
+      },
+      {
+        "id": "game:geoconnections",
+        "label": "GeoConnections",
+        "aliases": [
+          "geo connections"
+        ]
+      },
+      {
+        "id": "game:geonections",
+        "label": "Geonections",
+        "aliases": []
+      },
+      {
+        "id": "game:juxtastat",
+        "label": "Juxtastat",
+        "aliases": []
+      },
+      {
+        "id": "game:carmen sandiego",
+        "label": "Carmen Sandiego (game)",
+        "aliases": [
+          "where in the world is carmen sandiego",
+          "where is carmen sandiego",
+          "carmen sandiego game"
+        ]
+      },
+      {
+        "id": "game:ticket to ride",
+        "label": "Ticket to Ride (geography game)",
+        "aliases": [
+          "ticket to ride game"
+        ]
+      },
+      {
+        "id": "game:sporcle",
+        "label": "Sporcle",
+        "aliases": [
+          "sporcle quiz"
+        ]
+      },
+      {
+        "id": "game:jetpunk",
+        "label": "JetPunk",
+        "aliases": [
+          "jet punk"
+        ]
+      },
+      {
+        "id": "game:risk",
+        "label": "Risk (board game)",
+        "aliases": [
+          "risk game",
+          "risk board game"
+        ]
+      },
+      {
+        "id": "game:capitals quiz",
+        "label": "Capitals quiz (game)",
+        "aliases": [
+          "guess the capital",
+          "capital cities quiz",
+          "capitals game",
+          "capital quiz",
+          "guess the capitals"
+        ]
+      },
+      {
+        "id": "game:geobee",
+        "label": "GeoBee",
+        "aliases": [
+          "national geographic bee",
+          "geography bee",
+          "geo bee"
+        ]
+      },
+      {
+        "id": "game:stateguessr",
+        "label": "StateGuessr",
+        "aliases": [
+          "state guesser",
+          "stateguesser"
+        ]
+      },
+      {
+        "id": "game:mapgame",
+        "label": "MapGame",
+        "aliases": [
+          "map game",
+          "map quiz"
+        ]
+      },
+      {
+        "id": "game:whichway",
+        "label": "WhichWay",
+        "aliases": [
+          "which way"
+        ]
+      },
+      {
+        "id": "game:scrambled states of america",
+        "label": "Scrambled States of America",
+        "aliases": [
+          "scrambled states"
+        ]
+      },
+      {
+        "id": "game:trekking the world",
+        "label": "Trekking the World",
+        "aliases": [
+          "trekking the national parks"
+        ]
+      },
+      {
+        "id": "game:world geography games",
+        "label": "World Geography Games",
+        "aliases": [
+          "world geography game"
+        ]
+      },
+      {
+        "id": "game:unzoomed",
+        "label": "Unzoomed",
+        "aliases": []
+      },
+      {
+        "id": "game:topo",
+        "label": "Topo (geography game)",
+        "aliases": [
+          "topografie",
+          "topo"
+        ]
+      },
+      {
+        "id": "game:afrikan tahti",
+        "label": "Afrikan tähti (Star of Africa)",
+        "aliases": [
+          "afrikan tahti",
+          "starofafrica",
+          "africanstar",
+          "africasstar",
+          "starofafricagame",
+          "afrikasstjarna",
+          "afrikasstjerne",
+          "afrikasstar",
+          "denforsvunnadiamanten",
+          "forsvunnadiamanten",
+          "denforsvunnediamanten",
+          "denforsvunnediamant",
+          "denforsvundnediamant",
+          "thelostdiamond",
+          "lostdiamond",
+          "themissingdiamond",
+          "missingdiamond"
+        ]
+      },
+      {
+        "id": "game:far fetched",
+        "label": "Far-Fetched (daily game)",
+        "aliases": [
+          "far fetched",
+          "farfetched"
+        ]
+      },
+      {
+        "id": "game:moolbak",
+        "label": "Moolbak",
+        "aliases": [
+          "mool bak"
+        ]
+      },
+      {
+        "id": "game:vexle",
+        "label": "Vexle",
+        "aliases": []
+      },
+      {
+        "id": "new:10-days-in-africa",
+        "label": "10 Days in Africa",
+        "aliases": []
+      },
+      {
+        "id": "new:10-days-in-asia",
+        "label": "10 Days in Asia",
+        "aliases": []
+      },
+      {
+        "id": "new:10-days-in-europe",
+        "label": "10 Days in Europe",
+        "aliases": []
+      },
+      {
+        "id": "new:10-days-in-the-usa",
+        "label": "10 Days in the USA",
+        "aliases": []
+      },
+      {
+        "id": "new:10-voor-topo",
+        "label": "10 voor Topo",
+        "aliases": []
+      },
+      {
+        "id": "new:afrikan-tahti",
+        "label": "Afrikan tähti",
+        "aliases": []
+      },
+      {
+        "id": "new:ausgerechnet-buxtehude",
+        "label": "Ausgerechnet Buxtehude",
+        "aliases": []
+      },
+      {
+        "id": "new:brain-box-world",
+        "label": "Brain Box World",
+        "aliases": []
+      },
+      {
+        "id": "new:cities-and-countries",
+        "label": "Cities And Countries",
+        "aliases": []
+      },
+      {
+        "id": "new:countries-of-the-world",
+        "label": "Countries of the World",
+        "aliases": []
+      },
+      {
+        "id": "new:country-bingo",
+        "label": "Country Bingo",
+        "aliases": []
+      },
+      {
+        "id": "new:daily-geo",
+        "label": "Daily Geo",
+        "aliases": []
+      },
+      {
+        "id": "new:deutschlandreise",
+        "label": "Deutschlandreise",
+        "aliases": []
+      },
+      {
+        "id": "new:di-je-to",
+        "label": "Di Je To",
+        "aliases": []
+      },
+      {
+        "id": "new:discovering-europe",
+        "label": "Discovering Europe",
+        "aliases": []
+      },
+      {
+        "id": "new:discovering-ireland",
+        "label": "Discovering Ireland",
+        "aliases": []
+      },
+      {
+        "id": "new:explordle",
+        "label": "Explordle",
+        "aliases": []
+      },
+      {
+        "id": "new:fact-map",
+        "label": "fact map",
+        "aliases": []
+      },
+      {
+        "id": "new:find-the-country",
+        "label": "Find The Country",
+        "aliases": []
+      },
+      {
+        "id": "new:game-of-the-states",
+        "label": "Game of the States",
+        "aliases": []
+      },
+      {
+        "id": "new:geo-pop",
+        "label": "Geo Pop",
+        "aliases": []
+      },
+      {
+        "id": "new:geo-safari",
+        "label": "Geo Safari",
+        "aliases": []
+      },
+      {
+        "id": "new:geography-krillion",
+        "label": "geography krillion",
+        "aliases": []
+      },
+      {
+        "id": "new:geotag",
+        "label": "Geotag",
+        "aliases": []
+      },
+      {
+        "id": "new:grad-drzava",
+        "label": "Grad Drzava",
+        "aliases": []
+      },
+      {
+        "id": "new:guess-the-town",
+        "label": "Guess The Town",
+        "aliases": []
+      },
+      {
+        "id": "new:journey-through-europe",
+        "label": "Journey Through Europe",
+        "aliases": []
+      },
+      {
+        "id": "new:license-plate",
+        "label": "License Plate",
+        "aliases": []
+      },
+      {
+        "id": "new:mapominoes",
+        "label": "Mapominoes",
+        "aliases": []
+      },
+      {
+        "id": "new:name-50-states",
+        "label": "Name 50 States",
+        "aliases": []
+      },
+      {
+        "id": "new:other-band-q185144",
+        "label": "Europe",
+        "aliases": []
+      },
+      {
+        "id": "new:other-country-qat",
+        "label": "Qatar: Municipalities – Map Quiz",
+        "aliases": []
+      },
+      {
+        "id": "new:other-film-q696057",
+        "label": "Around the World in 80 Days",
+        "aliases": []
+      },
+      {
+        "id": "new:pin-it",
+        "label": "Pin It",
+        "aliases": []
+      },
+      {
+        "id": "new:rare-answer-geography",
+        "label": "Rare Answer Geography",
+        "aliases": []
+      },
+      {
+        "id": "new:rarefind-io",
+        "label": "Rarefind Io",
+        "aliases": []
+      },
+      {
+        "id": "new:roadle",
+        "label": "Roadle",
+        "aliases": []
+      },
+      {
+        "id": "new:rolling-america",
+        "label": "Rolling America",
+        "aliases": []
+      },
+      {
+        "id": "new:shrimply",
+        "label": "shrimply",
+        "aliases": []
+      },
+      {
+        "id": "new:stack-the-countries",
+        "label": "Stack the Countries",
+        "aliases": []
+      },
+      {
+        "id": "new:stack-the-states",
+        "label": "Stack the States",
+        "aliases": []
+      },
+      {
+        "id": "new:studyge",
+        "label": "StudyGe",
+        "aliases": []
+      },
+      {
+        "id": "new:tectonic-plate",
+        "label": "Tectonic Plate",
+        "aliases": []
+      },
+      {
+        "id": "new:toporopa",
+        "label": "Toporopa",
+        "aliases": []
+      },
+      {
+        "id": "new:wormillion",
+        "label": "Wormillion",
+        "aliases": []
+      },
+      {
+        "id": "game:number waffle",
+        "label": "Number Waffle",
+        "aliases": [
+          "waffle number"
+        ]
+      },
+      {
+        "id": "game:songless",
+        "label": "Songless",
+        "aliases": []
+      },
+      {
+        "id": "game:krillion",
+        "label": "Krillion",
+        "aliases": [
+          "krillian",
+          "krilion",
+          "crillion",
+          "krillion.io",
+          "krillon",
+          "krilian",
+          "krillions",
+          "krillion io",
+          "crillian"
+        ]
+      },
+      {
+        "id": "game:variant",
+        "label": "Variant (daily game)",
+        "aliases": [
+          "variant"
+        ]
+      },
+      {
+        "id": "game:perceptle",
+        "label": "Perceptle",
+        "aliases": [
+          "perceptl"
+        ]
+      },
+      {
+        "id": "game:wonderhop",
+        "label": "Wonderhop",
+        "aliases": [
+          "wonder hop",
+          "wonderhop.io"
+        ]
+      },
+      {
+        "id": "game:size it up",
+        "label": "Size It Up",
+        "aliases": [
+          "size it up game",
+          "sizeitup"
+        ]
+      },
+      {
+        "id": "game:medrare",
+        "label": "MedRare",
+        "aliases": [
+          "med rare",
+          "medium rare"
+        ]
+      },
+      {
+        "id": "game:extraplot",
+        "label": "Extraplot",
+        "aliases": [
+          "extra plot"
+        ]
+      },
+      {
+        "id": "game:eurillion",
+        "label": "Eurillion",
+        "aliases": [
+          "outlier",
+          "euro million",
+          "eurilion"
+        ]
+      },
+      {
+        "id": "game:jinxed",
+        "label": "Jinxed (daily game)",
+        "aliases": [
+          "jinxed"
+        ]
+      },
+      {
+        "id": "game:cliffle",
+        "label": "Cliffle",
+        "aliases": []
+      },
+      {
+        "id": "game:moonshot",
+        "label": "Moonshot (daily game)",
+        "aliases": [
+          "moonshot",
+          "moon shot"
+        ]
+      },
+      {
+        "id": "game:boreen",
+        "label": "Boreen",
+        "aliases": []
+      },
+      {
+        "id": "game:eraly",
+        "label": "Eraly",
+        "aliases": []
+      },
+      {
+        "id": "game:crease",
+        "label": "Crease (daily game)",
+        "aliases": [
+          "crease"
+        ]
+      },
+      {
+        "id": "game:hooked",
+        "label": "Hooked (daily game)",
+        "aliases": [
+          "hooked"
+        ]
+      },
+      {
+        "id": "game:babushka",
+        "label": "Babushka (daily game)",
+        "aliases": [
+          "babushka"
+        ]
+      },
+      {
+        "id": "game:seldom",
+        "label": "Seldom (daily game)",
+        "aliases": [
+          "seldom"
+        ]
+      },
+      {
+        "id": "game:4 3",
+        "label": "4 × 3 (daily game)",
+        "aliases": [
+          "4x3",
+          "4 x 3",
+          "four by three",
+          "4 by 3",
+          "4×3"
+        ]
+      },
+      {
+        "id": "game:hundo",
+        "label": "Hundo",
+        "aliases": []
+      },
+      {
+        "id": "game:minellion",
+        "label": "Minellion",
+        "aliases": [
+          "minelion",
+          "minecraft krillion"
+        ]
+      },
+      {
+        "id": "game:kabloom",
+        "label": "Kabloom",
+        "aliases": [
+          "kabloom.io",
+          "kabloom daily"
+        ]
+      },
+      {
+        "id": "game:majority",
+        "label": "Majority (daily game)",
+        "aliases": [
+          "majority"
+        ]
+      },
+      {
+        "id": "game:scrandle 2",
+        "label": "Scrandle 2",
+        "aliases": [
+          "scrandle",
+          "scrandle two"
+        ]
+      },
+      {
+        "id": "game:spotle",
+        "label": "Spotle",
+        "aliases": [
+          "spottle"
+        ]
+      },
+      {
+        "id": "game:2048",
+        "label": "2048",
+        "aliases": [
+          "2048 game",
+          "twenty forty eight"
+        ]
+      },
+      {
+        "id": "game:threes",
+        "label": "Threes",
+        "aliases": [
+          "threes!"
+        ]
+      },
+      {
+        "id": "game:minesweeper",
+        "label": "Minesweeper",
+        "aliases": []
+      },
+      {
+        "id": "game:nerdle",
+        "label": "Nerdle",
+        "aliases": []
+      },
+      {
+        "id": "game:mathler",
+        "label": "Mathler",
+        "aliases": []
+      },
+      {
+        "id": "game:digits",
+        "label": "Digits (NYT game)",
+        "aliases": [
+          "digits",
+          "nyt digits"
+        ]
+      },
+      {
+        "id": "game:15 puzzle",
+        "label": "15 Puzzle",
+        "aliases": [
+          "fifteen puzzle",
+          "15 puzzle",
+          "sliding puzzle",
+          "slide puzzle",
+          "slider puzzle"
+        ]
+      },
+      {
+        "id": "game:hashi",
+        "label": "Hashi (number puzzle)",
+        "aliases": [
+          "hashi",
+          "bridges puzzle",
+          "hashiwokakero"
+        ]
+      },
+      {
+        "id": "game:numberlink",
+        "label": "Numberlink",
+        "aliases": [
+          "number link"
+        ]
+      },
+      {
+        "id": "game:str8ts",
+        "label": "Str8ts",
+        "aliases": [
+          "straights puzzle"
+        ]
+      },
+      {
+        "id": "game:number match",
+        "label": "Number Match",
+        "aliases": [
+          "numbers match",
+          "number match game",
+          "match numbers"
+        ]
+      },
+      {
+        "id": "game:drop the number",
+        "label": "Drop the Number",
+        "aliases": [
+          "drop number",
+          "merge numbers",
+          "number merge"
+        ]
+      },
+      {
+        "id": "game:cross math",
+        "label": "Cross Math",
+        "aliases": [
+          "crossmath",
+          "math crossword",
+          "number crossword",
+          "cross number",
+          "crossnumber",
+          "math crossword puzzle",
+          "cross maths",
+          "cross number puzzle",
+          "number crosswords"
+        ]
+      },
+      {
+        "id": "game:sumplete",
+        "label": "Sumplete",
+        "aliases": []
+      },
+      {
+        "id": "game:shikaku",
+        "label": "Shikaku",
+        "aliases": []
+      },
+      {
+        "id": "game:color by number",
+        "label": "Color by number (number puzzle)",
+        "aliases": [
+          "paint by numbers",
+          "color by number",
+          "colour by numbers",
+          "paint by number",
+          "colour by number"
+        ]
+      },
+      {
+        "id": "game:numberle",
+        "label": "Numberle",
+        "aliases": []
+      },
+      {
+        "id": "game:countle",
+        "label": "Countle",
+        "aliases": []
+      },
+      {
+        "id": "game:summle",
+        "label": "Summle",
+        "aliases": []
+      },
+      {
+        "id": "game:mathdle",
+        "label": "Mathdle",
+        "aliases": []
+      },
+      {
+        "id": "game:numble",
+        "label": "Numble",
+        "aliases": []
+      },
+      {
+        "id": "game:calcle",
+        "label": "Calcle",
+        "aliases": []
+      },
+      {
+        "id": "game:magnitudle",
+        "label": "Magnitudle",
+        "aliases": []
+      },
+      {
+        "id": "game:estimatle",
+        "label": "Estimatle",
+        "aliases": []
+      },
+      {
+        "id": "game:ooodle",
+        "label": "Ooodle",
+        "aliases": []
+      },
+      {
+        "id": "game:xdle",
+        "label": "xdle",
+        "aliases": []
+      },
+      {
+        "id": "game:primel",
+        "label": "Primel",
+        "aliases": []
+      },
+      {
+        "id": "game:nurikabe",
+        "label": "Nurikabe",
+        "aliases": []
+      },
+      {
+        "id": "game:hidato",
+        "label": "Hidato",
+        "aliases": []
+      },
+      {
+        "id": "game:ten pair",
+        "label": "Ten Pair",
+        "aliases": []
+      },
+      {
+        "id": "game:make 10",
+        "label": "Make 10",
+        "aliases": []
+      },
+      {
+        "id": "game:picross 3d",
+        "label": "Picross 3D",
+        "aliases": []
+      },
+      {
+        "id": "game:costcodle",
+        "label": "Costcodle",
+        "aliases": [
+          "costcodl"
+        ]
+      },
+      {
+        "id": "new:2048-video-game",
+        "label": "2048 (video game)",
+        "aliases": []
+      },
+      {
+        "id": "new:code-777",
+        "label": "Code 777",
+        "aliases": []
+      },
+      {
+        "id": "new:elevens",
+        "label": "Elevens",
+        "aliases": []
+      },
+      {
+        "id": "new:fillomino",
+        "label": "Fillomino",
+        "aliases": []
+      },
+      {
+        "id": "new:four-fours",
+        "label": "Four fours",
+        "aliases": []
+      },
+      {
+        "id": "new:german-whispers-sudoku",
+        "label": "German Whispers Sudoku",
+        "aliases": []
+      },
+      {
+        "id": "new:jigsaw-sudoku",
+        "label": "Jigsaw Sudoku",
+        "aliases": []
+      },
+      {
+        "id": "new:le-compte-est-bon",
+        "label": "Le compte est bon",
+        "aliases": []
+      },
+      {
+        "id": "new:lock",
+        "label": "Lock",
+        "aliases": []
+      },
+      {
+        "id": "new:moj-broj",
+        "label": "Moj broj",
+        "aliases": []
+      },
+      {
+        "id": "new:nmbr-9",
+        "label": "NMBR 9",
+        "aliases": []
+      },
+      {
+        "id": "new:number-pyramid",
+        "label": "Number pyramid",
+        "aliases": []
+      },
+      {
+        "id": "new:numonaut",
+        "label": "Numonaut",
+        "aliases": []
+      },
+      {
+        "id": "new:other-character-q836789",
+        "label": "Riddler",
+        "aliases": []
+      },
+      {
+        "id": "new:pyramath",
+        "label": "Pyramath",
+        "aliases": []
+      },
+      {
+        "id": "new:pyramid",
+        "label": "Pyramid",
+        "aliases": []
+      },
+      {
+        "id": "new:ramanujan-s-magic-square",
+        "label": "Ramanujan's magic square",
+        "aliases": []
+      },
+      {
+        "id": "new:samurai-sudoku",
+        "label": "Samurai Sudoku",
+        "aliases": []
+      },
+      {
+        "id": "new:sequence-numbers",
+        "label": "Sequence Numbers",
+        "aliases": []
+      },
+      {
+        "id": "new:shut-the-box",
+        "label": "Shut the Box",
+        "aliases": []
+      },
+      {
+        "id": "new:thermo-sudoku",
+        "label": "Thermo Sudoku",
+        "aliases": []
+      },
+      {
+        "id": "new:zendoku",
+        "label": "Zendoku",
+        "aliases": []
+      },
+      {
+        "id": "new:zetamac",
+        "label": "Zetamac",
+        "aliases": []
+      },
+      {
+        "id": "product:xk7-dos",
+        "label": "Dos (card game)",
+        "aliases": [
+          "Dos"
+        ]
+      },
+      {
+        "id": "game:heardle",
+        "label": "Heardle",
+        "aliases": [
+          "heardle game",
+          "hurdle music",
+          "heardl",
+          "heardle decades",
+          "heardle daily",
+          "heardle 80s",
+          "heardle 90s",
+          "heardle 70s",
+          "heardle 60s",
+          "heardle 2000s",
+          "heardle 2010s"
+        ]
+      },
+      {
+        "id": "game:bandle",
+        "label": "Bandle",
+        "aliases": []
+      },
+      {
+        "id": "game:songpop",
+        "label": "SongPop",
+        "aliases": [
+          "song pop",
+          "songpop party",
+          "songpop 2"
+        ]
+      },
+      {
+        "id": "game:hitster",
+        "label": "Hitster",
+        "aliases": [
+          "hitster game"
+        ]
+      },
+      {
+        "id": "game:name that tune",
+        "label": "Name That Tune (music game)",
+        "aliases": [
+          "name the tune",
+          "guess that tune"
+        ]
+      },
+      {
+        "id": "game:beat shazam",
+        "label": "Beat Shazam (music game)",
+        "aliases": [
+          "beat shazam game"
+        ]
+      },
+      {
+        "id": "game:don t forget the lyrics",
+        "label": "Don't Forget the Lyrics! (music game)",
+        "aliases": [
+          "dont forget the lyrics",
+          "don't forget the lyrics",
+          "n'oubliez pas les paroles",
+          "noubliez pas les paroles"
+        ]
+      },
+      {
+        "id": "game:guess the song",
+        "label": "Guess the Song (music game)",
+        "aliases": [
+          "guess the song",
+          "guess that song",
+          "song guesser",
+          "song quiz",
+          "guess the song game",
+          "songguessr",
+          "song guessr",
+          "name that song",
+          "music quiz",
+          "name the song",
+          "songquiz",
+          "guess the intro",
+          "guess the tune",
+          "indovina la canzone",
+          "adivina la cancion",
+          "name the artist and song"
+        ]
+      },
+      {
+        "id": "game:guess the audio",
+        "label": "Guess The Audio",
+        "aliases": []
+      },
+      {
+        "id": "game:daily jingle",
+        "label": "Daily Jingle",
+        "aliases": []
+      },
+      {
+        "id": "game:music bingo",
+        "label": "Music Bingo",
+        "aliases": [
+          "song bingo",
+          "musical bingo"
+        ]
+      },
+      {
+        "id": "game:crosstune",
+        "label": "Crosstune",
+        "aliases": [
+          "cross tune"
+        ]
+      },
+      {
+        "id": "game:encore",
+        "label": "Encore (music game)",
+        "aliases": [
+          "encore board game"
+        ]
+      },
+      {
+        "id": "game:harmonies music connections",
+        "label": "Harmonies: Music Connections",
+        "aliases": []
+      },
+      {
+        "id": "game:blind test",
+        "label": "Blind test (music game)",
+        "aliases": [
+          "blind test",
+          "blindtest",
+          "blind test musical"
+        ]
+      },
+      {
+        "id": "game:sarabanda",
+        "label": "Sarabanda",
+        "aliases": [
+          "il musichiere"
+        ]
+      },
+      {
+        "id": "game:lyricle",
+        "label": "Lyricle",
+        "aliases": []
+      },
+      {
+        "id": "game:musicle",
+        "label": "Musicle",
+        "aliases": []
+      },
+      {
+        "id": "game:songle",
+        "label": "Songle",
+        "aliases": []
+      },
+      {
+        "id": "game:musicvidle",
+        "label": "MusicVidle",
+        "aliases": []
+      },
+      {
+        "id": "game:reheardle",
+        "label": "ReHeardle",
+        "aliases": []
+      },
+      {
+        "id": "game:disney heardle",
+        "label": "Disney Heardle",
+        "aliases": []
+      },
+      {
+        "id": "game:swiftle",
+        "label": "Swiftle",
+        "aliases": []
+      },
+      {
+        "id": "game:kpop heardle",
+        "label": "Kpop Heardle",
+        "aliases": [
+          "k-pop heardle",
+          "bts heardle"
+        ]
+      },
+      {
+        "id": "game:taylor swift heardle",
+        "label": "Taylor Swift Heardle",
+        "aliases": [
+          "taylor heardle"
+        ]
+      },
+      {
+        "id": "game:video game bandle",
+        "label": "Video Game Bandle",
+        "aliases": []
+      },
+      {
+        "id": "game:popmaster",
+        "label": "PopMaster",
+        "aliases": [
+          "pop master"
+        ]
+      },
+      {
+        "id": "game:the hit list",
+        "label": "The Hit List (music game)",
+        "aliases": []
+      },
+      {
+        "id": "game:binb",
+        "label": "Binb",
+        "aliases": []
+      },
+      {
+        "id": "game:furore",
+        "label": "Furore (music game)",
+        "aliases": []
+      },
+      {
+        "id": "game:never mind the buzzcocks",
+        "label": "Never Mind the Buzzcocks (music game)",
+        "aliases": []
+      },
+      {
+        "id": "game:melodle",
+        "label": "Melodle",
+        "aliases": []
+      },
+      {
+        "id": "game:anidle",
+        "label": "Anidle",
+        "aliases": []
+      },
+      {
+        "id": "new:beat-the-intro",
+        "label": "Beat the Intro",
+        "aliases": []
+      },
+      {
+        "id": "new:bits-and-pieces",
+        "label": "Bits And Pieces",
+        "aliases": []
+      },
+      {
+        "id": "new:blind-kareoke",
+        "label": "Blind Kareoke",
+        "aliases": []
+      },
+      {
+        "id": "new:buzz-the-music-quiz",
+        "label": "Buzz!: The Music Quiz",
+        "aliases": []
+      },
+      {
+        "id": "new:catena-musicale",
+        "label": "Catena Musicale",
+        "aliases": []
+      },
+      {
+        "id": "new:chart-toppers",
+        "label": "Chart Toppers",
+        "aliases": []
+      },
+      {
+        "id": "new:humdinger",
+        "label": "Humdinger",
+        "aliases": []
+      },
+      {
+        "id": "new:humming-game",
+        "label": "Humming Game",
+        "aliases": []
+      },
+      {
+        "id": "new:jaka-to-melodia",
+        "label": "Jaka to melodia?",
+        "aliases": []
+      },
+      {
+        "id": "new:misheard-lyrics",
+        "label": "Misheard Lyrics",
+        "aliases": []
+      },
+      {
+        "id": "new:musical-trivia",
+        "label": "Musical Trivia",
+        "aliases": []
+      },
+      {
+        "id": "new:my-shot",
+        "label": "My Shot",
+        "aliases": []
+      },
+      {
+        "id": "new:other-tv-q4431988",
+        "label": "The X Factor: Interactive TV Game",
+        "aliases": []
+      },
+      {
+        "id": "new:pop-quiz",
+        "label": "Pop Quiz",
+        "aliases": []
+      },
+      {
+        "id": "new:qual-e-a-musica",
+        "label": "Qual É a Música?",
+        "aliases": []
+      },
+      {
+        "id": "new:riff-off",
+        "label": "Riff Off",
+        "aliases": []
+      },
+      {
+        "id": "new:sing-it-back",
+        "label": "Sing It Back",
+        "aliases": []
+      },
+      {
+        "id": "new:songtrivia",
+        "label": "Songtrivia",
+        "aliases": []
+      },
+      {
+        "id": "new:tartu-mikkiin",
+        "label": "Tartu mikkiin",
+        "aliases": []
+      },
+      {
+        "id": "new:top-of-tge-pops",
+        "label": "Top Of Tge Pops",
+        "aliases": []
+      },
+      {
+        "id": "new:trackly",
+        "label": "Trackly",
+        "aliases": []
+      },
+      {
+        "id": "game:actorle",
+        "label": "Actorle",
+        "aliases": []
+      },
+      {
+        "id": "game:adoptle",
+        "label": "Adoptle",
+        "aliases": []
+      },
+      {
+        "id": "game:artle",
+        "label": "Artle",
+        "aliases": []
+      },
+      {
+        "id": "game:avatardle",
+        "label": "Avatardle",
+        "aliases": []
+      },
+      {
+        "id": "game:balatrodle",
+        "label": "Balatrodle",
+        "aliases": []
+      },
+      {
+        "id": "game:birdle",
+        "label": "Birdle",
+        "aliases": []
+      },
+      {
+        "id": "game:boggdle",
+        "label": "Boggdle",
+        "aliases": []
+      },
+      {
+        "id": "game:bonedle",
+        "label": "Bonedle",
+        "aliases": []
+      },
+      {
+        "id": "game:breadle",
+        "label": "Breadle",
+        "aliases": []
+      },
+      {
+        "id": "game:brickdle",
+        "label": "Brickdle",
+        "aliases": []
+      },
+      {
+        "id": "game:cardle",
+        "label": "Cardle",
+        "aliases": []
+      },
+      {
+        "id": "game:chemdle",
+        "label": "Chemdle",
+        "aliases": []
+      },
+      {
+        "id": "game:chessle",
+        "label": "Chessle",
+        "aliases": []
+      },
+      {
+        "id": "game:chronle",
+        "label": "Chronle",
+        "aliases": []
+      },
+      {
+        "id": "game:cine2nerdle",
+        "label": "Cine2Nerdle",
+        "aliases": [
+          "cinenerdle",
+          "cine nerdle",
+          "cinenerdle 2"
+        ]
+      },
+      {
+        "id": "game:clasherdle",
+        "label": "Clasherdle",
+        "aliases": []
+      },
+      {
+        "id": "game:coindle",
+        "label": "Coindle",
+        "aliases": []
+      },
+      {
+        "id": "game:colorfle",
+        "label": "Colorfle",
+        "aliases": []
+      },
+      {
+        "id": "game:concludle",
+        "label": "Concludle",
+        "aliases": []
+      },
+      {
+        "id": "game:cropple",
+        "label": "Cropple",
+        "aliases": []
+      },
+      {
+        "id": "game:daydle",
+        "label": "Daydle",
+        "aliases": []
+      },
+      {
+        "id": "game:doople",
+        "label": "Doople",
+        "aliases": []
+      },
+      {
+        "id": "game:dotadle",
+        "label": "Dotadle",
+        "aliases": []
+      },
+      {
+        "id": "game:eightile",
+        "label": "Eightile",
+        "aliases": []
+      },
+      {
+        "id": "game:elemingle",
+        "label": "Elemingle",
+        "aliases": []
+      },
+      {
+        "id": "game:eruptle",
+        "label": "Eruptle",
+        "aliases": []
+      },
+      {
+        "id": "game:estimadle",
+        "label": "Estimadle",
+        "aliases": []
+      },
+      {
+        "id": "game:facedle",
+        "label": "Facedle",
+        "aliases": []
+      },
+      {
+        "id": "game:factle",
+        "label": "Factle",
+        "aliases": []
+      },
+      {
+        "id": "game:fishdle",
+        "label": "Fishdle",
+        "aliases": []
+      },
+      {
+        "id": "game:flickle",
+        "label": "Flickle",
+        "aliases": []
+      },
+      {
+        "id": "game:flipple",
+        "label": "Flipple",
+        "aliases": []
+      },
+      {
+        "id": "game:fortnitedle",
+        "label": "Fortnitedle",
+        "aliases": []
+      },
+      {
+        "id": "game:framedle",
+        "label": "Framedle",
+        "aliases": []
+      },
+      {
+        "id": "game:gamedle",
+        "label": "Gamedle",
+        "aliases": []
+      },
+      {
+        "id": "game:hexcodle",
+        "label": "Hexcodle",
+        "aliases": []
+      },
+      {
+        "id": "game:hexle",
+        "label": "Hexle",
+        "aliases": []
+      },
+      {
+        "id": "game:hotsdle",
+        "label": "HOTSdle",
+        "aliases": []
+      },
+      {
+        "id": "game:housle",
+        "label": "Housle",
+        "aliases": []
+      },
+      {
+        "id": "game:isaacle",
+        "label": "Isaacle",
+        "aliases": []
+      },
+      {
+        "id": "game:langle",
+        "label": "Langle",
+        "aliases": []
+      },
+      {
+        "id": "game:lingule",
+        "label": "Lingule",
+        "aliases": []
+      },
+      {
+        "id": "game:matle",
+        "label": "Matle",
+        "aliases": []
+      },
+      {
+        "id": "game:mazele",
+        "label": "Mazele",
+        "aliases": []
+      },
+      {
+        "id": "game:meleedle",
+        "label": "Meleedle",
+        "aliases": []
+      },
+      {
+        "id": "game:minecraftle",
+        "label": "Minecraftle",
+        "aliases": [
+          "minecraftdle",
+          "minecraft dle"
+        ]
+      },
+      {
+        "id": "game:minigolfle",
+        "label": "Minigolfle",
+        "aliases": []
+      },
+      {
+        "id": "game:morsle",
+        "label": "Morsle",
+        "aliases": []
+      },
+      {
+        "id": "game:moviedle",
+        "label": "Moviedle",
+        "aliases": []
+      },
+      {
+        "id": "game:owdle",
+        "label": "OWdle",
+        "aliases": []
+      },
+      {
+        "id": "game:palwordle",
+        "label": "Palwordle",
+        "aliases": []
+      },
+      {
+        "id": "game:petdle",
+        "label": "Petdle",
+        "aliases": []
+      },
+      {
+        "id": "game:phrasicle",
+        "label": "Phrasicle",
+        "aliases": []
+      },
+      {
+        "id": "game:planespottle",
+        "label": "Planespottle",
+        "aliases": []
+      },
+      {
+        "id": "game:pokle",
+        "label": "Pokle",
+        "aliases": []
+      },
+      {
+        "id": "game:posterdle",
+        "label": "Posterdle",
+        "aliases": []
+      },
+      {
+        "id": "game:pufferdle",
+        "label": "Pufferdle",
+        "aliases": []
+      },
+      {
+        "id": "game:r6dle",
+        "label": "R6dle",
+        "aliases": []
+      },
+      {
+        "id": "game:raindle",
+        "label": "Raindle",
+        "aliases": []
+      },
+      {
+        "id": "game:rankle",
+        "label": "Rankle",
+        "aliases": []
+      },
+      {
+        "id": "game:relatle",
+        "label": "Relatle",
+        "aliases": []
+      },
+      {
+        "id": "game:rogule",
+        "label": "Rogule",
+        "aliases": []
+      },
+      {
+        "id": "game:runedle",
+        "label": "Runedle",
+        "aliases": []
+      },
+      {
+        "id": "game:shaple",
+        "label": "Shaple",
+        "aliases": []
+      },
+      {
+        "id": "game:silksongdle",
+        "label": "Silksongdle",
+        "aliases": []
+      },
+      {
+        "id": "game:smashdle",
+        "label": "Smashdle",
+        "aliases": []
+      },
+      {
+        "id": "game:snapdle",
+        "label": "Snapdle",
+        "aliases": []
+      },
+      {
+        "id": "game:sortdle",
+        "label": "Sortdle",
+        "aliases": []
+      },
+      {
+        "id": "game:soulsborndle",
+        "label": "Soulsborndle",
+        "aliases": []
+      },
+      {
+        "id": "game:spiredle",
+        "label": "Spiredle",
+        "aliases": []
+      },
+      {
+        "id": "game:streetfighterdle",
+        "label": "Streetfighterdle",
+        "aliases": []
+      },
+      {
+        "id": "game:supervivedle",
+        "label": "Supervivedle",
+        "aliases": []
+      },
+      {
+        "id": "game:swervle",
+        "label": "Swervle",
+        "aliases": []
+      },
+      {
+        "id": "game:tarkovdle",
+        "label": "Tarkovdle",
+        "aliases": []
+      },
+      {
+        "id": "game:terradle",
+        "label": "Terradle",
+        "aliases": []
+      },
+      {
+        "id": "game:tftdle",
+        "label": "TFTdle",
+        "aliases": []
+      },
+      {
+        "id": "game:timdle",
+        "label": "Timdle",
+        "aliases": []
+      },
+      {
+        "id": "game:timingle",
+        "label": "Timingle",
+        "aliases": []
+      },
+      {
+        "id": "game:traindle",
+        "label": "Traindle",
+        "aliases": []
+      },
+      {
+        "id": "game:tungle",
+        "label": "Tungle",
+        "aliases": []
+      },
+      {
+        "id": "game:voidle",
+        "label": "Voidle",
+        "aliases": [
+          "voidle.io"
+        ]
+      },
+      {
+        "id": "game:wantedle",
+        "label": "Wantedle",
+        "aliases": []
+      },
+      {
+        "id": "game:weakdle",
+        "label": "Weakdle",
+        "aliases": []
+      },
+      {
+        "id": "game:weddle",
+        "label": "Weddle",
+        "aliases": []
+      },
+      {
+        "id": "game:worchle",
+        "label": "Worchle",
+        "aliases": []
+      },
+      {
+        "id": "game:wowdle",
+        "label": "Wowdle",
+        "aliases": []
+      },
+      {
+        "id": "game:yeardle",
+        "label": "Yeardle",
+        "aliases": []
+      },
+      {
+        "id": "game:zeldadle",
+        "label": "Zeldadle",
+        "aliases": [
+          "zelda dle"
+        ]
+      },
+      {
+        "id": "game:zeldle",
+        "label": "Zeldle",
+        "aliases": []
+      },
+      {
+        "id": "game:reciple",
+        "label": "Reciple",
+        "aliases": []
+      },
+      {
+        "id": "game:colordle",
+        "label": "Colordle",
+        "aliases": [
+          "colourdle"
+        ]
+      },
+      {
+        "id": "game:dicele",
+        "label": "Dicele",
+        "aliases": []
+      },
+      {
+        "id": "game:emovle",
+        "label": "Emovle",
+        "aliases": []
+      },
+      {
+        "id": "game:disneydle",
+        "label": "Disneydle",
+        "aliases": []
+      },
+      {
+        "id": "game:genshindle",
+        "label": "Genshindle",
+        "aliases": []
+      },
+      {
+        "id": "new:duetle",
+        "label": "Duetle",
+        "aliases": []
+      },
+      {
+        "id": "new:other-animal-xa-beetle",
+        "label": "Beetle",
+        "aliases": []
+      },
+      {
+        "id": "new:other-product-xk-sewing-needle",
+        "label": "Needle: Word Search",
+        "aliases": []
+      },
+      {
+        "id": "new:quizzle",
+        "label": "Quizzle",
+        "aliases": []
+      },
+      {
+        "id": "game:spelling bee",
+        "label": "Spelling Bee (NYT game)",
+        "aliases": [
+          "NYT Spelling Bee",
+          "Spelling Bee",
+          "spellingbee",
+          "spelling b",
+          "spelling bees",
+          "the spelling bee"
+        ]
+      },
+      {
+        "id": "game:tiles",
+        "label": "Tiles (NYT game)",
+        "aliases": [
+          "NYT Tiles",
+          "tiles"
+        ]
+      },
+      {
+        "id": "game:crossplay",
+        "label": "Crossplay (NYT game)",
+        "aliases": [
+          "NYT Crossplay",
+          "Crossplay",
+          "cross play"
+        ]
+      },
+      {
+        "id": "game:connections sports edition",
+        "label": "Connections: Sports Edition",
+        "aliases": [
+          "Connections Sports Edition",
+          "Sports Connections",
+          "connections sports"
+        ]
+      },
+      {
+        "id": "game:strands sports edition",
+        "label": "Strands: Sports Edition",
+        "aliases": [
+          "sports strands",
+          "strands sports edition",
+          "strands sports"
+        ]
+      },
+      {
+        "id": "game:vertex",
+        "label": "Vertex (NYT game)",
+        "aliases": [
+          "NYT Vertex",
+          "vertex"
+        ]
+      },
+      {
+        "id": "game:flashback",
+        "label": "Flashback (NYT game)",
+        "aliases": [
+          "flashback quiz",
+          "Flashback",
+          "Flashback: The Quest for Identity"
+        ]
+      }
+    ],
+    "publisherDay": {
+      "n": 59,
+      "v": 1,
+      "start": "t_game",
+      "theme": "Games",
+      "plainMiss": true,
+      "questions": [
+        {
+          "text": "Name a game where you guess the right word. Use your words.",
+          "short": "Guess the right word",
+          "seconds": 25,
+          "accept": [
+            "game:Q110367996",
+            "game:xk12-gartic-phone",
+            "game:xk59-hangman",
+            "game:xk59-crossword",
+            "game:xk59-hurdle",
+            "game:xk59-quordle",
+            "game:xk59-dordle",
+            "game:xk59-octordle",
+            "game:xk59-sedecordle",
+            "game:xk59-absurdle",
+            "game:xk59-semantle",
+            "game:xk59-duotrigordle",
+            "game:xk59-betweenle",
+            "game:xk59-phrazle",
+            "game:xk59-lewdle",
+            "game:xk59-taylordle",
+            "game:xk59-byrdle",
+            "game:xk59-crosswordle",
+            "game:xk59-phoodle",
+            "game:xk59-fibble",
+            "game:xk59-lirdle",
+            "game:xk59-squardle",
+            "game:xk59-kilordle",
+            "game:xk59-xordle",
+            "game:xk59-pimantle",
+            "game:xk59-reversle",
+            "game:xk59-searchle",
+            "game:xk59-survivle",
+            "game:xk59-thirdle",
+            "game:xk59-stepdle",
+            "game:xk59-lexicle",
+            "game:xk59-phrasle",
+            "game:xk59-polygonle",
+            "game:xk59-toddle",
+            "game:xk59-fusele",
+            "game:xk59-symble",
+            "game:xk59-foodle",
+            "game:xk59-codenames-game",
+            "game:xk59-taboo-game",
+            "game:xk59-pictionary",
+            "game:xk59-charades",
+            "game:xk59-heads-up",
+            "game:xk59-wheel-of-fortune",
+            "game:xk59-password",
+            "game:xk59-articulate",
+            "game:xk59-just-one",
+            "game:xk59-catch-phrase",
+            "game:xk59-lingo",
+            "game:xk59-skribbl-io",
+            "game:xk59-draw-something",
+            "game:xk59-decrypto",
+            "game:xk59-alias",
+            "game:xk59-time-s-up",
+            "game:xk59-jotto",
+            "game:xk59-contexto",
+            "game:xk59-mad-gab",
+            "game:xk59-the-25-000-pyramid",
+            "game:xk59-undercover",
+            "game:xk59-imposter",
+            "game:xk59-20-questions",
+            "game:xk59-word500",
+            "game:xk59-letroso",
+            "game:xk59-guess-my-word",
+            "game:xk59-squareword",
+            "game:xk59-hello-wordl",
+            "game:xk59-word-peaks",
+            "game:xk59-bracket-city",
+            "game:xk59-hedbanz",
+            "game:xk59-telestrations",
+            "game:xk59-dartwords",
+            "game:xk59-middle-word",
+            "game:xk59-wordle-unlimited",
+            "game:xk59-nyt-mini",
+            "game:xk59-nyt-midi",
+            "game:xk59-motus",
+            "game:xk59-sutom",
+            "game:xk59-cemantix",
+            "game:xk59-4-pics-1-word",
+            "game:xk59-la-palabra-del-dia",
+            "game:xk59-lingle",
+            "game:xk59-termo",
+            "game:xk59-parole",
+            "game:xk59-i-spy"
+          ],
+          "obvious": [
+            "game:Q110367996"
+          ],
+          "top": [
+            "Wordle",
+            "Gartic Phone",
+            "Hangman",
+            "Crossword",
+            "Hurdle",
+            "Quordle",
+            "Dordle",
+            "Octordle"
+          ],
+          "obviousName": "Wordle",
+          "says": {
+            "game:xk59-scrabble": "You make words there. No guessing.",
+            "game:xk59-boggle": "You find words there. No guessing.",
+            "game:xk59-nyt-connections": "You sort words there. No guessing.",
+            "game:xk59-nyt-strands": "You find words there. No guessing.",
+            "game:xk59-nyt-spelling-bee": "You make words there. No guessing.",
+            "game:xk59-worldle": "You guess countries there.",
+            "game:xk59-heardle": "You guess songs there.",
+            "game:xk59-guess-who": "You guess a person there, not a word.",
+            "game:xk59-krillion": "You name things there. There's no right word.",
+            "game:xk59-kabloom": "You name things here. There's no right word."
+          },
+          "via": {
+            "product:Q25203543": "game:xk59-codenames-game",
+            "product:xk-taboo": "game:xk59-taboo-game",
+            "tv:Q17021920": "game:xk59-taboo-game",
+            "product:Q565449": "game:xk59-pictionary",
+            "film:Q496266": "game:xk59-charades",
+            "tv:Q3567653": "game:xk59-wheel-of-fortune",
+            "tv:xt2-catchphrase": "game:xk59-catch-phrase",
+            "tv:Q212807": "game:xk59-alias",
+            "tv:Q567018": "game:xk59-the-25-000-pyramid",
+            "product:xk19-hedbanz": "game:xk59-hedbanz",
+            "music:xs-hangman-queen": "game:xk59-hangman",
+            "product:Q36024": "game:xk59-nyt-mini",
+            "film:Q772451": "game:xk59-i-spy"
+          },
+          "ready": "Think green and yellow squares."
+        },
+        {
+          "text": "What's a game you can play with just pen and paper? How modern.",
+          "short": "Just pen and paper",
+          "seconds": 25,
+          "accept": [
+            "game:xk12-sudoku",
+            "game:xk59-hangman",
+            "game:xk59-crossword",
+            "game:xk59-tic-tac-toe",
+            "game:xk59-pictionary",
+            "game:xk59-telestrations",
+            "game:xk59-dots-and-boxes",
+            "game:xk59-battleship",
+            "game:xk59-word-search",
+            "game:xk59-mash",
+            "game:xk59-sprouts",
+            "game:xk59-connect-four",
+            "game:xk59-scattergories-game",
+            "game:xk59-consequences",
+            "game:xk59-bingo",
+            "game:xk59-maze",
+            "game:xk59-connect-the-dots",
+            "game:xk59-dungeons-dragons",
+            "game:xk59-gomoku",
+            "game:xk59-paper-football",
+            "game:xk59-racetrack",
+            "game:xk59-bulls-and-cows",
+            "game:xk59-nonogram",
+            "game:xk59-sos",
+            "game:xk59-word-ladder",
+            "game:xk59-mad-libs",
+            "game:xk59-kenken",
+            "game:xk59-kakuro",
+            "game:xk59-ultimate-tic-tac-toe",
+            "game:xk59-fortune-teller",
+            "game:xk59-anagrams",
+            "game:xk59-yahtzee",
+            "game:xk59-mastermind-code-game",
+            "game:xk59-nyt-mini",
+            "game:xk59-nyt-midi",
+            "game:xk59-charlie-charlie"
+          ],
+          "obvious": [
+            "game:xk59-tic-tac-toe",
+            "game:xk59-hangman"
+          ],
+          "top": [
+            "Sudoku",
+            "Hangman",
+            "Crossword",
+            "Tic-tac-toe",
+            "Pictionary",
+            "Telestrations",
+            "Dots and Boxes",
+            "Battleship"
+          ],
+          "obviousName": "Tic-tac-toe",
+          "says": {
+            "game:Q15967616": "That one needs a screen.",
+            "game:Q110367996": "That one needs a screen.",
+            "game:xk59-scrabble": "That one needs its tiles.",
+            "game:xk59-boggle": "That one needs its dice.",
+            "game:Q126194": "That one needs a screen.",
+            "game:xg54-snake": "That one needs a screen."
+          },
+          "via": {
+            "product:Q565449": "game:xk59-pictionary",
+            "music:xs-hangman-queen": "game:xk59-hangman",
+            "product:xk-tic-tac-toe": "game:xk59-tic-tac-toe",
+            "game:Q731466": "game:xk59-tic-tac-toe",
+            "music:Q19961280": "game:xk59-tic-tac-toe",
+            "product:Q953491": "game:xk59-battleship",
+            "film:Q474033": "game:xk59-battleship",
+            "product:Q17254": "game:xk59-connect-four",
+            "product:xk-scattergories": "game:xk59-scattergories-game",
+            "book:Q1735826": "game:xk59-scattergories-game",
+            "product:xk52b-dots": "game:xk59-dots-and-boxes",
+            "tv:Q494244": "game:xk59-mash",
+            "film:Q494085": "game:xk59-mash",
+            "music:Q25936": "game:xk59-bingo",
+            "game:Q1387759": "game:xk59-maze",
+            "product:Q1375": "game:xk59-dungeons-dragons",
+            "tv:xt4-dungeons-and-dragons-1983": "game:xk59-dungeons-dragons",
+            "game:Q287985": "game:xk59-dungeons-dragons",
+            "product:Q908381": "game:xk59-gomoku",
+            "product:Q696920": "game:xk59-yahtzee",
+            "product:xk-mastermind": "game:xk59-mastermind-code-game",
+            "product:Q36024": "game:xk59-nyt-mini",
+            "person:xk61-basta": "game:xk59-scattergories-game",
+            "music:xs-tutti-frutti-queen": "game:xk59-scattergories-game",
+            "music:Q2001828": "game:xk59-scattergories-game"
+          },
+          "ready": "Bored kids play it at the back of the class."
+        },
+        {
+          "text": "Pick a geography game. Get lost.",
+          "short": "A geography game",
+          "seconds": 25,
+          "accept": [
+            "game:Q13576160",
+            "game:xk59-worldle",
+            "game:xk59-globle",
+            "game:xk59-farflung",
+            "game:xk59-maptap",
+            "game:xk59-draw-the-border",
+            "game:xk59-travle",
+            "game:xk59-tradle",
+            "game:xk59-flagle",
+            "game:xk59-countryle",
+            "game:xk59-geodle",
+            "game:xk59-satle",
+            "game:xk59-cloudle",
+            "game:xk59-statle",
+            "game:xk59-statele",
+            "game:xk59-chartle",
+            "game:xk59-flagdle",
+            "game:xk59-locatle",
+            "game:xk59-neighborle",
+            "game:xk59-geographle",
+            "game:xk59-citydle",
+            "game:xk59-seterra",
+            "game:xk59-wheretaken",
+            "game:xk59-whentaken",
+            "game:xk59-timeguessr",
+            "game:xk59-travelguessr",
+            "game:xk59-openguessr",
+            "game:xk59-worldguessr",
+            "game:xk59-city-guesser",
+            "game:xk59-geotastic",
+            "game:xk59-geogrid",
+            "game:xk59-flagdoku",
+            "game:xk59-mapster",
+            "game:xk59-geoconnections",
+            "game:xk59-geonections",
+            "game:xk59-juxtastat",
+            "game:xk59-carmen-sandiego",
+            "game:xk59-ticket-to-ride-geography-game",
+            "game:xk59-sporcle",
+            "game:xk59-jetpunk",
+            "game:xk59-risk-board-game",
+            "game:xk59-flag-quiz",
+            "game:xk59-guess-the-country",
+            "game:xk59-capitals-quiz",
+            "game:xk59-geobee",
+            "game:xk59-stateguessr",
+            "game:xk59-mapgame",
+            "game:xk59-whichway",
+            "game:xk59-scrambled-states-of-america",
+            "game:xk59-trekking-the-world",
+            "game:xk59-world-geography-games",
+            "game:xk59-unzoomed",
+            "game:xk59-atlas-geography-game",
+            "game:xk59-topo-geography-game",
+            "game:xk59-star-of-africa"
+          ],
+          "obvious": [
+            "game:Q13576160",
+            "game:xk59-worldle"
+          ],
+          "top": [
+            "GeoGuessr",
+            "Worldle",
+            "Globle",
+            "Farflung",
+            "MapTap",
+            "Draw the Border",
+            "Travle",
+            "Tradle"
+          ],
+          "obviousName": "GeoGuessr",
+          "says": {
+            "game:Q110367996": "Words, not places.",
+            "game:xk59-krillion": "Only now and then."
+          },
+          "via": {
+            "tv:xt-carmen-sandiego-tv-series": "game:xk59-carmen-sandiego",
+            "product:Q228308": "game:xk59-ticket-to-ride-geography-game",
+            "game:Q7800668": "game:xk59-ticket-to-ride-geography-game",
+            "product:Q12541": "game:xk59-risk-board-game"
+          },
+          "ready": "One drops you on a random street."
+        },
+        {
+          "text": "Look around: which daily web game is in this week's Playlin 40 chart? Ranked. Fancy.",
+          "short": "In this week's Playlin 40",
+          "seconds": 25,
+          "accept": [
+            "game:Q110367996",
+            "game:xk59-nyt-connections",
+            "game:xk59-globle",
+            "game:xk59-number-waffle",
+            "game:xk59-songless",
+            "game:xk59-farflung",
+            "game:xk59-maptap",
+            "game:xk59-draw-the-border",
+            "game:xk59-poople",
+            "game:xk59-bracket-city",
+            "game:xk59-dartwords",
+            "game:xk59-middle-word",
+            "game:xk59-krillion",
+            "game:xk59-variant",
+            "game:xk59-perceptle",
+            "game:xk59-crowdle",
+            "game:xk59-wonderhop",
+            "game:xk59-size-it-up",
+            "game:xk59-medrare",
+            "game:xk59-extraplot",
+            "game:xk59-layers",
+            "game:xk59-eurillion",
+            "game:xk59-jinxed",
+            "game:xk59-cliffle",
+            "game:xk59-moonshot",
+            "game:xk59-marveldle",
+            "game:xk59-boreen",
+            "game:xk59-eraly",
+            "game:xk59-crease",
+            "game:xk59-hooked",
+            "game:xk59-babushka",
+            "game:xk59-seldom",
+            "game:xk59-4-3",
+            "game:xk59-hundo",
+            "game:xk59-minellion",
+            "game:xk59-kabloom",
+            "game:xk59-majority",
+            "game:xk59-scrandle-2",
+            "game:xk59-spotle",
+            "game:xk59-far-fetched",
+            "game:xk59-waffle-game"
+          ],
+          "obvious": [
+            "game:xk59-krillion",
+            "game:Q110367996"
+          ],
+          "top": [
+            "Wordle",
+            "Connections",
+            "Globle",
+            "Number Waffle",
+            "Songless",
+            "Farflung",
+            "MapTap",
+            "Draw the Border"
+          ],
+          "obviousName": "Krillion",
+          "says": {
+            "game:xk59-worldle": "Not in this week's forty.",
+            "game:xk59-heardle": "Not in this week's forty.",
+            "game:xk59-quordle": "Not in this week's forty.",
+            "game:xk59-bandle": "Not in this week's forty.",
+            "game:xk59-voidle": "Not in this week's forty.",
+            "game:xk59-nyt-strands": "Not in this week's forty.",
+            "game:xk59-nyt-spelling-bee": "Not in this week's forty.",
+            "game:Q13576160": "Not in this week's forty.",
+            "game:xk59-murdle": "Not in this week's forty.",
+            "game:xk59-nerdle": "Not in this week's forty.",
+            "game:xk59-contexto": "Not in this week's forty.",
+            "game:xk59-travle": "Not in this week's forty.",
+            "game:xk59-tradle": "Not in this week's forty.",
+            "game:xk59-flagle": "Not in this week's forty.",
+            "game:xk12-sudoku": "Not in this week's forty.",
+            "game:xk59-nyt-mini": "Not in this week's forty.",
+            "game:xk59-timeguessr": "Not in this week's forty.",
+            "game:xk59-nyt-pips": "Not in this week's forty.",
+            "game:xk59-nyt-letter-boxed": "Not in this week's forty.",
+            "game:xk59-semantle": "Not in this week's forty.",
+            "game:xk59-horsle": "Not in this week's forty.",
+            "game:xk59-chessle": "Not in this week's forty.",
+            "game:xk59-redactle": "Not in this week's forty.",
+            "game:xk59-loldle": "Not in this week's forty.",
+            "game:xk59-pokedle": "Not in this week's forty.",
+            "game:xk59-costcodle": "Not in this week's forty.",
+            "game:xk59-squaredle": "Not in this week's forty.",
+            "game:xk59-octordle": "Not in this week's forty.",
+            "game:xk59-dordle": "Not in this week's forty.",
+            "game:xk59-wheretaken": "Not in this week's forty.",
+            "game:xk59-hurdle": "Not in this week's forty.",
+            "game:xk59-crossword": "Not in this week's forty.",
+            "game:xk59-moviedle": "Not in this week's forty.",
+            "game:xk59-eruptle": "Not in this week's forty.",
+            "game:xk59-magnitudle": "Not in this week's forty.",
+            "game:xk59-gamedle": "Not in this week's forty.",
+            "game:xk59-raddle": "Not in this week's forty.",
+            "game:xk59-betweenle": "Not in this week's forty.",
+            "game:xk59-nyt-tiles": "Not in this week's forty.",
+            "game:xk59-zip-linkedin-game": "Not in this week's forty.",
+            "game:xk59-framed": "Not in this week's forty.",
+            "game:xk59-cinematrix": "Not in this week's forty.",
+            "game:xk59-immaculate-grid": "Not in this week's forty.",
+            "game:xk59-queens-linkedin-game": "Not in this week's forty.",
+            "game:xk59-tango-linkedin-game": "Not in this week's forty.",
+            "game:xk59-pinpoint-linkedin-game": "Not in this week's forty.",
+            "game:xk59-crossclimb": "Not in this week's forty.",
+            "game:xk59-metazooa": "Not in this week's forty.",
+            "game:xk59-catfishing": "Not in this week's forty.",
+            "game:xk59-moolbak": "Not in this week's forty.",
+            "game:xk59-minute-cryptic": "Not in this week's forty."
+          },
+          "via": {
+            "tv:Q5161691": "game:xk59-nyt-connections",
+            "tv:Q19602027": "game:xk59-jinxed"
+          },
+          "closed": true
+        },
+        {
+          "text": "Think of a number puzzle. It adds up.",
+          "short": "A number puzzle",
+          "seconds": 25,
+          "accept": [
+            "game:xk12-sudoku",
+            "game:Q15967616",
+            "game:Q16648939",
+            "game:Q126194",
+            "game:xk59-nerdle",
+            "game:xk59-number-waffle",
+            "game:xk59-nyt-pips",
+            "game:xk59-kenken",
+            "game:xk59-kakuro",
+            "game:xk59-nonogram",
+            "game:xk59-bulls-and-cows",
+            "game:xk59-killer-sudoku",
+            "game:xk59-mini-sudoku",
+            "game:xk59-futoshiki",
+            "game:xk59-mathler",
+            "game:xk59-digits",
+            "game:xk59-15-puzzle",
+            "game:xk59-magic-square",
+            "game:xk59-hashi",
+            "game:xk59-numberlink",
+            "game:xk59-suguru",
+            "game:xk59-str8ts",
+            "game:xk59-number-match",
+            "game:xk59-drop-the-number",
+            "game:xk59-cross-math",
+            "game:xk59-binary-puzzle",
+            "game:xk59-slitherlink",
+            "game:xk59-skyscrapers",
+            "game:xk59-sumplete",
+            "game:xk59-hitori",
+            "game:xk59-shikaku",
+            "game:xk59-number-search",
+            "game:xk59-color-by-number",
+            "game:xk59-zip-linkedin-game",
+            "game:xk59-countdown",
+            "game:xk59-24-game",
+            "game:xk59-numberle",
+            "game:xk59-countle",
+            "game:xk59-summle",
+            "game:xk59-mathdle",
+            "game:xk59-numble",
+            "game:xk59-calcle",
+            "game:xk59-magnitudle",
+            "game:xk59-estimatle",
+            "game:xk59-ooodle",
+            "game:xk59-xdle",
+            "game:xk59-primel",
+            "game:xk59-nurikabe",
+            "game:xk59-hidato",
+            "game:xk59-ten-pair",
+            "game:xk59-make-10"
+          ],
+          "obvious": [
+            "game:xk12-sudoku"
+          ],
+          "top": [
+            "Sudoku",
+            "2048",
+            "Threes",
+            "Minesweeper",
+            "Nerdle",
+            "Number Waffle",
+            "Pips",
+            "KenKen"
+          ],
+          "obviousName": "Sudoku",
+          "says": {
+            "game:Q110367996": "Letters, not numbers.",
+            "game:Q71910": "Blocks, not numbers.",
+            "game:xk59-nyt-connections": "Words, not numbers.",
+            "game:xk59-crossword": "Words, not numbers."
+          },
+          "via": {
+            "tv:Q56194": "game:xk59-24-game",
+            "tv:Q6657456": "game:xk59-countdown",
+            "music:Q287982": "game:xk59-color-by-number",
+            "film:Q37447062": "game:xk59-skyscrapers"
+          }
+        },
+        {
+          "text": "Tell me a game where you guess a song. Hum quietly.",
+          "short": "Guess the song",
+          "seconds": 25,
+          "accept": [
+            "game:xk59-heardle",
+            "game:xk59-bandle",
+            "game:xk59-hurdle",
+            "game:xk59-songless",
+            "game:xk59-songpop",
+            "game:xk59-hitster",
+            "game:xk59-name-that-tune",
+            "game:xk59-beat-shazam",
+            "game:xk59-don-t-forget-the-lyrics",
+            "game:xk59-guess-the-song",
+            "game:xk59-guess-the-audio",
+            "game:xk59-daily-jingle",
+            "game:xk59-music-bingo",
+            "game:xk59-crosstune",
+            "game:xk59-encore",
+            "game:xk59-finish-the-lyrics",
+            "game:xk59-harmonies-music-connections",
+            "game:xk59-blind-test",
+            "game:xk59-sarabanda",
+            "game:xk59-lyricle",
+            "game:xk59-musicle",
+            "game:xk59-songle",
+            "game:xk59-musicvidle",
+            "game:xk59-reheardle",
+            "game:xk59-disney-heardle",
+            "game:xk59-swiftle",
+            "game:xk59-kpop-heardle",
+            "game:xk59-taylor-swift-heardle",
+            "game:xk59-video-game-bandle",
+            "game:xk59-popmaster",
+            "game:xk59-the-hit-list",
+            "game:xk59-binb",
+            "game:xk59-furore",
+            "game:xk59-never-mind-the-buzzcocks",
+            "game:xk59-melodle"
+          ],
+          "obvious": [
+            "game:xk59-heardle"
+          ],
+          "top": [
+            "Heardle",
+            "Bandle",
+            "Hurdle",
+            "Songless",
+            "SongPop",
+            "Hitster",
+            "Name That Tune",
+            "Beat Shazam"
+          ],
+          "obviousName": "Heardle",
+          "says": {
+            "game:xk59-spotle": "You guess the artist there, not the song.",
+            "game:Q116578": "You play the song there.",
+            "game:Q1714101": "You dance to the song there."
+          },
+          "via": {
+            "tv:xt2-name-that-tune": "game:xk59-name-that-tune",
+            "tv:xt2-beat-shazam": "game:xk59-beat-shazam",
+            "music:Q638412": "game:xk59-encore"
+          }
+        },
+        {
+          "text": "Name a daily game whose name ends in \"-le\". Le sigh.",
+          "short": "A daily \"-le\" game",
+          "seconds": 25,
+          "accept": [
+            "game:Q110367996",
+            "game:xk59-worldle",
+            "game:xk59-globle",
+            "game:xk59-nerdle",
+            "game:xk59-number-waffle",
+            "game:xk59-heardle",
+            "game:xk59-bandle",
+            "game:xk59-hurdle",
+            "game:xk59-quordle",
+            "game:xk59-poople",
+            "game:xk59-waffle-game",
+            "game:xk59-dordle",
+            "game:xk59-octordle",
+            "game:xk59-sedecordle",
+            "game:xk59-absurdle",
+            "game:xk59-semantle",
+            "game:xk59-duotrigordle",
+            "game:xk59-betweenle",
+            "game:xk59-phrazle",
+            "game:xk59-lewdle",
+            "game:xk59-taylordle",
+            "game:xk59-byrdle",
+            "game:xk59-crosswordle",
+            "game:xk59-phoodle",
+            "game:xk59-fibble",
+            "game:xk59-lirdle",
+            "game:xk59-squardle",
+            "game:xk59-kilordle",
+            "game:xk59-xordle",
+            "game:xk59-pimantle",
+            "game:xk59-reversle",
+            "game:xk59-searchle",
+            "game:xk59-survivle",
+            "game:xk59-thirdle",
+            "game:xk59-stepdle",
+            "game:xk59-lexicle",
+            "game:xk59-phrasle",
+            "game:xk59-polygonle",
+            "game:xk59-toddle",
+            "game:xk59-fusele",
+            "game:xk59-symble",
+            "game:xk59-foodle",
+            "game:xk59-travle",
+            "game:xk59-tradle",
+            "game:xk59-flagle",
+            "game:xk59-countryle",
+            "game:xk59-geodle",
+            "game:xk59-satle",
+            "game:xk59-cloudle",
+            "game:xk59-statle",
+            "game:xk59-statele",
+            "game:xk59-chartle",
+            "game:xk59-flagdle",
+            "game:xk59-locatle",
+            "game:xk59-neighborle",
+            "game:xk59-geographle",
+            "game:xk59-citydle",
+            "game:xk59-perceptle",
+            "game:xk59-crowdle",
+            "game:xk59-cliffle",
+            "game:xk59-marveldle",
+            "game:xk59-scrandle-2",
+            "game:xk59-spotle",
+            "game:xk59-numberle",
+            "game:xk59-countle",
+            "game:xk59-summle",
+            "game:xk59-mathdle",
+            "game:xk59-numble",
+            "game:xk59-calcle",
+            "game:xk59-magnitudle",
+            "game:xk59-estimatle",
+            "game:xk59-ooodle",
+            "game:xk59-xdle",
+            "game:xk59-lyricle",
+            "game:xk59-musicle",
+            "game:xk59-songle",
+            "game:xk59-musicvidle",
+            "game:xk59-reheardle",
+            "game:xk59-disney-heardle",
+            "game:xk59-swiftle",
+            "game:xk59-kpop-heardle",
+            "game:xk59-taylor-swift-heardle",
+            "game:xk59-video-game-bandle",
+            "game:xk59-actorle",
+            "game:xk59-adoptle",
+            "game:xk59-anidle",
+            "game:xk59-artle",
+            "game:xk59-avatardle",
+            "game:xk59-balatrodle",
+            "game:xk59-birdle",
+            "game:xk59-boggdle",
+            "game:xk59-bonedle",
+            "game:xk59-breadle",
+            "game:xk59-brickdle",
+            "game:xk59-cardle",
+            "game:xk59-chemdle",
+            "game:xk59-chessle",
+            "game:xk59-chronle",
+            "game:xk59-cine2nerdle",
+            "game:xk59-clasherdle",
+            "game:xk59-coindle",
+            "game:xk59-colorfle",
+            "game:xk59-concludle",
+            "game:xk59-costcodle",
+            "game:xk59-cropple",
+            "game:xk59-daydle",
+            "game:xk59-dbdle",
+            "game:xk59-disordle",
+            "game:xk59-doople",
+            "game:xk59-dotadle",
+            "game:xk59-eightile",
+            "game:xk59-elemingle",
+            "game:xk59-eruptle",
+            "game:xk59-estimadle",
+            "game:xk59-facedle",
+            "game:xk59-factle",
+            "game:xk59-fishdle",
+            "game:xk59-flickle",
+            "game:xk59-flipple",
+            "game:xk59-fortnitedle",
+            "game:xk59-framedle",
+            "game:xk59-gamedle",
+            "game:xk59-hexcodle",
+            "game:xk59-hexle",
+            "game:xk59-horsle",
+            "game:xk59-hotsdle",
+            "game:xk59-housle",
+            "game:xk59-isaacle",
+            "game:xk59-jeffgoldblumle",
+            "game:xk59-langle",
+            "game:xk59-lingule",
+            "game:xk59-loldle",
+            "game:xk59-matle",
+            "game:xk59-mazele",
+            "game:xk59-mcdle",
+            "game:xk59-meleedle",
+            "game:xk59-minecraftle",
+            "game:xk59-minigolfle",
+            "game:xk59-morsle",
+            "game:xk59-moviedle",
+            "game:xk59-murdle",
+            "game:xk59-narutodle",
+            "game:xk59-onepiecedle",
+            "game:xk59-owdle",
+            "game:xk59-palwordle",
+            "game:xk59-pedantle",
+            "game:xk59-petdle",
+            "game:xk59-phrasicle",
+            "game:xk59-planespottle",
+            "game:xk59-pokedle",
+            "game:xk59-pokle",
+            "game:xk59-posterdle",
+            "game:xk59-pufferdle",
+            "game:xk59-r6dle",
+            "game:xk59-raddle",
+            "game:xk59-raindle",
+            "game:xk59-rankle",
+            "game:xk59-redactle",
+            "game:xk59-relatle",
+            "game:xk59-rogule",
+            "game:xk59-runedle",
+            "game:xk59-sexaginta-quattuordle",
+            "game:xk59-shaple",
+            "game:xk59-silksongdle",
+            "game:xk59-smashdle",
+            "game:xk59-snapdle",
+            "game:xk59-sortdle",
+            "game:xk59-soulsborndle",
+            "game:xk59-spiredle",
+            "game:xk59-squaredle",
+            "game:xk59-stardewdle",
+            "game:xk59-streetfighterdle",
+            "game:xk59-supervivedle",
+            "game:xk59-swapple",
+            "game:xk59-swervle",
+            "game:xk59-tarkovdle",
+            "game:xk59-terradle",
+            "game:xk59-tftdle",
+            "game:xk59-timdle",
+            "game:xk59-timingle",
+            "game:xk59-traindle",
+            "game:xk59-tungle",
+            "game:xk59-valodle",
+            "game:xk59-verticle",
+            "game:xk59-vexle",
+            "game:xk59-voidle",
+            "game:xk59-wantedle",
+            "game:xk59-wardle",
+            "game:xk59-weakdle",
+            "game:xk59-weddle",
+            "game:xk59-worchle",
+            "game:xk59-wowdle",
+            "game:xk59-yeardle",
+            "game:xk59-zeldadle",
+            "game:xk59-zeldle",
+            "game:xk59-reciple",
+            "game:xk59-colordle",
+            "game:xk59-dicele",
+            "game:xk59-chainle",
+            "game:xk59-emovle",
+            "game:xk59-sweardle",
+            "game:xk59-harry-potterdle",
+            "game:xk59-kpopdle",
+            "game:xk59-disneydle",
+            "game:xk59-melodle",
+            "game:xk59-episodle",
+            "game:xk59-genshindle"
+          ],
+          "obvious": [
+            "game:Q110367996",
+            "game:xk59-worldle"
+          ],
+          "top": [
+            "Wordle",
+            "Worldle",
+            "Globle",
+            "Nerdle",
+            "Number Waffle",
+            "Heardle",
+            "Bandle",
+            "Hurdle"
+          ],
+          "obviousName": "Wordle",
+          "says": {
+            "game:xk59-nyt-connections": "Ends in -ns.",
+            "game:xk59-nyt-strands": "Ends in -ds.",
+            "game:xk59-krillion": "Ends in -on.",
+            "game:xk59-contexto": "Ends in -to.",
+            "game:xk59-kabloom": "Ends in -om. Nice try.",
+            "game:Q13576160": "Ends in -sr.",
+            "game:xk59-mathler": "Ends in -er.",
+            "game:xk59-scrabble": "Not a daily game.",
+            "game:xk59-boggle": "Not a daily game."
+          },
+          "via": {
+            "product:xk-waffle": "game:xk59-waffle-game"
+          }
+        },
+        {
+          "text": "Give me a game from the New York Times. Stop the presses.",
+          "short": "A New York Times game",
+          "seconds": 25,
+          "accept": [
+            "game:Q110367996",
+            "game:xk12-sudoku",
+            "game:xk59-crossword",
+            "game:xk59-nyt-connections",
+            "game:xk59-nyt-pips",
+            "game:xk59-nyt-strands",
+            "game:xk59-nyt-spelling-bee",
+            "game:xk59-nyt-mini",
+            "game:xk59-nyt-letter-boxed",
+            "game:xk59-nyt-tiles",
+            "game:xk59-nyt-midi",
+            "game:xk59-nyt-crossplay",
+            "game:xk59-nyt-connections-sports",
+            "game:xk59-strands-sports-edition",
+            "game:xk59-nyt-vertex",
+            "game:xk59-nyt-acrostic",
+            "game:xk59-digits",
+            "game:xk59-kenken",
+            "game:xk59-flashback"
+          ],
+          "obvious": [
+            "game:Q110367996"
+          ],
+          "top": [
+            "Wordle",
+            "Sudoku",
+            "Crossword",
+            "Connections",
+            "Pips",
+            "Strands",
+            "Spelling Bee",
+            "The Mini Crossword"
+          ],
+          "obviousName": "Wordle",
+          "says": {
+            "game:xk59-quordle": "Merriam-Webster's. Not the Times.",
+            "game:xk59-bracket-city": "The Atlantic's. Not the Times.",
+            "game:xk59-krillion": "Not the Times.",
+            "game:xk59-worldle": "One letter too many."
+          },
+          "via": {
+            "tv:Q5161691": "game:xk59-nyt-connections",
+            "product:Q36024": "game:xk59-nyt-mini",
+            "web:Q18709181": "game:xk59-nyt-letter-boxed",
+            "product:xk-mailbox": "game:xk59-nyt-letter-boxed",
+            "animal:xa-bee": "game:xk59-nyt-spelling-bee",
+            "music:Q813976": "game:xk59-nyt-spelling-bee"
+          },
+          "closed": true,
+          "face": "smirk"
+        }
+      ],
+      "route": [
+        "game:xk59-hangman",
+        "game:xk59-tic-tac-toe",
+        "game:Q13576160",
+        "game:xk59-krillion",
+        "game:xk12-sudoku",
+        "game:xk59-heardle",
+        "game:xk59-quordle",
+        "game:Q110367996"
+      ],
+      "routeNames": [
+        "Hangman",
+        "Tic-tac-toe",
+        "GeoGuessr",
+        "Krillion",
+        "Sudoku",
+        "Heardle",
+        "Quordle",
+        "Wordle"
+      ]
+    }
+  }
+}

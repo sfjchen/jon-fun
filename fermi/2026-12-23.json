@@ -1,0 +1,32 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 150,
+  "sourceDate": "2026-12-23",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q346",
+        "prompt": "In Elf, Buddy says syrup is one of the four main food groups. How much maple syrup did Canada produce in 2025?",
+        "unit": "liters",
+        "answer": 86000000,
+        "source": "Statistics Canada, maple products 2025"
+      },
+      {
+        "id": "q773",
+        "prompt": "How many times is the word \"you\" sung in Mariah Carey's \"All I Want for Christmas Is You\"?",
+        "unit": "times",
+        "answer": 21,
+        "source": "Listened many, many times and counted"
+      },
+      {
+        "id": "q785",
+        "prompt": "Sweden builds a giant straw goat in Gävle every Christmas. How many plastic drinking straws would it take to weigh as much as the goat?",
+        "unit": "straws",
+        "answer": 7000000,
+        "source": "Visit Gävle and AP"
+      }
+    ]
+  }
+}

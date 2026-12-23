@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 70,
+  "sourceDate": "2026-12-23",
+  "sourceUrl": "https://crowdict.com/archive/70",
+  "payload": {
+    "prompts": [
+      {
+        "id": "british-dish",
+        "text": "Name a traditional British dish",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Fish and chips",
+            "band": 4
+          },
+          {
+            "aid": 3,
+            "canonical": "Full English breakfast",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Shepherd's pie",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Bangers and mash",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Haggis",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Sunday roast",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Yorkshire pudding",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Scones",
+            "band": 1
+          },
+          {
+            "aid": 17,
+            "canonical": "Beef Wellington",
+            "band": 1
+          },
+          {
+            "aid": 124,
+            "canonical": "Roast beef",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.365
+          ],
+          [
+            3,
+            0.08
+          ],
+          [
+            2,
+            0.07
+          ],
+          [
+            5,
+            0.055
+          ],
+          [
+            4,
+            0.05
+          ]
+        ],
+        "others": 0.38
+      },
+      {
+        "id": "flightless-bird",
+        "text": "Name a flightless bird, living or extinct",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Penguin",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Ostrich",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Dodo",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Emu",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Kiwi",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Cassowary",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Rhea",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Emperor Penguin",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "King Penguin",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Moa",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.28
+          ],
+          [
+            1,
+            0.26
+          ],
+          [
+            3,
+            0.16
+          ],
+          [
+            2,
+            0.12
+          ],
+          [
+            4,
+            0.07
+          ]
+        ],
+        "others": 0.11
+      },
+      {
+        "id": "hot-sauce-brand",
+        "text": "Name a brand of hot sauce",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Tabasco",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Frank's RedHot",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Sriracha",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Cholula",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Tapatío",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Valentina",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Crystal",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Louisiana",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Texas Pete",
+            "band": 1
+          },
+          {
+            "aid": 18,
+            "canonical": "El Yucateco",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.315
+          ],
+          [
+            2,
+            0.19
+          ],
+          [
+            1,
+            0.135
+          ],
+          [
+            3,
+            0.085
+          ],
+          [
+            4,
+            0.05
+          ]
+        ],
+        "others": 0.225
+      },
+      {
+        "id": "burton-film",
+        "text": "Name a film directed by Tim Burton",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Edward Scissorhands",
+            "band": 4
+          },
+          {
+            "aid": 4,
+            "canonical": "Batman",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Beetlejuice",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Charlie and the Chocolate Factory",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Alice in Wonderland",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Sweeney Todd: The Demon Barber of Fleet Street",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Corpse Bride",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Beetlejuice Beetlejuice",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Sleepy Hollow",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Batman Returns",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.15
+          ],
+          [
+            4,
+            0.135
+          ],
+          [
+            0,
+            0.115
+          ],
+          [
+            3,
+            0.09
+          ],
+          [
+            2,
+            0.08
+          ]
+        ],
+        "others": 0.43
+      },
+      {
+        "id": "dmu-ed-sheeran-song",
+        "text": "Name an Ed Sheeran song",
+        "category": "music",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Shape of You",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Perfect",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Thinking Out Loud",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Photograph",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Bad Habits",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Castle on the Hill",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Galway Girl",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "The A Team",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Shivers",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "I Don't Care",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.29
+          ],
+          [
+            1,
+            0.17
+          ],
+          [
+            2,
+            0.14
+          ],
+          [
+            3,
+            0.07
+          ],
+          [
+            4,
+            0.06
+          ]
+        ],
+        "others": 0.27
+      },
+      {
+        "id": "geo-border-rus",
+        "text": "Name a country that shares a land border with Russia",
+        "category": "places",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Ukraine",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "China",
+            "band": 3
+          },
+          {
+            "aid": 10,
+            "canonical": "North Korea",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Finland",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Poland",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Mongolia",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Norway",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Kazakhstan",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Belarus",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Georgia",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.27
+          ],
+          [
+            0,
+            0.21
+          ],
+          [
+            10,
+            0.105
+          ],
+          [
+            2,
+            0.095
+          ],
+          [
+            7,
+            0.065
+          ]
+        ],
+        "others": 0.255
+      },
+      {
+        "id": "ryan-gosling-feature",
+        "text": "Name a feature film featuring Ryan Gosling as an actor",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Barbie",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "The Notebook",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "La La Land",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Drive",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Crazy, Stupid, Love",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "The Nice Guys",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Blade Runner 2049",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Project Hail Mary",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "The Fall Guy",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "First Man",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.25
+          ],
+          [
+            1,
+            0.195
+          ],
+          [
+            2,
+            0.155
+          ],
+          [
+            3,
+            0.055
+          ],
+          [
+            6,
+            0.045
+          ]
+        ],
+        "others": 0.3
+      },
+      {
+        "id": "type-of-scientist",
+        "text": "Name a type of scientist",
+        "category": "body",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Chemist",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Physicist",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Biologist",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Astronomer",
+            "band": 2
+          },
+          {
+            "aid": 16,
+            "canonical": "Psychologist",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Geologist",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Marine biologist",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "Paleontologist",
+            "band": 1
+          },
+          {
+            "aid": 21,
+            "canonical": "Archaeologist",
+            "band": 1
+          },
+          {
+            "aid": 51,
+            "canonical": "Computer scientist",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.149
+          ],
+          [
+            2,
+            0.129
+          ],
+          [
+            0,
+            0.119
+          ],
+          [
+            3,
+            0.05
+          ],
+          [
+            16,
+            0.05
+          ]
+        ],
+        "others": 0.503
+      },
+      {
+        "id": "color-name",
+        "text": "Name a color",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Blue",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Red",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Green",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Yellow",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Black",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Orange",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Purple",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Pink",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "White",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Brown",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.285
+          ],
+          [
+            0,
+            0.195
+          ],
+          [
+            2,
+            0.1
+          ],
+          [
+            3,
+            0.075
+          ],
+          [
+            7,
+            0.06
+          ]
+        ],
+        "others": 0.285
+      },
+      {
+        "id": "board-game",
+        "text": "Name a board game, classic or modern",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Monopoly",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Chess",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Scrabble",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Checkers",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Clue",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Risk",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "The Game of Life",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Battleship",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Candy Land",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Catan",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.32
+          ],
+          [
+            2,
+            0.11
+          ],
+          [
+            1,
+            0.09
+          ],
+          [
+            7,
+            0.07
+          ],
+          [
+            3,
+            0.06
+          ]
+        ],
+        "others": 0.35
+      }
+    ],
+    "boardVersion": "77da5ba3b68d"
+  }
+}

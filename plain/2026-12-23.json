@@ -1,0 +1,39 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 67,
+  "sourceDate": "2026-12-23",
+  "sourceUrl": "https://playplain.app/archive/67",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "In what year did the United States declare independence?",
+        "reveal": "Round 1 · Guess the Year\nIn what year did the United States declare independence?\nThe answer\n1776\nCongress voted for independence on 2 July; the famous date, 4 July, is when it adopted the Declaration."
+      },
+      {
+        "prompt": "How many spaces are on a classic Monopoly board?",
+        "reveal": "Round 2 · Everyday Numbers\nHow many spaces are on a classic Monopoly board?\nThe answer\n40 spaces\n28 of the 40 spaces are properties you can buy."
+      },
+      {
+        "prompt": "How many days does a housefly live, on average?",
+        "reveal": "Round 3 · Body & Mind\nHow many days does a housefly live, on average?\nThe answer\n21 days\nHouseflies live only a few weeks, but females can lay hundreds of eggs in that time."
+      },
+      {
+        "prompt": "How many destinations can you visit visa-free with a Singapore passport?",
+        "reveal": "Round 4 · Everyday Numbers · Golden Round\nHow many destinations can you visit visa-free with a Singapore passport?\nThe answer\n192 destinations\nSingapore tops the July 2026 Henley Passport Index, ahead of Japan, South Korea and the United Arab Emirates."
+      },
+      {
+        "prompt": "In what year did the first McDonald's restaurant open?",
+        "reveal": "Round 5 · Guess the Year\nIn what year did the first McDonald's restaurant open?\nThe answer\n1940\nThe McDonald brothers started with a barbecue drive-in in San Bernardino, California; Ray Kroc's first franchise came in 1955."
+      },
+      {
+        "prompt": "How many songs had passed 2 billion streams on Spotify by December 2026?",
+        "reveal": "Round 6 · Everyday Numbers\nHow many songs had passed 2 billion streams on Spotify by December 2026?\nThe answer\n358 songs\nThe Weeknd's “Blinding Lights” is the most-streamed song in Spotify's history."
+      },
+      {
+        "prompt": "What percentage of the world's people lived in India in 2023?",
+        "reveal": "Round 7 · Body & People · Finale\nWhat percentage of the world's people lived in India in 2023?\nThe answer\n17.8%\nIndia has about one in every six people on Earth."
+      }
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 915,
+  "sourceDate": "2026-12-23",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December23.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-23-lin",
+        "title": "Remember Lin",
+        "name": "Beijing, China",
+        "orangeText": "China's capital, home to the Forbidden City since 1420.",
+        "showTriviaPicture": "./assets/December23/lin1.jpeg",
+        "credit": "Wikipedia",
+        "p2": "./assets/December23/lin2.jpeg",
+        "c2": "Reddit r/GreatestWomen",
+        "p3": "./assets/December23/lin3.jpeg",
+        "c3": "Dictionary of Chinese Christians",
+        "p4": "./assets/December23/lin4.jpeg",
+        "c4": "baike.baidu.com",
+        "lat": 39.9042,
+        "lng": 116.4074,
+        "labelLat": 45,
+        "labelLng": 148,
+        "trivia": "Lin Qiaozhi, born December 23, 1901, on a small island off Xiamen, China. When she was 5, her mom died of cervical cancer. Qiaozhi decided to become a doctor.(p)In 1921, while taking her medical school entrance exam, one of her friends collapsed from the heat. Qiaozhi stopped to take care of her friend ... and didn't get a chance to finish. The examiners were impressed, and admitted her anyway. She graduated 8 years later, at the top of her class.(p)Qiaozhi chose obstetrics, delivering babies. She continued training in Europe and the US. In America, she was offered an opportunity to stay, but she returned to China, and in 1940 became head of her department at Peking Union Medical College, China's top medical school. Soon after, the Japanese occupation forced the hospital to close.(p)So Qiaozhi opened her own little clinic, dedicated to delivering babies. She treated poor families for free, and made house calls when women couldn't come to her. Her clinic was open ~6 years, and her records list 8,887 patients. More than 4 per day, every day.(p)After the war, she returned to the hospital. She kept a phone beside her bed so she could be reached at any hour. \"I am a lifelong on-duty doctor.\"(p)In China, she's remembered as the \"Mother of Ten Thousand Babies\", but that's probably a big underestimate. Over her life, she may have delivered more than 50,000 babies. Many grateful parents named their children after her ... Nianlin (\"Remember Lin\"), Jinglin (\"Respect Lin\").",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Lin_Qiaozhi",
+          "https://www.chinadaily.com.cn/a/201108/07/WS5a2f8a56a3108bc8c6725902.html",
+          "https://www.pumch.cn/en/detail/27827.html"
+        ]
+      },
+      {
+        "id": "2026-12-23-walker",
+        "title": "From the Washtub",
+        "name": "Denver, Colorado, USA",
+        "orangeText": "The 13th step of Colorado's Capitol sits exactly one mile up.",
+        "showTriviaPicture": "./assets/December23/cj1.jpeg",
+        "credit": "The Hocking College",
+        "p2": "./assets/December23/cj1.jpeg",
+        "c2": "The Hocking College",
+        "p3": "./assets/December23/cj2.jpeg",
+        "c3": "Women & The American Story",
+        "p4": "./assets/December23/cj2.jpeg",
+        "c4": "Women & The American Story",
+        "lat": 39.7392,
+        "lng": -104.9903,
+        "labelLat": 50,
+        "labelLng": -135,
+        "trivia": "Sarah Breedlove, born December 23, 1867, near Delta, Louisiana. Her parents had been enslaved ... Sarah was the first child in her family born into freedom. Both of her parents died when she was a child. She worked in the cotton fields, married at 14, had a daughter at 17, and was a widow at 20.(p)Sarah moved to St. Louis, where she washed clothes for ~$1.50 a day. She saved what she could ... she wanted to send her daughter to school.(p)In her 30s, Sarah started losing her hair. She tried other people's hair products, then began to develop her own. In 1905, she moved to Denver, worked as a cook, and went door-to-door selling her products. She married a newspaper advertising salesman named Charles Joseph Walker, and began calling herself Madam CJ Walker.(p)She trained thousands of women to sell her products. For many of them, it was their path out of domestic service. Sarah's business flourished ... the Guinness Book of World Records lists her as the first self-made woman millionaire in the US.(p)\"I am a woman who came from the cotton fields of the South. From there, I was promoted to the washtub. From there, I was promoted to the cook kitchen. And from there, I promoted myself into the business of manufacturing hair goods and preparations. I have built my own factory on my own ground.\"",
+        "sources": [
+          "https://www.pbs.org/wgbh/theymadeamerica/whomade/walker_hi.html",
+          "https://en.wikipedia.org/wiki/Madam_C._J._Walker"
+        ]
+      },
+      {
+        "id": "2026-12-23-dinnerforone",
+        "title": "Same Procedure",
+        "name": "Bergen, Norway",
+        "orangeText": "Norway's second-largest city, founded around 1070.",
+        "showTriviaPicture": "./assets/December23/dinnerforone1.jpeg",
+        "credit": "The Guardian",
+        "p2": "./assets/December23/dinnerforone2.jpeg",
+        "c2": "The New York Times",
+        "p3": "./assets/December23/dinnerforone2.jpeg",
+        "c3": "The New York Times",
+        "p4": "./assets/December23/dinnerforone3.jpeg",
+        "c4": "BBC",
+        "lat": 60.3913,
+        "lng": 5.3221,
+        "labelLat": 45,
+        "labelLng": -40,
+        "trivia": "In 1963, a German television station made an 18-minute British comedy called \"Dinner for One\". In it, Miss Sophie is celebrating her 90th birthday, and, as she does every year, she's invited her 4 closest friends to dinner. Unfortunately, they're all dead.(n)(n)Her butler, James, serves dinner anyway. He impersonates each of the 4 missing guests, drinking their toasts on their behalf ... by the end of dinner, James has had 16 drinks, and he's quite drunk.(p)Before each course, James asks, \"Same procedure as last year, Miss Sophie?\" She replies, \"Same procedure as every year, James.\"(p)This sketch is insanely popular across Europe ... except in Britain. The BBC turned it down, and it didn't air on British TV until 2018. In Germany, it's traditionally shown on New Year's Eve. Here in Norway, the national broadcaster NRK started showing it on December 23, 1980, and has repeated it every year since.(p)How popular is this? In 2014, ~2 million people tuned in ... which is insane. It's half the country. For context, only 37% of Americans watch the NFL Super Bowl. (p)It's on tonight, at 9pm! If you have Norwegian friends who go missing at approximately that time, this is where they've gone.(n)(n)Same procedure as every year, James.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Dinner_for_One",
+          "https://snl.no/Grevinnen_og_hovmesteren"
+        ]
+      },
+      {
+        "id": "2026-12-23-kober",
+        "title": "Cards in Cigarette Cartons",
+        "name": "Heraklion, Greece",
+        "orangeText": "Capital of Crete, the largest of the Greek islands.",
+        "showTriviaPicture": "./assets/December23/alice1.jpeg",
+        "credit": "UT Austin Archive",
+        "p2": "./assets/December23/alice1.jpeg",
+        "c2": "UT Austin Archive",
+        "p3": "./assets/December23/lang0.jpeg",
+        "c3": "vintagedept / CC BY 2.0",
+        "p4": "./assets/December23/lang1.jpeg",
+        "c4": "Zde / CC BY-SA 4.0",
+        "lat": 35.3403,
+        "lng": 25.1344,
+        "labelLat": 30,
+        "labelLng": 15,
+        "trivia": "Alice Kober, born December 23, 1906, in New York City, to Hungarian immigrant parents. She earned a PhD and became a professor of Latin and Greek at Brooklyn College.(p)In 1900, archaeologists were digging on the Greek island of Crete. They discovered clay tablets covered in an ancient writing that no one could read. The tablets were more than 3,200 years old, and the unknown language became known as Linear B.(p)Alice was fascinated. She started by counting the different symbols ... how often they appeared, where they appeared, and which other symbols appeared alongside them. During and after WWII, when paper was scarce, she cut up old greeting cards, library slips, and whatever scraps of paper she could find. She wrote notes on each of these cards ... eventually, there were more than 180,000 of them. She stored them in empty cigarette cartons.(p)Alice noticed that certain groups of symbols appeared frequently, but with slightly different endings. Like \"walk\", \"walks\", and \"walking\". You might not know what the word means, but you can tell the words are related. She began working out the grammar. She figured out which symbols shared vowel sounds, and which shared consonant sounds ... without knowing any of the sounds.(p)In 1950, Alice died. She was 43. A few months earlier, she had written \"The important thing is the solution of the problem, not who solves it.\" (n)(n)Two years later, a British architect named Michael Ventris, building on Alice's work, finally cracked Linear B. It was an ancient form of Greek, written ~700 years before we thought the Greeks could write.(p)And so what did they write down? Normal stuff ... inventories, lists of workers, lists of food. Apparently, we're still writing the same things we did 3,200 years ago.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Alice_Kober",
+          "https://www.nybooks.com/articles/2013/12/05/what-was-greek-to-them/"
+        ]
+      },
+      {
+        "id": "2026-12-23-santa",
+        "title": "Santa's Ears",
+        "name": "Rovaniemi, Finland",
+        "orangeText": "Burned in 1944, rebuilt to a plan shaped like reindeer antlers.",
+        "showTriviaPicture": "./assets/December23/santa2.jpeg",
+        "credit": "Yle Archives",
+        "p2": "./assets/December23/santa1.jpeg",
+        "c2": "Urpo Häyrinen / CC BY 4.0",
+        "p3": "./assets/December23/santa1.jpeg",
+        "c3": "Urpo Häyrinen / CC BY 4.0",
+        "p4": "./assets/December23/santa3.jpeg",
+        "c4": "Romano Ando / Public domain",
+        "lat": 66.5028,
+        "lng": 25.7285,
+        "labelLat": 40,
+        "labelLng": 70,
+        "trivia": "Where does Santa Claus live? Did you say \"The North Pole\"? WRONG! He lives in Finland.(n)(n)In 1927, a popular Finnish children's radio host known as \"Uncle Markus\" told his listeners that Santa lived on a remote mountain in Lapland, Finland, called Korvatunturi. The name means \"Ear Fell\". (p)Its peaks resemble ears, which is how Santa can hear whether children around the world are being naughty or nice. I'd always wondered how Santa did that ... this makes sense.(p)Getting to Santa's house is nearly impossible. Santa is thankful for this. He's actually a huge introvert, and so that's why he lives so far away and makes it really hard for people to visit him. I feel you, Santa.(p)In 1985, the Finns gave Santa a place to meet children in Rovaniemi, right on the Arctic Circle. His post office is there, and it will receive ~half a million letters this year from around the world. The elves who open them say many of them come from teenagers and adults. Which is amazing. When was the last time you wrote Santa a letter?(n)(n)Let's agree it's probably been far too long. Today seems like a lovely day to write Santa a letter ... don't you think? What would you write?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Korvatunturi",
+          "https://en.wikipedia.org/wiki/Santa_Claus_Village"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-23-lin",
+      "2026-12-23-walker",
+      "2026-12-23-dinnerforone",
+      "2026-12-23-kober",
+      "2026-12-23-santa"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

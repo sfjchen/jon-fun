@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-23",
+  "sourceDate": "2026-12-23",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "diploma"
+      },
+      {
+        "text": "cy",
+        "clue": "managing relations between nations; tact in dealing with people"
+      },
+      {
+        "text": "t",
+        "clue": "official who represents a country abroad"
+      },
+      {
+        "text": "clic",
+        "clue": "repeating in a regular pattern"
+      },
+      {
+        "text": "cle",
+        "clue": "recurring sequence of events; ride a bicycle"
+      },
+      {
+        "text": "rust",
+        "clue": "believe in someone's honesty or reliability"
+      },
+      {
+        "text": "hug",
+        "clue": "violent, brutish criminal"
+      },
+      {
+        "text": "king",
+        "clue": "making short sharp sounds; selecting with a mouse"
+      },
+      {
+        "text": "he",
+        "clue": "phrase or idea worn out from overuse"
+      },
+      {
+        "text": "ric",
+        "clue": "ordained religious leader, such as a priest"
+      },
+      {
+        "text": "aver",
+        "clue": "butcher's knife with a large square blade"
+      },
+      {
+        "text": "proof",
+        "clue": "treated to resist corrosion from moisture and air"
+      },
+      {
+        "text": "ic",
+        "clue": "characteristic of rural life"
+      },
+      {
+        "text": "ger",
+        "clue": "person who embraces others warmly"
+      },
+      {
+        "text": "gable",
+        "clue": "cute and cuddly, like a teddy bear"
+      }
+    ]
+  }
+}
