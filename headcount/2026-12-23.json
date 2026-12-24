@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 64,
+  "sourceDate": "2026-12-23",
+  "sourceUrl": "https://headcountgame.com/archive/64",
+  "payload": {
+    "date": "2026-12-23",
+    "party": {
+      "date": "2026-12-23",
+      "number": 64,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Would you rather live by the beach or mountains?",
+          "options": [
+            "Beach",
+            "Mountains"
+          ],
+          "crowd": [
+            68,
+            32
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "Which smell takes you straight back to childhood?",
+          "options": [
+            "Crayons",
+            "Sunscreen",
+            "Rain on hot pavement",
+            "Fresh-cut grass"
+          ],
+          "crowd": [
+            39,
+            25,
+            21,
+            15
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many people live in your home, counting you?",
+          "unit": "people",
+          "median": 4
+        },
+        {
+          "type": "underdog",
+          "text": "Your card is declined at the checkout, with a line behind you. You...",
+          "options": [
+            "Use a different card",
+            "Pay with cash",
+            "Keep trying the same card over and over",
+            "Leave without it"
+          ],
+          "crowd": [
+            70,
+            17,
+            7,
+            6
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Lunch on a weekday is...",
+          "options": [
+            "Packed from home",
+            "Bought",
+            "Leftovers",
+            "Skipped"
+          ],
+          "crowd": [
+            44,
+            26,
+            21,
+            9
+          ]
+        }
+      ]
+    }
+  }
+}

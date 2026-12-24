@@ -1,0 +1,333 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-24",
+  "sourceDate": "2026-12-24",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-24.json",
+  "payload": {
+    "countryCode": "TM",
+    "landmarkData": {
+      "landmarkCode": 960,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 3,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "AF",
+        "IR",
+        "KZ",
+        "UZ"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 700,
+            "name": "Ashgabat",
+            "acceptedNames": [
+              "Ashgabat",
+              "Aşgabat",
+              "Aschgabat",
+              "Asjchabad",
+              "Achkhabad",
+              "アジャハバト",
+              "Aszchabad"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-700"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Ashgabat",
+        "toCountryCode": "UZ",
+        "toCountryName": "Uzbekistan",
+        "toCapitalName": "Tashkent",
+        "targetBearingDeg": 65,
+        "targetDistanceKm": 1018
+      },
+      "flag": {
+        "choices": [
+          "IR",
+          "TM",
+          "AF",
+          "AZ",
+          "UZ",
+          "AM",
+          "KZ",
+          "TJ"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "hasMetro",
+            "wasUSSR",
+            "has50Skyscrapers",
+            "top20ChocolateConsumption"
+          ],
+          "answer": "wasUSSR"
+        },
+        "general": {
+          "question": "In the late 2010s, authorities in Turkmenistan’s capital became known for an unusual rule that effectively banned _______",
+          "choices": [
+            "Horseriding",
+            "Black Cars",
+            "Imported Smartphones",
+            "Panama Hats"
+          ],
+          "answer": "Black Cars"
+        },
+        "history": {
+          "question": "In the early 2000s, Turkmenistan’s president Saparmurat Niyazov renamed the month of January to _______.",
+          "choices": [
+            "Türkebruary",
+            "Saparmurat",
+            "Türkmenbaşy",
+            "Niyaz"
+          ],
+          "answer": "Türkmenbaşy"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 960,
+        "imageCode": 1,
+        "name": "Ruhyyet Palace",
+        "imageChoices": [
+          {
+            "landmarkCode": 221,
+            "imageCode": 1,
+            "countryCode": "CX",
+            "name": "Christmas Island National Park"
+          },
+          {
+            "landmarkCode": 672,
+            "imageCode": 1,
+            "countryCode": "ME",
+            "name": "Đurđevića Tara Bridge"
+          },
+          {
+            "landmarkCode": 960,
+            "imageCode": 1,
+            "countryCode": "TM",
+            "name": "Ruhyyet Palace"
+          },
+          {
+            "landmarkCode": 701,
+            "imageCode": 1,
+            "countryCode": "NC",
+            "name": "Tjibaou Cultural Center"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 501,
+            "imageCode": 1,
+            "countryCode": "CI",
+            "name": "The Basilica of Our Lady of Peace of Yamoussoukro"
+          },
+          {
+            "landmarkCode": 223,
+            "imageCode": 1,
+            "countryCode": "CX",
+            "name": "Lily Beach"
+          },
+          {
+            "landmarkCode": 825,
+            "imageCode": 1,
+            "countryCode": "VC",
+            "name": "Fort Charlotte"
+          },
+          {
+            "landmarkCode": 960,
+            "imageCode": 1,
+            "countryCode": "TM",
+            "name": "Ruhyyet Palace"
+          },
+          {
+            "landmarkCode": 277,
+            "imageCode": 1,
+            "countryCode": "CD",
+            "name": "Palais de la Nation"
+          },
+          {
+            "landmarkCode": 220,
+            "imageCode": 1,
+            "countryCode": "CN",
+            "name": "CCTV Headquarters"
+          },
+          {
+            "landmarkCode": 570,
+            "imageCode": 1,
+            "countryCode": "LS",
+            "name": "Thaba Bosiu"
+          },
+          {
+            "landmarkCode": 491,
+            "imageCode": 1,
+            "countryCode": "IM",
+            "name": "Point of Ayre Lighthouse"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "BS",
+          "VA",
+          "TM",
+          "GA",
+          "GL",
+          "NL",
+          "LA",
+          "BB"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "tuk",
+            "name": "Turkmen",
+            "percentage": 72,
+            "phrase": "Meniň adym"
+          },
+          {
+            "code": "rus",
+            "name": "Russian",
+            "percentage": 12,
+            "phrase": "Меня зовут"
+          }
+        ],
+        "choices": [
+          {
+            "code": "tha",
+            "name": "Thai"
+          },
+          {
+            "code": "tuk",
+            "name": "Turkmen"
+          },
+          {
+            "code": "rus",
+            "name": "Russian"
+          },
+          {
+            "code": "jam",
+            "name": "Jamaican Patois"
+          },
+          {
+            "code": "kas",
+            "name": "Kashmiri"
+          },
+          {
+            "code": "arn",
+            "name": "Mapudungun"
+          },
+          {
+            "code": "srd",
+            "name": "Sardinian"
+          },
+          {
+            "code": "hrv",
+            "name": "Croatian"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 12291,
+        "bracket": "$7.5K - $20K",
+        "comparisonCountries": [
+          {
+            "code": "IR",
+            "name": "Iran",
+            "gdpPerCapita": 3548
+          },
+          {
+            "code": "AF",
+            "name": "Afghanistan",
+            "gdpPerCapita": 411
+          },
+          {
+            "code": "KZ",
+            "name": "Kazakhstan",
+            "gdpPerCapita": 19311
+          },
+          {
+            "code": "TM",
+            "name": "Turkmenistan",
+            "gdpPerCapita": 12291
+          }
+        ],
+        "highestCode": "KZ"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 7057841,
+          "bracket": "5 - 8 million",
+          "choices": [
+            "< 3 million",
+            "3 - 5 million",
+            "5 - 8 million",
+            "8+ million"
+          ]
+        },
+        "currency": {
+          "name": "Manat",
+          "choices": [
+            "Riyal",
+            "Manat",
+            "Soum",
+            "Dinar"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 700,
+          "name": "Ashgabat",
+          "population": 1030063
+        },
+        {
+          "index": 701,
+          "name": "Turkmenabat",
+          "population": 230861
+        },
+        {
+          "index": 703,
+          "name": "Mary",
+          "population": 208697
+        },
+        {
+          "index": 702,
+          "name": "Daşoguz",
+          "population": 201142
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "TM",
+            "name": "Turkmenistan",
+            "size": 488100
+          },
+          {
+            "code": "UZ",
+            "name": "Uzbekistan",
+            "size": 447400
+          }
+        ],
+        "largestCode": "TM"
+      }
+    }
+  }
+}

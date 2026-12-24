@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 71,
+  "sourceDate": "2026-12-24",
+  "sourceUrl": "https://crowdict.com/archive/71",
+  "payload": {
+    "prompts": [
+      {
+        "id": "famous-scientist",
+        "text": "Name a well-known scientist",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Albert Einstein",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Isaac Newton",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Marie Curie",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Stephen Hawking",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Charles Darwin",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Nikola Tesla",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Thomas Edison",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Galileo Galilei",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Neil deGrasse Tyson",
+            "band": 1
+          },
+          {
+            "aid": 18,
+            "canonical": "Bill Nye",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.41
+          ],
+          [
+            1,
+            0.065
+          ],
+          [
+            3,
+            0.055
+          ],
+          [
+            2,
+            0.05
+          ],
+          [
+            4,
+            0.05
+          ]
+        ],
+        "others": 0.37
+      },
+      {
+        "id": "steak-cut",
+        "text": "Name a cut of steak",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Ribeye",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Filet mignon",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "T-bone",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "New York strip",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Sirloin",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Porterhouse",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Flank",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Skirt",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Tomahawk",
+            "band": 1
+          },
+          {
+            "aid": 28,
+            "canonical": "Chuck",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.185
+          ],
+          [
+            1,
+            0.145
+          ],
+          [
+            3,
+            0.13
+          ],
+          [
+            4,
+            0.11
+          ],
+          [
+            2,
+            0.09
+          ]
+        ],
+        "others": 0.34
+      },
+      {
+        "id": "winter-olympic-sport",
+        "text": "Name a sport or event contested at the Winter Olympics",
+        "category": "sport",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 2,
+            "canonical": "Skiing",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "Figure skating",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Ice hockey",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Snowboarding",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Curling",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Bobsleigh",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Speed skating",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Ski jumping",
+            "band": 1
+          },
+          {
+            "aid": 34,
+            "canonical": "Sprint",
+            "band": 1
+          },
+          {
+            "aid": 49,
+            "canonical": "Snowboard halfpipe",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            2,
+            0.491
+          ],
+          [
+            0,
+            0.222
+          ],
+          [
+            1,
+            0.123
+          ],
+          [
+            3,
+            0.055
+          ],
+          [
+            4,
+            0.027
+          ]
+        ],
+        "others": 0.082
+      },
+      {
+        "id": "dan-weasel-family",
+        "text": "Name an animal in the weasel family",
+        "category": "body",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Weasel",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Ferret",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Otter",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Badger",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Wolverine",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Mink",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Stoat",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Polecat",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Honey badger",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Sea otter",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.3
+          ],
+          [
+            1,
+            0.22
+          ],
+          [
+            2,
+            0.1
+          ],
+          [
+            3,
+            0.07
+          ],
+          [
+            6,
+            0.07
+          ]
+        ],
+        "others": 0.24
+      },
+      {
+        "id": "city-in-brazil",
+        "text": "Name a city in Brazil",
+        "category": "places",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "Rio de Janeiro",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "São Paulo",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Brasília",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Salvador",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Manaus",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Fortaleza",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Belo Horizonte",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Curitiba",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Recife",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Porto Alegre",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.585
+          ],
+          [
+            0,
+            0.225
+          ],
+          [
+            2,
+            0.06
+          ],
+          [
+            3,
+            0.015
+          ],
+          [
+            6,
+            0.01
+          ]
+        ],
+        "others": 0.105
+      },
+      {
+        "id": "star-wars-film",
+        "text": "Name a Star Wars film",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 1,
+            "canonical": "The Empire Strikes Back",
+            "band": 4
+          },
+          {
+            "aid": 0,
+            "canonical": "A New Hope",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Return of the Jedi",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "The Phantom Menace",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "The Force Awakens",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Attack of the Clones",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Revenge of the Sith",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "The Last Jedi",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "The Rise of Skywalker",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Rogue One",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            1,
+            0.16
+          ],
+          [
+            0,
+            0.11
+          ],
+          [
+            2,
+            0.105
+          ],
+          [
+            3,
+            0.075
+          ],
+          [
+            6,
+            0.07
+          ]
+        ],
+        "others": 0.48
+      },
+      {
+        "id": "country-ending-ia",
+        "text": "Name a country whose English name ends in “ia”",
+        "category": "places",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Australia",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "Russia",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "India",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Saudi Arabia",
+            "band": 2
+          },
+          {
+            "aid": 24,
+            "canonical": "Nigeria",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Austria",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Indonesia",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Colombia",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Romania",
+            "band": 1
+          },
+          {
+            "aid": 26,
+            "canonical": "Ethiopia",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.14
+          ],
+          [
+            2,
+            0.13
+          ],
+          [
+            1,
+            0.125
+          ],
+          [
+            7,
+            0.065
+          ],
+          [
+            24,
+            0.065
+          ]
+        ],
+        "others": 0.475
+      },
+      {
+        "id": "chocolate-bar",
+        "text": "Name a chocolate bar",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Snickers",
+            "band": 4
+          },
+          {
+            "aid": 130,
+            "canonical": "Hershey's",
+            "band": 3
+          },
+          {
+            "aid": 1,
+            "canonical": "Kit Kat",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Twix",
+            "band": 2
+          },
+          {
+            "aid": 113,
+            "canonical": "Reese's Peanut Butter Cups",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Milky Way",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Hershey's Milk Chocolate",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Crunch",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Butterfinger",
+            "band": 1
+          },
+          {
+            "aid": 20,
+            "canonical": "3 Musketeers",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.23
+          ],
+          [
+            130,
+            0.15
+          ],
+          [
+            1,
+            0.11
+          ],
+          [
+            3,
+            0.08
+          ],
+          [
+            113,
+            0.08
+          ]
+        ],
+        "others": 0.35
+      },
+      {
+        "id": "gift-occasion",
+        "text": "Name an occasion when people give gifts",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Birthday",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Christmas",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Wedding",
+            "band": 3
+          },
+          {
+            "aid": 8,
+            "canonical": "Baby shower",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Valentine's Day",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Mother's Day",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Father's Day",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Anniversary",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Graduation",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Birth of a baby",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.43
+          ],
+          [
+            1,
+            0.32
+          ],
+          [
+            2,
+            0.06
+          ],
+          [
+            8,
+            0.03
+          ],
+          [
+            3,
+            0.02
+          ]
+        ],
+        "others": 0.14
+      },
+      {
+        "id": "cookie-kind",
+        "text": "Name a kind of cookie or biscuit",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Chocolate chip cookie",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Oreo",
+            "band": 3
+          },
+          {
+            "aid": 4,
+            "canonical": "Peanut butter cookie",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Sugar cookie",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Oatmeal raisin cookie",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Shortbread",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "Snickerdoodle",
+            "band": 1
+          },
+          {
+            "aid": 10,
+            "canonical": "Ginger snap",
+            "band": 1
+          },
+          {
+            "aid": 13,
+            "canonical": "Butter cookie",
+            "band": 1
+          },
+          {
+            "aid": 32,
+            "canonical": "Oatmeal cookie",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.44
+          ],
+          [
+            1,
+            0.11
+          ],
+          [
+            4,
+            0.06
+          ],
+          [
+            3,
+            0.05
+          ],
+          [
+            6,
+            0.04
+          ]
+        ],
+        "others": 0.3
+      }
+    ],
+    "boardVersion": "27951685c868"
+  }
+}

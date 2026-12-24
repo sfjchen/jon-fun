@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-24",
+  "sourceDate": "2026-12-24",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "ecologi"
+      },
+      {
+        "text": "c",
+        "clue": "relating to living things and their environment (also ecological)"
+      },
+      {
+        "text": "st",
+        "clue": "scientist who studies ecosystems and how species interact"
+      },
+      {
+        "text": "ant",
+        "clue": "slope or tilt; insincere moral talk"
+      },
+      {
+        "text": "hap",
+        "clue": "crack skin from cold; a man, in British usage"
+      },
+      {
+        "text": "em",
+        "clue": "main stalk of a plant; stop a flow"
+      },
+      {
+        "text": "rain",
+        "clue": "exert much effort; injure by overuse"
+      },
+      {
+        "text": "agonist",
+        "clue": "chief opponent, especially of a story's hero"
+      },
+      {
+        "text": "erior",
+        "clue": "located at the front of the body"
+      },
+      {
+        "text": "hazard",
+        "clue": "random and lacking any plan or order"
+      },
+      {
+        "text": "less",
+        "clue": "unlucky and deserving of sympathy"
+      },
+      {
+        "text": "blem",
+        "clue": "visible symbol representing an abstract idea"
+      },
+      {
+        "text": "body",
+        "clue": "give physical form or expression to an idea"
+      },
+      {
+        "text": "proof",
+        "clue": "able to keep rain out"
+      },
+      {
+        "text": "ed",
+        "clue": "fell as water drops from clouds"
+      }
+    ]
+  }
+}

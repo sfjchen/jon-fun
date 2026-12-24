@@ -1,0 +1,32 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 151,
+  "sourceDate": "2026-12-24",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q784",
+        "prompt": "Last Christmas, Wham!'s \"Last Christmas\" had about 2.16 billion streams on Spotify. How many streams has it gained in the year since?",
+        "unit": "streams",
+        "answer": 350000000,
+        "source": "Kworb Spotify tracker, Wham!"
+      },
+      {
+        "id": "q739",
+        "prompt": "How many lights are on the Rockefeller Center Christmas tree?",
+        "unit": "lights",
+        "answer": 50000,
+        "source": "Rockefeller Center and AP, 2026"
+      },
+      {
+        "id": "q717",
+        "prompt": "Santa visits every household on Earth during the 24 hours of Christmas Eve. How many homes does he have to visit every second?",
+        "unit": "homes",
+        "answer": 27000,
+        "source": "UN DESA population and household data"
+      }
+    ]
+  }
+}

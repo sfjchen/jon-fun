@@ -1,0 +1,156 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 916,
+  "sourceDate": "2026-12-24",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December24.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-24-carols",
+        "title": "The Woman in the Window",
+        "name": "Melbourne, Victoria, Australia",
+        "orangeText": "Australia's seat of government until 1927.",
+        "showTriviaPicture": "./assets/December24/carols1.jpeg",
+        "credit": "3KZ / Wikimedia Commons",
+        "p2": "./assets/December24/carols2.jpeg",
+        "c2": "The Argus / Trove",
+        "p3": "./assets/December24/carols2.jpeg",
+        "c3": "The Argus / Trove",
+        "p4": "./assets/December24/carols3.jpeg",
+        "p5": "./assets/December24/carols3.jpeg",
+        "c5": "Tim Sabo / CC BY-SA 4.0",
+        "c4": "Tim Sabo / CC BY-SA 4.0",
+        "focusOnMe": 1,
+        "lat": -37.8136,
+        "lng": 144.9631,
+        "labelLat": 30,
+        "labelLng": -175,
+        "trivia": "Norman Banks, born October 12, 1905, in Melbourne, Australia. He was studying to be a priest, but eventually he changed his mind, and he became a radio broadcaster. On Christmas Eve, 1937, he was walking home from work when he noticed an older woman through a window. She was sitting alone, holding a candle, and singing along to \"Away in a Manger\" on the radio.(p)Norman wondered how many people were spending Christmas alone, and for next year, he planned to bring those people together. He decided to organize a sing-along ... he got the city council to approve, and then promoted it on his radio program.(p)On December 24, 1938, more than 10,000 people gathered in Melbourne's Alexandra Gardens. There was a 30-person choir, everyone held a candle, and together, they all sang Christmas carols. It was broadcast, live, on the radio.(p)By the 1940s, the event had grown to tens of thousands. In the 1950s, it started being aired on TV. It spread to cities across the country, and raises money for charity. (p)We don't know the name of the woman in the window, 90 years ago ... or even if she was among the first 10,000 who gathered to sing the following Christmas Eve. But today, \"Carols by Candlelight\" will attract hundreds of thousands of people in parks, churches, schools, and town squares across Australia. Millions more will watch on TV.  ",
+        "sources": [
+          "https://adb.anu.edu.au/biography/banks-norman-tyrell-12170",
+          "https://www.emelbourne.net.au/biogs/EM00300b.htm",
+          "https://en.wikipedia.org/wiki/Norman_Banks_(broadcaster)"
+        ]
+      },
+      {
+        "id": "2026-12-24-kfc",
+        "title": "Free Flowers",
+        "name": "Nagoya, Japan",
+        "orangeText": "Two golden, tiger-headed sea creatures guard its castle roof.",
+        "showTriviaPicture": "./assets/December24/flowers1.jpeg",
+        "credit": "soelflowers.jp",
+        "p2": "./assets/December24/kfcxmas1.jpeg",
+        "c2": "Takeshi Okawara / President Online",
+        "p3": "./assets/December24/kfcxmas2.jpeg",
+        "c3": "rumpleteaser / CC BY 2.0",
+        "p4": "./assets/December24/kfcxmas3.jpeg",
+        "c4": "Danny Choo / CC BY-SA 2.0",
+        "p5": "./assets/December24/kfcxmas4.jpeg",
+        "c5": "kennejima / CC BY 2.0",
+        "lat": 35.1815,
+        "lng": 136.9066,
+        "labelLat": 35,
+        "labelLng": 110,
+        "trivia": "Japan's first Kentucky Fried Chicken (KFC) opened in November, 1970, in a shopping center parking lot in Nagoya. In Japan, there's a tradition known as kaiten iwai (開店祝い), or \"celebration of a store opening\". Family and friends of the store owner send lots and lots of flowers ... and then strangers who are visiting the new store are encouraged to take them home.(p)For Japan's KFC, that's exactly what happened ... except, normally, the strangers maybe make a purchase or two. The first day of KFC's opening, approximately no one bought any chicken. They weren't even sure what the store sold ... maybe candy? Or maybe it was a barbershop? Whatever, the flowers were beautiful, so, they took them home.(p)The manager, Takeshi Okawara, was at a bit of a loss. That first Christmas, a kindergarten nearby ordered chicken for its party and asked if he'd come as Santa. Takeshi danced through the classroom holding a bucket. Another kindergarten asked for the same thing ... so then he put a Santa suit on the Colonel statue out front.(p)Then the local TV station interviewed him, and asked if Americans really eat chicken at Christmas. \"I said yes.\" He says he still regrets it.(p)The Nagoya store closed about a year later, which made Takeshi the first person to open a KFC in Japan, and also, the first to close one. Takeshi took the kitchen equipment and moved to Kobe, and tried again. He couldn't afford a place to stay, so he slept in the store.(p)In 1974, the company launched a nationwide campaign \"Kurisumasu ni wa Kentakkii!\" (Kentucky for Christmas!), selling fried chicken with a bottle of wine. It was insanely popular, and by 1992, there were more than 1,000 KFCs in Japan.(p)Today, December 24, is KFC Japan's busiest day of the year. But pre-orders began on November 11! You can get the Party Barrel Original, 8 pieces of chicken + a whole chocolate mousse cake for ¥5,990 ($37)!",
+        "sources": [
+          "https://www.nikkei.com/article/DGXZQOUC203KH0Q6A520C2000000/",
+          "https://president.jp/articles/-/52900",
+          "https://www.businessinsider.jp/article/181888/",
+          "https://gourmet.watch.impress.co.jp/docs/news/2155435.html"
+        ]
+      },
+      {
+        "id": "2026-12-24-truce",
+        "title": "Six Glasses",
+        "name": "Ypres, Belgium",
+        "orangeText": "Every three years, this city holds a parade for cats.",
+        "showTriviaPicture": "./assets/December24/truce1.jpeg",
+        "credit": "Robert Cotton Money / Imperial War Museums",
+        "p2": "./assets/December24/truce1.jpeg",
+        "c2": "Robert Cotton Money / Imperial War Museums",
+        "p3": "./assets/December24/truce2.jpeg",
+        "c3": "Harold Burge Robson / Imperial War Museums",
+        "p4": "./assets/December24/truce2.jpeg",
+        "c4": "Harold Burge Robson / Imperial War Museums",
+        "lat": 50.851,
+        "lng": 2.885,
+        "labelLat": 45,
+        "labelLng": -30,
+        "trivia": "World War I began in August 1914. Millions of young men across Europe went off to war. Many hoped to be home by Christmas. But by December, British and German soldiers were living in cold, muddy trenches in Belgium and France, sometimes just a few dozen yards apart.(p)On Christmas Eve, the Germans put little Christmas trees along the tops of their trenches, and lit them with candles. Then they started singing \"Silent Night\". The British sang back.(p)Near the village of Frelinghien, on the French-Belgian border, the Germans started shouting across no man's land on Christmas morning: \"Don't shoot. We don't want to fight today. We will send you some beer.\" A British captain, Clifton Stockwell, climbed out of his trench and called for the German captain. Baron Friedrich von Sinner came out to meet him, and they saluted.(p)Stockwell told him his orders were to keep his men in the trench and allow no truce. Von Sinner said, \"We don't want to shoot, do you?\" They agreed, for one day, not to shoot. Then the Germans rolled a barrel of beer into the middle of no man's land, and von Sinner yelled \"Waiter!\". A private appeared with six glasses. Stockwell gave him a Christmas pudding in return. A little further down the same line, a game of football broke out ... apparently, the Germans won, 3-2.(p)The next morning, the two captains stood up on their trenches, bowed, saluted, and climbed back down. The war was on again.(p)100 years later, in December 2014, von Sinner's and Stockwell's grandsons met at the same spot, in what had been no man's land. They shared a beer and some Christmas pudding. And then the British and German soldiers played some football. The Germans won again, 3-0.",
+        "sources": [
+          "https://losthistory.net/fylde/xmas.htm",
+          "https://www.cymmrodorion.org/wp-content/uploads/2017/07/11-The-Royal-Welch-Fusiliers-and-the-Great-Christmas-Truce-1914.pdf",
+          "https://www.itv.com/news/wales/2014-12-15/ww1-christmas-truce-remembered-100-years-on"
+        ]
+      },
+      {
+        "id": "2026-12-24-tio",
+        "title": "Feeding the Log",
+        "name": "Girona, Spain",
+        "orangeText": "Its cathedral has the widest Gothic nave in the world.",
+        "showTriviaPicture": "./assets/December24/tio1.jpeg",
+        "credit": "Robert Chambers / The Book of Days (1864)",
+        "p2": "./assets/December24/tio2.jpeg",
+        "c2": "Emapeve / Public domain",
+        "p3": "./assets/December24/tio3.jpeg",
+        "c3": "Enric / CC BY 4.0",
+        "p4": "./assets/December24/tio4.jpeg",
+        "c4": "Universitat de Girona / CC BY-SA 2.0",
+        "lat": 41.9833,
+        "lng": 2.8167,
+        "labelLat": 36,
+        "labelLng": 35,
+        "trivia": "As early as the 500s CE, there are records of Europeans burning ceremonial logs and making offerings to them of food and wine. We think it may have been part of a winter solstice ritual, celebrating the return of the sun ... the fire symbolized light overcoming darkness. The Bishop of Braga did not care for this, and in ~572, he condemned the practice as devil worship.(p)Over the centuries, the burning of a ceremonial log became a Christmas tradition. Here in Catalonia, people were thankful for the log ... it was giving them warmth and light, in the middle of winter. It became almost like a member of the family. Before Christmas, they'd pick a log, and keep it in the house. Children would \"feed\" it ... they would leave out food and water, and cover it with a blanket to keep it warm.(p)Of course, the food disappeared somehow overnight. The kids were sure that the log had eaten it, so they would leave more the next day. At some point, the log started leaving gifts in return. Under the blanket, sweets would appear.(n)(n)I guess, perhaps, somewhere along the way, someone was upset their log wasn't producing treats? That's the only explanation I can think of, because for at least the past 150 years, the tradition, as it stands now, is that you beat the log, until it poops out treats. (p)Today, you can either decorate your log, or buy one pre-decorated. It's got a nice, smiling face on it, little wooden legs, and a lovely hat. Then, on Christmas Eve, children gather around for the Christmas Eve beatings. They sing songs, demanding that their log poop out treats and presents. (n)(n)Merry Christmas? ",
+        "sources": [
+          "https://roger-pearse.com/weblog/tag/paganism",
+          "https://www.npr.org/sections/thesalt/2017/12/22/572569325/caga-ti-a-catalan-log-that-poops-nougats-at-christmas",
+          "https://en.ara.cat/misc/under-the-blanket-of-the-tio_130_5938029.html"
+        ]
+      },
+      {
+        "id": "2026-12-24-koepcke",
+        "title": "Follow the Water",
+        "name": "Pucallpa, Peru",
+        "orangeText": "Nicknamed La Tierra Colorada, the red land.",
+        "showTriviaPicture": "./assets/December24/juliane1.jpeg",
+        "credit": "Hans-Wilhelm Koepcke / Panguana",
+        "p2": "./assets/December24/juliane2.jpeg",
+        "c2": "Maria or Hans-Wilhelm Koepcke / CC BY-SA 3.0",
+        "p3": "./assets/December24/juliane3.jpeg",
+        "c3": "Clint Groves / GFDL 1.2",
+        "p4": "./assets/December24/juliane4.jpeg",
+        "c4": "Neil Palmer (CIAT) / CC BY-SA 2.0",
+        "p5": "./assets/December24/juliane5.jpeg",
+        "c5": "Cancillería del Perú / CC BY-SA 2.0",
+        "lat": -8.3833,
+        "lng": -74.55,
+        "labelLat": 20,
+        "labelLng": -100,
+        "trivia": "Juliane Koepcke, born October 10, 1954, in Lima, Peru. She was the only child of two German scientists. Her father was a zoologist, and her mother was an ornithologist (study of birds). They moved to Peru after World War II to study the country's wilderness. (p)Juliane grew up surrounded by animals and scientists. In 1968, her parents started a biological research station called Panguana, named after a native bird, deep in the Amazon.(p)Today, December 24, 1971, Juliane and her mom boarded LANSA Flight 508 from Lima to Pucallpa. Their plane flew into a violent thunderstorm. Juliane saw a bright flash near the wing ... and the plane broke apart in midair. Still strapped to her seat, Juliane fell 10,000 feet (3,000m) into the rainforest below. She said the last thing she remembered was how the trees looked like broccoli.(p)She woke up the next morning on the forest floor. She had a broken collarbone, a concussion, and bruises approximately everywhere. She was the only survivor. (p)She remembered her training from her father ... find a little stream, follow it to a bigger stream, and eventually you'll find people. She unstrapped herself, got up, and started to follow the water.(p)She heard rescue planes overhead, but they couldn't see her through the trees. She walked along the streams, then rivers, and sometimes waded through them. For 11 days. Eventually, three local men found her ... they thought she was a spirit of the rainforest. She spoke to them in Spanish, explained what had happened, and they helped her get back to civilization. (p)Juliane went on to earn a doctorate in biology, specialized in bats, and eventually took over the Panguana research station ... the same one her parents had founded. ",
+        "sources": [
+          "https://www.bbc.com/news/magazine-17476615",
+          "https://www.vice.com/en_ca/read/the-woman-who-fell-to-earth-508-v17n9",
+          "https://en.wikipedia.org/wiki/Juliane_Koepcke"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-24-carols",
+      "2026-12-24-kfc",
+      "2026-12-24-truce",
+      "2026-12-24-tio",
+      "2026-12-24-koepcke"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

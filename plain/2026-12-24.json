@@ -1,0 +1,39 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 68,
+  "sourceDate": "2026-12-24",
+  "sourceUrl": "https://playplain.app/archive/68",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How many sides does a typical snowflake have?",
+        "reveal": "Round 1 · Everyday Numbers\nHow many sides does a typical snowflake have?\nThe answer\n6 sides\nSnowflakes get their shape from the way water molecules lock together in ice."
+      },
+      {
+        "prompt": "At what age do children usually lose their first baby tooth?",
+        "reveal": "Round 2 · Body & Mind\nAt what age do children usually lose their first baby tooth?\nThe answer\n6 years\nKids usually lose the two bottom front teeth first."
+      },
+      {
+        "prompt": "How many gifts are given in total in “The Twelve Days of Christmas”?",
+        "reveal": "Round 3 · Everyday Numbers\nHow many gifts are given in total in “The Twelve Days of Christmas”?\nThe answer\n364 gifts\nPNC’s annual tally for buying all 364 gifts came to $218,542.98 in 2025."
+      },
+      {
+        "prompt": "In what year did the film Home Alone come out?",
+        "reveal": "Round 4 · Guess the Year · Golden Round\nIn what year did the film Home Alone come out?\nThe answer\n1990\nIt opened in US cinemas in November, just in time for Christmas."
+      },
+      {
+        "prompt": "How many songs did Drake have on Spotify in December 2026, features included?",
+        "reveal": "Round 5 · Everyday Numbers\nHow many songs did Drake have on Spotify in December 2026, features included?\nThe answer\n556 songs\n“One Dance” is his most-streamed song, with more than 4.6 billion streams."
+      },
+      {
+        "prompt": "How far away is the Moon on average?",
+        "reveal": "Round 6 · Planet & Space\nHow far away is the Moon on average?\nThe answer\n384,400 km\nLight takes about 1.3 seconds to travel from the Moon to Earth."
+      },
+      {
+        "prompt": "In what year did the world’s population reach 8 billion?",
+        "reveal": "Round 7 · Everyday Numbers · Finale\nIn what year did the world’s population reach 8 billion?\nThe answer\n2022\nIt took just 12 years to grow from 7 to 8 billion; the UN marked the day on 15 November."
+      }
+    ]
+  }
+}
