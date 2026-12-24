@@ -1,23 +1,19 @@
 /**
- * Relays the open-licensed (CC BY / CC0 / public domain) Statlas cube-map height tiles
- * from geographido.com/data/geo/stat-globe so the Statlas 3D globe renders real geographic
- * relief without cross-origin canvas restrictions.
+ * Relays Statlas height maps from geographido.com/data/geo/stat-globe (both legacy
+ * 6-face cube tiles and packed local/<id>.webp + local/sea.webp sheets) without
+ * cross-origin canvas restrictions.
  */
 
 import { NextResponse } from 'next/server'
+import { resolveStatlasReliefUrl } from '@/lib/statlas'
 
-const STAT_ID_RE = /^[a-z0-9-]+$/
-const FACE_RE = /^[0-5]$/
-
-/** Serves `?stat=<id>&face=<0..5>` as an image/webp cube-map face, cached for 24 hours. */
+/** Serves cube-map faces (`?stat=<id>&face=<0..5>`) or packed local sheets (`?stat=<id|sea>&format=local`). */
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)
-  const stat = searchParams.get('stat') ?? ''
-  const face = searchParams.get('face') ?? ''
-  if (!STAT_ID_RE.test(stat) || !FACE_RE.test(face)) {
+  const url = resolveStatlasReliefUrl(searchParams)
+  if (!url) {
     return NextResponse.json({ error: 'Invalid relief tile parameters' }, { status: 400 })
   }
-  const url = `https://geographido.com/data/geo/stat-globe/${encodeURIComponent(stat)}/height-256-${face}.webp`
   try {
     const res = await fetch(url, {
       next: { revalidate: 86400 },

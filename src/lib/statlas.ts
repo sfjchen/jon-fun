@@ -241,6 +241,23 @@ export function statlasEditionNumber(day: string): number {
   return Math.max(1, Math.floor((target - start) / 86_400_000) + 1)
 }
 
+const STATLAS_ID_RE = /^[a-z0-9-]+$/
+const STATLAS_FACE_RE = /^[0-5]$/
+
+/** Resolves a validated Statlas relief request to its upstream geographido.com URL, or null when invalid. */
+export function resolveStatlasReliefUrl(searchParams: URLSearchParams): string | null {
+  const stat = searchParams.get('stat') ?? ''
+  const format = searchParams.get('format') ?? ''
+  const face = searchParams.get('face') ?? ''
+  if (!STATLAS_ID_RE.test(stat)) return null
+  if (format === 'local') {
+    const file = stat === 'sea' ? 'sea.webp' : `${encodeURIComponent(stat)}.webp`
+    return `https://geographido.com/data/geo/stat-globe/local/${file}`
+  }
+  if (format || !STATLAS_FACE_RE.test(face)) return null
+  return `https://geographido.com/data/geo/stat-globe/${encodeURIComponent(stat)}/height-256-${face}.webp`
+}
+
 /** Replays a completed Statlas run against the day's rounds and returns the verified score. */
 export function replayStatlas(rounds: StatlasRound[], guesses: string[]) {
   if (rounds.length !== STATLAS_ROUNDS) {

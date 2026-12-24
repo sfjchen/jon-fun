@@ -7,7 +7,7 @@
  * cards with info popovers, keyboard shortcuts, and verified sfjc.dev score saving.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import { runKey } from '@/lib/daily/saved-run'
 import { RESULT_QUEUED, RESULTS_CHANGED, getPlayer, isPracticeResult, logResult, pendingResults } from '@/lib/results'
@@ -168,6 +168,8 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const savedRef = useRef(false)
   const mapPanelRef = useRef<HTMLDivElement | null>(null)
   const svgRef = useRef<SVGSVGElement | null>(null)
+  const lastPointerRef = useRef<{ x: number; y: number } | null>(null)
+  const suppressHoverRef = useRef(false)
   const nextBtnRef = useRef<HTMLButtonElement | null>(null)
   const modalRef = useRef<HTMLDivElement | null>(null)
   const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null)
@@ -196,6 +198,12 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const currentPick = picks[roundIdx]
   const answered = currentPick !== undefined
   const hasReference = !!puzzle.referenceCountries && Object.keys(puzzle.referenceCountries).length > 0
+
+  const toggleCompare = useCallback(() => {
+    if (!hasReference) return
+    suppressHoverRef.current = true
+    setComparing((c) => !c)
+  }, [hasReference])
 
   // Measures the map panel content box so the SVG viewBox adapts its framing to the viewport aspect ratio.
   useEffect(() => {
@@ -480,12 +488,23 @@ export default function WorldWarpPlay({ puzzle }: Props) {
         resetZoom()
       } else if ((e.key === 'c' || e.key === 'C') && hasReference) {
         e.preventDefault()
-        setComparing((c) => !c)
+        toggleCompare()
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [answered, handleNext, handlePick, hasReference, resetZoom, round, scoreModalOpen, showSummary, zoomAt])
+  }, [
+    answered,
+    handleNext,
+    handlePick,
+    hasReference,
+    resetZoom,
+    round,
+    scoreModalOpen,
+    showSummary,
+    toggleCompare,
+    zoomAt,
+  ])
 
   function updateTipPosition(clientX: number, clientY: number) {
     const panel = mapPanelRef.current
@@ -543,6 +562,52 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     if (!round) return []
     return buildWorldWarpDisplayCountries(round.countries, puzzle.referenceCountries, comparing)
   }, [comparing, puzzle.referenceCountries, round])
+
+  const displayedIds = useMemo(() => new Set(displayedPaths.map((p) => p.id)), [displayedPaths])
+
+  const prevViewStateRef = useRef<{ comparing: boolean; view: ViewBox }>({ comparing, view })
+
+  // Keeps the active country selection and tooltip synced when switching Compare geography or zooming/panning.
+  useLayoutEffect(() => {
+    const prev = prevViewStateRef.current
+    const viewChanged =
+      prev.comparing !== comparing ||
+      prev.view.x !== view.x ||
+      prev.view.y !== view.y ||
+      prev.view.w !== view.w ||
+      prev.view.h !== view.h
+    prevViewStateRef.current = { comparing, view }
+    if (!hoveredCountry || showSummary) return
+    if (!displayedIds.has(hoveredCountry)) {
+      const raf = requestAnimationFrame(() => {
+        setHoveredCountry(null)
+        setTipPos(null)
+      })
+      return () => cancelAnimationFrame(raf)
+    }
+    if (!viewChanged) return
+    const panel = mapPanelRef.current
+    const svg = svgRef.current
+    if (!panel || !svg) return
+    const pathEl = svg.querySelector<SVGPathElement>(`.ww-country[data-country="${CSS.escape(hoveredCountry)}"]`)
+    if (!pathEl) return
+    const panelRect = panel.getBoundingClientRect()
+    const pathRect = pathEl.getBoundingClientRect()
+    if (pathRect.width === 0 && pathRect.height === 0) return
+    const cx = pathRect.left + pathRect.width / 2
+    const cy = pathRect.top + pathRect.height / 2
+    const x = Math.max(12, Math.min(panelRect.width - 12, cx - panelRect.left))
+    const y = Math.max(12, Math.min(panelRect.height - 12, cy - panelRect.top))
+    const raf = requestAnimationFrame(() => {
+      setTipPos({
+        x,
+        y,
+        above: y > panelRect.height * 0.65,
+        alignRight: x > panelRect.width * 0.68,
+      })
+    })
+    return () => cancelAnimationFrame(raf)
+  }, [comparing, displayedIds, hoveredCountry, showSummary, view])
 
   const hoveredMeta = hoveredCountry ? puzzle.countryMeta[hoveredCountry] : null
   const hoveredData = hoveredCountry ? round?.countries[hoveredCountry] : null
@@ -627,11 +692,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
               type="button"
               className="ww-btn ghost ww-compare-btn"
               aria-pressed={comparing}
-              onClick={() => {
-                setComparing((c) => !c)
-                setHoveredCountry(null)
-                setTipPos(null)
-              }}
+              onClick={toggleCompare}
             >
               {comparing ? 'Back to the distorted map' : 'Compare geography'}
             </button>
@@ -644,8 +705,8 @@ export default function WorldWarpPlay({ puzzle }: Props) {
           <div
             ref={mapPanelRef}
             className="ww-map-panel"
-            onPointerLeave={() => {
-              if (!dragRef.current) {
+            onPointerLeave={(e) => {
+              if (e.pointerType !== 'touch' && !dragRef.current) {
                 setHoveredCountry(null)
                 setTipPos(null)
               }
@@ -787,7 +848,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
 
             <svg
               ref={svgRef}
-              key={`${round.number}-${comparing ? 'ref' : 'warp'}`}
+              key={round.number}
               viewBox={`${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.w.toFixed(2)} ${view.h.toFixed(2)}`}
               className="ww-warp-layer block h-full w-full"
               role="img"
@@ -807,21 +868,32 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                 return (
                   <path
                     key={item.id}
+                    data-country={item.id}
                     d={item.d}
                     fillRule="evenodd"
                     fill={fill}
                     className="ww-country"
                     onPointerEnter={(e) => {
+                      if (e.pointerType === 'touch' || suppressHoverRef.current) return
+                      const last = lastPointerRef.current
+                      if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 1) return
+                      lastPointerRef.current = { x: e.clientX, y: e.clientY }
                       setHoveredCountry(item.id)
                       updateTipPosition(e.clientX, e.clientY)
                     }}
                     onPointerMove={(e) => {
                       if (e.pointerType !== 'touch') {
+                        const last = lastPointerRef.current
+                        if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 1) return
+                        suppressHoverRef.current = false
+                        lastPointerRef.current = { x: e.clientX, y: e.clientY }
                         if (hoveredCountry !== item.id) setHoveredCountry(item.id)
                         updateTipPosition(e.clientX, e.clientY)
                       }
                     }}
                     onClick={(e) => {
+                      suppressHoverRef.current = false
+                      lastPointerRef.current = { x: e.clientX, y: e.clientY }
                       setHoveredCountry(item.id)
                       updateTipPosition(e.clientX, e.clientY)
                     }}

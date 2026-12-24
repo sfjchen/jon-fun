@@ -79,6 +79,7 @@ const SAMPLE_POINTS: SamplePoint[] = (() => {
 })()
 
 let cachedBasemap: Promise<Basemap> | null = null
+let cachedSeaFaces: Promise<CubeRelief> | null = null
 const reliefCache = new Map<string, Promise<CubeRelief>>()
 
 /** Loads and caches the Natural Earth basemap (coastlines and country borders). */
@@ -94,36 +95,88 @@ function loadBasemap(): Promise<Basemap> {
     }))
 }
 
-/** Loads and caches the 6 cube-map height faces for a statistic from our relief relay. */
-function loadCubeRelief(statId: string): Promise<CubeRelief> {
-  const existing = reliefCache.get(statId)
-  if (existing) return existing
-  const promise = Promise.all(
-    [0, 1, 2, 3, 4, 5].map(async (face) => {
-      const url = `/api/daily/statlas/relief?stat=${encodeURIComponent(statId)}&face=${face}`
-      const res = await fetch(url)
-      if (!res.ok) throw new Error(`Relief tile ${face} returned HTTP ${res.status}`)
-      const blob = await res.blob()
-      const bmp = await createImageBitmap(blob, { colorSpaceConversion: 'none' })
-      const off = document.createElement('canvas')
-      off.width = bmp.width
-      off.height = bmp.height
-      const octx = off.getContext('2d', { willReadFrequently: true })
-      if (!octx) throw new Error('No 2D canvas context')
-      octx.drawImage(bmp, 0, 0)
-      bmp.close()
-      const data = octx.getImageData(0, 0, off.width, off.height).data
-      const ch = new Uint8Array(off.width * off.height)
-      for (let i = 0; i < ch.length; i++) ch[i] = data[i * 4]!
-      return { size: off.width, ch }
-    }),
-  )
-    .then((parts) => ({ size: parts[0]!.size, faces: parts.map((p) => p.ch) }))
-    .catch((err) => {
-      reliefCache.delete(statId)
-      throw err
+/** Decodes a single-face or 6-face stacked relief WebP blob into red-channel height arrays. */
+async function decodeReliefFaces(blob: Blob, expectedFaces: number): Promise<CubeRelief> {
+  const bmp = await createImageBitmap(blob, { colorSpaceConversion: 'none' })
+  try {
+    const size = bmp.width
+    if (size <= 0 || bmp.height < size * expectedFaces) {
+      throw new Error('Unexpected relief image dimensions')
+    }
+    const off = document.createElement('canvas')
+    off.width = size
+    off.height = size * expectedFaces
+    const octx = off.getContext('2d', { willReadFrequently: true })
+    if (!octx) throw new Error('No 2D canvas context')
+    octx.drawImage(bmp, 0, 0)
+    const data = octx.getImageData(0, 0, size, size * expectedFaces).data
+    const faceLen = size * size
+    const faces: Uint8Array[] = []
+    for (let f = 0; f < expectedFaces; f++) {
+      const ch = new Uint8Array(faceLen)
+      const base = f * faceLen
+      for (let i = 0; i < faceLen; i++) ch[i] = data[(base + i) * 4]!
+      faces.push(ch)
+    }
+    return { size, faces }
+  } finally {
+    bmp.close()
+  }
+}
+
+/** Loads and caches the shared 6-face stacked sea bathymetry sheet for local Statlas clues. */
+function loadSeaFaces(): Promise<CubeRelief> {
+  return (cachedSeaFaces ??= fetch('/api/daily/statlas/relief?stat=sea&format=local')
+    .then((res) => {
+      if (!res.ok) throw new Error(`Sea relief returned HTTP ${res.status}`)
+      return res.blob()
     })
-  reliefCache.set(statId, promise)
+    .then((blob) => decodeReliefFaces(blob, 6))
+    .catch((err) => {
+      cachedSeaFaces = null
+      throw err
+    }))
+}
+
+/** Loads and caches the 6 cube-map height faces for a statistic (packed local sheet + sea, or legacy faces). */
+function loadCubeRelief(statId: string, isLocal: boolean): Promise<CubeRelief> {
+  const key = `${isLocal ? 'local' : 'cube'}:${statId}`
+  const existing = reliefCache.get(key)
+  if (existing) return existing
+  const promise = (
+    isLocal
+      ? Promise.all([
+          fetch(`/api/daily/statlas/relief?stat=${encodeURIComponent(statId)}&format=local`).then((res) => {
+            if (!res.ok) throw new Error(`Local relief returned HTTP ${res.status}`)
+            return res.blob().then((blob) => decodeReliefFaces(blob, 6))
+          }),
+          loadSeaFaces(),
+        ]).then(([sheet, sea]) => {
+          if (sheet.size !== sea.size) throw new Error('Sea relief size mismatch')
+          const faces = sheet.faces.map((face, f) => {
+            const seaFace = sea.faces[f]!
+            const merged = new Uint8Array(face.length)
+            for (let i = 0; i < face.length; i++) {
+              merged[i] = Math.max(seaFace[i]!, face[i]!)
+            }
+            return merged
+          })
+          return { size: sheet.size, faces }
+        })
+      : Promise.all(
+          [0, 1, 2, 3, 4, 5].map(async (face) => {
+            const url = `/api/daily/statlas/relief?stat=${encodeURIComponent(statId)}&face=${face}`
+            const res = await fetch(url)
+            if (!res.ok) throw new Error(`Relief tile ${face} returned HTTP ${res.status}`)
+            const decoded = await decodeReliefFaces(await res.blob(), 1)
+            return { size: decoded.size, ch: decoded.faces[0]! }
+          }),
+        ).then((parts) => ({ size: parts[0]!.size, faces: parts.map((p) => p.ch) }))
+  ).catch((err) => {
+    reliefCache.delete(key)
+    throw err
+  })
+  reliefCache.set(key, promise)
   return promise
 }
 
@@ -413,7 +466,7 @@ function fillSpherePolygons(
 
 /** Interactive 3D canvas globe rendering country-level statistic elevation and tools. */
 function StatlasGlobe({
-  statId,
+  stat,
   ramp,
   flat,
   showBorders,
@@ -421,8 +474,9 @@ function StatlasGlobe({
   onToggleBorders,
   infoStat,
   onCloseInfo,
+  focusCamera,
 }: {
-  statId: string
+  stat: StatlasStatMeta
   ramp: Rgb[]
   flat: boolean
   showBorders: boolean
@@ -430,7 +484,12 @@ function StatlasGlobe({
   onToggleBorders: () => void
   infoStat: StatlasStatMeta | null
   onCloseInfo: () => void
+  focusCamera: boolean
 }) {
+  const statId = stat.id
+  const isLocal = Boolean((stat as { group?: unknown }).group) || statId.startsWith('local-')
+  const statFocus = (stat as { focus?: { lat?: number; lon?: number } }).focus
+  const hasFocus = typeof statFocus?.lat === 'number' && typeof statFocus?.lon === 'number'
   const wrapRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const sphereBufRef = useRef<HTMLCanvasElement | null>(null)
@@ -533,10 +592,24 @@ function StatlasGlobe({
     }
   }, [])
 
-  // Loads licensed 6-face cube-map relief for the active statistic without generating noise on failure.
+  const prevStatRef = useRef<{ id: string; hadFocus: boolean }>({ id: statId, hadFocus: hasFocus })
+  useEffect(() => {
+    const prev = prevStatRef.current
+    if (prev.id === statId) return
+    const hadFocus = prev.hadFocus
+    prevStatRef.current = { id: statId, hadFocus: hasFocus }
+    if (!focusCamera || (!hasFocus && !hadFocus)) return
+    cancelNorthMotion()
+    const target = hasFocus ? latLonToVec3(statFocus!.lat!, statFocus!.lon!) : INITIAL_FRONT
+    const nextCam = { front: target, up: northOfVec3(target) }
+    camRef.current = nextCam
+    setCam(nextCam)
+  }, [cancelNorthMotion, focusCamera, hasFocus, statFocus, statId])
+
+  // Loads licensed 6-face cube-map or packed local relief for the active statistic without generating noise on failure.
   useEffect(() => {
     let cancelled = false
-    loadCubeRelief(statId)
+    loadCubeRelief(statId, isLocal)
       .then((data) => {
         if (!cancelled) setReliefState({ statId, status: 'ready', relief: data })
       })
@@ -546,7 +619,7 @@ function StatlasGlobe({
     return () => {
       cancelled = true
     }
-  }, [statId, retryTick])
+  }, [isLocal, statId, retryTick])
 
   // Native non-passive wheel and touch listeners so zoom/pinch never scroll or zoom the page.
   useEffect(() => {
@@ -1060,7 +1133,8 @@ function StatlasGlobe({
             Flat land is {infoStat.legend[0]}. The tallest columns are {infoStat.legend[1]}.
           </p>
           <p className="sg-source">
-            Source: {infoStat.source} ({infoStat.licence})
+            Source: {infoStat.source}
+            {infoStat.licence ? ` (${infoStat.licence})` : ''}
           </p>
         </div>
       )}
@@ -1079,7 +1153,8 @@ function StatDetails({ stat, ramp }: { stat: StatlasStatMeta; ramp: Rgb[] }) {
         <span>{stat.legend[1]}</span>
       </div>
       <p className="sg-source">
-        Source: {stat.source} ({stat.licence})
+        Source: {stat.source}
+        {stat.licence ? ` (${stat.licence})` : ''}
       </p>
     </div>
   )
@@ -1126,7 +1201,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   const scoreBtnRef = useRef<HTMLButtonElement | null>(null)
   const focusNextRef = useRef(false)
   const focusRoundRef = useRef(false)
-  const [foldOpen, setFoldOpen] = useState(() => initialPicks.length >= STATLAS_ROUNDS)
+  const [foldOpen, setFoldOpen] = useState(true)
   const [copied, setCopied] = useState(false)
   const [shareFallback, setShareFallback] = useState<string | null>(null)
   const [flat, toggleFlat] = useLocalPref(FLAT_KEY, false)
@@ -1164,7 +1239,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
       setRoundIdx((i) => i + 1)
       setInfoStat(null)
       setHoverTip(null)
-      setFoldOpen(false)
+      setFoldOpen(true)
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth'
       requestAnimationFrame(() => {
@@ -1275,12 +1350,12 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
     if (focusRoundRef.current && !answered && !done) {
       focusRoundRef.current = false
       const raf = requestAnimationFrame(() => {
-        const target = isNarrowFold ? toggleBtnRef.current : firstChoiceBtnRef.current
+        const target = isNarrowFold && !foldOpen ? toggleBtnRef.current : firstChoiceBtnRef.current
         target?.focus({ preventScroll: true })
       })
       return () => cancelAnimationFrame(raf)
     }
-  }, [answered, done, isNarrowFold, roundIdx])
+  }, [answered, done, foldOpen, isNarrowFold, roundIdx])
 
   const choose = useCallback(
     (choiceId: string) => {
@@ -1365,7 +1440,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
 
       <div className="sg-body">
         <StatlasGlobe
-          statId={activeStat.id}
+          stat={activeStat}
           ramp={ramp}
           flat={flat}
           showBorders={showBorders}
@@ -1373,12 +1448,17 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
           onToggleBorders={toggleBorders}
           infoStat={isCompactInfo ? infoStat : null}
           onCloseInfo={() => setInfoStat(null)}
+          focusCamera={!answered && !done}
         />
 
         <aside className="sg-side">
           {!done ? (
             <div>
-              <h2>Which statistic raised this globe?</h2>
+              <h2>
+                {(currentRound!.answer as { group?: string }).group === 'places'
+                  ? 'Which category’s share of nearby listings is shown?'
+                  : 'Which statistic raised this globe?'}
+              </h2>
               <button
                 ref={toggleBtnRef}
                 type="button"
@@ -1648,7 +1728,8 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
               Flat land is {hoverTip.stat.legend[0]}. The tallest columns are {hoverTip.stat.legend[1]}.
             </p>
             <p className="sg-source">
-              Source: {hoverTip.stat.source} ({hoverTip.stat.licence})
+              Source: {hoverTip.stat.source}
+              {hoverTip.stat.licence ? ` (${hoverTip.stat.licence})` : ''}
             </p>
           </>
         )}

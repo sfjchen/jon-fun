@@ -10,6 +10,7 @@ import {
   orbitStatlasCamera,
   pinchStatlasGlobe,
   replayStatlas,
+  resolveStatlasReliefUrl,
   rotateVec3,
   statlasEditionNumber,
   statlasNorthRoll,
@@ -17,6 +18,7 @@ import {
   unitVec3,
   vec3ToLatLon,
 } from '../src/lib/statlas'
+import { buildStatlasSheet, needsSinglesCatalog } from '../scripts/import-statlas.mjs'
 import type { StatlasRound } from '../src/lib/publisher-editions/formats.ts'
 
 function makeRounds(): StatlasRound[] {
@@ -344,4 +346,153 @@ test('statlasForDay retries once on timeout or 503 and rejects immediately on 40
     /Could not load Statlas edition/,
   )
   assert.equal(forbiddenCalls, 1)
+})
+
+test('buildStatlasSheet resolves Dec 24 rounds across index.json and singles.json and rejects unknown IDs', () => {
+  const day = '2026-12-24'
+  const dec24Daily = {
+    day,
+    rounds: [
+      [
+        'local-grows-olea-europaea',
+        'local-suitable-peanut',
+        'names-ovac',
+        'local-plants-oxalis',
+        'local-grows-olea-europaea',
+      ],
+      [
+        'local-power-ws10m-min-avg',
+        'local-range-alces-alces',
+        'local-power-ws10m-min-avg',
+        'local-near-ski-slope',
+        'population-growth-2000-2025',
+      ],
+      [
+        'local-plants-picea',
+        'local-near-eclipse-2038',
+        'local-plants-picea',
+        'local-near-above-3000',
+        'climate-ice-cap',
+      ],
+      [
+        'local-crowd-1000',
+        'local-range-arvicola-amphibius',
+        'local-crowd-1000',
+        'local-plants-primula',
+        'local-near-g7',
+      ],
+      [
+        'local-near-seven-summits',
+        'local-plants-pistacia',
+        'local-near-statue-of-liberty',
+        'local-diversity-cr',
+        'local-near-seven-summits',
+      ],
+    ],
+  }
+  const indexIds = ['names-ovac', 'population-growth-2000-2025', 'climate-ice-cap']
+  const singlesIds = [
+    'local-grows-olea-europaea',
+    'local-suitable-peanut',
+    'local-plants-oxalis',
+    'local-power-ws10m-min-avg',
+    'local-range-alces-alces',
+    'local-near-ski-slope',
+    'local-plants-picea',
+    'local-near-eclipse-2038',
+    'local-near-above-3000',
+    'local-crowd-1000',
+    'local-range-arvicola-amphibius',
+    'local-plants-primula',
+    'local-near-g7',
+    'local-near-seven-summits',
+    'local-plants-pistacia',
+    'local-near-statue-of-liberty',
+    'local-diversity-cr',
+  ]
+  const makeEntry = (id: string, group?: string) => ({
+    id,
+    name: `Name ${id}`,
+    definition: `Definition ${id}`,
+    legend: ['0', '100'],
+    source: 'Test Source',
+    licence: id === 'local-power-ws10m-min-avg' ? 'NASA open data' : 'CC BY 4.0',
+    ...(group ? { group } : {}),
+  })
+  const index = {
+    quizRamp: [
+      [0.9, 0.91, 0.98],
+      [0.73, 0.77, 0.98],
+      [0.52, 0.58, 0.94],
+      [0.27, 0.28, 0.7],
+    ],
+    stats: indexIds.map((id) => makeEntry(id)),
+  }
+  const singles = singlesIds.map((id) => makeEntry(id, 'earth'))
+
+  assert.equal(needsSinglesCatalog(dec24Daily, index), true)
+  assert.equal(
+    needsSinglesCatalog(
+      { day, rounds: [['names-ovac', 'names-ovac', 'climate-ice-cap', 'population-growth-2000-2025', 'names-ovac']] },
+      index,
+    ),
+    false,
+  )
+
+  const sheet = buildStatlasSheet({ day, daily: dec24Daily, index, singles })
+  assert.equal(sheet.sourceDate, day)
+  assert.equal(sheet.editionId, statlasEditionNumber(day))
+  const payload = sheet.payload as {
+    rounds: Array<{ answer: { id: string; group?: string }; choices: Array<{ id: string }> }>
+  }
+  assert.deepEqual(
+    payload.rounds.map((r) => r.answer.id),
+    [
+      'local-grows-olea-europaea',
+      'local-power-ws10m-min-avg',
+      'local-plants-picea',
+      'local-crowd-1000',
+      'local-near-seven-summits',
+    ],
+  )
+  assert.deepEqual(
+    payload.rounds.flatMap((r) => r.choices.map((c) => c.id)),
+    dec24Daily.rounds.flatMap((entry) => entry.slice(1)),
+  )
+  assert.equal(payload.rounds[0]!.answer.group, 'earth')
+
+  assert.throws(
+    () =>
+      buildStatlasSheet({
+        day,
+        daily: {
+          day,
+          rounds: [
+            ['unknown-stat-id', 'unknown-stat-id', 'names-ovac', 'climate-ice-cap', 'population-growth-2000-2025'],
+            ...dec24Daily.rounds.slice(1),
+          ],
+        },
+        index,
+        singles,
+      }),
+    /Unknown Statlas statistic id: unknown-stat-id/,
+  )
+})
+
+test('resolveStatlasReliefUrl supports both local packed sheets and legacy cube-face tiles', () => {
+  assert.equal(
+    resolveStatlasReliefUrl(new URLSearchParams('stat=local-grows-olea-europaea&format=local')),
+    'https://geographido.com/data/geo/stat-globe/local/local-grows-olea-europaea.webp',
+  )
+  assert.equal(
+    resolveStatlasReliefUrl(new URLSearchParams('stat=sea&format=local')),
+    'https://geographido.com/data/geo/stat-globe/local/sea.webp',
+  )
+  assert.equal(
+    resolveStatlasReliefUrl(new URLSearchParams('stat=airports-per-person&face=2')),
+    'https://geographido.com/data/geo/stat-globe/airports-per-person/height-256-2.webp',
+  )
+  assert.equal(resolveStatlasReliefUrl(new URLSearchParams('stat=../etc&format=local')), null)
+  assert.equal(resolveStatlasReliefUrl(new URLSearchParams('stat=airports-per-person&face=6')), null)
+  assert.equal(resolveStatlasReliefUrl(new URLSearchParams('stat=airports-per-person&format=other')), null)
 })
