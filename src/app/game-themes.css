@@ -3328,7 +3328,7 @@
     box-shadow 80ms ease;
 }
 
-[data-game-theme='statlas'] .sg-choice:not(.answered):hover {
+[data-game-theme='statlas'] .sg-choice:not(.answered):not(.pending):hover {
   translate: -1px -1px;
   box-shadow:
     var(--plain-face),
@@ -3336,7 +3336,7 @@
     4px 4px 0 0 var(--f-shadow);
 }
 
-[data-game-theme='statlas'] .sg-choice:not(.answered):active {
+[data-game-theme='statlas'] .sg-choice:not(.answered):not(.pending):active {
   translate: 2px 2px;
   box-shadow: var(--plain-face), var(--ring-sm);
 }
@@ -4103,6 +4103,42 @@
   --ink-accent: #b09bff;
 }
 
+[data-game-theme='world-warp']:has(.ww-playing) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 580px;
+}
+
+@media (min-width: 651px) {
+  [data-game-theme='world-warp']:has(.ww-answered) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 660px;
+  }
+}
+
+[data-game-theme='world-warp']:has(.ww-stage:not(.ww-summary)) .game-page-main {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+}
+
+[data-game-theme='world-warp']:has(.ww-stage:not(.ww-summary)) .daily-game {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-game-theme='world-warp'] .daily-game > header {
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+}
+
 [data-game-theme='world-warp'] .daily-game {
   max-width: 1240px;
 }
@@ -4110,11 +4146,13 @@
 [data-game-theme='world-warp'] .ww-stage {
   display: flex;
   flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
   gap: 8px;
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 8px 0 20px;
+  padding: 4px 0 8px;
 }
 
 [data-game-theme='world-warp'] .ww-topbar {
@@ -4321,11 +4359,13 @@
 
 [data-game-theme='world-warp'] .ww-map-panel {
   position: relative;
-  height: clamp(260px, calc(100dvh - 305px), 620px);
+  flex: 1 1 0;
+  min-height: 220px;
+  max-height: 560px;
   background: transparent;
   border: 1px solid transparent;
   box-shadow: none;
-  padding: 8px;
+  padding: 6px;
   overflow: hidden;
   user-select: none;
   touch-action: none;
@@ -4333,7 +4373,8 @@
 }
 
 [data-game-theme='world-warp'] .ww-answered .ww-map-panel {
-  height: clamp(200px, calc(100dvh - 445px), 470px);
+  min-height: 180px;
+  max-height: 440px;
 }
 
 [data-game-theme='world-warp'] .ww-map-btns {
@@ -4548,6 +4589,12 @@
 [data-game-theme='world-warp'] .ww-option.wrong .ww-period {
   color: inherit;
   opacity: 0.85;
+}
+
+@media (max-width: 650px), (max-height: 760px) {
+  [data-game-theme='world-warp'] .ww-option .ww-period {
+    display: none;
+  }
 }
 
 @media (min-width: 651px) and (max-width: 1199px) {
@@ -4896,7 +4943,7 @@
 @media (max-width: 650px) {
   [data-game-theme='world-warp'] .ww-stage {
     gap: 5px;
-    padding: 2px 0 14px;
+    padding: 2px 0 6px;
   }
   [data-game-theme='world-warp'] .ww-header {
     flex-wrap: nowrap;
@@ -4907,10 +4954,13 @@
     line-height: 1.15;
   }
   [data-game-theme='world-warp'] .ww-map-panel {
-    height: clamp(200px, calc(100dvh - 405px), 460px);
+    flex: 1 1 0;
+    min-height: 170px;
+    max-height: 360px;
   }
   [data-game-theme='world-warp'] .ww-answered .ww-map-panel {
-    height: clamp(175px, calc(100dvh - 445px), 360px);
+    flex: none;
+    height: clamp(175px, calc(100dvh - 455px), 320px);
   }
   [data-game-theme='world-warp'] .ww-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4925,10 +4975,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 52px;
-    padding: 8px 36px 8px 10px;
-    font-size: 13px;
-    line-height: 1.25;
+    min-height: 50px;
+    padding: 7px 34px 7px 8px;
+    font-size: 12.5px;
+    line-height: 1.2;
     overflow-wrap: break-word;
   }
   [data-game-theme='world-warp'] .ww-info-mark {

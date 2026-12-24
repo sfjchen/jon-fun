@@ -6,6 +6,8 @@ import {
   formatWorldWarpLabel,
   formatWorldWarpPeriod,
   formatWorldWarpValue,
+  interpolateWorldWarpMorph,
+  prepareWorldWarpMorph,
   readableWorldWarpUnit,
   replayWorldWarp,
   topWorldWarpValues,
@@ -552,4 +554,40 @@ test('fillWorldWarpLandlockedGaps merges small excluded microstate gaps into own
   }
   const unmerged = fillWorldWarpLandlockedGaps(oversizedGap)
   assert.equal(unmerged.es!.d, oversizedGap.es!.d)
+})
+
+test('prepareWorldWarpMorph pairs rings of differing counts and winds and interpolates smoothly', () => {
+  const distorted = [
+    // CW square + small island
+    { id: 'aa', d: 'M0,0L20,0L20,20L0,20ZM30,0L34,0L34,4L30,4Z' },
+  ]
+  const reference = [
+    // CCW shifted & scaled square (single ring, opposite winding)
+    { id: 'aa', d: 'M100,10L100,50L140,50L140,10Z' },
+  ]
+  const prepared = prepareWorldWarpMorph(distorted, reference)
+  assert.equal(prepared.length, 1)
+  const item = prepared[0]!
+  assert.equal(item.rings.length, 2)
+  const d0 = interpolateWorldWarpMorph(item.rings, 0)
+  const dMid = interpolateWorldWarpMorph(item.rings, 0.5)
+  const d1 = interpolateWorldWarpMorph(item.rings, 1)
+  assert.ok(dMid.startsWith('M') && dMid.endsWith('Z'))
+  assert.notEqual(dMid, d0)
+  assert.notEqual(dMid, d1)
+  // At t=0.5 the main ring centroid sits halfway between (10,10) and (120,30) = (65,20), not inverted at origin.
+  const mainNums = dMid
+    .split('Z')[0]!
+    .match(/-?\d+(?:\.\d+)?/g)!
+    .map(Number)
+  let sx = 0
+  let sy = 0
+  for (let i = 0; i < mainNums.length; i += 2) {
+    sx += mainNums[i]!
+    sy += mainNums[i + 1]!
+  }
+  const cx = sx / (mainNums.length / 2)
+  const cy = sy / (mainNums.length / 2)
+  assert.ok(Math.abs(cx - 65) < 2, `expected midpoint cx near 65, got ${cx}`)
+  assert.ok(Math.abs(cy - 20) < 2, `expected midpoint cy near 20, got ${cy}`)
 })

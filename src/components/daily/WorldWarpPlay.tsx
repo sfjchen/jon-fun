@@ -13,12 +13,15 @@ import { runKey } from '@/lib/daily/saved-run'
 import { RESULT_QUEUED, RESULTS_CHANGED, getPlayer, isPracticeResult, logResult, pendingResults } from '@/lib/results'
 import {
   WORLD_WARP_MAX_POINTS,
+  WORLD_WARP_MORPH_MS,
   WORLD_WARP_POINTS_PER_ROUND,
   WORLD_WARP_ROUNDS,
   buildWorldWarpDisplayCountries,
   formatWorldWarpLabel,
   formatWorldWarpPeriod,
   formatWorldWarpValue,
+  interpolateWorldWarpMorph,
+  prepareWorldWarpMorph,
   readableWorldWarpUnit,
   replayWorldWarp,
   topWorldWarpValues,
@@ -26,6 +29,7 @@ import {
   worldWarpGist,
   worldWarpInfoSources,
   worldWarpSpansYears,
+  type WorldWarpMorphItem,
   type WorldWarpPuzzle,
 } from '@/lib/world-warp'
 
@@ -154,6 +158,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const [manualRoundIdx, setManualRoundIdx] = useState<number | null>(null)
   const [manualSummary, setManualSummary] = useState<boolean | null>(null)
   const [comparing, setComparing] = useState(false)
+  const [settledComparing, setSettledComparing] = useState(false)
   const [panelBox, setPanelBox] = useState<{ w: number; h: number }>({ w: 0, h: 0 })
   const [viewState, setViewState] = useState<{ roundNum: number; cx: number; cy: number; zoom: number } | null>(null)
   const [hoveredCountry, setHoveredCountry] = useState<string | null>(null)
@@ -170,6 +175,13 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const svgRef = useRef<SVGSVGElement | null>(null)
   const lastPointerRef = useRef<{ x: number; y: number } | null>(null)
   const suppressHoverRef = useRef(false)
+  const isMorphingRef = useRef(false)
+  const morphRef = useRef<{
+    roundNum: number
+    progress: number
+    rafId: number
+    prepared: WorldWarpMorphItem[] | null
+  }>({ roundNum: -1, progress: 0, rafId: 0, prepared: null })
   const nextBtnRef = useRef<HTMLButtonElement | null>(null)
   const modalRef = useRef<HTMLDivElement | null>(null)
   const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null)
@@ -202,6 +214,8 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const toggleCompare = useCallback(() => {
     if (!hasReference) return
     suppressHoverRef.current = true
+    setHoveredCountry(null)
+    setTipPos(null)
     setComparing((c) => !c)
   }, [hasReference])
 
@@ -379,6 +393,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     if (roundIdx + 1 < WORLD_WARP_ROUNDS) {
       setManualRoundIdx(roundIdx + 1)
       setComparing(false)
+      setSettledComparing(false)
       setHoveredCountry(null)
       setTipPos(null)
     } else {
@@ -552,18 +567,108 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     setManualSummary(false)
     setManualRoundIdx(idx)
     setComparing(false)
+    setSettledComparing(false)
     setHoveredCountry(null)
     setTipPos(null)
     setOpenInfoIdx(null)
     scrollToTop()
   }
 
-  const displayedPaths = useMemo(() => {
+  const distortedPaths = useMemo(() => {
     if (!round) return []
-    return buildWorldWarpDisplayCountries(round.countries, puzzle.referenceCountries, comparing)
-  }, [comparing, puzzle.referenceCountries, round])
+    return buildWorldWarpDisplayCountries(round.countries, puzzle.referenceCountries, false)
+  }, [puzzle.referenceCountries, round])
+
+  const referencePaths = useMemo(() => {
+    if (!round || !hasReference) return distortedPaths
+    return buildWorldWarpDisplayCountries(round.countries, puzzle.referenceCountries, true)
+  }, [distortedPaths, hasReference, puzzle.referenceCountries, round])
+
+  const displayedPaths = settledComparing ? referencePaths : distortedPaths
 
   const displayedIds = useMemo(() => new Set(displayedPaths.map((p) => p.id)), [displayedPaths])
+
+  // Animates smoothly and reversibly between distorted and reference geography on Compare toggle.
+  useEffect(() => {
+    const morph = morphRef.current
+    if (morph.rafId) {
+      cancelAnimationFrame(morph.rafId)
+      morph.rafId = 0
+    }
+    if (!round || showSummary || !hasReference) {
+      isMorphingRef.current = false
+      return
+    }
+    if (morph.roundNum !== round.number) {
+      morph.roundNum = round.number
+      morph.progress = 0
+      morph.prepared = null
+    }
+    const goal = comparing ? 1 : 0
+    const targetPaths = comparing ? referencePaths : distortedPaths
+    const applyExactEndpoints = () => {
+      const svg = svgRef.current
+      if (!svg) return
+      const byId = new Map(targetPaths.map((item) => [item.id, item.d]))
+      for (const el of svg.querySelectorAll<SVGPathElement>('.ww-country')) {
+        const id = el.dataset.country
+        if (!id) continue
+        const d = byId.get(id)
+        if (d !== undefined) el.setAttribute('d', d)
+      }
+    }
+    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced || Math.abs(morph.progress - goal) < 1e-4) {
+      morph.progress = goal
+      isMorphingRef.current = false
+      applyExactEndpoints()
+      const raf = requestAnimationFrame(() => setSettledComparing(comparing))
+      return () => cancelAnimationFrame(raf)
+    }
+
+    const svg = svgRef.current
+    if (!svg) return
+    isMorphingRef.current = true
+    const prepared = (morph.prepared ??= prepareWorldWarpMorph(distortedPaths, referencePaths))
+    const pathEls = new Map<string, SVGPathElement>()
+    for (const el of svg.querySelectorAll<SVGPathElement>('.ww-country')) {
+      const id = el.dataset.country
+      if (id) pathEls.set(id, el)
+    }
+    const from = morph.progress
+    const start = performance.now()
+    const step = (now: number) => {
+      if (!svg.isConnected || morphRef.current.roundNum !== round.number) {
+        isMorphingRef.current = false
+        morph.rafId = 0
+        return
+      }
+      const elapsed = Math.max(0, now - start) / WORLD_WARP_MORPH_MS
+      if (elapsed >= Math.abs(goal - from)) {
+        morph.progress = goal
+        morph.rafId = 0
+        isMorphingRef.current = false
+        applyExactEndpoints()
+        setSettledComparing(comparing)
+        return
+      }
+      const nextProgress = from + (goal > from ? elapsed : -elapsed)
+      morph.progress = nextProgress
+      const t = nextProgress * nextProgress * (3 - 2 * nextProgress)
+      for (const item of prepared) {
+        const el = pathEls.get(item.id)
+        if (el) el.setAttribute('d', interpolateWorldWarpMorph(item.rings, t))
+      }
+      morph.rafId = requestAnimationFrame(step)
+    }
+    morph.rafId = requestAnimationFrame(step)
+    return () => {
+      if (morph.rafId) {
+        cancelAnimationFrame(morph.rafId)
+        morph.rafId = 0
+      }
+    }
+  }, [comparing, distortedPaths, hasReference, referencePaths, round, showSummary])
 
   const prevViewStateRef = useRef<{ comparing: boolean; view: ViewBox }>({ comparing, view })
 
@@ -640,7 +745,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
   const hoveredObsYear = hoveredCountry ? correctChoice?.observationYears?.[hoveredCountry] : undefined
 
   return (
-    <div className={`ww-stage${answered && !showSummary ? ' ww-answered' : ''}`}>
+    <div className={`ww-stage${showSummary ? ' ww-summary' : answered ? ' ww-answered' : ' ww-playing'}`}>
       <div className="ww-topbar">
         <div className="ww-rounds-track" aria-label="Rounds">
           {puzzle.rounds.map((r, i) => {
@@ -874,7 +979,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                     fill={fill}
                     className="ww-country"
                     onPointerEnter={(e) => {
-                      if (e.pointerType === 'touch' || suppressHoverRef.current) return
+                      if (e.pointerType === 'touch' || suppressHoverRef.current || isMorphingRef.current) return
                       const last = lastPointerRef.current
                       if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 1) return
                       lastPointerRef.current = { x: e.clientX, y: e.clientY }
@@ -885,6 +990,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
                       if (e.pointerType !== 'touch') {
                         const last = lastPointerRef.current
                         if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 1) return
+                        if (isMorphingRef.current) return
                         suppressHoverRef.current = false
                         lastPointerRef.current = { x: e.clientX, y: e.clientY }
                         if (hoveredCountry !== item.id) setHoveredCountry(item.id)

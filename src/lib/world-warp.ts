@@ -7,6 +7,7 @@ export const WORLD_WARP_ROUNDS = 5
 export const WORLD_WARP_CHOICES = 4
 export const WORLD_WARP_POINTS_PER_ROUND = 100
 export const WORLD_WARP_MAX_POINTS = WORLD_WARP_ROUNDS * WORLD_WARP_POINTS_PER_ROUND
+export const WORLD_WARP_MORPH_MS = 700
 
 export type WorldWarpPeriod = {
   kind: string
@@ -396,6 +397,271 @@ export type WorldWarpDisplayCountry = {
   d: string
   enlarged?: boolean | undefined
   targetShare?: number | null | undefined
+}
+
+export type WorldWarpMorphItem = {
+  id: string
+  distortedD: string
+  referenceD: string
+  rings: number[][]
+}
+
+type MorphRingMetric = {
+  pts: Point2D[]
+  signedArea: number
+  area: number
+  cx: number
+  cy: number
+  perimeter: number
+}
+
+/** Computes signed shoelace area (positive/negative indicates ring winding direction). */
+function signedRingArea(ring: Point2D[]): number {
+  let sum = 0
+  for (let i = 0; i < ring.length; i++) {
+    const p = ring[i]!
+    const q = ring[(i + 1) % ring.length]!
+    sum += p[0] * q[1] - q[0] * p[1]
+  }
+  return sum / 2
+}
+
+/** Computes geometric metrics for a polygon ring used to match and orient morph pairs. */
+function measureMorphRing(pts: Point2D[]): MorphRingMetric {
+  const clean =
+    pts.length > 1 && pts[0]![0] === pts[pts.length - 1]![0] && pts[0]![1] === pts[pts.length - 1]![1]
+      ? pts.slice(0, -1)
+      : pts
+  const signedArea = signedRingArea(clean)
+  let minX = Infinity
+  let maxX = -Infinity
+  let minY = Infinity
+  let maxY = -Infinity
+  let perimeter = 0
+  for (let i = 0; i < clean.length; i++) {
+    const p = clean[i]!
+    const q = clean[(i + 1) % clean.length]!
+    if (p[0] < minX) minX = p[0]
+    if (p[0] > maxX) maxX = p[0]
+    if (p[1] < minY) minY = p[1]
+    if (p[1] > maxY) maxY = p[1]
+    perimeter += Math.hypot(q[0] - p[0], q[1] - p[1])
+  }
+  return {
+    pts: clean,
+    signedArea,
+    area: Math.abs(signedArea),
+    cx: (minX + maxX) / 2,
+    cy: (minY + maxY) / 2,
+    perimeter,
+  }
+}
+
+/** Resamples a closed polygon ring at `count` evenly spaced arc-length positions. */
+function sampleClosedRing(pts: Point2D[], count: number): Point2D[] {
+  const out: Point2D[] = []
+  if (pts.length === 0) return out
+  const lengths = [0]
+  let total = 0
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i]!
+    const q = pts[(i + 1) % pts.length]!
+    total += Math.hypot(q[0] - p[0], q[1] - p[1])
+    lengths.push(total)
+  }
+  if (total <= 1e-6) {
+    for (let k = 0; k < count; k++) out.push(pts[0]!)
+    return out
+  }
+  for (let k = 0, j = 1; k < count; k++) {
+    const d = (k * total) / count
+    while (j < lengths.length - 1 && lengths[j]! < d) j++
+    const a = pts[j - 1]!
+    const b = pts[j % pts.length]!
+    const span = lengths[j]! - lengths[j - 1]! || 1
+    const f = (d - lengths[j - 1]!) / span
+    out.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f])
+  }
+  return out
+}
+
+/** Normalizes sampled ring coordinates around their centroid so shift alignment ignores scale/translation. */
+function normalizeRingSample(pts: Point2D[]): Point2D[] {
+  let sx = 0
+  let sy = 0
+  for (const p of pts) {
+    sx += p[0]
+    sy += p[1]
+  }
+  const cx = sx / pts.length
+  const cy = sy / pts.length
+  let r2 = 0
+  for (const p of pts) {
+    r2 += (p[0] - cx) ** 2 + (p[1] - cy) ** 2
+  }
+  const scale = Math.sqrt(r2 / pts.length) || 1
+  return pts.map((p) => [(p[0] - cx) / scale, (p[1] - cy) / scale])
+}
+
+/** Picks the cyclic vertex shift minimizing normalized squared distance between two equal-count rings. */
+function bestRingShift(a: Point2D[], b: Point2D[]): number {
+  const n = a.length
+  if (n <= 1) return 0
+  const na = normalizeRingSample(a)
+  const nb = normalizeRingSample(b)
+  const step = Math.max(1, Math.floor(n / 48))
+  let best = Infinity
+  let offset = 0
+  for (let i = 0; i < n; i += step) {
+    let sum = 0
+    for (let j = 0; j < n; j += step) {
+      const p = na[j]!
+      const q = nb[(j + i) % n]!
+      sum += (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2
+    }
+    if (sum < best) {
+      best = sum
+      offset = i
+    }
+  }
+  return offset
+}
+
+/** Computes normalized `[0..1]` centroids across a list of major rings for spatial pairing. */
+function normalizedMajorCentroids(rings: MorphRingMetric[]): Point2D[] {
+  let minX = Infinity
+  let maxX = -Infinity
+  let minY = Infinity
+  let maxY = -Infinity
+  for (const r of rings) {
+    if (r.cx < minX) minX = r.cx
+    if (r.cx > maxX) maxX = r.cx
+    if (r.cy < minY) minY = r.cy
+    if (r.cy > maxY) maxY = r.cy
+  }
+  const spanX = maxX - minX || 1
+  const spanY = maxY - minY || 1
+  return rings.map((r) => [(r.cx - minX) / spanX, (r.cy - minY) / spanY])
+}
+
+/** Encodes a paired ring into flat `[x0, y0, dx0, dy0, ...]` deltas for fast frame interpolation. */
+function encodeRingPair(aPts: Point2D[], bPts: Point2D[], count: number): number[] {
+  const p = sampleClosedRing(aPts, count)
+  const q = sampleClosedRing(bPts, count)
+  const offset = bestRingShift(p, q)
+  const coords: number[] = []
+  for (let j = 0; j < count; j++) {
+    const from = p[j]!
+    const to = q[(j + offset) % count]!
+    coords.push(from[0], from[1], to[0] - from[0], to[1] - from[1])
+  }
+  return coords
+}
+
+/** Matches distorted and reference rings for one country and builds morph coordinate arrays. */
+function buildCountryMorphRings(distRaw: Point2D[][], refRaw: Point2D[][]): number[][] {
+  const aRings = distRaw
+    .map(measureMorphRing)
+    .filter((r) => r.pts.length >= 3)
+    .sort((x, y) => y.area - x.area)
+  const bRings = refRaw
+    .map(measureMorphRing)
+    .filter((r) => r.pts.length >= 3)
+    .sort((x, y) => y.area - x.area)
+  if (aRings.length === 0 && bRings.length === 0) return []
+
+  const totalA = aRings.reduce((s, r) => s + r.area, 0) || 1
+  const totalB = bRings.reduce((s, r) => s + r.area, 0) || 1
+  const majorA = aRings.filter((r, idx) => idx < 6 && r.area >= 0.01 * totalA)
+  const majorB = bRings.filter((r, idx) => idx < 6 && r.area >= 0.01 * totalB)
+
+  const usedA = new Set<number>()
+  const usedB = new Set<number>()
+  const pairs: Array<[MorphRingMetric | null, MorphRingMetric | null]> = []
+
+  // Pairs major landmasses (2..6 rings) by normalized relative centroid so swapped area ranks stay aligned.
+  if (majorA.length >= 2 && majorB.length >= 2) {
+    const normA = normalizedMajorCentroids(majorA)
+    const normB = normalizedMajorCentroids(majorB)
+    const candidates: Array<{ i: number; j: number; d2: number }> = []
+    for (let i = 0; i < majorA.length; i++) {
+      for (let j = 0; j < majorB.length; j++) {
+        const dx = normA[i]![0] - normB[j]![0]
+        const dy = normA[i]![1] - normB[j]![1]
+        candidates.push({ i, j, d2: dx * dx + dy * dy })
+      }
+    }
+    candidates.sort((u, v) => u.d2 - v.d2)
+    for (const c of candidates) {
+      if (usedA.has(c.i) || usedB.has(c.j)) continue
+      usedA.add(c.i)
+      usedB.add(c.j)
+      pairs.push([aRings[c.i]!, bRings[c.j]!])
+    }
+  }
+
+  const restA = aRings.filter((_, i) => !usedA.has(i))
+  const restB = bRings.filter((_, j) => !usedB.has(j))
+  const maxRest = Math.max(restA.length, restB.length)
+  for (let k = 0; k < maxRest; k++) {
+    pairs.push([restA[k] ?? null, restB[k] ?? null])
+  }
+
+  const fallbackA = aRings[0] ?? bRings[0]!
+  const fallbackB = bRings[0] ?? aRings[0]!
+  const out: number[][] = []
+  for (const [ra, rb] of pairs) {
+    if (ra && rb) {
+      const bPts = ra.signedArea * rb.signedArea < 0 ? rb.pts.slice().reverse() : rb.pts
+      const maxPerim = Math.max(ra.perimeter, rb.perimeter)
+      const count = Math.min(180, Math.max(6, Math.ceil(maxPerim / 2)))
+      out.push(encodeRingPair(ra.pts, bPts, count))
+    } else if (ra) {
+      const targetPt: Point2D[] = [[fallbackB.cx, fallbackB.cy]]
+      out.push(encodeRingPair(ra.pts, targetPt, 6))
+    } else if (rb) {
+      const startPt: Point2D[] = [[fallbackA.cx, fallbackA.cy]]
+      out.push(encodeRingPair(startPt, rb.pts, 6))
+    }
+  }
+  return out
+}
+
+/** Precomputes ring-paired morph coordinate deltas between distorted and reference maps for all countries. */
+export function prepareWorldWarpMorph(
+  distorted: WorldWarpDisplayCountry[],
+  reference: WorldWarpDisplayCountry[],
+): WorldWarpMorphItem[] {
+  const distById = new Map(distorted.map((c) => [c.id, c.d]))
+  const refById = new Map(reference.map((c) => [c.id, c.d]))
+  const ids = new Set<string>([...distById.keys(), ...refById.keys()])
+  const out: WorldWarpMorphItem[] = []
+  for (const id of ids) {
+    const distortedD = distById.get(id) ?? ''
+    const referenceD = refById.get(id) ?? ''
+    out.push({
+      id,
+      distortedD,
+      referenceD,
+      rings: buildCountryMorphRings(parsePolygonRings(distortedD), parsePolygonRings(referenceD)),
+    })
+  }
+  return out
+}
+
+/** Interpolates a country's precomputed morph rings at eased progress `t` in `[0, 1]` into an SVG path string. */
+export function interpolateWorldWarpMorph(rings: readonly number[][], t: number): string {
+  let d = ''
+  for (const r of rings) {
+    if (r.length < 4) continue
+    for (let i = 0; i < r.length; i += 4) {
+      const x = Math.round((r[i]! + t * r[i + 2]!) * 100) / 100
+      const y = Math.round((r[i + 1]! + t * r[i + 3]!) * 100) / 100
+      d += (i === 0 ? 'M' : 'L') + x + ',' + y
+    }
+    d += 'Z'
+  }
+  return d
 }
 
 /**

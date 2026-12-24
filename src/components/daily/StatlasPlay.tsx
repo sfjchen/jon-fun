@@ -475,6 +475,7 @@ function StatlasGlobe({
   infoStat,
   onCloseInfo,
   focusCamera,
+  onReadyStatChange,
 }: {
   stat: StatlasStatMeta
   ramp: Rgb[]
@@ -485,6 +486,7 @@ function StatlasGlobe({
   infoStat: StatlasStatMeta | null
   onCloseInfo: () => void
   focusCamera: boolean
+  onReadyStatChange?: (readyId: string | null) => void
 }) {
   const statId = stat.id
   const isLocal = Boolean((stat as { group?: unknown }).group) || statId.startsWith('local-')
@@ -523,6 +525,10 @@ function StatlasGlobe({
   const loading = reliefState?.statId !== statId
   const unavailable = reliefState?.statId === statId && reliefState.status === 'error'
   const relief = reliefState?.statId === statId && reliefState.status === 'ready' ? reliefState.relief : null
+
+  useEffect(() => {
+    onReadyStatChange?.(relief ? statId : null)
+  }, [onReadyStatChange, relief, statId])
 
   const cancelNorthMotion = useCallback(() => {
     if (northAnimRef.current) {
@@ -1106,7 +1112,14 @@ function StatlasGlobe({
           <div className="sg-wait" role="alert" style={{ pointerEvents: 'auto' }}>
             <div className="sg-loading">
               <span>Relief data unavailable for this globe.</span>
-              <button type="button" className="sg-tool-btn" onClick={() => setRetryTick((t) => t + 1)}>
+              <button
+                type="button"
+                className="sg-tool-btn"
+                onClick={() => {
+                  setReliefState(null)
+                  setRetryTick((t) => t + 1)
+                }}
+              >
                 Retry
               </button>
             </div>
@@ -1209,6 +1222,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   const isNarrowFold = useNarrowFold()
   const isCompactInfo = useCompactInfo()
   const pendingSync = usePendingSync()
+  const [readyStatId, setReadyStatId] = useState<string | null>(null)
   const savedRef = useRef(initialPicks.length >= STATLAS_ROUNDS)
 
   const openHoverTip = useCallback((mark: HTMLElement, stat: StatlasStatMeta) => {
@@ -1256,8 +1270,39 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   const currentRound = puzzle.rounds[roundIdx]
   const currentPick = picks[roundIdx]
   const answered = currentPick !== undefined
+  const clueReady = !done && !answered && readyStatId === currentRound?.answer.id
   const correctCount = picks.filter((id, i) => id === puzzle.rounds[i]?.answer.id).length
   const score = correctCount * STATLAS_POINTS_PER_ROUND
+
+  const choose = useCallback(
+    (choiceId: string) => {
+      if (picks[roundIdx] !== undefined || !clueReady) return
+      focusNextRef.current = true
+      const nextPicks = [...picks]
+      nextPicks[roundIdx] = choiceId
+      setPicks(nextPicks)
+      setInfoStat(null)
+      setHoverTip(null)
+      setFoldOpen(true)
+
+      try {
+        localStorage.setItem(runKey('statlas', dailyDay, dailyDay), JSON.stringify(nextPicks))
+      } catch {}
+
+      if (nextPicks.length === STATLAS_ROUNDS && nextPicks.every(Boolean) && !savedRef.current) {
+        savedRef.current = true
+        const result = replayStatlas(puzzle.rounds, nextPicks)
+        logResult('statlas', result.score, result.correctCount, dailyDay, {
+          moves: nextPicks,
+          max: STATLAS_MAX_SCORE,
+          solved: result.completed,
+          sourceDate: puzzle.date,
+          puzzleId: String(puzzle.editionId),
+        })
+      }
+    },
+    [clueReady, dailyDay, picks, puzzle.date, puzzle.editionId, puzzle.rounds, roundIdx],
+  )
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -1273,6 +1318,14 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
         return
       }
       if (scoreModalOpen || document.querySelector('[aria-modal="true"]')) return
+      if (!answered && !done && clueReady && !e.repeat && ['1', '2', '3', '4'].includes(e.key)) {
+        const choice = currentRound?.choices[Number(e.key) - 1]
+        if (choice) {
+          e.preventDefault()
+          choose(choice.id)
+        }
+        return
+      }
       const isFocusedControl = !!target?.closest(
         'button, a, [href], input, textarea, select, summary, [role="button"], [contenteditable], [tabindex]:not([tabindex="-1"])',
       )
@@ -1286,7 +1339,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [advanceRound, answered, done, scoreModalOpen, toggleFlat, toggleBorders])
+  }, [advanceRound, answered, choose, clueReady, currentRound, done, scoreModalOpen, toggleFlat, toggleBorders])
 
   // Moves focus into the score dialog when opened, traps Tab/Shift+Tab inside it, and restores focus on close.
   useEffect(() => {
@@ -1357,36 +1410,6 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
     }
   }, [answered, done, foldOpen, isNarrowFold, roundIdx])
 
-  const choose = useCallback(
-    (choiceId: string) => {
-      if (picks[roundIdx] !== undefined) return
-      focusNextRef.current = true
-      const nextPicks = [...picks]
-      nextPicks[roundIdx] = choiceId
-      setPicks(nextPicks)
-      setInfoStat(null)
-      setHoverTip(null)
-      setFoldOpen(true)
-
-      try {
-        localStorage.setItem(runKey('statlas', dailyDay, dailyDay), JSON.stringify(nextPicks))
-      } catch {}
-
-      if (nextPicks.length === STATLAS_ROUNDS && nextPicks.every(Boolean) && !savedRef.current) {
-        savedRef.current = true
-        const result = replayStatlas(puzzle.rounds, nextPicks)
-        logResult('statlas', result.score, result.correctCount, dailyDay, {
-          moves: nextPicks,
-          max: STATLAS_MAX_SCORE,
-          solved: result.completed,
-          sourceDate: puzzle.date,
-          puzzleId: String(puzzle.editionId),
-        })
-      }
-    },
-    [dailyDay, picks, puzzle.date, puzzle.editionId, puzzle.rounds, roundIdx],
-  )
-
   const handleShare = useCallback(async () => {
     const count = score / STATLAS_POINTS_PER_ROUND
     const marks = puzzle.rounds.map((r, i) => (picks[i] === r.answer.id ? '✅' : '❌')).join('')
@@ -1449,6 +1472,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
           infoStat={isCompactInfo ? infoStat : null}
           onCloseInfo={() => setInfoStat(null)}
           focusCamera={!answered && !done}
+          onReadyStatChange={setReadyStatId}
         />
 
         <aside className="sg-side">
@@ -1486,7 +1510,9 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                       const isAnswer = choice.id === currentRound!.answer.id
                       const isPicked = choice.id === currentPick
                       const stateClass = !answered
-                        ? ''
+                        ? clueReady
+                          ? ''
+                          : 'pending'
                         : isAnswer
                           ? 'answered correct'
                           : isPicked
@@ -1497,7 +1523,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
                           <button
                             ref={choiceIdx === 0 ? firstChoiceBtnRef : undefined}
                             type="button"
-                            disabled={answered}
+                            disabled={answered || !clueReady}
                             onClick={() => choose(choice.id)}
                             className="sg-option"
                           >
