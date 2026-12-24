@@ -5499,11 +5499,9 @@
     "/_next/static/chunks/1kq2ilvend9j5.js",
     "/_next/static/chunks/1lvw0gj_lbxbw.js",
     "/_next/static/chunks/1to07xylrpwj8.js",
-    "/_next/static/chunks/1tzxz1caz18t-.js",
     "/_next/static/chunks/1vg70rwwm3qew.js",
     "/_next/static/chunks/1wf2tjamgwgc7.js",
     "/_next/static/chunks/1z6366zlcrrsn.js",
-    "/_next/static/chunks/21weqppnk1v0a.js",
     "/_next/static/chunks/28hwz6d4yc1j-.js",
     "/_next/static/chunks/29pxsldqwlkfn.js",
     "/_next/static/chunks/2bkqy-xkpoisa.js",
@@ -5515,9 +5513,11 @@
     "/_next/static/chunks/2x5ja-hxgx0ng.js",
     "/_next/static/chunks/3-13jy6i-g0o8.js",
     "/_next/static/chunks/39_wwmpb70t_z.js",
+    "/_next/static/chunks/3__8xfl4584wf.js",
     "/_next/static/chunks/3_nq-ktb6zw4x.js",
-    "/_next/static/chunks/3gfov8mb9id9h.js",
+    "/_next/static/chunks/3d6u74q2yhd_w.js",
     "/_next/static/chunks/3h6xwlz758_3k.js",
+    "/_next/static/chunks/3hyn2l9b-ocv-.js",
     "/_next/static/chunks/3kg3br44sq4sh.js",
     "/_next/static/chunks/3wfzw2blyw_ut.js",
     "/_next/static/chunks/4004jotwv7npj.js",
@@ -5526,8 +5526,8 @@
    ],
    "stylesheets": [
     "/_next/static/chunks/0vektctifoqdc.css",
-    "/_next/static/chunks/2m91c-hawqhbv.css",
-    "/_next/static/chunks/3hj0y9yu6u74k.css"
+    "/_next/static/chunks/1kzid13m_7r_u.css",
+    "/_next/static/chunks/2m91c-hawqhbv.css"
    ],
    "cssRules": {
     "/_next/static/chunks/0vektctifoqdc.css": [
@@ -5776,15 +5776,7 @@
      "html[data-app][data-scrolling] :is(.race-glow,.race-beam,.race-streak,.rs-p,.rs-drift,.rs-sway,.rs-spin,.rs-beam,.rs-bre",
      "html[data-page-covered] [data-cover-pause]"
     ],
-    "/_next/static/chunks/2m91c-hawqhbv.css": [
-     ".NKPs4W_avatarGreen",
-     ".NKPs4W_avatarLilac",
-     ".NKPs4W_root",
-     "[data-theme=light] .NKPs4W_avatarGreen",
-     "[data-theme=light] .NKPs4W_avatarLilac",
-     "[data-theme=light] .NKPs4W_root"
-    ],
-    "/_next/static/chunks/3hj0y9yu6u74k.css": [
+    "/_next/static/chunks/1kzid13m_7r_u.css": [
      ".Bz4SWW_root",
      ".T19VSG_className",
      ".T19VSG_variable",
@@ -5820,6 +5812,14 @@
      "@keyframes skin-swing",
      "@media (prefers-reduced-motion:reduce)",
      "[data-theme=light] .Bz4SWW_root"
+    ],
+    "/_next/static/chunks/2m91c-hawqhbv.css": [
+     ".NKPs4W_avatarGreen",
+     ".NKPs4W_avatarLilac",
+     ".NKPs4W_root",
+     "[data-theme=light] .NKPs4W_avatarGreen",
+     "[data-theme=light] .NKPs4W_avatarLilac",
+     "[data-theme=light] .NKPs4W_root"
     ]
    },
    "scriptTokens": {
@@ -7718,8 +7718,8 @@
   "kabloom": {
    "scripts": [
     "/assets/HotRockPlay-CaROBeti.js",
-    "/assets/gamePages-ySDx2YyZ.js",
-    "/assets/index-D1KDlrGS.js",
+    "/assets/gamePages-Cfl5o7Q8.js",
+    "/assets/index-Bl4QKFzl.js",
     "/assets/peek-DEZ2xkdr.js",
     "/assets/refused-BAILBYFy.js",
     "/assets/skins-DFPxNd4S.js",
@@ -10115,7 +10115,7 @@
      "miss",
      "streak"
     ],
-    "/assets/gamePages-ySDx2YyZ.js": [
+    "/assets/gamePages-Cfl5o7Q8.js": [
      "/api/feedback",
      "/api/themes",
      "/api/version",
@@ -10127,7 +10127,7 @@
      "streak",
      "warm"
     ],
-    "/assets/index-D1KDlrGS.js": [
+    "/assets/index-Bl4QKFzl.js": [
      "/api/delete-account",
      "/api/friends",
      "/api/oops",
