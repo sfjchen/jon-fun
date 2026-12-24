@@ -10695,7 +10695,7 @@
   "orbs": {
    "scripts": [
     "/assets/RootErrorBoundary-DPoaHAbD.js",
-    "/assets/main-rJLd1NZa.js"
+    "/assets/main-Ip3tNMpL.js"
    ],
    "stylesheets": [
     "/assets/RootErrorBoundary-DrvIiT43.css",
@@ -11884,7 +11884,7 @@
      "STATS_RELEASE",
      "close"
     ],
-    "/assets/main-rJLd1NZa.js": [
+    "/assets/main-Ip3tNMpL.js": [
      "ACTIVE_TIME_BUCKET_MS",
      "ACTIVE_TIME_CAP_MS",
      "ACTIVE_TIME_MAX_BUCKET",
@@ -13218,7 +13218,7 @@
   },
   "crowdict": {
    "scripts": [
-    "/assets/_game-BwW2FAZz.js",
+    "/assets/_game-CQN62gYN.js",
     "/assets/app-store-badge-Dkw3GkPS.js",
     "/assets/art-BKhbaJKY.js",
     "/assets/card-menu-button-wnU2r4ff.js",
@@ -13226,7 +13226,7 @@
     "/assets/client-Clkx011k.js",
     "/assets/countdown-6cIIxUvx.js",
     "/assets/crowd-tier-ugwoIqhi.js",
-    "/assets/crowdict-daily-DpoCK29T.js",
+    "/assets/crowdict-daily-BJDUDxQ6.js",
     "/assets/dailies-DUYPMVYO.js",
     "/assets/daily-stats-BgwugNbd.js",
     "/assets/draft-entry-DbNXJqop.js",
@@ -13242,7 +13242,7 @@
     "/assets/icons-Bzh9cXBI.js",
     "/assets/identity-DhV2VDgQ.js",
     "/assets/intro-actions-C0UmANhu.js",
-    "/assets/main-DLvwwUgM.js",
+    "/assets/main-DqzuMXep.js",
     "/assets/mascot-C73K4lvX.js",
     "/assets/open-C__P7gXG.js",
     "/assets/party-link-Dh7T62-h.js",
@@ -13254,17 +13254,17 @@
     "/assets/profile-entry-DvRLndmP.js",
     "/assets/result-schema-CYejxHHh.js",
     "/assets/rolldown-runtime-Dw2cE7zH.js",
-    "/assets/route-DxMj-Mto.js",
+    "/assets/route-DeY5WnlA.js",
     "/assets/scoring-pref-CwLIIpji.js",
     "/assets/slot-BFGw4c2N.js",
     "/assets/sound-gate-CPwK0plK.js",
-    "/assets/stage-game-D-x5e7Ln.js",
-    "/assets/stage-toggle-Cd7Klw8a.js",
+    "/assets/stage-game-BuIZDS67.js",
+    "/assets/stage-toggle-CEPju-2n.js",
     "/assets/start-card-frame-bfTaNKAM.js",
     "/assets/theme-toggle-CPp1_OmP.js",
     "/assets/ui-theme-BwGMOGXZ.js",
     "/assets/updates-CE6k3dhq.js",
-    "/assets/use-daily-setup-ChpeSY1y.js",
+    "/assets/use-daily-setup-GfZbdiTf.js",
     "/assets/use-phone-B10Xc1Oz.js",
     "/assets/waitlist-banner-C7yY3wp2.js",
     "/assets/waitlist-link-DzfxIwFv.js"
@@ -13545,7 +13545,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/_game-BwW2FAZz.js": [
+    "/assets/_game-CQN62gYN.js": [
      "/api/site-stats"
     ],
     "/assets/app-store-badge-Dkw3GkPS.js": [],
