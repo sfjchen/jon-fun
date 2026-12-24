@@ -1,15 +1,88 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { siteDay } from '../src/lib/daily'
+import { NOILLIRK_WEIGHTS } from '../src/lib/noillirk'
 import { mockSyncIdentity } from './helpers/sync-identity-mock'
 
-test('the collection opens Crowdict’s native dated player and links to the native Kabloom player', async ({ page }) => {
-  await mockSyncIdentity(page)
-  await page.route('**/api/results**', (route) => {
-    const pathname = new URL(route.request().url()).pathname
-    if (pathname.endsWith('/run')) return route.fulfill({ json: { result: null } })
-    if (pathname.endsWith('/start')) return route.fulfill({ json: { ok: true } })
-    return route.fulfill({ json: { rows: [] } })
+interface InterceptedResult {
+  game: string
+  day: string
+  score: number
+  name?: string | undefined
+  group?: string | undefined
+  stats?: Record<string, unknown> | undefined
+}
+
+interface CrowdictPromptPayload {
+  id: string
+  text: string
+  board?: { canonical: string; band: number }[]
+}
+
+/**
+ * Intercepts and aborts any unexpected non-GET/non-HEAD write before it leaves the browser,
+ * while mocking sync and `/api/results` routes for isolated Crowdict checks.
+ */
+async function setupCrowdictBrowser(
+  page: Page,
+  onResultPost?: (body: InterceptedResult) => void,
+): Promise<{ unmockedWrites: string[]; consoleErrors: string[] }> {
+  const unmockedWrites: string[] = []
+  const consoleErrors: string[] = []
+  page.on('pageerror', (err) => consoleErrors.push(err.message))
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text())
   })
+  // Register the write blocker first so later mock routes handle allowed API endpoints and anything else aborts.
+  await page.route('**/*', async (route) => {
+    const req = route.request()
+    if (req.method() !== 'GET' && req.method() !== 'HEAD') {
+      const pathname = new URL(req.url()).pathname
+      unmockedWrites.push(`${req.method()} ${pathname}`)
+      await route.abort()
+      return
+    }
+    await route.fallback()
+  })
+  await mockSyncIdentity(page)
+  await page.route('**/_vercel/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }),
+  )
+  await page.route('**/api/results**', async (route) => {
+    const req = route.request()
+    const pathname = new URL(req.url()).pathname
+    if (req.method() === 'GET' && pathname === '/api/results') {
+      return route.fulfill({ json: { rows: [] } })
+    }
+    if (req.method() === 'POST') {
+      if (pathname === '/api/results/run') return route.fulfill({ json: { result: null } })
+      if (pathname === '/api/results/start') return route.fulfill({ json: { ok: true } })
+      if (pathname === '/api/results') {
+        const body = req.postDataJSON() as {
+          game: string
+          today: string
+          score: number
+          name?: string
+          group?: string
+          stats?: Record<string, unknown>
+        }
+        onResultPost?.({
+          game: body.game,
+          day: body.today,
+          score: body.score,
+          name: body.name,
+          group: body.group,
+          stats: body.stats,
+        })
+        return route.fulfill({ json: { ok: true } })
+      }
+    }
+    await route.fallback()
+  })
+  return { unmockedWrites, consoleErrors }
+}
+
+test('the collection opens Crowdict’s native dated player and links to the native Kabloom player', async ({ page }) => {
+  const { unmockedWrites } = await setupCrowdictBrowser(page)
   await page.clock.install({ time: new Date('2026-12-19T12:00:00-08:00') })
   await page.goto('/games/daily-collection')
   await expect(page.getByRole('link', { name: 'Kabloom', exact: true })).toHaveAttribute('href', '/games/kabloom')
@@ -29,6 +102,7 @@ test('the collection opens Crowdict’s native dated player and links to the nat
   await expect(page).toHaveURL(/\/games\/noillirk$/)
   await expect(page.getByText('Daily #66', { exact: true })).toBeVisible()
   await expect(page.getByText('Classic Crowd · 2026-12-19')).toBeVisible()
+  expect(unmockedWrites).toEqual([])
 })
 
 for (const viewport of [
@@ -42,41 +116,12 @@ for (const viewport of [
     await context.grantPermissions(['clipboard-read', 'clipboard-write'])
     const page = await context.newPage()
     try {
-      await mockSyncIdentity(page)
-      await page.route('**/_vercel/**', (route) =>
-        route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }),
-      )
-      const posted: { game: string; day: string; score: number; stats?: Record<string, unknown> }[] = []
-      const unmockedWrites: string[] = []
-      const consoleErrors: string[] = []
-      page.on('pageerror', (err) => consoleErrors.push(err.message))
-      page.on('console', (msg) => {
-        if (msg.type() === 'error') consoleErrors.push(msg.text())
-      })
-      page.on('request', (req) => {
-        if (req.method() !== 'GET') {
-          const pathname = new URL(req.url()).pathname
-          if (!pathname.startsWith('/api/results') && !pathname.startsWith('/api/sync/')) {
-            unmockedWrites.push(`${req.method()} ${pathname}`)
-          }
-        }
-      })
+      const posted: InterceptedResult[] = []
+      const { unmockedWrites, consoleErrors } = await setupCrowdictBrowser(page, (result) => posted.push(result))
 
       await page.addInitScript(() =>
         localStorage.setItem('sfjc_player', JSON.stringify({ name: 'zzqa-test', group: 'zzqa-test' })),
       )
-      await page.route('**/api/results**', async (route) => {
-        const req = route.request()
-        const pathname = new URL(req.url()).pathname
-        if (pathname.endsWith('/run')) return route.fulfill({ json: { result: null } })
-        if (pathname.endsWith('/start')) return route.fulfill({ json: { ok: true } })
-        if (req.method() === 'POST') {
-          const body = req.postDataJSON()
-          posted.push({ game: body.game, day: body.today, score: body.score, stats: body.stats })
-          return route.fulfill({ json: { ok: true } })
-        }
-        return route.fulfill({ json: { rows: [] } })
-      })
 
       await page.clock.install({ time: new Date('2026-12-19T12:00:00-08:00') })
       await page.goto('/games/noillirk?d=2026-12-19')
@@ -196,12 +241,11 @@ for (const viewport of [
       const freshContext = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } })
       try {
         const freshPage = await freshContext.newPage()
-        await mockSyncIdentity(freshPage)
-        await freshPage.route('**/api/results**', (route) => {
-          const pathname = new URL(route.request().url()).pathname
-          if (pathname.endsWith('/run')) return route.fulfill({ json: { result: null } })
-          return route.fulfill({ json: { rows: [] } })
-        })
+        const freshPosted: InterceptedResult[] = []
+        const { unmockedWrites: freshWrites, consoleErrors: freshErrors } = await setupCrowdictBrowser(
+          freshPage,
+          (result) => freshPosted.push(result),
+        )
         const editionRespPromise = freshPage.waitForResponse(
           (res) => res.url().includes('/api/daily/noillirk?d=2026-12-19') && res.request().method() === 'GET',
         )
@@ -224,9 +268,139 @@ for (const viewport of [
         await expect(freshPage.getByText('Daily #66', { exact: true })).toBeVisible()
         await expect(freshPage.getByText('Classic Crowd · 2026-12-19')).toBeVisible()
         await expect(freshPage.getByRole('button', { name: /Play Solo · Start Climb/ })).toBeVisible()
+        expect(freshPosted).toEqual([])
+        expect(freshWrites).toEqual([])
+        expect(freshErrors).toEqual([])
       } finally {
         await freshContext.close()
       }
+    } finally {
+      await context.close()
+    }
+  })
+
+  test(`Crowdict #71 (${viewport.name}) awards 2,500 points and 14.0 km across all multipliers, intercepts one result, and shares dated text without answers`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } })
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    const page = await context.newPage()
+    try {
+      const posted: InterceptedResult[] = []
+      const { unmockedWrites, consoleErrors } = await setupCrowdictBrowser(page, (result) => posted.push(result))
+
+      await page.addInitScript(() =>
+        localStorage.setItem('sfjc_player', JSON.stringify({ name: 'zzqa-test', group: 'zzqa-test' })),
+      )
+      await page.clock.install({ time: new Date('2026-12-24T12:00:00-08:00') })
+
+      const editionRespPromise = page.waitForResponse(
+        (res) => res.url().includes('/api/daily/noillirk?d=2026-12-24') && res.request().method() === 'GET',
+      )
+      await page.goto('/games/noillirk?d=2026-12-24')
+      const editionResp = await editionRespPromise
+      expect(editionResp.ok()).toBe(true)
+      const editionBody = (await editionResp.json()) as {
+        day: string
+        sourceDate: string
+        puzzle: { editionId: number; prompts: CrowdictPromptPayload[] }
+      }
+      expect(editionBody.day).toBe('2026-12-24')
+      expect(editionBody.sourceDate).toBe('2026-12-24')
+      expect(editionBody.puzzle.editionId).toBe(71)
+      expect(editionBody.puzzle.prompts).toHaveLength(10)
+
+      const topAnswers = editionBody.puzzle.prompts.map((p) => {
+        const top = p.board?.find((b) => b.band === 4)?.canonical
+        expect(top).toBeTruthy()
+        return top!
+      })
+
+      await expect(page.getByText('Daily #71', { exact: true })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Crowdict', exact: true }).first()).toBeVisible()
+      await expect(page.getByText('Classic Crowd · 2026-12-24')).toBeVisible()
+      await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 500)
+      await page.getByRole('button', { name: /Play Solo · Start Climb/ }).click()
+
+      for (let i = 0; i < 10; i++) {
+        const prompt = editionBody.puzzle.prompts[i]!
+        const weight = NOILLIRK_WEIGHTS[i]!
+        const expectedPts = 100 * weight
+
+        await expect(page.getByText(`Question ${i + 1} of 10 · ${weight}×`)).toBeVisible()
+        await expect(page.getByRole('heading', { name: prompt.text })).toBeVisible()
+
+        await page.getByPlaceholder('What would most people say?').fill(topAnswers[i]!)
+        await page.getByRole('button', { name: 'Submit answer', exact: true }).click()
+
+        const continueBtn = page.getByRole('button', { name: 'Continue', exact: true })
+        if (await continueBtn.isVisible().catch(() => false)) await continueBtn.click()
+
+        await expect(page.getByRole('heading', { name: '#1 ON THE BOARD', exact: true })).toBeVisible()
+        await expect(page.getByText(`+${expectedPts} pts (100 × ${weight}×)`)).toBeVisible()
+
+        if (i < 9) {
+          await page.getByRole('button', { name: 'Next', exact: true }).click()
+        } else {
+          await page.getByRole('button', { name: 'See results', exact: true }).click()
+        }
+      }
+
+      await expect(page.getByTestId('climb-final-altitude')).toHaveText('14.0 km')
+      await expect(page.getByText('The Jet Stream', { exact: true })).toBeVisible()
+      await expect(page.getByText('Mind Reader', { exact: true })).toBeVisible()
+      await expect(page.getByText('2,500 points · 10 #1 answers')).toBeVisible()
+
+      await expect.poll(() => posted.length).toBe(1)
+      expect(posted).toHaveLength(1)
+      expect(posted[0]).toMatchObject({
+        game: 'noillirk',
+        day: '2026-12-24',
+        name: 'Zzqa-test',
+        group: 'zzqa-test',
+        score: 2500,
+        stats: {
+          max: 2500,
+          solved: true,
+          sourceDate: '2026-12-24',
+        },
+      })
+
+      await page.getByRole('button', { name: 'Share', exact: true }).click()
+      await expect(page.getByRole('button', { name: 'Copied!', exact: true })).toBeVisible()
+      const plainShare = await page.evaluate(() => navigator.clipboard.readText())
+      expect(plainShare).toContain('Crowdict #71 · 14.0 km')
+      expect(plainShare).toContain('The Jet Stream')
+      expect(plainShare).toContain('🟡🟡🟡🟡🟡🟡🟡🟡🟡🟡')
+      expect(plainShare).toContain('Mind Reader')
+      expect(plainShare).toContain('sfjc.dev/games/noillirk?d=2026-12-24')
+      expect(plainShare).not.toContain('Noillirk')
+      for (const answer of topAnswers) {
+        expect(plainShare).not.toContain(answer)
+      }
+      for (const prompt of editionBody.puzzle.prompts) {
+        expect(plainShare).not.toContain(prompt.text)
+      }
+
+      await page.getByRole('button', { name: 'Share dated edition', exact: true }).click()
+      await expect(page.getByRole('button', { name: 'Edition copied!', exact: true })).toBeVisible()
+      const datedShare = await page.evaluate(() => navigator.clipboard.readText())
+      expect(datedShare).toContain('Play Crowdict #71 (2026-12-24):')
+      expect(datedShare).toContain('Crowdict #71 · 14.0 km')
+      expect(datedShare).toContain('sfjc.dev/games/noillirk?d=2026-12-24')
+      expect(datedShare).not.toContain('Noillirk')
+      for (const answer of topAnswers) {
+        expect(datedShare).not.toContain(answer)
+      }
+      for (const prompt of editionBody.puzzle.prompts) {
+        expect(datedShare).not.toContain(prompt.text)
+      }
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      expect(overflow).toBeLessThanOrEqual(0)
+      expect(posted).toHaveLength(1)
+      expect(unmockedWrites).toEqual([])
+      expect(consoleErrors).toEqual([])
     } finally {
       await context.close()
     }

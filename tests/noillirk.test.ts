@@ -1279,9 +1279,11 @@ test('Noillirk replays prior nonempty accepted lists and prompt-only versions id
       prompts: todayPuzzle.prompts.map((p, idx) => ({ ...p, id: `po-${idx}` })),
     },
   }
+  const po0Version = crowdictBoardVersion(promptOnly64.payload.prompts)
   let poStage: 'none' | 'res1' | 'res2' | 'upgraded' = 'none'
 
   t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith(`/crowdict/2026-12-17.${po0Version}.json`)) return Response.json(promptOnly64)
     if (url.endsWith('/crowdict/2026-12-17.json')) {
       return Response.json(poStage === 'upgraded' ? upgraded64 : promptOnly64)
     }
@@ -1303,7 +1305,8 @@ test('Noillirk replays prior nonempty accepted lists and prompt-only versions id
     return new Response(null, { status: 404 })
   })
 
-  const po0 = await noillirkForDay('2026-12-17')
+  await assert.rejects(noillirkForDay('2026-12-17'), /scoring data.*unavailable/)
+  assert.equal((await noillirkForDay('2026-12-17', po0Version)).boardVersion, po0Version)
   poStage = 'res1'
   const po1 = await noillirkForDay('2026-12-17')
   poStage = 'res2'
@@ -1311,7 +1314,7 @@ test('Noillirk replays prior nonempty accepted lists and prompt-only versions id
   poStage = 'upgraded'
   const po3 = await noillirkForDay('2026-12-17')
 
-  assert.equal(new Set([po0.boardVersion, po1.boardVersion, po2.boardVersion, po3.boardVersion]).size, 4)
+  assert.equal(new Set([po0Version, po1.boardVersion, po2.boardVersion, po3.boardVersion]).size, 4)
 
   const sableAnswers: (string | null)[] = ['Sable', ...Array(9).fill(null)]
   const minkAnswers: (string | null)[] = ['Mink', ...Array(9).fill(null)]
@@ -1321,7 +1324,7 @@ test('Noillirk replays prior nonempty accepted lists and prompt-only versions id
         '2026-12-17',
         noillirkVerifier.moves.parse({
           answers: sableAnswers,
-          boardVersion: po0.boardVersion,
+          boardVersion: po0Version,
           matcherVersion: 2,
         }) as never,
         {},
@@ -2173,5 +2176,162 @@ test('Noillirk scores confirmed off-board answers at 10 x weight across rounds (
   assert.deepEqual(serverReplay, {
     score: 100,
     stats: { n: 10, max: 2500, solved: true, sourceDate: '2026-12-23', puzzleId: '70' },
+  })
+})
+
+test('Noillirk #1 prompt-only archive returns 503 no-store during results outage, loads on retry, and preserves pinned replay', async (t) => {
+  const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const prevRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test-key'
+  t.after(() => {
+    clearNoillirkVersionCache()
+    if (prevUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = prevUrl
+    if (prevRoleKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevRoleKey
+  })
+
+  const archive1 = {
+    format: 'publisher-edition/v1' as const,
+    game: 'crowdict' as const,
+    editionId: 1,
+    sourceDate: '2026-10-15',
+    sourceUrl: 'https://crowdict.com/archive/1',
+    payload: {
+      prompts: [
+        { id: 'irish-county', text: 'Name a county of Ireland' },
+        { id: 'greek-god', text: 'Name a god or goddess from Greek mythology' },
+        { id: 'shakespeare-play', text: 'Name a play by Shakespeare' },
+        { id: 'super-bowl-mvp', text: 'Name a Super Bowl MVP' },
+        { id: 'spirit', text: 'Name a type of spirit or liquor' },
+        { id: 'brass-woodwind-instrument', text: 'Name a wind instrument (brass or woodwind)' },
+        { id: 'cloud-or-weather-term', text: 'Name a type of cloud or a weather phenomenon' },
+        { id: 'nyc-neighborhood', text: 'Name a neighborhood in New York City' },
+        { id: 'us-state-capital', text: 'Name the capital city of a US state' },
+        { id: 'blood-or-heart-term', text: 'Name a part of the human heart or circulatory system' },
+      ],
+    },
+  }
+  const results1 = {
+    date: '2026-10-15',
+    number: 1,
+    players: 6619,
+    prompts: archive1.payload.prompts.map((p, idx) => ({
+      ...p,
+      top: [
+        {
+          name: idx === 0 ? 'Dublin' : idx === 1 ? 'Zeus' : idx === 2 ? 'Romeo and Juliet' : `Top-${idx}`,
+          count: 3000,
+          share: 75,
+        },
+      ],
+      once: idx === 2 ? 'Antony and Cleopatra' : `Once-${idx}`,
+    })),
+  }
+  const rawPromptOnlyVersion = crowdictBoardVersion(archive1.payload.prompts)
+
+  const rows = new Map<string, unknown>()
+  t.mock.method(supabaseAdmin, 'from', (table: string) => {
+    assert.equal(table, 'daily_game_content')
+    let gameKey = ''
+    let sourceDay = ''
+    const query = {
+      select() {
+        return query
+      },
+      eq(field: string, value: string) {
+        if (field === 'game') gameKey = value
+        if (field === 'source_day') sourceDay = value
+        return query
+      },
+      async maybeSingle() {
+        const payload = rows.get(`${gameKey}:${sourceDay}`)
+        return { data: payload ? { payload } : null, error: null }
+      },
+      async upsert(row: { game: string; source_day: string; payload: unknown }) {
+        const key = `${row.game}:${row.source_day}`
+        if (!rows.has(key)) rows.set(key, row.payload)
+        return { error: null }
+      },
+    }
+    return query
+  })
+
+  let resultsOutage = true
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-10-15.json')) return Response.json(archive1)
+    if (url.endsWith('/api/results/2026-10-15')) {
+      return resultsOutage ? new Response(null, { status: 503 }) : Response.json(results1)
+    }
+    return new Response(null, { status: 404 })
+  })
+
+  clearNoillirkVersionCache()
+  // Fresh request during results 503 must fail with 503 + no-store and persist nothing.
+  const outageRes = await noillirkRouteGet(new Request('http://localhost/api/daily/noillirk?d=2026-10-15'))
+  assert.equal(outageRes.status, 503)
+  assert.equal(outageRes.headers.get('cache-control'), 'no-store')
+  assert.equal(rows.size, 0)
+
+  // Old save pinned to the prompt-only boardVersion still opens and replays cleanly during the outage.
+  const pinnedOldRes = await noillirkRouteGet(
+    new Request(`http://localhost/api/daily/noillirk?d=2026-10-15&v=${rawPromptOnlyVersion}`),
+  )
+  assert.equal(pinnedOldRes.status, 200)
+  const pinnedOldBody = (await pinnedOldRes.json()) as { puzzle: { boardVersion: string } }
+  assert.equal(pinnedOldBody.puzzle.boardVersion, rawPromptOnlyVersion)
+  const oldSaveScore = await noillirkVerifier.check(
+    '2026-10-15',
+    noillirkVerifier.moves.parse({
+      answers: ['Dublin', ...Array(9).fill(null)],
+      boardVersion: rawPromptOnlyVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof oldSaveScore === 'object' ? oldSaveScore.score : -1, 0)
+
+  // Once Crowdict's results return, retrying the fresh request succeeds with scorable answers on all 10 prompts.
+  resultsOutage = false
+  clearNoillirkVersionCache()
+  const recoveredRes = await noillirkRouteGet(new Request('http://localhost/api/daily/noillirk?d=2026-10-15'))
+  assert.equal(recoveredRes.status, 200)
+  const recoveredBody = (await recoveredRes.json()) as {
+    day: string
+    sourceDate: string
+    puzzle: {
+      editionId: number
+      boardVersion: string
+      prompts: Parameters<typeof noillirkEditionCoverage>[0]
+    }
+  }
+  assert.equal(recoveredBody.day, '2026-10-15')
+  assert.equal(recoveredBody.sourceDate, '2026-10-15')
+  assert.equal(recoveredBody.puzzle.editionId, 1)
+  assert.equal(recoveredBody.puzzle.prompts.length, 10)
+  assert.ok(recoveredBody.puzzle.prompts.every((p) => (p.top?.length ?? 0) > 0))
+
+  // Pinned replay against the recovered boardVersion stays deterministic even across cold restarts and later outages.
+  const answers: (string | null)[] = ['Dublin', null, 'Antony and Cleopatra', ...Array(7).fill(null)]
+  const expectedScore = 100 + 20 // Round 1 #1 (100 * 1x) + Round 3 off-board once (10 * 2x)
+  resultsOutage = true
+  clearNoillirkVersionCache()
+  const pinnedRecoveredRes = await noillirkRouteGet(
+    new Request(`http://localhost/api/daily/noillirk?d=2026-10-15&v=${recoveredBody.puzzle.boardVersion}`),
+  )
+  assert.equal(pinnedRecoveredRes.status, 200)
+  const pinnedVerified = await noillirkVerifier.check(
+    '2026-10-15',
+    noillirkVerifier.moves.parse({
+      answers,
+      boardVersion: recoveredBody.puzzle.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.deepEqual(pinnedVerified, {
+    score: expectedScore,
+    stats: { n: 10, max: 2500, solved: true, sourceDate: '2026-10-15', puzzleId: '1' },
   })
 })

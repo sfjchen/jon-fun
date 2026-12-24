@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
 import { validDay } from '@/lib/daily'
-import { noillirkPromptScoreSpec } from '@/lib/noillirk'
+import { noillirkEditionCoverage, noillirkPromptScoreSpec } from '@/lib/noillirk'
 import {
   crowdictEdition,
   validatePublisherEdition,
@@ -75,6 +75,11 @@ async function readVersionedEdition(day: string, version: string) {
 /** Tells whether every prompt in a sheet lacks captured boards and top-5 entries. */
 function isPromptOnlyEdition(parsed: CrowdictEdition): boolean {
   return parsed.prompts.every((p) => !p.board?.length && !p.top?.length)
+}
+
+/** Tells whether a sheet contains at least one scorable board or confirmed off-board answer. */
+function hasScorableAnswers(parsed: CrowdictEdition): boolean {
+  return noillirkEditionCoverage(parsed.prompts).totalEntries > 0
 }
 
 /** Extracts string entries from an optional `accepted` list on a Crowdict prompt. */
@@ -282,6 +287,9 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
 
   if (!requestedVersion) {
     const filled = await withLiveResults(day, parsed)
+    if (promptOnly && !hasScorableAnswers(filled)) {
+      throw new Error(`Noillirk scoring data for ${day} is temporarily unavailable`)
+    }
     const boardVersion = crowdictBoardVersion(filled.prompts)
     const snapshot: NoillirkVersionRecord = {
       date: edition.sourceDate,
