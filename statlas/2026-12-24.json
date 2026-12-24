@@ -1,0 +1,362 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 27,
+  "sourceDate": "2026-12-24",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "local-grows-olea-europaea",
+          "name": "Where the olive tree grows wild",
+          "definition": "Percentage of the land within 350 km in a botanical region where Olea europaea is native. Places it was brought to do not count.",
+          "legend": [
+            "0%",
+            "100%"
+          ],
+          "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+          "licence": "CC BY 3.0",
+          "group": "plants"
+        },
+        "choices": [
+          {
+            "id": "local-suitable-peanut",
+            "name": "Suitability for growing peanut",
+            "definition": "How well local conditions suit this crop according to the 2024 model. A high score does not mean the crop is grown here. Places without data stay flat.",
+            "legend": [
+              "0",
+              "1"
+            ],
+            "source": "Wang and Dong, Global crop suitability",
+            "licence": "CC BY 4.0",
+            "group": "earth"
+          },
+          {
+            "id": "names-ovac",
+            "name": "Towns ending in -ovac or -ovci",
+            "definition": "Share of the towns and villages within about 50 km whose names end in -ovac or -ovci.",
+            "legend": [
+              "0% of towns",
+              "8.7% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "local-plants-oxalis",
+            "name": "Wood sorrel species",
+            "definition": "How many species of the genus Oxalis are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "35 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          },
+          {
+            "id": "local-grows-olea-europaea",
+            "name": "Where the olive tree grows wild",
+            "definition": "Percentage of the land within 350 km in a botanical region where Olea europaea is native. Places it was brought to do not count.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "local-power-ws10m-min-avg",
+          "name": "Average calmest wind of the day",
+          "definition": "The average of each day’s lowest wind speed at 10 m. Based on 2001–2020 averages.",
+          "legend": [
+            "0.01 m/s or less",
+            "0.36 m/s or more"
+          ],
+          "source": "NASA POWER MERRA-2",
+          "licence": "NASA open data",
+          "group": "earth"
+        },
+        "choices": [
+          {
+            "id": "local-range-alces-alces",
+            "name": "Moose range",
+            "definition": "Percentage of land within 350 km in the mapped range of Alces alces. This measures range, not abundance. Places without data stay flat.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "Faurby et al., PHYLACINE 1.2",
+            "licence": "CC0",
+            "group": "wildlife",
+            "focus": {
+              "lat": 72.9,
+              "lon": 121.5
+            }
+          },
+          {
+            "id": "local-power-ws10m-min-avg",
+            "name": "Average calmest wind of the day",
+            "definition": "The average of each day’s lowest wind speed at 10 m. Based on 2001–2020 averages.",
+            "legend": [
+              "0.01 m/s or less",
+              "0.36 m/s or more"
+            ],
+            "source": "NASA POWER MERRA-2",
+            "licence": "NASA open data",
+            "group": "earth"
+          },
+          {
+            "id": "local-near-ski-slope",
+            "name": "Distance to a downhill ski slope",
+            "definition": "Straight-line distance to the nearest downhill ski slope.",
+            "legend": [
+              "0 km",
+              "3,100 km or more"
+            ],
+            "source": "OpenStreetMap contributors",
+            "licence": "ODbL",
+            "group": "distance"
+          },
+          {
+            "id": "population-growth-2000-2025",
+            "name": "Population growth from 2000 to 2025",
+            "definition": "How many times more people live within about 40 km in 2025 than in 2000.",
+            "legend": [
+              "0.84 times",
+              "2.2 times"
+            ],
+            "source": "GHSL GHS-POP 2000 and 2025, European Commission JRC",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "local-plants-picea",
+          "name": "Spruce species",
+          "definition": "How many species of the genus Picea are native to each botanical region: a country, or a state or province of a large one.",
+          "legend": [
+            "0 species",
+            "5 species or more"
+          ],
+          "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+          "licence": "CC BY 3.0",
+          "group": "plants"
+        },
+        "choices": [
+          {
+            "id": "local-near-eclipse-2038",
+            "name": "Distance to the 2038 total solar eclipse path",
+            "definition": "Straight-line distance to the path of totality on 26 December 2038, where the Moon will cover the whole Sun.",
+            "legend": [
+              "0 km",
+              "11,000 km or more"
+            ],
+            "source": "Eclipse Predictions by Fred Espenak, NASA’s GSFC",
+            "licence": "free to use with credit",
+            "group": "distance"
+          },
+          {
+            "id": "local-plants-picea",
+            "name": "Spruce species",
+            "definition": "How many species of the genus Picea are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "5 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          },
+          {
+            "id": "local-near-above-3000",
+            "name": "Distance to land above 3,000 m",
+            "definition": "Straight-line distance to land above 3,000 m. Measured from the centres of half-degree cells.",
+            "legend": [
+              "0 km",
+              "2,700 km or more"
+            ],
+            "source": "NOAA ETOPO1",
+            "licence": "Public domain",
+            "group": "distance"
+          },
+          {
+            "id": "climate-ice-cap",
+            "name": "Land with an ice cap climate",
+            "definition": "Share of the land with a ice cap (EF): no month above freezing climate in the Köppen-Geiger classification, 1981-2010.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "CHELSA V2.1 (kg0), Köppen-Geiger",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "local-crowd-1000",
+          "name": "People within 1,000 km",
+          "definition": "Residents within 1,000 km in 2025, estimated on a half-degree grid.",
+          "legend": [
+            "0 million",
+            "832 million or more"
+          ],
+          "source": "European Commission JRC, GHS-POP 2025",
+          "licence": "CC BY 4.0",
+          "group": "earth"
+        },
+        "choices": [
+          {
+            "id": "local-range-arvicola-amphibius",
+            "name": "Water vole range",
+            "definition": "Percentage of land within 350 km in the mapped range of Arvicola amphibius. This measures range, not abundance.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "Faurby et al., PHYLACINE 1.2",
+            "licence": "CC0",
+            "group": "wildlife",
+            "focus": {
+              "lat": 58.8,
+              "lon": 51.3
+            }
+          },
+          {
+            "id": "local-crowd-1000",
+            "name": "People within 1,000 km",
+            "definition": "Residents within 1,000 km in 2025, estimated on a half-degree grid.",
+            "legend": [
+              "0 million",
+              "832 million or more"
+            ],
+            "source": "European Commission JRC, GHS-POP 2025",
+            "licence": "CC BY 4.0",
+            "group": "earth"
+          },
+          {
+            "id": "local-plants-primula",
+            "name": "Primrose species",
+            "definition": "How many species of the genus Primula are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "30 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          },
+          {
+            "id": "local-near-g7",
+            "name": "Distance to a G7 country",
+            "definition": "Straight-line distance to the nearest G7 country. Canada, France, Germany, Italy, Japan, the United Kingdom and the United States.",
+            "legend": [
+              "0 km",
+              "5,900 km or more"
+            ],
+            "source": "Natural Earth and Wikidata",
+            "licence": "public domain",
+            "group": "distance"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "local-near-seven-summits",
+          "name": "Distance to a Seven Summits mountain",
+          "definition": "Straight-line distance to the nearest Seven Summits mountain. The highest mountain of each continent, with Puncak Jaya for Oceania.",
+          "legend": [
+            "0 km",
+            "5,000 km or more"
+          ],
+          "source": "Wikidata",
+          "licence": "",
+          "group": "distance"
+        },
+        "choices": [
+          {
+            "id": "local-plants-pistacia",
+            "name": "Wild pistachio species",
+            "definition": "How many species of the genus Pistacia are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "4 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          },
+          {
+            "id": "local-near-statue-of-liberty",
+            "name": "Distance to the Statue of Liberty",
+            "definition": "Straight-line distance to the Statue of Liberty.",
+            "legend": [
+              "0 km",
+              "16,500 km or more"
+            ],
+            "source": "Wikidata",
+            "licence": "CC0",
+            "group": "distance"
+          },
+          {
+            "id": "local-diversity-cr",
+            "name": "Critically endangered mammal species",
+            "definition": "Number of critically endangered mammal species whose mapped ranges include this place, using the atlas classifications. Excludes humans and marine mammals. Places without data stay flat.",
+            "legend": [
+              "0 species",
+              "2 species or more"
+            ],
+            "source": "Faurby et al., PHYLACINE 1.2",
+            "licence": "CC0",
+            "group": "wildlife",
+            "focus": {
+              "lat": -1.2,
+              "lon": 41.1
+            }
+          },
+          {
+            "id": "local-near-seven-summits",
+            "name": "Distance to a Seven Summits mountain",
+            "definition": "Straight-line distance to the nearest Seven Summits mountain. The highest mountain of each continent, with Puncak Jaya for Oceania.",
+            "legend": [
+              "0 km",
+              "5,000 km or more"
+            ],
+            "source": "Wikidata",
+            "licence": "",
+            "group": "distance"
+          }
+        ]
+      }
+    ]
+  }
+}
