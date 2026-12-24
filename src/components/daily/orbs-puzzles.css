@@ -2388,6 +2388,43 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+@media not (max-width: 600px) {
+  [data-puzzle-id='in-good-spirits-iii'] .cat-tappable {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  [data-puzzle-id='in-good-spirits-iii'] .cat-tappable .cat-text {
+    align-self: center;
+    padding-bottom: 1rem;
+  }
+  [data-puzzle-id='in-good-spirits-iii'] .cat-popover {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  [data-puzzle-id='in-good-spirits-iii'] .cat-btn-with-count {
+    align-items: stretch;
+  }
+  [data-puzzle-id='in-good-spirits-iii'] .cat-btn {
+    min-height: 2.75rem;
+  }
+  [data-puzzle-id='in-good-spirits-iii'] .cat-btn-content {
+    flex-direction: row;
+    gap: 0.375rem;
+  }
+}
+@media (not (max-width: 600px)) and (max-width: 660px) {
+  [data-puzzle-id='in-good-spirits-iii'] .cat-btn {
+    padding-inline: 0.25rem;
+  }
+}
+@media (max-width: 600px) {
+  [data-puzzle-id='in-good-spirits-iii'] .cat-list-cards .cat-popover-wide .cat-btn-content {
+    font-size: var(--text-sm);
+  }
+}
+
 [data-puzzle-id='in-plane-sight'] .tile-header-explanation > p:nth-child(2) {
   display: none;
 }
