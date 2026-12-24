@@ -948,7 +948,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   if (!started) {
     const rankedRun = firstMode ? completedRuns[firstMode] : null
     return (
-      <div className="wh-menu-stage -mx-4 flex min-h-[calc(100dvh-6.25rem)] flex-col justify-between px-4 pt-3 pb-4 sm:px-6 sm:pt-4 sm:pb-6">
+      <div className="wh-menu-stage -mx-4 flex min-h-[min(calc(100dvh-10.75rem),470px)] flex-col justify-between px-4 pt-2.5 pb-3 sm:min-h-[min(calc(100dvh-10.5rem),630px)] sm:px-6 sm:pt-4 sm:pb-5">
         <WonderhopMenuScene />
 
         <div className="relative z-10 mx-auto flex w-full max-w-[580px] flex-wrap items-center justify-between gap-2">
@@ -974,14 +974,17 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
           )}
         </div>
 
-        <div aria-hidden="true" className="min-h-[112px] flex-1 sm:min-h-[168px]" />
+        <div aria-hidden="true" className="min-h-[56px] flex-1 sm:min-h-[136px]" />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[420px] flex-col gap-2.5 sm:max-w-[580px] sm:gap-3">
+        <div className="relative z-10 mx-auto flex w-full max-w-[420px] flex-col gap-2 sm:max-w-[580px] sm:gap-3">
           <div className="flex items-baseline justify-between gap-2 px-0.5">
-            <h2 className="wh-pixel wh-menu-title text-2xl font-bold tracking-wider text-[#f1e6cc] uppercase sm:text-3xl">
+            <h2 className="wh-pixel wh-menu-title text-xl font-bold tracking-wider whitespace-nowrap text-[#f1e6cc] uppercase sm:text-3xl">
               Today&apos;s games
             </h2>
-            <span className="text-[11px] drop-shadow-[0_1px_2px_#000] sm:text-xs" style={{ color: 'var(--creme)' }}>
+            <span
+              className="text-[11px] whitespace-nowrap drop-shadow-[0_1px_2px_#000] sm:text-xs"
+              style={{ color: 'var(--creme)' }}
+            >
               7 hops · 30s (40s Abyss)
             </span>
           </div>
@@ -1068,19 +1071,24 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
               onClick={() => void copyDayShare()}
               className={
                 playedCount > 0
-                  ? 'wh-btn wh-btn-or inline-flex min-h-9 flex-1 items-center justify-center gap-2 sm:flex-initial'
-                  : 'wh-btn wh-btn-discret inline-flex min-h-9 flex-1 items-center justify-center gap-2 sm:flex-initial'
+                  ? 'wh-btn wh-btn-or wh-day-share-btn inline-flex min-h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap sm:flex-initial'
+                  : 'wh-btn wh-btn-discret wh-day-share-btn inline-flex min-h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap sm:flex-initial'
               }
             >
               <PixelShareIcon size={14} />
               <span>
-                {copiedTarget === 'day'
-                  ? 'Copied my day!'
-                  : copyFailedTarget === 'day'
-                    ? 'Copy failed — see below'
-                    : playedCount > 0
-                      ? 'Share my day (S)'
-                      : 'Play a direction to share'}
+                {copiedTarget === 'day' ? (
+                  'Copied my day!'
+                ) : copyFailedTarget === 'day' ? (
+                  'Copy failed — see below'
+                ) : playedCount > 0 ? (
+                  'Share my day (S)'
+                ) : (
+                  <>
+                    <span className="sm:hidden">Play to share</span>
+                    <span className="hidden sm:inline">Play a direction to share</span>
+                  </>
+                )}
               </span>
             </button>
           </div>

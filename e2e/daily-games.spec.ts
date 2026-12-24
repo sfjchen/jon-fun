@@ -738,34 +738,45 @@ test('Pyralinks keeps Enter on focused controls from guessing, supports keyboard
         expect(await tileButtons.nth(8).innerText()).toBe(beforeTap7)
       }
 
-      // Enter on Zoom in and Zoom out adjusts zoom without spending a guess
+      // Enter and Space on Zoom controls adjust zoom without spending a guess
       const zoomIn = page.getByRole('button', { name: 'Zoom in', exact: true })
       await zoomIn.focus()
       await zoomIn.press('Enter')
       await expect(board).toHaveAttribute('data-zoom', '1.200')
       await expect(page.getByText('Guesses 0/4')).toBeVisible()
 
+      await zoomIn.press('Space')
+      await expect(board).toHaveAttribute('data-zoom', '1.400')
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
+
       const zoomOut = page.getByRole('button', { name: 'Zoom out', exact: true })
       await zoomOut.focus()
       await zoomOut.press('Enter')
-      await expect(board).toHaveAttribute('data-zoom', '1.000')
-      await expect(page.getByText('Guesses 0/4')).toBeVisible()
-
-      await zoomIn.focus()
-      await zoomIn.press('Enter')
       await expect(board).toHaveAttribute('data-zoom', '1.200')
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
 
       const resetZoom = page.getByRole('button', { name: 'Reset zoom', exact: true })
       await resetZoom.focus()
-      await resetZoom.press('Enter')
+      await resetZoom.press('Space')
       await expect(board).toHaveAttribute('data-zoom', '1.000')
       await expect(page.getByText('Guesses 0/4')).toBeVisible()
 
-      // Enter on a link button marks/unmarks it orange without spending a guess
+      // Enter and Space on a link button mark/unmark it orange without spending a guess
       const linkBtn = page.getByRole('button', { name: /^Link between node 0 and 1:/ })
       await linkBtn.focus()
       await linkBtn.press('Enter')
       await expect(linkBtn).toHaveAttribute('aria-pressed', 'true')
+      await linkBtn.press('Space')
+      await expect(linkBtn).toHaveAttribute('aria-pressed', 'false')
+      await linkBtn.press('Enter')
+      await expect(linkBtn).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.getByText('Guesses 0/4')).toBeVisible()
+
+      // Undo works via keyboard focus
+      const undoBtn = page.getByRole('button', { name: 'Undo', exact: true })
+      await undoBtn.focus()
+      await undoBtn.press('Enter')
+      await expect(page.getByText(viewport.mobile ? 'Swaps 3' : 'Swaps 2')).toBeVisible()
       await expect(page.getByText('Guesses 0/4')).toBeVisible()
 
       // Enter on Guess spends exactly one deliberate guess
@@ -1097,6 +1108,15 @@ test('Wonderhops opens recovered Dec 19 and Dec 20 editions with 4 directions an
         expect(box!.y).toBeGreaterThanOrEqual(0)
         expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height)
       }
+      const shareDayBox = await page.getByTestId('wonderhops-share-day-btn').boundingBox()
+      expect(shareDayBox).not.toBeNull()
+      expect(shareDayBox!.y).toBeGreaterThanOrEqual(0)
+      expect(shareDayBox!.y + shareDayBox!.height).toBeLessThanOrEqual(viewport.height)
+      const stageMetrics = await page.evaluate(() => ({
+        innerHeight: window.innerHeight,
+        scrollHeight: document.documentElement.scrollHeight,
+      }))
+      expect(stageMetrics.scrollHeight).toBeLessThanOrEqual(stageMetrics.innerHeight)
       await page.getByTestId('wonderhops-start-sky').click()
       await expect(page.getByText('Sky · Hop 1/7')).toBeVisible()
       if (day === '2026-12-20') {

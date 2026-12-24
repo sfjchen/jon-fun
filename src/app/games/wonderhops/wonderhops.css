@@ -5,3 +5,21 @@
   font-family: var(--pixel, 'Pixelify Sans', ui-monospace, monospace);
   letter-spacing: 0.02em;
 }
+
+@media (max-width: 639px) {
+  [data-game-theme='wonderhops'] .wh-mode-btn,
+  [data-game-theme='wonderhops'] .wh-mode-done {
+    min-height: 92px;
+    padding: 9px 8px 10px;
+    gap: 4px;
+  }
+
+  [data-game-theme='wonderhops'] .wh-mode-title {
+    font-size: 19px;
+  }
+
+  [data-game-theme='wonderhops'] .wh-btn.wh-day-share-btn {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+}
