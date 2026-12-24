@@ -7717,12 +7717,12 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/HotRockPlay-CaROBeti.js",
-    "/assets/gamePages-Cfl5o7Q8.js",
-    "/assets/index-Bl4QKFzl.js",
-    "/assets/peek-DEZ2xkdr.js",
-    "/assets/refused-BAILBYFy.js",
-    "/assets/skins-DFPxNd4S.js",
+    "/assets/HotRockPlay-CMWVrsWP.js",
+    "/assets/gamePages-D5RrTUHJ.js",
+    "/assets/index-BOvbIUv2.js",
+    "/assets/peek-C-4W3eAE.js",
+    "/assets/refused-DxG3BA9X.js",
+    "/assets/skins-Chg8IMux.js",
     "/assets/slices-C6jdjqF_.js"
    ],
    "stylesheets": [
@@ -10104,7 +10104,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/HotRockPlay-CaROBeti.js": [
+    "/assets/HotRockPlay-CMWVrsWP.js": [
      "/api/hotrock-feedback",
      "/api/hotrock/human",
      "/api/hotrock/verify",
@@ -10115,7 +10115,7 @@
      "miss",
      "streak"
     ],
-    "/assets/gamePages-Cfl5o7Q8.js": [
+    "/assets/gamePages-D5RrTUHJ.js": [
      "/api/feedback",
      "/api/themes",
      "/api/version",
@@ -10127,7 +10127,7 @@
      "streak",
      "warm"
     ],
-    "/assets/index-Bl4QKFzl.js": [
+    "/assets/index-BOvbIUv2.js": [
      "/api/delete-account",
      "/api/friends",
      "/api/oops",
@@ -10146,7 +10146,7 @@
      "miss",
      "streak"
     ],
-    "/assets/peek-DEZ2xkdr.js": [
+    "/assets/peek-C-4W3eAE.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
@@ -10168,7 +10168,7 @@
      "close",
      "golden"
     ],
-    "/assets/refused-BAILBYFy.js": [
+    "/assets/refused-DxG3BA9X.js": [
      "/api/check",
      "/api/check-new",
      "/api/check-text",
@@ -10307,7 +10307,7 @@
      "golden",
      "miss"
     ],
-    "/assets/skins-DFPxNd4S.js": [
+    "/assets/skins-Chg8IMux.js": [
      "/api/broadcast",
      "/api/visits",
      "BASE_URL",
