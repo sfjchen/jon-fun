@@ -1870,7 +1870,46 @@ test('Noillirk distinguishes unverified rejections from confirmed refusals and a
   })
 })
 
-test('Noillirk #66 scores Cookie dough ice cream for 10 points after a retryable unverified partial-list miss and replays across cold restarts', async (t) => {
+test('Noillirk #66 scores Cookie dough ice cream for 10 points after a retryable unverified partial-list miss and replays across cold restarts when live results change or fail', async (t) => {
+  const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const prevRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test-key'
+  t.after(() => {
+    clearNoillirkVersionCache()
+    if (prevUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = prevUrl
+    if (prevRoleKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevRoleKey
+  })
+
+  const rows = new Map<string, unknown>()
+  t.mock.method(supabaseAdmin, 'from', (table: string) => {
+    assert.equal(table, 'daily_game_content')
+    let gameKey = ''
+    let sourceDay = ''
+    const query = {
+      select() {
+        return query
+      },
+      eq(field: string, value: string) {
+        if (field === 'game') gameKey = value
+        if (field === 'source_day') sourceDay = value
+        return query
+      },
+      async maybeSingle() {
+        const payload = rows.get(`${gameKey}:${sourceDay}`)
+        return { data: payload ? { payload } : null, error: null }
+      },
+      async upsert(row: { game: string; source_day: string; payload: unknown }) {
+        const key = `${row.game}:${row.source_day}`
+        if (!rows.has(key)) rows.set(key, row.payload)
+        return { error: null }
+      },
+    }
+    return query
+  })
+
   const fullBoard66 = {
     ...todayFixture,
     editionId: 66,
@@ -1885,18 +1924,21 @@ test('Noillirk #66 scores Cookie dough ice cream for 10 points after a retryable
     },
   }
 
+  let liveMode: 'initial' | 'changed' | 'unavailable' = 'initial'
   t.mock.method(globalThis, 'fetch', async (url: string) => {
     if (url.endsWith('/crowdict/2026-12-19.json')) return Response.json(fullBoard66)
     if (url.endsWith('/api/results/2026-12-19')) {
+      if (liveMode === 'unavailable') return new Response(null, { status: 503 })
       return Response.json({
         date: '2026-12-19',
         number: 66,
-        players: 122208,
+        players: liveMode === 'initial' ? 122208 : 130000,
         prompts: fullBoard66.payload.prompts.map((p, idx) => ({
           id: p.id,
           text: p.text,
           top: [{ name: p.board![0]!.canonical, count: 500, share: 50 }],
-          once: idx === 0 ? 'Cookie dough ice cream' : null,
+          once: idx === 0 ? (liveMode === 'initial' ? 'Cookie dough ice cream' : 'Pistachio') : null,
+          ...(liveMode === 'changed' && idx === 0 ? { accepted: ['Rocky road'] } : {}),
         })),
       })
     }
@@ -1941,8 +1983,10 @@ test('Noillirk #66 scores Cookie dough ice cream for 10 points after a retryable
     assert.equal(clientReplay.rounds[0]!.points, 10)
   }
 
+  // Case 1: Live results change after boardVersion was issued and memory cache clears.
+  liveMode = 'changed'
   clearNoillirkVersionCache()
-  const serverChecked = await noillirkVerifier.check(
+  const serverAfterChange = await noillirkVerifier.check(
     '2026-12-19',
     noillirkVerifier.moves.parse({
       answers,
@@ -1951,5 +1995,183 @@ test('Noillirk #66 scores Cookie dough ice cream for 10 points after a retryable
     }) as never,
     {},
   )
-  assert.equal(typeof serverChecked === 'object' ? serverChecked.score : -1, 10)
+  assert.equal(typeof serverAfterChange === 'object' ? serverAfterChange.score : -1, 10)
+
+  // Case 2: Live results become unavailable (HTTP 503) after boardVersion was issued and memory cache clears.
+  liveMode = 'unavailable'
+  clearNoillirkVersionCache()
+  const coldUnavailable = await noillirkForDay('2026-12-19', loaded.boardVersion)
+  assert.equal(coldUnavailable.boardVersion, loaded.boardVersion)
+  const serverAfterOutage = await noillirkVerifier.check(
+    '2026-12-19',
+    noillirkVerifier.moves.parse({
+      answers,
+      boardVersion: loaded.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof serverAfterOutage === 'object' ? serverAfterOutage.score : -1, 10)
+})
+
+test('Noillirk scores confirmed off-board answers at 10 x weight across rounds (Dec 23/24 shapes), allows retry, and keeps pinned saves', async (t) => {
+  const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const prevRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test-key'
+  t.after(() => {
+    clearNoillirkVersionCache()
+    if (prevUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = prevUrl
+    if (prevRoleKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevRoleKey
+  })
+
+  const rows = new Map<string, unknown>()
+  t.mock.method(supabaseAdmin, 'from', (table: string) => {
+    assert.equal(table, 'daily_game_content')
+    let gameKey = ''
+    let sourceDay = ''
+    const query = {
+      select() {
+        return query
+      },
+      eq(field: string, value: string) {
+        if (field === 'game') gameKey = value
+        if (field === 'source_day') sourceDay = value
+        return query
+      },
+      async maybeSingle() {
+        const payload = rows.get(`${gameKey}:${sourceDay}`)
+        return { data: payload ? { payload } : null, error: null }
+      },
+      async upsert(row: { game: string; source_day: string; payload: unknown }) {
+        const key = `${row.game}:${row.source_day}`
+        if (!rows.has(key)) rows.set(key, row.payload)
+        return { error: null }
+      },
+    }
+    return query
+  })
+
+  const dec23Board = {
+    ...todayFixture,
+    editionId: 70,
+    sourceDate: '2026-12-23',
+    sourceUrl: 'https://crowdict.com/archive/70',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({
+        ...p,
+        id: `d23-${idx}`,
+        text: `Dec 23 prompt ${idx + 1}`,
+      })),
+    },
+  }
+  const dec24Board = {
+    ...todayFixture,
+    editionId: 71,
+    sourceDate: '2026-12-24',
+    sourceUrl: 'https://crowdict.com/archive/71',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({
+        ...p,
+        id: `d24-${idx}`,
+        text: `Dec 24 prompt ${idx + 1}`,
+      })),
+    },
+  }
+  const onceExamples = [
+    'Battenberg cake',
+    'Campbell Islands Teal',
+    "Ass Kickin'",
+    null,
+    'American Town',
+    null,
+    'All Good Things',
+    'Cognitive scientist',
+    'Amethyst',
+    'A Game of Thrones: The Board Game',
+  ]
+
+  let dec23ResultsDown = false
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-23.json')) return Response.json(dec23Board)
+    if (url.endsWith('/crowdict/2026-12-24.json')) return Response.json(dec24Board)
+    if (url.endsWith('/api/results/2026-12-23')) {
+      if (dec23ResultsDown) return new Response(null, { status: 503 })
+      return Response.json({
+        date: '2026-12-23',
+        number: 70,
+        players: 145514,
+        prompts: dec23Board.payload.prompts.map((p, idx) => ({
+          id: p.id,
+          text: p.text,
+          top: [{ name: p.board![0]!.canonical, count: 500, share: 50 }],
+          once: onceExamples[idx] ?? null,
+        })),
+      })
+    }
+    if (url.endsWith('/api/results/2026-12-24')) return new Response(null, { status: 404 })
+    return new Response(null, { status: 404 })
+  })
+
+  clearNoillirkVersionCache()
+  const loaded24 = await noillirkForDay('2026-12-24')
+  const cov24 = noillirkEditionCoverage(loaded24.prompts)
+  assert.equal(cov24.complete, false)
+  assert.equal(cov24.offBoardEntries, 0)
+  assert.deepEqual(
+    resolveNoillirkRoundAction({
+      action: 'submit',
+      remainingMs: 20_000,
+      prompt: loaded24.prompts[0]!,
+      rawGuess: 'Unlisted off-board answer',
+    }),
+    { kind: 'rejected', guess: 'Unlisted off-board answer', verified: false, knownCount: 10 },
+  )
+
+  clearNoillirkVersionCache()
+  const loaded23 = await noillirkForDay('2026-12-23')
+  const cov23 = noillirkEditionCoverage(loaded23.prompts)
+  assert.equal(cov23.complete, false)
+  assert.equal(cov23.offBoardEntries, 8)
+
+  // Pick one confirmed off-board `once` answer at each multiplier tier (1x, 2x, 3x, 4x) -> 10 + 20 + 30 + 40 = 100.
+  const weightedOffBoard: (string | null)[] = [
+    onceExamples[0]!,
+    null,
+    onceExamples[2]!,
+    null,
+    null,
+    null,
+    onceExamples[6]!,
+    null,
+    onceExamples[8]!,
+    null,
+  ]
+  const playerReplay = replayNoillirk(loaded23, weightedOffBoard, 2)
+  assert.notEqual(typeof playerReplay, 'string')
+  if (typeof playerReplay !== 'string') {
+    assert.equal(playerReplay.score, 100)
+    assert.equal(playerReplay.rounds[0]!.points, 10)
+    assert.equal(playerReplay.rounds[2]!.points, 20)
+    assert.equal(playerReplay.rounds[6]!.points, 30)
+    assert.equal(playerReplay.rounds[8]!.points, 40)
+  }
+
+  dec23ResultsDown = true
+  clearNoillirkVersionCache()
+  const serverReplay = await noillirkVerifier.check(
+    '2026-12-23',
+    noillirkVerifier.moves.parse({
+      answers: weightedOffBoard,
+      boardVersion: loaded23.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.deepEqual(serverReplay, {
+    score: 100,
+    stats: { n: 10, max: 2500, solved: true, sourceDate: '2026-12-23', puzzleId: '70' },
+  })
 })
