@@ -5487,6 +5487,7 @@
     "/_next/static/chunks/0asj5_ywjf_i9.js",
     "/_next/static/chunks/0cz1d0mv5g_q7.js",
     "/_next/static/chunks/0n5x0h4noaorb.js",
+    "/_next/static/chunks/0tm6mwevz-oi4.js",
     "/_next/static/chunks/0y1hl-0y5uubw.js",
     "/_next/static/chunks/0ydiw46g80m-8.js",
     "/_next/static/chunks/17fms_jsrb1ne.js",
@@ -5494,12 +5495,11 @@
     "/_next/static/chunks/1iyjv324sk3td.js",
     "/_next/static/chunks/1kq2ilvend9j5.js",
     "/_next/static/chunks/1lvw0gj_lbxbw.js",
-    "/_next/static/chunks/1nk-rj3rl7agx.js",
     "/_next/static/chunks/1nwoq_7x5zors.js",
     "/_next/static/chunks/1to07xylrpwj8.js",
     "/_next/static/chunks/1wf2tjamgwgc7.js",
-    "/_next/static/chunks/1wy7urtl0irrf.js",
     "/_next/static/chunks/1z6366zlcrrsn.js",
+    "/_next/static/chunks/20c-fmeyxh8wk.js",
     "/_next/static/chunks/21weqppnk1v0a.js",
     "/_next/static/chunks/28hwz6d4yc1j-.js",
     "/_next/static/chunks/29pxsldqwlkfn.js",
@@ -5509,25 +5509,25 @@
     "/_next/static/chunks/2nvsf9udmytai.js",
     "/_next/static/chunks/2ovyxlsls8514.js",
     "/_next/static/chunks/2x5ja-hxgx0ng.js",
+    "/_next/static/chunks/2zxl95gecjrv6.js",
     "/_next/static/chunks/3-13jy6i-g0o8.js",
     "/_next/static/chunks/39_wwmpb70t_z.js",
     "/_next/static/chunks/3_nq-ktb6zw4x.js",
     "/_next/static/chunks/3gfov8mb9id9h.js",
     "/_next/static/chunks/3h6xwlz758_3k.js",
     "/_next/static/chunks/3kg3br44sq4sh.js",
-    "/_next/static/chunks/3ss9f8rptc0oe.js",
     "/_next/static/chunks/3wfzw2blyw_ut.js",
     "/_next/static/chunks/4004jotwv7npj.js",
     "/_next/static/chunks/421c_el12128q.js",
     "/_next/static/chunks/turbopack-077hmtqrhcoji.js"
    ],
    "stylesheets": [
-    "/_next/static/chunks/219hpe_yzp0ig.css",
-    "/_next/static/chunks/2m91c-hawqhbv.css",
-    "/_next/static/chunks/3oninctml-p2y.css"
+    "/_next/static/chunks/0effj9cshc35o.css",
+    "/_next/static/chunks/0vektctifoqdc.css",
+    "/_next/static/chunks/2m91c-hawqhbv.css"
    ],
    "cssRules": {
-    "/_next/static/chunks/219hpe_yzp0ig.css": [
+    "/_next/static/chunks/0effj9cshc35o.css": [
      ".Bz4SWW_root",
      ".T19VSG_className",
      ".T19VSG_variable",
@@ -5564,15 +5564,7 @@
      "@media (prefers-reduced-motion:reduce)",
      "[data-theme=light] .Bz4SWW_root"
     ],
-    "/_next/static/chunks/2m91c-hawqhbv.css": [
-     ".NKPs4W_avatarGreen",
-     ".NKPs4W_avatarLilac",
-     ".NKPs4W_root",
-     "[data-theme=light] .NKPs4W_avatarGreen",
-     "[data-theme=light] .NKPs4W_avatarLilac",
-     "[data-theme=light] .NKPs4W_root"
-    ],
-    "/_next/static/chunks/3oninctml-p2y.css": [
+    "/_next/static/chunks/0vektctifoqdc.css": [
      ".bauble-dot,.christmas-only",
      ".christmas-flake",
      ".christmas-flake-near",
@@ -5803,6 +5795,7 @@
      "html",
      "html.game-locked body",
      "html.game-locked,html.game-locked body",
+     "html:lang(ko)",
      "html[data-app]",
      "html[data-app] *",
      "html[data-app] .app-solid-bg",
@@ -5816,6 +5809,14 @@
      "html[data-app][data-scrolling] :is(.kb-ping,.kb-flame,.kb-bob,.kb-here,.kb-rays,.kb-loop)",
      "html[data-app][data-scrolling] :is(.race-glow,.race-beam,.race-streak,.rs-p,.rs-drift,.rs-sway,.rs-spin,.rs-beam,.rs-bre",
      "html[data-page-covered] [data-cover-pause]"
+    ],
+    "/_next/static/chunks/2m91c-hawqhbv.css": [
+     ".NKPs4W_avatarGreen",
+     ".NKPs4W_avatarLilac",
+     ".NKPs4W_root",
+     "[data-theme=light] .NKPs4W_avatarGreen",
+     "[data-theme=light] .NKPs4W_avatarLilac",
+     "[data-theme=light] .NKPs4W_root"
     ]
    },
    "scriptTokens": {
@@ -5869,6 +5870,9 @@
      "streak",
      "warm"
     ],
+    "/_next/static/chunks/0tm6mwevz-oi4.js": [
+     "TURBOPACK"
+    ],
     "/_next/static/chunks/0y1hl-0y5uubw.js": [
      "/api/wrapped",
      "TURBOPACK",
@@ -5877,16 +5881,6 @@
      "golden",
      "miss",
      "streak"
-    ],
-    "/_next/static/chunks/0ydiw46g80m-8.js": [
-     "TURBOPACK",
-     "close",
-     "cold",
-     "dialed",
-     "golden",
-     "miss",
-     "streak",
-     "warm"
     ]
    },
    "dataShape": [
@@ -7670,12 +7664,12 @@
   },
   "kabloom": {
    "scripts": [
-    "/assets/HotRockPlay-CSTXzhDz.js",
-    "/assets/gamePages-CZ2dg7o0.js",
-    "/assets/index-BwBtl-W9.js",
-    "/assets/peek-CsKVpKZ7.js",
-    "/assets/refused-CCLQbqgt.js",
-    "/assets/skins-WnGD8pGP.js",
+    "/assets/HotRockPlay-UVmp9oFY.js",
+    "/assets/gamePages-DWPF_8kf.js",
+    "/assets/index-AePU7Wg2.js",
+    "/assets/peek-CTEDGKys.js",
+    "/assets/refused-8PpRUC1J.js",
+    "/assets/skins-DFPxNd4S.js",
     "/assets/slices-C6jdjqF_.js"
    ],
    "stylesheets": [
@@ -10057,7 +10051,7 @@
     ]
    },
    "scriptTokens": {
-    "/assets/HotRockPlay-CSTXzhDz.js": [
+    "/assets/HotRockPlay-UVmp9oFY.js": [
      "/api/hotrock-feedback",
      "/api/hotrock/human",
      "/api/hotrock/verify",
@@ -10068,7 +10062,7 @@
      "miss",
      "streak"
     ],
-    "/assets/gamePages-CZ2dg7o0.js": [
+    "/assets/gamePages-DWPF_8kf.js": [
      "/api/feedback",
      "/api/themes",
      "/api/version",
@@ -10080,7 +10074,7 @@
      "streak",
      "warm"
     ],
-    "/assets/index-BwBtl-W9.js": [
+    "/assets/index-AePU7Wg2.js": [
      "/api/delete-account",
      "/api/friends",
      "/api/oops",
@@ -10099,7 +10093,7 @@
      "miss",
      "streak"
     ],
-    "/assets/peek-CsKVpKZ7.js": [
+    "/assets/peek-CTEDGKys.js": [
      "/api/ad",
      "/api/box",
      "/api/category",
@@ -10121,7 +10115,7 @@
      "close",
      "golden"
     ],
-    "/assets/refused-CCLQbqgt.js": [
+    "/assets/refused-8PpRUC1J.js": [
      "/api/check",
      "/api/check-new",
      "/api/check-text",
@@ -10260,7 +10254,7 @@
      "golden",
      "miss"
     ],
-    "/assets/skins-WnGD8pGP.js": [
+    "/assets/skins-DFPxNd4S.js": [
      "/api/broadcast",
      "/api/visits",
      "BASE_URL",
@@ -13100,56 +13094,56 @@
   },
   "crowdict": {
    "scripts": [
-    "/assets/_game-0z5tyM04.js",
-    "/assets/app-store-badge-DvfXslBs.js",
+    "/assets/_game-CBrpyZyt.js",
+    "/assets/app-store-badge-e-s6EwFt.js",
     "/assets/art-BeMG9plI.js",
-    "/assets/card-menu-button-BVMzQ7g3.js",
-    "/assets/chunk-failed-CDq6M764.js",
-    "/assets/client-wqAHnRKU.js",
-    "/assets/countdown-BBkw5E2F.js",
+    "/assets/card-menu-button-rg8bVoVf.js",
+    "/assets/chunk-failed-CgSI8Xa2.js",
+    "/assets/client-xGgdYDql.js",
+    "/assets/countdown-D4cvbljn.js",
     "/assets/crowd-tier-CuDovAKf.js",
-    "/assets/crowdict-daily-C45Rv7ue.js",
-    "/assets/dailies-m3eUaMeG.js",
-    "/assets/daily-stats-Cql_cVBI.js",
-    "/assets/draft-entry-IHHpGekY.js",
-    "/assets/edition-footer-CaixJI50.js",
-    "/assets/edition-nav-CCHyg6jJ.js",
-    "/assets/edition-site-header-DLO8KWHI.js",
-    "/assets/entry-app-BTzqqoxX.js",
+    "/assets/crowdict-daily-fcA1aJe0.js",
+    "/assets/dailies-DaJWo011.js",
+    "/assets/daily-stats-BehW1STZ.js",
+    "/assets/draft-entry-CJE9Jr3k.js",
+    "/assets/edition-footer-Cq55XwEK.js",
+    "/assets/edition-nav-LAHXS2FG.js",
+    "/assets/edition-site-header-CQ7DTf7n.js",
+    "/assets/entry-app-CyxNT6_Z.js",
     "/assets/entry-shared-zUaE3pEc.js",
-    "/assets/hero-guide-D4YfWUkK.js",
-    "/assets/home-card-Cj--Jac4.js",
-    "/assets/home-faq-DQiLDzfN.js",
-    "/assets/home-sections-CMRJTr2D.js",
-    "/assets/icons-Bxj9Zb5Z.js",
+    "/assets/hero-guide-BHc1OxWv.js",
+    "/assets/home-card-BaRx_9ML.js",
+    "/assets/home-faq-CRrmfsXO.js",
+    "/assets/home-sections-DdE8n-7a.js",
+    "/assets/icons-Cr6qZyiy.js",
     "/assets/identity-Dsen6vrp.js",
-    "/assets/intro-actions-BvQoNpJ5.js",
-    "/assets/main-BE8_TlHK.js",
+    "/assets/intro-actions-Df8qwmgc.js",
+    "/assets/main-BI_vvyEd.js",
     "/assets/mascot-daUnj975.js",
-    "/assets/open-rXobpzL3.js",
-    "/assets/party-link-d0B3kXaB.js",
-    "/assets/party-standby-later-DU2BXpls.js",
-    "/assets/play-client-CMXjHhlk.js",
-    "/assets/play-row-MJcwhD5V.js",
-    "/assets/play-setup-D9x6voRz.js",
-    "/assets/player-avatar-h1oqBx9W.js",
-    "/assets/profile-entry-Dw4hKvQg.js",
+    "/assets/open-BbzzayuQ.js",
+    "/assets/party-link-DV37v_Df.js",
+    "/assets/party-standby-later-lcRggX9H.js",
+    "/assets/play-client-Bt_ygMLp.js",
+    "/assets/play-row-xC_6mBvu.js",
+    "/assets/play-setup-BXV1om5C.js",
+    "/assets/player-avatar-BCd6g-TK.js",
+    "/assets/profile-entry-DATC8XGz.js",
     "/assets/result-schema-DG5UX4fX.js",
     "/assets/rolldown-runtime-Dw2cE7zH.js",
-    "/assets/route-CbvArmzC.js",
-    "/assets/scoring-pref-D_-Z38HL.js",
-    "/assets/slot-CPJJTxmt.js",
-    "/assets/sound-gate-BAoK2RF1.js",
-    "/assets/stage-game-8EqscPac.js",
-    "/assets/stage-toggle-C61QRWym.js",
-    "/assets/start-card-frame-Bi2xJ8P4.js",
-    "/assets/theme-toggle-Co1O5kCj.js",
-    "/assets/ui-theme-C-FZaeKn.js",
-    "/assets/updates-CqQF84L7.js",
-    "/assets/use-daily-setup-2BBHI3Ik.js",
-    "/assets/use-phone-DpKg3oHI.js",
-    "/assets/waitlist-banner-CSisP9py.js",
-    "/assets/waitlist-link-DxlD6PwF.js"
+    "/assets/route-DX758xDl.js",
+    "/assets/scoring-pref-kgWJJ9ez.js",
+    "/assets/slot-DMRoQj88.js",
+    "/assets/sound-gate-Bz7wjMJt.js",
+    "/assets/stage-game-E4zBYQUE.js",
+    "/assets/stage-toggle-CqbC1l5l.js",
+    "/assets/start-card-frame-ChswxOHj.js",
+    "/assets/theme-toggle-COnWyoRY.js",
+    "/assets/ui-theme-Ciy-2kkL.js",
+    "/assets/updates-BrX5pN3o.js",
+    "/assets/use-daily-setup-CMXr26JB.js",
+    "/assets/use-phone-CpbPMrzH.js",
+    "/assets/waitlist-banner-WyRgd2tL.js",
+    "/assets/waitlist-link-BPE5F_gM.js"
    ],
    "stylesheets": [
     "/assets/account-DrBUvI2c.css",
@@ -13200,7 +13194,7 @@
     "/assets/outrivia-tokens-D4Hu-E12.css",
     "/assets/party-entry-CvHjlNK8.css",
     "/assets/party-lobby-page-CD9NAFsr.css",
-    "/assets/party-page-De86v-iJ.css",
+    "/assets/party-page-COw7HOlO.css",
     "/assets/profile-entry-BQWOOFvE.css",
     "/assets/receive-TJiItGS3.css",
     "/assets/results-panel-O021K6No.css",
@@ -13427,14 +13421,14 @@
     ]
    },
    "scriptTokens": {
-    "/assets/_game-0z5tyM04.js": [
+    "/assets/_game-CBrpyZyt.js": [
      "/api/site-stats"
     ],
-    "/assets/app-store-badge-DvfXslBs.js": [],
+    "/assets/app-store-badge-e-s6EwFt.js": [],
     "/assets/art-BeMG9plI.js": [],
-    "/assets/card-menu-button-BVMzQ7g3.js": [],
-    "/assets/chunk-failed-CDq6M764.js": [],
-    "/assets/client-wqAHnRKU.js": [
+    "/assets/card-menu-button-rg8bVoVf.js": [],
+    "/assets/chunk-failed-CgSI8Xa2.js": [],
+    "/assets/client-xGgdYDql.js": [
      "/api/party",
      "/api/party/event"
     ]
