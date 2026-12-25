@@ -5,11 +5,13 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { validDay } from '@/lib/daily'
-import { lookupContextoWord } from '@/lib/daily/contexto'
+import { lookupContextoWords } from '@/lib/daily/contexto'
 import { judgeAnswer } from '@/lib/daily/krillion'
 import { rateLimited } from '@/lib/api-guards'
 import { GAME_IDS, SCORING_VERSION, likeName, type GameId } from '@/lib/results'
 import { supabaseAdmin } from '@/lib/supabase'
+
+export const maxDuration = 60
 
 const schema = z.object({
   group: z.string().regex(/^[a-z0-9-]{3,32}$/),
@@ -55,15 +57,25 @@ export async function POST(req: Request) {
   if (game === 'contexto' && moves && typeof moves === 'object' && 'guesses' in moves && Array.isArray(moves.guesses)) {
     const raw = moves as { guesses: { word: string; distance?: number; hint?: boolean }[]; gaveUp?: boolean }
     try {
-      const resolved = []
-      for (const g of raw.guesses) {
-        if (typeof g.distance === 'number' && Number.isInteger(g.distance) && g.distance >= 0) {
-          resolved.push({ word: g.word, distance: g.distance, ...(g.hint ? { hint: true } : {}) })
-        } else {
-          const hit = await lookupContextoWord(day, g.word)
-          resolved.push({ word: hit.lemma, distance: hit.distance, ...(g.hint ? { hint: true } : {}) })
+      const missingIdx: number[] = []
+      const missingWords: string[] = []
+      raw.guesses.forEach((g, i) => {
+        if (typeof g.distance !== 'number' || !Number.isInteger(g.distance) || g.distance < 0) {
+          missingIdx.push(i)
+          missingWords.push(g.word)
         }
-      }
+      })
+      const hits = missingWords.length ? await lookupContextoWords(day, missingWords) : []
+      const resolved = raw.guesses.map((g) => ({
+        word: g.word,
+        distance: g.distance ?? 0,
+        ...(g.hint ? { hint: true } : {}),
+      }))
+      missingIdx.forEach((idx, pos) => {
+        const hit = hits[pos]!
+        const orig = raw.guesses[idx]!
+        resolved[idx] = { word: hit.lemma, distance: hit.distance, ...(orig.hint ? { hint: true } : {}) }
+      })
       moves = { guesses: resolved, ...(raw.gaveUp ? { gaveUp: true } : {}) }
     } catch {
       return NextResponse.json({ error: 'Could not load the saved game' }, { status: 503 })

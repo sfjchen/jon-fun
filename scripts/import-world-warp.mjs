@@ -2,8 +2,10 @@
  * Captures one dated World Warp edition (5 warped-map rounds, 4 statistic choices each, and country metadata)
  * from geographido.com/world-warp and saves it as a publisher-edition/v1 sheet.
  */
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { gunzipSync } from 'node:zlib'
+import { gunzipSync, gzipSync } from 'node:zlib'
 import { siteDay, validDay } from '../src/lib/daily.ts'
 import { validatePublisherEdition } from '../src/lib/publisher-editions/formats.ts'
 import { savePublisherEdition } from '../src/lib/publisher-editions/local.ts'
@@ -229,6 +231,58 @@ export function buildWorldWarpSheet({
   })
 }
 
+/**
+ * Saves the requested day's rounds and maps, then builds every saved day that has no sheet yet. Maps are only served on
+ * their day, and the daily list can name a statistic before the catalog carries it, so a later run finishes it.
+ */
+export async function archiveWorldWarp({ day, daily, countryMeta, book, loadMaps }) {
+  const dir = path.resolve('.publisher-editions/world-warp')
+  await mkdir(dir, { recursive: true, mode: 0o700 })
+  const pendingPath = (d) => path.join(dir, `${d}.pending`)
+  const initialFiles = new Set(await readdir(dir))
+
+  // Clean up any stale .pending files whose .json edition already exists.
+  for (const f of initialFiles) {
+    if (f.endsWith('.pending')) {
+      const d = f.slice(0, -'.pending'.length)
+      if (initialFiles.has(`${d}.json`)) await rm(pendingPath(d), { force: true })
+    }
+  }
+
+  let failure
+  if (!initialFiles.has(`${day}.json`) && !initialFiles.has(`${day}.pending`)) {
+    try {
+      // Validates the edition date before requesting per-round maps.
+      extractDayRounds(daily, day)
+      const mapsByRound = await loadMaps()
+      await writeFile(pendingPath(day), gzipSync(JSON.stringify({ daily, countryMeta, mapsByRound })))
+    } catch (error) {
+      failure = error
+    }
+  }
+
+  const files = new Set(await readdir(dir))
+  const pending = [...files]
+    .filter((f) => f.endsWith('.pending'))
+    .map((f) => f.slice(0, -'.pending'.length))
+    .filter((d) => validDay(d) && d <= day && !files.has(`${d}.json`))
+  for (const d of pending.sort()) {
+    try {
+      const saved = JSON.parse(gunzipSync(await readFile(pendingPath(d))).toString('utf8'))
+      const sheet = buildWorldWarpSheet({ day: d, book, ...saved })
+      await savePublisherEdition('world-warp', d, sheet)
+      await rm(pendingPath(d), { force: true })
+      console.log('Archived World Warp', d, sheet.payload.rounds.length, 'rounds')
+    } catch (error) {
+      // An older day that still cannot be built must not fail the requested one.
+      if (d === day) failure = error
+      else console.warn(`World Warp ${d} still pending: ${error instanceof Error ? error.message : error}`)
+    }
+  }
+  if (failure && !(await readdir(dir)).includes(`${day}.json`)) throw failure
+}
+
+/** Fetches the publisher's daily list, catalogs and maps, then archives the requested day. */
 async function main() {
   const day = process.argv[2] ?? siteDay()
   if (!validDay(day) || day > siteDay()) throw new Error('Expected a released World Warp date')
@@ -257,22 +311,24 @@ async function main() {
   const book = await factsRes.json()
   const countryMeta = await countriesRes.json()
 
-  // Validate edition date before requesting per-round maps.
-  extractDayRounds(daily, day)
-
-  const mapsByRound = []
-  for (let number = 1; number <= WORLD_WARP_ROUNDS; number++) {
-    const mapRes = await fetch(`${BASE_URL}/api/daily/world-warp/map/${day}/${number}.json.gz`, {
-      signal: AbortSignal.timeout(15000),
-    })
-    if (!mapRes.ok) throw new Error(`World Warp map ${day}/${number} returned HTTP ${mapRes.status}`)
-    const buf = Buffer.from(await mapRes.arrayBuffer())
-    mapsByRound.push(JSON.parse(gunzipSync(buf).toString('utf8')))
-  }
-
-  const sheet = buildWorldWarpSheet({ day, daily, book, countryMeta, mapsByRound })
-  await savePublisherEdition('world-warp', day, sheet)
-  console.log('Archived World Warp', day, sheet.payload.rounds.length, 'rounds')
+  await archiveWorldWarp({
+    day,
+    daily,
+    countryMeta,
+    book,
+    loadMaps: async () => {
+      const mapsByRound = []
+      for (let number = 1; number <= WORLD_WARP_ROUNDS; number++) {
+        const mapRes = await fetch(`${BASE_URL}/api/daily/world-warp/map/${day}/${number}.json.gz`, {
+          signal: AbortSignal.timeout(15000),
+        })
+        if (!mapRes.ok) throw new Error(`World Warp map ${day}/${number} returned HTTP ${mapRes.status}`)
+        const buf = Buffer.from(await mapRes.arrayBuffer())
+        mapsByRound.push(JSON.parse(gunzipSync(buf).toString('utf8')))
+      }
+      return mapsByRound
+    },
+  })
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

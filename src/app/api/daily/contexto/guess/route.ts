@@ -5,8 +5,9 @@
 
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { rateLimited } from '@/lib/api-guards'
 import { normalizeContextoGuess } from '@/lib/contexto'
-import { validDay } from '@/lib/daily'
+import { playableDay, siteDay } from '@/lib/daily'
 import { UnknownContextoWord, lookupContextoWord } from '@/lib/daily/contexto'
 
 const query = z.object({
@@ -14,10 +15,18 @@ const query = z.object({
   w: z.string().min(1).max(60),
 })
 
-/** Answers `?d=<day>&w=<word>` with `{ lemma, distance }`. */
+/** Answers `?d=<day>&w=<word>` with `{ lemma, distance }` for playable Contexto dates. */
 export async function GET(req: Request) {
+  if (rateLimited(req, 'contexto-guess', 120)) {
+    return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
+  }
   const parsed = query.safeParse(Object.fromEntries(new URL(req.url).searchParams))
-  if (!parsed.success || !validDay(parsed.data.d) || !normalizeContextoGuess(parsed.data.w)) {
+  if (
+    !parsed.success ||
+    !playableDay('contexto', parsed.data.d) ||
+    parsed.data.d > siteDay() ||
+    !normalizeContextoGuess(parsed.data.w)
+  ) {
     return NextResponse.json({ error: 'Invalid date or word' }, { status: 400 })
   }
   try {

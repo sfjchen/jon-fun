@@ -7,6 +7,7 @@ export const CONTEXTO_EPOCH = '2022-09-18'
 export const CONTEXTO_RUN_PREFIX = 'contexto:v1'
 export const CONTEXTO_GREEN_BELOW = 300
 export const CONTEXTO_YELLOW_BELOW = 1500
+export const CONTEXTO_MAX_GUESSES = 500
 
 export type ContextoColor = 'green' | 'yellow' | 'red'
 export type ContextoTipMode = 'easy' | 'medium' | 'hard'
@@ -107,6 +108,7 @@ export function replayContexto(
   guesses: readonly ContextoResolvedGuess[],
   opts: { gaveUp?: boolean } = {},
 ): ContextoReplay | string {
+  if (guesses.length > CONTEXTO_MAX_GUESSES) return `Contexto allows at most ${CONTEXTO_MAX_GUESSES} guesses`
   const seen = new Set<string>()
   let found = false
   let hints = 0
@@ -190,8 +192,7 @@ export function contextoShareText(
   const attempts = guesses.length - hints
   const label = typeof editionOrDay === 'number' ? `#${editionOrDay}` : contextoDateLabel(editionOrDay)
   const verb = opts.gaveUp ? 'but I gave up' : 'and got it'
-  const hintNote = hints > 0 ? ` and ${hints} ${hints === 1 ? 'hint' : 'hints'}` : ''
-  const guessWord = attempts === 1 ? 'guess' : 'guesses'
-  const head = `I played contexto.me ${label} ${verb} in ${attempts} ${guessWord}${hintNote}.`
+  const hintNote = hints > 0 ? ` and ${hints} hints` : ''
+  const head = `I played contexto.me ${label} ${verb} in ${attempts} guesses${hintNote}.`
   return `${head}\n\n${contextoChartLines(guesses).join('\n')}\n\nsfjc.dev/games/contexto`
 }

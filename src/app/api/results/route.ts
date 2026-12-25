@@ -16,6 +16,8 @@ import { rateLimited } from '@/lib/api-guards'
 import { supabaseAdmin } from '@/lib/supabase'
 import { VERIFIERS } from '@/lib/daily/verify'
 import { DEVICE_KINDS, tidyName } from '@/lib/syncIdentity'
+
+export const maxDuration = 60
 const group = z.string().regex(/^[a-z0-9-]{3,32}$/)
 const stats = z.object({
   n: z.number().int().min(0).max(500).optional(),

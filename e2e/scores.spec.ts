@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { siteDay } from '../src/lib/daily'
+import { BETA_IDS } from '../src/lib/results'
 import { mockSyncIdentity } from './helpers/sync-identity-mock'
 
 test('clean leaderboard compares Connections by time and Wordle by guesses, with shared ties', async ({ page }) => {
@@ -86,9 +87,11 @@ test('every daily game shows without an expander and counts toward wins and prog
 
   // The nudge link opens the Beta drawer straight away.
   await page.goto('/?daily=beta')
-  await expect(page.getByRole('button', { name: /^Beta, 1 of 10 done today/ })).toHaveCount(1)
+  await expect(page.getByRole('button', { name: new RegExp(`^Beta, 1 of ${BETA_IDS.length} done today`) })).toHaveCount(
+    1,
+  )
   const drawer = page.getByRole('dialog', { name: 'Beta games' })
-  await expect(drawer.getByText('1/10 today', { exact: false })).toBeVisible()
+  await expect(drawer.getByText(`1/${BETA_IDS.length} today`, { exact: false })).toBeVisible()
   await expect(drawer.getByRole('button', { name: 'More games' })).toHaveCount(0)
   await expect(drawer.getByRole('link', { name: 'Kabloom Completed' })).toBeVisible()
   await expect(drawer.getByRole('link', { name: 'Chainle Not done' })).toBeVisible()

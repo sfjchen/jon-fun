@@ -3,15 +3,16 @@
 /**
  * Contexto player: opens on contexto.me's home screen (logo, Daily game card with week strip and
  * Previous games archive, Unlimited random past edition) when unstarted without a specific ?d= date,
- * and plays unlimited single-word semantic similarity guesses with three-band bars, hint modes,
+ * and plays up to 500 single-word semantic similarity guesses with three-band bars, hint modes,
  * sort order, closest-words modal, give-up flow, and scaled emoji share summary.
  */
 
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { SavedNote } from '@/components/daily/ScoreSync'
 import {
+  CONTEXTO_MAX_GUESSES,
   contextoBarWidthPct,
   contextoChartLines,
   contextoColor,
@@ -59,6 +60,21 @@ function restoreRun(raw: string | null): StoredContextoRun {
     return valid ? { guesses: parsed.guesses, gaveUp: Boolean(parsed.gaveUp) } : { guesses: [] }
   } catch {
     return { guesses: [] }
+  }
+}
+
+/** Reports whether a Contexto run has reached a terminal solved or surrendered state. */
+function isRunFinished(run: StoredContextoRun): boolean {
+  return Boolean(run.gaveUp) || run.guesses.some((g) => g.distance === 0)
+}
+
+/** Reads the latest Contexto run from localStorage without throwing when storage is blocked. */
+function readStoredRun(key: string, fallback: StoredContextoRun): StoredContextoRun {
+  try {
+    const raw = localStorage.getItem(key)
+    return raw === null ? { guesses: [] } : restoreRun(raw)
+  } catch {
+    return fallback
   }
 }
 
@@ -229,6 +245,7 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
   const searchParams = useSearchParams()
   const hasExplicitDay = Boolean(searchParams.get('d'))
   const key = contextoRunKey(dailyDay)
+  const initializedKey = useRef<string | null>(null)
   const [run, setRun] = useState<StoredContextoRun | null>(null)
   const [started, setStarted] = useState(hasExplicitDay)
   const [lastWord, setLastWord] = useState<string | null>(null)
@@ -246,10 +263,15 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
   const [shareFallback, setShareFallback] = useState('')
 
   useEffect(() => {
-    function sync() {
+    function sync(fromStorageEvent = false) {
       const restored = restoreRun(localStorage.getItem(key))
       setRun(restored)
-      if (restored.guesses.length > 0 || restored.gaveUp) setStarted(true)
+      if (!fromStorageEvent && initializedKey.current !== key) {
+        initializedKey.current = key
+        setStarted(hasExplicitDay || restored.guesses.length > 0 || Boolean(restored.gaveUp))
+      } else if (fromStorageEvent && isRunFinished(restored)) {
+        setStarted(true)
+      }
       try {
         const savedMode = localStorage.getItem(TIP_MODE_KEY)
         if (savedMode === 'easy' || savedMode === 'medium' || savedMode === 'hard') setTipMode(savedMode)
@@ -257,10 +279,13 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
         if (savedOrder === 'similarity' || savedOrder === 'guess') setSortOrder(savedOrder)
       } catch {}
     }
-    sync()
-    window.addEventListener('storage', sync)
-    return () => window.removeEventListener('storage', sync)
-  }, [key])
+    sync(false)
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key === key || e.key === TIP_MODE_KEY || e.key === SORT_ORDER_KEY) sync(true)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [key, hasExplicitDay])
 
   useEffect(() => {
     if (!menuOpen && !helpOpen && !settingsOpen && !closestOpen && !confirmGiveUp) return
@@ -282,7 +307,8 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
   const gaveUp = Boolean(run.gaveUp)
   const solved = guesses.some((g) => g.distance === 0) && !gaveUp
   const finished = solved || gaveUp
-  const onHome = !started && guesses.length === 0 && !gaveUp
+  const atGuessLimit = guesses.length >= CONTEXTO_MAX_GUESSES && !finished
+  const onHome = !started
 
   const hintsUsed = guesses.filter((g) => g.hint).length
   const attempts = guesses.length - hintsUsed
@@ -293,26 +319,54 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
   const chartLines = finished ? contextoChartLines(guesses) : []
   const guessedSet = new Set(guesses.map((g) => g.word))
 
-  /** Saves updated guesses/gaveUp state and logs the finished run when solved or surrendered. */
-  function commitRun(nextGuesses: ContextoResolvedGuess[], nextGaveUp = false) {
+  /** Merges an update against the latest stored run so concurrent tabs never overwrite a finished game. */
+  function commitRun(addedGuess: ContextoResolvedGuess | null, nextGaveUp = false) {
+    const latest = readStoredRun(key, run ?? { guesses: [] })
+    if (isRunFinished(latest)) {
+      setRun(latest)
+      setStarted(true)
+      return
+    }
+    if (addedGuess) {
+      const existing = latest.guesses.find((g) => g.word === addedGuess.word)
+      if (existing) {
+        setRun(latest)
+        setLastWord(existing.word)
+        setMessage(`The word "${existing.word}" was already guessed.`)
+        return
+      }
+      if (latest.guesses.length >= CONTEXTO_MAX_GUESSES) {
+        setRun(latest)
+        setMessage(`Maximum of ${CONTEXTO_MAX_GUESSES} guesses reached. Give up to finish this run.`)
+        return
+      }
+    }
+    const nextGuesses = addedGuess ? [...latest.guesses, addedGuess] : latest.guesses
     const nextRun: StoredContextoRun = { guesses: nextGuesses, ...(nextGaveUp ? { gaveUp: true } : {}) }
     const isSolved = nextGuesses.some((g) => g.distance === 0) && !nextGaveUp
     if (isSolved || nextGaveUp) {
       const replayed = replayContexto(nextGuesses, { gaveUp: nextGaveUp })
-      if (typeof replayed !== 'string') {
-        logResult('contexto', replayed.score, replayed.guesses, dailyDay, {
-          moves: {
-            guesses: nextGuesses.map((g) => ({ word: g.word, ...(g.hint ? { hint: true } : {}) })),
-            ...(nextGaveUp ? { gaveUp: true } : {}),
-          },
-          n: replayed.guesses,
-          solved: replayed.solved,
-          sourceDate: puzzle.date,
-          puzzleId: String(puzzle.editionId),
-        })
+      if (typeof replayed === 'string') {
+        setMessage(replayed)
+        return
       }
+      logResult('contexto', replayed.score, replayed.guesses, dailyDay, {
+        moves: {
+          guesses: nextGuesses.map((g) => ({
+            word: g.word,
+            distance: g.distance,
+            ...(g.hint ? { hint: true } : {}),
+          })),
+          ...(nextGaveUp ? { gaveUp: true } : {}),
+        },
+        n: replayed.guesses,
+        solved: replayed.solved,
+        sourceDate: puzzle.date,
+        puzzleId: String(puzzle.editionId),
+      })
     }
     setRun(nextRun)
+    if (addedGuess) setLastWord(addedGuess.word)
     try {
       localStorage.setItem(key, JSON.stringify(nextRun))
     } catch {
@@ -323,17 +377,28 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
   /** Submits one word guess against /api/daily/contexto/guess. */
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
-    if (!run || busy || finished) return
+    if (!run || busy || finished || atGuessLimit) return
+    const latestBefore = readStoredRun(key, run)
+    if (isRunFinished(latestBefore)) {
+      setRun(latestBefore)
+      return
+    }
     const word = normalizeContextoGuess(draft)
     if (!word) {
       setMessage('Type just one word.')
       return
     }
-    const existing = guesses.find((g) => g.word === word)
+    const existing = latestBefore.guesses.find((g) => g.word === word)
     if (existing) {
+      setRun(latestBefore)
       setLastWord(existing.word)
       setMessage(`The word "${existing.word}" was already guessed.`)
       setDraft('')
+      return
+    }
+    if (latestBefore.guesses.length >= CONTEXTO_MAX_GUESSES) {
+      setRun(latestBefore)
+      setMessage(`Maximum of ${CONTEXTO_MAX_GUESSES} guesses reached. Give up to finish this run.`)
       return
     }
     setBusy(true)
@@ -346,17 +411,8 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
         setMessage(data.error ?? "I don't know that word.")
         return
       }
-      const dup = guesses.find((g) => g.word === data.lemma)
-      if (dup) {
-        setLastWord(dup.word)
-        setMessage(`The word "${dup.word}" was already guessed.`)
-        setDraft('')
-        return
-      }
-      const nextGuess: ContextoResolvedGuess = { word: data.lemma, distance: data.distance }
-      setLastWord(nextGuess.word)
       setDraft('')
-      commitRun([...guesses, nextGuess], false)
+      commitRun({ word: data.lemma, distance: data.distance }, false)
     } catch {
       setMessage('Could not check that word right now. Try again.')
     } finally {
@@ -366,20 +422,31 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
 
   /** Reveals a ranked hint word using Contexto's easy/medium/hard distance rule. */
   function giveHint() {
-    if (finished || busy) return
+    if (finished || busy || atGuessLimit) return
+    const latest = readStoredRun(key, run ?? { guesses: [] })
+    if (isRunFinished(latest)) {
+      setRun(latest)
+      setMenuOpen(false)
+      return
+    }
+    if (latest.guesses.length >= CONTEXTO_MAX_GUESSES) {
+      setRun(latest)
+      setMenuOpen(false)
+      setMessage(`Maximum of ${CONTEXTO_MAX_GUESSES} guesses reached. Give up to finish this run.`)
+      return
+    }
     const dist = contextoTipDistance(
-      guesses.map((g) => g.distance),
+      latest.guesses.map((g) => g.distance),
       tipMode,
     )
     const hintWord = puzzle.words[dist]
-    if (!hintWord || guesses.some((g) => g.word === hintWord)) {
+    if (!hintWord || latest.guesses.some((g) => g.word === hintWord)) {
       setMessage('No more hints available.')
       return
     }
     setMenuOpen(false)
-    setLastWord(hintWord)
     setMessage('')
-    commitRun([...guesses, { word: hintWord, distance: dist, hint: true }], false)
+    commitRun({ word: hintWord, distance: dist, hint: true }, false)
   }
 
   /** Surrenders the current game and reveals the secret word. */
@@ -387,7 +454,7 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
     if (finished || busy) return
     setConfirmGiveUp(false)
     setMenuOpen(false)
-    commitRun(guesses, true)
+    commitRun(null, true)
   }
 
   /** Copies the share summary or reveals a selectable fallback box when clipboard access fails. */
@@ -454,7 +521,8 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
                         <button
                           type="button"
                           onClick={giveHint}
-                          className="flex min-h-10 w-full cursor-pointer items-center gap-2 rounded px-3 py-2 text-left hover:bg-[var(--bg-darker-color)]"
+                          disabled={atGuessLimit}
+                          className="flex min-h-10 w-full cursor-pointer items-center gap-2 rounded px-3 py-2 text-left hover:bg-[var(--bg-darker-color)] disabled:cursor-default disabled:opacity-40"
                         >
                           <span>💡</span>
                           <span>Hint ({tipMode})</span>
@@ -520,22 +588,24 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
             {finished && (
               <div className="contexto-card my-3 space-y-3 text-center">
                 <h2 className="text-xl font-black" data-testid="contexto-result">
-                  {solved ? 'Congrats!' : 'Better luck next time!'}
+                  {solved ? 'Congrats!' : 'Better luck in the next one!'}
                 </h2>
                 <p className="text-sm font-semibold">
-                  {solved ? (
+                  {solved ? 'You got it in ' : 'You gave up in '}
+                  <strong>{attempts}</strong> guesses
+                  {hintsUsed > 0 ? (
                     <>
-                      You got it in <strong>{attempts}</strong> {attempts === 1 ? 'guess' : 'guesses'}
-                      {hintsUsed > 0 ? ` and ${hintsUsed} ${hintsUsed === 1 ? 'hint' : 'hints'}` : ''}.
+                      {' '}
+                      and <strong>{hintsUsed}</strong> hints
                     </>
-                  ) : (
-                    <>
-                      You gave up in <strong>{attempts}</strong> {attempts === 1 ? 'guess' : 'guesses'}
-                      {hintsUsed > 0 ? ` and ${hintsUsed} ${hintsUsed === 1 ? 'hint' : 'hints'}` : ''}. The word was{' '}
-                      <strong className="uppercase">{secretWord}</strong>.
-                    </>
-                  )}
+                  ) : null}
+                  .
                 </p>
+                {!solved && (
+                  <p className="text-sm font-semibold">
+                    The word was <strong className="uppercase">{secretWord}</strong>.
+                  </p>
+                )}
                 <pre className="mx-auto w-fit text-left font-sans text-sm leading-snug font-bold">
                   {chartLines.join('\n')}
                 </pre>
@@ -577,7 +647,7 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
               </div>
             )}
 
-            {!finished && (
+            {!finished && !atGuessLimit && (
               <form onSubmit={handleSubmit}>
                 <input
                   type="text"
@@ -597,6 +667,19 @@ export default function ContextoPlay({ puzzle, dailyDay }: { puzzle: ContextoPuz
                   className="contexto-word"
                 />
               </form>
+            )}
+
+            {atGuessLimit && (
+              <div className="contexto-card my-3 flex flex-wrap items-center justify-between gap-2 text-sm font-bold">
+                <span>Maximum of {CONTEXTO_MAX_GUESSES} guesses reached.</span>
+                <button
+                  type="button"
+                  onClick={() => setConfirmGiveUp(true)}
+                  className="min-h-10 cursor-pointer rounded-md bg-[var(--danger-color)] px-4 py-2 text-sm font-bold text-white"
+                >
+                  Give up
+                </button>
+              </div>
             )}
 
             {message && (

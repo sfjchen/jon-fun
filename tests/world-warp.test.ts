@@ -1,5 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
 import {
   buildWorldWarpDisplayCountries,
   fillWorldWarpLandlockedGaps,
@@ -19,7 +22,12 @@ import {
 } from '../src/lib/world-warp'
 import { worldWarpForDay } from '../src/lib/daily/world-warp'
 import { validatePublisherEdition } from '../src/lib/publisher-editions/formats'
-import { buildWorldWarpSheet, discoverCatalogUrl, findVerifiedCorrectIndex } from '../scripts/import-world-warp.mjs'
+import {
+  archiveWorldWarp,
+  buildWorldWarpSheet,
+  discoverCatalogUrl,
+  findVerifiedCorrectIndex,
+} from '../scripts/import-world-warp.mjs'
 
 function makeFact(id: string, title: string, values: Record<string, number>) {
   return {
@@ -590,4 +598,49 @@ test('prepareWorldWarpMorph pairs rings of differing counts and winds and interp
   const cy = sy / (mainNums.length / 2)
   assert.ok(Math.abs(cx - 65) < 2, `expected midpoint cx near 65, got ${cx}`)
   assert.ok(Math.abs(cy - 20) < 2, `expected midpoint cy near 20, got ${cy}`)
+})
+
+test('archiveWorldWarp keeps maps for a day the catalog cannot resolve yet and builds it later', async () => {
+  const { facts, factIds, todayRounds, mapsByRound, countryMeta } = makeBookAndMaps()
+  const cwd = process.cwd()
+  const dir = mkdtempSync(path.join(tmpdir(), 'world-warp-'))
+  process.chdir(dir)
+  try {
+    const file = (name: string) => path.join(dir, '.publisher-editions/world-warp', name)
+    let mapCalls = 0
+    const run = (day: string, book: { facts: typeof facts }, dailyOverride?: object) =>
+      archiveWorldWarp({
+        day,
+        daily: dailyOverride ?? { facts: factIds, today: { day, rounds: todayRounds } },
+        countryMeta,
+        book,
+        loadMaps: async () => {
+          mapCalls += 1
+          return mapsByRound
+        },
+      })
+
+    await assert.rejects(run('2026-12-12', { facts: facts.slice(1) }), /Unknown World Warp fact id "fact-0-0"/)
+    assert.equal(existsSync(file('2026-12-12.pending')), true)
+    assert.equal(existsSync(file('2026-12-12.json')), false)
+    assert.equal(mapCalls, 1)
+
+    // Re-running the same pending day reuses saved maps without re-fetching even if the publisher moved on.
+    await run('2026-12-12', { facts }, { facts: factIds, today: { day: '2026-12-13', rounds: todayRounds } })
+    assert.equal(existsSync(file('2026-12-12.json')), true)
+    assert.equal(existsSync(file('2026-12-12.pending')), false)
+    assert.equal(mapCalls, 1)
+
+    // Re-running an already archived day never fetches maps or leaves a stray .pending file.
+    await run('2026-12-12', { facts })
+    assert.equal(existsSync(file('2026-12-12.pending')), false)
+    assert.equal(mapCalls, 1)
+
+    await run('2026-12-13', { facts }, { facts: factIds, today: { day: '2026-12-13', rounds: todayRounds } })
+    assert.equal(existsSync(file('2026-12-13.json')), true)
+    assert.equal(mapCalls, 2)
+  } finally {
+    process.chdir(cwd)
+    rmSync(dir, { recursive: true, force: true })
+  }
 })

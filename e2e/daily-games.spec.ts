@@ -1920,6 +1920,12 @@ test('Contexto shows its home screen, plays guesses and hints, restores on reloa
   await input.press('Enter')
   await expect(page.getByLabel('Guess history')).toContainText('apple')
 
+  // Back returns to the home screen even after guesses exist, and Play resumes the run.
+  await page.getByRole('button', { name: 'Back to home' }).click()
+  await expect(page.getByTestId('contexto-home')).toBeVisible()
+  await page.getByRole('button', { name: 'Play', exact: true }).first().click()
+  await expect(page.getByLabel('Guess history')).toContainText('apple')
+
   await page.getByRole('button', { name: 'Game menu' }).click()
   await page.getByRole('button', { name: /Hint \(/ }).click()
   await expect(page.getByText('HINTS:')).toBeVisible()
@@ -1930,6 +1936,8 @@ test('Contexto shows its home screen, plays guesses and hints, restores on reloa
   await page.getByRole('textbox', { name: 'Type a word' }).fill('date')
   await page.getByRole('textbox', { name: 'Type a word' }).press('Enter')
   await expect(page.getByTestId('contexto-result')).toHaveText('Congrats!')
+  await expect(page.getByText('You got it in 2 guesses and 1 hints.')).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Type a word' })).toHaveCount(0)
   await expect(page.getByText('Saved to your daily scores')).toBeVisible()
 
   await expect
@@ -1961,4 +1969,40 @@ test('Contexto shows its home screen, plays guesses and hints, restores on reloa
   )
   await page.reload()
   await expect(page.getByTestId('contexto-result')).toHaveText('Congrats!')
+
+  // A pending guess in this tab never overwrites a run another tab already completed.
+  await page.route('**/api/results/run', (route) => route.fulfill({ json: { result: null } }))
+  await page.evaluate(() => {
+    for (const k of Object.keys(localStorage)) if (k.startsWith('contexto:v1:')) localStorage.removeItem(k)
+  })
+  await page.reload()
+  await page.getByRole('button', { name: 'Play', exact: true }).first().click()
+  await page.getByRole('textbox', { name: 'Type a word' }).fill('apple')
+  await page.getByRole('textbox', { name: 'Type a word' }).press('Enter')
+  await expect(page.getByLabel('Guess history')).toContainText('apple')
+
+  let releasePending!: () => void
+  const pendingReady = new Promise<void>((resolve) => {
+    releasePending = resolve
+  })
+  await page.route('**/api/daily/contexto/guess**', async (route) => {
+    const word = new URL(route.request().url()).searchParams.get('w')?.toLowerCase()
+    if (word === 'slowword') {
+      await pendingReady
+      return route.fulfill({ json: { lemma: 'slowword', distance: 900 } })
+    }
+    return route.fulfill({ status: 404, json: { error: "I'm sorry, I don't know this word" } })
+  })
+  await page.getByRole('textbox', { name: 'Type a word' }).fill('slowword')
+  await page.getByRole('textbox', { name: 'Type a word' }).press('Enter')
+  await page.evaluate((k) => {
+    const cur = JSON.parse(localStorage.getItem(k)!)
+    cur.guesses.push({ word: 'date', distance: 0 })
+    localStorage.setItem(k, JSON.stringify(cur))
+  }, `contexto:v1:${day}:${day}`)
+  releasePending()
+  await expect(page.getByTestId('contexto-result')).toHaveText('Congrats!')
+  await expect(page.getByText('You got it in 2 guesses.')).toBeVisible()
+  await expect(page.getByLabel('Guess history')).not.toContainText('slowword')
+  await expect(page.getByRole('textbox', { name: 'Type a word' })).toHaveCount(0)
 })
