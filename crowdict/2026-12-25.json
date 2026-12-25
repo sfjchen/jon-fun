@@ -1,0 +1,822 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "crowdict",
+  "editionId": 72,
+  "sourceDate": "2026-12-25",
+  "sourceUrl": "https://crowdict.com/archive/72",
+  "payload": {
+    "prompts": [
+      {
+        "id": "christmas-movie",
+        "text": "Name a Christmas movie",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Home Alone",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Elf",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "The Grinch",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "A Christmas Story",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "The Polar Express",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "It's a Wonderful Life",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "National Lampoon's Christmas Vacation",
+            "band": 1
+          },
+          {
+            "aid": 14,
+            "canonical": "The Holiday",
+            "band": 1
+          },
+          {
+            "aid": 15,
+            "canonical": "Die Hard",
+            "band": 1
+          },
+          {
+            "aid": 16,
+            "canonical": "How the Grinch Stole Christmas",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.482
+          ],
+          [
+            1,
+            0.164
+          ],
+          [
+            2,
+            0.12
+          ],
+          [
+            3,
+            0.025
+          ],
+          [
+            6,
+            0.02
+          ]
+        ],
+        "others": 0.189
+      },
+      {
+        "id": "christmas-song",
+        "text": "Name a Christmas song",
+        "category": "music",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "All I Want for Christmas Is You",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Jingle Bells",
+            "band": 3
+          },
+          {
+            "aid": 7,
+            "canonical": "Last Christmas",
+            "band": 3
+          },
+          {
+            "aid": 13,
+            "canonical": "We Wish You a Merry Christmas",
+            "band": 2
+          },
+          {
+            "aid": 2,
+            "canonical": "Rudolph the Red-Nosed Reindeer",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Silent Night",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "White Christmas",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Jingle Bell Rock",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Rockin' Around the Christmas Tree",
+            "band": 1
+          },
+          {
+            "aid": 49,
+            "canonical": "Santa Tell Me",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.294
+          ],
+          [
+            1,
+            0.282
+          ],
+          [
+            7,
+            0.148
+          ],
+          [
+            13,
+            0.021
+          ],
+          [
+            2,
+            0.02
+          ]
+        ],
+        "others": 0.235
+      },
+      {
+        "id": "gift-for-mum",
+        "text": "Name a gift you might give your mother",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Flowers",
+            "band": 4
+          },
+          {
+            "aid": 2,
+            "canonical": "A card",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Jewelry",
+            "band": 3
+          },
+          {
+            "aid": 6,
+            "canonical": "A necklace",
+            "band": 2
+          },
+          {
+            "aid": 13,
+            "canonical": "A mug",
+            "band": 2
+          },
+          {
+            "aid": 1,
+            "canonical": "Chocolate",
+            "band": 1
+          },
+          {
+            "aid": 4,
+            "canonical": "Perfume",
+            "band": 1
+          },
+          {
+            "aid": 5,
+            "canonical": "A candle",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "A gift card",
+            "band": 1
+          },
+          {
+            "aid": 149,
+            "canonical": "Money",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.429
+          ],
+          [
+            2,
+            0.078
+          ],
+          [
+            3,
+            0.067
+          ],
+          [
+            6,
+            0.051
+          ],
+          [
+            13,
+            0.049
+          ]
+        ],
+        "others": 0.326
+      },
+      {
+        "id": "dfd-thai-dish",
+        "text": "Name a Thai dish",
+        "category": "food",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Pad Thai",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Green curry",
+            "band": 3
+          },
+          {
+            "aid": 16,
+            "canonical": "Spring rolls",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Red curry",
+            "band": 2
+          },
+          {
+            "aid": 9,
+            "canonical": "Pad see ew",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Tom yum",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Mango sticky rice",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Panang curry",
+            "band": 1
+          },
+          {
+            "aid": 11,
+            "canonical": "Yellow curry",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Satay",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.54
+          ],
+          [
+            1,
+            0.05
+          ],
+          [
+            16,
+            0.05
+          ],
+          [
+            2,
+            0.03
+          ],
+          [
+            9,
+            0.03
+          ]
+        ],
+        "others": 0.3
+      },
+      {
+        "id": "famous-elf",
+        "text": "Name a famous elf from a book, film, TV show or game",
+        "category": "books",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 2,
+            "canonical": "Buddy",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Dobby",
+            "band": 3
+          },
+          {
+            "aid": 0,
+            "canonical": "Legolas",
+            "band": 3
+          },
+          {
+            "aid": 11,
+            "canonical": "Elf on the Shelf",
+            "band": 2
+          },
+          {
+            "aid": 12,
+            "canonical": "Santa's Elves",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Elrond",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Hermey",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Bernard",
+            "band": 1
+          },
+          {
+            "aid": 128,
+            "canonical": "Keebler Elves",
+            "band": 1
+          },
+          {
+            "aid": 130,
+            "canonical": "Link",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            2,
+            0.27
+          ],
+          [
+            1,
+            0.17
+          ],
+          [
+            0,
+            0.15
+          ],
+          [
+            11,
+            0.07
+          ],
+          [
+            12,
+            0.05
+          ]
+        ],
+        "others": 0.29
+      },
+      {
+        "id": "christmas-book",
+        "text": "Name a Christmas book, story or poem",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "A Christmas Carol",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "A Visit from St. Nicholas",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "How the Grinch Stole Christmas!",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "The Polar Express",
+            "band": 2
+          },
+          {
+            "aid": 12,
+            "canonical": "Rudolph the Red-Nosed Reindeer",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "The Gift of the Magi",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "The Best Christmas Pageant Ever",
+            "band": 1
+          },
+          {
+            "aid": 23,
+            "canonical": "The Nativity",
+            "band": 1
+          },
+          {
+            "aid": 31,
+            "canonical": "A Christmas Story",
+            "band": 1
+          },
+          {
+            "aid": 32,
+            "canonical": "Frosty the Snowman",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.27
+          ],
+          [
+            1,
+            0.22
+          ],
+          [
+            2,
+            0.19
+          ],
+          [
+            3,
+            0.08
+          ],
+          [
+            12,
+            0.03
+          ]
+        ],
+        "others": 0.21
+      },
+      {
+        "id": "peanuts-character",
+        "text": "Name a character from Peanuts, the comic strip or its TV specials",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Charlie Brown",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Snoopy",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Lucy van Pelt",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Linus van Pelt",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "Woodstock",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "Sally Brown",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Peppermint Patty",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Schroeder",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Pig-Pen",
+            "band": 1
+          },
+          {
+            "aid": 19,
+            "canonical": "The Great Pumpkin",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.45
+          ],
+          [
+            1,
+            0.37
+          ],
+          [
+            2,
+            0.06
+          ],
+          [
+            3,
+            0.04
+          ],
+          [
+            4,
+            0.02
+          ]
+        ],
+        "others": 0.06
+      },
+      {
+        "id": "christmas-food",
+        "text": "Name a food eaten at Christmas",
+        "category": "food",
+        "difficulty": 2,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Turkey",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Ham",
+            "band": 3
+          },
+          {
+            "aid": 19,
+            "canonical": "Cookies",
+            "band": 3
+          },
+          {
+            "aid": 5,
+            "canonical": "Eggnog",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Candy cane",
+            "band": 2
+          },
+          {
+            "aid": 3,
+            "canonical": "Gingerbread",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Cranberry sauce",
+            "band": 1
+          },
+          {
+            "aid": 17,
+            "canonical": "Mashed potatoes",
+            "band": 1
+          },
+          {
+            "aid": 37,
+            "canonical": "Pumpkin pie",
+            "band": 1
+          },
+          {
+            "aid": 123,
+            "canonical": "Prime Rib",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.2
+          ],
+          [
+            1,
+            0.15
+          ],
+          [
+            19,
+            0.1
+          ],
+          [
+            5,
+            0.055
+          ],
+          [
+            6,
+            0.05
+          ]
+        ],
+        "others": 0.445
+      },
+      {
+        "id": "dr-seuss-book",
+        "text": "Name a book by Dr. Seuss",
+        "category": "books",
+        "difficulty": 1,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "The Cat in the Hat",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Green Eggs and Ham",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "How the Grinch Stole Christmas!",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Oh, the Places You'll Go!",
+            "band": 2
+          },
+          {
+            "aid": 4,
+            "canonical": "The Lorax",
+            "band": 2
+          },
+          {
+            "aid": 5,
+            "canonical": "One Fish Two Fish Red Fish Blue Fish",
+            "band": 1
+          },
+          {
+            "aid": 6,
+            "canonical": "Horton Hears a Who!",
+            "band": 1
+          },
+          {
+            "aid": 7,
+            "canonical": "Fox in Socks",
+            "band": 1
+          },
+          {
+            "aid": 8,
+            "canonical": "Hop on Pop",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Dr. Seuss's ABC",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.327
+          ],
+          [
+            1,
+            0.267
+          ],
+          [
+            2,
+            0.099
+          ],
+          [
+            3,
+            0.059
+          ],
+          [
+            4,
+            0.059
+          ]
+        ],
+        "others": 0.189
+      },
+      {
+        "id": "party-game",
+        "text": "Name a game people play at parties or family gatherings",
+        "category": "books",
+        "difficulty": 3,
+        "board": [
+          {
+            "aid": 0,
+            "canonical": "Charades",
+            "band": 4
+          },
+          {
+            "aid": 1,
+            "canonical": "Monopoly",
+            "band": 3
+          },
+          {
+            "aid": 3,
+            "canonical": "Uno",
+            "band": 3
+          },
+          {
+            "aid": 2,
+            "canonical": "Pictionary",
+            "band": 2
+          },
+          {
+            "aid": 6,
+            "canonical": "Twister",
+            "band": 2
+          },
+          {
+            "aid": 7,
+            "canonical": "Jenga",
+            "band": 1
+          },
+          {
+            "aid": 9,
+            "canonical": "Bingo",
+            "band": 1
+          },
+          {
+            "aid": 12,
+            "canonical": "Cards Against Humanity",
+            "band": 1
+          },
+          {
+            "aid": 24,
+            "canonical": "Truth or Dare",
+            "band": 1
+          },
+          {
+            "aid": 109,
+            "canonical": "Trivia",
+            "band": 1
+          }
+        ],
+        "crowd": [
+          [
+            0,
+            0.15
+          ],
+          [
+            1,
+            0.08
+          ],
+          [
+            3,
+            0.06
+          ],
+          [
+            2,
+            0.06
+          ],
+          [
+            6,
+            0.04
+          ]
+        ],
+        "others": 0.61
+      }
+    ],
+    "boardVersion": "496544f7b168"
+  }
+}

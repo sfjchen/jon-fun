@@ -1,0 +1,152 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "maptap",
+  "editionId": 917,
+  "sourceDate": "2026-12-25",
+  "sourceUrl": "https://maptap.gg/data/this_day_in_history/December25.js",
+  "payload": {
+    "cities": [
+      {
+        "id": "2026-12-25-larue",
+        "title": "The Christmas Cargo",
+        "name": "Hamhŭng, North Korea",
+        "orangeText": "North Korea's second-largest city, known for spicy cold noodles.",
+        "showTriviaPicture": "./assets/December25/larue1.jpeg",
+        "credit": "National Archives",
+        "p2": "./assets/December25/larue2.jpeg",
+        "c2": "Louis Claes / Antwerp City Archives",
+        "p3": "./assets/December25/larue3.jpeg",
+        "c3": "The Beacon, Diocese of Paterson",
+        "p4": "./assets/December25/larue4.jpeg",
+        "c4": "U.S. Navy",
+        "p5": "./assets/December25/larue5.jpeg",
+        "c5": "Asfreeas / CC BY-SA 3.0",
+        "lat": 39.9184,
+        "lng": 127.5386,
+        "labelLat": 40,
+        "labelLng": 160,
+        "trivia": "December 1950. It is 6 months into the Korean War, and Chinese forces have entered Korea. UN troops are retreating toward the port city of Hungnam (now in North Korea). Tens of thousands of Korean civilians followed them, walking through the bitter winter cold, carrying whatever they could. American ships were evacuating soldiers and supplies ... but there were thousands and thousands of civilians trying to get on those boats.(p)One of the ships was the SS Meredith Victory, an American merchant ship captained by Leonard LaRue (36), from Philadelphia. It was a huge cargo ship, but normally, maybe a total of 45 crew and passengers would be on it at any given time. On December 22, Leonard and his crew began taking aboard Korean refugees. (p)They filled the cargo holds, then crowded more people onto the decks. Some sat on drums of fuel. They kept loading people onto the ship into the following day. When Leonard finally pulled out of the harbor on December 23rd, there were approximately 14,000 refugees aboard.(p)There was barely room to move. There was little food, or drinking water. There were no doctors on board. The crew didn't speak Korean.(p)Leonard navigated the ship through waters littered with mines and, on Christmas Eve, they arrived in Busan, South Korea. But Busan was already overwhelmed with refugees. They were told they couldn't stop.(p)The ship continued on, to the island of Geoje, where, today, on Christmas Day 1950, the refugees finally began stepping off the boat. (n)(n)No one died. The ship was carrying ~14,000 passengers ... and ~14,005 got off. 5 babies had been born en route (all 5 delivered by the ship's first mate). ",
+        "sources": [
+          "https://vos.noaa.gov/MWL/spring_03/voyage.shtml",
+          "https://www.stripes.com/history/2023-12-24/korean-war-christmas-ss-meredith-victory-12454303.html",
+          "https://en.wikipedia.org/wiki/SS_Meredith_Victory"
+        ]
+      },
+      {
+        "id": "2026-12-25-goat",
+        "title": "Goat Watch",
+        "name": "Gävle, Sweden",
+        "orangeText": "Chartered in 1446, the oldest city in northern Sweden.",
+        "showTriviaPicture": "./assets/December25/goat1.jpeg",
+        "credit": "Christian Gidlöf / Public domain",
+        "p2": "./assets/December25/goat1.jpeg",
+        "c2": "Christian Gidlöf / Public domain",
+        "p3": "./assets/December25/goat2.jpeg",
+        "c3": "Stefan / CC BY-SA 2.5",
+        "p4": "./assets/December25/goat3.jpeg",
+        "c4": "Sinikka Halme / CC BY-SA 4.0",
+        "lat": 60.6749,
+        "lng": 17.1413,
+        "labelLat": 45,
+        "labelLng": 40,
+        "focusOnMe": 1,
+        "link4": "https://www.visitgavle.se/en/gavle-goat",
+        "link5": "https://www.visitgavle.se/en/gavle-goat",
+        "trivia": "In Sweden, a straw goat is a traditional Christmas decoration. In 1966, in the town of Gävle, someone suggested they build an enormous straw goat in the town square ... maybe it would attract visitors, and they would also shop at the local stores. The resulting goat stood 43 feet (13m) tall, it weighed 3 tons, and it was decorated with delightful red ribbons. It was quite lovely.(p)On New Year's Eve, someone burned it down.(n)(n)The next year, the town decided to make another goat ... and, perhaps inadvertently, thus started a second tradition ... destroying the goat.(p)In 1970, the goat lasted just six hours. In 1987, the town treated the straw with fire-retardant chemicals. Someone found a way to burn it down anyway. British bookmakers started taking bets on whether the goat would survive Christmas.(p)The town installed security cameras and hired guards. In 2001, an American tourist burned down the goat, apparently under the impression that he was participating in some sort of perfectly legal Swedish Christmas tradition. In 2005, two people dressed as Santa Claus and a gingerbread man set it on fire.(n)(n)In 2023, the town successfully protected its goat from the arsonists ... unfortunately, that year's straw contained an unusually large number of seeds. Flocks of crows descended on the goat and began eating it.(p)Last year, the goat survived! Then on December 27th, it was knocked over by a storm. I know what you're wondering right now ... How is the goat?!? The town set up a live goat-cam to check in on it! Tap here, and another window will open up, with perhaps a very large straw goat, or maybe, a giant flaming goat effigy.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/G%C3%A4vle_goat",
+          "https://www.visitgavle.se/en/gavle-goat"
+        ]
+      },
+      {
+        "id": "2026-12-25-asa",
+        "title": "The End of the Line",
+        "name": "Kōchi, Japan",
+        "orangeText": "On Shikoku, the smallest of Japan's four main islands.",
+        "showTriviaPicture": "./assets/December25/dmv1.jpeg",
+        "credit": "Ludger Heide / CC BY-SA 2.0",
+        "p2": "./assets/December25/dmv1.jpeg",
+        "c2": "Ludger Heide / CC BY-SA 2.0",
+        "p3": "./assets/December25/dmv2.jpeg",
+        "c3": "User:欅 / CC BY-SA 3.0",
+        "p4": "./assets/December25/dmv3.jpeg",
+        "c4": "Meon43 / CC BY-SA 4.0",
+        "p5": "./assets/December25/dmv4.jpeg",
+        "c5": "やなちゃん徳島 / CC BY-SA 4.0",
+        "lat": 33.5589,
+        "lng": 133.5314,
+        "labelLat": 25,
+        "labelLng": 95,
+        "trivia": "In 1922, Japan passed a law that planned the construction of railways across the country, even in remote areas. In the 1970s, the national railway began building a line along the remote coast of Shikoku island. But the national railway was deep in debt, and by 1980, with many of the tunnels and bridges already built, construction stopped.(p)The local government rescued one short piece of it ... sort of. In 1992, a small company, the Asa Seaside Railway, opened 6 miles (10 km) of track, from one small town to another. But few people rode it. By 2013, it was the worst-performing small railway in Japan. For every dollar the company earned, it spent $12 in operational costs. (p)At the same time, in northern Japan, another railway company had spent years researching how to extend travel beyond the end of a railway. They had been developing a minibus ... something to drive on a road, that could convert to also drive on train tracks. In 2014, they gave up on it.(p)The Asa Seaside Railway decided to give it a try. They bought 3 minibuses and fitted them with railway wheels. And today, December 25, 2021, they began carrying passengers. The bus drives along an ordinary road until it reaches the railway. The driver pushes a button, steel wheels descend, and the front tires lift into the air. The rear tires stay on the rails, pushing the vehicle forward. In about 15 seconds, the bus has become a train. At the other end, the wheels retract, and the bus continues down the road.(p)Tourists started coming just to ride it. By 2023, the railway's fare revenue had more than tripled.",
+        "sources": [
+          "https://asatetu.com/dmv/wp-content/uploads/2024/06/8a2d0f2c956caa8835593b5e7481a824.pdf",
+          "https://en.wikipedia.org/wiki/Asat%C5%8D_Line",
+          "https://ja.wikipedia.org/wiki/%E9%98%BF%E4%BD%90%E6%B5%B7%E5%B2%B8%E9%89%84%E9%81%93"
+        ]
+      },
+      {
+        "id": "2026-12-25-sokoloff",
+        "title": "Lights in the Jungle",
+        "name": "La Macarena, Colombia",
+        "orangeText": "A town of about 3,500 people, in the jungle of southern Colombia.",
+        "showTriviaPicture": "./assets/December25/farc1.jpeg",
+        "credit": "Jukahogo / CC BY-SA 4.0",
+        "p2": "./assets/December25/farc1.jpeg",
+        "c2": "Jukahogo / CC BY-SA 4.0",
+        "p3": "./assets/December25/farc2.jpeg",
+        "c3": "Lowe SSP3 / Colombian Ministry of Defense",
+        "p4": "./assets/December25/farc4.jpeg",
+        "c4": "volkskrant.nl",
+        "lat": 2.1828,
+        "lng": -73.7847,
+        "labelLat": 15,
+        "labelLng": -105,
+        "trivia": "In 1964, a guerrilla group called FARC began a rebellion against the Colombian government. For decades, the two sides fought. The fighting often took place deep in Colombia's jungles and mountains. Hundreds of thousands perished over the course of more than 50 years.(p)The Colombian government had been trying to persuade FARC members to put down their weapons, and come home. They enlisted the help of an ad executive, José Miguel Sokoloff.(p)In 2010, José and his team, with the help of the Colombian military, decorated 9 giant trees deep in the jungle with Christmas lights. Motion sensors would light up the trees whenever someone walked past at night. Beside each tree was a message ... \"If Christmas can come to the jungle, you can come home.\" 331 guerrillas laid down their weapons.(p)For Christmas 2011, they asked the families of guerrillas to write personal messages and donate little Christmas presents. They put the messages and gifts into floating spheres that lit up at night. They released them into the rivers, and they floated into FARC territory.(p)For Christmas 2013, they approached mothers whose children had joined FARC. They asked each mother for a photograph of her child when he or she was little. They put the photos on posters in towns near FARC territory, \"Before you were a guerrilla, you were my child. Come home. I'm waiting for you.\"(n)(n)A peace deal was reached in 2016, and the following year, FARC laid down their arms. For thousands of former guerrillas, Christmas 2017 was their first Christmas home in years.",
+        "sources": [
+          "https://www.cbsnews.com/news/60-minutes-colombia-after-civil-war-lara-logan",
+          "https://theworld.org/stories/2013/12/16/christmas-message-colombias-farc-rebels-come-home",
+          "https://www.elpais.com.co/judicial/militares-plantaron-arbol-navideno-en-la-macarena.html"
+        ]
+      },
+      {
+        "id": "2026-12-25-bologne",
+        "title": "The Sword and the Violin",
+        "name": "Pointe-à-Pitre, Guadeloupe, France",
+        "orangeText": "Guadeloupe's economic capital, but not its actual capital.",
+        "showTriviaPicture": "./assets/December25/joseph1.jpeg",
+        "credit": "William Ward after Mather Brown / Gallica (BnF)",
+        "p4": "./assets/December25/joseph1.jpeg",
+        "c4": "William Ward after Mather Brown / Gallica (BnF)",
+        "p2": "./assets/December25/joseph2.jpeg",
+        "c2": "Alexandre-Auguste Robineau / Royal Collection Trust",
+        "p3": "./assets/December25/joseph2.jpeg",
+        "c3": "Alexandre-Auguste Robineau / Royal Collection Trust",
+        "lat": 16.2411,
+        "lng": -61.5331,
+        "labelLat": 30,
+        "labelLng": -35,
+        "trivia": "Joseph Bologne, born December 25, 1745, on Guadeloupe. His father was a wealthy French plantation owner, and his mother, Nanon, was an enslaved African woman. When Joseph was 7, his father took him to France, and he received the finest education money could buy.(p)He was half Black, which made him stand out. But he was also an exceptional student. One of his gifts was fencing, and at 13, he entered a fencing academy in Paris. One of the best swordsmen in France, Alexandre Picard, publicly insulted Joseph because of his race. Alexandre challenged Joseph to a duel. People placed bets on the outcome. Joseph soundly defeated him. By the time Joseph graduated, he was considered one of the finest swordsmen in the world.(p)Joseph loved fencing ... almost as much as he loved the violin. In 1772, in Paris, he performed two concertos, both of which he'd composed himself. The following year, he became the conductor of one of France's finest orchestras. Joseph would often perform at Marie Antoinette's private music gatherings. (p)In 1789, the French Revolution broke out. Joseph put down his violin and picked up his sword. He became the colonel of a regiment of Black and mixed-race soldiers, fighting for the French Republic. (p)In 1796, he returned to music. He left behind 14 violin concertos, 18 string quartets, and six operas, only one of which survives in its complete form.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Joseph_Bologne,_Chevalier_de_Saint-Georges"
+        ]
+      }
+    ],
+    "readOrder": [
+      "2026-12-25-larue",
+      "2026-12-25-goat",
+      "2026-12-25-asa",
+      "2026-12-25-sokoloff",
+      "2026-12-25-bologne"
+    ],
+    "scoring": {
+      "_comment": "Round-scoring floors read at runtime by web (index.html/beta.html via js/scoring-config.js) AND iOS (ScoringConfig.swift). Edit roundScoring below to change scoring on BOTH platforms at once — no app release needed. Clients fall back to their built-in defaults (country 25 / continent 10 / cap 80) if this file is unreachable. iOS only picks up changes once a build containing ScoringConfig.swift is live and adopted.",
+      "version": 2,
+      "updated": "2026-06-19",
+      "roundScoring": {
+        "countryFloor": 25,
+        "continentFloor": 10,
+        "scoreCap": 80
+      }
+    }
+  }
+}

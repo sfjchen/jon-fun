@@ -1,0 +1,35 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "fermi",
+  "editionId": 152,
+  "sourceDate": "2026-12-25",
+  "sourceUrl": "https://fermi.gg/",
+  "payload": {
+    "rounds": [
+      {
+        "id": "q771",
+        "prompt": "Around 4 BC, Augustus ordered a census, sending Mary and Joseph from Nazareth to Bethlehem. How far did they travel?",
+        "unit": "kilometers",
+        "answer": 111,
+        "source": "Great-circle distance, Nazareth to Bethlehem",
+        "qualifier": "Assume they traveled in a straight line between the two towns."
+      },
+      {
+        "id": "q765",
+        "prompt": "Suppose Santa brought a 1 lb (450 g) present to every child on Earth aged 10 and under. How many fully loaded Boeing 747 cargo jets would it take to carry them all?",
+        "unit": "planes",
+        "answer": 5000,
+        "source": "UN World Population Prospects; Boeing",
+        "qualifier": "Counting weight only, not space."
+      },
+      {
+        "id": "q767",
+        "prompt": "Jesús is a common boy's name in Spain. How many men in Spain are named Jesús?",
+        "unit": "men",
+        "answer": 257000,
+        "source": "INE, most frequent names, 1 Jan 2025",
+        "qualifier": "Counting just Jesús, not double names like José Jesús."
+      }
+    ]
+  }
+}

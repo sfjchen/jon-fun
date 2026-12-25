@@ -1,0 +1,365 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "statlas",
+  "editionId": 28,
+  "sourceDate": "2026-12-25",
+  "sourceUrl": "https://geographido.com/statlas",
+  "payload": {
+    "quizRamp": [
+      [
+        0.9,
+        0.91,
+        0.98
+      ],
+      [
+        0.73,
+        0.77,
+        0.98
+      ],
+      [
+        0.52,
+        0.58,
+        0.94
+      ],
+      [
+        0.27,
+        0.28,
+        0.7
+      ]
+    ],
+    "rounds": [
+      {
+        "answer": {
+          "id": "local-plants-abies",
+          "name": "Fir tree species",
+          "definition": "How many species of the genus Abies are native to each botanical region: a country, or a state or province of a large one.",
+          "legend": [
+            "0 species",
+            "6 species or more"
+          ],
+          "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+          "licence": "CC BY 3.0",
+          "group": "plants"
+        },
+        "choices": [
+          {
+            "id": "local-plants-abies",
+            "name": "Fir tree species",
+            "definition": "How many species of the genus Abies are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "6 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          },
+          {
+            "id": "lang-kru-languages",
+            "name": "Kru languages (one location each)",
+            "definition": "Glottolog marks each language at one location, however widely people use it. This map covers the Kru family of Liberia and Côte d'Ivoire. Taller columns mean more distinct languages per 10,000 km², smoothed over about 120 km.",
+            "legend": [
+              "0 per 10,000 km²",
+              "1.8 per 10,000 km² or more"
+            ],
+            "source": "Glottolog",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "local-near-metro-station",
+            "name": "Distance to a metro station",
+            "definition": "Straight-line distance to the nearest metro station.",
+            "legend": [
+              "0 km",
+              "3,100 km or more"
+            ],
+            "source": "OpenStreetMap contributors",
+            "licence": "ODbL",
+            "group": "distance"
+          },
+          {
+            "id": "lupin",
+            "name": "Lupin fields",
+            "definition": "Share of the land harvested for lupins, 2020.",
+            "legend": [
+              "0% of the land",
+              "1.7% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.08 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "local-near-prime-meridian",
+          "name": "Distance to the prime meridian",
+          "definition": "Straight-line distance to the prime meridian. The line of 0° longitude, from pole to pole through Greenwich.",
+          "legend": [
+            "0 km",
+            "8,000 km or more"
+          ],
+          "source": "Computed from coordinates",
+          "licence": "",
+          "group": "distance"
+        },
+        "choices": [
+          {
+            "id": "local-dam-height",
+            "name": "Tallest dam within 500 km",
+            "definition": "Maximum recorded dam height within 500 km. Places without a reported value stay flat.",
+            "legend": [
+              "0 m",
+              "202 m or more"
+            ],
+            "source": "Global Dam Watch v1",
+            "licence": "CC BY",
+            "group": "earth"
+          },
+          {
+            "id": "local-plants-asparagaceae",
+            "name": "Asparagus family species",
+            "definition": "How many species of the family Asparagaceae are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "114 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          },
+          {
+            "id": "local-diversity-primates",
+            "name": "Primate species",
+            "definition": "Number of species in Primates whose mapped ranges include this place. Excludes humans and marine mammals. Places without data stay flat.",
+            "legend": [
+              "0 species",
+              "12 species or more"
+            ],
+            "source": "Faurby et al., PHYLACINE 1.2",
+            "licence": "CC0",
+            "group": "wildlife",
+            "focus": {
+              "lat": 5.1,
+              "lon": 5.6
+            }
+          },
+          {
+            "id": "local-near-prime-meridian",
+            "name": "Distance to the prime meridian",
+            "definition": "Straight-line distance to the prime meridian. The line of 0° longitude, from pole to pole through Greenwich.",
+            "legend": [
+              "0 km",
+              "8,000 km or more"
+            ],
+            "source": "Computed from coordinates",
+            "licence": "",
+            "group": "distance"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "local-countries-500",
+          "name": "Countries within 500 km",
+          "definition": "How many countries and territories have land within 500 km, counting the one you are in. A few tiny ones are smaller than the globe’s grid.",
+          "legend": [
+            "0 countries",
+            "9 countries or more"
+          ],
+          "source": "Natural Earth and Wikidata",
+          "licence": "public domain",
+          "group": "earth"
+        },
+        "choices": [
+          {
+            "id": "local-countries-500",
+            "name": "Countries within 500 km",
+            "definition": "How many countries and territories have land within 500 km, counting the one you are in. A few tiny ones are smaller than the globe’s grid.",
+            "legend": [
+              "0 countries",
+              "9 countries or more"
+            ],
+            "source": "Natural Earth and Wikidata",
+            "licence": "public domain",
+            "group": "earth"
+          },
+          {
+            "id": "local-range-cerdocyon-thous",
+            "name": "Crab-eating fox range",
+            "definition": "Percentage of land within 350 km in the mapped range of Cerdocyon thous. This measures range, not abundance.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "Faurby et al., PHYLACINE 1.2",
+            "licence": "CC0",
+            "group": "wildlife",
+            "focus": {
+              "lat": -13.4,
+              "lon": -56.6
+            }
+          },
+          {
+            "id": "local-range-didelphis-virginiana",
+            "name": "Virginia opossum range",
+            "definition": "Percentage of land within 350 km in the mapped range of Didelphis virginiana. This measures range, not abundance.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "Faurby et al., PHYLACINE 1.2",
+            "licence": "CC0",
+            "group": "wildlife",
+            "focus": {
+              "lat": 33,
+              "lon": -94.7
+            }
+          },
+          {
+            "id": "local-plants-dracaena",
+            "name": "Dragon tree species",
+            "definition": "How many species of the genus Dracaena are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "31 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "local-cropshare-soybean",
+          "name": "Share of crops that are soybeans",
+          "definition": "Percentage of the harvested land that grows soybeans, 2020. Places where under 0.5% of the land is harvested stay flat.",
+          "legend": [
+            "0%",
+            "67% or more"
+          ],
+          "source": "CROPGRIDS (Tang et al. 2024)",
+          "licence": "CC BY 4.0",
+          "group": "earth"
+        },
+        "choices": [
+          {
+            "id": "names-nagar",
+            "name": "Towns ending in -nagar or -garh",
+            "definition": "Share of the towns and villages within about 50 km whose names end in -nagar or -garh.",
+            "legend": [
+              "0% of towns",
+              "3.1% of towns or more"
+            ],
+            "source": "GeoNames",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "local-plants-juglans",
+            "name": "Walnut tree species",
+            "definition": "How many species of the genus Juglans are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "3 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          },
+          {
+            "id": "ginger",
+            "name": "Ginger fields",
+            "definition": "Share of the land harvested for ginger, 2020.",
+            "legend": [
+              "0% of the land",
+              "0.16% of the land or more"
+            ],
+            "source": "CROPGRIDS v1.07 (Tang et al. 2024)",
+            "licence": "CC BY 4.0"
+          },
+          {
+            "id": "local-cropshare-soybean",
+            "name": "Share of crops that are soybeans",
+            "definition": "Percentage of the harvested land that grows soybeans, 2020. Places where under 0.5% of the land is harvested stay flat.",
+            "legend": [
+              "0%",
+              "67% or more"
+            ],
+            "source": "CROPGRIDS (Tang et al. 2024)",
+            "licence": "CC BY 4.0",
+            "group": "earth"
+          }
+        ]
+      },
+      {
+        "answer": {
+          "id": "local-plants-typha",
+          "name": "Bulrush species",
+          "definition": "How many species of the genus Typha are native to each botanical region: a country, or a state or province of a large one.",
+          "legend": [
+            "0 species",
+            "7 species or more"
+          ],
+          "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+          "licence": "CC BY 3.0",
+          "group": "plants"
+        },
+        "choices": [
+          {
+            "id": "local-plants-typha",
+            "name": "Bulrush species",
+            "definition": "How many species of the genus Typha are native to each botanical region: a country, or a state or province of a large one.",
+            "legend": [
+              "0 species",
+              "7 species or more"
+            ],
+            "source": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants",
+            "licence": "CC BY 3.0",
+            "group": "plants"
+          },
+          {
+            "id": "local-near-mcdonalds",
+            "name": "Distance to a McDonald's",
+            "definition": "Straight-line distance to the nearest McDonald's.",
+            "legend": [
+              "0 km",
+              "2,200 km or more"
+            ],
+            "source": "OpenStreetMap contributors",
+            "licence": "ODbL",
+            "group": "distance"
+          },
+          {
+            "id": "local-near-eclipse-2028",
+            "name": "Distance to the 2028 total solar eclipse path",
+            "definition": "Straight-line distance to the path of totality on 22 July 2028, where the Moon will cover the whole Sun.",
+            "legend": [
+              "0 km",
+              "13,500 km or more"
+            ],
+            "source": "Eclipse Predictions by Fred Espenak, NASA’s GSFC",
+            "licence": "free to use with credit",
+            "group": "distance"
+          },
+          {
+            "id": "local-range-bradypus-variegatus",
+            "name": "Brown-throated sloth range",
+            "definition": "Percentage of land within 350 km in the mapped range of Bradypus variegatus. This measures range, not abundance.",
+            "legend": [
+              "0%",
+              "100%"
+            ],
+            "source": "Faurby et al., PHYLACINE 1.2",
+            "licence": "CC0",
+            "group": "wildlife",
+            "focus": {
+              "lat": -6.4,
+              "lon": -60.5
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

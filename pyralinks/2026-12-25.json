@@ -1,0 +1,71 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "pyralinks",
+  "editionId": "2026-12-25",
+  "sourceDate": "2026-12-25",
+  "sourceUrl": "https://www.pyralinks.com/",
+  "payload": {
+    "category": "pyraphemes",
+    "nodes": [
+      {
+        "text": "curb"
+      },
+      {
+        "text": "stone",
+        "clue": "stone or concrete edge along a road"
+      },
+      {
+        "text": "side",
+        "clue": "by the street's edge, as for pickup or recycling"
+      },
+      {
+        "text": "work",
+        "clue": "structures or surfaces built from cut rock"
+      },
+      {
+        "text": "r",
+        "clue": "person who regularly uses marijuana"
+      },
+      {
+        "text": "track",
+        "clue": "divert from the main topic or path"
+      },
+      {
+        "text": "kick",
+        "clue": "loyal companion or assistant to a main character"
+      },
+      {
+        "text": "bench",
+        "clue": "strong worktable for a carpenter or mechanic"
+      },
+      {
+        "text": "flow",
+        "clue": "sequence of steps in a process or project"
+      },
+      {
+        "text": "etch",
+        "clue": "gag or heave as if about to vomit"
+      },
+      {
+        "text": "id",
+        "clue": "free or relieve from something unwanted"
+      },
+      {
+        "text": "suit",
+        "clue": "matching jacket and pants worn for exercise"
+      },
+      {
+        "text": "er",
+        "clue": "person or device that follows movements or progress"
+      },
+      {
+        "text": "off",
+        "clue": "football's opening kick; start of any event"
+      },
+      {
+        "text": "box",
+        "clue": "fight using both punches and kicks"
+      }
+    ]
+  }
+}

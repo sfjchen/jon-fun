@@ -1,0 +1,304 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "worldle",
+  "editionId": "2026-12-25",
+  "sourceDate": "2026-12-25",
+  "sourceUrl": "https://cdn-assets.teuteuf.fr/data/worldle/games/2026/2026-12-25.json",
+  "payload": {
+    "countryCode": "NI",
+    "landmarkData": {
+      "landmarkCode": 707,
+      "imageCode": 1
+    },
+    "factData": {
+      "generalFactCode": 2,
+      "historyFactCode": 1
+    },
+    "bonus": {
+      "neighbours": [
+        "CR",
+        "HN"
+      ],
+      "capital": {
+        "capitals": [
+          {
+            "index": 488,
+            "name": "Managua",
+            "acceptedNames": [
+              "Managua",
+              "マナグア",
+              "Manágua"
+            ]
+          }
+        ],
+        "pinpoint": {
+          "rightIds": [
+            "right-488"
+          ],
+          "wrongIds": [
+            "wrong-0",
+            "wrong-1",
+            "wrong-2"
+          ]
+        }
+      },
+      "orientation": {
+        "fromCapitalName": "Managua",
+        "toCountryCode": "CR",
+        "toCountryName": "Costa Rica",
+        "toCapitalName": "San José",
+        "targetBearingDeg": 136,
+        "targetDistanceKm": 344
+      },
+      "flag": {
+        "choices": [
+          "NI",
+          "KY",
+          "PA",
+          "BZ",
+          "CR",
+          "GT",
+          "SV",
+          "HN"
+        ]
+      },
+      "trivia": {
+        "facts": {
+          "mode": "true",
+          "choices": [
+            "femaleLeader",
+            "nato",
+            "mandatoryMilitary",
+            "has50Skyscrapers"
+          ],
+          "answer": "femaleLeader"
+        },
+        "general": {
+          "question": "In Nicaragua, thrill-seekers slide down the black slopes of Cerro Negro in a sport known as _______.",
+          "choices": [
+            "Cerrasliding",
+            "Volcano Boarding",
+            "Volcano Sloping",
+            "Black Rafting"
+          ],
+          "answer": "Volcano Boarding"
+        },
+        "history": {
+          "question": "In 1980, Nicaragua’s National Literacy Crusade famously claimed to cut the national illiteracy rate from around 50% to about _______ percent in just five months.",
+          "choices": [
+            "20",
+            "5",
+            "12",
+            "35"
+          ],
+          "answer": "12"
+        }
+      },
+      "landmark": {
+        "landmarkCode": 707,
+        "imageCode": 1,
+        "name": "Leon Cathedral",
+        "imageChoices": [
+          {
+            "landmarkCode": 1043,
+            "imageCode": 1,
+            "countryCode": "ZM",
+            "name": "Shiwa Ngandu"
+          },
+          {
+            "landmarkCode": 727,
+            "imageCode": 1,
+            "countryCode": "MK",
+            "name": "Memorial House of Mother Teresa"
+          },
+          {
+            "landmarkCode": 986,
+            "imageCode": 1,
+            "countryCode": "AE",
+            "name": "Museum of the Future"
+          },
+          {
+            "landmarkCode": 707,
+            "imageCode": 1,
+            "countryCode": "NI",
+            "name": "Leon Cathedral"
+          }
+        ],
+        "nameChoices": [
+          {
+            "landmarkCode": 10,
+            "imageCode": 1,
+            "countryCode": "AL",
+            "name": "Berat Castle"
+          },
+          {
+            "landmarkCode": 540,
+            "imageCode": 1,
+            "countryCode": "XK",
+            "name": "Gazimestan"
+          },
+          {
+            "landmarkCode": 802,
+            "imageCode": 1,
+            "countryCode": "RW",
+            "name": "Kigali Genocide Memorial"
+          },
+          {
+            "landmarkCode": 707,
+            "imageCode": 1,
+            "countryCode": "NI",
+            "name": "Leon Cathedral"
+          },
+          {
+            "landmarkCode": 359,
+            "imageCode": 1,
+            "countryCode": "GF",
+            "name": "Bagne des Annamites"
+          },
+          {
+            "landmarkCode": 884,
+            "imageCode": 1,
+            "countryCode": "KR",
+            "name": "Bongeunsa"
+          },
+          {
+            "landmarkCode": 751,
+            "imageCode": 1,
+            "countryCode": "PG",
+            "name": "Mount Wilhelm"
+          },
+          {
+            "landmarkCode": 27,
+            "imageCode": 1,
+            "countryCode": "AD",
+            "name": "Mirador Roc Del Quer | Canillo"
+          }
+        ]
+      },
+      "emblem": {
+        "choices": [
+          "TN",
+          "ST",
+          "NI",
+          "AZ",
+          "RE",
+          "CN",
+          "TR",
+          "TT"
+        ]
+      },
+      "spokenLanguages": {
+        "languages": [
+          {
+            "code": "spa",
+            "name": "Spanish",
+            "percentage": 95.3,
+            "phrase": "Me llamo"
+          },
+          {
+            "code": "miq",
+            "name": "Miskito",
+            "percentage": 2.2,
+            "phrase": "Sisin nani"
+          }
+        ],
+        "choices": [
+          {
+            "code": "spa",
+            "name": "Spanish"
+          },
+          {
+            "code": "bel",
+            "name": "Belarusian"
+          },
+          {
+            "code": "tsn",
+            "name": "Setswana"
+          },
+          {
+            "code": "sag",
+            "name": "Sango"
+          },
+          {
+            "code": "swa",
+            "name": "Swahili"
+          },
+          {
+            "code": "dyo",
+            "name": "Jola-Fogny"
+          },
+          {
+            "code": "miq",
+            "name": "Miskito"
+          },
+          {
+            "code": "glk",
+            "name": "Gilaki"
+          }
+        ]
+      },
+      "gdp": {
+        "perCapita": 3559,
+        "bracket": "$2.5K - $7.5K"
+      },
+      "populationCurrency": {
+        "population": {
+          "value": 7097329,
+          "bracket": "5 - 8 million",
+          "choices": [
+            "< 3 million",
+            "3 - 5 million",
+            "5 - 8 million",
+            "8+ million"
+          ]
+        },
+        "currency": {
+          "name": "Cordoba",
+          "choices": [
+            "Lempira",
+            "Cordoba",
+            "Dollar",
+            "Peso"
+          ]
+        }
+      },
+      "populousCities": [
+        {
+          "index": 488,
+          "name": "Managua",
+          "population": 1061054
+        },
+        {
+          "index": 489,
+          "name": "León",
+          "population": 213718
+        },
+        {
+          "index": 491,
+          "name": "Masaya",
+          "population": 191574
+        },
+        {
+          "index": 490,
+          "name": "Tipitapa",
+          "population": 156523
+        }
+      ],
+      "area": {
+        "choices": [
+          {
+            "code": "NI",
+            "name": "Nicaragua",
+            "size": 130000
+          },
+          {
+            "code": "HN",
+            "name": "Honduras",
+            "size": 112088
+          }
+        ],
+        "largestCode": "NI"
+      }
+    }
+  }
+}

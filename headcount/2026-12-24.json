@@ -1,0 +1,82 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "headcount",
+  "editionId": 65,
+  "sourceDate": "2026-12-24",
+  "sourceUrl": "https://headcountgame.com/archive/65",
+  "payload": {
+    "date": "2026-12-24",
+    "party": {
+      "date": "2026-12-24",
+      "number": 65,
+      "questions": [
+        {
+          "type": "split",
+          "text": "Do you want a white Christmas?",
+          "options": [
+            "Snow, please",
+            "No snow"
+          ],
+          "crowd": [
+            85,
+            15
+          ]
+        },
+        {
+          "type": "ranking",
+          "text": "You hear a noise at your front door late at night. What do you do first?",
+          "options": [
+            "Lie still and listen",
+            "Go look",
+            "Wake someone up",
+            "Grab something heavy"
+          ],
+          "crowd": [
+            71,
+            13,
+            9,
+            7
+          ]
+        },
+        {
+          "type": "typical",
+          "text": "How many people do you buy holiday gifts for?",
+          "unit": "people",
+          "median": 5
+        },
+        {
+          "type": "underdog",
+          "text": "Of these, your go-to fruit?",
+          "options": [
+            "Strawberries",
+            "Apples",
+            "Mango",
+            "Watermelon"
+          ],
+          "crowd": [
+            41,
+            25,
+            18,
+            16
+          ]
+        },
+        {
+          "type": "pie",
+          "text": "Christmas Eve, you're...",
+          "options": [
+            "At family's",
+            "At home",
+            "Traveling",
+            "Out with friends"
+          ],
+          "crowd": [
+            53,
+            40,
+            4,
+            3
+          ]
+        }
+      ]
+    }
+  }
+}

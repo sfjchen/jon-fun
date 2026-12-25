@@ -1,0 +1,106 @@
+{
+  "format": "publisher-edition/v1",
+  "game": "plain",
+  "editionId": 69,
+  "sourceDate": "2026-12-25",
+  "sourceUrl": "https://playplain.app/archive/69",
+  "payload": {
+    "rounds": [
+      {
+        "prompt": "How many reindeer pull Santa’s sleigh, Rudolph included?",
+        "reveal": "Round 1 · Everyday Numbers\nHow many reindeer pull Santa’s sleigh, Rudolph included?\nThe answer\n9 reindeer\nEight come from the 1823 poem “A Visit from St. Nicholas”; Rudolph was added in 1939 in a story for the store Montgomery Ward."
+      },
+      {
+        "prompt": "What percentage of an adult man’s body weight is water?",
+        "reveal": "Round 2 · Body & Mind\nWhat percentage of an adult man’s body weight is water?\nThe answer\n60%\nSome parts are much wetter than others: your lungs are about 83% water, and your brain and heart about 73%."
+      },
+      {
+        "prompt": "How high do passenger jets usually fly when cruising?",
+        "reveal": "Round 3 · Everyday Numbers\nHow high do passenger jets usually fly when cruising?\nThe answer\n10,700 m\nMost airliners cruise between about 9,400 and 11,600 m; 35,000 ft, about 10,700 m, is a typical height."
+      },
+      {
+        "prompt": "Which continent has the second most people?",
+        "reveal": "Round 4 · Continent Populations · Golden Round\nWhich continent has the second most people?\nTarget 1393676444\nBest answer\nAfrica\nDialed\n1393676444",
+        "answerTable": {
+          "puzzleId": "2026-12-25",
+          "roundIndex": 3,
+          "categoryId": "continent-population",
+          "answers": [
+            {
+              "id": "africa",
+              "name": "Africa",
+              "value": 1393676444,
+              "tier": "dialed",
+              "points": 100
+            },
+            {
+              "id": "europe",
+              "name": "Europe",
+              "value": 745173774,
+              "tier": "cold",
+              "points": 54
+            },
+            {
+              "id": "north-america",
+              "name": "North America",
+              "value": 595783465,
+              "tier": "cold",
+              "points": 36,
+              "aka": [
+                "N America"
+              ]
+            },
+            {
+              "id": "south-america",
+              "name": "South America",
+              "value": 434254119,
+              "tier": "miss",
+              "points": 21,
+              "aka": [
+                "S America"
+              ]
+            },
+            {
+              "id": "asia",
+              "name": "Asia",
+              "value": 4694576167,
+              "tier": "miss",
+              "points": 16
+            },
+            {
+              "id": "oceania",
+              "name": "Oceania",
+              "value": 44491724,
+              "tier": "miss",
+              "points": 2,
+              "aka": [
+                "Australasia",
+                "Australia and Oceania",
+                "Australia/Oceania"
+              ]
+            }
+          ],
+          "counts": {
+            "dialed": 1,
+            "close": 0,
+            "warm": 0,
+            "cold": 2,
+            "miss": 3
+          }
+        }
+      },
+      {
+        "prompt": "How many gold medals were won at Paris 2024 and Milano Cortina 2026 combined?",
+        "reveal": "Round 5 · Olympics & World Cup\nHow many gold medals were won at Paris 2024 and Milano Cortina 2026 combined?\nThe answer\n445 gold medals\nParis 2024 awarded 329 golds and the Milano Cortina Winter Games 116, one for each event; at Paris the US and China tied on 40 each."
+      },
+      {
+        "prompt": "How many buildings in the UK are 150 m or taller, as of 2026?",
+        "reveal": "Round 6 · Landmarks by Numbers\nHow many buildings in the UK are 150 m or taller, as of 2026?\nThe answer\n56 buildings\nMost of them are in London; the tallest is the Shard at 309.6 m."
+      },
+      {
+        "prompt": "In what year was “All I Want for Christmas Is You” by Mariah Carey released?",
+        "reveal": "Round 7 · Guess the Year · Finale\nIn what year was “All I Want for Christmas Is You” by Mariah Carey released?\nThe answer\n1994\nIt came out on 29 October 1994 as the lead single of her album Merry Christmas."
+      }
+    ]
+  }
+}
