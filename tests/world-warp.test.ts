@@ -26,6 +26,7 @@ import {
   archiveWorldWarp,
   buildWorldWarpSheet,
   discoverCatalogUrl,
+  expandWorldWarpBook,
   findVerifiedCorrectIndex,
 } from '../scripts/import-world-warp.mjs'
 
@@ -127,10 +128,16 @@ test('replayWorldWarp rejects wrong length or out-of-range choice', () => {
   assert.equal(typeof replayWorldWarp(rounds, [0, 1, 2, 3, 4]), 'string')
 })
 
-test('discoverCatalogUrl discovers /data/geo/country-facts.json?cdn=1 and legacy /assets URLs', () => {
+test('discoverCatalogUrl discovers /data/geo/country-facts.json?cdn=1, CloudFront preload URLs, and legacy /assets URLs', () => {
   assert.equal(
     discoverCatalogUrl('<link rel="preload" href="/data/geo/country-facts.json?cdn=1" as="fetch" crossorigin>'),
     '/data/geo/country-facts.json?cdn=1',
+  )
+  assert.equal(
+    discoverCatalogUrl(
+      '<link rel="preload" href="https://d3gjruutuodox.cloudfront.net/abc/country-facts.json?n=455" as="fetch" crossorigin>',
+    ),
+    'https://d3gjruutuodox.cloudfront.net/abc/country-facts.json?n=455',
   )
   assert.equal(
     discoverCatalogUrl('<link rel="preload" href="/assets/abc123/country-facts.json" as="fetch">'),
@@ -624,6 +631,62 @@ test('archiveWorldWarp keeps maps for a day the catalog cannot resolve yet and b
     assert.equal(existsSync(file('2026-12-12.json')), true)
     assert.equal(existsSync(file('2026-12-12.pending')), false)
     assert.equal(existsSync(file('2026-12-13.json')), true)
+  } finally {
+    process.chdir(cwd)
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('archiveWorldWarp resolves expansion trade, urban, speakers, and collections facts via loadExpansion', async () => {
+  const { facts, factIds, todayRounds, mapsByRound, countryMeta } = makeBookAndMaps()
+  const codes = Object.keys(countryMeta)
+  const tradeBaseFact = { ...facts[0]!, id: 'baci-exports-0101', title: 'Total export value: live horses' }
+  const expandedIds = [...factIds]
+  expandedIds[0] = 'trade-0-europe-baci-exports-0101'
+  expandedIds[1] = 'cities-foreign'
+  expandedIds[2] = 'speakers-bg'
+  expandedIds[3] = 'wca-blindfolded'
+
+  const baseBook = { facts: [tradeBaseFact, ...facts.slice(4)] }
+  const expansion = {
+    trade: {
+      ids: codes,
+      markets: { europe: 'Europe' },
+      rows: [['baci-exports-0101', 0, 'europe', codes.map((c) => facts[0]!.values[c]!)]],
+    },
+    urban: [{ ...facts[1]!, id: 'cities-foreign', topic: undefined }],
+    speakers: [{ ...facts[2]!, id: 'speakers-bg', topic: 'Language and religion', period: { kind: 'cldr' } }],
+    collections: [{ ...facts[3]!, id: 'wca-blindfolded', topic: 'Contests and prizes' }],
+  }
+
+  const expandedBook = expandWorldWarpBook(baseBook, expansion, expandedIds) as {
+    facts: Array<{ id: string; title: string; topic?: string }>
+  }
+  assert.equal(
+    expandedBook.facts.find((f) => f.id === 'trade-0-europe-baci-exports-0101')?.title,
+    'Live horses exports to Europe',
+  )
+  assert.equal(expandedBook.facts.find((f) => f.id === 'cities-foreign')?.topic, 'People and cities')
+
+  const cwd = process.cwd()
+  const dir = mkdtempSync(path.join(tmpdir(), 'world-warp-exp-'))
+  process.chdir(dir)
+  try {
+    let calls = 0
+    await archiveWorldWarp({
+      day: '2026-12-25',
+      daily: { facts: expandedIds, today: { day: '2026-12-25', rounds: todayRounds } },
+      countryMeta,
+      book: baseBook,
+      loadMaps: async () => mapsByRound,
+      loadExpansion: async () => {
+        calls += 1
+        return expansion
+      },
+    })
+    assert.equal(calls, 1)
+    assert.equal(existsSync(path.join(dir, '.publisher-editions/world-warp/2026-12-25.json')), true)
+    assert.equal(existsSync(path.join(dir, '.publisher-editions/world-warp/2026-12-25.pending')), false)
   } finally {
     process.chdir(cwd)
     rmSync(dir, { recursive: true, force: true })

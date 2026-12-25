@@ -20,7 +20,9 @@ export function discoverFactsScriptUrl(html) {
 
 /** Discovers the country-facts.json catalog URL from World Warp HTML or country-facts.js. */
 export function discoverCatalogUrl(html, factsScript = '') {
-  const fromHtml = html.match(/(?:href|src)="(\/(?:assets|data)\/[^"]*country-facts\.json[^"]*)"/)?.[1]
+  const fromHtml = html.match(
+    /(?:href|src)="((?:https?:\/\/[^"]+\/|\/(?:assets|data)\/)[^"]*country-facts\.json[^"]*)"/,
+  )?.[1]
   if (fromHtml) return fromHtml
   const fromScript = factsScript.match(/['"](\/(?:assets|data)\/[^'"]*country-facts\.json[^'"]*)['"]/)?.[1]
   if (fromScript) return fromScript
@@ -231,11 +233,62 @@ export function buildWorldWarpSheet({
   })
 }
 
+/** Builds one bilateral trade statistic object matching Geographido's WorldWarp.tradeFact. */
+function buildTradeFact(bank, baseFactsById, row) {
+  const { ids, markets } = bank
+  const [id, imports, key, values] = row
+  const destination = (markets?.[key] ?? key).replace(/^The /, 'the ').replace(/^Landlocked /, 'landlocked ')
+  const partner = key === 'world' ? 'worldwide' : (imports ? 'from ' : 'to ') + destination
+  const base = baseFactsById.get(id)
+  if (!base) throw new Error(`Missing World Warp base trade fact "${id}"`)
+  const product = base.title.replace(/^Total export value: /i, '')
+  const title = product[0].toUpperCase() + product.slice(1) + (imports ? ' imports ' : ' exports ') + partner
+  const about = `Each country’s size shows the dollar value of ${product} ${imports ? 'imported' : 'exported'} ${partner} in 2024. Re-exports count. A zero means no recorded trade.`
+  return {
+    id: `trade-${imports}-${key}-${id}`,
+    title,
+    about,
+    explanation: about,
+    year: 2024,
+    period: { kind: 'year', end: 2024 },
+    unit: 'USD',
+    topic: imports ? 'Imports' : 'Exports',
+    sources: base.sources,
+    coverage: ids.length,
+    values: Object.fromEntries(ids.map((code, idx) => [code, values[idx]])),
+  }
+}
+
+/**
+ * Merges World Warp's expansion catalogs (trade, urban, speakers, collections) into the base fact book.
+ * @param {any} book
+ * @param {any} expansion
+ * @param {string[] | undefined} [wantedIds]
+ */
+export function expandWorldWarpBook(book, expansion, wantedIds) {
+  if (!expansion) return book
+  const baseFacts = Array.isArray(book?.facts) ? book.facts : Object.values(book?.facts ?? {})
+  const baseFactsById = new Map(baseFacts.map((f) => [f.id, f]))
+  const wanted = wantedIds ? new Set(wantedIds) : null
+  const tradeRows = expansion.trade?.rows ?? []
+  const filteredRows = wanted
+    ? tradeRows.filter(([id, imports, key]) => wanted.has(`trade-${imports}-${key}-${id}`))
+    : tradeRows
+  const tradeFacts = filteredRows.map((row) => buildTradeFact(expansion.trade, baseFactsById, row))
+  const urbanFacts = (expansion.urban ?? []).map((f) => ({ ...f, topic: 'People and cities', urban: true }))
+  const subjectFacts = [...(expansion.speakers ?? []), ...(expansion.collections ?? [])]
+  return {
+    ...book,
+    facts: [...baseFacts, ...tradeFacts, ...urbanFacts, ...subjectFacts],
+  }
+}
+
 /**
  * Saves the requested day's rounds and maps, then builds every saved day that has no sheet yet. Maps are only served on
  * their day, and the daily list can name a statistic before the catalog carries it, so a later run finishes it.
+ * @param {{ day: string, daily: any, countryMeta: any, book: any, loadMaps: () => Promise<any>, loadExpansion?: () => Promise<any> }} args
  */
-export async function archiveWorldWarp({ day, daily, countryMeta, book, loadMaps }) {
+export async function archiveWorldWarp({ day, daily, countryMeta, book, loadMaps, loadExpansion }) {
   const dir = path.resolve('.publisher-editions/world-warp')
   await mkdir(dir, { recursive: true, mode: 0o700 })
   const pendingPath = (d) => path.join(dir, `${d}.pending`)
@@ -249,6 +302,17 @@ export async function archiveWorldWarp({ day, daily, countryMeta, book, loadMaps
     failure = error
   }
 
+  const baseList = Array.isArray(book?.facts) ? book.facts : Object.values(book?.facts ?? {})
+  const baseIds = new Set(baseList.map((f) => f.id))
+  let expansionPromise
+  const bookForDaily = async (savedDaily) => {
+    const factIds = Array.isArray(savedDaily?.facts) ? savedDaily.facts : []
+    const missing = factIds.filter((id) => !baseIds.has(id))
+    if (missing.length === 0 || !loadExpansion) return book
+    expansionPromise ??= loadExpansion()
+    return expandWorldWarpBook(book, await expansionPromise, missing)
+  }
+
   const files = new Set(await readdir(dir))
   const pending = [...files]
     .filter((f) => f.endsWith('.pending'))
@@ -257,7 +321,8 @@ export async function archiveWorldWarp({ day, daily, countryMeta, book, loadMaps
   for (const d of pending.sort()) {
     try {
       const saved = JSON.parse(gunzipSync(await readFile(pendingPath(d))).toString('utf8'))
-      const sheet = buildWorldWarpSheet({ day: d, book, ...saved })
+      const resolvedBook = await bookForDaily(saved.daily)
+      const sheet = buildWorldWarpSheet({ day: d, book: resolvedBook, ...saved })
       await savePublisherEdition('world-warp', d, sheet)
       await rm(pendingPath(d))
       console.log('Archived World Warp', d, sheet.payload.rounds.length, 'rounds')
@@ -280,15 +345,18 @@ async function main() {
   const html = await page.text()
   let factsScript = ''
   const scriptPath = discoverFactsScriptUrl(html)
-  if (!html.match(/(?:href|src)="(\/(?:assets|data)\/[^"]*country-facts\.json[^"]*)"/) && scriptPath) {
+  if (
+    !html.match(/(?:href|src)="((?:https?:\/\/[^"]+\/|\/(?:assets|data)\/)[^"]*country-facts\.json[^"]*)"/) &&
+    scriptPath
+  ) {
     const scriptRes = await fetch(BASE_URL + scriptPath, { signal: AbortSignal.timeout(15000) })
     if (scriptRes.ok) factsScript = await scriptRes.text()
   }
-  const factsPath = discoverCatalogUrl(html, factsScript)
+  const factsUrl = new URL(discoverCatalogUrl(html, factsScript), BASE_URL).href
 
   const [dailyRes, factsRes, countriesRes] = await Promise.all([
     fetch(BASE_URL + '/api/daily/world-warp', { signal: AbortSignal.timeout(15000) }),
-    fetch(BASE_URL + factsPath, { signal: AbortSignal.timeout(30000) }),
+    fetch(factsUrl, { signal: AbortSignal.timeout(30000) }),
     fetch(BASE_URL + '/data/geo/world-warp/countries.json', { signal: AbortSignal.timeout(15000) }),
   ])
   if (!dailyRes.ok) throw new Error('World Warp daily API returned HTTP ' + dailyRes.status)
@@ -315,6 +383,20 @@ async function main() {
         mapsByRound.push(JSON.parse(gunzipSync(buf).toString('utf8')))
       }
       return mapsByRound
+    },
+    loadExpansion: async () => {
+      const fetchJson = async (rel) => {
+        const res = await fetch(BASE_URL + rel, { signal: AbortSignal.timeout(30000) })
+        if (!res.ok) throw new Error(`World Warp ${rel} returned HTTP ${res.status}`)
+        return res.json()
+      }
+      const [trade, urban, speakers, collections] = await Promise.all([
+        fetchJson('/data/geo/world-warp/trade.json'),
+        fetchJson('/data/geo/world-warp/urban.json'),
+        fetchJson('/data/geo/world-warp/speakers.json'),
+        fetchJson('/data/geo/world-warp/collections.json'),
+      ])
+      return { trade, urban, speakers, collections }
     },
   })
 }
