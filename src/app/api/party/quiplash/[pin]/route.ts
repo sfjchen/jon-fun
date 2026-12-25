@@ -291,17 +291,11 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
           counts.set(v.target_player_id, (counts.get(v.target_player_id) ?? 0) + 1)
         }
         const pts = scoreFinalRound(counts)
-        return await transitionRoom(
-          pin,
-          { phase: 'quiplash_final_scores', deadline_at: null },
-          now,
-          room,
-          async (award) => {
-            for (const [pid, add] of pts) {
-              award(pid, add)
-            }
-          },
-        )
+        return await transitionRoom(pin, { phase: 'quiplash_final_scores', deadline_at: null }, now, room, async (award) => {
+          for (const [pid, add] of pts) {
+            award(pid, add)
+          }
+        })
       }
       return NextResponse.json({ success: true })
     }
