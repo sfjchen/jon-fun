@@ -1036,17 +1036,23 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       const cleanup = () => {
         window.removeEventListener('pointermove', onMove)
         window.removeEventListener('pointerup', onUp)
-        window.removeEventListener('pointercancel', onUp)
+        window.removeEventListener('pointercancel', onCancel)
         if (tileDragCancelRef.current === cancel) tileDragCancelRef.current = null
       }
 
       const cancel = () => {
+        if (cancelled) return
         cancelled = true
         cleanup()
         armSuppressTileClick()
         setDragState(null)
       }
       tileDragCancelRef.current = cancel
+
+      const onCancel = (ev: PointerEvent) => {
+        if (ev.pointerId !== pointerId) return
+        cancel()
+      }
 
       const onUp = (ev: PointerEvent) => {
         if (ev.pointerId !== pointerId) return
@@ -1066,7 +1072,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
 
       window.addEventListener('pointermove', onMove)
       window.addEventListener('pointerup', onUp)
-      window.addEventListener('pointercancel', onUp)
+      window.addEventListener('pointercancel', onCancel)
     },
     [armSuppressTileClick, effectiveScale, failed, handleTileSelect, hitTestTile, immovableNodes, performSwap, solved],
   )
@@ -1471,6 +1477,9 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
                   type="button"
                   aria-pressed={isRoot || isImmovable ? undefined : isSelected}
                   onPointerDown={(e) => handleTilePointerDown(e, idx)}
+                  onPointerCancel={() => {
+                    tileDragCancelRef.current?.()
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       suppressTileClickRef.current = false

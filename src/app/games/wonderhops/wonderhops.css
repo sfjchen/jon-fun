@@ -6,11 +6,64 @@
   letter-spacing: 0.02em;
 }
 
+/* Full-window menu layout: removes the bordered box and fills the remaining viewport height. */
+[data-game-theme='wonderhops']:has(.wh-menu-stage) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+[data-game-theme='wonderhops']:has(.wh-menu-stage) .game-page-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+[data-game-theme='wonderhops']:has(.wh-menu-stage) .daily-game {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+[data-game-theme='wonderhops']:has(.wh-menu-stage) .daily-game > header {
+  margin-bottom: 0;
+  border-color: rgba(236, 230, 218, 0.14) !important;
+}
+
+[data-game-theme='wonderhops'] .wh-menu-stage {
+  border: 0;
+  border-radius: 0;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+[data-game-theme='wonderhops'] .wh-hero-title {
+  font-family: var(--pixel, 'Pixelify Sans', ui-monospace, monospace);
+  font-size: clamp(2.5rem, 11vw, 4rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: #f1e6cc;
+  animation: 3.8s ease-in-out infinite wh-title-shimmer;
+  text-shadow:
+    0 3px 0 #141a22,
+    0 6px 14px rgba(4, 7, 11, 0.65),
+    -1px 0 0 rgba(214, 112, 132, 0.45),
+    1px 0 0 rgba(112, 186, 214, 0.45);
+}
+
+[data-game-theme='wonderhops'] .wh-menu-title {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
 @media (max-width: 639px) {
   [data-game-theme='wonderhops'] .wh-mode-btn,
   [data-game-theme='wonderhops'] .wh-mode-done {
-    min-height: 92px;
-    padding: 9px 8px 10px;
+    min-height: 90px;
+    padding: 8px 8px 9px;
     gap: 4px;
   }
 
@@ -21,5 +74,17 @@
   [data-game-theme='wonderhops'] .wh-btn.wh-day-share-btn {
     padding: 7px 11px;
     font-size: 12px;
+  }
+}
+
+@media (max-height: 700px) {
+  [data-game-theme='wonderhops'] .wh-hero-title {
+    font-size: 2.15rem;
+  }
+
+  [data-game-theme='wonderhops'] .wh-mode-btn,
+  [data-game-theme='wonderhops'] .wh-mode-done {
+    min-height: 82px;
+    padding: 6px 8px 7px;
   }
 }

@@ -17,6 +17,18 @@ const ARCHIVE_BODY_TOTAL_TIMEOUT_MS = 20000
 const ARCHIVE_CANCEL_TIMEOUT_MS = 100
 const SUPABASE_FALLBACK_TIMEOUT_MS = 2500
 
+/** Typed error thrown when a valid Wonderhops date has no published edition with verified prompts yet. */
+export class WonderhopsMissingEditionError extends Error {
+  readonly kind = 'missing-edition' as const
+  readonly day: string
+
+  constructor(day: string, message = 'Wonderhops edition for this date is not released yet') {
+    super(message)
+    this.name = 'WonderhopsMissingEditionError'
+    this.day = day
+  }
+}
+
 /** Returns whether an archive HTTP status is transient and worth retrying on the same request. */
 function isTransientArchiveStatus(status: number): boolean {
   return status === 408 || status === 429 || status >= 500
@@ -260,10 +272,13 @@ export async function wonderhopsForDay(day: string) {
   if (fallbackSeedOnly) sawSeedOnly = true
 
   if (sawSeedOnly) {
-    throw new Error('Wonderhops edition for this date is waiting on a verified publisher prompt source')
+    throw new WonderhopsMissingEditionError(
+      day,
+      'Wonderhops edition for this date is waiting on a verified publisher prompt source',
+    )
   }
   if (archive.validationError) throw archive.validationError
-  if (archive.status === 404) throw new Error('Wonderhops edition for this date is not released yet')
+  if (archive.status === 404) throw new WonderhopsMissingEditionError(day)
   throw new Error('Could not load Wonderhops edition')
 }
 

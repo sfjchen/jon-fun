@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { siteDay, shiftDay } from '../src/lib/daily'
 import { seededShuffleIndices } from '../src/lib/pyralinks'
+import { replayWonderhops, type WonderhopsPrompt } from '../src/lib/wonderhops'
 import type { BoardRow } from '../src/lib/results'
 import { mockSyncIdentity } from './helpers/sync-identity-mock'
 import worldle20261129 from '../tests/fixtures/publisher/worldle-2026-11-29.json'
@@ -643,10 +644,19 @@ test('Pyralinks opens recovered Dec 12 edition and shows 404 unavailable at 375p
   ]) {
     await page.setViewportSize(viewport)
 
-    // Missing date stays unavailable
+    // Missing date returns 404 and renders missing-edition card without the outage retry button
+    const missingResponsePromise = page.waitForResponse(
+      (res) =>
+        new URL(res.url()).pathname === '/api/daily/pyralinks' &&
+        new URL(res.url()).searchParams.get('d') === '2099-03-05',
+    )
     await page.goto('/games/pyralinks?d=2099-03-05')
+    const missingResponse = await missingResponsePromise
+    expect(missingResponse.status()).toBe(404)
+    await expect(page.getByTestId('daily-missing-edition')).toBeVisible()
     await expect(page.getByText(/not released yet/i)).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Try again', exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Try again', exact: true })).toHaveCount(0)
+    await expect(page.getByRole('link', { name: "Go to today's puzzle" })).toBeVisible()
 
     // Simulate one transient 503 on the API, then recover on retry and open the Dec 12 board
     let failedOnce = false
@@ -690,6 +700,121 @@ test('Pyralinks keeps Enter on focused controls from guessing, supports keyboard
       await expect(board).toHaveAttribute('data-zoom', '1.000')
       await expect(page.getByText('Guesses 0/4')).toBeVisible()
       await expect(page.getByText('Swaps 0')).toBeVisible()
+
+      if (viewport.mobile) {
+        const snapshotArrangement = async () =>
+          tileButtons.evaluateAll((els) => els.map((el) => (el.textContent ?? '').trim()))
+        const initialArrangement = await snapshotArrangement()
+
+        // 1. Cancelling a touch before moving must not select the tile or commit a swap
+        const box1 = (await tileButtons.nth(1).boundingBox())!
+        await tileButtons.nth(1).dispatchEvent('pointerdown', {
+          bubbles: true,
+          pointerId: 41,
+          pointerType: 'touch',
+          clientX: box1.x + box1.width / 2,
+          clientY: box1.y + box1.height / 2,
+        })
+        await tileButtons.nth(1).dispatchEvent('pointercancel', {
+          bubbles: true,
+          pointerId: 41,
+          pointerType: 'touch',
+          clientX: box1.x + box1.width / 2,
+          clientY: box1.y + box1.height / 2,
+        })
+        await expect(tileButtons.nth(1)).toHaveAttribute('aria-pressed', 'false')
+        await expect(page.getByText('Swaps 0')).toBeVisible()
+        await expect(page.getByText('Guesses 0/4')).toBeVisible()
+        expect(await snapshotArrangement()).toEqual(initialArrangement)
+
+        // 2. Cancelling a drag over another tile preserves arrangement, selection, and counters
+        const box2 = (await tileButtons.nth(2).boundingBox())!
+        await tileButtons.nth(1).dispatchEvent('pointerdown', {
+          bubbles: true,
+          pointerId: 42,
+          pointerType: 'touch',
+          clientX: box1.x + box1.width / 2,
+          clientY: box1.y + box1.height / 2,
+        })
+        await page.evaluate(
+          ({ x, y }) => {
+            window.dispatchEvent(
+              new PointerEvent('pointermove', {
+                bubbles: true,
+                pointerId: 42,
+                pointerType: 'touch',
+                clientX: x,
+                clientY: y,
+              }),
+            )
+            window.dispatchEvent(
+              new PointerEvent('pointercancel', {
+                bubbles: true,
+                pointerId: 42,
+                pointerType: 'touch',
+                clientX: x,
+                clientY: y,
+              }),
+            )
+          },
+          { x: box2.x + box2.width / 2, y: box2.y + box2.height / 2 },
+        )
+        await expect(tileButtons.nth(1)).toHaveAttribute('aria-pressed', 'false')
+        await expect(tileButtons.nth(2)).toHaveAttribute('aria-pressed', 'false')
+        await expect(page.getByText('Swaps 0')).toBeVisible()
+        await expect(page.getByText('Guesses 0/4')).toBeVisible()
+        expect(await snapshotArrangement()).toEqual(initialArrangement)
+
+        // 3. Cancelling a drag while another tile is selected preserves that selection, then next tap + completed drag each work once
+        await tileButtons.nth(1).tap()
+        await expect(tileButtons.nth(1)).toHaveAttribute('aria-pressed', 'true')
+        const box3 = (await tileButtons.nth(3).boundingBox())!
+        await tileButtons.nth(2).dispatchEvent('pointerdown', {
+          bubbles: true,
+          pointerId: 43,
+          pointerType: 'touch',
+          clientX: box2.x + box2.width / 2,
+          clientY: box2.y + box2.height / 2,
+        })
+        await page.evaluate(
+          ({ x, y }) => {
+            window.dispatchEvent(
+              new PointerEvent('pointermove', {
+                bubbles: true,
+                pointerId: 43,
+                pointerType: 'touch',
+                clientX: x,
+                clientY: y,
+              }),
+            )
+            window.dispatchEvent(
+              new PointerEvent('pointercancel', {
+                bubbles: true,
+                pointerId: 43,
+                pointerType: 'touch',
+                clientX: x,
+                clientY: y,
+              }),
+            )
+          },
+          { x: box3.x + box3.width / 2, y: box3.y + box3.height / 2 },
+        )
+        await expect(tileButtons.nth(1)).toHaveAttribute('aria-pressed', 'true')
+        await expect(page.getByText('Swaps 0')).toBeVisible()
+        expect(await snapshotArrangement()).toEqual(initialArrangement)
+
+        // Next tap completes exactly 1 swap with the preserved selection
+        await tileButtons.nth(2).tap()
+        await expect(page.getByText('Swaps 1')).toBeVisible()
+        await expect(tileButtons.nth(1)).toHaveAttribute('aria-pressed', 'false')
+        expect(await tileButtons.nth(1).innerText()).toBe(initialArrangement[2])
+        expect(await tileButtons.nth(2).innerText()).toBe(initialArrangement[1])
+
+        // Undo back to 0 swaps so the rest of the test assertions stay identical
+        await page.getByRole('button', { name: 'Undo', exact: true }).click()
+        await expect(page.getByText('Swaps 0')).toBeVisible()
+        expect(await snapshotArrangement()).toEqual(initialArrangement)
+      }
 
       // Space on 2 focused tiles selects and swaps them without spending a guess
       const beforeSpace1 = await tileButtons.nth(1).innerText()
@@ -1049,7 +1174,7 @@ test('Wonderhops enforces deadline across suspension and late submit, resumes on
 test('Wonderhops opens recovered Dec 19 and Dec 20 editions with 4 directions and keeps missing dates unavailable at 375px and 1280px', async ({
   page,
 }) => {
-  await scoreMock(page, false)
+  const rows = await scoreMock(page, false)
   await page.addInitScript(() =>
     localStorage.setItem('sfjc_player', JSON.stringify({ name: 'zzqa-test', group: 'daily-e2e' })),
   )
@@ -1057,12 +1182,22 @@ test('Wonderhops opens recovered Dec 19 and Dec 20 editions with 4 directions an
     { width: 375, height: 812 },
     { width: 1280, height: 800 },
   ]) {
+    rows.length = 0
     await page.setViewportSize(viewport)
 
-    // Missing date stays unavailable and shelf lists Wonderhop linking to /games/wonderhops
+    // Missing date returns 404 without the outage retry button and shelf lists Wonderhop linking to /games/wonderhops
+    const missingResponsePromise = page.waitForResponse(
+      (res) =>
+        new URL(res.url()).pathname === '/api/daily/wonderhops' &&
+        new URL(res.url()).searchParams.get('d') === '2099-03-05',
+    )
     await page.goto('/games/wonderhops?d=2099-03-05')
+    const missingResponse = await missingResponsePromise
+    expect(missingResponse.status()).toBe(404)
+    await expect(page.getByTestId('daily-missing-edition')).toBeVisible()
     await expect(page.getByText(/not released yet/i)).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Try again', exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Try again', exact: true })).toHaveCount(0)
+    await expect(page.getByRole('link', { name: "Go to today's puzzle" })).toBeVisible()
     await expect(page.locator('h1')).toHaveText('Wonderhop')
     await expect(page).toHaveTitle(/Wonderhop\b/)
     const missingTitleFont = await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)
@@ -1077,17 +1212,23 @@ test('Wonderhops opens recovered Dec 19 and Dec 20 editions with 4 directions an
       // Simulate one transient 503 on the API, then recover on retry and show all 4 daily directions
       let failedOnce = false
       const routePattern = `**/api/daily/wonderhops?d=${day}`
+      let editionPrompts: { sky: WonderhopsPrompt[] } | null = null
       await page.route(routePattern, async (route) => {
         if (!failedOnce) {
           failedOnce = true
           return route.fulfill({ status: 503, json: { error: 'Temporary 503' } })
         }
-        return route.continue()
+        const response = await route.fetch()
+        const body = (await response.json()) as { puzzle?: { prompts?: { sky: WonderhopsPrompt[] } } }
+        editionPrompts = body.puzzle?.prompts ?? null
+        return route.fulfill({ response, body: JSON.stringify(body) })
       })
       await page.goto(`/games/wonderhops?d=${day}`)
       await expect(page.getByText('Temporary 503')).toBeVisible()
       await page.getByRole('button', { name: 'Try again', exact: true }).click()
       await expect(page.getByTestId('wonderhops-start-sky')).toBeVisible()
+      await expect(page.getByTestId('wonderhops-coverage-note')).toBeVisible()
+      await expect(page.getByTestId('wonderhops-coverage-note')).toContainText(/archived answers and aliases/i)
       await expect(page.locator('h1')).toHaveText('Wonderhop')
       await expect(page).toHaveTitle(/Wonderhop\b/)
       const titleFont = await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)
@@ -1096,6 +1237,19 @@ test('Wonderhops opens recovered Dec 19 and Dec 20 editions with 4 directions an
         .locator('[data-game-theme="wonderhops"]')
         .evaluate((el) => getComputedStyle(el).fontFamily)
       expect(bodyFont).toContain('IBM Plex Mono')
+      const stageBox = await page.locator('.wh-menu-stage').boundingBox()
+      expect(stageBox).not.toBeNull()
+      expect(stageBox!.width).toBeGreaterThanOrEqual(viewport.width - 1)
+      const stageBorder = await page.locator('.wh-menu-stage').evaluate((el) => getComputedStyle(el).borderTopWidth)
+      expect(stageBorder).toBe('0px')
+      const heroTitle = page.getByTestId('wonderhops-hero-title')
+      await expect(heroTitle).toBeVisible()
+      const heroFontSize = await heroTitle.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
+      const sectionFontSize = await page
+        .locator('.wh-menu-stage h2')
+        .evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
+      expect(heroFontSize).toBeGreaterThan(sectionFontSize)
+
       for (const mode of ['sky', 'abyss', 'past', 'future'] as const) {
         const btn = page.getByTestId(`wonderhops-start-${mode}`)
         await expect(btn).toBeVisible()
@@ -1107,6 +1261,9 @@ test('Wonderhops opens recovered Dec 19 and Dec 20 editions with 4 directions an
         expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width)
         expect(box!.y).toBeGreaterThanOrEqual(0)
         expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height)
+        if (viewport.width === 375 && (mode === 'sky' || mode === 'abyss')) {
+          expect(box!.y).toBeGreaterThan(420)
+        }
       }
       const shareDayBox = await page.getByTestId('wonderhops-share-day-btn').boundingBox()
       expect(shareDayBox).not.toBeNull()
@@ -1117,11 +1274,27 @@ test('Wonderhops opens recovered Dec 19 and Dec 20 editions with 4 directions an
         scrollHeight: document.documentElement.scrollHeight,
       }))
       expect(stageMetrics.scrollHeight).toBeLessThanOrEqual(stageMetrics.innerHeight)
+
+      if (viewport.width === 375) {
+        await page.setViewportSize({ width: 375, height: 667 })
+        const shortShareDayBox = await page.getByTestId('wonderhops-share-day-btn').boundingBox()
+        expect(shortShareDayBox).not.toBeNull()
+        expect(shortShareDayBox!.y + shortShareDayBox!.height).toBeLessThanOrEqual(667)
+        await page.setViewportSize(viewport)
+      }
+
       await page.getByTestId('wonderhops-start-sky').click()
       await expect(page.getByText('Sky · Hop 1/7')).toBeVisible()
       if (day === '2026-12-20') {
+        expect(editionPrompts).not.toBeNull()
+        const skyPrompts = editionPrompts!.sky
         const input = page.locator('input.wh-champ')
         const timerBefore = Number((await page.getByRole('timer').getAttribute('aria-label'))?.match(/\d+/)?.[0] ?? 30)
+        await input.fill('qwerty')
+        await input.press('Enter')
+        await expect(page.getByRole('status')).toContainText(/real try/i)
+        expect(await input.evaluate((el) => document.activeElement === el)).toBe(true)
+
         await input.fill('zzqa-invented-sky')
         await input.press('Enter')
         await expect(page.getByRole('status')).toContainText('zzqa-invented-sky')
@@ -1130,17 +1303,36 @@ test('Wonderhops opens recovered Dec 19 and Dec 20 editions with 4 directions an
           .poll(async () => Number((await page.getByRole('timer').getAttribute('aria-label'))?.match(/\d+/)?.[0] ?? 30))
           .toBeLessThan(timerBefore)
 
-        // Known sourced off-list entry for Dec 20 Sky Q1 scores 10 pts
-        await input.fill('STEVE')
+        // Verified plural variant ('kites' -> 'Kite') or archived alias ('nuages' -> 'Cloud') scores cleanly and matches server replay
+        const beforeCount = rows.length
+        await input.fill('nuages')
         await input.press('Enter')
-        await expect(page.getByTestId('wonderhops-journey-boost')).toContainText('+10')
-        await expect(page.getByText('+10', { exact: true })).toBeVisible()
-        await expect(page.getByText('10 pts')).toBeVisible()
+        await expect(page.getByTestId('wonderhops-journey-boost')).toContainText('+100')
+        await expect(page.getByText('+100', { exact: true })).toBeVisible()
+        await expect(page.getByText('100 pts')).toBeVisible()
+
+        for (let idx = 1; idx < skyPrompts.length; idx += 1) {
+          await page.getByRole('button', { name: 'Next question', exact: true }).click()
+          await expect(page.getByText(`Sky · Hop ${idx + 1}/7`)).toBeVisible()
+          const topLabel = skyPrompts[idx]!.entries.reduce((best, entry) =>
+            entry.popularity > best.popularity ? entry : best,
+          ).label
+          await page.locator('input.wh-champ').fill(topLabel)
+          await page.getByRole('button', { name: 'Hop', exact: true }).click()
+        }
+        await page.getByRole('button', { name: 'See score', exact: true }).click()
+        await expect.poll(() => rows.length).toBe(beforeCount + 1)
+        const posted = rows[rows.length - 1]!
+        const postedMoves = (posted.stats as { moves?: { mode: 'sky'; answers: string[] } }).moves!
+        const replayed = replayWonderhops('sky', postedMoves.answers, skyPrompts)
+        expect(posted.score).toBe(replayed.score)
+        expect(posted.score).toBe(700)
       }
       await page.evaluate(() => {
         for (const key of Object.keys(localStorage)) {
-          if (key.startsWith('wonderhops:')) localStorage.removeItem(key)
+          if (key.startsWith('wonderhops:') || key.startsWith('sfjc_')) localStorage.removeItem(key)
         }
+        localStorage.setItem('sfjc_player', JSON.stringify({ name: 'zzqa-test', group: 'daily-e2e' }))
       })
       await page.unroute(routePattern)
     }

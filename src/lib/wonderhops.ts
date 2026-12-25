@@ -157,11 +157,67 @@ function normalizeAnswer(raw: string): string {
     .replace(/([a-z])\s?\+\+(?![a-z0-9])/g, '$1 plus plus')
     .replace(/([a-z])#(?![a-z0-9])/g, '$1 sharp')
   const withoutArticle = mapped.replace(
-    /^(?:the |a |an |l'|le |la |les |un |une |des |el |los |las |o |os |as |der |die |das |ein |eine |de |het |een )/,
+    /^(?:the |a |an |l'|le |la |les |un |une |des |du |el |los |las |una |il |lo |gli |i |uno |o |os |as |um |uma |der |die |das |ein |eine |de |het |een )/,
     '',
   )
   const base = withoutArticle.trim() ? withoutArticle : mapped
   return base.replace(/[^a-z0-9\p{L}\p{N}]+/gu, ' ').trim()
+}
+
+const NON_ANSWER_PHRASES =
+  /^(?:idk|idc|dunno|no idea|i ?dont know|i do not know|i have no idea|no clue|skip|pass|je (?:ne )?sais pas|j sais pas|jsais pas|jsp|chais pas|aucune idee|j en sais rien|je passe|no se|no lo se|ni idea|nao sei|sei la|nem ideia|nao faco ideia|keine ahnung|ich weiss (?:es )?nicht|weiss nicht|weiss ich nicht|non lo so|boh|non so|geen idee|weet ik niet|weet niet|nie wiem|nie mam pojecia|bilmiyorum|bilmem|fikrim yok|tidak tahu|gak tau|ga tau|gatau|nggak tau|ngga tau|entahlah)(?: .*)?$/u
+const SKIP_WORDS = new Set(['skip', 'pass', 'boh'])
+const KEYBOARD_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm', 'azertyuiop', 'qsdfghjklm', 'wxcvbn']
+
+/** Checks whether input is a skip phrase, repeated-character mash, or keyboard walk (`ky` in wonderhop.io). */
+function isNonAnswerInput(raw: string): boolean {
+  const norm = raw
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ß/g, 'ss')
+    .replace(/['’`´]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+  if (!norm) return false
+  const firstWord = norm.split(' ')[0] ?? ''
+  if (NON_ANSWER_PHRASES.test(norm) && (!SKIP_WORDS.has(firstWord) || norm === firstWord)) return true
+  const compact = norm.replace(/ /g, '')
+  if (/^[a-z]+$/.test(compact) && /(.)\1{3,}/.test(compact) && new Set(compact).size <= 3) return true
+  if (/^[a-z]+$/.test(compact)) {
+    for (const row of KEYBOARD_ROWS) {
+      for (const dir of [row, [...row].reverse().join('')]) {
+        for (let i = 0; i + 6 <= dir.length; i += 1) {
+          if (compact.includes(dir.slice(i, i + 6))) return true
+        }
+      }
+    }
+  }
+  return false
+}
+
+/** Checks singular/plural equivalence (`s`, `es`, `y`/`ies`) for normalized answer variants. */
+function isPluralVariant(a: string, b: string): boolean {
+  if (a === b) return true
+  const checkOneWay = (singular: string, plural: string) => {
+    if (singular.length >= 3 && plural === `${singular}s`) return true
+    if ((singular.length >= 4 || /(?:s|x|z|ch|sh)$/.test(singular)) && plural === `${singular}es`) return true
+    if (singular.length >= 3 && singular.endsWith('y') && !/[aeiou]y$/.test(singular)) {
+      if (plural === `${singular.slice(0, -1)}ies`) return true
+    }
+    return false
+  }
+  return checkOneWay(a, b) || checkOneWay(b, a)
+}
+
+/** Checks whether normalized input matches a prompt's explicit typo trap (`pieges`). */
+function isPromptTrap(prompt: WonderhopsPrompt, cleaned: string): boolean {
+  if (!prompt.pieges?.length) return false
+  const compactTarget = cleaned.replace(/ /g, '')
+  return prompt.pieges.some((trap) => {
+    const t = normalizeAnswer(trap)
+    return t === cleaned || t.replace(/ /g, '') === compactTarget
+  })
 }
 
 /** Computes optimal string alignment (Damerau-Levenshtein) distance between two normalized strings. */
@@ -269,6 +325,33 @@ function findMatchingEntry(prompt: WonderhopsPrompt, mode: WonderhopsMode, rawAn
 
   if (exactHits.length > 0) {
     return prompt.entries[pickBestEntryIndex(prompt, mode, exactHits)]!
+  }
+
+  // Check verified compact (space-collapsed) and singular/plural variants of archived labels and aliases
+  const compactCleaned = cleaned.replace(/ /g, '')
+  if (!isPromptTrap(prompt, cleaned)) {
+    const variantHits: number[] = []
+    for (let i = 0; i < formsPerEntry.length; i += 1) {
+      const forms = formsPerEntry[i]!
+      const entry = prompt.entries[i]!
+      const stripped = !entry.offList
+        ? [entry.label, ...(entry.aliases ?? [])]
+            .map((s) => (stripParens(s) !== s ? normalizeAnswer(stripParens(s)) : ''))
+            .filter((s) => s.length >= 4)
+        : []
+      const candidates = [...forms, ...stripped]
+      const matchedVariant = candidates.some((form) => {
+        const compactForm = form.replace(/ /g, '')
+        if (compactCleaned.length >= 3 && compactCleaned === compactForm) return true
+        return (
+          isPluralVariant(cleaned, form) || (compactCleaned.length >= 3 && isPluralVariant(compactCleaned, compactForm))
+        )
+      })
+      if (matchedVariant) variantHits.push(i)
+    }
+    if (variantHits.length > 0) {
+      return prompt.entries[pickBestEntryIndex(prompt, mode, variantHits)]!
+    }
   }
 
   const maxEditsCap = prompt.fautesMax ?? Infinity
@@ -590,6 +673,11 @@ export function scoreWonderhopsAnswer(
 
   const match = findMatchingEntry(prompt, mode, cleaned)
   if (!match) {
+    const detail = !/\p{L}/u.test(cleaned)
+      ? 'Write it out in letters.'
+      : isNonAnswerInput(cleaned)
+        ? "That doesn't look like an answer. Give it a real try!"
+        : 'Not in the dated archive for this prompt — unlisted answers require Wonderhop’s live judge.'
     return {
       promptId: prompt.id,
       prompt: prompt.prompt,
@@ -598,7 +686,7 @@ export function scoreWonderhopsAnswer(
       accepted: false,
       tier: 'rate',
       score: 0,
-      detail: 'Not in the dated archive for this prompt',
+      detail,
       otherAnswers: [],
     }
   }

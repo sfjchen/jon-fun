@@ -18,7 +18,8 @@ import {
 } from '../src/lib/wonderhops'
 import { mergeWonderhopsSavedRun, wonderhopsRunDone } from '../src/lib/daily/saved-run'
 import { VERIFIERS } from '../src/lib/daily/verify'
-import { wonderhopsForDay } from '../src/lib/daily/wonderhops'
+import { WonderhopsMissingEditionError, wonderhopsForDay } from '../src/lib/daily/wonderhops'
+import { GET as dailyRouteGet } from '../src/app/api/daily/[game]/route'
 import { supabaseAdmin } from '../src/lib/supabase'
 import {
   captureWonderhopsEdition,
@@ -831,5 +832,129 @@ test('2026-12-20 Wonderhop Sky scores sourced off-list entries in both player lo
   assert.equal(typeof verified, 'object')
   if (typeof verified === 'object') {
     assert.equal(verified.score, expected.score)
+  }
+
+  // Archived alias ('nuages' -> 'Cloud') scores identically in player logic and server verifier
+  const aliasRes = scoreWonderhopsAnswer(skyQ1, 'sky', 'nuages')
+  assert.equal(aliasRes.accepted, true)
+  assert.equal(aliasRes.matchedLabel, 'Cloud')
+  assert.equal(aliasRes.score, 100)
+  const aliasAnswers = ['nuages', ...puzzle.prompts.sky.slice(1).map((p) => p.entries[0]!.label)]
+  const aliasExpected = replayWonderhops('sky', aliasAnswers, puzzle.prompts.sky)
+  const aliasParsed = VERIFIERS.wonderhops.moves.parse({ mode: 'sky', answers: aliasAnswers })
+  const aliasVerified = await VERIFIERS.wonderhops.check('2026-12-20', aliasParsed as never, { seconds: 25 })
+  assert.equal(typeof aliasVerified, 'object')
+  if (typeof aliasVerified === 'object') {
+    assert.equal(aliasVerified.score, aliasExpected.score)
+  }
+
+  // Verified plural/spacing variants of short/multi-word archived entries match identically on client and server replay
+  for (const [variant, expectedLabel] of [
+    ['UFOs', 'UFO'],
+    ['kites', 'Kite'],
+    ['hotairballoons', 'Hot air balloon'],
+  ] as const) {
+    const res = scoreWonderhopsAnswer(skyQ1, 'sky', variant)
+    assert.equal(res.accepted, true)
+    assert.equal(res.matchedLabel, expectedLabel)
+    const variantAnswers = [variant, ...puzzle.prompts.sky.slice(1).map((p) => p.entries[0]!.label)]
+    const clientReplay = replayWonderhops('sky', variantAnswers, puzzle.prompts.sky)
+    const parsedMoves = VERIFIERS.wonderhops.moves.parse({ mode: 'sky', answers: variantAnswers })
+    const serverReplay = await VERIFIERS.wonderhops.check('2026-12-20', parsedMoves as never, { seconds: 25 })
+    assert.equal(typeof serverReplay, 'object')
+    if (typeof serverReplay === 'object') {
+      assert.equal(serverReplay.score, clientReplay.score)
+    }
+  }
+
+  // Short plural/ies/space-collapsed variants and local refusal reasons match Wonderhop rules
+  const abyssVariantPrompt: WonderhopsPrompt = {
+    ...abyssPrompt,
+    entries: [
+      ...abyssPrompt.entries,
+      { label: 'City', popularity: 0.4, year: 0, hasYear: false },
+      { label: 'T-shirt', popularity: 1.2, year: 0, hasYear: false },
+    ],
+  }
+  assert.equal(scoreWonderhopsAnswer(abyssVariantPrompt, 'abyss', 'foxes').matchedLabel, 'Fox')
+  assert.equal(scoreWonderhopsAnswer(abyssVariantPrompt, 'abyss', 'cities').matchedLabel, 'City')
+  assert.equal(scoreWonderhopsAnswer(abyssVariantPrompt, 'abyss', 'tshirts').matchedLabel, 'T-shirt')
+
+  const nonLetters = scoreWonderhopsAnswer(skyQ1, 'sky', '???')
+  assert.equal(nonLetters.accepted, false)
+  assert.equal(nonLetters.score, 0)
+  assert.match(nonLetters.detail, /letters/i)
+
+  const gibberish = scoreWonderhopsAnswer(skyQ1, 'sky', 'qwerty')
+  assert.equal(gibberish.accepted, false)
+  assert.equal(gibberish.score, 0)
+  assert.match(gibberish.detail, /real try/i)
+
+  const trapMiss = scoreWonderhopsAnswer(skyPrompt, 'sky', 'nice')
+  assert.equal(trapMiss.accepted, false)
+  assert.equal(trapMiss.score, 0)
+})
+
+test('Wonderhops route returns 404 for unpublished dates, 503 for transient outages, and 200 for published dates', async () => {
+  const origFetch = globalThis.fetch
+  const fullSheet = {
+    format: 'publisher-edition/v1',
+    game: 'wonderhops',
+    editionId: wonderhopsPuzzleNumber('2026-12-20'),
+    sourceDate: '2026-12-20',
+    sourceUrl: 'https://wonderhop.io/',
+    payload: {
+      seed: '2026-12-20',
+      modes: [...WONDERHOPS_MODES],
+      prompts: {
+        sky: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...skyPrompt, id: `sky-${i}` })),
+        abyss: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...abyssPrompt, id: `abyss-${i}` })),
+        past: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...timePrompt, id: `past-${i}` })),
+        future: Array.from({ length: WONDERHOPS_ROUNDS }, (_, i) => ({ ...timePrompt, id: `future-${i}` })),
+      },
+    },
+  }
+  try {
+    // 1. Unpublished 2099-03-05 -> WonderhopsMissingEditionError and HTTP 404
+    globalThis.fetch = async () => new Response('Not Found', { status: 404 })
+    await assert.rejects(
+      () => wonderhopsForDay('2099-03-05'),
+      (err) =>
+        err instanceof WonderhopsMissingEditionError && err.kind === 'missing-edition' && err.day === '2099-03-05',
+    )
+    const missingRes = await dailyRouteGet(new Request('http://localhost/api/daily/wonderhops?d=2099-03-05'), {
+      params: Promise.resolve({ game: 'wonderhops' }),
+    })
+    assert.equal(missingRes.status, 404)
+    assert.equal(missingRes.headers.get('cache-control'), 'no-store')
+    const missingBody = (await missingRes.json()) as { error?: string; missingEdition?: boolean }
+    assert.equal(missingBody.missingEdition, true)
+    assert.match(missingBody.error ?? '', /not released yet/i)
+
+    // 2. Transient failure -> HTTP 503
+    globalThis.fetch = async () => new Response('Service Unavailable', { status: 503 })
+    const outageRes = await dailyRouteGet(new Request('http://localhost/api/daily/wonderhops?d=2099-03-06'), {
+      params: Promise.resolve({ game: 'wonderhops' }),
+    })
+    assert.equal(outageRes.status, 503)
+
+    // 3. Published date -> HTTP 200 with requested edition
+    globalThis.fetch = async () =>
+      new Response(JSON.stringify(fullSheet), { status: 200, headers: { 'content-type': 'application/json' } })
+    const okRes = await dailyRouteGet(new Request('http://localhost/api/daily/wonderhops?d=2026-12-20'), {
+      params: Promise.resolve({ game: 'wonderhops' }),
+    })
+    assert.equal(okRes.status, 200)
+    const okBody = (await okRes.json()) as {
+      day: string
+      sourceDate: string
+      puzzle: { date: string; prompts: Record<string, unknown[]> }
+    }
+    assert.equal(okBody.day, '2026-12-20')
+    assert.equal(okBody.sourceDate, '2026-12-20')
+    assert.equal(okBody.puzzle.date, '2026-12-20')
+    assert.equal(okBody.puzzle.prompts.sky?.length, WONDERHOPS_ROUNDS)
+  } finally {
+    globalThis.fetch = origFetch
   }
 })

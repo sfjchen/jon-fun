@@ -11,7 +11,7 @@ import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import DayNav, { action } from '@/components/daily/DayNav'
 import type { MiniPuzzle } from '@/components/mini/MiniPlay'
-import { firstDay, isNytGame, playableDay, siteDay } from '@/lib/daily'
+import { firstDay, isNytGame, playableDay, shiftDay, siteDay } from '@/lib/daily'
 import { usePlayDay } from '@/lib/play-day'
 import { useDailyPuzzle } from '@/lib/use-daily-puzzle'
 import { GAME_KEYS } from '@/lib/game-keys'
@@ -245,7 +245,7 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
   const params = useSearchParams()
   const raw = params.get('d')
   const day = usePlayDay(playableDay(game, raw) ? raw : null, game)
-  const { data: loaded, error, retry } = useDailyPuzzle(game, day)
+  const { data: loaded, error, missingEdition, retry } = useDailyPuzzle(game, day)
   // A day already finished under this name opens on its saved result, so the game waits for that check.
   const saved = useSavedRun(game, day, loaded?.puzzle)
   const data = saved.ready && !saved.played ? loaded : undefined
@@ -325,17 +325,40 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
             UNAVAILABLE_STYLE[game]?.card ??
             'rounded-xl border border-[var(--ink-border)] bg-[var(--ink-paper)] p-5 text-[var(--ink-text)]'
           }
+          data-testid={missingEdition ? 'daily-missing-edition' : 'daily-unavailable'}
         >
-          <p className="text-sm font-medium" role="alert">
+          <p className="text-sm font-medium" role={missingEdition ? 'status' : 'alert'}>
             {error}
           </p>
-          <button
-            type="button"
-            className={UNAVAILABLE_STYLE[game]?.btn ?? 'mt-3 text-sm font-semibold underline'}
-            onClick={retry}
-          >
-            Try again
-          </button>
+          {missingEdition ? (
+            day !== siteDay() ? (
+              <Link
+                href={GAMES[game].url}
+                prefetch={false}
+                className={UNAVAILABLE_STYLE[game]?.btn ?? 'mt-3 inline-block text-sm font-semibold underline'}
+              >
+                Go to today&apos;s puzzle
+              </Link>
+            ) : (
+              shiftDay(day, -1) >= firstDay(game) && (
+                <Link
+                  href={`${GAMES[game].url}?d=${shiftDay(day, -1)}`}
+                  prefetch={false}
+                  className={UNAVAILABLE_STYLE[game]?.btn ?? 'mt-3 inline-block text-sm font-semibold underline'}
+                >
+                  Play yesterday&apos;s puzzle
+                </Link>
+              )
+            )
+          ) : (
+            <button
+              type="button"
+              className={UNAVAILABLE_STYLE[game]?.btn ?? 'mt-3 text-sm font-semibold underline'}
+              onClick={retry}
+            >
+              Try again
+            </button>
+          )}
         </div>
       )}
       {!data && !error && !saved.played && <p style={{ color: 'var(--ink-muted)' }}>Loading the daily puzzle…</p>}

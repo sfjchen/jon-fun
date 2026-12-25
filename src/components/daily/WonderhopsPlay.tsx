@@ -158,36 +158,39 @@ function WonderhopMenuScene() {
       <g className="wh-scene-twinkle-a" fill="#ece6da">
         <rect x={18} y={10} width={2} height={2} />
         <rect x={68} y={8} width={1} height={1} />
-        <rect x={112} y={18} width={2} height={2} />
+        <rect x={94} y={16} width={2} height={2} />
+        <rect x={118} y={12} width={1} height={1} />
         <rect x={164} y={9} width={1} height={1} />
         <rect x={218} y={14} width={2} height={2} />
         <rect x={36} y={34} width={1} height={1} />
-        <rect x={144} y={32} width={1} height={1} />
+        <rect x={138} y={30} width={1} height={1} />
       </g>
       <g className="wh-scene-twinkle-b" fill="#f4c84a">
         <rect x={44} y={16} width={2} height={2} />
-        <rect x={92} y={12} width={1} height={1} />
+        <rect x={86} y={24} width={1} height={1} />
         <rect x={152} y={16} width={2} height={2} />
         <rect x={198} y={24} width={1} height={1} />
-        <rect x={82} y={36} width={1} height={1} />
+        <rect x={106} y={34} width={1} height={1} />
       </g>
 
-      {/* Crescent pixel moon */}
-      <rect x={186} y={14} width={12} height={14} fill="#f1e6cc" opacity={0.18} />
-      <rect x={188} y={15} width={8} height={11} fill="#f1e6cc" />
-      <rect x={187} y={17} width={2} height={7} fill="#f1e6cc" />
-      <rect x={192} y={16} width={6} height={9} fill="#090e15" />
+      {/* Crescent pixel moon positioned inside both mobile and desktop viewports */}
+      <rect x={144} y={14} width={12} height={14} fill="#f1e6cc" opacity={0.18} />
+      <rect x={146} y={15} width={8} height={11} fill="#f1e6cc" />
+      <rect x={145} y={17} width={2} height={7} fill="#f1e6cc" />
+      <rect x={150} y={16} width={6} height={9} fill="#090e15" />
 
       {/* Drifting pixel clouds */}
       <g className="wh-scene-cloud-a" fill="#234159" opacity={0.82}>
         <rect x={12} y={40} width={30} height={4} />
         <rect x={18} y={36} width={16} height={4} />
-        <rect x={156} y={44} width={34} height={4} />
-        <rect x={164} y={40} width={18} height={4} />
+        <rect x={126} y={48} width={30} height={4} />
+        <rect x={133} y={44} width={16} height={4} />
+        <rect x={182} y={42} width={30} height={4} />
+        <rect x={188} y={38} width={16} height={4} />
       </g>
       <g className="wh-scene-cloud-b" fill="#2c516b" opacity={0.7}>
-        <rect x={96} y={56} width={26} height={3} />
-        <rect x={102} y={53} width={12} height={3} />
+        <rect x={82} y={64} width={24} height={3} />
+        <rect x={88} y={61} width={12} height={3} />
         <rect x={202} y={62} width={24} height={3} />
         <rect x={208} y={59} width={12} height={3} />
       </g>
@@ -196,21 +199,23 @@ function WonderhopMenuScene() {
       <g fill="#122636">
         <rect x={8} y={87} width={28} height={5} />
         <rect x={14} y={84} width={14} height={3} />
+        <rect x={132} y={87} width={26} height={5} />
+        <rect x={138} y={84} width={14} height={3} />
         <rect x={190} y={86} width={38} height={6} />
         <rect x={200} y={83} width={18} height={3} />
       </g>
 
-      {/* Floating pixel hot-air balloon positioned in the open upper-mid sky */}
+      {/* Floating pixel hot-air balloon positioned in the open mid-sky for mobile and desktop */}
       <g className="wh-scene-balloon">
-        <rect x={60} y={24} width={12} height={3} fill="#b4645a" />
-        <rect x={57} y={27} width={18} height={8} fill="#b4645a" />
-        <rect x={61} y={27} width={10} height={8} fill="#efd9b0" />
-        <rect x={64} y={27} width={4} height={8} fill="#f4c84a" />
-        <rect x={59} y={35} width={14} height={3} fill="#7a3a33" />
-        <rect x={62} y={38} width={1} height={4} fill="#aeb4bb" />
-        <rect x={69} y={38} width={1} height={4} fill="#aeb4bb" />
-        <rect x={63} y={42} width={6} height={4} fill="#9e8f74" />
-        <rect x={65} y={40} width={2} height={2} fill="#ece6da" />
+        <rect x={92} y={36} width={12} height={3} fill="#b4645a" />
+        <rect x={89} y={39} width={18} height={8} fill="#b4645a" />
+        <rect x={93} y={39} width={10} height={8} fill="#efd9b0" />
+        <rect x={96} y={39} width={4} height={8} fill="#f4c84a" />
+        <rect x={91} y={47} width={14} height={3} fill="#7a3a33" />
+        <rect x={94} y={50} width={1} height={4} fill="#aeb4bb" />
+        <rect x={101} y={50} width={1} height={4} fill="#aeb4bb" />
+        <rect x={95} y={54} width={6} height={4} fill="#9e8f74" />
+        <rect x={97} y={52} width={2} height={2} fill="#ece6da" />
       </g>
 
       {/* Ocean surface and deep abyss */}
@@ -924,9 +929,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
     }
     const hopResult = scoreWonderhopsAnswer(currentPrompt, mode, trimmed)
     if (!hopResult.accepted) {
-      setRejectionMsg(
-        `Not in this prompt's dated archive: "${trimmed}" could not be verified here — try another answer while the timer runs.`,
-      )
+      setRejectionMsg(`${hopResult.detail} ("${trimmed}") — try another answer while the timer runs.`)
       setRejectionCount((c) => c + 1)
       setInput('')
       // Restarts the shake in place, so the input keeps focus and the phone keyboard stays up.
@@ -948,46 +951,64 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   if (!started) {
     const rankedRun = firstMode ? completedRuns[firstMode] : null
     return (
-      <div className="wh-menu-stage -mx-4 flex min-h-[min(calc(100dvh-10.75rem),470px)] flex-col justify-between px-4 pt-2.5 pb-3 sm:min-h-[min(calc(100dvh-10.5rem),630px)] sm:px-6 sm:pt-4 sm:pb-5">
+      <div className="wh-menu-stage flex flex-1 flex-col justify-between px-4 pt-2.5 pb-3 sm:px-6 sm:pt-4 sm:pb-5">
         <WonderhopMenuScene />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[580px] flex-wrap items-center justify-between gap-2">
-          <span className="wh-etiquette" style={{ color: 'var(--encre)', textShadow: '0 1px 2px #000' }}>
-            Wonderhop · Edition #{puzzle.editionId}
-          </span>
-          {rankedRun ? (
-            <span
-              className="wh-pixel rounded-xs border border-[#f4c84a66] bg-[#090d13b3] px-2.5 py-0.5 text-xs"
-              style={{ color: 'var(--parfait)' }}
-            >
-              Ranked ({wonderhopsModeMeta(rankedRun.mode).label}): {rankedRun.score}/{WONDERHOPS_MAX_SCORE}
+        <div className="relative z-10 mx-auto flex w-full max-w-[420px] flex-col gap-2 sm:max-w-[580px]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="wh-etiquette" style={{ color: 'var(--encre)', textShadow: '0 1px 2px #000' }}>
+              Edition #{puzzle.editionId}
             </span>
-          ) : (
-            savedScore != null && (
+            {rankedRun ? (
               <span
                 className="wh-pixel rounded-xs border border-[#f4c84a66] bg-[#090d13b3] px-2.5 py-0.5 text-xs"
                 style={{ color: 'var(--parfait)' }}
               >
-                Best today: {savedScore}/{WONDERHOPS_MAX_SCORE}
+                Ranked ({wonderhopsModeMeta(rankedRun.mode).label}): {rankedRun.score}/{WONDERHOPS_MAX_SCORE}
               </span>
-            )
-          )}
+            ) : (
+              savedScore != null && (
+                <span
+                  className="wh-pixel rounded-xs border border-[#f4c84a66] bg-[#090d13b3] px-2.5 py-0.5 text-xs"
+                  style={{ color: 'var(--parfait)' }}
+                >
+                  Best today: {savedScore}/{WONDERHOPS_MAX_SCORE}
+                </span>
+              )
+            )}
+          </div>
+
+          <div className="flex flex-col items-center pt-1 text-center sm:pt-3">
+            <div aria-hidden="true" data-testid="wonderhops-hero-title" className="wh-hero-title">
+              Wonderhop
+            </div>
+            <p className="mt-1 text-[11px] drop-shadow-[0_1px_2px_#000] sm:text-xs" style={{ color: 'var(--creme)' }}>
+              4 directions · 7 hops each
+            </p>
+          </div>
         </div>
 
-        <div aria-hidden="true" className="min-h-[56px] flex-1 sm:min-h-[136px]" />
+        <div aria-hidden="true" className="min-h-[8px] flex-1 sm:min-h-[48px]" />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[420px] flex-col gap-2 sm:max-w-[580px] sm:gap-3">
+        <div className="relative z-10 mx-auto flex w-full max-w-[420px] flex-col gap-1.5 sm:max-w-[580px] sm:gap-2">
           <div className="flex items-baseline justify-between gap-2 px-0.5">
-            <h2 className="wh-pixel wh-menu-title text-xl font-bold tracking-wider whitespace-nowrap text-[#f1e6cc] uppercase sm:text-3xl">
+            <h2 className="wh-pixel wh-menu-title font-semibold tracking-wider whitespace-nowrap text-[#f1e6cc] uppercase">
               Today&apos;s games
             </h2>
             <span
               className="text-[11px] whitespace-nowrap drop-shadow-[0_1px_2px_#000] sm:text-xs"
               style={{ color: 'var(--creme)' }}
             >
-              7 hops · 30s (40s Abyss)
+              30s (40s Abyss)
             </span>
           </div>
+          <p
+            data-testid="wonderhops-coverage-note"
+            className="px-0.5 text-[11px] leading-snug drop-shadow-[0_1px_2px_#000] sm:text-xs"
+            style={{ color: 'var(--encre-douce)' }}
+          >
+            Scores archived answers and aliases plus variants — unlisted answers need the live judge.
+          </p>
 
           <ul className="grid grid-cols-2 gap-2 sm:gap-2.5" data-arrows="grab" aria-label="Choose your direction">
             {WONDERHOPS_MODES.map((m) => {

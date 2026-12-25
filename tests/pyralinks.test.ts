@@ -26,7 +26,8 @@ import {
   type PyralinksMove,
   type PyralinksPuzzle,
 } from '../src/lib/pyralinks'
-import { pyralinksForDay } from '../src/lib/daily/pyralinks'
+import { PyralinksMissingEditionError, pyralinksForDay } from '../src/lib/daily/pyralinks'
+import { GET as dailyRouteGet } from '../src/app/api/daily/[game]/route'
 import { VERIFIERS } from '../src/lib/daily/verify'
 import { supabaseAdmin } from '../src/lib/supabase'
 
@@ -849,5 +850,69 @@ test('buildPyralinksShareSpec preserves canonical colors, omits answers, and hon
   for (const node of WORD_PUZZLE.nodes) {
     if (node.text.length >= 4) assert.equal(serialized.includes(node.text.toLowerCase()), false)
     if (node.clue) assert.equal(serialized.includes(node.clue.toLowerCase()), false)
+  }
+})
+
+test('Pyralinks route returns 404 for unpublished dates, 503 for transient outages, and 200 for published dates while leaving other games at 503', async () => {
+  const origFetch = globalThis.fetch
+  const fullSheet = {
+    format: 'publisher-edition/v1',
+    game: 'pyralinks',
+    editionId: '2026-12-12',
+    sourceDate: '2026-12-12',
+    sourceUrl: 'https://www.pyralinks.com/',
+    payload: {
+      category: WORD_PUZZLE.category,
+      nodes: WORD_PUZZLE.nodes,
+    },
+  }
+  try {
+    // 1. Unpublished 2099-03-05 -> PyralinksMissingEditionError and HTTP 404
+    globalThis.fetch = async () => new Response('Not Found', { status: 404 })
+    await assert.rejects(
+      () => pyralinksForDay('2099-03-05'),
+      (err) =>
+        err instanceof PyralinksMissingEditionError && err.kind === 'missing-edition' && err.day === '2099-03-05',
+    )
+    const missingRes = await dailyRouteGet(new Request('http://localhost/api/daily/pyralinks?d=2099-03-05'), {
+      params: Promise.resolve({ game: 'pyralinks' }),
+    })
+    assert.equal(missingRes.status, 404)
+    assert.equal(missingRes.headers.get('cache-control'), 'no-store')
+    const missingBody = (await missingRes.json()) as { error?: string; missingEdition?: boolean }
+    assert.equal(missingBody.missingEdition, true)
+    assert.match(missingBody.error ?? '', /not released yet/i)
+
+    // 2. Non-Pyralinks/Wonderhop game with 404 archive still returns 503
+    const otherMissingRes = await dailyRouteGet(new Request('http://localhost/api/daily/statlas?d=2099-03-05'), {
+      params: Promise.resolve({ game: 'statlas' }),
+    })
+    assert.equal(otherMissingRes.status, 503)
+
+    // 3. Transient failure -> HTTP 503
+    globalThis.fetch = async () => new Response('Service Unavailable', { status: 503 })
+    const outageRes = await dailyRouteGet(new Request('http://localhost/api/daily/pyralinks?d=2099-03-06'), {
+      params: Promise.resolve({ game: 'pyralinks' }),
+    })
+    assert.equal(outageRes.status, 503)
+
+    // 4. Published date -> HTTP 200 with requested edition
+    globalThis.fetch = async () =>
+      new Response(JSON.stringify(fullSheet), { status: 200, headers: { 'content-type': 'application/json' } })
+    const okRes = await dailyRouteGet(new Request('http://localhost/api/daily/pyralinks?d=2026-12-12'), {
+      params: Promise.resolve({ game: 'pyralinks' }),
+    })
+    assert.equal(okRes.status, 200)
+    const okBody = (await okRes.json()) as {
+      day: string
+      sourceDate: string
+      puzzle: { day: string; nodes: unknown[] }
+    }
+    assert.equal(okBody.day, '2026-12-12')
+    assert.equal(okBody.sourceDate, '2026-12-12')
+    assert.equal(okBody.puzzle.day, '2026-12-12')
+    assert.equal(okBody.puzzle.nodes.length, 15)
+  } finally {
+    globalThis.fetch = origFetch
   }
 })
