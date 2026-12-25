@@ -2,6 +2,8 @@
  * Captures one dated Statlas edition from Geographido's public daily API and
  * stat-globe catalogs (index.json and singles.json), saving it as a publisher-edition/v1 sheet.
  */
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { siteDay, validDay } from '../src/lib/daily.ts'
 import { STATLAS_ROUNDS, statlasEditionNumber } from '../src/lib/statlas.ts'
@@ -85,6 +87,44 @@ export function buildStatlasSheet({
   })
 }
 
+/**
+ * Saves the publisher's daily list, then builds every listed day up to requestedDay that has no sheet yet. The daily
+ * API only serves the current list and can name statistics before the catalogs carry them, so a later run finishes it.
+ */
+export async function archiveStatlas({ requestedDay, daily, index, loadSingles }) {
+  const dir = path.resolve('.publisher-editions/statlas')
+  await mkdir(dir, { recursive: true, mode: 0o700 })
+  // A later day is not saved, since the archive branch is public and its list holds the answers.
+  if (validDay(daily?.day) && daily.day <= requestedDay)
+    await writeFile(path.join(dir, `${daily.day}.rounds`), JSON.stringify(daily) + '\n')
+
+  const files = new Set(await readdir(dir))
+  const pending = [...files]
+    .filter((f) => f.endsWith('.rounds'))
+    .map((f) => f.slice(0, -'.rounds'.length))
+    .filter((day) => day <= requestedDay && !files.has(`${day}.json`))
+  if (!files.has(`${requestedDay}.json`) && !pending.includes(requestedDay)) {
+    throw new Error(`Statlas API returned ${daily?.day ?? 'none'}, expected ${requestedDay}`)
+  }
+
+  let failure
+  for (const day of pending.sort()) {
+    try {
+      const saved = JSON.parse(await readFile(path.join(dir, `${day}.rounds`), 'utf8'))
+      const singles = needsSinglesCatalog(saved, index) ? await loadSingles() : []
+      const sheet = buildStatlasSheet({ day, daily: saved, index, singles })
+      await savePublisherEdition('statlas', day, sheet)
+      console.log('Archived Statlas', sheet.editionId, day)
+    } catch (error) {
+      // An older day that still cannot be built must not fail the requested one.
+      if (day === requestedDay) failure = error
+      else console.warn(`Statlas ${day} still pending: ${error instanceof Error ? error.message : error}`)
+    }
+  }
+  if (failure) throw failure
+}
+
+/** Fetches the publisher's daily list and catalogs, then archives the requested day. */
 async function main() {
   const requestedDay = process.argv[2] ?? siteDay()
   if (!validDay(requestedDay) || requestedDay > siteDay()) {
@@ -99,21 +139,18 @@ async function main() {
   if (!dailyRes.ok) throw new Error('Statlas daily API returned HTTP ' + dailyRes.status)
   if (!indexRes.ok) throw new Error('Statlas index returned HTTP ' + indexRes.status)
 
-  const daily = await dailyRes.json()
-  const index = await indexRes.json()
-
-  let singles = []
-  if (needsSinglesCatalog(daily, index)) {
-    const singlesRes = await fetch(`${BASE_URL}/data/geo/stat-globe/singles.json`, {
-      signal: AbortSignal.timeout(20000),
-    })
-    if (!singlesRes.ok) throw new Error('Statlas singles returned HTTP ' + singlesRes.status)
-    singles = await singlesRes.json()
-  }
-
-  const sheet = buildStatlasSheet({ day: requestedDay, daily, index, singles })
-  await savePublisherEdition('statlas', requestedDay, sheet)
-  console.log('Archived Statlas', sheet.editionId, requestedDay)
+  await archiveStatlas({
+    requestedDay,
+    daily: await dailyRes.json(),
+    index: await indexRes.json(),
+    loadSingles: async () => {
+      const res = await fetch(`${BASE_URL}/data/geo/stat-globe/singles.json`, {
+        signal: AbortSignal.timeout(20000),
+      })
+      if (!res.ok) throw new Error('Statlas singles returned HTTP ' + res.status)
+      return res.json()
+    },
+  })
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

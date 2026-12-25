@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
 import { statlasForDay } from '../src/lib/daily/statlas'
 import {
   STATLAS_MAX_SCORE,
@@ -18,7 +21,7 @@ import {
   unitVec3,
   vec3ToLatLon,
 } from '../src/lib/statlas'
-import { buildStatlasSheet, needsSinglesCatalog } from '../scripts/import-statlas.mjs'
+import { archiveStatlas, buildStatlasSheet, needsSinglesCatalog } from '../scripts/import-statlas.mjs'
 import type { StatlasRound } from '../src/lib/publisher-editions/formats.ts'
 
 function makeRounds(): StatlasRound[] {
@@ -495,4 +498,44 @@ test('resolveStatlasReliefUrl supports both local packed sheets and legacy cube-
   assert.equal(resolveStatlasReliefUrl(new URLSearchParams('stat=../etc&format=local')), null)
   assert.equal(resolveStatlasReliefUrl(new URLSearchParams('stat=airports-per-person&face=6')), null)
   assert.equal(resolveStatlasReliefUrl(new URLSearchParams('stat=airports-per-person&format=other')), null)
+})
+
+test('archiveStatlas keeps a list the catalogs cannot resolve yet and builds it on a later day', async () => {
+  const cwd = process.cwd()
+  const dir = mkdtempSync(path.join(tmpdir(), 'statlas-'))
+  process.chdir(dir)
+  try {
+    const ids = Array.from({ length: STATLAS_ROUNDS }, (_, i) => [0, 1, 2, 3].map((j) => `s${i}-${j}`))
+    const stats = ids
+      .flat()
+      .map((id) => ({ id, name: id, definition: id, legend: ['0', '1'], source: 's', licence: 'l' }))
+    const quizRamp = [
+      [0.9, 0.91, 0.98],
+      [0.73, 0.77, 0.98],
+      [0.52, 0.58, 0.94],
+      [0.27, 0.28, 0.7],
+    ]
+    const daily = (day: string) => ({ day, rounds: ids.map((c) => [c[0], ...c]) })
+    const loadSingles = async () => []
+    const has = (day: string) => existsSync(path.join(dir, '.publisher-editions/statlas', `${day}.json`))
+
+    const lagging = { quizRamp, stats: stats.slice(1) }
+    await assert.rejects(
+      archiveStatlas({ requestedDay: '2026-12-22', daily: daily('2026-12-22'), index: lagging, loadSingles }),
+      /Unknown Statlas statistic id: s0-0/,
+    )
+    assert.equal(has('2026-12-22'), false)
+
+    await archiveStatlas({
+      requestedDay: '2026-12-23',
+      daily: daily('2026-12-23'),
+      index: { quizRamp, stats },
+      loadSingles,
+    })
+    assert.equal(has('2026-12-22'), true)
+    assert.equal(has('2026-12-23'), true)
+  } finally {
+    process.chdir(cwd)
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
