@@ -5931,7 +5931,61 @@
   overflow: hidden;
   border: 1px solid var(--bord);
   border-radius: 2px;
-  background: linear-gradient(180deg, #090e15 0%, #101e30 58%, #163044 76%, #0f2130 100%);
+  background: linear-gradient(
+    180deg,
+    #131726 0%,
+    #26304a 24%,
+    #6f7dab 38%,
+    #dcaabf 49%,
+    #fbd7ad 55%,
+    #6791a8 57%,
+    #2e4655 78%,
+    #0c141d 100%
+  );
+}
+
+[data-game-theme='wonderhops'] .wh-hero-title {
+  font-family: var(--pixel, 'Pixelify Sans', ui-monospace, monospace);
+  font-size: clamp(2.65rem, 9.5vw, 5rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: 0.04em;
+  color: #f1e6cc;
+  animation: 3.8s ease-in-out infinite wh-hero-shimmer;
+  text-shadow:
+    -2px -2px 0 #1c2530,
+    2px -2px 0 #1c2530,
+    -2px 2px 0 #1c2530,
+    2px 2px 0 #1c2530,
+    0 -2px 0 #1c2530,
+    0 2px 0 #1c2530,
+    -2px 0 0 #1c2530,
+    2px 0 0 #1c2530,
+    0 5px 0 #090d13,
+    0 8px 18px rgba(4, 7, 11, 0.72);
+}
+
+[data-game-theme='wonderhops'] .wh-menu-balloon {
+  width: 52px;
+  height: 60px;
+}
+
+@media (min-width: 640px) {
+  [data-game-theme='wonderhops'] .wh-menu-balloon {
+    width: 68px;
+    height: 78px;
+  }
+}
+
+@media (max-height: 700px) {
+  [data-game-theme='wonderhops'] .wh-hero-title {
+    font-size: 2.15rem;
+  }
+
+  [data-game-theme='wonderhops'] .wh-menu-balloon {
+    width: 40px;
+    height: 46px;
+  }
 }
 
 @keyframes wh-balloon-bob {
@@ -5999,6 +6053,37 @@
   100% {
     opacity: 0.2;
     transform: translateY(-4px);
+  }
+}
+
+@keyframes wh-hero-shimmer {
+  0%,
+  100% {
+    text-shadow:
+      -2px -2px 0 #1c2530,
+      2px -2px 0 #1c2530,
+      -2px 2px 0 #1c2530,
+      2px 2px 0 #1c2530,
+      0 -2px 0 #1c2530,
+      0 2px 0 #1c2530,
+      -2px 0 0 #1c2530,
+      2px 0 0 #1c2530,
+      0 5px 0 #090d13,
+      0 8px 18px rgba(4, 7, 11, 0.72);
+  }
+  50% {
+    text-shadow:
+      -2px -2px 0 #1c2530,
+      2px -2px 0 #1c2530,
+      -2px 2px 0 #1c2530,
+      2px 2px 0 #1c2530,
+      0 -2px 0 #1c2530,
+      0 2px 0 #1c2530,
+      -2px 0 0 #1c2530,
+      2px 0 0 #1c2530,
+      0 5px 0 #090d13,
+      0 0 18px rgba(253, 228, 184, 0.32),
+      0 8px 18px rgba(4, 7, 11, 0.72);
   }
 }
 
@@ -6530,6 +6615,7 @@
   [data-game-theme='wonderhops'] .wh-scene-bubble-a,
   [data-game-theme='wonderhops'] .wh-scene-bubble-b,
   [data-game-theme='wonderhops'] .wh-menu-title,
+  [data-game-theme='wonderhops'] .wh-hero-title,
   [data-game-theme='wonderhops'] .wh-shake,
   [data-game-theme='wonderhops'] .wh-journey-boost,
   [data-game-theme='wonderhops'] .wh-progression li.note-parfait,

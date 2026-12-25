@@ -31,9 +31,15 @@ export function montrealDay(date = new Date()) {
 /** Converts one raw Wonderhop answer into the schema expected by wonderhopsEdition. */
 function mapAnswer(raw) {
   const names = Array.isArray(raw.names) ? raw.names.map((s) => String(s).trim()).filter(Boolean) : []
+  const allNoms =
+    raw.noms && typeof raw.noms === 'object'
+      ? Object.values(raw.noms)
+          .map((s) => (typeof s === 'string' ? s.trim() : ''))
+          .filter(Boolean)
+      : []
   const enName = typeof raw.noms?.en === 'string' ? raw.noms.en.trim() : ''
   const label = enName || names[1] || names[0] || ''
-  const aliases = [...new Set([...(enName ? [enName] : []), ...names])]
+  const aliases = [...new Set([...(enName ? [enName] : []), ...allNoms, ...names])]
   const hasYear = typeof raw.annee === 'number' && Number.isFinite(raw.annee)
   return {
     label,

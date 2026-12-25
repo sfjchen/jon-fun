@@ -21,10 +21,14 @@ import {
   pyralinksCanonicalExpressionStates,
   pyralinksExpressionStates,
   pyralinksLinkStates,
+  readPyralinksAdvancedShare,
+  readPyralinksExpertMode,
   recordRejectedPairings,
   replayPyralinks,
   seededShuffleIndices,
   upgradeLegacyRejectedPairings,
+  writePyralinksAdvancedShare,
+  writePyralinksExpertMode,
   type PyralinksMove,
   type PyralinksPuzzle,
 } from '../src/lib/pyralinks'
@@ -311,6 +315,39 @@ test('pyralinksForDay recovers from transient timeout and 503 archive failures o
     assert.equal(calls, 3)
   } finally {
     globalThis.fetch = origFetch
+  }
+})
+
+test('Pyralinks settings helpers persist expert and advancedShare preferences independently of locked run state', () => {
+  const store = new Map<string, string>()
+  const origWindow = globalThis.window
+  Object.defineProperty(globalThis, 'window', {
+    configurable: true,
+    value: {
+      localStorage: {
+        getItem: (k: string) => store.get(k) ?? null,
+        setItem: (k: string, v: string) => store.set(k, v),
+      },
+    },
+  })
+  try {
+    assert.equal(readPyralinksExpertMode(), false)
+    assert.equal(readPyralinksAdvancedShare(), true)
+
+    writePyralinksExpertMode(true)
+    writePyralinksAdvancedShare(false)
+    assert.equal(readPyralinksExpertMode(), true)
+    assert.equal(readPyralinksAdvancedShare(), false)
+
+    // Locked per-puzzle Normal Mode (expert = false) still reveals broken links even when global preference is true
+    const wrong = [0, 1, 2, 4, 3, 5, 6, 9, 8, 7, 10, 11, 12, 13, 14]
+    const { greenEdges } = evaluatePyralinksGuess(WORD_PUZZLE, wrong)
+    const rejected = recordRejectedPairings(WORD_PUZZLE, wrong, greenEdges)
+    assert.ok(brokenEdgesForMode(WORD_PUZZLE, wrong, greenEdges, rejected, false).size > 0)
+    assert.equal(brokenEdgesForMode(WORD_PUZZLE, wrong, greenEdges, rejected, true).size, 0)
+  } finally {
+    if (origWindow === undefined) delete (globalThis as { window?: unknown }).window
+    else Object.defineProperty(globalThis, 'window', { configurable: true, value: origWindow })
   }
 })
 
@@ -986,5 +1023,38 @@ test('Pyralinks route returns 404 for unpublished dates, 503 for transient outag
     assert.equal(okBody.puzzle.nodes.length, 15)
   } finally {
     globalThis.fetch = origFetch
+  }
+})
+
+test('Pyralinks settings helpers persist expert and advancedShare preferences independently of locked run state', () => {
+  const store = new Map<string, string>()
+  const origWindow = globalThis.window
+  Object.defineProperty(globalThis, 'window', {
+    configurable: true,
+    value: {
+      localStorage: {
+        getItem: (k: string) => store.get(k) ?? null,
+        setItem: (k: string, v: string) => store.set(k, v),
+      },
+    },
+  })
+  try {
+    assert.equal(readPyralinksExpertMode(), false)
+    assert.equal(readPyralinksAdvancedShare(), true)
+
+    writePyralinksExpertMode(true)
+    writePyralinksAdvancedShare(false)
+    assert.equal(readPyralinksExpertMode(), true)
+    assert.equal(readPyralinksAdvancedShare(), false)
+
+    // Locked per-puzzle Normal Mode (expert = false) still reveals broken links even when global preference is true
+    const wrong = [0, 1, 2, 4, 3, 5, 6, 9, 8, 7, 10, 11, 12, 13, 14]
+    const { greenEdges } = evaluatePyralinksGuess(WORD_PUZZLE, wrong)
+    const rejected = recordRejectedPairings(WORD_PUZZLE, wrong, greenEdges)
+    assert.ok(brokenEdgesForMode(WORD_PUZZLE, wrong, greenEdges, rejected, false).size > 0)
+    assert.equal(brokenEdgesForMode(WORD_PUZZLE, wrong, greenEdges, rejected, true).size, 0)
+  } finally {
+    if (origWindow === undefined) delete (globalThis as { window?: unknown }).window
+    else Object.defineProperty(globalThis, 'window', { configurable: true, value: origWindow })
   }
 })

@@ -1244,6 +1244,13 @@ test('Wonderhops opens recovered Dec 19 and Dec 20 editions with 4 directions an
       expect(stageBorder).toBe('0px')
       const heroTitle = page.getByTestId('wonderhops-hero-title')
       await expect(heroTitle).toBeVisible()
+      const heroBox = await heroTitle.boundingBox()
+      const subtitleBox = await page.getByTestId('wonderhops-hero-subtitle').boundingBox()
+      const balloonBox = await page.getByTestId('wonderhops-menu-balloon').boundingBox()
+      expect(heroBox).not.toBeNull()
+      expect(subtitleBox).not.toBeNull()
+      expect(balloonBox).not.toBeNull()
+      expect(balloonBox!.y).toBeGreaterThanOrEqual(subtitleBox!.y + subtitleBox!.height + 4)
       const heroFontSize = await heroTitle.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
       const sectionFontSize = await page
         .locator('.wh-menu-stage h2')
@@ -1538,9 +1545,13 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
         expect(clipImage!.purplePixels).toBeGreaterThan(100)
       }
 
-      // Toggle off time & swaps and verify summary, Share Result (S), and fallback honor it
-      const toggle = page.getByLabel('Include time & swaps in share')
-      await toggle.uncheck()
+      // Toggle off Advanced Share in Settings and verify summary, Share Result (S), and fallback honor it
+      await page.getByTestId('pyralinks-settings-btn').click()
+      const advToggle = page.getByTestId('pyralinks-advanced-share-toggle')
+      await expect(advToggle).toHaveAttribute('aria-checked', 'true')
+      await advToggle.click()
+      await expect(advToggle).toHaveAttribute('aria-checked', 'false')
+      await page.getByTestId('pyralinks-settings-close').click()
       await expect(page.getByTestId('pyralinks-share-metrics')).toHaveText('🎯 1')
 
       if (!viewport.mobile) {
@@ -1584,7 +1595,11 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
         .evaluate((el) => getComputedStyle(el).backgroundColor)
       expect(wrongColor).toBe('rgb(220, 38, 38)')
 
-      await page.getByLabel('Include time & swaps in share').uncheck()
+      // Toggle Advanced Share off in Settings for the failed run
+      await page.getByTestId('pyralinks-settings-btn').click()
+      await page.getByTestId('pyralinks-advanced-share-toggle').click()
+      await expect(page.getByTestId('pyralinks-advanced-share-toggle')).toHaveAttribute('aria-checked', 'false')
+      await page.getByTestId('pyralinks-settings-close').click()
       await expect(page.getByTestId('pyralinks-share-metrics')).toHaveText('🎯 4')
       if (!viewport.mobile) {
         await shareBtn.click()
@@ -1892,35 +1907,43 @@ test('Pyralinks Expert Mode hides broken links, persists across reload and date 
       const resultPosts = await scoreMock(page)
       await page.goto('/games/pyralinks?d=2026-12-12')
 
-      const expertToggle = page.getByTestId('pyralinks-expert-toggle')
-      await expect(expertToggle).toHaveAttribute('aria-checked', 'false')
-
       // Check no horizontal overflow on 375px and 1280px
       const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
       expect(hasOverflow).toBe(false)
 
-      // 1. Wrong guess with Expert Mode OFF shows broken-link hints
+      // Open Settings in puzzle context: Expert Mode starts off and explains it applies only to future puzzles
+      await page.getByTestId('pyralinks-settings-btn').click()
+      await expect(page.getByTestId('pyralinks-expert-description')).toContainText('only applies to future puzzles')
+      await expect(page.getByTestId('pyralinks-expert-toggle')).toHaveAttribute('aria-checked', 'false')
+      await page.getByTestId('pyralinks-settings-close').click()
+
+      // 1. Wrong guess with Normal start shows broken-link hints
       const guessBtn = page.getByRole('button', { name: 'Guess', exact: true })
       await guessBtn.click()
       const brokenLinks = page.locator('button[aria-label^="Link between"][aria-label$=": broken"]')
       const initialBrokenCount = await brokenLinks.count()
       expect(initialBrokenCount).toBeGreaterThan(0)
 
-      // 2. Turn Expert Mode ON -> broken-link hints hide, and another wrong guess keeps them hidden
-      await expertToggle.click()
-      await expect(expertToggle).toHaveAttribute('aria-checked', 'true')
-      await expect(brokenLinks).toHaveCount(0)
+      // 2. Turn Expert Mode ON mid-round -> preference saves for future puzzles, current round keeps broken hints visible
+      await page.getByTestId('pyralinks-settings-btn').click()
+      await page.getByTestId('pyralinks-expert-toggle').click()
+      await expect(page.getByTestId('pyralinks-expert-toggle')).toHaveAttribute('aria-checked', 'true')
+      await page.getByTestId('pyralinks-settings-close').click()
+      expect(await brokenLinks.count()).toBe(initialBrokenCount)
       await guessBtn.click()
-      await expect(brokenLinks).toHaveCount(0)
+      expect(await brokenLinks.count()).toBe(initialBrokenCount)
       await expect(page.getByText('Guesses 2/4')).toBeVisible()
 
-      // 3. Reload and switch to another date -> Expert Mode preference survives both
+      // 3. Reload same edition -> current round stays Normal (broken hints visible), Settings keeps preference ON
       await page.reload()
+      await expect(brokenLinks).toHaveCount(initialBrokenCount)
+      await page.getByTestId('pyralinks-settings-btn').click()
       await expect(page.getByTestId('pyralinks-expert-toggle')).toHaveAttribute('aria-checked', 'true')
-      await expect(brokenLinks).toHaveCount(0)
+      await page.getByTestId('pyralinks-settings-close').click()
 
+      // 4. Switch to next edition -> Expert Mode takes effect cleanly from puzzle start
       await page.goto('/games/pyralinks?d=2026-12-20')
-      await expect(page.getByTestId('pyralinks-expert-toggle')).toHaveAttribute('aria-checked', 'true')
+      await expect(page.getByTestId('pyralinks-expert-badge')).toBeVisible()
 
       // Wrong guess on Dec 20 with Expert Mode ON shows no broken-link hints
       await guessBtn.click()

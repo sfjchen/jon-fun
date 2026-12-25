@@ -141,7 +141,7 @@ function PixelShareIcon({ size = 14 }: { size?: number }) {
   )
 }
 
-/** Renders an original viewport-scale animated pixel-art sky-and-sea backdrop behind the Wonderhop menu. */
+/** Renders our own animated winter sunset and water pixel-art backdrop behind the Wonderhop menu. */
 function WonderhopMenuScene() {
   return (
     <svg
@@ -151,115 +151,160 @@ function WonderhopMenuScene() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 h-full w-full"
     >
-      {/* Night sky gradient bands */}
-      <rect x={0} y={0} width={240} height={26} fill="#090e15" />
-      <rect x={0} y={26} width={240} height={24} fill="#0e1a2b" />
-      <rect x={0} y={50} width={240} height={22} fill="#15293e" />
-      <rect x={0} y={72} width={240} height={14} fill="#1e3b52" />
-      {/* Horizon twilight glow */}
-      <rect x={0} y={84} width={240} height={5} fill="#2c536a" />
-      <rect x={0} y={89} width={240} height={3} fill="#3d697c" />
+      {/* Winter twilight and sunset gradient bands */}
+      <rect x={0} y={0} width={240} height={15} fill="#131726" />
+      <rect x={0} y={15} width={240} height={13} fill="#1d2333" />
+      <rect x={0} y={28} width={240} height={12} fill="#26304a" />
+      <rect x={0} y={40} width={240} height={10} fill="#33405a" />
+      <rect x={0} y={50} width={240} height={9} fill="#6f7dab" />
+      <rect x={0} y={59} width={240} height={8} fill="#8a90bb" />
+      <rect x={0} y={67} width={240} height={7} fill="#9a98c2" />
+      <rect x={0} y={74} width={240} height={6} fill="#dcaabf" />
+      <rect x={0} y={80} width={240} height={5} fill="#f2bfb0" />
+      <rect x={0} y={85} width={240} height={3} fill="#fbd7ad" />
+      <rect x={0} y={88} width={240} height={3} fill="#fde4b8" />
 
-      {/* Twinkling pixel stars */}
+      {/* Twinkling evening stars */}
       <g className="wh-scene-twinkle-a" fill="#ece6da">
-        <rect x={18} y={10} width={2} height={2} />
-        <rect x={68} y={8} width={1} height={1} />
-        <rect x={94} y={16} width={2} height={2} />
-        <rect x={118} y={12} width={1} height={1} />
-        <rect x={164} y={9} width={1} height={1} />
-        <rect x={218} y={14} width={2} height={2} />
-        <rect x={36} y={34} width={1} height={1} />
-        <rect x={138} y={30} width={1} height={1} />
+        <rect x={18} y={9} width={2} height={2} />
+        <rect x={64} y={7} width={1} height={1} />
+        <rect x={92} y={14} width={1} height={1} />
+        <rect x={136} y={10} width={1} height={1} />
+        <rect x={164} y={8} width={1} height={1} />
+        <rect x={218} y={13} width={2} height={2} />
+        <rect x={36} y={28} width={1} height={1} />
+        <rect x={202} y={26} width={1} height={1} />
       </g>
-      <g className="wh-scene-twinkle-b" fill="#f4c84a">
+      <g className="wh-scene-twinkle-b" fill="#fde4b8">
         <rect x={44} y={16} width={2} height={2} />
-        <rect x={86} y={24} width={1} height={1} />
-        <rect x={152} y={16} width={2} height={2} />
-        <rect x={198} y={24} width={1} height={1} />
-        <rect x={106} y={34} width={1} height={1} />
+        <rect x={82} y={24} width={1} height={1} />
+        <rect x={152} y={18} width={2} height={2} />
+        <rect x={196} y={22} width={1} height={1} />
+        <rect x={112} y={29} width={1} height={1} />
       </g>
 
-      {/* Crescent pixel moon positioned inside both mobile and desktop viewports */}
-      <rect x={144} y={14} width={12} height={14} fill="#f1e6cc" opacity={0.18} />
-      <rect x={146} y={15} width={8} height={11} fill="#f1e6cc" />
-      <rect x={145} y={17} width={2} height={7} fill="#f1e6cc" />
-      <rect x={150} y={16} width={6} height={9} fill="#090e15" />
+      {/* Crescent moon tucked in the upper-right twilight sky */}
+      <rect x={176} y={11} width={11} height={12} fill="#fde4b8" opacity={0.16} />
+      <rect x={178} y={12} width={7} height={10} fill="#f1e6cc" />
+      <rect x={177} y={14} width={2} height={6} fill="#f1e6cc" />
+      <rect x={182} y={13} width={5} height={8} fill="#131726" />
 
-      {/* Drifting pixel clouds */}
-      <g className="wh-scene-cloud-a" fill="#234159" opacity={0.82}>
-        <rect x={12} y={40} width={30} height={4} />
-        <rect x={18} y={36} width={16} height={4} />
-        <rect x={126} y={48} width={30} height={4} />
-        <rect x={133} y={44} width={16} height={4} />
-        <rect x={182} y={42} width={30} height={4} />
-        <rect x={188} y={38} width={16} height={4} />
+      {/* Warm sunset-lit winter clouds */}
+      <g className="wh-scene-cloud-a" fill="#cdbcbd" opacity={0.78}>
+        <rect x={10} y={56} width={32} height={3} />
+        <rect x={16} y={53} width={16} height={3} fill="#edd8cf" />
+        <rect x={134} y={62} width={30} height={3} />
+        <rect x={142} y={59} width={14} height={3} fill="#edd8cf" />
+        <rect x={190} y={55} width={28} height={3} />
+        <rect x={196} y={52} width={14} height={3} fill="#edd8cf" />
       </g>
-      <g className="wh-scene-cloud-b" fill="#2c516b" opacity={0.7}>
-        <rect x={82} y={64} width={24} height={3} />
-        <rect x={88} y={61} width={12} height={3} />
-        <rect x={202} y={62} width={24} height={3} />
-        <rect x={208} y={59} width={12} height={3} />
-      </g>
-
-      {/* Distant archipelago silhouettes on horizon */}
-      <g fill="#122636">
-        <rect x={8} y={87} width={28} height={5} />
-        <rect x={14} y={84} width={14} height={3} />
-        <rect x={132} y={87} width={26} height={5} />
-        <rect x={138} y={84} width={14} height={3} />
-        <rect x={190} y={86} width={38} height={6} />
-        <rect x={200} y={83} width={18} height={3} />
+      <g className="wh-scene-cloud-b" fill="#f2bfb0" opacity={0.62}>
+        <rect x={54} y={71} width={26} height={3} />
+        <rect x={60} y={68} width={14} height={3} />
+        <rect x={164} y={73} width={24} height={3} />
+        <rect x={170} y={70} width={12} height={3} />
       </g>
 
-      {/* Floating pixel hot-air balloon positioned in the open mid-sky for mobile and desktop */}
-      <g className="wh-scene-balloon">
-        <rect x={92} y={36} width={12} height={3} fill="#b4645a" />
-        <rect x={89} y={39} width={18} height={8} fill="#b4645a" />
-        <rect x={93} y={39} width={10} height={8} fill="#efd9b0" />
-        <rect x={96} y={39} width={4} height={8} fill="#f4c84a" />
-        <rect x={91} y={47} width={14} height={3} fill="#7a3a33" />
-        <rect x={94} y={50} width={1} height={4} fill="#aeb4bb" />
-        <rect x={101} y={50} width={1} height={4} fill="#aeb4bb" />
-        <rect x={95} y={54} width={6} height={4} fill="#9e8f74" />
-        <rect x={97} y={52} width={2} height={2} fill="#ece6da" />
+      {/* Snow-capped winter mountain ridges on the sunset horizon */}
+      <g fill="#565b69">
+        <polygon points="0,91 18,79 38,91" />
+        <polygon points="24,91 52,74 82,91" fill="#3f4352" />
+        <polygon points="104,91 130,78 158,91" />
+        <polygon points="146,91 178,73 212,91" fill="#3f4352" />
+        <polygon points="196,91 222,79 240,91" />
+      </g>
+      <g fill="#e8dbcc">
+        <polygon points="18,79 12,83 24,83" />
+        <polygon points="52,74 42,80 62,80" />
+        <polygon points="130,78 122,83 138,83" />
+        <polygon points="178,73 168,79 188,79" />
+        <polygon points="222,79 215,83 229,83" />
+      </g>
+      {/* Warm village window lights along the winter shore */}
+      <g fill="#ffd27a">
+        <rect x={16} y={88} width={1} height={1} />
+        <rect x={19} y={88} width={1} height={1} fill="#fff0bf" />
+        <rect x={48} y={88} width={1} height={1} />
+        <rect x={51} y={87} width={1} height={1} fill="#fff0bf" />
+        <rect x={174} y={88} width={1} height={1} />
+        <rect x={178} y={88} width={1} height={1} fill="#fff0bf" />
+        <rect x={214} y={88} width={1} height={1} />
       </g>
 
-      {/* Ocean surface and deep abyss */}
-      <rect x={0} y={92} width={240} height={14} fill="#1d4259" />
-      <rect x={0} y={106} width={240} height={24} fill="#132c3d" />
-      <rect x={0} y={130} width={240} height={30} fill="#0a1824" />
+      {/* Winter water surface and deep abyss */}
+      <rect x={0} y={91} width={240} height={8} fill="#6791a8" />
+      <rect x={0} y={99} width={240} height={9} fill="#58809a" />
+      <rect x={0} y={108} width={240} height={10} fill="#4a7088" />
+      <rect x={0} y={118} width={240} height={11} fill="#3e6276" />
+      <rect x={0} y={129} width={240} height={12} fill="#2e4655" />
+      <rect x={0} y={141} width={240} height={10} fill="#182837" />
+      <rect x={0} y={151} width={240} height={9} fill="#0c141d" />
 
-      {/* Animated ocean surface ripples */}
-      <g className="wh-scene-wave-a" fill="#5f93ad" opacity={0.55}>
-        <rect x={14} y={95} width={18} height={1} />
-        <rect x={78} y={98} width={22} height={1} />
-        <rect x={148} y={94} width={20} height={1} />
-        <rect x={204} y={99} width={16} height={1} />
+      {/* Sunset reflections and animated water ripples */}
+      <g className="wh-scene-wave-a" fill="#fbd7ad" opacity={0.48}>
+        <rect x={16} y={94} width={20} height={1} />
+        <rect x={92} y={93} width={26} height={1} fill="#fde4b8" />
+        <rect x={150} y={95} width={22} height={1} />
+        <rect x={202} y={94} width={18} height={1} />
       </g>
-      <g className="wh-scene-wave-b" fill="#7fa7b3" opacity={0.4}>
-        <rect x={44} y={102} width={16} height={1} />
-        <rect x={118} y={101} width={24} height={1} />
-        <rect x={182} y={104} width={18} height={1} />
+      <g className="wh-scene-wave-b" fill="#f2bfb0" opacity={0.34}>
+        <rect x={44} y={102} width={18} height={1} />
+        <rect x={108} y={101} width={24} height={1} />
+        <rect x={178} y={104} width={20} height={1} />
       </g>
 
-      {/* Deep sea explorer lantern glow, fish, and rising pixel bubbles */}
+      {/* Deep sea explorer fish and rising pixel bubbles */}
       <g className="wh-scene-fish" fill="#2f6f6a">
-        <rect x={162} y={118} width={8} height={4} />
-        <rect x={170} y={117} width={2} height={6} />
-        <rect x={163} y={119} width={1} height={1} fill="#f4c84a" />
+        <rect x={164} y={122} width={8} height={4} />
+        <rect x={172} y={121} width={2} height={6} />
+        <rect x={165} y={123} width={1} height={1} fill="#f4c84a" />
       </g>
       <g className="wh-scene-bubble-a" fill="#6ea8e0" opacity={0.45}>
-        <rect x={46} y={124} width={2} height={2} />
-        <rect x={132} y={116} width={2} height={2} />
-        <rect x={198} y={128} width={2} height={2} />
+        <rect x={46} y={128} width={2} height={2} />
+        <rect x={132} y={118} width={2} height={2} />
+        <rect x={198} y={130} width={2} height={2} />
       </g>
       <g className="wh-scene-bubble-b" fill="#aeb4bb" opacity={0.35}>
-        <rect x={76} y={134} width={1} height={1} />
-        <rect x={172} y={136} width={2} height={2} />
+        <rect x={76} y={136} width={1} height={1} />
+        <rect x={172} y={138} width={2} height={2} />
       </g>
 
-      {/* Soft bottom gradient so controls stay readable over deep water */}
-      <rect x={0} y={136} width={240} height={24} fill="#090e15" opacity={0.52} />
+      {/* Soft bottom gradient so controls stay crisp over deep water */}
+      <rect x={0} y={136} width={240} height={24} fill="#090e15" opacity={0.55} />
+    </svg>
+  )
+}
+
+/** Renders the animated pixel hot-air balloon centered in its own open sky lane below the title. */
+function WonderhopMenuBalloon() {
+  return (
+    <svg
+      data-testid="wonderhops-menu-balloon"
+      viewBox="0 0 24 28"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className="wh-scene-balloon wh-menu-balloon pointer-events-none select-none"
+    >
+      {/* Envelope outline & warm winter panels */}
+      <rect x={6} y={1} width={12} height={2} fill="#1c2530" />
+      <rect x={4} y={3} width={16} height={3} fill="#1c2530" />
+      <rect x={3} y={6} width={18} height={7} fill="#1c2530" />
+      <rect x={4} y={13} width={16} height={3} fill="#1c2530" />
+      <rect x={6} y={16} width={12} height={2} fill="#1c2530" />
+      <rect x={7} y={2} width={10} height={2} fill="#b4645a" />
+      <rect x={5} y={4} width={14} height={9} fill="#b4645a" />
+      <rect x={8} y={4} width={8} height={9} fill="#efd9b0" />
+      <rect x={10} y={4} width={4} height={9} fill="#f4c84a" />
+      <rect x={5} y={13} width={14} height={2} fill="#7a3a33" />
+      <rect x={7} y={15} width={10} height={2} fill="#7a3a33" />
+      {/* Burner & rigging */}
+      <rect x={11} y={18} width={2} height={2} fill="#f4c84a" />
+      <rect x={9} y={17} width={1} height={5} fill="#aeb4bb" />
+      <rect x={14} y={17} width={1} height={5} fill="#aeb4bb" />
+      {/* Wicker basket */}
+      <rect x={8} y={22} width={8} height={5} fill="#1c2530" />
+      <rect x={9} y={23} width={6} height={3} fill="#9e8f74" />
+      <rect x={11} y={21} width={2} height={2} fill="#ece6da" />
     </svg>
   )
 }
@@ -995,13 +1040,22 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
             <div aria-hidden="true" data-testid="wonderhops-hero-title" className="wh-hero-title">
               Wonderhop
             </div>
-            <p className="mt-1 text-[11px] drop-shadow-[0_1px_2px_#000] sm:text-xs" style={{ color: 'var(--creme)' }}>
+            <p
+              data-testid="wonderhops-hero-subtitle"
+              className="mt-1.5 text-[11px] drop-shadow-[0_1px_2px_#000] sm:text-xs"
+              style={{ color: 'var(--encre)' }}
+            >
               4 directions · 7 hops each
             </p>
           </div>
         </div>
 
-        <div aria-hidden="true" className="min-h-[8px] flex-1 sm:min-h-[48px]" />
+        <div
+          aria-hidden="true"
+          className="relative z-10 flex min-h-[44px] flex-1 items-center justify-center py-1 sm:min-h-[68px] sm:py-2"
+        >
+          <WonderhopMenuBalloon />
+        </div>
 
         <div className="relative z-10 mx-auto flex w-full max-w-[420px] flex-col gap-1.5 sm:max-w-[580px] sm:gap-2">
           <div className="flex items-baseline justify-between gap-2 px-0.5">

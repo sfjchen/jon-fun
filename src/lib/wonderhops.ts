@@ -273,20 +273,33 @@ function wordsMatchWithinTypos(a: string, b: string): boolean {
   return true
 }
 
+/** Normalizes common British/American suffix variants (`S` in wonderhop.io verdict.js). */
+function normalizeBritishAmerican(norm: string): string {
+  return norm
+    .replace(/our\b/g, 'or')
+    .replace(/tre\b/g, 'ter')
+    .replace(/bre\b/g, 'ber')
+    .replace(/ise\b/g, 'ize')
+    .replace(/yse\b/g, 'yze')
+    .replace(/ogue\b/g, 'og')
+}
+
 /** Strips trailing parenthetical qualifiers for fallback exact matching. */
 function stripParens(raw: string): string {
   return raw.replace(/\s*\([^()]*\)\s*$/, '')
 }
 
-/** Picks the highest-scoring matching entry index when multiple entries share the same normalized text. */
+/** Picks the highest-scoring matching entry index, preferring listed entries over off-list entries (`je` in verdict.js). */
 function pickBestEntryIndex(prompt: WonderhopsPrompt, mode: WonderhopsMode, indices: number[]): number {
+  const listed = indices.filter((idx) => !prompt.entries[idx]!.offList)
+  const pool = listed.length > 0 ? listed : indices
   const scoreKey = (idx: number) => {
     const e = prompt.entries[idx]!
     if (mode === 'past') return e.hasYear !== false ? -e.year : -Infinity
     if (mode === 'future') return e.hasYear !== false ? e.year : -Infinity
     return mode === 'sky' ? e.popularity : -e.popularity
   }
-  return indices.reduce((best, idx) => (scoreKey(idx) > scoreKey(best) ? idx : best), indices[0]!)
+  return pool.reduce((best, idx) => (scoreKey(idx) > scoreKey(best) ? idx : best), pool[0]!)
 }
 
 /** Collects all normalized strings for an entry (label plus aliases). */
@@ -330,8 +343,9 @@ function findMatchingEntry(prompt: WonderhopsPrompt, mode: WonderhopsMode, rawAn
     return prompt.entries[pickBestEntryIndex(prompt, mode, exactHits)]!
   }
 
-  // Check verified compact (space-collapsed) and singular/plural variants of archived labels and aliases
+  // Check verified compact (space-collapsed), British/American spelling, and singular/plural variants
   const compactCleaned = cleaned.replace(/ /g, '')
+  const britCleaned = normalizeBritishAmerican(cleaned)
   if (!isPromptTrap(prompt, cleaned)) {
     const variantHits: number[] = []
     for (let i = 0; i < formsPerEntry.length; i += 1) {
@@ -346,8 +360,11 @@ function findMatchingEntry(prompt: WonderhopsPrompt, mode: WonderhopsMode, rawAn
       const matchedVariant = candidates.some((form) => {
         const compactForm = form.replace(/ /g, '')
         if (compactCleaned.length >= 3 && compactCleaned === compactForm) return true
+        if (britCleaned === normalizeBritishAmerican(form)) return true
         return (
-          isPluralVariant(cleaned, form) || (compactCleaned.length >= 3 && isPluralVariant(compactCleaned, compactForm))
+          isPluralVariant(cleaned, form) ||
+          isPluralVariant(britCleaned, normalizeBritishAmerican(form)) ||
+          (compactCleaned.length >= 3 && isPluralVariant(compactCleaned, compactForm))
         )
       })
       if (matchedVariant) variantHits.push(i)

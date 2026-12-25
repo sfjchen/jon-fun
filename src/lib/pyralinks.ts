@@ -18,6 +18,7 @@ export type PyralinksMove = PyralinksSwap | PyralinksGroupMove
 
 export const PYRALINKS_DEFAULT_MAX_GUESSES = 4
 export const PYRALINKS_EXPERT_STORAGE_KEY = 'pyralinks:v1:expert'
+export const PYRALINKS_ADVANCED_SHARE_STORAGE_KEY = 'pyralinks:v1:advancedShare'
 
 export type PyralinksNode = {
   text: string
@@ -449,6 +450,26 @@ export function writePyralinksExpertMode(enabled: boolean): void {
   if (typeof window === 'undefined') return
   try {
     window.localStorage.setItem(PYRALINKS_EXPERT_STORAGE_KEY, enabled ? '1' : '0')
+  } catch {
+    // Storage unavailable
+  }
+}
+
+/** Reads the persisted Pyralinks Advanced Share preference (defaults to true, matching the original). */
+export function readPyralinksAdvancedShare(): boolean {
+  if (typeof window === 'undefined') return true
+  try {
+    return window.localStorage.getItem(PYRALINKS_ADVANCED_SHARE_STORAGE_KEY) !== '0'
+  } catch {
+    return true
+  }
+}
+
+/** Saves the Pyralinks Advanced Share preference across puzzles and reloads. */
+export function writePyralinksAdvancedShare(enabled: boolean): void {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem(PYRALINKS_ADVANCED_SHARE_STORAGE_KEY, enabled ? '1' : '0')
   } catch {
     // Storage unavailable
   }

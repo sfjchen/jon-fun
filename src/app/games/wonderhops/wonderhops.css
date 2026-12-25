@@ -41,17 +41,23 @@
 
 [data-game-theme='wonderhops'] .wh-hero-title {
   font-family: var(--pixel, 'Pixelify Sans', ui-monospace, monospace);
-  font-size: clamp(2.5rem, 11vw, 4rem);
+  font-size: clamp(2.65rem, 9.5vw, 5rem);
   font-weight: 700;
-  line-height: 0.95;
+  line-height: 0.94;
   letter-spacing: 0.04em;
   color: #f1e6cc;
-  animation: 3.8s ease-in-out infinite wh-title-shimmer;
+  animation: 3.8s ease-in-out infinite wh-hero-shimmer;
   text-shadow:
-    0 3px 0 #141a22,
-    0 6px 14px rgba(4, 7, 11, 0.65),
-    -1px 0 0 rgba(214, 112, 132, 0.45),
-    1px 0 0 rgba(112, 186, 214, 0.45);
+    -2px -2px 0 #1c2530,
+    2px -2px 0 #1c2530,
+    -2px 2px 0 #1c2530,
+    2px 2px 0 #1c2530,
+    0 -2px 0 #1c2530,
+    0 2px 0 #1c2530,
+    -2px 0 0 #1c2530,
+    2px 0 0 #1c2530,
+    0 5px 0 #090d13,
+    0 8px 18px rgba(4, 7, 11, 0.72);
 }
 
 [data-game-theme='wonderhops'] .wh-menu-title {

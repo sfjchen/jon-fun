@@ -964,3 +964,57 @@ test('Wonderhops route returns 404 for unpublished dates, 503 for transient outa
     globalThis.fetch = origFetch
   }
 })
+
+test('Wonderhop importer retains all noms aliases and matcher handles British/American spelling and listed preference', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'wh-noms-'))
+  const day = '2026-12-25'
+  try {
+    const mockFetch: typeof fetch = async () =>
+      new Response(
+        JSON.stringify({
+          questions: Array.from({ length: WONDERHOPS_ROUNDS }, (_, qIdx) => ({
+            id: `q-${qIdx}`,
+            text: { en: `Prompt ${qIdx}` },
+            answers: [
+              {
+                noms: { en: 'Couch', de: 'Sofa', it: 'Divano' },
+                names: ['Canapé', 'Couch'],
+                p: 15,
+              },
+              {
+                noms: { en: 'Catalog' },
+                names: ['Catalog'],
+                p: 5,
+              },
+              {
+                noms: { en: 'Sofa' },
+                names: ['Sofa'],
+                p: 0.05,
+                horsListe: true,
+              },
+            ],
+          })),
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      )
+    const captured = await captureWonderhopsEdition(day, { archiveDir: dir, fetchImpl: mockFetch, maxDay: day })
+    assert.equal(captured.status, 'captured')
+    const saved = JSON.parse(await readFile(captured.path, 'utf8'))
+    const q0 = saved.payload.prompts.sky[0] as WonderhopsPrompt
+    assert.ok(q0.entries[0]!.aliases?.includes('Sofa'))
+    assert.ok(q0.entries[0]!.aliases?.includes('Divano'))
+
+    // Listed entry takes precedence over off-list entry sharing the same alias, earning listed score
+    const sofaMatch = scoreWonderhopsAnswer(q0, 'sky', 'Sofa')
+    assert.equal(sofaMatch.accepted, true)
+    assert.equal(sofaMatch.matchedLabel, 'Couch')
+    assert.equal(sofaMatch.score, 100)
+
+    // British/American spelling equivalence (-ogue / -og)
+    const catMatch = scoreWonderhopsAnswer(q0, 'sky', 'catalogue')
+    assert.equal(catMatch.accepted, true)
+    assert.equal(catMatch.matchedLabel, 'Catalog')
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})

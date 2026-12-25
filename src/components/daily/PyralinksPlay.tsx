@@ -29,11 +29,13 @@ import {
   pyralinksCanonicalExpressionStates,
   pyralinksExpressionStates,
   pyralinksLinkStates,
+  readPyralinksAdvancedShare,
   readPyralinksExpertMode,
   recordRejectedPairings,
   replayPyralinks,
   seededShuffleIndices,
   upgradeLegacyRejectedPairings,
+  writePyralinksAdvancedShare,
   writePyralinksExpertMode,
   type PyralinksMove,
   type PyralinksRejectedPairings,
@@ -105,6 +107,19 @@ function LockIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className={className}>
       <path d="M5 6V4.5a3 3 0 1 1 6 0V6h1a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 12 14H4a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 4 6h1Zm1.5 0h3V4.5a1.5 1.5 0 1 0-3 0V6Z" />
+    </svg>
+  )
+}
+
+/** Renders a compact gear icon for opening Game Settings. */
+function SettingsIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className={className}>
+      <path
+        fillRule="evenodd"
+        d="M8.34 1.804A1 1 0 0 1 9.32 1h1.36a1 1 0 0 1 .98.804l.295 1.473c.497.144.971.342 1.416.587l1.25-.834a1 1 0 0 1 1.262.125l.962.962a1 1 0 0 1 .125 1.262l-.834 1.25c.245.445.443.919.587 1.416l1.473.295a1 1 0 0 1 .804.98v1.36a1 1 0 0 1-.804.98l-1.473.295a6.95 6.95 0 0 1-.587 1.416l.834 1.25a1 1 0 0 1-.125 1.262l-.962.962a1 1 0 0 1-1.262.125l-1.25-.834a6.953 6.953 0 0 1-1.416.587l-.295 1.473a1 1 0 0 1-.98.804H9.32a1 1 0 0 1-.98-.804l-.295-1.473a6.957 6.957 0 0 1-1.416-.587l-1.25.834a1 1 0 0 1-1.262-.125l-.962-.962a1 1 0 0 1-.125-1.262l.834-1.25a6.957 6.957 0 0 1-.587-1.416l-1.473-.295A1 1 0 0 1 1 10.68V9.32a1 1 0 0 1 .804-.98l1.473-.295c.144-.497.342-.971.587-1.416l-.834-1.25a1 1 0 0 1 .125-1.262l.962-.962a1 1 0 0 1 1.262-.125l1.25.834c.445-.245.919-.443 1.416-.587l.295-1.473ZM13 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+        clipRule="evenodd"
+      />
     </svg>
   )
 }
@@ -299,6 +314,7 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
     seconds: 0,
     solved: false,
     failed: false,
+    puzzleExpert: readPyralinksExpertMode(),
     solvedExpert: false,
     markedEdges: new Set<number>(),
   }
@@ -312,6 +328,8 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
     const solved = Boolean(parsed.over && replayed.solved)
     const failed = Boolean(parsed.over && parsed.failed && !solved)
     const finished = solved || failed
+    // Expert Mode is locked per puzzle when the puzzle opens; legacy saves without `expert` default to Normal.
+    const puzzleExpert = typeof parsed.expert === 'boolean' ? parsed.expert : false
     const validEdge = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 14
     const validExpr = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= 6
     const guessEdges = Array.isArray(parsed.guessEdges)
@@ -387,7 +405,8 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
       seconds: typeof parsed.seconds === 'number' && parsed.seconds >= 0 ? parsed.seconds : 0,
       solved,
       failed,
-      solvedExpert: Boolean(solved && parsed.expert),
+      puzzleExpert,
+      solvedExpert: Boolean(solved && puzzleExpert),
       markedEdges: marked,
     }
   } catch {
@@ -412,7 +431,8 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   const [seconds, setSeconds] = useState<number>(() => restored.seconds)
   const [solved, setSolved] = useState<boolean>(() => restored.solved)
   const [failed, setFailed] = useState<boolean>(() => restored.failed)
-  const [expertMode, setExpertMode] = useState<boolean>(() => readPyralinksExpertMode())
+  const [puzzleExpert] = useState<boolean>(() => restored.puzzleExpert)
+  const [expertPref, setExpertPref] = useState<boolean>(() => readPyralinksExpertMode())
   const [solvedExpert, setSolvedExpert] = useState<boolean>(() => restored.solvedExpert)
   const [markedEdges, setMarkedEdges] = useState<Set<number>>(() => restored.markedEdges)
 
@@ -423,7 +443,8 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   const [shareStatus, setShareStatus] = useState<'native' | 'text' | 'failed' | null>(null)
   const [imageCopyState, setImageCopyState] = useState<'copied' | 'failed' | null>(null)
   const [showShareFallback, setShowShareFallback] = useState(false)
-  const [includeTimeAndSwaps, setIncludeTimeAndSwaps] = useState(true)
+  const [includeTimeAndSwaps, setIncludeTimeAndSwaps] = useState<boolean>(() => readPyralinksAdvancedShare())
+  const [settingsOpen, setSettingsOpen] = useState(false)
 
   // Viewport fit, zoom & pan state
   const viewportRef = useRef<HTMLDivElement>(null)
@@ -482,8 +503,8 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     () =>
       solved || failed
         ? new Set<number>()
-        : brokenEdgesForMode(puzzle, arrangement, greenEdges, rejectedPairings, expertMode),
-    [arrangement, expertMode, failed, greenEdges, puzzle, rejectedPairings, solved],
+        : brokenEdgesForMode(puzzle, arrangement, greenEdges, rejectedPairings, puzzleExpert),
+    [arrangement, failed, greenEdges, puzzle, puzzleExpert, rejectedPairings, solved],
   )
 
   const lockedNodes = useMemo(() => lockedNodesFromEdges(greenEdges), [greenEdges])
@@ -564,7 +585,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
         seconds,
         over: solved || failed,
         failed,
-        ...(solved && solvedExpert ? { expert: true } : {}),
+        expert: puzzleExpert,
         marked: [...markedEdges],
         green: [...greenEdges],
         broken: [...brokenEdges],
@@ -583,10 +604,10 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     guessHistory,
     guesses,
     markedEdges,
+    puzzleExpert,
     rejectedPairings,
     seconds,
     solved,
-    solvedExpert,
     storageKey,
     swaps,
     verifiedExpressions,
@@ -648,15 +669,25 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   )
 
   const handleToggleExpertMode = useCallback(() => {
-    const next = !expertMode
-    setExpertMode(next)
+    const next = !expertPref
+    setExpertPref(next)
     writePyralinksExpertMode(next)
-    if (!solved && !failed) {
-      setStatusMessage(
-        next ? 'Expert Mode on — broken-link hints hidden.' : 'Expert Mode off — broken-link hints shown.',
-      )
+  }, [expertPref])
+
+  const handleToggleAdvancedShare = useCallback(() => {
+    const next = !includeTimeAndSwaps
+    setIncludeTimeAndSwaps(next)
+    writePyralinksAdvancedShare(next)
+  }, [includeTimeAndSwaps])
+
+  useEffect(() => {
+    if (!settingsOpen) return
+    const onEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSettingsOpen(false)
     }
-  }, [expertMode, failed, solved])
+    window.addEventListener('keydown', onEscape)
+    return () => window.removeEventListener('keydown', onEscape)
+  }, [settingsOpen])
 
   const handleGuess = useCallback(() => {
     if (solved || failed) return
@@ -681,7 +712,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     setVerifiedExpressions(nextExpressions)
 
     if (evaluation.solved) {
-      const expertAtSolve = expertMode
+      const expertAtSolve = puzzleExpert
       setMarkedEdges(new Set())
       setSolvedExpert(expertAtSolve)
       setSolved(true)
@@ -712,7 +743,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       })
       const left = maxGuesses - nextGuesses
       setStatusMessage(
-        expertMode
+        puzzleExpert
           ? `${nextGreen.size}/14 links green — ${left} ${left === 1 ? 'guess' : 'guesses'} left (Expert Mode: broken links hidden).`
           : `${nextGreen.size}/14 links green — ${evaluation.brokenEdges.size} broken ${
               evaluation.brokenEdges.size === 1 ? 'link' : 'links'
@@ -722,13 +753,13 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   }, [
     arrangement,
     dailyDay,
-    expertMode,
     failed,
     greenEdges,
     guessHistory,
     guesses,
     maxGuesses,
     puzzle,
+    puzzleExpert,
     rejectedPairings,
     seconds,
     solved,
@@ -1232,29 +1263,14 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
             {puzzle.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'}
           </span>
           <span className="text-xs font-medium text-[#cfc6cc]">{dailyDay}</span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={expertMode}
-            data-testid="pyralinks-expert-toggle"
-            onClick={handleToggleExpertMode}
-            title="Expert Mode: hide broken-link hints from previous guesses"
-            className={[
-              'inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors',
-              expertMode
-                ? 'border-[#f97316]/70 bg-[#f97316]/20 text-[#fed7aa]'
-                : 'border-[#3a3a3a] bg-[#320b29] text-[#cfc6cc] hover:border-[#f97316]/50 hover:text-[#f5eef3]',
-            ].join(' ')}
-          >
+          {puzzleExpert && (
             <span
-              aria-hidden="true"
-              className={[
-                'h-2 w-2 rounded-full transition-colors',
-                expertMode ? 'bg-[#f97316] shadow-[0_0_6px_rgba(249,115,22,0.8)]' : 'bg-[#6b5a65]',
-              ].join(' ')}
-            />
-            <span>Expert Mode</span>
-          </button>
+              data-testid="pyralinks-expert-badge"
+              className="inline-flex items-center gap-1 rounded-full border border-[#f97316]/60 bg-[#f97316]/20 px-2 py-0.5 text-[11px] font-semibold text-[#fed7aa]"
+            >
+              🏅 Expert
+            </span>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs sm:gap-2 sm:text-sm">
@@ -1270,6 +1286,17 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
           <span className="rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2 py-1 font-mono text-[#cfc6cc]">
             Swaps <strong className="text-[#f5eef3]">{swaps.length}</strong>
           </span>
+          <button
+            type="button"
+            data-testid="pyralinks-settings-btn"
+            aria-label="Game Settings"
+            title="Game Settings"
+            onClick={() => setSettingsOpen(true)}
+            className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2.5 py-1 text-xs font-semibold text-[#cfc6cc] transition-colors hover:border-[#f97316]/60 hover:bg-[#3e1034] hover:text-[#f5eef3]"
+          >
+            <SettingsIcon className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Settings</span>
+          </button>
           <button
             type="button"
             onClick={handleUndo}
@@ -1698,16 +1725,6 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
             </div>
           )}
 
-          <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#cfc6cc] select-none">
-            <input
-              type="checkbox"
-              checked={includeTimeAndSwaps}
-              onChange={(e) => setIncludeTimeAndSwaps(e.target.checked)}
-              className="h-3.5 w-3.5 accent-[#f97316]"
-            />
-            <span>Include time &amp; swaps in share</span>
-          </label>
-
           <div className="flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
@@ -1753,6 +1770,98 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
               </pre>
             </div>
           )}
+        </div>
+      )}
+
+      {settingsOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          onClick={() => setSettingsOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Game Settings"
+            data-testid="pyralinks-settings-dialog"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-2xl border border-[#3a3a3a] bg-[#21071b] p-5 text-[#f5eef3] shadow-[0_20px_50px_rgba(0,0,0,0.75)]"
+          >
+            <div className="mb-4 flex items-center justify-between border-b border-[#3a3a3a]/80 pb-3">
+              <h2 className="text-base font-bold tracking-wide text-[#f5eef3]">Settings</h2>
+              <button
+                type="button"
+                data-testid="pyralinks-settings-close"
+                aria-label="Close settings"
+                onClick={() => setSettingsOpen(false)}
+                className="min-h-8 rounded-lg border border-[#3a3a3a] bg-[#320b29] px-2.5 py-1 text-xs font-semibold text-[#cfc6cc] hover:border-[#f97316]/60 hover:text-white"
+              >
+                Done
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <div className="flex items-start justify-between gap-3 rounded-xl border border-[#3a3a3a]/80 bg-[#320b29]/70 p-3">
+                <div className="min-w-0 space-y-0.5">
+                  <div className="text-sm font-semibold text-[#f5eef3]">Expert Mode</div>
+                  <p data-testid="pyralinks-expert-description" className="text-xs leading-snug text-[#cfc6cc]">
+                    Don&apos;t show broken links (only applies to future puzzles)
+                  </p>
+                  {puzzleExpert !== expertPref && !solved && !failed && (
+                    <p className="text-[11px] font-medium text-[#fed7aa]">
+                      {puzzleExpert ? 'This puzzle stays in Expert Mode.' : 'This puzzle stays in Normal Mode.'}
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={expertPref}
+                  aria-label="Expert Mode"
+                  data-testid="pyralinks-expert-toggle"
+                  onClick={handleToggleExpertMode}
+                  className={[
+                    'relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors',
+                    expertPref ? 'border-[#f97316] bg-[#f97316]' : 'border-[#3a3a3a] bg-[#190514]',
+                  ].join(' ')}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={[
+                      'inline-block h-4 w-4 rounded-full bg-white transition-transform',
+                      expertPref ? 'translate-x-6' : 'translate-x-1',
+                    ].join(' ')}
+                  />
+                </button>
+              </div>
+
+              <div className="flex items-start justify-between gap-3 rounded-xl border border-[#3a3a3a]/80 bg-[#320b29]/70 p-3">
+                <div className="min-w-0 space-y-0.5">
+                  <div className="text-sm font-semibold text-[#f5eef3]">Advanced Share</div>
+                  <p className="text-xs leading-snug text-[#cfc6cc]">Include time and swap count in shares</p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={includeTimeAndSwaps}
+                  aria-label="Advanced Share"
+                  data-testid="pyralinks-advanced-share-toggle"
+                  onClick={handleToggleAdvancedShare}
+                  className={[
+                    'relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors',
+                    includeTimeAndSwaps ? 'border-[#f97316] bg-[#f97316]' : 'border-[#3a3a3a] bg-[#190514]',
+                  ].join(' ')}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={[
+                      'inline-block h-4 w-4 rounded-full bg-white transition-transform',
+                      includeTimeAndSwaps ? 'translate-x-6' : 'translate-x-1',
+                    ].join(' ')}
+                  />
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </div>
