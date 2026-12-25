@@ -1218,6 +1218,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
               ref={nextBtnRef}
               type="button"
               disabled={!answered}
+              aria-hidden={!answered ? true : undefined}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && e.repeat) e.preventDefault()
               }}

@@ -248,7 +248,7 @@ function getCellHeights(relief: CubeRelief): Float32Array {
   return out
 }
 
-/** Applies Statlas's non-linear column lift curve quantized into crisp stepped relief tiers. */
+/** Applies Statlas's non-linear column lift curve with continuous relief separation across low and high values. */
 function liftStatlasHeight(h: number): number {
   if (h <= 0.015) return 0
   const s = h * h
@@ -257,8 +257,7 @@ function liftStatlasHeight(h: number): number {
   const t = Math.max(0, Math.min(1, (s - edge0) / (edge1 - edge0)))
   const smooth = t * t * (3 - 2 * t)
   const curved = (s * (1 + 0.3 * smooth)) / 1.3
-  const boosted = Math.min(1, 0.08 * h + 0.92 * curved)
-  return Math.ceil(boosted * 10) / 10
+  return Math.min(1, 0.03 + 0.14 * h + 0.83 * curved)
 }
 
 /** Applies 5-tone violet-shadow / warm-highlight shading matching TerrainGlobe.toned(). */
@@ -329,11 +328,11 @@ function sampleOceanWave(x: number, y: number, z: number): number {
   let h = (cu * 374761393 + cv * 668265263 + face * 1442695041) | 0
   h = ((h ^ (h >>> 13)) * 1274126177) | 0
   const r = ((h ^ (h >>> 16)) >>> 0) / 4294967296
-  if (r > 0.34) return 0
+  if (r > 0.2) return 0
   const cx = 0.26 + ((r * 7.3) % 0.48)
   const cy = 0.28 + ((r * 13.7) % 0.44)
-  if (Math.abs(fv - cy) < 0.11 && Math.abs(fu - cx) < 0.26) return 1
-  return Math.abs(fv - (cy - 0.12)) < 0.08 && Math.abs(fu - (cx + 0.14)) < 0.11 ? 0.7 : 0
+  if (Math.abs(fv - cy) < 0.08 && Math.abs(fu - cx) < 0.18) return 1
+  return Math.abs(fv - (cy - 0.1)) < 0.06 && Math.abs(fu - (cx + 0.11)) < 0.08 ? 0.65 : 0
 }
 
 let cachedBasemap: Promise<Basemap> | null = null
@@ -994,7 +993,7 @@ function StatlasGlobe({
     const cx = w / 2
     const cy = h / 2
     const radius = minDim * 0.4 * zoom
-    const columnExt = 0.175
+    const columnExt = 0.24
     const grow = growRef.current
     const basis = cameraBasis(cam.front, cam.up)
     const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
@@ -1017,7 +1016,7 @@ function StatlasGlobe({
     ctx.arc(cx + radius * 0.06, cy + radius * 0.08, radius * 1.12, 0, Math.PI * 2)
     ctx.fill()
 
-    // Neutral gray-blue ocean sphere with directional shading, clipped inside disc.
+    // Neutral grey ocean sphere with directional shading, clipped inside disc.
     ctx.save()
     ctx.beginPath()
     ctx.arc(cx, cy, radius, 0, Math.PI * 2)
@@ -1025,19 +1024,19 @@ function StatlasGlobe({
 
     const oceanGrad = ctx.createRadialGradient(cx - radius * 0.3, cy - radius * 0.3, radius * 0.08, cx, cy, radius)
     if (isDark) {
-      oceanGrad.addColorStop(0, '#2d3448')
-      oceanGrad.addColorStop(0.7, '#1d2333')
-      oceanGrad.addColorStop(1, '#111521')
+      oceanGrad.addColorStop(0, '#293042')
+      oceanGrad.addColorStop(0.7, '#1b2030')
+      oceanGrad.addColorStop(1, '#101420')
     } else {
-      oceanGrad.addColorStop(0, '#a3aec0')
-      oceanGrad.addColorStop(0.7, '#7e8aa0')
-      oceanGrad.addColorStop(1, '#586378')
+      oceanGrad.addColorStop(0, '#969ca8')
+      oceanGrad.addColorStop(0.7, '#757b88')
+      oceanGrad.addColorStop(1, '#545966')
     }
     ctx.fillStyle = oceanGrad
     ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2)
 
     if (relief) {
-      // Matches the sphere buffer to the rendered disc pixel grid so dithered bathymetry and wave dashes stay crisp.
+      // Matches the sphere buffer to the rendered disc pixel grid so dithered bathymetry and muted waves stay crisp.
       const bufSize = Math.max(180, Math.min(560, Math.round(radius * 2)))
       const buf = (sphereBufRef.current ??= document.createElement('canvas'))
       if (buf.width !== bufSize || buf.height !== bufSize) {
@@ -1060,21 +1059,21 @@ function StatlasGlobe({
           const { front, right, up } = basis
           const oceanBands: Rgb[] = isDark
             ? [
-                [0.25, 0.3, 0.42],
-                [0.2, 0.25, 0.36],
-                [0.16, 0.2, 0.3],
-                [0.13, 0.16, 0.25],
-                [0.1, 0.13, 0.2],
+                [0.24, 0.28, 0.38],
+                [0.19, 0.23, 0.33],
+                [0.15, 0.19, 0.28],
+                [0.12, 0.15, 0.23],
+                [0.1, 0.12, 0.19],
               ]
             : [
-                [0.66, 0.72, 0.84],
-                [0.56, 0.63, 0.76],
-                [0.48, 0.55, 0.69],
-                [0.41, 0.48, 0.62],
-                [0.35, 0.41, 0.54],
+                [0.57, 0.59, 0.65],
+                [0.5, 0.52, 0.59],
+                [0.43, 0.45, 0.52],
+                [0.37, 0.39, 0.46],
+                [0.32, 0.34, 0.41],
               ]
-          const waveTint: Rgb = isDark ? [0.56, 0.66, 0.88] : [0.86, 0.91, 0.99]
-          const waveMix = isDark ? 0.48 : 0.72
+          const waveTint: Rgb = isDark ? [0.42, 0.48, 0.64] : [0.68, 0.7, 0.76]
+          const waveMix = isDark ? 0.26 : 0.28
           for (let py = 0; py < bufSize; py++) {
             const dy = (half - py) / half
             const bayerRow = (py & 3) * 4
@@ -1099,7 +1098,7 @@ function StatlasGlobe({
                 const band = deep > -0.14 ? 0 : deep > -0.38 ? 1 : deep > -0.62 ? 2 : deep > -0.8 ? 3 : 4
                 const oceanCol = oceanBands[band]!
                 const wave = sampleOceanWave(nx, ny, nz)
-                const shade = (0.82 + 0.22 * ndotl) * limb
+                const shade = (0.8 + 0.24 * ndotl) * limb
                 let r = oceanCol[0] * shade
                 let g = oceanCol[1] * shade
                 let b = oceanCol[2] * shade
@@ -1122,7 +1121,7 @@ function StatlasGlobe({
                   Math.round(rawCol[2] * 11) / 11,
                 ]
                 const ao = flat || h <= 0.015 ? 1 : 0.84
-                const landShade = (0.84 + 0.2 * ndotl) * limb * ao
+                const landShade = (0.86 + 0.2 * ndotl) * limb * ao
                 dst[di] = Math.min(255, Math.round(col[0] * landShade * 255))
                 dst[di + 1] = Math.min(255, Math.round(col[1] * landShade * 255))
                 dst[di + 2] = Math.min(255, Math.round(col[2] * landShade * 255))
@@ -1142,22 +1141,32 @@ function StatlasGlobe({
       ctx.fillStyle = rgbCss(ramp[0]!)
       fillSpherePolygons(ctx, basemap.land.coordinates, basis, cx, cy, radius)
       if (basemap.lakes) {
-        ctx.fillStyle = isDark ? '#1d2333' : '#7e8aa0'
+        ctx.fillStyle = isDark ? '#1d2333' : '#757b88'
         fillSpherePolygons(ctx, basemap.lakes.coordinates, basis, cx, cy, radius)
       }
     }
 
-    if (showBorders && basemap) {
-      const borderWidth = Math.max(0.6, 0.78 * Math.sqrt(zoom))
+    const haloStroke = isDark ? 'rgba(12, 9, 28, 0.72)' : 'rgba(255, 255, 255, 0.76)'
+    const borderStroke = isDark ? 'rgba(255, 197, 61, 0.88)' : 'rgba(18, 14, 42, 0.9)'
+    const haloWidth = Math.max(1.8, 2.0 * Math.sqrt(zoom))
+    const borderWidth = Math.max(0.95, 1.15 * Math.sqrt(zoom))
+    const drawCrispBorders = (lines: readonly number[][][], scaleAt?: (x: number, y: number, z: number) => number) => {
+      ctx.lineJoin = 'round'
+      ctx.lineCap = 'round'
+      ctx.lineWidth = haloWidth
+      ctx.strokeStyle = haloStroke
+      drawSphereLines(ctx, lines, basis, cx, cy, radius, scaleAt)
+      ctx.lineWidth = borderWidth
+      ctx.strokeStyle = borderStroke
+      drawSphereLines(ctx, lines, basis, cx, cy, radius, scaleAt)
+    }
+
+    if (showBorders && basemap && (!relief || grow <= 0.01)) {
       if (!relief && basemap.coast) {
-        ctx.lineWidth = borderWidth
-        ctx.strokeStyle = isDark ? 'rgba(226, 222, 255, 0.34)' : 'rgba(29, 24, 56, 0.32)'
-        drawSphereLines(ctx, basemap.coast.coordinates, basis, cx, cy, radius)
+        drawCrispBorders(basemap.coast.coordinates)
       }
       if (basemap.borders) {
-        ctx.lineWidth = borderWidth
-        ctx.strokeStyle = isDark ? 'rgba(224, 218, 255, 0.38)' : 'rgba(29, 24, 56, 0.34)'
-        drawSphereLines(ctx, basemap.borders.coordinates, basis, cx, cy, radius)
+        drawCrispBorders(basemap.borders.coordinates)
       }
     }
 
@@ -1166,7 +1175,7 @@ function StatlasGlobe({
     // Subtle globe rim stroke so 3D limb shading and columns define the silhouette.
     ctx.beginPath()
     ctx.arc(cx, cy, radius, 0, Math.PI * 2)
-    ctx.strokeStyle = isDark ? 'rgba(176, 155, 255, 0.28)' : 'rgba(29, 24, 56, 0.28)'
+    ctx.strokeStyle = isDark ? 'rgba(176, 155, 255, 0.34)' : 'rgba(29, 24, 56, 0.36)'
     ctx.lineWidth = 1.25
     ctx.stroke()
 
@@ -1197,9 +1206,9 @@ function StatlasGlobe({
         if (colH > 0.003) cols.push({ cell, vz, h, colH })
       }
       cols.sort((a, b) => a.vz - b.vz)
-      const capOutline = isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(20, 16, 50, 0.28)'
-      const wallOutline = isDark ? 'rgba(8, 6, 20, 0.44)' : 'rgba(15, 11, 36, 0.36)'
-      const outlineW = Math.max(0.55, Math.min(0.9, radius * 0.0045))
+      const capOutline = isDark ? 'rgba(255, 255, 255, 0.28)' : 'rgba(18, 14, 42, 0.44)'
+      const wallOutline = isDark ? 'rgba(8, 6, 20, 0.55)' : 'rgba(14, 10, 34, 0.56)'
+      const outlineW = Math.max(0.7, Math.min(1.1, radius * 0.0055))
       const baseX: number[] = []
       const baseY: number[] = []
       const topX: number[] = []
@@ -1231,7 +1240,7 @@ function StatlasGlobe({
           Math.round(rawRgb[1] * 9) / 9,
           Math.round(rawRgb[2] * 9) / 9,
         ]
-        const wallBase: Rgb = [quantRgb[0] * 0.72, quantRgb[1] * 0.7, quantRgb[2] * 0.78]
+        const wallBase: Rgb = [quantRgb[0] * 0.8, quantRgb[1] * 0.78, quantRgb[2] * 0.85]
 
         // Draws only camera-facing side walls using 2D screen-space quad orientation.
         ctx.lineWidth = outlineW
@@ -1249,14 +1258,14 @@ function StatlasGlobe({
           const wvz = wn[0] * front[0] + wn[1] * front[1] + wn[2] * front[2]
           const lit = wvx * -0.62 + wvy * 0.62 + wvz * 0.48
           const wallRgb: Rgb =
-            lit > 0.12
+            lit > 0.1
               ? toneStatlasColor(wallBase, 0.3, isDark)
-              : lit > -0.25
+              : lit > -0.22
                 ? toneStatlasColor(wallBase, 0.08, isDark)
                 : [
-                    wallBase[0] * 0.34 + (isDark ? 0.04 : 0.06),
-                    wallBase[1] * 0.3 + (isDark ? 0.03 : 0.05),
-                    wallBase[2] * 0.44 + (isDark ? 0.1 : 0.14),
+                    wallBase[0] * 0.28 + (isDark ? 0.03 : 0.05),
+                    wallBase[1] * 0.24 + (isDark ? 0.02 : 0.04),
+                    wallBase[2] * 0.38 + (isDark ? 0.08 : 0.12),
                   ]
           ctx.beginPath()
           ctx.moveTo(baseX[k]!, baseY[k]!)
@@ -1282,7 +1291,7 @@ function StatlasGlobe({
         ctx.stroke()
       }
 
-      // Drapes thin, non-competing country borders atop raised columns with a subtle halo for contrast over deep peaks.
+      // Drapes crisp country borders atop raised columns with a bright/dark halo for contrast over deep peaks.
       if (showBorders && basemap?.borders) {
         const scaleAt = (x: number, y: number, z: number) => {
           const val = sampleCubeDir(relief, x, y, z)
@@ -1290,14 +1299,7 @@ function StatlasGlobe({
           const h = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
           return 1 + liftStatlasHeight(h) * grow * columnExt
         }
-        ctx.lineJoin = 'round'
-        ctx.lineCap = 'round'
-        ctx.lineWidth = Math.max(1.25, 1.45 * Math.sqrt(zoom))
-        ctx.strokeStyle = isDark ? 'rgba(15, 11, 32, 0.45)' : 'rgba(245, 244, 255, 0.42)'
-        drawSphereLines(ctx, basemap.borders.coordinates, basis, cx, cy, radius, scaleAt)
-        ctx.lineWidth = Math.max(0.65, 0.78 * Math.sqrt(zoom))
-        ctx.strokeStyle = isDark ? 'rgba(255, 207, 77, 0.6)' : 'rgba(29, 24, 56, 0.46)'
-        drawSphereLines(ctx, basemap.borders.coordinates, basis, cx, cy, radius, scaleAt)
+        drawCrispBorders(basemap.borders.coordinates, scaleAt)
       }
     }
   }, [basemap, cam, canvasBox, drawTick, flat, ramp, relief, showBorders, statId, zoom])

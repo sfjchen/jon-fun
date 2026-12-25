@@ -4188,15 +4188,19 @@
   }
   [data-game-theme='statlas'] .sg-globe-tools {
     position: static;
-    justify-content: flex-end;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
     gap: 6px;
     margin: 0;
   }
   [data-game-theme='statlas'] .sg-tool-btn {
-    padding: 5px 8px;
+    padding: 5px 6px;
     font-size: 11px;
+    line-height: 1.15;
     min-height: 44px;
-    white-space: nowrap;
+    white-space: normal;
+    text-align: center;
   }
   [data-game-theme='statlas'] .sg-side h2 {
     font-size: 16px;
@@ -5163,6 +5167,28 @@
   min-width: 132px;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+[data-game-theme='world-warp'] .ww-result .ww-btn:disabled {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (min-width: 651px) {
+  [data-game-theme='world-warp'] .ww-playing .ww-map-panel {
+    max-height: none;
+  }
+  [data-game-theme='world-warp'] .ww-result[data-hidden='true'] {
+    height: 0;
+    min-height: 0;
+    padding: 0;
+    margin-top: -8px;
+    border-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 [data-game-theme='world-warp'] .ww-summary-card {
