@@ -112,7 +112,9 @@ export function PageShell({ children }: PageShellProps) {
                           ? 'anthropeum'
                           : pathname === '/games/wordle'
                             ? 'fivefold'
-                            : pathname === '/games/orbs' || pathname?.startsWith('/games/orbs/')
+                            : pathname === '/games/orbs' ||
+                                pathname === '/games/orb-night' ||
+                                pathname?.startsWith('/games/orbs/')
                               ? 'orbs'
                               : pathname?.startsWith('/games/kabloom')
                                 ? 'kabloom'

@@ -3,9 +3,10 @@ import { v4 as uuidv4 } from 'uuid'
 import { supabaseAdmin as supabase } from '@/lib/supabase'
 import { generateRoomPin } from '@/lib/poker'
 import { PARTY_MAX_PLAYERS_DEFAULT, PARTY_NAME_MAX_LEN } from '@/lib/party/constants'
+import { ORB_MAX_PLAYERS } from '@/lib/party/orbs'
 import type { PartyGameKind } from '@/lib/party/types'
 
-const KINDS: PartyGameKind[] = ['quiplash', 'fibbage', 'eay']
+const KINDS: PartyGameKind[] = ['quiplash', 'fibbage', 'eay', 'orbs']
 
 export async function POST(request: NextRequest) {
   try {
@@ -20,7 +21,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: `Host name must be at most ${PARTY_NAME_MAX_LEN} characters` }, { status: 400 })
     }
     if (!gameKind || !KINDS.includes(gameKind as PartyGameKind)) {
-      return NextResponse.json({ error: 'gameKind must be quiplash, fibbage, or eay' }, { status: 400 })
+      return NextResponse.json({ error: 'gameKind must be quiplash, fibbage, eay or orbs' }, { status: 400 })
     }
 
     const hostId = uuidv4()
@@ -42,7 +43,7 @@ export async function POST(request: NextRequest) {
           deadline_at: null,
           settings: {},
           version: 0,
-          max_players: PARTY_MAX_PLAYERS_DEFAULT,
+          max_players: gameKind === 'orbs' ? ORB_MAX_PLAYERS : PARTY_MAX_PLAYERS_DEFAULT,
           created_at: now,
           updated_at: now,
           last_activity: now,
@@ -63,7 +64,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to generate unique room PIN' }, { status: 500 })
     }
 
-    const playerId = uuidv4()
+    /* The host is also a player under the same id, which is what every host-only action checks. */
+    const playerId = hostId
     const { error: playerError } = await supabase.from('party_players').insert({
       id: uuidv4(),
       room_pin: finalPin,

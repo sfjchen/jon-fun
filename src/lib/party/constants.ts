@@ -40,6 +40,7 @@ export const QUIPLASH_FINAL_POOL = 3000
 export function sessionKeyPrefix(kind: PartyGameKind): string {
   if (kind === 'quiplash') return 'party_quiplash'
   if (kind === 'fibbage') return 'party_fibbage'
+  if (kind === 'orbs') return 'party_orbs'
   return 'party_eay'
 }
 
@@ -51,6 +52,14 @@ export function sessionKeys(kind: PartyGameKind) {
     hostId: `${p}_hostId`,
     playerName: `${p}_playerName`,
   } as const
+}
+
+/**
+ * Returns the URL that reads a room. Orb Night adds the viewer's saved id, since the server hides other players' finds.
+ */
+export function partyRoomUrl(pin: string, kind: PartyGameKind): string {
+  const id = kind === 'orbs' ? sessionStorage.getItem(sessionKeys(kind).playerId) : null
+  return `/api/party/rooms/${pin}${id ? `?playerId=${id}` : ''}`
 }
 
 /** Phase a room sits in while 1 request runs a transition's writes (see src/lib/party/room.ts). */

@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap');
+/* Orb Night: white table, 4 orb colors, and the round's own color on every control. */
+
+.orb-night {
+  --orange: #ff8a00;
+  --green: #4caf50;
+  --blue: #42a5f5;
+  --purple: #ab47bc;
+  --c: #0f1419;
+  --deep: #0f1419;
+  --tint: #f4f4f4;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4px 16px 48px;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.35;
+  color: #0f1419;
+}
+.orb-night.orange {
+  --c: var(--orange);
+  --deep: #a85300;
+  --tint: #fff3e3;
+}
+.orb-night.green {
+  --c: var(--green);
+  --deep: #2b6e2f;
+  --tint: #eaf6eb;
+}
+.orb-night.blue {
+  --c: var(--blue);
+  --deep: #1565b0;
+  --tint: #e8f4fe;
+}
+.orb-night.purple {
+  --c: var(--purple);
+  --deep: #7b1f8c;
+  --tint: #f7ebf9;
+}
+.orb-night h1 {
+  font-size: clamp(30px, 6vw, 44px);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+}
+.orb-night h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.orb-night p {
+  margin: 0;
+}
+.orb-night .muted {
+  color: #5b6168;
+}
+.orb-night button,
+.orb-night .link {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid #d3d5d8;
+  border-radius: 10px;
+  background: #fff;
+  color: #0f1419;
+  font: inherit;
+  cursor: pointer;
+}
+.orb-night button:focus-visible,
+.orb-night input:focus-visible {
+  outline: 3px solid var(--c);
+  outline-offset: 1px;
+}
+.orb-night button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.orb-night button.main {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: #fff;
+  font-weight: 600;
+}
+.orb-night input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid #b9bdc2;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.orb-night .orb {
+  display: inline-block;
+  flex: none;
+  width: var(--s, 20px);
+  height: var(--s, 20px);
+  border-radius: 50%;
+  border: 2px solid #c9ccd0;
+}
+.orb-night .orb.on {
+  border: 0;
+  background: radial-gradient(circle at 32% 28%, #fff 0 6%, var(--o) 42%, color-mix(in srgb, var(--o) 72%, #000) 100%);
+  animation: orb-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.orb-night .orb.orange {
+  --o: var(--orange);
+}
+.orb-night .orb.green {
+  --o: var(--green);
+}
+.orb-night .orb.blue {
+  --o: var(--blue);
+}
+.orb-night .orb.purple {
+  --o: var(--purple);
+}
+.orb-night .orbs {
+  display: inline-flex;
+  gap: 4px;
+}
+.orb-night .hero {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 3vw, 20px);
+  padding: 18px 0;
+}
+.orb-night .hero .orb {
+  --s: clamp(56px, 17vw, 112px);
+}
+.orb-night .columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .orb-night .columns {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 40px;
+  }
+}
+.orb-night .stack {
+  display: grid;
+  gap: 12px;
+}
+.orb-night .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.orb-night .pin {
+  font-size: clamp(56px, 16vw, 104px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.orb-night .bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 -16px 14px;
+  padding: 10px 16px;
+  background: var(--tint);
+  border-bottom: 3px solid var(--c);
+}
+.orb-night .clock {
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.orb-night .clock.low {
+  color: #c62828;
+}
+.orb-night .hearts {
+  display: inline-flex;
+  gap: 3px;
+}
+.orb-night .hearts svg {
+  width: 22px;
+  height: 22px;
+  fill: #d32f2f;
+}
+.orb-night .hearts svg.lost {
+  fill: none;
+  stroke: #b0b4b9;
+  stroke-width: 2;
+}
+.orb-night ul,
+.orb-night ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.orb-night .clues > li {
+  padding: 10px 0;
+  border-bottom: 1px solid #e3e5e8;
+}
+.orb-night .clue {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 32px;
+  text-align: left;
+}
+.orb-night button.clue {
+  padding: 0;
+  border: 0;
+  min-height: 44px;
+  font-weight: 500;
+}
+.orb-night .clue b {
+  color: var(--deep);
+  text-align: right;
+}
+.orb-night .clue .wrong {
+  font-size: 15px;
+  color: #b3261e;
+  text-align: right;
+  text-decoration: line-through;
+}
+.orb-night .answer {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.orb-night .answer button {
+  flex: none;
+}
+.orb-night .options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.orb-night .options button {
+  background: var(--tint);
+  border-color: var(--c);
+}
+.orb-night .options button:disabled {
+  text-decoration: line-through;
+}
+.orb-night .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.orb-night .chips li {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--tint);
+}
+.orb-night .standings li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e3e5e8;
+}
+.orb-night .standings .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.orb-night .standings .me {
+  font-weight: 700;
+}
+.orb-night .standings .orbs {
+  grid-column: 2 / -1;
+  --s: 13px;
+  gap: 3px;
+}
+.orb-night .error {
+  color: #b3261e;
+}
+.orb-night.tv {
+  font-size: 22px;
+}
+.orb-night.tv .clues {
+  columns: 2;
+  column-gap: 40px;
+}
+.orb-night.tv .clues li {
+  break-inside: avoid;
+}
+.orb-night.tv .clock {
+  font-size: 56px;
+}
+@keyframes orb-pop {
+  from {
+    transform: scale(0.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb-night * {
+    animation: none !important;
+  }
+}

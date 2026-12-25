@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef } from 'react'
-import { partyFetch } from '@/lib/party/constants'
+import { partyFetch, partyRoomUrl } from '@/lib/party/constants'
 import { supabase } from '@/lib/supabase'
 import type { PartyGameKind } from '@/lib/party/types'
 
@@ -15,7 +15,7 @@ export function usePartyRoomData(pin: string | null, gameKind: PartyGameKind, on
     async (silent = false, signal?: AbortSignal): Promise<LoadResult> => {
       if (!pin) return { ok: false }
       try {
-        const res = await partyFetch(`/api/party/rooms/${pin}`, signal ? { signal } : undefined)
+        const res = await partyFetch(partyRoomUrl(pin, gameKind), signal ? { signal } : undefined)
         const data = await res.json()
         if (!res.ok) return { ok: false }
         onData(data)
@@ -26,7 +26,7 @@ export function usePartyRoomData(pin: string | null, gameKind: PartyGameKind, on
         return { ok: false }
       }
     },
-    [pin, onData],
+    [pin, gameKind, onData],
   )
 
   const scheduleLoad = useCallback(() => {

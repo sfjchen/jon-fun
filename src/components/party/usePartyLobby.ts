@@ -3,7 +3,7 @@
 import { useCallback, useState, useSyncExternalStore } from 'react'
 import { useDeviceName } from '@/lib/use-device-name'
 import { getDevicePlayer, saveDevicePlayer } from '@/lib/syncIdentity'
-import { partyFetch, sessionKeys } from '@/lib/party/constants'
+import { partyFetch, partyRoomUrl, sessionKeys } from '@/lib/party/constants'
 import type { PartyGameKind } from '@/lib/party/types'
 import { playSound } from '@/lib/sound'
 
@@ -14,7 +14,7 @@ function fetchError(e: unknown, fallback: string): string {
   return e instanceof Error ? e.message : fallback
 }
 
-/** Shared create/join lobby state + sessionStorage for Quip Clash, Fib It, Enough About You. */
+/** Shared create/join lobby state + sessionStorage for Quip Clash, Fib It, Enough About You, Orb Night. */
 export function usePartyLobby(gameKind: PartyGameKind, onPayload: (data: unknown) => void) {
   const keys = sessionKeys(gameKind)
 
@@ -65,7 +65,7 @@ export function usePartyLobby(gameKind: PartyGameKind, onPayload: (data: unknown
       setLoading(true)
       setError(null)
       try {
-        const res = await partyFetch(`/api/party/rooms/${p}`)
+        const res = await partyFetch(partyRoomUrl(p, gameKind))
         const data = await res.json()
         if (!res.ok) throw new Error(data.error || 'Load failed')
         onPayload(data)
@@ -75,7 +75,7 @@ export function usePartyLobby(gameKind: PartyGameKind, onPayload: (data: unknown
         setLoading(false)
       }
     },
-    [onPayload],
+    [gameKind, onPayload],
   )
 
   const createRoom = useCallback(async () => {
@@ -122,7 +122,8 @@ export function usePartyLobby(gameKind: PartyGameKind, onPayload: (data: unknown
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Join failed')
       setPlayerId(data.playerId)
-      saveSession({ pin: pinInput, playerId: data.playerId, playerName: nameInput.trim() })
+      if (data.hostId) setHostId(data.hostId)
+      saveSession({ pin: pinInput, playerId: data.playerId, hostId: data.hostId, playerName: nameInput.trim() })
       playSound('chime')
       await loadOnce(pinInput)
     } catch (e) {

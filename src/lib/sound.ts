@@ -417,6 +417,7 @@ const GAMES = [
   'chwazi',
   'five-can-sorting',
   'fib-it',
+  'orb-night',
   'jeopardy',
   'poker',
   'quip-clash',

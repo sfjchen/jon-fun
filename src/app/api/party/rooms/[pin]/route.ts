@@ -10,6 +10,8 @@ import { seedQuiplashRound1 } from '@/lib/party/quiplash-start'
 import { seedFibbageGame } from '@/lib/party/fibbage-start'
 import { seedEayIntake } from '@/lib/party/eay-start'
 import { EAY_INTAKE_QUESTIONS } from '@/lib/party/prompts-eay'
+import { ORB_SETS } from '@/lib/party/orb-sets'
+import { orbPuzzleAt, orbSetOf, orbState } from '@/lib/party/orbs-room'
 import { transitionRoom } from '@/lib/party/room'
 
 /**
@@ -30,7 +32,7 @@ async function loadPartyRoom(pin: string) {
 /**
  * Returns the current room and game data.
  */
-export async function GET(_request: NextRequest, { params }: { params: Promise<{ pin: string }> }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ pin: string }> }) {
   try {
     const { pin } = await params
     if (!validateRoomPin(pin)) {
@@ -43,6 +45,11 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
     }
 
     const kind = room.game_kind as string
+
+    if (kind === 'orbs') {
+      const viewer = request.nextUrl.searchParams.get('playerId')
+      return NextResponse.json({ room, players, orbs: await orbState(room, players, viewer) })
+    }
 
     if (kind === 'quiplash') {
       const { data: matchups } = await supabase
@@ -171,6 +178,22 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
             { status: 400 },
           )
         }
+        if (room.game_kind === 'orbs') {
+          /* A name already in the room takes its seat back mid-game, so a dead phone or closed tab loses nothing. */
+          const { data: seats, error } = await supabase
+            .from('party_players')
+            .select('player_id, name')
+            .eq('room_pin', pin)
+          if (error) return NextResponse.json({ error: 'Failed to join room' }, { status: 500 })
+          const seat = seats.find((s) => s.name.trim().toLowerCase() === trimmedJoinName.toLowerCase())
+          if (seat && room.phase === 'lobby') {
+            return NextResponse.json({ error: 'That name is taken, add an initial' }, { status: 400 })
+          }
+          if (seat) {
+            const hostId = seat.player_id === room.host_id ? { hostId: room.host_id } : {}
+            return NextResponse.json({ playerId: seat.player_id, ...hostId })
+          }
+        }
         const { count } = await supabase
           .from('party_players')
           .select('*', { count: 'exact', head: true })
@@ -211,9 +234,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         }
         const { data: players } = await supabase.from('party_players').select('player_id').eq('room_pin', pin)
         const n = players?.length ?? 0
-        const min = room.game_kind === 'fibbage' ? 2 : 3
+        const min = { orbs: 1, fibbage: 2 }[room.game_kind as string] ?? 3
         if (n < min) {
-          return NextResponse.json({ error: `Need at least ${min} players` }, { status: 400 })
+          return NextResponse.json({ error: `Need at least ${min} player${min === 1 ? '' : 's'}` }, { status: 400 })
         }
         const playerIds = (players ?? []).map((p) => p.player_id)
         const deadline = new Date(Date.now() + PARTY_PHASE_SECONDS_DEFAULT * 1000).toISOString()
@@ -222,14 +245,24 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
             ? { phase: 'quiplash_1_answer', round_index: 1 }
             : room.game_kind === 'fibbage'
               ? { phase: 'fibbage_lie', round_index: 1 }
-              : {
-                  phase: 'eay_intake',
-                  round_index: 0,
-                  settings: { eayQuestionIds: EAY_INTAKE_QUESTIONS.map((q) => q.id) },
-                }
-        return await transitionRoom(pin, { ...initial, step_index: 0, deadline_at: deadline }, now, room, async () => {
+              : room.game_kind === 'orbs'
+                ? {
+                    phase: 'orbs_answer',
+                    round_index: 1,
+                    deadline_at: new Date(Date.now() + orbPuzzleAt(room, 1)!.secs * 1000).toISOString(),
+                  }
+                : {
+                    phase: 'eay_intake',
+                    round_index: 0,
+                    settings: { eayQuestionIds: EAY_INTAKE_QUESTIONS.map((q) => q.id) },
+                  }
+        return await transitionRoom(pin, { deadline_at: deadline, ...initial, step_index: 0 }, now, room, async () => {
           const { error } = await supabase.from('party_players').update({ score: 0 }).eq('room_pin', pin)
           if (error) return { error: 'Failed to reset scores' }
+          if (room.game_kind === 'orbs') {
+            const { error: failed } = await supabase.from('party_orbs_runs').delete().eq('room_pin', pin)
+            return failed ? { error: 'Failed to clear the last game' } : undefined
+          }
           if (room.game_kind === 'quiplash') return seedQuiplashRound1(pin, playerIds)
           if (room.game_kind === 'fibbage') return seedFibbageGame(pin, playerIds)
           await seedEayIntake(pin)
@@ -241,14 +274,21 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
           return NextResponse.json({ error: 'playerId is required' }, { status: 400 })
         }
         await supabase.from('party_players').delete().eq('room_pin', pin).eq('player_id', playerId)
-        const { count: remaining } = await supabase
+        const { data: remaining, error: leftError } = await supabase
           .from('party_players')
-          .select('*', { count: 'exact', head: true })
+          .select('player_id')
           .eq('room_pin', pin)
-        if ((remaining ?? 0) === 0) {
+          .order('joined_at', { ascending: true })
+        if (leftError) return NextResponse.json({ error: 'Failed to leave room' }, { status: 500 })
+        if (!remaining.length) {
           await supabase.from('party_rooms').delete().eq('pin', pin)
         } else {
-          await supabase.from('party_rooms').update({ last_activity: now }).eq('pin', pin)
+          /* The longest-seated player takes over when the host leaves. */
+          const host = playerId === room.host_id ? { host_id: remaining[0]!.player_id } : {}
+          await supabase
+            .from('party_rooms')
+            .update({ last_activity: now, ...host })
+            .eq('pin', pin)
         }
         return NextResponse.json({ success: true })
       }
@@ -262,7 +302,14 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         }
         return await transitionRoom(
           pin,
-          { phase: 'lobby', round_index: 0, step_index: 0, deadline_at: null },
+          {
+            phase: 'lobby',
+            round_index: 0,
+            step_index: 0,
+            deadline_at: null,
+            /* Orb Night moves on to the next set, so a rematch never repeats a puzzle. */
+            ...(room.game_kind === 'orbs' ? { settings: { set: (orbSetOf(room) + 1) % ORB_SETS.length } } : {}),
+          },
           now,
           room,
           async () => {

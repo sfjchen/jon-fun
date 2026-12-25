@@ -64,6 +64,14 @@ export const HOME_ITEMS: GameCardGame[] = [
     available: true,
   },
   {
+    id: 'orb-night',
+    title: 'Orb Night',
+    description: 'Daily Orbs style trivia for a group: join by PIN, 4 puzzles a set, most orbs wins',
+    icon: `${nb}/orb-night.svg`,
+    href: '/games/orb-night',
+    available: true,
+  },
+  {
     id: 'poker',
     title: "Texas Hold'em chip tracker",
     description: 'Chip tracker with multiplayer lobbies',
