@@ -443,24 +443,20 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     }
   }, [scoreModalOpen])
 
-  // Moves focus to Next right after a pick and brings the verdict and full Next button into view.
+  // Moves focus to Next right after a pick and brings it into view only if off-screen.
   useEffect(() => {
     if (!focusNextRef.current || !answered || showSummary) return
     focusNextRef.current = false
-    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const revealVerdict = (behavior: ScrollBehavior) => {
-      resultRef.current?.scrollIntoView({ block: 'nearest', behavior })
-      nextBtnRef.current?.scrollIntoView({ block: 'nearest', behavior })
-    }
     nextBtnRef.current?.focus({ preventScroll: true })
-    const raf = requestAnimationFrame(() => revealVerdict(reduced ? 'auto' : 'smooth'))
-    if (reduced) return () => cancelAnimationFrame(raf)
-    // Re-align after ww-verdict-in / height transitions settle so the full Next button stays visible on phones.
-    const timer = setTimeout(() => revealVerdict('smooth'), 240)
-    return () => {
-      cancelAnimationFrame(raf)
-      clearTimeout(timer)
-    }
+    const raf = requestAnimationFrame(() => {
+      const btn = nextBtnRef.current
+      if (!btn) return
+      const rect = btn.getBoundingClientRect()
+      if (rect.top < 0 || rect.bottom > window.innerHeight) {
+        btn.scrollIntoView({ block: 'nearest', behavior: 'auto' })
+      }
+    })
+    return () => cancelAnimationFrame(raf)
   }, [answered, roundIdx, showSummary])
 
   useEffect(() => {
@@ -1167,11 +1163,10 @@ export default function WorldWarpPlay({ puzzle }: Props) {
             ref={resultRef}
             className="ww-result"
             data-hidden={!answered || !correctChoice}
-            inert={!answered || !correctChoice || scoreModalOpen}
-            aria-hidden={!answered || !correctChoice || scoreModalOpen}
-            aria-live="polite"
+            inert={scoreModalOpen}
+            aria-hidden={scoreModalOpen ? true : undefined}
           >
-            <div>
+            <div className="ww-verdict-body" aria-hidden={!answered || !correctChoice} aria-live="polite">
               {answered && correctChoice && (
                 <>
                   <h3 title={correctChoice.title}>

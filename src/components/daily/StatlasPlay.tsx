@@ -221,8 +221,25 @@ function getCellHeights(relief: CubeRelief): Float32Array {
   if (hit) return hit
   const out = new Float32Array(HEX_CELLS.length)
   for (let i = 0; i < HEX_CELLS.length; i++) {
-    const c = HEX_CELLS[i]!.center
-    const val = sampleCubeDir(relief, c[0], c[1], c[2])
+    const cell = HEX_CELLS[i]!
+    const c = cell.center
+    const centerVal = sampleCubeDir(relief, c[0], c[1], c[2])
+    let val = centerVal
+    if (centerVal <= SEA_LEVEL) {
+      // Recovers narrow coastal peninsulas and islands whose cell center falls just offshore.
+      let sum = 0
+      let landCount = 0
+      const stride = Math.max(1, Math.floor(cell.verts.length / 3))
+      for (let k = 0; k < cell.verts.length; k += stride) {
+        const v = cell.verts[k]!
+        const sv = sampleCubeDir(relief, (c[0] + v[0]) * 0.5, (c[1] + v[1]) * 0.5, (c[2] + v[2]) * 0.5)
+        if (sv > SEA_LEVEL) {
+          sum += sv
+          landCount++
+        }
+      }
+      if (landCount >= 2) val = sum / landCount
+    }
     if (val > SEA_LEVEL) {
       out[i] = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
     }
@@ -231,14 +248,17 @@ function getCellHeights(relief: CubeRelief): Float32Array {
   return out
 }
 
-/** Applies Statlas's non-linear column lift curve matching TerrainGlobe.lift(s). */
+/** Applies Statlas's non-linear column lift curve quantized into crisp stepped relief tiers. */
 function liftStatlasHeight(h: number): number {
+  if (h <= 0.015) return 0
   const s = h * h
   const edge0 = 0.2
   const edge1 = 0.62
   const t = Math.max(0, Math.min(1, (s - edge0) / (edge1 - edge0)))
   const smooth = t * t * (3 - 2 * t)
-  return (s * (1 + 0.3 * smooth)) / 1.3
+  const curved = (s * (1 + 0.3 * smooth)) / 1.3
+  const boosted = Math.min(1, 0.08 * h + 0.92 * curved)
+  return Math.ceil(boosted * 10) / 10
 }
 
 /** Applies 5-tone violet-shadow / warm-highlight shading matching TerrainGlobe.toned(). */
@@ -300,8 +320,8 @@ function sampleOceanWave(x: number, y: number, z: number): number {
     sc = z > 0 ? x : -x
     tc = -y
   }
-  const u = 0.5 * (sc / ma + 1) * 46
-  const v = 0.5 * (tc / ma + 1) * 46
+  const u = 0.5 * (sc / ma + 1) * 34
+  const v = 0.5 * (tc / ma + 1) * 34
   const cu = Math.floor(u)
   const cv = Math.floor(v)
   const fu = u - cu
@@ -309,10 +329,11 @@ function sampleOceanWave(x: number, y: number, z: number): number {
   let h = (cu * 374761393 + cv * 668265263 + face * 1442695041) | 0
   h = ((h ^ (h >>> 13)) * 1274126177) | 0
   const r = ((h ^ (h >>> 16)) >>> 0) / 4294967296
-  if (r > 0.26) return 0
-  const cx = 0.25 + ((r * 7.3) % 0.5)
-  const cy = 0.25 + ((r * 13.7) % 0.5)
-  return Math.abs(fv - cy) < 0.14 && Math.abs(fu - cx) < 0.26 ? 1 : 0
+  if (r > 0.34) return 0
+  const cx = 0.26 + ((r * 7.3) % 0.48)
+  const cy = 0.28 + ((r * 13.7) % 0.44)
+  if (Math.abs(fv - cy) < 0.11 && Math.abs(fu - cx) < 0.26) return 1
+  return Math.abs(fv - (cy - 0.12)) < 0.08 && Math.abs(fu - (cx + 0.14)) < 0.11 ? 0.7 : 0
 }
 
 let cachedBasemap: Promise<Basemap> | null = null
@@ -734,7 +755,7 @@ function StatlasGlobe({
   const sphereBufRef = useRef<HTMLCanvasElement | null>(null)
   const sphereImgRef = useRef<ImageData | null>(null)
   const sphereKeyRef = useRef('')
-  const [size, setSize] = useState(440)
+  const [canvasBox, setCanvasBox] = useState<{ w: number; h: number }>({ w: 600, h: 440 })
   const [cam, setCam] = useState<{ front: StatlasVec3; up: StatlasVec3 }>(INITIAL_CAM)
   const camRef = useRef(cam)
   const [zoom, setZoom] = useState(1.0)
@@ -803,7 +824,7 @@ function StatlasGlobe({
 
   useEffect(() => () => cancelNorthMotion(), [cancelNorthMotion])
 
-  // Measures globe container content box so the square canvas fits cleanly without clipping during folds.
+  // Measures globe container content box so the canvas fills the available play area on resize.
   useEffect(() => {
     const el = wrapRef.current
     if (!el) return
@@ -811,10 +832,9 @@ function StatlasGlobe({
       const cs = getComputedStyle(el)
       const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
       const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
-      const w = Math.max(120, el.clientWidth - padX)
-      const h = el.clientHeight > 60 ? el.clientHeight - padY : w
-      const next = Math.max(120, Math.min(640, Math.floor(Math.min(w, h))))
-      setSize((cur) => (Math.abs(cur - next) > 1 ? next : cur))
+      const w = Math.max(120, Math.floor(el.clientWidth - padX))
+      const h = Math.max(120, Math.floor(el.clientHeight > 60 ? el.clientHeight - padY : w))
+      setCanvasBox((cur) => (Math.abs(cur.w - w) > 1 || Math.abs(cur.h - h) > 1 ? { w, h } : cur))
     }
     update()
     const observer = new ResizeObserver(update)
@@ -963,20 +983,23 @@ function StatlasGlobe({
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
+    const w = canvasBox.w
+    const h = canvasBox.h
+    const minDim = Math.min(w, h)
     const dpr = Math.min(2, window.devicePixelRatio || 1)
-    canvas.width = Math.round(size * dpr)
-    canvas.height = Math.round(size * dpr)
+    canvas.width = Math.round(w * dpr)
+    canvas.height = Math.round(h * dpr)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-    const cx = size / 2
-    const cy = size / 2
-    const radius = size * 0.39 * zoom
-    const columnExt = 0.12
+    const cx = w / 2
+    const cy = h / 2
+    const radius = minDim * 0.4 * zoom
+    const columnExt = 0.175
     const grow = growRef.current
     const basis = cameraBasis(cam.front, cam.up)
     const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
 
-    ctx.clearRect(0, 0, size, size)
+    ctx.clearRect(0, 0, w, h)
 
     // Soft cast shadow behind the globe for stronger separation off the page grid.
     const shadowGrad = ctx.createRadialGradient(
@@ -1006,16 +1029,16 @@ function StatlasGlobe({
       oceanGrad.addColorStop(0.7, '#1d2333')
       oceanGrad.addColorStop(1, '#111521')
     } else {
-      oceanGrad.addColorStop(0, '#99a2b1')
-      oceanGrad.addColorStop(0.7, '#788192')
-      oceanGrad.addColorStop(1, '#525a69')
+      oceanGrad.addColorStop(0, '#a3aec0')
+      oceanGrad.addColorStop(0.7, '#7e8aa0')
+      oceanGrad.addColorStop(1, '#586378')
     }
     ctx.fillStyle = oceanGrad
     ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2)
 
     if (relief) {
-      // Renders land + statistic colors with directional lighting at a stable resolution so fold transitions never stutter.
-      const bufSize = zoom > 1.2 ? 560 : 448
+      // Matches the sphere buffer to the rendered disc pixel grid so dithered bathymetry and wave dashes stay crisp.
+      const bufSize = Math.max(180, Math.min(560, Math.round(radius * 2)))
       const buf = (sphereBufRef.current ??= document.createElement('canvas'))
       if (buf.width !== bufSize || buf.height !== bufSize) {
         buf.width = bufSize
@@ -1035,22 +1058,23 @@ function StatlasGlobe({
           const dst = out.data
           const half = bufSize / 2
           const { front, right, up } = basis
-          const contrast = flat ? 1 : 0.92
           const oceanBands: Rgb[] = isDark
             ? [
-                [0.24, 0.29, 0.41],
+                [0.25, 0.3, 0.42],
                 [0.2, 0.25, 0.36],
-                [0.17, 0.21, 0.31],
-                [0.14, 0.18, 0.26],
-                [0.11, 0.14, 0.21],
+                [0.16, 0.2, 0.3],
+                [0.13, 0.16, 0.25],
+                [0.1, 0.13, 0.2],
               ]
             : [
-                [0.62, 0.68, 0.78],
-                [0.54, 0.6, 0.71],
-                [0.47, 0.53, 0.64],
-                [0.41, 0.47, 0.57],
-                [0.36, 0.41, 0.51],
+                [0.66, 0.72, 0.84],
+                [0.56, 0.63, 0.76],
+                [0.48, 0.55, 0.69],
+                [0.41, 0.48, 0.62],
+                [0.35, 0.41, 0.54],
               ]
+          const waveTint: Rgb = isDark ? [0.56, 0.66, 0.88] : [0.86, 0.91, 0.99]
+          const waveMix = isDark ? 0.48 : 0.72
           for (let py = 0; py < bufSize; py++) {
             const dy = (half - py) / half
             const bayerRow = (py & 3) * 4
@@ -1068,22 +1092,37 @@ function StatlasGlobe({
               const nz = dx * right[2] + dy * up[2] + dz * front[2]
               const val = sampleCubeDir(relief, nx, ny, nz)
               const ndotl = Math.max(0, dx * -0.48 + dy * 0.44 + dz * 0.76)
-              const limb = 0.78 + 0.22 * dz
+              const limb = 0.9 + 0.1 * dz
               const dither = BAYER_4X4[bayerRow + (px & 3)]!
               if (val < SEA_LEVEL) {
-                const deep = (val - SEA_LEVEL) / SEA_LEVEL + dither * 0.04
+                const deep = (val - SEA_LEVEL) / SEA_LEVEL + dither * 0.05
                 const band = deep > -0.14 ? 0 : deep > -0.38 ? 1 : deep > -0.62 ? 2 : deep > -0.8 ? 3 : 4
                 const oceanCol = oceanBands[band]!
                 const wave = sampleOceanWave(nx, ny, nz)
-                const oceanShade = (0.76 + 0.28 * ndotl) * limb + wave * (isDark ? 0.06 : 0.08)
-                dst[di] = Math.min(255, Math.round(oceanCol[0] * oceanShade * 255))
-                dst[di + 1] = Math.min(255, Math.round(oceanCol[1] * oceanShade * 255))
-                dst[di + 2] = Math.min(255, Math.round(oceanCol[2] * oceanShade * 255))
+                const shade = (0.82 + 0.22 * ndotl) * limb
+                let r = oceanCol[0] * shade
+                let g = oceanCol[1] * shade
+                let b = oceanCol[2] * shade
+                if (wave > 0) {
+                  const m = wave * waveMix
+                  r = r * (1 - m) + waveTint[0] * m
+                  g = g * (1 - m) + waveTint[1] * m
+                  b = b * (1 - m) + waveTint[2] * m
+                }
+                dst[di] = Math.min(255, Math.round(r * 255))
+                dst[di + 1] = Math.min(255, Math.round(g * 255))
+                dst[di + 2] = Math.min(255, Math.round(b * 255))
                 dst[di + 3] = 255
               } else {
                 const h = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
-                const col = interpolateRamp(ramp, h * contrast)
-                const landShade = (0.76 + 0.28 * ndotl) * limb * (flat ? 1 : 0.88)
+                const rawCol = interpolateRamp(ramp, h)
+                const col: Rgb = [
+                  Math.round(rawCol[0] * 11) / 11,
+                  Math.round(rawCol[1] * 11) / 11,
+                  Math.round(rawCol[2] * 11) / 11,
+                ]
+                const ao = flat || h <= 0.015 ? 1 : 0.84
+                const landShade = (0.84 + 0.2 * ndotl) * limb * ao
                 dst[di] = Math.min(255, Math.round(col[0] * landShade * 255))
                 dst[di + 1] = Math.min(255, Math.round(col[1] * landShade * 255))
                 dst[di + 2] = Math.min(255, Math.round(col[2] * landShade * 255))
@@ -1094,25 +1133,30 @@ function StatlasGlobe({
           bctx.putImageData(out, 0, 0)
           sphereKeyRef.current = cacheKey
         }
+        const prevSmooth = ctx.imageSmoothingEnabled
+        ctx.imageSmoothingEnabled = false
         ctx.drawImage(buf, cx - radius, cy - radius, radius * 2, radius * 2)
+        ctx.imageSmoothingEnabled = prevSmooth
       }
     } else if (basemap?.land) {
       ctx.fillStyle = rgbCss(ramp[0]!)
       fillSpherePolygons(ctx, basemap.land.coordinates, basis, cx, cy, radius)
       if (basemap.lakes) {
-        ctx.fillStyle = isDark ? '#1d2333' : '#788192'
+        ctx.fillStyle = isDark ? '#1d2333' : '#7e8aa0'
         fillSpherePolygons(ctx, basemap.lakes.coordinates, basis, cx, cy, radius)
       }
     }
 
     if (showBorders && basemap) {
-      ctx.lineWidth = Math.max(0.95, 1.05 * Math.sqrt(zoom))
-      if (basemap.coast) {
-        ctx.strokeStyle = isDark ? 'rgba(226, 222, 255, 0.44)' : 'rgba(20, 16, 50, 0.48)'
+      const borderWidth = Math.max(0.6, 0.78 * Math.sqrt(zoom))
+      if (!relief && basemap.coast) {
+        ctx.lineWidth = borderWidth
+        ctx.strokeStyle = isDark ? 'rgba(226, 222, 255, 0.34)' : 'rgba(29, 24, 56, 0.32)'
         drawSphereLines(ctx, basemap.coast.coordinates, basis, cx, cy, radius)
       }
       if (basemap.borders) {
-        ctx.strokeStyle = isDark ? 'rgba(236, 232, 255, 0.62)' : 'rgba(20, 16, 50, 0.62)'
+        ctx.lineWidth = borderWidth
+        ctx.strokeStyle = isDark ? 'rgba(224, 218, 255, 0.38)' : 'rgba(29, 24, 56, 0.34)'
         drawSphereLines(ctx, basemap.borders.coordinates, basis, cx, cy, radius)
       }
     }
@@ -1134,7 +1178,7 @@ function StatlasGlobe({
       const margin = radius * (columnExt + 0.08)
       for (let i = 0; i < HEX_CELLS.length; i++) {
         const h = cellHeights[i]!
-        if (h <= 0.008) continue
+        if (h <= 0.015) continue
         const cell = HEX_CELLS[i]!
         const c = cell.center
         const vz = c[0] * front[0] + c[1] * front[1] + c[2] * front[2]
@@ -1144,7 +1188,7 @@ function StatlasGlobe({
         if (zoom > 1.05) {
           const sx = cx + vx * radius
           const sy = cy - vy * radius
-          if (sx < -margin || sx > size + margin || sy < -margin || sy > size + margin) continue
+          if (sx < -margin || sx > w + margin || sy < -margin || sy > h + margin) continue
         }
         const waveSeed = Math.max(0, Math.min(1, 0.65 * (vx * 0.5 + 0.5) + 0.35 * cell.rand))
         const f = Math.max(0, Math.min(1, grow * 2.2 - waveSeed * 1.2))
@@ -1153,9 +1197,9 @@ function StatlasGlobe({
         if (colH > 0.003) cols.push({ cell, vz, h, colH })
       }
       cols.sort((a, b) => a.vz - b.vz)
-      const capOutline = isDark ? 'rgba(240, 236, 255, 0.16)' : 'rgba(20, 16, 50, 0.16)'
-      const wallOutline = isDark ? 'rgba(13, 10, 28, 0.28)' : 'rgba(20, 16, 50, 0.18)'
-      const outlineW = Math.max(0.5, Math.min(0.85, radius * 0.004))
+      const capOutline = isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(20, 16, 50, 0.28)'
+      const wallOutline = isDark ? 'rgba(8, 6, 20, 0.44)' : 'rgba(15, 11, 36, 0.36)'
+      const outlineW = Math.max(0.55, Math.min(0.9, radius * 0.0045))
       const baseX: number[] = []
       const baseY: number[] = []
       const topX: number[] = []
@@ -1183,11 +1227,11 @@ function StatlasGlobe({
 
         const rawRgb = interpolateRamp(ramp, h)
         const quantRgb: Rgb = [
-          Math.round(rawRgb[0] * 11) / 11,
-          Math.round(rawRgb[1] * 11) / 11,
-          Math.round(rawRgb[2] * 11) / 11,
+          Math.round(rawRgb[0] * 9) / 9,
+          Math.round(rawRgb[1] * 9) / 9,
+          Math.round(rawRgb[2] * 9) / 9,
         ]
-        const wallBase: Rgb = [quantRgb[0] * 0.78, quantRgb[1] * 0.78, quantRgb[2] * 0.8]
+        const wallBase: Rgb = [quantRgb[0] * 0.72, quantRgb[1] * 0.7, quantRgb[2] * 0.78]
 
         // Draws only camera-facing side walls using 2D screen-space quad orientation.
         ctx.lineWidth = outlineW
@@ -1204,8 +1248,16 @@ function StatlasGlobe({
           const wvy = wn[0] * up[0] + wn[1] * up[1] + wn[2] * up[2]
           const wvz = wn[0] * front[0] + wn[1] * front[1] + wn[2] * front[2]
           const lit = wvx * -0.62 + wvy * 0.62 + wvz * 0.48
-          const wallTone = lit > 0.12 ? 0.36 : lit > -0.25 ? 0.18 : 0.04
-          const wallRgb = toneStatlasColor(wallBase, wallTone, isDark)
+          const wallRgb: Rgb =
+            lit > 0.12
+              ? toneStatlasColor(wallBase, 0.3, isDark)
+              : lit > -0.25
+                ? toneStatlasColor(wallBase, 0.08, isDark)
+                : [
+                    wallBase[0] * 0.34 + (isDark ? 0.04 : 0.06),
+                    wallBase[1] * 0.3 + (isDark ? 0.03 : 0.05),
+                    wallBase[2] * 0.44 + (isDark ? 0.1 : 0.14),
+                  ]
           ctx.beginPath()
           ctx.moveTo(baseX[k]!, baseY[k]!)
           ctx.lineTo(baseX[k2]!, baseY[k2]!)
@@ -1217,8 +1269,8 @@ function StatlasGlobe({
           ctx.stroke()
         }
 
-        // Crisp flat hexagonal/pentagonal top cap clearly brighter than shaded side walls.
-        const capRgb = toneStatlasColor(quantRgb, 0.84, isDark)
+        // Crisp flat hexagonal/pentagonal top cap preserving full ramp saturation against shaded sidewalls.
+        const capRgb = toneStatlasColor(quantRgb, 0.5, isDark)
         ctx.beginPath()
         ctx.moveTo(topX[0]!, topY[0]!)
         for (let k = 1; k < m; k++) ctx.lineTo(topX[k]!, topY[k]!)
@@ -1230,7 +1282,7 @@ function StatlasGlobe({
         ctx.stroke()
       }
 
-      // Drapes country borders atop raised columns so countries stay readable against height.
+      // Drapes thin, non-competing country borders atop raised columns with a subtle halo for contrast over deep peaks.
       if (showBorders && basemap?.borders) {
         const scaleAt = (x: number, y: number, z: number) => {
           const val = sampleCubeDir(relief, x, y, z)
@@ -1240,12 +1292,15 @@ function StatlasGlobe({
         }
         ctx.lineJoin = 'round'
         ctx.lineCap = 'round'
-        ctx.lineWidth = Math.max(1.05, 1.2 * Math.sqrt(zoom))
-        ctx.strokeStyle = isDark ? 'rgba(244, 240, 255, 0.82)' : 'rgba(20, 16, 50, 0.78)'
+        ctx.lineWidth = Math.max(1.25, 1.45 * Math.sqrt(zoom))
+        ctx.strokeStyle = isDark ? 'rgba(15, 11, 32, 0.45)' : 'rgba(245, 244, 255, 0.42)'
+        drawSphereLines(ctx, basemap.borders.coordinates, basis, cx, cy, radius, scaleAt)
+        ctx.lineWidth = Math.max(0.65, 0.78 * Math.sqrt(zoom))
+        ctx.strokeStyle = isDark ? 'rgba(255, 207, 77, 0.6)' : 'rgba(29, 24, 56, 0.46)'
         drawSphereLines(ctx, basemap.borders.coordinates, basis, cx, cy, radius, scaleAt)
       }
     }
-  }, [basemap, cam, drawTick, flat, ramp, relief, showBorders, size, statId, zoom])
+  }, [basemap, cam, canvasBox, drawTick, flat, ramp, relief, showBorders, statId, zoom])
 
   const centerCoords = vec3ToLatLon(cam.front)
   const rollDeg = (statlasNorthRoll(cam.front, cam.up) * 180) / Math.PI
@@ -1314,7 +1369,7 @@ function StatlasGlobe({
           data-center-lon={centerCoords.lon.toFixed(2)}
           data-zoom={zoom.toFixed(3)}
           data-roll-deg={rollDeg.toFixed(2)}
-          className="cursor-grab touch-none rounded-full active:cursor-grabbing"
+          className="cursor-grab touch-none active:cursor-grabbing"
           onPointerDown={(e) => {
             if (e.button !== 0 && e.pointerType === 'mouse') return
             cancelNorthMotion()
@@ -1336,8 +1391,8 @@ function StatlasGlobe({
                   front: camRef.current.front,
                   up: camRef.current.up,
                   zoom: zoomRef.current,
-                  width: rect.width || size,
-                  height: rect.height || size,
+                  width: rect.width || canvasBox.w,
+                  height: rect.height || canvasBox.h,
                   moved: { x: old.x - rect.left, y: old.y - rect.top },
                   to: { x: e.clientX - rect.left, y: e.clientY - rect.top },
                   other: { x: other.x - rect.left, y: other.y - rect.top },
@@ -1353,7 +1408,10 @@ function StatlasGlobe({
             } else if (pointersRef.current.size === 1) {
               const dx = e.clientX - old.x
               const dy = e.clientY - old.y
-              const radius = Math.max(40, (rect.width || size) * 0.39 * zoomRef.current)
+              const radius = Math.max(
+                40,
+                Math.min(rect.width || canvasBox.w, rect.height || canvasBox.h) * 0.4 * zoomRef.current,
+              )
               const nextCam = orbitStatlasCamera(camRef.current.front, camRef.current.up, dx / radius, dy / radius)
               camRef.current = nextCam
               setCam(nextCam)

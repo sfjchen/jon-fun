@@ -652,26 +652,50 @@ test('archiveWorldWarp keeps maps for a day the catalog cannot resolve yet and b
   }
 })
 
-test('archiveWorldWarp resolves expansion trade, urban, speakers, and collections facts via loadExpansion', async () => {
-  const { facts, factIds, todayRounds, mapsByRound, countryMeta } = makeBookAndMaps()
+test('archiveWorldWarp resolves expansion trade, urban, speakers, and collections facts as answers and distractors and retries from pending maps', async () => {
+  const { facts, factIds, todayRounds, mapsByRound, countryMeta } = makeBookAndMaps([0, 1, 2, 3, 2])
   const codes = Object.keys(countryMeta)
   const tradeBaseFact = { ...facts[0]!, id: 'baci-exports-0101', title: 'Total export value: live horses' }
   const expandedIds = [...factIds]
+  // Round 0 answer: trade (index 0); Round 1 answer: urban (index 5); Round 2 answer: speakers (index 10); Round 3 answer: collections (index 15).
+  // Remaining expansion facts act as distractors across rounds 0..3.
   expandedIds[0] = 'trade-0-europe-baci-exports-0101'
   expandedIds[1] = 'cities-foreign'
   expandedIds[2] = 'speakers-bg'
   expandedIds[3] = 'wca-blindfolded'
+  expandedIds[5] = 'cities-density'
+  expandedIds[6] = 'trade-1-world-baci-exports-0101'
+  expandedIds[10] = 'speakers-fr'
+  expandedIds[11] = 'wca-333'
+  expandedIds[15] = 'wca-444'
+  expandedIds[14] = 'speakers-es'
 
-  const baseBook = { facts: [tradeBaseFact, ...facts.slice(4)] }
+  const baseBook = {
+    facts: [tradeBaseFact, facts[4]!, facts[7]!, facts[8]!, facts[9]!, facts[12]!, facts[13]!, ...facts.slice(16)],
+  }
   const expansion = {
     trade: {
       ids: codes,
-      markets: { europe: 'Europe' },
-      rows: [['baci-exports-0101', 0, 'europe', codes.map((c) => facts[0]!.values[c]!)]],
+      markets: { europe: 'Europe', world: 'World' },
+      rows: [
+        ['baci-exports-0101', 0, 'europe', codes.map((c) => facts[0]!.values[c]!)],
+        ['baci-exports-0101', 1, 'world', codes.map((c) => facts[6]!.values[c]!)],
+      ],
     },
-    urban: [{ ...facts[1]!, id: 'cities-foreign', topic: undefined }],
-    speakers: [{ ...facts[2]!, id: 'speakers-bg', topic: 'Language and religion', period: { kind: 'cldr' } }],
-    collections: [{ ...facts[3]!, id: 'wca-blindfolded', topic: 'Contests and prizes' }],
+    urban: [
+      { ...facts[1]!, id: 'cities-foreign', topic: undefined },
+      { ...facts[5]!, id: 'cities-density', topic: undefined },
+    ],
+    speakers: [
+      { ...facts[2]!, id: 'speakers-bg', topic: 'Language and religion', period: { kind: 'cldr' } },
+      { ...facts[10]!, id: 'speakers-fr', topic: 'Language and religion', period: { kind: 'cldr' } },
+      { ...facts[14]!, id: 'speakers-es', topic: 'Language and religion', period: { kind: 'cldr' } },
+    ],
+    collections: [
+      { ...facts[3]!, id: 'wca-blindfolded', topic: 'Contests and prizes' },
+      { ...facts[11]!, id: 'wca-333', topic: 'Contests and prizes' },
+      { ...facts[15]!, id: 'wca-444', topic: 'Contests and prizes' },
+    ],
   }
 
   const expandedBook = expandWorldWarpBook(baseBook, expansion, expandedIds) as {
@@ -681,16 +705,43 @@ test('archiveWorldWarp resolves expansion trade, urban, speakers, and collection
     expandedBook.facts.find((f) => f.id === 'trade-0-europe-baci-exports-0101')?.title,
     'Live horses exports to Europe',
   )
+  assert.equal(
+    expandedBook.facts.find((f) => f.id === 'trade-1-world-baci-exports-0101')?.title,
+    'Live horses imports worldwide',
+  )
   assert.equal(expandedBook.facts.find((f) => f.id === 'cities-foreign')?.topic, 'People and cities')
 
   const cwd = process.cwd()
   const dir = mkdtempSync(path.join(tmpdir(), 'world-warp-exp-'))
   process.chdir(dir)
   try {
+    const file = (name: string) => path.join(dir, '.publisher-editions/world-warp', name)
+    let expansionAvailable = false
     let calls = 0
+    await assert.rejects(
+      archiveWorldWarp({
+        day: '2026-12-25',
+        daily: { facts: expandedIds, today: { day: '2026-12-25', rounds: todayRounds } },
+        countryMeta,
+        book: baseBook,
+        loadMaps: async () => mapsByRound,
+        loadExpansion: async () => {
+          calls += 1
+          if (!expansionAvailable) throw new Error('Expansion catalog unavailable')
+          return expansion
+        },
+      }),
+      /Expansion catalog unavailable/,
+    )
+    assert.equal(calls, 1)
+    assert.equal(existsSync(file('2026-12-25.pending')), true)
+    assert.equal(existsSync(file('2026-12-25.json')), false)
+
+    // Subsequent day succeeds and finishes the pending day from its saved maps without reloading 2026-12-25 maps.
+    expansionAvailable = true
     await archiveWorldWarp({
-      day: '2026-12-25',
-      daily: { facts: expandedIds, today: { day: '2026-12-25', rounds: todayRounds } },
+      day: '2026-12-26',
+      daily: { facts: expandedIds, today: { day: '2026-12-26', rounds: todayRounds } },
       countryMeta,
       book: baseBook,
       loadMaps: async () => mapsByRound,
@@ -699,9 +750,22 @@ test('archiveWorldWarp resolves expansion trade, urban, speakers, and collection
         return expansion
       },
     })
-    assert.equal(calls, 1)
-    assert.equal(existsSync(path.join(dir, '.publisher-editions/world-warp/2026-12-25.json')), true)
-    assert.equal(existsSync(path.join(dir, '.publisher-editions/world-warp/2026-12-25.pending')), false)
+    assert.equal(calls, 2)
+    assert.equal(existsSync(file('2026-12-25.json')), true)
+    assert.equal(existsSync(file('2026-12-25.pending')), false)
+    assert.equal(existsSync(file('2026-12-26.json')), true)
+
+    const puzzle = await worldWarpForDay('2026-12-25')
+    assert.ok(puzzle)
+    assert.deepEqual(
+      puzzle.rounds.map((r) => r.choices[r.correctIndex]?.id),
+      ['trade-0-europe-baci-exports-0101', 'cities-density', 'speakers-fr', 'wca-444', 'fact-4-2'],
+    )
+    assert.deepEqual(replayWorldWarp(puzzle.rounds, [0, 1, 2, 3, 2]), {
+      score: 5,
+      correctCount: 5,
+      results: [true, true, true, true, true],
+    })
   } finally {
     process.chdir(cwd)
     rmSync(dir, { recursive: true, force: true })
