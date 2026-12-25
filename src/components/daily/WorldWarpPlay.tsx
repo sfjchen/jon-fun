@@ -182,6 +182,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     rafId: number
     prepared: WorldWarpMorphItem[] | null
   }>({ roundNum: -1, progress: 0, rafId: 0, prepared: null })
+  const resultRef = useRef<HTMLDivElement | null>(null)
   const nextBtnRef = useRef<HTMLButtonElement | null>(null)
   const modalRef = useRef<HTMLDivElement | null>(null)
   const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null)
@@ -384,6 +385,8 @@ export default function WorldWarpPlay({ puzzle }: Props) {
       if (window.scrollY > 0) window.scrollTo({ top: 0, behavior })
       const main = mapPanelRef.current?.closest('main')
       if (main && main.scrollTop > 0) main.scrollTo({ top: 0, behavior })
+      const shell = main?.parentElement
+      if (shell && shell.scrollTop > 0) shell.scrollTo({ top: 0, behavior })
     })
   }, [])
 
@@ -408,9 +411,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     if (!scoreModalOpen) return
     const prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const scoreBtn = scoreBtnRef.current
-    const raf = requestAnimationFrame(() => {
-      modalCloseBtnRef.current?.focus({ preventScroll: true })
-    })
+    modalCloseBtnRef.current?.focus({ preventScroll: true })
     const onTrap = (e: KeyboardEvent) => {
       if (e.key !== 'Tab') return
       const modal = modalRef.current
@@ -433,7 +434,6 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     }
     document.addEventListener('keydown', onTrap)
     return () => {
-      cancelAnimationFrame(raf)
       document.removeEventListener('keydown', onTrap)
       if (scoreBtn?.isConnected) {
         scoreBtn.focus({ preventScroll: true })
@@ -443,13 +443,24 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     }
   }, [scoreModalOpen])
 
-  // Moves focus to Next right after a pick, matching the publisher verdict behavior.
+  // Moves focus to Next right after a pick and brings the verdict and full Next button into view.
   useEffect(() => {
     if (!focusNextRef.current || !answered || showSummary) return
     focusNextRef.current = false
     const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const revealVerdict = (behavior: ScrollBehavior) => {
+      resultRef.current?.scrollIntoView({ block: 'nearest', behavior })
+      nextBtnRef.current?.scrollIntoView({ block: 'nearest', behavior })
+    }
     nextBtnRef.current?.focus({ preventScroll: true })
-    nextBtnRef.current?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
+    const raf = requestAnimationFrame(() => revealVerdict(reduced ? 'auto' : 'smooth'))
+    if (reduced) return () => cancelAnimationFrame(raf)
+    // Re-align after ww-verdict-in / height transitions settle so the full Next button stays visible on phones.
+    const timer = setTimeout(() => revealVerdict('smooth'), 240)
+    return () => {
+      cancelAnimationFrame(raf)
+      clearTimeout(timer)
+    }
   }, [answered, roundIdx, showSummary])
 
   useEffect(() => {
@@ -746,7 +757,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
 
   return (
     <div className={`ww-stage${showSummary ? ' ww-summary' : answered ? ' ww-answered' : ' ww-playing'}`}>
-      <div className="ww-topbar">
+      <div className="ww-topbar" inert={scoreModalOpen} aria-hidden={scoreModalOpen ? true : undefined}>
         <div className="ww-rounds-track" aria-label="Rounds">
           {puzzle.rounds.map((r, i) => {
             const p = picks[i]
@@ -782,7 +793,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
         </div>
       </div>
 
-      <div className="ww-header">
+      <div className="ww-header" inert={scoreModalOpen} aria-hidden={scoreModalOpen ? true : undefined}>
         <div className="ww-prompt">
           <span className="ww-kicker">
             {showSummary
@@ -810,6 +821,8 @@ export default function WorldWarpPlay({ puzzle }: Props) {
           <div
             ref={mapPanelRef}
             className="ww-map-panel"
+            inert={scoreModalOpen}
+            aria-hidden={scoreModalOpen ? true : undefined}
             onPointerLeave={(e) => {
               if (e.pointerType !== 'touch' && !dragRef.current) {
                 setHoveredCountry(null)
@@ -1068,7 +1081,12 @@ export default function WorldWarpPlay({ puzzle }: Props) {
             )}
           </div>
 
-          <div className="ww-legend" aria-label="Map color legend">
+          <div
+            className="ww-legend"
+            aria-label="Map color legend"
+            inert={scoreModalOpen}
+            aria-hidden={scoreModalOpen ? true : undefined}
+          >
             {LEGEND_ITEMS.map((item) => (
               <span key={item.label}>
                 <i style={{ background: item.colorVar }} />
@@ -1077,7 +1095,13 @@ export default function WorldWarpPlay({ puzzle }: Props) {
             ))}
           </div>
 
-          <div className="ww-options" role="group" aria-label="Choose the fact behind this map">
+          <div
+            className="ww-options"
+            role="group"
+            aria-label="Choose the fact behind this map"
+            inert={scoreModalOpen}
+            aria-hidden={scoreModalOpen ? true : undefined}
+          >
             {round.choices.map((choice, idx) => {
               const isPicked = currentPick === idx
               const isCorrect = idx === round.correctIndex
@@ -1140,10 +1164,11 @@ export default function WorldWarpPlay({ puzzle }: Props) {
           </div>
 
           <div
+            ref={resultRef}
             className="ww-result"
             data-hidden={!answered || !correctChoice}
-            inert={!answered || !correctChoice}
-            aria-hidden={!answered || !correctChoice}
+            inert={!answered || !correctChoice || scoreModalOpen}
+            aria-hidden={!answered || !correctChoice || scoreModalOpen}
             aria-live="polite"
           >
             <div>
@@ -1211,7 +1236,7 @@ export default function WorldWarpPlay({ puzzle }: Props) {
       )}
 
       {showSummary && (
-        <div className="ww-summary-card">
+        <div className="ww-summary-card" inert={scoreModalOpen} aria-hidden={scoreModalOpen ? true : undefined}>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <div className="ww-kicker">{correctCount === WORLD_WARP_ROUNDS ? 'All correct' : 'Daily summary'}</div>

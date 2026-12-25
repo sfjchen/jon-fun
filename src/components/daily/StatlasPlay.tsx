@@ -55,28 +55,265 @@ type CubeRelief = {
   faces: Uint8Array[]
 }
 
-type SamplePoint = {
-  x: number
-  y: number
-  z: number
+type HexCell = {
+  center: StatlasVec3
+  verts: StatlasVec3[]
+  edgeNormals: StatlasVec3[]
   rand: number
 }
 
-const SAMPLE_POINTS: SamplePoint[] = (() => {
-  const count = 20000
-  const golden = Math.PI * (3 - Math.sqrt(5))
-  const out: SamplePoint[] = []
-  for (let i = 0; i < count; i++) {
-    const y = 1 - (i / (count - 1)) * 2
-    const r = Math.sqrt(Math.max(0, 1 - y * y))
-    const theta = golden * i
-    const x = Math.cos(theta) * r
-    const z = Math.sin(theta) * r
-    const hash = Math.sin(i * 12.9898 + 78.233) * 43758.5453
-    out.push({ x, y, z, rand: hash - Math.floor(hash) })
+const BAYER_4X4 = [
+  -0.46875, 0.03125, -0.34375, 0.15625, 0.28125, -0.21875, 0.40625, -0.09375, -0.28125, 0.21875, -0.40625, 0.09375,
+  0.46875, -0.03125, 0.34375, -0.15625,
+]
+
+/** Builds a seamlessly tiling geodesic hex/pentagon grid over the unit sphere by taking the dual of a subdivided icosahedron. */
+function buildGeodesicHexGrid(freq: number): HexCell[] {
+  const phi = (1 + Math.sqrt(5)) / 2
+  const rawVerts: StatlasVec3[] = [
+    [-1, phi, 0],
+    [1, phi, 0],
+    [-1, -phi, 0],
+    [1, -phi, 0],
+    [0, -1, phi],
+    [0, 1, phi],
+    [0, -1, -phi],
+    [0, 1, -phi],
+    [phi, 0, -1],
+    [phi, 0, 1],
+    [-phi, 0, -1],
+    [-phi, 0, 1],
+  ].map((v) => unitVec3(v as StatlasVec3))
+  const icoFaces: [number, number, number][] = [
+    [0, 11, 5],
+    [0, 5, 1],
+    [0, 1, 7],
+    [0, 7, 10],
+    [0, 10, 11],
+    [1, 5, 9],
+    [5, 11, 4],
+    [11, 10, 2],
+    [10, 7, 6],
+    [7, 1, 8],
+    [3, 9, 4],
+    [3, 4, 2],
+    [3, 2, 6],
+    [3, 6, 8],
+    [3, 8, 9],
+    [4, 9, 5],
+    [2, 4, 11],
+    [6, 2, 10],
+    [8, 6, 7],
+    [9, 8, 1],
+  ]
+
+  const verts: StatlasVec3[] = []
+  const vertMap = new Map<string, number>()
+  const addVert = (p: StatlasVec3): number => {
+    const u = unitVec3(p)
+    const key = `${Math.round(u[0] * 1e5)},${Math.round(u[1] * 1e5)},${Math.round(u[2] * 1e5)}`
+    const hit = vertMap.get(key)
+    if (hit !== undefined) return hit
+    const idx = verts.length
+    verts.push(u)
+    vertMap.set(key, idx)
+    return idx
   }
+
+  const tris: [number, number, number][] = []
+  for (const [ia, ib, ic] of icoFaces) {
+    const a = rawVerts[ia]!
+    const b = rawVerts[ib]!
+    const c = rawVerts[ic]!
+    const grid: number[][] = []
+    for (let i = 0; i <= freq; i++) {
+      const row: number[] = []
+      for (let j = 0; j <= freq - i; j++) {
+        const k = freq - i - j
+        row.push(
+          addVert([
+            (a[0] * i + b[0] * j + c[0] * k) / freq,
+            (a[1] * i + b[1] * j + c[1] * k) / freq,
+            (a[2] * i + b[2] * j + c[2] * k) / freq,
+          ]),
+        )
+      }
+      grid.push(row)
+    }
+    for (let i = 0; i < freq; i++) {
+      for (let j = 0; j < freq - i; j++) {
+        const v0 = grid[i]![j]!
+        const v1 = grid[i + 1]![j]!
+        const v2 = grid[i]![j + 1]!
+        tris.push([v0, v1, v2])
+        if (i + j + 1 < freq) {
+          const v3 = grid[i + 1]![j + 1]!
+          tris.push([v1, v3, v2])
+        }
+      }
+    }
+  }
+
+  const triCenters: StatlasVec3[] = tris.map(([i0, i1, i2]) => {
+    const p0 = verts[i0]!
+    const p1 = verts[i1]!
+    const p2 = verts[i2]!
+    return unitVec3([p0[0] + p1[0] + p2[0], p0[1] + p1[1] + p2[1], p0[2] + p1[2] + p2[2]])
+  })
+
+  const adj: number[][] = Array.from({ length: verts.length }, () => [])
+  for (let t = 0; t < tris.length; t++) {
+    const [i0, i1, i2] = tris[t]!
+    adj[i0]!.push(t)
+    adj[i1]!.push(t)
+    adj[i2]!.push(t)
+  }
+
+  return verts.map((center, idx) => {
+    const ref: StatlasVec3 = Math.abs(center[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]
+    const t1 = unitVec3([
+      ref[1] * center[2] - ref[2] * center[1],
+      ref[2] * center[0] - ref[0] * center[2],
+      ref[0] * center[1] - ref[1] * center[0],
+    ])
+    const t2: StatlasVec3 = [
+      center[1] * t1[2] - center[2] * t1[1],
+      center[2] * t1[0] - center[0] * t1[2],
+      center[0] * t1[1] - center[1] * t1[0],
+    ]
+    const ordered = adj[idx]!.map((ti) => {
+      const p = triCenters[ti]!
+      const dx = p[0] - center[0]
+      const dy = p[1] - center[1]
+      const dz = p[2] - center[2]
+      const ang = Math.atan2(dx * t2[0] + dy * t2[1] + dz * t2[2], dx * t1[0] + dy * t1[1] + dz * t1[2])
+      return { p, ang }
+    })
+      .sort((a, b) => a.ang - b.ang)
+      .map((item) => item.p)
+
+    const edgeNormals = ordered.map((p, k) => {
+      const q = ordered[(k + 1) % ordered.length]!
+      const ex = q[0] - p[0]
+      const ey = q[1] - p[1]
+      const ez = q[2] - p[2]
+      const nx = ey * center[2] - ez * center[1]
+      const ny = ez * center[0] - ex * center[2]
+      const nz = ex * center[1] - ey * center[0]
+      const n = unitVec3([nx, ny, nz])
+      const mx = (p[0] + q[0]) * 0.5 - center[0]
+      const my = (p[1] + q[1]) * 0.5 - center[1]
+      const mz = (p[2] + q[2]) * 0.5 - center[2]
+      return n[0] * mx + n[1] * my + n[2] * mz >= 0 ? n : ([-n[0], -n[1], -n[2]] as StatlasVec3)
+    })
+
+    const hash = Math.sin(idx * 12.9898 + 78.233) * 43758.5453
+    return { center, verts: ordered, edgeNormals, rand: hash - Math.floor(hash) }
+  })
+}
+
+const HEX_CELLS: HexCell[] = buildGeodesicHexGrid(18)
+const cellHeightsCache = new WeakMap<CubeRelief, Float32Array>()
+
+/** Computes and caches the normalized elevation [0..1] for each geodesic hex cell of a relief cube map. */
+function getCellHeights(relief: CubeRelief): Float32Array {
+  const hit = cellHeightsCache.get(relief)
+  if (hit) return hit
+  const out = new Float32Array(HEX_CELLS.length)
+  for (let i = 0; i < HEX_CELLS.length; i++) {
+    const c = HEX_CELLS[i]!.center
+    const val = sampleCubeDir(relief, c[0], c[1], c[2])
+    if (val > SEA_LEVEL) {
+      out[i] = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
+    }
+  }
+  cellHeightsCache.set(relief, out)
   return out
-})()
+}
+
+/** Applies Statlas's non-linear column lift curve matching TerrainGlobe.lift(s). */
+function liftStatlasHeight(h: number): number {
+  const s = h * h
+  const edge0 = 0.2
+  const edge1 = 0.62
+  const t = Math.max(0, Math.min(1, (s - edge0) / (edge1 - edge0)))
+  const smooth = t * t * (3 - 2 * t)
+  return (s * (1 + 0.3 * smooth)) / 1.3
+}
+
+/** Applies 5-tone violet-shadow / warm-highlight shading matching TerrainGlobe.toned(). */
+function toneStatlasColor(c: Rgb, t: number, isDark: boolean): Rgb {
+  const band = Math.min(4, Math.max(0, Math.floor(t * 5)))
+  if (band === 0) {
+    const shadow: Rgb = isDark ? [0.11, 0.08, 0.25] : [0.2, 0.15, 0.42]
+    return [
+      c[0] * 0.54 * 0.7 + shadow[0] * 0.3,
+      c[1] * 0.54 * 0.7 + shadow[1] * 0.3,
+      c[2] * 0.54 * 0.7 + shadow[2] * 0.3,
+    ]
+  }
+  if (band === 1) {
+    const shadow: Rgb = isDark ? [0.16, 0.12, 0.34] : [0.24, 0.2, 0.48]
+    return [
+      c[0] * 0.76 * 0.84 + shadow[0] * 0.16,
+      c[1] * 0.76 * 0.84 + shadow[1] * 0.16,
+      c[2] * 0.76 * 0.84 + shadow[2] * 0.16,
+    ]
+  }
+  if (band === 2) return c
+  if (band === 3) {
+    return [
+      Math.min(1, c[0] * 1.07 * 0.9 + 0.1),
+      Math.min(1, c[1] * 1.07 * 0.9 + 0.096),
+      Math.min(1, c[2] * 1.07 * 0.9 + 0.072),
+    ]
+  }
+  return [
+    Math.min(1, c[0] * 1.14 * 0.78 + 0.22),
+    Math.min(1, c[1] * 1.14 * 0.78 + 0.213),
+    Math.min(1, c[2] * 1.14 * 0.78 + 0.172),
+  ]
+}
+
+/** Computes a deterministic sphere-space wave highlight in [0, 1] for textured ocean cells. */
+function sampleOceanWave(x: number, y: number, z: number): number {
+  const ax = Math.abs(x)
+  const ay = Math.abs(y)
+  const az = Math.abs(z)
+  let face = 0
+  let sc = 0
+  let tc = 0
+  let ma = 1
+  if (ax >= ay && ax >= az) {
+    ma = ax || 1
+    face = x > 0 ? 0 : 1
+    sc = x > 0 ? -z : z
+    tc = -y
+  } else if (ay >= az) {
+    ma = ay || 1
+    face = y > 0 ? 2 : 3
+    sc = x
+    tc = y > 0 ? z : -z
+  } else {
+    ma = az || 1
+    face = z > 0 ? 4 : 5
+    sc = z > 0 ? x : -x
+    tc = -y
+  }
+  const u = 0.5 * (sc / ma + 1) * 46
+  const v = 0.5 * (tc / ma + 1) * 46
+  const cu = Math.floor(u)
+  const cv = Math.floor(v)
+  const fu = u - cu
+  const fv = v - cv
+  let h = (cu * 374761393 + cv * 668265263 + face * 1442695041) | 0
+  h = ((h ^ (h >>> 13)) * 1274126177) | 0
+  const r = ((h ^ (h >>> 16)) >>> 0) / 4294967296
+  if (r > 0.26) return 0
+  const cx = 0.25 + ((r * 7.3) % 0.5)
+  const cy = 0.25 + ((r * 13.7) % 0.5)
+  return Math.abs(fv - cy) < 0.14 && Math.abs(fu - cx) < 0.26 ? 1 : 0
+}
 
 let cachedBasemap: Promise<Basemap> | null = null
 let cachedSeaFaces: Promise<CubeRelief> | null = null
@@ -734,7 +971,7 @@ function StatlasGlobe({
     const cx = size / 2
     const cy = size / 2
     const radius = size * 0.39 * zoom
-    const columnExt = 0.21
+    const columnExt = 0.12
     const grow = growRef.current
     const basis = cameraBasis(cam.front, cam.up)
     const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
@@ -798,10 +1035,25 @@ function StatlasGlobe({
           const dst = out.data
           const half = bufSize / 2
           const { front, right, up } = basis
-          const oceanBase: Rgb = isDark ? [0.14, 0.17, 0.25] : [0.47, 0.51, 0.58]
           const contrast = flat ? 1 : 0.92
+          const oceanBands: Rgb[] = isDark
+            ? [
+                [0.24, 0.29, 0.41],
+                [0.2, 0.25, 0.36],
+                [0.17, 0.21, 0.31],
+                [0.14, 0.18, 0.26],
+                [0.11, 0.14, 0.21],
+              ]
+            : [
+                [0.62, 0.68, 0.78],
+                [0.54, 0.6, 0.71],
+                [0.47, 0.53, 0.64],
+                [0.41, 0.47, 0.57],
+                [0.36, 0.41, 0.51],
+              ]
           for (let py = 0; py < bufSize; py++) {
             const dy = (half - py) / half
+            const bayerRow = (py & 3) * 4
             for (let px = 0; px < bufSize; px++) {
               const dx = (px - half) / half
               const rho2 = dx * dx + dy * dy
@@ -816,17 +1068,22 @@ function StatlasGlobe({
               const nz = dx * right[2] + dy * up[2] + dz * front[2]
               const val = sampleCubeDir(relief, nx, ny, nz)
               const ndotl = Math.max(0, dx * -0.48 + dy * 0.44 + dz * 0.76)
-              const limb = 0.72 + 0.28 * dz
+              const limb = 0.78 + 0.22 * dz
+              const dither = BAYER_4X4[bayerRow + (px & 3)]!
               if (val < SEA_LEVEL) {
-                const oceanShade = (0.72 + 0.36 * ndotl) * limb
-                dst[di] = Math.min(255, Math.round(oceanBase[0] * oceanShade * 255))
-                dst[di + 1] = Math.min(255, Math.round(oceanBase[1] * oceanShade * 255))
-                dst[di + 2] = Math.min(255, Math.round(oceanBase[2] * oceanShade * 255))
+                const deep = (val - SEA_LEVEL) / SEA_LEVEL + dither * 0.04
+                const band = deep > -0.14 ? 0 : deep > -0.38 ? 1 : deep > -0.62 ? 2 : deep > -0.8 ? 3 : 4
+                const oceanCol = oceanBands[band]!
+                const wave = sampleOceanWave(nx, ny, nz)
+                const oceanShade = (0.76 + 0.28 * ndotl) * limb + wave * (isDark ? 0.06 : 0.08)
+                dst[di] = Math.min(255, Math.round(oceanCol[0] * oceanShade * 255))
+                dst[di + 1] = Math.min(255, Math.round(oceanCol[1] * oceanShade * 255))
+                dst[di + 2] = Math.min(255, Math.round(oceanCol[2] * oceanShade * 255))
                 dst[di + 3] = 255
               } else {
                 const h = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
                 const col = interpolateRamp(ramp, h * contrast)
-                const landShade = (0.74 + 0.32 * ndotl) * limb * (flat ? 1 : 0.85)
+                const landShade = (0.76 + 0.28 * ndotl) * limb * (flat ? 1 : 0.88)
                 dst[di] = Math.min(255, Math.round(col[0] * landShade * 255))
                 dst[di + 1] = Math.min(255, Math.round(col[1] * landShade * 255))
                 dst[di + 2] = Math.min(255, Math.round(col[2] * landShade * 255))
@@ -869,98 +1126,123 @@ function StatlasGlobe({
     ctx.lineWidth = 1.25
     ctx.stroke()
 
-    // Draws dense wave-animated faceted hex columns outside the disc clip so limb towers stand proud.
+    // Draws geodesic 3D extruded hexagonal prisms with distinct shaded side walls and flat caps.
     if (relief && grow > 0.01) {
       const { front, right, up } = basis
-      const cellR = Math.max(2.1, radius * 0.0165)
-      const colW = cellR * 1.78
-      const capR = cellR * 1.04
-      const margin = cellR * 4 + radius * columnExt
-      const cols: { vx: number; vy: number; vz: number; h: number; colH: number }[] = []
-      for (const p of SAMPLE_POINTS) {
-        const vz = p.x * front[0] + p.y * front[1] + p.z * front[2]
-        if (vz < -0.05) continue
-        const vx = p.x * right[0] + p.y * right[1] + p.z * right[2]
-        const vy = p.x * up[0] + p.y * up[1] + p.z * up[2]
+      const cellHeights = getCellHeights(relief)
+      const cols: { cell: HexCell; vz: number; h: number; colH: number }[] = []
+      const margin = radius * (columnExt + 0.08)
+      for (let i = 0; i < HEX_CELLS.length; i++) {
+        const h = cellHeights[i]!
+        if (h <= 0.008) continue
+        const cell = HEX_CELLS[i]!
+        const c = cell.center
+        const vz = c[0] * front[0] + c[1] * front[1] + c[2] * front[2]
+        if (vz < 0.025) continue
+        const vx = c[0] * right[0] + c[1] * right[1] + c[2] * right[2]
+        const vy = c[0] * up[0] + c[1] * up[1] + c[2] * up[2]
         if (zoom > 1.05) {
           const sx = cx + vx * radius
           const sy = cy - vy * radius
           if (sx < -margin || sx > size + margin || sy < -margin || sy > size + margin) continue
         }
-        const val = sampleCubeDir(relief, p.x, p.y, p.z)
-        if (val <= SEA_LEVEL + 1) continue
-        const h = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
-        const waveSeed = Math.max(0, Math.min(1, 0.65 * (vx * 0.5 + 0.5) + 0.35 * p.rand))
+        const waveSeed = Math.max(0, Math.min(1, 0.65 * (vx * 0.5 + 0.5) + 0.35 * cell.rand))
         const f = Math.max(0, Math.min(1, grow * 2.2 - waveSeed * 1.2))
         const eased = f * f * (3 - 2 * f)
-        const colH = h * eased
-        if (colH > 0.004) cols.push({ vx, vy, vz, h, colH })
+        const colH = liftStatlasHeight(h) * eased
+        if (colH > 0.003) cols.push({ cell, vz, h, colH })
       }
       cols.sort((a, b) => a.vz - b.vz)
-      const capOutline = isDark ? 'rgba(13, 10, 28, 0.65)' : 'rgba(20, 16, 50, 0.48)'
-      const outlineW = Math.max(0.6, cellR * 0.15)
-      ctx.lineCap = 'butt'
-      for (const c of cols) {
-        const bx = cx + c.vx * radius
-        const by = cy - c.vy * radius
-        const ext = 1 + c.colH * columnExt
-        const tx = cx + c.vx * radius * ext
-        const ty = cy - c.vy * radius * ext
-        const baseRgb = interpolateRamp(ramp, c.h)
-        const outLen = Math.hypot(c.vx, c.vy) || 1
-        const wallLit = (-c.vx * 0.707 + c.vy * 0.707) / outLen
-        const wallScale = 0.42 + 0.34 * (wallLit * 0.5 + 0.5)
-        const shadeRgb: Rgb = [baseRgb[0] * wallScale, baseRgb[1] * wallScale, baseRgb[2] * wallScale]
-        const ndotl = Math.max(0, c.vx * -0.48 + c.vy * 0.44 + c.vz * 0.76)
-        const topScale = 0.96 + 0.16 * ndotl
-        const topRgb: Rgb = [
-          Math.min(1, baseRgb[0] * topScale),
-          Math.min(1, baseRgb[1] * topScale),
-          Math.min(1, baseRgb[2] * topScale),
-        ]
-        ctx.strokeStyle = rgbCss(shadeRgb)
-        ctx.lineWidth = colW
-        ctx.beginPath()
-        ctx.moveTo(bx, by)
-        ctx.lineTo(tx, ty)
-        ctx.stroke()
-
-        // Crisp hexagonal column cap so adjacent elevation levels remain distinguishable.
-        ctx.beginPath()
-        for (let k = 0; k < 6; k++) {
-          const a = (k * Math.PI) / 3 + Math.PI / 6
-          const hx = tx + Math.cos(a) * capR
-          const hy = ty + Math.sin(a) * capR
-          if (k === 0) ctx.moveTo(hx, hy)
-          else ctx.lineTo(hx, hy)
+      const capOutline = isDark ? 'rgba(240, 236, 255, 0.16)' : 'rgba(20, 16, 50, 0.16)'
+      const wallOutline = isDark ? 'rgba(13, 10, 28, 0.28)' : 'rgba(20, 16, 50, 0.18)'
+      const outlineW = Math.max(0.5, Math.min(0.85, radius * 0.004))
+      const baseX: number[] = []
+      const baseY: number[] = []
+      const topX: number[] = []
+      const topY: number[] = []
+      ctx.lineJoin = 'round'
+      for (const item of cols) {
+        const { cell, h, colH } = item
+        const ext = 1 + colH * columnExt
+        const m = cell.verts.length
+        for (let k = 0; k < m; k++) {
+          const v = cell.verts[k]!
+          const vv = v[0] * front[0] + v[1] * front[1] + v[2] * front[2]
+          let vx = v[0] * right[0] + v[1] * right[1] + v[2] * right[2]
+          let vy = v[0] * up[0] + v[1] * up[1] + v[2] * up[2]
+          if (vv < 0) {
+            const len = Math.hypot(vx, vy) || 1
+            vx /= len
+            vy /= len
+          }
+          baseX[k] = cx + vx * radius
+          baseY[k] = cy - vy * radius
+          topX[k] = cx + vx * radius * ext
+          topY[k] = cy - vy * radius * ext
         }
+
+        const rawRgb = interpolateRamp(ramp, h)
+        const quantRgb: Rgb = [
+          Math.round(rawRgb[0] * 11) / 11,
+          Math.round(rawRgb[1] * 11) / 11,
+          Math.round(rawRgb[2] * 11) / 11,
+        ]
+        const wallBase: Rgb = [quantRgb[0] * 0.78, quantRgb[1] * 0.78, quantRgb[2] * 0.8]
+
+        // Draws only camera-facing side walls using 2D screen-space quad orientation.
+        ctx.lineWidth = outlineW
+        ctx.strokeStyle = wallOutline
+        for (let k = 0; k < m; k++) {
+          const k2 = (k + 1) % m
+          const ax = baseX[k2]! - baseX[k]!
+          const ay = baseY[k2]! - baseY[k]!
+          const bx = topX[k]! - baseX[k]!
+          const by = topY[k]! - baseY[k]!
+          if (ax * by - ay * bx >= -0.25) continue
+          const wn = cell.edgeNormals[k]!
+          const wvx = wn[0] * right[0] + wn[1] * right[1] + wn[2] * right[2]
+          const wvy = wn[0] * up[0] + wn[1] * up[1] + wn[2] * up[2]
+          const wvz = wn[0] * front[0] + wn[1] * front[1] + wn[2] * front[2]
+          const lit = wvx * -0.62 + wvy * 0.62 + wvz * 0.48
+          const wallTone = lit > 0.12 ? 0.36 : lit > -0.25 ? 0.18 : 0.04
+          const wallRgb = toneStatlasColor(wallBase, wallTone, isDark)
+          ctx.beginPath()
+          ctx.moveTo(baseX[k]!, baseY[k]!)
+          ctx.lineTo(baseX[k2]!, baseY[k2]!)
+          ctx.lineTo(topX[k2]!, topY[k2]!)
+          ctx.lineTo(topX[k]!, topY[k]!)
+          ctx.closePath()
+          ctx.fillStyle = rgbCss(wallRgb)
+          ctx.fill()
+          ctx.stroke()
+        }
+
+        // Crisp flat hexagonal/pentagonal top cap clearly brighter than shaded side walls.
+        const capRgb = toneStatlasColor(quantRgb, 0.84, isDark)
+        ctx.beginPath()
+        ctx.moveTo(topX[0]!, topY[0]!)
+        for (let k = 1; k < m; k++) ctx.lineTo(topX[k]!, topY[k]!)
         ctx.closePath()
-        ctx.fillStyle = rgbCss(topRgb)
+        ctx.fillStyle = rgbCss(capRgb)
         ctx.fill()
         ctx.strokeStyle = capOutline
         ctx.lineWidth = outlineW
         ctx.stroke()
       }
 
-      // Drapes coastlines and borders atop raised columns so countries stay readable against height.
-      if (showBorders && basemap) {
+      // Drapes country borders atop raised columns so countries stay readable against height.
+      if (showBorders && basemap?.borders) {
         const scaleAt = (x: number, y: number, z: number) => {
           const val = sampleCubeDir(relief, x, y, z)
-          if (val <= SEA_LEVEL + 1) return 1
+          if (val <= SEA_LEVEL) return 1
           const h = (val - SEA_LEVEL) / (255 - SEA_LEVEL)
-          return 1 + h * grow * columnExt
+          return 1 + liftStatlasHeight(h) * grow * columnExt
         }
         ctx.lineJoin = 'round'
         ctx.lineCap = 'round'
         ctx.lineWidth = Math.max(1.05, 1.2 * Math.sqrt(zoom))
-        if (basemap.coast) {
-          ctx.strokeStyle = isDark ? 'rgba(232, 228, 255, 0.56)' : 'rgba(20, 16, 50, 0.54)'
-          drawSphereLines(ctx, basemap.coast.coordinates, basis, cx, cy, radius, scaleAt)
-        }
-        if (basemap.borders) {
-          ctx.strokeStyle = isDark ? 'rgba(244, 240, 255, 0.82)' : 'rgba(20, 16, 50, 0.8)'
-          drawSphereLines(ctx, basemap.borders.coordinates, basis, cx, cy, radius, scaleAt)
-        }
+        ctx.strokeStyle = isDark ? 'rgba(244, 240, 255, 0.82)' : 'rgba(20, 16, 50, 0.78)'
+        drawSphereLines(ctx, basemap.borders.coordinates, basis, cx, cy, radius, scaleAt)
       }
     }
   }, [basemap, cam, drawTick, flat, ramp, relief, showBorders, size, statId, zoom])
@@ -1346,9 +1628,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
     if (!scoreModalOpen) return
     const prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const scoreBtn = scoreBtnRef.current
-    const raf = requestAnimationFrame(() => {
-      modalCloseBtnRef.current?.focus({ preventScroll: true })
-    })
+    modalCloseBtnRef.current?.focus({ preventScroll: true })
     const onTrap = (e: KeyboardEvent) => {
       if (e.key !== 'Tab') return
       const modal = modalRef.current
@@ -1371,7 +1651,6 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
     }
     document.addEventListener('keydown', onTrap)
     return () => {
-      cancelAnimationFrame(raf)
       document.removeEventListener('keydown', onTrap)
       if (scoreBtn?.isConnected) {
         scoreBtn.focus({ preventScroll: true })
@@ -1442,7 +1721,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
 
   return (
     <div className={`sg ${foldOpen ? 'sg-open' : ''} ${answered ? 'sg-answered' : ''} ${done ? 'sg-done' : ''}`}>
-      <div className="sg-top">
+      <div className="sg-top" inert={scoreModalOpen} aria-hidden={scoreModalOpen ? true : undefined}>
         <div className="sg-progress">
           <span>
             Globe {Math.min(roundIdx + 1, STATLAS_ROUNDS)} of {STATLAS_ROUNDS}
@@ -1461,7 +1740,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
         </div>
       </div>
 
-      <div className="sg-body">
+      <div className="sg-body" inert={scoreModalOpen} aria-hidden={scoreModalOpen ? true : undefined}>
         <StatlasGlobe
           stat={activeStat}
           ramp={ramp}
@@ -1745,7 +2024,7 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
         </div>
       )}
 
-      <div ref={tipRef} className="sg-tip" role="tooltip" hidden={!hoverTip || isCompactInfo}>
+      <div ref={tipRef} className="sg-tip" role="tooltip" hidden={!hoverTip || isCompactInfo || scoreModalOpen}>
         {hoverTip && (
           <>
             <h3>{hoverTip.stat.name}</h3>
