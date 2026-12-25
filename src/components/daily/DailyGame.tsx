@@ -30,6 +30,7 @@ import type { DailyRollPuzzle } from '@/lib/daily/daily-roll'
 import type { PerceptlePuzzle } from '@/lib/daily/perceptle'
 import type { WonderhopsPuzzle } from '@/lib/daily/wonderhops'
 import type { PooplePuzzle } from '@/lib/daily/poople'
+import type { ContextoPuzzle } from '@/lib/daily/contexto'
 import type { StatlasPuzzle } from '@/lib/daily/statlas'
 import type { WorldWarpPuzzle } from '@/lib/world-warp'
 import type { PyralinksSheet } from '@/lib/daily/pyralinks'
@@ -48,6 +49,7 @@ const LOAD = {
   perceptle: () => import('@/app/games/perceptle/play'),
   wonderhops: () => import('@/components/daily/WonderhopsPlay'),
   poople: () => import('@/app/games/poople/play'),
+  contexto: () => import('@/app/games/contexto/play'),
   statlas: () => import('@/components/daily/StatlasPlay'),
   'world-warp': () => import('@/components/daily/WorldWarpPlay'),
   pyralinks: () => import('@/components/daily/PyralinksPlay'),
@@ -76,6 +78,7 @@ const PerceptlePlay = dynamic(LOAD.perceptle)
 const WonderhopsPlay = dynamic(LOAD.wonderhops)
 const WorldWarpPlay = dynamic(LOAD['world-warp'])
 const PooplePlay = dynamic(LOAD.poople)
+const ContextoPlay = dynamic(LOAD.contexto)
 const StatlasPlay = dynamic(LOAD.statlas)
 const PyralinksPlay = dynamic(LOAD.pyralinks)
 const TravlePlay = dynamic(LOAD.travle)
@@ -142,6 +145,10 @@ const HOW: Record<DailyGameId, string[]> = {
   poople: [
     'Change 1 letter at a time to turn the start word into POOP. Every step must be a real 4-letter word.',
     'Par is the shortest ladder. Fewer steps is better.',
+  ],
+  contexto: [
+    'Guess the secret word. Each guess shows its place in a list of every word sorted by meaning, 1 being the answer.',
+    'Guess as many as you like. Hints reveal a closer word, and giving up shows the answer.',
   ],
   statlas: [
     'The land on each 3D globe stands as high as one statistic. Pick which statistic it is.',
@@ -224,6 +231,10 @@ const UNAVAILABLE_STYLE: Partial<Record<DailyGameId, { card: string; btn: string
     card: 'rounded-lg border border-black/10 bg-[#eeeeee] p-5 text-[#111111]',
     btn: 'mt-3 inline-flex min-h-10 items-center rounded bg-[#915d36] px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110',
   },
+  contexto: {
+    card: 'rounded-[10px] border border-[#423232]/20 bg-[#fffdfa] p-5 text-[#423232] dark:border-white/20 dark:bg-[#1e293b] dark:text-white',
+    btn: 'mt-3 inline-flex min-h-10 items-center rounded-[10px] bg-[#1d9bf0] px-4 py-1.5 text-sm font-bold text-white hover:brightness-110',
+  },
   statlas: {
     card: 'rounded-xl border border-indigo-200/60 bg-[#f4f5fc] p-5 text-[#1e2238] dark:border-indigo-900/50 dark:bg-[#191b2a] dark:text-[#eef0ff]',
     btn: 'mt-3 inline-flex min-h-10 items-center rounded-lg bg-[#454bb8] px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110',
@@ -293,6 +304,7 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
             'daily-roll',
             'perceptle',
             'poople',
+            'contexto',
             'statlas',
             'pyralinks',
             'wonderhops',
@@ -308,7 +320,7 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
             Play together
           </Link>
         )}
-        {(game === 'chainle' || game === 'headcount' || game === 'kabloom') && (
+        {(game === 'chainle' || game === 'headcount' || game === 'kabloom' || game === 'contexto') && (
           <Link className={action} href={`/games/${game}/archive`}>
             Archive
           </Link>
@@ -397,6 +409,7 @@ export default function DailyGame({ game }: { game: DailyGameId }) {
         />
       )}
       {data && game === 'poople' && <PooplePlay key={key} puzzle={data.puzzle as PooplePuzzle} dailyDay={day} />}
+      {data && game === 'contexto' && <ContextoPlay key={key} puzzle={data.puzzle as ContextoPuzzle} dailyDay={day} />}
       {data && game === 'statlas' && <StatlasPlay key={key} puzzle={data.puzzle as StatlasPuzzle} dailyDay={day} />}
       {data && game === 'world-warp' && <WorldWarpPlay key={key} puzzle={data.puzzle as WorldWarpPuzzle} />}
       {data && game === 'pyralinks' && (

@@ -25,6 +25,8 @@ Daily is the main shelf (`DAILY_IDS`: Connections, Wordle, Mini, Krillion, Anthr
 | Fermi                | fermi.gg, dated edition           | 2026-07-27 | average error factor     | lowest factor           | no                    |
 | Daily Roll           | playdailyroll.com, dated category | 2026-11-28 | points                   | most points             | no                    |
 | Perceptle            | perceptle.net, date-seeded tests  | 2026-11-29 | average of 100           | most points             | no                    |
+| Poople               | poople.io, dated word ladder      | 2026-11-29 | steps to POOP            | fewest steps            | no                    |
+| Contexto             | contexto.me, dated word ranks     | 2026-12-01 | guesses to solve         | fewest guesses          | no                    |
 
 The full-size Crossword switches to the NYT daily on November 29 to preserve open rooms on November 28. Also here but off the boards - a daily SET (`/games/set`), and practice rounds from the sfjc.dev Orbs bank (`/games/orbs/archive`).
 
@@ -64,6 +66,7 @@ The full-size Crossword switches to the NYT daily on November 29 to preserve ope
 - The practice bank is `data/orbs/<year>.json`, starting 2026-11-21. After adding a day, regenerate the date-only archive index with `npx tsx scripts/build-orbs-index.ts`. Use `--check` to verify the index after editing the bank.
 - `/games/orbs/archive` groups the practice rounds by category through yesterday, and a date can open its full 4-puzzle practice edition. Progress is per date, category and browser. `/games/orbs/local`, the old address of the bank's daily, redirects to `/games/orbs`.
 - `/games/archives` browses all 4 NYT games by date and offers each year's puzzles and word lists.
+- Contexto reads the dated top-500 word sheet from `.publisher-editions/contexto/`, `publisher-archive/contexto/`, `daily_game_content`, or on demand from `api.contexto.me/machado/en/top/<id>` (refreshed by `scripts/import-contexto.mjs`), and caches guesses past rank 500 per day via `/api/daily/contexto/guess`. `/games/contexto/archive` lists past editions from 2026-12-01.
 
 ## Cron (`vercel.json`)
 
@@ -88,6 +91,7 @@ The full-size Crossword switches to the NYT daily on November 29 to preserve ope
 - MapTap - 5 locked pins finish the day, including a total of 0. Rounds count 1, 1, 2, 3 and 3 times. Country and land-continent floors and the floor cap use the dated scoring config, with 25, 10 and 80 as defaults for older sheets. The last pin saves the result. The board uses nonnegative scores and scores region-only targets as points.
 - Daily Roll and Perceptle - Daily Roll starts its 30-second clock after the countdown, adds 7 seconds every 3 answers and scores 10 points times the current multiplier. Timeout, confirmed Give up or a Whiteout ends the run. Perceptle saves after the fifth reveal and ranks by the rounded mean of its 5 test scores out of 100.
 - Poople - finishes at the first `POOP` and ranks by dictionary-valid one-letter steps.
+- Contexto - finishes when the secret word is entered or the player gives up, including before a guess. Only accepted typed guesses count toward its ranking. Hints have their own counter and a surrender ranks last.
 - SET (`/games/set`) - a generated daily board of 12 cards with exactly 6 sets, not the original's board. Not on the leaderboard. `/games/triples` is the full 81-card game with PIN rooms, where each seat holds a private credential and claims use version checks.
 - Within a shelf every game counts the same toward overall wins, streaks and drawer progress, and all show at once in its drawer and score grids. Daily and Beta are counted apart, and nudges count Daily games only.
 - Crossword - the full-size daily counts as solved for every player in a room once its grid is correct. The result carries the room and the player's seat, and the server checks both against the day's puzzle and adds the player's word count, so boards show `Solved · 12`. Mini-edition rooms do not count.
@@ -96,7 +100,7 @@ The full-size Crossword switches to the NYT daily on November 29 to preserve ope
 ## Verified scores
 
 - Every result sends its moves (`stats.moves`). `/api/results` replays them against the day's puzzle and stores its own score, so a hand-made score cannot be posted.
-- Wordle - guesses, word list, hard mode. Bee - found words. Connections - guesses and give-up. Anthropeum - pins and periods. Krillion - each round's accepted answer, judged again. Kabloom - each round's answer ID (null for a round missed on a metres day), its round, single use and answer-clock time. Mini - the solved grid. Orbs - each round's scoring and completion moves, replayed against the publisher's answers, lives and orb thresholds.
+- Wordle - guesses, word list, hard mode. Bee - found words. Connections - guesses and give-up. Anthropeum - pins and periods. Krillion - each round's accepted answer, judged again. Kabloom - each round's answer ID (null for a round missed on a metres day), its round, single use and answer-clock time. Mini - the solved grid. Orbs - each round's scoring and completion moves, replayed against the publisher's answers, lives and orb thresholds. Contexto - each guessed or hinted word's distance and whether the player gave up.
 - Solve times (Mini, Connections) and Krillion's round clock cannot be replayed and stay as sent. Mini and Connections times under a floor no person can reach (0.15 s per Mini cell, 1 s per Connections guess) are rejected.
 - Checked moves are kept in a `moves` column that score reads never return, so boards never reveal answers. Only `/api/results/run` reads it, to rebuild a player's finished game. Results saved before 2026-11-21 have no moves and show their score only, until the device that played them opens the day again.
 
@@ -175,6 +179,7 @@ Aditri's daily games list (2026-11-26). Done means playable here with a ranked s
 | Kabloom           | kabloom.io                    | Native player with dated publisher archive                                                                 |
 | Plain             | playplain.app                 | Official player opens separately; manual result log                                                        |
 | Daily Roll        | playdailyroll.com             | Native player on the Beta shelf                                                                            |
+| Contexto          | contexto.me                   | Native player on the Beta shelf, with archive                                                              |
 | Bandle            | bandle.app                    | Publisher player on sfjc.dev; manual result log                                                            |
 | Dartle, Kegillion | dartle.net, kegillion.io      | Not wanted                                                                                                 |
 

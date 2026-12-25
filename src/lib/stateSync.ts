@@ -23,6 +23,7 @@ const PREFIXES = [
   'world-warp:v1:',
   'pyralinks:v1:',
   'poople:v1:',
+  'contexto:v1:',
   'noillirk:v1:',
   'daily-collection:v1:',
   'fivefold:nyt-v2:',

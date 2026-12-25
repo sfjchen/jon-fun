@@ -17,6 +17,7 @@
   --g-daily-roll: #2f7fb5;
   --g-perceptle: #a21caf;
   --g-poople: #915d36;
+  --g-contexto: #1d9bf0;
   --game-color: #111318;
   --ink-bg: #fff;
   --ink-paper: #f5f6f8;
@@ -179,6 +180,23 @@
 }
 [data-game-theme='poople'] {
   --game-color: var(--g-poople);
+}
+[data-game-theme='contexto'] {
+  --game-color: var(--g-contexto);
+  --ink-bg: #fffbf5;
+  --ink-paper: #f4ede2;
+  --ink-text: #423232;
+  --ink-muted: #6e5d5d;
+  --ink-border: #e5dbcc;
+}
+@media (prefers-color-scheme: dark) {
+  [data-game-theme='contexto'] {
+    --ink-bg: #0f172a;
+    --ink-paper: #1e293b;
+    --ink-text: #ffffff;
+    --ink-muted: #cbd5e1;
+    --ink-border: #334155;
+  }
 }
 [data-game-theme='geo'] {
   --game-color: var(--g-geo);
