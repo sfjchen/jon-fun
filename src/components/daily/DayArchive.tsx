@@ -14,7 +14,7 @@ import { Mark, type PlayState } from '@/components/daily/ScoreTable'
 import { runKey } from '@/lib/daily/saved-run'
 import { GAMES } from '@/lib/results'
 
-type ArchiveGame = 'headcount' | 'kabloom' | 'chainle' | 'perceptle'
+type ArchiveGame = 'headcount' | 'kabloom' | 'chainle' | 'perceptle' | 'contexto'
 const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 const dayFormat = new Intl.DateTimeFormat('en-US', {
   weekday: 'short',
@@ -38,8 +38,20 @@ function subscribe(cb: () => void): () => void {
 function stateOf(game: ArchiveGame, day: string): PlayState {
   try {
     const v = JSON.parse(localStorage.getItem(runKey(game, day, day)) ?? 'null') as
-      unknown[] | { moves?: unknown[]; start?: number | null; over?: boolean } | null
+      | unknown[]
+      | {
+          moves?: unknown[]
+          start?: number | null
+          over?: boolean
+          guesses?: { distance?: number }[]
+          gaveUp?: boolean
+        }
+      | null
     if (Array.isArray(v)) return v.length ? (v.length >= 5 ? 'done' : 'started') : 'none'
+    if (game === 'contexto') {
+      if (v?.gaveUp || v?.guesses?.some((g) => g.distance === 0)) return 'done'
+      return v?.guesses?.length ? 'started' : 'none'
+    }
     return v?.over ? 'done' : v?.start || v?.moves?.length ? 'started' : 'none'
   } catch {
     return 'none'

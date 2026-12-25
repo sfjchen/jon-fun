@@ -109,6 +109,13 @@ export const GAME_KEYS: Record<GameId, KeyRow[]> = {
     ['Backspace', 'Delete a letter'],
     ['S', 'Copy the result'],
   ],
+  contexto: [
+    ['Enter Space', 'Start from the daily card'],
+    ['A-Z', 'Type a word'],
+    ['Enter', 'Guess the word'],
+    ['Esc', 'Close a dialog or menu'],
+    ['S', 'Copy the result'],
+  ],
   'world-warp': [
     ['1-4', 'Pick a statistic'],
     ['Enter', 'Next round'],

@@ -1895,3 +1895,70 @@ test('Pyralinks and Wonderhop share fallbacks work when clipboard is absent from
     }
   }
 })
+
+test('Contexto shows its home screen, plays guesses and hints, restores on reload and posts its verified score', async ({
+  page,
+}) => {
+  const rows = await scoreMock(page)
+  const day = '2026-12-01'
+  await serveEdition(page, 'contexto', day)
+  await page.route('**/api/daily/contexto/guess**', (route) => {
+    const word = new URL(route.request().url()).searchParams.get('w')?.toLowerCase()
+    if (word === 'apple') return route.fulfill({ json: { lemma: 'apple', distance: 1651 } })
+    if (word === 'day') return route.fulfill({ json: { lemma: 'day', distance: 1 } })
+    if (word === 'date') return route.fulfill({ json: { lemma: 'date', distance: 0 } })
+    return route.fulfill({ status: 404, json: { error: "I'm sorry, I don't know this word" } })
+  })
+
+  await page.goto('/games/contexto')
+  await expect(page.getByTestId('contexto-home')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Previous games' })).toHaveAttribute('href', '/games/contexto/archive')
+  await page.getByRole('button', { name: 'Play', exact: true }).first().click()
+
+  const input = page.getByRole('textbox', { name: 'Type a word' })
+  await input.fill('apple')
+  await input.press('Enter')
+  await expect(page.getByLabel('Guess history')).toContainText('apple')
+
+  await page.getByRole('button', { name: 'Game menu' }).click()
+  await page.getByRole('button', { name: /Hint \(/ }).click()
+  await expect(page.getByText('HINTS:')).toBeVisible()
+
+  await page.reload()
+  await expect(page.getByLabel('Guess history')).toContainText('apple')
+
+  await page.getByRole('textbox', { name: 'Type a word' }).fill('date')
+  await page.getByRole('textbox', { name: 'Type a word' }).press('Enter')
+  await expect(page.getByTestId('contexto-result')).toHaveText('Congrats!')
+  await expect(page.getByText('Saved to your daily scores')).toBeVisible()
+
+  await expect
+    .poll(() => rows.find((row) => row.game === 'contexto'))
+    .toMatchObject({
+      day,
+      score: 2,
+      stats: { n: 2, solved: true, sourceDate: day, puzzleId: '1535' },
+    })
+
+  await page.evaluate(() => {
+    for (const k of Object.keys(localStorage)) if (k.startsWith('contexto:v1:')) localStorage.removeItem(k)
+  })
+  await page.route('**/api/results/run', (route) =>
+    route.fulfill({
+      json: {
+        result: {
+          score: 2,
+          stats: { n: 2, solved: true },
+          moves: {
+            guesses: [
+              { word: 'apple', distance: 1651 },
+              { word: 'date', distance: 0 },
+            ],
+          },
+        },
+      },
+    }),
+  )
+  await page.reload()
+  await expect(page.getByTestId('contexto-result')).toHaveText('Congrats!')
+})

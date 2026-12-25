@@ -5,6 +5,7 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { validDay } from '@/lib/daily'
+import { lookupContextoWord } from '@/lib/daily/contexto'
 import { judgeAnswer } from '@/lib/daily/krillion'
 import { rateLimited } from '@/lib/api-guards'
 import { GAME_IDS, SCORING_VERSION, likeName, type GameId } from '@/lib/results'
@@ -47,6 +48,23 @@ export async function POST(req: Request) {
           return r?.accepted ? r : { answer: a, accepted: false, score: 0, reason: 'No accepted answer this round.' }
         }),
       )
+    } catch {
+      return NextResponse.json({ error: 'Could not load the saved game' }, { status: 503 })
+    }
+  }
+  if (game === 'contexto' && moves && typeof moves === 'object' && 'guesses' in moves && Array.isArray(moves.guesses)) {
+    const raw = moves as { guesses: { word: string; distance?: number; hint?: boolean }[]; gaveUp?: boolean }
+    try {
+      const resolved = []
+      for (const g of raw.guesses) {
+        if (typeof g.distance === 'number' && Number.isInteger(g.distance) && g.distance >= 0) {
+          resolved.push({ word: g.word, distance: g.distance, ...(g.hint ? { hint: true } : {}) })
+        } else {
+          const hit = await lookupContextoWord(day, g.word)
+          resolved.push({ word: hit.lemma, distance: hit.distance, ...(g.hint ? { hint: true } : {}) })
+        }
+      }
+      moves = { guesses: resolved, ...(raw.gaveUp ? { gaveUp: true } : {}) }
     } catch {
       return NextResponse.json({ error: 'Could not load the saved game' }, { status: 503 })
     }

@@ -15,6 +15,7 @@ const sources = {
   travle: 'https://travle.earth',
   worldle: 'https://worldle.teuteuf.fr',
   maptap: 'https://maptap.gg',
+  contexto: 'https://contexto.me',
   fermi: 'https://fermi.gg',
   krillion: 'https://krillion.io',
   anthropeum: 'https://anthropeum.com',
