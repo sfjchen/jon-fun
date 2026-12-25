@@ -2,6 +2,7 @@
 import { SavedNote } from '@/components/daily/ScoreSync'
 import { undoable } from '@/components/UndoBar'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import BarButton from '@/components/BarButton'
 import { usePinnedBar } from '@/lib/use-pinned-bar'
 import { formatTime, logResult, isPracticeResult, markPracticeIfFuture } from '@/lib/results'
 import { runKey } from '@/lib/daily/saved-run'
@@ -565,14 +566,13 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
               <span className="flex-1 px-2 text-center font-semibold">{status}</span>
             ) : (
               <>
-                <button
+                <BarButton
                   className="min-w-10 px-2 py-2 text-xl"
                   aria-label="Previous clue"
-                  onPointerDown={keep}
-                  onClick={() => nextClue(-1)}
+                  onPress={() => nextClue(-1)}
                 >
                   ‹
-                </button>
+                </BarButton>
                 <span className="line-clamp-3 flex-1">
                   {message || (
                     <>
@@ -584,14 +584,9 @@ export default function MiniPlay({ puzzle, dailyDay }: { puzzle: MiniPuzzle; dai
                     </>
                   )}
                 </span>
-                <button
-                  className="min-w-10 px-2 py-2 text-xl"
-                  aria-label="Next clue"
-                  onPointerDown={keep}
-                  onClick={() => nextClue(1)}
-                >
+                <BarButton className="min-w-10 px-2 py-2 text-xl" aria-label="Next clue" onPress={() => nextClue(1)}>
                   ›
-                </button>
+                </BarButton>
               </>
             )}
           </div>

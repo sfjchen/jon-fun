@@ -1,5 +1,9 @@
 'use client'
 
+/**
+ * Chwazi finger chooser: a ring follows each finger on the screen, then 1 finger wins. Finger moves write each ring's
+ * position straight to the page, since a React render and a position transition per move left rings trailing behind.
+ */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { playSound } from '@/lib/sound'
 
@@ -14,8 +18,12 @@ interface TouchPoint {
 
 const CHWAZI_COLORS = ['#ff5252', '#ffb300', '#7c4dff', '#1de9b6', '#40c4ff', '#ff4081', '#aeea00', '#ff6e40']
 
+const RING_PX = 116
 const PRIME_DELAY_MS = 650
 const SELECT_DELAY_MS = 950
+
+/** Returns the transform that centers a ring on its finger. */
+const ringAt = ({ x, y }: TouchPoint) => `translate3d(${x - RING_PX / 2}px, ${y - RING_PX / 2}px, 0)`
 
 function touchTargetIsLink(target: EventTarget | null): boolean {
   if (!(target instanceof Node)) return false
@@ -33,7 +41,7 @@ export default function ChwaziGame() {
   const statusRef = useRef<Status>('idle')
   const primeTimerRef = useRef<NodeJS.Timeout | null>(null)
   const selectionTimerRef = useRef<NodeJS.Timeout | null>(null)
-  const rafRef = useRef<number | null>(null)
+  const ringsRef = useRef<Map<number, HTMLDivElement>>(new Map())
 
   const setStatusSafe = (next: Status) => {
     statusRef.current = next
@@ -45,14 +53,6 @@ export default function ChwaziGame() {
     if (selectionTimerRef.current) clearTimeout(selectionTimerRef.current)
     primeTimerRef.current = null
     selectionTimerRef.current = null
-  }
-
-  const scheduleCommitTouches = () => {
-    if (rafRef.current !== null) return
-    rafRef.current = requestAnimationFrame(() => {
-      setTouches(new Map(touchesRef.current))
-      rafRef.current = null
-    })
   }
 
   const pickColor = (currentTouches: Map<number, TouchPoint>): string => {
@@ -148,7 +148,7 @@ export default function ChwaziGame() {
       })
 
       touchesRef.current = updated
-      scheduleCommitTouches()
+      setTouches(updated)
       evaluateState()
     }
 
@@ -156,20 +156,16 @@ export default function ChwaziGame() {
       if (touchTargetIsLink(e.target)) return
       e.preventDefault()
       const rect = container.getBoundingClientRect()
-      const updated = new Map(touchesRef.current)
 
       Array.from(e.changedTouches).forEach((touch) => {
-        if (!updated.has(touch.identifier)) return
-        const existing = updated.get(touch.identifier)!
-        updated.set(touch.identifier, {
-          ...existing,
-          x: touch.clientX - rect.left,
-          y: touch.clientY - rect.top,
-        })
+        const point = touchesRef.current.get(touch.identifier)
+        if (!point) return
+        // The point is shared with the rendered state, so a later render keeps the ring under the finger.
+        point.x = touch.clientX - rect.left
+        point.y = touch.clientY - rect.top
+        const ring = ringsRef.current.get(touch.identifier)
+        if (ring) ring.style.transform = ringAt(point)
       })
-
-      touchesRef.current = updated
-      scheduleCommitTouches()
     }
 
     const handleTouchEnd = (e: TouchEvent) => {
@@ -182,7 +178,7 @@ export default function ChwaziGame() {
       })
 
       touchesRef.current = updated
-      scheduleCommitTouches()
+      setTouches(updated)
       evaluateState()
     }
 
@@ -199,9 +195,6 @@ export default function ChwaziGame() {
       container.removeEventListener('touchend', handleTouchEnd)
       container.removeEventListener('touchcancel', handleTouchEnd)
       clearTimers()
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current)
-      }
     }
   }, [evaluateState])
 
@@ -226,46 +219,47 @@ export default function ChwaziGame() {
           const isWinner = winnerId === touch.id && status === 'winner'
           const lost = status === 'winner' && !isWinner
           const isSelecting = status === 'selecting'
-          const size = 116
           const scale = isWinner ? 1.25 : lost ? 0.35 : isSelecting ? 1.08 : 1
-          const left = touch.x - size / 2
-          const top = touch.y - size / 2
           const ringColor = isWinner ? '#000000' : touch.color
 
           return (
             <div
               key={touch.id}
-              className={`absolute transition-all duration-200 will-change-transform ${lost ? 'opacity-0' : 'opacity-100'}`}
-              style={{
-                left,
-                top,
-                width: size,
-                height: size,
-                transform: `scale(${scale})`,
+              ref={(node) => {
+                if (node) ringsRef.current.set(touch.id, node)
+                else ringsRef.current.delete(touch.id)
               }}
+              className="pointer-events-none absolute top-0 left-0 will-change-transform"
+              style={{ width: RING_PX, height: RING_PX, transform: ringAt(touch) }}
             >
-              {/* Outer concentric ring */}
+              {/* Only the size and fade animate, never the position. */}
               <div
-                className={`absolute inset-0 rounded-full ${isSelecting || isWinner ? 'animate-pulse' : ''}`}
-                style={{
-                  border: `5px solid ${ringColor}`,
-                }}
-              />
-
-              {/* Solid inner circle */}
-              <div
-                className="absolute inset-[26px] rounded-full"
-                style={{
-                  backgroundColor: ringColor,
-                }}
-              />
-
-              {isWinner && (
+                className={`absolute inset-0 transition-[scale,opacity] duration-200 ${lost ? 'opacity-0' : 'opacity-100'}`}
+                style={{ scale }}
+              >
+                {/* Outer concentric ring */}
                 <div
-                  className="absolute inset-[-18px] animate-ping rounded-full"
-                  style={{ border: '4px solid rgba(0,0,0,0.45)' }}
+                  className={`absolute inset-0 rounded-full ${isSelecting || isWinner ? 'animate-pulse' : ''}`}
+                  style={{
+                    border: `5px solid ${ringColor}`,
+                  }}
                 />
-              )}
+
+                {/* Solid inner circle */}
+                <div
+                  className="absolute inset-[26px] rounded-full"
+                  style={{
+                    backgroundColor: ringColor,
+                  }}
+                />
+
+                {isWinner && (
+                  <div
+                    className="absolute inset-[-18px] animate-ping rounded-full"
+                    style={{ border: '4px solid rgba(0,0,0,0.45)' }}
+                  />
+                )}
+              </div>
             </div>
           )
         })}

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { peerColor } from '@/lib/presence'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import BarButton from '@/components/BarButton'
 import DayNav, { action } from '@/components/daily/DayNav'
 import { NYT_FIRST_DAY, validDay } from '@/lib/daily'
 import { useSiteDay } from '@/lib/play-day'
@@ -295,9 +296,9 @@ function CrosswordGrid({
             className="sticky top-0 z-10 mb-2 flex min-h-12 items-center gap-2 rounded-md bg-[var(--ink-paper)] px-1 py-2"
           >
             {/* Phones have no Tab key, so arrows either side of the clue step through the clues. */}
-            <button type="button" className={arrow} aria-label="Previous clue" onClick={() => step(true)}>
+            <BarButton className={arrow} aria-label="Previous clue" onPress={() => step(true)}>
               ‹
-            </button>
+            </BarButton>
             {selected && (
               <p className="mr-auto text-sm">
                 <strong>
@@ -307,21 +308,20 @@ function CrosswordGrid({
               </p>
             )}
             {crossing.length > 1 && (
-              <button
-                type="button"
+              <BarButton
                 className={action}
-                onClick={() => {
+                onPress={() => {
                   const other = crossing.find((clue) => clue !== selected)
                   if (other) setDirection(other.direction)
                   focus(active)
                 }}
               >
                 Switch
-              </button>
+              </BarButton>
             )}
-            <button type="button" className={arrow} aria-label="Next clue" onClick={() => step(false)}>
+            <BarButton className={arrow} aria-label="Next clue" onPress={() => step(false)}>
               ›
-            </button>
+            </BarButton>
           </div>
           <div
             className="[container-type:inline-size] grid w-full overflow-hidden border border-[#445161] bg-[#445161]"
