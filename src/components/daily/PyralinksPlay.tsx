@@ -413,8 +413,8 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   const [hovered, setHovered] = useState<number | null>(null)
   const [justSwapped, setJustSwapped] = useState<Set<number> | null>(null)
   const [statusMessage, setStatusMessage] = useState<string>('')
-  const [shareStatus, setShareStatus] = useState<'image' | 'native' | 'text' | 'failed' | null>(null)
-  const [textCopyState, setTextCopyState] = useState<'copied' | 'failed' | null>(null)
+  const [shareStatus, setShareStatus] = useState<'native' | 'text' | 'failed' | null>(null)
+  const [imageCopyState, setImageCopyState] = useState<'copied' | 'failed' | null>(null)
   const [showShareFallback, setShowShareFallback] = useState(false)
   const [includeTimeAndSwaps, setIncludeTimeAndSwaps] = useState(true)
 
@@ -780,46 +780,46 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
 
   const shareSpec = useMemo(() => buildPyralinksShareSpec(shareInput), [shareInput])
   const shareFeedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const textFeedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const imageFeedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     return () => {
       if (shareFeedbackTimerRef.current) clearTimeout(shareFeedbackTimerRef.current)
-      if (textFeedbackTimerRef.current) clearTimeout(textFeedbackTimerRef.current)
+      if (imageFeedbackTimerRef.current) clearTimeout(imageFeedbackTimerRef.current)
     }
   }, [])
 
-  const showShareFeedback = useCallback((mode: 'image' | 'native' | 'text' | 'failed') => {
+  const showShareFeedback = useCallback((mode: 'native' | 'text' | 'failed') => {
     if (shareFeedbackTimerRef.current) clearTimeout(shareFeedbackTimerRef.current)
     setShareStatus(mode)
     shareFeedbackTimerRef.current = setTimeout(() => setShareStatus(null), mode === 'failed' ? 3000 : 2000)
   }, [])
 
-  const handleCopyText = useCallback(async () => {
-    const text = formatPyralinksShare(shareInput)
+  const handleCopyImage = useCallback(async () => {
+    const blob = renderPyralinksSharePngBlobSync(shareSpec)
     try {
-      if (typeof navigator === 'undefined' || typeof navigator.clipboard?.writeText !== 'function') {
-        throw new Error('Clipboard unavailable')
+      if (!blob || typeof ClipboardItem === 'undefined' || typeof navigator.clipboard?.write !== 'function') {
+        throw new Error('Image clipboard unavailable')
       }
-      await navigator.clipboard.writeText(text)
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
       setShowShareFallback(false)
       setShareStatus((prev) => (prev === 'failed' ? null : prev))
-      if (textFeedbackTimerRef.current) clearTimeout(textFeedbackTimerRef.current)
-      setTextCopyState('copied')
-      textFeedbackTimerRef.current = setTimeout(() => setTextCopyState(null), 2000)
+      if (imageFeedbackTimerRef.current) clearTimeout(imageFeedbackTimerRef.current)
+      setImageCopyState('copied')
+      imageFeedbackTimerRef.current = setTimeout(() => setImageCopyState(null), 2000)
     } catch {
       setShowShareFallback(true)
       setShareStatus(null)
-      if (textFeedbackTimerRef.current) clearTimeout(textFeedbackTimerRef.current)
-      setTextCopyState('failed')
-      textFeedbackTimerRef.current = setTimeout(() => setTextCopyState(null), 3000)
+      if (imageFeedbackTimerRef.current) clearTimeout(imageFeedbackTimerRef.current)
+      setImageCopyState('failed')
+      imageFeedbackTimerRef.current = setTimeout(() => setImageCopyState(null), 3000)
     }
-  }, [shareInput])
+  }, [shareSpec])
 
   const handleShare = useCallback(async () => {
     const text = formatPyralinksShare(shareInput)
-    const blob = renderPyralinksSharePngBlobSync(shareSpec)
     const isCoarse = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(pointer: coarse)').matches)
+    const blob = isCoarse ? renderPyralinksSharePngBlobSync(shareSpec) : null
 
     if (isCoarse && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
@@ -833,7 +833,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
           await navigator.share({ title: shareSpec.headerText, text })
         }
         setShowShareFallback(false)
-        setTextCopyState((prev) => (prev === 'failed' ? null : prev))
+        setImageCopyState((prev) => (prev === 'failed' ? null : prev))
         showShareFeedback('native')
         return
       } catch (err) {
@@ -842,28 +842,16 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     }
 
     try {
-      if (blob && typeof ClipboardItem !== 'undefined' && typeof navigator.clipboard?.write === 'function') {
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
-        setShowShareFallback(false)
-        setTextCopyState((prev) => (prev === 'failed' ? null : prev))
-        showShareFeedback('image')
-        return
-      }
-    } catch {
-      // Fall back to plain text share when image clipboard writes are unavailable
-    }
-
-    try {
       if (typeof navigator === 'undefined' || typeof navigator.clipboard?.writeText !== 'function') {
         throw new Error('Clipboard unavailable')
       }
       await navigator.clipboard.writeText(text)
       setShowShareFallback(false)
-      setTextCopyState((prev) => (prev === 'failed' ? null : prev))
+      setImageCopyState((prev) => (prev === 'failed' ? null : prev))
       showShareFeedback('text')
     } catch {
       setShowShareFallback(true)
-      setTextCopyState(null)
+      setImageCopyState(null)
       showShareFeedback('failed')
     }
   }, [dailyDay, shareInput, shareSpec, showShareFeedback])
@@ -1666,28 +1654,26 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
               onClick={() => void handleShare()}
               className="rounded-xl bg-[#f97316] px-5 py-2 text-sm font-bold text-white shadow-[0_3px_0_rgba(0,0,0,0.45)] transition hover:brightness-110 active:translate-y-0.5"
             >
-              {shareStatus === 'image'
-                ? 'Image copied!'
-                : shareStatus === 'native'
-                  ? 'Shared!'
-                  : shareStatus === 'text'
-                    ? 'Text copied!'
-                    : shareStatus === 'failed'
-                      ? 'Copy failed — see below'
-                      : 'Share Result (S)'}
+              {shareStatus === 'native'
+                ? 'Shared!'
+                : shareStatus === 'text'
+                  ? 'Text copied!'
+                  : shareStatus === 'failed'
+                    ? 'Copy failed — see below'
+                    : 'Share Result (S)'}
             </button>
             <button
               type="button"
-              data-testid="pyralinks-copy-text-btn"
-              data-copy-status={textCopyState ?? ''}
-              onClick={() => void handleCopyText()}
+              data-testid="pyralinks-copy-image-btn"
+              data-copy-status={imageCopyState ?? ''}
+              onClick={() => void handleCopyImage()}
               className="rounded-xl border border-[#3a3a3a] bg-[#320b29] px-4 py-2 text-sm font-semibold text-[#f5eef3] transition hover:border-[#f97316]/60 hover:bg-[#3e1034]"
             >
-              {textCopyState === 'copied'
-                ? 'Copied!'
-                : textCopyState === 'failed'
+              {imageCopyState === 'copied'
+                ? 'PNG copied!'
+                : imageCopyState === 'failed'
                   ? 'Copy failed — see below'
-                  : 'Copy Text'}
+                  : 'Copy PNG'}
             </button>
           </div>
 

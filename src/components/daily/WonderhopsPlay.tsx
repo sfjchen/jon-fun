@@ -24,6 +24,7 @@ import {
   wonderhopsSecondsForMode,
   type WonderhopsHopResult,
   type WonderhopsMode,
+  type WonderhopsRejectionReason,
   type WonderhopsTier,
 } from '@/lib/wonderhops'
 import type { WonderhopsPuzzle } from '@/lib/daily/wonderhops'
@@ -79,7 +80,7 @@ type RestoredActiveRun = {
 
 type RejectionNotice = {
   message: string
-  isArchiveMiss: boolean
+  reason: WonderhopsRejectionReason | 'empty'
 }
 
 const TIER_META: Record<WonderhopsTier, HopTierMeta> = {
@@ -928,18 +929,19 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
     }
     const trimmed = input.trim()
     if (!trimmed) {
-      setRejection({ message: 'Type an answer before submitting.', isArchiveMiss: false })
+      setRejection({ message: 'Type an answer before submitting.', reason: 'empty' })
       inputRef.current?.focus()
       return
     }
     const hopResult = scoreWonderhopsAnswer(currentPrompt, mode, trimmed)
     if (!hopResult.accepted) {
-      const isArchiveMiss = hopResult.detail.includes('dated archive')
+      const reason = hopResult.rejectionReason ?? 'not-in-archive'
       setRejection({
-        message: isArchiveMiss
-          ? `"${trimmed}" isn't in the dated archive — try another answer while the timer runs.`
-          : `${hopResult.detail} ("${trimmed}") — try another answer while the timer runs.`,
-        isArchiveMiss,
+        message:
+          reason === 'not-in-archive'
+            ? `"${trimmed}" isn't in the dated archive — try another answer while the timer runs.`
+            : `${hopResult.detail} ("${trimmed}") — try another answer while the timer runs.`,
+        reason,
       })
       setRejectionCount((c) => c + 1)
       setInput('')
@@ -1363,19 +1365,28 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Type your answer..."
                 maxLength={80}
+                autoComplete="off"
+                enterKeyHint="send"
+                aria-invalid={rejection ? true : undefined}
+                aria-describedby={rejection ? 'wonderhops-rejection' : undefined}
                 className="wh-champ min-w-0 flex-1"
               />
-              <button type="submit" className="wh-btn wh-btn-plein">
+              <button type="submit" onMouseDown={(e) => e.preventDefault()} className="wh-btn wh-btn-plein">
                 Hop
               </button>
             </form>
 
             {rejection && (
-              <div role="status" data-testid="wonderhops-rejection" className="mt-2.5 space-y-1 text-xs">
+              <div
+                id="wonderhops-rejection"
+                role="status"
+                data-testid="wonderhops-rejection"
+                className="mt-2.5 space-y-1 text-xs"
+              >
                 <p className="font-medium" style={{ color: 'var(--rate)' }}>
                   {rejection.message}
                 </p>
-                {rejection.isArchiveMiss && (
+                {rejection.reason === 'not-in-archive' && (
                   <p data-testid="wonderhops-rejection-coverage" style={{ color: 'var(--encre-douce)' }}>
                     Local play scores archived answers, aliases, and variants. Wonderhop&apos;s live judge validates
                     real off-list answers.

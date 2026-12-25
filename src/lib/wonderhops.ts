@@ -107,12 +107,15 @@ export type WonderhopsOtherAnswer = {
   isMine: boolean
 }
 
+export type WonderhopsRejectionReason = 'timeout' | 'no-letters' | 'non-answer' | 'not-in-archive'
+
 export type WonderhopsHopResult = {
   promptId: string
   prompt: string
   answer: string
   matchedLabel: string | null
   accepted: boolean
+  rejectionReason?: WonderhopsRejectionReason | undefined
   tier: WonderhopsTier
   score: number
   detail: string
@@ -664,6 +667,7 @@ export function scoreWonderhopsAnswer(
       answer: '',
       matchedLabel: null,
       accepted: false,
+      rejectionReason: 'timeout',
       tier: 'temps',
       score: 0,
       detail: "Time's up.",
@@ -673,17 +677,24 @@ export function scoreWonderhopsAnswer(
 
   const match = findMatchingEntry(prompt, mode, cleaned)
   if (!match) {
-    const detail = !/\p{L}/u.test(cleaned)
-      ? 'Write it out in letters.'
+    const rejectionReason: WonderhopsRejectionReason = !/\p{L}/u.test(cleaned)
+      ? 'no-letters'
       : isNonAnswerInput(cleaned)
-        ? "That doesn't look like an answer. Give it a real try!"
-        : 'Not in the dated archive for this prompt — unlisted answers require Wonderhop’s live judge.'
+        ? 'non-answer'
+        : 'not-in-archive'
+    const detail =
+      rejectionReason === 'no-letters'
+        ? 'Write it out in letters.'
+        : rejectionReason === 'non-answer'
+          ? "That doesn't look like an answer. Give it a real try!"
+          : 'Not in the dated archive for this prompt — unlisted answers require Wonderhop’s live judge.'
     return {
       promptId: prompt.id,
       prompt: prompt.prompt,
       answer: cleaned,
       matchedLabel: null,
       accepted: false,
+      rejectionReason,
       tier: 'rate',
       score: 0,
       detail,

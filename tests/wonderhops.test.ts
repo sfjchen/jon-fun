@@ -151,12 +151,14 @@ test('wonderhopsSecondsForMode uses 40s for abyss and 30s for other modes', () =
 test('scoreWonderhopsAnswer rejects made-up answers with 0 points and builds timeout reveal', () => {
   const res = scoreWonderhopsAnswer(abyssPrompt, 'abyss', 'zzqa-invalid')
   assert.equal(res.accepted, false)
+  assert.equal(res.rejectionReason, 'not-in-archive')
   assert.equal(res.score, 0)
   assert.equal(res.matchedLabel, null)
   assert.match(res.detail, /not in the dated archive/i)
 
   const timeout = scoreWonderhopsAnswer(abyssPrompt, 'abyss', '')
   assert.equal(timeout.accepted, false)
+  assert.equal(timeout.rejectionReason, 'timeout')
   assert.equal(timeout.tier, 'temps')
   assert.equal(timeout.score, 0)
   assert.equal(timeout.detail, "Time's up.")
@@ -837,6 +839,7 @@ test('2026-12-20 Wonderhop Sky scores sourced off-list entries in both player lo
   // Archived alias ('nuages' -> 'Cloud') scores identically in player logic and server verifier
   const aliasRes = scoreWonderhopsAnswer(skyQ1, 'sky', 'nuages')
   assert.equal(aliasRes.accepted, true)
+  assert.equal(aliasRes.rejectionReason, undefined)
   assert.equal(aliasRes.matchedLabel, 'Cloud')
   assert.equal(aliasRes.score, 100)
   const aliasAnswers = ['nuages', ...puzzle.prompts.sky.slice(1).map((p) => p.entries[0]!.label)]
@@ -882,16 +885,19 @@ test('2026-12-20 Wonderhop Sky scores sourced off-list entries in both player lo
 
   const nonLetters = scoreWonderhopsAnswer(skyQ1, 'sky', '???')
   assert.equal(nonLetters.accepted, false)
+  assert.equal(nonLetters.rejectionReason, 'no-letters')
   assert.equal(nonLetters.score, 0)
   assert.match(nonLetters.detail, /letters/i)
 
   const gibberish = scoreWonderhopsAnswer(skyQ1, 'sky', 'qwerty')
   assert.equal(gibberish.accepted, false)
+  assert.equal(gibberish.rejectionReason, 'non-answer')
   assert.equal(gibberish.score, 0)
   assert.match(gibberish.detail, /real try/i)
 
   const trapMiss = scoreWonderhopsAnswer(skyPrompt, 'sky', 'nice')
   assert.equal(trapMiss.accepted, false)
+  assert.equal(trapMiss.rejectionReason, 'not-in-archive')
   assert.equal(trapMiss.score, 0)
 })
 
