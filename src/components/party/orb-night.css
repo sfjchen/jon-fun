@@ -10,6 +10,7 @@
   --deep: #0f1419;
   --tint: #f4f4f4;
   max-width: 1100px;
+  overflow-wrap: anywhere;
   margin: 0 auto;
   padding: 4px 16px 48px;
   font-family: 'Outfit', system-ui, sans-serif;
@@ -218,6 +219,15 @@
   min-height: 44px;
   font-weight: 500;
 }
+.orb-night .clue > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.orb-night .clue .who {
+  flex: none;
+  max-width: 45%;
+  text-align: right;
+}
 .orb-night .clue b {
   color: var(--deep);
   text-align: right;
@@ -292,6 +302,11 @@
 }
 .orb-night.tv .clues li {
   break-inside: avoid;
+}
+.orb-night.tv .standings li {
+  gap: 0 8px;
+  padding: 3px 0;
+  font-size: 19px;
 }
 .orb-night.tv .clock {
   font-size: 56px;

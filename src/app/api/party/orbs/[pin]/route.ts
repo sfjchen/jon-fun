@@ -8,21 +8,24 @@ import { validateRoomPin } from '@/lib/poker'
 import { ORB_SETS } from '@/lib/party/orb-sets'
 import { ORB_GUESS_MAX, ORB_ROUNDS } from '@/lib/party/orbs'
 import { orbPuzzleAt, orbRoundDone, playOrb } from '@/lib/party/orbs-room'
+import { ownsSeat } from '@/lib/party/seat'
 import { transitionRoom, TRANSITION_PHASE } from '@/lib/party/room'
 
+const seat = { playerId: z.uuid(), seat: z.string() }
+const round = z.number().int()
 const Body = z.discriminatedUnion('action', [
-  z.object({ action: z.literal('set'), playerId: z.uuid(), set: z.number().int().min(0) }),
+  z.object({ action: z.literal('set'), ...seat, set: z.number().int().min(0) }),
   z.object({
     action: z.literal('guess'),
-    playerId: z.uuid(),
-    round: z.number().int(),
+    ...seat,
+    round,
     item: z.number().int().min(0),
     guess: z.string().trim().min(1).max(ORB_GUESS_MAX),
   }),
-  z.object({ action: z.literal('quit'), playerId: z.uuid(), round: z.number().int() }),
-  z.object({ action: z.literal('end'), playerId: z.uuid() }),
-  z.object({ action: z.literal('expire'), round: z.number().int() }),
-  z.object({ action: z.literal('advance'), playerId: z.uuid() }),
+  z.object({ action: z.literal('quit'), ...seat, round }),
+  z.object({ action: z.literal('end'), ...seat, round }),
+  z.object({ action: z.literal('expire'), round }),
+  z.object({ action: z.literal('advance'), ...seat, round }),
 ])
 
 /** Answers with an error message and status. */
@@ -55,6 +58,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       return due ? await endRound() : NextResponse.json({ success: true })
     }
 
+    if (!ownsSeat(body.playerId, body.seat)) return fail('Join the room again', 403)
+
     if (body.action === 'guess' || body.action === 'quit') {
       if (!players.some((p) => p.player_id === body.playerId)) return fail('You are not in this room', 403)
       if (room.phase !== 'orbs_answer' || room.round_index !== body.round || timeUp) return fail('Time is up', 409)
@@ -77,13 +82,14 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       return NextResponse.json({ success: true })
     }
 
-    if (body.action === 'end') return room.phase === 'orbs_answer' ? await endRound() : fail('No round is on')
-
-    if (room.phase !== 'orbs_scores') return fail('Finish this round first')
+    /* A double tap or late resend names a round or phase that has passed, and changes nothing. */
+    const from = body.action === 'end' ? 'orbs_answer' : 'orbs_scores'
+    if (room.phase !== from || room.round_index !== body.round) return NextResponse.json({ success: true })
+    if (body.action === 'end') return await endRound()
     if (room.round_index >= ORB_ROUNDS) return await transitionRoom(pin, { phase: 'finished' }, now, room)
-    const round = room.round_index + 1
-    const deadline = new Date(Date.now() + orbPuzzleAt(room, round)!.secs * 1000).toISOString()
-    return await transitionRoom(pin, { phase: 'orbs_answer', round_index: round, deadline_at: deadline }, now, room)
+    const next = room.round_index + 1
+    const deadline = new Date(Date.now() + orbPuzzleAt(room, next)!.secs * 1000).toISOString()
+    return await transitionRoom(pin, { phase: 'orbs_answer', round_index: next, deadline_at: deadline }, now, room)
   } catch {
     return fail('Something broke, try again', 500)
   }

@@ -10,7 +10,7 @@ Built with Next.js 16 (App Router), TypeScript, Tailwind v4 and Supabase (Postgr
 - **Notes** (`/games/notes`): Tiptap notes vault with inline AI lookups, tables, attachments and search
 - **1 Sentence Everyday** (`/games/daily-log`): one sentence per day, calendar, export, cross-device sync
 - **Daily games** (Daily drawer on the home page): Wordle, Mini, Connections, Spelling Bee, Krillion and Anthropeum for the same Pacific date, with server-checked scores and group leaderboards (`/leaderboards`)
-- **Party games** (Quip Clash, Fib It, Enough About You): played from phones with a room PIN (Personal Identification Number)
+- **Party games** (Quip Clash, Fib It, Enough About You, Orb Night): played from phones with a room PIN (Personal Identification Number)
 - **Jeopardy with Friends** (`/games/jeopardy`): custom boards with a shared buzzer
 - **Connections** (`/games/connections`): 16-word, 4-group puzzles with a public shelf
 - **Smaller games**: 24, 5 Can Sorting, Mental Obstacle Course, Texas Hold'em chip tracker, Chwazi finger chooser, Focus Chimes (`/games/tmr`), Pear Navigator

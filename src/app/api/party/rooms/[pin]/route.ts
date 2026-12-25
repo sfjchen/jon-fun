@@ -12,6 +12,7 @@ import { seedEayIntake } from '@/lib/party/eay-start'
 import { EAY_INTAKE_QUESTIONS } from '@/lib/party/prompts-eay'
 import { ORB_SETS } from '@/lib/party/orb-sets'
 import { orbPuzzleAt, orbSetOf, orbState } from '@/lib/party/orbs-room'
+import { ownsSeat, seatToken } from '@/lib/party/seat'
 import { transitionRoom } from '@/lib/party/room'
 
 /**
@@ -47,7 +48,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const kind = room.game_kind as string
 
     if (kind === 'orbs') {
-      const viewer = request.nextUrl.searchParams.get('playerId')
+      const { searchParams } = request.nextUrl
+      const id = searchParams.get('playerId')
+      const viewer = id && ownsSeat(id, searchParams.get('seat')) ? id : null
       return NextResponse.json({ room, players, orbs: await orbState(room, players, viewer) })
     }
 
@@ -191,7 +194,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
           }
           if (seat) {
             const hostId = seat.player_id === room.host_id ? { hostId: room.host_id } : {}
-            return NextResponse.json({ playerId: seat.player_id, ...hostId })
+            return NextResponse.json({ playerId: seat.player_id, seat: seatToken(seat.player_id), ...hostId })
           }
         }
         const { count } = await supabase
@@ -219,7 +222,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         } else {
           await supabase.from('party_rooms').update({ last_activity: now }).eq('pin', pin)
         }
-        return NextResponse.json({ playerId: newPlayerId })
+        return NextResponse.json({ playerId: newPlayerId, seat: seatToken(newPlayerId) })
       }
 
       case 'start': {

@@ -97,7 +97,7 @@ export default function QuiplashGame() {
     await loadOnce(room.pin)
   }
 
-  const isHost = hostId && room?.host_id === hostId
+  const isHost = !!room?.host_id && [playerId, hostId].includes(room.host_id)
   const phase = room?.phase ?? 'lobby'
 
   const myMatchups = useMemo(() => {

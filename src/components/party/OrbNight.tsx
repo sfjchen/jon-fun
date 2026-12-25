@@ -39,7 +39,9 @@ function Standings({ rows, me, live }: { rows: OrbState['standings']; me: string
     <ol className="standings">
       {rows.map((r) => (
         <li key={r.id} data-testid="orb-standing">
-          <span className="muted">{1 + rows.filter((o) => o.total > r.total).length}</span>
+          <span className="muted">
+            {1 + rows.filter((o) => o.total > r.total || (o.total === r.total && o.found > r.found)).length}
+          </span>
           <span className={`name ${r.id === me ? 'me' : ''}`}>
             {r.name}
             {live && r.done && <span className="muted"> · done</span>}
@@ -117,7 +119,8 @@ function TypedAnswer({ label, onGuess }: { label: string; onGuess: (guess: strin
           spellCheck={false}
           enterKeyHint="go"
         />
-        <button type="submit" disabled={busy || !text.trim()}>
+        {/* Keeps focus in the box when tapped, so the phone keyboard stays up. */}
+        <button type="submit" onMouseDown={(e) => e.preventDefault()} disabled={!text.trim()}>
           Go
         </button>
       </div>
@@ -221,7 +224,7 @@ function Answers({ orbs }: { orbs: OrbState }) {
               {a.clue && <span>{a.clue} </span>}
               <b>{a.answer}</b>
             </span>
-            <span className="muted">
+            <span className="muted who">
               {a.by.length === 0 ? 'Nobody' : a.by.length === 1 && n > 1 ? `Only ${a.by[0]}` : `${a.by.length} of ${n}`}
             </span>
           </div>
@@ -278,7 +281,7 @@ export default function OrbNight() {
     if (d?.room && d.orbs) setData({ ...d, skew: d.orbs.now - Date.now() })
   }, [])
   const lobby = usePartyLobby('orbs', onPayload)
-  const { playerId, clientReady, pinInput, setPinInput, error, setError, loadOnce } = lobby
+  const { playerId, setPlayerId, clientReady, pinInput, setPinInput, error, setError, loadOnce } = lobby
 
   /* Reads the invite: ?pin= fills the join form and ?tv= opens the shared screen. */
   useEffect(() => {
@@ -288,10 +291,15 @@ export default function OrbNight() {
     const screen = q.get('tv')
     const id = setTimeout(() => {
       if (screen && /^\d{4}$/.test(screen)) setTv(screen)
-      else if (pin && /^\d{4}$/.test(pin) && !sessionStorage.getItem(sessionKeys('orbs').playerId)) setPinInput(pin)
+      else if (pin && /^\d{4}$/.test(pin) && sessionStorage.getItem(sessionKeys('orbs').pin) !== pin) {
+        /* An invite to another room beats the seat this tab still holds in an old one. */
+        Object.values(sessionKeys('orbs')).forEach((k) => sessionStorage.removeItem(k))
+        setPlayerId(null)
+        setPinInput(pin)
+      }
     })
     return () => clearTimeout(id)
-  }, [clientReady, setPinInput])
+  }, [clientReady, setPinInput, setPlayerId])
 
   const room = data?.room
   const { startGame, playAgain } = usePartyRoomActions(room?.pin, playerId, loadOnce, setError)
@@ -303,6 +311,18 @@ export default function OrbNight() {
   const leader = orbs?.standings[0]
   usePartySfx(tv || seated ? phase : undefined, data?.players.length ?? 0, leader?.id === playerId, null)
 
+  /* Starts each new screen at the top with old errors gone. */
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    setError(null)
+  }, [phase, room?.round_index, setError])
+
+  /* Keeps the room in the address, so a refresh returns here and not to an older invite. */
+  const seatPin = seated && !tv ? room?.pin : undefined
+  useEffect(() => {
+    if (seatPin) window.history.replaceState(null, '', `?pin=${seatPin}`)
+  }, [seatPin])
+
   /** Sends an action, then reloads the room, and returns the verdict when it was a guess. */
   const send: Send = async (body) => {
     if (!room) return null
@@ -310,7 +330,7 @@ export default function OrbNight() {
       const res = await partyFetch(`/api/party/orbs/${room.pin}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...body, playerId }),
+        body: JSON.stringify({ ...body, playerId, seat: sessionStorage.getItem(sessionKeys('orbs').seat) ?? '' }),
       })
       const out = (await res.json()) as { verdict?: OrbVerdict; error?: string }
       /* A verdict returns before the reload, so a typed answer can move focus while its box is still on the page. */
@@ -504,7 +524,7 @@ export default function OrbNight() {
                     </button>
                   )}
                   {host && (
-                    <button type="button" onClick={() => send({ action: 'end' })}>
+                    <button type="button" onClick={() => send({ action: 'end', round: room.round_index })}>
                       End round for all
                     </button>
                   )}
@@ -534,7 +554,11 @@ export default function OrbNight() {
             <h2>Standings</h2>
             <Standings rows={orbs.standings} me={playerId} live={false} />
             {host ? (
-              <button type="button" className="main" onClick={() => send({ action: 'advance' })}>
+              <button
+                type="button"
+                className="main"
+                onClick={() => send({ action: 'advance', round: room.round_index })}
+              >
                 {room.round_index < ORB_ROUNDS ? 'Next puzzle' : 'See who won'}
               </button>
             ) : (

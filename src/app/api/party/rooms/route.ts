@@ -3,6 +3,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { supabaseAdmin as supabase } from '@/lib/supabase'
 import { generateRoomPin } from '@/lib/poker'
 import { PARTY_MAX_PLAYERS_DEFAULT, PARTY_NAME_MAX_LEN } from '@/lib/party/constants'
+import { seatToken } from '@/lib/party/seat'
 import { ORB_MAX_PLAYERS } from '@/lib/party/orbs'
 import type { PartyGameKind } from '@/lib/party/types'
 
@@ -81,7 +82,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to create host player' }, { status: 500 })
     }
 
-    return NextResponse.json({ pin: finalPin, hostId, playerId })
+    return NextResponse.json({ pin: finalPin, hostId, playerId, seat: seatToken(playerId) })
   } catch {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }

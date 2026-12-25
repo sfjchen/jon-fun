@@ -7,7 +7,7 @@ import { partyFetch, partyRoomUrl, sessionKeys } from '@/lib/party/constants'
 import type { PartyGameKind } from '@/lib/party/types'
 import { playSound } from '@/lib/sound'
 
-type SessionPatch = { pin?: string; playerId?: string; hostId?: string | null; playerName?: string }
+type SessionPatch = { pin?: string; playerId?: string; hostId?: string | null; playerName?: string; seat?: string }
 
 function fetchError(e: unknown, fallback: string): string {
   if (e instanceof DOMException && e.name === 'AbortError') return 'Request timed out'
@@ -52,12 +52,13 @@ export function usePartyLobby(gameKind: PartyGameKind, onPayload: (data: unknown
       if (d.pin !== undefined) sessionStorage.setItem(keys.pin, d.pin)
       if (d.playerId !== undefined) sessionStorage.setItem(keys.playerId, d.playerId)
       if (d.hostId !== undefined) sessionStorage.setItem(keys.hostId, d.hostId ?? '')
+      if (d.seat !== undefined) sessionStorage.setItem(keys.seat, d.seat)
       if (d.playerName !== undefined) {
         sessionStorage.setItem(keys.playerName, d.playerName)
         saveDevicePlayer({ name: d.playerName, group: getDevicePlayer()?.group ?? 'public' })
       }
     },
-    [keys.hostId, keys.pin, keys.playerId, keys.playerName],
+    [keys.hostId, keys.pin, keys.playerId, keys.playerName, keys.seat],
   )
 
   const loadOnce = useCallback(
@@ -96,7 +97,13 @@ export function usePartyLobby(gameKind: PartyGameKind, onPayload: (data: unknown
       setPinInput(data.pin)
       setPlayerId(data.playerId)
       setHostId(data.hostId)
-      saveSession({ pin: data.pin, playerId: data.playerId, hostId: data.hostId, playerName: nameInput.trim() })
+      saveSession({
+        pin: data.pin,
+        playerId: data.playerId,
+        hostId: data.hostId,
+        playerName: nameInput.trim(),
+        seat: data.seat,
+      })
       playSound('bell')
       await loadOnce(data.pin)
     } catch (e) {
@@ -123,7 +130,13 @@ export function usePartyLobby(gameKind: PartyGameKind, onPayload: (data: unknown
       if (!res.ok) throw new Error(data.error || 'Join failed')
       setPlayerId(data.playerId)
       if (data.hostId) setHostId(data.hostId)
-      saveSession({ pin: pinInput, playerId: data.playerId, hostId: data.hostId, playerName: nameInput.trim() })
+      saveSession({
+        pin: pinInput,
+        playerId: data.playerId,
+        hostId: data.hostId,
+        playerName: nameInput.trim(),
+        seat: data.seat,
+      })
       playSound('chime')
       await loadOnce(pinInput)
     } catch (e) {
