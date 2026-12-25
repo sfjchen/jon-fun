@@ -258,6 +258,20 @@ export default function WorldWarpPlay({ puzzle }: Props) {
     [picks, puzzle.rounds],
   )
   const displayPoints = correctCount * WORLD_WARP_POINTS_PER_ROUND
+  const summaryItems = useMemo(
+    () =>
+      puzzle.rounds.map((r, i) => {
+        const ok = picks[i] === r.correctIndex
+        const answer = r.choices[r.correctIndex]
+        return {
+          number: r.number,
+          ok,
+          label: answer ? formatWorldWarpLabel(answer) : '',
+          period: answer ? formatWorldWarpPeriod(answer) : '',
+        }
+      }),
+    [picks, puzzle.rounds],
+  )
 
   const hasTargetShares = useMemo(
     () => (round ? Object.values(round.countries).some((c) => c.targetShare !== undefined) : false),
@@ -1278,31 +1292,27 @@ export default function WorldWarpPlay({ puzzle }: Props) {
           )}
 
           <div className="mt-5 space-y-2">
-            {puzzle.rounds.map((r, i) => {
-              const ok = picks[i] === r.correctIndex
-              const answer = r.choices[r.correctIndex]
-              return (
-                <button
-                  key={r.number}
-                  type="button"
-                  onClick={() => jumpToRound(i)}
-                  className="ww-summary-row w-full cursor-pointer text-left hover:opacity-90"
-                >
-                  <span>
-                    <span className={ok ? 'ww-mark-right mr-2' : 'ww-mark-wrong mr-2'}>{ok ? '✓' : '✕'}</span>
-                    <span className="font-semibold">{answer ? formatWorldWarpLabel(answer) : ''}</span>
-                    {answer && formatWorldWarpPeriod(answer) ? (
-                      <span className="ml-1.5 text-xs" style={{ color: 'var(--muted)' }}>
-                        · {formatWorldWarpPeriod(answer)}
-                      </span>
-                    ) : null}
-                  </span>
-                  <span className="text-xs" style={{ fontFamily: 'var(--mono)', color: 'var(--muted)' }}>
-                    Map {i + 1} →
-                  </span>
-                </button>
-              )
-            })}
+            {summaryItems.map((item, i) => (
+              <button
+                key={item.number}
+                type="button"
+                onClick={() => jumpToRound(i)}
+                className="ww-summary-row w-full cursor-pointer text-left hover:opacity-90"
+              >
+                <span>
+                  <span className={item.ok ? 'ww-mark-right mr-2' : 'ww-mark-wrong mr-2'}>{item.ok ? '✓' : '✕'}</span>
+                  <span className="font-semibold">{item.label}</span>
+                  {item.period ? (
+                    <span className="ml-1.5 text-xs" style={{ color: 'var(--muted)' }}>
+                      · {item.period}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="text-xs" style={{ fontFamily: 'var(--mono)', color: 'var(--muted)' }}>
+                  Map {i + 1} →
+                </span>
+              </button>
+            ))}
           </div>
         </div>
       )}
@@ -1336,21 +1346,22 @@ export default function WorldWarpPlay({ puzzle }: Props) {
             <p className="ww-modal-sub">
               Maps identified · {displayPoints} / {WORLD_WARP_MAX_POINTS} points
             </p>
-            <div className="ww-modal-marks" aria-label="Round results">
-              {puzzle.rounds.map((r, i) => {
-                const ok = picks[i] === r.correctIndex
-                const answer = r.choices[r.correctIndex]
-                return (
+            <ul className="ww-modal-summary" aria-label="Round results">
+              {summaryItems.map((item, i) => (
+                <li key={item.number} className="ww-modal-summary-row">
                   <span
-                    key={r.number}
-                    className={`ww-modal-mark ${ok ? 'won' : 'lost'}`}
-                    title={`Map ${i + 1}: ${answer ? formatWorldWarpLabel(answer) : ''}`}
+                    className={item.ok ? 'ww-mark-right' : 'ww-mark-wrong'}
+                    aria-label={`Map ${i + 1}: ${item.ok ? 'Correct' : 'Wrong'}`}
                   >
-                    {ok ? '✅' : '❌'}
+                    {item.ok ? '✓' : '✕'}
                   </span>
-                )
-              })}
-            </div>
+                  <span className="ww-modal-summary-text">
+                    <strong>{item.label}</strong>
+                    {item.period ? <span className="ww-modal-summary-period"> · {item.period}</span> : null}
+                  </span>
+                </li>
+              ))}
+            </ul>
             <p className="ww-modal-status">
               {isPracticeResult('world-warp', puzzle.day) ? (
                 'Future preview · not ranked'

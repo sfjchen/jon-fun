@@ -721,6 +721,22 @@ function fillSpherePolygons(
   ctx.fill()
 }
 
+/** Returns the index of the geodesic hex cell closest to a geographic `(lat, lon)` coordinate. */
+function findClosestHexCellIndex(lat: number, lon: number): number {
+  const p = latLonToVec3(lat, lon)
+  let bestIdx = 0
+  let bestDot = -Infinity
+  for (let i = 0; i < HEX_CELLS.length; i++) {
+    const c = HEX_CELLS[i]!.center
+    const d = c[0] * p[0] + c[1] * p[1] + c[2] * p[2]
+    if (d > bestDot) {
+      bestDot = d
+      bestIdx = i
+    }
+  }
+  return bestIdx
+}
+
 /** Interactive 3D canvas globe rendering country-level statistic elevation and tools. */
 function StatlasGlobe({
   stat,
@@ -749,6 +765,14 @@ function StatlasGlobe({
   const isLocal = Boolean((stat as { group?: unknown }).group) || statId.startsWith('local-')
   const statFocus = (stat as { focus?: { lat?: number; lon?: number } }).focus
   const hasFocus = typeof statFocus?.lat === 'number' && typeof statFocus?.lon === 'number'
+  const rawPoint = (stat as { point?: { lat?: unknown; lon?: unknown } }).point
+  const pointLat = typeof rawPoint?.lat === 'number' && Number.isFinite(rawPoint.lat) ? rawPoint.lat : null
+  const pointLon = typeof rawPoint?.lon === 'number' && Number.isFinite(rawPoint.lon) ? rawPoint.lon : null
+  const pointCellIdx = useMemo(
+    () => (pointLat !== null && pointLon !== null ? findClosestHexCellIndex(pointLat, pointLon) : null),
+    [pointLat, pointLon],
+  )
+  const isPointStat = pointCellIdx !== null
   const wrapRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const sphereBufRef = useRef<HTMLCanvasElement | null>(null)
@@ -766,6 +790,7 @@ function StatlasGlobe({
     zoomRef.current = zoom
   }, [zoom])
   const [basemap, setBasemap] = useState<Basemap | null>(null)
+  const [basemapError, setBasemapError] = useState(false)
   const [reliefState, setReliefState] = useState<
     { statId: string; status: 'ready'; relief: CubeRelief } | { statId: string; status: 'error' } | null
   >(null)
@@ -779,13 +804,15 @@ function StatlasGlobe({
   const twistRef = useRef<StatlasPinchState>({ twist: 0, twisting: false })
   const isTouchLabels = useTouchKeyLabels()
 
-  const loading = reliefState?.statId !== statId
-  const unavailable = reliefState?.statId === statId && reliefState.status === 'error'
-  const relief = reliefState?.statId === statId && reliefState.status === 'ready' ? reliefState.relief : null
+  const loading = isPointStat ? !basemap && !basemapError : reliefState?.statId !== statId
+  const unavailable = isPointStat ? basemapError : reliefState?.statId === statId && reliefState.status === 'error'
+  const relief =
+    !isPointStat && reliefState?.statId === statId && reliefState.status === 'ready' ? reliefState.relief : null
+  const statVisualReady = isPointStat ? Boolean(basemap) : Boolean(relief)
 
   useEffect(() => {
-    onReadyStatChange?.(relief ? statId : null)
-  }, [onReadyStatChange, relief, statId])
+    onReadyStatChange?.(statVisualReady ? statId : null)
+  }, [onReadyStatChange, statId, statVisualReady])
 
   const cancelNorthMotion = useCallback(() => {
     if (northAnimRef.current) {
@@ -846,13 +873,18 @@ function StatlasGlobe({
     let cancelled = false
     loadBasemap()
       .then((data) => {
-        if (!cancelled) setBasemap(data)
+        if (!cancelled) {
+          setBasemap(data)
+          setBasemapError(false)
+        }
       })
-      .catch(() => {})
+      .catch(() => {
+        if (!cancelled) setBasemapError(true)
+      })
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [retryTick])
 
   const prevStatRef = useRef<{ id: string; hadFocus: boolean }>({ id: statId, hadFocus: hasFocus })
   useEffect(() => {
@@ -870,6 +902,7 @@ function StatlasGlobe({
 
   // Loads licensed 6-face cube-map or packed local relief for the active statistic without generating noise on failure.
   useEffect(() => {
+    if (isPointStat) return
     let cancelled = false
     loadCubeRelief(statId, isLocal)
       .then((data) => {
@@ -881,7 +914,7 @@ function StatlasGlobe({
     return () => {
       cancelled = true
     }
-  }, [isLocal, statId, retryTick])
+  }, [isLocal, isPointStat, statId, retryTick])
 
   // Native non-passive wheel and touch listeners so zoom/pinch never scroll or zoom the page.
   useEffect(() => {
@@ -944,7 +977,7 @@ function StatlasGlobe({
 
   // Animates the wave of rising columns over 950ms when flat toggles or new relief arrives.
   useEffect(() => {
-    if (!relief) return
+    if (!statVisualReady) return
     const target = flat ? 0 : 1
     const isNewStat = animStatRef.current !== statId
     if (isNewStat) {
@@ -973,7 +1006,7 @@ function StatlasGlobe({
     }
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
-  }, [flat, relief, statId])
+  }, [flat, statId, statVisualReady])
 
   // Draws the orthographic globe: ocean, Natural Earth land/borders, cube-map heatmap, and wave columns.
   useEffect(() => {
@@ -1144,6 +1177,37 @@ function StatlasGlobe({
         ctx.fillStyle = isDark ? '#1d2333' : '#757b88'
         fillSpherePolygons(ctx, basemap.lakes.coordinates, basis, cx, cy, radius)
       }
+      if (pointCellIdx !== null) {
+        const cell = HEX_CELLS[pointCellIdx]!
+        const { front, right, up } = basis
+        const cvz = cell.center[0] * front[0] + cell.center[1] * front[1] + cell.center[2] * front[2]
+        if (cvz > -0.15) {
+          const peakRaw = ramp[ramp.length - 1]!
+          const peakQuant: Rgb = [
+            Math.round(peakRaw[0] * 9) / 9,
+            Math.round(peakRaw[1] * 9) / 9,
+            Math.round(peakRaw[2] * 9) / 9,
+          ]
+          ctx.beginPath()
+          cell.verts.forEach((v, k) => {
+            const vv = v[0] * front[0] + v[1] * front[1] + v[2] * front[2]
+            let vx = v[0] * right[0] + v[1] * right[1] + v[2] * right[2]
+            let vy = v[0] * up[0] + v[1] * up[1] + v[2] * up[2]
+            if (vv < 0) {
+              const len = Math.hypot(vx, vy) || 1
+              vx /= len
+              vy /= len
+            }
+            const sx = cx + vx * radius
+            const sy = cy - vy * radius
+            if (k === 0) ctx.moveTo(sx, sy)
+            else ctx.lineTo(sx, sy)
+          })
+          ctx.closePath()
+          ctx.fillStyle = rgbCss(toneStatlasColor(peakQuant, 0.5, isDark))
+          ctx.fill()
+        }
+      }
     }
 
     const haloStroke = isDark ? 'rgba(12, 9, 28, 0.72)' : 'rgba(255, 255, 255, 0.76)'
@@ -1180,13 +1244,15 @@ function StatlasGlobe({
     ctx.stroke()
 
     // Draws geodesic 3D extruded hexagonal prisms with distinct shaded side walls and flat caps.
-    if (relief && grow > 0.01) {
+    if ((relief || pointCellIdx !== null) && grow > 0.01) {
       const { front, right, up } = basis
-      const cellHeights = getCellHeights(relief)
+      const cellHeights = relief ? getCellHeights(relief) : null
       const cols: { cell: HexCell; vz: number; h: number; colH: number }[] = []
       const margin = radius * (columnExt + 0.08)
-      for (let i = 0; i < HEX_CELLS.length; i++) {
-        const h = cellHeights[i]!
+      const startIdx = cellHeights ? 0 : pointCellIdx!
+      const endIdx = cellHeights ? HEX_CELLS.length : pointCellIdx! + 1
+      for (let i = startIdx; i < endIdx; i++) {
+        const h = cellHeights ? cellHeights[i]! : 1
         if (h <= 0.015) continue
         const cell = HEX_CELLS[i]!
         const c = cell.center
@@ -1292,7 +1358,7 @@ function StatlasGlobe({
       }
 
       // Drapes crisp country borders atop raised columns with a bright/dark halo for contrast over deep peaks.
-      if (showBorders && basemap?.borders) {
+      if (relief && showBorders && basemap?.borders) {
         const scaleAt = (x: number, y: number, z: number) => {
           const val = sampleCubeDir(relief, x, y, z)
           if (val <= SEA_LEVEL) return 1
@@ -1302,7 +1368,7 @@ function StatlasGlobe({
         drawCrispBorders(basemap.borders.coordinates, scaleAt)
       }
     }
-  }, [basemap, cam, canvasBox, drawTick, flat, ramp, relief, showBorders, statId, zoom])
+  }, [basemap, cam, canvasBox, drawTick, flat, pointCellIdx, ramp, relief, showBorders, statId, zoom])
 
   const centerCoords = vec3ToLatLon(cam.front)
   const rollDeg = (statlasNorthRoll(cam.front, cam.up) * 180) / Math.PI
@@ -1458,7 +1524,8 @@ function StatlasGlobe({
                 type="button"
                 className="sg-tool-btn"
                 onClick={() => {
-                  setReliefState(null)
+                  if (isPointStat) setBasemapError(false)
+                  else setReliefState(null)
                   setRetryTick((t) => t + 1)
                 }}
               >
@@ -1726,6 +1793,9 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
   }, [puzzle.quizRamp])
 
   useEffect(() => {
+    if (answered || done) {
+      focusRoundRef.current = false
+    }
     if (focusNextRef.current && answered && !done) {
       focusNextRef.current = false
       const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -1740,14 +1810,20 @@ export default function StatlasPlay({ puzzle, dailyDay }: { puzzle: StatlasPuzzl
       return () => clearTimeout(timer)
     }
     if (focusRoundRef.current && !answered && !done) {
+      const collapsedToggle = isNarrowFold && !foldOpen
+      if (!collapsedToggle && !clueReady) return
       focusRoundRef.current = false
-      const raf = requestAnimationFrame(() => {
-        const target = isNarrowFold && !foldOpen ? toggleBtnRef.current : firstChoiceBtnRef.current
-        target?.focus({ preventScroll: true })
-      })
-      return () => cancelAnimationFrame(raf)
+      const active = document.activeElement
+      const stillWaiting =
+        !active ||
+        active === document.body ||
+        active === document.documentElement ||
+        Boolean(verdictRef.current?.contains(active))
+      if (!stillWaiting) return
+      const target = collapsedToggle ? toggleBtnRef.current : firstChoiceBtnRef.current
+      target?.focus({ preventScroll: true })
     }
-  }, [answered, done, foldOpen, isNarrowFold, roundIdx])
+  }, [answered, clueReady, done, foldOpen, isNarrowFold, roundIdx])
 
   const handleShare = useCallback(async () => {
     const count = score / STATLAS_POINTS_PER_ROUND
