@@ -2965,3 +2965,161 @@ test('Noillirk reports partial, missing, and complete coverage separately across
   assert.equal(formatNoillirkCoverageSummary(mixedCov), 'Ranks 1–5 verified · 6–10 partial · off-board missing')
   assert.equal(formatNoillirkCoverageSummary(sparseEditionCov), 'Ranks 1–5 partial · 6–10 partial · off-board missing')
 })
+
+test('Noillirk preserves confirmed off-board answers when upgrading a 5-ranked board to ranks 1–10 and keeps original boardVersion replayable after cache clear', async (t) => {
+  const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const prevRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test-key'
+  t.after(() => {
+    clearNoillirkVersionCache()
+    if (prevUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = prevUrl
+    if (prevRoleKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevRoleKey
+  })
+
+  const rows = new Map<string, unknown>()
+  t.mock.method(supabaseAdmin, 'from', (table: string) => {
+    assert.equal(table, 'daily_game_content')
+    let gameKey = ''
+    let sourceDay = ''
+    const query = {
+      select() {
+        return query
+      },
+      eq(field: string, value: string) {
+        if (field === 'game') gameKey = value
+        if (field === 'source_day') sourceDay = value
+        return query
+      },
+      async maybeSingle() {
+        const payload = rows.get(`${gameKey}:${sourceDay}`)
+        return { data: payload ? { payload } : null, error: null }
+      },
+      async upsert(row: { game: string; source_day: string; payload: unknown }) {
+        const key = `${row.game}:${row.source_day}`
+        if (!rows.has(key)) rows.set(key, row.payload)
+        return { error: null }
+      },
+    }
+    return query
+  })
+
+  // Schema-valid archive: 5 ranked answers (ranks 1-5) + 1 confirmed off-board answer (band: 0) per prompt,
+  // including an aid that collides with rank 6 in the incoming results board.
+  const fivePlusOneArchive = validatePublisherEdition('crowdict', '2026-12-27', {
+    format: 'publisher-edition/v1',
+    game: 'crowdict',
+    editionId: 74,
+    sourceDate: '2026-12-27',
+    sourceUrl: 'https://crowdict.com/archive/74',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({
+        id: `p74-${idx}`,
+        text: p.text,
+        board: [
+          ...p.board!.slice(0, 5),
+          {
+            aid: p.board![5]!.aid,
+            canonical: `Confirmed Offboard ${idx}`,
+            band: 0 as const,
+          },
+        ],
+      })),
+    },
+  })
+  const parsedArchive = crowdictEdition.parse(fivePlusOneArchive.payload)
+  const originalVersion = crowdictBoardVersion(parsedArchive.prompts)
+
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-27.json')) return Response.json(fivePlusOneArchive)
+    if (url.endsWith('/api/results/2026-12-27')) {
+      return Response.json({
+        date: '2026-12-27',
+        number: 74,
+        players: 120000,
+        prompts: todayPuzzle.prompts.map((p, idx) => ({
+          id: `p74-${idx}`,
+          text: p.text,
+          board: p.board,
+          crowd: p.crowd,
+          others: p.others,
+        })),
+      })
+    }
+    return new Response(null, { status: 404 })
+  })
+
+  clearNoillirkVersionCache()
+  const upgraded = await noillirkForDay('2026-12-27')
+  assert.notEqual(upgraded.boardVersion, originalVersion)
+
+  for (let i = 0; i < upgraded.prompts.length; i++) {
+    const prompt = upgraded.prompts[i]!
+    const cov = noillirkPromptCoverage(prompt)
+    assert.equal(cov.boardEntries, 10)
+    assert.equal(cov.top5Entries, 5)
+    assert.equal(cov.top10Entries, 5)
+    assert.equal(cov.offBoardEntries, 1)
+    assert.equal(new Set(prompt.board!.map((entry) => entry.aid)).size, prompt.board!.length)
+    assert.equal(scoreNoillirkRound(prompt, i, `Confirmed Offboard ${i}`).base, 10)
+    assert.equal(scoreNoillirkRound(prompt, i, prompt.board!.find((b) => b.band === 1)!.canonical).base, 25)
+  }
+
+  // Score both confirmed off-board (10 * weight) and ranks 6-10 (25 * weight) across 1x, 2x, 3x, 4x rounds:
+  // r0 (1x): off-board = 10, r1 (1x): rank6 = 25, r2 (2x): off-board = 20, r3 (2x): rank6 = 50,
+  // r5 (3x): off-board = 30, r6 (3x): rank6 = 75, r8 (4x): off-board = 40, r9 (4x): rank6 = 100 -> 350 pts.
+  const rank6 = (idx: number) => upgraded.prompts[idx]!.board!.find((b) => b.band === 1)!.canonical
+  const mixedAnswers: (string | null)[] = [
+    'Confirmed Offboard 0',
+    rank6(1),
+    'Confirmed Offboard 2',
+    rank6(3),
+    null,
+    'Confirmed Offboard 5',
+    rank6(6),
+    null,
+    'Confirmed Offboard 8',
+    rank6(9),
+  ]
+
+  const clientUpgraded = replayNoillirk(upgraded, mixedAnswers, 2)
+  assert.notEqual(typeof clientUpgraded, 'string')
+  if (typeof clientUpgraded !== 'string') {
+    assert.deepEqual(
+      clientUpgraded.rounds.map((r) => r.points),
+      [10, 25, 20, 50, 0, 30, 75, 0, 40, 100],
+    )
+    assert.equal(clientUpgraded.score, 350)
+  }
+
+  clearNoillirkVersionCache()
+  const serverUpgraded = await noillirkVerifier.check(
+    '2026-12-27',
+    noillirkVerifier.moves.parse({
+      answers: mixedAnswers,
+      boardVersion: upgraded.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof serverUpgraded === 'object' ? serverUpgraded.score : -1, 350)
+
+  // After clearing the cache, the original archive boardVersion still replays off-board answers (10 * weight)
+  // and leaves ranks 6-10 unscored (0) -> 10 + 20 + 30 + 40 = 100 pts.
+  clearNoillirkVersionCache()
+  const originalLoaded = await noillirkForDay('2026-12-27', originalVersion)
+  assert.equal(originalLoaded.boardVersion, originalVersion)
+  clearNoillirkVersionCache()
+  const serverOriginal = await noillirkVerifier.check(
+    '2026-12-27',
+    noillirkVerifier.moves.parse({
+      answers: mixedAnswers,
+      boardVersion: originalVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof serverOriginal === 'object' ? serverOriginal.score : -1, 100)
+})

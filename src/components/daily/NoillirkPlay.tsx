@@ -757,9 +757,14 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const [shareCardUrl, setShareCardUrl] = useState<string | null>(null)
   const [showAllRounds, setShowAllRounds] = useState(false)
   const [climbedRound, setClimbedRound] = useState(false)
-  const [vvState, setVvState] = useState<{ open: boolean; maxH: number | null }>({ open: false, maxH: null })
+  const [viewportFit, setViewportFit] = useState<{
+    keyboardOpen: boolean
+    stageH: number | null
+    compact: boolean
+  }>({ keyboardOpen: false, stageH: null, compact: false })
 
   const inputRef = useRef<HTMLInputElement>(null)
+  const canvasRef = useRef<HTMLDivElement>(null)
   const dockRef = useRef<HTMLFormElement>(null)
   const roundEndsAtRef = useRef<number>(0)
   const pausedRemainingRef = useRef<number | null>(null)
@@ -1237,27 +1242,34 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     }
   }, [hasResolvedVersion, phase, isRising, roundIndex, advanceRound])
 
-  // Keeps the answer dock within the visual viewport when an on-screen mobile keyboard opens.
+  // Keeps the sky canvas, prompt, and bottom answer dock fitted inside the visible viewport on short/mobile screens.
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.visualViewport) return
+    if (typeof window === 'undefined') return
     const vv = window.visualViewport
     let raf = 0
     const syncViewport = () => {
-      const keyboardOpen = window.innerHeight - vv.height > 80
-      setVvState({
-        open: keyboardOpen,
-        maxH: keyboardOpen ? Math.max(250, Math.round(vv.height - 64)) : null,
+      const vvHeight = vv?.height ?? window.innerHeight
+      const keyboardOpen = window.innerHeight - vvHeight > 80
+      const rectTop = canvasRef.current?.getBoundingClientRect().top
+      const topOffset = rectTop !== undefined && rectTop >= 0 ? rectTop : 148
+      const available = Math.max(260, Math.min(760, Math.floor(vvHeight - topOffset - 14)))
+      setViewportFit({
+        keyboardOpen,
+        stageH: available,
+        compact: keyboardOpen || available < 480,
       })
     }
     raf = requestAnimationFrame(syncViewport)
-    vv.addEventListener('resize', syncViewport)
-    vv.addEventListener('scroll', syncViewport)
+    window.addEventListener('resize', syncViewport)
+    vv?.addEventListener('resize', syncViewport)
+    vv?.addEventListener('scroll', syncViewport)
     return () => {
       cancelAnimationFrame(raf)
-      vv.removeEventListener('resize', syncViewport)
-      vv.removeEventListener('scroll', syncViewport)
+      window.removeEventListener('resize', syncViewport)
+      vv?.removeEventListener('resize', syncViewport)
+      vv?.removeEventListener('scroll', syncViewport)
     }
-  }, [])
+  }, [hasResolvedVersion, phase, roundIndex])
 
   // Focuses the answer input whenever a round starts playing.
   useEffect(() => {
@@ -1435,7 +1447,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
   const skyVars = {
     '--sky-top': currentZone.sky[0],
     '--sky-low': currentZone.sky[1],
-    ...(vvState.maxH ? { '--nl-vv-max': `${vvState.maxH}px` } : {}),
+    ...(viewportFit.stageH !== null ? { '--nl-stage-h': `${viewportFit.stageH}px` } : {}),
   } as React.CSSProperties
 
   const topHitsCount = replay ? replay.bands[4] : 0
@@ -1595,10 +1607,12 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       {(phase === 'playing' || phase === 'reveal') && currentPrompt && (
         <div className="nl-stage-shell">
           <div
+            ref={canvasRef}
             className="nl-sky-canvas"
             style={skyVars}
             data-phase={phase}
-            data-keyboard={vvState.open ? 'open' : undefined}
+            data-keyboard={viewportFit.keyboardOpen ? 'open' : undefined}
+            data-compact={viewportFit.compact ? 'true' : undefined}
             data-rising={phase === 'reveal' && isRising ? 'true' : undefined}
           >
             <SkyClimbBackdrop points={displayPoints} />
@@ -1671,24 +1685,37 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             >
               <AltitudeRuler points={displayPoints} />
 
-              <div className="nl-krill-stage" data-climbed={phase === 'reveal' && roundClimbed ? 'true' : undefined}>
-                <PixelKrill
-                  climbed={phase === 'reveal' && roundClimbed}
-                  refused={phase === 'playing' && Boolean(error)}
-                />
-                {phase === 'reveal' && isRising && lastRound && (
-                  <span className="nl-ascent-pill" data-testid="climb-ascent">
-                    {lastRound.gainMeters > 0
-                      ? `Climbed +${noillirkFormatAltitude(lastRound.gainMeters)} · ${currentAltText}`
-                      : `Held at ${currentAltText}`}
-                  </span>
-                )}
-                {phase === 'reveal' && isRising && (
-                  <span className="nl-skip-cue" data-testid="skip-rise-cue">
-                    Tap stage to continue
-                  </span>
-                )}
-              </div>
+              {(phase === 'playing' || isRising) && (
+                <div className="nl-krill-stage" data-climbed={phase === 'reveal' && roundClimbed ? 'true' : undefined}>
+                  <PixelKrill
+                    climbed={phase === 'reveal' && roundClimbed}
+                    refused={phase === 'playing' && Boolean(error)}
+                  />
+                  {phase === 'reveal' && isRising && lastRound && (
+                    <>
+                      <span className="nl-ascent-pill" data-testid="climb-ascent">
+                        {lastRound.gainMeters > 0
+                          ? `Climbed +${noillirkFormatAltitude(lastRound.gainMeters)} · ${currentAltText}`
+                          : `Held at ${currentAltText}`}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          skipRise()
+                        }}
+                        className="nl-reveal-next"
+                      >
+                        <span>Continue</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                      <span className="nl-skip-cue" data-testid="skip-rise-cue">
+                        Tap stage to continue
+                      </span>
+                    </>
+                  )}
+                </div>
+              )}
 
               {phase === 'reveal' && !isRising && lastRound && (
                 <section
@@ -1715,21 +1742,19 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                     ))}
                   </ol>
 
-                  <div className="flex items-baseline justify-between gap-3">
-                    <div className="min-w-0">
-                      <div className="truncate text-2xl leading-tight font-black">
-                        {lastRound.canonical ?? (lastRound.reason === 'timeout' ? "Time's up" : 'Passed')}
-                      </div>
-                      {showCorrection && lastRound.canonical && (
-                        <p className="nl-reveal-read" data-testid="reveal-correction">
-                          We read <strong>{lastRound.typed}</strong> as <strong>{lastRound.canonical}</strong>.
-                        </p>
-                      )}
-                      <div className="mt-0.5 text-xs font-semibold opacity-85">
-                        {lastRound.band !== null
-                          ? `+${lastRound.points} pts (${lastRound.base} × ${lastRound.weight}×) · Now at ${currentAltText}`
-                          : `0 pts · Stayed at ${currentAltText}`}
-                      </div>
+                  <div className="min-w-0">
+                    <div className="nl-reveal-answer truncate">
+                      {lastRound.canonical ?? (lastRound.reason === 'timeout' ? "Time's up" : 'Passed')}
+                    </div>
+                    {showCorrection && lastRound.canonical && (
+                      <p className="nl-reveal-read" data-testid="reveal-correction">
+                        We read <strong>{lastRound.typed}</strong> as <strong>{lastRound.canonical}</strong>.
+                      </p>
+                    )}
+                    <div className="mt-0.5 text-xs font-semibold opacity-85">
+                      {lastRound.band !== null
+                        ? `+${lastRound.points} pts (${lastRound.base} × ${lastRound.weight}×) · Now at ${currentAltText}`
+                        : `0 pts · Stayed at ${currentAltText}`}
                     </div>
                   </div>
 
@@ -1761,6 +1786,21 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                       </ol>
                     </div>
                   )}
+
+                  <div className="nl-reveal-footer">
+                    <div className="min-w-0">
+                      {roundClimbed && <div className="nl-reveal-zone truncate">{currentZone.name}</div>}
+                      <div className="nl-reveal-countdown" data-testid="reveal-countdown">
+                        {roundIndex >= NOILLIRK_ROUNDS - 1
+                          ? `See results in ${revealSecondsLeft}...`
+                          : `Next question in ${revealSecondsLeft}...`}
+                      </div>
+                    </div>
+                    <button type="button" onClick={advanceRound} className="nl-reveal-next">
+                      <span>{roundIndex >= NOILLIRK_ROUNDS - 1 ? 'See results' : 'Next'}</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
                 </section>
               )}
             </div>
@@ -1778,74 +1818,49 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               </p>
             )}
 
-            {/* Bottom dock swaps cleanly between the timed answer controls and the active reveal handoff */}
-            {phase === 'playing' ? (
-              <form ref={dockRef} onSubmit={handleSubmit} className="nl-answer-dock">
-                <div className="nl-dock-row">
-                  <button type="button" onClick={handlePass} className="nl-pass-btn">
-                    Pass
-                  </button>
+            {/* Answer dock stays anchored at the bottom during both question and reveal */}
+            <form ref={dockRef} onSubmit={handleSubmit} className="nl-answer-dock" data-phase={phase}>
+              <div className="nl-dock-row">
+                <button type="button" onClick={handlePass} disabled={phase !== 'playing'} className="nl-pass-btn">
+                  Pass
+                </button>
 
-                  <CircularTimer active seconds={secondsLeft} fraction={timerFraction} warn={isTimerWarn} />
+                <CircularTimer
+                  active={phase === 'playing'}
+                  seconds={secondsLeft}
+                  fraction={timerFraction}
+                  warn={phase === 'playing' && isTimerWarn}
+                />
 
-                  <div className="nl-field">
-                    <input
-                      ref={inputRef}
-                      type="text"
-                      name="answer"
-                      value={input}
-                      maxLength={NOILLIRK_MAX_ANSWER_LENGTH}
-                      onFocus={() => {
-                        requestAnimationFrame(() => dockRef.current?.scrollIntoView({ block: 'nearest' }))
-                      }}
-                      onChange={(e) => {
-                        setInput(e.target.value)
-                        if (error) setError(null)
-                      }}
-                      placeholder="What would most people say?"
-                      enterKeyHint="go"
-                      autoCapitalize="off"
-                      autoComplete="off"
-                      autoCorrect="off"
-                      spellCheck={false}
-                    />
-                  </div>
-
-                  <button type="submit" className="nl-go-btn" aria-label="Submit answer">
-                    →
-                  </button>
+                <div className="nl-field">
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    name="answer"
+                    value={input}
+                    disabled={phase !== 'playing'}
+                    maxLength={NOILLIRK_MAX_ANSWER_LENGTH}
+                    onFocus={() => {
+                      requestAnimationFrame(() => dockRef.current?.scrollIntoView({ block: 'nearest' }))
+                    }}
+                    onChange={(e) => {
+                      setInput(e.target.value)
+                      if (error) setError(null)
+                    }}
+                    placeholder="What would most people say?"
+                    enterKeyHint="go"
+                    autoCapitalize="off"
+                    autoComplete="off"
+                    autoCorrect="off"
+                    spellCheck={false}
+                  />
                 </div>
-              </form>
-            ) : (
-              <div className="nl-answer-dock nl-reveal-dock" data-testid="reveal-dock">
-                {isRising ? (
-                  <div className="nl-reveal-dock-row">
-                    <span className="text-xs font-bold text-[var(--ui-mute)]">Rising to {currentAltText}...</span>
-                    <button type="button" onClick={skipRise} className="nl-reveal-next">
-                      <span>Continue</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  </div>
-                ) : (
-                  <div className="nl-reveal-dock-row">
-                    <div className="min-w-0">
-                      {roundClimbed && (
-                        <div className="truncate text-xs font-bold text-[var(--ui-solo-text)]">{currentZone.name}</div>
-                      )}
-                      <div className="text-xs font-bold text-[var(--ui-mute)]" data-testid="reveal-countdown">
-                        {roundIndex >= NOILLIRK_ROUNDS - 1
-                          ? `See results in ${revealSecondsLeft}...`
-                          : `Next question in ${revealSecondsLeft}...`}
-                      </div>
-                    </div>
-                    <button type="button" onClick={advanceRound} className="nl-reveal-next">
-                      <span>{roundIndex >= NOILLIRK_ROUNDS - 1 ? 'See results' : 'Next'}</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  </div>
-                )}
+
+                <button type="submit" disabled={phase !== 'playing'} className="nl-go-btn" aria-label="Submit answer">
+                  →
+                </button>
               </div>
-            )}
+            </form>
           </div>
         </div>
       )}

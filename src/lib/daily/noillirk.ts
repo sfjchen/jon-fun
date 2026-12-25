@@ -5,7 +5,12 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
 import { validDay } from '@/lib/daily'
-import { NOILLIRK_ROUNDS, noillirkPromptCoverage, noillirkPromptScoreSpec } from '@/lib/noillirk'
+import {
+  NOILLIRK_ROUNDS,
+  noillirkPromptCoverage,
+  noillirkPromptScoreSpec,
+  normalizeNoillirkAnswer,
+} from '@/lib/noillirk'
 import {
   crowdictEdition,
   validatePublisherEdition,
@@ -182,10 +187,31 @@ async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<Cr
       existingAccepted.length === 0
         ? matchAccepted
         : [...existingAccepted, ...matchAccepted.filter((item) => !existingAccepted.includes(item))]
+    let mergedBoard: CrowdictPrompt['board'] | undefined
+    if (attachBoard && match.board?.length) {
+      if (existingBoard.length === 0) {
+        mergedBoard = match.board
+      } else {
+        const seenNorm = new Set(match.board.map((entry) => normalizeNoillirkAnswer(entry.canonical)).filter(Boolean))
+        const usedAids = new Set(match.board.map((entry) => entry.aid))
+        let nextAid = match.board.reduce((max, entry) => Math.max(max, entry.aid), -1) + 1
+        const preservedOffBoard: NonNullable<CrowdictPrompt['board']> = []
+        for (const entry of existingBoard) {
+          if (entry.band !== 0) continue
+          const norm = normalizeNoillirkAnswer(entry.canonical)
+          if (!norm || seenNorm.has(norm)) continue
+          seenNorm.add(norm)
+          const aid = usedAids.has(entry.aid) ? nextAid++ : entry.aid
+          usedAids.add(aid)
+          preservedOffBoard.push({ ...entry, aid })
+        }
+        mergedBoard = preservedOffBoard.length > 0 ? [...match.board, ...preservedOffBoard] : match.board
+      }
+    }
     changed = true
     return {
       ...p,
-      ...(attachBoard ? { board: match.board } : {}),
+      ...(mergedBoard ? { board: mergedBoard } : {}),
       ...(attachCrowd ? { crowd: match.crowd } : {}),
       ...(attachOthers ? { others: match.others } : {}),
       ...(attachTop ? { top: match.top } : {}),

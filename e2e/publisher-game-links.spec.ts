@@ -144,6 +144,18 @@ for (const viewport of [
       await startBtn.click()
       await expect(page.getByRole('heading', { name: 'Name a frozen dessert' })).toBeVisible()
 
+      for (const locator of [
+        page.getByRole('heading', { name: 'Name a frozen dessert' }),
+        page.getByTestId('climb-timer'),
+        page.getByRole('button', { name: 'Pass', exact: true }),
+        page.getByRole('button', { name: 'Submit answer', exact: true }),
+      ]) {
+        const box = await locator.boundingBox()
+        expect(box).not.toBeNull()
+        expect(box!.y).toBeGreaterThanOrEqual(0)
+        expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height - 12)
+      }
+
       await page.clock.runFor(4000)
       await expect(page.getByTestId('climb-timer')).toHaveText('26')
 
@@ -181,6 +193,13 @@ for (const viewport of [
       await expect(page.getByText('OFF THE BOARD', { exact: true })).toBeVisible()
       await expect(page.getByTestId('reveal-gain')).toHaveText('+1m')
       await expect(page.getByText('+10 pts (10 × 1×)')).toBeVisible()
+      const revealCard = page.getByRole('region', { name: 'Round result' })
+      await expect(revealCard.locator('.nl-reveal-answer')).toHaveText('Cookie dough ice cream')
+      await expect(revealCard.getByRole('list', { name: 'Top crowd answers' })).toBeVisible()
+      await expect(revealCard.getByTestId('reveal-countdown')).toContainText('Next question in ')
+      await expect(page.getByRole('button', { name: 'Pass', exact: true })).toBeDisabled()
+      await expect(page.getByTestId('climb-timer')).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Submit answer', exact: true })).toBeDisabled()
 
       // Round 2: submit a valid #1 answer at the exact 30s deadline; must score 0 and advance only once to 3/10.
       await page.getByRole('button', { name: 'Next', exact: true }).click()
@@ -600,6 +619,106 @@ for (const viewport of [
     }
   })
 }
+
+test('Crowdict shortened phone viewport (375x580) keeps prompt and round controls visible across Enter, Pass, auto-advance, and reduced motion', async ({
+  browser,
+}) => {
+  const viewport = { width: 375, height: 580 }
+  const context = await browser.newContext({ viewport })
+  const page = await context.newPage()
+  try {
+    const { unmockedWrites, consoleErrors } = await setupCrowdictBrowser(page)
+    await page.addInitScript(() =>
+      localStorage.setItem('sfjc_player', JSON.stringify({ name: 'zzqa-test', group: 'zzqa-test' })),
+    )
+    await page.clock.install({ time: new Date('2026-12-24T12:00:00-08:00') })
+
+    const editionRespPromise = page.waitForResponse(
+      (res) => res.url().includes('/api/daily/noillirk?d=2026-12-24') && res.request().method() === 'GET',
+    )
+    await page.goto('/games/noillirk?d=2026-12-24')
+    const editionResp = await editionRespPromise
+    expect(editionResp.ok()).toBe(true)
+    const editionBody = (await editionResp.json()) as {
+      puzzle: { prompts: CrowdictPromptPayload[] }
+    }
+
+    const startBtn = page.getByRole('button', { name: /Play Solo · Start Climb/ })
+    await expect(startBtn).toBeVisible()
+    const startBox = await startBtn.boundingBox()
+    expect(startBox).not.toBeNull()
+    expect(startBox!.y + startBox!.height).toBeLessThanOrEqual(viewport.height)
+
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 500)
+    await startBtn.click()
+
+    const promptHeading = page.getByRole('heading', { name: editionBody.puzzle.prompts[0]!.text })
+    const timer = page.getByTestId('climb-timer')
+    const passBtn = page.getByRole('button', { name: 'Pass', exact: true })
+    const answerInput = page.getByPlaceholder('What would most people say?')
+    const submitBtn = page.getByRole('button', { name: 'Submit answer', exact: true })
+
+    await expect(promptHeading).toBeVisible()
+    for (const locator of [promptHeading, timer, passBtn, answerInput, submitBtn]) {
+      const box = await locator.boundingBox()
+      expect(box).not.toBeNull()
+      expect(box!.y).toBeGreaterThanOrEqual(0)
+      expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height)
+    }
+
+    // Enter submits the answer; Continue / Enter reveals matched answer, ranked bars, and countdown together.
+    const top0 = editionBody.puzzle.prompts[0]!.board!.find((b) => b.band === 4)!.canonical
+    await answerInput.fill(top0)
+    await answerInput.press('Enter')
+    const continueBtn = page.getByRole('button', { name: 'Continue', exact: true })
+    if (await continueBtn.isVisible().catch(() => false)) {
+      await page.keyboard.press('Enter')
+    }
+    const revealCard = page.getByRole('region', { name: 'Round result' })
+    await expect(revealCard).toBeVisible()
+    await expect(revealCard.locator('.nl-reveal-answer')).toHaveText(top0)
+    await expect(revealCard.getByRole('list', { name: 'Top crowd answers' })).toBeVisible()
+    await expect(revealCard.getByTestId('reveal-countdown')).toContainText('Next question in ')
+    for (const locator of [promptHeading, timer, passBtn, submitBtn]) {
+      const box = await locator.boundingBox()
+      expect(box).not.toBeNull()
+      expect(box!.y).toBeGreaterThanOrEqual(0)
+      expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height)
+    }
+    await expect(passBtn).toBeDisabled()
+    await expect(submitBtn).toBeDisabled()
+
+    // Auto-advance moves cleanly to Question 2.
+    await page.clock.runFor(3500)
+    await expect(page.getByText('Question 2 of 10 · 1×')).toBeVisible()
+
+    // Pass opens reveal and Enter advances immediately to Question 3.
+    await passBtn.click()
+    await expect(revealCard.locator('.nl-reveal-answer')).toHaveText('Passed')
+    await expect(revealCard.getByTestId('reveal-countdown')).toContainText('Next question in ')
+    await page.keyboard.press('Enter')
+    await expect(page.getByText('Question 3 of 10 · 2×')).toBeVisible()
+
+    // Reduced motion skips the rise step and keeps controls visible inside the shortened viewport.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const top2 = editionBody.puzzle.prompts[2]!.board!.find((b) => b.band === 4)!.canonical
+    await answerInput.fill(top2)
+    await answerInput.press('Enter')
+    await expect(page.getByRole('button', { name: 'Continue', exact: true })).toHaveCount(0)
+    await expect(revealCard.locator('.nl-reveal-answer')).toHaveText(top2)
+    await expect(revealCard.getByTestId('reveal-countdown')).toContainText('Next question in ')
+    const submitBox = await submitBtn.boundingBox()
+    expect(submitBox).not.toBeNull()
+    expect(submitBox!.y + submitBox!.height).toBeLessThanOrEqual(viewport.height)
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    expect(overflow).toBeLessThanOrEqual(0)
+    expect(unmockedWrites).toEqual([])
+    expect(consoleErrors).toEqual([])
+  } finally {
+    await context.close()
+  }
+})
 
 test('Chainle opens the first archive edition and plays its recorded rounds', async ({ page }) => {
   await mockSyncIdentity(page)
