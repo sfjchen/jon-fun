@@ -225,6 +225,7 @@ const LOCAL: { [G in DailyGameId]: (day: string, puzzle: never) => Local } = {
         [key]: {
           moves,
           over: true,
+          ...(stats.hard ? { expert: true } : {}),
           ...(typeof stats.mistakes === 'number' ? { guesses: stats.mistakes } : {}),
           ...(typeof stats.seconds === 'number' ? { seconds: stats.seconds } : {}),
         },

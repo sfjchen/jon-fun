@@ -662,6 +662,7 @@ export const VERIFIERS: Record<GameId, Verifier> = {
         stats: {
           n: result.moves,
           solved: true,
+          ...(sent.hard ? { hard: true } : {}),
           ...(sent.seconds != null ? { seconds: sent.seconds } : {}),
           ...(sent.mistakes != null ? { mistakes: sent.mistakes } : {}),
           category: sheet.category,

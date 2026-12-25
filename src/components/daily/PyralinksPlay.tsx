@@ -17,7 +17,7 @@ import {
   PYRALINKS_ROWS,
   PYRALINKS_SHARE_COLORS,
   attemptPyralinksSwap,
-  brokenEdgesFromRejected,
+  brokenEdgesForMode,
   buildPyralinksShareSpec,
   childIndices,
   computeGroupSwap,
@@ -29,10 +29,12 @@ import {
   pyralinksCanonicalExpressionStates,
   pyralinksExpressionStates,
   pyralinksLinkStates,
+  readPyralinksExpertMode,
   recordRejectedPairings,
   replayPyralinks,
   seededShuffleIndices,
   upgradeLegacyRejectedPairings,
+  writePyralinksExpertMode,
   type PyralinksMove,
   type PyralinksRejectedPairings,
   type PyralinksShareSpec,
@@ -66,6 +68,7 @@ type SavedPyralinksState = {
   seconds?: number
   over?: boolean
   failed?: boolean
+  expert?: boolean
   marked?: number[]
   green?: number[]
   broken?: number[]
@@ -172,9 +175,9 @@ function renderPyralinksSharePngBlobSync(spec: PyralinksShareSpec): Blob | null 
 
   ctx.fillStyle = '#cfc6cc'
   ctx.font = '600 16px system-ui, -apple-system, sans-serif'
-  ctx.fillText(spec.day, 56 + catW + 12, 63)
+  ctx.fillText(spec.formattedDay, 56 + catW + 12, 63)
 
-  const badgeText = spec.solved ? '✓ Solved' : '✗ Out of guesses'
+  const badgeText = spec.solved ? (spec.expert ? '✅ Solved 🏅' : '✅ Solved') : '❌ Out of guesses'
   ctx.font = '700 15px system-ui, -apple-system, sans-serif'
   const badgeW = Math.ceil(ctx.measureText(badgeText).width) + 26
   ctx.fillStyle = spec.solved ? 'rgba(34, 197, 94, 0.16)' : 'rgba(239, 68, 68, 0.16)'
@@ -296,6 +299,7 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
     seconds: 0,
     solved: false,
     failed: false,
+    solvedExpert: false,
     markedEdges: new Set<number>(),
   }
   if (typeof window === 'undefined') return initial
@@ -383,6 +387,7 @@ function restorePyralinksState(puzzle: PyralinksSheet, storageKey: string) {
       seconds: typeof parsed.seconds === 'number' && parsed.seconds >= 0 ? parsed.seconds : 0,
       solved,
       failed,
+      solvedExpert: Boolean(solved && parsed.expert),
       markedEdges: marked,
     }
   } catch {
@@ -407,6 +412,8 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
   const [seconds, setSeconds] = useState<number>(() => restored.seconds)
   const [solved, setSolved] = useState<boolean>(() => restored.solved)
   const [failed, setFailed] = useState<boolean>(() => restored.failed)
+  const [expertMode, setExpertMode] = useState<boolean>(() => readPyralinksExpertMode())
+  const [solvedExpert, setSolvedExpert] = useState<boolean>(() => restored.solvedExpert)
   const [markedEdges, setMarkedEdges] = useState<Set<number>>(() => restored.markedEdges)
 
   const [selected, setSelected] = useState<number | null>(null)
@@ -473,8 +480,10 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
 
   const brokenEdges = useMemo(
     () =>
-      solved || failed ? new Set<number>() : brokenEdgesFromRejected(puzzle, arrangement, greenEdges, rejectedPairings),
-    [arrangement, failed, greenEdges, puzzle, rejectedPairings, solved],
+      solved || failed
+        ? new Set<number>()
+        : brokenEdgesForMode(puzzle, arrangement, greenEdges, rejectedPairings, expertMode),
+    [arrangement, expertMode, failed, greenEdges, puzzle, rejectedPairings, solved],
   )
 
   const lockedNodes = useMemo(() => lockedNodesFromEdges(greenEdges), [greenEdges])
@@ -555,6 +564,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
         seconds,
         over: solved || failed,
         failed,
+        ...(solved && solvedExpert ? { expert: true } : {}),
         marked: [...markedEdges],
         green: [...greenEdges],
         broken: [...brokenEdges],
@@ -576,6 +586,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     rejectedPairings,
     seconds,
     solved,
+    solvedExpert,
     storageKey,
     swaps,
     verifiedExpressions,
@@ -636,6 +647,17 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     [failed, greenEdges, solved],
   )
 
+  const handleToggleExpertMode = useCallback(() => {
+    const next = !expertMode
+    setExpertMode(next)
+    writePyralinksExpertMode(next)
+    if (!solved && !failed) {
+      setStatusMessage(
+        next ? 'Expert Mode on — broken-link hints hidden.' : 'Expert Mode off — broken-link hints shown.',
+      )
+    }
+  }, [expertMode, failed, solved])
+
   const handleGuess = useCallback(() => {
     if (solved || failed) return
     const nextGuesses = guesses + 1
@@ -659,7 +681,9 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
     setVerifiedExpressions(nextExpressions)
 
     if (evaluation.solved) {
+      const expertAtSolve = expertMode
       setMarkedEdges(new Set())
+      setSolvedExpert(expertAtSolve)
       setSolved(true)
       setStatusMessage(
         `Solved in ${nextGuesses} ${nextGuesses === 1 ? 'guess' : 'guesses'} · ${formatTime(seconds)} · ${swaps.length} ${swaps.length === 1 ? 'swap' : 'swaps'}!`,
@@ -669,6 +693,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
         seconds,
         mistakes: nextGuesses,
         solved: true,
+        ...(expertAtSolve ? { hard: true } : {}),
         sourceDate: puzzle.day,
         puzzleId: String(puzzle.editionId),
       })
@@ -687,14 +712,17 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       })
       const left = maxGuesses - nextGuesses
       setStatusMessage(
-        `${nextGreen.size}/14 links green — ${evaluation.brokenEdges.size} broken ${
-          evaluation.brokenEdges.size === 1 ? 'link' : 'links'
-        } shown in red (${left} ${left === 1 ? 'guess' : 'guesses'} left).`,
+        expertMode
+          ? `${nextGreen.size}/14 links green — ${left} ${left === 1 ? 'guess' : 'guesses'} left (Expert Mode: broken links hidden).`
+          : `${nextGreen.size}/14 links green — ${evaluation.brokenEdges.size} broken ${
+              evaluation.brokenEdges.size === 1 ? 'link' : 'links'
+            } shown in red (${left} ${left === 1 ? 'guess' : 'guesses'} left).`,
       )
     }
   }, [
     arrangement,
     dailyDay,
+    expertMode,
     failed,
     greenEdges,
     guessHistory,
@@ -768,6 +796,7 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       category: puzzle.category,
       day: dailyDay,
       solved,
+      expert: solvedExpert,
       guesses,
       maxGuesses,
       swaps: swaps.length,
@@ -775,7 +804,18 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
       includeTimeAndSwaps,
       linkStates: shareStates,
     }),
-    [dailyDay, guesses, includeTimeAndSwaps, maxGuesses, puzzle.category, seconds, shareStates, solved, swaps.length],
+    [
+      dailyDay,
+      guesses,
+      includeTimeAndSwaps,
+      maxGuesses,
+      puzzle.category,
+      seconds,
+      shareStates,
+      solved,
+      solvedExpert,
+      swaps.length,
+    ],
   )
 
   const shareSpec = useMemo(() => buildPyralinksShareSpec(shareInput), [shareInput])
@@ -1187,11 +1227,34 @@ export default function PyralinksPlay({ puzzle, dailyDay }: Props) {
 
       {/* Top HUD */}
       <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-[#3a3a3a]/80 pb-3">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-[#f97316]/50 bg-[#f97316]/15 px-2.5 py-0.5 text-xs font-bold tracking-wider text-[#f97316] uppercase">
             {puzzle.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'}
           </span>
           <span className="text-xs font-medium text-[#cfc6cc]">{dailyDay}</span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={expertMode}
+            data-testid="pyralinks-expert-toggle"
+            onClick={handleToggleExpertMode}
+            title="Expert Mode: hide broken-link hints from previous guesses"
+            className={[
+              'inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors',
+              expertMode
+                ? 'border-[#f97316]/70 bg-[#f97316]/20 text-[#fed7aa]'
+                : 'border-[#3a3a3a] bg-[#320b29] text-[#cfc6cc] hover:border-[#f97316]/50 hover:text-[#f5eef3]',
+            ].join(' ')}
+          >
+            <span
+              aria-hidden="true"
+              className={[
+                'h-2 w-2 rounded-full transition-colors',
+                expertMode ? 'bg-[#f97316] shadow-[0_0_6px_rgba(249,115,22,0.8)]' : 'bg-[#6b5a65]',
+              ].join(' ')}
+            />
+            <span>Expert Mode</span>
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs sm:gap-2 sm:text-sm">

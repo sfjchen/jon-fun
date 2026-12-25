@@ -162,6 +162,7 @@ const HOW: Record<DailyGameId, string[]> = {
     'Drag or tap two tiles to swap them across the 15-node pyramid.',
     'Tap any link to mark it orange so connected tiles move together as a group.',
     'Press Guess to check your pyramid (4 guesses max) — verified green links lock in place, and broken links show in red.',
+    'Turn on Expert Mode to hide broken-link hints and earn the 🏅 mark on solved shares.',
   ],
   worldle: [
     'Name the country or territory from its outline in 6 guesses.',

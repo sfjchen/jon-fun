@@ -17,6 +17,7 @@ export type PyralinksGroupMove = {
 export type PyralinksMove = PyralinksSwap | PyralinksGroupMove
 
 export const PYRALINKS_DEFAULT_MAX_GUESSES = 4
+export const PYRALINKS_EXPERT_STORAGE_KEY = 'pyralinks:v1:expert'
 
 export type PyralinksNode = {
   text: string
@@ -433,6 +434,38 @@ export function recordRejectedPairings(
   return { wordEdges: [...next], mathExprs: [...prev.mathExprs] }
 }
 
+/** Reads the persisted Pyralinks Expert Mode preference across puzzles. */
+export function readPyralinksExpertMode(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    return window.localStorage.getItem(PYRALINKS_EXPERT_STORAGE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+/** Saves the Pyralinks Expert Mode preference for future puzzles and reloads. */
+export function writePyralinksExpertMode(enabled: boolean): void {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem(PYRALINKS_EXPERT_STORAGE_KEY, enabled ? '1' : '0')
+  } catch {
+    // Storage unavailable
+  }
+}
+
+/** Returns currently visible broken edges, hiding them when Expert Mode is enabled. */
+export function brokenEdgesForMode(
+  puzzle: PyralinksPuzzle,
+  arrangement: readonly number[],
+  greenEdges: ReadonlySet<number>,
+  rejected: PyralinksRejectedPairings,
+  expertMode: boolean,
+): Set<number> {
+  if (expertMode) return new Set<number>()
+  return brokenEdgesFromRejected(puzzle, arrangement, greenEdges, rejected)
+}
+
 /** Derives currently broken edges on `arrangement` from previously rejected pairings/expressions. */
 export function brokenEdgesFromRejected(
   puzzle: PyralinksPuzzle,
@@ -803,6 +836,7 @@ export type PyralinksShareInput = {
   category: PyralinksCategory
   day: string
   solved: boolean
+  expert?: boolean | undefined
   guesses: number
   maxGuesses: number
   swaps?: number | undefined
@@ -822,13 +856,37 @@ export type PyralinksShareSpec = {
   category: PyralinksCategory
   categoryLabel: string
   day: string
+  formattedDay: string
   solved: boolean
+  expert: boolean
   headerText: string
   metricsText: string
   includeTimeAndSwaps: boolean
   rows: PyralinksShareCell[][]
   counts: Record<PyralinksShareLinkState, number>
   url: string
+}
+
+const SHARE_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC',
+  weekday: 'short',
+  month: 'numeric',
+  day: 'numeric',
+  year: 'numeric',
+})
+
+/** Formats an ISO YYYY-MM-DD puzzle date into the publisher's compact share date (e.g. Fri, 12/11/2026). */
+export function formatPyralinksShareDate(day: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day)
+  if (!match) return day
+  const year = Number(match[1])
+  const month = Number(match[2])
+  const dayNum = Number(match[3])
+  const date = new Date(Date.UTC(year, month - 1, dayNum))
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== dayNum) {
+    return day
+  }
+  return SHARE_DATE_FORMATTER.format(date)
 }
 
 const SHARE_GLYPH: Record<PyralinksShareCellKind, string> = {
@@ -922,12 +980,17 @@ function describeShareState(kind: PyralinksShareLinkState): string {
 /** Builds the spoiler-free canonical share specification shared by the end card, PNG image, and text export. */
 export function buildPyralinksShareSpec(input: PyralinksShareInput): PyralinksShareSpec {
   const categoryLabel = input.category === 'pyraphemes' ? 'Pyraphemes' : 'Pyrithmetic+'
-  const headerText = `Pyralinks (${categoryLabel}) ${input.day} ${input.solved ? '✓' : '✗'}`
+  const shareTitle = categoryLabel.replace('+', ' Plus')
+  const formattedDay = formatPyralinksShareDate(input.day)
+  const expert = Boolean(input.solved && input.expert)
+  const statusMark = input.solved ? '✅' : '❌'
+  const expertMark = expert ? ' 🏅' : ''
+  const headerText = `${shareTitle} - ${formattedDay} ${statusMark}${expertMark}`
   const includeTimeAndSwaps =
     input.includeTimeAndSwaps !== false && input.timeText !== undefined && input.swaps !== undefined
   const metricsText = includeTimeAndSwaps
-    ? `Guesses: ${input.guesses}/${input.maxGuesses} · Time: ${input.timeText} · Swaps: ${input.swaps}`
-    : `Guesses: ${input.guesses}/${input.maxGuesses}`
+    ? `🎯 ${input.guesses} 🔀 ${input.swaps} 🕓 ${input.timeText}`
+    : `🎯 ${input.guesses}`
 
   const counts: Record<PyralinksShareLinkState, number> = { first: 0, later: 0, wrong: 0 }
   let rows: PyralinksShareCell[][]
@@ -985,7 +1048,9 @@ export function buildPyralinksShareSpec(input: PyralinksShareInput): PyralinksSh
     category: input.category,
     categoryLabel,
     day: input.day,
+    formattedDay,
     solved: input.solved,
+    expert,
     headerText,
     metricsText,
     includeTimeAndSwaps,
@@ -998,18 +1063,19 @@ export function buildPyralinksShareSpec(input: PyralinksShareInput): PyralinksSh
 /** Formats the spoiler-free Pyralinks clipboard share picture (edges for word, expressions for math). */
 export function formatPyralinksShare(input: PyralinksShareInput): string {
   const spec = buildPyralinksShareSpec(input)
-  const rows =
-    spec.category === 'pyrithmeticPlus'
-      ? [
-          `⠀⠀⠀${SHARE_GLYPH[spec.rows[0]![0]!.kind]}`,
-          `⠀${SHARE_GLYPH[spec.rows[1]![0]!.kind]}⠀⠀${SHARE_GLYPH[spec.rows[1]![1]!.kind]}`,
-          spec.rows[2]!.map((cell) => SHARE_GLYPH[cell.kind]).join(''),
-        ]
-      : [
-          `⠀⠀⠀⠀⠀⠀⠀${SHARE_GLYPH.root}`,
-          `⠀⠀⠀${SHARE_GLYPH[spec.rows[1]![0]!.kind]}⠀⠀⠀⠀⠀⠀${SHARE_GLYPH[spec.rows[1]![1]!.kind]}`,
-          `⠀${spec.rows[2]!.map((cell) => SHARE_GLYPH[cell.kind]).join('⠀⠀')}`,
-          spec.rows[3]!.map((cell) => SHARE_GLYPH[cell.kind]).join(''),
-        ]
-  return [spec.headerText, spec.metricsText, '', ...rows, '', spec.url].join('\n')
+  if (spec.category === 'pyrithmeticPlus') {
+    const rows = [
+      `⠀⠀⠀${SHARE_GLYPH[spec.rows[0]![0]!.kind]}`,
+      `⠀${SHARE_GLYPH[spec.rows[1]![0]!.kind]}⠀⠀${SHARE_GLYPH[spec.rows[1]![1]!.kind]}`,
+      spec.rows[2]!.map((cell) => SHARE_GLYPH[cell.kind]).join(''),
+    ]
+    return [spec.headerText, spec.metricsText, '', ...rows, '', spec.url].join('\n')
+  }
+  const rows = [
+    `⠀⠀⠀⠀⠀⠀⠀${SHARE_GLYPH.root}`,
+    `⠀⠀⠀${SHARE_GLYPH[spec.rows[1]![0]!.kind]}⠀⠀⠀⠀⠀⠀${SHARE_GLYPH[spec.rows[1]![1]!.kind]}`,
+    `⠀${spec.rows[2]!.map((cell) => SHARE_GLYPH[cell.kind]).join('⠀⠀')}`,
+    spec.rows[3]!.map((cell) => SHARE_GLYPH[cell.kind]).join(''),
+  ]
+  return [spec.headerText, spec.metricsText, ...rows, '', spec.url].join('\n')
 }

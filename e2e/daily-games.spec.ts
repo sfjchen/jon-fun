@@ -1443,9 +1443,9 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
 
       const summary = page.getByTestId('pyralinks-share-summary')
       await expect(summary).toBeVisible()
-      await expect(summary).toContainText('Pyralinks (Pyraphemes) 2026-12-12 ✓')
-      await expect(page.getByTestId('pyralinks-share-metrics')).toContainText('Time:')
-      await expect(page.getByTestId('pyralinks-share-metrics')).toContainText('Swaps:')
+      await expect(summary).toContainText('Pyraphemes - Sat, 12/12/2026 ✅')
+      await expect(page.getByTestId('pyralinks-share-metrics')).toContainText('🎯 1 🔀')
+      await expect(page.getByTestId('pyralinks-share-metrics')).toContainText('🕓')
       await expect(summary.locator('[data-share-state="first"]')).toHaveCount(14)
       await expect(summary.locator('[data-share-state="root"]')).toHaveCount(1)
 
@@ -1481,10 +1481,9 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
         expect(shared[0]!.userActivationActive).toBe(true)
         expect(shared[0]!.fileTypes).toEqual(['image/png'])
         expect(shared[0]!.fileNames).toEqual(['pyralinks-2026-12-12.png'])
-        expect(shared[0]!.text).toContain('2026-12-12')
-        expect(shared[0]!.text).toContain('Guesses: 1/4')
-        expect(shared[0]!.text).toContain('Time:')
-        expect(shared[0]!.text).toContain('Swaps:')
+        expect(shared[0]!.text).toContain('Pyraphemes - Sat, 12/12/2026 ✅')
+        expect(shared[0]!.text).toContain('🎯 1 🔀')
+        expect(shared[0]!.text).toContain('🕓')
         expect(shared[0]!.text).toContain('https://sfjc.dev/games/pyralinks?d=2026-12-12')
       } else {
         await expect(shareBtn).toHaveText('Text copied!')
@@ -1501,10 +1500,9 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
         })
         expect(clipSnapshot.types).toContain('text/plain')
         expect(clipSnapshot.types).not.toContain('image/png')
-        expect(clipSnapshot.pasted).toContain('Pyralinks (Pyraphemes) 2026-12-12 ✓')
-        expect(clipSnapshot.pasted).toContain('Guesses: 1/4')
-        expect(clipSnapshot.pasted).toContain('Time:')
-        expect(clipSnapshot.pasted).toContain('Swaps:')
+        expect(clipSnapshot.pasted).toContain('Pyraphemes - Sat, 12/12/2026 ✅')
+        expect(clipSnapshot.pasted).toContain('🎯 1 🔀')
+        expect(clipSnapshot.pasted).toContain('🕓')
         expect(clipSnapshot.pasted).toContain('https://sfjc.dev/games/pyralinks?d=2026-12-12')
         for (const re of forbiddenPatterns) {
           expect(clipSnapshot.pasted).not.toMatch(re)
@@ -1543,16 +1541,16 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
       // Toggle off time & swaps and verify summary, Share Result (S), and fallback honor it
       const toggle = page.getByLabel('Include time & swaps in share')
       await toggle.uncheck()
-      await expect(page.getByTestId('pyralinks-share-metrics')).toHaveText('Guesses: 1/4')
+      await expect(page.getByTestId('pyralinks-share-metrics')).toHaveText('🎯 1')
 
       if (!viewport.mobile) {
         await shareBtn.click()
         await expect(shareBtn).toHaveText('Text copied!')
         const copiedCompactText = await page.evaluate(() => navigator.clipboard.readText())
-        expect(copiedCompactText).toContain('Pyralinks (Pyraphemes) 2026-12-12 ✓')
-        expect(copiedCompactText).toContain('Guesses: 1/4\n')
+        expect(copiedCompactText).toContain('Pyraphemes - Sat, 12/12/2026 ✅')
+        expect(copiedCompactText).toContain('🎯 1\n')
         expect(copiedCompactText).toContain('https://sfjc.dev/games/pyralinks?d=2026-12-12')
-        expect(copiedCompactText).not.toMatch(/Time:|Swaps:/)
+        expect(copiedCompactText).not.toMatch(/🔀|🕓|Time:|Swaps:/)
         for (const re of forbiddenPatterns) {
           expect(copiedCompactText).not.toMatch(re)
         }
@@ -1567,8 +1565,8 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
       await expect(copyImageBtn).toHaveText('Copy failed — see below')
       const fallbackBox = page.getByTestId('pyralinks-share-fallback')
       await expect(fallbackBox).toBeVisible()
-      await expect(fallbackBox).toContainText('Pyralinks (Pyraphemes) 2026-12-12 ✓')
-      await expect(fallbackBox).toContainText('Guesses: 1/4')
+      await expect(fallbackBox).toContainText('Pyraphemes - Sat, 12/12/2026 ✅')
+      await expect(fallbackBox).toContainText('🎯 1')
       await expect(fallbackBox).toContainText('https://sfjc.dev/games/pyralinks?d=2026-12-12')
 
       // 2. Failed run at same viewport: verify canonical wrong color (#dc2626), no answer text, and toggle
@@ -1578,7 +1576,7 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
       for (let g = 0; g < 4; g += 1) {
         await guessBtn.click()
       }
-      await expect(summary).toContainText('Pyralinks (Pyraphemes) 2026-12-12 ✗')
+      await expect(summary).toContainText('Pyraphemes - Sat, 12/12/2026 ❌')
       await expect(summary.locator('[data-share-state="wrong"]').first()).toBeVisible()
       const wrongColor = await summary
         .locator('[data-share-state="wrong"]')
@@ -1587,16 +1585,16 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
       expect(wrongColor).toBe('rgb(220, 38, 38)')
 
       await page.getByLabel('Include time & swaps in share').uncheck()
-      await expect(page.getByTestId('pyralinks-share-metrics')).toHaveText('Guesses: 4/4')
+      await expect(page.getByTestId('pyralinks-share-metrics')).toHaveText('🎯 4')
       if (!viewport.mobile) {
         await shareBtn.click()
         await expect(shareBtn).toHaveText('Text copied!')
         const failedText = await page.evaluate(() => navigator.clipboard.readText())
-        expect(failedText).toContain('Pyralinks (Pyraphemes) 2026-12-12 ✗')
-        expect(failedText).toContain('Guesses: 4/4\n')
+        expect(failedText).toContain('Pyraphemes - Sat, 12/12/2026 ❌')
+        expect(failedText).toContain('🎯 4\n')
         expect(failedText).toContain('🟥')
         expect(failedText).toContain('https://sfjc.dev/games/pyralinks?d=2026-12-12')
-        expect(failedText).not.toMatch(/Time:|Swaps:/)
+        expect(failedText).not.toMatch(/🔀|🕓|Time:|Swaps:/)
         for (const re of forbiddenPatterns) {
           expect(failedText).not.toMatch(re)
         }
@@ -1611,7 +1609,7 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
       await shareBtn.click()
       await expect(shareBtn).toHaveText('Copy failed — see below')
       await expect(fallbackBox).toBeVisible()
-      await expect(fallbackBox).toContainText('Pyralinks (Pyraphemes) 2026-12-12 ✗')
+      await expect(fallbackBox).toContainText('Pyraphemes - Sat, 12/12/2026 ❌')
       await expect(fallbackBox).toContainText('https://sfjc.dev/games/pyralinks?d=2026-12-12')
 
       await page.evaluate(() => {
@@ -1620,7 +1618,7 @@ test('Pyralinks shares canonical solved and failed images with text fallback and
       await copyImageBtn.click()
       await expect(copyImageBtn).toHaveText('Copy failed — see below')
       await expect(fallbackBox).toBeVisible()
-      await expect(fallbackBox).toContainText('Guesses: 4/4')
+      await expect(fallbackBox).toContainText('🎯 4')
     } finally {
       await context.close()
     }
@@ -1755,8 +1753,8 @@ test('Pyralinks zooms with Enter and shares Dec 20 math 7-expression card, image
 
       const summary = page.getByTestId('pyralinks-share-summary')
       await expect(summary).toBeVisible()
-      await expect(summary).toContainText('Pyralinks (Pyrithmetic+) 2026-12-20 ✓')
-      await expect(page.getByTestId('pyralinks-share-metrics')).toContainText('Swaps: 12')
+      await expect(summary).toContainText('Pyrithmetic Plus - Sun, 12/20/2026 ✅')
+      await expect(page.getByTestId('pyralinks-share-metrics')).toContainText('🎯 1 🔀 12 🕓')
       await expect.poll(() => resultPosts.filter((r) => r.game === 'pyralinks').length).toBe(1)
       expect(resultPosts.find((r) => r.game === 'pyralinks')?.score).toBe(12)
       await expect(summary.locator('[data-share-state="first"]')).toHaveCount(7)
@@ -1789,8 +1787,8 @@ test('Pyralinks zooms with Enter and shares Dec 20 math 7-expression card, image
         expect(shared[0]!.userActivationActive).toBe(true)
         expect(shared[0]!.fileTypes).toEqual(['image/png'])
         expect(shared[0]!.fileNames).toEqual(['pyralinks-2026-12-20.png'])
-        expect(shared[0]!.text).toContain('Pyralinks (Pyrithmetic+) 2026-12-20 ✓')
-        expect(shared[0]!.text).toContain('Guesses: 1/4')
+        expect(shared[0]!.text).toContain('Pyrithmetic Plus - Sun, 12/20/2026 ✅')
+        expect(shared[0]!.text).toContain('🎯 1 🔀 12 🕓')
         expect(shared[0]!.text).toContain('https://sfjc.dev/games/pyralinks?d=2026-12-20')
         expect((shared[0]!.text?.match(/🟪/g) ?? []).length).toBe(7)
       } else {
@@ -1804,9 +1802,8 @@ test('Pyralinks zooms with Enter and shares Dec 20 math 7-expression card, image
           ta.remove()
           return out
         })
-        expect(pastedText).toContain('Pyralinks (Pyrithmetic+) 2026-12-20 ✓')
-        expect(pastedText).toContain('Guesses: 1/4')
-        expect(pastedText).toContain('Swaps: 12')
+        expect(pastedText).toContain('Pyrithmetic Plus - Sun, 12/20/2026 ✅')
+        expect(pastedText).toContain('🎯 1 🔀 12 🕓')
         expect(pastedText).toContain('https://sfjc.dev/games/pyralinks?d=2026-12-20')
         expect((pastedText.match(/🟪/g) ?? []).length).toBe(7)
 
@@ -1851,8 +1848,8 @@ test('Pyralinks zooms with Enter and shares Dec 20 math 7-expression card, image
       await expect(page.getByText(/^(Copied!|Text copied!|PNG copied!|Image copied!)$/)).toHaveCount(0)
       const fallbackBox = page.getByTestId('pyralinks-share-fallback')
       await expect(fallbackBox).toBeVisible()
-      await expect(fallbackBox).toContainText('Pyralinks (Pyrithmetic+) 2026-12-20 ✓')
-      await expect(fallbackBox).toContainText('Swaps: 12')
+      await expect(fallbackBox).toContainText('Pyrithmetic Plus - Sun, 12/20/2026 ✅')
+      await expect(fallbackBox).toContainText('🎯 1 🔀 12 🕓')
       await expect(fallbackBox).toContainText('🟪🟪🟪🟪')
       await expect(fallbackBox).toContainText('https://sfjc.dev/games/pyralinks?d=2026-12-20')
       const userSelect = await fallbackBox.evaluate((el) => getComputedStyle(el).userSelect)
@@ -1861,6 +1858,98 @@ test('Pyralinks zooms with Enter and shares Dec 20 math 7-expression card, image
       await shareBtn.click()
       await expect(shareBtn).toHaveText('Copy failed — see below')
       await expect(page.getByText(/^(Copied!|Text copied!|PNG copied!|Image copied!|Shared!)$/)).toHaveCount(0)
+    } finally {
+      await context.close()
+    }
+  }
+})
+
+test('Pyralinks Expert Mode hides broken links, persists across reload and date change, and marks solved shares at 375px and 1280px', async ({
+  browser,
+}) => {
+  const dec20Swaps: [number, number][] = []
+  const arr = seededShuffleIndices('2026-12-20')
+  for (let i = 1; i < 15; i += 1) {
+    if (arr[i] !== i) {
+      const j = arr.indexOf(i)
+      dec20Swaps.push([i, j])
+      ;[arr[i], arr[j]] = [arr[j]!, arr[i]!]
+    }
+  }
+
+  for (const viewport of [
+    { width: 1280, height: 800, mobile: false },
+    { width: 375, height: 812, mobile: true },
+  ]) {
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      hasTouch: viewport.mobile,
+      isMobile: viewport.mobile,
+      permissions: ['clipboard-read', 'clipboard-write'],
+    })
+    const page = await context.newPage()
+    try {
+      const resultPosts = await scoreMock(page)
+      await page.goto('/games/pyralinks?d=2026-12-12')
+
+      const expertToggle = page.getByTestId('pyralinks-expert-toggle')
+      await expect(expertToggle).toHaveAttribute('aria-checked', 'false')
+
+      // Check no horizontal overflow on 375px and 1280px
+      const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
+      expect(hasOverflow).toBe(false)
+
+      // 1. Wrong guess with Expert Mode OFF shows broken-link hints
+      const guessBtn = page.getByRole('button', { name: 'Guess', exact: true })
+      await guessBtn.click()
+      const brokenLinks = page.locator('button[aria-label^="Link between"][aria-label$=": broken"]')
+      const initialBrokenCount = await brokenLinks.count()
+      expect(initialBrokenCount).toBeGreaterThan(0)
+
+      // 2. Turn Expert Mode ON -> broken-link hints hide, and another wrong guess keeps them hidden
+      await expertToggle.click()
+      await expect(expertToggle).toHaveAttribute('aria-checked', 'true')
+      await expect(brokenLinks).toHaveCount(0)
+      await guessBtn.click()
+      await expect(brokenLinks).toHaveCount(0)
+      await expect(page.getByText('Guesses 2/4')).toBeVisible()
+
+      // 3. Reload and switch to another date -> Expert Mode preference survives both
+      await page.reload()
+      await expect(page.getByTestId('pyralinks-expert-toggle')).toHaveAttribute('aria-checked', 'true')
+      await expect(brokenLinks).toHaveCount(0)
+
+      await page.goto('/games/pyralinks?d=2026-12-20')
+      await expect(page.getByTestId('pyralinks-expert-toggle')).toHaveAttribute('aria-checked', 'true')
+
+      // Wrong guess on Dec 20 with Expert Mode ON shows no broken-link hints
+      await guessBtn.click()
+      await expect(brokenLinks).toHaveCount(0)
+
+      // Solve Dec 20 (since wrong guess 1 may have verified any already-correct links, solve unlocked mismatches)
+      const boardViewport = page.locator('[data-zoom]')
+      const tileButtons = boardViewport.locator('div.relative > button:not([aria-label^="Link between"])')
+      for (const [a, b] of dec20Swaps) {
+        const aLocked = (await tileButtons.nth(a).getAttribute('aria-pressed')) === null
+        const bLocked = (await tileButtons.nth(b).getAttribute('aria-pressed')) === null
+        if (!aLocked && !bLocked) {
+          await tileButtons.nth(a).click()
+          await tileButtons.nth(b).click()
+        }
+      }
+      // Make sure all remaining wrong tiles are swapped into solved order if any link was locked on guess 1
+      await guessBtn.click()
+      const summary = page.getByTestId('pyralinks-share-summary')
+      await expect(summary).toBeVisible()
+      await expect(summary).toContainText('Pyrithmetic Plus - Sun, 12/20/2026 ✅ 🏅')
+      await expect(page.getByTestId('pyralinks-share-metrics')).toContainText('🎯 2 🔀')
+
+      await expect.poll(() => resultPosts.filter((r) => r.game === 'pyralinks').length).toBe(1)
+      const posted = resultPosts.find((r) => r.game === 'pyralinks')
+      expect(posted?.stats?.mistakes).toBe(2)
+      expect(posted?.stats?.hard).toBe(true)
+      expect(posted?.score).toBe(dec20Swaps.length)
+      expect((posted?.stats?.moves as unknown[])?.length).toBe(dec20Swaps.length)
     } finally {
       await context.close()
     }
@@ -1913,7 +2002,7 @@ test('Pyralinks and Wonderhop share fallbacks work when clipboard is absent from
       await expect(page.getByText(/^(Copied!|Text copied!|PNG copied!|Image copied!|Shared!)$/)).toHaveCount(0)
       const pyraFallback = page.getByTestId('pyralinks-share-fallback')
       await expect(pyraFallback).toBeVisible()
-      await expect(pyraFallback).toContainText('Pyralinks (Pyrithmetic+) 2026-12-20 ✓')
+      await expect(pyraFallback).toContainText('Pyrithmetic Plus - Sun, 12/20/2026 ✅')
       expect(await pyraFallback.evaluate((el) => getComputedStyle(el).userSelect)).toBe('all')
 
       const pyraPngBtn = page.getByTestId('pyralinks-copy-image-btn')
