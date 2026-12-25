@@ -1948,9 +1948,17 @@
   box-shadow: 0 20px 44px -22px rgba(10, 22, 18, 0.55);
 }
 
+@media (max-width: 639px) {
+  [data-game-theme='noillirk'] .nl-stage-shell {
+    margin-inline: -16px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
 [data-game-theme='noillirk'] .nl-sky-canvas {
   position: relative;
-  height: var(--nl-stage-h, clamp(300px, calc(100dvh - 160px), 760px));
+  height: var(--nl-stage-h, clamp(150px, calc(100dvh - 140px), 760px));
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -1997,12 +2005,175 @@
 }
 
 [data-game-theme='noillirk'] .nl-sky-canvas[data-compact='true'] .nl-reveal-card {
-  padding: 10px 12px;
-  gap: 6px;
+  padding: 9px 12px;
+  gap: 5px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-compact='true'] .nl-reveal-answer {
+  font-size: clamp(17px, 4.4vw, 21px);
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-compact='true'] .nl-bars {
+  gap: 3px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-compact='true'] .nl-bar {
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-compact='true'] .nl-reveal-footer {
+  padding-top: 4px;
 }
 
 [data-game-theme='noillirk'] .nl-sky-canvas[data-compact='true'] .nl-answer-dock {
   padding: 8px 10px 10px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-reveal-card {
+  padding: 7px 10px;
+  gap: 4px;
+  border-radius: 14px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-bandbar {
+  height: 7px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-bandbar > li {
+  height: 4px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-bandbar > li.is-on {
+  height: 7px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-reveal-answer {
+  font-size: 16px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-board-est,
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-reveal-zone {
+  display: none;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-bars {
+  gap: 2px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-bar {
+  font-size: 12px;
+  line-height: 1.15;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-reveal-footer {
+  padding-top: 4px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-reveal-countdown {
+  font-size: 11.5px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-reveal-next {
+  height: 32px;
+  min-width: 78px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-hud {
+  padding: 6px 10px 0;
+  gap: 8px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-hud-pill {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 9px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-hud-back {
+  width: 30px;
+  padding: 0;
+  font-size: 14px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-hud-alt {
+  font-size: 13px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-prompt-card {
+  margin: 4px 10px 0;
+  padding: 6px 10px;
+  border-radius: 12px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-prompt-category,
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-prompt-kicker {
+  font-size: 10px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-prompt-text {
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 1.15;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-sky-stage {
+  padding: 2px 10px;
+  gap: 4px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-krill-wrap svg {
+  width: 34px;
+  height: 40px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-refused {
+  margin: 2px 10px 4px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-answer-dock {
+  padding: 5px 8px 7px;
+  border-radius: 16px 16px 0 0;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-dock-row {
+  gap: 6px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-pass-btn {
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 11px;
+  font-size: 13px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-clock {
+  width: 38px;
+  height: 38px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-clock-secs {
+  font-size: 14px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-field {
+  height: 40px;
+  padding: 0 8px;
+  border-radius: 11px;
+}
+
+[data-game-theme='noillirk'] .nl-sky-canvas[data-tight='true'] .nl-go-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  font-size: 18px;
 }
 
 @media (max-height: 640px) {
@@ -2213,9 +2384,20 @@
   box-shadow: 0 0 0 1.5px rgba(17, 17, 17, 0.35);
 }
 
+[data-game-theme='noillirk'] .nl-sky-body {
+  position: relative;
+  z-index: 3;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
 [data-game-theme='noillirk'] .nl-prompt-card {
   position: relative;
   z-index: 4;
+  flex: none;
   margin: 8px 14px 0;
   padding: 11px 14px;
   border-radius: 16px;
@@ -2261,13 +2443,12 @@
 [data-game-theme='noillirk'] .nl-sky-stage {
   position: relative;
   z-index: 3;
-  flex: 1 1 0;
+  flex: 1 0 auto;
   min-height: 0;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
   padding: 10px 14px;
 }
@@ -2277,18 +2458,24 @@
 }
 
 [data-game-theme='noillirk'] .nl-sky-stage.is-reveal {
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 [data-game-theme='noillirk'] .nl-skip-cue {
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px;
+  border: 1px solid rgba(246, 240, 225, 0.35);
+  padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(17, 17, 17, 0.42);
+  background: rgba(17, 17, 17, 0.52);
   color: var(--ui-art-text);
-  font: 700 11px / 1.2 var(--font);
-  letter-spacing: 0.04em;
+  font: 700 12px / 1.2 var(--font);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+[data-game-theme='noillirk'] .nl-skip-cue:hover {
+  background: rgba(17, 17, 17, 0.68);
 }
 
 @media (max-width: 719px) {
@@ -2340,6 +2527,7 @@
 [data-game-theme='noillirk'] .nl-krill-stage {
   position: relative;
   z-index: 4;
+  margin-block: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2443,6 +2631,7 @@
 [data-game-theme='noillirk'] .nl-reveal-card {
   position: relative;
   z-index: 5;
+  margin-block: auto;
   width: min(460px, 100%);
   border-radius: 20px;
   padding: 16px;
@@ -2788,6 +2977,7 @@
 }
 
 [data-game-theme='noillirk'] .nl-refused {
+  flex: none;
   margin: 0 14px 8px;
   padding: 10px 14px;
   border-radius: 14px;
@@ -2799,10 +2989,41 @@
   z-index: 5;
 }
 
+[data-game-theme='noillirk'] .nl-end-hero {
+  min-height: 276px;
+  padding-top: 26px;
+  padding-bottom: 48px;
+}
+
 [data-game-theme='noillirk'] .nl-end-alt {
   color: #ffd34d;
-  font: 700 clamp(44px, 11vw, 64px) / 1 var(--climb-font);
-  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
+  font: 700 clamp(54px, 14vw, 80px) / 0.96 var(--climb-font);
+  letter-spacing: -0.01em;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.58);
+}
+
+[data-game-theme='noillirk'] .nl-end-title-pill {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(246, 240, 225, 0.68);
+  background: rgba(0, 0, 0, 0.34);
+  color: #f6f0e1;
+  font: 800 13px / 1.1 var(--climb-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+@media (max-height: 640px) {
+  [data-game-theme='noillirk'] .nl-end-hero {
+    min-height: 224px;
+    padding-top: 18px;
+    padding-bottom: 38px;
+  }
 }
 
 [data-game-theme='noillirk'] .nl-end-strip {

@@ -256,58 +256,64 @@ function PixelKrill({ climbed, refused }: { climbed?: boolean; refused?: boolean
   )
 }
 
-const CANOPY_LEAF_SHADES = ['#123820', '#1a4f2c', '#266b38', '#388a46', '#56ab57', '#84d06a'] as const
+const CANOPY_LEAF_SHADES = ['#0f321c', '#184a29', '#236435', '#348343', '#52a654', '#82cf68'] as const
 
 /** Builds dense stepped pixel-art foliage clusters framing the sky clearing without large flat blocks. */
 const CANOPY_LEAF_CLUSTERS: readonly [number, number, number, number, string][] = (() => {
   const rects: [number, number, number, number, string][] = []
   // Deterministic 4px-grid pixel-cluster canopy along left & right edges and lower forest understory
-  for (let row = 0; row < 48; row++) {
-    const y = 340 + row * 10
-    const progress = row / 47
-    const edgeSpan = Math.round(52 + progress * 96 + ((row * 17) % 24))
+  for (let row = 0; row < 52; row++) {
+    const y = 320 + row * 10
+    const progress = row / 51
+    const edgeSpan = Math.round(54 + progress * 98 + ((row * 17) % 24))
     // Left canopy clusters
-    for (let x = 0; x < edgeSpan; x += 12) {
+    for (let x = 0; x < edgeSpan; x += 10) {
       const jitter = ((row * 7 + x * 3) % 5) - 2
-      const shadeIdx = Math.min(5, Math.max(0, Math.floor(((x / Math.max(edgeSpan, 1)) * 3.5 + (row % 3)) % 5)))
-      const w = x + 16 <= edgeSpan ? 14 : 10
+      const shadeIdx = Math.min(5, Math.max(0, Math.floor(((x / Math.max(edgeSpan, 1)) * 3.8 + (row % 3)) % 5)))
+      const w = x + 14 <= edgeSpan ? 12 : 8
       const h = 10 + (Math.abs(jitter) % 2) * 2
       rects.push([x, y + jitter, w, h, CANOPY_LEAF_SHADES[shadeIdx]!])
-      if ((row + x) % 3 === 0 && x > 12) {
+      if ((row + x) % 3 === 0 && x > 10) {
         rects.push([x + 2, y + jitter - 3, 6, 4, CANOPY_LEAF_SHADES[Math.min(5, shadeIdx + 2)]!])
+      }
+      if ((row * 3 + x) % 5 === 0 && x > edgeSpan - 26) {
+        rects.push([x + w - 2, y + jitter + 2, 4, 4, CANOPY_LEAF_SHADES[Math.min(5, shadeIdx + 1)]!])
       }
     }
     // Right canopy clusters
-    for (let x = 400 - edgeSpan; x < 400; x += 12) {
+    for (let x = 400 - edgeSpan; x < 400; x += 10) {
       const jitter = ((row * 11 + x * 5) % 5) - 2
       const distIn = (400 - x) / Math.max(edgeSpan, 1)
-      const shadeIdx = Math.min(5, Math.max(0, Math.floor((distIn * 3.5 + ((row + 1) % 3)) % 5)))
-      const w = x - 4 >= 400 - edgeSpan ? 14 : 10
+      const shadeIdx = Math.min(5, Math.max(0, Math.floor((distIn * 3.8 + ((row + 1) % 3)) % 5)))
+      const w = x - 4 >= 400 - edgeSpan ? 12 : 8
       const h = 10 + (Math.abs(jitter) % 2) * 2
       rects.push([x, y + jitter, w, h, CANOPY_LEAF_SHADES[shadeIdx]!])
-      if ((row + x) % 3 === 1 && x < 380) {
+      if ((row + x) % 3 === 1 && x < 382) {
         rects.push([x + 3, y + jitter - 3, 6, 4, CANOPY_LEAF_SHADES[Math.min(5, shadeIdx + 2)]!])
+      }
+      if ((row * 5 + x) % 5 === 1 && x < 400 - edgeSpan + 26) {
+        rects.push([x - 2, y + jitter + 2, 4, 4, CANOPY_LEAF_SHADES[Math.min(5, shadeIdx + 1)]!])
       }
     }
   }
   // Sunlit bright pixel leaf highlights along canopy ridges
   const highlights: readonly [number, number][] = [
-    [42, 412],
-    [68, 464],
-    [94, 518],
-    [118, 574],
-    [138, 632],
-    [348, 404],
-    [322, 458],
-    [296, 512],
-    [274, 568],
-    [252, 626],
-    [64, 676],
-    [328, 670],
+    [42, 392],
+    [68, 444],
+    [94, 498],
+    [118, 554],
+    [138, 612],
+    [348, 384],
+    [322, 438],
+    [296, 492],
+    [274, 548],
+    [252, 606],
+    [64, 666],
+    [328, 660],
   ]
   for (const [hx, hy] of highlights) {
-    rects.push([hx, hy, 8, 4, '#56ab57'])
-    rects.push([hx + 2, hy - 3, 4, 3, '#84d06a'])
+    rects.push([hx, hy, 8, 4, '#52a654'])
+    rects.push([hx + 2, hy - 3, 4, 3, '#82cf68'])
   }
   // Lower understory fern clusters near the trunks without bridging the central clearing
   for (let i = 0; i < 6; i++) {
@@ -365,21 +371,31 @@ function SkyClimbBackdrop({ points }: { points: number }) {
           <polygon points="245,355 215,392 275,392" fill="#f6f0e1" opacity="0.72" />
 
           {/* Distant pixel woodland ridge and misty trunk verticals */}
-          <g fill="#1c5633" opacity="0.66">
-            <rect x="0" y="556" width="400" height="404" />
-            <rect x="16" y="544" width="28" height="12" />
-            <rect x="64" y="536" width="40" height="20" />
-            <rect x="128" y="548" width="24" height="8" />
-            <rect x="172" y="532" width="56" height="24" />
-            <rect x="188" y="520" width="24" height="12" />
-            <rect x="252" y="544" width="36" height="12" />
-            <rect x="312" y="538" width="48" height="18" />
+          <g fill="#1c5633" opacity="0.62">
+            <rect x="0" y="576" width="400" height="384" />
+            <rect x="16" y="556" width="28" height="20" />
+            <rect x="64" y="544" width="40" height="32" />
+            <rect x="128" y="560" width="24" height="16" />
+            <rect x="172" y="538" width="56" height="38" />
+            <rect x="188" y="524" width="24" height="14" />
+            <rect x="252" y="552" width="36" height="24" />
+            <rect x="312" y="546" width="48" height="30" />
           </g>
-          <g fill="#2e7356" opacity="0.38">
+          <g fill="#2e7b68" opacity="0.46">
             <rect x="148" y="580" width="6" height="330" />
             <rect x="176" y="570" width="8" height="340" />
             <rect x="208" y="574" width="6" height="336" />
             <rect x="238" y="584" width="8" height="326" />
+            <rect x="162" y="618" width="4" height="292" />
+            <rect x="224" y="612" width="4" height="298" />
+          </g>
+          {/* Dithered teal mist haze across the lower clearing */}
+          <g fill="#8fd6b0" opacity="0.22">
+            <rect x="128" y="716" width="144" height="18" />
+            <rect x="112" y="748" width="176" height="22" />
+            <rect x="144" y="698" width="8" height="4" />
+            <rect x="184" y="694" width="12" height="4" />
+            <rect x="228" y="702" width="8" height="4" />
           </g>
         </svg>
       </div>
@@ -408,14 +424,14 @@ function SkyClimbBackdrop({ points }: { points: number }) {
           </g>
           {/* Mid-ground staggered leaf shadows */}
           <g fill="#0e2f1b">
-            <rect x="0" y="576" width="124" height="384" />
-            <rect x="276" y="568" width="124" height="392" />
-            <rect x="14" y="560" width="84" height="16" />
-            <rect x="298" y="552" width="84" height="16" />
-            <rect x="32" y="550" width="44" height="10" />
-            <rect x="318" y="542" width="44" height="10" />
-            <rect x="118" y="616" width="38" height="58" />
-            <rect x="244" y="610" width="38" height="64" />
+            <rect x="0" y="582" width="118" height="378" />
+            <rect x="282" y="574" width="118" height="386" />
+            <rect x="14" y="560" width="84" height="22" />
+            <rect x="298" y="552" width="84" height="22" />
+            <rect x="32" y="546" width="44" height="14" />
+            <rect x="318" y="538" width="44" height="14" />
+            <rect x="114" y="616" width="34" height="54" />
+            <rect x="252" y="610" width="34" height="60" />
           </g>
           {/* Fine dithered leaf flecks and songbird accents */}
           <g fill="#64b85e" opacity="0.72">
@@ -761,7 +777,8 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     keyboardOpen: boolean
     stageH: number | null
     compact: boolean
-  }>({ keyboardOpen: false, stageH: null, compact: false })
+    tight: boolean
+  }>({ keyboardOpen: false, stageH: null, compact: false, tight: false })
 
   const inputRef = useRef<HTMLInputElement>(null)
   const canvasRef = useRef<HTMLDivElement>(null)
@@ -1249,15 +1266,25 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     let raf = 0
     const syncViewport = () => {
       const vvHeight = vv?.height ?? window.innerHeight
+      const vvOffsetTop = vv?.offsetTop ?? 0
       const keyboardOpen = window.innerHeight - vvHeight > 80
       const rectTop = canvasRef.current?.getBoundingClientRect().top
-      const topOffset = rectTop !== undefined && rectTop >= 0 ? rectTop : 148
-      const available = Math.max(260, Math.min(760, Math.floor(vvHeight - topOffset - 14)))
-      setViewportFit({
-        keyboardOpen,
-        stageH: available,
-        compact: keyboardOpen || available < 480,
-      })
+      const topOffset = rectTop !== undefined ? Math.max(0, rectTop - vvOffsetTop) : 148
+      const bottomPad = vvHeight < 420 ? 6 : 14
+      const available = Math.max(120, Math.min(760, Math.floor(vvHeight - topOffset - bottomPad)))
+      const compact = keyboardOpen || available < 480
+      const tight = available < 280
+      if (canvasRef.current) {
+        canvasRef.current.style.setProperty('--nl-stage-h', `${available}px`)
+      }
+      setViewportFit((prev) =>
+        prev.keyboardOpen === keyboardOpen &&
+        prev.stageH === available &&
+        prev.compact === compact &&
+        prev.tight === tight
+          ? prev
+          : { keyboardOpen, stageH: available, compact, tight },
+      )
     }
     raf = requestAnimationFrame(syncViewport)
     window.addEventListener('resize', syncViewport)
@@ -1270,6 +1297,13 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       vv?.removeEventListener('scroll', syncViewport)
     }
   }, [hasResolvedVersion, phase, roundIndex])
+
+  // Scrolls the bottom answer dock into view after the resized stage height commits to the DOM.
+  useEffect(() => {
+    if (viewportFit.keyboardOpen || viewportFit.tight) {
+      dockRef.current?.scrollIntoView({ block: 'nearest' })
+    }
+  }, [viewportFit.keyboardOpen, viewportFit.tight, viewportFit.stageH, phase, roundIndex])
 
   // Focuses the answer input whenever a round starts playing.
   useEffect(() => {
@@ -1502,6 +1536,8 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     )
   }
 
+  const hidePlayingKrill = phase === 'playing' && viewportFit.stageH !== null && viewportFit.stageH < 200
+
   return (
     <div
       className="mx-auto max-w-2xl"
@@ -1613,6 +1649,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             data-phase={phase}
             data-keyboard={viewportFit.keyboardOpen ? 'open' : undefined}
             data-compact={viewportFit.compact ? 'true' : undefined}
+            data-tight={viewportFit.tight ? 'true' : undefined}
             data-rising={phase === 'reveal' && isRising ? 'true' : undefined}
           >
             <SkyClimbBackdrop points={displayPoints} />
@@ -1653,170 +1690,173 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               </div>
             </header>
 
-            {/* Compact question card */}
-            <section className="nl-prompt-card" aria-label="Prompt">
-              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
-                {currentCategory && (
-                  <span className="nl-prompt-category" data-testid="prompt-category">
-                    {currentCategory}
+            <div className="nl-sky-body">
+              {/* Compact question card */}
+              <section className="nl-prompt-card" aria-label="Prompt">
+                <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+                  {currentCategory && (
+                    <span className="nl-prompt-category" data-testid="prompt-category">
+                      {currentCategory}
+                    </span>
+                  )}
+                  <span className="nl-prompt-kicker">
+                    Question {roundIndex + 1} of {NOILLIRK_ROUNDS} · {currentWeight}×
                   </span>
+                </div>
+                <h2 className="nl-prompt-text">{currentPrompt.text}</h2>
+                <p className="nl-prompt-hint">The more people say it, the higher you go.</p>
+              </section>
+
+              {/* Sky stage with visible krill ascent, optional desktop ruler, stage-tap rise skip, and reveal card */}
+              <div
+                className={[
+                  'nl-sky-stage',
+                  phase === 'reveal' && !isRising && 'is-reveal',
+                  phase === 'reveal' && isRising && 'is-rising',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                data-testid="sky-stage"
+                onClick={() => {
+                  if (phase === 'reveal' && isRising) skipRise()
+                }}
+              >
+                <AltitudeRuler points={displayPoints} />
+
+                {((phase === 'playing' && !hidePlayingKrill) || (phase === 'reveal' && isRising)) && (
+                  <div
+                    className="nl-krill-stage"
+                    data-climbed={phase === 'reveal' && roundClimbed ? 'true' : undefined}
+                  >
+                    <PixelKrill
+                      climbed={phase === 'reveal' && roundClimbed}
+                      refused={phase === 'playing' && Boolean(error)}
+                    />
+                    {phase === 'reveal' && isRising && lastRound && (
+                      <>
+                        <span className="nl-ascent-pill" data-testid="climb-ascent">
+                          {lastRound.gainMeters > 0
+                            ? `Climbed +${noillirkFormatAltitude(lastRound.gainMeters)} · ${currentAltText}`
+                            : `Held at ${currentAltText}`}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            skipRise()
+                          }}
+                          className="nl-skip-cue"
+                          data-testid="skip-rise-cue"
+                          aria-label="Skip climb rise"
+                        >
+                          Tap stage to continue
+                        </button>
+                      </>
+                    )}
+                  </div>
                 )}
-                <span className="nl-prompt-kicker">
-                  Question {roundIndex + 1} of {NOILLIRK_ROUNDS} · {currentWeight}×
-                </span>
-              </div>
-              <h2 className="nl-prompt-text">{currentPrompt.text}</h2>
-              <p className="nl-prompt-hint">The more people say it, the higher you go.</p>
-            </section>
 
-            {/* Sky stage with visible krill ascent, optional desktop ruler, stage-tap rise skip, and reveal card */}
-            <div
-              className={[
-                'nl-sky-stage',
-                phase === 'reveal' && !isRising && 'is-reveal',
-                phase === 'reveal' && isRising && 'is-rising',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              data-testid="sky-stage"
-              onClick={() => {
-                if (phase === 'reveal' && isRising) skipRise()
-              }}
-            >
-              <AltitudeRuler points={displayPoints} />
-
-              {(phase === 'playing' || isRising) && (
-                <div className="nl-krill-stage" data-climbed={phase === 'reveal' && roundClimbed ? 'true' : undefined}>
-                  <PixelKrill
-                    climbed={phase === 'reveal' && roundClimbed}
-                    refused={phase === 'playing' && Boolean(error)}
-                  />
-                  {phase === 'reveal' && isRising && lastRound && (
-                    <>
-                      <span className="nl-ascent-pill" data-testid="climb-ascent">
-                        {lastRound.gainMeters > 0
-                          ? `Climbed +${noillirkFormatAltitude(lastRound.gainMeters)} · ${currentAltText}`
-                          : `Held at ${currentAltText}`}
+                {phase === 'reveal' && !isRising && lastRound && (
+                  <section
+                    key={`reveal-${roundIndex}`}
+                    className="nl-reveal-card"
+                    data-tier={lastRound.band === 4 ? 'top' : lastRound.band !== null ? 'board' : 'miss'}
+                    aria-label="Round result"
+                  >
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h3 className="nl-pixel text-base font-bold tracking-wide">{revealHeading(lastRound)}</h3>
+                      <span className="nl-pixel text-xl font-bold tabular-nums" data-testid="reveal-gain">
+                        {lastRound.gainMeters > 0 ? `+${noillirkFormatAltitude(lastRound.gainMeters)}` : '+0m'}
                       </span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          skipRise()
-                        }}
-                        className="nl-reveal-next"
-                      >
-                        <span>Continue</span>
+                    </div>
+
+                    <ol className="nl-bandbar" aria-label="Score band">
+                      {NOILLIRK_BANDS.map((b) => (
+                        <li
+                          key={b.id}
+                          className={lastRound.band === b.id ? 'is-on' : undefined}
+                          style={{ backgroundColor: BAND_COLORS[b.id].hex }}
+                          title={`${b.name} (${b.points} pts)`}
+                        />
+                      ))}
+                    </ol>
+
+                    <div className="min-w-0">
+                      <div className="nl-reveal-answer truncate">
+                        {lastRound.canonical ?? (lastRound.reason === 'timeout' ? "Time's up" : 'Passed')}
+                      </div>
+                      {showCorrection && lastRound.canonical && (
+                        <p className="nl-reveal-read" data-testid="reveal-correction">
+                          We read <strong>{lastRound.typed}</strong> as <strong>{lastRound.canonical}</strong>.
+                        </p>
+                      )}
+                      <div className="mt-0.5 text-xs font-semibold opacity-85">
+                        {lastRound.band !== null
+                          ? `+${lastRound.points} pts (${lastRound.base} × ${lastRound.weight}×) · Now at ${currentAltText}`
+                          : `0 pts · Stayed at ${currentAltText}`}
+                      </div>
+                    </div>
+
+                    {topAnswers.length > 0 && (
+                      <div className="space-y-1">
+                        <div className="nl-board-est" data-testid="board-estimate">
+                          Top crowd answers · prepared estimate
+                        </div>
+                        <ol className="nl-bars" aria-label="Top crowd answers">
+                          {topAnswers.map((item, idx) => {
+                            const isYou = lastRound.canonical === item.canonical
+                            const widthPct =
+                              item.sharePct !== undefined
+                                ? Math.max(12, Math.round((item.sharePct / maxBarShare) * 100))
+                                : Math.max(18, 100 - idx * 18)
+                            return (
+                              <li key={item.canonical} className="nl-bar" data-you={isYou ? 'true' : undefined}>
+                                <span className="w-4 tabular-nums opacity-80">{idx + 1}</span>
+                                <div className="nl-bar-track">
+                                  <span style={{ width: `${widthPct}%` }} />
+                                </div>
+                                <span className="nl-bar-name">
+                                  {item.canonical}
+                                  {isYou ? ' ←' : ''}
+                                </span>
+                              </li>
+                            )
+                          })}
+                        </ol>
+                      </div>
+                    )}
+
+                    <div className="nl-reveal-footer">
+                      <div className="min-w-0">
+                        {roundClimbed && <div className="nl-reveal-zone truncate">{currentZone.name}</div>}
+                        <div className="nl-reveal-countdown" data-testid="reveal-countdown">
+                          {roundIndex >= NOILLIRK_ROUNDS - 1
+                            ? `See results in ${revealSecondsLeft}...`
+                            : `Next question in ${revealSecondsLeft}...`}
+                        </div>
+                      </div>
+                      <button type="button" onClick={advanceRound} className="nl-reveal-next">
+                        <span>{roundIndex >= NOILLIRK_ROUNDS - 1 ? 'See results' : 'Next'}</span>
                         <span aria-hidden="true">→</span>
                       </button>
-                      <span className="nl-skip-cue" data-testid="skip-rise-cue">
-                        Tap stage to continue
-                      </span>
-                    </>
-                  )}
-                </div>
-              )}
+                    </div>
+                  </section>
+                )}
+              </div>
 
-              {phase === 'reveal' && !isRising && lastRound && (
-                <section
-                  key={`reveal-${roundIndex}`}
-                  className="nl-reveal-card"
-                  data-tier={lastRound.band === 4 ? 'top' : lastRound.band !== null ? 'board' : 'miss'}
-                  aria-label="Round result"
+              {phase === 'playing' && error && (
+                <p
+                  role="alert"
+                  className="nl-refused"
+                  data-coverage={promptCoverage?.complete ? 'confirmed' : 'partial'}
+                  data-top10={promptCoverage?.hasTop10 ? 'true' : 'false'}
+                  data-top5-status={promptCoverage?.top5Status}
+                  data-top10-status={promptCoverage?.top10Status}
                 >
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="nl-pixel text-base font-bold tracking-wide">{revealHeading(lastRound)}</h3>
-                    <span className="nl-pixel text-xl font-bold tabular-nums" data-testid="reveal-gain">
-                      {lastRound.gainMeters > 0 ? `+${noillirkFormatAltitude(lastRound.gainMeters)}` : '+0m'}
-                    </span>
-                  </div>
-
-                  <ol className="nl-bandbar" aria-label="Score band">
-                    {NOILLIRK_BANDS.map((b) => (
-                      <li
-                        key={b.id}
-                        className={lastRound.band === b.id ? 'is-on' : undefined}
-                        style={{ backgroundColor: BAND_COLORS[b.id].hex }}
-                        title={`${b.name} (${b.points} pts)`}
-                      />
-                    ))}
-                  </ol>
-
-                  <div className="min-w-0">
-                    <div className="nl-reveal-answer truncate">
-                      {lastRound.canonical ?? (lastRound.reason === 'timeout' ? "Time's up" : 'Passed')}
-                    </div>
-                    {showCorrection && lastRound.canonical && (
-                      <p className="nl-reveal-read" data-testid="reveal-correction">
-                        We read <strong>{lastRound.typed}</strong> as <strong>{lastRound.canonical}</strong>.
-                      </p>
-                    )}
-                    <div className="mt-0.5 text-xs font-semibold opacity-85">
-                      {lastRound.band !== null
-                        ? `+${lastRound.points} pts (${lastRound.base} × ${lastRound.weight}×) · Now at ${currentAltText}`
-                        : `0 pts · Stayed at ${currentAltText}`}
-                    </div>
-                  </div>
-
-                  {topAnswers.length > 0 && (
-                    <div className="space-y-1">
-                      <div className="nl-board-est" data-testid="board-estimate">
-                        Top crowd answers · prepared estimate
-                      </div>
-                      <ol className="nl-bars" aria-label="Top crowd answers">
-                        {topAnswers.map((item, idx) => {
-                          const isYou = lastRound.canonical === item.canonical
-                          const widthPct =
-                            item.sharePct !== undefined
-                              ? Math.max(12, Math.round((item.sharePct / maxBarShare) * 100))
-                              : Math.max(18, 100 - idx * 18)
-                          return (
-                            <li key={item.canonical} className="nl-bar" data-you={isYou ? 'true' : undefined}>
-                              <span className="w-4 tabular-nums opacity-80">{idx + 1}</span>
-                              <div className="nl-bar-track">
-                                <span style={{ width: `${widthPct}%` }} />
-                              </div>
-                              <span className="nl-bar-name">
-                                {item.canonical}
-                                {isYou ? ' ←' : ''}
-                              </span>
-                            </li>
-                          )
-                        })}
-                      </ol>
-                    </div>
-                  )}
-
-                  <div className="nl-reveal-footer">
-                    <div className="min-w-0">
-                      {roundClimbed && <div className="nl-reveal-zone truncate">{currentZone.name}</div>}
-                      <div className="nl-reveal-countdown" data-testid="reveal-countdown">
-                        {roundIndex >= NOILLIRK_ROUNDS - 1
-                          ? `See results in ${revealSecondsLeft}...`
-                          : `Next question in ${revealSecondsLeft}...`}
-                      </div>
-                    </div>
-                    <button type="button" onClick={advanceRound} className="nl-reveal-next">
-                      <span>{roundIndex >= NOILLIRK_ROUNDS - 1 ? 'See results' : 'Next'}</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  </div>
-                </section>
+                  {error}
+                </p>
               )}
             </div>
-
-            {phase === 'playing' && error && (
-              <p
-                role="alert"
-                className="nl-refused"
-                data-coverage={promptCoverage?.complete ? 'confirmed' : 'partial'}
-                data-top10={promptCoverage?.hasTop10 ? 'true' : 'false'}
-                data-top5-status={promptCoverage?.top5Status}
-                data-top10-status={promptCoverage?.top10Status}
-              >
-                {error}
-              </p>
-            )}
 
             {/* Answer dock stays anchored at the bottom during both question and reveal */}
             <form ref={dockRef} onSubmit={handleSubmit} className="nl-answer-dock" data-phase={phase}>
@@ -1868,7 +1908,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
       {/* Compact Sky Climb result sheet */}
       {phase === 'done' && replay && (
         <div className="nl-stage-shell">
-          <div className="nl-hero-backdrop" style={skyVars}>
+          <div className="nl-hero-backdrop nl-end-hero" style={skyVars}>
             <div
               className="absolute inset-0"
               style={{ background: `linear-gradient(180deg, ${currentZone.sky[0]}, ${currentZone.sky[1]})` }}
@@ -1886,8 +1926,9 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
                   {replay.score.toLocaleString('en-US')} points · {topHitsCount} #1{' '}
                   {topHitsCount === 1 ? 'answer' : 'answers'}
                 </p>
-                <span className="mt-1 inline-flex items-center rounded-lg border border-[#f6f0e1]/60 bg-black/25 px-2.5 py-1 text-xs font-extrabold tracking-wide text-[#f6f0e1] uppercase">
-                  {noillirkTitle(replay.rounds)}
+                <span className="nl-end-title-pill">
+                  <span aria-hidden="true">✦</span>
+                  <span>{noillirkTitle(replay.rounds)}</span>
                 </span>
               </div>
               <PixelKrill />

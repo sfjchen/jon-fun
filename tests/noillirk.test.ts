@@ -3123,3 +3123,309 @@ test('Noillirk preserves confirmed off-board answers when upgrading a 5-ranked b
   )
   assert.equal(typeof serverOriginal === 'object' ? serverOriginal.score : -1, 100)
 })
+
+test('Noillirk avoids allocating duplicate answer IDs when merging incoming [1, 2, 10] with archived off-board [12, 1, 2]', async (t) => {
+  const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const prevRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test-key'
+  t.after(() => {
+    clearNoillirkVersionCache()
+    if (prevUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = prevUrl
+    if (prevRoleKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevRoleKey
+  })
+
+  const rows = new Map<string, unknown>()
+  t.mock.method(supabaseAdmin, 'from', (table: string) => {
+    assert.equal(table, 'daily_game_content')
+    let gameKey = ''
+    let sourceDay = ''
+    const query = {
+      select() {
+        return query
+      },
+      eq(field: string, value: string) {
+        if (field === 'game') gameKey = value
+        if (field === 'source_day') sourceDay = value
+        return query
+      },
+      async maybeSingle() {
+        const payload = rows.get(`${gameKey}:${sourceDay}`)
+        return { data: payload ? { payload } : null, error: null }
+      },
+      async upsert(row: { game: string; source_day: string; payload: unknown }) {
+        const key = `${row.game}:${row.source_day}`
+        if (!rows.has(key)) rows.set(key, row.payload)
+        return { error: null }
+      },
+    }
+    return query
+  })
+
+  const archiveWithCollisionIds = validatePublisherEdition('crowdict', '2026-12-28', {
+    format: 'publisher-edition/v1',
+    game: 'crowdict',
+    editionId: 75,
+    sourceDate: '2026-12-28',
+    sourceUrl: 'https://crowdict.com/archive/75',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({
+        id: `p75-${idx}`,
+        text: p.text,
+        board: [
+          { aid: 0, canonical: `Archived Top ${idx}`, band: 4 as const },
+          { aid: 12, canonical: `Off A ${idx}`, band: 0 as const },
+          { aid: 1, canonical: `Off B ${idx}`, band: 0 as const },
+          { aid: 2, canonical: `Off C ${idx}`, band: 0 as const },
+        ],
+      })),
+    },
+  })
+  const parsedArchive = crowdictEdition.parse(archiveWithCollisionIds.payload)
+  const originalVersion = crowdictBoardVersion(parsedArchive.prompts)
+
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-28.json')) return Response.json(archiveWithCollisionIds)
+    if (url.endsWith('/api/results/2026-12-28')) {
+      return Response.json({
+        date: '2026-12-28',
+        number: 75,
+        players: 100000,
+        prompts: todayPuzzle.prompts.map((p, idx) => ({
+          id: `p75-${idx}`,
+          text: p.text,
+          board: [
+            { aid: 1, canonical: `Incoming Top ${idx}`, band: 4 as const },
+            { aid: 2, canonical: `Incoming Runner ${idx}`, band: 3 as const },
+            { aid: 10, canonical: `Incoming Rank6 ${idx}`, band: 1 as const },
+          ],
+        })),
+      })
+    }
+    return new Response(null, { status: 404 })
+  })
+
+  clearNoillirkVersionCache()
+  const upgraded = await noillirkForDay('2026-12-28')
+  assert.notEqual(upgraded.boardVersion, originalVersion)
+
+  for (const prompt of upgraded.prompts) {
+    const aids = prompt.board!.map((entry) => entry.aid)
+    assert.deepEqual(aids, [1, 2, 10, 12, 11, 13])
+    assert.equal(new Set(aids).size, aids.length)
+  }
+
+  // Verify 10 x weight for confirmed off-board answers (including the re-allocated IDs) and 25 x weight for ranks 6-10.
+  const answers: (string | null)[] = [
+    'Off A 0',
+    'Incoming Rank6 1',
+    'Off B 2',
+    'Incoming Rank6 3',
+    null,
+    'Off C 5',
+    'Incoming Rank6 6',
+    null,
+    'Off C 8',
+    'Incoming Rank6 9',
+  ]
+  const clientUpgraded = replayNoillirk(upgraded, answers, 2)
+  assert.notEqual(typeof clientUpgraded, 'string')
+  if (typeof clientUpgraded !== 'string') {
+    assert.deepEqual(
+      clientUpgraded.rounds.map((r) => r.points),
+      [10, 25, 20, 50, 0, 30, 75, 0, 40, 100],
+    )
+    assert.equal(clientUpgraded.score, 350)
+  }
+
+  clearNoillirkVersionCache()
+  const serverUpgraded = await noillirkVerifier.check(
+    '2026-12-28',
+    noillirkVerifier.moves.parse({
+      answers,
+      boardVersion: upgraded.boardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof serverUpgraded === 'object' ? serverUpgraded.score : -1, 350)
+
+  // After clearing the cache, the old boardVersion still replays off-board answers at 10 * weight and ranks 6-10 at 0.
+  clearNoillirkVersionCache()
+  const reloadedOriginal = await noillirkForDay('2026-12-28', originalVersion)
+  assert.equal(reloadedOriginal.boardVersion, originalVersion)
+  clearNoillirkVersionCache()
+  const serverOriginal = await noillirkVerifier.check(
+    '2026-12-28',
+    noillirkVerifier.moves.parse({
+      answers,
+      boardVersion: originalVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.equal(typeof serverOriginal === 'object' ? serverOriginal.score : -1, 100)
+})
+
+test('Noillirk #71-shape board scores ranks 6-10 at 25xweight, confirmed once at 10xweight, keeps unverified guesses open, and replays pinned boardVersion', async (t) => {
+  const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const prevRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test-key'
+  t.after(() => {
+    clearNoillirkVersionCache()
+    if (prevUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = prevUrl
+    if (prevRoleKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevRoleKey
+  })
+
+  const rows = new Map<string, unknown>()
+  t.mock.method(supabaseAdmin, 'from', (table: string) => {
+    assert.equal(table, 'daily_game_content')
+    let gameKey = ''
+    let sourceDay = ''
+    const query = {
+      select() {
+        return query
+      },
+      eq(field: string, value: string) {
+        if (field === 'game') gameKey = value
+        if (field === 'source_day') sourceDay = value
+        return query
+      },
+      async maybeSingle() {
+        const payload = rows.get(`${gameKey}:${sourceDay}`)
+        return { data: payload ? { payload } : null, error: null }
+      },
+      async upsert(row: { game: string; source_day: string; payload: unknown }) {
+        const key = `${row.game}:${row.source_day}`
+        if (!rows.has(key)) rows.set(key, row.payload)
+        return { error: null }
+      },
+    }
+    return query
+  })
+
+  const baseArchive = validatePublisherEdition('crowdict', '2026-12-24', {
+    format: 'publisher-edition/v1',
+    game: 'crowdict',
+    editionId: 71,
+    sourceDate: '2026-12-24',
+    sourceUrl: 'https://crowdict.com/archive/71',
+    payload: {
+      prompts: todayPuzzle.prompts.map((p, idx) => ({
+        id: `p71-${idx}`,
+        text: p.text,
+        board: p.board,
+        crowd: p.crowd,
+        others: p.others,
+      })),
+    },
+  })
+  const baseVersion = crowdictBoardVersion(crowdictEdition.parse(baseArchive.payload).prompts)
+  const liveOnce = [
+    'Abdus Salam',
+    'Oyster blade',
+    'Four-man bobsleigh',
+    null,
+    'Silver Maple',
+    'Dandelion',
+    'Ice Rink',
+    'Bologna',
+    'Red Velvet',
+    'Zebra Finch',
+  ]
+
+  let includeLiveOnce = false
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-12-24.json')) return Response.json(baseArchive)
+    if (url.endsWith('/api/results/2026-12-24')) {
+      if (!includeLiveOnce) return new Response(null, { status: 404 })
+      return Response.json({
+        date: '2026-12-24',
+        number: 71,
+        players: 144410,
+        prompts: todayPuzzle.prompts.map((p, idx) => ({
+          id: `p71-${idx}`,
+          text: p.text,
+          top: [{ name: p.board![0]!.canonical, count: 1000, share: 50 }],
+          once: liveOnce[idx] ?? null,
+        })),
+      })
+    }
+    return new Response(null, { status: 404 })
+  })
+
+  // Before next-day results arrive: ranks 1-10 verified, off-board missing.
+  clearNoillirkVersionCache()
+  const initialLoaded = await noillirkForDay('2026-12-24')
+  assert.equal(initialLoaded.boardVersion, baseVersion)
+  assert.equal(noillirkEditionCoverage(initialLoaded.prompts).offBoardStatus, 'missing')
+
+  // After next-day results attach 9 confirmed `once` answers: off-board becomes partial (9 confirmed).
+  includeLiveOnce = true
+  clearNoillirkVersionCache()
+  const enrichedLoaded = await noillirkForDay('2026-12-24')
+  assert.notEqual(enrichedLoaded.boardVersion, baseVersion)
+  const enrichedCov = noillirkEditionCoverage(enrichedLoaded.prompts)
+  assert.equal(enrichedCov.offBoardStatus, 'partial')
+  assert.equal(enrichedCov.offBoardEntries, 9)
+
+  // Unverified guess leaves the round open for retry (clock keeps running).
+  const retryOutcome = resolveNoillirkRoundAction({
+    action: 'submit',
+    remainingMs: 18_500,
+    prompt: enrichedLoaded.prompts[0]!,
+    rawGuess: 'Unlisted off-board answer',
+  })
+  assert.deepEqual(retryOutcome, {
+    kind: 'rejected',
+    guess: 'Unlisted off-board answer',
+    verified: false,
+    knownCount: 11,
+  })
+
+  // Ranks 6-10 score 25*weight and confirmed `once` scores 10*weight across multipliers [1, 1, 2, 3, 4].
+  const rank6 = (i: number) => enrichedLoaded.prompts[i]!.board!.find((b) => b.band === 1)!.canonical
+  const answers: (string | null)[] = [
+    liveOnce[0]!, // 10 * 1 = 10
+    rank6(1), // 25 * 1 = 25
+    liveOnce[2]!, // 10 * 2 = 20
+    rank6(3), // 25 * 2 = 50
+    null,
+    rank6(5), // 25 * 3 = 75
+    liveOnce[6]!, // 10 * 3 = 30
+    null,
+    liveOnce[8]!, // 10 * 4 = 40
+    rank6(9), // 25 * 4 = 100
+  ]
+  const clientRes = replayNoillirk(enrichedLoaded, answers, 2)
+  assert.notEqual(typeof clientRes, 'string')
+  if (typeof clientRes !== 'string') {
+    assert.deepEqual(
+      clientRes.rounds.map((r) => r.points),
+      [10, 25, 20, 50, 0, 75, 30, 0, 40, 100],
+    )
+    assert.equal(clientRes.score, 350)
+  }
+
+  clearNoillirkVersionCache()
+  const serverEnriched = await noillirkVerifier.check(
+    '2026-12-24',
+    noillirkVerifier.moves.parse({ answers, boardVersion: enrichedLoaded.boardVersion, matcherVersion: 2 }) as never,
+    {},
+  )
+  assert.equal(typeof serverEnriched === 'object' ? serverEnriched.score : -1, 350)
+
+  // Original saved boardVersion replays only the originally captured ranks 6-10 (25 + 50 + 75 + 100 = 250).
+  clearNoillirkVersionCache()
+  const serverPinnedOriginal = await noillirkVerifier.check(
+    '2026-12-24',
+    noillirkVerifier.moves.parse({ answers, boardVersion: baseVersion, matcherVersion: 2 }) as never,
+    {},
+  )
+  assert.equal(typeof serverPinnedOriginal === 'object' ? serverPinnedOriginal.score : -1, 250)
+})

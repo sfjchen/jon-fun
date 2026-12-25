@@ -201,7 +201,11 @@ async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<Cr
           const norm = normalizeNoillirkAnswer(entry.canonical)
           if (!norm || seenNorm.has(norm)) continue
           seenNorm.add(norm)
-          const aid = usedAids.has(entry.aid) ? nextAid++ : entry.aid
+          let aid = entry.aid
+          if (usedAids.has(aid)) {
+            while (usedAids.has(nextAid)) nextAid++
+            aid = nextAid++
+          }
           usedAids.add(aid)
           preservedOffBoard.push({ ...entry, aid })
         }

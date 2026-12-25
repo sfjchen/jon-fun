@@ -188,8 +188,10 @@ for (const viewport of [
       await page.getByPlaceholder('What would most people say?').fill('Cookie dough ice cream')
       await page.getByRole('button', { name: 'Submit answer', exact: true }).click()
 
-      const continueBtn = page.getByRole('button', { name: 'Continue', exact: true })
-      if (await continueBtn.isVisible().catch(() => false)) await continueBtn.click()
+      const skyStage = page.getByTestId('sky-stage')
+      if (await page.getByTestId('skip-rise-cue').isVisible().catch(() => false)) {
+        await skyStage.click()
+      }
       await expect(page.getByText('OFF THE BOARD', { exact: true })).toBeVisible()
       await expect(page.getByTestId('reveal-gain')).toHaveText('+1m')
       await expect(page.getByText('+10 pts (10 × 1×)')).toBeVisible()
@@ -324,7 +326,7 @@ for (const viewport of [
     }
   })
 
-  test(`Crowdict #71 (${viewport.name}) awards 2,500 points and 14.0 km across all multipliers, intercepts one result, and shares dated text without answers`, async ({
+  test(`Crowdict #71 (${viewport.name}) pinned snapshot awards 2,500 points and 14.0 km across all multipliers, intercepts one result, and shares dated text without answers`, async ({
     browser,
   }) => {
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } })
@@ -333,6 +335,17 @@ for (const viewport of [
     try {
       const posted: InterceptedResult[] = []
       const { unmockedWrites, consoleErrors } = await setupCrowdictBrowser(page, (result) => posted.push(result))
+      // Pin #71 coverage assertions to its original 100-entry snapshot (ranks 1-10 verified, off-board missing).
+      await page.route('**/api/daily/noillirk*', async (route) => {
+        const url = new URL(route.request().url())
+        if (url.searchParams.get('d') === '2026-12-24' && !url.searchParams.has('v')) {
+          url.searchParams.set('v', '27951685c868')
+          const response = await route.fetch({ url: url.toString() })
+          await route.fulfill({ response })
+          return
+        }
+        await route.fallback()
+      })
 
       await page.addInitScript(() =>
         localStorage.setItem('sfjc_player', JSON.stringify({ name: 'zzqa-test', group: 'zzqa-test' })),
@@ -348,11 +361,12 @@ for (const viewport of [
       const editionBody = (await editionResp.json()) as {
         day: string
         sourceDate: string
-        puzzle: { editionId: number; prompts: CrowdictPromptPayload[] }
+        puzzle: { editionId: number; boardVersion?: string; prompts: CrowdictPromptPayload[] }
       }
       expect(editionBody.day).toBe('2026-12-24')
       expect(editionBody.sourceDate).toBe('2026-12-24')
       expect(editionBody.puzzle.editionId).toBe(71)
+      expect(editionBody.puzzle.boardVersion).toBe('27951685c868')
       expect(editionBody.puzzle.prompts).toHaveLength(10)
 
       const topAnswers = editionBody.puzzle.prompts.map((p) => {
@@ -364,7 +378,7 @@ for (const viewport of [
       await expect(page.getByText('Daily #71', { exact: true })).toBeVisible()
       await expect(page.getByRole('heading', { name: 'Crowdict', exact: true }).first()).toBeVisible()
       await expect(page.getByText('Classic Crowd · 2026-12-24')).toBeVisible()
-      await expect(page.getByTestId('coverage-summary')).toContainText('Ranks 1–10 verified')
+      await expect(page.getByTestId('coverage-summary')).toContainText('Ranks 1–10 verified · off-board missing')
       await expect(page.getByTestId('coverage-notice')).toHaveAttribute('data-top10', 'true')
       await expect(page.getByTestId('coverage-notice')).toContainText('ranks 1–10 (25–100 pts)')
       await expect(page.getByTestId('band-pill-1')).toHaveAttribute('data-band-coverage', 'verified')
@@ -385,8 +399,9 @@ for (const viewport of [
         await page.getByPlaceholder('What would most people say?').fill(topAnswers[i]!)
         await page.getByRole('button', { name: 'Submit answer', exact: true }).click()
 
-        // Under prefers-reduced-motion: reduce, reveal lands immediately without a Continue rise window.
-        await expect(page.getByRole('button', { name: 'Continue', exact: true })).toHaveCount(0)
+        // Under prefers-reduced-motion: reduce, reveal lands immediately without a rise skip cue.
+        await expect(page.getByTestId('skip-rise-cue')).toHaveCount(0)
+        await expect(page.getByTestId('sky-stage')).not.toHaveClass(/is-rising/)
         await expect(page.getByRole('heading', { name: '#1 ON THE BOARD', exact: true })).toBeVisible()
         await expect(page.getByText(`+${expectedPts} pts (100 × ${weight}×)`)).toBeVisible()
 
@@ -461,6 +476,57 @@ for (const viewport of [
     }
   })
 
+  test(`Crowdict #71 (${viewport.name}) live load tolerates new verified off-board answers`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } })
+    const page = await context.newPage()
+    try {
+      const { unmockedWrites, consoleErrors } = await setupCrowdictBrowser(page)
+      await page.addInitScript(() =>
+        localStorage.setItem('sfjc_player', JSON.stringify({ name: 'zzqa-test', group: 'zzqa-test' })),
+      )
+      await page.clock.install({ time: new Date('2026-12-24T12:00:00-08:00') })
+
+      const editionRespPromise = page.waitForResponse(
+        (res) => res.url().includes('/api/daily/noillirk?d=2026-12-24') && res.request().method() === 'GET',
+      )
+      await page.goto('/games/noillirk?d=2026-12-24')
+      const editionResp = await editionRespPromise
+      expect(editionResp.ok()).toBe(true)
+      const editionBody = (await editionResp.json()) as {
+        day: string
+        sourceDate: string
+        puzzle: { editionId: number; prompts: CrowdictPromptPayload[] }
+      }
+      expect(editionBody.day).toBe('2026-12-24')
+      expect(editionBody.sourceDate).toBe('2026-12-24')
+      expect(editionBody.puzzle.editionId).toBe(71)
+      expect(editionBody.puzzle.prompts).toHaveLength(10)
+
+      await expect(page.getByText('Daily #71', { exact: true })).toBeVisible()
+      for (const bandId of ['4', '3', '2', '1']) {
+        await expect(page.getByTestId(`band-pill-${bandId}`)).toHaveAttribute('data-band-coverage', 'verified')
+      }
+      const offBoardCov = await page.getByTestId('band-pill-0').getAttribute('data-band-coverage')
+      expect(['verified', 'partial', 'missing']).toContain(offBoardCov)
+      await expect(page.getByTestId('coverage-summary')).toContainText('Ranks 1–10 verified')
+      const confirmedOnceCount = editionBody.puzzle.prompts.filter((p) => typeof p.once === 'string').length
+      if (offBoardCov === 'partial' && confirmedOnceCount > 0) {
+        await expect(page.getByTestId('coverage-summary')).toContainText('off-board confirmed')
+      }
+
+      await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 500)
+      await page.getByRole('button', { name: /Play Solo · Start Climb/ }).click()
+      await expect(page.getByRole('heading', { name: editionBody.puzzle.prompts[0]!.text })).toBeVisible()
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      expect(overflow).toBeLessThanOrEqual(0)
+      expect(unmockedWrites).toEqual([])
+      expect(consoleErrors).toEqual([])
+    } finally {
+      await context.close()
+    }
+  })
+
   test(`Crowdict #1 (${viewport.name}) reports missing ranks 6-10, scores confirmed off-board answers at 10x weight, and retries; #71 scores ranks 6-10`, async ({
     browser,
   }) => {
@@ -527,8 +593,9 @@ for (const viewport of [
           expect(once).toBeTruthy()
           await page.getByPlaceholder('What would most people say?').fill(once)
           await page.getByRole('button', { name: 'Submit answer', exact: true }).click()
-          const continueBtn = page.getByRole('button', { name: 'Continue', exact: true })
-          if (await continueBtn.isVisible().catch(() => false)) await continueBtn.click()
+          if (await page.getByTestId('skip-rise-cue').isVisible().catch(() => false)) {
+            await page.getByTestId('sky-stage').click()
+          }
           await expect(page.getByRole('heading', { name: 'OFF THE BOARD', exact: true })).toBeVisible()
           await expect(page.getByText(`+${10 * weight} pts (10 × ${weight}×)`)).toBeVisible()
         } else {
@@ -584,8 +651,9 @@ for (const viewport of [
             expect(top10Entry).toBeTruthy()
             await page71.getByPlaceholder('What would most people say?').fill(top10Entry!)
             await page71.getByRole('button', { name: 'Submit answer', exact: true }).click()
-            const continueBtn = page71.getByRole('button', { name: 'Continue', exact: true })
-            if (await continueBtn.isVisible().catch(() => false)) await continueBtn.click()
+            if (await page71.getByTestId('skip-rise-cue').isVisible().catch(() => false)) {
+              await page71.getByTestId('sky-stage').click()
+            }
             await expect(page71.getByRole('heading', { name: 'TOP 10', exact: true })).toBeVisible()
             await expect(page71.getByText(`+${25 * weight} pts (25 × ${weight}×)`)).toBeVisible()
           } else {
@@ -666,20 +734,22 @@ test('Crowdict shortened phone viewport (375x580) keeps prompt and round control
       expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height)
     }
 
-    // Enter submits the answer; Continue / Enter reveals matched answer, ranked bars, and countdown together.
+    // Enter submits the answer; stage tap skips the rise and reveals matched answer, ranked bars, and countdown together.
     const top0 = editionBody.puzzle.prompts[0]!.board!.find((b) => b.band === 4)!.canonical
     await answerInput.fill(top0)
     await answerInput.press('Enter')
-    const continueBtn = page.getByRole('button', { name: 'Continue', exact: true })
-    if (await continueBtn.isVisible().catch(() => false)) {
-      await page.keyboard.press('Enter')
-    }
+    const skyStage = page.getByTestId('sky-stage')
+    await expect(skyStage).toHaveClass(/is-rising/)
+    await expect(page.getByTestId('skip-rise-cue')).toBeVisible()
+    await skyStage.click()
+
     const revealCard = page.getByRole('region', { name: 'Round result' })
     await expect(revealCard).toBeVisible()
     await expect(revealCard.locator('.nl-reveal-answer')).toHaveText(top0)
     await expect(revealCard.getByRole('list', { name: 'Top crowd answers' })).toBeVisible()
-    await expect(revealCard.getByTestId('reveal-countdown')).toContainText('Next question in ')
-    for (const locator of [promptHeading, timer, passBtn, submitBtn]) {
+    await expect(revealCard.getByTestId('reveal-countdown')).toContainText('Next question in 3...')
+    const nextBtn = revealCard.getByRole('button', { name: 'Next', exact: true })
+    for (const locator of [promptHeading, timer, passBtn, submitBtn, revealCard, nextBtn]) {
       const box = await locator.boundingBox()
       expect(box).not.toBeNull()
       expect(box!.y).toBeGreaterThanOrEqual(0)
@@ -688,8 +758,10 @@ test('Crowdict shortened phone viewport (375x580) keeps prompt and round control
     await expect(passBtn).toBeDisabled()
     await expect(submitBtn).toBeDisabled()
 
-    // Auto-advance moves cleanly to Question 2.
-    await page.clock.runFor(3500)
+    // Countdown ticks down and auto-advance moves cleanly to Question 2.
+    await page.clock.runFor(1100)
+    await expect(revealCard.getByTestId('reveal-countdown')).toContainText('Next question in 2...')
+    await page.clock.runFor(2400)
     await expect(page.getByText('Question 2 of 10 · 1×')).toBeVisible()
 
     // Pass opens reveal and Enter advances immediately to Question 3.
@@ -704,7 +776,8 @@ test('Crowdict shortened phone viewport (375x580) keeps prompt and round control
     const top2 = editionBody.puzzle.prompts[2]!.board!.find((b) => b.band === 4)!.canonical
     await answerInput.fill(top2)
     await answerInput.press('Enter')
-    await expect(page.getByRole('button', { name: 'Continue', exact: true })).toHaveCount(0)
+    await expect(page.getByTestId('skip-rise-cue')).toHaveCount(0)
+    await expect(skyStage).not.toHaveClass(/is-rising/)
     await expect(revealCard.locator('.nl-reveal-answer')).toHaveText(top2)
     await expect(revealCard.getByTestId('reveal-countdown')).toContainText('Next question in ')
     const submitBox = await submitBtn.boundingBox()
@@ -713,6 +786,109 @@ test('Crowdict shortened phone viewport (375x580) keeps prompt and round control
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     expect(overflow).toBeLessThanOrEqual(0)
+    expect(unmockedWrites).toEqual([])
+    expect(consoleErrors).toEqual([])
+  } finally {
+    await context.close()
+  }
+})
+
+test('Crowdict phone keyboard resize (375x340 and 375x300) keeps Pass and Submit visible and tappable through reveal and next question', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ viewport: { width: 375, height: 667 } })
+  const page = await context.newPage()
+  try {
+    const { unmockedWrites, consoleErrors } = await setupCrowdictBrowser(page)
+    await page.addInitScript(() =>
+      localStorage.setItem('sfjc_player', JSON.stringify({ name: 'zzqa-test', group: 'zzqa-test' })),
+    )
+    await page.clock.install({ time: new Date('2026-12-24T12:00:00-08:00') })
+
+    const editionRespPromise = page.waitForResponse(
+      (res) => res.url().includes('/api/daily/noillirk?d=2026-12-24') && res.request().method() === 'GET',
+    )
+    await page.goto('/games/noillirk?d=2026-12-24')
+    const editionResp = await editionRespPromise
+    expect(editionResp.ok()).toBe(true)
+    const editionBody = (await editionResp.json()) as {
+      puzzle: { prompts: CrowdictPromptPayload[] }
+    }
+
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 500)
+    await page.getByRole('button', { name: /Play Solo · Start Climb/ }).click()
+
+    const promptHeading = page.getByRole('heading', { name: editionBody.puzzle.prompts[0]!.text })
+    const timer = page.getByTestId('climb-timer')
+    const passBtn = page.getByRole('button', { name: 'Pass', exact: true })
+    const answerInput = page.getByPlaceholder('What would most people say?')
+    const submitBtn = page.getByRole('button', { name: 'Submit answer', exact: true })
+
+    const expectControlsInsideHeight = async (visibleHeight: number, checkPrompt = true) => {
+      const targets = checkPrompt
+        ? [promptHeading, timer, passBtn, answerInput, submitBtn]
+        : [timer, passBtn, answerInput, submitBtn]
+      for (const locator of targets) {
+        await expect(locator).toBeVisible()
+        await expect
+          .poll(async () => {
+            const box = await locator.boundingBox()
+            return box ? { y: box.y, bottom: box.y + box.height } : null
+          })
+          .toEqual(
+            expect.objectContaining({
+              y: expect.any(Number),
+              bottom: expect.any(Number),
+            }),
+          )
+        await expect
+          .poll(async () => {
+            const box = await locator.boundingBox()
+            return box ? box.y >= 0 && box.y + box.height <= visibleHeight : false
+          })
+          .toBe(true)
+      }
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      expect(overflow).toBeLessThanOrEqual(0)
+    }
+
+    await answerInput.focus()
+    for (const visibleHeight of [340, 300]) {
+      await page.setViewportSize({ width: 375, height: visibleHeight })
+      await expectControlsInsideHeight(visibleHeight)
+    }
+
+    // Submit with the keyboard-sized 300 px height active and confirm controls stay inside 300 px through reveal.
+    const top0 = editionBody.puzzle.prompts[0]!.board!.find((b) => b.band === 4)!.canonical
+    await answerInput.fill(top0)
+    await submitBtn.click()
+    if (await page.getByTestId('skip-rise-cue').isVisible().catch(() => false)) {
+      await page.getByTestId('sky-stage').click()
+    }
+    const revealCard = page.getByRole('region', { name: 'Round result' })
+    await expect(revealCard).toBeVisible()
+    await expect(revealCard.locator('.nl-reveal-answer')).toHaveText(top0)
+    await expectControlsInsideHeight(300, false)
+    await expect(passBtn).toBeDisabled()
+    await expect(submitBtn).toBeDisabled()
+
+    // Advance to Question 2 while still at 375x300 and verify Pass & Submit are visible and tappable.
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await expect(page.getByText('Question 2 of 10 · 1×')).toBeVisible()
+    const prompt2Heading = page.getByRole('heading', { name: editionBody.puzzle.prompts[1]!.text })
+    await expect(prompt2Heading).toBeVisible()
+    const prompt2Box = await prompt2Heading.boundingBox()
+    expect(prompt2Box).not.toBeNull()
+    expect(prompt2Box!.y).toBeGreaterThanOrEqual(0)
+    expect(prompt2Box!.y + prompt2Box!.height).toBeLessThanOrEqual(300)
+    await expectControlsInsideHeight(300, false)
+
+    await passBtn.click()
+    await expect(revealCard.locator('.nl-reveal-answer')).toHaveText('Passed')
+    await expectControlsInsideHeight(300, false)
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await expect(page.getByText('Question 3 of 10 · 2×')).toBeVisible()
+
     expect(unmockedWrites).toEqual([])
     expect(consoleErrors).toEqual([])
   } finally {
