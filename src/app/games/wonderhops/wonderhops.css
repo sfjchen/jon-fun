@@ -88,3 +88,36 @@
     padding: 6px 8px 7px;
   }
 }
+
+/* Final-card hop rows wrap a full-row button so prompt expansion works via keyboard and touch. */
+[data-game-theme='wonderhops'] ul.wh-coups > li {
+  display: block;
+  padding: 0;
+  cursor: default;
+}
+
+[data-game-theme='wonderhops'] ul.wh-coups > li > .wh-coup-toggle {
+  appearance: none;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 3.2em;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+[data-game-theme='wonderhops'] ul.wh-coups > li > .wh-coup-toggle:hover {
+  background: rgba(236, 230, 218, 0.04);
+}
+
+[data-game-theme='wonderhops'] ul.wh-coups > li > .wh-coup-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}

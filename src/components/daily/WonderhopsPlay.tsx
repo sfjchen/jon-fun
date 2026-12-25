@@ -77,6 +77,11 @@ type RestoredActiveRun = {
   hopEndsAt: number
 }
 
+type RejectionNotice = {
+  message: string
+  isArchiveMiss: boolean
+}
+
 const TIER_META: Record<WonderhopsTier, HopTierMeta> = {
   parfait: { cls: 'note-parfait', label: 'PERFECT' },
   excellent: { cls: 'note-excellent', label: 'EXCELLENT' },
@@ -549,7 +554,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
   )
   const [totalSeconds, setTotalSeconds] = useState<number>(() => restored.active?.totalSeconds ?? 0)
   const [finished, setFinished] = useState<boolean>(false)
-  const [rejectionMsg, setRejectionMsg] = useState<string>('')
+  const [rejection, setRejection] = useState<RejectionNotice | null>(null)
   const [rejectionCount, setRejectionCount] = useState<number>(0)
   const [copiedTarget, setCopiedTarget] = useState<WonderhopsMode | 'day' | null>(null)
   const [copyFailedTarget, setCopyFailedTarget] = useState<WonderhopsMode | 'day' | null>(null)
@@ -674,7 +679,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       setAnswers(nextAnswers)
       setResults((prev) => [...prev, hopResult])
       setInput('')
-      setRejectionMsg('')
+      setRejection(null)
       writeWonderhopsStorage(storageKey, {
         firstMode,
         completedRuns,
@@ -745,7 +750,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       setHopIndex((i) => i + 1)
       setSecondsLeft(duration)
       setInput('')
-      setRejectionMsg('')
+      setRejection(null)
       writeWonderhopsStorage(storageKey, {
         firstMode,
         completedRuns,
@@ -856,7 +861,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       setSecondsLeft(0)
       setTotalSeconds(saved.seconds)
       setFinished(true)
-      setRejectionMsg('')
+      setRejection(null)
       setCopiedTarget(null)
       setCopyFailedTarget(null)
       setShareFallbackText(null)
@@ -889,7 +894,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
       setSecondsLeft(duration)
       setTotalSeconds(0)
       setFinished(false)
-      setRejectionMsg('')
+      setRejection(null)
       setCopiedTarget(null)
       setCopyFailedTarget(null)
       setShareFallbackText(null)
@@ -923,13 +928,19 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
     }
     const trimmed = input.trim()
     if (!trimmed) {
-      setRejectionMsg('Type an answer before submitting.')
+      setRejection({ message: 'Type an answer before submitting.', isArchiveMiss: false })
       inputRef.current?.focus()
       return
     }
     const hopResult = scoreWonderhopsAnswer(currentPrompt, mode, trimmed)
     if (!hopResult.accepted) {
-      setRejectionMsg(`${hopResult.detail} ("${trimmed}") — try another answer while the timer runs.`)
+      const isArchiveMiss = hopResult.detail.includes('dated archive')
+      setRejection({
+        message: isArchiveMiss
+          ? `"${trimmed}" isn't in the dated archive — try another answer while the timer runs.`
+          : `${hopResult.detail} ("${trimmed}") — try another answer while the timer runs.`,
+        isArchiveMiss,
+      })
       setRejectionCount((c) => c + 1)
       setInput('')
       // Restarts the shake in place, so the input keeps focus and the phone keyboard stays up.
@@ -1167,30 +1178,37 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
             const tier = hopTier(r)
             const isOpen = expandedRow === idx
             return (
-              <li
-                key={r.promptId}
-                className={tier.cls}
-                onClick={() => setExpandedRow(isOpen ? null : idx)}
-                title="Click to expand prompt"
-              >
-                <div className="min-w-0">
-                  <div
-                    className={isOpen ? 'text-xs' : 'truncate text-xs'}
-                    style={{ color: isOpen ? 'var(--encre)' : 'var(--encre-douce)' }}
-                  >
-                    {idx + 1}. {r.prompt}
-                  </div>
-                  <div className="truncate font-medium" style={{ color: 'var(--encre)' }}>
-                    {r.matchedLabel || r.answer || '—'}{' '}
-                    <span className="text-xs font-normal" style={{ color: 'var(--encre-douce)' }}>
-                      ({r.detail})
+              <li key={r.promptId} className={tier.cls}>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  data-testid={`wonderhops-result-row-${idx}`}
+                  onClick={() => setExpandedRow(isOpen ? null : idx)}
+                  title={isOpen ? 'Collapse prompt' : 'Expand prompt'}
+                  className="wh-coup-toggle"
+                >
+                  <span className="min-w-0">
+                    <span
+                      className={isOpen ? 'block text-xs' : 'block truncate text-xs'}
+                      style={{ color: isOpen ? 'var(--encre)' : 'var(--encre-douce)' }}
+                    >
+                      {idx + 1}. {r.prompt}
                     </span>
-                  </div>
-                </div>
-                <span className="wh-coup-note">{tier.label}</span>
-                <span className="wh-pixel text-right text-base font-semibold" style={{ color: 'var(--encre)' }}>
-                  +{r.score}
-                </span>
+                    <span
+                      className={isOpen ? 'block font-medium' : 'block truncate font-medium'}
+                      style={{ color: 'var(--encre)' }}
+                    >
+                      {r.matchedLabel || r.answer || '—'}{' '}
+                      <span className="text-xs font-normal" style={{ color: 'var(--encre-douce)' }}>
+                        ({r.detail})
+                      </span>
+                    </span>
+                  </span>
+                  <span className="wh-coup-note">{tier.label}</span>
+                  <span className="wh-pixel text-right text-base font-semibold" style={{ color: 'var(--encre)' }}>
+                    +{r.score}
+                  </span>
+                </button>
               </li>
             )
           })}
@@ -1336,7 +1354,7 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
                 e.preventDefault()
                 submitHop()
               }}
-              className={rejectionCount > 0 && rejectionMsg ? 'wh-shake flex gap-2' : 'flex gap-2'}
+              className={rejectionCount > 0 && rejection ? 'wh-shake flex gap-2' : 'flex gap-2'}
             >
               <input
                 ref={inputRef}
@@ -1352,10 +1370,18 @@ export default function WonderhopsPlay({ puzzle, dailyDay, onFinish, onReplay, s
               </button>
             </form>
 
-            {rejectionMsg && (
-              <p role="status" className="mt-2.5 text-xs font-medium" style={{ color: 'var(--rate)' }}>
-                {rejectionMsg}
-              </p>
+            {rejection && (
+              <div role="status" data-testid="wonderhops-rejection" className="mt-2.5 space-y-1 text-xs">
+                <p className="font-medium" style={{ color: 'var(--rate)' }}>
+                  {rejection.message}
+                </p>
+                {rejection.isArchiveMiss && (
+                  <p data-testid="wonderhops-rejection-coverage" style={{ color: 'var(--encre-douce)' }}>
+                    Local play scores archived answers, aliases, and variants. Wonderhop&apos;s live judge validates
+                    real off-list answers.
+                  </p>
+                )}
+              </div>
             )}
           </>
         ) : (
