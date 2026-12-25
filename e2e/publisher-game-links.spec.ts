@@ -15,6 +15,7 @@ interface InterceptedResult {
 interface CrowdictPromptPayload {
   id: string
   text: string
+  once?: string | null
   board?: { canonical: string; band: number }[]
 }
 
@@ -319,6 +320,11 @@ for (const viewport of [
       await expect(page.getByText('Daily #71', { exact: true })).toBeVisible()
       await expect(page.getByRole('heading', { name: 'Crowdict', exact: true }).first()).toBeVisible()
       await expect(page.getByText('Classic Crowd · 2026-12-24')).toBeVisible()
+      await expect(page.getByTestId('coverage-notice')).toHaveAttribute('data-top10', 'true')
+      await expect(page.getByTestId('coverage-notice')).toContainText('ranks 1–10 (25–100 pts)')
+      await expect(page.getByTestId('band-pill-1')).toHaveAttribute('data-band-coverage', 'verified')
+      await expect(page.getByTestId('band-pill-1')).toHaveText('Top 10 · 25')
+      await expect(page.getByTestId('band-pill-0')).toHaveAttribute('data-band-coverage', 'missing')
       await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 500)
       await page.getByRole('button', { name: /Play Solo · Start Climb/ }).click()
 
@@ -399,6 +405,164 @@ for (const viewport of [
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       expect(overflow).toBeLessThanOrEqual(0)
       expect(posted).toHaveLength(1)
+      expect(unmockedWrites).toEqual([])
+      expect(consoleErrors).toEqual([])
+    } finally {
+      await context.close()
+    }
+  })
+
+  test(`Crowdict #1 (${viewport.name}) reports missing ranks 6-10, scores confirmed off-board answers at 10x weight, and retries; #71 scores ranks 6-10`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } })
+    const page = await context.newPage()
+    try {
+      const posted: InterceptedResult[] = []
+      const { unmockedWrites, consoleErrors } = await setupCrowdictBrowser(page, (result) => posted.push(result))
+      await page.addInitScript(() =>
+        localStorage.setItem('sfjc_player', JSON.stringify({ name: 'zzqa-test', group: 'zzqa-test' })),
+      )
+      await page.clock.install({ time: new Date('2026-10-15T12:00:00-07:00') })
+
+      const edition1RespPromise = page.waitForResponse(
+        (res) => res.url().includes('/api/daily/noillirk?d=2026-10-15') && res.request().method() === 'GET',
+      )
+      await page.goto('/games/noillirk?d=2026-10-15')
+      const edition1Resp = await edition1RespPromise
+      expect(edition1Resp.ok()).toBe(true)
+      const edition1Body = (await edition1Resp.json()) as {
+        day: string
+        sourceDate: string
+        puzzle: { editionId: number; prompts: CrowdictPromptPayload[] }
+      }
+      expect(edition1Body.puzzle.editionId).toBe(1)
+      expect(edition1Body.puzzle.prompts).toHaveLength(10)
+
+      await expect(page.getByText('Daily #1', { exact: true })).toBeVisible()
+      await expect(page.getByTestId('coverage-notice')).toHaveAttribute('data-top10', 'false')
+      await expect(page.getByTestId('coverage-notice')).toContainText('ranks 1–5 (50–100 pts)')
+      await expect(page.getByTestId('coverage-notice')).toContainText('10 confirmed off-board answers (10 pts)')
+      await expect(page.getByTestId('coverage-notice')).toContainText('ranks 6–10 (Top 10, 25 pts)')
+      await expect(page.getByTestId('band-pill-4')).toHaveAttribute('data-band-coverage', 'verified')
+      await expect(page.getByTestId('band-pill-3')).toHaveAttribute('data-band-coverage', 'verified')
+      await expect(page.getByTestId('band-pill-2')).toHaveAttribute('data-band-coverage', 'verified')
+      await expect(page.getByTestId('band-pill-1')).toHaveAttribute('data-band-coverage', 'missing')
+      await expect(page.getByTestId('band-pill-1')).toContainText('ranks 6–10 missing')
+      await expect(page.getByTestId('band-pill-0')).toHaveAttribute('data-band-coverage', 'partial')
+      await expect(page.getByTestId('band-pill-0')).toContainText('10 confirmed')
+
+      await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 500)
+      await page.getByRole('button', { name: /Play Solo · Start Climb/ }).click()
+
+      // Round 1 (1x): unverified guess reports missing ranks 6-10 + off-board list, keeps input ready to retry, then scores once (10x1=10).
+      await expect(page.getByRole('heading', { name: edition1Body.puzzle.prompts[0]!.text })).toBeVisible()
+      const answerInput = page.getByPlaceholder('What would most people say?')
+      await answerInput.fill('Donegal')
+      await page.getByRole('button', { name: 'Submit answer', exact: true }).click()
+      const refusal = page.locator('p.nl-refused[role="alert"]')
+      await expect(refusal).toContainText('6 confirmed answers (ranks 1–5 + 1 off-board)')
+      await expect(refusal).toContainText('ranks 6–10 (25 pts)')
+      await expect(refusal).toHaveAttribute('data-coverage', 'partial')
+      await expect(refusal).toHaveAttribute('data-top10', 'false')
+      await expect(answerInput).toBeEnabled()
+      await expect(answerInput).toBeFocused()
+
+      // Test confirmed off-board answers at 1x (round 1), 2x (round 3), 3x (round 6), and 4x (round 9) -> 10+20+30+40 = 100 pts.
+      const offBoardRounds = new Set([0, 2, 5, 8])
+      for (let i = 0; i < 10; i++) {
+        const prompt = edition1Body.puzzle.prompts[i]!
+        const weight = NOILLIRK_WEIGHTS[i]!
+        if (offBoardRounds.has(i)) {
+          const once = prompt.once!
+          expect(once).toBeTruthy()
+          await page.getByPlaceholder('What would most people say?').fill(once)
+          await page.getByRole('button', { name: 'Submit answer', exact: true }).click()
+          const continueBtn = page.getByRole('button', { name: 'Continue', exact: true })
+          if (await continueBtn.isVisible().catch(() => false)) await continueBtn.click()
+          await expect(page.getByRole('heading', { name: 'OFF THE BOARD', exact: true })).toBeVisible()
+          await expect(page.getByText(`+${10 * weight} pts (10 × ${weight}×)`)).toBeVisible()
+        } else {
+          await page.getByRole('button', { name: 'Pass', exact: true }).click()
+        }
+        if (i < 9) {
+          await page.getByRole('button', { name: 'Next', exact: true }).click()
+        } else {
+          await page.getByRole('button', { name: 'See results', exact: true }).click()
+        }
+      }
+
+      await expect
+        .poll(() => posted.find((r) => r.day === '2026-10-15'))
+        .toMatchObject({
+          game: 'noillirk',
+          day: '2026-10-15',
+          score: 100,
+        })
+      const overflow1 = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      expect(overflow1).toBeLessThanOrEqual(0)
+
+      // Fresh context for #71 verifying that captured boards still score ranks 6-10 (Top 10, 25 x weight).
+      const ctx71 = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } })
+      try {
+        const page71 = await ctx71.newPage()
+        const posted71: InterceptedResult[] = []
+        const { unmockedWrites: writes71, consoleErrors: errors71 } = await setupCrowdictBrowser(page71, (r) =>
+          posted71.push(r),
+        )
+        await page71.addInitScript(() =>
+          localStorage.setItem('sfjc_player', JSON.stringify({ name: 'zzqa-test', group: 'zzqa-test' })),
+        )
+        await page71.clock.install({ time: new Date('2026-12-24T12:00:00-08:00') })
+        const edition71RespPromise = page71.waitForResponse(
+          (res) => res.url().includes('/api/daily/noillirk?d=2026-12-24') && res.request().method() === 'GET',
+        )
+        await page71.goto('/games/noillirk?d=2026-12-24')
+        const edition71Resp = await edition71RespPromise
+        expect(edition71Resp.ok()).toBe(true)
+        const edition71Body = (await edition71Resp.json()) as {
+          puzzle: { editionId: number; prompts: CrowdictPromptPayload[] }
+        }
+        await expect(page71.getByTestId('band-pill-1')).toHaveAttribute('data-band-coverage', 'verified')
+        await page71.clock.pauseAt((await page71.evaluate(() => Date.now())) + 500)
+        await page71.getByRole('button', { name: /Play Solo · Start Climb/ }).click()
+
+        for (let i = 0; i < 10; i++) {
+          const prompt = edition71Body.puzzle.prompts[i]!
+          const weight = NOILLIRK_WEIGHTS[i]!
+          if (offBoardRounds.has(i)) {
+            const top10Entry = prompt.board?.find((b) => b.band === 1)?.canonical
+            expect(top10Entry).toBeTruthy()
+            await page71.getByPlaceholder('What would most people say?').fill(top10Entry!)
+            await page71.getByRole('button', { name: 'Submit answer', exact: true }).click()
+            const continueBtn = page71.getByRole('button', { name: 'Continue', exact: true })
+            if (await continueBtn.isVisible().catch(() => false)) await continueBtn.click()
+            await expect(page71.getByRole('heading', { name: 'TOP 10', exact: true })).toBeVisible()
+            await expect(page71.getByText(`+${25 * weight} pts (25 × ${weight}×)`)).toBeVisible()
+          } else {
+            await page71.getByRole('button', { name: 'Pass', exact: true }).click()
+          }
+          if (i < 9) {
+            await page71.getByRole('button', { name: 'Next', exact: true }).click()
+          } else {
+            await page71.getByRole('button', { name: 'See results', exact: true }).click()
+          }
+        }
+        await expect
+          .poll(() => posted71.find((r) => r.day === '2026-12-24'))
+          .toMatchObject({
+            game: 'noillirk',
+            day: '2026-12-24',
+            score: 250,
+          })
+        const overflow71 = await page71.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+        expect(overflow71).toBeLessThanOrEqual(0)
+        expect(writes71).toEqual([])
+        expect(errors71).toEqual([])
+      } finally {
+        await ctx71.close()
+      }
+
       expect(unmockedWrites).toEqual([])
       expect(consoleErrors).toEqual([])
     } finally {

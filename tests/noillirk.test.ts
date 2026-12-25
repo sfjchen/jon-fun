@@ -789,19 +789,30 @@ test('Noillirk ties accepted off-board answers to boardVersion while preserving 
 })
 
 test('Noillirk reports incomplete local answer coverage and imports confirmed accepted entries with matching boardVersion', async (t) => {
-  // 10-entry board without off-board accepted answers (like Daily #66) reports incomplete coverage.
+  // 10-entry board without off-board accepted answers (like Daily #66 / #71) covers ranks 1-10 (including Top 10).
   const tenEntryOnly = noillirkEditionCoverage(todayPuzzle.prompts)
   assert.equal(tenEntryOnly.complete, false)
   assert.equal(tenEntryOnly.incompletePrompts, 10)
   assert.equal(tenEntryOnly.offBoardEntries, 0)
+  assert.equal(tenEntryOnly.hasTop10, true)
+  assert.equal(tenEntryOnly.top10Prompts, 10)
   assert.equal(noillirkPromptCoverage(todayPuzzle.prompts[0]!).complete, false)
   assert.equal(noillirkPromptCoverage(todayPuzzle.prompts[0]!).boardEntries, 10)
+  assert.equal(noillirkPromptCoverage(todayPuzzle.prompts[0]!).top5Entries, 5)
+  assert.equal(noillirkPromptCoverage(todayPuzzle.prompts[0]!).top10Entries, 5)
+  assert.equal(noillirkPromptCoverage(todayPuzzle.prompts[0]!).hasTop10, true)
 
-  // Archived top-5 + 1 `once` sample still reports incomplete coverage when full accepted list is absent.
+  // Archived top-5 + 1 `once` sample (like Daily #1) covers ranks 1-5 only and reports missing Top 10 (ranks 6-10).
   const withOnceCov = noillirkPromptCoverage(pastPuzzle.prompts[0]!)
   assert.equal(withOnceCov.complete, false)
   assert.equal(withOnceCov.offBoardEntries, 1)
   assert.equal(withOnceCov.hasAcceptedList, false)
+  assert.equal(withOnceCov.top5Entries, 5)
+  assert.equal(withOnceCov.top10Entries, 0)
+  assert.equal(withOnceCov.hasTop10, false)
+  const pastEditionCov = noillirkEditionCoverage(pastPuzzle.prompts)
+  assert.equal(pastEditionCov.hasTop10, false)
+  assert.equal(pastEditionCov.top10Prompts, 0)
 
   // A partial `accepted` list without explicit `acceptedComplete: true` evidence remains incomplete.
   const partialAcceptedPrompt = { ...todayPuzzle.prompts[0]!, accepted: ['Inspecteur Clouseau'] }
@@ -2332,6 +2343,208 @@ test('Noillirk #1 prompt-only archive returns 503 no-store during results outage
   )
   assert.deepEqual(pinnedVerified, {
     score: expectedScore,
+    stats: { n: 10, max: 2500, solved: true, sourceDate: '2026-10-15', puzzleId: '1' },
+  })
+})
+
+test('Noillirk requires 10 scorable rounds in published order, rejects partial/mismatched results with 503 no-store, and recovers on retry', async (t) => {
+  const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const prevRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-test-key'
+  t.after(() => {
+    clearNoillirkVersionCache()
+    if (prevUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = prevUrl
+    if (prevRoleKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = prevRoleKey
+  })
+
+  const archive1 = {
+    format: 'publisher-edition/v1' as const,
+    game: 'crowdict' as const,
+    editionId: 1,
+    sourceDate: '2026-10-15',
+    sourceUrl: 'https://crowdict.com/archive/1',
+    payload: {
+      prompts: [
+        { id: 'irish-county', text: 'Name a county of Ireland' },
+        { id: 'greek-god', text: 'Name a god or goddess from Greek mythology' },
+        { id: 'shakespeare-play', text: 'Name a play by Shakespeare' },
+        { id: 'super-bowl-mvp', text: 'Name a Super Bowl MVP' },
+        { id: 'spirit', text: 'Name a type of spirit or liquor' },
+        { id: 'brass-woodwind-instrument', text: 'Name a wind instrument (brass or woodwind)' },
+        { id: 'cloud-or-weather-term', text: 'Name a type of cloud or a weather phenomenon' },
+        { id: 'nyc-neighborhood', text: 'Name a neighborhood in New York City' },
+        { id: 'us-state-capital', text: 'Name the capital city of a US state' },
+        { id: 'blood-or-heart-term', text: 'Name a part of the human heart or circulatory system' },
+      ],
+    },
+  }
+  const canonicalResults = archive1.payload.prompts.map((p, idx) => ({
+    ...p,
+    top: [
+      {
+        name: idx === 0 ? 'Dublin' : idx === 1 ? 'Zeus' : idx === 2 ? 'Romeo and Juliet' : `Top-${idx}`,
+        count: 3000,
+        share: 75,
+      },
+    ],
+    once: idx === 2 ? 'Antony and Cleopatra' : `Once-${idx}`,
+  }))
+  const expectedBoardVersion = crowdictBoardVersion(
+    archive1.payload.prompts.map((p, idx) => ({
+      ...p,
+      top: canonicalResults[idx]!.top,
+      once: canonicalResults[idx]!.once,
+    })),
+  )
+
+  const rows = new Map<string, unknown>()
+  t.mock.method(supabaseAdmin, 'from', (table: string) => {
+    assert.equal(table, 'daily_game_content')
+    let gameKey = ''
+    let sourceDay = ''
+    const query = {
+      select() {
+        return query
+      },
+      eq(field: string, value: string) {
+        if (field === 'game') gameKey = value
+        if (field === 'source_day') sourceDay = value
+        return query
+      },
+      async maybeSingle() {
+        const payload = rows.get(`${gameKey}:${sourceDay}`)
+        return { data: payload ? { payload } : null, error: null }
+      },
+      async upsert(row: { game: string; source_day: string; payload: unknown }) {
+        const key = `${row.game}:${row.source_day}`
+        if (!rows.has(key)) rows.set(key, row.payload)
+        return { error: null }
+      },
+    }
+    return query
+  })
+
+  let resultsMode: 'single-round' | 'short-array' | 'mismatched-id' | 'reordered' | 'canonical' = 'single-round'
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.endsWith('/crowdict/2026-10-15.json')) return Response.json(archive1)
+    if (url.endsWith('/api/results/2026-10-15')) {
+      if (resultsMode === 'single-round') {
+        return Response.json({
+          date: '2026-10-15',
+          number: 1,
+          players: 6619,
+          prompts: canonicalResults.map((p, idx) => (idx === 0 ? p : { id: p.id, text: p.text })),
+        })
+      }
+      if (resultsMode === 'short-array') {
+        return Response.json({
+          date: '2026-10-15',
+          number: 1,
+          players: 6619,
+          prompts: canonicalResults.slice(0, 5),
+        })
+      }
+      if (resultsMode === 'mismatched-id') {
+        return Response.json({
+          date: '2026-10-15',
+          number: 1,
+          players: 6619,
+          prompts: canonicalResults.map((p, idx) => (idx === 0 ? { ...p, id: 'unfamiliar-prompt-id' } : p)),
+        })
+      }
+      if (resultsMode === 'reordered') {
+        return Response.json({
+          date: '2026-10-15',
+          number: 1,
+          players: 6619,
+          prompts: [...canonicalResults].reverse().map((p) => ({ ...p, text: `Reordered: ${p.text}` })),
+        })
+      }
+      return Response.json({
+        date: '2026-10-15',
+        number: 1,
+        players: 6619,
+        prompts: canonicalResults,
+      })
+    }
+    return new Response(null, { status: 404 })
+  })
+
+  // 1. Partial results (only 1 of 10 scorable prompts) must return 503 with Cache-Control: no-store and persist nothing.
+  clearNoillirkVersionCache()
+  resultsMode = 'single-round'
+  const singleRoundRes = await noillirkRouteGet(new Request('http://localhost/api/daily/noillirk?d=2026-10-15'))
+  assert.equal(singleRoundRes.status, 503)
+  assert.equal(singleRoundRes.headers.get('cache-control'), 'no-store')
+  assert.equal(rows.size, 0)
+
+  // 2. Partial results (< 10 prompts in array) must also return 503 with Cache-Control: no-store.
+  clearNoillirkVersionCache()
+  resultsMode = 'short-array'
+  const shortArrayRes = await noillirkRouteGet(new Request('http://localhost/api/daily/noillirk?d=2026-10-15'))
+  assert.equal(shortArrayRes.status, 503)
+  assert.equal(shortArrayRes.headers.get('cache-control'), 'no-store')
+  assert.equal(rows.size, 0)
+
+  // 3. Mismatched results (unfamiliar prompt ID) must return 503 with Cache-Control: no-store.
+  clearNoillirkVersionCache()
+  resultsMode = 'mismatched-id'
+  const mismatchedRes = await noillirkRouteGet(new Request('http://localhost/api/daily/noillirk?d=2026-10-15'))
+  assert.equal(mismatchedRes.status, 503)
+  assert.equal(mismatchedRes.headers.get('cache-control'), 'no-store')
+  assert.equal(rows.size, 0)
+
+  // 4. Reordered results match by prompt ID and preserve the archived order, text, multipliers, and boardVersion.
+  clearNoillirkVersionCache()
+  resultsMode = 'reordered'
+  const reorderedRes = await noillirkRouteGet(new Request('http://localhost/api/daily/noillirk?d=2026-10-15'))
+  assert.equal(reorderedRes.status, 200)
+  const reorderedBody = (await reorderedRes.json()) as {
+    puzzle: {
+      boardVersion: string
+      prompts: { id: string; text: string }[]
+    }
+  }
+  assert.equal(reorderedBody.puzzle.boardVersion, expectedBoardVersion)
+  assert.deepEqual(
+    reorderedBody.puzzle.prompts.map((p) => ({ id: p.id, text: p.text })),
+    archive1.payload.prompts,
+  )
+
+  // 5. Recovery on retry when canonical results arrive produces the identical boardVersion and replays deterministically.
+  clearNoillirkVersionCache()
+  resultsMode = 'canonical'
+  const recoveredRes = await noillirkRouteGet(new Request('http://localhost/api/daily/noillirk?d=2026-10-15'))
+  assert.equal(recoveredRes.status, 200)
+  const recoveredBody = (await recoveredRes.json()) as {
+    puzzle: {
+      boardVersion: string
+      prompts: { id: string; text: string }[]
+    }
+  }
+  assert.equal(recoveredBody.puzzle.boardVersion, expectedBoardVersion)
+  assert.deepEqual(
+    recoveredBody.puzzle.prompts.map((p) => ({ id: p.id, text: p.text })),
+    archive1.payload.prompts,
+  )
+
+  // Replay with the original boardVersion stays identical even if results later become mismatched/outage.
+  resultsMode = 'mismatched-id'
+  clearNoillirkVersionCache()
+  const replayed = await noillirkVerifier.check(
+    '2026-10-15',
+    noillirkVerifier.moves.parse({
+      answers: ['Dublin', null, 'Antony and Cleopatra', ...Array(7).fill(null)],
+      boardVersion: expectedBoardVersion,
+      matcherVersion: 2,
+    }) as never,
+    {},
+  )
+  assert.deepEqual(replayed, {
+    score: 120,
     stats: { n: 10, max: 2500, solved: true, sourceDate: '2026-10-15', puzzleId: '1' },
   })
 })

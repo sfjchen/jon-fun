@@ -475,6 +475,9 @@ export interface NoillirkPromptCoverage {
   complete: boolean
   totalEntries: number
   boardEntries: number
+  top5Entries: number
+  top10Entries: number
+  hasTop10: boolean
   offBoardEntries: number
   hasAcceptedList: boolean
 }
@@ -484,40 +487,53 @@ export interface NoillirkEditionCoverage {
   incompletePrompts: number
   totalPrompts: number
   totalEntries: number
+  boardEntries: number
+  top10Prompts: number
+  hasTop10: boolean
   offBoardEntries: number
 }
 
 /**
  * Summarizes how complete the local accepted-answer list is for one prompt.
- * Returns `complete: true` only when explicit `acceptedComplete: true` evidence is present
- * alongside an `accepted` list (and `distinct` is covered when known).
+ * Tracks ranks 1-5, ranks 6-10 (Top 10), and confirmed off-board entries separately,
+ * and returns `complete: true` only when explicit `acceptedComplete: true` evidence is present.
  */
 export function noillirkPromptCoverage(prompt: CrowdictPrompt): NoillirkPromptCoverage {
   const entries = noillirkPromptBoard(prompt)
   const offBoardEntries = entries.filter((entry) => entry.band === 0).length
-  const boardEntries = entries.length - offBoardEntries
+  const top10Entries = entries.filter((entry) => entry.band === 1).length
+  const top5Entries = entries.filter((entry) => entry.band >= 2).length
+  const boardEntries = top5Entries + top10Entries
   const rawAccepted = (prompt as { accepted?: unknown }).accepted
   const hasAcceptedList = Array.isArray(rawAccepted)
   const explicitComplete = (prompt as { acceptedComplete?: unknown }).acceptedComplete === true
   const distinctCovered = typeof prompt.distinct !== 'number' || entries.length >= prompt.distinct
+  const hasTop10 = top10Entries > 0 || (explicitComplete && hasAcceptedList && distinctCovered && boardEntries > 0)
   return {
     complete: explicitComplete && hasAcceptedList && entries.length > 0 && distinctCovered,
     totalEntries: entries.length,
     boardEntries,
+    top5Entries,
+    top10Entries,
+    hasTop10,
     offBoardEntries,
     hasAcceptedList,
   }
 }
 
-/** Summarizes local accepted-answer coverage across an entire Crowdict sheet. */
+/** Summarizes local accepted-answer and scoring-band coverage across an entire Crowdict sheet. */
 export function noillirkEditionCoverage(prompts: readonly CrowdictPrompt[]): NoillirkEditionCoverage {
   let incompletePrompts = 0
   let totalEntries = 0
+  let boardEntries = 0
+  let top10Prompts = 0
   let offBoardEntries = 0
   for (const prompt of prompts) {
     const cov = noillirkPromptCoverage(prompt)
     if (!cov.complete) incompletePrompts += 1
+    if (cov.hasTop10) top10Prompts += 1
     totalEntries += cov.totalEntries
+    boardEntries += cov.boardEntries
     offBoardEntries += cov.offBoardEntries
   }
   return {
@@ -525,6 +541,9 @@ export function noillirkEditionCoverage(prompts: readonly CrowdictPrompt[]): Noi
     incompletePrompts,
     totalPrompts: prompts.length,
     totalEntries,
+    boardEntries,
+    top10Prompts,
+    hasTop10: prompts.length > 0 && top10Prompts === prompts.length,
     offBoardEntries,
   }
 }

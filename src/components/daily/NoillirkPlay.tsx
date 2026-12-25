@@ -36,7 +36,9 @@ import {
   resolveNoillirkRoundAction,
   scoreNoillirkRound,
   type NoillirkBand,
+  type NoillirkEditionCoverage,
   type NoillirkMatcherVersion,
+  type NoillirkPromptCoverage,
   type NoillirkRoundResult,
   type NoillirkTopAnswer,
 } from '@/lib/noillirk'
@@ -189,6 +191,54 @@ function revealHeading(result: Pick<RevealState, 'band' | 'reason'>): string {
 function squareBand(played: boolean, round: Pick<NoillirkRoundResult, 'band'> | undefined): string | undefined {
   if (!played || !round) return undefined
   return round.band === null ? 'miss' : String(round.band)
+}
+
+/** Describes whether one scoring band is verified, partially sampled, or missing in the loaded archive. */
+function editionBandStatus(
+  bandId: NoillirkBand,
+  cov: NoillirkEditionCoverage,
+): { status: 'verified' | 'partial' | 'missing'; suffix: string | null } {
+  if (bandId === 0) {
+    if (cov.complete) return { status: 'verified', suffix: null }
+    if (cov.offBoardEntries > 0) return { status: 'partial', suffix: `${cov.offBoardEntries} confirmed` }
+    return { status: 'missing', suffix: 'not published' }
+  }
+  if (bandId === 1) {
+    return cov.hasTop10 ? { status: 'verified', suffix: null } : { status: 'missing', suffix: 'ranks 6–10 missing' }
+  }
+  return { status: 'verified', suffix: null }
+}
+
+/** Formats the landing-screen coverage disclosure for partial Crowdict archives, or null when complete. */
+function formatEditionCoverageNotice(cov: NoillirkEditionCoverage): string | null {
+  if (cov.complete) return null
+  const offNote =
+    cov.offBoardEntries > 0
+      ? ` plus ${cov.offBoardEntries} confirmed off-board ${cov.offBoardEntries === 1 ? 'answer' : 'answers'} (10 pts)`
+      : ''
+  if (cov.hasTop10) {
+    return `Local archive verifies ranks 1–10 (25–100 pts)${offNote} — Crowdict's full off-board list (10 pts) isn't published.`
+  }
+  return (
+    `Local archive verifies ranks 1–5 (50–100 pts)${offNote}` +
+    ` — ranks 6–10 (Top 10, 25 pts) and Crowdict's full off-board list (10 pts) aren't published.`
+  )
+}
+
+/** Explains which bands the current prompt can verify when a guess is not on its local list. */
+function formatUnverifiedGuessError(guess: string, knownCount: number, cov: NoillirkPromptCoverage | null): string {
+  const countLabel = `${knownCount} confirmed ${knownCount === 1 ? 'answer' : 'answers'}`
+  const offNote = cov && cov.offBoardEntries > 0 ? ` + ${cov.offBoardEntries} off-board` : ''
+  if (cov && !cov.hasTop10) {
+    return (
+      `Can't verify "${guess}" locally — this archive checks ${countLabel} (ranks 1–5${offNote}); ` +
+      `ranks 6–10 (25 pts) and Crowdict's full off-board list (10 pts) aren't published here. Try another or Pass.`
+    )
+  }
+  return (
+    `Can't verify "${guess}" locally — this archive checks ${countLabel} (ranks 1–10${offNote}); ` +
+    `Crowdict's full off-board list (10 pts) isn't published here. Try another or Pass.`
+  )
 }
 
 /** Renders original crisp pixel art of Crowdict's swimming krill suspended by three balloons. */
@@ -1257,7 +1307,7 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
     }
     setError(
       !outcome.verified
-        ? `Can't verify "${outcome.guess}" locally — this archive checks ${outcome.knownCount} confirmed ${outcome.knownCount === 1 ? 'answer' : 'answers'} (Crowdict's full off-board list isn't published here). Try another or Pass.`
+        ? formatUnverifiedGuessError(outcome.guess, outcome.knownCount, promptCoverage)
         : `"${outcome.guess}" isn't on the confirmed accepted list — try another answer.`,
     )
     inputRef.current?.focus()
@@ -1451,10 +1501,12 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             </p>
 
             {!editionCoverage.complete && (
-              <p className="text-xs leading-relaxed text-[var(--ui-mute)]" data-testid="coverage-notice">
-                {editionCoverage.offBoardEntries > 0
-                  ? `Local list covers each prompt's board plus ${editionCoverage.offBoardEntries} confirmed off-board ${editionCoverage.offBoardEntries === 1 ? 'answer' : 'answers'} — Crowdict's full off-board list (10 pts) isn't published.`
-                  : "Local list covers only each prompt's board answers — Crowdict doesn't publish its full off-board list (10 pts)."}
+              <p
+                className="text-xs leading-relaxed text-[var(--ui-mute)]"
+                data-testid="coverage-notice"
+                data-top10={editionCoverage.hasTop10 ? 'true' : 'false'}
+              >
+                {formatEditionCoverageNotice(editionCoverage)}
               </p>
             )}
 
@@ -1469,16 +1521,36 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
               <span aria-hidden="true">→</span>
             </button>
 
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {NOILLIRK_BANDS.map((b) => (
-                <span
-                  key={b.id}
-                  className="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold"
-                  style={{ backgroundColor: BAND_COLORS[b.id].bg, color: BAND_COLORS[b.id].text }}
-                >
-                  {b.name} · {b.points}
-                </span>
-              ))}
+            <div className="flex flex-wrap gap-1.5 pt-1" aria-label="Scoring bands">
+              {NOILLIRK_BANDS.map((b) => {
+                const bandCov = editionBandStatus(b.id, editionCoverage)
+                const pillStyle =
+                  bandCov.status === 'verified'
+                    ? { backgroundColor: BAND_COLORS[b.id].bg, color: BAND_COLORS[b.id].text }
+                    : bandCov.status === 'partial'
+                      ? {
+                          backgroundColor: 'var(--ui-surface)',
+                          color: 'var(--ui-text)',
+                          border: `1.5px dashed ${BAND_COLORS[b.id].hex}`,
+                        }
+                      : {
+                          backgroundColor: 'var(--ui-surface)',
+                          color: 'var(--ui-mute)',
+                          border: '1.5px dashed var(--ui-edge)',
+                        }
+                return (
+                  <span
+                    key={b.id}
+                    data-testid={`band-pill-${b.id}`}
+                    data-band-coverage={bandCov.status}
+                    className="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold"
+                    style={pillStyle}
+                  >
+                    {b.name} · {b.points}
+                    {bandCov.suffix ? ` (${bandCov.suffix})` : ''}
+                  </span>
+                )
+              })}
             </div>
           </div>
         </div>
@@ -1667,7 +1739,12 @@ export default function NoillirkPlay({ puzzle, dailyDay }: { puzzle: NoillirkPuz
             </div>
 
             {phase === 'playing' && error && (
-              <p role="alert" className="nl-refused" data-coverage={promptCoverage?.complete ? 'confirmed' : 'partial'}>
+              <p
+                role="alert"
+                className="nl-refused"
+                data-coverage={promptCoverage?.complete ? 'confirmed' : 'partial'}
+                data-top10={promptCoverage?.hasTop10 ? 'true' : 'false'}
+              >
                 {error}
               </p>
             )}

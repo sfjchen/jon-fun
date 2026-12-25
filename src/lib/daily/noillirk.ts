@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
 import { validDay } from '@/lib/daily'
-import { noillirkEditionCoverage, noillirkPromptScoreSpec } from '@/lib/noillirk'
+import { NOILLIRK_ROUNDS, noillirkPromptCoverage, noillirkPromptScoreSpec } from '@/lib/noillirk'
 import {
   crowdictEdition,
   validatePublisherEdition,
@@ -77,9 +77,11 @@ function isPromptOnlyEdition(parsed: CrowdictEdition): boolean {
   return parsed.prompts.every((p) => !p.board?.length && !p.top?.length)
 }
 
-/** Tells whether a sheet contains at least one scorable board or confirmed off-board answer. */
-function hasScorableAnswers(parsed: CrowdictEdition): boolean {
-  return noillirkEditionCoverage(parsed.prompts).totalEntries > 0
+/** Tells whether every one of the 10 prompts contains at least one scorable answer. */
+function hasAllScorableRounds(parsed: CrowdictEdition): boolean {
+  return (
+    parsed.prompts.length === NOILLIRK_ROUNDS && parsed.prompts.every((p) => noillirkPromptCoverage(p).totalEntries > 0)
+  )
 }
 
 /** Extracts string entries from an optional `accepted` list on a Crowdict prompt. */
@@ -115,13 +117,17 @@ async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<Cr
   } | null
   const enriched = raw?.date === day ? crowdictEdition.safeParse({ players: raw.players, prompts: raw.prompts }) : null
   if (!enriched?.success) return parsed
-  if (promptOnly) return enriched.data
 
   const byId = new Map(enriched.data.prompts.map((p) => [p.id, p]))
   let changed = false
   const prompts = parsed.prompts.map((p) => {
     const match = byId.get(p.id)
     if (!match) return p
+    const needsBoardData = !p.board?.length && !p.top?.length
+    const attachBoard = needsBoardData && Boolean(match.board?.length)
+    const attachTop = needsBoardData && !attachBoard && Boolean(match.top?.length)
+    const attachCrowd = attachBoard && Boolean(match.crowd?.length)
+    const attachOthers = attachBoard && match.others !== undefined
     const rawMatchAccepted = (match as { accepted?: unknown }).accepted
     const matchAccepted = acceptedStrings(match)
     const existingAccepted = acceptedStrings(p)
@@ -136,7 +142,23 @@ async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<Cr
       !Array.isArray((p as { accepted?: unknown }).accepted)
     const attachAccepted = (hasNewAccepted && !existingComplete) || attachEmptyAccepted
     const attachComplete = !existingComplete && matchComplete
-    if (!attachOnce && !attachAccepted && !attachComplete) return p
+    const attachCategory = p.category === undefined && match.category !== undefined
+    const attachDifficulty = p.difficulty === undefined && match.difficulty !== undefined
+    const attachAnswered = p.answered === undefined && match.answered !== undefined
+    const attachDistinct = p.distinct === undefined && match.distinct !== undefined
+    if (
+      !attachBoard &&
+      !attachTop &&
+      !attachOnce &&
+      !attachAccepted &&
+      !attachComplete &&
+      !attachCategory &&
+      !attachDifficulty &&
+      !attachAnswered &&
+      !attachDistinct
+    ) {
+      return p
+    }
     const mergedAccepted =
       existingAccepted.length === 0
         ? matchAccepted
@@ -144,11 +166,17 @@ async function withLiveResults(day: string, parsed: CrowdictEdition): Promise<Cr
     changed = true
     return {
       ...p,
+      ...(attachBoard ? { board: match.board } : {}),
+      ...(attachCrowd ? { crowd: match.crowd } : {}),
+      ...(attachOthers ? { others: match.others } : {}),
+      ...(attachTop ? { top: match.top } : {}),
       ...(attachOnce ? { once: match.once } : {}),
       ...(attachAccepted ? { accepted: mergedAccepted } : {}),
       ...(attachComplete ? { acceptedComplete: true } : {}),
-      ...(p.answered === undefined && match.answered !== undefined ? { answered: match.answered } : {}),
-      ...(p.distinct === undefined && match.distinct !== undefined ? { distinct: match.distinct } : {}),
+      ...(attachCategory ? { category: match.category } : {}),
+      ...(attachDifficulty ? { difficulty: match.difficulty } : {}),
+      ...(attachAnswered ? { answered: match.answered } : {}),
+      ...(attachDistinct ? { distinct: match.distinct } : {}),
     }
   })
   if (!changed) return parsed
@@ -287,7 +315,7 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
 
   if (!requestedVersion) {
     const filled = await withLiveResults(day, parsed)
-    if (promptOnly && !hasScorableAnswers(filled)) {
+    if (!hasAllScorableRounds(filled)) {
       throw new Error(`Noillirk scoring data for ${day} is temporarily unavailable`)
     }
     const boardVersion = crowdictBoardVersion(filled.prompts)
@@ -314,7 +342,7 @@ export async function noillirkForDay(day: string, requestedVersion?: string) {
         rememberIssuedVersion(snapshot)
         return snapshot
       }
-      if (!promptOnly) {
+      if (!promptOnly && hasAllScorableRounds(parsed)) {
         const archivedFallback: NoillirkVersionRecord = {
           date: edition.sourceDate,
           editionId: edition.editionId,
