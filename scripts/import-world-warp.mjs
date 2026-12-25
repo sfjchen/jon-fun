@@ -292,14 +292,26 @@ export async function archiveWorldWarp({ day, daily, countryMeta, book, loadMaps
   const dir = path.resolve('.publisher-editions/world-warp')
   await mkdir(dir, { recursive: true, mode: 0o700 })
   const pendingPath = (d) => path.join(dir, `${d}.pending`)
+  const initialFiles = new Set(await readdir(dir))
+
+  // Clean up any stale .pending files whose .json edition already exists.
+  for (const f of initialFiles) {
+    if (f.endsWith('.pending')) {
+      const d = f.slice(0, -'.pending'.length)
+      if (initialFiles.has(`${d}.json`)) await rm(pendingPath(d), { force: true })
+    }
+  }
+
   let failure
-  try {
-    // Validates the edition date before requesting per-round maps.
-    extractDayRounds(daily, day)
-    const mapsByRound = await loadMaps()
-    await writeFile(pendingPath(day), gzipSync(JSON.stringify({ daily, countryMeta, mapsByRound })))
-  } catch (error) {
-    failure = error
+  if (!initialFiles.has(`${day}.json`) && !initialFiles.has(`${day}.pending`)) {
+    try {
+      // Validates the edition date before requesting per-round maps.
+      extractDayRounds(daily, day)
+      const mapsByRound = await loadMaps()
+      await writeFile(pendingPath(day), gzipSync(JSON.stringify({ daily, countryMeta, mapsByRound })))
+    } catch (error) {
+      failure = error
+    }
   }
 
   const baseList = Array.isArray(book?.facts) ? book.facts : Object.values(book?.facts ?? {})
@@ -317,14 +329,14 @@ export async function archiveWorldWarp({ day, daily, countryMeta, book, loadMaps
   const pending = [...files]
     .filter((f) => f.endsWith('.pending'))
     .map((f) => f.slice(0, -'.pending'.length))
-    .filter((d) => d <= day && !files.has(`${d}.json`))
+    .filter((d) => validDay(d) && d <= day && !files.has(`${d}.json`))
   for (const d of pending.sort()) {
     try {
       const saved = JSON.parse(gunzipSync(await readFile(pendingPath(d))).toString('utf8'))
       const resolvedBook = await bookForDaily(saved.daily)
       const sheet = buildWorldWarpSheet({ day: d, book: resolvedBook, ...saved })
       await savePublisherEdition('world-warp', d, sheet)
-      await rm(pendingPath(d))
+      await rm(pendingPath(d), { force: true })
       console.log('Archived World Warp', d, sheet.payload.rounds.length, 'rounds')
     } catch (error) {
       // An older day that still cannot be built must not fail the requested one.

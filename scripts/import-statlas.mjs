@@ -2,7 +2,7 @@
  * Captures one dated Statlas edition from Geographido's public daily API and
  * stat-globe catalogs (index.json and singles.json), saving it as a publisher-edition/v1 sheet.
  */
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { siteDay, validDay } from '../src/lib/daily.ts'
@@ -94,26 +94,50 @@ export function buildStatlasSheet({
 export async function archiveStatlas({ requestedDay, daily, index, loadSingles }) {
   const dir = path.resolve('.publisher-editions/statlas')
   await mkdir(dir, { recursive: true, mode: 0o700 })
+  const initialFiles = new Set(await readdir(dir))
+  const roundsPath = (day) => path.join(dir, `${day}.rounds`)
+
+  // Clean up any stale .rounds files for editions that already have a built .json sheet.
+  for (const f of initialFiles) {
+    if (f.endsWith('.rounds')) {
+      const day = f.slice(0, -'.rounds'.length)
+      if (initialFiles.has(`${day}.json`)) await rm(roundsPath(day), { force: true })
+    }
+  }
+
   // A later day is not saved, since the archive branch is public and its list holds the answers.
-  if (validDay(daily?.day) && daily.day <= requestedDay)
-    await writeFile(path.join(dir, `${daily.day}.rounds`), JSON.stringify(daily) + '\n')
+  if (
+    validDay(daily?.day) &&
+    daily.day <= requestedDay &&
+    !initialFiles.has(`${daily.day}.json`) &&
+    !initialFiles.has(`${daily.day}.rounds`) &&
+    Array.isArray(daily.rounds) &&
+    daily.rounds.length === STATLAS_ROUNDS
+  ) {
+    await writeFile(roundsPath(daily.day), JSON.stringify(daily) + '\n')
+  }
 
   const files = new Set(await readdir(dir))
   const pending = [...files]
     .filter((f) => f.endsWith('.rounds'))
     .map((f) => f.slice(0, -'.rounds'.length))
-    .filter((day) => day <= requestedDay && !files.has(`${day}.json`))
-  if (!files.has(`${requestedDay}.json`) && !pending.includes(requestedDay)) {
-    throw new Error(`Statlas API returned ${daily?.day ?? 'none'}, expected ${requestedDay}`)
-  }
+    .filter((day) => validDay(day) && day <= requestedDay && !files.has(`${day}.json`))
 
   let failure
+  if (!files.has(`${requestedDay}.json`) && !pending.includes(requestedDay)) {
+    failure = new Error(`Statlas API returned ${daily?.day ?? 'none'}, expected ${requestedDay}`)
+  }
+
+  let singlesPromise
+  const getSingles = () => (singlesPromise ??= Promise.resolve(loadSingles()))
+
   for (const day of pending.sort()) {
     try {
-      const saved = JSON.parse(await readFile(path.join(dir, `${day}.rounds`), 'utf8'))
-      const singles = needsSinglesCatalog(saved, index) ? await loadSingles() : []
+      const saved = JSON.parse(await readFile(roundsPath(day), 'utf8'))
+      const singles = needsSinglesCatalog(saved, index) ? await getSingles() : []
       const sheet = buildStatlasSheet({ day, daily: saved, index, singles })
       await savePublisherEdition('statlas', day, sheet)
+      await rm(roundsPath(day), { force: true })
       console.log('Archived Statlas', sheet.editionId, day)
     } catch (error) {
       // An older day that still cannot be built must not fail the requested one.
@@ -121,7 +145,7 @@ export async function archiveStatlas({ requestedDay, daily, index, loadSingles }
       else console.warn(`Statlas ${day} still pending: ${error instanceof Error ? error.message : error}`)
     }
   }
-  if (failure) throw failure
+  if (failure && !(await readdir(dir)).includes(`${requestedDay}.json`)) throw failure
 }
 
 /** Fetches the publisher's daily list and catalogs, then archives the requested day. */

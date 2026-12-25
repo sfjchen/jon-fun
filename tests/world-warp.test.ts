@@ -614,23 +614,38 @@ test('archiveWorldWarp keeps maps for a day the catalog cannot resolve yet and b
   process.chdir(dir)
   try {
     const file = (name: string) => path.join(dir, '.publisher-editions/world-warp', name)
-    const run = (day: string, book: { facts: typeof facts }) =>
+    let mapCalls = 0
+    const run = (day: string, book: { facts: typeof facts }, dailyOverride?: object) =>
       archiveWorldWarp({
         day,
-        daily: { facts: factIds, today: { day, rounds: todayRounds } },
+        daily: dailyOverride ?? { facts: factIds, today: { day, rounds: todayRounds } },
         countryMeta,
         book,
-        loadMaps: async () => mapsByRound,
+        loadMaps: async () => {
+          mapCalls += 1
+          return mapsByRound
+        },
       })
 
     await assert.rejects(run('2026-12-12', { facts: facts.slice(1) }), /Unknown World Warp fact id "fact-0-0"/)
     assert.equal(existsSync(file('2026-12-12.pending')), true)
     assert.equal(existsSync(file('2026-12-12.json')), false)
+    assert.equal(mapCalls, 1)
 
-    await run('2026-12-13', { facts })
+    // Re-running the same pending day reuses saved maps without re-fetching even if the publisher moved on.
+    await run('2026-12-12', { facts }, { facts: factIds, today: { day: '2026-12-13', rounds: todayRounds } })
     assert.equal(existsSync(file('2026-12-12.json')), true)
     assert.equal(existsSync(file('2026-12-12.pending')), false)
+    assert.equal(mapCalls, 1)
+
+    // Re-running an already archived day never fetches maps or leaves a stray .pending file.
+    await run('2026-12-12', { facts })
+    assert.equal(existsSync(file('2026-12-12.pending')), false)
+    assert.equal(mapCalls, 1)
+
+    await run('2026-12-13', { facts }, { facts: factIds, today: { day: '2026-12-13', rounds: todayRounds } })
     assert.equal(existsSync(file('2026-12-13.json')), true)
+    assert.equal(mapCalls, 2)
   } finally {
     process.chdir(cwd)
     rmSync(dir, { recursive: true, force: true })

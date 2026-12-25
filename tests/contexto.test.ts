@@ -1,8 +1,10 @@
-/** Checks exact-date Contexto loading, ID mapping, word lookup caching, replay, ranking and share text. */
+/** Checks exact-date Contexto loading, ID mapping, word lookup memoization/rate-limits, replay, ranking and share text. */
 
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { GET as guessRoute } from '../src/app/api/daily/contexto/guess/route'
 import {
+  CONTEXTO_MAX_GUESSES,
   contextoBarWidthPct,
   contextoColor,
   contextoDateLabel,
@@ -59,7 +61,7 @@ test('Contexto tip selection follows easy (half), medium (next) and hard (random
   )
 })
 
-test('Contexto replays solved/gaveUp runs, rejects invalid moves, ranks give-ups last and formats share text', () => {
+test('Contexto replays solved/gaveUp runs, enforces max guesses, ranks give-ups last and formats share text', () => {
   const solved = replayContexto([
     { word: 'apple', distance: 1651 },
     { word: 'month', distance: 5, hint: true },
@@ -110,6 +112,8 @@ test('Contexto replays solved/gaveUp runs, rejects invalid moves, ranks give-ups
     /after the secret word/,
   )
   assert.match(String(replayContexto([{ word: 'day', distance: 1 }])), /neither solved nor given up/)
+  const tooMany = Array.from({ length: CONTEXTO_MAX_GUESSES + 1 }, (_, i) => ({ word: `w${i}`, distance: i + 1 }))
+  assert.match(String(replayContexto(tooMany, { gaveUp: true })), /at most 500 guesses/)
 
   assert.equal(
     contextoShareText('2026-12-01', [
@@ -118,11 +122,11 @@ test('Contexto replays solved/gaveUp runs, rejects invalid moves, ranks give-ups
       { word: 'day', distance: 1 },
       { word: 'date', distance: 0 },
     ]),
-    'I played contexto.me 12/01/2026 and got it in 3 guesses and 1 hint.\n\n🟩🟩🟩 3\n 0\n🟥 1\n\nsfjc.dev/games/contexto',
+    'I played contexto.me 12/01/2026 and got it in 3 guesses and 1 hints.\n\n🟩🟩🟩 3\n 0\n🟥 1\n\nsfjc.dev/games/contexto',
   )
   assert.equal(
     contextoShareText('2026-12-01', [{ word: 'apple', distance: 1651 }], { gaveUp: true }),
-    'I played contexto.me 12/01/2026 but I gave up in 1 guess.\n\n 0\n 0\n🟥 1\n\nsfjc.dev/games/contexto',
+    'I played contexto.me 12/01/2026 but I gave up in 1 guesses.\n\n 0\n 0\n🟥 1\n\nsfjc.dev/games/contexto',
   )
 
   assert.ok(BETA_IDS.includes('contexto'))
@@ -142,45 +146,92 @@ test('Contexto replays solved/gaveUp runs, rejects invalid moves, ranks give-ups
   )
 })
 
-test('Contexto loader, cached >500 lookup and verifier replay real edition #1535 (2026-12-01)', async (t) => {
+test('Contexto loader memoizes sheets, shares concurrent lookups, recovers from transient errors and rejects trailing moves early', async (t) => {
   clearContextoCache()
   validatePublisherEdition('contexto', realEdition.sourceDate, realEdition)
   const incomplete = structuredClone(realEdition)
   incomplete.payload.words.pop()
   assert.throws(() => validatePublisherEdition('contexto', realEdition.sourceDate, incomplete))
 
-  let upstreamCalls = 0
+  let sheetLoads = 0
+  let failSheetOnce = true
+  let appleLookups = 0
+  let pearLookups = 0
+  let trailingLookups = 0
   t.mock.method(globalThis, 'fetch', async (url: string) => {
-    if (String(url).includes('publisher-archive/contexto/')) {
-      return String(url).includes(realEdition.sourceDate)
-        ? Response.json(realEdition)
-        : new Response(null, { status: 404 })
+    const u = String(url)
+    if (u.includes('publisher-archive/contexto/')) {
+      sheetLoads += 1
+      if (u.includes(realEdition.sourceDate)) {
+        if (failSheetOnce) {
+          failSheetOnce = false
+          return new Response(null, { status: 500 })
+        }
+        return Response.json(realEdition)
+      }
+      return new Response(null, { status: 404 })
     }
-    if (String(url).includes('api.contexto.me/machado/en/game/1535/apple')) {
-      upstreamCalls += 1
+    if (u.includes('api.contexto.me/machado/en/game/1535/apple')) {
+      appleLookups += 1
+      await new Promise((r) => setTimeout(r, 15))
       return Response.json({ distance: 1651, lemma: 'apple', word: 'apple' })
+    }
+    if (u.includes('api.contexto.me/machado/en/game/1535/pear')) {
+      pearLookups += 1
+      return Response.json({ distance: 2200, lemma: 'pear', word: 'pear' })
+    }
+    if (u.includes('api.contexto.me/machado/en/game/1535/afterwin')) {
+      trailingLookups += 1
+      return Response.json({ distance: 3000, lemma: 'afterwin', word: 'afterwin' })
     }
     return new Response(null, { status: 500 })
   })
 
+  // A rejected sheet load is dropped from the memo cache so the next try succeeds.
+  await assert.rejects(contextoForDay(realEdition.sourceDate), /Could not load Contexto edition/)
   const sheet = await contextoForDay(realEdition.sourceDate)
   assert.equal(sheet.editionId, 1535)
   assert.equal(sheet.words[0], 'date')
+  assert.equal(sheetLoads, 2)
 
-  // In-sheet lookup uses zero upstream requests.
-  const inSheet = await lookupContextoWord(realEdition.sourceDate, 'day')
+  // Concurrent in-sheet and >500 lookups reuse the memoized sheet and share in-flight requests.
+  const [inSheet, concurrentA, concurrentB] = await Promise.all([
+    lookupContextoWord(realEdition.sourceDate, 'day'),
+    lookupContextoWord(realEdition.sourceDate, 'apple'),
+    lookupContextoWord(realEdition.sourceDate, 'apple'),
+  ])
   assert.deepEqual(inSheet, { lemma: 'day', distance: 1, fromSheet: true })
-  assert.equal(upstreamCalls, 0)
+  assert.deepEqual(concurrentA, { lemma: 'apple', distance: 1651, fromSheet: false })
+  assert.deepEqual(concurrentB, { lemma: 'apple', distance: 1651, fromSheet: false })
+  assert.equal(sheetLoads, 2)
+  assert.equal(appleLookups, 1)
 
-  // Past-500 lookup calls upstream once and caches per day.
-  const firstMiss = await lookupContextoWord(realEdition.sourceDate, 'apple')
-  const secondMiss = await lookupContextoWord(realEdition.sourceDate, 'apple')
-  assert.deepEqual(firstMiss, { lemma: 'apple', distance: 1651, fromSheet: false })
-  assert.deepEqual(secondMiss, { lemma: 'apple', distance: 1651, fromSheet: false })
-  assert.equal(upstreamCalls, 1)
+  // Moves after solving are rejected before looking them up.
+  const trailing = VERIFIERS.contexto.moves.parse({
+    guesses: [{ word: 'date' }, { word: 'afterwin' }],
+  })
+  assert.match(
+    String(await VERIFIERS.contexto.check(realEdition.sourceDate, trailing as never, {})),
+    /after the secret word/,
+  )
+  assert.equal(trailingLookups, 0)
+
+  // Client-supplied distances are checked against the resolved distance.
+  const badDist = VERIFIERS.contexto.moves.parse({
+    guesses: [
+      { word: 'pear', distance: 10 },
+      { word: 'date', distance: 0 },
+    ],
+  })
+  assert.match(String(await VERIFIERS.contexto.check(realEdition.sourceDate, badDist as never, {})), /Invalid/)
+  assert.equal(pearLookups, 1)
 
   const parsed = VERIFIERS.contexto.moves.parse({
-    guesses: [{ word: 'apple' }, { word: 'day', hint: true }, { word: 'date' }],
+    guesses: [
+      { word: 'apple', distance: 1651 },
+      { word: 'day', hint: true },
+      { word: 'date', distance: 0 },
+    ],
   })
   assert.deepEqual(await VERIFIERS.contexto.check(realEdition.sourceDate, parsed as never, {}), {
     score: 2,
@@ -191,10 +242,35 @@ test('Contexto loader, cached >500 lookup and verifier replay real edition #1535
       puzzleId: '1535',
     },
   })
+  assert.equal(sheetLoads, 2)
+
   const surrender = VERIFIERS.contexto.moves.parse({ guesses: [], gaveUp: true })
   const surrendered = await VERIFIERS.contexto.check(realEdition.sourceDate, surrender as never, {})
   assert.deepEqual(typeof surrendered === 'string' ? surrendered : [surrendered.score, surrendered.stats.n], [0, 0])
 
   await assert.rejects(contextoForDay('2000-01-02'), /not released yet/)
+  await assert.rejects(contextoForDay('2026-11-30'), /not released yet/)
   await assert.rejects(contextoForDay('2099-01-02'), /not released yet/)
+
+  // Guess route refuses pre-firstDay and future dates, and enforces per-address rate limiting.
+  const preFirst = await guessRoute(new Request('http://localhost/api/daily/contexto/guess?d=2026-11-30&w=day'))
+  assert.equal(preFirst.status, 400)
+  const future = await guessRoute(new Request('http://localhost/api/daily/contexto/guess?d=2099-01-02&w=day'))
+  assert.equal(future.status, 400)
+
+  const ip = '198.51.100.77'
+  for (let i = 0; i < 120; i++) {
+    const ok = await guessRoute(
+      new Request(`http://localhost/api/daily/contexto/guess?d=${realEdition.sourceDate}&w=day`, {
+        headers: { 'x-forwarded-for': ip },
+      }),
+    )
+    assert.equal(ok.status, 200)
+  }
+  const limited = await guessRoute(
+    new Request(`http://localhost/api/daily/contexto/guess?d=${realEdition.sourceDate}&w=day`, {
+      headers: { 'x-forwarded-for': ip },
+    }),
+  )
+  assert.equal(limited.status, 429)
 })

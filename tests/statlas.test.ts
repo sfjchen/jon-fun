@@ -516,8 +516,13 @@ test('archiveStatlas keeps a list the catalogs cannot resolve yet and builds it 
       [0.27, 0.28, 0.7],
     ]
     const daily = (day: string) => ({ day, rounds: ids.map((c) => [c[0], ...c]) })
-    const loadSingles = async () => []
-    const has = (day: string) => existsSync(path.join(dir, '.publisher-editions/statlas', `${day}.json`))
+    let singlesCalls = 0
+    const loadSingles = async () => {
+      singlesCalls += 1
+      return []
+    }
+    const pathFor = (name: string) => path.join(dir, '.publisher-editions/statlas', name)
+    const has = (day: string) => existsSync(pathFor(`${day}.json`))
 
     const lagging = { quizRamp, stats: stats.slice(1) }
     await assert.rejects(
@@ -525,6 +530,20 @@ test('archiveStatlas keeps a list the catalogs cannot resolve yet and builds it 
       /Unknown Statlas statistic id: s0-0/,
     )
     assert.equal(has('2026-12-22'), false)
+    assert.equal(existsSync(pathFor('2026-12-22.rounds')), true)
+
+    // Even when the API has moved to a later day, an older .rounds file is still built and cleaned up.
+    await assert.rejects(
+      archiveStatlas({
+        requestedDay: '2026-12-23',
+        daily: daily('2026-12-24'),
+        index: { quizRamp, stats },
+        loadSingles,
+      }),
+      /Statlas API returned 2026-12-24, expected 2026-12-23/,
+    )
+    assert.equal(has('2026-12-22'), true)
+    assert.equal(existsSync(pathFor('2026-12-22.rounds')), false)
 
     await archiveStatlas({
       requestedDay: '2026-12-23',
@@ -532,8 +551,19 @@ test('archiveStatlas keeps a list the catalogs cannot resolve yet and builds it 
       index: { quizRamp, stats },
       loadSingles,
     })
-    assert.equal(has('2026-12-22'), true)
     assert.equal(has('2026-12-23'), true)
+    assert.equal(existsSync(pathFor('2026-12-23.rounds')), false)
+
+    // Re-running an already archived day never leaves a new .rounds file behind or re-fetches singles.
+    const callsBeforeRerun = singlesCalls
+    await archiveStatlas({
+      requestedDay: '2026-12-23',
+      daily: daily('2026-12-23'),
+      index: { quizRamp, stats },
+      loadSingles,
+    })
+    assert.equal(existsSync(pathFor('2026-12-23.rounds')), false)
+    assert.equal(singlesCalls, callsBeforeRerun)
   } finally {
     process.chdir(cwd)
     rmSync(dir, { recursive: true, force: true })

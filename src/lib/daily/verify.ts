@@ -34,7 +34,7 @@ import {
 import { replayTravle } from '../travle'
 import { MAPTAP_MAX, MAPTAP_ROUNDS, replayMapTap } from '../maptap'
 import { replayDailyRoll } from '../daily-roll'
-import { replayContexto } from '../contexto'
+import { CONTEXTO_MAX_GUESSES, normalizeContextoGuess, replayContexto } from '../contexto'
 import { PLAIN_MAX_POINTS, PLAIN_ROUNDS, replayPlain } from '../plain'
 import { NOILLIRK_MAX_POINTS, NOILLIRK_ROUNDS, replayNoillirk } from '../noillirk'
 import { PERCEPTLE_EVENTS, replayPerceptle } from '../perceptle'
@@ -50,7 +50,7 @@ import { worldleForDay } from './worldle'
 import { travleForDay } from './travle'
 import { maptapForDay, maptapWithFloors } from './maptap'
 import { dailyRollForDay } from './daily-roll'
-import { contextoForDay, lookupContextoWord } from './contexto'
+import { contextoForDay, lookupContextoWords } from './contexto'
 import { plainForDay } from './plain'
 import { noillirkForDay } from './noillirk'
 import { perceptleForDay } from './perceptle'
@@ -561,15 +561,40 @@ export const VERIFIERS: Record<GameId, Verifier> = {
   // Contexto resolves each guess to its rank on the day's list and stores the guess count (0 for a give-up).
   contexto: verifier(
     z.object({
-      guesses: z.array(z.object({ word: z.string().min(1).max(60), hint: z.boolean().optional() })).max(500),
+      guesses: z
+        .array(
+          z.object({
+            word: z.string().min(1).max(60),
+            distance: z.number().int().nonnegative().optional(),
+            hint: z.boolean().optional(),
+          }),
+        )
+        .max(CONTEXTO_MAX_GUESSES),
       gaveUp: z.boolean().optional(),
     }),
     async (day, moves) => {
       const sheet = await contextoForDay(day)
-      // Looks words up 1 at a time, so a long run never sends the publisher a burst of requests.
+      const secret = sheet.words[0]
+      const normalized = moves.guesses.map((g) => normalizeContextoGuess(g.word))
+      if (normalized.some((w) => !w)) return 'Contexto guesses must be a single word'
+      const secretIndex = normalized.findIndex((w) => w === secret)
+      if (secretIndex >= 0 && secretIndex < moves.guesses.length - 1) {
+        return 'Contexto has guesses after the secret word was found'
+      }
+      if (secretIndex >= 0 && moves.gaveUp) {
+        return 'Contexto cannot give up after solving'
+      }
+      const hits = await lookupContextoWords(
+        day,
+        moves.guesses.map((g) => g.word),
+      )
       const resolved = []
-      for (const g of moves.guesses) {
-        const hit = await lookupContextoWord(day, g.word)
+      for (let i = 0; i < moves.guesses.length; i++) {
+        const g = moves.guesses[i]!
+        const hit = hits[i]!
+        if (g.distance !== undefined && g.distance !== hit.distance) {
+          return 'Invalid Contexto word distance'
+        }
         resolved.push({ word: hit.lemma, distance: hit.distance, ...(g.hint ? { hint: true } : {}) })
       }
       const result = replayContexto(resolved, { gaveUp: Boolean(moves.gaveUp) })
