@@ -2688,6 +2688,10 @@
 [data-puzzle-id='it-ends-with-usk--v1'] .clue-reveal .answer-slot-found {
   font-weight: 600;
 }
+[data-puzzle-id='jesus-vs-santa'] .cat-name {
+  text-wrap: balance;
+}
+
 [data-puzzle-id='job-or-jab-ii'] .cat-popover-side-by-side {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
